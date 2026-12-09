@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lightkeeper: Physics Galaxy</title>
+<title>Physics galaxy</title>
 <meta name="claude:search" content="An animated, story-driven galaxy map for a physics revision dashboard. The galaxy has gone dark; each topic is a branch growing out from a home star, and each spec point is a star the student relights with quiz and simulation results. Light spreads outward as they learn, fades when reviews are missed, and a replay shows the light spreading week by week. Includes chapters, a hangar and a spacecraft. Sample data only.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -115,17 +115,17 @@ body.cinema>*:not(#hangar):not(script){visibility:hidden}
 </style></head><body>
 <canvas id="sky" aria-label="Animated map of the Physics Galaxy: branches of light growing out from a home star"></canvas>
 <div class="hud">
- <div class="glass brand"><small id="chN">CHAPTER 4 OF 8</small><h1 id="chT">The Dimming</h1><p id="chS">Relight the galaxy one star at a time. Hold back the Dimming with review.</p><div class="chap"><i id="chB" style="width:40%"></i></div></div>
+ <div class="glass brand"><small id="chN">3 OF 8 TOPICS COMPLETE</small><h1 id="chT">Physics galaxy</h1><p id="chS">Every spec point is a star. Results light them up.</p><div class="chap"><i id="chB" style="width:40%"></i></div></div>
  <div class="stats">
-  <div class="glass stat"><i>&#10022;</i><div><b id="stLit">0</b><span>stars relit</span></div></div>
+  <div class="glass stat"><i>&#10022;</i><div><b id="stLit">0</b><span>stars lit</span></div></div>
   <div class="glass stat"><i>&#9733;</i><div><b id="stStars">14</b><span>sim stars</span></div></div>
-  <div class="glass stat"><i>&#128293;</i><div><b>4 wk</b><span>streak</span></div></div>
-  <button id="modeBtn" class="glass" style="pointer-events:auto" title="Story mode unlocks things as you go. Free mode opens everything."></button><button id="earthBtn" class="glass" style="pointer-events:auto">&#127757; Earth</button><button id="logBtn" class="glass" style="pointer-events:auto">&#128214; Story</button>
+  <div class="glass stat"><i>&#128293;</i><div><b>5 wk</b><span>streak</span></div></div>
+  <button id="modeBtn" class="glass" style="pointer-events:auto" title="Open topics as your class reaches them, or open them all."></button><button id="earthBtn" class="glass" style="pointer-events:auto">&#127757; Earth</button><button id="logBtn" class="glass" style="pointer-events:auto">&#128214; Progress</button>
   <button id="hangarBtn" class="glass" style="pointer-events:auto">&#128640; Hangar</button>
  </div>
 </div>
 <aside class="glass panel" id="panel" aria-live="polite"></aside>
-<div class="glass legend"><b>How to read the map</b><span>Lit stars are spec points you have proven. Bigger and brighter means stronger evidence; zoom in to see G, S, B badges.</span><span>Faint dots: not proven yet</span><span style="color:var(--fade)">&#9711; Amber ring with a dark Shade: review overdue, forgetting is draining that star</span><span>The galaxy shows its true colours only where you have relit it</span><span>Sample student data. Real images: NASA Roman Space Telescope (NASA, STScI, Caltech/IPAC)</span></div>
+<div class="glass legend"><b>How to read the map</b><span>Lit stars are spec points you have proven. Bigger and brighter means stronger evidence; zoom in to see G, S, B badges.</span><span>Faint dots: not proven yet</span><span style="color:var(--fade)">&#9711; Amber ring: review overdue, the star is fading</span><span>Lit stars show in full colour</span><span>Sample student data. Real images: NASA Roman Space Telescope (NASA, STScI, Caltech/IPAC)</span></div>
 <div class="bottom">
  <div class="glass replay"><b id="wk">Now: week 12</b><button id="playBtn" class="gold">&#9654; Replay my journey</button></div>
  <nav class="glass dock" id="dock" aria-label="Branches"></nav>
@@ -139,6 +139,6 @@ body.cinema>*:not(#hangar):not(script){visibility:hidden}
 <div class="hangar" id="hangar" role="dialog" aria-modal="true" aria-label="Hangar">
  <div class="hwrap glass">
   <div class="shipbox"><canvas id="shipCv" width="900" height="900" aria-label="Your spacecraft. Fitted parts are listed beside it."></canvas><div class="bplabs" id="bpLabs" aria-hidden="true"></div><div class="cinecnt" id="cineCnt" aria-hidden="true"></div><div class="cine" id="cineCard" role="status"></div></div>
-  <div class="hlist"><h2>Your ship: the Halcyon</h2><p class="sub">Core systems come from your skills. Every other part is unlocked by lighting stars: finish a sub-topic for its tech, relight a realm for its big module. Silver and Gold stars upgrade parts to Mk II and Mk III.</p><div id="mods"></div><div class="ups" id="ups"></div><div style="margin-top:16px"><button id="hClose">Back to the galaxy</button></div></div>
+  <div class="hlist"><h2>Your ship</h2><p class="sub">Core systems come from your skills. Every other part is unlocked by lighting stars: finish a sub-topic for its tech, complete a topic for its big module. Silver and Gold stars upgrade parts to Mk II and Mk III.</p><div id="mods"></div><div class="ups" id="ups"></div><div style="margin-top:16px"><button id="hClose">Back to the galaxy</button></div></div>
  </div>
 </div>

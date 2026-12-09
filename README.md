@@ -10,6 +10,10 @@ A clickable mock-up of every view of the student dashboard, in the "Lightkeeper"
 
 In Lightkeeper, students relight a dark galaxy. Each spec point is a star, and a star lights only from evidence: quiz, sim and exam results, never self-ratings. Lit stars unlock parts for the student's ship (`tech.js`). There are 28 parts, each tied to the physics of its topic. Silver and Gold evidence upgrades a part to Mk II or Mk III. Bonuses change only how the ship looks or what it shows. They never change evidence or lock teacher content away, and there are no leaderboards.
 
+Story mode can be switched off with the pill at the top of the dashboard or in Settings (it is saved in the browser as `lk-game`). With it off, the galaxy map, ship, rewards and story words are hidden, and the dashboard becomes a plain list of topics, spec points, reviews and sims. The student's evidence is the same either way. Add `?story=off` to the address to open it with story mode off.
+
+The galaxy map is a realistic spiral galaxy: each of the 8 topics follows a spiral arm, and its spec points sit in small star clusters along the arm.
+
 To view it, serve the folder and open `index.html`, for example:
 
     cd mockups/lightkeeper && python3 -m http.server 8000
