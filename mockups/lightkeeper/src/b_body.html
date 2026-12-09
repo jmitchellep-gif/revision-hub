@@ -1,0 +1,25 @@
+<body>
+<div class="sky" aria-hidden="true"></div>
+<a class="sr" href="#main">Skip to content</a>
+<div class="app">
+ <nav class="rail" aria-label="Main">
+  <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="6" fill="#ffe9a8"/><g stroke="#f5b301" stroke-width="2" stroke-linecap="round"><path d="M17 2v7M17 25v7M2 17h7M25 17h7"/></g><circle cx="17" cy="17" r="13" fill="none" stroke="rgba(94,200,255,.5)"/></svg><div><b>LIGHTKEEPER</b><small>Physics 4PH1 revision</small></div></div>
+  <div id="navlist"></div>
+  <div class="foot">Mock-up with made-up data for one student (Alex). Galaxy images: NASA Roman Space Telescope (NASA, STScI, Caltech/IPAC).</div>
+ </nav>
+ <main id="main" tabindex="-1">
+  <div class="top">
+   <span class="pill" id="chapPill"></span>
+   <span class="grow"></span>
+   <button class="pill" id="modePill" aria-pressed="false" title="Story mode unlocks realms as you go. Free mode opens everything. Stars only ever light from real results."></button>
+   <a class="pill" href="#settings" aria-label="Settings">⚙ <span class="hide-sm">Settings</span></a>
+   <span class="pill who" aria-label="Signed in as Alex (made-up student)">🧑‍🚀 <span class="hide-sm">Alex · 10B</span></span>
+  </div>
+  <div id="view" aria-live="polite"></div>
+ </main>
+</div>
+<nav class="mob" aria-label="Main" id="mobnav"></nav>
+<div class="sheet" id="more" role="dialog" aria-label="More views"><div class="in"><div class="row" style="margin-bottom:8px"><h2 class="grow">More</h2><button id="moreClose" aria-label="Close">✕</button></div><div id="morelist"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="sr" aria-live="polite" id="live"></div>
+<div class="modal" id="cine" role="dialog" aria-modal="true" aria-label="Unlock"><div class="mbox"><button id="cineClose" class="mclose" aria-label="Close">✕</button><iframe id="cineF" title="Your ship in the hangar"></iframe></div></div>

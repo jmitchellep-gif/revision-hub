@@ -1,0 +1,31 @@
+# Revision hub
+
+A GCSE physics revision hub for Pearson Edexcel International GCSE Physics (4PH1), Double Award. The live hub is a Google Apps Script web app on a Google Sheet. For now, its code history is kept on the teacher's own computer, not in this repository.
+
+This repository holds the design mock-ups. They use made-up student data only.
+
+## mockups/lightkeeper
+
+A clickable mock-up of every view of the student dashboard, in the "Lightkeeper" theme, plus one teacher view. It uses the real 147 Double Award physics spec points and made-up results for one student.
+
+In Lightkeeper, students relight a dark galaxy. Each spec point is a star, and a star lights only from evidence: quiz, sim and exam results, never self-ratings. Lit stars unlock parts for the student's ship (`tech.js`). There are 28 parts, each tied to the physics of its topic. Silver and Gold evidence upgrades a part to Mk II or Mk III. Bonuses change only how the ship looks or what it shows. They never change evidence or lock teacher content away, and there are no leaderboards.
+
+To view it, serve the folder and open `index.html`, for example:
+
+    cd mockups/lightkeeper && python3 -m http.server 8000
+
+- `index.html` is the dashboard. Routes: `#bridge`, `#chart`, `#realm-N`, `#star-P7.13`, `#quest`, `#sims`, `#skills`, `#tech` (ship upgrades), `#tech-fus`, `#missions`, `#codex`, `#replay`, `#settings`, `#teacher`.
+- `galaxy.html` is the canvas galaxy and hangar. The dashboard embeds it with `?embed=1`. Hashes: `#hangar`, `#unlock-<part id>` (the unlock moment, for example `#unlock-fus`), `#branch-N`, `#earth`, `#replay`. Adding `&rm=1` turns on reduced motion.
+- `tech.js` is the tech tree and its unlock rules.
+- `data.js` is the made-up student data.
+- `img/` holds images from NASA's Nancy Grace Roman Space Telescope. Credit: NASA, STScI, Caltech/IPAC.
+- `src/` holds the parts the pages are built from. Edit the parts, then run `sh build.sh` in `src/` to rebuild the pages.
+  - `index.html` is `a_head.html`, `b_body.html` and `c_app.js` joined.
+  - `galaxy.html` is the files in `src/galaxy/` joined in this order: head, main, ship, hangar, launch, realms, tail.
+  - `python3 gen.py` rebuilds `data.js` from `data/master-spec-points.csv`.
+
+## data/master-spec-points.csv
+
+The master spec-point list for biology (4BI1), chemistry (4CH1) and physics (4PH1): 553 statements in all, with Double Award and paper flags. Every statement has an ID that is unique across the three subjects, such as P7.13. It was taken from Pearson's current specifications (Issue 3 or 4, September 2024).
+
+Design and review notes are in the project's design doc, in the "Mock-up strategy" and "Graphics and unlocks" tabs.

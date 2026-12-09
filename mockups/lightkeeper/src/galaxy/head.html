@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lightkeeper: Physics Galaxy</title>
+<meta name="claude:search" content="An animated, story-driven galaxy map for a physics revision dashboard. The galaxy has gone dark; each topic is a branch growing out from a home star, and each spec point is a star the student relights with quiz and simulation results. Light spreads outward as they learn, fades when reviews are missed, and a replay shows the light spreading week by week. Includes chapters, a hangar and a spacecraft. Sample data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an epic but calm space story for 14-16 year olds
+   IDEA: a dark galaxy you relight: every proven spec point is a star, every topic a branch of light growing outward
+   PICTURE: full-screen animated galaxy, lit branches spreading from a home star into darkness
+   COLOUR and TYPE: black-violet dark, each branch its own hue, tiers gold/sky/bronze with letters, amber for fading; Exo 2 + Inter
+   LAYOUT: canvas fills the screen; glass HUD with chapter card top, branch panel right (bottom sheet on phones), dock and replay at bottom */
+:root{color-scheme:dark;--ink:#eef2ff;--mut:#a9b3d6;--glass:rgba(10,13,34,.66);--edge:rgba(160,180,255,.22);--gold:#f5b301;--sky:#5ec8ff;--bronze:#c98a4b;--fade:#ffb547}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#020309;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.hud{position:fixed;left:16px;right:16px;top:14px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;pointer-events:none}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.brand{padding:10px 16px;pointer-events:auto;max-width:430px}
+.brand small{display:block;color:var(--gold);font:700 12px "Exo 2";letter-spacing:.06em}
+.brand h1{font:800 clamp(20px,2.4vw,28px)/1.1 "Exo 2",sans-serif;margin:2px 0;background:linear-gradient(90deg,#fff,#b9c8ff 60%,#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:0;color:var(--mut);font-size:13px}
+.chap{height:6px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}.chap i{display:block;height:100%;background:linear-gradient(90deg,#5ec8ff,#f5b301);border-radius:9px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;pointer-events:auto}
+.stat{padding:8px 14px;display:flex;align-items:center;gap:10px}
+.stat b{font:700 20px/1.1 "Exo 2",sans-serif;display:block}.stat span{color:var(--mut);font-size:12px;line-height:1.2;display:block}
+.stat i{font-style:normal;font-size:20px}
+button{font:600 14px Inter,sans-serif;color:var(--ink);background:rgba(120,140,255,.16);border:1px solid var(--edge);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer}
+button:hover{background:rgba(120,140,255,.3)}button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button.gold{background:linear-gradient(135deg,#f5b301,#ff8a3c);color:#1a1205;border:0}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:calc(100% - 24px)}
+.dock{display:flex;gap:6px;padding:6px;max-width:100%;overflow-x:auto}
+.dock button{flex:none;white-space:nowrap;display:flex;align-items:center;gap:8px;padding:8px 12px}
+.dock button.on{background:rgba(120,140,255,.38);border-color:#9fb2ff}
+.replay{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 12px}
+.replay b{font:700 14px "Exo 2";min-width:120px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.panel{position:fixed;right:16px;top:110px;bottom:150px;width:min(390px,calc(100% - 32px));padding:18px;overflow-y:auto;transform:translateX(120%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.panel.open{transform:none}.panel:not(.open){visibility:hidden}
+.panel h2{font:800 24px/1.1 "Exo 2",sans-serif;margin:0 0 4px}
+.lore{font-style:italic;color:#d6dcf7;border-left:3px solid var(--edge);padding-left:10px;margin:10px 0}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+.meter{display:flex;align-items:center;gap:12px;margin:10px 0 12px}
+.big{font:800 30px "Exo 2",sans-serif}
+.pl{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--edge)}
+.pl .grow{flex:1}.pl small{color:var(--mut);display:block}
+.bar{height:6px;background:rgba(255,255,255,.1);border-radius:9px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%}
+.flag{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font:800 13px "Exo 2";color:#0b0d1c;flex:none}
+.t-g{background:var(--gold)}.t-s{background:var(--sky)}.t-b{background:var(--bronze)}.t-o{background:transparent;border:2px dashed #7f8bb5;color:#a9b3d6}
+.quest{margin-top:14px;padding:12px;border-radius:12px;background:linear-gradient(135deg,rgba(255,181,71,.18),rgba(255,181,71,.05));border:1px solid rgba(255,181,71,.45)}
+.quest b{color:var(--fade)}
+.mod{margin-top:14px;padding:12px;border-radius:12px;background:rgba(94,200,255,.08);border:1px solid rgba(94,200,255,.3)}
+.close{position:absolute;right:12px;top:12px;min-height:36px;padding:4px 10px}
+.toast{position:fixed;left:50%;top:110px;transform:translate(-50%,-20px) scale(.92);opacity:0;pointer-events:none;padding:14px 22px;text-align:center;border-color:rgba(245,179,1,.7);transition:all .45s cubic-bezier(.2,1.4,.3,1);z-index:6;width:min(460px,90vw)}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast small{display:block;color:var(--gold);font:700 12px "Exo 2";letter-spacing:.08em}
+.toast b{display:block;font:800 26px/1.15 "Exo 2";background:linear-gradient(90deg,#ffe9a8,#f5b301,#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.toast span{color:var(--ink);font-size:14px}
+.story{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(10,14,40,.6),rgba(2,3,9,.94));z-index:7;padding:20px}
+.story.open{display:flex}
+.card{max-width:560px;padding:28px 28px 22px;text-align:center}
+.card small{color:var(--gold);font:700 13px "Exo 2";letter-spacing:.12em}
+.card h2{font:800 clamp(28px,5vw,44px)/1.05 "Exo 2";margin:8px 0 14px;background:linear-gradient(90deg,#fff,#b9c8ff,#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card p{color:#d6dcf7;font-size:16px;margin:0 0 12px}
+.log{max-height:60vh;overflow-y:auto;text-align:left}
+.entry{padding:10px 0;border-top:1px solid var(--edge)}.entry b{font:700 16px "Exo 2"}.entry.lock{color:var(--mut)}
+.hangar{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,rgba(40,60,140,.55),rgba(3,4,12,.96) 70%);z-index:5}
+.hangar.open{display:flex}.shipbox{position:relative}.shipbox canvas{-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent);mask-image:radial-gradient(closest-side,#000 78%,transparent)}.cinema .hlist{display:none}.cinema .hwrap{grid-template-columns:1fr;width:min(1200px,98vw);background:none;border:0;box-shadow:none;backdrop-filter:none}.cinema .shipbox{display:flex;align-items:center;gap:24px}.cinema .shipbox canvas{flex:1.3;max-height:92vh;width:auto;aspect-ratio:1/1}.cinema .cine{position:static;transform:translateX(30px);flex:1;width:auto;text-align:left;pointer-events:auto}.cinema .cine.show{transform:none}@media(max-width:700px){.cinema .shipbox{flex-direction:column;gap:8px}.cinema .shipbox canvas{max-height:58vh;width:100%}.cinema .cine{transform:translateY(20px);width:100%}}
+.cine .stamp{display:inline-block;margin:4px 0;padding:2px 10px;border:2px solid #f5b301;border-radius:8px;color:#f5b301;font:800 15px "Exo 2";letter-spacing:.08em;transform:rotate(-6deg) scale(2);opacity:0;transition:all .35s cubic-bezier(.2,1.6,.4,1) .9s}.cine.show .stamp{transform:rotate(-6deg) scale(1);opacity:1}.cine .eq{font:600 16px "Exo 2";color:#8fe0ff;letter-spacing:.04em}.cine .pw{color:#f5b301}
+.cine{position:absolute;left:50%;bottom:4%;transform:translate(-50%,16px);opacity:0;transition:all .6s cubic-bezier(.2,1.3,.3,1);width:min(440px,92%);padding:14px 18px;border-radius:16px;background:rgba(12,15,40,.9);border:1px solid #f5b301;box-shadow:0 0 40px rgba(245,179,1,.25);text-align:center;pointer-events:none}.cine.show{opacity:1;transform:translate(-50%,0)}.cine small{display:block;color:#f5b301;font:700 12px "Exo 2";letter-spacing:.1em}.cine b{display:block;font:800 26px/1.15 "Exo 2";margin:4px 0;background:linear-gradient(90deg,#fff,#ffe9a8,#f5b301);-webkit-background-clip:text;background-clip:text;color:transparent}.cine p{margin:4px 0;font-size:14px;color:#dfe5ff}.cine .phys{font-style:italic;color:#b9c8ff}.cine .need{color:#ffb547}
+.hwrap{width:min(1100px,94vw);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center;padding:20px}
+.hwrap canvas{width:100%;aspect-ratio:1/1;display:block}
+.hlist h2{font:800 28px "Exo 2";margin:0 0 6px}
+.mrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--edge)}
+.mrow .grow{flex:1}.mrow small{color:var(--mut);display:block}
+.ups{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.up{padding:6px 10px;border-radius:99px;border:1px solid var(--edge);font-size:13px}
+.up.lock{color:var(--mut);border-style:dashed}
+.legend{position:fixed;left:16px;bottom:16px;padding:10px 14px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px;max-width:250px}
+.legend b{color:var(--ink);font:700 12px "Exo 2"}
+@media(max-width:900px){.legend{display:none}}
+.embed:not(.replaying) .replay{display:none}.embed .hud{display:none}.embed .legend{display:none}.embed #hClose{display:none}.embed .panel{top:16px}.embed .toast{top:24px}@media(max-width:700px){.embed .panel{bottom:120px}}
+@media(max-width:700px){.panel{top:auto;bottom:140px;right:8px;left:8px;width:auto;max-height:48vh;transform:translateY(140%)}.stats{margin-left:0}.stat{padding:6px 10px}.stat b{font-size:16px}.stat span{font-size:11px}.brand p{display:none}.hwrap{grid-template-columns:1fr;max-height:100vh;overflow-y:auto}.hwrap canvas{max-width:360px;margin:auto}.replay b{min-width:0}}
+.earth{position:fixed;inset:0;display:none;z-index:8;background:#02040c}.earth.open{display:block}
+.earth canvas{position:absolute;inset:0;width:100%;height:100%}
+.eside{position:absolute;right:16px;top:16px;bottom:16px;width:min(400px,calc(100% - 32px));padding:20px;overflow-y:auto}
+.eside small{color:var(--gold);font:700 12px "Exo 2";letter-spacing:.1em}
+.eside h2{font:800 28px/1.1 "Exo 2";margin:4px 0 8px}
+.sys{padding:10px 0;border-top:1px solid var(--edge)}.sys .top{display:flex;justify-content:space-between;gap:8px;font-weight:600}.sys small{color:var(--mut);display:block;font:400 13px Inter;letter-spacing:0}
+.track{position:relative;height:8px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:6px}.track i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;transition:width 1.2s ease}.track b{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;opacity:.8}
+.ok{color:#8fe3a8}.no{color:var(--fade)}
+.ready{display:flex;align-items:center;gap:14px;margin:12px 0}.ready .big{font:800 40px "Exo 2"}
+.abort{position:absolute;left:50%;top:14%;transform:translateX(-50%);font:800 clamp(26px,5vw,54px)/1 "Exo 2";color:#ffb547;text-align:center;text-shadow:0 0 30px rgba(255,120,40,.6);pointer-events:none;width:90%}
+.abort small{display:block;font:600 16px Inter;color:#ffe2b8;margin-top:10px;text-shadow:none}
+@media(max-width:700px){.eside{top:auto;left:8px;right:8px;width:auto;bottom:8px;max-height:50vh}.abort{top:8%}}
+.realm{margin:10px 0}.realm>div{overflow:hidden;border-radius:12px}.realm img{width:100%;height:130px;object-fit:cover;display:block;transform:scale(1.18)}.realm figcaption{font-size:11px;color:var(--mut);margin-top:4px}
+@media(prefers-reduced-motion:reduce){.panel,.toast{transition:none}}
+
+.hwrap{max-height:96vh}.hlist{max-height:90vh;overflow-y:auto;padding-right:6px}.hangar{align-items:safe center}@media(max-width:700px){.hwrap{display:block;max-height:none;overflow-y:auto;height:100vh}.hlist{max-height:none;margin-top:12px}.cinema .hwrap{display:grid}}
+.bpl{width:max-content;max-width:min(210px,46vw)}
+/* round 3: cinema backdrop hides the live map; blueprint labels; star counter; delivery; phone bottom sheet */
+body.cinema>*:not(#hangar):not(script){visibility:hidden}
+.cinema .hangar{background:radial-gradient(ellipse at 50% 42%,#18224a 0%,#0a0e22 45%,#03040b 80%)}
+.bplabs{position:absolute;inset:0;pointer-events:none}
+.bpl{position:absolute;transform:translate(8px,-50%);min-width:120px;max-width:210px;padding:5px 9px;border-radius:8px;background:rgba(6,14,34,.82);border:1px solid rgba(110,210,255,.55);color:#cfefff;font:600 12px/1.3 Inter,sans-serif;white-space:normal}
+.bpl.l{transform:translate(calc(-100% - 8px),-50%);text-align:right}.bpl b{display:block;font:700 13px "Exo 2";color:#fff}.bpl .eq{display:block;color:#8fe0ff;font:600 12px "Exo 2"}
+.cinecnt{position:absolute;left:50%;top:86%;z-index:2;transform:translate(-50%,-10px);opacity:0;transition:all .3s;padding:6px 16px;border-radius:999px;background:rgba(6,14,34,.85);border:1px solid rgba(140,215,255,.7);color:#dff4ff;font:600 18px "Exo 2";pointer-events:none}
+.cinecnt.show{opacity:1;transform:translate(-50%,0)}.cinecnt b{color:#ffe9a8;font-size:22px}
+.deliv{margin:6px 0 4px;padding:8px 10px;border-radius:10px;background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.5);color:#ffe9a8;font-size:14px}
+.cine .lightit{margin-top:8px;pointer-events:auto;font:700 15px "Exo 2";padding:9px 16px;border-radius:10px;border:0;background:#f5b301;color:#1b1000;cursor:pointer}
+.cine .lightit:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:700px){.cinema .shipbox canvas{transition:transform .6s ease}.cinema.cardup .shipbox canvas{transform:translateY(-14vh) scale(.82)}
+ .cinema .cine{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:46vh;overflow-y:auto;border-radius:16px 16px 0 0;transform:translateY(100%);text-align:left}.cinema .cine.show{transform:none}
+ .bpl{min-width:0;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.cinecnt,.cine,.cinema .shipbox canvas{transition:none}}
+</style></head><body>
+<canvas id="sky" aria-label="Animated map of the Physics Galaxy: branches of light growing out from a home star"></canvas>
+<div class="hud">
+ <div class="glass brand"><small id="chN">CHAPTER 4 OF 8</small><h1 id="chT">The Dimming</h1><p id="chS">Relight the galaxy one star at a time. Hold back the Dimming with review.</p><div class="chap"><i id="chB" style="width:40%"></i></div></div>
+ <div class="stats">
+  <div class="glass stat"><i>&#10022;</i><div><b id="stLit">0</b><span>stars relit</span></div></div>
+  <div class="glass stat"><i>&#9733;</i><div><b id="stStars">14</b><span>sim stars</span></div></div>
+  <div class="glass stat"><i>&#128293;</i><div><b>4 wk</b><span>streak</span></div></div>
+  <button id="modeBtn" class="glass" style="pointer-events:auto" title="Story mode unlocks things as you go. Free mode opens everything."></button><button id="earthBtn" class="glass" style="pointer-events:auto">&#127757; Earth</button><button id="logBtn" class="glass" style="pointer-events:auto">&#128214; Story</button>
+  <button id="hangarBtn" class="glass" style="pointer-events:auto">&#128640; Hangar</button>
+ </div>
+</div>
+<aside class="glass panel" id="panel" aria-live="polite"></aside>
+<div class="glass legend"><b>How to read the map</b><span>Lit stars are spec points you have proven. Bigger and brighter means stronger evidence; zoom in to see G, S, B badges.</span><span>Faint dots: not proven yet</span><span style="color:var(--fade)">&#9711; Amber ring with a dark Shade: review overdue, forgetting is draining that star</span><span>The galaxy shows its true colours only where you have relit it</span><span>Sample student data. Real images: NASA Roman Space Telescope (NASA, STScI, Caltech/IPAC)</span></div>
+<div class="bottom">
+ <div class="glass replay"><b id="wk">Now: week 12</b><button id="playBtn" class="gold">&#9654; Replay my journey</button></div>
+ <nav class="glass dock" id="dock" aria-label="Branches"></nav>
+</div>
+<div class="glass toast" id="toast" role="status"><small id="tK"></small><b id="tT"></b><span id="tS"></span></div>
+<div class="story" id="story" role="dialog" aria-label="Story"><div class="glass card" id="storyCard"></div></div>
+<div class="earth" id="earth" role="dialog" aria-label="Launch from Earth"><canvas id="ec"></canvas>
+ <div class="glass eside" id="es"></div>
+ <div class="abort" id="abort" aria-live="assertive"></div>
+</div>
+<div class="hangar" id="hangar" role="dialog" aria-modal="true" aria-label="Hangar">
+ <div class="hwrap glass">
+  <div class="shipbox"><canvas id="shipCv" width="900" height="900" aria-label="Your spacecraft. Fitted parts are listed beside it."></canvas><div class="bplabs" id="bpLabs" aria-hidden="true"></div><div class="cinecnt" id="cineCnt" aria-hidden="true"></div><div class="cine" id="cineCard" role="status"></div></div>
+  <div class="hlist"><h2>Your ship: the Halcyon</h2><p class="sub">Core systems come from your skills. Every other part is unlocked by lighting stars: finish a sub-topic for its tech, relight a realm for its big module. Silver and Gold stars upgrade parts to Mk II and Mk III.</p><div id="mods"></div><div class="ups" id="ups"></div><div style="margin-top:16px"><button id="hClose">Back to the galaxy</button></div></div>
+ </div>
+</div>
