@@ -242,6 +242,8 @@ table.mini{border-collapse:collapse;font-size:.95rem}table.mini th,table.mini td
 .lvkey li b{display:inline-block;min-width:1.1em}
 .lvkey.tiny{margin-top:6px;display:block}.lvkey.tiny li{margin:2px 0}
 @media(max-width:820px){.crow .ratebtns.lv5 button{max-width:none}}
+.hday{font-size:.95rem;margin:16px 0 2px;color:var(--mut)}
+.hico{width:24px;text-align:center}
 </style></head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -349,7 +351,7 @@ let tT=0;function toast(h){const t=$("#toast");t.innerHTML=h;t.classList.add("sh
 const RM=()=>document.body.classList.contains("rm")?"&rm=1":"";
 const DEMO=w=>toast(`<b>In the real hub</b> this opens ${esc(w)}.`);
 /* ---------- navigation ---------- */
-const NAV=[["bridge","🛰","Bridge"],["chart","✦","Star chart"],["confidence","🙋","My confidence"],["sims","★","Simulations"],["skills","🚀","Skills and ship"],["tech","🛠","Ship upgrades"],["missions","📜","Past paper missions"],["codex","📖","Codex"],["sep"],["settings","⚙","Settings"],["teacher","👩‍🏫","Teacher view (demo)"]];
+const NAV=[["bridge","🛰","Bridge"],["chart","✦","Star chart"],["confidence","🙋","My confidence"],["history","📈","History"],["sims","★","Simulations"],["skills","🚀","Skills and ship"],["tech","🛠","Ship upgrades"],["missions","📜","Past paper missions"],["codex","📖","Codex"],["sep"],["settings","⚙","Settings"],["teacher","👩‍🏫","Teacher view (demo)"]];
 function navHTML(cur){const due=P.filter(isDue).length;return NAV.filter(n=>GAME||!["tech","codex"].includes(n[0])).map(n=>!GAME&&n[0]==="chart"?["chart","☰","Spec points"]:!GAME&&n[0]==="skills"?["skills","📐","Skills"]:!GAME&&n[0]==="bridge"?["bridge","🏠","Home"]:!GAME&&n[0]==="missions"?["missions","📜","Past papers"]:n).map(n=>n[0]==="sep"?`<div class="sep"></div>`:`<a class="nav" href="#${n[0]}" ${cur===n[0]?'aria-current="page"':""}><span class="ic" aria-hidden="true">${n[1]}</span>${n[2]}${n[0]==="bridge"&&due?`<span class="badge" aria-label="${due} stars need a visit">${due}</span>`:""}</a>`).join("")}
 function mobHTML(cur){const m=GAME?[["bridge","🛰","Bridge"],["chart","✦","Chart"],["sims","★","Sims"],["skills","🚀","Skills"]]:[["bridge","🏠","Home"],["chart","☰","Points"],["sims","🧪","Sims"],["skills","📐","Skills"]];const inMore=!m.some(x=>x[0]===cur);
  return m.map(n=>`<a href="#${n[0]}" ${cur===n[0]?'aria-current="page"':""}><span class="ic" aria-hidden="true">${n[1]}</span>${n[2]}</a>`).join("")+`<button id="moreBtn" ${inMore?'aria-current="page"':""} aria-haspopup="dialog"><span class="ic" aria-hidden="true">☰</span>More</button>`}
@@ -366,8 +368,8 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#cine").classList.contain
 $("#moreClose").onclick=()=>$("#more").classList.remove("open");
 $("#more").onclick=e=>{if(e.target.id==="more"||e.target.closest("a"))$("#more").classList.remove("open")};
 $("#modePill").onclick=()=>setGame(!GAME);
-function setGame(on){GAME=on;try{localStorage.setItem("lk-game",on?"on":"off")}catch(e){}toast(on?"<b>Story mode on.</b> Galaxy map, ship and rewards are back.":"<b>Story mode off.</b> A plain dashboard: the same results, no map, ship or rewards.");if(!on&&["tech","codex","replay"].includes(LAST))location.hash="#bridge";else rerender()}
-function setMode(m){MODE=m;try{localStorage.setItem("lk-mode",m)}catch(e){}toast(m==="story"?"<b>Story mode.</b> Topics open as your class reaches them.":"<b>Free mode.</b> Every topic, sim and mission is open. Stars still only light from your real results.");route()}
+function setGame(on){GAME=on;try{localStorage.setItem("lk-game",on?"on":"off")}catch(e){}if(!on&&["tech","codex","replay"].includes(LAST))location.hash="#bridge";else rerender()}
+function setMode(m){MODE=m;try{localStorage.setItem("lk-mode",m)}catch(e){}route()}
 addEventListener("message",e=>{if(!e.data)return;if(e.data.lk==="go")location.hash=e.data.to;if(e.data.lk==="caption")$("#live").textContent=e.data.text;if(e.data.lk==="close"&&$("#cine").classList.contains("open"))$("#cineClose").click()});
 /* ---------- views ---------- */
 const V={};
@@ -576,7 +578,7 @@ function plainWords(root){const W=[[/\b(\d+) of (\d+) stars lit\b/g,"$1 of $2 se
 function route(){const h=(location.hash||"#bridge").slice(1),m=h.match(/^([a-z]+)(?:-(.+))?$/)||["","bridge"];let v=m[1],arg=m[2];
  if(v==="chart"&&arg==="list"){CHART="list"}
  if(!V[v])v="bridge";if(!GAME&&["tech","codex","replay"].includes(v)){location.replace("#bridge");return}if(v==="realm"&&!(+arg>=1&&+arg<=8))arg="1";if(v==="star"&&!P.some(x=>x.id===arg))arg=P[0].id;if(v==="quest"&&!["quest"].includes(LAST))Q={step:-1,ans:[],picked:null};
- $("#view").innerHTML=V[v](arg);if(!GAME)plainWords($("#view"));LAST=v;chrome({realm:"chart",star:"chart",quiz:"chart",quest:"bridge",replay:"codex",paper:"missions",drill:"skills",lab:"sims"}[v]||v);bind();
+ $("#view").innerHTML=V[v](arg);if(!GAME)plainWords($("#view"));LAST=v;chrome({realm:"chart",history:"history",star:"chart",quiz:"chart",quest:"bridge",replay:"codex",paper:"missions",drill:"skills",lab:"sims"}[v]||v);bind();
  if(SCROLL)scrollTo(0,0);SCROLL=true;const h1=$("#view h1");if(h1&&FOCUS){h1.setAttribute("tabindex","-1");h1.focus({preventScroll:true})}FOCUS=true;
  document.title=(h1?h1.textContent+" · ":"")+"Lightkeeper"}
 let LAST="",SCROLL=true,FOCUS=false;
@@ -603,7 +605,7 @@ function bind(){
  document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{Q.picked=+b.dataset.o;Q.ans[Q.step]=Q.picked===QUEST[Q.step].a;SCROLL=false;FOCUS=false;route();const n=$("#qNext");if(n)n.focus()});
  const qn=$("#qNext");if(qn)qn.onclick=()=>{Q.step++;Q.picked=null;SCROLL=true;FOCUS=true;route();
   if(Q.step>=QUEST.length){const ids=[...new Set(QUEST.map(q=>q.id))];if(Q.ans.filter(Boolean).length>=3)WEEKN=3;ids.forEach(id=>{if(QUEST.every((q,k)=>q.id!==id||Q.ans[k])){const p=P.find(x=>x.id===id);p.next=30;p.gap=30;p.inf=100}});chrome("bridge");setTimeout(()=>{const s=document.querySelector(".shades");if(s)s.classList.add("won")},80)}};
- const qq=$("#qQuit");if(qq)qq.onclick=()=>{location.hash="#bridge";toast("<b>Progress saved.</b> Pick up the quest from your Today list.")};
+ const qq=$("#qQuit");if(qq)qq.onclick=()=>{location.hash="#bridge"};
  const qa=$("#qAgain");if(qa)qa.onclick=()=>{WEEKN=2;P.forEach(p=>{if(["P7.5","P7.11","P7.12","P7.13"].includes(p.id)){const o=LK0.find(x=>x.id===p.id);Object.assign(p,{next:o.next,gap:o.gap,inf:o.inf})}});Q={step:-1,ans:[],picked:null};rerender()};
 }
 const LK0=JSON.parse(JSON.stringify(P));
@@ -630,8 +632,8 @@ Object.keys(DS.res).forEach(id=>{const p=pt(id);if(p)DS.res[id].forEach(([s,v])=
 Object.keys(DS.sk).forEach(k=>{const s=SK.find(x=>x.k===k);if(s)s.v=DS.sk[k]});
 Object.keys(DS.sim).forEach(n=>{const s=SIMS.find(x=>x.n===n);if(s){Object.assign(s,DS.sim[n])}});SIMTOT=SIMS.reduce((a,s)=>a+simStars(s),0);
 function setRating(id,r){const p=pt(id);if(!p)return;const h=DS.rat[id]=DS.rat[id]||[];if(h.length&&h[h.length-1][0]===0)h.pop();if(!h.length||h[h.length-1][1]!==r)h.push([0,r]);p.lv=r;p.r=LV[r][2];dsSave()}
-function rateCtl(p,compact){const off=fog(p.t-1);return `<div class="ratebtns lv5${compact?" cmp":""}" role="radiogroup" aria-label="How confident are you about ${p.id}?">${[1,2,3,4,5].map(k=>{const b=LV[k][2];return `<button role="radio" aria-checked="${p.lv===k}" data-rate="${p.id}" data-v="${k}" class="${RT[b][2]}" title="${LV[k][0]}" aria-label="${k}: ${LV[k][0]}" ${off?"disabled":""}><span aria-hidden="true">${k}</span></button>`}).join("")}</div>${compact?"":`<p class="small lvnow" style="margin-top:8px">${p.lv?`<b class="${RT[LV[p.lv][2]][2]}">${p.lv}</b> = ${LV[p.lv][0]}`:"Not rated yet."}</p><ol class="lvkey tiny">${[1,2,3,4,5].map(k=>`<li><b class="${RT[LV[k][2]][2]}">${k}</b> ${LV[k][0]}</li>`).join("")}</ol>`}`}
-function rateHist(p){const h=rHist(p);if(!h.length)return `<p class="tiny" style="margin-top:6px">No ratings yet.</p>`;return `<p class="tiny rhist" style="margin-top:6px">Your ratings: ${h.map(([d,k])=>`<b class="${RT[LV[k][2]][2]}" title="${LV[k][0]}">${k}</b> <span class="mut">${d===0?"today":day(d).replace(/^\w+ /,"")}</span>`).join(' <span aria-hidden="true">→</span> ')}</p>`}
+function rateCtl(p,compact){const off=fog(p.t-1);return `<div class="ratebtns lv5${compact?" cmp":""}" role="radiogroup" aria-label="How confident are you about ${p.id}?">${[1,2,3,4,5].map(k=>{const b=LV[k][2];return `<button role="radio" aria-checked="${p.lv===k}" data-rate="${p.id}" data-v="${k}" class="${RT[b][2]}" title="${LV[k][0]}" aria-label="${k}: ${LV[k][0]}" ${off?"disabled":""}><span aria-hidden="true">${k}</span></button>`}).join("")}</div>${compact?"":`<p class="small lvnow" style="margin-top:8px"><span class="tiny mut savenote" id="saveNote" role="status" style="float:right"></span>${p.lv?`<b class="${RT[LV[p.lv][2]][2]}">${p.lv}</b> = ${LV[p.lv][0]}`:"Not rated yet."}</p><ol class="lvkey tiny">${[1,2,3,4,5].map(k=>`<li><b class="${RT[LV[k][2]][2]}">${k}</b> ${LV[k][0]}</li>`).join("")}</ol>`}`}
+function rateHist(p){const h=rHist(p);if(!h.length)return `<p class="tiny" style="margin-top:6px">No ratings yet.</p>`;return `<p class="tiny rhist" style="margin-top:6px"><a href="#history-${p.t}" style="float:right">History</a>Your ratings: ${h.map(([d,k])=>`<b class="${RT[LV[k][2]][2]}" title="${LV[k][0]}">${k}</b> <span class="mut">${d===0?"today":day(d).replace(/^\w+ /,"")}</span>`).join(' <span aria-hidden="true">→</span> ')}</p>`}
 
 /* My confidence: rate a whole topic quickly */
 let CF="all";
@@ -646,7 +648,7 @@ V.confidence=(arg)=>{const t=+arg>=1&&+arg<=8?+arg:4,pts=byT(t),off=fog(t-1);
  <div class="panel" style="margin-top:12px"><div class="row" style="flex-wrap:wrap;gap:10px"><h2 class="grow">${R[t-1].n}</h2>
   <span class="small" id="cfSum">${[1,2,3,4,5].map(k=>`<span class="rate"><b class="${RT[LV[k][2]][2]}">${k}</b>: ${cnt(k)}</span>`).join(" ")} <span class="rate r-n"><span aria-hidden="true">○</span>${cnt(null)} not rated</span></span></div>
   <ol class="lvkey small">${[1,2,3,4,5].map(k=>`<li><b class="${RT[LV[k][2]][2]}">${k}</b> ${LV[k][0]}</li>`).join("")}</ol>
-  <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px" role="group" aria-label="Show">${[["all","All "+pts.length],["none","Not rated"],["mm","Doesn't match my results"]].map(([k,l])=>`<button class="chip" data-cf="${k}" aria-pressed="${CF===k}">${l}</button>`).join("")}</div>
+  <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px" role="group" aria-label="Show">${[["all","All "+pts.length],["none","Not rated"],["mm","Doesn't match my results"]].map(([k,l])=>`<button class="chip" data-cf="${k}" aria-pressed="${CF===k}">${l}</button>`).join("")}<span class="tiny mut savenote" id="saveNote" role="status" style="margin-left:auto"></span><a class="small" href="#history-${t}">See history</a></div>
   ${off?`<p class="small" style="margin-top:12px">○ Your class hasn't started this topic yet. You can rate it once it opens.</p>`:""}
   <div class="clist">${L.length?L.map(cfRow).join(""):`<p class="small mut" style="padding:14px 0">Nothing to show here. ${CF==="none"?"You've rated every spec point in this topic.":"Your ratings match your results."}</p>`}</div></div>`};
 
@@ -781,12 +783,35 @@ function practiseBtns(p){const sim=SIMS.filter(s=>s.t===p.t)[0],pk=PAPERS.findIn
  <button style="width:100%" id="resBtn" aria-expanded="false" aria-controls="resList">📚 Resources</button>
  <ul class="tl" id="resList" hidden><li><span aria-hidden="true">📄</span><span class="grow">Revision notes: ${esc(R[p.t-1].n)}<br><span class="tiny">Google Doc from your teacher</span></span><button class="small" data-demo="the revision notes">Open</button></li><li><span aria-hidden="true">▶</span><span class="grow">Video: worked example<br><span class="tiny">6 minutes</span></span><button class="small" data-demo="the video">Open</button></li><li><span aria-hidden="true">🧩</span><span class="grow">Practice worksheet with answers<br><span class="tiny">PDF</span></span><button class="small" data-demo="the worksheet">Open</button></li></ul></div>`}
 
+
+/* ---------- history: how confidence and results have changed ---------- */
+let HF="all";
+function confSeries(pts){const out=[];for(let d=-84;d<=0;d+=7){let sum=0,n=0;pts.forEach(p=>{const h=rHist(p).filter(([x])=>x<=d);if(h.length){sum+=h[h.length-1][1];n++}});out.push([d,n?sum/n:null,n])}return out}
+function evSeries(pts){const out=[];for(let d=-84;d<=0;d+=7){let sum=0,n=0;pts.forEach(p=>{const h=p.h.filter(([a])=>-a<=d).map(([a,s,v])=>[a+d,s,v]);if(h.length){sum+=evOf(h);n++}});out.push([d,n?sum/n:null])}return out}
+function histChart(pts){const W=640,H=220,L=40,Rr=46,T=14,B=30,cs=confSeries(pts),es=evSeries(pts),X=d=>L+(d+84)/84*(W-L-Rr),Y=v=>T+(5-v)/4*(H-T-B),Ye=v=>T+(100-v)/100*(H-T-B);
+ let g="";for(let v=1;v<=5;v++)g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.08)"/><text x="${L-8}" y="${Y(v)+4}" fill="#c9d0ee" font-size="12" text-anchor="end">${v}</text>`;
+ for(let v=0;v<=100;v+=25)g+=`<text x="${W-Rr+8}" y="${Ye(v)+4}" fill="#8d97bf" font-size="11">${v}%</text>`;
+ cs.forEach(([d],i)=>{if(i%2===0)g+=`<text x="${X(d)}" y="${H-10}" fill="#9aa3c7" font-size="11" text-anchor="middle">${d===0?"Today":day(d).replace(/^\w+ /,"")}</text>`});
+ const line=(ser,y,col,dash)=>{const pts2=ser.filter(x=>x[1]!=null);return pts2.length?`<polyline fill="none" stroke="${col}" stroke-width="2.5" ${dash?'stroke-dasharray="5 5"':""} points="${pts2.map(([d,v])=>X(d).toFixed(1)+","+y(v).toFixed(1)).join(" ")}"/>${pts2.map(([d,v])=>`<circle cx="${X(d)}" cy="${y(v)}" r="${dash?2.5:4}" fill="${col}"/>`).join("")}`:""};
+ const last=cs.filter(x=>x[1]!=null).pop(),first=cs.find(x=>x[1]!=null),le=es.filter(x=>x[1]!=null).pop();
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Average confidence ${first?"went from "+first[1].toFixed(1)+" to "+last[1].toFixed(1):"has no ratings yet"} over 12 weeks. Average result ${le?"is now "+Math.round(le[1])+"%":"not available"}.">${g}${line(es,Ye,"#5ec8ff",1)}${line(cs,Y,"#f5b301")}</svg>
+ <p class="tiny" style="margin-top:4px"><b style="color:var(--gold)">━ Your confidence</b> (average level, left scale) · <b style="color:var(--sky)">┅ Your results</b> (average evidence, right scale)</p>`}
+function histEvents(pts){const ev=[];pts.forEach(p=>{const h=rHist(p);h.forEach(([d,v],i)=>ev.push({d,kind:"r",p,v,was:i?h[i-1][1]:null}));p.h.forEach(([a,src,v])=>ev.push({d:-a,kind:"x",p,v,src}))});return ev.filter(e=>e.d>=-42).sort((a,b)=>b.d-a.d)}
+V.history=(arg)=>{const t=+arg>=1&&+arg<=8?+arg:0,pts=t?byT(t):P,ev=histEvents(pts).filter(e=>HF==="all"||e.kind===HF);const days=[...new Set(ev.map(e=>e.d))];
+ const SRCN={quiz:"Quiz","past paper":"Past paper",exam:"Exam",simulation:"Sim",activity:"Activity",skill:"Skill"};
+ return `<h1>History</h1><p class="mut" style="max-width:70ch">How your confidence and your results have changed. Ratings are saved once a day, and only when they change.</p>
+ <div class="tabs" role="tablist" aria-label="Topic"><a role="tab" href="#history" aria-selected="${!t}">All topics</a>${R.map((r,i)=>`<a role="tab" href="#history-${i+1}" aria-selected="${i+1===t}">${r.short}</a>`).join("")}</div>
+ <div class="grid" style="margin-top:12px"><section class="panel s12"><h2>${t?R[t-1].n:"All topics"}: the last 12 weeks</h2>${histChart(pts)}</section>
+ <section class="panel s12"><div class="row" style="flex-wrap:wrap;gap:8px"><h2 class="grow">What changed</h2><div class="row" style="gap:8px" role="group" aria-label="Show">${[["all","Everything"],["r","Confidence"],["x","Results"]].map(([k,l])=>`<button class="chip" data-hf="${k}" aria-pressed="${HF===k}">${l}</button>`).join("")}</div></div>
+ ${days.length?days.map(d=>`<h3 class="hday">${d===0?"Today":day(d)}</h3><ul class="tl">${ev.filter(e=>e.d===d).map(e=>e.kind==="r"?`<li><span class="hico" aria-hidden="true">🙋</span><span class="grow"><a href="#star-${e.p.id}">${e.p.id}</a> <span data-keep>${esc(e.p.k)}</span><br><span class="tiny">Confidence ${e.was?`<b class="${RT[LV[e.was][2]][2]}">${e.was}</b> → `:"first rating: "}<b class="${RT[LV[e.v][2]][2]}">${e.v}</b> (${LV[e.v][0]})</span></span>${e.was?`<b aria-label="${e.v>e.was?"up":"down"}">${e.v>e.was?"↑":"↓"}</b>`:""}</li>`:`<li><span class="hico" aria-hidden="true">${{quiz:"✎",simulation:"🧪","past paper":"📜",activity:"🧩",exam:"🏁",skill:"📐"}[e.src]||"•"}</span><span class="grow"><a href="#star-${e.p.id}">${e.p.id}</a> <span data-keep>${esc(e.p.k)}</span><br><span class="tiny">${SRCN[e.src]||e.src} result</span></span><b>${e.v}%</b></li>`).join("")}</ul>`).join(""):`<p class="small mut" style="margin-top:10px">Nothing in the last 6 weeks.</p>`}
+ <p class="tiny" style="margin-top:10px">Shows the last 6 weeks. Each spec point page has its full history.</p></section></div>`};
 /* ---------- events ---------- */
 function bindDemo(){
+ document.querySelectorAll("[data-hf]").forEach(b=>b.onclick=()=>{HF=b.dataset.hf;SCROLL=false;FOCUS=false;route()});
  document.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{const id=b.dataset.rate,p=pt(id),was=p.lv;setRating(id,+b.dataset.v);
   const row=$("#cr-"+id.replace(".","_"));if(row){const fresh=document.createElement("div");fresh.innerHTML=cfRow(p);row.replaceWith(fresh.firstChild);const sum=$("#cfSum");if(sum){const t=document.createElement("div");t.innerHTML=V.confidence(String(p.t));const ns=t.querySelector("#cfSum");if(ns)sum.innerHTML=ns.innerHTML}bindDemo();const nb=document.querySelector(`#cr-${id.replace(".","_")} [data-v="${b.dataset.v}"]`);if(nb)nb.focus()}
   else{SCROLL=false;FOCUS=false;route();const nb=document.querySelector(`[data-rate="${id}"][data-v="${b.dataset.v}"]`);if(nb)nb.focus()}
-  toast(`<b>Saved: ${b.dataset.v} · ${LV[b.dataset.v][0]}</b> for ${id}${was&&was!==+b.dataset.v?` (was ${was} · ${LV[was][1].toLowerCase()})`:""}. Saved once a day: today's last choice is the one kept.`)});
+  const sn=$("#saveNote");if(sn)sn.textContent=`✓ Saved: ${id} is now ${b.dataset.v}`});
  document.querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>{CF=b.dataset.cf;SCROLL=false;FOCUS=false;route()});
  document.querySelectorAll("[data-ro]").forEach(b=>b.onclick=()=>{runCheck(+b.dataset.ro);SCROLL=false;FOCUS=false;route();const n=$("#rNext");if(n)n.focus()});
  const rf=$("#rForm");if(rf){const inp=$("#rIn");if(!RUN.done&&FOCUS!==false)setTimeout(()=>inp.focus({preventScroll:true}),0);rf.onsubmit=e=>{e.preventDefault();if(RUN.done)return;if(!inp.value.trim()){inp.focus();toast("Type an answer first. Having a go helps you remember, even if it's wrong.");return}runCheck(inp.value);SCROLL=false;FOCUS=false;route();const n=$("#rNext");if(n)n.focus()}}

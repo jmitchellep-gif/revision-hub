@@ -79,7 +79,7 @@ let tT=0;function toast(h){const t=$("#toast");t.innerHTML=h;t.classList.add("sh
 const RM=()=>document.body.classList.contains("rm")?"&rm=1":"";
 const DEMO=w=>toast(`<b>In the real hub</b> this opens ${esc(w)}.`);
 /* ---------- navigation ---------- */
-const NAV=[["bridge","🛰","Bridge"],["chart","✦","Star chart"],["confidence","🙋","My confidence"],["sims","★","Simulations"],["skills","🚀","Skills and ship"],["tech","🛠","Ship upgrades"],["missions","📜","Past paper missions"],["codex","📖","Codex"],["sep"],["settings","⚙","Settings"],["teacher","👩‍🏫","Teacher view (demo)"]];
+const NAV=[["bridge","🛰","Bridge"],["chart","✦","Star chart"],["confidence","🙋","My confidence"],["history","📈","History"],["sims","★","Simulations"],["skills","🚀","Skills and ship"],["tech","🛠","Ship upgrades"],["missions","📜","Past paper missions"],["codex","📖","Codex"],["sep"],["settings","⚙","Settings"],["teacher","👩‍🏫","Teacher view (demo)"]];
 function navHTML(cur){const due=P.filter(isDue).length;return NAV.filter(n=>GAME||!["tech","codex"].includes(n[0])).map(n=>!GAME&&n[0]==="chart"?["chart","☰","Spec points"]:!GAME&&n[0]==="skills"?["skills","📐","Skills"]:!GAME&&n[0]==="bridge"?["bridge","🏠","Home"]:!GAME&&n[0]==="missions"?["missions","📜","Past papers"]:n).map(n=>n[0]==="sep"?`<div class="sep"></div>`:`<a class="nav" href="#${n[0]}" ${cur===n[0]?'aria-current="page"':""}><span class="ic" aria-hidden="true">${n[1]}</span>${n[2]}${n[0]==="bridge"&&due?`<span class="badge" aria-label="${due} stars need a visit">${due}</span>`:""}</a>`).join("")}
 function mobHTML(cur){const m=GAME?[["bridge","🛰","Bridge"],["chart","✦","Chart"],["sims","★","Sims"],["skills","🚀","Skills"]]:[["bridge","🏠","Home"],["chart","☰","Points"],["sims","🧪","Sims"],["skills","📐","Skills"]];const inMore=!m.some(x=>x[0]===cur);
  return m.map(n=>`<a href="#${n[0]}" ${cur===n[0]?'aria-current="page"':""}><span class="ic" aria-hidden="true">${n[1]}</span>${n[2]}</a>`).join("")+`<button id="moreBtn" ${inMore?'aria-current="page"':""} aria-haspopup="dialog"><span class="ic" aria-hidden="true">☰</span>More</button>`}
@@ -96,8 +96,8 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#cine").classList.contain
 $("#moreClose").onclick=()=>$("#more").classList.remove("open");
 $("#more").onclick=e=>{if(e.target.id==="more"||e.target.closest("a"))$("#more").classList.remove("open")};
 $("#modePill").onclick=()=>setGame(!GAME);
-function setGame(on){GAME=on;try{localStorage.setItem("lk-game",on?"on":"off")}catch(e){}toast(on?"<b>Story mode on.</b> Galaxy map, ship and rewards are back.":"<b>Story mode off.</b> A plain dashboard: the same results, no map, ship or rewards.");if(!on&&["tech","codex","replay"].includes(LAST))location.hash="#bridge";else rerender()}
-function setMode(m){MODE=m;try{localStorage.setItem("lk-mode",m)}catch(e){}toast(m==="story"?"<b>Story mode.</b> Topics open as your class reaches them.":"<b>Free mode.</b> Every topic, sim and mission is open. Stars still only light from your real results.");route()}
+function setGame(on){GAME=on;try{localStorage.setItem("lk-game",on?"on":"off")}catch(e){}if(!on&&["tech","codex","replay"].includes(LAST))location.hash="#bridge";else rerender()}
+function setMode(m){MODE=m;try{localStorage.setItem("lk-mode",m)}catch(e){}route()}
 addEventListener("message",e=>{if(!e.data)return;if(e.data.lk==="go")location.hash=e.data.to;if(e.data.lk==="caption")$("#live").textContent=e.data.text;if(e.data.lk==="close"&&$("#cine").classList.contains("open"))$("#cineClose").click()});
 /* ---------- views ---------- */
 const V={};
@@ -306,7 +306,7 @@ function plainWords(root){const W=[[/\b(\d+) of (\d+) stars lit\b/g,"$1 of $2 se
 function route(){const h=(location.hash||"#bridge").slice(1),m=h.match(/^([a-z]+)(?:-(.+))?$/)||["","bridge"];let v=m[1],arg=m[2];
  if(v==="chart"&&arg==="list"){CHART="list"}
  if(!V[v])v="bridge";if(!GAME&&["tech","codex","replay"].includes(v)){location.replace("#bridge");return}if(v==="realm"&&!(+arg>=1&&+arg<=8))arg="1";if(v==="star"&&!P.some(x=>x.id===arg))arg=P[0].id;if(v==="quest"&&!["quest"].includes(LAST))Q={step:-1,ans:[],picked:null};
- $("#view").innerHTML=V[v](arg);if(!GAME)plainWords($("#view"));LAST=v;chrome({realm:"chart",star:"chart",quiz:"chart",quest:"bridge",replay:"codex",paper:"missions",drill:"skills",lab:"sims"}[v]||v);bind();
+ $("#view").innerHTML=V[v](arg);if(!GAME)plainWords($("#view"));LAST=v;chrome({realm:"chart",history:"history",star:"chart",quiz:"chart",quest:"bridge",replay:"codex",paper:"missions",drill:"skills",lab:"sims"}[v]||v);bind();
  if(SCROLL)scrollTo(0,0);SCROLL=true;const h1=$("#view h1");if(h1&&FOCUS){h1.setAttribute("tabindex","-1");h1.focus({preventScroll:true})}FOCUS=true;
  document.title=(h1?h1.textContent+" · ":"")+"Lightkeeper"}
 let LAST="",SCROLL=true,FOCUS=false;
@@ -333,7 +333,7 @@ function bind(){
  document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{Q.picked=+b.dataset.o;Q.ans[Q.step]=Q.picked===QUEST[Q.step].a;SCROLL=false;FOCUS=false;route();const n=$("#qNext");if(n)n.focus()});
  const qn=$("#qNext");if(qn)qn.onclick=()=>{Q.step++;Q.picked=null;SCROLL=true;FOCUS=true;route();
   if(Q.step>=QUEST.length){const ids=[...new Set(QUEST.map(q=>q.id))];if(Q.ans.filter(Boolean).length>=3)WEEKN=3;ids.forEach(id=>{if(QUEST.every((q,k)=>q.id!==id||Q.ans[k])){const p=P.find(x=>x.id===id);p.next=30;p.gap=30;p.inf=100}});chrome("bridge");setTimeout(()=>{const s=document.querySelector(".shades");if(s)s.classList.add("won")},80)}};
- const qq=$("#qQuit");if(qq)qq.onclick=()=>{location.hash="#bridge";toast("<b>Progress saved.</b> Pick up the quest from your Today list.")};
+ const qq=$("#qQuit");if(qq)qq.onclick=()=>{location.hash="#bridge"};
  const qa=$("#qAgain");if(qa)qa.onclick=()=>{WEEKN=2;P.forEach(p=>{if(["P7.5","P7.11","P7.12","P7.13"].includes(p.id)){const o=LK0.find(x=>x.id===p.id);Object.assign(p,{next:o.next,gap:o.gap,inf:o.inf})}});Q={step:-1,ans:[],picked:null};rerender()};
 }
 const LK0=JSON.parse(JSON.stringify(P));
