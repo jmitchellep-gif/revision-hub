@@ -37,16 +37,14 @@ if(window.LK){SYS.forEach((s,i)=>{const P=LK.points.filter(p=>p.t===i+1),names=[
  const lit=P.filter(p=>tierOf(p)!=="o");if(lit.length)s.inf=Math.round(lit.reduce((a,p)=>a+p.inf,0)/lit.length);s.fading=P.some(p=>p.next<0&&tierOf(p)!=="o")?1:0})}
 // ---------- build the galaxy ----------
 const NODES=[],DUST=[];
-const TILT=innerHeight>innerWidth*1.02?.9:.6,PITCH=.30,R0=165;
-const armXY=(k,th,off)=>{const r=R0*Math.exp(PITCH*th)+(off||0),f=k*Math.PI/2+th-Math.PI*.62;return [Math.cos(f)*r,Math.sin(f)*r*TILT]};
-const armP=(i,t)=>{const k=i%4,[a,b]=i<4?[.30*Math.PI,1.10*Math.PI]:[1.10*Math.PI,1.95*Math.PI];return armXY(k,a+(b-a)*t)};
+const armP=(i,t)=>{const a=i*Math.PI/4-Math.PI/2+.2+t*.75,r=150+t*880;return [Math.cos(a)*r,Math.sin(a)*r*.72]};
 SYS.forEach((s,i)=>{const nS=s.pl.length;s.trunk=[];for(let t=0;t<=1.0001;t+=.02)s.trunk.push(armP(i,t));s.capX=armP(i,1)[0];s.capY=armP(i,1)[1];s.nodes=[];
- s.pl.forEach((p,j)=>{const span=.84/nS,tj0=.08+j*span,tj=tj0+span*.5;
-  const tiers=[];if(s.pts)s.pts[j].forEach(q=>tiers.push(tierOf(q)));else{const mix={g:[.7,.92,1],s:[.25,.72,.92],b:[0,.12,.62],o:[0,0,0]}[p[1]];for(let k=0;k<p[2];k++){const v=rnd();tiers.push(v<mix[0]?"g":v<mix[1]?"s":v<mix[2]?"b":"o")}tiers.sort((a,b)=>RANK[a]-RANK[b])}
-  let last=armP(i,tj0);
-  for(let k=0;k<p[2];k++){const u=(k+.5)/p[2],t=tj0+span*.86*u,[bx,by]=armP(i,t),[ax,ay]=armP(i,t+.004),L=Math.hypot(ax-bx,ay-by)||1,nx=-(ay-by)/L,ny=(ax-bx)/L,off=(k%2?1:-1)*(10+((k*37+j*11)%26))*(1+Math.hypot(bx,by)/900);
-   const x=bx+nx*off,y=by+ny*off*.9;const q=s.pts?s.pts[j][k]:null;const n={arm:i,j,tj:t,x,y,t:tiers[k],px:last[0],py:last[1],due:!!(q&&q.next<0&&tiers[k]!=="o"),id:q?q.id:"",week:99};last=[x,y];s.nodes.push(n);NODES.push(n);
-   for(let d=0;d<10;d++){const a=rnd()*6.28,r=rnd()*55;DUST.push([x+Math.cos(a)*r,y+Math.sin(a)*r*.8,rnd()*1.8+.4,rnd(),n])}}});
+ s.pl.forEach((p,j)=>{const tj=.2+j*(.62/nS)+.06,[bx,by]=armP(i,tj),[ax,ay]=armP(i,tj+.01),ta=Math.atan2(ay-by,ax-bx),side=j%2?1:-1,dir=ta+side*.62;
+  const mix={g:[.7,.92,1],s:[.25,.72,.92],b:[0,.12,.62],o:[0,0,0]}[p[1]],tiers=[];if(s.pts)s.pts[j].forEach(q=>tiers.push(tierOf(q)));else{for(let k=0;k<p[2];k++){const v=rnd();tiers.push(v<mix[0]?"g":v<mix[1]?"s":v<mix[2]?"b":"o")}tiers.sort((a,b)=>RANK[a]-RANK[b])}
+  const tw=p[2]>7?2:1,last=[[bx,by],[bx,by]];
+  for(let k=0;k<p[2];k++){const w=k%tw,step=Math.floor(k/tw),along=40+step*33,ang=dir+(tw>1?(w?.22:-.22):0)+along*.0012*side+(rnd()-.5)*.12;
+   const x=bx+Math.cos(ang)*along,y=by+Math.sin(ang)*along*.9;const q=s.pts?s.pts[j][k]:null;const n={arm:i,j,tj,x,y,t:tiers[k],px:last[w][0],py:last[w][1],due:!!(q&&q.next<0&&tiers[k]!=="o"),id:q?q.id:"",week:99};last[w]=[x,y];s.nodes.push(n);NODES.push(n);
+   for(let d=0;d<12;d++){const a=rnd()*6.28,r=rnd()*70;DUST.push([x+Math.cos(a)*r,y+Math.sin(a)*r*.85,rnd()*1.8+.4,rnd(),n])}}});
  for(let d=0;d<260;d++){const t=rnd(),[x,y]=armP(i,t),a=rnd()*6.28,r=rnd()*80;let near=null,bd=1e9;s.nodes.forEach(n=>{const q=Math.hypot(n.x-x,n.y-y);if(q<bd){bd=q;near=n}});DUST.push([x+Math.cos(a)*r,y+Math.sin(a)*r,rnd()*1.6+.3,rnd(),bd<160?near:null])}
  // weeks the light arrived (sample history)
  const lit=s.nodes.filter(n=>n.t!=="o").sort((a,b)=>Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y));lit.forEach((n,r)=>n.week=s.start+(r/Math.max(1,lit.length))*(11.6-s.start));
@@ -61,7 +59,7 @@ const cv=document.getElementById("sky"),cx=cv.getContext("2d");let W=0,H=0,baseZ
 const cam={x:0,y:0,z:1,tx:0,ty:0,tz:1};let sel=-1;
 function makeNebula(){neb=document.createElement("canvas");const w=neb.width=1600,h=neb.height=1100,c=neb.getContext("2d");c.fillStyle="#020309";c.fillRect(0,0,w,h);c.globalCompositeOperation="lighter";
  const cols=["rgba(70,50,170,","rgba(30,90,190,","rgba(150,50,130,","rgba(30,140,170,"];for(let i=0;i<60;i++){const x=rnd()*w,y=rnd()*h,rr=90+rnd()*360,col=cols[i%4],g=c.createRadialGradient(x,y,0,x,y,rr);g.addColorStop(0,col+(.03+rnd()*.06)+")");g.addColorStop(1,col+"0)");c.fillStyle=g;c.fillRect(x-rr,y-rr,rr*2,rr*2)}}
-function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);baseZ=Math.min(W/(W<700?1750:2250),(H-(EMBED?140:210))/1450);if(sel<0){cam.tx=W>900?-60:0;cam.ty=W>700?-10:(EMBED?-30:-60);cam.tz=baseZ}else focus(sel)}
+function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);baseZ=Math.min(W/(W<700?(EMBED?3500:2650):2250),(H-(EMBED?140:210))/1650);if(sel<0){cam.tx=W>900?-60:0;cam.ty=W>700?-10:(EMBED?-30:-60);cam.tz=baseZ}else focus(sel)}
 const sx=x=>(x-cam.x)*cam.z+W/2,sy=y=>(y-cam.y)*cam.z+H/2;
 function glow(x,y,r,col){if(r<=0)return;const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,"rgba(0,0,0,0)");cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
 // ---------- time and state ----------
@@ -69,6 +67,11 @@ let BAND=(location.search.match(/[?&]band=(\w+)/)||[0,"vis"])[1];addEventListene
 let WEEK=12,playing=false,T=0,last=performance.now();const fx=[],trail=[];let shipHome=1,warp=null,shipPos=[0,0];
 const isLit=n=>n.t!=="o"&&n.week<=WEEK;const capLit=s=>s.capWeek<=WEEK;
 function litT(s){let m=0;s.nodes.forEach(n=>{if(isLit(n))m=Math.max(m,n.tj)});return capLit(s)?1:m}
+/* the explored universe: each open branch is charted a little beyond its last lit star; the rest stays dark until you get there */
+const SCOUT=.2;let INTRO=false,SNAP=false;
+function reach(s){if(fog(s)||s.start>WEEK)return 0;const lt=litT(s);return Math.min(1,Math.max(lt,.06)+SCOUT)}
+function extent(){let mx=430,my=330;SYS.forEach(s=>{const r=reach(s);for(let t=0;t<=r+.001;t+=.05){const [x,y]=armP(s.id,t);mx=Math.max(mx,Math.abs(x)+170);my=Math.max(my,Math.abs(y)+150)}});return [mx,my]}
+const dc=document.createElement("canvas"),dctx=dc.getContext("2d"),mc=document.createElement("canvas"),mctx=mc.getContext("2d");
 function frontier(s){const f=s.nodes.find(n=>!isLit(n));return f||{x:s.capX,y:s.capY}}
 function burst(x,y,col,big){fx.push({x,y,col,big,t:0})}
 let tTimer=0;function toast(k,a,b){document.getElementById("tK").textContent=k;document.getElementById("tT").textContent=a;document.getElementById("tS").textContent=b;const t=document.getElementById("toast");t.classList.add("show");clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove("show"),3600)}
@@ -81,37 +84,24 @@ function chapter(){const conq=SYS.filter(s=>capLit(s)).length,cur=(WEEK>=11.9?SY
 const GX=1250,GY=950;let gBright=null,gDim=null;
 function gauss(){return (rnd()+rnd()+rnd()-1.5)/1.5}
 function makeGalaxy(){const c0=document.createElement("canvas");c0.width=GX*2;c0.height=GY*2;const c=c0.getContext("2d");c.translate(GX,GY);
- const E=(x,y,rx,ry,stops,rot)=>{c.save();c.translate(x,y);if(rot)c.rotate(rot);c.scale(1,ry/rx);const g=c.createRadialGradient(0,0,0,0,0,rx);stops.forEach(([o,col])=>g.addColorStop(o,col));c.fillStyle=g;c.beginPath();c.arc(0,0,rx,0,7);c.fill();c.restore()};
- const blob=(x,y,r,col)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
- const W4=[1,.55,1,.55];
- // faint outer halo and the warm-to-cool disk
- E(0,0,1240,1240*TILT,[[0,"rgba(120,130,170,.10)"],[1,"rgba(0,0,0,0)"]]);
+ // disk haze
+ let g=c.createRadialGradient(0,0,0,0,0,1150);g.addColorStop(0,"rgba(255,236,200,.35)");g.addColorStop(.25,"rgba(200,200,230,.10)");g.addColorStop(1,"rgba(0,0,0,0)");c.save();c.scale(1,.72);c.fillStyle=g;c.beginPath();c.arc(0,0,1150,0,7);c.fill();c.restore();
  c.globalCompositeOperation="lighter";
- E(0,0,900,900*TILT,[[0,"rgba(255,230,190,.30)"],[.25,"rgba(220,200,190,.12)"],[.6,"rgba(140,160,220,.05)"],[1,"rgba(0,0,0,0)"]]);
- // old disk stars, thinning outward
- for(let k=0;k<26000;k++){const a=rnd()*6.28,r=-Math.log(1-rnd()*.995)*240;if(r>1150)continue;const v=rnd();c.fillStyle=`rgba(255,${200+v*45|0},${150+v*70|0},${.10+rnd()*.30})`;c.fillRect(Math.cos(a)*r,Math.sin(a)*r*TILT,1,1)}
- // spiral arms: blue haze, young stars, bright clusters
- for(let k=0;k<4;k++){const w=W4[k];
-  for(let th=.05*Math.PI;th<2.15*Math.PI;th+=.025){const [x,y]=armXY(k,th),r=Math.hypot(x,y/TILT);blob(x,y,30+r*.10,`rgba(130,165,255,${.045*w})`)}
-  for(let q=0;q<Math.round(7000*w);q++){const th=.05*Math.PI+Math.pow(rnd(),.9)*2.1*Math.PI,base=R0*Math.exp(PITCH*th),sp=10+base*.06,[x,y]=armXY(k,th,gauss()*sp*1.3);const v=rnd();c.fillStyle=v<.55?`rgba(175,200,255,${.25+rnd()*.55})`:v<.88?`rgba(245,248,255,${.3+rnd()*.6})`:`rgba(255,215,170,${.3+rnd()*.4})`;const s=rnd()<.04?2.2:rnd()<.2?1.5:1;c.fillRect(x+gauss()*sp*.4,y+gauss()*sp*.3,s,s)}
-  for(let q=0;q<Math.round(26*w);q++){const th=(.25+rnd()*1.85)*Math.PI,base=R0*Math.exp(PITCH*th),[x,y]=armXY(k,th,gauss()*base*.04);blob(x,y,8+rnd()*10,"rgba(200,225,255,.35)");for(let z=0;z<14;z++)c.fillRect(x+gauss()*6,y+gauss()*5,1.3,1.3)}}
- // bar and bulge
- E(0,0,330,140,[[0,"rgba(255,235,205,.55)"],[.3,"rgba(255,210,150,.30)"],[.7,"rgba(255,185,120,.12)"],[1,"rgba(0,0,0,0)"]],-.35);
- E(0,0,170,170*.8,[[0,"rgba(255,252,240,.9)"],[.12,"rgba(255,240,205,.6)"],[.45,"rgba(255,205,145,.22)"],[1,"rgba(0,0,0,0)"]]);
- for(let k=0;k<7000;k++){const r=Math.abs(gauss())*230,a=rnd()*6.28;c.fillStyle=`rgba(255,${205+rnd()*45|0},${150+rnd()*40|0},${.15+rnd()*.4})`;c.fillRect(Math.cos(a)*r,Math.sin(a)*r*.62,1,1)}
- // bloom: soft light spill around everything bright
- c.globalCompositeOperation="source-over";const bl=document.createElement("canvas");bl.width=c0.width/4;bl.height=c0.height/4;const b=bl.getContext("2d");b.drawImage(c0,0,0,bl.width,bl.height);
- c.globalCompositeOperation="lighter";c.save();c.setTransform(1,0,0,1,0,0);try{c.filter="blur(14px)"}catch(e){}c.globalAlpha=.42;c.drawImage(bl,0,0,c0.width,c0.height);c.filter="none";c.globalAlpha=1;c.restore();
- // dust lanes trace the inner edge of each arm, in front of the light
- c.globalCompositeOperation="source-over";c.lineCap="round";
- for(let k=0;k<4;k++){const w=W4[k];for(let pass=0;pass<7;pass++){const j=gauss()*.5;c.beginPath();for(let th=.15*Math.PI;th<2.05*Math.PI;th+=.02){const base=R0*Math.exp(PITCH*th),[x,y]=armXY(k,th,-(12+base*.07)*(1+j*.4)+Math.sin(th*7+pass)*base*.012);th<=.151*Math.PI?c.moveTo(x,y):c.lineTo(x,y)}c.strokeStyle=`rgba(${20+pass*2},${11+pass},6,${(.07+.03*rnd())*(.6+.4*w)})`;c.lineWidth=(4+pass*2.2)*(.6+.4*w);c.stroke()}
-  for(let q=0;q<Math.round(380*w);q++){const th=(.15+rnd()*1.9)*Math.PI,base=R0*Math.exp(PITCH*th),[x,y]=armXY(k,th,-(12+base*.07)+gauss()*base*.03);c.fillStyle=`rgba(18,10,6,${.06+rnd()*.10})`;c.beginPath();c.ellipse(x,y,3+rnd()*base*.02,2+rnd()*4,rnd()*3,0,7);c.fill()}}
- // dust across the bar
- for(let q=0;q<4;q++){c.save();c.rotate(-.35);c.strokeStyle="rgba(25,14,8,.16)";c.lineWidth=7-q;c.beginPath();c.ellipse(0,(q%2?1:-1)*(22+q*9),250-q*25,30,0,q%2?0:Math.PI,q%2?Math.PI:2*Math.PI);c.stroke();c.restore()}
- // pink star-forming regions on the outer edge of the arms, on top of the dust
- c.globalCompositeOperation="lighter";
- for(let k=0;k<4;k++)for(let q=0;q<Math.round(34*W4[k]);q++){const th=(.35+rnd()*1.7)*Math.PI,base=R0*Math.exp(PITCH*th),[x,y]=armXY(k,th,base*(.03+rnd()*.06)),r=5+rnd()*12;blob(x,y,r*2.6,"rgba(255,90,140,.10)");blob(x,y,r,"rgba(255,130,170,.32)");blob(x,y,2.5,"rgba(255,235,240,.9)")}
- gBright=c0;gDim=document.createElement("canvas");gDim.width=GX*2;gDim.height=GY*2;const d=gDim.getContext("2d");try{d.filter="grayscale(0.7) brightness(0.75)"}catch(e){}d.globalAlpha=.8;d.drawImage(c0,0,0)}
+ // old yellow stars across the disk
+ for(let k=0;k<16000;k++){const a=rnd()*6.28,r=Math.pow(rnd(),1.6)*1100;c.fillStyle=`rgba(255,${215+rnd()*30|0},${170+rnd()*40|0},${.15+rnd()*.35})`;c.fillRect(Math.cos(a)*r,Math.sin(a)*r*.72,1,1)}
+ // arms: young blue-white stars, soft haze, pink star-forming knots
+ for(let i=0;i<8;i++){for(let k=0;k<90;k++){const t=rnd(),[x,y]=armP(i,t),r=60+t*140;const h=c.createRadialGradient(x,y,0,x,y,r);h.addColorStop(0,"rgba(150,180,255,.05)");h.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=h;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+  for(let k=0;k<4200;k++){const t=Math.pow(rnd(),.85),[x,y]=armP(i,t),sp=45+t*130,px=x+gauss()*sp,py=y+gauss()*sp*.8,v=rnd();c.fillStyle=v<.6?`rgba(190,210,255,${.25+rnd()*.5})`:v<.9?`rgba(255,255,255,${.3+rnd()*.5})`:`rgba(255,220,180,${.3+rnd()*.4})`;const s=rnd()<.06?2:1.1;c.fillRect(px,py,s,s)}
+  for(let k=0;k<7;k++){const t=.12+rnd()*.85,[x,y]=armP(i,t),px=x+gauss()*40,py=y+gauss()*32,r=6+rnd()*10;const h=c.createRadialGradient(px,py,0,px,py,r);h.addColorStop(0,"rgba(255,140,170,.28)");h.addColorStop(1,"rgba(255,110,150,0)");c.fillStyle=h;c.beginPath();c.arc(px,py,r,0,7);c.fill()}}
+ // warm dust glow along the arms, like an infrared survey
+ for(let i=0;i<8;i++)for(let k=0;k<40;k++){const t=.1+rnd()*.85,[x,y]=armP(i,t),px=x+gauss()*50,py=y+gauss()*40,r=30+rnd()*60;const h=c.createRadialGradient(px,py,0,px,py,r);h.addColorStop(0,"rgba(255,150,90,.05)");h.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=h;c.beginPath();c.arc(px,py,r,0,7);c.fill()}
+ // bulge
+ g=c.createRadialGradient(0,0,0,0,0,300);g.addColorStop(0,"rgba(255,248,230,1)");g.addColorStop(.15,"rgba(255,225,170,.7)");g.addColorStop(.5,"rgba(255,190,120,.18)");g.addColorStop(1,"rgba(0,0,0,0)");c.save();c.scale(1,.8);c.fillStyle=g;c.beginPath();c.arc(0,0,300,0,7);c.fill();c.restore();
+ for(let k=0;k<4000;k++){const r=Math.abs(gauss())*240,a=rnd()*6.28;c.fillStyle=`rgba(255,${210+rnd()*40|0},160,${.2+rnd()*.4})`;c.fillRect(Math.cos(a)*r,Math.sin(a)*r*.78,1,1)}
+ // dust lanes on the inner edge of each arm
+ c.globalCompositeOperation="source-over";
+ for(let i=0;i<8;i++)for(let k=0;k<500;k++){const t=.05+rnd()*.9,[x,y]=armP(i,t),[x2,y2]=armP(i,t+.01),nx=-(y2-y),ny=x2-x,L=Math.hypot(nx,ny)||1,off=-(26+t*50),px=x+nx/L*off+gauss()*20,py=y+ny/L*off+gauss()*16,r=6+rnd()*16;c.fillStyle=`rgba(${22+rnd()*14|0},${12+rnd()*8|0},6,${.1+rnd()*.16})`;c.beginPath();c.arc(px,py,r,0,7);c.fill()}
+ gBright=c0;gDim=document.createElement("canvas");gDim.width=GX*2;gDim.height=GY*2;const d=gDim.getContext("2d");try{d.filter="grayscale(0.75) brightness(0.7)"}catch(e){}d.globalAlpha=.6;d.drawImage(c0,0,0)}
 // deep-field background: faint nebula washes, field stars, distant galaxies (built once per size)
 let BG=null;function makeBG(){BG=document.createElement("canvas");const w=BG.width=Math.round(W*1.12),h=BG.height=Math.round(H*1.12),b=BG.getContext("2d");b.fillStyle="#010207";b.fillRect(0,0,w,h);b.globalCompositeOperation="lighter";
  [["rgba(60,40,140,.10)",.2,.25,.55],["rgba(20,80,140,.08)",.85,.7,.6],["rgba(140,40,90,.06)",.7,.15,.4]].forEach(([col,x,y,r])=>{const g=b.createRadialGradient(x*w,y*h,0,x*w,y*h,r*w);g.addColorStop(0,col);g.addColorStop(1,"rgba(0,0,0,0)");b.fillStyle=g;b.fillRect(0,0,w,h)});
@@ -121,19 +111,29 @@ let BG=null;function makeBG(){BG=document.createElement("canvas");const w=BG.wid
 const drawG=(c,img)=>c.drawImage(img,sx(-GX),sy(-GY),GX*2*cam.z,GY*2*cam.z);
 // ---------- frame ----------
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=reduce?0:dt;
- if(playing){const prev=WEEK;WEEK=Math.min(12,WEEK+dt*1.55);
-  SYS.forEach(s=>{const first=s.nodes.filter(n=>n.t!=="o").reduce((m,n)=>Math.min(m,n.week),99);if(prev<first&&WEEK>=first)toast(`WEEK ${Math.ceil(WEEK)} · FIRST LIGHT`,s.n,`Your first star in ${s.n.toLowerCase()} is lit.`);
-   if(prev<s.capWeek&&WEEK>=s.capWeek){burst(s.capX,s.capY,"#ffe9c2",1);toast(`WEEK ${Math.ceil(WEEK)} · TOPIC COMPLETE`,s.n,`The ${s.mod.toLowerCase()} is fitted to your ship.`)}});
-  document.getElementById("wk").textContent=WEEK>=12?"Now: week 12":`Week ${Math.max(1,Math.ceil(WEEK))}`;chapter();if(WEEK>=12){playing=false;document.getElementById("playBtn").innerHTML="&#9654; Replay my journey"}}
+ if(playing){const prev=WEEK;WEEK=Math.min(12,WEEK+dt*(INTRO?4.2:1.55));
+  SYS.forEach(s=>{const first=s.nodes.filter(n=>n.t!=="o").reduce((m,n)=>Math.min(m,n.week),99);if(prev<first&&WEEK>=first&&!INTRO)toast(`WEEK ${Math.ceil(WEEK)} · FIRST LIGHT`,s.n,`Your first star in ${s.n.toLowerCase()} is lit.`);
+   if(prev<s.capWeek&&WEEK>=s.capWeek){if(!INTRO)burst(s.capX,s.capY,"#ffe9c2",1);if(!INTRO)toast(`WEEK ${Math.ceil(WEEK)} · TOPIC COMPLETE`,s.n,`The ${s.mod.toLowerCase()} is fitted to your ship.`)}});
+  document.getElementById("wk").textContent=WEEK>=12?"Now: week 12":`Week ${Math.max(1,Math.ceil(WEEK))}`;chapter();if(WEEK>=12){playing=false;INTRO=false;document.getElementById("playBtn").innerHTML="&#9654; Replay my journey"}}
+ if(sel<0){const [ex,ey]=extent(),fz=Math.min(W*(W<700?.98:.9)/(2*ex),(H-(EMBED?140:210))/(2*ey));cam.tz=Math.max(baseZ,Math.min(baseZ*2.6,fz))}
+ if(SNAP){cam.z=cam.tz;cam.x=cam.tx;cam.y=cam.ty;SNAP=false}
  const k=1-Math.pow(.03,dt);cam.x+=(cam.tx-cam.x)*k;cam.y+=(cam.ty-cam.y)*k;cam.z+=(cam.tz-cam.z)*k;const z=cam.z;
  cx.globalCompositeOperation="source-over";cx.fillStyle="#010207";cx.fillRect(0,0,W,H);
  if(!BG||BG.width!==Math.round(W*1.12)||BG.height!==Math.round(H*1.12))makeBG();cx.drawImage(BG,-W*.06-Math.max(-1,Math.min(1,cam.x/1400))*W*.05,-H*.06-Math.max(-1,Math.min(1,cam.y/900))*H*.05);
  // the dark galaxy
- drawG(cx,gDim);
+ cx.globalAlpha=.13;drawG(cx,gDim);cx.globalAlpha=1;
+ // charted space: the grey galaxy shows only as far as you have explored
+ {if(dc.width!==cv.width){dc.width=mc.width=cv.width;dc.height=mc.height=cv.height}const d=cv.width/W;
+  dctx.setTransform(d,0,0,d,0,0);dctx.globalCompositeOperation="source-over";dctx.clearRect(0,0,W,H);drawG(dctx,gDim);
+  mctx.setTransform(d,0,0,d,0,0);mctx.clearRect(0,0,W,H);
+  const mh=(x,y,r,a)=>{if(r<=0)return;const g=mctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(.55,`rgba(255,255,255,${a*.6})`);g.addColorStop(1,"rgba(255,255,255,0)");mctx.fillStyle=g;mctx.beginPath();mctx.arc(x,y,r,0,7);mctx.fill()};
+  mh(sx(0),sy(0),540*z,1);
+  SYS.forEach(s=>{const r=reach(s);for(let t=.04;t<=r;t+=.04){const [x,y]=armP(s.id,t),edge=Math.min(1,(r-t)/SCOUT+.25);mh(sx(x),sy(y),(150+t*130)*z*(.55+.45*edge),edge)}});
+  dctx.setTransform(1,0,0,1,0,0);dctx.globalCompositeOperation="destination-in";dctx.drawImage(mc,0,0);cx.drawImage(dc,0,0,W,H)}
  // relit areas reveal the real galaxy, and the real Roman images, in full colour
  if(lc.width!==cv.width){lc.width=hc.width=cv.width;lc.height=hc.height=cv.height}const d=cv.width/W;
  lctx.setTransform(d,0,0,d,0,0);lctx.globalCompositeOperation="source-over";lctx.clearRect(0,0,W,H);drawG(lctx,gBright);
- lctx.globalCompositeOperation="screen";PATCHES.forEach(p=>{lctx.save();lctx.translate(sx(p.x),sy(p.y));lctx.rotate(p.ang);lctx.globalAlpha=.5;lctx.drawImage(p.cv,-p.w/2*z,-p.h/2*z,p.w*z,p.h*z);lctx.restore()});
+ lctx.globalCompositeOperation="screen";PATCHES.forEach(p=>{lctx.save();lctx.translate(sx(p.x),sy(p.y));lctx.rotate(p.ang);lctx.globalAlpha=.85;lctx.drawImage(p.cv,-p.w/2*z,-p.h/2*z,p.w*z,p.h*z);lctx.restore()});
  hctx.setTransform(d,0,0,d,0,0);hctx.clearRect(0,0,W,H);
  const hole=(x,y,r,a)=>{const g=hctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(.55,`rgba(255,255,255,${a*.55})`);g.addColorStop(1,"rgba(255,255,255,0)");hctx.fillStyle=g;hctx.beginPath();hctx.arc(x,y,r,0,7);hctx.fill()};
  hole(sx(0),sy(0),360*z,1);
@@ -147,8 +147,13 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=reduce?0:
  SYS.forEach(s=>{if(capLit(s))glow(sx(s.capX),sy(s.capY),200*z,hexA(s.fading?"#ffb547":s.hue,.22))});
  cx.globalCompositeOperation="source-over";
  SYS.forEach(s=>{const lt=litT(s);cx.lineCap="round";
-  if(lt>0&&sel===s.id){cx.strokeStyle=hexA(s.hue,.35);cx.lineWidth=Math.max(1.2,2*z);cx.shadowColor=s.hue;cx.shadowBlur=10;cx.beginPath();s.trunk.forEach(([x,y],q)=>{if(q*.02<=lt+.001){q?cx.lineTo(sx(x),sy(y)):cx.moveTo(sx(x),sy(y))}});cx.stroke();cx.shadowBlur=0}
-  s.nodes.forEach(n=>{if(!isLit(n)||sel!==s.id)return;cx.strokeStyle=hexA(s.hue,.3);cx.lineWidth=Math.max(.8,1.2*z);cx.beginPath();cx.moveTo(sx(n.px),sy(n.py));cx.lineTo(sx(n.x),sy(n.y));cx.stroke()})});
+  if(lt>0){cx.strokeStyle=hexA(s.hue,.8);cx.lineWidth=Math.max(1.6,3*z);cx.shadowColor=s.hue;cx.shadowBlur=10;cx.beginPath();s.trunk.forEach(([x,y],q)=>{if(q*.02<=lt+.001){q?cx.lineTo(sx(x),sy(y)):cx.moveTo(sx(x),sy(y))}});cx.stroke();cx.shadowBlur=0}
+  s.nodes.forEach(n=>{if(!isLit(n))return;cx.strokeStyle=hexA(s.hue,.55);cx.lineWidth=Math.max(1,1.6*z);cx.beginPath();cx.moveTo(sx(n.px),sy(n.py));cx.lineTo(sx(n.x),sy(n.y));cx.stroke()})});
+ // the frontier: where each open branch goes next, fading into uncharted space
+ SYS.forEach(s=>{const lt=litT(s),r=reach(s);if(r<=0||lt>=1)return;const t0=Math.max(lt,.02);cx.save();cx.setLineDash([2,7]);cx.lineCap="round";cx.lineWidth=Math.max(1.2,2*z);
+  for(let t=t0;t<r-.01;t+=.02){const [x1,y1]=armP(s.id,t),[x2,y2]=armP(s.id,t+.02),a=.55*(1-(t-t0)/(r-t0));cx.strokeStyle=hexA(s.hue,a);cx.beginPath();cx.moveTo(sx(x1),sy(y1));cx.lineTo(sx(x2),sy(y2));cx.stroke()}
+  cx.restore();const [fx0,fy0]=armP(s.id,t0),X=sx(fx0),Y=sy(fy0),p=reduce?.5:(T*.6+s.id*.3)%1;cx.globalCompositeOperation="lighter";glow(X,Y,26*Math.max(.7,z*1.4),hexA(s.hue,.35));cx.globalCompositeOperation="source-over";
+  cx.strokeStyle=hexA(s.hue,.7*(1-p));cx.lineWidth=1.5;cx.beginPath();cx.arc(X,Y,(8+p*22)*Math.max(.7,z*1.3),0,7);cx.stroke()});
  // uncharted branches sit behind dark nebulae
  SYS.forEach(s=>{if(s.st!=="fog")return;for(let q=0;q<16;q++){const t=.12+q*.058,[x,y]=armP(s.id,t),r=(110+((q*53)%70))*z,X=sx(x)+((q*37)%30-15)*z,Y=sy(y);const g=cx.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,"rgba(6,4,8,.75)");g.addColorStop(.7,"rgba(10,7,12,.45)");g.addColorStop(1,"rgba(0,0,0,0)");cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,r,0,7);cx.fill()}});
  // route lines only for the branch you have open
@@ -165,11 +170,11 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=reduce?0:
  // next star to relight, on the open branch only
  if(sel>=0){const f=SYS[sel].nodes.find(n=>!isLit(n));if(f){cx.strokeStyle="rgba(255,255,255,.6)";cx.setLineDash([3,3]);cx.lineWidth=1.2;cx.beginPath();cx.arc(sx(f.x),sy(f.y),10*Math.max(.8,z),0,7);cx.stroke();cx.setLineDash([]);cx.fillStyle="#fff";cx.font=`600 ${Math.max(11,12*z)}px Inter`;cx.textAlign="left";cx.fillText("next star",sx(f.x)+14*z,sy(f.y)+4)}}
  // capital stars
- SYS.forEach(s=>{const X=sx(s.capX),Y=sy(s.capY);
+ SYS.forEach(s=>{if(!fog(s)&&reach(s)===0)return;if(fog(s)&&(playing||cam.z>baseZ*1.15))return;const X=sx(s.capX),Y=sy(s.capY);
   if(capLit(s)){const r=Math.max(4,6*z);cx.globalCompositeOperation="lighter";glow(X,Y,r*14,hexA(s.fading?"#ffb547":s.hue,.45));glow(X,Y,r*4,"rgba(255,255,255,.9)");cx.globalCompositeOperation="source-over";
    cx.strokeStyle="rgba(255,250,240,.45)";cx.lineWidth=1;cx.beginPath();cx.moveTo(X-r*12,Y);cx.lineTo(X+r*12,Y);cx.moveTo(X,Y-r*12);cx.lineTo(X,Y+r*12);cx.stroke()}
   else if(!fog(s)){cx.strokeStyle="rgba(170,180,230,.4)";cx.setLineDash([4,6]);cx.lineWidth=1.2;cx.beginPath();cx.arc(X,Y,18*Math.max(.8,z),0,7);cx.stroke();cx.setLineDash([]);}
-  const [lax,lay]=armP(s.id,.5),lx=sx(lax*1.17),ly=Math.max(22,Math.min(H-(EMBED?96:120),sy(lay*1.17+(lay>0?26:-12))));cx.textAlign="center";cx.shadowColor="#000";cx.shadowBlur=10;
+  const lx=sx(s.capX*1.16),ly=Math.max(22,Math.min(H-(EMBED?96:120),sy(s.capY*1.16+(s.capY>0?30:-10))));cx.textAlign="center";cx.shadowColor="#000";cx.shadowBlur=10;
   const sm=W<560&&z<.3,nm=sm?s.short:s.n;cx.font=sm?`800 12px "Exo 2"`:`800 ${Math.max(13,17*z)}px "Exo 2"`;const hw=cx.measureText(nm).width/2+6,lxx=Math.min(W-hw,Math.max(hw,lx));{cx.save();cx.shadowBlur=0;cx.fillStyle="rgba(4,6,18,.55)";const f0=cx.font;cx.font=sm?"600 12px Inter":`600 ${Math.max(11,12.5*z)}px Inter`;const subw=cx.measureText(fog(s)?"not started yet":"⚑ complete, 100%").width;cx.font=f0;const pw=Math.max(hw*2-12,subw)+18,ph=(sm?14:Math.max(15,18*z))+(sm?18:Math.max(18,22*z));cx.beginPath();cx.roundRect(lxx-pw/2,ly-(sm?14:Math.max(14,17*z)),pw,ph,8);cx.fill();cx.restore()}cx.fillStyle=fog(s)?"#a9b3d6":"#fff";cx.fillText(nm,lxx,ly);(window.LBLS||(window.LBLS=[])).push([nm,lxx,ly,cx.font]);
   cx.font=`600 ${Math.max(11,12.5*z)}px Inter`;cx.fillStyle=s.fading&&capLit(s)?"#ffb547":"#b9c2e8";
   const sub=fog(s)?`not started yet`:s.start>WEEK?`not reached yet`:(capLit(s)?(s.fading?`⚑ fading, ${Math.round(s.show)}%`:`⚑ complete, ${Math.round(s.show)}%`):`${s.nodes.filter(isLit).length}/${s.nodes.length} stars`);

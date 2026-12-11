@@ -8,5 +8,7 @@ makeGalaxy();loadRealms();resize();dock();chapter();cam.x=cam.tx;cam.y=cam.ty;ca
 const h=location.hash;const mb=h.match(/^#branch-(\d)$/);
 if(mb)openSys(+mb[1]-1);else if(h==="#hangar")openHangar();else if(h.startsWith("#unlock-"))openHangar(h.slice(8));else if(h==="#log")storyLog();else if(h==="#replay"){WEEK=0;playing=true}else if(h==="#free"){MODE="free";showMode()}else if(h==="#earth"||(h===""&&MODE==="story"&&!EMBED)){openEarth()}
 if(EMBED)document.body.classList.add("embed");if(h==="#replay")document.body.classList.add("replaying");
+/* opening the map plays your journey so far: the galaxy grows out from the core (once per visit, never with reduced motion) */
+if(EMBED&&(h===""||h==="#")&&!reduce){let seen=null;try{seen=sessionStorage.getItem("lk-intro")}catch(e){}if(!seen){try{sessionStorage.setItem("lk-intro","1")}catch(e){}WEEK=1.2;playing=true;INTRO=true;SNAP=true;chapter()}}
 requestAnimationFrame(frame);
 }</script></body></html>

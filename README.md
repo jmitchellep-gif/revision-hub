@@ -12,7 +12,7 @@ In Lightkeeper, students relight a dark galaxy. Each spec point is a star, and a
 
 Story mode can be switched off with the pill at the top of the dashboard or in Settings (it is saved in the browser as `lk-game`). With it off, the galaxy map, ship, rewards and story words are hidden, and the dashboard becomes a plain list of topics, spec points, reviews and sims. The student's evidence is the same either way. Add `?story=off` to the address to open it with story mode off.
 
-The galaxy map is a realistic spiral galaxy: each of the 8 topics follows a spiral arm, and its spec points sit in small star clusters along the arm.
+The galaxy map grows as the student works. Each topic is a coloured branch that grows out from the core, and its spec points light up as stars along it. Only explored space is shown: each branch is charted a little beyond its last lit star, with a dotted frontier leading on into the dark. The view widens as more is explored. When the map opens in the dashboard, it plays the journey so far in about 3 seconds, once per visit and never with reduced motion. "Replay my journey" plays it week by week.
 
 Every section has something you can try, and what you do is saved in this browser only (Settings has a reset button):
 
