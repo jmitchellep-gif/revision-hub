@@ -14,6 +14,16 @@ Story mode can be switched off with the pill at the top of the dashboard or in S
 
 The galaxy map is a realistic spiral galaxy: each of the 8 topics follows a spiral arm, and its spec points sit in small star clusters along the arm.
 
+Every section has something you can try, and what you do is saved in this browser only (Settings has a reset button):
+
+- **My confidence** (`#confidence-N`): rate every spec point in a topic as confident, unsure or not confident. Every change is kept, and the spec point page shows the history.
+- **Quick quiz** (`#quiz-P7.3`): 3 questions on a spec point; the result is added to its evidence.
+- **Exam questions** (`#paper-0`, `#paper-1`, `#paper-2`): exam-style questions written for the mock-up, with a figure, answer boxes, a mark scheme to self-mark against, and results saved per spec point as past-paper evidence.
+- **Half-life lab** (`#lab`): a mini sim with 5 questions out of 10; the best score sets the sim stars.
+- **Skills drills** (`#drill-eq`, `#drill-units`, `#drill-form`, `#drill-prac`, `#drill-graph`): 4 auto-marked questions each.
+
+Buttons follow one rule: gold is the main next step, navy is any other action, and a sky-blue outline shows what is selected.
+
 To view it, serve the folder and open `index.html`, for example:
 
     cd mockups/lightkeeper && python3 -m http.server 8000
@@ -24,7 +34,7 @@ To view it, serve the folder and open `index.html`, for example:
 - `data.js` is the made-up student data.
 - `img/` holds images from NASA's Nancy Grace Roman Space Telescope. Credit: NASA, STScI, Caltech/IPAC.
 - `src/` holds the parts the pages are built from. Edit the parts, then run `sh build.sh` in `src/` to rebuild the pages.
-  - `index.html` is `a_head.html`, `b_body.html` and `c_app.js` joined.
+  - `index.html` is `a_head.html`, `b_body.html`, `c_app.js` and `d_demo.js` joined.
   - `galaxy.html` is the files in `src/galaxy/` joined in this order: head, main, ship, hangar, launch, realms, tail.
   - `python3 gen.py` rebuilds `data.js` from `data/master-spec-points.csv`.
 

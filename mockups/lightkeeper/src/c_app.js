@@ -72,12 +72,12 @@ const nextTech=n=>{const st=TST();return TECH.filter(tc=>!st[tc.id].on&&!fog(tc.
 const sockets=(lit,tot,ic,sz=46)=>{const r=sz/2-4,c=sz/2,n=Math.max(1,tot),g=n>1?.18:0;let a="";for(let k=0;k<n;k++){const a0=-Math.PI/2+k*2*Math.PI/n+g/2,a1=a0+2*Math.PI/n-g,x0=c+r*Math.cos(a0),y0=c+r*Math.sin(a0),x1=c+r*Math.cos(a1),y1=c+r*Math.sin(a1),on=k<lit;a+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${on?"#bdf0ff":"rgba(110,170,220,.6)"}" stroke-width="${on?4:2}" ${on?"":'stroke-dasharray="3 3"'}/>`}return `<svg class="sock" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true">${a}<text x="${c}" y="${c+6}" text-anchor="middle" font-size="${sz*.36}">${ic}</text></svg>`};
 const FX=tc=>tc.fx+(tc.wip?" <span class=\"tiny mut\">(in the full build)</span>":"");
 let CINE_FROM=null;function openCine(id){CINE_FROM=document.activeElement;$("#cineF").src="galaxy.html?embed=1"+RM()+"#unlock-"+id;{const tc=TECH.find(x=>x.id===id);$("#cine").setAttribute("aria-label",tc?tc.n+": "+(TST()[id].on?"unlock":"blueprint preview"):"Your ship")}$("#cine").classList.add("open");$("#cineClose").focus()}
-const SIMTOT=SIMS.reduce((a,s)=>a+simStars(s),0);
+let SIMTOT=SIMS.reduce((a,s)=>a+simStars(s),0);
 let tT=0;function toast(h){const t=$("#toast");t.innerHTML=h;t.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("show"),3800)}
 const RM=()=>document.body.classList.contains("rm")?"&rm=1":"";
 const DEMO=w=>toast(`<b>In the real hub</b> this opens ${esc(w)}.`);
 /* ---------- navigation ---------- */
-const NAV=[["bridge","🛰","Bridge"],["chart","✦","Star chart"],["sims","★","Simulations"],["skills","🚀","Skills and ship"],["tech","🛠","Ship upgrades"],["missions","📜","Past paper missions"],["codex","📖","Codex"],["sep"],["settings","⚙","Settings"],["teacher","👩‍🏫","Teacher view (demo)"]];
+const NAV=[["bridge","🛰","Bridge"],["chart","✦","Star chart"],["confidence","🙋","My confidence"],["sims","★","Simulations"],["skills","🚀","Skills and ship"],["tech","🛠","Ship upgrades"],["missions","📜","Past paper missions"],["codex","📖","Codex"],["sep"],["settings","⚙","Settings"],["teacher","👩‍🏫","Teacher view (demo)"]];
 function navHTML(cur){const due=P.filter(isDue).length;return NAV.filter(n=>GAME||!["tech","codex"].includes(n[0])).map(n=>!GAME&&n[0]==="chart"?["chart","☰","Spec points"]:!GAME&&n[0]==="skills"?["skills","📐","Skills"]:!GAME&&n[0]==="bridge"?["bridge","🏠","Home"]:!GAME&&n[0]==="missions"?["missions","📜","Past papers"]:n).map(n=>n[0]==="sep"?`<div class="sep"></div>`:`<a class="nav" href="#${n[0]}" ${cur===n[0]?'aria-current="page"':""}><span class="ic" aria-hidden="true">${n[1]}</span>${n[2]}${n[0]==="bridge"&&due?`<span class="badge" aria-label="${due} stars need a visit">${due}</span>`:""}</a>`).join("")}
 function mobHTML(cur){const m=GAME?[["bridge","🛰","Bridge"],["chart","✦","Chart"],["sims","★","Sims"],["skills","🚀","Skills"]]:[["bridge","🏠","Home"],["chart","☰","Points"],["sims","🧪","Sims"],["skills","📐","Skills"]];const inMore=!m.some(x=>x[0]===cur);
  return m.map(n=>`<a href="#${n[0]}" ${cur===n[0]?'aria-current="page"':""}><span class="ic" aria-hidden="true">${n[1]}</span>${n[2]}</a>`).join("")+`<button id="moreBtn" ${inMore?'aria-current="page"':""} aria-haspopup="dialog"><span class="ic" aria-hidden="true">☰</span>More</button>`}
@@ -127,7 +127,7 @@ V.bridge=()=>{const tot=P.length,l=P.filter(lit).length,due=P.filter(isDue),wk=2
  <section class="panel s4" aria-labelledby="rkH"><div class="row"><h2 id="rkH" class="grow">${GAME?"Ship systems":"Core skills"}</h2><a class="small" href="#skills">${GAME?"Hangar":"Skills"}</a></div><p class="small mut">Your core maths and practical skills.</p>${SK.map(s=>sysRow(s)).join("")}<p class="small" style="margin-top:6px"><span class="due">⚠ ${GAME?weak.part+" needs a service":weak.skill.split(":")[0]+" needs practice"}</span>: practise ${weak.skill.split(":")[0].toLowerCase()}.</p></section>
  <section class="panel s4" aria-labelledby="hjH"><h2 id="hjH">Honest judge</h2><p class="small mut">Where your confidence and your results disagree. Both kinds are worth knowing.</p>
   ${mm.map(p=>`<a class="quest" style="margin-top:8px;padding:10px" href="#star-${p.id}"><span class="grow small"><b>${p.id}</b> ${rateB(p.r)} but results say ${tierB(tierOf(p))} ${p.ev}%<br><span class="tiny">${mismatch(p)==="over"?"Check it with a quick quiz":"You know more than you think"}</span></span><span aria-hidden="true">›</span></a>`).join("")||`<p class="small">No disagreements right now.</p>`}
-  <p class="tiny" style="margin-top:8px">Ratings never light stars. Matching them to your evidence earns the Honest Judge entry in your Codex.</p></section>
+  <p class="tiny" style="margin-top:8px">Ratings never light stars. Matching them to your evidence earns the Honest Judge entry in your Codex.</p><a class="btn" href="#confidence" style="margin-top:10px;width:100%">🙋 Update my confidence ratings</a></section>
  <section class="panel s4 game" aria-labelledby="bcH"><h2 id="bcH">Class beacon</h2><p class="small mut">10B's shared light. No names, no rankings: everyone's results feed it.</p>
   <div class="row" style="margin:10px 0"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="#f5b301" stroke-width="8" stroke-linecap="round" stroke-dasharray="${163*.68} 300" transform="rotate(-90 32 32)"/></svg><div><div class="big" style="font-size:1.6rem">1,204</div><div class="small mut">stars lit this half term</div></div></div>
   <p class="small">68% of the way to the class's next 1,500-star milestone.</p></section>
@@ -156,7 +156,7 @@ V.chart=(arg)=>{if(arg==="list"||!GAME)CHART="list";
   return `<details class="realm" ${FILTER!=="all"||i===6?"open":""}><summary><span class="swatch" style="background:${fog(i)?"transparent;border:1.5px dashed #7f8bb5":r.hue}"></span><span><b>${r.n}</b><br><span class="small mut">${fog(i)?"Opens when your class starts this topic":st.lit+" of "+st.tot+" lit"}${st.due?` · <span class="due">⚠ ${st.due} need a visit</span>`:""}</span></span><span class="chev" aria-hidden="true">›</span></summary>
   ${fog(i)?`<p class="small mut" style="padding:0 16px 14px">This topic opens when your class starts it. You can open every topic in Settings.</p>`:`<table class="resp"><thead><tr><th>Star</th><th>Key idea</th><th class="hide-sm">Evidence</th><th class="hide-sm">Your rating</th><th>Review</th></tr></thead><tbody>${rows.map(p=>rowHTML(p)).join("")}</tbody></table>`}</details>`}).join("");
 };
-function rowHTML(p){const t=tierOf(p);return `<tr class="click" data-star="${p.id}" tabindex="0" aria-label="${p.id}, ${TN[t]}"><td><span class="row" style="gap:8px">${tierB(t)}<span class="pid">${p.id}</span></span></td><td class="k">${esc(WORD==="student"?p.k:p.o)}</td><td class="hide-sm">${p.ev==null?'<span class="mut">No results yet</span>':`${TN[t]} · ${p.ev}%`}</td><td class="hide-sm">${rateB(p.r)}</td><td class="wide small">${isDue(p)?`<span class="due">⚠ Overdue ${-p.next} days</span>`:lit(p)?`<span class="mut">Next ${day(p.next)}</span>`:'<span class="mut">Light it first</span>'}</td></tr>`}
+function rowHTML(p){const t=tierOf(p);return `<tr class="click" data-star="${p.id}" tabindex="0" aria-label="${p.id}, ${TN[t]}"><td><span class="row" style="gap:8px">${tierB(t)}<span class="pid">${p.id}</span></span></td><td class="k" data-keep>${esc(WORD==="student"?p.k:p.o)}</td><td class="hide-sm">${p.ev==null?'<span class="mut">No results yet</span>':`${TN[t]} · ${p.ev}%`}</td><td class="hide-sm">${rateB(p.r)}</td><td class="wide small">${isDue(p)?`<span class="due">⚠ Overdue ${-p.next} days</span>`:lit(p)?`<span class="mut">Next ${day(p.next)}</span>`:'<span class="mut">Light it first</span>'}</td></tr>`}
 /* realm */
 V.realm=(arg)=>{const i=(+arg||1)-1,r=R[i],st=realmStats(i),conq=r.st==="conq"&&st.lit===st.tot;const subs=[...new Set(st.ps.map(p=>p.s))];
  return `<a href="#chart" class="small">‹ Star chart</a><figure class="banner" style="margin:10px 0 16px"><img src="img/${r.img}.jpg" style="object-position:${r.pos}" alt=""><div class="shade"></div><figcaption>Real image: ${r.cap}. NASA Roman Space Telescope</figcaption><div class="txt"><div class="kick">Topic ${i+1}</div><h1 style="margin:4px 0 6px">${r.realm}</h1></div></figure>
@@ -171,11 +171,11 @@ V.realm=(arg)=>{const i=(+arg||1)-1,r=R[i],st=realmStats(i),conq=r.st==="conq"&&
 V.star=(id)=>{const p=P.find(x=>x.id===id)||P[0],r=R[p.t-1],t=tierOf(p),mm=mismatch(p);
  const SRCI={quiz:"✎",simulation:"🧪","past paper":"📜",activity:"🧩",exam:"🏁",skill:"📐"},W={exam:3,"past paper":2};
  return `<a href="#realm-${p.t}" class="small">‹ ${r.realm}</a>
- <div class="row" style="margin:10px 0 4px;flex-wrap:wrap"><span class="tier t-${t}" style="width:44px;height:44px;font-size:1.2rem" aria-hidden="true">${t==="o"?"○":t.toUpperCase()}</span><div class="grow"><div class="kick" style="color:${r.hue}">${p.id} · ${esc(p.s)}</div><h1 style="font-size:clamp(1.3rem,2.6vw,1.8rem)">${esc(WORD==="student"?p.k:p.o)}</h1></div></div>
+ <div class="row" style="margin:10px 0 4px;flex-wrap:wrap"><span class="tier t-${t}" style="width:44px;height:44px;font-size:1.2rem" aria-hidden="true">${t==="o"?"○":t.toUpperCase()}</span><div class="grow"><div class="kick" style="color:${r.hue}">${p.id} · ${esc(p.s)}</div><h1 style="font-size:clamp(1.3rem,2.6vw,1.8rem)" data-keep>${esc(WORD==="student"?p.k:p.o)}</h1></div></div>
  <div class="row" style="margin-bottom:14px;flex-wrap:wrap;gap:8px"><div class="seg" role="group" aria-label="Wording"><button data-w="student" aria-pressed="${WORD==="student"}">Student wording</button><button data-w="official" aria-pressed="${WORD==="official"}">Official spec</button></div>${p.pr?'<span class="chip">🔬 Practical</span>':""}${p.ma?'<span class="chip">📐 Maths skill</span>':""}</div>
  <div class="grid">
  <section class="s7 stack">
-  <div class="panel"><h2>What this means</h2><p>${esc(WORD==="student"?p.m:p.k)}</p></div>
+  <div class="panel"><h2>What this means</h2><p data-keep>${esc(WORD==="student"?p.m:p.k)}</p></div>
   <div class="panel"><h2>Your evidence</h2>
    <div class="statgrid" style="margin-top:10px"><div class="stat"><div class="v">${p.ev==null?"–":p.ev+"%"}</div><div class="small mut">${TN[t]}${p.ev!=null?" star":""}</div></div><div class="stat"><div class="v">${p.n}</div><div class="small mut">marked results</div></div><div class="stat"><div class="v ${isDue(p)?"due":""}">${lit(p)?(isDue(p)?p.inf+"%":"100%"):"–"}</div><div class="small mut">influence</div></div></div>
    <p class="tiny" style="margin-top:8px">Bronze 40%+, Silver 70%+, Gold 85%+. Newer results count more (30-day half-life). Exams count ×3 and past papers ×2.</p>
@@ -184,11 +184,9 @@ V.star=(id)=>{const p=P.find(x=>x.id===id)||P[0],r=R[p.t-1],t=tierOf(p),mm=misma
  </section>
  <section class="s5 stack">
   <div class="panel"><h2>Light it up</h2><p class="small mut">Every one of these saves a marked result.</p>${(GAME?TECH:[]).filter(tc=>techStars(tc,P).some(x=>x.id===p.id)).map(tc=>{const s=TST()[tc.id];return `<a class="quest" href="#tech-${tc.id}" style="margin-top:8px;padding:10px"><span aria-hidden="true" style="font-size:1.2rem">${tc.ic}</span><span class="grow small">This star powers the <b>${tc.n}</b><br><span class="mut">${s.on?"✓ Fitted · "+MKN[s.mk]+(s.mk<3?": Gold on every star makes it "+MKN[Math.min(3,s.mk+1)]:""):s.need+" · "+s.lit+"/"+s.tot}</span></span></a>`}).join("")}
-   <div class="stack" style="margin-top:10px"><button class="gold" style="width:100%" data-demo="a 3-question quick quiz on ${p.id}">✎ Quick quiz · 3 questions</button>
-   ${SIMS.filter(s=>s.t===p.t).slice(0,1).map(s=>`<button style="width:100%" data-demo="${s.n}">🧪 ${s.n}</button>`).join("")}
-   <button style="width:100%" data-demo="past paper parts tagged ${p.id}">📜 Past paper parts · 2</button><button style="width:100%" data-demo="revision resources for ${p.id}">📚 Resources</button></div></div>
-  <div class="panel"><h2>How confident are you?</h2><p class="small mut">Your rating never lights a star. It helps you and your teacher spot where you feel unsure.</p>
-   <div class="ratebtns" style="margin:10px 0" role="group" aria-label="Your rating">${["g","a","r"].map(k=>`<button data-r="${k}" aria-pressed="${p.r===k}" class="${RT[k][2]}"><span aria-hidden="true">${RT[k][0]}</span>${RT[k][1]}</button>`).join("")}</div>
+   <div class="stack" style="margin-top:10px">${practiseBtns(p)}</div></div>
+  <div class="panel"><h2>How confident are you?</h2><p class="small mut">Your rating never lights a star. It helps you and your teacher spot where you feel unsure. <a href="#confidence-${p.t}">Rate the whole topic</a></p>
+   ${rateCtl(p)}${rateHist(p)}
    <div class="judge ${mm==="over"?"warn":""}">${judgeText(p,mm)}</div></div>
  </section></div>`};
 function judgeText(p,mm){if(p.ev==null)return "<b>No results yet.</b> Try a quick quiz to see if your rating is right.";if(!p.r)return "<b>Not rated yet.</b> Rate yourself, then compare with your results.";
@@ -233,11 +231,11 @@ V.sims=()=>`<div class="row" style="flex-wrap:wrap;margin-bottom:6px"><h1 class=
  <div class="cards">${SIMS.map(s=>{const n=simStars(s),locked=fog(s.t-1);return `<article class="card ${locked?"lock":""}"><div class="art" style="background-image:url(img/${s.img}.jpg)"></div><div class="body"><div class="row"><h3 class="grow">${s.n}</h3>${s.real?'<span class="chip" title="One of your real Physics Labs">Real lab</span>':""}</div>
   <span class="small mut">${R[s.t-1].realm} · ${s.ids}</span>
   ${locked?`<p class="small">🔒 Opens with ${R[s.t-1].realm}.</p>`:s.best==null?`${starRow(0)}<p class="small">Not tried yet. Any score of 6 or more earns your first star.</p>`:`${starRow(n)}<p class="small">Best <b>${s.best}/${s.of}</b> from ${s.tries} attempt${s.tries>1?"s":""} · last ${day(-s.last)}</p>${GAME?`<p class="small mut">${n===3?"All three stars. Every correct answer still adds evidence to your stars.":`Next star at ${n===2?"10":n===1?"8":"6"}/10.`}</p>`:""}`}
-  <button ${locked?"disabled":""} data-demo="${s.n}" style="margin-top:auto">${locked?"Locked":s.best==null?"Start":"Play again"}</button></div></article>`}).join("")}</div>`;
+  ${s.real&&!locked?`<a class="btn gold" href="#lab" style="margin-top:auto">${s.best==null?"Start":"Play again"}</a>`:`<button ${locked?"disabled":""} data-demo="${s.n}" style="margin-top:auto">${locked?"Locked":s.best==null?"Start":"Play again"}</button>`}</div></article>`}).join("")}</div>`;
 /* skills */
 let SKV="hangar";
 V.skills=()=>{const weak=SK.filter(s=>s.v<50);if(!GAME)SKV="list";return `<div class="row vhead" style="flex-wrap:wrap;margin-bottom:12px"><h1 class="grow">${GAME?"Skills and ship":"Skills"}</h1><div class="seg game" role="group" aria-label="View"><button data-k="hangar" aria-pressed="${SKV==="hangar"}">🚀 Hangar</button><button data-k="earth" aria-pressed="${SKV==="earth"}">🌍 Launch day</button><button data-k="list" aria-pressed="${SKV==="list"}">☰ Skills list</button></div></div>
- ${SKV==="list"?`<div class="panel"><p class="mut">${GAME?"Your ship's core systems are your maths and practical skills.":"Your maths and practical skills."}${GAME?` You launched from Earth in week 2 at 70% (every system needs 50%, and 70% overall). A system under 50% now shows "needs a service": practise to fix it.`:" Anything under 50% is worth practising."} Nothing is ever taken away.</p>${SK.map(s=>`<div class="hr"></div><div class="row" style="flex-wrap:wrap"><span style="font-size:1.4rem" aria-hidden="true">${s.ic}</span><div class="grow">${GAME?`<b>${s.skill}</b>`:""}${sysRow(s)}</div><button data-demo="a skills drill: ${s.skill.toLowerCase()}">Practise</button></div>`).join("")}</div>`:
+ ${SKV==="list"?`<div class="panel"><p class="mut">${GAME?"Your ship's core systems are your maths and practical skills.":"Your maths and practical skills."}${GAME?` You launched from Earth in week 2 at 70% (every system needs 50%, and 70% overall). A system under 50% now shows "needs a service": practise to fix it.`:" Anything under 50% is worth practising."} Nothing is ever taken away.</p>${SK.map(s=>`<div class="hr"></div><div class="row" style="flex-wrap:wrap"><span style="font-size:1.4rem" aria-hidden="true">${s.ic}</span><div class="grow">${GAME?`<b>${s.skill}</b>`:""}${sysRow(s)}</div><a class="btn" href="#drill-${s.k}">Practise</a></div>`).join("")}</div>`:
  `<p class="small mut" style="margin:-4px 0 10px">${SKV==="earth"?"A replay of launch day in week 2. Press Attempt launch to watch it. Your skills today are in the Hangar.":`Core systems come from your skills. ${weak.length?`<span class="due">⚠ ${weak.map(s=>s.part).join(", ")} need${weak.length>1?"":"s"} a service.</span>`:""} Completed topics and sim stars add upgrades.`}</p><iframe class="frame" title="${SKV==="earth"?"Launch day on Earth":"Your ship in the hangar"}. The skills list has the same information as text." src="galaxy.html?embed=1${RM()}#${SKV==="earth"?"earth":"hangar"}"></iframe>`}`};
 /* missions */
 const MIS0=[
@@ -252,8 +250,8 @@ const MIS=LK.missions.map(m=>({t:m.t,n:m.n,parts:m.parts,ids:m.ids.join(", "),be
 V.missions=()=>`<h1>Past paper missions</h1><p class="mut" style="max-width:70ch">Real exam questions, grouped into short missions by topic. Every part comes with the diagram or data it needs. Past papers count double towards your stars. Behind school sign-in only.</p>
  <div class="panel" style="margin:14px 0"><div class="row" style="flex-wrap:wrap"><h2 class="grow">Mission reports from your teacher</h2><span class="tiny">Exams count ×3</span></div><ul class="tl" style="margin-top:6px"><li><span aria-hidden="true">🏁</span><span class="grow"><b>November mock · Paper 1P</b><br><span class="tiny">Marked by your teacher, ${day(-18)}. Fed ${LK.mock} stars.</span></span><b>68/110</b></li><li><span aria-hidden="true">🏁</span><span class="grow"><b>Waves topic test</b><br><span class="tiny">${day(-41)}. Topic complete ⚑</span></span><b>41/50</b></li></ul></div>
  <div class="cards">${MIS.map(m=>{const locked=fog(m.t-1);return `<article class="card ${locked?"lock":""}"><div class="art" style="background-image:url(img/${R[m.t-1].img}.jpg);height:80px"></div><div class="body"><span class="kick" style="color:${R[m.t-1].hue}">${R[m.t-1].realm}</span><h3>${m.n}</h3><span class="small mut">${m.parts} · ${m.ids}</span>
-  <p class="small">${locked?"🔒 Opens with this topic.":m.st==="new"?"○ Not tried":m.st==="retry"?`<span class="due">↻ Best ${m.best}: worth another go</span>`:`✓ Best ${m.best}`}</p><button style="margin-top:auto" ${locked?"disabled":""} data-demo="the mission ${m.n}">${locked?"Locked":m.st==="new"?"Start mission":"Try again"}</button></div></article>`}).join("")}</div>
- <p class="tiny" style="margin-top:12px">Mission names and marks are made up. In the real hub, parts come from the question bank, tagged by spec point.</p>`;
+  <p class="small">${locked?"🔒 Opens with this topic.":m.st==="new"?"○ Not tried":m.st==="retry"?`<span class="due">↻ Best ${m.best}: worth another go</span>`:`✓ Best ${m.best}`}</p>${paperBtn(m,locked)}</div></article>`}).join("")}</div>
+ <p class="tiny" style="margin-top:12px">Mission names and marks are made up. Three missions work in this demo (marked ✎ Try it), with exam-style questions written for the mock-up. In the real hub, parts come from the past-paper bank, tagged by spec point.</p>`;
 /* ship upgrades */
 V.tech=(focus)=>{const st=TST(),fitted=TECH.filter(tc=>st[tc.id].on).length,nx=new Set(nextTech(3).map(x=>x.tc.id));
  return `<div class="row vhead" style="flex-wrap:wrap;margin-bottom:6px"><h1 class="grow">Ship upgrades</h1><button class="gold" id="hangarGo">🚀 See your ship</button></div>
@@ -286,7 +284,7 @@ V.settings=()=>{const rm=document.body.classList.contains("rm"),big=document.bod
   <label class="row"><input type="checkbox" id="setRm" ${rm?"checked":""}><span class="grow">Reduce motion<br><span class="tiny">Stops animation. Also follows your device setting.</span></span></label>
   <label class="row"><input type="checkbox" id="setBig" ${big?"checked":""}><span class="grow">Larger text</span></label>
   <label class="row"><input type="checkbox" id="setWord" ${WORD==="official"?"checked":""}><span class="grow">Show the official spec wording first</span></label></div></section>
- <section class="panel s12"><h2>Your data</h2><p class="small mut">Your teacher can see your results and ratings so they can help. Other students never see your galaxy, your results or your rating. Nothing here is ranked.</p></section></div>`};
+ <section class="panel s12"><h2>Your data</h2><p class="small mut">Your teacher can see your results and ratings so they can help. Other students never see your galaxy, your results or your rating. Nothing here is ranked.</p><button id="demoReset" style="margin-top:10px">↺ Reset this demo</button><p class="tiny" style="margin-top:6px">Clears the answers, ratings and results you added while trying the demo. They are only kept in this browser.</p></section></div>`};
 /* teacher */
 V.teacher=()=>{const rnd=(()=>{let s=9;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}})();
  const cls=P.map(p=>({id:p.id,t:p.t,v:R[p.t-1].st==="fog"?null:Math.max(15,Math.min(95,(p.ev||45)+Math.round((rnd()-.5)*30)))}));
@@ -306,7 +304,7 @@ function plainWords(root){const W=[[/\b(\d+) of (\d+) stars lit\b/g,"$1 of $2 se
 function route(){const h=(location.hash||"#bridge").slice(1),m=h.match(/^([a-z]+)(?:-(.+))?$/)||["","bridge"];let v=m[1],arg=m[2];
  if(v==="chart"&&arg==="list"){CHART="list"}
  if(!V[v])v="bridge";if(!GAME&&["tech","codex","replay"].includes(v)){location.replace("#bridge");return}if(v==="realm"&&!(+arg>=1&&+arg<=8))arg="1";if(v==="star"&&!P.some(x=>x.id===arg))arg=P[0].id;if(v==="quest"&&!["quest"].includes(LAST))Q={step:-1,ans:[],picked:null};
- $("#view").innerHTML=V[v](arg);if(!GAME)plainWords($("#view"));LAST=v;chrome(v==="realm"||v==="star"?"chart":v==="tech"?"tech":v==="quest"?"bridge":v==="replay"?"codex":v);bind();
+ $("#view").innerHTML=V[v](arg);if(!GAME)plainWords($("#view"));LAST=v;chrome({realm:"chart",star:"chart",quiz:"chart",quest:"bridge",replay:"codex",paper:"missions",drill:"skills",lab:"sims"}[v]||v);bind();
  if(SCROLL)scrollTo(0,0);SCROLL=true;const h1=$("#view h1");if(h1&&FOCUS){h1.setAttribute("tabindex","-1");h1.focus({preventScroll:true})}FOCUS=true;
  document.title=(h1?h1.textContent+" · ":"")+"Lightkeeper"}
 let LAST="",SCROLL=true,FOCUS=false;
@@ -322,7 +320,7 @@ function bind(){
  const hg=$("#hangarGo");if(hg)hg.onclick=()=>openCine("none");
  const tf=$("#tfocus");if(tf)setTimeout(()=>techDetail(tf.dataset.tech),30);
  document.querySelectorAll("[data-heat]").forEach(b=>b.onclick=()=>toast("<b>"+esc(b.dataset.heat)+"</b>"));
- document.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>DEMO(b.dataset.demo));
+ document.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>DEMO(b.dataset.demo));bindDemo();
  document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{SKV=b.dataset.k;rerender()});
  const fb=$("#freeBtn");if(fb)fb.onclick=()=>setMode("free");
  document.querySelectorAll("input[name=m]").forEach(i=>i.onchange=()=>setMode(i.value));document.querySelectorAll("input[name=g]").forEach(i=>i.onchange=()=>setGame(i.value==="on"));
@@ -338,5 +336,5 @@ function bind(){
 }
 const LK0=JSON.parse(JSON.stringify(P));
 try{if(localStorage.getItem("lk-rm"))document.body.classList.add("rm");if(localStorage.getItem("lk-big"))document.body.classList.add("big")}catch(e){}
-addEventListener("hashchange",()=>{const m=$("#cine");if(m&&m.classList.contains("open")){const b=$("#cineClose");if(b)b.click()}route()});route();
-</script></body></html>
+addEventListener("hashchange",()=>{const m=$("#cine");if(m&&m.classList.contains("open")){const b=$("#cineClose");if(b)b.click()}route()});
+
