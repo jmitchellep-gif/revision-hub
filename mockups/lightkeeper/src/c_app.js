@@ -52,7 +52,7 @@ const tierB=t=>`<span class="tier t-${t}" aria-hidden="true">${t==="o"?"○":t.t
 const RT={g:["▲","Confident","r-g"],a:["■","Unsure","r-a"],r:["▼","Not confident","r-r"]};
 /* the hub's 5-level confidence scale (Sheet "Scale" tab); each level sits in a red/amber/green band */
 const LV={1:["Not learnt yet","Not learnt","r"],2:["Seen it but can't do it yet","Seen it","r"],3:["Can do it with notes or help","With help","a"],4:["Can do it from memory","From memory","g"],5:["Exam-ready","Exam-ready","g"]};
-const rateB=(r,lv)=>lv?`<span class="rate ${RT[LV[lv][2]][2]}" title="${LV[lv][0]}"><span aria-hidden="true">${RT[LV[lv][2]][0]}</span>${lv} · ${LV[lv][1]}</span>`:r?`<span class="rate ${RT[r][2]}"><span aria-hidden="true">${RT[r][0]}</span>${RT[r][1]}</span>`:`<span class="rate r-n"><span aria-hidden="true">○</span>Not rated</span>`;
+const rateB=(r,lv)=>lv?`<span class="rate ${RT[LV[lv][2]][2]}" title="${LV[lv][0]}">Level ${lv}</span>`:r?`<span class="rate ${RT[r][2]}"><span aria-hidden="true">${RT[r][0]}</span>${RT[r][1]}</span>`:`<span class="rate r-n"><span aria-hidden="true">○</span>Not rated</span>`;
 const lit=p=>tierOf(p)!=="o";
 const isDue=p=>lit(p)&&p.next<0;
 const day=n=>{const d=new Date(TODAY);d.setDate(d.getDate()+n);return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})};
