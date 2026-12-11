@@ -225,6 +225,17 @@ textarea[readonly],input[readonly]{opacity:.8}
 .mrow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
 .mrow input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--sky)}
 table.mini{border-collapse:collapse;font-size:.95rem}table.mini th,table.mini td{padding:6px 12px;border:1px solid var(--edge);text-align:left}
+
+.ratebtns.lv5{display:flex;flex-direction:column;gap:6px}
+.ratebtns.lv5 button{justify-content:flex-start;text-align:left;gap:.6rem;width:100%}
+.ratebtns.lv5 .lvn{font-weight:800;min-width:2.4em;white-space:nowrap}
+.ratebtns.lv5 .lvt{color:var(--ink);font-weight:500}
+.ratebtns.lv5.cmp{flex-direction:row;flex-wrap:nowrap;gap:4px}
+.ratebtns.lv5.cmp button{flex-direction:column;align-items:center;gap:0;width:auto;min-width:74px;padding:.3rem .4rem;text-align:center;justify-content:center}
+.ratebtns.lv5.cmp .lvn{min-width:0}.ratebtns.lv5.cmp .lvt{font-size:.72rem;line-height:1.1}
+.lvkey{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;padding:0;list-style:none}
+#cfSum{display:flex;flex-wrap:wrap;gap:4px 10px;width:100%}
+@media(max-width:820px){.ratebtns.lv5.cmp button{flex:1;min-width:0;padding:.3rem .15rem}.ratebtns.lv5.cmp .lvt{font-size:.66rem}}
 </style></head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -275,7 +286,7 @@ const R0=[
   lore:"The last branch, where the galaxy's story began. Uncharted until your class gets here."}];
 /* the game layer stays light: places are named by their topic, no lore */
 const R=R0.map(r=>({...r,realm:r.n,lore:""}));
-const P=LK.points;P.forEach(p=>{p.r0=p.r});
+const P=LK.points;P.forEach(p=>{p.r0=p.r;p.lv=p.r?({r:2,a:3,g:p.ev!=null&&p.ev>=85?5:4})[p.r]:null});
 const SK=[{k:"eq",part:"Engines",skill:"Rearranging and using equations",v:82,ic:"🔥"},{k:"units",part:"Fuel tanks",skill:"Units, prefixes and conversions",v:74,ic:"⛽"},{k:"form",part:"Hull",skill:"Standard form and significant figures",v:66,ic:"🛡"},{k:"prac",part:"Navigation",skill:"Practical skills: variables, accuracy, uncertainty",v:58,ic:"🧭"},{k:"graph",part:"Guidance computer",skill:"Graphs: plotting, gradient, area under a graph",v:41,ic:"📈"}];
 const SIMS0=[
  {n:"Radioactivity Lab",t:7,best:9,of:10,tries:3,last:4,ids:"P7.5, P7.6, P7.13",real:1,img:"star-forming-region"},
@@ -303,7 +314,9 @@ const tierOf=p=>p.ev==null||p.ev<40?"o":p.ev>=85?"g":p.ev>=70?"s":"b";
 const TN={g:"Gold",s:"Silver",b:"Bronze",o:"Not lit yet"};
 const tierB=t=>`<span class="tier t-${t}" aria-hidden="true">${t==="o"?"○":t.toUpperCase()}</span>`;
 const RT={g:["▲","Confident","r-g"],a:["■","Unsure","r-a"],r:["▼","Not confident","r-r"]};
-const rateB=r=>r?`<span class="rate ${RT[r][2]}"><span aria-hidden="true">${RT[r][0]}</span>${RT[r][1]}</span>`:`<span class="rate r-n"><span aria-hidden="true">○</span>Not rated</span>`;
+/* the hub's 5-level confidence scale (Sheet "Scale" tab); each level sits in a red/amber/green band */
+const LV={1:["Not learnt yet","Not learnt","r"],2:["Seen it but can't do it yet","Seen it","r"],3:["Can do it with notes or help","With help","a"],4:["Can do it from memory","From memory","g"],5:["Exam-ready","Exam-ready","g"]};
+const rateB=(r,lv)=>lv?`<span class="rate ${RT[LV[lv][2]][2]}" title="${LV[lv][0]}"><span aria-hidden="true">${RT[LV[lv][2]][0]}</span>${lv} · ${LV[lv][1]}</span>`:r?`<span class="rate ${RT[r][2]}"><span aria-hidden="true">${RT[r][0]}</span>${RT[r][1]}</span>`:`<span class="rate r-n"><span aria-hidden="true">○</span>Not rated</span>`;
 const lit=p=>tierOf(p)!=="o";
 const isDue=p=>lit(p)&&p.next<0;
 const day=n=>{const d=new Date(TODAY);d.setDate(d.getDate()+n);return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})};
@@ -379,7 +392,7 @@ V.bridge=()=>{const tot=P.length,l=P.filter(lit).length,due=P.filter(isDue),wk=2
   <div class="row" style="flex-wrap:wrap;margin-top:10px;align-items:stretch">${nextTech(3).map(({tc,s,left})=>`<a class="teaser" href="#tech-${tc.id}">${sockets(s.lit,s.tot,tc.ic)}<span class="grow">${left===1?'<span class="tiny" style="color:var(--gold);font-weight:700">✦ 1 STAR AWAY</span><br>':""}<b>${tc.n}</b><br><span class="small mut">${s.need} in ${R[tc.t-1].realm} · ${s.lit} of ${s.tot} stars lit</span></span></a>`).join("")}</div></section>
  <section class="panel s4" aria-labelledby="rkH"><div class="row"><h2 id="rkH" class="grow">${GAME?"Ship systems":"Core skills"}</h2><a class="small" href="#skills">${GAME?"Hangar":"Skills"}</a></div><p class="small mut">Your core maths and practical skills.</p>${SK.map(s=>sysRow(s)).join("")}<p class="small" style="margin-top:6px"><span class="due">⚠ ${GAME?weak.part+" needs a service":weak.skill.split(":")[0]+" needs practice"}</span>: practise ${weak.skill.split(":")[0].toLowerCase()}.</p></section>
  <section class="panel s4" aria-labelledby="hjH"><h2 id="hjH">Honest judge</h2><p class="small mut">Where your confidence and your results disagree. Both kinds are worth knowing.</p>
-  ${mm.map(p=>`<a class="quest" style="margin-top:8px;padding:10px" href="#star-${p.id}"><span class="grow small"><b>${p.id}</b> ${rateB(p.r)} but results say ${tierB(tierOf(p))} ${p.ev}%<br><span class="tiny">${mismatch(p)==="over"?"Check it with a quick quiz":"You know more than you think"}</span></span><span aria-hidden="true">›</span></a>`).join("")||`<p class="small">No disagreements right now.</p>`}
+  ${mm.map(p=>`<a class="quest" style="margin-top:8px;padding:10px" href="#star-${p.id}"><span class="grow small"><b>${p.id}</b> ${rateB(p.r,p.lv)} but results say ${tierB(tierOf(p))} ${p.ev}%<br><span class="tiny">${mismatch(p)==="over"?"Check it with a quick quiz":"You know more than you think"}</span></span><span aria-hidden="true">›</span></a>`).join("")||`<p class="small">No disagreements right now.</p>`}
   <p class="tiny" style="margin-top:8px">Ratings never light stars. Matching them to your evidence earns the Honest Judge entry in your Codex.</p><a class="btn" href="#confidence" style="margin-top:10px;width:100%">🙋 Update my confidence ratings</a></section>
  <section class="panel s4 game" aria-labelledby="bcH"><h2 id="bcH">Class beacon</h2><p class="small mut">10B's shared light. No names, no rankings: everyone's results feed it.</p>
   <div class="row" style="margin:10px 0"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="#f5b301" stroke-width="8" stroke-linecap="round" stroke-dasharray="${163*.68} 300" transform="rotate(-90 32 32)"/></svg><div><div class="big" style="font-size:1.6rem">1,204</div><div class="small mut">stars lit this half term</div></div></div>
@@ -409,7 +422,7 @@ V.chart=(arg)=>{if(arg==="list"||!GAME)CHART="list";
   return `<details class="realm" ${FILTER!=="all"||i===6?"open":""}><summary><span class="swatch" style="background:${fog(i)?"transparent;border:1.5px dashed #7f8bb5":r.hue}"></span><span><b>${r.n}</b><br><span class="small mut">${fog(i)?"Opens when your class starts this topic":st.lit+" of "+st.tot+" lit"}${st.due?` · <span class="due">⚠ ${st.due} need a visit</span>`:""}</span></span><span class="chev" aria-hidden="true">›</span></summary>
   ${fog(i)?`<p class="small mut" style="padding:0 16px 14px">This topic opens when your class starts it. You can open every topic in Settings.</p>`:`<table class="resp"><thead><tr><th>Star</th><th>Key idea</th><th class="hide-sm">Evidence</th><th class="hide-sm">Your rating</th><th>Review</th></tr></thead><tbody>${rows.map(p=>rowHTML(p)).join("")}</tbody></table>`}</details>`}).join("");
 };
-function rowHTML(p){const t=tierOf(p);return `<tr class="click" data-star="${p.id}" tabindex="0" aria-label="${p.id}, ${TN[t]}"><td><span class="row" style="gap:8px">${tierB(t)}<span class="pid">${p.id}</span></span></td><td class="k" data-keep>${esc(WORD==="student"?p.k:p.o)}</td><td class="hide-sm">${p.ev==null?'<span class="mut">No results yet</span>':`${TN[t]} · ${p.ev}%`}</td><td class="hide-sm">${rateB(p.r)}</td><td class="wide small">${isDue(p)?`<span class="due">⚠ Overdue ${-p.next} days</span>`:lit(p)?`<span class="mut">Next ${day(p.next)}</span>`:'<span class="mut">Light it first</span>'}</td></tr>`}
+function rowHTML(p){const t=tierOf(p);return `<tr class="click" data-star="${p.id}" tabindex="0" aria-label="${p.id}, ${TN[t]}"><td><span class="row" style="gap:8px">${tierB(t)}<span class="pid">${p.id}</span></span></td><td class="k" data-keep>${esc(WORD==="student"?p.k:p.o)}</td><td class="hide-sm">${p.ev==null?'<span class="mut">No results yet</span>':`${TN[t]} · ${p.ev}%`}</td><td class="hide-sm">${rateB(p.r,p.lv)}</td><td class="wide small">${isDue(p)?`<span class="due">⚠ Overdue ${-p.next} days</span>`:lit(p)?`<span class="mut">Next ${day(p.next)}</span>`:'<span class="mut">Light it first</span>'}</td></tr>`}
 /* realm */
 V.realm=(arg)=>{const i=(+arg||1)-1,r=R[i],st=realmStats(i),conq=r.st==="conq"&&st.lit===st.tot;const subs=[...new Set(st.ps.map(p=>p.s))];
  return `<a href="#chart" class="small">‹ Star chart</a><figure class="banner" style="margin:10px 0 16px"><img src="img/${r.img}.jpg" style="object-position:${r.pos}" alt=""><div class="shade"></div><figcaption>Real image: ${r.cap}. NASA Roman Space Telescope</figcaption><div class="txt"><div class="kick">Topic ${i+1}</div><h1 style="margin:4px 0 6px">${r.realm}</h1></div></figure>
@@ -444,7 +457,7 @@ V.star=(id)=>{const p=P.find(x=>x.id===id)||P[0],r=R[p.t-1],t=tierOf(p),mm=misma
  </section></div>`};
 function judgeText(p,mm){if(p.ev==null)return "<b>No results yet.</b> Try a quick quiz to see if your rating is right.";if(!p.r)return "<b>Not rated yet.</b> Rate yourself, then compare with your results.";
  if(!mm)return `<b>⚖ Honest judge: match.</b> Your rating agrees with your results (${p.ev}%). This counts towards the Honest Judge Codex entry.`;
- return mm==="over"?`<b>⚠ Check this one.</b> You rated it ${RT[p.r][1].toLowerCase()}, but your results are ${p.ev}%. A quick quiz will show which is right.`:`<b>You know more than you think.</b> You rated it ${RT[p.r][1].toLowerCase()}, but your results are ${p.ev}%. You could raise your rating.`}
+ return mm==="over"?`<b>⚠ Check this one.</b> You rated it ${p.lv?"“"+LV[p.lv][0]+"”":RT[p.r][1].toLowerCase()}, but your results are ${p.ev}%. A quick quiz will show which is right.`:`<b>You know more than you think.</b> You rated it ${p.lv?"“"+LV[p.lv][0]+"”":RT[p.r][1].toLowerCase()}, but your results are ${p.ev}%. You could raise your rating.`}
 function curve(p){if(!lit(p))return `<p class="small mut">Once this star is lit, this chart shows how its light fades if you don't review it, and when to come back.</p>`;
  const gap=p.gap,next=p.next,W2=520,H2=150,x0=36,x1=W2-10,dmin=-gap+Math.min(next,0)-4,dmax=Math.max(next,0)+gap*2+4,X=d=>x0+(d-dmin)/(dmax-dmin)*(x1-x0),Y=v=>12+(100-v)/100*(H2-36);
  const inf=d=>d<=next?100:Math.max(25,100*Math.pow(.5,(d-next)/gap));let path="",fut="";for(let d=dmin;d<=dmax;d+=.5){const pt=`${X(d).toFixed(1)},${Y(inf(d)).toFixed(1)} `;if(d<=0)path+=pt;else fut+=pt}
@@ -604,15 +617,15 @@ function addResult(id,src,pct){const p=pt(id);if(!p)return null;const was=p.ev;a
 const evLine=(id,ch)=>`<b>${id}</b>: ${ch.was==null?"no results before, now":`${ch.was}% before, now`} <b>${ch.now}%</b> (${TN[tierOf(pt(id))]})`;
 
 /* ---------- confidence ratings: every change is kept ---------- */
-const RSEED={};P.forEach((p,i)=>{if(!p.r0)return;RSEED[p.id]=p.r0==="g"&&p.n>=5&&i%3===0?[[-63,"a"],[-21,"g"]]:p.r0==="r"&&i%2?[[-48,"a"],[-12,"r"]]:[[-56,p.r0]]});
+const RSEED={};P.forEach((p,i)=>{if(!p.lv)return;RSEED[p.id]=p.lv>=4&&p.n>=5&&i%3===0?[[-63,3],[-21,p.lv]]:p.lv<=2&&i%2?[[-48,3],[-12,p.lv]]:[[-56,p.lv]]});
 const rHist=p=>(RSEED[p.id]||[]).concat(DS.rat[p.id]||[]);
-Object.keys(DS.rat).forEach(id=>{const p=pt(id),h=DS.rat[id];if(p&&h.length)p.r=h[h.length-1][1]});
+Object.keys(DS.rat).forEach(id=>{const p=pt(id),h=DS.rat[id]=DS.rat[id].map(([d,v])=>[d,typeof v==="string"?({r:2,a:3,g:4})[v]:v]);if(p&&h.length){p.lv=h[h.length-1][1];p.r=LV[p.lv][2]}});
 Object.keys(DS.res).forEach(id=>{const p=pt(id);if(p)DS.res[id].forEach(([s,v])=>applyResult(p,s,v))});
 Object.keys(DS.sk).forEach(k=>{const s=SK.find(x=>x.k===k);if(s)s.v=DS.sk[k]});
 Object.keys(DS.sim).forEach(n=>{const s=SIMS.find(x=>x.n===n);if(s){Object.assign(s,DS.sim[n])}});SIMTOT=SIMS.reduce((a,s)=>a+simStars(s),0);
-function setRating(id,r){const p=pt(id);if(!p)return;const h=DS.rat[id]=DS.rat[id]||[];if(h.length&&h[h.length-1][0]===0)h.pop();h.push([0,r]);p.r=r;dsSave()}
-function rateCtl(p,compact){const off=fog(p.t-1);return `<div class="ratebtns${compact?" cmp":""}" role="radiogroup" aria-label="How confident are you about ${p.id}?">${["g","a","r"].map(k=>`<button role="radio" aria-checked="${p.r===k}" data-rate="${p.id}" data-v="${k}" class="${RT[k][2]}" ${off?"disabled":""}><span aria-hidden="true">${RT[k][0]}</span>${RT[k][1]}</button>`).join("")}</div>`}
-function rateHist(p){const h=rHist(p);if(!h.length)return `<p class="tiny" style="margin-top:6px">No ratings yet.</p>`;return `<p class="tiny rhist" style="margin-top:6px">Your ratings: ${h.map(([d,r])=>`<span class="${RT[r][2]}"><span aria-hidden="true">${RT[r][0]}</span> ${RT[r][1]}</span> <span class="mut">${d===0?"today":day(d).replace(/^\w+ /,"")}</span>`).join(' <span aria-hidden="true">→</span> ')}</p>`}
+function setRating(id,r){const p=pt(id);if(!p)return;const h=DS.rat[id]=DS.rat[id]||[];if(h.length&&h[h.length-1][0]===0)h.pop();h.push([0,r]);p.lv=r;p.r=LV[r][2];dsSave()}
+function rateCtl(p,compact){const off=fog(p.t-1);return `<div class="ratebtns lv5${compact?" cmp":""}" role="radiogroup" aria-label="How confident are you about ${p.id}?">${[1,2,3,4,5].map(k=>{const b=LV[k][2];return `<button role="radio" aria-checked="${p.lv===k}" data-rate="${p.id}" data-v="${k}" class="${RT[b][2]}" title="${LV[k][0]}" aria-label="${k}: ${LV[k][0]}" ${off?"disabled":""}><span class="lvn" aria-hidden="true">${RT[b][0]} ${k}</span><span class="lvt" aria-hidden="true">${compact?LV[k][1]:LV[k][0]}</span></button>`}).join("")}</div>`}
+function rateHist(p){const h=rHist(p);if(!h.length)return `<p class="tiny" style="margin-top:6px">No ratings yet.</p>`;return `<p class="tiny rhist" style="margin-top:6px">Your ratings: ${h.map(([d,k])=>`<span class="${RT[LV[k][2]][2]}"><span aria-hidden="true">${RT[LV[k][2]][0]}</span> ${k} ${LV[k][1]}</span> <span class="mut">${d===0?"today":day(d).replace(/^\w+ /,"")}</span>`).join(' <span aria-hidden="true">→</span> ')}</p>`}
 
 /* My confidence: rate a whole topic quickly */
 let CF="all";
@@ -621,11 +634,12 @@ function cfRow(p){const mm=mismatch(p),t=tierOf(p),h=rHist(p),last=h.length?h[h.
  <div class="tiny" style="margin-top:3px">${p.ev==null?"No results yet":`${tierB(t)} ${TN[t]} · ${p.ev}%`}${mm==="over"?' · <span class="due">⚠ Results are lower than your rating</span>':mm==="under"?' · <span style="color:var(--sky)">↑ Results are higher than your rating</span>':""}${last!=null?` · <span class="mut">Rated ${last===0?"today":day(last).replace(/^\w+ /,"")}</span>`:""}</div></div>${rateCtl(p,1)}</div>`}
 V.confidence=(arg)=>{const t=+arg>=1&&+arg<=8?+arg:4,pts=byT(t),off=fog(t-1);
  const L=pts.filter(p=>CF==="none"?!p.r:CF==="mm"?mismatch(p):true);
- const cnt=k=>pts.filter(p=>k?p.r===k:!p.r).length;
- return `<h1>My confidence</h1><p class="mut" style="max-width:70ch">How sure do you feel about each spec point? Be honest: it helps you and your teacher see where to help. Your rating never counts as a result, and every change is kept, so you can see how your confidence grows.</p>
+ const cnt=k=>pts.filter(p=>k?p.lv===k:!p.lv).length;
+ return `<h1>My confidence</h1><p class="mut" style="max-width:70ch">How sure do you feel about each spec point? Pick a level from 1 to 5. Be honest: it helps you and your teacher see where to help. Your rating never counts as a result, and every change is kept, so you can see how your confidence grows.</p>
  <div class="tabs" role="tablist" aria-label="Topic">${R.map((r,i)=>`<a role="tab" href="#confidence-${i+1}" aria-selected="${i+1===t}">${r.short}</a>`).join("")}</div>
  <div class="panel" style="margin-top:12px"><div class="row" style="flex-wrap:wrap;gap:10px"><h2 class="grow">${R[t-1].n}</h2>
-  <span class="small" id="cfSum">${[["g"],["a"],["r"]].map(([k])=>`<span class="rate ${RT[k][2]}"><span aria-hidden="true">${RT[k][0]}</span>${cnt(k)} ${RT[k][1].toLowerCase()}</span>`).join(" ")} <span class="rate r-n"><span aria-hidden="true">○</span>${cnt(null)} not rated</span></span></div>
+  <span class="small" id="cfSum">${[1,2,3,4,5].map(k=>`<span class="rate ${RT[LV[k][2]][2]}"><span aria-hidden="true">${RT[LV[k][2]][0]}</span>${k}: ${cnt(k)}</span>`).join(" ")} <span class="rate r-n"><span aria-hidden="true">○</span>${cnt(null)} not rated</span></span></div>
+  <ol class="lvkey small">${[1,2,3,4,5].map(k=>`<li class="${RT[LV[k][2]][2]}"><b><span aria-hidden="true">${RT[LV[k][2]][0]}</span> ${k}</b> <span style="color:var(--ink)">${LV[k][0]}</span></li>`).join("")}</ol>
   <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px" role="group" aria-label="Show">${[["all","All "+pts.length],["none","Not rated"],["mm","Doesn't match my results"]].map(([k,l])=>`<button class="chip" data-cf="${k}" aria-pressed="${CF===k}">${l}</button>`).join("")}</div>
   ${off?`<p class="small" style="margin-top:12px">○ Your class hasn't started this topic yet. You can rate it once it opens.</p>`:""}
   <div class="clist">${L.length?L.map(cfRow).join(""):`<p class="small mut" style="padding:14px 0">Nothing to show here. ${CF==="none"?"You've rated every spec point in this topic.":"Your ratings match your results."}</p>`}</div></div>`};
@@ -763,10 +777,10 @@ function practiseBtns(p){const sim=SIMS.filter(s=>s.t===p.t)[0],pk=PAPERS.findIn
 
 /* ---------- events ---------- */
 function bindDemo(){
- document.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{const id=b.dataset.rate,p=pt(id),was=p.r;setRating(id,b.dataset.v);
+ document.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{const id=b.dataset.rate,p=pt(id),was=p.lv;setRating(id,+b.dataset.v);
   const row=$("#cr-"+id.replace(".","_"));if(row){const fresh=document.createElement("div");fresh.innerHTML=cfRow(p);row.replaceWith(fresh.firstChild);const sum=$("#cfSum");if(sum){const t=document.createElement("div");t.innerHTML=V.confidence(String(p.t));const ns=t.querySelector("#cfSum");if(ns)sum.innerHTML=ns.innerHTML}bindDemo();const nb=document.querySelector(`#cr-${id.replace(".","_")} [data-v="${b.dataset.v}"]`);if(nb)nb.focus()}
   else{SCROLL=false;FOCUS=false;route();const nb=document.querySelector(`[data-rate="${id}"][data-v="${b.dataset.v}"]`);if(nb)nb.focus()}
-  toast(`<b>Saved: ${RT[b.dataset.v][1]}</b> for ${id}${was&&was!==b.dataset.v?` (was ${RT[was][1].toLowerCase()})`:""}. Your past ratings are kept.`)});
+  toast(`<b>Saved: ${b.dataset.v} · ${LV[b.dataset.v][0]}</b> for ${id}${was&&was!==+b.dataset.v?` (was ${was} · ${LV[was][1].toLowerCase()})`:""}. Your past ratings are kept.`)});
  document.querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>{CF=b.dataset.cf;SCROLL=false;FOCUS=false;route()});
  document.querySelectorAll("[data-ro]").forEach(b=>b.onclick=()=>{runCheck(+b.dataset.ro);SCROLL=false;FOCUS=false;route();const n=$("#rNext");if(n)n.focus()});
  const rf=$("#rForm");if(rf){const inp=$("#rIn");if(!RUN.done&&FOCUS!==false)setTimeout(()=>inp.focus({preventScroll:true}),0);rf.onsubmit=e=>{e.preventDefault();if(RUN.done)return;if(!inp.value.trim()){inp.focus();toast("Type an answer first. Having a go helps you remember, even if it's wrong.");return}runCheck(inp.value);SCROLL=false;FOCUS=false;route();const n=$("#rNext");if(n)n.focus()}}

@@ -16,7 +16,7 @@ The galaxy map grows as the student works. Each topic is a coloured branch that 
 
 Every section has something you can try, and what you do is saved in this browser only (Settings has a reset button):
 
-- **My confidence** (`#confidence-N`): rate every spec point in a topic as confident, unsure or not confident. Every change is kept, and the spec point page shows the history.
+- **My confidence** (`#confidence-N`): rate every spec point in a topic on the hub's 5-level scale (1 Not learnt yet, 2 Seen it but can't do it yet, 3 Can do it with notes or help, 4 Can do it from memory, 5 Exam-ready), the same levels as the Sheet's Scale tab. Every change is kept, and the spec point page shows the history.
 - **Quick quiz** (`#quiz-P7.3`): 3 questions on a spec point; the result is added to its evidence.
 - **Exam questions** (`#paper-0`, `#paper-1`, `#paper-2`): exam-style questions written for the mock-up, with a figure, answer boxes, a mark scheme to self-mark against, and results saved per spec point as past-paper evidence.
 - **Half-life lab** (`#lab`): a mini sim with 5 questions out of 10; the best score sets the sim stars.

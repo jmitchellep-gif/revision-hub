@@ -11,15 +11,15 @@ function addResult(id,src,pct){const p=pt(id);if(!p)return null;const was=p.ev;a
 const evLine=(id,ch)=>`<b>${id}</b>: ${ch.was==null?"no results before, now":`${ch.was}% before, now`} <b>${ch.now}%</b> (${TN[tierOf(pt(id))]})`;
 
 /* ---------- confidence ratings: every change is kept ---------- */
-const RSEED={};P.forEach((p,i)=>{if(!p.r0)return;RSEED[p.id]=p.r0==="g"&&p.n>=5&&i%3===0?[[-63,"a"],[-21,"g"]]:p.r0==="r"&&i%2?[[-48,"a"],[-12,"r"]]:[[-56,p.r0]]});
+const RSEED={};P.forEach((p,i)=>{if(!p.lv)return;RSEED[p.id]=p.lv>=4&&p.n>=5&&i%3===0?[[-63,3],[-21,p.lv]]:p.lv<=2&&i%2?[[-48,3],[-12,p.lv]]:[[-56,p.lv]]});
 const rHist=p=>(RSEED[p.id]||[]).concat(DS.rat[p.id]||[]);
-Object.keys(DS.rat).forEach(id=>{const p=pt(id),h=DS.rat[id];if(p&&h.length)p.r=h[h.length-1][1]});
+Object.keys(DS.rat).forEach(id=>{const p=pt(id),h=DS.rat[id]=DS.rat[id].map(([d,v])=>[d,typeof v==="string"?({r:2,a:3,g:4})[v]:v]);if(p&&h.length){p.lv=h[h.length-1][1];p.r=LV[p.lv][2]}});
 Object.keys(DS.res).forEach(id=>{const p=pt(id);if(p)DS.res[id].forEach(([s,v])=>applyResult(p,s,v))});
 Object.keys(DS.sk).forEach(k=>{const s=SK.find(x=>x.k===k);if(s)s.v=DS.sk[k]});
 Object.keys(DS.sim).forEach(n=>{const s=SIMS.find(x=>x.n===n);if(s){Object.assign(s,DS.sim[n])}});SIMTOT=SIMS.reduce((a,s)=>a+simStars(s),0);
-function setRating(id,r){const p=pt(id);if(!p)return;const h=DS.rat[id]=DS.rat[id]||[];if(h.length&&h[h.length-1][0]===0)h.pop();h.push([0,r]);p.r=r;dsSave()}
-function rateCtl(p,compact){const off=fog(p.t-1);return `<div class="ratebtns${compact?" cmp":""}" role="radiogroup" aria-label="How confident are you about ${p.id}?">${["g","a","r"].map(k=>`<button role="radio" aria-checked="${p.r===k}" data-rate="${p.id}" data-v="${k}" class="${RT[k][2]}" ${off?"disabled":""}><span aria-hidden="true">${RT[k][0]}</span>${RT[k][1]}</button>`).join("")}</div>`}
-function rateHist(p){const h=rHist(p);if(!h.length)return `<p class="tiny" style="margin-top:6px">No ratings yet.</p>`;return `<p class="tiny rhist" style="margin-top:6px">Your ratings: ${h.map(([d,r])=>`<span class="${RT[r][2]}"><span aria-hidden="true">${RT[r][0]}</span> ${RT[r][1]}</span> <span class="mut">${d===0?"today":day(d).replace(/^\w+ /,"")}</span>`).join(' <span aria-hidden="true">→</span> ')}</p>`}
+function setRating(id,r){const p=pt(id);if(!p)return;const h=DS.rat[id]=DS.rat[id]||[];if(h.length&&h[h.length-1][0]===0)h.pop();h.push([0,r]);p.lv=r;p.r=LV[r][2];dsSave()}
+function rateCtl(p,compact){const off=fog(p.t-1);return `<div class="ratebtns lv5${compact?" cmp":""}" role="radiogroup" aria-label="How confident are you about ${p.id}?">${[1,2,3,4,5].map(k=>{const b=LV[k][2];return `<button role="radio" aria-checked="${p.lv===k}" data-rate="${p.id}" data-v="${k}" class="${RT[b][2]}" title="${LV[k][0]}" aria-label="${k}: ${LV[k][0]}" ${off?"disabled":""}><span class="lvn" aria-hidden="true">${RT[b][0]} ${k}</span><span class="lvt" aria-hidden="true">${compact?LV[k][1]:LV[k][0]}</span></button>`}).join("")}</div>`}
+function rateHist(p){const h=rHist(p);if(!h.length)return `<p class="tiny" style="margin-top:6px">No ratings yet.</p>`;return `<p class="tiny rhist" style="margin-top:6px">Your ratings: ${h.map(([d,k])=>`<span class="${RT[LV[k][2]][2]}"><span aria-hidden="true">${RT[LV[k][2]][0]}</span> ${k} ${LV[k][1]}</span> <span class="mut">${d===0?"today":day(d).replace(/^\w+ /,"")}</span>`).join(' <span aria-hidden="true">→</span> ')}</p>`}
 
 /* My confidence: rate a whole topic quickly */
 let CF="all";
@@ -28,11 +28,12 @@ function cfRow(p){const mm=mismatch(p),t=tierOf(p),h=rHist(p),last=h.length?h[h.
  <div class="tiny" style="margin-top:3px">${p.ev==null?"No results yet":`${tierB(t)} ${TN[t]} · ${p.ev}%`}${mm==="over"?' · <span class="due">⚠ Results are lower than your rating</span>':mm==="under"?' · <span style="color:var(--sky)">↑ Results are higher than your rating</span>':""}${last!=null?` · <span class="mut">Rated ${last===0?"today":day(last).replace(/^\w+ /,"")}</span>`:""}</div></div>${rateCtl(p,1)}</div>`}
 V.confidence=(arg)=>{const t=+arg>=1&&+arg<=8?+arg:4,pts=byT(t),off=fog(t-1);
  const L=pts.filter(p=>CF==="none"?!p.r:CF==="mm"?mismatch(p):true);
- const cnt=k=>pts.filter(p=>k?p.r===k:!p.r).length;
- return `<h1>My confidence</h1><p class="mut" style="max-width:70ch">How sure do you feel about each spec point? Be honest: it helps you and your teacher see where to help. Your rating never counts as a result, and every change is kept, so you can see how your confidence grows.</p>
+ const cnt=k=>pts.filter(p=>k?p.lv===k:!p.lv).length;
+ return `<h1>My confidence</h1><p class="mut" style="max-width:70ch">How sure do you feel about each spec point? Pick a level from 1 to 5. Be honest: it helps you and your teacher see where to help. Your rating never counts as a result, and every change is kept, so you can see how your confidence grows.</p>
  <div class="tabs" role="tablist" aria-label="Topic">${R.map((r,i)=>`<a role="tab" href="#confidence-${i+1}" aria-selected="${i+1===t}">${r.short}</a>`).join("")}</div>
  <div class="panel" style="margin-top:12px"><div class="row" style="flex-wrap:wrap;gap:10px"><h2 class="grow">${R[t-1].n}</h2>
-  <span class="small" id="cfSum">${[["g"],["a"],["r"]].map(([k])=>`<span class="rate ${RT[k][2]}"><span aria-hidden="true">${RT[k][0]}</span>${cnt(k)} ${RT[k][1].toLowerCase()}</span>`).join(" ")} <span class="rate r-n"><span aria-hidden="true">○</span>${cnt(null)} not rated</span></span></div>
+  <span class="small" id="cfSum">${[1,2,3,4,5].map(k=>`<span class="rate ${RT[LV[k][2]][2]}"><span aria-hidden="true">${RT[LV[k][2]][0]}</span>${k}: ${cnt(k)}</span>`).join(" ")} <span class="rate r-n"><span aria-hidden="true">○</span>${cnt(null)} not rated</span></span></div>
+  <ol class="lvkey small">${[1,2,3,4,5].map(k=>`<li class="${RT[LV[k][2]][2]}"><b><span aria-hidden="true">${RT[LV[k][2]][0]}</span> ${k}</b> <span style="color:var(--ink)">${LV[k][0]}</span></li>`).join("")}</ol>
   <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px" role="group" aria-label="Show">${[["all","All "+pts.length],["none","Not rated"],["mm","Doesn't match my results"]].map(([k,l])=>`<button class="chip" data-cf="${k}" aria-pressed="${CF===k}">${l}</button>`).join("")}</div>
   ${off?`<p class="small" style="margin-top:12px">○ Your class hasn't started this topic yet. You can rate it once it opens.</p>`:""}
   <div class="clist">${L.length?L.map(cfRow).join(""):`<p class="small mut" style="padding:14px 0">Nothing to show here. ${CF==="none"?"You've rated every spec point in this topic.":"Your ratings match your results."}</p>`}</div></div>`};
@@ -170,10 +171,10 @@ function practiseBtns(p){const sim=SIMS.filter(s=>s.t===p.t)[0],pk=PAPERS.findIn
 
 /* ---------- events ---------- */
 function bindDemo(){
- document.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{const id=b.dataset.rate,p=pt(id),was=p.r;setRating(id,b.dataset.v);
+ document.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{const id=b.dataset.rate,p=pt(id),was=p.lv;setRating(id,+b.dataset.v);
   const row=$("#cr-"+id.replace(".","_"));if(row){const fresh=document.createElement("div");fresh.innerHTML=cfRow(p);row.replaceWith(fresh.firstChild);const sum=$("#cfSum");if(sum){const t=document.createElement("div");t.innerHTML=V.confidence(String(p.t));const ns=t.querySelector("#cfSum");if(ns)sum.innerHTML=ns.innerHTML}bindDemo();const nb=document.querySelector(`#cr-${id.replace(".","_")} [data-v="${b.dataset.v}"]`);if(nb)nb.focus()}
   else{SCROLL=false;FOCUS=false;route();const nb=document.querySelector(`[data-rate="${id}"][data-v="${b.dataset.v}"]`);if(nb)nb.focus()}
-  toast(`<b>Saved: ${RT[b.dataset.v][1]}</b> for ${id}${was&&was!==b.dataset.v?` (was ${RT[was][1].toLowerCase()})`:""}. Your past ratings are kept.`)});
+  toast(`<b>Saved: ${b.dataset.v} · ${LV[b.dataset.v][0]}</b> for ${id}${was&&was!==+b.dataset.v?` (was ${was} · ${LV[was][1].toLowerCase()})`:""}. Your past ratings are kept.`)});
  document.querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>{CF=b.dataset.cf;SCROLL=false;FOCUS=false;route()});
  document.querySelectorAll("[data-ro]").forEach(b=>b.onclick=()=>{runCheck(+b.dataset.ro);SCROLL=false;FOCUS=false;route();const n=$("#rNext");if(n)n.focus()});
  const rf=$("#rForm");if(rf){const inp=$("#rIn");if(!RUN.done&&FOCUS!==false)setTimeout(()=>inp.focus({preventScroll:true}),0);rf.onsubmit=e=>{e.preventDefault();if(RUN.done)return;if(!inp.value.trim()){inp.focus();toast("Type an answer first. Having a go helps you remember, even if it's wrong.");return}runCheck(inp.value);SCROLL=false;FOCUS=false;route();const n=$("#rNext");if(n)n.focus()}}
