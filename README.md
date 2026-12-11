@@ -17,6 +17,8 @@ The galaxy map grows as the student works. Each topic is a coloured branch that 
 Every section has something you can try, and what you do is saved in this browser only (Settings has a reset button):
 
 - **My confidence** (`#confidence-N`): rate every spec point in a topic on the hub's 5-level scale (1 Not learnt yet, 2 Seen it but can't do it yet, 3 Can do it with notes or help, 4 Can do it from memory, 5 Exam-ready), the same levels as the Sheet's Scale tab. Every change is kept, and the spec point page shows the history.
+- **Teaching timeline** (teacher view): set when lessons on each topic started and when the unit was complete. Students see a tag (Not taught yet, Being taught, Unit complete) on My confidence. The History chart marks both dates, and each rating change notes whether it was before lessons, during lessons or after the unit.
+- **One at a time**: on a first pass through a topic, My confidence shows one spec point at a time (number, then the next one appears). Students can switch to the whole list.
 - **History** (`#history`, `#history-N`): confidence over 12 weeks against results, and a dated list of rating changes and results.
 - **Quick quiz** (`#quiz-P7.3`): 3 questions on a spec point; the result is added to its evidence.
 - **Exam questions** (`#paper-0`, `#paper-1`, `#paper-2`): exam-style questions written for the mock-up, with a figure, answer boxes, a mark scheme to self-mark against, and results saved per spec point as past-paper evidence.
