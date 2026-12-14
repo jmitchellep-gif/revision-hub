@@ -240,7 +240,7 @@ V.bridge=()=>{const L=lit(),f=S.filter(fading),ex=expeditions(),nt=nearlyThere()
 let CHART="map",FILTER="all";
 V.chart=(arg)=>{if(arg==="list"||!GAME)CHART="list";
  const head=`<div class="vhead"><h1>${w("map")}</h1>${GAME?`<div class="seg" role="group" aria-label="View"><button data-c="map" aria-pressed="${CHART==="map"}">Map</button><button data-c="list" aria-pressed="${CHART==="list"}">List</button></div>`:""}</div>`;
- if(CHART==="map")return head+`<iframe class="frame" style="width:100%;height:calc(100vh - 150px);min-height:520px;border:1px solid var(--edge);border-radius:var(--r);background:var(--bg)" title="Galaxy map. The list has the same information as text." src="galaxy.html?embed=1"></iframe>`;
+ if(CHART==="map")return head+`<iframe class="frame" style="width:100%;height:calc(100vh - 150px);min-height:520px;border:1px solid var(--edge);border-radius:var(--r);background:var(--bg)" title="Galaxy map. The list has the same information as text." src="map.html"></iframe>`;
  const F=[["all",`All ${S.length}`],["due","⚠ Needs a review"],["dark",w("unlit")[0].toUpperCase()+w("unlit").slice(1)],["mm","Rating doesn't match"]];
  const pass=s=>FILTER==="all"||(FILTER==="due"&&fading(s))||(FILTER==="dark"&&!isLit(s))||(FILTER==="mm"&&mismatch(s));
  return head+`<div class="chips" role="group" aria-label="Show" style="margin-bottom:14px">${F.map(f=>`<button class="chip" data-f="${f[0]}" aria-pressed="${FILTER===f[0]}">${f[1]}</button>`).join("")}</div>`+
