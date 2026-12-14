@@ -69,7 +69,7 @@ function frame(now){requestAnimationFrame(frame);const t=now/1000;for(const k of
   const [x,y]=SC(Math.cos(a)*R,Math.sin(a)*R),lab=pc?`${T.s} ${pc}%`:`${T.s}: uncharted`;ctx.font="700 15px 'Exo 2'";const w=ctx.measureText(lab).width+18;const bx=x-w/2,by=y-12;
   ctx.fillStyle="#0b1129e6";ctx.strokeStyle=T.c;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(bx,by,w,25,12);ctx.fill();ctx.stroke();ctx.fillStyle=T.c;ctx.textAlign="center";ctx.fillText(lab,x,y+6);T.lab=[bx,by,w,25]});
  const [cx,cy]=SC(0,0);hex(cx,cy,s*1.05);const cg=ctx.createRadialGradient(cx,cy,0,cx,cy,s*1.2);cg.addColorStop(0,"#fffbe8");cg.addColorStop(1,"#ffcf6a");ctx.fillStyle=cg;ctx.fill();ctx.fillStyle="#3a2600";ctx.font="700 11px 'Exo 2'";ctx.textAlign="center";ctx.fillText("CORE",cx,cy+4);
- for(let k=FX.length-1;k>=0;k--){const f=FX[k],u=(now-f.t0)/1100;if(u>1){FX.splice(k,1);continue}const [x,y]=SC(f.x,f.y);ctx.globalAlpha=1-u;ctx.strokeStyle=f.c;ctx.lineWidth=3;hex(x,y,s*(1+u*(f.big?5:2)));ctx.stroke();ctx.globalAlpha=1}}
+ for(let k=FX.length-1;k>=0;k--){const f=FX[k],u=Math.max(0,(now-f.t0)/1100);if(u>1){FX.splice(k,1);continue}const [x,y]=SC(f.x,f.y);ctx.globalAlpha=1-u;ctx.strokeStyle=f.c;ctx.lineWidth=3;hex(x,y,s*(1+u*(f.big?5:2)));ctx.stroke();ctx.globalAlpha=1}}
 requestAnimationFrame(frame);
 let drag=null;
 cv.addEventListener("pointerdown",e=>drag={x:e.clientX,y:e.clientY,cx:goal.x,cy:goal.y,m:0});

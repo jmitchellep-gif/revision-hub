@@ -80,7 +80,7 @@ function frame(now){const t=(now-T0)/1000;requestAnimationFrame(frame);
  // core
  const [cx,cy]=S(0,0);ctx.font="700 12px 'Exo 2'";ctx.fillStyle="#fff6d8";ctx.textAlign="center";ctx.fillText("THE CORE",cx,cy+4);
  // effects: bursts when a star lights
- for(let k=FX.length-1;k>=0;k--){const f=FX[k],u=(now-f.t0)/1200;if(u>1){FX.splice(k,1);continue}const [x,y]=S(f.x,f.y);
+ for(let k=FX.length-1;k>=0;k--){const f=FX[k],u=Math.max(0,(now-f.t0)/1200);if(u>1){FX.splice(k,1);continue}const [x,y]=S(f.x,f.y);
   ctx.strokeStyle=f.c;ctx.globalAlpha=1-u;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,10+u*120*cam.s*(f.big?3:1),0,7);ctx.stroke();
   for(let q=0;q<14;q++){const a=q/14*6.283,d=u*70*cam.s*(f.big?2:1);ctx.fillStyle="#fff";ctx.fillRect(x+Math.cos(a)*d,y+Math.sin(a)*d,2,2)}ctx.globalAlpha=1}}
 requestAnimationFrame(frame);

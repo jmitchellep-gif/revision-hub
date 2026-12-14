@@ -2,11 +2,11 @@
 (function(){
 const {P,TOP,TECH,OV,tier,due,lit,pct,unlock,esc}=K;
 const TEASE=["a pair of moons locked in a tug of war","a storm world crackling with lightning","a ringed ocean world that sings","a sun-scorched furnace world","a frozen world with ice geysers","a world wrapped in aurora","a nebula glowing from inside","something at the very edge of the universe"];
-const ROUND2=[["r2-a-living-galaxy.html","A Living galaxy"],["r2-b-deep-field.html","B Deep-field frontier"],["r2-c-planet-hopper.html","C Planet hopper"]];
+const ROUND2=[["r2-a-living-galaxy.html","A Living galaxy"],["r2-b-deep-field.html","B Deep-field frontier"],["r2-c-planet-hopper.html","C Planet hopper"],["r2-d-nebula-galaxy.html","D Nebula galaxy"]];
 let o;
 function shell(opt){o=opt;const here=location.pathname.split("/").pop();
  document.body.insertAdjacentHTML("afterbegin",`<header class="hd"><h1>${esc(o.title)}<small>${esc(o.sub)}</small></h1><span class="nv" style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn" href="index.html#round2">← Brainstorm</a>${ROUND2.map(m=>`<a class="btn ${m[0]===here?"sel":""}" href="${m[0]}">${m[1]}</a>`).join("")}</span></header>`);
- const v=document.getElementById("v2");
+ const v=document.getElementById("v2"),hd=document.querySelector(".hd"),fitTop=()=>v.style.top=hd.offsetHeight+"px";fitTop();new ResizeObserver(fitTop).observe(hd);
  v.insertAdjacentHTML("beforeend",`<div class="hud" id="hud"></div><div class="toast2" id="tst"></div>
  <div class="exp"><h2>Choose your next expedition</h2><div class="cards" id="cards"></div></div>
  <aside class="pn" id="pn" aria-live="polite"><button class="x" id="px" aria-label="Close">×</button><div id="pnc"></div></aside>`);
