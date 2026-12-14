@@ -21,6 +21,8 @@
  --done-ink:#ffffff;
  --change:#1d2a5c;         /* navy: other actions, Edit, Reset */
  --change-edge:#3a4c95;
+ --calc-num:#33468f;       /* calculator number keys: lighter than navy */
+ --calc-num-edge:#6077c9;
  --sel:#2c3f92;            /* selected segment: solid navy fill */
  --sel-edge:#9fb3ff;
  --del:#c0392b;            /* delete, final confirm only */

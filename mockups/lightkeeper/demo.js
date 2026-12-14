@@ -102,10 +102,18 @@ let TOOL=0,CALC="";
 function toolHTML(){const t=["Calculator","Equation sheet","Keywords"];
  return `<div class="mhead"><h2>${GAME?"Tool chest":"Tools"}</h2><button class="icon quiet" id="toolClose" aria-label="Close">${ic("close")}</button></div><div class="mbody">
  <div class="seg" role="tablist" style="display:flex;margin-bottom:14px">${t.map((n,i)=>`<button role="tab" data-tool="${i}" aria-selected="${TOOL===i}" style="flex:1;min-width:0">${n}</button>`).join("")}</div>
- ${TOOL===0?`<div class="calc" aria-label="Calculator"><div class="scr" id="cScr" role="status">${esc(CALC)||"0"}</div>${["C","⌫","(",")","sin","sin⁻¹","x²","√","7","8","9","÷","4","5","6","×","1","2","3","−","0",".","×10ⁿ","+","Ans","="].map(k=>`<button data-k="${k}" class="${k==="="?"main wide":k==="Ans"?"wide":""}" ${k==="Ans"?'title="Use the last answer"':k==="sin⁻¹"?'title="Inverse sine, in degrees"':k==="sin"?'title="Sine, in degrees"':""}>${k}</button>`).join("")}<div class="cap" id="cAns" style="grid-column:1/-1;text-align:right">${CANS!==""?"Ans = "+esc(CANS):""}</div></div><p class="cap" style="margin-top:10px">Only what 4PH1 needs: standard form, powers, roots and sine (degrees).</p>`
+ ${TOOL===0?`<div class="calc" aria-label="Calculator"><div class="scr" id="cScr" role="status">${esc(CALC)||"0"}</div>${CKEYS.map(([k,cls,kb,nm])=>`<button data-k="${k}" class="${cls}" title="${nm?nm+" · ":""}key: ${kb}">${k}</button>`).join("")}<div class="cap" id="cAns" style="grid-column:1/-1;text-align:right">${CANS!==""?"Ans = "+esc(CANS):""}</div></div><p class="cap" style="margin-top:10px">Only what 4PH1 needs: standard form, powers, roots and sine (degrees)..</p>`
  :TOOL===1?`<ul class="eqs">${EQS.map(([e,id])=>`<li>${esc(e)} <span class="cap">${id}</span></li>`).join("")}</ul>`
  :`<ul class="eqs">${KEYS.map(([k,d])=>`<li><b>${k}</b><br>${esc(d)}</li>`).join("")}</ul>`}</div>`}
 let CANS="",CJUST=false;
+const CKEYS=[["C","cfn","Delete","Clear"],["⌫","cfn","Backspace","Back"],["(","cop","("],[")","cop",")"],
+ ["sin","cfn","s","Sine, degrees"],["sin⁻¹","cfn","Shift+S","Inverse sine, degrees"],["x²","cfn","^","Square"],["√","cfn","r","Square root"],
+ ["7","cnum","7"],["8","cnum","8"],["9","cnum","9"],["÷","cop","/"],["4","cnum","4"],["5","cnum","5"],["6","cnum","6"],["×","cop","*"],
+ ["1","cnum","1"],["2","cnum","2"],["3","cnum","3"],["−","cop","-"],["0","cnum","0"],[".","cnum","."],["×10ⁿ","cfn","e","Times ten to the power"],["+","cop","+"],
+ ["Ans","cfn wide","a","Last answer"],["=","main wide","Enter"]];
+const CKB={"/":"÷","*":"×","x":"×","X":"×","-":"−","+":"+","(":"(",")":")",".":".",",":".","Enter":"=","=":"=","Backspace":"⌫","Delete":"C","a":"Ans","A":"Ans","e":"×10ⁿ","E":"×10ⁿ","s":"sin","S":"sin⁻¹","^":"x²","r":"√","R":"√"};
+addEventListener("keydown",e=>{const d=$("#drawer");if(!d||!d.classList.contains("open")||TOOL!==0||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ const k=/^[0-9]$/.test(e.key)?e.key:CKB[e.key];if(!k)return;e.preventDefault();calcPress(k);const b=d.querySelector(`[data-k="${CSS.escape(k)}"]`);if(b){b.classList.add("press");setTimeout(()=>b.classList.remove("press"),120)}});
 function calcEval(x){let e=x.replace(/Ans/g,"("+(CANS||"0")+")").replace(/×10ⁿ/g,"*10**").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/²/g,"**2").replace(/sin⁻¹\(/g,"ASIN(").replace(/sin\(/g,"SIN(").replace(/√\(/g,"SQRT(");
  if(/[^0-9+\-*/().e ]/.test(e.replace(/ASIN|SIN|SQRT/g,"")))throw 0;
  const v=Function("SIN","ASIN","SQRT","return ("+e+")")(d=>Math.sin(d*Math.PI/180),y=>Math.asin(y)*180/Math.PI,Math.sqrt);
