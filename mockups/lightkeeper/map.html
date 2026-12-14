@@ -113,8 +113,9 @@ function draw(now){
   T.tease=null;if(L<T.nodes.length-3){const m=T.nodes[Math.min(T.nodes.length-1,Math.floor((L+1+T.nodes.length)/2))],[x,y]=SC(m.x,m.y),r=30*cam.s;
    const q=ctx.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,"rgba(255,200,140,.32)");q.addColorStop(.4,T.c+"44");q.addColorStop(1,T.c+"00");ctx.fillStyle=q;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();T.tease=[x,y,r]}});
  /* labels last, so they sit above everything: topic names first, then star names where they fit */
- PLACED=[];TOP.forEach(T=>{const L=T.L,tip0=T.nodes[Math.min(T.nodes.length-1,Math.max(0,L+1))],[lx,ly]=SC(tip0.x,tip0.y),c=Math.cos(tip0.a);
-  T.lab=pill(lx+Math.cos(tip0.a)*26,ly+Math.sin(tip0.a)*26,L>=0?`${T.n} · ${T.lit} of ${T.nodes.length}`:`${T.n} · ${GAME?"uncharted":"not started"}`,T.c,15,c>.35?"left":c<-.35?"right":"center")});
+ PLACED=[];TOP.forEach(T=>{const L=T.L,tip=T.nodes[T.nodes.length-1],[lx,ly]=SC(tip.x,tip.y),c=Math.cos(tip.a),sn=Math.sin(tip.a),dim=L<0;
+  /* names live at the outer end of each arm; unexplored arms are muted */
+  ctx.globalAlpha=dim?.6:1;T.lab=pill(lx+c*22,ly+sn*22,L>=0?`${T.n} · ${T.lit} of ${T.nodes.length}`:T.n,dim?"#c9cde0":T.c,dim?14:15,c>.35?"left":c<-.35?"right":"center");ctx.globalAlpha=1});
  NODES.forEach(n=>n.lab=null);
  if(z>1.6){const cx=W/2,cy=H/2;NODES.filter(n=>n.vis&&n.sx>-50&&n.sx<W+50&&n.sy>-50&&n.sy<H+50).sort((a,b)=>Math.hypot(a.sx-cx,a.sy-cy)-Math.hypot(b.sx-cx,b.sy-cy)).forEach(n=>{
   const nx=-Math.sin(n.a),ny=Math.cos(n.a);for(const sd of[n.j%2?1:-1,n.j%2?-1:1]){const r=pill(n.sx+nx*18*sd,n.sy+ny*18*sd,n.s.n,"#e8ecff",14,nx*sd>0?"left":"right","star");if(r){n.lab=r;break}}})}
