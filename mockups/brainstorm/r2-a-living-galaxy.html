@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living galaxy mock-up</title>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="common2.css">
+<style>.v2{background:#03050d}canvas{cursor:grab}canvas:active{cursor:grabbing}</style></head>
+<body>
+<div class="v2" id="v2"><canvas id="cv" role="img" aria-label="A galaxy whose coloured branches grow from the core as spec points are proven; unexplored space is hidden in fog"></canvas></div>
+<script src="data.js"></script><script src="tech.js"></script><script src="common.js"></script><script src="common2.js"></script>
+<script>{
+const {P,TOP,TECH,tier,due,lit,pct,unlock}=K,cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// ---- layout: 8 gently curling branches, one star per spec point, a small gap between sub-topics
+TOP.forEach((T,i)=>{const a0=(i*45-90)*Math.PI/180;let r=120,prev=null;T.nodes=T.pts.map((p,j)=>{if(prev&&p.s!==prev)r+=26;prev=p.s;const a=a0+.5*(r/900),w=Math.sin(j*1.3+i)*11;
+ const n={p,x:Math.cos(a)*r-Math.sin(a)*w,y:Math.sin(a)*r+Math.cos(a)*w,a,r,T,ti:i};r+=40;return n});T.fogA=1});
+const NODES=TOP.flatMap(T=>T.nodes);
+const reachOf=T=>{let L=-1;T.nodes.forEach((n,j)=>{if(lit(n.p))L=j});return L};
+// ---- unlock beacons sit on the last star of the stars that earn them
+TECH.forEach(x=>{const ids=x.ids||P.filter(p=>p.t===x.t&&(x.cap||p.s===x.sub)).map(p=>p.id),T=TOP[x.t-1];const idx=Math.max(...ids.map(id=>T.nodes.findIndex(n=>n.p.id===id)));x.node=T.nodes[idx];x.idx=idx});
+// ---- background: star field + a faint real Roman image behind the core
+let BG=null,IMG=null;const im=new Image();im.onload=()=>{IMG=im;bakeNeb()};im.src="img/milky-way-core.jpg";
+function bakeBG(w,h){BG=document.createElement("canvas");BG.width=w;BG.height=h;const b=BG.getContext("2d");let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<w*h/900;i++){const x=r()*w,y=r()*h,m=r();b.fillStyle=m>.97?"#ffd9a8":m>.94?"#a8c8ff":"#fff";b.globalAlpha=.15+.6*r()*r();b.fillRect(x,y,m>.985?2:1,m>.985?2:1)}}
+// ---- nebula glow along explored parts of each branch (baked, re-baked when something lights)
+const NS=2600,NK=.5,NEB=document.createElement("canvas");NEB.width=NEB.height=NS*NK;
+function bakeNeb(){const g=NEB.getContext("2d");g.clearRect(0,0,NEB.width,NEB.height);g.save();g.scale(NK,NK);g.translate(NS/2,NS/2);
+ if(IMG){g.save();g.globalAlpha=.55;g.beginPath();g.arc(0,0,330,0,7);g.clip();const s=660/Math.min(IMG.width,IMG.height);g.drawImage(IMG,-IMG.width*s/2,-IMG.height*s/2,IMG.width*s,IMG.height*s);g.restore();
+  const v=g.createRadialGradient(0,0,120,0,0,330);v.addColorStop(0,"rgba(3,5,13,0)");v.addColorStop(1,"rgba(3,5,13,1)");g.fillStyle=v;g.beginPath();g.arc(0,0,331,0,7);g.fill()}
+ g.globalCompositeOperation="lighter";
+ const blob=(x,y,r,c,a)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c+Math.round(a*255).toString(16).padStart(2,"0"));q.addColorStop(1,c+"00");g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+ blob(0,0,240,"#fff0c8",.55);
+ TOP.forEach(T=>{const L=reachOf(T);T.nodes.forEach((n,j)=>{if(j>L)return;const t=tier(n.p),k={o:.08,b:.16,s:.24,g:.32}[t];blob(n.x,n.y,95+(j%3)*20,T.c,k);if(j%2)blob(n.x+Math.sin(j)*40,n.y+Math.cos(j)*40,60,"#ffffff",.05)})});
+ g.restore()}
+// ---- camera
+let W=0,H=0,cam={x:0,y:0,s:.5},goal={x:0,y:0,s:.5},userMoved=false;
+function fit(pts,pad=1){if(!pts.length)return;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys);
+ const s=Math.min(W/(Mx-mx+260*pad),(H-230)/(My-my+260*pad));goal={x:(mx+Mx)/2,y:(my+My)/2+70/s,s:Math.min(1.6,s)}}
+function home(){const pts=[[0,0]];TOP.forEach(T=>{const L=reachOf(T);const e=T.nodes[Math.min(T.nodes.length-1,L+2)];if(L>=0)T.nodes.slice(0,L+2).forEach(n=>pts.push([n.x,n.y]));else{const n=T.nodes[2];pts.push([n.x,n.y])}});fit(pts)}
+const FX=[];let T0=performance.now(),sel=null;
+function resize(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);bakeBG(W,H);if(!userMoved)home()}
+new ResizeObserver(resize).observe(cv);
+const S=(x,y)=>[(x-cam.x)*cam.s+W/2,(y-cam.y)*cam.s+H/2];
+function frame(now){const t=(now-T0)/1000;requestAnimationFrame(frame);
+ for(const k of["x","y","s"])cam[k]+=(goal[k]-cam[k])*(RM?1:.08);
+ ctx.globalCompositeOperation="source-over";ctx.fillStyle="#03050d";ctx.fillRect(0,0,W,H);if(BG)ctx.drawImage(BG,(-cam.x*cam.s*.08)%W,(-cam.y*cam.s*.08)%H),ctx.drawImage(BG,(-cam.x*cam.s*.08)%W+W,(-cam.y*cam.s*.08)%H);
+ const [nx,ny]=S(-NS/2,-NS/2);ctx.drawImage(NEB,nx,ny,NS*cam.s,NS*cam.s);
+ TOP.forEach((T,i)=>{const L=reachOf(T);T.fogA+=((L>=0?0:1)-T.fogA)*.03;
+  // fog over unexplored space, drifting slowly, with a teaser glow inside
+  const from=Math.max(0,L+2);for(let j=from;j<T.nodes.length;j+=2){const n=T.nodes[j],[x,y]=S(n.x+Math.sin(t*.2+j)*14,n.y+Math.cos(t*.17+j)*14),r=140*cam.s;
+   const q=ctx.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,"rgba(80,96,150,.30)");q.addColorStop(1,"rgba(70,84,130,0)");ctx.fillStyle=q;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+  if(L<T.nodes.length-2){const m=T.nodes[Math.min(T.nodes.length-1,Math.floor((from+T.nodes.length)/2))],[x,y]=S(m.x,m.y),pl=.5+.5*Math.sin(t*1.6+i),r=(70+16*pl)*cam.s;
+   const q=ctx.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,T.c+"66");q.addColorStop(1,T.c+"00");ctx.fillStyle=q;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+   ctx.fillStyle=T.c;ctx.globalAlpha=.6+.4*pl;ctx.font=`700 ${Math.max(20,44*cam.s)}px "Exo 2"`;ctx.textAlign="center";ctx.fillText("?",x,y+10*cam.s);ctx.globalAlpha=1;T.tease=[m.x,m.y]}
+  else T.tease=null;
+  // the branch path
+  ctx.lineCap="round";ctx.strokeStyle=T.c;ctx.globalAlpha=.55;ctx.lineWidth=Math.max(1.5,3*cam.s);ctx.beginPath();let [x0,y0]=S(0,0);ctx.moveTo(x0,y0);T.nodes.slice(0,L+1).forEach(n=>{const [x,y]=S(n.x,n.y);ctx.lineTo(x,y)});ctx.stroke();
+  if(L+1<T.nodes.length&&L>=0){ctx.setLineDash([3,7]);ctx.globalAlpha=.6;ctx.beginPath();const [a,b]=S(T.nodes[L].x,T.nodes[L].y),[c,d]=S(T.nodes[L+1].x,T.nodes[L+1].y);ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke();ctx.setLineDash([])}
+  if(L<0){ctx.setLineDash([2,9]);ctx.globalAlpha=.35;ctx.beginPath();ctx.moveTo(x0,y0);const [c,d]=S(T.nodes[1].x,T.nodes[1].y);ctx.lineTo(c,d);ctx.stroke();ctx.setLineDash([])}
+  ctx.globalAlpha=1;
+  // stars
+  T.nodes.forEach((n,j)=>{if(j>L+1)return;const [x,y]=S(n.x,n.y),p=n.p,tr=tier(p);n.sx=x;n.sy=y;n.vis=1;
+   if(tr==="o"){const pl=.5+.5*Math.sin(t*3);ctx.strokeStyle=T.c;ctx.globalAlpha=j===L+1?.5+.5*pl:.45;ctx.setLineDash([3,3]);ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,Math.max(5,9*cam.s),0,7);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}
+   else{const R={b:3,s:4,g:5.5}[tr]*Math.max(.8,cam.s*1.4),tw=.85+.15*Math.sin(t*2+j*1.7);
+    const q=ctx.createRadialGradient(x,y,0,x,y,R*5);q.addColorStop(0,T.c+"cc");q.addColorStop(1,T.c+"00");ctx.fillStyle=q;ctx.beginPath();ctx.arc(x,y,R*5,0,7);ctx.fill();
+    ctx.fillStyle="#fff";ctx.globalAlpha=tw;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();
+    if(tr==="g"){ctx.strokeStyle="#fff";ctx.lineWidth=1;ctx.globalAlpha=.5*tw;ctx.beginPath();ctx.moveTo(x-R*4.5,y);ctx.lineTo(x+R*4.5,y);ctx.moveTo(x,y-R*4.5);ctx.lineTo(x,y+R*4.5);ctx.stroke()}
+    ctx.globalAlpha=1}
+   if(due(p)){ctx.strokeStyle="#ffb347";ctx.lineWidth=2.5;ctx.globalAlpha=.5+.5*Math.sin(t*4);ctx.beginPath();ctx.arc(x,y,Math.max(9,14*cam.s),0,7);ctx.stroke();ctx.globalAlpha=1}
+   if(K2.sel===p.id){ctx.strokeStyle="#6fc8ff";ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,Math.max(12,18*cam.s),0,7);ctx.stroke()}
+   if(cam.s>.95){ctx.font="700 11px 'Nunito Sans'";ctx.fillStyle="#cfd6f5";ctx.textAlign="center";ctx.fillText(p.id,x,y+Math.max(20,24*cam.s))}
+   if(cam.s>.6&&j>0&&p.s!==T.nodes[j-1].p.s||cam.s>.6&&j===0){ctx.font="700 12px 'Nunito Sans'";ctx.textAlign="left";const tw2=ctx.measureText(p.s).width;const lx=x+14,ly=y-16;ctx.fillStyle="#0b1129cc";ctx.beginPath();ctx.roundRect(lx-6,ly-13,tw2+12,19,9);ctx.fill();ctx.fillStyle=T.c;ctx.fillText(p.s,lx,ly)}});
+  // topic label at the tip
+  const tip=L>=0?T.nodes[Math.min(T.nodes.length-1,L+1)]:T.nodes[1],[lx,ly]=S(tip.x,tip.y),c=Math.cos(tip.a),sn=Math.sin(tip.a),lab=L>=0?`${T.s} ${pct(T.pts)}%`:`${T.s}: uncharted`;
+  ctx.font="700 15px 'Exo 2'";const w=ctx.measureText(lab).width;let bx=lx+c*34-(c<-.3?w+16:c>.3?0:(w+16)/2),by=ly+sn*30-11;
+  ctx.fillStyle="#0b1129dd";ctx.strokeStyle=T.c;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(bx,by,w+16,24,12);ctx.fill();ctx.stroke();ctx.fillStyle=T.c;ctx.textAlign="left";ctx.fillText(lab,bx+8,by+17);T.lab=[bx,by,w+16,24]});
+ // unlock beacons
+ TECH.forEach(x=>{const T=TOP[x.t-1],L=reachOf(T);if(x.idx>L+1)return;const u=unlock(x),n=x.node,a=n.a+Math.PI/2*(x.idx%2?1:-1),[px,py]=S(n.x+Math.cos(a)*44,n.y+Math.sin(a)*44),r=Math.max(10,(x.cap?18:14)*cam.s);
+  if(u.mk){const g=ctx.createRadialGradient(px,py,0,px,py,r*2.6);g.addColorStop(0,T.c+"aa");g.addColorStop(1,T.c+"00");ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,r*2.6,0,7);ctx.fill()}
+  ctx.fillStyle=u.mk?T.c:"#0b1129";ctx.strokeStyle=T.c;ctx.lineWidth=2;ctx.globalAlpha=u.mk?1:.7;ctx.beginPath();ctx.arc(px,py,r,0,7);ctx.fill();if(!u.mk){ctx.beginPath();ctx.arc(px,py,r,-Math.PI/2,-Math.PI/2+2*Math.PI*u.n/u.of);ctx.stroke()}
+  ctx.font=`${r*1.1}px sans-serif`;ctx.textAlign="center";ctx.globalAlpha=u.mk?1:.55;ctx.fillText(x.ic,px,py+r*.4);ctx.globalAlpha=1;x.sp=[px,py,r]});
+ // core
+ const [cx,cy]=S(0,0);ctx.font="700 12px 'Exo 2'";ctx.fillStyle="#fff6d8";ctx.textAlign="center";ctx.fillText("THE CORE",cx,cy+4);
+ // effects: bursts when a star lights
+ for(let k=FX.length-1;k>=0;k--){const f=FX[k],u=(now-f.t0)/1200;if(u>1){FX.splice(k,1);continue}const [x,y]=S(f.x,f.y);
+  ctx.strokeStyle=f.c;ctx.globalAlpha=1-u;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,10+u*120*cam.s*(f.big?3:1),0,7);ctx.stroke();
+  for(let q=0;q<14;q++){const a=q/14*6.283,d=u*70*cam.s*(f.big?2:1);ctx.fillStyle="#fff";ctx.fillRect(x+Math.cos(a)*d,y+Math.sin(a)*d,2,2)}ctx.globalAlpha=1}}
+requestAnimationFrame(frame);
+// ---- interaction: tap a star, a label, a '?' or a beacon; drag to pan; wheel to zoom
+let drag=null;
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,cx:goal.x,cy:goal.y,m:0}});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=1;if(drag.m){goal.x=drag.cx-dx/cam.s;goal.y=drag.cy-dy/cam.s;cam.x=goal.x;cam.y=goal.y;userMoved=true}});
+cv.addEventListener("pointerup",e=>{const m=drag&&drag.m;drag=null;if(m)return;const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+ const bt=TECH.find(t=>t.sp&&Math.hypot(t.sp[0]-x,t.sp[1]-y)<t.sp[2]+6);if(bt){K2.refresh();document.querySelector(`.ec`);return openTechFromMap(bt)}
+ let best=null,bd=26;NODES.forEach(n=>{if(!n.vis)return;const d=Math.hypot(n.sx-x,n.sy-y);if(d<bd){bd=d;best=n}});if(best)return K2.openPoint(best.p.id);
+ const tl=TOP.findIndex(T=>T.lab&&x>=T.lab[0]&&x<=T.lab[0]+T.lab[2]&&y>=T.lab[1]&&y<=T.lab[1]+T.lab[3]);if(tl>=0)return K2.openTopic(tl);
+ const tz=TOP.findIndex(T=>{if(!T.tease)return false;const [a,c]=S(...T.tease);return Math.hypot(a-x,c-y)<60*cam.s+10});if(tz>=0)K2.openTopic(tz)});
+cv.addEventListener("wheel",e=>{e.preventDefault();goal.s=Math.max(.25,Math.min(2.2,goal.s*(e.deltaY<0?1.15:.87)));userMoved=true},{passive:false});
+function openTechFromMap(x){const T=TOP[x.t-1],ids=x.ids||P.filter(p=>p.t===x.t&&(x.cap||p.s===x.sub)).map(p=>p.id),f=P.find(p=>ids.includes(p.id)&&!lit(p));if(f)K2.openPoint(f.id);else K2.openTopic(x.t-1)}
+NODES.forEach(n=>n.vis=0);
+K2.shell({title:"Living galaxy",sub:"Your coloured branches grow out of the Core. Unexplored space stays in fog until you reach it.",
+ render(){NODES.forEach(n=>n.vis=0)},
+ focus(f){if(!f){userMoved=false;home();return}userMoved=true;const T=TOP[f.ti];
+  if(f.id){const n=NODES.find(q=>q.p.id===f.id);goal={x:n.x+140/1.3,y:n.y+60/1.3,s:1.3}}else{const L=reachOf(T),pts=T.nodes.slice(0,Math.max(4,L+3)).map(n=>[n.x,n.y]);fit(pts,.6);goal.x+=120/goal.s}},
+ onLight(ev){const n=NODES.find(q=>q.p.id===ev.p.id);FX.push({x:n.x,y:n.y,c:n.T.c,t0:performance.now(),big:ev.first||ev.sub});bakeNeb()},
+ changed:x=>`a ${x.n} beacon now shines beside ${x.sub||TOP[x.t-1].s}, and that part of the galaxy glows brighter.`,
+ onUnlock(x){const n=x.node;FX.push({x:n.x,y:n.y,c:TOP[x.t-1].c,t0:performance.now(),big:1});goal={x:n.x+100,y:n.y+40,s:1.2};userMoved=true}});
+bakeNeb();
+}</script>
+</body></html>

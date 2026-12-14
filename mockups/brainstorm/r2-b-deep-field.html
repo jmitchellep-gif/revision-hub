@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep-field frontier mock-up</title>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="common2.css">
+<style>.v2{background:#02040b}canvas{cursor:grab}canvas:active{cursor:grabbing}</style></head>
+<body>
+<div class="v2" id="v2"><canvas id="cv" role="img" aria-label="A hex map over a real space image; proving spec points clears the fog and reveals the picture in colour"></canvas></div>
+<script src="data.js"></script><script src="tech.js"></script><script src="common.js"></script><script src="common2.js"></script>
+<script>{
+const {P,TOP,TECH,tier,due,lit,pct,unlock}=K,cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,S=34,RAD=9;
+// ---- hex tiles: 8 wedges around the Core, one tile per spec point, nearest the Core first
+const px=(q,r)=>[S*Math.sqrt(3)*(q+r/2),S*1.5*r];
+const H=[];for(let q=-RAD;q<=RAD;q++)for(let r=Math.max(-RAD,-q-RAD);r<=Math.min(RAD,-q+RAD);r++){if(!q&&!r)continue;const [x,y]=px(q,r);
+ H.push({q,r,x,y,sec:Math.floor(((Math.atan2(y,x)*180/Math.PI+90+22.5+360)%360)/45),d:Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r)),a:Math.atan2(y,x)})}
+const KEY={};H.forEach(h=>KEY[h.q+","+h.r]=h);
+TOP.forEach((T,i)=>{const hs=H.filter(h=>h.sec===i).sort((a,b)=>a.d-b.d||a.a-b.a);T.tiles=[];T.pts.forEach((p,j)=>{hs[j].p=p;hs[j].ti=i;T.tiles.push(hs[j])});
+ const spare=hs.slice(T.pts.length);T.gem=spare[Math.floor(spare.length/3)]||hs[hs.length-1]});
+const NB=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+const scouted=h=>h.p&&!lit(h.p)&&(h.d===1||NB.some(([a,b])=>{const n=KEY[(h.q+a)+","+(h.r+b)];return n&&n.p&&n.ti===h.ti&&lit(n.p)}));
+// ---- the hidden picture: a real Roman image, in four focus levels
+const WR=RAD*S*1.75;let V=null;const im=new Image();im.onload=()=>{V={};const N=1100;
+ ["g","s","b","o"].forEach(t=>{const c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d");x.filter={g:"saturate(1.15)",s:"blur(2px)",b:"blur(5px) saturate(.75)",o:"blur(10px) grayscale(.9) brightness(.45)"}[t];
+  const s=Math.max(N/im.width,N/im.height);x.drawImage(im,(N-im.width*s)/2,(N-im.height*s)/2,im.width*s,im.height*s);V[t]=c});V.k=N/(2*WR)};im.src="img/orion-nebula.jpg";
+// fog texture
+const FOG=document.createElement("canvas");FOG.width=FOG.height=512;{const f=FOG.getContext("2d");let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<220;i++){const x=r()*512,y=r()*512,R=20+r()*70,g=f.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,`rgba(${90+r()*40},${100+r()*40},${150+r()*50},.26)`);g.addColorStop(1,"rgba(0,0,0,0)");f.fillStyle=g;f.fillRect(x-R,y-R,2*R,2*R)}}
+let W=0,Hh=0,cam={x:0,y:0,s:.6},goal={...cam},userMoved=false,BG=null;
+function bakeBG(){BG=document.createElement("canvas");BG.width=W;BG.height=Hh;const b=BG.getContext("2d");let s=3;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<W*Hh/700;i++){b.fillStyle="#fff";b.globalAlpha=.1+.5*r()*r();b.fillRect(r()*W,r()*Hh,1,1)}}
+function fit(pts,pad=80){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),mx=Math.min(...xs)-pad,Mx=Math.max(...xs)+pad,my=Math.min(...ys)-pad,My=Math.max(...ys)+pad;const s=Math.min(W/(Mx-mx),(Hh-230)/(My-my),1.8);goal={x:(mx+Mx)/2,y:(my+My)/2+75/s,s}}
+function home(){const pts=[[0,0]];H.forEach(h=>{if(h.p&&(lit(h.p)||scouted(h)))pts.push([h.x,h.y])});TOP.forEach(T=>{if(!pct(T.pts))pts.push([T.gem.x,T.gem.y])});fit(pts)}
+function resize(){const d=devicePixelRatio||1;W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*d;cv.height=Hh*d;ctx.setTransform(d,0,0,d,0,0);bakeBG();if(!userMoved)home()}
+new ResizeObserver(resize).observe(cv);
+const SC=(x,y)=>[(x-cam.x)*cam.s+W/2,(y-cam.y)*cam.s+Hh/2];
+function hex(x,y,s){ctx.beginPath();for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-30);ctx.lineTo(x+s*Math.cos(a),y+s*Math.sin(a))}ctx.closePath()}
+const FX=[],FLIP={};
+function frame(now){requestAnimationFrame(frame);const t=now/1000;for(const k of["x","y","s"])cam[k]+=(goal[k]-cam[k])*(RM?1:.08);
+ ctx.fillStyle="#02040b";ctx.fillRect(0,0,W,Hh);if(BG)ctx.drawImage(BG,0,0);
+ const s=S*cam.s;
+ H.forEach(h=>{const [x,y]=SC(h.x,h.y);if(x<-s||y<-s||x>W+s||y>Hh+s)return;h.sx=x;h.sy=y;const p=h.p,T=p?TOP[h.ti]:null;
+  if(p&&lit(p)){const tr=tier(p),fl=FLIP[p.id]?Math.min(1,(now-FLIP[p.id])/700):1;
+   ctx.save();hex(x,y,s*.97*(.6+.4*fl));ctx.clip();
+   if(V){const k=V.k*cam.s/cam.s,src=V[tr],sx=(h.x-S+WR)*V.k,sy=(h.y-S+WR)*V.k;ctx.drawImage(src,sx,sy,2*S*V.k,2*S*V.k,x-s,y-s,2*s,2*s)}else{ctx.fillStyle=T.c;ctx.fill()}
+   ctx.fillStyle=T.c;ctx.globalAlpha=.10;ctx.fill();if(fl<1){ctx.globalAlpha=1-fl;ctx.fillStyle="#fff";ctx.fill()}ctx.restore();ctx.globalAlpha=1;
+   hex(x,y,s*.97);ctx.strokeStyle=tr==="g"?"rgba(255,232,150,.9)":T.c+"88";ctx.lineWidth=tr==="g"?1.6:1;ctx.stroke();
+   if(due(p)){hex(x,y,s*.86);ctx.strokeStyle="#ffb347";ctx.lineWidth=3;ctx.globalAlpha=.5+.5*Math.sin(t*4);ctx.stroke();ctx.globalAlpha=1}
+   if(cam.s>.75){ctx.font="700 11px 'Nunito Sans'";ctx.textAlign="center";ctx.fillStyle="rgba(255,255,255,.9)";ctx.shadowColor="#000";ctx.shadowBlur=4;ctx.fillText(p.id,x,y+4);ctx.shadowBlur=0}}
+  else if(p&&scouted(h)){ctx.save();hex(x,y,s*.95);ctx.clip();if(V){ctx.globalAlpha=.75;ctx.drawImage(V.o,(h.x-S+WR)*V.k,(h.y-S+WR)*V.k,2*S*V.k,2*S*V.k,x-s,y-s,2*s,2*s)}ctx.restore();ctx.globalAlpha=1;
+   hex(x,y,s*.9);ctx.setLineDash([4,4]);ctx.strokeStyle=T.c;ctx.globalAlpha=.55+.45*Math.sin(t*2.5+h.q);ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+   if(cam.s>.6){ctx.font="700 11px 'Nunito Sans'";ctx.textAlign="center";ctx.fillStyle=T.c;ctx.fillText(p.id,x,y+4)}}
+  else{hex(x,y,s*.97);ctx.fillStyle="#04060f";ctx.fill();ctx.strokeStyle="#10183a";ctx.lineWidth=1;ctx.stroke()}
+  if(K2.sel&&p&&K2.sel===p.id){hex(x,y,s*1.06);ctx.strokeStyle="#6fc8ff";ctx.lineWidth=3;ctx.stroke()}});
+ // drifting fog over everything not yet reached
+ ctx.save();ctx.beginPath();H.forEach(h=>{if(!(h.p&&(lit(h.p)||scouted(h)))){const [x,y]=SC(h.x,h.y);for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-30);ctx[k?"lineTo":"moveTo"](x+s*Math.cos(a),y+s*Math.sin(a))}ctx.closePath()}});ctx.clip();
+ const fz=512*cam.s*1.6,ox=((t*6)%fz),oy=((t*3)%fz);for(let a=-fz;a<W+fz;a+=fz)for(let b=-fz;b<Hh+fz;b+=fz)ctx.drawImage(FOG,a+ox-((cam.x*cam.s)%fz),b+oy-((cam.y*cam.s)%fz),fz,fz);ctx.restore();
+ // discoveries hiding in the fog
+ TOP.forEach((T,i)=>{const g=T.gem;if(!g)return;const [x,y]=SC(g.x,g.y),pl=.5+.5*Math.sin(t*1.8+i);T.gs=[x,y];
+  if(!pct(T.pts)||pct(T.pts)<100){const r=s*(1.2+.3*pl),q=ctx.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,T.c+"99");q.addColorStop(1,T.c+"00");ctx.fillStyle=q;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+   ctx.fillStyle="#fff";ctx.globalAlpha=.6+.4*pl;ctx.font=`${Math.max(14,s*.8)}px sans-serif`;ctx.textAlign="center";ctx.fillText("✦",x,y+s*.28);ctx.globalAlpha=1}
+  else{ctx.font=`${Math.max(14,s*.9)}px sans-serif`;ctx.textAlign="center";ctx.fillText("🌌",x,y+s*.3)}});
+ // unlock structures on the tile that finished them
+ TECH.forEach(x=>{const T=TOP[x.t-1],ids=x.ids||P.filter(p=>p.t===x.t&&(x.cap||p.s===x.sub)).map(p=>p.id),tl=T.tiles.filter(h=>ids.includes(h.p.id)).sort((a,b)=>b.d-a.d)[0];if(!tl||!(lit(tl.p)||scouted(tl)))return;
+  const u=unlock(x),[cx,cy]=SC(tl.x,tl.y-S*.95),r=Math.max(11,s*(x.cap?.55:.42));x.sp=[cx,cy,r];
+  if(u.mk){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r*2.4);g.addColorStop(0,T.c+"aa");g.addColorStop(1,T.c+"00");ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r*2.4,0,7);ctx.fill()}
+  ctx.fillStyle=u.mk?T.c:"#0b1129ee";ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();ctx.strokeStyle=T.c;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+2*Math.PI*(u.mk?1:u.n/u.of));ctx.stroke();
+  ctx.font=`${r*1.05}px sans-serif`;ctx.textAlign="center";ctx.globalAlpha=u.mk?1:.55;ctx.fillText(x.ic,cx,cy+r*.38);ctx.globalAlpha=1});
+ // topic labels at the edge of what is explored
+ TOP.forEach((T,i)=>{const a=(i*45-90)*Math.PI/180,pc=pct(T.pts),far=T.tiles.filter(h=>lit(h.p)||scouted(h)).reduce((m,h)=>Math.max(m,h.d),0),R=(far?far+1.4:3.2)*S*1.55;
+  const [x,y]=SC(Math.cos(a)*R,Math.sin(a)*R),lab=pc?`${T.s} ${pc}%`:`${T.s}: uncharted`;ctx.font="700 15px 'Exo 2'";const w=ctx.measureText(lab).width+18;const bx=x-w/2,by=y-12;
+  ctx.fillStyle="#0b1129e6";ctx.strokeStyle=T.c;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(bx,by,w,25,12);ctx.fill();ctx.stroke();ctx.fillStyle=T.c;ctx.textAlign="center";ctx.fillText(lab,x,y+6);T.lab=[bx,by,w,25]});
+ const [cx,cy]=SC(0,0);hex(cx,cy,s*1.05);const cg=ctx.createRadialGradient(cx,cy,0,cx,cy,s*1.2);cg.addColorStop(0,"#fffbe8");cg.addColorStop(1,"#ffcf6a");ctx.fillStyle=cg;ctx.fill();ctx.fillStyle="#3a2600";ctx.font="700 11px 'Exo 2'";ctx.textAlign="center";ctx.fillText("CORE",cx,cy+4);
+ for(let k=FX.length-1;k>=0;k--){const f=FX[k],u=(now-f.t0)/1100;if(u>1){FX.splice(k,1);continue}const [x,y]=SC(f.x,f.y);ctx.globalAlpha=1-u;ctx.strokeStyle=f.c;ctx.lineWidth=3;hex(x,y,s*(1+u*(f.big?5:2)));ctx.stroke();ctx.globalAlpha=1}}
+requestAnimationFrame(frame);
+let drag=null;
+cv.addEventListener("pointerdown",e=>drag={x:e.clientX,y:e.clientY,cx:goal.x,cy:goal.y,m:0});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=1;if(drag.m){goal.x=drag.cx-dx/cam.s;goal.y=drag.cy-dy/cam.s;cam.x=goal.x;cam.y=goal.y;userMoved=true}});
+cv.addEventListener("pointerup",e=>{const m=drag&&drag.m;drag=null;if(m)return;const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+ const tl=TOP.findIndex(T=>T.lab&&x>=T.lab[0]&&x<=T.lab[0]+T.lab[2]&&y>=T.lab[1]&&y<=T.lab[1]+T.lab[3]);if(tl>=0)return K2.openTopic(tl);
+ const gm=TOP.findIndex(T=>T.gs&&Math.hypot(T.gs[0]-x,T.gs[1]-y)<S*cam.s);if(gm>=0)return K2.openTopic(gm);
+ let best=null,bd=S*cam.s;H.forEach(h=>{if(!h.p||!(lit(h.p)||scouted(h))||h.sx==null)return;const d=Math.hypot(h.sx-x,h.sy-y);if(d<bd){bd=d;best=h}});if(best)K2.openPoint(best.p.id)});
+cv.addEventListener("wheel",e=>{e.preventDefault();goal.s=Math.max(.3,Math.min(2.2,goal.s*(e.deltaY<0?1.15:.87)));userMoved=true},{passive:false});
+K2.shell({title:"Deep-field frontier",sub:"Every spec point is a window onto a real Roman Space Telescope image. Prove it to clear the fog; better evidence brings it into focus.",
+ render(){},
+ focus(f){if(!f){userMoved=false;home();return}userMoved=true;const T=TOP[f.ti];if(f.id){const h=H.find(q=>q.p&&q.p.id===f.id);goal={x:h.x+150/1.4,y:h.y+70/1.4,s:1.4}}else{const pts=T.tiles.filter(h=>lit(h.p)||scouted(h)).map(h=>[h.x,h.y]);pts.push([T.gem.x,T.gem.y]);fit(pts,60);goal.x+=150/goal.s}},
+ onLight(ev){const h=H.find(q=>q.p&&q.p.id===ev.p.id);FLIP[ev.p.id]=performance.now();FX.push({x:h.x,y:h.y,c:TOP[h.ti].c,t0:performance.now(),big:ev.first||ev.sub})},
+ changed:x=>`a ${x.n} station now stands on the tile that finished it, and the fog around ${TOP[x.t-1].s} pulls back.`,
+ onUnlock(x){const T=TOP[x.t-1];FX.push({x:T.gem.x,y:T.gem.y,c:T.c,t0:performance.now(),big:1})}});
+}</script>
+</body></html>

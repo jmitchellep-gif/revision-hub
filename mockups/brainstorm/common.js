@@ -12,9 +12,9 @@ const fin=p=>p.ev==null||p.ev<40?"o":p.ev>=85?"g":p.ev>=70?"s":"b";
 P.forEach((p,i)=>{p.ti=p.t-1;p.f=fin(p);const d=p.h&&p.h.length?Math.min(...p.h.map(h=>h[0])):(8+(i*37)%70);p.w=Math.max(1,Math.ceil(d/7))});
 const SUBS=[];P.forEach(p=>{let s=SUBS.find(x=>x.s===p.s&&x.t===p.t);if(!s){s={t:p.t,ti:p.ti,s:p.s,pts:[]};SUBS.push(s)}s.pts.push(p)});
 TOP.forEach((T,i)=>{T.pts=P.filter(p=>p.ti===i);T.subs=SUBS.filter(s=>s.ti===i)});
-let WK=12;
-const tier=(p,wk=WK)=>{if(p.f==="o"||wk<p.w)return"o";return TN[Math.min(R[p.f],1+Math.floor((wk-p.w)/2))]};
-const due=(p,wk=WK)=>wk>=12&&p.next<0&&p.f!=="o";
+let WK=12;const OV={};
+const tier=(p,wk=WK)=>{if(OV[p.id])return OV[p.id];if(p.f==="o"||wk<p.w)return"o";return TN[Math.min(R[p.f],1+Math.floor((wk-p.w)/2))]};
+const due=(p,wk=WK)=>!OV[p.id]&&wk>=12&&p.next<0&&p.f!=="o";
 const lit=(p,wk)=>tier(p,wk)!=="o";
 const pct=(a,wk)=>a.length?Math.round(100*a.filter(p=>lit(p,wk)).length/a.length):0;
 function techPts(x){return x.ids?P.filter(p=>x.ids.includes(p.id)):x.sub?P.filter(p=>p.s===x.sub&&p.t===x.t):P.filter(p=>p.t===x.t)}
@@ -49,5 +49,5 @@ function select(id,quiet){SEL=id;const p=P.find(q=>q.id===id);if(!p)return;const
  document.getElementById("qq").onclick=()=>document.getElementById("qn").textContent="In the full hub this opens the quiz for "+p.id+".";
  document.getElementById("cl").onclick=()=>{SEL=null;document.getElementById("selc").innerHTML="";opt.render(WK)};
  if(!quiet)opt.render(WK);if(opt.onSel)opt.onSel(p)}
-window.K={P,TOP,SUBS,TECH,R,TL,tier,due,lit,pct,unlock,nextStep,esc,shell,select,get wk(){return WK},get sel(){return SEL}};
+window.K={OV,P,TOP,SUBS,TECH,R,TL,tier,due,lit,pct,unlock,nextStep,esc,shell,select,get wk(){return WK},get sel(){return SEL}};
 })();

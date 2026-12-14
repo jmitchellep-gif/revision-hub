@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planet hopper mock-up</title>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="common2.css">
+<style>
+.v2{background:radial-gradient(ellipse at 50% 40%,#0d1533 0,#03050d 70%)}
+.pl,.bd{cursor:pointer}.pl:hover .rim,.bd:hover circle.o{stroke:#fff;stroke-width:3}
+.spin{animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.cl{animation:drift 30s linear infinite alternate}@keyframes drift{to{transform:translateX(30px)}}
+.pulse{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.lb{font:700 15px "Exo 2";paint-order:stroke;stroke:#03050d;stroke-width:5px}
+.sm{font:600 12px "Nunito Sans";paint-order:stroke;stroke:#03050d;stroke-width:4px}
+.back{position:absolute;left:14px;top:96px;z-index:3}.back[hidden]{display:none}
+svg{transition:opacity .35s}
+</style></head>
+<body>
+<div class="v2" id="v2"><svg id="svg" role="img" aria-label="A star system; each topic is a planet you discover and bring to life"></svg><button class="back" id="back" hidden>← Back to the system</button></div>
+<script src="data.js"></script><script src="tech.js"></script><script src="common.js"></script><script src="common2.js"></script>
+<script>{
+const {P,TOP,TECH,tier,due,lit,pct,unlock,esc}=K,svg=document.getElementById("svg");
+// each topic's planet: base colours, and what it gains as each sub-topic is completed
+const LOOK=[["#ffb36b","#a34d12",["Rocky canyons","A moon in orbit"]],["#ffe27a","#8a6a00",["Lightning storms","Glowing cities"]],["#7fd4ff","#0d4c8a",["Oceans","Rings","Rainbow haze"]],["#9cf58f","#1f6b2a",["Forests","Sunlit glow"]],["#ffc2d6","#8a3358",["Ice caps","Clouds"]],["#d7b2ff","#4b2391",["Aurora","Field lines","Glowing core"]],["#8ff7d4","#0f6b55",["Radiant core","Fusion halo"]],["#c6c9ff","#2b2f8a",["Ring of moons","Distant galaxy"]]];
+const ORB=[[-330,-40],[-200,-170],[0,-215],[210,-165],[340,-30],[230,135],[0,190],[-230,140]];
+let view=null;// null = system, number = planet
+const subDone=T=>T.subs.map(S=>pct(S.pts)===100);
+function planet(T,i,R,big){const [c1,c2,feat]=LOOK[i],pc=pct(T.pts),on=pc>0,done=subDone(T),id="p"+i+(big?"b":"");let h=`<defs><radialGradient id="${id}g" cx=".35" cy=".32" r=".8"><stop offset="0" stop-color="${on?c1:"#2a3152"}"/><stop offset="1" stop-color="${on?c2:"#0b1026"}"/></radialGradient><clipPath id="${id}c"><circle r="${R}"/></clipPath><radialGradient id="${id}h"><stop offset=".7" stop-color="${c1}" stop-opacity=".0"/><stop offset=".86" stop-color="${c1}" stop-opacity=".55"/><stop offset="1" stop-color="${c1}" stop-opacity="0"/></radialGradient></defs>`;
+ if(on)h+=`<circle r="${R*1.25}" fill="url(#${id}h)" opacity="${.3+.7*pc/100}"/>`;
+ // rings drawn behind and in front
+ const ring=on&&(i===2&&done[1]||i===7&&done[0]||pc===100&&i!==2);
+ if(ring)h+=`<ellipse rx="${R*1.9}" ry="${R*.42}" fill="none" stroke="${c1}" stroke-opacity=".45" stroke-width="${R*.12}" transform="rotate(-18)"/>`;
+ h+=`<g clip-path="url(#${id}c)"><circle r="${R}" fill="url(#${id}g)"/>`;
+ if(on){h+=`<g class="cl">`;for(let k=0;k<5;k++)h+=`<ellipse cx="${-R+k*R*.5}" cy="${-R*.6+k*R*.32}" rx="${R*1.1}" ry="${R*.09}" fill="#fff" opacity="${.08+.04*(k%2)}"/>`;h+=`</g>`;
+  if(done[0])h+=`<g opacity=".9">${i===4?`<ellipse cy="${-R*.92}" rx="${R*.6}" ry="${R*.25}" fill="#fff"/><ellipse cy="${R*.95}" rx="${R*.5}" ry="${R*.2}" fill="#fff"/>`:i===1?`<path d="M${-R*.3},${-R*.5} l${R*.12},${R*.25} l${-R*.08},0 l${R*.14},${R*.3}" stroke="#fffbe0" stroke-width="${R*.04}" fill="none"/>`:`<circle cx="${R*.3}" cy="${R*.2}" r="${R*.18}" fill="${c2}" opacity=".5"/><circle cx="${-R*.35}" cy="${-R*.1}" r="${R*.12}" fill="${c2}" opacity=".5"/>`}</g>`;
+  if(done[1]&&i===1)for(let k=0;k<26;k++)h+=`<circle cx="${(Math.sin(k*7.3)*.6+.2)*R}" cy="${Math.cos(k*3.1)*.6*R}" r="${R*.025}" fill="#fff3b0"/>`}
+ h+=`<circle r="${R}" fill="url(#shade)"/></g>`;
+ if(i===5&&on)h+=`<ellipse cy="${-R*.88}" rx="${R*.55}" ry="${R*.16}" fill="none" stroke="#5ff0a0" stroke-width="${R*.08}" opacity="${done[0]?.9:.25}" class="pulse"/>`;
+ if(ring)h+=`<path d="M${-R*1.9*Math.cos(.31)},${R*.6} A${R*1.9} ${R*.42} -18 0 0 ${R*1.9*Math.cos(.31)},${-R*.6}" fill="none" stroke="${c1}" stroke-opacity=".6" stroke-width="${R*.12}" transform="rotate(-18) scale(1,-1) rotate(18)" opacity="0"/>`;
+ if(on&&(i===0&&done[1]||pc===100&&i!==0))h+=`<g class="spin"><circle cx="${R*1.6}" cy="0" r="${R*.16}" fill="#e6e1d8"/></g>`;
+ if(!on)h+=`<circle class="rim pulse" r="${R+4}" fill="none" stroke="${c1}" stroke-width="2" stroke-dasharray="4 6"/><text y="${R*.25}" text-anchor="middle" font-family="Exo 2" font-weight="700" font-size="${R*.8}" fill="${c1}" opacity=".8">?</text>`;
+ else h+=`<circle class="rim" r="${R}" fill="none" stroke="${c1}" stroke-opacity=".0"/>`;
+ return h}
+function system(){let h=`<defs><radialGradient id="shade" cx="-.1" cy="-.1" r="1.2"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient><radialGradient id="sun"><stop offset="0" stop-color="#fffdf0"/><stop offset=".3" stop-color="#ffe29a"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient></defs>`;
+ h+=stars();ORB.forEach(([x,y])=>{const r=Math.hypot(x,y*1.6);h+=`<ellipse rx="${r}" ry="${r/1.6}" fill="none" stroke="#2a3670" stroke-opacity=".5" stroke-dasharray="2 6"/>`});
+ h+=`<circle r="120" fill="url(#sun)"/><circle r="34" fill="#fff8e0"/><text y="5" text-anchor="middle" font-family="Exo 2" font-weight="700" font-size="12" fill="#3a2600">CORE</text>`;
+ TOP.forEach((T,i)=>{const [x,y]=ORB[i],pc=pct(T.pts),R=22+T.pts.length*.9;
+  const near=TECH.filter(t=>t.t===i+1&&!unlock(t).mk).map(t=>[t,unlock(t).of-unlock(t).n]).sort((a,b)=>a[1]-b[1])[0];
+  h+=`<g class="pl" data-t="${i}" tabindex="0" transform="translate(${x} ${y})">${planet(T,i,R)}
+  <text class="lb" y="${R+24}" text-anchor="middle" fill="${T.c}">${pc?T.s+" "+pc+"%":"Signal detected"}</text>
+  <text class="sm" y="${R+40}" text-anchor="middle" fill="#cfd6f5">${pc?(pc===100?"Fully alive":near?near[1]+" to go: "+esc(near[0].n):""):esc(T.s)+": tap to scan"}</text>
+  ${T.pts.some(p=>due(p))?`<circle class="pulse" cx="${R*.75}" cy="${-R*.75}" r="7" fill="#ffb347"/>`:""}</g>`});
+ return h}
+function stars(){let h="",s=9;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<220;i++)h+=`<circle cx="${r()*1000-500}" cy="${r()*700-350}" r="${r()*1.2+.2}" fill="#fff" opacity="${.15+.6*r()*r()}"/>`;return h}
+function planetView(i){const T=TOP[i],R=120,cx=0,cy=-20,done=subDone(T);let h=`<defs><radialGradient id="shade" cx="-.1" cy="-.1" r="1.2"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient></defs>`+stars();
+ h+=`<g transform="translate(${cx} ${cy})">${planet(T,i,R,1)}</g>`;
+ // spec points as beacons on an orbit ring, grouped by sub-topic
+ const n=T.pts.length,OR=210;let k=0;
+ T.subs.forEach((S,si)=>{const a0=k/n*2*Math.PI-Math.PI/2,a1=(k+S.pts.length)/n*2*Math.PI-Math.PI/2,am=(a0+a1)/2,sp=pct(S.pts);
+  h+=`<path d="M${cx+Math.cos(a0+.03)*(OR+26)},${cy+Math.sin(a0+.03)*(OR+26)} A${OR+26} ${OR+26} 0 ${a1-a0>Math.PI?1:0} 1 ${cx+Math.cos(a1-.03)*(OR+26)},${cy+Math.sin(a1-.03)*(OR+26)}" fill="none" stroke="${T.c}" stroke-width="4" stroke-opacity="${.25+.75*sp/100}" stroke-linecap="round"/>`;
+  const lx=cx+Math.cos(am)*(OR+46),ly=cy+Math.sin(am)*(OR+46);h+=`<text class="sm" x="${lx}" y="${ly+4}" text-anchor="${Math.cos(am)>.25?"start":Math.cos(am)<-.25?"end":"middle"}" fill="${T.c}">${esc(S.s)} ${sp}%</text>`;
+  S.pts.forEach((p,j)=>{const a=(k+j+.5)/n*2*Math.PI-Math.PI/2,x=cx+Math.cos(a)*OR,y=cy+Math.sin(a)*OR,t=tier(p),col={o:"#141d3d",b:"#d08a4a",s:"#e6ecff",g:"#ffd34d"}[t];
+   h+=`<g class="bd" data-id="${p.id}" tabindex="0"><circle r="20" cx="${x}" cy="${y}" fill="transparent"/>${t!=="o"?`<circle cx="${x}" cy="${y}" r="16" fill="${T.c}" opacity=".18"/>`:""}<circle class="o" cx="${x}" cy="${y}" r="10" fill="${col}" stroke="${t==="o"?T.c:"#fff"}" stroke-width="${t==="o"?1.5:1}" ${t==="o"?'stroke-dasharray="3 3"':""}/>
+   ${due(p)?`<circle class="pulse" cx="${x}" cy="${y}" r="15" fill="none" stroke="#ffb347" stroke-width="3"/>`:""}${K2.sel===p.id?`<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#6fc8ff" stroke-width="3"/>`:""}</g>`});
+  k+=S.pts.length});
+ return h}
+
+function render(){svg.setAttribute("viewBox",view==null?"-480 -290 960 800":"-420 -330 1060 850");svg.innerHTML=view==null?system():planetView(view);document.getElementById("back").hidden=view==null}
+svg.addEventListener("click",e=>{const b=e.target.closest(".bd");if(b)return K2.openPoint(b.dataset.id);const p=e.target.closest(".pl");if(p)K2.openTopic(+p.dataset.t)});
+svg.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const b=e.target.closest(".bd,.pl");if(!b)return;e.preventDefault();b.dataset.id?K2.openPoint(b.dataset.id):K2.openTopic(+b.dataset.t)});
+document.getElementById("back").onclick=()=>{document.getElementById("pn").classList.remove("on");view=null;render()};
+K2.shell({title:"Planet hopper",sub:"Each topic is a planet. Find it, land on it, and bring it to life one sub-topic at a time.",render,
+ topicExtra(i){const T=TOP[i],done=subDone(T);return `<h3>What this planet gains</h3>`+T.subs.map((S,si)=>{const left=S.pts.filter(p=>!lit(p)).length;return `<div class="unl ${done[si]?"":"off"}"><i style="border:1.5px solid ${T.c}">${done[si]?"✓":"🔒"}</i><span>${esc(LOOK[i][2][si]||"New detail")}<br><span class="note">${done[si]?"Grown":left+" more star"+(left>1?"s":"")+" in "+esc(S.s)}</span></span></div>`}).join("")},
+ focus(f){if(f&&f.ti!=null){view=f.ti;render()}},
+ onLight(ev){},
+ changed:x=>`${TOP[x.t-1].s} looks different now. Land on it to see what has grown.`,
+ onUnlock(x){view=x.t-1;render()}});
+}</script>
+</body></html>
