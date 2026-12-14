@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex cards mock-up</title>
+<link rel="stylesheet" href="common.css">
+<style>
+body{background:radial-gradient(ellipse at 50% -10%,#1a2350 0%,#070a18 55%,#03050d 100%);min-height:100vh;margin:0;color:#e8ecff}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 16px;border-bottom:1px solid #1a2348;background:#070b1acc}
+.top h1{font-size:19px;margin:0 auto 0 0}.top h1 small{display:block;font:600 12px "Nunito Sans";color:#9aa6d6;margin-top:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#9aa6d6;margin:26px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:26px;justify-content:center}
+.note{color:#9aa6d6;font-size:13px;text-align:center;margin:6px 0 0}
+/* ---- card ---- */
+.cardw{perspective:900px;width:250px}
+.card{position:relative;width:250px;height:350px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);cursor:pointer;--rx:0deg;--ry:0deg;--mx:50%;--my:50%;transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.card.flip{transform:rotateX(var(--rx)) rotateY(calc(180deg + var(--ry)))}
+.card.live{transition:transform .08s linear}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;overflow:hidden;box-shadow:0 18px 40px #0009,0 0 0 1px #ffffff14 inset}
+.front{background:var(--frame);padding:9px;display:flex;flex-direction:column}
+.inner{flex:1;border-radius:10px;background:#060914;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.pic{height:200px;background:#000 center/cover no-repeat;position:relative}
+.pic.contain{background-size:contain}
+.set{position:absolute;left:8px;top:8px;font:800 10px "Nunito Sans";letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#000a;color:var(--acc);border:1px solid var(--acc)}
+.num{position:absolute;right:8px;top:8px;font:800 11px "Nunito Sans";padding:3px 7px;border-radius:99px;background:#000a;color:#fff}
+.txt{padding:10px 12px 8px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ttl{font:800 17px/1.15 "Exo 2","Nunito Sans";color:#fff}
+.src{font:600 11.5px "Nunito Sans";color:#aeb8e4}
+.hook{font:600 12.5px/1.35 "Nunito Sans";color:#dfe4ff;margin-top:auto}
+.tap{position:absolute;right:10px;bottom:8px;font:700 10px "Nunito Sans";color:#8f9ac8}
+.back{transform:rotateY(180deg);background:var(--frame);padding:9px;display:flex;flex-direction:column}
+.back .inner{padding:14px 14px 12px;gap:8px;overflow:auto}
+.back .ttl{font-size:15px}
+.back p{margin:0;font:500 13px/1.45 "Nunito Sans";color:#dfe4ff}
+.back .src{margin-top:auto}
+/* foil */
+.foil{position:absolute;inset:0;border-radius:16px;pointer-events:none;mix-blend-mode:color-dodge;opacity:.0;transition:opacity .3s;
+ background:radial-gradient(circle at var(--mx) var(--my),#ffffffaa 0%,#ffffff00 38%),
+ repeating-linear-gradient(115deg,#ff4d6d33 0 6%,#ffd84a33 6% 12%,#5ff0c033 12% 18%,#5ecbff33 18% 24%,#c58bff33 24% 30%);
+ background-size:100% 100%,240% 240%;background-position:center,var(--mx) var(--my)}
+.card:hover .foil,.card.live .foil,.card.shine .foil{opacity:.75}
+.r-common{--frame:linear-gradient(145deg,#c9d2ea,#6d7896 45%,#dfe6f7);--acc:#cfd8ff}
+.r-rare{--frame:linear-gradient(145deg,#7ee8ff,#6a5cff 40%,#ff7ad9 70%,#9ff5c8);--acc:#8fe6ff}
+.r-legend{--frame:linear-gradient(145deg,#fff3b0,#d49a1f 35%,#fff1a8 55%,#a86e12 80%,#ffe27a);--acc:#ffd84a}
+.r-legend .foil{background:radial-gradient(circle at var(--mx) var(--my),#fff6c8dd 0%,#ffffff00 40%),repeating-linear-gradient(115deg,#ffd84a44 0 5%,#fff 5% 6%,#ffb52e44 6% 11%);background-size:100% 100%,240% 240%;background-position:center,var(--mx) var(--my)}
+.rar{font:800 10px "Nunito Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+/* transcript page */
+.page{position:absolute;inset:0;background:#efe6cf;background-image:radial-gradient(#0000 60%,#b9a77a55);color:#2a2620;font:13px/1.5 "Courier New",Courier,monospace;padding:36px 12px 12px;overflow:hidden}
+.page .hdr{display:flex;justify-content:space-between;font-size:10px;opacity:.7;margin-bottom:6px}
+.page .l{display:grid;grid-template-columns:34px 1fr;gap:4px;font-size:11.5px;line-height:1.35;margin:2px 0}
+.page mark{background:#ffd84a99;color:inherit;padding:0 1px}
+.quote{position:absolute;left:10px;right:10px;bottom:10px;font:700 italic 13px/1.35 Georgia,serif;color:#fff;text-shadow:0 2px 6px #000}
+/* album */
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.slot{aspect-ratio:5/7;border-radius:10px;border:1.5px dashed #2c3770;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#4a5694;font:800 13px "Nunito Sans";background:#0a0f24}
+.slot.got{border:0;background:var(--frame);padding:4px;color:#fff;cursor:pointer}
+.slot.got span{display:block;width:100%;height:100%;border-radius:7px;background:#000 center/cover}
+.slot.new{animation:pulse 1.6s ease-in-out 3}
+@keyframes pulse{50%{box-shadow:0 0 0 4px #ffd84a,0 0 24px #ffd84a}}
+.slot small{font:700 9.5px "Nunito Sans";color:#3d4880;text-align:center;padding:0 4px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs b{font:800 12px "Nunito Sans";padding:6px 11px;border-radius:99px;border:1px solid #2c3770;color:#aeb8e4}
+.tabs b.on{border-color:#7fd3ff;color:#fff;box-shadow:0 0 0 1px #7fd3ff inset}
+/* reveal */
+.rv{position:fixed;inset:0;background:#02030acc;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;z-index:20}
+.rv.on{display:flex}
+.rv .cardw{animation:arrive 1.1s cubic-bezier(.2,.9,.25,1) both}
+@keyframes arrive{0%{transform:scale(.1) rotate(-25deg);opacity:0;filter:blur(8px) brightness(3)}60%{transform:scale(1.08) rotate(3deg);opacity:1;filter:blur(0) brightness(1.6)}100%{transform:none;filter:none}}
+.rv h3{margin:0;font:800 22px "Exo 2","Nunito Sans";color:#ffd84a;text-align:center}
+.rv p{margin:0;color:#aeb8e4;font:600 13px "Nunito Sans"}
+.btn.gold{background:#ffd84a;color:#1a1400;border:0}
+@media (prefers-reduced-motion:reduce){.card,.rv .cardw{transition:none;animation:none}}
+</style></head>
+<body>
+<div class="top"><h1>Codex cards<small>Real artefacts students collect. Tilt or move over a card to see the foil; tap to flip.</small></h1>
+<a class="btn" href="index.html#round2">← Brainstorm</a><a class="btn" href="r2-d-nebula-galaxy.html">D Nebula galaxy</a><button class="btn gold" id="openBtn">Demo: reveal a new card</button></div>
+<div class="wrap">
+<h2>Three rarities</h2>
+<div class="row" id="row"></div>
+<p class="note">Silver = common, rainbow foil = rare (sets), gold = secret finds. Mock-up images: the Roman telescope picture and our painted discoveries; the real build uses the real photos and scans.</p>
+<h2>My Codex</h2>
+<div class="tabs"><b class="on">All 4 / 40</b><b>Discoveries 3 / 18</b><b>Telescope eyes 1 / 6</b><b>Probe postcards 0 / 6</b><b>Launch pad 0 / 4</b><b>Sci-fi 0 / 6</b><b>Secret finds 0 / ?</b></div>
+<div class="album" id="album"></div>
+</div>
+<div class="rv" id="rv" role="dialog" aria-label="New card"><h3>New card for your Codex!</h3><div id="rvCard"></div><p>Tap the card to flip it</p><button class="btn gold" id="rvDone">Add to my Codex</button></div>
+<script>
+const CARDS=[
+{id:"carina",r:"rare",set:"Telescope eyes",n:"12 / 40",img:"img/codex/carina-nebula-complex.jpg",zoom:1,t:"Carina Nebula, through Roman's eyes",s:"NASA · Nancy Grace Roman Space Telescope",
+ h:"A stellar nursery 7,500 light years away, where stars hundreds of times brighter than the Sun are being born.",
+ b:["Roman sees in infrared light, which slips straight through dust that hides these baby stars from ordinary telescopes.","Collect the same nebula seen by Hubble, Webb and Chandra to complete this set."]},
+{id:"apollo10",r:"legend",set:"Secret find",n:"?? / 40",page:true,t:"Apollo 10: the floating mystery",s:"NASA mission transcript, May 1969 · page 414",
+ h:"Six days into a trip to the Moon, something unexpected drifts across the cabin.",
+ b:["Three astronauts, one tiny capsule and no gravity. In 1969 the toilet was a plastic bag taped to your bottom, so 'escapes' happened.","It sat unnoticed in a 500-page transcript until 2013. Nobody ever owned up.","Physics bonus: with no resultant force acting on it, it just kept drifting in a straight line."]},
+{id:"hhg",r:"common",set:"Sci-fi",n:"31 / 40",img:"img/disc/ringed-planet.png",contain:true,quote:"“The knack lies in learning how to throw yourself at the ground and miss.”",t:"How to fly",s:"Douglas Adams · Life, the Universe and Everything (1982)",
+ h:"A joke about flying that turns out to be a perfect description of an orbit.",
+ b:["[Passage of up to 400 words goes here, pasted in by the teacher from the book.]","The ISS does exactly this: it falls towards Earth all the time, but moves sideways so fast (about 7.7 km every second) that the ground keeps curving away beneath it."]},
+{id:"magnetar",r:"common",set:"Discovery",n:"05 / 40",img:"img/disc/magnetar.png",contain:true,t:"Magnetar",s:"Discovered by completing Magnetism",
+ h:"The strongest magnet in the universe. From halfway to the Moon, it could wipe every bank card on Earth.",
+ b:["A magnetar is a dead star the size of a city, spinning several times a second.","Its field is about a thousand trillion times stronger than a fridge magnet."]}
+];
+const TR=[["CDR","Oh — who did it?"],["CMP","Who did it?"],["CDR","<mark>Give me a napkin quick. There's a turd floating through the air.</mark>"],["CMP","I didn't do it. It ain't one of mine."],["LMP","I don't think it's one of mine."],["CDR","Mine was a little more sticky than that. Throw that away."],["CMP","(LAUGHTER)"]];
+function cardHTML(c){
+ const pic=c.page?`<div class="pic"><div class="page"><div class="hdr"><span>APOLLO 10 CM ONBOARD VOICE TRANSCRIPTION</span><span>414</span></div>${TR.map(([w,x])=>`<div class="l"><b>${w}</b><span>${x}</span></div>`).join("")}</div></div>`
+  :`<div class="pic ${c.contain?"contain":""}" style="background-image:url('${c.img}')${c.zoom?';background-size:135%':''}">${c.quote?`<div class="quote">${c.quote}</div>`:""}</div>`;
+ return `<div class="cardw"><div class="card r-${c.r}" tabindex="0" role="button" aria-label="${c.t}. Tap to flip">
+ <div class="face front"><div class="inner">${pic}<span class="set">${c.set}</span><span class="num">${c.n}</span>
+ <div class="txt"><span class="rar">${{common:"Common",rare:"Rare",legend:"Legendary"}[c.r]}</span><div class="ttl">${c.t}</div><div class="src">${c.s}</div><div class="hook">${c.h}</div></div><span class="tap">tap to flip ↻</span></div><div class="foil"></div></div>
+ <div class="face back"><div class="inner"><div class="ttl">${c.t}</div>${c.b.map(p=>`<p>${p}</p>`).join("")}<div class="src">${c.s}</div></div><div class="foil"></div></div></div></div>`}
+function wire(root){root.querySelectorAll(".card").forEach(el=>{
+ const set=(x,y)=>{const r=el.getBoundingClientRect(),px=(x-r.left)/r.width,py=(y-r.top)/r.height;
+  el.style.setProperty("--mx",px*100+"%");el.style.setProperty("--my",py*100+"%");el.style.setProperty("--ry",(px-.5)*22+"deg");el.style.setProperty("--rx",(.5-py)*18+"deg")};
+ el.addEventListener("pointermove",e=>{el.classList.add("live");set(e.clientX,e.clientY)});
+ el.addEventListener("pointerleave",()=>{el.classList.remove("live");el.style.setProperty("--rx","0deg");el.style.setProperty("--ry","0deg")});
+ const flip=()=>el.classList.toggle("flip");el.addEventListener("click",flip);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}})})}
+document.getElementById("row").innerHTML=["magnetar","carina","apollo10"].map(id=>cardHTML(CARDS.find(c=>c.id===id))).join("");wire(document.getElementById("row"));
+// phone tilt moves the foil
+addEventListener("deviceorientation",e=>{if(e.gamma==null)return;document.querySelectorAll(".card:not(.live)").forEach(el=>{const gx=Math.max(-1,Math.min(1,e.gamma/30)),gy=Math.max(-1,Math.min(1,(e.beta-40)/30));el.classList.add("shine");el.style.setProperty("--mx",50+gx*40+"%");el.style.setProperty("--my",50+gy*40+"%")})});
+// album
+const FR={common:"linear-gradient(145deg,#c9d2ea,#6d7896 45%,#dfe6f7)",rare:"linear-gradient(145deg,#7ee8ff,#6a5cff 40%,#ff7ad9 70%,#9ff5c8)",legend:"linear-gradient(145deg,#fff3b0,#d49a1f 35%,#fff1a8 55%,#a86e12 80%,#ffe27a)"};
+const GOT={1:["common","img/disc/comet.png"],2:["common","img/disc/cratered-moon.png"],5:["common","img/disc/magnetar.png"],12:["rare","img/codex/carina-nebula-complex.jpg"]};
+const HINT={13:"Same nebula, seen by Webb",19:"Pluto has a heart",23:"Two boosters, one landing",31:"Sci-fi",40:"???"};
+let added=false;
+function album(newId){const a=document.getElementById("album");let h="";for(let i=1;i<=40;i++){const g=GOT[i]||(added&&i===31?["common","img/disc/ringed-planet.png"]:null);
+ h+=g?`<div class="slot got ${newId===i?"new":""}" style="--frame:${FR[g[0]]}" title="Card ${i}"><span style="background-image:url('${g[1]}')"></span></div>`
+  :`<div class="slot">${String(i).padStart(2,"0")}${HINT[i]?`<small>${HINT[i]}</small>`:""}</div>`}a.innerHTML=h}
+album();
+const rv=document.getElementById("rv");
+document.getElementById("openBtn").onclick=()=>{document.getElementById("rvCard").innerHTML=cardHTML(CARDS.find(c=>c.id==="hhg"));wire(rv);rv.classList.add("on")};
+document.getElementById("rvDone").onclick=()=>{rv.classList.remove("on");added=true;album(31);document.getElementById("album").scrollIntoView({behavior:"smooth",block:"center"})};
+</script>
+</body></html>
