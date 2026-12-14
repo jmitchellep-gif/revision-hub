@@ -59,7 +59,9 @@ const STR=[0,.6,.85,1];
 function blob(g,x,y,r,a){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.55,`rgba(255,255,255,${a*.6})`);q.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
 function bakeMask(){const g=MASK.getContext("2d");g.clearRect(0,0,IW,IH);g.globalCompositeOperation="lighter";blob(g,CORE[0],CORE[1],120,1);
  TOP.forEach(T=>{if(T.L<0)return;const end=T.nodes[T.L].d+18;
-  for(let d=0;d<end;d+=10){const near=T.nodes.reduce((b,n)=>Math.abs(n.d-d)<Math.abs(b.d-d)?n:b,T.nodes[0]);const s=Math.max(.35,STR[near.st]*(near.fd?.55:1));const [x,y]=at(T.arm,d);blob(g,x,y,58,.2*s)}
+  for(let d=0;d<end;d+=10){const near=T.nodes.reduce((b,n)=>Math.abs(n.d-d)<Math.abs(b.d-d)?n:b,T.nodes[0]);const [x,y]=at(T.arm,d);
+   /* skipped stretches keep only a thin, faint thread so a lit outer star still reads as part of its arm */
+   if(near.st===0){blob(g,x,y,16,.06);continue}const s=STR[near.st]*(near.fd?.55:1);blob(g,x,y,58,.2*s)}
   T.nodes.slice(0,T.L+1).forEach(n=>{if(n.st>=1)blob(g,n.x,n.y,[0,50,66,80][n.st],.4*STR[n.st]*(n.fd?.5:1))})});
  IGN.forEach(f=>{const u=Math.max(0,Math.min(1,(performance.now()-f.t0)/1400));blob(g,f.x,f.y,30+70*u,.25*(1-u))});
  g.globalCompositeOperation="source-over"}
@@ -89,7 +91,7 @@ function pill(x,y,txt,c,size,align,opt){ctx.font=`700 ${size}px ${HEADF}`;const 
  ctx.textAlign="left";const tx=bx+10,ty=by+h/2+size*.36;ctx.save();ctx.shadowColor="rgba(0,0,0,.95)";ctx.shadowBlur=8;ctx.lineJoin="round";ctx.lineWidth=3.5;ctx.strokeStyle="rgba(3,5,13,.75)";ctx.strokeText(txt,tx,ty);ctx.fillStyle=c;ctx.fillText(txt,tx,ty);ctx.restore();return[bx,by,w,h]}
 const IGN=[],FX=[];
 function drawStar(n,x,y,k,c){const st=n.st;
- if(st===0){ctx.fillStyle=PAL.st.glimmer;ctx.globalAlpha=.75;ctx.beginPath();ctx.arc(x,y,2.2*k,0,7);ctx.fill();ctx.strokeStyle=PAL.st.glimmer;ctx.globalAlpha=.35;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,6*k,0,7);ctx.stroke();ctx.globalAlpha=1;return}
+ if(st===0){const gap=n.j<TOP[n.s.t-1].L;ctx.fillStyle=PAL.st.glimmer;ctx.globalAlpha=.75;ctx.beginPath();ctx.arc(x,y,2.2*k,0,7);ctx.fill();ctx.strokeStyle=PAL.st.glimmer;ctx.globalAlpha=gap?.85:.35;ctx.lineWidth=gap?1.6:1;ctx.beginPath();ctx.arc(x,y,6*k,0,7);ctx.stroke();ctx.globalAlpha=1;return}
  const v=.85+.3*n.seed;   /* each star a little different in size */
  if(st===1){const r=11*k*v,q=ctx.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,"rgba(255,222,170,.95)");q.addColorStop(.35,"rgba(255,150,70,.6)");q.addColorStop(1,"rgba(255,120,40,0)");ctx.fillStyle=q;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();return}
  const R=(st===3?3.2:2.5)*k*v;
