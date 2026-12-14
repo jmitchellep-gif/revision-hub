@@ -1,0 +1,68 @@
+/* Lightkeeper tokens: every colour, font and text size lives here (canvas copies in palette.js).
+   Shared with the galaxy map so the map and the pages look like one app. */
+:root{
+ color-scheme:dark;
+ /* surfaces */
+ --bg:#03050d;
+ --ink:#eef2ff;            /* main text */
+ --mut:#bcc5e4;            /* second text (7.9:1 on panels) */
+ --dim:#9aa5cc;            /* captions only (5.4:1) */
+ --panel:rgba(11,15,36,.90);
+ --panel2:rgba(22,28,64,.92);
+ --panel-solid:#0b0f24;
+ --edge:rgba(160,180,255,.20);
+ --edge2:rgba(160,180,255,.40);
+ --shade:rgba(3,5,13,.86);
+
+ /* button roles (style guide section 5) */
+ --main:#f5b301;           /* amber: main action / start */
+ --main-ink:#1a1205;
+ --done:#0072B2;           /* blue: Done, Save, Finish */
+ --done-ink:#ffffff;
+ --change:#1d2a5c;         /* navy: other actions, Edit, Reset */
+ --change-edge:#3a4c95;
+ --sel:#2c3f92;            /* selected segment: solid navy fill */
+ --sel-edge:#9fb3ff;
+ --del:#c0392b;            /* delete, final confirm only */
+ --focus:#56B4E9;
+
+ /* Okabe-Ito meanings */
+ --info:#56B4E9;           /* information, links */
+ --warn:#E69F00;           /* warning */
+ --notyet:#D55E00;         /* "not yet" */
+ --fade:#ffb347;           /* a star due for review (always with the warning icon) */
+
+ /* confidence bands: John's deliberate red / amber / green (always with the level number) */
+ --conf-r:#ff9a8f; --conf-a:#ffc65c; --conf-g:#7fe0a0;
+
+ /* star stages (always with a shape and a word) */
+ --st-glimmer:#7f8bb5; --st-proto:#c9a6ff; --st-young:#bfe6ff; --st-bright:#fff3c4;
+
+ /* card finishes */
+ --fin-silver:linear-gradient(145deg,#c9d2ea,#6d7896 45%,#dfe6f7);
+ --fin-rare:linear-gradient(145deg,#7ee8ff,#6a5cff 40%,#ff7ad9 70%,#9ff5c8);
+ --fin-gold:linear-gradient(145deg,#fff3b0,#d49a1f 35%,#fff1a8 55%,#a86e12 80%,#ffe27a);
+ --acc-silver:#cfd8ff; --acc-rare:#8fe6ff; --acc-gold:#ffd84a;
+
+ /* topic arms: the same colours as the nebula map */
+ --arm1:#ff9f43; --arm2:#ffd84a; --arm3:#5ecbff; --arm4:#7bed6f;
+ --arm5:#f78fb3; --arm6:#c58bff; --arm7:#5ff0c0; --arm8:#a3a8ff;
+
+ /* type: students get 16 px or more for anything they read */
+ --font-head:"Exo 2","Nunito Sans",system-ui,sans-serif;
+ --font-body:"Nunito Sans",system-ui,sans-serif;
+ --fs:17px;                /* body */
+ --fs-small:16px;          /* second lines */
+ --fs-cap:14px;            /* captions, card numbers and chart labels only */
+ --r:16px;
+ --tap:48px;
+}
+body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
+:root{
+ /* book spines on the observatory shelf (two shades each) */
+ --book1:#1f4e8c;--book1-2:#173a69;--book2:#7a2f3a;--book2-2:#5a222b;--book3:#a4532a;--book3-2:#7b3e1f;--book4:#2f6b4f;--book4-2:#22503b;
+ --book5:#5b3d8a;--book5-2:#432d66;--book6:#8a6a1f;--book6-2:#684f17;--book7:#3d3d3d;--book7-2:#262626;--book8:#25606e;--book8-2:#1b4752;
+ --wood1:#5a3a22;--wood2:#2e1c10;
+ --quote1:#1b2550;--quote2:#070a18;
+ --black:#000000;
+}
