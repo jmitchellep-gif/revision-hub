@@ -35,26 +35,33 @@ S33,Energy,Work and power,Work done,"P4.11, P4.12",2
 S34,Energy,Work and power,GPE and KE,"P4.13, P4.14, P4.15",3
 S35,Energy,Work and power,Power,"P4.16, P4.17",2
 S36,Matter,Density and pressure,Density,"P5.3, P5.4",2
-S37,Matter,Density and pressure,Pressure,"P5.5, P5.6, P5.7",3
-S38,Matter,Ideal gas molecules,Molecules and temperature,"P5.15, P5.16, P5.17, P5.18, P5.19",5
-S39,Matter,Ideal gas molecules,Gas laws,"P5.20, P5.21, P5.22",3
-S40,Magnetism,Magnetism,Magnets and materials,"P6.2, P6.3, P6.5",3
-S41,Magnetism,Magnetism,Magnetic field patterns,"P6.4, P6.6, P6.7",3
-S42,Magnetism,Electromagnetism,The motor effect,"P6.8, P6.12, P6.13, P6.14",4
-S43,Magnetism,Electromagnetic induction,Induction and generators,"P6.15, P6.16",2
-S44,Radioactivity,Radioactivity,Atoms and isotopes,"P7.2, P7.3",2
-S45,Radioactivity,Radioactivity,"Alpha, beta and gamma","P7.4, P7.5, P7.6",3
-S46,Radioactivity,Radioactivity,Nuclear equations,"P7.7, P7.8",2
-S47,Radioactivity,Radioactivity,Detection and background radiation,"P7.9, P7.10",2
-S48,Radioactivity,Radioactivity,Activity and half-life,"P7.11, P7.12, P7.13",3
-S49,Radioactivity,Radioactivity,Uses and dangers,"P7.14, P7.15, P7.16",3
-S50,Radioactivity,Fission and fusion,Fission,"P7.17, P7.18, P7.19",3
-S51,Radioactivity,Fission and fusion,Chain reactions and reactors,"P7.20, P7.21, P7.22",3
-S52,Radioactivity,Fission and fusion,Fusion,"P7.23, P7.24, P7.25, P7.26",4
-S53,Astrophysics,Motion in the universe,The universe and gravity,"P8.2, P8.3",2
-S54,Astrophysics,Motion in the universe,Orbits,"P8.4, P8.5, P8.6",3
-S55,Astrophysics,Stellar evolution,Star colour and temperature,"P8.7, P8.8",2
-S56,Astrophysics,Stellar evolution,Life cycles of stars,"P8.9, P8.10",2
+S37,Matter,Density and pressure,Pressure,P5.5,1
+S38,Matter,Density and pressure,Pressure in liquids and gases,"P5.6, P5.7",2
+S39,Matter,Ideal gas molecules,Gas molecules and pressure,P5.15,1
+S40,Matter,Ideal gas molecules,Absolute zero and the Kelvin scale,"P5.16, P5.17",2
+S41,Matter,Ideal gas molecules,Temperature and molecular speed,"P5.18, P5.19",2
+S42,Matter,Ideal gas molecules,Gas laws,"P5.20, P5.21, P5.22",3
+S43,Magnetism,Magnetism,Magnets and materials,"P6.2, P6.3, P6.5",3
+S44,Magnetism,Magnetism,Magnetic field patterns,"P6.4, P6.6, P6.7",3
+S45,Magnetism,Electromagnetism,Magnetic field of a current,P6.8,1
+S46,Magnetism,Electromagnetism,The motor effect,"P6.12, P6.13, P6.14",3
+S47,Magnetism,Electromagnetic induction,Induced voltage,P6.15,1
+S48,Magnetism,Electromagnetic induction,Generators,P6.16,1
+S49,Radioactivity,Radioactivity,Atoms and isotopes,"P7.2, P7.3",2
+S50,Radioactivity,Radioactivity,"Alpha, beta and gamma","P7.4, P7.5, P7.6",3
+S51,Radioactivity,Radioactivity,Nuclear equations,"P7.7, P7.8",2
+S52,Radioactivity,Radioactivity,Detection and background radiation,"P7.9, P7.10",2
+S53,Radioactivity,Radioactivity,Activity and half-life,"P7.11, P7.12, P7.13",3
+S54,Radioactivity,Radioactivity,Uses and dangers,"P7.14, P7.15, P7.16",3
+S55,Radioactivity,Fission and fusion,Fission,"P7.17, P7.18, P7.19",3
+S56,Radioactivity,Fission and fusion,Chain reactions and reactors,"P7.20, P7.21, P7.22",3
+S57,Radioactivity,Fission and fusion,Fusion,"P7.23, P7.24, P7.25, P7.26",4
+S58,Astrophysics,Motion in the universe,Galaxies and the universe,P8.2,1
+S59,Astrophysics,Motion in the universe,Gravity on other worlds,P8.3,1
+S60,Astrophysics,Motion in the universe,Orbits,"P8.4, P8.5",2
+S61,Astrophysics,Motion in the universe,Orbital speed,P8.6,1
+S62,Astrophysics,Stellar evolution,Star colour and temperature,"P8.7, P8.8",2
+S63,Astrophysics,Stellar evolution,Life cycles of stars,"P8.9, P8.10",2
 U1,Core,Units (topic-wide),Units: Forces,P1.1,1
 U2,Core,Units (topic-wide),Units: Electricity,P2.1,1
 U3,Core,Units (topic-wide),Units: Waves,P3.1,1
