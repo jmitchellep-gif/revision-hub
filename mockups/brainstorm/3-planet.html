@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living planet mock-up</title>
+<link rel="stylesheet" href="common.css">
+<style>
+svg{width:100%;height:100%;display:block;position:absolute;inset:0}
+.view{background:#04060f}
+.moon{animation:orb 24s linear infinite;transform-origin:0 0}@keyframes orb{to{transform:rotate(360deg)}}
+.aur{animation:shim 3s ease-in-out infinite alternate}@keyframes shim{to{opacity:.45}}
+.lay{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;align-items:center;padding:8px;border-radius:10px;cursor:pointer;border:1.5px solid transparent;background:none;width:100%;text-align:left;color:var(--ink);min-height:0}
+.lay:hover{background:#141d3d}.lay.on{border-color:var(--sky)}
+.lay i{font-style:normal;width:28px;height:28px;border-radius:50%;grid-row:span 2}
+.lay small{color:var(--mut);font-weight:400;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px 38px}
+.chips button{min-height:30px;padding:0 8px;font-size:12px;border-radius:8px}
+.cap{position:absolute;left:12px;bottom:12px;right:12px;max-width:520px;background:#0f1630dd;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+</style></head>
+<body>
+<div class="stage"><div class="view"><svg id="svg" viewBox="-420 -290 840 580" role="img" aria-label="A planet that comes to life as topics are proven"></svg><div class="cap" id="cap"></div></div>
+<aside class="side" id="side"></aside></div>
+<script src="data.js"></script><script src="tech.js"></script><script src="common.js"></script>
+<script>{
+const {TOP,lit,tier,select,esc}=K,svg=document.getElementById("svg");
+const LAY=[
+ ["Moon and orbit","Gravity holds the Moon in a near-circular orbit; it keeps changing direction, so it is accelerating."],
+ ["City lights","Power stations, transformers and the National Grid light up the night side."],
+ ["Oceans and rainbow","Light refracts and reflects in raindrops; sound and water waves carry energy, not matter."],
+ ["Sunlight and solar farms","Energy is transferred from the Sun by radiation and stored, transferred and wasted on the ground."],
+ ["Air, clouds and ice caps","Water changes state between ice, liquid and vapour; gas pressure comes from particles hitting surfaces."],
+ ["Aurora and magnetic field","The planet's magnetic field steers charged particles from the Sun to the poles, where they make the aurora glow."],
+ ["Warm core","Decay of radioactive isotopes inside the planet keeps its interior hot."],
+ ["Space telescope and deep sky","A telescope in orbit sees distant galaxies; their red-shift tells us the universe is expanding."]];
+let open=null;
+function rnd(s){return()=>(s=(s*9301+49297)%233280)/233280}
+function render(){const v=TOP.map(T=>K.pct(T.pts)/100),[fo,el,wa,en,ma,mg,ra,as]=v;let h="";const r=rnd(7);
+ h+=`<defs><clipPath id="pl"><circle r="150"/></clipPath><radialGradient id="sh" cx="-.35" cy="-.3" r="1.3"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".88"/></radialGradient>
+ <radialGradient id="sun"><stop offset="0" stop-color="#fff8d0"/><stop offset=".25" stop-color="#ffd76a"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="atm"><stop offset=".88" stop-color="#7fd0ff" stop-opacity="0"/><stop offset=".94" stop-color="#7fd0ff" stop-opacity=".6"/><stop offset="1" stop-color="#7fd0ff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="core"><stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#ff8a2a"/><stop offset="1" stop-color="#b3261e"/></radialGradient></defs>`;
+ // deep sky (astrophysics)
+ for(let i=0;i<160;i++){const x=r()*840-420,y=r()*580-290;h+=`<circle cx="${x}" cy="${y}" r="${r()*1.3+.3}" fill="#fff" opacity="${(.15+.7*r())*(i<40?1:as)}"/>`}
+ if(as>0)h+=`<g opacity="${as}"><ellipse cx="300" cy="-210" rx="46" ry="14" fill="#c9b8ff" opacity=".35" transform="rotate(-25 300 -210)"/><ellipse cx="300" cy="-210" rx="12" ry="5" fill="#fff" opacity=".7" transform="rotate(-25 300 -210)"/></g>`;
+ // sun (energy)
+ h+=`<circle cx="-360" cy="-230" r="${90+80*en}" fill="url(#sun)" opacity="${.25+.75*en}"/>`;
+ // forces: orbit + moon
+ if(fo>0)h+=`<ellipse rx="250" ry="80" fill="none" stroke="#ff9f43" stroke-opacity="${.5*fo}" stroke-dasharray="4 6" transform="rotate(-14)"/><g transform="rotate(-14)"><circle r="${10+12*fo}" fill="#d9d4cc" opacity="${fo}"><animateMotion dur="24s" repeatCount="indefinite" path="M250,0 A250,80 0 1,1 -250,0 A250,80 0 1,1 250,0"/></circle></g>`;
+ // planet body
+ h+=`<g clip-path="url(#pl)"><circle r="150" fill="#6b5d52"/>`;
+ for(let i=0;i<14;i++)h+=`<circle cx="${r()*280-140}" cy="${r()*280-140}" r="${4+r()*14}" fill="#584b42" opacity="${1-wa}"/>`;
+ h+=`<circle r="150" fill="#1f6fb8" opacity="${wa}"/>`;
+ const land="M-120,-40 C-90,-90 -30,-80 -20,-30 C-10,10 -60,30 -50,70 C-40,100 -100,90 -115,40 Z M20,-110 C70,-120 110,-80 90,-40 C70,0 110,20 80,60 C50,90 20,40 30,0 C35,-40 0,-80 20,-110 Z";
+ h+=`<path d="${land}" fill="${wa>0?"#4f8f4a":"#7a6a5c"}" opacity="${.35+.65*Math.max(wa,ma)}"/>`;
+ if(ma>0){h+=`<ellipse cx="0" cy="-150" rx="${70*ma+10}" ry="${28*ma+4}" fill="#f4fbff" opacity="${ma}"/><ellipse cx="0" cy="150" rx="${60*ma+8}" ry="${24*ma+4}" fill="#f4fbff" opacity="${ma}"/>`;
+  for(let i=0;i<9;i++)h+=`<ellipse cx="${r()*260-130}" cy="${r()*240-120}" rx="${20+r()*40}" ry="${5+r()*7}" fill="#fff" opacity="${.55*ma}"/>`}
+ if(en>0)for(let i=0;i<Math.round(10*en);i++)h+=`<rect x="${-110+r()*70}" y="${-30+r()*80}" width="6" height="4" fill="#2b3f7a" stroke="#9cc3ff" stroke-width=".6"/>`;
+ h+=`<circle r="150" fill="url(#sh)"/>`;
+ // electricity: city lights on the night side
+ for(let i=0;i<Math.round(60*el);i++){const a=r()*1.9-.6,d=40+r()*100;h+=`<circle cx="${Math.cos(a)*d+20}" cy="${Math.sin(a)*d*.9}" r="${.8+r()*1.6}" fill="#ffe08a" opacity="${.6+.4*r()}"/>`}
+ // radioactivity: cut-away showing the warm core
+ if(ra>0)h+=`<clipPath id="cut"><path d="M0,0 L148,-30 A150,150 0 0 1 50,141 Z"/></clipPath><g clip-path="url(#cut)" opacity="${ra}"><circle r="150" fill="#5a2a18"/><circle r="110" fill="#a8441c"/><circle r="${45+25*ra}" fill="url(#core)"/></g>`;
+ h+=`</g>`;
+ if(ma>0)h+=`<circle r="170" fill="url(#atm)" opacity="${ma}"/>`;
+ // magnetism: field lines + aurora
+ if(mg>0){for(let k=1;k<=3;k++)h+=`<path d="M0,-150 C${180+k*50},-${170+k*30} ${180+k*50},${170+k*30} 0,150 M0,-150 C-${180+k*50},-${170+k*30} -${180+k*50},${170+k*30} 0,150" fill="none" stroke="#c58bff" stroke-opacity="${.35*mg}" stroke-width="1.5"/>`;
+  h+=`<ellipse class="aur" cx="0" cy="-142" rx="${40+30*mg}" ry="12" fill="none" stroke="#5ff0a0" stroke-width="${3+5*mg}" opacity="${.9*mg}"/><ellipse class="aur" cx="0" cy="142" rx="${36+26*mg}" ry="10" fill="none" stroke="#5ff0a0" stroke-width="${3+4*mg}" opacity="${.9*mg}"/>`}
+ // astrophysics: space telescope
+ if(as>0)h+=`<g opacity="${as}" transform="translate(-230 150) rotate(-20)"><rect x="-14" y="-8" width="28" height="16" rx="3" fill="#ddd"/><rect x="-46" y="-6" width="28" height="12" fill="#3b5bd6"/><rect x="18" y="-6" width="28" height="12" fill="#3b5bd6"/></g>`;
+ svg.innerHTML=h;
+ const S=document.getElementById("lays");S.innerHTML=TOP.map((T,i)=>{const pc=Math.round(v[i]*100),nx=T.pts.filter(p=>!lit(p)).length;
+  return`<button class="lay ${open===i?"on":""}" data-i="${i}"><i style="background:${T.c};opacity:${.25+.75*v[i]}"></i><span><b>${esc(LAY[i][0])}</b> · ${T.s} ${pc}%<small>${pc===100?"Fully grown":pc?"Light "+nx+" more star"+(nx>1?"s":"")+" to grow it":"Not started: prove one spec point to begin"}</small></span></button>`+
+  (open===i?`<div class="chips">${T.pts.map(p=>`<button data-id="${p.id}" class="${K.sel===p.id?"sel":lit(p)?"":"gold"}" title="${esc(p.k)}">${p.id}${lit(p)?" ✓":""}</button>`).join("")}</div>`:"")}).join("");
+ const c=open==null?K.TOP.map((T,i)=>v[i]).indexOf(Math.max(...v.filter(x=>x<1)))
+  :open;document.getElementById("cap").innerHTML=`<b style="color:${TOP[c<0?0:c].c}">${esc(LAY[c<0?0:c][0])}:</b> ${esc(LAY[c<0?0:c][1])}`}
+document.getElementById("side").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.i!=null){open=open==+b.dataset.i?null:+b.dataset.i;render()}else if(b.dataset.id)select(b.dataset.id)});
+K.shell({title:"Living planet",sub:"A dead rock comes to life one topic at a time. Each topic adds something real to the world.",render,
+ extraSide:`<h3>What each topic adds</h3><div id="lays"></div>`,
+ why:"the unlocks ARE the map. Every topic you prove visibly changes one thing on the planet, and each change is the physics of that topic (magnetism makes the aurora, radioactivity keeps the core warm, electricity lights the cities). It needs no story to make sense, so it still works with story mode off."});
+}</script>
+</body></html>

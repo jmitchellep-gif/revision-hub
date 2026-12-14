@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Focus the telescope mock-up</title>
+<link rel="stylesheet" href="common.css">
+<style>
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.view{background:radial-gradient(circle,#0d1329 0,#03050c 75%)}
+.tg{display:flex;gap:6px;flex-wrap:wrap}
+.tg button{min-height:36px;font-size:13px}
+.tg button[disabled]{opacity:.45;cursor:default}
+.cap{position:absolute;left:12px;bottom:12px;background:#0f1630dd;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mut);max-width:300px}
+.cap b{color:var(--ink);font-size:16px;font-family:"Exo 2";display:block}
+</style></head>
+<body>
+<div class="stage"><div class="view" id="view"><canvas id="cv" role="img" aria-label="A segmented telescope mirror; each segment is a spec point and comes into focus as evidence grows"></canvas><div class="cap" id="cap"></div></div>
+<aside class="side" id="side"></aside></div>
+<script src="data.js"></script><script src="tech.js"></script><script src="common.js"></script>
+<script>{
+const {P,TOP,tier,due,lit,select,esc}=K,cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+const TG=[["milky-way-core","Milky Way core",0],["orion-nebula","Orion Nebula",2],["carina-nebula-complex","Carina Nebula",4]];
+let tgt=0;const IM={},VAR={};
+// segment layout: honeycomb disc, centre hole, topics as wedges going clockwise from the top
+const HX=[];for(let q=-8;q<=8;q++)for(let r=-8;r<=8;r++){const d=Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r));if(d<2||d>8)continue;const x=Math.sqrt(3)*(q+r/2),y=1.5*r;HX.push({x,y,d:Math.hypot(x,y),a:(Math.atan2(y,x)+Math.PI/2+2*Math.PI)%(2*Math.PI)})}
+const SEG=HX.sort((a,b)=>a.d-b.d).slice(0,P.length).sort((a,b)=>a.a-b.a);
+const ORD=TOP.flatMap(T=>T.pts);SEG.forEach((s,i)=>{s.p=ORD[i]});
+function variants(img){const out={},W=900,H=900;["g","s","b","o"].forEach(t=>{const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ x.filter={g:"none",s:"blur(3px) saturate(.9)",b:"blur(9px) saturate(.6) brightness(.85)",o:"blur(14px) grayscale(1) brightness(.35)"}[t];
+ const s=Math.max(W/img.naturalWidth,H/img.naturalHeight);x.drawImage(img,(W-img.naturalWidth*s)/2,(H-img.naturalHeight*s)/2,img.naturalWidth*s,img.naturalHeight*s);out[t]=c});return out}
+function load(i){const n=TG[i][0];if(VAR[n])return draw();const im=new Image();im.onload=()=>{VAR[n]=variants(im);draw()};im.src="img/"+n+".jpg"}
+let L={};
+function hex(x,y,s){ctx.beginPath();for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-30);ctx.lineTo(x+s*Math.cos(a),y+s*Math.sin(a))}ctx.closePath()}
+function draw(){const w=cv.clientWidth,h=cv.clientHeight,dp=devicePixelRatio||1;cv.width=w*dp;cv.height=h*dp;ctx.setTransform(dp,0,0,dp,0,0);
+ const S=Math.min(w,h)/2/(8*1.55+3.4),cx=w/2,cy=h/2+6,V=VAR[TG[tgt][0]],R=S*8*1.55;L={S,cx,cy};
+ // rim: one coloured arc per topic
+ let i0=0;TOP.forEach(T=>{const a=SEG.slice(i0,i0+T.pts.length);i0+=T.pts.length;const a0=a[0].a-Math.PI/2-.04,a1=a[a.length-1].a-Math.PI/2+.04,pc=K.pct(T.pts);
+  ctx.strokeStyle=T.c;ctx.globalAlpha=pc?1:.3;ctx.lineWidth=6;ctx.beginPath();ctx.arc(cx,cy,R+S*1.6,a0,a1);ctx.stroke();
+  const am=(a0+a1)/2;ctx.globalAlpha=pc?1:.5;ctx.fillStyle=T.c;ctx.font=`700 ${Math.max(11,S*.55)}px "Exo 2"`;ctx.textAlign=Math.cos(am)>.2?"left":Math.cos(am)<-.2?"right":"center";
+  ctx.fillText(T.s+" "+pc+"%",cx+Math.cos(am)*(R+S*2.5),cy+Math.sin(am)*(R+S*2.5)+4);ctx.globalAlpha=1});
+ SEG.forEach(s=>{const p=s.p,t=tier(p),d=due(p),x=cx+s.x*S,y=cy+s.y*S,ox=d?S*.18:0,oy=d?-S*.12:0;
+  ctx.save();hex(x+ox,y+oy,S*.94);ctx.clip();
+  if(V){const src=V[d?"b":t];const k=900/(2*(R+S));ctx.drawImage(src,(x+ox-(cx-R-S))*k-(S)*k,(y+oy-(cy-R-S))*k-S*k,2*S*k,2*S*k,x+ox-S,y+oy-S,2*S,2*S)}else{ctx.fillStyle="#111a33";ctx.fill()}
+  if(t==="o"){ctx.fillStyle="rgba(5,8,20,.55)";ctx.fill()}
+  ctx.restore();hex(x+ox,y+oy,S*.94);ctx.lineWidth=t==="g"?1.6:1;ctx.strokeStyle=d?"#ffb347":t==="g"?"rgba(255,228,140,.85)":t==="o"?"rgba(120,140,200,.25)":"rgba(255,255,255,.25)";if(d)ctx.lineWidth=2.5;ctx.stroke();
+  if(K.sel===p.id){hex(x+ox,y+oy,S*1.05);ctx.strokeStyle="#6fc8ff";ctx.lineWidth=3;ctx.stroke()}s.sx=x+ox;s.sy=y+oy});
+ // secondary mirror strut look
+ ctx.fillStyle="#0b1022";ctx.beginPath();ctx.arc(cx,cy,S*1.9,0,7);ctx.fill();ctx.strokeStyle="#2a3766";ctx.lineWidth=2;ctx.stroke();
+ const n=P.filter(p=>lit(p)).length,g=P.filter(p=>tier(p)==="g").length;
+ ctx.fillStyle="#e8ecff";ctx.font=`700 ${S*.8}px "Exo 2"`;ctx.textAlign="center";ctx.fillText(Math.round(100*P.reduce((a,p)=>a+K.R[tier(p)],0)/(3*P.length))+"%",cx,cy+S*.1);ctx.font=`600 ${S*.42}px "Nunito Sans"`;ctx.fillStyle="#9aa6d0";ctx.fillText("in focus",cx,cy+S*.65);
+ document.getElementById("cap").innerHTML=`<b>${n} of ${P.length} segments aligned</b>${g} pin-sharp (Gold). Amber segments have drifted: a quick review pulls them back into focus.`;
+ const full=TOP.filter(T=>K.pct(T.pts)===100).length;document.getElementById("tg").innerHTML=TG.map((x,i)=>`<button data-t="${i}" class="${i===tgt?"sel":""}" ${full<x[2]?"disabled":""}>${esc(x[1])}${full<x[2]?" · "+x[2]+" topics fully lit":""}</button>`).join("")}
+function render(){draw()}
+new ResizeObserver(()=>draw()).observe(cv);
+cv.addEventListener("click",e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=1e9;SEG.forEach(s=>{const d=Math.hypot(s.sx-x,s.sy-y);if(d<bd){bd=d;best=s}});if(best&&bd<L.S)select(best.p.id)});
+document.getElementById("side").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b&&!b.disabled){tgt=+b.dataset.t;load(tgt)}});
+K.shell({title:"Focus the telescope",sub:"147 mirror segments, one per spec point. Evidence brings each one into focus and reveals a real space image.",render,
+ extraSide:`<h3>Point the telescope at</h3><div class="tg" id="tg"></div><p class="note">New targets are unlocks: fully light more topics to point the telescope somewhere new. Images: NASA Roman Space Telescope.</p>`,
+ why:"evidence = focus. The better a student knows a spec point, the sharper that segment of a real Roman Space Telescope image becomes, so the whole picture is a single honest read-out of how ready they are. Forgetting is shown kindly as a segment drifting out of focus (fixable with one review), never as something taken away."});
+load(0);
+}</script>
+</body></html>

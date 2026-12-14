@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map and unlocks brainstorm</title>
+<meta name="claude:search" content="A brainstorm of 36 ways to show a student's GCSE physics progress map and unlocks, scored and ranked, with discards, combinations and a top 5. Each of the top 5 links to a clickable mock-up: branch lines, hex frontier, living planet, telescope mirror and a ring chart.">
+<link rel="stylesheet" href="common.css">
+<style>
+main{max-width:1180px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:40px;margin:6px 0 10px}h2{font-size:26px;margin:40px 0 12px}
+p{max-width:72ch}
+.lead{font-size:18px;color:#cfd6f5}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:6px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+.scroll a{flex:none;min-height:36px;font-size:13px}
+.grid5{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.top5{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.top5 h3{font-size:20px}.top5 .n{font:700 13px "Exo 2";color:var(--gold)}
+.top5 .btn{align-self:flex-start;margin-top:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:700;font-size:12px}
+td.s{font:700 14px "Exo 2";text-align:center;white-space:nowrap}
+.k{display:inline-block;min-width:22px;text-align:center;border-radius:6px;padding:1px 4px;font:700 12px "Nunito Sans"}
+.cut td{opacity:.55}
+.tagk{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;white-space:nowrap}
+.T{background:#6b5310;color:#ffe48a}.Pt{background:#1f4a6b;color:#bfe6ff}.D{background:#3a2130;color:#ffb3c8}.K{background:#243058;color:#cfd6f5}
+.combo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.combo div{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px}
+.rec{background:#1a2246;border:1.5px solid var(--gold);border-radius:16px;padding:18px}
+.diag{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.diag div{background:var(--pan);border-left:4px solid var(--amber);border-radius:10px;padding:10px 12px}
+</style></head>
+<body><main>
+<p class="note">GCSE revision hub · Lightkeeper map and unlocks · brainstorm, 14 Dec 2026</p>
+<h1>36 ideas, 5 mock-ups</h1>
+<p class="lead">My pick: make <b>Branch lines</b> the main map, use the <b>Living planet</b> as the place where unlocks show off, and keep <b>Mission control</b> as the plain view when story mode is off. All five mock-ups are clickable and use the same sample student, so you can compare them fairly.</p>
+<nav class="scroll"><a class="btn" href="#top5">Top 5</a><a class="btn" href="#problem">What's not working</a><a class="btn" href="#ideas">All 36 ideas</a><a class="btn" href="#combos">Combinations</a><a class="btn" href="#cut">Discards</a><a class="btn" href="#pick">Recommendation</a></nav>
+
+<h2 id="top5">Top 5 mock-ups</h2>
+<div class="grid5" id="t5"></div>
+
+<h2 id="problem">What the star chart gets right and wrong</h2>
+<p>It looks cool and it grows, and the coloured branches from the Core are worth keeping. These are the problems I designed against:</p>
+<div class="diag">
+<div><b>Hard to read.</b> Stars are tiny and unlabelled, so a student can't tell which star is which spec point without zooming and hovering.</div>
+<div><b>"What next?" is hidden.</b> The frontier is there, but nothing on the map says "this is the one to do now".</div>
+<div><b>Unlocks live somewhere else.</b> Parts are earned on the map but shown in the hangar, so the reward and the work feel disconnected.</div>
+<div><b>Hard to tap.</b> Small targets are fiddly on phones and Chromebooks.</div>
+<div><b>Story off has no good form.</b> With the game turned off there is no clean view that replaces it.</div>
+</div>
+
+<h2>How I scored them</h2>
+<p>Six things, 1 to 5 each, out of 30: <b>Clear</b> (readable in 5 seconds), <b>Grows</b> (visibly expands as you explore), <b>Wow</b> (would a Year 10 want to open it), <b>Unlocks</b> (do rewards fit naturally inside it), <b>Buildable</b> (easy to build and fast in Apps Script on a school Chromebook) and <b>Story off</b> (still useful as a plain view).</p>
+
+<h2 id="ideas">All 36 ideas, ranked</h2>
+<p class="note"><span class="tagk T">Top 5</span> used in a mock-up · <span class="tagk Pt">Part</span> kept as a piece of a combination · <span class="tagk D">Discard</span> dropped</p>
+<div class="scroll" style="position:static"><table class="stack"><thead><tr><th>#</th><th>Idea</th><th>Pros</th><th>Cons</th><th>Clear</th><th>Grows</th><th>Wow</th><th>Unlocks</th><th>Build</th><th>Story off</th><th>Total</th><th>Verdict</th></tr></thead><tbody id="tb"></tbody></table></div>
+
+<h2 id="combos">Ideas that work better together</h2>
+<div class="combo" id="cb"></div>
+
+<h2 id="cut">Discarded, and why</h2>
+<p id="cuts"></p>
+
+<h2 id="pick">Recommendation</h2>
+<div class="rec">
+<p><b>Main map: Branch lines.</b> It keeps the look you liked (coloured branches growing out of the Core, frontier at the tip) and fixes the readability problem, because every spec point is a labelled stop in order. Unlock badges sit on the line where they are earned.</p>
+<p><b>Unlock showcase: Living planet</b>, in place of or beside the hangar. A ship part is an icon; a planet getting an aurora because you finished Magnetism is something students will screenshot. Every change teaches the physics of the topic.</p>
+<p><b>Story off: Mission control.</b> Same data, no game words, every spec point visible. Teachers will like it too.</p>
+<p><b>If you want more "game":</b> swap Branch lines for Hex frontier. Fog of war is the strongest "go and explore" feeling of the five, but it looks more like a strategy game than a galaxy.</p>
+<p><b>Worth stealing from the telescope:</b> "forgetting = drifting out of focus". It's the kindest way to show the review rule, and it could be used on any of the maps (a due stop goes slightly blurry).</p>
+</div>
+<p class="note">All mock-ups use the sample student from the main dashboard mock-up (made-up data, real 147 spec points). Images: NASA Roman Space Telescope.</p>
+</main>
+<script>{
+const T5=[
+ ["1-branch-lines.html","Branch lines","Star chart + metro map + skill-tree unlocks","Readable at a glance while keeping the growing coloured branches. Every spec point is a labelled stop in order, the next stops are dashed, and unlock badges sit on the line where they are earned. The camera zooms out as the lines grow."],
+ ["2-hex-frontier.html","Hex frontier","Hex territory + fog of war + buildings","Fog of war. You only see what you've explored and the tiles next to it, so 'what can I do next' is always the dashed edge. Big tappable tiles, and unlocks become buildings on the ground that earned them."],
+ ["3-planet.html","Living planet","Terraforming + museum + orrery","The unlocks ARE the map. Each topic adds something real to a dead planet (moon, city lights, oceans, sunlight, clouds, aurora, warm core, space telescope), and each change is that topic's physics."],
+ ["4-telescope.html","Focus the telescope","Segmented mirror + mosaic reveal + Roman images","Evidence = focus. Each of 147 segments sharpens a real Roman Space Telescope image as evidence grows; forgetting is a segment drifting out of focus, fixed by one review. New targets to look at are the unlocks."],
+ ["5-mission-control.html","Mission control","Sunburst + periodic grid + radar","Total honesty at a glance: every spec point on one screen, grouped by topic and sub-topic, tap to zoom. Doubles as the story-off view; unlocks orbit the outside with a progress ring."]];
+document.getElementById("t5").innerHTML=T5.map((t,i)=>`<div class="top5"><span class="n">${i+1} · ${t[2]}</span><h3>${t[1]}</h3><p style="margin:0"><b style="color:var(--gold)">Strongest element:</b> ${t[3]}</p><a class="btn ${i?"":"gold"}" href="${t[0]}">Open mock-up</a></div>`).join("");
+// [name, pros, cons, clear, grows, wow, unlocks, build, storyoff, verdict]
+const I=[
+["Star chart (current)","Looks cool, already built, grows from the Core","Tiny unlabelled stars, next step unclear, unlocks shown elsewhere",2,4,4,2,4,2,"K"],
+["Metro / branch lines","Instantly readable, keeps coloured branches, learning order visible, labels fit","Flatter and less 'space' than stars",5,4,3,4,4,4,"T"],
+["Hex territory with fog of war","Big tap targets, the frontier shows what's next, real sense of exploring","Strategy-game look, less galaxy",4,5,4,4,3,4,"T"],
+["Terraform a planet","Each topic adds a real physical feature; rewards teach physics","Spec-point detail needs a side list",4,4,5,5,3,3,"T"],
+["Sunburst mission control","All 147 points on one screen, honest, zoomable, great story-off view","Feels like a chart, less magic",5,3,3,4,4,5,"T"],
+["Telescope mirror coming into focus","Beautiful, uses the Roman images, forgetting shown kindly as blur","Segments aren't labelled; needs tap to read",4,4,5,4,3,3,"T"],
+["Living tree (leaves and blossoms)","Natural growth, warm and friendly","Wilting feels like punishment; 147 leaves get fiddly",3,5,4,3,3,2,"Pt"],
+["RPG skill web (passive tree)","Unlocks sit right on the map, gamers know it","Can look like spaghetti; hard to read order",3,4,4,5,3,2,"Pt"],
+["Space station builder (cross-section)","Grows module by module, fits the ship theme","A second 'ship'; spec points hidden in rooms",3,4,4,5,2,2,"Pt"],
+["Sticker album","Collecting is very motivating, gold foil cards","No sense of a map or journey",4,3,3,4,4,3,"Pt"],
+["Physics 'periodic table' grid","Super clear, cheap to build, works for teachers","Static, no wow",5,2,2,2,5,5,"Pt"],
+["Stained-glass mosaic reveal","A hidden picture appears tile by tile","Picture means nothing physics-wise",3,4,5,3,3,3,"Pt"],
+["Trading cards per spec point","Card per point with stats; foils for Gold","Deck isn't a map; overlaps the album",4,3,3,4,3,3,"Pt"],
+["Museum / trophy room","Each unlock is a physics exhibit with a real story","Only a reward room, not a map",3,3,3,5,3,2,"Pt"],
+["Lighthouse coast (Lightkeeper)","Fits the name; lights spread along a coastline","A coast is linear; topics aren't",3,4,4,3,3,2,"K"],
+["Lab bench filling with apparatus","Very physics; apparatus = required practicals","Gets cluttered; hard to show 147 points",3,3,4,4,3,2,"K"],
+["Orrery (topic planets, moons)","Pretty, moving, space theme","Orbits make tapping hard; hides detail",2,3,4,3,3,2,"K"],
+["City skyline","Buildings rise floor by floor; night lights","Not space; 147 windows unreadable",3,4,4,3,2,2,"K"],
+["Circuit board lighting up","Electric feel, traces show links between ideas","Looks like the Electricity topic only",3,4,3,3,3,2,"K"],
+["Earth at night (lights spread)","Stunning real imagery","Lights on a globe can't map to spec points clearly",3,4,5,2,2,2,"K"],
+["Particle accelerator ring","8 sectors, beam energy grows","Abstract; little room for 147 points",3,3,4,3,3,2,"K"],
+["Garden plots per topic","Friendly, seasonal","Childish for Year 10-11",3,4,3,3,3,2,"K"],
+["Pixel canvas painting itself in","Cheap, satisfying","Pixels have no meaning",3,4,3,2,4,2,"D"],
+["Constellations forming over a horizon","Gorgeous night sky","Same readability problem as the star chart",2,4,5,2,3,1,"D"],
+["Mountain expedition with base camps","Clear 'height' of progress","Linear: forces a topic order",3,3,3,2,4,2,"D"],
+["Jigsaw of the universe","Pieces snap in","Pieces have no order or meaning",3,4,3,2,3,2,"D"],
+["Neural network (synapses strengthen)","Matches the memory science","Abstract; looks like a mess of lines",2,4,4,2,3,2,"D"],
+["Quilt / patchwork","Simple, cosy","No excitement, no space theme",3,3,2,2,4,3,"D"],
+["River delta timeline","Shows time well","Topics aren't a timeline",3,3,3,2,3,3,"D"],
+["Board-game path","Familiar, clear next square","Linear and young",3,3,2,2,4,2,"D"],
+["Ship physically scouting the fog","Lovely movement","Lots of animation; slow on Chromebooks",2,4,4,3,2,1,"D"],
+["Dyson sphere","Very sci-fi","Panels on a sphere are hard to read or tap",2,4,4,3,2,1,"D"],
+["Coral reef","Beautiful growth","'Bleaching' for forgetting is grim",2,4,4,2,2,1,"D"],
+["Weather map of confidence vs evidence","Clever teacher view","Not a student motivator",2,2,3,1,3,4,"D"],
+["Aurora sky (activity = intensity)","Gorgeous","Shows effort, not what you know",1,3,5,1,3,1,"D"],
+["Song builder (each point a note)","Truly wild; music grows as you learn","Sound in class is a problem; nothing to read",1,3,4,2,2,1,"D"]];
+const V={T:"Top 5",Pt:"Part",D:"Discard",K:"Kept in reserve"},col=v=>v>=5?"#ffcf40":v>=4?"#7bed6f":v>=3?"#5ecbff":v>=2?"#9aa6d0":"#ff8a8a";
+const rows=I.map(r=>({r,t:r.slice(3,9).reduce((a,b)=>a+b,0)})).sort((a,b)=>b.t-a.t);
+document.getElementById("tb").innerHTML=rows.map((o,i)=>{const r=o.r;return`<tr class="${r[9]==="D"?"cut":""}"><td>${i+1}</td><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td>${r.slice(3,9).map(v=>`<td class="s"><span class="k" style="color:${col(v)}">${v}</span></td>`).join("")}<td class="s">${o.t}</td><td><span class="tagk ${r[9]}">${V[r[9]]}</span></td></tr>`}).join("");
+const C=[["Branch lines","Star chart branches + metro map + RPG skill-web unlock badges","Top 5 #1"],["Hex frontier","Hex territory + fog of war + city/station buildings on finished clusters","Top 5 #2"],["Living planet","Terraforming + museum (each change explained) + orrery moon","Top 5 #3"],["Focus the telescope","Segmented mirror + mosaic reveal + Roman images as unlockable targets","Top 5 #4"],["Mission control","Sunburst + periodic-table clarity + radar sweep for reviews","Top 5 #5"],["Any map + sticker cards","Tap any spec point to get a card (foil when Gold); collecting without a second screen","Add-on"],["Any map + telescope blur","A due spec point goes slightly out of focus on whichever map we choose","Add-on"],["Lighthouse coast + Branch lines","A lighthouse at the end of each finished line, to keep the Lightkeeper name meaning something","Optional"]];
+document.getElementById("cb").innerHTML=C.map(c=>`<div><span class="tagk T">${c[2]}</span><h3 style="font-size:17px;margin:8px 0 4px">${c[0]}</h3>${c[1]}</div>`).join("");
+document.getElementById("cuts").textContent=I.filter(r=>r[9]==="D").map(r=>r[0]+": "+r[2].charAt(0).toLowerCase()+r[2].slice(1)).join(". ")+".";
+}
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body></html>

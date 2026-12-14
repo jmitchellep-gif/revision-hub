@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission control mock-up</title>
+<link rel="stylesheet" href="common.css">
+<style>
+svg{width:100%;height:100%;display:block;position:absolute;inset:0}
+.view{background:radial-gradient(circle,#0f1836 0,#060a18 70%)}
+.c{cursor:pointer}.c:hover{stroke:#fff;stroke-width:2}
+.sweep{animation:sw 8s linear infinite;transform-origin:0 0}@keyframes sw{to{transform:rotate(360deg)}}
+.due{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{stroke-opacity:.15}}
+.tl{font:700 14px "Exo 2";paint-order:stroke;stroke:#060a18;stroke-width:5px}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;gap:10px;flex-wrap:wrap;background:#0f1630dd;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+</style></head>
+<body>
+<div class="stage"><div class="view"><svg id="svg" viewBox="-350 -330 700 660" role="img" aria-label="Ring chart of all 147 spec points grouped by topic and sub-topic"></svg>
+<div class="legend"><span><i style="background:#1b2448"></i>Not proven</span><span><i style="background:#c07a3f"></i>Bronze</span><span><i style="background:#c9d3ea"></i>Silver</span><span><i style="background:#ffcf40"></i>Gold</span><span><i style="border:2px solid #ffb347"></i>Review due</span></div></div>
+<aside class="side" id="side"></aside></div>
+<script src="data.js"></script><script src="tech.js"></script><script src="common.js"></script>
+<script>{
+const {P,TOP,TECH,tier,due,lit,select,esc}=K,svg=document.getElementById("svg");
+const COL={o:"#1b2448",b:"#c07a3f",s:"#c9d3ea",g:"#ffcf40"};
+let focus=null,story=true;
+const arc=(r0,r1,a0,a1)=>{const p=(r,a)=>[(r*Math.sin(a)).toFixed(2),(-r*Math.cos(a)).toFixed(2)],l=a1-a0>Math.PI?1:0,[x0,y0]=p(r1,a0),[x1,y1]=p(r1,a1),[x2,y2]=p(r0,a1),[x3,y3]=p(r0,a0);
+ return`M${x0} ${y0}A${r1} ${r1} 0 ${l} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${l} 0 ${x3} ${y3}Z`};
+function render(){const pts=focus==null?P:TOP[focus].pts,n=pts.length,gap=.004,A=i=>i/n*2*Math.PI;let h="";
+ h+=`<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fc8ff" stop-opacity="0"/><stop offset="1" stop-color="#6fc8ff" stop-opacity=".22"/></linearGradient></defs>`;
+ h+=`<g class="sweep"><path d="M0 0 L0 -235 A235 235 0 0 1 166 -166 Z" fill="url(#sg)"/></g>`;
+ [80,120,160,230].forEach(r=>h+=`<circle r="${r}" fill="none" stroke="#1d2850"/>`);
+ // topic ring + sub-topic ring
+ let i=0;const groups=focus==null?TOP.map((T,k)=>({T,k,a:T.pts})):[{T:TOP[focus],k:focus,a:pts}];
+ groups.forEach(g=>{const a0=A(i),a1=A(i+g.a.length),pc=K.pct(g.a);
+  h+=`<path class="c" data-t="${g.k}" d="${arc(80,116,a0+gap,a1-gap)}" fill="${g.T.c}" fill-opacity="${.18+.82*pc/100}"><title>${esc(g.T.n)}: ${pc}% proven</title></path>`;
+  const am=(a0+a1)/2,R=focus==null?300:290;if(focus==null)h+=`<text class="tl" x="${R*Math.sin(am)}" y="${-R*Math.cos(am)+5}" text-anchor="${Math.sin(am)>.2?"start":Math.sin(am)<-.2?"end":"middle"}" fill="${g.T.c}">${g.T.s} ${pc}%</text>`;
+  let j=i;g.T.subs.forEach(S=>{const b0=A(j),b1=A(j+S.pts.length),sp=K.pct(S.pts);h+=`<path d="${arc(120,156,b0+gap,b1-gap)}" fill="${g.T.c}" fill-opacity="${.12+.6*sp/100}"><title>${esc(S.s)}: ${sp}%</title></path>`;
+   if(focus!=null){const am=(b0+b1)/2;h+=`<text class="tl" x="${292*Math.sin(am)}" y="${-292*Math.cos(am)+5}" text-anchor="${Math.sin(am)>.2?"start":Math.sin(am)<-.2?"end":"middle"}" fill="${g.T.c}" style="font-size:13px">${esc(S.s)} ${sp}%</text>`}
+   j+=S.pts.length});i+=g.a.length});
+ // one cell per spec point
+ pts.forEach((p,k)=>{const t=tier(p),a0=A(k)+gap,a1=A(k+1)-gap;
+  h+=`<path class="c" data-id="${p.id}" d="${arc(162,228,a0,a1)}" fill="${COL[t]}" stroke="#060a18" stroke-width=".6"><title>${p.id}: ${esc(p.k)}</title></path>`;
+  if(due(p))h+=`<path class="due" d="${arc(164,226,a0+.003,a1-.003)}" fill="none" stroke="#ffb347" stroke-width="3" pointer-events="none"/>`;
+  if(K.sel===p.id)h+=`<path d="${arc(158,232,a0-.004,a1+.004)}" fill="none" stroke="#6fc8ff" stroke-width="3" pointer-events="none"/>`;
+  if(focus!=null){const am=(a0+a1)/2;h+=`<text x="${195*Math.sin(am)}" y="${-195*Math.cos(am)+3}" text-anchor="middle" font-size="9" font-weight="700" fill="${t==="o"?"#8893bb":"#1a1300"}" pointer-events="none">${p.id.slice(1)}</text>`}});
+ // unlock orbit: each unlock sits at the middle of the spec points that earn it
+ if(story)TECH.forEach(x=>{if(focus!=null&&x.t!==focus+1)return;const ids=x.ids||P.filter(p=>p.t===x.t&&(x.cap||p.s===x.sub)).map(p=>p.id);const ks=ids.map(id=>pts.findIndex(p=>p.id===id)).filter(k=>k>=0);if(!ks.length)return;
+  const am=A((Math.min(...ks)+Math.max(...ks)+1)/2),r=x.cap?262:248,U=K.unlock(x),T=TOP[x.t-1],cx=r*Math.sin(am),cy=-r*Math.cos(am),f=U.n/U.of;
+  h+=`<g><title>${esc(x.n)}: ${U.mk?"unlocked, Mk "+U.mk:U.n+" of "+U.of+" lit"}</title><circle cx="${cx}" cy="${cy}" r="${x.cap?14:11}" fill="${U.mk?T.c:"#0f1630"}" stroke="${T.c}" stroke-opacity="${U.mk?1:.35}" stroke-width="2"/>`+
+  (U.mk?"":`<circle cx="${cx}" cy="${cy}" r="${x.cap?14:11}" fill="none" stroke="${T.c}" stroke-width="2.5" stroke-dasharray="${f*2*Math.PI*(x.cap?14:11)} 999" transform="rotate(-90 ${cx} ${cy})"/>`)+
+  `<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="${x.cap?13:11}" opacity="${U.mk?1:.5}">${x.ic}</text></g>`});
+ const n2=pts.filter(p=>lit(p)).length,d=pts.filter(p=>due(p)).length;
+ h+=`<g class="c" data-back="1"><circle r="74" fill="#0b1229"/><text y="-8" text-anchor="middle" font-family="Exo 2" font-weight="700" font-size="30" fill="#e8ecff">${Math.round(100*n2/n)}%</text>
+ <text y="14" text-anchor="middle" font-size="12" fill="#9aa6d0">${n2} of ${n} ${story?"stars lit":"points proven"}</text><text y="32" text-anchor="middle" font-size="12" fill="${d?"#ffb347":"#9aa6d0"}">${d?d+" due for review":focus==null?"tap a topic to zoom":""}</text>${focus!=null?`<text y="52" text-anchor="middle" font-size="12" fill="#6fc8ff">← all topics</text>`:""}</g>`;
+ svg.innerHTML=h;document.getElementById("st").className=story?"sel":"";document.getElementById("st").textContent="Story mode: "+(story?"on":"off");
+ document.getElementById("unl").style.display=story?"":"none";document.querySelector("#side h3:last-of-type").style.display=story?"":"none"}
+svg.addEventListener("click",e=>{const c=e.target.closest(".c");if(!c)return;if(c.dataset.id)select(c.dataset.id);else if(c.dataset.t!=null){focus=+c.dataset.t;render()}else if(c.dataset.back){focus=null;render()}});
+K.shell({title:"Mission control",sub:"All 147 spec points on one screen: topic, sub-topic and point rings. Tap a topic to zoom in.",render,
+ extraSide:`<div class="row"><button id="st" class="sel">Story mode: on</button></div><p class="note">Turn story mode off and the same view becomes a plain progress chart: no unlocks, plain words.</p>`,
+ why:"total honesty at a glance. Every spec point is visible at once, grouped by topic and sub-topic, so a student (or teacher) sees in five seconds what is strong, what is missing and what is due. It doubles as the story-off view, and unlocks orbit the outside with a progress ring showing how close each one is."});
+document.getElementById("st").onclick=()=>{story=!story;render()};
+}</script>
+</body></html>
