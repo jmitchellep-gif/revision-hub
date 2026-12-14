@@ -96,14 +96,27 @@ function paperSave(){const pp=PAPERS[PS.k];let score=0;const per={};pp.parts.for
  PS.saved=doneCard(`Saved · ${score} of ${pp.of}`,score===pp.of?"Full marks":score/pp.of>=.5?"Good work":"Worth another go",`<ul>${lines.map(l=>`<li>${l}</li>`).join("")}</ul>`,`<a class="btn main" href="#missions">Back to past papers</a><button id="pAgain">Try it again</button>`)}
 
 /* ---------- tool chest (story mode) / tools ---------- */
-const EQS=[["average speed = distance moved ÷ time taken","P1.4"],["force = mass × acceleration","P1.17"],["weight = mass × gravitational field strength","P1.18"],["voltage = current × resistance","P2.10"],["power = current × voltage","P2.4"],["charge = current × time","P2.15"],["wave speed = frequency × wavelength","P3.5"],["efficiency = useful energy output ÷ total energy output","P4.4"],["work done = force × distance moved","P4.11"],["kinetic energy = ½ × mass × speed²","P4.14"],["density = mass ÷ volume","P5.3"],["pressure = force ÷ area","P5.5"]];
+const EQS=[["Forces and motion",[["average speed = distance moved ÷ time taken","","P1.4"],["acceleration = change in velocity ÷ time taken","a = (v − u) / t","P1.6"],["(final speed)² = (initial speed)² + (2 × acceleration × distance moved)","v² = u² + (2 × a × s)","P1.10"],["force = mass × acceleration","F = m × a","P1.17"],["weight = mass × gravitational field strength","W = m × g","P1.18"],["momentum = mass × velocity","p = m × v","P1.25",1],["force = change in momentum ÷ time taken","F = (mv − mu) / t","P1.28",1],["moment = force × perpendicular distance from the pivot","","P1.30",1]]],
+ ["Electricity",[["power = current × voltage","P = I × V","P2.4"],["energy transferred = current × voltage × time","E = I × V × t","P2.5"],["voltage = current × resistance","V = I × R","P2.13"],["charge = current × time","Q = I × t","P2.15"],["energy transferred = charge × voltage","E = Q × V","P2.21"]]],
+ ["Waves",[["wave speed = frequency × wavelength","v = f × λ","P3.5"],["frequency = 1 ÷ time period","f = 1 / T","P3.6"],["","n = sin i / sin r","P3.18"],["","sin c = 1 / n","P3.22"]]],
+ ["Energy resources and energy transfers",[["efficiency = (useful energy output ÷ total energy output) × 100%","","P4.4"],["work done = force × distance moved","W = F × d","P4.11"],["gravitational potential energy = mass × gravitational field strength × height","GPE = m × g × h","P4.13"],["kinetic energy = ½ × mass × speed²","KE = ½ × m × v²","P4.14"],["power = work done ÷ time taken","P = W / t","P4.17"]]],
+ ["Solids, liquids and gases",[["density = mass ÷ volume","ρ = m / V","P5.3"],["pressure = force ÷ area","p = F / A","P5.5"],["pressure difference = height × density × gravitational field strength","p = h × ρ × g","P5.7"],["change in thermal energy = mass × specific heat capacity × change in temperature","ΔQ = m × c × ΔT","P5.13",1],["","p₁ / T₁ = p₂ / T₂","P5.21"],["","p₁V₁ = p₂V₂","P5.22"]]],
+ ["Magnetism and electromagnetism",[["input (primary) voltage ÷ output (secondary) voltage = primary turns ÷ secondary turns","","P6.19",1],["input power = output power (100% efficiency)","VₚIₚ = VₛIₛ","P6.20",1]]],
+ ["Astrophysics",[["orbital speed = (2 × π × orbital radius) ÷ time period","v = (2 × π × r) / T","P8.6"],["change in wavelength ÷ reference wavelength = velocity of a galaxy ÷ speed of light","Δλ / λ₀ = v / c","P8.16",1]]]];
+const UNITS=[["Forces and motion",[["mass","kilogram","kg"],["distance","metre","m"],["time","second","s"],["speed, velocity","metre/second","m/s"],["acceleration","metre/second²","m/s²"],["force, weight","newton","N"],["gravitational field strength","newton/kilogram","N/kg"],["moment","newton metre","N m",1],["momentum","kilogram metre/second","kg m/s",1]]],
+ ["Electricity",[["current","ampere","A"],["charge","coulomb","C"],["energy","joule","J"],["resistance","ohm","Ω"],["voltage","volt","V"],["power","watt","W"]]],
+ ["Waves",[["frequency","hertz","Hz"],["angle","degree","°"]]],
+ ["Solids, liquids and gases",[["temperature","degree Celsius","°C"],["temperature (absolute)","kelvin","K"],["density","kilogram/metre³","kg/m³"],["area","metre²","m²"],["volume","metre³","m³"],["pressure","pascal","Pa"],["specific heat capacity","joule/kilogram degree Celsius","J/kg °C",1]]],
+ ["Radioactivity",[["activity","becquerel","Bq"],["distance","centimetre","cm"],["time","hour, minute","h, min"]]]];
+const PREF=[["giga","G","× 10⁹"],["mega","M","× 10⁶"],["kilo","k","× 10³"],["centi","c","× 10⁻²"],["milli","m","× 10⁻³"],["micro","μ","× 10⁻⁶"],["nano","n","× 10⁻⁹"]];
 const KEYS=[["Half-life","The time for half the unstable nuclei in a sample to decay."],["Resultant force","The single force that has the same effect as all the forces acting together."],["Efficiency","How much of the energy put in is usefully transferred."],["Isotopes","Atoms of the same element with different numbers of neutrons."],["Terminal velocity","The steady speed reached when drag balances weight."]];
 let TOOL=0,CALC="";
-function toolHTML(){const t=["Calculator","Equation sheet","Keywords"];
+function toolHTML(){const t=["Calculator","Equations","Units","Keywords"];
  return `<div class="mhead"><h2>${GAME?"Tool chest":"Tools"}</h2><button class="icon quiet" id="toolClose" aria-label="Close">${ic("close")}</button></div><div class="mbody">
  <div class="seg" role="tablist" style="display:flex;margin-bottom:14px">${t.map((n,i)=>`<button role="tab" data-tool="${i}" aria-selected="${TOOL===i}" style="flex:1;min-width:0">${n}</button>`).join("")}</div>
  ${TOOL===0?`<div class="calc" aria-label="Calculator"><div class="scr" id="cScr" role="status">${esc(CALC)||"0"}</div>${CKEYS.map(([k,cls,kb,nm])=>`<button data-k="${k}" class="${cls}" title="${nm?nm+" · ":""}key: ${kb}">${k}</button>`).join("")}<div class="cap" id="cAns" style="grid-column:1/-1;text-align:right">${CANS!==""?"Ans = "+esc(CANS):""}</div></div><p class="cap" style="margin-top:10px">Only what 4PH1 needs: standard form, powers, roots and sine (degrees)..</p>`
- :TOOL===1?`<ul class="eqs">${EQS.map(([e,id])=>`<li>${esc(e)} <span class="cap">${id}</span></li>`).join("")}</ul>`
+ :TOOL===1?`${EQS.map(([g,L])=>`<h3 class="eqh">${g}</h3><ul class="eqs">${L.map(([w,y,id,po])=>`<li${po?' class="po"':""}>${w?`<span>${esc(w)}</span>`:""}${y?`<span class="sym">${esc(y)}</span>`:""}${po?`<span class="cap">Physics only</span>`:""}</li>`).join("")}</ul>`).join("")}<p class="cap" style="margin-top:12px">As on Pearson's 4PH1 equations list, given in the exam (June 2025 to 2027): words and symbols.</p>`
+ :TOOL===2?`${UNITS.map(([g,L])=>`<h3 class="eqh">${g}</h3><table class="units">${L.map(([q,n,sy,po])=>`<tr${po?' class="po"':""}><td>${q}${po?' <span class="cap">Physics only</span>':""}</td><td>${n}</td><td class="sym">${sy}</td></tr>`).join("")}</table>`).join("")}<h3 class="eqh">Common prefixes</h3><table class="units">${PREF.map(([n,sy,v])=>`<tr><td>${n}</td><td class="sym">${sy}</td><td class="sym">${v}</td></tr>`).join("")}</table>`
  :`<ul class="eqs">${KEYS.map(([k,d])=>`<li><b>${k}</b><br>${esc(d)}</li>`).join("")}</ul>`}</div>`}
 let CANS="",CJUST=false;
 const CKEYS=[["C","cfn","Delete","Clear"],["⌫","cfn","Backspace","Back"],["(","cop","("],[")","cop",")"],
@@ -199,7 +212,10 @@ const P0=JSON.parse(JSON.stringify(P));
 try{if(localStorage.getItem("lk-rm")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.body.classList.add("rm");if(localStorage.getItem("lk-big"))document.body.classList.add("big")}catch(e){}
 $("#storySw").onclick=()=>setGame(!GAME);
 $("#toolBtn").onclick=()=>openTools();
-$("#mClose").onclick=closeModal;$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+$("#mClose").onclick=closeModal;
+function closeDrawer(){const d=$("#drawer");if(d.classList.contains("open"))d.classList.remove("open")}
+document.addEventListener("pointerdown",e=>{const d=$("#drawer");if(!d.classList.contains("open"))return;const t=e.target;if(d.contains(t)||t.closest("#toolBtn,[data-tool],#modal"))return;closeDrawer()},true);
+addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement&&document.activeElement.tagName==="IFRAME")closeDrawer()},0));$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
 addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#modal").classList.contains("open"))closeModal();else if($("#drawer").classList.contains("open"))$("#toolClose").click()}});
 addEventListener("hashchange",()=>{if($("#modal").classList.contains("open"))$("#modal").classList.remove("open");route()});
 route();

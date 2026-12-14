@@ -284,7 +284,11 @@ table.mini{border-collapse:collapse}table.mini th,table.mini td{padding:6px 12px
 .calc button.cfn{background:transparent;border-color:var(--edge2)}
 .calc button.press{filter:brightness(1.6)}
 .calc .scr{grid-column:1/-1;background:var(--bg);border:1px solid var(--edge2);border-radius:10px;padding:10px 12px;text-align:right;font:700 1.4rem var(--font-head);min-height:58px;overflow:hidden;word-break:break-all}
-.eqs{list-style:none;margin:0;padding:0}.eqs li{padding:8px 0;border-top:1px solid var(--edge);font-size:var(--fs-small)}
+.eqs{list-style:none;margin:0;padding:0}.eqs li{padding:8px 0;border-top:1px solid var(--edge);font-size:var(--fs-small);display:flex;flex-direction:column;gap:2px}
+.eqh{font:700 1rem var(--font-head);margin:16px 0 6px;color:var(--ink)}.eqh:first-child{margin-top:0}
+.sym{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.08rem;color:var(--ink)}
+.eqs .po,.units .po{opacity:.85}.po .cap{font-style:italic}
+.units{width:100%;table-layout:fixed;border-collapse:collapse;font-size:var(--fs-small)}.units td{padding:6px 8px 6px 0;border-top:1px solid var(--edge);vertical-align:top}.units td.sym{white-space:nowrap}.units td:nth-child(1){width:42%}.units td:nth-child(2){width:38%}.units .cap{display:block}
 
 /* ---------- toast (quiet notes only) ---------- */
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:all .3s;z-index:80;padding:12px 18px;border-radius:14px;background:var(--panel-solid);border:1px solid var(--edge2);max-width:min(560px,92vw)}
