@@ -16,52 +16,53 @@ S14,Electricity,Energy and voltage in circuits,Voltage and energy,"P2.20, P2.21"
 S15,Electricity,Energy and voltage in circuits,Resistance and V = IR,"P2.10, P2.13",2
 S16,Electricity,Energy and voltage in circuits,I-V graphs,P2.9,1
 S17,Electricity,Energy and voltage in circuits,LDRs and thermistors,P2.11,1
-S18,Electricity,Energy and voltage in circuits,Series and parallel circuits,"P2.7, P2.8, P2.12, P2.17, P2.18, P2.19",6
-S19,Electricity,Mains electricity,"Heating effect, power and energy","P2.3, P2.4, P2.5",3
-S20,Electricity,Mains electricity,Mains safety,P2.2,1
-S21,Waves,Properties of waves,Wave basics,"P3.2, P3.3, P3.4",3
-S22,Waves,Properties of waves,Wave equations,"P3.5, P3.6, P3.7",3
-S23,Waves,Properties of waves,"Doppler, reflection and refraction","P3.8, P3.9",2
-S24,Waves,The electromagnetic spectrum,The EM spectrum,"P3.10, P3.11",2
-S25,Waves,The electromagnetic spectrum,Uses and dangers of EM waves,"P3.12, P3.13",2
-S26,Waves,Light and sound,"Light, sound and ray diagrams","P3.14, P3.15, P3.16, P3.23",4
-S27,Waves,Light and sound,Refraction and refractive index,"P3.17, P3.18, P3.19",3
-S28,Waves,Light and sound,Total internal reflection,"P3.20, P3.21, P3.22",3
-S29,Energy,Energy transfers,Energy stores and conservation,"P4.2, P4.3",2
-S30,Energy,Energy transfers,Efficiency and Sankey diagrams,"P4.4, P4.5",2
-S31,Energy,Energy transfers,"Conduction, convection and radiation","P4.6, P4.7, P4.9",3
-S32,Energy,Energy transfers,Radiation and insulation,"P4.8, P4.10",2
-S33,Energy,Work and power,Work done,"P4.11, P4.12",2
-S34,Energy,Work and power,GPE and KE,"P4.13, P4.14, P4.15",3
-S35,Energy,Work and power,Power,"P4.16, P4.17",2
-S36,Matter,Density and pressure,Density,"P5.3, P5.4",2
-S37,Matter,Density and pressure,Pressure,P5.5,1
-S38,Matter,Density and pressure,Pressure in liquids and gases,"P5.6, P5.7",2
-S39,Matter,Ideal gas molecules,Gas molecules and pressure,P5.15,1
-S40,Matter,Ideal gas molecules,Absolute zero and the Kelvin scale,"P5.16, P5.17",2
-S41,Matter,Ideal gas molecules,Temperature and molecular speed,"P5.18, P5.19",2
-S42,Matter,Ideal gas molecules,Gas laws,"P5.20, P5.21, P5.22",3
-S43,Magnetism,Magnetism,Magnets and materials,"P6.2, P6.3, P6.5",3
-S44,Magnetism,Magnetism,Magnetic field patterns,"P6.4, P6.6, P6.7",3
-S45,Magnetism,Electromagnetism,Magnetic field of a current,P6.8,1
-S46,Magnetism,Electromagnetism,The motor effect,"P6.12, P6.13, P6.14",3
-S47,Magnetism,Electromagnetic induction,Induced voltage,P6.15,1
-S48,Magnetism,Electromagnetic induction,Generators,P6.16,1
-S49,Radioactivity,Radioactivity,Atoms and isotopes,"P7.2, P7.3",2
-S50,Radioactivity,Radioactivity,"Alpha, beta and gamma","P7.4, P7.5, P7.6",3
-S51,Radioactivity,Radioactivity,Nuclear equations,"P7.7, P7.8",2
-S52,Radioactivity,Radioactivity,Detection and background radiation,"P7.9, P7.10",2
-S53,Radioactivity,Radioactivity,Activity and half-life,"P7.11, P7.12, P7.13",3
-S54,Radioactivity,Radioactivity,Uses and dangers,"P7.14, P7.15, P7.16",3
-S55,Radioactivity,Fission and fusion,Fission,"P7.17, P7.18, P7.19",3
-S56,Radioactivity,Fission and fusion,Chain reactions and reactors,"P7.20, P7.21, P7.22",3
-S57,Radioactivity,Fission and fusion,Fusion,"P7.23, P7.24, P7.25, P7.26",4
-S58,Astrophysics,Motion in the universe,Galaxies and the universe,P8.2,1
-S59,Astrophysics,Motion in the universe,Gravity on other worlds,P8.3,1
-S60,Astrophysics,Motion in the universe,Orbits,"P8.4, P8.5",2
-S61,Astrophysics,Motion in the universe,Orbital speed,P8.6,1
-S62,Astrophysics,Stellar evolution,Star colour and temperature,"P8.7, P8.8",2
-S63,Astrophysics,Stellar evolution,Life cycles of stars,"P8.9, P8.10",2
+S18,Electricity,Energy and voltage in circuits,Series circuits,"P2.8, P2.12, P2.19",3
+S19,Electricity,Energy and voltage in circuits,Parallel circuits and junctions,"P2.17, P2.18, P2.7",3
+S20,Electricity,Mains electricity,"Heating effect, power and energy","P2.3, P2.4, P2.5",3
+S21,Electricity,Mains electricity,Mains safety,P2.2,1
+S22,Waves,Properties of waves,Wave basics,"P3.2, P3.3, P3.4",3
+S23,Waves,Properties of waves,Wave equations,"P3.5, P3.6, P3.7",3
+S24,Waves,Properties of waves,"Doppler, reflection and refraction","P3.8, P3.9",2
+S25,Waves,The electromagnetic spectrum,The EM spectrum,"P3.10, P3.11",2
+S26,Waves,The electromagnetic spectrum,Uses and dangers of EM waves,"P3.12, P3.13",2
+S27,Waves,Light and sound,"Light, sound and ray diagrams","P3.14, P3.15, P3.16, P3.23",4
+S28,Waves,Light and sound,Refraction and refractive index,"P3.17, P3.18, P3.19",3
+S29,Waves,Light and sound,Total internal reflection,"P3.20, P3.21, P3.22",3
+S30,Energy,Energy transfers,Energy stores and conservation,"P4.2, P4.3",2
+S31,Energy,Energy transfers,Efficiency and Sankey diagrams,"P4.4, P4.5",2
+S32,Energy,Energy transfers,"Conduction, convection and radiation","P4.6, P4.7, P4.9",3
+S33,Energy,Energy transfers,Radiation and insulation,"P4.8, P4.10",2
+S34,Energy,Work and power,Work done,"P4.11, P4.12",2
+S35,Energy,Work and power,GPE and KE,"P4.13, P4.14, P4.15",3
+S36,Energy,Work and power,Power,"P4.16, P4.17",2
+S37,Matter,Density and pressure,Density,"P5.3, P5.4",2
+S38,Matter,Density and pressure,Pressure,P5.5,1
+S39,Matter,Density and pressure,Pressure in liquids and gases,"P5.6, P5.7",2
+S40,Matter,Ideal gas molecules,Gas molecules and pressure,P5.15,1
+S41,Matter,Ideal gas molecules,Absolute zero and the Kelvin scale,"P5.16, P5.17",2
+S42,Matter,Ideal gas molecules,Temperature and molecular speed,"P5.18, P5.19",2
+S43,Matter,Ideal gas molecules,Gas laws,"P5.20, P5.21, P5.22",3
+S44,Magnetism,Magnetism,Magnets and materials,"P6.2, P6.3, P6.5",3
+S45,Magnetism,Magnetism,Magnetic field patterns,"P6.4, P6.6, P6.7",3
+S46,Magnetism,Electromagnetism,Magnetic field of a current,P6.8,1
+S47,Magnetism,Electromagnetism,The motor effect,"P6.12, P6.13, P6.14",3
+S48,Magnetism,Electromagnetic induction,Induced voltage,P6.15,1
+S49,Magnetism,Electromagnetic induction,Generators,P6.16,1
+S50,Radioactivity,Radioactivity,Atoms and isotopes,"P7.2, P7.3",2
+S51,Radioactivity,Radioactivity,"Alpha, beta and gamma","P7.4, P7.5, P7.6",3
+S52,Radioactivity,Radioactivity,Nuclear equations,"P7.7, P7.8",2
+S53,Radioactivity,Radioactivity,Detection and background radiation,"P7.9, P7.10",2
+S54,Radioactivity,Radioactivity,Activity and half-life,"P7.11, P7.12, P7.13",3
+S55,Radioactivity,Radioactivity,Uses and dangers,"P7.14, P7.15, P7.16",3
+S56,Radioactivity,Fission and fusion,Fission,"P7.17, P7.18, P7.19",3
+S57,Radioactivity,Fission and fusion,Chain reactions and reactors,"P7.20, P7.21, P7.22",3
+S58,Radioactivity,Fission and fusion,Fusion,"P7.23, P7.24, P7.25, P7.26",4
+S59,Astrophysics,Motion in the universe,Galaxies and the universe,P8.2,1
+S60,Astrophysics,Motion in the universe,Gravity on other worlds,P8.3,1
+S61,Astrophysics,Motion in the universe,Orbits,"P8.4, P8.5",2
+S62,Astrophysics,Motion in the universe,Orbital speed,P8.6,1
+S63,Astrophysics,Stellar evolution,Star colour and temperature,"P8.7, P8.8",2
+S64,Astrophysics,Stellar evolution,Life cycles of stars,"P8.9, P8.10",2
 U1,Core,Units (topic-wide),Units: Forces,P1.1,1
 U2,Core,Units (topic-wide),Units: Electricity,P2.1,1
 U3,Core,Units (topic-wide),Units: Waves,P3.1,1
