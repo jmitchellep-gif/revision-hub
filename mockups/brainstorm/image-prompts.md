@@ -47,3 +47,7 @@ Result (ChatGPT app, 15 Dec): accepted first try, 1672x941. Cut into img/artefac
 ## B1. Book covers (ChatGPT app, chat "Create sci-fi book covers", 15 Dec)
 8 original covers, no text, top third left calm for the title, 4x2 on black, matching painter's style: 1 Earth + yellow construction ship (Hitchhiker's), 2 armoured security robot at a survey dome (All Systems Red), 3 astronaut with potatoes in a Mars dome (The Martian), 4 zero-g battle room (Ender's Game), 5 starfighter through debris (Skyward), 6 ship near a vast smooth cylinder (Rama), 7 tripod over Victorian fields with red weed (War of the Worlds), 8 planet-wide city at night (Foundation).
 Result: picked version 2 of 2 (more title space). Cut and centre-cropped to 2:3, img/books/*.png (~294x440: fine for cards and the shelf, too small for full-screen); sheet img/books/sheet-b1.png. Robot carries a rifle (in keeping with the book).
+
+## B2. Hardback covers (same chat, 15 Dec) — CURRENT
+John: books are rewards, so cloth hardbacks with no dust jacket. 8 bookcloth colours with gold-foil stamped emblems, no text (gold title added in code above the emblem). Accepted: img/books/*.png (~345x439), sheet img/books/sheet-b2-hardback.png. Painted versions moved to img/books/painted/.
+Still to make: 8 matching SPINES (same colours, gold bands, blank title panel) for the shelf. ChatGPT free image limit hit 07:33 MYT 15 Dec (resets ~07:20 next day).
