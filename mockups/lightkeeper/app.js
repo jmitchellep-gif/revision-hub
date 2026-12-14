@@ -216,7 +216,7 @@ const WEEKS=()=>[["W7",1],["W8",1],["W9",1],["W10",1],["W11",1],["W12",DS.wk3?1:
 V.bridge=()=>{const L=lit(),f=S.filter(fading),ex=expeditions(),nt=nearlyThere(),mm=S.filter(s=>mismatch(s)==="over").slice(0,2).concat(S.filter(s=>mismatch(s)==="under").slice(0,1));
  const weak=[...SK].sort((a,b)=>a.v-b.v)[0];const main=f.length?{h:"#quest",t:GAME?`Rescue ${f.length} fading ${f.length>1?"stars":"star"}`:"Start your review"}:{h:ex[0]?ex[0].href:"#chart",t:"Next quick quiz"};
  return `<div class="grid">
- <section class="panel hero s8"><div class="art" aria-hidden="true"></div>
+ <section class="panel hero s8"><div class="art" aria-hidden="true">${GAME?'<iframe src="map.html?bg=1" tabindex="-1" title="" aria-hidden="true"></iframe>':""}</div>
   <div class="kick">Week 12 of term · exams in 23 weeks</div>
   <h1>Welcome back, Alex.</h1>
   <div class="row" style="align-items:baseline;gap:10px"><span class="big">${L}</span><span class="mut" style="font-size:1.1rem">of 65 ${w("stars")} ${w("lit")} · ${pctLit()}%</span></div>
