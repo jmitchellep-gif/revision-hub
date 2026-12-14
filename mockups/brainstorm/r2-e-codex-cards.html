@@ -126,5 +126,7 @@ album();
 const rv=document.getElementById("rv");
 document.getElementById("openBtn").onclick=()=>{document.getElementById("rvCard").innerHTML=cardHTML(CARDS.find(c=>c.id==="hhg"));wire(rv);rv.classList.add("on")};
 document.getElementById("rvDone").onclick=()=>{rv.classList.remove("on");added=true;album(31);document.getElementById("album").scrollIntoView({behavior:"smooth",block:"center"})};
+/* click outside the card, or Esc, closes it too (the card is already yours) */
+rv.addEventListener("click",e=>{if(e.target===rv)document.getElementById("rvDone").click()});addEventListener("keydown",e=>{if(e.key==="Escape"&&rv.classList.contains("on"))document.getElementById("rvDone").click()});
 </script>
 </body></html>
