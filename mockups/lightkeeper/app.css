@@ -278,6 +278,7 @@ table.mini{border-collapse:collapse}table.mini th,table.mini td{padding:6px 12px
 .drawer .mbody{padding:16px 20px}
 .calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .calc button{min-height:var(--tap);padding:0;font-size:1.05rem}
+.calc button.wide{grid-column:span 2}
 .calc .scr{grid-column:1/-1;background:var(--bg);border:1px solid var(--edge2);border-radius:10px;padding:10px 12px;text-align:right;font:700 1.4rem var(--font-head);min-height:58px;overflow:hidden;word-break:break-all}
 .eqs{list-style:none;margin:0;padding:0}.eqs li{padding:8px 0;border-top:1px solid var(--edge);font-size:var(--fs-small)}
 

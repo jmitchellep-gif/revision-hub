@@ -102,11 +102,19 @@ let TOOL=0,CALC="";
 function toolHTML(){const t=["Calculator","Equation sheet","Keywords"];
  return `<div class="mhead"><h2>${GAME?"Tool chest":"Tools"}</h2><button class="icon quiet" id="toolClose" aria-label="Close">${ic("close")}</button></div><div class="mbody">
  <div class="seg" role="tablist" style="display:flex;margin-bottom:14px">${t.map((n,i)=>`<button role="tab" data-tool="${i}" aria-selected="${TOOL===i}" style="flex:1;min-width:0">${n}</button>`).join("")}</div>
- ${TOOL===0?`<div class="calc" aria-label="Calculator"><div class="scr" id="cScr" role="status">${esc(CALC)||"0"}</div>${["C","⌫","(",")","7","8","9","÷","4","5","6","×","1","2","3","−","0",".","×10ⁿ","+","x²","√","^","="].map(k=>`<button data-k="${k}" class="${k==="="?"main":""}">${k}</button>`).join("")}</div><p class="cap" style="margin-top:10px">Only what 4PH1 needs: standard form, powers and roots.</p>`
+ ${TOOL===0?`<div class="calc" aria-label="Calculator"><div class="scr" id="cScr" role="status">${esc(CALC)||"0"}</div>${["C","⌫","(",")","sin","sin⁻¹","x²","√","7","8","9","÷","4","5","6","×","1","2","3","−","0",".","×10ⁿ","+","Ans","="].map(k=>`<button data-k="${k}" class="${k==="="?"main wide":k==="Ans"?"wide":""}" ${k==="Ans"?'title="Use the last answer"':k==="sin⁻¹"?'title="Inverse sine, in degrees"':k==="sin"?'title="Sine, in degrees"':""}>${k}</button>`).join("")}<div class="cap" id="cAns" style="grid-column:1/-1;text-align:right">${CANS!==""?"Ans = "+esc(CANS):""}</div></div><p class="cap" style="margin-top:10px">Only what 4PH1 needs: standard form, powers, roots and sine (degrees).</p>`
  :TOOL===1?`<ul class="eqs">${EQS.map(([e,id])=>`<li>${esc(e)} <span class="cap">${id}</span></li>`).join("")}</ul>`
  :`<ul class="eqs">${KEYS.map(([k,d])=>`<li><b>${k}</b><br>${esc(d)}</li>`).join("")}</ul>`}</div>`}
-function calcPress(k){if(k==="C")CALC="";else if(k==="⌫")CALC=CALC.slice(0,-1);else if(k==="="){try{const e=CALC.replace(/×10ⁿ/g,"*10**").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/\^/g,"**").replace(/√\(?([0-9.]+)\)?/g,"Math.sqrt($1)").replace(/²/g,"**2");if(/[^0-9+\-*/().eMathsqr ]/.test(e))throw 0;const v=Function("return ("+e+")")();CALC=isFinite(v)?String(+v.toPrecision(10)):"Error"}catch(e){CALC="Error"}}else{if(CALC==="Error")CALC="";CALC+=k==="x²"?"²":k}
- $("#cScr").textContent=CALC||"0"}
+let CANS="",CJUST=false;
+function calcEval(x){let e=x.replace(/Ans/g,"("+(CANS||"0")+")").replace(/×10ⁿ/g,"*10**").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/²/g,"**2").replace(/sin⁻¹\(/g,"ASIN(").replace(/sin\(/g,"SIN(").replace(/√\(/g,"SQRT(");
+ if(/[^0-9+\-*/().e ]/.test(e.replace(/ASIN|SIN|SQRT/g,"")))throw 0;
+ const v=Function("SIN","ASIN","SQRT","return ("+e+")")(d=>Math.sin(d*Math.PI/180),y=>Math.asin(y)*180/Math.PI,Math.sqrt);
+ if(!isFinite(v))throw 0;return String(+v.toPrecision(10))}
+function calcPress(k){const fn={"sin":"sin(","sin⁻¹":"sin⁻¹(","√":"√(","x²":"²"};
+ if(k==="C")CALC="";else if(k==="⌫")CALC=CALC.endsWith("Ans")?CALC.slice(0,-3):/(sin⁻¹\(|sin\(|√\()$/.test(CALC)?CALC.replace(/(sin⁻¹\(|sin\(|√\()$/,""):CALC.slice(0,-1);
+ else if(k==="="){if(!CALC)return;try{CALC=calcEval(CALC);CANS=CALC;CJUST=true}catch(e){CALC="Error"}}
+ else{if(CALC==="Error")CALC="";const op=/^(÷|×|−|\+|x²|×10ⁿ)$/.test(k);if(CJUST&&!op)CALC="";CJUST=false;CALC+=fn[k]||k}
+ $("#cScr").textContent=CALC||"0";const a=$("#cAns");if(a)a.textContent=CANS!==""?"Ans = "+CANS:""}
 function openTools(i){if(i!=null)TOOL=i;const d=$("#drawer");d.innerHTML=toolHTML();d.classList.add("open");bindTools();$("#toolClose").focus()}
 function bindTools(){$("#toolClose").onclick=()=>{$("#drawer").classList.remove("open");$("#toolBtn").focus()};$$("#drawer [data-tool]").forEach(b=>b.onclick=()=>{TOOL=+b.dataset.tool;openTools()});$$("#drawer [data-k]").forEach(b=>b.onclick=()=>calcPress(b.dataset.k))}
 
