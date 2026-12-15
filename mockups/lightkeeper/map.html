@@ -36,7 +36,7 @@ const STN=GAME?["Glimmer","Protostar","Young star","Bright star"]:["Not started"
 const nav=h=>{try{if(HOST){HOST.location.hash=h;return}}catch(e){}location.hash=h};
 
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),tip=document.getElementById("tip");
-const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,IW=1344,IH=756,RS=2,CORE=[672,368];
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,IW=1344,IH=756,RS=3840/1344,CORE=[672,368];
 const ARMC=PAL.arm,TOPN=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"];
 /* arm centre-lines traced from the painted galaxy (image pixels), in topic order */
 const ARMS=[[[600,380],[520,350],[470,290],[450,220],[470,150],[520,90],[580,55]],[[640,340],[590,280],[580,210],[620,150],[700,110],[800,95],[900,100],[980,110]],[[680,330],[650,270],[700,210],[800,185],[900,190],[1000,220],[1090,270],[1170,340],[1210,430]],[[700,350],[730,290],[820,270],[920,300],[990,370],[1030,450],[1050,540],[1020,640]],[[690,380],[760,330],[840,350],[890,420],[910,500],[880,590],[820,660]],[[680,400],[760,390],[790,450],[780,530],[720,590],[620,620],[500,620],[400,600]],[[660,410],[720,440],[700,500],[620,530],[500,530],[380,500],[260,460],[170,400]],[[640,400],[560,410],[470,390],[380,330],[320,250],[310,170],[340,100],[390,60]]];
@@ -56,7 +56,7 @@ let ST={};const sig=()=>NODES.map(n=>stage(n.s)+(fading(n.s)?"f":"")).join("");
 function snap(){NODES.forEach(n=>{n.st=stage(n.s);n.fd=fading(n.s)});TOP.forEach(T=>{T.L=-1;T.nodes.forEach(n=>{if(n.st>=1)T.L=n.j});T.lit=T.nodes.filter(n=>n.st>=2).length});
  SUBS.forEach(sb=>{sb.done=sb.stars.every(s=>stage(s)>=2)})}
 /* --- plates: dark nebula, with the lit galaxy showing through only where explored --- */
-const LIT=new Image(),DARK=new Image();let ready=0;LIT.onload=DARK.onload=()=>{if(++ready===2){bakeVeil();bakeMask();compose();bakeBG();dirty=1}};LIT.src="img/plate-lit.jpg";DARK.src="img/plate-dark.jpg";
+const LIT=new Image(),DARK=new Image();let ready=0;LIT.onload=DARK.onload=()=>{if(++ready===2){bakeVeil();bakeMask();compose();bakeBG();dirty=1}};LIT.src="img/plate-lit-4k.jpg";DARK.src="img/plate-dark-4k.jpg";
 const MASK=document.createElement("canvas"),COMP=document.createElement("canvas");MASK.width=IW;MASK.height=IH;COMP.width=IW*RS;COMP.height=IH*RS;
 const STR=[0,.6,.85,1];
 function blob(g,x,y,r,a){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.55,`rgba(255,255,255,${a*.6})`);q.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
@@ -88,7 +88,7 @@ const HEADF=(getComputedStyle(document.documentElement).getPropertyValue("--font
 const overlaps=(a,b)=>a[0]<b[0]+b[2]+4&&b[0]<a[0]+a[2]+4&&a[1]<b[1]+b[3]+3&&b[1]<a[1]+a[3]+3;
 function pill(x,y,txt,c,size,align,opt){ctx.font=`700 ${size}px ${HEADF}`;const w=ctx.measureText(txt).width+20,h=size+12;let bx=align==="left"?x:align==="right"?x-w:x-w/2,by=y-h/2;
  if(opt==="star"){const r=[bx,by,w,h];if(bx<4||by<4||bx+w>W-70||by+h>H-4||PLACED.some(q=>overlaps(q,r)))return null}
- else{bx=Math.max(6,Math.min(W-w-6-(y<200?64:0),bx));by=Math.max(6,Math.min(H-h-6,by))}
+ else{bx=Math.max(6,Math.min(W-w-6-(y<200?64:0),bx));by=Math.max(6,Math.min(H-h-6,by));const up=by>H/2?-1:1;for(let t=0;t<8&&PLACED.some(q=>overlaps(q,[bx,by,w,h]));t++)by+=up*(h+2)}
  PLACED.push([bx,by,w,h]);
  ctx.textAlign="left";const tx=bx+10,ty=by+h/2+size*.36;ctx.save();ctx.shadowColor="rgba(0,0,0,.95)";ctx.shadowBlur=8;ctx.lineJoin="round";ctx.lineWidth=3.5;ctx.strokeStyle="rgba(3,5,13,.75)";ctx.strokeText(txt,tx,ty);ctx.fillStyle=c;ctx.fillText(txt,tx,ty);ctx.restore();return[bx,by,w,h]}
 const IGN=[],FX=[];
@@ -105,7 +105,7 @@ function drawStar(n,x,y,k,c){const st=n.st;
   const tx=x+11*k,ty=y-11*k,s=6;ctx.fillStyle=PAL.fade;ctx.beginPath();ctx.moveTo(tx,ty-s);ctx.lineTo(tx+s,ty+s*.8);ctx.lineTo(tx-s,ty+s*.8);ctx.closePath();ctx.fill();ctx.fillStyle="#1a1205";ctx.fillRect(tx-.8,ty-2.5,1.6,3.6);ctx.fillRect(tx-.8,ty+1.8,1.6,1.4)}}
 function draw(now){
  ctx.fillStyle=PAL.panel||"#03050d";ctx.fillStyle="#03050d";ctx.fillRect(0,0,W,H);if(BGC)ctx.drawImage(BGC,0,0);
- const [ox,oy]=SC(0,0);ctx.drawImage(COMP,ox,oy,IW*cam.s,IH*cam.s);
+ const [ox,oy]=SC(0,0);ctx.imageSmoothingQuality="high";ctx.drawImage(COMP,ox,oy,IW*cam.s,IH*cam.s);
  const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,"rgba(3,5,13,0)");vg.addColorStop(1,"rgba(3,5,13,.28)");ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
  if(BG)return;
  const z=cam.s/homeS(),k=Math.max(.9,Math.min(1.7,z));
@@ -141,7 +141,7 @@ let last="";function refresh(first){const s=sig();if(s===last&&!first)return;las
 if(BG){snap();bakeMask();compose();dirty=1}else{refresh(true);setInterval(refresh,1500);addEventListener("focus",()=>refresh())}
 requestAnimationFrame(frame);
 /* --- interaction: drag to pan, wheel/pinch or buttons to zoom, click a star to open it --- */
-const clampS=s=>Math.max(homeS()*.9,Math.min(homeS()*4,s));
+const clampS=s=>Math.max(homeS()*.9,Math.min(homeS()*3,s));
 function zoomAt(f,px=W/2,py=H/2){const wx=(px-W/2)/cam.s+cam.x,wy=(py-H/2)/cam.s+cam.y,ns=clampS(goal.s*f);goal={x:wx-(px-W/2)/ns,y:wy-(py-H/2)/ns,s:ns};userMoved=true}
 let drag=null;const ptrs=new Map();
 cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,cx:goal.x,cy:goal.y,m:0,d0:ptrs.size===2?dist():0,s0:goal.s}});
