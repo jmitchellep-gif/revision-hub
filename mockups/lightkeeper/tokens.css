@@ -68,3 +68,12 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --quote1:#1b2550;--quote2:#070a18;
  --black:#000000;
 }
+:root{
+ /* revision planner: subject blocks (always with the subject's name) */
+ --sj-phys:#4b3c9e; --sj-chem:#7d3a6c; --sj-bio:#2c6a49; --sj-maths:#1d5c84;
+ --sj-eng:#8a4b1d; --sj-hist:#6a5a1c; --sj-lang:#565c70; --sj-geog:#226a6c;
+ --free:rgba(86,180,233,.10); --free-edge:rgba(86,180,233,.55);
+ /* planner: session step kinds (always with an icon and a word) */
+ --k-check:#56B4E9; --k-review:#ffb347; --k-rate:#c9a6ff; --k-learn:#bfe6ff; --k-stretch:#ffd84a; --k-break:#7f8bb5; --k-wrap:#0072B2;
+ --break-hatch:repeating-linear-gradient(135deg,rgba(127,139,181,.28) 0 6px,rgba(127,139,181,.08) 6px 12px);
+}
