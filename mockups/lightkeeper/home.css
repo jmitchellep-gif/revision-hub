@@ -106,3 +106,55 @@ svg text{font-family:var(--font-body)}
 .glrow .v{display:block;font-weight:800;line-height:1.2}
 .glrow .d{display:block;font-size:12.5px;color:var(--dim);line-height:1.2}
 @media (max-width:1300px){.places{flex-wrap:nowrap}.places a{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:4px 4px;min-height:54px;font-size:12.5px;text-align:center;white-space:nowrap}}
+
+/* rich place tiles: artwork, name and a live count (6E) */
+.places.rich{flex-wrap:nowrap;gap:8px;width:100%}
+.places.rich a{position:relative;overflow:hidden;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;min-height:64px;padding:8px 10px;border-radius:14px;background:rgba(8,11,30,.82);white-space:nowrap;text-align:left}
+.places.rich .pa{position:absolute;right:-14px;top:-12px;width:64px;height:64px;background:center/contain no-repeat;mix-blend-mode:screen;opacity:.9;transition:transform .25s}
+.places.rich .pa.room{inset:0;width:auto;height:auto;background-size:cover;mix-blend-mode:normal;opacity:.45;right:0;top:0}
+.places.rich a:hover .pa{transform:scale(1.12)}
+.places.rich .pi{position:absolute;right:8px;top:7px;color:var(--mut)}
+.places.rich .pt{position:relative;font-weight:800;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000}
+.places.rich .pt{white-space:normal;line-height:1.15}
+.places.rich .pd{position:relative;font-size:12px;font-weight:600;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000}
+@media (prefers-reduced-motion:reduce){.places.rich .pa{transition:none}}
+
+/* plan a revision session pop-up (home-plan.js) */
+.hkp-back{position:fixed;inset:0;background:rgba(2,4,14,.6);z-index:60}
+.hkp{position:fixed;z-index:61;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1040px,calc(100vw - 40px));height:min(620px,calc(100vh - 40px));display:flex;flex-direction:column;border-radius:22px;background:var(--panel-solid,#0d1230);border:1px solid var(--edge2);box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.hkp-h{display:flex;align-items:baseline;gap:12px;padding:16px 22px 8px}.hkp-h h2{font-size:1.4rem;margin:0}
+.hkp-b{flex:1;min-height:0;display:grid;grid-template-columns:430px minmax(0,1fr);gap:20px;padding:4px 22px 0}
+.hkp-l,.hkp-r{min-height:0;display:flex;flex-direction:column;gap:6px}
+.hkp-q{font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+.hkp-q .mut{text-transform:none;letter-spacing:0;font-weight:600}
+.hkp-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hkp-modes button{display:flex;flex-direction:column;gap:2px;text-align:left;padding:8px 10px;min-height:64px;border-radius:12px;border:1px solid var(--edge2);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;cursor:pointer}
+.hkp-modes button b{font-size:14px}.hkp-modes button span{font-size:12px;color:var(--mut);line-height:1.25}
+.hkp-modes button[aria-pressed=true]{background:var(--sel);border-color:var(--sel-edge)}.hkp-modes button[aria-pressed=true] span{color:#dfe6ff}
+.hkp-topics{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.hkp-topics button{display:grid;grid-template-columns:10px minmax(0,1fr) 28px 2.6em;gap:6px;align-items:center;min-height:40px;padding:0 9px;border-radius:10px;border:1px solid var(--edge);background:rgba(255,255,255,.03);color:var(--ink);font:600 13px inherit;cursor:pointer;text-align:left}
+.hkp-topics button[aria-pressed=true]{background:var(--sel);border-color:var(--sel-edge)}
+.hkp-topics.all button{cursor:default;opacity:.85}
+.hkp-topics .tn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hkp-topics .tl{font-size:12px;color:var(--mut);text-align:right}
+.hkp .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.rbar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.rbar i{display:block;height:100%;background:var(--info)}
+.hkp-len{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--edge)}
+.hkp-len button{min-height:40px;border:0;border-radius:9px;background:none;color:var(--mut);font:800 14px var(--font-head);cursor:pointer}
+.hkp-len button[aria-checked=true]{background:var(--sel);color:#fff}
+.hkp-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;overflow:auto;min-height:0}
+.hkp-steps li{display:grid;grid-template-columns:30px 26px minmax(0,1fr) 12px;gap:8px;align-items:center;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--edge)}
+.hkp-steps li b{display:block;font-size:14.5px;line-height:1.2}.hkp-steps li .cap2{display:block;line-height:1.3}
+.hkp-steps .tm{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.hkp-steps .sn{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--edge2);font:800 12px var(--font-head)}
+.hkp-steps li.br{grid-template-columns:30px 1fr;background:none;border-style:dashed;color:var(--mut);font-size:13px;padding:4px 10px}
+.hkp-f{display:flex;align-items:center;gap:14px;padding:12px 22px 16px}.hkp-f .mut{flex:1;font-size:13px;text-align:center}.hkp-f .btn{min-height:48px}
+.cbar{display:inline-flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;vertical-align:middle}.cbar i{display:block;height:100%}.cbar.none{background:rgba(255,255,255,.1)}
+.planbtn{min-height:40px}
+@media (max-height:700px){.hkp-modes button{min-height:56px;padding:6px 9px}.hkp-topics button{min-height:36px}.hkp-steps li{padding:4px 10px}.hkp-q{margin-top:3px}}
+@media (max-width:1300px){.places.rich .pd{display:none}.places.rich a{min-height:52px;padding:6px 8px;align-items:flex-start;justify-content:flex-end;text-align:left;flex-direction:column}.places.rich .pt{font-size:12px}.places.rich .pa{width:46px;height:46px;right:-8px;top:-8px}}
+@media (min-width:1301px) and (min-height:761px){
+.places.rich a{align-items:center;justify-content:center;text-align:center;min-height:100px;padding:8px 6px;gap:1px}
+.places.rich .pa{position:relative;right:auto;top:auto;width:48px;height:48px;flex:none;margin-bottom:2px}
+.places.rich .pa.room{position:absolute;inset:0;width:auto;height:auto;margin:0}
+.places.rich .pi{position:relative;right:auto;top:auto;height:48px;display:grid;place-items:center}
+.places.rich a:hover{transform:translateY(-2px);border-color:var(--edge2)}}

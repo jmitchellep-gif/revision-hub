@@ -89,11 +89,11 @@ const PAPERS=LK.missions.slice(0,4).map(m=>({n:m.n,parts:m.parts,got:m.got,of:m.
 /* ---- places a student can go ---- */
 const DEST=()=>[
  {k:"map",n:W("map"),ic:"map",d:`${lit} of 65 ${W("lit")}`},
- {k:"conf",n:"My confidence",ic:"conf",d:"2 ratings to check"},
+ {k:"conf",n:"My confidence",ic:"conf",d:"2 to check"},
  {k:"sims",n:"Simulations",ic:"sim",d:"7 of 9 started"},
  {k:"papers",n:"Past papers",ic:"paper",d:"1 new"},
  {k:"core",n:"Core skills",ic:"skills",d:"Graphs 41%"},
- {k:"exam",n:"Exam skills",ic:"exam",d:"6-mark answers 48%"},
+ {k:"exam",n:"Exam skills",ic:"exam",d:"6-markers 48%"},
  ...(STORY?[{k:"obs",n:"Observatory",ic:"obs",d:"38 of 86 cards"}]:[])];
 function go(k){const d=DEST().find(x=>x.k===k);toast(`In the real hub this opens <b>${esc(d?d.n:k)}</b>.`)}
 

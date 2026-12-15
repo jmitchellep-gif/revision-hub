@@ -48,7 +48,7 @@ header p{color:var(--mut);max-width:70ch;margin:12px 0 0}
   <a href="home-6e.html"><img src="img/homes/home-6e.jpg" alt="Idea 6E: tabbed info panel"></a>
   <div><span class="k">New · five tidier versions of idea 6 · my pick</span><h2 id="recH">6E · Tabbed info panel</h2>
    <p style="margin:0;color:var(--mut)">Your split: the left side says what to do now (the next step, its reason and the Or options, then up to 3 things that need you). The right panel holds the key information as charts, split into three tabs so only two or three show at once.</p>
-   <ul><li><b>Progress:</b> galaxy ring by topic, this week's target, the review calendar</li><li><b>Practice:</b> simulation dials, past-paper trend, ratings check</li><li><b>Skills:</b> strongest and weakest stars, core skills radar</li></ul>
+   <ul><li><b>Progress:</b> galaxy ring by topic, this week's target, and a scoreboard: quizzes, labs tried, exam questions, activities, and the most and least confident topics</li><li><b>Practice:</b> simulation dials, past-paper trend, ratings check</li><li><b>Skills:</b> strongest and weakest stars, core skills radar</li><li><b>Places</b> are artwork tiles with a live count each</li><li><b>Plan my own session:</b> our suggestion, one topic or several, and a length. It builds a timed programme from what the student has already done</li></ul>
    <p style="margin:0 0 14px;color:var(--mut)">Why this one: the charts are visible without opening anything, but never all nine at once, so it stays calm. The tab is remembered between visits.</p><a class="btn" href="home-6e.html">Open 6E</a> <a class="btn q" href="home-6e.html?story=off">Story off</a></div>
  </section>
  <h2 style="margin:0 0 14px">Five versions of the tidier idea 6</h2>
@@ -102,8 +102,8 @@ const I6=[
  {n:"6d",t:"Glance ribbon",d:"A ribbon of eight headlines with mini charts runs under the top bar. The next step and 'Needs you' sit low on the page so the student's galaxy fills the middle. A headline opens its chart in a floating window.",
   p:["The galaxy gets the most room: the page feels like their sky","Status is one glance along a single line","The floating chart keeps the next step in view behind it"],
   c:["The mini charts drop out below 1300 px wide","The middle is empty until more stars are lit"]},
- {n:"6e",t:"Tabbed info panel",d:"What to do now on the left. A right panel with Progress, Practice and Skills tabs shows two or three full charts at once, with no click to open.",
-  p:["Real infographics visible straight away","Never more than three charts at once, so it stays calm","Works well with story off"],
+ {n:"6e",t:"Tabbed info panel",d:"What to do now on the left, with a Plan my own session button. A right panel with Progress, Practice and Skills tabs shows two or three charts at once, including a live scoreboard. Places are artwork tiles with live counts.",
+  p:["Real infographics visible straight away","Students can follow our suggestion or pick their own topics, and still get a ready-made programme","Never more than three charts at once, so it stays calm"],
   c:["Students must find the other two tabs","The panel is fixed width, so the next step has a little less room"]}];
 document.getElementById("ideas6").innerHTML=I6.map(x=>`<article class="idea ${x.n==="6e"?"pick":""}"><a class="shot" href="home-${x.n}.html"><img src="img/homes/home-${x.n}.jpg" alt="Idea ${x.n.toUpperCase()}: ${x.t}" loading="lazy"></a>
  <div><span class="n">Idea ${x.n.toUpperCase()}${x.n==="6e"?" · my pick":""}</span><h3>${x.t}</h3><p class="d">${x.d}</p>
