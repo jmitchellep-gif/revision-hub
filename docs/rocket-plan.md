@@ -2,7 +2,7 @@
 
 # Rocket plan
 
-Draft 15 Dec 2026 for John's review. No images made yet.
+Draft 15 Dec 2026 for John's review. Images made in Gemini (see the image section).
 
 ## Summary and the mission
 
