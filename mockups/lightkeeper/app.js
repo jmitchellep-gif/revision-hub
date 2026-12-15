@@ -267,6 +267,10 @@ V.realm=(arg)=>{const t=+arg>=1&&+arg<=8?+arg:1,r=R[t-1],ss=starsT(t),l=ss.filte
 
 /* Star */
 let WORD="student";try{WORD=localStorage.getItem("lk-word")||"student"}catch(e){}
+/* Student wording: one line per point (John, 15 Dec). Use "What this means" when it only extends the key idea, else the key idea */
+function ptLines(p){const k=p.k||"",m=p.m||"";if(!m)return [k,""];const W=x=>new Set(x.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>2&&!["the","and","that","why","how","what","this","with","for"].includes(w)));
+ const a=W(k),b=W(m),extra=[...b].filter(w=>!a.has(w)),miss=[...a].filter(w=>!b.has(w));
+ if(extra.length<=1)return [k,""];if(miss.length<=1)return [m,""];return [k,m]}
 V.star=(id)=>{const s=st(id)||S[0],r=R[s.t-1],k=stageOf(s),f=fading(s),mm=mismatch(s),sb=SUBS.find(x=>x.t===s.t&&x.n===s.sub),ev=evOfStar(s);
  const hist=[];ptsOf(s).forEach(p=>p.h.forEach(([d,src,v])=>hist.push({d,src,v,id:p.id})));hist.sort((a,b)=>a.d-b.d);
  return `<a class="back" href="#realm-${s.t}">${ic("back",18)}${r.short}</a>
@@ -275,7 +279,7 @@ V.star=(id)=>{const s=st(id)||S[0],r=R[s.t-1],k=stageOf(s),f=fading(s),mm=mismat
  <div class="grid">
  <section class="s7 stack">
   <div class="panel"><div class="phead"><h2>Spec points in this ${w("star")}</h2><span class="small mut">${s.pts.length}</span></div>
-   <ul class="ptl">${ptsOf(s).map(p=>{const tt=ptTier(p);return `<li><span class="pid">${p.id}</span><span class="grow"><span>${esc(WORD==="student"?p.k:p.o)}</span>${WORD==="student"&&p.m&&p.m.replace(/\W/g,"")!==p.k.replace(/\W/g,"")?`<br><span class="small mut">${esc(p.m)}</span>`:""}</span><span class="small" style="white-space:nowrap;text-align:right">${p.ev==null?'<span class="mut">No results yet</span>':`<b>${p.ev}%</b><br><span class="${ptDue(p)?"due":"mut"}">${ptDue(p)?"⚠ Due "+dayShort(p.next):p.next!=null&&tt>=2?"Next "+dayShort(p.next):""}</span>`}</span></li>`}).join("")}</ul></div>
+   <ul class="ptl">${ptsOf(s).map(p=>{const tt=ptTier(p);return `<li><span class="pid">${p.id}</span><span class="grow"><span>${esc(WORD==="student"?ptLines(p)[0]:p.o)}</span></span><span class="small" style="white-space:nowrap;text-align:right">${p.ev==null?'<span class="mut">No results yet</span>':`<b>${p.ev}%</b><br><span class="${ptDue(p)?"due":"mut"}">${ptDue(p)?"⚠ Due "+dayShort(p.next):p.next!=null&&tt>=2?"Next "+dayShort(p.next):""}</span>`}</span></li>`}).join("")}</ul></div>
   <div class="panel"><div class="phead"><h2>Your results</h2>${info("ev")}</div>${helpBox("ev","Newer results count more (30-day half-life). Teacher-marked exams count ×3 and past papers ×2. Young star = 40% or more on every spec point; Bright star = 70% or more on every point.")}
    ${hist.length?`<ul class="ptl">${hist.slice(0,8).map(x=>`<li><span class="pid">${x.id}</span><span class="grow">${x.src[0].toUpperCase()+x.src.slice(1)}<br><span class="small mut">${day(-x.d)}</span></span><b>${x.v}%</b></li>`).join("")}</ul>`:`<p class="empty">No results yet. One quick quiz will start this ${w("star")}.</p>`}</div>
   <div class="panel"><h2>${GAME?"Keep it bright":"Keep it fresh"}</h2>${curve(s)}</div>
@@ -301,8 +305,8 @@ function curve(s){const n=nextOf(s);if(!isLit(s)||n==null)return `<p class="smal
  const due=n<0;return `<p class="small mut">${due?`<span class="due">⚠ Due since ${day(n)}.</span> ${GAME?"Its light":"Its strength"} halves every ${gap} days until you review it.`:`Full strength until <b style="color:var(--ink)">${day(n)}</b>. Review by then and the next gap grows to ${Math.min(60,gap*2)} days.`}</p>
  <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Strength over time: full until ${day(n)}, then halving every ${gap} days, never below 25%"><text x="${x0-6}" y="${Y(100)+4}" style="fill:var(--dim)" font-size="12" text-anchor="end">100%</text><text x="${x0-6}" y="${Y(25)+4}" style="fill:var(--dim)" font-size="12" text-anchor="end">25%</text>
  <polyline points="${a}" fill="none" style="stroke:var(--st-young)" stroke-width="3"/><polyline points="${(a.trim().split(" ").pop()||"")+" "+b}" fill="none" style="stroke:var(--dim)" stroke-width="2" stroke-dasharray="5 5"/>
- <line x1="${X(0)}" x2="${X(0)}" y1="6" y2="${H-24}" style="stroke:var(--ink)" opacity=".6"/><text x="${X(0)}" y="${H-6}" style="fill:var(--ink)" font-size="13" text-anchor="middle">today</text>
- <circle cx="${X(n)}" cy="${Y(100)}" r="6" style="fill:${due?"var(--fade)":"var(--main)"}"/><text x="${X(n)}" y="${H-6}" style="fill:${due?"var(--fade)":"var(--main)"}" font-size="13" text-anchor="middle">${due?"was due":"review"}</text></svg>
+ <line x1="${X(0)}" x2="${X(0)}" y1="6" y2="${H-24}" style="stroke:var(--ink)" opacity=".6"/>${(()=>{const cl=Math.abs(X(n)-X(0))<80,r=n>=0;return `<text x="${X(0)+(cl?(r?-6:6):0)}" y="${H-6}" style="fill:var(--ink)" font-size="13" text-anchor="${cl?(r?"end":"start"):"middle"}">today</text>`})()}
+ <circle cx="${X(n)}" cy="${Y(100)}" r="6" style="fill:${due?"var(--fade)":"var(--main)"}"/>${(()=>{const cl=Math.abs(X(n)-X(0))<80,r=n>=0;return `<text x="${X(n)+(cl?(r?6:-6):0)}" y="${H-6}" style="fill:${due?"var(--fade)":"var(--main)"}" font-size="13" text-anchor="${cl?(r?"start":"end"):"middle"}">${due?"was due":"review"}</text>`})()}</svg>
  ${due?`<a class="btn main" href="#quest" style="margin-top:8px">Review it now</a>`:""}`}
 function rateCtl(s,compact){const off=fog(s.t);return `<div class="rates" role="radiogroup" aria-label="How confident are you about ${esc(s.n)}?">${[1,2,3,4,5].map(k=>`<button role="radio" aria-checked="${s.lv===k}" data-rate="${s.id}" data-v="${k}" class="conf-${LV[k][1]}" title="${LV[k][0]}" aria-label="${k}: ${LV[k][0]}" ${off?"disabled":""}>${k}</button>`).join("")}</div>${compact?"":`<p class="small" style="margin-top:8px"><span class="savenote" id="saveNote" role="status" style="float:right"></span>${s.lv?`<b class="conf-${LV[s.lv][1]}">${s.lv}</b> = ${LV[s.lv][0]}`:"Not rated yet."}</p>`}`}
 function rateHist(s){const h=rHist(s);if(!h.length)return "";return `<p class="small mut" style="margin-top:6px">Before: ${h.map(([d,k])=>`<b class="conf-${LV[k][1]}">${k}</b> ${d===0?"today":dayShort(d)}`).join(" → ")}</p>`}
