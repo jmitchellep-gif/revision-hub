@@ -33,7 +33,7 @@ body{overflow:hidden;background:radial-gradient(ellipse at 30% 40%,#121735,var(-
 .finder b{display:block;font-size:var(--fs-small);line-height:1.2}
 .finder .o{font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
 .sky-strip{display:flex;align-items:center;gap:16px;padding:10px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--edge)}
-.sky-strip .hk-sky{flex:1}
+.sky-strip{padding:8px 10px;gap:10px}.sky-strip .tot{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:0 4px}.sky-strip .hk-rows{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
 /* right: the logbook */
 .logb{position:relative;flex:1;margin:16px 128px 16px 0;border-radius:6px 14px 14px 6px;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 5%),repeating-linear-gradient(180deg,transparent 0 33px,var(--rule) 33px 34px),linear-gradient(160deg,var(--paper),var(--paper2));color:var(--ink-d);padding:26px 30px 20px 44px;box-shadow:0 30px 80px rgba(0,0,0,.7),-8px 0 0 #3a2615,-10px 0 0 #1c120a;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden}
 .logb h2{font:800 1.05rem var(--font-head);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-m);display:flex;gap:8px}
@@ -62,7 +62,7 @@ body{overflow:hidden;background:radial-gradient(ellipse at 30% 40%,#121735,var(-
  <section class="scope">
   <header class="top"><a class="brand" href="homes.html" title="All five ideas"><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="6" style="fill:var(--st-bright)"/><g style="stroke:var(--main)" stroke-width="2" stroke-linecap="round"><path d="M17 2v7M17 25v7M2 17h7M25 17h7"/></g></svg>LIGHTKEEPER</a><span class="grow"></span><span id="sw"></span><button class="pill" data-hk="tools" id="tb"></button><span class="pill">Alex</span></header>
   <div class="view" id="view"></div>
-  <a class="sky-strip door" href="#" data-hk="go" data-d="map" id="strip"></a>
+  <div class="sky-strip" id="strip"></div>
  </section>
  <div class="book-wrap"><article class="logb" id="book"></article><nav class="tabs" id="tabs" aria-label="Go to"></nav></div>
 </div>
@@ -80,7 +80,7 @@ HK.on(()=>{const s=HK.step(0),o=HK.ors(),st=HK.story;
    <h1>${esc(s.title)}</h1><p class="why">${esc(s.why)}</p>
    <div class="row act"><a class="btn main big" href="#" data-hk="start">${esc(s.btn)}</a><span class="mins">${ic("clock",18)}${s.mins} min · ${esc(s.topic)}</span></div>
    <div class="finders">${o.map((x,i)=>`<a class="finder" href="#" data-hk="or" data-i="${i+1}" title="${st?"Point the telescope here":"Do this instead"}"><span class="fi" style="background-image:url(${x.art})"></span><span><span class="o">Or</span><b>${esc(x.title)}</b><span class="cap">${x.mins} min</span></span></a>`).join("")}</div></div>`;
- document.getElementById("strip").innerHTML=`<span style="white-space:nowrap"><b style="font:800 1.6rem var(--font-head)">${HK.lit}</b> <span class="mut">of 65 ${HK.W("lit")}</span></span>${HK.skyline(15,33)}<span class="due nowrap">⚠ ${HK.fadingN}</span>`;
+ document.getElementById("strip").innerHTML=`<span class="tot"><b style="font:800 1.6rem/1 var(--font-head)">${HK.lit}</b><span class="cap">of 65<br>${HK.W("lit")}</span></span>${HK.topicRows(11,s.t,1)}`;
  const n=HK.NEAR[0],tabsC=["--tab1","--tab2","--tab3","--tab4","--tab5","--tab6","--tab7"];
  document.getElementById("book").innerHTML=`
   <h2 class="nowrap">${st?"Observing log":"My log"}<span>Tue 15 Dec</span></h2>

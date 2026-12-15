@@ -130,7 +130,13 @@ const bar=(v,n,col)=>`<div class="bar" role="img" aria-label="${v} of ${n}"><i s
 const skyline=(sz=16,cols=13)=>`<div class="hk-sky" style="grid-template-columns:repeat(${cols},1fr)" role="img" aria-label="${lit} of 65 ${W("stars")} ${W("lit")}">${S.map(s=>`<a href="#" data-hk="star" data-s="${s.id}" title="${esc(s.n)}: ${SN()[s.stage]}${s.fading?(STORY?" · fading":" · needs review"):""}" tabindex="-1">${stIcon(s.stage,sz,s.fading)}</a>`).join("")}</div>`;
 const confNum=k=>`<b class="conf-${LV[k]}">${k}</b>`;
 
-window.HK={get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
+
+/* stars grouped by topic: name, each star's stage, count and what needs attention */
+const CLASS_T=4;
+const tNote=t=>{const f=t.stars.filter(x=>x.fading).length;if(f)return `<span class="due">⚠ ${f} ${STORY?"fading":"to review"}</span>`;if(t.fog)return `<span class="cap">${STORY?"In the nebula":"Not started"}</span>`;if(t.i===CLASS_T)return `<span class="cap" style="color:var(--info)">▶ In class now</span>`;if(t.lit===t.total)return `<span class="cap">${ic("check",14)} All ${W("lit")}</span>`;return `<span class="cap">${t.total-t.lit} to go</span>`};
+const topicRows=(sz=13,cur,one)=>`<div class="hk-rows ${one?"one":""}">${TOPICS.map(t=>`<a href="#" data-hk="topic" data-t="${t.i}" class="hk-row ${t.i===cur?"cur":""}" title="${esc(t.n)}" style="--c:${t.hue}"><span class="nm">${t.short}</span><span class="ic">${t.stars.map(x=>stIcon(x.stage,sz,x.fading)).join("")}</span><b class="ct">${one&&t.stars.some(x=>x.fading)?'<span class="due">⚠</span> ':""}${t.fog?"–":t.lit+"/"+t.total}</b><span class="nt">${tNote(t)}</span></a>`).join("")}</div>`;
+
+window.HK={topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
  W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,toast,on:f=>{subs.push(f);f()},fire,
  weekNow:()=>WEEK[5][1],get done(){return HK._d||0},set done(v){HK._d=v}};
 })();

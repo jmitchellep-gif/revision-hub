@@ -12,7 +12,7 @@ body{overflow:hidden}
 .page{height:100vh;display:grid;grid-template-rows:64px minmax(0,1fr) auto;padding:0 24px 18px}
 .top{display:flex;align-items:center;gap:14px;margin:0}
 .top .when{flex:1;text-align:center;color:var(--mut);font-weight:700}
-.mid{display:grid;grid-template-columns:minmax(250px,290px) minmax(0,1fr) minmax(250px,290px);gap:22px;align-items:center;min-height:0}
+.mid{display:grid;grid-template-columns:minmax(270px,300px) minmax(0,1fr) minmax(250px,290px);gap:22px;align-items:center;min-height:0}
 .side{display:flex;flex-direction:column;gap:14px;min-height:0}
 .side .glass{padding:14px 16px}
 .side h2{font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:800}
@@ -20,7 +20,7 @@ body{overflow:hidden}
 .hd a{font-size:var(--fs-cap);color:var(--info)}
 .bignum{font:800 2.6rem/1 var(--font-head)}
 .near1{display:flex;gap:12px;align-items:center}
-.near1 .thumb{width:52px;height:52px;border-radius:10px;flex:none;background:var(--panel-solid) center/cover;border:2px solid var(--acc-gold)}
+.near1 .thumb{width:44px;height:44px;border-radius:10px;flex:none;background:var(--panel-solid) center/cover;border:2px solid var(--acc-gold)}
 .wkp{display:flex;gap:5px;margin:6px 0}
 .wkp i{flex:1;height:30px;border-radius:8px;display:grid;place-items:center;font:800 var(--fs-cap) var(--font-body);font-style:normal;border:1px solid var(--edge2);color:var(--mut)}
 .wkp i.on{background:var(--done);border-color:var(--done);color:var(--done-ink)}
@@ -45,7 +45,8 @@ body{overflow:hidden}
 .dock a small{font-size:var(--fs-cap);color:var(--dim);font-weight:600;white-space:nowrap}
 .dock .sep{width:1px;background:var(--edge2);margin:10px 4px}
 @media (max-height:700px){.page{grid-template-rows:56px minmax(0,1fr) auto;padding-bottom:12px}.dock a{height:66px}.dock a small{display:none}.stage{padding:24px 30px 20px}.side{gap:10px}.side .glass{padding:8px 14px}.hd{margin-bottom:4px}.wkp i{height:26px}.skr{padding:0}.stage .act{margin:14px 0 14px}}
-@media (max-width:1280px){.dock a{width:104px}.mid{grid-template-columns:250px minmax(0,1fr) 250px;gap:16px}}
+@media (max-width:1280px){.dock a{width:104px}.mid{grid-template-columns:270px minmax(0,1fr) 250px;gap:16px}}
+.hk-row{padding:2px 6px;line-height:1.15}
 </style></head><body>
 <div class="bg" aria-hidden="true"><iframe src="map.html?bg=1" tabindex="-1" title=""></iframe></div>
 <div class="page">
@@ -67,12 +68,10 @@ HK.on(()=>{const s=HK.step(0),o=HK.ors(),st=HK.story;
  const n=HK.NEAR[0],wk=HK.WEEK;
  document.getElementById("mid").innerHTML=`
  <section class="side">
-  <div class="glass"><div class="hd"><h2>${st?"Your galaxy":"Key ideas"}</h2><a href="#" data-hk="go" data-d="map">${st?"Open map":"See all"}</a></div>
-   <div class="row" style="align-items:baseline;gap:8px"><span class="bignum">${HK.lit}</span><span class="mut">of 65 ${HK.W("lit")}</span></div>
-   <div style="margin-top:8px">${HK.skyline(15,13)}</div>
-   <p class="small" style="margin:6px 0 0"><span class="due">⚠ ${HK.fadingN} ${st?"fading":"need review"}</span></p></div>
+  <div class="glass" style="padding-left:10px;padding-right:10px"><div class="hd" style="padding:0 6px"><h2>${st?"Your galaxy":"Key ideas"}</h2><b class="small">${HK.lit} of 65</b></div>
+   ${HK.topicRows(13,s.t)}</div>
   <a class="glass door story-only" href="#" data-hk="go" data-d="obs" style="display:block"><div class="hd"><h2>Nearly there</h2></div>
-   <div class="near1"><span class="thumb" style="background-image:url(${n.img})"></span><span class="grow"><b>${esc(n.n)}</b><br><span class="small mut">${n.what}</span>${bar(n.v,n.of,"var(--main)")}</span></div></a>
+   <div class="near1"><span class="thumb" style="background-image:url(${n.img})"></span><span class="grow"><b class="ell" style="display:block">${esc(n.n)}</b><span class="cap ell" style="display:block">${n.what}</span>${bar(n.v,n.of,"var(--main)")}</span></div></a>
  </section>
  <section class="stage" aria-labelledby="nsH">
   <span class="art" style="background-image:url(${s.art})" aria-hidden="true"></span>
