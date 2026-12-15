@@ -167,7 +167,7 @@ function bind(){
  $$("[data-obs]").forEach(b=>b.onclick=()=>{OBS=b.dataset.obs;rerender();const t=$(`[role=tab][data-obs="${OBS}"]`);if(t){t.focus({preventScroll:b.getAttribute("role")==="tab"});if(b.getAttribute("role")!=="tab")t.scrollIntoView({block:"start",behavior:document.body.classList.contains("rm")?"auto":"smooth"})}});
  $$("[data-aset]").forEach(b=>b.onclick=()=>{ASET=b.dataset.aset;rerender()});
  $$("[data-card]").forEach(b=>b.onclick=()=>cardModal(b.dataset.card));
- $$("[data-book]").forEach(b=>b.onclick=()=>{const i=+b.dataset.book,bk=BOOKS[i],n=R.filter((r,j)=>armDone(j+1)).length;openModal(i<n?esc(bk[0]):"Book "+(i+1),i<n?`<div class="row" style="gap:20px;align-items:flex-start"><span class="book" style="height:220px;flex:none;cursor:default;background:linear-gradient(90deg,var(--book${i+1}),var(--book${i+1}-2))">${esc(bk[0])}</span><div><div class="kick">Book ${i+1} of 8 · ${esc(bk[1])}</div><p style="margin-top:10px">Our own painted cover, one great quote or extract (John pastes it in from his copy), a line on why to read it, and where to borrow it.</p><button class="main" data-demo="the library catalogue" style="margin-top:12px">Borrow it</button></div></div>`:`<p>Books arrive in shelf order: complete your next arm (every star on it at Young star) for book ${n+1}.</p>`);$$("#mBody [data-demo]").forEach(x=>x.onclick=()=>DEMO(x.dataset.demo))});
+ $$("[data-book]").forEach(b=>b.onclick=()=>{const i=+b.dataset.book,bk=BOOKS[i],n=R.filter((r,j)=>armDone(j+1)).length;openModal(i<n?esc(bk.t):"Book "+(i+1),i<n?bookBody(bk,i):`<p>Books arrive in shelf order: complete your next arm (every star on it at Young star) for book ${n+1}.</p>`);$$("#mBody [data-demo]").forEach(x=>x.onclick=()=>DEMO(x.dataset.demo))});
  const fb=$("#freeBtn");if(fb)fb.onclick=()=>{OPENALL=true;try{localStorage.setItem("lk-open","all")}catch(e){}rerender()};
  $$("[data-open]").forEach(b=>b.onclick=()=>{OPENALL=b.dataset.open==="all";try{localStorage.setItem("lk-open",OPENALL?"all":"class")}catch(e){}rerender()});
  const swb=(id,fn)=>{const b=$("#"+id);if(b)b.onclick=()=>{const on=b.getAttribute("aria-checked")!=="true";fn(on);const nb=$("#"+id);if(nb)nb.focus()}};
@@ -219,3 +219,10 @@ addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement&&document.
 addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#modal").classList.contains("open"))closeModal();else if($("#drawer").classList.contains("open"))$("#toolClose").click()}});
 addEventListener("hashchange",()=>{if($("#modal").classList.contains("open"))$("#modal").classList.remove("open");route()});
 route();
+
+/* book reward pop-up: cloth cover, why to read it, and the extract (full text, or where John's pasted text goes) */
+function bookBody(bk,i){const ex=bk.text?`<p>${esc(bk.text)}</p>`:`<p>${esc(bk.from)} \u2026</p><p class="small mut">Full extract to paste in: ${esc(bk.where)}, from \u201c${esc(bk.from)}\u201d to \u201c${esc(bk.to)}\u201d.</p>`;
+ return `<div class="row" style="gap:24px;align-items:flex-start"><img class="bookcover" src="img/books/${bk.cover}" alt="${esc(bk.t)}: cloth cover">
+ <div class="grow"><div class="kick">Book ${i+1} of 8 \u00b7 ${esc(bk.a)}</div><p style="margin-top:8px">${esc(bk.why)}</p>
+ <blockquote class="extract">${ex}<footer class="small mut">${esc(bk.where)}${bk.edition?" \u00b7 "+esc(bk.edition):""}</footer></blockquote>
+ <button class="main" data-demo="${bk.url?"the free online text":"the library catalogue"}" style="margin-top:14px">${bk.url?"Read it free":"Borrow it"}</button></div></div>`}

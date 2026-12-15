@@ -304,3 +304,9 @@ body.rm *{transition:none!important;animation:none!important}
 @media(max-width:1000px){.app{grid-template-columns:76px 1fr}.rail .lbl,.logo div,.rail .foot,.nav .badge{display:none}.nav{justify-content:center;padding:0}.exp{grid-template-columns:1fr}.sub{grid-template-columns:1fr}.disc{max-width:200px}}
 
 .mini.ico{display:grid;place-items:center}.mini.ico>span{display:grid;place-items:center;filter:none;color:var(--dim)}
+
+/* book reward pop-up */
+.bookcover{width:200px;height:auto;flex:none;border-radius:3px 6px 6px 3px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.extract{margin:16px 0 0;padding:14px 18px;max-height:300px;overflow:auto;border-left:3px solid var(--acc-gold);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+.extract p{margin:0 0 10px}
+.extract footer{margin-top:6px;font-family:var(--font-body)}
