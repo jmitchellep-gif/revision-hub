@@ -129,7 +129,9 @@ function draw(now){
   const nx=-Math.sin(n.a),ny=Math.cos(n.a);for(const sd of[n.j%2?1:-1,n.j%2?-1:1]){const r=pill(n.sx+nx*18*sd,n.sy+ny*18*sd,n.s.n,"#e8ecff",14,nx*sd>0?"left":"right","star");if(r){n.lab=r;break}}})}
  for(let q=FX.length-1;q>=0;q--){const f=FX[q],u=Math.max(0,(now-f.t0)/1200);if(u>1){FX.splice(q,1);continue}const [x,y]=SC(f.x,f.y);ctx.strokeStyle="#fff";ctx.globalAlpha=(1-u)*.8;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,6+u*60*Math.min(1.5,z),0,7);ctx.stroke();ctx.globalAlpha=1}}
 /* draw only when something changes: still by default, light on Chromebooks */
-function frame(now){requestAnimationFrame(frame);let moving=false;for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}
+/* the galaxy can never be dragged off screen: it fills the view, or stays centred when smaller than it */
+function clampCam(o){const hw=W/(2*o.s),hh=H/(2*o.s);o.x=IW*o.s>=W?Math.max(hw,Math.min(IW-hw,o.x)):IW/2;o.y=IH*o.s>=H?Math.max(hh,Math.min(IH-hh,o.y)):IH/2;return o}
+function frame(now){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}
  if(IGN.length){bakeMask();compose();if(IGN.every(f=>now-f.t0>1400))IGN.length=0;moving=true}
  if(FX.length)moving=true;if(moving||dirty){draw(now);dirty=0}}
 /* --- refresh from the dashboard; a star that went up a stage since last look ignites --- */
@@ -151,7 +153,7 @@ function hitTest(x,y){let best=null,bd=24;NODES.forEach(n=>{if(!n.vis)return;let
  const tl=TOP.find(T=>(T.lab&&x>=T.lab[0]&&x<=T.lab[0]+T.lab[2]&&y>=T.lab[1]&&y<=T.lab[1]+T.lab[3])||(T.tease&&Math.hypot(T.tease[0]-x,T.tease[1]-y)<T.tease[2]+10));return tl?{topic:tl}:null}
 cv.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
  if(drag){ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2&&drag.d0){goal.s=clampS(drag.s0*dist()/drag.d0);userMoved=true;return}
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=1;if(drag.m){goal.x=drag.cx-dx/cam.s;goal.y=drag.cy-dy/cam.s;cam.x=goal.x;cam.y=goal.y;userMoved=true;dirty=1;tip.style.display="none"}return}
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=1;if(drag.m){goal.x=drag.cx-dx/cam.s;goal.y=drag.cy-dy/cam.s;clampCam(goal);cam.x=goal.x;cam.y=goal.y;userMoved=true;dirty=1;tip.style.display="none"}return}
  const h=hitTest(x,y);cv.classList.toggle("hot",!!h);
  if(h&&h.star){const n=h.star;tip.innerHTML=`${n.s.n}<small>${STN[n.st]}${n.fd?(GAME?" · fading":" · needs review"):""}</small>`}else if(h&&h.disc)tip.innerHTML=`${h.disc.d[0]}<small>Discovered: ${h.disc.n}</small>`;else if(h&&h.topic)tip.innerHTML=`${h.topic.n}<small>Open this topic</small>`;
  if(h){tip.style.display="block";const tw=tip.offsetWidth;tip.style.left=Math.min(W-tw-8,x+14)+"px";tip.style.top=Math.max(8,y-46)+"px"}else tip.style.display="none"});
