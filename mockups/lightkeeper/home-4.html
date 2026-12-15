@@ -5,9 +5,9 @@
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css">
 <style>
 body{overflow:hidden;background:var(--bg)}
-.bg{position:fixed;inset:0;z-index:-1;background:url(img/star-forming-region.jpg) center 40%/cover;filter:brightness(.42) saturate(1.15)}
+.bg{position:fixed;inset:var(--nav) 0 0 0;z-index:-1;background:url(img/star-forming-region.jpg) center 40%/cover;filter:brightness(.42) saturate(1.15)}
 .plain .bg{display:none}
-.page{height:100vh;display:grid;grid-template-rows:58px auto minmax(0,1fr) auto;padding:0 22px 14px;gap:10px}
+.page{height:calc(100vh - var(--nav));display:grid;grid-template-rows:58px auto minmax(0,1fr) auto;padding:0 22px 14px;gap:10px}
 .top{display:flex;align-items:center;gap:12px;margin:0}
 .top h1{flex:1;font-size:1.3rem}.top h1 span{font:700 1rem var(--font-body);color:var(--mut)}
 /* galaxy band: every star, grouped by topic */

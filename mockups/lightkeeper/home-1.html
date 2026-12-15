@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css">
 <style>
 body{overflow:hidden}
-.bg{position:fixed;inset:0;z-index:-1;background:var(--bg)}
+.bg{position:fixed;inset:var(--nav) 0 0 0;z-index:-1;background:var(--bg)}
 .bg iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
 .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 52% at 50% 48%,rgba(3,5,13,.55),rgba(3,5,13,.25) 70%,rgba(3,5,13,.55))}
 .plain .bg iframe{display:none}
-.page{height:100vh;display:grid;grid-template-rows:64px minmax(0,1fr) auto;padding:0 24px 18px}
+.page{height:calc(100vh - var(--nav));display:grid;grid-template-rows:64px minmax(0,1fr) auto;padding:0 24px 18px}
 .top{display:flex;align-items:center;gap:14px;margin:0}
 .top .when{flex:1;text-align:center;color:var(--mut);font-weight:700}
 .mid{display:grid;grid-template-columns:minmax(270px,300px) minmax(0,1fr) minmax(250px,290px);gap:22px;align-items:center;min-height:0}

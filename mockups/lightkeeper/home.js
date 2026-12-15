@@ -140,3 +140,8 @@ window.HK={topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,
  W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,toast,on:f=>{subs.push(f);f()},fire,
  weekNow:()=>WEEK[5][1],get done(){return HK._d||0},set done(v){HK._d=v}};
 })();
+
+/* review aid: jump between the five ideas and back to the comparison page */
+(function(){const cur=(location.pathname.match(/home-(\d)\.html/)||[])[1];const n=document.createElement("nav");n.className="idea-nav";n.setAttribute("aria-label","Home ideas");
+ n.innerHTML=`<span class="lbl">Mock-up review:</span><a href="homes.html">All five ideas</a>${[1,2,3,4,5].map(i=>`<a href="home-${i}.html${HK.story?"":"?story=off"}" ${String(i)===cur?'aria-current="page"':""} title="Idea ${i}">Idea ${i}</a>`).join("")}`;
+ document.body.appendChild(n)})();

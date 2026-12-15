@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css">
 <style>
 body{overflow:hidden;background:radial-gradient(ellipse at 20% 0%,#141a3d,var(--bg) 60%)}
-.page{height:100vh;display:grid;grid-template-rows:60px minmax(0,1fr);padding:0 18px 16px;gap:4px}
+.page{height:calc(100vh - var(--nav));display:grid;grid-template-rows:60px minmax(0,1fr);padding:0 18px 16px;gap:4px}
 .top{display:flex;align-items:center;gap:12px;margin:0}
 .top h1{font-size:1.35rem;flex:1;font-weight:700}.top h1 b{font-weight:800}
 .bento{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr;grid-template-rows:1fr 1fr .95fr;gap:12px;min-height:0}

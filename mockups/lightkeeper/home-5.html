@@ -7,7 +7,7 @@
 /* ideation only: page-local colours for the paper logbook (would move to tokens.css if chosen) */
 :root{--paper:#efe4c8;--paper2:#e3d3ad;--ink-d:#2a2118;--ink-m:#5b4a36;--rule:rgba(90,70,40,.18);--hand:"Caveat",cursive;--brass:#c9a24a;--tab1:#21407a;--tab2:#6b2a3a;--tab3:#2f5f4a;--tab4:#7a5a1f;--tab5:#4a3478;--tab6:#255e6c;--tab7:#5a3a22}
 body{overflow:hidden;background:radial-gradient(ellipse at 30% 40%,#121735,var(--bg) 65%)}
-.page{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(430px,40%);gap:0}
+.page{height:calc(100vh - var(--nav));display:grid;grid-template-columns:minmax(0,1fr) minmax(430px,40%);gap:0}
 .sky{display:none}
 /* left: the telescope */
 .scope{position:relative;display:grid;grid-template-rows:58px minmax(0,1fr) auto;padding:0 28px 18px}

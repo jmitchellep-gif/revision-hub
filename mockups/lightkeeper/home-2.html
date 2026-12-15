@@ -5,11 +5,11 @@
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css">
 <style>
 body{overflow:hidden;background:var(--bg) url(img/plate-dark.jpg) 20% 50%/cover}
-.map{position:fixed;top:0;bottom:0;right:0;left:380px;border:0;width:calc(100% - 380px);height:100%}
+.map{position:fixed;top:var(--nav);bottom:0;right:0;left:380px;border:0;width:calc(100% - 380px);height:calc(100% - var(--nav))}
 .plain .map{visibility:hidden}
-.fade-l{position:fixed;top:0;bottom:0;left:340px;width:80px;background:linear-gradient(90deg,rgba(3,5,13,.9),rgba(3,5,13,0));pointer-events:none}
+.fade-l{position:fixed;top:var(--nav);bottom:0;left:340px;width:80px;background:linear-gradient(90deg,rgba(3,5,13,.9),rgba(3,5,13,0));pointer-events:none}
 .plain .fade-l{display:none}
-.left{position:fixed;left:0;top:0;bottom:0;width:380px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(90deg,rgba(3,5,13,.94) 70%,rgba(3,5,13,.85));z-index:2}
+.left{position:fixed;left:0;top:var(--nav);bottom:0;width:380px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(90deg,rgba(3,5,13,.94) 70%,rgba(3,5,13,.85));z-index:2}
 .left .brand{min-height:40px}
 .hello{font:800 1.6rem/1.15 var(--font-head);margin:0}
 .ns{padding:18px;border-radius:18px;background:linear-gradient(160deg,rgba(34,40,84,.95),rgba(12,15,36,.95));border:1px solid var(--edge2);box-shadow:0 0 0 1px rgba(245,179,1,.18),0 20px 50px rgba(0,0,0,.5)}
@@ -27,7 +27,7 @@ body{overflow:hidden;background:var(--bg) url(img/plate-dark.jpg) 20% 50%/cover}
 .wkp{display:flex;gap:3px;margin-top:5px}.wkp i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.14)}.wkp i.on{background:var(--done)}.wkp i.now{background:repeating-linear-gradient(90deg,var(--main) 0 4px,transparent 4px 7px)}
 .left .foot{margin-top:auto;display:flex;align-items:center;gap:10px}
 /* top-right cluster sits left of the map's own zoom buttons */
-.topr{position:fixed;top:12px;right:76px;display:flex;gap:10px;z-index:3}
+.topr{position:fixed;top:calc(var(--nav) + 12px);right:76px;display:flex;gap:10px;z-index:3}
 .topr .pill{background:rgba(8,11,28,.85)}
 .topr .switch{background:rgba(8,11,28,.85);border:1px solid var(--edge);border-radius:99px;padding:0 14px}
 /* dock floats over the map */
@@ -37,7 +37,7 @@ body{overflow:hidden;background:var(--bg) url(img/plate-dark.jpg) 20% 50%/cover}
 .nearc{position:fixed;right:14px;bottom:90px;width:250px;padding:10px 12px;display:flex;gap:10px;align-items:center;z-index:3;border-radius:14px;background:rgba(8,11,28,.88);border:1px solid var(--edge2)}
 .nearc .th{width:46px;height:46px;flex:none;border-radius:10px;background:center/cover;border:2px solid var(--acc-gold)}
 /* story off: topics instead of the galaxy */
-.plainmap{display:none;position:fixed;left:380px;right:0;top:70px;bottom:90px;padding:10px 24px;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:14px}
+.plainmap{display:none;position:fixed;left:380px;right:0;top:calc(var(--nav) + 70px);bottom:90px;padding:10px 24px;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:14px}
 .plain .plainmap{display:grid}
 .tcard{padding:16px;border-radius:16px;background:var(--panel);border:1px solid var(--edge);display:flex;flex-direction:column;gap:8px}
 .tcard b{font:800 1.15rem var(--font-head)}
