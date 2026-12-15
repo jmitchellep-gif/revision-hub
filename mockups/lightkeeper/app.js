@@ -268,6 +268,15 @@ V.realm=(arg)=>{const t=+arg>=1&&+arg<=8?+arg:1,r=R[t-1],ss=starsT(t),l=ss.filte
 /* Star */
 let WORD="student";try{WORD=localStorage.getItem("lk-word")||"student"}catch(e){}
 /* Student wording: one line per point (John, 15 Dec). Use "What this means" when it only extends the key idea, else the key idea */
+/* Keep equations whole: never break a line inside an equation (John, 15 Dec) */
+function eqHTML(t){t=t||"";const i=t.indexOf(" = ");if(i<0)return esc(t);
+ const left=t.slice(0,i);let b=0;[": ","use ","Use ","Explain ","Recall ","Know ","Calculate ","State ","Apply ","that "].forEach(w=>{const j=left.lastIndexOf(w);if(j>=0&&j+w.length>b)b=j+w.length});
+ const lastEq=t.lastIndexOf(" = ");let e=t.length;const tail=t.slice(lastEq);const m=tail.match(/,| and (?:apply|use|explain|select)| for 100%/);if(m)e=lastEq+m.index;
+ let reg=t.slice(b,e),end="";const dm=reg.match(/[.;]$/);if(dm){end=dm[0];reg=reg.slice(0,-1)}
+ const segs=[];let r=reg;
+ if(r.endsWith(")")){let d=0,k=r.length-1;for(;k>=0;k--){if(r[k]===")")d++;else if(r[k]==="("&&--d===0)break}const g=r.slice(k);if(k>0&&g.includes(" = ")){const pre=r.slice(0,k).trimEnd();if(pre.includes(" = "))segs.push(pre,g);else return esc(t.slice(0,b)+pre+" ")+`<span class="eqn">${esc(g)}</span>`+esc(end+t.slice(e));r=null}}
+ if(r!==null){const eqs=[...r.matchAll(/ = /g)].map(x=>x.index);if(eqs.length>=2){const j=eqs[eqs.length-1];const s=r.lastIndexOf(" ",j-1);segs.push(r.slice(0,s),r.slice(s+1))}else segs.push(r)}
+ return esc(t.slice(0,b))+segs.map(x=>`<span class="eqn">${esc(x)}</span>`).join(" ")+esc(end+t.slice(e))}
 function ptLines(p){const k=p.k||"",m=p.m||"";if(!m)return [k,""];const W=x=>new Set(x.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>2&&!["the","and","that","why","how","what","this","with","for"].includes(w)));
  const a=W(k),b=W(m),extra=[...b].filter(w=>!a.has(w)),miss=[...a].filter(w=>!b.has(w));
  if(extra.length<=1)return [k,""];if(miss.length<=1)return [m,""];return [k,m]}
@@ -279,7 +288,7 @@ V.star=(id)=>{const s=st(id)||S[0],r=R[s.t-1],k=stageOf(s),f=fading(s),mm=mismat
  <div class="grid">
  <section class="s7 stack">
   <div class="panel"><div class="phead"><h2>Spec points in this ${w("star")}</h2><span class="small mut">${s.pts.length}</span></div>
-   <ul class="ptl">${ptsOf(s).map(p=>{const tt=ptTier(p);return `<li><span class="pid">${p.id}</span><span class="grow"><span>${esc(WORD==="student"?ptLines(p)[0]:p.o)}</span></span><span class="small" style="white-space:nowrap;text-align:right">${p.ev==null?'<span class="mut">No results yet</span>':`<b>${p.ev}%</b><br><span class="${ptDue(p)?"due":"mut"}">${ptDue(p)?"⚠ Due "+dayShort(p.next):p.next!=null&&tt>=2?"Next "+dayShort(p.next):""}</span>`}</span></li>`}).join("")}</ul></div>
+   <ul class="ptl">${ptsOf(s).map(p=>{const tt=ptTier(p);return `<li><span class="pid">${p.id}</span><span class="grow"><span>${eqHTML(WORD==="student"?ptLines(p)[0]:p.o)}</span></span><span class="small" style="white-space:nowrap;text-align:right">${p.ev==null?'<span class="mut">No results yet</span>':`<b>${p.ev}%</b><br><span class="${ptDue(p)?"due":"mut"}">${ptDue(p)?"⚠ Due "+dayShort(p.next):p.next!=null&&tt>=2?"Next "+dayShort(p.next):""}</span>`}</span></li>`}).join("")}</ul></div>
   <div class="panel"><div class="phead"><h2>Your results</h2>${info("ev")}</div>${helpBox("ev","Newer results count more (30-day half-life). Teacher-marked exams count ×3 and past papers ×2. Young star = 40% or more on every spec point; Bright star = 70% or more on every point.")}
    ${hist.length?`<ul class="ptl">${hist.slice(0,8).map(x=>`<li><span class="pid">${x.id}</span><span class="grow">${x.src[0].toUpperCase()+x.src.slice(1)}<br><span class="small mut">${day(-x.d)}</span></span><b>${x.v}%</b></li>`).join("")}</ul>`:`<p class="empty">No results yet. One quick quiz will start this ${w("star")}.</p>`}</div>
   <div class="panel"><h2>${GAME?"Keep it bright":"Keep it fresh"}</h2>${curve(s)}</div>

@@ -274,7 +274,7 @@ table.mini{border-collapse:collapse}table.mini th,table.mini td{padding:6px 12px
 .demo{border:1px dashed var(--edge2);border-radius:12px;padding:8px 14px;font-size:var(--fs-small);color:var(--mut);margin-bottom:12px}
 
 /* ---------- tool chest drawer ---------- */
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:60;background:var(--panel-solid);border-left:1px solid var(--edge2);box-shadow:-20px 0 60px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);z-index:60;background:var(--panel-solid);border-left:1px solid var(--edge2);box-shadow:-20px 0 60px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
 .drawer.open{transform:none}
 .drawer .mbody{padding:16px 20px}
 .calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
@@ -310,3 +310,6 @@ body.rm *{transition:none!important;animation:none!important}
 .extract{margin:16px 0 0;padding:14px 18px;max-height:300px;overflow:auto;border-left:3px solid var(--acc-gold);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
 .extract p{margin:0 0 10px}
 .extract footer{margin-top:6px;font-family:var(--font-body)}
+
+.eqn{white-space:nowrap}
+.drawer .eqs li{font-size:var(--fs-small)}
