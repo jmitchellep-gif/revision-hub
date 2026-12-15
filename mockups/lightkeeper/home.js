@@ -1,0 +1,136 @@
+/* Shared parts for the five Home concepts (home-1.html ... home-5.html).
+   Reads the same made-up student as the dashboard (data.js, stars.js). Colours come from tokens.css. */
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LK=window.LK,P=LK.points;
+const pt=id=>P.find(x=>x.id===id);
+const ptTier=p=>p.ev==null?null:p.ev>=70?3:p.ev>=40?2:1;
+const ptDue=p=>p.ev!=null&&p.ev>=40&&p.next!=null&&p.next<0;
+const TOPICS=[
+ {n:"Forces and motion",short:"Forces",img:"lmc-core"},{n:"Electricity",short:"Electricity",img:"orion-nebula"},
+ {n:"Waves",short:"Waves",img:"carina-nebula-complex"},{n:"Energy resources and energy transfers",short:"Energy",img:"milky-way-core"},
+ {n:"Solids, liquids and gases",short:"Matter",img:"plate-lit",fog:1},{n:"Magnetism and electromagnetism",short:"Magnetism",img:"fornax-a"},
+ {n:"Radioactivity and particles",short:"Radioactivity",img:"star-forming-region"},{n:"Astrophysics",short:"Astrophysics",img:"abell-3128",fog:1}];
+TOPICS.forEach((t,i)=>{t.i=i+1;t.hue=`var(--arm${i+1})`});
+const S=window.LK_STARS.map(s=>{const ps=s.pts.map(pt),ts=ps.map(ptTier);
+ const stage=ts.every(x=>x==null)?0:ts.some(x=>x==null||x===1)?1:ts.every(x=>x===3)?3:2;
+ return Object.assign({},s,{stage,fading:stage>=2&&ps.some(ptDue)})});
+TOPICS.forEach(t=>{const ss=S.filter(s=>s.t===t.i);t.total=ss.length;t.lit=ss.filter(s=>s.stage>=2).length;t.bright=ss.filter(s=>s.stage===3).length;t.stars=ss});
+
+let STORY=true;try{STORY=localStorage.getItem("lk-game")!=="off"}catch(e){}
+if(/[?&]story=off/.test(location.search))STORY=false;
+const W=k=>(STORY?{star:"star",stars:"stars",Stars:"Stars",lit:"lit",map:"Galaxy map"}:{star:"key idea",stars:"key ideas",Stars:"Key ideas",lit:"secure",map:"Key ideas"})[k];
+const SN=()=>STORY?["Glimmer","Protostar","Young star","Bright star"]:["Not started","Started","Secure","Strong"];
+
+/* icons: the dashboard's own set */
+const IC={map:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ conf:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',hist:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',sim:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>',
+ paper:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>',skills:'<path d="M4 20l6-6M14 4l6 6-8 8-6-6z"/><path d="M15 9l-6 6"/>',obs:'<path d="M3 20h18M5 20V11a7 7 0 0114 0v9"/><path d="M12 4v3M9 14h6"/>',
+ exam:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+ tools:'<path d="M3 9h18v11H3zM8 9V5h8v4M3 14h18"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',go:'<path d="M9 5l7 7-7 7"/>',check:'<path d="M5 12l5 5 9-10"/>',
+ warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',swap:'<path d="M7 7h13l-4-4M17 17H4l4 4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ book:'<path d="M4 4h7a3 3 0 013 3v14a2 2 0 00-2-2H4zM20 4h-5a1 1 0 00-1 1"/>',gem:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',home:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',calc:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/>'};
+const ic=(n,sz=22)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+function stIcon(k,sz=22,fade=false){const c=sz/2,v=["glimmer","proto","young","bright"][k];let g="";
+ if(k===0)g=`<circle cx="${c}" cy="${c}" r="${sz*.3}" fill="none" style="stroke:var(--st-glimmer)" stroke-width="1.6" stroke-dasharray="2 2.4"/>`;
+ else if(k===1)g=`<circle cx="${c}" cy="${c}" r="${sz*.34}" fill="none" style="stroke:var(--st-proto)" stroke-width="1.6"/><circle cx="${c}" cy="${c}" r="${sz*.14}" style="fill:var(--st-proto)"/>`;
+ else{const n=k===2?4:8,R1=sz*(k===2?.44:.47),R2=sz*(k===2?.14:.2);let d="";for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,r=i%2?R2:R1;d+=(i?"L":"M")+(c+r*Math.cos(a)).toFixed(2)+" "+(c+r*Math.sin(a)).toFixed(2)}g=(k===3?`<circle cx="${c}" cy="${c}" r="${sz*.32}" style="fill:var(--st-bright)" opacity=".25"/>`:"")+`<path d="${d}Z" style="fill:var(--st-${v})"/>`}
+ if(fade)g+=`<circle cx="${c}" cy="${c}" r="${sz*.48}" fill="none" style="stroke:var(--fade)" stroke-width="1.8" stroke-dasharray="3 2.5"/>`;
+ return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true">${g}</svg>`}
+
+/* ---- the next-step queue: the six priority rules applied to this student (made-up) ---- */
+const STEPS=[
+ {rule:1,t:3,star:"S28",art:"img/disc/ringed-planet.png",mins:5,kind:"Star check",
+  story:["Relight Refraction","Your fix is done. This check can relight the star."],plain:["Check Refraction and refractive index","Your fix is done. This check shows it has stuck."],
+  why:"You fixed it on Sun 13 Dec. A check today, a day later, shows it has stuck.",btn:"Start the check",res:"4 of 4 correct",resS:"Refraction relit",resP:"Refraction secure again"},
+ {rule:2,t:7,star:"S52",art:"img/disc/supernova-remnant.png",mins:6,kind:"Quick quiz",
+  story:["Rescue Alpha, beta and gamma","This star is fading."],plain:["Review Alpha, beta and gamma","Due for review."],
+  why:"Last checked Mon 2 Nov. It was due on Fri 11 Dec, so it's starting to slip.",btn:"Start the review",res:"5 of 6 correct",resS:"Alpha, beta and gamma rescued",resP:"Alpha, beta and gamma reviewed"},
+ {rule:3,t:2,star:"S16",art:"img/disc/storm-planet.png",mins:3,kind:"Rating check",
+  story:["Check your rating: I-V graphs","3 questions."],plain:["Check your rating: I-V graphs","3 questions."],
+  why:"You rated it 4 on Mon 30 Nov, but your last quiz was 36%.",btn:"Check it",res:"2 of 3 correct",resS:"Rating updated to 3",resP:"Rating updated to 3"},
+ {rule:4,t:0,skill:"graph",art:"img/disc/comet.png",mins:8,kind:"Core skill builder",
+  story:["Graphs: gradient and area","Worked example, then your turn."],plain:["Graphs: gradient and area","Worked example, then your turn."],
+  why:"Graphs is your weakest core skill at 41%, and 3 of your last 5 misses were gradients.",btn:"Start the builder",res:"Builder finished",resS:"Graphs 41% → 52%",resP:"Graphs 41% → 52%"},
+ {rule:5,t:4,star:"S36",art:"img/disc/red-giant.png",mins:2,kind:"Confidence rating",
+  story:["Rate 3 new Energy stars","Taught this week, not rated yet."],plain:["Rate 3 new Energy key ideas","Taught this week, not rated yet."],
+  why:"Your class covered Work done, GPE and KE, and Power last week.",btn:"Rate them",res:"3 rated",resS:"3 stars rated",resP:"3 key ideas rated"},
+ {rule:6,t:7,star:"S57",art:"img/disc/sun-like-star.png",mins:15,kind:"Exam questions",
+  story:["Stretch: Inside the reactor","4 parts · 11 marks"],plain:["Stretch: Inside the reactor","4 parts · 11 marks"],
+  why:"Fission is Bright. Past-paper questions keep it there and earn marks practice.",btn:"Start the questions",res:"9 of 11 marks",resS:"Fission stays Bright",resP:"Fission stays strong"}];
+let Q=[0,1,2,3,4,5];
+const step=i=>{const s=STEPS[Q[i]];const tp=s.t?TOPICS[s.t-1]:null;return Object.assign({},s,{
+ title:(STORY?s.story:s.plain)[0],sub:(STORY?s.story:s.plain)[1],topic:tp?tp.short:"Core skills",hue:tp?tp.hue:"var(--info)",
+ kind:STORY?s.kind:s.kind.replace("Star check","Check"),img:tp?`img/${tp.img}.jpg`:"img/plate-lit.jpg",result:STORY?s.resS:s.resP})};
+const ors=()=>[step(1),step(2)];
+function pick(i){const x=Q.splice(i,1)[0];Q.unshift(x);fire()}
+function finish(){const s=step(0);Q.push(Q.shift());HK.done=(HK.done||0)+1;if(HK.done===1)WEEK[5][1]=3;
+ toast(`<b>${esc(s.result)}</b> · ${esc(s.res)}. Next: ${esc(step(0).title)}`);fire()}
+
+/* ---- the rest of Home's data ---- */
+const SK=[{k:"eq",n:"Using equations",v:82},{k:"units",n:"Units and prefixes",v:74},{k:"form",n:"Standard form",v:66},{k:"prac",n:"Practical skills",v:58},{k:"graph",n:"Graphs",v:41}];
+const EX=[{n:"Command words",v:71},{n:"6-mark answers",v:48},{n:"Calculations in context",v:63}];
+const skStage=v=>v>=75?3:v>=50?2:v>0?1:0;
+const WEEK=[["W7",3],["W8",3],["W9",3],["W10",4],["W11",3],["W12",2]];
+const RATINGS=[{n:"I-V graphs",said:4,ev:36,k:"over",star:"S16"},{n:"Parallel circuits and junctions",said:4,ev:44,k:"over",star:"S19"},{n:"Fission",said:2,ev:84,k:"under",star:"S57"}];
+const LV={1:"r",2:"r",3:"a",4:"g",5:"g"};
+const lit=S.filter(s=>s.stage>=2).length,bright=S.filter(s=>s.stage===3).length,fadingN=S.filter(s=>s.fading).length;
+const NEAR=[
+ {n:"Marie Curie's notebook",kind:"Plinth artefact",img:"img/artefacts/curie-notebook.png",what:"1 more Bright in Radioactivity",v:8,of:9,fin:"gold"},
+ {n:"White dwarf",kind:"Discovery card",img:"img/disc/white-dwarf.png",what:"1 more lit in Mains electricity",v:2,of:3,fin:"silver"},
+ {n:"Pillars of Creation",kind:"Rare card · 25%",img:"img/orion-nebula.jpg",what:`${Math.max(0,49-lit)} more ${"stars"} lit`,v:lit,of:49,fin:"rare"}];
+const SIMS=LK.sims.slice(0,7).map(s=>({n:s.n,best:s.best}));
+const PAPERS=LK.missions.slice(0,4).map(m=>({n:m.n,parts:m.parts,got:m.got,of:m.of,t:m.t}));
+
+/* ---- places a student can go ---- */
+const DEST=()=>[
+ {k:"map",n:W("map"),ic:"map",d:`${lit} of 65 ${W("lit")}`},
+ {k:"conf",n:"My confidence",ic:"conf",d:"2 ratings to check"},
+ {k:"sims",n:"Simulations",ic:"sim",d:"7 of 9 started"},
+ {k:"papers",n:"Past papers",ic:"paper",d:"1 new"},
+ {k:"core",n:"Core skills",ic:"skills",d:"Graphs 41%"},
+ {k:"exam",n:"Exam skills",ic:"exam",d:"6-mark answers 48%"},
+ ...(STORY?[{k:"obs",n:"Observatory",ic:"obs",d:"38 of 86 cards"}]:[])];
+function go(k){const d=DEST().find(x=>x.k===k);toast(`In the real hub this opens <b>${esc(d?d.n:k)}</b>.`)}
+
+/* ---- toast, story switch, tool chest ---- */
+let tT=0;function toast(h){let t=$("#hkToast");if(!t){t=document.createElement("div");t.id="hkToast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
+ t.innerHTML=h;t.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("show"),3600)}
+const storySwitch=(cls="")=>`<button class="switch hk-story ${cls}" role="switch" aria-checked="${STORY}" title="Story mode: the galaxy, its words and rewards"><span class="tr"></span><span>Story mode</span></button>`;
+function setStory(v){STORY=v;try{localStorage.setItem("lk-game",v?"on":"off")}catch(e){}document.body.classList.toggle("plain",!v);fire()}
+const EQ=[["average speed = distance moved ÷ time taken","v = s/t"],["acceleration = change in velocity ÷ time taken","a = (v − u)/t"],["force = mass × acceleration","F = m × a"],["weight = mass × gravitational field strength","W = m × g"],
+ ["voltage = current × resistance","V = I × R"],["power = current × voltage","P = I × V"],["energy transferred = current × voltage × time","E = I × V × t"],["wave speed = frequency × wavelength","v = f × λ"],
+ ["efficiency = useful energy output ÷ total energy output × 100%",""],["work done = force × distance moved","W = F × d"],["kinetic energy = ½ × mass × speed²","KE = ½ × m × v²"],["power = work done ÷ time taken","P = W/t"]];
+function tools(){let d=$("#hkDrawer");if(!d){d=document.createElement("aside");d.id="hkDrawer";d.className="drawer";d.setAttribute("aria-label","Tools");document.body.appendChild(d);
+  d.innerHTML=`<div class="mhead" style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--edge)"><h2 style="flex:1">Tools</h2><button class="icon quiet" data-hk="tclose" aria-label="Close">${ic("close")}</button></div>
+  <div class="mbody"><div class="seg" role="tablist" style="width:100%;display:flex"><button style="flex:1" aria-selected="false" data-hk="tcalc">${ic("calc",20)}Calculator</button><button style="flex:1" aria-selected="true">Equations</button><button style="flex:1" aria-selected="false" data-hk="tunits">Units</button></div>
+  <ul class="eqs" style="list-style:none;padding:0;margin:14px 0 0">${EQ.map(([w,s])=>`<li style="padding:10px 0;border-top:1px solid var(--edge);display:flex;gap:12px"><span style="flex:1;white-space:nowrap">${esc(w)}</span><b style="white-space:nowrap">${esc(s)}</b></li>`).join("")}</ul></div>`}
+ requestAnimationFrame(()=>d.classList.add("open"))}
+
+/* ---- events: one listener, pages mark controls with data-hk ---- */
+const subs=[];function fire(){subs.forEach(f=>f())}
+document.addEventListener("click",e=>{const sw=e.target.closest(".hk-story");if(sw){setStory(!STORY);return}
+ const a=e.target.closest("[data-hk]");const dr=$("#hkDrawer");
+ if(dr&&dr.classList.contains("open")&&!e.target.closest("#hkDrawer")&&!(a&&a.dataset.hk==="tools")){dr.classList.remove("open")}
+ if(!a)return;const k=a.dataset.hk;e.preventDefault();
+ if(k==="start")finish();else if(k==="or")pick(+a.dataset.i);else if(k==="tools")tools();else if(k==="tclose")dr&&dr.classList.remove("open");
+ else if(k==="tcalc"||k==="tunits")toast("In the real hub this is the same tool chest as the dashboard.");
+ else if(k==="go")go(a.dataset.d);else if(k==="star")toast(`In the real hub this opens the ${W("star")} <b>${esc((S.find(s=>s.id===a.dataset.s)||{}).n||"")}</b>.`);
+ else if(k==="topic")toast(`In the real hub this opens <b>${esc(TOPICS[+a.dataset.t-1].n)}</b> on the ${W("map")}.`);
+ else if(k==="more")toast(a.dataset.msg||"In the real hub this opens the full view.")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("#hkDrawer");d&&d.classList.remove("open")}});
+addEventListener("message",e=>{if(e.data&&e.data.lkNav){const m=String(e.data.lkNav).match(/star-(S\d+)/);toast(m?`In the real hub this opens the ${W("star")} <b>${esc((S.find(s=>s.id===m[1])||{}).n)}</b>.`:"In the real hub this opens that part of the map.")}});
+document.body.classList.toggle("plain",!STORY);
+
+/* ---- small shared renderers ---- */
+const bar=(v,n,col)=>`<div class="bar" role="img" aria-label="${v} of ${n}"><i style="width:${n?Math.min(100,100*v/n):0}%;${col?"background:"+col:""}"></i></div>`;
+const skyline=(sz=16,cols=13)=>`<div class="hk-sky" style="grid-template-columns:repeat(${cols},1fr)" role="img" aria-label="${lit} of 65 ${W("stars")} ${W("lit")}">${S.map(s=>`<a href="#" data-hk="star" data-s="${s.id}" title="${esc(s.n)}: ${SN()[s.stage]}${s.fading?(STORY?" · fading":" · needs review"):""}" tabindex="-1">${stIcon(s.stage,sz,s.fading)}</a>`).join("")}</div>`;
+const confNum=k=>`<b class="conf-${LV[k]}">${k}</b>`;
+
+window.HK={get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
+ W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,toast,on:f=>{subs.push(f);f()},fire,
+ weekNow:()=>WEEK[5][1],get done(){return HK._d||0},set done(v){HK._d=v}};
+})();

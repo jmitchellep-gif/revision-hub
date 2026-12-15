@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home concept 5: Telescope and logbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Caveat:wght@600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css">
+<style>
+/* ideation only: page-local colours for the paper logbook (would move to tokens.css if chosen) */
+:root{--paper:#efe4c8;--paper2:#e3d3ad;--ink-d:#2a2118;--ink-m:#5b4a36;--rule:rgba(90,70,40,.18);--hand:"Caveat",cursive;--brass:#c9a24a;--tab1:#21407a;--tab2:#6b2a3a;--tab3:#2f5f4a;--tab4:#7a5a1f;--tab5:#4a3478;--tab6:#255e6c;--tab7:#5a3a22}
+body{overflow:hidden;background:radial-gradient(ellipse at 30% 40%,#121735,var(--bg) 65%)}
+.page{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(430px,40%);gap:0}
+.sky{display:none}
+/* left: the telescope */
+.scope{position:relative;display:grid;grid-template-rows:58px minmax(0,1fr) auto;padding:0 28px 18px}
+.top{display:flex;align-items:center;gap:12px;margin:0}
+.top .grow{flex:1}
+.view{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center;min-height:0}
+.eye{--d:min(52vh,430px,34vw);position:relative;width:var(--d);height:var(--d);border-radius:50%;background:#000 center/cover;box-shadow:0 0 0 10px #0b0d16,0 0 0 13px var(--brass),0 0 0 22px #0b0d16,0 30px 80px rgba(0,0,0,.8);overflow:hidden;flex:none}
+.eye .neb{position:absolute;inset:0;background:center/cover;opacity:.7}
+.eye .obj{position:absolute;inset:16%;background:center/contain no-repeat;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle,#000 55%,transparent 71%);mask-image:radial-gradient(circle,#000 55%,transparent 71%)}
+.eye::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 55%,rgba(0,0,0,.85) 72%)}
+.eye svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.plain .eye .neb,.plain .eye .obj{display:none}
+.plain .eye{background:radial-gradient(circle,var(--panel2),var(--panel-solid))}
+.eye .plainlab{display:none;position:absolute;inset:0;place-items:center;text-align:center;font:800 1.6rem var(--font-head);padding:20%;z-index:2}
+.plain .eye .plainlab{display:grid}
+.aim h1{font-size:clamp(1.9rem,2.8vw,2.6rem);margin:8px 0 10px}
+.aim .why{color:var(--mut);font-size:1.05rem;margin:0 0 18px}
+.finders{display:flex;gap:14px;margin-top:22px}
+.finder{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:99px;background:var(--panel);border:1px solid var(--edge2);color:inherit;text-decoration:none;max-width:260px}
+.finder:hover{background:var(--panel2)}
+.finder .fi{width:54px;height:54px;flex:none;border-radius:50%;background:#000 center/cover;box-shadow:0 0 0 3px #0b0d16,0 0 0 5px var(--brass)}
+.plain .finder .fi{display:none}
+.finder b{display:block;font-size:var(--fs-small);line-height:1.2}
+.finder .o{font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.sky-strip{display:flex;align-items:center;gap:16px;padding:10px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--edge)}
+.sky-strip .hk-sky{flex:1}
+/* right: the logbook */
+.logb{position:relative;flex:1;margin:16px 128px 16px 0;border-radius:6px 14px 14px 6px;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 5%),repeating-linear-gradient(180deg,transparent 0 33px,var(--rule) 33px 34px),linear-gradient(160deg,var(--paper),var(--paper2));color:var(--ink-d);padding:26px 30px 20px 44px;box-shadow:0 30px 80px rgba(0,0,0,.7),-8px 0 0 #3a2615,-10px 0 0 #1c120a;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden}
+.logb h2{font:800 1.05rem var(--font-head);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-m);display:flex;gap:8px}
+.logb h2 span{margin-left:auto;font:700 1.5rem var(--hand);letter-spacing:0;text-transform:none;color:var(--ink-d)}
+.hand{font-family:var(--hand);font-weight:700;font-size:1.55rem;line-height:1.05;color:#1d3a73}
+.lsec{border-top:1px solid rgba(90,70,40,.35);padding-top:8px}
+.lsec .kk{font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-m);display:flex}
+.lsec .kk a{margin-left:auto;color:#1d3a73;letter-spacing:0;text-transform:none;font:700 var(--fs-cap) var(--font-body)}
+.tally{display:flex;gap:16px;align-items:flex-end;margin-top:2px}
+.tally>span:not(.hand){text-align:center;font-size:var(--fs-cap);color:var(--ink-m)}
+.tally svg{display:block;margin:0 auto}
+.dials{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+.dial{text-align:center;font-size:var(--fs-cap);color:var(--ink-m);line-height:1.15}
+.dial b{display:block;color:var(--ink-d);font-size:var(--fs-small)}
+.notes p{margin:2px 0}
+.inkbar{height:8px;border-radius:2px;background:rgba(90,70,40,.18);overflow:hidden;margin-top:4px}.inkbar i{display:block;height:100%;background:#1d3a73}
+.tabs{position:absolute;right:0;top:60px;display:flex;flex-direction:column;gap:6px}
+.tabs a{display:flex;align-items:center;gap:8px;width:136px;min-height:50px;padding:0 12px 0 16px;border-radius:0 12px 12px 0;color:#fff;text-decoration:none;font:700 var(--fs-cap) var(--font-body);box-shadow:4px 4px 12px rgba(0,0,0,.4);transition:transform .15s;line-height:1.1}
+.tabs a:hover{transform:translateX(6px)}
+.tabs a svg{flex:none}
+.book-wrap{position:relative;display:flex;flex-direction:column;min-height:0;padding:14px 0}
+@media (max-height:700px){.logb{padding:16px 22px 12px 34px;gap:6px;margin:10px 128px 10px 0}.hand{font-size:1.25rem}.dial svg{height:28px}.scope{padding-bottom:12px}.tabs a{min-height:44px}.finders{margin-top:14px}.aim .why{margin-bottom:12px}}
+@media (max-width:1300px){.page{grid-template-columns:minmax(0,1fr) 520px}.view{gap:22px}.eye{--d:min(38vh,250px)}.finders{flex-direction:column;gap:8px}.finder{max-width:none}.finder .fi{width:44px;height:44px}}
+</style></head><body>
+<div class="page">
+ <section class="scope">
+  <header class="top"><a class="brand" href="homes.html" title="All five ideas"><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="6" style="fill:var(--st-bright)"/><g style="stroke:var(--main)" stroke-width="2" stroke-linecap="round"><path d="M17 2v7M17 25v7M2 17h7M25 17h7"/></g></svg>LIGHTKEEPER</a><span class="grow"></span><span id="sw"></span><button class="pill" data-hk="tools" id="tb"></button><span class="pill">Alex</span></header>
+  <div class="view" id="view"></div>
+  <a class="sky-strip door" href="#" data-hk="go" data-d="map" id="strip"></a>
+ </section>
+ <div class="book-wrap"><article class="logb" id="book"></article><nav class="tabs" id="tabs" aria-label="Go to"></nav></div>
+</div>
+<script src="data.js"></script><script src="stars.js"></script><script src="home.js"></script>
+<script>
+const {ic,esc,bar}=HK;document.getElementById("tb").innerHTML=ic("tools")+"Tools";
+const reticle=`<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="rgba(255,255,255,.35)" stroke-width=".3" fill="none"><circle cx="50" cy="50" r="30"/><path d="M50 4v14M50 82v14M4 50h14M82 50h14"/></g><g stroke="rgba(255,255,255,.5)" stroke-width=".4">${Array.from({length:36},(_,i)=>{const a=i*Math.PI/18,r1=46,r2=i%3?44:42;return `<path d="M${50+r1*Math.cos(a)} ${50+r1*Math.sin(a)}L${50+r2*Math.cos(a)} ${50+r2*Math.sin(a)}"/>`}).join("")}</g></svg>`;
+const tallySvg=v=>{let g="";for(let i=0;i<Math.min(v,4);i++)g+=`<path d="M${4+i*7} 4 L${3+i*7} 30" />`;if(v>=5)g+=`<path d="M0 24 L30 8"/>`;return `<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#1d3a73" stroke-width="2.4" stroke-linecap="round">${g}</svg>`};
+const dial=v=>{const a=Math.PI*(1-v/100),x=30+22*Math.cos(a),y=30-22*Math.sin(a);return `<svg width="60" height="36" viewBox="0 0 60 36"><path d="M8 30a22 22 0 0144 0" fill="none" stroke="rgba(90,70,40,.35)" stroke-width="5"/><path d="M8 30a22 22 0 0144 0" fill="none" stroke="${v<50?"#b5520a":"#1d3a73"}" stroke-width="5" stroke-dasharray="${69.1*v/100} 70"/><path d="M30 30L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#2a2118" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="30" r="3" fill="#2a2118"/></svg>`};
+HK.on(()=>{const s=HK.step(0),o=HK.ors(),st=HK.story;
+ document.getElementById("sw").innerHTML=HK.storySwitch();
+ document.getElementById("view").innerHTML=`
+  <div class="eye" role="img" aria-label="${esc(s.title)}"><span class="neb" style="background-image:url(${s.img})"></span><span class="obj" style="background-image:url(${s.art})"></span>${reticle}<span class="plainlab">${esc(s.topic)}</span></div>
+  <div class="aim"><span class="tag" style="color:${s.rule===2?"var(--fade)":"var(--main)"}">${s.rule===2?"⚠ ":""}${st?"In your sights":"Next step"} · ${esc(s.kind)}</span>
+   <h1>${esc(s.title)}</h1><p class="why">${esc(s.why)}</p>
+   <div class="row act"><a class="btn main big" href="#" data-hk="start">${esc(s.btn)}</a><span class="mins">${ic("clock",18)}${s.mins} min · ${esc(s.topic)}</span></div>
+   <div class="finders">${o.map((x,i)=>`<a class="finder" href="#" data-hk="or" data-i="${i+1}" title="${st?"Point the telescope here":"Do this instead"}"><span class="fi" style="background-image:url(${x.art})"></span><span><span class="o">Or</span><b>${esc(x.title)}</b><span class="cap">${x.mins} min</span></span></a>`).join("")}</div></div>`;
+ document.getElementById("strip").innerHTML=`<span style="white-space:nowrap"><b style="font:800 1.6rem var(--font-head)">${HK.lit}</b> <span class="mut">of 65 ${HK.W("lit")}</span></span>${HK.skyline(15,33)}<span class="due nowrap">⚠ ${HK.fadingN}</span>`;
+ const n=HK.NEAR[0],tabsC=["--tab1","--tab2","--tab3","--tab4","--tab5","--tab6","--tab7"];
+ document.getElementById("book").innerHTML=`
+  <h2 class="nowrap">${st?"Observing log":"My log"}<span>Tue 15 Dec</span></h2>
+  <div class="lsec"><div class="kk">This week<a href="#" data-hk="more" data-msg="In the real hub this opens your weekly target history.">History</a></div>
+   <div class="tally">${HK.WEEK.map(([w,v],i)=>`<span>${tallySvg(Math.min(v,5))}${w}</span>`).join("")}<span class="hand" style="margin-left:auto;font-size:1.45rem;color:#1d3a73;white-space:nowrap">${HK.weekNow()} of 3</span></div></div>
+  <div class="lsec"><div class="kk">Core skills<a href="#" data-hk="go" data-d="core">Open</a></div>
+   <div class="dials">${HK.SK.map(k=>`<div class="dial">${dial(k.v)}<b>${k.v}%</b>${k.n.replace("Units and prefixes","Units").replace("Using equations","Equations").replace("Practical skills","Practical").replace("Standard form","Std form")}</div>`).join("")}</div></div>
+  <div class="lsec notes"><div class="kk">Notes to self<a href="#" data-hk="go" data-d="conf">My confidence</a></div>
+   ${HK.RATINGS.map(r=>`<p class="hand ell">${esc(r.n.replace(" and junctions",""))}: said ${r.said}, got ${r.ev}%${r.k==="over"?" — check!":" — better than I thought"}</p>`).join("")}</div>
+  ${st?`<div class="lsec"><div class="kk">Nearly there<a href="#" data-hk="go" data-d="obs">Observatory</a></div><p class="hand" style="margin:2px 0 0">${esc(n.n)}: ${n.what}</p><div class="inkbar"><i style="width:${100*n.v/n.of}%"></i></div></div><div class="lsec"><div class="kk">Exam skills<a href="#" data-hk="go" data-d="exam">Open</a></div><p class="hand" style="margin:2px 0 0">6-mark answers 48%, command words 71%</p></div>`:`<div class="lsec"><div class="kk">Exam skills<a href="#" data-hk="go" data-d="exam">Open</a></div><p class="hand" style="margin:2px 0 0">6-mark answers 48%, command words 71%</p></div>`}
+`;
+ document.getElementById("tabs").innerHTML=HK.DEST().map((d,i)=>`<a href="#" data-hk="go" data-d="${d.k}" style="background:var(${tabsC[i]})">${ic(d.ic,20)}<span>${esc(d.n)}</span></a>`).join("");
+});
+</script>
+</body></html>

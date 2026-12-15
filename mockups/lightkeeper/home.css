@@ -1,0 +1,22 @@
+/* Shared by the five Home concepts. Colours from tokens.css only. */
+html,body{height:100%}
+body{min-height:0;overflow-x:hidden}
+.hk-sky{display:grid;gap:3px}
+.hk-sky a{display:grid;place-items:center;aspect-ratio:1;border-radius:6px;text-decoration:none}
+.hk-sky a:hover{background:rgba(255,255,255,.1)}
+.glass{background:var(--panel);border:1px solid var(--edge);border-radius:var(--r);box-shadow:0 12px 40px rgba(0,0,0,.4);backdrop-filter:blur(8px)}
+.door{color:inherit;text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
+.door:hover{border-color:var(--edge2);background:var(--panel2)}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.05rem var(--font-head);letter-spacing:.08em;color:var(--ink);text-decoration:none}
+.nowrap{white-space:nowrap}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kick.k-fade{color:var(--fade)}
+.tag{display:inline-flex;align-items:center;gap:6px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase}
+.mins{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-weight:700;font-size:var(--fs-small);white-space:nowrap}
+.or-btn{display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:6px 14px;border-radius:12px;border:1px solid var(--edge2);background:var(--panel2);color:var(--ink);font:700 var(--fs-small) var(--font-body);text-align:left;cursor:pointer;text-decoration:none}
+.or-btn:hover{filter:brightness(1.2)}
+.or-btn .o{font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.btn.big{min-height:56px;font-size:1.1rem;padding:0 1.6rem;border-radius:14px}
+.plain .story-only{display:none!important}
+.story-off-only{display:none!important}
+.plain .story-off-only{display:revert!important}

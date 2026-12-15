@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home concept 1: Launchpad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css">
+<style>
+body{overflow:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:var(--bg)}
+.bg iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 52% at 50% 48%,rgba(3,5,13,.55),rgba(3,5,13,.25) 70%,rgba(3,5,13,.55))}
+.plain .bg iframe{display:none}
+.page{height:100vh;display:grid;grid-template-rows:64px minmax(0,1fr) auto;padding:0 24px 18px}
+.top{display:flex;align-items:center;gap:14px;margin:0}
+.top .when{flex:1;text-align:center;color:var(--mut);font-weight:700}
+.mid{display:grid;grid-template-columns:minmax(250px,290px) minmax(0,1fr) minmax(250px,290px);gap:22px;align-items:center;min-height:0}
+.side{display:flex;flex-direction:column;gap:14px;min-height:0}
+.side .glass{padding:14px 16px}
+.side h2{font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.hd{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-height:30px}.hd h2{flex:1}
+.hd a{font-size:var(--fs-cap);color:var(--info)}
+.bignum{font:800 2.6rem/1 var(--font-head)}
+.near1{display:flex;gap:12px;align-items:center}
+.near1 .thumb{width:52px;height:52px;border-radius:10px;flex:none;background:var(--panel-solid) center/cover;border:2px solid var(--acc-gold)}
+.wkp{display:flex;gap:5px;margin:6px 0}
+.wkp i{flex:1;height:30px;border-radius:8px;display:grid;place-items:center;font:800 var(--fs-cap) var(--font-body);font-style:normal;border:1px solid var(--edge2);color:var(--mut)}
+.wkp i.on{background:var(--done);border-color:var(--done);color:var(--done-ink)}
+.wkp i.now{border:2px dashed var(--main);color:var(--main)}
+.skr{display:grid;grid-template-columns:auto 1fr 3em;gap:8px;align-items:center;font-size:var(--fs-small);padding:2px 0}
+.skr .bar{grid-column:2/4;margin-top:-4px}
+.rat{display:block;padding:8px 10px;border-radius:10px;border:1px solid var(--fade);font-size:var(--fs-small);margin-top:6px}
+/* centre stage */
+.stage{position:relative;max-width:640px;width:100%;justify-self:center;padding:30px 34px 26px;border-radius:24px;background:linear-gradient(160deg,rgba(22,28,64,.92),rgba(8,11,28,.92));border:1px solid var(--edge2);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(245,179,1,.12)}
+.stage .art{position:absolute;right:-30px;top:-46px;width:150px;height:150px;border-radius:50%;background:#000 center/cover;box-shadow:0 0 0 3px var(--panel-solid),0 0 0 5px var(--edge2),0 18px 50px rgba(0,0,0,.6)}
+.plain .stage .art{display:none}
+.stage h1{font-size:clamp(2rem,3.2vw,2.7rem);margin:10px 0 8px;max-width:88%}
+.stage .why{color:var(--mut);font-size:1.05rem;max-width:90%}
+.stage .act{display:flex;align-items:center;gap:16px;margin:20px 0 18px}
+.stage .ors{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:16px;border-top:1px solid var(--edge)}
+.or-btn .t{display:block;font-size:var(--fs-small);line-height:1.25}
+.or-btn .grow{min-width:0}
+/* dock */
+.dock{justify-self:center;display:flex;gap:6px;padding:8px;border-radius:22px;background:rgba(8,11,28,.82);border:1px solid var(--edge2);backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.dock a span{white-space:nowrap}.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:118px;height:78px;border-radius:16px;color:var(--ink);text-decoration:none;font-weight:700;font-size:var(--fs-small);position:relative}
+.dock a:hover{background:var(--panel2)}
+.dock a small{font-size:var(--fs-cap);color:var(--dim);font-weight:600;white-space:nowrap}
+.dock .sep{width:1px;background:var(--edge2);margin:10px 4px}
+@media (max-height:700px){.page{grid-template-rows:56px minmax(0,1fr) auto;padding-bottom:12px}.dock a{height:66px}.dock a small{display:none}.stage{padding:24px 30px 20px}.side{gap:10px}.side .glass{padding:8px 14px}.hd{margin-bottom:4px}.wkp i{height:26px}.skr{padding:0}.stage .act{margin:14px 0 14px}}
+@media (max-width:1280px){.dock a{width:104px}.mid{grid-template-columns:250px minmax(0,1fr) 250px;gap:16px}}
+</style></head><body>
+<div class="bg" aria-hidden="true"><iframe src="map.html?bg=1" tabindex="-1" title=""></iframe></div>
+<div class="page">
+ <header class="top">
+  <a class="brand" href="homes.html" title="All five ideas"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="6" style="fill:var(--st-bright)"/><g style="stroke:var(--main)" stroke-width="2" stroke-linecap="round"><path d="M17 2v7M17 25v7M2 17h7M25 17h7"/></g></svg>LIGHTKEEPER</a>
+  <span class="when">Tue 15 Dec · Week 12 · exams in 23 weeks</span>
+  <span id="sw"></span>
+  <button class="pill" data-hk="tools" title="Calculator, equations and units">TOOLS_IC Tools</button>
+  <span class="pill">Alex · 10B</span>
+ </header>
+ <main class="mid" id="mid"></main>
+ <nav class="dock" id="dock" aria-label="Go to"></nav>
+</div>
+<script src="data.js"></script><script src="stars.js"></script><script src="home.js"></script>
+<script>
+const {ic,esc,bar}=HK;document.querySelector('[data-hk=tools]').innerHTML=ic("tools")+"Tools";
+HK.on(()=>{const s=HK.step(0),o=HK.ors(),st=HK.story;
+ document.getElementById("sw").innerHTML=HK.storySwitch();
+ const n=HK.NEAR[0],wk=HK.WEEK;
+ document.getElementById("mid").innerHTML=`
+ <section class="side">
+  <div class="glass"><div class="hd"><h2>${st?"Your galaxy":"Key ideas"}</h2><a href="#" data-hk="go" data-d="map">${st?"Open map":"See all"}</a></div>
+   <div class="row" style="align-items:baseline;gap:8px"><span class="bignum">${HK.lit}</span><span class="mut">of 65 ${HK.W("lit")}</span></div>
+   <div style="margin-top:8px">${HK.skyline(15,13)}</div>
+   <p class="small" style="margin:6px 0 0"><span class="due">⚠ ${HK.fadingN} ${st?"fading":"need review"}</span></p></div>
+  <a class="glass door story-only" href="#" data-hk="go" data-d="obs" style="display:block"><div class="hd"><h2>Nearly there</h2></div>
+   <div class="near1"><span class="thumb" style="background-image:url(${n.img})"></span><span class="grow"><b>${esc(n.n)}</b><br><span class="small mut">${n.what}</span>${bar(n.v,n.of,"var(--main)")}</span></div></a>
+ </section>
+ <section class="stage" aria-labelledby="nsH">
+  <span class="art" style="background-image:url(${s.art})" aria-hidden="true"></span>
+  <span class="tag" style="color:${s.rule===2?"var(--fade)":"var(--main)"}">${s.rule===2?"⚠ ":""}Next step · ${esc(s.kind)}</span>
+  <h1 id="nsH">${esc(s.title)}</h1>
+  <p class="why">${esc(s.why)}</p>
+  <div class="act"><a class="btn main big" href="#" data-hk="start">${esc(s.btn)}</a><span class="mins">${ic("clock",18)}${s.mins} min · ${esc(s.topic)}</span></div>
+  <div class="ors">${o.map((x,i)=>`<a class="or-btn" href="#" data-hk="or" data-i="${i+1}"><span class="o">Or</span><span class="grow"><span class="t"><b>${esc(x.title)}</b></span><span class="t ell mut">${esc(x.kind)} · ${x.mins} min</span></span></a>`).join("")}</div>
+ </section>
+ <section class="side">
+  <div class="glass"><div class="hd"><h2>This week</h2><b class="small">${HK.weekNow()} of 3</b></div>
+   <div class="wkp">${wk.map(([w,v],i)=>`<i class="${v>=3?"on":i===5?"now":""}" title="${w}: ${v} reviews">${v>=3?ic("check",16):v+"/3"}</i>`).join("")}</div>
+   <p class="cap" style="margin:0">3 reviews a week · 5 weeks running</p></div>
+  <div class="glass"><div class="hd"><h2>Core skills</h2><a href="#" data-hk="go" data-d="core">All</a></div>
+   ${HK.SK.map(k=>`<div class="skr">${HK.stIcon(HK.skStage(k.v),16)}<span class="ell">${k.n}</span><b class="small" style="text-align:right">${k.v}%</b></div>`).join("")}</div>
+  <div class="glass"><div class="hd"><h2>Ratings check</h2><a href="#" data-hk="go" data-d="conf">All 3</a></div>
+   <a class="rat door" href="#" data-hk="star" data-s="${HK.RATINGS[0].star}"><b>${HK.RATINGS[0].n}</b>: you said ${HK.confNum(4)}, results ${HK.RATINGS[0].ev}%</a></div>
+ </section>`;
+ document.getElementById("dock").innerHTML=HK.DEST().map((d,i)=>`<a href="#" data-hk="go" data-d="${d.k}" title="${esc(d.n)}">${ic(d.ic,28)}<span>${esc(d.n)}</span><small>${esc(d.d)}</small></a>`).join("");
+});
+</script>
+</body></html>
