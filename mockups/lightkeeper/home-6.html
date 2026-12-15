@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home concept 6: Bento over your galaxy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css">
+<style>
+body{overflow:hidden;background:var(--bg)}
+.bg{position:fixed;inset:var(--nav) 0 0 0;z-index:-1}
+.bg iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.bg::after{content:"";position:absolute;inset:0;background:rgba(3,5,13,.18)}
+.plain .bg iframe{display:none}
+.page{height:calc(100vh - var(--nav));display:grid;grid-template-rows:56px minmax(0,1fr);padding:0 18px 16px;gap:2px}
+.top{display:flex;align-items:center;gap:12px;margin:0}
+.top h1{font-size:1.3rem;flex:1}.top h1 span{font:700 1rem var(--font-body);color:var(--mut)}
+.top .pill,.top .switch{background:rgba(8,11,28,.8)}
+.top .switch{border:1px solid var(--edge);border-radius:99px;padding:0 14px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1.3fr 1fr 1fr;gap:14px;min-height:0}
+.t{position:relative;border-radius:18px;background:rgba(8,11,30,.72);border:1px solid rgba(160,180,255,.22);backdrop-filter:blur(6px) saturate(1.2);-webkit-backdrop-filter:blur(6px) saturate(1.2);padding:12px 14px;display:flex;flex-direction:column;min-height:0;overflow:hidden;color:inherit;text-decoration:none}
+a.t:hover{border-color:var(--edge2);background:rgba(14,19,46,.8)}
+.plain .t{background:var(--panel);backdrop-filter:none}
+.lab{display:flex;align-items:center;gap:8px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);flex:none}
+.lab .r{margin-left:auto;letter-spacing:0;text-transform:none;font:700 var(--fs-cap) var(--font-body);color:var(--dim)}
+.viz{flex:1;min-height:0;position:relative;margin-top:6px}
+.viz svg{display:block;width:100%;height:100%;overflow:visible}
+svg text{font-family:var(--font-body)}
+.cap2{font-size:12.5px;color:var(--dim)}
+/* next step */
+.ns{grid-column:1/3;border-color:rgba(245,179,1,.55);background:linear-gradient(120deg,rgba(14,18,44,.9),rgba(8,11,30,.7))}
+.ns h2{font-size:clamp(1.5rem,2.4vw,2.1rem);margin:6px 0 4px}
+.ns .why{color:var(--mut);margin:0;font-size:var(--fs-small)}
+.ns .act{display:flex;align-items:center;gap:10px;margin-top:auto;flex-wrap:nowrap}
+.ns .or-btn{min-height:44px;padding:4px 10px;max-width:34%}
+.ns .or-btn b{display:block;font-size:var(--fs-cap);line-height:1.2}
+.ns .disc{position:absolute;right:-16px;top:-16px;width:140px;height:140px;background:center/contain no-repeat;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle,#000 50%,transparent 70%);mask-image:radial-gradient(circle,#000 50%,transparent 70%);opacity:.9}
+.plain .ns .disc{display:none}
+.ns h2,.ns .why{max-width:80%}
+/* strengths / weak spots */
+.sw{grid-column:1/3;grid-row:2}
+.sw .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;min-height:0;margin-top:6px}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) 2.6em;gap:0 8px;align-items:center;font-size:var(--fs-cap);color:inherit;text-decoration:none;padding:1px 4px;border-radius:6px}
+.hb:hover{background:rgba(255,255,255,.06)}
+.hb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb b{text-align:right}
+.hb .track{grid-column:1/3;height:7px;border-radius:4px;background:rgba(255,255,255,.08);position:relative;margin:2px 0 4px}
+.hb .track i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.hb .track .m70{position:absolute;left:70%;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
+.colh{display:flex;align-items:center;gap:6px;font-weight:800;font-size:var(--fs-small);margin-bottom:2px}
+/* review next */
+.rv{grid-column:3/5;grid-row:2}
+.wk6{grid-column:4;grid-row:1}
+.gx{grid-column:3;grid-row:1}
+.gl{display:flex;flex-direction:column;gap:1px;font-size:12.5px}.gl>span{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:6px;align-items:center;color:var(--mut)}.gl i{width:9px;height:9px;border-radius:50%}.gl b{color:var(--ink)}
+.guide{display:flex;gap:10px;align-items:flex-start;margin:2px 0 8px;max-width:100%}.ns.g .disc{display:none}.ns.g h2{max-width:100%}
+.guide .em{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,243,196,.25),rgba(86,180,233,.08) 70%);border:1px solid rgba(255,243,196,.35)}
+.guide .bub{position:relative;padding:6px 12px;font-size:15px!important;border-radius:4px 14px 14px 14px;background:rgba(255,243,196,.08);border:1px solid rgba(255,243,196,.25);font-size:var(--fs-small);line-height:1.35}
+.guide .bub b{display:block;font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--st-bright);margin-bottom:1px}
+.gsw{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:700 12.5px var(--font-body);color:var(--mut);background:none;border:1px solid var(--edge);border-radius:99px;min-height:30px;padding:0 10px;cursor:pointer;letter-spacing:0;text-transform:none}
+.gsw[aria-pressed=true]{color:var(--ink);border-color:rgba(255,243,196,.45)}
+.legend{display:flex;gap:12px;font-size:12.5px;color:var(--mut);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-height:680px){.ns h2{font-size:1.3rem!important;margin:2px 0}.guide .bub b{display:none}.guide .em{width:36px;height:36px}.hb .track{margin:1px 0 2px}.sw .cols{margin-top:2px}.ns .act .btn,.ns .or-btn{min-height:42px!important}}
+@media (max-height:700px){.bento{gap:10px}.t{padding:10px 12px}.ns .disc{width:110px;height:110px}.ns h2{font-size:1.45rem}}
+</style></head><body>
+<div class="bg" aria-hidden="true"><iframe src="map.html?bg=1" tabindex="-1" title=""></iframe></div>
+<div class="page">
+ <header class="top"><a class="brand" href="homes.html" title="All ideas"><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="6" style="fill:var(--st-bright)"/><g style="stroke:var(--main)" stroke-width="2" stroke-linecap="round"><path d="M17 2v7M17 25v7M2 17h7M25 17h7"/></g></svg></a>
+  <h1>Evening, Alex <span>· Tue 15 Dec · exams in 23 weeks</span></h1>
+  <span id="sw"></span><button class="pill" data-hk="tools" id="tb"></button><span class="pill">Alex · 10B</span></header>
+ <div class="bento" id="b"></div>
+</div>
+<script src="data.js"></script><script src="stars.js"></script><script src="home.js"></script>
+<script>
+{
+const {ic,esc,bar}=HK;document.getElementById("tb").innerHTML=ic("tools")+"Tools";
+const short=n=>n.replace(/ \(.*\)/,"").replace("Doppler, reflection and refraction","Doppler and refraction");
+/* galaxy: one ring segment per topic, filled by the share of its stars lit */
+function galaxyRing(){const W=150,c=W/2,R=60,r=44,tot=65,gap=.025;let a0=-Math.PI/2,out="";
+ const arc=(a,b,R1,R2)=>{const p=(rr,t)=>`${(c+rr*Math.cos(t)).toFixed(1)} ${(c+rr*Math.sin(t)).toFixed(1)}`,lg=b-a>Math.PI?1:0;return `M${p(R1,a)}A${R1} ${R1} 0 ${lg} 1 ${p(R1,b)}L${p(R2,b)}A${R2} ${R2} 0 ${lg} 0 ${p(R2,a)}Z`};
+ HK.TOPICS.forEach(t=>{const span=2*Math.PI*t.total/tot,a=a0+gap,b=a0+span-gap,f=a+(b-a)*t.lit/t.total;
+  out+=`<g data-hk="topic" data-t="${t.i}" style="cursor:pointer"><title>${esc(t.short)}: ${t.fog?"not started":t.lit+" of "+t.total+" "+HK.W("lit")}</title><path d="${arc(a,b,R,r)}" fill="rgba(255,255,255,.09)"/>${t.lit?`<path d="${arc(a,f,R,r)}" style="fill:${HK.story?t.hue:"var(--info)"}"/>`:""}</g>`;a0+=span});
+ return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${HK.lit} of 65 ${HK.W("stars")} ${HK.W("lit")}">${out}<text x="${c}" y="${c+2}" text-anchor="middle" style="fill:var(--ink);font:800 30px var(--font-head)">${HK.lit}</text><text x="${c}" y="${c+20}" text-anchor="middle" style="fill:var(--dim);font-size:12px">of 65 ${HK.W("lit")}</text></svg>`}
+/* week ring */
+function weekRing(){const v=HK.weekNow(),W=110,c=W/2,r=42,C=2*Math.PI*r;return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${v} of 3 reviews this week"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/><circle cx="${c}" cy="${c}" r="${r}" fill="none" style="stroke:var(--done)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*Math.min(1,v/3)} ${C}" transform="rotate(-90 ${c} ${c})"/><text x="${c}" y="${c+8}" text-anchor="middle" style="fill:var(--ink);font:800 24px var(--font-head)">${v}/3</text></svg>`}
+/* review next: stars coming due over the next 14 days, overdue at the left */
+function reviewTimeline(el){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
+ const lit=HK.S.filter(s=>s.stage>=2&&s.next!=null),days=15,colW=(w-8)/days,base=h-22,maxN=5,unit=Math.min(16,(base-14)/maxN);
+ const bins=Array.from({length:days},()=>[]);lit.forEach(s=>{const d=s.next<0?0:s.next;if(d<days)bins[d].push(s)});
+ const D=["Tue","Wed","Thu","Fri","Sat","Sun","Mon"];let g="";
+ bins.forEach((b,i)=>{const x=4+i*colW;b.slice(0,maxN).forEach((s,k)=>{const y=base-(k+1)*unit,over=s.fading;
+   g+=`<g data-hk="star" data-s="${s.id}" style="cursor:pointer"><title>${esc(s.n)}: ${over?(HK.story?"fading now":"overdue"):"due "+(i===0?"today":D[i%7]+" "+(15+i>31?15+i-31+" Jan":15+i+" Dec"))}</title><rect x="${(x+2).toFixed(1)}" y="${(y+1).toFixed(1)}" width="${(colW-4).toFixed(1)}" height="${(unit-2).toFixed(1)}" rx="3" style="fill:${over?"var(--fade)":"var(--info)"}" ${over?'':'opacity=".85"'}/></g>`});
+  if(b.length>maxN)g+=`<text x="${x+colW/2}" y="${base-maxN*unit-4}" text-anchor="middle" style="fill:var(--mut);font-size:11px">+${b.length-maxN}</text>`;
+  if(i===0||i===7||i===14||i%7===3)g+=`<text x="${x+colW/2}" y="${h-6}" text-anchor="middle" style="fill:var(--dim);font-size:12px">${i===0?"Now":D[i%7]+" "+(15+i>31?(15+i-31)+" Jan":(15+i))}</text>`});
+ g+=`<line x1="4" x2="${w-4}" y1="${base+.5}" y2="${base+.5}" stroke="rgba(255,255,255,.25)"/>`;
+ el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Stars coming due over the next two weeks">${g}</svg>`}
+/* simulations: best score out of 10 as a small arc each */
+function simGrid(){return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px 6px;flex:1;align-content:center">${HK.LK_SIMS.map(s=>{const v=s.best,r=15,C=Math.PI*r*1.5,f=v==null?0:v/10;
+ return `<div title="${esc(s.n)}: ${v==null?"not started":"best "+v+" of 10"}" style="text-align:center;font-size:11px;line-height:1.05;color:var(--mut)"><svg width="40" height="30" viewBox="0 2 44 34" style="display:block;margin:0 auto"><path d="M${22-r*Math.cos(Math.PI/4)} ${20+r*Math.sin(Math.PI/4)}A${r} ${r} 0 1 1 ${22+r*Math.cos(Math.PI/4)} ${20+r*Math.sin(Math.PI/4)}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5" stroke-linecap="round"/>${v?`<path d="M${22-r*Math.cos(Math.PI/4)} ${20+r*Math.sin(Math.PI/4)}A${r} ${r} 0 1 1 ${22+r*Math.cos(Math.PI/4)} ${20+r*Math.sin(Math.PI/4)}" fill="none" style="stroke:${v>=10?"var(--done)":"var(--info)"}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C*f} ${C}"/>`:""}<text x="22" y="24" text-anchor="middle" style="fill:var(--ink);font:800 12px var(--font-body)">${v==null?"–":v}</text></svg><span class="ell" style="display:block">${esc(s.n.replace(" Lab","").replace(" Builder","").replace(" Explorer","").replace(" Bench",""))}</span></div>`}).join("")}</div>`}
+/* exam practice: past paper % over 8 weeks, one line, latest labelled */
+function examSpark(el){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;const V=[48,55,52,61,58,66,64,73],L=["W5","W6","W7","W8","W9","W10","W11","W12"],x=i=>14+i*(w-44)/(V.length-1),y=v=>6+(h-24)*(1-(v-30)/70);
+ let g=`<line x1="10" x2="${w-6}" y1="${y(70)}" y2="${y(70)}" stroke="rgba(255,255,255,.22)" stroke-dasharray="3 4"/><text x="${w-4}" y="${y(70)-4}" text-anchor="end" style="fill:var(--dim);font-size:11px">70%</text>`;
+ g+=`<polyline points="${V.map((v,i)=>x(i)+","+y(v)).join(" ")}" fill="none" style="stroke:var(--info)" stroke-width="2" stroke-linejoin="round"/>`;
+ V.forEach((v,i)=>g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${i===V.length-1?5:3.5}" style="fill:var(--info)" stroke="var(--panel-solid)" stroke-width="2"><title>${L[i]}: ${v}%</title></circle>`);
+ g+=`<text x="${x(7)-8}" y="${y(73)-9}" text-anchor="end" style="fill:var(--ink);font:800 13px var(--font-body)">73%</text><text x="14" y="${h-2}" style="fill:var(--dim);font-size:11px">8 weeks ago</text><text x="${x(7)}" y="${h-2}" text-anchor="end" style="fill:var(--dim);font-size:11px">This week</text>`;
+ el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Past paper scores rising from 48% to 73% over 8 weeks">${g}</svg>`}
+/* core skills radar */
+function radar(){const S=HK.SK,W=170,c=W/2,R=60,n=S.length,pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [c+R*v*Math.cos(a),c+R*v*Math.sin(a)]};
+ let g="";[.5,1].forEach(k=>g+=`<polygon points="${S.map((_,i)=>pt(i,k).join(",")).join(" ")}" fill="none" stroke="rgba(255,255,255,${k===1?.25:.12})"/>`);
+ g+=`<polygon points="${S.map((s,i)=>pt(i,s.v/100).join(",")).join(" ")}" style="fill:var(--info)" fill-opacity=".25" style="stroke:var(--info)" stroke="var(--info)" stroke-width="2"/>`;
+ S.forEach((s,i)=>{const [x,y]=pt(i,s.v/100),[lx,ly]=pt(i,1.32),low=s.v<50;g+=`<circle cx="${x}" cy="${y}" r="4" style="fill:${low?"var(--notyet)":"var(--info)"}" stroke="var(--panel-solid)" stroke-width="2"><title>${s.n}: ${s.v}%</title></circle><text x="${lx}" y="${ly}" text-anchor="${Math.abs(lx-c)<8?"middle":lx<c?"end":"start"}" dominant-baseline="middle" style="fill:${low?"var(--ink)":"var(--mut)"};font-size:11.5px;font-weight:${low?800:600}">${s.n.replace("Using ","").replace(" and prefixes","").replace(" skills","").replace("Standard form","Std form")} ${s.v}%</text>`});
+ return `<svg viewBox="-12 0 ${W+24} ${W}" role="img" aria-label="Core skills">${g}</svg>`}
+/* ratings check: your rating against your results, one dot per rated star */
+function ratingScatter(el){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;const pts=HK.S.filter(s=>s.lv&&s.ev!=null),L=26,B=h-18,x=v=>L+(v-1.5)*(w-L-8)/3,y=e=>6+(B-6)*(1-e/100);
+ let g="";[2,3,4].forEach(v=>g+=`<text x="${x(v)}" y="${h-4}" text-anchor="middle" style="fill:var(--dim);font-size:11px">${v}</text>`);[0,50,100].forEach(e=>g+=`<text x="${L-6}" y="${y(e)+4}" text-anchor="end" style="fill:var(--dim);font-size:11px">${e}</text><line x1="${L}" x2="${w-4}" y1="${y(e)}" y2="${y(e)}" stroke="rgba(255,255,255,.08)"/>`);
+ /* the band where rating and results agree */
+ g+=`<polygon points="${x(1.5)},${y(15)} ${x(1.5)},${y(48)} ${x(4.5)},${y(100)} ${x(4.5)},${y(62)}" fill="rgba(86,180,233,.10)"/>`;
+ pts.forEach((s,i)=>{const over=s.lv>=4&&s.ev<50,under=s.lv<=2&&s.ev>=70,jx=((i*37)%11-5)*2.2;g+=`<g data-hk="star" data-s="${s.id}" style="cursor:pointer"><title>${esc(s.n)}: rated ${s.lv}, results ${s.ev}%${over?" (rating too high)":under?" (better than you think)":""}</title><circle cx="${x(s.lv)+jx}" cy="${y(s.ev)}" r="${over||under?6:4}" style="fill:${over?"var(--fade)":under?"var(--info)":"var(--mut)"}" ${over||under?'':'opacity=".55"'} stroke="var(--panel-solid)" stroke-width="2"/></g>`;
+  if(over)g+=`<text x="${x(s.lv)+jx-10}" y="${y(s.ev)+4}" text-anchor="end" style="fill:var(--ink);font-size:11.5px;font-weight:800">⚠ ${esc(s.n.split(" ")[0])}</text>`});
+ el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Your confidence ratings against your results">${g}</svg>`}
+
+HK.LK_SIMS=window.LK.sims;
+/* optional guide: the observatory's own voice, story mode only. It says why, and hands over to the next step. */
+let GUIDE=true;try{GUIDE=localStorage.getItem("lk-guide")!=="off"}catch(e){}if(/[?&]guide=off/.test(location.search))GUIDE=false;
+const EMB=`<svg width="30" height="30" viewBox="0 0 30 30"><ellipse cx="15" cy="15" rx="13" ry="5" fill="none" stroke="var(--info)" stroke-width="1.2" opacity=".7" transform="rotate(-20 15 15)"/><circle cx="15" cy="15" r="5" style="fill:var(--st-bright)"/><circle cx="26" cy="11" r="1.8" style="fill:var(--info)"/></svg>`;
+const SAY={1:"Your fix on Refraction has had a day to settle. A quick check shows if it stuck, and relights the star if it did.",
+ 2:"Alpha, beta and gamma is starting to fade. It's been six weeks, so a short review now will bring it back for another month.",
+ 3:"You rated I-V graphs a 4, but your last quiz said 36%. Three questions will show which one is right.",
+ 4:"Gradients keep catching you out on graphs. Let's work one through together, then you try the next on your own.",
+ 5:"Your class has just covered three Energy ideas. Rate them while they're fresh, so I know where to start.",
+ 6:"Nothing's due. Fission is bright, so this is a good night for some real exam questions."};
+document.addEventListener("click",e=>{if(e.target.closest("[data-guide]")){GUIDE=!GUIDE;try{localStorage.setItem("lk-guide",GUIDE?"on":"off")}catch(x){}render()}});
+/* the guide also speaks the hand-over after a step */
+HK.finishMsg=(d,n)=>HK.story&&GUIDE?`<span style="display:flex;gap:10px;align-items:center"><span class="em" style="width:34px;height:34px;flex:none;display:grid;place-items:center">${EMB}</span><span><b style="color:var(--st-bright)">Vega</b> · ${esc(d.res)}. ${esc(d.result)}. Next up: ${esc(n.title)}?</span></span>`:`<b>${esc(d.result)}</b> · ${esc(d.res)}. Next: ${esc(n.title)}`;
+function render(){const s=HK.step(0),o=HK.ors(),st=HK.story;
+ document.getElementById("sw").innerHTML=HK.storySwitch();
+ const rated=HK.S.filter(x=>x.ev!=null&&x.stage>=1);
+ const strong=[...rated].sort((a,b)=>b.ev-a.ev).slice(0,3),weak=[...rated].sort((a,b)=>a.ev-b.ev).slice(0,3);
+ const hb=(x,col)=>`<a class="hb" href="#" data-hk="star" data-s="${x.id}" title="${esc(x.n)}: ${x.ev}%"><span class="nm">${esc(short(x.n))} <span class="cap2">${HK.TOPICS[x.t-1].short}</span></span><b>${x.ev}%</b><span class="track"><i style="width:${x.ev}%;background:${col}"></i><span class="m70" title="${st?"Bright":"Strong"} from 70%"></span></span></a>`;
+ const due7=HK.S.filter(x=>x.stage>=2&&x.next!=null&&x.next<7).length;
+ document.getElementById("b").innerHTML=`
+ <section class="t ns ${st&&GUIDE?"g":""}"><span class="disc" style="background-image:url(${s.art})"></span>
+  <span class="lab" style="color:${s.rule===2?"var(--fade)":"var(--main)"}">${s.rule===2?"⚠ ":""}Next step · ${esc(s.kind)} · ${s.mins} min${st?`<button class="gsw" data-guide aria-pressed="${GUIDE}" title="Turn the guide on or off">${GUIDE?"Guide on":"Guide off"}</button>`:""}</span>
+  <h2>${esc(s.title)}</h2>${st&&GUIDE?`<div class="guide"><span class="em" aria-hidden="true">${EMB}</span><p class="bub" style="margin:0"><b>Vega</b>${esc(SAY[s.rule])}</p></div>`:`<p class="why">${esc(s.why)}</p>`}
+  <div class="act"><a class="btn main" href="#" data-hk="start" style="min-height:48px;white-space:nowrap;flex:none">${esc(s.btn)}</a>${o.map((x,i)=>`<a class="or-btn" href="#" data-hk="or" data-i="${i+1}"><span class="o">Or</span><span class="grow" style="min-width:0"><b class="ell">${esc(x.title)}</b><span class="cap2">${x.mins} min</span></span></a>`).join("")}</div></section>
+ <a class="t gx" href="#" data-hk="go" data-d="map"><span class="lab">${ic("map",16)}${HK.W("map")}<span class="r">${st?"fading":"to review"}: <b class="due">⚠ ${HK.fadingN}</b></span></span><div class="viz" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:8px;align-items:center"><div style="height:100%">${galaxyRing()}</div><div class="gl">${HK.TOPICS.map(t=>`<span data-hk="topic" data-t="${t.i}"><i style="background:${st?t.hue:"var(--info)"}"></i><span class="ell">${t.short}</span><b>${t.fog?"–":t.lit+"/"+t.total}</b></span>`).join("")}</div></div></a>
+ <a class="t wk6" href="#" data-hk="more" data-msg="In the real hub this opens your weekly target history."><span class="lab">${ic("check",16)}This week<span class="r">5 weeks running</span></span>
+  <div class="viz" style="display:flex;align-items:center;gap:12px"><div style="width:46%;height:100%">${weekRing()}</div><div><b>${HK.weekNow()>=3?"Target met":"1 more review"}</b><div class="cap2" style="margin-top:4px">3 due reviews a week</div><div style="display:flex;gap:3px;margin-top:8px">${HK.WEEK.map(([w,v],i)=>`<i title="${w}: ${v}" style="width:14px;height:14px;border-radius:4px;${v>=3?"background:var(--done)":i===5?"border:2px dashed var(--main)":"border:1px solid var(--edge2)"}"></i>`).join("")}</div></div></div></a>
+ <section class="t sw"><span class="lab">${ic("conf",16)}Strengths and weak spots<span class="r">by results · line at 70%</span></span>
+  <div class="cols"><div><div class="colh" style="color:var(--info)">${ic("check",16)}Strongest</div>${strong.map(x=>hb(x,"var(--info)")).join("")}</div>
+  <div><div class="colh" style="color:var(--notyet)">${ic("warn",16)}Weakest</div>${weak.map(x=>hb(x,"var(--notyet)")).join("")}</div></div></section>
+ <section class="t rv"><span class="lab">${ic("clock",16)}Review next<span class="r"><b style="color:var(--ink)">${HK.fadingN}</b> ${st?"fading now":"overdue"} · <b style="color:var(--ink)">${due7}</b> due this week</span></span>
+  <div class="legend" style="margin-top:4px"><span><i style="background:var(--fade)"></i>${st?"Fading now":"Overdue"}</span><span><i style="background:var(--info)"></i>Coming due</span></div><div class="viz" id="rvz"></div></section>
+ <a class="t" href="#" data-hk="go" data-d="sims"><span class="lab">${ic("sim",16)}Simulations<span class="r">best of 10</span></span>${simGrid()}</a>
+ <a class="t" href="#" data-hk="go" data-d="papers"><span class="lab">${ic("paper",16)}Exam practice<span class="r">past papers</span></span><div class="viz" id="exz"></div>
+  <div style="font-size:12.5px;color:var(--mut);margin-top:4px">Exam skills: weakest <b style="color:var(--ink)">⚠ 6-mark answers 48%</b></div></a>
+ <a class="t" href="#" data-hk="go" data-d="core"><span class="lab">${ic("skills",16)}Core skills</span><div class="viz">${radar()}</div></a>
+ <a class="t" href="#" data-hk="go" data-d="conf"><span class="lab">${ic("conf",16)}Ratings check</span><div class="legend" style="margin-top:2px"><span><i style="background:var(--fade)"></i>⚠ Too high</span><span><i style="background:var(--info)"></i>Underrated</span></div><div class="viz" id="rtz"></div></a>`;
+ requestAnimationFrame(()=>{reviewTimeline(document.getElementById("rvz"));examSpark(document.getElementById("exz"));ratingScatter(document.getElementById("rtz"))});
+}
+HK.on(render);
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,120)});
+}
+</script>
+</body></html>

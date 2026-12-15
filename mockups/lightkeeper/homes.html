@@ -41,15 +41,15 @@ header p{color:var(--mut);max-width:70ch;margin:12px 0 0}
 @media(max-width:900px){.rec,.idea{grid-template-columns:1fr}.pc{grid-template-columns:1fr}}
 </style></head><body>
 <div class="wrap">
- <header><h1>Five ideas for Home</h1>
+ <header><h1>Ideas for Home</h1>
   <p>Five different ways to open the hub, each a working page that fits a laptop screen with no scrolling. Every one has the same content: one next step with its reason and two "Or" options, galaxy progress, the weekly target, core and exam skills, the ratings check, Nearly there, the Story mode switch, Tools, and a way into every part of the hub.</p></header>
 
  <section class="rec" aria-labelledby="recH">
-  <a href="home-5.html"><img src="img/homes/home-5.jpg" alt="Telescope and logbook concept"></a>
-  <div><span class="k">My recommendation</span><h2 id="recH">5 · Telescope and logbook</h2>
-   <p style="margin:0;color:var(--mut)">It's the one that feels most like a place rather than a dashboard, and it still leads with a single next step. It also gives the ratings check a personal voice.</p>
-   <ul><li>From 4, add the "Plan complete" finish line, so doing all three steps feels like a goal.</li><li>From 2, the eyepiece could later show the real map zoomed in on the star, instead of a painting.</li><li>If the bookmark tabs test badly with students, swap in 1's dock.</li></ul>
-   <a class="btn" href="home-5.html">Open idea 5</a></div>
+  <a href="home-6.html"><img src="img/homes/home-6.jpg" alt="Bento over your galaxy concept"></a>
+  <div><span class="k">New, from your feedback · current front-runner</span><h2 id="recH">6 · Bento over your galaxy</h2>
+   <p style="margin:0;color:var(--mut)">Idea 3's tiles float over the student's own galaxy, which shows only the parts they've lit. Each tile now has a proper chart instead of a list.</p>
+   <ul><li>Galaxy map: a ring split by topic, each segment filling as its stars light, with a named key</li><li>Strengths and weak spots: the 3 best and 3 worst stars by results, with the Bright line at 70%</li><li>Review next: a two-week calendar of stars coming due, with fading ones marked now</li><li>Simulations as score dials, a past-paper trend line, a core skills radar, and a ratings check chart (your rating against your results)</li></ul>
+   <p style="margin:0 0 14px;color:var(--mut)">It also tries your companion idea: <b>Vega</b>, the observatory's guide. It explains why this is the next step and hands over to the step after. It only appears in story mode, and the Guide switch on the card turns it off.</p><a class="btn" href="home-6.html">Open with the guide</a> <a class="btn q" href="home-6.html?guide=off">Without the guide</a></div>
  </section>
 
  <div class="same" aria-label="What every idea does">
@@ -69,6 +69,9 @@ header p{color:var(--mut);max-width:70ch;margin:12px 0 0}
 <script>
 {
 const I=[
+ {n:6,t:"Bento over your galaxy",d:"Built from your feedback on idea 3: glass tiles over the student's own lit galaxy, each tile a chart rather than a list.",
+  p:["The galaxy stays the goal: only their own lit version shows","Every tile is an infographic you can read in a second","All the information is visible with no scrolling"],
+  c:["Nine tiles is a lot, so the next step must stay the clear lead","The charts need careful checking on the cheapest Chromebooks","The ratings chart needs a one-line explainer the first time"]},
  {n:1,t:"Launchpad",d:"One large next-step card in the middle of your own lit galaxy. Status sits in two slim side columns, and every part of the hub is in a dock along the bottom.",
   p:["The clearest \"do this now\" of the five","Everything is visible at a glance","Calm, and the easiest to build from today's Home"],
   c:["The closest to an ordinary dashboard","The galaxy is only wallpaper","The side columns are tight at 1180 px"]},
@@ -84,10 +87,10 @@ const I=[
  {n:5,t:"Telescope and logbook",d:"An eyepiece shows your target, with two finder scopes as the Or options. A paper logbook holds the week's tallies, skill dials and handwritten notes to self, and coloured bookmark tabs lead to each part of the hub.",
   p:["The most distinctive and crafted of the five","The metaphor suits the Observatory and physics","Notes to self make the ratings check personal","One clear focal point"],
   c:["The paper logbook breaks the dark theme, so it needs care","Bookmark tabs on the edge are unusual","Handwriting is harder to read for some students"]}];
-document.getElementById("ideas").innerHTML=I.map(x=>`<article class="idea ${x.n===5?"pick":""}"><a class="shot" href="home-${x.n}.html"><img src="img/homes/home-${x.n}.jpg" alt="Idea ${x.n}: ${x.t}" loading="lazy"></a>
- <div><span class="n">Idea ${x.n}${x.n===5?" · recommended":""}</span><h3>${x.t}</h3><p class="d">${x.d}</p>
+document.getElementById("ideas").innerHTML=I.map(x=>`<article class="idea ${x.n===6?"pick":""}"><a class="shot" href="home-${x.n}.html"><img src="img/homes/home-${x.n}.jpg" alt="Idea ${x.n}: ${x.t}" loading="lazy"></a>
+ <div><span class="n">Idea ${x.n}${x.n===6?" · front-runner":""}</span><h3>${x.t}</h3><p class="d">${x.d}</p>
  <div class="pc"><div class="p"><b>Pros</b><ul>${x.p.map(s=>`<li>${s}</li>`).join("")}</ul></div><div class="c"><b>Cons</b><ul>${x.c.map(s=>`<li>${s}</li>`).join("")}</ul></div></div>
- <div class="go"><a class="btn${x.n===5?"":" q"}" href="home-${x.n}.html">Open idea ${x.n}</a><a class="btn q" href="home-${x.n}.html?story=off">Story off</a></div></div></article>`).join("");
+ <div class="go"><a class="btn${x.n===6?"":" q"}" href="home-${x.n}.html">Open idea ${x.n}</a><a class="btn q" href="home-${x.n}.html?story=off">Story off</a></div></div></article>`).join("");
 }
 </script>
 </body></html>

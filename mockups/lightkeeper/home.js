@@ -15,7 +15,8 @@ const TOPICS=[
 TOPICS.forEach((t,i)=>{t.i=i+1;t.hue=`var(--arm${i+1})`});
 const S=window.LK_STARS.map(s=>{const ps=s.pts.map(pt),ts=ps.map(ptTier);
  const stage=ts.every(x=>x==null)?0:ts.some(x=>x==null||x===1)?1:ts.every(x=>x===3)?3:2;
- return Object.assign({},s,{stage,fading:stage>=2&&ps.some(ptDue)})});
+ const ev=ps.filter(p=>p.ev!=null),nx=ev.filter(p=>p.next!=null).map(p=>p.next),rs=ps.filter(p=>p.r).map(p=>({r:2,a:3,g:4})[p.r]);
+ return Object.assign({},s,{stage,fading:stage>=2&&ps.some(ptDue),ev:ev.length?Math.round(ev.reduce((a,p)=>a+p.ev,0)/ev.length):null,next:nx.length?Math.min(...nx):null,lv:rs.length?Math.round(rs.reduce((a,b)=>a+b,0)/rs.length):null})});
 TOPICS.forEach(t=>{const ss=S.filter(s=>s.t===t.i);t.total=ss.length;t.lit=ss.filter(s=>s.stage>=2).length;t.bright=ss.filter(s=>s.stage===3).length;t.stars=ss});
 
 let STORY=true;try{STORY=localStorage.getItem("lk-game")!=="off"}catch(e){}
@@ -68,7 +69,7 @@ const step=i=>{const s=STEPS[Q[i]];const tp=s.t?TOPICS[s.t-1]:null;return Object
 const ors=()=>[step(1),step(2)];
 function pick(i){const x=Q.splice(i,1)[0];Q.unshift(x);fire()}
 function finish(){const s=step(0);Q.push(Q.shift());HK.done=(HK.done||0)+1;if(HK.done===1)WEEK[5][1]=3;
- toast(`<b>${esc(s.result)}</b> · ${esc(s.res)}. Next: ${esc(step(0).title)}`);fire()}
+ toast(window.HK&&HK.finishMsg?HK.finishMsg(s,step(0)):`<b>${esc(s.result)}</b> · ${esc(s.res)}. Next: ${esc(step(0).title)}`);fire()}
 
 /* ---- the rest of Home's data ---- */
 const SK=[{k:"eq",n:"Using equations",v:82},{k:"units",n:"Units and prefixes",v:74},{k:"form",n:"Standard form",v:66},{k:"prac",n:"Practical skills",v:58},{k:"graph",n:"Graphs",v:41}];
@@ -143,5 +144,5 @@ window.HK={topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,
 
 /* review aid: jump between the five ideas and back to the comparison page */
 (function(){const cur=(location.pathname.match(/home-(\d)\.html/)||[])[1];const n=document.createElement("nav");n.className="idea-nav";n.setAttribute("aria-label","Home ideas");
- n.innerHTML=`<span class="lbl">Mock-up review:</span><a href="homes.html">All five ideas</a>${[1,2,3,4,5].map(i=>`<a href="home-${i}.html${HK.story?"":"?story=off"}" ${String(i)===cur?'aria-current="page"':""} title="Idea ${i}">Idea ${i}</a>`).join("")}`;
+ n.innerHTML=`<span class="lbl">Mock-up review:</span><a href="homes.html">All ideas</a>${[1,2,3,4,5,6].map(i=>`<a href="home-${i}.html${window.HK.story?"":"?story=off"}" ${String(i)===cur?'aria-current="page"':""} title="Idea ${i}">Idea ${i}</a>`).join("")}`;
  document.body.appendChild(n)})();
