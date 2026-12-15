@@ -88,27 +88,28 @@ const CHECKY=k=>k==="check"||k==="review"||k==="rate";
 /* Build a session of `mins` minutes. Rules (see the design note):
    - open with any delayed checks (retrieval after a gap), then follow the priority ladder;
    - interleave: never two steps from the same topic in a row, and avoid two of the same kind in a row;
-   - after two checks in a row, the next step is learning (a fix, a worked example, a simulation) or stretch, so sessions aren't all quizzes;
+   - after up to three quick checks, the next step is learning (a fix, a worked example, a simulation) or stretch, so sessions aren't all quizzes;
    - a 5 min break after about 25 min of work (none in sessions under 35 min);
-   - plan about 90% of the time and end with a 2 min finish line, so overruns don't break the plan. */
+   - keep about 5% spare for the finish line (at least 2 min), so overruns don't break the plan. */
 function build(mins,opt={}){
  const skip=opt.skip||new Set(),first=opt.first||[];
- const wrap=mins>=15?2:1;
- const work=Math.max(4,Math.round((mins-wrap)*(mins>=30?.92:1)));
+ const wrap=mins>=30?Math.max(2,Math.round(mins*.05)):mins>=15?2:1;
+ const work=Math.max(4,mins-wrap);
  let cand=[...first,...POOL.filter(x=>!skip.has(x.id)&&!first.includes(x))].filter((x,i,a)=>a.indexOf(x)===i);
  cand.sort((a,b)=>(first.includes(b)-first.includes(a))||a.r-b.r);
  const seq=[];let t=0,since=0,last=null,run=0;
  for(let guard=0;guard<30;guard++){
   const left=work-t;if(left<3)break;
-  const needBreak=mins>=35&&since>=BREAK_AFTER-6;
+  const needBreak=mins>=35&&since>=BREAK_AFTER-6&&left>=BREAK+6;
   const room=needBreak?left-BREAK:left;
   const fits=cand.filter(x=>x.m<=room);
   const el=fits.filter(x=>!last||x.t!==last.t);
-  let pick=el.find(x=>x.r===1)||(run>=2&&el.find(x=>!CHECKY(x.k)))||el.find(x=>!last||x.k!==last.k)||el[0]||fits[0];
+  let pick=el.find(x=>x.r===1)||(run>=3&&el.find(x=>!CHECKY(x.k)))||el.find(x=>!last||x.k!==last.k)||el[0]||fits[0];
   if(!pick){if(room>=3){pick=Object.assign({},MIX,{m:Math.min(room,MIX.m+ (room>6?2:0))})}else break}
   if(needBreak&&room>=3){seq.push({k:"brk",m:BREAK});t+=BREAK;since=0}
   seq.push(Object.assign({},pick));t+=pick.m;since+=pick.m;last=pick;run=CHECKY(pick.k)?run+1:0;cand=cand.filter(x=>x!==pick);
   if(pick.id==="mix")break}
+ if(work-t>=3&&!seq.some(x=>x.id==="mix")){const m=Object.assign({},MIX,{m:work-t});seq.push(m);t+=m.m}
  /* spare minutes go to the finish line, never a dangling break */
  while(seq.length&&seq[seq.length-1].k==="brk"){t-=seq.pop().m}
  seq.push({k:"wrap",m:mins-t});
@@ -150,49 +151,42 @@ function render(){document.body.classList.toggle("plain",!HK.story);
  if(VIEW==="week")requestAnimationFrame(()=>{const g=$(".wk-cols");if(g)g.scrollTop=0})}
 
 /* ---- Today's session ---- */
-const CHOICES=[10,20,30,45,60,90];
+const CHOICES=[15,30,45,60,90];
 function startAt(len){const np=nextPhys()[0],slot=np&&np.d===NOWD?np:null;return slot&&len===slot.len?slot.s:Math.ceil(NOWM/5)*5}
+/* what the student sees: quick checks next to each other become one row */
+function rows(seq){const out=[];seq.forEach(s=>{const L=out[out.length-1];
+ if(CHECKY(s.k)&&L&&L.checks)L.items.push(s),L.m+=s.m;else out.push(CHECKY(s.k)?{checks:1,items:[s],at:s.at,m:s.m}:Object.assign({},s))});return out}
 function sessionView(){
  const np=nextPhys()[0],slot=np&&np.d===NOWD?np:null;
  const len=LEN||(slot?slot.len:30);
- const seq=build(len,{skip:SKIP}),t0=startAt(len);
- const acts=seq.filter(s=>s.k!=="brk"&&s.k!=="wrap"),topics=new Set(acts.map(s=>s.t).filter(t=>t>=0)).size,bk=booked(seq);
+ const seq=build(len,{skip:SKIP}),t0=startAt(len),R=rows(seq);
+ const relight=seq.filter(s=>s.k==="check"&&s.star).length,rescue=seq.filter(s=>s.k==="review").length,bk=booked(seq);
  const nxt=nextPhys().find(b=>b.d>NOWD);
- return `<section class="ses-ask glass">
+ const gain=[relight?`${relight} to ${HK.story?"relight":"confirm"}`:"",rescue?`${rescue} to ${HK.story?"rescue":"review"}`:""].filter(Boolean).join(" · ");
+ return `<section class="ses-ask">
    <h1>How long have you got?</h1>
    <div class="lens" role="group" aria-label="Session length">${CHOICES.map(c=>`<button class="lenb" aria-pressed="${c===len}" data-pl="len" data-m="${c}">${dur(c)}</button>`).join("")}
     <label class="lenin" title="Type any length, for example 40"><input id="lenIn" inputmode="numeric" value="${CHOICES.includes(len)?"":len}" placeholder="Other" aria-label="Other length in minutes"><span>min</span></label></div>
   </section>
-  <section class="ses-line" aria-label="Session timeline">${seq.map((s,i)=>`<span class="seg-k k-${s.k}" style="flex:${s.m}" title="${esc(s.k==="brk"?"Break":s.k==="wrap"?"Finish line":itemTitle(s))} · ${s.m} min">${s.m>=4?ic(KIND[s.k].ic,16):""}</span>`).join("")}
-   <span class="ticks">${ticks(t0,len)}</span></section>
   <section class="ses-body">
-   <ol class="steps ${seq.length>8?"dense":""}">${seq.map((s,i)=>stepRow(s,t0)).join("")}</ol>
+   <ol class="steps glass">${R.map(r=>stepRow(r,t0)).join("")}</ol>
    <aside class="fin-card glass">
-    <span class="tag" style="color:var(--k-wrap)">${ic("gem",18)}Finish line</span>
-    <div class="fin-big">${acts.length}<small> steps · ${topics} topic${topics===1?"":"s"} mixed</small></div>
-    <ul class="fin-list">
-     ${finLines(acts)}
-     ${bk.length?`<li>${ic("clock",20)}<span>Books ${bk.length} delayed check${bk.length>1?"s":""} for ${nxt?`<b>${DAYS[nxt.d]} ${hm(nxt.s)}</b>`:"your next session"}</span></li>`:""}
-    </ul>
-    <button class="btn main big" data-pl="start">${ic("go",22)}Start ${dur(len)}</button>
+    <span class="fin-t">${hm(t0)} to ${hm(t0+len)}</span>
+    ${gain?`<span class="fin-g">${gain}</span>`:""}
+    <button class="btn main big" data-pl="start">${ic("go",22)}Start</button>
     <button class="linkbtn why" data-pl="why">Why this order?</button>
    </aside>
   </section>`}
-/* timeline labels on whole quarter or half hours */
-function ticks(t0,len){const st=len<=60?15:30,out=[`<i style="left:0">${hm(t0)}</i>`];
- for(let m=Math.ceil((t0+1)/st)*st;m<t0+len-st*.6;m+=st)if(m-t0>st*.6)out.push(`<i style="left:${(m-t0)/len*100}%">${hm(m)}</i>`);
- out.push(`<i style="left:100%">${hm(t0+len)}</i>`);return out.join("")}
-function finLines(acts){const L=[...acts.filter(s=>s.k==="check"&&s.star).map(s=>`<li>${stIcon(2,20)}<span>${HK.story?"Can relight":"Can confirm"} <b>${esc(s.n)}</b></span></li>`),
- ...acts.filter(s=>s.k==="review").map(s=>`<li>${stIcon(2,20,true)}<span>${HK.story?"Rescue":"Review"} <b>${esc(s.n)}</b></span></li>`),
- ...acts.filter(s=>s.k==="learn"||s.k==="stretch").map(s=>`<li>${ic(KIND[s.k].ic,20)}<span>${esc(s.act)}: <b>${esc(s.n)}</b></span></li>`)];
- return L.length>5?L.slice(0,4).join("")+`<li class="mut">${ic("go",20)}<span>and ${L.length-4} more</span></li>`:L.join("")}
-function stepRow(s,t0){const K=KIND[s.k],at=hm(t0+s.at);
- if(s.k==="brk")return `<li class="step brk"><span class="when">${at}</span><span class="kd" style="--kc:${K.c}">${ic(K.ic,18)}Break</span><b class="ttl">Break</b><span class="mins">${s.m} min</span></li>`;
- if(s.k==="wrap")return `<li class="step wrap"><span class="when">${at}</span><span class="kd" style="--kc:${K.c}">${ic(K.ic,18)}Finish</span><b class="ttl">Finish line</b><span class="why mut">Quick re-rate, then your next checks are booked</span><span class="mins">${s.m} min</span></li>`;
- return `<li class="step"><span class="when">${at}</span><span class="kd" style="--kc:${K.c}">${ic(K.ic,18)}${esc(s.act)}</span>
-  <b class="ttl">${esc(itemTitle(s))}</b><span class="tp">${s.t>0?`<i style="background:${TOPICS[s.t-1].hue}"></i>`:""}${esc(topicName(s.t))}</span>
-  <span class="why mut">${esc(s.why)}</span><span class="mins">${s.m} min</span>
-  ${s.id&&s.id!=="mix"?`<button class="icon quiet sw" data-pl="swap" data-id="${s.id}" title="Swap for something else" aria-label="Swap ${esc(s.n)} for something else">${ic("swap",18)}</button>`:"<span></span>"}</li>`}
+function stepRow(r,t0){const at=hm(t0+r.at);
+ if(r.checks){const n=r.items.length,K=KIND[r.items.some(x=>x.k==="review")?"review":r.items[0].k];
+  return `<li class="step" title="${esc(r.items.map(x=>`${x.act}: ${x.n} (${x.m} min)`).join("\n"))}"><span class="when">${at}</span><span class="ico" style="color:${K.c}">${ic(K.ic,20)}</span>
+   <span class="ttl"><b>${n>1?`${n} quick checks`:esc(r.items[0].act)}</b><span class="sub">${r.items.map(x=>esc(x.n)).join(" · ")}</span></span><span class="mins">${r.m} min</span><span></span></li>`}
+ const K=KIND[r.k];
+ if(r.k==="brk")return `<li class="step brk"><span class="when">${at}</span><span class="ico">${ic(K.ic,20)}</span><span class="ttl"><b>Break</b></span><span class="mins">${r.m} min</span><span></span></li>`;
+ if(r.k==="wrap")return `<li class="step"><span class="when">${at}</span><span class="ico" style="color:${K.c}">${ic(K.ic,20)}</span><span class="ttl"><b>Finish line</b></span><span class="mins">${r.m} min</span><span></span></li>`;
+ return `<li class="step" title="${esc(r.why)}"><span class="when">${at}</span><span class="ico" style="color:${K.c}">${ic(K.ic,20)}</span>
+  <span class="ttl"><b>${esc(r.act)}</b><span class="sub">${esc(itemTitle(r))}</span></span><span class="mins">${r.m} min</span>
+  <button class="icon quiet sw" data-pl="swap" data-id="${r.id}" title="Swap for something else" aria-label="Swap ${esc(r.n)} for something else">${ic("swap",18)}</button></li>`}
 
 /* run mode: the session bar the student works through */
 let TICK=0;
@@ -211,10 +205,10 @@ function runView(){const s=RUN.seq[RUN.i],K=KIND[s.k],spent=RUN.seq.slice(0,RUN.
    <div class="rerate">${RUN.results.filter(r=>r.s.star&&r.done).slice(0,4).map(r=>`<div class="rr"><span>${esc(r.s.n)}</span><span class="rates" role="radiogroup">${[1,2,3,4,5].map(v=>`<button role="radio" aria-checked="${v===4}" data-pl="rate" class="conf-${{1:"r",2:"r",3:"a",4:"g",5:"g"}[v]}">${v}</button>`).join("")}</span></div>`).join("")||`<p class="mut">Nothing to re-rate this time.</p>`}</div>
    <div class="row"><button class="btn done big" data-pl="next" data-done="1">${ic("check",22)}Finish session</button></div>`
  :`<span class="tag" style="color:${K.c}">${ic(K.ic,18)}${esc(s.act)} · ${esc(topicName(s.t))}</span><h2>${esc(itemTitle(s))}</h2><p class="mut big-p">${esc(s.why)}</p>
-   <div class="actbox"><span class="mut">The ${esc(s.act.toLowerCase())} opens here in the real hub.</span><button class="btn" data-pl="demo-res">${ic("check",20)}Show a made-up result</button><span id="dres" class="dres"></span></div>
+   <div class="actbox"><span class="mut">The ${esc(s.act.toLowerCase())} opens here in the real hub.</span><button class="linkbtn" data-pl="demo-res">Show a made-up result</button><span id="dres" class="dres"></span></div>
    <div class="row"><button class="btn done big" data-pl="next" data-done="1">${ic("check",22)}Done</button><button class="btn quiet" data-pl="next" data-done="0">Skip</button></div>`;
  return `<section class="run">
-  <div class="run-line">${RUN.seq.map((x,i)=>`<span class="seg-k k-${x.k} ${i<RUN.i?"past":i===RUN.i?"now":""}" style="flex:${x.m}" title="${esc(x.k==="brk"?"Break":x.k==="wrap"?"Finish line":itemTitle(x))}">${x.m>=4?ic(KIND[x.k].ic,16):""}</span>`).join("")}</div>
+  <div class="run-line">${RUN.seq.map((x,i)=>`<span class="seg-k ${x.k==="brk"?"k-brk":""} ${i<RUN.i?"past":i===RUN.i?"now":""}" style="flex:${x.m}" title="${esc(x.k==="brk"?"Break":x.k==="wrap"?"Finish line":itemTitle(x))}"></span>`).join("")}</div>
   <div class="run-body">
    <div class="run-card glass">${body}</div>
    <aside class="run-side glass">
@@ -260,15 +254,14 @@ function weekView(){const wd=addDays(WEEK0,WK*7),ch=chain();
      <b class="big-n">${weeksTo(parseISO(nx.d))} weeks</b><span class="mut">${esc(nx.p)} · ${fmtD(parseISO(nx.d))}</span></div>
     <div class="glass side-card"><span class="tag" style="color:var(--main)">${ic("conf",18)}This week</span>
      <ul class="tot">${SJ.filter(s=>ST.targets[s.k]).map(s=>{const p=planned(s.k),t=ST.targets[s.k];return `<li><span class="sjdot" style="background:var(--sj-${s.k})"></span><span class="ell">${s.n}</span><span class="nowrap"><b class="${p<t?"under":""}">${dur(p)}</b><span class="mut"> / ${dur(t)}</span></span></li>`}).join("")}</ul>
-     <span class="cap">${dur(blocks.reduce((a,b)=>a+b.len,0))} planned · ${dur(freeMins())} free</span></div>
+</div>
    </aside></section>`}
 const pct=m=>(m-H0)/(H1-H0)*100;
 function blockHTML(b,seq){const S=sj(b.sj),st=statusOf(b),past=isPast(b),phys=b.sj==="phys";
  const steps=seq?seq.filter(s=>s.k!=="brk"&&s.k!=="wrap"):null;
- const short=b.len<60;
- const sub=st==="done"?`${ic("check",14)}${short?"":"Done"}`:st==="missed"?`${ic("close",14)}${short?"":"Missed"}`:phys&&steps?`${steps.length} steps`:dur(b.len);
- return `<button class="blk sj-${b.sj} ${st||""} ${past&&!st?"past":""} ${short?"short":""}" style="top:${pct(b.s)}%;height:${pct(b.s+b.len)-pct(b.s)}%" data-pl="edit" data-id="${b.id}" title="${S.n} · ${hm(b.s)} to ${hm(b.s+b.len)}${st==="done"?" · Done":st==="missed"?" · Missed":""}">
-  <b>${phys?stIcon(2,14)+" ":""}${S.s}</b><span>${short?"":hm(b.s)+" · "}${sub}</span></button>`}
+ const tip=`${S.n} · ${hm(b.s)} to ${hm(b.s+b.len)}${st==="done"?" · Done":st==="missed"?" · Missed":phys&&steps?` · ${steps.length} steps planned`:""}`;
+ return `<button class="blk sj-${b.sj} ${st||""} ${past&&!st?"past":""}" style="top:${pct(b.s)}%;height:${pct(b.s+b.len)-pct(b.s)}%" data-pl="edit" data-id="${b.id}" title="${tip}">
+  <b>${phys?stIcon(2,14):""}${S.s}${st==="done"?ic("check",14):st==="missed"?ic("close",14):""}</b></button>`}
 
 /* the one block editor (opens from the timetable, both for new and existing blocks) */
 let ED=null;
