@@ -33,7 +33,8 @@ const stage=s=>{if(HOST)return HOST.stageOf(s);const ts=s.pts.map(ptById).map(pt
 const fading=s=>stage(s)>=2&&s.pts.map(ptById).some(ptDue);
 let GAME=true;try{GAME=localStorage.getItem("lk-game")!=="off"}catch(e){}
 const STN=GAME?["Glimmer","Protostar","Young star","Bright star"]:["Not started","Started","Secure","Exam-ready"];
-const nav=h=>{try{if(HOST){HOST.location.hash=h;return}}catch(e){}location.hash=h};
+/* set the dashboard's hash from inside its own realm: the artifact viewer blocks a child frame from navigating its parent */
+const nav=h=>{try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
 
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),tip=document.getElementById("tip");
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,IW=1344,IH=756,RS=3840/1344,CORE=[672,368];
@@ -113,8 +114,8 @@ function draw(now){
  if(GAME)SUBS.forEach(sb=>{sb.hit=null;if(!sb.done)return;const T=TOP[sb.t-1],ns=T.nodes.filter(n=>n.s.sub===sb.n),m=ns[Math.floor(ns.length/2)],side=(SUBS.indexOf(sb)%2?1:-1),nx=-Math.sin(m.a)*side,ny=Math.cos(m.a)*side,wx=m.x+nx*30,wy=m.y+ny*30,[x,y]=SC(wx,wy);
   /* a small glint, not the picture: real objects are far too small to see at galaxy scale; the picture lives on its card */
   const r=5*k,sp=r*2.2;ctx.save();ctx.translate(x,y);const h=ctx.createRadialGradient(0,0,0,0,0,r*2.4);h.addColorStop(0,"rgba(255,236,170,.6)");h.addColorStop(1,"rgba(255,236,170,0)");ctx.fillStyle=h;ctx.beginPath();ctx.arc(0,0,r*2.4,0,7);ctx.fill();
-  /* four-point sparkle, tapered: reads as a glint, not a star or a mark */
-  ctx.fillStyle="rgba(255,226,140,.95)";ctx.beginPath();for(let i=0;i<8;i++){const a=(i+1)*Math.PI/4,l=i%2?r*.38:sp;ctx.lineTo(Math.cos(a)*l,Math.sin(a)*l)}ctx.closePath();ctx.fill();ctx.restore();sb.hit=[x,y,Math.max(18,r*2.2)]});
+  /* no spikes: diffraction spikes come from the telescope, so only stars carry them, all one way. A discovery is a gold orb in a thin gold ring */
+  ctx.fillStyle="rgba(255,236,170,.95)";ctx.beginPath();ctx.arc(0,0,r*.55,0,7);ctx.fill();ctx.strokeStyle="rgba(255,226,140,.9)";ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(0,0,r*1.5,0,7);ctx.stroke();ctx.restore();sb.hit=[x,y,Math.max(18,r*2.2)]});
  TOP.forEach((T,i)=>{const L=T.L;
   T.nodes.forEach(n=>{n.vis=n.j<=L+1;if(!n.vis)return;const [x,y]=SC(n.x,n.y);n.sx=x;n.sy=y;drawStar(n,x,y,k,T.c)});
   /* a warm glow deeper in the dark marks where the arm continues */
