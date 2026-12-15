@@ -42,16 +42,18 @@ header p{color:var(--mut);max-width:70ch;margin:12px 0 0}
 </style></head><body>
 <div class="wrap">
  <header><h1>Ideas for Home</h1>
-  <p>Five different ways to open the hub, each a working page that fits a laptop screen with no scrolling. Every one has the same content: one next step with its reason and two "Or" options, galaxy progress, the weekly target, core and exam skills, the ratings check, Nearly there, the Story mode switch, Tools, and a way into every part of the hub.</p></header>
+  <p>Different ways to open the hub, each a working page that fits a laptop screen with no scrolling. Every one has the same content: one next step with its reason and two "Or" options, galaxy progress, the weekly target, core and exam skills, the ratings check, Nearly there, the Story mode switch, Tools, and a way into every part of the hub.</p></header>
 
  <section class="rec" aria-labelledby="recH">
-  <a href="home-6.html"><img src="img/homes/home-6.jpg" alt="Bento over your galaxy concept"></a>
-  <div><span class="k">New, from your feedback · current front-runner</span><h2 id="recH">6 · Bento over your galaxy</h2>
-   <p style="margin:0;color:var(--mut)">Idea 3's tiles float over the student's own galaxy, which shows only the parts they've lit. Each tile now has a proper chart instead of a list.</p>
-   <ul><li>Galaxy map: a ring split by topic, each segment filling as its stars light, with a named key</li><li>Strengths and weak spots: the 3 best and 3 worst stars by results, with the Bright line at 70%</li><li>Review next: a two-week calendar of stars coming due, with fading ones marked now</li><li>Simulations as score dials, a past-paper trend line, a core skills radar, and a ratings check chart (your rating against your results)</li></ul>
-   <p style="margin:0 0 14px;color:var(--mut)">It also tries your companion idea: <b>Vega</b>, the observatory's guide. It explains why this is the next step and hands over to the step after. It only appears in story mode, and the Guide switch on the card turns it off.</p><a class="btn" href="home-6.html">Open with the guide</a> <a class="btn q" href="home-6.html?guide=off">Without the guide</a></div>
+  <a href="home-6e.html"><img src="img/homes/home-6e.jpg" alt="Idea 6E: tabbed info panel"></a>
+  <div><span class="k">New · five tidier versions of idea 6 · my pick</span><h2 id="recH">6E · Tabbed info panel</h2>
+   <p style="margin:0;color:var(--mut)">Your split: the left side says what to do now (the next step, its reason and the Or options, then up to 3 things that need you). The right panel holds the key information as charts, split into three tabs so only two or three show at once.</p>
+   <ul><li><b>Progress:</b> galaxy ring by topic, this week's target, the review calendar</li><li><b>Practice:</b> simulation dials, past-paper trend, ratings check</li><li><b>Skills:</b> strongest and weakest stars, core skills radar</li></ul>
+   <p style="margin:0 0 14px;color:var(--mut)">Why this one: the charts are visible without opening anything, but never all nine at once, so it stays calm. The tab is remembered between visits.</p><a class="btn" href="home-6e.html">Open 6E</a> <a class="btn q" href="home-6e.html?story=off">Story off</a></div>
  </section>
-
+ <h2 style="margin:0 0 14px">Five versions of the tidier idea 6</h2>
+ <div class="ideas" id="ideas6" style="margin-bottom:34px"></div>
+ <h2 style="margin:0 0 14px">Earlier ideas</h2>
  <div class="same" aria-label="What every idea does">
   <span>No forced scroll at 1180, 1280 and 1470 px</span><span>No sidebar</span><span>Story mode on and off</span><span>Start, Or and Tools all clickable</span><span>Made-up student: Alex, 38 of 65 stars lit</span>
  </div>
@@ -87,10 +89,30 @@ const I=[
  {n:5,t:"Telescope and logbook",d:"An eyepiece shows your target, with two finder scopes as the Or options. A paper logbook holds the week's tallies, skill dials and handwritten notes to self, and coloured bookmark tabs lead to each part of the hub.",
   p:["The most distinctive and crafted of the five","The metaphor suits the Observatory and physics","Notes to self make the ratings check personal","One clear focal point"],
   c:["The paper logbook breaks the dark theme, so it needs care","Bookmark tabs on the edge are unusual","Handwriting is harder to read for some students"]}];
-document.getElementById("ideas").innerHTML=I.map(x=>`<article class="idea ${x.n===6?"pick":""}"><a class="shot" href="home-${x.n}.html"><img src="img/homes/home-${x.n}.jpg" alt="Idea ${x.n}: ${x.t}" loading="lazy"></a>
- <div><span class="n">Idea ${x.n}${x.n===6?" · front-runner":""}</span><h3>${x.t}</h3><p class="d">${x.d}</p>
+const I6=[
+ {n:"6a",t:"Split with a glance panel",d:"Main window: what to do now. Right panel: eight one-line headlines, each with a tiny chart. Click a headline and its full chart takes over the main window until you close it.",
+  p:["The calmest: one tiny visual per headline","Exactly the split you described","Full charts are only ever one click away"],
+  c:["The charts are hidden until you click","Opening a chart hides the next step for a moment"]},
+ {n:"6b",t:"Gauges along the bottom",d:"The next step and three 'Needs you' cards sit in the middle of the galaxy. Eight gauges run along the bottom, and places sit in a slim rail on the right. A gauge slides its chart up over the middle.",
+  p:["Feels like a cockpit: the gauges read at a glance","The most galaxy left showing","Places always in the same spot"],
+  c:["Eight small tiles in a row is tight at 1180 px","The rail of places is unusual"]},
+ {n:"6c",t:"Vega leads",d:"Vega opens with a one-line summary of where you are, then the next step, then three smaller 'when you're ready' jobs. A left panel groups the headlines under Progress, Practice and Skills; opening one lets Vega explain the chart.",
+  p:["The most personal: it reads like a guide talking to you","The grouping makes the headlines easier to scan","Each chart comes with one line on what it means"],
+  c:["Leans hardest on the companion; with the guide off it is close to 6A","More words on the page"]},
+ {n:"6d",t:"Glance ribbon",d:"A ribbon of eight headlines with mini charts runs under the top bar. The next step and 'Needs you' sit low on the page so the student's galaxy fills the middle. A headline opens its chart in a floating window.",
+  p:["The galaxy gets the most room: the page feels like their sky","Status is one glance along a single line","The floating chart keeps the next step in view behind it"],
+  c:["The mini charts drop out below 1300 px wide","The middle is empty until more stars are lit"]},
+ {n:"6e",t:"Tabbed info panel",d:"What to do now on the left. A right panel with Progress, Practice and Skills tabs shows two or three full charts at once, with no click to open.",
+  p:["Real infographics visible straight away","Never more than three charts at once, so it stays calm","Works well with story off"],
+  c:["Students must find the other two tabs","The panel is fixed width, so the next step has a little less room"]}];
+document.getElementById("ideas6").innerHTML=I6.map(x=>`<article class="idea ${x.n==="6e"?"pick":""}"><a class="shot" href="home-${x.n}.html"><img src="img/homes/home-${x.n}.jpg" alt="Idea ${x.n.toUpperCase()}: ${x.t}" loading="lazy"></a>
+ <div><span class="n">Idea ${x.n.toUpperCase()}${x.n==="6e"?" · my pick":""}</span><h3>${x.t}</h3><p class="d">${x.d}</p>
  <div class="pc"><div class="p"><b>Pros</b><ul>${x.p.map(s=>`<li>${s}</li>`).join("")}</ul></div><div class="c"><b>Cons</b><ul>${x.c.map(s=>`<li>${s}</li>`).join("")}</ul></div></div>
- <div class="go"><a class="btn${x.n===6?"":" q"}" href="home-${x.n}.html">Open idea ${x.n}</a><a class="btn q" href="home-${x.n}.html?story=off">Story off</a></div></div></article>`).join("");
+ <div class="go"><a class="btn${x.n==="6e"?"":" q"}" href="home-${x.n}.html">Open ${x.n.toUpperCase()}</a><a class="btn q" href="home-${x.n}.html?story=off">Story off</a></div></div></article>`).join("");
+document.getElementById("ideas").innerHTML=I.map(x=>`<article class="idea"><a class="shot" href="home-${x.n}.html"><img src="img/homes/home-${x.n}.jpg" alt="Idea ${x.n}: ${x.t}" loading="lazy"></a>
+ <div><span class="n">Idea ${x.n}${x.n===6?" · the busy version":""}</span><h3>${x.t}</h3><p class="d">${x.d}</p>
+ <div class="pc"><div class="p"><b>Pros</b><ul>${x.p.map(s=>`<li>${s}</li>`).join("")}</ul></div><div class="c"><b>Cons</b><ul>${x.c.map(s=>`<li>${s}</li>`).join("")}</ul></div></div>
+ <div class="go"><a class="btn q" href="home-${x.n}.html">Open idea ${x.n}</a><a class="btn q" href="home-${x.n}.html?story=off">Story off</a></div></div></article>`).join("");
 }
 </script>
 </body></html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home idea 6D: Glance ribbon over your galaxy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css">
+<style>
+body{overflow:hidden;background:var(--bg)}
+.page{height:calc(100vh - var(--nav));display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:56px auto minmax(0,1fr) auto auto;gap:12px;padding:0 18px 14px;position:relative}
+.ribbon{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-radius:18px;background:rgba(6,9,24,.8);border:1px solid rgba(160,180,255,.18);backdrop-filter:blur(8px);overflow:hidden}
+.plain .ribbon{background:var(--panel)}
+.chip{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:0 10px;align-items:center;padding:9px 12px;border:0;border-right:1px solid var(--edge);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:58px}
+.chip:last-child{border-right:0}
+.chip:hover{background:rgba(255,255,255,.06)}
+.chip[aria-pressed=true]{background:var(--sel)}
+.chip{grid-template-columns:minmax(0,1fr)}
+.chip .mi{grid-row:3;display:flex;align-items:center;height:30px;margin-top:4px}
+.chip .t{font:800 11px var(--font-head);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .v{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sky{min-height:0}
+.dock{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:end}
+.dock .nx{padding:20px 24px;border-radius:22px;background:rgba(6,9,24,.84);border:1px solid rgba(245,179,1,.45);backdrop-filter:blur(6px)}
+.dock .needs{padding:14px;border-radius:22px;background:rgba(6,9,24,.8);border:1px solid rgba(160,180,255,.18);display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(6px)}
+.plain .dock .nx,.plain .dock .needs{background:var(--panel)}
+.dock .needs h3{font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 2px 4px}
+.dock .need{background:rgba(255,255,255,.04)}
+#pl .places a{flex:1;justify-content:center}
+.places{flex-wrap:nowrap}
+.win{position:absolute;left:50%;top:150px;width:min(880px,calc(100% - 60px));transform:translate(-50%,10px);bottom:86px;border-radius:22px;background:rgba(6,9,24,.95);border:1px solid var(--edge2);box-shadow:0 30px 80px rgba(0,0,0,.6);padding:18px 22px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:5}
+.win.open{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.win{transition:none}}
+.nx-a .or-btn{max-width:230px}
+@media (max-height:720px){.page{gap:9px}.dock .nx{padding:14px 20px}.nx-t{margin:4px 0 6px;font-size:1.9rem}.nx-a{margin-top:10px}.dock .needs{padding:10px;gap:6px}.dock .need{padding:4px 10px}.chip{min-height:50px;padding:6px 10px}.win{top:140px;bottom:76px}}
+@media (max-width:1300px){.chip{grid-template-columns:minmax(0,1fr);padding:7px 10px}.chip .mi{display:none}.chip .v{grid-column:1}.dock{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.nx-a .or-btn:last-child{display:none}}
+</style></head><body>
+<div class="galbg" aria-hidden="true"><iframe src="map.html?bg=1" tabindex="-1" title=""></iframe></div>
+<div class="page"><header class="top6" id="top"></header>
+ <div class="ribbon" id="rib" aria-label="At a glance"></div>
+ <div class="sky"></div>
+ <main class="dock" id="dock" style="max-width:none;margin:0"></main>
+ <div id="pl"></div>
+ <div class="win" id="win" role="dialog" aria-label="Chart"></div></div>
+<script src="data.js"></script><script src="stars.js"></script><script src="home.js"></script><script src="home-charts.js"></script>
+<script>
+{
+let OPEN=null;
+function render(){const {esc}=HK;document.getElementById("top").innerHTML=HKC.head();
+ document.getElementById("rib").innerHTML=HKC.G().map(g=>`<button class="chip" data-gk="${g.k}" aria-pressed="${OPEN===g.k}" title="${esc(g.n)}: ${esc(g.v)}, ${esc(g.d)}"><span class="t">${esc(g.n)}</span><span class="mi">${g.mini}</span><span class="v">${esc(g.v)}</span></button>`).join("");
+ document.getElementById("dock").innerHTML=`${HKC.nextHTML()}<section class="needs"><h3>${HK.story?"Needs you":"Also worth doing"}</h3>${HKC.needsHTML()}</section>`;
+ document.getElementById("pl").outerHTML=`<div id="pl">${HKC.placesHTML()}</div>`;
+ const w=document.getElementById("win");w.classList.toggle("open",!!OPEN);w.innerHTML=OPEN?HKC.chartView(OPEN):"";if(OPEN)requestAnimationFrame(()=>HKC.drawIn(w))}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-gk]");if(g){OPEN=OPEN===g.dataset.gk?null:g.dataset.gk;render();return}if(e.target.closest("[data-hkc=back]")||(OPEN&&!e.target.closest("#win"))){OPEN=null;render()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&OPEN){OPEN=null;render()}});
+HK.on(render);addEventListener("resize",()=>render());
+}
+</script>
+</body></html>

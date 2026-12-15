@@ -119,6 +119,7 @@ document.addEventListener("click",e=>{const sw=e.target.closest(".hk-story");if(
  if(!a)return;const k=a.dataset.hk;e.preventDefault();
  if(k==="start")finish();else if(k==="or")pick(+a.dataset.i);else if(k==="tools")tools();else if(k==="tclose")dr&&dr.classList.remove("open");
  else if(k==="tcalc"||k==="tunits")toast("In the real hub this is the same tool chest as the dashboard.");
+ else if(k==="need"){const r=+a.dataset.or+1,i=Q.findIndex(q=>STEPS[q].rule===r);if(i>=0)pick(i)}
  else if(k==="go")go(a.dataset.d);else if(k==="star")toast(`In the real hub this opens the ${W("star")} <b>${esc((S.find(s=>s.id===a.dataset.s)||{}).n||"")}</b>.`);
  else if(k==="topic")toast(`In the real hub this opens <b>${esc(TOPICS[+a.dataset.t-1].n)}</b> on the ${W("map")}.`);
  else if(k==="more")toast(a.dataset.msg||"In the real hub this opens the full view.")});
@@ -143,6 +144,6 @@ window.HK={topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,
 })();
 
 /* review aid: jump between the five ideas and back to the comparison page */
-(function(){const cur=(location.pathname.match(/home-(\d)\.html/)||[])[1];const n=document.createElement("nav");n.className="idea-nav";n.setAttribute("aria-label","Home ideas");
- n.innerHTML=`<span class="lbl">Mock-up review:</span><a href="homes.html">All ideas</a>${[1,2,3,4,5,6].map(i=>`<a href="home-${i}.html${window.HK.story?"":"?story=off"}" ${String(i)===cur?'aria-current="page"':""} title="Idea ${i}">Idea ${i}</a>`).join("")}`;
+(function(){const cur=(location.pathname.match(/home-(\d[a-e]?)\.html/)||[])[1];const n=document.createElement("nav");n.className="idea-nav";n.setAttribute("aria-label","Home ideas");
+ n.innerHTML=`<span class="lbl">Mock-up review:</span><a href="homes.html">All ideas</a>${["1","2","3","4","5","6","6a","6b","6c","6d","6e"].map(i=>`<a href="home-${i}.html${window.HK.story?"":"?story=off"}" ${i===cur?'aria-current="page"':""}>${i.length>1?i.toUpperCase():"Idea "+i}</a>`).join("")}`;
  document.body.appendChild(n)})();

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home idea 6E: Tabbed info panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css">
+<style>
+body{overflow:hidden;background:var(--bg)}
+.page{height:calc(100vh - var(--nav));display:grid;grid-template-columns:minmax(0,1fr) minmax(440px,42%);grid-template-rows:56px minmax(0,1fr);gap:0 18px;padding:0 18px 16px}
+.top6{grid-column:1/3}
+.lft{display:flex;flex-direction:column;gap:14px;min-height:0;justify-content:space-between}
+.lft .nx{padding:20px 24px;border-radius:22px;background:rgba(6,9,24,.84);border:1px solid rgba(245,179,1,.45);backdrop-filter:blur(6px)}
+.lft .needs{display:flex;flex-direction:column;gap:8px}
+.lft .needs h3{font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0}
+.plain .lft .nx{background:var(--panel)}
+.lft .places{flex-wrap:nowrap}.lft .places a{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:4px;min-height:54px;font-size:12.5px;text-align:center;white-space:nowrap}
+.ipan{border-radius:22px;background:rgba(6,9,24,.86);border:1px solid rgba(160,180,255,.18);backdrop-filter:blur(8px);padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
+.plain .ipan{background:var(--panel)}
+.tabs6{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--edge)}
+.tabs6 button{min-height:44px;border:0;border-radius:10px;background:none;color:var(--mut);font:800 var(--fs-small) var(--font-head);letter-spacing:.03em;cursor:pointer}
+.tabs6 button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.tabs6 button[aria-selected=true]{background:var(--sel);color:#fff}
+.tb{flex:1;min-height:0;display:grid;gap:10px}
+.blk{min-height:0;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--edge)}
+.blk h4{margin:0;display:flex;align-items:baseline;gap:8px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.blk h4 span{margin-left:auto;font:700 13px var(--font-body,inherit);letter-spacing:0;text-transform:none;color:var(--ink)}
+.prog{grid-template-rows:auto minmax(0,1fr)}
+.gx{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.gx svg{width:120px;height:120px}
+.gx .gl>span{grid-template-columns:10px minmax(0,1fr) auto}
+.wkl{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.wkl .wkrow{margin:0}.wkl .wkrow i{width:34px;height:26px;font-size:12px}.wkl .wkrow span{font-size:11px}
+.prac{grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
+.simsx>div{gap:4px 10px!important}
+.skl{grid-template-rows:auto minmax(0,1fr)}
+.skl .cols2{grid-template-columns:1fr;gap:6px}.skl .colh{margin:0}
+.skl .hb .track{margin:2px 0 5px}
+.rd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;flex:1;min-height:0}
+.rd svg{width:100%;height:100%;max-height:220px}
+.skr{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)}.skr b{float:right;color:var(--ink)}
+@media (max-height:720px){.rd{grid-template-columns:110px minmax(0,1fr)}.skr{gap:2px}.lft{gap:10px}.lft .nx{padding:14px 20px}.nx-t{margin:4px 0 6px;font-size:1.9rem}.nx-a{margin-top:10px}.lft .need{padding:4px 10px}.gx{grid-template-columns:96px minmax(0,1fr)}.gx svg{width:96px;height:96px}.gx .gl{font-size:12px;gap:0}.blk{padding:8px 10px}.tabs6 button{min-height:40px}}
+@media (max-width:1300px){.nx-a .or-btn:last-child{display:none}}
+</style></head><body>
+<div class="galbg" aria-hidden="true"><iframe src="map.html?bg=1" tabindex="-1" title=""></iframe></div>
+<div class="page"><header class="top6" id="top"></header><main class="lft" id="main" style="max-width:none;margin:0"></main><aside class="ipan" id="side" aria-label="Your progress"></aside></div>
+<script src="data.js"></script><script src="stars.js"></script><script src="home.js"></script><script src="home-charts.js"></script>
+<script>
+{
+let TAB="progress";try{TAB=localStorage.getItem("lk-home6e-tab")||TAB}catch(e){}
+const TABS=[["progress","Progress"],["practice","Practice"],["skills","Skills"]];
+function body(){const {esc,ic}=HK,st=HK.story,v=HK.weekNow();
+ if(TAB==="progress")return `<div class="tb prog"><div class="blk"><h4>${esc(HK.W("map"))}<span>${HK.lit} of 65 · ${HK.fadingN} ${st?"fading":"to review"}</span></h4><div class="gx">${HKC.galaxyRing()}<div class="gl">${HK.TOPICS.map(t=>`<span data-hk="topic" data-t="${t.i}"><i style="background:${st?t.hue:"var(--info)"}"></i><span>${t.n}</span><b>${t.fog?"not started":t.lit+" of "+t.total}</b></span>`).join("")}</div></div>
+  <div class="wkl"><b style="color:var(--ink)">This week ${v}/3</b><div class="wkrow">${HK.WEEK.map(([w,x],i)=>`<span><i class="${x>=3?"on":i===5?"now":""}">${x>=3?ic("check",14):x+"/3"}</i>${w}</span>`).join("")}</div></div></div>
+  <div class="blk"><h4>Review next<span>next 2 weeks</span></h4><div class="legend"><span><i style="background:var(--fade)"></i>${st?"Fading now":"Overdue"}</span><span><i style="background:var(--info)"></i>Coming due</span></div><div class="viz" data-draw="timeline"></div></div></div>`;
+ if(TAB==="practice")return `<div class="tb prac"><div class="blk"><h4>Simulations<span>${window.LK.sims.filter(s=>s.best!=null).length} of ${window.LK.sims.length} started</span></h4><div class="simsx">${HKC.simGrid()}</div></div>
+  <div class="blk"><h4>Past papers<span>73% last paper</span></h4><div class="viz" data-draw="exam"></div></div>
+  <div class="blk"><h4>Ratings check<span>2 rated too high</span></h4><div class="viz" data-draw="ratings"></div></div></div>`;
+ return `<div class="tb skl"><div class="blk">${HKC.strengthsHTML(innerHeight<760?2:3)}</div><div class="blk"><h4>Core skills<span>Graphs is weakest</span></h4><div class="rd">${HKC.radar(true).replace(/^/,'<svg viewBox="0 0 170 170" role="img" aria-label="Core skills">')+'</svg>'}<div class="skr">${HK.SK.map(k=>`<span>${k.n}<b>${k.v<50?"⚠ ":""}${k.v}%</b>${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</span>`).join("")}</div></div></div></div>`}
+function render(){document.getElementById("top").innerHTML=HKC.head();
+ document.getElementById("main").innerHTML=`${HKC.nextHTML()}<section class="needs"><h3>${HK.story?"Needs you":"Also worth doing"}</h3>${HKC.needsHTML()}</section>${HKC.placesHTML()}`;
+ const sd=document.getElementById("side");sd.innerHTML=`<div class="tabs6" role="tablist">${TABS.map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="${TAB===k}">${n}</button>`).join("")}</div>${body()}`;
+ requestAnimationFrame(()=>HKC.drawIn(sd))}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-home6e-tab",TAB)}catch(x){}render()}});
+HK.on(render);addEventListener("resize",()=>render());
+}
+</script>
+</body></html>
