@@ -34,6 +34,9 @@ window.LK_ARTEFACTS=[
  {id:"golden-record",t:8,name:"Voyager's Golden Record",line:"Sounds and pictures of Earth, sent out of the solar system in 1977."}
 ];
 
-/* Which arms the demo student has completed (every star lit), in topic order. Null when no demo student is chosen. */
-window.LK_ARMS_DONE=function(){const D=window.LK_STUDENT,S=D&&D.student;if(!S)return null;const mod=(D.mod&&D.mod.lit)||[],out=[];
- S.stars.forEach((row,i)=>{let lit=0;for(let j=0;j<row.length;j++){const c=row[j];if(c==="2"||c==="3"||c==="f"||c==="F"||mod.includes((i+1)+":"+j))lit++}if(lit===row.length&&row.length)out.push(i+1)});return out};
+/* Arms for the demo student, in topic order. Null when no demo student is chosen.
+   "half": at least half the arm's stars lit, which earns a book (John, 16 Dec 12:39Z).
+   "all": every star on the arm lit, which earns its plinth artefact (same test as the Earth Home's plinths). */
+window.LK_ARMS=function(kind){const D=window.LK_STUDENT,S=D&&D.student;if(!S)return null;const mod=(D.mod&&D.mod.lit)||[],out=[];
+ S.stars.forEach((row,i)=>{let lit=0;for(let j=0;j<row.length;j++){const c=row[j];if(c==="2"||c==="3"||c==="f"||c==="F"||mod.includes((i+1)+":"+j))lit++}
+  if(row.length&&(kind==="half"?lit>=Math.ceil(row.length/2):lit===row.length))out.push(i+1)});return out};
