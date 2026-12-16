@@ -57,11 +57,18 @@ nav h2{font:700 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transfo
 table.vars{border-collapse:collapse;font-size:var(--fs-small);margin:8px 0}
 table.vars td,table.vars th{padding:4px 12px;border-bottom:1px solid var(--edge);text-align:left}
 table.vars th{color:var(--dim);font-weight:700}
-.lines{counter-reset:ln;margin:0 0 10px;padding:0;list-style:none}
-.lines li{counter-increment:ln;display:flex;gap:12px;align-items:center;padding:8px 12px;margin:4px 0;border:1px solid var(--edge);border-radius:10px;background:var(--panel2)}
-.lines li::before{content:counter(ln);font:700 var(--fs-cap) var(--font-head);color:var(--dim);width:16px}
+.lines{counter-reset:ln;margin:0 0 10px;padding:0;list-style:none;display:grid;grid-template-columns:28px max-content 24px minmax(0,1fr) max-content;row-gap:6px}
+.lines li{counter-increment:ln;display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;padding:8px 12px;border:1px solid var(--edge);border-radius:10px;background:var(--panel2)}
+.lines li::before{content:counter(ln);grid-column:1;font:700 var(--fs-cap) var(--font-head);color:var(--dim)}
+.lines .lhs{grid-column:2;text-align:right}
+.lines .eqs{grid-column:3;text-align:center}
+.lines .rhs{grid-column:4}
+.lines .txt{grid-column:2/5}
+.lines li::after{grid-column:5;padding-left:12px}
 .lines li.bad{border-color:var(--notyet);box-shadow:inset 3px 0 0 var(--notyet)}
-.lines li.bad::after{content:"Error";margin-left:auto;font-size:var(--fs-cap);font-weight:800;color:var(--notyet)}
+.lines li.carry{border-style:dashed}
+.lines li.carry::after{content:"Wrong because of the first mistake";font-size:var(--fs-cap);color:var(--mut)}
+.lines li.bad::after{content:"First mistake";font-size:var(--fs-cap);font-weight:800;color:var(--notyet)}
 .fb{margin-top:12px;padding:10px 14px;border-left:3px solid var(--info);background:rgba(86,180,233,.08);border-radius:0 10px 10px 0;font-size:var(--fs-small)}
 .fb .kt{display:block;color:var(--mut);margin-top:4px}
 .mk{color:var(--dim);font-size:var(--fs-cap);margin-top:6px}
@@ -141,6 +148,12 @@ function rich(s, v){
   return s.replace(/\[\[(\w+)\|(\w+)\|(\w+)\]\]/g, function(_, a, z, x){
     return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="st"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>';
   });
+}
+// Working lines: equals signs line up down the page, the way students should set out a calculation.
+function workLine(l){
+  var i = l.indexOf("= ");
+  if (i < 0) return '<span class="txt">' + rich(l) + '</span>';
+  return '<span class="lhs">' + rich(l.slice(0, i).trim()) + '</span><span class="eqs">=</span><span class="rhs">' + rich(l.slice(i + 2)) + '</span>';
 }
 function count(star){ return ITEMS.filter(function(i){ return i.star === star; }).length; }
 
@@ -236,7 +249,7 @@ function reviewCard(it){
     }).join('') + '</div><div class="hint">Each try picks one version at random.</div>';
   }
   if (it.type === "spot"){
-    h += '<ol class="lines">' + it.lines.map(function(l, i){ return '<li class="' + (i === it.wrong ? 'bad' : '') + '">' + rich(l) + '</li>'; }).join('') + '</ol>';
+    h += '<div class="hint">Tap the line where the first mistake was made.</div><ol class="lines">' + it.lines.map(function(l, i){ return '<li class="' + (i === it.wrong ? 'bad' : (it.carried || []).indexOf(i) >= 0 ? 'carry' : '') + '">' + workLine(l) + '</li>'; }).join('') + '</ol>';
     h += '<b>' + esc(it.fix.q) + '</b><ul class="opts">' + it.fix.options.map(function(o){
       return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t) + '</span><span class="why">' + esc(o.why) + '</span>') + '</li>';
     }).join('') + '</ul>';
@@ -287,9 +300,9 @@ function tryCard(it, key, opts){
   if (it.type === "spot"){
     var sr = r || {};
     var locked = state.part[key] === 2 || res;
-    h += '<div class="hint">Tap the line with the error.</div><ol class="lines' + (locked ? '' : ' pick') + '">' + it.lines.map(function(l, i){
-      var cls = sr.line === i ? 'on' : ''; if (res && i === it.wrong) cls = 'bad';
-      return '<li class="' + cls + '" data-f="line" data-i="' + i + '">' + rich(l) + '</li>';
+    h += '<div class="hint">Tap the line where the first mistake was made.</div><ol class="lines' + (locked ? '' : ' pick') + '">' + it.lines.map(function(l, i){
+      var cls = sr.line === i ? 'on' : ''; if (res && i === it.wrong) cls = 'bad'; else if (res && (it.carried || []).indexOf(i) >= 0) cls = 'carry';
+      return '<li class="' + cls + '" data-f="line" data-i="' + i + '">' + workLine(l) + '</li>';
     }).join('') + '</ol>';
     // The correction options would show which line is wrong, so they appear only once the line is locked.
     if (locked) h += '<b>' + esc(it.fix.q) + '</b>' + choices(it.fix.options, key, false, "fix");
@@ -309,7 +322,7 @@ function tryCard(it, key, opts){
     }
     if (it.type === "nuclide" && !res.ok) why.push("Answer: " + res.answer.A + " on top, " + res.answer.Z + " at the bottom.");
     if (it.type === "typed" && !res.ok) why.push("Accepted: " + it.accept.slice(0, 3).join(", "));
-    if (it.type === "spot" && !res.ok && !res.lineOk) why.unshift("The error is in line " + (it.wrong + 1) + ".");
+    if (it.type === "spot" && !res.ok && !res.lineOk) why.unshift("The first mistake is in line " + (it.wrong + 1) + "." + ((it.carried || []).indexOf(state.resp[key].line) >= 0 ? " Line " + (state.resp[key].line + 1) + " is wrong too, but only because of it." : ""));
     h += '<div class="res ' + (res.ok ? 'ok' : 'no') + '"><span class="rt">' + (res.ok ? '✓ Correct' : '✗ Not yet') + '</span>' + (why.length ? why.map(function(w){ return '<div class="why">' + esc(w) + '</div>'; }).join('') : '') + '</div>';
     h += '<div class="fb">' + esc(it.feedback) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
     if (!opts.bare) h += '<div class="acts"><button class="btn" data-act="again">' + (it.variants ? 'Try new numbers' : 'Try again') + '</button></div>';

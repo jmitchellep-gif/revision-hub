@@ -156,9 +156,10 @@ add(id="S51-08", star=S, spec="P7.2", type="nuclide", level=2,
     key_terms=["mass number", "atomic number", "nuclear symbol"])
 
 add(id="S51-09", star=S, spec="P7.2", type="spot", level=1,
-    stem="Spot the error. A student works out the number of neutrons in [[131|53|I]].",
+    stem="Spot the first mistake. A student works out the number of neutrons in [[131|53|I]].",
     lines=["The mass number is 131.", "The atomic number is 53.", "Neutrons = 131 + 53", "= 184 neutrons"],
     wrong=2,
+    carried=[3],  # later lines that are wrong only because of the first mistake
     fix={"q": "What should that line say?",
          "options": [o("Neutrons = 131 − 53 = 78", True),
                      o("Neutrons = 131 ÷ 53 = 2.5", why="Neutrons are found by subtracting, not dividing."),
@@ -168,7 +169,7 @@ add(id="S51-09", star=S, spec="P7.2", type="spot", level=1,
     key_terms=["mass number", "atomic number"])
 
 add(id="S51-10", star=S, spec="P7.2", type="spot", level=2,
-    stem="Spot the error. A student describes an atom of [[37|17|Cl]].",
+    stem="Spot the first mistake. A student describes an atom of [[37|17|Cl]].",
     lines=["The bottom number is the atomic number, so it has 17 protons.",
            "The top number is the mass number, 37.",
            "So it has 37 − 17 = 20 neutrons.",
@@ -281,11 +282,12 @@ add(id="S51-20", star=S, spec="P7.3", type="mcq", level=3,
     key_terms=["isotope", "atomic number", "mass number"])
 
 add(id="S51-21", star=S, spec="P7.3", type="spot", level=2,
-    stem="Spot the error. A student explains isotopes.",
+    stem="Spot the first mistake. A student explains isotopes.",
     lines=["Isotopes are atoms of the same element.",
            "They have different numbers of electrons.",
            "This gives them different mass numbers."],
     wrong=1,
+    carried=[2],  # later lines that are wrong only because of the first mistake
     fix={"q": "What should that line say?",
          "options": [o("They have different numbers of neutrons.", True),
                      o("They have different numbers of protons.", why="Then they would be different elements."),
@@ -513,9 +515,10 @@ add(id="S55-19", star=S, spec="P7.13", type="numeric", level=2,
 
 # ---- Spot the error (fix activities; can also sit in a Star check)
 add(id="S55-20", star=S, spec="P7.13", type="spot", level=2,
-    stem="Spot the error. A source has an activity of 1600 Bq and a half-life of 3 hours. A student works out its activity after 12 hours.",
+    stem="Spot the first mistake. A source has an activity of 1600 Bq and a half-life of 3 hours. A student works out its activity after 12 hours.",
     lines=["Number of half-lives = 12 ÷ 3 = 4", "Activity = 1600 ÷ 4", "= 400 Bq"],
     wrong=1,
+    carried=[2],  # later lines that are wrong only because of the first mistake
     fix={"q": "What should that line say?",
          "options": [o("Activity = 1600 ÷ 16 = 100 Bq", True),
                      o("Activity = 1600 ÷ 8 = 200 Bq", why="4 half-lives means halving 4 times: ÷ 2 ÷ 2 ÷ 2 ÷ 2 = ÷ 16, not ÷ 8."),
@@ -525,7 +528,7 @@ add(id="S55-20", star=S, spec="P7.13", type="spot", level=2,
     key_terms=["half-life"])
 
 add(id="S55-21", star=S, spec="P7.13", type="spot", level=2,
-    stem="Spot the error. A student uses a graph of activity against time to find a half-life.",
+    stem="Spot the first mistake. A student uses a graph of activity against time to find a half-life.",
     lines=["At the start, the activity is 800 Bq.", "Half of 800 Bq is 400 Bq.",
            "The graph shows 400 Bq at a time of 15 minutes.", "So the half-life is 400 Bq."],
     wrong=3,
@@ -538,7 +541,7 @@ add(id="S55-21", star=S, spec="P7.13", type="spot", level=2,
     key_terms=["half-life"])
 
 add(id="S55-22", star=S, spec="P7.13", type="spot", level=3,
-    stem="Spot the error. A student reads two points from a decay graph.",
+    stem="Spot the first mistake. A student reads two points from a decay graph.",
     lines=["At 10 minutes, the activity is 600 Bq.", "At 40 minutes, the activity is 300 Bq.",
            "The activity has halved.", "So the half-life is 40 minutes."],
     wrong=3,
@@ -551,9 +554,10 @@ add(id="S55-22", star=S, spec="P7.13", type="spot", level=3,
     key_terms=["half-life", "graph"])
 
 add(id="S55-23", star=S, spec="P7.13", type="spot", level=3,
-    stem="Spot the error. A counter reads 340 counts per minute near a source. Background is 20 counts per minute. The half-life is 2 hours. A student predicts the reading after 2 hours.",
+    stem="Spot the first mistake. A counter reads 340 counts per minute near a source. Background is 20 counts per minute. The half-life is 2 hours. A student predicts the reading after 2 hours.",
     lines=["One half-life passes in 2 hours.", "After 2 hours the reading = 340 ÷ 2", "= 170 counts per minute"],
     wrong=1,
+    carried=[2],  # later lines that are wrong only because of the first mistake
     fix={"q": "What should that line say?",
          "options": [o("After 2 hours the reading = (340 − 20) ÷ 2 + 20 = 180", True),
                      o("After 2 hours the reading = (340 − 20) ÷ 2 − 20 = 140", why="The counter still picks up the background, so add it back. Don't take it off twice."),
@@ -563,7 +567,7 @@ add(id="S55-23", star=S, spec="P7.13", type="spot", level=3,
     key_terms=["background radiation", "count rate"])
 
 add(id="S55-24", star=S, spec="P7.12", type="spot", level=2,
-    stem="Spot the error. A student explains half-life.",
+    stem="Spot the first mistake. A student explains half-life.",
     lines=["After one half-life, half of the unstable nuclei have decayed.",
            "After two half-lives, the other half have decayed too.",
            "So the activity has gone down."],
@@ -614,6 +618,12 @@ for it in items:
     if it["type"] == "spot":
         assert sum(1 for x in it["fix"]["options"] if x["ok"]) == 1, it["id"]
         assert 0 <= it["wrong"] < len(it["lines"])
+        assert all(c > it["wrong"] for c in it.get("carried", [])), it["id"]   # the marked line is the FIRST mistake
+        if it.get("carried"):
+            # The next line already holds "= answer", so a correction replaces only this line: drop its final "= value".
+            for x in it["fix"]["options"]:
+                if x["t"].count("=") >= 2:
+                    x["t"] = x["t"].rsplit(" = ", 1)[0]
     if it["type"] == "numeric":
         for vv in it["variants"]:
             a = vv["answer"]
