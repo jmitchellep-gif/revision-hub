@@ -99,7 +99,7 @@ if(S&&window.LK&&STARS){
   if(F[0])steps.push(mk(2,{t:F[0].t,star:F[0].id,art:"img/disc/supernova-remnant.png",mins:6,story:["Rescue "+F[0].n,"This star is fading."],plain:["Review "+F[0].n,"Due for review."],why:"It was due a check two days ago, so it's starting to slip. One Star check tops it up.",res:"5 of 6 correct",resS:F[0].n+" rescued",resP:F[0].n+" reviewed"}));
   const nx=PR[0]||NO[0];if(nx)steps.push(mk(1,{t:nx.t,star:nx.id,art:"img/disc/sun-like-star.png",story:["Light "+nx.n,"4 questions"],plain:["Secure "+nx.n,"4 questions"],why:"You've made a start on it. Four right answers lights it.",res:"4 of 4 correct",resS:nx.n+" lit",resP:nx.n+" secure"}));
   const nx2=PR[1]||NO[1]||NO[0];if(nx2&&nx2!==nx)steps.push(mk(3,{t:nx2.t,star:nx2.id,art:"img/disc/protostar-disc.png",mins:4,story:["Try "+nx2.n,"First look · 3 questions"],plain:["Try "+nx2.n,"First look · 3 questions"],why:"Next along its arm. A first try shows where to start.",res:"2 of 3 correct",resS:nx2.n+" started",resP:nx2.n+" started"}));
-  const b=BR[BR.length-1];if(b)steps.push(mk(6,{t:b.t,star:b.id,art:"img/disc/red-giant.png",mins:15,kind:"Exam questions",btn:"Start the questions",story:["Stretch: exam questions on "+b.n,"Real past-paper parts"],plain:["Stretch: exam questions on "+b.n,"Real past-paper parts"],why:b.n+" is Bright. Exam questions keep it there and practise for marks.",res:"9 of 11 marks",resS:b.n+" stays Bright",resP:b.n+" stays strong"}));
+  const b=BR[BR.length-1];if(b)steps.push(mk(6,{t:b.t,star:b.id,art:"img/disc/red-giant.png",mins:15,kind:"Exam questions",btn:"Start the questions",story:["Stretch: exam questions on "+b.n,"Real past-paper parts"],plain:["Stretch: exam questions on "+b.n,"Real past-paper parts"],why:b.n+" is a main-sequence star. Exam questions keep it there and practise for marks.",res:"9 of 11 marks",resS:b.n+" stays on the main sequence",resP:b.n+" stays strong"}));
   steps.push(mk(4,{t:0,skill:"graph",art:"img/disc/comet.png",mins:8,kind:"Core skill builder",btn:"Start the builder",story:["Data and graphs: gradients","Worked example, then your turn."],plain:["Data and graphs: gradients","Worked example, then your turn."],why:"Data and graphs is your weakest core skill.",res:"Builder finished",resS:"Data and graphs up",resP:"Data and graphs up"}))}
  const SK={new:[0,0,0,0],discovering:[34,22,15,18],halfway:[64,49,56,60],ready:[86,79,81,84]}[ID];
  const needs=ID==="new"?[
@@ -146,7 +146,7 @@ const MOMENTS=[
  ["part","Build a rocket part","A setup task fits a part",()=>"rocket.html?moment=part"],
  ["launch","Launch","Lift-off to orbit",()=>"rocket.html?moment=launch"],
  ["shutters","The shutters open","Pale Blue Dot, then the colour galaxy",()=>"moment.html?m=shutters"],
- ["arm","Finish a topic","Every star Bright: the arm lights fully",()=>{const t=unfinished();return `map.html?bright=${t}&celebrate=waveflare&arm=${t}#topic-${t}`}],
+ ["arm","Finish a topic","Every star on the main sequence: the arm lights fully",()=>{const t=unfinished();return `map.html?bright=${t}&celebrate=waveflare&arm=${t}#topic-${t}`}],
  ["core","Every star lit","The galaxy core ignites",()=>"map.html?const=all&celebrate=core"],
  ["book","Open a reward book","A book earned along the way",()=>"book-open.html"]];
 

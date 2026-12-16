@@ -167,7 +167,7 @@ function bind(){
  $$("[data-obs]").forEach(b=>b.onclick=()=>{OBS=b.dataset.obs;rerender();const t=$(`[role=tab][data-obs="${OBS}"]`);if(t){t.focus({preventScroll:b.getAttribute("role")==="tab"});if(b.getAttribute("role")!=="tab")t.scrollIntoView({block:"start",behavior:document.body.classList.contains("rm")?"auto":"smooth"})}});
  $$("[data-aset]").forEach(b=>b.onclick=()=>{ASET=b.dataset.aset;rerender()});
  $$("[data-card]").forEach(b=>b.onclick=()=>cardModal(b.dataset.card));
- $$("[data-book]").forEach(b=>b.onclick=()=>{const i=+b.dataset.book,bk=BOOKS[i],n=R.filter((r,j)=>armDone(j+1)).length;openModal(i<n?esc(bk.t):"Book "+(i+1),i<n?bookBody(bk,i):`<p>Books arrive in shelf order: complete your next arm (every star on it at Young star) for book ${n+1}.</p>`);$$("#mBody [data-demo]").forEach(x=>x.onclick=()=>DEMO(x.dataset.demo))});
+ $$("[data-book]").forEach(b=>b.onclick=()=>{const i=+b.dataset.book,bk=BOOKS[i],n=R.filter((r,j)=>armDone(j+1)).length;openModal(i<n?esc(bk.t):"Book "+(i+1),i<n?bookBody(bk,i):`<p>Books arrive in shelf order: complete your next arm (every star on it at Igniting star) for book ${n+1}.</p>`);$$("#mBody [data-demo]").forEach(x=>x.onclick=()=>DEMO(x.dataset.demo))});
  const fb=$("#freeBtn");if(fb)fb.onclick=()=>{OPENALL=true;try{localStorage.setItem("lk-open","all")}catch(e){}rerender()};
  $$("[data-open]").forEach(b=>b.onclick=()=>{OPENALL=b.dataset.open==="all";try{localStorage.setItem("lk-open",OPENALL?"all":"class")}catch(e){}rerender()});
  const swb=(id,fn)=>{const b=$("#"+id);if(b)b.onclick=()=>{const on=b.getAttribute("aria-checked")!=="true";fn(on);const nb=$("#"+id);if(nb)nb.focus()}};

@@ -28,7 +28,7 @@ TOPICS.forEach(t=>{const ss=S.filter(s=>s.t===t.i);t.total=ss.length;t.lit=ss.fi
 let STORY=true;try{STORY=localStorage.getItem("lk-game")!=="off"}catch(e){}
 if(/[?&]story=off/.test(location.search))STORY=false;
 const W=k=>(STORY?{star:"star",stars:"stars",Stars:"Stars",lit:"lit",map:"Galaxy map"}:{star:"key idea",stars:"key ideas",Stars:"Key ideas",lit:"secure",map:"Key ideas"})[k];
-const SN=()=>STORY?["Glimmer","Protostar","Young star","Bright star"]:["Not started","Started","Secure","Strong"];
+const SN=()=>STORY?["Nebula","Protostar","Igniting star","Main-sequence star"]:["Not started","Started","Secure","Strong"];
 
 /* icons: the dashboard's own set */
 const IC={map:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
@@ -67,7 +67,7 @@ const STEPS=[
   why:"Your class covered Work done, GPE and KE, and Power last week.",btn:"Rate them",res:"3 rated",resS:"3 stars rated",resP:"3 key ideas rated"},
  {rule:6,t:7,star:"S57",art:"img/disc/sun-like-star.png",mins:15,kind:"Exam questions",
   story:["Stretch: Inside the reactor","4 parts · 11 marks"],plain:["Stretch: Inside the reactor","4 parts · 11 marks"],
-  why:"Fission is Bright. Past-paper questions keep it there and earn marks practice.",btn:"Start the questions",res:"9 of 11 marks",resS:"Fission stays Bright",resP:"Fission stays strong"}];
+  why:"Fission is Bright. Past-paper questions keep it there and earn marks practice.",btn:"Start the questions",res:"9 of 11 marks",resS:"Fission stays on the main sequence",resP:"Fission stays strong"}];
 /* demo students (student.js) bring their own next steps */
 const LKH=window.LK_STUDENT&&LK_STUDENT.home;if(LKH){STEPS.length=0;STEPS.push(...LKH.steps)}
 let Q=STEPS.map((_,i)=>i);
@@ -90,7 +90,7 @@ const RATINGS=[{n:"I-V graphs",said:4,ev:36,k:"over",star:"S16"},{n:"Parallel ci
 const LV={1:"r",2:"r",3:"a",4:"g",5:"g"};
 const lit=S.filter(s=>s.stage>=2).length,bright=S.filter(s=>s.stage===3).length,fadingN=S.filter(s=>s.fading).length;
 const NEAR=[
- {n:"Marie Curie's notebook",kind:"Plinth artefact",img:"img/artefacts/curie-notebook.png",what:"1 more Bright in Radioactivity",v:8,of:9,fin:"gold"},
+ {n:"Marie Curie's notebook",kind:"Plinth artefact",img:"img/artefacts/curie-notebook.png",what:"1 more main-sequence star in Radioactivity",v:8,of:9,fin:"gold"},
  {n:"White dwarf",kind:"Discovery card",img:"img/disc/white-dwarf.png",what:"1 more lit in Mains electricity",v:2,of:3,fin:"silver"},
  {n:"Pillars of Creation",kind:"Rare card · 25%",img:"img/orion-nebula.jpg",what:`${Math.max(0,49-lit)} more ${"stars"} lit`,v:lit,of:49,fin:"rare"}];
 const SIMS=LK.sims.slice(0,7).map(s=>({n:s.n,best:s.best}));

@@ -151,7 +151,7 @@ function plinths(){document.getElementById("plinths").innerHTML=HK.TOPICS.map((t
   <span class="ticks">${t.stars.map(s=>`<i style="${s.stage>=2?`background:${s.fading?"var(--fade)":t.hue}`:""}"></i>`).join("").replace(/(<i[^>]*><\/i>){7}/,m=>m+"</span><span class=\"ticks t2\">")}</span>
   <span class="plq">${esc(t.short==="Radioactivity"?"Radioactivity":t.short)}<small>${t.fog?"—":t.lit+"/"+t.total}${fd?`<span class="fd"> ⚠${fd}</span>`:""}</small></span>
   ${gems(LABS[i])}
-  <span class="hl">${esc(t.n)} · ${t.fog?"not started":t.lit+" of "+t.total+" lit"}${full?" · artefact earned":""}${t.bright?" · "+t.bright+" Bright":""} · ${gemT(LABS[i])}</span></button>`}).join("")}
+  <span class="hl">${esc(t.n)} · ${t.fog?"not started":t.lit+" of "+t.total+" lit"}${full?" · artefact earned":""}${t.bright?" · "+t.bright+" main-sequence":""} · ${gemT(LABS[i])}</span></button>`}).join("")}
 let TAB="progress";try{TAB=localStorage.getItem("lk-home7-tab")||TAB}catch(e){}
 function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p.h||[]).forEach(h=>{(c[h[1]]=c[h[1]]||new Set()).add(h[0]);if(h[0]>=72)(wk[h[1]]=wk[h[1]]||new Set()).add(h[0])}));
  const n=k=>c[k]?c[k].size:0,w=k=>wk[k]?wk[k].size:0,sims=window.LK.sims,lab=sims.filter(x=>x.best!=null).length,ex=P.reduce((a,p)=>a+(p.h||[]).filter(h=>h[1]==="exam"||h[1]==="past paper").length,0);

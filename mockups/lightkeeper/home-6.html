@@ -134,7 +134,7 @@ function render(){const s=HK.step(0),o=HK.ors(),st=HK.story;
  document.getElementById("sw").innerHTML=HK.storySwitch();
  const rated=HK.S.filter(x=>x.ev!=null&&x.stage>=1);
  const strong=[...rated].sort((a,b)=>b.ev-a.ev).slice(0,3),weak=[...rated].sort((a,b)=>a.ev-b.ev).slice(0,3);
- const hb=(x,col)=>`<a class="hb" href="#" data-hk="star" data-s="${x.id}" title="${esc(x.n)}: ${x.ev}%"><span class="nm">${esc(short(x.n))} <span class="cap2">${HK.TOPICS[x.t-1].short}</span></span><b>${x.ev}%</b><span class="track"><i style="width:${x.ev}%;background:${col}"></i><span class="m70" title="${st?"Bright":"Strong"} from 70%"></span></span></a>`;
+ const hb=(x,col)=>`<a class="hb" href="#" data-hk="star" data-s="${x.id}" title="${esc(x.n)}: ${x.ev}%"><span class="nm">${esc(short(x.n))} <span class="cap2">${HK.TOPICS[x.t-1].short}</span></span><b>${x.ev}%</b><span class="track"><i style="width:${x.ev}%;background:${col}"></i><span class="m70" title="${st?"Main sequence":"Strong"} from 70%"></span></span></a>`;
  const due7=HK.S.filter(x=>x.stage>=2&&x.next!=null&&x.next<7).length;
  document.getElementById("b").innerHTML=`
  <section class="t ns ${st&&GUIDE?"g":""}"><span class="disc" style="background-image:url(${s.art})"></span>
