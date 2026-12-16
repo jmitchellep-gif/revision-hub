@@ -109,7 +109,7 @@ Deduce and conclude 4.1 marks/Paper 1P -> rung 9.6. Per-mark pattern checked aga
 ## Rocket fit (14 parts kept)
 Maths 1-6 unchanged. Data and graphs: 7 Reading data, 8 Drawing graphs,
 9 Describing and explaining graphs (absorbs proportionality), 10 Gradient and area.
-Exam and practical 11-14 unchanged.
+Exam and practical 11-14 unchanged, plus 15 Precise language (proposed 16 Dec; needs a 15th rocket part).
 
 ## Decisions for John
 1. Graph split as above. 2. Five-step pattern for every rung. 3. Learn or Test per rung (thorough Test bypasses Learn).

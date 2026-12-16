@@ -1,4 +1,4 @@
-# Skill ladders: all 14 core skills (draft, 16 Dec 2026)
+# Skill ladders: all 15 core skills (draft, 16 Dec 2026)
 
 Copy of the "Skill ladders" tab: https://claude.ai/artifact/4XvHbxJCKqaGNwV9zpKqVX#8853243e-d8cb
 Each rung: Rule, How to, Recognise, Spot the error, Do it; Learn route + Test. Graph skills 7-10 are in docs/core-skills-plan.md.
@@ -79,12 +79,11 @@ Extra figures are almost never penalised: in the question bank a mark depends on
 ### 12 Explanations and extended answers
 - 12.1 One idea per mark | one idea for 2 marks | Mk I
 - 12.2 Link the steps (so, because) | unlinked facts | Mk I
-- 12.3 Exact words (weight, nucleus, induced voltage, collisions with walls) | gravity, atom | Mk I
-- 12.4 Compare properly | no comparison word | Mk II
-- 12.5 Don't repeat the question | question restated | Mk II
-- 12.6 Common confusions (motor/induction, moment/momentum, current used up) | the confusion | Mk II
-- 12.7 Plan a 6-mark answer | logic out of order | Mk III
-- 12.8 Mark it like an examiner (links to exam question hub) | credit for a hinted point | Mk III
+- 12.3 Compare properly (both things) | only one described | Mk II
+- 12.4 Don't repeat the question | question restated | Mk II
+- 12.5 Common confusions (motor/induction, moment/momentum, current used up) | the confusion | Mk II
+- 12.6 Plan a 6-mark answer | logic out of order | Mk III
+- 12.7 Mark it like an examiner (links to exam question hub) | credit for a hinted point | Mk III
 
 ### 13 Variables and planning
 - 13.1 IV, DV, control from a description | swapped | Mk I
@@ -104,3 +103,16 @@ Extra figures are almost never penalised: in the question bank a mark depends on
 - 14.6 Say exactly how (eye level, fixed marker) | "human error", "avoid parallax" | Mk II
 - 14.7 Zero error, accuracy vs precision | mixed up | Mk III
 - 14.8 Uncertainty = half the range | whole range | Mk III
+
+### 15 Precise language (John, 16 Dec; proposed 15th skill and rocket part)
+Precise wording: 318 of 1,694 named examiner errors. Most common in examiner comments: vague size words, vague answers
+(pollution, cost, harm, human error, fair test), vibration not linked to direction of travel, electrons/current for charge,
+missing comparison words, wrong store names, "heat" for energy/IR. Frame for every rung: "as X increases, Y increases/decreases".
+- 15.1 Increase/decrease frame | "it goes up" | Mk I
+- 15.2 Name the quantity (volume, mass, density, acceleration) | "bigger", "higher speed of acceleration" | Mk I
+- 15.3 Comparison words with both things named | "it is hot" | Mk I
+- 15.4 Rate words ("at a decreasing rate", constant gradient) | direction with no rate | Mk II
+- 15.5 Word pairs (weight/gravity, nucleus/atom, induced voltage/current, mass/weight, charge/electrons, contamination/irradiation) | wrong one | Mk II
+- 15.6 Phrases that earn marks (stores + transferred to surroundings; collisions with the walls, more frequent; oscillation direction vs energy transfer; activity halves) | "heat lost" | Mk II
+- 15.7 Replace the vague word | bald "pollution" | Mk III
+- 15.8 Rewrite a whole answer precisely | one vague word kept | Mk III
