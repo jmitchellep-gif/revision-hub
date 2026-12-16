@@ -260,7 +260,7 @@ const pct=m=>(m-H0)/(H1-H0)*100;
 function blockHTML(b,seq){const S=sj(b.sj),st=statusOf(b),past=isPast(b),phys=b.sj==="phys";
  const steps=seq?seq.filter(s=>s.k!=="brk"&&s.k!=="wrap"):null;
  const tip=`${S.n} · ${hm(b.s)} to ${hm(b.s+b.len)}${st==="done"?" · Done":st==="missed"?" · Missed":phys&&steps?` · ${steps.length} steps planned`:""}`;
- return `<button class="blk sj-${b.sj} ${st||""} ${past&&!st?"past":""}" style="top:${pct(b.s)}%;height:${pct(b.s+b.len)-pct(b.s)}%" data-pl="edit" data-id="${b.id}" title="${tip}">
+ return `<button class="blk ed-hl sj-${b.sj} ${st||""} ${past&&!st?"past":""}" style="top:${pct(b.s)}%;height:${pct(b.s+b.len)-pct(b.s)}%" data-pl="edit" data-id="${b.id}" title="${tip}">
   <b>${phys?stIcon(2,14):""}${S.s}${st==="done"?ic("check",14):st==="missed"?ic("close",14):""}</b></button>`}
 
 /* the one block editor (opens from the timetable, both for new and existing blocks) */
@@ -269,7 +269,7 @@ function openEditor(b,isNew){ED=Object.assign({},b,{isNew});drawEditor();$("#mod
 function drawEditor(){const b=ED,phys=b.sj==="phys";
  let seq=null;if(phys){const ch=chain();seq=(!b.isNew&&ch[b.id])||build(b.len)}
  $("#modal").innerHTML=`<div class="mbox pl-ed" role="dialog" aria-modal="true" aria-labelledby="edT">
-  <div class="mhead"><h2 id="edT">${b.isNew?"New revision block":`${sj(b.sj).n} · ${DAYS[b.d]} ${hm(b.s)}`}</h2><button class="icon quiet" data-pl="close" aria-label="Close" title="Close (Esc)">${ic("close")}</button></div>
+  <div class="mhead"><h2 id="edT">${b.isNew?"New revision block":`${sj(b.sj).n} · ${DAYS[b.d]} ${hm(b.s)}`}</h2></div>
   <div class="mbody">
    <div class="ed-grid">
     <span class="lbl">Subject</span><div class="chips">${SJ.map(s=>`<button class="chip sjchip" aria-pressed="${s.k===b.sj}" data-pl="ed-sj" data-k="${s.k}"><span class="sjdot" style="background:var(--sj-${s.k})"></span>${s.n}</button>`).join("")}</div>
@@ -325,9 +325,9 @@ function examsView(){const ex=[...ST.exams].sort((a,b)=>a.d<b.d?-1:1),first=pars
    </div></section>
   <section class="ex-cols">
    <div class="glass ex-card"><div class="phead2"><h2>My exams</h2><span class="cap">${ex.length} papers</span><span class="grow"></span><button class="btn" data-pl="ex-add">${ic("go",18)}Add</button></div>
-    <ul class="exl">${ex.map(e=>`<li><button class="exrow" data-pl="ex-edit" data-id="${e.id}" title="Change or remove"><span class="sjdot" style="background:var(--sj-${e.sj})"></span><span class="ell"><b>${esc(e.p)}</b></span><span class="mut nowrap">${fmtD(parseISO(e.d))}</span></button></li>`).join("")}</ul></div>
+    <ul class="exl">${ex.map(e=>`<li><button class="exrow ed" data-pl="ex-edit" data-id="${e.id}" title="Change or remove"><span class="sjdot" style="background:var(--sj-${e.sj})"></span><span class="ell"><b>${esc(e.p)}</b></span><span class="mut nowrap">${fmtD(parseISO(e.d))}</span></button></li>`).join("")}</ul></div>
    <div class="glass ex-card"><div class="phead2"><h2>When I'll revise</h2><span class="cap">${dur(freeMins())} a week</span></div>
-    <ul class="avl">${DAYS.map((d,i)=>`<li><b>${d}</b><span class="rngs">${ST.avail[i].map(([s,e],j)=>`<button class="rng" data-pl="av-edit" data-d="${i}" data-j="${j}" title="Change or remove">${hm(s)}–${hm(e)}</button>`).join("")}</span><button class="icon quiet addr" data-pl="av-add" data-d="${i}" title="Add a time on ${d}" aria-label="Add a time on ${d}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></li>`).join("")}</ul></div>
+    <ul class="avl">${DAYS.map((d,i)=>`<li><b>${d}</b><span class="rngs">${ST.avail[i].map(([s,e],j)=>`<button class="rng ed-hl" data-pl="av-edit" data-d="${i}" data-j="${j}" title="Change or remove">${hm(s)}–${hm(e)}</button>`).join("")}</span><button class="icon quiet addr" data-pl="av-add" data-d="${i}" title="Add a time on ${d}" aria-label="Add a time on ${d}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></li>`).join("")}</ul></div>
    <div class="glass ex-card"><div class="phead2"><h2>Each week</h2><span class="cap">${dur(tgt)} of ${dur(freeMins())}</span></div>
     <ul class="tgl">${SJ.filter(s=>ST.targets[s.k]!=null).map(s=>`<li><span class="sjdot" style="background:var(--sj-${s.k})"></span><span class="ell">${s.n}</span>
       <button class="icon quiet" data-pl="tg" data-k="${s.k}" data-n="-15" aria-label="Less ${s.n}" title="15 min less"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/></svg></button>
@@ -337,7 +337,7 @@ function examsView(){const ex=[...ST.exams].sort((a,b)=>a.d<b.d?-1:1),first=pars
   </section>`}
 /* small in-place editors for exams and free times share the one pop-up shell */
 function openSmall(title,fields,onDone,onDel){$("#modal").innerHTML=`<div class="mbox pl-ed small-ed" role="dialog" aria-modal="true" aria-labelledby="smT">
-  <div class="mhead"><h2 id="smT">${title}</h2><button class="icon quiet" data-pl="close" aria-label="Close" title="Close (Esc)">${ic("close")}</button></div>
+  <div class="mhead"><h2 id="smT">${title}</h2></div>
   <div class="mbody"><div class="ed-grid">${fields}</div></div>
   <div class="mfoot">${onDel?`<button class="quiet del" data-pl="sm-del">${ic("close",18)}Remove</button>`:`<button class="quiet" data-pl="close">Cancel</button>`}<span class="grow"></span><button class="btn done" data-pl="sm-done">${ic("check",20)}Done</button></div></div>`;
  SMALL={onDone,onDel};$("#modal").classList.add("open");setTimeout(()=>{const f=$("#modal input");f&&f.focus()},30)}
@@ -408,7 +408,7 @@ document.addEventListener("keydown",e=>{const mod=e.ctrlKey||e.metaKey;
 HK.on(()=>{if($("#main"))render()});
 
 /* "Why this order?": the longer help, behind a small link */
-function whyBox(){$("#modal").innerHTML=`<div class="mbox pl-ed" role="dialog" aria-modal="true" aria-labelledby="wyT"><div class="mhead"><h2 id="wyT">Why this order?</h2><button class="icon quiet" data-pl="close" aria-label="Close">${ic("close")}</button></div>
+function whyBox(){$("#modal").innerHTML=`<div class="mbox pl-ed" role="dialog" aria-modal="true" aria-labelledby="wyT"><div class="mhead"><h2 id="wyT">Why this order?</h2></div>
  <div class="mbody why-body">
   <p><b>Checks come first.</b> Remembering something after a gap is what makes it stick. A check from an earlier session is the best warm-up.</p>
   <p><b>Topics are mixed.</b> Switching between topics feels harder, but you remember more and get better at spotting which idea a question needs.</p>

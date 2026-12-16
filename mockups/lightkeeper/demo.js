@@ -112,7 +112,7 @@ const PREF=[["giga","G","× 10⁹"],["mega","M","× 10⁶"],["kilo","k","× 10³
 const KEYS=[["Half-life","The time for half the unstable nuclei in a sample to decay."],["Resultant force","The single force that has the same effect as all the forces acting together."],["Efficiency","How much of the energy put in is usefully transferred."],["Isotopes","Atoms of the same element with different numbers of neutrons."],["Terminal velocity","The steady speed reached when drag balances weight."]];
 let TOOL=0,CALC="";
 function toolHTML(){const t=["Calculator","Equations","Units","Keywords"];
- return `<div class="mhead"><h2>${GAME?"Tool chest":"Tools"}</h2><button class="icon quiet" id="toolClose" aria-label="Close">${ic("close")}</button></div><div class="mbody">
+ return `<div class="mhead"><h2>${GAME?"Tool chest":"Tools"}</h2></div><div class="mbody">
  <div class="seg" role="tablist" style="display:flex;margin-bottom:14px">${t.map((n,i)=>`<button role="tab" data-tool="${i}" aria-selected="${TOOL===i}" style="flex:1;min-width:0">${n}</button>`).join("")}</div>
  ${TOOL===0?`<div class="calc" aria-label="Calculator"><div class="scr" id="cScr" role="status">${esc(CALC)||"0"}</div>${CKEYS.map(([k,cls,kb,nm])=>`<button data-k="${k}" class="${cls}" title="${nm?nm+" · ":""}key: ${kb}">${k}</button>`).join("")}<div class="cap" id="cAns" style="grid-column:1/-1;text-align:right">${CANS!==""?"Ans = "+esc(CANS):""}</div></div><p class="cap" style="margin-top:10px">Only what 4PH1 needs: standard form, powers, roots and sine (degrees).</p>`
  :TOOL===1?`${EQS.map(([g,L])=>`<h3 class="eqh">${g}</h3><ul class="eqs">${L.map(([w,y,id,po])=>`<li${po?' class="po"':""}>${w?`<span class="eqn">${esc(w)}</span>`:""}${y?`<span class="sym eqn">${esc(y)}</span>`:""}${po?`<span class="cap">Physics only</span>`:""}</li>`).join("")}</ul>`).join("")}<p class="cap" style="margin-top:12px">As on Pearson's 4PH1 equations list, given in the exam (June 2025 to 2027): words and symbols.</p>`
@@ -136,12 +136,12 @@ function calcPress(k){const fn={"sin":"sin(","sin⁻¹":"sin⁻¹(","√":"√("
  else if(k==="="){if(!CALC)return;try{CALC=calcEval(CALC);CANS=CALC;CJUST=true}catch(e){CALC="Error"}}
  else{if(CALC==="Error")CALC="";const op=/^(÷|×|−|\+|x²|×10ⁿ)$/.test(k);if(CJUST&&!op)CALC="";CJUST=false;CALC+=fn[k]||k}
  $("#cScr").textContent=CALC||"0";const a=$("#cAns");if(a)a.textContent=CANS!==""?"Ans = "+CANS:""}
-function openTools(i){if(i!=null)TOOL=i;const d=$("#drawer");d.innerHTML=toolHTML();d.classList.add("open");bindTools();$("#toolClose").focus()}
-function bindTools(){$("#toolClose").onclick=()=>{$("#drawer").classList.remove("open");$("#toolBtn").focus()};$$("#drawer [data-tool]").forEach(b=>b.onclick=()=>{TOOL=+b.dataset.tool;openTools()});$$("#drawer [data-k]").forEach(b=>b.onclick=()=>calcPress(b.dataset.k))}
+function openTools(i){if(i!=null)TOOL=i;const d=$("#drawer");d.innerHTML=toolHTML();d.classList.add("open");bindTools();const f=d.querySelector("[data-tool]");f&&f.focus()}
+function bindTools(){$$("#drawer [data-tool]").forEach(b=>b.onclick=()=>{TOOL=+b.dataset.tool;openTools()});$$("#drawer [data-k]").forEach(b=>b.onclick=()=>calcPress(b.dataset.k))}
 
 /* ---------- the one pop-up shell ---------- */
 let MFROM=null;
-function openModal(title,html){MFROM=document.activeElement;$("#mTitle").innerHTML=title;$("#mBody").innerHTML=html;$("#modal").classList.add("open");$("#mClose").focus()}
+function openModal(title,html){MFROM=document.activeElement;$("#mTitle").innerHTML=title;$("#mBody").innerHTML=html;$("#modal").classList.add("open");$("#modal .mbox").focus()}
 function closeModal(){$("#modal").classList.remove("open");if(MFROM&&MFROM.focus)MFROM.focus()}
 
 /* ---------- router ---------- */
@@ -213,11 +213,10 @@ const P0=JSON.parse(JSON.stringify(P));
 try{if(localStorage.getItem("lk-rm")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.body.classList.add("rm");if(localStorage.getItem("lk-big"))document.body.classList.add("big")}catch(e){}
 $("#storySw").onclick=()=>setGame(!GAME);
 $("#toolBtn").onclick=()=>openTools();
-$("#mClose").onclick=closeModal;
 function closeDrawer(){const d=$("#drawer");if(d.classList.contains("open"))d.classList.remove("open")}
 document.addEventListener("pointerdown",e=>{const d=$("#drawer");if(!d.classList.contains("open"))return;const t=e.target;if(d.contains(t)||t.closest("#toolBtn,[data-tool],#modal"))return;closeDrawer()},true);
 addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement&&document.activeElement.tagName==="IFRAME")closeDrawer()},0));$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#modal").classList.contains("open"))closeModal();else if($("#drawer").classList.contains("open"))$("#toolClose").click()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#modal").classList.contains("open"))closeModal();else if($("#drawer").classList.contains("open")){closeDrawer();$("#toolBtn").focus()}}});
 addEventListener("hashchange",()=>{if($("#modal").classList.contains("open"))$("#modal").classList.remove("open");route()});
 route();
 

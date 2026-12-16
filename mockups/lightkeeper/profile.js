@@ -17,7 +17,7 @@ const save=()=>{try{localStorage.setItem("lk-profile",JSON.stringify({name:P.nam
 const log=(from,to)=>{try{const L=JSON.parse(localStorage.getItem("lk-target-log")||"[]");L.push({from,to,at:new Date().toISOString(),lowered:to<from});localStorage.setItem("lk-target-log",JSON.stringify(L))}catch(e){}};
 
 /* top-bar pill: name, then course and board on a second line, because students forget which they're on */
-const pill=()=>{const r=ROUTES[route()];return `<button class="pill lkp-pill" data-lkp-open title="Your profile">${ic("user",18)}<span><b>${esc(P.name)}</b><small>${r[3]}</small></span></button>`};
+const pill=()=>{const r=ROUTES[route()];return `<button class="pill lkp-pill ed-hl" data-lkp-open title="Your profile">${ic("user",18)}<span><b>${esc(P.name)}</b><small>${r[3]}</small></span></button>`};
 
 const uses=st=>[st?`How much evidence lights a ${HK.W("star")}, what counts as a main-sequence star, and when your rocket can launch.`:"How much evidence marks a topic as secure, and when the next stage unlocks.",
  "Where your questions and skill ladders start. They then adapt to how you actually do.",
@@ -37,7 +37,7 @@ function mainHTML(){const r=D.route,st=HK.story;
  <div class="lkp-row"><span class="lkp-k">Class</span><span class="lkp-v">${esc(D.cls)} <span class="mut">· set by your teacher</span></span></div>
  <div class="lkp-row"><span class="lkp-k">Course</span><span class="grow"><span class="ltseg lkp-seg" role="radiogroup" aria-label="Course">${Object.entries(ROUTES).map(([k,v])=>`<button role="radio" data-lkp-r="${k}" aria-checked="${r===k}" aria-pressed="${r===k}">${v[0]} <small>${v[1]}</small></button>`).join("")}</span><span class="cap lkp-cap">${ROUTES[r][2]}</span></span></div>
  <div class="lkp-row"><span class="lkp-k">Exam board</span><span class="lkp-v">${BOARDS[D.board]} <span class="mut">· more boards later</span></span></div>
- <div class="lkp-row"><span class="lkp-k">Target grade</span><span class="grow lkp-tg"><b class="lkp-big">${D.target??"–"}</b><span class="cap lkp-cap">The grade you're aiming for. It sets the challenge, never your scores.</span></span><button class="btn" data-lkp="grade">Change</button></div>
+ <div class="lkp-row"><span class="lkp-k">Target grade</span><button class="grow lkp-tg ed" data-lkp="grade" title="Change your target grade"><b class="lkp-big">${D.target??"–"}</b><span class="cap lkp-cap">The grade you're aiming for. It sets the challenge, never your scores.</span></button></div>
  <div class="lkp-row"><span class="lkp-k">Extra time</span><span class="grow"><button class="switch lkp-story" role="switch" aria-checked="${!!D.extra}" data-lkp="extra"><span class="tr"></span><span>${D.extra?"Yes: timed reviews give me 25% more time":"No"}</span></button></span></div>
  <div class="lkp-row"><span class="lkp-k">Story mode</span><span class="grow"><button class="switch lkp-story" role="switch" aria-checked="${D.story}" data-lkp="story"><span class="tr"></span><span>${D.story?"On: galaxy, words and rewards":"Off: plain view"}</span></button></span></div>`}
 

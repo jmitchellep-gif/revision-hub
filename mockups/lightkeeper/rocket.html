@@ -109,7 +109,7 @@ h1{font-size:1.8rem}
  </div>
 </div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox"><div class="mhead"><h2 id="mTitle"></h2><button class="icon quiet" id="mClose" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mbody" id="mBody"></div><div class="mfoot" id="mFoot"></div></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox" tabindex="-1"><div class="mhead"><h2 id="mTitle"></h2></div><div class="mbody" id="mBody"></div><div class="mfoot" id="mFoot"></div></div></div>
 
 <div class="seq" id="seq" aria-live="polite"><button class="quiet skip" id="skip">Skip</button><div class="cap" id="cap"></div>
  <div class="fin" id="fin"><div class="kick">Lift-off complete</div><h2 style="font-size:2rem;margin:6px 0 10px">You're on board</h2><p class="mut" style="margin:0 0 18px">The ship is clear of Earth. The blast shutters stay closed for now: the window opens as its own achievement.</p><button class="done" id="finDone">Done</button></div>
@@ -209,7 +209,7 @@ function draw(){drawScene();drawRocket();drawSkills();drawTower()}
 
 /* one pop-up shell */
 let MFROM=null;
-function openModal(title,body,foot){MFROM=document.activeElement;$("#mTitle").innerHTML=title;$("#mBody").innerHTML=body;$("#mFoot").innerHTML=foot;$("#modal").classList.add("open");$("#mClose").focus()}
+function openModal(title,body,foot){MFROM=document.activeElement;$("#mTitle").innerHTML=title;$("#mBody").innerHTML=body;$("#mFoot").innerHTML=foot;$("#modal").classList.add("open");$("#modal .mbox").focus()}
 function closeModal(){$("#modal").classList.remove("open");MFROM&&MFROM.focus&&MFROM.focus()}
 function openTopic(id){const t=T[id],s=state(t);
  openModal(esc(t.part),`<div class="pcard"><div class="pimg ${s==="built"?"":"bp"}" style="background-image:url(img/rocket/parts/${t.img}.png)" role="img" aria-label="${esc(t.part)}"></div><div><div class="kick">${esc(t.sk.n)} · ${esc(t.sk.sys)}</div><h3 style="font-size:1.3rem;margin:6px 0 10px">${esc(t.d||t.n)}</h3><p class="mut" style="margin:0">${s==="built"?"Built. This part is on your rocket.":"Do this once and the part is built."}</p></div></div>`,

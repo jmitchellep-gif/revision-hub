@@ -118,3 +118,9 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
 :root{ /* quote card packs and backs */
  --qc-pack-dark:#0a0f22; --qc-pack-hi:#f4f7ff; --qc-back-glow:rgba(160,180,255,.16);
 }
+:root{ /* things you can edit look subtly clickable (John, 17 Dec): faint button look, hover highlight, edit pencil on hover only */
+ --ed-bg:rgba(160,180,255,.07); --ed-edge:rgba(160,180,255,.24);
+ --ed-hover-bg:rgba(160,180,255,.15); --ed-hover-edge:rgba(160,180,255,.6);
+ --ed-pen-bg:#1a2147;
+ --ed-pen-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef2ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E");
+}

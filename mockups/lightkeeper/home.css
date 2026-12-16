@@ -227,3 +227,19 @@ body.lt-open .toolrail button[aria-current]{background:var(--sel)}
 .lkp-note{border:1px solid var(--edge2);background:rgba(255,255,255,.04)}.lkp-note svg{flex:none;color:var(--mut)}
 @media (max-height:700px){.lkp-lead{font-size:15px;margin:0 0 2px}.lkp-uses li,.lkp-never{font-size:14px;line-height:1.3}.lkp-q{margin-top:5px}.lkp-grades button{min-height:46px}.lkp-row{min-height:50px;padding:4px 0}.hkp.lkp .hkp-h{padding-top:12px}}
 .lkp-draft{margin:6px 0 0;font-style:italic}
+
+/* ---------- things you can edit (shared, John 17 Dec) ----------
+   .ed     faint button look + hover highlight (for values shown as text: exam dates, target grade)
+   .ed-hl  keeps its own look, hover highlight only (things with their own colour: timetable blocks, free-time ranges, the profile pill)
+   Both show a small edit pencil on hover or keyboard focus, never permanently. Colours in tokens.css (--ed-*). */
+.ed,.ed-hl{cursor:pointer}
+.ed{position:relative;background:var(--ed-bg);border:1px solid var(--ed-edge);border-radius:10px;color:inherit;font:inherit;text-align:left;transition:background-color .12s,border-color .12s}
+.ed:hover,.ed:focus-visible{background:var(--ed-hover-bg);border-color:var(--ed-hover-edge)}
+.ed-hl{transition:box-shadow .12s}
+.ed-hl:hover,.ed-hl:focus-visible{box-shadow:0 0 0 2px var(--ed-hover-edge)}
+.ed::after,.ed-hl::after{content:"";position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:var(--ed-pen-bg) var(--ed-pen-icon) center/12px no-repeat;border:1px solid var(--ed-hover-edge);opacity:0;pointer-events:none;transition:opacity .12s;z-index:2}
+.ed:hover::after,.ed:focus-visible::after,.ed-hl:hover::after,.ed-hl:focus-visible::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.ed,.ed-hl,.ed::after,.ed-hl::after{transition:none}}
+.lkp-pill.ed-hl,.rng.ed-hl{position:relative}
+.lkp-tg.ed{align-items:flex-start;padding:8px 12px;min-height:0}
+.blk.ed-hl::after{display:none} /* timetable blocks are small and carry their own tick: ring only */

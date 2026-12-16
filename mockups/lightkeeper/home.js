@@ -36,7 +36,7 @@ const IC={map:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19
  paper:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>',skills:'<path d="M4 20l6-6M14 4l6 6-8 8-6-6z"/><path d="M15 9l-6 6"/>',obs:'<path d="M3 20h18M5 20V11a7 7 0 0114 0v9"/><path d="M12 4v3M9 14h6"/>',
  exam:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/>',
  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
- tools:'<path d="M3 9h18v11H3zM8 9V5h8v4M3 14h18"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',go:'<path d="M9 5l7 7-7 7"/>',check:'<path d="M5 12l5 5 9-10"/>',
+ tools:'<path d="M3 9h18v11H3zM8 9V5h8v4M3 14h18"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',back:'<path d="M15 5l-7 7 7 7"/>',go:'<path d="M9 5l7 7-7 7"/>',check:'<path d="M5 12l5 5 9-10"/>',
  warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',swap:'<path d="M7 7h13l-4-4M17 17H4l4 4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  book:'<path d="M4 4h7a3 3 0 013 3v14a2 2 0 00-2-2H4zM20 4h-5a1 1 0 00-1 1"/>',gem:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',home:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',calc:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/>'};
@@ -116,7 +116,7 @@ const EQ=[["average speed = distance moved ÷ time taken","v = s/t"],["accelerat
  ["voltage = current × resistance","V = I × R"],["power = current × voltage","P = I × V"],["energy transferred = current × voltage × time","E = I × V × t"],["wave speed = frequency × wavelength","v = f × λ"],
  ["efficiency = useful energy output ÷ total energy output × 100%",""],["work done = force × distance moved","W = F × d"],["kinetic energy = ½ × mass × speed²","KE = ½ × m × v²"],["power = work done ÷ time taken","P = W/t"]];
 function tools(){let d=$("#hkDrawer");if(!d){d=document.createElement("aside");d.id="hkDrawer";d.className="drawer";d.setAttribute("aria-label","Tools");document.body.appendChild(d);
-  d.innerHTML=`<div class="mhead" style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--edge)"><h2 style="flex:1">Tools</h2><button class="icon quiet" data-hk="tclose" aria-label="Close">${ic("close")}</button></div>
+  d.innerHTML=`<div class="mhead" style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--edge)"><h2 style="flex:1">Tools</h2></div>
   <div class="mbody"><div class="seg" role="tablist" style="width:100%;display:flex"><button style="flex:1" aria-selected="false" data-hk="tcalc">${ic("calc",20)}Calculator</button><button style="flex:1" aria-selected="true">Equations</button><button style="flex:1" aria-selected="false" data-hk="tunits">Units</button></div>
   <ul class="eqs" style="list-style:none;padding:0;margin:14px 0 0">${EQ.map(([w,s])=>`<li style="padding:10px 0;border-top:1px solid var(--edge);display:flex;gap:12px"><span style="flex:1;white-space:nowrap">${esc(w)}</span><b style="white-space:nowrap">${esc(s)}</b></li>`).join("")}</ul></div>`}
  requestAnimationFrame(()=>d.classList.add("open"))}

@@ -102,7 +102,7 @@ const guideHTML=s=>`<div class="guide"><span class="em" aria-hidden="true">${EMB
 const guideBtn=()=>HK.story?`<button class="gsw" data-guide aria-pressed="${GUIDE}" title="Turn the guide on or off">${GUIDE?"Guide on":"Guide off"}</button>`:"";
 
 /* a full chart view, the same wherever it opens */
-const chartView=k=>{const g=G().find(x=>x.k===k);return `<div class="cview"><div class="chead">${ic(g.ic,22)}<h2>${esc(g.n)}</h2><span class="mut">${esc(g.v)} · ${esc(g.d)}</span><button class="btn quiet" data-hkc="back" title="Back (Esc)">${ic("close",18)}Close</button></div><div class="cbody">${g.full()}</div></div>`};
+const chartView=k=>{const g=G().find(x=>x.k===k);return `<div class="cview"><div class="chead">${ic(g.ic,22)}<h2>${esc(g.n)}</h2><span class="mut">${esc(g.v)} · ${esc(g.d)}</span><button class="btn quiet" data-hkc="back" title="Back (Esc)">Close</button></div><div class="cbody">${g.full()}</div></div>`};
 /* the next step block: title, Vega or the reason, the amber button and the two Ors */
 const nextHTML=(o={})=>{const s=HK.step(0),or=HK.ors(),st=HK.story;return `<div class="nx"><div class="nx-k"><span class="tag" style="color:${s.rule===2?"var(--fade)":"var(--main)"}">${s.rule===2?"⚠ ":""}Next step · ${esc(s.kind)} · ${s.mins} min</span>${o.noguideBtn?"":guideBtn()}</div>
  <h1 class="nx-t">${esc(s.title)}</h1>${GUIDE&&st&&!o.noguide?guideHTML(s):`<p class="nx-why">${esc(s.why)}</p>`}
