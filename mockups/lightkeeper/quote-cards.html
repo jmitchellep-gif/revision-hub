@@ -75,12 +75,60 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
 #open .show{opacity:1;transform:none}
 #open .btn{opacity:0;transition:opacity 1s}
 #open .btn.show{opacity:1}
-#rv{background:var(--qc-veil);backdrop-filter:blur(6px)}
-#rv h2{margin:0;font:800 24px var(--font-head);color:var(--acc-gold);text-align:center}
-#rv p{margin:0;color:var(--mut);font:600 var(--fs-small) var(--font-body)}
-#rv .qw{animation:arrive 1.1s cubic-bezier(.2,.9,.25,1) both}
-@keyframes arrive{0%{transform:scale(.1) rotate(-25deg);opacity:0;filter:blur(8px) brightness(3)}60%{transform:scale(1.08) rotate(3deg);opacity:1;filter:blur(0) brightness(1.6)}100%{transform:none;filter:none}}
-@media (prefers-reduced-motion:reduce){.qc,#rv .qw,#open blockquote span,#open cite{transition:none;animation:none}}
+#rv{background:radial-gradient(ellipse at 50% 40%,var(--quote1),var(--qc-veil) 70%);backdrop-filter:blur(8px);gap:14px;overflow:hidden}
+.stage{user-select:none;-webkit-user-select:none;touch-action:none;position:relative;width:310px;height:490px;display:grid;place-items:center;perspective:1200px}
+.stage .qw{position:absolute;left:21px;top:30px;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .4s;transform:translateY(18px) scale(.97);z-index:1}
+.stage.out .qw{transform:translateY(-6px) scale(1.04)}
+.stage .qw.fly{transition:transform .75s cubic-bezier(.5,0,.2,1),opacity .75s}
+/* the light behind a revealed card */
+.rays{position:absolute;inset:-60%;opacity:0;transition:opacity 1.2s;z-index:0;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg,var(--acc) 0 4deg,transparent 4deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);animation:spin 40s linear infinite}
+.stage.front .rays{opacity:.22}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* the foil pack: two pieces so the top can tear off */
+.pack{position:absolute;inset:0;z-index:2;cursor:pointer;transition:transform .2s;transform-style:preserve-3d;--pw:310px;--ph:490px;--th:64px;filter:drop-shadow(0 24px 40px var(--qc-shadow))}
+.pk{position:absolute;left:0;right:0;background:
+ radial-gradient(circle at var(--mx,40%) var(--my,30%),var(--qc-foil-hi),var(--qc-foil-0) 32%),
+ repeating-linear-gradient(96deg,var(--qc-foil-0) 0 9px,var(--qc-rim) 9px 10px),
+ radial-gradient(ellipse at 50% 42%,var(--qc-pack-dark) 0 28%,transparent 62%),
+ linear-gradient(120deg,var(--qc-pack-dark) 0%,var(--acc) 30%,var(--qc-pack-dark) 52%,var(--acc) 76%,var(--qc-pack-dark) 100%);
+ background-size:var(--pw) var(--ph)}
+.ptop{top:0;height:var(--th);background-position:0 0;
+ -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 51% repeat-x,linear-gradient(#000,#000) bottom/100% 51% no-repeat;
+ mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 51% repeat-x,linear-gradient(#000,#000) bottom/100% 51% no-repeat;
+ transition:transform .7s cubic-bezier(.3,.6,.3,1),opacity .7s;transform-origin:100% 100%}
+.pbody{top:var(--th);bottom:0;background-position:0 calc(-1 * var(--th));
+ -webkit-mask:linear-gradient(#000,#000) top/100% 51% no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 51% repeat-x;
+ mask:linear-gradient(#000,#000) top/100% 51% no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 51% repeat-x;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;transition:transform .9s cubic-bezier(.5,0,.3,1) .25s}
+.perf{position:absolute;left:10px;right:10px;top:calc(var(--th) - 1px);height:2px;z-index:3;background:repeating-linear-gradient(90deg,var(--qc-pack-hi) 0 5px,transparent 5px 10px);opacity:.75}
+.rip{position:absolute;left:0;top:calc(var(--th) - 3px);height:6px;width:calc(var(--tear,0) * 100%);z-index:4;background:var(--qc-pack-hi);box-shadow:0 0 12px var(--qc-pack-hi);border-radius:3px;pointer-events:none}
+.notch{position:absolute;left:0;top:calc(var(--th) - 9px);width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:10px solid var(--qc-veil);z-index:4}
+.pbody .wm{font:800 44px/1 var(--font-head);letter-spacing:.14em;color:var(--qc-pack-hi);text-shadow:0 2px 0 var(--qc-pack-dark),0 0 18px var(--qc-shadow)}
+.pbody .ps{font:800 13px var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--qc-pack-dark);background:var(--qc-pack-hi);padding:4px 12px;border-radius:99px}
+.pbody .pn{font:italic 500 20px var(--font-quote);color:var(--qc-pack-hi);text-shadow:0 1px 6px var(--qc-pack-dark)}
+.pbody .pc{font:700 var(--fs-cap) var(--font-body);color:var(--qc-pack-hi);opacity:.9;margin-top:18px}
+.pack.torn .ptop{transform:translate(70px,-150px) rotate(24deg);opacity:0}
+.pack.torn .perf,.pack.torn .notch{opacity:0}
+.pack.drop .pbody{transform:translateY(110vh) rotate(5deg)}
+.pack.gone{display:none}
+.pack:not(.torn) .pbody{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-.6deg)}}
+#rv.enter .stage{animation:drop-in .8s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes drop-in{from{transform:translateY(-70vh) rotate(-8deg)}}
+/* the set strip */
+.rvbar{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:150px}
+.strip{display:flex;gap:10px;align-items:flex-end}
+.strip .sl{width:54px;height:86px;border-radius:8px;border:1.5px dashed var(--edge2);display:grid;place-items:center;font:800 var(--fs-cap) var(--font-body);color:var(--dim);background:var(--panel-solid) center/cover;transition:box-shadow .4s}
+.strip .sl.got{border:2px solid var(--acc);color:transparent}
+.strip .sl.now{box-shadow:0 0 0 3px var(--acc),0 0 22px var(--acc)}
+.strip small{display:block;text-align:center;font:700 var(--fs-cap) var(--font-body);color:var(--mut)}
+#rvDone{opacity:0;pointer-events:none;transition:opacity .4s}
+#rv.ready #rvDone{opacity:1;pointer-events:auto}
+/* card back art (placeholder for the Gemini back) */
+.back .in{background:radial-gradient(circle at 50% 38%,var(--qc-back-glow),transparent 62%),repeating-conic-gradient(from 10deg at 50% 38%,var(--qc-rim) 0 3deg,transparent 3deg 24deg),var(--qc-inner)}
+.back .in::before{content:"COSMOS";font:800 13px var(--font-head);letter-spacing:.3em;color:var(--acc);opacity:.85}
+@media (prefers-reduced-motion:reduce){.qc,.stage .qw,.pk,.rays,#rv.enter .stage,.pack .pbody,#open blockquote span,#open cite{transition:none!important;animation:none!important}}
 </style></head>
 <body>
 <div class="top"><h1>Quote cards<small>Mock-up for the Radioactivity demo. Real photos and real quotes; the frame and card back are placeholders for Gemini art.</small></h1>
@@ -115,7 +163,14 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
  <blockquote><span>Though my soul may set in darkness, it will rise in perfect light;</span><span>I have loved the stars too fondly to be fearful of the night.</span><cite>Sarah Williams, "The Old Astronomer" (1867)</cite></blockquote>
  <button class="btn main" id="openGo">Begin</button>
 </div>
-<div class="ov" id="rv" role="dialog" aria-label="New card"><h2 id="rvT">New card for your collection</h2><div id="rvCard"></div><button class="btn done" id="rvDone">Add to my collection</button></div>
+<div class="ov" id="rv" role="dialog" aria-label="New card">
+ <div class="stage" id="stage"><div class="rays"></div><div id="rvCard"></div>
+  <div class="pack" id="pack" role="button" tabindex="0" aria-label="Tear open the pack">
+   <div class="pk ptop"></div><div class="pk pbody"><span class="wm">COSMOS</span><span class="ps" id="pkSet"></span><span class="pn" id="pkName"></span><span class="pc">1 quote card</span></div>
+   <span class="perf"></span><span class="notch"></span><span class="rip"></span></div>
+ </div>
+ <div class="rvbar"><div><div class="strip" id="strip"></div><small id="stripT"></small></div><button class="btn done" id="rvDone">Add to my set</button></div>
+</div>
 
 <script>
 const WM="https://upload.wikimedia.org/wikipedia/commons/thumb/";
@@ -187,18 +242,43 @@ const row=document.getElementById("row");
 document.getElementById("read").innerHTML=CARDS.filter(c=>c.id!=="williams").map(c=>`<p><span class="rq">${c.q}</span> <b>${c.who}</b></p>`).join("");
 row.innerHTML=CARDS.filter(c=>c.id!=="williams").map(c=>`<div class="slotw">${cardHTML(c)}<div class="when">${c.when}</div></div>`).join("");wire(row);
 addEventListener("deviceorientation",e=>{if(e.gamma==null)return;document.querySelectorAll(".qc:not(.live)").forEach(el=>{const gx=Math.max(-1,Math.min(1,e.gamma/30)),gy=Math.max(-1,Math.min(1,(e.beta-40)/30));el.classList.add("shine");el.style.setProperty("--mx",50+gx*40+"%");el.style.setProperty("--my",50+gy*40+"%")})});
-/* reveal a card */
-const rv=document.getElementById("rv");
-function reveal(id,title){document.getElementById("rvT").textContent=title;document.getElementById("rvCard").innerHTML=cardHTML(CARDS.find(c=>c.id===id));wire(rv);rv.classList.add("on");document.getElementById("rvDone").focus()}
-const closeRv=()=>rv.classList.remove("on");
+/* reveal a card: a foil pack drops in, tear it open, the card comes out face down, flip it */
+const rv=document.getElementById("rv"),stage=document.getElementById("stage"),pack=document.getElementById("pack");
+let cur=null,torn=false,shown=false;
+const setOf=c=>CARDS.filter(x=>x.set===c.set);
+function strip(c,fill){const ss=setOf(c),k=ss.indexOf(c);
+ document.getElementById("strip").innerHTML=ss.map((x,i)=>`<div class="sl ${i<k||(fill&&i===k)?"got":""} ${i===k?"now":""}" style="${i<k||(fill&&i===k)?`background-image:url('${x.img}')`:""}">${ss.length>1?i+1:"00"}</div>`).join("");
+ document.getElementById("stripT").textContent=ss.length>1?`${c.set} · ${k+(fill?1:0)} of ${ss.length} collected`:"Your collection starts here"}
+function reveal(id){cur=CARDS.find(c=>c.id===id);torn=shown=false;
+ const accCls=cur.fin==="gold"?"gold":(cur.set==="Looking up"?"s7":"silver");rv.className="ov on enter "+accCls;
+ document.getElementById("rvCard").innerHTML=cardHTML(cur);wire(stage);
+ const q=stage.querySelector(".qc");q.classList.add("flip");
+ q.addEventListener("click",()=>{if(!q.classList.contains("flip")&&!shown){shown=true;stage.classList.add("front");rv.classList.add("ready");document.getElementById("rvDone").focus()}});
+ stage.className="stage";pack.className="pack";pack.style.transform="";pack.style.setProperty("--tear",0);
+ document.getElementById("pkSet").textContent=cur.set==="Looking up"?"Radioactivity set":cur.set;
+ document.getElementById("pkName").textContent=cur.set==="Looking up"?"Looking up":"Cosmos";
+ strip(cur,false);setTimeout(()=>rv.classList.remove("enter"),900);pack.focus()}
+function tear(){if(torn)return;torn=true;pack.style.setProperty("--tear",1);pack.classList.add("torn");
+ const R=reduce?0:1;setTimeout(()=>{pack.classList.add("drop");stage.classList.add("out")},450*R);setTimeout(()=>pack.classList.add("gone"),1400*R)}
+/* drag along the perforation to tear; a click or Enter tears it too */
+let dx=null;
+pack.addEventListener("pointerdown",e=>{dx=e.clientX;pack.setPointerCapture(e.pointerId)});
+pack.addEventListener("pointermove",e=>{const r=pack.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;if(!torn)pack.style.transform=`rotateY(${(px-.5)*14}deg) rotateX(${(.5-py)*10}deg)`;pack.style.setProperty("--mx",(e.clientX-r.left)/r.width*100+"%");pack.style.setProperty("--my",(e.clientY-r.top)/r.height*100+"%");
+ if(dx!==null&&!torn){const t=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));pack.style.setProperty("--tear",t);if(t>.85)tear()}});
+pack.addEventListener("pointerleave",()=>{if(dx===null)pack.style.transform=""});
+pack.addEventListener("pointerup",()=>{if(!torn)tear();dx=null});
+pack.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tear()}});
+function closeRv(){if(!shown){rv.className="ov";return}
+ const w=stage.querySelector(".qw"),slot=document.querySelector("#strip .now");const a=w.getBoundingClientRect(),b=slot.getBoundingClientRect();
+ w.classList.add("fly");w.style.transform=`translate(${b.left+b.width/2-(a.left+a.width/2)}px,${b.top+b.height/2-(a.top+a.height/2)}px) scale(${b.width/a.width})`;w.style.opacity=".2";
+ rv.classList.remove("ready");stage.classList.remove("front");setTimeout(()=>{strip(cur,true)},reduce?0:650);setTimeout(()=>{rv.className="ov"},reduce?300:1500)}
 document.getElementById("rvDone").onclick=closeRv;
-rv.addEventListener("click",e=>{if(e.target===rv)closeRv()});
 /* the opening: the quote on black, then it becomes the first card */
 const op=document.getElementById("open"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;let timers=[];
 document.getElementById("openBtn").onclick=()=>{op.classList.add("on");const parts=[...op.querySelectorAll("blockquote span, cite, .btn")];parts.forEach(p=>p.classList.remove("show"));
  timers.forEach(clearTimeout);timers=parts.map((p,i)=>setTimeout(()=>p.classList.add("show"),reduce?0:600+i*1900))};
-document.getElementById("openGo").onclick=()=>{op.classList.remove("on");reveal("williams","Your first card")};
-document.getElementById("earnBtn").onclick=()=>reveal("wilde","New card for your collection");
-addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(rv.classList.contains("on"))closeRv();else if(op.classList.contains("on"))op.classList.remove("on")});
+document.getElementById("openGo").onclick=()=>{op.classList.remove("on");reveal("williams")};
+let nxt=0;document.getElementById("earnBtn").onclick=()=>{const ss=CARDS.filter(c=>c.set==="Looking up");reveal(ss[nxt%ss.length].id);nxt++};
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(rv.classList.contains("on"))rv.className="ov";else if(op.classList.contains("on"))op.classList.remove("on")});
 </script>
 </body></html>

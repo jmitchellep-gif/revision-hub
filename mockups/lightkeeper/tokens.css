@@ -115,3 +115,6 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  /* opening quote */
  --open-veil:rgba(3,5,13,.72);
 }
+:root{ /* quote card packs and backs */
+ --qc-pack-dark:#0a0f22; --qc-pack-hi:#f4f7ff; --qc-back-glow:rgba(160,180,255,.16);
+}
