@@ -83,7 +83,7 @@ function compose(){if(ready<2)return;const c=COMP.getContext("2d"),w=IW*RS,h=IH*
  c.globalCompositeOperation="destination-in";c.drawImage(MASK,0,0,w,h);c.globalCompositeOperation="destination-over";c.drawImage(VEIL,0,0,w,h);
  c.globalCompositeOperation="destination-in";c.drawImage(FEATHER,0,0,w,h);c.globalCompositeOperation="source-over";
  bakeDone();if(TOP.some(T=>T.done)){const t=document.createElement("canvas");t.width=w;t.height=h;const x=t.getContext("2d");try{x.filter="saturate(1.25) brightness(1.15)"}catch(e){}x.drawImage(LIT,0,0,w,h);x.filter="none";x.globalCompositeOperation="destination-in";x.drawImage(DONEM,0,0,w,h);
-  c.globalCompositeOperation="lighter";c.globalAlpha=.55;c.drawImage(t,0,0);c.globalAlpha=1;c.globalCompositeOperation="source-over"}if(SEE)seeing(c,w,h)}
+  c.globalCompositeOperation="lighter";c.globalAlpha=.42;c.drawImage(t,0,0);c.globalAlpha=1;c.globalCompositeOperation="source-over"}if(SEE)seeing(c,w,h)}
 /* ?see=1: before launch the student sees the galaxy from the pad, through Earth's air: softer, duller and grainy. Stars, labels and clicks are unchanged. */
 let GRAIN=null;function seeing(c,w,h){const t=document.createElement("canvas");t.width=w;t.height=h;const x=t.getContext("2d");try{x.filter=`blur(${Math.round(w/900)}px) saturate(.7) brightness(.8)`}catch(e){}x.drawImage(COMP,0,0);
  if(!GRAIN){GRAIN=document.createElement("canvas");GRAIN.width=GRAIN.height=160;const g=GRAIN.getContext("2d"),d=g.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=60}g.putImageData(d,0,0)}
@@ -132,7 +132,10 @@ function draw(now){
   /* no spikes: diffraction spikes come from the telescope, so only stars carry them, all one way. A discovery is a gold orb in a thin gold ring */
   ctx.fillStyle="rgba(255,236,170,.95)";ctx.beginPath();ctx.arc(0,0,r*.55,0,7);ctx.fill();ctx.strokeStyle="rgba(255,226,140,.9)";ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(0,0,r*1.5,0,7);ctx.stroke();ctx.restore();sb.hit=[x,y,Math.max(18,r*2.2)]});
  TOP.forEach((T,i)=>{const L=T.L;
-  T.nodes.forEach(n=>{n.vis=n.j<=L+1;if(!n.vis)return;const [x,y]=SC(n.x,n.y);n.sx=x;n.sy=y;drawStar(n,x,y,k,T.c)});
+  T.nodes.forEach(n=>{n.vis=n.j<=L+1;if(!n.vis)return;const [x,y]=SC(n.x,n.y);n.sx=x;n.sy=y;
+   /* on a full-brightness arm each star sits in a soft pool of shadow, so it still stands out and reads as something to click */
+   if(T.done){const R=22*k,q=ctx.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,"rgba(3,5,13,.72)");q.addColorStop(.55,"rgba(3,5,13,.4)");q.addColorStop(1,"rgba(3,5,13,0)");ctx.fillStyle=q;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill()}
+   drawStar(n,x,y,k,T.c)});
   /* a warm glow deeper in the dark marks where the arm continues */
   T.tease=null;if(L<T.nodes.length-3){const m=T.nodes[Math.min(T.nodes.length-1,Math.floor((L+1+T.nodes.length)/2))],[x,y]=SC(m.x,m.y),r=30*cam.s;
    const q=ctx.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,"rgba(255,200,140,.32)");q.addColorStop(.4,T.c+"44");q.addColorStop(1,T.c+"00");ctx.fillStyle=q;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();T.tease=[x,y,r]}});
