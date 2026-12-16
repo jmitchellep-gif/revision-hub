@@ -80,6 +80,8 @@ for (const f of files) {
       }
       if (it.type === "nuclide") it.variants.forEach((v, vi) => {
         M.markItem(it, vi, { A: String(v.answer.A), Z: String(v.answer.Z) }).ok ? pass++ : bad(it.id, "key " + vi);
+        (v.common || []).forEach(c => { const r = M.markItem(it, vi, { A: String(c.A), Z: String(c.Z) }); !r.ok && r.why.includes(c.why) ? pass++ : bad(it.id, "common error not explained " + JSON.stringify(c)); });
+        if (!it.errors) return;
         const sw = M.markItem(it, vi, { A: String(v.answer.Z), Z: String(v.answer.A) });
         !sw.ok && sw.why.length ? pass++ : bad(it.id, "swap not caught " + vi);
         const nn = M.markItem(it, vi, { A: String(v.N), Z: String(v.answer.Z) });
@@ -101,13 +103,15 @@ for (const f of files) {
 }
 // ---------- clue checks: can a student find the answer from the pattern of the options? ----------
 const STOP = new Set("a an the of to in is it its and or but for on at by with as are be that this than then so has have each one all no not".split(" "));
-const words = t => String(t).toLowerCase().replace(/\[\[(\w+)\|(\w+)\|(\w+)\]\]/g, " $1 $2 $3 ").replace(/[^a-z0-9.\/+−-]+/g, " ").split(" ").filter(w => w && !STOP.has(w));
-function clueCheck(id, opts, v) {
+const words = t => String(t).toLowerCase().replace(/\[\[([^|\]]+)\|([^|\]]+)\|([^|\]]+)\]\]/g, " $1 $2 $3 ").replace(/[^a-z0-9.\/+−-]+/g, " ").split(" ").filter(w => w && !STOP.has(w));
+function clueCheck(id, opts, v, grid) {
   const texts = opts.map(o => M.fill(o.t, v)), ok = opts.map(o => o.ok), n = texts.length, W = texts.map(t => new Set(words(t)));
   if (n < 3) return;
   const right = ok.map((b, i) => b ? i : -1).filter(i => i >= 0);
+  // In a matching grid (every column offers the same options) each option is right somewhere, so length and shared words give nothing away.
+  if (grid) return;
   // 1. longest option is the answer
-  const len = texts.map(t => t.replace(/\[\[|\]\]|\|/g, "").length), sorted = len.slice().sort((a, b) => b - a);
+  const len = texts.map(t => t.replace(/\[\[[^\]]*\]\]/g, "XXX").length), sorted = len.slice().sort((a, b) => b - a);   // a stacked symbol is about the same width whatever its numbers
   right.forEach(i => { if (len[i] === sorted[0] && len[i] > sorted[1] * 1.15 && ok.filter(Boolean).length === 1) bad(id, `clue: answer is clearly the longest option ("${texts[i]}")`); });
   // 2. answer shares the most words with the other options (the "middle" option)
   const shared = W.map((w, i) => W.reduce((s, x, j) => j === i ? s : s + [...w].filter(t => x.has(t)).length, 0));
@@ -137,7 +141,9 @@ for (const f of files) {
       if (it.tier1) sets.push(it.tier1.options, it.tier2.options);
       if (it.fix) sets.push(it.fix.options);
       const before = fail;
-      sets.forEach(o => clueCheck(it.id + (vs.length > 1 ? "#" + vi : ""), o, v));
+      const key = o => o.map(x => x.t).sort().join("|");
+      const grid = it.columns && it.columns.length > 1 && it.columns.every(c => key(c.options) === key(it.columns[0].options));
+      sets.forEach(o => clueCheck(it.id + (vs.length > 1 ? "#" + vi : ""), o, v, grid && it.columns.some(c => c.options === o)));
       if (fail === before) pass++;
     });
   }
@@ -149,9 +155,10 @@ for (const f of files) {
     const specs = data.stars[star].spec;
     if (!data.items.some(i => i.star === star)) continue;
     for (let r = 0; r < 200; r++) {
-      const c = M.buildCheck(data.items, star, specs, {});
+      const want = r % 2 ? 5 : 10;
+      const c = M.buildCheck(data.items, star, specs, { length: want });
       const fam = c.map(q => q.item.id.replace(/[abc]$/, ""));
-      const okLen = c.length === Math.max(4, Math.min(6, specs.length));
+      const okLen = c.length === want;
       const okFam = new Set(fam).size === fam.length;
       const okSpec = specs.every(s => c.some(q => q.item.spec === s));
       okLen && okFam && okSpec ? pass++ : bad("buildCheck " + star, `len ${c.length} fam ${okFam} spec ${okSpec}`);

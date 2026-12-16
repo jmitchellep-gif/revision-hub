@@ -16,9 +16,9 @@
   // ---------- typed answers ----------
   var SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
   function normText(s) {
-    s = String(s == null ? "" : s).toLowerCase();
+    s = String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");   // Müller -> muller
     s = s.replace(/[‐-―\-_/]/g, " ");          // hyphens and slashes count as spaces
-    s = s.replace(/[^a-z0-9 ]/g, "");                     // drop punctuation
+    s = s.replace(/[^a-z0-9\u03b1-\u03c9 ]/g, "");         // drop punctuation (keep Greek letters: α, β, γ)
     s = s.replace(/\s+/g, " ").trim();
     s = s.replace(/^(the|a|an) /, "");
     return s;
@@ -95,9 +95,10 @@
     if (!a) return { ok: false, blank: true };
     // exact reject first, then exact accept, then slips (a reject beats a slip match)
     var rej = matchesList(answer, item.reject), acc = matchesList(answer, item.accept);
-    if (rej && rej.exact) return { ok: false, rejected: rej.to };
+    var rw = function (r) { return (item.reject_why || {})[r.to]; };
+    if (rej && rej.exact) return { ok: false, rejected: rej.to, why: rw(rej) };
     if (acc && acc.exact) return { ok: true, matched: acc.to };
-    if (rej) return { ok: false, rejected: rej.to };
+    if (rej) return { ok: false, rejected: rej.to, why: rw(rej) };
     if (acc) return { ok: true, matched: acc.to, slip: true };
     var sug = soundSuggest(item, answer);
     if (sug) return { ok: false, suggest: sug };
@@ -173,8 +174,10 @@
   function markNuclide(item, vi, resp) {
     var v = variantOf(item, vi), want = v.answer; resp = resp || {};
     var A = String(resp.A == null ? "" : resp.A).trim(), Z = String(resp.Z == null ? "" : resp.Z).trim();
-    var a = /^\d+$/.test(A) ? +A : NaN, z = /^\d+$/.test(Z) ? +Z : NaN;
+    var num = function (t) { t = t.replace(/−/g, "-"); return /^[-+]?\d+$/.test(t) ? +t : NaN; };
+    var a = num(A), z = num(Z);
     var res = { ok: a === want.A && z === want.Z, answer: want, why: [] };
+    if (!res.ok && v.common) v.common.forEach(function (c) { if (c.A === a && c.Z === z) res.why.push(c.why); });
     if (!res.ok && item.errors) {
       if (a === want.Z && z === want.A) res.why.push(item.errors.swap);
       else {
@@ -210,7 +213,8 @@
   function buildCheck(pool, star, specs, opts) {
     opts = opts || {};
     var seen = opts.seen || {}, rnd = opts.random || Math.random;
-    var len = Math.max(4, Math.min(6, specs.length));
+    // First check on a star: 10 questions (John, 16 Dec). Review checks are shorter (opts.length).
+    var len = opts.length || 10;
     var bySpec = {};
     specs.forEach(function (s) {
       var fresh = pool.filter(function (it) { return it.star === star && it.spec === s && it.use.indexOf("check") >= 0 && !seen[it.id]; });

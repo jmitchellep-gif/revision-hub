@@ -1,3 +1,4 @@
+import os
 """Star check question pool: Radioactivity (sample: S51 Atoms and isotopes, S55 Activity and half-life).
 
 All questions are original, written for the hub. Misconceptions come from our private exam analysis,
@@ -579,6 +580,32 @@ add(id="S55-24", star=S, spec="P7.12", type="spot", level=2,
                      o("After two half-lives, an eighth of them are left.", why="An eighth is left after three half-lives, not two.")]},
     feedback="Each half-life halves what is left: 1 → 1/2 → 1/4 → 1/8. It never reaches zero.",
     key_terms=["half-life", "undecayed nuclei"])
+
+
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivity_rest.py"), encoding="utf-8").read())
+
+# Feedback for specific wrong typed answers (John, 16 Dec: say why a listed wrong answer is wrong)
+REJECT_WHY = {
+    "S51-05": {"proton": "Protons are in the nucleus, but they are positive.", "electron": "Electrons are negative, and they are outside the nucleus."},
+    "S51-11": {"nucleus": "The nucleus is the centre of the atom. Electrons are in shells around it."},
+    "S51-14": {"mass number": "Mass number counts protons and neutrons together.", "nucleon number": "Nucleon number counts protons and neutrons together.",
+               "neutron number": "The number of protons is what we want here: the atomic number."},
+    "S51-15": {"atomic number": "Atomic number counts only the protons.", "proton number": "Proton number counts only the protons.",
+               "atomic mass": "For one nucleus, use mass number (protons + neutrons)."},
+    "S51-17": {"protons": "Both are carbon, so both have 6 protons.", "electrons": "Neutral atoms of both have 6 electrons. The difference is in the nucleus."},
+    "S51-22": {"ions": "An ion is an atom that has gained or lost electrons. Isotopes differ in neutrons.", "isomers": "Isomers are a chemistry idea about molecules, not nuclei."},
+    "S55-01": {"counts per second": "Counts per second is a count rate from a detector. Activity is decays per second, in becquerels.",
+               "hertz": "Hertz is the unit of frequency.", "sievert": "The sievert measures radiation dose, not activity.", "gray": "The gray measures absorbed dose, not activity."},
+    "S55-08": {"mass": "Examiners don't accept mass. Say the activity, or the number of undecayed nuclei.",
+               "amount": "Too vague for the mark. Say the activity, or the number of undecayed nuclei.",
+               "substance": "Too vague for the mark. Say the activity, or the number of undecayed nuclei."},
+    "S55-11": {"half time": "The name is half-life."},
+}
+for it in items:
+    if it["id"] in REJECT_WHY:
+        for k in REJECT_WHY[it["id"]]:
+            assert k in it["reject"], (it["id"], k)
+        it["reject_why"] = REJECT_WHY[it["id"]]
 
 # ---------------------------------------------------------------------
 # Easier and harder versions of the templated questions (John, 16 Dec: separate questions, one level each)

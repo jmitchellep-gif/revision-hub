@@ -92,6 +92,7 @@ input.tx.num{width:180px}
 input.tx.unit{width:120px}
 input.tx.sm{width:76px;min-height:40px;text-align:right;padding:0 10px}
 .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.cols.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cols b{display:block;margin-bottom:2px}
 .nucin{display:inline-flex;align-items:center;gap:8px;margin:4px 0}
 .nucin .st{display:flex;flex-direction:column;gap:6px}
@@ -139,13 +140,13 @@ svg.gr text{fill:var(--mut);font:600 13px var(--font-body)}
 "use strict";
 var D = window.LK_QUESTIONS.radioactivity, M = window.LKMark;
 var ITEMS = D.items, state = {star: "S51", mode: "review", vi: {}, resp: {}, done: {}, part: {}};
-var KIND = {mcq: "Multiple choice", multi: "Choose several", twotier: "Two-part", columns: "Two columns", nuclide: "Complete the symbol", typed: "Typed answer", numeric: "Calculation", spot: "Spot the error"};
+var KIND = {mcq: "Multiple choice", multi: "Choose several", twotier: "Two-part", columns: "Columns", nuclide: "Complete the symbol", typed: "Typed answer", numeric: "Calculation", spot: "Spot the error"};
 var LEVEL = {1: "Recall", 2: "Apply", 3: "Stretch"};
 var $ = function(s, r){ return (r || document).querySelector(s); };
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function rich(s, v){
   s = esc(M.fill(s, v));
-  return s.replace(/\[\[(\w+)\|(\w+)\|(\w+)\]\]/g, function(_, a, z, x){
+  return s.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
     return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="st"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>';
   });
 }
@@ -157,7 +158,7 @@ function workLine(l){
 }
 function count(star){ return ITEMS.filter(function(i){ return i.star === star; }).length; }
 
-$("#status").textContent = "Sample for review · " + ITEMS.length + " questions · 2 of 9 stars";
+$("#status").textContent = "Radioactivity · " + ITEMS.length + " questions · " + new Set(ITEMS.map(function (it) { return it.star; })).size + " of 9 stars";
 
 function nav(){
   var h = '<h2>Stars</h2>';
@@ -225,7 +226,7 @@ function reviewCard(it){
     });
   }
   if (it.type === "columns"){
-    h += '<div class="cols">' + it.columns.map(function(c){
+    h += '<div class="cols' + (it.columns.length > 2 ? ' n3' : '') + '">' + it.columns.map(function(c){
       return '<div><b>' + esc(c.q) + '</b><ul class="opts">' + c.options.map(function(o){
         return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t) + '</span><span class="why">' + esc(o.why) + '</span>') + '</li>';
       }).join('') + '</ul></div>';
@@ -239,7 +240,7 @@ function reviewCard(it){
   }
   if (it.type === "typed"){
     h += '<div class="rowl"><span class="lab">Accepted</span>' + it.accept.map(function(a){ return '<span class="chip">' + esc(a) + '</span>'; }).join('') + '</div>';
-    if (it.reject && it.reject.length) h += '<div class="rowl"><span class="lab">Not accepted</span>' + it.reject.map(function(a){ return '<span class="chip no">' + esc(a) + '</span>'; }).join('') + '</div>';
+    if (it.reject && it.reject.length) h += '<div class="rowl"><span class="lab">Not accepted</span>' + it.reject.map(function(a){ var w = (it.reject_why || {})[a]; return '<span class="chip no"' + (w ? ' title="' + esc(w) + '"' : '') + '>' + esc(a) + '</span>'; }).join('') + '</div>' + Object.keys(it.reject_why || {}).map(function(k){ return '<div class="rowl"><span class="lab"></span><span class="hint">“' + esc(k) + '”: ' + esc(it.reject_why[k]) + '</span></div>'; }).join('');
     h += '<div class="rowl"><span class="lab">Box hint</span><span class="hint">' + esc(it.answer_hint || '') + '</span></div>';
   }
   if (it.type === "numeric"){
@@ -284,7 +285,7 @@ function tryCard(it, key, opts){
   // Part 2 appears only once part 1 is locked, so its reasons can't be used to answer part 1.
   var p2 = it.type === "twotier" && (state.part[key] === 2 || res);
   if (it.type === "twotier") h += '<div class="tier"><b>' + esc(it.tier1.q) + '</b>' + (p2 ? choices(it.tier1.options, key, false, "t1").replace(/<button /g, '<button disabled ') : choices(it.tier1.options, key, false, "t1")) + '</div>' + (p2 ? '<div class="tier"><b>' + esc(it.tier2.q) + '</b>' + choices(it.tier2.options, key, false, "t2") + '</div>' : '');
-  if (it.type === "columns") h += '<div class="cols">' + it.columns.map(function(c, k){ return '<div><b>' + esc(c.q) + '</b>' + choices(c.options, key, false, "c" + k) + '</div>'; }).join('') + '</div>';
+  if (it.type === "columns") h += '<div class="cols' + (it.columns.length > 2 ? ' n3' : '') + '">' + it.columns.map(function(c, k){ return '<div><b>' + esc(c.q) + '</b>' + choices(c.options, key, false, "c" + k) + '</div>'; }).join('') + '</div>';
   if (it.type === "nuclide"){
     var nr = r || {};
     h += '<div class="nucin"><span class="st"><input class="tx sm" data-f="A" inputmode="numeric" aria-label="Top number" value="' + esc(nr.A || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off"><input class="tx sm" data-f="Z" inputmode="numeric" aria-label="Bottom number" value="' + esc(nr.Z || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off"></span><span class="sym">' + esc(M.fill(it.symbol, v)) + '</span></div>';
@@ -321,6 +322,7 @@ function tryCard(it, key, opts){
       why.push("Answer: " + res.answer + " " + M.fill((it.unit && it.unit.show) || (v.u || ''), v));
     }
     if (it.type === "nuclide" && !res.ok) why.push("Answer: " + res.answer.A + " on top, " + res.answer.Z + " at the bottom.");
+    if (it.type === "typed" && !res.ok && res.why) why.push(res.why);
     if (it.type === "typed" && !res.ok) why.push("Accepted: " + it.accept.slice(0, 3).join(", "));
     if (it.type === "spot" && !res.ok && !res.lineOk) why.unshift("The error was made in line " + (it.wrong + 1) + "." + ((it.carried || []).indexOf(state.resp[key].line) >= 0 ? " Line " + (state.resp[key].line + 1) + " is wrong too, but only because of that error." : ""));
     h += '<div class="res ' + (res.ok ? 'ok' : 'no') + '"><span class="rt">' + (res.ok ? '✓ Correct' : '✗ Not yet') + '</span>' + (why.length ? why.map(function(w){ return '<div class="why">' + esc(w) + '</div>'; }).join('') : '') + '</div>';
@@ -369,9 +371,9 @@ function paint(card, key, it){
 }
 
 // ---------- Star check mode ----------
-function startCheck(){
+function startCheck(len){
   var star = D.stars[state.star];
-  var list = M.buildCheck(ITEMS, state.star, star.spec);
+  var list = M.buildCheck(ITEMS, state.star, star.spec, {length: len});
   state.check = {list: list, pos: 0, results: [], run: Date.now()};
   list.forEach(function(q, i){ var k = "chk" + state.check.run + "-" + i; state.vi[k] = q.variant; });
   renderCheck();
@@ -398,7 +400,7 @@ function renderCheck(){
     h += '<div class="acts"><button class="btn main" id="again">New Star check</button></div>';
   }
   $("#body").innerHTML = h + '</div>';
-  var a = $("#again"); if (a) a.onclick = startCheck;
+  var a = $("#again"); if (a) a.onclick = function(){ startCheck(c.list.length); };
 }
 
 // ---------- page ----------
@@ -411,8 +413,8 @@ function render(){
   $(".seg").onclick = function(e){ var b = e.target.closest("[data-mode]"); if (!b) return; state.mode = b.dataset.mode; state.check = null; state.only = null; render(); };
   if (!items.length){ $("#body").innerHTML = '<p class="empty">Questions for this star are not written yet. They follow once the sample is approved.</p>'; return; }
   if (state.mode === "check"){
-    $("#body").innerHTML = '<div class="chk"><p class="rules">' + Math.max(4, Math.min(6, star.spec.length)) + ' questions from this star only, one per spec point in turn. Stops early after 2 wrong of the first 2. Lights at 70% (target grade 6) with every spec point right at least once.</p><button class="btn main" id="go">Start Star check</button></div>';
-    $("#go").onclick = startCheck; return;
+    $("#body").innerHTML = '<div class="chk"><p class="rules">Questions from this star only, spec points in turn, never two versions of the same question. First check 10 questions; a review check is shorter. Stops early after 2 wrong of the first 2. Lights at 70% (target grade 6) with every spec point right at least once.</p><div class="acts"><button class="btn main" id="go">First check (10 questions)</button><button class="btn" id="go2">Review check (5 questions)</button></div></div>';
+    $("#go").onclick = function(){ startCheck(10); }; $("#go2").onclick = function(){ startCheck(5); }; return;
   }
   var b = '';
   star.spec.forEach(function(s){
