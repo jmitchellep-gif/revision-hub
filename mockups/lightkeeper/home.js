@@ -105,7 +105,11 @@ const DEST=()=>[
  {k:"core",n:"Core skills",ic:"skills",d:"Graphs 41%"},
  {k:"exam",n:"Exam skills",ic:"exam",d:"6-markers 48%"},
  ...(STORY?[{k:"obs",n:"Observatory",ic:"obs",d:"38 of 86 cards"}]:[])];
-function go(k){const d=DEST().find(x=>x.k===k);toast(`In the real hub this opens <b>${esc(d?d.n:k)}</b>.`)}
+function go(k){const d=DEST().find(x=>x.k===k);uc(d?d.n:k)}
+/* "Under construction": one centred card for every area not built yet (no ×: closes on Done, Esc or a click outside) */
+function uc(name){let m=$("#hkUC");if(!m){m=document.createElement("div");m.id="hkUC";m.className="modal uc";m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="hkUCt"><div class="mbody"><span class="uc-k">Under construction</span><h2 id="hkUCt"></h2></div><div class="mfoot"><span></span><button class="done" data-uc-done>Done</button></div></div>`;document.body.appendChild(m);
+  m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-uc-done]"))m.classList.remove("open")})}
+ m.querySelector("#hkUCt").textContent=name;m.classList.add("open");m.querySelector("[data-uc-done]").focus()}
 
 /* ---- toast, story switch, tool chest ---- */
 let tT=0;function toast(h){let t=$("#hkToast");if(!t){t=document.createElement("div");t.id="hkToast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
@@ -130,11 +134,11 @@ document.addEventListener("click",e=>{const sw=e.target.closest(".hk-story");if(
  if(k==="start")finish();else if(k==="or")pick(+a.dataset.i);else if(k==="tools")(window.LKT?window.LKT.open():tools());else if(k==="tclose")dr&&dr.classList.remove("open");
  else if(k==="tcalc"||k==="tunits")toast("In the real hub this is the same tool chest as the dashboard.");
  else if(k==="need"){const r=+a.dataset.or+1,i=Q.findIndex(q=>STEPS[q].rule===r);if(i>=0)pick(i)}
- else if(k==="go")go(a.dataset.d);else if(k==="star"&&/^S5[1-9]$/.test(a.dataset.s))location.href="topic/radioactivity.html#"+a.dataset.s;else if(k==="star")toast(`In the real hub this opens the ${W("star")} <b>${esc((S.find(s=>s.id===a.dataset.s)||{}).n||"")}</b>.`);
- else if(k==="topic")toast(`In the real hub this opens <b>${esc(TOPICS[+a.dataset.t-1].n)}</b> on the ${W("map")}.`);
- else if(k==="more")toast(a.dataset.msg||"In the real hub this opens the full view.")});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("#hkDrawer");d&&d.classList.remove("open")}});
-addEventListener("message",e=>{if(e.data&&e.data.lkNav){const m=String(e.data.lkNav).match(/star-(S\d+)/);if(m&&/^S5[1-9]$/.test(m[1])){location.href="topic/radioactivity.html#"+m[1];return}toast(m?`In the real hub this opens the ${W("star")} <b>${esc((S.find(s=>s.id===m[1])||{}).n)}</b>.`:"In the real hub this opens that part of the map.")}});
+ else if(k==="go")go(a.dataset.d);else if(k==="star"&&/^S5[1-9]$/.test(a.dataset.s))location.href="topic/radioactivity.html#"+a.dataset.s;else if(k==="star")uc((S.find(s=>s.id===a.dataset.s)||{}).n||W("star"));
+ else if(k==="topic"){if(HK.openTopic)HK.openTopic(+a.dataset.t);else uc(TOPICS[+a.dataset.t-1].n)}
+ else if(k==="more")uc(a.dataset.uc||"This area")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("#hkDrawer");d&&d.classList.remove("open");const u=$("#hkUC");u&&u.classList.remove("open")}});
+addEventListener("message",e=>{if(e.data&&e.data.lkNav){const m=String(e.data.lkNav).match(/star-(S\d+)/);if(m&&/^S5[1-9]$/.test(m[1])){location.href="topic/radioactivity.html#"+m[1];return}const tp=String(e.data.lkNav).match(/topic-(\d)/);uc(m?((S.find(s=>s.id===m[1])||{}).n||W("star")):tp&&TOPICS[+tp[1]-1]?TOPICS[+tp[1]-1].n:"This area")}});
 document.body.classList.toggle("plain",!STORY);
 
 /* ---- small shared renderers ---- */
@@ -148,7 +152,7 @@ const CLASS_T=4;
 const tNote=t=>{const f=t.stars.filter(x=>x.fading).length;if(f)return `<span class="due">⚠ ${f} ${STORY?"fading":"to review"}</span>`;if(t.fog)return `<span class="cap">${STORY?"In the nebula":"Not started"}</span>`;if(t.i===CLASS_T)return `<span class="cap" style="color:var(--info)">▶ In class now</span>`;if(t.lit===t.total)return `<span class="cap">${ic("check",14)} All ${W("lit")}</span>`;return `<span class="cap">${t.total-t.lit} to go</span>`};
 const topicRows=(sz=13,cur,one)=>`<div class="hk-rows ${one?"one":""}">${TOPICS.map(t=>`<a href="#" data-hk="topic" data-t="${t.i}" class="hk-row ${t.i===cur?"cur":""}" title="${esc(t.n)}" style="--c:${t.hue}"><span class="nm">${t.short}</span><span class="ic">${t.stars.map(x=>stIcon(x.stage,sz,x.fading)).join("")}</span><b class="ct">${one&&t.stars.some(x=>x.fading)?'<span class="due">⚠</span> ':""}${t.fog?"–":t.lit+"/"+t.total}</b><span class="nt">${tNote(t)}</span></a>`).join("")}</div>`;
 
-window.HK={topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
+window.HK={uc,topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
  W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,setStory,toast,thresholds:{young:YT,bright:BT,target:TGT},on:f=>{subs.push(f);f()},fire,
  weekNow:()=>WEEK[5][1],get done(){return HK._d||0},set done(v){HK._d=v}};
 })();

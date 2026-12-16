@@ -315,3 +315,9 @@ body.rm *{transition:none!important;animation:none!important}
 
 .eqn{white-space:nowrap}
 .drawer .eqs li{font-size:var(--fs-small)}
+/* "Under construction": the one card for every area not built yet */
+.modal.uc .mbox{width:min(460px,100%)}
+.modal.uc .mbody{padding:24px 24px 18px}
+.uc-k{display:block;margin-bottom:8px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.modal.uc h2{margin:0;font-size:1.5rem;line-height:1.25}
+.modal.uc .mfoot{border-top:0;padding:0 24px 20px}

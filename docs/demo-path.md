@@ -54,7 +54,7 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 
 1. Rocket not linked from Home; no way back from the rocket. **Fixed in build 1.**
 2. Telescope and Galaxy open the grainy colour map before launch. **Fixed in build 1.**
-3. Unbuilt areas show "In the real hub this opens..." messages (task 2).
+3. Unbuilt areas show "In the real hub this opens..." messages. **Fixed in build 3:** one "Under construction" card (Home, story-off Home, Collection, map clicks).
 4. Core brightness from core skills (task 4).
 5. Earth Home final art, wider plinths (task 5, Visuals).
 6. Rocket and launch stills with the final Starship art (tasks 7, 8, Visuals).

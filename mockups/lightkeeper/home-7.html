@@ -186,9 +186,9 @@ document.addEventListener("click",e=>{const d=e.target.closest("[data-door]");if
  const to=e.target.closest("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
  const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-home7-tab",TAB)}catch(x){}render();return}
  const gl=e.target.closest("[data-go]");if(gl){location.href=gl.dataset.go;return}
- const it=e.target.closest("[data-item]");if(it)HK.toast(`In the real hub this opens <b>${esc(it.dataset.item)}</b> close up.`)});
+ const it=e.target.closest("[data-item]");if(it)HK.uc(it.dataset.item.replace(/^./,c=>c.toUpperCase()))});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW)show(null)});
-HK.on(render);addEventListener("resize",render);
+HK.openTopic=t=>show("galaxy",t);HK.on(render);addEventListener("resize",render);
 }
 </script>
 <script>

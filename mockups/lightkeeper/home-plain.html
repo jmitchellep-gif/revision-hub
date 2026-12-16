@@ -169,7 +169,7 @@ function detail(k,t){let h="",body="",cls="";const T=t?HK.TOPICS[t-1]:null;
  if(k==="topic"){h=`${tIcon(T.i,24)}<h2>${esc(T.n)}</h2><span class="hs">${T.lit} of ${T.total} secure</span>`;cls="c2";
   body=T.stars.map(s=>`<a class="dr" href="#" data-hk="star" data-s="${s.id}">${cell(s,16)}<span class="n">${esc(s.n)}</span><span class="m">${HK.SN()[s.stage]}${s.fading?" · ⚠ review":""}</span><span class="m">${s.ev!=null?s.ev+"%":"–"}</span><span class="m" title="${s.ver?"Proved in exam questions":"Not yet tested in exam questions"}">${s.ver?ic("check",16):""}</span></a>`).join("")}
  else if(k==="verified"){h=`${ic("check",22)}<h2>Secure but not yet tested</h2><span class="hs">${UNT.length} key ideas</span>`;cls="c2";
-  body=HK.TOPICS.filter(t=>UNT.some(s=>s.t===t.i)).map(t=>`<span class="dgh">${esc(t.short)}</span>`+UNT.filter(s=>s.t===t.i).map(s=>`<div class="dr"><span class="n">${esc(s.n)}</span><a class="btn" href="#" data-hk="more" data-msg="In the real hub this opens exam questions on <b>${esc(s.n)}</b>.">Find questions</a></div>`).join("")).join("")}
+  body=HK.TOPICS.filter(t=>UNT.some(s=>s.t===t.i)).map(t=>`<span class="dgh">${esc(t.short)}</span>`+UNT.filter(s=>s.t===t.i).map(s=>`<div class="dr"><span class="n">${esc(s.n)}</span><a class="btn" href="#" data-hk="more" data-uc="Exam questions: ${esc(s.n)}">Find questions</a></div>`).join("")).join("")}
  else if(k==="practice"){h=`${ic("paper",22)}<h2>Exam practice</h2>`;
   body=`<span class="dgh">Last 5 sessions</span>`+EP.recent.map(([d,w,p])=>`<div class="dr"><span class="m" style="width:7em">${d}</span><span class="n">${w}</span><b>${p}%</b></div>`).join("")+`<span class="dgh">What examiners would flag most in your answers</span>`+EP.errors.map(([e,n])=>`<div class="dr">${ic("warn",18)}<span class="n">${esc(e)}</span><span class="m">${n} times</span></div>`).join("")}
  else if(k==="sims"){h=`${ic("sim",22)}<h2>Simulations</h2>`;cls="c3";
@@ -188,7 +188,7 @@ function render(){
  document.getElementById("dash").innerHTML=pToday()+pTopics()+pVerified()+pPractice()+pSims()+pSkills()+`<div class="det" id="det" role="dialog" aria-label="More detail"></div>`;
  requestAnimationFrame(()=>{epChart(document.getElementById("epviz"));if(OPEN)detail(...OPEN)})}
 document.addEventListener("click",e=>{
- const pg=e.target.closest("[data-page]");if(pg){e.preventDefault();e.stopPropagation();const n=(PAGES.find(p=>p[0]===pg.dataset.page)||[])[1];if(pg.dataset.page!=="home")HK.toast(`In the real hub this opens <b>${n}</b>.`);return}
+ const pg=e.target.closest("[data-page]");if(pg){e.preventDefault();e.stopPropagation();const n=(PAGES.find(p=>p[0]===pg.dataset.page)||[])[1];if(pg.dataset.page!=="home")HK.uc(n);return}
  if(e.target.closest("[data-close]")){document.getElementById("det").classList.remove("open");OPEN=null;return}
  if(e.target.closest("#det")||e.target.closest("[data-hk]"))return;
  const o=e.target.closest("[data-open]");if(o){detail(o.dataset.open,o.dataset.t?+o.dataset.t:null)}});
