@@ -5,8 +5,8 @@
    for a light confirm. The app never suggests a grade. Route is stored in lk-route (read by tools.js, LKT.route()). */
 window.LKP=(function(){
 const {esc,ic}=HK,$=s=>document.querySelector(s);
-const BOARDS={edexcel:"Pearson Edexcel International GCSE"};
-const ROUTES={"4PH1":["Physics","4PH1","Separate Physics: every topic, including Physics-only content."],"4SD0":["Double Award","4SD0","Science (Double Award): Physics-only content is hidden."]};
+const BOARDS={edexcel:"Pearson Edexcel International GCSE (IGCSE)"};
+const ROUTES={"4PH1":["IGCSE Physics","4PH1","International GCSE Physics: every topic, including Physics-only content.","Edexcel IGCSE Physics"],"4SD0":["IGCSE Double Award","4SD0","International GCSE Science (Double Award): Physics-only content is hidden.","Edexcel IGCSE Double Award"]};
 const DEF={name:"Alex",cls:"10B",board:"edexcel",target:6};
 let P={...DEF};try{Object.assign(P,JSON.parse(localStorage.getItem("lk-profile")||"{}"))}catch(e){}
 const route=()=>{const q=(location.search.match(/[?&]route=(4PH1|4SD0)/)||[])[1];if(q)return q;try{const v=localStorage.getItem("lk-route");return ROUTES[v]?v:"4PH1"}catch(e){return "4PH1"}};
@@ -15,7 +15,7 @@ const save=()=>{try{localStorage.setItem("lk-profile",JSON.stringify({name:P.nam
 const log=(from,to)=>{try{const L=JSON.parse(localStorage.getItem("lk-target-log")||"[]");L.push({from,to,at:new Date().toISOString(),lowered:to<from});localStorage.setItem("lk-target-log",JSON.stringify(L))}catch(e){}};
 
 /* top-bar pill: name, then course and board on a second line, because students forget which they're on */
-const pill=()=>{const r=ROUTES[route()];return `<button class="pill lkp-pill" data-lkp-open title="Your profile">${ic("user",18)}<span><b>${esc(P.name)}</b><small>${r[0]} · Edexcel</small></span></button>`};
+const pill=()=>{const r=ROUTES[route()];return `<button class="pill lkp-pill" data-lkp-open title="Your profile">${ic("user",18)}<span><b>${esc(P.name)}</b><small>${r[3]}</small></span></button>`};
 
 const uses=st=>[st?`How much evidence lights a ${HK.W("star")}, what counts as Bright, and when your rocket can launch.`:"How much evidence marks a topic as secure, and when the next stage unlocks.",
  "Where your questions and skill ladders start. They then adapt to how you actually do.",
