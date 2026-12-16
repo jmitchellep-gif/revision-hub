@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artefact close-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Nunito+Sans:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
+<style>
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.5 var(--font-body);overflow:hidden}
+.page{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,470px);grid-template-rows:auto minmax(0,1fr)}
+.top .btn{white-space:nowrap}
+.top{grid-column:1/-1;grid-row:1;position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 20px}
+.top .sp{flex:1}
+.top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- the case: a dark room, one lamp above, the object on a low stand ---- */
+.case{grid-column:1;grid-row:1/-1;position:relative;overflow:hidden;perspective:1400px}
+.lamp{position:absolute;left:50%;top:0;width:min(78%,820px);height:100%;transform:translateX(-50%);pointer-events:none;
+ background:radial-gradient(ellipse 46% 70% at 50% -8%,var(--qc-gold-hi) 0%,transparent 100%);opacity:.16;mix-blend-mode:screen;transition:opacity 1.4s ease}
+.pool{position:absolute;left:50%;bottom:9%;width:min(62%,620px);height:12%;transform:translateX(-50%);pointer-events:none;
+ background:radial-gradient(ellipse closest-side,var(--qc-gold-hi) 0%,transparent 100%);opacity:.1;transition:opacity 1.4s ease}
+.obj{position:absolute;left:50%;top:50%;width:min(76%,calc((100vh - 120px) * .89),600px);transform:translate(-50%,-46%);mix-blend-mode:lighten;perspective:1200px}
+.obj img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1),filter 1.6s ease;
+ filter:drop-shadow(0 30px 40px var(--qc-shadow))}
+.case.live .obj img{transition:transform .08s linear,filter 1.6s ease}
+.dust{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2s ease}
+.dust i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--qc-gold-hi);opacity:.5;animation:mote linear infinite}
+@keyframes mote{from{transform:translateY(0)}to{transform:translateY(-120px)}}
+
+/* ---- the label: gold-framed, like a museum plate ---- */
+.label{grid-column:2;grid-row:2;margin:6px 20px 20px 0;border-radius:var(--r);padding:2px;background:var(--fin-gold);box-shadow:0 18px 40px var(--qc-shadow);min-height:0;display:flex}
+.label .in{flex:1;border-radius:calc(var(--r) - 2px);background:var(--panel-solid);overflow:auto;padding:22px 26px 30px;scrollbar-width:thin}
+.label .in.more::after{content:"";position:sticky;bottom:-30px;display:block;height:48px;margin:-48px -26px -30px;background:linear-gradient(180deg,transparent,var(--panel-solid));pointer-events:none}
+[hidden]{display:none!important}
+.no{display:inline-block;font:800 var(--fs-cap) var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--acc-gold);border:1px solid var(--acc-gold);border-radius:99px;padding:3px 11px}
+.no.arm{color:var(--arm);border-color:var(--arm);margin-left:6px}
+h1{font:800 30px/1.15 var(--font-head);margin:14px 0 4px}
+.made{font:600 var(--fs-small)/1.4 var(--font-body);color:var(--mut);margin:0}
+.art{font:600 var(--fs-cap) var(--font-body);color:var(--dim);margin:4px 0 0}
+.line{margin:16px 0 0;font:500 var(--fs)/1.5 var(--font-body)}
+.earn{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--panel2);font:700 var(--fs-small)/1.4 var(--font-body);color:var(--mut)}
+.earn b{color:var(--acc-gold)}
+blockquote{margin:22px 0 0;padding:0 0 0 16px;border-left:3px solid var(--acc-gold);font:italic 400 18px/1.55 var(--font-quote);color:var(--ink)}
+blockquote cite{display:block;margin-top:8px;font:600 var(--fs-cap)/1.4 var(--font-body);font-style:normal;color:var(--mut)}
+blockquote cite b{color:var(--ink)}
+h2{font:800 17px var(--font-head);margin:22px 0 6px}
+.fact p{margin:0;font:500 var(--fs-small)/1.5 var(--font-body)}
+.acalc{margin:22px 0 0;padding:14px 16px;border-radius:12px;border:1px solid var(--edge2)}
+.acalc h2{margin:0 0 10px}
+.acalc table{border-collapse:collapse;font:600 var(--fs-small)/1.6 var(--font-body)}
+.acalc td{padding:0;white-space:nowrap}
+.acalc td.k{color:var(--mut);padding-right:10px;text-align:right}
+.acalc td.e{padding:0 8px;color:var(--mut)}
+.acalc p{margin:10px 0 0;font:700 var(--fs-small)/1.4 var(--font-body)}
+.src{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--edge);font:600 var(--fs-cap)/1.45 var(--font-body);color:var(--dim)}
+.src a{color:var(--dim)}.src a:hover{color:var(--ink)}
+.src div+div{margin-top:4px}
+
+/* locked: the object is a dark shape on its stand until the arm is lit */
+.locked .obj img{filter:grayscale(1) brightness(.16)}
+.locked .label{align-self:start}
+.locked .lamp{opacity:.07}.locked .pool{opacity:.05}
+.bar{height:8px;border-radius:99px;background:var(--panel2);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc-gold);border-radius:99px}
+
+/* the reveal: the lamp warms up, the object comes out of the dark, then the plate */
+.rev .lamp,.rev .pool{opacity:0;transition:none}
+.rev .obj img{filter:brightness(0) drop-shadow(0 30px 40px var(--qc-shadow));transition:none}
+.rev .label{opacity:0;transform:translateY(14px);transition:none}
+.label{transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.lit .lamp{opacity:.3}.lit .pool{opacity:.22}.lit .dust{opacity:1}
+.lit .obj img{filter:brightness(1.06) drop-shadow(0 30px 40px var(--qc-shadow))}
+
+@media (max-width:900px){
+ body{overflow:auto}.page{height:auto;grid-template-columns:1fr;grid-template-rows:auto 56vh auto}
+ .case{grid-row:1/3}.label{grid-column:1;grid-row:3;margin:0 14px 20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<div class="page" id="page">
+ <div class="top"><a class="btn quiet" id="back" href="home-7.html"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Back to the room</a><span class="sp"></span>
+  <button class="btn quiet" id="replay" hidden>Demo: earn it</button></div>
+ <div class="case" id="case">
+  <div class="lamp"></div><div class="pool"></div><div class="dust" id="dust"></div>
+  <div class="obj"><img id="img" alt=""></div>
+ </div>
+ <div class="label" id="label"><div class="in" id="txt"></div></div>
+</div>
+<script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="artefacts.js"></script>
+<script>
+(function(){
+"use strict";
+const A=window.LK_ARTEFACTS,Q=location.search,esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const id=(Q.match(/[?&]a=([\w-]+)/)||[])[1]||"curie-notebook";
+const a=A.find(x=>x.id===id)||A[6];
+const TOPIC=["Forces and motion","Electricity","Waves","Energy resources and energy transfers","Solids, liquids and gases","Magnetism and electromagnetism","Radioactivity and particles","Astrophysics"];
+const SHORT=["Forces","Electricity","Waves","Energy","Solids, liquids and gases","Magnetism","Radioactivity","Astrophysics"];
+document.documentElement.style.setProperty("--arm",`var(--arm${a.t})`);
+
+/* earned? the same test as the Earth Home's plinths: every star on the arm lit (Young/Igniting or better) */
+const S=window.LK_STUDENT&&LK_STUDENT.student;let lit=null,tot=null;
+if(S){const row=S.stars[a.t-1],mod=(LK_STUDENT.mod&&LK_STUDENT.mod.lit)||[];tot=row.length;lit=0;
+ for(let j=0;j<row.length;j++){const c=row[j];if(c==="2"||c==="3"||c==="f"||c==="F"||mod.includes(a.t+":"+j))lit++}}
+const got=!S||lit===tot;
+
+document.title=a.name;
+const img=document.getElementById("img");img.src=`img/artefacts/${a.id}.png`;
+const page=document.getElementById("page");if(!got)page.classList.add("locked");
+
+const h=[];
+h.push(`<span class="no">Artefact ${a.t} of 8</span><span class="no arm">${esc(SHORT[a.t-1])}</span>`);
+h.push(`<h1>${got?esc(a.name):"Artefact "+a.t}</h1>`);
+if(got){
+ if(a.made)h.push(`<p class="made">${esc(a.made)}</p>`);
+ h.push(`<p class="art">Artist's impression</p>`);
+ h.push(`<p class="line">${esc(a.line)}</p>`);
+ if(S)h.push(`<p class="earn">Earned by lighting <b>every ${esc(SHORT[a.t-1])} star</b></p>`);
+ if(a.quote)h.push(`<blockquote>${esc(a.quote.text)}<cite><b>${esc(a.quote.who)}</b>, ${esc(a.quote.where)}</cite></blockquote>`);
+ (a.facts||[]).forEach(([t,p])=>h.push(`<div class="fact"><h2>${esc(t)}</h2><p>${esc(p)}</p></div>`));
+ if(a.calc)h.push(`<div class="acalc"><h2>${esc(a.calc.title)}</h2><table>${a.calc.rows.map(([k,v,r])=>`<tr><td class="k">${esc(k)}</td><td class="e">=</td><td>${v}</td></tr>`).join("")}</table><p>${esc(a.calc.end)}</p></div>`);
+ if(a.src)h.push(`<div class="src">${a.src.map(([t,u])=>`<div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></div>`).join("")}</div>`);
+}else{
+ h.push(`<p class="earn">Light every ${esc(SHORT[a.t-1])} star · <b>${lit} of ${tot}</b><span class="bar"><i style="width:${Math.round(100*lit/tot)}%"></i></span></p>`);
+}
+const tx=document.getElementById("txt");tx.innerHTML=h.join("");
+const more=()=>tx.classList.toggle("more",tx.scrollTop+tx.clientHeight<tx.scrollHeight-4);tx.addEventListener("scroll",more);addEventListener("resize",more);more();
+
+/* motes in the lamp's beam */
+const dust=document.getElementById("dust");let m="";
+for(let i=0;i<26;i++){const x=38+((i*37)%24),y=18+((i*53)%60),d=9+((i*7)%9),dl=-((i*13)%17);m+=`<i style="left:${x}%;top:${y}%;animation-duration:${d}s;animation-delay:${dl}s;opacity:${(.2+((i*11)%5)/10).toFixed(2)}"></i>`}
+dust.innerHTML=m;
+
+/* a slow tilt with the pointer, as if leaning in to look */
+const cs=document.getElementById("case");
+if(got&&matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+ cs.addEventListener("pointermove",e=>{const r=cs.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  cs.classList.add("live");img.style.setProperty("--ry",(x*10).toFixed(2)+"deg");img.style.setProperty("--rx",(-y*8).toFixed(2)+"deg")});
+ cs.addEventListener("pointerleave",()=>{cs.classList.remove("live");img.style.setProperty("--ry","0deg");img.style.setProperty("--rx","0deg")});
+}
+
+/* reveal (?reveal=1, used when the artefact is first earned) */
+function reveal(){page.classList.remove("lit");page.classList.add("rev");void page.offsetWidth;
+ setTimeout(()=>{page.classList.remove("rev");page.classList.add("lit");
+  const lb=document.getElementById("label");lb.style.transitionDelay="1.5s";setTimeout(()=>lb.style.transitionDelay="",2600)},500)}
+const rp=document.getElementById("replay");
+if(got){page.classList.add("lit");rp.hidden=false;rp.addEventListener("click",reveal);if(/[?&]reveal=1/.test(Q))reveal()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")location.href=document.getElementById("back").href});
+})();
+</script>
+</body></html>

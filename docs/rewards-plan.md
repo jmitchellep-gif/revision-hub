@@ -201,7 +201,7 @@ The other 8 from the v2 list (Illuminae, Binti, The Long Way to a Small Angry Pl
 | Energy | Parker Solar Probe's heat shield | Faces the Sun at over 1,000 °C while the instruments behind stay near room temperature |
 | Matter | The Trieste's depth gauge | Deepest dive ever in 1960: about 1,000 times atmospheric pressure |
 | Magnetism | A lodestone compass | A naturally magnetic rock that pointed sailors home |
-| Radioactivity | Marie Curie's notebook | Still so radioactive it is kept in a lead-lined box |
+| Radioactivity | Marie Curie's notebook | Radioactive dust from the Curies' ores is still on the pages (BnF; the popular "lead-lined box" claim is not in the BnF's own account) |
 | Astrophysics | Galileo's telescope | Saw Jupiter's moons in 1610 and changed our place in the universe |
 
 ## New artefact ideas
