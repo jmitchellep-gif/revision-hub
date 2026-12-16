@@ -48,11 +48,15 @@ Spec lists no prefixes (unit lists use kg, cm). Question bank, 54 papers: k 136 
 - 5.5 Very big and very small (astro, nm, days) | nm left in | Mk III
 
 ### 6 Significant figures and rounding
-- 6.1 Decimal places | 2.45 -> 2.4 | Mk I
-- 6.2 Significant figures incl. zeros | 0.0350 as 4 s.f. | Mk I
-- 6.3 How many to give (match the data) | full calculator display | Mk II
-- 6.4 Show that: working + one more s.f. | only the printed value | Mk II
-- 6.5 Readings to instrument resolution | 12 cm from mm ruler | Mk III
+Extra figures are almost never penalised: in the question bank a mark depends on precision in ~55 of ~2,200 parts
+(28 show-that, 17 where the question states the figures, 7 means of data, 3 other). Default rule: at least 3 s.f.
+(not decimal places, which fail for small numbers: 0.0035 to 2 d.p. = 0.00).
+- 6.1 Count significant figures incl. zeros | 0.0350 as 4 s.f. | Mk I
+- 6.2 Default: at least 3 s.f., never round mid-way | small value rounded to 0.00 | Mk I
+- 6.3 Follow the instruction (2 s.f., 3 s.f.): its own mark | instruction ignored | Mk I
+- 6.4 Show that: working + at least one more figure than printed | only the printed value | Mk II
+- 6.5 Means of data to the same d.p. as the readings | extra d.p. on a mean | Mk II
+- 6.6 Readings to instrument resolution | 12 cm from mm ruler | Mk III
 
 ## Exam and practical
 
