@@ -19,6 +19,9 @@ The KS3 lessons are used for approach only; no resources or images are reused.
 Pass a rung at 4/5. On screen: click to place crosses, drag a ruler, pick a scale,
 type labels; marking tolerance half a small square. Occasional paper "Draw it" with SPLAT self-check.
 
+DECIDED (John, 16 Dec): command words are taught as lessons in skill 11. In Learn only, a small hint can
+appear on a question's command word; never in Tests. Key terms are not a lookup tool; they appear in feedback after an answer.
+
 ## Graph ladder (GCSE scope only, revised after John's feedback 16 Dec)
 Titles are never marked, so not a rung. Axes are usually printed, so choosing a scale comes after plotting, with a simpler method than KS3.
 Interpreting (skills 9, 10) opens once 8.3 (read the scale) is passed, alongside drawing.
