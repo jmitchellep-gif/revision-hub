@@ -1,7 +1,8 @@
-# Skill ladders: all 15 core skills (draft, 16 Dec 2026)
+# Skill ladders: all 15 topics of the 4 core skills (draft, 16 Dec 2026)
 
 Copy of the "Skill ladders" tab: https://claude.ai/artifact/4XvHbxJCKqaGNwV9zpKqVX#8853243e-d8cb
-Each rung: Rule, How to, Recognise, Spot the error, Do it; Learn route + Test. Graph skills 7-10 are in docs/core-skills-plan.md. Skill spec points (S1.1-S15.3) for confidence ratings: data/skill-spec-points.csv.
+Each rung: Rule, How to, Recognise, Spot the error, Do it; Learn route + Test. Graph skills 7-10 are in docs/core-skills-plan.md. Students see FOUR skills (John, 16 Dec): S1 Calculations (topics 1-6), S2 Data and graphs (7-10), S3 Practical skills (13-14), S4 Exam technique (11, 12, 15). Topic and rung numbers below are unchanged.
+Skill spec points (S1.1-S4.9, 48) for confidence ratings: data/skill-spec-points.csv; old codes: data/skill-spec-points-old-to-new.csv.
 Format: rung | what students do | error to spot | level.
 
 How rungs get harder (John, 16 Dec: difficulty must visibly rise): each rung turns up one of three dials:
@@ -123,4 +124,4 @@ missing comparison words, wrong store names, "heat" for energy/IR. Frame for eve
 
 ## Spec check (Issue 4, Sept 2024)
 Maths appendix + experimental skills: 35 of 37 covered (left out: 2E sampling, 5B 2D/3D drawings - no physics use).
-All 27 command words covered by skill 11. Beyond spec (examiner-backed): S12 explanations, S15.2-15.3 wording, half-range uncertainty.
+All 27 command words covered by skill 11. Beyond spec (examiner-backed): S4.4-S4.6 explanations, S4.8-S4.9 wording, half-range uncertainty.

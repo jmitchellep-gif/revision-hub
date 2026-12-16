@@ -1,49 +1,49 @@
-Hub ID,Skill,Key idea (student wording),Rungs,Pearson link
-S1.1,Equation-sheet symbols and units,Know what each symbol on the equation sheet stands for and its SI unit,1.1-1.2,Maths 3C
-S1.2,Equation-sheet symbols and units,Pick the right equation from a worded question,1.3-1.4,Maths 3C; AO2
-S1.3,Equation-sheet symbols and units,Work out derived units and link two equations,1.5-1.6,AO2
-S2.1,Substituting and calculating,"Substitute values and calculate, giving the unit",2.1-2.3,Maths 3C
-S2.2,Substituting and calculating,"Use percentages and ratios, including efficiency",2.4,Maths 1C
-S2.3,Substituting and calculating,"Calculate areas of rectangles and triangles, and surface areas and volumes of cubes",2.5,Maths 5C
-S2.4,Substituting and calculating,Use sin and inverse sin with angles in degrees,2.6,Maths 1E
-S2.5,Substituting and calculating,Carry values through several steps and give a change when asked,2.7-2.9,AO2
-S2.6,Substituting and calculating,Say what a calculated value shows,2.10,AO3
-S3.1,Rearranging,Rearrange equations with two or three quantities,3.1-3.3,"Maths 3B, 3D"
-S3.2,Rearranging,"Rearrange equations with squares, roots and ratios",3.4-3.5,Maths 3B
-S3.3,Rearranging,Rearrange equations with brackets and minus signs,3.6,Maths 3B
-S4.1,Prefixes and conversions,Convert prefixed units (nano to giga) to base units and back,"4.1-4.3, 4.6",Maths 1B
-S4.2,Prefixes and conversions,"Convert every value before substituting, including time and temperature",4.4-4.5,Maths 3C
-S4.3,Prefixes and conversions,Convert area and volume units and handle two conversions in one question,4.7-4.8,Maths 5C
-S5.1,Standard form,"Read, write and enter numbers in standard form",5.1-5.3,Maths 1B
-S5.2,Standard form,Estimate without a calculator and sense-check orders of magnitude,5.4-5.5,"Maths 1D, 2I"
-S6.1,Significant figures and rounding,Give answers to a sensible number of significant figures,6.1-6.3,"Maths 1A, 2A"
-S6.2,Significant figures and rounding,"Give show-that answers, means and readings to the right precision",6.4-6.6,Maths 2A; AO3
-S7.1,Reading data,"Calculate a mean, leaving out anomalies",7.1,Maths 2B; AO3
-S7.2,Reading data,Sense-check data and choose a bar chart or line graph,7.2-7.3,"Maths 2C, 4C"
-S7.3,Reading data,"Use frequency tables, mode, median and simple chance",7.4,"Maths 2D, 2F, 2G"
-S7.4,Reading data,Pull values from large or unfamiliar tables,7.5,AO3
-S8.1,Drawing graphs,Put variables on the right axes and label them with units,8.1-8.2,Maths 4C; AO3
-S8.2,Drawing graphs,Read scales and plot points accurately,8.3-8.4,"Maths 4A, 4C"
-S8.3,Drawing graphs,Draw straight lines and smooth curves of best fit,8.5-8.7,Maths 2H; AO3
-S8.4,Drawing graphs,"Choose a scale, including for awkward data",8.8-8.9,Maths 4C
-S9.1,Describing and explaining graphs,"Read values off a graph, interpolate and extrapolate",9.1,Maths 4A
-S9.2,Describing and explaining graphs,"Describe a relationship mark by mark, using proportional and linear correctly",9.2-9.4,"Maths 3A, 4B"
-S9.3,Describing and explaining graphs,Explain what a graph shows and draw conclusions from data,9.5-9.6,AO3
-S10.1,Gradient and area,Find and explain the gradient and intercept of a straight line,10.1-10.3,"Maths 4B, 4D"
-S10.2,Gradient and area,Find the area under a graph,"10.4, 10.6",Maths 4F
-S10.3,Gradient and area,Find the gradient of a curve by drawing a tangent,10.5,Maths 4E
-S11.1,Command words,"Answer state, identify, calculate, estimate, draw, sketch and plot questions in the way they ask",11.1-11.3,Appendix 5 command words
-S11.2,Command words,Tell describe questions from explain questions,11.4,Appendix 5 command words
-S11.3,Command words,"Follow instructions and answer suggest, predict, justify, deduce, discuss, evaluate and design questions",11.5-11.7,Appendix 5 command words; AO2
-S12.1,Explanations and extended answers,Write one linked idea per mark,12.1-12.2,"AO1, AO2"
-S12.2,Explanations and extended answers,"Compare properly, avoid repeating the question and avoid common confusions",12.3-12.5,"AO1, AO2"
-S12.3,Explanations and extended answers,Plan 6-mark answers and mark them against a mark scheme,12.6-12.7,AO2
-S13.1,Variables and planning,"Identify independent, dependent and control variables",13.1-13.2,AO3
-S13.2,Variables and planning,Record results in tables and use repeats properly,13.3-13.4,AO3
-S13.3,Variables and planning,"Write safe methods and improve them, including the named practicals",13.5-13.8,AO3
-S14.1,Measuring well,Choose instruments and connect meters correctly,14.1-14.2,AO3
-S14.2,Measuring well,Read instruments precisely and say exactly how,14.3-14.6,Maths 5A; AO3
-S14.3,Measuring well,"Judge accuracy, precision, reliability, validity and uncertainty",14.7-14.8,AO3
-S15.1,Precise language,"Describe changes with increase, decrease, comparison and rate words",15.1-15.4,"AO1, AO2"
-S15.2,Precise language,Use the exact words examiners expect,15.5-15.6,AO1
-S15.3,Precise language,Replace vague words and rewrite answers precisely,15.7-15.8,AO2
+Hub ID,Skill,Topic within skill,Key idea (student wording),Rungs,Pearson link,Old ID
+S1.1,Calculations,Equation-sheet symbols and units,Know what each symbol on the equation sheet stands for and its SI unit,1.1-1.2,Maths 3C,S1.1
+S1.2,Calculations,Equation-sheet symbols and units,Pick the right equation from a worded question,1.3-1.4,Maths 3C; AO2,S1.2
+S1.3,Calculations,Equation-sheet symbols and units,Work out derived units and link two equations,1.5-1.6,AO2,S1.3
+S1.4,Calculations,Substituting and calculating,"Substitute values and calculate, giving the unit",2.1-2.3,Maths 3C,S2.1
+S1.5,Calculations,Substituting and calculating,"Use percentages and ratios, including efficiency",2.4,Maths 1C,S2.2
+S1.6,Calculations,Substituting and calculating,"Calculate areas of rectangles and triangles, and surface areas and volumes of cubes",2.5,Maths 5C,S2.3
+S1.7,Calculations,Substituting and calculating,Use sin and inverse sin with angles in degrees,2.6,Maths 1E,S2.4
+S1.8,Calculations,Substituting and calculating,Carry values through several steps and give a change when asked,2.7-2.9,AO2,S2.5
+S1.9,Calculations,Substituting and calculating,Say what a calculated value shows,2.10,AO3,S2.6
+S1.10,Calculations,Rearranging,Rearrange equations with two or three quantities,3.1-3.3,"Maths 3B, 3D",S3.1
+S1.11,Calculations,Rearranging,"Rearrange equations with squares, roots and ratios",3.4-3.5,Maths 3B,S3.2
+S1.12,Calculations,Rearranging,Rearrange equations with brackets and minus signs,3.6,Maths 3B,S3.3
+S1.13,Calculations,Prefixes and conversions,Convert prefixed units (nano to giga) to base units and back,"4.1-4.3, 4.6",Maths 1B,S4.1
+S1.14,Calculations,Prefixes and conversions,"Convert every value before substituting, including time and temperature",4.4-4.5,Maths 3C,S4.2
+S1.15,Calculations,Prefixes and conversions,Convert area and volume units and handle two conversions in one question,4.7-4.8,Maths 5C,S4.3
+S1.16,Calculations,Standard form,"Read, write and enter numbers in standard form",5.1-5.3,Maths 1B,S5.1
+S1.17,Calculations,Standard form,Estimate without a calculator and sense-check orders of magnitude,5.4-5.5,"Maths 1D, 2I",S5.2
+S1.18,Calculations,Significant figures and rounding,Give answers to a sensible number of significant figures,6.1-6.3,"Maths 1A, 2A",S6.1
+S1.19,Calculations,Significant figures and rounding,"Give show-that answers, means and readings to the right precision",6.4-6.6,Maths 2A; AO3,S6.2
+S2.1,Data and graphs,Reading data,"Calculate a mean, leaving out anomalies",7.1,Maths 2B; AO3,S7.1
+S2.2,Data and graphs,Reading data,Sense-check data and choose a bar chart or line graph,7.2-7.3,"Maths 2C, 4C",S7.2
+S2.3,Data and graphs,Reading data,"Use frequency tables, mode, median and simple chance",7.4,"Maths 2D, 2F, 2G",S7.3
+S2.4,Data and graphs,Reading data,Pull values from large or unfamiliar tables,7.5,AO3,S7.4
+S2.5,Data and graphs,Drawing graphs,Put variables on the right axes and label them with units,8.1-8.2,Maths 4C; AO3,S8.1
+S2.6,Data and graphs,Drawing graphs,Read scales and plot points accurately,8.3-8.4,"Maths 4A, 4C",S8.2
+S2.7,Data and graphs,Drawing graphs,Draw straight lines and smooth curves of best fit,8.5-8.7,Maths 2H; AO3,S8.3
+S2.8,Data and graphs,Drawing graphs,"Choose a scale, including for awkward data",8.8-8.9,Maths 4C,S8.4
+S2.9,Data and graphs,Describing and explaining graphs,"Read values off a graph, interpolate and extrapolate",9.1,Maths 4A,S9.1
+S2.10,Data and graphs,Describing and explaining graphs,"Describe a relationship mark by mark, using proportional and linear correctly",9.2-9.4,"Maths 3A, 4B",S9.2
+S2.11,Data and graphs,Describing and explaining graphs,Explain what a graph shows and draw conclusions from data,9.5-9.6,AO3,S9.3
+S2.12,Data and graphs,Gradient and area,Find and explain the gradient and intercept of a straight line,10.1-10.3,"Maths 4B, 4D",S10.1
+S2.13,Data and graphs,Gradient and area,Find the area under a graph,"10.4, 10.6",Maths 4F,S10.2
+S2.14,Data and graphs,Gradient and area,Find the gradient of a curve by drawing a tangent,10.5,Maths 4E,S10.3
+S3.1,Practical skills,Variables and planning,"Identify independent, dependent and control variables",13.1-13.2,AO3,S13.1
+S3.2,Practical skills,Variables and planning,Record results in tables and use repeats properly,13.3-13.4,AO3,S13.2
+S3.3,Practical skills,Variables and planning,"Write safe methods and improve them, including the named practicals",13.5-13.8,AO3,S13.3
+S3.4,Practical skills,Measuring well,Choose instruments and connect meters correctly,14.1-14.2,AO3,S14.1
+S3.5,Practical skills,Measuring well,Read instruments precisely and say exactly how,14.3-14.6,Maths 5A; AO3,S14.2
+S3.6,Practical skills,Measuring well,"Judge accuracy, precision, reliability, validity and uncertainty",14.7-14.8,AO3,S14.3
+S4.1,Exam technique,Command words,"Answer state, identify, calculate, estimate, draw, sketch and plot questions in the way they ask",11.1-11.3,Appendix 5 command words,S11.1
+S4.2,Exam technique,Command words,Tell describe questions from explain questions,11.4,Appendix 5 command words,S11.2
+S4.3,Exam technique,Command words,"Follow instructions and answer suggest, predict, justify, deduce, discuss, evaluate and design questions",11.5-11.7,Appendix 5 command words; AO2,S11.3
+S4.4,Exam technique,Explanations and extended answers,Write one linked idea per mark,12.1-12.2,"AO1, AO2",S12.1
+S4.5,Exam technique,Explanations and extended answers,"Compare properly, avoid repeating the question and avoid common confusions",12.3-12.5,"AO1, AO2",S12.2
+S4.6,Exam technique,Explanations and extended answers,Plan 6-mark answers and mark them against a mark scheme,12.6-12.7,AO2,S12.3
+S4.7,Exam technique,Precise language,"Describe changes with increase, decrease, comparison and rate words",15.1-15.4,"AO1, AO2",S15.1
+S4.8,Exam technique,Precise language,Use the exact words examiners expect,15.5-15.6,AO1,S15.2
+S4.9,Exam technique,Precise language,Replace vague words and rewrite answers precisely,15.7-15.8,AO2,S15.3

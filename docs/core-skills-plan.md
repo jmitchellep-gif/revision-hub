@@ -6,7 +6,9 @@ Nothing here is approved or built yet.
 
 Every core skill is a ladder of small rungs taught from the real basics, using the
 five-step pattern from John's KS3 graph booklet. A placement check lets stronger
-students test out of rungs. Graphs become four of the 14 skills, so the rocket keeps 14 parts.
+students test out of rungs. Students see FOUR skills (John, 16 Dec): S1 Calculations, S2 Data and graphs,
+S3 Practical skills, S4 Exam technique. The 15 earlier skills are now topics inside these; rung numbers
+(1.1, 8.3...) are unchanged. Rocket parts are no longer one per skill.
 The KS3 lessons are used for approach only; no resources or images are reused.
 
 ## Pattern for every rung (5-10 min)
@@ -110,12 +112,18 @@ Deduce and conclude 4.1 marks/Paper 1P -> rung 9.6. Per-mark pattern checked aga
 - Skill 13 opens with IV/DV/control (shared with 8.1). Skill 14 adds "say exactly what you do" and "name the instrument" rungs.
 - Skill 11 starts with Describe or explain; skill 12 uses mark-by-mark marking (one idea per mark).
 
-## Rocket fit (15 parts)
-Maths 1-6 unchanged. Data and graphs: 7 Reading data, 8 Drawing graphs,
-9 Describing and explaining graphs (absorbs proportionality), 10 Gradient and area.
-Exam and practical 11-14 unchanged, plus 15 Precise language (John 16 Dec: builds the radio dish, a 15th part split from the solar panel).
+## Four skills (John, 16 Dec: 15 pathways was too many)
+| Skill | Topics inside it (old skill numbers) | Skill spec points |
+|---|---|---|
+| S1 Calculations | 1 Equation-sheet symbols, 2 Substituting, 3 Rearranging, 4 Prefixes, 5 Standard form, 6 Sig figs | S1.1-S1.19 |
+| S2 Data and graphs | 7 Reading data, 8 Drawing graphs, 9 Describing and explaining graphs, 10 Gradient and area | S2.1-S2.14 |
+| S3 Practical skills | 13 Variables and planning, 14 Measuring well | S3.1-S3.6 |
+| S4 Exam technique | 11 Command words, 12 Extended answers, 15 Precise language | S4.1-S4.9 |
+
+Old-to-new code mapping (S7.3 -> S2.3 etc.): data/skill-spec-points-old-to-new.csv.
+Rocket parts and the observation-deck restore groups are being remapped to these four by the rocket and Home work.
 
 ## Decisions for John
-1. Graph split as above. 2. Five-step pattern for every rung. 3. Learn or Test per rung (thorough Test bypasses Learn).
+1. Graph topics as above, shown to students inside the one Data and graphs skill. 2. Five-step pattern for every rung. 3. Learn or Test per rung (thorough Test bypasses Learn).
 4. Target grade sets start only, same bar. 5. Mk I for launch, II/III upgrades.
 6. Interpreting opens after 8.3, alongside drawing. 7. First build: clickable mock-up of skill 8 (9 rungs).
