@@ -24,13 +24,13 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
  box-shadow:0 18px 40px var(--qc-shadow),0 0 0 1px var(--qc-rim) inset}
 .back{transform:rotateY(180deg)}
 .in{flex:1;border-radius:10px;background:var(--qc-inner);display:flex;flex-direction:column;overflow:hidden;position:relative}
-.pic{height:150px;flex:none;background:var(--black) center/cover no-repeat;position:relative}
+.pic{flex:1 1 auto;min-height:140px;background:var(--black) center/cover no-repeat;position:relative}
 .pic.nopic{background:var(--panel2)}
 .pic .alt{position:absolute;left:0;right:0;top:44%;text-align:center;font:700 var(--fs-cap) var(--font-body);color:var(--ink);z-index:1;display:none}.pic.nopic+.alt,.nopic .alt{display:block}
 .pic::after{content:"";position:absolute;inset:0;background:var(--qc-pic-fade)}
 .qp{position:absolute;top:8px;z-index:1;font:800 12px var(--font-body);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--qc-pill);color:var(--acc);border:1px solid var(--acc)}
 .qp.set{left:8px}.qp.no{right:8px;color:var(--ink);border-color:var(--edge2);letter-spacing:0}
-.q{position:relative;margin:2px 16px 0;font:italic 500 16.5px/1.42 var(--font-quote);color:var(--ink);flex:1;display:flex;flex-direction:column;justify-content:center}
+.q{position:relative;margin:28px 16px 0;font:italic 500 16.5px/1.42 var(--font-quote);color:var(--ink);flex:none}
 .q::before{content:"\201C";position:absolute;left:-6px;top:-30px;font:500 58px/1 var(--font-quote);color:var(--acc);opacity:.85}
 .q.long{font-size:16px;line-height:1.38}
 .who{padding:8px 36px 14px 16px;border-top:1px solid var(--edge);margin:8px 10px 0}
@@ -145,7 +145,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
 <li>The set takes its topic's colour from the galaxy map (Radioactivity's arm), always shown with the topic and set name. Cards are numbered 1 to 5 so they line up in the album.</li>
 <li>Each card is earned at a step through the topic (the line under each card; a suggestion). Each back gives one real Radioactivity fact, so the set also revises fusion, fission and half-life.</li>
 <li>Sarah Williams is the opening of the whole site, so she sits outside the sets: "Demo: the opening" shows her card.</li>
-<li>The photos load from Wikimedia Commons in the repo copy of this page. Where they can't load, the photo area says which photo goes there.</li>
+<li>Photos are local copies (img/quotes/, 600 x 360) taken from Wikimedia Commons; credits below.</li>
 </ul>
 <h2>Sources and photo credits</h2>
 <ul>
@@ -176,37 +176,37 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
 const WM="https://upload.wikimedia.org/wikipedia/commons/thumb/";
 const WM2="https://upload.wikimedia.org/wikipedia/commons/";
 const CARDS=[
-{id:"williams",fin:"gold",set:"First card",no:"00",img:WM+"c/c6/Milky_Way_Night_Sky_Black_Rock_Desert_Nevada.jpg/960px-Milky_Way_Night_Sky_Black_Rock_Desert_Nevada.jpg",pos:"50% 40%",
+{id:"williams",fin:"gold",set:"First card",no:"00",img:"img/quotes/qc-williams-milkyway.jpg",pos:"50% 50%",
  q:"Though my soul may set in darkness, it will rise in perfect light; I have loved the stars too fondly to be fearful of the night.",
  who:"Sarah Williams",src:"The Old Astronomer, 1867",alt:"Photo: the Milky Way over a desert",
  back:["A Victorian poet. In this poem an old astronomer, near the end of his life, talks to his pupil about the stars he has spent his life studying."],
  ph:"Deneb, a bright summer star, is about 2,600 light years away. The light you see tonight set off before the Roman Empire.",
  earn:"Saved when you first opened Cosmos",when:"The opening: saved when you press Begin",credit:"Photo: Steve Jurvetson, CC BY 2.0"},
-{id:"wilde",fin:"silver",set:"Looking up",no:"1 of 5",img:WM+"e/e8/Oscar_Wilde_by_Sarony_1882_01.jpg/960px-Oscar_Wilde_by_Sarony_1882_01.jpg",pos:"50% 12%",
+{id:"wilde",fin:"silver",set:"Looking up",no:"1 of 5",img:"img/quotes/qc-wilde.jpg",pos:"50% 50%",
  q:"We are all in the gutter, but some of us are looking at the stars.",
  who:"Oscar Wilde",src:"Lady Windermere's Fan, 1892",alt:"Photo: Oscar Wilde, 1882",
  back:["A line from Oscar Wilde's comedy Lady Windermere's Fan, said by Lord Darlington. It is the first card in the set Looking up: five voices on why people look at the stars."],
  ph:"Starlight comes from nuclear fusion: in a star's core, hydrogen nuclei join to make helium and release energy.",
  earn:"Earned by lighting your first Radioactivity star",when:"Earned: first Radioactivity star lit",credit:"Photo: Napoleon Sarony, 1882, public domain"},
-{id:"vangogh",fin:"silver",set:"Looking up",no:"2 of 5",img:WM+"9/94/Starry_Night_Over_the_Rhone.jpg/960px-Starry_Night_Over_the_Rhone.jpg",pos:"50% 30%",
+{id:"vangogh",fin:"silver",set:"Looking up",no:"2 of 5",img:"img/quotes/qc-vangogh.jpg",pos:"50% 50%",
  q:"For my own part, I declare I know nothing whatever about it. But to look at the stars always makes me dream\u2026",
  who:"Vincent van Gogh",src:"Letter to his brother Theo, July 1888",alt:"Painting: Starry Night Over the Rh\u00f4ne, 1888",
  back:["Van Gogh wrote this from Arles in the south of France. Two months later he painted the stars over the river Rh\u00f4ne: the picture on the front."],
  ph:"Every second, the Sun turns about 4 million tonnes of its mass into energy by fusion.",
  earn:"Earned by passing your first Radioactivity Star check",when:"Earned: first Radioactivity Star check passed",credit:"Painting: Vincent van Gogh, 1888, Mus\u00e9e d'Orsay, public domain"},
-{id:"feynman",fin:"silver",set:"Looking up",no:"3 of 5",img:WM2+"2/20/Richard_Feynman_Los_Alamos_ID_badge_(cropped).jpg",pos:"50% 20%",
+{id:"feynman",fin:"silver",set:"Looking up",no:"3 of 5",img:"img/quotes/qc-feynman.jpg",pos:"50% 50%",
  q:"Poets say science takes away from the beauty of the stars, mere globs of gas atoms. Nothing is \u2018mere\u2019. I too can see the stars on a desert night, and feel them. But do I see less or more?",
  who:"Richard Feynman",src:"The Feynman Lectures on Physics, 1963",alt:"Photo: Feynman's Los Alamos ID badge",long:1,
  back:["From a footnote in Feynman's famous physics lectures. Twenty years earlier, at Los Alamos (his ID badge is on the front), he worked on the first nuclear bombs."],
  ph:"In fission a uranium-235 nucleus absorbs a neutron and splits into two smaller nuclei and two or three neutrons, which can split more nuclei: a chain reaction.",
  earn:"Earned by getting your first fission question right",when:"Earned: first fission question right",credit:"Photo: Los Alamos National Laboratory, public domain"},
-{id:"sagan",fin:"silver",set:"Looking up",no:"4 of 5",long:1,img:WM+"c/cb/Cassiopeia_A_Spitzer_Crop.jpg/960px-Cassiopeia_A_Spitzer_Crop.jpg",pos:"50% 50%",
+{id:"sagan",fin:"silver",set:"Looking up",no:"4 of 5",long:1,img:"img/quotes/qc-sagan-casa.jpg",pos:"50% 50%",
  q:"The nitrogen in our DNA, the calcium in our teeth, the iron in our blood, the carbon in our apple pies were made in the interiors of collapsing stars. We are made of starstuff.",
  who:"Carl Sagan",src:"Cosmos (book), 1980",alt:"Photo: Cassiopeia A",
  back:["The photo shows Cassiopeia A, the remains of an exploded star. Its light reached Earth about 340 years ago, and telescopes have found radioactive titanium-44 made in the blast."],
  ph:"Its half-life is about 60 years. 340 years is nearly six half-lives, so only about 2% is left.",
  earn:"Earned by finishing the half-life sim lab",when:"Earned: half-life sim lab finished",credit:"Photo: NASA/JPL-Caltech, false colour, public domain"},
-{id:"cox",fin:"silver",set:"Looking up",no:"5 of 5",img:WM+"f/f1/Pillars_of_Creation_(NIRCam_Image).jpg/960px-Pillars_of_Creation_(NIRCam_Image).jpg",pos:"50% 45%",
+{id:"cox",fin:"silver",set:"Looking up",no:"5 of 5",img:"img/quotes/qc-cox-pillars.jpg",pos:"50% 50%",
  q:"We are the cosmos made conscious and life is the means by which the universe understands itself.",
  who:"Brian Cox",src:"Wonders of the Universe, BBC, 2011",alt:"Photo: the Pillars of Creation, Webb telescope",
  back:["Physicist Brian Cox, in his BBC series. The photo shows the Pillars of Creation, clouds of gas and dust where new stars are forming, seen by the Webb telescope."],

@@ -108,7 +108,7 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --qc-foil-a:rgba(255,77,109,.2); --qc-foil-b:rgba(255,216,74,.2); --qc-foil-c:rgba(95,240,192,.2); --qc-foil-d:rgba(94,203,255,.2); --qc-foil-e:rgba(197,139,255,.2);
  --qc-gold-hi:rgba(255,246,200,.87); --qc-gold-a:rgba(255,216,74,.27); --qc-gold-b:rgba(255,181,46,.27);
  --qc-inner:#060914; --qc-pill:rgba(0,0,0,.66); --qc-shadow:rgba(0,0,0,.6); --qc-rim:rgba(255,255,255,.08);
- --qc-pic-fade:linear-gradient(180deg,rgba(6,9,20,0) 55%,#060914 100%);
+ --qc-pic-fade:linear-gradient(180deg,rgba(6,9,20,0) 72%,#060914 100%);
  --qc-veil:rgba(2,3,10,.86); --font-quote:"Source Serif 4",Georgia,serif;
  /* demo moments (moment.html): the ship's blast shutters */
  --sh-steel1:#465062; --sh-steel2:#232a37; --sh-steel3:#141922; --sh-rivet:#9aa4b8; --sh-seam:#0a0d14; --sh-warn:#E69F00;
