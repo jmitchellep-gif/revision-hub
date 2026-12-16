@@ -2,6 +2,20 @@
 
 The story needs one idea that explains why learning lights a star. Three options are below. I recommend **A, Read the light**, because its reason is real: nobody has ever seen our galaxy from outside, and every map of it was worked out from starlight by people who knew the physics to read it. The key lines for A are written out; B and C would reuse most of them.
 
+## Opening quote (John's idea, 16 Dec)
+
+The game opens on a quote about light in the universe, and the whole story hangs on one line after it: **understanding is the light we add**. Three checked candidates, best fit first:
+
+| Quote | Who, where | Why it fits | Rights |
+| --- | --- | --- | --- |
+| "Poets say science takes away from the beauty of the stars, mere globs of gas atoms. Nothing is 'mere'. I too can see the stars on a desert night, and feel them. But do I see less or more? The vastness of the heavens stretches my imagination; stuck on this carousel my little eye can catch one-million-year-old light… It does not do harm to the mystery to know a little about it." | Richard Feynman, *The Feynman Lectures on Physics*, Vol. I, ch. 3 (1963), footnote | Says exactly our point: knowing the physics makes you see more, not less. Mentions starlight directly. | In copyright; free to read on Caltech's site; John pastes the exact wording from source |
+| "We are the local embodiment of a Cosmos grown to self-awareness. We have begun to contemplate our origins: starstuff pondering the stars…" | Carl Sagan, *Cosmos* (1980), ch. 13 | Closest to "we are the light": the universe understanding itself through us | In copyright; John pastes |
+| "…a mote of dust suspended in a sunbeam." (Pale Blue Dot) | Carl Sagan, *Pale Blue Dot* (1994), ch. 1 | Probably the one we started with; already the shutters-open moment and card 53, so better kept there | In copyright; John pastes |
+
+The short line "We are a way for the cosmos to know itself" is also Sagan's, but only from a promotional narration for *Cosmos*, so the book line above is the safer source.
+
+Honesty note: we never say students make real stars shine. The stars' light is real and was always there; what lights up is the student's map, because understanding is what lets you see it.
+
 ## Three options
 
 | | A. Read the light (recommended) | B. Keep the lamps | C. Mission brief |
@@ -19,8 +33,8 @@ Each line is one or two short sentences on a small card, skippable, never more t
 
 | Moment | Story on | Story off |
 | --- | --- | --- |
-| Intro, card 1 | No one has ever seen our galaxy from outside. Every map of it was worked out from starlight, by people who knew enough physics to read it. | (none) |
-| Intro, card 2 | That's your job now: you're the Lightkeeper. Each star on your map stands for a piece of physics. Prove you know it, and the star lights. | Each key idea lights up when you prove you know it. |
+| Intro, card 1 | The opening quote (Feynman recommended), on its own over the night sky. | (none) |
+| Intro, card 2 | The universe has always been full of light. Understanding it is the light we add. You're the Lightkeeper: each star on your map is a piece of physics, and it lights when you prove you understand it. | Each key idea lights up when you prove you know it. |
 | Intro, card 3 | From down here the sky is blurred and grey. Build a rocket, fuel it with what you know, and get above the air. [Start building] | (none) |
 | First rocket part | Every launch starts with a checklist. Part 1 of 15 fitted. | Setup step done (1 of 15). |
 | Rocket built | Rocket built. The tanks are empty: fuel comes from the stars you light. | Setup complete. |
@@ -36,7 +50,7 @@ Each line is one or two short sentences on a small card, skippable, never more t
 | Shutters open, the galaxy | The colour was in the light all along. From the ground it was too faint for your eyes to see. | (none) |
 | Core brightens | The core brightens: [skill] reached Mk [n]. Every arm depends on it. | [Skill] reached Mk [n]. |
 | New drive | New drive: ion engine. Real: NASA's Dawn probe used one. New destination: the outer arms. | (none) |
-| Every star lit | Every star on your map is lit. The physics was in the light all along. Now you can read it. | Every key idea secure. |
+| Every star lit | Every star on your map is lit. The light was always out there. The understanding is yours. | Every key idea secure. |
 | Core ignition | Every arm leads back here: the maths, graphs, practicals and exam technique that read them all. The core is lit. | All core skills complete. |
 
 ## Physics behind the lines
