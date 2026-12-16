@@ -67,6 +67,18 @@ Rungs 9.2-9.5 are marked one mark at a time. Mark ladder is a draft until checke
 - Mk I for launch; Mk II/III are post-launch upgrades and a stretch for everyone.
 - Teacher view shows start route and tested-out rungs.
 
+### Diagnostic check at the start (John 16 Dec)
+- One-off, adaptive, 3 short sittings (~15 min each: Maths, Data and graphs, Exam and practical), ~3-4 Qs per skill.
+- Suggests a starting rung per skill; passes nothing (passing still needs a Test). Replaces predicted grade as the start once taken. Retake once a term.
+
+### Keeping tests honest
+- Mostly typed numbers and on-screen actions (place crosses, drag line, choose scale), not multiple choice.
+- MCQ only when distractors are real common mistakes, 4-5 options, some ask for the reason too.
+- Questions from templates with fresh values each time; options shuffled.
+- Failed Test: retry next session with new questions.
+- Bigger checks for bigger claims: rung Test 8 Qs; Mk check ~3 per rung; straight to mastery of a whole block (e.g. all maths) ~40 Qs, timed.
+- Teacher flags (not student warnings): answers faster than reading time, or a pass with no Learn time after several fails.
+
 ### Suggesting a route or target change
 - Switch faster/fuller route: after about 20-30 checked answers over 3+ sessions (delayed checks only). Both ways, an offer, reversible.
 - Skip rest of one skill: pass its placement check (no long-run data needed).
