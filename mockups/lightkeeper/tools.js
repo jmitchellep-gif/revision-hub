@@ -3,19 +3,45 @@
    Needs home.js (HK) for icons, toast and story words. Made-up student data only. */
 window.LKT=(function(){
 const {esc,ic}=HK,P=window.LK.points,pt=id=>P.find(x=>x.id===id),$=s=>document.querySelector(s);
-const EQS=[["Forces and motion",[["average speed = distance moved ÷ time taken","","P1.4"],["acceleration = change in velocity ÷ time taken","a = (v − u) / t","P1.6"],["(final speed)² = (initial speed)² + (2 × acceleration × distance moved)","v² = u² + (2 × a × s)","P1.10"],["force = mass × acceleration","F = m × a","P1.17"],["weight = mass × gravitational field strength","W = m × g","P1.18"],["momentum = mass × velocity","p = m × v","P1.25",1],["force = change in momentum ÷ time taken","F = (mv − mu) / t","P1.28",1],["moment = force × perpendicular distance from the pivot","","P1.30",1]]],
- ["Electricity",[["power = current × voltage","P = I × V","P2.4"],["energy transferred = current × voltage × time","E = I × V × t","P2.5"],["voltage = current × resistance","V = I × R","P2.13"],["charge = current × time","Q = I × t","P2.15"],["energy transferred = charge × voltage","E = Q × V","P2.21"]]],
- ["Waves",[["wave speed = frequency × wavelength","v = f × λ","P3.5"],["frequency = 1 ÷ time period","f = 1 / T","P3.6"],["","n = sin i / sin r","P3.18"],["","sin c = 1 / n","P3.22"]]],
- ["Energy resources and energy transfers",[["efficiency = (useful energy output ÷ total energy output) × 100%","","P4.4"],["work done = force × distance moved","W = F × d","P4.11"],["gravitational potential energy = mass × gravitational field strength × height","GPE = m × g × h","P4.13"],["kinetic energy = ½ × mass × speed²","KE = ½ × m × v²","P4.14"],["power = work done ÷ time taken","P = W / t","P4.17"]]],
- ["Solids, liquids and gases",[["density = mass ÷ volume","ρ = m / V","P5.3"],["pressure = force ÷ area","p = F / A","P5.5"],["pressure difference = height × density × gravitational field strength","p = h × ρ × g","P5.7"],["change in thermal energy = mass × specific heat capacity × change in temperature","ΔQ = m × c × ΔT","P5.13",1],["","p₁ / T₁ = p₂ / T₂","P5.21"],["","p₁V₁ = p₂V₂","P5.22"]]],
- ["Magnetism and electromagnetism",[["input (primary) voltage ÷ output (secondary) voltage = primary turns ÷ secondary turns","","P6.19",1],["input power = output power (100% efficiency)","VₚIₚ = VₛIₛ","P6.20",1]]],
- ["Astrophysics",[["orbital speed = (2 × π × orbital radius) ÷ time period","v = (2 × π × r) / T","P8.6"],["change in wavelength ÷ reference wavelength = velocity of a galaxy ÷ speed of light","Δλ / λ₀ = v / c","P8.16",1]]]];
 const UNITS=[["Forces and motion",[["mass","kilogram","kg"],["distance","metre","m"],["time","second","s"],["speed, velocity","metre/second","m/s"],["acceleration","metre/second²","m/s²"],["force, weight","newton","N"],["gravitational field strength","newton/kilogram","N/kg"],["moment","newton metre","N m",1],["momentum","kilogram metre/second","kg m/s",1]]],
  ["Electricity",[["current","ampere","A"],["charge","coulomb","C"],["energy","joule","J"],["resistance","ohm","Ω"],["voltage","volt","V"],["power","watt","W"]]],
  ["Waves",[["frequency","hertz","Hz"],["angle","degree","°"]]],
  ["Solids, liquids and gases",[["temperature","degree Celsius","°C"],["temperature (absolute)","kelvin","K"],["density","kilogram/metre³","kg/m³"],["area","metre²","m²"],["volume","metre³","m³"],["pressure","pascal","Pa"],["specific heat capacity","joule/kilogram degree Celsius","J/kg °C",1]]],
  ["Radioactivity",[["activity","becquerel","Bq"],["distance","centimetre","cm"],["time","hour, minute","h, min"]]]];
 const PREF=[["giga","G","× 10⁹"],["mega","M","× 10⁶"],["kilo","k","× 10³"],["centi","c","× 10⁻²"],["milli","m","× 10⁻³"],["micro","μ","× 10⁻⁶"],["nano","n","× 10⁻⁹"]];
+/* Pearson 4PH1 Equation Booklet, copied exactly (wording, order, layout, formatting) from the booklet
+   enclosed with the June 2026 papers (P79538A, pages 2 to 4). Words in sans, symbols in serif italic, as printed. */
+const pf=(n,d)=>`<span class="pf"><span>${n}</span><span>${d}</span></span>`,ps=s=>`<span class="ps">${s}</span>`,u=s=>`<span class="pu">${s}</span>`,X=" × ";
+const BK1=[["1. Forces and Motion",[
+ ["average speed = "+pf("distance moved","time taken"),""],
+ ["acceleration = "+pf("change in velocity","time taken"),ps("a = "+pf("(v − u)","t"))],
+ ["(final speed)<sup>2</sup> = (initial speed)<sup>2</sup> + (2 × acceleration × distance moved)",ps("v<sup>2</sup> = u<sup>2</sup> + "+u("(2 × ")+"a × s"+u(")")),1],
+ ["force = mass × acceleration",ps("F = m × a")],
+ ["weight = mass × gravitational field strength",ps("W = m × g")]]],
+ ["2. Electricity",[["power = current × voltage",ps("P = I × V")],["energy transferred = current × voltage × time",ps("E = I × V × t")],["voltage = current × resistance",ps("V = I × R")],["charge = current × time",ps("Q = I × t")],["energy transferred = charge × voltage",ps("E = Q × V")]]],
+ ["3. Waves",[["wave speed = frequency × wavelength",ps("v = f × λ")],["frequency = "+pf("1","time period"),ps("f = "+pf(u("1"),"T"))],
+  ["refractive index = "+pf("sin(angle of incidence)","sin(angle of refraction)"),ps("n = "+pf(u("sin ")+"i",u("sin ")+"r"))],
+  ["sin(critical angle) = "+pf("1","refractive index"),ps(u("sin ")+"c = "+pf(u("1"),"n"))]]],
+ ["4. Energy resources and energy transfers",[["efficiency = "+pf("useful energy output","total energy output")+"×100%",""],["work done = force × distance moved",ps("W = F × d")],
+  ["gravitational potential energy = mass × gravitational field strength × height",ps("GPE = m × g × h"),1],
+  ["kinetic energy = "+pf("1","2")+" × mass × speed<sup>2</sup>",ps("KE = "+pf(u("1"),u("2"))+" × m × v<sup>2</sup>")],
+  ["power = "+pf("work done","time taken"),ps("P = "+pf("W","t"))]]],
+ ["5. Solids, liquids and gases",[["density = "+pf("mass","volume"),ps("ρ = "+pf("m","V"))],["pressure = "+pf("force","area"),ps("p = "+pf("F","A"))],
+  ["pressure difference = height × density × gravitational field strength",ps("p = h × ρ × g"),1],
+  [pf("pressure","temperature")+" = constant",ps(pf("p<sub>1</sub>","T<sub>1</sub>")+" = "+pf("p<sub>2</sub>","T<sub>2</sub>"))],
+  ["pressure × volume = constant",ps("p<sub>1</sub> × V<sub>1</sub> = p<sub>2</sub> × V<sub>2</sub>")]]],
+ ["8. Astrophysics",[["orbital speed = "+pf("2×"+ps("π")+"×orbital radius","time period"),ps("v = "+pf(u("2")+" × π × r","T"))]]]];
+const BK2=[["1. Forces and Motion",[["momentum = mass × velocity",ps("p = m × v")],["force = "+pf("change in momentum","time taken"),ps("F = "+pf("(mv − mu)","t"))],["moment = force × perpendicular distance from the pivot","",2]]],
+ ["5. Solids, liquids and gases",[["change in thermal energy = mass × specific heat capacity × change in temperature",ps(u("Δ")+"Q = m × c × "+u("Δ")+"T"),1]]],
+ ["6. Magnetism and electromagnetism",[["relationship between input and output voltages for a transformer",pf("input (primary) voltage","output (secondary) voltage")+" = "+pf("primary turns","secondary turns"),3],
+  ["input power = output power",ps("V<sub>p</sub> I<sub>p</sub> = V<sub>s</sub> I<sub>s</sub>")+`<span class="pn">for 100% efficiency</span>`]]],
+ ["8. Astrophysics",[[pf("change in wavelength","reference wavelength")+" = "+pf("velocity of a galaxy","speed of light"),ps(pf("λ − λ<sub>0</sub>","λ<sub>0</sub>")+" = "+pf(u("Δ")+"λ","λ<sub>0</sub>")+" = "+pf("v","c"))]]]];
+const bkT=B=>`<table class="pbk">${B.map(([h,R])=>`<tr><th colspan="2">${h}</th></tr>`+R.map(([w,s,wide])=>wide===2?`<tr><td colspan="2">${w}</td></tr>`:wide?`<tr class="wide${wide===3?" t3":""}"><td colspan="2">${w}<div class="pws">${s}</div></td></tr>`:`<tr><td>${w}</td><td>${s}</td></tr>`).join("")).join("")}</table>`;
+const bookletHTML=()=>`<div class="ltlist"><div class="pbook" aria-label="Equation list, as given in the exam">
+ <p>These equations may be required for both International GCSE Physics (4PH1) and International GCSE Combined Science (4SD0) papers.</p>${bkT(BK1)}
+ <p>The equations on the following page will only be required for International GCSE Physics.</p><hr>
+ <p>These additional equations may be required in International GCSE Physics papers 2P and 2PR.</p>${bkT(BK2)}
+ <p><b>END OF EQUATION LIST</b></p></div><p class="cap" style="margin-top:10px">Pearson's 4PH1 Equation Booklet, exactly as given in the exam (June 2026 papers).</p></div>`;
 let EQV="eq",TOOL=0,VIEW="grouped",TOPIC=1,OPENST=null,CALC="",CANS="",CJUST=false,UNDO=[];
 try{const v=JSON.parse(localStorage.getItem("lk-tools")||"null");if(v){TOOL=v.t;VIEW=v.v;TOPIC=v.p}}catch(e){}
 const save=()=>{try{localStorage.setItem("lk-tools",JSON.stringify({t:TOOL,v:VIEW,p:TOPIC}))}catch(e){}};
@@ -56,7 +82,7 @@ function html(){const tabs=[["calc","Calculator"],["paper","Equations"],["book",
  return `<div class="mhead" style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--edge)"><h2 style="flex:1;margin:0">Tools</h2><button class="icon quiet" data-lt="close" aria-label="Close (Esc)" title="Close (Esc)">${ic("close")}</button></div>
  <div class="ltbody"><div class="ltseg main" role="tablist">${tabs.map(([i,n],k)=>`<button role="tab" data-tool="${k}" aria-selected="${TOOL===k}">${ic(i,18)}${n}</button>`).join("")}</div>
  ${TOOL===0?`<div class="calc"><div class="scr" id="ltScr" role="status">${esc(CALC)||"0"}</div>${CKEYS.map(([k,c])=>`<button data-k="${k}" class="${c}">${k}</button>`).join("")}<div class="cap" id="ltAns" style="grid-column:1/-1;text-align:right">${CANS!==""?"Ans = "+esc(CANS):""}</div></div><p class="cap" style="margin-top:10px">Only what 4PH1 needs: standard form, powers, roots and sine (degrees). Keys work too.</p>`
- :TOOL===1?`<div class="ltseg"><button data-eqv="eq" aria-pressed="${EQV==="eq"}">Equations</button><button data-eqv="units" aria-pressed="${EQV==="units"}">Units and prefixes</button></div>${EQV==="units"?`<div class="ltlist">${UNITS.map(([g,L])=>`<h3 class="eqh">${g}</h3><table class="units">${L.map(([q,n,sy,po])=>`<tr${po?' class="po"':""}><td>${q}${po?' <span class="cap">Physics only</span>':""}</td><td>${n}</td><td class="sym">${sy}</td></tr>`).join("")}</table>`).join("")}<h3 class="eqh">Prefixes</h3><table class="units">${PREF.map(([n,sy,v])=>`<tr><td>${n}</td><td class="sym">${sy}</td><td class="sym">${v}</td></tr>`).join("")}</table></div>`:`<div class="ltlist">${EQS.map(([g,L])=>`<h3 class="eqh">${g}</h3><ul class="eqs">${L.map(([w,y,id,po])=>`<li${po?' class="po"':""}>${w?`<span class="eqn">${esc(w)}</span>`:""}${y?`<span class="sym eqn">${esc(y)}</span>`:""}${po?`<span class="cap">Physics only</span>`:""}</li>`).join("")}</ul>`).join("")}<p class="cap" style="margin-top:12px">As on Pearson's 4PH1 equations list, given in the exam: words and symbols.</p></div>`}`
+ :TOOL===1?`<div class="ltseg"><button data-eqv="eq" aria-pressed="${EQV==="eq"}">Exam equation list</button><button data-eqv="units" aria-pressed="${EQV==="units"}">Units and prefixes (ours)</button></div>${EQV==="units"?`<div class="ltlist"><p class="cap" style="margin:0 0 8px">Our own help sheet. Not part of the exam booklet.</p>${UNITS.map(([g,L])=>`<h3 class="eqh">${g}</h3><table class="units">${L.map(([q,n,sy,po])=>`<tr${po?' class="po"':""}><td>${q}${po?' <span class="cap">Physics only</span>':""}</td><td>${n}</td><td class="sym">${sy}</td></tr>`).join("")}</table>`).join("")}<h3 class="eqh">Prefixes</h3><table class="units">${PREF.map(([n,sy,v])=>`<tr><td>${n}</td><td class="sym">${sy}</td><td class="sym">${v}</td></tr>`).join("")}</table></div>`:bookletHTML()}`
  :specHTML()}</div>`}
 function render(){const d=$("#ltDrawer");if(d)d.innerHTML=html()}
 function open(i){if(i!=null)TOOL=i;save();let d=$("#ltDrawer");if(!d){d=document.createElement("aside");d.id="ltDrawer";d.className="drawer lt";d.setAttribute("aria-label","Tools");document.body.appendChild(d)}
