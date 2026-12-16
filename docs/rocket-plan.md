@@ -4,6 +4,34 @@
 
 Draft 15 Dec 2026 for John's review. Images made in Gemini (see the image section).
 
+## Update 16 Dec, evening: core skills light the galaxy core; setup and first revision build the rocket (John)
+
+**This replaces "4 core skills build 4 ship systems" below wherever they differ.** The core skills now brighten the galaxy's core from day one, so there is no switch later from "skills build the rocket" to "skills light the core". The rocket's 15 parts come from getting set up and from a first taste of each kind of revision, so parts arrive fast in the first days. Fuel is the reason students stay on the ground for 2 to 3 weeks: launch needs real revision. Improvements inside the ship after launch come from artefacts and rewards, not skills. Art stays as it is for now. Proposed, awaiting John:
+
+| # | Part | Earned by | When |
+| --- | --- | --- | --- |
+| 1 | Booster engines | Profile done: name, course route, target grade | Day 1 |
+| 2 | Booster tanks | Every star rated for confidence | Days 1 to 3 |
+| 3 | Grid fins | Open the specification and find a spec point | Day 1 |
+| 4 | Staging ring | Use the equation sheet in a question | Day 1 |
+| 5 | Vacuum engines | Use the calculator in a question | Day 1 |
+| 6 | Upper-stage tanks | Revision planner set up (exam dates and weekly times) | Days 1 to 3 |
+| 7 | Star tracker | First Star check passed (first star lit) | Week 1 |
+| 8 | Life support | First rating checked by a quiz | Week 1 |
+| 9 | Power system | First sim lab finished | Week 1 |
+| 10 | Flight computer | First exam question marked | Week 1 |
+| 11 | Window blast shutters | First rung of any core skill passed | Week 1 |
+| 12 | Radiation shielding | First rescue: a failed Star check fixed and passed | Weeks 1 to 2 |
+| 13 | Camera and spectrometer | Stars lit in 3 different topics | Weeks 1 to 2 |
+| 14 | Main telescope | A star kept lit by a next-day Star check | Weeks 1 to 2 |
+| 15 | Radio dish | First topic review attempted | Weeks 1 to 2 |
+
+**Fuel (the reason they're still on the ground):** the tanks fill only with lit stars. Launch needs all 15 parts plus full tanks: proposed 15 stars lit across at least 4 topics, with no more than 2 stars fading. That is about 2 to 3 weeks of steady revision. Fading stars drain the tanks (real liquid oxygen boils off on the pad), so keeping stars lit matters before launch too.
+
+**Telescope upgrades on Earth** keep the agreed rule (7 stars or 4 parts, 13 or 8, 20 or 12). Because setup parts come fast, most students will get the first upgrade on day 1.
+
+**Core skills:** they brighten the core from day one (owned by the core skills thread). Mk I, II and III become core brightness levels, not rocket upgrades. The deck's fit-out after launch comes from artefacts and rewards.
+
 ## Update 16 Dec: the student is on board (John)
 
 **This replaces the uncrewed telescope mission below wherever they differ.** The student travels on the ship. The ship's observation deck, with its big window, is built as part of the rocket, so it only becomes Home once the student is on board.
