@@ -60,6 +60,12 @@ Titles: not a rung (rarely marked); one line in 8.6.
 - Mk I for launch; Mk II/III are post-launch upgrades and a stretch for everyone.
 - Teacher view shows start route and tested-out rungs.
 
+### Suggesting a route or target change
+- Switch faster/fuller route: after about 20-30 checked answers over 3+ sessions (delayed checks only). Both ways, an offer, reversible.
+- Skip rest of one skill: pass its placement check (no long-run data needed).
+- Raise target grade: 2-3 timed past-paper sections over several weeks clearly above predicted grade. Core skills alone are too narrow.
+- Lower target grade: never suggested to the student; flag in teacher view.
+
 ## Rocket fit (14 parts kept)
 Maths 1-6 unchanged. Data and graphs: 7 Reading data, 8 Drawing graphs,
 9 Reading and describing graphs (absorbs proportionality), 10 Gradient and area.
