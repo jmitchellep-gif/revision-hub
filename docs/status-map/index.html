@@ -87,7 +87,7 @@ ol.focus span{color:var(--mute)}
 <body>
 <header><div class="wrap">
 <h1>Lightkeeper: where the whole app stands</h1>
-<p class="lede">The design is well along and the artwork is nearly all made. What students would actually <em>do</em> is still thin: no quick-check questions are written, only one simulation is finished, and the game isn't yet connected to real data. 52 decisions are waiting on you.</p>
+<p class="lede">The design is well along and the artwork is nearly all made. What students would actually <em>do</em> is still thin: no quick-check questions are written, only one simulation is finished, and the game isn't yet connected to real data. <span id="dcount"></span></p>
 <div class="figs" id="figs"></div>
 </div></header>
 
@@ -141,13 +141,13 @@ ol.focus span{color:var(--mute)}
 </div>
 </section>
 </div>
-<p class="foot">Checked on Wed 16 Dec against the repo, the project files, your Downloads folder and Drive, the Sheet, and each project thread. Percentages are my estimates unless marked as decided or measured; decision counts come from the "Decisions for John" lists in each design-doc tab.</p>
+<p class="foot">Updated Wed 16 Dec, 16:15, against the repo, the project files, your Downloads folder and Drive, the Sheet, and each project thread. Percentages are my estimates unless marked as decided or measured; decision counts come from the "Decisions for John" lists in each design-doc tab.</p>
 
 <script>
 {
 const DOC='https://claude.ai/artifact/4XvHbxJCKqaGNwV9zpKqVX';
 const TH=id=>'https://claude.ai/code/project/chan_01SbX8qSXpA6xHtsvoaTDXmw?thread='+id;
-const T={act:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwSn5pGvS8N3k1fKxGZvuiBm'),core:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwKkWKZmDJvvwPqLwxHHscW1'),rocket:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmw35axsghZKLGzaUnfXdg1oC'),home:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwGb18ejZTr2sMuwTMXJWYiT'),plan:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwVXwVD96XKNHXh88NbkH6PJ'),dash:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwMUntMobDC2p2H7TFwFdz6g'),map:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwWG13KesvQ47bFeDisMaSYH'),books:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmw9Bu32Yv8pAQQpkZmhFUw4S'),rew:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmw1FoyMLksRKGYYEtma7vTv2'),git:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwP4c4WHQr8GEpW2snJNhehU'),build:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmw1rrGrmjX6ZsoNgVn1AgAYC'),spec:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwV3BkdMoiSA3te2PYykky1u')};
+const T={plain:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwRNRp7Uo6ytaEofMav4UVW6'),exam:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwPFDgMWxdN1bJeBeAAmkDkL'),act:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwSn5pGvS8N3k1fKxGZvuiBm'),core:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwKkWKZmDJvvwPqLwxHHscW1'),rocket:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmw35axsghZKLGzaUnfXdg1oC'),home:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwGb18ejZTr2sMuwTMXJWYiT'),plan:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwVXwVD96XKNHXh88NbkH6PJ'),dash:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwMUntMobDC2p2H7TFwFdz6g'),map:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwWG13KesvQ47bFeDisMaSYH'),books:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmw9Bu32Yv8pAQQpkZmhFUw4S'),rew:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmw1FoyMLksRKGYYEtma7vTv2'),git:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwP4c4WHQr8GEpW2snJNhehU'),build:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmw1rrGrmjX6ZsoNgVn1AgAYC'),spec:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwV3BkdMoiSA3te2PYykky1u')};
 const L=(t,u)=>({t,u});
 const SIMQ='You say this one is partly built. I couldn\'t find it in the project files, the repo, your Downloads folder or Drive (only the Radioactivity Lab is there), so I can\'t give it an honest ring yet.';
 const simQ=n=>({n,p:null,miss:['Share the file so it can be checked like the Radioactivity Lab','Check questions tagged to its stars, results sent to the tracker'],done:[SIMQ]});
@@ -184,33 +184,38 @@ const B=[
  {n:'Chemistry and biology',p:5,done:['Ideas: living planet for biology, mansion or molecules for chemistry'],miss:['Physics first by agreement']}
 ]},
 {n:'Home and dashboard',sum:'What a student sees first and the pages around it.',subs:[
- {n:'Dashboard v2',p:75,done:['Galaxy, Observatory (album, bookshelf, plinths, achievements, instruments), tool chest','Rebuilt to your style guide on 15 Dec'],miss:['Waiting on your review'],links:[L('Mock-up','https://claude.ai/artifact/VvdMKSEcy5uucZjUcw3rZB'),L('Thread',T.dash)]},
- {n:'Home page',p:70,dec:['Pick a Home version (6E recommended)'],done:['Six concepts, then five versions of idea 6 (6A to 6E)','6E has place tiles, scoreboard and Plan my own session'],miss:['Live Home not yet replaced'],links:[L('Compare','https://claude.ai/artifact/5CrptkXPimYnNeVciQnttd'),L('Thread',T.home)]},
- {n:'Next-step engine',p:50,dec:['Approve the 6-rule priority ladder'],done:['Ladder drafted and working in the Home mock-up'],miss:['Runs on fake data'],links:[L('Tab',DOC+'#d4846408-87c6')]},
- {n:'Tool chest',p:85,done:['Calculator with Ans and sin⁻¹, equations in words and symbols, units'],miss:['First-join unlock moment not built']},
+ {n:'Observatory Home (story on)',p:60,dec:['OK the room layout zones (telescope, cabinet, chart table) so the room art can be made'],done:['Home is the observatory room (agreed 16 Dec): your own lit galaxy in the dome window, 8 topic plinths, bookshelf for everything earned plus tools','Next step and "Needs you" on crisp panels; floor strip with Progress, Practice and Skills','Room starts shabby and is restored by core skills (approved)'],miss:['Final room art: 4 states (shabby to gleaming), 4K','Polish pass for the demo'],links:[L('Home mock-ups','https://claude.ai/artifact/5CrptkXPimYnNeVciQnttd'),L('Room art tab',DOC+'#1b0a73b5-91eb'),L('Thread',T.home)]},
+ {n:'Story-off Home',p:75,dec:['Review the plain Home (home-plain)'],done:['Next step, topic infographic cards, Progress/Practice/Skills panel, content dock, tools','Fits one screen at 1180 to 1470 px'],links:[L('Thread',T.plain)]},
+ {n:'Tools',p:95,done:['One drawer: Calculator, Equations (Pearson booklet copied exactly, plus our Units tab), Specification with editable 5-level ratings','Open beside a question inside tasks','Double Award students never see Physics-only content']},
+ {n:'Profile and target grade',p:70,done:['Profile pop-up: name, class, route (4PH1 or 4SD0), board, target grade, Story mode','Target rules agreed: one editable target, never changes real scores, lowering flagged to you'],miss:['Thresholds per target grade proposed, not agreed (activities decisions 14 and 15)']},
+ {n:'Next-step engine',p:60,done:['6-rule ladder working in the Home mock-ups','Uses the one "Star check" name, never worded as a wait'],miss:['Ladder itself awaits your OK (activities decision 10)']},
+ {n:'Dashboard v2',p:75,done:['Galaxy, Observatory, Tool chest views (15 Dec)'],miss:['Its pages need folding into the new Home'],links:[L('Mock-up','https://claude.ai/artifact/VvdMKSEcy5uucZjUcw3rZB'),L('Thread',T.dash)]},
  {n:'Plan my own session',p:60,done:['Suggestion, one topic or several; 20 to 60 minutes; timed programme']},
- {n:'Story off / plain view',p:60,done:['Plain words and no rewards when story is off'],miss:['Plain list view of the map not finished']},
  {n:'Vega guide',p:15,done:['Idea: observatory guide in the next-step card, story mode only'],miss:['Not designed']}
 ]},
-{n:'Revision and questions',sum:'What students actually do. The biggest gap.',subs:[
- {n:'Activities plan',p:60,decN:12,dec:['12 decisions in the tab (fading-star flow, Spot the error, rescues, Honest judge and more)'],done:['Fading-star flow: check, fix, delayed re-check','Spot the error in 5 formats; anti-farming rules'],links:[L('Tab',DOC+'#d4846408-87c6'),L('Thread',T.act)]},
- {n:'Confidence ratings',p:70,done:['Decided 16 Dec: rate per star, amber expands to spec points','5 levels in the Sheet'],miss:['Point-level expand not built']},
- {n:'Quick-check questions',p:0,done:['Plan: about 25 per star, so about 1,600 in all; Electricity first (about 225)'],miss:['None written']},
- {n:'Exam questions bank',p:60,done:['Full bank shared 16 Dec: 54 papers, 2,212 question parts, each with mark-scheme points, accepted and rejected answers and examiner comments','Tagged by spec point, command word, question type; 725 parts auto-markable','1,978 parts cleared for students; 234 embargoed (Nov 2025 and June 2026) kept out','Filed privately in project files (exam-analysis/question-bank), not on GitHub'],miss:['Not imported into the hub (it has 4 sample parts)','Not yet mapped from spec points to the 65 stars','Figure images (346) not shared yet: the 05_prototype_figures zip']},
+{n:'Revision and questions',sum:'What students actually do. Still the biggest gap.',subs:[
+ {n:'Activities plan',p:75,decN:12,dec:['12 of 16 decisions left, incl. pass mark by target (60/70/80%), thresholds by target, Home next-step ladder, Spot the error set'],done:['Decided 16 Dec: one "Star check" (4 to 6 star-only questions), fix then relight that fades within 24 h, 5-level confidence scale'],links:[L('Tab',DOC+'#d4846408-87c6'),L('Thread',T.act)]},
+ {n:'Exam question hub',p:45,decN:14,dec:['14 decisions in the Exam question hub tab (commit first, tick per point, calculation rule, repeats, fix step, figures …)'],done:['Plan: answer, then guided self-marking against the mark scheme; one "Guided" on/off toggle (decided)','Phases to a pilot in late January'],miss:['Not built; a small Electricity demo slice is optional for 5 Jan'],links:[L('Tab',DOC+'#3877236b-010b'),L('Thread',T.exam)]},
+ {n:'Exam questions bank',p:60,done:['Full bank shared 16 Dec: 54 papers, 2,212 parts with mark schemes and examiner comments','1,978 cleared for students; Electricity has 283, 86 auto-markable without figures','Filed privately (exam-analysis/question-bank), not on GitHub'],miss:['Not imported into the hub','Not mapped to the 65 stars','Figure images (346) not shared: the 05_prototype_figures zip']},
+ {n:'Confidence ratings',p:80,done:['One 5-level scale everywhere, rated per star, opens to spec points on level 3 or "Not sure"','Editable in the Specification tool'],miss:['Not yet saving to the Sheet']},
+ {n:'Quick-check questions',p:0,done:['Star check format agreed: 4 to 6 per star, one per spec point'],miss:['None written (about 25 per star planned)']},
  {n:'Spot the error items',p:0,miss:['None written']},
  {n:'Learning activities',p:10,done:['Designed: Key idea card, Explain it, Which is right?, Plan the practical, Expeditions'],miss:['No content, no screens']}
 ]},
 {n:'Core skills and rocket',sum:'Maths and exam skills that build the rocket.',subs:[
- {n:'Core skills plan',p:70,decN:4,dec:['Graph skills split into 4','The 5-step pattern for every rung','Mk I, II and III levels','Drop the titles rung'],done:['14 skills, graph ladder of 22 rungs','Diagnostic and test-integrity rules agreed 16 Dec'],links:[L('Tab',DOC+'#7c876490-07f4'),L('Thread',T.core)]},
- {n:'Drawing graphs mock-up',p:0,dec:['Say yes to start it'],miss:['Next step, waiting on you']},
+ {n:'Core skills plan',p:85,decN:4,dec:['Graph split into 4 skills','Five-step pattern per rung','Mk I for launch, II and III as upgrades','First build: Drawing graphs mock-up'],done:['15 skills (Precise language added as 15th, builds the radio dish)','Diagnostic, test integrity, target grade and command-word hint rules decided','Checked against the past-papers report and mark schemes'],links:[L('Tab',DOC+'#7c876490-07f4'),L('Thread',T.core)]},
+ {n:'Skill ladders',p:60,dec:['Review the ladders for skills 1–6 and 11–15'],done:['Rung-by-rung ladders drafted, each with an exam "error to spot"','Prefixes and sig figs settled from past papers'],links:[L('Tab',DOC+'#8853243e-d8cb')]},
+ {n:'Skill spec points (48)',p:90,done:['S1.1 to S15.3, checked against 4PH1 Issue 4: 35 of 37 maths and practical skills, all 27 command words'],links:[L('Tab',DOC+'#8f6dbc50-eaf9')]},
+ {n:'Drawing graphs mock-up',p:0,miss:['Not started; starts once the plan decisions are OK']},
  {n:'Skills diagnostic',p:25,done:['Rules agreed: adaptive, three 15-minute sittings, suggests a start only'],miss:['No questions or screens']},
- {n:'Skill question banks',p:0,miss:['One bank per skill, 14 in all']},
- {n:'Rocket plan',p:70,decN:6,dec:['6 decisions in the Rocket plan tab (Mk upgrades, sci-fi Act 2, fuel rule …)'],done:['14 parts, one per core skill; telescope to L2; no heat tiles'],links:[L('Tab',DOC+'#1c800402-4f65'),L('Thread',T.rocket)]},
- {n:'Launch view',p:0,miss:['Not built; art is ready']}
+ {n:'Skill question banks',p:0,miss:['One bank per skill, 15 in all']},
+ {n:'Rocket plan',p:85,decN:4,dec:['Mission: space telescope (recommended) or crewed ship','Keep all parts or merge some','Fuel rule: 12 of 15 skills not due','Dome: open from the start, launch its own moment'],done:['Parts only from core skills, 15 parts','Mk I to III upgrades; post-launch propulsion ladder and 4 destinations decided'],links:[L('Tab',DOC+'#1c800402-4f65'),L('Thread',T.rocket)]},
+ {n:'Rocket and launch views',p:5,miss:['Not built; all art is ready']},
+ {n:'Post-launch destinations',p:35,done:['Ion drive, solar sail, fusion, warp; outer arms, galactic core, SN 1987A, Andromeda images made'],miss:['Visit screens not built']}
 ]},
 {n:'Rewards and Observatory',sum:'Books, cards, plinths and instruments.',subs:[
  {n:'Rewards plan',p:70,decN:7,dec:['Fixed book order or student choice','Keep Honest judge?','Two discovery swaps (Mains, Electromagnetism)','Plinth list','Dome opens at 25% or 50%','Tool chest empty at start?','Source for the Musk quote'],done:['13 decisions made on 14 Dec'],links:[L('Tab',DOC+'#c45dd07b-4878'),L('Thread',T.rew)]},
- {n:'Bookshelf and excerpts',p:85,decN:3,dec:['Robbins: quote card or book','HPMOR / Dawkins: card or reserve','The Martian: Classroom Edition?'],done:['8 books in shelf order','Excerpts chosen and pasted for most books'],links:[L('Tab',DOC+'#914f8c3d-795d'),L('Thread',T.books)]},
+ {n:'Bookshelf and excerpts',p:95,decN:2,dec:['HPMOR / Dawkins: card or reserve','The Martian: Classroom Edition?'],done:['Shelf of 8 confirmed 16 Dec, Northern Lights in for The War of the Worlds','Every excerpt chosen; Robbins is a quote card'],links:[L('Tab',DOC+'#914f8c3d-795d'),L('Thread',T.books)]},
  {n:'Album (86 cards)',p:25,done:['Card list drafted; foil card design mocked up'],miss:['Real archive images (Pale Blue Dot etc.) need saving by you']},
  {n:'Quote cards (16)',p:30,done:['List drafted'],miss:['In-copyright passages to paste','Two quotes need source checks']},
  {n:'Fact cards (16)',p:30,done:['List drafted']},
@@ -220,10 +225,10 @@ const B=[
 {n:'Graphics',sum:'The artwork made so far, mostly with Gemini.',subs:[
  {n:'Galaxy plates (4K)',p:100,done:['Lit and dark plates, aligned, web and 4K copies']},
  {n:'Discovery objects (18)',p:100,done:['Three sprite sheets cut into 18 objects']},
- {n:'Rocket set',p:100,done:['Cutaway, 18 part cards, 7 launch stills']},
- {n:'Observatory room',p:100,done:['Accepted 14 Dec']},
+ {n:'Rocket set',p:100,done:['Cutaway, 18 part cards, 7 launch stills, 4 drives, 4 destinations']},
+ {n:'Observatory room art',p:20,done:['First room image (14 Dec), used as a stand-in'],miss:['4 states from shabby to gleaming, 4K, black behind the dome glass; waits on the layout OK']},
  {n:'Plinth artefacts',p:90,done:['8 painted artefacts']},
- {n:'Book covers',p:75,done:['6 final cloth hardbacks'],miss:['We Are Legion and HPMOR are placeholders']},
+ {n:'Book covers',p:85,done:['5 final cloth hardbacks','We Are Legion, HPMOR and Northern Lights made in ChatGPT'],miss:['Waiting for you to save that image']},
  {n:'Book spines',p:0,miss:['8 spines to match the covers']},
  {n:'Unlock and place icons',p:10,miss:['Not made']},
  {n:'Real archive images',p:5,miss:['NASA and archive images for the album; the sites are blocked here, so you save them']}
@@ -235,9 +240,9 @@ const B=[
  {n:'Session builder',p:70,done:['"How long have you got?" builds a timed physics session']}
 ]},
 {n:'Getting started',sum:'Sign-up and the first ten minutes.',subs:[
- {n:'Sign-up and predicted grade',p:10,done:['Rule agreed: predicted grade sets the starting point only'],miss:['Not designed']},
+ {n:'Sign-up and target grade',p:40,done:['Target grade explainer opens on first visit','Rules agreed: target, not prediction; editable any time'],miss:['Class join and sign-in flow not designed']},
  {n:'Starting content check',p:0,miss:['Not designed']},
- {n:'First-join tool chest',p:50,done:['Decided: tool chest unlocks on joining']},
+ {n:'Tools from day one',p:90,done:['Decided 16 Dec: tools are simply there, inside every task (no chest to find)']},
  {n:'Story opening',p:20,done:['Prologue idea'],miss:['Not written']}
 ]},
 {n:'Teacher view and pilot',sum:'What you see, and getting it in front of a class.',subs:[
@@ -253,15 +258,16 @@ const B=[
 const avg=a=>{const v=a.filter(x=>x!=null);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length):null};
 B.forEach(b=>{b.subs.forEach(s=>{s.d=s.decN||(s.dec?s.dec.length:0)});b.p=avg(b.subs.map(s=>s.p));b.d=b.subs.reduce((t,s)=>t+s.d,0)});
 const totD=B.reduce((t,b)=>t+b.d,0),all=B.flatMap(b=>b.subs),zero=all.filter(s=>s.p===0).length,unk=all.filter(s=>s.p==null).length,ovr=avg(B.map(b=>b.p));
+document.getElementById('dcount').textContent=totD+' decisions are waiting on you.';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('figs').innerHTML=[[`~${ovr}%`,'overall, averaged by area'],[totD,'decisions waiting on you'],[all.filter(s=>s.p>=90).length,'parts done or nearly'],[zero,'parts not started'],[unk,'sims I can\'t see yet']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
 
 const DEMO=[
- {n:'Dashboard and Home',p:70,need:'Pick a Home version (6E recommended), then a full polish pass to your style guide.',d:1},
- {n:'Interactive galaxy',p:60,need:'Art pass so it looks as good as the plates: star ignition, zoom, labels. You said the visuals aren\'t there yet.',d:0},
- {n:'Rocket view',p:25,need:'Plan and all art done; 6 rocket decisions, then build the hangar view from the 18 part cards.',d:6},
- {n:'Rocket launch',p:10,need:'7 launch stills ready; build the launch sequence (nice to have).',d:0},
- {n:'Artefacts on show',p:50,need:'Plinths, books and a few album cards filled and openable in the Observatory; 2 placeholder covers to replace.',d:1}
+ {n:'Dashboard and Home',p:70,need:'Observatory Home and plain Home built. Needs your layout OK, then the room art and a polish pass.',d:2},
+ {n:'Interactive galaxy',p:60,need:'Art pass so it looks as good as the plates: star ignition, zoom, labels. Not started since.',d:0},
+ {n:'Rocket view',p:30,need:'Plan nearly settled (Mk upgrades, propulsion agreed); 4 decisions, then build from the part cards.',d:4},
+ {n:'Rocket launch',p:15,need:'7 launch stills and 4 destinations ready; the launch sequence is not built.',d:0},
+ {n:'Artefacts on show',p:60,need:'Shelf of 8 confirmed, 3 new covers made (save needed), plinths ready; make them openable in the room.',d:0}
 ];
 document.getElementById('demo').innerHTML=DEMO.map(x=>`<div class="dcard"><b>${x.n}</b><div class="mini"><i style="width:${x.p}%"></i></div><p>~${x.p}% · ${esc(x.need)}${x.d?` <span class="badge">${x.d}</span>`:''}</p></div>`).join('');
 // layout
