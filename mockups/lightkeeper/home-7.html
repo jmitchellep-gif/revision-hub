@@ -26,6 +26,10 @@ body{background:#07060a}
 .pl .plq{position:absolute;left:50%;top:var(--mid);transform:translate(-50%,-50%) scale(var(--s));transform-origin:50% 50%;min-width:58px;max-width:92px;padding:3px 7px 3px;border-radius:4px;background:linear-gradient(180deg,#e3c37a 0%,#b88d44 55%,#9c7434 100%);color:#24170a;text-align:center;font:800 11.5px/1.1 var(--font-head);box-shadow:0 1px 0 rgba(255,240,200,.5) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 3px 6px rgba(0,0,0,.65);pointer-events:none;white-space:nowrap}
 .pl .plq small{display:block;font:800 15px/1.05 var(--font-head)}
 .pl .plq .fd{font:800 13px var(--font-head);color:#7a3000}
+.pl .gems{position:absolute;left:50%;top:calc(var(--mid) + 24px);transform:translateX(-50%) scale(var(--s));transform-origin:50% 0;display:flex;gap:7px;pointer-events:none}
+.pl .gem{width:10px;height:10px;transform:rotate(45deg);border:1.5px solid var(--gem-edge);background:var(--gem-off);border-radius:2px}
+.pl .gem.half{background:linear-gradient(135deg,transparent 50%,var(--gem-gold) 50%)}
+.pl .gem.on{background:var(--gem-gold);box-shadow:0 0 6px 2px var(--gem-gold),0 0 14px 4px rgba(255,216,74,.45)}
 .pl .ticks{position:absolute;left:50%;top:calc(var(--cap) + 2px);transform:translateX(-50%) scale(var(--s));transform-origin:50% 0;display:flex;gap:2px;pointer-events:none}.pl .ticks.t2{top:calc(var(--cap) + 11px)}
 .pl .ticks i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
 .plain .room{display:none}
@@ -120,20 +124,20 @@ if(EARTH){const R=document.querySelector(".rm");R.src="img/home/earth-night-v1.j
  const sh=st.querySelector('[data-door="shelf"]');Object.assign(sh.style,{left:"1236px",top:"250px",width:"108px",height:"440px"});sh.setAttribute("aria-label","Field cabin: collection and tools");
  st.insertAdjacentHTML("beforeend",`<button class="hot" data-door="galaxy" style="left:990px;top:400px;width:110px;height:300px" aria-label="Telescope: the grainy view of your galaxy"><span class="hl">Telescope · your galaxy</span></button><button class="hot" data-door="rocket" style="left:850px;top:360px;width:90px;height:120px" aria-label="Your rocket: the build view"><span class="hl">Your rocket</span></button>`)}
 else document.getElementById("sky").src="map.html?bg=1&win=1"+(LAUNCHED?"&drive="+DRIVE:"&see=1");
-/* before launch (demo default) Home is the Earth night scene (John, 16 Dec); ?launched=1 shows the deck in space. ?scene=deck forces the deck. */
-/* plinth light (John 16 Dec): artefact = topic content complete; light brightness = share of Bright stars;
-   light colour = the topic's labs (best score of 10 per lab): cool white, warming to amber, gold only when every lab is 10/10. No sim = white. Demo data. */
-const LABS=[[10,8],[7,9],[6],[],[],[],[10],[]];
-const labLight=l=>{if(!l.length)return{c:"var(--lab-cool)",t:"no lab yet"};const av=l.reduce((a,b)=>a+b,0)/l.length;
- if(l.every(x=>x===10))return{c:"var(--lab-gold)",t:"every lab 10/10"};const w=Math.round(Math.max(0,Math.min(1,(av-4)/6))*100);
- return{c:`color-mix(in oklab,var(--lab-amber) ${w}%,var(--lab-cool))`,t:`labs ${l.join(", ")} of 10`}};
+/* plinths (John 16 Dec, mock for review): artefact = topic content complete; the light above = share of the topic's stars that are Bright, one colour;
+   gems along the front = the topic's sim labs, one gem per lab: dark = not started, half-lit = started, glowing = 10/10. No sim = no gems. Demo data (best score of 10, null = not started). */
+const LABS=[[10,8,null],[7,null,null],[6],[],[],[],[10,10,10],[]];
+const gemT=l=>!l.length?"no sim":l.filter(x=>x===10).length+" of "+l.length+" labs at 10/10";
+const gems=l=>l.length?`<span class="gems">${l.map(x=>`<i class="gem ${x===10?"on":x!=null?"half":""}"></i>`).join("")}</span>`:"";
 const ART=["hammer-feather","tesla-coil","galileo-telescope","heat-shield","depth-gauge","lodestone-compass","curie-notebook","golden-record"];
 let S=1,X=0;
 function fit(){const r=document.querySelector(".room"),W=r.clientWidth,H=r.clientHeight,lw=W<1300?330:Math.min(380,W*.26);
  S=Math.min(H/756,(W-lw-46)/1031);
- /* Earth scene: plinth plaques sit low (~605px of 756), so on short screens zoom in (sky crops) until they clear the floor strip */
- if(EARTH){const sh=(document.querySelector(".strip7")||{}).offsetHeight||120;S=Math.max(S,Math.min((sh+18)/150,H/560))}
- X=W-1344*S;const Y=H-756*S;
+ /* Earth scene: plinth plaques and gems sit low (~628px of 756), so on short screens zoom in (sky crops) until they clear the floor strip */
+ if(EARTH){const sh=(document.querySelector(".strip7")||{}).offsetHeight||120;S=Math.max(S,Math.min((sh+16)/128,H/540))}
+ X=W-1344*S;
+ /* when zoomed, keep the first plinth clear of the left column (the cabin side may crop) */
+ if(EARTH)X=Math.max(X,lw+24-(GEO[0][0]-56)*S);const Y=H-756*S;
  document.getElementById("stage").style.transform=`translate(${X}px,${Y}px) scale(${S})`;
  const ui=document.getElementById("ui");ui.style.setProperty("--lw",lw+"px");
  /* the strip sits on the floor between the left column and the lectern */
@@ -141,10 +145,11 @@ function fit(){const r=document.querySelector(".room"),W=r.clientWidth,H=r.clien
 function plinths(){document.getElementById("plinths").innerHTML=HK.TOPICS.map((t,i)=>{const f=t.total?t.lit/t.total:0,full=t.lit===t.total&&t.total>0,fd=t.stars.filter(s=>s.fading).length;
  return `<button class="hot pl" data-door="topic" data-t="${t.i}" style="left:${GEO[i][0]-42}px;top:${GEO[i][1]-10}px;height:${GEO[i][4]-GEO[i][1]+10}px;--s:${GEO[i][5]};--cap:${GEO[i][2]-GEO[i][1]+10}px;--mid:${GEO[i][3]-GEO[i][1]+10}px" aria-label="${esc(t.n)}: ${t.lit} of ${t.total} lit">
   ${full?`<img class="obj" src="img/artefacts/${ART[i]}.png" alt="">`:""}
-  ${(()=>{const L=labLight(LABS[i]),b=t.total?t.bright/t.total:0;return b?`<span class="glow" style="background:radial-gradient(circle closest-side,${L.c} 0%,transparent 100%);opacity:${(.3+.7*b).toFixed(2)};transform:translate(-50%,-50%) scale(${(.7+.8*b).toFixed(2)})"></span>`:""})()}
+  ${(()=>{const b=t.total?t.bright/t.total:0;return b?`<span class="glow" style="background:radial-gradient(circle closest-side,var(--plinth-light) 0%,transparent 100%);opacity:${(.3+.7*b).toFixed(2)};transform:translate(-50%,-50%) scale(${(.7+.8*b).toFixed(2)})"></span>`:""})()}
   <span class="ticks">${t.stars.map(s=>`<i style="${s.stage>=2?`background:${s.fading?"var(--fade)":t.hue}`:""}"></i>`).join("").replace(/(<i[^>]*><\/i>){7}/,m=>m+"</span><span class=\"ticks t2\">")}</span>
   <span class="plq">${esc(t.short==="Radioactivity"?"Radioactivity":t.short)}<small>${t.fog?"—":t.lit+"/"+t.total}${fd?`<span class="fd"> ⚠${fd}</span>`:""}</small></span>
-  <span class="hl">${esc(t.n)} · ${t.fog?"not started":t.lit+" of "+t.total+" lit"}${full?" · artefact earned":""}${t.bright?" · "+t.bright+" Bright":""} · ${labLight(LABS[i]).t}</span></button>`}).join("")}
+  ${gems(LABS[i])}
+  <span class="hl">${esc(t.n)} · ${t.fog?"not started":t.lit+" of "+t.total+" lit"}${full?" · artefact earned":""}${t.bright?" · "+t.bright+" Bright":""} · ${gemT(LABS[i])}</span></button>`}).join("")}
 let TAB="progress";try{TAB=localStorage.getItem("lk-home7-tab")||TAB}catch(e){}
 function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p.h||[]).forEach(h=>{(c[h[1]]=c[h[1]]||new Set()).add(h[0]);if(h[0]>=72)(wk[h[1]]=wk[h[1]]||new Set()).add(h[0])}));
  const n=k=>c[k]?c[k].size:0,w=k=>wk[k]?wk[k].size:0,sims=window.LK.sims,lab=sims.filter(x=>x.best!=null).length,ex=P.reduce((a,p)=>a+(p.h||[]).filter(h=>h[1]==="exam"||h[1]==="past paper").length,0);
