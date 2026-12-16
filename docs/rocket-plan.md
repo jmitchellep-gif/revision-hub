@@ -4,6 +4,40 @@
 
 Draft 15 Dec 2026 for John's review. Images made in Gemini (see the image section).
 
+## Update 16 Dec: the student is on board (John)
+
+**This replaces the uncrewed telescope mission below wherever they differ.** The student travels on the ship, and the observatory (Home) is the ship's observation deck.
+
+- **On the pad:** the deck's big domed window looks up through Earth's air, so the galaxy is grainy. Everything works; nothing is locked.
+- **Fitting out:** building the rocket and restoring the observatory are one story. The shabby deck is fitted out around the student as skills grow (Mk I tidied, Mk II restored, Mk III gleaming).
+- **Launch:** heavy blast shutters close over the window for launch. In space they slide open on the sharp galaxy. This doors-opening moment gets its own simple graphic.
+- **Drives (Act 2):** the ship itself travels; at each destination the window shows it.
+- **Still no heat tiles:** the ship never comes back through an atmosphere.
+
+**Revised parts (15, one per core skill if Precise language is kept):**
+
+| # | Part | Change | Core skill |
+| --- | --- | --- | --- |
+| 1 | Booster engines |  | Reading data and sense-checking |
+| 2 | Booster propellant tanks |  | Substituting and calculating |
+| 3 | Grid fins and landing legs |  | Rearranging |
+| 4 | Staging ring |  | Prefixes and conversions |
+| 5 | Vacuum engines |  | Standard form |
+| 6 | Upper-stage tanks |  | Significant figures |
+| 7 | Flight computer |  | Gradient and area |
+| 8 | Life support (oxygen supply, CO₂ scrubbers) | New: a crew must breathe | Drawing graphs |
+| 9 | Observation window blast shutters | Replaces the nose fairing | Reading and describing graphs |
+| 10 | Main telescope (gold mirror) | Now the ship's own telescope | Command words |
+| 11 | Radiation shielding | Replaces the sunshield: protects the crew from cosmic rays and solar storms (gives Radioactivity a link) | Extended answers |
+| 12 | Camera and spectrometer |  | Variables and fair tests |
+| 13 | Power: solar panels and batteries | Batteries merged in | Measuring well |
+| 14 | Radio dish | Split from the solar panel | Precise language (if kept) |
+| 15 | Star tracker and reaction wheels |  | Equation-sheet symbols and units |
+
+If Precise language is not kept, the radio dish joins the power system again and there are 14 parts.
+
+**New art needed:** a crewed cutaway (observation deck, life support, shielding), cards for life support, shutters and radiation shielding, the shutters-opening moment, and the ship in space with its window lit (replacing the fairing and lone-telescope stills).
+
 ## Summary and the mission
 
 **Recommendation: the rocket carries the student's own space telescope above the atmosphere.** That gives a true physical reason for the agreed two-stage view of the galaxy:
