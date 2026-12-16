@@ -152,7 +152,9 @@ function draw(now){
  if(BG)return;
  const z=cam.s/homeS(),k=Math.max(.9,Math.min(1.7,z));
  /* look "dim": the galaxy sits a little darker, so plain white stars stand out without an outline */
- if(LOOK==="dim"){ctx.fillStyle="rgba(3,5,13,.24)";ctx.fillRect(0,0,W,H)}
+ /* default (John, 17 Dec): stars twinkle on the whole view; zoomed in or focused they go still ("plain") on a slightly darker galaxy, which is clearer */
+ TWZ=LOOK==="twinkle"?Math.max(0,1-Math.max(Math.min(1,Math.max(0,(z-1.25)/.45)),FOCA)):0;
+ const dimA=LOOK==="dim"?.24:LOOK==="twinkle"?.24*(1-TWZ):0;if(dimA>.005){ctx.fillStyle=`rgba(3,5,13,${dimA})`;ctx.fillRect(0,0,W,H)}
  /* a clicked arm comes into focus: the other arms sink back and its own glow dims a little, so its stars stand out (John, 17 Dec) */
  if(FOCA>.01&&FOCI>=0&&AM){ctx.globalAlpha=FOCA;ctx.drawImage(muteOf(FOCI),ox,oy,IW*cam.s,IH*cam.s);ctx.globalAlpha=1}
  const C=celState(now);
@@ -165,9 +167,14 @@ function draw(now){
   ctx.restore();
   /* the core igniting: a point of light gathers, then bursts outwards and settles into the lit core */
   if(C.core){const [cx,cy]=SC(CORE[0],CORE[1]);ctx.save();ctx.globalCompositeOperation="lighter";
-   if(C.core.g>0){const r=(8+40*C.core.g)*cam.s,q=ctx.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,`rgba(255,250,235,${.95*C.core.g})`);q.addColorStop(1,"rgba(255,220,170,0)");ctx.fillStyle=q;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill()}
-   if(C.core.f>0){const r=(60+520*C.core.r)*cam.s,q=ctx.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,`rgba(255,255,255,${C.core.f})`);q.addColorStop(.25,`rgba(255,236,200,${.7*C.core.f})`);q.addColorStop(1,"rgba(255,200,150,0)");ctx.fillStyle=q;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
-    ctx.strokeStyle=`rgba(255,255,255,${.6*C.core.f})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,(40+700*C.core.r)*cam.s,0,7);ctx.stroke()}
+   /* gathering: a small point that only gets BRIGHTER (not bigger), with a faint shimmer */
+   if(C.core.g>0){const g=C.core.g,r=36*cam.s,q=ctx.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,`rgba(255,252,240,${Math.min(1,.15+.95*g*g)})`);q.addColorStop(.35,`rgba(255,236,200,${.55*g*g})`);q.addColorStop(1,"rgba(255,220,170,0)");ctx.fillStyle=q;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill()}
+   /* the burst: a white flash from the core that fades as it settles */
+   if(C.core.f>0){const r=(90+260*C.core.r)*cam.s,q=ctx.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,`rgba(255,255,255,${C.core.f})`);q.addColorStop(.3,`rgba(255,240,215,${.55*C.core.f})`);q.addColorStop(1,"rgba(255,210,160,0)");ctx.fillStyle=q;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill()}
+   /* the shockwave: a thin, soft ring racing outwards (tilted like the galaxy), thinning and fading as it goes */
+   if(C.core.sw>0&&C.core.sw<1){const u=C.core.sw,R=(30+760*(1-(1-u)**2.2))*cam.s,a=(1-u)**1.5;ctx.save();ctx.translate(cx,cy);ctx.scale(1,.8);
+    /* soft band: several strokes, widest faintest, no hard line; it trails slightly behind its leading edge */
+    [[48,.05],[30,.07],[16,.1],[7,.14]].forEach(([w,al])=>{ctx.strokeStyle=`rgba(255,246,232,${al*a})`;ctx.lineWidth=w*(1.2-.6*u)*cam.s;ctx.beginPath();ctx.arc(0,0,R-w*.25*cam.s,0,7);ctx.stroke()});ctx.restore()}
    ctx.restore()}
  }
  /* discoveries sit in the nebula beside their finished sub-topic */
@@ -178,8 +185,8 @@ function draw(now){
   ctx.fillStyle="rgba(255,236,170,.95)";ctx.beginPath();ctx.arc(0,0,r*.55,0,7);ctx.fill();ctx.strokeStyle="rgba(255,226,140,.9)";ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(0,0,r*1.5,0,7);ctx.stroke();ctx.restore();sb.hit=[x,y,Math.max(18,r*2.2)]});
  TOP.forEach((T,i)=>{const L=T.L;
   T.nodes.forEach(n=>{n.vis=n.j<=L+1;if(!n.vis)return;const [x,y]=SC(n.x,n.y);n.sx=x;n.sy=y;
-   let kk=k*(T.done?1.15:1),al=1;const tw=LOOK==="twinkle"&&!RM&&n.st>=2,ce=C&&(CEL.all||CEL.arm===i);
-   if(tw||ce){const t=now/1000,sd=n.seed*40,amp=ce?C.tw:.16;kk*=1+amp*Math.sin(t*(2.3+3*n.seed)+sd)+amp*.5*Math.sin(t*(6.1+4*n.seed)+sd*1.7);al=.82+.18*Math.sin(t*(3.1+2*n.seed)+sd)}
+   let kk=k*(T.done?1.15:1),al=1;const tw=TWZ>.01&&!RM&&n.st>=2,ce=C&&(CEL.all||CEL.arm===i);
+   if(tw||ce){const t=now/1000,sd=n.seed*40,amp=ce?C.tw:.16*TWZ;kk*=1+amp*Math.sin(t*(2.3+3*n.seed)+sd)+amp*.5*Math.sin(t*(6.1+4*n.seed)+sd*1.7);al=.82+.18*Math.sin(t*(3.1+2*n.seed)+sd)}
    if(ce&&C.lit){const at0=C.lit(n,i);if(at0<0)al=.3;else if(at0<500){const u=at0/500;kk*=1+1.1*(1-u);const r=20*k*(1-u*.4),q=ctx.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,255,255,${.7*(1-u)**2})`);q.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=q;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}}
    if(FOCA>.01&&FOCI>=0){if(i===FOCI)kk*=1+.3*FOCA;else al*=1-.6*FOCA}
    ctx.globalAlpha=al;drawStar(n,x,y,kk,T.c);ctx.globalAlpha=1});
@@ -228,14 +235,15 @@ function celState(now){if(!CEL)return null;const t=CELT!=null?+CELT:now-CEL.t0,T
   return{tw:.4*(1-ramp(t,last+1500,end)),dim:.55*ramp(t,0,500)*(1-ramp(t,last+300,last+700)),surge:.35*ramp(t,last+300,last+650)*(1-ramp(t,last+800,last+3600)),flares:[{i:CEL.arm,a:1.1*ramp(t,last+300,last+650)*(1-ramp(t,last+800,last+3800))}],
    lit:n=>{const tt=t-(500+gap*n.j);if(tt<0)return -1;ring(n);return tt}}}
  /* whole galaxy, "arms": one arm at a time, in order round the spiral, light spreads from the core to the arm's tip */
- if(CEL.v==="arms"){const per=300,run=1100,s0=400,last=s0+per*7+run,end=last+3000;if(stop(end))return null;
-  const fl=[];TOP.forEach((T,i)=>{const o=s0+per*SPIRAL.indexOf(i),u=ramp(t,o,o+run);if(u<=0)return;fl.push({i,a:u<1?1:1-ramp(t,last+300,end),front:u<1?u*1.08:null})});
+ if(CEL.v==="arms"){const per=170,run=950,s0=400,last=s0+per*7+run,end=last+3000;if(stop(end))return null;
+  const fl=[];TOP.forEach((T,i)=>{const o=s0+per*SPIRAL.indexOf(i),u=ramp(t,o,o+run);if(u<=0)return;fl.push({i,a:u<1?1:1-ramp(t,last+300,end),front:u<1?(1-(1-u)**1.8)*1.08:null})});
   return{tw:.3*(1-ramp(t,last,end)),dim:.55*ramp(t,0,400)*(1-ramp(t,last,last+500)),surge:.3*ramp(t,last,last+300)*(1-ramp(t,last+400,end)),flares:fl,
-   lit:(n,i)=>{const tt=t-(s0+per*SPIRAL.indexOf(i)+run*n.d/TOP[i].arm.len);if(tt<0)return -1;ring(n);return tt}}}
+   lit:(n,i)=>{const tt=t-(s0+per*SPIRAL.indexOf(i)+run*(1-Math.pow(1-Math.min(1,n.d/TOP[i].arm.len/1.08),1/1.8)));if(tt<0)return -1;ring(n);return tt}}}
  /* whole galaxy, "core": the galaxy dims, light gathers at the dim core, then it ignites in a burst that sweeps out over the arms and settles */
- if(CEL.v==="core"){const ig=1400,end=ig+3800;if(stop(end))return null;const r=ramp(t,ig,ig+1600)**.6;
+ if(CEL.v==="core"){const ig=2200,end=ig+4000;if(stop(end))return null;
   return{tw:.35*ramp(t,ig,ig+200)*(1-ramp(t,ig+1500,end)),dim:.55*ramp(t,0,500)*(1-ramp(t,ig,ig+500)),surge:.45*ramp(t,ig+100,ig+500)*(1-ramp(t,ig+700,end)),
-   flares:TOP.map((T,i)=>({i,a:.7*ramp(t,ig+100,ig+600)*(1-ramp(t,ig+900,end))})),core:{g:ramp(t,400,ig)*(1-ramp(t,ig,ig+300)),f:ramp(t,ig,ig+120)*(1-ramp(t,ig+150,ig+2200)),r,lit:ramp(t,ig,ig+400)}}}
+   flares:TOP.map((T,i)=>({i,a:.7*ramp(t,ig+150,ig+700)*(1-ramp(t,ig+1000,end))})),
+   core:{g:ramp(t,300,ig)*(1-ramp(t,ig,ig+250)),f:ramp(t,ig,ig+90)*(1-ramp(t,ig+120,ig+1800)),r:ramp(t,ig,ig+1200)**.5,sw:ramp(t,ig+40,ig+1500),lit:ramp(t,ig,ig+400)}}}
  CEL=null;return null}
 addEventListener("message",e=>{const d=e.data;if(d&&d.lkCelebrate)celebrate(d.lkCelebrate,d.arm)});
 {const m=location.search.match(/[?&]celebrate=(\w+)/);if(m){const a=+((location.search.match(/[?&]arm=(\d)/)||[])[1]||7)-1;const go=()=>ready<2?setTimeout(go,100):setTimeout(()=>celebrate(m[1],a),CELT!=null?0:600);go()}}
@@ -245,7 +253,7 @@ function clampCam(o){const hw=W/(2*o.s),hh=H/(2*o.s);o.x=IW*o.s>=W?Math.max(hw,M
 function frame(now){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}
  if(IGN.length){bakeMask();compose();if(IGN.every(f=>now-f.t0>1400))IGN.length=0;moving=true}
  {const tg=FOC>=0?1:0;if(FOC>=0)FOCI=FOC;const dA=tg-FOCA;if(Math.abs(dA)>.005){FOCA+=dA*(RM?1:.12);moving=true}else FOCA=tg}
- if(FX.length||(LOOK==="twinkle"&&!RM)||CEL)moving=true;if(moving||dirty){draw(now);dirty=0}}
+ if(FX.length||(TWZ>.01&&!RM)||CEL)moving=true;if(moving||dirty){draw(now);dirty=0}}
 /* --- refresh from the dashboard; a star that went up a stage since last look ignites --- */
 let last="";function refresh(first){const s=sig();if(s===last&&!first)return;last=s;snap();
  let seen={};try{seen=JSON.parse(localStorage.getItem("lk-map-seen")||"{}")}catch(e){}
@@ -283,7 +291,7 @@ addEventListener("keydown",e=>{if(e.key==="+"||e.key==="=")zoomAt(1.25);else if(
 /* #topic-N in the map's own address focuses an arm */
 function focusHash(){const m=location.hash.match(/topic-(\d)/);if(m)focusOn(+m[1]-1)}
 /* one arm at a time (same as chart.html) */
-let FOC=-1,FOCI=-1,FOCA=0;const MUTES={};
+let FOC=-1,FOCI=-1,FOCA=0,TWZ=1;const MUTES={};
 /* everything outside the arm darkened; inside the arm only lightly, following the arm's true shape */
 function muteOf(i){if(MUTES[i])return MUTES[i];const c=document.createElement("canvas");c.width=IW;c.height=IH;const g=c.getContext("2d");g.fillStyle="rgba(3,5,13,.72)";g.fillRect(0,0,IW,IH);
  const id=g.createImageData(IW,IH),d=id.data,{lab,al}=AM;for(let p=0;p<lab.length;p++)if(lab[p]===i+1){const o=p*4;d[o]=d[o+1]=d[o+2]=255;d[o+3]=Math.min(1,al[p]*1.6)*255*.7}
