@@ -200,14 +200,14 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-zk]");if(b
 (function(){if(!/[?&]scene=earth/.test(location.search))return;
 const st=document.getElementById("stage");st.querySelector(".rm").src="img/rocket/l2-ready.jpg";const sky=document.getElementById("sky");if(sky)sky.remove();
 const w=st.querySelector('[data-door="galaxy"]');if(w){w.dataset.door="scope";w.setAttribute("aria-label","Telescope: the grainy view of your galaxy")}
-const Z=[["Your rocket on the pad","Built part by part from your 4 core skills. Click: the rocket build view","560,40 760,40 800,610 520,610"],
+const Z=[["Your rocket on the pad, to the side","Smaller, in the middle distance on the horizon. Built part by part from your 4 core skills. Click: the rocket build view","905,190 985,190 1010,440 880,440"],
  ["Telescope on the observing terrace","Grainy view of your galaxy. Click: the galaxy map, every arm open","1060,250 1200,250 1210,700 1050,700"],
  ["8 topic plinths along the terrace wall","Same plinths, plaques and artefacts as now","300,420 1060,420 1060,610 300,610"],
  ["Field cabin: Collection and tools","Lit doorway and shelves","1222,140 1344,140 1344,700 1222,700"],
- ["Night sky","Stars; the galaxy only as a faint smudge","300,0 1344,0 1344,120 300,120"]];
-st.insertAdjacentHTML("beforeend",`<svg class="zsvg" viewBox="0 0 1344 756" width="1344" height="756">${Z.map(z=>`<polygon points="${z[2]}"/>`).join("")}</svg>`+
+ ["Big open night sky","Clean, low horizon (dashed line); the galaxy only as a faint smudge","300,0 1222,0 1222,440 300,440"]];
+st.insertAdjacentHTML("beforeend",`<svg class="zsvg" viewBox="0 0 1344 756" width="1344" height="756">${Z.map(z=>`<polygon points="${z[2]}"/>`).join("")}<line x1="300" y1="440" x2="1222" y2="440" style="stroke:#F0E442;stroke-width:3;stroke-dasharray:14 8"/></svg>`+
  Z.map(([n,d,pts],i)=>{const P=pts.split(" ").map(p=>p.split(",").map(Number)),x=Math.min(...P.map(p=>p[0])),y=Math.min(...P.map(p=>p[1]));
-  const pos=[[780,150],[1040,300],[310,370],[1180,90],[900,20]][i];return `<div class="zlab" style="left:${pos[0]}px;top:${pos[1]}px;width:190px"><b>${n}</b><span>${d}</span></div>`}).join(""));
+  const pos=[[690,250],[1040,460],[310,370],[1180,90],[560,40]][i];return `<div class="zlab" style="left:${pos[0]}px;top:${pos[1]}px;width:190px"><b>${n}</b><span>${d}</span></div>`}).join(""));
 document.addEventListener("click",e=>{const d=e.target.closest('[data-door="scope"]');if(d){e.stopPropagation();e.preventDefault();HK.toast("The telescope opens the galaxy map in its grainy, pad view.")}},true);
 })();
 </script>
