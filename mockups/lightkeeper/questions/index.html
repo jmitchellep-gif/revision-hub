@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star check questions: Radioactivity</title>
+<meta name="claude:search" content="A review page for physics revision quiz questions on radioactivity: atoms and isotopes, activity and half-life. Shows each question with its answer, distractor explanations and marking rules, lets you try each one, and runs a short star check quiz. Dark space-themed layout with a list of stars on the left.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.5 var(--font-body)}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:14px 28px;background:var(--panel-solid);border-bottom:1px solid var(--edge)}
+.top h1{margin:0;font:800 22px/1.2 var(--font-head)}
+.top .sub{color:var(--mut);font-size:var(--fs-small)}
+.pill{margin-left:auto;padding:6px 14px;border:1px solid var(--edge2);border-radius:999px;color:var(--mut);font-size:var(--fs-cap)}
+.wrap{display:grid;grid-template-columns:290px 1fr;gap:28px;max-width:1400px;margin:0 auto;padding:24px 28px 80px}
+nav .star{display:flex;align-items:center;gap:10px;width:100%;min-height:var(--tap);padding:8px 12px;margin-bottom:6px;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px}
+nav .star:hover{border-color:var(--edge2)}
+nav .star.on{background:var(--sel);border-color:var(--sel-edge)}
+nav .star .id{font:700 var(--fs-cap) var(--font-head);color:var(--dim);width:34px}
+nav .star .nm{flex:1}
+nav .star .n{font-size:var(--fs-cap);color:var(--mut)}
+nav .star.empty .nm{color:var(--dim)}
+nav h2{font:700 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 10px 12px}
+.head{display:flex;align-items:flex-end;gap:20px;margin-bottom:18px}
+.head h2{margin:0;font:800 30px/1.15 var(--font-head)}
+.head .pts{color:var(--mut);font-size:var(--fs-small)}
+.seg{display:inline-flex;margin-left:auto;border:1px solid var(--change-edge);border-radius:12px;overflow:hidden;flex:none}
+.seg button{min-width:132px;min-height:var(--tap);padding:0 16px;background:var(--change);border:0;border-right:1px solid var(--change-edge)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--sel);box-shadow:inset 0 0 0 2px var(--sel-edge);font-weight:800}
+.spec{margin:30px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--edge)}
+.spec h3{margin:0;font:700 19px var(--font-head)}
+.spec p{margin:4px 0 0;color:var(--mut);font-size:var(--fs-small)}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:var(--r);padding:18px 22px;margin-bottom:14px}
+.meta{display:flex;gap:10px;align-items:center;font-size:var(--fs-cap);color:var(--dim);margin-bottom:8px}
+.meta .kind{padding:2px 10px;border-radius:999px;border:1px solid var(--edge2);color:var(--mut)}
+.lvl{display:inline-flex;gap:3px;align-items:center}.lvl b{font-weight:400;margin-left:5px}
+.lvl i{width:8px;height:8px;border-radius:50%;border:1px solid var(--mut)}
+.lvl i.f{background:var(--mut)}
+.stem{font-size:18px;font-weight:600;margin:0 0 12px}
+.opts{list-style:none;margin:0;padding:0}
+.opts li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:6px 0}
+.opts .why{grid-column:2;color:var(--mut);font-size:var(--fs-small);margin-top:-4px}
+.tick{color:var(--done);font-weight:800}
+.ans{color:var(--info);font-weight:700}
+.cross{color:var(--dim)}
+.tier{margin-top:10px}
+.tier b{display:block;margin-bottom:2px}
+.rowl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.rowl .lab{color:var(--mut);font-size:var(--fs-small);min-width:120px}
+.chip{padding:2px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--edge2);font-size:var(--fs-small)}
+.chip.no{border-style:dashed;color:var(--mut)}
+table.vars{border-collapse:collapse;font-size:var(--fs-small);margin:8px 0}
+table.vars td,table.vars th{padding:4px 12px;border-bottom:1px solid var(--edge);text-align:left}
+table.vars th{color:var(--dim);font-weight:700}
+.lines{counter-reset:ln;margin:0 0 10px;padding:0;list-style:none}
+.lines li{counter-increment:ln;display:flex;gap:12px;align-items:center;padding:8px 12px;margin:4px 0;border:1px solid var(--edge);border-radius:10px;background:var(--panel2)}
+.lines li::before{content:counter(ln);font:700 var(--fs-cap) var(--font-head);color:var(--dim);width:16px}
+.lines li.bad{border-color:var(--notyet);box-shadow:inset 3px 0 0 var(--notyet)}
+.lines li.bad::after{content:"Error";margin-left:auto;font-size:var(--fs-cap);font-weight:800;color:var(--notyet)}
+.fb{margin-top:12px;padding:10px 14px;border-left:3px solid var(--info);background:rgba(86,180,233,.08);border-radius:0 10px 10px 0;font-size:var(--fs-small)}
+.fb .kt{display:block;color:var(--mut);margin-top:4px}
+.mk{color:var(--dim);font-size:var(--fs-cap);margin-top:6px}
+.nuc{display:inline-flex;align-items:center;vertical-align:middle;margin:0 1px}
+.nuc .st{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.68em;line-height:1.05;margin-right:2px}
+/* try mode */
+.choice{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--tap);padding:8px 14px;margin:6px 0;text-align:left;background:var(--panel2);border:1px solid var(--edge2);border-radius:12px}
+.choice:hover{border-color:var(--sel-edge)}
+.choice.on{background:var(--sel);border-color:var(--sel-edge);box-shadow:inset 0 0 0 1px var(--sel-edge)}
+.choice .bx{width:20px;height:20px;border:2px solid var(--mut);border-radius:50%;flex:none}
+.choice.on .bx{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--sel)}
+.choice.sq .bx{border-radius:5px}
+.choice.right{border-color:var(--done);box-shadow:inset 4px 0 0 var(--done)}
+.choice.wrong{border-color:var(--notyet);box-shadow:inset 4px 0 0 var(--notyet)}
+.lines.pick li{cursor:pointer}
+.lines.pick li:hover{border-color:var(--sel-edge)}
+.lines.pick li.on{background:var(--sel);border-color:var(--sel-edge)}
+.inrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input.tx{min-height:var(--tap);padding:0 14px;font:inherit;color:var(--ink);background:var(--panel-solid);border:1px solid var(--edge2);border-radius:12px;width:260px}
+input.tx.num{width:180px}
+input.tx.unit{width:120px}
+input.tx:focus{outline:2px solid var(--focus);outline-offset:1px}
+.hint{color:var(--dim);font-size:var(--fs-cap)}
+.acts{display:flex;gap:10px;margin-top:14px;align-items:center}
+.btn{min-height:var(--tap);padding:0 22px;border-radius:12px;border:1px solid var(--change-edge);background:var(--change);font-weight:700}
+.btn.main{background:var(--main);color:var(--main-ink);border-color:var(--main)}
+.btn.done{background:var(--done);color:var(--done-ink);border-color:var(--done)}
+.btn:disabled{opacity:.45;cursor:default}
+.res{margin-top:12px;padding:12px 16px;border-radius:12px;border:1px solid var(--edge2)}
+.res.ok{border-color:var(--done);background:rgba(0,114,178,.16)}
+.res.no{border-color:var(--notyet);background:rgba(213,94,0,.12)}
+.res .rt{font-weight:800}
+.res.ok .rt{color:#8fd0ff}
+.res.no .rt{color:#ffb07a}
+.res .why{color:var(--mut);font-size:var(--fs-small);margin-top:4px}
+/* star check */
+.chk{max-width:780px}
+.prog{display:flex;gap:6px;margin:0 0 16px}
+.prog i{flex:1;height:8px;border-radius:4px;background:var(--panel2);border:1px solid var(--edge)}
+.prog i.ok{background:var(--done);border-color:var(--done)}
+.prog i.no{background:var(--notyet);border-color:var(--notyet)}
+.prog i.now{border-color:var(--sel-edge)}
+.big{font:800 26px var(--font-head);margin:0 0 6px}
+.rules{color:var(--mut);font-size:var(--fs-small);margin:0 0 18px}
+.empty{color:var(--mut);padding:40px 0}
+svg.gr text{fill:var(--mut);font:600 13px var(--font-body)}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Star check questions</h1><span class="sub">Radioactivity</span>
+  <span class="pill" id="status"></span>
+</header>
+<div class="wrap">
+  <nav id="nav"><h2>Stars</h2></nav>
+  <main id="main"></main>
+</div>
+<script src="mark.js"></script>
+<script src="radioactivity-data.js"></script>
+<script>
+(function(){
+"use strict";
+var D = window.LK_QUESTIONS.radioactivity, M = window.LKMark;
+var ITEMS = D.items, state = {star: "S51", mode: "review", vi: {}, resp: {}, done: {}};
+var KIND = {mcq: "Multiple choice", multi: "Choose two", twotier: "Two-part", typed: "Typed answer", numeric: "Calculation", spot: "Spot the error"};
+var LEVEL = {1: "Recall", 2: "Apply", 3: "Stretch"};
+var $ = function(s, r){ return (r || document).querySelector(s); };
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function rich(s, v){
+  s = esc(M.fill(s, v));
+  return s.replace(/\[\[(\w+)\|(\w+)\|(\w+)\]\]/g, function(_, a, z, x){
+    return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="st"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>';
+  });
+}
+function count(star){ return ITEMS.filter(function(i){ return i.star === star; }).length; }
+
+$("#status").textContent = "Sample for review · " + ITEMS.length + " questions · 2 of 9 stars";
+
+function nav(){
+  var h = '<h2>Stars</h2>';
+  Object.keys(D.stars).forEach(function(id){
+    var n = count(id);
+    h += '<button class="star' + (id === state.star ? ' on' : '') + (n ? '' : ' empty') + '" data-star="' + id + '"><span class="id">' + id + '</span><span class="nm">' + esc(D.stars[id].name) + '</span><span class="n">' + (n ? n + ' Qs' : 'Not yet') + '</span></button>';
+  });
+  $("#nav").innerHTML = h;
+}
+$("#nav").addEventListener("click", function(e){
+  var b = e.target.closest("[data-star]"); if (!b) return;
+  state.star = b.dataset.star; state.check = null; state.only = null; render();
+});
+
+function lvl(n){ var h = '<span class="lvl" title="' + LEVEL[n] + '">'; for (var i = 1; i <= 3; i++) h += '<i class="' + (i <= n ? 'f' : '') + '"></i>'; return h + '<b>' + LEVEL[n] + '</b></span>'; }
+
+function graph(it, v){
+  var g = it.graph, A0 = +M.fill(g.A0, v), T = +M.fill(g.T, v), tmax = +M.fill(g.tmax, v);
+  var W = 520, H = 330, L = 64, B = 50, R = 14, Tp = 14, pw = W - L - R, ph = H - B - Tp;
+  var ymax = Math.ceil(A0 / 200) * 200; if (ymax < A0 * 1.05) ymax += 200;
+  var s = '<svg class="gr" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="Graph of activity against time">';
+  for (var i = 0; i <= 50; i++){ var x = L + pw * i / 50; s += '<line x1="' + x + '" y1="' + Tp + '" x2="' + x + '" y2="' + (Tp + ph) + '" stroke="var(--edge' + (i % 5 ? '' : '2') + ')" stroke-width="' + (i % 5 ? .5 : 1) + '"/>'; }
+  var ny = ymax / 200 * 5;
+  for (i = 0; i <= ny; i++){ var y = Tp + ph - ph * i / ny; s += '<line x1="' + L + '" y1="' + y + '" x2="' + (L + pw) + '" y2="' + y + '" stroke="var(--edge' + (i % 5 ? '' : '2') + ')" stroke-width="' + (i % 5 ? .5 : 1) + '"/>'; }
+  for (i = 0; i <= 10; i++) s += '<text x="' + (L + pw * i / 10) + '" y="' + (Tp + ph + 20) + '" text-anchor="middle">' + (tmax * i / 10) + '</text>';
+  for (i = 0; i <= ymax / 200; i++) s += '<text x="' + (L - 8) + '" y="' + (Tp + ph - ph * i * 200 / ymax + 4) + '" text-anchor="end">' + (i * 200) + '</text>';
+  var d = '';
+  for (i = 0; i <= 200; i++){ var t = tmax * i / 200, a = A0 * Math.pow(2, -t / T); d += (i ? 'L' : 'M') + (L + pw * t / tmax).toFixed(1) + ' ' + (Tp + ph - ph * a / ymax).toFixed(1); }
+  s += '<path d="' + d + '" fill="none" stroke="var(--ink)" stroke-width="2.2"/>';
+  s += '<text x="' + (L + pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(M.fill(g.xlabel, v)) + '</text>';
+  s += '<text transform="translate(16 ' + (Tp + ph / 2) + ') rotate(-90)" text-anchor="middle">' + esc(M.fill(g.ylabel, v)) + '</text>';
+  return s + '</svg>';
+}
+
+function markingLine(it){
+  if (it.type === "numeric"){
+    var t = it.tol && it.tol.abs_from_tmax ? "within one small square of the graph" : "within 0.5% (3 s.f.)";
+    var u = it.unit && it.unit.ask ? "unit must be typed and right" : "unit shown after the box";
+    return "Marked: " + t + "; " + u + (it.sf ? "; must be " + it.sf + " s.f." : "") + ".";
+  }
+  if (it.type === "typed") return "Marked: case, spaces and punctuation ignored; small spelling slips allowed; not-accepted list checked first.";
+  if (it.type === "multi") return "Marked: both right answers needed, nothing else ticked.";
+  if (it.type === "twotier") return "Marked: both parts must be right.";
+  if (it.type === "spot") return "Marked: the right line and the right correction.";
+  return "Marked: options shuffled each time.";
+}
+
+// ---------- review mode ----------
+function reviewCard(it){
+  var v = M.variantOf(it, 0), h = '<div class="card"><div class="meta"><b>' + it.id + '</b><span class="kind">' + KIND[it.type] + '</span>' + lvl(it.level) + '<span>' + it.spec + '</span></div>';
+  h += '<p class="stem">' + rich(it.stem, v) + '</p>';
+  if (it.graph) h += graph(it, v);
+  if (it.type === "mcq" || it.type === "multi"){
+    h += '<ul class="opts">' + it.options.map(function(o){
+      return '<li>' + (o.ok ? '<span class="tick" aria-label="Answer">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + esc(o.why) + '</span>') + '</li>';
+    }).join('') + '</ul>';
+  }
+  if (it.type === "twotier"){
+    [it.tier1, it.tier2].forEach(function(t){
+      h += '<div class="tier"><b>' + esc(t.q) + '</b><ul class="opts">' + t.options.map(function(o){
+        return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t) + '</span><span class="why">' + esc(o.why) + '</span>') + '</li>';
+      }).join('') + '</ul></div>';
+    });
+  }
+  if (it.type === "typed"){
+    h += '<div class="rowl"><span class="lab">Accepted</span>' + it.accept.map(function(a){ return '<span class="chip">' + esc(a) + '</span>'; }).join('') + '</div>';
+    if (it.reject && it.reject.length) h += '<div class="rowl"><span class="lab">Not accepted</span>' + it.reject.map(function(a){ return '<span class="chip no">' + esc(a) + '</span>'; }).join('') + '</div>';
+    h += '<div class="rowl"><span class="lab">Box hint</span><span class="hint">' + esc(it.answer_hint || '') + '</span></div>';
+  }
+  if (it.type === "numeric"){
+    var keys = Object.keys(it.variants[0]).filter(function(k){ return k !== "answer" && k !== "ukey" && k !== "u" && k !== "frac"; });
+    h += '<div class="rowl"><span class="lab">' + it.variants.length + ' versions</span>' + it.variants.map(function(vv){
+      return '<span class="chip">' + keys.map(function(k){ return k + ' ' + vv[k]; }).join(', ') + (vv.frac ? ', ' + vv.frac : '') + ' → <b class="ans">' + vv.answer + (vv.u && !(it.unit && it.unit.show && it.unit.show.indexOf('{u}') < 0) ? ' ' + vv.u : '') + '</b></span>';
+    }).join('') + '</div><div class="hint">Each try picks one version at random.</div>';
+  }
+  if (it.type === "spot"){
+    h += '<ol class="lines">' + it.lines.map(function(l, i){ return '<li class="' + (i === it.wrong ? 'bad' : '') + '">' + rich(l) + '</li>'; }).join('') + '</ol>';
+    h += '<b>' + esc(it.fix.q) + '</b><ul class="opts">' + it.fix.options.map(function(o){
+      return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t) + '</span><span class="why">' + esc(o.why) + '</span>') + '</li>';
+    }).join('') + '</ul>';
+  }
+  h += '<div class="fb">' + esc(it.feedback) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
+  h += '<div class="mk">' + markingLine(it) + '</div>';
+  return h + '</div>';
+}
+
+// ---------- try mode (also used inside a Star check) ----------
+var order = {};
+function shuffled(key, n){ if (!order[key]) order[key] = M.shuffle(Array.from({length: n}, function(_, i){ return i; })); return order[key]; }
+function tryCard(it, key, opts){
+  opts = opts || {};
+  var vi = state.vi[key] || 0, v = M.variantOf(it, vi), r = state.resp[key], res = state.done[key];
+  var h = '<div class="card" data-key="' + key + '" data-id="' + it.id + '">';
+  if (!opts.bare) h += '<div class="meta"><b>' + it.id + '</b><span class="kind">' + KIND[it.type] + '</span>' + lvl(it.level) + '<span>' + it.spec + '</span></div>';
+  h += '<p class="stem">' + rich(it.stem, v) + '</p>';
+  if (it.graph) h += graph(it, v);
+  function choices(list, k, multi, field){
+    var ord = shuffled(key + field, list.length);
+    return ord.map(function(i){
+      var o = list[i], on = multi ? (r && r.indexOf(i) >= 0) : (field === "t1" ? r && r[0] === i : field === "t2" ? r && r[1] === i : field === "fix" ? r && r.fix === i : r === i);
+      var cls = 'choice' + (multi ? ' sq' : '') + (on ? ' on' : '');
+      if (res && on) cls += o.ok ? ' right' : ' wrong';
+      return '<button class="' + cls + '" data-f="' + field + '" data-i="' + i + '"' + (res ? ' disabled' : '') + '><span class="bx"></span><span>' + rich(o.t, v) + '</span></button>';
+    }).join('');
+  }
+  if (it.type === "mcq") h += choices(it.options, key, false, "one");
+  if (it.type === "multi") h += '<div class="hint">Choose two.</div>' + choices(it.options, key, true, "multi");
+  if (it.type === "twotier") h += '<div class="tier"><b>' + esc(it.tier1.q) + '</b>' + choices(it.tier1.options, key, false, "t1") + '</div><div class="tier"><b>' + esc(it.tier2.q) + '</b>' + choices(it.tier2.options, key, false, "t2") + '</div>';
+  if (it.type === "typed") h += '<div class="inrow"><input class="tx" data-f="text" value="' + esc(r || '') + '" placeholder="' + esc(it.answer_hint || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off" spellcheck="false"></div>';
+  if (it.type === "numeric"){
+    var rr = r || {};
+    h += '<div class="inrow"><input class="tx num" inputmode="decimal" data-f="value" value="' + esc(rr.value || '') + '" aria-label="Answer"' + (res ? ' disabled' : '') + ' autocomplete="off">';
+    if (it.unit && it.unit.ask) h += '<input class="tx unit" data-f="unit" value="' + esc(rr.unit || '') + '" placeholder="Unit" aria-label="Unit"' + (res ? ' disabled' : '') + ' autocomplete="off">';
+    else if (it.unit && M.fill(it.unit.show, v)) h += '<span>' + esc(M.fill(it.unit.show, v)) + '</span>';
+    h += '</div>';
+  }
+  if (it.type === "spot"){
+    var sr = r || {};
+    h += '<div class="hint">Tap the line with the error.</div><ol class="lines pick">' + it.lines.map(function(l, i){
+      var cls = sr.line === i ? 'on' : ''; if (res && i === it.wrong) cls = 'bad';
+      return '<li class="' + cls + '" data-f="line" data-i="' + i + '">' + rich(l) + '</li>';
+    }).join('') + '</ol>';
+    if (sr.line != null) h += '<b>' + esc(it.fix.q) + '</b>' + choices(it.fix.options, key, false, "fix");
+  }
+  if (!res) h += '<div class="acts"><button class="btn main" data-act="check">Check</button></div>';
+  else {
+    var why = [];
+    if (res.why) why = why.concat(res.why);
+    if (it.type === "numeric" && !res.ok){
+      if (res.numberOk && !res.unitOk) why.push("The number is right, but the unit is missing or wrong.");
+      if (res.unreadable) why.push("That isn't a number the hub can read. Type digits only, e.g. 1600 or 1.6 × 10^3.");
+      why.push("Answer: " + res.answer + " " + M.fill((it.unit && it.unit.show) || (v.u || ''), v));
+    }
+    if (it.type === "typed" && !res.ok) why.push("Accepted: " + it.accept.slice(0, 3).join(", "));
+    if (it.type === "spot" && !res.ok && !res.lineOk) why.unshift("The error is in line " + (it.wrong + 1) + ".");
+    h += '<div class="res ' + (res.ok ? 'ok' : 'no') + '"><span class="rt">' + (res.ok ? '✓ Correct' : '✗ Not yet') + '</span>' + (why.length ? why.map(function(w){ return '<div class="why">' + esc(w) + '</div>'; }).join('') : '') + '</div>';
+    h += '<div class="fb">' + esc(it.feedback) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
+    if (!opts.bare) h += '<div class="acts"><button class="btn" data-act="again">' + (it.variants ? 'Try new numbers' : 'Try again') + '</button></div>';
+    else h += '<div class="acts"><button class="btn main" data-act="next">' + (opts.last ? 'See result' : 'Next') + '</button></div>';
+  }
+  return h + '</div>';
+}
+
+function itemOf(card){ return ITEMS.find(function(i){ return i.id === card.dataset.id; }); }
+document.addEventListener("click", function(e){
+  var card = e.target.closest(".card[data-key]"); if (!card) return;
+  var key = card.dataset.key, it = itemOf(card), el = e.target.closest("[data-f],[data-act]"); if (!el) return;
+  if (state.done[key] && !el.dataset.act) return;
+  var f = el.dataset.f, i = +el.dataset.i, r = state.resp[key];
+  if (f === "one") state.resp[key] = i;
+  if (f === "multi"){ r = (r || []).slice(); var p = r.indexOf(i); if (p >= 0) r.splice(p, 1); else if (r.length < it.pick) r.push(i); state.resp[key] = r; }
+  if (f === "t1" || f === "t2"){ r = (r || [null, null]).slice(); r[f === "t1" ? 0 : 1] = i; state.resp[key] = r; }
+  if (f === "line"){ state.resp[key] = {line: i, fix: (r || {}).fix}; }
+  if (f === "fix"){ state.resp[key] = {line: (r || {}).line, fix: i}; }
+  if (el.dataset.act === "check"){ readInputs(card, key, it); state.done[key] = M.markItem(it, state.vi[key] || 0, state.resp[key]); if (state.check) state.check.results.push(state.done[key].ok); }
+  if (el.dataset.act === "again"){ delete state.done[key]; delete state.resp[key]; delete order[key + "one"]; delete order[key + "multi"]; delete order[key + "fix"]; state.vi[key] = (state.vi[key] || 0) + 1; }
+  if (el.dataset.act === "next"){ state.check.pos++; }
+  paint(card, key, it);
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Enter" && e.target.matches("input.tx")){ var b = e.target.closest(".card").querySelector('[data-act="check"]'); if (b) b.click(); }
+});
+function readInputs(card, key, it){
+  if (it.type === "typed") state.resp[key] = card.querySelector('[data-f="text"]').value;
+  if (it.type === "numeric"){ var u = card.querySelector('[data-f="unit"]'); state.resp[key] = {value: card.querySelector('[data-f="value"]').value, unit: u ? u.value : undefined}; }
+}
+function paint(card, key, it){
+  if (state.check){ renderCheck(); return; }
+  var tmp = document.createElement("div"); tmp.innerHTML = tryCard(it, key); card.replaceWith(tmp.firstChild);
+}
+
+// ---------- Star check mode ----------
+function startCheck(){
+  var star = D.stars[state.star];
+  var list = M.buildCheck(ITEMS, state.star, star.spec);
+  state.check = {list: list, pos: 0, results: [], run: Date.now()};
+  list.forEach(function(q, i){ var k = "chk" + state.check.run + "-" + i; state.vi[k] = q.variant; });
+  renderCheck();
+}
+function renderCheck(){
+  var c = state.check, star = D.stars[state.star], h = '<div class="chk">';
+  var stop = M.shouldStop(c.results);
+  var finished = c.pos >= c.list.length || (stop && c.pos >= 2);
+  h += '<div class="prog">' + c.list.map(function(_, i){ return '<i class="' + (i < c.results.length ? (c.results[i] ? 'ok' : 'no') : (i === c.pos ? 'now' : '')) + '"></i>'; }).join('') + '</div>';
+  if (!finished){
+    var q = c.list[c.pos], key = "chk" + c.run + "-" + c.pos;
+    h += '<div class="hint">Question ' + (c.pos + 1) + ' of ' + c.list.length + '</div>' + tryCard(q.item, key, {bare: true, last: c.pos === c.list.length - 1 || stop});
+  } else {
+    var right = c.results.filter(Boolean).length, n = c.list.length;
+    var pts = {}; c.list.forEach(function(q, i){ if (c.results[i]) pts[q.item.spec] = true; });
+    var allPts = star.spec.every(function(s){ return pts[s]; });
+    var pass = !stop && right / n >= 0.7 && allPts;
+    if (pass) h += '<p class="big">Lit!</p><p>' + right + ' of ' + n + ' right. One more look tomorrow keeps it bright.</p>';
+    else {
+      var missed = star.spec.filter(function(s){ return !pts[s]; });
+      h += '<p class="big">Not lit yet</p><p>' + (stop ? 'You missed the first two, so the check stopped early.' : right + ' of ' + n + ' right.') + '</p>';
+      h += '<p>Next: a fix on ' + missed.map(function(s){ return s + ' (' + esc(D.spec[s].key_idea) + ')'; }).join(', ') + '. Key idea card, worked example, then Spot the error, then a fresh Star check.</p>';
+    }
+    h += '<div class="acts"><button class="btn main" id="again">New Star check</button></div>';
+  }
+  $("#body").innerHTML = h + '</div>';
+  var a = $("#again"); if (a) a.onclick = startCheck;
+}
+
+// ---------- page ----------
+function render(){
+  nav();
+  var star = D.stars[state.star], items = ITEMS.filter(function(i){ return i.star === state.star; });
+  var h = '<div class="head"><div><div class="pts">' + state.star + ' · ' + star.spec.join(', ') + '</div><h2>' + esc(star.name) + '</h2></div>';
+  h += '<div class="seg" role="group">' + [["review", "Review"], ["try", "Try each"], ["check", "Star check"]].map(function(m){ return '<button data-mode="' + m[0] + '" class="' + (state.mode === m[0] ? 'on' : '') + '">' + m[1] + '</button>'; }).join('') + '</div></div><div id="body"></div>';
+  $("#main").innerHTML = h;
+  $(".seg").onclick = function(e){ var b = e.target.closest("[data-mode]"); if (!b) return; state.mode = b.dataset.mode; state.check = null; state.only = null; render(); };
+  if (!items.length){ $("#body").innerHTML = '<p class="empty">Questions for this star are not written yet. They follow once the sample is approved.</p>'; return; }
+  if (state.mode === "check"){
+    $("#body").innerHTML = '<div class="chk"><p class="rules">' + Math.max(4, Math.min(6, star.spec.length)) + ' questions from this star only, one per spec point in turn. Stops early after 2 wrong of the first 2. Lights at 70% (target grade 6) with every spec point right at least once.</p><button class="btn main" id="go">Start Star check</button></div>';
+    $("#go").onclick = startCheck; return;
+  }
+  var b = '';
+  star.spec.forEach(function(s){
+    var its = items.filter(function(i){ return i.spec === s && (!state.only || i.id === state.only); }); if (!its.length) return;
+    b += '<div class="spec"><h3>' + s + ' · ' + esc(D.spec[s].key_idea) + '</h3><p>' + its.length + (its.length === 1 ? ' question' : ' questions') + '</p></div>';
+    its.forEach(function(it){ b += state.mode === "review" ? reviewCard(it) : tryCard(it, "try-" + it.id); });
+  });
+  $("#body").innerHTML = b;
+}
+var hm = location.hash.slice(1).split('/'); if (D.stars[hm[0]]) state.star = hm[0]; if (hm[1]) state.mode = hm[1]; if (hm[2]) state.only = hm[2];
+render();
+
+})();
+</script>
+</body>
+</html>

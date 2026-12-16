@@ -1,0 +1,183 @@
+/* Star check marking engine. One rule set for every question; see data/questions/README.md.
+   Works in the browser (window.LKMark) and in Node (require) so every item can be tested. */
+(function (root) {
+  "use strict";
+
+  // ---------- templates ----------
+  function fill(text, vars) {
+    if (text == null) return text;
+    return String(text).replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? String(vars[k]) : m; });
+  }
+  function variantOf(item, vi) {
+    if (!item.variants || !item.variants.length) return {};
+    return item.variants[((vi % item.variants.length) + item.variants.length) % item.variants.length];
+  }
+
+  // ---------- typed answers ----------
+  var SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
+  function normText(s) {
+    s = String(s == null ? "" : s).toLowerCase();
+    s = s.replace(/[‐-―\-_/]/g, " ");          // hyphens and slashes count as spaces
+    s = s.replace(/[^a-z0-9 ]/g, "");                     // drop punctuation
+    s = s.replace(/\s+/g, " ").trim();
+    s = s.replace(/^(the|a|an) /, "");
+    return s;
+  }
+  // Letter slips: insert, delete, change, or swap two neighbouring letters (each counts as 1).
+  function lev(a, b) {
+    if (a === b) return 0;
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+      var c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[m][n];
+  }
+  function slipsAllowed(word) { return word.length >= 8 ? 2 : word.length >= 4 ? 1 : 0; }
+  // Same words in the same order, each within its letter-slip allowance. Numbers must match exactly.
+  function phraseMatch(given, target) {
+    var g = given.split(" "), t = target.split(" ");
+    if (g.length !== t.length) return false;
+    for (var i = 0; i < t.length; i++) {
+      if (/\d/.test(t[i]) || /\d/.test(g[i])) { if (g[i] !== t[i]) return false; continue; }
+      if (lev(g[i], t[i]) > slipsAllowed(t[i])) return false;
+    }
+    return true;
+  }
+  function matchesList(answer, list) {
+    var a = normText(answer), a2 = a.replace(/ /g, "");
+    if (!a) return null;
+    for (var i = 0; i < (list || []).length; i++) {
+      var t = normText(list[i]);
+      if (a === t || a2 === t.replace(/ /g, "")) return { exact: true, to: list[i] };
+    }
+    for (i = 0; i < (list || []).length; i++) {
+      if (phraseMatch(a, normText(list[i]))) return { exact: false, to: list[i] };
+    }
+    return null;
+  }
+  function markTyped(item, answer) {
+    var a = normText(answer);
+    if (!a) return { ok: false, blank: true };
+    // exact reject first, then exact accept, then slips (a reject beats a slip match)
+    var rej = matchesList(answer, item.reject), acc = matchesList(answer, item.accept);
+    if (rej && rej.exact) return { ok: false, rejected: rej.to };
+    if (acc && acc.exact) return { ok: true, matched: acc.to };
+    if (rej) return { ok: false, rejected: rej.to };
+    if (acc) return { ok: true, matched: acc.to, slip: true };
+    return { ok: false };
+  }
+
+  // ---------- numbers ----------
+  function parseNumber(s) {
+    if (s == null) return NaN;
+    s = String(s).trim();
+    s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, function (m) { return "^" + m.split("").map(function (c) { return SUP[c]; }).join(""); });
+    s = s.replace(/\s+/g, "").replace(/,(?=\d{3}(\D|$))/g, "").replace(/−/g, "-");
+    s = s.replace(/[x×*]10\^?\(?(-?\d+)\)?/i, "e$1");      // 1.6 × 10^3, 1.6x10³
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)) return NaN;
+    return parseFloat(s);
+  }
+  function sigFigs(s) {
+    s = String(s).trim().replace(/^[-+]/, "").replace(/[x×*]10.*$/i, "").replace(/e.*$/i, "");
+    var digits = s.replace(".", "").replace(/^0+/, "");
+    if (s.indexOf(".") < 0) digits = digits.replace(/0+$/, "") || "0";
+    return digits.length;
+  }
+  function tolerance(item, v) {
+    var t = item.tol || {};
+    if (t.abs_from_tmax) return Number(fill("{tmax}", v)) / t.abs_from_tmax;
+    if (t.abs != null) return t.abs;
+    return Math.abs(v.answer) * (t.rel != null ? t.rel : 0.005);
+  }
+  function unitList(item, v) {
+    var u = item.unit || {};
+    if (!u.ask) return null;
+    if (u.accept) return u.accept;
+    if (u.accept_from && u.accept_map) return u.accept_map[v[u.accept_from]] || [];
+    return [];
+  }
+  function markNumeric(item, vi, resp) {
+    var v = variantOf(item, vi);
+    resp = resp || {};
+    var x = parseNumber(resp.value);
+    var res = { ok: false, answer: v.answer, numberOk: false, unitOk: true, sfOk: true };
+    if (isNaN(x)) { res.blank = !String(resp.value || "").trim(); res.unreadable = !res.blank; return res; }
+    res.numberOk = Math.abs(x - v.answer) <= tolerance(item, v) + 1e-9;
+    if (item.sf) res.sfOk = sigFigs(resp.value) === item.sf;
+    var ul = unitList(item, v);
+    if (ul) {
+      var u = String(resp.unit || "").trim().toLowerCase().replace(/\.$/, "");
+      res.unitOk = ul.some(function (a) { return a.toLowerCase() === u; });
+    }
+    res.ok = res.numberOk && res.unitOk && res.sfOk;
+    return res;
+  }
+
+  // ---------- choices ----------
+  function markMcq(item, resp) { var o = item.options[resp]; return { ok: !!(o && o.ok), why: o && o.why }; }
+  function markMulti(item, resp) {
+    resp = resp || [];
+    var want = item.options.map(function (o, i) { return o.ok ? i : -1; }).filter(function (i) { return i >= 0; });
+    var ok = resp.length === want.length && want.every(function (i) { return resp.indexOf(i) >= 0; });
+    return { ok: ok, why: resp.map(function (i) { return item.options[i] && item.options[i].why; }).filter(Boolean) };
+  }
+  function markTwoTier(item, resp) {
+    resp = resp || [];
+    var a = item.tier1.options[resp[0]], b = item.tier2.options[resp[1]];
+    return { ok: !!(a && a.ok && b && b.ok), tier1: !!(a && a.ok), tier2: !!(b && b.ok), why: [a && a.why, b && b.why].filter(Boolean) };
+  }
+  function markSpot(item, resp) {
+    resp = resp || {};
+    var lineOk = resp.line === item.wrong;
+    var f = item.fix.options[resp.fix];
+    return { ok: lineOk && !!(f && f.ok), lineOk: lineOk, fixOk: !!(f && f.ok), why: f && f.why };
+  }
+
+  function markItem(item, vi, resp) {
+    switch (item.type) {
+      case "mcq": return markMcq(item, resp);
+      case "multi": return markMulti(item, resp);
+      case "twotier": return markTwoTier(item, resp);
+      case "typed": return markTyped(item, resp);
+      case "numeric": return markNumeric(item, vi, resp);
+      case "spot": return markSpot(item, resp);
+    }
+    throw new Error("Unknown item type " + item.type);
+  }
+
+  // ---------- building a Star check ----------
+  // One question per spec point, 4 to 6 in all. Skips items seen in the last 14 days where it can.
+  function buildCheck(pool, star, specs, opts) {
+    opts = opts || {};
+    var seen = opts.seen || {}, rnd = opts.random || Math.random;
+    var len = Math.max(4, Math.min(6, specs.length));
+    var bySpec = {};
+    specs.forEach(function (s) {
+      var fresh = pool.filter(function (it) { return it.star === star && it.spec === s && it.use.indexOf("check") >= 0 && !seen[it.id]; });
+      if (!fresh.length) fresh = pool.filter(function (it) { return it.star === star && it.spec === s; });
+      bySpec[s] = shuffle(fresh.slice(), rnd);
+    });
+    var out = [], k = 0, guard = 0;
+    while (out.length < len && guard++ < 100) {
+      var s = specs[k++ % specs.length], it = bySpec[s].shift();
+      if (it) out.push({ item: it, variant: Math.floor(rnd() * 1000) });
+    }
+    return shuffle(out, rnd);
+  }
+  function shuffle(a, rnd) {
+    rnd = rnd || Math.random;
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  // Stop early after 2 wrong of the first 2.
+  function shouldStop(results) { return results.length === 2 && !results[0] && !results[1]; }
+
+  var api = { fill: fill, variantOf: variantOf, normText: normText, lev: lev, markTyped: markTyped,
+              parseNumber: parseNumber, sigFigs: sigFigs, markNumeric: markNumeric, markItem: markItem,
+              buildCheck: buildCheck, shuffle: shuffle, shouldStop: shouldStop };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LKMark = api;
+})(this);
