@@ -59,8 +59,9 @@ Rungs 9.2-9.5 are marked one mark at a time. Mark ladder is a draft until checke
 - Describe mark by mark: direction, then shape, then values or proportion.
 
 ## Skip-ahead and predicted grade
-- Placement check: one question per rung, hardest last; right first time = tested out (goes to spaced review).
-- Predicted grade sets the start only: 7+ starts at the check; 6 or below starts at rung 1 with the check offered. Results override within a few questions.
+- Learn or Test (John 16 Dec, like the sims): every rung has Learn (5 steps) and a thorough Test. Test = 8 questions covering every case in the rung incl. one Spot the error, no hints, no worked answers until the end; pass 7/8 = rung done. Fail opens Learn at the step matching the mistakes; retry next session, not straight away.
+- Skill test: every Mk I rung at once, 3 questions each; rungs at 3/3 pass, the rest open in Learn.
+- Predicted grade sets the start only: 7+ is offered the Skill test first; 6 or below starts in Learn at rung 1 with the Test offered. Results override within a few questions.
 - Same bar for all (4PH1 is untiered): extra support (worked examples, hints, easier items) instead of a lower bar. No visible easy track.
 - Bars reachable: rungs 4/5, Mk checks 8/10, never 10/10.
 - Mk I for launch; Mk II/III are post-launch upgrades and a stretch for everyone.
@@ -78,6 +79,6 @@ Maths 1-6 unchanged. Data and graphs: 7 Reading data, 8 Drawing graphs,
 Exam and practical 11-14 unchanged.
 
 ## Decisions for John
-1. Graph split as above. 2. Five-step pattern for every rung. 3. Placement check / test out.
+1. Graph split as above. 2. Five-step pattern for every rung. 3. Learn or Test per rung (thorough Test bypasses Learn).
 4. Predicted grade sets start only, same bar. 5. Mk I for launch, II/III upgrades.
 6. Interpreting opens after 8.3, alongside drawing. 7. First build: clickable mock-up of skill 8 (9 rungs).
