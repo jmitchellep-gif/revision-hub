@@ -20,7 +20,7 @@ Pass a rung at 4/5. On screen: click to place crosses, drag a ruler, pick a scal
 type labels; marking tolerance half a small square. Occasional paper "Draw it" with SPLAT self-check.
 
 ## Graph ladder (GCSE scope only, revised after John's feedback 16 Dec)
-Axes are usually printed and titles are never marked, so neither is a rung.
+Titles are never marked, so not a rung. Axes are usually printed, so choosing a scale comes after plotting, with a simpler method than KS3.
 Interpreting (skills 9, 10) opens once 8.3 (read the scale) is passed, alongside drawing.
 
 | Skill | Rung | Level |
@@ -36,7 +36,8 @@ Interpreting (skills 9, 10) opens once 8.3 (read the scale) is passed, alongside
 | | 8.5 Straight line of best fit, ignore anomaly | Mk I |
 | | 8.6 Smooth curve of best fit | Mk II |
 | | 8.7 Finish an exam graph (some points given) | Mk II |
-| | 8.8 Awkward scales (decimals, standard form, false origin, choose a scale on a blank grid) | Mk III |
+| | 8.8 Choose a scale: count big squares, try 1, 2, 5 or 10 per big square, take the first that fits the biggest value; points fill over half the grid; never 3s or 4s | Mk II |
+| | 8.9 Awkward scales (decimals, standard form, false origin) | Mk III |
 | 9 Describing and explaining graphs | 9.1 Read values, interpolate, extrapolate | Mk I |
 | | 9.2 Describe, 1st mark: direction (as x increases, y increases) | Mk I |
 | | 9.3 Describe, 2nd mark: shape (gradient increases, levels off, straight) | Mk II |
@@ -51,7 +52,7 @@ Interpreting (skills 9, 10) opens once 8.3 (read the scale) is passed, alongside
 Rungs 9.2-9.5 are marked one mark at a time. Mark ladder is a draft until checked against the exam analysis.
 
 ## KS3 rules that change at GCSE
-- Axes usually printed: read the given scale rather than choosing one.
+- Usually read the printed scale; when choosing one, try 1, 2, 5 or 10 per big square and fill over half the grid.
 - Extend the line when extrapolating.
 - Straight line or smooth curve, whichever fits.
 - Titles are not marked; labels with units are.
@@ -79,4 +80,4 @@ Exam and practical 11-14 unchanged.
 ## Decisions for John
 1. Graph split as above. 2. Five-step pattern for every rung. 3. Placement check / test out.
 4. Predicted grade sets start only, same bar. 5. Mk I for launch, II/III upgrades.
-6. Interpreting opens after 8.3, alongside drawing. 7. First build: clickable mock-up of skill 8 (8 rungs).
+6. Interpreting opens after 8.3, alongside drawing. 7. First build: clickable mock-up of skill 8 (9 rungs).
