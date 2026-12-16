@@ -54,7 +54,7 @@ Topic and rung numbers (1.1, 8.3 and so on) keep their earlier numbering for now
 
 ## Mk structure (the decision above)
 
-Every rung is at one level. All Mk I rungs must be passed before launch; Mk II and Mk III are upgrades after launch. **Bold** rungs are the proposed changes: 7 rungs move up to Mk I, and one new Mk I rung, "Read values from a table", is added because table reading comes up in 64 student-bank parts while the old rung 7.5 covers only unfamiliar tables. Within each topic, Mk I rungs come first, so a moved rung is taught straight after the other Mk I rungs. Rung numbers will be tidied to match this order once agreed.
+Every rung is at one level. All Mk I rungs must be passed before launch; Mk II and Mk III are upgrades after launch. **Bold** rungs are the proposed changes: 7 rungs move up to Mk I, and one new Mk I rung, "Read values from a table", is added because table reading is common in exams and the old rung 7.5 covers only unfamiliar tables. Within each topic, Mk I rungs come first, so a moved rung is taught straight after the other Mk I rungs. Rung numbers will be tidied to match this order once agreed.
 
 Totals: **50 Mk I** (up from 42), 34 Mk II, 22 Mk III.
 
