@@ -1137,7 +1137,7 @@
    "spec": "P7.2",
    "type": "spot",
    "level": 1,
-   "stem": "Spot the first mistake. A student works out the number of neutrons in [[131|53|I]].",
+   "stem": "Spot the error. A student works out the number of neutrons in [[131|53|I]].",
    "lines": [
     "The mass number is 131.",
     "The atomic number is 53.",
@@ -1190,7 +1190,7 @@
    "spec": "P7.2",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the first mistake. A student describes an atom of [[37|17|Cl]].",
+   "stem": "Spot the error. A student describes an atom of [[37|17|Cl]].",
    "lines": [
     "The bottom number is the atomic number, so it has 17 protons.",
     "The top number is the mass number, 37.",
@@ -1946,7 +1946,7 @@
    "spec": "P7.3",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the first mistake. A student explains isotopes.",
+   "stem": "Spot the error. A student explains isotopes.",
    "lines": [
     "Isotopes are atoms of the same element.",
     "They have different numbers of electrons.",
@@ -2674,7 +2674,7 @@
    "spec": "P7.12",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the first mistake. A student explains half-life.",
+   "stem": "Spot the error. A student explains half-life.",
    "lines": [
     "After one half-life, half of the unstable nuclei have decayed.",
     "After two half-lives, the other half have decayed too.",
@@ -3655,7 +3655,7 @@
    "spec": "P7.13",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the first mistake. A source has an activity of 1600 Bq and a half-life of 3 hours. A student works out its activity after 12 hours.",
+   "stem": "Spot the error. A source has an activity of 1600 Bq and a half-life of 3 hours. A student works out its activity after 12 hours.",
    "lines": [
     "Number of half-lives = 12 ÷ 3 = 4",
     "Activity = 1600 ÷ 4",
@@ -3706,7 +3706,7 @@
    "spec": "P7.13",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the first mistake. A student uses a graph of activity against time to find a half-life.",
+   "stem": "Spot the error. A student uses a graph of activity against time to find a half-life.",
    "lines": [
     "At the start, the activity is 800 Bq.",
     "Half of 800 Bq is 400 Bq.",
@@ -3755,7 +3755,7 @@
    "spec": "P7.13",
    "type": "spot",
    "level": 3,
-   "stem": "Spot the first mistake. A student reads two points from a decay graph.",
+   "stem": "Spot the error. A student reads two points from a decay graph.",
    "lines": [
     "At 10 minutes, the activity is 600 Bq.",
     "At 40 minutes, the activity is 300 Bq.",
@@ -3805,7 +3805,7 @@
    "spec": "P7.13",
    "type": "spot",
    "level": 3,
-   "stem": "Spot the first mistake. A counter reads 340 counts per minute near a source. Background is 20 counts per minute. The half-life is 2 hours. A student predicts the reading after 2 hours.",
+   "stem": "Spot the error. A counter reads 340 counts per minute near a source. Background is 20 counts per minute. The half-life is 2 hours. A student predicts the reading after 2 hours.",
    "lines": [
     "One half-life passes in 2 hours.",
     "After 2 hours the reading = 340 ÷ 2",
