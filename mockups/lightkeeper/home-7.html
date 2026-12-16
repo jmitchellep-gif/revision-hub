@@ -133,7 +133,7 @@ function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p
  else if(TAB==="practice")row=`<div class="dials">${HKC.simGrid().match(/<div title[\s\S]*?<\/div>/g).join("")}</div><span class="sep"></span><div class="st7"><b>73%</b><span>Last paper</span><i>up from 48%</i></div><div class="spk" data-draw="exam"></div>`;
  else row=`<div class="skb">${HK.SK.map(k=>`<div><b>${k.v<50?"⚠ ":""}${k.v}%</b>${esc(k.n)}${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</div>`).join("")}</div>`;
  return tabs+`<div class="srow">${row}</div>`}
-function render(){const st=HK.story;
+function render(){const st=HK.story;if(!st){location.href="home-plain.html";return}
  document.getElementById("top").innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`${st?`<button class="pill" data-door="galaxy">${ic("map")}Galaxy</button><button class="pill" data-door="shelf">${ic("book")}Collection</button>`:`<button class="pill" data-hk="go" data-d="map">${ic("map")}${esc(HK.W("map"))}</button>`}<button class="pill" data-hkp-open>${ic("clock")}Plan</button><button class="pill" data-hk="tools">`);
  document.getElementById("lcol").innerHTML=`${HKC.nextHTML()}<h3>${st?"Needs you":"Also worth doing"}</h3>${HKC.NEEDS().map(x=>`<a class="chip7" href="#" data-hk="need" data-or="${x.or}"><span style="color:${x.col}">${ic(x.ic,20)}</span><span class="grow"><span>${esc(x.t)}</span><span class="cap2">${esc(x.d)}</span></span><span class="cap2" style="color:var(--ink)">${esc(x.btn)}</span>${ic("go",16)}</a>`).join("")}`;
  document.getElementById("ppan").innerHTML=`<h3 style="margin:0 0 8px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)">Topics</h3>${HK.topicRows(11,0,1)}`;
