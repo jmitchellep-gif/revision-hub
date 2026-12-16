@@ -1,0 +1,94 @@
+# Skill ladders: all 14 core skills (draft, 16 Dec 2026)
+
+Copy of the "Skill ladders" tab: https://claude.ai/artifact/4XvHbxJCKqaGNwV9zpKqVX#8853243e-d8cb
+Each rung: Rule, How to, Recognise, Spot the error, Do it; Learn route + Test. Graph skills 7-10 are in docs/core-skills-plan.md.
+Format: rung | what students do | error to spot | level.
+
+## Maths (routine for every calculation: convert to SI, write the equation, substitute, rearrange)
+
+### 1 Equation-sheet symbols and units
+- 1.1 Find the equation linking named quantities | equation with two unknowns | Mk I
+- 1.2 What the symbol means (v, u, a, s, rho, lambda, f, Q) | u as "unknown", s as seconds | Mk I
+- 1.3 SI unit of each quantity | mass in g, energy in W | Mk I
+- 1.4 Choose from a worded question: label givens, pick equation with one unknown | diameter for radius, total for change | Mk II
+- 1.5 Derived units (N, Pa, J/kg C, unit of a gradient) | m/s^2 written m/s | Mk II
+- 1.6 Chain two equations | stopping after the first | Mk III
+
+### 2 Substituting and calculating
+- 2.1 Write, substitute, calculate | numbers with no equation | Mk I
+- 2.2 Calculator: squares, roots, brackets, x10^x key | not squaring in 1/2mv^2 | Mk I
+- 2.3 Units on the answer | no unit | Mk I
+- 2.4 Carry a value through 2-3 steps | rounding mid-way | Mk II
+- 2.5 A change, not a final value | final temp for a rise | Mk II
+- 2.6 Signs and directions (momentum) | ignoring sign | Mk III
+- 2.7 "What does this show?" | number with no conclusion | Mk III
+
+### 3 Rearranging
+- 3.1 Two quantities multiplied (V = IR, F = ma) | dividing wrong way | Mk I
+- 3.2 Substitute first, then rearrange | letters rearranged wrongly | Mk I
+- 3.3 Fractions (rho = m/V, P = E/t) | V = rho m | Mk II
+- 3.4 Squares and roots (KE, v^2 = u^2 + 2as) | missing square root | Mk II
+- 3.5 Ratios (transformer, unknown on top) | ratio upside down | Mk II
+- 3.6 Brackets and minus signs (a = (v - u)/t) | subtracting before multiplying | Mk III
+
+### 4 Prefixes and conversions (most Mk II practice: units are the top maths error)
+- 4.1 Prefixes G M k c m u n | milli read as mega | Mk I
+- 4.2 Convert before substituting | grams in a kg equation | Mk I
+- 4.3 Time to seconds | hours x60 | Mk I
+- 4.4 Answer in the unit asked | J when kJ asked | Mk II
+- 4.5 Area and volume units | cm^3 to m^3 by /100 | Mk II
+- 4.6 C to K; oscilloscope ms/div to s | timebase left in ms | Mk III
+
+### 5 Standard form
+- 5.1 Read and write | 3.2x10^-3 as 0.32 | Mk I
+- 5.2 Calculator entry | x10^ typed as multiply | Mk I
+- 5.3 Prefixes as powers | power of ten off by three | Mk II
+- 5.4 Sense-check order of magnitude | absurd value accepted | Mk II
+- 5.5 Very big and very small (astro, nm, days) | nm left in | Mk III
+
+### 6 Significant figures and rounding
+- 6.1 Decimal places | 2.45 -> 2.4 | Mk I
+- 6.2 Significant figures incl. zeros | 0.0350 as 4 s.f. | Mk I
+- 6.3 How many to give (match the data) | full calculator display | Mk II
+- 6.4 Show that: working + one more s.f. | only the printed value | Mk II
+- 6.5 Readings to instrument resolution | 12 cm from mm ruler | Mk III
+
+## Exam and practical
+
+### 11 Command words (hint in Learn only, never in Tests)
+- 11.1 State, Give, Name, Which | paragraph for one word | Mk I
+- 11.2 Describe or explain | the wrong one | Mk I
+- 11.3 Calculate, Determine, Show that | no working | Mk I
+- 11.4 Draw, Sketch, Complete, Add | arrow not on object | Mk I
+- 11.5 Instructions in the question ("use ideas about forces") | ignored | Mk II
+- 11.6 Suggest: apply to unfamiliar context | no physics | Mk II
+- 11.7 Discuss, Evaluate, Compare | one side; cost as an energy point | Mk III
+
+### 12 Explanations and extended answers
+- 12.1 One idea per mark | one idea for 2 marks | Mk I
+- 12.2 Link the steps (so, because) | unlinked facts | Mk I
+- 12.3 Exact words (weight, nucleus, induced voltage, collisions with walls) | gravity, atom | Mk I
+- 12.4 Compare properly | no comparison word | Mk II
+- 12.5 Don't repeat the question | question restated | Mk II
+- 12.6 Common confusions (motor/induction, moment/momentum, current used up) | the confusion | Mk II
+- 12.7 Plan a 6-mark answer | logic out of order | Mk III
+- 12.8 Mark it like an examiner (links to exam question hub) | credit for a hinted point | Mk III
+
+### 13 Variables and planning
+- 13.1 IV, DV, control from a description | swapped | Mk I
+- 13.2 Specific controls | "fair test" | Mk I
+- 13.3 Results tables: IV first, units in headings only | units in cells | Mk I
+- 13.4 Repeats: mean + anomalies | "repeat" alone | Mk II
+- 13.5 Write a method: instrument, what, how, order | what not how | Mk II
+- 13.6 Improve: change the quantity being found | bald repeat and average | Mk III
+- 13.7 Plan a named practical (6 marks) | recalled not done | Mk III
+
+### 14 Measuring well
+- 14.1 Name the instrument | "a scale" | Mk I
+- 14.2 Ammeter series, voltmeter parallel | voltmeter in series | Mk I
+- 14.3 Read to the resolution | wrong precision | Mk I
+- 14.4 Say exactly how (eye level, fixed marker) | "human error", "avoid parallax" | Mk II
+- 14.5 Measure many, divide | one swing timed | Mk II
+- 14.6 Angles from the normal | from the surface | Mk II
+- 14.7 Zero error, accuracy vs precision | mixed up | Mk III
+- 14.8 Uncertainty = half the range | whole range | Mk III
