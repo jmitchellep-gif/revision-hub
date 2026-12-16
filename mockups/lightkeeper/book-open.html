@@ -11,7 +11,7 @@ h1{font:800 1.6rem var(--font-head);margin:0}
 .ob-shelf button img{width:100%;height:100%;object-fit:cover;display:block}
 .ob-shelf button[aria-pressed=true]{border-color:var(--acc-gold)}
 .ob-stage{--W:min(34vw,380px);--H:calc(var(--W)*1.2725);width:calc(var(--W)*2);height:var(--H);perspective:2400px;display:flex;justify-content:center}
-.ob-book{position:relative;width:var(--W);height:var(--H);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+.ob-book{--midl:perspective(1200px) rotateY(2deg) rotate(-.55deg);--midr:perspective(1200px) rotateY(-2deg) rotate(.55deg);--openr:perspective(1200px) rotateY(-2deg);position:relative;width:var(--W);height:var(--H);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
 .ob-book.ob-open{transform:translateX(calc(var(--W)/2))}
 .ob-page{position:absolute;inset:0;background:var(--rbg) 100% 0/200% 100% no-repeat;color:var(--paper-ink);box-shadow:0 18px 40px rgba(0,0,0,.6)}
 .ob-cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1);cursor:pointer}
@@ -22,10 +22,10 @@ h1{font:800 1.6rem var(--font-head);margin:0}
 .ob-inside{transform:rotateY(180deg);background:var(--lbg) 0 0/200% 100% no-repeat}
 /* text windows on each page */
 .ob-win{position:absolute;overflow:hidden;color:var(--paper-ink);transition:opacity .18s}
-.ob-win.r{top:8.5%;bottom:8%;left:8%;right:11%;transform:var(--rtilt)}
+.ob-win.r{top:8.5%;bottom:8%;left:8%;right:14%;transform:var(--rtilt)}
 .ob-win.l{top:8.5%;bottom:8%;left:11%;right:8%;transform:var(--ltilt)}
 .ob-head{position:absolute;top:4.2%;left:0;right:0;text-align:center;font:italic .78rem Georgia,serif;letter-spacing:.06em;color:var(--paper-mut)}
-.ob-head.r{left:8%;right:11%;transform:var(--rtilt)}.ob-head.l{left:11%;right:8%;transform:var(--ltilt)}
+.ob-head.r{left:8%;right:14%;transform:var(--rtilt)}.ob-head.l{left:11%;right:8%;transform:var(--ltilt)}
 .ob-strip{position:absolute;top:0;left:0;height:100%;width:var(--pw);column-width:var(--pw);column-gap:var(--gap);column-fill:auto;font:16px/1.55 Georgia,"Times New Roman",serif;hyphens:auto;text-align:justify}
 .ob-strip p{margin:0;text-indent:1.4em}
 .ob-strip p.first{text-indent:0}
@@ -46,7 +46,7 @@ h1{font:800 1.6rem var(--font-head);margin:0}
 <div class="ob-shelf" id="shelf" role="group" aria-label="Choose a book"></div>
 <div class="ob-stage" id="stage"><div class="ob-book" id="book"></div></div>
 <div class="ob-ctrl" id="ctrl"></div>
-<p class="small mut" style="max-width:64ch;text-align:center">Mock-up. Opening scenes start on the first page; every other extract opens in the middle of the book at the ribbon. Page images are ChatGPT photos, recoloured in code to each book's cloth. In-copyright extracts are not stored in this public repository, so those books show where the extract goes; the sample (The War of the Worlds, public domain) shows full pages.</p>
+<p class="small mut" style="max-width:64ch;text-align:center">Mock-up. Opening scenes start on the first page; every other extract opens in the middle of the book at the ribbon. Text is angled slightly to follow each page. Page images are ChatGPT photos, recoloured in code to each book's cloth. In-copyright extracts are not stored in this public repository, so those books show where the extract goes; the sample (The War of the Worlds, public domain) shows full pages.</p>
 </main>
 <script src="books.js"></script>
 <script>
@@ -64,7 +64,7 @@ function body(bk){const ps=bk.text?bk.text.split(/\n\n+/):[bk.from+" …"];
 function slots(k,bk){if(isOpening(bk)){if(k===0)return[null,0];return[2*k-1,2*k]}return[2*k,2*k+1]}
 function draw(){const bk=LIST[cur],src="img/books/"+bk.cover,n=bk.sample?"Sample from the reserve shelf":"Book "+(cur+1)+" of 8";
  const B=document.getElementById("book");B.className="ob-book";open=false;sp=0;
- B.style.setProperty("--open","url('img/books/open/"+bk.cover+"')");B.style.setProperty("--mid","url('img/books/mid/"+bk.cover+"')");
+ B.style.setProperty("--open","url('img/books/open/"+bk.cover+"')");B.style.setProperty("--mid","url('img/books/"+(isOpening(bk)?"early":"mid")+"/"+bk.cover+"')");
  const strip='<div class="ob-strip">'+body(bk)+'</div>';
  B.innerHTML='<div class="ob-page"><div class="ob-head r" id="hr"></div><div class="ob-win r" id="wr">'+strip+'</div></div>'+
   '<div class="ob-cover" id="cv" role="button" tabindex="0" aria-label="Open '+esc(bk.t)+'"><div class="ob-face ob-front"><img src="'+src+'" alt="'+esc(bk.t)+': cloth cover"></div>'+
@@ -82,7 +82,7 @@ function place(win,idx){const s=win.querySelector(".ob-strip");if(idx==null){win
  win.classList.remove("hide");const pw=parseFloat(s.style.getPropertyValue("--pw")),gap=60;s.style.transform="translateX("+(-idx*(pw+gap))+"px)"}
 function show(){const bk=LIST[cur],[l,r]=slots(sp,bk),B=document.getElementById("book"),first=isOpening(bk)&&sp===0;
  B.style.setProperty("--lbg",first?"var(--open)":"var(--mid)");B.style.setProperty("--rbg",first?"var(--open)":"var(--mid)");
- B.style.setProperty("--ltilt",first?"none":"var(--midl)");B.style.setProperty("--rtilt",first?"none":"var(--midr)");
+ B.style.setProperty("--ltilt",first?"none":"var(--midl)");B.style.setProperty("--rtilt",first?"var(--openr)":"var(--midr)");
  document.getElementById("plate").classList.toggle("hide",!first);
  place(document.getElementById("wl"),l);place(document.getElementById("wr"),r);
  document.getElementById("hl").textContent=first?"":bk.t;document.getElementById("hr").textContent=first?"":bk.where}
