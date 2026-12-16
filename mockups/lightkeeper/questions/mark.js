@@ -95,6 +95,18 @@
     if (others.some(function (w) { return phraseKey(w) === k; })) return null;
     return acc[0];
   }
+  function wordIn(w, toks) {
+    return toks.some(function (t) {
+      if (t === w || t === w + "s" || t + "s" === w) return true;
+      if (/\d/.test(w) || /\d/.test(t) || NOT_A_SLIP.indexOf(t) >= 0) return false;
+      return lev(t, w) <= slipsAllowed(w);
+    });
+  }
+  function keyWords(item, a) {
+    var toks = a.split(" ");
+    if ((item.reject_words || []).some(function (w) { return toks.indexOf(normText(w)) >= 0; })) return false;
+    return item.accept_if.some(function (set) { return set.every(function (w) { return wordIn(normText(w), toks); }); });
+  }
   function markTyped(item, answer) {
     var a = normText(answer);
     if (!a) return { ok: false, blank: true };
@@ -108,6 +120,9 @@
     if (rej) return { ok: false, rejected: rej.to, why: rw(rej) };
     if (acc && NOT_A_SLIP.indexOf(a) >= 0) return { ok: false };   // a real physics word (e.g. "radiation") is never a slip for another ("irradiation")
     if (acc) return { ok: true, matched: acc.to, slip: true };
+    // Key-word marking (accept_if): right if every word of any one set appears (slips allowed), and no word of
+    // reject_words does ("not the same" is wrong). Catches the many ways students phrase a right answer.
+    if (item.accept_if && keyWords(item, a)) return { ok: true, matched: "key words" };
     var sug = soundSuggest(item, answer);
     if (sug) return { ok: false, suggest: sug };
     return { ok: false };

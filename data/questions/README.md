@@ -80,3 +80,14 @@ Three blind review rounds (reviewers answered every question as students before 
 `tools/questions/build_topic.py <topic>` builds a topic from the content files in `tools/questions/topics/<topic>/` using the helpers in `qlib.py` (`mcq`, `multi`, `cols`, `typed`, `twotier`, `spot`, `numeric`, `split`, `o`). `--only NAME` builds just the files whose name contains NAME into `/tmp/qbuild/` so writers can test their stars alone: `node tools/questions/test-questions.js /tmp/qbuild/<file>.json`. Review page: `questions/index.html?topic=<topic>`. Physics-only spec points are tagged `route: "4PH1"` automatically from the master spec list.
 
 Blind review export: `python3 tools/questions/export_review.py data/questions/<topic>.json OUTDIR` writes the student view (no keys, options shuffled) for reviewers.
+
+## Key-word marking for typed answers (17 Dec)
+
+A typed item may carry `accept_if` and `reject_words` as well as `accept`/`reject`:
+
+```json
+"accept_if": [["same"], ["equal"]],
+"reject_words": ["not", "different", "half"]
+```
+
+`accept_if` is a list of word sets: the answer is right if every word of ANY set appears in it (plurals and letter slips allowed, never for NOT_A_SLIP words). `reject_words` vetoes the key-word route when any of those words appears. Listed `reject` answers are still checked first, so their reject_why feedback still shows. Use this for explanation answers where students phrase the same idea many ways; keep exact `accept` lists for single-term answers.
