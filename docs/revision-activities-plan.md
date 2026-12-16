@@ -67,7 +67,7 @@ Eleven activities cover learning, retrieval and exam skill. Only marked, fresh a
 | Plan the practical | Orders method steps, names variables, picks equipment, spots an error, reads a results table | Purposeful practical work, EEF rec. 5 | Stars that include practical spec points | Yes (auto-marked parts) |
 | Exam question | Past-paper style questions with command words; short parts auto-marked, long answers self-marked against the mark scheme or teacher-marked | Transfer, Rosenshine independent practice | Star is bright (stretch); weekly expedition | Auto or teacher-marked parts only |
 | Blank page / draw it (offline) | 3 minutes writing everything they know, or drawing the circuit, ray or force diagram; compare with the key idea card | Free recall, dual coding | Suggested at the start of a session | No (suggested, not tracked) |
-| Expedition | Topic review: 15-20 questions mixing the stars, sub-topics and spec points of one arm, weighted towards exam-style questions | Cumulative review, interleaving | Once a topic has been taught and its stars lit; optional, once per arm per week | Yes; also counts as a review for every star it covers |
+| Expedition | Topic review: 20-30 minutes of exam-hub question parts across one arm, mixing its stars, sub-topics and spec points (see Review timing) | Cumulative review, interleaving | Once a topic has been taught and its stars lit; optional, once per arm per week | Yes; also counts as a review for every star it covers |
 
 A **weekly reflection** sits alongside the menu: before each check the student predicts their score (one tap), and on Fridays the hub shows prediction versus result and asks them to pick next week's three stars (EEF plan, monitor, evaluate).
 
@@ -80,6 +80,73 @@ A fading star moves from retrieval to learning and back to retrieval, and a fix 
 The first check costs a strong student under two minutes, so nobody re-studies what they already know. The next-day Star check is the anti-cramming rule: re-reading then quizzing at once feels like knowing (fluency), but only recall after a gap predicts the exam. It is never shown as a wait or a penalty. The star relights straight after a passed fix and simply fades again within 24 hours, with a friendly line such as "Lit! One more look tomorrow keeps it bright." Successive relearning sits inside both fix routes: a missed item comes back later in the same session until answered correctly once, then again in the next-day Star check.
 
 **Check length and mixing (decided by John, Wed 16 Dec).** Star checks use questions from that star only. Every Star check asks one question per spec point (4 to 6 in all) and stops early after 2 wrong out of the first 2, going straight to the fix. It passes at the target grade's pass mark with every point answered correctly at least once. Mixing topics belongs in topic reviews (expeditions) once a topic is taught and lit, and these lean on exam-style questions. A session still visits stars from different topics one after another, which keeps some of the benefit of mixing without muddling a single check.
+
+## Review timing (proposal)
+
+Recommendation: each star climbs a ladder of growing gaps, the hub offers at most 2 Star checks a day, and as the exams near, exam practice takes over as the main way stars stay lit. A student never logs in to a pile of overdue stars.
+
+### 1. Growing gaps per star
+
+| Step | Gap until the next Star check | How a star gets here |
+| --- | --- | --- |
+| Rescue | 1 day | Passed a Star check straight after a fix (the 24-hour fade) |
+| 1 | 7 days | First lit, or confirmed the day after a rescue |
+| 2 | 14 days | Passed at step 1 |
+| 3 | 30 days | Passed at step 2 |
+| 4 | 60 days | Passed at step 3 |
+| 5 | 90 days (longest) | Passed at step 4 |
+
+- **A pass moves the star up one step.** A pass with every question right on an overdue star moves it up two, because remembering after a long gap is strong evidence.
+- **A near miss keeps the same step.** A fail starts a fix, then the Rescue step, then step 1.
+- **Other evidence counts as a review.** A strong result on exam questions, a sim quiz or a topic review that covers the star moves it up the ladder too, so students don't repeat a Star check on something they've just shown they know.
+- **The ladder is the same for every target grade**, because forgetting doesn't depend on the target.
+
+The 7/14/30/60 gaps are John's original influence rule; 90 days is added so a star learned early isn't checked every 2 months right up to May.
+
+### 2. Never a pile on login
+
+- **Daily cap: 2 Star checks offered a day** (1 in the exam weeks). The rest wait their turn; the student is never told how many are waiting.
+- **Due windows, not due dates.** Each review can happen any time from a little before to a little after its date (about 15% of the gap either side), and the hub spreads reviews across days so no day is crowded.
+- **Most at risk first.** When more stars are due than the cap allows, the hub picks by how far past their gap they are, then weakest evidence, then stars from different topics.
+- **Topic reviews clear a backlog.** When 4 or more stars in one arm are due, the next step offers that arm's topic review instead of separate checks; it counts as a review for every star it covers.
+- **Fading is gentle on the map.** A star past its date dims slowly over days, not overnight, and only the stars in today's queue show "Needs a look".
+- **Coming back after a break** (holidays, illness): the backlog is spread over the next 1-2 weeks at the daily cap, most at risk first, and the gaps restart from where each star was, not from zero.
+
+### 3. Shift towards exam practice
+
+The hub reads the first physics paper date from the planner. Until a date is entered it uses the normal phase.
+
+| Phase | When | Star checks | Main next steps |
+| --- | --- | --- | --- |
+| Learning | Until 10 weeks before the first physics paper | Ladder as above, cap 2 a day | Fixes, Star checks, sims, some exam questions |
+| Run-in | 10 to 4 weeks before | Gaps are trimmed so every lit star is checked once in this window; cap 2 a day; topic reviews preferred | Topic reviews and exam questions, mixed across topics |
+| Exam weeks | Last 4 weeks | No scheduled Star checks. A star is rechecked only when exam practice shows a weakness on it ("as required"); cap 1 a day | Exam questions and timed paper sections; fixes for what they reveal |
+
+In the exam weeks, exam questions keep stars lit: every exam question is tagged to its stars, so a good answer counts as a review, and a poor one queues that star's Star check and fix. Higher targets get more 6-mark and multi-step questions in this phase.
+
+### 4. Where this sits in the next-step rules
+
+Priority 2 (fading stars) becomes "today's Star checks, up to the cap". Once the cap is used, Home moves on to the next rule (rating checks, fixes, stretch). In the exam weeks, priority 6 (exam questions) moves up to priority 2.
+
+### 5. Topic reviews and past papers count as reviews
+
+A **topic review** reviews a whole arm in one sitting instead of star by star, and it is built mostly from exam questions, so exam practice refreshes stars instead of competing with them.
+
+|  | Star check | Topic review | Past paper or paper section |
+| --- | --- | --- | --- |
+| Covers | One star, one question per spec point | One arm: every lit star at least once | Whatever the paper covers, across arms |
+| Questions | Short, star-only, 4-6 | Exam-hub question parts tagged to the arm's stars, plus a short recall item for any star with no exam question; mixed order | Real or practice paper parts, each tagged to its stars |
+| Length | About 5 min | 20-30 min (shorter version: 15 min, every due star plus 2 others) | 45 min section to a full paper |
+| Marking | Automatic | Auto-marked parts at once; written parts self-marked point by point against the mark scheme | Same as topic review; teacher-marked mocks count fully |
+| Offered when | A star is due (cap 2 a day) | The arm is taught and lit and 4 or more of its stars are due, or weekly by choice; preferred in the run-in | Run-in and exam weeks, or when set by the teacher |
+
+**How results map to stars.** Every question part is already tagged to spec points, and so to stars. After a topic review or paper, each star it covered is judged on its own parts:
+
+- **At or above the target's pass mark:** counts as a review. The star moves up the ladder (or relights if it had faded).
+- **Below the pass mark:** the star is queued for a Star check and a fix on a later day, within the daily cap, so one bad paper never floods Home.
+- **Too few marks on a star to judge** (under 3 marks): no change.
+
+**Self-marked answers.** These count as reviews for stars that are already lit, because ticking against the mark scheme point by point is honest enough for a refresh and is itself good practice. They can't light a star from dark on their own. If a student's self-marks run well above their auto-marked results on the same stars (the exam hub's honesty check), their self-marks stop counting until a teacher has moderated them. Teacher-marked mocks always count fully.
 
 ## Evidence rules that stop quiz farming
 
@@ -94,7 +161,7 @@ A star's light should mean "this student can do it now, from memory, on question
 | Mixed formats, 4 options, two-tier | Guessing | Numeric entry, ordering and labelling sit beside MCQ; misconception items need answer and reason |
 | Rapid-guess filter | Click-through | Answers under about 3 seconds on a question that needs reading are flagged and do not count |
 | Stronger evidence wins | Quiz-only stars | Teacher-marked exams and auto-marked exam questions outrank quizzes; a weak exam result dims a star and alerts the teacher |
-| Self-marked work never lights | Generous self-marking | Explain it, Blank page and self-marked exam answers are learning, shown in the log, but never evidence |
+| Self-marked work never lights | Generous self-marking | Explain it and Blank page are learning, shown in the log, but never evidence. Self-marked exam answers can keep an already lit star lit (see Review timing), but can't light one from dark |
 
 The confidence rating stays separate: it is shown beside the evidence so the gap between "I think" and "I showed" is visible, as already planned.
 
@@ -229,7 +296,7 @@ Once approved, the dashboard thread would need these changes; most of the data a
 
 ## Decisions for John
 
-Sixteen decisions, each with a recommendation; nothing goes into the dashboard until these are settled.
+Twenty-one decisions, each with a recommendation; nothing goes into the dashboard until these are settled.
 
 | # | Decision | Recommendation | Alternative |
 | --- | --- | --- | --- |
@@ -249,6 +316,11 @@ Sixteen decisions, each with a recommendation; nothing goes into the dashboard u
 | 14 | How thresholds scale with target grade | 5 points per grade, anchored on target 6 (Young 40%, Bright 70%); multi-step or extended item needed for Bright at 7-9; check pass mark and review gaps the same for all | Three bands only (1-4, 5-6, 7-9), or change only the question mix and keep one threshold |
 | 15 | When the target changes, are stars re-judged at once? | Yes, with a one-line note; rewards already earned are kept | Only new evidence is judged against the new bar |
 | 16 | Star check length and mixing | DECIDED by John (Wed 16 Dec): star-only questions; 4-6 questions, one per spec point, in every Star check; mixing only in topic reviews | One mixed-in item per check (not chosen) |
+| 17 | Gap ladder per star | 1 day after a rescue, then 7, 14, 30, 60, 90 days; a perfect pass on an overdue star jumps two steps | Keep 7/14/30/60 with no 90 |
+| 18 | Daily cap on Star checks | 2 a day (1 in the exam weeks), with due windows and most-at-risk first | 3 a day |
+| 19 | Exam phases from the planner's first physics paper | Learning until 10 weeks before; run-in 10 to 4 weeks (every lit star checked once); exam weeks: Star checks only when exam practice shows a weakness | 8 and 3 weeks |
+| 20 | Topic review | Built from exam-hub question parts for one arm, 20-30 min; offered when 4+ stars in the arm are due, or weekly by choice | Topic review only when the teacher sets it |
+| 21 | Do self-marked exam answers count as reviews? | Yes, for stars already lit, at the target's pass mark; paused if the honesty check flags them; never lights a dark star | Only auto-marked and teacher-marked parts count |
 
 ## Sources
 
