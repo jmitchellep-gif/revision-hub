@@ -18,7 +18,12 @@ def bnd(i,r):  # border phase (absolute, spiral-relative) after arm o[i] at radi
     return ph[o[i%8]]+np.interp(r,rs,NB[i%8])
 def sector(k,r):
     i=pos[k];lo=bnd(i-1,r);hi=bnd(i,r);w=(hi-lo)%TAU;return lo,w
-R0=20.;rmax=np.zeros(8);lab=np.zeros((H,W),int);al=np.zeros((H,W));prog=np.zeros((H,W))
+CF={}
+for k in range(8):
+    rr=np.linspace(25,600,300);lo,w=sector(k,rr);mid=np.angle(np.exp(1j*(lo+w/2-ph[k])))
+    CF[k]=np.polyfit(np.log(rr),mid,2,w=np.sqrt(rr))
+def centre(k,r): return ph[k]+np.polyval(CF[k],np.log(r))
+R0=30.;rmax=np.zeros(8);lab=np.zeros((H,W),int);al=np.zeros((H,W));prog=np.zeros((H,W))
 ss=lambda a,b_,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b_-a),0,1))
 arms=[];tabs=[];cent=[]
 for k in range(8):
@@ -32,7 +37,7 @@ for PASS in (0,1):
      ed=np.minimum(rel,w-rel)*R*.85
      a=ss(0,9,ed)*ss(10,34,Lst)*(1-ss((.82 if not PASS else .9)*rmax[k],(1.04 if not PASS else 1.06)*rmax[k],R))*inside
      # spine through the middle of the sector
-     r=np.linspace(R0,rmax[k],600);l2,w2=sector(k,r);x,y=toimg(r,l2+w2/2+np.log(r)/b)
+     r=np.linspace(R0,rmax[k],600);x,y=toimg(r,centre(k,r)+np.log(r)/b)
      sl=np.r_[0,np.cumsum(np.hypot(np.diff(x),np.diff(y)))];L=sl[-1];n=max(4,int(L//22));tt=np.linspace(0,L,n+1)
      arms.append(np.round(np.c_[np.interp(tt,sl,x),np.interp(tt,sl,y)]).astype(int).tolist());tabs.append((r,sl/L))
      lab[inside&(a>.02)]=k+1;al=np.where(inside,a,al);prog=np.where(inside,np.interp(R,r,sl/L),prog)
@@ -50,7 +55,7 @@ for k,a in enumerate(A):
         qq=old['stars'][st['id']][2];h=fnv(st['id']);h2=fnv(st['id']+'~');side=(1 if j%2 else -1)*(-1 if h2>.85 else 1)
         qn=qq*.93;off=side*(.05+.17*h)
         for _ in range(40):
-            rr=float(np.interp(qn,f,r));lo,w=sector(k,rr);x,y=toimg(rr,lo+w*(.5+off)+np.log(rr)/b)
+            rr=float(np.interp(qn,f,r));lo,w=sector(k,rr);x,y=toimg(rr,centre(k,rr)+w*off+np.log(rr)/b)
             xi,yi=int(round(x)),int(round(y))
             if 0<=xi<W and 0<=yi<H and lab[yi,xi]==k+1 and al[yi,xi]>.6: break
             off*=.7;qn-=.006

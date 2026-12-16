@@ -38,6 +38,11 @@ for i in range(8):
         fb_=f[np.argmin(cost[10:-10])+10]
         NB[i,j]=fb_*g
 # smooth each border along radius
-NBs=np.array([nd.gaussian_filter1d(nd.median_filter(NB[i],7),3) for i in range(8)])
+# smooth more strongly further out, where both sides are faint and the colour gives a noisy border
+NBs=[]
+for i in range(8):
+    a=nd.median_filter(NB[i],9);s1=nd.gaussian_filter1d(a,2);s2=nd.gaussian_filter1d(a,9)
+    w=np.clip((rs-120)/150,0,1);NBs.append(s1*(1-w)+s2*w)
+NBs=np.array(NBs)
 np.save('borders.npy',{'rs':rs,'NB':NBs,'o':o})
 print(np.degrees(NBs[:,::25]).round(0))
