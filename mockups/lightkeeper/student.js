@@ -24,16 +24,16 @@ const ALLPARTS=["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15
 const STUDENTS={
  new:{name:"Sam",cls:"10B",target:null,label:"Brand new",when:"First visit",
   blurb:"Opening quote, welcome, choose a target grade. Empty star chart, bare launch pad.",
-  stars:["000000000000","000000000","00000000","0000000","00000000","000000","000000000","000000"],parts:[],days:[0,0],rated:false},
+  stars:["000000000000","000000000","00000000","0000000","00000000","000000","000000000","000000"],parts:[],days:[0,0],rated:false,mk:[0,0,0,0]},
  discovering:{name:"Priya",cls:"10B",target:6,label:"Discovering",when:"3 weeks in",
   blurb:"A few stars lit and one fading. Rocket over half built. Still on Earth.",
-  stars:["221100000000","2f1000000","10000000","0000000","00000000","000000","332f21000","000000"],parts:["1","2","3","4","5","6","7","9","11"],days:[60,80],rated:true},
+  stars:["221100000000","2f1000000","10000000","0000000","00000000","000000","332f21000","000000"],parts:["1","2","3","4","5","6","7","9","11"],days:[60,80],rated:true,mk:[1,0,0,0]},
  halfway:{name:"Leo",cls:"10B",target:7,label:"Halfway",when:"Launched",
   blurb:"On board the ship. Radioactivity finished, so the shutters have opened on the colour galaxy.",
-  stars:["333322221100","332f22100","22211000","3221000","21000000","210000","333333333","000000"],parts:ALLPARTS,launched:true,shutters:true,drive:0,days:[20,80],rated:true},
+  stars:["333322221100","332f22100","22211000","3221000","21000000","210000","333333333","000000"],parts:ALLPARTS,launched:true,shutters:true,drive:0,days:[20,80],rated:true,mk:[2,1,1,1]},
  ready:{name:"Maya",cls:"10B",target:8,label:"Exam-ready",when:"Spring term",
   blurb:"Nearly every star Bright, five arms finished, drives taking the ship deeper.",
-  stars:["333333333333","333333333","33333F32","3333333","33332f22","333333","333333333","333221"],parts:ALLPARTS,launched:true,shutters:true,drive:3,days:[3,80],rated:true}};
+  stars:["333333333333","333333333","33333F32","3333333","33332f22","333333","333333333","333221"],parts:ALLPARTS,launched:true,shutters:true,drive:3,days:[3,80],rated:true,mk:[3,3,2,3]}};
 const ORDER=["new","discovering","halfway","ready"];
 
 /* ---- which student ---- */
@@ -59,6 +59,8 @@ function pick(test){for(const t of PRI){const row=S.stars[t-1];for(let j=0;j<row
 
 /* ---- moments that change the student (kept until Reset) ---- */
 const API={students:STUDENTS,order:ORDER,id:ID,student:S,moment,mod:MOD};
+/* core skills (S1 Calculations, S2 Data and graphs, S3 Practical, S4 Exam technique): highest Mk reached, 0 to 3. They brighten the galaxy core (John, 16 Dec). */
+API.core=S?{mk:S.mk.slice(),level:S.mk.reduce((a,b)=>a+b,0)/12}:null;
 if(S){
  API.launched=!!(S.launched||MOD.launched);API.shutters=!!(S.shutters||MOD.shutters);API.drive=S.drive||0;
  if(moment==="light"&&TOP){const p=pick(x=>x.st<2);if(p){const [t,j]=p;API.was=stageTJ(t,j).st;(MOD.lit=MOD.lit||[]).push(key(t,j));saveMod();API.focus={t,j}}}

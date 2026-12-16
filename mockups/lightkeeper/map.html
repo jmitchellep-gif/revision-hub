@@ -40,6 +40,8 @@ const STN=GAME?["Nebula","Protostar","Igniting star","Main-sequence star"]:["Not
 const nav=h=>{const rs=String(h).match(/^#star-(S5[1-9])$/);if(rs){const u=new URL("topic/radioactivity.html#"+rs[1],location.href).href;try{top.location.href=u}catch(e){location.href=u}return}try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
 
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),tip=document.getElementById("tip");
+/* core skills level 0..1 (sum of the 4 skills' Mk, out of 12); no demo student = the sample student's Mk I, I, 0, I */
+const coreLevel=()=>{const c=window.LK_STUDENT&&LK_STUDENT.core;return c?c.level:3/12};
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,IW=1344,IH=756,RS=3840/1344,CORE=[672,368];
 const ARMC=PAL.arm,TOPN=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"];
 /* arm spines traced from the painted galaxy (galaxy-layout.js), in topic order */
@@ -169,8 +171,9 @@ function draw(now){
  /* a clicked arm comes into focus: the other arms sink back and its own glow dims a little, so its stars stand out (John, 17 Dec) */
  if(FOCA>.01&&FOCI>=0&&AM){ctx.globalAlpha=FOCA;IMG(muteOf(FOCI));ctx.globalAlpha=1}
  const C=celState(now);
- /* the core stays a little dim until every arm is finished; then it ignites (John, 16 Dec) */
- {const cd=(TOP.every(T=>T.done)&&!(CEL&&CEL.v==="core")?0:.38)*(C&&C.core?1-C.core.lit:1);if(cd>0){const [cx,cy]=SC(CORE[0],CORE[1]),r=150*cam.s,q=ctx.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,`rgba(3,5,13,${cd})`);q.addColorStop(.6,`rgba(3,5,13,${cd*.45})`);q.addColorStop(1,"rgba(3,5,13,0)");ctx.fillStyle=q;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill()}}if(C){if(C.dim>0){ctx.fillStyle=`rgba(3,5,13,${C.dim})`;ctx.fillRect(0,0,W,H)}
+ /* the core: core skills brighten it from day one (each skill Mk I to III, John 16 Dec); finishing every arm ignites it fully */
+ {const CL=coreLevel(),cd=(TOP.every(T=>T.done)&&!(CEL&&CEL.v==="core")?0:.56*(1-CL))*(C&&C.core?1-C.core.lit:1);
+  if(CL>0&&!(C&&C.core)){const [cx,cy]=SC(CORE[0],CORE[1]),r=(70+70*CL)*cam.s,q=ctx.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,`rgba(255,240,214,${.34*CL})`);q.addColorStop(.45,`rgba(255,226,180,${.14*CL})`);q.addColorStop(1,"rgba(255,226,180,0)");ctx.save();ctx.globalCompositeOperation="lighter";ctx.fillStyle=q;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();ctx.restore()}if(cd>0){const [cx,cy]=SC(CORE[0],CORE[1]),r=150*cam.s,q=ctx.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,`rgba(3,5,13,${cd})`);q.addColorStop(.6,`rgba(3,5,13,${cd*.45})`);q.addColorStop(1,"rgba(3,5,13,0)");ctx.fillStyle=q;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill()}}if(C){if(C.dim>0){ctx.fillStyle=`rgba(3,5,13,${C.dim})`;ctx.fillRect(0,0,W,H)}
   ctx.save();ctx.globalCompositeOperation="lighter";
   if(C.surge>0){ctx.globalAlpha=Math.min(1,C.surge);IMG(COMP)}
   /* a finished arm's light: the whole arm, or (with a front) light spreading out through the real arm shape from the core */

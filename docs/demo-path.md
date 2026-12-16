@@ -25,7 +25,7 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 | 10 | Leo (launched) | Shutters (`moment.html?m=shutters`) | Pale Blue Dot with Sagan's reading, then the sharp colour galaxy | Continue | Works; Sagan reading not added yet (task 9) |
 | 11 | Leo | Deck Home (`home-7.html?launched=1`) | On board: big window on his own galaxy, Radioactivity plinth with its artefact | Window | **Stand-in art** (wooden observatory room; task 10, Visuals) |
 | 12 | Leo | Colour galaxy (`map.html`) | Radioactivity arm at full brightness; click an arm to focus it | Back | Works |
-| 13 | Maya (exam-ready) | Colour galaxy | Five arms finished, core brightening from core skills | Demo: Finish a topic | Core brightness **not drawn yet** (task 4) |
+| 13 | Maya (exam-ready) | Colour galaxy | Five arms finished, core bright from her core skills | Demo: Finish a topic | Works (build 4); moment ends on the artefact reveal |
 | 14 | Maya | Collection (field cabin / Collection) | Books, artefacts, quote cards earned | A book | Shelf works; book opening and card packs owned by strand 5 |
 | 15 | Maya | Story mode off (`home-plain.html`) | Same student as a plain revision tool, no game | Story mode on | Works |
 
@@ -55,7 +55,7 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 1. Rocket not linked from Home; no way back from the rocket. **Fixed in build 1.**
 2. Telescope and Galaxy open the grainy colour map before launch. **Fixed in build 1.**
 3. Unbuilt areas show "In the real hub this opens..." messages. **Fixed in build 3:** one "Under construction" card (Home, story-off Home, Collection, map clicks).
-4. Core brightness from core skills (task 4).
+4. Core brightness from core skills. **Done in build 4** (demo students: Sam none, Priya Mk I in Calculations, Leo II/I/I/I, Maya III/III/II/III).
 5. Earth Home final art, wider plinths (task 5, Visuals).
 6. Rocket and launch stills with the final Starship art (tasks 7, 8, Visuals).
 7. Shutters: Sagan's reading over the Pale Blue Dot (task 9; the recording is John's to supply).

@@ -234,6 +234,10 @@ function draw(){if(REF){ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);const s=W/IW
  ctx.fillStyle=C.desk;ctx.fillRect(0,0,W,H);
  const [ox,oy]=SC(SX,SY);ctx.save();ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=30;ctx.shadowOffsetY=8;ctx.drawImage(PLATE,ox,oy,SW*cam.s,SH*cam.s);ctx.restore();
  ctx.imageSmoothingQuality="high";if(SHOW.arms){ctx.globalCompositeOperation=NIGHT?"lighter":"multiply";ctx.drawImage(INK,ox,oy,SW*cam.s,SH*cam.s);ctx.globalCompositeOperation="source-over"}
+ /* the core: core skills brighten it from day one (Mk I to III on each of the 4 skills, John 16 Dec); same rule as the colour map */
+ if(SHOW.arms){const c=window.LK_STUDENT&&LK_STUDENT.core,CL=c?c.level:3/12,[cx,cy]=SC(CORE[0],CORE[1]),r=150*cam.s;
+  const q=ctx.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,`rgba(3,5,13,${.5*(1-CL)})`);q.addColorStop(.6,`rgba(3,5,13,${.22*(1-CL)})`);q.addColorStop(1,"rgba(3,5,13,0)");ctx.fillStyle=q;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
+  if(CL>0){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,(60+60*CL)*cam.s);g.addColorStop(0,`rgba(255,255,255,${.3*CL})`);g.addColorStop(1,"rgba(255,255,255,0)");ctx.save();ctx.globalCompositeOperation="lighter";ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,(60+60*CL)*cam.s,0,7);ctx.fill();ctx.restore()}}
  if(BG)return;
  const z=cam.s/homeS(),k=Math.max(.9,Math.min(1.8,z*.95));
  const F=focusArm(z);
