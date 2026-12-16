@@ -7,9 +7,9 @@ Students build four core skills. Each one is a ladder of short rungs, taught fro
 
 ## Your decision now
 
-**Agree the Mk structure below?** Every rung sits at one level. Students must pass all the Mk I rungs before the rocket can launch, and Mk II and Mk III are upgrades after launch.
+**Agree the Mk structure below?** Every rung sits at one level. Skill progress now brightens the galaxy core from day one (John, 16 Dec); it no longer builds rocket parts or holds up launch. Mk I is the foundation every student works on first and gives the core its first glow; Mk II and Mk III make it brighter.
 
-The proposal moves 8 skills that come up often in exams into Mk I, so no student can launch without them. That raises the number of Mk I rungs from 42 to 50:
+The proposal moves 8 skills that come up often in exams into Mk I, so every student covers them in the foundation and Home suggests them early. That raises the number of Mk I rungs from 42 to 50:
 
 - 2.7 Carry a value through 2 or 3 calculation steps
 - 4.4 Convert units first, then substitute
@@ -50,17 +50,17 @@ The proposal moves 8 skills that come up often in exams into Mk I, so no student
 | S3 Practical skills | 13 Variables and planning, 14 Measuring well | S3.1 to S3.6 |
 | S4 Exam technique | 11 Command words, 12 Explanations and extended answers, 15 Precise language | S4.1 to S4.9 |
 
-Topic and rung numbers (1.1, 8.3 and so on) keep their earlier numbering for now. The rocket plan maps its parts to these four skills.
+Topic and rung numbers (1.1, 8.3 and so on) keep their earlier numbering for now. Each skill's Mk level adds to the brightness of the galaxy core; the rocket and its parts now come from other rewards.
 
 ## Mk structure (the decision above)
 
-Every rung is at one level. All Mk I rungs must be passed before launch; Mk II and Mk III are upgrades after launch. **Bold** rungs are the proposed changes: 7 rungs move up to Mk I, and one new Mk I rung, "Read values from a table", is added because table reading is common in exams and the old rung 7.5 covers only unfamiliar tables. Within each topic, Mk I rungs come first, so a moved rung is taught straight after the other Mk I rungs. Rung numbers will be tidied to match this order once agreed.
+Every rung is at one level. Mk I is the foundation and the core's first glow; Mk II and Mk III brighten it further. **Bold** rungs are the proposed changes: 7 rungs move up to Mk I, and one new Mk I rung, "Read values from a table", is added because table reading is common in exams and the old rung 7.5 covers only unfamiliar tables. Within each topic, Mk I rungs come first, so a moved rung is taught straight after the other Mk I rungs. Rung numbers will be tidied to match this order once agreed.
 
 Totals: **50 Mk I** (up from 42), 34 Mk II, 22 Mk III.
 
 ### S1 Calculations (19 Mk I, 14 Mk II, 8 Mk III)
 
-| Topic | Mk I (needed for launch) | Mk II | Mk III |
+| Topic | Mk I (foundation) | Mk II | Mk III |
 | --- | --- | --- | --- |
 | 1 Equation-sheet symbols | 1.1 What the symbol means; 1.2 SI unit of each quantity; 1.3 Find the equation linking named quantities | 1.4 Choose from a worded question; 1.5 Derived units | 1.6 Chain two equations |
 | 2 Substituting | 2.1 Write, substitute, calculate; 2.2 Units on the answer; 2.3 Calculator: squares, roots, brackets, x10^x key; 2.4 Percentages and ratios, incl. efficiency; **2.7 Carry a value through 2-3 steps** | 2.5 Areas and volumes; 2.6 sin and sin⁻¹ in degrees; 2.8 A change, not a final value | 2.9 Signs and directions (momentum); 2.10 "What does this show?" |
@@ -71,7 +71,7 @@ Totals: **50 Mk I** (up from 42), 34 Mk II, 22 Mk III.
 
 ### S2 Data and graphs (12 Mk I, 10 Mk II, 5 Mk III)
 
-| Topic | Mk I (needed for launch) | Mk II | Mk III |
+| Topic | Mk I (foundation) | Mk II | Mk III |
 | --- | --- | --- | --- |
 | 7 Reading data | 7.1 Means and anomalies; **New: Read values from a table** | 7.2 Sense-checking answers; 7.3 Bar chart or line graph; 7.4 Frequency tables, mode, median, simple chance | 7.5 Unfamiliar tables |
 | 8 Drawing graphs | 8.1 Variables in a table; 8.2 Label the axes; 8.3 Read the scale; 8.4 Plot points on a printed grid; 8.5 Straight line of best fit | 8.6 Smooth curve of best fit; 8.7 Finish an exam graph; 8.8 Choose a scale | 8.9 Awkward scales |
@@ -80,14 +80,14 @@ Totals: **50 Mk I** (up from 42), 34 Mk II, 22 Mk III.
 
 ### S3 Practical skills (7 Mk I, 5 Mk II, 4 Mk III)
 
-| Topic | Mk I (needed for launch) | Mk II | Mk III |
+| Topic | Mk I (foundation) | Mk II | Mk III |
 | --- | --- | --- | --- |
 | 13 Variables and planning | 13.1 IV, DV, control from a description; 13.2 Specific controls; 13.3 Results tables; **13.5 Write a method: instrument, what, how, order** | 13.4 Repeats: mean and anomalies; 13.6 Safety: hazard and matching precaution | 13.7 Improve the method; 13.8 Plan a named practical (6 marks) |
 | 14 Measuring well | 14.1 Name the instrument; 14.2 Ammeter in series, voltmeter in parallel; 14.3 Read to the resolution | 14.4 Angles from the normal; 14.5 Measure many, divide; 14.6 Say exactly how | 14.7 Accuracy, precision, reliability, validity; 14.8 Uncertainty = half the range |
 
 ### S4 Exam technique (12 Mk I, 5 Mk II, 5 Mk III)
 
-| Topic | Mk I (needed for launch) | Mk II | Mk III |
+| Topic | Mk I (foundation) | Mk II | Mk III |
 | --- | --- | --- | --- |
 | 11 Command words | 11.1 State, give, name, identify; 11.2 Calculate, determine, estimate, show that; 11.3 Draw, sketch, plot, label; 11.4 Describe or explain; **11.6 Suggest, predict, justify, give a reason** | 11.5 Instructions in the question | 11.7 Deduce, comment on, discuss, evaluate, design |
 | 12 Extended answers | 12.1 One idea per mark; 12.2 Link the steps (so, because); **12.3 Compare properly (both things)** | 12.4 Don't repeat the question; 12.5 Common confusions | 12.6 Plan a 6-mark answer; 12.7 Mark it like an examiner |
