@@ -53,27 +53,25 @@ Every topic is represented except Radioactivity (see the next section for why th
 
 ## Milestones: what earns each part
 
-**Rules.** Evidence only, as for every reward. Counts use "ever reached", so a part is never taken away. Parts can be earned in any order, so a class's teaching order never blocks anyone. Unbuilt parts show on the launch pad as faint blueprint outlines, each labelled with what it needs ("2 more lit stars"), and the next part joins the "Nearly there" strip.
-
-**Launch.** The student presses Launch when they choose. A short sequence of stills, each held for a few seconds with a slow pan: countdown, lift-off, staging, the booster landing, the fairing opening above Earth, the telescope unfolding (sunshield first, then mirror), and finally the galaxy coming into sharp focus. It plays once, and can be replayed from the Observatory.
+**Rules.** Evidence only, as for every reward. Counts use "ever reached", so a part is never taken away. Parts can be earned in any order. Unbuilt parts show on the launch pad as faint blueprint outlines, each labelled with the skill it needs ("Standard form: 2 question types to go"), and the next part joins the "Nearly there" strip.
 
 **The rocket is built only from core skills (John, 16 Dec).** There are 14 core skills, one per part, and a part is built when its skill reaches Young (every question type in it at 40% or better). Lit stars no longer build parts. Equations are not recalled: Pearson gives the equation sheet, so the skill is knowing what is on it.
 
 | # | Core skill | Part | Why this pairing |
 | --- | --- | --- | --- |
-|  | **Booster: maths** |  |  |
+|  | **Maths** |  |  |
 | 1 | Equation-sheet symbols and units: what each symbol means, its unit, and choosing the right equation from what the question gives | Star tracker and reaction wheels | In 1999 NASA lost the Mars Climate Orbiter because one team used pound-force and the other newtons |
 | 2 | Substituting and calculating | Booster propellant tanks | Every calculation runs on it |
 | 3 | Rearranging equations | Grid fins and landing legs | Turning things round to bring the booster home |
 | 4 | Prefixes and conversions (k, M, G, m, µ, n; hours to seconds; g to kg) | Staging ring | Moving cleanly from one scale to the next |
-|  | **Upper stage: numbers and graphs** |  |  |
 | 5 | Standard form | Vacuum engines | Built for the huge numbers of space |
 | 6 | Significant figures and rounding | Upper-stage tanks | Precise fuel loads |
-| 7 | Plotting graphs and lines of best fit | Battery packs |  |
-| 8 | Gradient and area under a graph | Flight computer | It finds distance from the area under a velocity–time graph |
-| 9 | Proportionality: spotting direct and inverse proportion in data and graphs | Nose fairing |  |
-| 10 | Reading data and sense-checking answers: tables, means, range, "is my answer sensible?" | Booster engines | Thrust must beat weight: always check the numbers make sense |
-|  | **Telescope: exam and practical skills** |  |  |
+|  | **Data and graphs** |  |  |
+| 7 | Reading data and sense-checking answers: tables, means, range, "is my answer sensible?" | Booster engines | Thrust must beat weight: always check the numbers make sense |
+| 8 | Plotting graphs and lines of best fit | Battery packs |  |
+| 9 | Gradient and area under a graph | Flight computer | It finds distance from the area under a velocity–time graph |
+| 10 | Proportionality: spotting direct and inverse proportion in data and graphs | Nose fairing |  |
+|  | **Exam and practical skills** |  |  |
 | 11 | Command words: state, describe, explain, calculate, suggest, evaluate | Gold mirror |  |
 | 12 | Extended answers: chains of reasoning and 6-mark questions | Sunshield |  |
 | 13 | Variables and planning a fair test | Camera and spectrometer |  |
@@ -84,6 +82,8 @@ Each skill needs its own short question bank (to be written from scratch), using
 **Fuelling (the link to review).** Liquid oxygen really does boil away while a rocket waits, so real rockets keep topping up until the final minutes. Ours does the same: once all 14 parts are built, the fuel gauge shows the share of core skills not due for review. Launch needs at least 12 of the 14 not due. Reviewing a due skill tops the tanks up. After launch the gauge is gone for good.
 
 **Pacing.** Because the core skills are general, they can be worked on from the first week, whatever topic the class is on. A student who does a little core-skill work each week launches in roughly the first half term (my estimate). Nobody is held back meanwhile, because the blurry view still does everything.
+
+**Launch.** The student presses Launch when they choose. A short sequence of stills, each held for a few seconds with a slow pan: countdown, lift-off, staging, the booster landing, the fairing opening above Earth, the telescope unfolding, and finally the galaxy coming into sharp focus. It plays once, and can be replayed from the Observatory.
 
 **Story mode off.** No rocket and no blur: the plain map is always sharp.
 
