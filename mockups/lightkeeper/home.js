@@ -5,8 +5,12 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LK=window.LK,P=LK.points;
 const pt=id=>P.find(x=>x.id===id);
-const ptTier=p=>p.ev==null?null:p.ev>=70?3:p.ev>=40?2:1;
-const ptDue=p=>p.ev!=null&&p.ev>=40&&p.next!=null&&p.next<0;
+/* DRAFT (not approved by John): thresholds follow the student's target grade. Young = 40+5*(target-6), clamped 25-55%;
+   Bright = 70+5*(target-6), clamped 55-85%. Target 6 = 40/70. Targets 7-9 will also need a harder item right for Bright (not in mock data). */
+const TGT=(()=>{try{const t=JSON.parse(localStorage.getItem("lk-profile")||"{}").target;return t==null?6:t}catch(e){return 6}})();
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),YT=cl(40+5*(TGT-6),25,55),BT=cl(70+5*(TGT-6),55,85);
+const ptTier=p=>p.ev==null?null:p.ev>=BT?3:p.ev>=YT?2:1;
+const ptDue=p=>p.ev!=null&&p.ev>=YT&&p.next!=null&&p.next<0;
 const TOPICS=[
  {n:"Forces and motion",short:"Forces",img:"lmc-core"},{n:"Electricity",short:"Electricity",img:"orion-nebula"},
  {n:"Waves",short:"Waves",img:"carina-nebula-complex"},{n:"Energy resources and energy transfers",short:"Energy",img:"milky-way-core"},
@@ -139,7 +143,7 @@ const tNote=t=>{const f=t.stars.filter(x=>x.fading).length;if(f)return `<span cl
 const topicRows=(sz=13,cur,one)=>`<div class="hk-rows ${one?"one":""}">${TOPICS.map(t=>`<a href="#" data-hk="topic" data-t="${t.i}" class="hk-row ${t.i===cur?"cur":""}" title="${esc(t.n)}" style="--c:${t.hue}"><span class="nm">${t.short}</span><span class="ic">${t.stars.map(x=>stIcon(x.stage,sz,x.fading)).join("")}</span><b class="ct">${one&&t.stars.some(x=>x.fading)?'<span class="due">⚠</span> ':""}${t.fog?"–":t.lit+"/"+t.total}</b><span class="nt">${tNote(t)}</span></a>`).join("")}</div>`;
 
 window.HK={topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
- W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,setStory,toast,on:f=>{subs.push(f);f()},fire,
+ W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,setStory,toast,thresholds:{young:YT,bright:BT,target:TGT},on:f=>{subs.push(f);f()},fire,
  weekNow:()=>WEEK[5][1],get done(){return HK._d||0},set done(v){HK._d=v}};
 })();
 

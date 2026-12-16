@@ -23,6 +23,7 @@ const uses=st=>[st?`How much evidence lights a ${HK.W("star")}, what counts as B
 function gradeHTML(){const st=HK.story,cur=P.target,first=cur==null,dir=G==null||cur==null?0:Math.sign(G-cur);
  return `<div class="lkp-ex"><p class="lkp-lead">Your target grade is the grade you're <b>aiming for</b>. It is not a prediction, and it makes no difference to what you get in the exam. You can change it at any time.</p>
  <div class="lkp-q">What we use it for</div><ul class="lkp-uses">${uses(st).map(u=>`<li>${ic("check",18)}<span>${esc(u)}</span></li>`).join("")}</ul>
+ <p class="cap lkp-draft">Draft rule, not yet agreed: at grade ${G??6}, a ${st?HK.W("star"):"topic"} needs ${Math.max(25,Math.min(55,40+5*((G??6)-6)))}% to ${st?"light":"start"} and ${Math.max(55,Math.min(85,70+5*((G??6)-6)))}% to be ${st?"Bright":"secure"}${(G??6)>=7?", plus a harder question right":""}.</p>
  <div class="lkp-q">What it never changes</div><p class="lkp-never">Your scores. If you get 60%, you see 60%, whatever your target. Your teacher always sees your real results, your target and any changes to it.</p></div>
  <div class="lkp-q">${first?"Choose your target grade":"Your target grade"}</div>
  <div class="lkp-grades" role="radiogroup" aria-label="Target grade">${[1,2,3,4,5,6,7,8,9].map(n=>`<button role="radio" data-lkp-g="${n}" aria-checked="${G===n}">${n}${n===cur?`<small>now</small>`:""}</button>`).join("")}</div>
@@ -52,7 +53,8 @@ function open(v){D={...P,route:route(),story:HK.story};CONFIRM=false;G=P.target;
 function close(){OPEN=false;render()}
 function commitGrade(){const from=P.target,to=G;if(to==null)return false;
  if(from!=null&&to!==from&&!CONFIRM){CONFIRM=true;render();return false}
- if(from!==to){P.target=to;D.target=to;if(from!=null)log(from,to);save();HK.toast(from==null?`Target grade set to <b>${to}</b>.`:to<from?`Target lowered to <b>${to}</b>. Your teacher can see this change.`:`Target raised to <b>${to}</b>.`);HK.fire()}
+ if(from!==to){P.target=to;D.target=to;if(from!=null)log(from,to);save();const m=from==null?`Target grade set to <b>${to}</b>.`:to<from?`Target lowered to <b>${to}</b>. Your teacher can see this change.`:`Target raised to <b>${to}</b>.`;
+  try{sessionStorage.setItem("lkp-msg",m)}catch(e){}setTimeout(()=>location.reload(),0)}
  return true}
 function done(){if(VIEW==="grade"){if(!commitGrade())return;if(OPEN==="grade"){close();return}VIEW="main";CONFIRM=false;render();return}
  const nm=($("#lkpName")||{}).value;D.name=(nm||"").trim()||P.name;
@@ -74,6 +76,8 @@ document.addEventListener("click",e=>{
  else if(k==="story"){const nm=$("#lkpName");if(nm)D.name=nm.value;D.story=!D.story;render()}});
 document.addEventListener("keydown",e=>{if(!OPEN)return;if(e.key==="Escape"){e.preventDefault();cancel()}
  else if(e.key==="Enter"&&!e.target.closest("button")){e.preventDefault();done()}},true);
+/* message carried over the reload after a target change (the galaxy recomputes with the new thresholds) */
+try{const m=sessionStorage.getItem("lkp-msg");if(m){sessionStorage.removeItem("lkp-msg");setTimeout(()=>HK.toast(m),400)}}catch(e){}
 /* first visit with no target: ask once, with the full explanation */
 if(P.target==null)setTimeout(()=>open("grade"),600);
 return {open,close,pill,route,get:()=>({...P,route:route()})}})();
