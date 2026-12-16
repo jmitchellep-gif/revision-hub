@@ -326,8 +326,8 @@ function muteOf(i){if(MUTES[i])return MUTES[i];const c=document.createElement("c
  const m=document.createElement("canvas");m.width=IW;m.height=IH;m.getContext("2d").putImageData(id,0,0);g.globalCompositeOperation="destination-out";try{g.filter="blur(10px)"}catch(e){}g.drawImage(m,0,0);g.filter="none";g.globalCompositeOperation="source-over";return MUTES[i]=c}
 function focusArm(z){if(z<1.12&&FOC>=0&&userMoved&&goal.s<=homeS()*1.12){FOC=-1;goal.r=0}if(FOC>=0)return FOC;if(z<1.6)return -1;let best=-1,bd=1e9;NODES.forEach(n=>{if(!n.vis)return;const d=Math.hypot(n.sx-W/2,n.sy-H/2);if(d<bd){bd=d;best=n.s.t-1}});return best}
 function focusOn(i){FOC=i;if(!W){setTimeout(()=>focusOn(i),60);return}
- /* the arm is turned to stand upright, core at the bottom, so its stars run up the screen and their names can sit in a list beside them (John, 17 Dec) */
- const ns=TOP[i].nodes,a=ns[0],b=ns[ns.length-1];let r=-Math.PI/2-Math.atan2(b.y-a.y,b.x-a.x);r=Math.atan2(Math.sin(r),Math.cos(r));const c=Math.cos(r),sn=Math.sin(r);
+ /* the arm is turned to hang down from the core (core at the top, John 17 Dec), so its stars run up the screen and their names can sit in a list beside them (John, 17 Dec) */
+ const ns=TOP[i].nodes,a=ns[0],b=ns[ns.length-1];let r=Math.PI/2-Math.atan2(b.y-a.y,b.x-a.x);r=Math.atan2(Math.sin(r),Math.cos(r));const c=Math.cos(r),sn=Math.sin(r);
  const R=ns.map(n=>[n.x*c-n.y*sn,n.x*sn+n.y*c]),xs=R.map(p=>p[0]),ys=R.map(p=>p[1]),x0=Math.min(...xs)-50,x1=Math.max(...xs)+50,y0=Math.min(...ys)-50,y1=Math.max(...ys)+50;
  const sc=clampS(Math.min(W*.46/(x1-x0),(H-120)/(y1-y0))),ux=(x0+x1)/2+W*.16/sc,uy=(y0+y1)/2;
  userMoved=true;goal={x:ux*c+uy*sn,y:-ux*sn+uy*c,s:sc,r};dirty=1}
