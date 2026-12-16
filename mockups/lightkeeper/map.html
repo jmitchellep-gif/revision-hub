@@ -278,7 +278,7 @@ addEventListener("message",e=>{const d=e.data;if(d&&d.lkCelebrate)celebrate(d.lk
 /* draw only when something changes: still by default, light on Chromebooks */
 /* the galaxy can never be dragged off screen: it fills the view, or stays centred when smaller than it */
 function clampCam(o){if(Math.abs(o.r||0)>.01)return o;const hw=W/(2*o.s),hh=H/(2*o.s);o.x=IW*o.s>=W?Math.max(hw,Math.min(IW-hw,o.x)):IW/2;o.y=IH*o.s>=H?Math.max(hh,Math.min(IH-hh,o.y)):IH/2;return o}
-function frame(now){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;{const d=Math.atan2(Math.sin((goal.r||0)-cam.r),Math.cos((goal.r||0)-cam.r));if(Math.abs(d)>1e-3){cam.r+=d*(RM?1:.12);moving=true}else cam.r=goal.r||0}for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}
+function frame(now){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;{const d=Math.atan2(Math.sin((goal.r||0)-cam.r),Math.cos((goal.r||0)-cam.r));if(Math.abs(d)>1e-3){cam.r+=d*(RM?1:.045);moving=true}else cam.r=goal.r||0;TURN=Math.abs(d)>.02}for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:TURN?.05:.14);moving=true}else cam[q]=goal[q]}
  if(IGN.length){bakeMask();compose();if(IGN.every(f=>now-f.t0>1400))IGN.length=0;moving=true}
  {const tg=FOC>=0?1:0;if(FOC>=0)FOCI=FOC;const dA=tg-FOCA;if(Math.abs(dA)>.005){FOCA+=dA*(RM?1:.12);moving=true}else FOCA=tg}
  if(FX.length||(TWZ>.01&&!RM)||CEL)moving=true;if(moving||dirty){draw(now);dirty=0}}
@@ -310,7 +310,10 @@ cv.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect(),x=e.cli
  if(h&&h.star){const n=h.star;tip.innerHTML=`${n.s.n}<small>${STN[n.st]}${n.fd?(GAME?" · fading":" · needs review"):""}</small>`}else if(h&&h.disc)tip.innerHTML=`${h.disc.d[0]}<small>Discovered: ${h.disc.n}</small>`;else if(h&&h.topic)tip.innerHTML=`${h.topic.n}<small>${FOC===h.topic.i?"Open this topic":"Show this arm's stars"}</small>`;
  if(h){tip.style.display="block";const tw=tip.offsetWidth;tip.style.left=Math.min(W-tw-8,x+14)+"px";tip.style.top=Math.max(8,y-46)+"px"}else tip.style.display="none"});
 cv.addEventListener("pointerleave",()=>{tip.style.display="none"});
-cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m;drag=null;if(m||ptrs.size)return;const b=cv.getBoundingClientRect(),h=hitTest(e.clientX-b.left,e.clientY-b.top);if(!h)return;
+cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m;drag=null;if(m||ptrs.size)return;const b=cv.getBoundingClientRect(),h=hitTest(e.clientX-b.left,e.clientY-b.top);
+ /* while an arm is in focus, a click anywhere that isn't that arm (its stars, names or body) goes back to the whole galaxy */
+ if(FOC>=0&&!(h&&((h.star&&h.star.s.t-1===FOC)||(h.topic&&h.topic.i===FOC)))){userMoved=false;FOC=-1;home();dirty=1;return}
+ if(!h)return;
  if(h.star)nav("#star-"+h.star.s.id);else if(h.disc)nav(GAME?"#codex":"#realm-"+h.disc.t);else if(h.topic){if(FOC===h.topic.i&&h.title)nav("#realm-"+(h.topic.i+1));else focusOn(h.topic.i)}});
 cv.addEventListener("wheel",e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:.87,e.clientX-b.left,e.clientY-b.top)},{passive:false});
 document.getElementById("zin").onclick=()=>zoomAt(1.35);document.getElementById("zout").onclick=()=>zoomAt(1/1.35);
@@ -319,7 +322,7 @@ addEventListener("keydown",e=>{if(e.key==="+"||e.key==="=")zoomAt(1.25);else if(
 /* #topic-N in the map's own address focuses an arm */
 function focusHash(){const m=location.hash.match(/topic-(\d)/);if(m)focusOn(+m[1]-1)}
 /* one arm at a time (same as chart.html) */
-let FOC=-1,FOCI=-1,FOCA=0,TWZ=1;const MUTES={};
+let FOC=-1,FOCI=-1,FOCA=0,TWZ=1,TURN=false;const MUTES={};
 /* everything outside the arm darkened; inside the arm only lightly, following the arm's true shape */
 function muteOf(i){if(MUTES[i])return MUTES[i];const c=document.createElement("canvas");c.width=IW;c.height=IH;const g=c.getContext("2d");g.fillStyle="rgba(3,5,13,.72)";g.fillRect(0,0,IW,IH);
  const id=g.createImageData(IW,IH),d=id.data,{lab,al}=AM;for(let p=0;p<lab.length;p++)if(lab[p]===i+1){const o=p*4;d[o]=d[o+1]=d[o+2]=255;d[o+3]=Math.min(1,al[p]*1.6)*255*.7}
