@@ -7,11 +7,13 @@ window.LKP=(function(){
 const {esc,ic}=HK,$=s=>document.querySelector(s);
 const BOARDS={edexcel:"Pearson Edexcel International GCSE (IGCSE)"};
 const ROUTES={"4PH1":["IGCSE Physics","4PH1","International GCSE Physics: every topic, including Physics-only content.","Edexcel IGCSE Physics"],"4SD0":["IGCSE Double Award","4SD0","International GCSE Science (Double Award): Physics-only content is hidden.","Edexcel IGCSE Double Award"]};
-const DEF={name:"Alex",cls:"10B",board:"edexcel",target:6};
+const DEF={name:"Alex",cls:"10B",board:"edexcel",target:6,extra:false};
+/* extra time (John 16 Dec): students set it themselves, no teacher gate. Timed topic reviews and exam-question timers use EXTRA (25% assumed, not confirmed). */
+const EXTRA=1.25;
 let P={...DEF};try{Object.assign(P,JSON.parse(localStorage.getItem("lk-profile")||"{}"))}catch(e){}
 const route=()=>{const q=(location.search.match(/[?&]route=(4PH1|4SD0)/)||[])[1];if(q)return q;try{const v=localStorage.getItem("lk-route");return ROUTES[v]?v:"4PH1"}catch(e){return "4PH1"}};
 let OPEN=false,VIEW="main",D=null,G=null,CONFIRM=false;   // D = draft profile, G = grade being picked
-const save=()=>{try{localStorage.setItem("lk-profile",JSON.stringify({name:P.name,cls:P.cls,board:P.board,target:P.target}));if(P.route)localStorage.setItem("lk-route",P.route)}catch(e){}};
+const save=()=>{try{localStorage.setItem("lk-profile",JSON.stringify({name:P.name,cls:P.cls,board:P.board,target:P.target,extra:!!P.extra}));if(P.route)localStorage.setItem("lk-route",P.route)}catch(e){}};
 const log=(from,to)=>{try{const L=JSON.parse(localStorage.getItem("lk-target-log")||"[]");L.push({from,to,at:new Date().toISOString(),lowered:to<from});localStorage.setItem("lk-target-log",JSON.stringify(L))}catch(e){}};
 
 /* top-bar pill: name, then course and board on a second line, because students forget which they're on */
@@ -36,6 +38,7 @@ function mainHTML(){const r=D.route,st=HK.story;
  <div class="lkp-row"><span class="lkp-k">Course</span><span class="grow"><span class="ltseg lkp-seg" role="radiogroup" aria-label="Course">${Object.entries(ROUTES).map(([k,v])=>`<button role="radio" data-lkp-r="${k}" aria-checked="${r===k}" aria-pressed="${r===k}">${v[0]} <small>${v[1]}</small></button>`).join("")}</span><span class="cap lkp-cap">${ROUTES[r][2]}</span></span></div>
  <div class="lkp-row"><span class="lkp-k">Exam board</span><span class="lkp-v">${BOARDS[D.board]} <span class="mut">· more boards later</span></span></div>
  <div class="lkp-row"><span class="lkp-k">Target grade</span><span class="grow lkp-tg"><b class="lkp-big">${D.target??"–"}</b><span class="cap lkp-cap">The grade you're aiming for. It sets the challenge, never your scores.</span></span><button class="btn" data-lkp="grade">Change</button></div>
+ <div class="lkp-row"><span class="lkp-k">Extra time</span><span class="grow"><button class="switch lkp-story" role="switch" aria-checked="${!!D.extra}" data-lkp="extra"><span class="tr"></span><span>${D.extra?"Yes: timed reviews give me 25% more time":"No"}</span></button></span></div>
  <div class="lkp-row"><span class="lkp-k">Story mode</span><span class="grow"><button class="switch lkp-story" role="switch" aria-checked="${D.story}" data-lkp="story"><span class="tr"></span><span>${D.story?"On: galaxy, words and rewards":"Off: plain view"}</span></button></span></div>`}
 
 function html(){const g=VIEW==="grade",cur=P.target,dir=G==null||cur==null?0:Math.sign(G-cur);
@@ -58,8 +61,8 @@ function commitGrade(){const from=P.target,to=G;if(to==null)return false;
  return true}
 function done(){if(VIEW==="grade"){if(!commitGrade())return;if(OPEN==="grade"){close();return}VIEW="main";CONFIRM=false;render();return}
  const nm=($("#lkpName")||{}).value;D.name=(nm||"").trim()||P.name;
- const ch=[];if(D.name!==P.name)ch.push("name");if(D.route!==route())ch.push("course: "+ROUTES[D.route][0]);if(D.story!==HK.story)ch.push("Story mode "+(D.story?"on":"off"));
- P.name=D.name;P.route=D.route;save();close();
+ const ch=[];if(D.name!==P.name)ch.push("name");if(D.route!==route())ch.push("course: "+ROUTES[D.route][0]);if(D.story!==HK.story)ch.push("Story mode "+(D.story?"on":"off"));if(!!D.extra!==!!P.extra)ch.push("extra time "+(D.extra?"on":"off"));
+ P.name=D.name;P.route=D.route;P.extra=!!D.extra;save();close();
  if(D.story!==HK.story)HK.setStory(D.story)
  if(window.LKT&&LKT.refresh)LKT.refresh();HK.fire();
  if(ch.length)HK.toast("Profile saved: "+ch.join(", ")+".")}
@@ -73,6 +76,7 @@ document.addEventListener("click",e=>{
  const a=e.target.closest("[data-lkp]");if(!a)return;const k=a.dataset.lkp;
  if(k==="cancel")cancel();else if(k==="done")done();
  else if(k==="grade"){const nm=$("#lkpName");if(nm)D.name=nm.value;G=P.target;CONFIRM=false;VIEW="grade";render()}
+ else if(k==="extra"){const nm=$("#lkpName");if(nm)D.name=nm.value;D.extra=!D.extra;render()}
  else if(k==="story"){const nm=$("#lkpName");if(nm)D.name=nm.value;D.story=!D.story;render()}});
 document.addEventListener("keydown",e=>{if(!OPEN)return;if(e.key==="Escape"){e.preventDefault();cancel()}
  else if(e.key==="Enter"&&!e.target.closest("button")){e.preventDefault();done()}},true);
@@ -80,4 +84,4 @@ document.addEventListener("keydown",e=>{if(!OPEN)return;if(e.key==="Escape"){e.p
 try{const m=sessionStorage.getItem("lkp-msg");if(m){sessionStorage.removeItem("lkp-msg");setTimeout(()=>HK.toast(m),400)}}catch(e){}
 /* first visit with no target: ask once, with the full explanation */
 if(P.target==null)setTimeout(()=>open("grade"),600);
-return {open,close,pill,route,get:()=>({...P,route:route()})}})();
+return {open,close,pill,route,timeFactor:()=>P.extra?EXTRA:1,get:()=>({...P,route:route()})}})();
