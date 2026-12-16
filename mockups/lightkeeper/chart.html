@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lightkeeper star chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* Pre-launch galaxy: a hand-drawn chart on aged paper, seen from Earth. No map colours until the shutters open after launch (John, 16 Dec). */
+html,body{margin:0;height:100%;background:var(--chart-desk);overflow:hidden;font-family:var(--font-body);color:var(--ink)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas.hot{cursor:pointer}canvas:active{cursor:grabbing}
+.ctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:2}
+.ctl button,.lay button{height:var(--tap);border-radius:12px;border:1px solid var(--change-edge);background:var(--change);color:var(--ink);font:800 22px/1 var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.ctl button{width:var(--tap)}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* layer switches: one compact row; a switched-off layer is an outline, a switched-on layer a solid navy segment with a tick */
+.lay{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:2;display:flex;gap:0;border-radius:12px;box-shadow:0 6px 18px #0008}
+.lay button{border-radius:0;padding:0 14px;font:700 var(--fs-small)/1 var(--font-body);background:var(--panel-solid);color:var(--mut);border-color:var(--edge2);margin-left:-1px}
+.lay button:first-child{border-radius:12px 0 0 12px;margin-left:0}.lay button:last-child{border-radius:0 12px 12px 0}
+.lay button[aria-pressed="true"]{background:var(--change);color:var(--ink);border-color:var(--change-edge)}
+.lay svg{flex:none}.lay button[aria-pressed="false"] .tick{visibility:hidden}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--chart-paper);border:1px solid var(--chart-sepia);border-radius:6px;padding:8px 12px;font:400 17px/1.3 var(--font-chart);color:var(--chart-ink);max-width:340px;display:none;box-shadow:0 8px 22px #000a}
+.tip b{font:400 19px/1.2 var(--font-chart-sc);display:block}
+.tip small{display:block;font-style:italic;color:var(--chart-sepia);font-size:16px}
+.tip ul{margin:6px 0 0;padding:0;list-style:none}.tip li{margin:3px 0;font-size:16px}.tip li i{font-style:normal;font-family:var(--font-body);font-weight:700;font-size:13px;color:var(--chart-sepia);margin-right:6px}
+.bg .ctl,.bg .lay,.bg .tip{display:none}.bg canvas{pointer-events:none;cursor:default}
+</style></head>
+<body>
+<canvas id="cv" role="img" aria-label="Star chart: a hand-drawn map of the physics galaxy on aged paper. Eight spiral arms, one per topic, each with its stars. The list view has the same information as text."></canvas>
+<div class="ctl"><button id="zin" title="Zoom in" aria-label="Zoom in">+</button><button id="zout" title="Zoom out" aria-label="Zoom out">−</button><button id="homeb" title="Whole chart" aria-label="Whole chart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button></div>
+<div class="lay" id="lay" role="group" aria-label="Show on the chart"></div>
+<div class="tip" id="tip"></div>
+<script src="data.js"></script><script src="stars.js"></script><script src="palette.js"></script>
+<script>
+"use strict";
+/* ?bg=1: backdrop only (no controls or labels). #topic-N focuses an arm, as on map.html. */
+const BG=/[?&]bg=1/.test(location.search);if(BG)document.documentElement.classList.add("bg");
+const HOST=(()=>{try{if(parent!==window&&parent.LK&&parent.LK_STARS&&typeof parent.stageOf==="function")return parent}catch(e){}return null})();
+const SRC=HOST||window,STARS=SRC.LK_STARS;
+const ptById=id=>SRC.LK.points.find(p=>p.id===id);
+const ptTier=p=>p.ev==null?null:p.ev>=70?3:p.ev>=40?2:1;
+const ptDue=p=>p.ev!=null&&p.ev>=40&&p.next!=null&&p.next<0;
+const stage=s=>{if(HOST)return HOST.stageOf(s);const ts=s.pts.map(ptById).map(ptTier);if(ts.every(x=>x==null))return 0;if(ts.some(x=>x==null||x===1))return 1;return ts.every(x=>x===3)?3:2};
+const fading=s=>stage(s)>=2&&s.pts.map(ptById).some(ptDue);
+let GAME=true;try{GAME=localStorage.getItem("lk-game")!=="off"}catch(e){}
+const STN=GAME?["Glimmer","Protostar","Young star","Bright star"]:["Not started","Started","Secure","Exam-ready"];
+const nav=h=>{try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
+const C=PAL.chart,cv=document.getElementById("cv"),ctx=cv.getContext("2d"),tip=document.getElementById("tip");
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* --- geometry: the SAME arm centre-lines and star layout as map.html (traced from the painted galaxy, 1344 x 756 image pixels), so the chart and the painted map line up --- */
+const IW=1344,IH=756,CORE=[672,368];
+/* the sheet runs a little past the galaxy so arm-tip titles and the chart furniture fit inside the border */
+const SX=-90,SW=IW+180,SH=Math.round(SW*9/16),SY=-Math.round((SH-IH)/2),RES=2;
+/* ?ref=arms: plain ink arms on white at the painted galaxy's exact framing (1344 x 756): the shape reference given to Gemini */
+const REF=/[?&]ref=arms/.test(location.search);if(REF)document.documentElement.classList.add("bg");
+const TOPN=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"];
+const ARMS=[[[600,380],[520,350],[470,290],[450,220],[470,150],[520,90],[580,55]],[[640,340],[590,280],[580,210],[620,150],[700,110],[800,95],[900,100],[980,110]],[[680,330],[650,270],[700,210],[800,185],[900,190],[1000,220],[1090,270],[1170,340],[1210,430]],[[700,350],[730,290],[820,270],[920,300],[990,370],[1030,450],[1050,540],[1020,640]],[[690,380],[760,330],[840,350],[890,420],[910,500],[880,590],[820,660]],[[680,400],[760,390],[790,450],[780,530],[720,590],[620,620],[500,620],[400,600]],[[660,410],[720,440],[700,500],[620,530],[500,530],[380,500],[260,460],[170,400]],[[640,400],[560,410],[470,390],[380,330],[320,250],[310,170],[340,100],[390,60]]];
+function smooth(pts){const out=[];for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+ for(let t=0;t<1;t+=.05){const t2=t*t,t3=t2*t,f=(a,b,c,d)=>.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);out.push([f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])])}}out.push(pts[pts.length-1]);
+ const L=[0];for(let i=1;i<out.length;i++)L.push(L[i-1]+Math.hypot(out[i][0]-out[i-1][0],out[i][1]-out[i-1][1]));return{pts:out,L,len:L[L.length-1]}}
+function at(a,d){d=Math.max(0,Math.min(a.len,d));let i=1;while(i<a.L.length-1&&a.L[i]<d)i++;const u=(d-a.L[i-1])/(a.L[i]-a.L[i-1]||1),p=a.pts[i-1],q=a.pts[i];return[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,Math.atan2(q[1]-p[1],q[0]-p[0])]}
+const TOP=TOPN.map((n,i)=>{const A=smooth(ARMS[i]),ss=STARS.filter(s=>s.t===i+1),subs=new Set(ss.map(s=>s.sub)).size,start=A.len*.1,step=(A.len*.95-start)/(ss.length-1+(subs-1)*.6);let d=start,prev=null;
+ const nodes=ss.map((s,j)=>{if(prev&&s.sub!==prev)d+=step*.6;prev=s.sub;const [x,y,a]=at(A,d);const nd={s,x,y,a,d,j,ti:i};d+=step;return nd});
+ return{n,i,arm:A,nodes}});
+const NODES=TOP.flatMap(T=>T.nodes);
+
+/* --- state --- */
+const sig=()=>NODES.map(n=>stage(n.s)+(fading(n.s)?"f":"")).join("");
+function snap(){NODES.forEach(n=>{n.st=stage(n.s);n.fd=fading(n.s)});TOP.forEach(T=>{T.L=-1;T.nodes.forEach(n=>{if(n.st>=1)T.L=n.j});T.lit=T.nodes.filter(n=>n.st>=2).length})}
+
+/* --- layers the student can show or hide (remembered on this device) --- */
+const LAYERS=[["arms","Arms"],["stars","Stars"],["topics","Topics"],["names","Star names"],["spec","Spec points"]];
+let SHOW={arms:true,stars:true,topics:true,names:true,spec:false};try{Object.assign(SHOW,JSON.parse(localStorage.getItem("lk-chart-layers")||"{}"))}catch(e){}
+/* ?arms=1,3,8 draws only those arms (for demos and the rocket thread) */
+const ARMSET=(()=>{const m=location.search.match(/[?&]arms=([\d,]+)/);return m?new Set(m[1].split(",").map(Number)):null})();
+const lay=document.getElementById("lay");
+function paintLayers(){lay.innerHTML=LAYERS.map(([k,w])=>`<button type="button" data-k="${k}" aria-pressed="${!!SHOW[k]}" title="${SHOW[k]?"Hide":"Show"} ${w.toLowerCase()}"><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>${w}</button>`).join("")}
+lay.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;SHOW[k]=!SHOW[k];try{localStorage.setItem("lk-chart-layers",JSON.stringify(SHOW))}catch(e){}paintLayers();lay.querySelector(`[data-k="${k}"]`).focus();dirty=1});
+paintLayers();
+
+/* --- seeded randomness so the hand-drawn marks are the same every visit --- */
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gauss=r=>(r()+r()+r()+r()-2)/2;
+const mk=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
+
+/* --- the paper plate. If Gemini's plate (img/chart/plate.jpg) exists it is used; until then code draws a stand-in --- */
+const PLATE=mk(SW*RES,SH*RES),INK=mk(SW*RES,SH*RES);
+const toP=(g)=>{g.setTransform(RES,0,0,RES,-SX*RES,-SY*RES)};
+const PIMG=new Image();let plateImg=false;PIMG.onload=()=>{plateImg=true;bakePlate();dirty=1};PIMG.src="img/chart/plate.jpg";
+const AIMG=new Image();let armImg=false;AIMG.onload=()=>{armImg=true;bakeArms();dirty=1};AIMG.src="img/chart/arms.png";
+function bakePlate(){const g=PLATE.getContext("2d"),W2=SW*RES,H2=SH*RES;g.setTransform(1,0,0,1,0,0);
+ if(plateImg){g.drawImage(PIMG,0,0,W2,H2);return}
+ g.fillStyle=C.paper;g.fillRect(0,0,W2,H2);const r=rng(7);
+ /* foxing and tea stains */
+ g.globalCompositeOperation="multiply";
+ for(let i=0;i<70;i++){const x=r()*W2,y=r()*H2,R=(60+r()*320)*RES,q=g.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,C.paper2);q.addColorStop(1,C.paper);g.globalAlpha=.12+r()*.22;g.fillStyle=q;g.beginPath();g.arc(x,y,R,0,7);g.fill()}
+ /* darker, worn edges */
+ g.globalAlpha=.55;[[0,0,90*RES,0],[W2,0,W2-90*RES,0],[0,0,0,90*RES],[0,H2,0,H2-90*RES]].forEach(([x0,y0,x1,y1])=>{const q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,C.stain);q.addColorStop(1,C.paper);g.fillStyle=q;g.fillRect(0,0,W2,H2)});
+ g.globalCompositeOperation="source-over";
+ /* fibre grain */
+ const id=g.getImageData(0,0,W2,H2),d=id.data;for(let i=0;i<d.length;i+=4){const v=(r()-.5)*16;d[i]+=v;d[i+1]+=v;d[i+2]+=v}g.putImageData(id,0,0);
+ toP(g);
+ /* graticule: faint pencil grid, then the border with its scale */
+ g.strokeStyle=C.pencil;g.lineWidth=.6;g.globalAlpha=.28;for(let x=SX+60;x<SX+SW-40;x+=100){g.beginPath();g.moveTo(x,SY+34);g.lineTo(x,SY+SH-34);g.stroke()}for(let y=SY+50;y<SY+SH-40;y+=100){g.beginPath();g.moveTo(SX+34,y);g.lineTo(SX+SW-34,y);g.stroke()}
+ g.globalAlpha=.85;g.strokeStyle=C.ink;g.lineWidth=2.2;g.strokeRect(SX+22,SY+22,SW-44,SH-44);g.lineWidth=.8;g.strokeRect(SX+32,SY+32,SW-64,SH-64);
+ for(let x=SX+32;x<=SX+SW-32;x+=10){const t=(x-SX-32)%100===0?8:(x-SX-32)%50===0?6:3;[SY+32,SY+SH-32].forEach((y,k)=>{g.beginPath();g.moveTo(x,y);g.lineTo(x,y+(k?-t:t));g.stroke()})}
+ for(let y=SY+32;y<=SY+SH-32;y+=10){const t=(y-SY-32)%100===0?8:(y-SY-32)%50===0?6:3;[SX+32,SX+SW-32].forEach((x,k)=>{g.beginPath();g.moveTo(x,y);g.lineTo(x+(k?-t:t),y);g.stroke()})}
+ g.fillStyle=C.sepia;g.font=`italic 11px ${getComputedStyle(document.documentElement).getPropertyValue("--font-chart")}`;g.textAlign="center";
+ for(let i=0,x=SX+32;x<=SX+SW-32;x+=100,i++){g.fillText(`${(i*24/((SW-64)/100))|0}h`,x,SY+16)}
+ compass(g,SX+SW-150,SY+150,70);cartouche(g);g.globalAlpha=1;g.setTransform(1,0,0,1,0,0)}
+function compass(g,x,y,R){g.save();g.translate(x,y);g.strokeStyle=C.ink;g.fillStyle=C.ink;g.globalAlpha=.8;g.lineWidth=.9;
+ [R,R*.82,R*.3].forEach(r=>{g.beginPath();g.arc(0,0,r,0,7);g.stroke()});
+ for(let i=0;i<32;i++){const a=i*Math.PI/16,t=i%4?4:9;g.beginPath();g.moveTo(Math.cos(a)*R,Math.sin(a)*R);g.lineTo(Math.cos(a)*(R-t),Math.sin(a)*(R-t));g.stroke()}
+ for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,L=i%2?R*.55:R*.95,w=i%2?6:9;g.save();g.rotate(a);g.beginPath();g.moveTo(L,0);g.lineTo(0,-w);g.lineTo(0,w);g.closePath();g.globalAlpha=.85;g.stroke();g.beginPath();g.moveTo(L,0);g.lineTo(0,-w);g.lineTo(0,0);g.closePath();g.fill();g.restore()}
+ g.font=`15px ${getComputedStyle(document.documentElement).getPropertyValue("--font-chart-sc")}`;g.textAlign="center";g.globalAlpha=.9;g.fillText("N",0,-R-8);g.restore()}
+function cartouche(g){const x=SX+60,y=SY+SH-150,w=330,h=104,F=getComputedStyle(document.documentElement);g.save();g.globalAlpha=.9;g.strokeStyle=C.ink;g.lineWidth=1.6;
+ g.beginPath();g.roundRect(x,y,w,h,14);g.stroke();g.lineWidth=.7;g.beginPath();g.roundRect(x+6,y+6,w-12,h-12,10);g.stroke();
+ g.fillStyle=C.ink;g.textAlign="center";g.font=`26px ${F.getPropertyValue("--font-chart-sc")}`;g.fillText("The Physics Galaxy",x+w/2,y+44);
+ g.font=`italic 16px ${F.getPropertyValue("--font-chart")}`;g.fillStyle=C.sepia;g.fillText("as charted from Earth, before launch",x+w/2,y+70);
+ g.beginPath();g.moveTo(x+70,y+82);g.lineTo(x+w-70,y+82);g.strokeStyle=C.sepia;g.stroke();g.restore()}
+
+/* --- the arms. Pencil under-drawing for the whole arm (always there: every arm is open from day one);
+   ink drawn over it as far as the student has explored, so the chart is visibly inked in as they revise --- */
+function armEnd(T){return REF?1e9:T.L<0?0:T.nodes[T.L].d+22}
+function bakeArms(){const g=INK.getContext("2d");g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,INK.width,INK.height);toP(g);g.lineCap="round";
+ if(armImg&&!REF){armsFromImage(g);return}
+ const r=rng(11);
+ /* the core: a dense stippled bulge */
+ for(let i=0;i<2600;i++){const a=r()*7,rr=Math.abs(gauss(r))*95,x=CORE[0]+Math.cos(a)*rr*1.15,y=CORE[1]+Math.sin(a)*rr*.85;g.fillStyle=C.ink;g.globalAlpha=.18+.5*(1-rr/120);g.beginPath();g.arc(x,y,.5+r()*.8,0,7);g.fill()}
+ g.strokeStyle=C.ink;for(let k=0;k<5;k++){g.globalAlpha=.35;g.lineWidth=.7;g.beginPath();g.ellipse(CORE[0],CORE[1],28+k*11+r()*4,20+k*8+r()*3,-.25+r()*.1,0,7);g.stroke()}
+ TOP.forEach(T=>{if(ARMSET&&!ARMSET.has(T.i+1))return;const A=T.arm,end=armEnd(T),wid=d=>46-32*(d/A.len);
+  /* strands: several loose, slightly wandering pen lines */
+  for(let k=0;k<7;k++){const o=-1+2*k/6+(r()-.5)*.2,ph=r()*7,amp=.12+r()*.12;let prev=null;
+   for(let d=0;d<=A.len;d+=3){const [x,y,a]=at(A,d),w=wid(d),off=(o+Math.sin(d/38+ph)*amp)*w,px=x-Math.sin(a)*off,py=y+Math.cos(a)*off;
+    if(prev){const inked=d<=end;g.strokeStyle=inked?C.ink:C.pencil;g.globalAlpha=(inked?.55:.28)*(1-.5*Math.abs(o))*(1-.35*d/A.len);g.lineWidth=inked?.9:.7;g.beginPath();g.moveTo(prev[0],prev[1]);g.lineTo(px,py);g.stroke()}prev=[px,py]}}
+  /* stipple: star-dust dots, denser near the arm's spine */
+  const N=Math.round(A.len*5);for(let i=0;i<N;i++){const d=r()*A.len,[x,y,a]=at(A,d),off=gauss(r)*wid(d)*1.4,px=x-Math.sin(a)*off,py=y+Math.cos(a)*off,inked=d<=end;
+   g.fillStyle=inked?C.ink:C.pencil;g.globalAlpha=inked?.25+r()*.45:.12+r()*.2;g.beginPath();g.arc(px,py,inked?.4+r()*.9:.4+r()*.5,0,7);g.fill()}
+  /* hatching on the trailing edge, as engravers shade a curve */
+  for(let d=10;d<A.len;d+=9){const [x,y,a]=at(A,d),w=wid(d),nx=-Math.sin(a),ny=Math.cos(a),inked=d<=end,bx=x-nx*w*.9,by=y-ny*w*.9;
+   g.strokeStyle=inked?C.sepia:C.pencil;g.globalAlpha=inked?.16:.07;g.lineWidth=.5;g.beginPath();g.moveTo(bx,by);g.lineTo(bx-nx*w*.5+Math.cos(a)*5,by-ny*w*.5+Math.sin(a)*5);g.stroke()}});
+ g.globalAlpha=1;g.setTransform(1,0,0,1,0,0)}
+/* Gemini's arm sheet: ink on white, same framing as the plate. Each arm is cut out by its own centre-line so arms show and hide one by one;
+   the explored stretch is full ink, the rest a faint pencil ghost. */
+function armsFromImage(g){g.setTransform(1,0,0,1,0,0);const W2=INK.width,H2=INK.height,src=mk(W2,H2),s=src.getContext("2d");
+ /* white -> transparent, keep the ink */
+ s.drawImage(AIMG,-SX*RES,-SY*RES,IW*RES,IH*RES);const id=s.getImageData(0,0,W2,H2),d=id.data;for(let i=0;i<d.length;i+=4){const l=(d[i]+d[i+1]+d[i+2])/3;d[i+3]=Math.max(0,Math.min(255,(235-l)*1.6))}s.putImageData(id,0,0);
+ const cut=(fn)=>{const m=mk(W2,H2),q=m.getContext("2d");toP(q);q.lineCap="round";q.lineJoin="round";q.filter=`blur(${6*RES}px)`;fn(q);q.filter="none";q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation="source-in";q.drawImage(src,0,0);return m};
+ const stroke=(q,A,d0,d1,w)=>{q.strokeStyle="#000";q.lineWidth=w;q.beginPath();for(let d=d0;d<=d1;d+=4){const [x,y]=at(A,d);d===d0?q.moveTo(x,y):q.lineTo(x,y)}q.stroke()};
+ g.drawImage(cut(q=>{q.fillStyle="#000";q.beginPath();q.ellipse(CORE[0],CORE[1],120,95,0,0,7);q.fill()}),0,0);
+ TOP.forEach(T=>{if(ARMSET&&!ARMSET.has(T.i+1))return;const A=T.arm,end=armEnd(T);
+  g.globalAlpha=.3;g.drawImage(cut(q=>stroke(q,A,0,A.len,90)),0,0);
+  if(end>0){g.globalAlpha=1;g.drawImage(cut(q=>stroke(q,A,0,Math.min(A.len,end),90)),0,0)}});
+ g.globalAlpha=1}
+
+/* --- camera (as map.html) --- */
+let W=0,H=0,cam={x:IW/2,y:IH/2,s:1},goal={...cam},userMoved=false,dirty=1;
+const homeS=()=>Math.min(W/SW,H/SH)*1.02;
+function home(){goal={x:SX+SW/2,y:SY+SH/2,s:homeS()}}
+function resize(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);if(!userMoved){home();cam={...goal}}dirty=1}
+new ResizeObserver(resize).observe(cv);
+const SC=(x,y)=>[(x-cam.x)*cam.s+W/2,(y-cam.y)*cam.s+H/2];
+function clampCam(o){const hw=W/(2*o.s),hh=H/(2*o.s);o.x=SW*o.s>=W?Math.max(SX+hw,Math.min(SX+SW-hw,o.x)):SX+SW/2;o.y=SH*o.s>=H?Math.max(SY+hh,Math.min(SY+SH-hh,o.y)):SY+SH/2;return o}
+const clampS=s=>Math.max(homeS()*.9,Math.min(homeS()*4,s));
+
+/* --- labels: ink lettering with a paper halo, never overlapping --- */
+const FS=getComputedStyle(document.documentElement),FONT=FS.getPropertyValue("--font-chart").trim(),FONTSC=FS.getPropertyValue("--font-chart-sc").trim();let PLACED=[];
+const overlaps=(a,b,p=3)=>a[0]<b[0]+b[2]+p&&b[0]<a[0]+a[2]+p&&a[1]<b[1]+b[3]+p&&b[1]<a[1]+a[3]+p;
+function letter(lines,x,y,align,force){/* lines: [[text,font,colour]] */let w=0,h=0;lines.forEach(([t,f])=>{ctx.font=f;w=Math.max(w,ctx.measureText(t).width);h+=parseInt(f.match(/(\d+)px/)[1])*1.2});
+ let bx=align==="left"?x:align==="right"?x-w:x-w/2,by=y-h/2;const r=[bx,by,w,h];
+ /* star names keep a wider gap, so the whole chart stays readable and more names appear as you zoom in */
+ if(!force&&(bx<4||by<4||bx+w>W-70||by+h>H-70||PLACED.some(q=>overlaps(q,r,10))))return null;
+ if(force){r[0]=bx=Math.max(6,Math.min(W-w-70,bx));for(let t=0;t<8&&PLACED.some(q=>overlaps(q,r));t++)r[1]=by+=(by>H/2?-1:1)*(h*.6)}
+ PLACED.push(r);let yy=by;ctx.textAlign="left";ctx.textBaseline="top";ctx.lineJoin="round";
+ lines.forEach(([t,f,c])=>{ctx.font=f;const tx=align==="right"?bx+w-ctx.measureText(t).width:align==="left"?bx:bx+(w-ctx.measureText(t).width)/2;ctx.strokeStyle=C.halo;ctx.lineWidth=4;ctx.strokeText(t,tx,yy);ctx.fillStyle=c;ctx.fillText(t,tx,yy);yy+=parseInt(f.match(/(\d+)px/)[1])*1.2});ctx.textBaseline="alphabetic";return r}
+
+/* --- star marks, as on an old atlas: size and fill say the stage, never colour --- */
+function drawStar(n,x,y,k){const st=n.st;ctx.strokeStyle=C.ink;ctx.fillStyle=C.ink;
+ if(st===0){/* not started: a faint pencil ring, still clickable */ctx.globalAlpha=.55;ctx.strokeStyle=C.pencil;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,3.2*k,0,7);ctx.stroke();ctx.globalAlpha=1;return}
+ if(st===1){/* started: open ink circle with a centre dot */ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(x,y,4.2*k,0,7);ctx.stroke();ctx.beginPath();ctx.arc(x,y,1.2*k,0,7);ctx.fill();}
+ else if(st===2){/* secure: solid disc */ctx.beginPath();ctx.arc(x,y,4.6*k,0,7);ctx.fill()}
+ else{/* exam-ready: solid disc in a fine ring, with four short rays, all the same way round */ctx.beginPath();ctx.arc(x,y,5.4*k,0,7);ctx.fill();ctx.lineWidth=.9;ctx.beginPath();ctx.arc(x,y,8.6*k,0,7);ctx.stroke();
+  ctx.lineWidth=1.1;[[1,0],[0,1],[-1,0],[0,-1]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(x+a*10*k,y+b*10*k);ctx.lineTo(x+a*15*k,y+b*15*k);ctx.stroke()})}
+ if(n.fd){/* due for review: dashed ring and a small triangle (shape, not colour) */ctx.lineWidth=1.3;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(x,y,12*k,0,7);ctx.stroke();ctx.setLineDash([]);
+  const tx=x+12*k,ty=y-12*k,s=5;ctx.fillStyle=C.halo;ctx.beginPath();ctx.moveTo(tx,ty-s-1.5);ctx.lineTo(tx+s+1.5,ty+s);ctx.lineTo(tx-s-1.5,ty+s);ctx.closePath();ctx.fill();ctx.fillStyle=C.ink;ctx.beginPath();ctx.moveTo(tx,ty-s);ctx.lineTo(tx+s,ty+s*.8);ctx.lineTo(tx-s,ty+s*.8);ctx.closePath();ctx.fill();ctx.fillStyle=C.halo;ctx.fillRect(tx-.7,ty-2,1.4,2.8);ctx.fillRect(tx-.7,ty+1.6,1.4,1.2)}}
+/* the key: the chart explains its own symbols, as real charts do */
+function key(){const x=W-262,y=H-196;if(x<300||!SHOW.stars)return;ctx.save();ctx.globalAlpha=.96;ctx.fillStyle=C.paper;ctx.strokeStyle=C.ink;ctx.lineWidth=1.2;ctx.beginPath();ctx.roundRect(x,y,248,182,8);ctx.fill();ctx.stroke();
+ ctx.fillStyle=C.ink;ctx.font=`17px ${FONTSC}`;ctx.textAlign="left";ctx.fillText("Key",x+14,y+24);
+ [0,1,2,3].forEach((st,i)=>{drawStar({st,fd:false},x+30,y+48+i*28,.85);ctx.fillStyle=C.ink;ctx.font=`italic 16px ${FONT}`;ctx.fillText(STN[st],x+56,y+53+i*28)});
+ drawStar({st:2,fd:true},x+30,y+48+4*28+4,.7);ctx.fillStyle=C.ink;ctx.font=`italic 16px ${FONT}`;ctx.fillText(GAME?"Fading: due for review":"Needs review",x+56,y+53+4*28+4);ctx.restore()}
+
+function draw(){if(REF){ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);const s=W/IW;ctx.drawImage(INK,(-SX)*RES,(-SY)*RES,IW*RES,IH*RES,0,0,W,IH*s);return}
+ ctx.fillStyle=C.desk;ctx.fillRect(0,0,W,H);
+ const [ox,oy]=SC(SX,SY);ctx.save();ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=30;ctx.shadowOffsetY=8;ctx.drawImage(PLATE,ox,oy,SW*cam.s,SH*cam.s);ctx.restore();
+ ctx.imageSmoothingQuality="high";if(SHOW.arms){ctx.globalCompositeOperation="multiply";ctx.drawImage(INK,ox,oy,SW*cam.s,SH*cam.s);ctx.globalCompositeOperation="source-over"}
+ if(BG)return;
+ const z=cam.s/homeS(),k=Math.max(.9,Math.min(1.8,z*.95));
+ NODES.forEach(n=>{const [x,y]=SC(n.x,n.y);n.sx=x;n.sy=y;n.vis=SHOW.stars&&(!ARMSET||ARMSET.has(n.ti+1));if(n.vis)drawStar(n,x,y,k)});
+ PLACED=[];TOP.forEach(T=>{T.lab=null;if(!SHOW.topics||(ARMSET&&!ARMSET.has(T.i+1)))return;const tipn=T.nodes[T.nodes.length-1],[lx,ly]=SC(tipn.x,tipn.y),c=Math.cos(tipn.a),sn=Math.sin(tipn.a);
+  const lines=[[T.n,`${Math.round(22*Math.min(1.25,Math.max(1,z*.8)))}px ${FONTSC}`,C.ink]];if(SHOW.stars)lines.push([T.L<0?"not yet explored":`${T.lit} of ${T.nodes.length} lit`,`italic 15px ${FONT}`,C.sepia]);
+  T.lab=letter(lines,lx+c*26,ly+sn*26,c>.35?"left":c<-.35?"right":"center",true)});
+ NODES.forEach(n=>n.lab=null);
+ if(SHOW.stars&&(SHOW.names||SHOW.spec)){const cx=W/2,cy=H/2,fs=Math.round(15*Math.min(1.2,Math.max(1,z*.7)));
+  NODES.filter(n=>n.vis&&n.sx>-50&&n.sx<W+50&&n.sy>-50&&n.sy<H+50).sort((a,b)=>Math.hypot(a.sx-cx,a.sy-cy)-Math.hypot(b.sx-cx,b.sy-cy)).forEach(n=>{
+   const lines=[];if(SHOW.names)lines.push([n.s.n,`italic ${fs}px ${FONT}`,C.ink]);if(SHOW.spec)lines.push([n.s.pts.join(" · "),`700 ${Math.max(14,fs-2)}px ${FS.getPropertyValue("--font-body")}`,C.sepia]);
+   const nx=-Math.sin(n.a),ny=Math.cos(n.a);for(const sd of[n.j%2?1:-1,n.j%2?-1:1]){const r=letter(lines,n.sx+nx*16*sd*k,n.sy+ny*16*sd*k,nx*sd>0?"left":"right");if(r){n.lab=r;break}}})}
+ key()}
+
+/* --- frame loop: draw only when something changes (still by default) --- */
+function frame(){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}if(moving||dirty){draw();dirty=0}}
+let last="";function refresh(first){const s=sig();if(s===last&&!first)return;last=s;snap();bakeArms();dirty=1}
+bakePlate();refresh(true);if(!BG){setInterval(refresh,1500);addEventListener("focus",()=>refresh())}
+document.fonts&&document.fonts.ready.then(()=>{bakePlate();dirty=1});
+requestAnimationFrame(frame);
+
+/* --- interaction: drag to pan, wheel/pinch or buttons to zoom, click a star or a title to open it --- */
+function zoomAt(f,px=W/2,py=H/2){const wx=(px-W/2)/cam.s+cam.x,wy=(py-H/2)/cam.s+cam.y,ns=clampS(goal.s*f);goal={x:wx-(px-W/2)/ns,y:wy-(py-H/2)/ns,s:ns};userMoved=true}
+let drag=null;const ptrs=new Map();const dist=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,cx:goal.x,cy:goal.y,m:0,d0:ptrs.size===2?dist():0,s0:goal.s}});
+const inR=(r,x,y)=>r&&x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3];
+function hitTest(x,y){let best=null,bd=22;NODES.forEach(n=>{if(!n.vis)return;let d=Math.hypot(n.sx-x,n.sy-y);if(inR(n.lab,x,y))d=0;if(d<bd){bd=d;best=n}});if(best)return{star:best};
+ const tl=TOP.find(T=>inR(T.lab,x,y));return tl?{topic:tl}:null}
+const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
+cv.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+ if(drag){ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2&&drag.d0){goal.s=clampS(drag.s0*dist()/drag.d0);userMoved=true;return}
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=1;if(drag.m){goal.x=drag.cx-dx/cam.s;goal.y=drag.cy-dy/cam.s;clampCam(goal);cam.x=goal.x;cam.y=goal.y;userMoved=true;dirty=1;tip.style.display="none"}return}
+ const h=hitTest(x,y);cv.classList.toggle("hot",!!h);
+ if(h&&h.star){const n=h.star;tip.innerHTML=`<b>${esc(n.s.n)}</b><small>${STN[n.st]}${n.fd?(GAME?" · fading":" · needs review"):""}</small><ul>${n.s.pts.map(id=>{const p=ptById(id);return`<li><i>${id}</i>${esc(p?p.k:"")}</li>`}).join("")}</ul>`}
+ else if(h&&h.topic)tip.innerHTML=`<b>${h.topic.n}</b><small>Open this topic</small>`;
+ if(h){tip.style.display="block";const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(W-tw-8,x+16)+"px";tip.style.top=Math.max(8,Math.min(H-th-8,y-30))+"px"}else tip.style.display="none"});
+cv.addEventListener("pointerleave",()=>{tip.style.display="none"});
+cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m;drag=null;if(m||ptrs.size)return;const b=cv.getBoundingClientRect(),h=hitTest(e.clientX-b.left,e.clientY-b.top);if(!h)return;
+ if(h.star)nav("#star-"+h.star.s.id);else if(h.topic)nav("#realm-"+(h.topic.i+1))});
+cv.addEventListener("wheel",e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:.87,e.clientX-b.left,e.clientY-b.top)},{passive:false});
+document.getElementById("zin").onclick=()=>zoomAt(1.35);document.getElementById("zout").onclick=()=>zoomAt(1/1.35);
+document.getElementById("homeb").onclick=()=>{userMoved=false;home()};
+addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("button"))return;if(e.key==="+"||e.key==="=")zoomAt(1.25);else if(e.key==="-")zoomAt(.8);else if(e.key==="0"||e.key==="Escape"){userMoved=false;home()}});
+function focusHash(){const m=location.hash.match(/topic-(\d)/);if(!m)return;const T=TOP[+m[1]-1],n=T.nodes[Math.max(0,Math.min(T.nodes.length-1,T.L+1))];userMoved=true;goal={x:n.x,y:n.y,s:clampS(homeS()*2.2)}}
+addEventListener("hashchange",focusHash);setTimeout(focusHash,50);
+</script>
+</body></html>
