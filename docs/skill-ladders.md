@@ -32,12 +32,13 @@ Format: rung | what students do | error to spot | level.
 - 3.6 Brackets and minus signs (a = (v - u)/t) | subtracting before multiplying | Mk III
 
 ### 4 Prefixes and conversions (most Mk II practice: units are the top maths error)
-- 4.1 Prefixes G M k c m u n | milli read as mega | Mk I
+Spec lists no prefixes (unit lists use kg, cm). Question bank, 54 papers: k 136 parts, m (milli) 36, M 31, n 8 (all red-shift nm), G 2 (GHz), micro 0. So core = k, M, c, m; n and G at Mk III only; micro left out.
+- 4.1 Prefixes k, M, c, m | milli read as mega | Mk I
 - 4.2 Convert before substituting | grams in a kg equation | Mk I
 - 4.3 Time to seconds | hours x60 | Mk I
 - 4.4 Answer in the unit asked | J when kJ asked | Mk II
 - 4.5 Area and volume units | cm^3 to m^3 by /100 | Mk II
-- 4.6 C to K; oscilloscope ms/div to s | timebase left in ms | Mk III
+- 4.6 C to K; oscilloscope ms/div to s; rarer prefixes nm (red-shift), GHz | timebase left in ms | Mk III
 
 ### 5 Standard form
 - 5.1 Read and write | 3.2x10^-3 as 0.32 | Mk I
