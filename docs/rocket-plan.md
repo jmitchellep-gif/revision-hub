@@ -87,6 +87,31 @@ Each skill needs its own short question bank (to be written from scratch), using
 
 **Story mode off.** No rocket and no blur: the plain map is always sharp.
 
+## After launch: upgrades and destinations
+
+**Skills keep growing (John, 16 Dec: not one-and-done).** Each part has three marks: **Mk I** when its skill reaches Young (builds the part; all 14 needed for launch), **Mk II** at Bright, **Mk III** at Bright on the hardest exam-style questions. The part card's finish goes silver, then rainbow foil, then gold, matching the album.
+
+**Two acts.** Act 1 is the real rocket, all true physics. Act 2 is the propulsion ladder below, which goes past today's technology; every part carries an honest badge (Real, Theoretical or Science fiction) and a one-line "what real physics says" note.
+
+**Propulsion ladder and destinations (agreed by John, 16 Dec).** Upgrades never gate revision. Each one opens one set location in our galaxy (or beyond), and every destination is a short piece of the Astrophysics topic with a real telescope image.
+
+| Drive | Honest badge | Earned by (draft) | Destination | Physics there (4PH1) |
+| --- | --- | --- | --- | --- |
+| Chemical rocket | Real | Launch (all 14 parts at Mk I) | Arrival in the galaxy: the sharp view |  |
+| Ion drive | Real (the Dawn probe used one) | Maths skills at Mk II | Outer arms: star nurseries and dying stars | Life cycle of stars |
+| Solar sail | Real (Japan's IKAROS flew one) | Data and graphs skills at Mk II | Galactic core: the central black hole with stars racing round it | Orbits, v = 2πr/T |
+| Fusion drive | Theoretical | Exam and practical skills at Mk II | Large Magellanic Cloud: Supernova 1987A | How massive stars end |
+| Warp drive | Science fiction | All skills at Mk III | Andromeda, moving towards us so its light is blue-shifted | Red-shift and the Big Bang |
+
+**A visit takes about a minute:** a real image, two or three lines of physics, and one optional question that counts as evidence for the matching Astrophysics star. Then back to revision. It is not a free-roaming side game.
+
+**Also proposed, awaiting John:**
+
+- The observatory (Home) starts shabby and restores as skills grow: Maths restores the telescope mount and clockwork drive, Data and graphs the chart table, Exam and practical the instrument cabinet and lab bench (Mk I tidied, Mk II restored, Mk III gleaming). The Home page thread has been warned it may need several room states.
+- Before launch the ground telescope view sharpens a little with skills, ending with adaptive optics (a real laser guide star that cancels air blur).
+- If a 15th skill, Precise language, is added, split the solar panel and radio dish into two parts; Precise language builds the radio dish.
+- Tools (calculator, equations, specification) stay free from day one: students have them in the exam.
+
 ## Image set and ChatGPT prompts
 
 **Status (15 Dec, John said go ahead with Gemini):** all 11 images are made, in this order, in one Gemini chat called "Rocket Cutaway Render" (each later image built on the first for consistency). They are not saved to the project yet, because each Gemini download needs John to click Save in the Claude app. Once saved, the three sheets get cut into single part images.
