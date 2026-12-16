@@ -51,8 +51,8 @@ HK.LK_SIMS=window.LK.sims;
 /* optional guide: the observatory's own voice, story mode only. It says why, and hands over to the next step. */
 let GUIDE=true;try{GUIDE=localStorage.getItem("lk-guide")!=="off"}catch(e){}if(/[?&]guide=off/.test(location.search))GUIDE=false;
 const EMB=`<svg width="30" height="30" viewBox="0 0 30 30"><ellipse cx="15" cy="15" rx="13" ry="5" fill="none" stroke="var(--info)" stroke-width="1.2" opacity=".7" transform="rotate(-20 15 15)"/><circle cx="15" cy="15" r="5" style="fill:var(--st-bright)"/><circle cx="26" cy="11" r="1.8" style="fill:var(--info)"/></svg>`;
-const SAY={1:"Your fix on Refraction has had a day to settle. A quick check shows if it stuck, and relights the star if it did.",
- 2:"Alpha, beta and gamma is starting to fade. It's been six weeks, so a short review now will bring it back for another month.",
+const SAY={1:"Your fix lit Refraction up. It faded overnight, as new fixes do. One Star check keeps it lit.",
+ 2:"Alpha, beta and gamma is starting to fade. It's been six weeks, so a Star check now will bring it back for another month.",
  3:"You rated I-V graphs a 4, but your last quiz said 36%. Three questions will show which one is right.",
  4:"Gradients keep catching you out on graphs. Let's work one through together, then you try the next on your own.",
  5:"Your class has just covered three Energy ideas. Rate them while they're fresh, so I know where to start.",

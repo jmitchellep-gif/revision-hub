@@ -49,11 +49,11 @@ function stIcon(k,sz=22,fade=false){const c=sz/2,v=["glimmer","proto","young","b
 /* ---- the next-step queue: the six priority rules applied to this student (made-up) ---- */
 const STEPS=[
  {rule:1,t:3,star:"S28",art:"img/disc/ringed-planet.png",mins:5,kind:"Star check",
-  story:["Relight Refraction","Your fix is done. This check can relight the star."],plain:["Check Refraction and refractive index","Your fix is done. This check shows it has stuck."],
-  why:"You fixed it on Sun 13 Dec. A check today, a day later, shows it has stuck.",btn:"Start the check",res:"4 of 4 correct",resS:"Refraction relit",resP:"Refraction secure again"},
- {rule:2,t:7,star:"S52",art:"img/disc/supernova-remnant.png",mins:6,kind:"Quick quiz",
+  story:["Relight Refraction","Your fix lit it up. One Star check today keeps it lit."],plain:["Check Refraction and refractive index","Your fix worked. One check today makes it secure."],
+  why:"You fixed it on Sun 13 Dec and it lit up, then faded overnight, as fresh fixes do. A Star check today keeps it lit.",btn:"Start the check",res:"4 of 4 correct",resS:"Refraction relit",resP:"Refraction secure again"},
+ {rule:2,t:7,star:"S52",art:"img/disc/supernova-remnant.png",mins:6,kind:"Star check",
   story:["Rescue Alpha, beta and gamma","This star is fading."],plain:["Review Alpha, beta and gamma","Due for review."],
-  why:"Last checked Mon 2 Nov. It was due on Fri 11 Dec, so it's starting to slip.",btn:"Start the review",res:"5 of 6 correct",resS:"Alpha, beta and gamma rescued",resP:"Alpha, beta and gamma reviewed"},
+  why:"Last checked Mon 2 Nov. It was due on Fri 11 Dec, so it's starting to slip.",btn:"Start the check",res:"5 of 6 correct",resS:"Alpha, beta and gamma rescued",resP:"Alpha, beta and gamma reviewed"},
  {rule:3,t:2,star:"S16",art:"img/disc/storm-planet.png",mins:3,kind:"Rating check",
   story:["Check your rating: I-V graphs","3 questions."],plain:["Check your rating: I-V graphs","3 questions."],
   why:"You rated it 4 on Mon 30 Nov, but your last quiz was 36%.",btn:"Check it",res:"2 of 3 correct",resS:"Rating updated to 3",resP:"Rating updated to 3"},
