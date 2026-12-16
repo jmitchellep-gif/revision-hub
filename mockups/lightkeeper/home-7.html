@@ -20,13 +20,13 @@ body{background:#07060a}
 .hot.win{border-radius:50%}.hot.win .hl{bottom:auto;top:66%}
 .hot.win:hover,.hot.win:focus-visible{box-shadow:0 0 0 4px rgba(245,179,1,.6),0 0 80px rgba(120,170,255,.35)}
 /* plinths: one per topic */
-.pl{position:absolute;width:84px;height:196px;border-radius:14px}
-.pl .glow{position:absolute;left:50%;top:44px;width:60px;height:60px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen}
-.pl .obj{position:absolute;left:50%;top:40px;width:54px;height:54px;transform:translate(-50%,-50%);object-fit:contain;mix-blend-mode:screen;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,220,150,.5))}
-.pl .plq{position:absolute;left:50%;top:128px;transform:translateX(-50%);min-width:70px;max-width:96px;padding:3px 5px 4px;border-radius:6px;background:linear-gradient(180deg,#d8b46a,#a9803d);color:#1c1206;text-align:center;font:800 12.5px/1.1 var(--font-head);box-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none}
-.pl .plq small{display:block;font:800 17px/1.05 var(--font-head)}
+.pl{position:absolute;width:84px;border-radius:14px}
+.pl .glow{position:absolute;left:50%;top:46px;width:60px;height:60px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen}
+.pl .obj{position:absolute;left:50%;top:44px;width:54px;height:54px;transform:translate(-50%,-50%) scale(var(--s));object-fit:contain;mix-blend-mode:screen;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,220,150,.5))}
+.pl .plq{position:absolute;left:50%;top:var(--mid);transform:translate(-50%,-50%) scale(var(--s));transform-origin:50% 50%;min-width:58px;max-width:92px;padding:3px 7px 3px;border-radius:4px;background:linear-gradient(180deg,#e3c37a 0%,#b88d44 55%,#9c7434 100%);color:#24170a;text-align:center;font:800 11.5px/1.1 var(--font-head);box-shadow:0 1px 0 rgba(255,240,200,.5) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 3px 6px rgba(0,0,0,.65);pointer-events:none;white-space:nowrap}
+.pl .plq small{display:block;font:800 15px/1.05 var(--font-head)}
 .pl .plq .fd{font:800 13px var(--font-head);color:#7a3000}
-.pl .ticks{position:absolute;left:50%;top:84px;transform:translateX(-50%);display:flex;gap:2px;pointer-events:none}
+.pl .ticks{position:absolute;left:50%;top:calc(var(--cap) + 2px);transform:translateX(-50%) scale(var(--s));transform-origin:50% 0;display:flex;gap:2px;pointer-events:none}.pl .ticks.t2{top:calc(var(--cap) + 11px)}
 .pl .ticks i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
 .plain .room{display:none}
 .ui{position:relative;z-index:2;height:calc(100vh - var(--nav));display:grid;grid-template-columns:var(--lw,360px) minmax(0,1fr);grid-template-rows:56px minmax(0,1fr) auto;gap:0 14px;padding:0 0 12px 16px;pointer-events:none}
@@ -108,7 +108,10 @@ body{background:#07060a}
 <script>
 {
 const {esc,ic}=HK;
-const PX=[313,409,513,618,727,832,936,1030];           /* plinth centres in the room image */
+const PX=[314,409,513,618,726,832,936,1030];           /* plinth centres in the room image */
+/* each plinth's own geometry in the room image (the arc brings the outer ones nearer, lower and larger):
+   cap = top of the marble capital, mid = middle of the shaft (where the plaque hangs), bot = foot of the base, s = perspective scale */
+const PG=[[505,562,638,1.18],[497,553,618,1.09],[492,546,604,1.03],[490,543,597,1],[490,543,597,1],[492,546,604,1.03],[497,553,618,1.09],[505,562,638,1.18]];
 const ART=["hammer-feather","tesla-coil","galileo-telescope","heat-shield","depth-gauge","lodestone-compass","curie-notebook","golden-record"];
 let S=1,X=0;
 function fit(){const r=document.querySelector(".room"),W=r.clientWidth,H=r.clientHeight,lw=W<1300?330:Math.min(380,W*.26);
@@ -118,9 +121,9 @@ function fit(){const r=document.querySelector(".room"),W=r.clientWidth,H=r.clien
  /* the strip sits on the floor between the left column and the lectern */
  const sx=Math.max(0,X+262*S-lw-30),ex=X+1050*S-lw-30;ui.style.setProperty("--sx",sx+"px");ui.style.setProperty("--sw",Math.max(420,ex-sx)+"px")}
 function plinths(){document.getElementById("plinths").innerHTML=HK.TOPICS.map((t,i)=>{const f=t.total?t.lit/t.total:0,full=t.lit===t.total&&t.total>0,fd=t.stars.filter(s=>s.fading).length;
- return `<button class="hot pl" data-door="topic" data-t="${t.i}" style="left:${PX[i]-42}px;top:418px" aria-label="${esc(t.n)}: ${t.lit} of ${t.total} lit">
+ return `<button class="hot pl" data-door="topic" data-t="${t.i}" style="left:${PX[i]-42}px;top:418px;height:${PG[i][2]-418}px;--s:${PG[i][3]};--cap:${PG[i][0]-418}px;--mid:${PG[i][1]-418}px" aria-label="${esc(t.n)}: ${t.lit} of ${t.total} lit">
   ${full?`<img class="obj" src="img/artefacts/${ART[i]}.png" alt="">`:f?`<span class="glow" style="background:radial-gradient(circle,${t.hue} 0%,transparent 70%);opacity:${(.25+.75*f).toFixed(2)};transform:translate(-50%,-50%) scale(${(.5+.6*f).toFixed(2)})"></span>`:""}
-  <span class="ticks">${t.stars.map(s=>`<i style="${s.stage>=2?`background:${s.fading?"var(--fade)":t.hue}`:""}"></i>`).join("").replace(/(<i[^>]*><\/i>){7}/,m=>m+"</span><span class=\"ticks\" style=\"top:93px\">")}</span>
+  <span class="ticks">${t.stars.map(s=>`<i style="${s.stage>=2?`background:${s.fading?"var(--fade)":t.hue}`:""}"></i>`).join("").replace(/(<i[^>]*><\/i>){7}/,m=>m+"</span><span class=\"ticks t2\">")}</span>
   <span class="plq">${esc(t.short==="Radioactivity"?"Radioactivity":t.short)}<small>${t.fog?"—":t.lit+"/"+t.total}${fd?`<span class="fd"> ⚠${fd}</span>`:""}</small></span>
   <span class="hl">${esc(t.n)} · ${t.fog?"not started":t.lit+" of "+t.total+" lit"}${full?" · artefact earned":""}</span></button>`}).join("")}
 let TAB="progress";try{TAB=localStorage.getItem("lk-home7-tab")||TAB}catch(e){}
