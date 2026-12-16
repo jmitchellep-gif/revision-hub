@@ -98,6 +98,8 @@ table.map{width:100%;border-collapse:separate;border-spacing:0;background:var(--
 .map td .s{display:block;font-size:var(--fs-cap);color:var(--mut)}
 .map td a{color:var(--ink);font-weight:700;text-decoration:none}
 .map td a:hover{text-decoration:underline}
+.map td .pt{margin-top:4px;line-height:1.35}
+.map td .pt b{color:var(--dim);margin-right:4px}
 .map tr.review td{background:rgba(255,255,255,.03)}
 .bs{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-size:var(--fs-cap);white-space:nowrap}
 .bs svg{width:16px;height:16px}
@@ -172,12 +174,12 @@ function bs(kind, word){ return '<span class="bs ' + kind + '">' + ic(kind) + wo
 
 function renderMap(){
   var rows = S.map(function(s){
-    return '<tr><td><a href="#' + s.id + '">' + esc(s.name) + '</a><span class="s">' + s.id + ' · ' + s.pts.map(function(p){ return p.id; }).join(', ') + '</span></td>' +
+    return '<tr><td><a href="#' + s.id + '">' + esc(s.name) + '</a><span class="s">' + s.id + '</span>' + s.pts.map(function(p){ return '<span class="s pt"><b>' + p.id + '</b> ' + esc(p.k) + '</span>'; }).join('') + '</td>' +
       '<td><span class="n">' + s.pts.length + '</span><span class="s">key idea cards</span>' + bs("todo", "To write") + '</td>' +
       '<td><span class="n">' + s.check.questions + '</span><span class="s">questions, ' + s.check.versions + ' versions</span>' + bs("ready", "Written") + '</td>' +
       '<td><span class="n">' + s.spot + '</span><span class="s">in the Star check pool</span>' + bs("part", "Practice set to write") + '</td>' +
       '<td><span class="n">' + s.exam.parts + '</span><span class="s">parts, ' + s.exam.marks + ' marks · ' + s.exam.auto + ' auto-marked</span>' + bs("part", "Marking screen to build") + '</td>' +
-      '<td><span class="n" style="font-size:17px">' + esc(s.lab.name) + '</span><span class="s">Radioactivity Lab</span>' + bs("part", "Link to section to add") + '</td></tr>';
+      '<td>' + s.lab.map(function(l){ return '<span class="n" style="font-size:17px;display:block;margin-bottom:4px">' + esc(l.name) + '</span>'; }).join("") + '<span class="s">Radioactivity Lab</span>' + bs("part", "Link to section to add") + '</td></tr>';
   }).join("");
   var tot = S.reduce(function(a, s){ a.q += s.check.questions; a.v += s.check.versions; a.sp += s.spot; a.p += s.exam.parts; a.m += s.exam.marks; return a; }, {q: 0, v: 0, sp: 0, p: 0, m: 0});
   rows += '<tr class="review"><td><b>Topic review</b><span class="s">Whole topic, timed</span></td><td></td>' +
@@ -187,13 +189,13 @@ function renderMap(){
     '<div class="headrow"><div class="grow"><h1 class="title">Radioactivity, star by star</h1>' +
     '<p class="intro">Each star has five parts: Learn, the lab, a Star check, Spot the error and real exam questions. ' + tot.q + ' Star check questions (' + tot.v + ' versions), ' + tot.sp + ' Spot the error items and ' + tot.p + ' released exam parts (' + tot.m + ' marks) are in place.</p></div></div>' +
     '<div class="legend">' + bs("ready", "Ready") + bs("part", "Content ready, screen or link to build") + bs("todo", "To write or build") + '</div>' +
-    '<table class="map"><thead><tr><th>Star</th><th>Learn</th><th>Star check</th><th>Spot the error</th><th>Exam questions</th><th>Lab</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    '<table class="map"><thead><tr><th style="width:34%">Star and spec points</th><th>Learn</th><th>Star check</th><th>Spot the error</th><th>Exam questions</th><th>Lab</th></tr></thead><tbody>' + rows + '</tbody></table>';
 }
 
 var LEVELS = ["Not learnt yet", "Seen it but can't do it yet", "Can do it with notes or help", "Can do it from memory", "Exam-ready"];
 function nextStep(s){
   var d = DEMO[s.id];
-  if (d.state === "rescue") return {why: "Last Star check: 5 of 10. Most slips were on " + d.miss + ".", btn: "Fix it in the lab", note: "Opens " + s.lab.name + " in Learn mode, then a Star check.", or: ["Read the key idea card", "Spot the error"]};
+  if (d.state === "rescue") return {why: "Last Star check: 5 of 10. Most slips were on " + d.miss + ".", btn: "Fix it in the lab", note: "Opens " + s.lab[0].name + " in Learn mode, then a Star check.", or: ["Read the key idea card", "Spot the error"]};
   if (d.state === "fading") return {why: "This star is fading. A short Star check keeps it bright.", btn: "Start Star check", note: "5 questions", or: ["Learn first", "Try an exam question"]};
   if (d.state === "lit") return {why: "Lit and steady. Next look on " + d.due + ". Push it further with a real exam question.", btn: "Try an exam question", note: s.exam.parts + " to choose from", or: ["Spot the error", "Open the lab"]};
   return {why: "Not lit yet. A first Star check shows where you are.", btn: "Start Star check", note: "10 questions", or: ["Learn first", "Open the lab"]};
@@ -218,10 +220,10 @@ function renderStar(id){
     '<div class="grid">' +
       '<section class="box learn"><h2>' + ic("book") + 'Learn' + bs("todo", "To write") + '</h2><p>One key idea card per spec point, with a worked example and a common mistake.</p>' + ki +
         '<div class="acts"><button class="btn" data-todo="Learn">Open Learn</button></div></section>' +
-      '<section class="box"><h2>' + ic("flask") + 'Radioactivity Lab' + bs("part", "Link to add") + '</h2><p><b style="color:var(--ink)">' + esc(s.lab.name) + '.</b> ' + esc(s.lab.does) + '</p>' +
+      '<section class="box"><h2>' + ic("flask") + 'Radioactivity Lab' + bs("part", "Link to add") + '</h2>' + s.lab.map(function(l){ return '<p><b style="color:var(--ink)">' + esc(l.name) + '.</b> ' + esc(l.does) + '</p>'; }).join("") +
         '<div class="modes"><span class="chip">Explore</span><span class="chip">Learn</span><span class="chip">Check</span></div>' +
         '<p>The lab\'s own Check questions count as evidence for this star.</p>' +
-        '<div class="acts"><button class="btn" data-todo="Open the lab at ' + esc(s.lab.name) + '">Open in the lab</button></div></section>' +
+        '<div class="acts"><button class="btn" data-todo="Open the lab at ' + esc(s.lab[0].name) + '">Open in the lab</button></div></section>' +
       '<section class="box"><h2>' + ic("check") + 'Star check' + bs("ready", "Ready") + '</h2>' +
         '<div class="stats"><div class="stat"><b>' + s.check.questions + '</b><span>different questions</span></div><div class="stat"><b>' + s.check.versions + '</b><span>with number versions</span></div><div class="stat"><b>10</b><span>first time, 4 to 6 after</span></div></div>' +
         '<p>' + esc(tlist) + '. Pass: 70% and every point right at least once.</p>' +

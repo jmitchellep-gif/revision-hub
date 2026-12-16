@@ -20,7 +20,8 @@ POINTS = {m.group(1): {"k": m.group(2), "m": m.group(3)}
 # Radioactivity Lab v19 sections (sim ids inside the lab). Best match per star; John to confirm.
 LAB = {
     "S51": ("atom", "Atom", "Build nuclei and isotopes; read the nuclear symbol."),
-    "S52": ("geiger", "Penetration", "Fire alpha, beta and gamma at paper, aluminium and lead."),
+    "S52": [("equation", "Decay", "See what alpha, beta and gamma are as they leave an unstable nucleus."),
+            ("geiger", "Penetration", "Fire alpha, beta and gamma at paper, aluminium and lead (the practical).")],
     "S53": ("equation", "Decay", "Watch a nucleus decay and balance its equation."),
     "S54": ("geiger", "Penetration", "Switch between the Geiger-Müller tube and film; measure background."),
     "S55": ("decay", "Half-life", "Watch a sample decay, plot the curve and read off the half-life."),
@@ -73,7 +74,7 @@ for s in STARS:
         "spot": b["spot"],
         "exam": {"parts": len(parts), "marks": sum(p["marks"] for p in parts), "auto": sum(p["auto"] for p in parts),
                  "nofig": sum(not p["fig"] for p in parts), "papers": len({p["paper"] for p in parts}), "list": parts},
-        "lab": {"sim": LAB[sid][0], "name": LAB[sid][1], "does": LAB[sid][2]},
+        "lab": [{"sim": l[0], "name": l[1], "does": l[2]} for l in (LAB[sid] if isinstance(LAB[sid], list) else [LAB[sid]])],
     })
 
 os.makedirs(P("mockups/lightkeeper/topic"), exist_ok=True)
@@ -81,4 +82,4 @@ with open(P("mockups/lightkeeper/topic/radioactivity-stars.js"), "w", encoding="
     f.write("/* What each Radioactivity star contains. Made by tools/topic/gen_radioactivity_stars.py; do not edit by hand. */\n")
     f.write("window.COSMOS_TOPIC=" + json.dumps({"topic": "Radioactivity", "stars": out}, ensure_ascii=False) + ";\n")
 for s in out:
-    print(s["id"], s["name"], s["check"]["questions"], s["check"]["versions"], s["spot"], s["exam"]["parts"], s["exam"]["marks"], s["exam"]["auto"], s["lab"]["name"])
+    print(s["id"], s["name"], s["check"]["questions"], s["check"]["versions"], s["spot"], s["exam"]["parts"], s["exam"]["marks"], s["exam"]["auto"], " + ".join(l["name"] for l in s["lab"]))
