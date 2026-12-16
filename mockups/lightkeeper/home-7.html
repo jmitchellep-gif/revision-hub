@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home idea 7: The observatory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css">
+<style>
+body{overflow:hidden;background:var(--bg)}
+body{background:#07060a}
+.lcol .nx-k .tag{font-size:12px;letter-spacing:.04em}
+.hello{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:1400px){.hello span{display:none}}
+.room{position:fixed;left:0;top:var(--nav);width:100vw;height:calc(100vh - var(--nav));overflow:hidden;z-index:0;background:#0a0807}
+.stage{position:absolute;left:0;top:0;width:1344px;height:756px;transform-origin:0 0}
+.stage .sky{position:absolute;left:250px;top:-130px;width:844px;height:530px;border:0;pointer-events:none;clip-path:ellipse(415px 255px at 422px 265px)}
+.stage img.rm{position:absolute;inset:0;width:1344px;height:756px;pointer-events:none;user-select:none}
+.stage::before{content:"";position:absolute;right:100%;top:0;bottom:0;width:600px;background:linear-gradient(90deg,#0a0807,#1a120c)}
+.hot{position:absolute;border:0;background:none;cursor:pointer;border-radius:18px;padding:0;color:#fff;font-size:18px}
+.hl{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;padding:7px 14px;border-radius:10px;background:rgba(6,9,24,.92);border:1px solid rgba(245,179,1,.55);font:800 19px var(--font-head);opacity:0;transition:opacity .15s;pointer-events:none;z-index:3}
+.hot:hover,.hot:focus-visible{box-shadow:0 0 0 3px rgba(245,179,1,.8),0 0 40px rgba(245,179,1,.35);outline:0}
+.hot:hover .lbl,.hot:focus-visible .hl{opacity:1}
+.hot.win{border-radius:50%}.hot.win .hl{bottom:auto;top:66%}
+.hot.win:hover,.hot.win:focus-visible{box-shadow:0 0 0 4px rgba(245,179,1,.6),0 0 80px rgba(120,170,255,.35)}
+/* plinths: one per topic */
+.pl{position:absolute;width:84px;height:196px;border-radius:14px}
+.pl .glow{position:absolute;left:50%;top:44px;width:60px;height:60px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen}
+.pl .obj{position:absolute;left:50%;top:40px;width:54px;height:54px;transform:translate(-50%,-50%);object-fit:contain;mix-blend-mode:screen;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,220,150,.5))}
+.pl .plq{position:absolute;left:50%;top:128px;transform:translateX(-50%);min-width:70px;max-width:96px;padding:3px 5px 4px;border-radius:6px;background:linear-gradient(180deg,#d8b46a,#a9803d);color:#1c1206;text-align:center;font:800 12.5px/1.1 var(--font-head);box-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none}
+.pl .plq small{display:block;font:800 17px/1.05 var(--font-head)}
+.pl .plq .fd{font:800 13px var(--font-head);color:#7a3000}
+.pl .ticks{position:absolute;left:50%;top:84px;transform:translateX(-50%);display:flex;gap:2px;pointer-events:none}
+.pl .ticks i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.plain .room{display:none}
+.ui{position:relative;z-index:2;height:calc(100vh - var(--nav));display:grid;grid-template-columns:var(--lw,360px) minmax(0,1fr);grid-template-rows:56px minmax(0,1fr) auto;gap:0 14px;padding:0 0 12px 16px;pointer-events:none}
+.ui>*{pointer-events:auto}
+.top6{grid-column:1/3;background:linear-gradient(180deg,rgba(6,5,10,.85),rgba(6,5,10,0));margin-left:-16px;padding:0 18px}
+.lcol{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;gap:10px;min-height:0;padding-bottom:0}
+.lcol .nx,.strip7,.chip7,.ppan{background:rgba(12,9,8,.9);border:1px solid rgba(214,170,90,.5);box-shadow:0 16px 40px rgba(0,0,0,.5);backdrop-filter:blur(6px)}
+.lcol .nx{border-radius:20px;padding:16px 18px}
+.lcol .nx-t{font-size:1.75rem;margin:4px 0 8px;line-height:1.1}
+.lcol .nx-a{flex-wrap:wrap;margin-top:12px;gap:8px}
+.lcol .nx-a .btn{flex:1 1 100%;justify-content:center}
+.lcol .nx-a .or-btn{flex:1 1 100%;max-width:none;min-height:48px}
+.lcol h3{font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:#d9c3a0;margin:4px 0 0 4px;text-shadow:0 1px 3px #000}
+.chip7{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:14px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;line-height:1.2}
+.chip7:hover{border-color:rgba(245,179,1,.85)}
+.chip7 .grow{min-width:0}.chip7 .cap2{display:block;font-weight:600}
+.strip7{grid-column:2;grid-row:3;justify-self:start;width:var(--sw,640px);margin-left:var(--sx,0px);border-radius:18px;padding:8px 12px 10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+.tabs7{display:flex;flex-direction:column;gap:3px}
+.tabs7 button{min-height:30px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--mut);font:800 13px var(--font-head);cursor:pointer;text-align:left}
+.tabs7 button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.tabs7 button[aria-selected=true]{background:var(--sel);color:#fff}
+.srow{display:flex;align-items:center;gap:10px;min-width:0;height:100%}
+.st7{display:flex;flex-direction:column;min-width:0}
+.st7 b{font:800 22px/1 var(--font-head)}.st7 b small{font-size:13px;color:var(--mut)}
+.st7 span{font-size:12px;font-weight:700;white-space:nowrap}.st7 i{font-style:normal;font-size:11px;color:var(--mut);white-space:nowrap}
+.sep{width:1px;align-self:stretch;background:var(--edge)}
+.cf{display:flex;flex-direction:column;gap:3px;min-width:230px;flex:1;font-size:12px}
+.cf a{display:grid;grid-template-columns:auto 10px auto minmax(40px,1fr) auto;gap:6px;align-items:center;color:inherit;text-decoration:none;white-space:nowrap}
+.cf .lab{font:800 10px var(--font-head);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.cf .dot{width:9px;height:9px;border-radius:50%}.cf .cbar{width:auto!important;height:8px}.cf .n{color:var(--mut)}
+.dials{display:flex;gap:4px;align-items:flex-end}
+.dials>div{text-align:center;font-size:10.5px;color:var(--mut);line-height:1.1;width:44px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.spk{flex:1;min-width:90px;height:52px}
+.skb{display:flex;gap:10px;flex:1;min-width:0}
+.skb>div{flex:1;min-width:0;font-size:11.5px;color:var(--mut)}.skb b{display:block;color:var(--ink);font-size:13px}
+.ppan{grid-column:2;grid-row:2;align-self:start;margin-top:10px;max-width:520px;border-radius:18px;padding:12px 14px;display:none}
+.plain .ppan{display:block}
+.plain .lcol .nx,.plain .strip7,.plain .chip7,.plain .ppan{background:var(--panel);border-color:var(--edge)}
+/* full galaxy */
+.gview{position:fixed;inset:var(--nav) 0 0 0;z-index:40;background:#000;clip-path:ellipse(30% 26% at 55% 18%);opacity:0;pointer-events:none;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s}
+.gview.open{clip-path:ellipse(100% 100% at 50% 50%);opacity:1;pointer-events:auto}
+.gview iframe{width:100%;height:100%;border:0}
+.gview .back,.cview7 .back{position:absolute;left:18px;top:14px;z-index:2}
+@media (prefers-reduced-motion:reduce){.gview{transition:none}}
+/* collection */
+.cview7{position:fixed;inset:var(--nav) 0 0 0;z-index:40;display:none;background:radial-gradient(ellipse at 50% 0%,#3a2618,#140c08 70%);padding:66px 40px 22px}
+.cview7.open{display:flex;flex-direction:column;gap:12px}
+.cview7 h2{position:absolute;left:50%;top:16px;transform:translateX(-50%);margin:0;font-size:1.5rem}
+.cview7 .cnt{position:absolute;right:24px;top:22px;color:#d9c3a0;font-weight:700;font-size:14px}
+.shelf7{flex:1;min-height:0;display:flex;flex-direction:column}
+.shelf7 h3{margin:0 0 4px 6px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:#d9c3a0}
+.shelf7 .row{flex:1;min-height:0;display:flex;align-items:flex-end;gap:14px;padding:0 18px;border-bottom:14px solid #5b3a22;box-shadow:0 12px 0 -4px #2b1a10;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1))}
+.it{position:relative;height:90%;aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;border-radius:4px;transition:transform .15s;color:var(--ink)}
+.it:hover{transform:translateY(-6px)}
+.it img{width:100%;height:100%;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:4px 6px 14px rgba(0,0,0,.6)}
+.it.art img{object-fit:contain;border-radius:0;box-shadow:none;mix-blend-mode:screen}
+.it.card img{border-radius:8px;background:#000;border:3px solid #c9ccd6}
+.it.card.rare img{border-color:#e7b9ff}.it.card.gold img{border-color:#e9c35b}
+.it.lock{cursor:default;border:2px dashed rgba(217,195,160,.35);border-radius:8px;display:grid;place-items:center;color:#d9c3a0;font-size:12px;font-weight:700;line-height:1.25;text-align:center;padding:6px}
+.it.lock:hover{transform:none}
+.it.tool{aspect-ratio:auto;width:230px;height:auto;min-height:56px;align-self:center;border-radius:12px;background:linear-gradient(180deg,#24314f,#141b30);border:1px solid #4a5a85;display:grid;grid-template-columns:30px 1fr;gap:0 10px;align-items:center;padding:8px 12px;text-align:left;font-family:var(--font-head);font-weight:800;font-size:15px}
+.it.tool svg{grid-row:1/3}.it.tool span{font-family:inherit;font-weight:600;font-size:12px;color:var(--mut);line-height:1.2}
+@media (max-width:1300px){.st7.wk{display:none}}
+.plain .strip7{width:auto;margin-left:0;justify-self:stretch;max-width:860px}
+@media (max-height:720px){.lcol .nx{padding:12px 16px}.lcol .nx-t{font-size:1.5rem}.lcol .nx-why,.guide .bub{font-size:13.5px}.guide .bub{padding:5px 10px}.lcol .nx-a{margin-top:8px}.lcol .nx-a .btn.big{min-height:48px}.lcol .nx-a .or-btn{min-height:44px}.chip7{min-height:42px;padding:4px 12px}.lcol .chip7 .cap2{display:none}}
+</style></head><body>
+<div class="room"><div class="stage" id="stage">
+ <iframe class="sky" src="map.html?bg=1&amp;win=1" tabindex="-1" title=""></iframe>
+ <img class="rm" src="img/observatory-room.png" alt="">
+ <button class="hot win" data-door="galaxy" style="left:262px;top:-115px;width:820px;height:500px" aria-label="Your galaxy: open the map"><span class="hl">Your galaxy · open the map</span></button>
+ <div id="plinths"></div>
+ <button class="hot" data-door="shelf" style="left:1232px;top:130px;width:112px;height:560px" aria-label="Bookshelf: collection and tools"><span class="hl" style="left:auto;right:0;transform:none">Collection and tools</span></button>
+ <button class="hot" data-door="plan" style="left:1062px;top:440px;width:126px;height:240px" aria-label="Lectern: plan my own session"><span class="hl">Plan my own session</span></button>
+</div></div>
+<div class="ui" id="ui"><header class="top6" id="top"></header><section class="lcol" id="lcol"></section><section class="ppan" id="ppan" aria-label="Topics"></section><section class="strip7" id="strip" aria-label="At a glance"></section></div>
+<div class="gview" id="gview" role="dialog" aria-label="Your galaxy"></div>
+<div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
+<script src="data.js"></script><script src="stars.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script>
+<script>
+{
+const {esc,ic}=HK;
+const PX=[313,409,513,618,727,832,936,1030];           /* plinth centres in the room image */
+const ART=["hammer-feather","tesla-coil","galileo-telescope","heat-shield","depth-gauge","lodestone-compass","curie-notebook","golden-record"];
+let S=1,X=0;
+function fit(){const r=document.querySelector(".room"),W=r.clientWidth,H=r.clientHeight,lw=W<1300?330:Math.min(380,W*.26);
+ S=Math.min(H/756,(W-lw-46)/1031);X=W-1344*S;const Y=H-756*S;
+ document.getElementById("stage").style.transform=`translate(${X}px,${Y}px) scale(${S})`;
+ const ui=document.getElementById("ui");ui.style.setProperty("--lw",lw+"px");
+ /* the strip sits on the floor between the left column and the lectern */
+ const sx=Math.max(0,X+262*S-lw-30),ex=X+1050*S-lw-30;ui.style.setProperty("--sx",sx+"px");ui.style.setProperty("--sw",Math.max(420,ex-sx)+"px")}
+function plinths(){document.getElementById("plinths").innerHTML=HK.TOPICS.map((t,i)=>{const f=t.total?t.lit/t.total:0,full=t.lit===t.total&&t.total>0,fd=t.stars.filter(s=>s.fading).length;
+ return `<button class="hot pl" data-door="topic" data-t="${t.i}" style="left:${PX[i]-42}px;top:418px" aria-label="${esc(t.n)}: ${t.lit} of ${t.total} lit">
+  ${full?`<img class="obj" src="img/artefacts/${ART[i]}.png" alt="">`:f?`<span class="glow" style="background:radial-gradient(circle,${t.hue} 0%,transparent 70%);opacity:${(.25+.75*f).toFixed(2)};transform:translate(-50%,-50%) scale(${(.5+.6*f).toFixed(2)})"></span>`:""}
+  <span class="ticks">${t.stars.map(s=>`<i style="${s.stage>=2?`background:${s.fading?"var(--fade)":t.hue}`:""}"></i>`).join("").replace(/(<i[^>]*><\/i>){7}/,m=>m+"</span><span class=\"ticks\" style=\"top:93px\">")}</span>
+  <span class="plq">${esc(t.short==="Radioactivity"?"Radioactivity":t.short)}<small>${t.fog?"—":t.lit+"/"+t.total}${fd?`<span class="fd"> ⚠${fd}</span>`:""}</small></span>
+  <span class="hl">${esc(t.n)} · ${t.fog?"not started":t.lit+" of "+t.total+" lit"}${full?" · artefact earned":""}</span></button>`}).join("")}
+let TAB="progress";try{TAB=localStorage.getItem("lk-home7-tab")||TAB}catch(e){}
+function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p.h||[]).forEach(h=>{(c[h[1]]=c[h[1]]||new Set()).add(h[0]);if(h[0]>=72)(wk[h[1]]=wk[h[1]]||new Set()).add(h[0])}));
+ const n=k=>c[k]?c[k].size:0,w=k=>wk[k]?wk[k].size:0,sims=window.LK.sims,lab=sims.filter(x=>x.best!=null).length,ex=P.reduce((a,p)=>a+(p.h||[]).filter(h=>h[1]==="exam"||h[1]==="past paper").length,0);
+ const tabs=`<div class="tabs7" role="tablist">${[["progress","Progress"],["practice","Practice"],["skills","Skills"]].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${TAB===k}">${l}</button>`).join("")}</div>`;
+ let row;
+ if(TAB==="progress"){const T=HK.TOPICS.map(t=>({t,s:HKP.topicStats(t)})).filter(x=>x.s.n>=5).sort((a,b)=>b.s.avg-a.s.avg),cf=(l,x)=>`<a href="#" data-hk="topic" data-t="${x.t.i}" title="${x.s.g} green, ${x.s.a} amber, ${x.s.r} red · results ${x.s.res}%"><span class="lab">${l}</span><i class="dot" style="background:${st?x.t.hue:"var(--info)"}"></i><b>${esc(x.t.short)}</b>${HKP.confBar(x.s,1)}<span class="n">${x.s.g}·${x.s.a}·${x.s.r}</span></a>`;
+  row=`<div class="st7"><b>${n("quiz")}</b><span>Quizzes</span><i>+${w("quiz")} this week</i></div><div class="st7"><b>${lab}<small>/${sims.length}</small></b><span>Labs tried</span><i>${sims.reduce((a,x)=>a+(x.tries||0),0)} runs</i></div><div class="st7"><b>${ex}</b><span>Exam Qs</span><i>${n("past paper")} papers</i></div><div class="st7 wk"><b>${HK.weekNow()}<small>/3</small></b><span>This week</span><i>reviews done</i></div><span class="sep"></span><div class="cf">${cf("Most sure",T[0])}${cf("Least sure",T[T.length-1])}<span class="n" style="font-size:10.5px;white-space:nowrap">counts: green · amber · red ratings</span></div>`}
+ else if(TAB==="practice")row=`<div class="dials">${HKC.simGrid().match(/<div title[\s\S]*?<\/div>/g).join("")}</div><span class="sep"></span><div class="st7"><b>73%</b><span>Last paper</span><i>up from 48%</i></div><div class="spk" data-draw="exam"></div>`;
+ else row=`<div class="skb">${HK.SK.map(k=>`<div><b>${k.v<50?"⚠ ":""}${k.v}%</b>${esc(k.n)}${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</div>`).join("")}</div>`;
+ return tabs+`<div class="srow">${row}</div>`}
+function render(){const st=HK.story;
+ document.getElementById("top").innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`${st?`<button class="pill" data-door="galaxy">${ic("map")}Galaxy</button><button class="pill" data-door="shelf">${ic("book")}Collection</button>`:`<button class="pill" data-hk="go" data-d="map">${ic("map")}${esc(HK.W("map"))}</button>`}<button class="pill" data-hkp-open>${ic("clock")}Plan</button><button class="pill" data-hk="tools">`);
+ document.getElementById("lcol").innerHTML=`${HKC.nextHTML()}<h3>${st?"Needs you":"Also worth doing"}</h3>${HKC.NEEDS().map(x=>`<a class="chip7" href="#" data-hk="need" data-or="${x.or}"><span style="color:${x.col}">${ic(x.ic,20)}</span><span class="grow"><span>${esc(x.t)}</span><span class="cap2">${esc(x.d)}</span></span><span class="cap2" style="color:var(--ink)">${esc(x.btn)}</span>${ic("go",16)}</a>`).join("")}`;
+ document.getElementById("ppan").innerHTML=`<h3 style="margin:0 0 8px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)">Topics</h3>${HK.topicRows(11,0,1)}`;
+ plinths();const s=document.getElementById("strip");s.innerHTML=strip();fit();requestAnimationFrame(()=>HKC.drawIn(s))}
+/* collection and tools behind the bookshelf (made-up earned items) */
+const BOOKS=[["hitchhikers-guide","The Hitchhiker's Guide to the Galaxy"],["the-martian","The Martian"],["enders-game","Ender's Game"],["foundation","Foundation"],["war-of-the-worlds","The War of the Worlds"],["all-systems-red","All Systems Red"],["we-are-legion","We Are Legion (We Are Bob)"],["hpmor","Harry Potter and the Methods of Rationality"]];
+const CARDS=["star-cluster","binary-star","comet","ringed-planet","sun-like-star","pulsar","earth-aurora","cratered-moon","red-giant","white-dwarf","magnetar","quasar"];
+function coll(){const nb=3,nc=9,arts=HK.TOPICS.map((t,i)=>({t,f:ART[i],got:t.lit===t.total&&t.total>0}));
+ return `<button class="btn back" data-door="close">${ic("close",18)}Back to the room</button><h2>Collection and tools</h2><span class="cnt">${nb} of 8 books · ${arts.filter(a=>a.got).length} of 8 artefacts · 38 of 86 cards</span>
+ <div class="shelf7" style="flex:.8"><h3>Tools</h3><div class="row">${[["calc","Calculator","Also inside every question"],["book","Equations","Pearson's sheet, words and symbols"],["skills","Units","Prefixes and conversions"],["paper","Keywords","Definitions to learn"]].map(([i,n,d])=>`<button class="it tool" data-tool>${ic(i,26)}${n}<span>${d}</span></button>`).join("")}</div></div>
+ <div class="shelf7"><h3>Books</h3><div class="row">${BOOKS.map(([f,t],i)=>i<nb?`<button class="it" data-item="${esc(t)}"><img src="img/books/${f}.png" alt="${esc(t)}"></button>`:`<span class="it lock">${i===nb?"Next: complete an arm":"?"}</span>`).join("")}</div></div>
+ <div class="shelf7"><h3>Artefacts</h3><div class="row">${arts.map(a=>a.got?`<button class="it art" data-item="${esc(a.t.short)} artefact"><img src="img/artefacts/${a.f}.png" alt=""></button>`:`<span class="it lock">${esc(a.t.short)}<br>light every star</span>`).join("")}</div></div>
+ <div class="shelf7"><h3>Cards</h3><div class="row">${CARDS.map((f,i)=>i<nc?`<button class="it card${i===2?" rare":i===5?" gold":""}" data-item="${f.replace(/-/g," ")}"><img src="img/disc/${f}.png" alt="${f.replace(/-/g," ")}"></button>`:`<span class="it lock">?</span>`).join("")}</div></div>`}
+let VIEW=null;
+function show(v,t){VIEW=v;const g=document.getElementById("gview"),c=document.getElementById("cview");
+ if(v==="galaxy"){g.innerHTML=`<button class="btn back" data-door="close">${ic("close",18)}Back to the room</button><iframe src="map.html${t?"#topic-"+t:""}" title="Your galaxy"></iframe>`}
+ g.classList.toggle("open",v==="galaxy");c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(!VIEW)g.innerHTML=""},600)}
+document.addEventListener("click",e=>{const d=e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;
+  if(k==="close")show(null);else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic")show("galaxy",d.dataset.t);else if(k==="plan")HKP.open();return}
+ if(e.target.closest("[data-tool]")){show(null);document.querySelector("[data-hk=tools]").click();return}
+ const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-home7-tab",TAB)}catch(x){}render();return}
+ const it=e.target.closest("[data-item]");if(it)HK.toast(`In the real hub this opens <b>${esc(it.dataset.item)}</b> close up.`)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW)show(null)});
+HK.on(render);addEventListener("resize",render);
+}
+</script>
+</body></html>

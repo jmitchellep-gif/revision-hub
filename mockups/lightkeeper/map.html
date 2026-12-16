@@ -22,7 +22,7 @@ canvas.hot{cursor:pointer}canvas:active{cursor:grabbing}
 <script>
 "use strict";
 /* ?bg=1: backdrop for the Home hero. The student's own lit galaxy only: no stars, labels, controls, polling or ignition. */
-const BG=/[?&]bg=1/.test(location.search);if(BG)document.documentElement.classList.add("bg");
+const BG=/[?&]bg=1/.test(location.search),WIN=/[?&]win=1/.test(location.search);if(BG)document.documentElement.classList.add("bg");
 /* Data: use the dashboard's live state when embedded (same origin), else this page's own copy. */
 const HOST=(()=>{try{if(parent!==window&&parent.LK&&parent.LK_STARS&&typeof parent.stageOf==="function")return parent}catch(e){}return null})();
 const SRC=HOST||window,STARS=SRC.LK_STARS;
@@ -81,7 +81,7 @@ let BGC=null;function bakeBG(){if(ready<2||!W)return;BGC=document.createElement(
 /* --- camera --- */
 let W=0,H=0,cam={x:IW/2,y:IH/2,s:1},goal={...cam},userMoved=false,dirty=1;
 const homeS=()=>Math.min(Math.max(W/IW,H/IH),Math.min(W/IW,H/IH)*1.18);
-function home(){if(BG){const s=Math.max(W/IW,H/IH);goal={x:W/s/2+.62*(IW-W/s),y:H/s/2+.45*(IH-H/s),s};return}goal={x:IW/2,y:IH/2,s:homeS()}}
+function home(){if(BG&&WIN){const s=Math.max(W/IW,H/IH)*1.05;goal={x:IW/2,y:IH/2,s};return}if(BG){const s=Math.max(W/IW,H/IH);goal={x:W/s/2+.62*(IW-W/s),y:H/s/2+.45*(IH-H/s),s};return}goal={x:IW/2,y:IH/2,s:homeS()}}
 function resize(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);bakeBG();if(!userMoved){home();cam={...goal}}dirty=1}
 new ResizeObserver(resize).observe(cv);
 const SC=(x,y)=>[(x-cam.x)*cam.s+W/2,(y-cam.y)*cam.s+H/2];
