@@ -14,4 +14,4 @@ Notes: fuelling-vent vapour reaches the cell's bottom edge and launch-pad tower 
 ## Added 16 Dec: drives and destinations (same Gemini chat)
 - sheet-drives.jpg (2x2) cut into parts/ion-drive, solar-sail, fusion-drive, warp-drive (.png, 672x378 cells). Warp cell has a starfield box behind it (bent starlight), not pure black; ion and fusion exhaust reach the cell edges: fade in code.
 - d1-outer-arms (star nursery pillars + red giant shell), d2-galactic-core (central black hole), d3-sn1987a (Supernova 1987A rings), d4-andromeda. All 1344x756.
-- Check before use: a few bright stars in d1 may have extra spike arms (physical-honesty rule: one spike orientation).
+- d1-outer-arms redone 16 Dec with plain + spikes only (one orientation).
