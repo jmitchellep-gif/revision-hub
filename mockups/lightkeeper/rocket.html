@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The rocket: built from your core skills</title>
-<meta name="claude:search" content="A mock-up of a revision game screen where a rocket on a launch pad is built part by part from four core physics skills. Parts show as blueprint, scaffolding or real steel; a launch tower shows brass plaques, a fuel gauge and a Launch button that plays a launch sequence of photographic stills.">
+<meta name="claude:search" content="A mock-up of a revision game screen where a rocket on a launch pad is built part by part as students complete quick setup tasks. Parts show as blueprint, scaffolding or real steel; a launch tower shows a fuel gauge filled by lit stars and a Launch button that plays a launch sequence of photographic stills.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
 <style>
@@ -70,8 +70,8 @@ h1{font-size:1.8rem}
 .launch{min-height:64px;font:800 1.35rem var(--font-head);letter-spacing:.04em;width:100%;margin-top:auto}
 .why{text-align:center;color:var(--mut);font-size:var(--fs-small);min-height:1.5em}
 .rdemo{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;font-size:var(--fs-cap)}
-.rdemo button{min-height:36px;padding:0 10px;font-size:var(--fs-cap)}
-.rdemo span{color:var(--dim);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.rdemo button{min-height:36px;padding:0 8px;font-size:var(--fs-cap)}
+.rdemo span{flex-basis:100%;color:var(--dim);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 /* the topic pop-up */
 .pcard{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}
 .pimg{width:200px;height:169px;border-radius:12px;background:var(--black) center/contain no-repeat;border:1px solid var(--edge)}
@@ -105,7 +105,7 @@ h1{font-size:1.8rem}
  <div class="stagebox" id="box"></div>
  <div class="col">
   <div class="pan tower" id="tower"></div>
-  <div class="pan rdemo" aria-label="Demo controls"><span>Demo</span><button data-demo="start">Day one</button><button data-demo="mid">Half built</button><button data-demo="all">All built</button></div>
+  <div class="pan rdemo" aria-label="Demo controls"><span>Demo</span><button data-demo="start">Day one</button><button data-demo="mid">Half built</button><button data-demo="built">Built</button><button data-demo="all">Fuelled</button></div>
  </div>
 </div>
 
@@ -121,39 +121,42 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&"
 /* 4 skills = 4 ship systems; each topic builds one part. Rects are in the cutaway image's pixels (756 x 1344).
    Rungs: [code, name, Mk]. A part is built when every Mk I rung of its topic is passed (the topic reaches Young). */
 const SK=[
- {id:"S1",n:"Calculations",sys:"Propulsion",t:[
-  {id:"1",n:"Symbols and units",part:"Booster engines",img:"booster-engines",r:[[300,1530,458,1628]],rungs:[["1.1","What each symbol means","I"],["1.2","The SI unit of each quantity","I"],["1.3","Find the equation that links them","I"],["1.4","Choose the equation from a worded question","II"],["1.5","Derived units","II"],["1.6","Chain two equations","III"]]},
-  {id:"2",n:"Substituting",part:"Booster tanks",img:"booster-tanks",r:[[308,780,450,1530]],rungs:[["2.1","Write, substitute, calculate","I"],["2.2","Units on the answer","I"],["2.3","Calculator: squares, roots, brackets, ×10ˣ","I"],["2.4","Percentages, ratios and efficiency","I"],["2.5","Areas and volumes","II"],["2.6","sin and sin⁻¹","II"],["2.7","Carry a value through 2 or 3 steps","II"],["2.8","A change, not a final value","II"],["2.9","Signs and directions","III"],["2.10","What does this show?","III"]]},
-  {id:"3",n:"Rearranging",part:"Grid fins",img:"grid-fins-legs",r:[[300,785,346,864],[411,785,457,864]],rungs:[["3.1","Two quantities multiplied","I"],["3.2","Substitute first, then rearrange","I"],["3.3","Fractions","II"],["3.4","Squares and roots","II"],["3.5","Ratios","II"],["3.6","Brackets and minus signs","III"]]},
-  {id:"4",n:"Prefixes and conversions",part:"Staging ring",img:"staging-ring",r:[[310,714,446,782]],rungs:[["4.1","The ladder of thousands","I"],["4.2","One step up","I"],["4.3","One step down","I"],["4.4","Convert, then substitute","II"],["4.5","Time and temperature","II"],["4.6","Answer in the unit asked","II"],["4.7","Two conversions in one question","III"],["4.8","Area and volume units","III"]]},
-  {id:"5",n:"Standard form",part:"Vacuum engines",img:"vacuum-engines",r:[[322,640,436,714]],rungs:[["5.1","Read and write","I"],["5.2","Calculator entry","I"],["5.3","Prefixes as powers","II"],["5.4","Estimate and sense-check","II"],["5.5","Very big and very small","III"]]},
-  {id:"6",n:"Significant figures",part:"Upper-stage tanks",img:"upper-tanks",r:[[310,420,446,640]],rungs:[["6.1","Count significant figures","I"],["6.2","At least 3 s.f., never round mid-way","I"],["6.3","Follow the instruction","I"],["6.4","Show that","II"],["6.5","Means of data","II"],["6.6","Readings to the resolution","III"]]}]},
- {id:"S2",n:"Data and graphs",sys:"Flight systems",t:[
-  {id:"7",n:"Reading data",part:"Star tracker",img:"star-tracker-wheels",r:[[330,58,428,125]],rungs:[["7.1","Means and anomalies","I"],["7.2","Sense-checking answers","II"],["7.3","Bar chart or line graph","II"],["7.4","Frequency tables, mode, median","II"],["7.5","Unfamiliar tables","III"]]},
-  {id:"8",n:"Drawing graphs",part:"Life support",img:"life-support",r:[[320,258,438,346]],rungs:[["8.1","Variables in a table","I"],["8.2","Label the axes","I"],["8.3","Read the scale","I"],["8.4","Plot points","I"],["8.5","Straight line of best fit","I"],["8.6","Smooth curve of best fit","II"],["8.7","Finish an exam graph","II"],["8.8","Choose a scale","II"],["8.9","Awkward scales","III"]]},
-  {id:"9",n:"Describing graphs",part:"Power system",img:"power-system",r:[[322,348,357,412],[400,348,436,412],[308,444,448,510]],rungs:[["9.1","Read values, interpolate, extrapolate","I"],["9.2","Describe: direction","I"],["9.3","Describe: shape","II"],["9.4","Describe: split the graph","II"],["9.5","How does the graph show…?","II"],["9.6","Conclude from data","II"]]},
-  {id:"10",n:"Gradient and area",part:"Flight computer",img:"flight-computer",r:[[357,348,400,412]],rungs:[["10.1","Gradient of a straight line","I"],["10.2","What a gradient means","I"],["10.3","Intercept and y = mx + c","II"],["10.4","Area under a graph","II"],["10.5","Tangent to a curve","III"],["10.6","Counting squares","III"]]}]},
- {id:"S3",n:"Practical skills",sys:"Science deck",t:[
-  {id:"13",n:"Variables and planning",part:"Camera and spectrometer",img:"camera-spectrometer",r:[[395,188,434,252]],rungs:[["13.1","Independent, dependent, control","I"],["13.2","Specific controls","I"],["13.3","Results tables","I"],["13.4","Repeats, means and anomalies","II"],["13.5","Write a method","II"],["13.6","Safety","II"],["13.7","Improve an experiment","III"],["13.8","Plan a named practical","III"]]},
-  {id:"14",n:"Measuring well",part:"Main telescope",img:"gold-mirror",r:[[442,276,480,370]],rungs:[["14.1","Name the instrument","I"],["14.2","Ammeter and voltmeter","I"],["14.3","Read to the resolution","I"],["14.4","Angles from the normal","II"],["14.5","Measure many, divide","II"],["14.6","Say exactly how","II"],["14.7","Accuracy, precision, validity","III"],["14.8","Uncertainty","III"]]}]},
- {id:"S4",n:"Exam technique",sys:"Hull and comms",t:[
-  {id:"12",n:"Extended answers",part:"Radiation shielding",img:"radiation-shielding",r:[[307,128,322,420],[434,128,449,420]],rungs:[["12.1","One idea per mark","I"],["12.2","Link the steps","I"],["12.3","Compare properly","II"],["12.4","Don't repeat the question","II"],["12.5","Common confusions","II"],["12.6","Plan a 6-mark answer","III"],["12.7","Mark it like an examiner","III"]]},
-  {id:"11",n:"Command words",part:"Window blast shutters",short:"Shutters",img:"window-shutters",r:[[315,125,442,256]],rungs:[["11.1","State, give, name, identify","I"],["11.2","Calculate, determine, show that","I"],["11.3","Draw, sketch, plot, complete","I"],["11.4","Describe or explain","I"],["11.5","Instructions in the question","II"],["11.6","Suggest, predict, justify","II"],["11.7","Deduce, evaluate, discuss","III"]]},
-  {id:"15",n:"Precise language",part:"Radio dish",img:"solar-dish",r:[[442,372,500,430]],rungs:[["15.1","Increase and decrease","I"],["15.2","Name the quantity","I"],["15.3","Comparison words","I"],["15.4","Rate words","II"],["15.5","Word pairs","II"],["15.6","Phrases that earn marks","II"],["15.7","Replace the vague word","III"],["15.8","Rewrite a whole answer","III"]]}]}];
+ {id:"A",n:"Propulsion",sys:"Get set up",t:[
+  {id:"1",n:"Profile and target grade",d:"Your profile and target grade",part:"Booster engines",img:"booster-engines",r:[[300,1530,458,1628]],go:"Profile"},
+  {id:"2",n:"Course and exam board",d:"Choose your course and exam board",part:"Booster tanks",img:"booster-tanks",r:[[308,780,450,1530]],go:"Profile"},
+  {id:"3",n:"Rate every star",d:"Rate every star for confidence",part:"Grid fins",img:"grid-fins-legs",r:[[300,785,346,864],[411,785,457,864]],go:"My confidence"},
+  {id:"4",n:"Find a spec point",d:"Find a point in the specification",part:"Staging ring",img:"staging-ring",r:[[310,714,446,782]],go:"Specification"},
+  {id:"5",n:"Use the equation sheet",d:"Use the equation sheet in a question",part:"Vacuum engines",img:"vacuum-engines",r:[[322,640,436,714]],go:"Practice"},
+  {id:"6",n:"Use the calculator",d:"Use the calculator in a question",part:"Upper-stage tanks",img:"upper-tanks",r:[[310,420,446,640]],go:"Practice"}]},
+ {id:"B",n:"Flight systems",sys:"Find your way around",t:[
+  {id:"7",n:"Explore a topic arm",d:"Explore a topic arm on the galaxy map",part:"Star tracker",img:"star-tracker-wheels",r:[[330,58,428,125]],go:"Galaxy"},
+  {id:"8",n:"Add your exam dates",d:"Add your exam dates to the planner",part:"Life support",img:"life-support",r:[[320,258,438,346]],go:"Planner"},
+  {id:"9",n:"Open a simulation",part:"Power system",img:"power-system",r:[[322,348,357,412],[400,348,436,412],[308,444,448,510]],go:"Sims"},
+  {id:"10",n:"Mark an exam question",d:"Try an exam question and mark it",part:"Flight computer",img:"flight-computer",r:[[357,348,400,412]],go:"Exam questions"}]},
+ {id:"C",n:"Science deck",sys:"Try the tools",t:[
+  {id:"13",n:"Try a Spot the error",part:"Camera and spectrometer",img:"camera-spectrometer",r:[[395,188,434,252]],go:"Practice"},
+  {id:"14",n:"Use the telescope",d:"Look at the galaxy through the telescope",part:"Main telescope",img:"gold-mirror",r:[[442,276,480,370]],go:"Telescope"}]},
+ {id:"D",n:"Hull and comms",sys:"Make it yours",t:[
+  {id:"12",n:"Try a core skill rung",d:"Try a rung of a core skill",part:"Radiation shielding",img:"radiation-shielding",r:[[307,128,322,420],[434,128,449,420]],go:"Core skills"},
+  {id:"11",n:"Try a Star check",d:"Try your first Star check",part:"Window blast shutters",short:"Shutters",img:"window-shutters",r:[[315,125,442,256]],go:"Galaxy"},
+  {id:"15",n:"Set your revision times",d:"Set your weekly revision times",part:"Radio dish",img:"solar-dish",r:[[442,372,500,430]],go:"Planner"}]}];
 /* drawing order: things behind first */
 const ORDER=["12","11","7","13","8","6","9","10","14","15","5","4","2","3","1"];
 const OVER=new Set(["3","13","9"]);
 const PAD={w:1344,h:756,mx:671,my:578},RS=473/1568,RL=671-378*RS,RT=578-1625*RS;
-const T={};SK.forEach(s=>s.t.forEach(t=>{t.sk=s;T[t.id]=t;t.mk1=t.rungs.filter(r=>r[2]==="I").length}));
+const T={};SK.forEach(s=>s.t.forEach(t=>{t.sk=s;T[t.id]=t}));
 /* fake data: Mk I rungs passed per topic, and topics due for review */
-const DEMO={start:{},mid:{1:3,2:4,3:2,4:1,7:1,8:3,13:3,11:2},all:Object.fromEntries(Object.values(T).map(t=>[t.id,t.mk1]))};
-let P=Object.assign({},DEMO.mid),DUE=1;
-const state=t=>(P[t.id]||0)>=t.mk1?"built":(P[t.id]||0)>0?"wip":"plan";
+/* fake data: which setup tasks are done, and stars lit (fuel). Fuel: 15 stars lit across at least 4 topics, no more than 2 fading. */
+const ALLID=Object.keys(T),NEED=15;
+const DEMO={start:{p:[],lit:0,tp:0,fade:0},mid:{p:["1","2","3","4","7","9","13"],lit:4,tp:2,fade:0},built:{p:ALLID,lit:9,tp:3,fade:1},all:{p:ALLID,lit:16,tp:5,fade:1}};
+let D=DEMO.mid,P=new Set(D.p);
+const NEXT=()=>ORDER.slice().reverse().map(id=>T[id]).find(t=>!P.has(t.id));
+const state=t=>P.has(t.id)?"built":NEXT()===t?"wip":"plan";
 const ICON={built:'<svg class="ico built" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="var(--rk-bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  wip:'<svg class="ico wip" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20L20 4M4 12l8-8M12 20l8-8" stroke="currentColor" stroke-width="1.8"/></svg>',
  plan:'<svg class="ico plan" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.4"/></svg>'};
-const WORD={built:"Built",wip:"Building",plan:"Blueprint"};
-const stTxt=t=>{const s=state(t);return s==="built"?"Built":s==="wip"?`${P[t.id]} of ${t.mk1}`:"Blueprint"};
+const WORD={built:"Built",wip:"Next",plan:"Blueprint"};
+const stTxt=t=>WORD[state(t)];
 
 function scafSVG(w,h){const step=22;let p="";for(let x=6;x<w;x+=step)p+=`M${x} 0V${h}`;for(let y=step;y<h;y+=step)p+=`M0 ${y}H${w}`;let d="";for(let y=0;y<h;y+=step)for(let x=6;x<w-step+1;x+=step)d+=`M${x} ${y}l${step} ${Math.min(step,h-y)}`;
  return `<svg class="scaf" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${p}" stroke="var(--scaf)" stroke-opacity=".75" stroke-width="2" fill="none"/><path d="${d}" stroke="var(--scaf)" stroke-opacity=".45" stroke-width="1.4" fill="none"/><circle cx="${w-6}" cy="6" r="14" fill="url(#wl)"/></svg>`}
@@ -187,18 +190,17 @@ function layout(){const H=innerHeight,W=innerWidth,bx=$("#box").getBoundingClien
 const px=(x,y)=>[OX+K*(RL+RS*x),OY+K*(RT+RS*y)];
 function tags(){const ov=$("#ov");ov.innerHTML='<div class="tip" id="tip"></div>';
  Object.values(T).filter(t=>state(t)==="wip").forEach(t=>{const [x0,y0,x1,y1]=t.r[0];const [x,y]=px(300,(y0+y1)/2);const lead=Math.max(10,(x0-300)*RS*K+14);
-  const g=document.createElement("div");g.className="tag";g.style.cssText=`left:${x-lead}px;top:${y}px;--lead:${lead}px`;g.innerHTML=`${ICON.wip}${esc(t.short||t.part)} · ${P[t.id]} of ${t.mk1}`;ov.appendChild(g);const bl=$("#box").getBoundingClientRect().left,gl=g.getBoundingClientRect().left;if(gl<bl+4){const d=bl+4-gl;g.style.left=(x-lead+d)+"px";g.style.setProperty("--lead",Math.max(6,lead-d)+"px")}})}
+  const g=document.createElement("div");g.className="tag";g.style.cssText=`left:${x-lead}px;top:${y}px;--lead:${lead}px`;g.innerHTML=`${ICON.wip}Next: ${esc(t.short||t.part)}`;ov.appendChild(g);const bl=$("#box").getBoundingClientRect().left,gl=g.getBoundingClientRect().left;if(gl<bl+4){const d=bl+4-gl;g.style.left=(x-lead+d)+"px";g.style.setProperty("--lead",Math.max(6,lead-d)+"px")}})}
 function showTip(t){const tip=$("#tip");if(!tip)return;if(!t){tip.style.display="none";return}const xs=t.r.map(r=>r[2]),y=(t.r[0][1]+t.r[0][3])/2;const [x,yy]=px(500,y);
- tip.style.left=x+12+"px";tip.style.top=yy+"px";tip.innerHTML=`<b>${esc(t.part)}</b><span>${esc(t.sk.id)} ${esc(t.sk.n)} · ${esc(t.n)} · ${stTxt(t)}</span>`;tip.style.display="block"}
+ tip.style.left=x+12+"px";tip.style.top=yy+"px";tip.innerHTML=`<b>${esc(t.part)}</b><span>${esc(t.n)} · ${stTxt(t)}</span>`;tip.style.display="block"}
 function hi(id,on){document.querySelectorAll(`[data-t="${id}"]`).forEach(e=>e.classList.toggle("hi",on));showTip(on?T[id]:null)}
 
-function drawSkills(){$("#skills").innerHTML=SK.map(s=>`<div class="rsk"><div class="rskh"><b>${s.id} ${esc(s.n)}</b><span>${esc(s.sys)}</span></div>${s.t.map(t=>`<button class="tp" data-t="${t.id}">${ICON[state(t)]}<span class="nm">${esc(t.n)}</span><span class="st">${stTxt(t)}</span></button>`).join("")}</div>`).join("")}
+function drawSkills(){$("#skills").innerHTML=SK.map(s=>`<div class="rsk"><div class="rskh"><b>${esc(s.n)}</b><span>${esc(s.sys)}</span></div>${s.t.map(t=>`<button class="tp" data-t="${t.id}">${ICON[state(t)]}<span class="nm">${esc(t.n)}</span><span class="st">${stTxt(t)}</span></button>`).join("")}</div>`).join("")}
 
-function mkOf(s){return s.t.every(t=>state(t)==="built")?"Mk I":""}
-function drawTower(){const all=Object.values(T),left=all.filter(t=>state(t)!=="built").length,built=!left,fuelOK=DUE<=2,ready=built&&fuelOK,fuel=built?Math.max(8,100-DUE*12):0;
- $("#tower").innerHTML=`<div class="kick">Launch tower</div>${SK.map(s=>{const b=s.t.filter(t=>state(t)==="built").length,m=mkOf(s);return `<button class="plq" data-sk="${s.id}" title="Mk means Mark: Mk I is the first full version of this system. Mk II and Mk III upgrade it as your skill grows."><div class="t"><span>${esc(s.sys)}</span>${m?`<span class="mk">${m} ✓</span>`:""}</div><div class="s">${s.id} ${esc(s.n)}</div><div class="pips">${s.t.map(t=>`<i class="${state(t)}"></i>`).join("")}<em>${m?"Next: Mk II upgrade":`Mk I: ${b} of ${s.t.length} parts`}</em></div></button>`}).join("")}
- <div class="fuel ${built?"":"off"}"><div class="row"><b>Fuel</b><span class="small mut">${built?`${DUE} topic${DUE===1?"":"s"} due`:"Tanks empty"}</span></div><div class="gauge" role="img" aria-label="Fuel ${fuel} percent"><i style="width:${fuel}%"></i>${built?`<u style="left:${100-2*12}%"></u>`:""}</div><div class="small mut">${!built?"Fuelling starts when all 15 parts are built":fuelOK?"Fuelled and ready":"Review due topics to top up"}</div></div>
- <button class="main launch" id="launch" ${ready?"":"aria-disabled=\"true\""}>Launch</button><div class="why" id="why">${ready?"":left?`${left} more part${left===1?"":"s"} to build`:"Top up the fuel first"}</div>`}
+function drawTower(){const left=ALLID.filter(id=>!P.has(id)).length,built=!left,fuel=Math.min(100,Math.round(100*D.lit/NEED)),fuelOK=D.lit>=NEED&&D.tp>=4&&D.fade<=2,ready=built&&fuelOK;
+ $("#tower").innerHTML=`<div class="kick">Launch tower</div>${SK.map(s=>{const b=s.t.filter(t=>P.has(t.id)).length,done=b===s.t.length;return `<button class="plq" data-sk="${s.id}"><div class="t"><span>${esc(s.n)}</span>${done?`<span class="mk">Ready ✓</span>`:""}</div><div class="s">${esc(s.sys)}</div><div class="pips">${s.t.map(t=>`<i class="${state(t)}"></i>`).join("")}<em>${b} of ${s.t.length} parts</em></div></button>`}).join("")}
+ <div class="fuel"><div class="row"><b>Fuel</b><span class="small mut">${D.lit>=NEED?"Tanks full":`${D.lit} of ${NEED} stars lit`}</span></div><div class="gauge" role="img" aria-label="Fuel ${fuel} percent"><i style="width:${fuel}%"></i></div><div class="small mut">${fuelOK?"Fuelled and ready":`Light stars across the galaxy to fill the tanks · ${D.tp} of 4 topics`}${D.fade?` · ${D.fade} fading`:""}</div></div>
+ <button class="main launch" id="launch" ${ready?"":"aria-disabled=\"true\""}>Launch</button><div class="why" id="why">${ready?"":left?`${left} more part${left===1?"":"s"} to build`:"Fill the tanks first"}</div>`}
 
 function draw(){drawScene();drawRocket();drawSkills();drawTower()}
 
@@ -206,13 +208,9 @@ function draw(){drawScene();drawRocket();drawSkills();drawTower()}
 let MFROM=null;
 function openModal(title,body,foot){MFROM=document.activeElement;$("#mTitle").innerHTML=title;$("#mBody").innerHTML=body;$("#mFoot").innerHTML=foot;$("#modal").classList.add("open");$("#mClose").focus()}
 function closeModal(){$("#modal").classList.remove("open");MFROM&&MFROM.focus&&MFROM.focus()}
-function openTopic(id){const t=T[id],s=state(t),n=P[id]||0;let k=0;
- const rows=t.rungs.map(([c,nm,mk])=>{const mkI=mk==="I",i=mkI?k++:-1,done=mkI&&i<n,now=mkI&&i===n;return `<li class="${now?"now":!mkI?"later":""}">${done?ICON.built:now?ICON.wip:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.8"/></svg>'}<span><b>${c}</b> ${esc(nm)}</span><span class="lv">Mk ${mk}</span></li>`}).join("");
- const next=t.rungs.filter(r=>r[2]==="I")[n];
- openModal(`${esc(t.n)} <span class="mut" style="font-weight:600;font-size:1rem">· ${esc(t.sk.id)} ${esc(t.sk.n)}</span>`,
- `<div class="pcard"><div><div class="pimg ${s==="built"?"":"bp"}" style="background-image:url(img/rocket/parts/${t.img}.png)" role="img" aria-label="${esc(t.part)}"></div><p style="margin:8px 0 0;text-align:center"><b>${esc(t.part)}</b><br><span class="small mut">${WORD[s]}${s==="wip"?` · ${n} of ${t.mk1} rungs`:""}</span></p></div><div><div class="kick">Rungs</div><ol class="rungs">${rows}</ol></div></div>`,
- `<button class="quiet" data-close>Close</button><button class="main" data-close>${s==="built"?"Practise":next?(n?"Continue: ":"Start: ")+esc(next[1]):"Practise"}</button>`)}
-
+function openTopic(id){const t=T[id],s=state(t);
+ openModal(esc(t.part),`<div class="pcard"><div class="pimg ${s==="built"?"":"bp"}" style="background-image:url(img/rocket/parts/${t.img}.png)" role="img" aria-label="${esc(t.part)}"></div><div><div class="kick">${esc(t.sk.n)} · ${esc(t.sk.sys)}</div><h3 style="font-size:1.3rem;margin:6px 0 10px">${esc(t.d||t.n)}</h3><p class="mut" style="margin:0">${s==="built"?"Built. This part is on your rocket.":"Do this once and the part is built."}</p></div></div>`,
+ `<button class="quiet" data-close>Close</button>${s==="built"?`<button class="done" data-close>Done</button>`:`<button class="main" data-build="${t.id}">Go to ${esc(t.go)}</button>`}`)}
 /* launch sequence: 4 stills then on board (the shutters open later, as their own achievement) */
 const SEQ=[["l2-ready","Fuelled and ready"],["l3-liftoff","Lift-off"],["l4-staging","Stage separation"],["l5-booster-landing","The booster comes home"],["l7-to-the-galaxy","On your way"]];
 let TM=[];
@@ -224,8 +222,9 @@ function finish(){TM.forEach(clearTimeout);TM=[];const q=$("#seq"),imgs=[...q.qu
 
 document.addEventListener("click",e=>{const tEl=e.target.closest("[data-t]");if(tEl){openTopic(tEl.dataset.t);return}
  if(e.target.closest("[data-close]")||e.target.closest("#mClose")||e.target===$("#modal")){closeModal();return}
- const sk=e.target.closest("[data-sk]");if(sk){const s=SK.find(x=>x.id===sk.dataset.sk);const t=s.t.find(t=>state(t)!=="built")||s.t[0];openTopic(t.id);return}
- const d=e.target.closest("[data-demo]");if(d){P=Object.assign({},DEMO[d.dataset.demo]);DUE=d.dataset.demo==="start"?0:1;draw();return}
+ const sk=e.target.closest("[data-sk]");if(sk){const s=SK.find(x=>x.id===sk.dataset.sk);const t=s.t.find(t=>!P.has(t.id))||s.t[0];openTopic(t.id);return}
+ const d=e.target.closest("[data-demo]");if(d){D=DEMO[d.dataset.demo];P=new Set(D.p);draw();return}
+ const bd=e.target.closest("[data-build]");if(bd){P.add(bd.dataset.build);closeModal();draw();return}
  if(e.target.closest("#launch")){if(e.target.closest("#launch").getAttribute("aria-disabled")){$("#why").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:260});return}launch();return}
  if(e.target.closest("#skip")){finish();return}
  if(e.target.closest("#finDone")){$("#seq").classList.remove("open");$("#launch").focus()}});
