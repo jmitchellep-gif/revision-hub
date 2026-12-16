@@ -166,7 +166,7 @@ function markingHTML(p, st){
   if (g) h += '<p class="hint">Tick each point your answer makes. The words that earn each point are listed; yours are marked in your answer.</p>';
   h += '<ol class="ms">' + p.ms.map(function(m, i){
     if (!isPoint(p, i)) return '<li class="note"><span class="pt">' + rich(m) + '</span></li>';
-    var on = !!st.ticks[i], kw = g ? kwFor(p, i) : [];
+    var on = !!st.ticks[i], kw = g && !onPaper(p) ? kwFor(p, i) : [];
     return '<li class="' + (on ? "on" : "") + '"><button class="tick" data-tick="' + i + '" aria-pressed="' + on + '" aria-label="I made this point"' + (st.done ? " disabled" : "") + '>' + (on ? ic("tick") : "") + '</button>' +
       '<div><span class="pt">' + rich(cleanPoint(m)) + '</span>' +
       (kw.length ? '<span class="kw">' + kw.map(function(forms){ var y = kwUsed(st.ans, forms); return '<span class="chipw' + (y ? " y" : "") + '">' + (y ? ic("tick") : "") + rich(forms[0]) + '</span>'; }).join("") + '</span>' : '') + '</div></li>';
