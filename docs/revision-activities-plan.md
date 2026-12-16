@@ -67,7 +67,7 @@ Eleven activities cover learning, retrieval and exam skill. Only marked, fresh a
 | Plan the practical | Orders method steps, names variables, picks equipment, spots an error, reads a results table | Purposeful practical work, EEF rec. 5 | Stars that include practical spec points | Yes (auto-marked parts) |
 | Exam question | Past-paper style questions with command words; short parts auto-marked, long answers self-marked against the mark scheme or teacher-marked | Transfer, Rosenshine independent practice | Star is bright (stretch); weekly expedition | Auto or teacher-marked parts only |
 | Blank page / draw it (offline) | 3 minutes writing everything they know, or drawing the circuit, ray or force diagram; compare with the key idea card | Free recall, dual coding | Suggested at the start of a session | No (suggested, not tracked) |
-| Expedition | Topic review: 20-30 minutes of exam-hub question parts across one arm, mixing its stars, sub-topics and spec points (see Review timing) | Cumulative review, interleaving | Once a topic has been taught and its stars lit; optional, once per arm per week | Yes; also counts as a review for every star it covers |
+| Expedition | Topic review: about 40 minutes of harder exam-style parts across one arm, no hints, mixing its stars, sub-topics and spec points (see Review timing) | Cumulative review, interleaving | Once a topic has been taught and its stars lit; optional, once per arm per week | Yes; also counts as a review for every star it covers |
 
 A **weekly reflection** sits alongside the menu: before each check the student predicts their score (one tap), and on Fridays the hub shows prediction versus result and asks them to pick next week's three stars (EEF plan, monitor, evaluate).
 
@@ -135,8 +135,8 @@ A **topic review** reviews a whole arm in one sitting instead of star by star, a
 |  | Star check | Topic review | Past paper or paper section |
 | --- | --- | --- | --- |
 | Covers | One star, one question per spec point | One arm: every lit star at least once | Whatever the paper covers, across arms |
-| Questions | Short, star-only, 4-6 | Exam-hub question parts tagged to the arm's stars, plus a short recall item for any star with no exam question; mixed order | Real or practice paper parts, each tagged to its stars |
-| Length | About 5 min | 20-30 min (shorter version: 15 min, every due star plus 2 others) | 45 min section to a full paper |
+| Questions | Short, star-only, 4-6 | A harder challenge than a Star check: exam-style parts only, at least two per spec point, including a multi-step or explain part; no hints; mixed order | Real or practice paper parts, each tagged to its stars |
+| Length | About 5 min | About 40 min | 45 min section to a full paper |
 | Marking | Automatic | Auto-marked parts at once; written parts self-marked point by point against the mark scheme | Same as topic review; teacher-marked mocks count fully |
 | Offered when | A star is due (cap 2 a day) | Always available for any arm, finished or not. Home suggests it when 4 or more of an arm's stars are due, and prefers it in the run-in | Run-in and exam weeks, or when set by the teacher |
 
@@ -148,7 +148,7 @@ A **topic review** reviews a whole arm in one sitting instead of star by star, a
 
 **Self-marked answers.** These count as reviews for stars that are already lit, because ticking against the mark scheme point by point is honest enough for a refresh and is itself good practice. They can't light a star from dark on their own. If a student's self-marks run well above their auto-marked results on the same stars (the exam hub's honesty check), their self-marks stop counting until a teacher has moderated them. Teacher-marked mocks always count fully.
 
-**A topic review can light stars, not just refresh them.** Because it is always available, a student who already knows a topic can take it instead of working through one Star check at a time. To light a star from dark it has to be thorough on that star: at least one question part per spec point, at least 3 marks on the star, and those marks auto-marked or teacher-marked (self-marked parts refresh only). Each star that passes at the target's pass mark lights; the rest are queued for Star checks and fixes. The fresh-question rule still applies, so retaking it the same week draws different questions.
+**A topic review can light stars, not just refresh them.** Because it is always available, a student who already knows a topic can take it instead of working through one Star check at a time. It is deliberately a much harder, more intense exercise than Star checks (decided by John, Wed 16 Dec), so it is no shortcut. Proposed detail, not yet confirmed: exam-style parts only, at least two per spec point including a multi-step or explain part, no hints, about 40 minutes. To light a star from dark, those marks must be auto-marked or teacher-marked (self-marked parts refresh only). Each star that passes at the target's pass mark lights; the rest are queued for Star checks and fixes. The fresh-question rule still applies, so retaking it the same week draws different questions.
 
 **Single exam questions count too.** A correct answer to a momentum question is a review of the momentum star. Marks on a star from exam questions add up over 7 days: once they reach 3 marks at the pass mark, the star moves up the ladder (or relights if it had faded). A 6-mark momentum question does this on its own; three 1-mark questions do it together.
 
@@ -323,7 +323,7 @@ Twenty-one decisions, each with a recommendation; nothing goes into the dashboar
 | 17 | Gap ladder per star | 1 day after a rescue, then 7, 14, 30, 60, 90 days; a perfect pass on an overdue star jumps two steps | Keep 7/14/30/60 with no 90 |
 | 18 | Daily cap on Star checks | DECIDED by John (Wed 16 Dec): Home suggests 2 a day (1 in the exam weeks); students can always keep going and extra checks on due stars count | 3 a day |
 | 19 | Exam phases from the planner's first physics paper | Learning until 10 weeks before; run-in 10 to 4 weeks (every lit star checked once); exam weeks: Star checks only when exam practice shows a weakness | 8 and 3 weeks |
-| 20 | Topic review | Always available, finished topic or not; built from exam-hub parts, 20-30 min; lights each star it covers thoroughly (one part per spec point, 3+ auto- or teacher-marked marks) at the pass mark (John leaning yes, 16 Dec) | Only refreshes lit stars; dark stars need Star checks |
+| 20 | Topic review | DECIDED by John (Wed 16 Dec): always available and can light stars, but a much harder, more intense challenge than Star checks, pass mark set by target grade. Detail to confirm: exam-style parts only, 2+ per spec point incl. a multi-step or explain part, no hints, about 40 min | Only refreshes lit stars; dark stars need Star checks |
 | 21 | Do self-marked exam answers count as reviews? | Yes, for stars already lit, at the target's pass mark; paused if the honesty check flags them; never lights a dark star | Only auto-marked and teacher-marked parts count |
 
 ## Sources
