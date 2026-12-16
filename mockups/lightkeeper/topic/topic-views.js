@@ -1,0 +1,325 @@
+/* Radioactivity star pages: Learn cards, exam questions with guided marking, and the timed topic review.
+   Loaded after the page's own script (uses esc, ic, S, DEMO, renderNav from it), plus:
+   radioactivity-learn.js (COSMOS_LEARN), radioactivity-exam.js (COSMOS_EXAM, released papers only),
+   ../questions/mark.js (LKMark) and ../questions/radioactivity-data.js (Star check items, for the topic review).
+   Results are kept in this browser only (localStorage "lk-rad-results"); demo data only, never real students. */
+(function(){
+"use strict";
+var LEARN = window.COSMOS_LEARN || {}, EXAM = window.COSMOS_EXAM || [], M = window.LKMark;
+var Q = (window.LK_QUESTIONS || {}).radioactivity;
+var $ = function(s){ return document.querySelector(s); };
+var STAR = {}; S.forEach(function(s){ STAR[s.id] = s; });
+
+/* ---------- shared bits ---------- */
+// [[A|Z|X]] -> stacked nuclide; a chain of symbols with + or → never breaks across lines (John, 16 Dec)
+function rich(t){
+  t = esc(t);
+  var NUC = "\\[\\[[^\\]]+\\]\\]", TERM = "(?:\\d+ )?(?:" + NUC + "|\\?)";
+  t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
+  t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  return t.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
+    return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="nst"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>'; });
+}
+function para(t){ return String(t || "").split(/\n{2,}/).map(function(p){ return '<p>' + rich(p).replace(/\n/g, "<br>") + '</p>'; }).join(""); }
+function today(){ var d = new Date(); return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]; }
+function results(){ try { return JSON.parse(localStorage.getItem("lk-rad-results")) || []; } catch (e) { return []; } }
+function saveResult(r){ var a = results(); a.push(r); try { localStorage.setItem("lk-rad-results", JSON.stringify(a)); } catch (e) {} }
+window.COSMOS_RESULTS = results;
+function getGuided(){ try { return localStorage.getItem("lk-guided") !== "off"; } catch (e) { return true; } }
+function setGuided(v){ try { localStorage.setItem("lk-guided", v ? "on" : "off"); } catch (e) {} }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function back(id, word){ return '<a class="backlink" href="#' + id + '">' + ic("left") + esc(word) + '</a>'; }
+function head(s, word){
+  return '<div class="headrow"><div class="grow">' + back(s.id, s.name) + '<h1 class="title">' + esc(word) + '</h1><div class="pts">' + s.pts.map(function(p){ return p.id; }).join(" · ") + '</div></div></div>';
+}
+
+/* ---------- key words for a mark-scheme point (Guided hints) ---------- */
+var STOP = ("a an the of to in is it its and or but for on at by with as are be that this than then so has have each one all no not any from " +
+  "idea e.g eg ie i.e allow accept ignore reject owtte mp1 mp2 mp3 mp4 mp5 mp6 mp7 mp8 mp9 mp10 plus marks mark max use used using will can " +
+  "which who what when how there their they them more less very also only some evidence evaluation however presented means correct answer " +
+  "calculation substitution rearrangement value statement reference mention suitable owtte ecf dop condone award given shown seen").split(" ");
+function words(t){ return String(t).toLowerCase().replace(/\(\d\)/g, " ").replace(/[^a-z0-9\-−]+/g, " ").split(" ").filter(function(w){ return w.length > 2 && STOP.indexOf(w) < 0; }); }
+function stem(w){ return w.replace(/(ing|ed|es|s)$/, ""); }
+function keyWords(point){ var seen = {}, out = []; words(point).forEach(function(w){ var k = stem(w); if (!seen[k]){ seen[k] = 1; out.push(w); } }); return out.slice(0, 6); }
+function hasWord(answer, w){ var A = words(answer).map(stem); return A.indexOf(stem(w)) >= 0; }
+function cleanPoint(t){ return String(t).replace(/\s*\(\d\)\s*$/, "").replace(/^MP\d+\s*/i, ""); }
+function maxMarks(p){ return p.marks; }
+
+/* ---------- Learn ---------- */
+function renderLearn(s){
+  var cards = s.pts.map(function(p){
+    var c = LEARN[p.id]; if (!c) return "";
+    var steps = c.ex.steps.map(function(l){ var i = l.indexOf(" = "); return i < 0 ? '<div class="wl"><span class="wr">' + rich(l) + '</span></div>' : '<div class="wl"><span class="wlhs">' + rich(l.slice(0, i)) + '</span><span class="weq">=</span><span class="wr">' + rich(l.slice(i + 3)) + '</span></div>'; }).join("");
+    return '<section class="box lcard"><div class="lhead"><span class="pid">' + p.id + '</span><h2>' + esc(p.k) + '</h2></div>' +
+      '<ul class="key">' + c.key.map(function(k){ return '<li>' + rich(k) + '</li>'; }).join("") + '</ul>' +
+      '<div class="worked"><div class="k">Worked example</div><p class="q">' + rich(c.ex.q) + '</p><div class="work">' + steps + '</div></div>' +
+      '<div class="mistake"><div class="k">' + ic("warn") + 'Common mistake</div><p>' + rich(c.wrong) + '</p><p class="right">' + ic("tick") + rich(c.right) + '</p></div></section>';
+  }).join("");
+  $("#main").innerHTML = head(s, "Learn: " + s.name) + '<div class="lgrid">' + cards + '</div>' +
+    '<div class="after"><a class="btn main" href="../questions/index.html#' + s.id + '/check">Start Star check</a><a class="btn" href="' + labUrl(s.lab[0], "learn", s.id) + '">Learn it in the lab</a></div>';
+}
+
+/* ---------- Exam questions: list ---------- */
+function partsOf(id){ return EXAM.filter(function(p){ return p.star === id; }); }
+function lastFor(pid){ var r = results().filter(function(x){ return x.part === pid; }); return r[r.length - 1]; }
+function renderExamList(s){
+  var ps = partsOf(s.id);
+  var rows = ps.map(function(p){
+    var l = lastFor(p.id);
+    return '<a class="prow" href="#' + s.id + '/exam/' + encodeURIComponent(p.id) + '"><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(p.cmd || p.type) + (p.opts.length ? ' · marked for you' : '') + '</span>' +
+      '<span class="txt">' + rich(p.text.split("\n")[0]) + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span>' +
+      (l ? '<span class="done">' + ic("tick") + l.got + '/' + l.of + '</span>' : '') + '</a>';
+  }).join("");
+  $("#main").innerHTML = head(s, "Exam questions: " + s.name) +
+    '<p class="lead">' + ps.length + ' real exam question parts from released papers, without diagrams. Answer first, then mark it with the examiners\' mark scheme.</p>' +
+    '<div class="plist">' + rows + '</div>';
+}
+
+/* ---------- Exam questions: answer and mark one part ---------- */
+var EX = {};   // state per part id: {ans, pick, committed, ticks:{}, done, fix}
+function exState(pid){ return EX[pid] || (EX[pid] = {ans: "", pick: null, committed: false, ticks: {}, done: false, fix: ""}); }
+
+function questionHTML(p, st, lock){
+  var h = (p.stem ? '<div class="stem">' + para(p.stem) + '</div>' : '') + '<div class="qtext">' + para(p.text) + '</div>';
+  if (p.opts.length){
+    h += '<div class="opts">' + p.opts.map(function(o){
+      var cls = st.pick === o[0] ? " on" : "", mark = "";
+      if (lock){ if (o[0] === p.key){ cls += " right"; mark = ic("tick"); } else if (st.pick === o[0]){ cls += " wrong"; mark = ic("cross"); } }
+      return '<button class="opt' + cls + '" data-pick="' + o[0] + '"' + (lock ? ' disabled' : '') + '><b>' + o[0] + '</b><span>' + rich(o[1]) + '</span>' + mark + '</button>'; }).join("") + '</div>';
+  } else {
+    h += lock ? '<div class="ans locked">' + highlight(st.ans, p) + '</div>'
+              : '<textarea class="ans" data-ans rows="' + Math.min(10, 2 + p.marks * 2) + '" aria-label="Your answer" spellcheck="true">' + esc(st.ans) + '</textarea>';
+  }
+  return h;
+}
+// mark the student's own words that match a scheme point (underline + bold, never colour alone)
+function highlight(ans, p){
+  if (!String(ans).trim()) return '<span class="none">No answer written.</span>';
+  var keys = []; p.ms.forEach(function(m){ keyWords(m).forEach(function(w){ keys.push(stem(w)); }); });
+  return esc(ans).split(/(\s+)/).map(function(tok){ var w = tok.toLowerCase().replace(/[^a-z0-9\-−]/g, ""); return w.length > 2 && keys.indexOf(stem(w)) >= 0 ? '<mark>' + tok + '</mark>' : tok; }).join("").replace(/\n/g, "<br>");
+}
+function markingHTML(p, st){
+  var g = getGuided(), got = Math.min(maxMarks(p), Object.keys(st.ticks).filter(function(k){ return st.ticks[k]; }).length);
+  var h = '<div class="mhead"><h2>Mark it with the mark scheme</h2>' +
+    '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button></div>';
+  if (g) h += '<p class="hint">Tick each point your answer makes. The words that earn each point are listed; yours are marked in your answer.</p>';
+  h += '<ol class="ms">' + p.ms.map(function(m, i){
+    var on = !!st.ticks[i], kw = g ? keyWords(m) : [];
+    return '<li class="' + (on ? "on" : "") + '"><button class="tick" data-tick="' + i + '" aria-pressed="' + on + '" aria-label="I made this point"' + (st.done ? " disabled" : "") + '>' + (on ? ic("tick") : "") + '</button>' +
+      '<div><span class="pt">' + rich(cleanPoint(m)) + '</span>' +
+      (kw.length ? '<span class="kw">' + kw.map(function(w){ var y = hasWord(st.ans, w); return '<span class="chipw' + (y ? " y" : "") + '">' + (y ? ic("tick") : "") + esc(w) + '</span>'; }).join("") + '</span>' : '') + '</div></li>';
+  }).join("") + '</ol>';
+  if (g && (p.accepted.length || p.rejected.length)) h += '<div class="acc">' + (p.accepted.length ? '<p><b>Also accepted:</b> ' + p.accepted.map(esc).join("; ") + '</p>' : '') + (p.rejected.length ? '<p><b>Not accepted:</b> ' + p.rejected.map(esc).join("; ") + '</p>' : '') + '</div>';
+  if (g && p.er.errors.length) h += '<div class="didyou"><div class="k">Did you…?</div><ul>' + p.er.errors.map(function(e){ return '<li>' + esc(e) + '</li>'; }).join("") + '</ul><p class="small">Common slips from the examiners\' report.</p></div>';
+  h += '<div class="mfoot"><span class="score"><b>' + got + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + (p.ms.length > p.marks ? ' (up to ' + p.marks + ')' : '') + '</span>' +
+    (st.done ? '' : '<button class="btn done" data-done>Done</button>') + '</div>';
+  return h;
+}
+function examinerHTML(p){
+  if (!p.er.comment) return "";
+  return '<div class="examiner"><div class="k">What the examiners said</div><p>' + esc(p.er.comment) + '</p>' + (p.er.band && p.er.band !== "not stated" ? '<p class="small">Examiners\' report band: ' + esc(p.er.band) + '</p>' : '') + '</div>';
+}
+function renderPart(s, pid){
+  var ps = partsOf(s.id), i = ps.map(function(p){ return p.id; }).indexOf(pid), p = ps[i];
+  if (!p){ location.replace("#" + s.id + "/exam"); return; }
+  var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1];
+  var h = '<div class="headrow"><div class="grow">' + '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>' +
+    '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + esc(p.spec) + ' · ' + esc(p.cmd || p.type) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
+  h += '<section class="box qbox">' + questionHTML(p, st, st.committed);
+  if (!st.committed) h += '<div class="acts"><button class="btn main" data-commit' + (mcq && !st.pick ? " disabled" : "") + '>' + (mcq ? "Check" : "Commit answer") + '</button>' + (mcq ? '' : '<span class="small">The mark scheme opens once your answer is in. You can\'t change it after.</span>') + '</div>';
+  h += '</section>';
+  if (st.committed && mcq){
+    var ok = st.pick === p.key;
+    h += '<section class="box result ' + (ok ? "ok" : "no") + '"><h2>' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time: the answer is " + esc(p.key)) + '</h2>' + examinerHTML(p) + '</section>';
+  }
+  if (st.committed && !mcq){
+    h += '<section class="box marking">' + markingHTML(p, st) + '</section>';
+    if (st.done){
+      h += '<section class="box">' + examinerHTML(p) + '<h2 class="fixh">' + ic("fix") + 'Fix it</h2><p>Rewrite your answer using the points you missed. This doesn\'t change your mark.</p>' +
+        '<textarea class="ans" data-fix rows="4" aria-label="Your improved answer">' + esc(st.fix) + '</textarea>' +
+        '<div class="acts"><button class="btn" data-savefix>Save</button><span class="small" id="fixsaved">' + (st.fixSaved ? "Saved." : "") + '</span></div></section>';
+    }
+  }
+  if (st.committed && (mcq || st.done)) h += '<div class="after">' + (nx ? '<a class="btn main" href="#' + s.id + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : '') + '<a class="btn" href="#' + s.id + '">Back to ' + esc(s.name) + '</a></div>';
+  $("#main").innerHTML = h;
+  var ta = $("[data-ans]"); if (ta) ta.addEventListener("input", function(){ st.ans = ta.value; });
+  var fx = $("[data-fix]"); if (fx) fx.addEventListener("input", function(){ st.fix = fx.value; st.fixSaved = false; });
+}
+function partClick(e, s, pid){
+  var p = partsOf(s.id).filter(function(x){ return x.id === pid; })[0], st = exState(pid), t;
+  if ((t = e.target.closest("[data-pick]"))){ st.pick = t.dataset.pick; renderPart(s, pid); return; }
+  if (e.target.closest("[data-commit]")){
+    var ta = $("[data-ans]"); if (ta) st.ans = ta.value; st.committed = true;
+    if (p.opts.length){ var ok = st.pick === p.key; saveResult({star: s.id, kind: "Exam question", part: pid, got: ok ? p.marks : 0, of: p.marks, date: today(), auto: true}); }
+    renderPart(s, pid); return;
+  }
+  if (e.target.closest("[data-guided]")){ setGuided(!getGuided()); renderPart(s, pid); return; }
+  if ((t = e.target.closest("[data-tick]"))){ st.ticks[t.dataset.tick] = !st.ticks[t.dataset.tick]; renderPart(s, pid); return; }
+  if (e.target.closest("[data-done]")){
+    st.done = true; var got = Math.min(p.marks, Object.keys(st.ticks).filter(function(k){ return st.ticks[k]; }).length);
+    saveResult({star: s.id, kind: "Exam question", part: pid, got: got, of: p.marks, date: today(), auto: false}); renderPart(s, pid); return;
+  }
+  if (e.target.closest("[data-savefix]")){ st.fixSaved = true; var el = $("#fixsaved"); if (el) el.textContent = "Saved."; return; }
+}
+
+/* ---------- Topic review (timed) ---------- */
+// Section A: one of our own questions per spec point (multiple choice, typed or calculation), auto-marked.
+// Section B: released exam parts, about as many marks again, one star after another. ~1 min per mark, 25% extra time.
+// Unanswered = 0 at time-out; the clock stops at Submit; marking is never timed (John, 16 Dec).
+var RV = null;
+function extraTime(){ try { var p = JSON.parse(localStorage.getItem("lk-profile")) || {}; return !!p.extra; } catch (e) { return false; } }
+function setExtra(v){ try { var p = JSON.parse(localStorage.getItem("lk-profile")) || {}; p.extra = !!v; localStorage.setItem("lk-profile", JSON.stringify(p)); } catch (e) {} }
+function buildReview(){
+  var A = [];
+  S.forEach(function(s){ s.pts.forEach(function(pt){
+    var c = Q.items.filter(function(it){ return it.spec === pt.id && it.use.indexOf("check") >= 0 && /^(mcq|typed|numeric)$/.test(it.type); });
+    if (!c.length) return;
+    var it = c[Math.floor(Math.random() * c.length)], vi = it.variants ? Math.floor(Math.random() * it.variants.length) : 0;
+    A.push({item: it, vi: vi, order: it.options ? shuffle(it.options.map(function(_, i){ return i; })) : null, resp: null, star: s.id});
+  }); });
+  var aMarks = A.length, B = [], bMarks = 0;
+  // one exam part per star first (written answers preferred), then fill up to about the same number of marks
+  var pool = {}; S.forEach(function(s){ pool[s.id] = shuffle(partsOf(s.id).filter(function(p){ return p.marks <= 4; })); });
+  var round = 0;
+  while (bMarks < aMarks && round < 6){
+    S.forEach(function(s){ if (bMarks >= aMarks) return; var p = pool[s.id].shift(); if (p && bMarks + p.marks <= aMarks + 2){ B.push({part: p, ans: "", pick: null, ticks: {}, done: false}); bMarks += p.marks; } });
+    round++;
+  }
+  var total = aMarks + bMarks;
+  return {A: A, B: B, total: total, mins: total, started: null, endAt: null, submitted: false, timer: null};
+}
+function reviewSecs(){ return Math.round(RV.mins * 60 * (extraTime() ? 1.25 : 1)); }
+function fmt(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2); }
+function renderReviewIntro(){
+  if (!RV || RV.submitted) RV = buildReview();
+  var x = extraTime();
+  $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">Topic review: Radioactivity</h1><div class="pts">All 9 stars · timed</div></div></div>' +
+    '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.A.length + '</b><span>quick questions, one per spec point</span></div><div class="stat"><b>' + RV.B.length + '</b><span>real exam question parts</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div><div class="stat"><b>' + Math.round(reviewSecs() / 60) + '</b><span>minutes</span></div></div>' +
+    '<p>About one minute per mark, like the real exam. No hints. Anything unanswered when time runs out scores zero. You mark the written answers yourself afterwards, with no clock.</p>' +
+    '<label class="xt"><input type="checkbox" data-extra' + (x ? " checked" : "") + '> I get extra time (25% more)</label>' +
+    '<div class="acts"><button class="btn main" data-start>Start the review</button></div></section>';
+}
+function aItemHTML(a, k, lock){
+  var it = a.item, v = M.variantOf ? M.variantOf(it, a.vi) : (it.variants ? it.variants[a.vi] : {});
+  var h = '<div class="ritem" data-a="' + k + '"><div class="rn">' + (k + 1) + '</div><div class="rb"><p class="q">' + rich(M.fill(it.stem, v)) + '</p>';
+  if (it.type === "mcq"){
+    h += '<div class="opts">' + a.order.map(function(oi){ var o = it.options[oi], on = a.resp === oi, cls = on ? " on" : "", mk = "";
+      if (lock){ if (o.ok){ cls += " right"; mk = ic("tick"); } else if (on){ cls += " wrong"; mk = ic("cross"); } }
+      return '<button class="opt' + cls + '" data-aopt="' + oi + '"' + (lock ? " disabled" : "") + '><span>' + rich(M.fill(o.t, v)) + '</span>' + mk + '</button>'; }).join("") + '</div>';
+  } else if (it.type === "typed"){
+    h += '<input class="tx" data-atext value="' + esc(a.resp || "") + '"' + (lock ? " disabled" : "") + ' autocomplete="off" aria-label="Your answer">';
+  } else {
+    var u = it.unit && it.unit.show ? '<span class="unit">' + esc(it.unit.show) + '</span>' : '';
+    h += '<div class="inrow"><input class="tx num" data-anum inputmode="decimal" value="' + esc((a.resp && a.resp.value) || "") + '"' + (lock ? " disabled" : "") + ' autocomplete="off" aria-label="Your answer">' + u + '</div>';
+  }
+  if (lock){ var r = a.res; h += '<p class="fb ' + (r.ok ? "ok" : "no") + '">' + ic(r.ok ? "tick" : "cross") + (r.ok ? "Right. " : "Not this time. ") + rich(M.fill(r.why || it.feedback || "", v)) + '</p>'; }
+  return h + '</div></div>';
+}
+function bItemHTML(b, k, lock){
+  var p = b.part;
+  var h = '<div class="ritem" data-b="' + k + '"><div class="rn">' + (RV.A.length + k + 1) + '</div><div class="rb"><div class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div>' +
+    (p.stem ? '<div class="stem">' + para(p.stem) + '</div>' : '') + '<div class="qtext">' + para(p.text) + '</div>';
+  if (p.opts.length){
+    h += '<div class="opts">' + p.opts.map(function(o){ var on = b.pick === o[0], cls = on ? " on" : "", mk = "";
+      if (lock){ if (o[0] === p.key){ cls += " right"; mk = ic("tick"); } else if (on){ cls += " wrong"; mk = ic("cross"); } }
+      return '<button class="opt' + cls + '" data-bopt="' + o[0] + '"' + (lock ? " disabled" : "") + '><b>' + o[0] + '</b><span>' + rich(o[1]) + '</span>' + mk + '</button>'; }).join("") + '</div>';
+  } else if (!lock){
+    h += '<textarea class="ans" data-bans rows="' + Math.min(8, 2 + p.marks * 2) + '" aria-label="Your answer">' + esc(b.ans) + '</textarea>';
+  } else {
+    h += '<div class="ans locked">' + highlight(b.ans, p) + '</div><div class="marking">' + markingHTML(p, b).replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-guided/g, "data-guided-r") + '</div>';
+  }
+  return h + '</div></div>';
+}
+function renderReviewTest(){
+  var h = '<div class="timer" id="timer"><span class="lab">Topic review: Radioactivity</span><span class="clock" id="clock"></span><button class="btn done" data-submit>Submit</button></div>' +
+    '<h2 class="sec">Section A: quick questions</h2>' + RV.A.map(function(a, k){ return aItemHTML(a, k, false); }).join("") +
+    '<h2 class="sec">Section B: exam questions</h2>' + RV.B.map(function(b, k){ return bItemHTML(b, k, false); }).join("");
+  $("#main").innerHTML = h;
+  tick();
+}
+function tick(){
+  if (!RV || RV.submitted) return;
+  var left = (RV.endAt - Date.now()) / 1000, c = $("#clock");
+  if (c) c.textContent = fmt(left) + " left";
+  if (left <= 0){ submitReview(); return; }
+  clearTimeout(RV.timer); RV.timer = setTimeout(tick, 500);
+}
+function readReview(){
+  document.querySelectorAll("[data-a]").forEach(function(el){ var a = RV.A[+el.dataset.a], t;
+    if ((t = el.querySelector("[data-atext]"))) a.resp = t.value;
+    if ((t = el.querySelector("[data-anum]"))) a.resp = {value: t.value}; });
+  document.querySelectorAll("[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b], t = el.querySelector("[data-bans]"); if (t) b.ans = t.value; });
+}
+function submitReview(){
+  readReview(); clearTimeout(RV.timer); RV.submitted = true; RV.took = Math.round((Date.now() - RV.started) / 1000);
+  RV.A.forEach(function(a){ a.res = a.resp == null || a.resp === "" ? {ok: false, why: ""} : M.markItem(a.item, a.vi, a.resp); });
+  renderReviewResults(); window.scrollTo(0, 0);
+}
+function reviewScore(){
+  var by = {}; S.forEach(function(s){ by[s.id] = {got: 0, of: 0, open: 0}; });
+  RV.A.forEach(function(a){ by[a.star].of += 1; if (a.res.ok) by[a.star].got += 1; });
+  RV.B.forEach(function(b){ var p = b.part, r = by[p.star]; r.of += p.marks;
+    if (p.opts.length){ if (b.pick === p.key) r.got += p.marks; }
+    else if (b.done) r.got += Math.min(p.marks, Object.keys(b.ticks).filter(function(k){ return b.ticks[k]; }).length);
+    else r.open += 1; });
+  return by;
+}
+function renderReviewResults(){
+  var by = reviewScore(), got = 0, of = 0, open = 0;
+  S.forEach(function(s){ got += by[s.id].got; of += by[s.id].of; open += by[s.id].open; });
+  var rows = S.map(function(s){ var r = by[s.id], pc = r.of ? Math.round(100 * r.got / r.of) : 0;
+    return '<tr><td><a href="#' + s.id + '">' + esc(s.name) + '</a></td><td><b>' + r.got + '</b> of ' + r.of + '</td><td><span class="bar"><i style="width:' + pc + '%"></i></span>' + pc + '%' + (r.open ? ' <span class="small">(' + r.open + ' to mark)</span>' : '') + '</td></tr>'; }).join("");
+  var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">Topic review: your results</h1><div class="pts">Took ' + fmt(RV.took) + ' of ' + fmt(reviewSecs()) + '</div></div></div>' +
+    '<section class="box"><div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks so far</span></div><div class="stat"><b>' + open + '</b><span>written answers to mark</span></div></div>' +
+    (open ? '<p>Mark your written answers in Section B below. The clock has stopped.</p>' : '') +
+    '<table class="rtab"><thead><tr><th>Star</th><th>Marks</th><th>Score</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    (open ? '' : '<div class="acts"><button class="btn done" data-rsave' + (RV.saved ? " disabled" : "") + '>' + (RV.saved ? "Saved to your stars" : "Save to your stars") + '</button></div>') + '</section>' +
+    '<h2 class="sec">Section A: quick questions</h2>' + RV.A.map(function(a, k){ return aItemHTML(a, k, true); }).join("") +
+    '<h2 class="sec">Section B: exam questions</h2>' + RV.B.map(function(b, k){ return bItemHTML(b, k, true); }).join("");
+  $("#main").innerHTML = h;
+}
+function reviewClick(e){
+  var t;
+  if (e.target.closest("[data-extra]")){ setExtra(e.target.closest("[data-extra]").checked); renderReviewIntro(); return; }
+  if (e.target.closest("[data-start]")){ RV.started = Date.now(); RV.endAt = RV.started + reviewSecs() * 1000; renderReviewTest(); window.scrollTo(0, 0); return; }
+  if (e.target.closest("[data-submit]")){ submitReview(); return; }
+  if (!RV) return;
+  if (!RV.submitted){
+    if ((t = e.target.closest("[data-aopt]"))){ readReview(); var a = RV.A[+t.closest("[data-a]").dataset.a]; a.resp = +t.dataset.aopt; t.closest(".opts").querySelectorAll(".opt").forEach(function(b){ b.classList.toggle("on", b === t); }); return; }
+    if ((t = e.target.closest("[data-bopt]"))){ var b = RV.B[+t.closest("[data-b]").dataset.b]; b.pick = t.dataset.bopt; t.closest(".opts").querySelectorAll(".opt").forEach(function(x){ x.classList.toggle("on", x === t); }); return; }
+    return;
+  }
+  if ((t = e.target.closest("[data-btick]"))){ var kv = t.dataset.btick.split(":"), bb = RV.B[+kv[0]]; bb.ticks[kv[1]] = !bb.ticks[kv[1]]; keepScroll(renderReviewResults); return; }
+  if ((t = e.target.closest("[data-bdone]"))){ RV.B[+t.dataset.bdone].done = true; keepScroll(renderReviewResults); return; }
+  if (e.target.closest("[data-guided-r]")){ setGuided(!getGuided()); keepScroll(renderReviewResults); return; }
+  if (e.target.closest("[data-rsave]") && !RV.saved){
+    var by = reviewScore(); S.forEach(function(s){ if (by[s.id].of) saveResult({star: s.id, kind: "Topic review", got: by[s.id].got, of: by[s.id].of, date: today()}); });
+    RV.saved = true; keepScroll(renderReviewResults); return;
+  }
+}
+function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); }
+window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.matches && e.target.matches("[data-atext],[data-anum]")) e.preventDefault(); });
+
+/* ---------- routing hook for the page ---------- */
+window.COSMOS_VIEWS = {
+  route: function(h){
+    var m = h.match(/^(S5\d)\/(learn|exam|spot)(?:\/(.+))?$/);
+    if (h === "review"){ renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted) renderReviewResults(); else renderReviewIntro(); return true; }
+    if (!m || !STAR[m[1]]) return false;
+    var s = STAR[m[1]];
+    if (m[2] === "spot"){ location.replace("../questions/index.html#" + s.id + "/spot"); return true; }
+    renderNav(s.id);
+    if (m[2] === "learn") renderLearn(s);
+    else if (m[3]) renderPart(s, decodeURIComponent(m[3]));
+    else renderExamList(s);
+    return true;
+  },
+  click: function(e){
+    var h = location.hash.slice(1), m = h.match(/^(S5\d)\/exam\/(.+)$/);
+    if (m && STAR[m[1]]) { partClick(e, STAR[m[1]], decodeURIComponent(m[2])); return; }
+    if (h === "review") reviewClick(e);
+  },
+  parts: partsOf, results: results
+};
+document.addEventListener("click", function(e){ window.COSMOS_VIEWS.click(e); });
+})();

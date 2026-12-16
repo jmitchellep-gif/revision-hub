@@ -102,6 +102,7 @@ input.tx:focus{outline:2px solid var(--focus);outline-offset:1px}
 .hint{color:var(--dim);font-size:var(--fs-cap)}
 .acts{display:flex;gap:10px;margin-top:14px;align-items:center}
 .btn{min-height:var(--tap);padding:0 22px;border-radius:12px;border:1px solid var(--change-edge);background:var(--change);font-weight:700}
+a.btn{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
 .btn.main{background:var(--main);color:var(--main-ink);border-color:var(--main)}
 .btn.done{background:var(--done);color:var(--done-ink);border-color:var(--done)}
 .btn:disabled{opacity:.45;cursor:default}
@@ -123,11 +124,12 @@ input.tx:focus{outline:2px solid var(--focus);outline-offset:1px}
 .rules{color:var(--mut);font-size:var(--fs-small);margin:0 0 18px}
 .empty{color:var(--mut);padding:40px 0}
 svg.gr text{fill:var(--mut);font:600 13px var(--font-body)}
+.top a.back{color:var(--info)}
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Star check questions</h1><span class="sub">Radioactivity</span>
+  <h1>Star check questions</h1><a class="sub back" id="toStar" href="../topic/radioactivity.html">Back to the star page</a>
   <span class="pill" id="status"></span>
 </header>
 <div class="wrap">
@@ -165,6 +167,7 @@ function count(star){ return ITEMS.filter(function(i){ return i.star === star; }
 $("#status").textContent = "Radioactivity · " + ITEMS.length + " questions · " + new Set(ITEMS.map(function (it) { return it.star; })).size + " of 9 stars";
 
 function nav(){
+  var tb = document.getElementById("toStar"); if (tb) tb.href = "../topic/radioactivity.html#" + state.star;
   var h = '<h2>Stars</h2>';
   Object.keys(D.stars).forEach(function(id){
     var n = count(id);
@@ -402,7 +405,11 @@ function renderCheck(){
       h += '<p class="big">Not lit yet</p><p>' + (stop ? 'You missed the first two, so the check stopped early.' : right + ' of ' + n + ' right.') + '</p>';
       h += '<p>Next: a fix on ' + missed.map(function(s){ return s + ' (' + esc(D.spec[s].key_idea) + ')'; }).join(', ') + '. Key idea card, worked example, then Spot the error, then a fresh Star check.</p>';
     }
-    h += '<div class="acts"><button class="btn main" id="again">New Star check</button></div>';
+    h += '<div class="acts"><button class="btn main" id="again">New Star check</button><a class="btn" href="../topic/radioactivity.html#' + state.star + '">Back to the star page</a></div>';
+    if (!c.saved){ c.saved = true; // the star page lists it under "Your evidence" (this browser only, demo data)
+      try { var d = new Date(), all = JSON.parse(localStorage.getItem("lk-rad-results")) || [];
+        all.push({star: state.star, kind: "Star check", got: right, of: n, date: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]});
+        localStorage.setItem("lk-rad-results", JSON.stringify(all)); } catch (e) {} }
   }
   $("#body").innerHTML = h + '</div>';
   var a = $("#again"); if (a) a.onclick = function(){ startCheck(c.list.length); };
@@ -413,13 +420,19 @@ function render(){
   nav();
   var star = D.stars[state.star], items = ITEMS.filter(function(i){ return i.star === state.star; });
   var h = '<div class="head"><div><div class="pts">' + state.star + ' · ' + star.spec.join(', ') + '</div><h2>' + esc(star.name) + '</h2></div>';
-  h += '<div class="seg" role="group">' + [["review", "Review"], ["try", "Try each"], ["check", "Star check"]].map(function(m){ return '<button data-mode="' + m[0] + '" class="' + (state.mode === m[0] ? 'on' : '') + '">' + m[1] + '</button>'; }).join('') + '</div></div><div id="body"></div>';
+  h += '<div class="seg" role="group">' + [["review", "Review"], ["try", "Try each"], ["check", "Star check"], ["spot", "Spot the error"]].map(function(m){ return '<button data-mode="' + m[0] + '" class="' + (state.mode === m[0] ? 'on' : '') + '">' + m[1] + '</button>'; }).join('') + '</div></div><div id="body"></div>';
   $("#main").innerHTML = h;
   $(".seg").onclick = function(e){ var b = e.target.closest("[data-mode]"); if (!b) return; state.mode = b.dataset.mode; state.check = null; state.only = null; render(); };
   if (!items.length){ $("#body").innerHTML = '<p class="empty">Questions for this star are not written yet. They follow once the sample is approved.</p>'; return; }
   if (state.mode === "check"){
     $("#body").innerHTML = '<div class="chk"><p class="rules">Questions from this star only, spec points in turn, never two versions of the same question. First check 10 questions; a review check is shorter. Stops early after 2 wrong of the first 2. Lights at 70% (target grade 6) with every spec point right at least once.</p><div class="acts"><button class="btn main" id="go">First check (10 questions)</button><button class="btn" id="go2">Review check (5 questions)</button></div></div>';
     $("#go").onclick = function(){ startCheck(10); }; $("#go2").onclick = function(){ startCheck(5); }; return;
+  }
+  if (state.mode === "spot"){
+    var ps = items.filter(function(i){ return i.use.indexOf("practice") >= 0; });
+    var pb = '<p class="rules">Practice: find the line where each worked answer first goes wrong, then fix it. These are separate from the Star check questions.</p>';
+    ps.forEach(function(it){ pb += tryCard(it, "spot-" + it.id); });
+    $("#body").innerHTML = pb; return;
   }
   var b = '';
   star.spec.forEach(function(s){

@@ -33,6 +33,7 @@ nav .sub{font:700 var(--fs-cap) var(--font-head);color:var(--dim);margin:12px 0 
 .st.fading{color:var(--fade)}
 .st.dark{color:var(--dim)}
 .st.rescue{color:var(--info)}
+.st.tried{color:var(--mut)}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border:1px solid var(--edge2);border-radius:999px;font-size:var(--fs-cap);color:var(--mut);white-space:nowrap}
 h1.title{margin:0;font:800 32px/1.15 var(--font-head)}
 .headrow{display:flex;align-items:flex-start;gap:18px;margin:6px 0 18px}
@@ -78,9 +79,15 @@ h1.title{margin:0;font:800 32px/1.15 var(--font-head)}
 .stat{flex:1;min-width:110px;padding:10px 12px;border:1px solid var(--edge);border-radius:12px}
 .stat b{display:block;font:800 26px/1.1 var(--font-head)}
 .stat span{font-size:var(--fs-cap);color:var(--mut)}
-.modes{display:flex;gap:8px}
+.modes{display:flex;gap:8px;margin:6px 0 4px}
+.modes a.chip.go{min-height:40px;padding:6px 16px;color:var(--ink);text-decoration:none;font-size:var(--fs-small)}
+.modes a.chip.go:hover{border-color:var(--info);color:var(--info)}
+.labsec+.labsec{margin-top:10px;padding-top:10px;border-top:1px solid var(--edge)}
+.also{display:block;margin-top:4px;color:var(--mut);font-size:var(--fs-small)}
+a.linkbtn{display:inline}
 .ex{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.ex li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 12px;border:1px solid var(--edge);border-radius:12px}
+.ex li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;color:inherit;text-decoration:none}
+.ex li a:hover{border-color:var(--edge2);background:rgba(255,255,255,.02)}
 .ex .src{font-size:var(--fs-cap);color:var(--dim)}
 .ex .txt{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ex .mk{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-size:var(--fs-cap);color:var(--mut)}
@@ -107,6 +114,111 @@ table.map{width:100%;border-collapse:separate;border-spacing:0;background:var(--
 .bs.ready{color:var(--info)} .bs.part{color:var(--warn)} .bs.todo{color:var(--dim)}
 .legend{display:flex;gap:22px;margin:10px 0 18px;color:var(--mut);font-size:var(--fs-small)}
 .intro{color:var(--mut);max-width:880px;margin:6px 0 10px}
+/* ---- Learn, exam questions, topic review (topic-views.js) ---- */
+.backlink{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:var(--mut);text-decoration:none;font-size:var(--fs-small)}
+.backlink:hover{color:var(--ink)} .backlink svg{width:18px;height:18px}
+.lead{color:var(--mut);margin:-6px 0 16px;max-width:70ch}
+.small{font-size:var(--fs-cap);color:var(--mut)}
+.after{display:flex;gap:12px;align-items:center;margin-top:20px}
+.eq{display:inline-block;white-space:nowrap;max-width:100%;overflow-x:auto;vertical-align:middle}
+.nuc{display:inline-flex;align-items:center;vertical-align:middle;margin:0 1px}
+.nuc .nst{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.68em;line-height:1.05;margin-right:2px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:18px}
+.lcard .lhead{display:flex;gap:10px;align-items:baseline}
+.lcard .pid{font:700 var(--fs-cap) var(--font-head);color:var(--dim)}
+.lcard ul.key{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.lcard .k{font:700 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:flex;gap:6px;align-items:center}
+.lcard .k svg{width:16px;height:16px}
+.worked{padding:12px 14px;border:1px solid var(--edge);border-radius:12px;background:rgba(255,255,255,.02)}
+.worked .q{color:var(--ink);margin:4px 0 8px}
+.work{display:grid;grid-template-columns:max-content max-content 1fr;gap:4px 8px;font-variant-numeric:tabular-nums}
+.work .wl{display:contents}
+.work .wl>.wr:only-child{grid-column:1/-1}
+.work .wlhs{text-align:right;color:var(--mut)} .work .weq{color:var(--mut)}
+.mistake p{margin:4px 0 0}
+.mistake .right{display:flex;gap:8px;align-items:flex-start;color:var(--ink)}
+.mistake .right svg{width:20px;height:20px;flex:none;color:var(--done);margin-top:2px}
+.plist{display:flex;flex-direction:column;gap:8px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;padding:12px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--panel);color:inherit;text-decoration:none;min-height:var(--tap)}
+.prow:hover{border-color:var(--edge2)}
+.prow .src{font-size:var(--fs-cap);color:var(--dim)}
+.prow .txt{grid-column:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .mk{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-size:var(--fs-cap);color:var(--mut)}
+.prow .mk b{display:block;font:800 20px/1 var(--font-head);color:var(--ink)}
+.prow .done{grid-row:1/3;grid-column:3;align-self:center;display:flex;gap:4px;align-items:center;font-size:var(--fs-small);color:var(--ink)}
+.prow .done svg{width:18px;height:18px;color:var(--done)}
+.qbox .stem p,.qbox .qtext p,.ritem .stem p,.ritem .qtext p{margin:0 0 10px;color:var(--ink)}
+.stem{color:var(--mut)} .stem p{color:var(--mut)!important}
+.qtext{font-weight:600}
+textarea.ans,input.tx{width:100%;font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--edge2);border-radius:12px;padding:12px 14px;line-height:1.5}
+textarea.ans:focus,input.tx:focus{outline:2px solid var(--focus);outline-offset:1px}
+input.tx{min-height:var(--tap);max-width:420px} input.tx.num{max-width:200px}
+.inrow{display:flex;gap:10px;align-items:center}
+.unit{color:var(--mut)}
+.ans.locked{background:rgba(255,255,255,.02);border:1px dashed var(--edge2);border-radius:12px;padding:12px 14px;white-space:normal}
+.ans.locked mark{background:none;color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-color:var(--info);text-decoration-thickness:2px;text-underline-offset:3px}
+.ans .none{color:var(--dim)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--tap);padding:8px 14px;text-align:left;background:var(--panel2);border:1px solid var(--edge2);border-radius:12px}
+.opt b{font:800 18px var(--font-head);width:22px}
+.opt span{flex:1}
+.opt svg{width:22px;height:22px;flex:none}
+.opt.on{background:var(--sel);border-color:var(--sel-edge)}
+.opt.right{border-color:var(--done);box-shadow:inset 0 0 0 1px var(--done)} .opt.right svg{color:var(--done)}
+.opt.wrong{border-color:var(--notyet)} .opt.wrong svg{color:var(--notyet)}
+.btn.done{background:var(--done);color:var(--done-ink);border-color:var(--done)}
+.btn[disabled]{opacity:.45;cursor:default}
+.result h2 svg{width:26px;height:26px}
+.result.ok h2 svg{color:var(--done)} .result.no h2 svg{color:var(--notyet)}
+.mhead{display:flex;align-items:center;gap:12px}
+.mhead h2{flex:1}
+.tog{display:inline-flex;align-items:center;gap:10px;min-height:var(--tap);padding:0 14px;border-radius:12px;background:var(--change);border:1px solid var(--change-edge);font-weight:700}
+.tog .sw{width:38px;height:22px;border-radius:999px;background:var(--panel2);border:1px solid var(--edge2);position:relative}
+.tog .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--mut);transition:left .15s}
+.tog.on .sw{background:var(--sel)} .tog.on .sw::after{left:18px;background:var(--ink)}
+.hint{margin:0;color:var(--mut);font-size:var(--fs-small)}
+ol.ms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ol.ms li{display:flex;gap:12px;align-items:flex-start;padding:8px 10px;border:1px solid var(--edge);border-radius:12px}
+ol.ms li.on{border-color:var(--done)}
+.tick{flex:none;width:44px;height:44px;border-radius:10px;background:var(--panel2);border:2px solid var(--edge2);display:flex;align-items:center;justify-content:center}
+.tick svg{width:24px;height:24px;color:var(--done)}
+li.on .tick{border-color:var(--done)}
+ol.ms .pt{display:block;color:var(--ink);padding-top:9px}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chipw{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border:1px solid var(--edge2);border-radius:999px;font-size:var(--fs-cap);color:var(--mut)}
+.chipw.y{color:var(--ink);border-color:var(--info);font-weight:700} .chipw svg{width:14px;height:14px;color:var(--info)}
+.acc p,.didyou p{margin:4px 0;font-size:var(--fs-small)}
+.didyou{padding:10px 14px;border:1px solid var(--edge2);border-radius:12px}
+.didyou ul{margin:4px 0;padding-left:20px;color:var(--ink)}
+.didyou .k,.examiner .k{font:700 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.mfoot{display:flex;align-items:center;gap:16px;justify-content:flex-end}
+.mfoot .score{font-size:var(--fs-small);color:var(--mut)} .mfoot .score b{font:800 26px var(--font-head);color:var(--ink)}
+.examiner p{color:var(--ink)}
+.fixh{margin-top:6px}
+.rintro .xt{display:flex;align-items:center;gap:10px;min-height:var(--tap);cursor:pointer}
+.rintro .xt input{width:22px;height:22px}
+.timer{position:sticky;top:64px;z-index:4;display:flex;align-items:center;gap:16px;padding:12px 18px;margin-bottom:18px;background:var(--panel-solid);border:1px solid var(--edge2);border-radius:var(--r)}
+.timer .lab{flex:1;font-weight:700}
+.timer .clock{font:800 26px var(--font-head);font-variant-numeric:tabular-nums}
+h2.sec{font:800 22px var(--font-head);margin:22px 0 10px}
+.ritem{display:flex;gap:14px;padding:16px 18px;margin-bottom:12px;background:var(--panel);border:1px solid var(--edge);border-radius:var(--r)}
+.ritem .rn{font:800 20px var(--font-head);color:var(--dim);width:30px;flex:none}
+.ritem .rb{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.ritem .q{margin:0;font-weight:600}
+.ritem .src{font-size:var(--fs-cap);color:var(--dim)}
+.ritem .marking{display:flex;flex-direction:column;gap:10px}
+.fb{display:flex;gap:8px;align-items:flex-start;margin:0;color:var(--ink)}
+.fb svg{width:20px;height:20px;flex:none;margin-top:2px}
+.fb.ok svg{color:var(--done)} .fb.no svg{color:var(--notyet)}
+table.rtab{width:100%;border-collapse:collapse}
+.rtab th,.rtab td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--edge)}
+.rtab th{font:700 var(--fs-cap) var(--font-head);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.rtab a{color:var(--ink);font-weight:700}
+.rtab .bar{display:inline-block;width:120px;height:10px;border-radius:999px;background:var(--panel2);margin-right:10px;vertical-align:middle;overflow:hidden}
+.rtab .bar i{display:block;height:100%;background:var(--info)}
+.headrow .btn.main{align-self:center}
+#main>section.box+section.box{margin-top:16px}
+.prow .txt b,.ex .txt b{font-weight:inherit}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--panel-solid);border:1px solid var(--edge2);border-radius:12px;padding:12px 20px;font-size:var(--fs-small);box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 </style>
@@ -115,7 +227,7 @@ table.map{width:100%;border-collapse:separate;border-spacing:0;background:var(--
 <header class="top">
   <a class="brand" id="homeLink" href="../home-plain.html" title="Home">Cosmos</a>
   <span class="crumb"><a id="homeCrumb" href="../home-plain.html">Home</a> › Radioactivity</span>
-  <div class="who"><span>Demo student</span><span>Target 6</span></div>
+  <div class="who" id="who"><span>Demo student</span><span>Target 6</span></div>
 </header>
 <div class="wrap">
   <nav id="nav"></nav>
@@ -124,14 +236,17 @@ table.map{width:100%;border-collapse:separate;border-spacing:0;background:var(--
 <script>
 (function(){ // back to whichever Home (story or plain) or dashboard the student came from
   var r = document.referrer, k = "cosmos-home", h;
-  try { if (r && new URL(r).origin === location.origin && !/\/topic\//.test(new URL(r).pathname)) sessionStorage.setItem(k, r.split("#")[0]); h = sessionStorage.getItem(k); } catch (e) {}
+  try { if (r && new URL(r).origin === location.origin && !/\/(topic|questions|sims)\//.test(new URL(r).pathname)) sessionStorage.setItem(k, r.split("#")[0]); h = sessionStorage.getItem(k); } catch (e) {}
   if (h) { document.getElementById("homeLink").href = h; document.getElementById("homeCrumb").href = h; }
 })();
 </script>
 <div class="toast" id="toast" role="status"></div>
-<script src="radioactivity-stars.js"></script>
+<script src="../data.js"></script><script src="../stars.js"></script><script src="../student.js"></script>
+<script src="radioactivity-stars.js"></script><script src="radioactivity-learn.js"></script><script src="radioactivity-exam.js"></script>
+<script src="../questions/mark.js"></script><script src="../questions/radioactivity-data.js"></script>
 <script>
 var T = window.COSMOS_TOPIC, S = T.stars;
+var VIEWS = {parts: function(id){ return (window.COSMOS_EXAM || []).filter(function(p){ return p.star === id; }); }};
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 var I = {
   star: '<path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3L2.9 9.4l6.4-.7z" fill="currentColor"/>',
@@ -148,6 +263,7 @@ var I = {
   ready: '<circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
   part: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 010 17z" fill="currentColor"/>',
   todo: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>',
+  left: '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
   map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.8"/>'
 };
 function ic(n, cls){ return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : '') + '>' + I[n] + '</svg>'; }
@@ -164,16 +280,51 @@ var DEMO = {
   S58: {state: "dark", conf: 0, hist: []},
   S59: {state: "dark", conf: 0, hist: []}
 };
-var STATE = {lit: ["star", "Lit"], fading: ["warn", "Fading"], dark: ["starO", "Not lit yet"], rescue: ["fix", "Fixing"]};
-function stateTag(id){ var s = STATE[DEMO[id].state]; return '<span class="st ' + DEMO[id].state + '">' + ic(s[0]) + s[1] + '</span>'; }
+/* A demo student chosen from the Demo tab (student.js) replaces the sample above, so this page agrees with Home and the map.
+   student.js has already rewritten the made-up evidence per spec point (LK.points: n tries, ev %, next due day, r rating, h history). */
+var WHO = {name: "Demo student", target: 6};
+(function(){
+  var LS = window.LK_STUDENT, P = window.LK && window.LK.points;
+  if (!LS || !LS.student || !P) return;
+  WHO = {name: LS.student.name, target: LS.student.target};
+  var byId = {}; P.forEach(function(p){ byId[p.id] = p; });
+  var D = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function day(off){ var d = new Date(); d.setDate(d.getDate() + off); return D[d.getDay()] + " " + d.getDate() + " " + MO[d.getMonth()]; }
+  var KIND = {quiz: "Star check", exam: "Exam question", simulation: "Lab check", activity: "Spot the error", skill: "Skill check", "past paper": "Exam question"};
+  S.forEach(function(s){
+    var pts = s.pts.map(function(p){ return byId[p.id]; }).filter(Boolean);
+    if (!pts.length) return;
+    var tried = pts.some(function(p){ return p.ev != null; }), n = Math.min.apply(null, pts.map(function(p){ return p.n || 0; }));
+    var fading = pts.some(function(p){ return p.next != null && p.next < 0; });
+    var nexts = pts.map(function(p){ return p.next; }).filter(function(x){ return x != null && x >= 0; });
+    var conf = {r: 2, a: 3, g: 4}[pts[0].r] || 0;
+    var hist = [], seen = {};
+    pts.forEach(function(p){ (p.h || []).forEach(function(x){ var k = x[0] + x[1]; if (seen[k]) return; seen[k] = 1; hist.push([x[0], KIND[x[1]] || "Star check", x[2]]); }); });
+    hist.sort(function(a, b){ return b[0] - a[0]; });
+    DEMO[s.id] = {
+      state: !tried ? "dark" : fading ? "fading" : n >= 2 ? "lit" : "tried",
+      stage: !tried ? 0 : n >= 3 ? 3 : n >= 2 ? 2 : 1, conf: conf,
+      due: nexts.length ? day(Math.min.apply(null, nexts)) : null,
+      miss: null,
+      hist: hist.slice(-4).map(function(x){ var of = 10, got = Math.round(x[2] / 10); return [day(-x[0]), x[1], got, of, x[2] >= 70]; })
+    };
+  });
+})();
+var STORY = true; try { STORY = localStorage.getItem("lk-game") !== "off"; } catch (e) {}
+/* stage names (John, 17 Dec): Nebula, Protostar, Igniting star, Main-sequence star; plain words when the story is off */
+var STAGE = STORY ? ["Nebula", "Protostar", "Igniting star", "Main-sequence star"] : ["Not started", "Started", "Secure", "Strong"];
+var STATE = {lit: ["star", "Lit"], fading: ["warn", STORY ? "Fading" : "Needs review"], dark: ["starO", STAGE[0]], tried: ["starO", STAGE[1]], rescue: ["fix", "Fixing"]};
+function stateWord(id){ var d = DEMO[id]; return d.state === "lit" ? STAGE[d.stage || 2] : STATE[d.state][1]; }
+function stateTag(id){ var s = STATE[DEMO[id].state]; return '<span class="st ' + DEMO[id].state + '">' + ic(s[0]) + stateWord(id) + '</span>'; }
 
 function renderNav(cur){
   var h = '<a class="item' + (cur === "map" ? " on" : "") + '" href="#map">' + ic("map", "") .replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Topic map</span></a>';
   var sub = "";
   S.forEach(function(s){
     if (s.sub !== sub){ sub = s.sub; h += '<div class="sub">' + esc(sub) + '</div>'; }
-    h += '<a class="item' + (cur === s.id ? " on" : "") + '" href="#' + s.id + '"><span class="id">' + s.id + '</span><span class="nm">' + esc(s.name) + '</span>' + '<span class="st ' + DEMO[s.id].state + '" title="' + STATE[DEMO[s.id].state][1] + '">' + ic(STATE[DEMO[s.id].state][0]) + '</span></a>';
+    h += '<a class="item' + (cur === s.id ? " on" : "") + '" href="#' + s.id + '"><span class="id">' + s.id + '</span><span class="nm">' + esc(s.name) + '</span>' + '<span class="st ' + DEMO[s.id].state + '" title="' + stateWord(s.id) + '">' + ic(STATE[DEMO[s.id].state][0]) + '</span></a>';
   });
+  h += '<a class="item rv' + (cur === "review" ? " on" : "") + '" href="#review">' + ic("check", "") .replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Topic review</span></a>';
   document.getElementById("nav").innerHTML = '<h2>Radioactivity</h2>' + h;
 }
 
@@ -183,19 +334,20 @@ function bs(kind, word){ return '<span class="bs ' + kind + '">' + ic(kind) + wo
 function renderMap(){
   var rows = S.map(function(s){
     return '<tr><td><a href="#' + s.id + '">' + esc(s.name) + '</a><span class="s">' + s.id + '</span>' + s.pts.map(function(p){ return '<span class="s pt"><b>' + p.id + '</b> ' + esc(p.k) + '</span>'; }).join('') + '</td>' +
-      '<td><span class="n">' + s.pts.length + '</span><span class="s">key idea cards</span>' + bs("todo", "To write") + '</td>' +
+      '<td><a href="#' + s.id + '/learn"><span class="n">' + s.pts.length + '</span></a><span class="s">key idea cards</span>' + bs("ready", "Written") + '</td>' +
       '<td><span class="n">' + s.check.questions + '</span><span class="s">questions, ' + s.check.versions + ' versions</span>' + bs("ready", "Written") + '</td>' +
-      '<td><span class="n">' + s.spot + '</span><span class="s">in the Star check pool</span>' + bs("part", "Practice set to write") + '</td>' +
-      '<td><span class="n">' + s.exam.parts + '</span><span class="s">parts, ' + s.exam.marks + ' marks · ' + s.exam.auto + ' auto-marked</span>' + bs("part", "Marking screen to build") + '</td>' +
-      '<td>' + s.lab.map(function(l){ return '<span class="n" style="font-size:17px;display:block;margin-bottom:4px">' + esc(l.name) + '</span>'; }).join("") + '<span class="s">Radioactivity Lab</span>' + bs("part", "Link to section to add") + '</td></tr>';
+      '<td><span class="n">' + s.practice + '</span><span class="s">practice, plus ' + s.spot + ' in the Star check</span>' + bs("ready", "Written") + '</td>' +
+      '<td><a href="#' + s.id + '/exam"><span class="n">' + VIEWS.parts(s.id).length + '</span></a><span class="s">ready to answer (no diagrams) of ' + s.exam.parts + ' released</span>' + bs("ready", "Guided marking") + '</td>' +
+      '<td>' + s.lab.map(function(l){ return '<span class="n" style="font-size:17px;display:block;margin-bottom:4px">' + esc(l.name) + '</span>'; }).join("") + '<span class="s">Radioactivity Lab</span>' + bs("ready", "Linked") + '</td></tr>';
   }).join("");
   var tot = S.reduce(function(a, s){ a.q += s.check.questions; a.v += s.check.versions; a.sp += s.spot; a.p += s.exam.parts; a.m += s.exam.marks; return a; }, {q: 0, v: 0, sp: 0, p: 0, m: 0});
-  rows += '<tr class="review"><td><b>Topic review</b><span class="s">Whole topic, timed</span></td><td></td>' +
-    '<td colspan="2"><span class="s">One own question per spec point, no hints</span></td>' +
-    '<td><span class="s">About twice as many marks from exam parts, ~40 min</span></td><td>' + bs("todo", "To build") + '</td></tr>';
+  rows += '<tr class="review"><td><a href="#review">Topic review</a><span class="s">Whole topic, timed</span></td><td></td>' +
+    '<td colspan="2"><span class="s">One quick question per spec point, no hints</span></td>' +
+    '<td><span class="s">About as many marks again from exam parts; 1 minute per mark</span></td><td>' + bs("ready", "Ready") + '</td></tr>';
   document.getElementById("main").innerHTML =
     '<div class="headrow"><div class="grow"><h1 class="title">Radioactivity, star by star</h1>' +
-    '<p class="intro">Each star has five parts: Learn, the lab, a Star check, Spot the error and real exam questions. ' + tot.q + ' Star check questions (' + tot.v + ' versions), ' + tot.sp + ' Spot the error items and ' + tot.p + ' released exam parts (' + tot.m + ' marks) are in place.</p></div></div>' +
+    '<p class="intro">Each star has five parts: Learn, the lab, a Star check, Spot the error and real exam questions. Then a timed topic review covers the lot.</p></div>' +
+    '<a class="btn main" href="#review">Start the topic review</a></div>' +
     '<div class="legend">' + bs("ready", "Ready") + bs("part", "Content ready, screen or link to build") + bs("todo", "To write or build") + '</div>' +
     '<table class="map"><thead><tr><th style="width:34%">Star and spec points</th><th>Learn</th><th>Star check</th><th>Spot the error</th><th>Exam questions</th><th>Lab</th></tr></thead><tbody>' + rows + '</tbody></table>';
 }
@@ -206,49 +358,65 @@ function nextStep(s){
   if (d.state === "rescue") return {why: "Last Star check: 5 of 10. Most slips were on " + d.miss + ".", btn: "Fix it in the lab", note: "Opens " + s.lab[0].name + " in Learn mode, then a Star check.", or: ["Read the key idea card", "Spot the error"]};
   if (d.state === "fading") return {why: "This star is fading. A short Star check keeps it bright.", btn: "Start Star check", note: "5 questions", or: ["Learn first", "Try an exam question"]};
   if (d.state === "lit") return {why: "Lit and steady. Next look on " + d.due + ". Push it further with a real exam question.", btn: "Try an exam question", note: s.exam.parts + " to choose from", or: ["Spot the error", "Open the lab"]};
+  if (d.state === "tried") return {why: "Started. Another Star check on a later day lights it.", btn: "Start Star check", note: "10 questions", or: ["Learn first", "Open the lab"]};
   return {why: "Not lit yet. A first Star check shows where you are.", btn: "Start Star check", note: "10 questions", or: ["Learn first", "Open the lab"]};
 }
 
+function labUrl(l, mode, id){ return '../sims/radioactivity-lab.html#sim=' + l.sim + '&mode=' + mode + '&from=' + id; }
+/* where each action goes; one place, so the Next step card and the boxes always agree */
+function act(s, what){
+  var id = s.id;
+  return {
+    "Fix it in the lab": labUrl(s.lab[0], "learn", id), "Open the lab": labUrl(s.lab[0], "explore", id),
+    "Start Star check": "../questions/index.html#" + id + "/check",
+    "Learn first": "#" + id + "/learn", "Read the key idea card": "#" + id + "/learn",
+    "Spot the error": "#" + id + "/spot", "Try an exam question": "#" + id + "/exam"
+  }[what] || "#" + id;
+}
 function renderStar(id){
   var s = S.filter(function(x){ return x.id === id; })[0], d = DEMO[id], n = nextStep(s);
   var scale = [1, 2, 3, 4, 5].map(function(l){ var c = l <= 2 ? "r" : l === 3 ? "a" : "g", sh = l <= 2 ? "▼" : l === 3 ? "■" : "▲";
     return '<button class="' + (l === d.conf ? "on" : "") + '" title="' + LEVELS[l - 1] + '"><span class="' + c + '">' + l + '</span><small class="' + c + '">' + sh + '</small></button>'; }).join("");
   var ki = s.pts.map(function(p){ return '<div class="kicard"><b><span class="pid">' + p.id + '</span>' + esc(p.k) + '</b><span>' + esc(p.m) + '</span></div>'; }).join("");
-  var ex = s.exam.list.filter(function(p){ return !p.fig; }).slice(0, 4).map(function(p){
-    return '<li><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(p.cmd || p.type) + (p.auto ? ' · marked for you' : ' · you mark it with the scheme') + '</span><span class="txt">' + esc(p.first) + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span></li>'; }).join("");
-  var hist = d.hist.length ? d.hist.map(function(h){ return '<span class="h"><span class="' + (h[4] ? "ok" : "no") + '">' + ic(h[4] ? "tick" : "cross") + '</span>' + esc(h[0]) + ' · ' + esc(h[1]) + ' ' + h[2] + '/' + h[3] + '</span>'; }).join("") : '<p>Nothing yet.</p>';
+  var xp = VIEWS.parts(id), xm = xp.reduce(function(a, p){ return a + p.marks; }, 0);
+  var ex = xp.slice(0, 4).map(function(p){
+    return '<li><a href="#' + id + '/exam/' + encodeURIComponent(p.id) + '"><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(p.cmd || p.type) + (p.opts.length ? ' · marked for you' : ' · you mark it with the scheme') + '</span><span class="txt">' + esc(p.text.split("\n")[0].replace(/\*\*/g, "")) + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span></a></li>'; }).join("");
+  var mine = (window.COSMOS_RESULTS ? window.COSMOS_RESULTS() : []).filter(function(r){ return r.star === id; }).map(function(r){ return [r.date, r.kind, r.got, r.of, r.got / r.of >= 0.7]; });
+  var hall = d.hist.concat(mine);
+  var hist = hall.length ? hall.map(function(h){ return '<span class="h"><span class="' + (h[4] ? "ok" : "no") + '">' + ic(h[4] ? "tick" : "cross") + '</span>' + esc(h[0]) + ' · ' + esc(h[1]) + ' ' + h[2] + '/' + h[3] + '</span>'; }).join("") : '<p>Nothing yet.</p>';
   var types = s.check.types, tlist = [["mcq", "multiple choice"], ["columns", "columns"], ["typed", "typed"], ["numeric", "calculations"], ["twotier", "two-part"], ["spot", "Spot the error"], ["nuclide", "symbols"], ["multi", "choose several"]]
     .filter(function(t){ return types[t[0]]; }).map(function(t){ return types[t[0]] + " " + t[1]; }).join(", ");
   document.getElementById("main").innerHTML =
     '<div class="headrow"><div class="grow"><div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><span class="chip">' + s.id + ' · ' + esc(s.sub) + '</span>' + stateTag(id) + '</div>' +
       '<h1 class="title">' + esc(s.name) + '</h1><div class="pts">' + s.pts.map(function(p){ return p.id; }).join(" · ") + '</div></div>' +
       '<div class="conf"><span class="lab">How confident are you?</span><div class="scale">' + scale + '</div><span class="word">' + (d.conf ? LEVELS[d.conf - 1] : "Not rated yet") + '</span></div></div>' +
-    '<section class="next"><div class="why"><div class="k">Next step</div><p>' + esc(n.why) + '</p><div class="or">Or: ' + n.or.map(function(o){ return '<button class="linkbtn" data-todo="' + esc(o) + '">' + esc(o) + '</button>'; }).join(" ") + '</div></div>' +
-      '<div style="text-align:center"><button class="btn main" data-todo="' + esc(n.btn) + '">' + esc(n.btn) + '</button><div style="margin-top:6px;font-size:var(--fs-cap);color:var(--mut)">' + esc(n.note) + '</div></div></section>' +
+    '<section class="next"><div class="why"><div class="k">Next step</div><p>' + esc(n.why) + '</p><div class="or">Or: ' + n.or.map(function(o){ return '<a class="linkbtn" href="' + act(s, o) + '">' + esc(o) + '</a>'; }).join(" ") + '</div></div>' +
+      '<div style="text-align:center"><a class="btn main" href="' + act(s, n.btn) + '">' + esc(n.btn) + '</a><div style="margin-top:6px;font-size:var(--fs-cap);color:var(--mut)">' + esc(n.note) + '</div></div></section>' +
     '<div class="grid">' +
-      '<section class="box learn"><h2>' + ic("book") + 'Learn' + bs("todo", "To write") + '</h2><p>One key idea card per spec point, with a worked example and a common mistake.</p>' + ki +
-        '<div class="acts"><button class="btn" data-todo="Learn">Open Learn</button></div></section>' +
-      '<section class="box"><h2>' + ic("flask") + 'Radioactivity Lab' + bs("part", "Link to add") + '</h2>' + s.lab.map(function(l){ return '<p><b style="color:var(--ink)">' + esc(l.name) + '.</b> ' + esc(l.does) + '</p>'; }).join("") +
-        '<div class="modes"><span class="chip">Explore</span><span class="chip">Learn</span><span class="chip">Check</span></div>' +
-        '<p>The lab\'s own Check questions count as evidence for this star.</p>' +
-        '<div class="acts"><button class="btn" data-todo="Open the lab at ' + esc(s.lab[0].name) + '">Open in the lab</button></div></section>' +
-      '<section class="box"><h2>' + ic("check") + 'Star check' + bs("ready", "Ready") + '</h2>' +
+      '<section class="box learn"><h2>' + ic("book") + 'Learn</h2><p>One card per spec point: the key idea, a worked example and the common mistake.</p>' + ki +
+        '<div class="acts"><a class="btn" href="#' + s.id + '/learn">Open Learn</a></div></section>' +
+      '<section class="box"><h2>' + ic("flask") + 'Radioactivity Lab</h2>' + s.lab.map(function(l){ return '<div class="labsec"><p><b style="color:var(--ink)">' + esc(l.name) + '.</b> ' + esc(l.does) + (l.also ? ' <span class="also">' + esc(l.also) + '</span>' : '') + '</p>' +
+          '<div class="modes">' + [["explore", "Explore"], ["learn", "Learn"], ["check", "Check"]].map(function(m){ return '<a class="chip go" href="' + labUrl(l, m[0], s.id) + '">' + m[1] + '</a>'; }).join("") + '</div></div>'; }).join("") +
+        '<p>The lab\'s own Check questions count as evidence for this star.</p></section>' +
+      '<section class="box"><h2>' + ic("check") + 'Star check</h2>' +
         '<div class="stats"><div class="stat"><b>' + s.check.questions + '</b><span>different questions</span></div><div class="stat"><b>' + s.check.versions + '</b><span>with number versions</span></div><div class="stat"><b>10</b><span>first time, 4 to 6 after</span></div></div>' +
         '<p>' + esc(tlist) + '. Pass: 70% and every point right at least once.</p>' +
         '<div class="acts"><a class="btn" href="../questions/index.html#' + s.id + '/check">Start Star check</a></div></section>' +
-      '<section class="box wide"><h2>' + ic("spot") + 'Spot the error' + bs("part", "Practice set to write") + '</h2><p>Find the line where a worked answer goes wrong, then fix it. ' + s.spot + ' are already in the Star check. A separate practice set keeps those fresh.</p>' +
-        '<div class="acts"><a class="btn" href="../questions/index.html#' + s.id + '/try">Try the ' + s.spot + ' written so far</a></div></section>' +
-      '<section class="box wide"><h2>' + ic("paper") + 'Exam questions' + bs("part", "Marking screen to build") + '</h2>' +
-        '<div class="stats"><div class="stat"><b>' + s.exam.parts + '</b><span>released parts</span></div><div class="stat"><b>' + s.exam.marks + '</b><span>marks</span></div><div class="stat"><b>' + s.exam.papers + '</b><span>papers</span></div><div class="stat"><b>' + s.exam.auto + '</b><span>marked for you</span></div></div>' +
+      '<section class="box wide"><h2>' + ic("spot") + 'Spot the error</h2><p>Find the line where a worked answer first goes wrong, then fix it. ' + s.practice + ' practice answers here, kept apart from the Star check.</p>' +
+        '<div class="acts"><a class="btn" href="../questions/index.html#' + s.id + '/spot">Spot the error</a></div></section>' +
+      '<section class="box wide"><h2>' + ic("paper") + 'Exam questions</h2>' +
+        '<div class="stats"><div class="stat"><b>' + xp.length + '</b><span>ready to answer</span></div><div class="stat"><b>' + xm + '</b><span>marks</span></div><div class="stat"><b>' + s.exam.papers + '</b><span>papers</span></div><div class="stat"><b>' + xp.filter(function(p){ return p.opts.length; }).length + '</b><span>marked for you</span></div></div>' +
         '<ul class="ex">' + ex + '</ul>' +
-        '<div class="acts"><button class="btn" data-todo="Exam question">Answer one</button><span style="color:var(--mut);font-size:var(--fs-small)">Self-marked answers use the guided marking steps from the exam hub.</span></div></section>' +
+        '<div class="acts"><a class="btn" href="#' + s.id + '/exam">All ' + xp.length + ' exam questions</a><span style="color:var(--mut);font-size:var(--fs-small)">Written answers: you mark them with the examiners\' mark scheme, with Guided help.</span></div></section>' +
       '<div class="split"><section class="box"><h2>Your evidence</h2><div class="hist">' + hist + '</div></section>' +
       '<section class="box"><h2>When it lights' + bs("todo", "Cards being designed") + '</h2><div class="reward"><div class="card">Quote card</div><p>Lighting a star can earn a quote card: a real photo with a quote on it.</p></div></section></div>' +
     '</div>';
 }
 
 function route(){
+  var w = document.getElementById("who"); if (w) w.innerHTML = '<span>' + esc(WHO.name) + '</span>' + (WHO.target ? '<span>Target ' + WHO.target + '</span>' : '');
   var h = location.hash.slice(1) || "map";
+  if (window.COSMOS_VIEWS && window.COSMOS_VIEWS.route(h)){ window.scrollTo(0, 0); return; }
   if (!S.some(function(s){ return s.id === h; })) h = "map";
   renderNav(h);
   if (h === "map") renderMap(); else renderStar(h);
@@ -260,7 +428,8 @@ document.addEventListener("click", function(e){
   var t = document.getElementById("toast"); t.textContent = "Under construction: " + b.dataset.todo + ".";
   t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("on"); }, 2200);
 });
-route();
 </script>
+<script src="topic-views.js"></script>
+<script>route();</script>
 </body>
 </html>

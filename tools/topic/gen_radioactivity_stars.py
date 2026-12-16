@@ -19,16 +19,16 @@ POINTS = {m.group(1): {"k": m.group(2), "m": m.group(3)}
 
 # Radioactivity Lab v19 sections (sim ids inside the lab). Best match per star; John to confirm.
 LAB = {
-    "S51": ("atom", "Atom", "Build nuclei and isotopes; read the nuclear symbol."),
-    "S52": [("equation", "Decay", "See what alpha, beta and gamma are as they leave an unstable nucleus."),
-            ("geiger", "Penetration", "Fire alpha, beta and gamma at paper, aluminium and lead (the practical).")],
-    "S53": ("equation", "Decay", "Watch a nucleus decay and balance its equation."),
-    "S54": ("geiger", "Penetration", "Switch between the Geiger-Müller tube and film; measure background."),
-    "S55": ("decay", "Half-life", "Watch a sample decay, plot the curve and read off the half-life."),
-    "S56": ("uses", "Uses and dangers", "Smoke alarm, thickness gauge, tracers; irradiation versus contamination."),
-    "S57": ("chain", "Chain", "Fire a neutron at uranium-235 and watch it split."),
-    "S58": ("chain", "Chain", "Run a chain reaction; add control rods and the moderator."),
-    "S59": ("fusion", "Fission and Fusion", "Compare splitting and joining nuclei; heat and squeeze hydrogen."),
+    "S51": ("atom", "Atom", "Build nuclei and isotopes; read the nuclear symbol.", ""),
+    "S52": [("equation", "Decay", "See what alpha, beta and gamma are as they leave an unstable nucleus.", "Also covers nuclear equations (Nuclear equations star)."),
+            ("geiger", "Penetration", "Fire alpha, beta and gamma at paper, aluminium and lead (the practical).", "Also covers detectors and background radiation (Detection star).")],
+    "S53": ("equation", "Decay", "Watch a nucleus decay and balance its equation.", "Also covers what alpha, beta and gamma are (Alpha, beta and gamma star)."),
+    "S54": ("geiger", "Penetration", "Switch between the Geiger-Müller tube and film; measure background.", "Also covers penetration through paper, aluminium and lead (Alpha, beta and gamma star)."),
+    "S55": ("decay", "Half-life", "Watch a sample decay, plot the curve and read off the half-life.", ""),
+    "S56": ("uses", "Uses and dangers", "Smoke alarm, thickness gauge, tracers; irradiation versus contamination.", ""),
+    "S57": ("chain", "Chain", "Fire a neutron at uranium-235 and watch it split.", "Also covers chain reactions, control rods and the moderator (Chain reactions star)."),
+    "S58": ("chain", "Chain", "Run a chain reaction; add control rods and the moderator.", "Also covers a single fission event (Fission star)."),
+    "S59": ("fusion", "Fission and Fusion", "Compare splitting and joining nuclei; heat and squeeze hydrogen.", "Also compares fusion with fission (Fission star)."),
 }
 SPEC2STAR = {p: s["id"] for s in STARS for p in s["pts"]}
 
@@ -36,6 +36,9 @@ q = json.load(open(P("data/questions/radioactivity.json"), encoding="utf-8"))["i
 pool = collections.defaultdict(lambda: {"questions": set(), "versions": 0, "spot": 0, "types": collections.Counter()})
 for it in q:
     b = pool[it["star"]]
+    if "check" not in it.get("use", ["check"]):
+        b["practice"] = b.get("practice", 0) + 1   # Spot the error practice set: not in the Star check
+        continue
     b["questions"].add(re.sub(r"[abc]$", "", it["id"]))
     b["versions"] += max(len(it.get("variants") or []), 1)
     b["types"][it["type"]] += 1
@@ -71,10 +74,10 @@ for s in STARS:
         "id": sid, "name": s["n"], "sub": s["sub"],
         "pts": [{"id": p, "k": POINTS[p]["k"], "m": POINTS[p]["m"]} for p in s["pts"]],
         "check": {"questions": len(b["questions"]), "versions": b["versions"], "types": dict(b["types"])},
-        "spot": b["spot"],
+        "spot": b["spot"], "practice": b.get("practice", 0),
         "exam": {"parts": len(parts), "marks": sum(p["marks"] for p in parts), "auto": sum(p["auto"] for p in parts),
                  "nofig": sum(not p["fig"] for p in parts), "papers": len({p["paper"] for p in parts}), "list": parts},
-        "lab": [{"sim": l[0], "name": l[1], "does": l[2]} for l in (LAB[sid] if isinstance(LAB[sid], list) else [LAB[sid]])],
+        "lab": [{"sim": l[0], "name": l[1], "does": l[2], "also": l[3]} for l in (LAB[sid] if isinstance(LAB[sid], list) else [LAB[sid]])],
     })
 
 os.makedirs(P("mockups/lightkeeper/topic"), exist_ok=True)
