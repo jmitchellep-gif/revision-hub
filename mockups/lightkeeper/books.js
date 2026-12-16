@@ -34,4 +34,6 @@ const BOOKS=[
 ];
 /* Reserve (for swaps or the chemistry and biology galaxies): Skyward, Rendezvous with Rama, Foundation,
    Illuminae, Binti, The Long Way to a Small Angry Planet, Contact, The Martian Chronicles, Dune,
-   Frankenstein, From the Earth to the Moon. */
+   Frankenstein, From the Earth to the Moon, Northern Lights (Pullman).
+   Northern Lights extract: ch 18 "Fog and Ice", balloon scene, from "How long do witches live, Serafina Pekkala?"
+   to "I am a witch. He is a human." (about 360 words; text not stored here: in copyright). */
