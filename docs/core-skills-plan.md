@@ -19,38 +19,43 @@ The KS3 lessons are used for approach only; no resources or images are reused.
 Pass a rung at 4/5. On screen: click to place crosses, drag a ruler, pick a scale,
 type labels; marking tolerance half a small square. Occasional paper "Draw it" with SPLAT self-check.
 
-## Graph ladder (taught easiest first, like the KS3 booklet: scale comes after plotting)
+## Graph ladder (GCSE scope only, revised after John's feedback 16 Dec)
+Axes are usually printed and titles are never marked, so neither is a rung.
+Interpreting (skills 9, 10) opens once 8.3 (read the scale) is passed, alongside drawing.
+
 | Skill | Rung | Level |
 | --- | --- | --- |
-| 7 Reading data | 7.1 Tables (IV/DV, units) | Mk I |
-| | 7.2 Means and anomalies | Mk I |
-| | 7.3 Sense-checking answers | Mk II |
-| | 7.4 Bar chart or line graph | Mk II |
-| 8 Drawing graphs | 8.1 Axes | Mk I |
-| | 8.2 Plot (pre-scaled grid) | Mk I |
-| | 8.3 Straight line of best fit | Mk I |
-| | 8.4 Choose a scale | Mk I |
-| | 8.5 Smooth curve of best fit | Mk II |
-| | 8.6 Whole graph from a table | Mk II |
-| | 8.7 Awkward data (decimals, standard form, false origin) | Mk III |
-| 9 Reading and describing | 9.1 Read a value | Mk I |
-| | 9.2 Interpolate and extrapolate | Mk I |
-| | 9.3 Describe the pattern | Mk II |
-| | 9.4 Proportion (direct, linear, inverse) | Mk II |
-| | 9.5 Unfamiliar graphs | Mk III |
+| 7 Reading data | 7.1 Means and anomalies | Mk I |
+| | 7.2 Sense-checking answers | Mk II |
+| | 7.3 Bar chart or line graph | Mk II |
+| | 7.4 Unfamiliar tables | Mk III |
+| 8 Drawing graphs | 8.1 Variables in a table (IV/DV/control; IV in first column, on x-axis) | Mk I |
+| | 8.2 Label the axes (quantity + unit from table heading) | Mk I |
+| | 8.3 Read the scale (value of one small square) | Mk I |
+| | 8.4 Plot points on a printed grid (within half a small square) | Mk I |
+| | 8.5 Straight line of best fit, ignore anomaly | Mk I |
+| | 8.6 Smooth curve of best fit | Mk II |
+| | 8.7 Finish an exam graph (some points given) | Mk II |
+| | 8.8 Awkward scales (decimals, standard form, false origin, choose a scale on a blank grid) | Mk III |
+| 9 Describing and explaining graphs | 9.1 Read values, interpolate, extrapolate | Mk I |
+| | 9.2 Describe, 1st mark: direction (as x increases, y increases) | Mk I |
+| | 9.3 Describe, 2nd mark: shape (gradient increases, levels off, straight) | Mk II |
+| | 9.4 Describe, 3rd mark: quote values with units, or name the proportion | Mk II |
+| | 9.5 Explain a trend (physics reason, matched to marks) | Mk III |
 | 10 Gradient and area | 10.1 Gradient of a straight line, with units | Mk I |
 | | 10.2 What a gradient means | Mk I |
 | | 10.3 Area under a graph (shapes) | Mk II |
 | | 10.4 Tangent to a curve | Mk III |
 | | 10.5 Counting squares | Mk III |
 
-Titles: not a rung (rarely marked); one line in 8.6.
+Rungs 9.2-9.5 are marked one mark at a time. Mark ladder is a draft until checked against the exam analysis.
 
 ## KS3 rules that change at GCSE
-- Scale need not start at 0, but points fill over half the grid; use range / squares.
+- Axes usually printed: read the given scale rather than choosing one.
 - Extend the line when extrapolating.
 - Straight line or smooth curve, whichever fits.
-- Titles rarely score; labels with units always do.
+- Titles are not marked; labels with units are.
+- Describe mark by mark: direction, then shape, then values or proportion.
 
 ## Skip-ahead and predicted grade
 - Placement check: one question per rung, hardest last; right first time = tested out (goes to spaced review).
@@ -68,10 +73,10 @@ Titles: not a rung (rarely marked); one line in 8.6.
 
 ## Rocket fit (14 parts kept)
 Maths 1-6 unchanged. Data and graphs: 7 Reading data, 8 Drawing graphs,
-9 Reading and describing graphs (absorbs proportionality), 10 Gradient and area.
+9 Describing and explaining graphs (absorbs proportionality), 10 Gradient and area.
 Exam and practical 11-14 unchanged.
 
 ## Decisions for John
 1. Graph split as above. 2. Five-step pattern for every rung. 3. Placement check / test out.
 4. Predicted grade sets start only, same bar. 5. Mk I for launch, II/III upgrades.
-6. Drop titles rung. 7. First build: clickable mock-up of skill 8 (7 rungs).
+6. Interpreting opens after 8.3, alongside drawing. 7. First build: clickable mock-up of skill 8 (8 rungs).
