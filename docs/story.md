@@ -107,3 +107,17 @@ Each line is one or two short sentences on a small card, skippable, never more t
 **Songs (titles only; even one line of lyrics needs permission in the UK):** Joni Mitchell "Woodstock" (stardust), Moby "We Are All Made of Stars", Monty Python "Galaxy Song" (real numbers to fact-check), Bowie "Space Oddity" + Chris Hadfield's ISS cover (2013), Coldplay "A Sky Full of Stars" / "Fix You", Florence + the Machine "Cosmic Love". Could be a "Soundtrack" list linking to official videos.
 
 Picks: Whitman then Feynman as a two-card opening; Ptolemy as the most surprising; Dante's "to see the stars again" for the shutters.
+
+## John's quotes (16 Dec), checked
+
+| Quote | Credited to | What I found | Verdict |
+| --- | --- | --- | --- |
+| "…the stars, / That nature hung in heav'n, and fill'd their lamps / With everlasting oil, to give due light / To the misled and lonely traveller?" | John Milton | *Comus* (1634), the Lady lost in a dark wood; public domain | Use: closest fit to "Lightkeeper" |
+| "There is stardust in your veins, we are literally, ultimately children of the stars." | Jocelyn Bell Burnell | *Irish Times*, 16 Jul 2012 ([source](https://www.irishtimes.com/news/the-secret-is-in-the-stars-1.725642)) | Use |
+| "Humanity has the stars in its future, and that future is too important to be lost under the burden of juvenile folly and ignorant superstition." | Isaac Asimov | Introduction to James Randi's *Flim-Flam!* (1982) | Use after checking wording |
+| "We are all in the gutter, but some of us are looking at the stars." | Oscar Wilde | *Lady Windermere's Fan* (1892), Act III | Use |
+| "For my part, I know nothing with any certainty but the sight of the stars makes me dream." | Vincent van Gogh | Popular rewording; letter (July 1888): "For my own part, I declare I know nothing whatever about it. But to look at the stars always makes me dream…" | Use the real wording |
+| "I've loved the stars too fondly to be fearful of the night." | Galileo | Wrong person: Sarah Williams, "The Old Astronomer" (1867) | Credit Williams |
+| "I am a child of the Milky Way…" | Chet Raymo | No source found yet | Hold |
+| "The real friends of the space voyager are the stars…" | James Lovell | No source found yet | Hold |
+| "We are all of us stars, and we deserve to twinkle." | Marilyn Monroe | Quote sites only | Drop (likely misattributed; twinkling comes from Earth's air) |
