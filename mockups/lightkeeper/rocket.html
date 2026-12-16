@@ -8,7 +8,7 @@
 html,body{height:100%}
 body{overflow:hidden;background:var(--rk-bg3)}
 .world{position:fixed;left:0;top:0;width:1344px;height:756px;transform-origin:0 0;z-index:0}
-.world>img{position:absolute;inset:0;width:1344px;height:756px;user-select:none;pointer-events:none}
+.world>svg{position:absolute;inset:0;pointer-events:none}
 .wrap{position:relative;z-index:1;pointer-events:none}.wrap .col{pointer-events:auto}
 .wrap{height:100vh;display:grid;grid-template-columns:380px minmax(0,1fr) 330px;gap:20px;padding:18px 22px;box-sizing:border-box}
 .col{display:flex;flex-direction:column;gap:12px;min-height:0}
@@ -95,7 +95,7 @@ h1{font-size:1.8rem}
 @media (max-width:1300px){.wrap{grid-template-columns:340px minmax(0,1fr) 300px;gap:14px}}
 </style></head>
 <body>
-<div class="world" id="world"><img src="img/rocket/pad-predawn.jpg" alt=""><div class="inner" id="inner" role="img" aria-label="The rocket on the launch mount, built part by part"></div></div>
+<div class="world" id="world"><svg id="scene" viewBox="0 0 1344 756" width="1344" height="756" aria-hidden="true"></svg><div class="inner" id="inner" role="img" aria-label="The rocket on the launch mount, built part by part"></div></div>
 <div class="ov" id="ov"></div>
 <div class="wrap">
  <div class="col">
@@ -158,6 +158,22 @@ const stTxt=t=>{const s=state(t);return s==="built"?"Built":s==="wip"?`${P[t.id]
 function scafSVG(w,h){const step=22;let p="";for(let x=6;x<w;x+=step)p+=`M${x} 0V${h}`;for(let y=step;y<h;y+=step)p+=`M0 ${y}H${w}`;let d="";for(let y=0;y<h;y+=step)for(let x=6;x<w-step+1;x+=step)d+=`M${x} ${y}l${step} ${Math.min(step,h-y)}`;
  return `<svg class="scaf" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${p}" stroke="var(--scaf)" stroke-opacity=".75" stroke-width="2" fill="none"/><path d="${d}" stroke="var(--scaf)" stroke-opacity=".45" stroke-width="1.4" fill="none"/><circle cx="${w-6}" cy="6" r="14" fill="url(#wl)"/></svg>`}
 
+
+/* the pad scene: drawn flat and side-on, like the rocket (no perspective). Mount top at (671, 578); ground at y 640; 3.8 px per metre */
+function drawScene(){const G=640,T=[756,90],rnd=(a=>()=>(a=(a*16807)%2147483647)/2147483647)(7);let st="";
+ for(let i=0;i<70;i++){const x=rnd()*1344,y=rnd()*420,r=rnd()<.12?1.6:0.9;st+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" fill="var(--sc-star)" opacity="${(0.25+0.6*(1-y/420)*rnd()).toFixed(2)}"/>`}
+ const tx=752,tw=44;let lat=`<rect x="${tx}" y="${T[1]}" width="${tw}" height="${G-T[1]}" fill="var(--sc-steel)"/>`;
+ for(let y=T[1]+8;y<G-8;y+=22)lat+=`<path d="M${tx+4} ${y}L${tx+tw-4} ${y+22}M${tx+tw-4} ${y}L${tx+4} ${y+22}" stroke="var(--sc-edge)" stroke-width="1.2"/><path d="M${tx+3} ${y}H${tx+tw-3}" stroke="var(--sc-edge)" stroke-width="1"/>`;
+ lat+=`<path d="M${tx+2} ${T[1]}V${G}M${tx+tw-2} ${T[1]}V${G}" stroke="var(--sc-edge)" stroke-width="2"/><rect x="${tx+tw/2-1}" y="${T[1]-34}" width="2" height="34" fill="var(--sc-steel)"/>`;
+ const arm=(y)=>`<path d="M${tx} ${y}H702V${y+9}H${tx}Z" fill="var(--sc-steel)"/><path d="M${tx} ${y+4.5}H704" stroke="var(--sc-edge)" stroke-width="1"/>`;
+ lat+=arm(318)+arm(336)+`<rect x="${tx-10}" y="310" width="12" height="40" fill="var(--sc-steel)"/>`;
+ [[tx+8,150],[tx+30,230],[tx+12,330],[tx+34,430],[tx+10,520],[tx+30,600]].forEach(([x,y])=>lat+=`<circle cx="${x}" cy="${y}" r="2.2" fill="var(--sc-lamp)"/><circle cx="${x}" cy="${y}" r="9" fill="url(#lampg)"/>`);
+ const mount=`<rect x="633" y="578" width="76" height="10" fill="var(--sc-steel)"/><path d="M633 578.5H709" stroke="var(--sc-edge)" stroke-width="1.4"/>`+[637,655,681,699].map(x=>`<rect x="${x}" y="588" width="6" height="${G-588}" fill="var(--sc-steel)"/>`).join("")+`<path d="M640 600L702 634M702 600L640 634" stroke="var(--sc-steel)" stroke-width="2.5"/>`;
+ $("#scene").innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sc-sky1)"/><stop offset=".5" stop-color="var(--sc-sky2)"/><stop offset=".84" stop-color="var(--sc-sky3)"/><stop offset=".95" stop-color="var(--sc-mauve)"/><stop offset="1" stop-color="var(--sc-dawn)"/></linearGradient>
+ <radialGradient id="glow" cx=".18" cy="1" r=".6"><stop offset="0" stop-color="var(--sc-dawn)" stop-opacity=".28"/><stop offset="1" stop-color="var(--sc-dawn)" stop-opacity="0"/></radialGradient>
+ <radialGradient id="lampg"><stop offset="0" stop-color="var(--sc-lamp)" stop-opacity=".45"/><stop offset="1" stop-color="var(--sc-lamp)" stop-opacity="0"/></radialGradient></defs>
+ <rect width="1344" height="${G}" fill="url(#sky)"/><rect y="300" width="1344" height="${G-300}" fill="url(#glow)"/>${st}
+ <rect y="${G}" width="1344" height="${756-G}" fill="var(--sc-land)"/><path d="M0 ${G}H1344" stroke="var(--sc-edge)" stroke-width="1"/>${lat}${mount}`}
 function drawRocket(){const inner=$("#inner");inner.querySelectorAll(".pt,.hot").forEach(e=>e.remove());
  ORDER.forEach(id=>{const t=T[id],s=state(t);t.r.forEach(([x0,y0,x1,y1])=>{const d=document.createElement("div");d.className="pt "+s+(OVER.has(id)?" over":"");d.style.cssText=`left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px`;
   d.innerHTML=`<div class="b" style="inset:0;background-position:${-x0}px ${-y0}px"></div>${s==="wip"?scafSVG(x1-x0,y1-y0):""}`;inner.appendChild(d)})});
@@ -184,7 +200,7 @@ function drawTower(){const all=Object.values(T),left=all.filter(t=>state(t)!=="b
  <div class="fuel ${built?"":"off"}"><div class="row"><b>Fuel</b><span class="small mut">${built?`${DUE} topic${DUE===1?"":"s"} due`:"Tanks empty"}</span></div><div class="gauge" role="img" aria-label="Fuel ${fuel} percent"><i style="width:${fuel}%"></i>${built?`<u style="left:${100-2*12}%"></u>`:""}</div><div class="small mut">${!built?"Fuelling starts when all 15 parts are built":fuelOK?"Fuelled and ready":"Review due topics to top up"}</div></div>
  <button class="main launch" id="launch" ${ready?"":"aria-disabled=\"true\""}>Launch</button><div class="why" id="why">${ready?"":left?`${left} more part${left===1?"":"s"} to build`:"Top up the fuel first"}</div>`}
 
-function draw(){drawRocket();drawSkills();drawTower()}
+function draw(){drawScene();drawRocket();drawSkills();drawTower()}
 
 /* one pop-up shell */
 let MFROM=null;

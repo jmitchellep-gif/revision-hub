@@ -95,3 +95,8 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --worklight:#fff2c0;
  --brass1:#e9c77b; --brass2:#a87a2c; --brass3:#c89b48; --brass-hi:#fff6d8; --brass-lo:#7a5418; --brass-ink:#2a1a05;
 }
+:root{
+ /* rocket pad scene (rocket.html): flat, side-on, pre-dawn */
+ --sc-sky1:#050a1c; --sc-sky2:#101d42; --sc-sky3:#2b3560; --sc-dawn:#c98a6a;
+ --sc-star:#e8eeff; --sc-mauve:#5d4f70; --sc-land:#06080f; --sc-steel:#0b0f1c; --sc-edge:#26304d; --sc-lamp:#ffd98a;
+}
