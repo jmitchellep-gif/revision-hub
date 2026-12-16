@@ -85,7 +85,7 @@ function compose(){if(ready<2)return;const c=COMP.getContext("2d"),w=IW*RS,h=IH*
  c.globalCompositeOperation="destination-in";c.drawImage(MASK,0,0,w,h);c.globalCompositeOperation="destination-over";c.drawImage(VEIL,0,0,w,h);
  c.globalCompositeOperation="destination-in";c.drawImage(FEATHER,0,0,w,h);c.globalCompositeOperation="source-over";
  bakeDone();if(TOP.some(T=>T.done)){const t=document.createElement("canvas");t.width=w;t.height=h;const x=t.getContext("2d");try{x.filter="saturate(1.25) brightness(1.15)"}catch(e){}x.drawImage(LIT,0,0,w,h);x.filter="none";x.globalCompositeOperation="destination-in";x.drawImage(DONEM,0,0,w,h);
-  c.globalCompositeOperation="lighter";c.globalAlpha=.5;c.drawImage(t,0,0);c.globalAlpha=1;c.globalCompositeOperation="source-over"}if(SEE)seeing(c,w,h)}
+  c.globalCompositeOperation="lighter";c.globalAlpha=.36;c.drawImage(t,0,0);c.globalAlpha=1;c.globalCompositeOperation="source-over"}if(SEE)seeing(c,w,h)}
 /* ?see=1: before launch the student sees the galaxy from the pad, through Earth's air: softer, duller and grainy. Stars, labels and clicks are unchanged. */
 let GRAIN=null;function seeing(c,w,h){const t=document.createElement("canvas");t.width=w;t.height=h;const x=t.getContext("2d");try{x.filter=`blur(${Math.round(w/900)}px) saturate(.7) brightness(.8)`}catch(e){}x.drawImage(COMP,0,0);
  if(!GRAIN){GRAIN=document.createElement("canvas");GRAIN.width=GRAIN.height=160;const g=GRAIN.getContext("2d"),d=g.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=60}g.putImageData(d,0,0)}
@@ -116,8 +116,9 @@ function drawStar(n,x,y,k,c){const st=n.st;
  if(st===1){const r=11*k*v,q=ctx.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,"rgba(255,222,170,.95)");q.addColorStop(.35,"rgba(255,150,70,.6)");q.addColorStop(1,"rgba(255,120,40,0)");ctx.fillStyle=q;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();return}
  const R=(st===3?3.2:2.5)*k*v;
   const h=ctx.createRadialGradient(x,y,0,x,y,R*4.5);h.addColorStop(0,"rgba(255,255,255,.9)");h.addColorStop(.3,c+"66");h.addColorStop(1,c+"00");ctx.fillStyle=h;ctx.beginPath();ctx.arc(x,y,R*4.5,0,7);ctx.fill();
- ctx.fillStyle=st===3?PAL.st.bright:"#fff";ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();
- if(st===3){const sp=R*7;[[1,0],[0,1]].forEach(([a,b])=>{const g=ctx.createLinearGradient(x-sp*a,y-sp*b,x+sp*a,y+sp*b);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.5,"rgba(255,255,255,.9)");g.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=g;a?ctx.fillRect(x-sp,y-.8,2*sp,1.6):ctx.fillRect(x-.8,y-sp,1.6,2*sp)})}
+ /* a fine dark edge round the core and under the spikes, so a star stays crisp even on a brightly lit arm (John, 16 Dec) */
+ ctx.fillStyle=st===3?PAL.st.bright:"#fff";ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();ctx.strokeStyle="rgba(3,5,13,.85)";ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(x,y,R+.7,0,7);ctx.stroke();
+ if(st===3){const sp=R*7;ctx.fillStyle="rgba(3,5,13,.38)";ctx.fillRect(x-sp*.7,y-1.3,1.4*sp,2.6);ctx.fillRect(x-1.3,y-sp*.7,2.6,1.4*sp);ctx.fillStyle=PAL.st.bright;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();[[1,0],[0,1]].forEach(([a,b])=>{const g=ctx.createLinearGradient(x-sp*a,y-sp*b,x+sp*a,y+sp*b);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.5,"rgba(255,255,255,.9)");g.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=g;a?ctx.fillRect(x-sp,y-.8,2*sp,1.6):ctx.fillRect(x-.8,y-sp,1.6,2*sp)})}
  if(n.fd){ctx.strokeStyle=PAL.fade;ctx.lineWidth=2;ctx.setLineDash([5,3]);ctx.beginPath();ctx.arc(x,y,13*k,0,7);ctx.stroke();ctx.setLineDash([]);
   /* warning triangle so fading never relies on colour alone */
   const tx=x+11*k,ty=y-11*k,s=6;ctx.fillStyle=PAL.fade;ctx.beginPath();ctx.moveTo(tx,ty-s);ctx.lineTo(tx+s,ty+s*.8);ctx.lineTo(tx-s,ty+s*.8);ctx.closePath();ctx.fill();ctx.fillStyle="#1a1205";ctx.fillRect(tx-.8,ty-2.5,1.6,3.6);ctx.fillRect(tx-.8,ty+1.8,1.6,1.4)}}
