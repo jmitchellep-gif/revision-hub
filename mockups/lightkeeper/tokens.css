@@ -80,3 +80,12 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --k-check:#56B4E9; --k-review:#ffb347; --k-rate:#c9a6ff; --k-learn:#bfe6ff; --k-stretch:#ffd84a; --k-break:#7f8bb5; --k-wrap:#0072B2;
  --break-hatch:repeating-linear-gradient(135deg,rgba(127,139,181,.28) 0 6px,rgba(127,139,181,.08) 6px 12px);
 }
+:root{
+ /* rocket build view (rocket.html) */
+ --rk-bg:#0a1424; --rk-bg2:#10203a; --rk-bg3:#050a14;
+ --rk-line:#96cdff;        /* blueprint lines: a part not started */
+ --rk-steel:#cfd8e6;       /* a built part */
+ --scaf:#e0a53c;           /* scaffolding: a part being built (always with the hatched icon) */
+ --worklight:#fff2c0;
+ --brass1:#e9c77b; --brass2:#a87a2c; --brass3:#c89b48; --brass-hi:#fff6d8; --brass-lo:#7a5418; --brass-ink:#2a1a05;
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The rocket: built from your core skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
+<style>
+html,body{height:100%}
+body{overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,var(--rk-bg2) 0%,var(--rk-bg) 55%,var(--rk-bg3) 100%)}
+.wrap{height:100vh;display:grid;grid-template-columns:380px minmax(0,1fr) 330px;gap:20px;padding:18px 22px;box-sizing:border-box}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}
+.pan{background:var(--panel);border:1px solid var(--edge);border-radius:var(--r);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+h1{font-size:1.8rem}
+.kick{font:800 var(--fs-cap) var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+/* left: the four skills and their topics (also the plain list) */
+.skills{flex:1;min-height:0;overflow:auto;padding:6px 8px}
+.rsk{padding:6px 6px 6px}
+.rsk+.rsk{border-top:1px solid var(--edge)}
+.rskh{display:flex;align-items:baseline;gap:8px;padding:0 6px 4px}
+.rskh b{font:800 1.05rem var(--font-head)}
+.rskh span{color:var(--mut);font-size:var(--fs-small)}
+.tp{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:4px 8px;border-radius:10px;background:none;border:1px solid transparent;text-align:left;font-weight:600;justify-content:flex-start}
+.tp:hover,.tp.hi{background:rgba(160,180,255,.10);border-color:var(--edge2);filter:none}
+.tp .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp .st{flex:none;font-size:var(--fs-cap);color:var(--mut);font-weight:700}
+.ico{flex:none;width:22px;height:22px}.ico.built{color:var(--rk-steel)}.ico.wip{color:var(--scaf)}.ico.plan{color:var(--rk-line)}
+/* centre: the rocket */
+.stagebox{position:relative;min-height:0;display:flex;justify-content:center}
+.stage{position:relative;overflow:visible}
+.inner{position:absolute;left:0;top:0;width:756px;height:1344px;transform-origin:0 0}
+.inner>img{position:absolute;left:0;top:0;width:756px;height:1344px;pointer-events:none;user-select:none}
+.pt{position:absolute;pointer-events:none}
+.pt .b{position:absolute;background-repeat:no-repeat;background-size:756px 1344px}
+.pt.built .b{background-image:url(img/rocket/r0-crewed-cut.png)}
+.pt.plan .b,.pt.wip .b{background-image:url(img/rocket/r0-blueprint.png)}
+.pt.over.plan .b,.pt.over.wip .b{background-color:var(--rk-bg)}
+.pt .scaf{position:absolute;inset:0;width:100%;height:100%}
+.hot{position:absolute;cursor:pointer;border-radius:8px;background:none;border:0;padding:0;min-height:0}
+.hot:hover,.hot:focus-visible,.hot.hi{outline:3px solid var(--main);outline-offset:3px;filter:none;box-shadow:0 0 30px rgba(245,179,1,.35)}
+.ov{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;transform:translate(-100%,-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;padding:4px 10px 4px 8px;border-radius:9px;background:rgba(6,9,24,.9);border:1px solid var(--scaf);font:700 var(--fs-cap) var(--font-body);color:var(--ink)}
+.tag::after{content:"";position:absolute;left:100%;top:50%;width:var(--lead,18px);border-top:1px dashed var(--scaf)}
+.tip{position:absolute;transform:translate(-100%,-50%);z-index:3;padding:8px 14px;border-radius:10px;background:rgba(6,9,24,.94);border:1px solid rgba(245,179,1,.6);white-space:nowrap;display:none}
+.tip b{display:block;font:800 1rem var(--font-head)}.tip span{color:var(--mut);font-size:var(--fs-small)}
+/* right: the launch tower */
+.tower{padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.plq{position:relative;padding:9px 12px 9px 14px;border-radius:8px;background:linear-gradient(160deg,var(--brass1),var(--brass2) 70%,var(--brass3));color:var(--brass-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.4);border:0;width:100%;text-align:left;display:block;min-height:0;font-weight:400}
+.plq:hover{filter:brightness(1.08)}
+.plq::before,.plq::after{content:"";position:absolute;top:8px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--brass-hi),var(--brass-lo))}
+.plq::before{left:5px}.plq::after{right:5px}
+.plq .t{font:800 1rem var(--font-head);display:flex;justify-content:space-between;gap:8px}
+.plq .mk{font:800 .95rem var(--font-head);padding:0 7px;border-radius:5px;background:rgba(42,26,5,.85);color:var(--brass1)}
+.plq .mk.none{background:transparent;color:var(--brass-ink);border:1.5px dashed rgba(42,26,5,.6)}
+.plq .s{font-size:var(--fs-cap);font-weight:700}
+.pips{display:flex;gap:4px;margin-top:5px}
+.pips i{width:16px;height:10px;border-radius:2px;border:1.5px solid rgba(42,26,5,.75)}
+.pips i.built{background:rgba(42,26,5,.85)}
+.pips i.wip{background:repeating-linear-gradient(135deg,rgba(42,26,5,.85) 0 2px,transparent 2px 5px)}
+.fuel{margin-top:4px;padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge)}
+.fuel .row{display:flex;justify-content:space-between;align-items:baseline}
+.fuel b{font:800 1.05rem var(--font-head)}
+.gauge{position:relative;height:16px;border-radius:8px;margin:9px 0 6px;background:rgba(255,255,255,.08);border:1px solid var(--edge2);overflow:hidden}
+.gauge i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--done),var(--info))}
+.gauge u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.launch[aria-disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.launch{min-height:64px;font:800 1.35rem var(--font-head);letter-spacing:.04em;width:100%;margin-top:auto}
+.why{text-align:center;color:var(--mut);font-size:var(--fs-small);min-height:1.5em}
+.rdemo{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;font-size:var(--fs-cap)}
+.rdemo button{min-height:36px;padding:0 10px;font-size:var(--fs-cap)}
+.rdemo span{color:var(--dim);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+/* the topic pop-up */
+.pcard{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}
+.pimg{width:200px;height:169px;border-radius:12px;background:var(--black) center/contain no-repeat;border:1px solid var(--edge)}
+.pimg.bp{filter:grayscale(1) brightness(.85) sepia(1) hue-rotate(170deg) saturate(2.5)}
+.rungs{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.rungs li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:9px}
+.rungs li.now{background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.55)}
+.rungs li .lv{margin-left:auto;font-size:var(--fs-cap);color:var(--dim);font-weight:800}
+.rungs li.later{color:var(--mut)}
+/* launch sequence */
+.seq{position:fixed;inset:0;z-index:80;background:var(--black);display:none}
+.seq.open{display:block}
+.seq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;transform:scale(1.02)}
+.seq img.on{opacity:1;animation:pan 4.2s linear forwards}
+@keyframes pan{from{transform:scale(1.02)}to{transform:scale(1.08)}}
+.seq .cap{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);padding:12px 24px;border-radius:14px;background:rgba(3,5,13,.78);font:800 1.5rem var(--font-head);white-space:nowrap}
+.seq .skip{position:absolute;right:20px;top:20px}
+.seq .fin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;padding:26px 36px;border-radius:18px;background:rgba(3,5,13,.82);border:1px solid var(--edge2);display:none;max-width:560px}
+.seq .fin.on{display:block}
+@media (prefers-reduced-motion:reduce){.seq img.on{animation:none}.seq img{transition:none}}
+@media (max-width:1300px){.wrap{grid-template-columns:340px minmax(0,1fr) 300px;gap:14px}}
+</style></head>
+<body>
+<div class="wrap">
+ <div class="col">
+  <div class="row" style="align-items:baseline;gap:12px"><h1 style="font-size:1.6rem">Your rocket</h1><span class="kick">On the launch pad</span></div>
+  <div class="pan skills" id="skills"></div>
+ </div>
+ <div class="stagebox" id="box"><div class="stage" id="stage"><div class="inner" id="inner" role="img" aria-label="The rocket, built part by part"></div><div class="ov" id="ov"></div></div></div>
+ <div class="col">
+  <div class="pan tower" id="tower"></div>
+  <div class="pan rdemo" aria-label="Demo controls"><span>Demo</span><button data-demo="start">Day one</button><button data-demo="mid">Half built</button><button data-demo="all">All built</button></div>
+ </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox"><div class="mhead"><h2 id="mTitle"></h2><button class="icon quiet" id="mClose" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mbody" id="mBody"></div><div class="mfoot" id="mFoot"></div></div></div>
+
+<div class="seq" id="seq" aria-live="polite"><button class="quiet skip" id="skip">Skip</button><div class="cap" id="cap"></div>
+ <div class="fin" id="fin"><div class="kick">Lift-off complete</div><h2 style="font-size:2rem;margin:6px 0 10px">You're on board</h2><p class="mut" style="margin:0 0 18px">The ship is clear of Earth. The blast shutters stay closed for now: the window opens as its own achievement.</p><button class="done" id="finDone">Done</button></div>
+</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* 4 skills = 4 ship systems; each topic builds one part. Rects are in the cutaway image's pixels (756 x 1344).
+   Rungs: [code, name, Mk]. A part is built when every Mk I rung of its topic is passed (the topic reaches Young). */
+const SK=[
+ {id:"S1",n:"Calculations",sys:"Propulsion",t:[
+  {id:"1",n:"Symbols and units",part:"Booster engines",img:"booster-engines",r:[[300,1212,456,1300]],rungs:[["1.1","What each symbol means","I"],["1.2","The SI unit of each quantity","I"],["1.3","Find the equation that links them","I"],["1.4","Choose the equation from a worded question","II"],["1.5","Derived units","II"],["1.6","Chain two equations","III"]]},
+  {id:"2",n:"Substituting",part:"Booster tanks",img:"booster-tanks",r:[[303,770,453,1216]],rungs:[["2.1","Write, substitute, calculate","I"],["2.2","Units on the answer","I"],["2.3","Calculator: squares, roots, brackets, ×10ˣ","I"],["2.4","Percentages, ratios and efficiency","I"],["2.5","Areas and volumes","II"],["2.6","sin and sin⁻¹","II"],["2.7","Carry a value through 2 or 3 steps","II"],["2.8","A change, not a final value","II"],["2.9","Signs and directions","III"],["2.10","What does this show?","III"]]},
+  {id:"3",n:"Rearranging",part:"Grid fins",img:"grid-fins-legs",r:[[300,783,346,864],[411,783,457,864]],rungs:[["3.1","Two quantities multiplied","I"],["3.2","Substitute first, then rearrange","I"],["3.3","Fractions","II"],["3.4","Squares and roots","II"],["3.5","Ratios","II"],["3.6","Brackets and minus signs","III"]]},
+  {id:"4",n:"Prefixes and conversions",part:"Staging ring",img:"staging-ring",r:[[306,712,450,780]],rungs:[["4.1","The ladder of thousands","I"],["4.2","One step up","I"],["4.3","One step down","I"],["4.4","Convert, then substitute","II"],["4.5","Time and temperature","II"],["4.6","Answer in the unit asked","II"],["4.7","Two conversions in one question","III"],["4.8","Area and volume units","III"]]},
+  {id:"5",n:"Standard form",part:"Vacuum engines",img:"vacuum-engines",r:[[322,640,436,714]],rungs:[["5.1","Read and write","I"],["5.2","Calculator entry","I"],["5.3","Prefixes as powers","II"],["5.4","Estimate and sense-check","II"],["5.5","Very big and very small","III"]]},
+  {id:"6",n:"Significant figures",part:"Upper-stage tanks",img:"upper-tanks",r:[[304,414,451,642]],rungs:[["6.1","Count significant figures","I"],["6.2","At least 3 s.f., never round mid-way","I"],["6.3","Follow the instruction","I"],["6.4","Show that","II"],["6.5","Means of data","II"],["6.6","Readings to the resolution","III"]]}]},
+ {id:"S2",n:"Data and graphs",sys:"Flight systems",t:[
+  {id:"7",n:"Reading data",part:"Star tracker",img:"star-tracker-wheels",r:[[328,58,428,126]],rungs:[["7.1","Means and anomalies","I"],["7.2","Sense-checking answers","II"],["7.3","Bar chart or line graph","II"],["7.4","Frequency tables, mode, median","II"],["7.5","Unfamiliar tables","III"]]},
+  {id:"8",n:"Drawing graphs",part:"Life support",img:"life-support",r:[[318,256,438,347]],rungs:[["8.1","Variables in a table","I"],["8.2","Label the axes","I"],["8.3","Read the scale","I"],["8.4","Plot points","I"],["8.5","Straight line of best fit","I"],["8.6","Smooth curve of best fit","II"],["8.7","Finish an exam graph","II"],["8.8","Choose a scale","II"],["8.9","Awkward scales","III"]]},
+  {id:"9",n:"Describing graphs",part:"Power system",img:"power-system",r:[[320,347,358,412],[400,347,436,412]],rungs:[["9.1","Read values, interpolate, extrapolate","I"],["9.2","Describe: direction","I"],["9.3","Describe: shape","II"],["9.4","Describe: split the graph","II"],["9.5","How does the graph show…?","II"],["9.6","Conclude from data","II"]]},
+  {id:"10",n:"Gradient and area",part:"Flight computer",img:"flight-computer",r:[[358,347,400,412]],rungs:[["10.1","Gradient of a straight line","I"],["10.2","What a gradient means","I"],["10.3","Intercept and y = mx + c","II"],["10.4","Area under a graph","II"],["10.5","Tangent to a curve","III"],["10.6","Counting squares","III"]]}]},
+ {id:"S3",n:"Practical skills",sys:"Science deck",t:[
+  {id:"13",n:"Variables and planning",part:"Camera and spectrometer",img:"camera-spectrometer",r:[[392,190,436,254]],rungs:[["13.1","Independent, dependent, control","I"],["13.2","Specific controls","I"],["13.3","Results tables","I"],["13.4","Repeats, means and anomalies","II"],["13.5","Write a method","II"],["13.6","Safety","II"],["13.7","Improve an experiment","III"],["13.8","Plan a named practical","III"]]},
+  {id:"14",n:"Measuring well",part:"Main telescope",img:"gold-mirror",r:[[440,272,480,370]],rungs:[["14.1","Name the instrument","I"],["14.2","Ammeter and voltmeter","I"],["14.3","Read to the resolution","I"],["14.4","Angles from the normal","II"],["14.5","Measure many, divide","II"],["14.6","Say exactly how","II"],["14.7","Accuracy, precision, validity","III"],["14.8","Uncertainty","III"]]}]},
+ {id:"S4",n:"Exam technique",sys:"Hull and comms",t:[
+  {id:"12",n:"Extended answers",part:"Radiation shielding",img:"radiation-shielding",r:[[302,120,320,414],[436,120,454,414]],rungs:[["12.1","One idea per mark","I"],["12.2","Link the steps","I"],["12.3","Compare properly","II"],["12.4","Don't repeat the question","II"],["12.5","Common confusions","II"],["12.6","Plan a 6-mark answer","III"],["12.7","Mark it like an examiner","III"]]},
+  {id:"11",n:"Command words",part:"Window blast shutters",short:"Shutters",img:"window-shutters",r:[[312,120,446,256]],rungs:[["11.1","State, give, name, identify","I"],["11.2","Calculate, determine, show that","I"],["11.3","Draw, sketch, plot, complete","I"],["11.4","Describe or explain","I"],["11.5","Instructions in the question","II"],["11.6","Suggest, predict, justify","II"],["11.7","Deduce, evaluate, discuss","III"]]},
+  {id:"15",n:"Precise language",part:"Radio dish",img:"solar-dish",r:[[440,372,502,432]],rungs:[["15.1","Increase and decrease","I"],["15.2","Name the quantity","I"],["15.3","Comparison words","I"],["15.4","Rate words","II"],["15.5","Word pairs","II"],["15.6","Phrases that earn marks","II"],["15.7","Replace the vague word","III"],["15.8","Rewrite a whole answer","III"]]}]}];
+/* drawing order: things behind first */
+const ORDER=["12","11","7","13","8","9","10","14","15","6","5","4","2","3","1"];
+const OVER=new Set(["3","13"]);
+const VIEW={x:226,y:44,w:304,h:1266};
+const T={};SK.forEach(s=>s.t.forEach(t=>{t.sk=s;T[t.id]=t;t.mk1=t.rungs.filter(r=>r[2]==="I").length}));
+/* fake data: Mk I rungs passed per topic, and topics due for review */
+const DEMO={start:{},mid:{1:3,2:4,3:2,4:1,7:1,8:3,13:3,11:2},all:Object.fromEntries(Object.values(T).map(t=>[t.id,t.mk1]))};
+let P=Object.assign({},DEMO.mid),DUE=1;
+const state=t=>(P[t.id]||0)>=t.mk1?"built":(P[t.id]||0)>0?"wip":"plan";
+const ICON={built:'<svg class="ico built" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="var(--rk-bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ wip:'<svg class="ico wip" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20L20 4M4 12l8-8M12 20l8-8" stroke="currentColor" stroke-width="1.8"/></svg>',
+ plan:'<svg class="ico plan" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.4"/></svg>'};
+const WORD={built:"Built",wip:"Building",plan:"Blueprint"};
+const stTxt=t=>{const s=state(t);return s==="built"?"Built":s==="wip"?`${P[t.id]} of ${t.mk1}`:"Blueprint"};
+
+function scafSVG(w,h){const step=22;let p="";for(let x=6;x<w;x+=step)p+=`M${x} 0V${h}`;for(let y=step;y<h;y+=step)p+=`M0 ${y}H${w}`;let d="";for(let y=0;y<h;y+=step)for(let x=6;x<w-step+1;x+=step)d+=`M${x} ${y}l${step} ${Math.min(step,h-y)}`;
+ return `<svg class="scaf" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${p}" stroke="var(--scaf)" stroke-opacity=".75" stroke-width="2" fill="none"/><path d="${d}" stroke="var(--scaf)" stroke-opacity=".45" stroke-width="1.4" fill="none"/><circle cx="${w-6}" cy="6" r="14" fill="url(#wl)"/></svg>`}
+
+function drawRocket(){const inner=$("#inner");inner.querySelectorAll(".pt,.hot").forEach(e=>e.remove());
+ ORDER.forEach(id=>{const t=T[id],s=state(t);t.r.forEach(([x0,y0,x1,y1])=>{const d=document.createElement("div");d.className="pt "+s+(OVER.has(id)?" over":"");d.style.cssText=`left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px`;
+  d.innerHTML=`<div class="b" style="inset:0;background-position:${-x0}px ${-y0}px"></div>${s==="wip"?scafSVG(x1-x0,y1-y0):""}`;inner.appendChild(d)})});
+ ORDER.slice().reverse().forEach(id=>{const t=T[id];t.r.forEach(([x0,y0,x1,y1])=>{const b=document.createElement("button");b.className="hot";b.dataset.t=id;b.setAttribute("aria-label",`${t.part}: ${t.n}, ${WORD[state(t)]}`);b.style.cssText=`left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px`;inner.appendChild(b)})});
+ layout()}
+
+let S=1;
+function layout(){const box=$("#box"),H=box.clientHeight,W=box.clientWidth;S=Math.min(H/VIEW.h,(W*0.5)/VIEW.w);const st=$("#stage");st.style.width=VIEW.w*S+"px";st.style.height=VIEW.h*S+"px";
+ $("#inner").style.transform=`translate(${-VIEW.x*S}px,${-VIEW.y*S}px) scale(${S})`;tags()}
+const px=(x,y)=>[(x-VIEW.x)*S,(y-VIEW.y)*S];
+function tags(){const ov=$("#ov");ov.innerHTML='<div class="tip" id="tip"></div>';
+ Object.values(T).filter(t=>state(t)==="wip").forEach(t=>{const [x0,y0,x1,y1]=t.r[0];const [x,y]=px(300,(y0+y1)/2);const lead=Math.max(10,(x0-300)*S+14);
+  const g=document.createElement("div");g.className="tag";g.style.cssText=`left:${x-lead}px;top:${y}px;--lead:${lead}px`;g.innerHTML=`${ICON.wip}${esc(t.short||t.part)} · ${P[t.id]} of ${t.mk1}`;ov.appendChild(g);const bl=$("#box").getBoundingClientRect().left,gl=g.getBoundingClientRect().left;if(gl<bl+4){const d=bl+4-gl;g.style.left=(x-lead+d)+"px";g.style.setProperty("--lead",Math.max(6,lead-d)+"px")}})}
+function showTip(t){const tip=$("#tip");if(!tip)return;if(!t){tip.style.display="none";return}const xs=t.r.map(r=>r[2]),y=(t.r[0][1]+t.r[0][3])/2;const [x,yy]=px(300,y);
+ tip.style.left=x-16+"px";tip.style.top=yy+"px";tip.innerHTML=`<b>${esc(t.part)}</b><span>${esc(t.sk.id)} ${esc(t.sk.n)} · ${esc(t.n)} · ${stTxt(t)}</span>`;tip.style.display="block"}
+function hi(id,on){document.querySelectorAll(`[data-t="${id}"]`).forEach(e=>e.classList.toggle("hi",on));showTip(on?T[id]:null)}
+
+function drawSkills(){$("#skills").innerHTML=SK.map(s=>`<div class="rsk"><div class="rskh"><b>${s.id} ${esc(s.n)}</b><span>${esc(s.sys)}</span></div>${s.t.map(t=>`<button class="tp" data-t="${t.id}">${ICON[state(t)]}<span class="nm">${esc(t.n)}</span><span class="st">${stTxt(t)}</span></button>`).join("")}</div>`).join("")}
+
+function mkOf(s){return s.t.every(t=>state(t)==="built")?"Mk I":""}
+function drawTower(){const all=Object.values(T),left=all.filter(t=>state(t)!=="built").length,fuelOK=DUE<=2,ready=!left&&fuelOK;
+ $("#tower").innerHTML=`<div class="kick">Launch tower</div>${SK.map(s=>{const b=s.t.filter(t=>state(t)==="built").length,m=mkOf(s);return `<button class="plq" data-sk="${s.id}"><div class="t"><span>${esc(s.sys)}</span><span class="mk ${m?"":"none"}">${m||"Mk I"}</span></div><div class="s">${s.id} ${esc(s.n)} · ${b} of ${s.t.length} parts</div><div class="pips">${s.t.map(t=>`<i class="${state(t)}"></i>`).join("")}</div></button>`}).join("")}
+ <div class="fuel"><div class="row"><b>Fuel</b><span class="small mut">${DUE} topic${DUE===1?"":"s"} due</span></div><div class="gauge" role="img" aria-label="Fuel ${Math.round(100-DUE*12)} percent"><i style="width:${Math.max(8,100-DUE*12)}%"></i><u style="left:${100-2*12}%"></u></div><div class="small mut">${fuelOK?"Topped up":"Review due topics to top up"}</div></div>
+ <button class="main launch" id="launch" ${ready?"":"aria-disabled=\"true\""}>Launch</button><div class="why" id="why">${ready?"":left?`${left} more part${left===1?"":"s"} to build`:"Top up the fuel first"}</div>`}
+
+function draw(){drawRocket();drawSkills();drawTower()}
+
+/* one pop-up shell */
+let MFROM=null;
+function openModal(title,body,foot){MFROM=document.activeElement;$("#mTitle").innerHTML=title;$("#mBody").innerHTML=body;$("#mFoot").innerHTML=foot;$("#modal").classList.add("open");$("#mClose").focus()}
+function closeModal(){$("#modal").classList.remove("open");MFROM&&MFROM.focus&&MFROM.focus()}
+function openTopic(id){const t=T[id],s=state(t),n=P[id]||0;let k=0;
+ const rows=t.rungs.map(([c,nm,mk])=>{const mkI=mk==="I",i=mkI?k++:-1,done=mkI&&i<n,now=mkI&&i===n;return `<li class="${now?"now":!mkI?"later":""}">${done?ICON.built:now?ICON.wip:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.8"/></svg>'}<span><b>${c}</b> ${esc(nm)}</span><span class="lv">Mk ${mk}</span></li>`}).join("");
+ const next=t.rungs.filter(r=>r[2]==="I")[n];
+ openModal(`${esc(t.n)} <span class="mut" style="font-weight:600;font-size:1rem">· ${esc(t.sk.id)} ${esc(t.sk.n)}</span>`,
+ `<div class="pcard"><div><div class="pimg ${s==="built"?"":"bp"}" style="background-image:url(img/rocket/parts/${t.img}.png)" role="img" aria-label="${esc(t.part)}"></div><p style="margin:8px 0 0;text-align:center"><b>${esc(t.part)}</b><br><span class="small mut">${WORD[s]}${s==="wip"?` · ${n} of ${t.mk1} rungs`:""}</span></p></div><div><div class="kick">Rungs</div><ol class="rungs">${rows}</ol></div></div>`,
+ `<button class="quiet" data-close>Close</button><button class="main" data-close>${s==="built"?"Practise":next?(n?"Continue: ":"Start: ")+esc(next[1]):"Practise"}</button>`)}
+
+/* launch sequence: 4 stills then on board (the shutters open later, as their own achievement) */
+const SEQ=[["l2-ready","Fuelled and ready"],["l3-liftoff","Lift-off"],["l4-staging","Stage separation"],["l5-booster-landing","The booster comes home"],["l7-to-the-galaxy","On your way"]];
+let TM=[];
+function launch(){const q=$("#seq");q.querySelectorAll("img").forEach(i=>i.remove());SEQ.forEach(([f])=>{const i=new Image();i.src=`img/rocket/${f}.jpg`;i.alt="";q.insertBefore(i,q.firstChild)});
+ q.classList.add("open");$("#fin").classList.remove("on");$("#skip").style.display="";const imgs=[...q.querySelectorAll("img")].reverse();let k=0;
+ const step=()=>{imgs.forEach((im,j)=>im.classList.toggle("on",j===k));$("#cap").textContent=SEQ[k][1];$("#cap").style.display="block";k++;
+  TM.push(setTimeout(k<SEQ.length?step:finish,k<SEQ.length?3600:3200))};step();$("#skip").focus()}
+function finish(){TM.forEach(clearTimeout);TM=[];const q=$("#seq"),imgs=[...q.querySelectorAll("img")];imgs.forEach((im,j)=>im.classList.toggle("on",j===0));$("#cap").style.display="none";$("#skip").style.display="none";$("#fin").classList.add("on");$("#finDone").focus()}
+
+document.addEventListener("click",e=>{const tEl=e.target.closest("[data-t]");if(tEl){openTopic(tEl.dataset.t);return}
+ if(e.target.closest("[data-close]")||e.target.closest("#mClose")||e.target===$("#modal")){closeModal();return}
+ const sk=e.target.closest("[data-sk]");if(sk){const s=SK.find(x=>x.id===sk.dataset.sk);const t=s.t.find(t=>state(t)!=="built")||s.t[0];openTopic(t.id);return}
+ const d=e.target.closest("[data-demo]");if(d){P=Object.assign({},DEMO[d.dataset.demo]);DUE=d.dataset.demo==="start"?0:1;draw();return}
+ if(e.target.closest("#launch")){if(e.target.closest("#launch").getAttribute("aria-disabled")){$("#why").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:260});return}launch();return}
+ if(e.target.closest("#skip")){finish();return}
+ if(e.target.closest("#finDone")){$("#seq").classList.remove("open");$("#launch").focus()}});
+document.addEventListener("mouseover",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,true)});
+document.addEventListener("mouseout",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,false)});
+document.addEventListener("focusin",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,true)});
+document.addEventListener("focusout",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#modal").classList.contains("open"))closeModal();else if($("#seq").classList.contains("open"))finish()}});
+addEventListener("resize",layout);
+document.body.insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="wl"><stop offset="0" stop-color="var(--worklight)" stop-opacity=".95"/><stop offset=".4" stop-color="var(--scaf)" stop-opacity=".5"/><stop offset="1" stop-color="var(--scaf)" stop-opacity="0"/></radialGradient></defs></svg>');
+draw();
+</script>
+</body></html>
