@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home, story mode off</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css">
+<style>
+/* Story mode OFF Home. Same frame as idea 7 (next step left, topics where the plinths are, tabbed panel below),
+   no galaxy, room, rewards or collection. Shares home.js (HK), home-charts.js (HKC) and home-plan.js (HKP). */
+body{overflow:hidden;background:radial-gradient(1200px 700px at 70% -10%,rgba(86,180,233,.10),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(245,179,1,.06),transparent 60%),var(--bg)}
+.hello{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:1400px){.hello span{display:none}}
+.pg{height:calc(100vh - var(--nav));display:grid;grid-template-columns:var(--lw,390px) minmax(0,1fr);grid-template-rows:56px minmax(0,1fr) auto;gap:14px 16px;padding:0 18px 14px}
+.top6{grid-column:1/3;margin-bottom:-14px}
+.toolg{display:flex;border-radius:999px;border:1px solid var(--edge2);overflow:hidden;background:var(--panel)}
+.toolg button{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:0;background:none;color:var(--ink);font:700 var(--fs-small) var(--font-body);cursor:pointer;white-space:nowrap}
+.toolg button+button{border-left:1px solid var(--edge)}
+.toolg button:hover{background:rgba(255,255,255,.07)}
+@media (max-width:1300px){.toolg .tl{display:none}.toolg button{padding:0 13px}}
+/* left column: next step and what else is worth doing */
+.lc{grid-row:2;display:flex;flex-direction:column;gap:12px;min-height:0}
+.lc .nx{border-radius:20px;padding:18px 20px;background:linear-gradient(160deg,rgba(245,179,1,.10),rgba(11,15,36,.95) 45%);border:1px solid rgba(245,179,1,.5)}
+.lc .nx-k .tag{font-size:12.5px;letter-spacing:.05em}
+.lc .nx-t{font-size:1.8rem;margin:6px 0 8px;line-height:1.12}
+.lc .nx-why{font-size:15.5px;margin:0}
+.lc .nx-a{flex-wrap:wrap;margin-top:14px;gap:8px}
+.lc .nx-a .btn{flex:1 1 100%;justify-content:center;min-height:56px;font-size:1.15rem}
+.lc .nx-a .or-btn{flex:1 1 100%;width:100%;max-width:none;min-height:52px}
+.nh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
+.nh h3{white-space:nowrap;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0}
+.nh .planbtn{min-height:40px;padding:0 14px;white-space:nowrap}
+.lc .needs{display:flex;flex-direction:column;gap:8px}
+.lc .need{padding:6px 8px 6px 12px;min-height:56px}.lc .need .grow{min-width:0}.lc .need b,.lc .need .cap2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc .need .btn{min-height:44px;padding:0 14px}
+/* right column: topics, then the tabbed panel */
+.rc{grid-row:2;display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);gap:10px;min-height:0}
+.th{display:flex;align-items:center;gap:16px;min-width:0}
+.th h2{margin:0;font:800 1.2rem var(--font-head);white-space:nowrap}
+.th .ov{flex:1;display:flex;align-items:center;gap:12px;min-width:0}
+.ovbar{flex:1;display:flex;height:12px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.07);min-width:80px}
+.ovbar i{display:block;height:100%}
+.ovn{font-size:14px;color:var(--mut);white-space:nowrap}.ovn b{color:var(--ink);font-size:16px}
+.key{display:flex;gap:12px;font-size:13px;color:var(--mut);white-space:nowrap}.key span{display:flex;align-items:center;gap:5px}
+@media (max-width:1300px){.key .kx{display:none}}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;min-height:0}
+.tc{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px;border-radius:18px;background:var(--panel);border:1px solid var(--edge);color:inherit;text-decoration:none;min-height:0;overflow:hidden;transition:border-color .15s,background .15s}
+.tc:hover,.tc:focus-visible{border-color:var(--c);background:rgba(22,28,64,.95)}
+.tc .ti{grid-row:1;grid-column:1/3;display:flex;align-items:center;gap:8px;min-width:0}
+.tc .ti svg{flex:none;color:var(--c)}
+.tc .ti b{font:800 16.5px var(--font-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .rg{grid-row:2/4;grid-column:1;align-self:center}
+.tc .rg svg{display:block}
+.tc .md{grid-row:2;grid-column:2;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.cells{display:flex;flex-wrap:wrap;gap:3px}
+.tc .rs{font-size:13px;color:var(--mut);white-space:nowrap}.tc .rs b{color:var(--ink)}
+.tc .nt{grid-row:3;grid-column:2;font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
+.tc .nt.due{color:var(--fade)}.tc .nt.cls{color:var(--info)}
+.tc.fog .rg,.tc.fog .md{opacity:.55}
+.tc.cur{border-color:rgba(86,180,233,.6)}
+/* the tabbed panel */
+.ip{display:grid;grid-template-columns:136px minmax(0,1fr);gap:14px;padding:12px;border-radius:20px;background:var(--panel);border:1px solid var(--edge);min-height:0}
+.vt{display:flex;flex-direction:column;gap:6px}
+.vt button{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.03);color:var(--mut);font:800 var(--fs-small) var(--font-head);cursor:pointer;text-align:left}
+.vt button:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.vt button[aria-selected=true]{background:var(--sel);border-color:var(--sel-edge);color:#fff}
+.tb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-height:0}
+.blk{min-height:0;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--edge);overflow:hidden}
+.blk h4{margin:0;display:flex;align-items:baseline;gap:8px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.blk h4 span{margin-left:auto;font:700 13px var(--font-body);letter-spacing:0;text-transform:none;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.blk .viz{flex:1;min-height:0}
+.wk{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"r t" "w w";gap:8px 12px;align-items:center;align-content:center;flex:1}.wk>svg{grid-area:r}.wk .wt{grid-area:t}.wk .wkrow{grid-area:w}
+.wk>svg{width:84px;height:84px}
+.wk .wkrow{margin:0;display:flex;justify-content:space-between;gap:2px}.wk .wkrow span{flex:1;display:flex;flex-direction:column;align-items:center}.wk .wkrow i{width:100%;max-width:34px;height:24px;font-size:12px}.wk .wkrow span{font-size:11px}
+.wk p{margin:0 0 6px;font-size:13.5px;color:var(--mut)}.wk p b{color:var(--ink);font-size:15px;display:block}
+.scs{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;align-content:center}
+.sc{display:flex;flex-direction:column;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--edge);min-width:0}
+.sv{font:800 24px/1.05 var(--font-head);font-variant-numeric:tabular-nums}.sv small{font-size:14px;color:var(--mut)}
+.sl{font-weight:800;font-size:13px}.sd{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.cf a{display:flex;flex-direction:column;gap:4px;color:inherit;text-decoration:none;padding:4px 6px;border-radius:9px}
+.cf a:hover{background:rgba(255,255,255,.06)}
+.cf .l1{display:flex;align-items:baseline;gap:8px;font-size:14px;white-space:nowrap}.cf .l1 .lab{display:block;font:800 11px var(--font-head);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.cf .l1 .r{margin-left:auto;font-size:12.5px;color:var(--mut)}
+.cf .cbar{width:100%!important}
+.cf .cn{font-size:12px;color:var(--mut)}
+.exs2{display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;font-size:13.5px;color:var(--mut)}.exs2 b{float:right;color:var(--ink)}
+.tb.skl{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.skl .cols2{gap:14px}.skl .hb .track{margin:2px 0 5px}
+.rd{display:grid;grid-template-columns:minmax(90px,.8fr) minmax(0,1fr);gap:10px;align-items:center;flex:1;min-height:0}
+.rd svg{width:100%;height:100%;max-height:170px}
+.skr{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut)}.skr b{float:right;color:var(--ink)}.skr .bar{margin-top:2px}
+/* the content dock: big buttons with a live line */
+.dock{grid-column:1/3;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.dock a{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--edge);color:inherit;text-decoration:none;min-width:0}
+.dock a:hover,.dock a:focus-visible{border-color:var(--edge2);background:rgba(22,28,64,.95)}
+.dock .di{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(86,180,233,.12);color:var(--info)}
+.dock .dt{display:flex;flex-direction:column;min-width:0}
+.dock .dt b{font:800 16px var(--font-head);white-space:nowrap}
+.dock .dt span{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1300px){.pg{--lw:340px}.ip{grid-template-columns:112px minmax(0,1fr);gap:10px}.vt button{padding:0 10px;gap:7px}.blk h4 span{display:none}.tc{padding:10px;gap:4px 9px}.tc .ti b{font-size:15.5px}.tc .rs .xs{display:none}.sc{padding:5px 8px}.sl{font-size:12.5px;line-height:1.15}.wk p{font-size:0}.wk p b{font-size:14px}.nh .planbtn{padding:0 10px;font-size:15px}.nh h3{font-size:13px}.lc .need{padding-left:10px}.lc .need .btn{padding:0 11px}.lc .nx-t{font-size:1.55rem}.dock .di{width:36px;height:36px}.dock a{gap:9px;padding:8px 10px}}
+@media (max-height:800px){.lc .nx{padding:14px 18px}.lc .nx-t{font-size:1.5rem;margin:4px 0 6px}.lc .nx-a{margin-top:10px}.lc .nx-a .btn{min-height:50px}.lc .nx-a .or-btn{min-height:46px}.lc .need{min-height:50px}.dock a{min-height:56px}.tc{padding:9px 12px}.blk{padding:8px 10px}.sv{font-size:20px}.wk>svg{width:70px;height:70px}}
+@media (max-height:740px){.lc .nx-why{display:none}.lc .needs .need:nth-child(3){display:none}}
+</style></head><body class="plain">
+<div class="pg">
+ <header class="top6" id="top"></header>
+ <main class="lc" id="main" style="max-width:none;margin:0;padding:0"></main>
+ <section class="rc" aria-label="Your progress"><div class="th" id="th"></div><div class="tgrid" id="tg"></div><div class="ip" id="ip"></div></section>
+ <nav class="dock" id="dock" aria-label="Go to"></nav>
+</div>
+<script>try{localStorage.setItem("lk-game","off")}catch(e){}</script>
+<script src="data.js"></script><script src="stars.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script>
+<script>
+{
+/* this page is story mode off (set before home.js loads); turning story on goes to the story Home */
+const {ic,esc}=HK;
+let TAB="progress";try{TAB=localStorage.getItem("lk-plain-tab")||TAB}catch(e){}{const m=location.search.match(/tab=(progress|practice|skills)/);if(m)TAB=m[1]}
+const TABS=[["progress","Progress","hist"],["practice","Practice","paper"],["skills","Skills","skills"]];
+const CLASS_T=4;
+/* topic line icons: one per topic, drawn in the topic's colour */
+const TIC=['<rect x="3" y="9" width="9" height="9" rx="1"/><path d="M14 13.5h7M18 10.5l3 3-3 3"/>',
+ '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ '<path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4 5-2"/>',
+ '<path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/>',
+ '<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="17" r="3"/>',
+ '<path d="M5 3v9a7 7 0 0014 0V3h-4v9a3 3 0 01-6 0V3z"/><path d="M5 7h4M15 7h4"/>',
+ '<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/>',
+ '<circle cx="12" cy="12" r="5"/><path d="M4.5 16.5C2 19 3.5 20 7 18.6l10.5-5c3.6-1.8 4.6-4 2.6-4.6"/>'];
+const tIcon=(i,sz=22)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TIC[i-1]}</svg>`;
+/* one cell per key idea. Shape carries the stage, so it reads without colour:
+   not started = dashed outline, started = half filled, secure = filled, strong = filled with a tick; needs review = orange ring */
+function cell(s,sz=13){const r=3,f="var(--info)";let g="";
+ if(s.stage===0)g=`<rect x="1" y="1" width="${sz-2}" height="${sz-2}" rx="${r}" fill="none" stroke="rgba(188,197,228,.55)" stroke-dasharray="2 2"/>`;
+ else if(s.stage===1)g=`<rect x="1" y="1" width="${sz-2}" height="${sz-2}" rx="${r}" fill="none" style="stroke:${f}" stroke-width="1.3"/><rect x="1" y="${sz/2}" width="${sz-2}" height="${sz/2-1}" rx="1.5" style="fill:${f}"/>`;
+ else g=`<rect x="0.5" y="0.5" width="${sz-1}" height="${sz-1}" rx="${r}" style="fill:${f}"/>`+(s.stage===3?`<path d="M${sz*.25} ${sz*.52}l${sz*.17} ${sz*.17} ${sz*.33}-${sz*.36}" fill="none" stroke="var(--panel-solid)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`:"");
+ if(s.fading)g=`<rect x="0.5" y="0.5" width="${sz-1}" height="${sz-1}" rx="${r}" style="fill:${f}"/><rect x="1" y="1" width="${sz-2}" height="${sz-2}" rx="${r}" fill="none" style="stroke:var(--fade)" stroke-width="2"/>`;
+ return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><title>${esc(s.n)}</title>${g}</svg>`}
+/* topic ring: secure share in the topic colour, started share as a faint arc */
+function ring(t,sz=70){const c=sz/2,r=sz/2-6,C=2*Math.PI*r,sec=t.lit/t.total,stt=t.stars.filter(x=>x.stage>=1).length/t.total;
+ return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" role="img" aria-label="${t.lit} of ${t.total} key ideas secure"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"/>
+ <circle cx="${c}" cy="${c}" r="${r}" fill="none" style="stroke:${t.hue}" stroke-opacity=".3" stroke-width="8" stroke-dasharray="${C*stt} ${C}" transform="rotate(-90 ${c} ${c})"/>
+ ${t.lit?`<circle cx="${c}" cy="${c}" r="${r}" fill="none" style="stroke:${t.hue}" stroke-width="8" stroke-dasharray="${C*sec} ${C}" transform="rotate(-90 ${c} ${c})"/>`:""}
+ <text x="${c}" y="${c+1}" text-anchor="middle" dominant-baseline="middle" style="fill:var(--ink);font:800 ${sz<64?13:15}px var(--font-head)">${t.fog?"–":Math.round(100*sec)+"%"}</text></svg>`}
+function topicNote(t){const f=t.stars.filter(x=>x.fading).length;
+ if(f)return `<span class="nt due">${ic("warn",15)}${f} to review</span>`;
+ if(t.fog)return `<span class="nt">Not started yet</span>`;
+ if(t.i===CLASS_T)return `<span class="nt cls">${ic("go",15)}In class now</span>`;
+ if(t.lit===t.total)return `<span class="nt">${ic("check",15)}All secure</span>`;
+ return `<span class="nt">${t.total-t.lit} to go</span>`}
+function topics(){return HK.TOPICS.map(t=>{const s=HKP.topicStats(t);return `<a href="#" class="tc${t.fog?" fog":""}${t.i===CLASS_T?" cur":""}" data-hk="topic" data-t="${t.i}" style="--c:${t.hue}" title="Open ${esc(t.n)}">
+ <span class="ti">${tIcon(t.i,22)}<b>${esc(t.short)}</b></span>
+ <span class="rg">${ring(t,innerHeight<800||innerWidth<1300?56:68)}</span>
+ <span class="md"><span class="rs"><b>${t.lit} of ${t.total}</b> secure<span class="xs">${t.bright?` · ${t.bright} strong`:""}</span></span><span class="cells">${t.stars.map(x=>cell(x,innerWidth<1300?11:13)).join("")}</span><span class="rs">${s.n&&!t.fog?`Results <b>${s.res}%</b>`:"No results yet"}</span></span>
+ ${topicNote(t)}</a>`}).join("")}
+function topHead(){const S=HK.S,n=k=>S.filter(s=>s.stage===k).length,f=HK.fadingN,seg=(v,st,lab)=>v?`<i style="width:${100*v/65}%;${st}" title="${v} ${lab}"></i>`:"";
+ return `<h2>Your topics</h2><div class="ov"><span class="ovn"><b>${HK.lit}</b> of 65 key ideas secure</span><span class="ovbar" role="img" aria-label="${n(3)} strong, ${n(2)} secure, ${n(1)} started, ${n(0)} not started">${seg(n(3),"background:var(--info)","strong")}${seg(n(2),"background:var(--info);opacity:.7","secure")}${seg(n(1),"background:var(--info);opacity:.3","started")}</span>${f?`<span class="ovn" style="color:var(--fade)">${ic("warn",15)} ${f} to review</span>`:""}</div>
+ <span class="key" aria-label="Key">${[0,1,2,3].map(k=>`<span class="${k<2?"kx":""}">${cell({stage:k,n:HK.SN()[k]},12)}${HK.SN()[k]}</span>`).join("")}<span>${cell({stage:2,fading:1,n:"Needs review"},12)}Review</span></span>`}
+/* tab bodies: three blocks side by side */
+function scoreboard(){const P=window.LK.points,c={},wk={};P.forEach(p=>(p.h||[]).forEach(h=>{(c[h[1]]=c[h[1]]||new Set()).add(h[0]);if(h[0]>=72)(wk[h[1]]=wk[h[1]]||new Set()).add(h[0])}));
+ const n=k=>c[k]?c[k].size:0,w=k=>wk[k]?wk[k].size:0,ex=P.reduce((a,p)=>a+(p.h||[]).filter(h=>h[1]==="exam"||h[1]==="past paper").length,0),sims=window.LK.sims,lab=sims.filter(x=>x.best!=null).length;
+ const cl=(v,l,d)=>`<div class="sc"><span class="sv">${v}</span><span class="sl">${l}</span><span class="sd">${d}</span></div>`;
+ return `<div class="scs">${cl(n("quiz"),"Quizzes",w("quiz")?`+${w("quiz")} this week`:"none this week")}${cl(`${lab}<small>/${sims.length}</small>`,"Simulations",`${sims.reduce((a,x)=>a+(x.tries||0),0)} runs`)}${cl(ex,"Exam questions",`${n("past paper")} past papers`)}${cl(n("activity"),"Activities",w("activity")?`+${w("activity")} this week`:"none this week")}</div>`}
+function confidence(){const T=HK.TOPICS.map(t=>({t,s:HKP.topicStats(t)})).filter(x=>x.s.n>=5).sort((a,b)=>b.s.avg-a.s.avg),row=(lab,x)=>`<a href="#" data-hk="topic" data-t="${x.t.i}"><span class="lab l1">${lab}</span><span class="l1"><b>${esc(x.t.short)}</b><span class="r">results ${x.s.res}%</span></span>${HKP.confBar(x.s,100)}<span class="cn">${x.s.g} confident · ${x.s.a} unsure · ${x.s.r} not confident</span></a>`;
+ return `<div class="cf">${row("Most confident",T[0])}${row("Least confident",T[T.length-1])}</div>`}
+function body(){const v=HK.weekNow(),sims=window.LK.sims;
+ if(TAB==="progress")return `<div class="tb"><div class="blk"><h4>This week<span>5 weeks running</span></h4><div class="wk">${HKC.weekRing()}<div class="wt"><p><b>${v>=3?"Target met":`${3-v} more review${3-v>1?"s":""} to go`}</b>3 due reviews a week</p></div><div class="wkrow">${HK.WEEK.map(([w,x],i)=>`<span><i class="${x>=3?"on":i===5?"now":""}">${x>=3?ic("check",14):x+"/3"}</i>${w}</span>`).join("")}</div></div></div>
+  <div class="blk"><h4>Your scoreboard<span>since September</span></h4>${scoreboard()}</div>
+  <div class="blk"><h4>Confidence<span>by topic</span></h4>${confidence()}</div></div>`;
+ if(TAB==="practice")return `<div class="tb"><div class="blk"><h4>Simulations<span>${sims.filter(s=>s.best!=null).length} of ${sims.length} started</span></h4>${HKC.simGrid()}</div>
+  <div class="blk"><h4>Past papers<span>73% last paper</span></h4><div class="viz" data-draw="exam"></div></div>
+  <div class="blk"><h4>Exam skills<span>6-markers weakest</span></h4><div class="exs2">${HK.EX.map(k=>`<span>${k.n}<b>${k.v<50?"⚠ ":""}${k.v}%</b>${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</span>`).join("")}</div></div></div>`;
+ return `<div class="tb skl"><div class="blk"><h4>Strongest and weakest key ideas<span>by results</span></h4>${HKC.strengthsHTML(innerHeight<760?2:3)}</div>
+  <div class="blk"><h4>Core skills<span>Graphs 41%</span></h4><div class="rd"><svg viewBox="0 0 170 170" role="img" aria-label="Core skills">${HKC.radar(true)}</svg><div class="skr">${HK.SK.map(k=>`<span>${k.n}<b>${k.v<50?"⚠ ":""}${k.v}%</b>${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</span>`).join("")}</div></div></div></div>`}
+/* places: content first, each with a live line */
+const PLACES=()=>{const sims=window.LK.sims;return [
+ {k:"topics",ic:"map",n:"Topics",d:`${HK.lit} of 65 secure`},
+ {k:"quiz",ic:"check",n:"Quizzes",d:`${HK.fadingN} reviews due`},
+ {k:"sims",ic:"sim",n:"Simulations",d:`${sims.filter(s=>s.best!=null).length} of ${sims.length} started`},
+ {k:"papers",ic:"paper",n:"Past papers",d:"1 new · 73% last"},
+ {k:"core",ic:"skills",n:"Core skills",d:"Graphs 41%"},
+ {k:"plan",ic:"clock",n:"Planner",d:"Physics Thu 4:30"}]};
+const tools=()=>`<div class="toolg" role="group" aria-label="Tools">${[["calc","Calculator","Calculator"],["paper","Equations","Equations and units"],["book","Specification","Specification with your ratings"]].map(([i,n,t],k)=>`<button data-lt-open="${k}" title="${t}">${ic(i,20)}<span class="tl">${n}</span></button>`).join("")}</div>`;
+function render(){
+ if(HK.story){location.href="home-7.html";return}
+ document.getElementById("top").innerHTML=HKC.head().replace(/<button class="pill" data-hk="tools">[\s\S]*?<\/button>/,tools());
+ document.getElementById("main").innerHTML=`${HKC.nextHTML()}<div class="nh"><h3>Also worth doing</h3><button class="btn quiet planbtn" data-hkp-open>${ic("clock",18)}Plan my own session</button></div><section class="needs">${HKC.needsHTML()}</section>`;
+ document.getElementById("th").innerHTML=topHead();
+ document.getElementById("tg").innerHTML=topics();
+ const ip=document.getElementById("ip");ip.innerHTML=`<div class="vt" role="tablist" aria-orientation="vertical">${TABS.map(([k,n,i])=>`<button role="tab" data-tab="${k}" aria-selected="${TAB===k}">${ic(i,20)}${n}</button>`).join("")}</div>${body()}`;
+ document.getElementById("dock").innerHTML=PLACES().map(p=>`<a href="#" data-hk="more" data-msg="In the real hub this opens <b>${p.n}</b>."><span class="di">${ic(p.ic,24)}</span><span class="dt"><b>${p.n}</b><span>${p.d}</span></span></a>`).join("");
+ requestAnimationFrame(()=>HKC.drawIn(ip))}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-plain-tab",TAB)}catch(x){}render()}});
+HK.on(render);let rT;addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(render,80)});
+}
+</script>
+</body></html>
