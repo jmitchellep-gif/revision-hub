@@ -199,7 +199,9 @@ function letter(lines,x,y,align,force){/* lines: [[text,font,colour]] */let w=0,
  if(!force&&(bx<4||by<4||bx+w>W-70||by+h>H-70||PLACED.some(q=>overlaps(q,r,10))))return null;
  if(force){r[0]=bx=Math.max(6,Math.min(W-w-70,bx));for(let t=0;t<8&&PLACED.some(q=>overlaps(q,r));t++)r[1]=by+=(by>H/2?-1:1)*(h*.6)}
  PLACED.push(r);let yy=by;ctx.textAlign="left";ctx.textBaseline="top";ctx.lineJoin="round";
- lines.forEach(([t,f,c])=>{ctx.font=f;const tx=align==="right"?bx+w-ctx.measureText(t).width:align==="left"?bx:bx+(w-ctx.measureText(t).width)/2;ctx.strokeStyle=C.halo;ctx.lineWidth=4;ctx.strokeText(t,tx,yy);ctx.fillStyle=c;ctx.fillText(t,tx,yy);yy+=parseInt(f.match(/(\d+)px/)[1])*1.2});ctx.textBaseline="alphabetic";return r}
+ /* night: every label sits on a small dark panel, so it never sits on the bright star clouds */
+ if(NIGHT){ctx.fillStyle=C.halo;ctx.beginPath();ctx.roundRect(bx-7,by-4,w+14,h+6,7);ctx.fill()}
+ lines.forEach(([t,f,c])=>{ctx.font=f;const tx=align==="right"?bx+w-ctx.measureText(t).width:align==="left"?bx:bx+(w-ctx.measureText(t).width)/2;if(!NIGHT){ctx.strokeStyle=C.halo;ctx.lineWidth=4;ctx.strokeText(t,tx,yy)}ctx.fillStyle=c;ctx.fillText(t,tx,yy);yy+=parseInt(f.match(/(\d+)px/)[1])*1.2});ctx.textBaseline="alphabetic";return r}
 
 /* --- star marks, as on an old atlas: size and fill say the stage, never colour --- */
 function drawStar(n,x,y,k){const st=n.st;
@@ -225,17 +227,25 @@ function draw(){if(REF){ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);const s=W/IW
  ctx.imageSmoothingQuality="high";if(SHOW.arms){ctx.globalCompositeOperation=NIGHT?"lighter":"multiply";ctx.drawImage(INK,ox,oy,SW*cam.s,SH*cam.s);ctx.globalCompositeOperation="source-over"}
  if(BG)return;
  const z=cam.s/homeS(),k=Math.max(.9,Math.min(1.8,z*.95));
- NODES.forEach(n=>{const [x,y]=SC(n.x,n.y);n.sx=x;n.sy=y;n.vis=SHOW.stars&&(!ARMSET||ARMSET.has(n.ti+1));if(n.vis)drawStar(n,x,y,k)});
+ const F=focusArm(z);
+ NODES.forEach(n=>{const [x,y]=SC(n.x,n.y);n.sx=x;n.sy=y;n.vis=SHOW.stars&&(!ARMSET||ARMSET.has(n.ti+1));if(n.vis){ctx.save();if(F>=0&&n.ti!==F)ctx.globalAlpha=.45;drawStar(n,x,y,k);ctx.restore()}});
  PLACED=[];TOP.forEach(T=>{T.lab=null;if(!SHOW.topics||(ARMSET&&!ARMSET.has(T.i+1)))return;const tipn=T.nodes[T.nodes.length-1],[lx,ly]=SC(tipn.x,tipn.y),c=Math.cos(tipn.a),sn=Math.sin(tipn.a);
-  const lines=[[T.n,`${Math.round(22*Math.min(1.25,Math.max(1,z*.8)))}px ${FONTSC}`,C.ink]];if(SHOW.stars)lines.push([T.L<0?"not yet explored":`${T.lit} of ${T.nodes.length} lit`,`italic 15px ${FONT}`,C.sepia]);
+  const lines=[[T.n,`${Math.round(22*Math.min(1.25,Math.max(1,z*.8)))}px ${FONTSC}`,LAB]];if(SHOW.stars)lines.push([T.L<0?"not yet explored":`${T.lit} of ${T.nodes.length} lit`,`italic 15px ${FONT}`,C.sepia]);
   T.lab=letter(lines,lx+c*26,ly+sn*26,c>.35?"left":c<-.35?"right":"center",true)});
  NODES.forEach(n=>n.lab=null);
- if(SHOW.stars&&(SHOW.names||SHOW.spec)){const cx=W/2,cy=H/2,fs=Math.round(15*Math.min(1.2,Math.max(1,z*.7)));
-  NODES.filter(n=>n.vis&&n.sx>-50&&n.sx<W+50&&n.sy>-50&&n.sy<H+50).sort((a,b)=>Math.hypot(a.sx-cx,a.sy-cy)-Math.hypot(b.sx-cx,b.sy-cy)).forEach(n=>{
-   const lines=[];if(SHOW.names)lines.push([n.s.n,`italic ${fs}px ${FONT}`,C.ink]);if(SHOW.spec)lines.push([n.s.pts.join(" · "),`700 ${Math.max(14,fs-2)}px ${FS.getPropertyValue("--font-body")}`,C.sepia]);
+ if(F>=0&&SHOW.stars&&(SHOW.names||SHOW.spec)){const cx=W/2,cy=H/2,fs=Math.round(15*Math.min(1.2,Math.max(1,z*.7)));
+  NODES.filter(n=>n.vis&&n.ti===F&&n.sx>-50&&n.sx<W+50&&n.sy>-50&&n.sy<H+50).sort((a,b)=>Math.hypot(a.sx-cx,a.sy-cy)-Math.hypot(b.sx-cx,b.sy-cy)).forEach(n=>{
+   const lines=[];if(SHOW.names)lines.push([n.s.n,`italic ${fs}px ${FONT}`,LAB]);if(SHOW.spec)lines.push([n.s.pts.join(" · "),`700 ${Math.max(14,fs-2)}px ${FS.getPropertyValue("--font-body")}`,C.sepia]);
    const nx=-Math.sin(n.a),ny=Math.cos(n.a);for(const sd of[n.j%2?1:-1,n.j%2?-1:1]){const r=letter(lines,n.sx+nx*16*sd*k,n.sy+ny*16*sd*k,nx*sd>0?"left":"right");if(r){n.lab=r;break}}})}
  key()}
 
+/* --- one arm at a time: star names show only for the arm being looked at (John, 16 Dec).
+   An arm is chosen by clicking its title or its star cloud (#topic-N too); zoomed in without a choice, the arm nearest the centre shows its names. --- */
+let FOC=-1;const LAB=NIGHT?PAL.info:C.ink;
+function focusArm(z){if(z<1.12&&FOC>=0&&userMoved&&goal.s<=homeS()*1.12)FOC=-1;if(FOC>=0)return FOC;if(z<1.6)return -1;
+ let best=-1,bd=1e9;NODES.forEach(n=>{if(ARMSET&&!ARMSET.has(n.ti+1))return;const [x,y]=SC(n.x,n.y),d=Math.hypot(x-W/2,y-H/2);if(d<bd){bd=d;best=n.ti}});return best}
+function focusOn(i){FOC=i;if(!W){setTimeout(()=>focusOn(i),60);return}const ps=TOP[i].nodes,xs=ps.map(n=>n.x),ys=ps.map(n=>n.y),x0=Math.min(...xs)-60,x1=Math.max(...xs)+60,y0=Math.min(...ys)-50,y1=Math.max(...ys)+50;
+ userMoved=true;goal={x:(x0+x1)/2,y:(y0+y1)/2,s:clampS(Math.min((W-80)/(x1-x0),(H-160)/(y1-y0)))};dirty=1}
 /* --- frame loop: draw only when something changes (still by default) --- */
 function frame(){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}if(moving||dirty){draw();dirty=0}}
 let last="";function refresh(first){const s=sig();if(s===last&&!first)return;last=s;snap();bakeArms();dirty=1}
@@ -249,23 +259,25 @@ let drag=null;const ptrs=new Map();const dist=()=>{const [a,b]=[...ptrs.values()
 cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,cx:goal.x,cy:goal.y,m:0,d0:ptrs.size===2?dist():0,s0:goal.s}});
 const inR=(r,x,y)=>r&&x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3];
 function hitTest(x,y){let best=null,bd=22;NODES.forEach(n=>{if(!n.vis)return;let d=Math.hypot(n.sx-x,n.sy-y);if(inR(n.lab,x,y))d=0;if(d<bd){bd=d;best=n}});if(best)return{star:best};
- const tl=TOP.find(T=>inR(T.lab,x,y));return tl?{topic:tl}:null}
+ const tl=TOP.find(T=>inR(T.lab,x,y));if(tl)return{topic:tl,title:true};
+ /* anywhere on an arm's star cloud picks that arm */
+ let ba=null,bdist=1e9;TOP.forEach(T=>{if(ARMSET&&!ARMSET.has(T.i+1))return;T.arm.pts.forEach((p,i)=>{const [px,py]=SC(p[0],p[1]),d=Math.hypot(px-x,py-y),wd=(40-26*(T.arm.L[i]/T.arm.len))*cam.s;if(d<wd&&d<bdist&&T.arm.L[i]>40){bdist=d;ba=T}})});return ba?{topic:ba}:null}
 const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
 cv.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
  if(drag){ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2&&drag.d0){goal.s=clampS(drag.s0*dist()/drag.d0);userMoved=true;return}
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=1;if(drag.m){goal.x=drag.cx-dx/cam.s;goal.y=drag.cy-dy/cam.s;clampCam(goal);cam.x=goal.x;cam.y=goal.y;userMoved=true;dirty=1;tip.style.display="none"}return}
  const h=hitTest(x,y);cv.classList.toggle("hot",!!h);
  if(h&&h.star){const n=h.star;tip.innerHTML=`<b>${esc(n.s.n)}</b><small>${STN[n.st]}${n.fd?(GAME?" · fading":" · needs review"):""}</small><ul>${n.s.pts.map(id=>{const p=ptById(id);return`<li><i>${id}</i>${esc(p?p.k:"")}</li>`}).join("")}</ul>`}
- else if(h&&h.topic)tip.innerHTML=`<b>${h.topic.n}</b><small>Open this topic</small>`;
+ else if(h&&h.topic)tip.innerHTML=`<b>${h.topic.n}</b><small>${FOC===h.topic.i?"Open this topic":"Show this arm's stars"}</small>`;
  if(h){tip.style.display="block";const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(W-tw-8,x+16)+"px";tip.style.top=Math.max(8,Math.min(H-th-8,y-30))+"px"}else tip.style.display="none"});
 cv.addEventListener("pointerleave",()=>{tip.style.display="none"});
 cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m;drag=null;if(m||ptrs.size)return;const b=cv.getBoundingClientRect(),h=hitTest(e.clientX-b.left,e.clientY-b.top);if(!h)return;
- if(h.star)nav("#star-"+h.star.s.id);else if(h.topic)nav("#realm-"+(h.topic.i+1))});
+ if(h.star)nav("#star-"+h.star.s.id);else if(h.topic){if(FOC===h.topic.i&&h.title)nav("#realm-"+(h.topic.i+1));else focusOn(h.topic.i)}});
 cv.addEventListener("wheel",e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:.87,e.clientX-b.left,e.clientY-b.top)},{passive:false});
 document.getElementById("zin").onclick=()=>zoomAt(1.35);document.getElementById("zout").onclick=()=>zoomAt(1/1.35);
-document.getElementById("homeb").onclick=()=>{userMoved=false;home()};
-addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("button"))return;if(e.key==="+"||e.key==="=")zoomAt(1.25);else if(e.key==="-")zoomAt(.8);else if(e.key==="0"||e.key==="Escape"){userMoved=false;home()}});
-function focusHash(){const m=location.hash.match(/topic-(\d)/);if(!m)return;const T=TOP[+m[1]-1],n=T.nodes[Math.max(0,Math.min(T.nodes.length-1,T.L+1))];userMoved=true;goal={x:n.x,y:n.y,s:clampS(homeS()*2.2)}}
+document.getElementById("homeb").onclick=()=>{userMoved=false;FOC=-1;home()};
+addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("button"))return;if(e.key==="+"||e.key==="=")zoomAt(1.25);else if(e.key==="-")zoomAt(.8);else if(e.key==="0"||e.key==="Escape"){userMoved=false;FOC=-1;home()}});
+function focusHash(){const m=location.hash.match(/topic-(\d)/);if(m)focusOn(+m[1]-1)}
 addEventListener("hashchange",focusHash);setTimeout(focusHash,50);
 </script>
 </body></html>
