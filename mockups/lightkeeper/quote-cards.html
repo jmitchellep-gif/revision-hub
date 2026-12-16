@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quote cards: Radioactivity demo</title>
+<meta name="claude:search" content="Mock-up of collectable quote cards for a physics revision website: a real photo, a real quote and its source on the front, the story and the physics on the back, with foil, tilt and flip. Includes the opening quote moment and a new-card reveal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Nunito+Sans:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
+<style>
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,var(--quote1) 0%,var(--quote2) 55%,var(--bg) 100%);color:var(--ink);font:var(--fs)/1.5 var(--font-body)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 20px;border-bottom:1px solid var(--edge);background:var(--panel)}
+.top h1{font:800 21px var(--font-head);margin:0 auto 0 0}
+.top h1 small{display:block;font:600 var(--fs-cap) var(--font-body);color:var(--mut);margin-top:2px}
+.wrap{max-width:1500px;margin:0 auto;padding:26px 20px 60px}
+.row{display:flex;flex-wrap:wrap;gap:28px 18px;justify-content:center}
+.slotw{display:flex;flex-direction:column;align-items:center;gap:10px}
+.when{font:700 var(--fs-cap) var(--font-body);color:var(--dim);text-align:center;max-width:260px}
+/* ---- card ---- */
+.qw{perspective:1000px;width:268px}
+.qc{position:relative;width:268px;height:430px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);cursor:pointer;
+ --rx:0deg;--ry:0deg;--mx:50%;--my:50%;transform:rotateX(var(--rx)) rotateY(var(--ry));outline:none}
+.qc.flip{transform:rotateX(var(--rx)) rotateY(calc(180deg + var(--ry)))}
+.qc.live{transition:transform .08s linear}
+.qc:focus-visible .face{box-shadow:0 0 0 3px var(--focus),0 18px 40px var(--qc-shadow)}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--frame);padding:9px;display:flex;
+ box-shadow:0 18px 40px var(--qc-shadow),0 0 0 1px var(--qc-rim) inset}
+.back{transform:rotateY(180deg)}
+.in{flex:1;border-radius:10px;background:var(--qc-inner);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.pic{height:150px;flex:none;background:var(--black) center/cover no-repeat;position:relative}
+.pic::after{content:"";position:absolute;inset:0;background:var(--qc-pic-fade)}
+.qp{position:absolute;top:8px;z-index:1;font:800 12px var(--font-body);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--qc-pill);color:var(--acc);border:1px solid var(--acc)}
+.qp.set{left:8px}.qp.no{right:8px;color:var(--ink);border-color:var(--edge2);letter-spacing:0}
+.q{position:relative;margin:2px 16px 0;font:italic 500 16.5px/1.42 var(--font-quote);color:var(--ink);flex:1;display:flex;flex-direction:column;justify-content:center}
+.q::before{content:"\201C";position:absolute;left:-6px;top:-30px;font:500 58px/1 var(--font-quote);color:var(--acc);opacity:.85}
+.q.long{font-size:16px;line-height:1.38}
+.who{padding:8px 16px 14px;border-top:1px solid var(--edge);margin:8px 10px 0}
+.who b{display:block;font:800 16px/1.2 var(--font-head);color:var(--ink)}
+.who span{display:block;font:600 var(--fs-cap)/1.3 var(--font-body);color:var(--mut);margin-top:2px}
+.fl{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--dim);z-index:2}
+.fl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* back */
+.back .in{padding:14px 14px 12px;gap:9px}
+.rar{font:800 12px var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.back h3{margin:0;font:800 18px/1.2 var(--font-head)}
+.back p{margin:0;font:500 15px/1.42 var(--font-body);color:var(--ink)}
+.back p.ph{border-left:3px solid var(--acc);padding-left:9px;color:var(--ink)}
+.back p.ph b{color:var(--acc)}
+.back .meta{margin-top:auto;padding-top:8px;border-top:1px solid var(--edge);font:600 13px/1.35 var(--font-body);color:var(--dim)}
+.back .meta div+div{margin-top:3px}
+.back .earn{font:700 13px/1.35 var(--font-body);color:var(--mut)}
+/* foil */
+.foil{position:absolute;inset:0;border-radius:16px;pointer-events:none;mix-blend-mode:color-dodge;opacity:0;transition:opacity .3s;
+ background:radial-gradient(circle at var(--mx) var(--my),var(--qc-foil-hi) 0%,var(--qc-foil-0) 38%),
+ repeating-linear-gradient(115deg,var(--qc-foil-a) 0 6%,var(--qc-foil-b) 6% 12%,var(--qc-foil-c) 12% 18%,var(--qc-foil-d) 18% 24%,var(--qc-foil-e) 24% 30%);
+ background-size:100% 100%,240% 240%;background-position:center,var(--mx) var(--my)}
+.qc:hover .foil,.qc.live .foil,.qc.shine .foil{opacity:.7}
+.silver{--frame:var(--fin-silver);--acc:var(--acc-silver)}
+.gold{--frame:var(--fin-gold);--acc:var(--acc-gold)}
+.gold .foil{background:radial-gradient(circle at var(--mx) var(--my),var(--qc-gold-hi) 0%,var(--qc-foil-0) 40%),repeating-linear-gradient(115deg,var(--qc-gold-a) 0 5%,var(--ink) 5% 6%,var(--qc-gold-b) 6% 11%);background-size:100% 100%,240% 240%;background-position:center,var(--mx) var(--my)}
+/* notes */
+.notes{max-width:980px;margin:38px auto 0;color:var(--mut);font:500 var(--fs-small)/1.55 var(--font-body)}
+.notes h2{font:800 17px var(--font-head);color:var(--ink);margin:22px 0 6px}
+.notes ul{margin:0;padding-left:20px}
+/* overlays: opening + new card */
+.ov{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;flex-direction:column;gap:20px;padding:20px}
+.ov.on{display:flex}
+#open{background:var(--black)}
+#open blockquote{margin:0;max-width:760px;text-align:center;font:italic 400 clamp(24px,3vw,36px)/1.45 var(--font-quote);color:var(--ink)}
+#open blockquote span{display:block;opacity:0;transform:translateY(8px);transition:opacity 1.8s ease,transform 1.8s ease}
+#open cite{display:block;margin-top:22px;font:600 var(--fs-small) var(--font-body);font-style:normal;color:var(--mut);opacity:0;transition:opacity 1.5s ease}
+#open .show{opacity:1;transform:none}
+#open .btn{opacity:0;transition:opacity 1s}
+#open .btn.show{opacity:1}
+#rv{background:var(--qc-veil);backdrop-filter:blur(6px)}
+#rv h2{margin:0;font:800 24px var(--font-head);color:var(--acc-gold);text-align:center}
+#rv p{margin:0;color:var(--mut);font:600 var(--fs-small) var(--font-body)}
+#rv .qw{animation:arrive 1.1s cubic-bezier(.2,.9,.25,1) both}
+@keyframes arrive{0%{transform:scale(.1) rotate(-25deg);opacity:0;filter:blur(8px) brightness(3)}60%{transform:scale(1.08) rotate(3deg);opacity:1;filter:blur(0) brightness(1.6)}100%{transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.qc,#rv .qw,#open blockquote span,#open cite{transition:none;animation:none}}
+</style></head>
+<body>
+<div class="top"><h1>Quote cards<small>Mock-up for the Radioactivity demo. Real photos and real quotes; the frame and card back are placeholders for Gemini art.</small></h1>
+<button class="btn" id="openBtn">Demo: the opening</button>
+<button class="btn main" id="earnBtn">Demo: earn a card</button></div>
+<div class="wrap">
+<div class="row" id="row"></div>
+<div class="notes">
+<h2>How they fit</h2>
+<ul>
+<li>The opening is the Sarah Williams quote on its own. When the student carries on, it is saved as their first card (gold, number 00).</li>
+<li>Every other quote card is a silver "Voices" card, earned along the way. The four here are the Radioactivity line; the "Earned" line under each card is a suggestion.</li>
+<li>Front: real photo, the quote, who said it and where. Back: who they were, one line of real physics, how you earned it, and credits.</li>
+<li>The photos are hotlinked from Wikimedia Commons for this mock-up. The finished cards will keep local copies.</li>
+</ul>
+<h2>Sources and photo credits</h2>
+<ul>
+<li>Sarah Williams, "The Old Astronomer" (1867). Photo: Milky Way over the Black Rock Desert, Nevada, by Steve Jurvetson, CC BY 2.0.</li>
+<li>Marie Curie, <i>Pierre Curie</i> (1923), translated by Charlotte and Vernon Kellogg, chapter V; wording checked against the Project Gutenberg text. Photo: Henri Manuel, about 1920, public domain.</li>
+<li>Ernest Rutherford, lecture "The development of the theory of atomic structure" (1936), published in <i>Background to Modern Science</i> (1938). Photo: Bain News Service, 1908, Library of Congress, public domain.</li>
+<li>Carl Sagan, <i>Cosmos</i> (1980), chapter 9 "The Lives of the Stars". Photo: Cassiopeia A, NASA/JPL-Caltech (Spitzer, Hubble and Chandra), public domain.</li>
+<li>Jocelyn Bell Burnell, quoted in <i>The Irish Times</i>, 16 July 2012. Photo: Crab Nebula, NASA, ESA, J. Hester and A. Loll, public domain.</li>
+</ul>
+</div>
+</div>
+
+<div class="ov" id="open" role="dialog" aria-label="Opening">
+ <blockquote><span>Though my soul may set in darkness, it will rise in perfect light;</span><span>I have loved the stars too fondly to be fearful of the night.</span><cite>Sarah Williams, "The Old Astronomer" (1867)</cite></blockquote>
+ <button class="btn main" id="openGo">Begin</button>
+</div>
+<div class="ov" id="rv" role="dialog" aria-label="New card"><h2 id="rvT">New card for your collection</h2><div id="rvCard"></div><button class="btn done" id="rvDone">Add to my collection</button></div>
+
+<script>
+const WM="https://upload.wikimedia.org/wikipedia/commons/thumb/";
+const CARDS=[
+{id:"williams",fin:"gold",set:"First card",no:"00",img:WM+"c/c6/Milky_Way_Night_Sky_Black_Rock_Desert_Nevada.jpg/960px-Milky_Way_Night_Sky_Black_Rock_Desert_Nevada.jpg",pos:"50% 40%",
+ q:"Though my soul may set in darkness, it will rise in perfect light; I have loved the stars too fondly to be fearful of the night.",
+ who:"Sarah Williams",src:"The Old Astronomer, 1867",
+ back:["A Victorian poet. In this poem an old astronomer, near the end of his life, talks to his pupil about the stars he has spent his life studying."],
+ ph:"Deneb, a bright summer star, is about 2,600 light years away. The light you see tonight set off before the Roman Empire.",
+ earn:"Saved when you first opened Cosmos",when:"The opening: saved when you press Begin",credit:"Photo: Steve Jurvetson, CC BY 2.0"},
+{id:"curie",fin:"silver",set:"Voices",no:"55",img:WM+"7/7e/Marie_Curie_c1920.jpg/960px-Marie_Curie_c1920.jpg",pos:"50% 18%",
+ q:"From all sides we could see their slightly luminous silhouettes, and these gleamings, which seemed suspended in the darkness, stirred us with ever new emotion and enchantment.",
+ who:"Marie Curie",src:"Pierre Curie (book), 1923",
+ back:["Marie and Pierre Curie boiled down tonnes of ore in a leaky shed in Paris to find a few specks of radium. At night they went back to watch it glow. They did not yet know how dangerous it was."],
+ ph:"Her notebooks are still radioactive and kept in lead-lined boxes. Radium-226 has a half-life of about 1,600 years.",
+ earn:"Earned by lighting your first Radioactivity star",when:"Earned: first Radioactivity star lit",credit:"Photo: Henri Manuel, about 1920, public domain"},
+{id:"rutherford",fin:"silver",set:"Voices",no:"56",img:WM+"d/de/Ernest_Rutherford_1908.jpg/960px-Ernest_Rutherford_1908.jpg",pos:"50% 14%",
+ q:"It was almost as incredible as if you fired a 15-inch shell at a piece of tissue paper and it came back and hit you.",
+ who:"Ernest Rutherford",src:"Lecture, 1936",
+ back:["In 1909 Geiger and Marsden, working for Rutherford, fired alpha particles at very thin gold foil. Almost all went straight through, but a very few bounced back. Rutherford worked out why: an atom's mass is packed into a tiny, positive nucleus."],
+ ph:"An alpha particle is two protons and two neutrons: a helium nucleus.",
+ earn:"Earned by passing your first Radioactivity Star check",when:"Earned: first Radioactivity Star check passed",credit:"Photo: Bain News Service, 1908, Library of Congress, public domain"},
+{id:"sagan",fin:"silver",set:"Voices",no:"57",long:1,img:WM+"c/cb/Cassiopeia_A_Spitzer_Crop.jpg/960px-Cassiopeia_A_Spitzer_Crop.jpg",pos:"50% 50%",
+ q:"The nitrogen in our DNA, the calcium in our teeth, the iron in our blood, the carbon in our apple pies were made in the interiors of collapsing stars. We are made of starstuff.",
+ who:"Carl Sagan",src:"Cosmos (book), 1980",
+ back:["The photo shows Cassiopeia A, the remains of an exploded star. Its light reached Earth about 340 years ago, and telescopes have found radioactive titanium-44 made in the blast."],
+ ph:"Its half-life is about 60 years. 340 years is nearly six half-lives, so only about 2% is left.",
+ earn:"Earned by finishing the half-life sim lab",when:"Earned: half-life sim lab finished",credit:"Photo: NASA/JPL-Caltech, false colour, public domain"},
+{id:"bell",fin:"silver",set:"Voices",no:"58",img:WM+"0/00/Crab_Nebula.jpg/960px-Crab_Nebula.jpg",pos:"50% 50%",
+ q:"There is stardust in your veins, we are literally, ultimately children of the stars.",
+ who:"Jocelyn Bell Burnell",src:"The Irish Times, 2012",
+ back:["In 1967, as a PhD student, she spotted a tiny repeating signal on her radio telescope's chart paper: the first pulsar, a spinning neutron star. The Crab Nebula has one at its centre, left by a supernova seen in 1054."],
+ ph:"A neutron star is as dense as an atomic nucleus: a teaspoonful would weigh billions of tonnes.",
+ earn:"Earned by passing the Radioactivity topic review",when:"Earned: Radioactivity topic review passed",credit:"Photo: NASA, ESA, J. Hester and A. Loll, public domain"}
+];
+const FLIP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0115.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 01-15.5 6.2L3 16M3 21v-5h5"/></svg>';
+function cardHTML(c){
+ return `<div class="qw"><div class="qc ${c.fin}" tabindex="0" role="button" aria-label="${c.who}: quote card. Flip">
+ <div class="face front"><div class="in">
+  <div class="pic" style="background-image:url('${c.img}');background-position:${c.pos}"></div>
+  <span class="qp set">${c.set}</span><span class="qp no">${c.no}</span>
+  <div class="q ${c.long?"long":""}">${c.q}</div>
+  <div class="who"><b>${c.who}</b><span>${c.src}</span></div>
+  <span class="fl" title="Flip">${FLIP}</span>
+ </div><div class="foil"></div></div>
+ <div class="face back"><div class="in">
+  <span class="rar">${c.fin==="gold"?"Gold · ":"Silver · "}${c.set} · ${c.no}</span>
+  <h3>${c.who}</h3>${c.back.map(p=>`<p>${p}</p>`).join("")}
+  <p class="ph"><b>The physics:</b> ${c.ph}</p>
+  <div class="meta"><div class="earn">${c.earn}</div><div>${c.credit}</div></div>
+  <span class="fl" title="Flip">${FLIP}</span>
+ </div><div class="foil"></div></div></div></div>`}
+function wire(root){root.querySelectorAll(".qc").forEach(el=>{
+ const set=(x,y)=>{const r=el.getBoundingClientRect(),px=(x-r.left)/r.width,py=(y-r.top)/r.height;
+  el.style.setProperty("--mx",px*100+"%");el.style.setProperty("--my",py*100+"%");el.style.setProperty("--ry",(px-.5)*20+"deg");el.style.setProperty("--rx",(.5-py)*16+"deg")};
+ el.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){el.classList.add("live");set(e.clientX,e.clientY)}});
+ el.addEventListener("pointerleave",()=>{el.classList.remove("live");el.style.setProperty("--rx","0deg");el.style.setProperty("--ry","0deg")});
+ const flip=()=>el.classList.toggle("flip");el.addEventListener("click",flip);
+ el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}})})}
+const row=document.getElementById("row");
+row.innerHTML=CARDS.map(c=>`<div class="slotw">${cardHTML(c)}<div class="when">${c.when}</div></div>`).join("");wire(row);
+addEventListener("deviceorientation",e=>{if(e.gamma==null)return;document.querySelectorAll(".qc:not(.live)").forEach(el=>{const gx=Math.max(-1,Math.min(1,e.gamma/30)),gy=Math.max(-1,Math.min(1,(e.beta-40)/30));el.classList.add("shine");el.style.setProperty("--mx",50+gx*40+"%");el.style.setProperty("--my",50+gy*40+"%")})});
+/* reveal a card */
+const rv=document.getElementById("rv");
+function reveal(id,title){document.getElementById("rvT").textContent=title;document.getElementById("rvCard").innerHTML=cardHTML(CARDS.find(c=>c.id===id));wire(rv);rv.classList.add("on");document.getElementById("rvDone").focus()}
+const closeRv=()=>rv.classList.remove("on");
+document.getElementById("rvDone").onclick=closeRv;
+rv.addEventListener("click",e=>{if(e.target===rv)closeRv()});
+/* the opening: the quote on black, then it becomes the first card */
+const op=document.getElementById("open"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;let timers=[];
+document.getElementById("openBtn").onclick=()=>{op.classList.add("on");const parts=[...op.querySelectorAll("blockquote span, cite, .btn")];parts.forEach(p=>p.classList.remove("show"));
+ timers.forEach(clearTimeout);timers=parts.map((p,i)=>setTimeout(()=>p.classList.add("show"),reduce?0:600+i*1900))};
+document.getElementById("openGo").onclick=()=>{op.classList.remove("on");reveal("williams","Your first card")};
+document.getElementById("earnBtn").onclick=()=>reveal("curie","New card for your collection");
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(rv.classList.contains("on"))closeRv();else if(op.classList.contains("on"))op.classList.remove("on")});
+</script>
+</body></html>
