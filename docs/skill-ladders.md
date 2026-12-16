@@ -108,7 +108,7 @@ Extra figures are almost never penalised: in the question bank a mark depends on
 - 14.7 Zero error, accuracy vs precision, reliability and validity (AO3) | mixed up | Mk III
 - 14.8 Uncertainty = half the range | whole range | Mk III
 
-### 15 Precise language (John, 16 Dec; proposed 15th skill and rocket part)
+### 15 Precise language (John, 16 Dec: 15th skill, builds the radio dish)
 Precise wording: 318 of 1,694 named examiner errors. Most common in examiner comments: vague size words, vague answers
 (pollution, cost, harm, human error, fair test), vibration not linked to direction of travel, electrons/current for charge,
 missing comparison words, wrong store names, "heat" for energy/IR. Frame for every rung: "as X increases, Y increases/decreases".

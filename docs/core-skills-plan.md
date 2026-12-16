@@ -108,10 +108,10 @@ Deduce and conclude 4.1 marks/Paper 1P -> rung 9.6. Per-mark pattern checked aga
 - Skill 13 opens with IV/DV/control (shared with 8.1). Skill 14 adds "say exactly what you do" and "name the instrument" rungs.
 - Skill 11 starts with Describe or explain; skill 12 uses mark-by-mark marking (one idea per mark).
 
-## Rocket fit (14 parts kept)
+## Rocket fit (15 parts)
 Maths 1-6 unchanged. Data and graphs: 7 Reading data, 8 Drawing graphs,
 9 Describing and explaining graphs (absorbs proportionality), 10 Gradient and area.
-Exam and practical 11-14 unchanged, plus 15 Precise language (proposed 16 Dec; needs a 15th rocket part).
+Exam and practical 11-14 unchanged, plus 15 Precise language (John 16 Dec: builds the radio dish, a 15th part split from the solar panel).
 
 ## Decisions for John
 1. Graph split as above. 2. Five-step pattern for every rung. 3. Learn or Test per rung (thorough Test bypasses Learn).
