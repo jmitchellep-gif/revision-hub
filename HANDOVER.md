@@ -215,7 +215,7 @@ The status map (`docs/status-map/index.html`, live on Pages) gives % per area; l
 
 ```
 HANDOVER.md            this file
-README.md              older overview of the first mock-up (some content superseded)
+README.md              short overview, points here
 CLAUDE.md              short rules for AI agents (points to the style guide)
 index.html             front page on GitHub Pages: links every mock-up + "Try it as a student"
 docs/
@@ -238,7 +238,7 @@ data/
                                skill-tags drafts (not final)
 mockups/lightkeeper/   the site mock-ups (folder name is historical)
   home-7.html          story Home (Earth scene default; ?launched=1 deck)
-  home-plain.html      story-off Home (v4); home-*.html are earlier concepts
+  home-plain.html      story-off Home (v4)
   map.html             colour galaxy (focus, moments, ?see=1 grainy, ?celebrate=)
   chart.html           pre-launch star chart
   rocket.html          rocket build + launch
@@ -246,7 +246,9 @@ mockups/lightkeeper/   the site mock-ups (folder name is historical)
   topic/radioactivity.html  topic map + star pages
   questions/           Star check review page + marking engine (mark.js)
   quote-cards.html, book-open.html, planner.html, task-demo.html
-  index.html, galaxy.html   first full dashboard mock-up (older)
+  index.html           earlier full dashboard v2 (Observatory, tool chest)
+  home.js, home-charts.js, home-plan.js, home.css   shared Home code
+  src/gen.py           rebuilds data.js from data/master-spec-points.csv
   student.js           demo students (?student=new|discovering|halfway|ready)
   profile.js, tools.js, stars.js, galaxy-layout.js, tokens.css (all colours)
   img/                 art: rocket/, home/, moments/, quotes/, books/, artefacts/, disc/

@@ -1,4 +1,4 @@
-/* Shared parts for the five Home concepts (home-1.html ... home-5.html).
+/* Shared Home parts (home-7.html, home-plain.html, planner.html, task-demo.html).
    Reads the same made-up student as the dashboard (data.js, stars.js). Colours come from tokens.css. */
 (function(){
 const $=s=>document.querySelector(s);
@@ -152,8 +152,3 @@ window.HK={topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,
  W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,setStory,toast,thresholds:{young:YT,bright:BT,target:TGT},on:f=>{subs.push(f);f()},fire,
  weekNow:()=>WEEK[5][1],get done(){return HK._d||0},set done(v){HK._d=v}};
 })();
-
-/* review aid: jump between the five ideas and back to the comparison page */
-(function(){const cur=(location.pathname.match(/home-(\d[a-e]?)\.html/)||[])[1];const n=document.createElement("nav");n.className="idea-nav";n.setAttribute("aria-label","Home ideas");
- n.innerHTML=`<span class="lbl">Mock-up review:</span><a href="homes.html">All ideas</a>${["1","2","3","4","5","6","6a","6b","6c","6d","6e","7"].map(i=>`<a href="home-${i}.html${window.HK.story?"":"?story=off"}" ${i===cur?'aria-current="page"':""}>${i.length>1?i.toUpperCase():"Idea "+i}</a>`).join("")}<a href="home-plain.html" ${location.pathname.endsWith("home-plain.html")?'aria-current="page"':""}>Story off</a>${/home-plain/.test(location.pathname)?[["v1","Off v1"],["v2","Off v2"],["v3","Off v3"]].map(([k,n])=>`<a href="home-plain-${k}.html" ${location.pathname.endsWith("home-plain-"+k+".html")?'aria-current="page"':""}>${n}</a>`).join(""):""}`;
- document.body.appendChild(n)})();
