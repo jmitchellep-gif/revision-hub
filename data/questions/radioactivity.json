@@ -2263,6 +2263,289 @@
    "source": "original"
   },
   {
+   "id": "S52-22",
+   "star": "S52",
+   "spec": "P7.4",
+   "type": "typed",
+   "level": 1,
+   "stem": "We can't predict when any one nucleus will decay. What word describes radioactive decay?",
+   "answer_hint": "One word",
+   "accept": [
+    "random",
+    "randomly",
+    "random process",
+    "spontaneous",
+    "unpredictable"
+   ],
+   "reject": [
+    "regular",
+    "constant",
+    "periodic"
+   ],
+   "tests": {
+    "right": [
+     "random",
+     "Random",
+     "unpredictable",
+     "randum"
+    ],
+    "wrong": [
+     "regular",
+     "constant",
+     "fast"
+    ]
+   },
+   "feedback": "Radioactive decay is random: we can't say when any one nucleus will decay.",
+   "key_terms": [
+    "random"
+   ],
+   "reject_why": {
+    "regular": "Decay is random, not regular.",
+    "constant": "Decay is random. Only the half-life of an isotope is constant.",
+    "periodic": "Decay is random, not periodic."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-23",
+   "star": "S52",
+   "spec": "P7.4",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A radioactive sample is heated to 500 °C.",
+   "tier1": {
+    "q": "Does its rate of decay change?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "Heating doesn't affect the nucleus, so decay is unchanged."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Decay depends only on the nucleus.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "Heat only affects the outside of a sample.",
+      "ok": false,
+      "why": "Heat affects the whole sample, but never the nucleus.",
+      "sup": "No"
+     },
+     {
+      "t": "Hot nuclei move faster, so decay sooner.",
+      "ok": false,
+      "why": "Moving faster doesn't change the chance of decay.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Heating gives the nuclei energy to decay.",
+      "ok": false,
+      "why": "Heating affects atoms and electrons, not the nucleus.",
+      "sup": "Yes"
+     }
+    ]
+   },
+   "feedback": "Nothing we do (heating, cooling, chemical reactions) changes the rate of radioactive decay.",
+   "key_terms": [
+    "random",
+    "unstable nucleus"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-24",
+   "star": "S52",
+   "spec": "P7.4",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Where do alpha, beta and gamma radiation come from?",
+   "options": [
+    {
+     "t": "The nucleus",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The electron shells",
+     "ok": false,
+     "why": "They come from unstable nuclei."
+    },
+    {
+     "t": "The air near the source",
+     "ok": false,
+     "why": "The source's nuclei emit them."
+    },
+    {
+     "t": "The detector",
+     "ok": false,
+     "why": "The detector only records the radiation."
+    }
+   ],
+   "feedback": "Alpha, beta and gamma are emitted by unstable nuclei.",
+   "key_terms": [
+    "unstable nucleus"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-25",
+   "star": "S52",
+   "spec": "P7.4",
+   "type": "multi",
+   "pick": 2,
+   "level": 2,
+   "stem": "Which TWO statements about radioactive decay are true? Choose two.",
+   "options": [
+    {
+     "t": "We can't predict when one nucleus will decay",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It happens in unstable nuclei",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It happens at regular times",
+     "ok": false,
+     "why": "Decay is random."
+    },
+    {
+     "t": "Stable nuclei decay the fastest",
+     "ok": false,
+     "why": "Stable nuclei don't decay."
+    },
+    {
+     "t": "Heating makes it happen faster",
+     "ok": false,
+     "why": "Nothing we do changes the rate of decay."
+    }
+   ],
+   "feedback": "Unstable nuclei decay at random: we can't predict when any one will decay.",
+   "key_terms": [
+    "random",
+    "unstable nucleus"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-26",
+   "star": "S52",
+   "spec": "P7.4",
+   "type": "spot",
+   "level": 1,
+   "stem": "Spot the error. A student describes radioactive decay.",
+   "lines": [
+    "Radioactive decay happens in unstable nuclei.",
+    "Each nucleus decays at a fixed, predictable time.",
+    "Alpha, beta and gamma are all ionising."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Each nucleus decays at a random time.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Each nucleus decays after exactly one half-life.",
+      "ok": false,
+      "why": "Half-life is for a large number of nuclei. Each one decays at random."
+     },
+     {
+      "t": "Each nucleus decays when it is heated.",
+      "ok": false,
+      "why": "Heating doesn't affect decay."
+     },
+     {
+      "t": "Each nucleus decays when light hits it.",
+      "ok": false,
+      "why": "Light doesn't cause decay. It is random."
+     }
+    ]
+   },
+   "feedback": "Decay is random: we can't predict when any one nucleus will decay.",
+   "key_terms": [
+    "random"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-27",
+   "star": "S52",
+   "spec": "P7.4",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A Geiger counter near a source clicks at irregular times. What does this show?",
+   "options": [
+    {
+     "t": "Decay is random.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The counter is faulty.",
+     "ok": false,
+     "why": "Irregular clicks are expected: decay is random."
+    },
+    {
+     "t": "The source is running out.",
+     "ok": false,
+     "why": "Irregular clicks are what random decay sounds like."
+    },
+    {
+     "t": "Background has stopped.",
+     "ok": false,
+     "why": "Background is always there. The clicks are irregular because decay is random."
+    }
+   ],
+   "feedback": "The irregular clicks show that decay is random.",
+   "key_terms": [
+    "random",
+    "Geiger-Müller tube"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S52-05",
    "star": "S52",
    "spec": "P7.5",
@@ -2964,6 +3247,594 @@
    "source": "original"
   },
   {
+   "id": "S52-28",
+   "star": "S52",
+   "spec": "P7.5",
+   "type": "columns",
+   "level": 1,
+   "stem": "Which radiation fits each description? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Most ionising",
+     "options": [
+      {
+       "t": "Alpha",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Beta",
+       "ok": false,
+       "why": "Alpha is more ionising."
+      },
+      {
+       "t": "Gamma",
+       "ok": false,
+       "why": "Gamma is the least ionising."
+      }
+     ]
+    },
+    {
+     "q": "Most penetrating",
+     "options": [
+      {
+       "t": "Gamma",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Alpha",
+       "ok": false,
+       "why": "Alpha is the least penetrating."
+      },
+      {
+       "t": "Beta",
+       "ok": false,
+       "why": "Gamma is more penetrating."
+      }
+     ]
+    },
+    {
+     "q": "Has no mass",
+     "options": [
+      {
+       "t": "Gamma",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Alpha",
+       "ok": false,
+       "why": "Alpha has 2 protons and 2 neutrons."
+      },
+      {
+       "t": "Beta",
+       "ok": false,
+       "why": "A beta particle is an electron, which has mass."
+      }
+     ]
+    }
+   ],
+   "feedback": "Alpha: most ionising. Gamma: most penetrating, no mass, no charge.",
+   "key_terms": [
+    "ionising",
+    "penetrating"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-29",
+   "star": "S52",
+   "spec": "P7.5",
+   "type": "typed",
+   "level": 1,
+   "stem": "Which type of radiation is stopped by a sheet of paper?",
+   "answer_hint": "One word",
+   "accept": [
+    "alpha",
+    "alpha particles",
+    "alpha particle",
+    "alpha radiation",
+    "α",
+    "alfa"
+   ],
+   "reject": [
+    "beta",
+    "gamma",
+    "beta particles",
+    "gamma rays"
+   ],
+   "tests": {
+    "right": [
+     "alpha",
+     "Alpha particles",
+     "α"
+    ],
+    "wrong": [
+     "beta",
+     "gamma",
+     "x-rays"
+    ]
+   },
+   "feedback": "Alpha is stopped by paper (or a few cm of air).",
+   "key_terms": [
+    "alpha",
+    "penetrating"
+   ],
+   "reject_why": {
+    "beta": "Beta passes through paper. A few mm of aluminium stops it.",
+    "gamma": "Gamma passes through paper easily."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-30",
+   "star": "S52",
+   "spec": "P7.5",
+   "type": "typed",
+   "level": 1,
+   "stem": "Which type of radiation is a fast-moving electron?",
+   "answer_hint": "One word",
+   "accept": [
+    "beta",
+    "beta particle",
+    "beta particles",
+    "β",
+    "beta minus",
+    "beta radiation",
+    "beeta"
+   ],
+   "reject": [
+    "alpha",
+    "gamma",
+    "alpha particle",
+    "gamma ray"
+   ],
+   "tests": {
+    "right": [
+     "beta",
+     "Beta particle",
+     "β"
+    ],
+    "wrong": [
+     "alpha",
+     "gamma",
+     "neutron"
+    ]
+   },
+   "feedback": "A beta particle is a fast electron emitted from the nucleus.",
+   "key_terms": [
+    "beta particle"
+   ],
+   "reject_why": {
+    "alpha": "Alpha is a helium nucleus.",
+    "gamma": "Gamma is an electromagnetic wave."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-31",
+   "star": "S52",
+   "spec": "P7.5",
+   "type": "typed",
+   "level": 1,
+   "stem": "Which type of radiation needs thick lead or concrete to greatly reduce it?",
+   "answer_hint": "One word",
+   "accept": [
+    "gamma",
+    "gamma rays",
+    "gamma ray",
+    "gamma radiation",
+    "γ"
+   ],
+   "reject": [
+    "alpha",
+    "beta",
+    "alpha particles",
+    "beta particles"
+   ],
+   "tests": {
+    "right": [
+     "gamma",
+     "Gamma rays",
+     "gama",
+     "γ"
+    ],
+    "wrong": [
+     "alpha",
+     "beta",
+     "neutrons"
+    ]
+   },
+   "feedback": "Gamma is the most penetrating: thick lead or concrete reduces it.",
+   "key_terms": [
+    "gamma",
+    "penetrating"
+   ],
+   "reject_why": {
+    "alpha": "Alpha is stopped by paper.",
+    "beta": "Beta is stopped by a few mm of aluminium."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-32",
+   "star": "S52",
+   "spec": "P7.5",
+   "type": "mcq",
+   "level": 1,
+   "stem": "What is the charge of gamma radiation?",
+   "options": [
+    {
+     "t": "0",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "+1",
+     "ok": false,
+     "why": "Gamma is an electromagnetic wave: no charge."
+    },
+    {
+     "t": "+2",
+     "ok": false,
+     "why": "+2 is alpha."
+    },
+    {
+     "t": "−1",
+     "ok": false,
+     "why": "−1 is beta."
+    }
+   ],
+   "feedback": "Gamma is an electromagnetic wave, with no charge and no mass.",
+   "key_terms": [
+    "gamma"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-33",
+   "star": "S52",
+   "spec": "P7.5",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Why is gamma the least ionising of the three radiations?",
+   "options": [
+    {
+     "t": "It has no charge, so it rarely interacts.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It is the slowest of the three radiations.",
+     "ok": false,
+     "why": "Gamma travels at the speed of light."
+    },
+    {
+     "t": "It has the most mass of the three.",
+     "ok": false,
+     "why": "Gamma has no mass."
+    },
+    {
+     "t": "It is stopped by a sheet of paper.",
+     "ok": false,
+     "why": "That's alpha. Gamma is very penetrating."
+    }
+   ],
+   "feedback": "Gamma has no charge, so it interacts with atoms rarely. That makes it weakly ionising and very penetrating.",
+   "key_terms": [
+    "gamma",
+    "ionising"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-34",
+   "star": "S52",
+   "spec": "P7.5",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A source's count rate falls to background when 3 mm of aluminium is put in front of it.",
+   "tier1": {
+    "q": "Does the source emit gamma?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "Gamma would get through 3 mm of aluminium, so the count would stay above background."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Gamma would get through 3 mm of aluminium.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "Only alpha can be stopped by a metal.",
+      "ok": false,
+      "why": "Beta is stopped by aluminium too. The point is gamma would get through.",
+      "sup": "No"
+     },
+     {
+      "t": "Aluminium absorbs all gamma rays.",
+      "ok": false,
+      "why": "Gamma passes through a few mm of aluminium.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Gamma rays are stopped by paper.",
+      "ok": false,
+      "why": "Paper stops alpha only.",
+      "sup": "Yes"
+     }
+    ]
+   },
+   "feedback": "If the count falls to background with aluminium, there is no gamma: gamma would get through.",
+   "key_terms": [
+    "gamma",
+    "penetrating"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-35",
+   "star": "S52",
+   "spec": "P7.5",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Count rates near a source: no absorber 180, paper 95, 5 mm aluminium 95, 2 cm lead 20 counts per minute. Background is 20. What does the source emit?",
+   "options": [
+    {
+     "t": "Alpha and gamma",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Alpha and beta",
+     "ok": false,
+     "why": "Aluminium made no difference, so there's no beta."
+    },
+    {
+     "t": "Beta and gamma",
+     "ok": false,
+     "why": "Paper lowered the count, so there is alpha. Aluminium changed nothing, so no beta."
+    },
+    {
+     "t": "Alpha only",
+     "ok": false,
+     "why": "Lead lowered the count further, so there is gamma too."
+    }
+   ],
+   "feedback": "Paper reduced it: alpha. Aluminium changed nothing: no beta. Lead reduced it to background: gamma.",
+   "key_terms": [
+    "penetrating",
+    "alpha",
+    "gamma"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-36",
+   "star": "S52",
+   "spec": "P7.5",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Which statements about alpha particles are true? Choose all that apply.",
+   "options": [
+    {
+     "t": "They are helium nuclei",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "They are strongly ionising",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "They are stopped by paper",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "They have no charge",
+     "ok": false,
+     "why": "Alpha has a +2 charge."
+    },
+    {
+     "t": "They are electromagnetic waves",
+     "ok": false,
+     "why": "That's gamma."
+    },
+    {
+     "t": "They pass through lead",
+     "ok": false,
+     "why": "Even paper stops alpha."
+    }
+   ],
+   "feedback": "Alpha: helium nucleus, +2, strongly ionising, stopped by paper.",
+   "key_terms": [
+    "alpha particle"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-37",
+   "star": "S52",
+   "spec": "P7.5",
+   "type": "columns",
+   "level": 1,
+   "stem": "What is the charge of each radiation? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Alpha",
+     "options": [
+      {
+       "t": "+2",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "−1",
+       "ok": false,
+       "why": "−1 is beta."
+      },
+      {
+       "t": "0",
+       "ok": false,
+       "why": "0 is gamma."
+      }
+     ]
+    },
+    {
+     "q": "Beta",
+     "options": [
+      {
+       "t": "−1",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "+2",
+       "ok": false,
+       "why": "+2 is alpha."
+      },
+      {
+       "t": "0",
+       "ok": false,
+       "why": "0 is gamma."
+      }
+     ]
+    },
+    {
+     "q": "Gamma",
+     "options": [
+      {
+       "t": "0",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "+2",
+       "ok": false,
+       "why": "+2 is alpha."
+      },
+      {
+       "t": "−1",
+       "ok": false,
+       "why": "−1 is beta."
+      }
+     ]
+    }
+   ],
+   "feedback": "Alpha +2, beta −1, gamma 0.",
+   "key_terms": [
+    "alpha",
+    "beta",
+    "gamma"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-38",
+   "star": "S52",
+   "spec": "P7.5",
+   "type": "spot",
+   "level": 1,
+   "stem": "Spot the error. A student describes gamma rays.",
+   "lines": [
+    "Gamma rays are electromagnetic waves.",
+    "They have a charge of −1.",
+    "They are weakly ionising and very penetrating."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "They have no charge.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "They have a charge of +2.",
+      "ok": false,
+      "why": "+2 is alpha. Gamma has no charge."
+     },
+     {
+      "t": "They have a charge of +1.",
+      "ok": false,
+      "why": "Gamma has no charge."
+     },
+     {
+      "t": "They have an electron's charge.",
+      "ok": false,
+      "why": "That's beta. Gamma has no charge."
+     }
+    ]
+   },
+   "feedback": "Gamma rays are electromagnetic waves with no charge and no mass.",
+   "key_terms": [
+    "gamma"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S52-15",
    "star": "S52",
    "spec": "P7.6",
@@ -3231,6 +4102,269 @@
    "key_terms": [
     "penetrating",
     "alpha"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-39",
+   "star": "S52",
+   "spec": "P7.6",
+   "type": "mcq",
+   "level": 2,
+   "stem": "In the penetration practical, why is the distance from source to detector kept the same?",
+   "options": [
+    {
+     "t": "So only the absorber affects the count",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "So the source decays at the same rate",
+     "ok": false,
+     "why": "Nothing changes the decay rate. Distance affects the count."
+    },
+    {
+     "t": "So the background count becomes zero",
+     "ok": false,
+     "why": "Background is always there."
+    },
+    {
+     "t": "So the half-life stays the same",
+     "ok": false,
+     "why": "Half-life never changes."
+    }
+   ],
+   "feedback": "Distance changes the count rate, so it is a control variable: keep it the same.",
+   "key_terms": [
+    "control variable"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-40",
+   "star": "S52",
+   "spec": "P7.6",
+   "type": "numeric",
+   "level": 1,
+   "stem": "With 2 cm of lead in place, the detector records {n} counts in {t} minutes. What is the count rate in counts per minute?",
+   "unit": {
+    "show": "counts per minute"
+   },
+   "variants": [
+    {
+     "n": 600,
+     "t": 5,
+     "answer": 120
+    },
+    {
+     "n": 450,
+     "t": 3,
+     "answer": 150
+    },
+    {
+     "n": 1000,
+     "t": 4,
+     "answer": 250
+    },
+    {
+     "n": 84,
+     "t": 2,
+     "answer": 42
+    },
+    {
+     "n": 330,
+     "t": 6,
+     "answer": 55
+    }
+   ],
+   "feedback": "Count rate = counts ÷ time.",
+   "key_terms": [
+    "count rate"
+   ],
+   "tests": {
+    "wrong_from": [
+     "n*t"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-41",
+   "star": "S52",
+   "spec": "P7.6",
+   "type": "spot",
+   "level": 3,
+   "stem": "Spot the error. A student interprets absorber results.",
+   "lines": [
+    "No absorber: 410 counts per minute",
+    "Paper: 215 counts per minute",
+    "5 mm aluminium: 20 counts per minute",
+    "Background: 20 counts per minute",
+    "So the source gives out alpha only."
+   ],
+   "wrong": 4,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "So the source gives out alpha and beta.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "So the source gives out beta and gamma.",
+      "ok": false,
+      "why": "Paper lowered the count, so there is alpha."
+     },
+     {
+      "t": "So the source gives out gamma only.",
+      "ok": false,
+      "why": "Paper and aluminium both lowered the count."
+     },
+     {
+      "t": "So the source gives out alpha and gamma.",
+      "ok": false,
+      "why": "Aluminium brought it to background, so no gamma, and it did reduce it, so beta."
+     }
+    ]
+   },
+   "feedback": "Paper reduced it: alpha. Aluminium reduced it to background: beta, and no gamma.",
+   "key_terms": [
+    "penetrating",
+    "alpha",
+    "beta"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-42",
+   "star": "S52",
+   "spec": "P7.6",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Why are sources kept in a lead-lined box when not in use?",
+   "options": [
+    {
+     "t": "Lead absorbs radiation, so less escapes.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Lead stops the source from decaying.",
+     "ok": false,
+     "why": "Nothing stops decay. Lead absorbs the radiation."
+    },
+    {
+     "t": "Lead makes the source less radioactive.",
+     "ok": false,
+     "why": "Lead absorbs radiation; it doesn't change the source."
+    },
+    {
+     "t": "Lead keeps the source cool and dry.",
+     "ok": false,
+     "why": "Lead is used because it absorbs radiation."
+    }
+   ],
+   "feedback": "Lead absorbs radiation (even most gamma), so storing sources in lead protects people.",
+   "key_terms": [
+    "safety",
+    "absorb"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-43",
+   "star": "S52",
+   "spec": "P7.6",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which absorber shows whether a source emits gamma?",
+   "options": [
+    {
+     "t": "Several cm of lead",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A sheet of paper",
+     "ok": false,
+     "why": "Paper only stops alpha."
+    },
+    {
+     "t": "A few mm of aluminium",
+     "ok": false,
+     "why": "Aluminium stops beta; gamma gets through."
+    },
+    {
+     "t": "A layer of cloth",
+     "ok": false,
+     "why": "Cloth stops very little."
+    }
+   ],
+   "feedback": "Only thick lead greatly reduces gamma, so it shows whether gamma is present.",
+   "key_terms": [
+    "gamma",
+    "absorb"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S52-44",
+   "star": "S52",
+   "spec": "P7.6",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Why is the count measured several times for each absorber?",
+   "options": [
+    {
+     "t": "Counts vary, so a mean is more reliable.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The source gets much weaker each time.",
+     "ok": false,
+     "why": "It hardly changes in a lesson. Repeats average out randomness."
+    },
+    {
+     "t": "The detector needs time to warm up.",
+     "ok": false,
+     "why": "Repeats are for averaging random counts."
+    },
+    {
+     "t": "Repeats make the background zero.",
+     "ok": false,
+     "why": "Background is always there."
+    }
+   ],
+   "feedback": "Decay is random, so repeated counts vary. A mean of several is more reliable.",
+   "key_terms": [
+    "random",
+    "repeatable"
    ],
    "use": [
     "check",
@@ -5109,6 +6243,177 @@
    "source": "original"
   },
   {
+   "id": "S54-22",
+   "star": "S54",
+   "spec": "P7.9",
+   "type": "mcq",
+   "level": 2,
+   "stem": "How does a Geiger-Müller tube detect radiation?",
+   "options": [
+    {
+     "t": "It counts particles that ionise its gas.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It measures the heat given off by the source.",
+     "ok": false,
+     "why": "It counts ionising particles, not heat."
+    },
+    {
+     "t": "It records the light given off by the source.",
+     "ok": false,
+     "why": "It counts ionising radiation that enters the tube."
+    },
+    {
+     "t": "It counts the atoms left in the source.",
+     "ok": false,
+     "why": "It counts radiation that reaches it."
+    }
+   ],
+   "feedback": "Radiation entering the tube ionises the gas, making a pulse that the counter records.",
+   "key_terms": [
+    "Geiger-Müller tube",
+    "ionising"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-23",
+   "star": "S54",
+   "spec": "P7.9",
+   "type": "typed",
+   "level": 2,
+   "stem": "What does a Geiger-Müller tube and counter measure?",
+   "answer_hint": "Two words",
+   "accept": [
+    "count rate",
+    "counts",
+    "count",
+    "counts per second",
+    "counts per minute",
+    "the count rate",
+    "number of counts"
+   ],
+   "reject": [
+    "activity",
+    "half life",
+    "dose"
+   ],
+   "tests": {
+    "right": [
+     "count rate",
+     "Count rate",
+     "counts per minute",
+     "cont rate"
+    ],
+    "wrong": [
+     "activity",
+     "half-life",
+     "dose",
+     "energy"
+    ]
+   },
+   "feedback": "A Geiger-Müller tube and counter measure the count rate: the radiation that reaches the tube each second or minute.",
+   "key_terms": [
+    "count rate",
+    "Geiger-Müller tube"
+   ],
+   "reject_why": {
+    "activity": "Activity is decays per second in the source. The tube only counts what reaches it: the count rate.",
+    "half life": "Half-life is worked out from count rates over time.",
+    "dose": "A film badge records dose. The tube gives a count rate."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-30",
+   "star": "S54",
+   "spec": "P7.9",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which detector gives a reading straight away?",
+   "options": [
+    {
+     "t": "A Geiger-Müller counter",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Photographic film",
+     "ok": false,
+     "why": "Film must be developed first."
+    },
+    {
+     "t": "A worker's film badge",
+     "ok": false,
+     "why": "A film badge is developed later to show the total dose."
+    },
+    {
+     "t": "A sheet of aluminium foil",
+     "ok": false,
+     "why": "Foil absorbs radiation but doesn't detect it."
+    }
+   ],
+   "feedback": "A Geiger-Müller tube and counter give a count rate straight away. Film must be developed.",
+   "key_terms": [
+    "Geiger-Müller tube",
+    "photographic film"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-31",
+   "star": "S54",
+   "spec": "P7.9",
+   "type": "mcq",
+   "level": 2,
+   "stem": "In a film badge, why is the film kept inside a light-proof wrapper?",
+   "options": [
+    {
+     "t": "So only ionising radiation darkens it",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "So radiation cannot reach the film",
+     "ok": false,
+     "why": "Ionising radiation passes through the wrapper. Light can't."
+    },
+    {
+     "t": "So the film does not get wet",
+     "ok": false,
+     "why": "The wrapper keeps out light, so only radiation darkens the film."
+    },
+    {
+     "t": "So the film lasts for many years",
+     "ok": false,
+     "why": "Badges are developed regularly. The wrapper keeps out light."
+    }
+   ],
+   "feedback": "Light would darken the film too. The wrapper keeps light out, so only ionising radiation darkens it.",
+   "key_terms": [
+    "photographic film"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S54-05",
    "star": "S54",
    "spec": "P7.10",
@@ -5760,6 +7065,400 @@
    "key_terms": [
     "radon",
     "background radiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-21",
+   "star": "S54",
+   "spec": "P7.10",
+   "type": "numeric",
+   "level": 3,
+   "stem": "Near a source, a detector records {N} counts in {t} minutes. The background count rate is {B} counts per minute. What is the corrected count rate?",
+   "unit": {
+    "show": "counts per minute"
+   },
+   "variants": [
+    {
+     "N": 1500,
+     "t": 5,
+     "B": 20,
+     "answer": 280
+    },
+    {
+     "N": 960,
+     "t": 4,
+     "B": 15,
+     "answer": 225
+    },
+    {
+     "N": 2400,
+     "t": 10,
+     "B": 25,
+     "answer": 215
+    },
+    {
+     "N": 630,
+     "t": 3,
+     "B": 30,
+     "answer": 180
+    }
+   ],
+   "feedback": "First find the count rate: counts ÷ time. Then take away background.",
+   "key_terms": [
+    "count rate",
+    "background radiation"
+   ],
+   "tests": {
+    "wrong_from": [
+     "N/t",
+     "(N-B)/t"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-24",
+   "star": "S54",
+   "spec": "P7.10",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which source of background radiation comes from space?",
+   "options": [
+    {
+     "t": "Cosmic rays",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Radon gas",
+     "ok": false,
+     "why": "Radon comes from rocks."
+    },
+    {
+     "t": "Medical X-rays",
+     "ok": false,
+     "why": "X-rays are made in hospitals."
+    },
+    {
+     "t": "Nuclear waste",
+     "ok": false,
+     "why": "Waste comes from power stations and hospitals."
+    }
+   ],
+   "feedback": "Cosmic rays come from space: from the Sun and beyond.",
+   "key_terms": [
+    "cosmic rays",
+    "background radiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-25",
+   "star": "S54",
+   "spec": "P7.10",
+   "type": "columns",
+   "level": 1,
+   "stem": "Where does each source of background radiation come from? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Radon",
+     "options": [
+      {
+       "t": "Rocks and soil",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Space",
+       "ok": false,
+       "why": "Radon gas seeps out of rocks."
+      },
+      {
+       "t": "Hospitals",
+       "ok": false,
+       "why": "Radon is natural, from rocks."
+      }
+     ]
+    },
+    {
+     "q": "Cosmic rays",
+     "options": [
+      {
+       "t": "Space",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Rocks and soil",
+       "ok": false,
+       "why": "Cosmic rays come from space."
+      },
+      {
+       "t": "Hospitals",
+       "ok": false,
+       "why": "Cosmic rays come from space."
+      }
+     ]
+    },
+    {
+     "q": "Medical X-rays",
+     "options": [
+      {
+       "t": "Hospitals",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Rocks and soil",
+       "ok": false,
+       "why": "X-rays are made by machines in hospitals."
+      },
+      {
+       "t": "Space",
+       "ok": false,
+       "why": "Medical X-rays are man-made."
+      }
+     ]
+    }
+   ],
+   "feedback": "Radon: rocks and soil. Cosmic rays: space. Medical X-rays: hospitals (man-made).",
+   "key_terms": [
+    "background radiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-26",
+   "star": "S54",
+   "spec": "P7.10",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Two students measure background, one in Scotland on granite and one in London.",
+   "tier1": {
+    "q": "Will background radiation be the same in both places?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "It depends on the local rocks and height above sea level."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "It depends on the local rocks.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "It varies because decay is random.",
+      "ok": false,
+      "why": "Randomness makes readings vary in one place. The average differs between places because of rocks.",
+      "sup": "No"
+     },
+     {
+      "t": "Cosmic rays reach every place equally.",
+      "ok": false,
+      "why": "Cosmic rays are only part of it. Rocks (radon) vary a lot.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Background comes only from the Sun.",
+      "ok": false,
+      "why": "Most comes from rocks, radon, food and buildings.",
+      "sup": "Yes"
+     }
+    ]
+   },
+   "feedback": "Background varies from place to place: more where rocks like granite give off radon, and higher up.",
+   "key_terms": [
+    "background radiation",
+    "radon"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-27",
+   "star": "S54",
+   "spec": "P7.10",
+   "type": "spot",
+   "level": 1,
+   "stem": "Spot the error. A student writes about background radiation.",
+   "lines": [
+    "Background radiation comes from natural and man-made sources.",
+    "Most of it comes from nuclear power stations.",
+    "It is present everywhere, all the time."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Most of it comes from natural sources.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Most of it comes from X-ray machines.",
+      "ok": false,
+      "why": "Medical uses are a small part. Most is natural."
+     },
+     {
+      "t": "Most of it comes from mobile phones.",
+      "ok": false,
+      "why": "Mobile phones don't give out ionising radiation."
+     },
+     {
+      "t": "Most of it comes from the Moon.",
+      "ok": false,
+      "why": "Most comes from natural sources on Earth, especially radon."
+     }
+    ]
+   },
+   "feedback": "Most background radiation is natural, mainly radon from rocks. Nuclear power adds very little.",
+   "key_terms": [
+    "background radiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-28",
+   "star": "S54",
+   "spec": "P7.10",
+   "type": "typed",
+   "level": 1,
+   "stem": "Name ONE natural source of background radiation.",
+   "answer_hint": "One or two words",
+   "accept": [
+    "radon",
+    "radon gas",
+    "cosmic rays",
+    "cosmic radiation",
+    "rocks",
+    "soil",
+    "food",
+    "food and drink",
+    "the ground",
+    "granite",
+    "building materials",
+    "buildings",
+    "our bodies",
+    "space",
+    "the sun",
+    "rocks and soil",
+    "drink",
+    "water",
+    "carbon 14",
+    "potassium 40"
+   ],
+   "reject": [
+    "mobile phones",
+    "wifi",
+    "microwaves",
+    "medical x rays",
+    "x rays",
+    "nuclear power",
+    "nuclear power stations"
+   ],
+   "tests": {
+    "right": [
+     "radon",
+     "Cosmic rays",
+     "rocks",
+     "food and drink"
+    ],
+    "wrong": [
+     "mobile phones",
+     "wifi",
+     "X-rays",
+     "nuclear power"
+    ]
+   },
+   "feedback": "Natural background: radon from rocks, cosmic rays, food and drink, buildings.",
+   "key_terms": [
+    "background radiation"
+   ],
+   "reject_why": {
+    "x rays": "Medical X-rays are man-made.",
+    "medical x rays": "Medical X-rays are man-made.",
+    "nuclear power": "Nuclear power is man-made.",
+    "nuclear power stations": "Nuclear power is man-made.",
+    "mobile phones": "Mobile phones don't give out ionising radiation.",
+    "wifi": "Wi-Fi doesn't give out ionising radiation.",
+    "microwaves": "Microwaves aren't ionising."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-29",
+   "star": "S54",
+   "spec": "P7.10",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Background is 25 counts per minute. Near a source the reading is 27 counts per minute. What can you conclude?",
+   "options": [
+    {
+     "t": "Very little from the source reaches it.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The source gives out 27 counts per minute.",
+     "ok": false,
+     "why": "Take off background: only about 2 counts per minute are from the source."
+    },
+    {
+     "t": "The source is more active than background.",
+     "ok": false,
+     "why": "The reading is almost all background."
+    },
+    {
+     "t": "The detector is not working.",
+     "ok": false,
+     "why": "A reading near background is normal when little radiation reaches the tube."
+    }
+   ],
+   "feedback": "Corrected count = 27 − 25 = 2 counts per minute: almost nothing from the source reaches the tube.",
+   "key_terms": [
+    "background radiation",
+    "count rate"
    ],
    "use": [
     "check",
@@ -10283,6 +11982,255 @@
    "source": "original"
   },
   {
+   "id": "S57-21",
+   "star": "S57",
+   "spec": "P7.17",
+   "type": "columns",
+   "level": 1,
+   "stem": "Name each nuclear process. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "A large nucleus splits",
+     "options": [
+      {
+       "t": "Fission",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Fusion",
+       "ok": false,
+       "why": "Fusion joins nuclei."
+      },
+      {
+       "t": "Radioactive decay",
+       "ok": false,
+       "why": "Decay is a nucleus emitting radiation."
+      }
+     ]
+    },
+    {
+     "q": "Two small nuclei join",
+     "options": [
+      {
+       "t": "Fusion",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Fission",
+       "ok": false,
+       "why": "Fission splits a nucleus."
+      },
+      {
+       "t": "Radioactive decay",
+       "ok": false,
+       "why": "Decay is a nucleus emitting radiation."
+      }
+     ]
+    },
+    {
+     "q": "A nucleus emits alpha",
+     "options": [
+      {
+       "t": "Radioactive decay",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Fission",
+       "ok": false,
+       "why": "Fission splits a nucleus in two."
+      },
+      {
+       "t": "Fusion",
+       "ok": false,
+       "why": "Fusion joins nuclei."
+      }
+     ]
+    }
+   ],
+   "feedback": "Fission splits, fusion joins, decay emits radiation. All three release energy from the nucleus.",
+   "key_terms": [
+    "fission",
+    "fusion",
+    "radioactive decay"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-22",
+   "star": "S57",
+   "spec": "P7.17",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which of these does NOT release energy from the nucleus?",
+   "options": [
+    {
+     "t": "Burning coal",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Fission of uranium",
+     "ok": false,
+     "why": "Fission releases energy from the nucleus."
+    },
+    {
+     "t": "Fusion of hydrogen",
+     "ok": false,
+     "why": "Fusion releases energy from the nucleus."
+    },
+    {
+     "t": "Alpha decay of radium",
+     "ok": false,
+     "why": "Radioactive decay releases energy from the nucleus."
+    }
+   ],
+   "feedback": "Burning is a chemical reaction. Fission, fusion and radioactive decay are nuclear.",
+   "key_terms": [
+    "fission",
+    "fusion",
+    "radioactive decay"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-23",
+   "star": "S57",
+   "spec": "P7.17",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Nuclear and coal power stations both boil water to drive a turbine. What is different?",
+   "options": [
+    {
+     "t": "The energy comes from nuclei, not chemical bonds.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The nuclear station does not need to boil water.",
+     "ok": false,
+     "why": "Both boil water to make steam."
+    },
+    {
+     "t": "The coal station gets its energy from fission.",
+     "ok": false,
+     "why": "Coal is burned: a chemical reaction."
+    },
+    {
+     "t": "The nuclear station burns its uranium in air.",
+     "ok": false,
+     "why": "Uranium isn't burned. Its nuclei split."
+    }
+   ],
+   "feedback": "A nuclear station gets thermal energy from fission of nuclei. A coal station gets it from burning (chemical).",
+   "key_terms": [
+    "fission",
+    "energy store"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-35",
+   "star": "S57",
+   "spec": "P7.17",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which of these is the fuel in a nuclear power station?",
+   "options": [
+    {
+     "t": "Uranium",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Coal",
+     "ok": false,
+     "why": "Coal is burned in a coal power station."
+    },
+    {
+     "t": "Natural gas",
+     "ok": false,
+     "why": "Gas is burned in a gas power station."
+    },
+    {
+     "t": "Hydrogen",
+     "ok": false,
+     "why": "Hydrogen is a fusion fuel, still being developed."
+    }
+   ],
+   "feedback": "Nuclear power stations use uranium. Its nuclei split by fission.",
+   "key_terms": [
+    "uranium-235",
+    "fission"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-36",
+   "star": "S57",
+   "spec": "P7.17",
+   "type": "typed",
+   "level": 1,
+   "stem": "What is the name of the energy store in a nucleus?",
+   "answer_hint": "One or two words",
+   "accept": [
+    "nuclear",
+    "nuclear store",
+    "nuclear energy",
+    "nuclear energy store"
+   ],
+   "reject": [
+    "chemical",
+    "chemical store",
+    "thermal",
+    "kinetic"
+   ],
+   "tests": {
+    "right": [
+     "nuclear",
+     "Nuclear store",
+     "nuclear energy",
+     "nucleur"
+    ],
+    "wrong": [
+     "chemical",
+     "thermal",
+     "kinetic"
+    ]
+   },
+   "feedback": "Energy in a nucleus is in its nuclear store. Fission, fusion and decay transfer it.",
+   "key_terms": [
+    "energy store"
+   ],
+   "reject_why": {
+    "chemical": "Chemical energy is in bonds between atoms. The nucleus has a nuclear store.",
+    "chemical store": "Chemical energy is in bonds between atoms. The nucleus has a nuclear store."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S57-02",
    "star": "S57",
    "spec": "P7.18",
@@ -10658,6 +12606,403 @@
    "key_terms": [
     "fission",
     "kinetic energy"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-24",
+   "star": "S57",
+   "spec": "P7.18",
+   "type": "typed",
+   "level": 1,
+   "stem": "Which isotope of uranium is split in nuclear reactors?",
+   "answer_hint": "Name and mass number",
+   "accept": [
+    "uranium 235",
+    "u 235",
+    "u235",
+    "uranium235",
+    "235"
+   ],
+   "reject": [
+    "uranium 238",
+    "u 238",
+    "u238"
+   ],
+   "tests": {
+    "right": [
+     "uranium-235",
+     "U-235",
+     "U235",
+     "uranium 235"
+    ],
+    "wrong": [
+     "uranium-238",
+     "U-238",
+     "plutonium"
+    ]
+   },
+   "feedback": "Reactors split uranium-235.",
+   "key_terms": [
+    "uranium-235",
+    "fission"
+   ],
+   "reject_why": {
+    "uranium 238": "Uranium-238 is the common isotope, but it's uranium-235 that splits.",
+    "u 238": "Uranium-238 is the common isotope, but it's uranium-235 that splits."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-25",
+   "star": "S57",
+   "spec": "P7.18",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Why can a neutron get into a nucleus easily, when a proton cannot?",
+   "options": [
+    {
+     "t": "It has no charge, so it isn't repelled.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It is much smaller than a proton.",
+     "ok": false,
+     "why": "Neutrons and protons are about the same size."
+    },
+    {
+     "t": "It moves much faster than a proton.",
+     "ok": false,
+     "why": "Speed isn't the reason. Protons are repelled by the positive nucleus."
+    },
+    {
+     "t": "It is attracted by the electrons.",
+     "ok": false,
+     "why": "A neutron has no charge, so electrons don't attract it."
+    }
+   ],
+   "feedback": "A neutron is uncharged, so the positive nucleus doesn't repel it.",
+   "key_terms": [
+    "neutron",
+    "fission"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-26",
+   "star": "S57",
+   "spec": "P7.18",
+   "type": "columns",
+   "level": 1,
+   "stem": "What happens in fission of uranium-235? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "First",
+     "options": [
+      {
+       "t": "It absorbs a neutron",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "It emits an alpha particle",
+       "ok": false,
+       "why": "That is alpha decay."
+      },
+      {
+       "t": "It absorbs an electron",
+       "ok": false,
+       "why": "Fission starts when the nucleus absorbs a neutron."
+      }
+     ]
+    },
+    {
+     "q": "Then",
+     "options": [
+      {
+       "t": "It splits in two",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "It joins another nucleus",
+       "ok": false,
+       "why": "That is fusion."
+      },
+      {
+       "t": "It becomes stable",
+       "ok": false,
+       "why": "It becomes unstable and splits."
+      }
+     ]
+    }
+   ],
+   "feedback": "U-235 absorbs a neutron, becomes unstable and splits into two daughter nuclei.",
+   "key_terms": [
+    "fission",
+    "neutron"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-27",
+   "star": "S57",
+   "spec": "P7.18",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student describes fission.",
+   "lines": [
+    "A slow neutron is absorbed by a uranium-235 nucleus.",
+    "This makes the nucleus stable.",
+    "It splits into two daughter nuclei.",
+    "Energy is released."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "This makes the nucleus unstable.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "This makes the nucleus lose its charge.",
+      "ok": false,
+      "why": "Its charge doesn't change: a neutron has none."
+     },
+     {
+      "t": "This makes the nucleus give out light.",
+      "ok": false,
+      "why": "The extra neutron makes it unstable, so it splits."
+     },
+     {
+      "t": "This makes the nucleus much smaller.",
+      "ok": false,
+      "why": "It gains a neutron, so it gets slightly larger, then splits."
+     }
+    ]
+   },
+   "feedback": "Absorbing a neutron makes U-235 unstable, so it splits.",
+   "key_terms": [
+    "fission",
+    "unstable nucleus"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-28",
+   "star": "S57",
+   "spec": "P7.18",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Which shows the energy transfers in a nuclear power station?",
+   "options": [
+    {
+     "t": "nuclear → kinetic → thermal → electrical",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "chemical → thermal → kinetic → electrical",
+     "ok": false,
+     "why": "The fuel's energy is nuclear, not chemical."
+    },
+    {
+     "t": "nuclear → electrical → thermal → kinetic",
+     "ok": false,
+     "why": "Electricity comes last, from the generator."
+    },
+    {
+     "t": "thermal → nuclear → kinetic → electrical",
+     "ok": false,
+     "why": "It starts in the nuclear store of the fuel."
+    }
+   ],
+   "feedback": "Nuclear store → kinetic store of fission products → thermal store of the core and water → kinetic (turbine) → electrical.",
+   "key_terms": [
+    "fission",
+    "energy store"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-29",
+   "star": "S57",
+   "spec": "P7.18",
+   "type": "typed",
+   "level": 1,
+   "stem": "The products of fission fly apart very fast. Which energy store do they have?",
+   "answer_hint": "One word",
+   "accept": [
+    "kinetic",
+    "kinetic energy",
+    "kinetic store",
+    "ke",
+    "movement",
+    "kinetic energy store"
+   ],
+   "reject": [
+    "thermal",
+    "chemical",
+    "potential",
+    "nuclear"
+   ],
+   "tests": {
+    "right": [
+     "kinetic",
+     "Kinetic energy",
+     "kinetic store",
+     "kinetc"
+    ],
+    "wrong": [
+     "thermal",
+     "chemical",
+     "potential",
+     "light"
+    ]
+   },
+   "feedback": "Most of the energy from fission is the kinetic energy of the products. They then heat the core.",
+   "key_terms": [
+    "kinetic energy",
+    "fission"
+   ],
+   "reject_why": {
+    "thermal": "The core heats up later, when the fast products collide with atoms. First it is kinetic.",
+    "chemical": "Fission is nuclear, not chemical.",
+    "nuclear": "The energy came from the nuclear store. The fast products now have it in their kinetic store."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-37",
+   "star": "S57",
+   "spec": "P7.18",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A fast fission product collides with atoms in the fuel. What happens?",
+   "options": [
+    {
+     "t": "It slows down and the fuel heats up.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It speeds up and the fuel cools down.",
+     "ok": false,
+     "why": "It gives energy to the atoms, so it slows and they heat up."
+    },
+    {
+     "t": "It stops and the fuel becomes stable.",
+     "ok": false,
+     "why": "The fuel is heated; it doesn't become stable."
+    },
+    {
+     "t": "It splits and the fuel loses mass.",
+     "ok": false,
+     "why": "It transfers kinetic energy to the atoms, heating the fuel."
+    }
+   ],
+   "feedback": "Fast products share their kinetic energy with nearby atoms, so the fuel heats up.",
+   "key_terms": [
+    "kinetic energy",
+    "fission"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-39",
+   "star": "S57",
+   "spec": "P7.18",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A slow neutron and a fast neutron each head towards a uranium-235 nucleus.",
+   "tier1": {
+    "q": "Which is more likely to cause fission?",
+    "options": [
+     {
+      "t": "The slow one",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The fast one",
+      "ok": false,
+      "why": "U-235 absorbs slow neutrons much more easily."
+     },
+     {
+      "t": "Both equally",
+      "ok": false,
+      "why": "Speed matters: slow neutrons are absorbed more easily."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "U-235 absorbs slow neutrons more easily.",
+      "ok": true,
+      "why": "",
+      "sup": "The slow one"
+     },
+     {
+      "t": "Slow neutrons carry more energy to split it.",
+      "ok": false,
+      "why": "Fast neutrons have more energy. Slow ones are just absorbed more easily.",
+      "sup": "The slow one"
+     },
+     {
+      "t": "Fast neutrons hit harder, so they split it more.",
+      "ok": false,
+      "why": "Fast neutrons tend to pass by without being absorbed.",
+      "sup": "The fast one"
+     },
+     {
+      "t": "Speed makes no difference to absorption.",
+      "ok": false,
+      "why": "It does: slow neutrons are absorbed more easily.",
+      "sup": "Both equally"
+     }
+    ]
+   },
+   "feedback": "Slow (thermal) neutrons are much more likely to be absorbed by U-235, so reactors use a moderator to slow them.",
+   "key_terms": [
+    "fission",
+    "neutron"
    ],
    "use": [
     "check",
@@ -11055,6 +13400,295 @@
    "source": "original"
   },
   {
+   "id": "S57-30",
+   "star": "S57",
+   "spec": "P7.19",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A uranium-235 nucleus absorbs a neutron and splits: [[235|92|U]] + [[1|0|n]] → [[{A1}|{Z1}|{X1}]] + [[{A2}|?|{X2}]] + {k} [[1|0|n]]. What is the missing atomic number?",
+   "unit": {
+    "show": ""
+   },
+   "variants": [
+    {
+     "A1": 141,
+     "Z1": 56,
+     "X1": "Ba",
+     "A2": 92,
+     "X2": "Kr",
+     "k": 3,
+     "answer": 36
+    },
+    {
+     "A1": 140,
+     "Z1": 54,
+     "X1": "Xe",
+     "A2": 94,
+     "X2": "Sr",
+     "k": 2,
+     "answer": 38
+    },
+    {
+     "A1": 137,
+     "Z1": 55,
+     "X1": "Cs",
+     "A2": 96,
+     "X2": "Rb",
+     "k": 3,
+     "answer": 37
+    },
+    {
+     "A1": 144,
+     "Z1": 56,
+     "X1": "Ba",
+     "A2": 89,
+     "X2": "Kr",
+     "k": 3,
+     "answer": 36
+    }
+   ],
+   "feedback": "Bottom numbers balance: 92 + 0 = {Z1} + ? + 0. Neutrons have atomic number 0.",
+   "key_terms": [
+    "fission",
+    "nuclear equation"
+   ],
+   "tests": {
+    "wrong_from": [
+     "93-Z1",
+     "236-A1"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-31",
+   "star": "S57",
+   "spec": "P7.19",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Which could be the two daughter nuclei when [[235|92|U]] absorbs a neutron and splits?",
+   "options": [
+    {
+     "t": "[[141|56|Ba]] and [[92|36|Kr]]",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "[[140|54|Xe]] and [[94|40|Zr]]",
+     "ok": false,
+     "why": "The atomic numbers must add up to 92: 54 + 40 = 94."
+    },
+    {
+     "t": "[[231|90|Th]] and [[4|2|He]]",
+     "ok": false,
+     "why": "That is alpha decay, not splitting into two medium nuclei."
+    },
+    {
+     "t": "[[235|92|U]] and [[1|0|n]]",
+     "ok": false,
+     "why": "Those are what fission starts with."
+    }
+   ],
+   "feedback": "The daughter atomic numbers must add up to 92. Ba (56) + Kr (36) = 92.",
+   "key_terms": [
+    "fission",
+    "daughter nuclei"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-32",
+   "star": "S57",
+   "spec": "P7.19",
+   "type": "typed",
+   "level": 3,
+   "stem": "Daughter nuclei from fission are radioactive. They have too many of which particle?",
+   "answer_hint": "One word",
+   "accept": [
+    "neutrons",
+    "neutron"
+   ],
+   "reject": [
+    "protons",
+    "proton",
+    "electrons",
+    "electron"
+   ],
+   "tests": {
+    "right": [
+     "neutrons",
+     "Neutrons",
+     "nuetrons"
+    ],
+    "wrong": [
+     "protons",
+     "electrons",
+     "alpha particles"
+    ]
+   },
+   "feedback": "Daughter nuclei have too many neutrons for their size, so they are unstable.",
+   "key_terms": [
+    "daughter nuclei",
+    "neutron"
+   ],
+   "reject_why": {
+    "protons": "They have too many neutrons, not protons, for their size.",
+    "electrons": "Electrons aren't in the nucleus. The nuclei have too many neutrons."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-33",
+   "star": "S57",
+   "spec": "P7.19",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Daughter nuclei from fission have too many neutrons. Which radiation do they usually give out?",
+   "options": [
+    {
+     "t": "Beta",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Alpha",
+     "ok": false,
+     "why": "Alpha comes mostly from very heavy nuclei. Neutron-rich nuclei decay by beta."
+    },
+    {
+     "t": "Protons",
+     "ok": false,
+     "why": "Neutron-rich nuclei turn a neutron into a proton: beta decay."
+    },
+    {
+     "t": "None at all",
+     "ok": false,
+     "why": "They are radioactive, so they do decay."
+    }
+   ],
+   "feedback": "In beta decay a neutron turns into a proton, which suits nuclei with too many neutrons.",
+   "key_terms": [
+    "daughter nuclei",
+    "beta decay"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-34",
+   "star": "S57",
+   "spec": "P7.19",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student describes the products of fission.",
+   "lines": [
+    "Uranium-235 absorbs a neutron.",
+    "It splits into two daughter nuclei.",
+    "It also releases 2 or 3 protons.",
+    "These can go on to cause more fissions."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "It also releases 2 or 3 neutrons.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It also releases 2 or 3 beta particles.",
+      "ok": false,
+      "why": "Fission releases neutrons. Beta comes later, when the daughters decay."
+     },
+     {
+      "t": "It also releases 2 or 3 alpha particles.",
+      "ok": false,
+      "why": "Fission releases neutrons."
+     },
+     {
+      "t": "It also releases 2 or 3 uranium nuclei.",
+      "ok": false,
+      "why": "Fission releases neutrons; the uranium has split."
+     }
+    ]
+   },
+   "feedback": "Fission of U-235 releases two daughter nuclei and 2 or 3 neutrons, which can cause more fissions.",
+   "key_terms": [
+    "fission",
+    "neutron"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S57-38",
+   "star": "S57",
+   "spec": "P7.19",
+   "type": "multi",
+   "pick": 2,
+   "level": 1,
+   "stem": "Which TWO are produced when uranium-235 splits? Choose two.",
+   "options": [
+    {
+     "t": "Two daughter nuclei",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "2 or 3 neutrons",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A helium nucleus",
+     "ok": false,
+     "why": "That would be alpha decay."
+    },
+    {
+     "t": "A larger nucleus",
+     "ok": false,
+     "why": "That would be fusion."
+    },
+    {
+     "t": "An electron",
+     "ok": false,
+     "why": "That would be beta decay."
+    }
+   ],
+   "feedback": "Fission of U-235 produces two radioactive daughter nuclei and 2 or 3 neutrons.",
+   "key_terms": [
+    "fission",
+    "daughter nuclei"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S58-01",
    "star": "S58",
    "spec": "P7.20",
@@ -11355,6 +13989,311 @@
    "key_terms": [
     "chain reaction",
     "control rods"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-21",
+   "star": "S58",
+   "spec": "P7.20",
+   "type": "mcq",
+   "level": 1,
+   "stem": "In a chain reaction, what do the neutrons released by one fission do?",
+   "options": [
+    {
+     "t": "Go on to split more U-235 nuclei",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Join together to form new nuclei",
+     "ok": false,
+     "why": "They are absorbed by other U-235 nuclei, which then split."
+    },
+    {
+     "t": "Turn into protons straight away",
+     "ok": false,
+     "why": "They go on to cause more fissions."
+    },
+    {
+     "t": "Get absorbed by the electrons",
+     "ok": false,
+     "why": "Electrons don't absorb neutrons. U-235 nuclei do."
+    }
+   ],
+   "feedback": "Neutrons from one fission are absorbed by other U-235 nuclei, which split and release more neutrons.",
+   "key_terms": [
+    "chain reaction",
+    "neutron"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-22",
+   "star": "S58",
+   "spec": "P7.20",
+   "type": "twotier",
+   "level": 2,
+   "stem": "In an uncontrolled chain reaction, the neutrons from each fission cause two more fissions.",
+   "tier1": {
+    "q": "What happens to the number of fissions at each step?",
+    "options": [
+     {
+      "t": "It doubles",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It stays the same",
+      "ok": false,
+      "why": "Each fission causes two more, so the number doubles."
+     },
+     {
+      "t": "It halves",
+      "ok": false,
+      "why": "Each fission causes two more, so the number grows."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Twice as many neutrons go on to split nuclei.",
+      "ok": true,
+      "why": "",
+      "sup": "It doubles"
+     },
+     {
+      "t": "Each fission causes exactly one more fission.",
+      "ok": false,
+      "why": "Here each fission causes two.",
+      "sup": "It stays the same"
+     },
+     {
+      "t": "The neutrons are used up, so it slows down.",
+      "ok": false,
+      "why": "Each fission releases new neutrons.",
+      "sup": "It halves"
+     },
+     {
+      "t": "Neutrons cancel each other out in pairs.",
+      "ok": false,
+      "why": "Neutrons don't cancel. They cause more fissions.",
+      "sup": "It halves"
+     }
+    ]
+   },
+   "feedback": "If each fission causes two more, the number of fissions doubles each step: 1, 2, 4, 8, ...",
+   "key_terms": [
+    "chain reaction"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-23",
+   "star": "S58",
+   "spec": "P7.20",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A reactor runs at a steady rate with {n} fissions each second. Each fission releases {k} neutrons. Only one neutron from each fission causes another fission. How many neutrons each second are absorbed or escape?",
+   "unit": {
+    "show": "neutrons per second"
+   },
+   "variants": [
+    {
+     "n": 500,
+     "k": 3,
+     "answer": 1000
+    },
+    {
+     "n": 1200,
+     "k": 2,
+     "answer": 1200
+    },
+    {
+     "n": 4000,
+     "k": 3,
+     "answer": 8000
+    },
+    {
+     "n": 25000,
+     "k": 3,
+     "answer": 50000
+    },
+    {
+     "n": 800,
+     "k": 2,
+     "answer": 800
+    }
+   ],
+   "feedback": "Neutrons released = fissions × neutrons each. One per fission keeps the chain going; the rest are absorbed (control rods) or escape.",
+   "key_terms": [
+    "chain reaction",
+    "control rods"
+   ],
+   "tests": {
+    "wrong_from": [
+     "n*k"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-24",
+   "star": "S58",
+   "spec": "P7.20",
+   "type": "typed",
+   "level": 1,
+   "stem": "What must the neutrons released by fission hit to cause another fission?",
+   "answer_hint": "A few words",
+   "accept": [
+    "uranium 235",
+    "u 235",
+    "u235",
+    "uranium 235 nuclei",
+    "uranium 235 nucleus",
+    "u 235 nuclei",
+    "uranium nuclei",
+    "uranium nucleus",
+    "uranium",
+    "nuclei of uranium 235",
+    "another uranium 235 nucleus",
+    "other uranium nuclei"
+   ],
+   "reject": [
+    "electrons",
+    "protons",
+    "control rods",
+    "moderator"
+   ],
+   "tests": {
+    "right": [
+     "uranium-235 nuclei",
+     "U-235",
+     "uranium nuclei"
+    ],
+    "wrong": [
+     "electrons",
+     "protons",
+     "control rods"
+    ]
+   },
+   "feedback": "Neutrons cause more fissions when they are absorbed by other U-235 nuclei.",
+   "key_terms": [
+    "chain reaction",
+    "uranium-235"
+   ],
+   "reject_why": {
+    "control rods": "Control rods absorb neutrons to stop more fissions.",
+    "moderator": "The moderator slows neutrons; they must then hit U-235 nuclei."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-25",
+   "star": "S58",
+   "spec": "P7.20",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student counts fissions in a chain reaction where each fission releases 3 neutrons and every neutron causes a fission.",
+   "lines": [
+    "Generation 1: 1 fission releases 3 neutrons",
+    "Generation 2: 3 fissions release 6 neutrons",
+    "Generation 3: 6 fissions"
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Generation 2: 3 fissions release 9 neutrons",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Generation 2: 3 fissions release 3 neutrons",
+      "ok": false,
+      "why": "Each fission releases 3: 3 × 3 = 9."
+     },
+     {
+      "t": "Generation 2: 3 fissions release 27 neutrons",
+      "ok": false,
+      "why": "3 fissions × 3 neutrons each = 9."
+     },
+     {
+      "t": "Generation 2: 3 fissions release 12 neutrons",
+      "ok": false,
+      "why": "3 × 3 = 9."
+     }
+    ]
+   },
+   "feedback": "Multiply: fissions × neutrons per fission. 1 → 3 → 9 → 27.",
+   "key_terms": [
+    "chain reaction"
+   ],
+   "carried": [
+    2
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-26",
+   "star": "S58",
+   "spec": "P7.20",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Why doesn't the chain reaction in a power station run out of control?",
+   "options": [
+    {
+     "t": "Control rods absorb the extra neutrons.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The uranium is burned slowly in air.",
+     "ok": false,
+     "why": "Nothing is burned. Control rods absorb spare neutrons."
+    },
+    {
+     "t": "The moderator stops the neutrons dead.",
+     "ok": false,
+     "why": "The moderator slows neutrons; that makes fission more likely."
+    },
+    {
+     "t": "The neutrons there have a positive charge.",
+     "ok": false,
+     "why": "Neutrons are always uncharged."
+    }
+   ],
+   "feedback": "Control rods absorb spare neutrons so that, on average, each fission causes just one more.",
+   "key_terms": [
+    "control rods",
+    "chain reaction"
    ],
    "use": [
     "check",
@@ -11913,6 +14852,507 @@
    "source": "original"
   },
   {
+   "id": "S58-27",
+   "star": "S58",
+   "spec": "P7.21",
+   "type": "typed",
+   "level": 1,
+   "stem": "Name a material used to make control rods.",
+   "answer_hint": "One word",
+   "accept": [
+    "boron",
+    "cadmium",
+    "boron steel",
+    "hafnium",
+    "boron carbide"
+   ],
+   "reject": [
+    "graphite",
+    "uranium",
+    "lead",
+    "concrete"
+   ],
+   "tests": {
+    "right": [
+     "boron",
+     "Cadmium",
+     "boron steel",
+     "borron"
+    ],
+    "wrong": [
+     "graphite",
+     "uranium",
+     "lead",
+     "water"
+    ]
+   },
+   "feedback": "Control rods are made of boron (or cadmium), which absorbs neutrons well.",
+   "key_terms": [
+    "control rods"
+   ],
+   "reject_why": {
+    "graphite": "Graphite is a moderator: it slows neutrons.",
+    "uranium": "Uranium is the fuel.",
+    "lead": "Lead is used to absorb gamma rays, not in control rods.",
+    "concrete": "Concrete is for shielding."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-28",
+   "star": "S58",
+   "spec": "P7.21",
+   "type": "typed",
+   "level": 1,
+   "stem": "Name a material used as a moderator.",
+   "answer_hint": "One or two words",
+   "accept": [
+    "graphite",
+    "water",
+    "heavy water",
+    "carbon",
+    "light water"
+   ],
+   "reject": [
+    "boron",
+    "cadmium",
+    "lead",
+    "uranium",
+    "concrete"
+   ],
+   "tests": {
+    "right": [
+     "graphite",
+     "Water",
+     "heavy water",
+     "grafite"
+    ],
+    "wrong": [
+     "boron",
+     "lead",
+     "uranium",
+     "steel"
+    ]
+   },
+   "feedback": "Moderators are graphite or water: neutrons slow down by colliding with their nuclei.",
+   "key_terms": [
+    "moderator"
+   ],
+   "reject_why": {
+    "boron": "Boron absorbs neutrons: it's used in control rods.",
+    "cadmium": "Cadmium absorbs neutrons: it's used in control rods.",
+    "uranium": "Uranium is the fuel.",
+    "lead": "Lead absorbs gamma; it isn't a moderator.",
+    "concrete": "Concrete is for shielding."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-29",
+   "star": "S58",
+   "spec": "P7.21",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A reactor core is getting too hot.",
+   "tier1": {
+    "q": "Should the control rods be moved further in or further out?",
+    "options": [
+     {
+      "t": "Further in",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Further out",
+      "ok": false,
+      "why": "Taking them out means fewer neutrons absorbed, so more fission and more heat."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "They absorb more of the neutrons.",
+      "ok": true,
+      "why": "",
+      "sup": "Further in"
+     },
+     {
+      "t": "The rods cool the core like a radiator.",
+      "ok": false,
+      "why": "The rods work by absorbing neutrons, not by cooling.",
+      "sup": "Further in"
+     },
+     {
+      "t": "More neutrons can then cause fission.",
+      "ok": false,
+      "why": "That would make the core hotter.",
+      "sup": "Further out"
+     },
+     {
+      "t": "The rods slow the neutrons down.",
+      "ok": false,
+      "why": "That's the moderator. Control rods absorb neutrons.",
+      "sup": "Further out"
+     }
+    ]
+   },
+   "feedback": "Lowering the control rods absorbs more neutrons, so fewer fissions happen and less energy is released.",
+   "key_terms": [
+    "control rods"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-30",
+   "star": "S58",
+   "spec": "P7.21",
+   "type": "mcq",
+   "level": 3,
+   "stem": "How does the moderator slow neutrons down?",
+   "options": [
+    {
+     "t": "Neutrons collide with its nuclei and lose energy.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It absorbs the neutrons completely.",
+     "ok": false,
+     "why": "That's what control rods do. The moderator lets them bounce and slow."
+    },
+    {
+     "t": "It cools the neutrons with cold water.",
+     "ok": false,
+     "why": "Neutrons slow by colliding with nuclei, not by cooling."
+    },
+    {
+     "t": "It repels the neutrons with an electric charge.",
+     "ok": false,
+     "why": "Neutrons have no charge, so they can't be repelled."
+    }
+   ],
+   "feedback": "Neutrons bounce off the moderator's nuclei, losing kinetic energy at each collision.",
+   "key_terms": [
+    "moderator",
+    "neutron"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-31",
+   "star": "S58",
+   "spec": "P7.21",
+   "type": "columns",
+   "level": 1,
+   "stem": "What is each material used for in a reactor? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Graphite",
+     "options": [
+      {
+       "t": "Moderator",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Control rods",
+       "ok": false,
+       "why": "Graphite slows neutrons: it's a moderator."
+      },
+      {
+       "t": "Fuel",
+       "ok": false,
+       "why": "Uranium is the fuel."
+      }
+     ]
+    },
+    {
+     "q": "Boron",
+     "options": [
+      {
+       "t": "Control rods",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Moderator",
+       "ok": false,
+       "why": "Boron absorbs neutrons: control rods."
+      },
+      {
+       "t": "Fuel",
+       "ok": false,
+       "why": "Uranium is the fuel."
+      }
+     ]
+    },
+    {
+     "q": "Uranium-235",
+     "options": [
+      {
+       "t": "Fuel",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Moderator",
+       "ok": false,
+       "why": "Uranium-235 is the fuel."
+      },
+      {
+       "t": "Control rods",
+       "ok": false,
+       "why": "Uranium-235 is the fuel."
+      }
+     ]
+    }
+   ],
+   "feedback": "Graphite: moderator. Boron: control rods. Uranium-235: fuel.",
+   "key_terms": [
+    "moderator",
+    "control rods"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-32",
+   "star": "S58",
+   "spec": "P7.21",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student explains the moderator.",
+   "lines": [
+    "The moderator slows the neutrons down.",
+    "Slow neutrons are less likely to be absorbed by U-235.",
+    "So the moderator keeps fission going."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Slow neutrons are more likely to be absorbed by U-235.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Slow neutrons are only absorbed by control rods.",
+      "ok": false,
+      "why": "Slow neutrons are absorbed by U-235 more easily."
+     },
+     {
+      "t": "Slow neutrons cannot be absorbed by any nucleus.",
+      "ok": false,
+      "why": "Slow neutrons are absorbed more easily."
+     },
+     {
+      "t": "Slow neutrons turn into protons in the core.",
+      "ok": false,
+      "why": "They are absorbed by U-235, causing fission."
+     }
+    ]
+   },
+   "feedback": "Slowing the neutrons makes them more likely to be absorbed by U-235, so fission continues.",
+   "key_terms": [
+    "moderator"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-33",
+   "star": "S58",
+   "spec": "P7.21",
+   "type": "mcq",
+   "level": 2,
+   "stem": "What could happen if all the control rods were removed?",
+   "options": [
+    {
+     "t": "The fission rate could rise out of control.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Fission would stop completely at once.",
+     "ok": false,
+     "why": "Without rods, more neutrons cause fission, not fewer."
+    },
+    {
+     "t": "The neutrons would stop moving at all.",
+     "ok": false,
+     "why": "Neutrons keep moving. Fewer would be absorbed."
+    },
+    {
+     "t": "The moderator would absorb every neutron.",
+     "ok": false,
+     "why": "The moderator slows neutrons; it doesn't absorb them."
+    }
+   ],
+   "feedback": "Without control rods, spare neutrons cause more fissions, so the rate can grow out of control.",
+   "key_terms": [
+    "control rods",
+    "chain reaction"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-34",
+   "star": "S58",
+   "spec": "P7.21",
+   "type": "typed",
+   "level": 1,
+   "stem": "Control rods control the rate of fission. Which particles do they absorb?",
+   "answer_hint": "One word",
+   "accept": [
+    "neutrons",
+    "neutron",
+    "slow neutrons",
+    "free neutrons"
+   ],
+   "reject": [
+    "protons",
+    "electrons",
+    "gamma",
+    "alpha"
+   ],
+   "tests": {
+    "right": [
+     "neutrons",
+     "Neutrons",
+     "nutrons"
+    ],
+    "wrong": [
+     "protons",
+     "electrons",
+     "gamma rays",
+     "heat"
+    ]
+   },
+   "feedback": "Control rods absorb neutrons, so fewer are left to cause fission.",
+   "key_terms": [
+    "control rods",
+    "neutron"
+   ],
+   "reject_why": {
+    "protons": "Control rods absorb neutrons.",
+    "electrons": "Control rods absorb neutrons.",
+    "gamma": "Shielding deals with gamma. Control rods absorb neutrons.",
+    "alpha": "Control rods absorb neutrons."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-39",
+   "star": "S58",
+   "spec": "P7.21",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Why is water often used as both the coolant and the moderator?",
+   "options": [
+    {
+     "t": "It slows neutrons and carries heat away.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It absorbs every neutron and stops fission.",
+     "ok": false,
+     "why": "Water slows neutrons; it doesn't stop fission."
+    },
+    {
+     "t": "It makes the uranium nuclei more stable.",
+     "ok": false,
+     "why": "It slows neutrons and carries heat; it doesn't change uranium."
+    },
+    {
+     "t": "It is radioactive, so it adds more energy.",
+     "ok": false,
+     "why": "Water isn't the energy source. Fission is."
+    }
+   ],
+   "feedback": "Water slows neutrons (moderator) and carries thermal energy to the boiler (coolant).",
+   "key_terms": [
+    "moderator"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-40",
+   "star": "S58",
+   "spec": "P7.21",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Operators want a little more power from a reactor. What should they do?",
+   "options": [
+    {
+     "t": "Raise the control rods slightly",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Push the control rods further in",
+     "ok": false,
+     "why": "That absorbs more neutrons, giving less power."
+    },
+    {
+     "t": "Remove all of the moderator",
+     "ok": false,
+     "why": "Without a moderator, fewer fissions happen."
+    },
+    {
+     "t": "Add more concrete shielding",
+     "ok": false,
+     "why": "Shielding doesn't change the fission rate."
+    }
+   ],
+   "feedback": "Raising the control rods absorbs fewer neutrons, so more fissions happen and more energy is released.",
+   "key_terms": [
+    "control rods"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S58-11",
    "star": "S58",
    "spec": "P7.22",
@@ -12078,6 +15518,193 @@
     "alpha particles": "Alpha is stopped by paper, so it doesn't need thick shielding.",
     "beta particles": "Beta is stopped by a few mm of aluminium."
    },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-35",
+   "star": "S58",
+   "spec": "P7.22",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Why is reactor shielding made of thick concrete and steel?",
+   "options": [
+    {
+     "t": "They absorb gamma rays and neutrons.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "They reflect radiation back into the core.",
+     "ok": false,
+     "why": "Shielding absorbs radiation; it isn't there to reflect it."
+    },
+    {
+     "t": "They make the radiation less ionising.",
+     "ok": false,
+     "why": "They absorb it, so less reaches people outside."
+    },
+    {
+     "t": "They stop the core from getting hot.",
+     "ok": false,
+     "why": "Shielding absorbs radiation; cooling is the coolant's job."
+    }
+   ],
+   "feedback": "Thick concrete and steel absorb the gamma rays and neutrons that escape the core.",
+   "key_terms": [
+    "shielding"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-36",
+   "star": "S58",
+   "spec": "P7.22",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Workers stand outside the shielding of a working reactor.",
+   "tier1": {
+    "q": "Is their dose from the core high?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "The thick shielding absorbs most of the radiation."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The shielding absorbs most of the radiation.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "Radiation can't travel through air at all.",
+      "ok": false,
+      "why": "Gamma and neutrons travel through air easily. The shielding stops them.",
+      "sup": "No"
+     },
+     {
+      "t": "Gamma passes easily through any material.",
+      "ok": false,
+      "why": "Thick concrete and steel absorb most gamma.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Neutrons pass straight through concrete walls.",
+      "ok": false,
+      "why": "Thick concrete absorbs neutrons.",
+      "sup": "Yes"
+     }
+    ]
+   },
+   "feedback": "Thick shielding absorbs most gamma rays and neutrons, so the dose outside is low.",
+   "key_terms": [
+    "shielding",
+    "dose"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-37",
+   "star": "S58",
+   "spec": "P7.22",
+   "type": "mcq",
+   "level": 1,
+   "stem": "What would happen if a reactor had no shielding?",
+   "options": [
+    {
+     "t": "People nearby would get a dangerous dose.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The chain reaction would stop at once.",
+     "ok": false,
+     "why": "Shielding doesn't control fission. It protects people."
+    },
+    {
+     "t": "The fuel would run out much faster.",
+     "ok": false,
+     "why": "Shielding doesn't change the fuel use. It protects people."
+    },
+    {
+     "t": "The core would cool down far too fast.",
+     "ok": false,
+     "why": "Shielding is there to absorb radiation."
+    }
+   ],
+   "feedback": "Shielding protects people outside by absorbing the radiation that escapes the core.",
+   "key_terms": [
+    "shielding"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-38",
+   "star": "S58",
+   "spec": "P7.22",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Which of these must the reactor shielding absorb? Choose all that apply.",
+   "options": [
+    {
+     "t": "Gamma rays",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Neutrons",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Radio waves",
+     "ok": false,
+     "why": "Radio waves aren't the hazard: they aren't ionising."
+    },
+    {
+     "t": "Sound waves",
+     "ok": false,
+     "why": "Shielding is for ionising radiation."
+    },
+    {
+     "t": "Magnetic fields",
+     "ok": false,
+     "why": "Shielding is for ionising radiation."
+    }
+   ],
+   "feedback": "Gamma rays and neutrons escape the core and are very penetrating, so thick shielding absorbs them.",
+   "key_terms": [
+    "shielding",
+    "gamma",
+    "neutron"
+   ],
    "use": [
     "check",
     "fix"
