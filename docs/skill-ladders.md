@@ -4,20 +4,24 @@ Copy of the "Skill ladders" tab: https://claude.ai/artifact/4XvHbxJCKqaGNwV9zpKq
 Each rung: Rule, How to, Recognise, Spot the error, Do it; Learn route + Test. Graph skills 7-10 are in docs/core-skills-plan.md.
 Format: rung | what students do | error to spot | level.
 
+How rungs get harder (John, 16 Dec: difficulty must visibly rise): each rung turns up one of three dials:
+1 Steps (one, two, several); 2 Support (told what to do, then worded question, then spotting it's needed);
+3 Context (familiar, exam-style, unfamiliar). Mk I turns one dial at a time; Mk III turns all three.
+
 ## Maths (routine for every calculation: convert to SI, write the equation, substitute, rearrange)
 
 ### 1 Equation-sheet symbols and units
-- 1.1 Find the equation linking named quantities | equation with two unknowns | Mk I
-- 1.2 What the symbol means (v, u, a, s, rho, lambda, f, Q) | u as "unknown", s as seconds | Mk I
-- 1.3 SI unit of each quantity | mass in g, energy in W | Mk I
+- 1.1 What the symbol means (v, u, a, s, rho, lambda, f, Q) | u as "unknown", s as seconds | Mk I
+- 1.2 SI unit of each quantity | mass in g, energy in W | Mk I
+- 1.3 Find the equation linking named quantities | equation with two unknowns | Mk I
 - 1.4 Choose from a worded question: label givens, pick equation with one unknown | diameter for radius, total for change | Mk II
 - 1.5 Derived units (N, Pa, J/kg C, unit of a gradient) | m/s^2 written m/s | Mk II
 - 1.6 Chain two equations | stopping after the first | Mk III
 
 ### 2 Substituting and calculating
 - 2.1 Write, substitute, calculate | numbers with no equation | Mk I
-- 2.2 Calculator: squares, roots, brackets, x10^x key | not squaring in 1/2mv^2 | Mk I
-- 2.3 Units on the answer | no unit | Mk I
+- 2.2 Units on the answer | no unit | Mk I
+- 2.3 Calculator: squares, roots, brackets, x10^x key | not squaring in 1/2mv^2 | Mk I
 - 2.4 Carry a value through 2-3 steps | rounding mid-way | Mk II
 - 2.5 A change, not a final value | final temp for a rise | Mk II
 - 2.6 Signs and directions (momentum) | ignoring sign | Mk III
@@ -65,9 +69,9 @@ Extra figures are almost never penalised: in the question bank a mark depends on
 
 ### 11 Command words (hint in Learn only, never in Tests)
 - 11.1 State, Give, Name, Which | paragraph for one word | Mk I
-- 11.2 Describe or explain | the wrong one | Mk I
-- 11.3 Calculate, Determine, Show that | no working | Mk I
-- 11.4 Draw, Sketch, Complete, Add | arrow not on object | Mk I
+- 11.2 Calculate, Determine, Show that | no working | Mk I
+- 11.3 Draw, Sketch, Complete, Add | arrow not on object | Mk I
+- 11.4 Describe or explain | the wrong one | Mk I
 - 11.5 Instructions in the question ("use ideas about forces") | ignored | Mk II
 - 11.6 Suggest: apply to unfamiliar context | no physics | Mk II
 - 11.7 Discuss, Evaluate, Compare | one side; cost as an energy point | Mk III
@@ -95,8 +99,8 @@ Extra figures are almost never penalised: in the question bank a mark depends on
 - 14.1 Name the instrument | "a scale" | Mk I
 - 14.2 Ammeter series, voltmeter parallel | voltmeter in series | Mk I
 - 14.3 Read to the resolution | wrong precision | Mk I
-- 14.4 Say exactly how (eye level, fixed marker) | "human error", "avoid parallax" | Mk II
+- 14.4 Angles from the normal | from the surface | Mk II
 - 14.5 Measure many, divide | one swing timed | Mk II
-- 14.6 Angles from the normal | from the surface | Mk II
+- 14.6 Say exactly how (eye level, fixed marker) | "human error", "avoid parallax" | Mk II
 - 14.7 Zero error, accuracy vs precision | mixed up | Mk III
 - 14.8 Uncertainty = half the range | whole range | Mk III
