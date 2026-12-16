@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 <div class="ctl"><button id="zin" title="Zoom in" aria-label="Zoom in">+</button><button id="zout" title="Zoom out" aria-label="Zoom out">−</button><button id="homeb" title="Whole chart" aria-label="Whole chart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button></div>
 <div class="lay" id="lay" role="group" aria-label="Show on the chart"></div>
 <div class="tip" id="tip"></div>
-<script src="data.js"></script><script src="stars.js"></script><script src="palette.js"></script><script src="constellations.js"></script>
+<script src="data.js"></script><script src="stars.js"></script><script src="palette.js"></script><script src="galaxy-layout.js"></script>
 <script>
 "use strict";
 /* ?bg=1: backdrop only (no controls or labels). #topic-N focuses an arm, as on map.html. */
@@ -64,16 +64,16 @@ function smooth(pts){const out=[];for(let i=0;i<pts.length-1;i++){const p0=pts[M
  for(let t=0;t<1;t+=.05){const t2=t*t,t3=t2*t,f=(a,b,c,d)=>.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);out.push([f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])])}}out.push(pts[pts.length-1]);
  const L=[0];for(let i=1;i<out.length;i++)L.push(L[i-1]+Math.hypot(out[i][0]-out[i-1][0],out[i][1]-out[i-1][1]));return{pts:out,L,len:L[L.length-1]}}
 function at(a,d){d=Math.max(0,Math.min(a.len,d));let i=1;while(i<a.L.length-1&&a.L[i]<d)i++;const u=(d-a.L[i-1])/(a.L[i]-a.L[i-1]||1),p=a.pts[i-1],q=a.pts[i];return[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,Math.atan2(q[1]-p[1],q[0]-p[0])]}
-const TOP=TOPN.map((n,i)=>{const A=smooth(ARMS[i]),ss=LK_CONST.order(STARS.filter(s=>s.t===i+1)),subs=new Set(ss.map(s=>s.sub)).size,start=A.len*.1,step=(A.len*.95-start)/(ss.length-1+(subs-1)*.6);let d=start,prev=null;
+const TOP=TOPN.map((n,i)=>{const A=smooth(ARMS[i]),ss=STARS.filter(s=>s.t===i+1),subs=new Set(ss.map(s=>s.sub)).size,start=A.len*.1,step=(A.len*.95-start)/(ss.length-1+(subs-1)*.6);let d=start,prev=null;
  const nodes=ss.map((s,j)=>{if(prev&&s.sub!==prev)d+=step*.6;prev=s.sub;const [x,y,a]=at(A,d);const nd={s,x,y,a,d,j,ti:i};d+=step;return nd});
  return{n,i,arm:A,nodes}});
 const NODES=TOP.flatMap(T=>T.nodes);
-/* sub-topic constellations: stars move into their figures (constellations.js, shared with the other galaxy view) */
-const RUNS=LK_CONST.place(TOP,at);
+/* each star at its own natural spot within its arm (galaxy-layout.js, shared with the other galaxy view) */
+LK_LAYOUT.place(TOP,at);
 
 /* --- state --- */
 const sig=()=>NODES.map(n=>stage(n.s)+(fading(n.s)?"f":"")).join("");
-function snap(){NODES.forEach(n=>{n.st=stage(n.s);n.fd=fading(n.s);if(LK_CONST.DEMO){n.st=3;n.fd=false}});TOP.forEach(T=>{T.L=-1;T.nodes.forEach(n=>{if(n.st>=1)T.L=n.j});T.lit=T.nodes.filter(n=>n.st>=2).length});LK_CONST.earn(RUNS,n=>n.st,n=>n.fd)}
+function snap(){NODES.forEach(n=>{n.st=stage(n.s);n.fd=fading(n.s);if(LK_LAYOUT.forced(n)){n.st=3;n.fd=false}});TOP.forEach(T=>{T.L=-1;T.nodes.forEach(n=>{if(n.st>=1)T.L=n.j});T.lit=T.nodes.filter(n=>n.st>=2).length});TOP.forEach(T=>T.done=LK_LAYOUT.done(T))}
 
 /* --- layers the student can show or hide (remembered on this device) --- */
 const LAYERS=[["arms","Arms"],["stars","Stars"],["topics","Topics"],["names","Star names"],["spec","Spec points"]];
@@ -129,12 +129,12 @@ function nightArms(g){const r=rng(23),wid=(A,d)=>40-26*(d/A.len);g.lineCap="roun
  /* core: dense point cloud and a soft glow */
  g.save();g.filter=`blur(${18*RES}px)`;g.fillStyle=C.ink;g.globalAlpha=.22;g.beginPath();g.ellipse(CORE[0],CORE[1],70,52,-.3,0,7);g.fill();g.restore();
  for(let i=0;i<5000;i++){const a=r()*7,rr=Math.abs(gauss(r))*80,x=CORE[0]+Math.cos(a)*rr*1.2,y=CORE[1]+Math.sin(a)*rr*.85,m=Math.pow(r(),4);g.fillStyle=C.ink;g.globalAlpha=Math.min(1,(.18+.6*m)*(1.2-rr/110));g.beginPath();g.arc(x,y,.35+m*.9,0,7);g.fill()}
- TOP.forEach(T=>{if(ARMSET&&!ARMSET.has(T.i+1))return;const A=T.arm,end=armEnd(T);
-  /* faint glow band, in short chunks so it tapers */
-  g.save();g.filter=`blur(${12*RES}px)`;for(let d=0;d<A.len;d+=40){const lit=d<=end;g.strokeStyle=C.ink;g.globalAlpha=lit?.07:.03;g.lineWidth=wid(A,d+20)*1.5;g.beginPath();for(let e=d;e<=Math.min(A.len,d+40);e+=4){const [x,y]=at(A,e);e===d?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}g.restore();
+ TOP.forEach(T=>{if(ARMSET&&!ARMSET.has(T.i+1))return;const A=T.arm,end=armEnd(T),dn=T.done;
+  /* faint glow band, in short chunks so it tapers; a finished arm (every star Bright) glows at full brightness (John, 16 Dec) */
+  g.save();g.filter=`blur(${12*RES}px)`;for(let d=0;d<A.len;d+=40){const lit=d<=end;g.strokeStyle=C.ink;g.globalAlpha=dn?.07+.13*Math.min(1,d/160):lit?.07:.03;g.lineWidth=wid(A,d+20)*1.5;g.beginPath();for(let e=d;e<=Math.min(A.len,d+40);e+=4){const [x,y]=at(A,e);e===d?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}g.restore();
   /* points: more near the core, scattered wider at the edges; a few brighter ones */
   const N=Math.round(A.len*16);for(let i=0;i<N;i++){const d=A.len*Math.pow(r(),1.25),[x,y,a]=at(A,d),off=gauss(r)*wid(A,d)*.9,px=x-Math.sin(a)*off+gauss(r)*3,py=y+Math.cos(a)*off+gauss(r)*3,lit=d<=end,m=Math.pow(r(),5),fall=1-.45*d/A.len;
-   g.fillStyle=lit?C.ink:C.sepia;g.globalAlpha=Math.min(1,(lit?.3+.7*m:.2+.4*m)*fall);g.beginPath();g.arc(px,py,.3+m*(lit?1.1:.6),0,7);g.fill()}});
+   g.fillStyle=lit?C.ink:C.sepia;g.globalAlpha=Math.min(1,(lit?.3+.7*m:.2+.4*m)*fall*(dn?1+.5*Math.min(1,d/140):1));g.beginPath();g.arc(px,py,.3+m*(lit?1.1:.6)+(dn?.25:0),0,7);g.fill()}});
  g.globalAlpha=1;g.setTransform(1,0,0,1,0,0)}
 /* Gemini's plate has an empty cartouche (bottom left, about 14% across and 81% down the sheet): code letters the title into it */
 function cartoText(g){const F=getComputedStyle(document.documentElement),x=SX+SW*.141,y=SY+SH*.808;g.save();g.textAlign="center";g.fillStyle=C.ink;
@@ -230,9 +230,8 @@ function draw(){if(REF){ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);const s=W/IW
  if(BG)return;
  const z=cam.s/homeS(),k=Math.max(.9,Math.min(1.8,z*.95));
  const F=focusArm(z);
- if(SHOW.stars)LK_CONST.draw(ctx,RUNS,SC,{col:LK_CONST.FIGMODE||!NIGHT?C.ink:PAL.info,alpha:LK_CONST.FIGMODE&&NIGHT?.6:.9,w:LK_CONST.FIGMODE?1.3:2.6,k,focus:F,only:ARMSET?t=>ARMSET.has(t+1):null});
  NODES.forEach(n=>{const [x,y]=SC(n.x,n.y);n.sx=x;n.sy=y;n.vis=SHOW.stars&&(!ARMSET||ARMSET.has(n.ti+1));if(n.vis){ctx.save();if(F>=0&&n.ti!==F)ctx.globalAlpha=.45;drawStar(n,x,y,k);ctx.restore()}});
- PLACED=[];TOP.forEach(T=>{T.lab=null;if(!SHOW.topics||(ARMSET&&!ARMSET.has(T.i+1)))return;const tipn=LK_CONST.tip(T,at),[lx,ly]=SC(tipn.x,tipn.y),c=Math.cos(tipn.a),sn=Math.sin(tipn.a);
+ PLACED=[];TOP.forEach(T=>{T.lab=null;if(!SHOW.topics||(ARMSET&&!ARMSET.has(T.i+1)))return;const tipn=LK_LAYOUT.tip(T,at),[lx,ly]=SC(tipn.x,tipn.y),c=Math.cos(tipn.a),sn=Math.sin(tipn.a);
   const lines=[[T.n,`${Math.round(22*Math.min(1.25,Math.max(1,z*.8)))}px ${FONTSC}`,LAB]];if(SHOW.stars)lines.push([T.L<0?"not yet explored":`${T.lit} of ${T.nodes.length} lit`,`italic 15px ${FONT}`,C.sepia]);
   T.lab=letter(lines,lx+c*26,ly+sn*26,c>.35?"left":c<-.35?"right":"center",true)});
  NODES.forEach(n=>n.lab=null);
@@ -240,8 +239,6 @@ function draw(){if(REF){ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);const s=W/IW
   NODES.filter(n=>n.vis&&n.ti===F&&n.sx>-50&&n.sx<W+50&&n.sy>-50&&n.sy<H+50).sort((a,b)=>Math.hypot(a.sx-cx,a.sy-cy)-Math.hypot(b.sx-cx,b.sy-cy)).forEach(n=>{
    const lines=[];if(SHOW.names)lines.push([n.s.n,`italic ${fs}px ${FONT}`,LAB]);if(SHOW.spec)lines.push([n.s.pts.join(" · "),`700 ${Math.max(14,fs-2)}px ${FS.getPropertyValue("--font-body")}`,C.sepia]);
    const nx=-Math.sin(n.a),ny=Math.cos(n.a);for(const sd of[n.j%2?1:-1,n.j%2?-1:1]){const r=letter(lines,n.sx+nx*16*sd*k,n.sy+ny*16*sd*k,nx*sd>0?"left":"right");if(r){n.lab=r;break}}})}
- /* each earned figure's name, small, under it: only on the arm being looked at, like star names (every name in the ?const=all demo) */
- if(SHOW.stars&&(SHOW.names||LK_CONST.DEMO))RUNS.forEach(r=>{if(!r.fig||(ARMSET&&!ARMSET.has(r.t+1))||!(LK_CONST.DEMO||(r.earned&&r.t===F)))return;const b=LK_CONST.labelAt(r,SC);letter([[r.name,`italic ${Math.round(15*Math.min(1.2,Math.max(1,z*.7)))}px ${FONT}`,C.sepia]],b.cx,b.y1+14*k,"center",false)});
  key()}
 
 /* --- one arm at a time: star names show only for the arm being looked at (John, 16 Dec).
