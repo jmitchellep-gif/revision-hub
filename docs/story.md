@@ -86,3 +86,24 @@ Each line is one or two short sentences on a small card, skippable, never more t
 - Which premise: A, B or C?
 - Is "Picture, not physics" the right caption for the core ignition, or would you rather a different finishing image that needs no caption?
 - Intro length: three cards (as written) or one?
+
+## Poems, art, films and songs
+
+**Poems and writing (out of copyright):**
+
+| Lines | Who, where | Ties together |
+| --- | --- | --- |
+| "When I heard the learn'd astronomer… / How soon unaccountable I became tired and sick, / Till rising and gliding out I wander'd off by myself, / In the mystical moist night-air, and from time to time, / Look'd up in perfect silence at the stars." | Walt Whitman, "When I Heard the Learn'd Astronomer" (*Leaves of Grass*, 1865) | The poet says knowing spoils the stars; Feynman answers poets like this. Pair: Whitman, then Feynman |
+| "Look at the stars! look, look up at the skies! / O look at all the fire-folk sitting in the air!" | Gerard Manley Hopkins, "The Starlight Night" (1877) | Wonder at starlight |
+| "…I know that I / Am honored to be / Witness / Of so much majesty." | Sara Teasdale, "Stars" (*Flame and Shadow*, 1920) | Quiet, short |
+| "Well do I know that I am mortal, a creature of one day. But if my mind follows the winding paths of the stars, then my feet no longer rest on earth…" | Ptolemy, epigram (2nd century AD); translations vary | Knowledge lifts a person to the stars |
+| "…the sight of the stars always makes me dream…" | Vincent van Gogh, letter to Theo, July 1888 ([letter 638](https://vangoghletters.org/en/let638)) | Art and the stars |
+| "The fault, dear Brutus, is not in our stars, / But in ourselves…" | Shakespeare, *Julius Caesar*, I.2 | Effort, not fate |
+| "E quindi uscimmo a riveder le stelle." ("And then we came out to see the stars again.") | Dante, *Inferno*, last line | Shutters opening |
+| "…the love that moves the sun and the other stars." | Dante, *Paradiso*, last line | Core ignition |
+
+**Films (in copyright; short lines):** *Interstellar* (2014): "We used to look up at the sky and wonder at our place in the stars…" and "Mankind was born on Earth. It was never meant to die here." *Contact* (1997): "The universe is a pretty big place. If it's just us, seems like an awful waste of space."
+
+**Songs (titles only; even one line of lyrics needs permission in the UK):** Joni Mitchell "Woodstock" (stardust), Moby "We Are All Made of Stars", Monty Python "Galaxy Song" (real numbers to fact-check), Bowie "Space Oddity" + Chris Hadfield's ISS cover (2013), Coldplay "A Sky Full of Stars" / "Fix You", Florence + the Machine "Cosmic Love". Could be a "Soundtrack" list linking to official videos.
+
+Picks: Whitman then Feynman as a two-card opening; Ptolemy as the most surprising; Dante's "to see the stars again" for the shutters.
