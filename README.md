@@ -1,5 +1,7 @@
 # Revision hub
 
+**Start with [HANDOVER.md](HANDOVER.md)**: the current overview, decisions, status and plans (16 Dec 2026). Some of this README describes an older mock-up.
+
 A GCSE physics revision hub for Pearson Edexcel International GCSE Physics (4PH1), Double Award. The live hub is a Google Apps Script web app on a Google Sheet. For now, its code history is kept on the teacher's own computer, not in this repository.
 
 This repository holds the design mock-ups. They use made-up student data only.
