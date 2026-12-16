@@ -47,10 +47,10 @@ mcq("S52-01", "P7.4", 1, "Which statement describes radioactive decay?",
     "Radioactive decay: unstable nuclei emit radiation at random. We can't say when any one nucleus will decay.", ["random", "unstable nucleus"])
 
 mcq("S52-02", "P7.4", 1, "Alpha, beta and gamma are ionising radiations. What does ionising mean?",
-    [o("It knocks electrons out of atoms, forming ions.", True),
-     o("It splits nuclei into two smaller nuclei.", why="That is fission. Ionising radiation knocks electrons out of atoms."),
+    [o("It knocks electrons out of atoms.", True),
+     o("It splits atoms into smaller atoms.", why="Splitting happens to nuclei, in fission. Ionising radiation knocks electrons out of atoms."),
      o("It makes stable nuclei become radioactive.", why="Alpha, beta and gamma don't make things radioactive. They knock electrons out of atoms."),
-     o("It adds neutrons to nuclei, forming isotopes.", why="The nucleus is not changed. Electrons are knocked out.")],
+     o("It adds neutrons to nuclei.", why="The nucleus is not changed. Electrons are knocked out of the atom.")],
     "Ionising radiation knocks electrons out of atoms, turning them into ions.", ["ionising", "ion", "electron"])
 
 multi("S52-03", "P7.4", 1, "Which of these can be emitted by an unstable nucleus in radioactive decay? Choose all that apply.",
@@ -108,13 +108,13 @@ cols("S52-09", "P7.5", 2, "How strongly does each type of radiation ionise? Choo
      "The more strongly a radiation ionises, the less penetrating it is: alpha most ionising, gamma least.", ["ionising"])
 
 mcq("S52-10", "P7.5", 3,
-    "A detector near a source reads: no absorber 240, paper 238, 5 mm aluminium 30, 2 cm lead 28 counts per minute. Background is 28 counts per minute. What does the source emit?",
+    "A detector near a source reads: no absorber 240, paper 238, 5 mm aluminium 28, 2 cm lead 28 counts per minute. Background is 28 counts per minute. What does the source emit?",
     [o("Beta only", True),
      o("Alpha only", why="Paper made almost no difference, so there is no alpha."),
-     o("Gamma only", why="With aluminium the count fell to about background, so there is no gamma."),
+     o("Gamma only", why="With aluminium the count fell to background, so there is no gamma."),
      o("Alpha and gamma", why="Paper changed nothing (no alpha) and aluminium brought the count to background (no gamma)."),
-     o("Beta and gamma", why="The aluminium count (30) is background (28) within random variation, so there is no gamma.")],
-    "Work through each absorber: paper made no difference (no alpha); aluminium stopped almost everything (beta); what got through was just background (no gamma).",
+     o("Beta and gamma", why="Aluminium already brought the count down to background (28), and lead made no further difference, so there is no gamma.")],
+    "Work through each absorber: paper made no difference (no alpha); aluminium stopped almost everything (beta); with aluminium and with lead the count was just background (no gamma).",
     ["penetrating", "background radiation"])
 
 typed("S52-11", "P7.5", 1, "An alpha particle is the same as the nucleus of which element?", "One word",
@@ -131,8 +131,10 @@ typed("S52-12", "P7.5", 1, "Which of alpha, beta and gamma is an electromagnetic
 
 spot("S52-13", "P7.5", 2, "A student describes alpha particles.",
      ["Alpha particles are helium atoms.", "They have a charge of +2.", "They are strongly ionising.", "So they are stopped by a sheet of paper."], 0,
-     [o("Alpha particles are helium nuclei.", True), o("Alpha particles are hydrogen nuclei.", why="Alpha has 2 protons, like helium."),
-      o("Alpha particles are fast electrons.", why="That is beta."), o("Alpha particles are lithium nuclei.", why="Alpha has 2 protons, so it is helium.")],
+     [o("Alpha particles are helium nuclei.", True),
+      o("Alpha particles are helium ions with one electron.", why="An alpha particle has no electrons at all. It is a helium nucleus, with charge +2."),
+      o("Alpha particles are hydrogen nuclei.", why="A hydrogen nucleus is one proton. Alpha has 2 protons and 2 neutrons, like a helium nucleus."),
+      o("Alpha particles are hydrogen atoms.", why="Alpha has 2 protons, so it is helium, and it has no electrons, so it is a nucleus, not an atom.")],
      "Alpha particles are helium NUCLEI: no electrons. 'Helium atom' doesn't get the mark.", ["alpha particle", "helium nucleus"])
 
 mcq("S52-14", "P7.5", 2, "Alpha particles travel only a few centimetres in air. Why?",
@@ -149,9 +151,9 @@ mcq("S52-15", "P7.6", 1, "In the penetration practical, why is the count rate me
      o("To check the absorbers, so the test is fair", why="No absorber or source is used for this reading: it is background.")],
     "Measure background first, with the source far away, then subtract it from every reading.", ["background radiation", "count rate"])
 
-numeric("S52-16", "P7.6", 1, "With a sheet of {mat} between a source and the detector, the count rate is {R} counts per minute. Background is {B} counts per minute. What is the corrected count rate?",
+numeric("S52-16", "P7.6", 1, "With {mat} between a source and the detector, the count rate is {R} counts per minute. Background is {B} counts per minute. What is the corrected count rate?",
         "counts per minute",
-        [{"mat": m, "R": r, "B": b, "answer": r - b} for m, r, b in [("paper", 180, 20), ("aluminium", 95, 25), ("paper", 312, 18), ("lead", 41, 23), ("aluminium", 260, 30), ("paper", 150, 22)]],
+        [{"mat": m, "R": r, "B": b, "answer": r - b} for m, r, b in [("a sheet of paper", 180, 20), ("3 mm of aluminium", 95, 25), ("a sheet of paper", 312, 18), ("2 cm of lead", 41, 23), ("1 mm of aluminium", 260, 30), ("a sheet of paper", 150, 22)]],
         "Corrected count rate = reading − background.", ["background radiation", "count rate"], wrong_from=["R+B", "B-R"])
 
 cols("S52-17", "P7.6", 2, "A student puts different absorbers between a source and a detector and records the count rate each time. Choose one answer in each column.",
@@ -165,23 +167,23 @@ cols("S52-17", "P7.6", 2, "A student puts different absorbers between a source a
      ["independent variable", "dependent variable", "control variable"])
 
 mcq("S52-18", "P7.6", 1, "Which is a sensible way to handle a radioactive source in the practical?",
-    [o("Hold it with tongs, away from your body.", True),
-     o("Hold it in gloved hands, close to your body.", why="Gloves don't stop gamma or beta. Use tongs and keep it at a distance."),
+    [o("Use tongs, and keep it at arm's length.", True),
+     o("Hold it in gloved hands, and only briefly.", why="Gloves don't stop beta or gamma, and your hands would be very close to it. Use tongs, at arm's length."),
      o("Wear a lab coat, then hold it by hand.", why="A lab coat doesn't block the radiation. Use tongs."),
      o("Keep it in your pocket between readings.", why="Keep it in its lead-lined box, away from people, between readings.")],
     "Tongs, distance and short handling time keep the dose low. Return the source to its box straight away.", ["safety", "distance"])
 
-spot("S52-19", "P7.6", 2, "A student interprets their results.",
-     ["With no absorber: 180 counts per minute.", "With paper: 178 counts per minute.",
-      "Paper made no difference, so the source emits alpha."], 2,
-     [o("Paper made no difference, so the source does not emit alpha.", True),
-      o("Paper made no difference, so the source emits only alpha.", why="Paper stops alpha: no change means there was no alpha."),
-      o("Paper made no difference, so the paper was too thin.", why="Any sheet of paper stops alpha. No change means no alpha."),
-      o("Paper made no difference, so the source emits alpha and beta.", why="Paper stops alpha, so no change means no alpha.")],
-     "Paper stops alpha. If adding paper doesn't lower the count, there was no alpha.", ["penetrating", "alpha"])
+spot("S52-19", "P7.6", 2, "A student interprets their results. Background is 30 counts per minute.",
+     ["With 5 mm aluminium: 31 counts per minute.", "With 2 cm lead: 30 counts per minute.",
+      "Lead made no difference, so the source emits gamma."], 2,
+     [o("Lead made no difference, so the source does not emit gamma.", True),
+      o("Lead made no difference, so the source does not emit beta.", why="Aluminium stops beta before the lead is added, so the lead reading tells you nothing about beta."),
+      o("Lead made no difference, so the source emits only gamma.", why="Gamma would get through the aluminium. Both readings are just background, so there is no gamma."),
+      o("Lead made no difference, so the source emits only beta.", why="These readings only show that nothing gets through aluminium. Without a reading with paper you can't rule out alpha.")],
+     "With aluminium the count is already at background, so nothing gets through: there is no gamma. Lead can't lower it any further.", ["penetrating", "gamma", "background radiation"])
 
 mcq("S52-20", "P7.5", 2, "Which list puts the radiations in order from most to least penetrating?",
-    [o("Gamma, beta, alpha", True), o("Alpha, beta, gamma", why="That is the order of ionising power. Penetration is the reverse."),
+    [o("Gamma, beta, alpha", True), o("Beta, alpha, gamma", why="Gamma is the most penetrating, and alpha the least."),
      o("Beta, gamma, alpha", why="Gamma penetrates further than beta."), o("Gamma, alpha, beta", why="Alpha is the least penetrating.")],
     "Most penetrating: gamma, then beta, then alpha. Ionising power runs the opposite way.", ["penetrating"])
 
@@ -190,7 +192,7 @@ twotier("S52-21", "P7.5", 2, "Beta particles are more penetrating than alpha par
         [o("Alpha", True), o("Beta", why="Alpha ionises more strongly; that's why it is stopped so quickly.")],
         "Why?",
         [o("A strong ioniser loses its energy quickly, so it doesn't get far.", True, sup="Alpha"),
-         o("Alpha has a bigger charge and mass, so it hits more atoms.", why="Partly true, but the link to penetration is the point: strong ionisers stop quickly.", sup="Alpha"),
+         o("Alpha moves faster, so it meets more atoms each second.", why="Alpha is slower than beta. It ionises strongly because of its +2 charge, so it loses its energy quickly.", sup="Alpha"),
          o("The more penetrating radiation must ionise more on its way through.", why="It's the other way round: weak ionisers keep their energy and go further.", sup="Beta"),
          o("Beta is faster, so it knocks off more electrons.", why="Speed alone doesn't make it ionise more. Alpha ionises far more strongly.", sup="Beta")],
         "Strong ionisers lose energy fast, so they don't penetrate far. Alpha: most ionising, least penetrating.", ["ionising", "penetrating"])
@@ -238,7 +240,7 @@ typed("S53-07", "P7.7", 1, "Which type of radiation leaves both the mass number 
 
 ALPHA = [(238, 92, "U", "Th"), (226, 88, "Ra", "Rn"), (210, 84, "Po", "Pb"), (241, 95, "Am", "Np"), (230, 90, "Th", "Ra"), (239, 94, "Pu", "U")]
 BETA = [(14, 6, "C", "N"), (90, 38, "Sr", "Y"), (131, 53, "I", "Xe"), (137, 55, "Cs", "Ba"), (60, 27, "Co", "Ni"), (40, 19, "K", "Ca")]
-AB = [(238, 92, "U", "Pa"), (226, 88, "Ra", "Fr"), (232, 90, "Th", "Ac"), (222, 86, "Rn", "At")]
+AB = [(238, 92, "U", "Pa"), (232, 90, "Th", "Ac"), (237, 93, "Np", "U"), (235, 92, "U", "Pa")]   # real chains: Th-234, Ra-228, Pa-233, Th-231 are beta emitters
 add(id="S53-08a", star="S53", spec="P7.8", type="nuclide", level=1, band="alpha decay",
     stem="[[{A}|{Z}|{X}]] → ? + [[4|2|α]]. Complete the symbol for the new nucleus.", symbol="{Y}",
     variants=[{"A": a, "Z": z, "X": x, "Y": y, "answer": {"A": a - 4, "Z": z - 2},
@@ -249,7 +251,7 @@ add(id="S53-08a", star="S53", spec="P7.8", type="nuclide", level=1, band="alpha 
 add(id="S53-08b", star="S53", spec="P7.8", type="nuclide", level=2, band="beta decay",
     stem="[[{A}|{Z}|{X}]] → ? + [[0|−1|β]]. Complete the symbol for the new nucleus.", symbol="{Y}",
     variants=[{"A": a, "Z": z, "X": x, "Y": y, "answer": {"A": a, "Z": z + 1},
-               "common": [{"A": a, "Z": z - 1, "why": "The beta particle's −1 must be balanced: Z = new atomic number − 1, so the new one is one MORE."},
+               "common": [{"A": a, "Z": z - 1, "why": "The bottom numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."},
                           {"A": a - 1, "Z": z + 1, "why": "A beta particle has mass number 0, so the top number doesn't change."}]} for a, z, x, y in BETA],
     feedback="The beta particle is [[0|−1|β]]. To balance the bottom numbers the new nucleus has one more proton.", key_terms=["nuclear equation", "beta decay"])
 add(id="S53-08c", star="S53", spec="P7.8", type="nuclide", level=3, band="alpha then beta",
@@ -271,22 +273,28 @@ numeric("S53-10", "P7.8", 3, "[[{A}|{Z}|{X}]] decays to [[{B}|{W}|{Y}]] by emitt
         "Each alpha takes 4 off the mass number: (difference in mass number) ÷ 4. Check: the atomic number falls by 2 each time.",
         ["alpha decay", "nuclear equation"], wrong_from=["A-B", "(Z-W)"])
 
-mcq("S53-11", "P7.8", 2, "[[{A}|{Z}|{X}]] → [[{A}|{Z1}|{Y}]] + particle P. What is particle P?",
-    [o("[[0|−1|β]]", True), o("[[4|2|α]]", why="The mass number didn't change, so it can't be alpha."),
-     o("[[1|0|n]]", why="A neutron would lower the mass number by 1."), o("[[0|1|β]]", why="The bottom numbers must balance: Z = (Z + 1) + (−1). The beta particle is −1.")],
-    "Balance the bottom numbers: the particle must have mass number 0 and atomic number −1, a beta particle.", ["nuclear equation", "beta decay"],
+mcq("S53-11", "P7.8", 2, "[[{A}|{Z}|{X}]] → [[{A}|{Z1}|{Y}]] + particle P. What are the mass number and atomic number of particle P?",
+    [o("Mass number 0, atomic number −1", True),
+     o("Mass number 0, atomic number +1", why="The bottom numbers must balance. The new nucleus has 1 more, so P must have −1."),
+     o("Mass number −1, atomic number 0", why="The top numbers already balance, so P has mass number 0. The −1 belongs at the bottom."),
+     o("Mass number 1, atomic number 0", why="That is a neutron. The mass number didn't change, so P has mass number 0.")],
+    "Balance each row. Top: nothing is lost, so P has mass number 0. Bottom: the new nucleus has 1 more, so P has atomic number −1. P is a beta particle, [[0|−1|β]].", ["nuclear equation", "beta decay"],
     variants=[{"A": a, "Z": z, "X": x, "Z1": z + 1, "Y": y} for a, z, x, y in BETA])
 
 spot("S53-12", "P7.8", 2, "A student checks whether [[226|88|Ra]] → [[222|86|Rn]] + [[4|2|α]] balances.",
      ["Top numbers: 226 = 222 + 4", "Bottom numbers: 88 = 86 + 4", "So the equation does not balance."], 1,
-     [o("Bottom numbers: 88 = 86 + 2", True), o("Bottom numbers: 88 = 86 − 2", why="Add the alpha's atomic number, 2. Don't take it away."),
-      o("Bottom numbers: 88 = 84 + 4", why="The radon number is 86, as given."), o("Bottom numbers: 88 = 90 − 2", why="The radon number is 86, and the alpha's 2 is added.")],
+     [o("Bottom numbers: 88 = 86 + 2", True),
+      o("Bottom numbers: 88 = 84 + 4", why="The alpha's atomic number is 2, not 4 (4 is its mass number). Radon's 86 was right."),
+      o("Bottom numbers: 88 = 90 − 2", why="Both products are on the right, so the alpha's 2 is added to radon's 86, not taken away."),
+      o("Bottom numbers: 88 = 90 − 4", why="Radon is 86, as given, and the alpha's atomic number (2) is added to it.")],
      "An alpha particle is [[4|2|α]]: 4 on top, 2 at the bottom. Both rows balance.", ["nuclear equation", "alpha particle"], carried=[2])
 
 spot("S53-13", "P7.8", 2, "A student writes the equation for the beta decay of strontium-90.",
-     ["Strontium-90 decays by beta emission.", "[[90|38|Sr]] → [[90|39|Y]] + [[0|1|β]]", "Bottom numbers: 38 = 39 + 1"], 1,
-     [o("[[90|38|Sr]] → [[90|39|Y]] + [[0|−1|β]]", True), o("[[90|38|Sr]] → [[90|37|Y]] + [[0|1|β]]", why="Beta decay raises the atomic number, and the beta particle is −1."),
-      o("[[90|38|Sr]] → [[86|36|Kr]] + [[4|2|α]]", why="The line above says beta emission, so the particle must be a beta particle."), o("[[90|38|Sr]] → [[90|38|Y]] + [[0|0|β]]", why="A beta particle is an electron, charge −1.")],
+     ["Strontium-90 decays by beta emission.", "[[90|38|Sr]] → [[90|39|Y]] + [[0|1|β]]", "Bottom numbers: 39 + 1 = 40, which is not 38."], 1,
+     [o("[[90|38|Sr]] → [[90|39|Y]] + [[0|−1|β]]", True),
+      o("[[90|38|Sr]] → [[90|39|Y]] + [[−1|0|β]]", why="Mass number goes on top: a beta particle is 0 on top and −1 at the bottom."),
+      o("[[90|38|Sr]] → [[90|37|Y]] + [[0|−1|β]]", why="Beta decay raises the atomic number by 1: 38 = 39 + (−1), so yttrium is 39."),
+      o("[[90|38|Sr]] → [[90|37|Y]] + [[−1|0|β]]", why="Yttrium is 39 (beta raises the atomic number), and a beta particle is 0 on top, −1 at the bottom.")],
      "The beta particle is [[0|−1|β]]. Without the minus sign the equation can't balance, and it loses the marks.", ["nuclear equation", "beta particle"], carried=[2])
 
 add(id="S53-14", star="S53", spec="P7.8", type="nuclide", level=1, stem="Complete the symbol for an alpha particle.", symbol="α",
@@ -299,10 +307,12 @@ add(id="S53-16", star="S53", spec="P7.8", type="nuclide", level=1, stem="Complet
     variants=[{"answer": {"A": 1, "Z": 0}, "common": [{"A": 0, "Z": 1, "why": "Mass number 1 on top; a neutron has no charge, so 0 at the bottom."}, {"A": 1, "Z": 1, "why": "That's a proton. A neutron has no charge: 0 at the bottom."}]}],
     feedback="Neutron: [[1|0|n]].", key_terms=["neutron"])
 
-cols("S53-17", "P7.8", 1, "In a balanced nuclear equation, which numbers must add up to the same total on both sides? Choose one answer in each column.",
-     [("Mass numbers (top)", [o("Must balance", True), o("Need not balance", why="Nucleons are not created or destroyed, so the top numbers balance.")]),
-      ("Atomic numbers (bottom)", [o("Must balance", True), o("Need not balance", why="Charge is conserved, so the bottom numbers balance too.")])],
-     "Top numbers (mass) balance, and bottom numbers (atomic, i.e. charge) balance.", ["nuclear equation"])
+multi("S53-17", "P7.8", 2, "Which totals are the same on both sides of every balanced nuclear equation? Choose all that apply.",
+      [o("Total mass number", True), o("Total atomic number", True),
+       o("Total neutron number", why="In beta decay a neutron turns into a proton, so the number of neutrons falls by 1."),
+       o("Total number of protons", why="In beta decay a neutron turns into a proton, so there is one more proton after. The atomic numbers still balance because the beta particle counts as −1."),
+       o("Total number of particles", why="In alpha decay one nucleus becomes two particles, so the number of particles goes up.")],
+      "The top numbers (mass numbers) balance and the bottom numbers (atomic numbers) balance. The beta particle's −1 is what makes the bottom row balance in beta decay.", ["nuclear equation"])
 
 typed("S53-18", "P7.7", 2, "A nucleus emits a particle. Its mass number goes down by 4 and its atomic number goes down by 2. Name the particle.", "One or two words",
       ["alpha", "alpha particle", "alpha particles", "α", "helium nucleus", "alfa", "alfa particle"], ["beta", "beta particle", "neutron", "gamma"],
@@ -313,28 +323,29 @@ typed("S53-18", "P7.7", 2, "A nucleus emits a particle. Its mass number goes dow
 # =====================================================================
 # S54 Detection and background radiation (P7.9 detectors, P7.10 background sources)
 # =====================================================================
-typed("S54-01", "P7.9", 1, "Name a detector that measures the count rate from a radioactive source.", "Up to three words",
-      ["geiger muller tube", "geiger-muller tube", "geiger-müller tube", "gm tube", "geiger counter", "geiger tube", "geiger muller counter", "gm counter", "geiger"],
+typed("S54-01", "P7.9", 1, "Name a detector that measures the count rate from a radioactive source.", "Up to five words",
+      ["geiger muller tube", "geiger-muller tube", "geiger-müller tube", "gm tube", "geiger counter", "geiger tube", "geiger muller counter", "gm counter", "geiger",
+       "geiger muller tube and counter", "gm tube and counter", "geiger muller counter and tube", "geiger muller detector", "gm detector", "geiger tube and counter"],
       ["radiation detector", "photographic film", "film"],
-      ["Geiger-Müller tube", "GM tube", "geiger counter", "giger counter", "Geiger Muller tube"], ["radiation detector", "film", "thermometer", "ammeter"],
+      ["Geiger-Müller tube", "GM tube", "geiger counter", "giger counter", "Geiger Muller tube", "Geiger-Müller tube and counter", "GM detector", "Geiger-Müller detector"], ["radiation detector", "film", "thermometer", "ammeter"],
       "A Geiger-Müller (GM) tube connected to a counter gives a count rate.", ["Geiger-Müller tube", "count rate"],
       rw={"radiation detector": "Name the detector: a Geiger-Müller tube.", "photographic film": "Film detects radiation but doesn't give a count rate.", "film": "Film detects radiation but doesn't give a count rate."})
 
 typed("S54-02", "P7.9", 1, "Apart from a Geiger-Müller tube, name one other way of detecting ionising radiation.", "One or two words",
-      ["photographic film", "film", "photographic plate", "x-ray film", "film badge"], ["geiger counter", "gm tube", "thermometer"],
-      ["photographic film", "Film", "photographic flim", "film badge"], ["geiger counter", "thermometer", "camera", "microscope"],
-      "Photographic film darkens when ionising radiation hits it.", ["photographic film"],
+      ["photographic film", "film", "photographic plate", "x-ray film", "film badge", "cloud chamber", "spark counter", "spark chamber"], ["geiger counter", "gm tube", "thermometer"],
+      ["photographic film", "Film", "photographic flim", "film badge", "cloud chamber", "spark counter"], ["geiger counter", "thermometer", "camera", "microscope"],
+      "Photographic film darkens when ionising radiation hits it. This is the one the course names; a cloud chamber or spark counter also detects it.", ["photographic film"],
       rw={"geiger counter": "That is a Geiger-Müller tube. The other detector in the course is photographic film.", "gm tube": "That is a Geiger-Müller tube. The other detector in the course is photographic film."})
 
 mcq("S54-03", "P7.9", 1, "How does photographic film show that it has been exposed to ionising radiation?",
-    [o("It goes darker.", True), o("It goes lighter.", why="Radiation darkens the film."), o("It starts to glow.", why="Film darkens; it doesn't glow."), o("It gets warmer.", why="The change you see is the film darkening.")],
+    [o("It goes darker.", True), o("It turns blue.", why="Film doesn't change colour. It darkens where radiation has hit it."), o("It starts to glow.", why="Film darkens; it doesn't glow."), o("It gets warmer.", why="The change you see is the film darkening.")],
     "The more radiation reaches photographic film, the darker it gets once developed.", ["photographic film"])
 
 mcq("S54-04", "P7.9", 2, "People who work with radiation wear a film badge. What is it for?",
-    [o("To record the dose of radiation each worker receives", True), o("To block radiation before it can reach the body", why="The badge detects radiation; it doesn't block it."),
-     o("To stop radioactive dust getting on their clothes", why="The badge measures exposure. It doesn't prevent contamination."),
-     o("To show which sources in the lab are leaking", why="It records the worker's dose, not where it came from.")],
-    "The film darkens with exposure, so it records each worker's dose over time.", ["photographic film", "dose"])
+    [o("To record the dose of radiation the wearer receives", True), o("To block radiation before it can reach the body", why="The badge detects radiation; it doesn't block it."),
+     o("To measure the activity of the sources they use", why="It records the dose reaching the wearer, not the activity of a source."),
+     o("To show which sources in the lab are leaking", why="It records the wearer's dose, not where it came from.")],
+    "The film darkens with exposure, so it records the dose each wearer has received over time.", ["photographic film", "dose"])
 
 multi("S54-05", "P7.10", 1, "Which of these are sources of background radiation? Choose all that apply.",
       [o("Radon gas from rocks", True), o("Cosmic rays", True), o("Food and drink", True), o("Medical X-rays", True),
@@ -347,7 +358,7 @@ FB54 = "Corrected count rate = reading − background, with both in counts per m
 numeric("S54-06a", "P7.10", 1, "A detector reads {R} counts per minute near a source. The background count rate is {B} counts per minute. What is the corrected count rate?",
         "counts per minute", [{"R": r, "B": b, "answer": r - b} for r, b in [(150, 20), (96, 24), (230, 30), (184, 17)]],
         FB54, ["background radiation", "count rate"], wrong_from=["R + B"])
-numeric("S54-06b", "P7.10", 2, "A detector reads {R} counts per minute near a source. With the source removed, it counts {Bn} counts in 5 minutes. What is the corrected count rate?",
+numeric("S54-06b", "P7.10", 2, "A detector reads {R} counts per minute near a source. With the source removed, it records {Bn} counts in 5 minutes. What is the corrected count rate?",
         "counts per minute", [{"R": r, "Bn": bn, "answer": r - bn / 5} for r, bn in [(150, 120), (86, 100), (310, 150), (212, 110)]],
         FB54 + " Background rate = counts ÷ time in minutes.", ["background radiation", "count rate"], wrong_from=["R - Bn"])
 numeric("S54-06c", "P7.10", 3, "A detector reads {R} counts per minute near a source. The background count rate is {Bs} counts per second. What is the corrected count rate in counts per minute?",
@@ -356,11 +367,11 @@ numeric("S54-06c", "P7.10", 3, "A detector reads {R} counts per minute near a so
 
 mcq("S54-07", "P7.10", 2, "Why does an airline pilot receive more background radiation than someone on the ground?",
     [o("There is less atmosphere above to absorb cosmic rays.", True), o("There is more radon gas high in the air.", why="Radon comes from rocks and stays near the ground."),
-     o("The plane's engines give out ionising radiation.", why="Jet engines aren't radioactive."), o("The plane's radio gives out ionising radiation.", why="Radio waves are not ionising.")],
+     o("The plane's engines give out ionising radiation.", why="Jet engines aren't radioactive."), o("The Sun's visible light is brighter higher up.", why="Visible light isn't ionising. The extra dose is from cosmic rays.")],
     "Higher up, less air shields you from cosmic rays.", ["cosmic rays", "background radiation"])
 
 twotier("S54-08", "P7.10", 2, "A student measures background in the lab on two days: 22 and 27 counts per minute.",
-        "Is the detector faulty?",
+        "Do these readings show that the detector is faulty?",
         [o("No", True), o("Yes", why="Background varies, so a small difference is expected.")],
         "Why?",
         [o("Background varies because decay is random.", True, sup="No"),
@@ -382,15 +393,16 @@ spot("S54-10", "P7.10", 1, "A student corrects a reading for background.",
      "Corrected = reading − background. A negative count rate is a sign something has gone wrong.", ["background radiation"], carried=[3])
 
 mcq("S54-11", "P7.10", 2, "Where does most of the background radiation that people receive come from?",
-    [o("Natural sources, mainly radon gas", True), o("Nuclear power stations and their waste", why="Their contribution is tiny."),
-     o("Fallout from past nuclear weapons tests", why="Fallout adds only a very small amount today."), o("Mobile phone masts and Wi-Fi routers", why="These are not ionising.")],
+    [o("Natural sources, mainly radon gas", True), o("Natural sources, mainly cosmic rays", why="Cosmic rays are natural, but radon gas from rocks gives a bigger share."),
+     o("Natural sources, mainly food and drink", why="Food and drink add a little. Radon gas from rocks gives a bigger share."),
+     o("Man-made sources, mainly nuclear power", why="Nuclear power adds only a tiny amount. Most background is natural.")],
     "Most background radiation is natural, mainly radon gas from rocks.", ["background radiation", "radon"])
 
 mcq("S54-12", "P7.10", 2, "Why should background be measured over several minutes rather than for 10 seconds?",
     [o("Decay is random, so a longer count gives a better average.", True),
      o("The detector needs several minutes to warm up before counting.", why="A longer count averages out random variation."),
      o("Background radiation only starts after a few minutes.", why="Background is always there, but it varies randomly."),
-     o("A short count would also include the source's radiation.", why="The source is removed for this reading. The point is averaging random counts.")],
+     o("A longer count raises the background, so it is easier to measure.", why="Background stays the same on average. Counting for longer averages out the random variation.")],
     "Because decay is random, counting for longer smooths out the variation.", ["random", "background radiation"])
 
 twotier("S54-13", "P7.9", 2, "A Geiger-Müller tube is used to compare two sources.",
@@ -398,20 +410,20 @@ twotier("S54-13", "P7.9", 2, "A Geiger-Müller tube is used to compare two sourc
         [o("No", True), o("Yes", why="The tube only catches some of the radiation, so the count rate is lower than the activity.")],
         "Why?",
         [o("Radiation spreads out, so only some enters the tube.", True, sup="No"),
-         o("The tube adds background to the reading.", why="True, but the main reason is that most radiation misses the tube.", sup="No"),
+         o("The tube counts each decay twice.", why="Each particle that enters makes one count. The count rate is lower because most of the radiation misses the tube.", sup="No"),
          o("Every decay produces one count in the tube.", why="Most of the radiation never reaches the tube.", sup="Yes"),
          o("Count rate and activity are both measured in Bq.", why="Count rate is counts per second, not Bq. They are different things.", sup="Yes")],
         "Activity is decays per second (Bq). A detector only records the radiation that reaches it, so its count rate is lower.", ["activity", "count rate"])
 
 mcq("S54-14", "P7.10", 1, "What is background radiation?",
     [o("Ionising radiation that is around us all the time", True), o("Radiation from the source being tested", why="That's the reading you correct; background is everything else."),
-     o("Radiation that only exists near nuclear power stations", why="It is everywhere, mostly from natural sources."), o("Radiation left over from earlier experiments", why="It comes mainly from natural sources like rocks and space.")],
+     o("Radiation given off only by man-made sources", why="Most background is natural: radon from rocks, cosmic rays, food."), o("Radiation that reaches us from space", why="Cosmic rays are only one part. Background also comes from rocks, food and medical uses.")],
     "Background radiation is the low level of ionising radiation always present, from natural and man-made sources.", ["background radiation"])
 
 spot("S54-15", "P7.9", 2, "A student plans how to measure background.",
-     ["Set up the Geiger-Müller tube and counter.", "Put the source 5 cm from the tube.", "Count for 5 minutes.", "Divide by 5 to get the background count per minute."], 1,
+     ["Set up the Geiger-Müller tube and counter.", "Put the source 5 cm from the tube.", "Count for 5 minutes.", "Divide by 5 to get the background count rate in counts per minute."], 1,
      [o("Remove the source from the room.", True), o("Put the source 50 cm from the tube.", why="It still adds counts. Background is measured with the source removed."),
-      o("Put a sheet of paper over the source.", why="Beta and gamma still get through. Remove the source."), o("Put the source behind the tube.", why="Radiation goes in all directions. Remove the source.")],
+      o("Put a sheet of paper over the source.", why="Beta and gamma still get through. Remove the source."), o("Put the tube and source in a lead box.", why="Lead would block the background as well. Remove the source and leave the tube in the open.")],
      "Background must be measured with the source removed, not just moved.", ["background radiation"])
 
 numeric("S54-16", "P7.10", 2, "A detector records {n} counts in {m} minutes with no source present. What is the background count rate?", "counts per minute",
@@ -429,7 +441,7 @@ cols("S56-01", "P7.14", 2, "A radioactive tracer is injected into a patient and 
      ["tracer", "half-life", "gamma"])
 
 cols("S56-02", "P7.14", 2, "A smoke detector contains a radioactive source. Choose one answer in each column.",
-     [("Radiation", [o("Alpha", True), o("Beta", why="Smoke must be able to stop the radiation: alpha is stopped easily and ionises the air strongly."), o("Gamma", why="Gamma passes through smoke, and would escape the detector.")]),
+     [("Radiation", [o("Alpha", True), o("Beta", why="Beta ionises the air only weakly and passes through smoke, so smoke would barely change the current."), o("Gamma", why="Gamma passes through smoke, and would escape the detector.")]),
       ("Half-life", HL(2, ["The detector would stop working almost at once.", "It would need a new source every day.", ""]))],
      "Smoke detector: alpha ionises the air strongly and is stopped by smoke. A long half-life means it lasts for years.", ["smoke detector", "alpha", "half-life"])
 
@@ -440,22 +452,25 @@ cols("S56-03", "P7.14", 2, "A source is used to check the thickness of paper in 
 
 cols("S56-04", "P7.14", 2, "Gamma rays are used to sterilise medical equipment sealed in plastic bags. Choose one answer in each column.",
      [("Why gamma?", [o("It passes through the packaging", True), o("It is strongly ionising", why="Gamma is weakly ionising. It is chosen because it gets through the packaging."),
-                      o("It makes the equipment radioactive", why="Irradiation doesn't make things radioactive.")]),
-      ("What it does", [o("Kills bacteria", True), o("Removes dirt", why="It kills microbes; it doesn't clean."), o("Melts the plastic", why="It passes through without melting it.")])],
+                      o("It is not harmful to people", why="Gamma is harmful, so it is used behind thick shielding. It is chosen because it gets through the packaging.")]),
+      ("What it does", [o("Kills bacteria", True), o("Makes bacteria radioactive", why="Irradiation doesn't make anything radioactive. The gamma rays kill the bacteria."),
+                        o("Stops bacteria growing for a day", why="The bacteria are killed, and the sealed bag keeps the equipment sterile until it is opened.")])],
      "Gamma passes through the sealed bag and kills bacteria, so the equipment stays sterile until opened.", ["sterilising", "gamma"])
 
-mcq("S56-05", "P7.14", 2, "In a paper-thickness gauge using beta radiation, the count rate suddenly rises. What has happened to the paper?",
-    [o("It has become thinner.", True), o("It has become thicker.", why="Thicker paper absorbs more, so the count rate would fall."),
-     o("It has stayed the same thickness.", why="The count rate only rises if less beta is absorbed."), o("It has stopped moving.", why="Speed doesn't change how much beta is absorbed.")],
+mcq("S56-05", "P7.14", 2, "In a paper-thickness gauge using beta radiation, the count rate suddenly rises. What is the most likely cause?",
+    [o("The paper has become thinner.", True), o("The paper has stopped moving.", why="Speed doesn't change how much beta the paper absorbs."),
+     o("The detector has moved further away.", why="Further from the source, less beta reaches the detector, so the count rate would fall."),
+     o("The source was swapped for an alpha source.", why="Paper stops alpha, so the count rate would fall to background.")],
     "Thinner paper absorbs less beta, so more reaches the detector.", ["thickness gauge", "beta"])
 
 mcq("S56-06", "P7.14", 2, "Carbon dating finds the age of something that was once alive by measuring…",
-    [o("the activity of its carbon-14", True), o("the mass of its carbon-12", why="Carbon-12 is stable. It is the decay of carbon-14 that tells the age."),
-     o("the carbon-14 it has gained since death", why="After death it gains no more carbon-14; it only decays."), o("the change in its carbon-14 half-life", why="The half-life never changes.")],
+    [o("the activity of its carbon-14", True), o("the activity of its carbon-12", why="Carbon-12 is stable, so it has no activity. It is the decay of carbon-14 that tells the age."),
+     o("the mass of its carbon-12", why="Carbon-12 is stable, so its amount doesn't change after death. Carbon-14 decays, which tells the age."),
+     o("the half-life of its carbon-14", why="Every carbon-14 nucleus has the same half-life, so it can't tell the age. The activity left does.")],
     "Living things take in carbon-14. After death it decays with a 5730-year half-life, so the activity left gives the age.", ["carbon dating", "half-life"])
 
 mcq("S56-07", "P7.14", 3, "Gamma rays from outside the body are used to treat a deep tumour. Why gamma?",
-    [o("It can pass through the body to reach the tumour.", True), o("It is the most strongly ionising radiation.", why="Gamma is the least ionising; it is chosen because it penetrates."),
+    [o("It is the most penetrating radiation.", True), o("It is the most strongly ionising radiation.", why="Gamma is the least ionising; it is chosen because it penetrates."),
      o("It has the longest half-life of the three radiations.", why="Half-life belongs to an isotope, not to a type of radiation."), o("It does no harm to healthy tissue.", why="It can harm healthy cells too, so beams are aimed carefully.")],
     "Gamma penetrates far enough to reach a deep tumour. Beams from several directions meet at the tumour.", ["radiotherapy", "gamma"])
 
@@ -471,12 +486,12 @@ twotier("S56-09", "P7.15", 2, "A worker is irradiated by a gamma source, then wa
         [o("No", True), o("Yes", why="Irradiation stops once you are away from the source.")],
         "Why?",
         [o("The exposure stops once the source is out of range.", True, sup="No"),
-         o("Gamma rays only last a few seconds after they're emitted.", why="Gamma travels away at the speed of light; it's leaving the source that matters.", sup="No"),
+         o("The gamma source has stopped decaying.", why="The source keeps decaying. The dose stops because the worker has moved out of range.", sup="No"),
          o("They have become radioactive themselves.", why="Irradiation doesn't make a person radioactive.", sup="Yes"),
          o("The radiation stays trapped inside their body.", why="Radiation isn't stored in the body.", sup="Yes")],
         "Irradiation: exposure only while near the source. Contamination: the material comes with you.", ["irradiation", "contamination"])
 
-cols("S56-10", "P7.15", 3, "Alpha sources are the least dangerous outside the body and the most dangerous inside it. Choose one answer in each column.",
+cols("S56-10", "P7.15", 3, "Compare the danger from an alpha source outside the body and inside it. Choose one answer in each column.",
      [("Outside the body", [o("Dead skin stops it", True), o("It passes straight through", why="Alpha can't even get through skin or paper."),
                             o("It is absorbed by clothing only", why="Even bare skin stops alpha.")]),
       ("Inside the body", [o("It strongly ionises nearby cells", True), o("It passes out of the body quickly", why="Alpha can't get out; it dumps its energy in nearby cells."),
@@ -490,8 +505,8 @@ typed("S56-11", "P7.15", 1, "What word describes radioactive material getting on
       rw={"irradiation": "Irradiation is exposure from a source outside the body.", "irradiated": "Irradiation is exposure from a source outside the body."})
 
 mcq("S56-12", "P7.16", 1, "How can ionising radiation harm the body?",
-    [o("It ionises atoms in cells and can damage DNA.", True), o("It heats cells up until they burst and die.", why="The harm comes from ionisation, not heating."),
-     o("It makes the cells in the body radioactive.", why="Radiation doesn't make cells radioactive. It ionises them."), o("It knocks protons out of nuclei in cells.", why="It knocks out electrons, not protons.")],
+    [o("It ionises atoms and can damage DNA.", True), o("It heats cells until they burst.", why="The harm comes from ionisation, not heating."),
+     o("It makes the cells radioactive.", why="Radiation doesn't make cells radioactive. It ionises atoms in them."), o("It knocks protons out of nuclei.", why="It knocks out electrons, not protons.")],
     "Ionisation damages cells and DNA; this can kill cells or cause mutations and cancer.", ["ionising", "mutation", "cancer"])
 
 multi("S56-13", "P7.16", 2, "Which of these reduce the risk from radioactive waste? Choose all that apply.",
@@ -502,7 +517,7 @@ multi("S56-13", "P7.16", 2, "Which of these reduce the risk from radioactive was
 
 mcq("S56-14", "P7.16", 2, "Why must some radioactive waste be stored safely for thousands of years?",
     [o("It has a very long half-life.", True), o("It gets more radioactive over time.", why="Activity only falls with time."),
-     o("It is too heavy to move.", why="The reason is how long it stays radioactive."), o("Its half-life gets longer in storage.", why="Half-life never changes.")],
+     o("Its radiation is very penetrating.", why="Shielding deals with penetration. How long it is stored depends on how slowly the activity falls."), o("Its half-life gets longer in storage.", why="Half-life never changes.")],
     "Long half-life means the activity takes a very long time to fall to a safe level.", ["half-life", "radioactive waste"])
 
 mcq("S56-15", "P7.16", 2, "A hospital worker uses a gamma source every day. What reduces their dose the most?",
@@ -512,15 +527,17 @@ mcq("S56-15", "P7.16", 2, "A hospital worker uses a gamma source every day. What
 
 spot("S56-16", "P7.15", 2, "A student explains food irradiation.",
      ["Food is irradiated with gamma rays to kill bacteria.", "The food never touches the source.", "So the food becomes radioactive.", "So it must not be eaten."], 2,
-     [o("So the food does not become radioactive.", True), o("So the food becomes contaminated.", why="It never touched the source, so it isn't contaminated."),
-      o("So the food becomes slightly radioactive.", why="Gamma irradiation doesn't make food radioactive at all."), o("So the food absorbs the source.", why="The source stays separate from the food.")],
+     [o("So the food does not become radioactive.", True),
+      o("So the food does not absorb any gamma rays.", why="It does absorb some gamma: that is what kills the bacteria. It just doesn't become radioactive."),
+      o("So the food becomes contaminated.", why="It never touched the source, so it isn't contaminated."),
+      o("So the food becomes slightly radioactive.", why="Gamma irradiation doesn't make food radioactive at all.")],
      "Irradiation doesn't make things radioactive. The food is safe to eat.", ["irradiation"], carried=[3])
 
-mcq("S56-17", "P7.16", 3, "A doctor gives a patient a tracer, and stays with them during the scan. Who is at greater risk, and why?",
-    [o("The patient, because the source is inside their body", True), o("The doctor, because they are near many patients", why="The doctor is only irradiated briefly from outside; the patient is contaminated."),
+mcq("S56-17", "P7.16", 3, "A doctor gives a patient a gamma tracer and stays with them during the scan. During this one scan, who receives the larger dose, and why?",
+    [o("The patient, because the source is inside their body", True), o("The doctor, because they get no benefit from the scan", why="Benefit doesn't change the dose. The patient has the source inside them, so they receive far more."),
      o("The patient, because gamma is strongly ionising", why="Gamma is weakly ionising; the issue is the source being inside the patient."),
      o("The doctor, because gamma passes through the patient", why="Some does, but the patient receives far more.")],
-    "Risk depends on dose. The patient carries the source inside, so their exposure is much greater. The doctor limits time and keeps distance.", ["contamination", "irradiation", "dose"])
+    "In one scan the patient carries the source inside them, so their dose is much greater. The doctor limits time and keeps their distance. Over many scans a doctor's dose adds up, which is why they still take care.", ["contamination", "irradiation", "dose"])
 
 typed("S56-18", "P7.14", 2, "Which type of radiation is used in a smoke detector?", "One word",
       ["alpha", "alpha particles", "alpha radiation", "α", "alfa"], ["beta", "gamma"],
@@ -534,7 +551,7 @@ typed("S56-18", "P7.14", 2, "Which type of radiation is used in a smoke detector
 multi("S57-01", "P7.17", 1, "Which of these release energy from the nucleus? Choose all that apply.",
       [o("Nuclear fission", True), o("Nuclear fusion", True), o("Radioactive decay", True),
        o("Burning coal", why="Burning releases energy from a chemical store, not the nucleus."),
-       o("Melting ice", why="Melting takes energy in; nothing happens to nuclei."), o("Ionisation", why="Ionisation removes electrons. It needs energy rather than releasing nuclear energy.")],
+       o("Electrons moving to a lower energy level", why="That releases energy from the electrons in an atom, not from the nucleus."), o("Ionisation", why="Ionisation removes electrons. It needs energy rather than releasing nuclear energy.")],
       "Fission, fusion and radioactive decay all release energy from nuclei.", ["fission", "fusion", "nuclear energy"])
 
 typed("S57-02", "P7.18", 1, "What name is given to the splitting of a large nucleus into two smaller nuclei?", "One word",
@@ -555,9 +572,11 @@ mcq("S57-04", "P7.18", 2, "In what form is most of the energy from a fission rel
     "The fission products fly apart fast: kinetic energy, which then heats the reactor.", ["fission", "kinetic energy"])
 
 spot("S57-05", "P7.18", 2, "A student describes fission.",
-     ["A neutron is absorbed by a uranium-235 atom.", "The nucleus becomes unstable.", "It splits into two smaller nuclei."], 0,
-     [o("A neutron is absorbed by a uranium-235 nucleus.", True), o("A neutron is absorbed by a uranium-235 molecule.", why="Fission happens to a nucleus."),
-      o("A neutron is absorbed by a uranium-235 electron.", why="The neutron goes into the nucleus."), o("A neutron is absorbed by a uranium-235 cell.", why="Fission happens to a nucleus.")],
+     ["A neutron is absorbed by a uranium-235 atom.", "It becomes unstable.", "It splits into two smaller nuclei."], 0,
+     [o("A neutron is absorbed by a uranium-235 nucleus.", True),
+      o("A neutron is absorbed by a uranium-235 molecule.", why="Uranium in fuel isn't made of molecules, and it is the nucleus that absorbs the neutron and splits."),
+      o("A neutron is absorbed by a uranium-235 ion.", why="An ion is an atom that has gained or lost electrons. The neutron goes into the nucleus."),
+      o("A neutron is absorbed by a uranium-235 isotope.", why="An isotope is a type of atom. Say nucleus: it is the nucleus that absorbs the neutron.")],
      "Use 'nucleus', not 'atom': it is the nucleus that absorbs the neutron and splits.", ["fission", "nucleus"])
 
 typed("S57-06", "P7.18", 2, "Which particle must a uranium-235 nucleus absorb before it splits?", "One word",
@@ -567,10 +586,11 @@ typed("S57-06", "P7.18", 2, "Which particle must a uranium-235 nucleus absorb be
       rw={"proton": "A proton is repelled by the nucleus. It is a neutron.", "electron": "Electrons don't cause fission. It is a neutron."})
 
 cols("S57-07", "P7.19", 1, "What does fission of uranium-235 produce? Choose one answer in each column.",
-     [("Nuclei", [o("Two radioactive nuclei", True), o("Two stable nuclei", why="The daughter nuclei are radioactive."),
-                  o("One larger nucleus", why="That's fusion."), o("Two uranium-238 nuclei", why="Uranium is the fuel, not a product."),
-                  o("One stable nucleus", why="Fission splits the nucleus in two, and the daughters are radioactive.")]),
-      ("Neutrons", [o("2 or 3", True), o("None", why="Fission releases 2 or 3 neutrons, which allows a chain reaction."), o("Exactly 1", why="Usually 2 or 3."), o("About 50", why="Only 2 or 3.")])],
+     [("Nuclei", [o("Two radioactive nuclei", True),
+                  o("One larger nucleus", why="That's fusion. Fission splits the nucleus in two."), o("Two uranium-238 nuclei", why="Uranium is the fuel, not a product. The daughter nuclei are smaller elements."),
+                  o("One stable nucleus", why="Fission splits the nucleus in two, and the daughter nuclei are radioactive.")]),
+      ("Neutrons", [o("2 or 3", True), o("0 or 1", why="Fission releases 2 or 3 neutrons, which is what allows a chain reaction."),
+                    o("5 or 6", why="Each fission releases only 2 or 3 neutrons."), o("10 or more", why="Each fission releases only 2 or 3 neutrons.")])],
      "Fission of U-235: two radioactive daughter nuclei and 2 or 3 neutrons, plus energy.", ["fission", "daughter nuclei"])
 
 typed("S57-08", "P7.19", 2, "What name is given to the two smaller nuclei produced in fission?", "Two words",
@@ -579,11 +599,11 @@ typed("S57-08", "P7.19", 2, "What name is given to the two smaller nuclei produc
       "They are the daughter nuclei (fission products), and they are radioactive.", ["daughter nuclei"],
       rw={"daughter cells": "Cells are biology! They are daughter NUCLEI.", "uranium": "Uranium is the fuel that splits, not a product."})
 
-twotier("S57-09", "P7.19", 2, "Look at the daughter nuclei from the fission of uranium-235.",
+twotier("S57-09", "P7.19", 2, "A uranium-235 nucleus splits into two daughter nuclei.",
         "Are they radioactive?",
         [o("Yes", True), o("No", why="The daughter nuclei are radioactive; that's why spent fuel is dangerous.")],
         "Why?",
-        [o("Their neutron to proton ratio is too high.", True, sup="Yes"),
+        [o("They have too many neutrons.", True, sup="Yes"),
          o("They are still made of uranium.", why="They are different, smaller elements.", sup="Yes"),
          o("Fission uses up all the radioactivity.", why="Fission makes new radioactive nuclei.", sup="No"),
          o("Smaller nuclei are always stable.", why="Many small nuclei are radioactive, like carbon-14.", sup="No")],
@@ -594,12 +614,12 @@ mcq("S57-10", "P7.19", 2, "Why is used fuel from a fission reactor dangerous?",
      o("It contains chemicals from burning uranium.", why="Uranium isn't burned. Fission makes radioactive products."), o("It contains uranium that will explode.", why="The danger is radiation from the daughter nuclei.")],
     "Spent fuel is full of radioactive fission products, some with long half-lives.", ["daughter nuclei", "radioactive waste"])
 
-mcq("S57-11", "P7.17", 1, "Which power station releases energy from a nuclear store?",
-    [o("A uranium power station", True), o("A coal power station", why="Coal releases energy from a chemical store."),
-     o("A gas power station", why="Gas releases energy from a chemical store."), o("An oil power station", why="Oil releases energy from a chemical store.")],
-    "Nuclear power stations use fission of uranium (or plutonium).", ["nuclear energy", "fission"])
+mcq("S57-11", "P7.17", 1, "Which of these releases energy from a nuclear store?",
+    [o("Uranium in a reactor", True), o("Coal in a power station", why="Burning coal releases energy from a chemical store."),
+     o("Glucose in your muscles", why="Respiration releases energy from a chemical store."), o("Chemicals in a battery", why="A battery releases energy from a chemical store.")],
+    "Only uranium in a reactor uses a nuclear store: its nuclei split by fission. Coal, glucose and battery chemicals are all chemical stores.", ["nuclear energy", "fission"])
 
-numeric("S57-12", "P7.19", 3, "One fission of uranium-235 releases {k} neutrons. How many neutrons are released by {n} fissions?", "neutrons",
+numeric("S57-12", "P7.19", 2, "One fission of uranium-235 releases {k} neutrons. How many neutrons are released by {n} fissions?", "neutrons",
         [{"k": k, "n": n, "answer": k * n} for k, n in [(2, 5), (3, 4), (3, 7), (2, 12), (3, 20), (2, 25)]],
         "Neutrons released = neutrons per fission × number of fissions.", ["fission", "neutron"], wrong_from=["k+n"])
 
@@ -617,7 +637,7 @@ mcq("S58-01", "P7.20", 1, "What causes a chain reaction in uranium-235?",
     "Each fission releases 2 or 3 neutrons; if these split more U-235 nuclei, the reaction keeps itself going.", ["chain reaction", "neutron"])
 
 v = []
-for k, g in [(2, 3), (2, 4), (3, 3), (2, 6), (3, 4), (2, 5), (3, 5), (2, 8), (3, 6)]:
+for k, g in [(2, 3), (2, 7), (3, 7), (2, 6), (3, 4), (2, 5), (3, 5), (2, 8), (3, 6)]:   # (2, 4) and (3, 3) dropped: k × g gave the right answer
     v.append({"k": k, "g": g, "answer": k ** (g - 1)})
 add(id="S58-02", star="S58", spec="P7.20", type="numeric", level=2,
     stem="Each fission releases {k} neutrons, and every neutron causes one new fission. The first fission is generation 1. How many fissions happen in generation {g}?",
@@ -653,27 +673,31 @@ cols("S58-06", "P7.21", 1, "Describe the moderator in a reactor. Choose one answ
                    o("Absorb gamma rays", why="That's the shielding.")])],
      "The moderator (graphite or water) slows neutrons so U-235 nuclei can absorb them.", ["moderator", "neutron"])
 
-mcq("S58-07", "P7.21", 2, "Operators want to reduce the rate of fission. What should they do?",
-    [o("Push the control rods in, so they absorb more neutrons.", True), o("Pull the control rods out, so they absorb more neutrons.", why="Pulling them out means fewer neutrons are absorbed."),
-     o("Push the control rods in, so they absorb fewer neutrons.", why="Pushing them in makes them absorb more."), o("Pull the control rods out, so they absorb fewer neutrons.", why="That would speed the reaction up.")],
-    "Control rods in further: more neutrons absorbed, fewer fissions.", ["control rods"])
+cols("S58-07", "P7.21", 2, "Operators want to reduce the rate of fission. Choose one answer in each column.",
+     [("What they do", [o("Push the control rods further in", True), o("Pull the control rods further out", why="Pulling them out means fewer neutrons are absorbed, so the rate rises."),
+                        o("Leave the control rods where they are", why="Then the rate stays the same.")]),
+      ("So the rods", [o("Absorb more neutrons", True), o("Absorb fewer neutrons", why="Fewer absorbed means more neutrons cause fission, so the rate would rise."),
+                       o("Slow neutrons down", why="Slowing neutrons is the moderator's job, and it makes fission more likely, not less.")])],
+     "Control rods in further: more neutrons absorbed, so fewer go on to cause fission.", ["control rods"])
 
 mcq("S58-08", "P7.21", 3, "Why do neutrons need to be slowed down in a reactor?",
-    [o("U-235 absorbs slow neutrons more easily.", True), o("Fast neutrons would melt the fuel rods.", why="Speed matters because slow neutrons are absorbed more easily."),
+    [o("Slow neutrons are more likely to cause fission.", True), o("Fast neutrons would melt the fuel rods.", why="Speed matters because slow neutrons are absorbed more easily."),
      o("Slow neutrons release more energy each.", why="The energy comes from the fission, not the neutron's speed."), o("Fast neutrons would get past the control rods.", why="The point is that slow neutrons cause fission more easily.")],
     "The moderator slows neutrons so U-235 nuclei can absorb them and split.", ["moderator", "fission"])
 
 typed("S58-09", "P7.21", 1, "What is the name of the part of a reactor that slows neutrons down?", "One word",
-      ["moderator", "the moderator", "graphite moderator"], ["control rods", "control rod", "shielding", "coolant"],
-      ["Moderator", "moderater", "modarator"], ["control rods", "shielding", "coolant", "reactor"],
+      ["moderator", "the moderator", "graphite moderator"], ["control rods", "control rod", "shielding", "coolant", "graphite", "water"],
+      ["Moderator", "moderater", "modarator"], ["control rods", "shielding", "coolant", "reactor", "graphite", "water"],
       "The moderator slows neutrons down.", ["moderator"],
-      rw={"control rods": "Control rods absorb neutrons; the moderator slows them.", "control rod": "Control rods absorb neutrons; the moderator slows them.", "shielding": "Shielding stops radiation escaping."})
+      rw={"control rods": "Control rods absorb neutrons; the moderator slows them.", "control rod": "Control rods absorb neutrons; the moderator slows them.", "shielding": "Shielding stops radiation escaping.",
+          "graphite": "That's what it is made of. Name the part: the moderator.", "water": "That's what it is made of. Name the part: the moderator."})
 
 typed("S58-10", "P7.21", 1, "Which part of a reactor absorbs neutrons to control the rate of fission?", "One or two words",
-      ["control rods", "control rod", "boron rods", "boron control rods"], ["moderator", "fuel rods", "shielding"],
-      ["Control rods", "control rod", "controll rods"], ["moderator", "fuel rods", "shielding", "coolant"],
+      ["control rods", "control rod", "boron rods", "boron control rods"], ["moderator", "fuel rods", "shielding", "boron", "cadmium"],
+      ["Control rods", "control rod", "controll rods"], ["moderator", "fuel rods", "shielding", "coolant", "boron", "cadmium"],
       "Control rods absorb neutrons.", ["control rods"],
-      rw={"moderator": "The moderator slows neutrons; control rods absorb them.", "fuel rods": "Fuel rods hold the uranium.", "shielding": "Shielding stops radiation escaping."})
+      rw={"moderator": "The moderator slows neutrons; control rods absorb them.", "fuel rods": "Fuel rods hold the uranium.", "shielding": "Shielding stops radiation escaping.",
+          "boron": "That's the material. Name the part: the control rods.", "cadmium": "That's the material. Name the part: the control rods."})
 
 mcq("S58-11", "P7.22", 1, "What is the job of the thick concrete shielding around a reactor?",
     [o("It absorbs radiation so it can't escape.", True), o("It slows neutrons down so fission can happen.", why="That's the moderator."),
@@ -681,8 +705,9 @@ mcq("S58-11", "P7.22", 1, "What is the job of the thick concrete shielding aroun
     "Thick concrete and steel absorb radiation, so it doesn't escape.", ["shielding"])
 
 mcq("S58-12", "P7.22", 2, "Why is the concrete shielding around a reactor several metres thick?",
-    [o("Gamma rays and neutrons can travel through a lot of material.", True), o("Alpha particles from the fuel can travel through a lot of material.", why="Alpha is stopped by paper."),
-     o("Beta particles from the fuel can travel through a lot of material.", why="Beta is stopped by a few mm of aluminium."), o("Heat from the core could crack thinner concrete walls.", why="The shielding is there to absorb radiation.")],
+    [o("Gamma rays and neutrons get through a lot of material.", True), o("Alpha and beta particles get through a lot of material.", why="Alpha is stopped by paper and beta by a few mm of aluminium."),
+     o("Gamma rays and alpha particles get through a lot of material.", why="Gamma does, but alpha is stopped by paper. It's gamma and neutrons that need thick shielding."),
+     o("Heat from the core could crack thinner concrete walls.", why="The shielding is there to absorb radiation.")],
     "Gamma and neutrons get through a lot of material, so the shielding must be thick.", ["shielding", "gamma"])
 
 spot("S58-13", "P7.21", 2, "A student describes how a reactor is controlled.",
@@ -691,18 +716,25 @@ spot("S58-13", "P7.21", 2, "A student describes how a reactor is controlled.",
       o("The control rods split U-235 nuclei.", why="Neutrons split U-235; control rods absorb neutrons."), o("The control rods reflect neutrons back.", why="They absorb neutrons.")],
      "Moderator slows neutrons; control rods absorb them.", ["control rods", "moderator"])
 
-mcq("S58-14", "P7.21", 2, "What happens to the rate of fission if the control rods are pulled further out?",
-    [o("It increases.", True), o("It decreases.", why="Fewer neutrons are absorbed, so more cause fission."),
-     o("It stays the same.", why="Fewer neutrons are absorbed, so the rate rises."), o("It stops.", why="It speeds up.")],
-    "Rods out: fewer neutrons absorbed, more fissions.", ["control rods"])
+twotier("S58-14", "P7.21", 2, "The control rods in a reactor are pulled further out.",
+        "What happens to the rate of fission?",
+        [o("It increases", True), o("It decreases", why="Fewer neutrons are absorbed, so more go on to cause fission."),
+         o("It stays the same", why="Moving the rods changes how many neutrons are absorbed, so the rate changes.")],
+        "Why?",
+        [o("Fewer neutrons are absorbed by the rods.", True, sup="It increases"),
+         o("The rods give out more neutrons, so more cause fission.", why="Control rods never give out neutrons. They absorb them.", sup="It increases"),
+         o("The rods slow fewer neutrons down, so fewer cause fission.", why="Slowing neutrons is the moderator's job. Control rods absorb neutrons.", sup="It decreases"),
+         o("The rods only shield the core, so nothing changes.", why="Control rods absorb neutrons inside the core, so moving them changes the rate.", sup="It stays the same")],
+        "Rods out: fewer neutrons absorbed, so more neutrons cause fission and the rate rises.", ["control rods"])
 
 typed("S58-15", "P7.20", 1, "What name is given to a series of fissions where neutrons from each fission cause more fissions?", "Two words",
       ["chain reaction", "a chain reaction", "nuclear chain reaction"], ["fusion", "fission"],
       ["chain reaction", "Chain Reaction", "chain reacton"], ["fusion", "fission", "decay", "reaction"],
       "A chain reaction.", ["chain reaction"])
 
-mcq("S58-16", "P7.22", 2, "Which material is used for the main shielding around a reactor?",
-    [o("Thick concrete", True), o("Thin aluminium", why="Aluminium only stops beta."), o("Paper", why="Paper only stops alpha."), o("Glass", why="Glass doesn't stop gamma or neutrons well.")],
+mcq("S58-16", "P7.22", 1, "Which material is used for the main shielding around a reactor?",
+    [o("Thick concrete", True), o("Thick wood", why="Wood is far less dense than concrete, so it absorbs much less gamma."),
+     o("Thick plastic", why="Plastic is far less dense than concrete, so it absorbs much less gamma."), o("Thick foam", why="Foam is mostly air, so gamma and neutrons pass straight through.")],
     "Thick concrete (and steel) shielding.", ["shielding"])
 
 # =====================================================================
@@ -715,9 +747,9 @@ cols("S59-01", "P7.23", 1, "Compare fission and fusion. Choose one answer in eac
 
 typed("S59-02", "P7.23", 1, "What is the name for the joining of two small nuclei to make a larger nucleus?", "One word",
       ["fusion", "nuclear fusion"], ["fission", "nuclear fission"],
-      ["Fusion", "nuclear fusion", "fuson"], ["fission", "decay", "joining", "bonding"],
+      ["Fusion", "nuclear fusion", "fuson"], ["fission", "decay", "joining", "bonding", "fussion"],
       "Fusion: small nuclei join.", ["fusion"],
-      rw={"fission": "Fission is splitting. Joining is fusion.", "nuclear fission": "Fission is splitting. Joining is fusion."})
+      rw={"fission": "Fission is splitting. Joining is fusion, spelt with one s.", "nuclear fission": "Fission is splitting. Joining is fusion, spelt with one s."})
 
 multi("S59-03", "P7.23", 2, "Which statements are true for nuclear fusion? Choose all that apply.",
       [o("Small nuclei join to make a larger nucleus.", True), o("It releases energy.", True), o("It needs very high temperature and pressure.", True),
@@ -726,14 +758,16 @@ multi("S59-03", "P7.23", 2, "Which statements are true for nuclear fusion? Choos
       "Fusion joins small nuclei, releases energy and needs extreme conditions. Fission starts with a neutron.", ["fusion", "fission"])
 
 spot("S59-04", "P7.23", 2, "A student describes fusion.",
-     ["In fusion, two small atoms join together.", "They make one larger nucleus.", "Some mass is lost, and energy is released."], 0,
-     [o("In fusion, two small nuclei join together.", True), o("In fusion, two small molecules join together.", why="It's nuclei that fuse."),
-      o("In fusion, two small electrons join together.", why="It's nuclei that fuse."), o("In fusion, two small cells join together.", why="It's nuclei that fuse.")],
+     ["In fusion, two small atoms join together.", "This makes a heavier element.", "Some mass is lost, and energy is released."], 0,
+     [o("In fusion, two small nuclei join together.", True),
+      o("In fusion, two small molecules join together.", why="Molecules join by chemical bonds. In fusion it is the nuclei that join."),
+      o("In fusion, two small ions join together.", why="An ion is an atom that has gained or lost electrons. In fusion it is the nuclei that join."),
+      o("In fusion, two small elements join together.", why="An element is a kind of atom, not a particle. Say nuclei: it is the nuclei that join.")],
      "Nuclei fuse, not atoms: say 'nuclei' to get the mark.", ["fusion", "nucleus"])
 
 mcq("S59-05", "P7.24", 2, "Where does the energy released in fusion come from?",
-    [o("Some mass is lost and is released as energy.", True), o("Chemical bonds between the nuclei are broken.", why="Fusion is nuclear, not chemical."),
-     o("Electrons drop to lower energy levels.", why="Fusion involves nuclei, not electrons."), o("Neutrons are absorbed and release heat.", why="That isn't how fusion releases energy.")],
+    [o("A small amount of mass is lost.", True), o("Chemical bonds between nuclei break.", why="Fusion is nuclear, not chemical, and nuclei have no chemical bonds."),
+     o("Electrons drop to lower energy levels.", why="Fusion involves nuclei, not electrons."), o("Neutrons are absorbed and give out heat.", why="That isn't how fusion releases energy. The products have less mass, and that mass is released as energy.")],
     "The new nucleus has slightly less mass than the nuclei that fused; that mass is released as energy.", ["fusion", "mass"])
 
 twotier("S59-06", "P7.24", 2, "Two small nuclei fuse to make a larger nucleus.",
@@ -747,15 +781,18 @@ twotier("S59-06", "P7.24", 2, "Two small nuclei fuse to make a larger nucleus.",
         "Fusion: the products have a little less mass; the 'lost' mass is released as energy.", ["fusion", "mass"])
 
 typed("S59-07", "P7.24", 2, "In fusion, the products have slightly less mass than the nuclei that fused. What is released?", "One or two words",
-      ["energy", "kinetic energy", "heat", "thermal energy", "heat energy"], ["neutrons", "electrons", "mass"],
-      ["energy", "Energy", "enrgy", "kinetic energy"], ["electrons", "mass", "atoms", "carbon dioxide"],
-      "The 'lost' mass is released as energy.", ["fusion", "energy"])
+      ["energy", "kinetic energy"], ["neutrons", "electrons", "mass", "heat", "heat energy", "thermal energy"],
+      ["energy", "Energy", "enrgy", "kinetic energy"], ["electrons", "mass", "atoms", "carbon dioxide", "heat", "thermal energy"],
+      "The 'lost' mass is released as energy.", ["fusion", "energy"],
+      rw={"heat": "Say energy. Heat is only where some of it ends up, and the exam does not credit heat on its own.",
+          "heat energy": "Say energy. Heat is only where some of it ends up, and the exam does not credit heat on its own.",
+          "thermal energy": "Say energy. It is released as kinetic energy of the products and only later heats things up."})
 
 typed("S59-08", "P7.25", 1, "Which nuclear process is the energy source of stars?", "One word",
       ["fusion", "nuclear fusion", "hydrogen fusion"], ["fission", "burning", "combustion"],
-      ["Fusion", "nuclear fusion", "fuson"], ["fission", "burning", "combustion", "gravity"],
+      ["Fusion", "nuclear fusion", "fuson"], ["fission", "burning", "combustion", "gravity", "fussion"],
       "Stars are powered by fusion.", ["fusion", "star"],
-      rw={"fission": "Fission splits heavy nuclei. Stars fuse light ones.", "burning": "Burning is chemical. Stars are powered by nuclear fusion.", "combustion": "Combustion is chemical. Stars are powered by nuclear fusion."})
+      rw={"fission": "Fission splits heavy nuclei. Stars join light ones: fusion, spelt with one s.", "burning": "Burning is chemical. Stars are powered by nuclear fusion.", "combustion": "Combustion is chemical. Stars are powered by nuclear fusion."})
 
 cols("S59-09", "P7.25", 2, "In a star like the Sun, fusion joins one kind of nucleus to make another. Choose one answer in each column.",
      [("Joins nuclei of", [o("Hydrogen", True), o("Uranium", why="Uranium nuclei split in fission."), o("Iron", why="Iron can't be fused to release energy."), o("Oxygen", why="The Sun fuses hydrogen.")]),
@@ -763,7 +800,7 @@ cols("S59-09", "P7.25", 2, "In a star like the Sun, fusion joins one kind of nuc
      "The Sun fuses hydrogen nuclei into helium.", ["fusion", "hydrogen", "helium"])
 
 mcq("S59-10", "P7.25", 2, "Why is fusion not yet used to generate electricity on Earth?",
-    [o("The temperature and pressure needed are very hard to reach.", True), o("Fusion releases less energy than it takes to make the fuel.", why="Fusion releases a lot of energy."),
+    [o("The temperature and pressure needed are very hard to reach.", True), o("Fusion releases too little energy to be useful.", why="Fusion releases a huge amount of energy. The problem is reaching and holding the conditions it needs."),
      o("The hydrogen fuel it needs cannot be found on Earth.", why="Hydrogen isotopes are found in water."), o("It needs uranium, and uranium is too rare on Earth.", why="Fusion uses light nuclei, not uranium.")],
     "Fusion needs extreme temperatures and pressures that are very hard to reach and contain.", ["fusion"])
 
@@ -773,19 +810,20 @@ cols("S59-11", "P7.26", 2, "Why does fusion need a very high temperature? Choose
      "Nuclei are positive and repel. High temperature gives them enough kinetic energy to get close enough to fuse.", ["fusion", "repulsion"])
 
 mcq("S59-12", "P7.26", 3, "What does a very high temperature do in fusion?",
-    [o("Nuclei move fast enough to overcome their repulsion.", True), o("It removes the positive charge from the nuclei.", why="Nuclei stay positive. They need enough energy to get close anyway."),
+    [o("It makes nuclei move fast enough to get close.", True), o("It removes the positive charge from the nuclei.", why="Nuclei stay positive. They need enough energy to get close anyway."),
      o("It breaks the chemical bonds between the atoms.", why="Fusion is nuclear, not chemical."), o("It makes the positive nuclei attract each other.", why="They still repel; they just move fast enough to get close.")],
     "Hot nuclei move fast enough to get close despite the electrostatic repulsion between them.", ["fusion", "kinetic energy"])
 
 spot("S59-13", "P7.26", 2, "A student explains why fusion is difficult.",
      ["Hydrogen nuclei are positively charged.", "Like charges attract each other.", "So nuclei need a lot of kinetic energy to get close enough to fuse."], 1,
-     [o("Like charges repel each other.", True), o("Positive and negative charges attract.", why="True, but both nuclei are positive. Like charges repel."),
+     [o("Like charges repel each other.", True), o("Charges of the same sign don't affect each other.", why="Charges of the same sign push each other away: they repel."),
       o("Neutral nuclei attract each other.", why="The nuclei are positive, not neutral, and like charges repel."), o("Positive charges cancel out.", why="Charges don't cancel; like charges repel.")],
      "Positive nuclei repel, so they need high kinetic energy (high temperature) to get close.", ["repulsion", "fusion"])
 
 mcq("S59-14", "P7.26", 2, "Why does fusion need high pressure as well as high temperature?",
-    [o("Nuclei are packed closely, so they collide more often.", True), o("It gives each of the nuclei an electric charge.", why="Nuclei are already charged."),
-     o("It cools the nuclei down so they can join.", why="Pressure is about how close and how often they meet."), o("It stops the nuclei from moving away.", why="They must move fast to fuse; pressure packs them close.")],
+    [o("It makes nuclei collide more often.", True), o("It gives nuclei an electric charge.", why="Nuclei are already charged. Pressure packs them closer together."),
+     o("It cools nuclei so they can join.", why="Pressure doesn't cool them. It packs them closer, so they meet more often."),
+     o("It makes the nuclei much larger.", why="Pressure doesn't change the size of a nucleus. It packs nuclei closer together.")],
     "High pressure packs nuclei closely, so collisions that can lead to fusion are more frequent.", ["fusion", "pressure"])
 
 mcq("S59-15", "P7.23", 2, "Which is true of fission but not of fusion?",
@@ -794,8 +832,8 @@ mcq("S59-15", "P7.23", 2, "Which is true of fission but not of fusion?",
     "Fission of uranium makes radioactive daughter nuclei; fusion of hydrogen makes helium.", ["fission", "fusion"])
 
 typed("S59-16", "P7.25", 2, "Which element is made when hydrogen nuclei fuse in the Sun?", "One word",
-      ["helium", "he"], ["hydrogen", "uranium", "carbon"],
-      ["Helium", "helim", "heluim"], ["hydrogen", "uranium", "carbon", "oxygen"],
+      ["helium", "he", "helium 4", "helium 3", "he 4", "he 3"], ["hydrogen", "uranium", "carbon"],
+      ["Helium", "helim", "heluim", "helium-4", "helium4", "Helium-3", "He-4"], ["hydrogen", "uranium", "carbon", "oxygen"],
       "Hydrogen fuses into helium.", ["fusion", "helium"])
 
 # =====================================================================
@@ -809,38 +847,49 @@ mcq("S53-19", "P7.7", 2, "A nucleus emits a gamma ray. Which statement is true?"
     "Gamma emission changes neither number: the nucleus just loses energy.", ["gamma", "nucleus"])
 
 numeric("S53-20", "P7.8", 1, "A nucleus emits a neutron: [[{A}|{Z}|X]] → [[?|{Z}|X]] + [[1|0|n]]. What is the missing mass number?", "",
-        [{"A": a, "Z": z, "answer": a - 1} for a, z in [(14, 6), (17, 7), (88, 36), (137, 53), (5, 2), (138, 54)]],
+        [{"A": a, "Z": z, "answer": a - 1} for a, z in [(5, 2), (7, 2), (10, 3), (13, 4), (25, 8), (28, 9)]],
         "Top numbers balance: {A} = ? + 1, so the mass number goes down by 1.", ["nuclear equation", "neutron"], wrong_from=["A", "A-4"])
 
-mcq("S54-17", "P7.9", 1, "A Geiger-Müller tube is moved closer to a radioactive source. What happens to the count rate?",
-    [o("It goes up.", True), o("It goes down.", why="Closer to the source, more radiation enters the tube."),
-     o("It stays the same.", why="More radiation reaches the tube when it is closer."), o("It drops to zero.", why="It rises: more radiation reaches the tube.")],
-    "Closer to the source, more radiation enters the tube, so the count rate rises.", ["count rate", "Geiger-Müller tube"])
+twotier("S54-17", "P7.9", 1, "A Geiger-Müller tube is moved closer to a radioactive source.",
+        "What happens to the count rate?",
+        [o("It goes up", True), o("It goes down", why="Closer to the source, more of the radiation enters the tube."),
+         o("It stays the same", why="The source gives out the same radiation, but more of it reaches the tube when it is closer.")],
+        "Why?",
+        [o("More of the radiation spreading out from the source enters the tube.", True, sup="It goes up"),
+         o("The source's activity rises when the tube is near it.", why="Activity depends only on the source. The tube just catches more of the radiation.", sup="It goes up"),
+         o("The tube shields the source, so less radiation is given out.", why="The tube doesn't change what the source gives out. Closer, more radiation enters it.", sup="It goes down"),
+         o("The source gives out the same radiation, so the count rate can't change.", why="The activity is the same, but more of the radiation reaches the tube when it is closer.", sup="It stays the same")],
+        "Radiation spreads out from the source. Closer to it, more of the radiation enters the tube, so the count rate rises. The activity doesn't change.", ["count rate", "Geiger-Müller tube"])
 
 cols("S54-18", "P7.9", 2, "How do these detectors show ionising radiation? Choose one answer in each column.",
-     [("Photographic film", [o("It darkens more with more exposure", True), o("It shows a count rate at each moment", why="Film builds up a record over time; it gives no live count.")]),
-      ("Geiger-Müller tube", [o("It shows a count rate at each moment", True), o("It darkens more with more exposure", why="That is photographic film. The tube and counter give a count rate.")])],
+     [("Photographic film", [o("It darkens more with more exposure", True), o("It shows a count rate at each moment", why="Film builds up a record over time; it gives no live count."),
+                             o("It glows while radiation hits it", why="Film doesn't glow. It darkens where radiation has hit it.")]),
+      ("Geiger-Müller tube", [o("It shows a count rate at each moment", True), o("It darkens more with more exposure", why="That is photographic film. The tube and counter give a count rate."),
+                              o("It glows while radiation hits it", why="The tube doesn't glow. Each particle that enters makes a pulse, which the counter counts.")])],
      "Film darkens to record total exposure. A Geiger-Müller tube with a counter gives the count rate now.", ["photographic film", "Geiger-Müller tube"])
 
 mcq("S54-19", "P7.10", 2, "Which of these is a man-made source of background radiation?",
-    [o("Medical X-rays and scans", True), o("Radon gas from rocks", why="Radon is natural."),
-     o("Cosmic rays from space", why="Cosmic rays are natural."), o("Carbon-14 in our food", why="Carbon-14 is made naturally in the atmosphere.")],
+    [o("Medical X-rays", True), o("Radon gas", why="Radon comes naturally from rocks."),
+     o("Cosmic rays", why="Cosmic rays come naturally from space."), o("Carbon-14 in food", why="Carbon-14 is made naturally in the atmosphere.")],
     "Most background is natural. Man-made sources include medical uses, nuclear waste and fallout.", ["background radiation"])
 
 mcq("S54-20", "P7.10", 2, "Background radiation is higher in some areas built on granite. Why?",
-    [o("Granite gives off more radon gas.", True), o("Granite reflects cosmic rays.", why="Rock doesn't reflect cosmic rays. Granite contains uranium, which decays to radon."),
-     o("Granite absorbs less sunlight.", why="Sunlight is not ionising radiation."), o("Granite areas have more X-rays.", why="X-rays come from medical uses, not rock.")],
+    [o("Granite gives off more radon gas.", True), o("Granite contains more carbon-14.", why="Carbon-14 is in living things, not rock. Granite contains uranium, which decays to radon."),
+     o("Granite blocks cosmic rays less well.", why="Rock under your feet doesn't shield you from cosmic rays coming from above. Granite gives off radon."),
+     o("Granite stores up the Sun's radiation.", why="Rock doesn't store radiation from the Sun. Granite contains uranium, which decays to radon gas.")],
     "Granite contains uranium, which decays to radon gas. Radon is the biggest natural source.", ["radon", "background radiation"])
 
 mcq("S56-19", "P7.14", 2, "A gamma tracer is added to water in an underground pipe to find a leak. Why gamma?",
-    [o("It can pass through soil to a detector.", True), o("It is the most ionising, so it is easy to find.", why="Gamma is the least ionising. It's used because it penetrates soil."),
+    [o("It penetrates far enough to be detected.", True), o("It is the most ionising, so it is easy to find.", why="Gamma is the least ionising. It's used because it penetrates soil."),
      o("It has the longest half-life, so it lasts.", why="Half-life belongs to an isotope, not to a type of radiation."), o("It is absorbed by the water in the pipe.", why="It must get out of the pipe and through the soil.")],
     "The radiation has to get through the soil to a detector above, so gamma is used. The tracer needs a short half-life.", ["tracer", "gamma"])
 
-mcq("S56-20", "P7.16", 2, "A tracer is put inside a patient's body. What half-life should it have?",
-    [o("A few hours", True), o("A few seconds", why="It would decay before it could be detected."),
-     o("Many years", why="It would keep irradiating the patient for years."), o("Millions of years", why="Its activity would be too low to detect, and it would stay in the body.")],
-    "Long enough to do the scan, short enough that the patient isn't exposed for long: hours.", ["tracer", "half-life"])
+mcq("S56-20", "P7.16", 2, "A tracer is added to a town's water pipes to find a leak. What half-life should it have?",
+    [o("A few hours", True), o("A few seconds", why="It would decay before the water carried it to the leak."),
+     o("A few months", why="People would be drinking radioactive water for months after the test."),
+     o("A few years", why="The water supply would stay radioactive for years."),
+     o("Thousands of years", why="Its activity would be too low to detect, and it would stay in the water supply.")],
+    "Long enough for the water to carry it to the leak, short enough that the water supply is safe again soon: hours.", ["tracer", "half-life"])
 
 typed("S57-14", "P7.17", 2, "Fission and fusion release energy from nuclei. Name one other nuclear process that releases energy.", "One or two words",
       ["radioactive decay", "decay", "nuclear decay", "alpha decay", "beta decay", "gamma emission", "radioactivity"], ["fusion", "fission", "ionisation"],
@@ -849,19 +898,21 @@ typed("S57-14", "P7.17", 2, "Fission and fusion release energy from nuclei. Name
       rw={"fusion": "Fusion is already named in the question.", "fission": "Fission is already named in the question.", "ionisation": "Ionisation happens in atoms the radiation hits. It's not a nuclear process."})
 
 mcq("S57-15", "P7.17", 2, "Where does the energy released in fission come from?",
-    [o("The nuclear store of the nucleus", True), o("The chemical store of the fuel", why="Chemical energy comes from bonds between atoms. Fission is nuclear."),
+    [o("The nuclear store of the uranium", True), o("The chemical store of the uranium", why="Chemical energy comes from bonds between atoms. Fission is nuclear."),
      o("The kinetic store of the neutron", why="The neutron starts the fission, but the energy comes from the nucleus."), o("The thermal store of the reactor", why="The reactor gets hot because of fission, not the other way round.")],
-    "Fission transfers energy from the nuclear store of the nucleus, mostly into the kinetic store of the products.", ["fission", "energy store"])
+    "Fission transfers energy from the nuclear store of the uranium, mostly into the kinetic store of the products.", ["fission", "energy store"])
 
 spot("S57-16", "P7.18", 2, "A student describes where the energy from fission goes.",
-     ["A uranium-235 nucleus absorbs a neutron.", "It splits into two daughter nuclei and some neutrons.", "Most of the energy is released as gamma radiation.", "The fast-moving products heat the reactor core."], 2,
-     [o("Most of the energy is kinetic energy of the products.", True), o("Chemical energy is stored in the new nuclei.", why="Fission is nuclear, not chemical. The energy goes to the kinetic store of the products."),
-      o("Most of the energy is light given out by the products.", why="The energy goes mainly to the kinetic store of the fission products."), o("Most of the energy is mass taken in by the products.", why="Energy is released as kinetic energy of the products.")],
+     ["A uranium-235 nucleus absorbs a neutron.", "It splits into two daughter nuclei and some neutrons.", "Most of the energy is released as gamma radiation.", "This energy heats the reactor core."], 2,
+     [o("Most of the energy is kinetic energy of the products.", True),
+      o("Most of the energy is chemical energy of the products.", why="Fission is nuclear, not chemical. The products fly apart, so the energy is kinetic."),
+      o("Most of the energy is nuclear energy of the products.", why="The energy comes FROM the nuclear store. It is released as the kinetic energy of the fast-moving products."),
+      o("Most of the energy is electrical energy of the products.", why="Electricity comes much later, from the generator. At first the products fly apart: kinetic energy.")],
      "Most of the energy from fission is the kinetic energy of the daughter nuclei and neutrons. They then heat the core.", ["fission", "kinetic energy"])
 
 mcq("S57-17", "P7.18", 2, "Why does fission make the reactor core hot?",
     [o("The fast products collide with atoms around them.", True), o("The uranium fuel burns, like coal in a furnace.", why="Nothing burns. Fission is a nuclear change."),
-     o("The control rods rub against the fuel rods.", why="Heat comes from the fast fission products slowing down."), o("Gamma rays are a kind of heat that spreads out.", why="Most of the energy is the kinetic energy of the products.")],
+     o("The control rods rub against the fuel rods.", why="Control rods don't rub on the fuel. They absorb neutrons."), o("Gamma rays are a kind of heat that spreads out.", why="Gamma rays are electromagnetic waves, not heat, and carry only a small part of the energy.")],
     "The fission products move fast. As they collide with nearby atoms, their kinetic energy becomes thermal energy.", ["fission", "kinetic energy"])
 
 numeric("S57-18", "P7.19", 3, "[[235|92|U]] absorbs a neutron and splits into [[{A1}|{Z1}|{X1}]], one other nucleus and {k} neutrons. What is the mass number of the other nucleus?", "",
@@ -870,26 +921,29 @@ numeric("S57-18", "P7.19", 3, "[[235|92|U]] absorbs a neutron and splits into [[
         wrong_from=["235-A1-k", "236-A1"])
 
 typed("S57-19", "P7.19", 1, "When uranium-235 splits, two daughter nuclei are made. Which particles are also released?", "One word",
-      ["neutrons", "neutron", "2 or 3 neutrons", "two or three neutrons", "free neutrons"], ["protons", "proton", "electrons", "electron", "alpha particles"],
-      ["neutrons", "Neutrons", "2 or 3 neutrons", "nuetrons"], ["protons", "electrons", "alpha particles", "photons"],
+      ["neutrons", "neutron", "2 or 3 neutrons", "two or three neutrons", "free neutrons"], ["protons", "proton", "electrons", "electron", "alpha particles", "gamma", "gamma rays", "photons"],
+      ["neutrons", "Neutrons", "2 or 3 neutrons", "nuetrons"], ["protons", "electrons", "alpha particles", "photons", "gamma", "gamma rays"],
       "Fission releases 2 or 3 neutrons, which can cause more fissions.", ["fission", "neutron"],
-      rw={"protons": "The protons stay in the daughter nuclei. Fission releases neutrons.", "electrons": "Electrons are not released by fission. Neutrons are."})
+      rw={"protons": "The protons stay in the daughter nuclei. Fission releases neutrons.", "electrons": "Electrons are not released by fission. Neutrons are.",
+          "gamma": "Gamma rays are given out too, but they are not particles. The particles released are 2 or 3 neutrons.",
+          "gamma rays": "Gamma rays are given out too, but they are not particles. The particles released are 2 or 3 neutrons.",
+          "photons": "Gamma rays are given out too, but the particles released are 2 or 3 neutrons."})
 
 twotier("S57-20", "P7.17", 2, "Uranium decays slowly in rocks, without splitting.",
         "Does this radioactive decay release energy?",
         [o("Yes", True), o("No", why="Decay releases energy: the radiation carries it away.")],
         "Why?",
         [o("The radiation carries energy away from the nucleus.", True, sup="Yes"),
-         o("Decay is random, so it releases energy at random.", why="Randomness isn't the reason. The radiation carries energy from the nucleus.", sup="Yes"),
+         o("Uranium is a metal, so it gives out heat as it decays.", why="Being a metal has nothing to do with it. The radiation carries energy away from the nucleus.", sup="Yes"),
          o("Only fission and fusion release nuclear energy.", why="Radioactive decay is also a source of nuclear energy.", sup="No"),
          o("The nucleus does not split, so no energy changes.", why="The nucleus doesn't need to split. Emitting radiation releases energy.", sup="No")],
         "Radioactive decay releases energy from the nucleus, carried by the radiation. It is how the Earth's interior stays hot.", ["radioactive decay", "energy"])
 
-mcq("S58-17", "P7.20", 3, "A reactor runs at a steady rate. What is true about the neutrons from each fission?",
-    [o("On average, one causes one more fission.", True),
-     o("They all go on to cause more fissions.", why="Then the rate would grow quickly, out of control."),
-     o("None of them cause another fission.", why="Then the chain reaction would stop."),
-     o("They are all absorbed by the moderator.", why="The moderator slows neutrons; control rods absorb the extras.")],
+mcq("S58-17", "P7.20", 3, "A reactor runs at a steady rate. On average, how many of the neutrons from each fission go on to cause another fission?",
+    [o("One", True),
+     o("None", why="Then the chain reaction would stop."),
+     o("Two", why="Then the number of fissions would double in every generation, out of control."),
+     o("Three", why="Then the number of fissions would grow even faster, out of control.")],
     "Steady rate: on average one neutron from each fission causes one more fission. Control rods absorb the rest.", ["chain reaction", "control rods"])
 
 twotier("S58-18", "P7.21", 3, "The moderator is removed from a reactor. The control rods are not moved.",
@@ -904,10 +958,11 @@ twotier("S58-18", "P7.21", 3, "The moderator is removed from a reactor. The cont
         "Without the moderator, neutrons stay fast and are less likely to be absorbed by U-235, so fewer fissions happen.", ["moderator", "fission"])
 
 cols("S58-19", "P7.21", 2, "Match each part of a reactor to its job. Choose one answer in each column.",
-     [("Control rods", [o("Absorb neutrons", True), o("Slow neutrons down", why="That's the moderator."), o("Absorb escaping radiation", why="That's the shielding.")]),
-      ("Moderator", [o("Slow neutrons down", True), o("Absorb neutrons", why="That's the control rods."), o("Absorb escaping radiation", why="That's the shielding.")]),
-      ("Shielding", [o("Absorb escaping radiation", True), o("Absorb neutrons", why="Control rods absorb neutrons inside the core."), o("Slow neutrons down", why="That's the moderator.")])],
-     "Control rods absorb neutrons, the moderator slows them, the shielding absorbs radiation that escapes the core.", ["control rods", "moderator", "shielding"])
+     [("Control rods", [o("Absorb neutrons", True), o("Slow neutrons down", why="That's the moderator."), o("Stop escaping radiation", why="That's the shielding.")]),
+      ("Moderator", [o("Slow neutrons down", True), o("Absorb neutrons", why="That's the control rods."), o("Stop escaping radiation", why="That's the shielding.")]),
+      ("Shielding", [o("Stop escaping radiation", True), o("Slow neutrons down", why="That's the moderator."),
+                     o("Keep heat in the core", why="Heat is carried away from the core to make steam. The shielding is there to stop radiation.")])],
+     "Control rods absorb neutrons, the moderator slows them, and the shielding stops radiation (gamma and neutrons) escaping from the core.", ["control rods", "moderator", "shielding"])
 
 typed("S58-20", "P7.22", 2, "Name one type of radiation from a reactor core that the thick shielding must absorb.", "One or two words",
       ["gamma", "gamma rays", "gamma radiation", "neutrons", "neutron", "γ"], ["alpha", "beta", "alpha particles", "beta particles"],
@@ -917,21 +972,21 @@ typed("S58-20", "P7.22", 2, "Name one type of radiation from a reactor core that
           "alpha particles": "Alpha is stopped by paper, so it doesn't need thick shielding.", "beta particles": "Beta is stopped by a few mm of aluminium."})
 
 mcq("S59-17", "P7.24", 2, "Which of these is a fusion reaction?",
-    [o("[[1|1|H]] + [[2|1|H]] → [[3|2|He]]", True),
+    [o("[[12|6|C]] + [[4|2|He]] → [[16|8|O]] + γ", True),
      o("[[235|92|U]] + [[1|0|n]] → [[141|56|Ba]] + [[92|36|Kr]] + 3 [[1|0|n]]", why="A large nucleus splits: that's fission."),
      o("[[226|88|Ra]] → [[222|86|Rn]] + [[4|2|α]]", why="One nucleus emits an alpha particle: that's radioactive decay."),
      o("[[14|6|C]] → [[14|7|N]] + [[0|−1|β]]", why="One nucleus emits a beta particle: that's radioactive decay.")],
-    "Fusion: two small nuclei join to make a larger one.", ["fusion", "nuclear equation"])
+    "Fusion: two small nuclei join to make a larger one. Here carbon and helium nuclei join to make oxygen, as happens inside older stars.", ["fusion", "nuclear equation"])
 
-twotier("S59-18", "P7.24", 3, "Two small nuclei fuse to make one larger nucleus.",
-        "Compare the mass of the new nucleus with the total mass of the two small nuclei.",
-        [o("Less", True), o("More", why="Some mass is lost, and the energy released comes from it."), o("The same", why="In fusion a little mass is lost as energy is released.")],
+twotier("S59-18", "P7.24", 3, "Deuterium and tritium nuclei fuse: [[2|1|H]] + [[3|1|H]] → [[4|2|He]] + [[1|0|n]]. Before: total mass 8.351 × 10⁻²⁷ kg. After: total mass 8.320 × 10⁻²⁷ kg.",
+        "Does this reaction release energy?",
+        [o("Yes", True), o("No", why="The total mass after is less than before. That missing mass is released as energy.")],
         "Why?",
-        [o("The missing mass is released as energy.", True, sup="Less"),
-         o("Nothing is ever lost or gained in a reaction.", why="In nuclear reactions a little mass is lost, and energy is released.", sup="The same"),
-         o("Joining them takes in energy from outside.", why="Fusion releases energy; it doesn't take it in.", sup="More"),
-         o("A larger nucleus must be heavier than two.", why="It is larger than each one, but lighter than the two together.", sup="More")],
-        "Fusion makes a larger nucleus with slightly less mass than the nuclei that joined. The lost mass is released as energy.", ["fusion", "mass"])
+        [o("Mass is lost, and it is released as energy.", True, sup="Yes"),
+         o("There are fewer particles after, so energy is released.", why="There are two particles before and two after. Energy is released because the mass after is less.", sup="Yes"),
+         o("The mass after is less, so energy must have been taken in.", why="Taking in energy would add mass. Less mass after means energy has been released.", sup="No"),
+         o("Both totals are about 8.3 × 10⁻²⁷ kg, so nothing has changed.", why="The small difference, 0.031 × 10⁻²⁷ kg, is what matters: that mass is released as energy.", sup="No")],
+        "The products have less mass than the nuclei that fused (8.320 < 8.351, in units of 10⁻²⁷ kg). The missing mass is released as energy, mostly as kinetic energy of the helium nucleus and the neutron.", ["fusion", "mass"])
 
 mcq("S59-19", "P7.25", 1, "Where does a star get the energy it gives out?",
     [o("Fusion of nuclei in its core", True), o("Fission of uranium in its core", why="Stars are powered by fusion of light nuclei."),
@@ -939,9 +994,13 @@ mcq("S59-19", "P7.25", 1, "Where does a star get the energy it gives out?",
     "Stars are powered by nuclear fusion, mainly hydrogen into helium.", ["fusion", "star"])
 
 typed("S59-20", "P7.26", 2, "Two hydrogen nuclei approach each other. What pushes them apart and makes fusion hard?", "Two words",
-      ["electrostatic repulsion", "repulsion", "electrostatic force", "electric repulsion", "electrostatic forces", "electrical repulsion", "like charges repel", "charge repulsion"],
-      ["gravity", "attraction", "strong force", "magnetism"],
-      ["electrostatic repulsion", "repulsion", "electrostatic force", "electrostatic repulshun"], ["gravity", "attraction", "strong force", "magnetism"],
+      ["electrostatic repulsion", "repulsion", "electrostatic force", "electric repulsion", "electrostatic forces", "electrical repulsion", "like charges repel", "charge repulsion",
+       "repulsive force", "repulsive forces", "electric force", "electric forces", "electrical force", "electrostatic", "coulomb repulsion", "electrostatic repulsive force"],
+      ["gravity", "attraction", "strong force", "magnetism", "positive charges", "like charges"],
+      ["electrostatic repulsion", "repulsion", "electrostatic force", "electrostatic repulshun", "repulsive force", "electric force", "electrostatic"],
+      ["gravity", "attraction", "strong force", "magnetism", "positive charges", "like charges"],
       "Both nuclei are positive, so electrostatic repulsion pushes them apart. They need a high temperature to get close enough.", ["electrostatic repulsion", "fusion"],
       rw={"gravity": "Gravity pulls things together. The push apart is electrostatic repulsion.", "attraction": "Both nuclei are positive, so they repel.",
-          "magnetism": "It's an electric force: like charges repel."})
+          "magnetism": "It's an electric force: like charges repel.",
+          "positive charges": "Name the force: the positive charges repel, so it is electrostatic repulsion.",
+          "like charges": "Name the force: like charges repel, so it is electrostatic repulsion."})

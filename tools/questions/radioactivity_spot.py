@@ -13,10 +13,11 @@ def sp(id, spec, level, stem, lines, wrong, options, fb, kt, carried=None):
 
 # ---------------- S51 Atoms and isotopes ----------------
 sp("S51-61", "P7.2", 1, "A student works out the particles in [[23|11|X]].",
-   ["Protons = 11", "Neutrons = 23 − 11 = 12", "Electrons in a neutral atom = 12"], 2,
-   [o("Electrons in a neutral atom = 11", True), o("Electrons in a neutral atom = 23", why="23 is protons plus neutrons."),
-    o("Electrons in a neutral atom = 34", why="There is no reason to add the two numbers."), o("Electrons in a neutral atom = 0", why="A neutral atom has electrons to balance the protons.")],
-   "Electrons balance the protons' charge: electrons = atomic number.", ["atomic number", "electron"])
+   ["Protons = 11", "Neutrons = 23", "Electrons in a neutral atom = 11", "Particles in the nucleus = 11 + 23", "= 34"], 1,
+   [o("Neutrons = 23 − 11", True), o("Neutrons = 23 + 11", why="23 already includes the protons. Take them away: 23 − 11."),
+    o("Neutrons = 23 − 11 − 11", why="Electrons are not counted in the mass number, so only take away the 11 protons."),
+    o("Neutrons = 23 ÷ 2", why="Protons and neutrons are not always equal in number. Take the 11 protons away from 23.")],
+   "The mass number (23) counts protons and neutrons, so neutrons = 23 − 11 = 12.", ["mass number", "neutron"], carried=[3, 4])
 sp("S51-62", "P7.3", 2, "A student explains why [[12|6|X]] and [[14|6|X]] are isotopes.",
    ["Both have atomic number 6.", "So both nuclei have 6 protons.", "They have different numbers of protons in the nucleus.", "So they are isotopes of the same element."], 2,
    [o("They have different numbers of neutrons in the nucleus.", True), o("They have different numbers of electrons around the nucleus.", why="Neutral isotopes have the same number of electrons."),
@@ -27,38 +28,50 @@ sp("S51-63", "P7.2", 2, "A student describes the atom.",
    [o("It contains protons and neutrons.", True), o("It contains electrons and neutrons.", why="Electrons are outside the nucleus."),
     o("It contains only protons.", why="Neutrons are in the nucleus too (except in hydrogen-1)."), o("It contains only neutrons.", why="Then the nucleus would have no charge.")],
    "Protons and neutrons are in the nucleus; electrons are outside it.", ["nucleus", "proton", "neutron"])
-sp("S51-64", "P7.3", 2, "A student compares two nuclei, [[39|19|X]] and [[40|19|X]].",
-   ["Atomic number of both = 19", "Neutrons in the first = 39 − 19 = 20", "Neutrons in the second = 40 − 19 = 22", "So the second has 2 more neutrons."], 2,
-   [o("Neutrons in the second = 40 − 19 = 21", True), o("Neutrons in the second = 40 + 19 = 59", why="Neutrons = mass number − atomic number."),
-    o("Neutrons in the second = 40 − 21 = 19", why="Take away the atomic number, 19."), o("Neutrons in the second = 40 − 19 − 1 = 20", why="Just take the atomic number from the mass number.")],
-   "40 − 19 = 21, so the second nucleus has just 1 more neutron.", ["mass number", "neutron"], carried=[3])
+sp("S51-64", "P7.3", 2, "A student compares two atoms, [[39|19|X]] and [[40|19|X]].",
+   ["Both have atomic number 19.", "Their mass numbers are 39 and 40.", "So the second has one more proton and the same number of neutrons.", "So the two atoms are different elements."], 2,
+   [o("So the second has the same number of protons and one more neutron.", True),
+    o("So the second has one more proton and one more neutron.", why="Then the mass number would be 41, not 40. The atomic numbers match, so the protons match too."),
+    o("So the second has the same number of protons and one more electron.", why="Electrons are not counted in the mass number. A neutral atom has as many electrons as protons: 19 in both."),
+    o("So the second has one more proton and one more electron.", why="Atomic number 19 means 19 protons in both. Electrons aren't counted in the mass number: the extra 1 is a neutron.")],
+   "Same atomic number, so the same number of protons (19). The mass number is 1 more, so the second has one more neutron: they are isotopes of the same element.", ["isotope", "mass number"], carried=[3])
 
 # ---------------- S52 Alpha, beta and gamma ----------------
 sp("S52-61", "P7.5", 1, "A student compares the three radiations.",
    ["Alpha is stopped by paper.", "Beta is stopped by a few millimetres of aluminium.", "Gamma is the most ionising of the three.", "Gamma is only reduced by thick lead or concrete."], 2,
-   [o("Gamma is the least ionising of the three.", True), o("Gamma is just as ionising as alpha is.", why="Alpha is far more ionising than gamma."),
-    o("Gamma is a little more ionising than beta.", why="Beta is more ionising than gamma."), o("Gamma does not ionise any atoms at all.", why="Gamma is an ionising radiation, just weakly.")],
+   [o("Gamma is the least ionising of the three.", True), o("Gamma is about as ionising as beta is.", why="Beta is much more ionising than gamma, which is the least ionising of the three."),
+    o("Gamma is the second most ionising of the three.", why="Beta is more ionising than gamma. The order is alpha, then beta, then gamma."),
+    o("Gamma does not ionise any atoms at all.", why="Gamma is an ionising radiation. It just ionises far fewer atoms than alpha or beta.")],
    "The most penetrating radiation is the least ionising: gamma.", ["ionising", "penetrating"])
 sp("S52-62", "P7.6", 2, "A student analyses a penetration experiment. Background is 25 counts per minute.",
-   ["With no absorber: 525 counts per minute", "With paper: 520 counts per minute", "So the source gives out alpha radiation.", "With 5 mm aluminium: 25 counts per minute"], 2,
-   [o("So the source does not give out alpha radiation.", True), o("So the source gives out gamma radiation.", why="Aluminium stops it completely, so it isn't gamma."),
-    o("So the source gives out alpha and gamma radiation.", why="Paper made almost no change, so there is no alpha."), o("So the source gives out only background radiation.", why="525 is far above the background of 25.")],
-   "Paper made almost no difference, so there is no alpha. Aluminium then stops it all: beta.", ["background", "alpha"])
+   ["With no absorber: 525 counts per minute", "With paper: 520 counts per minute, so there is no alpha.",
+    "With 5 mm aluminium: 25 counts per minute, so some gamma gets through.", "So the source gives out beta and gamma."], 2,
+   [o("With 5 mm aluminium: 25 counts per minute, so nothing from the source gets through.", True),
+    o("With 5 mm aluminium: 25 counts per minute, so some beta from the source gets through.", why="25 counts per minute is just the background, so the aluminium has stopped all the beta."),
+    o("With 5 mm aluminium: 25 counts per minute, so some alpha from the source gets through.", why="Paper made almost no difference, so there is no alpha. 25 counts per minute is the background."),
+    o("With 5 mm aluminium: 25 counts per minute, so the source has stopped giving out radiation.", why="The source is still decaying. The aluminium absorbs all of it, and the 25 is background.")],
+   "25 counts per minute is just the background, so 5 mm of aluminium stops everything from the source. Paper didn't, so the source gives out beta only.", ["background", "beta"], carried=[3])
 sp("S52-63", "P7.4", 2, "A student explains radioactive decay.",
-   ["Some nuclei are unstable.", "They give out radiation to become more stable.", "We can predict which nucleus will decay next.", "The radiation can ionise atoms it hits."], 2,
-   [o("We cannot predict which nucleus will decay next.", True), o("We can predict it if we know the half-life.", why="Half-life describes a large number of nuclei, not one."),
-    o("We can predict it if the sample is heated.", why="Heating does not change radioactive decay."), o("We can predict it from the mass number.", why="Decay of one nucleus is random.")],
-   "Decay is random: no one can predict when a particular nucleus will decay.", ["random", "unstable"])
+   ["Some nuclei are unstable.", "They give out radiation at random to become more stable.", "The radiation is ionising: it makes the atoms it hits radioactive.", "This can damage living cells."], 2,
+   [o("The radiation is ionising: it knocks electrons out of the atoms it hits.", True),
+    o("The radiation is ionising: it knocks neutrons out of the atoms it hits.", why="Ionising radiation removes electrons from atoms. It doesn't change the nucleus."),
+    o("The radiation is ionising: it knocks protons out of the atoms it hits.", why="That would change the element. Ionising radiation removes electrons, turning atoms into ions."),
+    o("The radiation is ionising: it makes the atoms it hits split in two.", why="Splitting a nucleus is fission. Ionising means knocking electrons out of atoms.")],
+   "Ionising radiation knocks electrons out of atoms, turning them into ions. It doesn't make them radioactive.", ["ionising", "ion"])
 sp("S52-64", "P7.5", 2, "A student describes beta particles.",
    ["A beta particle is a fast-moving electron.", "It comes from the electrons around the nucleus.", "It has a charge of −1.", "It is stopped by a few millimetres of aluminium."], 1,
-   [o("It comes from the nucleus, when a neutron changes.", True), o("It comes from the outer electron shell of the atom.", why="Beta comes from the nucleus."),
-    o("It comes from a proton that splits into two parts.", why="A neutron changes into a proton and an electron."), o("It comes from the air molecules around the source.", why="Beta comes from the nucleus.")],
-   "Beta particles come from the nucleus: a neutron turns into a proton and an electron.", ["beta particle", "nucleus"])
+   [o("It comes from the nucleus, when a neutron becomes a proton.", True),
+    o("It comes from the nucleus, which holds a few electrons.", why="There are no electrons in the nucleus. The electron is made when a neutron becomes a proton."),
+    o("It comes from the outer shell, when an electron is knocked out.", why="Knocking out an electron is ionisation. A beta particle is made in the nucleus."),
+    o("It comes from the outer shell, as the atom becomes stable.", why="Decay is a change in the nucleus. The beta electron is made there when a neutron becomes a proton.")],
+   "Beta particles come from the nucleus: a neutron turns into a proton and an electron, and the electron leaves at high speed.", ["beta particle", "nucleus"])
 
 # ---------------- S53 Nuclear equations ----------------
 sp("S53-61", "P7.8", 2, "A student completes [[238|92|X]] → [[A|Z|Y]] + [[4|2|α]].",
-   ["Top: 238 = A + 4", "A = 234", "Bottom: 92 = Z + 2", "Z = 94"], 3,
-   [o("Z = 90", True), o("Z = 92", why="The bottom numbers must add to 92."), o("Z = 88", why="Only 2 is taken away, not 4."), o("Z = 46", why="Subtract 2; don't divide by 2.")],
+   ["Mass numbers: 238 = A + 4", "A = 234", "Atomic numbers: 92 = Z + 2", "Z = 94"], 3,
+   [o("Z = 90", True), o("Z = 92", why="The alpha particle takes 2 protons away, so Z must be 2 less than 92."),
+    o("Z = 88", why="Take away the alpha particle's atomic number, 2. The 4 is its mass number."),
+    o("Z = 91", why="A change of 1 is beta decay. The alpha particle carries 2 protons, so 92 − 2 = 90.")],
    "92 − 2 = 90. Alpha decay lowers the atomic number by 2.", ["atomic number", "alpha"])
 sp("S53-62", "P7.7", 2, "A student describes beta decay of [[14|6|X]].",
    ["A neutron changes into a proton and an electron.", "The electron leaves as a beta particle.", "The atomic number goes down by 1, to 5.", "The mass number stays at 14."], 2,
@@ -66,137 +79,179 @@ sp("S53-62", "P7.7", 2, "A student describes beta decay of [[14|6|X]].",
     o("The atomic number goes up by 2, to 8.", why="One neutron becomes one proton."), o("The atomic number goes down by 2, to 4.", why="That's alpha decay.")],
    "Beta decay: a neutron becomes a proton, so the atomic number goes up by 1.", ["beta decay", "atomic number"])
 sp("S53-63", "P7.8", 2, "A student completes [[60|27|X]] → [[60|28|Y]] + ?.",
-   ["Top: 60 = 60 + ?, so the top number is 0", "Bottom: 27 = 28 + ?, so the bottom number is +1", "So the particle is a beta particle."], 1,
-   [o("Bottom: 27 = 28 + ?, so the bottom number is −1", True), o("Bottom: 27 = 28 + ?, so the bottom number is 0", why="27 − 28 = −1."),
-    o("Bottom: 27 = 28 + ?, so the bottom number is +2", why="27 − 28 = −1."), o("Bottom: 27 = 28 + ?, so the bottom number is +55", why="Take away, don't add.")],
+   ["Mass numbers: 60 = 60 + ?, so the particle's mass number is 0", "Atomic numbers: 27 = 28 + ?, so the particle's atomic number is +1", "So the particle is a beta particle."], 1,
+   [o("Atomic numbers: 27 = 28 + ?, so the particle's atomic number is −1", True),
+    o("Atomic numbers: 27 = 28 + ?, so the particle's atomic number is 0", why="27 and 28 are different, so the particle must carry the difference: 27 − 28 = −1."),
+    o("Atomic numbers: 27 = 28 + ?, so the particle's atomic number is −55", why="Rearrange to ? = 27 − 28 = −1. Don't add 27 and 28."),
+    o("Atomic numbers: 27 = 28 + ?, so the particle's atomic number is +2", why="+2 is an alpha particle, which has mass number 4. Here ? = 27 − 28 = −1.")],
    "27 − 28 = −1: a beta particle, [[0|−1|β]].", ["beta particle", "balance"])
 sp("S53-64", "P7.7", 1, "A student describes the effect of each radiation on a nucleus.",
-   ["Alpha: mass number −4, atomic number −2", "Beta: mass number unchanged, atomic number +1", "Gamma: mass number −1, atomic number unchanged", "Neutron: mass number −1, atomic number unchanged"], 2,
-   [o("Gamma: mass number unchanged, atomic number unchanged", True), o("Gamma: mass number down by 4, atomic number unchanged", why="Gamma is a wave: no particles leave."),
-    o("Gamma: mass number unchanged, atomic number down by 1", why="Gamma has no charge."), o("Gamma: mass number up by 1, atomic number up by 1", why="Nothing is gained in gamma emission.")],
+   ["Alpha: mass number down 4, atomic number down 2", "Beta: mass number same, atomic number up 1", "Gamma: mass number down 1, atomic number same", "Neutron: mass number down 1, atomic number same"], 2,
+   [o("Gamma: mass number same, atomic number same", True),
+    o("Gamma: mass number down 4, atomic number same", why="Gamma is a wave: no particles leave, so the mass number stays the same."),
+    o("Gamma: mass number same, atomic number down 1", why="Gamma has no charge, so the atomic number stays the same."),
+    o("Gamma: mass number down 4, atomic number down 2", why="That's alpha. Gamma carries no particles away, so neither number changes.")],
    "Gamma is an electromagnetic wave: neither number changes.", ["gamma", "mass number"])
 
 # ---------------- S54 Detection and background ----------------
 sp("S54-61", "P7.10", 1, "A student lists sources of background radiation.",
    ["Radon gas from rocks", "Cosmic rays from space", "Radio waves from mobile phones", "Food and drink"], 2,
-   [o("Medical X-rays and scans", True), o("Visible light from the Sun", why="Visible light is not ionising."),
-    o("Microwaves from ovens", why="Microwaves are not ionising."), o("Heat from radiators", why="Infrared is not ionising.")],
-   "Background radiation is ionising. Mobile phone radio waves are not.", ["background radiation", "ionising"])
-sp("S54-62", "P7.10", 2, "A student corrects a reading for background. Background is 18 counts per minute.",
-   ["Reading with the source = 150 counts per minute", "Corrected count rate = 150 + 18", "Corrected count rate = 168 counts per minute"], 1,
-   [o("Corrected count rate = 150 − 18", True), o("Corrected count rate = 150 × 18", why="Background is taken away."),
-    o("Corrected count rate = 150 ÷ 18", why="Background is taken away."), o("Corrected count rate = 18 − 150", why="Take the background from the reading, not the other way.")],
-   "Take background away: 150 − 18 = 132 counts per minute.", ["background", "count rate"], carried=[2])
-sp("S54-63", "P7.9", 1, "A student describes how to detect radiation.",
-   ["A Geiger-Müller tube detects radiation.", "It is joined to a counter.", "Photographic film glows when radiation hits it.", "Workers wear film badges."], 2,
-   [o("Photographic film darkens when radiation hits it.", True), o("Photographic film melts when radiation hits it.", why="It darkens."),
-    o("Photographic film clicks when radiation hits it.", why="That's the Geiger-Müller counter."), o("Photographic film fades when radiation hits it.", why="It darkens.")],
-   "Film darkens (is exposed) when ionising radiation hits it.", ["photographic film", "Geiger-Müller tube"])
-sp("S54-64", "P7.10", 2, "A student measures background in counts per minute.",
-   ["Count in 5 minutes = 95", "Background = 95 × 5", "Background = 475 counts per minute"], 1,
-   [o("Background = 95 ÷ 5", True), o("Background = 95 − 5", why="Divide the count by the time."), o("Background = 5 ÷ 95", why="Count ÷ time, not time ÷ count."), o("Background = 95 + 5", why="Divide the count by the time.")],
-   "95 ÷ 5 = 19 counts per minute.", ["background", "count rate"], carried=[2])
+   [o("Medical X-rays and scans", True), o("Microwave background from space", why="The microwave background is not ionising. The ionising radiation from space is cosmic rays."),
+    o("Visible light from the Sun", why="Visible light is not ionising."), o("Heat from radiators", why="Heat (infrared) is not ionising.")],
+   "Background radiation is ionising radiation. Mobile phone radio waves are not ionising, so they are not part of it.", ["background radiation", "ionising"])
+sp("S54-62", "P7.10", 2, "A student corrects a reading for background. The background count is 54 counts in 3 minutes.",
+   ["Background count rate = 54 ÷ 3", "= 18 counts per minute", "Reading with the source = 150 counts per minute", "Corrected count rate = 150 + 18", "= 168 counts per minute"], 3,
+   [o("Corrected count rate = 150 − 18", True), o("Corrected count rate = 150 − 54", why="54 is the count in 3 minutes. Take off the background count rate, 18 counts per minute."),
+    o("Corrected count rate = 18 − 150", why="Take the background from the reading, not the reading from the background."),
+    o("Corrected count rate = 150 ÷ 18", why="The background adds counts to the reading, so take it away. Dividing gives a ratio, not a count rate.")],
+   "The reading includes the background, so take it away: 150 − 18 = 132 counts per minute.", ["background", "count rate"], carried=[4])
+sp("S54-63", "P7.9", 1, "A student describes how ionising radiation is detected.",
+   ["Photographic film darkens when ionising radiation hits it.", "So workers wear film badges to check their dose.", "A Geiger-Müller detector can only detect gamma rays.", "It is joined to a counter."], 2,
+   [o("A Geiger-Müller detector can detect alpha, beta and gamma.", True),
+    o("A Geiger-Müller detector can detect alpha and beta only.", why="Gamma ionises the gas in the tube too, so it is counted."),
+    o("A Geiger-Müller detector can detect alpha only, the most ionising.", why="Beta and gamma ionise the gas in the tube too, just less strongly."),
+    o("A Geiger-Müller detector can detect alpha, beta and radio waves.", why="Radio waves are not ionising, so they don't set it off. Gamma does: it ionises the gas in the tube.")],
+   "A Geiger-Müller detector detects all three ionising radiations: alpha, beta and gamma.", ["Geiger-Müller detector", "ionising"])
+sp("S54-64", "P7.10", 2, "A student measures the background count rate in counts per minute.",
+   ["Count in 5 minutes = 95", "Background count rate = 95 × 5", "= 475 counts per minute"], 1,
+   [o("Background count rate = 95 ÷ 5", True), o("Background count rate = 95 ÷ 300", why="Dividing by 300 seconds gives counts per second. For counts per minute, divide by 5 minutes."),
+    o("Background count rate = 95 ÷ 60", why="The count took 5 minutes, not 60 seconds. Divide by the 5 minutes."),
+    o("Background count rate = 5 ÷ 95", why="Count rate = count ÷ time, not time ÷ count.")],
+   "Count rate = count ÷ time: 95 ÷ 5 = 19 counts per minute.", ["background", "count rate"], carried=[2])
 
 # ---------------- S55 Activity and half-life ----------------
-sp("S55-61", "P7.13", 2, "A source has activity 640 Bq and half-life 2 hours. Find the activity after 6 hours.",
-   ["Number of half-lives = 6 ÷ 2 = 3", "Activity = 640 ÷ 3", "Activity = 213 Bq"], 1,
-   [o("Activity = 640 ÷ 2 ÷ 2 ÷ 2", True), o("Activity = 640 × 2 × 2 × 2", why="Activity falls over time."), o("Activity = 640 − 2 − 2 − 2", why="Halve for each half-life."), o("Activity = 640 ÷ 6 ÷ 2", why="Halve once per half-life.")],
-   "Halve three times: 640 → 320 → 160 → 80 Bq.", ["half-life", "activity"], carried=[2])
+sp("S55-61", "P7.13", 2, "A source has an activity of 640 Bq and a half-life of 2 hours. A student works out its activity after 6 hours.",
+   ["Number of half-lives = 6 ÷ 2", "= 3", "Activity = 640 ÷ (2 × 3)", "= 107 Bq"], 2,
+   [o("Activity = 640 ÷ (2 × 2 × 2)", True), o("Activity = 640 ÷ 3", why="Halve once for each half-life. Dividing by the number of half-lives isn't halving."),
+    o("Activity = 640 ÷ (2 × 2)", why="6 hours is 3 half-lives, so halve three times, not two."),
+    o("Activity = 640 ÷ (2 + 2 + 2)", why="That divides by 6. Halving three times divides by 2 × 2 × 2 = 8.")],
+   "Halve three times: 640 → 320 → 160 → 80 Bq.", ["half-life", "activity"], carried=[3])
 sp("S55-62", "P7.12", 1, "A student defines half-life.",
    ["Half-life is a property of each isotope.", "It is half the time it takes for all the nuclei to decay.", "Different isotopes have different half-lives."], 1,
-   [o("It is the time for half the unstable nuclei to decay.", True), o("It is the time for half the mass of the source to vanish.", why="The mass hardly changes."),
-    o("It is the time for the source to give out half its energy.", why="Half-life is about nuclei (or activity)."), o("It is half the time for the activity to reach zero.", why="Decay is random: activity never neatly reaches zero.")],
-   "Half-life: the time for half the unstable nuclei (or the activity) to halve.", ["half-life"])
-sp("S55-63", "P7.13", 2, "A student finds the half-life from a graph. The activity starts at 800 Bq.",
-   ["Half of 800 Bq = 400 Bq", "Read across from 400 Bq to the curve", "Read down: the curve is at 400 Bq at 30 s", "Then read across from 200 Bq: 60 s, so the half-life is 60 s"], 3,
-   [o("Then read across from 200 Bq: 60 s, so the half-life is 30 s", True), o("Then read across from 200 Bq: 45 s, so the half-life is 15 s", why="Each half-life on the same curve is the same length."),
-    o("Then read across from 200 Bq: 90 s, so the half-life is 90 s", why="Read the graph again: 200 Bq is reached at 60 s."), o("Then read across from 200 Bq: 60 s, so the half-life is 120 s", why="Half-life is the time to halve once.")],
-   "Half-life is the same each time: 800 → 400 at 30 s, 400 → 200 at 60 s, so 30 s.", ["half-life", "graph"])
+   [o("It is the time for half the unstable nuclei to decay.", True), o("It is the time for the mass of the source to halve.", why="The mass hardly changes: decayed nuclei become daughter nuclei, which are still there."),
+    o("It is the time for the radiation to lose half its energy.", why="Each particle or ray keeps its energy. It is the number of unstable nuclei that halves."),
+    o("It is the time for the radiation to become half as ionising.", why="The radiation itself doesn't change. There is just less of it as nuclei decay.")],
+   "Half-life: the time for half the unstable nuclei to decay, or for the activity to halve.", ["half-life"])
+sp("S55-63", "P7.13", 3, "A student uses a graph of activity against time to find the half-life.",
+   ["Activity at the start = 800 Bq", "The curve reaches 200 Bq at 60 s.", "So the half-life = 60 s", "So after 120 s the activity will be 200 Bq."], 2,
+   [o("So the half-life = 30 s", True), o("So the half-life = 15 s", why="800 → 400 → 200 is two halvings, not four. Two half-lives take 60 s."),
+    o("So the half-life = 20 s", why="800 → 400 → 200 is two halvings, not three. Two half-lives take 60 s."),
+    o("So the half-life = 120 s", why="The activity fell to a quarter in 60 s, so one half-life is shorter than 60 s, not longer.")],
+   "800 → 400 → 200 Bq is two half-lives, so 60 s is two half-lives: the half-life is 30 s.", ["half-life", "graph"], carried=[3])
 sp("S55-64", "P7.11", 1, "A student explains activity.",
    ["Activity is the number of decays each second.", "It is measured in hertz.", "Activity falls over time."], 1,
-   [o("It is measured in becquerels.", True), o("It is measured in joules.", why="Joules measure energy."), o("It is measured in counts per hour.", why="Activity is decays per second: becquerels."), o("It is measured in kilograms.", why="Activity is measured in becquerels.")],
-   "1 Bq = 1 decay per second.", ["activity", "becquerel"])
+   [o("It is measured in becquerels.", True), o("It is measured in watts.", why="Watts measure power, energy each second. Decays each second are becquerels."),
+    o("It is measured in counts per minute.", why="That is a count rate from a detector. Activity is decays per second, in becquerels."),
+    o("It is measured in sieverts.", why="The sievert measures radiation dose, not activity.")],
+   "Activity is measured in becquerels: 1 Bq = 1 decay per second.", ["activity", "becquerel"])
 
 # ---------------- S56 Uses and dangers ----------------
 sp("S56-61", "P7.14", 2, "A student chooses a medical tracer.",
    ["The tracer is injected into the patient.", "It must give out gamma, so it can be detected outside the body.", "It should have a long half-life so it lasts.", "Then doctors can follow where it goes."], 2,
-   [o("It should have a short half-life so the dose is low.", True), o("It should have no half-life so it never decays.", why="Then it would give out no radiation."),
-    o("It should have a long half-life so it is cheap.", why="Cost is not the reason: the patient's dose is."), o("It should have a half-life of many years.", why="That would irradiate the patient for years.")],
-   "A short half-life: long enough for the scan, then the activity falls quickly.", ["tracer", "half-life"])
+   [o("It should have a short half-life so the dose is low.", True),
+    o("It should have a long half-life so it is less active.", why="Less active, but for much longer: the patient keeps getting a dose long after the scan."),
+    o("It should have a half-life of a few seconds so it is safe.", why="It would decay before the scan was finished. A few hours is about right."),
+    o("It should have a long half-life so its activity is steady.", why="A steady activity isn't needed. What matters is that the patient's dose stays low after the scan.")],
+   "A short half-life (a few hours): long enough for the scan, then the activity falls quickly.", ["tracer", "half-life"])
 sp("S56-62", "P7.15", 2, "A student compares contamination and irradiation.",
    ["Irradiation: exposed to radiation from a source outside the body.", "An irradiated object becomes radioactive.", "Contamination: radioactive material gets on or into the body.", "Contamination continues until the material is removed."], 1,
-   [o("An irradiated object does not become radioactive.", True), o("An irradiated object becomes radioactive only for a day.", why="It doesn't become radioactive at all."),
-    o("An irradiated object becomes radioactive if it is metal.", why="Irradiation never makes things radioactive."), o("An irradiated object becomes contaminated as well.", why="Contamination needs the source itself to get on or in it.")],
+   [o("An irradiated object does not become radioactive.", True),
+    o("An irradiated object does not stay radioactive once the source is removed.", why="It never becomes radioactive in the first place."),
+    o("An irradiated object becomes radioactive only while the source is near.", why="It is exposed only while the source is near, but it never becomes radioactive itself."),
+    o("An irradiated object becomes contaminated as well.", why="Contamination needs the radioactive material itself to get on or in it.")],
    "Irradiation does not make things radioactive. That is why food and equipment can be sterilised this way.", ["irradiation", "contamination"])
 sp("S56-63", "P7.14", 2, "A student explains a thickness gauge for paper.",
    ["A source is placed on one side of the paper, a detector on the other.", "Alpha is used because it is partly absorbed by paper.", "If the paper gets thicker, the count rate falls.", "The rollers then press harder."], 1,
    [o("Beta is used because it is partly absorbed by paper.", True), o("Gamma is used because it is partly absorbed by paper.", why="Gamma passes through paper almost unchanged."),
-    o("Alpha is used because it passes straight through paper.", why="Alpha is stopped by paper."), o("Gamma is used because it is fully absorbed by paper.", why="Gamma is hardly absorbed by paper.")],
+    o("Beta is used because it passes straight through paper.", why="If it all passed through, the count would not change with thickness."),
+    o("Gamma is used because it passes straight through paper.", why="The count must change when the thickness changes, so some radiation must be absorbed.")],
    "Beta: paper absorbs some of it, so the count changes with thickness.", ["beta", "thickness gauge"])
 sp("S56-64", "P7.16", 2, "A student explains how nuclear waste is stored.",
-   ["Some waste has a very long half-life.", "So it stays radioactive for a short time.", "It is sealed in containers.", "It is stored deep underground."], 1,
-   [o("So it stays radioactive for a very long time.", True), o("So it stops being radioactive straight away.", why="Long half-life means slow decay."),
-    o("So it becomes more radioactive over time.", why="Activity falls, just slowly."), o("So it is radioactive only when it is hot.", why="Temperature doesn't change decay.")],
+   ["Some waste has a half-life of thousands of years.", "So it stays radioactive for only a short time.", "It is sealed in containers.", "It is stored deep underground."], 1,
+   [o("So it stays radioactive for a very long time.", True), o("So it is safe once one half-life has passed.", why="After one half-life, half the unstable nuclei are still there."),
+    o("So it stays radioactive only until it cools down.", why="Temperature doesn't change radioactive decay."),
+    o("So it gets more radioactive as time goes on.", why="Activity always falls. With a long half-life it just falls slowly.")],
    "Long half-life: activity stays high for a long time, so storage must last.", ["half-life", "radioactive waste"])
 
 # ---------------- S57 Fission ----------------
 sp("S57-61", "P7.18", 2, "A student describes fission of uranium-235.",
-   ["A neutron is absorbed by a U-235 nucleus.", "The atom splits into two smaller atoms.", "Two or three neutrons are released.", "Energy is released."], 1,
-   [o("The nucleus splits into two smaller nuclei.", True), o("The nucleus splits into many separate protons.", why="It splits into two daughter nuclei."),
-    o("The nucleus splits into electrons and gamma rays.", why="It splits into two daughter nuclei."), o("The nucleus joins with another uranium nucleus.", why="That's fusion.")],
-   "Say nucleus, not atom: the nucleus splits into two daughter nuclei.", ["fission", "nucleus"])
+   ["A U-235 nucleus absorbs a proton.", "The nucleus becomes unstable.", "It splits into two smaller nuclei.", "Energy is released as kinetic energy of the fission products."], 0,
+   [o("A U-235 nucleus absorbs a neutron.", True), o("A U-235 nucleus absorbs a beta particle.", why="A beta particle is an electron. Fission of U-235 starts when the nucleus absorbs a neutron."),
+    o("A U-235 nucleus absorbs a gamma ray.", why="Gamma rays are given out in fission, but it is a neutron that starts it."),
+    o("A U-235 nucleus absorbs an alpha particle.", why="An alpha particle is positive, so the nucleus repels it. Fission of U-235 is started by a neutron.")],
+   "Fission of U-235 starts when the nucleus absorbs a neutron. It becomes unstable and splits.", ["fission", "neutron"])
 sp("S57-62", "P7.19", 2, "A student finds how many neutrons are released: [[235|92|U]] + [[1|0|n]] → [[144|56|Ba]] + [[89|36|Kr]] + neutrons.",
-   ["Top numbers before = 235 + 1 = 236", "Top numbers after = 144 + 89 = 233", "Neutrons = 236 − 233 = 2"], 2,
-   [o("Neutrons = 236 − 233 = 3", True), o("Neutrons = 236 + 233 = 469", why="Take away to find what's left over."), o("Neutrons = 235 − 233 = 2", why="Include the neutron absorbed (236)."), o("Neutrons = 236 − 233 − 1 = 2", why="The absorbed neutron is already counted in 236.")],
-   "236 − 233 = 3 neutrons.", ["fission", "neutron"])
+   ["Total mass number before = 235", "Total mass number of Ba and Kr = 144 + 89", "= 233", "Neutrons released = 235 − 233", "= 2"], 0,
+   [o("Total mass number before = 235 + 1", True), o("Total mass number before = 235 + 0", why="0 is the neutron's atomic number. Its mass number is 1."),
+    o("Total mass number before = 235 + 92", why="92 is uranium's atomic number. Its protons are already counted in 235."),
+    o("Total mass number before = 235 − 92", why="That is the number of neutrons in U-235. You need the total mass number before: 235 + 1.")],
+   "Include the neutron that is absorbed: 235 + 1 = 236. Then 236 − 233 = 3 neutrons are released.", ["fission", "mass number"], carried=[3, 4])
 sp("S57-63", "P7.18", 2, "A student explains where fission energy goes.",
    ["The U-235 nucleus splits.", "Energy is released.", "It is released as light energy of the fission products.", "This heats the water in the reactor."], 2,
-   [o("It is released as kinetic energy of the fission products.", True), o("It is released as chemical energy of the fission products.", why="Fission is a nuclear process."),
-    o("It is released as sound energy of the fission products.", why="The products move fast: kinetic energy."), o("It is released as gravitational energy of the products.", why="The products move fast: kinetic energy.")],
+   [o("It is released as kinetic energy of the fission products.", True),
+    o("It is released as nuclear energy of the fission products.", why="Examiners don't accept 'nuclear' here. The products fly apart fast, so the energy is kinetic."),
+    o("It is released as chemical energy of the fission products.", why="Chemical energy is from fuels that burn. Fission is a nuclear process, and the products move fast."),
+    o("It is released as electrical energy of the fission products.", why="Electricity is made later, by turbines and generators. At first the products just move fast.")],
    "The products fly apart fast: kinetic energy, which heats the reactor.", ["fission", "kinetic energy"])
 sp("S57-64", "P7.19", 1, "A student describes the products of fission.",
    ["Two daughter nuclei are made.", "The daughter nuclei are stable.", "Two or three neutrons are released."], 1,
-   [o("The daughter nuclei are radioactive.", True), o("The daughter nuclei are electrons.", why="They are nuclei."), o("The daughter nuclei are uranium.", why="They are smaller nuclei, such as barium and krypton."), o("The daughter nuclei are neutrons.", why="Neutrons are released as well, but the daughters are nuclei.")],
+   [o("The daughter nuclei are radioactive, so used fuel rods are dangerous.", True),
+    o("The daughter nuclei are radioactive, but only while they are moving fast.", why="Their speed doesn't matter. They stay radioactive because they have too many neutrons."),
+    o("The daughter nuclei are stable, because they are smaller than uranium.", why="Smaller doesn't mean stable. These daughter nuclei have too many neutrons, so they decay."),
+    o("The daughter nuclei are stable, because the energy has already been released.", why="The energy of fission doesn't make the products stable. They have too many neutrons and decay later.")],
    "The daughter nuclei are radioactive: they are the source of nuclear waste.", ["daughter nuclei", "radioactive"])
 
 # ---------------- S58 Chain reactions and reactors ----------------
 sp("S58-61", "P7.21", 2, "A student explains the parts of a reactor.",
    ["Fuel rods contain U-235.", "The moderator absorbs neutrons.", "Control rods are made of boron.", "The reaction is kept steady."], 1,
-   [o("The moderator slows neutrons down.", True), o("The moderator speeds neutrons up.", why="It slows them so U-235 absorbs them more easily."),
-    o("The moderator splits neutrons up.", why="It slows them down."), o("The moderator makes extra neutrons.", why="It slows them down.")],
+   [o("The moderator slows neutrons down.", True), o("The moderator reflects neutrons back.", why="Reflecting neutrons isn't its job. It slows them so U-235 nuclei absorb them more easily."),
+    o("The moderator absorbs gamma rays.", why="Absorbing radiation is the shielding's job. The moderator slows neutrons down."),
+    o("The moderator splits U-235 nuclei.", why="Neutrons split U-235 nuclei. The moderator slows those neutrons so they are absorbed.")],
    "Moderator slows neutrons; control rods absorb them.", ["moderator", "control rods"])
 sp("S58-62", "P7.21", 2, "A student explains how to slow the reaction down.",
-   ["The reactor is too hot.", "The control rods are raised out of the core.", "So they absorb more neutrons.", "Fewer fissions happen each second."], 1,
-   [o("The control rods are lowered into the core.", True), o("The control rods are taken out completely.", why="That would speed the reaction up."),
-    o("The control rods are replaced by a moderator.", why="More moderator means more fissions."), o("The control rods are heated to a high temperature.", why="Lower them so they absorb more neutrons.")],
-   "Lower the control rods: they absorb more neutrons, so fewer fissions.", ["control rods"])
+   ["The reactor is too hot, so fewer fissions are needed each second.", "So the control rods are raised out of the core.", "Then they absorb more neutrons.", "Fewer fissions happen each second."], 1,
+   [o("So the control rods are lowered into the core.", True), o("So more fuel rods are lowered into the core.", why="More U-235 means more fissions, not fewer."),
+    o("So more moderator is put into the core.", why="The moderator slows neutrons so U-235 absorbs them, which helps fission."),
+    o("So the control rods are pulled out halfway.", why="Raising them at all means they absorb fewer neutrons, so there are more fissions.")],
+   "Lower the control rods: they absorb more neutrons, so fewer fissions.", ["control rods"], carried=[2, 3])
 sp("S58-63", "P7.20", 2, "A student explains a chain reaction.",
-   ["A U-235 nucleus absorbs a neutron and splits.", "The daughter nuclei go on to split other U-235 nuclei.", "Each of those splits releases more neutrons.", "The reaction keeps going."], 1,
-   [o("The neutrons released go on to split other U-235 nuclei.", True), o("The electrons released go on to split other U-235 nuclei.", why="Neutrons carry the chain on."),
-    o("The protons released go on to split other U-235 nuclei.", why="Neutrons carry the chain on."), o("The gamma rays released go on to split other U-235 nuclei.", why="Neutrons carry the chain on.")],
+   ["A U-235 nucleus absorbs a neutron and splits.", "The daughter nuclei go on to split other U-235 nuclei.", "Each of those fissions does the same again.", "The reaction keeps going."], 1,
+   [o("The neutrons released go on to split other U-235 nuclei.", True),
+    o("The electrons released go on to split other U-235 nuclei.", why="Fission doesn't release electrons. The neutrons it releases carry the chain on."),
+    o("The protons released go on to split other U-235 nuclei.", why="The protons stay inside the daughter nuclei. Free neutrons carry the chain on."),
+    o("The gamma rays released go on to split other U-235 nuclei.", why="Gamma rays are given out, but U-235 must absorb a neutron to split.")],
    "It is the neutrons released that are absorbed by other U-235 nuclei.", ["chain reaction", "neutron"])
 sp("S58-64", "P7.22", 1, "A student explains reactor shielding.",
    ["The core is surrounded by thick concrete.", "This stops the reactor exploding.", "It protects the workers."], 1,
-   [o("This absorbs ionising radiation from the core.", True), o("This keeps all the heat inside the reactor core.", why="Shielding is for radiation, not heat."),
-    o("This makes the fission reactions go much faster.", why="Shielding doesn't change the reaction."), o("This holds the control rods firmly in their place.", why="Shielding is for radiation.")],
+   [o("This absorbs radiation that escapes from the core.", True), o("This keeps the heat in to boil the water.", why="The coolant carries the heat away. Shielding is there to absorb radiation."),
+    o("This slows the neutrons so fission can happen.", why="Slowing neutrons is the moderator's job."),
+    o("This absorbs neutrons to control the reaction.", why="Controlling the reaction is the control rods' job. Shielding stops radiation reaching the workers.")],
    "Shielding absorbs radiation (gamma and neutrons) from the core.", ["shielding"])
 
 # ---------------- S59 Fusion ----------------
 sp("S59-61", "P7.24", 2, "A student describes fusion.",
-   ["Two small nuclei join.", "They form a larger nucleus.", "The new nucleus has more mass than the two nuclei had.", "Energy is released."], 2,
-   [o("The new nucleus has less mass than the two nuclei had.", True), o("The new nucleus keeps exactly the original total mass.", why="Some mass is lost: that is the energy."),
-    o("The new nucleus has double the mass of the two nuclei.", why="Mass is lost, not gained."), o("The new nucleus has no mass at all.", why="It has slightly less mass.")],
-   "A little mass is lost, and that lost mass is released as energy.", ["fusion", "mass"])
-sp("S59-62", "P7.26", 2, "A student explains why fusion needs a high temperature.",
-   ["Nuclei are positively charged.", "So they attract each other.", "They must move very fast to get close enough.", "High temperature makes them move faster."], 1,
-   [o("So they repel each other.", True), o("So they ignore each other.", why="Like charges repel."), o("So they cancel each other out.", why="Like charges repel."), o("So they lose their charge.", why="Like charges repel.")],
-   "Positive nuclei repel each other (electrostatic repulsion).", ["fusion", "repulsion"])
+   ["Two small nuclei join to make a larger nucleus.", "This needs a very high temperature.", "The energy released is just the heat that was put in to start it.", "So fusion gives out no more energy than it takes in."], 2,
+   [o("The energy released comes from the mass that is lost.", True),
+    o("The energy released comes from electrons given out.", why="Fusion doesn't give out electrons. The energy comes from the mass lost when nuclei join."),
+    o("The energy released comes from chemical bonds that break.", why="Fusion is a nuclear process, not a chemical one. The energy comes from lost mass."),
+    o("The energy released comes from the pressure in the core.", why="Pressure helps nuclei meet. The energy comes from the mass lost when they join.")],
+   "The larger nucleus has slightly less mass than the two small ones. That lost mass is released as energy, far more than was put in.", ["fusion", "mass"], carried=[3])
+sp("S59-62", "P7.26", 2, "A student explains why fusion does not happen at low temperatures.",
+   ["Nuclei are positively charged, so they repel each other.", "At low temperatures the nuclei move slowly.", "So they can get close enough to fuse more easily."], 2,
+   [o("So they are pushed apart before they can fuse.", True), o("So they fuse, but give out less energy.", why="Slow nuclei don't fuse at all: the repulsion pushes them apart first."),
+    o("So they lose their charge and stop repelling.", why="Charge doesn't depend on temperature. The nuclei always repel."),
+    o("So they attract each other instead.", why="Like charges always repel, whatever the temperature.")],
+   "Slow nuclei are pushed apart by electrostatic repulsion before they get close enough to fuse.", ["fusion", "repulsion"])
 sp("S59-63", "P7.23", 1, "A student compares fission and fusion.",
    ["Fission splits a large nucleus.", "Fusion splits small nuclei apart.", "Both release energy."], 1,
-   [o("Fusion joins small nuclei together.", True), o("Fusion splits large nuclei apart.", why="That's fission."), o("Fusion makes nuclei lose their protons.", why="Fusion joins small nuclei."), o("Fusion turns nuclei into atoms.", why="Fusion joins small nuclei.")],
+   [o("Fusion joins small nuclei together.", True), o("Fusion joins two large nuclei together.", why="Fusion joins small nuclei, such as hydrogen. Large nuclei split in fission."),
+    o("Fusion joins gas molecules together.", why="Joining molecules is chemistry. Fusion joins small nuclei."),
+    o("Fusion joins a nucleus and a neutron.", why="A nucleus absorbing a neutron starts fission. Fusion joins two small nuclei.")],
    "Fission splits a large nucleus; fusion joins small nuclei.", ["fission", "fusion"])
 sp("S59-64", "P7.25", 1, "A student explains how the Sun shines.",
-   ["The Sun is a star.", "It is powered by nuclear fission.", "Hydrogen nuclei join to make helium."], 1,
-   [o("It is powered by nuclear fusion.", True), o("It is powered by burning hydrogen gas.", why="It's a nuclear process, not burning."),
-    o("It is powered by radioactive decay.", why="Stars are powered by fusion."), o("It is powered by chemical reactions.", why="Stars are powered by fusion.")],
+   ["The Sun is a star.", "It is powered by nuclear fusion.", "In its core, helium nuclei join to make hydrogen.", "Some mass is lost and released as energy."], 2,
+   [o("In its core, hydrogen nuclei join to make helium.", True),
+    o("In its core, hydrogen nuclei split to make helium.", why="Helium is bigger than hydrogen, so it is made by joining nuclei, not splitting them."),
+    o("In its core, uranium nuclei split to make helium.", why="Splitting uranium is fission, used in reactors. The Sun fuses hydrogen."),
+    o("In its core, hydrogen atoms burn to make helium.", why="Burning is a chemical reaction. In the core, hydrogen nuclei fuse.")],
    "Stars are powered by fusion: hydrogen nuclei join to make helium.", ["fusion", "star"])
