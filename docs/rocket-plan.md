@@ -1,4 +1,5 @@
 
+
 # Rocket plan
 
 Draft 15 Dec 2026 for John's review. Images made in Gemini (see the image section).
@@ -8,6 +9,10 @@ Draft 15 Dec 2026 for John's review. Images made in Gemini (see the image sectio
 **This replaces the uncrewed telescope mission below wherever they differ.** The student travels on the ship. The ship's observation deck, with its big window, is built as part of the rocket, so it only becomes Home once the student is on board.
 
 - **Before launch, Home is on Earth (John, 16 Dec):** a night scene with a simple ground telescope and the rocket being built on the pad. Looking through the telescope gives a grainy, low-resolution view of a slightly distant spiral galaxy, blurred by Earth's air. There is no big window yet. Plain by design: the further into the game, the better everything looks. Every arm can still be opened and worked on before any core skill is built; nothing is locked. (The Earth scene itself is being designed in the Home page thread.)
+- **Star chart on Earth (John, 16 Dec):** because the telescope can't show the student's galaxy properly from the ground, progress on Earth is shown on a hand-drawn-style star chart. Stars appear on the chart as they are lit, and it is the way into every arm. The sharp, painted galaxy is only seen once the shutters open in space.
+- **Telescope upgrades before launch (John, 16 Dec):** the telescope shows a real photo of a distant spiral galaxy (not the Hubble Deep Field, which is saved for later). Three quick upgrades come from lit stars, so all happen well before launch: proposed at 10%, 20% and 30% of stars lit (7, 13 and 20 of 65). The stages are a backyard telescope, then a bigger mirror, then adaptive optics. Each one is clearer and slightly more magnified, enough to see clearly that it is a spiral. The core skills stay the main drive towards launch.
+- **Two separate moments after Earth (John, 16 Dec):** launch moves Home to the deck with the shutters still closed. Opening the shutters is a separate achievement with its own trigger (proposed: the first topic review passed after launch; awaiting John).
+- **The rocket is the skills map (agreed John, 16 Dec):** the 4 pathways are 4 sections of the rocket: S1 propulsion at the bottom, S2 flight systems in the middle, S3 the science deck, and S4 the hull and comms at the top. The 15 parts are the topics inside them, shown in place by how they are drawn: a faint blueprint means not started, scaffolding with a work light and a "rung 3 of 6" tag means in progress, and real steel means built (Young). Clicking a part opens that topic's rung ladder. Each section has a brass Mk plaque on the launch tower, and Mk upgrades later improve the structure. The fuel gauge and the Launch button are on the tower. With story mode off, the same information shows as a plain list of 4 skills and their topics.
 - **Fitting out:** the deck and its window are part of the build. The student boards at launch and sees the deck for the first time. Mk I, II and III upgrades then fit it out further in space (Mk I tidied, Mk II restored, Mk III gleaming). Open question for John: should the deck show fitted-out areas straight away for skills already at Mk I before launch?
 - **Launch:** heavy blast shutters close over the window for launch. In space they slide open on the sharp galaxy. This doors-opening moment gets its own simple graphic.
 - **Drives (Act 2):** the ship itself travels; at each destination the window shows it.
@@ -179,6 +184,6 @@ Same layout and rules, six new items: 1) a dark-blue solar panel on a short arm 
 1. **Mission: DECIDED (John, 16 Dec):** the student is on board; see the update at the top.
 2. **Part list:** 15 parts as in the update (14 if Precise language is dropped).
 3. **DECIDED (John, 16 Dec):** parts come only from the core skills, and equations are never recalled.
-4. **Fuelling rule:** launch needs at least 12 of the core skills not due for review. Keep, soften, or drop.
+4. **Fuelling rule (KEPT, John 16 Dec):** launch needs no more than 2 skill topics due for review, so the student keeps the tanks topped up.
 5. **The window (replaces "the dome"):** there is no dome. The deck's one big observation window exists only on the ship: it is not available on Earth. Its blast shutters stay closed through launch and open in space on the sharp galaxy, which is the student's first view from the window. The old rewards-plan idea "dome opens at 25%" is retired; launch is the big moment.
 6. **Images:** DONE 16 Dec (Gemini), files in rocket/img.
