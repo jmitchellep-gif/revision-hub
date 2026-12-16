@@ -141,7 +141,7 @@ ol.focus span{color:var(--mute)}
 </div>
 </section>
 </div>
-<p class="foot">Updated Wed 16 Dec, 19:05, against the repo, the project files, your Downloads folder and Drive, the Sheet, and each project thread. Percentages are my estimates unless marked as decided or measured; decision counts come from the "Decisions for John" lists in each design-doc tab.</p>
+<p class="foot">Updated Wed 16 Dec, 19:10, against the repo, the project files, your Downloads folder and Drive, the Sheet, and each project thread. Percentages are my estimates unless marked as decided or measured; decision counts come from the "Decisions for John" lists in each design-doc tab.</p>
 
 <script>
 {
@@ -176,7 +176,7 @@ const B=[
  {n:'Sim rewards',p:40,dec:['OK the instrument per sim, gold instrument card and free mode'],done:['Decided: story unlocks when every thread has at least one star','Best-attempt rule: 6–7, 8–9, 10 out of 10'],miss:['Not built']}
 ]},
 {n:'Galaxy map',sum:'The Living galaxy with nebula fog, on your painted plates.',subs:[
- {n:'Star chart (Earth)',p:5,done:['Decided 16 Dec: before launch, progress shows on a hand-drawn star chart; ground telescope view upgrades at 10, 20 and 30% lit'],miss:['Not designed or built; this is what students see most'],links:[L('Rocket plan tab',DOC+'#1c800402-4f65')]},
+ {n:'Star chart (Earth)',p:60,done:['Working: map.html in grainy telescope mode (?see=1), opened from the sky or telescope on the Earth Home, with Back to Earth','Stars and clicks stay crisp; all arms open'],miss:['Plan text says hand-drawn chart style; the built view is the grainy painted map, so check which you want','Telescope upgrades at 10, 20 and 30% not built']},
  {n:'Painted galaxy (space)',p:60,done:['map.html on the 4K plates, 65 stars with live stages, edge labels','It is the dashboard\'s Map tab'],miss:['You said the visuals aren\'t there yet: art pass, star ignition, semantic zoom'],links:[L('Map thread',T.map)]},
  {n:'Star stage names',p:80,dec:['OK the names Glimmer and Fading'],done:['Protostar, Young star, Bright star agreed']},
  {n:'Discoveries on the map',p:50,dec:['Map the 18 discovery objects to sub-topics'],done:['18 objects painted'],miss:['Not placed by sub-topic yet']},
@@ -211,7 +211,7 @@ const B=[
  {n:'Skills diagnostic',p:25,done:['Rules agreed: adaptive, three 15-minute sittings, suggests a start only'],miss:['No questions or screens']},
  {n:'Skill question banks',p:0,miss:['One bank per skill, 15 in all']},
  {n:'Rocket plan',p:85,decN:4,dec:['Mission: space telescope (recommended) or crewed ship','Keep all parts or merge some','Fuel rule: 12 of 15 skills not due','Dome: open from the start, launch its own moment'],done:['Parts only from core skills, 15 parts','Mk I to III upgrades; post-launch propulsion ladder and 4 destinations decided'],links:[L('Tab',DOC+'#1c800402-4f65'),L('Thread',T.rocket)]},
- {n:'Rocket and launch views',p:5,miss:['Not built; all art is ready']},
+ {n:'Rocket build and launch view',p:50,done:['rocket.html: 4 skills build 15 parts, tower plaques, fuel, launch sequence'],miss:['Your feedback 16 Dec: real full Starship, pre-dawn sky, pad and horizon, clearer Mk meaning, fuel only once built']},
  {n:'Post-launch destinations',p:35,done:['Ion drive, solar sail, fusion, warp; outer arms, galactic core, SN 1987A, Andromeda images made'],miss:['Visit screens not built']}
 ]},
 {n:'Rewards and Observatory',sum:'Books, cards, plinths and instruments.',subs:[
@@ -264,10 +264,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 document.getElementById('figs').innerHTML=[[`~${ovr}%`,'overall, averaged by area'],[totD,'decisions waiting on you'],[all.filter(s=>s.p>=90).length,'parts done or nearly'],[zero,'parts not started'],[unk,'sims I can\'t see yet']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
 
 const DEMO=[
- {n:'Dashboard and Home',p:70,need:'Observatory Home and plain Home built. Needs your layout OK, then the room art and a polish pass.',d:2},
- {n:'Star chart and galaxy',p:35,need:'Two looks: the hand-drawn star chart on Earth (not built, priority) and the painted galaxy revealed when the shutters open (60%).',d:0},
- {n:'Rocket view',p:30,need:'Plan nearly settled (Mk upgrades, propulsion agreed); 4 decisions, then build from the part cards.',d:4},
- {n:'Rocket launch',p:15,need:'7 launch stills and 4 destinations ready; the launch sequence is not built.',d:0},
+ {n:'Dashboard and Home',p:75,need:'Earth Home (Gemini scene, plinths, telescope, cabin) and plain Home built. Plinth edit and 4K upscale next, then polish.',d:1},
+ {n:'Star chart and galaxy',p:60,need:'Working: grainy star chart from the Earth Home and the painted map for space. Left: telescope upgrades and the shutters reveal.',d:0},
+ {n:'Rocket view',p:55,need:'Built (rocket.html). Now: real Starship detail, pre-dawn sky and pad, clearer Mk plaques, fuel rule.',d:0},
+ {n:'Rocket launch',p:35,need:'First launch sequence in rocket.html; shutters opening and the Pale Blue Dot moment still to build.',d:0},
  {n:'Artefacts on show',p:60,need:'Shelf of 8 confirmed, 3 new covers made (save needed), plinths ready; make them openable in the room.',d:0}
 ];
 document.getElementById('demo').innerHTML=DEMO.map(x=>`<div class="dcard"><b>${x.n}</b><div class="mini"><i style="width:${x.p}%"></i></div><p>~${x.p}% · ${esc(x.need)}${x.d?` <span class="badge">${x.d}</span>`:''}</p></div>`).join('');
