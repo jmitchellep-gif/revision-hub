@@ -4192,7 +4192,7 @@
    "spec": "P7.8",
    "type": "numeric",
    "level": 3,
-   "stem": "[[235|92|U]] + [[1|0|n]] → [[{A1}|{Z1}|{X1}]] + [[{A2}|{Z2}|{X2}]] + x [[1|0|n]]. What is x?",
+   "stem": "A uranium-235 nucleus absorbs a neutron and splits: [[235|92|U]] + [[1|0|n]] → [[{A1}|{Z1}|{X1}]] + [[{A2}|{Z2}|{X2}]] + some neutrons. How many neutrons are released?",
    "unit": {
     "show": "neutrons"
    },

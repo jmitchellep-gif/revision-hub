@@ -260,7 +260,7 @@ add(id="S53-08c", star="S53", spec="P7.8", type="nuclide", level=3, band="alpha 
     feedback="Alpha: A − 4, Z − 2. Then beta: A same, Z + 1. Overall A − 4, Z − 1.", key_terms=["nuclear equation"])
 
 FISS = [(141, 56, "Ba", 92, 36, "Kr"), (140, 54, "Xe", 94, 38, "Sr"), (137, 55, "Cs", 96, 37, "Rb"), (144, 56, "Ba", 89, 36, "Kr")]
-numeric("S53-09", "P7.8", 3, "[[235|92|U]] + [[1|0|n]] → [[{A1}|{Z1}|{X1}]] + [[{A2}|{Z2}|{X2}]] + x [[1|0|n]]. What is x?", "neutrons",
+numeric("S53-09", "P7.8", 3, "A uranium-235 nucleus absorbs a neutron and splits: [[235|92|U]] + [[1|0|n]] → [[{A1}|{Z1}|{X1}]] + [[{A2}|{Z2}|{X2}]] + some neutrons. How many neutrons are released?", "neutrons",
         [{"A1": a1, "Z1": z1, "X1": x1, "A2": a2, "Z2": z2, "X2": x2, "answer": 236 - a1 - a2} for a1, z1, x1, a2, z2, x2 in FISS],
         "Top numbers on the left: 235 + 1 = 236. Take off the two nuclei; what's left is the number of neutrons. Don't forget the neutron on the left.",
         ["nuclear equation", "fission"], wrong_from=["235-A1-A2"])
