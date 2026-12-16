@@ -33,7 +33,7 @@ footer{color:var(--mute);font-size:14px;max-width:1180px;margin:0 auto;padding:0
 <p>Working mock-ups for a GCSE physics revision hub (Pearson Edexcel International GCSE Physics 4PH1). Everything runs on made-up students and data. "Cosmos" is the working name; older pages still say Lightkeeper.</p>
 </div></header>
 <main id="m"></main>
-<footer>Exam papers, mark schemes and examiners' reports are kept out of this public repository.</footer>
+<footer>Embargoed exam papers (not yet released by Pearson) are never stored here.</footer>
 <script>
 {
 const S=[
@@ -78,10 +78,15 @@ const S=[
  ['docs/story.md','Story and opening',''],
  ['docs/welcome-and-why.md','Welcome and why cards',''],
  ['docs/STYLE-GUIDE.md','Style guide','']
+]],
+['Exam analysis (read on GitHub)',[
+ ['data/exam/4PH1-past-papers-full-report.md','Past-papers full report','54 papers with examiners\' reports: marks per topic, command words, where marks are lost.'],
+ ['data/exam/4PH1-teacher-summary-Dec2026.pdf','Teacher summary (PDF)','8-page summary of the report.'],
+ ['data/exam/README.md','Question bank','48 released papers as JSON with mark schemes and examiner comments, plus a parts index.']
 ]]
 ];
-const GH='https://github.com/jmitchellep-gif/revision-hub/blob/main/';
-document.getElementById('m').innerHTML=S.map(([h,items])=>`<h2>${h}</h2><div class="grid">${items.map(([u,t,d,k])=>`<a class="card${k?' star':''}" href="${u.endsWith('.md')?GH+u:u}"><b>${t}${k?'<span class="tag">Demo</span>':''}</b><span>${d||'Plan document'}</span></a>`).join('')}</div>`).join('');
+const GH='https://github.com/jmitchellep-gif/revision-hub/blob/main/';const isDoc=u=>/\.(md|pdf)$/.test(u);
+document.getElementById('m').innerHTML=S.map(([h,items])=>`<h2>${h}</h2><div class="grid">${items.map(([u,t,d,k])=>`<a class="card${k?' star':''}" href="${isDoc(u)?GH+u:u}"><b>${t}${k?'<span class="tag">Demo</span>':''}</b><span>${d||'Plan document'}</span></a>`).join('')}</div>`).join('');
 }
 </script>
 </body>

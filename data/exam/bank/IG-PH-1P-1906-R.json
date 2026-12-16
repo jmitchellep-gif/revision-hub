@@ -1,0 +1,5563 @@
+{
+ "paper_id": "IG-PH-1P-1906-R",
+ "paper_total": 110,
+ "er_general": [
+  {
+   "question_type": "all",
+   "text": "Most students recalled equations and handled related calculations well. Less able students struggle to assemble a logical description or to give more than one idea in longer questions."
+  },
+  {
+   "question_type": "experimental method",
+   "text": "Best practical descriptions came from students with first-hand experience. Answers must clearly state independent and dependent variables; light gates and cameras need an explanation of how data are used."
+  },
+  {
+   "question_type": "explanation",
+   "text": "Take note of the command word and of the marks available as a guide to the detail needed; state what change in a factor gives the effect asked about."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "IG-PH-1P-1906-R-Q1-stem",
+   "text": "This question is about stars.\n\nThe diagram shows the orbits of two astronomical objects around a star.\n\n[[fig:Q1-fig1]]",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 116,
+     "y1": 404
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1-fig1",
+     "page": 4,
+     "box": [
+      107,
+      168,
+      540,
+      384
+     ],
+     "label": "diagram of one circular dashed orbit and one elongated elliptical dashed orbit around a central circle labelled star, with points labelled object A and object B",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.93
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     116,
+     570,
+     404
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q2-stem",
+   "text": "Some of the energy stored in the nuclei of atoms can be used to generate electricity.\n\nA nuclear fission power station generates electricity.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 88,
+     "y1": 136
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.94
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     88,
+     570,
+     136
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q2b-stem",
+   "text": "Nuclear fusion is another process that could be used to generate electricity.",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 88,
+     "y1": 112
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     88,
+     570,
+     112
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q3-stem",
+   "text": "Lead-210 is a radioactive isotope of lead and is represented using this symbol.\n\n$^{210}_{82}\\mathrm{Pb}$",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 88,
+     "y1": 168
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     88,
+     570,
+     168
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q4-stem",
+   "text": "Photograph 1 shows an outdoor swimming pool.\n\n[[fig:Q4-fig1]]",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 88,
+     "y1": 355
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig1",
+     "page": 10,
+     "box": [
+      204,
+      126,
+      448,
+      309
+     ],
+     "label": "photograph of an outdoor swimming pool with paved surround, captioned Photograph 1",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.89
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     88,
+     570,
+     355
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q4a-stem",
+   "text": "The water in the swimming pool is heated by the Sun during the day.",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 355,
+     "y1": 379
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     355,
+     570,
+     379
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q4b-stem",
+   "text": "The water in the swimming pool cools down at night.",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 88,
+     "y1": 112
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     88,
+     570,
+     112
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q5-stem",
+   "text": "A student is given a type of putty that conducts electricity.\n\nHe rolls the putty into cylinders of different cross-sectional area.\n\nThe photograph shows the cylinders.\n\n[[fig:Q5-fig1]]\n\nThe student investigates how the electrical resistance of the putty is affected by its cross-sectional area.",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 88,
+     "y1": 353
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig1",
+     "page": 13,
+     "box": [
+      237,
+      164,
+      415,
+      298
+     ],
+     "label": "photograph of six small white putty cylinders of different sizes on a grey surface",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.97
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     88,
+     570,
+     353
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q5a-stem",
+   "text": "The diagram shows the cross-sectional area of one of the cylinders of putty.\n\n[[fig:Q5-fig2]]",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 353,
+     "y1": 512
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig2",
+     "page": 13,
+     "box": [
+      266,
+      391,
+      485,
+      495
+     ],
+     "label": "irregular rounded grey shape with a box labelled drawn to scale",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     353,
+     570,
+     512
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q5c-stem",
+   "text": "The student uses his voltage and current measurements to calculate the resistance of this cylinder.\n\nHe repeats this for other cylinders.\n\nThe table shows some of his results.\n\n[[fig:Q5-fig4]]\n\n| Cross-sectional area in cm$^2$ | Voltage in V | Current in A | Resistance in $\\Omega$ |\n|---|---|---|---|\n| 4.5 | 4.56 | 0.049 | 91.2 |\n| 6.2 | 4.56 | 0.059 | 77.3 |\n| 9.1 | 4.56 | 0.068 | 67.1 |\n| 13.9 | 4.56 | 0.085 | 53.6 |\n| 18.1 | 4.56 | 0.094 | 48.5 |\n| 24.6 | 4.56 | 0.107 |  |",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 411,
+     "y1": 687
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig4",
+     "page": 14,
+     "box": [
+      127,
+      503,
+      525,
+      678
+     ],
+     "label": "table with columns cross-sectional area in cm2, voltage in V, current in A, resistance in ohm; six rows, last resistance cell blank",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     411,
+     570,
+     687
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q6-stem",
+   "text": "The photograph shows a small glass ball used to investigate density and pressure.\n\n[[fig:Q6-fig1]]",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 88,
+     "y1": 227
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q6-fig1",
+     "page": 17,
+     "box": [
+      277,
+      118,
+      370,
+      209
+     ],
+     "label": "photograph of a small dark glass ball",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     88,
+     570,
+     227
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q6a-stem",
+   "text": "The mass of the ball is 19 g.\n\nThe density of the ball is 2.3 g/cm$^3$.",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 227,
+     "y1": 272
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     227,
+     570,
+     272
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q6b-stem",
+   "text": "The ball is dropped into deep water and sinks to a depth of 560 cm.",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 488,
+     "y1": 511
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     488,
+     570,
+     511
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q7-stem",
+   "text": "A student investigates how the surface material of a ramp affects the average speed of a block sliding down the ramp.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 88,
+     "y1": 126
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.94
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     88,
+     570,
+     126
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q8-stem",
+   "text": "The graph shows how the velocity of a parachute jumper changes with time.\n\n[[fig:Q8-fig1]]",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 88,
+     "y1": 359
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q8-fig1",
+     "page": 20,
+     "box": [
+      184,
+      132,
+      526,
+      309
+     ],
+     "label": "graph of velocity in m/s (0 to 60) against time in s (0 to 120) with points labelled A, B and C",
+     "kind": "graph",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     20,
+     25,
+     88,
+     570,
+     359
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q8a-stem",
+   "text": "At point A, the parachute jumper is falling at terminal velocity and has not yet opened her parachute.",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 359,
+     "y1": 397
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     359,
+     570,
+     397
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q9a-stem",
+   "text": "A light ray travels from air into water.\n\nDiagram 1 shows the direction of the light ray and the wavefronts in air.\n\n[[fig:Q9-fig1]]\n\nThe refractive index of water is greater than the refractive index of air.",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 88,
+     "y1": 513
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q9-fig1",
+     "page": 23,
+     "box": [
+      150,
+      139,
+      493,
+      443
+     ],
+     "label": "diagram 1: horizontal boundary labelled air above and water below, parallel wavefront lines in air, and a light ray with an arrow heading towards the boundary",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.97
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     88,
+     570,
+     513
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q9b-stem",
+   "text": "Diagram 2 shows what can happen when a light ray travelling in glass meets the boundary with air.\n\nThe wavefronts are not shown in this diagram.\n\n[[fig:Q9-fig2]]",
+   "loc": [
+    {
+     "page": 24,
+     "y0": 88,
+     "y1": 435
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q9-fig2",
+     "page": 24,
+     "box": [
+      114,
+      190,
+      535,
+      350
+     ],
+     "label": "diagram 2: horizontal boundary labelled air above and glass below, with an incoming light ray with arrow meeting the boundary and a ray with arrow leaving the boundary downwards into the glass",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     24,
+     25,
+     88,
+     570,
+     435
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q10a-stem",
+   "text": "Diagram 1 shows a van accelerating along a horizontal road.\n\nThe horizontal forces acting on the van are shown.\n\n[[fig:Q10-fig1]]",
+   "loc": [
+    {
+     "page": 27,
+     "y0": 88,
+     "y1": 271
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q10-fig1",
+     "page": 27,
+     "box": [
+      148,
+      154,
+      524,
+      225
+     ],
+     "label": "diagram 1: side view of a van with an arrow labelled driving force = 2500 N and an arrow labelled force X",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.86
+    ]
+   },
+   "box": [
+    [
+     27,
+     25,
+     88,
+     570,
+     271
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q10b-stem",
+   "text": "Diagram 2 shows the resultant force acting on the van when it brakes.\n\n[[fig:Q10-fig2]]",
+   "loc": [
+    {
+     "page": 28,
+     "y0": 88,
+     "y1": 219
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q10-fig2",
+     "page": 28,
+     "box": [
+      138,
+      114,
+      513,
+      185
+     ],
+     "label": "diagram 2: side view of a van with an arrow labelled resultant force = 14 kN",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     28,
+     25,
+     88,
+     570,
+     219
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q11-stem",
+   "text": "A student investigates the magnetic fields produced by magnets.",
+   "loc": [
+    {
+     "page": 30,
+     "y0": 88,
+     "y1": 112
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.88
+    ]
+   },
+   "box": [
+    [
+     30,
+     25,
+     88,
+     570,
+     112
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q11b-stem",
+   "text": "The diagram shows the shape of the magnetic field around the bar magnet.\n\n[[fig:Q11-fig1]]",
+   "loc": [
+    {
+     "page": 31,
+     "y0": 88,
+     "y1": 439
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q11-fig1",
+     "page": 31,
+     "box": [
+      203,
+      136,
+      467,
+      402
+     ],
+     "label": "diagram of closed field lines around a bar magnet with its ends labelled S and N",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     31,
+     25,
+     88,
+     570,
+     439
+    ]
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "IG-PH-1P-1906-R-Q1ai",
+   "label": "1(a)(i)",
+   "q": "1",
+   "marks": 2,
+   "text": "Add a labelled arrow to the diagram to show the type of force from the star acting on object A.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 404,
+     "y1": 456
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q1-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "arrow originating at object A and directed towards the star by eye (1)",
+    "arrow labelled gravitational (force) (1)"
+   ],
+   "accepted": [
+    "weight",
+    "gravitational force",
+    "pull",
+    "force of gravity",
+    "gravity (condone)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "A large proportion did not answer at all. This idea has been asked before in the same way. Roughly a quarter remembered the force was gravitational and directed towards the centre.",
+    "figure": "Roughly a quarter of candidates remembered that the force on the orbiting star was gravitational in nature",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Did not recall that orbits are due to a gravitational force towards the star"
+     },
+     {
+      "type": "exam technique",
+      "text": "Many left the part blank"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Add",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     404,
+     570,
+     456
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q1aii",
+   "label": "1(a)(ii)",
+   "q": "1",
+   "marks": 1,
+   "text": "What is object A?\n\nA a comet\nB a galaxy\nC a moon\nD a planet",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 456,
+     "y1": 588
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q1-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "D - a planet (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "D",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Command word printed is What; MCQ convention used.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     456,
+     570,
+     588
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q1aiii",
+   "label": "1(a)(iii)",
+   "q": "1",
+   "marks": 1,
+   "text": "What is object B?\n\nA a comet\nB a galaxy\nC a moon\nD a planet",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 588,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q1-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "A - a comet (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "A",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.86
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     588,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q1b",
+   "label": "1(b)",
+   "q": "1",
+   "marks": 1,
+   "text": "State the name given to a large collection of billions of stars.",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 88,
+     "y1": 159
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "galaxy (1)"
+   ],
+   "accepted": [
+    "named galaxy e.g. Andromeda, Milky Way"
+   ],
+   "rejected": [
+    "universe (ignore)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.2",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     88,
+     570,
+     159
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q1c",
+   "label": "1(c)",
+   "q": "1",
+   "marks": 2,
+   "text": "Physicists classify stars according to their colour.\n\nEach group of stars of similar colour is called a spectral class.\n\nThe table gives information about colour and surface temperature for three spectral classes of stars.\n\nThe Sun belongs to spectral class G.\n\n[[fig:Q1-fig2]]\n\n| Spectral class | Colour | Surface temperature in kelvin |\n|---|---|---|\n| B | blue-white |  |\n| G | yellow | 5600 |\n| M | orange-red |  |\n\nComplete the table by suggesting values for the missing surface temperatures.",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 159,
+     "y1": 469
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1-fig2",
+     "page": 5,
+     "box": [
+      112,
+      271,
+      534,
+      404
+     ],
+     "label": "table with columns spectral class, colour, surface temperature in kelvin; rows B blue-white blank, G yellow 5600, M orange-red blank",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "needs": [],
+   "ms": [
+    "spectral class B to have any temperature higher than 5600 K (1)",
+    "spectral class M to have any temperature lower than 5600 K (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The new content linking star colour to surface temperature was understood by the majority of candidates.",
+    "figure": "understood by the majority of the candidates",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.8",
+    "spec_secondary": "4PH1:8.7",
+    "secondary_reason": "8.7/8.8 boundary ruling 1 Dec 2026: classifying stars by colour = 8.7; colour to surface temperature = 8.8",
+    "question_type": "recall or definition",
+    "command_word": "Complete",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "complete a table",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "8.7 (classify by colour) also considered; marks reward colour-temperature link.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     159,
+     570,
+     469
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q1d",
+   "label": "1(d)",
+   "q": "1",
+   "marks": 3,
+   "text": "There are stars in the universe with masses much greater than the mass of the Sun.\n\nDescribe what happens to these high-mass stars when they leave the main sequence stage of their evolution.",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 469,
+     "y1": 715
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "star becomes a red (super) giant (1)",
+    "(then) a supernova (1)",
+    "(leaving) a neutron star / black hole (1)",
+    "Max 2 for incorrect order"
+   ],
+   "accepted": [
+    "supergiant",
+    "pulsar"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most candidates correctly recalled the life cycle of stars much more massive than the Sun. Those who did not often gave the life cycle of Sun-like stars.",
+    "figure": "most candidates also correctly recalled the life cycle of stars much more massive than the Sun",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Gave the life cycle of a star of similar mass to the Sun"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.10",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     0.97,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     469,
+     570,
+     715
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q2ai",
+   "label": "2(a)(i)",
+   "q": "2",
+   "marks": 1,
+   "text": "State the role of the moderator in a nuclear fission power station.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 136,
+     "y1": 235
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "reduce the kinetic energy of neutrons (1)"
+   ],
+   "accepted": [
+    "slow down neutrons"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most correctly recalled that the moderator slows neutrons. Others confused it with control rods or did not mention neutrons.",
+    "figure": "Most candidates correctly recalled, in item 2(a)(i), that the moderator was present in nuclear reactors in order to slow down neutrons",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Confused moderator with control rods"
+     },
+     {
+      "type": "precise wording",
+      "text": "Did not mention neutrons"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.21",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     136,
+     570,
+     235
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q2ai",
+     "spec_primary": "4PH1:7.21",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q2aii",
+   "label": "2(a)(ii)",
+   "q": "2",
+   "marks": 2,
+   "text": "Some of the daughter nuclei produced in nuclear fission are highly radioactive and emit high energy neutrons when they decay.\n\nExplain which feature of a nuclear fission reactor reduces the risks from these high energy neutrons.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 235,
+     "y1": 442
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "to absorb (high energy) neutrons (1)",
+    "use of (concrete / lead) shielding (1)"
+   ],
+   "accepted": [
+    "absorb / reduce strength of neutron radiation",
+    "concrete walls",
+    "stop neutrons escaping (condone)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most realised neutrons needed to be absorbed or prevented from escaping; about a fifth identified outer walls or concrete shielding.",
+    "figure": "about a fifth correctly understood that this was the function of the outer walls or concrete shielding",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Did not name shielding as the feature"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.22",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     235,
+     570,
+     442
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q2aii",
+     "spec_primary": "4PH1:7.22",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q2aiii",
+   "label": "2(a)(iii)",
+   "q": "2",
+   "marks": 2,
+   "text": "The daughter nuclei can cause contamination and irradiation.\n\nDescribe the difference between contamination and irradiation.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 442,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "idea that contamination is when a non-radioactive object comes into contact with a radioactive material (1)",
+    "idea that irradiation is when radiation is present (1)"
+   ],
+   "accepted": [
+    "idea of exposure for 1 mark if no other mark scored (condone)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "New to the specification. Just over half reversed the ideas or gave unconnected ideas; irradiation was harder to put into words than contamination.",
+    "figure": "Just over half of the candidates reversed these two ideas or presented ideas that were not connected to the question",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Reversed contamination and irradiation"
+     },
+     {
+      "type": "precise wording",
+      "text": "Struggled to express irradiation"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.15",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.94
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     442,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q2bi",
+   "label": "2(b)(i)",
+   "q": "2",
+   "marks": 2,
+   "text": "Describe the process of nuclear fusion.",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 112,
+     "y1": 267
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q2b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any two from:",
+    "creation of a (large) nucleus from small nuclei (1)",
+    "resulting in a loss of mass (1)",
+    "and the release of energy (1)"
+   ],
+   "accepted": [
+    "fusing of two nuclei (condone)",
+    "reference to E=mc2",
+    "converted to energy (condone)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "About equal proportions correctly described combining small nuclei into a larger one. Fewer mentioned energy release and fewer still the mass loss.",
+    "figure": "Rather fewer candidates mentioned that this released energy and fewer still knew that this was due to a mass loss",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Omitted the loss of mass"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.24",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     112,
+     570,
+     267
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q2bii",
+   "label": "2(b)(ii)",
+   "q": "2",
+   "marks": 1,
+   "text": "State where nuclear fusion occurs naturally.",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 267,
+     "y1": 366
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q2b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "(in) star(s) (1)"
+   ],
+   "accepted": [
+    "named star e.g. The Sun"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "About two-thirds of candidates identified that fusion takes place in stars.",
+    "figure": "About two-thirds of candidates identified that nuclear fusion takes place in stars",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.25",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     267,
+     570,
+     366
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q2bii",
+     "spec_primary": "4PH1:7.25",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q2biii",
+   "label": "2(b)(iii)",
+   "q": "2",
+   "marks": 3,
+   "text": "Generating electricity from nuclear fusion is very difficult as the conditions needed are hard to achieve and maintain.\n\nExplain the conditions required for nuclear fusion.",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 366,
+     "y1": 612
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q2b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any three from:",
+    "high temperature required (1)",
+    "to increase kinetic energy of nuclei (1)",
+    "high pressure required (1)",
+    "(because) nuclei need to be close enough to collide (1)",
+    "(since) nuclei repel each other (1)"
+   ],
+   "accepted": [
+    "to make nuclei move faster",
+    "particles or atoms for kinetic energy mark",
+    "higher level answers in terms of short range strong nuclear force"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "About a third gave full descriptions; some omitted high pressure. Higher-level answers gave reasons why high temperature and pressure are needed.",
+    "figure": "Approximately a third of candidates gave full and complete descriptions of the conditions required for nuclear fusion",
+    "band": "25 to 50",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Omitted the high pressure condition"
+     },
+     {
+      "type": "precise wording",
+      "text": "Did not give reasons for the conditions"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.26",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.96
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     366,
+     570,
+     612
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q2biii",
+     "spec_primary": "4PH1:7.26",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q3a",
+   "label": "3(a)",
+   "q": "3",
+   "marks": 2,
+   "text": "State what is meant by the term **isotope**.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 168,
+     "y1": 324
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "(nuclei with) the same number of protons (1)",
+    "(but) different number of neutrons (1)"
+   ],
+   "accepted": [
+    "same atomic number / same element",
+    "different nucleon / mass number / atomic mass"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Isotopes, proton number and neutron number were tested extensively in the previous specification.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.3",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     168,
+     570,
+     324
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q3b",
+   "label": "3(b)",
+   "q": "3",
+   "marks": 1,
+   "text": "How many protons are in the nucleus of lead-210?\n\nA 82\nB 128\nC 210\nD 292",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 324,
+     "y1": 458
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q3-stem",
+     "use": "the symbol for lead-210"
+    }
+   ],
+   "ms": [
+    "A (82) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "A",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.2",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Command word printed is How many; MCQ convention used. 7.3 (atomic number) also fits.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     324,
+     570,
+     458
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q3ci",
+   "label": "3(c)(i)",
+   "q": "3",
+   "marks": 2,
+   "text": "A sample of lead-210 has an initial activity of 240 Bq.\n\nAfter 66 years, the activity of the sample is 30 Bq.\n\nCalculate the half-life of lead-210.\n\nhalf-life = ____ years",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 458,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "evidence of 3 half-lives (1)",
+    "correct evaluation (1)",
+    "e.g. 240 / 2^3 = 30; 66 / 3 = 22 (years)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Answered correctly by just over half of candidates, showing excellent arithmetic skills.",
+    "figure": "correctly answered by just over half of the candidates",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     458,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q3cii",
+   "label": "3(c)(ii)",
+   "q": "3",
+   "marks": 2,
+   "text": "Lead-210 decays into lead-206 through a number of stages.\n\nThis involves one alpha decay and a number of beta decays.\n\nThis incomplete equation summarises these stages.\n\n$^{210}_{82}\\text{Pb} \\rightarrow {}^{206}_{82}\\text{Pb} + {}^{\\ldots\\ldots}_{\\ldots\\ldots}\\alpha + {}^{\\ldots\\ldots}\\,{}^{0}_{-1}\\beta$\n\nComplete the equation by giving the missing numbers.\n\nWrite your answers in the spaces provided.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 88,
+     "y1": 296
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q3-stem",
+     "use": "the symbol for lead-210"
+    }
+   ],
+   "ms": [
+    "correct atomic and mass numbers used for alpha particle (1)",
+    "correct evaluation of number of beta particles (1)",
+    "e.g. alpha: atomic number 2, mass number 4; therefore 2 beta decays (to get back to 82)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Nearly two-thirds completed the equation. Successful candidates used 4 nucleons including 2 protons for alpha, then deduced two beta particles.",
+    "figure": "Nearly two-thirds of candidates could complete the nuclear equation",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.8",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Complete",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Blanks in the printed equation: before alpha (superscript and subscript numbers, written as dotted lines) and before beta count. Rendered approximately in text.",
+   "verified": {
+    "value": true,
+    "method": "second look (corrected)",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     9,
+     25,
+     88,
+     570,
+     296
+    ]
+   ],
+   "text_first": "Lead-210 decays into lead-206 through a number of stages.\n\nThis involves one alpha decay and a number of beta decays.\n\nThis incomplete equation summarises these stages.\n\n$^{210}_{82}\\mathrm{Pb} \\rightarrow {}^{206}_{82}\\mathrm{Pb} + {}^{\\_\\_}_{\\_\\_}\\alpha + {}^{0}_{-1}\\beta$ with a blank before each of the symbols $\\alpha$ and $\\beta$ (the mass number and atomic number of the alpha particle, and the number of beta particles)\n\nComplete the equation by giving the missing numbers.\n\nWrite your answers in the spaces provided."
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q4ai",
+   "label": "4(a)(i)",
+   "q": "4",
+   "marks": 1,
+   "text": "State how energy is transferred from the Sun to the water.",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 379,
+     "y1": 478
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q4-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-1P-1906-R-Q4a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "by radiation / by (infrared) light (1)"
+   ],
+   "accepted": [
+    "EM waves / IR",
+    "visible, UV, sunlight (condone)",
+    "light rays (condone)"
+   ],
+   "rejected": [
+    "heat (ignore)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most understood the transfer was by radiation or described an acceptable EM wave.",
+    "figure": "most candidates understood that the correct energy transfer was by radiation or described an acceptable EM wave",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     379,
+     570,
+     478
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q4aii",
+   "label": "4(a)(ii)",
+   "q": "4",
+   "marks": 1,
+   "text": "State what happens to the average speed of the water molecules as the water is heated.",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 478,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q4a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "(average speed) increases (1)"
+   ],
+   "accepted": [
+    "faster"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Virtually all candidates correctly identified an increase in average speed of the particles.",
+    "figure": "Virtually all candidates correctly identified this causes an increase in the average speed of the particles",
+    "band": "over 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.8P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 5.8P (heating raises temperature) and 5.10P (particle motion in liquids); 5.18 is gases only.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     478,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q4aii",
+     "spec_primary": "4PH1:5.18",
+     "question_type": "recall or definition",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "5.18 (gas) vs 5.10P (particle motion); water is liquid"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q4bi",
+   "label": "4(b)(i)",
+   "q": "4",
+   "marks": 1,
+   "text": "Suggest why the water cools down at night.",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 112,
+     "y1": 211
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q4b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Either idea that water temperature is greater than the outside temperature (1)",
+    "Or not receiving radiation / light from the Sun (1)"
+   ],
+   "accepted": [
+    "RA",
+    "heat or sunlight for light or radiation (condone)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most described why the pool cools, either no longer receiving radiation or, less often, that the water is warmer than the surroundings.",
+    "figure": "most candidates also described why the pool would start to cool down",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Suggest",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     112,
+     570,
+     211
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q4bii",
+   "label": "4(b)(ii)",
+   "q": "4",
+   "marks": 4,
+   "text": "Photograph 2 shows the swimming pool with a plastic cover over the water.\n\n[[fig:Q4-fig2]]\n\nExplain why the plastic cover reduces how much the water cools down at night.",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 211,
+     "y1": 743
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig2",
+     "page": 11,
+     "box": [
+      202,
+      246,
+      444,
+      429
+     ],
+     "label": "photograph of the swimming pool with a dark plastic cover over the water, captioned Photograph 2",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q4b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any four from:",
+    "cover traps air (1)",
+    "(trapped) air is a poor conductor / (good) insulator (1)",
+    "plastic is a poor conductor / (good) insulator (1)",
+    "conduction reduced (1)",
+    "convection reduced / stopped (1)",
+    "less evaporation (from water surface) (1)"
+   ],
+   "accepted": [
+    "conduction stopped (condone)",
+    "no evaporation (condone)"
+   ],
+   "rejected": [
+    "traps heat (ignore)",
+    "reference to radiation (ignore)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Tests conduction and convection. Helpful to state which object is hotter and the materials involved: trapped air and the plastic cover.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Did not identify the trapped air and plastic as the insulating materials"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.10",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "photo",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     0.96,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     211,
+     570,
+     743
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q5ai",
+   "label": "5(a)(i)",
+   "q": "5",
+   "marks": 2,
+   "text": "Use the diagram to determine the mean diameter of the cylinder of putty.\n\nmean diameter = ____ cm",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 512,
+     "y1": 638
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q5-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-1P-1906-R-Q5a-stem",
+     "use": "the diagram of the cross-sectional area"
+    }
+   ],
+   "ms": [
+    "diameter measured within range 3.5-4.0 cm (1)",
+    "evidence of finding a mean of the diameter (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The vast majority used excellent practical skills in 5(a), measuring the diameter at least twice and finding the mean. Others measured once only.",
+    "figure": "The vast majority of candidates used excellent practical skills in item 5(a)",
+    "band": "over 75",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "Measured the diameter once only and did not find a mean"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Determine",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "No spec statement for measuring a diameter/area; assigned to the resistance investigation (2.13). Alternative 2.9.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     512,
+     570,
+     638
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q5ai",
+     "spec_primary": "4PH1:2.13",
+     "question_type": "graph or data reading",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "no spec statement for resistance vs cross-sectional area; 2.13 used for whole experiment"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q5aii",
+   "label": "5(a)(ii)",
+   "q": "5",
+   "marks": 2,
+   "text": "Calculate the cross-sectional area of the cylinder of putty in cm$^2$.\n\n[area of a circle = $\\pi \\times \\text{radius}^2$]\n\ncross-sectional area = ____ cm$^2$",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 638,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-1P-1906-R-Q5ai",
+     "use": "the mean diameter"
+    }
+   ],
+   "ms": [
+    "substitution of radius into given formula (1)",
+    "evaluation of area within range 9.6-12.6 cm2 (1)",
+    "1 mark max if diameter used instead of radius"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most calculated the area correctly; those who lost marks used the diameter instead of the radius in the formula.",
+    "figure": "The vast majority of candidates used excellent practical skills in item 5(a)",
+    "band": "over 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Used diameter instead of radius in the area formula"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-1P-1906-R-Q5ai"
+    ],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "No spec statement for area of a circle; assigned to the investigation topic. ER comment covers 5(a) as a whole. MS range implies own-answer carried forward.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     638,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q5aii",
+     "spec_primary": "4PH1:2.13",
+     "question_type": "calculation",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "area of circle is maths; experiment-level statement 2.13"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q5b",
+   "label": "5(b)",
+   "q": "5",
+   "marks": 3,
+   "text": "The student connects a cylinder of putty to a battery.\n\nHe measures the voltage of the cylinder and the current in the circuit.\n\nComplete the circuit diagram, adding suitable instruments to measure the voltage of the cylinder and the current in the circuit.\n\n[[fig:Q5-fig3]]",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 88,
+     "y1": 411
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig3",
+     "page": 14,
+     "box": [
+      277,
+      205,
+      375,
+      357
+     ],
+     "label": "incomplete circuit diagram: battery symbol at top and a box labelled putty cylinder below, with no connecting wires or instruments",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q5-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "correct circuit symbols for both voltmeter and ammeter (1)",
+    "ammeter connected in series (1)",
+    "voltmeter connected in parallel with putty cylinder (1)"
+   ],
+   "accepted": [
+    "voltmeter connected in parallel with battery",
+    "voltmeter connected in parallel across putty and ammeter"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Three-quarters drew perfectly acceptable circuit diagrams. A small number put the voltmeter in series with the putty.",
+    "figure": "Three-quarters of the candidates drew perfectly acceptable circuit diagrams",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Voltmeter connected in series with the putty"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.9",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Complete",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     88,
+     570,
+     411
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q5ci",
+   "label": "5(c)(i)",
+   "q": "5",
+   "marks": 2,
+   "text": "Calculate the resistance of the cylinder when the cross-sectional area of the cylinder is 24.6 cm$^2$.\n\nGive your answer to 3 significant figures.\n\nresistance = ____ $\\Omega$",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 687,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q5c-stem",
+     "use": "the table of results"
+    }
+   ],
+   "ms": [
+    "42.6 (1)",
+    "3 s.f. used (1)",
+    "mark independently"
+   ],
+   "accepted": [
+    "42.6168..."
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "A few ignored the instruction to give the resistance to 3 significant figures.",
+    "figure": "A few ignored the instruction to give the resistance to 3 significant figures",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "Ignored the instruction to give 3 significant figures"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "sig figs penalised",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     687,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q5cii",
+   "label": "5(c)(ii)",
+   "q": "5",
+   "marks": 3,
+   "text": "Plot a graph of resistance on the y-axis and cross-sectional area on the x-axis.",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 88,
+     "y1": 126
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q5c-stem",
+     "use": "the table of results"
+    },
+    {
+     "part": "IG-PH-1P-1906-R-Q5ci",
+     "use": "the resistance for 24.6 cm2 (final point)"
+    },
+    {
+     "part": "IG-PH-1P-1906-R-Q5ciii",
+     "use": "the blank grid"
+    }
+   ],
+   "ms": [
+    "suitable linear scale chosen (>50% of grid used); orientation needs to be correct (1)",
+    "axes labelled with quantities and units (1)",
+    "plotting correct to nearest half square; all points must be correct (1)",
+    "ignore plotting of final point"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Three-quarters chose appropriate scales and plotted well; a quarter misplotted points or drew a poor curve of best fit.",
+    "figure": "a quarter of candidates either misplotted one (or more) points or drew a low-quality curve of best fit",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Misplotted one or more points"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Plot",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-1P-1906-R-Q5ci"
+    ],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "No spec statement for graph plotting; assigned to the investigation topic. The blank grid is printed under part (iii) and is used for both (ii) and (iii).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     88,
+     570,
+     126
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q5cii",
+     "spec_primary": "4PH1:2.13",
+     "question_type": "sketch or draw",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "plotting resistance vs area; no better statement"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q5ciii",
+   "label": "5(c)(iii)",
+   "q": "5",
+   "marks": 1,
+   "text": "Draw the curve of best fit.\n\n[[fig:Q5-fig5]]",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 126,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig5",
+     "page": 15,
+     "box": [
+      169,
+      179,
+      567,
+      520
+     ],
+     "label": "blank graph paper grid with no axes labelled, used for plotting resistance against cross-sectional area",
+     "kind": "grid",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "part": "IG-PH-1P-1906-R-Q5cii",
+     "use": "the plotted points"
+    }
+   ],
+   "ms": [
+    "line (curve) of best fit acceptable; smooth curve with points evenly distributed about it (1)",
+    "allow ECF from plotting"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Curves of best fit often had a fair distribution of points above and below the curve and were smooth enough.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-1P-1906-R-Q5cii"
+    ],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "No spec statement for drawing a line of best fit; assigned to the investigation topic.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.83
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     126,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q5ciii",
+     "spec_primary": "4PH1:2.13",
+     "question_type": "sketch or draw",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "best-fit curve; experiment-level statement"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q5d",
+   "label": "5(d)",
+   "q": "5",
+   "marks": 4,
+   "text": "The student extends his investigation by connecting two new identical cylinders to a battery.\n\nThe diagram shows the circuit he uses.\n\n[[fig:Q5-fig6]]\n\nHe measures the voltage of each cylinder and the total current in the circuit.\n\nDiscuss how his measurements of voltage and current compare with the measurements when only one of these cylinders is used.",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 88,
+     "y1": 745
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig6",
+     "page": 16,
+     "box": [
+      236,
+      161,
+      411,
+      389
+     ],
+     "label": "circuit diagram: battery at top connected to two boxes each labelled putty cylinder, arranged one above the other between two junction dots",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q5-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "voltage stays the same (1)",
+    "(because) each putty cylinder is connected in parallel (with the cells) (1)",
+    "total current doubles (1)",
+    "(because) current in each putty cylinder stays the same (as before) and these currents add together (1)"
+   ],
+   "accepted": [
+    "current increases",
+    "resistors in parallel have lower total resistance",
+    "correct use of resistors in parallel formula"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Over half scored 0 or 1 mark. Responses held low-level ideas about series and parallel; a comparison with the single-cylinder circuit was needed, with the cell current doubling.",
+    "figure": "Over half of all candidates scored either 0 or 1 mark for item 5(d)",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Low-level ideas about series and parallel circuits"
+     },
+     {
+      "type": "exam technique",
+      "text": "Did not compare with the one-cylinder circuit"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.18",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "deduce and conclude",
+    "command_word": "Discuss",
+    "maths_skill": [
+     "ratio and proportion"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Spec: hesitated between 2.18 (same voltage in parallel) and 2.8/2.17 (current). Type: prediction marks so deduce and conclude, alternative explanation (1 to 4 marks).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     88,
+     570,
+     745
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q5d",
+     "spec_primary": "4PH1:2.18",
+     "question_type": "deduce and conclude",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "explanation vs deduce and conclude; parallel voltage same (2.18), also 2.17"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q6ai",
+   "label": "6(a)(i)",
+   "q": "6",
+   "marks": 1,
+   "text": "State the formula linking density, mass and volume.",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 272,
+     "y1": 365
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q6-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "density = mass / volume (1)"
+   ],
+   "accepted": [
+    "rearrangements and symbols e.g. V = m / rho or D = M / V"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The formula relating mass, density and volume was recalled well by a large majority.",
+    "figure": "a large majority of candidates recalling it",
+    "band": "over 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.3",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     272,
+     570,
+     365
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q6aii",
+   "label": "6(a)(ii)",
+   "q": "6",
+   "marks": 2,
+   "text": "Calculate the volume of the ball.\n\nvolume = ____ cm$^3$",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 365,
+     "y1": 488
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q6a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "substitution OR rearrangement (1)",
+    "evaluation (1)",
+    "e.g. V = m / rho OR 2.3 = 19 / V; (V =) 8.3 (cm3)"
+   ],
+   "accepted": [
+    "8.26..."
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "A large majority recalled the formula and rearranged it successfully to find the correct volume.",
+    "figure": "a large majority of candidates recalling it and being able to rearrange it successfully",
+    "band": "over 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.3",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     17,
+     25,
+     365,
+     570,
+     488
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q6bi",
+   "label": "6(b)(i)",
+   "q": "6",
+   "marks": 1,
+   "text": "State the formula linking pressure difference, height, density and gravitational field strength.",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 511,
+     "y1": 638
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q6b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "pressure difference = height x density x g (1)"
+   ],
+   "accepted": [
+    "standard symbols e.g. p = h x rho x g"
+   ],
+   "rejected": [
+    "gravity"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Item 6(b) was very well answered.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.7",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     511,
+     570,
+     638
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q6bii",
+   "label": "6(b)(ii)",
+   "q": "6",
+   "marks": 2,
+   "text": "Calculate the increase in pressure at this depth.\n\n[density of water = 1000 kg/m$^3$]\n\nincrease in pressure = ____ Pa",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 638,
+     "y1": 798
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q6b-stem",
+     "use": "depth of 560 cm"
+    }
+   ],
+   "ms": [
+    "substitution (1)",
+    "evaluation (1)",
+    "e.g. (p =) 5.6 x 1000 x 10; (p =) 56 000 (Pa)",
+    "-1 if POT error in substitution"
+   ],
+   "accepted": [
+    "g = 9.8(1) m/s2 (gives 54 880 or 54 936, both round to 55 000)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Very well answered, although some did not convert the height into metres correctly.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Did not convert height from cm to m correctly"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.7",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "formula sheet"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Formula sheet states g = 10 m/s2.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     638,
+     570,
+     798
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q7a",
+   "label": "7(a)",
+   "q": "7",
+   "marks": 6,
+   "text": "Design a suitable method for the student's investigation.\n\nYour answer should include\n\n- the measuring equipment needed\n- details of the independent, dependent and control variables\n- how the average speed will be determined\n\nYou may include a diagram to help your answer.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 126,
+     "y1": 790
+    },
+    {
+     "page": 19,
+     "y0": 60,
+     "y1": 267
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q7-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "MP1 ruler / tape measure (1)",
+    "MP2 stopclock / stopwatch (1)",
+    "MP3 surface material is the independent variable (1)",
+    "MP4 (average) speed is the dependent variable (1)",
+    "MP5 any one control variable: size / mass / material / area / weight of block; height / angle / gradient of ramp; initial force given to block; distance travelled down the ramp (1)",
+    "MP6 use of (average) speed = distance travelled / time (1)"
+   ],
+   "accepted": [
+    "timer (condone)",
+    "light gates connected to timing device",
+    "camera if freeze-frame / timestamp technique described",
+    "time as the dependent variable",
+    "keep constant for control variable",
+    "push, initial speed or velocity",
+    "same starting and finishing point"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many have good experience of devising experiments; full marks most common. Otherwise excellent answers scored 4 because independent and dependent variables were unclear or absent. Light gates and cameras need use explained.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "Did not state independent and dependent variables clearly"
+     },
+     {
+      "type": "practical understanding",
+      "text": "Named light gates or cameras without saying how data were used"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Design",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Spec: hesitated between 1.5 (investigate motion of everyday objects) and 1.4 (average speed = distance/time). 6 marks MP-based, not levels-marked, so experimental method rather than extended response.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     126,
+     570,
+     790
+    ],
+    [
+     19,
+     25,
+     60,
+     570,
+     267
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q7a",
+     "spec_primary": "4PH1:1.4",
+     "question_type": "experimental method",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "1.4 (average speed method) vs 1.5 (investigate motion practical)"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q7b",
+   "label": "7(b)",
+   "q": "7",
+   "marks": 1,
+   "text": "Justify why the student should display their results as a bar chart.",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 267,
+     "y1": 419
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q7-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-1P-1906-R-Q7a",
+     "use": "the independent variable (surface material)"
+    }
+   ],
+   "ms": [
+    "(bar chart because) surface material is a categoric / discontinuous / non-continuous variable (1)"
+   ],
+   "accepted": [
+    "discrete variable (condone)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Key idea: a bar chart suits a categoric or discrete independent variable. This was tested often in the previous specification.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Did not link bar chart to a categoric independent variable"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Justify",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "No spec statement covers choosing chart type; attached to the investigation of Q7(a). Type alternative: recall or definition.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     267,
+     570,
+     419
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q7b",
+     "spec_primary": "4PH1:1.4",
+     "question_type": "experimental method",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "bar chart choice; no matching spec statement; kept with experiment 1.4; could be recall or explanation"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q8ai",
+   "label": "8(a)(i)",
+   "q": "8",
+   "marks": 1,
+   "text": "Which statement is correct about the parachute jumper at point A?\n\nA acceleration and air resistance are equal\nB acceleration and velocity are equal\nC weight and acceleration are equal\nD weight and air resistance are equal",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 397,
+     "y1": 539
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q8-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-1P-1906-R-Q8a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "D - weight and air resistance are equal (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "D",
+   "er": {
+    "comment": "Answered well; most identified weight and air resistance as forces that are equal in magnitude.",
+    "figure": "most candidates correctly identified that weight and air resistance were both forces and were equal in magnitude",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.21",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     397,
+     570,
+     539
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q8aii",
+   "label": "8(a)(ii)",
+   "q": "8",
+   "marks": 1,
+   "text": "Which is the best estimate of the distance fallen by the parachute jumper from the start until point A?\n\nA 50 m\nB 1300 m\nC 2300 m\nD 2700 m",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 539,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q8-stem",
+     "use": "the graph"
+    },
+    {
+     "block": "IG-PH-1P-1906-R-Q8a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "C - 2300 m (1)",
+    "one large square represents 200 m; area is between 6.5 and 12.5 large squares"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "C",
+   "er": {
+    "comment": "Successful candidates found what one large square under the graph represents and deduced the area was between 7 and 12 large squares.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.9",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "gradient or area of a graph"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     539,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q8b",
+   "label": "8(b)",
+   "q": "8",
+   "marks": 4,
+   "text": "The parachute jumper opens her parachute at point B.\n\nHer velocity decreases until she reaches terminal velocity again at point C.\n\nExplain this change in velocity.",
+   "loc": [
+    {
+     "page": 21,
+     "y0": 88,
+     "y1": 468
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q8-stem",
+     "use": "points B and C on the graph"
+    }
+   ],
+   "ms": [
+    "any four from:",
+    "MP1 air resistance increases (greatly) when parachute is opened (1)",
+    "MP2 idea that air resistance is greater than the weight (1)",
+    "MP3 (therefore) deceleration / upwards acceleration (1)",
+    "MP4 idea that air resistance decreases with speed (1)",
+    "MP5 resultant force (eventually) becomes zero (1)",
+    "MP6 constant speed achieved (1)"
+   ],
+   "accepted": [
+    "drag for air resistance",
+    "upwards force",
+    "upwards force bigger than downwards force",
+    "idea of upwards resultant force",
+    "forces are balanced again",
+    "air resistance = weight",
+    "no acceleration"
+   ],
+   "rejected": [
+    "velocity decreases (ignore)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Familiar ideas about forces and the condition for terminal velocity, a zero resultant force. Most recalled much of the detail.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.21",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     21,
+     25,
+     88,
+     570,
+     468
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q8c",
+   "label": "8(c)",
+   "q": "8",
+   "marks": 1,
+   "text": "After point C, the parachute jumper continues to fall at a constant velocity.\n\nAs she falls, energy is transferred from a gravitational store.\n\nWhich store is the energy transferred into?\n\nA chemical store\nB gravitational store\nC kinetic store\nD thermal store",
+   "loc": [
+    {
+     "page": 21,
+     "y0": 468,
+     "y1": 642
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "D - thermal store (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "D",
+   "er": {
+    "comment": "Very few identified that the thermal store increases as the gravitational store decreases. The kinetic store cannot increase at constant velocity.",
+    "figure": "Very few candidates identified that the thermal store was increasing as the gravitational store decreased",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Chose kinetic store despite constant velocity"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.2",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     21,
+     25,
+     468,
+     570,
+     642
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q9ai",
+   "label": "9(a)(i)",
+   "q": "9",
+   "marks": 3,
+   "text": "Complete diagram 1 by showing\n\n- the wavefronts in the water\n- the path of the light ray in the water",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 513,
+     "y1": 589
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q9a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "light ray refracting and bending in the correct direction (1)",
+    "wavefronts in water drawn closer together by eye (1)",
+    "wavefronts drawn in water join up with wavefronts in air (1)"
+   ],
+   "accepted": [
+    "wavefronts allowed wherever seen in diagram"
+   ],
+   "rejected": [
+    "any response in the air e.g. reflected wavefronts or ray (ignore)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Wavefront was new to the specification. The majority did well, seeing that wavefronts must join at the boundary and that waves bend towards the normal in the slower medium.",
+    "figure": "The majority of candidates answered this well",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.16",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Complete",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     513,
+     570,
+     589
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q9aii",
+   "label": "9(a)(ii)",
+   "q": "9",
+   "marks": 2,
+   "text": "Explain what happens to the wavelength of light when it passes from air into water.",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 589,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q9a-stem",
+     "use": "The refractive index of water is greater than the refractive index of air."
+    }
+   ],
+   "ms": [
+    "wavelength decreases (1)",
+    "(because) wave speed decreases and frequency remains constant (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.9",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 3.9 (refraction) and 3.5 (v = f lambda) / 3.3.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     589,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q9aii",
+     "spec_primary": "4PH1:3.9",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "3.9 refraction vs 3.5 v=f lambda"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q9bi",
+   "label": "9(b)(i)",
+   "q": "9",
+   "marks": 1,
+   "text": "Add the normal to diagram 2.",
+   "loc": [
+    {
+     "page": 24,
+     "y0": 435,
+     "y1": 473
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q9b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "normal drawn at right angles where light ray meets boundary; judge by eye (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many had done or seen this named practical. Normal lines were well constructed and the angle measured expertly.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Add",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 3.17 / 3.19 (practical on glass block) and 3.16 (draw ray diagrams).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     24,
+     25,
+     435,
+     570,
+     473
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q9bi",
+     "spec_primary": "4PH1:3.16",
+     "question_type": "sketch or draw",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": ""
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q9bii",
+   "label": "9(b)(ii)",
+   "q": "9",
+   "marks": 1,
+   "text": "Measure the angle of incidence in diagram 2.\n\nangle of incidence = ____ degrees",
+   "loc": [
+    {
+     "page": 24,
+     "y0": 473,
+     "y1": 553
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q9b-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-1P-1906-R-Q9bi",
+     "use": "the normal"
+    }
+   ],
+   "ms": [
+    "55 degrees (1)",
+    "allow range 54-56 degrees"
+   ],
+   "accepted": [
+    "54-56 degrees"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Normal lines were well constructed and the angle measured expertly.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Measure",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-1P-1906-R-Q9bi"
+    ],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Same spec hesitation as 9(b)(i).",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     24,
+     25,
+     473,
+     570,
+     553
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q9bii",
+     "spec_primary": "4PH1:3.15",
+     "question_type": "graph or data reading",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "measuring angle of incidence; 3.15 vs 3.16; depends on diagram"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q9biii",
+   "label": "9(b)(iii)",
+   "q": "9",
+   "marks": 3,
+   "text": "The glass has a refractive index of 1.6\n\nCalculate the critical angle of the glass-air boundary.\n\ncritical angle = ____ degrees",
+   "loc": [
+    {
+     "page": 24,
+     "y0": 553,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "substitution into sin c = 1/n (1)",
+    "rearrangement (1)",
+    "evaluation (1)",
+    "e.g. sin c = 1/1.6; c = sin^-1 (1/1.6); c = 39 degrees"
+   ],
+   "accepted": [
+    "38.682...",
+    "intermediate rounding (condone)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The calculation was well performed provided the candidate remembered the correct equation.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Did not recall the critical angle equation"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.22",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     0.94,
+     0.94
+    ]
+   },
+   "box": [
+    [
+     24,
+     25,
+     553,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q9biv",
+   "label": "9(b)(iv)",
+   "q": "9",
+   "marks": 3,
+   "text": "Explain the path of the light ray shown in diagram 2.",
+   "loc": [
+    {
+     "page": 25,
+     "y0": 88,
+     "y1": 297
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q9b-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-1P-1906-R-Q9bii",
+     "use": "the angle of incidence"
+    },
+    {
+     "part": "IG-PH-1P-1906-R-Q9biii",
+     "use": "the critical angle"
+    }
+   ],
+   "ms": [
+    "(path shows) total internal reflection (1)",
+    "(because) ray is travelling from high to low refractive index (1)",
+    "(and) angle of incidence is greater than the critical angle (1)"
+   ],
+   "accepted": [
+    "TIR",
+    "reduction of optical density / increase in speed from glass to air"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most referred to total internal reflection and at least one condition, usually angle of incidence greater than critical angle. Less well remembered was that the ray must start in the slower medium.",
+    "figure": "Most candidates made reference in item 9(b)(iv) to Total Internal Reflection and at least one of the conditions for TIR to happen",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Omitted that the ray must be travelling in the slower medium first"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.20",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "compare values to conclude"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-1P-1906-R-Q9bii",
+     "IG-PH-1P-1906-R-Q9biii"
+    ],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "3.21 (critical angle) is a close alternative.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     25,
+     25,
+     88,
+     570,
+     297
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q9biv",
+     "spec_primary": "4PH1:3.21",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "random",
+     "note": "3.21 critical angle vs 3.20 TIR"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q10ai",
+   "label": "10(a)(i)",
+   "q": "10",
+   "marks": 1,
+   "text": "Force X opposes the motion of the van.\n\nState the name of force X.",
+   "loc": [
+    {
+     "page": 27,
+     "y0": 271,
+     "y1": 365
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q10a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "friction / air resistance / drag (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Item 10(a) caused few problems as almost all recalled the ideas about drag and resultant force.",
+    "figure": "almost all candidates recalled the ideas about drag and resultant force",
+    "band": "over 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.16",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     27,
+     25,
+     271,
+     570,
+     365
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q10aii",
+   "label": "10(a)(ii)",
+   "q": "10",
+   "marks": 1,
+   "text": "The resultant force acting on the van is 1500 N.\n\nCalculate the magnitude of force X.\n\n[assume X is the only horizontal force opposing the motion of the van]\n\nforce X = ____ N",
+   "loc": [
+    {
+     "page": 27,
+     "y0": 365,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q10a-stem",
+     "use": "driving force = 2500 N"
+    }
+   ],
+   "ms": [
+    "1000 (N) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Item 10(a) caused few problems as almost all recalled the ideas about drag and resultant force.",
+    "figure": "almost all candidates recalled the ideas about drag and resultant force",
+    "band": "over 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.15",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     27,
+     25,
+     365,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q10bi",
+   "label": "10(b)(i)",
+   "q": "10",
+   "marks": 1,
+   "text": "State the formula linking resultant force, mass and acceleration.",
+   "loc": [
+    {
+     "page": 28,
+     "y0": 219,
+     "y1": 305
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "(resultant) force = mass x acceleration (1)"
+   ],
+   "accepted": [
+    "rearrangements and standard symbols e.g. a = F/m"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Familiar ideas, completed very well.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     28,
+     25,
+     219,
+     570,
+     305
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q10bii",
+   "label": "10(b)(ii)",
+   "q": "10",
+   "marks": 3,
+   "text": "The mass of the van is 1900 kg.\n\nCalculate the acceleration of the van when it brakes.\n\nGive the unit.\n\nacceleration = ____ unit ____",
+   "loc": [
+    {
+     "page": 28,
+     "y0": 305,
+     "y1": 561
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q10b-stem",
+     "use": "resultant force = 14 kN"
+    }
+   ],
+   "ms": [
+    "substitution AND rearrangement (1)",
+    "evaluation; -1 for POT error (1)",
+    "unit (1), mark independently",
+    "e.g. (a =) (-)14000 / 1900 = (-)7.4"
+   ],
+   "accepted": [
+    "7.4, 7.36842...",
+    "m s-2 for m/s2"
+   ],
+   "rejected": [
+    "N/kg (ignore)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Familiar ideas and completed very well; many students had excellent attempts.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Power-of-ten error converting kN to N"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "unit required",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     28,
+     25,
+     305,
+     570,
+     561
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q10biii",
+   "label": "10(b)(iii)",
+   "q": "10",
+   "marks": 3,
+   "text": "The van was travelling at an initial speed of 18 m/s before braking and coming to rest.\n\nCalculate the distance travelled by the van while it is braking.\n\n[assume that the acceleration remains constant]\n\ndistance travelled = ____ m",
+   "loc": [
+    {
+     "page": 28,
+     "y0": 561,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-1P-1906-R-Q10bii",
+     "use": "the acceleration"
+    }
+   ],
+   "ms": [
+    "substitution into v^2 = u^2 + 2as (1), no mark for equation alone as given",
+    "rearrangement (1)",
+    "evaluation; -1 if negative sign given with answer (1)",
+    "e.g. 0 = 18^2 + (2 x -7.4 x s); (s =) 324 / (2 x 7.4) = 22 (m)",
+    "allow time to stop of 2.4 s for 1 mark"
+   ],
+   "accepted": [
+    "ecf from (b)(ii)",
+    "answer in range 21.8-22.0"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Using the given formula led to success. A minority found the stopping time 2.4 s then got stuck; average speed 9 m/s also works. Identify v (0) and u (18).",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Confused signs and which of v and u is 0 and 18 m/s"
+     },
+     {
+      "type": "exam technique",
+      "text": "Stopped after finding the stopping time"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.10",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "formula sheet"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-1P-1906-R-Q10bii"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.96
+    ]
+   },
+   "box": [
+    [
+     28,
+     25,
+     561,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q10biv",
+   "label": "10(b)(iv)",
+   "q": "10",
+   "marks": 2,
+   "text": "Describe two factors that would increase the braking distance.\n\n1 ____\n\n2 ____",
+   "loc": [
+    {
+     "page": 29,
+     "y0": 88,
+     "y1": 246
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "any two described factors from:",
+    "increased mass (of van) (1)",
+    "increased speed (of van) (1)",
+    "idea of less friction on the road e.g. road wet / icy (1)",
+    "idea of worn vehicle parts e.g. tyres / brakes (1)",
+    "van travelling downhill (1)"
+   ],
+   "accepted": [
+    "weight for mass",
+    "KE for speed"
+   ],
+   "rejected": [
+    "condition of driver (ignore)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates often named a factor but did not say what change would lengthen braking distance, for example a larger mass.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Named a factor without stating the direction of change"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.20",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     29,
+     25,
+     88,
+     570,
+     246
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q10c",
+   "label": "10(c)",
+   "q": "10",
+   "marks": 4,
+   "text": "When the van is fully loaded its mass increases to 2500 kg.\n\nCalculate the time taken to bring the fully loaded van to rest when it is travelling at an initial speed of 18 m/s.\n\n[assume that the resultant force during braking remains at 14 kN]\n\ntime = ____ s",
+   "loc": [
+    {
+     "page": 29,
+     "y0": 246,
+     "y1": 532
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "calculation of new acceleration (5.6) (1), -1 if POT error",
+    "substitution into a = (v - u) / t (1)",
+    "rearrangement (1)",
+    "evaluation (1)",
+    "full marks for momentum method: recall of F = (mv - mu)/t; substitution; rearrangement; evaluation",
+    "e.g. a = 5.6; 5.6 = 18 / t; t = 18/5.6 = 3.2 (s)"
+   ],
+   "accepted": [
+    "3.214...",
+    "ecf from acceleration value",
+    "previously calculated acceleration used",
+    "negative ignored"
+   ],
+   "rejected": [
+    "25000/14000 x 18 (mass x 10 x speed / force) which gives 32"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most common score was full marks, with two equivalent approaches used in roughly equal numbers. About a third scored nothing yet could have earned marks by stating a = (v-u)/t and substituting.",
+    "figure": "About a third of candidates scored no marks",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Did not state the formula and substitute given values for method marks"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Uses F = ma (1.17) then a = (v-u)/t (1.6); momentum alternative 1.28P.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     29,
+     25,
+     246,
+     570,
+     532
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q11a",
+   "label": "11(a)",
+   "q": "11",
+   "marks": 3,
+   "text": "Describe a method he could use to determine the shape and direction of the magnetic field produced by a bar magnet.\n\nYou may use a diagram to help your answer.",
+   "loc": [
+    {
+     "page": 30,
+     "y0": 112,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q11-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "all marks may be given from diagram",
+    "MP1 method to show shape e.g. use compass(es), use of iron filings / powder (1)",
+    "MP2 use of plotting compass to show direction (1)",
+    "MP3 a further method detail e.g. move compass / multiple compasses in different positions; idea of another line added; sprinkle iron filings on card; tap card (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Familiar experiment. About three-quarters scored at least two marks; hardest was showing direction, which needs a compass.",
+    "figure": "Approximately three-quarters of all candidates scored at least two marks out of three",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "Did not use a compass to show field direction"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     30,
+     25,
+     112,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q11bi",
+   "label": "11(b)(i)",
+   "q": "11",
+   "marks": 1,
+   "text": "Add two arrows to the diagram to show the direction of the magnetic field.",
+   "loc": [
+    {
+     "page": 31,
+     "y0": 439,
+     "y1": 477
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q11b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "both arrows correctly pointing from north to south (1)",
+    "reject if arrows contradict"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most remembered that field lines go from the north pole to the south pole.",
+    "figure": "most candidates remembered that the field lines go from the North pole of the magnet to the South pole of the magnet",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Add",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     31,
+     25,
+     439,
+     570,
+     477
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q11bii",
+   "label": "11(b)(ii)",
+   "q": "11",
+   "marks": 2,
+   "text": "Explain how the diagram shows that the strength of the magnetic field changes.",
+   "loc": [
+    {
+     "page": 31,
+     "y0": 477,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-1906-R-Q11b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "idea that field lines are closer together / further apart (1)",
+    "(showing that) field strongest near the poles / weaker away from the poles (1)"
+   ],
+   "accepted": [
+    "magnet for poles"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "About a quarter explained that field lines spreading apart with distance from the poles show a weaker field.",
+    "figure": "About a quarter of candidates, in item 11(b)(ii), explained that the increased distance between the field lines",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Did not link line spacing to field strength"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     31,
+     25,
+     477,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-1906-R-Q11c",
+   "label": "11(c)",
+   "q": "11",
+   "marks": 4,
+   "text": "Magnetic field strength can be measured in units of milli-tesla (mT).\n\nA student uses a different magnet.\n\nThe student measures the magnetic field strength at different distances from the north pole of this magnet.\n\nThe graph shows his results.\n\n[[fig:Q11-fig2]]\n\nThe student concludes that his results obey this relationship.\n\nmagnetic field strength $\\times$ distance$^2$ = constant\n\nUse data from the graph to deduce whether the student's results support this conclusion.",
+   "loc": [
+    {
+     "page": 32,
+     "y0": 88,
+     "y1": 790
+    },
+    {
+     "page": 33,
+     "y0": 60,
+     "y1": 574
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q11-fig2",
+     "page": 32,
+     "box": [
+      171,
+      227,
+      569,
+      574
+     ],
+     "label": "graph of magnetic field strength in mT (0.0 to 6.0) against distance from magnet in mm (10 to 80), with a curve from 20 mm to 70 mm",
+     "kind": "graph",
+     "as_text": "no"
+    }
+   ],
+   "needs": [],
+   "ms": [
+    "any pair of readings read from the graph (1)",
+    "correct substitution into formula to find constant (1)",
+    "different pair of readings used correctly to find constant (1)",
+    "statement that the results agree with the conclusion (1), DOP",
+    "e.g. 30 mm, 2.3 mT: 2.3 x 30^2 = 2070; 0.8 x 50^2 = 2000; constants approximately the same so results agree"
+   ],
+   "accepted": [
+    "constants are different so results do not agree (if consistent with data)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Just over half scored all marks. Many scored zero because they made no reference to the data as directed.",
+    "figure": "Just over half of all candidates scored all of the marks for item 11(c)",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "Made no reference to data from the graph"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "deduce and conclude",
+    "command_word": "Deduce",
+    "maths_skill": [
+     "compare values to conclude",
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "No spec statement covers variation of field strength with distance; 6.4 (field lines/field concept) chosen, 6.6 considered.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.82
+    ]
+   },
+   "box": [
+    [
+     32,
+     25,
+     88,
+     570,
+     790
+    ],
+    [
+     33,
+     25,
+     60,
+     570,
+     574
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-1906-R-Q11c",
+     "spec_primary": "4PH1:6.4",
+     "question_type": "deduce and conclude",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "spec gap: field vs distance inverse-square not in spec; closest is magnetic field"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  }
+ ],
+ "embargo": "public",
+ "in_student_bank": true,
+ "course": "igcse",
+ "format": "bank v2 (30 Nov 2026)"
+}

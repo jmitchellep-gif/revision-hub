@@ -1,0 +1,3271 @@
+{
+ "paper_id": "IG-PH-2P-2311",
+ "paper_total": 70,
+ "er_general": [
+  {
+   "question_type": "all",
+   "text": "Most candidates found and used the formulae well; less able candidates struggle to assemble logical descriptions or give more than one idea. Show working, check units and powers of ten."
+  },
+  {
+   "question_type": "extended response",
+   "text": "Precision of language matters in longer answers: avoid repeating the question, structure and sequence points, and use labelled or titled diagrams."
+  },
+  {
+   "question_type": "experimental method",
+   "text": "Best practical descriptions came from first-hand experience; name apparatus correctly and say how quantities are measured."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "IG-PH-2P-2311-Q1-stem",
+   "text": "This question is about nuclear reactions.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 121,
+     "y1": 146
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.83
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     121,
+     570,
+     146
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2311-Q2-stem",
+   "text": "This question is about moments.\n\nDiagram 1 shows the raised lower leg of a person.\n[[fig:Q2-fig1]]",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 59,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q2-fig1",
+     "page": 6,
+     "box": [
+      182,
+      127,
+      424,
+      328
+     ],
+     "label": "Diagram 1: side view of a raised lower leg with a pivot marked, a vertical arrow labelled F at the foot, an arrow labelled weight of lower leg, and dimensions 0.25 m, 0.55 m and 0.28 m",
+     "kind": "diagram",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.82
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     59,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2311-Q2b-stem",
+   "text": "Diagram 2 shows the person resting their lower leg on two supports.\n[[fig:Q2-fig2]]",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 60,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q2-fig2",
+     "page": 8,
+     "box": [
+      188,
+      105,
+      390,
+      261
+     ],
+     "label": "Diagram 2: side view of a lower leg resting on two circular supports labelled support A and support B, with upward arrows labelled force X and force Y and a downward arrow labelled weight of lower leg",
+     "kind": "diagram",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-11-30"
+   },
+   "box": [
+    [
+     8,
+     25,
+     60,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2311-Q3-stem",
+   "text": "The diagram shows some apparatus that can be used to determine the specific heat capacity of water.\n[[fig:Q3-fig1]]",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 59,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3-fig1",
+     "page": 10,
+     "box": [
+      191,
+      131,
+      400,
+      356
+     ],
+     "label": "Apparatus diagram: 12 V supply connected to a voltmeter, an ammeter and an electrical heater in water in a lidded beaker with insulating material, plus a thermometer; labelled lid, beaker, water, electrical heater, insulating material, thermometer",
+     "kind": "apparatus",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-11-30"
+   },
+   "box": [
+    [
+     10,
+     25,
+     59,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2311-Q4-stem",
+   "text": "The diagram shows a step-down transformer.\n[[fig:Q4-fig1]]",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 59,
+     "y1": 263
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig1",
+     "page": 14,
+     "box": [
+      109,
+      92,
+      473,
+      246
+     ],
+     "label": "Diagram of a transformer: iron core with a primary coil (input labelled 16 W, a.c. supply symbol) and a secondary coil with two output terminals; labelled primary coil, iron core, secondary coil, output",
+     "kind": "diagram",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-11-30"
+   },
+   "box": [
+    [
+     14,
+     25,
+     59,
+     570,
+     263
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2311-Q5-stem",
+   "text": "A sample of steam (water in a gas state) is cooled using a very cold freezer.",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.91
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2311-Q5b-stem",
+   "text": "The temperature-time graph shows how the temperature of the steam changes during the cooling process.\n\nThe steam eventually becomes ice (water in a solid state).\n[[fig:Q5-fig1]]",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 202,
+     "y1": 584
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig1",
+     "page": 16,
+     "box": [
+      137,
+      269,
+      528,
+      546
+     ],
+     "label": "Graph of Temperature (y-axis, no scale) against Time (x-axis, no scale) with a line in five sections labelled A, B, C, D and E",
+     "kind": "graph",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     202,
+     570,
+     584
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2311-Q6-stem",
+   "text": "This question is about momentum and forces.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.86
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2311-Q6b-stem",
+   "text": "The diagram shows an air track that can be used to investigate motion without friction.\n\nAir comes out through a series of small holes in the air track. The air lifts the glider slightly above the track.\n\nA small spacecraft engine floats at rest on a cushion of air.\n[[fig:Q6-fig1]]",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 210,
+     "y1": 466
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q6-fig1",
+     "page": 18,
+     "box": [
+      152,
+      320,
+      447,
+      442
+     ],
+     "label": "Diagram of an air track with a glider and a spacecraft engine on it; labelled air in, air holes, glider, spacecraft engine",
+     "kind": "apparatus",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     210,
+     570,
+     466
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2311-Q7-stem",
+   "text": "The diagram shows the screen of an oscilloscope when a sound wave is detected, and the oscilloscope settings.\n[[fig:Q7-fig1]]\n\noscilloscope settings:\ny direction: 1 square = 5.0 V\nx direction: 1 square = 0.0020 s",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 59,
+     "y1": 348
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q7-fig1",
+     "page": 22,
+     "box": [
+      55,
+      102,
+      540,
+      331
+     ],
+     "label": "Oscilloscope screen grid (8 squares wide, 6 squares high) showing a wave trace, with a box of oscilloscope settings: y direction 1 square = 5.0 V, x direction 1 square = 0.0020 s",
+     "kind": "graph",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-11-30"
+   },
+   "box": [
+    [
+     22,
+     25,
+     59,
+     570,
+     348
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2311-Q8-stem",
+   "text": "This question is about red-shift.",
+   "loc": [
+    {
+     "page": 24,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.83
+    ]
+   },
+   "box": [
+    [
+     24,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "IG-PH-2P-2311-Q1a",
+   "label": "1(a)",
+   "q": "1",
+   "marks": 3,
+   "text": "Nuclear fusion and nuclear fission release energy from the nuclear stores of atoms.\n\nThe table gives some statements about nuclear fusion and some statements about nuclear fission.\n\nPlace ticks ($\\checkmark$) in the table to show whether each statement applies to nuclear fusion or nuclear fission.\n\n[[fig:Q1a-fig1]]\n| Statement | Nuclear fusion | Nuclear fission |\n|---|---|---|\n| happens in the cores of stars | | |\n| happens when a nucleus absorbs a neutron | | |\n| causes a large nucleus to split | | |\n| produces radioactive daughter nuclei | | |\n| uses hydrogen to produce helium | | |",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 146,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1a-fig1",
+     "page": 4,
+     "box": [
+      83,
+      280,
+      513,
+      450
+     ],
+     "label": "Table with columns Statement, Nuclear fusion, Nuclear fission and five statement rows with empty tick cells",
+     "kind": "table",
+     "as_text": "yes",
+     "marker": "script"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q1-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "All five rows correct (3)",
+    "3 to 4 rows correct (2)",
+    "1 to 2 rows correct (1)",
+    "Fusion: cores of stars; uses hydrogen to produce helium. Fission: absorbs a neutron; large nucleus splits; radioactive daughter nuclei."
+   ],
+   "accepted": [
+    "any reasonable indication other than a tick"
+   ],
+   "rejected": [
+    "a row with both boxes ticked"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many remembered the salient points; only a small number entirely confused the processes. Common misconception: fission, not fusion, is where a nucleus absorbs a neutron.",
+    "figure": "Only a small number entirely confused the two processes",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Thought nuclear fission is where a nucleus absorbs a neutron (rather than fusion)"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.23",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Place",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "complete a table",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Row cannot score if both boxes ticked.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     146,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q1a",
+     "spec_primary": "4PH1:7.23",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q1b",
+   "label": "1(b)",
+   "q": "1",
+   "marks": 4,
+   "text": "In nuclear fusion, two positively charged nuclei must overcome the effects of the repulsive electrostatic force between them.\n\nExplain the two conditions needed to overcome the effects of this repulsive force and achieve nuclear fusion.\n\n1 ____\n\n2 ____",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 60,
+     "y1": 375
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q1-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "High temperature (1)",
+    "so that nuclei have high(er) speed or high(er) kinetic energy (1)",
+    "High pressure (1)",
+    "plus one from: so that nuclei are closer together / more likely to collide (1)"
+   ],
+   "accepted": [
+    "particles, atoms, molecules for nuclei",
+    "closely packed",
+    "collide more frequently"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Very large numbers remembered high temperature and pressure, but many merely repeated the question instead of giving high KE/speed or closer nuclei; vague 'high energy' ignored.",
+    "figure": "Very large numbers of candidates remembered that nuclear fusion requires high temperature and pressure",
+    "band": "over 75",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Repeated the question (overcoming repulsion) rather than saying nuclei need high kinetic energy or speed"
+     },
+     {
+      "type": "precise wording",
+      "text": "Said high energy without specifying kinetic energy"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.26",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Ignore references to repulsion or attraction.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     60,
+     570,
+     375
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q1b",
+     "spec_primary": "4PH1:7.26",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q2ai",
+   "label": "2(a)(i)",
+   "q": "2",
+   "marks": 2,
+   "text": "The moment of the weight of the lower leg about the pivot is 19 N m.\n\nA vertical force, F, is applied to the person's foot to keep the lower leg raised.\n\nThe lower leg does not move.\n\nCalculate the magnitude of force F, using the formula\n\nmoment = force $\\times$ perpendicular distance from pivot\n\nforce F = ____ N",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 60,
+     "y1": 390
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q2-stem",
+     "use": "Diagram 1 with 0.55 m distance to F"
+    }
+   ],
+   "ms": [
+    "Substitution or rearrangement, e.g. 19 = force $\\times$ 0.55 or force = moment / distance (1)",
+    "Evaluation: force = 35 (N) (1)"
+   ],
+   "accepted": [
+    "34.5",
+    "34.54"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Part 2(a) provided little challenge to most candidates.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.30P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "-1 POT error.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     60,
+     570,
+     390
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q2ai",
+     "spec_primary": "4PH1:1.30P",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q2aii",
+   "label": "2(a)(ii)",
+   "q": "2",
+   "marks": 1,
+   "text": "Which distance is used to calculate the moment of the weight of the lower leg about the pivot?\n\nA 0.25 m\nB 0.28 m\nC 0.30 m\nD 0.55 m",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 390,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q2-stem",
+     "use": "Diagram 1"
+    }
+   ],
+   "ms": [
+    "A (0.25 m) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "A",
+   "er": {
+    "comment": "Part 2(a) provided little challenge to most candidates.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.30P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "B not perpendicular distance; C is distance between weight and force F; D is distance to force F.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     390,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q2aii",
+     "spec_primary": "4PH1:1.30P",
+     "question_type": "multiple choice",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q2bi",
+   "label": "2(b)(i)",
+   "q": "2",
+   "marks": 3,
+   "text": "The centre of gravity of the lower leg is 0.25 m away from support A and 0.35 m away from support B.\n\nExplain whether force X or force Y is larger.\n\nIgnore the weight of the upper leg.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 60,
+     "y1": 333
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q2b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Force X has the shorter distance to the CoG (1)",
+    "Moments of the two forces must be equal / clockwise moment = anticlockwise moment (1)",
+    "So force X must be larger (1)"
+   ],
+   "accepted": [
+    "weight for CoG",
+    "reference to force A",
+    "RA"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Discriminated well. Saying a support is nearer the centre of gravity merely repeats the question; candidates needed the forces from the supports and moments about the centre of gravity being equal.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Repeated the question (CoG closer to support A) instead of naming the force"
+     },
+     {
+      "type": "knowledge",
+      "text": "Did not apply the principle of moments about the centre of gravity"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.33P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "deduce and conclude",
+    "command_word": "Explain",
+    "maths_skill": [
+     "ratio and proportion"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Unsure between 1.32P (principle of moments) and 1.33P (upward forces on supported beam); chose 1.33P as more specific. Deduce and conclude because a conclusion mark exists and the outcome is not given.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     60,
+     570,
+     333
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q2bi",
+     "spec_primary": "4PH1:1.33P",
+     "question_type": "deduce and conclude",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "deduce and conclude vs explanation; 1.33P vs 1.32P"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q2bii",
+   "label": "2(b)(ii)",
+   "q": "2",
+   "marks": 3,
+   "text": "A bag of ice is placed on the lower leg, vertically above the centre of gravity.\n\nThis causes force X and force Y to increase.\n\nThe bag is then moved towards the person's foot.\n\nDescribe how force X and force Y change as the bag is moved towards the person's foot.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 333,
+     "y1": 625
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q2b-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-2P-2311-Q2bi",
+     "use": "earlier explanation of X and Y"
+    }
+   ],
+   "ms": [
+    "Any three from: force X decreases (1)",
+    "force Y increases (1)",
+    "change by the same amount (linear change with distance) (1)",
+    "total force remains the same (1)"
+   ],
+   "accepted": [
+    "idea of change with distance is linear"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Answered rather better. Force X decreases and Y increases. Command word is describe: describe the changes rather than repeat the logic of the previous explanation.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "Repeated explanation logic instead of describing changes"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.33P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     333,
+     570,
+     625
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q2bii",
+     "spec_primary": "4PH1:1.33P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q3a",
+   "label": "3(a)",
+   "q": "3",
+   "marks": 6,
+   "text": "Describe how a student could use this apparatus to determine the specific heat capacity of water.\n\nInclude details of any additional equipment needed in your answer.",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 60,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q3-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Any five from MP1-MP10 plus one from MP11-MP12 (max 6):",
+    "MP1 idea of mass of water = mass of water and cup minus mass of cup (1)",
+    "MP2 mass found on a balance (1)",
+    "MP3 time measured on timer / stopwatch / fixed amount of time (1)",
+    "MP4 idea of finding temperature change, e.g. final minus initial (1)",
+    "MP5 energy supplied = voltmeter reading $\\times$ ammeter reading $\\times$ time, E = VIt, or joulemeter (1)",
+    "MP6 whole experiment repeated and averaged (1)",
+    "MP7 water stirred throughout (1)",
+    "MP8 keep taking temperature after heater switched off for maximum temperature (1)",
+    "MP9 plot graph of temperature against time (1)",
+    "MP10 find gradient of temperature-time graph (1)",
+    "and one from: MP11 gradient = power of heater / (m $\\times$ c) or rearrangement (1)",
+    "MP12 rearrangement of formula sheet equation, c = energy supplied / (m $\\times$ temperature change) (1)"
+   ],
+   "accepted": [
+    "weighing scales",
+    "scales",
+    "measure volume with measuring cylinder and multiply by density for MP1 and MP2",
+    "joulemeter"
+   ],
+   "rejected": [
+    "scale"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Very many gave a very good description of this prescribed practical. Higher responses gave finer detail: measuring mass of water effectively, naming a balance, E = VIt, explicit calculation of SHC.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "Merely stated 'measure the mass of water' without how"
+     },
+     {
+      "type": "precise wording",
+      "text": "Wrote 'scale' instead of balance or scales"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.14P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "apparatus diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Resources: formula sheet on page 2 used for E=VIt/rearrangement but not strictly needed; set none/equations list.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     60,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q3a",
+     "spec_primary": "4PH1:5.14P",
+     "question_type": "experimental method",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q3bi",
+   "label": "3(b)(i)",
+   "q": "3",
+   "marks": 3,
+   "text": "The table shows the student's results.\n\n[[fig:Q3b-fig1]]\n| energy transferred to the thermal store of the water in J | 54 000 |\n|---|---|\n| mass of water in kg | 0.56 |\n| temperature change of water in $^\\circ$C | 22 |\n\nUse the student's results to calculate the specific heat capacity of water.\n\nspecific heat capacity of water = ____ J/kg $^\\circ$C",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 60,
+     "y1": 412
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3b-fig1",
+     "page": 12,
+     "box": [
+      172,
+      90,
+      423,
+      182
+     ],
+     "label": "Table of student's results with three rows: energy transferred to the thermal store of the water in J, mass of water in kg, temperature change of water in degrees C, each with a value",
+     "kind": "table",
+     "as_text": "yes",
+     "marker": "script"
+    }
+   ],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2311-Q3bi",
+     "use": "the table of results"
+    }
+   ],
+   "ms": [
+    "Substitution into given formula, e.g. 54 000 = 0.56 $\\times$ c $\\times$ 22 (1)",
+    "Rearrangement, c = 54 000 / (0.56 $\\times$ 22) (1)",
+    "Evaluation: c = 4400 (J/kg $^\\circ$C) (1)"
+   ],
+   "accepted": [
+    "4383",
+    "any reasonable rounding"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Calculation done successfully, with only minor errors converting grams to kilograms or the temperature difference, and standard form errors.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Errors with standard form"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.13P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "-1 POT error; ignore rounding error after 3 sf.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     60,
+     570,
+     412
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q3bi",
+     "spec_primary": "4PH1:5.13P",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q3bii",
+   "label": "3(b)(ii)",
+   "q": "3",
+   "marks": 2,
+   "text": "Give two reasons why the energy from the heater is not all retained in the thermal store of the water.\n\n1 ____\n\n2 ____",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 412,
+     "y1": 577
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q3-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Any two from: heating of beaker / thermometer (1)",
+    "heating of surroundings / insulation (1)",
+    "insulation not perfect (conducts or radiates) (1)",
+    "hole(s) in lid for thermometer / heater leave gaps; heat escaping via lid or evaporation (1)"
+   ],
+   "accepted": [
+    "heat goes to beaker/thermometer"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates found several processes but were not all clear how; better to say which process or which object increases an energy store.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Unclear which object or process gained the energy"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.10",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "apparatus diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Unsure between 4.10 (reducing unwanted energy transfer) and 4.3 (conservation of energy). Ignore references to KE or sound.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     412,
+     570,
+     577
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q3bii",
+     "spec_primary": "4PH1:4.10",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "4.10 vs 5.14P"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q4a",
+   "label": "4(a)",
+   "q": "4",
+   "marks": 3,
+   "text": "The input power to the transformer is 16 W.\n\nThe transformer is used for 2.5 hours.\n\nCalculate the energy transferred to the transformer during this time.\n\nenergy transferred = ____ J",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 263,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q4-stem",
+     "use": "the 16 W input power"
+    }
+   ],
+   "ms": [
+    "Substitution into given formula, e.g. 16 = energy / (2.5 $\\times$ 3600) (1)",
+    "Rearrangement (1)",
+    "Evaluation: 140 000 J (1)"
+   ],
+   "accepted": [
+    "144 000"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Little challenge using the formula sheet; only error was not converting 2.5 hours to seconds, or missing a factor of 60.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Did not convert hours to seconds or missed a factor of 60"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Max 2 marks if time not converted (e.g. 40 J, 2400 J). 2.5 x 60 x 60 or 9000 seen for 1 mark if no other mark awarded.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     263,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q4a",
+     "spec_primary": "4PH1:4.17",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q4b",
+   "label": "4(b)",
+   "q": "4",
+   "marks": 6,
+   "text": "Explain how a transformer works.\n\nIn your answer, include reasons for using\n\n- two coils\n- the iron core\n- an a.c. power supply",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 60,
+     "y1": 649
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q4-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Any six from: MP1 it steps up or steps down the voltage (1)",
+    "MP2 current in (primary) coil produces magnetic field (1)",
+    "MP3 current is changing / alternating (1)",
+    "MP4 causing a (changing) magnetic field in the core (1)",
+    "MP5 the core strengthens the magnetic field (1)",
+    "MP6 iron is a soft magnetic material, gains and loses magnetism easily (1)",
+    "MP7 field lines interact with (secondary) coil; core links the two coils (1)",
+    "MP8 which induces a voltage in the secondary coil (1)",
+    "MP9 transformer will not work with steady d.c. (1)"
+   ],
+   "accepted": [
+    "allow increases, decreases or changes for steps up or down",
+    "concentrates for strengthens",
+    "induces a current"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Very good attempts. Principal misconception: current from the primary travels through the iron core into the secondary; coils are electrically isolated. Changing field from the core induces a voltage in the secondary.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Current from the primary coil travels through the iron core directly into the secondary coil"
+     },
+     {
+      "type": "knowledge",
+      "text": "Secondary current's field interacting with core field is not creditworthy"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.17P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "extended response",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Not asterisked; 6 marks linked reasoning so extended response.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     60,
+     570,
+     649
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q4b",
+     "spec_primary": "4PH1:6.17P",
+     "question_type": "extended response",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q4c",
+   "label": "4(c)",
+   "q": "4",
+   "marks": 1,
+   "text": "State how the primary coil of the transformer can be changed to increase the output voltage.",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 649,
+     "y1": 757
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q4-stem",
+     "use": "the transformer diagram"
+    }
+   ],
+   "ms": [
+    "Fewer turns on the primary coil / equivalent (1)"
+   ],
+   "accepted": [
+    "coils for turns"
+   ],
+   "rejected": [
+    "increasing primary current, power or voltage"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Answered well provided candidates saw the question asks for a change in the primary coil, not the primary circuit; increasing primary current, voltage or power not appropriate.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "Changed the primary circuit (current, voltage, power) instead of the primary coil"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.19P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     649,
+     570,
+     757
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q4c",
+     "spec_primary": "4PH1:6.19P",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q5a",
+   "label": "5(a)",
+   "q": "5",
+   "marks": 1,
+   "text": "The steam is cooled from an initial temperature of 150 $^\\circ$C.\n\nCalculate the initial temperature of the steam in kelvin (K).\n\ninitial temperature = ____ K",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 84,
+     "y1": 202
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q5-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "423 (K) (1)"
+   ],
+   "accepted": [
+    "423.15",
+    "423.16"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Almost universally answered correctly. Those who did not subtracted 273 rather than added.",
+    "figure": "Candidates almost universally answered item 5(a) correctly",
+    "band": "over 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Subtracted 273 instead of adding"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     84,
+     570,
+     202
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q5a",
+     "spec_primary": "4PH1:5.17",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q5bi",
+   "label": "5(b)(i)",
+   "q": "5",
+   "marks": 1,
+   "text": "The graph shows five stages, A, B, C, D and E, of the cooling process.\n\nState which stages of the cooling process show a change of state.\n\n____",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 584,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q5b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "B and D only (both required) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most appreciated water changes state when temperature is constant (B and D). A significant fraction assumed state changed during A, C and E.",
+    "figure": "most candidates appreciated that water was changing state when the temperature was not changing",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Thought state changes during the sloping sections A, C and E"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.9P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Spec 5.11P (temperature-time graph practical) considered; chose 5.9P (changes during melting/boiling).",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     584,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q5bi",
+     "spec_primary": "4PH1:5.9P",
+     "question_type": "graph or data reading",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q5bii",
+   "label": "5(b)(ii)",
+   "q": "5",
+   "marks": 2,
+   "text": "Describe the differences in the arrangement of particles when the sample is in a gas state (steam) and a solid state (ice).\n\nYou may draw a diagram to help your answer.",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 60,
+     "y1": 463
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q5b-stem",
+     "use": "the stage description"
+    }
+   ],
+   "ms": [
+    "Particles closer together in solid (accept reverse argument) (1)",
+    "Particles have fixed or regular arrangement in solid but irregular in gas (1)"
+   ],
+   "accepted": [
+    "may be shown in a clear, titled diagram"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Wide variety of styles. Gas structure should be clearly more random than solid, with no large gaps in a solid. Best candidates drew two clearly titled diagrams of solid and gas.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Diagrams not labelled or titled as solid and gas"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.10P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Ignore motion references.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     60,
+     570,
+     463
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q5bii",
+     "spec_primary": "4PH1:5.10P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q5biii",
+   "label": "5(b)(iii)",
+   "q": "5",
+   "marks": 3,
+   "text": "Explain whether or not the energy in the kinetic store of the particles changes when the sample is changing state.",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 463,
+     "y1": 684
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q5b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Kinetic energy stays constant (1)",
+    "and any two from: temperature stays constant during state change (1)",
+    "(average) speed of particles does not change (1)",
+    "(kelvin) temperature is directly proportional to (average) kinetic energy of particles (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Answered poorly by comparison. The crucial link is that kelvin temperature and KE of particles are directly proportional; if temperature does not change (B and D) KE cannot change.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Did not link constant temperature to constant kinetic energy via direct proportionality"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.19",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "deduce and conclude",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Unsure between 5.19 and 5.8P; and between explanation and deduce and conclude (first MS mark is the conclusion, not given in question).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.94
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     463,
+     570,
+     684
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q5biii",
+     "spec_primary": "4PH1:5.19",
+     "question_type": "deduce and conclude",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "5.19 vs 5.9P; explanation vs deduce"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q6a",
+   "label": "6(a)",
+   "q": "6",
+   "marks": 1,
+   "text": "State the principle of conservation of momentum.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 84,
+     "y1": 210
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q6-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Idea that total momentum before = total momentum after (an event) (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "momentum is conserved (ignored)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Virtually all candidates stated the principle, although a tiny minority confused moment and momentum.",
+    "figure": "Virtually all candidates stated the principle of conservation of momentum",
+    "band": "over 75",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Confused moment with momentum"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.27P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     84,
+     570,
+     210
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q6a",
+     "spec_primary": "4PH1:1.27P",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q6bi",
+   "label": "6(b)(i)",
+   "q": "6",
+   "marks": 1,
+   "text": "State the momentum of the spacecraft engine when it is at rest.\n\nmomentum = ____ kg m/s",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 466,
+     "y1": 536
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q6b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "zero / 0 (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Items 6(b)(i)-(iii) were well answered apart from errors in powers of ten.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "apparatus diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     466,
+     570,
+     536
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q6bi",
+     "spec_primary": "4PH1:1.25P",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q6bii",
+   "label": "6(b)(ii)",
+   "q": "6",
+   "marks": 3,
+   "text": "The spacecraft engine ejects large numbers of xenon ions to the left.\n\nA mass of $2.6 \\times 10^{-8}$ kg of xenon ions leaves the engine with a mean speed of 26 km/s.\n\nCalculate the momentum of all the ejected xenon ions.\n\nmomentum = ____ kg m/s",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 536,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q6b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Recall momentum = mass $\\times$ velocity (1)",
+    "Substitution: $2.6 \\times 10^{-8} \\times 26\\,000$ (1)",
+    "Evaluation: $6.8 \\times 10^{-4}$ kg m/s (1)"
+   ],
+   "accepted": [
+    "6.76 x 10^-4"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Well answered apart from errors in powers of ten.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Errors in powers of ten"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "apparatus diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "-1 POT error.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     536,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q6bii",
+     "spec_primary": "4PH1:1.25P",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q6biii",
+   "label": "6(b)(iii)",
+   "q": "6",
+   "marks": 2,
+   "text": "State the magnitude and direction of the spacecraft engine's momentum after these xenon ions leave the engine.\n\nmagnitude of momentum = ____ kg m/s\n\ndirection of momentum = ____",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 60,
+     "y1": 172
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2311-Q6bii",
+     "use": "the momentum of the ions"
+    },
+    {
+     "block": "IG-PH-2P-2311-Q6b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "$6.8 \\times 10^{-4}$ kg m/s; allow ecf from (ii) (1)",
+    "right (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Items 6(b)(i)-(iii) were well answered apart from errors in powers of ten.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.27P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "deduce and conclude",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "apparatus diagram",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2311-Q6bii"
+    ],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Unsure between recall or definition and deduce and conclude; applying conservation of momentum to find size and direction.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.95
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     60,
+     570,
+     172
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q6biii",
+     "spec_primary": "4PH1:1.27P",
+     "question_type": "deduce and conclude",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "1.27P vs 1.25P; deduction vs calculation"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q6biv",
+   "label": "6(b)(iv)",
+   "q": "6",
+   "marks": 4,
+   "text": "The ions exert a force of 2.6 mN on the spacecraft engine.\n\nThe spacecraft engine has a mass of 1.2 kg.\n\nCalculate the acceleration of the engine.\n\nGive your answer to 2 significant figures.\n\nacceleration = ____ m/s$^2$",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 172,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q6b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Substitution into F = ma, e.g. $2.6\\times10^{-3} = 1.2 \\times$ acceleration (1)",
+    "Rearrangement (1)",
+    "Evaluation: $2.16... \\times 10^{-3}$ m/s$^2$ (1)",
+    "Answer given to 2 s.f.: $2.2 \\times 10^{-3}$ m/s$^2$ (independent) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Slightly harder. Needed algebra, converting millinewton to newton and substituting. A significant portion lost the final independent mark by not giving 2 significant figures.",
+    "figure": "A significant portion of candidates lost the final, independent mark by forgetting 2 significant figures",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Forgot to convert millinewton to newton"
+     },
+     {
+      "type": "exam technique",
+      "text": "Did not give answer to 2 significant figures"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "sig figs penalised",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "-1 for POT error; 2 s.f. mark is independent.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     172,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q6biv",
+     "spec_primary": "4PH1:1.17",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q6c",
+   "label": "6(c)",
+   "q": "6",
+   "marks": 2,
+   "text": "The engine is designed to accelerate a spacecraft while the spacecraft is travelling through space.\n\nThe spacecraft carries a mass of 0.75 kg of xenon ions for the engine.\n\nWhen the engine is used, $9.9 \\times 10^{-8}$ kg of xenon ions leave the engine each second.\n\nA student suggests that this small spacecraft engine would not be useful because the acceleration it produces is very small.\n\nEvaluate the student's suggestion.",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 60,
+     "y1": 404
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2311-Q6biv",
+     "use": "the acceleration being very small"
+    }
+   ],
+   "ms": [
+    "Any two from: MP1 tiny amount of fuel consumed per second (1)",
+    "MP2 any attempt to calculate time to run out of xenon (1)",
+    "MP3 correct calculation of $7.575... \\times 10^{6}$ s (88 days etc.) (1)",
+    "MP4 idea that the burn is for a long time (1)",
+    "MP5 low acceleration for a long time gives a high speed change (1)",
+    "MP6 mass of spacecraft will be larger so acceleration is even smaller (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "simple yes/no (ignored)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Targeted at higher ability. Principal misconception: objects need a force to keep moving; in space velocity changes whatever the force size, and over a long time the change can be large.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Objects require a force to keep moving"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "deduce and conclude",
+    "command_word": "Evaluate",
+    "maths_skill": [
+     "multi-step calculation",
+     "compare values to conclude"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "Unsure between 1.17, 1.28P and 1.20-type reasoning; and between explanation and deduce and conclude. Marks reward time-of-burn idea (rate of use), so not clean.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     60,
+     570,
+     404
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q6c",
+     "spec_primary": "4PH1:1.17",
+     "question_type": "deduce and conclude",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "1.17 vs 1.28P"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q7a",
+   "label": "7(a)",
+   "q": "7",
+   "marks": 1,
+   "text": "Give the name of the piece of equipment that is connected to the oscilloscope to detect the sound wave.\n\n____",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 348,
+     "y1": 432
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q7-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "microphone (1)"
+   ],
+   "accepted": [
+    "mic",
+    "mike"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The majority correctly identified a microphone. Abbreviations such as mike or mic acceptable.",
+    "figure": "The majority of candidates correctly identified a microphone",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.26P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     348,
+     570,
+     432
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q7a",
+     "spec_primary": "4PH1:3.26P",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q7bi",
+   "label": "7(b)(i)",
+   "q": "7",
+   "marks": 2,
+   "text": "Use the trace on the oscilloscope to determine the time period of the detected sound wave.\n\ntime period = ____ s",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 432,
+     "y1": 615
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q7-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Determination of number of squares for one period (allow 5.2 to 5.5) (1)",
+    "Use of timebase to determine period in seconds, e.g. 5.3 $\\times$ 0.002 = 0.011 s (1)"
+   ],
+   "accepted": [
+    "0.0104 to 0.0110 s for 2 marks"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Determining the period from a trace is a named practical (3.27P). Many correct, but plenty did not measure the number of squares for one period accurately enough.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "Did not measure squares for one period accurately"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.27P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Determine",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "'5 x 0.002' or '0.01' scores 1; '8 x 0.002' or '0.016' scores 1.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     432,
+     570,
+     615
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q7bi",
+     "spec_primary": "4PH1:3.26P",
+     "question_type": "graph or data reading",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q7bii",
+   "label": "7(b)(ii)",
+   "q": "7",
+   "marks": 1,
+   "text": "Calculate the frequency of the detected sound wave.\n\nfrequency = ____ Hz",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 615,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2311-Q7bi",
+     "use": "the time period"
+    }
+   ],
+   "ms": [
+    "Use of f = 1/T to evaluate frequency, e.g. 91 Hz; allow ecf from (i) (1)"
+   ],
+   "accepted": [
+    "90.9 to 96.2 Hz"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "If the candidate calculated a period then the frequency was invariably used correctly.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2311-Q7bi"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     615,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q7bii",
+     "spec_primary": "4PH1:3.6",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q7ci",
+   "label": "7(c)(i)",
+   "q": "7",
+   "marks": 1,
+   "text": "State the formula linking energy transferred, charge and voltage.",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 60,
+     "y1": 154
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "energy transferred = charge $\\times$ voltage (E = Q $\\times$ V) (1)"
+   ],
+   "accepted": [
+    "rearrangements",
+    "standard symbols",
+    "W for energy"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The formula was included on the additional formula sheet.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.21",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     60,
+     570,
+     154
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q7ci",
+     "spec_primary": "4PH1:2.21",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q7cii",
+   "label": "7(c)(ii)",
+   "q": "7",
+   "marks": 3,
+   "text": "The effective voltage of the oscilloscope trace can be calculated using the formula\n\neffective voltage = $\\dfrac{\\text{amplitude of trace in V}}{\\sqrt{2}}$\n\nUse the effective voltage to calculate the energy transferred when $6.3 \\times 10^{-5}$ C of charge passes through the oscilloscope.\n\nenergy transferred = ____ J",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 154,
+     "y1": 447
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q7-stem",
+     "use": "oscilloscope trace and y-direction setting"
+    }
+   ],
+   "ms": [
+    "Amplitude of signal in volts determined, e.g. 2 squares $\\times$ 5 = 10 V (1)",
+    "Evaluation of effective voltage, 10/$\\sqrt{2}$ = 7.1 V (1)",
+    "Evaluation of energy transferred, $4.5 \\times 10^{-4}$ J (1)"
+   ],
+   "accepted": [
+    "4.4 x 10^-4 to 4.5 x 10^-4 J"
+   ],
+   "rejected": [
+    "6.3 x 10^-5 / sqrt 2"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Went well provided the candidate correctly identified how to measure the amplitude of the trace.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "Did not correctly measure the amplitude of the trace"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.21",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "-1 POT error. 8.9 x 10^-4 scores 2.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     154,
+     570,
+     447
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q7cii",
+     "spec_primary": "4PH1:2.21",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q8a",
+   "label": "8(a)",
+   "q": "8",
+   "marks": 1,
+   "text": "The diagram shows two identical stars, A and B, orbiting each other.\n[[fig:Q8a-fig1]]\n\nLight from each star arrives at Earth.\n\nAs the stars move in their orbit, the wavelength of the light observed at Earth changes due to the Doppler effect.\n\nAdd an X to the diagram to show the position of star B when the light emitted from it shows maximum red-shift when detected on Earth.",
+   "loc": [
+    {
+     "page": 24,
+     "y0": 84,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q8a-fig1",
+     "page": 24,
+     "box": [
+      239,
+      145,
+      362,
+      348
+     ],
+     "label": "Diagram of a circular dashed orbit with two grey circles labelled star A and star B, an arrow labelled direction of orbit, and an arrow labelled towards Earth",
+     "kind": "diagram",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2311-Q8-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "X at the 3 o'clock position on the orbit, by eye (any indicative mark within a star's radius of the correct position) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Very few candidates linked maximum red-shift to highest recessional speed. For star B this is directly to the right of the centre of the orbit.",
+    "figure": "Very few candidates linked the idea of maximum red-shift to the idea of highest recessional speed",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Did not link maximum red-shift to highest speed away from Earth"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.15P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Add",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Unsure between 8.15P and 3.8 (Doppler effect, observed frequency change).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.96
+    ]
+   },
+   "box": [
+    [
+     24,
+     25,
+     84,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q8a",
+     "spec_primary": "4PH1:8.15P",
+     "question_type": "sketch or draw",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "8.15P vs 8.17P"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2311-Q8b",
+   "label": "8(b)",
+   "q": "8",
+   "marks": 4,
+   "text": "Light is received on Earth from a distant galaxy.\n\nThe longest wavelength of light arriving at Earth from the galaxy is 561 nm.\n\nA lamp on Earth produces the same light with a wavelength of 550 nm.\n\nCalculate the velocity of the galaxy.\n\n[speed of light = $3.0 \\times 10^{8}$ m/s]\n\nvelocity = ____ m/s",
+   "loc": [
+    {
+     "page": 25,
+     "y0": 60,
+     "y1": 432
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "Difference in wavelength: 11 nm (1)",
+    "All substitutions correct in formula, 11/550 = v / ($3.0\\times10^{8}$) (1)",
+    "Rearrangement (1)",
+    "Evaluation: $6.0 \\times 10^{6}$ m/s (1)"
+   ],
+   "accepted": [
+    "ecf from clear incorrect change in wavelength"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Very good attempts using the formula on page 2. Common misconception: using 561 nm instead of the reference wavelength 550 nm.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Used 561 nm in place of reference wavelength 550 nm"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.16P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "-1 POT error. 5.88 x 10^6 scores 3 (wrong lab wavelength).",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     0.94,
+     0.97
+    ]
+   },
+   "box": [
+    [
+     25,
+     25,
+     60,
+     570,
+     432
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2311-Q8b",
+     "spec_primary": "4PH1:8.16P",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  }
+ ],
+ "embargo": "public",
+ "in_student_bank": true,
+ "course": "igcse",
+ "format": "bank v2 (30 Nov 2026)"
+}

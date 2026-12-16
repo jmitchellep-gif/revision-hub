@@ -1,0 +1,3266 @@
+{
+ "paper_id": "IG-PH-2P-2206",
+ "paper_total": 70,
+ "er_general": [
+  {
+   "question_type": "calculation",
+   "text": "Most candidates handled calculations well; show working, signpost steps with words, and give answers to the required significant figures and units."
+  },
+  {
+   "question_type": "extended response",
+   "text": "Less able candidates struggled to assemble a logical description or to offer more than one idea; plan and sequence longer answers and follow the command word."
+  },
+  {
+   "question_type": "experimental method",
+   "text": "Candidates who wrote from first-hand experience of the named practicals gave the best descriptions; know standard apparatus names and how to improve methods."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "IG-PH-2P-2206-Q1-stem",
+   "text": "A student uses a watt-meter to measure the power of electrically-operated appliances.\n[[fig:Q1-fig1]]",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 126,
+     "y1": 383
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1-fig1",
+     "page": 4,
+     "box": [
+      247,
+      168,
+      348,
+      367
+     ],
+     "label": "photo of a plug-in watt-meter with a display and buttons labelled SET, RESET, OK, ENERGY, COST, CLOCK, UP",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.91
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     126,
+     570,
+     383
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q1c-stem",
+   "text": "The student measures the power output for a different appliance.\n\nDiagram 2 shows their raw data.\n[[fig:Q1c-fig1]]",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 60,
+     "y1": 308
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1c-fig1",
+     "page": 6,
+     "box": [
+      176,
+      112,
+      419,
+      266
+     ],
+     "label": "notepad titled Diagram 2 showing six power readings in W arranged in two rows of three",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     6,
+     25,
+     60,
+     570,
+     308
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q2-stem",
+   "text": "This question is about momentum.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.8
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q2b-stem",
+   "text": "The diagram shows an object before and after an explosion.\n\nThe object breaks into two parts, P and Q.\n\nThe parts move away from each other in opposite directions.\n[[fig:Q2b-fig1]]",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 236,
+     "y1": 489
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q2b-fig1",
+     "page": 8,
+     "box": [
+      49,
+      305,
+      547,
+      472
+     ],
+     "label": "diagram headed Before and After: a block labelled object, stationary, 4.8 kg; then block P 2.9 kg with arrow labelled v pointing left, and block Q 1.9 kg with arrow labelled 3.7 m/s pointing right",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     236,
+     570,
+     489
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q3-stem",
+   "text": "Mobile phone charger X contains a transformer and is used to charge the phone's battery.\n\nDiagram 1 shows the information on charger X.\n[[fig:Q3-fig1]]\n\n| Input voltage | 230 V |\n|---|---|\n| Output voltage | 5.0 V |\n| Output current | 1.2 A |",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 59,
+     "y1": 248
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3-fig1",
+     "page": 10,
+     "box": [
+      229,
+      128,
+      367,
+      203
+     ],
+     "label": "box titled Diagram 1 listing input voltage, output voltage and output current of charger X",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.97
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     59,
+     570,
+     248
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q3b-stem",
+   "text": "Charger X transfers a charge of 10 500 C to the mobile phone battery.",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 60,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     60,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q4-stem",
+   "text": "Sound waves with a frequency above the range of human hearing are known as ultrasound.",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 59,
+     "y1": 98
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     59,
+     570,
+     98
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q4b-stem",
+   "text": "The frequency of ultrasound waves can be determined using an oscilloscope.",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 164,
+     "y1": 188
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     164,
+     570,
+     188
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q4c-stem",
+   "text": "The diagram shows the oscilloscope screen when an ultrasound wave is detected.\n\nThe oscilloscope settings are also shown.\n[[fig:Q4c-fig1]]\n\n[[fig:Q4c-fig2]]\n\n| oscilloscope settings | |\n|---|---|\n| y direction | 1 square = 2 V |\n| x direction | 1 square = $5 \\times 10^{-6}$ s |",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 60,
+     "y1": 413
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4c-fig1",
+     "page": 15,
+     "box": [
+      56,
+      112,
+      339,
+      395
+     ],
+     "label": "oscilloscope screen grid with a wave trace drawn on it",
+     "kind": "graph",
+     "as_text": "no"
+    },
+    {
+     "id": "Q4c-fig2",
+     "page": 15,
+     "box": [
+      364,
+      218,
+      540,
+      290
+     ],
+     "label": "box of oscilloscope settings giving y direction and x direction scales",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     60,
+     570,
+     413
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q5c-stem",
+   "text": "A uranium fuel rod is made from fuel pellets that contain uranium-235 and uranium-238.\n\nOnly uranium-235 undergoes nuclear fission in the reactor core.\n\nEnergy is released when the uranium-235 nuclei undergo fission.\n\nThe box gives some data about a typical uranium fuel pellet.\n[[fig:Q5c-fig1]]\n\n| Total mass of uranium in fuel pellet | 0.0088 kg |\n|---|---|\n| Percentage (by mass) of uranium-235 in fuel pellet | 3.0 % |\n| Mass of uranium-235 atom | $3.90 \\times 10^{-25}$ kg |\n| Total energy released from fuel pellet due to fission | $2.17 \\times 10^{10}$ J |",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 60,
+     "y1": 310
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5c-fig1",
+     "page": 17,
+     "box": [
+      110,
+      176,
+      485,
+      290
+     ],
+     "label": "box listing data for a fuel pellet: total mass of uranium, percentage of uranium-235, mass of a uranium-235 atom and total energy released",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.99
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     60,
+     570,
+     310
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q6-stem",
+   "text": "The universe began with an event known as the Big Bang.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.9
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q7-stem",
+   "text": "This question is about specific heat capacity.",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 59,
+     "y1": 83
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.86
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     59,
+     570,
+     83
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q7c-stem",
+   "text": "The box shows the student's data.\n[[fig:Q7c-fig1]]\n\n| Mass of aluminium block | 1.6 kg |\n|---|---|\n| Mass of water | 2.3 kg |\n| Initial temperature of water | 20 $^{\\circ}$C |\n| Maximum temperature of water | 38 $^{\\circ}$C |",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 60,
+     "y1": 202
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q7c-fig1",
+     "page": 20,
+     "box": [
+      180,
+      90,
+      416,
+      187
+     ],
+     "label": "box listing the student's data: mass of aluminium block, mass of water, initial and maximum temperature of water",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     60,
+     570,
+     202
+    ]
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "IG-PH-2P-2206-Q1a",
+   "label": "1(a)",
+   "q": "1",
+   "marks": 1,
+   "text": "State what is meant by the term **power**.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 383,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q1-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "rate of doing work / rate of energy transfer (1)"
+   ],
+   "accepted": [
+    "energy transferred per second",
+    "amount of energy transferred each second",
+    "correct formula or word equation"
+   ],
+   "rejected": [
+    "amount of energy in a given time",
+    "P = IV"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Answers such as 'amount of energy in a given time' were ambiguous; a clear sense of rate of energy transfer was needed.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.16",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     383,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q1b",
+   "label": "1(b)",
+   "q": "1",
+   "marks": 2,
+   "text": "The student measures the mean power output (in watts) for six different appliances.\n\nDiagram 1 shows their results.\n[[fig:Q1b-fig1]]\n\nDraw a results table for the student's results.",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 60,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1b-fig1",
+     "page": 5,
+     "box": [
+      176,
+      126,
+      419,
+      346
+     ],
+     "label": "notepad titled Diagram 1 listing six appliances each with a power value in W",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "needs": [],
+   "ms": [
+    "results table constructed with appliance column and power column (1)",
+    "power column heading includes correct unit (W) (1)"
+   ],
+   "accepted": [
+    "alternative orientation with two rows",
+    "power in first column"
+   ],
+   "rejected": [
+    "units given with raw data in the table body"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Virtually all drew a two-column or transposed table; a common misconception was to put units in the body of the table rather than the heading.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "units included in the main body of the table"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.16",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "text passage",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Figure text: Toaster 1068 W; Kettle 2025 W; Laptop 47 W; Electric drill 713 W; Television 59 W; Hair dryer 1511 W. Spec choice: no spec statement for tables; 4.16 power is the topic context.",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     5,
+     25,
+     60,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2206-Q1b",
+     "spec_primary": "4PH1:4.17",
+     "question_type": "experimental method",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "drawing a results table; power spec weak match"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2206-Q1ci",
+   "label": "1(c)(i)",
+   "q": "1",
+   "marks": 1,
+   "text": "The student identifies an anomalous result in their data.\n\nDraw a circle around the anomalous result.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 308,
+     "y1": 370
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q1c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "213 W identified (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most candidates identified the anomalous result and excluded it from the mean.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.16",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Block table: 199 W, 202 W, 201 W / 213 W, 200 W, 201 W. No spec statement covers anomalies; 4.16 by context.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     308,
+     570,
+     370
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2206-Q1ci",
+     "spec_primary": "4PH1:4.17",
+     "question_type": "graph or data reading",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "anomaly spotting; weak spec match"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2206-Q1cii",
+   "label": "1(c)(ii)",
+   "q": "1",
+   "marks": 3,
+   "text": "Calculate the mean power output for this appliance.\n\nGive your answer to three significant figures.\n\nmean power output = ____ W",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 370,
+     "y1": 601
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q1c-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-2P-2206-Q1ci",
+     "use": "the anomalous result identified"
+    }
+   ],
+   "ms": [
+    "omission of anomalous result (1)",
+    "mean calculated (1)",
+    "mean correctly rounded and expressed to 3 significant figures (1)",
+    "e.g. (199 + 202 + 200 + 201 + 201) / 5 = 200.6 so 201 W; 203 W scores 2; 202.667 scores 1"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most candidates calculated a mean correctly with or without the anomaly; a significant minority did not round to 3 significant figures.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "not rounding the mean to the required number of significant figures"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.16",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "yes",
+    "unit_sf_penalty": "sig figs penalised",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2206-Q1ci"
+    ],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Spec choice: no statement for averaging; 4.16 by context.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     370,
+     570,
+     601
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2206-Q1cii",
+     "spec_primary": "4PH1:4.17",
+     "question_type": "calculation",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "mean of power readings; weak spec match"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2206-Q2a",
+   "label": "2(a)",
+   "q": "2",
+   "marks": 1,
+   "text": "Which of these is the correct unit for momentum?\n\n- A kg/m/s\n- B kg$^{2}$ m/s\n- C kg m/s$^{2}$\n- D kg m/s",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 84,
+     "y1": 236
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "D (kg m/s) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "D",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Unit of p = mv.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     84,
+     570,
+     236
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2206-Q2a",
+     "spec_primary": "4PH1:1.2P",
+     "question_type": "multiple choice",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": "or 1.25P"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2206-Q2bi",
+   "label": "2(b)(i)",
+   "q": "2",
+   "marks": 1,
+   "text": "State what is meant by the **principle of conservation of momentum**.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 489,
+     "y1": 584
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q2b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "total momentum before (collision) = total momentum after (collision) (in the absence of external forces) (1)"
+   ],
+   "accepted": [
+    "references to explosion/event rather than collision"
+   ],
+   "rejected": [
+    "'momentum is conserved' (insufficient)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Repeating the question ('momentum is conserved') scores nothing; some confused moments or energy with momentum. Many gave momentum before = momentum after.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "restating the question as 'momentum is conserved'"
+     },
+     {
+      "type": "misconception",
+      "text": "confusing moments or energy with momentum"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.27P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     489,
+     570,
+     584
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q2bii",
+   "label": "2(b)(ii)",
+   "q": "2",
+   "marks": 3,
+   "text": "Calculate the magnitude of the velocity of part P after the explosion.\n\nvelocity = ____ m/s",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 584,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q2b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "setting up equation using conservation of momentum (1)",
+    "rearrangement (1)",
+    "evaluation (1)",
+    "e.g. 0 = (1.9 x 3.7) + (2.9 x v); v = -7.03 / 2.9 = -2.4 m/s (2.42... allowed; ignore sign)",
+    "correct momentum of Q (7.03 kg m/s) scores 1 if no other mark"
+   ],
+   "accepted": [
+    "2.42..."
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "A reasonable fraction reached the correct answer; those who set up conservation of momentum correctly invariably got the velocity. Words used to signpost working helped.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.27P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     584,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q2c",
+   "label": "2(c)",
+   "q": "2",
+   "marks": 3,
+   "text": "A child drops an egg from a height of 10 cm and the egg lands on the floor.\n\nExplain why the egg is less likely to break if the floor is covered with a thick carpet than if the floor were covered in hard tiles.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 60,
+     "y1": 391
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "carpet increases impact time (1)",
+    "carpet reduces rate of change of momentum (for same speed or momentum of egg) (1)",
+    "(carpet) reduces force (1)"
+   ],
+   "accepted": [
+    "reduces deceleration or acceleration",
+    "reference to F = change in momentum / time"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "No credit for forces being absorbed, reduction of impact or hard/soft comparisons. Same ideas as crumple zones and seatbelts; candidates who linked these often scored well.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "'absorbs force' or 'reduces impact' instead of time and momentum change"
+     },
+     {
+      "type": "exam technique",
+      "text": "not stating what stays constant (momentum change)"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.26P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 1.26P (safety features) and 1.28P (F = change in momentum/time); chose 1.26P as the context is cushioning.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     60,
+     570,
+     391
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2206-Q2c",
+     "spec_primary": "4PH1:1.28P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "1.26P alternative"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2206-Q3ai",
+   "label": "3(a)(i)",
+   "q": "3",
+   "marks": 2,
+   "text": "The power of the charger can be calculated using the formula\n\npower = current $\\times$ voltage\n\nCalculate the output power of charger X.\n\noutput power = ____ W",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 248,
+     "y1": 469
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q3-stem",
+     "use": "the output voltage and output current"
+    }
+   ],
+   "ms": [
+    "substitution (1)",
+    "evaluation (1)",
+    "e.g. P = 1.2 x 5.0 = 6.0 W (6 W allowed)"
+   ],
+   "accepted": [
+    "6"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Q3(a)(i) and (ii) were completed well by many; a small number did not rearrange correctly.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "not rearranging the formula correctly"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     248,
+     570,
+     469
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q3aii",
+   "label": "3(a)(ii)",
+   "q": "3",
+   "marks": 3,
+   "text": "Calculate the input current to charger X.\n\nAssume that charger X is 100% efficient.\n\ninput current = ____ A",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 469,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q3-stem",
+     "use": "the input voltage"
+    },
+    {
+     "part": "IG-PH-2P-2206-Q3ai",
+     "use": "the output power"
+    }
+   ],
+   "ms": [
+    "substitution using same power as (a)(i) (1)",
+    "rearrangement (1)",
+    "evaluation (1)",
+    "e.g. 6.0 = I x 230; I = 6.0 / 230 = 0.026 A (0.03 allowed)"
+   ],
+   "accepted": [
+    "0.03"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Completed well by many; a small number did not rearrange correctly.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "not rearranging the formula correctly"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.20P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2206-Q3ai"
+    ],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Input power = output power for 100% efficiency (6.20P); P = IV is the tool.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     469,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2206-Q3aii",
+     "spec_primary": "4PH1:6.20P",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2206-Q3bi",
+   "label": "3(b)(i)",
+   "q": "3",
+   "marks": 1,
+   "text": "State the formula linking charge, current and time.",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 84,
+     "y1": 178
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q3b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "charge = current x time (1)",
+    "allow rearrangements and standard symbols e.g. Q = I t"
+   ],
+   "accepted": [],
+   "rejected": [
+    "c or C used for current or charge"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "This formula was given on the formula insert.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.15",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     84,
+     570,
+     178
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q3bii",
+   "label": "3(b)(ii)",
+   "q": "3",
+   "marks": 3,
+   "text": "Calculate the time in minutes to transfer a charge of 10 500 C to the battery.\n\ntime = ____ minutes",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 178,
+     "y1": 384
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q3b-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-2P-2206-Q3-stem",
+     "use": "the output current 1.2 A"
+    }
+   ],
+   "ms": [
+    "substitution of 1.2 A for current (1)",
+    "correct evaluation in seconds (1)",
+    "evaluation in minutes (1), marked independently",
+    "e.g. 10500 = 1.2 x t; t = 8750 s = 150 minutes (146 or 145.83 allowed; 145 gets 2 marks only)"
+   ],
+   "accepted": [
+    "146",
+    "145.83",
+    "fractional minutes e.g. 145 5/6",
+    "145:50"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates needed the output current (1.2 A), not the input current; the seconds to minutes conversion was unusual yet most did it correctly.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "using the input current instead of the output current"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.15",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Own mark for the seconds to minutes conversion.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     178,
+     570,
+     384
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q3biii",
+   "label": "3(b)(iii)",
+   "q": "3",
+   "marks": 2,
+   "text": "Charger Y can also be used to charge the mobile phone battery.\n\nDiagram 2 shows the information label for charger Y.\n[[fig:Q3b-fig2]]\n\n| Input voltage | 230 V |\n|---|---|\n| Output voltage | 5.0 V |\n| Output current | 2.1 A |\n\nExplain how the time taken to transfer the same amount of charge to the mobile phone battery will be affected when charger Y is used instead of charger X.",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 384,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3b-fig2",
+     "page": 11,
+     "box": [
+      229,
+      438,
+      367,
+      514
+     ],
+     "label": "box titled Diagram 2 listing input voltage, output voltage and output current of charger Y",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q3b-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-2P-2206-Q3-stem",
+     "use": "charger X data for comparison"
+    }
+   ],
+   "ms": [
+    "time will be less / eq (1)",
+    "(because) current is greater (1); allow numerical statement e.g. current is now 2.1 A"
+   ],
+   "accepted": [],
+   "rejected": [
+    "reference to input current"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many correctly determined that a larger output current gives a shorter charging time; good answers linked charge, current and time with the formula.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.15",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.98
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     384,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q3c",
+   "label": "3(c)",
+   "q": "3",
+   "marks": 4,
+   "text": "Both chargers contain step-down transformers.\n\nExplain how a step-down transformer works.\n\nYou may include a diagram to support your answer.",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 60,
+     "y1": 695
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "any four from:",
+    "(step-down) transformer decreases voltage; allow fewer turns on secondary than primary incl. on diagram (1)",
+    "current in (primary) coil produces magnetic field (1)",
+    "current is changing / alternating (1)",
+    "causing a (changing) magnetic field in the core (1)",
+    "the core strengthens the field (at the secondary coil) (1)",
+    "field lines interact with / cut secondary coil (1)",
+    "which induces a voltage (or current) in the secondary coil (1)",
+    "transformers won't work with (constant) d.c. (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most scored at least one mark for a larger input voltage than output voltage; those recalling a current creating a magnetic field and an induced voltage from a changing field scored highly.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "extended writing structure",
+      "text": "answers not planned or sequenced"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.17P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "4-mark 'any four' list, not a levels mark scheme, so explanation (1 to 4 marks).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     60,
+     570,
+     695
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q4a",
+   "label": "4(a)",
+   "q": "4",
+   "marks": 2,
+   "text": "State the frequency range for human hearing.",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 98,
+     "y1": 164
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q4-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "20 (Hz) (1)",
+    "to 20 000 (Hz) (1)",
+    "units if given must be consistent e.g. 20 Hz - 20 kHz; max 1 if non-frequency unit"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many remembered at least one limit and a large proportion remembered both; a range requires both a lower and an upper limit.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.24P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "unit required",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     98,
+     570,
+     164
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q4bi",
+   "label": "4(b)(i)",
+   "q": "4",
+   "marks": 1,
+   "text": "Give the name of the piece of apparatus that could be connected to the oscilloscope to detect the ultrasound waves.",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 188,
+     "y1": 268
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q4b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "microphone (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The only acceptable answer was 'microphone', well remembered by the majority.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.26P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "ignore sound sensor, ultrasound detector",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     188,
+     570,
+     268
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q4bii",
+   "label": "4(b)(ii)",
+   "q": "4",
+   "marks": 3,
+   "text": "The time period of the ultrasound waves must be measured to determine their frequency.\n\nDescribe how the oscilloscope is used to measure the time period of the ultrasound waves.",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 268,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q4b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any three from:",
+    "adjust oscilloscope to obtain steady trace /eq (1)",
+    "adjust time base to display (at least) one cycle on screen /eq (1)",
+    "evaluate number of squares for a full cycle /eq (1)",
+    "multiply number of squares (for full cycle) by time base /eq (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "This tests a prescribed practical; candidates who wrote from first-hand experience made clear how to get a usable trace and read the screen.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.27P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Experiment IS the oscilloscope frequency practical.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     268,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q4ci",
+   "label": "4(c)(i)",
+   "q": "4",
+   "marks": 2,
+   "text": "Determine the time period of the ultrasound waves.\n\ntime period = ____ s",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 413,
+     "y1": 549
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q4c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "number of squares for full cycle (1)",
+    "correct evaluation of time period from candidate's number of squares (1)",
+    "e.g. one full cycle = 6 squares; T = 6 x 5 x 10^-6 = 3 x 10^-5 s (30 x 10^-6 s allowed)",
+    "reject answer using the amplitude scale"
+   ],
+   "accepted": [
+    "30 x 10^-6 s"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Some measured the entire width of the screen rather than one oscillation; fewer confused amplitude with period.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "using the width of the screen instead of one cycle"
+     },
+     {
+      "type": "misconception",
+      "text": "confusing amplitude with period"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.27P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Determine",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Reading period from oscilloscope trace and time base; 3.27P over 3.26P.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     413,
+     570,
+     549
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q4cii",
+   "label": "4(c)(ii)",
+   "q": "4",
+   "marks": 2,
+   "text": "Calculate the frequency of the ultrasound waves.\n\nfrequency = ____ Hz",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 549,
+     "y1": 687
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2206-Q4ci",
+     "use": "the time period"
+    }
+   ],
+   "ms": [
+    "substitution into f = 1/T (1)",
+    "evaluation (1)",
+    "e.g. f = 1 / 3 x 10^-5 = 3.3 x 10^4 Hz (33 333, 33 300, 33 000, 30 000 allowed)"
+   ],
+   "accepted": [
+    "33 333.3...",
+    "33 300",
+    "33 000",
+    "30 000"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many could find the frequency given the period; no requirement to use standard form.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2206-Q4ci"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     549,
+     570,
+     687
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q5a",
+   "label": "5(a)",
+   "q": "5",
+   "marks": 3,
+   "text": "The table gives some statements about different parts of a nuclear reactor.\n\nPlace ticks ($\\checkmark$) in the boxes to show which statements are about the moderator and which statements are about a control rod in a nuclear reactor.\n[[fig:Q5a-fig1]]\n\n| statement | Moderator | Control rod |\n|---|---|---|\n| absorbs excess neutrons | | |\n| can be made of boron | | |\n| can be made of water or graphite | | |\n| is lowered into or raised from the reactor core to adjust the rate of reaction | | |\n| reduces the speed of neutrons so they are more likely to cause fission | | |",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 59,
+     "y1": 366
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5a-fig1",
+     "page": 16,
+     "box": [
+      98,
+      142,
+      498,
+      346
+     ],
+     "label": "table with columns Moderator and Control rod and five rows of statements about parts of a nuclear reactor, tick boxes empty",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "needs": [],
+   "ms": [
+    "all ticks correct = 3 marks; 3-4 correct = 2; 1-2 correct = 1",
+    "moderator: can be made of water or graphite; reduces the speed of neutrons",
+    "control rod: absorbs excess neutrons; can be made of boron; lowered into or raised from the core"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many candidates navigated this successfully with good knowledge of function and likely materials of parts of a fission reactor.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.21",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Place",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "complete a table",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     0.98,
+     0.98
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     59,
+     570,
+     366
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q5b",
+   "label": "5(b)",
+   "q": "5",
+   "marks": 2,
+   "text": "Describe the role of shielding around a nuclear reactor.",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 366,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "prevents radiation escaping (the reactor core) /eq; allow absorbs radiation (1)",
+    "idea of protecting workers outside the core by absorbing (high energy) neutrons / fission products / gamma (1)"
+   ],
+   "accepted": [
+    "can't penetrate"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Two ideas stopped full marks: shielding absorbs radiation so it does not escape, and naming the specific radiation (neutrons, gamma, fission products). Most scored at least one mark.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "not naming the specific radiation"
+     },
+     {
+      "type": "precise wording",
+      "text": "not saying the radiation is absorbed"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.22",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Ignore references to structural integrity.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     366,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q5ci",
+   "label": "5(c)(i)",
+   "q": "5",
+   "marks": 2,
+   "text": "Calculate the number of uranium-235 atoms in the fuel pellet.\n\nnumber of uranium-235 atoms = ____",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 310,
+     "y1": 474
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q5c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "evaluation of total mass of U-235 (1)",
+    "evaluation of number of U-235 atoms (1); -1 for POT error",
+    "e.g. 3.0% x 0.0088 = 2.64 x 10^-4 kg; number = 2.64 x 10^-4 / 3.90 x 10^-25 = 6.8 x 10^20 (6.77 x 10^20 allowed)",
+    "allow ECF from non-use of 3%"
+   ],
+   "accepted": [
+    "6.77 x 10^20"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Some forgot to apply the 3 percent; the number of nuclei cannot be less than 1, so negative powers of ten cannot be correct.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "not applying the 3% of uranium-235"
+     },
+     {
+      "type": "maths",
+      "text": "answer less than 1 atom"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation",
+     "ratio and proportion"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "No spec statement for counting atoms from mass; 7.17 (nuclear reactions as energy source) by context.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     310,
+     570,
+     474
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2206-Q5ci",
+     "spec_primary": "4PH1:7.18",
+     "question_type": "calculation",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "7.17 alternative"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2206-Q5cii",
+   "label": "5(c)(ii)",
+   "q": "5",
+   "marks": 2,
+   "text": "Calculate the energy released when the nucleus of a single atom of uranium-235 undergoes fission.\n\nenergy released = ____ J",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 474,
+     "y1": 654
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q5c-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-2P-2206-Q5ci",
+     "use": "the number of uranium-235 atoms"
+    }
+   ],
+   "ms": [
+    "use of energy ratio (1)",
+    "correct evaluation (1)",
+    "e.g. 2.17 x 10^10 / 6.77 x 10^20 = 3.2 x 10^-11 J (3.21 x 10^-11 allowed)",
+    "allow ECF from (c)(i), e.g. 9.6 x 10^-13 J"
+   ],
+   "accepted": [
+    "3.21 x 10^-11",
+    "9.6 x 10^-13 (ECF)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Whatever number was calculated in the previous part should be used; huge unlikely numbers still gained credit through error carried forward.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2206-Q5ci"
+    ],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     474,
+     570,
+     654
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2206-Q5cii",
+     "spec_primary": "4PH1:7.18",
+     "question_type": "calculation",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "7.17 alternative"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2206-Q6a",
+   "label": "6(a)",
+   "q": "6",
+   "marks": 2,
+   "text": "Describe how the size and temperature of the universe have changed since the Big Bang.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 84,
+     "y1": 249
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q6-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "universe is expanding / getting larger (1)",
+    "universe is cooling (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many scored full marks; a small number wrongly linked global warming to the temperature of the whole universe.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "global warming affecting the temperature of the universe"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.13P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     84,
+     570,
+     249
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2206-Q6a",
+     "spec_primary": "4PH1:8.13P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2206-Q6b",
+   "label": "6(b)",
+   "q": "6",
+   "marks": 6,
+   "text": "Discuss two pieces of evidence that support the Big Bang theory.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 249,
+     "y1": 711
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q6-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "MAX four from CMBR: identification of cosmic microwave background radiation (1)",
+    "CMBR appears the same in all directions / everywhere (1)",
+    "which implies all parts of the Universe were in contact a long time ago / single point (1)",
+    "wavelength has increased (frequency decreased) as universe expanded (1)",
+    "universe was significantly hotter long ago (1)",
+    "MAX four from red-shift: identification of red shift of galaxies (1)",
+    "the further the galaxy, the greater the red-shift (1)",
+    "larger red-shift means faster movement (1)",
+    "the further away, the faster the galaxy moves away (1)",
+    "galaxies moving apart implies expansion from a single point / since the Big Bang (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many recalled both pieces of evidence, but not all linked CMBR being the same in all directions to the universe once being at one point; some confused it with ionising background radiation or focused on the Doppler effect.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "confusing CMBR with ionising background radiation on Earth"
+     },
+     {
+      "type": "precise wording",
+      "text": "explaining the Doppler effect instead of change in red-shift with distance"
+     },
+     {
+      "type": "knowledge",
+      "text": "not linking uniform CMBR to a single origin"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.14P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "extended response",
+    "command_word": "Discuss",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Max 4 from each evidence type, 6 marks total.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     249,
+     570,
+     711
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q7a",
+   "label": "7(a)",
+   "q": "7",
+   "marks": 2,
+   "text": "State what is meant by the term **specific heat capacity**.",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 83,
+     "y1": 178
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q7-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "energy to change temperature by 1 degree C (allow 1 K) (1)",
+    "per kilogram of mass (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many recalled raising temperature by 1 degree Celsius; significantly fewer related 'specific' to energy per unit mass.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "omitting per unit mass"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.12P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     83,
+     570,
+     178
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q7b",
+   "label": "7(b)",
+   "q": "7",
+   "marks": 2,
+   "text": "A student uses this method to measure the specific heat capacity of water.\n\n- place an aluminium block of known mass in an oven at a temperature of 220 $^{\\circ}$C\n- place water of known mass in a container at a temperature of 20 $^{\\circ}$C\n- leave the aluminium block in the oven for 10 minutes\n- remove the aluminium block from the oven and place the block in the water\n- measure the maximum temperature of the water after it has been heated by the aluminium block\n\nThe student uses their data to calculate the specific heat capacity of water.\n\nGive two ways that they could improve their method to increase the accuracy of their value of specific heat capacity.\n\n1 ____\n\n2 ____",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 178,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "any two from:",
+    "leave block in oven for longer / check it is at 220 C (1)",
+    "transfer block from oven to water as quickly as possible (1)",
+    "add insulation to the container of water (1)",
+    "place a lid on the container (1)",
+    "use container with low heat capacity or low thermal conductivity (1)",
+    "repeat and average / remove anomalies (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Lid or insulating material around the container were the most common creditworthy answers; repeating and averaging does not strictly improve accuracy but was given credit; other points were in the minority.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "suggesting repeats and averaging improves accuracy"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.14P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "text passage",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Experiment IS the specific heat capacity practical.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     178,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q7ci",
+   "label": "7(c)(i)",
+   "q": "7",
+   "marks": 1,
+   "text": "When the water reaches its maximum temperature, the water and aluminium block are in thermal equilibrium.\n\nState the temperature of the aluminium block as it reaches thermal equilibrium with the water.\n\ntemperature of aluminium = ____ $^{\\circ}$C",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 202,
+     "y1": 321
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q7c-stem",
+     "use": "the maximum temperature of the water"
+    }
+   ],
+   "ms": [
+    "38 (C) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most deduced the final temperatures of water and block are the same; some needlessly tried to convert to kelvin.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "converting to kelvin unnecessarily"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.8P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "No exact spec statement for thermal equilibrium; 5.8P (heating changes energy stored/temperature) by context.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     202,
+     570,
+     321
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2206-Q7ci",
+     "spec_primary": "4PH1:5.13P",
+     "question_type": "recall or definition",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "thermal equilibrium; 5.8P alternative"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2206-Q7cii",
+   "label": "7(c)(ii)",
+   "q": "7",
+   "marks": 1,
+   "text": "Calculate the temperature change of the water when it has been heated to its maximum temperature.\n\ntemperature change of water = ____ $^{\\circ}$C",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 321,
+     "y1": 457
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q7c-stem",
+     "use": "the initial and maximum temperature of the water"
+    }
+   ],
+   "ms": [
+    "(38 - 20 =) 18 C (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Virtually all candidates calculated the temperature change correctly.",
+    "figure": "",
+    "band": "over 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.13P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     321,
+     570,
+     457
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q7ciii",
+   "label": "7(c)(iii)",
+   "q": "7",
+   "marks": 3,
+   "text": "The water gains 190 000 J of energy in its thermal store as it is heated to its maximum temperature.\n\nCalculate the specific heat capacity of water.\n\nspecific heat capacity of water = ____ J/kg $^{\\circ}$C",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 457,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2206-Q7c-stem",
+     "use": "the mass of water"
+    },
+    {
+     "part": "IG-PH-2P-2206-Q7cii",
+     "use": "the temperature change of the water"
+    }
+   ],
+   "ms": [
+    "substitution (1)",
+    "rearrangement of $\\Delta Q = m \\times c \\times \\Delta T$ (1); -1 for POT",
+    "evaluation (1)",
+    "e.g. 190 000 = 2.3 x c x 18; c = 190 000 / (2.3 x 18) = 4600 J/kg C (4589.37, 4590 allowed)"
+   ],
+   "accepted": [
+    "4589.37",
+    "4590"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The majority substituted correctly; some converted mass to grams needlessly or divided by 1000 without changing the unit, and the commonest misconception was muddling energy change with specific heat capacity.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "muddling energy change and specific heat capacity in the substitution"
+     },
+     {
+      "type": "maths",
+      "text": "unneeded conversion to grams without changing the unit"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.13P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2206-Q7cii"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.96
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     457,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2206-Q7d",
+   "label": "7(d)",
+   "q": "7",
+   "marks": 4,
+   "text": "After finishing the experiment, the student removes the aluminium block and places the container of water into a freezer.\n\nThe water loses energy at a constant rate and cools from 38 $^{\\circ}$C to $-20$ $^{\\circ}$C.\n\nThe water freezes and turns into ice at 0 $^{\\circ}$C.\n\nIce has a lower specific heat capacity than water.\n\nUse the axes to sketch a temperature-time graph from when the water is placed in the freezer until it reaches its lowest temperature.\n\nNo calculations are required.\n[[fig:Q7d-fig1]]",
+   "loc": [
+    {
+     "page": 21,
+     "y0": 60,
+     "y1": 617
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q7d-fig1",
+     "page": 21,
+     "box": [
+      135,
+      255,
+      552,
+      595
+     ],
+     "label": "blank graph grid: vertical axis Temperature in C labelled from -20 to 40 in steps of 10, horizontal axis Time with arrow and no scale",
+     "kind": "graph",
+     "as_text": "no"
+    }
+   ],
+   "needs": [],
+   "ms": [
+    "line has two downward sloping sections of different gradient (1)",
+    "horizontal line at 0 C in between the downward sloping sections (1)",
+    "line starts at 38 C and finishes at -20 C (1)",
+    "initial downward sloping line has smaller gradient than final downward sloping line (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many scored at least two marks but no more, because their non-horizontal lines had the same gradient; candidates needed a horizontal portion at 0 C and different gradients for water and ice.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "same gradient for cooling water and ice"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.11P",
+    "spec_secondary": "5.12P",
+    "secondary_reason": "Gradient difference depends on specific heat capacity of ice vs water",
+    "question_type": "sketch or draw",
+    "command_word": "Use",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 5.11P (temperature-time graph of state change), 5.9P, 5.12P; chose 5.11P.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.95
+    ]
+   },
+   "box": [
+    [
+     21,
+     25,
+     60,
+     570,
+     617
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2206-Q7d",
+     "spec_primary": "4PH1:5.11P",
+     "question_type": "sketch or draw",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  }
+ ],
+ "embargo": "public",
+ "in_student_bank": true,
+ "course": "igcse",
+ "format": "bank v2 (30 Nov 2026)"
+}

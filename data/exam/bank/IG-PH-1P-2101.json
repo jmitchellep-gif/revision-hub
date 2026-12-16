@@ -1,0 +1,4861 @@
+{
+ "paper_id": "IG-PH-1P-2101",
+ "paper_total": 110,
+ "er_general": [
+  {
+   "question_type": "calculation",
+   "text": "Know the formulae and use them confidently; show all working; know SI units and convert (hours to seconds, mN to N, standard form); remember to square speed in kinetic energy."
+  },
+  {
+   "question_type": "experimental method",
+   "text": "Be ready to design investigations and suggest improvements; a bald 'repeat and average' scores little; include control variables and methods for high-quality data."
+  },
+  {
+   "question_type": "all",
+   "text": "Attempt all questions, use the marks as a guide to the detail needed, note the command word (describe versus explain), and draw labelled diagrams where useful."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "IG-PH-1P-2101-Q2a-stem",
+   "text": "A speed camera is positioned at the side of a road.\n\n[[fig:Q2a-fig1]]\n\nThe camera measures the speed of a vehicle on the road to determine whether the vehicle is travelling too fast.\n\nThe camera takes two photographs of the vehicle 0.25 s apart.\n\nThe photographs are used to measure the distance travelled by the vehicle during this time.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 59,
+     "y1": 344
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q2a-fig1",
+     "page": 4,
+     "box": [
+      210,
+      88,
+      387,
+      206
+     ],
+     "label": "photograph of a speed camera on a pole at the side of a road",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.91
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     59,
+     570,
+     344
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q2b-stem",
+   "text": "The velocity-time graph shows how the velocity of a lorry changes with time.\n\n[[fig:Q2b-fig1]]",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 60,
+     "y1": 321
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q2b-fig1",
+     "page": 5,
+     "box": [
+      121,
+      92,
+      467,
+      268
+     ],
+     "label": "velocity-time graph on a grid; y-axis Velocity in m/s from 0 to 30, x-axis Time in s from 0 to 60, one straight line drawn",
+     "kind": "graph",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     5,
+     25,
+     60,
+     570,
+     321
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q3-stem",
+   "text": "The photograph shows a mains-operated, decorative lamp, X.\n\n[[fig:Q3-fig1]]\n\nLamp X has seven identical bulbs that are connected in series.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 59,
+     "y1": 296
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3-fig1",
+     "page": 6,
+     "box": [
+      185,
+      88,
+      432,
+      255
+     ],
+     "label": "photograph of a decorative lamp with seven candle-shaped bulbs on a V-shaped base, one bulb labelled 'bulb'",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.89
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     59,
+     570,
+     296
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q3c-stem",
+   "text": "Each bulb has a working resistance of 390 $\\Omega$.\n\nThe voltage across each bulb is 33 V.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 483,
+     "y1": 532
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     483,
+     570,
+     532
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q4-stem",
+   "text": "The photograph shows a hair dryer plugged into the mains supply.\n\nThe hair dryer contains a fuse.\n\n[[fig:Q4-fig1]]",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 59,
+     "y1": 415
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig1",
+     "page": 8,
+     "box": [
+      198,
+      112,
+      397,
+      377
+     ],
+     "label": "photograph of a hair dryer hanging on a tiled wall with its cable plugged into a wall socket",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     8,
+     25,
+     59,
+     570,
+     415
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q4c-stem",
+   "text": "The hair dryer has a current of 9.6 A.\n\nThe mains supply voltage is 230 V.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 60,
+     "y1": 108
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     60,
+     570,
+     108
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q5-stem",
+   "text": "A teacher uses a radioactive source containing atoms of the isotope radium-226.",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.91
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q5c-stem",
+   "text": "The teacher investigates the type of radiation emitted from the radioactive source.",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 458,
+     "y1": 482
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     458,
+     570,
+     482
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q5d-stem",
+   "text": "The number of radium-226 atoms in the source decreases over time, with a half-life of 1600 years.",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 60,
+     "y1": 97
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     0.93,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     60,
+     570,
+     97
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q7-stem",
+   "text": "Very strong magnets can be made using the element neodymium.",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.9
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q7b-stem",
+   "text": "Diagram 2 shows another neodymium magnet being used to lift an iron ball from a table.\n\nThe iron ball is shown at the instant it leaves the surface of the table.\n\n[[fig:Q7b-fig1]]",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 60,
+     "y1": 406
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q7b-fig1",
+     "page": 16,
+     "box": [
+      107,
+      126,
+      489,
+      285
+     ],
+     "label": "diagram 2: a rectangular magnet with N printed at the top and S at the bottom, an upward arrow labelled 'magnetic force' above an iron ball resting on a line labelled 'table'; caption Diagram 2",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     60,
+     570,
+     406
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q8-stem",
+   "text": "A student uses a computer simulation to investigate the motion of particles in a gas.\n\nHe records the pressure of the gas and the mean speed of the particles in the gas at different temperatures.\n\nThe graphs show his results.\n\n[[fig:Q8-fig1]]\n\n[[fig:Q8-fig2]]",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 59,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q8-fig1",
+     "page": 18,
+     "box": [
+      48,
+      152,
+      495,
+      375
+     ],
+     "label": "graph 1: Pressure in kPa (axis from 2500 to 5500) against Temperature in °C (0 to 300), crosses plotted with a line drawn through them",
+     "kind": "graph",
+     "as_text": "no"
+    },
+    {
+     "id": "Q8-fig2",
+     "page": 18,
+     "box": [
+      48,
+      435,
+      495,
+      660
+     ],
+     "label": "graph 2: Mean speed of particles in m/s (axis from 400 to 700) against Temperature in °C (0 to 300), crosses plotted with a curve drawn through them",
+     "kind": "graph",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.81
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     59,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q8d-stem",
+   "text": "The student then calculates the kinetic energy of a single gas particle at each temperature.",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 60,
+     "y1": 98
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     60,
+     570,
+     98
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q9-stem",
+   "text": "A student does an investigation to determine the refractive index of a block made from flint glass.",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 59,
+     "y1": 98
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     59,
+     570,
+     98
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q9a-stem",
+   "text": "She directs a ray of red light at the block, as shown in diagram 1.\n\n[[fig:Q9a-fig1]]",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 98,
+     "y1": 482
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q9a-fig1",
+     "page": 22,
+     "box": [
+      90,
+      120,
+      495,
+      445
+     ],
+     "label": "diagram 1: rectangular block labelled flint glass with air below it, a ray labelled red light entering at point A on the lower surface and leaving at point B on the upper surface, arrows on the rays; caption Diagram 1",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     98,
+     570,
+     482
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q10-stem",
+   "text": "The photograph shows a large hurdle on an athletics track.\n\n[[fig:Q10-fig1]]",
+   "loc": [
+    {
+     "page": 26,
+     "y0": 59,
+     "y1": 383
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q10-fig1",
+     "page": 26,
+     "box": [
+      50,
+      88,
+      490,
+      345
+     ],
+     "label": "photograph of a hurdle on an athletics track with a bar painted in black and white sections, the bar labelled",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     26,
+     25,
+     59,
+     570,
+     383
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q11-stem",
+   "text": "A student uses a bottle and a stopper to find the density of an unknown liquid.\n\nThe stopper fits tightly into the bottle and has a small diameter hole through it.\n\n[[fig:Q11-fig1]]",
+   "loc": [
+    {
+     "page": 28,
+     "y0": 59,
+     "y1": 251
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q11-fig1",
+     "page": 28,
+     "box": [
+      205,
+      110,
+      392,
+      238
+     ],
+     "label": "diagram of a bottle with a stopper in its neck, labelled 'stopper' and 'bottle'",
+     "kind": "apparatus",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.96
+    ]
+   },
+   "box": [
+    [
+     28,
+     25,
+     59,
+     570,
+     251
+    ]
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "IG-PH-1P-2101-Q1",
+   "label": "1",
+   "q": "1",
+   "marks": 6,
+   "text": "The passage describes the evolution of a star with a mass that is much larger than the mass of the Sun.\n\nUse words or phrases from the box to complete the passage.\n\nEach word or phrase may be used once, more than once, or not at all.\n\n[[fig:Q1-fig1]]\n\n| chemical | contract | expand | gravitational |\n|---|---|---|---|\n| kinetic | main sequence | neutron star | nuclear |\n| protostar | supernova | vibrate | white dwarf |\n\nHydrogen atoms in a nebula move towards each other due to the force of gravity.\n\nAs the atoms move towards each other, their ____ energy store increases, which increases the temperature. If the temperature becomes high enough, nuclear fusion of hydrogen will start and the star enters the ____ stage of its evolution.\n\nWhen hydrogen fusion stops in the core of the star, the core of the star will start to ____. This increases the temperature in a layer surrounding the core. Hydrogen fusion restarts in a layer surrounding the core.\n\nThis causes the star to ____ and its surface temperature decreases. The star is now a red super giant. Eventually nuclear fusion stops in the core of the star and the star explodes as a ____.\n\nThe core of the star collapses to form either a ____ or a black hole.",
+   "loc": [
+    {
+     "page": 3,
+     "y0": 83,
+     "y1": 732
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1-fig1",
+     "page": 3,
+     "box": [
+      61,
+      188,
+      491,
+      273
+     ],
+     "label": "boxed list of twelve words or phrases in three rows of four",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "needs": [],
+   "ms": [
+    "kinetic (1)",
+    "main sequence (1)",
+    "contract (1)",
+    "expand (1)",
+    "supernova (1)",
+    "neutron star (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Discriminated well between students who had revised this area and those who had not. Most common error was thinking the core expands when fusion stops, rather than contracts.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Thought the core of the star expands when hydrogen fusion stops rather than contracts."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.10",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Use",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "text passage",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Whole question with no parts; passage covers star evolution beyond protostar so 8.10 chosen over 8.9.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.99
+    ]
+   },
+   "box": [
+    [
+     3,
+     25,
+     83,
+     570,
+     732
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q2ai",
+   "label": "2(a)(i)",
+   "q": "2",
+   "marks": 1,
+   "text": "State the formula linking average speed, distance moved and time taken.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 344,
+     "y1": 425
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q2a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "(average) speed = distance (moved) / time (taken) (1)"
+   ],
+   "accepted": [
+    "standard symbols and rearrangements e.g. v = s / t",
+    "s for speed, d for distance"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most students knew the formula but there was some inconsistency in the symbols used, which was marked generously.",
+    "figure": "Most students knew the formula",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     344,
+     570,
+     425
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q2aii",
+   "label": "2(a)(ii)",
+   "q": "2",
+   "marks": 2,
+   "text": "In the time between the two photographs, the car travels a distance of 6.5 m.\n\nCalculate the average speed of the car.\n\naverage speed = ____ m/s",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 425,
+     "y1": 614
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q2a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "substitution: speed = 6.5 / 0.25 (1)",
+    "evaluation: speed = 26 (m/s) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The first calculation generally yielded the correct answer of 26 m/s. Very few students got the algebra incorrect.",
+    "figure": "Very few students got the algebra incorrect",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     425,
+     570,
+     614
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q2aiii",
+   "label": "2(a)(iii)",
+   "q": "2",
+   "marks": 2,
+   "text": "The speed limit of the road is 80 kilometres per hour.\n\nDetermine whether the car is exceeding the speed limit.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 614,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q2a-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-1P-2101-Q2aii",
+     "use": "the average speed of the car"
+    }
+   ],
+   "ms": [
+    "correct conversion of EITHER m to km OR s to h (1)",
+    "full conversion from m/s to km/h AND consistent conclusion (2nd mark) (1)",
+    "e.g. 26 m/s = 0.026 km/s OR 93 600 m/h; 94 km/h so too fast (1)"
+   ],
+   "accepted": [
+    "93.6 km/h",
+    "conversion of 80 km/h to 22.2 m/s"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "More demanding. Some could not convert 1 hour into seconds or 1 km into metres, giving unusual answers. Most gave the correct conversion into km/h and the conclusion.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Errors converting hours to seconds and km to m."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "deduce and conclude",
+    "command_word": "Determine",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-1P-2101-Q2aii"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "MS lists 2 marks: conversion (1) and full conversion with consistent conclusion (1).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.94
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     614,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q2bi",
+   "label": "2(b)(i)",
+   "q": "2",
+   "marks": 2,
+   "text": "Explain how the graph shows that the lorry has a constant acceleration.",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 321,
+     "y1": 472
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q2b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "acceleration is the gradient (of the graph) (1)",
+    "graph has a constant gradient (1)"
+   ],
+   "accepted": [
+    "line on graph is straight"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Some answered with a repeat of the stem with words rearranged. Many gave the straight-line alternative but very few explicitly linked gradient to acceleration.",
+    "figure": "very few scored the first marking point by explicitly linking the gradient to being equivalent to the acceleration",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Did not link gradient to acceleration."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.8",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     321,
+     570,
+     472
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q2bii",
+   "label": "2(b)(ii)",
+   "q": "2",
+   "marks": 1,
+   "text": "State the formula linking acceleration, change in velocity and time taken.",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 472,
+     "y1": 552
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "acceleration = change in velocity / time (1)"
+   ],
+   "accepted": [
+    "standard symbols and rearrangements e.g. a = (v - u) / t, a = Δv / t"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most gained the mark; the most common error was omission of change in velocity.",
+    "figure": "most students gaining the mark for the formula",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Omitted 'change in' velocity from the formula."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     472,
+     570,
+     552
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q2biii",
+   "label": "2(b)(iii)",
+   "q": "2",
+   "marks": 3,
+   "text": "Calculate the acceleration of the lorry.\n\nacceleration = ____ m/s$^2$",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 552,
+     "y1": 719
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q2b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "correct reading of either two velocity values or time interval taken from graph (1)",
+    "correct substitution into formula (1)",
+    "evaluation (1)",
+    "e.g. u = 5 m/s, v = 24 m/s OR t = 60 s; a = (24 - 5) / 60; a = 0.32 m/s2"
+   ],
+   "accepted": [
+    "attempt at gradient calculation for first mark",
+    "(v - u =) 19 seen",
+    "answer range 0.30 to 0.32"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Students performed well, although some did not note that the initial velocity was 5 m/s.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Did not read that initial velocity was 5 m/s."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.8",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation",
+     "gradient or area of a graph"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-1P-2101-Q2bii"
+    ],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Spec: tool relation a=(v-u)/t serves 'determine acceleration from graph' (1.8) rather than 1.6.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.88
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     552,
+     570,
+     719
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q3a",
+   "label": "3(a)",
+   "q": "3",
+   "marks": 1,
+   "text": "Give a disadvantage of connecting the bulbs in series.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 296,
+     "y1": 390
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q3-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "idea that if one bulb fails all bulbs turn off (1)"
+   ],
+   "accepted": [
+    "idea that bulbs cannot be controlled individually"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most students knew that one bulb failing would cause all the bulbs to turn off in a series circuit.",
+    "figure": "Most students knew",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.7",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Give",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     296,
+     570,
+     390
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q3b",
+   "label": "3(b)",
+   "q": "3",
+   "marks": 1,
+   "text": "Suggest an advantage of connecting the bulbs in series.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 390,
+     "y1": 483
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q3-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any one: less likely to overheat; idea that the circuit is simpler / uses fewer wires; lower voltage bulbs; all bulbs controlled with one switch (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most could give a sensible advantage; commonest correct answers were one switch controlling the circuit or the circuit being simpler.",
+    "figure": "most students could also give a sensible advantage",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.7",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Suggest",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     390,
+     570,
+     483
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q3ci",
+   "label": "3(c)(i)",
+   "q": "3",
+   "marks": 1,
+   "text": "State the formula linking voltage, current and resistance.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 532,
+     "y1": 613
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q3c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "voltage = current × resistance (1)"
+   ],
+   "accepted": [
+    "standard symbols and rearrangements e.g. I = V / R"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Students answered the first part of the linked calculations well.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     532,
+     570,
+     613
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q3cii",
+   "label": "3(c)(ii)",
+   "q": "3",
+   "marks": 3,
+   "text": "Calculate the current in each bulb.\n\ncurrent = ____ A",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 613,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q3c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "substitution: 33 = I × 390 (1)",
+    "rearrangement: I = 33 / 390 (1)",
+    "evaluation: I = 0.085 A (1)"
+   ],
+   "accepted": [
+    "0.08",
+    "0.0846...",
+    "condone 0.084"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most calculated the correct current in each bulb.",
+    "figure": "most calculated the correct current in each bulb",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     613,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q3ciii",
+   "label": "3(c)(iii)",
+   "q": "3",
+   "marks": 4,
+   "text": "Calculate the energy transferred to lamp X when it is used for 2.5 hours.\n\nenergy transferred = ____ J",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 60,
+     "y1": 309
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q3-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-1P-2101-Q3c-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-1P-2101-Q3cii",
+     "use": "the current in each bulb"
+    }
+   ],
+   "ms": [
+    "dimensionally correct substitution into E = V × I × t (1)",
+    "conversion of hours to seconds (2.5 h = 9000 s) (1)",
+    "use of 7 bulbs (voltage 231 V or x7 in working) (1)",
+    "evaluation: E = 180 000 J (1)"
+   ],
+   "accepted": [
+    "answer between 165 000 and 180 000",
+    "60 x 60 or 9000 seen anywhere"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Much more challenging; most dropped at least one mark, usually for failing to factor in the 7 bulbs, sometimes for not converting hours to seconds.",
+    "figure": "",
+    "band": "25 to 50",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Did not use 7 bulbs."
+     },
+     {
+      "type": "maths",
+      "text": "Did not convert time from hours to seconds."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-1P-2101-Q3cii"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "MS: x7 not used gives max 3 marks (23 760-25 245).",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     60,
+     570,
+     309
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-2101-Q3ciii",
+     "spec_primary": "4PH1:2.5",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-2101-Q3d",
+   "label": "3(d)",
+   "q": "3",
+   "marks": 3,
+   "text": "Another decorative lamp, Y, uses five of the same 390 $\\Omega$ bulbs connected in series.\n\nBoth lamps are mains operated.\n\nExplain how the brightness of a single bulb in lamp Y compares to the brightness of a single bulb in lamp X.",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 309,
+     "y1": 665
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q3-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-1P-2101-Q3c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "brightness is greater in lamp Y (1)",
+    "with any two from: more energy transferred to each bulb in lamp Y; bulbs in lamp Y have a larger voltage / 46 V; resistance of (circuit in) lamp Y is less; current in bulb / circuit in lamp Y is greater (2)"
+   ],
+   "accepted": [
+    "reverse argument"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "A fair number of good answers, logical steps using MPs 1, 3 and 5 or sometimes 4. Weaker students got stuck on MP1 or got the logic the wrong way round.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "extended writing structure",
+      "text": "Got stuck on first point or reversed the logic."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.8",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "compare values to conclude"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Alternative spec: 2.19 (series circuit calculations). Chose 2.8 for qualitative series dependence.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     309,
+     570,
+     665
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-2101-Q3d",
+     "spec_primary": "4PH1:2.19",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "random",
+     "note": "2.19 vs 2.4"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-2101-Q4a",
+   "label": "4(a)",
+   "q": "4",
+   "marks": 1,
+   "text": "State which wire in the hair dryer should be in series with the fuse.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 415,
+     "y1": 482
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q4-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "live / L (1)"
+   ],
+   "accepted": [
+    "red / brown wire"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Surprisingly challenging; less than half secured the mark. Stating the fuse in series with the earth wire was the most common incorrect response.",
+    "figure": "less than half were able to secure the mark",
+    "band": "25 to 50",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Said the earth wire is in series with the fuse."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.2",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "ER 'less than half' mapped to 25 to 50.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     415,
+     570,
+     482
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q4b",
+   "label": "4(b)",
+   "q": "4",
+   "marks": 2,
+   "text": "The fuse is an electrical safety feature used in mains-operated domestic appliances.\n\nState two other electrical safety features that can be used in mains-operated domestic appliances.\n\n1 ____\n\n2 ____",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 482,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "any two from: earth wire; circuit breaker; double insulation; insulated cables (2)"
+   ],
+   "accepted": [
+    "RCD, trip switch, surge protector for circuit breaker",
+    "any mention of insulated wires"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Answered to a much higher standard; most could give two electrical safety features.",
+    "figure": "most students could give two",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.2",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     482,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q4ci",
+   "label": "4(c)(i)",
+   "q": "4",
+   "marks": 1,
+   "text": "State the formula linking power, current and voltage.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 108,
+     "y1": 188
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q4c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "power = current × voltage (1)"
+   ],
+   "accepted": [
+    "standard symbols e.g. P = I x V"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most performed the calculation correctly; incorrect calculations were usually due to incorrect formulae.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     108,
+     570,
+     188
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q4cii",
+   "label": "4(c)(ii)",
+   "q": "4",
+   "marks": 3,
+   "text": "Calculate the power of the hair dryer.\n\nGive the unit.\n\npower = ____ unit ____",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 188,
+     "y1": 378
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q4c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "substitution: P = 9.6 × 230 (1)",
+    "evaluation: P = 2200 (1)",
+    "unit: watts / W (1), marked independently"
+   ],
+   "accepted": [
+    "2208, 2210",
+    "J/s",
+    "2.2 kW = full marks"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most performed the calculation correctly. Some variation with units, mostly correct, but some guesses unrelated to electricity.",
+    "figure": "Most students performed the calculation correctly",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Guessed units unrelated to electricity."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "unit required",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     188,
+     570,
+     378
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q4ciii",
+   "label": "4(c)(iii)",
+   "q": "4",
+   "marks": 3,
+   "text": "The hair dryer contains a coil of wire which is used to heat air passing through the hair dryer.\n\nExplain why the coil of wire heats up when there is a current in it.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 378,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "coil has resistance (1)",
+    "electrons transfer/lose energy (as they flow through coil) (1)",
+    "(due to) electron collisions with (lattice) ions in the coil (1)"
+   ],
+   "accepted": [
+    "wire for coil",
+    "atoms, particles for ions"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Challenging; most wrote about the macroscopic idea of current rather than electrons. Most who started well missed the resistance mark. Many wrote about the wire as an extension through which hot air flowed.",
+    "figure": "most students wrote about the macroscopic idea of current rather than electrons",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Treated the wire as an extension through which hot air flowed."
+     },
+     {
+      "type": "precise wording",
+      "text": "Did not state that the coil has resistance."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.3",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.96
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     378,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-2101-Q4ciii",
+     "spec_primary": "4PH1:2.3",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-2101-Q4d",
+   "label": "4(d)",
+   "q": "4",
+   "marks": 3,
+   "text": "Explain how a fuse protects a domestic appliance.",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 60,
+     "y1": 269
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "idea of excessive current (1)",
+    "melts the fuse (wire) (1)",
+    "breaking the circuit (1)"
+   ],
+   "accepted": [
+    "current becomes too high",
+    "breaking the fuse; condone 'blows the fuse'",
+    "stops the current"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Well answered; best answers made the three marks in one simple sentence using the mark scheme key words. Weaker answers focused on preventing electrocution.",
+    "figure": "Most did this",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Focused on preventing electrocution rather than excess current."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.2",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     60,
+     570,
+     269
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q5a",
+   "label": "5(a)",
+   "q": "5",
+   "marks": 1,
+   "text": "Give a safety precaution that would reduce the teacher's exposure to radiation when working with the radioactive source.",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 84,
+     "y1": 192
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q5-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any one from: handling source with tongs/gloves; storing source in lead box (when not in use); minimising time handling source; maximising distance from source; taking care with direction of emission from source; use of lead apron/shielding (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "references to another room (ignored)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "The majority could give a suitable safety precaution for working with radioactive sources.",
+    "figure": "The majority of students could give",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.16",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Give",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Precautions fall under dangers of ionising radiation (7.16).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     84,
+     570,
+     192
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q5b",
+   "label": "5(b)",
+   "q": "5",
+   "marks": 1,
+   "text": "Radium-226 can be represented using the symbol\n\n$^{226}_{88}\\mathrm{Ra}$\n\nHow many neutrons are in the nucleus of an atom of radium-226?\n\nA 88\n\nB 138\n\nC 226\n\nD 314",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 192,
+     "y1": 458
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q5-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "B (138) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "B",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.2",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "How many",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     192,
+     570,
+     458
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q5ci",
+   "label": "5(c)(i)",
+   "q": "5",
+   "marks": 1,
+   "text": "Give the name of a piece of apparatus that detects ionising radiation.",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 482,
+     "y1": 548
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q5c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "photographic film / Geiger-Muller tube (1)"
+   ],
+   "accepted": [
+    "GM tube, GM detector",
+    "condone Geiger counter",
+    "spark counter"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The majority could give an instrument for detecting radiation.",
+    "figure": "The majority of students could give",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.9",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Give",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     482,
+     570,
+     548
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q5cii",
+   "label": "5(c)(ii)",
+   "q": "5",
+   "marks": 1,
+   "text": "The teacher finds that the radiation emitted from the radioactive source is not detected when the detector is more than 5 cm away from the source.\n\nState the type of radiation emitted by the radioactive source.",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 548,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q5c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "alpha / α (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "deduce and conclude",
+    "command_word": "State",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Command 'State' but requires inferring type from range; MS has an answer-type conclusion mark. Alternative question_type: recall or definition.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     548,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q5di",
+   "label": "5(d)(i)",
+   "q": "5",
+   "marks": 2,
+   "text": "State what is meant by the term **half-life**.",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 97,
+     "y1": 249
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q5d-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "time taken (1)",
+    "and either of: for (radio)activity to halve; for half of the (radioactive) nuclei / atoms / isotope to decay (1)"
+   ],
+   "accepted": [
+    "how long it takes",
+    "count rate for activity"
+   ],
+   "rejected": [
+    "half the time"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Despite being recall, students had difficulty communicating the specific property that halves during one half-life.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Did not say what quantity halves in one half-life."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.12",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     97,
+     570,
+     249
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-2101-Q5di",
+     "spec_primary": "4PH1:7.12",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-2101-Q5dii",
+   "label": "5(d)(ii)",
+   "q": "5",
+   "marks": 1,
+   "text": "The radioactive source contains $2.66 \\times 10^{21}$ atoms of radium-226.\n\nApproximately how many atoms of radium-226 will remain in the source after 800 years?\n\nA $0.67 \\times 10^{21}$\n\nB $1.33 \\times 10^{21}$\n\nC $1.88 \\times 10^{21}$\n\nD $2.66 \\times 10^{21}$",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 249,
+     "y1": 434
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q5d-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "C (1.88 x 10^21) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "C",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "How many",
+    "maths_skill": [
+     "substitute or rearrange one equation",
+     "ratio and proportion"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     13,
+     25,
+     249,
+     570,
+     434
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q6",
+   "label": "6",
+   "q": "6",
+   "marks": 6,
+   "text": "When a rubber ball is dropped it hits the floor and bounces.\n\nDesign an investigation to determine how the temperature of the rubber ball affects the maximum height the ball reaches after it bounces.\n\nIn your answer, refer to\n\n- how to change the temperature of the ball\n- the variables that need to be controlled\n- how to obtain high-quality data\n\nYou may draw a labelled diagram to support your answer.",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 59,
+     "y1": 741
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "max. 2 marks for varying temperature: MP1 suitable method of heating ball (e.g. water bath, oven, freezer) (1); MP2 thermometer / temperature sensor used to measure temperature (1)",
+    "max. 2 marks for control variables: MP3 height ball is dropped from (1); MP4 bouncing surface (1); MP5 ball dropped from rest each time (1)",
+    "max. 2 marks for high-quality data: MP6 suitable method to give good accuracy of bounce height measurement (e.g. eye level, slow-motion video) (1); MP7 at least five different temperatures tested (1); MP8 repeats and average (1)"
+   ],
+   "accepted": [
+    "temperature sensor and data logger",
+    "idea of no force used to drop ball"
+   ],
+   "rejected": [
+    "same ball (ignored)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Two groups: those who knew the practical and followed the stem structure, and many who did not realise they had to design an investigation and described energy changes. Few scored MP7; most common MP1, MP3/4, MP8.",
+    "figure": "MP7 was seen sparingly",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "Described energy changes instead of designing an investigation."
+     },
+     {
+      "type": "practical understanding",
+      "text": "Inappropriate heating (Bunsen burner) or throwing the ball down to heat it."
+     },
+     {
+      "type": "exam technique",
+      "text": "Missed marks for high-quality data."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.24",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Design",
+    "maths_skill": [],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "No spec statement fits the investigation directly; 1.24 (elastic behaviour) chosen as the closest. Alternatives 4PH1:4.2 or 4.15. Question type: experimental method vs extended response (6 marks but MP list, not linked reasoning).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.98
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     59,
+     570,
+     741
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-2101-Q6",
+     "spec_primary": "4PH1:4.15",
+     "question_type": "extended response",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "no exact statement; 4.15 vs 4.5"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-2101-Q7a",
+   "label": "7(a)",
+   "q": "7",
+   "marks": 3,
+   "text": "Diagram 1 shows parts of two neodymium magnets, X and Y, when they are held close together.\n\n[[fig:Q7a-fig1]]\n\nA uniform magnetic field is produced in the space between the magnets.\n\nDiagram 1 shows the south pole of magnet X.\n\nComplete diagram 1 by drawing the uniform magnetic field and labelling the pole on magnet Y.",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 84,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q7a-fig1",
+     "page": 15,
+     "box": [
+      120,
+      150,
+      475,
+      330
+     ],
+     "label": "diagram 1: two rectangular magnets, magnet X above and magnet Y below, with a gap between them; the letter S printed on magnet X; caption Diagram 1",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q7-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "north pole labelled on magnet Y (1)",
+    "lines drawn straight and vertical between magnets (1)",
+    "lines are equally spaced with arrows pointing upwards (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most scored at least one mark for labelling the top of magnet Y as a north pole, but it was uncommon to see students who knew field lines in a uniform field are equally spaced.",
+    "figure": "uncommon to see a student who knew that the spacing of field lines in a uniform field is equal",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Did not know field lines in a uniform field are equally spaced."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.7",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Complete",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Ignore curved lines at the edges.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     84,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q7bi",
+   "label": "7(b)(i)",
+   "q": "7",
+   "marks": 2,
+   "text": "Explain why the iron ball experiences an upward magnetic force.",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 406,
+     "y1": 613
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q7b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any two from: iron is (a) magnetic (material); iron ball becomes a magnet / magnetised (N pole at top); iron ball is attracted to the magnet (2)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Generally full marks for MP1 and MP3, though all three marking points were seen frequently.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Alternative 6.2 (magnets attract magnetic substances).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     406,
+     570,
+     613
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q7bii",
+   "label": "7(b)(ii)",
+   "q": "7",
+   "marks": 1,
+   "text": "The iron ball experiences an upward resultant force at the instant shown in diagram 2.\n\nDraw a labelled arrow on diagram 2 to show the weight of the iron ball.",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 613,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q7b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "downward arrow drawn shorter than magnetic force arrow (1)"
+   ],
+   "accepted": [
+    "start point of arrow ignored; judge length and direction only"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.15",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     613,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q7biii",
+   "label": "7(b)(iii)",
+   "q": "7",
+   "marks": 1,
+   "text": "State the formula linking weight, mass and gravitational field strength.",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 60,
+     "y1": 140
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "weight = mass × gravitational field strength (1)"
+   ],
+   "accepted": [
+    "standard symbols and rearrangements e.g. m = W / g"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.18",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.91
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     60,
+     570,
+     140
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q7biv",
+   "label": "7(b)(iv)",
+   "q": "7",
+   "marks": 4,
+   "text": "At the instant shown in diagram 2, the resultant force acting on the iron ball is 124 mN and the magnetic force is 165 mN.\n\nCalculate the mass of the iron ball.\n\nmass of iron ball = ____ kg",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 140,
+     "y1": 429
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q7b-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-1P-2101-Q7bii",
+     "use": "weight acts downward, opposing the magnetic force"
+    }
+   ],
+   "ms": [
+    "calculation of weight: 165 - 124 = 41 mN (1)",
+    "dimensionally correct substitution into weight formula: 0.041 = mass × 10 (1)",
+    "rearrangement: mass = 0.041 / 10 (1)",
+    "evaluation: mass = 0.0041 kg (1)"
+   ],
+   "accepted": [
+    "g = 9.8, 9.81",
+    "ECF if incorrect weight or 165, 124, 289 used as weight",
+    "-1 for POT error provided 10 N/kg used"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many understood the general idea. Students lost marks for not knowing what a mN was in N and for difficulties rearranging. Some added instead of subtracted forces, then continued correctly with power of ten errors.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Did not convert mN to N; power of ten errors."
+     },
+     {
+      "type": "maths",
+      "text": "Difficulty rearranging the equation; added rather than subtracted the forces."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.18",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "MS: 0.0165, 0.0124, 4.1 gets max 3; 16.5, 12.4 max 2. Resultant force step (1.15) feeds weight relation 1.18.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     140,
+     570,
+     429
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-2101-Q7biv",
+     "spec_primary": "4PH1:1.18",
+     "question_type": "calculation",
+     "unsure": true,
+     "sampled_as": "random",
+     "note": "1.18 vs 1.15"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-2101-Q7bv",
+   "label": "7(b)(v)",
+   "q": "7",
+   "marks": 2,
+   "text": "Explain why the resultant force acting on the iron ball increases as the iron ball moves towards the magnet.",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 429,
+     "y1": 651
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q7b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any two from: weight (of the iron ball) stays the same; magnetic force increases / greater attraction from magnet; magnetic field strength increases (2)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "MP2 seen most frequently, with many scoring one of two marks. MP3 in more able answers; MP1 very rarely seen.",
+    "figure": "the first marking point was very rarely seen",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Did not state that weight stays the same."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Between 6.4 (field line/strength) and 1.15 (resultant force) and 6.2.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     429,
+     570,
+     651
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-2101-Q7bv",
+     "spec_primary": "4PH1:1.15",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "1.15 vs 1.11"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-2101-Q8a",
+   "label": "8(a)",
+   "q": "8",
+   "marks": 1,
+   "text": "Give a reason why the student does not start the $y$-axis scale from zero on either of his graphs.",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 60,
+     "y1": 196
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q8-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any one from: idea that there is no data at the value of 0; idea that {pressure of gas / speed of particles} cannot be zero; idea that all data would be bunched together at the top of the axis / eq (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Some scored the second marking point; others were seen less often. In many cases responses focused on the x axis, which did not score.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "Answered about the x-axis rather than the y-axis."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.18",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Give",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "Graph-presentation reasoning; no spec statement matches well. Alternatives 5.15, 5.21.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     60,
+     570,
+     196
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-2101-Q8a",
+     "spec_primary": "4PH1:5.18",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "graph axis choice; closest 5.18"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-2101-Q8b",
+   "label": "8(b)",
+   "q": "8",
+   "marks": 3,
+   "text": "Describe the relationships shown by the graphs.",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 196,
+     "y1": 488
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q8-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "for either graph: MP1 as temperature increases, pressure/speed increases (1)",
+    "graph 1: MP2 relationship is linear (1)",
+    "graph 2: MP3 relationship is non-linear; MP4 idea of decreasing gradient of curve (1)"
+   ],
+   "accepted": [
+    "proportional only if clear link to temperature in kelvin"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many gave kinetic theory explanations but lacked descriptions. MP1 scored in many cases; few scored zero. Most could describe graph 1 but fewer graph 2; sometimes unclear which graph was meant.",
+    "figure": "Most students were also able to describe graph 1 but fewer graph 2",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "Explained using kinetic theory rather than describing."
+     },
+     {
+      "type": "precise wording",
+      "text": "Did not say which graph was being described."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.21",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Describe",
+    "maths_skill": [
+     "compare values to conclude"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "5.21 (pressure-temperature) vs 5.18 (speed-temperature); question type graph or data reading vs explanation.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     196,
+     570,
+     488
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-1P-2101-Q8b",
+     "spec_primary": "4PH1:5.18",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "5.18 vs 5.21"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-1P-2101-Q8c",
+   "label": "8(c)",
+   "q": "8",
+   "marks": 2,
+   "text": "Explain why the value of temperature chosen in the simulation should not decrease below $-273\\,^{\\circ}\\mathrm{C}$.",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 488,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q8-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any two from: this temperature is absolute zero; pressure/speed/kinetic energy of gas particles would be 0 at this temperature; idea that it is impossible to have a temperature lower than this (2)"
+   ],
+   "accepted": [
+    "negative pressure/speed/KE is impossible"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most gained the first marking point and backed it with the second. Some did not realise the significance of -273 °C and thought absolute zero was a temperature below which solids form.",
+    "figure": "Most students were able to gain the first marking point",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Thought absolute zero was the temperature below which solids formed."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.16",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     488,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q8di",
+   "label": "8(d)(i)",
+   "q": "8",
+   "marks": 1,
+   "text": "Using the curve of best fit on graph 2, determine the mean speed of a gas particle when the gas temperature is 100 $^{\\circ}$C.\n\nmean speed = ____ m/s",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 98,
+     "y1": 192
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q8d-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-1P-2101-Q8-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "answer in range 520-525 m/s (1)"
+   ],
+   "accepted": [
+    "ignore 515"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Reading off the graph; it was unusual not to give this mark.",
+    "figure": "it was unusual not to give this mark",
+    "band": "over 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.18",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Determine",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Reads a value from the student's graph 2 in the Q8 stem.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     98,
+     570,
+     192
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q8dii",
+   "label": "8(d)(ii)",
+   "q": "8",
+   "marks": 3,
+   "text": "The mass of a single gas particle is $5.3 \\times 10^{-26}$ kg.\n\nCalculate the average kinetic energy of a gas particle when the temperature of the gas is 100 $^{\\circ}$C.\n\nkinetic energy = ____ J",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 192,
+     "y1": 424
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q8d-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-1P-2101-Q8di",
+     "use": "the mean speed at 100 °C"
+    }
+   ],
+   "ms": [
+    "recall of KE formula: KE = ½ × mass × speed^2 (can be implied) (1)",
+    "substitution: 0.5 × 5.3 × 10^-26 × 520^2 (ECF from (i)) (1)",
+    "evaluation: 7.2 × 10^-21 J (1)"
+   ],
+   "accepted": [
+    "7.16 x 10^-21 to 7.31 x 10^-21",
+    "-1 for POT error"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Recall of the formula was generally correct but many forgot to square the speed. Standard form was also an issue for many.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Forgot to square the speed."
+     },
+     {
+      "type": "maths",
+      "text": "Errors with standard form."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.14",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-1P-2101-Q8di"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     192,
+     570,
+     424
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q8diii",
+   "label": "8(d)(iii)",
+   "q": "8",
+   "marks": 1,
+   "text": "Calculate the temperature of the gas in kelvin when its temperature is 100 $^{\\circ}$C.\n\ntemperature = ____ K",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 424,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q8d-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "373 (K) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     424,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q8div",
+   "label": "8(d)(iv)",
+   "q": "8",
+   "marks": 2,
+   "text": "On the axes, sketch a graph of the average kinetic energy of the gas particles against temperature in kelvin.\n\n[[fig:Q8div-fig1]]",
+   "loc": [
+    {
+     "page": 21,
+     "y0": 60,
+     "y1": 356
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q8div-fig1",
+     "page": 21,
+     "box": [
+      40,
+      115,
+      455,
+      340
+     ],
+     "label": "blank axes: y-axis labelled Average kinetic energy, x-axis labelled Temperature in K, origin marked 0",
+     "kind": "grid",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q8d-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "straight line with positive gradient (1)",
+    "line passes through origin (1)"
+   ],
+   "accepted": [
+    "judge straightness by eye"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Very well answered; most scored both marks for well drawn straight lines through the origin. Very few freehand lines.",
+    "figure": "most students scored both marks",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.19",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Sketch",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     21,
+     25,
+     60,
+     570,
+     356
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q9ai",
+   "label": "9(a)(i)",
+   "q": "9",
+   "marks": 1,
+   "text": "Some of the light is reflected from the surface of the block at point A.\n\nOn diagram 1, draw this reflected ray of light.",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 482,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q9-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-1P-2101-Q9a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "correctly reflected ray of light drawn at A; angle of reflection equal to angle of incidence by eye (1)"
+   ],
+   "accepted": [
+    "dotted lines, lines without arrowheads"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Some were not awarded the mark for not taking enough care to draw the reflected ray at the correct angle.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Reflected ray not drawn at the correct angle."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.15",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "draw",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     482,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q9aii",
+   "label": "9(a)(ii)",
+   "q": "9",
+   "marks": 2,
+   "text": "Use a protractor to determine the angle of incidence and the angle of refraction of the red light at point A on diagram 1.\n\nangle of incidence = ____ degrees\n\nangle of refraction = ____ degrees",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 60,
+     "y1": 160
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q9-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-1P-2101-Q9a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "i = 60 degrees (59-61) (1)",
+    "r = 31 degrees (30-32) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The first part was generally correct, with a few reversing the two angles.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Reversed the angle of incidence and refraction."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.19",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Use",
+    "maths_skill": [],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Measurement from diagram (graph or data reading); practical statement 3.19 as experiment is the glass-block method.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     60,
+     570,
+     160
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q9aiii",
+   "label": "9(a)(iii)",
+   "q": "9",
+   "marks": 1,
+   "text": "State the formula linking refractive index, angle of incidence and angle of refraction.",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 160,
+     "y1": 254
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q9-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "n = sin(i) / sin(r) (1)"
+   ],
+   "accepted": [
+    "in words and rearrangements"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many forgot the 'sine' in the formula and lost the mark, but remembered it in part (iv).",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Omitted sine in the refractive index formula."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.18",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     160,
+     570,
+     254
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q9aiv",
+   "label": "9(a)(iv)",
+   "q": "9",
+   "marks": 2,
+   "text": "Calculate the refractive index of the glass for red light.\n\nrefractive index = ____",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 254,
+     "y1": 420
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q9-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-1P-2101-Q9aii",
+     "use": "the measured angles of incidence and refraction"
+    }
+   ],
+   "ms": [
+    "substitution: n = sin(60) / sin(31) (1)",
+    "evaluation: n = 1.68 (1)"
+   ],
+   "accepted": [
+    "range 1.61-1.75",
+    "ECF from (ii)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Applying ECF meant little effect if students measured wrong angles in (ii). Some scored zero for (iii) and full marks for (iv).",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.18",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-1P-2101-Q9aii"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     254,
+     570,
+     420
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q9av",
+   "label": "9(a)(v)",
+   "q": "9",
+   "marks": 3,
+   "text": "Describe how the student could improve her investigation to obtain a more reliable value of the refractive index.",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 420,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q9-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-1P-2101-Q9a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any three from: take repeat readings at a specific angle (1); vary angle of incidence (1); find mean values for one angle i / mean refractive index (1); plot graph of sin(i) against sin(r) (1); find refractive index from gradient of graph (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "bald 'repeat and average'",
+    "'repeat investigation'"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Much more of a challenge. Students who had done the experiment had an advantage. MP2, 3 and 4 seen often; MP5 very rarely; MP1 not really seen. Some referred to the optical pin method.",
+    "figure": "MP5 was seen but very rarely",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "Used the optical pin method for a ray of light question."
+     },
+     {
+      "type": "exam technique",
+      "text": "Gave a generic 'repeat the experiment' answer."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.19",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     420,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q9b",
+   "label": "9(b)",
+   "q": "9",
+   "marks": 3,
+   "text": "The student replaces the red light with a blue light.\n\nDiagram 2 shows a ray of blue light directed at point A, at the same angle of incidence as the previous ray of red light.\n\nThe dashed lines on diagram 2 show the previous path of the ray of red light.\n\n[[fig:Q9b-fig1]]\n\nThe refractive index of flint glass for blue light is higher than the refractive index of flint glass for red light.\n\nComplete diagram 2 by drawing the path of blue light from point A until it passes into air.",
+   "loc": [
+    {
+     "page": 24,
+     "y0": 60,
+     "y1": 643
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q9b-fig1",
+     "page": 24,
+     "box": [
+      80,
+      150,
+      520,
+      485
+     ],
+     "label": "diagram 2: rectangular block labelled flint glass with air below it, a ray labelled blue light reaching point A on the lower surface, dashed path labelled previous path of red light through the block and out into air; caption Diagram 2",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q9-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "ray drawn with smaller angle of refraction than red light when it enters block (1)",
+    "ray bends away from the normal when it leaves the glass block (1)",
+    "ray drawn parallel to red light as it leaves block (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many got the second marking point, fewer the third, normally from poor drawing and not realising the rays should be parallel. The first marking point was scored by many.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Did not realise the emergent rays should be parallel."
+     },
+     {
+      "type": "exam technique",
+      "text": "Poor drawing of rays."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.16",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Complete",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Alternative 3.9 or 3.18.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     24,
+     25,
+     60,
+     570,
+     643
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q10a",
+   "label": "10(a)",
+   "q": "10",
+   "marks": 2,
+   "text": "The bar of the hurdle is made of wood and is painted black and white.\n\nThe temperature of the hurdle increases when the Sun shines on it.\n\nExplain which part of the bar reaches the highest temperature.",
+   "loc": [
+    {
+     "page": 26,
+     "y0": 383,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q10-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "black because it is a better/good absorber (1)",
+    "of radiation (from the Sun) (1)"
+   ],
+   "accepted": [
+    "IR, infrared for radiation"
+   ],
+   "rejected": [
+    "references to emission (ignored)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most knew black was a good/better absorber, but very few mentioned radiation, instead referring to heat energy.",
+    "figure": "very few made mention of radiation",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Referred to heat energy instead of radiation."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.8",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "photo",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     26,
+     25,
+     383,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q10b",
+   "label": "10(b)",
+   "q": "10",
+   "marks": 4,
+   "text": "The air near the bar receives energy by heating.\n\nExplain how a convection current is formed in the air near the bar.",
+   "loc": [
+    {
+     "page": 27,
+     "y0": 60,
+     "y1": 462
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "any four from: temperature of air increases; air expands / air particles move further apart; density of air decreases; warm/heated air rises; cool air replaces warmed air; process repeats (4)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "particles expand",
+    "particles become less dense"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Answers varied considerably. Four-mark answers were seen quite often. Difficulty arose when starting with particles, who then said particles expanded or became less dense.",
+    "figure": "Four-mark answers were seen quite often",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Said particles expand or become less dense."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.7",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     27,
+     25,
+     60,
+     570,
+     462
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q11a",
+   "label": "11(a)",
+   "q": "11",
+   "marks": 4,
+   "text": "This is the student's method.\n\n- use a balance to find the mass of the bottle and stopper\n- completely fill the bottle with water\n- insert the stopper and dry the outside of the bottle\n- use the balance to find the mass of the full bottle and stopper\n\nThese are the student's results.\n\nmass of empty bottle and stopper = 63.4 g\n\nmass of full bottle and stopper = 112.9 g\n\nUse the student's results to determine the volume of the water in the bottle.\n\nGive your answer to three significant figures.\n\n[density of water = 0.998 g/cm$^3$]\n\nvolume = ____ cm$^3$",
+   "loc": [
+    {
+     "page": 28,
+     "y0": 251,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q11-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "determination of mass of water: 49.5 g (1)",
+    "substitution into / rearrangement of density formula: 0.998 = 49.5 / volume OR volume = mass / density (ECF) (1)",
+    "evaluation: volume = 49.599 (1)",
+    "rounding to 3 s.f.: 49.6 cm3, marked independently (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "In many cases either full marks or very poor. Some had problems rearranging the density formula. Q11(a) was better answered than (b); main errors were wrong formula and not rounding to 3 significant figures.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Incorrect rearrangement of the density formula."
+     },
+     {
+      "type": "exam technique",
+      "text": "Did not round to 3 significant figures."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.3",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Determine",
+    "maths_skill": [
+     "multi-step calculation",
+     "ratio and proportion"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "sig figs penalised",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     28,
+     25,
+     251,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q11b",
+   "label": "11(b)",
+   "q": "11",
+   "marks": 3,
+   "text": "The student empties the bottle and then dries it.\n\nHe refills the bottle with the unknown liquid.\n\nHe measures the mass of the full bottle and stopper as 143.8 g.\n\nCalculate the density of the unknown liquid.\n\ndensity of unknown liquid = ____ g/cm$^3$",
+   "loc": [
+    {
+     "page": 29,
+     "y0": 60,
+     "y1": 354
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q11-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-1P-2101-Q11a",
+     "use": "the volume of the bottle"
+    },
+    {
+     "part": "IG-PH-1P-2101-Q11a",
+     "use": "the mass of the empty bottle and stopper, 63.4 g"
+    }
+   ],
+   "ms": [
+    "determination of mass of liquid: 143.8 - 63.4 = 80.4 g (1)",
+    "use of volume from (a): density = 80.4 / 49.6 (ECF) (1)",
+    "evaluation: density = 1.62 g/cm3 (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Some scored intermediate marks via ECF. In part (b) the main error was using the wrong mass.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Used the wrong mass (full bottle rather than liquid mass)."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.3",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-1P-2101-Q11a"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     29,
+     25,
+     60,
+     570,
+     354
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-1P-2101-Q11c",
+   "label": "11(c)",
+   "q": "11",
+   "marks": 3,
+   "text": "Another student uses a measuring cylinder to find the volume of the unknown liquid.\n\nDiscuss the advantages and disadvantages of using each method to find the volume of the unknown liquid.",
+   "loc": [
+    {
+     "page": 29,
+     "y0": 354,
+     "y1": 685
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-1P-2101-Q11-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-1P-2101-Q11a",
+     "use": "the bottle method and its result"
+    }
+   ],
+   "ms": [
+    "any three from (allow reverse arguments): measuring cylinder can read volume to nearest cm3; measuring cylinder is easier/quicker to use; measuring cylinder does not need to be dried; measuring cylinder value could be incorrect due to parallax errors/meniscus; bottle gives volume to nearest 1 d.p.; bottle allows density to be more precisely determined (3)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Justifiably challenging; answers limited. MP2 most common, then MP4. Responses were often about the person's ability to carry out the experiment rather than suitability of the method. The bottle method was new to many.",
+    "figure": "MP2 was by far the most common answer",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "Commented on human error and spillage rather than method suitability; thought the bottle was misshapen or the stopper would leak."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Discuss",
+    "maths_skill": [],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     29,
+     25,
+     354,
+     570,
+     685
+    ]
+   ]
+  }
+ ],
+ "embargo": "public",
+ "in_student_bank": true,
+ "course": "igcse",
+ "format": "bank v2 (30 Nov 2026)"
+}

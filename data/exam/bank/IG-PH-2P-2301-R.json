@@ -1,0 +1,3474 @@
+{
+ "paper_id": "IG-PH-2P-2301-R",
+ "paper_total": 70,
+ "er_general": [
+  {
+   "question_type": "explanation",
+   "text": "Candidates should note the marks available as a guide to the amount of detail; some gave only one idea for a 2-mark explanation. Comparisons (hotter, greater) and precise wording were often missing."
+  },
+  {
+   "question_type": "calculation",
+   "text": "Show all working so part marks can be awarded; substitute first if rearranging is difficult. Convert non-SI units (mA to A) and watch powers of ten. Know the listed formulae."
+  },
+  {
+   "question_type": "experimental method",
+   "text": "Candidates find independent, dependent and control variables challenging; give one control variable only. Be ready to comment on data and suggest improvements to methods."
+  },
+  {
+   "question_type": "all",
+   "text": "Attempt all questions and note the command word, for instance describe versus explain, and 'state' versus 'calculate'."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "IG-PH-2P-2301-R-Q1-stem",
+   "text": "The diagram is an incomplete Hertzsprung-Russell diagram which astronomers use to compare stars.\n[[fig:Q1-fig1]]",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 130,
+     "y1": 415
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1-fig1",
+     "page": 4,
+     "box": [
+      128,
+      172,
+      469,
+      395
+     ],
+     "label": "unlabelled-axis diagram with three shaded regions labelled P, Q and R; horizontal axis titled Colour; vertical axis has tick marks and no title",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     130,
+     570,
+     415
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q2-stem",
+   "text": "This is a question about electromagnetic waves.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.83
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q3-stem",
+   "text": "A tumble dryer is a household device that dries clothes.\n\nThe clothes rotate in a heated cylinder.\n\nClothes often stick together when they are dry because they become electrostatically charged.\n\nA student investigates how different materials charge electrostatically in a model tumble dryer.\n\nThe diagram shows the model tumble dryer.\n[[fig:Q3-fig1]]\n\nThis is the student's method.\n\n- put four dry squares of the same material into the cylinder\n- rotate the cylinder at constant speed for three minutes\n- remove any squares that are stuck together\n- measure the force needed to pull the squares apart\n- repeat this for squares of different material",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 59,
+     "y1": 544
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3-fig1",
+     "page": 8,
+     "box": [
+      160,
+      205,
+      470,
+      385
+     ],
+     "label": "diagram of a circular cylinder containing four small squares, with an arrow labelled direction of rotation and labels cylinder and squares of material",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.99
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     59,
+     570,
+     544
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q4-stem",
+   "text": "Diagram 1 shows a circuit built by a student.\n[[fig:Q4-fig1]]",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 59,
+     "y1": 321
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig1",
+     "page": 12,
+     "box": [
+      160,
+      80,
+      435,
+      300
+     ],
+     "label": "circuit diagram titled Diagram 1: a cell or battery connected to two parallel branches, one with a 17 ohm resistor and 83 mA marked, one with a 6.2 ohm resistor and 228 mA marked",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.89
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     59,
+     570,
+     321
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q5-stem",
+   "text": "A transformer is used to charge a mobile phone.\n\nThe diagram shows a label on the transformer.\n[[fig:Q5-fig1]]\n\n| Label on transformer |\n|---|\n| input voltage: 230 V |\n| input current: 0.067 A |\n| output voltage: 5.0 V |\n| output current: 3.1 A |",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 59,
+     "y1": 259
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig1",
+     "page": 14,
+     "box": [
+      218,
+      114,
+      377,
+      234
+     ],
+     "label": "box containing four lines of printed text giving input voltage, input current, output voltage and output current with values",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.96
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     59,
+     570,
+     259
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q6-stem",
+   "text": "This question is about the use of water in central heating systems.",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 59,
+     "y1": 88
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.9
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     59,
+     570,
+     88
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q6b-stem",
+   "text": "The diagram shows a simplified central heating system viewed from above.\n[[fig:Q6-fig1]]\n\nPipes transport hot water around a house to radiators and back to the boiler.\n\nThe boiler heats water from 16 °C to 65 °C.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 60,
+     "y1": 304
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q6-fig1",
+     "page": 18,
+     "box": [
+      105,
+      86,
+      500,
+      242
+     ],
+     "label": "plan-view diagram of a rectangular house outline with a boiler in one corner, three radiators along the walls and a pipe, labelled boiler, radiator, house and pipe",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     60,
+     570,
+     304
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q7-stem",
+   "text": "A crumple zone is a safety feature in a car.\n\nIt is a part of the car that is designed to collapse during a collision.\n\nA student investigates the effectiveness of crumple zones.\n\nThe student rolls two model cars down a ramp.\n\nEach car comes to rest when it hits a large metal block.\n\nA data logger measures the mean force applied to the car during the collision with the block.\n\nThe diagram shows the equipment used in the investigation.\n[[fig:Q7-fig1]]\n\nCar 1 has a paper crumple zone at the front.\n\nCar 2 has no paper crumple zone.\n\nThe table shows the student's results.\n[[fig:Q7-fig2]]\n\n| Car | Mean force on car from block in N | Velocity just before car hits block in m/s |\n|---|---|---|\n| 1 | 2.5 | 3.0 |\n| 2 | 4.9 | 3.0 |",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 59,
+     "y1": 528
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q7-fig1",
+     "page": 20,
+     "box": [
+      126,
+      245,
+      468,
+      321
+     ],
+     "label": "diagram of a car at the top of a ramp, a metal block at the bottom and a data logger display reading 0.0 N, labelled ramp, metal block and data logger",
+     "kind": "apparatus",
+     "as_text": "no"
+    },
+    {
+     "id": "Q7-fig2",
+     "page": 20,
+     "box": [
+      97,
+      414,
+      498,
+      508
+     ],
+     "label": "table with columns Car, Mean force on car from block in N, Velocity just before car hits block in m/s",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.98
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     59,
+     570,
+     528
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q8-stem",
+   "text": "Between 1929 and 1931, physicists Hubble and Humason investigated the red-shift of light from galaxies at different distances from the Earth.\n\nThe distance unit they used is the megaparsec (Mpc).",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 59,
+     "y1": 121
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.97
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     59,
+     570,
+     121
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q8b-stem",
+   "text": "The graph shows some of the results of their investigation.\n[[fig:Q8-fig1]]",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 277,
+     "y1": 654
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q8-fig1",
+     "page": 22,
+     "box": [
+      43,
+      300,
+      485,
+      636
+     ],
+     "label": "graph grid with plotted crosses; vertical axis Change in wavelength in nm from 0.00 to 0.10, horizontal axis Distance in Mpc from 0.0 to 3.0",
+     "kind": "graph",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     277,
+     570,
+     654
+    ]
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "IG-PH-2P-2301-R-Q1a",
+   "label": "1(a)",
+   "q": "1",
+   "marks": 1,
+   "text": "The y-axis label is missing.\n\nWhich of these is the correct label for the y-axis?\n\nA absolute magnitude\n\nB apparent magnitude\n\nC scalar magnitude\n\nD vector magnitude",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 415,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q1-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "A (absolute magnitude) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "A",
+   "er": {
+    "comment": "Most candidates correctly identified absolute magnitude as the label for the y-axis.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.11P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     415,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q1b",
+   "label": "1(b)",
+   "q": "1",
+   "marks": 3,
+   "text": "The box contains words to identify the shaded areas P, Q and R on the Hertzsprung-Russell diagram.\n[[fig:Q1b-fig1]]\n\n| white dwarfs | main sequence | red giants |\n|---|---|---|\n| black holes | supernovae | dwarf planets |\n\nUse words from the box to identify P, Q and R.\n\nP = ____\n\nQ = ____\n\nR = ____",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 60,
+     "y1": 305
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1b-fig1",
+     "page": 5,
+     "box": [
+      117,
+      104,
+      478,
+      158
+     ],
+     "label": "boxed list of six words in two rows of three",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q1-stem",
+     "use": "the shaded regions P, Q and R"
+    }
+   ],
+   "ms": [
+    "P: white dwarfs (1)",
+    "Q: main sequence (1)",
+    "R: red giants (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "reject if more than one answer given for a letter"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Identifying the regions was straightforward for most; some weaker candidates wrote two astronomical objects against each letter.",
+    "figure": "two thirds able to correctly identify all three regions",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Writing two objects against one letter."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.12P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Use",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     60,
+     570,
+     305
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q1c",
+   "label": "1(c)",
+   "q": "1",
+   "marks": 2,
+   "text": "Explain which side of the diagram contains stars with the highest surface temperature.",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 305,
+     "y1": 471
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q1-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "idea of the left-hand side (1)",
+    "idea that blue/white stars are hottest / hotter than red/orange stars (1)"
+   ],
+   "accepted": [
+    "blue for left-hand side",
+    "letter P to indicate left side",
+    "white dwarfs are hottest"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most identified the left-hand side but some said too much (top left) and lost the mark; comparisons such as hotter were often missing.",
+    "figure": "",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Saying top left instead of left-hand side."
+     },
+     {
+      "type": "precise wording",
+      "text": "Missing comparison such as hottest/hotter."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.8",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Alternative 4PH1:8.12P (HR diagram components); chose 8.8 as marks reward colour-temperature link.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     305,
+     570,
+     471
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q2a",
+   "label": "2(a)",
+   "q": "2",
+   "marks": 1,
+   "text": "State which colour in the visible spectrum has the shortest wavelength.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 84,
+     "y1": 154
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "violet (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "purple",
+    "ultraviolet",
+    "UV"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Incorrect responses often suggested purple, a misconception about the colours of light.",
+    "figure": "Only a third of all candidates scored the mark.",
+    "band": "25 to 50",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Purple given as the colour with the shortest wavelength."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.11",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     84,
+     570,
+     154
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q2b",
+   "label": "2(b)",
+   "q": "2",
+   "marks": 2,
+   "text": "Explain a hazard of ultraviolet radiation to the human body.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 154,
+     "y1": 309
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "idea that UV causes mutations/damage (in cells) (1)",
+    "(leading to) (skin) cancer/blindness (1)"
+   ],
+   "accepted": [
+    "kills cells/tissue",
+    "sunburn",
+    "burns skin"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Generally answered to a high standard, but some gave only a simple hazard and scored 1 mark, not appreciating the nature of a 2-mark question.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Not developing the answer to match the 2 marks available."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     154,
+     570,
+     309
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q2ci",
+   "label": "2(c)(i)",
+   "q": "2",
+   "marks": 1,
+   "text": "State the formula linking speed, wavelength and frequency of a wave.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 309,
+     "y1": 422
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "speed = frequency × wavelength (1)"
+   ],
+   "accepted": [
+    "standard symbols and rearrangements e.g. f = v/λ",
+    "c or v for speed"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Part (c) proved straightforward and most candidates gained full marks.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     309,
+     570,
+     422
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-R-Q2ci",
+     "spec_primary": "4PH1:3.5",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q2cii",
+   "label": "2(c)(ii)",
+   "q": "2",
+   "marks": 2,
+   "text": "Calculate the frequency of radio waves with a wavelength of 15 m.\n\n[speed of light = 300 000 000 m/s]\n\nfrequency = ____ Hz",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 422,
+     "y1": 613
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q2-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-2P-2301-R-Q2ci",
+     "use": "the formula v = f × λ"
+    }
+   ],
+   "ms": [
+    "substitution OR rearrangement e.g. 300 000 000 = f × 15 OR f = v/λ (1)",
+    "evaluation: f = 20 000 000 Hz (1)",
+    "-1 for power of ten error"
+   ],
+   "accepted": [
+    "20 MHz",
+    "20 million Hz",
+    "20 × 10^6 Hz",
+    "2(.0) × 10^7 Hz"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most were awarded full marks; marks lost for incorrect rearrangement before substitution. Advice: substitute first if rearranging is difficult.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Incorrect rearrangement of v = f × λ."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "MS: -1 for POT error.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     422,
+     570,
+     613
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q3ai",
+   "label": "3(a)(i)",
+   "q": "3",
+   "marks": 1,
+   "text": "Name a device the student could use to measure a force.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 544,
+     "y1": 614
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q3-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "newtonmeter (1)"
+   ],
+   "accepted": [
+    "spring balance",
+    "spring scale",
+    "dynamometer"
+   ],
+   "rejected": [
+    "forcemeter (ignore)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Incorrect answers often suggested a data logger or a balance.",
+    "figure": "Slightly less than half of all candidates could name an appropriate instrument.",
+    "band": "25 to 50",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "Data logger or balance named for measuring force."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.23P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Name",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "No spec statement about measuring force; assigned to the experiment's science (charging by friction, 2.23P). Alternative 4PH1:1.11.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     544,
+     570,
+     614
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-R-Q3ai",
+     "spec_primary": "4PH1:2.23P",
+     "question_type": "experimental method",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "2.23P vs none"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q3aii",
+   "label": "3(a)(ii)",
+   "q": "3",
+   "marks": 2,
+   "text": "State the independent and dependent variables in this investigation.\n\nindependent = ____\n\ndependent = ____",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 614,
+     "y1": 713
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q3-stem",
+     "use": "the student's method"
+    }
+   ],
+   "ms": [
+    "independent: material (of the squares) (1)",
+    "dependent: force (1)"
+   ],
+   "accepted": [
+    "cloth for material"
+   ],
+   "rejected": [
+    "'squares' on its own (ignored)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates often find the distinction between independent, dependent and control variables challenging; some wrote the variables the wrong way round.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "Independent and dependent variables reversed."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.23P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "text passage",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     614,
+     570,
+     713
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q3aiii",
+   "label": "3(a)(iii)",
+   "q": "3",
+   "marks": 1,
+   "text": "State a control variable in this investigation.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 713,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q3-stem",
+     "use": "the student's method"
+    }
+   ],
+   "ms": [
+    "any one from: speed (of rotation); direction of rotation; temperature (of tumble dryer); number of squares; size/thickness/shape of square; time (of rotation) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Some wrote too many control variables; where these included independent or dependent variables the mark could not be given.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Listing several variables, including the independent or dependent variable."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.23P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "text passage",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.83
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     713,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q3b",
+   "label": "3(b)",
+   "q": "3",
+   "marks": 3,
+   "text": "Explain how the squares of material stick together.\n\nUse ideas about electrostatic charge in your answer.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 60,
+     "y1": 295
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q3-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any three from:",
+    "idea of friction (between pieces of material) (1)",
+    "electrons/charge transferred between squares/material (1)",
+    "squares become oppositely charged (1)",
+    "square is negative if electrons gained (1)",
+    "idea that opposite charges attract (1)"
+   ],
+   "accepted": [
+    "rubbing for friction",
+    "negative and positive squares",
+    "reverse argument"
+   ],
+   "rejected": [
+    "references to protons (ignored)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Friction was usually mentioned and unlike charges attracting was well known; weaker candidates wrote generic electrostatic forces, mentioned poles or induction rather than electron transfer.",
+    "figure": "Only a few candidates described the transfer of electrons and the resulting charge states.",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Poles instead of charges; induction; charge moving to or from the dryer barrel."
+     },
+     {
+      "type": "knowledge",
+      "text": "Generic electrostatic forces without electron transfer."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.24P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     60,
+     570,
+     295
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q3c",
+   "label": "3(c)",
+   "q": "3",
+   "marks": 2,
+   "text": "The table shows some of the student's results.\n[[fig:Q3c-fig1]]\n\n| Material | Mean force to separate squares in N |\n|---|---|\n| wool | 5.4 |\n| polyester | 3.2 |\n| acrylic | 6.5 |\n\nExplain which type of graph is the most appropriate to present the results from this investigation.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 295,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3c-fig1",
+     "page": 9,
+     "box": [
+      172,
+      325,
+      423,
+      446
+     ],
+     "label": "table with columns Material and Mean force to separate squares in N, three rows",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q3-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "bar chart (1)",
+    "idea that material/data is categoric (1)"
+   ],
+   "accepted": [
+    "bar graph",
+    "discrete; not continuous; discontinuous"
+   ],
+   "rejected": [
+    "histogram (ignored)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most identified a bar chart but few supported it with an appropriate reason.",
+    "figure": "only a quarter of all candidates could support this with an appropriate reason",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "No reason given that the material is categoric."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.23P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "Graph choice has no spec statement; kept with experiment (2.23P). Could be experimental method.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     295,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-R-Q3c",
+     "spec_primary": "4PH1:2.23P",
+     "question_type": "experimental method",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "2.23P vs none"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q3di",
+   "label": "3(d)(i)",
+   "q": "3",
+   "marks": 1,
+   "text": "State the formula linking charge, current and time.",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 60,
+     "y1": 173
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "charge = current × time (taken) (1)"
+   ],
+   "accepted": [
+    "standard symbols and rearrangements e.g. Q = I × t"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Q3(d) was answered to a very high standard; most could recall the formula and use it.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.15",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     60,
+     570,
+     173
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q3dii",
+   "label": "3(d)(ii)",
+   "q": "3",
+   "marks": 2,
+   "text": "When the squares of material are pulled apart there is a small spark.\n\nThere is a current of $4.3 \\times 10^{-6}$ A in the air for a time of $2.3 \\times 10^{-3}$ s.\n\nCalculate the charge that is transferred.\n\ncharge = ____ C",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 173,
+     "y1": 360
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2301-R-Q3di",
+     "use": "the formula Q = I × t"
+    }
+   ],
+   "ms": [
+    "substitution: Q = 4.3 × 10^-6 × 2.3 × 10^-3 (1)",
+    "evaluation: Q = 9.9 × 10^-9 C (1)",
+    "-1 for power of ten error"
+   ],
+   "accepted": [
+    "9.89 × 10^-9 C",
+    "prefixes e.g. 9.9 nC"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Straightforward as no rearrangement was needed; a small number made a power of ten error with standard form data.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Power of ten error with standard form."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.15",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     173,
+     570,
+     360
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q4ai",
+   "label": "4(a)(i)",
+   "q": "4",
+   "marks": 1,
+   "text": "State the formula linking voltage, current and resistance.",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 321,
+     "y1": 391
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "voltage = current × resistance (1)"
+   ],
+   "accepted": [
+    "standard symbols and rearrangements e.g. V = I × R"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates performed well in 4(a)(i)-(iii), with most scoring full marks.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     321,
+     570,
+     391
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q4aii",
+   "label": "4(a)(ii)",
+   "q": "4",
+   "marks": 3,
+   "text": "Calculate the voltage across the 17 $\\Omega$ resistor.\n\nvoltage = ____ V",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 391,
+     "y1": 532
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q4-stem",
+     "use": "the 17 ohm resistor branch carrying 83 mA"
+    },
+    {
+     "part": "IG-PH-2P-2301-R-Q4ai",
+     "use": "the formula V = I × R"
+    }
+   ],
+   "ms": [
+    "conversion of mA to A: 83 ÷ 1000 = 0.083 (1)",
+    "substitution: V = 0.083 × 17 (1)",
+    "evaluation: V = 1.4 V (1)",
+    "1400, 1410, 1411 V scores 2 marks"
+   ],
+   "accepted": [
+    "1.41 V",
+    "1.411 V"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Some lost marks for not converting milliamps to amps.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Not converting mA to A."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     391,
+     570,
+     532
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q4aiii",
+   "label": "4(a)(iii)",
+   "q": "4",
+   "marks": 1,
+   "text": "State the voltage across the 6.2 $\\Omega$ resistor.\n\nvoltage = ____ V",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 532,
+     "y1": 632
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q4-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-2P-2301-R-Q4aii",
+     "use": "voltage across the 17 ohm resistor"
+    }
+   ],
+   "ms": [
+    "1.4 V (1)"
+   ],
+   "accepted": [
+    "ecf from (ii)",
+    "1.41, 1.414, 1.4136 V"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Some lost marks by overcomplicating the calculation, showing a lack of understanding of parallel circuits.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Not knowing voltage is the same across parallel branches."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.18",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2301-R-Q4aii"
+    ],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Question type could be graph or data reading; chose recall of parallel voltage rule.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.89
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     532,
+     570,
+     632
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q4aiv",
+   "label": "4(a)(iv)",
+   "q": "4",
+   "marks": 2,
+   "text": "Calculate the current in the battery.\n\ncurrent = ____ mA",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 632,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q4-stem",
+     "use": "the currents 83 mA and 228 mA in the two branches"
+    }
+   ],
+   "ms": [
+    "evidence of addition of the two currents (1)",
+    "311 mA (1)"
+   ],
+   "accepted": [
+    "0.311 A"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most calculated the correct current; many added voltages and divided by the sum of resistances, treated as a physics error scoring zero.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Adding voltages and dividing by the sum of the resistances."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     632,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-R-Q4aiv",
+     "spec_primary": "4PH1:2.17",
+     "question_type": "calculation",
+     "unsure": true,
+     "sampled_as": "random",
+     "note": "2.17 vs 2.13"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q4b",
+   "label": "4(b)",
+   "q": "4",
+   "marks": 3,
+   "text": "Diagram 2 shows a second circuit built by the student using the same battery and resistors.\n[[fig:Q4b-fig1]]\n\nExplain how the current in the battery will change now the resistors are connected in series.\n\nYou do not need to do any calculations in your answer.",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 60,
+     "y1": 536
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4b-fig1",
+     "page": 13,
+     "box": [
+      160,
+      98,
+      435,
+      282
+     ],
+     "label": "circuit diagram titled Diagram 2: a cell or battery in a single loop with a 17 ohm resistor and a 6.2 ohm resistor",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q4-stem",
+     "use": "Diagram 1, the parallel circuit"
+    }
+   ],
+   "ms": [
+    "any three from:",
+    "current decreases (1)",
+    "(total) resistance increases (1)",
+    "idea that total voltage is the same / each resistor gets a lower voltage (1)",
+    "reference to V = IR (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Found very challenging; confusion between series and parallel, with a common response that current is the same in series and no comparison with the parallel circuit. Total voltage being unchanged was not well known.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Current is the same everywhere in series so it does not change."
+     },
+     {
+      "type": "knowledge",
+      "text": "Idea that the total voltage is the same not known."
+     },
+     {
+      "type": "exam technique",
+      "text": "No comparison with the parallel circuit."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.10",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 4PH1:2.10 (effect of resistance on current) and 4PH1:2.19 / 2.7; chose 2.10.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     60,
+     570,
+     536
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-R-Q4b",
+     "spec_primary": "4PH1:2.19",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "2.19 vs 2.8"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q5a",
+   "label": "5(a)",
+   "q": "5",
+   "marks": 2,
+   "text": "Explain how the information in the label shows that the transformer is a step-down transformer.",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 259,
+     "y1": 428
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q5-stem",
+     "use": "the label values"
+    }
+   ],
+   "ms": [
+    "output voltage is less than input voltage (1)",
+    "output current is greater than input current (1)"
+   ],
+   "accepted": [
+    "voltage decreases",
+    "current increases"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most scored at least 1 mark for a correct statement about voltage decreasing; more able candidates added the current increasing.",
+    "figure": "",
+    "band": "partial only",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.17P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation",
+    "command_word": "Explain",
+    "maths_skill": [
+     "compare values to conclude"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Alternative 4PH1:6.18P.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     259,
+     570,
+     428
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q5b",
+   "label": "5(b)",
+   "q": "5",
+   "marks": 3,
+   "text": "Show that the transformer is approximately 100% efficient.",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 428,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q5-stem",
+     "use": "the label values"
+    }
+   ],
+   "ms": [
+    "any attempt to calculate a power (product of voltage and current) (1)",
+    "correct calculation of input or output power: 230 × 0.067 = 15.41 W; 5.0 × 3.1 = 15.5 W (1)",
+    "indication that input and output power are approximately equal, or efficiency approximately 100% (1)"
+   ],
+   "accepted": [
+    "calculating an efficiency percentage and showing approximately 100%"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most scored at least 2 marks for calculating the powers but often lost the third mark by not stating the two powers were approximately equal.",
+    "figure": "",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Not concluding that input and output power are approximately equal."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.20P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Show",
+    "maths_skill": [
+     "multi-step calculation",
+     "compare values to conclude"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     428,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q5ci",
+   "label": "5(c)(i)",
+   "q": "5",
+   "marks": 1,
+   "text": "State the formula linking input voltage, output voltage and turns ratio for a transformer.",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 60,
+     "y1": 187
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "Np/Ns = Vp/Vs (1)"
+   ],
+   "accepted": [
+    "any correct rearrangement",
+    "input and output or 1 and 2 for primary and secondary",
+    "correct word equation",
+    "T, t or n for N (condone)",
+    "coils for turns (condone)"
+   ],
+   "rejected": [
+    "turns ratio (as an answer)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Among unacceptable answers the phrase 'turns ratio' was a common occurrence.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Writing 'turns ratio' rather than the formula."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.19P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     60,
+     570,
+     187
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q5cii",
+   "label": "5(c)(ii)",
+   "q": "5",
+   "marks": 3,
+   "text": "The primary coil has 1500 turns.\n\nCalculate the number of turns on the secondary coil.\n\nturns on secondary coil = ____",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 187,
+     "y1": 406
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q5-stem",
+     "use": "input voltage 230 V and output voltage 5.0 V"
+    },
+    {
+     "part": "IG-PH-2P-2301-R-Q5ci",
+     "use": "the transformer formula"
+    }
+   ],
+   "ms": [
+    "substitution: 1500/Ns = 230/5.0 (1)",
+    "rearrangement: Ns = 1500/(230/5.0) (1)",
+    "evaluation to 2 s.f. or more: 33 (1)",
+    "32 scores 2 marks only"
+   ],
+   "accepted": [
+    "32.6",
+    "32.608..."
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Completed to a high standard; a common error was rearrangement. Some gave 32, incorrectly rounded, and the final mark was withheld.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Incorrect rearrangement of the transformer equation."
+     },
+     {
+      "type": "maths",
+      "text": "Rounding 32.6 incorrectly to 32."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.19P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation",
+     "ratio and proportion"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "sig figs penalised",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     187,
+     570,
+     406
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q6a",
+   "label": "6(a)",
+   "q": "6",
+   "marks": 5,
+   "text": "A student does an investigation to find the specific heat capacity of water.\n\nThis is the list of equipment they use.\n\n- heater with a power output of 50 W\n- power supply\n- beaker\n- water\n- thermometer\n- stopwatch\n- connecting leads\n- balance\n\nDescribe an investigation the student could use to find the specific heat capacity of water.\n\nYou may draw a diagram to help your answer.",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 88,
+     "y1": 790
+    },
+    {
+     "page": 17,
+     "y0": 60,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q6-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any five from:",
+    "measure temperature increase / initial and final temperature (1)",
+    "measure time taken / stated time period (1)",
+    "allow temperature to rise to maximum after heater switched off (1)",
+    "calculate total energy / use of E = P × t (1)",
+    "measure mass of water (1)",
+    "by finding difference between empty beaker and beaker + water (1)",
+    "use of E = m × c × Δθ (1)",
+    "plot a temperature-time graph (1)",
+    "use gradient so c = P/(m × gradient) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Very well answered. Common errors: weight instead of mass; rarely waiting for the temperature to peak; boiling the water; unreasonably short times; using the given c value; diagrams added nothing.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Weight used instead of mass."
+     },
+     {
+      "type": "practical understanding",
+      "text": "Not waiting for maximum temperature; boiling the water; unreasonably short times."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.14P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": true
+   },
+   "notes": "5 marks, not levels-marked; typed experimental method rather than extended response.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     88,
+     570,
+     790
+    ],
+    [
+     17,
+     25,
+     60,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-R-Q6a",
+     "spec_primary": "4PH1:5.14P",
+     "question_type": "experimental method",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q6bi",
+   "label": "6(b)(i)",
+   "q": "6",
+   "marks": 3,
+   "text": "Calculate the energy transferred from the boiler to 75 kg of water to raise the temperature of the water from 16 °C to 65 °C.\n\n[for water, specific heat capacity = 4200 J/kg °C]\n\nenergy = ____ J",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 304,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q6b-stem",
+     "use": "The boiler heats water from 16 °C to 65 °C."
+    }
+   ],
+   "ms": [
+    "temperature difference calculated: 65 - 16 = 49 (1)",
+    "substitution: 75 × 4200 × 49 (1)",
+    "evaluation: 15 000 000 J (1)"
+   ],
+   "accepted": [
+    "15 MJ",
+    "15 435 000 J and other sig fig values",
+    "ecf from clear incorrect temperature difference"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "A significant majority scored full marks.",
+    "figure": "A significant majority of candidates scored full marks.",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.13P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     304,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q6bii",
+   "label": "6(b)(ii)",
+   "q": "6",
+   "marks": 3,
+   "text": "The radiators transfer energy from the water to the air in the house.\n\nThe temperature of the water in the heating system decreases by 4 °C due to heat transferred to the air.\n\nThis causes the air in the house to increase in temperature by 15 °C.\n\nThe mass of air in the house and the mass of water in the heating system are approximately the same.\n\nExplain why there is a larger temperature change in the air.",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 60,
+     "y1": 477
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q6b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any three from:",
+    "idea that energy lost by water is approximately equal to energy gained by air (1)",
+    "(some) thermal energy lost to the surroundings (1)",
+    "air and water have a different specific heat capacity (1)",
+    "air has a smaller (specific) heat capacity than water (1)",
+    "valid attempt to show algebraically (1)",
+    "correct algebraic attempt (1)"
+   ],
+   "accepted": [
+    "Q is the same for both",
+    "other named object e.g. radiator, walls"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Much more demanding; the idea of energy conservation or loss to surroundings was rarely seen and very few quantified. Several wrote about convection and conduction.",
+    "figure": "most candidates did not score any marks at all",
+    "band": "25 to 50",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Energy conservation and thermal losses rarely used."
+     },
+     {
+      "type": "command word",
+      "text": "Writing about convection and conduction instead of explaining the temperature change."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.12P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation",
+    "command_word": "Explain",
+    "maths_skill": [
+     "ratio and proportion"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 4PH1:5.12P, 5.13P and 4.3; chose 5.12P as the specific heat capacity comparison earns the marks.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     60,
+     570,
+     477
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-R-Q6bii",
+     "spec_primary": "4PH1:5.13P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "5.13P vs 5.12P"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q7a",
+   "label": "7(a)",
+   "q": "7",
+   "marks": 3,
+   "text": "The mass of each car is 0.074 kg.\n\nCalculate the time taken for the velocity of car 1 to decrease from 3.0 m/s to 0.0 m/s.\n\ntime taken = ____ s",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 528,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q7-stem",
+     "use": "the table, car 1 mean force 2.5 N"
+    }
+   ],
+   "ms": [
+    "substitution into F = (mv - mu)/t: 2.5 = [0.074 × 3.0 (- 0.074 × 0.0)]/time (1)",
+    "rearrangement: time = (0.074 × 3.0)/2.5 (1)",
+    "evaluation: 0.089 s (1)",
+    "0.08 scores 2 marks if supported by valid working"
+   ],
+   "accepted": [
+    "0.09, 0.0888 s",
+    "0.088 s (condone)",
+    "alternative method using F = ma and a = (v - u)/t"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Usually answered correctly, but some were unsure which formula to use and made mistakes rearranging.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Unsure which formula to use."
+     },
+     {
+      "type": "maths",
+      "text": "Rearrangement errors."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.28P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     528,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q7b",
+   "label": "7(b)",
+   "q": "7",
+   "marks": 2,
+   "text": "State the magnitude and direction of the force on the metal block, when car 2 collides with the block.\n\nmagnitude = ____ N\n\ndirection = ____",
+   "loc": [
+    {
+     "page": 21,
+     "y0": 60,
+     "y1": 178
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q7-stem",
+     "use": "the table, car 2 mean force 4.9 N, and the diagram"
+    }
+   ],
+   "ms": [
+    "magnitude = 4.9 N (1)",
+    "direction = right / opposite to car (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "East (ignored)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many misinterpreted the command word 'state' and attempted to calculate the force on the metal block.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "Calculating when asked to state."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.29P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Newton's third law; direction is a relative word answer so not auto-markable.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     21,
+     25,
+     60,
+     570,
+     178
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-R-Q7b",
+     "spec_primary": "4PH1:1.29P",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q7c",
+   "label": "7(c)",
+   "q": "7",
+   "marks": 2,
+   "text": "Explain why the mean force from the block on car 1 is smaller than the mean force on car 2.",
+   "loc": [
+    {
+     "page": 21,
+     "y0": 178,
+     "y1": 344
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q7-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any two from:",
+    "crumple zone increases the time taken to stop (1)",
+    "same momentum / velocity change as car 2 (1)",
+    "smaller acceleration / deceleration (1)",
+    "reference to formula force = change in momentum / time (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Best responses used increased time producing smaller acceleration; weaker ones just mentioned the crumple zone or a cushion. Candidates split equally between the two approaches.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Saying the crumple zone acts like a cushion without time or acceleration."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.26P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     21,
+     25,
+     178,
+     570,
+     344
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q8a",
+   "label": "8(a)",
+   "q": "8",
+   "marks": 2,
+   "text": "Describe what is meant by the term red-shift.",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 121,
+     "y1": 277
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q8-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "increase in wavelength (of wave) (1)",
+    "due to source/galaxy moving away from observer (1)"
+   ],
+   "accepted": [
+    "decrease in frequency",
+    "stretching wavelength",
+    "observer moving away from source"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Surprisingly difficult; many wrote objects being further away from Earth rather than moving away from Earth, and did not score.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Red-shift described as galaxies being further away, not moving away."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.15P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Alternatives 4PH1:3.8 or 8.17P.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     121,
+     570,
+     277
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q8bi",
+   "label": "8(b)(i)",
+   "q": "8",
+   "marks": 1,
+   "text": "Draw a circle to show the anomalous data point.",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 654,
+     "y1": 696
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q8b-stem",
+     "use": "the graph"
+    }
+   ],
+   "ms": [
+    "point at (0.5, 0.03) identified (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "more than one point circled"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates scored highly in the graph work; identifying the anomalous point was usually correct.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.17P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     654,
+     570,
+     696
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q8bii",
+   "label": "8(b)(ii)",
+   "q": "8",
+   "marks": 1,
+   "text": "Draw the line of best fit on the graph.",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 696,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q8b-stem",
+     "use": "the graph"
+    }
+   ],
+   "ms": [
+    "straight line drawn within 1 small square of each data point (1)"
+   ],
+   "accepted": [
+    "ecf from (i)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Drawing of a straight line was usually correct.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.17P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "graph",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2301-R-Q8bi"
+    ],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     696,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q8biii",
+   "label": "8(b)(iii)",
+   "q": "8",
+   "marks": 3,
+   "text": "The reference wavelength of the light used in this investigation is 660 nm.\n\nUse information from the graph to determine the velocity of a galaxy at a distance of 0.75 Mpc.\n\n[speed of light = 300 000 km/s]\n\nvelocity = ____ km/s",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 60,
+     "y1": 439
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q8b-stem",
+     "use": "the graph"
+    },
+    {
+     "part": "IG-PH-2P-2301-R-Q8bii",
+     "use": "the line of best fit"
+    }
+   ],
+   "ms": [
+    "change in wavelength = 0.03 nm read from graph (1)",
+    "substitution OR rearrangement: 0.03/660 = v/300 000 OR v = Δλ/λ × c (1)",
+    "evaluation: v = 14 km/s (1)",
+    "-1 for power of ten error"
+   ],
+   "accepted": [
+    "13.6... km/s",
+    "ecf from line of best fit within half a small square",
+    "ecf from incorrect reading of change in wavelength"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many quoted the correct formula but read the change in wavelength inaccurately; common errors were using 0.75, wrong rearrangement, subtracting 0.03, and power of ten errors.",
+    "figure": "only the most able candidates obtained correct values",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Misreading the graph at 0.75 Mpc or using 0.75 in the formula."
+     },
+     {
+      "type": "maths",
+      "text": "Incorrect rearrangement; power of ten error."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.16P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Determine",
+    "maths_skill": [
+     "multi-step calculation",
+     "ratio and proportion"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "graph",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2301-R-Q8bii"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Needs own line of best fit, so not auto-markable.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.96
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     60,
+     570,
+     439
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-R-Q8biv",
+   "label": "8(b)(iv)",
+   "q": "8",
+   "marks": 2,
+   "text": "Explain why the graph from Hubble's investigation provides evidence for the expansion of the universe.",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 439,
+     "y1": 661
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-R-Q8b-stem",
+     "use": "the graph"
+    }
+   ],
+   "ms": [
+    "any two from:",
+    "change in wavelength / red-shift increases with distance (from Earth or Milky Way) (1)",
+    "idea that (recession) velocity increases with distance (1)",
+    "galaxies are all moving away from each other (1)"
+   ],
+   "accepted": [
+    "red-shift for change in wavelength"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Intentionally challenging; differentiated at the highest grades. Generally poorly answered with many blanks; velocity increasing with distance was known by some, few said galaxies move away from each other.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Galaxies moving away from each other rarely stated."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.18P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     439,
+     570,
+     661
+    ]
+   ]
+  }
+ ],
+ "embargo": "public",
+ "in_student_bank": true,
+ "course": "igcse",
+ "format": "bank v2 (30 Nov 2026)"
+}

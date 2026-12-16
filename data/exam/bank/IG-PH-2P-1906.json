@@ -1,0 +1,3237 @@
+{
+ "paper_id": "IG-PH-2P-1906",
+ "paper_total": 70,
+ "er_general": [
+  {
+   "question_type": "calculation",
+   "text": "Most candidates recalled equations and handled calculations well. Common slips: not converting minutes to seconds, grams to kilograms, or mass to weight. Show each step; consider writing formulae in words."
+  },
+  {
+   "question_type": "extended response",
+   "text": "Some candidates struggle to assemble a logical description or give more than one idea. Use bullet points, match detail to the marks available, and compare before and after when asked for changes."
+  },
+  {
+   "question_type": "all",
+   "text": "Practical descriptions were best from candidates with first-hand experience. Use the number of marks and the command word as a guide to the amount and type of answer expected."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "IG-PH-2P-1906-Q2-stem",
+   "text": "A student investigates a transformer.\n\nThis is the student's method.\n\n- use a primary coil with 10 turns\n- connect the primary coil to a constant maximum input voltage\n- measure the output voltage across the secondary coil\n- repeat using an increasing number of turns on the primary coil\n\nThe table shows the student's results.\n\n[[fig:Q2-fig1]]\n\n| Number of turns on primary coil | Output voltage in V |\n|---|---|\n| 10 | 39.6 |\n| 20 | 19.7 |\n| 40 | 9.9 |\n| 60 | 6.6 |\n| 80 | 5.0 |\n| 100 | 4.0 |",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 88,
+     "y1": 466
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q2-fig1",
+     "page": 4,
+     "box": [
+      226,
+      245,
+      426,
+      450
+     ],
+     "label": "table with columns 'Number of turns on primary coil' and 'Output voltage in V', six rows of values",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.98
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     88,
+     570,
+     466
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q3-stem",
+   "text": "This question is about sound waves.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 88,
+     "y1": 116
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.83
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     88,
+     570,
+     116
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q3b-stem",
+   "text": "An oscilloscope can be used to determine the frequency of a sound wave.\n\nThe diagram shows an oscilloscope trace of a sound wave.\n\n[[fig:Q3b-fig1]]\n\n[[fig:Q3b-fig2]]\n\n| Oscilloscope settings | |\n|---|---|\n| $y$ direction | 1 square = 1 V |\n| $x$ direction | 1 square = 0.25 ms |",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 88,
+     "y1": 412
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3b-fig1",
+     "page": 7,
+     "box": [
+      99,
+      138,
+      348,
+      385
+     ],
+     "label": "oscilloscope screen grid, 8 squares wide by 8 squares high, showing a wave trace",
+     "kind": "diagram",
+     "as_text": "no"
+    },
+    {
+     "id": "Q3b-fig2",
+     "page": 7,
+     "box": [
+      372,
+      221,
+      541,
+      301
+     ],
+     "label": "box headed 'Oscilloscope settings': y direction 1 square = 1 V; x direction 1 square = 0.25 ms",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     88,
+     570,
+     412
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q4-stem",
+   "text": "This is a question about alpha particles.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 88,
+     "y1": 112
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.83
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     88,
+     570,
+     112
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q4b-stem",
+   "text": "The diagram shows the path of an alpha particle as it passes close to a nucleus.\n\n[[fig:Q4b-fig1]]",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 211,
+     "y1": 480
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4b-fig1",
+     "page": 8,
+     "box": [
+      141,
+      239,
+      511,
+      410
+     ],
+     "label": "diagram of a curved path starting from a small circle on the left, passing a point labelled X, next to a larger circle labelled 'nucleus'",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     211,
+     570,
+     480
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q5-stem",
+   "text": "A toy produces continuous waves when floating on the surface of a pool of water.\n\nThe waves spread out as circular wavefronts.\n\nDiagram 1 shows the wavefronts produced when the toy is not moving, as viewed from above.\n\n[[fig:Q5-fig1]]\n\nDiagram 2 shows the wavefronts produced when the toy is moving across the surface of the pool of water.\n\n[[fig:Q5-fig2]]",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 88,
+     "y1": 487
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig1",
+     "page": 10,
+     "box": [
+      267,
+      179,
+      398,
+      272
+     ],
+     "label": "Diagram 1: concentric circles labelled 'toy' at the centre",
+     "kind": "diagram",
+     "as_text": "no"
+    },
+    {
+     "id": "Q5-fig2",
+     "page": 10,
+     "box": [
+      279,
+      354,
+      398,
+      448
+     ],
+     "label": "Diagram 2: circles of different sizes, labelled 'toy', A and B",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.98
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     88,
+     570,
+     487
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q6-stem",
+   "text": "A dog sits on a water-filled bag to keep cool.\n\n[[fig:Q6-fig1]]",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 87,
+     "y1": 345
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q6-fig1",
+     "page": 12,
+     "box": [
+      218,
+      116,
+      447,
+      329
+     ],
+     "label": "photograph of a dog sitting on a bag labelled 'water-filled bag'",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.91
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     87,
+     570,
+     345
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q6a-stem",
+   "text": "The table shows some data about the dog and the water in the bag.\n\n[[fig:Q6a-fig1]]\n\n| Quantity | Value |\n|---|---|\n| mass of water in kg | 8.7 |\n| power output of dog by heating in W | 75 |\n| specific heat capacity of water in J/kg °C | 4200 |\n| initial temperature of water in °C | 16 |\n\nThe dog sits on the bag for 22 minutes.",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 345,
+     "y1": 528
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q6a-fig1",
+     "page": 12,
+     "box": [
+      183,
+      375,
+      468,
+      488
+     ],
+     "label": "two-column table of four quantities with units and values",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     0.95,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     345,
+     570,
+     528
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q8-stem",
+   "text": "The diagram shows a bottle supported by a finger.\n\n[[fig:Q8-fig1]]",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 88,
+     "y1": 359
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q8-fig1",
+     "page": 15,
+     "box": [
+      205,
+      113,
+      548,
+      329
+     ],
+     "label": "diagram of a tilted bottle touching the floor, held by a finger at the top; printed labels: force from finger = 2.1 N, 3.2 cm, 28 cm, point Z, weight of bottle, floor, not to scale",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     15,
+     25,
+     88,
+     570,
+     359
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q9-stem",
+   "text": "This is a question about a melting ice cube.",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 88,
+     "y1": 112
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.86
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     88,
+     570,
+     112
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q9a-stem",
+   "text": "The diagram shows an ice cube placed on the ground.\n\n[[fig:Q9a-fig1]]",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 112,
+     "y1": 239
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q9a-fig1",
+     "page": 16,
+     "box": [
+      191,
+      157,
+      449,
+      221
+     ],
+     "label": "diagram of a cube on a horizontal line, labelled 'ice cube' and 'ground'",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     112,
+     570,
+     239
+    ]
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "IG-PH-2P-1906-Q1a",
+   "label": "1(a)",
+   "q": "1",
+   "marks": 1,
+   "text": "Which force is responsible for keeping satellites in orbit?\n\n- A electrostatic\n- B gravitational\n- C magnetic\n- D nuclear",
+   "loc": [
+    {
+     "page": 3,
+     "y0": 119,
+     "y1": 264
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "B - gravitational (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "B",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     3,
+     25,
+     119,
+     570,
+     264
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q1b",
+   "label": "1(b)",
+   "q": "1",
+   "marks": 1,
+   "text": "Which of these is the largest?\n\n- A galaxy\n- B planet\n- C star\n- D universe",
+   "loc": [
+    {
+     "page": 3,
+     "y0": 264,
+     "y1": 408
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "D - universe (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "D",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.2",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     3,
+     25,
+     264,
+     570,
+     408
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q1c",
+   "label": "1(c)",
+   "q": "1",
+   "marks": 1,
+   "text": "Which of these represents the brightness of stars at a standard distance?\n\n- A absolute magnitude\n- B colour\n- C diameter\n- D temperature",
+   "loc": [
+    {
+     "page": 3,
+     "y0": 408,
+     "y1": 533
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "A - absolute magnitude (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "A",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.11P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     3,
+     25,
+     408,
+     570,
+     533
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q2ai",
+   "label": "2(a)(i)",
+   "q": "2",
+   "marks": 1,
+   "text": "Plot a graph of the student's results on the grid.\n\n[[fig:Q2-fig2]]",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 466,
+     "y1": 504
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q2-fig2",
+     "page": 4,
+     "box": [
+      178,
+      545,
+      469,
+      779
+     ],
+     "label": "blank graph grid; vertical axis 'Output voltage in V' from 0 to 40, horizontal axis 'Number of turns on primary coil' from 0 to 100",
+     "kind": "grid",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Points plotted to within half a small square (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The majority of candidates showed excellent graph plotting and curve drawing skills; neat, small but visible crosses were credited.",
+    "figure": "The majority of candidates showed excellent graph plotting and curve drawing skills.",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.19P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Plot",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Transformer data; no better statement for graph plotting, so 6.19P (turns ratio relationship).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     466,
+     570,
+     504
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q2aii",
+   "label": "2(a)(ii)",
+   "q": "2",
+   "marks": 1,
+   "text": "Draw a curve of best fit.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 504,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q2-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-2P-1906-Q2ai",
+     "use": "the plotted points on the grid"
+    }
+   ],
+   "ms": [
+    "Best fit line is smooth curve (1)"
+   ],
+   "accepted": [
+    "ECF their data points"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Curve just acceptable when all crosses are within half a small square and the curve is smooth. Practise drawing smooth curves in one action.",
+    "figure": "The majority of candidates showed excellent graph plotting and curve drawing skills.",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.19P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "graph",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-1906-Q2ai"
+    ],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "MS allows ECF on their plotted points.",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     4,
+     25,
+     504,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q2aiii",
+   "label": "2(a)(iii)",
+   "q": "2",
+   "marks": 2,
+   "text": "Describe the relationship between the output voltage and the number of turns on the primary coil.\n\n____",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 88,
+     "y1": 257
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q2-stem",
+     "use": "the table of results"
+    }
+   ],
+   "ms": [
+    "As number of (primary) turns increases, (secondary) voltage decreases (1)",
+    "At a decreasing rate / is non-linear (1)"
+   ],
+   "accepted": [
+    "RA",
+    "unqualified 'inversely proportional' for 2 marks"
+   ],
+   "rejected": [
+    "'negative exponential' ignored"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Some candidates only referred to the change in direction, scoring one mark. Better responses included the rate of change or that the relationship was non-linear. Look at the number of marks.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Only stated the direction of change, not the decreasing rate or non-linearity"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.17P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 6.17P and 6.19P; also graph or data reading vs explanation (chose explanation per rulebook precedence).",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.93
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     88,
+     570,
+     257
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-1906-Q2aiii",
+     "spec_primary": "4PH1:6.19P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": "describes pattern of transformer data"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-1906-Q2bi",
+   "label": "2(b)(i)",
+   "q": "2",
+   "marks": 1,
+   "text": "State the formula linking input and output voltages and the turns ratio for the transformer.",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 257,
+     "y1": 479
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "(Np/Ns) = (Vp/Vs) (1)"
+   ],
+   "accepted": [
+    "any correct rearrangement",
+    "i(nput)/o(utput) or 1/2 for p/s",
+    "correct word equation",
+    "condone T, t or n for N",
+    "condone coils for turns"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Just over half of candidates remembered the formula; writing formulae in words can make intentions clearer.",
+    "figure": "Just over half of all candidates successfully remembered the formula",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.19P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     257,
+     570,
+     479
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q2bii",
+   "label": "2(b)(ii)",
+   "q": "2",
+   "marks": 2,
+   "text": "The input voltage of the transformer is 6.8 V.\n\nCalculate the number of turns on the secondary coil.\n\nnumber of turns = ____",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 479,
+     "y1": 713
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q2-stem",
+     "use": "the table of results"
+    },
+    {
+     "part": "IG-PH-2P-1906-Q2bi",
+     "use": "the transformer formula"
+    }
+   ],
+   "ms": [
+    "Substitution of values for Np, Vp and Vs, e.g. 40 / Ns = 6.8/9.9 (1)",
+    "Evaluation of Ns = 58(.2...) (1)"
+   ],
+   "accepted": [
+    "any row of data from table or co-ordinates for a point on the line",
+    "answer in range 57-60",
+    "non-integer number of turns"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Just over half scored well; a small minority recalled the formula but substituted incorrectly. Repeated attempts using other table rows allow an independent check.",
+    "figure": "A small minority of candidates recalled the formula yet could go no further, generally because they substituted incorrectly.",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Incorrect substitution into the turns ratio equation"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.19P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Needs a row of the table (Vp to Np) in the stem.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     479,
+     570,
+     713
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q3a",
+   "label": "3(a)",
+   "q": "3",
+   "marks": 5,
+   "text": "Describe an experiment to measure the speed of sound in air.\n\nYou may draw a diagram to help your answer.\n\n____",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 116,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q3-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "MP1 measure time for a set distance (allow measuring wavelength for a known frequency) (1)",
+    "MP2 realistic values suggested for experiment to work, e.g. at least 1 m for microphones and oscilloscope, at least 100 m for seeing and hearing a clap, at least 50 m for wall and echo, wavelength at least 10 cm (1)",
+    "MP3 suitable measuring instrument named, e.g. stopwatch, ruler, tape measure, oscilloscope, trundle wheel (1)",
+    "MP4 further detail of set-up, e.g. two microphones on bench connected to oscilloscope; start timing when seeing clap, stop when hearing it; echo from wall (time and distance 'there and back') (1)",
+    "MP5 idea of repeats AND average (1)",
+    "MP6 speed = distance / time (allow speed = frequency x wavelength for appropriate method) (1)"
+   ],
+   "accepted": [
+    "a fully labelled diagram can score all the marks"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Just under three-quarters scored at least three marks, showing the core practical was well learnt. Distances must be realistic, e.g. 50 m too short for hand timing. Equation alone is not enough; state values to substitute. Structure answers with bullet points.",
+    "figure": "Just under three-quarters of all candidates scored at least three marks",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "Unrealistic distance for hand timing; no repeats and average"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Five marks from six marking points; treated as experimental method, not extended response.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     116,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q3bi",
+   "label": "3(b)(i)",
+   "q": "3",
+   "marks": 3,
+   "text": "Calculate the period of this sound wave.\n\nperiod = ____ s",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 412,
+     "y1": 628
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q3b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Measurement of one period on oscilloscope, e.g. 4 squares (1)",
+    "Use of x-scale, e.g. 4 x 0.25 (ms) (1)",
+    "Evaluation of period in s, e.g. 1.0 x 10^-3 s (1)"
+   ],
+   "accepted": [
+    "1 SF answer"
+   ],
+   "rejected": [
+    "-1 POT error",
+    "period = 0.0005 s or 0.002 s or standard form max 2 marks"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most candidates received over half marks, converting squares to a time period. Some thought the screen showed 1 or 4 complete oscillations (it shows two); others did not convert ms to s.",
+    "figure": "Most candidates received over half marks on this question",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Believed the screen showed 1 or 4 complete oscillations rather than 2"
+     },
+     {
+      "type": "maths",
+      "text": "Did not convert milliseconds to seconds"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.26P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "unit required",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 3.26P (oscilloscope trace), 3.27P and 3.6; and between graph or data reading and calculation. Unit given on answer line.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     412,
+     570,
+     628
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-1906-Q3bi",
+     "spec_primary": "4PH1:3.26P",
+     "question_type": "graph or data reading",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "3.26P vs 3.27P; not the practical method itself"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-1906-Q3bii",
+   "label": "3(b)(ii)",
+   "q": "3",
+   "marks": 2,
+   "text": "Calculate the frequency of this sound wave.\n\nfrequency = ____ Hz",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 628,
+     "y1": 798
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-1906-Q3bi",
+     "use": "the period"
+    }
+   ],
+   "ms": [
+    "Substitution into given equation f = 1/T, e.g. f = 1/(1.0 x 10^-3) (1)",
+    "Evaluation, f = 1000 (Hz) (1)"
+   ],
+   "accepted": [
+    "ECF from (b)(i)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidate selected the correct equation and used their period correctly; error carried forward gave both marks. Check units on the answer line and learn common prefixes (1 ms = 10^-3 s).",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.26P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-1906-Q3bi"
+    ],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 3.6 (f = 1/T) and 3.26P; kept same statement as (b)(i) as the part continues the oscilloscope context.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     628,
+     570,
+     798
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-1906-Q3bii",
+     "spec_primary": "4PH1:3.6",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": ""
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-1906-Q4a",
+   "label": "4(a)",
+   "q": "4",
+   "marks": 1,
+   "text": "Describe the nature of an alpha particle.\n\n____",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 112,
+     "y1": 211
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q4-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "A helium nucleus / 2 protons and 2 neutrons / 4 nucleons, 2 protons (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "chemical symbol ignored"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "About two-thirds did not identify the nature of the alpha particle: they described what it can do, or referred to a helium atom not nucleus. A-Z notation was not accepted.",
+    "figure": "About two-thirds of candidates did not correctly identify the nature of the alpha particle",
+    "band": "25 to 50",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "Described what an alpha particle does rather than what it is"
+     },
+     {
+      "type": "precise wording",
+      "text": "Said helium atom instead of helium nucleus"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     112,
+     570,
+     211
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q4bi",
+   "label": "4(b)(i)",
+   "q": "4",
+   "marks": 2,
+   "text": "Draw an arrow from point X to show the force on the alpha particle due to the nucleus.\n\nLabel this force Y.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 480,
+     "y1": 542
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q4b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Arrow labelled Y, through X away from nucleus (1)",
+    "Line of action of force would pass through centre of nucleus by eye (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most understood the alpha and nucleus are both positive so repel; significantly fewer realised the force must be directed away from the centre of the nucleus. A large tolerance on direction, smaller on line of action.",
+    "figure": "Significantly fewer realised that force must be directed away from the centre of the nucleus.",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Force not directed away from the centre of the nucleus"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     0.94,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     480,
+     570,
+     542
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q4bii",
+   "label": "4(b)(ii)",
+   "q": "4",
+   "marks": 2,
+   "text": "Draw an arrow to show the force on the nucleus due to the alpha particle.\n\nLabel this force Z.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 542,
+     "y1": 604
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q4b-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-2P-1906-Q4bi",
+     "use": "the arrow Y"
+    }
+   ],
+   "ms": [
+    "Arrow labelled Z, opposite direction to their answer from (b)(i) by eye (1)",
+    "Same size as their answer from (b)(i) by eye (1)"
+   ],
+   "accepted": [
+    "if no arrow Y, condone correct direction for Z, i.e. force arrow pointing away from point X"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many understood the force on the nucleus is exactly opposite to that on the alpha particle. Most did not recall the forces must also be equal in magnitude. ECF applied from (b)(i).",
+    "figure": "Most candidates did not recall that these forces must also be equal in magnitude.",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Did not recall Newton's third law pairs are equal in magnitude"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.29P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-1906-Q4bi"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     542,
+     570,
+     604
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q4biii",
+   "label": "4(b)(iii)",
+   "q": "4",
+   "marks": 3,
+   "text": "Explain how the path of the alpha particle shows whether the nucleus is positive, negative or neutral.\n\n____",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 604,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q4b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "MP1 Force on alpha is repulsive (1)",
+    "MP2 Alpha and nucleus must be same (type of) charge (1)",
+    "MP3 Alpha is positive therefore nucleus is positive (1)"
+   ],
+   "accepted": [
+    "'like charges repel' for MP1 and MP2"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "About a third scored full marks. A sizeable minority scored none, mostly by listing all three possibilities for nuclear charge without linking one to the evidence in the diagram.",
+    "figure": "About a third of all candidates scored full marks here.",
+    "band": "25 to 50",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Listed all three possible charges without linking one to the path"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "deduce and conclude",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "MS has a conclusion mark (nucleus positive) and the outcome is not given.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.93
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     604,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q4c",
+   "label": "4(c)",
+   "q": "4",
+   "marks": 3,
+   "text": "The alpha particle experiences a resultant force of 3.6 N and has a mass of $6.6 \\times 10^{-27}$ kg.\n\nCalculate the acceleration of the alpha particle.\n\nacceleration = ____ m/s$^2$",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 90,
+     "y1": 281
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "Selection of F = ma (1)",
+    "Substitution or re-arrangement (1)",
+    "Evaluation, e.g. a = 3.6 / 6.6 x 10^-27 = 5.5 x 10^26 m/s^2 (1)"
+   ],
+   "accepted": [
+    "5.45 x 10^26, 5.454 x 10^26 etc",
+    "condone 5.4 x 10^26",
+    "selection can be implied from working"
+   ],
+   "rejected": [
+    "-1 for PoT error"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "The majority gained full marks or dropped one mark by converting the mass into grams. Virtually all physics formulae use kilograms and metres.",
+    "figure": "The majority of candidates either gained full marks or dropped one mark",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Converted the mass into grams"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     0.95,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     90,
+     570,
+     281
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-1906-Q4c",
+     "spec_primary": "4PH1:1.17",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-1906-Q5a",
+   "label": "5(a)",
+   "q": "5",
+   "marks": 1,
+   "text": "Draw an arrow on diagram 2 to show the direction the toy is moving.",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 487,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q5-stem",
+     "use": "Diagram 2"
+    }
+   ],
+   "ms": [
+    "An arrow drawn from left to right by eye (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The vast majority appreciated the toy was moving left to right in diagram 2. A large tolerance on the precise direction was given.",
+    "figure": "The vast majority of candidates appreciated that the toy was moving from left to right in diagram 2.",
+    "band": "over 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.8",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Doppler effect: 3.8 vs astrophysics 8.15P; chose 3.8 (general waves).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     487,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-1906-Q5a",
+     "spec_primary": "4PH1:3.8",
+     "question_type": "sketch or draw",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-1906-Q5b",
+   "label": "5(b)",
+   "q": "5",
+   "marks": 4,
+   "text": "Explain how the frequency of the waves at point A is different to the frequency of the waves at point B.\n\n____",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 88,
+     "y1": 480
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q5-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Comparative statements for side containing A (allow RA for B):",
+    "Wavefronts closer together / EQ (1)",
+    "(therefore) wavelength smaller (1)",
+    "Same speed (1)",
+    "(v = f x lambda so) frequency larger (1)"
+   ],
+   "accepted": [
+    "waves more compressed together",
+    "condone mention of Doppler effect for 1 mark if no other mark scored"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most could explain to some degree with the prompt of the diagrams. Wavefronts closer at A means smaller wavelength; with constant speed this implies higher frequency. Many omitted reference to constant speed.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "extended writing structure",
+      "text": "Omitted the idea that wave speed stays constant"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.8",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "3.8 vs 8.15P (and 3.5 v = f lambda); chose 3.8.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     88,
+     570,
+     480
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-1906-Q5b",
+     "spec_primary": "4PH1:3.8",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-1906-Q6ai",
+   "label": "6(a)(i)",
+   "q": "6",
+   "marks": 3,
+   "text": "Calculate the energy transferred from the dog to the water by heating in 22 minutes.\n\nenergy = ____ J",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 528,
+     "y1": 679
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q6a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Substitution (including conversion of time to seconds) (1)",
+    "Re-arrangement of given equation P = W/t (1)",
+    "Evaluation, e.g. Energy = 75 x (22 x 60) = 99 000 (J) (1)"
+   ],
+   "accepted": [
+    "W or E for energy or work",
+    "1650 or 5.9 million for 2 marks",
+    "rearrangement can be implied from working"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The formula is on the formula page, but many chose the specific heat capacity formula. Candidates often did not convert minutes into seconds.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Chose the specific heat capacity equation instead of P = W/t"
+     },
+     {
+      "type": "maths",
+      "text": "Did not convert minutes to seconds"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     528,
+     570,
+     679
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-1906-Q6ai",
+     "spec_primary": "4PH1:4.17",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-1906-Q6aii",
+   "label": "6(a)(ii)",
+   "q": "6",
+   "marks": 1,
+   "text": "State an assumption you have made when calculating the energy transferred.\n\n____",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 679,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q6a-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-2P-1906-Q6ai",
+     "use": "the calculation of energy"
+    }
+   ],
+   "ms": [
+    "Any ONE: dog does not change temperature; dog does not change power output; rate of transfer is constant (despite increase in temperature of water); no heating of outside world / surroundings / material of bag; no heating from the surroundings (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "unqualified '100% efficient' or 'no energy lost' ignored"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Generic answers such as 'It's 100% efficient' were not accepted; context-specific information was needed. 'No work lost' type statements fail as the dog is heating the bag.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Gave a generic assumption such as 100% efficient with no context"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "No clear spec statement for assumptions; 4.17 (power as rate of energy transfer) chosen; alternatives 4.3 or 4.6.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     679,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-1906-Q6aii",
+     "spec_primary": "4PH1:4.17",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "4.17 vs 5.13P"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-1906-Q6aiii",
+   "label": "6(a)(iii)",
+   "q": "6",
+   "marks": 4,
+   "text": "Calculate the temperature of the water after 22 minutes.\n\ntemperature = ____ $^\\circ$C",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 88,
+     "y1": 300
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q6a-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-2P-1906-Q6ai",
+     "use": "the energy transferred"
+    }
+   ],
+   "ms": [
+    "Use of Q = m x c x delta theta (1)",
+    "Substitution of their energy, mass, c (1)",
+    "Evaluation of temperature change, e.g. 99 000 = 8.7 x 4200 x delta theta, rise = 2.7 (1)",
+    "Calculation of final temperature = temperature change + 16, e.g. 19 (degrees C) (1)"
+   ],
+   "accepted": [
+    "ECF from (a)(i)",
+    "ECF from evaluation of temperature change",
+    "16.04... for all marks (ECF energy without min to s conversion)",
+    "answer to 3 or more sf, e.g. 18.7"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "First test of the specific heat capacity relationship; error from (a)(i) was carried forward. Some wrote the temperature change as 16 minus the final temperature; many stopped at the change, not the final temperature.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Stopped at temperature change instead of adding the initial 16 degrees C"
+     },
+     {
+      "type": "misconception",
+      "text": "Treated the water as cooling: 16 minus final temperature"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.13P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-1906-Q6ai"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.9
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     88,
+     570,
+     300
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q6b",
+   "label": "6(b)",
+   "q": "6",
+   "marks": 3,
+   "text": "Discuss why conduction is the main way that thermal energy is transferred from the dog to the water.\n\n____",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 300,
+     "y1": 607
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q6-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Any THREE from:",
+    "MP1 Dog and water are at different temperatures (1)",
+    "MP2 Dog and water in physical contact so likely to be conduction (1)",
+    "MP3 No movement of particles from dog to water, so not convection / EQ (1)",
+    "MP4 Dog and bag are both solids, so convection impossible (1)",
+    "MP5 Not much radiation as dog and water similar temperatures (1)"
+   ],
+   "accepted": [
+    "no gap between dog and bag so no convection"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Heat transfer remains generally misunderstood, with over half scoring zero. About a third noted contact implies conduction. Consider direction of transfer, then each method in turn.",
+    "figure": "Over half of all candidates scoring zero.",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Did not rule out convection and radiation or state the temperature difference"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Discuss",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     300,
+     570,
+     607
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q7a",
+   "label": "7(a)",
+   "q": "7",
+   "marks": 2,
+   "text": "Give two pieces of evidence for the Big Bang theory.\n\n____",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 88,
+     "y1": 243
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "Cosmic Microwave Background Radiation (CMBR) (1)",
+    "(Cosmological) red shift of galaxies (1)"
+   ],
+   "accepted": [
+    "allow one missing word",
+    "reference to Hubble's law",
+    "higher-level idea of ratio of hydrogen to helium as alternative to either point"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "A significant number lost a mark for not relating red shift to galaxies, or for merely referring to background radiation, or both. Make answers specific.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Red shift not related to galaxies; background radiation not linked to a cosmic source"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.14P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.9
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     88,
+     570,
+     243
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q7b",
+   "label": "7(b)",
+   "q": "7",
+   "marks": 4,
+   "text": "Explain how this evidence supports the Big Bang theory.\n\n____",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 243,
+     "y1": 508
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-1906-Q7a",
+     "use": "the two pieces of evidence given"
+    }
+   ],
+   "ms": [
+    "CMBR, MAX TWO from:",
+    "MP1 CMBR appears to be the same in all directions / is everywhere (1)",
+    "MP2 which implies all parts of the Universe were in contact a long time ago (1)",
+    "MP3 wavelength has increased as the universe has expanded (1)",
+    "MP4 universe was (significantly) hotter long ago (1)",
+    "Red shift of galaxies, MAX TWO from:",
+    "MP5 the further the galaxy is from Earth, the greater the red-shift (1)",
+    "MP6 the greater the red-shift, the faster the galaxy is moving away (1)",
+    "MP7 speed of galaxies increases (is directly proportional to) with increased distance (1)",
+    "MP8 relationship between speed and distance implies expansion from a single point or since the Big Bang (1)"
+   ],
+   "accepted": [
+    "implication of idea of coming from single point",
+    "frequency has decreased",
+    "RA",
+    "star for galaxy for MP5",
+    "galaxies moving apart for relationship between speed and distance"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most candidates described what CMB radiation and red-shift are, but the question asks how the evidence is interpreted and why it implies a Big Bang. Four-mark explains need evidence and interpretation.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "Described the evidence rather than explaining how it supports the Big Bang"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.14P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-1906-Q7a"
+    ],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 8.14P, 8.17P/8.18P (red-shift and expansion) and 8.13P; chose 8.14P since both evidence types are named.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     243,
+     570,
+     508
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-1906-Q7b",
+     "spec_primary": "4PH1:8.14P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-1906-Q8a",
+   "label": "8(a)",
+   "q": "8",
+   "marks": 1,
+   "text": "State the name of point Z.\n\n____",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 359,
+     "y1": 426
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q8-stem",
+     "use": "point Z on the diagram"
+    }
+   ],
+   "ms": [
+    "Centre of gravity (1)"
+   ],
+   "accepted": [
+    "centre of mass"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Just under a quarter correctly identified point Z as the centre of gravity or centre of mass.",
+    "figure": "Just under a quarter of all candidates correctly identified point Z",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Did not recall the centre of gravity as the point where weight acts"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.31P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     359,
+     570,
+     426
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q8bi",
+   "label": "8(b)(i)",
+   "q": "8",
+   "marks": 1,
+   "text": "State the formula linking moment, force and perpendicular distance from the pivot.",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 426,
+     "y1": 548
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "Moment = force x (perpendicular) distance (1)"
+   ],
+   "accepted": [
+    "condone M = f x d"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Nearly all candidates could recall the formula relating moment, force and perpendicular distance.",
+    "figure": "Nearly all candidates could recall the formula relating moment, force and perpendicular distance",
+    "band": "over 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.30P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     426,
+     570,
+     548
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q8bii",
+   "label": "8(b)(ii)",
+   "q": "8",
+   "marks": 4,
+   "text": "The bottle does not move.\n\nCalculate the weight of the bottle.\n\nweight of bottle = ____ N",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 548,
+     "y1": 794
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q8-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Any correct moment, i.e. 2.1 x 0.28 or W x 0.032 (1)",
+    "Evidence of use of principle of moments, i.e. 2.1 x 28 = W x 3.2 (1)",
+    "Re-arrangement, i.e. W = 2.1 x 28 / 3.2 (1)",
+    "Evaluation, W = 18 (N) (1)"
+   ],
+   "accepted": [
+    "calculation performed in cm",
+    "unrounded 18.375, 18.4 N",
+    "condone for 1 mark statement of principle of moments"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Just over a third completed the calculation. Most others found the moment of the horizontal force or the moment of the weight as 0.032 x weight but could go no further. Use words to sign-post working.",
+    "figure": "Just over a third could complete the calculation.",
+    "band": "25 to 50",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Used the wrong distance for the weight, or converted mass to weight incorrectly"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.32P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     548,
+     570,
+     794
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q9ai",
+   "label": "9(a)(i)",
+   "q": "9",
+   "marks": 4,
+   "text": "The mass of the ice cube is 3.7 g and its area of contact with the ground is $2.6 \\times 10^{-4}$ m$^2$.\n\nCalculate the pressure the ice cube exerts on the ground.\n\npressure = ____ Pa",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 239,
+     "y1": 503
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q9-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-2P-1906-Q9a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Selection of P = F/A (1)",
+    "Conversion of g to kg, 0.0037 seen anywhere (1)",
+    "Evaluation of weight, W = 3.7 x 10^-3 x 10 = 3.7 x 10^-2 N (1)",
+    "Evaluation of pressure, P = 3.7 x 10^-2 / 2.6 x 10^-4 = 140 (Pa) (1)"
+   ],
+   "accepted": [
+    "any value that rounds to 140, e.g. 142, 142.3",
+    "use of 9.8(1) for g, giving 139(.46)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Roughly equal proportions scored 0 or full marks. Many forgot to convert the mass to kg, or the weight to newtons; failing to find the weight meant no further marks. Be clear about mass versus weight.",
+    "figure": "Roughly equal proportions of candidates scored 0 or full marks",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Did not convert grams to kilograms"
+     },
+     {
+      "type": "misconception",
+      "text": "Used mass instead of weight as the force"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Weight from mass uses 1.18 as a routine step.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     239,
+     570,
+     503
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-1906-Q9aii",
+   "label": "9(a)(ii)",
+   "q": "9",
+   "marks": 2,
+   "text": "The ice cube melts and becomes a puddle with a larger cross-sectional area.\n\nExplain how the pressure of the ice cube on the ground changes when it melts.\n\n____",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 503,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q9-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Same weight (and larger cross-sectional area) (1)",
+    "P = F/A so smaller pressure (1)"
+   ],
+   "accepted": [
+    "'force' for weight"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Two thirds scored zero. A full answer needs the correct change plus justification: quote the formula, state force or weight is unchanged, and how the change in area affects pressure. Repeating the question earns nothing.",
+    "figure": "Two thirds of the candidates scored zero for this item.",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Did not state that force or weight is constant, or quote the formula"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "ratio and proportion"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     503,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-1906-Q9aii",
+     "spec_primary": "4PH1:5.5",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-1906-Q9b",
+   "label": "9(b)",
+   "q": "9",
+   "marks": 3,
+   "text": "Ice melts at a temperature of 0 $^\\circ$C.\n\nOn the axes, sketch how the temperature of the ice cube changes as it rises from a temperature of $-10$ $^\\circ$C to a temperature of 20 $^\\circ$C.\n\n[[fig:Q9b-fig1]]",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 88,
+     "y1": 382
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q9b-fig1",
+     "page": 17,
+     "box": [
+      106,
+      166,
+      495,
+      354
+     ],
+     "label": "blank axes; vertical axis 'Temperature in °C' marked 20, 0 and -10; horizontal axis 'Time'",
+     "kind": "graph",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q9-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Increases continuously from -10 degrees C to 0 degrees C (1)",
+    "Remains constant at 0 degrees C (1)",
+    "Increases continuously from 0 degrees C to 20 degrees C (1)"
+   ],
+   "accepted": [
+    "any gradient",
+    "straight lines or curves for the increasing parts",
+    "any non-zero amount of time at 0 degrees C by eye"
+   ],
+   "rejected": [
+    "responses with no period at 0 degrees C score max 1 mark",
+    "numbers on the time axis ignored"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "The majority did not realise there would be a period at zero degrees. Some were correct apart from not reaching 20 degrees. Use the mark count to plan the number of stages of the graph.",
+    "figure": "The majority of candidates did not realise that there would be a short period of time where the temperature did not change",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Omitted the constant-temperature stage at 0 degrees C during melting"
+     },
+     {
+      "type": "exam technique",
+      "text": "Final stage did not reach 20 degrees C"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.11P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Sketch",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 5.11P (temperature-time graph, constant temperature at change of state) and 5.9P. The er band follows 'majority did not realise' interpreted as under 25 for full marks; judgement.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     88,
+     570,
+     382
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-1906-Q9b",
+     "spec_primary": "4PH1:5.11P",
+     "question_type": "sketch or draw",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "5.11P vs 5.9P"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-1906-Q9c",
+   "label": "9(c)",
+   "q": "9",
+   "marks": 2,
+   "text": "Explain the changes that occur when a solid melts.\n\nRefer to particles in your answer.\n\n____",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 382,
+     "y1": 614
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-1906-Q9-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Any TWO from:",
+    "Bonds between particles are weakened or broken (1)",
+    "Particles go from regular to irregularly packed / EQ (1)",
+    "Particles go from vibrating (about a fixed position) to sliding past each other / EQ (1)"
+   ],
+   "accepted": [
+    "particles get (slightly) further apart / EQ"
+   ],
+   "rejected": [
+    "references to KE ignored"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many did not refer to changes, only to what particles do in one state or the other. The most common mark was for breaking bonds. Compare before and after; a diagram can help.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "Described each state separately rather than the change between them"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.9P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     382,
+     570,
+     614
+    ]
+   ]
+  }
+ ],
+ "embargo": "public",
+ "in_student_bank": true,
+ "course": "igcse",
+ "format": "bank v2 (30 Nov 2026)"
+}

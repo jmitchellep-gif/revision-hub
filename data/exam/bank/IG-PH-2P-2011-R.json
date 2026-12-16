@@ -1,0 +1,3725 @@
+{
+ "paper_id": "IG-PH-2P-2011-R",
+ "paper_total": 70,
+ "er_general": [
+  {
+   "question_type": "calculation",
+   "text": "Show all working so partial credit can be given; power of ten errors lost marks; 'show that' answers need every stage including the intermediate evaluation."
+  },
+  {
+   "question_type": "explanation",
+   "text": "Read the question and the command word: describe the motion not the arrangement of particles; explain rather than describe; vague answers such as 'human error', 'heat lost' or 'fair test' gain no credit."
+  },
+  {
+   "question_type": "all",
+   "text": "Know the formulae and SI units, use stores-and-transfers language for energy, and draw labelled diagrams where useful."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "IG-PH-2P-2011-R-Q1-stem",
+   "text": "This question is about electrostatics.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 83,
+     "y1": 108
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.8
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     83,
+     570,
+     108
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q1a-stem",
+   "text": "A student uses a plastic rod to investigate electrostatics.\n[[fig:Q1-fig1]]",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 108,
+     "y1": 234
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1-fig1",
+     "page": 4,
+     "box": [
+      167,
+      132,
+      428,
+      221
+     ],
+     "label": "diagram of a hand holding a plastic rod with minus signs printed along the rod",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     108,
+     570,
+     234
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q1b-stem",
+   "text": "Electrostatic charges can be useful but they can also be dangerous.",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 291,
+     "y1": 315
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     291,
+     570,
+     315
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q2-stem",
+   "text": "X-rays are electromagnetic waves used to obtain images of bones.\n\nAn x-ray machine produces x-ray waves with a frequency of $1.25 \\times 10^{18}$ Hz.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 59,
+     "y1": 108
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     6,
+     25,
+     59,
+     570,
+     108
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q3-stem",
+   "text": "A builder needs to lift a large stone block.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.86
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q3a-stem",
+   "text": "Diagram 1 shows the stone block.\n[[fig:Q3-fig1]]",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 84,
+     "y1": 393
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3-fig1",
+     "page": 8,
+     "box": [
+      176,
+      108,
+      419,
+      343
+     ],
+     "label": "Diagram 1: shaded outline of a block with a downward arrow below it labelled weight",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.89
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     84,
+     570,
+     393
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q3b-stem",
+   "text": "The builder uses a wooden plank to lift the large stone block.\n\nThe plank is uniform and pivoted at its centre.\n\nThe builder pushes down on one end of the plank to lift the stone block.\n\nDiagram 2 shows the plank when it is horizontal and stationary.\n[[fig:Q3-fig2]]",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 60,
+     "y1": 334
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3-fig2",
+     "page": 9,
+     "box": [
+      63,
+      156,
+      532,
+      297
+     ],
+     "label": "Diagram 2: horizontal plank on a pivot with a block and downward arrow labelled weight on the left, 0.30 m marked from block arrow to pivot, distance X marked from pivot to a person pushing down with arrow labelled 520 N",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     60,
+     570,
+     334
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q4-stem",
+   "text": "A student investigates the speed of sound in air.\n\nThe student sets up two microphones, A and B, as shown in Diagram 1.\n[[fig:Q4-fig1]]\n\nThe microphones are connected to a datalogger.\n\nA sound is made to the left of microphone A.\n\nThe datalogger records the time when the sound wave reaches each microphone.\n\nThe student uses the data to calculate the time taken for the sound wave to travel from microphone A to microphone B.",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 59,
+     "y1": 379
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig1",
+     "page": 10,
+     "box": [
+      45,
+      90,
+      548,
+      230
+     ],
+     "label": "Diagram 1: source of sound box at left, microphone A near it and microphone B far right, both wired along a baseline to a datalogger",
+     "kind": "apparatus",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.98
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     59,
+     570,
+     379
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q4b-stem",
+   "text": "The student investigates how the speed of sound in air varies with temperature.\n\nHe places several Bunsen burners in the space between the microphones, as shown in diagram 2.\n[[fig:Q4-fig2]]\n\nHe uses this method\n\n- light all the Bunsen burners on a low heating flame\n- measure the air temperature in three places between the microphones using three temperature sensors\n- use the datalogger to record the time taken for a sound wave to travel from microphone A to microphone B\n- determine the speed of sound\n\nThe student repeats this method as the air temperature increases.",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 60,
+     "y1": 458
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig2",
+     "page": 11,
+     "box": [
+      50,
+      126,
+      548,
+      248
+     ],
+     "label": "Diagram 2: source of sound, microphone A and microphone B wired to a datalogger, with six upward arrows labelled heat between the microphones",
+     "kind": "apparatus",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     60,
+     570,
+     458
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q5-stem",
+   "text": "Energy is transferred from the Sun to the Earth.",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 59,
+     "y1": 88
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.88
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     59,
+     570,
+     88
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q5b-stem",
+   "text": "Solar panels use energy from the Sun to heat water.\n[[fig:Q5-fig1]]",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 410,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig1",
+     "page": 14,
+     "box": [
+      105,
+      434,
+      490,
+      635
+     ],
+     "label": "photograph of rows of solar panels with tubes",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.82
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     410,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q6-stem",
+   "text": "Conventional power stations burn fuel in a furnace.\n[[fig:Q6-fig1]]",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 59,
+     "y1": 400
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q6-fig1",
+     "page": 16,
+     "box": [
+      98,
+      84,
+      435,
+      388
+     ],
+     "label": "diagram of a furnace containing a zigzag pipe with water in at the bottom and steam out at the top, and burning fuel flames below, labelled steam out, water in, burning fuel",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     16,
+     25,
+     59,
+     570,
+     400
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q6b-stem",
+   "text": "When the fuel is burned, energy is transferred from the fuel to the water.\n\nThe water boils and turns into steam.",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 60,
+     "y1": 108
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     60,
+     570,
+     108
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q7-stem",
+   "text": "A machine called the synchrocyclotron (SC) was designed to cause protons to move in a circular path using strong magnetic fields.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 59,
+     "y1": 98
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.94
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     59,
+     570,
+     98
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q7c-stem",
+   "text": "The SC is surrounded by very thick concrete walls.\n\nThe radiation produced by the SC created atoms of radioactive barium-133 in the concrete walls.\n\nBarium-133 has a half-life of 10.5 years.",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 60,
+     "y1": 145
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     60,
+     570,
+     145
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q8-stem",
+   "text": "The Big Bang theory suggests that the Universe is approximately 14 billion years old.",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.93
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "IG-PH-2P-2011-R-Q1ai",
+   "label": "1(a)(i)",
+   "q": "1",
+   "marks": 2,
+   "text": "Describe how the student could have charged the plastic rod.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 234,
+     "y1": 384
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q1-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-2P-2011-R-Q1a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "idea of rubbing / friction (1)",
+    "with another insulator (1)"
+   ],
+   "accepted": [
+    "suitable named insulator e.g. duster, cloth, hair"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most knew the rod must be rubbed; some lost the second mark by giving an unsuitable insulator such as skin or a wall.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "unsuitable insulator named, e.g. skin or a wall"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.24P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Also fits 2.23P (practical charging by friction); chose 2.24P as marks reward how charges are produced.",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     4,
+     25,
+     234,
+     570,
+     384
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q1aii",
+   "label": "1(a)(ii)",
+   "q": "1",
+   "marks": 1,
+   "text": "The student uses a meter to measure the amount of charge on the rod.\n\nThe meter displays a reading of $-5.2$ mC.\n\nWhich of these is the same as $-5.2$ mC?\n\nA $-0.52$ C\n\nB $-0.052$ C\n\nC $-0.0052$ C\n\nD $-0.00052$ C",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 384,
+     "y1": 576
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "C ($-0.0052$ C) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "C",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.1",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Unit conversion mC to C; coulomb listed in 2.1.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     384,
+     570,
+     576
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q1aiii",
+   "label": "1(a)(iii)",
+   "q": "1",
+   "marks": 1,
+   "text": "The rod is negatively charged.\n\nWhich statement correctly explains why the rod is negatively charged?\n\nA the rod has gained negatively charged electrons\n\nB the rod has gained positively charged electrons\n\nC the rod has lost negatively charged electrons\n\nD the rod has lost positively charged electrons",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 576,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "A (the rod has gained negatively charged electrons) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "A",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.24P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.98
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     576,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q1aiv",
+   "label": "1(a)(iv)",
+   "q": "1",
+   "marks": 2,
+   "text": "Using a meter is one method of demonstrating that the rod is charged.\n\nDescribe another method of demonstrating that the rod is charged.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 60,
+     "y1": 291
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q1a-stem",
+     "use": "A student uses a plastic rod to investigate electrostatics."
+    }
+   ],
+   "ms": [
+    "suitable method of demonstrating, e.g. place rod on electroscope / near stream of water from a tap / near hair / above small pieces of paper / near another charged rod (1)",
+    "correct observation, e.g. leaf deflects / water, hair or paper moves towards rod / rods move towards or away from each other (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The majority described a suitable demonstration and scored both marks; others gave an incorrect or absent observation.",
+    "figure": "the majority of students describe a suitable demonstration for the charged rod",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "incorrect or missing observation of what the chosen demonstration would do"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 2.25P (attraction/repulsion observations) and 2.26P / 2.23P.",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     5,
+     25,
+     60,
+     570,
+     291
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-R-Q1aiv",
+     "spec_primary": "4PH1:2.25P",
+     "question_type": "experimental method",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "also 2.26P/2.23P; method+observation, unsure vs explanation"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q1bi",
+   "label": "1(b)(i)",
+   "q": "1",
+   "marks": 1,
+   "text": "Give one use of electrostatic charges.\n\n[answer line]",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 315,
+     "y1": 381
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q1b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "photocopiers / inkjet printers / smoke precipitators / (electrostatic) spray painting (1)"
+   ],
+   "accepted": [
+    "any correct use"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The majority gave a suitable use; some were too vague, e.g. 'painting a bicycle' rather than 'spray painting a bicycle'.",
+    "figure": "The majority of students gave a suitable use of electrostatic charges",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "vague use such as 'painting a bicycle'"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.28P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     5,
+     25,
+     315,
+     570,
+     381
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q1bii",
+   "label": "1(b)(ii)",
+   "q": "1",
+   "marks": 2,
+   "text": "Explain why electrostatic charges can be dangerous when fuelling an aeroplane.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 381,
+     "y1": 533
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q1b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "risk of a spark (1)",
+    "(causing) explosion / fire (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many needlessly explained how the plane became charged. Common misconceptions: electric shock, interference with electronics, fire caused by high temperature.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "explained how the plane became charged instead of why it is dangerous"
+     },
+     {
+      "type": "misconception",
+      "text": "electric shock, interference with electronics, fire from high temperature"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.27P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     5,
+     25,
+     381,
+     570,
+     533
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q2a",
+   "label": "2(a)",
+   "q": "2",
+   "marks": 2,
+   "text": "Calculate the time period of these x-rays.\n\ntime period = ____ s",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 108,
+     "y1": 313
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "substitution OR rearrangement, e.g. $1.25 \\times 10^{18} = 1/T$ or $T = 1/f$ (1)",
+    "evaluation: $T = 8.00 \\times 10^{-19}$ s (1)"
+   ],
+   "accepted": [
+    "$8 \\times 10^{-19}$ s"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most used and rearranged the formula correctly; some left the answer as a fraction or could not evaluate the reciprocal of a standard form number on a calculator.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "leaving answer as a fraction or failing to evaluate reciprocal of standard form"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "MS: -1 for power of ten error.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     108,
+     570,
+     313
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q2b",
+   "label": "2(b)",
+   "q": "2",
+   "marks": 3,
+   "text": "X-rays have a speed of $3.00 \\times 10^{8}$ m/s in air.\n\nCalculate the wavelength of these x-rays.\n\nwavelength = ____ m",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 313,
+     "y1": 545
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q2-stem",
+     "use": "frequency of $1.25 \\times 10^{18}$ Hz"
+    }
+   ],
+   "ms": [
+    "use of $v = f \\times \\lambda$, seen as formula or implied by working (1)",
+    "substitution OR rearrangement, e.g. $3.00 \\times 10^{8} = 1.25 \\times 10^{18} \\times \\lambda$ (1)",
+    "evaluation: $\\lambda = 2.40 \\times 10^{-10}$ m (1)"
+   ],
+   "accepted": [
+    "v, c, s for speed",
+    "$\\lambda$ for wavelength",
+    "$2.4 \\times 10^{-10}$ m"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Students familiar with the formula often scored full marks; a power of ten error in the evaluation was common and lost 1 mark.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "power of ten error in evaluation"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "MS: -1 for power of ten error. Could be 3.7 (EM waves context); chose 3.5.",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     6,
+     25,
+     313,
+     570,
+     545
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q3ai",
+   "label": "3(a)(i)",
+   "q": "3",
+   "marks": 1,
+   "text": "Draw an X on diagram 1 at the centre of gravity of the stone block.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 393,
+     "y1": 431
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q3a-stem",
+     "use": "Diagram 1"
+    }
+   ],
+   "ms": [
+    "X drawn at the base of the weight arrow (1)"
+   ],
+   "accepted": [
+    "judge by eye"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most knew the centre of gravity is vertically in line with the weight, but most did not know it is at the origin of the weight arrow. A dot was accepted instead of an X.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "centre of gravity is where the weight force arrow starts"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.31P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     393,
+     570,
+     431
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q3aii",
+   "label": "3(a)(ii)",
+   "q": "3",
+   "marks": 1,
+   "text": "State the formula linking weight, mass and gravitational field strength.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 431,
+     "y1": 517
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "weight = mass $\\times$ gravitational field strength (1)"
+   ],
+   "accepted": [
+    "standard symbols and rearrangements e.g. W = m g",
+    "ignore 'gravity' for g"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The linked calculations starting with Q3(a)(ii) were answered well.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.18",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     431,
+     570,
+     517
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q3aiii",
+   "label": "3(a)(iii)",
+   "q": "3",
+   "marks": 2,
+   "text": "The mass of the stone block is 130 kg.\n\nCalculate the weight of the stone block.\n\nweight = ____ N",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 517,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "substitution, e.g. $130 \\times 10$ (1)",
+    "evaluation: 1300 N (1)"
+   ],
+   "accepted": [
+    "g = 9.8, 9.81",
+    "1274, 1275.3"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The linked calculations starting with Q3(a)(ii) were answered well.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.18",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "MS: -1 for power of ten error only, e.g. incorrectly converting kg to g.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.93
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     517,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q3bi",
+   "label": "3(b)(i)",
+   "q": "3",
+   "marks": 2,
+   "text": "State the principle of moments.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 334,
+     "y1": 484
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q3b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "in equilibrium / when balanced (1)",
+    "(sum of) clockwise moment(s) = (sum of) anticlockwise moment(s) (1)"
+   ],
+   "accepted": [
+    "idea that net moment is zero"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Statements seldom referred to balance or equilibrium, although a majority equated clockwise and anticlockwise moments. Some confused moments with momentum.",
+    "figure": "a majority equated clockwise and anticlockwise moments",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "no reference to equilibrium or balance"
+     },
+     {
+      "type": "misconception",
+      "text": "confusing moments with momentum"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.32P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     9,
+     25,
+     334,
+     570,
+     484
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q3bii",
+   "label": "3(b)(ii)",
+   "q": "3",
+   "marks": 3,
+   "text": "The builder is pushing down with a force of 520 N to keep the plank horizontal.\n\nCalculate distance X.\n\ndistance X = ____ m",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 484,
+     "y1": 666
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q3b-stem",
+     "use": "Diagram 2"
+    },
+    {
+     "part": "IG-PH-2P-2011-R-Q3aiii",
+     "use": "weight of the stone block"
+    }
+   ],
+   "ms": [
+    "correct expression for either moment, e.g. $1300 \\times 0.30$ OR $520 \\times X$ (1)",
+    "correct use of principle of moments, e.g. $1300 \\times 0.30 = 520 \\times X$ (1)",
+    "evaluation of distance X = 0.75 m (1)"
+   ],
+   "accepted": [
+    "ecf from (a)(iii)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Generally well done; greater success from students who wrote out each stage, which also made intermediate marks easier to award.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.32P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2011-R-Q3aiii"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     484,
+     570,
+     666
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q3biii",
+   "label": "3(b)(iii)",
+   "q": "3",
+   "marks": 1,
+   "text": "Calculate the length of the plank.\n\nlength of plank = ____ m",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 666,
+     "y1": 771
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q3b-stem",
+     "use": "The plank is uniform and pivoted at its centre."
+    },
+    {
+     "part": "IG-PH-2P-2011-R-Q3bii",
+     "use": "distance X"
+    }
+   ],
+   "ms": [
+    "length of plank = 1.5 m (1)"
+   ],
+   "accepted": [
+    "ecf from (b)(ii)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most common error was adding 0.3 m to the previous answer rather than recognising the plank is twice distance X.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "adding 0.3 m to X instead of doubling X for a pivot at the centre"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.32P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "ratio and proportion"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2011-R-Q3bii"
+    ],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.88
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     666,
+     570,
+     771
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-R-Q3biii",
+     "spec_primary": "4PH1:1.32P",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q4ai",
+   "label": "4(a)(i)",
+   "q": "4",
+   "marks": 3,
+   "text": "Describe how the student could determine the speed of sound in air using his calculated value of time taken.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 379,
+     "y1": 600
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q4-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "measure the distance between microphones (1)",
+    "suitable instrument to measure distance, e.g. ruler / tape measure (1)",
+    "use of speed = distance $\\div$ time (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many scored two marks, forgetting to include a measuring instrument in their description.",
+    "figure": "",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "omitting the measuring instrument for distance"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "apparatus diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     10,
+     25,
+     379,
+     570,
+     600
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q4aii",
+   "label": "4(a)(ii)",
+   "q": "4",
+   "marks": 1,
+   "text": "Suggest why the student does not use a stop clock in this investigation.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 600,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q4-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "idea that time will be very small / too hard to measure by a human (1)"
+   ],
+   "accepted": [
+    "idea that human reaction time is an issue"
+   ],
+   "rejected": [
+    "speed of sound is very fast / eq. (ignored)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Reaction time being problematic for such a short interval was the most common way to score. Vague answers such as 'human error' are unlikely to gain credit unless explained.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "vague 'human error' without explaining how the error arises"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Suggest",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     10,
+     25,
+     600,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q4bi",
+   "label": "4(b)(i)",
+   "q": "4",
+   "marks": 1,
+   "text": "Suggest why it is important for all the Bunsen burners to burn the same amount of gas each second.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 458,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q4b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "idea that air needs to be the same temperature at all points between the microphones (1)"
+   ],
+   "accepted": [
+    "idea that speed will change if temperature is not constant"
+   ],
+   "rejected": [
+    "'fair test' (ignored)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "More able students suggested the same temperature at all points; a very common response gaining no credit was 'fair test'.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "'fair test' with no reference to uniform air temperature"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Suggest",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "apparatus diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Experiment (speed of sound vs temperature) has no exact spec statement; used speed of sound practical 3.25P for whole of Q4.",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     11,
+     25,
+     458,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-R-Q4bi",
+     "spec_primary": "4PH1:3.25P",
+     "question_type": "experimental method",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": "control variable in speed of sound practical"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q4bii",
+   "label": "4(b)(ii)",
+   "q": "4",
+   "marks": 2,
+   "text": "The table shows the student's results.\n[[fig:Q4-fig3]]\n\n| Temperature in °C: sensor 1 | sensor 2 | sensor 3 | mean | Time in ms | Speed in m/s |\n|---|---|---|---|---|---|\n| 20.3 | 20.2 | 19.9 | 20.1 | 4.37 | 344 |\n| 29.9 | 31.3 | 30.0 | 30.4 | 4.29 | 350 |\n| 39.7 | 41.0 | 39.0 | 39.9 | 4.22 | 358 |\n| 51.0 | 50.2 | 49.3 | 50.2 | 4.15 | 362 |\n| 59.8 | 61.5 | 58.6 |  | 4.08 | 368 |\n\nCalculate the mean temperature for the last row in the table.\n\nGive your answer to a suitable number of decimal places.\n\nmean temperature = ____ °C",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 60,
+     "y1": 444
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig3",
+     "page": 12,
+     "box": [
+      43,
+      86,
+      536,
+      301
+     ],
+     "label": "table of results with columns temperature in degrees C (sensor 1, sensor 2, sensor 3, mean), time in ms and speed in m/s, five rows, mean blank in last row",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q4b-stem",
+     "use": "three temperature sensors"
+    }
+   ],
+   "ms": [
+    "correctly calculate average (1)",
+    "given to 1 decimal place (1)"
+   ],
+   "accepted": [
+    "59.97 = 1 mark; 59.96, 60 allowed for the first mark; 60.0 = 2 marks; 59.9 scores 1 mark"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most common error was an incorrect number of decimal places; students should use the table's figures as a guide to resolution. Other error: omitting sensor 1 from the average.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "average quoted to wrong number of decimal places"
+     },
+     {
+      "type": "maths",
+      "text": "neglecting to add sensor 1 value when calculating the mean"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "sig figs penalised",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between calculation and graph or data reading; marks are for computing a mean and decimal-place resolution. Table flagged as_text yes though it has a merged header; header written as one row.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     60,
+     570,
+     444
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-R-Q4bii",
+     "spec_primary": "4PH1:3.25P",
+     "question_type": "calculation",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "calculation vs experimental method (table processing)"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q4biii",
+   "label": "4(b)(iii)",
+   "q": "4",
+   "marks": 1,
+   "text": "The student plots his results and draws the line of best fit.\n\nDraw a circle around the anomalous result.\n[[fig:Q4-fig4]]",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 444,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig4",
+     "page": 12,
+     "box": [
+      177,
+      510,
+      467,
+      686
+     ],
+     "label": "graph of speed in m/s (340 to 370) against mean temperature in °C (20 to 70) on squared grid with five plotted crosses and a straight line",
+     "kind": "graph",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2011-R-Q4bii",
+     "use": "the table of results"
+    }
+   ],
+   "ms": [
+    "point at (40, 358) circled (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The majority identified the anomalous result on the graph.",
+    "figure": "The majority of students were able to identify the anomolous result on the graph",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Command word Draw (circle) but task is identifying an anomaly on a graph.",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     12,
+     25,
+     444,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q4biv",
+   "label": "4(b)(iv)",
+   "q": "4",
+   "marks": 1,
+   "text": "State how the student should deal with the anomalous result.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 60,
+     "y1": 154
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2011-R-Q4biii",
+     "use": "the anomalous result on the graph"
+    }
+   ],
+   "ms": [
+    "repeat it / discard it (1)"
+   ],
+   "accepted": [
+    "repeat experiment",
+    "condone 'ignore it'"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The majority gave a correct method of dealing with the anomalous result.",
+    "figure": "The majority of students were able to ... give a correct method of dealing with it",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2011-R-Q4biii"
+    ],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     13,
+     25,
+     60,
+     570,
+     154
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q4bv",
+   "label": "4(b)(v)",
+   "q": "4",
+   "marks": 2,
+   "text": "Explain why a line graph is the correct type of graph to display these results.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 154,
+     "y1": 305
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2011-R-Q4bii",
+     "use": "the table of results"
+    }
+   ],
+   "ms": [
+    "line graph suitable for continuous data (1)",
+    "both variables are continuous (1)"
+   ],
+   "accepted": [
+    "data is continuous"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Few gained full marks as they did not describe both variables as continuous, the crucial factor in choosing a line graph.",
+    "figure": "Few students gained full marks in Q4(b)(v)",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "not stating that both variables are continuous"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Generic graph-type knowledge; no exact spec statement, kept with experiment's statement.",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     13,
+     25,
+     154,
+     570,
+     305
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-R-Q4bv",
+     "spec_primary": "4PH1:3.25P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "vs experimental method; no spec statement on graph types"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q4bvi",
+   "label": "4(b)(vi)",
+   "q": "4",
+   "marks": 2,
+   "text": "Describe the relationship between the speed of sound in air and temperature.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 305,
+     "y1": 457
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2011-R-Q4biii",
+     "use": "the graph"
+    }
+   ],
+   "ms": [
+    "idea that speed increases as temperature increases (1)",
+    "idea of a linear relationship (1)"
+   ],
+   "accepted": [
+    "ignore positive correlation"
+   ],
+   "rejected": [
+    "mark rejected if relationship described as directly proportional"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most gained a mark with a simple pattern statement. Many wrongly believed any straight line graph shows proportionality and could not gain the second mark.",
+    "figure": "",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "any straight line graph shows direct proportionality"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between graph or data reading and explanation.",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     13,
+     25,
+     305,
+     570,
+     457
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-R-Q4bvi",
+     "spec_primary": "4PH1:3.25P",
+     "question_type": "graph or data reading",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "no direct statement; vs explanation"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q5ai",
+   "label": "5(a)(i)",
+   "q": "5",
+   "marks": 1,
+   "text": "Nuclear fusion happens in the Sun.\n\nWhich energy store of the Sun decreases during nuclear fusion?\n\nA chemical\n\nB kinetic\n\nC nuclear\n\nD thermal",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 88,
+     "y1": 256
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q5-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "C (nuclear) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "C",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.2",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 4.2 (energy stores) and 7.25 (fusion powers stars).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     88,
+     570,
+     256
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-R-Q5ai",
+     "spec_primary": "4PH1:4.2",
+     "question_type": "multiple choice",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "vs 7.24/7.25 fusion"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q5aii",
+   "label": "5(a)(ii)",
+   "q": "5",
+   "marks": 1,
+   "text": "How is energy transferred through space from the Sun to the Earth?\n\nA by heating\n\nB by radiation\n\nC electrically\n\nD mechanically",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 256,
+     "y1": 410
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q5-stem",
+     "use": "Energy is transferred from the Sun to the Earth."
+    }
+   ],
+   "ms": [
+    "B (by radiation) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "B",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "How",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     256,
+     570,
+     410
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q5bi",
+   "label": "5(b)(i)",
+   "q": "5",
+   "marks": 3,
+   "text": "The total area of the solar panels is 15 m$^2$.\n\nEach 1.0 m$^2$ of the solar panels receives 1000 J of energy per second from the Sun.\n\nShow that the total energy transferred to the solar panels in 2 hours is about 100 MJ.",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 60,
+     "y1": 289
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q5b-stem",
+     "use": "Solar panels use energy from the Sun to heat water."
+    }
+   ],
+   "ms": [
+    "evaluation of total power / conversion of hours to seconds, e.g. power = $1000 \\times 15 = 15\\,000$ OR time = $2 \\times 60 \\times 60 = 7200$ s (1)",
+    "evaluation of energy in J, e.g. $15\\,000 \\times 7200 = 108\\,000\\,000$ J (1)",
+    "evaluation of energy in MJ, e.g. $108\\,000\\,000 \\div 1\\,000\\,000 = 108$ MJ (1)"
+   ],
+   "accepted": [
+    "$\\times 3600$ seen anywhere in working"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Students must show all stages in a 'show that'; the step most often omitted was the evaluation in joules before conversion to megajoules. Some got wildly different answers without checking.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "omitting the joules stage and not checking an answer far from the given approximate value"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Show",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Energy = power x time; 4.17 relates power, energy and time.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     60,
+     570,
+     289
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q5bii",
+   "label": "5(b)(ii)",
+   "q": "5",
+   "marks": 4,
+   "text": "A mass of 1100 kg of cold water is in the solar panels at an initial temperature of 20 °C.\n\nCalculate the final temperature of this water after it has been heated by the Sun for 2 hours.\n\n[specific heat capacity of water = 4200 J/kg °C]\n\nfinal temperature = ____ °C",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 289,
+     "y1": 581
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2011-R-Q5bi",
+     "use": "energy transferred to the panels in 2 hours (about 100 MJ)"
+    }
+   ],
+   "ms": [
+    "substitution into $\\Delta Q = m \\times c \\times \\Delta T$, e.g. $100\\,000\\,000 = 1100 \\times 4200 \\times \\Delta T$ (1)",
+    "rearrangement (1)",
+    "evaluation of $\\Delta T$ = 22 °C (1)",
+    "evaluation of final temperature = 42 °C (1)"
+   ],
+   "accepted": [
+    "$\\Delta T$ 23.3, 21.6",
+    "final temperature 41.6 to 43.8 °C",
+    "ECF from incorrect $\\Delta T$"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Answered well by most, who showed all steps. Most common error was working out the final temperature from the 20 °C start; a few tried converting to kelvin.",
+    "figure": "answered well by most",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "error adding temperature rise to the 20 °C starting temperature"
+     },
+     {
+      "type": "misconception",
+      "text": "converting to kelvin unnecessarily"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.13P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2011-R-Q5bi"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Uses 100 MJ (stated in 5(b)(i)) as the energy; MS notes ECF within the part.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     289,
+     570,
+     581
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q5biii",
+   "label": "5(b)(iii)",
+   "q": "5",
+   "marks": 1,
+   "text": "Give a reason why the actual final temperature of the water will be lower than the calculated value.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 581,
+     "y1": 691
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2011-R-Q5bii",
+     "use": "calculated final temperature"
+    }
+   ],
+   "ms": [
+    "any sensible suggestion, e.g. heating process is not 100% efficient / energy also heats pipes, not all energy transferred to water / some energy transferred to the surroundings / power of Sun may change (1)"
+   ],
+   "accepted": [
+    "energy transferred to (solar) panel"
+   ],
+   "rejected": [
+    "'heat is lost' (ignored)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "An answer in terms of energy was required; the most common answers gaining no credit were about heat being lost.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "saying 'heat is lost' instead of energy transferred to surroundings"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.10",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 4.10 (unwanted energy transfer), 4.4 (efficiency) and 4.3 (conservation).",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     15,
+     25,
+     581,
+     570,
+     691
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-R-Q5biii",
+     "spec_primary": "4PH1:4.3",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "vs 4.4 efficiency / 4.10"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q6a",
+   "label": "6(a)",
+   "q": "6",
+   "marks": 3,
+   "text": "The fuel can be a solid, a liquid or a gas.\n\nDescribe the motion of particles in a solid, a liquid and a gas.\n\nsolid ____\n\nliquid ____\n\ngas ____",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 400,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q6-stem",
+     "use": "Conventional power stations burn fuel in a furnace."
+    }
+   ],
+   "ms": [
+    "(in solids) particles vibrate only (1)",
+    "(in liquids) particles slide over each other (1)",
+    "(in gases) particles move freely / randomly (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Rarely answered with a focused approach; many described arrangement not movement. 'Vibrate' for solids and 'move freely' for gases were common; few described liquids satisfactorily.",
+    "figure": "Q6(a) was rarely answered with a focused approach",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "described arrangement of particles instead of motion"
+     },
+     {
+      "type": "precise wording",
+      "text": "liquid motion given only as 'free to move'"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.10P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Hesitated between recall or definition and explanation (describe, no reasoning).",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     400,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-R-Q6a",
+     "spec_primary": "4PH1:5.10P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q6bi",
+   "label": "6(b)(i)",
+   "q": "6",
+   "marks": 3,
+   "text": "Describe how energy stored in the fuel is transferred to the water.\n\nRefer to energy stores and transfers in your answer.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 108,
+     "y1": 339
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q6b-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-2P-2011-R-Q6-stem",
+     "use": "the furnace diagram"
+    }
+   ],
+   "ms": [
+    "energy starts in a chemical store (in the fuel) (1)",
+    "energy is transferred by heating (1)",
+    "to a thermal store (in the water) (1)"
+   ],
+   "accepted": [
+    "transfer by convection / radiation",
+    "kinetic store of water",
+    "heat energy for thermal energy"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most used traditional energy names rather than stores and transfers; most scored chemical and thermal stores marks but struggled to say transfer is by heating.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "using traditional energy names instead of stores and transfers"
+     },
+     {
+      "type": "knowledge",
+      "text": "not stating transfer by heating"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.2",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     0.94,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     108,
+     570,
+     339
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q6bii",
+   "label": "6(b)(ii)",
+   "q": "6",
+   "marks": 2,
+   "text": "The temperature-time graph shows how the temperature of the water changes as it is heated in the furnace at a constant rate.\n[[fig:Q6-fig2]]\n\nExplain how the graph shows that the water changes state as it is heated.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 339,
+     "y1": 716
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q6-fig2",
+     "page": 17,
+     "box": [
+      148,
+      377,
+      519,
+      534
+     ],
+     "label": "line graph of temperature (no scale) against time (no scale) made of connected straight segments",
+     "kind": "graph",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q6b-stem",
+     "use": "The water boils and turns into steam."
+    }
+   ],
+   "ms": [
+    "horizontal line shows the change of state (can be shown on graph) (1)",
+    "(because) temperature remains constant during change of state (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Relatively few built a response scoring both marks; they failed to explicitly identify the horizontal part as the change of state, perhaps not linking 'explain' to the demand.",
+    "figure": "relatively few were able to construct a response to score both marks",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "not linking 'explain' to naming the horizontal section as change of state"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.9P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 5.9P and 5.11P (practical temperature-time graph).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     0.93,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     339,
+     570,
+     716
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-R-Q6bii",
+     "spec_primary": "4PH1:5.9P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "vs 5.8P/5.11P"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q7a",
+   "label": "7(a)",
+   "q": "7",
+   "marks": 3,
+   "text": "The SC used electromagnets to produce the strong magnetic fields.\n\nDescribe the construction of a simple electromagnet.\n\nYou may draw a diagram to support your answer.\n\n[blank space and answer lines]",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 98,
+     "y1": 545
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q7-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "coil of wire (1)",
+    "current in the wire (may be inferred from diagram) (1)",
+    "iron core (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "More able students gained full marks, often from a labelled diagram alone; common error was forgetting the soft iron core. Weakest answered in terms of a permanent magnet.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "omitting the soft iron core"
+     },
+     {
+      "type": "misconception",
+      "text": "describing a permanent magnet"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.9P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     18,
+     25,
+     98,
+     570,
+     545
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-R-Q7a",
+     "spec_primary": "4PH1:6.9P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q7b",
+   "label": "7(b)",
+   "q": "7",
+   "marks": 1,
+   "text": "The diagram shows a proton moving at velocity v in the magnetic field produced by the SC.\n[[fig:Q7-fig1]]\n\nThe direction of the magnetic field is into the page.\n\nUsing the left hand rule, determine the direction of the force acting on the proton due to the magnetic field.\n\n[answer line]",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 545,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q7-fig1",
+     "page": 18,
+     "box": [
+      235,
+      600,
+      360,
+      640
+     ],
+     "label": "circle with a horizontal arrow pointing left from it labelled v",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q7-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "down (1)"
+   ],
+   "accepted": [
+    "force arrow drawn pointing down on diagram"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Very few were able to apply the left-hand rule correctly to the context to determine the force direction on the proton.",
+    "figure": "very few students were able to apply the left-hand rule correctly",
+    "band": "under 25",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "misapplying left-hand rule to a moving charged particle (conventional current direction)"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.11P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "deduce and conclude",
+    "command_word": "Using",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Command word printed as 'determine' after 'Using the left hand rule'; used 'Using'. Hesitated between 6.11P and 6.13 (left-hand rule); also deduce and conclude vs recall.",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     18,
+     25,
+     545,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-R-Q7b",
+     "spec_primary": "4PH1:6.13",
+     "question_type": "deduce and conclude",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "6.13 names left-hand rule method vs 6.11P charged particle"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q7ci",
+   "label": "7(c)(i)",
+   "q": "7",
+   "marks": 2,
+   "text": "State what is meant by the term **half-life**.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 145,
+     "y1": 297
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q7c-stem",
+     "use": "Barium-133 has a half-life of 10.5 years."
+    }
+   ],
+   "ms": [
+    "time taken (1)",
+    "for {activity / number of (radioactive) nuclei / amount of isotope / count rate} to halve (1)"
+   ],
+   "accepted": [
+    "atoms for nuclei"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most were unable to score both marks: they recognised a time period but could not link it to decay of the isotope. Errors: halving of mass, decay of an atom/nucleus, halving of reactivity.",
+    "figure": "most students were unable to score both marks",
+    "band": "25 to 50",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "referring to halving of mass, decay of an atom or nucleus, or halving of reactivity"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.12",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     19,
+     25,
+     145,
+     570,
+     297
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q7cii",
+   "label": "7(c)(ii)",
+   "q": "7",
+   "marks": 2,
+   "text": "In 1990, the SC stopped being used at CERN, a research centre.\n\nIn 1990, the largest number of barium-133 atoms were found 40 cm deep in the concrete walls.\n\nSince 2014, members of the public have been allowed to visit the SC at CERN.\n\nExplain why the radioactive barium-133 in the concrete walls is not a risk to people visiting the SC.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 297,
+     "y1": 605
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q7c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any two from: radiation unlikely to penetrate out of walls (1)",
+    "(more than) two half-lives have passed (1)",
+    "amount of barium-133 remaining is less (than 25%) (1)",
+    "visitors exposed to radiation for very short time (1)"
+   ],
+   "accepted": [
+    "idea that activity / amount of radiation is (much) less than before"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Proved difficult; several thought the barium atoms were stopped by the wall rather than the radiation. More able students used the number of half-lives and the radiation's inability to pass through concrete.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "thinking the barium atoms, not the radiation, are stopped by the wall"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "ratio and proportion"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "text passage",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 7.13 (half-life use), 7.16 (dangers) and 7.5 (penetration).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     0.96,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     297,
+     570,
+     605
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-R-Q7cii",
+     "spec_primary": "4PH1:7.13",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "half-life reasoning vs 7.16 dangers"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q8a",
+   "label": "8(a)",
+   "q": "8",
+   "marks": 3,
+   "text": "Describe the evolution of the Universe from the Big Bang until the present day.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 84,
+     "y1": 291
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q8-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "Universe began as hot / dense point (1)",
+    "Universe has expanded since the Big Bang (1)",
+    "Universe has cooled since the Big Bang (1)"
+   ],
+   "accepted": [
+    "idea that Universe started as a single point"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most stated the Universe started as a single point then expanded; the idea that it has cooled rarely appeared.",
+    "figure": "",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "omitting that the Universe has cooled"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.13P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     20,
+     25,
+     84,
+     570,
+     291
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-R-Q8b",
+   "label": "8(b)",
+   "q": "8",
+   "marks": 4,
+   "text": "Describe the evidence that supports the Big Bang theory.\n\n[answer lines]",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 291,
+     "y1": 612
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-R-Q8-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any four from: presence of cosmic microwave background radiation (CMBR) (1)",
+    "CMBR comes from all directions / is uniform (1)",
+    "CMBR (began as gamma radiation and) wavelength increased as Universe expanded (1)",
+    "red-shift of galaxies (1)",
+    "further/faster galaxies show a greater red-shift (1)",
+    "red-shift indicates galaxies are moving away from each other (1)",
+    "relative abundance of helium / large amount of helium (1)",
+    "helium formed when Universe was hot enough to fuse protons (1)"
+   ],
+   "accepted": [
+    "CMBR",
+    "large amount of helium"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many excellent responses, the most able scoring MP1 to MP4. Weaker responses often omitted galaxies when describing red-shift, or said they move away from us rather than each other.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "red-shift not linked to galaxies, or galaxies moving away from us rather than each other"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.14P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     20,
+     25,
+     291,
+     570,
+     612
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-R-Q8b",
+     "spec_primary": "4PH1:8.14P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  }
+ ],
+ "embargo": "public",
+ "in_student_bank": true,
+ "course": "igcse",
+ "format": "bank v2 (30 Nov 2026)"
+}

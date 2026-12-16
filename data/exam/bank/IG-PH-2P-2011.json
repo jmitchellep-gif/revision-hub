@@ -1,0 +1,3523 @@
+{
+ "paper_id": "IG-PH-2P-2011",
+ "paper_total": 70,
+ "er_general": [
+  {
+   "question_type": "all",
+   "text": "Most students recalled equations and handled calculations well; the best practical descriptions came from first-hand experience. Weaker students struggled to assemble a logical description or give more than one idea."
+  },
+  {
+   "question_type": "calculation",
+   "text": "Structure multi-step calculations simply, show all working so partial credit can be given, and recall units from the specification."
+  },
+  {
+   "question_type": "extended response",
+   "text": "Practise structuring and sequencing longer written answers; follow the command word (describe versus explain)."
+  },
+  {
+   "question_type": "sketch or draw",
+   "text": "Take care with diagrams: add labels and draw accurately."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "IG-PH-2P-2011-Q1-stem",
+   "text": "This question is about liquid nitrogen.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 83,
+     "y1": 108
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.83
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     83,
+     570,
+     108
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q1b-stem",
+   "text": "A teacher uses this method to find the density of liquid nitrogen.\n\n- measure the mass of a container\n- pour liquid nitrogen into the container\n- measure the total mass of the container and the liquid nitrogen\n- read the volume of the liquid nitrogen from the scale on the side of the container",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 457,
+     "y1": 576
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     457,
+     570,
+     576
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q2-stem",
+   "text": "This question is about a demonstration to show the link between current and charge.\n\nThe diagram shows two metal plates, X and Y, with a metal ball moving between them.\n\n[[fig:Q2-fig1]]",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 59,
+     "y1": 358
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q2-fig1",
+     "page": 8,
+     "box": [
+      191,
+      118,
+      426,
+      336
+     ],
+     "label": "diagram of two vertical metal plates labelled X and Y with a metal ball on an insulating thread between them; plate Y connected to the + terminal and plate X to the - terminal of a 3 kV power supply",
+     "kind": "apparatus",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     59,
+     570,
+     358
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q2c-stem",
+   "text": "When the metal ball moves away from plate Y to plate X, a charge of $5.1 \\times 10^{-6}$ C is transferred.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 154,
+     "y1": 192
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     154,
+     570,
+     192
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q3-stem",
+   "text": "The diagram shows some of the forces acting on a large rubbish bin on wheels.\n\n[[fig:Q3-fig1]]",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 59,
+     "y1": 445
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3-fig1",
+     "page": 10,
+     "box": [
+      117,
+      108,
+      453,
+      416
+     ],
+     "label": "diagram (not to scale) of a rubbish bin tilted on its wheel on horizontal ground; vertical arrow F upwards at the top right edge; point G with downward arrow labelled weight; horizontal dimensions 37 cm (ground contact to weight line) and 98 cm (ground contact to line of F)",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.85
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     59,
+     570,
+     445
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q3b-stem",
+   "text": "The mass of the bin is 23 kg.",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 535,
+     "y1": 559
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     535,
+     570,
+     559
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q4-stem",
+   "text": "The photograph shows a solar power farm.\n\n[[fig:Q4-fig1]]",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 59,
+     "y1": 342
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig1",
+     "page": 12,
+     "box": [
+      83,
+      87,
+      486,
+      315
+     ],
+     "label": "photograph of rows of solar panels in a field with hills in the background",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     12,
+     25,
+     59,
+     570,
+     342
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q5-stem",
+   "text": "This question is about using radio waves to track an aeroplane.\n\n[[fig:Q5-fig1]]",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 59,
+     "y1": 358
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig1",
+     "page": 14,
+     "box": [
+      100,
+      97,
+      504,
+      346
+     ],
+     "label": "diagram of an aeroplane labelled 'aeroplane' at upper right and a dish aerial on a base labelled 'aerial at airport' at lower left",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.89
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     59,
+     570,
+     358
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q6-stem",
+   "text": "The Parker Solar Probe is a spacecraft that was launched in 2018 on a mission to explore the Sun.\n\nThe spacecraft is partly covered in tiles.\n\nThese tiles are filled with a solid containing small pockets of trapped air.\n\nThe outer surface of the tiles is painted white.\n\nThese tiles protect the electric circuits in the spacecraft from extreme temperatures.",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 59,
+     "y1": 194
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.98
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     59,
+     570,
+     194
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q6a-stem",
+   "text": "The diagram shows one of these tiles in cross-section.\n\n[[fig:Q6-fig1]]",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 194,
+     "y1": 363
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q6-fig1",
+     "page": 16,
+     "box": [
+      105,
+      215,
+      470,
+      345
+     ],
+     "label": "cross-section diagram of a rectangular tile with thick dark vertical edges; labels: outer surface of tile, solid containing small pockets of trapped air, inner surface of tile",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     194,
+     570,
+     363
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q7-stem",
+   "text": "Diagram 1 shows a loop of wire connected to a power supply.\n\n[[fig:Q7-fig1]]",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 59,
+     "y1": 334
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q7-fig1",
+     "page": 18,
+     "box": [
+      90,
+      90,
+      465,
+      312
+     ],
+     "label": "perspective drawing 'Diagram 1' of a loop of wire passing through a card, connected to a variable power supply with + and - terminals; labels: loop of wire, variable power supply, card",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.91
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     59,
+     570,
+     334
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q8-stem",
+   "text": "Welding is a process where pieces of metal are melted and then joined together.\n\nThe diagram shows apparatus used for welding.\n\n[[fig:Q8-fig1]]\n\nThe welding apparatus uses the transformer to decrease the voltage from 230 V.",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 70,
+     "y1": 453
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q8-fig1",
+     "page": 22,
+     "box": [
+      60,
+      128,
+      500,
+      385
+     ],
+     "label": "illustration of a welder next to a transformer box connected to a mains plug; labels: plug, transformer, input current, output current",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.88
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     70,
+     570,
+     453
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q8c-stem",
+   "text": "The table gives some information about the transformer.\n\n[[fig:Q8-fig2]]\n\n| input voltage in V | 230 |\n| --- | --- |\n| number of turns on input coil | 16 |\n| number of turns on output coil | 4 |\n| input current in A | 11 |",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 60,
+     "y1": 205
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q8-fig2",
+     "page": 23,
+     "box": [
+      79,
+      95,
+      400,
+      186
+     ],
+     "label": "table with four rows: input voltage in V, number of turns on input coil, number of turns on output coil, input current in A, each with a value",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     60,
+     570,
+     205
+    ]
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "IG-PH-2P-2011-Q1ai",
+   "label": "1(a)(i)",
+   "q": "1",
+   "marks": 2,
+   "text": "The diagram shows the arrangement of particles in solid nitrogen.\n\nDraw the arrangement of particles in liquid nitrogen.\n\n[[fig:Q1a-fig1]]",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 108,
+     "y1": 362
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1a-fig1",
+     "page": 4,
+     "box": [
+      98,
+      170,
+      528,
+      350
+     ],
+     "label": "two empty and part-filled square boxes: left box labelled 'solid' with rows of touching circles along the bottom, right box labelled 'liquid' empty",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q1-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "particles with larger spaces between them, maximum space in body or surface one particle from the diagram on left (1)",
+    "particles in less regular structure (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most candidates know solids differ from fluids but liquid versus gas is less clear. Best answers showed a less ordered structure without large gaps or highly uneven surfaces.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Liquid drawn with large gaps between particles or a highly uneven surface, like a gas."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.10P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     108,
+     570,
+     362
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q1aii",
+   "label": "1(a)(ii)",
+   "q": "1",
+   "marks": 1,
+   "text": "Describe the motion of the particles in liquid nitrogen.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 362,
+     "y1": 457
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q1-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "particles {slide / move / flow} past each other (1)"
+   ],
+   "accepted": [
+    "ignore 'more freely'"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.10P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     362,
+     570,
+     457
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q1bi",
+   "label": "1(b)(i)",
+   "q": "1",
+   "marks": 1,
+   "text": "Give a safety precaution the teacher should take when pouring the liquid nitrogen.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 576,
+     "y1": 671
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q1b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "safety goggles / gauntlets / gloves / not splashing / equivalent (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Item 1(b) was answered much more successfully by the majority of candidates.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Density practical method (5.4); safety mark.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     576,
+     570,
+     671
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-Q1bi",
+     "spec_primary": "4PH1:5.4",
+     "question_type": "experimental method",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-Q1bii",
+   "label": "1(b)(ii)",
+   "q": "1",
+   "marks": 1,
+   "text": "State the name of the apparatus that the teacher should use to measure the mass of the container.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 671,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q1b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "balance (1)"
+   ],
+   "accepted": [
+    "scales (condone)"
+   ],
+   "rejected": [
+    "meter(s)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates remembered that 'scale' or 'meter' is insufficient for any instrument.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Giving 'scale' or 'meter' instead of a named instrument."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     671,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q1biii",
+   "label": "1(b)(iii)",
+   "q": "1",
+   "marks": 1,
+   "text": "The table shows the teacher's results.\n\n[[fig:Q1b-fig1]]\n\n| mass of container in g | 75 |\n| --- | --- |\n| mass of container + liquid nitrogen in g | 149 |\n| volume of liquid nitrogen in cm$^3$ | 88 |\n\nCalculate the mass of liquid nitrogen in the container.\n\nmass = ____ g",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 60,
+     "y1": 272
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1b-fig1",
+     "page": 5,
+     "box": [
+      98,
+      86,
+      379,
+      154
+     ],
+     "label": "table of teacher's results with three rows: mass of container in g, mass of container + liquid nitrogen in g, volume of liquid nitrogen in cm3, each with a value",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q1b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "74 (g) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The mass of liquid nitrogen was calculated well.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.3",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Mass subtraction as first step of density calculation; kept with 5.3.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.96
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     60,
+     570,
+     272
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q1biv",
+   "label": "1(b)(iv)",
+   "q": "1",
+   "marks": 1,
+   "text": "State the formula linking density, mass and volume.",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 272,
+     "y1": 358
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "density = mass / volume (1)"
+   ],
+   "accepted": [
+    "any accepted letters for density, mass or volume",
+    "d or rho for density"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.3",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     272,
+     570,
+     358
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q1bv",
+   "label": "1(b)(v)",
+   "q": "1",
+   "marks": 3,
+   "text": "Calculate the density of the liquid nitrogen.\n\nGive a suitable unit.\n\ndensity = ____ unit = ____",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 358,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2011-Q1biii",
+     "use": "the table of results and the mass found"
+    }
+   ],
+   "ms": [
+    "substitution: density = 74 / 88 (ECF for incorrect mass) (1)",
+    "evaluation: 0.84 (to 2 sf; allow 0.8409090...) (1)",
+    "matching unit: g/cm3 (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Density was calculated well. Candidates introduced an unnecessary hurdle by giving the density in units other than the supplied g or cm3.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Converting to units other than g/cm3 or kg/m3 introduced errors."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.3",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "unit required",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2011-Q1biii"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Correct answer 0.84 g/cm3.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     358,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q1c",
+   "label": "1(c)",
+   "q": "1",
+   "marks": 3,
+   "text": "Over time, the liquid nitrogen warms up and changes state from a liquid into a gas.\n\nDescribe the changes to the arrangement and motion of particles when the liquid nitrogen changes state.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 60,
+     "y1": 306
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q1-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "(particles) far apart / much further apart (1)",
+    "particles move with (much) higher speed / have higher kinetic energy (1)",
+    "move (more) randomly (1)"
+   ],
+   "accepted": [
+    "KE for kinetic energy"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates did well, often remembering at least two of the three core ideas.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.10P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "5.9P (liquid to gas) considered; marks reward arrangement and motion so 5.10P.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     60,
+     570,
+     306
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q2a",
+   "label": "2(a)",
+   "q": "2",
+   "marks": 2,
+   "text": "The two metal plates have no charge before the power supply is connected.\n\nWhen plate Y is connected to the positive terminal of the power supply, the plate becomes positively charged.\n\nExplain how plate Y gains a positive charge.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 358,
+     "y1": 570
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "plate loses negatively charged particles (1)",
+    "(loses) electrons (1)",
+    "'plate loses electrons' scores 2 marks"
+   ],
+   "accepted": [],
+   "rejected": [
+    "response that infers positive electrons"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Nearly all candidates identified that metal objects become positive by loss of electrons. It is still a common misconception that positive electrons move in circuits.",
+    "figure": "",
+    "band": "over 75",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Positive electrons move in electrical circuits."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.24P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     358,
+     570,
+     570
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q2bi",
+   "label": "2(b)(i)",
+   "q": "2",
+   "marks": 2,
+   "text": "The metal ball becomes positively charged when it touches plate Y.\n\nThe metal ball then moves away from plate Y towards plate X.\n\nExplain why the metal ball moves away from plate Y.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 570,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "plate and ball have same (sign) charge (1)",
+    "(so there is a) repulsive force on the ball (from that plate) (1)"
+   ],
+   "accepted": [
+    "attractive force from other plate / 'like charges repel' / 'plate X is negative and opposite charges attract' for 2 marks"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Item 2(b) was equally well answered by most candidates.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     570,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-Q2bi",
+     "spec_primary": "4PH1:2.25P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-Q2bii",
+   "label": "2(b)(ii)",
+   "q": "2",
+   "marks": 1,
+   "text": "Give a reason why the ball is made of metal.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 60,
+     "y1": 154
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "metal is a conductor (1)"
+   ],
+   "accepted": [
+    "it conducts"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.22P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     60,
+     570,
+     154
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q2ci",
+   "label": "2(c)(i)",
+   "q": "2",
+   "marks": 1,
+   "text": "State the formula linking charge transferred, current and time taken.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 192,
+     "y1": 302
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q2c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "charge (transferred) = current x time (1)"
+   ],
+   "accepted": [
+    "standard symbols and rearrangements e.g. I = Q / t"
+   ],
+   "rejected": [
+    "C or c for current"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Item 2(c) was answered very well, provided the candidate remembered the formula.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.15",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     192,
+     570,
+     302
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q2cii",
+   "label": "2(c)(ii)",
+   "q": "2",
+   "marks": 2,
+   "text": "Calculate the current if the metal ball takes 0.45 seconds to travel from plate Y to plate X.\n\ncurrent = ____ A",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 302,
+     "y1": 522
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q2c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "substitution and rearrangement: current = 5.1 x 10^-6 / 0.45 (1)",
+    "evaluation: 1.1 x 10^-5 (A) (allow 1.1(3) x 10^-5; allow factor of 2 either way; POT error scores -1) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Item 2(c) was answered very well.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.15",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     302,
+     570,
+     522
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q2ciii",
+   "label": "2(c)(iii)",
+   "q": "2",
+   "marks": 1,
+   "text": "Suggest why the current increases if the voltage of the power supply is increased.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 522,
+     "y1": 673
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q2-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-2P-2011-Q2c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any ONE of: larger charge transfer (per trip); ball gains more kinetic energy; more trips per second (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "V = IR argument (ignored)"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Significantly more challenging; only correct from those who linked the question's charge and current link to the increased voltage. References to Ohm's law gained no credit.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Using Ohm's law instead of charge transferred per unit time."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.14",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Suggest",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "2.14 (current is rate of flow of charge) vs 2.15; chose 2.14.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     522,
+     570,
+     673
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-Q2ciii",
+     "spec_primary": "4PH1:2.14",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "2.15 alternative"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-Q2civ",
+   "label": "2(c)(iv)",
+   "q": "2",
+   "marks": 1,
+   "text": "Give the name of the apparatus that can be used to measure current.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 673,
+     "y1": 770
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "ammeter (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Very nearly all candidates correctly identified the ammeter.",
+    "figure": "",
+    "band": "over 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.9",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "No direct spec statement for ammeter; 2.9 (investigate current-voltage) closest, 2.1 units alternative.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     673,
+     570,
+     770
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-Q2civ",
+     "spec_primary": "4PH1:2.9",
+     "question_type": "recall or definition",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "no exact statement"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-Q3a",
+   "label": "3(a)",
+   "q": "3",
+   "marks": 1,
+   "text": "The weight of the bin acts through point G.\n\nGive the name of point G.",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 445,
+     "y1": 535
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q3-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "centre of gravity (1)"
+   ],
+   "accepted": [
+    "centre of mass"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Virtually all candidates correctly identified point G as centre of mass or centre of gravity.",
+    "figure": "",
+    "band": "over 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.31P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     445,
+     570,
+     535
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q3bi",
+   "label": "3(b)(i)",
+   "q": "3",
+   "marks": 1,
+   "text": "What is the weight of the bin?\n\nA 23 kg\n\nB 230 kg\n\nC 230 N\n\nD 23 000 N",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 559,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q3b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "C (230 N) (1)",
+    "A is the mass of the bin; B has the incorrect unit for force; D: mass converted to grams before multiplying by g"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "C",
+   "er": {
+    "comment": "The common mass versus weight misconception persists, with significant numbers giving the weight in kilograms.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Confusing mass and weight; giving weight in kg."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.18",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "What",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     559,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q3bii",
+   "label": "3(b)(ii)",
+   "q": "3",
+   "marks": 1,
+   "text": "State the principle of moments.",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 60,
+     "y1": 154
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "(in equilibrium) sum of clockwise moments = sum of anticlockwise moments (1)"
+   ],
+   "accepted": [
+    "clockwise moment = anticlockwise moment (condone)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The majority of candidates correctly stated the principle of moments.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.32P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     60,
+     570,
+     154
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-Q3bii",
+     "spec_primary": "4PH1:1.32P",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-Q3biii",
+   "label": "3(b)(iii)",
+   "q": "3",
+   "marks": 4,
+   "text": "A person applies force F to the bin to keep it stationary.\n\nCalculate the magnitude of force F.\n\nmagnitude of force F = ____ N",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 154,
+     "y1": 456
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q3-stem",
+     "use": "the diagram with distances 37 cm and 98 cm"
+    },
+    {
+     "part": "IG-PH-2P-2011-Q3bi",
+     "use": "weight of the bin = 230 N"
+    }
+   ],
+   "ms": [
+    "calculation of moment of weight or expression for moment of F (ignore POT) (1)",
+    "equating moments (1)",
+    "rearrangement for F (1)",
+    "correct evaluation of F: 87 N (allow 86.8, 86.84, 86.83...) (1)",
+    "e.g. 230 x 0.37 = 0.98 x F"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The pivot was labelled clearly, so candidates should identify the relevant distances and hence the correct moments.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.32P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2011-Q3bi"
+    ],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Conversion cm to m has no own mark (ignore POT for MP1).",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.93
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     154,
+     570,
+     456
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q3biv",
+   "label": "3(b)(iv)",
+   "q": "3",
+   "marks": 2,
+   "text": "State the magnitude and direction of the force applied to the person by the bin.\n\nmagnitude = ____ N\n\ndirection = ____",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 456,
+     "y1": 591
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q3-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-2P-2011-Q3biii",
+     "use": "the magnitude of force F"
+    }
+   ],
+   "ms": [
+    "magnitude = candidate's answer for (iii) (expect 87 N) (1)",
+    "direction: downward(s) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Tested Newton's third law; the magnitude was the most commonly correct part.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.29P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2011-Q3biii"
+    ],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Question type: recall vs explanation; chose explanation (short answer, state).",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     456,
+     570,
+     591
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-Q3biv",
+     "spec_primary": "4PH1:1.29P",
+     "question_type": "recall or definition",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "third law; answer carried from (iii)"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-Q4a",
+   "label": "4(a)",
+   "q": "4",
+   "marks": 4,
+   "text": "Discuss the advantages and disadvantages of using solar power rather than fossil fuels to generate electricity.",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 342,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q4-stem",
+     "use": "the photograph (context only)"
+    }
+   ],
+   "ms": [
+    "any FOUR from:",
+    "advantages: no carbon (dioxide) emissions (1)",
+    "no contribution to global warming / greenhouse effect / acid rain (1)",
+    "is renewable (1)",
+    "low maintenance / no moving parts (1)",
+    "disadvantages: needs a favourable climate (1)",
+    "needs long days / does not work at night (1)",
+    "needs a lot of space (1)",
+    "cannot respond to rapid changes in demand (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "unnamed 'greenhouse gases'",
+    "start-up costs",
+    "using land for other economic purposes"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Mark scheme concentrates on the physics reasons; start-up costs and alternative land use were ignored; basic unqualified ideas about the Sun gained little credit. Most took care to compare or structure responses.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Arguments about cost or land use credited nothing."
+     },
+     {
+      "type": "precise wording",
+      "text": "Basic or unqualified ideas about the Sun gained little credit."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.19P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Discuss",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "photo",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Type: 4 marks, no asterisk, so explanation; could be extended response.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     342,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-Q4a",
+     "spec_primary": "4PH1:4.19P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-Q4b",
+   "label": "4(b)",
+   "q": "4",
+   "marks": 2,
+   "text": "Solar panels produce direct current (d.c.).\n\nThe National Grid in many countries operates on alternating current (a.c.).\n\nDescribe the difference between direct current (d.c.) and alternating current (a.c.).",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 60,
+     "y1": 260
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "d.c. travels in one direction only (1)",
+    "a.c. changes direction frequently / continuously (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates continue to improve their descriptions of a.c. and d.c.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     60,
+     570,
+     260
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q5a",
+   "label": "5(a)",
+   "q": "5",
+   "marks": 3,
+   "text": "Radio waves are emitted from an aerial at an airport, and are then reflected back to the aerial from an aeroplane.\n\nThe time taken between emitting the radio waves and receiving the waves back at the aerial is 1.9 milliseconds.\n\nShow that the aeroplane is approximately 300 km away from the aerial.\n\n[speed of radio waves = $3.0 \\times 10^{5}$ km/s]",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 358,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q5-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "use / substitution of distance = average speed x time (1)",
+    "total distance travelled = 2 x distance to plane (allow idea that time required is half of total time) (1)",
+    "evaluation of distance to at least 2 s.f. (1)",
+    "e.g. 1.9 x 10^-3 x 3.0 x 10^5 = 570 km; 570 / 2 = 285 km"
+   ],
+   "accepted": [],
+   "rejected": [
+    "use of v = f lambda"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Answered accurately and clearly by the majority of candidates, many showing working in a presentable fashion.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.7",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Show",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "3.7 (relationships in EM wave contexts) vs 1.4 (speed = distance/time) vs 3.12 (radio uses); chose 3.7.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     0.96,
+     0.98
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     358,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-Q5a",
+     "spec_primary": "4PH1:1.4",
+     "question_type": "calculation",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "3.7 alternative"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-Q5b",
+   "label": "5(b)",
+   "q": "5",
+   "marks": 3,
+   "text": "As the aeroplane travels away from the airport, it sends a signal to the airport using radio waves with a wavelength of 1.2 m.\n\nWhen the signal is received at the airport, the wavelength is $1.1 \\times 10^{-6}$ m longer than when it is emitted by the aeroplane.\n\nCalculate the speed of the aeroplane using the formula\n\n$\\dfrac{\\text{change of wavelength}}{\\text{wavelength}} = \\dfrac{\\text{speed of aeroplane}}{\\text{speed of radio wave}}$\n\n[speed of radio waves = $3.0 \\times 10^{8}$ m/s]\n\nspeed of aeroplane = ____ m/s",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 60,
+     "y1": 437
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q5-stem",
+     "use": "context only"
+    }
+   ],
+   "ms": [
+    "substitution into given equation: 1.1 x 10^-6 / 1.2 = v / 3 x 10^8 (1)",
+    "rearrangement (1)",
+    "evaluation: 280 (m/s) (allow 275; -1 POT error; allow ecf from wrong change in wavelength; condone premature rounding) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Less successfully answered, partly due to the standard form. Common misconception: confusing the change in wavelength with the actual wavelength. Others used the km/s speed from 5(a).",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Used the change in wavelength as the actual wavelength."
+     },
+     {
+      "type": "exam technique",
+      "text": "Used speed of radio waves in km/s from 5(a) instead of the m/s value given."
+     },
+     {
+      "type": "maths",
+      "text": "Difficulty handling standard form."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.16P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Doppler equation (8.16P) rather than 3.8 (qualitative).",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     0.97,
+     0.95
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     60,
+     570,
+     437
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q6ai",
+   "label": "6(a)(i)",
+   "q": "6",
+   "marks": 2,
+   "text": "Explain why the outer surface of the tile is painted white.",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 363,
+     "y1": 514
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q6-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-2P-2011-Q6a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "reference to reflection or absorption (ignore reference to emission) (1)",
+    "white is a good reflector / poor absorber (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates have improved in knowing which heat transfer processes are relevant; identifying radiation in 6(a)(i) often led to all four marks for 6(a).",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.8",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     363,
+     570,
+     514
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-Q6ai",
+     "spec_primary": "4PH1:4.8",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-Q6aii",
+   "label": "6(a)(ii)",
+   "q": "6",
+   "marks": 2,
+   "text": "Explain how the small pockets of trapped air help to reduce thermal energy transfer from the outer surface to the inner surface of the tile.",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 514,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q6-stem",
+     "use": "whole"
+    },
+    {
+     "block": "IG-PH-2P-2011-Q6a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any TWO from: air is a (good) insulator / poor conductor (1)",
+    "reduction in convection (1)",
+    "idea that trapped air cannot circulate (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Conduction and convection are appropriate to discuss in 6(a)(ii); candidates who got both parts right often scored all four marks.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.10",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "4.10 vs 4.6 (conduction/convection); chose 4.10.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     514,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-Q6aii",
+     "spec_primary": "4PH1:4.10",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "4.6/4.7 alternative"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-Q6b",
+   "label": "6(b)",
+   "q": "6",
+   "marks": 4,
+   "text": "The electric circuits inside the spacecraft are cooled by 4.5 kg of water.\n\nThe initial temperature of the water is 35 $^{\\circ}$C.\n\nThe thermal store of the water increases by 210 kJ.\n\nCalculate the final temperature of the water.\n\n[specific heat capacity of water = 4200 J/kg $^{\\circ}$C]\n\nfinal temperature = ____ $^{\\circ}$C",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 60,
+     "y1": 411
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q6-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "substitution into given equation (energy = m c delta T) (1)",
+    "rearrangement (1)",
+    "evaluation of temperature change: 11 (C) (1)",
+    "evaluation of final temperature: 46 (C) (ecf incorrect temperature change) (1)",
+    "accept 35 (C) for 3 marks if supported with working showing a temperature change of 11 x 10^-3 C"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Multi-step calculation. Successful candidates calculated the temperature change then added it to 35 C. Using (T - 35) directly often gave slips, e.g. final temperature below initial. Ignoring kJ to J cost a single mark.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Algebraic or arithmetic slips when expressing change as (T - 35)."
+     },
+     {
+      "type": "maths",
+      "text": "Failure to convert kJ to J."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.13P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     60,
+     570,
+     411
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q7a",
+   "label": "7(a)",
+   "q": "7",
+   "marks": 3,
+   "text": "Describe how to find the shape of the magnetic field produced by the loop of wire.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 334,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q7-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "EITHER: plotting compass (1)",
+    "multiple compasses or repeated use of single compass (1)",
+    "joining up of dots / idea of compasses forming continuous line(s) (1)",
+    "OR: iron filings (1)",
+    "sprinkled (1)",
+    "card tapped (1)",
+    "all marks can be awarded for a correctly labelled diagram"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Mostly excellent responses from the overarching majority; most candidates have seen or performed the investigation named in the specification.",
+    "figure": "",
+    "band": "over 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "6.6 practical (plotting compass / iron filings) vs 6.10P (field patterns); method is the practical so 6.6.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     334,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-Q7a",
+     "spec_primary": "4PH1:6.10P",
+     "question_type": "experimental method",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "6.6 alternative"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-Q7b",
+   "label": "7(b)",
+   "q": "7",
+   "marks": 4,
+   "text": "Diagram 2 shows the view from above the card with two cross-sections of the loop of wire.\n\n[[fig:Q7-fig2]]\n\nOn diagram 2, draw the magnetic field produced by the two cross-sections of the loop of wire.",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 60,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q7-fig2",
+     "page": 19,
+     "box": [
+      94,
+      100,
+      501,
+      480
+     ],
+     "label": "'Diagram 2': key showing symbols for current out of page (dot in circle) and current into page (cross in circle), above a large empty rectangle containing a dot-in-circle on the left and a cross-in-circle on the right",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q7-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "one field line passing through middle from top to bottom (1)",
+    "circular / elliptical field lines around wires (1)",
+    "field line spacing increasing further from wires (1)",
+    "arrows correct direction (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Challenging. Close to the wire field lines are approximately circular; between the two sections a single straight line runs bottom to top; the field weakens further from the wires.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Not showing a single straight line between the wires; field line spacing not widening away from wires."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.10P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     60,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q7ci",
+   "label": "7(c)(i)",
+   "q": "7",
+   "marks": 1,
+   "text": "These diagrams show the magnetic field acting on a cross-section of wire when the current in the wire is out of the page.\n\n[[fig:Q7-fig3]]\n\nWhich diagram shows the correct direction of the force acting on the cross-section of wire due to the magnetic field?\n\nA\n\nB\n\nC\n\nD",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 60,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q7-fig3",
+     "page": 20,
+     "box": [
+      115,
+      135,
+      480,
+      400
+     ],
+     "label": "four labelled diagrams A to D, each showing a dot-in-circle cross-section of wire with an arrow labelled 'force' and an arrow labelled 'magnetic field'",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q7-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "A (1)",
+    "B is not right as the force cannot be generated by the left hand rule",
+    "C and D are not right as the force cannot be parallel to the magnetic field"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "A",
+   "er": {
+    "comment": "Item 7(c) tested Fleming's left hand rule.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     60,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q7cii",
+   "label": "7(c)(ii)",
+   "q": "7",
+   "marks": 2,
+   "text": "The magnetic field acting on the cross-section of wire is produced by the current in the other side of the loop of wire.\n\nExplain why there is no effect on the direction of the force on the cross-section of wire when the direction of the current in the loop is reversed.",
+   "loc": [
+    {
+     "page": 21,
+     "y0": 60,
+     "y1": 320
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q7-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-2P-2011-Q7b",
+     "use": "field directions around the two wires"
+    }
+   ],
+   "ms": [
+    "current (in one wire) and field (from other wire) both reversed (1)",
+    "the two effects cancel (so no change) (1)",
+    "allow relevant reference to (F)LHR"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Poorly answered in general, with most responses repeating the question. The crucial point is that both current direction and field direction are reversed.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "command word",
+      "text": "Restating that there is no effect on the force instead of explaining."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.14",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     21,
+     25,
+     60,
+     570,
+     320
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q8a",
+   "label": "8(a)",
+   "q": "8",
+   "marks": 1,
+   "text": "State the name of this type of transformer.",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 453,
+     "y1": 519
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q8-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "step-down (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "A very high proportion of candidates correctly identified the step-down transformer.",
+    "figure": "",
+    "band": "over 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.18P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "6.17P alternative.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     453,
+     570,
+     519
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q8b",
+   "label": "8(b)",
+   "q": "8",
+   "marks": 1,
+   "text": "State the formula linking the turns ratio, the input voltage and the output voltage for a transformer.",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 519,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "input (primary) voltage / output (secondary) voltage = primary turns / secondary turns (1)",
+    "allow V for voltage; n, N, t or T for turns; subscripts i/o, p/s or 1/2"
+   ],
+   "accepted": [],
+   "rejected": [
+    "responses using the term 'turns ratio'"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Formula should be quoted as in the specification or as a correct rearrangement. Responses with the term 'turns ratio' were rejected.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Writing 'turns ratio' in the formula instead of the turns numbers."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.19P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     519,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2011-Q8ci",
+   "label": "8(c)(i)",
+   "q": "8",
+   "marks": 5,
+   "text": "Use information from the table to calculate the output current of the transformer.\n\nAssume that the transformer is 100% efficient.\n\ncurrent = ____ A",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 205,
+     "y1": 531
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q8c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "substitution into correct turns ratio equation (1)",
+    "rearrangement to find Vs (1)",
+    "substitution into VpIp = VsIs (ecf from incorrect Vs) (1)",
+    "rearrangement to give Is (1)",
+    "evaluation: 44 (A) (1)",
+    "e.g. 230 / Vs = 16 / 4; Vs = 57.5 V; 230 x 11 = 57.5 x Is"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Another challenging multi-stage calculation. A large fraction obtained Vs = 57.5 V but could go no further; the power equation was required and an incorrect Vs could still earn credit.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "knowledge",
+      "text": "Did not use input power = output power after finding output voltage."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.20P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation",
+     "ratio and proportion"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "6.19P (2 marks) vs 6.20P (3 marks); chose 6.20P by most marks.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     205,
+     570,
+     531
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2011-Q8ci",
+     "spec_primary": "4PH1:6.20P",
+     "question_type": "calculation",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "6.19P alternative; 3 of 5 marks power equation"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2011-Q8cii",
+   "label": "8(c)(ii)",
+   "q": "8",
+   "marks": 1,
+   "text": "A fuse is installed in the plug which supplies the input current.\n\nWhich fuse should be used in this plug?\n\nA 3 A\n\nB 5 A\n\nC 10 A\n\nD 13 A",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 531,
+     "y1": 721
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2011-Q8c-stem",
+     "use": "input current of 11 A"
+    }
+   ],
+   "ms": [
+    "D (1)",
+    "A, B and C are all rated below the nominal current of the input coil so would blow instantly"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "D",
+   "er": {
+    "comment": "The choice of the appropriate fuse was trivial to most candidates.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.4",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     531,
+     570,
+     721
+    ]
+   ]
+  }
+ ],
+ "embargo": "public",
+ "in_student_bank": true,
+ "course": "igcse",
+ "format": "bank v2 (30 Nov 2026)"
+}

@@ -1,0 +1,3057 @@
+{
+ "paper_id": "IG-PH-2P-2301",
+ "paper_total": 70,
+ "er_general": [
+  {
+   "question_type": "all",
+   "text": "Most students recalled equations and calculated well. Weaker students struggled to build a logical description or give more than one idea. Show all working, especially with prefixes and standard form."
+  },
+  {
+   "question_type": "extended response",
+   "text": "Best practical descriptions came from first-hand experience. Practise structuring longer answers, follow the command word, and use the marks as a guide to the detail needed."
+  },
+  {
+   "question_type": "calculation",
+   "text": "Errors were mainly unit conversions (g to kg, years to seconds, milli-prefix) and standard form; signposting working helps credit partly correct answers."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "IG-PH-2P-2301-Q2-stem",
+   "text": "The photograph shows an ice cube placed on a metal tile.\n\nThe solid ice cube melts to become liquid water.\n\n[[fig:Q2-fig1]]",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 59,
+     "y1": 359
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q2-fig1",
+     "page": 4,
+     "box": [
+      169,
+      128,
+      423,
+      338
+     ],
+     "label": "photograph of an ice cube on a square metal tile with printed labels: ice cube, water, metal tile",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.95
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     59,
+     570,
+     359
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q3-stem",
+   "text": "Kori Nuclear Power Plant in South Korea is one of the world's largest nuclear fission power stations.\n\n[[fig:Q3-fig1]]",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 59,
+     "y1": 342
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3-fig1",
+     "page": 6,
+     "box": [
+      124,
+      102,
+      471,
+      297
+     ],
+     "label": "photograph of a power station complex beside the sea",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-11-30"
+   },
+   "box": [
+    [
+     6,
+     25,
+     59,
+     570,
+     342
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q3c-stem",
+   "text": "Kori has a maximum power output of $7.49 \\times 10^{9}$ W.",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 59,
+     "y1": 83
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-11-30"
+   },
+   "box": [
+    [
+     7,
+     25,
+     59,
+     570,
+     83
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q4-stem",
+   "text": "A squash ball is made of rubber and used to play a game called squash.\n\n[[fig:Q4-fig1]]\n\nA student observes that the squash ball bounces higher after its temperature increases.\n\nThe student designs an investigation to see how the temperature of the ball affects the maximum height after it bounces.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 59,
+     "y1": 301
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig1",
+     "page": 8,
+     "box": [
+      249,
+      87,
+      346,
+      193
+     ],
+     "label": "photograph of a black rubber ball",
+     "kind": "photo",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.9
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     59,
+     570,
+     301
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q5-stem",
+   "text": "Diagram 1 shows a wooden plank balanced horizontally on two supports, A and B.\n\nA block is suspended from the plank between the supports by a cable of negligible weight.\n\n[[fig:Q5-fig1]]",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 59,
+     "y1": 368
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig1",
+     "page": 10,
+     "box": [
+      83,
+      140,
+      512,
+      321
+     ],
+     "label": "Diagram 1: horizontal plank on supports A and B with a block hanging on a cable; printed labels: force F (upward arrow at B), plank, cable, block; distances 25 cm (A to cable) and 55 cm (cable to B)",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     59,
+     570,
+     368
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q5a-stem",
+   "text": "The weight of the block is 260 N.",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 368,
+     "y1": 392
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     368,
+     570,
+     392
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q5b-stem",
+   "text": "Diagram 2 shows the block and the cable connecting the block to the plank.\n\n[[fig:Q5-fig2]]",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 60,
+     "y1": 609
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig2",
+     "page": 12,
+     "box": [
+      198,
+      88,
+      397,
+      396
+     ],
+     "label": "Diagram 2: square block with a cable attached at the top; printed labels: cable, block, point X marked inside the block",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     60,
+     570,
+     609
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q6a-stem",
+   "text": "This question is about magnetic fields.\n\nA student positions a thick wire vertically through the centre of a horizontal card.\n\nThe student then passes a constant current through the wire in the downward direction, as shown in diagram 1.\n\n[[fig:Q6-fig1]]",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 59,
+     "y1": 520
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q6-fig1",
+     "page": 14,
+     "box": [
+      147,
+      188,
+      448,
+      477
+     ],
+     "label": "Diagram 1: vertical wire with downward arrows passing through the centre of a horizontal card drawn in perspective",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.97
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     59,
+     570,
+     520
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q7-stem",
+   "text": "A student uses this method to investigate the speed of sound in air.\n\n- set up an oscilloscope to detect and display a sound wave\n- use a computer and a speaker to produce a sound of known wavelength\n- use the oscilloscope to determine the frequency of the sound wave\n- use a formula to calculate the speed of sound",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 59,
+     "y1": 184
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.97
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     59,
+     570,
+     184
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q7b-stem",
+   "text": "The diagram shows the oscilloscope screen and the oscilloscope settings.\n\n[[fig:Q7-fig1]]\n\nOscilloscope settings\n\ny direction: 1 square = 5 mV\n\nx direction: 1 square = 0.5 ms",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 268,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q7-fig1",
+     "page": 16,
+     "box": [
+      103,
+      297,
+      547,
+      580
+     ],
+     "label": "oscilloscope screen grid showing a continuous wave trace, with a settings box: y direction 1 square = 5 mV, x direction 1 square = 0.5 ms",
+     "kind": "grid",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-11-30"
+   },
+   "box": [
+    [
+     16,
+     25,
+     268,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q8-stem",
+   "text": "A binary star system has two nearby stars, which orbit each other in a circular path around a common centre of gravity.\n\n[[fig:Q8-fig1]]",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 59,
+     "y1": 226
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q8-fig1",
+     "page": 18,
+     "box": [
+      75,
+      114,
+      520,
+      199
+     ],
+     "label": "diagram of two stars of different sizes on a dashed elliptical path with a cross marked common centre of gravity; labels: star, star",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.95
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     59,
+     570,
+     226
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q8a-stem",
+   "text": "In an eclipsing binary system, one star passes behind the other star in its orbit. This causes a decrease in the light intensity of the binary star system when viewed from Earth.\n\nThe graph shows how the light intensity of the binary star system changes with time.\n\n[[fig:Q8-fig2]]",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 226,
+     "y1": 563
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q8-fig2",
+     "page": 18,
+     "box": [
+      124,
+      321,
+      467,
+      512
+     ],
+     "label": "graph of light intensity (no scale on axis) against time in years from 0 to 60, on a grid, with a trace that has repeated dips",
+     "kind": "graph",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.84
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     226,
+     570,
+     563
+    ]
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "IG-PH-2P-2301-Q1",
+   "label": "1",
+   "q": "1",
+   "marks": 5,
+   "text": "The photograph shows a person using a roll of plastic wrapping to cover a plate of food.\n\nThe plastic wrapping sticks to the plate due to electrostatic charges.\n\n[[fig:Q1-fig1]]\n\nThe passage explains why the plastic wrapping sticks to the plate.\n\nUse words from the box to complete the passage.\n\nEach word may be used once, more than once, or not at all.\n\n[[fig:Q1-fig2]]\n| attract | electrons | negative | neutral |\n|---|---|---|---|\n| neutrons | positive | protons | repel |\n\nThe person pulls a layer of plastic wrapping from the roll.\n\nForces between the layers of wrapping transfer particles called ____ from one layer to another layer.\n\nThe layer gaining these particles acquires a ____ charge.\n\nThe layer losing these particles acquires a ____ charge.\n\nThe negatively charged layer of wrapping repels ____ in the plate, leaving a positive charge in the plate where it touches the plastic wrapping.\n\nThe wrapping and plate ____ due to them having opposite charges.",
+   "loc": [
+    {
+     "page": 3,
+     "y0": 88,
+     "y1": 661
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1-fig1",
+     "page": 3,
+     "box": [
+      205,
+      154,
+      391,
+      278
+     ],
+     "label": "photograph of a hand pulling clear plastic wrap from a roll over a plate of food",
+     "kind": "photo",
+     "as_text": "no"
+    },
+    {
+     "id": "Q1-fig2",
+     "page": 3,
+     "box": [
+      115,
+      396,
+      480,
+      442
+     ],
+     "label": "boxed list of eight words in two rows of four",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "needs": [],
+   "ms": [
+    "electrons (1)",
+    "negative (1)",
+    "positive (1)",
+    "electrons (1)",
+    "attract (1)"
+   ],
+   "accepted": [
+    "recognisable spellings"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many scored well; those who did not mostly got the charge on the electron wrong.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Charge on the electron given incorrectly (negative/positive swapped)."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.24P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Use",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Completion of passage from word box; marks 1 per blank.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.96
+    ]
+   },
+   "box": [
+    [
+     3,
+     25,
+     88,
+     570,
+     661
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q2a",
+   "label": "2(a)",
+   "q": "2",
+   "marks": 3,
+   "text": "Compare the arrangement of particles in a solid with the arrangement of particles in a liquid.\n\nYou may draw a diagram to help your answer.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 359,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q2-stem",
+     "use": "the solid ice cube melts to become liquid water"
+    }
+   ],
+   "ms": [
+    "particles in a solid have a regular arrangement (1)",
+    "particles in a liquid have an irregular arrangement (1)",
+    "particles in both are closely packed (1)",
+    "ignore references to motion; all marks can be given from clear, titled diagrams"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Answers in words or diagrams: a liquid should be clearly more random than a solid, and with no large gaps between particles.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Not making clear there are no large gaps between particles in a liquid."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.10P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Compare",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     359,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q2b",
+   "label": "2(b)",
+   "q": "2",
+   "marks": 2,
+   "text": "Describe the difference in the movement of particles in a solid compared with the movement of particles in a liquid.",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 60,
+     "y1": 285
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q2-stem",
+     "use": "the solid ice cube melts to become liquid water"
+    }
+   ],
+   "ms": [
+    "particles vibrate (about fixed positions) in a solid (1)",
+    "idea that particles move around in a liquid, e.g. slide over each other / flow (1)"
+   ],
+   "accepted": [
+    "particles slide over each other",
+    "particles flow"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates generally expressed themselves more clearly on the difference in motion than on arrangement.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.10P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     60,
+     570,
+     285
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q2c",
+   "label": "2(c)",
+   "q": "2",
+   "marks": 3,
+   "text": "After the ice cube has melted, the liquid water increases in temperature.\n\nThe water has a mass of 16 g and a specific heat capacity of 4200 J/kg °C.\n\nCalculate the energy transferred to the liquid water as it increases in temperature from 3 °C to 21 °C.\n\nenergy transferred = ____ J",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 285,
+     "y1": 528
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "evaluation of temperature change (1)",
+    "substitution into $\\Delta Q = m \\times c \\times \\Delta T$ (1)",
+    "evaluation (1)",
+    "e.g. $\\Delta T = 21 - 3 = 18$ °C; $\\Delta Q = 0.016 \\times 4200 \\times 18$; $\\Delta Q = 1200$ J",
+    "-1 for power of ten error; allow ecf from incorrect $\\Delta T$ or use of 3, 21 or 24",
+    "200 or 201.6 scores 2; 1400 or 1411 scores 2; 1600 or 1613 scores 2"
+   ],
+   "accepted": [
+    "1210",
+    "1209.6",
+    "1209"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Completed successfully, with only minor errors in converting grams to kilograms or in the temperature difference; both treated as errors carried forward.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Mass not converted from g to kg."
+     },
+     {
+      "type": "maths",
+      "text": "Incorrect temperature difference."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.13P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "ECF within the part (temperature change).",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     285,
+     570,
+     528
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q3a",
+   "label": "3(a)",
+   "q": "3",
+   "marks": 1,
+   "text": "The reactors at Kori use nuclear fission to generate electricity.\n\nThe products released during nuclear fission have high energy in their kinetic store.\n\nGive a product of nuclear fission.",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 342,
+     "y1": 474
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q3-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "daughter nuclei / named nuclei e.g. krypton or barium / neutron(s) (1)"
+   ],
+   "accepted": [
+    "condone nucleus",
+    "gamma (radiation)"
+   ],
+   "rejected": [
+    "daughter cells",
+    "uranium",
+    "ignore atom"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many selected a correct product such as named isotopes, gamma rays or neutrons. No credit for naming the fuel, uranium.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Naming uranium (the fuel) as a product."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.19",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     342,
+     570,
+     474
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q3b",
+   "label": "3(b)",
+   "q": "3",
+   "marks": 2,
+   "text": "Give two disadvantages of using nuclear fission to generate electricity.\n\n1 ____\n\n2 ____",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 474,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "any two from:",
+    "radioactive waste (1)",
+    "uranium is radioactive; allow radiation can cause cancer / mutate cells or DNA; accept long term storage argument (1)",
+    "non-renewable (1)",
+    "risk of nuclear accident / equivalent; allow named event e.g. Chernobyl, Fukushima (1)",
+    "higher setup / decommissioning cost; ignore unqualified 'high cost' (1)"
+   ],
+   "accepted": [
+    "radiation can cause cancer",
+    "long term storage",
+    "Chernobyl",
+    "Fukushima"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most scored one mark for radioactive products; significantly fewer said why that is a problem. Non-renewable and higher commissioning costs were credited; many omitted the cost point.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Stating radioactive products without saying why that is a problem."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.19P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     474,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q3ci",
+   "label": "3(c)(i)",
+   "q": "3",
+   "marks": 1,
+   "text": "State what is meant by the term **power**.",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 83,
+     "y1": 210
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q3c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "rate of energy transfer / doing work (1)",
+    "allow energy transferred per unit time / per second"
+   ],
+   "accepted": [
+    "energy transferred per unit time",
+    "energy transferred per second"
+   ],
+   "rejected": [
+    "energy transferred in a unit time",
+    "P = current x voltage"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Power is the rate of energy transfer, not a specific formula containing it such as electrical power.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Giving an electrical power formula instead of the definition."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.16",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     83,
+     570,
+     210
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-Q3ci",
+     "spec_primary": "4PH1:4.16",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-Q3cii",
+   "label": "3(c)(ii)",
+   "q": "3",
+   "marks": 3,
+   "text": "Calculate the minimum time taken for Kori to transfer $6.47 \\times 10^{14}$ J of energy.\n\nminimum time = ____ s",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 210,
+     "y1": 392
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q3c-stem",
+     "use": "maximum power output of 7.49 x 10^9 W"
+    }
+   ],
+   "ms": [
+    "substitution into $P = W / t$ (1)",
+    "rearrangement (1)",
+    "evaluation (1)",
+    "e.g. $7.49 \\times 10^{9} = 6.47 \\times 10^{14} / t$; $t = 6.47 \\times 10^{14} / 7.49 \\times 10^{9}$; $t = 86\\,400$ s",
+    "-1 for power of ten error"
+   ],
+   "accepted": [
+    "86000",
+    "86382",
+    "86381.8"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The calculation was performed well, notwithstanding errors with standard form.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Errors handling standard form."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-11-30"
+   },
+   "box": [
+    [
+     7,
+     25,
+     210,
+     570,
+     392
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q4a",
+   "label": "4(a)",
+   "q": "4",
+   "marks": 2,
+   "text": "State the independent and dependent variables in the student's investigation.\n\nindependent variable ____\n\ndependent variable ____",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 301,
+     "y1": 447
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q4-stem",
+     "use": "The student designs an investigation to see how the temperature of the ball affects the maximum height after it bounces."
+    }
+   ],
+   "ms": [
+    "IV = temperature (of ball); condone T (1)",
+    "DV = height (of bounce); allow vertical distance; condone h (1)"
+   ],
+   "accepted": [
+    "vertical distance",
+    "T",
+    "h"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.24",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "No spec statement covers bounce height vs temperature of a rubber ball; 1.24 (elastic behaviour) chosen as closest. Alternatives 4.2 or 5.8P. Same choice applied to Q4 parts.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     301,
+     570,
+     447
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-Q4a",
+     "spec_primary": "4PH1:4.2",
+     "question_type": "experimental method",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "squash ball bounce not in spec; nearest energy stores"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-Q4b",
+   "label": "4(b)",
+   "q": "4",
+   "marks": 2,
+   "text": "The diagram shows the ball at its maximum height after it bounces.\n\nDetermine the distance the ball moves from the floor to its maximum height.\n\nAssume the ball does not change shape when it bounces.\n[1 cm on diagram = 4 cm in laboratory]\n\n[[fig:Q4-fig2]]\n\ndistance = ____ cm",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 447,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig2",
+     "page": 8,
+     "box": [
+      158,
+      540,
+      440,
+      752
+     ],
+     "label": "diagram with a circle labelled squash ball above a horizontal line labelled floor, with blank space between them",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "needs": [],
+   "ms": [
+    "measurement from floor to bottom of ball; accept range 6.1 to 6.3 cm (1)",
+    "correct use of scale; accept range 24.4 to 25.2 cm (1)",
+    "e.g. 6.2 cm; distance = 6.2 x 4 = 24.8 cm",
+    "ECF candidate's value for measurement",
+    "25.6 to 30.0 cm scores 1 mark"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.24",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Determine",
+    "maths_skill": [
+     "ratio and proportion"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "Measure from scale diagram then apply scale; no spec statement fits (see Q4a). ECF within the part.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     447,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-Q4b",
+     "spec_primary": "4PH1:4.2",
+     "question_type": "graph or data reading",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "scale measurement; no clear spec statement"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-Q4c",
+   "label": "4(c)",
+   "q": "4",
+   "marks": 6,
+   "text": "Design a method that the student could use to investigate how the temperature of the ball affects the maximum height after it bounces.\n\nYour answer should include details of\n\n- apparatus needed\n- measurements required\n- control variables\n\nYou may draw a diagram to support your answer.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 60,
+     "y1": 770
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q4-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "six marks as distributed; marks can be awarded if clear from a diagram",
+    "apparatus (2 marks max.): MP1 ruler / tape measure (1); MP2 idea of water bath (and thermometer); allow heated beaker and water with thermometer (1); reject heating the ball directly with a Bunsen burner",
+    "measurements (2 marks max.): MP3 range of temperatures, must be clear different temperatures are tested (1); MP4 height of the ball's (first) bounce (1); MP5 height measured at eye level; allow reduce parallax error; allow phone/video camera AND freeze frame or ruler in shot (1); MP6 repeats taken at each temperature and mean found (1)",
+    "control variables (2 marks max.): MP7 height ball is dropped from (1); MP8 surface the ball bounces on (1); MP9 condition of drop, i.e. non-human dropping mechanism or checking ball dropped from rest (1); MP10 idea of using multiple copies of the same ball (1)"
+   ],
+   "accepted": [
+    "iron or steel"
+   ],
+   "rejected": [
+    "heating the ball directly with a Bunsen burner"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most remembered a ruler or equivalent for bounce height and a thermometer or water bath for temperature. Higher marks came from detail on control variables such as drop height and avoiding force on the ball.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "Omitting control variables such as drop height and release method."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.24",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Design",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "Point-based (not levels) but 6 marks: chose experimental method over extended response; no spec statement fits (see Q4a). MS accepted note 'iron or steel' not applicable; iron filings belong to Q6.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     60,
+     570,
+     770
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-Q4c",
+     "spec_primary": "4PH1:4.2",
+     "question_type": "experimental method",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "squash ball bounce not in spec; nearest energy stores"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-Q5ai",
+   "label": "5(a)(i)",
+   "q": "5",
+   "marks": 1,
+   "text": "State the formula linking moment, force and perpendicular distance from the pivot.",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 392,
+     "y1": 505
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "moment = force x (perpendicular) distance (1)",
+    "allow standard symbols and rearrangements; allow d or s for distance; condone m, M for moment"
+   ],
+   "accepted": [
+    "standard symbols",
+    "rearrangements"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates remembered the formula for moment well.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.30P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     392,
+     570,
+     505
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q5aii",
+   "label": "5(a)(ii)",
+   "q": "5",
+   "marks": 3,
+   "text": "By taking moments about support A, calculate force F.\n\nAssume the weight of the plank is negligible.\n\nforce F = ____ N",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 505,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q5-stem",
+     "use": "Diagram 1 with distances 25 cm and 55 cm"
+    },
+    {
+     "block": "IG-PH-2P-2301-Q5a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "correct calculation of or substitution for moment of block's weight (1)",
+    "use of principle of moments; stated or implied (1)",
+    "evaluation of force F (1)",
+    "e.g. moment of weight = 260 x 0.25 = 65 Nm (allow 6500 N cm); 65 = F x 0.80; F = 81 N (allow 81.25 N)",
+    "118(.2) N scores 2",
+    "POT -1"
+   ],
+   "accepted": [
+    "81.25",
+    "6500 N cm"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many correctly calculated the clockwise moment. The main error was the distance of F from A: most used 55 cm rather than 80 cm. Others took moments about the block.",
+    "figure": "Most candidates used the distance of 55 cm, rather than the correct distance of 80 cm.",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Using 55 cm instead of 80 cm as the distance of F from the pivot A."
+     },
+     {
+      "type": "misconception",
+      "text": "Taking moments about the position of the block."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.32P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "ER figure band is a loose mapping of 'most used 55 cm' (a wrong-answer proportion, not a full-marks proportion); band set to partial-like info; treat with care.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     505,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q5aiii",
+   "label": "5(a)(iii)",
+   "q": "5",
+   "marks": 3,
+   "text": "Explain what will happen to the magnitude of force F if the block is moved towards support B.",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 60,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q5-stem",
+     "use": "Diagram 1"
+    },
+    {
+     "block": "IG-PH-2P-2301-Q5a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "force F increases (1)",
+    "with any two from: distance from support A increases / distance from support B decreases (1); clockwise moment / moment of weight increases (1); anti-clockwise moment / moment of force F increases (to keep balance) (1)",
+    "ignore 'moves closer to B'"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Clarity of language mattered: candidates had to state which distance was changing (block from A increasing, or from B decreasing) and the effect on the relevant moment, which stay equal.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Unclear which distance or moment was changing."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.33P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 1.33P (upward forces on beam vary with position of load) and 1.32P (principle of moments); chose 1.33P as the more specific later statement.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     60,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-Q5aiii",
+     "spec_primary": "4PH1:1.32P",
+     "question_type": "explanation",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": "",
+     "spec_primary_raw": "4PH1:1.32"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-Q5bi",
+   "label": "5(b)(i)",
+   "q": "5",
+   "marks": 2,
+   "text": "The centre of gravity of the block is located at point X.\n\nDraw an arrow on diagram 2 to show the weight of the block.",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 609,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q5b-stem",
+     "use": "Diagram 2 with point X"
+    }
+   ],
+   "ms": [
+    "one vertical downwards arrow drawn; ignore label (1)",
+    "arrow starts at centre of gravity (1)",
+    "dependent on first mark"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates recognised the arrow should be vertically downwards. The arrow normally starts at the centre of mass; a small amount of tolerance was given.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Arrow not starting at the centre of gravity; inaccurate or unlabelled diagrams."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.31P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     609,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q5bii",
+   "label": "5(b)(ii)",
+   "q": "5",
+   "marks": 2,
+   "text": "The block also experiences a force due to the tension in the cable.\n\nExplain why the block remains stationary when it is supported by this tension force.",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 60,
+     "y1": 309
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q5b-stem",
+     "use": "the block and the cable"
+    },
+    {
+     "part": "IG-PH-2P-2301-Q5bi",
+     "use": "the weight of the block"
+    }
+   ],
+   "ms": [
+    "any two from:",
+    "tension force is upwards (1)",
+    "tension force is same magnitude as weight / equivalent (1)",
+    "idea of no resultant force / acceleration (1)",
+    "allow forces balance; allow forces cancel out"
+   ],
+   "accepted": [
+    "forces balance",
+    "forces cancel out"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Attempted poorly in general. Some said tension and weight are equal, but few explained clearly that they act in opposite directions.",
+    "figure": "few explained clearly that those forces are in opposite directions",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Not stating that tension and weight act in opposite directions."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.15",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Balanced forces / zero resultant: 1.15 chosen over 1.11 (effects of forces) and 1.14.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     60,
+     570,
+     309
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-Q5bii",
+     "spec_primary": "4PH1:1.15",
+     "question_type": "explanation",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "alt 1.11 effects of forces"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-Q5biii",
+   "label": "5(b)(iii)",
+   "q": "5",
+   "marks": 2,
+   "text": "Explain why the forces acting on the block are **not** an example of Newton's third law of motion.",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 309,
+     "y1": 532
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2301-Q5bii",
+     "use": "the weight and tension forces on the block"
+    }
+   ],
+   "ms": [
+    "any two from:",
+    "forces are acting on the same body (1)",
+    "idea that forces are not the same type / origin (1)",
+    "correct example of a Newton's third law pair, e.g. weight of block is balanced by gravitational force of block on Earth (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Attempted poorly. The two forces act on the same object. Many thought Newton's third law did not apply because the object is stationary; it concerns the interaction between two objects.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Believing Newton's third law does not apply to a stationary object."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.29P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.93
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     309,
+     570,
+     532
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q6ai",
+   "label": "6(a)(i)",
+   "q": "6",
+   "marks": 3,
+   "text": "On diagram 1, draw the shape and direction of the magnetic field produced by the current in the wire.",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 520,
+     "y1": 577
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q6a-stem",
+     "use": "Diagram 1 and the downward current"
+    }
+   ],
+   "ms": [
+    "single circle centred on the wire and parallel to the plane of the card; allow gap where circle crosses wire; circles need not stay within the card (1)",
+    "at least two concentric circles in the same plane; DOP by eye; ignore spacing (1)",
+    "clockwise direction arrow marked on at least one line; reject if contradicting arrows (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "contradicting arrows"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Some tolerance on the exact shape of the circular field lines because of the three-dimensional aspect of the response.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Inaccurate diagrams and missing direction arrows."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.10P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     520,
+     570,
+     577
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q6aii",
+   "label": "6(a)(ii)",
+   "q": "6",
+   "marks": 2,
+   "text": "Describe a method the student could use to show the shape of the magnetic field produced by the current in the wire.",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 577,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q6a-stem",
+     "use": "the wire through the card"
+    }
+   ],
+   "ms": [
+    "EITHER: MP1 iron filings (used); allow iron powder, steel dust (1); MP2 tap card / equivalent (1)",
+    "OR: MP1 (plotting) compass (used); allow magnetometer (1); MP2 multiple compasses used / compass moved to new position (1)",
+    "ignore references to magnets or other current-carrying wires",
+    "condone correct use of right-hand grip rule for 1 mark if no other mark scored"
+   ],
+   "accepted": [
+    "iron powder",
+    "steel dust",
+    "magnetometer"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates did well with the method, whether using multiple plotting compasses, one compass moved around, or iron filings and tapping the card.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.10P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "6.10P vs 6.6 (practical on bar magnet fields); chose 6.10P because the field is of a wire.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     577,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-Q6aii",
+     "spec_primary": "4PH1:6.8",
+     "question_type": "experimental method",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": "alt 6.10P field pattern"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-Q6b",
+   "label": "6(b)",
+   "q": "6",
+   "marks": 3,
+   "text": "The student then removes the card and sets up a second wire next to the first wire, as shown in diagram 2.\n\n[[fig:Q6-fig2]]\n\nThe current in both wires is in the downward direction.\n\nThe student observes that the wires move towards each other.\n\nExplain why the wires move towards each other.",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 60,
+     "y1": 680
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q6-fig2",
+     "page": 15,
+     "box": [
+      215,
+      98,
+      400,
+      380
+     ],
+     "label": "Diagram 2: two parallel vertical lines with downward arrows, labelled first wire and second wire",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "needs": [],
+   "ms": [
+    "any three from:",
+    "MP1 (both) wire(s) have magnetic fields around them (1)",
+    "MP2 each wire has a current in a magnetic field; reject opposite charge; allow 'fields interact' (1)",
+    "MP3 each wire experiences a force; allow 'wires attract each other' (1)",
+    "MP4 forces are same size but in opposite directions (1)",
+    "OR MP1 RH grip rule relates current and field for one wire; MP2 LH rule relates field from one wire, current in other wire and force on second wire; MP3 combination gives force on second wire towards first (1 each)",
+    "ignore references to poles; allow reference to Newton III"
+   ],
+   "accepted": [
+    "fields interact",
+    "wires attract each other"
+   ],
+   "rejected": [
+    "opposite charge"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Some excellent attempts in an unfamiliar context. Most gained credit for realising both wires produce a magnetic field and that these interact to apply a force.",
+    "figure": "Most candidates gained some credit for realising that both wires were producing a magnetic field",
+    "band": "partial only",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.12",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "6.12 (force on current-carrying wire in a field) vs 6.8 (current produces a field); chose 6.12 as the route to the force.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     60,
+     570,
+     680
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-Q6b",
+     "spec_primary": "4PH1:6.12",
+     "question_type": "explanation",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "alt 6.14"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-Q7a",
+   "label": "7(a)",
+   "q": "7",
+   "marks": 1,
+   "text": "Give the name of the equipment that should be connected to the oscilloscope to detect the sound wave.",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 184,
+     "y1": 268
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q7-stem",
+     "use": "set up an oscilloscope to detect and display a sound wave"
+    }
+   ],
+   "ms": [
+    "microphone (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Be familiar with the names of standard apparatus used in different branches of physics.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.26P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     184,
+     570,
+     268
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q7bi",
+   "label": "7(b)(i)",
+   "q": "7",
+   "marks": 4,
+   "text": "Determine the frequency of the sound wave.\n\nfrequency = ____ Hz",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 60,
+     "y1": 300
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q7b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "determination of number of squares for 1 period by finding average period from whole diagram (1)",
+    "correct use of timebase of 0.5 ms seen; ignore units (1)",
+    "evaluation of time period; ignore PoT (1)",
+    "evaluation of frequency; ecf candidate's time period; apply PoT here (1)",
+    "e.g. 1 period = 8 squares / 5 = 1.6 squares; period = 1.6 x 0.5 x 10^-3 = 8.0 x 10^-4 s; frequency = 1/8.0 x 10^-4 = 1250 Hz",
+    "time period between 1.5 and 1.59 squares giving frequency 1260 to 1333 Hz scores 3 marks max"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Finding the period from an oscilloscope trace is a named practical (3.27P); many correct responses, others with a power of ten error from missing the milli-prefix. Explicitly stating the frequency helped later.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Power of ten error from missing the milli-prefix in the timebase."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.27P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Determine",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "graph or data reading vs calculation; marks mostly reading period then converting. ECF within the part.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     60,
+     570,
+     300
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-Q7bi",
+     "spec_primary": "4PH1:3.27P",
+     "question_type": "calculation",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "alt 3.26P / 3.6 f=1/T; alt type graph or data reading"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-Q7bii",
+   "label": "7(b)(ii)",
+   "q": "7",
+   "marks": 3,
+   "text": "The wavelength of the sound wave is 27 cm.\n\nCalculate the speed of sound.\n\nspeed of sound = ____ m/s",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 300,
+     "y1": 508
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2301-Q7bi",
+     "use": "the frequency of the sound wave"
+    }
+   ],
+   "ms": [
+    "use of speed = frequency x wavelength; seen or implied (1)",
+    "dimensionally correct substitution; allow ecf from (b)(i) (1)",
+    "evaluation (1)",
+    "e.g. speed = 1250 x 0.27 = 340 m/s (allow 337.5)",
+    "-1 for POT error"
+   ],
+   "accepted": [
+    "337.5"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "If a frequency was calculated in (b)(i) it was invariably used correctly here.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2301-Q7bi"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "3.5 chosen over 3.25P since the marks reward v = f x wavelength.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     300,
+     570,
+     508
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2301-Q7biii",
+   "label": "7(b)(iii)",
+   "q": "7",
+   "marks": 2,
+   "text": "Describe how the oscilloscope could be adjusted to show fewer wave cycles on the screen.",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 508,
+     "y1": 731
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q7b-stem",
+     "use": "the oscilloscope screen and settings"
+    }
+   ],
+   "ms": [
+    "idea of adjusting timebase; however described (1)",
+    "idea of decreasing timebase / equivalent; DOP (1)",
+    "ignore reference to y-axis"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many wrongly said the sound wave should be changed. A reasonable fraction identified the x-scale or timebase, but many thought increasing time per division gives fewer cycles when the reverse is true.",
+    "figure": "A reasonable fraction of candidates realised this was to do with the x-scale or 'timebase'",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Changing the sound wave rather than the oscilloscope setting."
+     },
+     {
+      "type": "misconception",
+      "text": "Thinking that increasing time per division gives fewer cycles."
+     },
+     {
+      "type": "command word",
+      "text": "Misreading what was to be adjusted."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.26P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 3.26P and 3.27P (oscilloscope practical); and between experimental method and explanation.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     508,
+     570,
+     731
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-Q7biii",
+     "spec_primary": "4PH1:3.26P",
+     "question_type": "experimental method",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-Q8ai",
+   "label": "8(a)(i)",
+   "q": "8",
+   "marks": 1,
+   "text": "Suggest why the decreases in light intensity are not all the same.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 563,
+     "y1": 689
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q8a-stem",
+     "use": "the graph of light intensity against time"
+    }
+   ],
+   "ms": [
+    "idea that stars are not the same size / mass / brightness / (absolute) magnitude / luminosity / temperature / depends on which star is in front (1)",
+    "ignore 'same intensity'"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Generally correct provided candidates inferred a difference in the two stars, not the changing distance of the stars from Earth.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Referring to the changing distance of the stars from Earth."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.11P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Suggest",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "low",
+    "unsure": true
+   },
+   "notes": "Closest statements 8.11P (brightness/magnitude) or 8.7/8.8 (star classification); chose 8.11P.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     563,
+     570,
+     689
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-Q8ai",
+     "spec_primary": "4PH1:8.11P",
+     "question_type": "explanation",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "eclipsing binaries not in spec"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-Q8aii",
+   "label": "8(a)(ii)",
+   "q": "8",
+   "marks": 1,
+   "text": "Use the graph to determine the time period of the binary star system.\n\ntime period = ____ years",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 689,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2301-Q8a-stem",
+     "use": "the graph of light intensity against time"
+    }
+   ],
+   "ms": [
+    "any answer that rounds to 31 (years) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many did not recognise the period was 31 years; the most popular wrong answer was 60 years, the whole time axis, so they had not recognised how the period of this waveform was defined.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Giving 60 years (length of the time axis) as the period."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Determine",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     689,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-Q8aii",
+     "spec_primary": "4PH1:8.6",
+     "question_type": "graph or data reading",
+     "unsure": true,
+     "sampled_as": "random",
+     "note": "time period read off graph; spec nearest 8.6"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-Q8aiii",
+   "label": "8(a)(iii)",
+   "q": "8",
+   "marks": 4,
+   "text": "One of the stars in this binary system has an orbital speed of 19 km/s.\n\nCalculate the orbital radius of this star.\n\norbital radius = ____ km",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 60,
+     "y1": 339
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2301-Q8aii",
+     "use": "the time period of the binary star system"
+    }
+   ],
+   "ms": [
+    "conversion from years to seconds; allow conversion from km/s to km/year (1)",
+    "substitution (1)",
+    "rearrangement (1)",
+    "evaluation (1)",
+    "e.g. 31 years = 9.78 x 10^8 s; 19 = 2 pi x radius / 9.78 x 10^8; radius = 19 x 9.78 x 10^8 / 2 pi = 3.0 x 10^9 km",
+    "allow ecf from (a)(ii); allow 2 956 255 958 km; 94 km scores 3 marks max (no unit conversion)"
+   ],
+   "accepted": [
+    "2956255958"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "If an answer to (a)(ii) was given, the calculation usually went well, barring omission of the conversion from years to seconds.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Omitting conversion from years to seconds."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2301-Q8aii"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.95
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     60,
+     570,
+     339
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-Q8aiii",
+     "spec_primary": "4PH1:8.6",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2301-Q8b",
+   "label": "8(b)",
+   "q": "8",
+   "marks": 3,
+   "text": "A different binary star system is in a distant galaxy.\n\nWhen observed from the Earth, light from this galaxy has a longer wavelength than the wavelength of the light when it is emitted from the galaxy.\n\nExplain why this gives evidence for the Big Bang theory.",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 339,
+     "y1": 694
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "any three from:",
+    "MP1 light (from galaxy) has been red-shifted (1)",
+    "MP2 {binary system / galaxy} is moving away (from Earth) (1)",
+    "MP3 universe is expanding; allow Hubble's law, i.e. speed and distance directly proportional (1)",
+    "MP4 (therefore) universe must have been at a single point some time in the past (1)",
+    "ignore CMBR; ignore references to any other galaxy"
+   ],
+   "accepted": [
+    "Hubble's law"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Better candidates explained how evidence supports the theory rather than just quoting it: larger red-shifts at larger distances imply larger recessional speeds, hence expansion from a single point rather than from Earth.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "extended writing structure",
+      "text": "Quoting the evidence rather than building a logical argument to the Big Bang."
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.18P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 8.14P (evidence for Big Bang), 8.17P and 8.18P; chose 8.18P because marks reward linking red-shift to expansion.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     339,
+     570,
+     694
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2301-Q8b",
+     "spec_primary": "4PH1:8.18P",
+     "question_type": "explanation",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "alt 8.14P"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  }
+ ],
+ "embargo": "public",
+ "in_student_bank": true,
+ "course": "igcse",
+ "format": "bank v2 (30 Nov 2026)"
+}

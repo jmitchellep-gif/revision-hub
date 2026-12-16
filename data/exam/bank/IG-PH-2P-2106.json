@@ -1,0 +1,3077 @@
+{
+ "paper_id": "IG-PH-2P-2106",
+ "paper_total": 70,
+ "er_general": [],
+ "blocks": [
+  {
+   "id": "IG-PH-2P-2106-Q1a-stem",
+   "text": "This is an incomplete Hertzsprung-Russell diagram.\n[[fig:Q1-fig1]]",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 88,
+     "y1": 348
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1-fig1",
+     "page": 4,
+     "box": [
+      95,
+      112,
+      500,
+      335
+     ],
+     "label": "incomplete Hertzsprung-Russell diagram: axes labelled Absolute magnitude (vertical) and Temperature (horizontal), with one shaded curved band",
+     "kind": "graph",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.83
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     88,
+     570,
+     348
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q1b-stem",
+   "text": "The Sun emits various parts of the electromagnetic spectrum.",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 60,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     60,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q2-stem",
+   "text": "Two students investigate the speed of sound.\n\nStudent A has a device that makes a loud sound.\n\nStudent B has a stopwatch.\n\nA sound wave travels from student A to the wall and is reflected back to student B.\n[[fig:Q2-fig1]]",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 59,
+     "y1": 306
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q2-fig1",
+     "page": 6,
+     "box": [
+      101,
+      160,
+      494,
+      277
+     ],
+     "label": "diagram marked 'not to scale' showing student A, student B and a wall, with arrows labelled 210 metres (from A to the wall) and 120 metres (from A to B)",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.97
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     59,
+     570,
+     306
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q3-stem",
+   "text": "The diagram shows part of a radio antenna.\n\nThe plastic tube protects the radio antenna from bad weather.\n\nDust particles carried by the wind rub against the plastic tube.\n\nAfter some time, the dust particles cause the tube to become positively charged.\n[[fig:Q3-fig1]]",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 59,
+     "y1": 580
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3-fig1",
+     "page": 8,
+     "box": [
+      179,
+      158,
+      388,
+      565
+     ],
+     "label": "diagram of a plastic tube around an antenna, mounted on a metal mast, with a wire attached to Earth; parts labelled plastic tube, antenna, metal mast and wire attached to Earth",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.89
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     59,
+     570,
+     580
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q4a-stem",
+   "text": "A student investigates a sound wave with a frequency of 25 000 Hz.",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.89
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q5-stem",
+   "text": "The diagram shows some of the apparatus a student uses to investigate the effect of heating a solid substance.\n[[fig:Q5-fig1]]",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 59,
+     "y1": 327
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig1",
+     "page": 15,
+     "box": [
+      150,
+      102,
+      396,
+      309
+     ],
+     "label": "apparatus diagram: beaker containing a solid substance with an electrical heater and thermometer, lid, insulating material, and a 12 V supply connected to the heater; parts labelled",
+     "kind": "apparatus",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     15,
+     25,
+     59,
+     570,
+     327
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q5b-stem",
+   "text": "The student continues to heat the substance, keeping the power of the heater constant.\n\nThe graph shows how the temperature of the substance changes with time.\n[[fig:Q5-fig2]]",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 60,
+     "y1": 498
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5-fig2",
+     "page": 16,
+     "box": [
+      75,
+      113,
+      540,
+      480
+     ],
+     "label": "line graph on grid: Temperature in degrees C (0 to 50 shown on vertical axis) against Time (no scale, horizontal axis)",
+     "kind": "graph",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     60,
+     570,
+     498
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q6-stem",
+   "text": "This is a question about a nuclear fusion power station.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.88
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q6b-stem",
+   "text": "The diagram shows how a fusion power station could supply the National Grid in the future.\n[[fig:Q6-fig1]]",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 291,
+     "y1": 549
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q6-fig1",
+     "page": 18,
+     "box": [
+      143,
+      350,
+      440,
+      533
+     ],
+     "label": "diagram of a fusion power station labelled 28 kA, 21 kV, a step-up transformer and a pylon labelled 330 kV",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.88
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     291,
+     570,
+     549
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q7-stem",
+   "text": "The diagram shows two blocks at rest on a table, viewed from above.\n\nA spring is attached to the large block.\n\nThe small block is attached by a piece of string to a fixed point on the table.\n\nA student pushes the two blocks together so that the spring is compressed.\n[[fig:Q7-fig1]]",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 59,
+     "y1": 559
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q7-fig1",
+     "page": 20,
+     "box": [
+      76,
+      160,
+      519,
+      542
+     ],
+     "label": "plan view of a table showing a large block labelled mass 75 g, a spring, a small block labelled mass 17 g, and a fixed point joined to the small block by a string",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.97
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     59,
+     570,
+     559
+    ]
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "IG-PH-2P-2106-Q1ai",
+   "label": "1(a)(i)",
+   "q": "1",
+   "marks": 1,
+   "text": "Which of these is in the shaded area of the diagram?\n\nA black holes\n\nB main sequence stars\n\nC neutron stars\n\nD protostars",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 348,
+     "y1": 490
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q1a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "B main sequence stars (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "B",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.12P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     348,
+     570,
+     490
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q1aii",
+   "label": "1(a)(ii)",
+   "q": "1",
+   "marks": 1,
+   "text": "On the diagram, draw the area to show the position of white dwarf stars.\n\nLabel this area WD.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 490,
+     "y1": 552
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q1a-stem",
+     "use": "the Hertzsprung-Russell diagram"
+    }
+   ],
+   "ms": [
+    "bottom left area of the HR diagram (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "unlabelled scores 0"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.12P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     490,
+     570,
+     552
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q1aiii",
+   "label": "1(a)(iii)",
+   "q": "1",
+   "marks": 1,
+   "text": "On the diagram, draw the area to show the position of red giant stars.\n\nLabel this area RG.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 552,
+     "y1": 614
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q1a-stem",
+     "use": "the Hertzsprung-Russell diagram"
+    }
+   ],
+   "ms": [
+    "top right hand area of HR diagram (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "unlabelled scores 0"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.12P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.93
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     552,
+     570,
+     614
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q1aiv",
+   "label": "1(a)(iv)",
+   "q": "1",
+   "marks": 2,
+   "text": "State what is meant by the term **absolute magnitude**.",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 614,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "a measure of brightness/luminosity (1)",
+    "idea that a star would be at a standard distance (10 parsecs/32(.6) light years) (1)"
+   ],
+   "accepted": [
+    "power"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.11P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Ignore lack of or incorrect value for distance.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     614,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q1bi",
+   "label": "1(b)(i)",
+   "q": "1",
+   "marks": 1,
+   "text": "Which part of the electromagnetic spectrum causes damage to human surface skin cells?\n\nA microwaves\n\nB radio waves\n\nC ultraviolet\n\nD visible light",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 84,
+     "y1": 238
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q1b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "C ultraviolet (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "C",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     84,
+     570,
+     238
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q1bii",
+   "label": "1(b)(ii)",
+   "q": "1",
+   "marks": 1,
+   "text": "Which of these increases the risk of damage to human surface skin cells?\n\nA sunbathing\n\nB using protective sun cream\n\nC very cloudy weather\n\nD wearing sunglasses",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 238,
+     "y1": 373
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q1b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "A sunbathing (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "A",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     238,
+     570,
+     373
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q2a",
+   "label": "2(a)",
+   "q": "2",
+   "marks": 1,
+   "text": "Calculate the total distance the sound wave travels from student A to the wall and back to student B.\n\ndistance = ____ m",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 306,
+     "y1": 400
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "300 (m) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Speed of sound experiment context; no specific spec statement for the distance arithmetic.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     306,
+     570,
+     400
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q2b",
+   "label": "2(b)",
+   "q": "2",
+   "marks": 2,
+   "text": "Student B hears the sound before and after the sound wave reflects from the wall.\n\nWhen student B hears the sound before reflection, he starts the stopwatch.\n\nWhen student B hears the sound after reflection, he stops the stopwatch.\n\nThe students repeat this experiment five times.\n\nThe table shows the students' results.\n[[fig:Q2-fig2]]\n| Time in s | | | | |\n|---|---|---|---|---|\n| 0.50 | 0.62 | 0.52 | 0.58 | 0.55 |\n\nCalculate the mean (average) time.\n\nGive your answer to 2 significant figures.\n\nmean time = ____ s",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 400,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q2-fig2",
+     "page": 6,
+     "box": [
+      105,
+      527,
+      491,
+      569
+     ],
+     "label": "table with heading Time in s and five values",
+     "kind": "table",
+     "as_text": "yes"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "0.554 (1)",
+    "any answer given to 2 sf (1) (mark independently)"
+   ],
+   "accepted": [
+    "correct answer = 0.55 (s)"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "sig figs penalised",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Mean of repeats in the speed of sound practical.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     400,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q2c",
+   "label": "2(c)",
+   "q": "2",
+   "marks": 4,
+   "text": "Calculate the speed of sound for this investigation.\n\nspeed = ____ m/s",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 60,
+     "y1": 322
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q2-stem",
+     "use": "the distances 210 metres and 120 metres"
+    },
+    {
+     "part": "IG-PH-2P-2106-Q2a",
+     "use": "total distance travelled"
+    },
+    {
+     "part": "IG-PH-2P-2106-Q2b",
+     "use": "mean time"
+    }
+   ],
+   "ms": [
+    "difference in distance is 180 m (1)",
+    "recall of equation: speed = distance / time taken (1)",
+    "substitution (ECF incorrect distance and incorrect time from (b)) (1)",
+    "correct evaluation (1)"
+   ],
+   "accepted": [
+    "standard symbols e.g. v = d/t",
+    "condone s for v, s for d",
+    "correct answer = 330 (m/s); 327.27 (m/s) using 0.55 s; 324.90 (m/s) if 0.554 s used"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2106-Q2b"
+    ],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 4PH1:1.4 (v = s/t) and 4PH1:3.25P (speed of sound practical); chose practical as the experiment is that method. Difference of distances (180 m) is the first mark.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     60,
+     570,
+     322
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2106-Q2c",
+     "spec_primary": "4PH1:3.25P",
+     "question_type": "calculation",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "vs 3.7"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2106-Q2d",
+   "label": "2(d)",
+   "q": "2",
+   "marks": 1,
+   "text": "Suggest a reason why the students' results are not always the same.",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 322,
+     "y1": 446
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q2-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "human reaction time (1)"
+   ],
+   "accepted": [
+    "alternative valid variables e.g. wind speed, temperature, humidity, air pressure"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Suggest",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     322,
+     570,
+     446
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q3a",
+   "label": "3(a)",
+   "q": "3",
+   "marks": 1,
+   "text": "State the property of plastic that allows it to become electrostatically charged.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 580,
+     "y1": 646
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q3-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "insulator (1)"
+   ],
+   "accepted": [
+    "non/not conductive"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.22P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     580,
+     570,
+     646
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q3b",
+   "label": "3(b)",
+   "q": "3",
+   "marks": 2,
+   "text": "Explain how the plastic tube becomes positively charged.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 646,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q3-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any reference to electron transfer (1)",
+    "loss (of electrons) (1)"
+   ],
+   "accepted": [
+    "idea of 'loss of electrons (from tube)' scores 2"
+   ],
+   "rejected": [
+    "any reference to movement of positive charges"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.24P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     646,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q3c",
+   "label": "3(c)",
+   "q": "3",
+   "marks": 3,
+   "text": "The plastic tube is attached to a metal mast.\n\nThis would cause the metal mast to become positively charged.\n\nExplain why there is a wire connecting the metal mast to the Earth.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 60,
+     "y1": 315
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q3-stem",
+     "use": "the diagram showing the wire attached to Earth"
+    }
+   ],
+   "ms": [
+    "electrons move through wire (1)",
+    "as they are attracted by or to the metal mast (1)",
+    "idea that this makes metal mast neutral (again) (1)"
+   ],
+   "accepted": [
+    "idea of 'opposite charges attracting'",
+    "idea of 'to earth/earthing the mast' if no other mark scored"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.26P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     60,
+     570,
+     315
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q3d",
+   "label": "3(d)",
+   "q": "3",
+   "marks": 3,
+   "text": "The plastic tube gains a charge of 4.3 mC.\n\nThe energy stored on the tube is 3.7 J.\n\nCalculate the voltage between the plastic tube and the metal mast.\n\nvoltage = ____ V",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 315,
+     "y1": 555
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "recall of equation energy = charge x voltage (1)",
+    "substitution or re-arrangement (1)",
+    "evaluation (1)",
+    "correct answer = 860 (V); e.g. voltage = 3.7 / 0.0043 = 860.465... (V)"
+   ],
+   "accepted": [
+    "standard symbols e.g. E = Q x V"
+   ],
+   "rejected": [
+    "C, c for charge",
+    "-1 for PoT error"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.21",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "unit required",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Power of ten error penalised (mC to C). unit_sf_penalty set to unit required cautiously: MS only states -1 PoT error; the answer is a single number.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     315,
+     570,
+     555
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q3e",
+   "label": "3(e)",
+   "q": "3",
+   "marks": 2,
+   "text": "An engineer is working on the radio antenna.\n\nDescribe the hazard to the engineer if there is no earth wire.",
+   "loc": [
+    {
+     "page": 9,
+     "y0": 555,
+     "y1": 731
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q3-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "spark/discharge (1)",
+    "damage/harm/injury/electrocution (of engineer) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.27P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Alternative: 4PH1:2.2 (earthing protection).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     9,
+     25,
+     555,
+     570,
+     731
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2106-Q3e",
+     "spec_primary": "4PH1:2.27P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "random",
+     "note": "vs 2.2 earthing"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2106-Q4ai",
+   "label": "4(a)(i)",
+   "q": "4",
+   "marks": 3,
+   "text": "Calculate the wavelength of this sound wave.\n\n[speed of sound = 330 m/s]\n\nwavelength = ____ m",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 84,
+     "y1": 272
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q4a-stem",
+     "use": "frequency of 25 000 Hz"
+    }
+   ],
+   "ms": [
+    "recall of equation: speed = frequency x wavelength (1)",
+    "substitution or re-arrangement (1)",
+    "correct evaluation (1)",
+    "correct answer = 0.013 (m); 0.0132... (m) to 3 sf"
+   ],
+   "accepted": [
+    "standard symbols e.g. v = f x lambda",
+    "condone s for speed"
+   ],
+   "rejected": [
+    "w for wavelength"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     84,
+     570,
+     272
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q4aii",
+   "label": "4(a)(ii)",
+   "q": "4",
+   "marks": 2,
+   "text": "The oscilloscope trace represents the sound wave.\n[[fig:Q4-fig1]]\n\nOscilloscope settings\n\n$y$ direction: 1 square = 5 V\n\n$x$ direction: 1 square = 0.01 ms\n\nDetermine the amplitude of the oscilloscope trace.\n\namplitude = ____ V",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 272,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig1",
+     "page": 10,
+     "box": [
+      65,
+      301,
+      323,
+      559
+     ],
+     "label": "oscilloscope screen grid of 8 by 8 squares showing a sine wave trace of two cycles",
+     "kind": "graph",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q4a-stem",
+     "use": "the sound wave"
+    }
+   ],
+   "ms": [
+    "amplitude corresponds to 2 squares (1)",
+    "2 squares gives 10 V for amplitude (1) (ecf incorrect number of squares)"
+   ],
+   "accepted": [
+    "e.g. 4 squares giving 20 V scores 1 mark"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.26P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Determine",
+    "maths_skill": [
+     "ratio and proportion"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "graph",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "ECF is within the part (number of squares).",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     272,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q4bi",
+   "label": "4(b)(i)",
+   "q": "4",
+   "marks": 3,
+   "text": "Diagram 1 shows a coil of wire wrapped around a cardboard tube.\n\nThe coil is fixed to the cardboard tube.\n\nOn diagram 1, draw field lines to represent the magnetic field produced when the current is in the direction shown.\n[[fig:Q4-fig2]]",
+   "loc": [
+    {
+     "page": 11,
+     "y0": 60,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig2",
+     "page": 11,
+     "box": [
+      125,
+      227,
+      384,
+      358
+     ],
+     "label": "Diagram 1: coil of wire wrapped around a cardboard tube with two lead wires carrying current arrows",
+     "kind": "diagram",
+     "as_text": "no"
+    }
+   ],
+   "needs": [],
+   "ms": [
+    "field lines outside of coil appear to loop from end to end (1)",
+    "arrow directions self-consistent (1)",
+    "no overlapping field lines (1)"
+   ],
+   "accepted": [
+    "field lines approximately uniform through solenoid"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.10P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Condone incorrect poles.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     11,
+     25,
+     60,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q4bii",
+   "label": "4(b)(ii)",
+   "q": "4",
+   "marks": 3,
+   "text": "Diagram 2 shows a model of a loudspeaker that uses the coil and the cardboard tube.\n\nThe cardboard tube is fixed to a thin piece of card, which is clamped at both ends.\n[[fig:Q4-fig3]]\n\nThe student holds a bar magnet near the bottom of the cardboard tube.\n\nExplain why this causes the loudspeaker to produce a sound.",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 60,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4-fig3",
+     "page": 12,
+     "box": [
+      50,
+      126,
+      545,
+      364
+     ],
+     "label": "Diagram 2: card clamped between two stands, with a cardboard tube and coil fixed to it connected to an alternating current supply, and a bar magnet below; parts labelled",
+     "kind": "apparatus",
+     "as_text": "no"
+    }
+   ],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2106-Q4bi",
+     "use": "the coil and cardboard tube"
+    }
+   ],
+   "ms": [
+    "any THREE from:",
+    "MP1 idea of force on coil from magnet (1)",
+    "MP2 idea of alternating force on card (1)",
+    "MP3 card vibrates (1)",
+    "MP4 idea that card forces air to vibrate (1)",
+    "MP5 longitudinal wave formed (1)"
+   ],
+   "accepted": [
+    "idea of interaction between fields of bar magnet and coil",
+    "series of compressions and rarefactions"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.12",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "apparatus diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 4PH1:6.12 (force on current-carrying wire in a field) and 4PH1:3.23 (sound as longitudinal wave); first marks reward the force on the coil.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     60,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2106-Q4bii",
+     "spec_primary": "4PH1:6.12",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2106-Q4biii",
+   "label": "4(b)(iii)",
+   "q": "4",
+   "marks": 2,
+   "text": "When the frequency of the alternating current is 10 kHz, the student hears a sound.\n\nThe student increases the frequency of the alternating current to 25 kHz.\n\nExplain why the student cannot hear a sound now, even though the card is still vibrating.",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 60,
+     "y1": 273
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2106-Q4bii",
+     "use": "the loudspeaker model with a vibrating card"
+    }
+   ],
+   "ms": [
+    "idea that 25 kHz is outside the range of human hearing (1)",
+    "upper limit of human hearing is 20 kHz (1)"
+   ],
+   "accepted": [],
+   "rejected": [
+    "ignore reference to 20 Hz or lower limit"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.24P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.97
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     60,
+     570,
+     273
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q4biv",
+   "label": "4(b)(iv)",
+   "q": "4",
+   "marks": 1,
+   "text": "Suggest a change to the apparatus that would increase the loudness of the sound when the frequency of the alternating current is 10 kHz.",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 273,
+     "y1": 382
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2106-Q4bii",
+     "use": "the loudspeaker model apparatus"
+    }
+   ],
+   "ms": [
+    "increase current (amplitude) / increase strength of (bar) magnet / increase number of turns on coil (1)"
+   ],
+   "accepted": [
+    "increase density of turns on coil",
+    "condone change card for a different material",
+    "change size or shape of card",
+    "moving magnet closer to the coil",
+    "higher order answers in terms of resonance"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.14",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Suggest",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "apparatus diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Alternative: 4PH1:3.29P (loudness and amplitude).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     273,
+     570,
+     382
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q5a",
+   "label": "5(a)",
+   "q": "5",
+   "marks": 5,
+   "text": "Describe how the student could use their apparatus to help determine the specific heat capacity of the substance.\n\nYou should give details of any additional apparatus needed in your answer.",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 327,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q5-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any FIVE from:",
+    "MP1 measure current and voltage to work out power (1)",
+    "MP2 use ammeter and voltmeter (1)",
+    "MP3 measure temperature increase AND time taken (1)",
+    "MP4 find total energy (E = Pt or E = VIt) (1)",
+    "MP5 measure mass of substance (1)",
+    "MP6 use a balance (1)",
+    "MP7 rearrange to give c = E / m delta theta (1)",
+    "MP8 plot a temperature-time graph (1)",
+    "MP9 use gradient (so c = P / (m x gradient)) (1)"
+   ],
+   "accepted": [
+    "known power",
+    "power meter or joulemeter",
+    "known voltage",
+    "initial and final temperature for temp increase",
+    "waiting for highest temperature after power switched off",
+    "use a stopwatch for time taken"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.14P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "apparatus diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": true
+   },
+   "notes": "Hesitated between experimental method and extended response (5 marks, linked method, not levels-marked); chose experimental method.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     327,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2106-Q5a",
+     "spec_primary": "4PH1:5.14P",
+     "question_type": "experimental method",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2106-Q5bi",
+   "label": "5(b)(i)",
+   "q": "5",
+   "marks": 1,
+   "text": "Use the graph to determine the melting point of this substance.\n\nmelting point = ____ °C",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 498,
+     "y1": 564
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q5b-stem",
+     "use": "the graph"
+    }
+   ],
+   "ms": [
+    "34 (°C) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.11P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Determine",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     498,
+     570,
+     564
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q5bii",
+   "label": "5(b)(ii)",
+   "q": "5",
+   "marks": 2,
+   "text": "Describe, in terms of particles, what is happening in the substance when the graph line is horizontal.",
+   "loc": [
+    {
+     "page": 16,
+     "y0": 564,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q5b-stem",
+     "use": "the horizontal section of the graph"
+    }
+   ],
+   "ms": [
+    "any TWO from:",
+    "MP1 bonds between particles are weakened or broken (1)",
+    "MP2 particles go from regular to irregularly packed (1)",
+    "MP3 particles go from vibrating (about a fixed position) to sliding past each other (1)"
+   ],
+   "accepted": [
+    "particles get (slightly) further apart"
+   ],
+   "rejected": [
+    "ignore references to KE"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.9P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Alternative: 4PH1:5.10P.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     16,
+     25,
+     564,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q5biii",
+   "label": "5(b)(iii)",
+   "q": "5",
+   "marks": 2,
+   "text": "Suggest why the two non-horizontal lines on the graph have different gradients.",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 60,
+     "y1": 212
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q5b-stem",
+     "use": "the graph"
+    }
+   ],
+   "ms": [
+    "reference to different temperature changes in the same time (1)",
+    "different specific heat capacities (1)"
+   ],
+   "accepted": [
+    "recognition that the states are different"
+   ],
+   "rejected": [
+    "condone incorrect SHC comparisons between phases"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.12P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Suggest",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     60,
+     570,
+     212
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q6a",
+   "label": "6(a)",
+   "q": "6",
+   "marks": 3,
+   "text": "Explain what happens during nuclear fusion.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 84,
+     "y1": 291
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q6-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "creation of a (large) nucleus from small nuclei (1)",
+    "resulting in a loss of mass (1)",
+    "and the release of energy (1)"
+   ],
+   "accepted": [
+    "condone 'fusing of two nuclei'",
+    "reference to E = mc^2",
+    "condone 'converted to energy'"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:7.24",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     84,
+     570,
+     291
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q6bi",
+   "label": "6(b)(i)",
+   "q": "6",
+   "marks": 1,
+   "text": "State the main method of energy transfer from the fusion power station generator to the primary coil of the step-up transformer.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 549,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q6b-stem",
+     "use": "the diagram"
+    }
+   ],
+   "ms": [
+    "electrical working (1)"
+   ],
+   "accepted": [
+    "condone 'electrically'"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.2",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 4PH1:4.2 (energy transfers) and 4PH1:6.18P (transformers in electricity transmission).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     549,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2106-Q6bi",
+     "spec_primary": "4PH1:4.2",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "unsure",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2106-Q6bii",
+   "label": "6(b)(ii)",
+   "q": "6",
+   "marks": 3,
+   "text": "The fusion power station could supply the input coil of the step-up transformer with a current of 28 kA at a voltage of 21 kV.\n\nThe output coil of the transformer has a voltage of 330 kV.\n\nAssume the transformer is 100% efficient.\n\nCalculate the current in the output coil of the transformer.\n\ncurrent = ____ kA",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 60,
+     "y1": 312
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q6b-stem",
+     "use": "the transformer"
+    }
+   ],
+   "ms": [
+    "substitution in V_in I_in = V_out I_out (1)",
+    "re-arrangement (1)",
+    "evaluation (1)",
+    "correct answer = 1.8 (kA); e.g. 28 x 21 = 330 x I_out, I_out = 1.7818..."
+   ],
+   "accepted": [],
+   "rejected": [
+    "-1 POT error"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.20P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     60,
+     570,
+     312
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2106-Q6bii",
+     "spec_primary": "4PH1:6.20P",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2106-Q7a",
+   "label": "7(a)",
+   "q": "7",
+   "marks": 3,
+   "text": "The student releases the blocks.\n\nThe kinetic energy (KE) store of the small block is 0.29 J when the blocks are no longer in contact.\n\nShow that the speed of the small block is about 6 m/s.",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 559,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q7-stem",
+     "use": "the small block has mass 17 g"
+    }
+   ],
+   "ms": [
+    "correct substitution KE = 1/2 (mass) x (speed)^2 (1)",
+    "re-arrangement to give v (1)",
+    "evaluation to show 5.8(4...) (m/s) (1)"
+   ],
+   "accepted": [
+    "standard symbols e.g. KE = 1/2 m v^2",
+    "allow mass = 17 at this point"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.14",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Show that",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Includes g to kg conversion.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     559,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q7b",
+   "label": "7(b)",
+   "q": "7",
+   "marks": 4,
+   "text": "Using ideas about momentum, show that the speed of the large block is about 1 m/s after the blocks are no longer in contact.",
+   "loc": [
+    {
+     "page": 21,
+     "y0": 60,
+     "y1": 322
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q7-stem",
+     "use": "the masses of the blocks"
+    },
+    {
+     "part": "IG-PH-2P-2106-Q7a",
+     "use": "small block speed of about 6 m/s"
+    }
+   ],
+   "ms": [
+    "idea of conservation of momentum (1)",
+    "idea that momentum before release was zero (1)",
+    "evidence of re-arrangement (1)",
+    "evaluation of large block speed giving 1.3 m/s (1)"
+   ],
+   "accepted": [
+    "idea that momenta of two blocks are equal in magnitude",
+    "allow 1.4 if v_small = 6 m/s",
+    "v = 1.31 if v_small = 5.8 m/s; 1.32 if 5.84 m/s"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.27P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Show that",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2106-Q7a"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     21,
+     25,
+     60,
+     570,
+     322
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2106-Q7c",
+   "label": "7(c)",
+   "q": "7",
+   "marks": 3,
+   "text": "The small block takes 0.11 s to reach 6 m/s.\n\nCalculate the mean force exerted on the small block by the spring.\n\nmean force = ____ N",
+   "loc": [
+    {
+     "page": 21,
+     "y0": 322,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q7-stem",
+     "use": "the small block has mass 17 g"
+    }
+   ],
+   "ms": [
+    "substitution into given equation (1)",
+    "idea of initial momentum = 0 (1)",
+    "evaluation (1)",
+    "correct answer = 0.93 (N); e.g. force = ((0.017 x 6) - 0) / 0.11 = 0.9272... (N)"
+   ],
+   "accepted": [
+    "use of initial velocity = 0"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.28P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "equations list"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "MS refers to a 'given equation' (force = change in momentum / time taken, from the equations list).",
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-12-01"
+   },
+   "box": [
+    [
+     21,
+     25,
+     322,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2106-Q7c",
+     "spec_primary": "4PH1:1.28P",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2106-Q7d",
+   "label": "7(d)",
+   "q": "7",
+   "marks": 3,
+   "text": "The small block then moves around the fixed point on the table.\n\nThe block moves in a circular orbit of radius 17.6 cm at a constant orbital speed of 6 m/s.\n\nThe time period of the orbit can be found using the formula\n\n$\\text{orbital speed} = \\dfrac{2\\pi \\times \\text{orbital radius}}{\\text{time period}}$\n\nCalculate the time period of the orbit.\n\ntime period = ____ s",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 60,
+     "y1": 443
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2106-Q7-stem",
+     "use": "the small block moving around the fixed point"
+    }
+   ],
+   "ms": [
+    "substitution and re-arrangement of given equation (1)",
+    "conversion of 17.6 cm to 0.176 m (1)",
+    "evaluation (1)",
+    "correct answer = 0.18(41...) (s); e.g. 6 = (2 pi x 0.176) / T, T = 0.1843... (s)"
+   ],
+   "accepted": [
+    "0.2 (s)",
+    "use of v = 5.84... (m/s)",
+    "0.092.. (s) for using 17.6 cm as a diameter scores 2 marks"
+   ],
+   "rejected": [
+    "-1 POT error"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     60,
+     570,
+     443
+    ]
+   ]
+  }
+ ],
+ "embargo": "public",
+ "in_student_bank": true,
+ "course": "igcse",
+ "format": "bank v2 (30 Nov 2026)"
+}

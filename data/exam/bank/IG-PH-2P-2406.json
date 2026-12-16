@@ -1,0 +1,3849 @@
+{
+ "paper_id": "IG-PH-2P-2406",
+ "paper_total": 70,
+ "er_general": [
+  {
+   "question_type": "all",
+   "text": "Most candidates handled calculations well; less able candidates struggled to assemble logical descriptions or give more than one idea."
+  },
+  {
+   "question_type": "calculation",
+   "text": "Unit conversions (cm to m, minutes to seconds) were the commonest slips; candidates should check the unit on the answer line and show working for partial credit."
+  },
+  {
+   "question_type": "extended response",
+   "text": "Candidates should practise structuring and sequencing longer answers, avoid repeating the question wording, and draw labelled diagrams where useful."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "IG-PH-2P-2406-Q1-stem",
+   "text": "The Hertzsprung-Russell (HR) diagram shown can be used to classify stars.\n[[fig:Q1-fig1]]",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 134,
+     "y1": 368
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1-fig1",
+     "page": 4,
+     "box": [
+      148,
+      163,
+      435,
+      334
+     ],
+     "label": "HR diagram: axes labelled absolute magnitude (vertical) and colour (horizontal), no scale values, with three shaded regions labelled P, Q and R",
+     "kind": "graph",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-11-30"
+   },
+   "box": [
+    [
+     4,
+     25,
+     134,
+     570,
+     368
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q2-stem",
+   "text": "A wrench is used to turn a nut.\n[[fig:Q2-fig1]]\n\nDiagram 1",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 59,
+     "y1": 361
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q2-fig1",
+     "page": 6,
+     "box": [
+      159,
+      88,
+      445,
+      287
+     ],
+     "label": "Diagram 1: photograph of a wrench on a nut, with a 28 N force arrow and a 15 cm length marked from the nut",
+     "kind": "photo",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-11-30"
+   },
+   "box": [
+    [
+     6,
+     25,
+     59,
+     570,
+     361
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q2c-stem",
+   "text": "Diagram 2 shows the wrench as it is turned through $90^\\circ$.\n[[fig:Q2c-fig1]]",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 60,
+     "y1": 406
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q2c-fig1",
+     "page": 7,
+     "box": [
+      233,
+      83,
+      420,
+      332
+     ],
+     "label": "Diagram 2: photograph of the wrench in two positions, with 28 N force arrows, a 15 cm length and a dashed arc between the positions",
+     "kind": "photo",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "second look",
+    "date": "2026-11-30"
+   },
+   "box": [
+    [
+     7,
+     25,
+     60,
+     570,
+     406
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q3-stem",
+   "text": "A student investigates how much infrared radiation is absorbed by different surfaces.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.9
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q4-stem",
+   "text": "This question is about electrostatics.",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 59,
+     "y1": 85
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.8
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     59,
+     570,
+     85
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q4a-stem",
+   "text": "A polythene rod is rubbed with a cloth, which causes both the rod and the cloth to become charged.",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 85,
+     "y1": 125
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     85,
+     570,
+     125
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q4b-stem",
+   "text": "A student has rods made from different materials.\n\nThe student rubs each rod the same way with a cloth.\n\nThe student measures the charge gained by each rod three times.\n\nThe table shows the results.\n\n[[fig:Q4b-fig1]]\n| Material | Charge in nanocoulombs (nC) 1 | 2 | 3 | Mean |\n|---|---|---|---|---|\n| glass | +35 | +38 | +36 | +36 |\n| ebonite | -168 | -170 | -171 | -170 |\n| polythene | -61 | -80 | -59 |  |\n| acetate | -20 | -20 | -18 | -19 |",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 461,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q4b-fig1",
+     "page": 12,
+     "box": [
+      145,
+      563,
+      450,
+      734
+     ],
+     "label": "table of charge in nanocoulombs (nC) for four materials (glass, ebonite, polythene, acetate), columns 1, 2, 3 and Mean, with the polythene mean blank",
+     "kind": "table",
+     "as_text": "yes",
+     "marker": "script"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     461,
+     570,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q5-stem",
+   "text": "This question is about sound.",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.8
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q5c-stem",
+   "text": "A sound wave has a frequency of 500 Hz.",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 60,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     60,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q6-stem",
+   "text": "This question is about electromagnets.",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 59,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.8
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     59,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q6b-stem",
+   "text": "A proton moves through a uniform magnetic field produced by a strong electromagnet.\n\nThe shaded area in the diagram represents the magnetic field.\n\nThe initial velocity, $v$, of the proton is also shown.\n[[fig:Q6b-fig1]]",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 60,
+     "y1": 536
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q6b-fig1",
+     "page": 18,
+     "box": [
+      111,
+      150,
+      484,
+      519
+     ],
+     "label": "diagram of a large shaded rectangular area labelled 'magnetic field acting into the page' with a cross symbol, and a proton shown as a dot at the left edge with a rightward arrow labelled v",
+     "kind": "diagram",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     60,
+     570,
+     536
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q7-stem",
+   "text": "A hydroelectric power (HEP) station generates electricity from renewable energy resources.",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 59,
+     "y1": 97
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.91
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     59,
+     570,
+     97
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q7c-stem",
+   "text": "The HEP station is located near a large wind farm.",
+   "loc": [
+    {
+     "page": 21,
+     "y0": 60,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     21,
+     25,
+     60,
+     570,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q8-stem",
+   "text": "The photograph shows a water bath that a technician uses to heat some water.\n[[fig:Q8-fig1]]",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 59,
+     "y1": 329
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q8-fig1",
+     "page": 22,
+     "box": [
+      147,
+      88,
+      448,
+      313
+     ],
+     "label": "photograph of a water bath: a metal tray in a box-shaped case with control knobs on the front",
+     "kind": "photo",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.92
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     59,
+     570,
+     329
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q8b-stem",
+   "text": "The technician heats the water to a final temperature of $60\\,^\\circ$C.",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 59,
+     "y1": 82
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     59,
+     570,
+     82
+    ]
+   ]
+  },
+  {
+   "id": "IG-PH-2P-2406-Q8c-stem",
+   "text": "Some water evaporates as a gas from the water bath.",
+   "loc": [
+    {
+     "page": 24,
+     "y0": 60,
+     "y1": 84
+    }
+   ],
+   "figures": [],
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     24,
+     25,
+     60,
+     570,
+     84
+    ]
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "IG-PH-2P-2406-Q1a",
+   "label": "1(a)",
+   "q": "1",
+   "marks": 3,
+   "text": "Three regions in the HR diagram are labelled P, Q and R.\n\nThe boxes show the three regions and different astronomical objects.\n\nDraw a straight line from each region to the type of astronomical object contained in that region.\n[[fig:Q1a-fig1]]",
+   "loc": [
+    {
+     "page": 4,
+     "y0": 368,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q1a-fig1",
+     "page": 4,
+     "box": [
+      120,
+      470,
+      475,
+      785
+     ],
+     "label": "matching grid: three boxes labelled Region P, Q and R on the left and seven boxes of astronomical objects on the right (black hole, main sequence star, nebula, neutron star, red giant star, supernova, white dwarf star)",
+     "kind": "grid",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q1-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "P linked to white dwarf star (1)",
+    "Q linked to main sequence star (1)",
+    "R linked to red giant star (1)",
+    "Reject the mark if more than one line is drawn from a region"
+   ],
+   "accepted": [],
+   "rejected": [
+    "more than one line drawn from a region"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most identified Q as main sequence, and the majority also placed P as white dwarf and R as red giant. The main misconception was thinking the other objects have positions on the HR diagram.",
+    "figure": "Most candidates correctly identified area Q as the main sequence.",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Thinking that black holes, nebulae, neutron stars or supernovae have positions on the HR diagram"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.12P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     4,
+     25,
+     368,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q1a",
+     "spec_primary": "4PH1:8.12P",
+     "question_type": "sketch or draw",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q1b",
+   "label": "1(b)",
+   "q": "1",
+   "marks": 2,
+   "text": "Define the term **absolute magnitude**.",
+   "loc": [
+    {
+     "page": 5,
+     "y0": 59,
+     "y1": 210
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "(a measure of) brightness (1)",
+    "(of a star) at a {standard / fixed / same / set} distance (1)"
+   ],
+   "accepted": [
+    "power, luminosity, intensity for brightness",
+    "a correct distance e.g. 10 parsecs or 32.6 light years"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many answered perfectly. Those that did not missed or miscommunicated the idea of a standard distance requirement.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Missing or poorly expressed idea of a standard distance"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:8.11P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "Define",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     5,
+     25,
+     59,
+     570,
+     210
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q1b",
+     "spec_primary": "4PH1:8.11P",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q2a",
+   "label": "2(a)",
+   "q": "2",
+   "marks": 3,
+   "text": "The force applied to the wrench is 28 N.\n\nCalculate the moment applied by the wrench on the nut.\n\nGive a suitable unit.\n\nmoment = ____ unit = ____",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 361,
+     "y1": 560
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q2-stem",
+     "use": "the 15 cm distance and the 28 N force in Diagram 1"
+    }
+   ],
+   "ms": [
+    "substitution into moment = force x distance e.g. 28 x 0.15 (allow 28 x 15; dimensionally correct substitution) (1)",
+    "evaluation: 4.2 (allow 420; -1 for power of ten error) (1)",
+    "matching unit N m (allow N cm for 420; condone case error) (1)"
+   ],
+   "accepted": [
+    "28 x 15",
+    "420 N cm"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most quoted the formula and multiplied force by perpendicular distance. A sizable minority erred with the unit, through cm to m misconversion or putting a slash between units (N/cm, N/m).",
+    "figure": "A sizable minority of candidates made an error with the unit",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Misconversion from cm to m"
+     },
+     {
+      "type": "precise wording",
+      "text": "Writing the unit with a slash, e.g. N/cm or N/m"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.30P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "unit required",
+    "auto_markable": "yes",
+    "resources": [
+     "formula sheet"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Unit and power-of-ten mark penalties apply.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     361,
+     570,
+     560
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q2a",
+     "spec_primary": "4PH1:1.30P",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q2b",
+   "label": "2(b)",
+   "q": "2",
+   "marks": 2,
+   "text": "State **two** changes that could be made to increase the size of the moment applied to the nut.\n\n1 ____\n\n2 ____",
+   "loc": [
+    {
+     "page": 6,
+     "y0": 560,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "apply a larger force (1)",
+    "apply force further from the nut / use a longer wrench (1)"
+   ],
+   "accepted": [
+    "pivot for nut",
+    "use a longer wrench"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Virtually all candidates gave at least one correct change, and most of those with one correct change gave a second reasonable change to score full marks.",
+    "figure": "Virtually all candidates selected at least one correct change",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.30P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "Needs only the context of a wrench turning a nut (Q2 stem).",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     6,
+     25,
+     560,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q2b",
+     "spec_primary": "4PH1:1.30P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q2ci",
+   "label": "2(c)(i)",
+   "q": "2",
+   "marks": 2,
+   "text": "The force is applied over a distance that is equal to a quarter of the circumference of a circle.\n\nThe circle has a radius of 15 cm.\n\nCalculate the distance over which the force is applied.\n[circumference of circle = $2 \\times \\pi \\times$ radius]\n\ndistance = ____ cm",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 406,
+     "y1": 609
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q2c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "circumference of circle calculated: 2 x pi x 15 = 94(.2) cm (ecf for e.g. 22/7 giving 94.3) (1)",
+    "divided by 4 to find distance: 24 cm (allow anything that rounds to 24; condone 23.5) (1)"
+   ],
+   "accepted": [
+    "anything that rounds to 24 cm",
+    "condone 23.5 cm"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Using the provided circumference formula, many candidates successfully calculated one quarter of the circumference.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.11",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Geometry step (circumference) feeding the work-done calculation in (ii); no spec statement for circle geometry, so assigned to 4.11 (the work-done context it serves). Alternative 1.30P.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     0.93,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     406,
+     570,
+     609
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q2ci",
+     "spec_primary": "4PH1:4.11",
+     "question_type": "calculation",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "circumference step serves work done 4.11"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q2cii",
+   "label": "2(c)(ii)",
+   "q": "2",
+   "marks": 3,
+   "text": "Calculate the work done by the force as the wrench is turned through a quarter of the circumference of the circle.\n\nwork done = ____ J",
+   "loc": [
+    {
+     "page": 7,
+     "y0": 609,
+     "y1": 769
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q2c-stem",
+     "use": "the 28 N force"
+    },
+    {
+     "part": "IG-PH-2P-2406-Q2ci",
+     "use": "the distance over which the force is applied"
+    }
+   ],
+   "ms": [
+    "conversion of cm to m (allow ecf from (i); seen or implied) (1)",
+    "substitution: work done = force x distance = 28 x 0.24 (1)",
+    "evaluation: 6.7 J (allow any answer that rounds to 6.6 or 6.7; -1 for power of ten error) (1)",
+    "Using 0.94 for the distance gives 26 J, ecf 3 marks"
+   ],
+   "accepted": [
+    "6.6 J",
+    "6.7 J"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most went on to multiply force and distance, although a sizeable minority forgot to convert the distance into metres before completing the calculation.",
+    "figure": "a sizeable minority of candidates forgot to convert the distance travelled into metres",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Failing to convert cm to m before calculating work done in joules"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.11",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "units and standard form",
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "formula sheet"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2406-Q2ci"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     7,
+     25,
+     609,
+     570,
+     769
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q2cii",
+     "spec_primary": "4PH1:4.11",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q3a",
+   "label": "3(a)",
+   "q": "3",
+   "marks": 6,
+   "text": "The photograph shows some of the equipment available to the student.\n[[fig:Q3a-fig1]]\n\nThe student pours some water into each bottle.\n\nDescribe a method the student could use to investigate how the colour of the bottle affects the amount of infrared radiation absorbed by the bottle.\n\nYou may draw a diagram to help your answer.",
+   "loc": [
+    {
+     "page": 8,
+     "y0": 84,
+     "y1": 790
+    },
+    {
+     "page": 9,
+     "y0": 59,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3a-fig1",
+     "page": 8,
+     "box": [
+      54,
+      113,
+      483,
+      435
+     ],
+     "label": "photograph of equipment: a silver bottle, a black bottle, an infrared heater on a stand and two thermometers, each labelled",
+     "kind": "photo",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q3-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any six from:",
+    "MP1 idea of equal volume of water in each bottle (1)",
+    "MP2 place both bottles an equal distance from the heater (1)",
+    "MP3 idea of same heater output for both bottles (condone same heater setting) (1)",
+    "MP4 same starting temperature of water in both bottles (allow measure initial temperature) (1)",
+    "MP5 measure temperature of water in both bottles after a given time (allow measure time for a given temperature change) (1)",
+    "MP6 repeat investigation more than once for both bottles (1)",
+    "MP7 calculate a mean (condone average) (1)",
+    "MP8 safety guidance to avoid burn, scald or electrocution hazard (1)",
+    "Allow marks from a suitable diagram"
+   ],
+   "accepted": [
+    "measure initial temperature of water",
+    "average for mean",
+    "heater setting the same",
+    "marks from a suitable diagram"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Not a familiar experiment to some, so the scheme was generous. Candidates should treat independent, dependent and control variables (distance, heater setting, volume), plus data quality or safety. Best answers came from first-hand experience; a diagram helps.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "No reference to using both differently coloured bottles, so repeat and mean marks unavailable"
+     },
+     {
+      "type": "extended writing structure",
+      "text": "Disjointed descriptions that miss control variables"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.9",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "the named practical",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "apparatus diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 4.8 (absorption related to surface) and 4.9 (practical on radiation); marks reward method so 4.9. Question type: experimental method vs extended response (6 marks, but independent points, not levels-marked).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.94
+    ]
+   },
+   "box": [
+    [
+     8,
+     25,
+     84,
+     570,
+     790
+    ],
+    [
+     9,
+     25,
+     59,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q3a",
+     "spec_primary": "4PH1:4.8",
+     "question_type": "experimental method",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "4.8 vs 4.9"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q3b",
+   "label": "3(b)",
+   "q": "3",
+   "marks": 2,
+   "text": "The student plots a graph to show how the temperature of the water in each bottle varies with time.\n\nDraw two curves to show the expected variation in temperature of the black bottle and the silver bottle during the investigation.\n\nLabel your curves with the colour of each bottle.\n[[fig:Q3b-fig1]]",
+   "loc": [
+    {
+     "page": 10,
+     "y0": 60,
+     "y1": 487
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q3b-fig1",
+     "page": 10,
+     "box": [
+      112,
+      181,
+      475,
+      461
+     ],
+     "label": "blank pair of axes with vertical axis labelled Temperature and horizontal axis labelled Time, no scales",
+     "kind": "graph",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2406-Q3a",
+     "use": "the investigation of black and silver bottles"
+    }
+   ],
+   "ms": [
+    "two lines drawn showing an increase in temperature over time (reject whole response if both lines show a decrease; ignore starting temperature and flat sections) (1)",
+    "line identified by candidate as black is always above the line identified as silver; lines must be labelled (allow silver reaching the same temperature as black at a later time) (1)"
+   ],
+   "accepted": [
+    "silver line reaching same temperature as black line at a later time"
+   ],
+   "rejected": [
+    "both lines decreasing"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Only a small number muddled the direction of temperature change; a few crossed the lines. Any shape with no decrease was accepted, including a plateau, and both reaching the same temperature if black arrived first.",
+    "figure": "Only a small number of candidates muddled up which way the temperature change was going to be",
+    "band": "over 75",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Showing temperature decreasing with time, or crossing the two lines"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.8",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     10,
+     25,
+     60,
+     570,
+     487
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q3b",
+     "spec_primary": "4PH1:4.8",
+     "question_type": "sketch or draw",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q4ai",
+   "label": "4(a)(i)",
+   "q": "4a(i)",
+   "marks": 1,
+   "text": "Which of these is the force that causes the rod and the cloth to become charged?\n\nA friction\nB gravitational\nC magnetic\nD tension",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 125,
+     "y1": 281
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q4a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "A (friction) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "A",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.23P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 2.23P (charging insulators by friction) and 1.12 (identify types of force).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     125,
+     570,
+     281
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q4ai",
+     "spec_primary": "4PH1:2.23P",
+     "question_type": "multiple choice",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "2.23P vs 1.12"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q4aii",
+   "label": "4(a)(ii)",
+   "q": "4a(ii)",
+   "marks": 1,
+   "text": "The polythene rod becomes negatively charged.\n\nWhich of these statements explains how the rod has become negatively charged?\n\nA the rod gains electrons\nB the rod loses electrons\nC the rod gains protons\nD the rod loses protons",
+   "loc": [
+    {
+     "page": 12,
+     "y0": 281,
+     "y1": 461
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q4a-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "A (the rod gains electrons) (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "A",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.24P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "multiple choice",
+    "command_word": "Which",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "choose from options",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     12,
+     25,
+     281,
+     570,
+     461
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q4aii",
+     "spec_primary": "4PH1:2.24P",
+     "question_type": "multiple choice",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q4bi",
+   "label": "4(b)(i)",
+   "q": "4b(i)",
+   "marks": 1,
+   "text": "One of the readings for the polythene rod is anomalous.\n\nCircle the anomalous result in the results table.",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 60,
+     "y1": 122
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q4b-stem",
+     "use": "the results table"
+    }
+   ],
+   "ms": [
+    "reading at -80 circled (1)"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Virtually all candidates selected the correct anomalous result.",
+    "figure": "Virtually all candidates selected the correct anomalous result.",
+    "band": "over 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.23P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "graph or data reading",
+    "command_word": "Circle",
+    "maths_skill": [
+     "compare values to conclude"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Experiment is charging insulating rods by friction (2.23P); the skill (spotting anomaly) is generic.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     60,
+     570,
+     122
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q4bi",
+     "spec_primary": "4PH1:2.23P",
+     "question_type": "graph or data reading",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q4bii",
+   "label": "4(b)(ii)",
+   "q": "4b(ii)",
+   "marks": 1,
+   "text": "State how the student should deal with the anomalous result.",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 122,
+     "y1": 249
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "part": "IG-PH-2P-2406-Q4bi",
+     "use": "the anomalous result"
+    }
+   ],
+   "ms": [
+    "repeat or check that test or result / ignore the result / idea of not including that result in the mean (1)",
+    "condone idea of repeat the whole experiment"
+   ],
+   "accepted": [
+    "repeat the whole experiment"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many candidates correctly stated something appropriate for dealing with the anomalous result.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.23P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     122,
+     570,
+     249
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q4bii",
+     "spec_primary": "4PH1:2.23P",
+     "question_type": "experimental method",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q4biii",
+   "label": "4(b)(iii)",
+   "q": "4b(iii)",
+   "marks": 2,
+   "text": "Calculate the mean charge for the polythene rod.\n\nmean charge = ____ nC",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 249,
+     "y1": 404
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q4b-stem",
+     "use": "the results table"
+    },
+    {
+     "part": "IG-PH-2P-2406-Q4bi",
+     "use": "which reading is anomalous"
+    }
+   ],
+   "ms": [
+    "mean calculated correctly ignoring the anomaly: -60 (2 marks; allow ecf from (i))",
+    "mean calculated including the anomaly, giving an answer that rounds to -67 = 1 mark max",
+    "(-59 + -61)/2 = -89.5 scores 1",
+    "(+)60 scores 1; (+)67 scores 0"
+   ],
+   "accepted": [
+    "(+)60 scores 1"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "About half of candidates did not exclude the anomalous result from their calculation of the mean.",
+    "figure": "about half of the candidates did not exclude the anomalous result from their calculation of the mean",
+    "band": "25 to 50",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "Including the anomalous reading in the mean"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.23P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2406-Q4bi"
+    ],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.91
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     249,
+     570,
+     404
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q4biii",
+     "spec_primary": "4PH1:2.23P",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q4biv",
+   "label": "4(b)(iv)",
+   "q": "4b(iv)",
+   "marks": 3,
+   "text": "Describe how the student could use the rods to demonstrate that there are two different types of electric charge.",
+   "loc": [
+    {
+     "page": 13,
+     "y0": 404,
+     "y1": 709
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q4b-stem",
+     "use": "the rods made of different materials rubbed with a cloth"
+    }
+   ],
+   "ms": [
+    "MP1 suitable apparatus that would demonstrate a rod is charged e.g. suspended second rod, hair, water stream, bits of paper, electroscope, coulombmeter (1)",
+    "MP2 indication that a charged rod will apply a force on the other object e.g. rods attract, rods repel, water stream bends, electroscope foil deflects (1)",
+    "MP3 evidence that both attraction and repulsion happen with opposite and like charges e.g. like charged rods move away, unlike charged rods move together; gold leaf deflects one way with positive then the other with negative (1)",
+    "Reject references to magnets"
+   ],
+   "accepted": [
+    "gold leaf deflects one way with positive object then the other way with negative",
+    "coulombmeter shows positive with one test and negative with another"
+   ],
+   "rejected": [
+    "responses with references to magnets"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Tests experimental technique and knowledge of charge. Two marks possible for method plus like repel, unlike attract; the third needs the observed evidence, e.g. objects moving away from or towards each other.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "practical understanding",
+      "text": "Stating repulsion and attraction without saying what would be observed"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.25P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "experimental method",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "general experimental skill",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     13,
+     25,
+     404,
+     570,
+     709
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q4biv",
+     "spec_primary": "4PH1:2.25P",
+     "question_type": "experimental method",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q5a",
+   "label": "5(a)",
+   "q": "5",
+   "marks": 1,
+   "text": "State which wave property determines the pitch of a sound.",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 84,
+     "y1": 154
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q5-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "frequency (1)",
+    "ignore unit for frequency; reject response with more than one quantity or property"
+   ],
+   "accepted": [],
+   "rejected": [
+    "more than one quantity or property"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.28P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     84,
+     570,
+     154
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q5a",
+     "spec_primary": "4PH1:3.28P",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q5b",
+   "label": "5(b)",
+   "q": "5",
+   "marks": 2,
+   "text": "The bar chart shows the maximum frequency of sound heard by four animals and a human.\n[[fig:Q5b-fig1]]\n\nExplain which of the bars is most likely to show the results for a human.",
+   "loc": [
+    {
+     "page": 14,
+     "y0": 154,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5b-fig1",
+     "page": 14,
+     "box": [
+      152,
+      203,
+      441,
+      436
+     ],
+     "label": "bar chart of frequency in kHz (vertical axis, 0 to 80) for five bars labelled A to E",
+     "kind": "graph",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q5-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "C chosen (condone E chosen; condone C and E, or C or E) (1)",
+    "(because) humans can hear up to 20 kHz / 20 000 Hz (accept additional reasonable qualification e.g. upper range decreasing with age or hearing loss) (1)"
+   ],
+   "accepted": [
+    "condone E chosen",
+    "idea of upper range decreasing with age or hearing loss"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Tested the 20 to 20 000 Hz human hearing range so C is the only acceptable answer. Many wanted to comment on column E; this was condoned for the first mark if reasonably qualified.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Choosing E without a reasonable qualification"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.24P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "deduce and conclude",
+    "command_word": "Explain",
+    "maths_skill": [
+     "compare values to conclude"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "graph",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.81
+    ]
+   },
+   "box": [
+    [
+     14,
+     25,
+     154,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q5b",
+     "spec_primary": "4PH1:3.24P",
+     "question_type": "deduce and conclude",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q5ci",
+   "label": "5(c)(i)",
+   "q": "5c(i)",
+   "marks": 3,
+   "text": "Show that the time period of the sound wave is 2.0 ms.",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 84,
+     "y1": 207
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q5c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "substitution into f = 1/T e.g. 500 = 1/T (accept use of standard form; working required) (1)",
+    "rearrangement T = 1/500 (working required) (1)",
+    "evaluation in seconds and appropriate conversion to ms: T = 0.002 s = 2(.0) ms (-1 for power of ten error) (1)",
+    "Accept reverse argument: 2.0 ms converted to 0.002 s, substituted f = 1/0.002, evaluated to 500 Hz"
+   ],
+   "accepted": [
+    "reverse argument from 2.0 ms to 500 Hz"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "A show-that question, so suitable working must be given, either starting from 2.0 ms working to 500 Hz or from 500 Hz working to 0.002 s.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "exam technique",
+      "text": "Not providing working to demonstrate the result in a show-that question"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.6",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Show that",
+    "maths_skill": [
+     "substitute or rearrange one equation",
+     "units and standard form"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "formula sheet"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     84,
+     570,
+     207
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q5ci",
+     "spec_primary": "4PH1:3.6",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q5cii",
+   "label": "5(c)(ii)",
+   "q": "5c(ii)",
+   "marks": 2,
+   "text": "The diagram shows the screen of an oscilloscope.\n\nThe timebase of the oscilloscope is 0.50 ms per square.\n[[fig:Q5cii-fig1]]\n\nDraw the trace on the oscilloscope screen when the sound wave is detected.",
+   "loc": [
+    {
+     "page": 15,
+     "y0": 207,
+     "y1": 683
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q5cii-fig1",
+     "page": 15,
+     "box": [
+      156,
+      259,
+      439,
+      486
+     ],
+     "label": "blank oscilloscope screen grid, 10 squares wide by 8 squares high, no trace",
+     "kind": "grid",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q5c-stem",
+     "use": "the frequency of 500 Hz"
+    },
+    {
+     "part": "IG-PH-2P-2406-Q5ci",
+     "use": "the time period of 2.0 ms"
+    }
+   ],
+   "ms": [
+    "one or more complete waves drawn with consistent period by eye (e.g. all half-cycles the same number of squares horizontally) (1)",
+    "each cycle is 4 squares (1)",
+    "marks awarded independently; ignore amplitude"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "The minimally acceptable response is one complete cycle with two equal half-cycles. Markers ignored amplitude and focused on period. A wave with period shrinking along the trace scored no marks.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Drawing a wave whose period is not 4 squares, or varies along the trace"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:3.26P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "sketch or draw",
+    "command_word": "Draw",
+    "maths_skill": [
+     "ratio and proportion"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "draw or sketch",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2406-Q5ci"
+    ],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Own answer to (i) is not strictly carried forward; the period is given as 2.0 ms in the stem of (i).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     15,
+     25,
+     207,
+     570,
+     683
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q5cii",
+     "spec_primary": "4PH1:3.26P",
+     "question_type": "sketch or draw",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q6a",
+   "label": "6(a)",
+   "q": "6",
+   "marks": 3,
+   "text": "Describe the construction of a simple electromagnet that is producing a magnetic field.\n\nYou may draw a diagram to help your answer.",
+   "loc": [
+    {
+     "page": 17,
+     "y0": 84,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q6-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "solenoid / coil (of wire); all ideas may be shown on a diagram (1)",
+    "(direct / d.c.) current in the wire / coil (condone connection to a voltage source e.g. battery, power pack, cell; ignore a.c.) (1)",
+    "(soft) iron core (ignore steel; accept magnetically soft material) (1)",
+    "Reject a complete (iron) loop; reject explicit reference to a bar magnet"
+   ],
+   "accepted": [
+    "magnetically soft material",
+    "battery, cell or power pack as source"
+   ],
+   "rejected": [
+    "complete iron loop",
+    "reference to a bar magnet"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "A large majority described or drew a coil connected to a direct current source. Fewer showed an iron or magnetically soft core. References to transformers or bar magnets were rejected.",
+    "figure": "A large majority of candidates described, drew or did both",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Referring to transformers or bar magnets in the construction"
+     },
+     {
+      "type": "precise wording",
+      "text": "Omitting the soft iron core"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.9P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     17,
+     25,
+     84,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q6a",
+     "spec_primary": "4PH1:6.9P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q6bi",
+   "label": "6(b)(i)",
+   "q": "6b(i)",
+   "marks": 1,
+   "text": "Use the left-hand rule to determine the direction of the force acting on the proton.",
+   "loc": [
+    {
+     "page": 18,
+     "y0": 536,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q6b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "idea of upwards / towards top of page (may be shown on diagram; ignore 'north') (1)"
+   ],
+   "accepted": [
+    "shown on the diagram"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Candidates found this item challenging. With current running left to right and the field as directed, the force is upwards, towards the top of the page.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "deduce and conclude",
+    "command_word": "Use",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 6.13 (left-hand rule named) and 6.11P (force on moving charge); chose 6.13 as the method the mark rewards. Question type: deduce and conclude vs graph or data reading.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     18,
+     25,
+     536,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q6bi",
+     "spec_primary": "4PH1:6.13",
+     "question_type": "deduce and conclude",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "6.13 vs 6.11P"
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q6bii",
+   "label": "6(b)(ii)",
+   "q": "6b(ii)",
+   "marks": 2,
+   "text": "Explain how the force on the proton changes as the proton moves through the magnetic field.\n\nYou may add to the diagram to help your answer.",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 60,
+     "y1": 309
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q6b-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-2P-2406-Q6bi",
+     "use": "the direction of the force"
+    }
+   ],
+   "ms": [
+    "any TWO from:",
+    "force (always) at right angles to velocity (1)",
+    "causes the proton's direction to change (1)",
+    "(because) proton motion is equivalent to a current (1)",
+    "(this causes) the direction of the force on the proton to change (1)",
+    "idea that the magnitude of the force is constant (1)",
+    "may be shown on the diagram"
+   ],
+   "accepted": [
+    "points shown on the diagram"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Brought together a force bending the path while remaining at right angles to the motion. A common misconception was that the field changes as the particle moves, treating the field label as the only field line.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Thinking the uniform field strength changes as the proton moves"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:6.11P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     60,
+     570,
+     309
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q6bii",
+     "spec_primary": "4PH1:6.11P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q6biii",
+   "label": "6(b)(iii)",
+   "q": "6b(iii)",
+   "marks": 1,
+   "text": "Suggest why the velocity of the proton changes.",
+   "loc": [
+    {
+     "page": 19,
+     "y0": 309,
+     "y1": 403
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q6b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "(velocity changes because) the direction changes (1)",
+    "ignore idea that speed or magnitude of velocity changes"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "A question about vectors and scalars: the velocity has changed but the speed did not, which can only happen if the direction changes. One candidate wrongly said the velocity decreases or increases.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Saying velocity changes because speed increases or decreases"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:1.13",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Suggest",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "Hesitated between 1.13 (vector v scalar) and 6.11P (force on charged particle); the mark rewards the velocity-direction idea.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.88
+    ]
+   },
+   "box": [
+    [
+     19,
+     25,
+     309,
+     570,
+     403
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q6biii",
+     "spec_primary": "4PH1:6.11P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "6.11P vs 1.11"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q7a",
+   "label": "7(a)",
+   "q": "7",
+   "marks": 1,
+   "text": "State what is meant by the term **renewable energy resource**.",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 97,
+     "y1": 196
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q7-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "idea that the source will not run out / can be replaced (condone infinite; accept replenished) (1)",
+    "ignore recycled or re-used"
+   ],
+   "accepted": [
+    "replenished",
+    "infinite"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many scored. Those who did not thought renewable meant 'always available', which is not true for wind, or involved some element of recycling.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "misconception",
+      "text": "Renewable means always available, or involves recycling"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.19P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "recall or definition",
+    "command_word": "State",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "Renewable resources are only covered by 4.19P (large-scale production from renewable and non-renewable resources).",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     97,
+     570,
+     196
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q7a",
+     "spec_primary": "4PH1:4.19P",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q7b",
+   "label": "7(b)",
+   "q": "7",
+   "marks": 4,
+   "text": "The diagram shows the design of a HEP station.\n[[fig:Q7b-fig1]]\n\nWater flows from the upper lake to the lower lake through the turbine.\n\nThe turbine is connected to a generator, which generates electricity.\n\nDescribe the energy transfers involved in generating electricity in the HEP station.",
+   "loc": [
+    {
+     "page": 20,
+     "y0": 196,
+     "y1": 790
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q7b-fig1",
+     "page": 20,
+     "box": [
+      102,
+      242,
+      499,
+      409
+     ],
+     "label": "cross-section diagram of a hydroelectric station with labelled upper lake, tunnel, direction of water flow, turbine, generator, transformer, pylon and lower lake",
+     "kind": "diagram",
+     "as_text": "no",
+     "marker": "script"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q7-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any four from:",
+    "MP1 water has (high) gravitational potential energy / GPE store (1)",
+    "MP2 water loses GPE / gains kinetic energy (GPE to KE scores MP1 and MP2) (1)",
+    "MP3 transfers mechanically (to water, turbine or generator), e.g. KE of water to KE of turbine, KE of turbine to KE of generator (1)",
+    "MP4 energy is transferred electrically (from the power station) (1)",
+    "MP5 energy is wasted by heating / radiation e.g. infrared, sound (1)",
+    "condone 'turns into', 'becomes' for 'transfers'"
+   ],
+   "accepted": [
+    "transfer of heat or sound energy to surroundings",
+    "KE of water to KE of turbine",
+    "KE of turbine to KE of generator"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Two routes to full marks: stores and transfers, or types of energy and the device doing the change. Many referred to GPE and KE of water; the turbine and generator stage was often muddled.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Muddled energy descriptions at the turbine and generator stage"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.18P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "diagram",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     20,
+     25,
+     196,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q7b",
+     "spec_primary": "4PH1:4.18P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q7ci",
+   "label": "7(c)(i)",
+   "q": "7c(i)",
+   "marks": 1,
+   "text": "Give one advantage of generating electricity using the HEP station rather than the wind farm.",
+   "loc": [
+    {
+     "page": 21,
+     "y0": 84,
+     "y1": 225
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q7c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any one from: energy can be supplied more reliably by HEP (e.g. does not depend on weather); HEP produces less (environmental) noise; HEP can respond (quickly) to demand (1)",
+    "ignore cost factors; ignore visual pollution"
+   ],
+   "accepted": [
+    "does not depend on the weather"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many candidates successfully identified at least one advantage of a hydroelectric station over a wind farm.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.19P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     21,
+     25,
+     84,
+     570,
+     225
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q7ci",
+     "spec_primary": "4PH1:4.19P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q7cii",
+   "label": "7(c)(ii)",
+   "q": "7c(ii)",
+   "marks": 1,
+   "text": "Give one disadvantage of generating electricity using the HEP station rather than the wind farm.",
+   "loc": [
+    {
+     "page": 21,
+     "y0": 225,
+     "y1": 365
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q7c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any one from: large area of land needs to be flooded; location dependent / mountainous area; damage to habitats (1)",
+    "ignore cost factors; ignore visual pollution"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many candidates successfully described one disadvantage of a hydroelectric power station.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.19P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Give",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     21,
+     25,
+     225,
+     570,
+     365
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q7cii",
+     "spec_primary": "4PH1:4.19P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q7ciii",
+   "label": "7(c)(iii)",
+   "q": "7c(iii)",
+   "marks": 3,
+   "text": "The HEP station has an electric pump that can pump water from the lower lake back to the upper lake.\n\nThe pump can be powered using electricity generated by the wind farm.\n\nExplain how the HEP station and wind farm can be used together to maximise the effectiveness of generating electricity.",
+   "loc": [
+    {
+     "page": 21,
+     "y0": 365,
+     "y1": 648
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q7c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "any THREE from:",
+    "MP1 idea that the wind farm cannot store energy (1)",
+    "MP2 idea of wind powering the pump when (energy) demand is low (do not credit simple reference to wind farm powering pump) (1)",
+    "MP3 idea that (therefore) the upper lake acts as an energy store for wind farm output (allow acts like a battery) (1)",
+    "MP4 (so that) energy is released from the upper lake to the HEP when demand is high (or when it is not windy) (1)",
+    "MP5 idea that more electricity / energy is transferred usefully (condone less energy wasted or lost) (1)"
+   ],
+   "accepted": [
+    "upper lake acts like a battery",
+    "less energy or electricity wasted or lost"
+   ],
+   "rejected": [
+    "simple reference to wind farm powering pump"
+   ],
+   "mcq_key": "",
+   "er": {
+    "comment": "Broad understanding of context, but technical language limited marks. Candidates often repeated large portions of the question. Few gave MP1; rather more gave MP2 to MP4; MP5 rarely appeared.",
+    "figure": "Few candidates stated the first marking point at all.",
+    "band": "partial only",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Repeating the question wording rather than processing the ideas"
+     },
+     {
+      "type": "extended writing structure",
+      "text": "Not linking storage, low demand and release at high demand"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:4.19P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Explain",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     0.98
+    ]
+   },
+   "box": [
+    [
+     21,
+     25,
+     365,
+     570,
+     648
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q7ciii",
+     "spec_primary": "4PH1:4.19P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q8a",
+   "label": "8(a)",
+   "q": "8",
+   "marks": 1,
+   "text": "The water bath is filled with water at an initial temperature of $15\\,^\\circ$C.\n\nCalculate the initial temperature of the water in kelvin.\n\ninitial temperature = ____ K",
+   "loc": [
+    {
+     "page": 22,
+     "y0": 329,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q8-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "288 K (allow 288.15 or 288.16) (1)"
+   ],
+   "accepted": [
+    "288.15 K",
+    "288.16 K"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Most converted correctly to kelvin. Some subtracted 273 to give a negative number, which cannot be correct.",
+    "figure": "Most candidates successfully converted the temperature in degrees C to kelvin.",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Subtracting 273 instead of adding"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.17",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     22,
+     25,
+     329,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q8a",
+     "spec_primary": "4PH1:5.17",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q8bi",
+   "label": "8(b)(i)",
+   "q": "8b(i)",
+   "marks": 2,
+   "text": "Describe how the energy of the water molecules changes as the temperature of the water increases.",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 82,
+     "y1": 242
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q8b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "(energy of molecules) increases (1)",
+    "kinetic energy increases (scores both marks; allow KE) (1)"
+   ],
+   "accepted": [
+    "KE for kinetic energy"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Virtually all recognised that the energy of the molecules increases with temperature. The majority also described that it was the kinetic energy that increases.",
+    "figure": "The majority of candidates also described that it was the kinetic energy that increases.",
+    "band": "50 to 75",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.19",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "medium",
+    "unsure": true
+   },
+   "notes": "5.19 is stated for gases; water is a liquid here. Alternatives 5.10P or 5.18.",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     82,
+     570,
+     242
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q8bi",
+     "spec_primary": "4PH1:5.8P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": true,
+     "sampled_as": "unsure",
+     "note": "5.8P vs 5.19"
+    },
+    "agree": false,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q8bii",
+   "label": "8(b)(ii)",
+   "q": "8b(ii)",
+   "marks": 3,
+   "text": "The table shows some information about the heating element in the water bath and the heating process.\n\n[[fig:Q8bii-fig1]]\n| Initial temperature of water | 15 °C |\n|---|---|\n| Final temperature of water | 60 °C |\n| Voltage of heating element | 230 V |\n| Current in heating element | 1.5 A |\n| Time taken to heat water | 45 minutes |\n\nCalculate the energy transferred by the heating element in the water bath during the heating process.\n\nenergy transferred = ____ J",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 242,
+     "y1": 575
+    }
+   ],
+   "figures": [
+    {
+     "id": "Q8bii-fig1",
+     "page": 23,
+     "box": [
+      174,
+      280,
+      421,
+      408
+     ],
+     "label": "two-column table of heating information: initial and final temperature of water, voltage and current of heating element, and time taken to heat water, with values and units",
+     "kind": "table",
+     "as_text": "yes",
+     "marker": "script"
+    }
+   ],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q8b-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "substitution into E = V x I x t (1)",
+    "conversion of minutes to seconds, independent mark, allow x60 seen anywhere (1)",
+    "evaluation: 9.3 x 10^5 J (allow 931 500 J however rounded) (1)",
+    "e.g. time = 45 x 60 = 2700 s; energy = 230 x 1.5 x 2700",
+    "15 525 J scores 2 marks however rounded; 258.75 J scores 2 however rounded"
+   ],
+   "accepted": [
+    "931 500 J however rounded"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "A relatively straightforward calculation; the only common error was omitting the conversion from minutes to seconds.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Omitting conversion of 45 minutes to 2700 seconds"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:2.5",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "units and standard form",
+     "substitute or rearrange one equation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "formula sheet"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "The ER general remark that most completed 8(b)(ii)-(iii) relatively successfully is used for the band.",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     242,
+     570,
+     575
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q8bii",
+     "spec_primary": "4PH1:2.5",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q8biii",
+   "label": "8(b)(iii)",
+   "q": "8b(iii)",
+   "marks": 3,
+   "text": "Calculate the mass of water being heated.\n\nAssume that all the energy is transferred to the thermal store of the water.\n[for water, specific heat capacity = 4200 J / kg $^\\circ$C]\n\nmass of water = ____ kg",
+   "loc": [
+    {
+     "page": 23,
+     "y0": 575,
+     "y1": 790
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q8b-stem",
+     "use": "whole"
+    },
+    {
+     "part": "IG-PH-2P-2406-Q8bii",
+     "use": "the table and the energy transferred"
+    }
+   ],
+   "ms": [
+    "substitution into Q = m x c x delta T (allow ecf from (ii)) (1)",
+    "rearrangement, allow in either order (1)",
+    "evaluation: mass = 9.3 x 10^5 / (4200 x 45) = 4.9 kg (1)",
+    "e.g. 9.3 x 10^5 = mass x 4200 x (60 - 15)",
+    "ecf: answer rounding to 0.082 kg from 15 525 J scores 3; to 0.0014 kg from 258.75 J scores 3"
+   ],
+   "accepted": [],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "A little more complex. Some confused the energy transfer with specific heat capacity; others rearranged incorrectly. The majority completed both (ii) and (iii) relatively successfully; ECF was applied.",
+    "figure": "",
+    "band": "50 to 75",
+    "errors": [
+     {
+      "type": "maths",
+      "text": "Incorrect rearrangement of the specific heat capacity equation"
+     },
+     {
+      "type": "knowledge",
+      "text": "Confusing energy transferred with specific heat capacity"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.13P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "calculation",
+    "command_word": "Calculate",
+    "maths_skill": [
+     "multi-step calculation"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "single answer",
+    "stimulus": "table of data",
+    "ecf": "yes",
+    "unit_sf_penalty": "none",
+    "auto_markable": "yes",
+    "resources": [
+     "formula sheet"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [
+     "IG-PH-2P-2406-Q8bii"
+    ],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": false,
+    "method": "words and numbers match page; formatting not checked",
+    "score": [
+     1.0,
+     0.84
+    ]
+   },
+   "box": [
+    [
+     23,
+     25,
+     575,
+     570,
+     790
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q8biii",
+     "spec_primary": "4PH1:5.13P",
+     "question_type": "calculation",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q8ci",
+   "label": "8(c)(i)",
+   "q": "8c(i)",
+   "marks": 2,
+   "text": "Describe the arrangement of particles in a gas.",
+   "loc": [
+    {
+     "page": 24,
+     "y0": 84,
+     "y1": 238
+    }
+   ],
+   "figures": [],
+   "needs": [
+    {
+     "block": "IG-PH-2P-2406-Q8c-stem",
+     "use": "whole"
+    }
+   ],
+   "ms": [
+    "particles are arranged randomly (condone moving randomly; condone irregular) (1)",
+    "idea that particles are spread out or widely spaced (idea of large gaps) (1)"
+   ],
+   "accepted": [
+    "moving randomly",
+    "irregular for random",
+    "large gaps"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Many answered very well. By far most scored at least one mark for randomness; less often they mentioned the particles being widely spread apart.",
+    "figure": "",
+    "band": "not stated",
+    "errors": []
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.10P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "needs context",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     24,
+     25,
+     84,
+     570,
+     238
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q8ci",
+     "spec_primary": "4PH1:5.10P",
+     "question_type": "recall or definition",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  },
+  {
+   "id": "IG-PH-2P-2406-Q8cii",
+   "label": "8(c)(ii)",
+   "q": "8c(ii)",
+   "marks": 2,
+   "text": "Describe **two** differences between evaporation and boiling.",
+   "loc": [
+    {
+     "page": 24,
+     "y0": 238,
+     "y1": 445
+    }
+   ],
+   "figures": [],
+   "needs": [],
+   "ms": [
+    "boiling happens at a specific or fixed temperature or 100 degrees C but evaporation happens at any temperature (needs comparison; condone a lower temperature compared with boiling point) (1)",
+    "boiling happens throughout a liquid but evaporation only happens at the surface (ignore reference to bubbles) (1)"
+   ],
+   "accepted": [
+    "evaporation at a lower temperature than the boiling point"
+   ],
+   "rejected": [],
+   "mcq_key": "",
+   "er": {
+    "comment": "Required comparing two definitions of changes of state; the mark scheme is clear on what is acceptable. A correct but unrelated comment did not cover where each process happens.",
+    "figure": "",
+    "band": "not stated",
+    "errors": [
+     {
+      "type": "precise wording",
+      "text": "Giving true statements that do not compare temperature or location of the two processes"
+     }
+    ]
+   },
+   "tags": {
+    "spec_primary": "4PH1:5.9P",
+    "spec_secondary": "",
+    "secondary_reason": "",
+    "question_type": "explanation (1 to 4 marks)",
+    "command_word": "Describe",
+    "maths_skill": [
+     "none"
+    ],
+    "practical_skill": "none",
+    "skill_area": "",
+    "response_format": "free response",
+    "stimulus": "none",
+    "ecf": "no",
+    "unit_sf_penalty": "none",
+    "auto_markable": "no",
+    "resources": [
+     "none"
+    ],
+    "standalone": "alone",
+    "uses_answer_from": [],
+    "confidence": "high",
+    "unsure": false
+   },
+   "notes": "",
+   "verified": {
+    "value": true,
+    "method": "text match",
+    "score": [
+     1.0,
+     1.0
+    ]
+   },
+   "box": [
+    [
+     24,
+     25,
+     238,
+     570,
+     445
+    ]
+   ],
+   "checks": {
+    "second_tag": {
+     "id": "IG-PH-2P-2406-Q8cii",
+     "spec_primary": "4PH1:5.9P",
+     "question_type": "explanation (1 to 4 marks)",
+     "unsure": false,
+     "sampled_as": "random",
+     "note": ""
+    },
+    "agree": true,
+    "model": "sonnet"
+   }
+  }
+ ],
+ "embargo": "public",
+ "in_student_bank": true,
+ "course": "igcse",
+ "format": "bank v2 (30 Nov 2026)"
+}
