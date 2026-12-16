@@ -1,0 +1,66 @@
+topic,star,star name,released,ready now,figure,uses an earlier answer,paper 1P,paper 2P,multiple choice,calculation,tag unsure,marks
+forces,S1,Scalars and vectors,8,6,1,1,5,3,0,0,1,12
+forces,S2,Speed,28,9,17,2,26,2,0,4,11,68
+forces,S3,Distance-time graphs,8,0,6,2,8,0,0,0,1,15
+forces,S4,Acceleration,25,9,12,4,22,3,0,7,3,78
+forces,S5,Velocity-time graphs,28,1,26,1,28,0,0,0,3,78
+forces,S6,Types of force and friction,14,1,11,2,13,1,0,0,11,26
+forces,S7,Resultant force,15,0,15,0,14,1,0,0,8,28
+forces,S8,"Force, mass and acceleration (F = ma)",18,9,4,5,14,4,0,5,2,46
+forces,S9,Weight and gravitational field strength,14,11,3,0,9,5,2,6,2,28
+forces,S10,Falling objects and terminal velocity,14,3,10,1,14,0,0,0,1,43
+forces,S11,Stopping distances,13,9,4,0,13,0,5,1,0,29
+forces,S12,Stretching and Hooke's law,24,5,18,1,19,5,0,1,7,58
+electricity,S13,"Charge, current, a.c. and d.c.",35,24,9,2,17,18,1,7,4,68
+electricity,S14,Voltage and energy,16,14,2,0,11,5,3,6,0,32
+electricity,S15,Resistance and V = IR,38,11,25,2,35,3,0,1,8,85
+electricity,S16,I-V graphs,36,8,24,4,35,1,0,0,5,84
+electricity,S17,LDRs and thermistors,12,0,12,0,12,0,0,0,2,24
+electricity,S18,Series circuits,23,0,23,0,23,0,0,0,8,60
+electricity,S19,Parallel circuits and junctions,24,0,23,1,22,2,0,0,9,44
+electricity,S20,"Heating effect, power and energy",29,15,13,1,25,4,0,7,3,67
+electricity,S21,Mains safety,9,4,5,0,9,0,0,0,0,17
+waves,S22,Wave basics,24,11,13,0,22,2,3,0,5,42
+waves,S23,Wave equations,45,24,13,8,23,22,0,13,9,100
+waves,S24,"Doppler, reflection and refraction",21,5,14,2,17,4,0,0,8,62
+waves,S25,The EM spectrum,19,9,10,0,16,3,1,0,7,30
+waves,S26,Uses and dangers of EM waves,23,18,5,0,16,7,8,0,2,34
+waves,S27,"Light, sound and ray diagrams",34,5,29,0,31,3,0,1,6,61
+waves,S28,Refraction and refractive index,45,14,23,8,37,8,0,0,12,94
+waves,S29,Total internal reflection,32,19,12,1,29,3,0,8,7,66
+energy,S30,Energy stores and conservation,44,21,23,0,30,14,6,0,5,88
+energy,S31,Efficiency and Sankey diagrams,21,6,12,3,18,3,0,3,5,57
+energy,S32,"Conduction, convection and radiation",40,6,34,0,35,5,2,0,9,101
+energy,S33,Radiation and insulation,26,2,23,1,13,13,0,0,11,60
+energy,S34,Work done,17,9,5,3,12,5,0,3,3,34
+energy,S35,GPE and KE,35,12,20,3,21,14,0,7,5,88
+energy,S36,Power,23,5,14,4,7,16,0,3,9,54
+solids-liquids-gases,S37,Density,21,10,9,2,15,6,1,4,0,49
+solids-liquids-gases,S38,Measuring density (practical),22,11,10,1,18,4,2,0,3,52
+solids-liquids-gases,S39,Pressure,18,6,10,2,16,2,0,1,3,46
+solids-liquids-gases,S40,Pressure in liquids and gases,36,16,17,3,36,0,0,5,4,65
+solids-liquids-gases,S41,Gas molecules and pressure,10,2,8,0,9,1,0,0,3,26
+solids-liquids-gases,S42,Absolute zero and the Kelvin scale,9,4,5,0,6,3,0,3,1,13
+solids-liquids-gases,S43,Temperature and molecular speed,13,3,10,0,9,4,0,0,4,27
+solids-liquids-gases,S44,Gas laws,32,11,18,3,30,2,0,5,12,88
+magnetism,S45,Magnets and materials,18,6,12,0,17,1,2,0,2,31
+magnetism,S46,Magnetic field patterns,26,7,19,0,24,2,0,0,6,60
+magnetism,S47,Magnetic field of a current,8,1,7,0,4,4,0,0,2,17
+magnetism,S48,The motor effect,31,1,28,2,23,8,0,0,7,74
+magnetism,S49,Induced voltage,23,3,17,3,19,4,0,0,4,50
+magnetism,S50,Generators,7,0,7,0,7,0,0,0,2,16
+radioactivity,S51,Atoms and isotopes,21,18,3,0,15,6,9,0,4,30
+radioactivity,S52,"Alpha, beta and gamma",37,18,16,3,33,4,6,0,6,67
+radioactivity,S53,Nuclear equations,21,13,8,0,15,6,2,5,2,40
+radioactivity,S54,Detection and background radiation,15,12,3,0,12,3,0,0,4,24
+radioactivity,S55,Activity and half-life,45,25,17,3,42,3,6,8,7,90
+radioactivity,S56,Uses and dangers,16,11,5,0,14,2,0,0,5,39
+radioactivity,S57,Fission,12,4,8,0,8,4,0,0,2,25
+radioactivity,S58,Chain reactions and reactors,18,11,7,0,11,7,2,0,1,40
+radioactivity,S59,Fusion,24,19,3,2,11,13,3,1,1,52
+astrophysics,S60,Galaxies and the universe,10,9,1,0,7,3,5,0,0,12
+astrophysics,S61,Gravity on other worlds,9,6,3,0,9,0,1,0,1,17
+astrophysics,S62,Orbits,37,14,23,0,36,1,3,0,3,53
+astrophysics,S63,Orbital speed,20,7,10,3,13,7,0,7,1,58
+astrophysics,S64,Star colour and temperature,12,3,9,0,11,1,2,0,2,26
+astrophysics,S65,Life cycles of stars,27,15,12,0,22,5,3,0,5,83

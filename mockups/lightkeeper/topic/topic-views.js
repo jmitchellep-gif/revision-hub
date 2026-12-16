@@ -1,19 +1,40 @@
-/* Radioactivity star pages: Learn cards, exam questions with guided marking, and the timed topic review.
-   Loaded after the page's own script (uses esc, ic, S, DEMO, renderNav from it), plus:
-   radioactivity-learn.js (COSMOS_LEARN), radioactivity-exam.js (COSMOS_EXAM, released papers only),
-   ../questions/mark.js (LKMark) and ../questions/radioactivity-data.js (Star check items, for the topic review).
-   Results are kept in this browser only (localStorage "lk-rad-results"); demo data only, never real students. */
+/* Shared star-page views for every topic: Learn cards, exam questions with guided marking, and the timed topic review.
+   One file for all topics. Loaded after the topic page's own script (uses esc, ic, S, DEMO, renderNav from it), plus:
+   <topic>-stars.js (COSMOS_TOPIC), <topic>-learn.js (COSMOS_LEARN), <topic>-exam.js (COSMOS_EXAM, released papers only,
+   from tools/topic/gen_exam.py), ../questions/mark.js (LKMark) and ../questions/<topic>-data.js (Star check items).
+   Results are kept in this browser only (localStorage, one key per topic: "lk-rad-results" for Radioactivity);
+   demo data only, never real students. */
 (function(){
 "use strict";
 var LEARN = window.COSMOS_LEARN || {}, EXAM = window.COSMOS_EXAM || [], M = window.LKMark;
-var Q = (window.LK_QUESTIONS || {}).radioactivity;
+var TOPIC = (window.COSMOS_TOPIC || {}).topic || "Radioactivity", SLUG = TOPIC.toLowerCase().replace(/[^a-z]+/g, "-");
+var Q = (window.LK_QUESTIONS || {})[SLUG] || {items: []};
+var RKEY = SLUG === "radioactivity" ? "lk-rad-results" : "lk-" + SLUG + "-results";
 var $ = function(s){ return document.querySelector(s); };
 var STAR = {}; S.forEach(function(s){ STAR[s.id] = s; });
 
 /* ---------- shared bits ---------- */
 // [[A|Z|X]] -> stacked nuclide; a chain of symbols with + or → never breaks across lines (John, 16 Dec)
+// The exam bank stores maths as LaTeX ($...$). Turn the bits it uses into plain text: nuclides become [[A|Z|X]]
+// (drawn stacked below), powers become superscripts, symbols become their characters.
+var SUP0 = "\u0001", SUP1 = "\u0002";
+function delatex(t){
+  t = String(t == null ? "" : t);
+  t = t.replace(/\\ce\{((?:[^{}]|\{[^{}]*\})*)\}/g, "$1").replace(/\$/g, "").replace(/->/g, "→");
+  var SYM = {times: "×", rightarrow: "→", longrightarrow: "→", Omega: "Ω", alpha: "α", beta: "β", gamma: "γ", ldots: "…", cdot: "·", approx: "≈",
+    degree: "°", circ: "°", mu: "μ", lambda: "λ", Delta: "Δ", pm: "±", quad: " ", qquad: "  ", square: "□"};
+  t = t.replace(/\\boxed\{\\phantom\{[^}]*\}\}/g, "□").replace(/\\(?:mathrm|text)\{([^}]*)\}/g, "$1").replace(/\\(?:mathrm|text)(?=[A-Z])/g, "");
+  t = t.replace(/\\([A-Za-z]+)/g, function(m, w){ return SYM[w] || m; });
+  t = t.replace(/\\[,;: ]/g, " ").replace(/\{\}/g, "");
+  // nuclide: ^{A}_{Z}X, also ^{A}_Z X, blanks to fill (……, □) and a symbol written just after
+  t = t.replace(/\^\{([^{}]+)\}_(?:\{\s*([^{}]+?)\s*\}|(-?\d+))\s*([A-Z][a-z]?|[αβγnepX](?![a-z]))?/g, function(_, a, z1, z2, x){ return "[[" + a.trim() + "|" + (z1 || z2) + "|" + (x || "?") + "]]"; });
+  t = t.replace(/\^([^\s{}]+?)_([^\s{}]+?)(?=[A-Za-zαβγ])([A-Z][a-z]?|[αβγnepX])/g, function(_, a, z, x){ return "[[" + a + "|" + z + "|" + x + "]]"; });
+  t = t.replace(/\^([…□]+)/g, "$1");
+  t = t.replace(/\^\{(-?[\d.]+)\}|\^(-?\d+|[a-z]\b)/g, function(_, a, b){ return SUP0 + (a || b).replace("-", "−") + SUP1; });
+  return t.replace(/\{([^{}]*)\}/g, "$1");
+}
 function rich(t){
-  t = esc(t);
+  t = esc(delatex(t)).replace(/\u0001([^\u0002]*)\u0002/g, "<sup>$1</sup>");
   var NUC = "\\[\\[[^\\]]+\\]\\]", TERM = "(?:\\d+ )?(?:" + NUC + "|\\?)";
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
@@ -22,8 +43,8 @@ function rich(t){
 }
 function para(t){ return String(t || "").split(/\n{2,}/).map(function(p){ return '<p>' + rich(p).replace(/\n/g, "<br>") + '</p>'; }).join(""); }
 function today(){ var d = new Date(); return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]; }
-function results(){ try { return JSON.parse(localStorage.getItem("lk-rad-results")) || []; } catch (e) { return []; } }
-function saveResult(r){ var a = results(); a.push(r); try { localStorage.setItem("lk-rad-results", JSON.stringify(a)); } catch (e) {} }
+function results(){ try { return JSON.parse(localStorage.getItem(RKEY)) || []; } catch (e) { return []; } }
+function saveResult(r){ var a = results(); a.push(r); try { localStorage.setItem(RKEY, JSON.stringify(a)); } catch (e) {} }
 window.COSMOS_RESULTS = results;
 function getGuided(){ try { return localStorage.getItem("lk-guided") !== "off"; } catch (e) { return true; } }
 function setGuided(v){ try { localStorage.setItem("lk-guided", v ? "on" : "off"); } catch (e) {} }
@@ -38,12 +59,17 @@ var STOP = ("a an the of to in is it its and or but for on at by with as are be 
   "idea e.g eg ie i.e allow accept ignore reject owtte mp1 mp2 mp3 mp4 mp5 mp6 mp7 mp8 mp9 mp10 plus marks mark max use used using will can " +
   "which who what when how there their they them more less very also only some evidence evaluation however presented means correct answer " +
   "calculation substitution rearrangement value statement reference mention suitable owtte ecf dop condone award given shown seen").split(" ");
-function words(t){ return String(t).toLowerCase().replace(/\(\d\)/g, " ").replace(/[^a-z0-9\-−]+/g, " ").split(" ").filter(function(w){ return w.length > 2 && STOP.indexOf(w) < 0; }); }
+function words(t){ return delatex(t).replace(/[\u0001\u0002]/g, "").toLowerCase().replace(/\(\d\)/g, " ").replace(/[^a-z0-9\-−]+/g, " ").split(" ").filter(function(w){ return w.length > 2 && STOP.indexOf(w) < 0; }); }
 function stem(w){ return w.replace(/(ing|ed|es|s)$/, ""); }
 function keyWords(point){ var seen = {}, out = []; words(point).forEach(function(w){ var k = stem(w); if (!seen[k]){ seen[k] = 1; out.push(w); } }); return out.slice(0, 6); }
 function hasWord(answer, w){ var A = words(answer).map(stem); return A.indexOf(stem(w)) >= 0; }
-function cleanPoint(t){ return String(t).replace(/\s*\(\d\)\s*$/, "").replace(/^MP\d+\s*/i, ""); }
+function cleanPoint(t){ return String(t).replace(/\s*\(\d\)\s*$/, "").replace(/^MP\d+[.:)]?\s*/i, ""); }
 function maxMarks(p){ return p.marks; }
+// A scheme line ending "(1)" is a mark point. Other lines ("any two from:", "ignore ...", "e.g. ...") are the
+// examiners' notes: shown, never ticked. A part with no "(1)" lines at all keeps every line tickable.
+function weight(m){ var w = /\((\d)\)\s*$/.exec(m); return w ? +w[1] : 1; }
+function marksFor(p, ticks){ var n = 0; Object.keys(ticks).forEach(function(k){ if (ticks[k] && isPoint(p, +k)) n += weight(p.ms[k]); }); return Math.min(p.marks, n); }
+function isPoint(p, i){ var pts = p.ms.filter(function(m){ return /\(\d\)\s*$/.test(m); }).length; return !pts || /\(\d\)\s*$/.test(p.ms[i]); }
 
 /* ---------- Learn ---------- */
 function renderLearn(s){
@@ -60,7 +86,10 @@ function renderLearn(s){
 }
 
 /* ---------- Exam questions: list ---------- */
-function partsOf(id){ return EXAM.filter(function(p){ return p.star === id; }); }
+// Double Award (4SD0) students sit Paper 1P only, so they never see Paper 2P parts
+function route(){ var q = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1]; if (q) return q; try { return localStorage.getItem("lk-route") === "4SD0" ? "4SD0" : "4PH1"; } catch (e) { return "4PH1"; } }
+function partsOf(id){ var da = route() === "4SD0"; return EXAM.filter(function(p){ return p.star === id && !(da && p.pp === "2P"); }); }
+function onPaper(p){ return p.type === "sketch or draw"; }
 function lastFor(pid){ var r = results().filter(function(x){ return x.part === pid; }); return r[r.length - 1]; }
 function renderExamList(s){
   var ps = partsOf(s.id);
@@ -87,7 +116,8 @@ function questionHTML(p, st, lock){
       if (lock){ if (o[0] === p.key){ cls += " right"; mark = ic("tick"); } else if (st.pick === o[0]){ cls += " wrong"; mark = ic("cross"); } }
       return '<button class="opt' + cls + '" data-pick="' + o[0] + '"' + (lock ? ' disabled' : '') + '><b>' + o[0] + '</b><span>' + rich(o[1]) + '</span>' + mark + '</button>'; }).join("") + '</div>';
   } else {
-    h += lock ? '<div class="ans locked">' + highlight(st.ans, p) + '</div>'
+    h += onPaper(p) ? (lock ? '<div class="ans locked"><span class="none">Drawn on paper.</span></div>' : '')
+       : lock ? '<div class="ans locked">' + highlight(st.ans, p) + '</div>'
               : '<textarea class="ans" data-ans rows="' + Math.min(10, 2 + p.marks * 2) + '" aria-label="Your answer" spellcheck="true">' + esc(st.ans) + '</textarea>';
   }
   return h;
@@ -95,29 +125,30 @@ function questionHTML(p, st, lock){
 // mark the student's own words that match a scheme point (underline + bold, never colour alone)
 function highlight(ans, p){
   if (!String(ans).trim()) return '<span class="none">No answer written.</span>';
-  var keys = []; p.ms.forEach(function(m){ keyWords(m).forEach(function(w){ keys.push(stem(w)); }); });
+  var keys = []; p.ms.forEach(function(m, i){ if (isPoint(p, i)) keyWords(m).forEach(function(w){ keys.push(stem(w)); }); });
   return esc(ans).split(/(\s+)/).map(function(tok){ var w = tok.toLowerCase().replace(/[^a-z0-9\-−]/g, ""); return w.length > 2 && keys.indexOf(stem(w)) >= 0 ? '<mark>' + tok + '</mark>' : tok; }).join("").replace(/\n/g, "<br>");
 }
 function markingHTML(p, st){
-  var g = getGuided(), got = Math.min(maxMarks(p), Object.keys(st.ticks).filter(function(k){ return st.ticks[k]; }).length);
+  var g = getGuided(), got = marksFor(p, st.ticks);
   var h = '<div class="mhead"><h2>Mark it with the mark scheme</h2>' +
     '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button></div>';
   if (g) h += '<p class="hint">Tick each point your answer makes. The words that earn each point are listed; yours are marked in your answer.</p>';
   h += '<ol class="ms">' + p.ms.map(function(m, i){
+    if (!isPoint(p, i)) return '<li class="note"><span class="pt">' + rich(m) + '</span></li>';
     var on = !!st.ticks[i], kw = g ? keyWords(m) : [];
     return '<li class="' + (on ? "on" : "") + '"><button class="tick" data-tick="' + i + '" aria-pressed="' + on + '" aria-label="I made this point"' + (st.done ? " disabled" : "") + '>' + (on ? ic("tick") : "") + '</button>' +
       '<div><span class="pt">' + rich(cleanPoint(m)) + '</span>' +
       (kw.length ? '<span class="kw">' + kw.map(function(w){ var y = hasWord(st.ans, w); return '<span class="chipw' + (y ? " y" : "") + '">' + (y ? ic("tick") : "") + esc(w) + '</span>'; }).join("") + '</span>' : '') + '</div></li>';
   }).join("") + '</ol>';
-  if (g && (p.accepted.length || p.rejected.length)) h += '<div class="acc">' + (p.accepted.length ? '<p><b>Also accepted:</b> ' + p.accepted.map(esc).join("; ") + '</p>' : '') + (p.rejected.length ? '<p><b>Not accepted:</b> ' + p.rejected.map(esc).join("; ") + '</p>' : '') + '</div>';
-  if (g && p.er.errors.length) h += '<div class="didyou"><div class="k">Did you…?</div><ul>' + p.er.errors.map(function(e){ return '<li>' + esc(e) + '</li>'; }).join("") + '</ul><p class="small">Common slips from the examiners\' report.</p></div>';
-  h += '<div class="mfoot"><span class="score"><b>' + got + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + (p.ms.length > p.marks ? ' (up to ' + p.marks + ')' : '') + '</span>' +
+  if (g && (p.accepted.length || p.rejected.length)) h += '<div class="acc">' + (p.accepted.length ? '<p><b>Also accepted:</b> ' + p.accepted.map(rich).join("; ") + '</p>' : '') + (p.rejected.length ? '<p><b>Not accepted:</b> ' + p.rejected.map(rich).join("; ") + '</p>' : '') + '</div>';
+  if (g && p.er.errors.length) h += '<div class="didyou"><div class="k">Did you…?</div><ul>' + p.er.errors.map(function(e){ return '<li>' + rich(e) + '</li>'; }).join("") + '</ul><p class="small">Common slips from the examiners\' report.</p></div>';
+  h += '<div class="mfoot"><span class="score"><b>' + got + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + (p.ms.filter(function(m, i){ return isPoint(p, i); }).reduce(function(t, m){ return t + weight(m); }, 0) > p.marks ? ' (up to ' + p.marks + ')' : '') + '</span>' +
     (st.done ? '' : '<button class="btn done" data-done>Done</button>') + '</div>';
   return h;
 }
 function examinerHTML(p){
   if (!p.er.comment) return "";
-  return '<div class="examiner"><div class="k">What the examiners said</div><p>' + esc(p.er.comment) + '</p>' + (p.er.band && p.er.band !== "not stated" ? '<p class="small">Examiners\' report band: ' + esc(p.er.band) + '</p>' : '') + '</div>';
+  return '<div class="examiner"><div class="k">What the examiners said</div><p>' + rich(p.er.comment) + '</p>' + (p.er.band && p.er.band !== "not stated" ? '<p class="small">Examiners\' report band: ' + esc(p.er.band) + '</p>' : '') + '</div>';
 }
 function renderPart(s, pid){
   var ps = partsOf(s.id), i = ps.map(function(p){ return p.id; }).indexOf(pid), p = ps[i];
@@ -126,7 +157,7 @@ function renderPart(s, pid){
   var h = '<div class="headrow"><div class="grow">' + '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>' +
     '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + esc(p.spec) + ' · ' + esc(p.cmd || p.type) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
   h += '<section class="box qbox">' + questionHTML(p, st, st.committed);
-  if (!st.committed) h += '<div class="acts"><button class="btn main" data-commit' + (mcq && !st.pick ? " disabled" : "") + '>' + (mcq ? "Check" : "Commit answer") + '</button>' + (mcq ? '' : '<span class="small">The mark scheme opens once your answer is in. You can\'t change it after.</span>') + '</div>';
+  if (!st.committed) h += '<div class="acts"><button class="btn main" data-commit' + (mcq && !st.pick ? " disabled" : "") + '>' + (mcq ? "Check" : onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' + (mcq || onPaper(p) ? '' : '<span class="small">The mark scheme opens once your answer is in. You can\'t change it after.</span>') + '</div>';
   h += '</section>';
   if (st.committed && mcq){
     var ok = st.pick === p.key;
@@ -156,7 +187,7 @@ function partClick(e, s, pid){
   if (e.target.closest("[data-guided]")){ setGuided(!getGuided()); renderPart(s, pid); return; }
   if ((t = e.target.closest("[data-tick]"))){ st.ticks[t.dataset.tick] = !st.ticks[t.dataset.tick]; renderPart(s, pid); return; }
   if (e.target.closest("[data-done]")){
-    st.done = true; var got = Math.min(p.marks, Object.keys(st.ticks).filter(function(k){ return st.ticks[k]; }).length);
+    st.done = true; var got = marksFor(p, st.ticks);
     saveResult({star: s.id, kind: "Exam question", part: pid, got: got, of: p.marks, date: today(), auto: false}); renderPart(s, pid); return;
   }
   if (e.target.closest("[data-savefix]")){ st.fixSaved = true; var el = $("#fixsaved"); if (el) el.textContent = "Saved."; return; }
@@ -179,7 +210,7 @@ function buildReview(){
   }); });
   var aMarks = A.length, B = [], bMarks = 0;
   // one exam part per star first (written answers preferred), then fill up to about the same number of marks
-  var pool = {}; S.forEach(function(s){ pool[s.id] = shuffle(partsOf(s.id).filter(function(p){ return p.marks <= 4; })); });
+  var pool = {}; S.forEach(function(s){ pool[s.id] = shuffle(partsOf(s.id).filter(function(p){ return p.marks <= 4 && !onPaper(p); })); });
   var round = 0;
   while (bMarks < aMarks && round < 6){
     S.forEach(function(s){ if (bMarks >= aMarks) return; var p = pool[s.id].shift(); if (p && bMarks + p.marks <= aMarks + 2){ B.push({part: p, ans: "", pick: null, ticks: {}, done: false}); bMarks += p.marks; } });
@@ -193,7 +224,7 @@ function fmt(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 6
 function renderReviewIntro(){
   if (!RV || RV.submitted) RV = buildReview();
   var x = extraTime();
-  $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">Topic review: Radioactivity</h1><div class="pts">All 9 stars · timed</div></div></div>' +
+  $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">Topic review: ' + esc(TOPIC) + '</h1><div class="pts">All ' + S.length + ' stars · timed</div></div></div>' +
     '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.A.length + '</b><span>quick questions, one per spec point</span></div><div class="stat"><b>' + RV.B.length + '</b><span>real exam question parts</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div><div class="stat"><b>' + Math.round(reviewSecs() / 60) + '</b><span>minutes</span></div></div>' +
     '<p>About one minute per mark, like the real exam. No hints. Anything unanswered when time runs out scores zero. You mark the written answers yourself afterwards, with no clock.</p>' +
     '<label class="xt"><input type="checkbox" data-extra' + (x ? " checked" : "") + '> I get extra time (25% more)</label>' +
@@ -231,7 +262,7 @@ function bItemHTML(b, k, lock){
   return h + '</div></div>';
 }
 function renderReviewTest(){
-  var h = '<div class="timer" id="timer"><span class="lab">Topic review: Radioactivity</span><span class="clock" id="clock"></span><button class="btn done" data-submit>Submit</button></div>' +
+  var h = '<div class="timer" id="timer"><span class="lab">Topic review: ' + esc(TOPIC) + '</span><span class="clock" id="clock"></span><button class="btn done" data-submit>Submit</button></div>' +
     '<h2 class="sec">Section A: quick questions</h2>' + RV.A.map(function(a, k){ return aItemHTML(a, k, false); }).join("") +
     '<h2 class="sec">Section B: exam questions</h2>' + RV.B.map(function(b, k){ return bItemHTML(b, k, false); }).join("");
   $("#main").innerHTML = h;
@@ -260,7 +291,7 @@ function reviewScore(){
   RV.A.forEach(function(a){ by[a.star].of += 1; if (a.res.ok) by[a.star].got += 1; });
   RV.B.forEach(function(b){ var p = b.part, r = by[p.star]; r.of += p.marks;
     if (p.opts.length){ if (b.pick === p.key) r.got += p.marks; }
-    else if (b.done) r.got += Math.min(p.marks, Object.keys(b.ticks).filter(function(k){ return b.ticks[k]; }).length);
+    else if (b.done) r.got += marksFor(p, b.ticks);
     else r.open += 1; });
   return by;
 }
@@ -303,7 +334,7 @@ window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.targe
 /* ---------- routing hook for the page ---------- */
 window.COSMOS_VIEWS = {
   route: function(h){
-    var m = h.match(/^(S5\d)\/(learn|exam|spot)(?:\/(.+))?$/);
+    var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);
     if (h === "review"){ renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted) renderReviewResults(); else renderReviewIntro(); return true; }
     if (!m || !STAR[m[1]]) return false;
     var s = STAR[m[1]];
@@ -315,7 +346,7 @@ window.COSMOS_VIEWS = {
     return true;
   },
   click: function(e){
-    var h = location.hash.slice(1), m = h.match(/^(S5\d)\/exam\/(.+)$/);
+    var h = location.hash.slice(1), m = h.match(/^(S\d+)\/exam\/(.+)$/);
     if (m && STAR[m[1]]) { partClick(e, STAR[m[1]], decodeURIComponent(m[2])); return; }
     if (h === "review") reviewClick(e);
   },

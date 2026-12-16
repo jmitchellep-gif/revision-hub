@@ -1,0 +1,87 @@
+// Self-check for exam practice (strand 4): run before every push that touches the marking screen.
+// Run: node tools/topic/check-exam.js [topic]   (with a server on :8765 serving mockups/lightkeeper)
+//   e.g. (cd mockups/lightkeeper && python3 -m http.server 8765) &
+// 1. No embargoed series (Nov 2025 "2511", June 2026 "2606") in any exam data file.
+// 2. At every settings-card width and a phone: no sideways scroll, no console errors, on the exam list,
+//    a written part (commit, tick, Guided on and off, Done), a multiple-choice part and the topic review.
+// 3. Guided off = tick boxes and Done only; Done stays one tap; the scheme never shows before commit.
+// 4. Route 4SD0 never lists a Paper 2P part.
+// Screenshots go to /tmp/exam-shots (or SHOTS=...).
+const fs = require("fs"), path = require("path");
+const { chromium } = require("playwright");
+const TOPIC = process.argv[2] || "radioactivity";
+const BASE = (process.env.BASE || "http://localhost:8765") + "/topic/" + TOPIC + ".html";
+const SHOTS = process.env.SHOTS || "/tmp/exam-shots";
+const SIZES = [[1470, 956], [1280, 700], [1180, 700], [390, 844]];
+fs.mkdirSync(SHOTS, { recursive: true });
+
+let fail = 0;
+const bad = (m) => { fail++; console.log("FAIL", m); };
+
+// 1. embargo
+const dir = path.join(__dirname, "../../mockups/lightkeeper/topic");
+for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
+  const t = fs.readFileSync(path.join(dir, f), "utf8");
+  if (/IG-PH-\dP-(2511|2606)/.test(t)) bad("embargoed paper in " + f);
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  const data = await (async () => {
+    const p = await browser.newPage(); await p.goto(BASE + "#map");
+    const d = await p.evaluate(() => ({ exam: window.COSMOS_EXAM, stars: window.COSMOS_TOPIC.stars.map(s => s.id) }));
+    await p.close(); return d;
+  })();
+  const star = data.stars.find(s => data.exam.some(p => p.star === s && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw"));
+  const written = data.exam.find(p => p.star === star && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw");
+  const mcq = data.exam.find(p => p.opts.length);
+  for (const [w, h] of SIZES) {
+    const page = await browser.newPage({ viewport: { width: w, height: h } });
+    const errs = []; page.on("pageerror", e => errs.push(e.message)); page.on("console", m => { if (m.type() === "error") errs.push(m.text()); });
+    await page.goto(BASE + "#map"); await page.evaluate(() => { localStorage.removeItem("lk-route"); localStorage.setItem("lk-guided", "on"); });
+    const over = async (where) => {
+      const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (o > 1) bad(`${w}px ${where}: page scrolls sideways by ${o}px`);
+    };
+    const shot = (n) => page.screenshot({ path: `${SHOTS}/${TOPIC}-${w}-${n}.png`, fullPage: false });
+
+    await page.goto(BASE + "#" + star + "/exam"); await page.waitForSelector(".prow"); await over("exam list"); await shot("1-list");
+    await page.goto(BASE + "#" + star + "/exam/" + encodeURIComponent(written.id)); await page.waitForSelector("[data-commit]");
+    if (await page.$("ol.ms")) bad(`${w}px: mark scheme visible before commit`);
+    await page.fill("[data-ans]", "A made-up answer about the " + (written.ms[0] || "").split(" ").slice(0, 4).join(" "));
+    await page.click("[data-commit]"); await page.waitForTimeout(300); if (!(await page.$("ol.ms"))) { await shot("x-debug"); console.log(await page.evaluate(() => location.hash + " " + document.querySelector("#main").innerText.slice(0, 400))); }
+    // Guided on
+    await page.click("[data-tick='0']"); await over("marking, Guided on"); await shot("2-marking-guided");
+    // Guided off: only ticks and Done
+    if (await page.$(".tog.on")) await page.click("[data-guided]");
+    const off = await page.evaluate(() => ({ kw: document.querySelectorAll(".kw").length, acc: !!document.querySelector(".acc"), did: !!document.querySelector(".didyou"), hint: !!document.querySelector(".hint"), done: !!document.querySelector("[data-done]") }));
+    if (off.kw || off.acc || off.did || off.hint) bad(`${w}px: Guided off still shows guidance ${JSON.stringify(off)}`);
+    if (!off.done) bad(`${w}px: no Done button`);
+    await over("marking, Guided off"); await shot("3-marking-off");
+    await page.click("[data-done]"); await page.waitForSelector("[data-fix]"); await over("after Done"); await shot("4-after-done");
+    await page.evaluate(() => localStorage.setItem("lk-guided", "on"));
+    // multiple choice
+    if (mcq) {
+      await page.goto(BASE + "#" + mcq.star + "/exam/" + encodeURIComponent(mcq.id)); await page.waitForSelector("[data-pick]");
+      await page.click("[data-pick='" + mcq.key + "']"); await page.click("[data-commit]"); await page.waitForSelector(".result");
+      await over("multiple choice result"); await shot("5-mcq");
+    }
+    // topic review
+    await page.goto(BASE + "#review"); await page.waitForSelector("[data-start]"); await over("review intro"); await shot("6-review-intro");
+    await page.click("[data-start]"); await page.waitForSelector("#clock"); await over("review running"); await shot("7-review-running");
+    await page.click("[data-submit]"); await page.waitForSelector(".rtab"); await over("review results"); await shot("8-review-results");
+    // route 4SD0: no Paper 2P parts
+    await page.evaluate(() => localStorage.setItem("lk-route", "4SD0"));
+    for (const s of data.stars) {
+      await page.goto(BASE + "#" + s + "/exam"); await page.reload();
+      const n = await page.evaluate(() => [...document.querySelectorAll(".prow .src")].filter(e => / Paper 2P/.test(e.textContent)).length);
+      if (n) bad(`${w}px ${s}: 4SD0 sees ${n} Paper 2P parts`);
+    }
+    await page.evaluate(() => localStorage.removeItem("lk-route"));
+    errs.forEach(e => bad(`${w}px console: ${e}`));
+    await page.close();
+  }
+  await browser.close();
+  console.log(fail ? fail + " problems" : "all checks pass", "· screenshots in " + SHOTS);
+  process.exit(fail ? 1 : 0);
+})();
