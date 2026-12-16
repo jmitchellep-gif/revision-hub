@@ -37,7 +37,7 @@ const STAGE=((location.search.match(/[?&]stage=(\w+)/)||[])[1])||"under";
 const LOOK=((location.search.match(/[?&]look=(\w+)/)||[])[1])||"twinkle";
 const STN=GAME?["Nebula","Protostar","Igniting star","Main-sequence star"]:["Not started","Started","Secure","Exam-ready"];
 /* set the dashboard's hash from inside its own realm: the artifact viewer blocks a child frame from navigating its parent */
-const nav=h=>{try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
+const nav=h=>{const rs=String(h).match(/^#star-(S5[1-9])$/);if(rs){const u=new URL("topic/radioactivity.html#"+rs[1],location.href).href;try{top.location.href=u}catch(e){location.href=u}return}try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
 
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),tip=document.getElementById("tip");
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,IW=1344,IH=756,RS=3840/1344,CORE=[672,368];

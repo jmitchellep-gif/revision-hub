@@ -130,11 +130,11 @@ document.addEventListener("click",e=>{const sw=e.target.closest(".hk-story");if(
  if(k==="start")finish();else if(k==="or")pick(+a.dataset.i);else if(k==="tools")(window.LKT?window.LKT.open():tools());else if(k==="tclose")dr&&dr.classList.remove("open");
  else if(k==="tcalc"||k==="tunits")toast("In the real hub this is the same tool chest as the dashboard.");
  else if(k==="need"){const r=+a.dataset.or+1,i=Q.findIndex(q=>STEPS[q].rule===r);if(i>=0)pick(i)}
- else if(k==="go")go(a.dataset.d);else if(k==="star")toast(`In the real hub this opens the ${W("star")} <b>${esc((S.find(s=>s.id===a.dataset.s)||{}).n||"")}</b>.`);
+ else if(k==="go")go(a.dataset.d);else if(k==="star"&&/^S5[1-9]$/.test(a.dataset.s))location.href="topic/radioactivity.html#"+a.dataset.s;else if(k==="star")toast(`In the real hub this opens the ${W("star")} <b>${esc((S.find(s=>s.id===a.dataset.s)||{}).n||"")}</b>.`);
  else if(k==="topic")toast(`In the real hub this opens <b>${esc(TOPICS[+a.dataset.t-1].n)}</b> on the ${W("map")}.`);
  else if(k==="more")toast(a.dataset.msg||"In the real hub this opens the full view.")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("#hkDrawer");d&&d.classList.remove("open")}});
-addEventListener("message",e=>{if(e.data&&e.data.lkNav){const m=String(e.data.lkNav).match(/star-(S\d+)/);toast(m?`In the real hub this opens the ${W("star")} <b>${esc((S.find(s=>s.id===m[1])||{}).n)}</b>.`:"In the real hub this opens that part of the map.")}});
+addEventListener("message",e=>{if(e.data&&e.data.lkNav){const m=String(e.data.lkNav).match(/star-(S\d+)/);if(m&&/^S5[1-9]$/.test(m[1])){location.href="topic/radioactivity.html#"+m[1];return}toast(m?`In the real hub this opens the ${W("star")} <b>${esc((S.find(s=>s.id===m[1])||{}).n)}</b>.`:"In the real hub this opens that part of the map.")}});
 document.body.classList.toggle("plain",!STORY);
 
 /* ---- small shared renderers ---- */
