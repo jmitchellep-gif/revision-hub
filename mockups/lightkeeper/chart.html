@@ -190,12 +190,13 @@ function armsFromImage(g){g.setTransform(1,0,0,1,0,0);const W2=INK.width,H2=INK.
 
 /* --- camera (as map.html) --- */
 let W=0,H=0,cam={x:IW/2,y:IH/2,s:1},goal={...cam},userMoved=false,dirty=1;
-const homeS=()=>Math.min(W/SW,H/SH)*1.02;
-function home(){goal={x:SX+SW/2,y:SY+SH/2,s:homeS()}}
-function resize(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);if(!userMoved){home();cam={...goal}}dirty=1}
+/* FIT < 1 shrinks the home view (and slides it left) just enough that the key never sits on a topic label on wide, short screens */
+let FIT=1;const homeS=()=>Math.min(W/SW,H/SH)*1.02*FIT;
+function home(){goal=clampCam({x:SX+SW/2,y:SY+SH/2,s:homeS()})}
+function resize(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);if(!userMoved){FIT=1;home();cam={...goal}}dirty=1}
 new ResizeObserver(resize).observe(cv);
 const SC=(x,y)=>[(x-cam.x)*cam.s+W/2,(y-cam.y)*cam.s+H/2];
-function clampCam(o){const hw=W/(2*o.s),hh=H/(2*o.s);o.x=SW*o.s>=W?Math.max(SX+hw,Math.min(SX+SW-hw,o.x)):SX+SW/2;o.y=SH*o.s>=H?Math.max(SY+hh,Math.min(SY+SH-hh,o.y)):SY+SH/2;return o}
+function clampCam(o){const hw=W/(2*o.s),hh=H/(2*o.s);o.x=SW*o.s>=W?Math.max(SX+hw,Math.min(SX+SW-hw,o.x)):SX+SW/2+(FIT<1?Math.max(0,(W-SW*o.s)/2-12)/o.s:0);o.y=SH*o.s>=H?Math.max(SY+hh,Math.min(SY+SH-hh,o.y)):SY+SH/2;return o}
 const clampS=s=>Math.max(homeS()*.9,Math.min(homeS()*4,s));
 
 /* --- labels: ink lettering with a paper halo, never overlapping --- */
@@ -245,7 +246,8 @@ function draw(){if(REF){ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);const s=W/IW
   NODES.filter(n=>n.vis&&n.ti===F&&n.sx>-50&&n.sx<W+50&&n.sy>-50&&n.sy<H+50).sort((a,b)=>Math.hypot(a.sx-cx,a.sy-cy)-Math.hypot(b.sx-cx,b.sy-cy)).forEach(n=>{
    const lines=[];if(SHOW.names)lines.push([n.s.n,`italic ${fs}px ${FONT}`,LAB]);if(SHOW.spec)lines.push([n.s.pts.join(" · "),`700 ${Math.max(14,fs-2)}px ${FS.getPropertyValue("--font-body")}`,C.sepia]);
    const nx=-Math.sin(n.a),ny=Math.cos(n.a);for(const sd of[n.j%2?1:-1,n.j%2?-1:1]){const r=letter(lines,n.sx+nx*16*sd*k,n.sy+ny*16*sd*k,nx*sd>0?"left":"right");if(r){n.lab=r;break}}})}
- key()}
+ key();
+ if(!userMoved&&SHOW.stars&&FIT>.7){const kr=[W-262,H-196,248,182];if(TOP.some(T=>T.lab&&overlaps(T.lab,kr,4))){FIT-=.03;home();cam={...goal};dirty=1}}}
 
 /* --- one arm at a time: star names show only for the arm being looked at (John, 16 Dec).
    An arm is chosen by clicking its title or its star cloud (#topic-N too); zoomed in without a choice, the arm nearest the centre shows its names. --- */
@@ -255,7 +257,7 @@ function focusArm(z){if(z<1.12&&FOC>=0&&userMoved&&goal.s<=homeS()*1.12)FOC=-1;i
 function focusOn(i){FOC=i;if(!W){setTimeout(()=>focusOn(i),60);return}const ps=TOP[i].nodes,xs=ps.map(n=>n.x),ys=ps.map(n=>n.y),x0=Math.min(...xs)-60,x1=Math.max(...xs)+60,y0=Math.min(...ys)-50,y1=Math.max(...ys)+50;
  userMoved=true;goal={x:(x0+x1)/2,y:(y0+y1)/2,s:clampS(Math.min((W-80)/(x1-x0),(H-160)/(y1-y0)))};dirty=1}
 /* --- frame loop: draw only when something changes (still by default) --- */
-function frame(){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}if(moving||dirty){draw();dirty=0}}
+function frame(){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}if(moving||dirty){dirty=0;draw()}}
 let last="";function refresh(first){const s=sig();if(s===last&&!first)return;last=s;snap();bakeArms();dirty=1}
 bakePlate();refresh(true);if(!BG){setInterval(refresh,1500);addEventListener("focus",()=>refresh())}
 document.fonts&&document.fonts.ready.then(()=>{bakePlate();dirty=1});
