@@ -32,13 +32,16 @@ Format: rung | what students do | error to spot | level.
 - 3.6 Brackets and minus signs (a = (v - u)/t) | subtracting before multiplying | Mk III
 
 ### 4 Prefixes and conversions (most Mk II practice: units are the top maths error)
-Spec lists no prefixes (unit lists use kg, cm). Question bank, 54 papers: k 136 parts, m (milli) 36, M 31, n almost only on Paper 2P (red-shift nm, separate physics), G only GHz on two 1P papers, micro about 2 parts. A GHz conversion carried its own mark on one 1P paper and many missed it, so core = k, M, G, c, m; nm recognised only (Mk III, cancels in red-shift ratio); micro left out.
-- 4.1 Prefixes k, M, G, c, m | milli read as mega | Mk I
-- 4.2 Convert before substituting | grams in a kg equation | Mk I
-- 4.3 Time to seconds | hours x60 | Mk I
-- 4.4 Answer in the unit asked | J when kJ asked | Mk II
-- 4.5 Area and volume units | cm^3 to m^3 by /100 | Mk II
-- 4.6 C to K; oscilloscope ms/div to s; recognise nm in red-shift (cancels in ratio) | timebase left in ms | Mk III
+Spec lists no prefixes. John (16 Dec): keep giga and nano, to show the steps of 10^3. A GHz conversion carried its own
+mark on one 1P paper; nano appears only in red-shift ratios (units cancel). Rungs ordered so difficulty rises.
+- 4.1 The ladder of thousands: n, u, m, k, M, G on a 10^3 ladder; c the odd one (10^-2) | milli read as mega | Mk I
+- 4.2 One step up (multiply): km, MJ, GHz to base unit | GHz left as Hz | Mk I
+- 4.3 One step down (divide): mA, cm; g to kg | g used as kg | Mk I
+- 4.4 Convert, then substitute | kV left in P = IV | Mk II
+- 4.5 Time (min, h, days to s) and C to K | hours x60 | Mk II
+- 4.6 Answer in the unit asked | J when kJ asked | Mk II
+- 4.7 Two conversions in one question (oscilloscope ms/div then f = 1/T; nm in red-shift cancels) | timebase left in ms | Mk III
+- 4.8 Area and volume (cm^2 to m^2 x10^-4, cm^3 to m^3 x10^-6) | cm^3 to m^3 by /100 | Mk III
 
 ### 5 Standard form
 - 5.1 Read and write | 3.2x10^-3 as 0.32 | Mk I
