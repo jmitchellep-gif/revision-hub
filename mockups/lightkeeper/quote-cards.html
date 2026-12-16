@@ -25,6 +25,8 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
 .back{transform:rotateY(180deg)}
 .in{flex:1;border-radius:10px;background:var(--qc-inner);display:flex;flex-direction:column;overflow:hidden;position:relative}
 .pic{height:150px;flex:none;background:var(--black) center/cover no-repeat;position:relative}
+.pic.nopic{background:var(--panel2)}
+.pic .alt{position:absolute;left:0;right:0;top:44%;text-align:center;font:700 var(--fs-cap) var(--font-body);color:var(--ink);z-index:1;display:none}.pic.nopic+.alt,.nopic .alt{display:block}
 .pic::after{content:"";position:absolute;inset:0;background:var(--qc-pic-fade)}
 .qp{position:absolute;top:8px;z-index:1;font:800 12px var(--font-body);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--qc-pill);color:var(--acc);border:1px solid var(--acc)}
 .qp.set{left:8px}.qp.no{right:8px;color:var(--ink);border-color:var(--edge2);letter-spacing:0}
@@ -88,7 +90,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
 <li>The opening is the Sarah Williams quote on its own. When the student carries on, it is saved as their first card (gold, number 00).</li>
 <li>Every other quote card is a silver "Voices" card, earned along the way. The four here are the Radioactivity line; the "Earned" line under each card is a suggestion.</li>
 <li>Front: real photo, the quote, who said it and where. Back: who they were, one line of real physics, how you earned it, and credits.</li>
-<li>The photos are hotlinked from Wikimedia Commons for this mock-up. The finished cards will keep local copies.</li>
+<li>The photos load from Wikimedia Commons in the repo copy of this page. Where they can't load, the photo area says which photo goes there. The finished cards will keep local copies.</li>
 </ul>
 <h2>Sources and photo credits</h2>
 <ul>
@@ -112,31 +114,31 @@ const WM="https://upload.wikimedia.org/wikipedia/commons/thumb/";
 const CARDS=[
 {id:"williams",fin:"gold",set:"First card",no:"00",img:WM+"c/c6/Milky_Way_Night_Sky_Black_Rock_Desert_Nevada.jpg/960px-Milky_Way_Night_Sky_Black_Rock_Desert_Nevada.jpg",pos:"50% 40%",
  q:"Though my soul may set in darkness, it will rise in perfect light; I have loved the stars too fondly to be fearful of the night.",
- who:"Sarah Williams",src:"The Old Astronomer, 1867",
+ who:"Sarah Williams",src:"The Old Astronomer, 1867",alt:"Photo: the Milky Way over a desert",
  back:["A Victorian poet. In this poem an old astronomer, near the end of his life, talks to his pupil about the stars he has spent his life studying."],
  ph:"Deneb, a bright summer star, is about 2,600 light years away. The light you see tonight set off before the Roman Empire.",
  earn:"Saved when you first opened Cosmos",when:"The opening: saved when you press Begin",credit:"Photo: Steve Jurvetson, CC BY 2.0"},
 {id:"curie",fin:"silver",set:"Voices",no:"55",img:WM+"7/7e/Marie_Curie_c1920.jpg/960px-Marie_Curie_c1920.jpg",pos:"50% 18%",
  q:"From all sides we could see their slightly luminous silhouettes, and these gleamings, which seemed suspended in the darkness, stirred us with ever new emotion and enchantment.",
- who:"Marie Curie",src:"Pierre Curie (book), 1923",
+ who:"Marie Curie",src:"Pierre Curie (book), 1923",alt:"Photo: Marie Curie, about 1920",
  back:["Marie and Pierre Curie boiled down tonnes of ore in a leaky shed in Paris to find a few specks of radium. At night they went back to watch it glow. They did not yet know how dangerous it was."],
  ph:"Her notebooks are still radioactive and kept in lead-lined boxes. Radium-226 has a half-life of about 1,600 years.",
  earn:"Earned by lighting your first Radioactivity star",when:"Earned: first Radioactivity star lit",credit:"Photo: Henri Manuel, about 1920, public domain"},
 {id:"rutherford",fin:"silver",set:"Voices",no:"56",img:WM+"d/de/Ernest_Rutherford_1908.jpg/960px-Ernest_Rutherford_1908.jpg",pos:"50% 14%",
  q:"It was almost as incredible as if you fired a 15-inch shell at a piece of tissue paper and it came back and hit you.",
- who:"Ernest Rutherford",src:"Lecture, 1936",
+ who:"Ernest Rutherford",src:"Lecture, 1936",alt:"Photo: Ernest Rutherford, 1908",
  back:["In 1909 Geiger and Marsden, working for Rutherford, fired alpha particles at very thin gold foil. Almost all went straight through, but a very few bounced back. Rutherford worked out why: an atom's mass is packed into a tiny, positive nucleus."],
  ph:"An alpha particle is two protons and two neutrons: a helium nucleus.",
  earn:"Earned by passing your first Radioactivity Star check",when:"Earned: first Radioactivity Star check passed",credit:"Photo: Bain News Service, 1908, Library of Congress, public domain"},
 {id:"sagan",fin:"silver",set:"Voices",no:"57",long:1,img:WM+"c/cb/Cassiopeia_A_Spitzer_Crop.jpg/960px-Cassiopeia_A_Spitzer_Crop.jpg",pos:"50% 50%",
  q:"The nitrogen in our DNA, the calcium in our teeth, the iron in our blood, the carbon in our apple pies were made in the interiors of collapsing stars. We are made of starstuff.",
- who:"Carl Sagan",src:"Cosmos (book), 1980",
+ who:"Carl Sagan",src:"Cosmos (book), 1980",alt:"Photo: Cassiopeia A",
  back:["The photo shows Cassiopeia A, the remains of an exploded star. Its light reached Earth about 340 years ago, and telescopes have found radioactive titanium-44 made in the blast."],
  ph:"Its half-life is about 60 years. 340 years is nearly six half-lives, so only about 2% is left.",
  earn:"Earned by finishing the half-life sim lab",when:"Earned: half-life sim lab finished",credit:"Photo: NASA/JPL-Caltech, false colour, public domain"},
 {id:"bell",fin:"silver",set:"Voices",no:"58",img:WM+"0/00/Crab_Nebula.jpg/960px-Crab_Nebula.jpg",pos:"50% 50%",
  q:"There is stardust in your veins, we are literally, ultimately children of the stars.",
- who:"Jocelyn Bell Burnell",src:"The Irish Times, 2012",
+ who:"Jocelyn Bell Burnell",src:"The Irish Times, 2012",alt:"Photo: the Crab Nebula",
  back:["In 1967, as a PhD student, she spotted a tiny repeating signal on her radio telescope's chart paper: the first pulsar, a spinning neutron star. The Crab Nebula has one at its centre, left by a supernova seen in 1054."],
  ph:"A neutron star is as dense as an atomic nucleus: a teaspoonful would weigh billions of tonnes.",
  earn:"Earned by passing the Radioactivity topic review",when:"Earned: Radioactivity topic review passed",credit:"Photo: NASA, ESA, J. Hester and A. Loll, public domain"}
@@ -145,7 +147,7 @@ const FLIP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 011
 function cardHTML(c){
  return `<div class="qw"><div class="qc ${c.fin}" tabindex="0" role="button" aria-label="${c.who}: quote card. Flip">
  <div class="face front"><div class="in">
-  <div class="pic" style="background-image:url('${c.img}');background-position:${c.pos}"></div>
+  <div class="pic" data-img="${c.img}" style="background-image:url('${c.img}');background-position:${c.pos}"><span class="alt">${c.alt}</span></div>
   <span class="qp set">${c.set}</span><span class="qp no">${c.no}</span>
   <div class="q ${c.long?"long":""}">${c.q}</div>
   <div class="who"><b>${c.who}</b><span>${c.src}</span></div>
@@ -158,7 +160,8 @@ function cardHTML(c){
   <div class="meta"><div class="earn">${c.earn}</div><div>${c.credit}</div></div>
   <span class="fl" title="Flip">${FLIP}</span>
  </div><div class="foil"></div></div></div></div>`}
-function wire(root){root.querySelectorAll(".qc").forEach(el=>{
+function pics(root){root.querySelectorAll(".pic[data-img]").forEach(el=>{const im=new Image();im.onerror=()=>el.classList.add("nopic");im.src=el.dataset.img})}
+function wire(root){pics(root);root.querySelectorAll(".qc").forEach(el=>{
  const set=(x,y)=>{const r=el.getBoundingClientRect(),px=(x-r.left)/r.width,py=(y-r.top)/r.height;
   el.style.setProperty("--mx",px*100+"%");el.style.setProperty("--my",py*100+"%");el.style.setProperty("--ry",(px-.5)*20+"deg");el.style.setProperty("--rx",(.5-py)*16+"deg")};
  el.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){el.classList.add("live");set(e.clientX,e.clientY)}});
