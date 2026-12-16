@@ -21,3 +21,9 @@ Notes: fuelling-vent vapour reaches the cell's bottom edge and launch-pad tower 
 - sheet-crew-parts.jpg cut into parts/life-support, window-shutters, radiation-shielding, power-system.png.
 - l6-shutters-open.jpg (shutters opening in orbit, warm light from the deck) and l7-to-the-galaxy.jpg (ship heading for the galaxy) replace l6-fairing-opens and l7-first-light in the crewed sequence.
 - No longer used in the crewed design: nose-fairing, sunshield, battery-packs, solar-dish parts; r0-cutaway, l6-fairing-opens, l7-first-light (kept for reference).
+
+## Starship version (16 Dec, John: use the real Starship)
+- r1-starship-cutaway-raw.jpg: Gemini, V3 Super Heavy booster + HLS-style crewed ship (no tiles, no flaps, solar band), nose fins removed by a Gemini edit.
+- r1-starship-cutaway.jpg: the same with the booster barrel stretched in code (y 870-1170 to 629 px) so booster:ship = 72.3:52.1 m as on V3. 756 x 1673.
+- r1-cut.png (alpha cut-out), r1-blueprint.png (edge-detected blueprint), r1-sil.png (silhouette fill for unbuilt parts drawn over built ones).
+- pad-predawn.jpg: Gemini, pre-dawn launch site, empty mount at x 671, mount top y 578 (1344 x 756). Rocket drawn at 473 px tall (tower = 146 m scale).
