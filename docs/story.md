@@ -4,7 +4,7 @@ The story needs one idea that explains why learning lights a star. Three options
 
 ## Opening montage (John's draft, 16 Dec)
 
-DECIDED (John, 16 Dec): the game OPENS on Sarah Williams's lines (row 2). The other quotes here, and the strongest from the lists below (e.g. Musk, Milton, Bell Burnell, Pascal, Ptolemy), become collectable QUOTE CARDS earned along the way, joining the 16 "Voices" quote cards in the Rewards plan.
+DECIDED (John, 16 Dec): the game OPENS on Sarah Williams's lines (row 2). The other quotes here, and the strongest from the lists below (e.g. Musk, Milton, Bell Burnell, Pascal, Ptolemy), become collectable QUOTE CARDS earned along the way, joining the 16 "Voices" quote cards in the Rewards plan. After the opening, the Williams quote itself is saved as the student's FIRST card in their collection. The quote pool can grow well beyond 16.
 
 | # | Words | Who, where | Note |
 | --- | --- | --- | --- |
