@@ -48,7 +48,7 @@ The idea: the course is a spiral **galaxy**. Each of the 8 topics is an arm, and
 
 ## 3. Working rules (non-negotiable)
 
-1. **Two master guides (16 Dec):** `docs/BUILD-STANDARDS.md` v1.2 (how things get built, checked and handed over) and `docs/STYLE-GUIDE.md` v4.2 (how things look). Both are John's own, shared by all his projects. **Never edit them.** Send suggested changes to John. `CLAUDE.md` carries the project settings card and both short blocks; open conflicts are in `docs/guide-conflicts.md`. Highlights: aim for stunning, not tidy; John is colourblind (never colour alone, never red vs green except the agreed RAG exception below, Okabe-Ito, all colours as tokens in `mockups/lightkeeper/tokens.css`); laptops first (check 1470, 1280 and 1180 px); plain UK English; dates like "Fri 11 Dec"; 24-hour times.
+1. **Two master guides (16 Dec):** `docs/BUILD-STANDARDS.md` v1.7 (how things get built, checked and handed over) and `docs/STYLE-GUIDE.md` v4.6 (how things look). Both are John's own, shared by all his projects. Only their 12 core rules apply automatically; everything else in them is a default, and Cosmos's own decisions win over defaults. **Never edit them.** Send suggested changes to John. `CLAUDE.md` carries the project settings card, the short block and the project's own rules; open conflicts are in `docs/guide-conflicts.md`. Highlights: aim for stunning, not tidy; John is colourblind (never colour alone, never red vs green except the agreed RAG exception below, Okabe-Ito, all colours as tokens in `mockups/lightkeeper/tokens.css`); laptops first (check 1470, 1280 and 1180 px); plain UK English; dates like "Fri 11 Dec"; 24-hour times.
 2. **RAG exception:** the red/amber/green confidence colours are a conscious exception to "never red vs green". Keep them, always with a second cue (icons ▲■▼ or text).
 3. **UI rules (repeated by John):** no unnecessary instruction text or hints (for example no "Show this arm's stars"). Hover detail goes **alongside** the label already on screen, never in a pop-up that covers or repeats it.
 4. **Ideation vs build:** when exploring ideas (for example 5 Home concepts), don't be limited by the style guide. Apply it to the idea John picks.
@@ -219,8 +219,8 @@ README.md              short overview, points here
 CLAUDE.md              settings card + short rules for AI agents (points to both guides)
 index.html             front page on GitHub Pages: links every mock-up + "Try it as a student"
 docs/
-  BUILD-STANDARDS.md   John's build standards v1.2: MASTER, never edit
-  STYLE-GUIDE.md       John's style guide v4.2: MASTER, never edit
+  BUILD-STANDARDS.md   John's build standards v1.7: MASTER, never edit
+  STYLE-GUIDE.md       John's style guide v4.6: MASTER, never edit
   guide-conflicts.md   Cosmos rules that differ from the two guides, awaiting John
   workstreams.md       parallel workstreams plan (awaiting John's OK)
   rocket-plan.md       rocket, fuel, launch, shutters, propulsion ladder

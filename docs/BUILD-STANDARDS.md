@@ -1,17 +1,18 @@
 # John's build standards (all projects)
 
-**Version 1.2, 16 Dec 2026. Master copy.** Companion file: **`docs/STYLE-GUIDE.md`** (John's style guide, v4.2), which covers how things look. This file covers how things get built, checked and handed over. It replaces the old efficiency guide (`ks4-revision/EFFICIENCY-GUIDE.md`, now retired). This version merges 10 feedback reports from John's own projects with his project memory and the Nov–Dec 2026 reviews. The reports are kept in `feedback/`, and the earlier draft is `BUILD-STANDARDS-v0.1-draft.md`.
+**Version 1.7, 17 Dec 2026. Master copy.** Companion file: **`docs/STYLE-GUIDE.md`** (John's style guide, v4.6), which covers how things look. This file covers how things get built, checked and handed over. It replaces the old efficiency guide (`ks4-revision/EFFICIENCY-GUIDE.md`, now retired). This version merges 10 feedback reports from John's own projects with his project memory and the Nov–Dec 2026 reviews. The reports are kept in `feedback/`, and the earlier draft is `BUILD-STANDARDS-v0.1-draft.md`.
 
 **How to use it**
-- Put this file in the project as `docs/BUILD-STANDARDS.md`, next to `docs/STYLE-GUIDE.md`. That's John's style guide v4.1, the master copy for how things look.
+- Put this file in the project as `docs/BUILD-STANDARDS.md`, next to `docs/STYLE-GUIDE.md`. That's John's style guide, the master copy for how things look.
 - Fill in the **project settings card** (Part 6) once per project.
 - Paste the matching short block from the end into `CLAUDE.md` or the project instructions.
-- If this file and the style guide disagree on a visual rule, the style guide wins. A project's own settings card beats both.
+- If this file and the style guide disagree on a visual rule, the style guide wins. A project's own decisions beat every default in both files (see below).
 
 **How this file is organised**
-- Part 0, No AI tells and the independent review pass come first, because they explain the whole file.
-- Part 1 is for everyone.
-- Parts 2 and 3 cover every project.
+- "How to read these rules" and the **12 core rules** come first. They're the only rules every project must follow.
+- Part 0, No AI tells and the independent review pass explain why, and how to check.
+- Parts 1 to 7 are **defaults**: good starting points, which a project's own decisions override.
+- Part 8 is **examples** only.
 - Part 4 covers apps, sims and tools.
 - Part 5 covers teaching resources and reports.
 - Part 6 has the per-project settings and the points where projects disagree.
@@ -26,7 +27,38 @@
 | K3R | KS3 review | K3A | KS3 unit audits (Forces, Waves) |
 | MAP | Marauder's Map | RES | Styles of learning research |
 
-**About John.** He's a physics teacher in Malaysia (UTC+8), and he is **colourblind (protanomaly)**. Users are teachers and students on school laptops. He's on Claude Max with a weekly limit, and Fable is the tight part of it.
+**About John.** He's a physics teacher in Malaysia (UTC+8), and he is **colourblind (protanomaly)**: he sees colours, but they must be clearly distinct and keyed. He teaches AQA at A level (moving to Edexcel International A level from next school year) and Edexcel International GCSE at KS4. Users are teachers and students on school laptops. He's on Claude Max with a weekly limit, and Fable is the tight part of it.
+
+---
+
+## How to read these rules: core, defaults and examples
+
+Not every rule here applies to every project. Many came from a decision in one app, and they shouldn't spread to projects where John never asked for them. So every rule is one of three kinds:
+
+| Kind | What it means | How a project treats it |
+| --- | --- | --- |
+| **Core** | True for everything John makes. The short list below, and nothing else. | Always follow. |
+| **Default** | A good starting point that came from one or more projects. Everything not on the core list is a default. | Use only where the project hasn't already decided something. **Never change how a project already works, or how it works with John, because of a default.** List the difference and ask him. |
+| **Example** | Something one project decided (marked "e.g.", "Example" or with a project name). | Context only. Never an instruction. |
+
+**Everything is flexible.** These rules are a starting point, not a cage. John can go against any of them, core rules included, at any time, for a whole project or for one screen or slide. When he does, that's a decision, not a mistake: follow it, and don't argue for the rule again.
+
+**Order of precedence:** what John asks now → this project's own decisions (its CLAUDE.md, handover, instructions or settings card) → core rules → defaults. Examples never instruct.
+
+### The core rules (the same in both files)
+
+1. **Stunning and clean.** "Nearly right" is not finished. Aim for stunning, not just tidy, with nothing that isn't needed.
+2. **Nothing out of place.** No spills, overlaps, cut-off text or misalignment, at the sizes this project uses.
+3. **Colourblind-friendly.** Colours are clearly distinct, and any colour meaning has a key (legend or labels). Avoid red against green.
+4. **Consistent within the project.** One theme, the same words for the same job, and the same control for the same job. (Different projects can look completely different.)
+5. **No AI tells.** No explainer or instruction text, filler, gimmicky names, emoji used as icons, or placeholders that look real.
+6. **Truthful.** Facts checked. Nothing invented is presented as real. Say when something is a guess.
+7. **Correct physics notation.** Stacked nuclide notation. Equations on one line, never wrapped. Worked calculations aligned on the = sign, one step per line.
+8. **Plain UK English.** Short and friendly, with no jargon or developer terms.
+9. **Do exactly what was asked.** Extras go in a suggestions list. Never delete, remove or share anything without John's OK for that exact thing.
+10. **Check it before John sees it.** Look at the real output at real size, then do the independent review pass. Hand over with where the files are, what to test and what you guessed.
+11. **No real student data** in Claude, any repo or any shared file. Embargoed exam papers never go anywhere public.
+12. **John's master files are read-only.** Never edit the style guide or build standards in a project. Send suggestions to John instead.
 
 ---
 
@@ -63,6 +95,8 @@ The builder can't see its own blind spots, so every handover gets a second, sepa
 4. The handover says the review was done and lists anything left open. John should only ever see work that has passed it.
 
 ## Part 1. The patterns that cost the most rounds
+
+> **Defaults.** Everything in this part is a default, not a core rule (see "How to read these rules"). Use it where the project hasn't decided otherwise. Don't change existing practice because of it: ask John.
 
 These came up in several projects. Get them right and most review rounds disappear.
 
@@ -126,14 +160,17 @@ These came up in several projects. Get them right and most review rounds disappe
 
 ## Part 2. What "finished" means (every project)
 
+> Items 1, 2, 5, 6 and 7 restate core rules. Items 3 and 4 depend on the project's own limits and sources.
+
 1. **It does exactly what was asked.** Nothing is added, and nothing is removed without his OK for that exact thing.
 2. **The self-check is done** (pattern 1). It was done at real size, with sample data **and** with an empty start.
 3. **It matches reality and the sources.** Nothing invented looks real. Facts are the same everywhere (not 23 on one slide and 25 on another).
 4. **It fits its limits:** lesson length, page and slide caps, screen size.
 5. **It's colourblind-safe, even in projects where he never mentioned it.**
-   - It still makes sense in greyscale.
+   - Colours that carry meaning are clearly distinct for colourblind eyes, and there's a key (legend or labels). Without a key, add an icon, shape or word.
    - Red and green never sit side by side on their own.
-   - It uses Okabe–Ito colours, with labels and keys.
+   - Its palette (the app's own choice, Okabe–Ito or another) has been checked for colourblindness, with labels and keys.
+   - Colours and button roles are consistent within the app.
    - Pale tints never carry meaning.
 6. **The independent review pass and the No AI tells check are done** (see above).
 7. **The handover says:**
@@ -144,6 +181,8 @@ These came up in several projects. Get them right and most review rounds disappe
 8. **John's sign-off is the finish line.** "ok, this is good now" means done. A first pass is a starting point, not the end.
 
 ## Part 3. How to work with John
+
+> **Defaults.** Projects already work with John in different ways: some list first and build on "go", others run straight through. Keep the project's existing way, and don't switch because of this part.
 
 **Starting a project or task**
 - Read every file supplied and list what each covers.
@@ -172,6 +211,8 @@ These came up in several projects. Get them right and most review rounds disappe
 - Flag any change you made that he didn't ask for.
 
 ## Part 4. Apps, sims and tools
+
+> **Defaults.** Everything in this part is a default, not a core rule (see "How to read these rules"). Use it where the project hasn't decided otherwise. Don't change existing practice because of it: ask John.
 
 **Structure** (the delivery method is a per-project setting, see Part 6)
 - Keep content as data (JSON/CSV), not code.
@@ -216,6 +257,9 @@ These came up in several projects. Get them right and most review rounds disappe
 - Check every generated image against the story it illustrates.
 
 **Student apps (revision, sims)**
+
+> **Ideas, not rules.** These came from the sims and Cosmos. Start from them for a new student app, but any can be dropped or reversed.
+
 - **Teach first.** Learn works in this order:
   1. teach the point;
   2. say what to look at;
@@ -259,6 +303,8 @@ These came up in several projects. Get them right and most review rounds disappe
 
 ## Part 5. Teaching resources (decks, worksheets, quizzes, schemes of work)
 
+> **Defaults.** Everything in this part is a default, not a core rule (see "How to read these rules"). Use it where the project hasn't decided otherwise. Don't change existing practice because of it: ask John.
+
 **Settle these before drafting**
 - Course and level.
 - Lesson length: 50 min for KS3. For A level, take it from his school timeline spreadsheet, not estimates.
@@ -278,12 +324,33 @@ These came up in several projects. Get them right and most review rounds disappe
 **Slides**
 - Big text: 38 px+ body on 1920-wide slides.
 - Few words, with images leading.
-- Real photos. He supplies many himself, so list what's needed at the start.
+- Images on most slides. **Real photos over AI-generated images**; use AI images only where no real one exists, and never one that teaches something false. He supplies many photos himself, so list what's needed at the start.
 - Backgrounds fit the slide.
 - "Same format as the last one" means copy that layout.
 - Reference decks are for style, not content.
 - No lesson-plan labels on student slides ("hook", "starter", "must learn").
 - Keep decks short: under about 15–16 slides.
+
+**Pedagogy bank: vary every lesson**
+
+Every lesson following the same format is dull for students. So each project keeps a **bank of teaching approaches** and draws a different mix into each lesson.
+- Keep the bank in the project as `PEDAGOGY-BANK.md`. Each entry has a name, one line on what students do, when it works best (recall, new idea, practice, exam skill, practical) and a rough time.
+- When planning a unit, choose approaches per lesson from the bank. Don't give two lessons in a row the same structure, and spread every approach across the unit rather than repeating a favourite.
+- Add a small table to the unit plan or scheme of work showing which approaches each lesson uses, so the variety can be checked at a glance.
+- An approach is only used when it suits that lesson's content. Never use one just to tick it off.
+- Approaches John has used or approved so far (a starting bank; he'll add more):
+  - a big question to open the lesson;
+  - a real science story (for example the Draupner rogue wave);
+  - a live demo or class practical;
+  - Spot the error (find the first mistake);
+  - quick retrieval quiz (number, letter or order answers; Blooket);
+  - one tiered practice sheet with an extension;
+  - a team race with multiple-choice "Reason" questions;
+  - a photo or image vote;
+  - a real past-paper question, marked by students;
+  - a fill-in revision sheet or revision mat;
+  - short progress checks through the lesson.
+- Not in the bank: card sorts and anything that relies on homework.
 
 **Content**
 - Check the spec first, then pick the really important points.
@@ -308,6 +375,7 @@ These came up in several projects. Get them right and most review rounds disappe
 
 **Wording**
 - Use stacked nuclide notation (never ¹⁶O inline). Equations, units and symbols are exact.
+- Equations always sit on one line, never wrapped. Worked calculations go one step per line, aligned on the = sign, the way a student should write them.
 - Use these words instead:
   - "this isn't given on the data sheet", not "you must learn it";
   - "a different pen", not "green pen";
@@ -329,15 +397,15 @@ Fill this in once per project, put it in `CLAUDE.md`, and confirm it in the firs
 ```
 Project:          ____________
 Type:             app / sim / resource set / report / research
-Course & board:   ____ (e.g. AQA 7408 · Edexcel IGCSE 4PH1 + 4SD0 · Double Award only · KS3, no board)
+Course & board:   ____ (e.g. AQA 7408 · Edexcel International A level (from next school year) · Edexcel IGCSE 4PH1 + 4SD0 · Double Award only · KS3, no board)
 Users & devices:  teachers / students · laptops 1470x956, 1280, 1180 (~700 tall) · phones?
 Delivery:         Git repo + push after every change  OR  one numbered offline HTML file (vNNN)
 Old versions:     archive / delete dead ends / keep numbered source
 Outputs:          e.g. deck + worksheet (<=4 pp) + mark scheme + 1-page summary + pupil version
 Limits:           lesson ___ min · slides <= ___ · pages <= ___
 Answers on slides: on click / next slide / next slide in red
-Red/amber/green:  not used / used with ▲■▼ or words (agreed exception)
-Theme:            see style guide section 12
+Red/amber/green:  not used / used with clearly distinct shades and a key
+Theme & palette:  see style guide section 12 (own palette + button colours, colourblind-checked)
 Images:           from Gemini → ChatGPT / John supplies photos / none
 ```
 
@@ -346,15 +414,17 @@ Images:           from Gemini → ChatGPT / John supplies photos / none
 | Topic | What the projects said | Until he picks |
 | --- | --- | --- |
 | Answers on slides | A Level: on click, never on duplicate slides. IGCSE and KS3 audits: on the next slide. KS3 review: on the next slide, in red | Settings card |
-| Red/amber/green | School Tool: never red against green for feedback. Cosmos: RAG allowed if the shades are distinct | Avoid it. Use it only where agreed, always with an icon or word |
+| Red/amber/green | School Tool: never red against green for feedback. Cosmos: RAG allowed if the shades are distinct | Allowed where agreed, if the shades are clearly distinct and there's a key (John, 17 Dec) |
 | Delivery | Cosmos and Paper reviews: Git, modules, push every change. Sims, Map and School Tool: one numbered offline HTML file | Settings card |
 | Old versions | Cosmos: delete dead ends. Sims: keep numbered source and a deletions page | Keep the source in Git, delete dead-end pages |
 | Pop-up position | Sims: in the centre (except graphs). Map and the style guide: beside the item or in place | Editors beside or in place; short messages in the centre |
 | Opening slide | KS3 audits: big question, starter and objectives on one slide. A Level: no "hook" or "starter" labels | Show the content without the label (inferred) |
 | Screen size | ST: design at 1470×956. Sims and Map: 1280 and 1180 wide at ~700 tall | Check all three widths at ~700 tall |
-| Exam board | AQA 7408; Edexcel IGCSE (Physics with a Double Award switch, or Double Award only); KS3 | Settings card, no default |
+| Exam board | AQA 7408 now, Edexcel International A level from next school year; Edexcel IGCSE (Physics with a Double Award switch, or Double Award only); KS3 | Settings card, no default |
 
 ## Part 7. Data, privacy and copyright
+
+> The first point and the embargo rule are core (rule 11). The rest are defaults.
 
 - **No real student data in Claude, in any repo or in any file.** Demos use made-up students. Real data lives in the school's Google Workspace.
 - Staff names, codes and timetables are fine for internal tools. The real staff directory with photos stays out of Git.
@@ -365,7 +435,9 @@ Images:           from Gemini → ChatGPT / John supplies photos / none
 - Students need a way in without a login. Zips and Claude artifact links don't work for them.
 - Copies for other people are generic. The hidden "Made by John" credit and School Tool's easter egg stay unchanged.
 
-## Part 8. Already rejected (don't suggest these again)
+## Part 8. Examples: things rejected in past projects
+
+> **Examples only, not rules.** Each was rejected in one project for that project's reasons. Use them to understand John's taste. They don't ban anything elsewhere.
 
 - **Resources:**
   - auction scoring and "claim it or leave it";
@@ -408,47 +480,33 @@ Images:           from Gemini → ChatGPT / John supplies photos / none
 
 ---
 
-## Short block for CLAUDE.md: app projects
+## Short block for CLAUDE.md or project instructions
+
+Use the same block for apps and for resource projects. It holds only the core rules plus the instruction about defaults, so a project doesn't pick up rules John never gave it.
 
 ```
-Follow docs/BUILD-STANDARDS.md (how to build) and docs/STYLE-GUIDE.md (how it looks).
-Settings: [paste the Part 6 settings card here]
-- John is the creative director; Claude brings everything up to standard before he sees it.
-- Read every supplied file first and list what each covers. Ask all questions once, numbered, with best guesses. Build only on "go".
-- Do exactly what was asked; extras go in a Suggestions list. Never delete or share without OK for that exact thing.
-- Before handing over: screenshot the exact file at 1470/1280/1180 (~700 tall), sample + empty data, and review it against both guides and past corrections.
-- I am colourblind: never colour alone, no red vs green, Okabe-Ito, keys and labels.
-- Interaction: click shows only that thing; no pop-up on a pop-up; close on outside click/Esc; no on-screen instructions; nothing moves or jumps; per-page Undo.
-- Nothing invented may look real: show "not available yet". Check facts; tell me when I'm wrong.
-- Student apps: teach before testing; Check can't be button-mashed; MCQs pattern-free; no answer leaks.
-- Fake data only. Saved progress survives updates. Keep HANDOVER/decisions file current; remove superseded rules.
-- No AI tells: no explainer text, hints, filler, gimmicky names, emoji icons or real-looking placeholders.
-- Before every handover, a fresh subagent (not anchored on your notes) reviews it against both guides; fix what it finds.
-- Hand over: where files are, What to test (3-6 steps), guesses, suggestions.
-```
-
-## Short block for project instructions: teaching resources
-
-```
-Follow BUILD-STANDARDS.md Part 5 and the style guide.
-Settings: course/board ___, level ___, lesson ___ min, slides <= ___, pages <= ___, answers ___, outputs ___.
-- Ask all questions once up front, then work without stopping. List photos you need from me at the start.
-- Propose the minimum; formats are a menu, not a checklist; no card sorts, no homework reliance, no gimmicky names.
-- Editable PPTX/DOCX only (+ .pptx with any link), in my school account, one zip at the end; say where every file is.
-- Big text (38px+ on 1920 wide), few words, real photos, no hook/starter/must-learn labels.
-- Every question answered, quick to mark, level-appropriate, never on untaught content; hardest last; test each deck on 1-2 real past-paper questions.
-- Facts checked and consistent across lessons; stacked nuclide notation; spec wording verbatim.
-- No AI tells: no filler, recap boxes, themed titles, emoji or formulaic sameness.
-- Render and check every changed slide, then have a fresh reviewer (subagent or new thread) check it against both guides before handing over. Timing flags come with cuts, minutes saved and the new total.
+John's standards: docs/BUILD-STANDARDS.md (how to build) and docs/STYLE-GUIDE.md (how it looks). Read-only: never edit them; send suggestions to John.
+Settings: [paste this project's settings card]
+CORE (always):
+- Stunning and clean; "nearly right" is not finished. No spills, overlaps, cut-offs or misalignment.
+- Colourblind-friendly: colours clearly distinct, a key for any colour meaning, avoid red vs green.
+- Consistent within this project: one theme, same words and same control for the same job.
+- No AI tells: no explainer/instruction text, filler, gimmicky names, emoji icons or real-looking placeholders.
+- Truthful: facts checked, nothing invented shown as real, guesses flagged.
+- Physics: stacked nuclide notation; equations on one line; worked calculations aligned on =.
+- Plain UK English.
+- Do exactly what was asked; extras go in Suggestions; never delete or share without OK for that exact thing.
+- Before handing over: check the real output at real size, run the independent review pass, then say where files are, what to test and what you guessed.
+- No real student data; embargoed papers never public.
+FLEXIBLE: John can override any rule, core included, at any time; his current instruction always wins.
+DEFAULTS: everything else in the two files is a default. Use it only where this project hasn't decided otherwise. Never change how this project works, or how you work with John, because of a default: list the difference and ask.
 ```
 
 ---
 
-## Questions for John (what the reports didn't settle)
+## Questions for John
 
-1. **Answers on slides:** do you want one default (on click, or on the next slide), or keep choosing it per project?
-2. **Red answer text** (KS3 review): keep it, or switch to blue or bold so it fits your colourblind rule?
-3. **Apps:** should Git plus modules be the default, with a single offline HTML file only when a project needs one (sims, Map)? Or keep choosing per project?
-4. **Opening slide:** for KS3, can the slide show the big question, starter task and objectives without "Starter" as a label?
-5. **Public past papers:** is "released papers may be public" a rule for every project, or only for Cosmos?
-6. **One file or two:** this is one file with separate parts for apps and resources. Would you rather have two separate files?
+1. **The core list:** is anything on the 12 core rules really a per-project choice, or is anything missing that's true for everything you make? Everything else stays a default, which a project's own decisions override.
+2. **Public past papers:** is "released papers may be public" a rule for every project, or only for Cosmos?
+
+Answer styles, opening slides, delivery method and exam board are now per-project settings, so they don't need a single answer.

@@ -1,28 +1,63 @@
 # John's style guide (all apps and resources)
 
-Version 4.2, 16 Dec 2026. **Master copy.** Companion file: **`docs/BUILD-STANDARDS.md`** (John's build standards, v1.2), which covers how things get built, checked and handed over. This file covers how things look; where the two overlap on a visual rule, this file wins. Replaces "John's design philosophy" (School Tool project) and the general parts of the revision hub's style guide. Applies to every app, simulation, tool and teaching resource I make with AI. Each app picks its own **theme** (colours, fonts, artwork, mood). The **rules** below never change.
+Version 4.6, 17 Dec 2026. **Master copy.** Companion file: **`docs/BUILD-STANDARDS.md`** (John's build standards, v1.7), which covers how things get built, checked and handed over. This file covers how things look; where the two overlap on a visual rule, this file wins. Replaces "John's design philosophy" (School Tool project) and the general parts of the revision hub's style guide. Applies to every app, simulation, tool and teaching resource I make with AI. Each app picks its own **theme** (colours, fonts, artwork, mood). Only the **core rules** below are fixed for every project; everything else is a default that a project's own decisions override.
 
 **How to use it**
 - New app or project: put this file in the repo as `docs/STYLE-GUIDE.md` (with `docs/BUILD-STANDARDS.md` beside it) and paste the short block at the end into `CLAUDE.md`.
 - Claude chat or Gemini project: paste the short block into the project instructions and upload this file.
 - Fill in the "This app's theme" box (section 12) once per app. App-specific looks (Midnight & Marigold, labs dark, revision hub artwork) live in that app's own guide.
 
-**About me.** Physics teacher (AQA by default, also Edexcel IGCSE). I am **colourblind**, so colour must never be the only signal. Users are teachers and students on school laptops.
+**About me.** Physics teacher: AQA at A level (moving to Edexcel International A level from next school year) and Edexcel International GCSE at KS4. Each project names its own course and board. I am **colourblind**: I can see colours, but they must be clearly distinct, and every colour meaning needs a key. Users are teachers and students on school laptops.
 
 **The standard.** "Nearly right" is not finished. A button a few pixels out of line, a word spilling from its box, or one extra click are all faults to fix. And **"looking good isn't good enough"**: aim for stunning, not just tidy. Clean on its own can drift towards plain.
 
 ---
 
+## How to read these rules: core, defaults and examples
+
+Not every rule here applies to every project. Many came from a decision in one app, and they shouldn't spread to projects where John never asked for them. So every rule is one of three kinds:
+
+| Kind | What it means | How a project treats it |
+| --- | --- | --- |
+| **Core** | True for everything John makes. The short list below, and nothing else. | Always follow. |
+| **Default** | A good starting point that came from one or more projects. Everything not on the core list is a default. | Use only where the project hasn't already decided something. **Never change how a project already works, or how it works with John, because of a default.** List the difference and ask him. |
+| **Example** | Something one project decided (marked "e.g.", "Example" or with a project name). | Context only. Never an instruction. |
+
+**Everything is flexible.** These rules are a starting point, not a cage. John can go against any of them, core rules included, at any time, for a whole project or for one screen or slide. When he does, that's a decision, not a mistake: follow it, and don't argue for the rule again.
+
+**Order of precedence:** what John asks now → this project's own decisions (its CLAUDE.md, handover, instructions or settings card) → core rules → defaults. Examples never instruct.
+
+### The core rules (the same in both files)
+
+1. **Stunning and clean.** "Nearly right" is not finished. Aim for stunning, not just tidy, with nothing that isn't needed.
+2. **Nothing out of place.** No spills, overlaps, cut-off text or misalignment, at the sizes this project uses.
+3. **Colourblind-friendly.** Colours are clearly distinct, and any colour meaning has a key (legend or labels). Avoid red against green.
+4. **Consistent within the project.** One theme, the same words for the same job, and the same control for the same job. (Different projects can look completely different.)
+5. **No AI tells.** No explainer or instruction text, filler, gimmicky names, emoji used as icons, or placeholders that look real.
+6. **Truthful.** Facts checked. Nothing invented is presented as real. Say when something is a guess.
+7. **Correct physics notation.** Stacked nuclide notation. Equations on one line, never wrapped. Worked calculations aligned on the = sign, one step per line.
+8. **Plain UK English.** Short and friendly, with no jargon or developer terms.
+9. **Do exactly what was asked.** Extras go in a suggestions list. Never delete, remove or share anything without John's OK for that exact thing.
+10. **Check it before John sees it.** Look at the real output at real size, then do the independent review pass. Hand over with where the files are, what to test and what you guessed.
+11. **No real student data** in Claude, any repo or any shared file. Embargoed exam papers never go anywhere public.
+12. **John's master files are read-only.** Never edit the style guide or build standards in a project. Send suggestions to John instead.
+
+---
+
 ## 1. What matters most
+
+> Items 1, 3, 4 and 6 are core. Items 2 and 5 are defaults for apps.
 
 1. **Stunning and clean.** Something people would want to show someone else, with no clutter and nothing that isn't needed.
 2. **Few clicks, little mouse travel.** A follow-up button appears where the mouse already is. Buttons that change the view never move.
 3. **One consistent theme.** Things line up; fonts and sizes match unless a difference is deliberate.
 4. **Nothing out of place.** Text never spills; nothing overlaps or is cut off, at any width.
 5. **Safe to try.** Every step can be undone. Never lose people's work.
-6. **Works for everyone.** Would still make sense with no colour at all.
+6. **Works for everyone.** Colours are clearly distinct for colourblind eyes, and every colour meaning has a key.
 
 ## 2. Start from the jobs
+
+> **Defaults from here to section 14**, except where they restate a core rule. Use them where the project hasn't decided otherwise. Never change how a project already works because of them: list the difference and ask John. Anything marked "e.g.", "Example" or with a project name is an example, not a rule.
 
 - **List the few jobs** a person comes to do. Every page, panel and button serves one of them, or it goes.
 - **Mock up the whole thing first** at real screen size, using the real parts. Agree the frame (overall layout) before the details; freeze new features while the frame changes.
@@ -44,13 +79,15 @@ Version 4.2, 16 Dec 2026. **Master copy.** Companion file: **`docs/BUILD-STANDAR
 
 ## 4. Colour and accessibility
 
-- **Never colour alone.** Pair every colour meaning with an icon, shape or word.
+- **Colour may carry meaning on its own if the colours are clearly distinct and there's a key** (a legend, or labels on screen). No key, no colour-only meaning: then pair it with an icon, shape or word.
 - **Never red against green** for right/wrong or good/bad. Use **blue / orange**.
 - Reds, oranges, pinks and purples can look alike: separate them by brightness and an icon, not hue alone.
 - **No pale tints carrying meaning.** Pale tints are background only; meaning needs a solid edge or fill plus an icon or word.
 - **Soft colour for boxes, strong colour for action buttons.**
 - **A colour means one thing** across the whole app (for example yellow = notes, nothing else).
-- Use the **Okabe-Ito** palette for anything that must be told apart, and check every colour pair for colourblindness before showing it:
+- **Each app picks its own palette.** Apps don't have to share colours, and John doesn't want them all the same. Inside one app, colours stay consistent everywhere.
+- Whatever the palette, it must be **colourblind-friendly**: check every colour pair that must be told apart (for example with a colour-vision simulator) before showing it. Proven palettes to start from: **Okabe-Ito** (below), Paul Tol's palettes, IBM's colourblind-safe set, and viridis or cividis for scales. A custom palette is fine if it passes the same checks.
+- Okabe-Ito, for reference (School Tool and the labs use it):
 
 | Name | Hex | Typical use |
 |---|---|---|
@@ -68,16 +105,16 @@ Version 4.2, 16 Dec 2026. **Master copy.** Companion file: **`docs/BUILD-STANDAR
 
 ## 5. Buttons and controls
 
-**Button roles (same meaning in every app).** Each theme sets the exact shades:
+**Button roles.** Every app has these roles. **Each app chooses its own colour for each role** in its theme box (section 12). Within that app, every button of a role looks the same, and the roles look clearly different from each other, by brightness and style as well as hue. The colours below are **School Tool's** choices, given as an example, not a rule for other apps:
 
-| Role | Colour | Used for |
+| Role | Used for | School Tool's choice (example) |
 |---|---|---|
-| Main action / start | Amber / orange | Start, New, Add, Run |
-| Finish | Blue `#0072B2` | Done, Save, Finish |
-| Change | Navy (or the theme's dark neutral) | Edit, Reset (Reset always with the undo ↺ icon) |
-| Delete | Soft, quiet style first; strong **red** only on the final confirm (theme sets the shade; always with bin icon and word) | Delete, Remove |
-| Other | Plain outline or grey | Cancel, Close, Back |
-| Selected | Solid navy fill (the theme's dark neutral), white text | The chosen option in a segmented box or tab row |
+| Main action / start | Start, New, Add, Run | Amber |
+| Finish | Done, Save, Finish | Blue `#0072B2` |
+| Change | Edit, Reset (Reset always with the undo ↺ icon) | Navy |
+| Delete | Delete, Remove: soft, quiet style first; a strong warning colour only on the final confirm, always with bin icon and word | Soft red, then red confirm |
+| Other | Cancel, Close, Back | Plain outline or grey |
+| Selected | The chosen option in a segmented box or tab row | Solid navy, white text |
 
 - **One obvious main action per screen**, styled differently from everything else.
 - **Icons over words where the icon is clear**, with the name (and any shortcut) shown on hover. The main action, Done and Delete confirm always show a word.
@@ -108,7 +145,7 @@ Version 4.2, 16 Dec 2026. **Master copy.** Companion file: **`docs/BUILD-STANDAR
 - **Fits without scrolling.** If space runs out, only the middle scrolls; the title and Done stay visible.
 - **Share space fairly:** items squeezed into one row share the width equally and each shortens.
 - **Nothing jumps** when switching tabs or modes: titles, text and the main button keep their place.
-- **Text sizes come from the app's tokens file.** Teacher tools use School Tool's current sizes; student screens use at least 16 px body text. Fonts as `.woff2` files, not base64.
+- **Text sizes come from the app's tokens file.** For example, School Tool's teacher screens use its own current sizes, and student screens elsewhere have used at least 16 px body text. Fonts as `.woff2` files, not base64.
 - **Fast on modest hardware:** compressed images, light drawing, nothing animating constantly. Design for the cheapest laptop in the room.
 
 ## 8. Pop-ups, saving and undo
@@ -129,8 +166,17 @@ Version 4.2, 16 Dec 2026. **Master copy.** Companion file: **`docs/BUILD-STANDAR
 - Dates as **Fri 11 Dec** (year only when not this year). 24-hour times.
 - **Truthful.** Facts and quotes checked; a near-miss is reworded until true. Visual metaphors must not teach something false; label any simplification in artwork. Progress measures real achievement, never time spent or logins.
 - Physics notation: **stacked nuclide notation**, units with a space (5.0 m s⁻²), sensible sig figs.
+- **Equations always sit on one line.** They never wrap onto a second line at any width; shrink the box or move it, never break the equation.
+- **Worked calculations are vertically aligned on the = sign**, one step per line, the way a student should write it: equation, substitution, answer with unit. For example:
+  ```
+       v = f × λ
+         = 50 × 0.2
+         = 10 m/s
+  ```
 
 ## 10. Student-facing apps (games, revision, labs)
+
+> **Ideas, not rules.** These came mostly from one game (Cosmos). They're a starting point for the next student app, and any of them can be dropped or reversed for a different game.
 
 - **Engaging as well as clean:** curiosity and discovery bring people back; showing information or a score alone is not engaging.
 - **Discovery over scores.** Uncovering, collecting and unlocking beat points and percentages. Mix predictable rewards, named achievements and occasional surprises. Rewards are worth having, never extra work dressed up as a prize.
@@ -142,13 +188,13 @@ Version 4.2, 16 Dec 2026. **Master copy.** Companion file: **`docs/BUILD-STANDAR
 
 ## 11. Teaching resources (slides, worksheets, quizzes)
 
-- **AQA** by default, unless the course is named.
+- **Course and board named per project** (AQA A level now, Edexcel International A level from next school year, Edexcel IGCSE, KS3). No default.
 - **Short decks: under about 15 slides.** Big fonts, one idea per slide.
 - **No "hook", "starter" or "must learn" labels.**
 - **Group tasks** that let students work at their own pace.
 - **Quiz questions quick to mark.**
 - **Editable files only:** PowerPoint or Word (or Google Slides / Docs).
-- Diagrams labelled with words, not colour alone.
+- Diagrams labelled with words, or colours with a key.
 
 ## 12. This app's theme (fill in once per app)
 
@@ -158,10 +204,12 @@ Users:          teachers / students
 Devices:        laptops (1470/1280/1180)  [+ phones?]
 Theme name:     ___________________   (e.g. Midnight & Marigold, Labs dark, Revision hub)
 Background:     ___  Surface: ___  Text: ___
-Main/start:     ___  (amber family)
-Done:           #0072B2 (or a darker blue on blue backgrounds)
-Edit/reset:     ___  (navy / dark neutral)
-Delete confirm: ___  (red)
+Palette:        ___  (colourblind-checked; e.g. Okabe-Ito, Paul Tol, custom)
+Main/start:     ___
+Done:           ___
+Edit/reset:     ___
+Delete confirm: ___  (strong warning colour)
+Selected:       ___
 Font:           ___________________
 Artwork:        none / photos / painterly   (one style for the whole set)
 Special layout: ___________________   (e.g. labs: run bar on top)
@@ -192,26 +240,28 @@ Merges with School Tool?  Yes -> Midnight & Marigold kit.  No -> own theme.
 4. Is there any text on screen explaining how to use it?
 5. Could the job take fewer clicks or less mouse travel? Is there one editor for this thing, opened from everywhere it appears?
 6. Can every step be undone?
-7. Would it still make sense with no colour at all?
+7. Are the colours clearly distinct for colourblind eyes, with a key for every colour meaning?
 
 ---
 
 ## Short block to paste into CLAUDE.md or project instructions
 
+The same block as in BUILD-STANDARDS.md. It covers both files, and holds only the core rules plus the instruction about defaults.
+
 ```
-Follow docs/STYLE-GUIDE.md (John's style guide, v4.2) for how things look, and docs/BUILD-STANDARDS.md for how to build and check. Key style rules:
-- Standard: "nearly right" is not finished, and "looking good isn't good enough": aim for stunning, not just tidy. No spills, overlaps, misalignment or extra clicks.
-- Artwork: real images (photos, realistic painting) over clip art, realism with rich colour, one style per set. Special things look special (frame, finish, number, rarity). Progress visibly grows, not just numbers.
-- Start from the jobs; mock up the whole thing at real size before building; match existing parts.
-- Clean: no visible instructions (hover names, empty-box hints, small info link only), no decorative emoji or stripes, still by default.
-- I am colourblind: never colour alone; never red vs green (use blue/orange); no pale tints carrying meaning; one colour = one meaning; Okabe-Ito; all colours in tokens.css only.
-- Button roles: amber = main/start, blue #0072B2 = Done, navy = edit/reset (reset with undo icon), delete soft until a red final confirm, selected = solid navy segment. One obvious main action. Icons with hover names where clear; main action/Done/Delete confirm show words. ~48px targets.
-- One editor per thing, opened in place from everywhere; avoid edit modes. Follow-up buttons appear under the mouse; view buttons never move. Click to place as well as drag. Enter/Esc/Ctrl+Z work; show Cmd on Mac, Ctrl elsewhere.
-- One pop-up shell; closes on click outside, Esc or ×; Cancel left, Done right; title and Done always visible. Undo/Redo side by side, never hidden; Undo instead of "are you sure"; in-app confirm only when saved work would be lost. One saving rule per app. Say what changed in one line.
-- Laptops first: check 1470, 1280, 1180 px with real and empty data. Text sizes from tokens (teacher tools match School Tool; students 16px+ body). Fast on modest hardware.
-- Plain UK English; same job, same words; dates like "Fri 11 Dec"; 24-hour times; stacked nuclide notation; facts checked and true.
-- Student apps: discovery over scores, earned stays earned, no public ranking, plain list view available.
-- Resources: AQA default, decks under ~15 slides, big fonts, no hook/starter/must-learn labels, self-paced group tasks, quick-to-mark quizzes, editable PPT/Word only.
-- No student data in Claude; demos use fake data. Do exactly what was asked; bring a recommendation; one change applied everywhere; end each build with a short "What to test" list.
-- This app's theme: [fill in, e.g. Midnight & Marigold / labs dark / revision hub].
+John's standards: docs/BUILD-STANDARDS.md (how to build) and docs/STYLE-GUIDE.md (how it looks). Read-only: never edit them; send suggestions to John.
+Settings: [paste this project's settings card]
+CORE (always):
+- Stunning and clean; "nearly right" is not finished. No spills, overlaps, cut-offs or misalignment.
+- Colourblind-friendly: colours clearly distinct, a key for any colour meaning, avoid red vs green.
+- Consistent within this project: one theme, same words and same control for the same job.
+- No AI tells: no explainer/instruction text, filler, gimmicky names, emoji icons or real-looking placeholders.
+- Truthful: facts checked, nothing invented shown as real, guesses flagged.
+- Physics: stacked nuclide notation; equations on one line; worked calculations aligned on =.
+- Plain UK English.
+- Do exactly what was asked; extras go in Suggestions; never delete or share without OK for that exact thing.
+- Before handing over: check the real output at real size, run the independent review pass, then say where files are, what to test and what you guessed.
+- No real student data; embargoed papers never public.
+FLEXIBLE: John can override any rule, core included, at any time; his current instruction always wins.
+DEFAULTS: everything else in the two files is a default. Use it only where this project hasn't decided otherwise. Never change how this project works, or how you work with John, because of a default: list the difference and ask.
 ```
