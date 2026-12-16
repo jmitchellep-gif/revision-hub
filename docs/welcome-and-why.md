@@ -16,71 +16,75 @@ Rate how confident you feel, check it with quick questions, and practise real ex
 
 ## 2. Why it's built this way
 
-Shown as a set of cards, one per idea. Each card has the same three parts: **What we know**, **So the app…**, **So you…**. One picture per card (suggested in brackets).
+Ten cards, one idea each, always in three parts: **The evidence**, **In the app**, **Your move**.
 
-### Card 1. You forget, and that's normal
+### 1. You will forget, and that's normal
 
-- **What we know:** Memory fades fast after you learn something, unless you come back to it. Hermann Ebbinghaus measured this "forgetting curve" in 1885, and it has been confirmed many times since. *(Picture: a curve dropping, then jumping back up at each review.)*
-- **So the app:** Stars fade when a key idea is due for a check. A fading star isn't a punishment. It's the forgetting curve, made visible.
-- **So you:** Treat a fading star as a reminder, not a failure. One Star check brings it back.
+- **The evidence:** Memory fades fast unless you come back to it. This is the "forgetting curve", first measured by Hermann Ebbinghaus in 1885.
+- **In the app:** A star fades when it's due for a check. One Star check relights it.
+- **Your move:** Treat a fading star as a reminder, not a failure.
 
-### Card 2. Spread it out (spaced practice)
+### 2. Little and often
 
-- **What we know:** Revising the same thing in several short sessions spread over days and weeks beats one long cram, even when the total time is the same. This is one of the most reliable findings in learning research.
-- **So the app:** Each time you prove a key idea, the next check comes a little later: a day, then about a week, then longer. Home suggests a few checks a day so they never pile up.
-- **So you:** Little and often. Ten minutes most days beats three hours the night before.
+- **The evidence:** Short sessions spread over days and weeks beat one long cram of the same total time.
+- **In the app:** Each time you pass, the next check comes later. Home suggests a few checks a day, so they never pile up.
+- **Your move:** Ten minutes most days beats three hours the night before.
 
-### Card 3. Test yourself, don't just reread (retrieval practice)
+### 3. Test yourself, don't reread
 
-- **What we know:** Pulling an answer out of your memory strengthens it far more than reading it again. In one well-known study, students who tested themselves remembered more a week later than students who reread the same text, even though rereading felt more effective at the time.
-- **So the app:** Stars light from answering questions, not from reading or ticking boxes. Learning pages are there when you need them, but only checks light a star.
-- **So you:** If it feels a bit hard, it's working. Easy rereading feels good but fades fast.
+- **The evidence:** Recalling an answer strengthens memory far more than rereading, even though rereading feels more effective.
+- **In the app:** Only answering questions lights a star. Reading never does.
+- **Your move:** If it feels hard, it's working.
 
-### Card 4. How sure are you, really? (confidence and evidence)
+### 4. Feeling sure isn't proof
 
-- **What we know:** People are often wrong about what they know. Something you've just read feels familiar, so it feels learnt, when you might not be able to use it in a question.
-- **So the app:** You rate every star on one scale, from 1 "Not learnt yet" to 5 "Exam-ready". Then quick questions check your rating, and your star shows what you proved, not just what you felt. If you're not sure, you can rate each key idea inside a star separately.
-- **So you:** Rate honestly. The gap between how sure you feel and what you can actually do is exactly where your revision should go.
+- **The evidence:** What feels familiar often isn't learnt well enough to use in a question.
+- **In the app:** You rate each star from 1 (Not learnt yet) to 5 (Exam-ready). Quick questions then confirm or overturn your rating, and the star shows what you proved.
+- **Your move:** Rate honestly. The gap between feeling and proof is where to revise.
 
-### Card 5. Mix it up (interleaving)
+### 5. Mix it up
 
-- **What we know:** In the exam, questions from different topics come mixed together, and the hard part is working out which idea a question needs. Practising mixed questions trains exactly that, better than doing ten of the same kind in a row.
-- **So the app:** Star checks stay on one star while you learn it. Topic reviews then mix questions from across a whole topic, mostly real exam questions, timed like the real thing.
-- **So you:** When a topic review feels harder than a Star check, that's on purpose: it's closer to the real exam.
+- **The evidence:** The exam mixes topics, and the hard part is spotting which idea a question needs. Mixed practice trains exactly that.
+- **In the app:** Star checks stay on one star. Topic reviews mix a whole topic, mostly real exam questions, and are timed.
+- **Your move:** Expect topic reviews to feel harder. That's on purpose.
 
-### Card 6. The skills behind every topic (core skills)
+### 6. Four core skills
 
-- **What we know:** From 54 past papers: calculations are about 30% of the marks every year. Students usually get the single-equation step right. Marks go on units, rearranging and powers of ten, and on what surrounds the sum: multi-step working, gradients and drawing a conclusion. Explanations lose the most marks of all: on 60% of the explanation questions examiners commented on, half or fewer of students got full marks.
-- **So the app:** Four core skills (Calculations, Data and graphs, Practical skills, Exam technique) are built rung by rung, from the basics up. They light the galaxy's core, because every arm depends on them.
-- **So you:** You'll get the equation sheet in the exam, so don't memorise equations. Practise choosing, rearranging and converting instead, and learn to explain one point per mark.
+- **The evidence:** Every topic leans on the same four skills, and our analysis of 54 past papers shows where marks go:
 
-### Card 7. What the past papers tell us
+| Skill | What's in it | Why (from past papers) |
+| --- | --- | --- |
+| Calculations | Choosing the equation, substituting, rearranging, units and prefixes, standard form, significant figures | About 30% of all marks. Marks are lost on units, rearranging and powers of ten, rarely on the sum itself |
+| Data and graphs | Reading data, plotting, lines of best fit, gradient and area, proportionality | Gradient and area questions are among the lowest scoring; students find a value but don't say what it shows |
+| Practical skills | Variables and fair tests, measuring well (scales, uncertainty) | About 1 mark in 7. Most students fall short of full marks on 43% of method questions |
+| Exam technique | Command words, extended answers, precise physics language | "Explain" is a fifth of the marks, and loses the most: most students fall short on 60% of explanation questions |
 
-- **What we know:** Every topic appears in every exam series, so none is safe to skip. A short list of ideas comes up almost every time (half-life calculations were on 18 of 27 Paper 1P papers). Practical skills carry about one mark in seven. The same misunderstandings come back year after year, such as moment against momentum, or current "used up" in a series circuit.
-- **So the app:** Exam questions, Spot the error activities and feedback are built from those findings. They target the mistakes examiners actually report, and the exact words that earn the marks.
-- **So you:** Spend the most time where the marks are. The app points you there.
+- **In the app:** Each skill is a ladder of short steps from the basics up. Together they light the galaxy's core.
+- **Your move:** You get the equation sheet in the exam, so don't memorise equations. Practise choosing, rearranging and converting.
 
-### Card 8. See it, then do it (simulations and different ways to learn)
+### 7. Where the marks are
 
-- **What we know:** Physics is easier to understand when you can see it happen and change things yourself. Interactive simulations help students build a picture of what's going on, especially for things you can't see, like particles, fields and radioactive decay.
-- **So the app:** Simulation labs let you run experiments, such as the half-life lab, then answer questions on what you saw. You'll also meet worked examples, Spot the error and "Which is right?" questions, because doing the same kind of task every day gets stale.
-- **So you:** Use the labs to make an idea make sense, then check it with questions.
+- **The evidence:** Every topic appears in every exam series, so none is safe to skip. A few ideas come up almost every time: half-life calculations were on 18 of 27 Paper 1P papers. The same mistakes return every year, such as mixing up moment and momentum.
+- **In the app:** Exam questions, Spot the error and feedback target the mistakes examiners report and the words that earn marks.
+- **Your move:** Spend your time where the marks are. The app points you there.
 
-### Card 9. Quick checks and long checks
+### 8. See it, then do it
 
-- **What we know:** Short checks catch forgetting early. Longer, exam-style practice builds stamina, timing, and the ability to write full answers under pressure.
-- **So the app:** Star checks are short (a few minutes, one star). Topic reviews are long, timed and much harder, and they can light several stars at once. Real exam questions use the mark scheme, so you learn to mark like an examiner.
-- **So you:** Use both. Quick checks keep your galaxy lit. Long checks prove you're ready.
+- **The evidence:** Interactive simulations help students understand what they can't see, like particles, fields and radioactive decay.
+- **In the app:** Simulation labs, such as the half-life lab, end with questions on what you saw.
+- **Your move:** When an idea won't click, run the lab.
 
-### Card 10. Exam technique is a skill too
+### 9. Short checks and long checks
 
-- **What we know:** "Explain" is about a fifth of the marks on both papers, and it's where students drop the most. Examiners keep asking for linked steps, one idea per mark, and precise physics words.
-- **So the app:** Long answers are taught step by step. You write an answer, see the mark scheme, mark three example answers, then improve your own. Command words are taught as part of the core skills.
-- **So you:** Learn what each command word wants, and practise writing answers, not just reading them.
+- **The evidence:** Short checks catch forgetting early. Long, timed practice builds stamina and full written answers.
+- **In the app:** Star checks take a few minutes. Topic reviews are long, timed and harder, and can light several stars at once. Exam questions are marked with the real mark scheme.
+- **Your move:** Use both.
 
-### Closing line
+### 10. Write answers that score
 
-Everything here is designed to do one thing: turn the time you spend revising into marks. The galaxy just makes it something you can see.
+- **The evidence:** Examiners reward linked steps, one idea per mark, and precise physics words.
+- **In the app:** You write an answer, see the mark scheme, mark three sample answers, then improve your own.
+- **Your move:** Practise writing answers, not just reading them.
 
 ## Sources
 
