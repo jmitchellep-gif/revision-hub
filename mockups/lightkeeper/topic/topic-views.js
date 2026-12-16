@@ -63,6 +63,12 @@ function words(t){ return delatex(t).replace(/[\u0001\u0002]/g, "").toLowerCase(
 function stem(w){ return w.replace(/(ing|ed|es|s)$/, ""); }
 function keyWords(point){ var seen = {}, out = []; words(point).forEach(function(w){ var k = stem(w); if (!seen[k]){ seen[k] = 1; out.push(w); } }); return out.slice(0, 6); }
 function hasWord(answer, w){ var A = words(answer).map(stem); return A.indexOf(stem(w)) >= 0; }
+// Checked key words (data/exam/keywords/<topic>.json, via p.kw): each is a list of accepted forms;
+// a form is used when all its words are in the answer. Without them, words are picked from the scheme line.
+var KSTOP = ["the", "a", "an", "of", "to", "in", "is", "and", "than", "will", "be"];
+function toks(t){ return delatex(t).toLowerCase().replace(/\b([a-z])\.([a-z])\.?/g, "$1$2").split(/[^a-z0-9]+/).filter(function(w){ return w && KSTOP.indexOf(w) < 0; }).map(stem); }
+function kwFor(p, i){ return p.kw ? (p.kw[i] || []) : keyWords(p.ms[i]).map(function(w){ return [w]; }); }
+function kwUsed(ans, forms){ var A = toks(ans); return forms.some(function(f){ var F = toks(f); return F.length && F.every(function(w){ return A.indexOf(w) >= 0; }); }); }
 function cleanPoint(t){ return String(t).replace(/\s*\(\d\)\s*$/, "").replace(/^MP\d+[.:)]?\s*/i, ""); }
 function maxMarks(p){ return p.marks; }
 // A scheme line ending "(1)" is a mark point. Other lines ("any two from:", "ignore ...", "e.g. ...") are the
@@ -108,8 +114,31 @@ function renderExamList(s){
 var EX = {};   // state per part id: {ans, pick, committed, ticks:{}, done, fix}
 function exState(pid){ return EX[pid] || (EX[pid] = {ans: "", pick: null, committed: false, ticks: {}, done: false, fix: ""}); }
 
+/* ---------- calculations that mark themselves (data/exam/answers/<topic>.json, via p.ans) ---------- */
+// A final value that rounds to one of the scheme's values (at that value's significant figures) scores full marks;
+// anything else goes to ticking the method points. Sign is ignored, as the schemes allow.
+function parseNum(t){
+  t = String(t || "").replace(/[\s,]/g, "").replace(/[−–]/g, "-").replace(/[×*X]/g, "x").replace(/^\(?-?\)?/, "");
+  var m = /^(\d*\.?\d+)(?:x10\^?\(?([-+]?\d+)\)?|e([-+]?\d+))?$/i.exec(t);
+  return m ? parseFloat(m[1]) * Math.pow(10, +(m[2] || m[3] || 0)) : null;
+}
+function sigFigs(v){ var m = String(v).toLowerCase().split("e")[0].replace("-", "").replace(".", "").replace(/^0+/, "").replace(/0+$/, ""); return Math.max(1, m.length); }
+function finalRight(p, t){
+  var v = parseNum(t); if (v == null || !p.ans) return false;
+  return p.ans.v.some(function(a){ var x = parseFloat(a); return Math.abs(parseFloat(v.toPrecision(sigFigs(a))) - x) <= Math.abs(x) * 1e-9; });
+}
+function finalLabel(p){ var m = /([^\n]*?)\s*=\s*_{2,}[^\n]*$/.exec(p.text.trim()); return m && m[1] && m[1].length < 40 ? delatex(m[1]).replace(/[\u0001\u0002]/g, "") : "Final answer"; }
+function finalNice(t){ var v = parseNum(t); return v == null ? esc(t) : rich(String(t).replace(/\s*[x×*]\s*10\s*\^?\s*\(?([-−]?\d+)\)?/i, " × 10^{$1}").replace(/e([-+]?\d+)$/i, " × 10^{$1}")); }
+function finalHTML(p, st, lock){
+  if (!p.ans) return "";
+  var u = p.ans.u ? '<span class="unit">' + esc(p.ans.u) + '</span>' : '';
+  return '<div class="inrow fin"><label for="fin">' + esc(finalLabel(p)) + ' =</label>' +
+    (lock ? '<b>' + (String(st.fin || "").trim() ? finalNice(st.fin) : '<span class="none">no final answer</span>') + '</b>' + u
+          : '<input class="tx num" id="fin" data-fin inputmode="decimal" autocomplete="off" value="' + esc(st.fin || "") + '">' + u) + '</div>';
+}
+
 function questionHTML(p, st, lock){
-  var h = (p.stem ? '<div class="stem">' + para(p.stem) + '</div>' : '') + '<div class="qtext">' + para(p.text) + '</div>';
+  var h = (p.stem ? '<div class="stem">' + para(p.stem) + '</div>' : '') + '<div class="qtext">' + para(p.ans ? p.text.replace(/\n+[^\n]*=\s*_{2,}[^\n]*$/, "") : p.text) + '</div>';
   if (p.opts.length){
     h += '<div class="opts">' + p.opts.map(function(o){
       var cls = st.pick === o[0] ? " on" : "", mark = "";
@@ -118,27 +147,29 @@ function questionHTML(p, st, lock){
   } else {
     h += onPaper(p) ? (lock ? '<div class="ans locked"><span class="none">Drawn on paper.</span></div>' : '')
        : lock ? '<div class="ans locked">' + highlight(st.ans, p) + '</div>'
-              : '<textarea class="ans" data-ans rows="' + Math.min(10, 2 + p.marks * 2) + '" aria-label="Your answer" spellcheck="true">' + esc(st.ans) + '</textarea>';
+              : '<textarea class="ans" data-ans rows="' + Math.min(10, 2 + p.marks * 2) + '" aria-label="' + (p.ans ? "Your working" : "Your answer") + '" spellcheck="true">' + esc(st.ans) + '</textarea>';
+    h += finalHTML(p, st, lock);
   }
   return h;
 }
 // mark the student's own words that match a scheme point (underline + bold, never colour alone)
 function highlight(ans, p){
   if (!String(ans).trim()) return '<span class="none">No answer written.</span>';
-  var keys = []; p.ms.forEach(function(m, i){ if (isPoint(p, i)) keyWords(m).forEach(function(w){ keys.push(stem(w)); }); });
+  var keys = []; p.ms.forEach(function(m, i){ if (isPoint(p, i)) kwFor(p, i).forEach(function(forms){ forms.forEach(function(f){ keys = keys.concat(toks(f)); }); }); });
   return esc(ans).split(/(\s+)/).map(function(tok){ var w = tok.toLowerCase().replace(/[^a-z0-9\-−]/g, ""); return w.length > 2 && keys.indexOf(stem(w)) >= 0 ? '<mark>' + tok + '</mark>' : tok; }).join("").replace(/\n/g, "<br>");
 }
 function markingHTML(p, st){
   var g = getGuided(), got = marksFor(p, st.ticks);
   var h = '<div class="mhead"><h2>Mark it with the mark scheme</h2>' +
     '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button></div>';
+  if (p.ans && !st.auto && String(st.fin || "").trim()) h += '<p class="hint">' + finalNice(st.fin) + (p.ans.u ? " " + esc(p.ans.u) : "") + ' isn\'t a final answer the scheme accepts, so tick the method marks you earned.</p>';
   if (g) h += '<p class="hint">Tick each point your answer makes. The words that earn each point are listed; yours are marked in your answer.</p>';
   h += '<ol class="ms">' + p.ms.map(function(m, i){
     if (!isPoint(p, i)) return '<li class="note"><span class="pt">' + rich(m) + '</span></li>';
-    var on = !!st.ticks[i], kw = g ? keyWords(m) : [];
+    var on = !!st.ticks[i], kw = g ? kwFor(p, i) : [];
     return '<li class="' + (on ? "on" : "") + '"><button class="tick" data-tick="' + i + '" aria-pressed="' + on + '" aria-label="I made this point"' + (st.done ? " disabled" : "") + '>' + (on ? ic("tick") : "") + '</button>' +
       '<div><span class="pt">' + rich(cleanPoint(m)) + '</span>' +
-      (kw.length ? '<span class="kw">' + kw.map(function(w){ var y = hasWord(st.ans, w); return '<span class="chipw' + (y ? " y" : "") + '">' + (y ? ic("tick") : "") + esc(w) + '</span>'; }).join("") + '</span>' : '') + '</div></li>';
+      (kw.length ? '<span class="kw">' + kw.map(function(forms){ var y = kwUsed(st.ans, forms); return '<span class="chipw' + (y ? " y" : "") + '">' + (y ? ic("tick") : "") + rich(forms[0]) + '</span>'; }).join("") + '</span>' : '') + '</div></li>';
   }).join("") + '</ol>';
   if (g && (p.accepted.length || p.rejected.length)) h += '<div class="acc">' + (p.accepted.length ? '<p><b>Also accepted:</b> ' + p.accepted.map(rich).join("; ") + '</p>' : '') + (p.rejected.length ? '<p><b>Not accepted:</b> ' + p.rejected.map(rich).join("; ") + '</p>' : '') + '</div>';
   if (g && p.er.errors.length) h += '<div class="didyou"><div class="k">Did you…?</div><ul>' + p.er.errors.map(function(e){ return '<li>' + rich(e) + '</li>'; }).join("") + '</ul><p class="small">Common slips from the examiners\' report.</p></div>';
@@ -146,9 +177,15 @@ function markingHTML(p, st){
     (st.done ? '' : '<button class="btn done" data-done>Done</button>') + '</div>';
   return h;
 }
+// How candidates did, in the examiners' own approximate terms (never a ranking or percentile)
+var BAND = {"over 75": "Examiners' report: more than three quarters of candidates got full marks.",
+  "50 to 75": "Examiners' report: between half and three quarters of candidates got full marks.",
+  "25 to 50": "Examiners' report: between a quarter and a half of candidates got full marks.",
+  "under 25": "Examiners' report: fewer than a quarter of candidates got full marks.",
+  "partial only": "Examiners' report: most candidates got only some of the marks."};
 function examinerHTML(p){
   if (!p.er.comment) return "";
-  return '<div class="examiner"><div class="k">What the examiners said</div><p>' + rich(p.er.comment) + '</p>' + (p.er.band && p.er.band !== "not stated" ? '<p class="small">Examiners\' report band: ' + esc(p.er.band) + '</p>' : '') + '</div>';
+  return '<div class="examiner"><div class="k">What the examiners said</div><p>' + rich(p.er.comment) + '</p>' + (BAND[p.er.band] ? '<p class="small">' + BAND[p.er.band] + '</p>' : '') + '</div>';
 }
 function renderPart(s, pid){
   var ps = partsOf(s.id), i = ps.map(function(p){ return p.id; }).indexOf(pid), p = ps[i];
@@ -163,7 +200,11 @@ function renderPart(s, pid){
     var ok = st.pick === p.key;
     h += '<section class="box result ' + (ok ? "ok" : "no") + '"><h2>' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time: the answer is " + esc(p.key)) + '</h2>' + examinerHTML(p) + '</section>';
   }
-  if (st.committed && !mcq){
+  if (st.committed && st.auto){
+    h += '<section class="box result ok"><h2>' + ic("tick") + 'Right: full marks</h2>' + examinerHTML(p) + '</section>';
+    h += '<section class="box marking">' + markingHTML(p, st) + '</section>';
+  }
+  else if (st.committed && !mcq){
     h += '<section class="box marking">' + markingHTML(p, st) + '</section>';
     if (st.done){
       h += '<section class="box">' + examinerHTML(p) + '<h2 class="fixh">' + ic("fix") + 'Fix it</h2><p>Rewrite your answer using the points you missed. This doesn\'t change your mark.</p>' +
@@ -171,16 +212,21 @@ function renderPart(s, pid){
         '<div class="acts"><button class="btn" data-savefix>Save</button><span class="small" id="fixsaved">' + (st.fixSaved ? "Saved." : "") + '</span></div></section>';
     }
   }
-  if (st.committed && (mcq || st.done)) h += '<div class="after">' + (nx ? '<a class="btn main" href="#' + s.id + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : '') + '<a class="btn" href="#' + s.id + '">Back to ' + esc(s.name) + '</a></div>';
+  if (st.committed && (mcq || st.done || st.auto)) h += '<div class="after">' + (nx ? '<a class="btn main" href="#' + s.id + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : '') + '<a class="btn" href="#' + s.id + '">Back to ' + esc(s.name) + '</a></div>';
   $("#main").innerHTML = h;
   var ta = $("[data-ans]"); if (ta) ta.addEventListener("input", function(){ st.ans = ta.value; });
+  var fi = $("[data-fin]"); if (fi) fi.addEventListener("input", function(){ st.fin = fi.value; });
   var fx = $("[data-fix]"); if (fx) fx.addEventListener("input", function(){ st.fix = fx.value; st.fixSaved = false; });
 }
 function partClick(e, s, pid){
   var p = partsOf(s.id).filter(function(x){ return x.id === pid; })[0], st = exState(pid), t;
   if ((t = e.target.closest("[data-pick]"))){ st.pick = t.dataset.pick; renderPart(s, pid); return; }
   if (e.target.closest("[data-commit]")){
-    var ta = $("[data-ans]"); if (ta) st.ans = ta.value; st.committed = true;
+    var ta = $("[data-ans]"); if (ta) st.ans = ta.value; var fi = $("[data-fin]"); if (fi) st.fin = fi.value; st.committed = true;
+    if (p.ans && finalRight(p, st.fin)){
+      st.auto = st.done = true; p.ms.forEach(function(m, i){ if (isPoint(p, i)) st.ticks[i] = true; });
+      saveResult({star: s.id, kind: "Exam question", part: pid, got: p.marks, of: p.marks, date: today(), auto: true});
+    }
     if (p.opts.length){ var ok = st.pick === p.key; saveResult({star: s.id, kind: "Exam question", part: pid, got: ok ? p.marks : 0, of: p.marks, date: today(), auto: true}); }
     renderPart(s, pid); return;
   }

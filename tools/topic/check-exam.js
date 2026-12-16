@@ -66,6 +66,18 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
       await page.click("[data-pick='" + mcq.key + "']"); await page.click("[data-commit]"); await page.waitForSelector(".result");
       await over("multiple choice result"); await shot("5-mcq");
     }
+    // calculation that marks itself: right final value = full marks; wrong = tick the method points
+    const calc = data.exam.find(p => p.ans && p.ans.v.length);
+    if (calc) {
+      for (const [val, want] of [[calc.ans.v[0], "right"], ["123456", "wrong"]]) {
+        await page.goto(BASE + "#" + calc.star); await page.goto(BASE + "#" + calc.star + "/exam/" + encodeURIComponent(calc.id)); await page.reload(); await page.waitForSelector("[data-fin]");
+        await page.fill("[data-ans]", "working"); await page.fill("[data-fin]", val); await page.click("[data-commit]"); await page.waitForTimeout(200);
+        const r = await page.evaluate(() => ({ ok: !!document.querySelector(".result.ok"), done: !!document.querySelector("[data-done]") }));
+        if (want === "right" && (!r.ok || r.done)) bad(`${w}px: right final answer ${val} not given full marks (${calc.id})`);
+        if (want === "wrong" && (r.ok || !r.done)) bad(`${w}px: wrong final answer not sent to method marking (${calc.id})`);
+        await over("calculation " + want); await shot("5-calc-" + want);
+      }
+    }
     // topic review
     await page.goto(BASE + "#review"); await page.waitForSelector("[data-start]"); await over("review intro"); await shot("6-review-intro");
     await page.click("[data-start]"); await page.waitForSelector("#clock"); await over("review running"); await shot("7-review-running");

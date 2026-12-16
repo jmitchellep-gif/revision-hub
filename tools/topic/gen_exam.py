@@ -64,7 +64,19 @@ def why_not(p, blocks):
     return None
 
 
-def part_record(p, r, blocks, star):
+def keywords(slug):
+    """Key words per mark-scheme point (data/exam/keywords/<topic>.json), drafted for John to check."""
+    f = P("data/exam/keywords", slug + ".json")
+    return json.load(open(f, encoding="utf-8")) if os.path.exists(f) else None
+
+
+def answers(slug):
+    """Final answers for calculation parts that mark themselves (data/exam/answers/<topic>.json)."""
+    f = P("data/exam/answers", slug + ".json")
+    return json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
+
+
+def part_record(p, r, blocks, star, kw=None, ans=None):
     need_blocks = [blocks[n["block"]] for n in p["needs"] if n.get("block") in blocks]
     opts, text = [], p["text"]
     if p["mcq_key"]:
@@ -88,12 +100,17 @@ def part_record(p, r, blocks, star):
         "stem": "\n\n".join(clean(b["text"]) for b in need_blocks if clean(b["text"])),
         "text": clean(text), "opts": opts, "key": p["mcq_key"],
         "ms": p["ms"], "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
+        "kw": None if kw is None else ([[] for _ in p["ms"]] if p["tags"].get("question_type") == "calculation"
+                                       else [[k.split(" / ") for k in kw.get(p["id"], {}).get(str(i), [])] for i in range(len(p["ms"]))]),
+        "ans": (ans or {}).get(p["id"]),
         "er": {"comment": er.get("comment", ""), "band": er.get("band", ""), "errors": [e["text"] for e in er.get("errors", [])]},
     }
 
 
 def main(topics):
     rows, blocks, parts = load()
+    KW = {t: keywords(TOPICS[t]) for t in TOPICS}
+    ANS = {t: answers(TOPICS[t]) for t in TOPICS}
     per = collections.defaultdict(collections.Counter)
     unmapped = collections.Counter()
     out = collections.defaultdict(list)
@@ -119,7 +136,7 @@ def main(topics):
         if p["tags"].get("question_type") == "calculation":
             c["calculation"] += 1
         if TOPICS[s["t"]] in topics:
-            out[s["t"]].append(part_record(p, r, blocks, s["id"]))
+            out[s["t"]].append(part_record(p, r, blocks, s["id"], KW.get(s["t"]), ANS[s["t"]]))
 
     cols = ["released", "ready now", "figure", "uses an earlier answer", "paper 1P", "paper 2P", "multiple choice", "calculation", "tag unsure", "marks"]
     with open(P("data/exam/parts-per-star.csv"), "w", encoding="utf-8", newline="") as f:
@@ -138,6 +155,13 @@ def main(topics):
         c = collections.Counter(x["star"] for x in lst)
         print(f"{slug}: {len(lst)} parts {dict(c)}")
 
+    for t in TOPICS:   # every hand-written key word and answer must point at a real part and scheme line
+        for i, v in (KW[t] or {}).items():
+            if i.startswith("_"): continue
+            assert i in parts, f"keywords/{TOPICS[t]}.json: no part {i}"
+            assert all(int(k) < len(parts[i]["ms"]) for k in v), f"keywords/{TOPICS[t]}.json: bad line in {i}"
+        for i in ANS[t]:
+            if not i.startswith("_"): assert i in parts and parts[i]["tags"].get("question_type") == "calculation", f"answers/{TOPICS[t]}.json: {i}"
     tot = collections.Counter()
     for s in STARS:
         tot.update(per[s["id"]])

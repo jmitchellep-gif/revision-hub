@@ -1,0 +1,40 @@
+{
+ "_about": "Final answers for calculation parts that can mark themselves; same rules as electricity.json. Drafted by Claude 17 Dec 2026 for John to check.",
+ "IG-PH-1P-2101-R-Q10a": {
+  "v": [
+   "4"
+  ],
+  "u": ""
+ },
+ "IG-PH-1P-2001-R-Q9bii": {
+  "v": [
+   "8.75",
+   "9"
+  ],
+  "u": "kBq"
+ },
+ "IG-PH-1P-2301-R-Q5c": {
+  "v": [
+   "7.5"
+  ],
+  "u": "kBq"
+ },
+ "IG-PH-1P-2506-Q9ci": {
+  "v": [
+   "210"
+  ],
+  "u": "counts per second"
+ },
+ "IG-PH-2P-2506-R-Q2ci": {
+  "v": [
+   "15"
+  ],
+  "u": "g"
+ },
+ "IG-PH-2P-2101-Q2a": {
+  "v": [
+   "2"
+  ],
+  "u": ""
+ }
+}
