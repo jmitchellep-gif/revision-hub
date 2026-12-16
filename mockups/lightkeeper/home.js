@@ -58,8 +58,8 @@ const STEPS=[
   story:["Check your rating: I-V graphs","3 questions."],plain:["Check your rating: I-V graphs","3 questions."],
   why:"You rated it 4 on Mon 30 Nov, but your last quiz was 36%.",btn:"Check it",res:"2 of 3 correct",resS:"Rating updated to 3",resP:"Rating updated to 3"},
  {rule:4,t:0,skill:"graph",art:"img/disc/comet.png",mins:8,kind:"Core skill builder",
-  story:["Graphs: gradient and area","Worked example, then your turn."],plain:["Graphs: gradient and area","Worked example, then your turn."],
-  why:"Graphs is your weakest core skill at 41%, and 3 of your last 5 misses were gradients.",btn:"Start the builder",res:"Builder finished",resS:"Graphs 41% → 52%",resP:"Graphs 41% → 52%"},
+  story:["Data and graphs: gradients","Worked example, then your turn."],plain:["Data and graphs: gradients","Worked example, then your turn."],
+  why:"Data and graphs is your weakest core skill at 41%, and 3 of your last 5 misses were gradients.",btn:"Start the builder",res:"Builder finished",resS:"Data and graphs 41% → 52%",resP:"Data and graphs 41% → 52%"},
  {rule:5,t:4,star:"S36",art:"img/disc/red-giant.png",mins:2,kind:"Confidence rating",
   story:["Rate 3 new Energy stars","Taught this week, not rated yet."],plain:["Rate 3 new Energy key ideas","Taught this week, not rated yet."],
   why:"Your class covered Work done, GPE and KE, and Power last week.",btn:"Rate them",res:"3 rated",resS:"3 stars rated",resP:"3 key ideas rated"},
@@ -76,7 +76,8 @@ function finish(){const s=step(0);Q.push(Q.shift());HK.done=(HK.done||0)+1;if(HK
  toast(window.HK&&HK.finishMsg?HK.finishMsg(s,step(0)):`<b>${esc(s.result)}</b> · ${esc(s.res)}. Next: ${esc(step(0).title)}`);fire()}
 
 /* ---- the rest of Home's data ---- */
-const SK=[{k:"eq",n:"Using equations",v:82},{k:"units",n:"Units and prefixes",v:74},{k:"form",n:"Standard form",v:66},{k:"prac",n:"Practical skills",v:58},{k:"graph",n:"Graphs",v:41}];
+/* the 4 core skills (John, 16 Dec): S1 Calculations, S2 Data and graphs, S3 Practical skills, S4 Exam technique (includes precise language) */
+const SK=[{k:"calc",n:"Calculations",v:74},{k:"graph",n:"Data and graphs",v:41},{k:"prac",n:"Practical skills",v:58},{k:"exam",n:"Exam technique",v:66}];
 const EX=[{n:"Command words",v:71},{n:"6-mark answers",v:48},{n:"Calculations in context",v:63}];
 const skStage=v=>v>=75?3:v>=50?2:v>0?1:0;
 const WEEK=[["W7",3],["W8",3],["W9",3],["W10",4],["W11",3],["W12",2]];

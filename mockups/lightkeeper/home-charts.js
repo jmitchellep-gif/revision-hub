@@ -86,7 +86,7 @@ const G=()=>{const st=HK.story,w=weak(1)[0],s=strong(1)[0],sims=window.LK.sims;r
   full:()=>`<div class="fc-sims">${simGrid()}</div>`},
  {k:"exam",ic:"paper",n:"Exam practice",v:`${EXV[EXV.length-1]}% last paper`,d:`up from ${EXV[0]}%`,mini:miniSpark(EXV),
   full:()=>`<div class="viz" data-draw="exam"></div><div class="exs">${HK.EX.map(k=>`<span>${k.n}<b>${k.v<50?"⚠ ":""}${k.v}%</b>${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</span>`).join("")}</div>`},
- {k:"core",ic:"skills",n:"Core skills",v:"Graphs 41%",d:"weakest of 5",mini:miniBars(HK.SK.map(k=>k.v/100),HK.SK.map(k=>k.v<50?"var(--notyet)":"var(--info)")),
+ {k:"core",ic:"skills",n:"Core skills",v:"Data and graphs 41%",d:"weakest of 4",mini:miniBars(HK.SK.map(k=>k.v/100),HK.SK.map(k=>k.v<50?"var(--notyet)":"var(--info)")),
   full:()=>`<div class="fc-radar">${radar()}</div>`},
  {k:"ratings",ic:"conf",n:"Ratings check",v:"2 too high",d:"1 underrated",mini:miniDots([4,4,null,null,null,10]).replace(/var\(--done\)/g,"var(--info)").replace("var(--info)","var(--fade)").replace("var(--info)","var(--fade)"),
   full:()=>legend([["var(--fade)","⚠ Rated too high"],["var(--info)","Better than you think"]])+`<div class="viz" data-draw="ratings"></div>`}]};
@@ -95,7 +95,7 @@ function drawIn(root){root.querySelectorAll("[data-draw]").forEach(el=>{const k=
 const NEEDS=()=>{const st=HK.story;return [
  {ic:"warn",col:"var(--fade)",t:`${HK.fadingN} ${st?"stars fading":"key ideas overdue"}`,d:"Alpha, beta and gamma · Activity and half-life",btn:"Review",or:1},
  {ic:"conf",col:"var(--fade)",t:"I-V graphs rated too high",d:"You said 4, results 36%",btn:"Check it",or:2},
- {ic:"skills",col:"var(--notyet)",t:"Graphs is your weakest skill",d:"41%, mostly gradients",btn:"Practise",or:3}]};
+ {ic:"skills",col:"var(--notyet)",t:"Data and graphs is your weakest skill",d:"41%, mostly gradients",btn:"Practise",or:3}]};
 const needsHTML=()=>NEEDS().map(n=>`<div class="need"><span class="ni" style="color:${n.col}">${ic(n.ic,22)}</span><span class="grow"><b>${esc(n.t)}</b><span class="cap2">${esc(n.d)}</span></span><a class="btn" href="#" data-hk="need" data-or="${n.or}">${n.btn}</a></div>`).join("");
 /* Vega's line for the current step (story mode, guide on) */
 const guideHTML=s=>`<div class="guide"><span class="em" aria-hidden="true">${EMB}</span><p class="bub"><b>Vega</b>${esc(SAY[s.rule])}</p></div>`;
