@@ -92,6 +92,18 @@ question bank mark schemes.
 - Raise target grade: 2-3 timed past-paper sections over several weeks clearly above predicted grade. Core skills alone are too narrow.
 - Lower target grade: never suggested to the student; flag in teacher view.
 
+## Changes from the past-papers report (16 Dec; report kept in project files only)
+- One fixed calculation routine in every calculation rung: convert to SI, write the equation, substitute, then rearrange. Most Mk II weight on skills 4 (prefixes/conversions) and 5 (standard form): units are the biggest maths error.
+- Skill 2 adds Mk II "carry a value through 2-3 steps" and Mk III "give a change, not a final value".
+- Skill 10 (gradient/area) gets the first full Mk II/III bank (weakest graph skill).
+- 9.6 Conclude from data confirmed; every calculation Test ends with a "What does this show?" item.
+- Skill 6 adds a Show that rung (one more sig fig than given).
+- 8.3 includes oscilloscope timebase scales; 9.1 counting several cycles.
+- Spot the error items: line forced through origin (8.5), axes without labels/units (8.2).
+- Skill 13 opens with IV/DV/control (shared with 8.1). Skill 14 adds "say exactly what you do" and "name the instrument" rungs.
+- Skill 11 starts with Describe or explain; skill 12 uses mark-by-mark marking (one idea per mark).
+- Per-mark describe pattern still unchecked (needs October 2026 reports' wording guide).
+
 ## Rocket fit (14 parts kept)
 Maths 1-6 unchanged. Data and graphs: 7 Reading data, 8 Drawing graphs,
 9 Describing and explaining graphs (absorbs proportionality), 10 Gradient and area.
