@@ -15,3 +15,9 @@ Notes: fuelling-vent vapour reaches the cell's bottom edge and launch-pad tower 
 - sheet-drives.jpg (2x2) cut into parts/ion-drive, solar-sail, fusion-drive, warp-drive (.png, 672x378 cells). Warp cell has a starfield box behind it (bent starlight), not pure black; ion and fusion exhaust reach the cell edges: fade in code.
 - d1-outer-arms (star nursery pillars + red giant shell), d2-galactic-core (central black hole), d3-sn1987a (Supernova 1987A rings), d4-andromeda. All 1344x756.
 - d1-outer-arms redone 16 Dec with plain + spikes only (one orientation).
+
+## Added 16 Dec: crewed ship (John: the student is on board; Home = the ship's observation deck)
+- r0-cutaway-crewed.jpg (756x1344): crewed version: observation deck (brass telescope, chart table, cabinet) behind a domed window with blast shutters, life-support bay, equipment bay; gold mirror and radio dish outside. Replaces r0-cutaway.jpg for the build view.
+- sheet-crew-parts.jpg cut into parts/life-support, window-shutters, radiation-shielding, power-system.png.
+- l6-shutters-open.jpg (shutters opening in orbit, warm light from the deck) and l7-to-the-galaxy.jpg (ship heading for the galaxy) replace l6-fairing-opens and l7-first-light in the crewed sequence.
+- No longer used in the crewed design: nose-fairing, sunshield, battery-packs, solar-dish parts; r0-cutaway, l6-fairing-opens, l7-first-light (kept for reference).
