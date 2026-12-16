@@ -1,0 +1,79 @@
+/* Lightkeeper student profile (window.LKP). One pop-up, opened from the student's name in the top bar, the same on every page.
+   Holds name, course route (4PH1 / 4SD0), exam board, target grade and Story mode. Made-up student data only.
+   Target grade rules (John, 16 Dec): one editable target, no easier/harder toggle. It sets game thresholds, starting points
+   and next-step priorities, never real scores. Lowering asks for a clear confirm and is flagged to the teacher; raising asks
+   for a light confirm. The app never suggests a grade. Route is stored in lk-route (read by tools.js, LKT.route()). */
+window.LKP=(function(){
+const {esc,ic}=HK,$=s=>document.querySelector(s);
+const BOARDS={edexcel:"Pearson Edexcel International GCSE"};
+const ROUTES={"4PH1":["Physics","4PH1","Separate Physics: every topic, including Physics-only content."],"4SD0":["Double Award","4SD0","Science (Double Award): Physics-only content is hidden."]};
+const DEF={name:"Alex",cls:"10B",board:"edexcel",target:6};
+let P={...DEF};try{Object.assign(P,JSON.parse(localStorage.getItem("lk-profile")||"{}"))}catch(e){}
+const route=()=>{const q=(location.search.match(/[?&]route=(4PH1|4SD0)/)||[])[1];if(q)return q;try{const v=localStorage.getItem("lk-route");return ROUTES[v]?v:"4PH1"}catch(e){return "4PH1"}};
+let OPEN=false,VIEW="main",D=null,G=null,CONFIRM=false;   // D = draft profile, G = grade being picked
+const save=()=>{try{localStorage.setItem("lk-profile",JSON.stringify({name:P.name,cls:P.cls,board:P.board,target:P.target}));if(P.route)localStorage.setItem("lk-route",P.route)}catch(e){}};
+const log=(from,to)=>{try{const L=JSON.parse(localStorage.getItem("lk-target-log")||"[]");L.push({from,to,at:new Date().toISOString(),lowered:to<from});localStorage.setItem("lk-target-log",JSON.stringify(L))}catch(e){}};
+
+/* top-bar pill: name, then course and board on a second line, because students forget which they're on */
+const pill=()=>{const r=ROUTES[route()];return `<button class="pill lkp-pill" data-lkp-open title="Your profile">${ic("user",18)}<span><b>${esc(P.name)}</b><small>${r[0]} · Edexcel</small></span></button>`};
+
+const uses=st=>[st?`How much evidence lights a ${HK.W("star")}, what counts as Bright, and when your rocket can launch.`:"How much evidence marks a topic as secure, and when the next stage unlocks.",
+ "Where your questions and skill ladders start. They then adapt to how you actually do.",
+ "Which next steps come first. For example, a higher target brings in 6-mark questions sooner."];
+function gradeHTML(){const st=HK.story,cur=P.target,first=cur==null,dir=G==null||cur==null?0:Math.sign(G-cur);
+ return `<div class="lkp-ex"><p class="lkp-lead">Your target grade is the grade you're <b>aiming for</b>. It is not a prediction, and it makes no difference to what you get in the exam. You can change it at any time.</p>
+ <div class="lkp-q">What we use it for</div><ul class="lkp-uses">${uses(st).map(u=>`<li>${ic("check",18)}<span>${esc(u)}</span></li>`).join("")}</ul>
+ <div class="lkp-q">What it never changes</div><p class="lkp-never">Your scores. If you get 60%, you see 60%, whatever your target. Your teacher always sees your real results, your target and any changes to it.</p></div>
+ <div class="lkp-q">${first?"Choose your target grade":"Your target grade"}</div>
+ <div class="lkp-grades" role="radiogroup" aria-label="Target grade">${[1,2,3,4,5,6,7,8,9].map(n=>`<button role="radio" data-lkp-g="${n}" aria-checked="${G===n}">${n}${n===cur?`<small>now</small>`:""}</button>`).join("")}</div>
+ ${CONFIRM&&dir<0?`<div class="lkp-warn" role="alert">${ic("warn",20)}<span><b>Lower your target from ${cur} to ${G}?</b> ${st?`${HK.W("Stars")} will light`:"Topics will count as secure"} with less evidence, but you won't be any better prepared for the exam. Your teacher will see that you lowered it.</span></div>`
+  :CONFIRM&&dir>0?`<div class="lkp-note">${ic("swap",20)}<span><b>Raise your target from ${cur} to ${G}?</b> ${st?`${HK.W("Stars")} will need`:"Topics will need"} more evidence, and questions will start a little harder. You can change it back.</span></div>`:""}`}
+
+function mainHTML(){const r=D.route,st=HK.story;
+ return `<label class="lkp-row"><span class="lkp-k">Name</span><input class="lkp-in" id="lkpName" value="${esc(D.name)}" maxlength="24" autocomplete="off"></label>
+ <div class="lkp-row"><span class="lkp-k">Class</span><span class="lkp-v">${esc(D.cls)} <span class="mut">· set by your teacher</span></span></div>
+ <div class="lkp-row"><span class="lkp-k">Course</span><span class="grow"><span class="ltseg lkp-seg" role="radiogroup" aria-label="Course">${Object.entries(ROUTES).map(([k,v])=>`<button role="radio" data-lkp-r="${k}" aria-checked="${r===k}" aria-pressed="${r===k}">${v[0]} <small>${v[1]}</small></button>`).join("")}</span><span class="cap lkp-cap">${ROUTES[r][2]}</span></span></div>
+ <div class="lkp-row"><span class="lkp-k">Exam board</span><span class="lkp-v">${BOARDS[D.board]} <span class="mut">· more boards later</span></span></div>
+ <div class="lkp-row"><span class="lkp-k">Target grade</span><span class="grow lkp-tg"><b class="lkp-big">${D.target??"–"}</b><span class="cap lkp-cap">The grade you're aiming for. It sets the challenge, never your scores.</span></span><button class="btn" data-lkp="grade">Change</button></div>
+ <div class="lkp-row"><span class="lkp-k">Story mode</span><span class="grow"><button class="switch lkp-story" role="switch" aria-checked="${D.story}" data-lkp="story"><span class="tr"></span><span>${D.story?"On: galaxy, words and rewards":"Off: plain view"}</span></button></span></div>`}
+
+function html(){const g=VIEW==="grade",cur=P.target,dir=G==null||cur==null?0:Math.sign(G-cur);
+ const doneTxt=!g?"Done":CONFIRM&&dir<0?`Lower to ${G}`:CONFIRM&&dir>0?`Raise to ${G}`:G==null?"Choose a grade":G===cur?"Keep "+G:`Set target to ${G}`;
+ return `<div class="hkp-back" data-lkp="cancel"></div><div class="hkp lkp" role="dialog" aria-modal="true" aria-labelledby="lkpT">
+ <header class="hkp-h"><h2 id="lkpT">${g?"Target grade":"Your profile"}</h2>${g?"":`<span class="mut">Only you and your teacher see this</span>`}</header>
+ <div class="lkp-b">${g?gradeHTML():mainHTML()}</div>
+ <footer class="hkp-f"><button class="btn quiet" data-lkp="cancel">${g&&CONFIRM?"Keep "+cur:g&&P.target!=null&&OPEN!=="grade"?"Back":"Cancel"}</button><span class="mut"></span><button class="btn ${g&&CONFIRM&&dir<0?"":"done"}" data-lkp="done" ${g&&G==null?"disabled":""}>${doneTxt}</button></footer></div>`}
+
+function render(){let el=document.getElementById("lkProfile");if(!OPEN){if(el)el.remove();return}
+ if(!el){el=document.createElement("div");el.id="lkProfile";document.body.appendChild(el)}el.innerHTML=html();const w=el.querySelector(".lkp-warn,.lkp-note");if(w)w.scrollIntoView({block:"nearest"})}
+/* open(): the profile. open("grade"): straight to the target grade (first visit, or the spec list's target link). */
+function open(v){D={...P,route:route(),story:HK.story};CONFIRM=false;G=P.target;VIEW=v==="grade"?"grade":"main";OPEN=v==="grade"?"grade":true;render();
+ const f=$(".lkp [data-lkp=done]");if(f)f.focus()}
+function close(){OPEN=false;render()}
+function commitGrade(){const from=P.target,to=G;if(to==null)return false;
+ if(from!=null&&to!==from&&!CONFIRM){CONFIRM=true;render();return false}
+ if(from!==to){P.target=to;D.target=to;if(from!=null)log(from,to);save();HK.toast(from==null?`Target grade set to <b>${to}</b>.`:to<from?`Target lowered to <b>${to}</b>. Your teacher can see this change.`:`Target raised to <b>${to}</b>.`);HK.fire()}
+ return true}
+function done(){if(VIEW==="grade"){if(!commitGrade())return;if(OPEN==="grade"){close();return}VIEW="main";CONFIRM=false;render();return}
+ const nm=($("#lkpName")||{}).value;D.name=(nm||"").trim()||P.name;
+ const ch=[];if(D.name!==P.name)ch.push("name");if(D.route!==route())ch.push("course: "+ROUTES[D.route][0]);if(D.story!==HK.story)ch.push("Story mode "+(D.story?"on":"off"));
+ P.name=D.name;P.route=D.route;save();close();
+ if(D.story!==HK.story)HK.setStory(D.story)
+ if(window.LKT&&LKT.refresh)LKT.refresh();HK.fire();
+ if(ch.length)HK.toast("Profile saved: "+ch.join(", ")+".")}
+function cancel(){if(VIEW==="grade"){if(CONFIRM){CONFIRM=false;G=P.target;render();return}if(OPEN==="grade"){close();return}VIEW="main";render();return}close()}
+
+document.addEventListener("click",e=>{
+ if(e.target.closest("[data-lkp-open]")){e.preventDefault();open(e.target.closest("[data-lkp-open]").dataset.lkpOpen);return}
+ if(!OPEN)return;
+ const r=e.target.closest("[data-lkp-r]");if(r){const nm=$("#lkpName");if(nm)D.name=nm.value;D.route=r.dataset.lkpR;render();return}
+ const g=e.target.closest("[data-lkp-g]");if(g){G=+g.dataset.lkpG;CONFIRM=false;render();return}
+ const a=e.target.closest("[data-lkp]");if(!a)return;const k=a.dataset.lkp;
+ if(k==="cancel")cancel();else if(k==="done")done();
+ else if(k==="grade"){const nm=$("#lkpName");if(nm)D.name=nm.value;G=P.target;CONFIRM=false;VIEW="grade";render()}
+ else if(k==="story"){const nm=$("#lkpName");if(nm)D.name=nm.value;D.story=!D.story;render()}});
+document.addEventListener("keydown",e=>{if(!OPEN)return;if(e.key==="Escape"){e.preventDefault();cancel()}
+ else if(e.key==="Enter"&&!e.target.closest("button")){e.preventDefault();done()}},true);
+/* first visit with no target: ask once, with the full explanation */
+if(P.target==null)setTimeout(()=>open("grade"),600);
+return {open,close,pill,route,get:()=>({...P,route:route()})}})();

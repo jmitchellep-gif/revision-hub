@@ -139,7 +139,7 @@ const tNote=t=>{const f=t.stars.filter(x=>x.fading).length;if(f)return `<span cl
 const topicRows=(sz=13,cur,one)=>`<div class="hk-rows ${one?"one":""}">${TOPICS.map(t=>`<a href="#" data-hk="topic" data-t="${t.i}" class="hk-row ${t.i===cur?"cur":""}" title="${esc(t.n)}" style="--c:${t.hue}"><span class="nm">${t.short}</span><span class="ic">${t.stars.map(x=>stIcon(x.stage,sz,x.fading)).join("")}</span><b class="ct">${one&&t.stars.some(x=>x.fading)?'<span class="due">⚠</span> ':""}${t.fog?"–":t.lit+"/"+t.total}</b><span class="nt">${tNote(t)}</span></a>`).join("")}</div>`;
 
 window.HK={topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
- W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,toast,on:f=>{subs.push(f);f()},fire,
+ W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,setStory,toast,on:f=>{subs.push(f);f()},fire,
  weekNow:()=>WEEK[5][1],get done(){return HK._d||0},set done(v){HK._d=v}};
 })();
 

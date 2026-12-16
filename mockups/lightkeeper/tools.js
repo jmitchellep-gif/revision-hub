@@ -108,5 +108,5 @@ document.addEventListener("keydown",e=>{const d=$("#ltDrawer");if(!d||!d.classLi
  if(e.key==="Escape"){close();return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&TOOL===2){e.preventDefault();undo();return}
  if(TOOL!==0||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=/^[0-9]$/.test(e.key)?e.key:CKB[e.key];if(!k)return;e.preventDefault();press(k)});
-return {open,close,starR,LV5,band,route:ROUTE,setRoute};
+return {open,close,starR,LV5,band,route:ROUTE,setRoute,refresh:render};
 })();
