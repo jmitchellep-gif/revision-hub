@@ -5,15 +5,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <style>
-/* Design preview (John, 16 Dec): stars at natural spots within each arm; an arm whose every star is Bright glows at full brightness. */
+/* Design preview (John, 16 Dec): stars at natural spots within each arm; an arm whose every star is Bright glows at full brightness.
+   Colour galaxy: three star looks to compare, and buttons that play each version of the finishing moment. */
 html,body{margin:0;height:100%;background:#03050d;overflow:hidden;font-family:var(--font-body);color:var(--ink)}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .bar{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:2;display:flex;gap:12px}
 .seg{display:flex;border-radius:12px;box-shadow:0 6px 18px #0008}
-.seg button{height:var(--tap);padding:0 16px;border:1px solid var(--edge2);background:var(--panel-solid);color:var(--mut);font:700 var(--fs-small)/1 var(--font-body);cursor:pointer;margin-left:-1px;display:flex;align-items:center;gap:8px}
+.seg button{height:var(--tap);padding:0 16px;border:1px solid var(--edge2);background:var(--panel-solid);color:var(--mut);font:700 var(--fs-small)/1 var(--font-body);cursor:pointer;margin-left:-1px;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .seg button:first-child{border-radius:12px 0 0 12px;margin-left:0}.seg button:last-child{border-radius:0 12px 12px 0}
 .seg button[aria-pressed="true"]{background:var(--change);color:var(--ink);border-color:var(--change-edge)}
 button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* colour galaxy only: star looks and the finishing moments, along the bottom */
+.low{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;display:flex;gap:12px;align-items:center}
+.low[hidden]{display:none}
+.lab{font:700 var(--fs-small)/1 var(--font-body);color:var(--mut);background:var(--panel-solid);border:1px solid var(--edge2);border-radius:12px;height:var(--tap);display:flex;align-items:center;padding:0 12px}
+.seg button svg{flex:none}
+.seg .cap{height:var(--tap);display:flex;align-items:center;padding:0 10px 0 14px;border:1px solid var(--edge2);border-right:0;border-radius:12px 0 0 12px;background:var(--panel-solid);color:var(--mut);font:600 13px/1 var(--font-body);white-space:nowrap}
+.seg .cap+button{border-radius:0;margin-left:0}
+@media(max-width:1380px){.seg button{padding:0 11px}.low{gap:8px}}
 </style></head>
 <body>
 <iframe id="fr" title="Galaxy view"></iframe>
@@ -25,10 +34,27 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   <button data-m="" aria-pressed="false">Demo student</button><button data-m="bright=1,7" aria-pressed="true">Two arms finished</button><button data-m="const=all" aria-pressed="false">All finished</button>
  </div>
 </div>
+<div class="low" id="low" hidden>
+ <div class="seg" role="group" aria-label="Star look">
+  <button data-l="dim" aria-pressed="true" title="Plain white stars on a slightly darker galaxy">Plain</button><button data-l="twinkle" aria-pressed="false" title="Stars gently twinkle">Twinkle</button><button data-l="outline" aria-pressed="false" title="A fine dark edge round each star">Outline</button>
+ </div>
+ <div class="seg" role="group" aria-label="Play the moment one arm is finished">
+  <span class="cap">One arm</span><button data-p="flare" title="Radioactivity arm finished: stars twinkle, the galaxy dims, then blazes and settles"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Flare</button><button data-p="wave" title="Radioactivity arm finished: light runs out from the core along the arm"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Wave</button><button data-p="ignite" title="Radioactivity arm finished: its stars burst into light one by one"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Star by star</button>
+ </div>
+ <div class="seg" role="group" aria-label="Play the moment the whole galaxy is finished">
+  <span class="cap">Whole galaxy</span><button data-p="arms" title="Whole galaxy finished: each arm lights from the core outwards, one after another"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Arms</button><button data-p="beam" title="Whole galaxy finished: a lighthouse beam turns round the core"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Lighthouse</button><button data-p="core" title="Whole galaxy finished: the dim core ignites"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Core</button>
+ </div>
+</div>
 <script>
 "use strict";
-let V="chart",M="bright=1,7";const fr=document.getElementById("fr");
-function go(){fr.src=`${V}.html${M?"?"+M:""}`;document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===V));document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===M))}
-document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{V=b.dataset.v;go()});document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{M=b.dataset.m;go()});go();
+{let V="chart",M="bright=1,7",L="dim";const fr=document.getElementById("fr"),low=document.getElementById("low"),ALLP=new Set(["arms","beam","core"]);
+ const mark=()=>{[["v",V],["m",M],["l",L]].forEach(([k,x])=>document.querySelectorAll(`[data-${k}]`).forEach(b=>b.setAttribute("aria-pressed",b.dataset[k]===x)));low.hidden=V!=="map"};
+ function go(play){const q=[M,V==="map"?"look="+L:"",play?`celebrate=${play}&arm=7`:""].filter(Boolean).join("&");fr.src=`${V}.html${q?"?"+q:""}`;mark()}
+ document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{V=b.dataset.v;go()});
+ document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{M=b.dataset.m;go()});
+ document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;go()});
+ /* a whole-galaxy moment plays with every arm finished; a one-arm moment plays on Radioactivity */
+ document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(ALLP.has(p))M="const=all";else if(M!=="const=all")M="bright=1,7";go(p)});
+ go()}
 </script>
 </body></html>
