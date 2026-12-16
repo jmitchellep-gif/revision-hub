@@ -182,8 +182,12 @@ svg text{font-family:var(--font-body)}
 .ltpts li{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px;padding:5px 0;border-top:1px dashed var(--edge)}
 .ltpts .pid{font-size:12px;color:var(--mut);font-weight:700}
 .rpick{display:inline-flex;gap:3px;flex:none}
-.rpick button{min-height:32px;padding:0 8px;border-radius:8px;border:1px solid var(--edge2);background:none;color:var(--mut);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.rpick button{min-height:34px;min-width:34px;padding:0 4px;border-radius:8px;border:1px solid var(--edge2);background:none;color:var(--mut);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 .rpick button:hover{color:var(--ink)}
+.lvt.b-r{color:var(--conf-r)}.lvt.b-a{color:var(--conf-a)}.lvt.b-g{color:var(--conf-g)}.lvt.b-n{color:var(--dim)}
+.ltmore{margin:2px 0 4px 22px;border:0;background:none;color:var(--info);font-size:12.5px;font-weight:700;cursor:pointer;padding:4px 0}
+.ltmore:hover{text-decoration:underline}
+.rp2{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .rpick button.r-r[aria-checked=true]{background:var(--conf-r);border-color:var(--conf-r);color:#2a0a05}
 .rpick button.r-a[aria-checked=true]{background:var(--conf-a);border-color:var(--conf-a);color:#2a1a00}
 .rpick button.r-g[aria-checked=true]{background:var(--conf-g);border-color:var(--conf-g);color:#05220f}

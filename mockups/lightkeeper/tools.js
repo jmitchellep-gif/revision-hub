@@ -19,15 +19,17 @@ const PREF=[["giga","G","× 10⁹"],["mega","M","× 10⁶"],["kilo","k","× 10³
 let EQV="eq",TOOL=0,VIEW="grouped",TOPIC=1,OPENST=null,CALC="",CANS="",CJUST=false,UNDO=[];
 try{const v=JSON.parse(localStorage.getItem("lk-tools")||"null");if(v){TOOL=v.t;VIEW=v.v;TOPIC=v.p}}catch(e){}
 const save=()=>{try{localStorage.setItem("lk-tools",JSON.stringify({t:TOOL,v:VIEW,p:TOPIC}))}catch(e){}};
-/* ratings: per star by default; "Not sure" opens per-point ratings and the star takes the weakest point */
-const RT=[["r","Not yet"],["a","Not sure"],["g","Got it"]];
-let RS={};try{RS=JSON.parse(localStorage.getItem("lk-rate")||"{}")}catch(e){}
-const rp=p=>RS[p.id]!==undefined?RS[p.id]:p.r;
-const starR=s=>{const v=s.pts.map(id=>rp(pt(id))).filter(Boolean);if(!v.length)return null;return v.includes("r")?"r":v.includes("a")?"a":"g"};
-const setR=(ids,v)=>{UNDO.push(ids.map(id=>[id,RS[id]]));ids.forEach(id=>RS[id]=v);try{localStorage.setItem("lk-rate",JSON.stringify(RS))}catch(e){}};
-const undo=()=>{const u=UNDO.pop();if(!u)return;u.forEach(([id,v])=>{if(v===undefined)delete RS[id];else RS[id]=v});try{localStorage.setItem("lk-rate",JSON.stringify(RS))}catch(e){}render()};
-const chip=r=>r?`<span class="rchip r-${r}">${RT.find(x=>x[0]===r)[1]}</span>`:`<span class="rchip none">Not rated</span>`;
-const picker=(key,cur)=>`<span class="rpick" role="radiogroup" aria-label="Your rating">${RT.map(([k,l])=>`<button role="radio" aria-checked="${cur===k}" class="r-${k}" data-rate="${k}" data-key="${key}">${l}</button>`).join("")}</span>`;
+/* ratings: one 5-level scale everywhere (John, 16 Dec). RAG bands: red 1-2, amber 3, green 4-5.
+   Per star by default; amber (3) or "Not sure, show me the points" opens per-point ratings; the star takes its weakest point. */
+const LV5=["Not learnt yet","Seen it but can't do it yet","Can do it with notes or help","Can do it from memory","Exam-ready"];
+const band=n=>n==null?null:n<=2?"r":n===3?"a":"g";
+let RS={};try{RS=JSON.parse(localStorage.getItem("lk-rate5")||"{}")}catch(e){}
+const rp=p=>RS[p.id]!==undefined?RS[p.id]:({r:2,a:3,g:4})[p.r]||null;
+const starR=s=>{const v=s.pts.map(id=>rp(pt(id))).filter(x=>x!=null);return v.length?Math.min(...v):null};
+const setR=(ids,v)=>{UNDO.push(ids.map(id=>[id,RS[id]]));ids.forEach(id=>RS[id]=v);try{localStorage.setItem("lk-rate5",JSON.stringify(RS))}catch(e){}};
+const undo=()=>{const u=UNDO.pop();if(!u)return;u.forEach(([id,v])=>{if(v===undefined)delete RS[id];else RS[id]=v});try{localStorage.setItem("lk-rate5",JSON.stringify(RS))}catch(e){}render()};
+const lvTxt=n=>n==null?"Not rated":`${n} · ${LV5[n-1]}`;
+const picker=(key,cur)=>`<span class="rpick" role="radiogroup" aria-label="Your rating">${[1,2,3,4,5].map(n=>`<button role="radio" aria-checked="${cur===n}" class="r-${band(n)}" data-rate="${n}" data-key="${key}" title="${n}: ${LV5[n-1]}">${n}</button>`).join("")}</span>`;
 
 const CKEYS=[["C","cfn"],["⌫","cfn"],["(","cop"],[")","cop"],["sin","cfn"],["sin⁻¹","cfn"],["x²","cfn"],["√","cfn"],["7","cnum"],["8","cnum"],["9","cnum"],["÷","cop"],["4","cnum"],["5","cnum"],["6","cnum"],["×","cop"],["1","cnum"],["2","cnum"],["3","cnum"],["−","cop"],["0","cnum"],[".","cnum"],["×10ⁿ","cfn"],["+","cop"],["Ans","cfn wide"],["=","main wide"]];
 const CKB={"/":"÷","*":"×","x":"×","-":"−","+":"+","(":"(",")":")",".":".","Enter":"=","=":"=","Backspace":"⌫","Delete":"C","a":"Ans","e":"×10ⁿ","s":"sin","S":"sin⁻¹","^":"x²","r":"√"};
@@ -42,12 +44,13 @@ function press(k){const fn={"sin":"sin(","sin⁻¹":"sin⁻¹(","√":"√(","x�
 function specHTML(){const T=HK.TOPICS,stars=HK.S.filter(s=>s.t===TOPIC),seg=(k,l)=>`<button data-sv="${k}" aria-pressed="${VIEW===k}">${l}</button>`;
  const head=`<div class="ltseg">${seg("grouped",HK.story?"Grouped into stars":"Grouped")}${seg("simple","Simplified")}${seg("edexcel","Edexcel wording")}</div>
   <div class="lttopics">${T.map(t=>`<button data-tp="${t.i}" aria-pressed="${TOPIC===t.i}"><i style="background:${HK.story?t.hue:"var(--info)"}"></i>${esc(t.short)}</button>`).join("")}</div>
-  <div class="ltundo"><span class="cap">${VIEW==="grouped"?"Rate each "+HK.W("star")+". Choose Not sure to rate its points one by one.":"Rate each point. Points tell their "+HK.W("star")+" its colour."}</span><button class="btn quiet" data-lt="undo" ${UNDO.length?"":"disabled"} title="Undo (Ctrl+Z)">${ic("swap",16)}Undo</button></div>`;
+  <div class="ltundo"><span class="cap">${VIEW==="grouped"?"Rate each "+HK.W("star")+" 1 to 5. A 3, or Show me the points, lets you rate its points one by one.":"Rate each point 1 to 5. Each "+HK.W("star")+" takes its lowest point."}</span><button class="btn quiet" data-lt="undo" ${UNDO.length?"":"disabled"} title="Undo (Ctrl+Z)">${ic("swap",16)}Undo</button></div>`;
  let body;
- if(VIEW==="grouped")body=stars.map(s=>{const r=starR(s),open=OPENST===s.id||r==="a";return `<div class="ltstar${open?" open":""}"><div class="lth"><button class="ltname" data-st="${s.id}" aria-expanded="${open}">${ic("go",14)}<b>${esc(s.n)}</b><span class="cap">${s.pts.length} point${s.pts.length>1?"s":""} · ${s.pts.join(", ")}</span></button>${picker(s.id,r)}</div>
-  ${open?`<ul class="ltpts">${s.pts.map(id=>{const p=pt(id);return `<li><span class="pid">${id}</span><span class="grow">${esc(p.k)}</span>${picker(id,rp(p))}</li>`}).join("")}</ul>`:""}</div>`}).join("");
+ if(VIEW==="grouped")body=stars.map(s=>{const r=starR(s),open=OPENST===s.id||r===3;return `<div class="ltstar${open?" open":""}"><div class="lth"><button class="ltname" data-st="${s.id}" aria-expanded="${open}">${ic("go",14)}<b>${esc(s.n)}</b><span class="cap"><span class="lvt b-${band(r)||"n"}">${esc(lvTxt(r))}</span> · ${s.pts.join(", ")}</span></button>${picker(s.id,r)}</div>
+  ${!open&&s.pts.length>1?`<button class="ltmore" data-st="${s.id}">Not sure? Show me the points</button>`:""}
+  ${open?`<ul class="ltpts">${s.pts.map(id=>{const p=pt(id);return `<li><span class="pid">${id}</span><span class="grow">${esc(p.k)}<span class="cap lvt b-${band(rp(p))||"n"}" style="display:block">${esc(lvTxt(rp(p)))}</span></span>${picker(id,rp(p))}</li>`}).join("")}</ul>`:""}</div>`}).join("");
  else{const subs=[...new Set(P.filter(p=>p.t===TOPIC&&!/\.1$/.test(p.id)).map(p=>p.s))];
-  body=subs.map(sb=>`<h3 class="eqh">${esc(sb)}</h3><ul class="ltpts flat">${P.filter(p=>p.t===TOPIC&&p.s===sb&&!/\.1$/.test(p.id)).map(p=>`<li><span class="pid">${p.id}${p.pr?' <span class="cap">practical</span>':""}</span><span class="grow">${VIEW==="edexcel"?esc(p.o):`<b>${esc(p.k)}</b><span class="cap" style="display:block">${esc(p.m||"")}</span>`}</span>${picker(p.id,rp(p))}</li>`).join("")}</ul>`).join("")}
+  body=subs.map(sb=>`<h3 class="eqh">${esc(sb)}</h3><ul class="ltpts flat">${P.filter(p=>p.t===TOPIC&&p.s===sb&&!/\.1$/.test(p.id)).map(p=>`<li><span class="pid">${p.id}${p.pr?' <span class="cap">practical</span>':""}</span><span class="grow">${VIEW==="edexcel"?esc(p.o):`<b>${esc(p.k)}</b><span class="cap" style="display:block">${esc(p.m||"")}</span>`}</span><span class="rp2">${picker(p.id,rp(p))}<span class="cap lvt b-${band(rp(p))||"n"}">${esc(lvTxt(rp(p)))}</span></span></li>`).join("")}</ul>`).join("")}
  return head+`<div class="ltlist">${body}</div>`}
 function html(){const tabs=[["calc","Calculator"],["paper","Equations"],["book","Specification"]];
  return `<div class="mhead" style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--edge)"><h2 style="flex:1;margin:0">Tools</h2><button class="icon quiet" data-lt="close" aria-label="Close (Esc)" title="Close (Esc)">${ic("close")}</button></div>
@@ -70,10 +73,10 @@ document.addEventListener("click",e=>{const o=e.target.closest("[data-lt-open]")
  if(b.dataset.sv){VIEW=b.dataset.sv;save();return render()}
  if(b.dataset.tp){TOPIC=+b.dataset.tp;save();return render()}
  if(b.dataset.st){OPENST=OPENST===b.dataset.st?null:b.dataset.st;return render()}
- if(b.dataset.rate){const key=b.dataset.key,s=HK.S.find(x=>x.id===key),ids=s?s.pts:[key];setR(ids,b.dataset.rate);if(s&&b.dataset.rate==="a")OPENST=s.id;render();HK.toast(`Rating saved: <b>${esc(s?s.n:key)}</b> · ${RT.find(x=>x[0]===b.dataset.rate)[1]}`)}},true);
+ if(b.dataset.rate){const key=b.dataset.key,s=HK.S.find(x=>x.id===key),ids=s?s.pts:[key],n=+b.dataset.rate;setR(ids,n);if(s&&n===3)OPENST=s.id;render();HK.toast(`Rating saved: <b>${esc(s?s.n:key)}</b> · ${esc(lvTxt(n))}`)}},true);
 document.addEventListener("keydown",e=>{const d=$("#ltDrawer");if(!d||!d.classList.contains("open"))return;
  if(e.key==="Escape"){close();return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&TOOL===2){e.preventDefault();undo();return}
  if(TOOL!==0||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=/^[0-9]$/.test(e.key)?e.key:CKB[e.key];if(!k)return;e.preventDefault();press(k)});
-return {open,close,starR};
+return {open,close,starR,LV5,band};
 })();
