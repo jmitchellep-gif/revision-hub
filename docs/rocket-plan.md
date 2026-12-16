@@ -8,8 +8,8 @@ Draft 15 Dec 2026 for John's review. Images made in Gemini (see the image sectio
 
 **This replaces the uncrewed telescope mission below wherever they differ.** The student travels on the ship, and the observatory (Home) is the ship's observation deck.
 
-- **On the pad:** the deck's big domed window looks up through Earth's air, so the galaxy is grainy. Everything works; nothing is locked.
-- **Fitting out:** building the rocket and restoring the observatory are one story. The shabby deck is fitted out around the student as skills grow (Mk I tidied, Mk II restored, Mk III gleaming).
+- **On the pad (John, 16 Dec):** a simple telescope at the deck's one big window gives a grainy, low-resolution view of a slightly distant spiral galaxy. Plain by design: the further into the game, the better everything looks. Every arm can still be opened and worked on before any core skill is built; nothing is locked. (The exact way in is being designed in the Home page thread.)
+- **Fitting out:** building the rocket and restoring the observatory are one story. The plain deck is fitted out around the student as skills grow (Mk I tidied, Mk II restored, Mk III gleaming).
 - **Launch:** heavy blast shutters close over the window for launch. In space they slide open on the sharp galaxy. This doors-opening moment gets its own simple graphic.
 - **Drives (Act 2):** the ship itself travels; at each destination the window shows it.
 - **Still no heat tiles:** the ship never comes back through an atmosphere.
@@ -188,9 +188,9 @@ Same layout and rules, six new items: 1) a dark-blue solar panel on a short arm 
 
 ## Decisions for John
 
-1. **Mission:** the rocket carries a space telescope, and "exploring" after launch means pointing and zooming it (recommended, fully true to physics). The alternative is a crewed ship the student flies around the galaxy, which needs a fictional engine and a "science fiction" label.
-2. **Part list:** keep all 14, or merge some for a quicker build.
-3. **DECIDED (John, 16 Dec):** parts come only from the 14 core skills, and equations are never recalled. Still to confirm: the 14-skill list and its pairings.
-4. **Fuelling rule:** launch needs at least 12 of 14 core skills not due for review. Keep, soften, or drop.
-5. **The dome:** the 25% dome-opening draft clashes with this, since the ground telescope must be usable from day one. Suggested: the dome is open from the start and the launch is its own big moment.
+1. **Mission: DECIDED (John, 16 Dec):** the student is on board; see the update at the top.
+2. **Part list:** 15 parts as in the update (14 if Precise language is dropped).
+3. **DECIDED (John, 16 Dec):** parts come only from the core skills, and equations are never recalled.
+4. **Fuelling rule:** launch needs at least 12 of the core skills not due for review. Keep, soften, or drop.
+5. **The window (replaces "the dome"):** there is no separate dome any more. The deck's one big observation window is open from day one on the pad (grainy view through the air), its blast shutters close for launch, and they reopen in space on the sharp galaxy. The old rewards-plan idea "dome opens at 25%" is retired; launch is the big moment.
 6. **Images:** DONE 16 Dec (Gemini), files in rocket/img.
