@@ -115,6 +115,7 @@ h1{font-size:1.8rem}
  <div class="fin" id="fin"><div class="kick">Lift-off complete</div><h2 style="font-size:2rem;margin:6px 0 10px">You're on board</h2><p class="mut" style="margin:0 0 18px">The ship is clear of Earth. The blast shutters stay closed for now: the window opens as its own achievement.</p><button class="done" id="finDone">Done</button></div>
 </div>
 
+<script src="student.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -149,7 +150,9 @@ const T={};SK.forEach(s=>s.t.forEach(t=>{t.sk=s;T[t.id]=t}));
 /* fake data: which setup tasks are done, and stars lit (fuel). Fuel: 15 stars lit across at least 4 topics, no more than 2 fading. */
 const ALLID=Object.keys(T),NEED=15;
 const DEMO={start:{p:[],lit:0,tp:0,fade:0},mid:{p:["1","2","3","4","7","9","13"],lit:4,tp:2,fade:0},built:{p:ALLID,lit:9,tp:3,fade:1},all:{p:ALLID,lit:16,tp:5,fade:1}};
-let D=DEMO.mid,P=new Set(D.p);
+/* demo students (student.js) set the parts built and the fuel; otherwise the half-built demo */
+const LKS=window.LK_STUDENT&&LK_STUDENT.student?LK_STUDENT:null;
+let D=LKS?LKS.rocket:DEMO.mid,P=new Set(D.p);
 const NEXT=()=>ORDER.slice().reverse().map(id=>T[id]).find(t=>!P.has(t.id));
 const state=t=>P.has(t.id)?"built":NEXT()===t?"wip":"plan";
 const ICON={built:'<svg class="ico built" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="var(--rk-bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -224,10 +227,10 @@ document.addEventListener("click",e=>{const tEl=e.target.closest("[data-t]");if(
  if(e.target.closest("[data-close]")||e.target.closest("#mClose")||e.target===$("#modal")){closeModal();return}
  const sk=e.target.closest("[data-sk]");if(sk){const s=SK.find(x=>x.id===sk.dataset.sk);const t=s.t.find(t=>!P.has(t.id))||s.t[0];openTopic(t.id);return}
  const d=e.target.closest("[data-demo]");if(d){D=DEMO[d.dataset.demo];P=new Set(D.p);draw();return}
- const bd=e.target.closest("[data-build]");if(bd){P.add(bd.dataset.build);closeModal();draw();return}
+ const bd=e.target.closest("[data-build]");if(bd){P.add(bd.dataset.build);if(LKS)LKS.addPart(bd.dataset.build);closeModal();draw();return}
  if(e.target.closest("#launch")){if(e.target.closest("#launch").getAttribute("aria-disabled")){$("#why").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:260});return}launch();return}
  if(e.target.closest("#skip")){finish();return}
- if(e.target.closest("#finDone")){$("#seq").classList.remove("open");$("#launch").focus()}});
+ if(e.target.closest("#finDone")){if(LKS){LKS.setLaunched();location.href="home-7.html";return}$("#seq").classList.remove("open");$("#launch").focus()}});
 document.addEventListener("mouseover",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,true)});
 document.addEventListener("mouseout",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,false)});
 document.addEventListener("focusin",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,true)});
@@ -236,5 +239,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#modal").clas
 addEventListener("resize",layout);
 document.body.insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="wl"><stop offset="0" stop-color="var(--worklight)" stop-opacity=".95"/><stop offset=".4" stop-color="var(--scaf)" stop-opacity=".5"/><stop offset="1" stop-color="var(--scaf)" stop-opacity="0"/></radialGradient></defs></svg>');
 draw();
+/* "Show me" moments from the demo panel: open the next part, or fuel up and launch */
+if(LKS&&LKS.moment==="part"){if(!NEXT()){D=DEMO.mid;P=new Set(D.p);draw()}const t=NEXT();if(t)setTimeout(()=>openTopic(t.id),500)}
+if(LKS&&LKS.moment==="launch"){D=DEMO.all;P=new Set(D.p);draw();setTimeout(launch,900)}
 </script>
 </body></html>

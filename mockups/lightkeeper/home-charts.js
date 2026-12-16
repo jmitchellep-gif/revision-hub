@@ -92,13 +92,13 @@ const G=()=>{const st=HK.story,w=weak(1)[0],s=strong(1)[0],sims=window.LK.sims;r
   full:()=>legend([["var(--fade)","⚠ Rated too high"],["var(--info)","Better than you think"]])+`<div class="viz" data-draw="ratings"></div>`}]};
 function drawIn(root){root.querySelectorAll("[data-draw]").forEach(el=>{const k=el.dataset.draw;if(k==="timeline")reviewTimeline(el);else if(k==="exam")examSpark(el);else if(k==="ratings")ratingScatter(el)})}
 /* what's missing: at most three, each with its own action */
-const NEEDS=()=>{const st=HK.story;return [
+const NEEDS=()=>{const st=HK.story,LKH=window.LK_STUDENT&&LK_STUDENT.home;if(LKH)return LKH.needs;return [
  {ic:"warn",col:"var(--fade)",t:`${HK.fadingN} ${st?"stars fading":"key ideas overdue"}`,d:"Alpha, beta and gamma · Activity and half-life",btn:"Review",or:1},
  {ic:"conf",col:"var(--fade)",t:"I-V graphs rated too high",d:"You said 4, results 36%",btn:"Check it",or:2},
  {ic:"skills",col:"var(--notyet)",t:"Data and graphs is your weakest skill",d:"41%, mostly gradients",btn:"Practise",or:3}]};
 const needsHTML=()=>NEEDS().map(n=>`<div class="need"><span class="ni" style="color:${n.col}">${ic(n.ic,22)}</span><span class="grow"><b>${esc(n.t)}</b><span class="cap2">${esc(n.d)}</span></span><a class="btn" href="#" data-hk="need" data-or="${n.or}">${n.btn}</a></div>`).join("");
 /* Vega's line for the current step (story mode, guide on) */
-const guideHTML=s=>`<div class="guide"><span class="em" aria-hidden="true">${EMB}</span><p class="bub"><b>Vega</b>${esc(SAY[s.rule])}</p></div>`;
+const guideHTML=s=>`<div class="guide"><span class="em" aria-hidden="true">${EMB}</span><p class="bub"><b>Vega</b>${esc(window.LK_STUDENT&&LK_STUDENT.home?s.why:SAY[s.rule])}</p></div>`;
 const guideBtn=()=>HK.story?`<button class="gsw" data-guide aria-pressed="${GUIDE}" title="Turn the guide on or off">${GUIDE?"Guide on":"Guide off"}</button>`:"";
 
 /* a full chart view, the same wherever it opens */
@@ -110,6 +110,6 @@ const nextHTML=(o={})=>{const s=HK.step(0),or=HK.ors(),st=HK.story;return `<div 
 const PART={map:"img/disc/star-cluster.png",conf:"img/disc/binary-star.png",sims:"img/disc/ringed-planet.png",papers:"img/disc/comet.png",core:"img/disc/sun-like-star.png",exam:"img/disc/supernova-remnant.png",obs:"img/observatory.jpg"};
 const placesHTML=(o={})=>o.rich?`<nav class="places rich" aria-label="Go to">${HK.DEST().map(d=>`<a href="#" data-hk="go" data-d="${d.k}" title="${esc(d.n)}: ${esc(d.d)}">${HK.story&&PART[d.k]?`<span class="pa${d.k==="obs"?" room":""}" style="background-image:url(${PART[d.k]})"></span>`:`<span class="pi">${ic(d.ic,20)}</span>`}<span class="pt">${esc(d.n)}</span><span class="pd">${esc(d.d)}</span></a>`).join("")}</nav>`
  :`<nav class="places" aria-label="Go to">${HK.DEST().map(d=>`<a href="#" data-hk="go" data-d="${d.k}">${ic(d.ic,20)}${esc(d.n)}</a>`).join("")}</nav>`;
-const head=(greet=true)=>`<a class="brand" href="homes.html" title="All ideas"><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="6" style="fill:var(--st-bright)"/><g style="stroke:var(--main)" stroke-width="2" stroke-linecap="round"><path d="M17 2v7M17 25v7M2 17h7M25 17h7"/></g></svg></a>${greet?`<h1 class="hello">Evening, Alex <span>· Tue 15 Dec · exams in 23 weeks</span></h1>`:`<span style="flex:1"></span>`}${HK.storySwitch("pillsw")}<button class="pill" data-hk="tools">${ic("tools")}Tools</button>${window.LKP?LKP.pill():`<span class="pill">Alex · 10B</span>`}`;
+const head=(greet=true)=>`<a class="brand" href="homes.html" title="All ideas"><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="6" style="fill:var(--st-bright)"/><g style="stroke:var(--main)" stroke-width="2" stroke-linecap="round"><path d="M17 2v7M17 25v7M2 17h7M25 17h7"/></g></svg></a>${greet?`<h1 class="hello">Evening, ${esc((window.LK_STUDENT&&LK_STUDENT.home&&LK_STUDENT.home.name)||"Alex")} <span>· Tue 15 Dec · exams in 23 weeks</span></h1>`:`<span style="flex:1"></span>`}${HK.storySwitch("pillsw")}<button class="pill" data-hk="tools">${ic("tools")}Tools</button>${window.LKP?LKP.pill():`<span class="pill">Alex · 10B</span>`}`;
 return {NEEDS,chartView,nextHTML,placesHTML,head,G,drawIn,needsHTML,guideHTML,guideBtn,get guide(){return GUIDE&&HK.story},galaxyRing,weekRing,radar,simGrid,strengthsHTML,EMB,short};
 })();

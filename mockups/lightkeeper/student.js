@@ -1,0 +1,201 @@
+/* Cosmos demo students (window.LK_STUDENT). For the staff demo: try the site as one of four made-up students,
+   and replay the key moments. Everything lives in this browser only (localStorage), so many people can use the
+   public site at once without seeing each other's progress.
+
+   Load it straight after stars.js (or on its own on pages without star data). It:
+   - picks the student from ?student=new|discovering|halfway|ready (remembered as lk-student);
+   - choosing a student WIPES every saved lk-* setting first, so a shared laptop never shows the last person's state;
+   - rewrites the made-up evidence in data.js (LK.points) so every page agrees on which stars are lit, Bright or fading;
+   - writes the student's profile (name, class, target grade) for profile.js;
+   - tells home-7.html whether the student has launched (adds launched=1 to the address before the page reads it);
+   - gives rocket.html the parts built and the fuel (LK_STUDENT.rocket);
+   - draws the small Demo tab (right edge) with the student picker, "Show me" moments, Story mode and Reset.
+   No real student data, ever. */
+(function(){
+"use strict";
+const Q=location.search,TOP=(()=>{try{return window.top===window}catch(e){return false}})();
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const getJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+
+/* Each topic's stars, in order out from the core: 0 not started, 1 Protostar (tried), 2 Young (lit), 3 Bright,
+   f = Young but fading, F = Bright but fading. Topics: 1 Forces, 2 Electricity, 3 Waves, 4 Energy, 5 Solids liquids gases,
+   6 Magnetism, 7 Radioactivity, 8 Astrophysics (12, 9, 8, 7, 8, 6, 9, 6 stars). */
+const ALLPARTS=["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15"];
+const STUDENTS={
+ new:{name:"Sam",cls:"10B",target:null,label:"Brand new",when:"First visit",
+  blurb:"Opening quote, welcome, choose a target grade. Empty star chart, bare launch pad.",
+  stars:["000000000000","000000000","00000000","0000000","00000000","000000","000000000","000000"],parts:[],days:[0,0],rated:false},
+ discovering:{name:"Priya",cls:"10B",target:6,label:"Discovering",when:"3 weeks in",
+  blurb:"A few stars lit and one fading. Rocket over half built. Still on Earth.",
+  stars:["221100000000","2f1000000","10000000","0000000","00000000","000000","332f21000","000000"],parts:["1","2","3","4","5","6","7","9","11"],days:[60,80],rated:true},
+ halfway:{name:"Leo",cls:"10B",target:7,label:"Halfway",when:"Launched",
+  blurb:"On board the ship. Radioactivity finished, so the shutters have opened on the colour galaxy.",
+  stars:["333322221100","332f22100","22211000","3221000","21000000","210000","333333333","000000"],parts:ALLPARTS,launched:true,shutters:true,drive:0,days:[20,80],rated:true},
+ ready:{name:"Maya",cls:"10B",target:8,label:"Exam-ready",when:"Spring term",
+  blurb:"Nearly every star Bright, five arms finished, drives taking the ship deeper.",
+  stars:["333333333333","333333333","33333F32","3333333","33332f22","333333","333333333","333221"],parts:ALLPARTS,launched:true,shutters:true,drive:3,days:[3,80],rated:true}};
+const ORDER=["new","discovering","halfway","ready"];
+
+/* ---- which student ---- */
+const qs=(Q.match(/[?&]student=(\w+)/)||[])[1];
+let ID=get("lk-student");
+function wipe(){try{Object.keys(localStorage).filter(k=>k.indexOf("lk-")===0).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+function choose(id){const s=STUDENTS[id];if(!s)return;wipe();set("lk-student",id);set("lk-student-mod","{}");set("lk-game","on");
+ set("lk-profile",JSON.stringify({name:s.name,cls:s.cls,board:"edexcel",target:s.target,extra:false}));set("lk-route","4PH1")}
+if(qs&&(STUDENTS[qs]||qs==="none")){if(qs==="none"){wipe()}else choose(qs);ID=get("lk-student");
+ if(TOP)history.replaceState(null,"",location.pathname+Q.replace(/([?&])student=\w+&?/,"$1").replace(/[?&]$/,"")+location.hash)}
+const S=STUDENTS[ID]||null,MOD=getJ("lk-student-mod",{});
+const saveMod=()=>set("lk-student-mod",JSON.stringify(MOD));
+const moment=(Q.match(/[?&]moment=(\w+)/)||[])[1]||null;
+
+/* ---- star stages for this student (+ anything changed by a moment) ---- */
+const STARS=window.LK_STARS||null;
+const key=(t,j)=>t+":"+j;
+function stageTJ(t,j){let c=S.stars[t-1][j]||"0",st=c==="f"?2:c==="F"?3:+c,fd=c==="f"||c==="F";
+ const k=key(t,j);if((MOD.lit||[]).includes(k)&&st<2){st=2;fd=false}if((MOD.fade||[]).includes(k)&&st>=2)fd=true;return {st,fd}}
+function counts(){let lit=0,fade=0;const tp=new Set();S.stars.forEach((row,i)=>{for(let j=0;j<row.length;j++){const x=stageTJ(i+1,j);if(x.st>=2){lit++;tp.add(i+1)}if(x.fd)fade++}});return {lit,tp:tp.size,fade}}
+const PRI=[7,1,2,3,4,6,5,8];
+function pick(test){for(const t of PRI){const row=S.stars[t-1];for(let j=0;j<row.length;j++)if(test(stageTJ(t,j)))return [t,j]}return null}
+
+/* ---- moments that change the student (kept until Reset) ---- */
+const API={students:STUDENTS,order:ORDER,id:ID,student:S,moment,mod:MOD};
+if(S){
+ API.launched=!!(S.launched||MOD.launched);API.shutters=!!(S.shutters||MOD.shutters);API.drive=S.drive||0;
+ if(moment==="light"&&TOP){const p=pick(x=>x.st<2);if(p){const [t,j]=p;API.was=stageTJ(t,j).st;(MOD.lit=MOD.lit||[]).push(key(t,j));saveMod();API.focus={t,j}}}
+ if(moment==="fade"&&TOP){let p=pick(x=>x.st>=2&&!x.fd);if(!p){p=pick(x=>x.st<2);if(p)(MOD.lit=MOD.lit||[]).push(key(p[0],p[1]))}if(p){(MOD.fade=MOD.fade||[]).push(key(p[0],p[1]));saveMod();API.focus={t:p[0],j:p[1]}}}
+ const c=counts();API.counts=c;
+ API.rocket=API.launched?{p:ALLPARTS,lit:Math.max(c.lit,15),tp:Math.max(c.tp,4),fade:c.fade}:{p:S.parts.concat(MOD.parts||[]),lit:c.lit,tp:c.tp,fade:c.fade};
+ API.addPart=id=>{(MOD.parts=MOD.parts||[]).includes(id)||MOD.parts.push(id);saveMod()};
+ API.setLaunched=()=>{MOD.launched=true;saveMod()};
+ API.setShutters=()=>{MOD.launched=true;MOD.shutters=true;saveMod()};
+}
+
+/* ---- rewrite the made-up evidence so every page agrees ---- */
+if(S&&window.LK&&STARS){
+ const P=window.LK.points,byId={};P.forEach(p=>byId[p.id]=p);
+ let h=2166136261;const rnd=s=>{h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return ((h>>>0)%1000)/1000};
+ const seen={},done=new Set();const tj={},L={fade:[],proto:[],none:[],young:[],bright:[]};
+ STARS.forEach(s=>{tj[s.t]=tj[s.t]||0;const j=tj[s.t]++;const {st,fd}=stageTJ(s.t,j);seen[s.id]=st;(fd?L.fade:st===1?L.proto:st===0?L.none:st===2?L.young:L.bright).push(s);if(API.focus&&API.focus.t===s.t&&API.focus.j===j){API.focus.id=s.id;API.focus.n=s.n}
+  s.pts.forEach(id=>{const p=byId[id];if(!p||done.has(id))return;done.add(id);const r=rnd(id+ID),[d0,d1]=S.days;
+   if(st===0){p.ev=null;p.n=0;p.h=[];p.r=S.rated?"r":null;p.next=null;p.gap=null;return}
+   const base=st===1?30:st===2?62:90,ev=Math.round(base+(r-.5)*8),n=st===1?1:st===2?2:3;
+   p.ev=ev;p.n=n;p.h=[];for(let k=0;k<n;k++){const d=Math.round(d0+(d1-d0)*((k+1+r)/(n+1)));p.h.push([Math.min(d1,d),["quiz","exam","simulation"][(k+Math.floor(r*3))%3],Math.max(5,Math.min(100,ev+Math.round((rnd(id+k)-.5)*16)))])}
+   p.r=st===1?"r":st===2?"a":"g";p.gap=st===3?28:st===2?7:1;p.next=fd?-2:st===3?Math.round(8+r*20):st===2?Math.round(2+r*6):1})});
+ /* points no star uses */
+ P.forEach(p=>{if(!done.has(p.id)&&ID==="new"){p.ev=null;p.n=0;p.h=[];p.r=null;p.next=null}});
+ /* simulation labs: none tried by a brand-new student; only Radioactivity so far for Discovering */
+ (window.LK.sims||[]).forEach(x=>{if(ID==="new"){x.best=null;x.tries=0;x.last=null}else if(ID==="discovering"){if(x.t===7){x.best=6;x.tries=1;x.last=3}else{x.best=null;x.tries=0;x.last=null}}else if(ID==="ready"){x.best=Math.max(9,x.best||0);x.tries=Math.max(3,x.tries||0)}});
+ if(ID==="new")(window.LK.missions||[]).forEach(m=>{m.got=null});
+
+ /* Home's next steps, "Needs you" and core skills for this student (home.js and home-charts.js read LK_STUDENT.home) */
+ const byPri=a=>a.slice().sort((x,y)=>PRI.indexOf(x.t)-PRI.indexOf(y.t)),F=byPri(L.fade),PR=byPri(L.proto),NO=byPri(L.none),BR=L.bright;
+ const mk=(rule,o)=>Object.assign({rule,mins:5,kind:"Star check",btn:"Start the check",res:"Done"},o);
+ let steps;
+ if(ID==="new")steps=[
+  mk(1,{t:7,art:"img/disc/protostar-disc.png",mins:2,kind:"Confidence rating",story:["Rate your Radioactivity stars","How sure are you about each key idea?"],plain:["Rate your Radioactivity key ideas","How sure are you about each one?"],why:"Rating every star is the first step: it shows you and your teacher where to start.",btn:"Rate them",res:"9 rated",resS:"9 stars rated",resP:"9 key ideas rated"}),
+  mk(2,{t:7,star:"S51",art:"img/disc/sun-like-star.png",story:["Try your first Star check","Atoms and isotopes · 4 questions"],plain:["Try your first check","Atoms and isotopes · 4 questions"],why:"A first try, not a test. Get it right and your first star lights.",res:"3 of 4 correct",resS:"First star lit",resP:"First key idea secure"}),
+  mk(3,{t:0,skill:"calc",art:"img/disc/comet.png",mins:3,kind:"Set-up",story:["Find your equation sheet","The same list you get in the exam"],plain:["Find your equation sheet","The same list you get in the exam"],why:"Every equation you need is on Pearson's list, so you never have to memorise one.",btn:"Open it",res:"Opened",resS:"Rocket part built",resP:"Setup step done"})];
+ else{steps=[];
+  if(F[0])steps.push(mk(2,{t:F[0].t,star:F[0].id,art:"img/disc/supernova-remnant.png",mins:6,story:["Rescue "+F[0].n,"This star is fading."],plain:["Review "+F[0].n,"Due for review."],why:"It was due a check two days ago, so it's starting to slip. One Star check tops it up.",res:"5 of 6 correct",resS:F[0].n+" rescued",resP:F[0].n+" reviewed"}));
+  const nx=PR[0]||NO[0];if(nx)steps.push(mk(1,{t:nx.t,star:nx.id,art:"img/disc/sun-like-star.png",story:["Light "+nx.n,"4 questions"],plain:["Secure "+nx.n,"4 questions"],why:"You've made a start on it. Four right answers lights it.",res:"4 of 4 correct",resS:nx.n+" lit",resP:nx.n+" secure"}));
+  const nx2=PR[1]||NO[1]||NO[0];if(nx2&&nx2!==nx)steps.push(mk(3,{t:nx2.t,star:nx2.id,art:"img/disc/protostar-disc.png",mins:4,story:["Try "+nx2.n,"First look · 3 questions"],plain:["Try "+nx2.n,"First look · 3 questions"],why:"Next along its arm. A first try shows where to start.",res:"2 of 3 correct",resS:nx2.n+" started",resP:nx2.n+" started"}));
+  const b=BR[BR.length-1];if(b)steps.push(mk(6,{t:b.t,star:b.id,art:"img/disc/red-giant.png",mins:15,kind:"Exam questions",btn:"Start the questions",story:["Stretch: exam questions on "+b.n,"Real past-paper parts"],plain:["Stretch: exam questions on "+b.n,"Real past-paper parts"],why:b.n+" is Bright. Exam questions keep it there and practise for marks.",res:"9 of 11 marks",resS:b.n+" stays Bright",resP:b.n+" stays strong"}));
+  steps.push(mk(4,{t:0,skill:"graph",art:"img/disc/comet.png",mins:8,kind:"Core skill builder",btn:"Start the builder",story:["Data and graphs: gradients","Worked example, then your turn."],plain:["Data and graphs: gradients","Worked example, then your turn."],why:"Data and graphs is your weakest core skill.",res:"Builder finished",resS:"Data and graphs up",resP:"Data and graphs up"}))}
+ const SK={new:[0,0,0,0],discovering:[34,22,15,18],halfway:[64,49,56,60],ready:[86,79,81,84]}[ID];
+ const needs=ID==="new"?[
+  {ic:"conf",col:"var(--info)",t:"65 stars not rated yet",d:"Start with Radioactivity",btn:"Rate",or:1},
+  {ic:"check",col:"var(--info)",t:"No Star checks yet",d:"Your first one lights a star",btn:"Try one",or:2},
+  {ic:"skills",col:"var(--info)",t:"Rocket: 15 parts to build",d:"Each set-up task fits one",btn:"Start",or:3}]
+ :[F.length?{ic:"warn",col:"var(--fade)",t:F.length+" fading",d:F.map(x=>x.n).join(" · "),btn:"Review",or:2}:{ic:"check",col:"var(--info)",t:"Nothing fading",d:"Every lit star is up to date",btn:"Next step",or:1},
+  (PR[0]||NO[0])?{ic:"conf",col:"var(--fade)",t:(PR[0]||NO[0]).n+" rated too high",d:"You said 4, results 36%",btn:"Check it",or:1}:{ic:"conf",col:"var(--info)",t:BR[0].n+": better than you think",d:"You said 3, results 90%",btn:"Re-rate",or:1},
+  {ic:"skills",col:"var(--notyet)",t:"Data and graphs is your weakest skill",d:SK[1]+"%, mostly gradients",btn:"Practise",or:4}];
+ const fog={new:[5,8],discovering:[5,8],halfway:[8],ready:[]}[ID];
+ const labs={new:[[null,null,null],[null,null,null],[null],[],[],[],[null,null,null],[]],discovering:[[null,null,null],[null,null,null],[null],[],[],[],[6,null,null],[]],
+  halfway:[[10,8,null],[7,null,null],[6],[],[],[],[10,10,10],[]],ready:[[10,10,10],[10,9,10],[10],[],[],[],[10,10,10],[]]}[ID];
+ API.home={steps,needs,sk:SK,name:S.name,fog,labs};
+ /* the map lights a star that went up a stage since it was last looked at: set what it last saw */
+ if(TOP){const old=getJ("lk-map-seen",null);if(API.focus&&API.was!=null){const m=old||seen;Object.keys(seen).forEach(k=>{if(m[k]==null)m[k]=seen[k]});m[API.focus.id]=API.was;set("lk-map-seen",JSON.stringify(m))}else if(!old)set("lk-map-seen",JSON.stringify(seen))}
+}
+window.LK_STUDENT=API;
+
+/* ---- page hooks ---- */
+/* the front page lists the students without the Demo button: set window.LK_DEMO_NOBAR before loading */
+const page=location.pathname.split("/").pop()||"index.html";
+if(S&&TOP){
+ /* Home: a brand-new student sees the opening first (once); a launched student is on board the ship */
+ if(page==="home-7.html"){
+  if(ID==="new"&&!MOD.opened&&!moment){location.replace("moment.html?m=opening");return}
+  if(API.launched&&!/[?&](launched|scene)=/.test(Q)){const q=(Q?Q+"&":"?")+"launched=1"+(API.drive?"&drive="+API.drive:"");history.replaceState(null,"",location.pathname+q+location.hash)}}
+ /* a moment runs once: take it out of the address so a reload doesn't repeat it */
+ if(moment)history.replaceState(null,"",location.pathname+location.search.replace(/([?&])moment=\w+&?/,"$1").replace(/[?&]$/,"")+location.hash);
+ if(moment==="target")addEventListener("load",()=>setTimeout(()=>window.LKP&&LKP.open&&LKP.open("grade"),700));
+}
+
+/* ---- the Demo button and panel (top window only) ---- */
+if(!TOP||window.LK_DEMO_NOBAR)return;
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const HERE=location.pathname.replace(/[^/]*$/,"");
+const firstOpen=()=>{if(!S)return 1;const p=pick(x=>x.st<2);return p?p[0]:7};
+const unfinished=()=>{if(!S)return 7;for(const t of PRI){if(S.stars[t-1].split("").some(c=>c!=="3"&&c!=="F"))return t}return 3};
+const mapURL=(extra,t)=>`map.html?${S&&API.launched?"":"see=1&"}${extra}#topic-${t}`;
+const MOMENTS=[
+ ["opening","The opening","Quote, then the welcome",()=>"moment.html?m=opening"],
+ ["target","Choose a target grade","What it does and doesn't change",()=>"home-7.html?moment=target"],
+ ["light","Light a star","A star lights up on the map",()=>mapURL("moment=light",firstOpen())],
+ ["fade","A star starts fading","Due a check, shown on the map",()=>mapURL("moment=fade",firstOpen())],
+ ["part","Build a rocket part","A setup task fits a part",()=>"rocket.html?moment=part"],
+ ["launch","Launch","Lift-off to orbit",()=>"rocket.html?moment=launch"],
+ ["shutters","The shutters open","Pale Blue Dot, then the colour galaxy",()=>"moment.html?m=shutters"],
+ ["arm","Finish a topic","Every star Bright: the arm lights fully",()=>{const t=unfinished();return `map.html?bright=${t}&celebrate=ignite&arm=${t}#topic-${t}`}],
+ ["core","Every star lit","The galaxy core ignites",()=>"map.html?const=all&celebrate=core"],
+ ["book","Open a reward book","A book earned along the way",()=>"book-open.html"]];
+
+const css=`.lkd-pill{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:900;display:flex;align-items:center;gap:8px;writing-mode:vertical-rl;padding:12px 6px;min-width:30px;border-radius:10px 0 0 10px;border:1px solid var(--change-edge);border-right:0;background:var(--change);color:var(--ink);font:700 13px/1.2 "Nunito Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.lkd-pill:hover,.lkd-pill:focus-visible,.lkd-pill[aria-expanded="true"]{border-color:var(--sel-edge);background:var(--sel);outline:none}
+.lkd-pill svg{transform:rotate(90deg)}
+.lkd-pill .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:800}
+.lkd-pan{position:fixed;right:40px;top:50%;transform:translateY(-50%);z-index:901;width:min(400px,calc(100vw - 56px));max-height:calc(100vh - 24px);overflow:auto;background:var(--panel-solid);border:1px solid var(--edge2);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.6);color:var(--ink);font:15px/1.45 "Nunito Sans",system-ui,sans-serif;padding:14px;display:none}
+.lkd-pan.open{display:block}
+.lkd-pan h3{margin:4px 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:800}
+.lkd-pan h3+p{margin:-4px 0 8px;color:var(--dim);font-size:13px}
+.lkd-st{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.lkd-st a{display:block;padding:9px 12px;border-radius:10px;border:1px solid var(--edge);color:var(--ink);text-decoration:none;min-height:48px}
+.lkd-st a:hover,.lkd-st a:focus-visible{border-color:var(--sel-edge);outline:none}
+.lkd-st a[aria-current="true"]{background:var(--sel);border-color:var(--sel-edge)}
+.lkd-st b{font-size:15px}.lkd-st em{font-style:normal;color:var(--mut);font-size:13px;margin-left:6px}
+.lkd-st span{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.lkd-mo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.lkd-mo a{display:block;padding:8px 10px;border-radius:10px;border:1px solid var(--edge);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;min-height:48px}
+.lkd-mo a span{display:block;font-weight:600;color:var(--dim);font-size:12px;line-height:1.3;margin-top:2px}
+.lkd-mo a:hover,.lkd-mo a:focus-visible{border-color:var(--main);outline:none}
+.lkd-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--edge);padding-top:12px}
+.lkd-seg{display:inline-flex;border:1px solid var(--change-edge);border-radius:10px;overflow:hidden}
+.lkd-seg button{min-height:40px;padding:0 12px;border:0;background:transparent;color:var(--ink);font:700 14px "Nunito Sans",system-ui,sans-serif;cursor:pointer}
+.lkd-seg button[aria-pressed="true"]{background:var(--sel)}
+.lkd-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--change-edge);background:var(--change);color:var(--ink);font:700 14px "Nunito Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.lkd-btn:hover,.lkd-btn:focus-visible,.lkd-seg button:hover{border-color:var(--sel-edge);outline:none}
+.lkd-lab{font-weight:700;font-size:14px;color:var(--mut)}
+.lkd-grow{flex:1}
+.lkd-note{margin:10px 0 0;color:var(--dim);font-size:12.5px}`;
+const ICU='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICR='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 010 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function build(){
+ const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+ const story=get("lk-game")!=="off";
+ const pill=document.createElement("button");pill.className="lkd-pill";pill.type="button";pill.setAttribute("aria-expanded","false");pill.setAttribute("aria-controls","lkdPan");pill.title="Demo: choose a student or a moment";
+ pill.innerHTML=S?`${ICU}<span class="k">Demo</span><span>${esc(S.name)}</span>`:`${ICU}<span class="k">Demo</span><span>Choose a student</span>`;pill.setAttribute("aria-label",S?`Demo: ${S.name}, ${S.label}. Change student or show a moment`:"Demo: choose a student");
+ const pan=document.createElement("div");pan.className="lkd-pan";pan.id="lkdPan";pan.setAttribute("role","dialog");pan.setAttribute("aria-label","Demo students and moments");
+ pan.innerHTML=`<h3>Try Cosmos as</h3><p>Made-up students. Saved only in this browser.</p><div class="lkd-st">${ORDER.map(k=>{const s=STUDENTS[k];return `<a href="${HERE}home-7.html?student=${k}" aria-current="${k===ID}"><b>${esc(s.name)}</b><em>${esc(s.label)} · ${esc(s.when)}</em><span>${esc(s.blurb)}</span></a>`}).join("")}</div>
+ <h3>Show me</h3><div class="lkd-mo">${MOMENTS.map(([k,n,d,u])=>`<a href="${HERE}${u()}" data-m="${k}">${esc(n)}<span>${esc(d)}</span></a>`).join("")}</div>
+ <div class="lkd-row"><span class="lkd-lab">Story</span><span class="lkd-seg" role="group" aria-label="Story mode"><button type="button" data-story="on" aria-pressed="${story}">On</button><button type="button" data-story="off" aria-pressed="${!story}">Off</button></span><span class="lkd-grow"></span>${S?`<button type="button" class="lkd-btn" data-reset>${ICR}Reset ${esc(S.name)}</button>`:""}</div>
+ <p class="lkd-note"><a href="${HERE}../../index.html" style="color:var(--info)">Every page</a></p>`;
+ document.body.appendChild(pan);document.body.appendChild(pill);
+ const open=v=>{pan.classList.toggle("open",v);pill.setAttribute("aria-expanded",v)};
+ pill.addEventListener("click",e=>{e.stopPropagation();open(!pan.classList.contains("open"))});
+ pan.addEventListener("click",e=>{e.stopPropagation();const sb=e.target.closest("[data-story]");if(sb){set("lk-game",sb.dataset.story);location.href=HERE+(sb.dataset.story==="off"?"home-plain.html":"home-7.html");return}
+  if(e.target.closest("[data-reset]")){choose(ID);location.href=HERE+"home-7.html"}});
+ document.addEventListener("click",()=>open(false));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pan.classList.contains("open")){open(false);pill.focus()}});
+}
+if(document.body)build();else addEventListener("DOMContentLoaded",build);
+})();

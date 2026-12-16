@@ -109,7 +109,7 @@ body{background:#07060a}
 <div class="ui" id="ui"><header class="top6" id="top"></header><section class="lcol" id="lcol"></section><section class="ppan" id="ppan" aria-label="Topics"></section><section class="strip7" id="strip" aria-label="At a glance"></section></div>
 <div class="gview" id="gview" role="dialog" aria-label="Your galaxy"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
-<script src="data.js"></script><script src="stars.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
 <script>
 {
 const {esc,ic}=HK;
@@ -126,7 +126,9 @@ if(EARTH){const R=document.querySelector(".rm");R.src="img/home/earth-night-v1.j
 else document.getElementById("sky").src="map.html?bg=1&win=1"+(LAUNCHED?"&drive="+DRIVE:"&see=1");
 /* plinths (John 16 Dec, mock for review): artefact = topic content complete; the light above = share of the topic's stars that are Bright, one colour;
    gems along the front = the topic's sim labs, one gem per lab: dark = not started, half-lit = started, glowing = 10/10. No sim = no gems. Demo data (best score of 10, null = not started). */
-const LABS=[[10,8,null],[7,null,null],[6],[],[],[],[10,10,10],[]];
+let LABS=[[10,8,null],[7,null,null],[6],[],[],[],[10,10,10],[]];
+/* demo students (student.js) bring their own sim lab scores */
+if(window.LK_STUDENT&&LK_STUDENT.home)LABS=LK_STUDENT.home.labs;
 const gemT=l=>!l.length?"no sim":l.filter(x=>x===10).length+" of "+l.length+" labs at 10/10";
 const gems=l=>l.length?`<span class="gems">${l.map(x=>`<i class="gem ${x===10?"on":x!=null?"half":""}"></i>`).join("")}</span>`:"";
 const ART=["hammer-feather","tesla-coil","galileo-telescope","heat-shield","depth-gauge","lodestone-compass","curie-notebook","golden-record"];
@@ -156,7 +158,7 @@ function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p
  const tabs=`<div class="tabs7" role="tablist">${[["progress","Progress"],["practice","Practice"],["skills","Skills"]].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${TAB===k}">${l}</button>`).join("")}</div>`;
  let row;
  if(TAB==="progress"){const T=HK.TOPICS.map(t=>({t,s:HKP.topicStats(t)})).filter(x=>x.s.n>=5).sort((a,b)=>b.s.avg-a.s.avg),cf=(l,x)=>`<a href="#" data-hk="topic" data-t="${x.t.i}" title="${x.s.g} green, ${x.s.a} amber, ${x.s.r} red · results ${x.s.res}%"><span class="lab">${l}</span><i class="dot" style="background:${st?x.t.hue:"var(--info)"}"></i><b>${esc(x.t.short)}</b>${HKP.confBar(x.s,1)}<span class="n">${x.s.g}·${x.s.a}·${x.s.r}</span></a>`;
-  row=`<div class="st7"><b>${n("quiz")}</b><span>Quizzes</span><i>+${w("quiz")} this week</i></div><div class="st7"><b>${lab}<small>/${sims.length}</small></b><span>Labs tried</span><i>${sims.reduce((a,x)=>a+(x.tries||0),0)} runs</i></div><div class="st7"><b>${ex}</b><span>Exam Qs</span><i>${n("past paper")} papers</i></div><div class="st7 wk"><b>${HK.weekNow()}<small>/3</small></b><span>This week</span><i>reviews done</i></div><span class="sep"></span><div class="cf">${cf("Most sure",T[0])}${cf("Least sure",T[T.length-1])}<span class="n" style="font-size:10.5px;white-space:nowrap">counts: green · amber · red ratings</span></div>`}
+  row=`<div class="st7"><b>${n("quiz")}</b><span>Quizzes</span><i>+${w("quiz")} this week</i></div><div class="st7"><b>${lab}<small>/${sims.length}</small></b><span>Labs tried</span><i>${sims.reduce((a,x)=>a+(x.tries||0),0)} runs</i></div><div class="st7"><b>${ex}</b><span>Exam Qs</span><i>${n("past paper")} papers</i></div><div class="st7 wk"><b>${HK.weekNow()}<small>/3</small></b><span>This week</span><i>reviews done</i></div><span class="sep"></span><div class="cf">${T.length?cf("Most sure",T[0])+cf("Least sure",T[T.length-1]):`<span class="n">No ratings yet</span>`}<span class="n" style="font-size:10.5px;white-space:nowrap">counts: green · amber · red ratings</span></div>`}
  else if(TAB==="practice")row=`<div class="dials">${HKC.simGrid().match(/<div title[\s\S]*?<\/div>/g).join("")}</div><span class="sep"></span><div class="st7"><b>73%</b><span>Last paper</span><i>up from 48%</i></div><div class="spk" data-draw="exam"></div>`;
  else row=`<div class="skb">${HK.SK.map(k=>`<div><b>${k.v<50?"⚠ ":""}${k.v}%</b>${esc(k.n)}${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</div>`).join("")}</div>`;
  return tabs+`<div class="srow">${row}</div>`}

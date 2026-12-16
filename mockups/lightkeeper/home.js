@@ -17,6 +17,8 @@ const TOPICS=[
  {n:"Solids, liquids and gases",short:"Matter",img:"plate-lit",fog:1},{n:"Magnetism and electromagnetism",short:"Magnetism",img:"fornax-a"},
  {n:"Radioactivity and particles",short:"Radioactivity",img:"star-forming-region"},{n:"Astrophysics",short:"Astrophysics",img:"abell-3128",fog:1}];
 TOPICS.forEach((t,i)=>{t.i=i+1;t.hue=`var(--arm${i+1})`});
+/* demo students: which topics their class hasn't started yet */
+if(window.LK_STUDENT&&LK_STUDENT.home)TOPICS.forEach(t=>{t.fog=LK_STUDENT.home.fog.includes(t.i)?1:0});
 const S=window.LK_STARS.map(s=>{const ps=s.pts.map(pt),ts=ps.map(ptTier);
  const stage=ts.every(x=>x==null)?0:ts.some(x=>x==null||x===1)?1:ts.every(x=>x===3)?3:2;
  const ev=ps.filter(p=>p.ev!=null),nx=ev.filter(p=>p.next!=null).map(p=>p.next),rs=ps.filter(p=>p.r).map(p=>({r:2,a:3,g:4})[p.r]);
@@ -66,7 +68,9 @@ const STEPS=[
  {rule:6,t:7,star:"S57",art:"img/disc/sun-like-star.png",mins:15,kind:"Exam questions",
   story:["Stretch: Inside the reactor","4 parts · 11 marks"],plain:["Stretch: Inside the reactor","4 parts · 11 marks"],
   why:"Fission is Bright. Past-paper questions keep it there and earn marks practice.",btn:"Start the questions",res:"9 of 11 marks",resS:"Fission stays Bright",resP:"Fission stays strong"}];
-let Q=[0,1,2,3,4,5];
+/* demo students (student.js) bring their own next steps */
+const LKH=window.LK_STUDENT&&LK_STUDENT.home;if(LKH){STEPS.length=0;STEPS.push(...LKH.steps)}
+let Q=STEPS.map((_,i)=>i);
 const step=i=>{const s=STEPS[Q[i]];const tp=s.t?TOPICS[s.t-1]:null;return Object.assign({},s,{
  title:(STORY?s.story:s.plain)[0],sub:(STORY?s.story:s.plain)[1],topic:tp?tp.short:"Core skills",hue:tp?tp.hue:"var(--info)",
  kind:STORY?s.kind:s.kind.replace("Star check","Check"),img:tp?`img/${tp.img}.jpg`:"img/plate-lit.jpg",result:STORY?s.resS:s.resP})};
@@ -78,6 +82,7 @@ function finish(){const s=step(0);Q.push(Q.shift());HK.done=(HK.done||0)+1;if(HK
 /* ---- the rest of Home's data ---- */
 /* the 4 core skills (John, 16 Dec): S1 Calculations, S2 Data and graphs, S3 Practical skills, S4 Exam technique (includes precise language) */
 const SK=[{k:"calc",n:"Calculations",v:74},{k:"graph",n:"Data and graphs",v:41},{k:"prac",n:"Practical skills",v:58},{k:"exam",n:"Exam technique",v:66}];
+if(LKH)SK.forEach((k,i)=>k.v=LKH.sk[i]);
 const EX=[{n:"Command words",v:71},{n:"6-mark answers",v:48},{n:"Calculations in context",v:63}];
 const skStage=v=>v>=75?3:v>=50?2:v>0?1:0;
 const WEEK=[["W7",3],["W8",3],["W9",3],["W10",4],["W11",3],["W12",2]];

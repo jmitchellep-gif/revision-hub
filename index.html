@@ -24,6 +24,15 @@ a.card b{display:block;font-size:17px;margin-bottom:4px}
 a.card span{color:var(--mute);font-size:14px}
 a.card.star{border-color:var(--amb)}
 .tag{display:inline-block;font-size:12px;font-weight:800;color:#000;background:var(--amb);border-radius:8px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.tryw{max-width:1180px;margin:0 auto;padding:12px 24px 0}
+.try{margin:8px 0 4px}
+.try .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+a.stu{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none;min-height:150px}
+a.stu:hover,a.stu:focus-visible{border-color:var(--amb);outline:none}
+a.stu b{font-size:20px}
+a.stu em{font-style:normal;color:var(--amb);font-weight:800;font-size:14px}
+a.stu span{color:var(--mute);font-size:14px}
+.try p{color:var(--mute);margin:10px 0 0;font-size:15px}
 footer{color:var(--mute);font-size:14px;max-width:1180px;margin:0 auto;padding:0 24px 32px}
 </style>
 </head>
@@ -32,8 +41,14 @@ footer{color:var(--mute);font-size:14px;max-width:1180px;margin:0 auto;padding:0
 <h1>Cosmos: every mock-up</h1>
 <p>Working mock-ups for a GCSE physics revision hub (Pearson Edexcel International GCSE Physics 4PH1). Everything runs on made-up students and data. "Cosmos" is the working name; older pages still say Lightkeeper.</p>
 </div></header>
+<div class="tryw"><section class="try" aria-labelledby="tryH"><h2 id="tryH">Try it as a student</h2><div class="grid" id="stu"></div>
+<p>Each student is made up and saved only in your own browser, so everyone can try it at once. Inside, the Demo tab on the right edge switches student, replays a key moment, turns story mode off, or resets.</p></section></div>
 <main id="m"></main>
 <footer>Embargoed exam papers (not yet released by Pearson) are never stored here.</footer>
+<script>window.LK_DEMO_NOBAR=true</script><script src="mockups/lightkeeper/student.js"></script>
+<script>
+{const D=window.LK_STUDENT;document.getElementById('stu').innerHTML=D.order.map(k=>{const s=D.students[k];return `<a class="stu" href="mockups/lightkeeper/home-7.html?student=${k}"><em>${s.label} · ${s.when}</em><b>${s.name}</b><span>${s.blurb}</span></a>`}).join('')}
+</script>
 <script>
 {
 const S=[

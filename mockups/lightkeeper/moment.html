@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
+<!-- Full-screen moments for the staff demo: ?m=opening (Sarah Williams quote, then the welcome) and ?m=shutters
+     (the ship's blast shutters open on Voyager 1's Pale Blue Dot, then the colour galaxy). Made-up student only. -->
+<style>
+html,body{height:100%;margin:0}
+body{overflow:hidden;background:var(--black);color:var(--ink);font-family:var(--font-body)}
+.scene{position:fixed;inset:0;display:none}
+.scene.on{display:block}
+.fade{opacity:0;transition:opacity 1.6s ease}
+.fade.in{opacity:1}
+@media (max-width:820px){.quote p{white-space:normal;font-size:26px}}
+@media (prefers-reduced-motion:reduce){.fade,.sh,.gal{transition:none!important;animation:none!important}}
+
+/* opening: the quote over the night launch site */
+#op .bg{position:absolute;inset:0;background:url(img/home/earth-night-v1.jpg) center 70%/cover}
+#op .veil{position:absolute;inset:0;background:var(--open-veil)}
+.quote{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:max-content;max-width:92vw;text-align:center}
+.quote p{white-space:nowrap;font:400 min(40px,2.55vw)/1.45 "IM Fell English",Georgia,serif;margin:0 0 .2em;color:var(--ink)}
+.quote cite{display:block;margin-top:28px;font:italic 400 clamp(17px,1.5vw,20px)/1.4 "IM Fell English",Georgia,serif;color:var(--mut)}
+.next{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%)}
+.welcome{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,90vw);background:var(--panel);border:1px solid var(--edge2);border-radius:18px;padding:32px 36px 28px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.welcome h1{font:800 clamp(28px,2.6vw,36px)/1.15 var(--font-head);margin:0 0 16px}
+.welcome p{font-size:17px;line-height:1.6;margin:0 0 12px;color:var(--ink)}
+.welcome .row{display:flex;gap:14px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.welcome a.why{color:var(--info);font-weight:700}
+
+/* shutters: two armoured halves part top and bottom */
+#sh .pbd{position:absolute;inset:0;background:url(img/moments/pale-blue-dot.jpg) 59% 52%/cover}
+.sh{position:absolute;left:0;right:0;height:50.5%;transition:transform 4.2s cubic-bezier(.6,0,.25,1);
+ background:repeating-linear-gradient(180deg,transparent 0 58px,var(--sh-seam) 58px 61px),
+  radial-gradient(circle,var(--sh-rivet) 0 2.2px,transparent 3px) 0 0/44px 61px,
+  linear-gradient(180deg,var(--sh-steel1),var(--sh-steel2) 55%,var(--sh-steel3));box-shadow:0 0 40px rgba(0,0,0,.8)}
+.sh.top{top:0;border-bottom:4px solid var(--sh-seam)}
+.sh.bot{bottom:0;border-top:4px solid var(--sh-seam);transform-origin:bottom}
+.sh::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(135deg,var(--sh-warn) 0 18px,var(--sh-seam) 18px 36px);opacity:.85}
+.sh.top::after{bottom:0}.sh.bot::after{top:0}
+#sh.open .sh.top{transform:translateY(-101%)}
+#sh.open .sh.bot{transform:translateY(101%)}
+.cap{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);text-align:center;width:min(600px,90vw);background:var(--panel);border:1px solid var(--edge2);border-radius:16px;padding:20px 24px 18px;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.cap b{display:block;font:800 clamp(22px,2vw,28px)/1.25 var(--font-head);margin-bottom:6px}
+.cap span{color:var(--mut);font-size:16px;display:block}
+.cap .row{margin-top:18px;display:flex;justify-content:center;gap:12px}
+.gal{position:absolute;inset:0;background:url(img/plate-lit.jpg) center/cover;opacity:0;transform:scale(1.25);transition:opacity 3s ease,transform 9s cubic-bezier(.2,.7,.2,1)}
+#sh.gal-on .gal{opacity:1;transform:scale(1)}
+.skip{position:fixed;right:16px;top:14px;z-index:5}
+</style></head><body>
+
+<section class="scene" id="op" aria-label="Opening">
+ <div class="bg"></div><div class="veil"></div>
+ <figure class="quote fade" id="opq" style="margin:0"><p>Though my soul may set in darkness, it will rise in perfect light;</p><p>I have loved the stars too fondly to be fearful of the night.</p><cite>Sarah Williams, “The Old Astronomer” (1867)</cite></figure>
+ <button class="main next fade" id="opNext">Continue</button>
+ <div class="welcome fade" id="opW" role="dialog" aria-labelledby="wH" style="display:none">
+  <h1 id="wH">Your physics, mapped as a galaxy.</h1>
+  <p>Every key idea in your IGCSE Physics course is a star in a spiral galaxy: one arm for each topic. When you prove you know a key idea, its star lights up. If you leave it too long, it starts to fade, just as memories do, and a quick check brings it back.</p>
+  <p>Alongside the stars sit the skills every topic needs: calculations, graphs and data, practical skills and exam technique. They light the galaxy's core.</p>
+  <p>Rate how confident you feel, check it with quick questions, and practise real exam questions. Your galaxy shows what you really know, so you always know what to do next.</p>
+  <div class="row"><button class="main" id="opStart">Start</button><a class="why" href="https://github.com/jmitchellep-gif/revision-hub/blob/main/docs/welcome-and-why.md#2-why-its-built-this-way" target="_blank" rel="noopener">Why it's built this way</a></div>
+ </div>
+</section>
+
+<section class="scene" id="sh" aria-label="The shutters open">
+ <div class="pbd" role="img" aria-label="Voyager 1's photo of Earth as a tiny dot in a band of scattered sunlight"></div>
+ <div class="gal" role="img" aria-label="Your galaxy in full colour"></div>
+ <div class="sh top"></div><div class="sh bot"></div>
+ <div class="cap fade" id="shC1"><b>That dot is Earth.</b><span>Voyager 1 looked back from 6 billion km on 14 Feb 1990. NASA/JPL-Caltech (2020 reprocessing).</span><div class="row"><button class="main" id="shNext">Continue</button></div></div>
+ <div class="cap fade" id="shC2" style="display:none"><b>The shutters are open.</b><span>Your galaxy, in full colour, for the first time.</span><div class="row"><button class="done" id="shDone">Done</button></div></div>
+</section>
+<button class="quiet skip" id="skip">Skip</button>
+
+<script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),M=(location.search.match(/[?&]m=(\w+)/)||[])[1]||"opening",ST=window.LK_STUDENT||{};
+const T=[];const at=(ms,f)=>T.push(setTimeout(f,ms));const home=()=>{location.href="home-7.html"};
+if(M==="shutters"){
+ $("#sh").classList.add("on");document.title="Cosmos: the shutters open";
+ at(900,()=>$("#sh").classList.add("open"));at(5200,()=>$("#shC1").classList.add("in"));
+ $("#shNext").onclick=()=>{$("#shC1").classList.remove("in");$("#sh").classList.add("gal-on");at(900,()=>{$("#shC1").style.display="none";$("#shC2").style.display="";requestAnimationFrame(()=>$("#shC2").classList.add("in"))});at(1400,()=>$("#shDone").focus())};
+ const fin=()=>{if(ST.setShutters)ST.setShutters();home()};$("#shDone").onclick=fin;$("#skip").onclick=fin;
+}else{
+ $("#op").classList.add("on");document.title="Cosmos";
+ at(600,()=>$("#opq").classList.add("in"));at(3200,()=>{$("#opNext").classList.add("in");$("#opNext").focus()});
+ const welcome=()=>{T.forEach(clearTimeout);$("#opq").classList.remove("in");$("#opNext").style.display="none";$("#skip").style.display="none";$("#opW").style.display="";requestAnimationFrame(()=>requestAnimationFrame(()=>$("#opW").classList.add("in")));setTimeout(()=>$("#opStart").focus(),300)};
+ $("#opNext").onclick=welcome;$("#skip").onclick=welcome;
+ $("#opStart").onclick=()=>{if(ST.student){ST.mod.opened=true;try{localStorage.setItem("lk-student-mod",JSON.stringify(ST.mod))}catch(e){}}home()};
+}
+addEventListener("keydown",e=>{if(e.key==="Escape")$("#skip").style.display!=="none"&&$("#skip").click()});
+}
+</script>
+</body></html>
