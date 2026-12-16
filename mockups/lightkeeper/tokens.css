@@ -44,6 +44,9 @@
  --fin-silver:linear-gradient(145deg,#c9d2ea,#6d7896 45%,#dfe6f7);
  --fin-rare:linear-gradient(145deg,#7ee8ff,#6a5cff 40%,#ff7ad9 70%,#9ff5c8);
  --fin-gold:linear-gradient(145deg,#fff3b0,#d49a1f 35%,#fff1a8 55%,#a86e12 80%,#ffe27a);
+ /* reward books: opened-book pages */
+ --paper:#f3ead6; --paper-shade:#d9cba8; --paper-edge:#e6dbc1; --paper-ink:#2b2418; --paper-mut:#6b5e46;
+ --endpaper:#e9dfc8; --gutter:rgba(60,40,15,.35);
  --acc-silver:#cfd8ff; --acc-rare:#8fe6ff; --acc-gold:#ffd84a;
 
  /* topic arms: the same colours as the nebula map */
