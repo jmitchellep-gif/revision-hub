@@ -139,7 +139,7 @@ function render(){const st=HK.story;if(!st){location.href="home-plain.html";retu
  document.getElementById("ppan").innerHTML=`<h3 style="margin:0 0 8px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)">Topics</h3>${HK.topicRows(11,0,1)}`;
  plinths();const s=document.getElementById("strip");s.innerHTML=strip();fit();requestAnimationFrame(()=>HKC.drawIn(s))}
 /* collection and tools behind the bookshelf (made-up earned items) */
-const BOOKS=[["hitchhikers-guide","The Hitchhiker's Guide to the Galaxy"],["the-martian","The Martian"],["enders-game","Ender's Game"],["foundation","Foundation"],["war-of-the-worlds","The War of the Worlds"],["all-systems-red","All Systems Red"],["we-are-legion","We Are Legion (We Are Bob)"],["hpmor","Harry Potter and the Methods of Rationality"]];
+const BOOKS=[["hitchhikers-guide","The Hitchhiker's Guide to the Galaxy"],["the-martian","The Martian"],["enders-game","Ender's Game"],["foundation","Prelude to Foundation"],["northern-lights","Northern Lights"],["all-systems-red","All Systems Red"],["we-are-legion","We Are Legion (We Are Bob)"],["hpmor","Harry Potter and the Methods of Rationality"]];
 const CARDS=["star-cluster","binary-star","comet","ringed-planet","sun-like-star","pulsar","earth-aurora","cratered-moon","red-giant","white-dwarf","magnetar","quasar"];
 function coll(){const nb=3,nc=9,arts=HK.TOPICS.map((t,i)=>({t,f:ART[i],got:t.lit===t.total&&t.total>0}));
  return `<button class="btn back" data-door="close">${ic("close",18)}Back to the room</button><h2>Collection and tools</h2><span class="cnt">${nb} of 8 books · ${arts.filter(a=>a.got).length} of 8 artefacts · 38 of 86 cards</span>

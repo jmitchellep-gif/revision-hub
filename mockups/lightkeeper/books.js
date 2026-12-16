@@ -1,7 +1,6 @@
 /* The bookshelf: 8 reward books, one per completed arm, in shelf order (easiest read first).
    Excerpts: this repository is public, so in-copyright extracts are NOT stored here. Each book
    records where its extract starts and ends; John pastes the full text into the live hub.
-   Public-domain text (The War of the Worlds) is given in full.
    cover: "placeholder" = Claude-made stand-in, to be replaced (see docs/IMAGES-TO-REPLACE.md). */
 const BOOKS=[
  {t:"The Hitchhiker's Guide to the Galaxy",a:"Douglas Adams",cover:"hitchhikers-guide.png",
@@ -26,14 +25,12 @@ const BOOKS=[
  {t:"Prelude to Foundation",a:"Isaac Asimov",cover:"foundation.png",
   where:"End of chapter 3",from:"Finally the Emperor said, \"You don't look like a mathematician.\"",to:"with calculable probabilities.",
   why:"A young mathematician tells the Emperor of the Galaxy that the future can be predicted. Almost."},
- {t:"The War of the Worlds",a:"H.G. Wells",cover:"war-of-the-worlds.png",
-  where:"Book 1, Chapter 1, \"The Eve of the War\"",from:"No one would have believed",to:"slowly and surely drew their plans against us.",
-  url:"https://www.gutenberg.org/ebooks/36",
-  text:"No one would have believed in the last years of the nineteenth century that this world was being watched keenly and closely by intelligences greater than man’s and yet as mortal as his own; that as men busied themselves about their various concerns they were scrutinised and studied, perhaps almost as narrowly as a man with a microscope might scrutinise the transient creatures that swarm and multiply in a drop of water. With infinite complacency men went to and fro over this globe about their little affairs, serene in their assurance of their empire over matter. It is possible that the infusoria under the microscope do the same. No one gave a thought to the older worlds of space as sources of human danger, or thought of them only to dismiss the idea of life upon them as impossible or improbable. It is curious to recall some of the mental habits of those departed days. At most terrestrial men fancied there might be other men upon Mars, perhaps inferior to themselves and ready to welcome a missionary enterprise. Yet across the gulf of space, minds that are to our minds as ours are to those of the beasts that perish, intellects vast and cool and unsympathetic, regarded this earth with envious eyes, and slowly and surely drew their plans against us.",
-  why:"The most famous opening in science fiction: Earth, watched from Mars."}
+ {t:"Northern Lights",a:"Philip Pullman",cover:"northern-lights.png",placeholder:true,
+  where:"Chapter 18, \"Fog and Ice\" (the balloon flight)",from:"How long do witches live, Serafina Pekkala?",to:"I am a witch. He is a human.",
+  why:"Flying north under the stars, a witch queen tells Lyra what it costs to live for centuries."},
 ];
 /* Reserve (for swaps or the chemistry and biology galaxies): Skyward, Rendezvous with Rama, Foundation,
    Illuminae, Binti, The Long Way to a Small Angry Planet, Contact, The Martian Chronicles, Dune,
-   Frankenstein, From the Earth to the Moon, Northern Lights (Pullman).
-   Northern Lights extract: ch 18 "Fog and Ice", balloon scene, from "How long do witches live, Serafina Pekkala?"
-   to "I am a witch. He is a human." (about 360 words; text not stored here: in copyright). */
+   Frankenstein, From the Earth to the Moon, The War of the Worlds
+   (public domain: Book 1 ch 5 Heat-Ray scene, "Suddenly there was a flash of light" to
+   "left the night about me suddenly dark and unfamiliar."; full text at gutenberg.org/ebooks/36). */
