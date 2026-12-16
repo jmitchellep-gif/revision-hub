@@ -1,6 +1,6 @@
 <!-- Copy of the 'Rewards plan' tab of the design doc https://claude.ai/artifact/4XvHbxJCKqaGNwV9zpKqVX (copied 15 Dec 2026). The doc is the master. -->
 
-# Lightkeeper rewards plan
+# Cosmos rewards plan
 
 2026-12-14 · John
 
@@ -9,7 +9,7 @@ Rewards come in three kinds. **Completion rewards** are structured: finish a sub
 ## Ground rules
 
 - **Evidence only.** Triggers count quiz results, exam-style questions, sim results and teacher-marked tests. Logins, time spent and confidence ratings never earn anything.
-- **Nothing is ever taken away.** Counts use "stars that have ever reached a stage", so a star fading later never cancels a card. Lightkeeper is the one exception: it needs 90% of stars Bright at the same time.
+- **Nothing is ever taken away.** Counts use "stars that have ever reached a stage", so a star fading later never cancels a card. The Cosmos reward is the one exception: it needs 90% of stars at Main-sequence at the same time.
 - **Found on the map.** A new reward appears as a glint where it was earned, such as beside the star just lit. Tapping it plays the card reveal. Glints wait until tapped, so a big batch of marks never floods the screen with pop-ups.
 - **Secret finds glint somewhere unexpected**, so students have to spot them.
 - **Cards are things to collect, not tasks.** No questions on any card: an image, a short story on the back, and a card number such as 07/86.
@@ -21,7 +21,7 @@ Rewards come in three kinds. **Completion rewards** are structured: finish a sub
 Students can always see what each reward needs, because the gap itself is motivating.
 
 - **Locked slots in the album and on the shelf** show a dark silhouette, the reward's name, what earns it, and a progress bar, e.g. "Hubble Deep Field: light 33 stars (21 / 33)".
-- **"Nearly there" strip** on the home screen shows the 3 closest rewards with what's left, e.g. "2 more stars at Young to finish Light and sound → Star cluster discovery". Tapping one goes straight to the right quiz.
+- **"Nearly there" strip** on the home screen shows the 3 closest rewards with what's left, e.g. "2 more stars at Igniting star to finish Light and sound → Star cluster discovery". Tapping one goes straight to the right quiz.
 - **On the map,** the next discovery shows as a faint shape in the nebula beside its sub-topic, getting clearer as its stars light.
 - **Surprises stay a mystery.** Secret finds show only "??" and "turn up after strong results", so they keep their surprise.
 - **Achievements** are listed with locked ones greyed out, each with its trigger and progress.
@@ -32,17 +32,17 @@ Each of the 65 stars moves through the same stages. Going up a stage plays a 1-s
 
 | Stage | What it means |
 |---|---|
-| Glimmer | No evidence yet: a faint glow in the nebula |
+| Nebula | No evidence yet: a faint glow in the nebula |
 | Protostar | First evidence on any of its spec points |
-| Young star | Solid evidence on every point (weakest point at Young) |
-| Bright star | Strong evidence on every point |
+| Igniting star | Solid evidence on every point (weakest point at Igniting star) |
+| Main-sequence star | Strong evidence on every point |
 | Fading | A point is due for review: dust drifts back, and it counts one stage lower until rescued |
 
 The galaxy's **% lit** is simply the share of the 65 stars that are lit, so 25% is 17 stars, 50% is 33 and 75% is 49. Every star counts the same. Topics' exam weights vary from paper to paper anyway, and star counts already roughly match each topic's share of the marks.
 
-A star is **lit** once it reaches Young. A **rescue** is a faded star brought back to its stage by new evidence.
+A star is **lit** once it reaches Igniting star. A **rescue** is a faded star brought back to its stage by new evidence.
 
-An **arm is complete** when every star on it has reached Young: the content is covered and proven, without needing 100%. An **arm is fully lit** when every star on it has reached Bright: verified top confidence.
+An **arm is complete** when every star on it has reached Igniting star: the content is covered and proven, without needing 100%. An **arm is fully lit** when every star on it has reached Main-sequence: verified top confidence.
 
 ## 1. Completion rewards (structured)
 
@@ -50,14 +50,14 @@ These follow the map, so every student knows exactly what finishing something br
 
 | Trigger | Reward | How many |
 |---|---|---|
-| A sub-topic complete (every star in it at Young) | Its **discovery** forms in the nebula, plus its card | 18 |
-| An arm complete (every star on it at Young) | A **book** for the observatory shelf | 8 |
-| An arm fully lit (every star on it has reached Bright) | Its **topic artefact** flies to a plinth | 8 |
+| A sub-topic complete (every star in it at Igniting star) | Its **discovery** forms in the nebula, plus its card | 18 |
+| An arm complete (every star on it at Igniting star) | A **book** for the observatory shelf | 8 |
+| An arm fully lit (every star on it has reached Main-sequence) | Its **topic artefact** flies to a plinth | 8 |
 | 25% lit | **Pillars of Creation** card, and the observatory dome opens: from then on every visit shows the student's own galaxy through the dome, lit as it stands | 1 |
 | 50% lit | **Hubble Deep Field** card | 1 |
 | 75% lit | **M87***, the first photo of a black hole | 1 |
-| Every star lit (Young or better) | **Pale Blue Dot** with Sagan's words, gold | 1 |
-| LIGHTKEEPER: 90% or more of stars Bright at the same time | **Webb's First Deep Field** in gold foil, and the view through the dome turns gold, with the whole galaxy blazing | 1 |
+| Every star lit (Igniting star or better) | **Pale Blue Dot** with Sagan's words, gold | 1 |
+| COSMOS: 90% or more of stars at Main-sequence at the same time | **Webb's First Deep Field** in gold foil, and the view through the dome turns gold, with the whole galaxy blazing | 1 |
 
 The % milestones count the student's best ever % lit, so a dip never takes one back.
 
@@ -69,21 +69,21 @@ Named feats, shown in a list with locked ones greyed out so students can see wha
 |---|---|---|
 | Welcome aboard | Joining | Tool chest + **Earthrise** |
 | First light | First star reaches Protostar | Saturn V |
-| Ignition | First star reaches Young | Goddard's first liquid-fuel rocket, 1926 |
+| Ignition | First star reaches Igniting star | Goddard's first liquid-fuel rocket, 1926 |
 | Explorer | Stars forming in 3 different topics | Carina Nebula through Roman (infrared) |
 | Second wind | First faded star rescued | Vostok 1: Gagarin's launch, 1961 |
-| Verified | First star reaches Bright | Crab Nebula through Hubble (visible) |
+| Verified | First star reaches Main-sequence | Crab Nebula through Hubble (visible) |
 | Pathfinder | First arm complete | Falcon Heavy's twin boosters landing, 2018 |
 | Lighthouse | First arm fully lit (verified top confidence) | Space Shuttle launch |
-| Cartographer | Whole map uncovered: no glimmers left, every star at least Protostar | Crab Nebula through Chandra (X-ray) |
+| Cartographer | Whole map uncovered: no stars left at Nebula, every star at least Protostar | Crab Nebula through Chandra (X-ray) |
 | Sharpshooter | 100% on a quiz of 10 or more questions | Crab Nebula through the VLA (radio) |
 | Exam ready | 70% or more on a full exam-style set | Starship booster caught by the tower, 2024 |
 | Steady orbit | 3 or more marked results a week, 4 weeks running | Artemis I lifts off, 2022 |
 | Comeback kid | 10 rescues | The Sun through SDO (ultraviolet) |
-| Sim pilot | First sim at Bright (10/10) | Cassiopeia A through Webb (infrared) |
-| All-rounder | A Bright star in every topic | Andromeda through Herschel (far infrared) |
+| Sim pilot | First sim at Main-sequence (10/10) | Cassiopeia A through Webb (infrared) |
+| All-rounder | A Main-sequence star in every topic | Andromeda through Herschel (far infrared) |
 | Honest judge ⚠ | Confidence matches evidence on 10 stars | The Milky Way through Fermi (gamma rays) |
-| Ground control | Every Core skill at Bright | Chandrayaan-3 lifts off, 2023 |
+| Ground control | Every Core skill at Main-sequence | Chandrayaan-3 lifts off, 2023 |
 
 Honest judge rewards accurate self-assessment checked against evidence, not the rating itself. Drop it if you'd rather keep ratings completely out of rewards.
 
@@ -105,7 +105,7 @@ Each simulation has two unlocks of its own, on top of feeding its stars on the m
 | Trigger | Unlock | Shown as |
 |---|---|---|
 | Every thread of the sim at 1 or more (at least Protostar) | The sim's **story** (for the half-life lab, the narrative already written). It stays hidden until then. | A short unlock display inside the sim: the story file "decrypts" |
-| Every thread of the sim at the top level (Bright, 10/10) | A **map instrument** themed on the sim's physics, which then works across the whole app, plus a gold **instrument card** for an Instrument cabinet in the observatory | The full unlock ceremony |
+| Every thread of the sim at the top level (Main-sequence, 10/10) | A **map instrument** themed on the sim's physics, which then works across the whole app, plus a gold **instrument card** for an Instrument cabinet in the observatory | The full unlock ceremony |
 
 Instruments must do what the real instrument does, so they never teach a misconception. They are used on the real objects in the galaxy (discoveries and distant galaxies), never on the revision stars, which stand for ideas rather than real stars. Proposed:
 

@@ -1,4 +1,4 @@
-# The Lightkeeper story
+# The Cosmos story
 
 The story needs one idea that explains why learning lights a star. Three options are below. I recommend **A, Read the light**, because its reason is real: nobody has ever seen our galaxy from outside, and every map of it was worked out from starlight by people who knew the physics to read it. The key lines for A are written out; B and C would reuse most of them.
 
@@ -65,7 +65,7 @@ Each line is one or two short sentences on a small card, skippable, never more t
 | Moment | Story on | Story off |
 | --- | --- | --- |
 | Intro, card 1 | The opening quote (Feynman recommended), on its own over the night sky. | (none) |
-| Intro, card 2 | The universe has always been full of light. Understanding it is the light we add. You're the Lightkeeper: each star on your map is a piece of physics, and it lights when you prove you understand it. | Each key idea lights up when you prove you know it. |
+| Intro, card 2 | The universe has always been full of light. Understanding it is the light we add. Each star on your map is a piece of physics, and it lights when you prove you understand it. | Each key idea lights up when you prove you know it. |
 | Intro, card 3 | From down here the sky is blurred and grey. Build a rocket, fuel it with what you know, and get above the air. [Start building] | (none) |
 | First rocket part | Every launch starts with a checklist. Part 1 of 15 fitted. | Setup step done (1 of 15). |
 | Rocket built | Rocket built. The tanks are empty: fuel comes from the stars you light. | Setup complete. |

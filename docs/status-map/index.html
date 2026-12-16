@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lightkeeper status map</title>
+<title>Cosmos status map</title>
 <meta name="claude:search" content="An interactive spider diagram of a GCSE physics revision app under construction. Each area and part has a completion ring and a count of decisions waiting. Click a node to see what is done, what is missing and the open decisions, or switch to a plain list. Ends with a ranked list of where to focus next.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -176,9 +176,9 @@ const B=[
 {n:'Galaxy map',sum:'The Living galaxy with nebula fog, on your painted plates.',subs:[
  {n:'Star chart (Earth)',p:65,done:['chart.html built: night-sky look by default (white points on black, arms as point clouds), aged-paper look kept as an option','Layers: arms, stars, topics, names, spec points; names show for the arm you look at','Finished arms glow on the chart too'],miss:['Telescope upgrades at 10, 20 and 30% not built','Final look not yet signed off by you']},
  {n:'Painted galaxy (space)',p:70,done:['map.html on the 4K plates, live star stages','Constellation lines dropped: stars sit naturally in each arm; a finished arm glows at full brightness','Twinkling stars by default; six finishing moments to choose from (preview page)','Skills light the galaxy core (decided 16 Dec)'],miss:['Shutters-opening reveal (Pale Blue Dot first, then the galaxy) not built']},
- {n:'Star stage names',p:80,dec:['OK the names Glimmer and Fading'],done:['Protostar, Young star, Bright star agreed']},
+ {n:'Star stage names',p:100,done:['Nebula, Protostar, Igniting star, Main-sequence star, plus Fading as the review flag (agreed 16 Dec)']},
  {n:'Discoveries on the map',p:50,dec:['Map the 18 discovery objects to sub-topics'],done:['18 objects painted'],miss:['Not placed by sub-topic yet']},
- {n:'Story (Lightkeeper)',p:40,dec:['OK the light story beats (first spark … Full Light)'],done:['Light = knowledge, dimming = forgetting, no villains'],miss:['Beat lines not written into the app']},
+ {n:'Story',p:40,dec:['OK the light story beats (first spark … Full Light)'],done:['Light = knowledge, dimming = forgetting, no villains'],miss:['Beat lines not written into the app']},
  {n:'Map lenses',p:10,done:['Idea: radar for fading stars, evidence scanner, links between points'],miss:['Not designed']},
  {n:'Chemistry and biology',p:5,done:['Ideas: living planet for biology, mansion or molecules for chemistry'],miss:['Physics first by agreement']}
 ]},
@@ -300,7 +300,7 @@ B.forEach((b,i)=>{
 B.forEach((b,i)=>{
  nodes+=`<g class="node" tabindex="0" role="button" data-b="${i}" aria-label="${esc(b.n)}"><circle class="halo" cx="${b.x}" cy="${b.y}" r="50" fill="none" stroke="none"/><circle class="fill" cx="${b.x}" cy="${b.y}" r="42" fill="#121b33"/>${ring(b.x,b.y,42,b.p,9)}<text x="${b.x}" y="${b.y+8}" text-anchor="middle" font-size="22" font-weight="800">${b.p}%</text><text x="${b.x}" y="${b.y+68}" text-anchor="middle" font-size="18" font-weight="800" paint-order="stroke" stroke="#070b16" stroke-width="5">${esc(b.n)}</text>${badge(b.x+36,b.y-36,b.d)}</g>`;
 });
-nodes+=`<g class="node" tabindex="0" role="button" data-c="1" aria-label="Whole app"><circle class="fill" cx="${CX}" cy="${CY}" r="70" fill="#121b33" stroke="#3a4666" stroke-width="2"/>${ring(CX,CY,70,ovr,12)}<text x="${CX}" y="${CY-4}" text-anchor="middle" font-size="20" font-weight="800">Lightkeeper</text><text x="${CX}" y="${CY+22}" text-anchor="middle" font-size="18">~${ovr}%</text></g>`;
+nodes+=`<g class="node" tabindex="0" role="button" data-c="1" aria-label="Whole app"><circle class="fill" cx="${CX}" cy="${CY}" r="70" fill="#121b33" stroke="#3a4666" stroke-width="2"/>${ring(CX,CY,70,ovr,12)}<text x="${CX}" y="${CY-4}" text-anchor="middle" font-size="20" font-weight="800">Cosmos</text><text x="${CX}" y="${CY+22}" text-anchor="middle" font-size="18">~${ovr}%</text></g>`;
 svg.innerHTML=`<g id="lines">${lines}</g><g id="nodes">${nodes}</g>`;
 
 // fit viewBox to content
