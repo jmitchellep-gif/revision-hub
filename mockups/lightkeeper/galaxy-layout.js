@@ -1,6 +1,6 @@
 /* Star layout and finished arms, shared by map.html (colour galaxy) and chart.html (pre-launch star chart), so both views line up.
-   John, 16 Dec 2026: no lines or constellations. Stars sit at natural spots within their arm, still in steady teaching order from
-   the core outwards, and an arm whose every star is Bright glows at full brightness.
+   John, 16 Dec 2026: no lines or constellations. Stars sit at natural spots inside their own painted arm, still in steady teaching
+   order from the core outwards, and an arm whose every star is Bright glows at full brightness.
    Demo switches: ?const=all = every star Bright; ?bright=1,7 = every star on those arms Bright. */
 (function(){
 "use strict";
@@ -8,18 +8,17 @@ const Q=location.search,ALL=/[?&]const=all/.test(Q),BR=(()=>{const m=Q.match(/[?
 /* the arm's half-width at distance d (image pixels), as chart.html draws it */
 const halfW=(A,d)=>46-32*(d/A.len);
 /* a steady 0..1 number from a star's id, so its spot never changes between visits or views */
-const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return(h>>>0)/4294967296};
-/* nudge each star off the spine: alternate sides so neighbours never line up, by a varied amount, and a little along the arm
-   (never past its neighbours, so the order outwards stays clear). Kept inside the painted arm. */
-function place(TOP,at){TOP.forEach(T=>{const A=T.arm,ns=T.nodes;ns.forEach((n,j)=>{const h=hash(n.s.id),h2=hash(n.s.id+"~"),
-  gapPrev=j?n.d-ns[j-1].d:30,gapNext=j<ns.length-1?ns[j+1].d-n.d:30,along=(h2-.5)*.3*Math.min(gapPrev,gapNext),d=n.d+along,
-  side=(j%2?1:-1)*(h2>.85?-1:1),v=side*(.18+.42*h),[x,y,a]=at(A,d),off=v*Math.min(halfW(A,d),Math.max(18,halfW(A,d)*.75));
-  n.d=d;n.a=a;n.x=x-Math.sin(a)*off;n.y=y+Math.cos(a)*off})})}
+/* traced from the painted galaxy (tools/galaxy/gen_arm_map.py): each arm's spine runs down the middle of its painted arm,
+   and each star sits at a set spot inside its own arm (x, y in image pixels, q = how far out along the arm, 0 core to 1 tip).
+   The same numbers drive both galaxy views. img/arm-map.png holds each arm's true outline for the colour galaxy's lighting. */
+const ARMS=[[[585,402],[566,390],[547,378],[528,365],[511,351],[494,336],[480,318],[470,298],[462,277],[459,255],[462,232],[468,210],[475,189],[484,168],[495,149],[511,132],[529,120],[548,107],[566,93],[585,81]],[[631,338],[611,329],[590,324],[571,313],[561,293],[558,271],[559,249],[565,227],[574,207],[587,189],[604,174],[622,161],[642,152],[664,147],[685,140],[706,133],[728,127],[749,122],[771,117],[793,113],[815,112],[838,111],[860,109],[882,107],[904,106],[926,107],[949,108],[971,111]],[[673,326],[662,306],[651,286],[649,264],[662,246],[681,233],[701,224],[722,215],[743,207],[765,201],[788,198],[810,196],[833,197],[856,199],[878,203],[900,208],[922,214],[944,221],[965,228],[986,236],[1007,245],[1028,255],[1047,266],[1066,280],[1084,293],[1102,307],[1119,322],[1137,336],[1155,349],[1171,365],[1186,382],[1198,402],[1207,422]],[[699,342],[703,320],[706,298],[721,282],[741,274],[763,271],[785,270],[807,273],[829,278],[850,284],[871,291],[892,300],[911,310],[930,322],[948,335],[965,349],[979,366],[992,385],[1003,403],[1014,423],[1023,443],[1031,464],[1039,484],[1046,505],[1050,527],[1047,549],[1039,570],[1030,590],[1020,610],[1009,629]],[[693,372],[713,363],[732,351],[749,337],[770,330],[792,333],[813,342],[832,353],[849,367],[863,384],[875,403],[885,423],[893,444],[898,465],[896,488],[890,509],[884,530],[877,552],[867,572],[855,590],[841,608],[824,622],[806,635]],[[687,397],[708,393],[730,387],[751,384],[773,388],[789,403],[797,423],[800,445],[799,467],[794,488],[786,509],[773,527],[757,542],[739,555],[720,566],[700,575],[680,584],[660,593],[639,601],[618,607],[597,613],[575,616],[553,617],[531,621],[510,626],[488,630],[466,632],[444,632],[422,632],[400,636]],[[662,424],[683,432],[702,443],[709,463],[699,483],[681,497],[661,506],[640,514],[618,520],[596,525],[574,528],[551,530],[529,531],[506,530],[484,528],[462,524],[440,521],[418,515],[396,509],[375,502],[353,496],[331,493],[309,487],[289,477],[270,465],[253,450],[237,434],[221,419],[204,404],[189,387]],[[635,411],[628,433],[614,450],[593,456],[570,456],[548,454],[526,449],[505,441],[484,432],[463,424],[443,414],[424,402],[406,389],[389,374],[374,357],[361,339],[348,320],[336,301],[326,281],[319,260],[315,237],[317,215],[326,194],[336,174],[344,153],[352,132],[363,113],[375,94],[390,76]]];
+const STAR_XY={"S1":[549.1,386.3,0.091],"S2":[509.2,342.4,0.2264],"S3":[475.9,321.8,0.3137],"S4":[471.9,286.0,0.3925],"S5":[451.8,256.4,0.4697],"S6":[474.4,207.7,0.5898],"S7":[474.2,176.6,0.6575],"S8":[497.1,155.8,0.7255],"S9":[511.5,125.5,0.8006],"S10":[543.3,119.5,0.8689],"S11":[557.7,90.7,0.9349],"S12":[586.9,87.3,0.9962],"S13":[569.2,317.5,0.1074],"S14":[572.0,248.9,0.2254],"S15":[578.7,175.4,0.3396],"S16":[643.4,168.7,0.4374],"S17":[685.6,126.6,0.5267],"S18":[745.5,133.4,0.619],"S19":[799.0,102.4,0.7149],"S20":[891.9,124.1,0.8672],"S21":[952.4,91.6,0.9662],"S22":[639.7,256.1,0.0988],"S23":[718.0,232.0,0.2042],"S24":[781.3,181.3,0.3062],"S25":[901.2,230.2,0.4777],"S26":[986.2,211.1,0.5808],"S27":[1070.4,312.7,0.7515],"S28":[1153.4,324.6,0.853],"S29":[1182.6,403.4,0.96],"S30":[722.6,287.3,0.1014],"S31":[809.4,265.3,0.2422],"S32":[881.9,305.7,0.3691],"S33":[961.0,328.7,0.4923],"S34":[1009.1,454.1,0.6982],"S35":[1063.8,527.1,0.8285],"S36":[1016.4,602.5,0.9581],"S37":[737.7,353.1,0.097],"S38":[785.1,323.3,0.2096],"S39":[829.7,363.5,0.3277],"S40":[856.0,409.0,0.4444],"S41":[919.5,487.1,0.627],"S42":[862.1,529.4,0.738],"S43":[875.7,595.6,0.8496],"S44":[809.9,610.2,0.9632],"S45":[749.0,383.4,0.0997],"S46":[785.2,450.4,0.2496],"S47":[737.5,575.1,0.4667],"S48":[648.7,579.6,0.5947],"S49":[522.1,637.0,0.813],"S50":[424.2,618.1,0.9607],"S51":[720.4,439.4,0.0797],"S52":[678.7,478.3,0.1585],"S53":[636.7,533.3,0.2544],"S54":[560.6,510.2,0.3626],"S55":[490.8,551.8,0.4683],"S56":[431.3,493.1,0.5745],"S57":[312.0,508.8,0.7454],"S58":[270.3,440.8,0.8531],"S59":[195.1,419.7,0.9587],"S60":[584.3,463.2,0.1207],"S61":[482.4,420.8,0.2953],"S62":[382.3,390.3,0.4544],"S63":[347.1,290.8,0.6135],"S64":[333.2,157.0,0.846],"S65":[380.5,94.2,0.9686]};
+function place(TOP,at){TOP.forEach(T=>T.nodes.forEach(n=>{const p=STAR_XY[n.s.id];if(!p)return;n.x=p[0];n.y=p[1];n.d=p[2]*T.arm.len;n.a=at(T.arm,n.d)[2]}))}
 /* demo overrides of a star's stage */
 const forced=n=>ALL||(BR&&BR.has(n.ti+1));
 /* an arm is finished when every one of its stars is Bright (a fading star still counts: earned stays earned; its own mark asks for review) */
 const done=T=>T.nodes.length>0&&T.nodes.every(n=>n.st===3);
 /* where an arm's title hangs: on the centre-line just past its outermost star */
 function tip(T,at){const d=Math.max(...T.nodes.map(n=>n.d))+12,[x,y,a]=at(T.arm,d);return{x,y,a}}
-window.LK_LAYOUT={place,forced,done,tip,halfW};
+window.LK_LAYOUT={ARMS,STAR_XY,place,forced,done,tip,halfW};
 })();

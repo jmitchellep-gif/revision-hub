@@ -59,7 +59,7 @@ const SX=-90,SW=IW+180,SH=Math.round(SW*9/16),SY=-Math.round((SH-IH)/2),RES=2;
 /* ?ref=arms: plain ink arms on white at the painted galaxy's exact framing (1344 x 756): the shape reference given to Gemini */
 const REF=/[?&]ref=arms/.test(location.search);if(REF)document.documentElement.classList.add("bg");
 const TOPN=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"];
-const ARMS=[[[600,380],[520,350],[470,290],[450,220],[470,150],[520,90],[580,55]],[[640,340],[590,280],[580,210],[620,150],[700,110],[800,95],[900,100],[980,110]],[[680,330],[650,270],[700,210],[800,185],[900,190],[1000,220],[1090,270],[1170,340],[1210,430]],[[700,350],[730,290],[820,270],[920,300],[990,370],[1030,450],[1050,540],[1020,640]],[[690,380],[760,330],[840,350],[890,420],[910,500],[880,590],[820,660]],[[680,400],[760,390],[790,450],[780,530],[720,590],[620,620],[500,620],[400,600]],[[660,410],[720,440],[700,500],[620,530],[500,530],[380,500],[260,460],[170,400]],[[640,400],[560,410],[470,390],[380,330],[320,250],[310,170],[340,100],[390,60]]];
+const ARMS=LK_LAYOUT.ARMS;
 function smooth(pts){const out=[];for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
  for(let t=0;t<1;t+=.05){const t2=t*t,t3=t2*t,f=(a,b,c,d)=>.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);out.push([f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])])}}out.push(pts[pts.length-1]);
  const L=[0];for(let i=1;i<out.length;i++)L.push(L[i-1]+Math.hypot(out[i][0]-out[i-1][0],out[i][1]-out[i-1][1]));return{pts:out,L,len:L[L.length-1]}}
