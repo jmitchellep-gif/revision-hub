@@ -121,3 +121,20 @@ Picks: Whitman then Feynman as a two-card opening; Ptolemy as the most surprisin
 | "I am a child of the Milky Way…" | Chet Raymo | No source found yet | Hold |
 | "The real friends of the space voyager are the stars…" | James Lovell | No source found yet | Hold |
 | "We are all of us stars, and we deserve to twinkle." | Marilyn Monroe | Quote sites only | Drop (likely misattributed; twinkling comes from Earth's air) |
+
+## Quotes for John's four ideas (16 Dec)
+
+Options: one perfect quote, a montage, or John's own words (written by John, no AI text).
+
+| John's idea | Quote | Who, where | Status |
+| --- | --- | --- | --- |
+| 1. We exist because stars exploded | "There is stardust in your veins, we are literally, ultimately children of the stars." | Jocelyn Bell Burnell, *Irish Times*, 2012 | Checked |
+| 1. | "The nitrogen in our DNA, the calcium in our teeth, the iron in our blood… were made in the interiors of collapsing stars. We are made of starstuff." | Carl Sagan, *Cosmos* (1980), ch. 9 | Located |
+| 1. | "Every atom in your body came from a star that exploded… the stars died so that you could be here today." | Lawrence Krauss, "A Universe from Nothing" lecture (2009) | Wording not yet checked |
+| 2. Lonely furnaces, vast distances | "The eternal silence of these infinite spaces frightens me." | Pascal, *Pensées*, no. 206 | Public domain |
+| 3. Meaning comes from us looking | "Man is but a reed, the most feeble thing in nature; but he is a thinking reed… the universe knows nothing of this." | Pascal, *Pensées*, no. 347 (Trotter) | Public domain; check wording |
+| 3. | "By space the universe encompasses and swallows me up like an atom; by thought I comprehend the world." | Pascal, *Pensées*, no. 348 | Public domain; check wording |
+| 1 + 3 | "We are the local embodiment of a Cosmos grown to self-awareness… starstuff pondering the stars…" | Sagan, *Cosmos*, ch. 13 | Located |
+| 4. Curiosity makes them shine | "If the stars should appear one night in a thousand years, how would men believe and adore…! But every night come out these envoys of beauty, and light the universe with their admonishing smile." | Emerson, *Nature* (1836), ch. 1 | Public domain |
+
+Closest single quote: Sagan's "starstuff pondering the stars". Closest montage: Bell Burnell, Pascal (silence), Pascal (thinking reed), Emerson or Feynman.
