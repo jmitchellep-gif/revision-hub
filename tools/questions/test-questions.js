@@ -29,6 +29,11 @@ for (const f of files) {
         const r = M.markTyped(it, w);
         r.suggest === want ? pass++ : bad(it.id, `"${w}" should prompt "Did you mean ${want}?" (got ${JSON.stringify(r)})`);
       }
+      // a real physics word one letter from an answer ("neutrinos" for "neutrons") is never marked right as a slip
+      for (const w of M.NOT_A_SLIP) {
+        if (it.accept.map(M.normText).includes(M.normText(w))) continue;
+        !M.markTyped(it, w).ok ? pass++ : bad(it.id, `"${w}" (a different physics word) marked right`);
+      }
       // no accepted answer may sit within slip range of a rejected one
       for (const a of it.accept) for (const r of it.reject || []) {
         const fake = { accept: [a], reject: [] };

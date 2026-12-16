@@ -163,7 +163,7 @@ add(id="S51-09", star=S, spec="P7.2", type="spot", level=1,
     carried=[2, 3],  # later lines that are wrong only because of the first mistake
     fix={"q": "What should that line say?",
          "options": [o("Neutrons = mass number − atomic number", True),
-                     o("Neutrons = atomic number − mass number", why="That gives a negative number (27 − 59). The mass number is the bigger one, so take the atomic number from it."),
+                     o("Neutrons = mass number − 2 × atomic number", why="That takes away the electrons as well as the protons. Electrons are not in the nucleus and are not counted in the mass number, so take away the 27 protons only."),
                      o("Neutrons = mass number ÷ atomic number", why="The mass number is protons + neutrons added together, so take the protons away. Dividing gives 2.2, not a number of particles."),
                      o("Neutrons = mass number ÷ 2", why="Protons and neutrons are not always equal in number. Here there are 27 protons, so take 27 off the mass number.")]},
     feedback="The mass number already includes the protons, so subtract: 59 − 27 = 32 neutrons.",
@@ -179,8 +179,8 @@ add(id="S51-10", star=S, spec="P7.2", type="spot", level=2,
     fix={"q": "What should that line say?",
          "options": [o("A neutral atom of it has 17 electrons, the same as its atomic number.", True),
                      o("A neutral atom of it has 20 electrons, the same as its number of neutrons.", why="Electrons balance the protons' charge, not the neutrons."),
-                     o("A neutral atom of it has 37 electrons, the same as its mass number.", why="The mass number counts protons and neutrons. Electrons match the protons only."),
-                     o("A neutral atom of it has 54 electrons, its mass number plus its atomic number.", why="There is no reason to add the two numbers.")]},
+                     o("A neutral atom of it has 0 electrons, as it has no overall charge.", why="Neutral means the charges balance, not that there are no charged particles. 17 electrons balance the 17 protons."),
+                     o("A neutral atom of it has 54 electrons, its mass number plus its atomic number.", why="Electrons balance only the protons' charge. Adding the mass number counts the protons twice, and the neutrons too.")]},
     feedback="In a neutral atom, electrons = protons = atomic number.",
     key_terms=["atomic number", "electron"])
 
@@ -188,8 +188,8 @@ add(id="S51-11", star=S, spec="P7.2", type="typed", level=1,
     stem="Complete the sentence. Electrons are found in ________ around the nucleus.",
     answer_hint="One or two words",
     accept=["shells", "shell", "electron shells", "energy levels", "energy level", "orbits", "orbit"],
-    reject=["nucleus", "neutrons", "orbitals"],
-    tests={"right": ["Shells", "energy levels", "electron shell", "orbits"], "wrong": ["nucleus", "cloud of protons", "space", "orbitals"]},
+    reject=["nucleus", "neutrons", "orbitals", "space", "empty space"],
+    tests={"right": ["Shells", "energy levels", "electron shell", "orbits"], "wrong": ["nucleus", "cloud of protons", "space", "empty space", "orbitals"]},
     feedback="Electrons are in shells (energy levels) around the nucleus.",
     key_terms=["electron shell", "energy level"])
 
@@ -243,9 +243,11 @@ add(id="S51-16", star=S, spec="P7.3", type="numeric", level=1,
 add(id="S51-17", star=S, spec="P7.3", type="typed", level=2,
     stem="Carbon-12 and carbon-14 are isotopes. Which of these does a carbon-14 atom have more of than a carbon-12 atom: protons, neutrons or electrons?",
     answer_hint="One word",
-    accept=["neutron", "neutrons", "more neutrons", "2 neutrons", "two neutrons", "2 more neutrons", "two more neutrons"],
+    accept=["neutron", "neutrons", "more neutrons", "2 neutrons", "two neutrons", "2 more neutrons", "two more neutrons",
+            "extra neutrons", "2 extra neutrons", "two extra neutrons"],
     reject=["proton", "protons", "electron", "electrons", "nucleons", "nucleon"],
-    tests={"right": ["neutrons", "Neutron", "2 more neutrons", "neutrons."], "wrong": ["protons", "electrons", "nucleons", "mass"]},
+    tests={"right": ["neutrons", "Neutron", "2 more neutrons", "neutrons.", "2 extra neutrons", "two extra neutrons", "extra neutrons"],
+           "wrong": ["protons", "electrons", "nucleons", "mass"]},
     feedback="Both are carbon, so both have 6 protons. Carbon-14 has 8 neutrons; carbon-12 has 6.",
     key_terms=["isotope", "neutron"])
 
@@ -267,28 +269,34 @@ add(id="S51-19", star=S, spec="P7.3", type="twotier", level=2,
            "options": [o("They both have 92 protons.", True, sup="Yes"),
                        o("Their mass numbers are nearly the same.", why="Mass number does not decide the element. Nuclei with the same mass number can be different elements.", sup="Yes"),
                        o("They have different mass numbers.", why="Isotopes of one element have different mass numbers. Only the number of protons decides the element.", sup="No"),
-                       o("They have different numbers of neutrons.", why="True, but neutrons don't decide the element. The number of protons does.", sup="No")]},
+                       o("Their nuclei have different charges.", why="Both have 92 protons, so both nuclei have the same charge. Only the number of neutrons is different.", sup="No")]},
     feedback="Same atomic number (92) = same element. Different mass numbers = different numbers of neutrons. So they are isotopes.",
     key_terms=["isotope", "atomic number"])
 
 # X hides the element (John, 16 Dec), so students must use the numbers, not the symbol.
-# Real nuclides only. Each variant: the nucleus asked about, two of its isotopes, then two pairs of isotopes of OTHER elements
-# (so every option has a look-alike, and some share a mass number with the nucleus or with a key).
-ISOV = [((14, 6), (12, 6), (13, 6), (14, 7), (15, 7), (16, 8), (17, 8)),            # C-14: C-12, C-13 | N-14, N-15 | O-16, O-17
-        ((35, 17), (36, 17), (37, 17), (34, 16), (35, 16), (36, 18), (38, 18)),     # Cl-35: Cl-36, Cl-37 | S-34, S-35 | Ar-36, Ar-38
-        ((56, 26), (54, 26), (57, 26), (55, 25), (56, 25), (59, 27), (60, 27)),     # Fe-56: Fe-54, Fe-57 | Mn-55, Mn-56 | Co-59, Co-60
-        ((131, 53), (127, 53), (129, 53), (129, 54), (131, 54), (128, 52), (130, 52)),  # I-131: I-127, I-129 | Xe-129, Xe-131 | Te-128, Te-130
-        ((40, 19), (39, 19), (41, 19), (36, 18), (40, 18), (40, 20), (42, 20)),     # K-40: K-39, K-41 | Ar-36, Ar-40 | Ca-40, Ca-42
-        ((24, 12), (25, 12), (26, 12), (23, 11), (24, 11), (26, 13), (27, 13))]     # Mg-24: Mg-25, Mg-26 | Na-23, Na-24 | Al-26, Al-27
-WHY20 = "Its atomic number is not the same as the nucleus in the question, so it is a different element. A matching mass number does not make isotopes."
+# Real nuclides only. Each variant: the nucleus asked about, its two isotopes (keys), then four nuclei of OTHER elements
+# in fixed roles, so each wrong option's feedback fits every variant (review 2):
+#   3: same mass number as the nucleus asked about   4: another element, mass number matches nothing
+#   5: same mass number as one of the keys            6: another element (isotope of 3 or 5, so every option has a look-alike)
+ISOV = [((14, 6), (12, 6), (13, 6), (14, 7), (16, 8), (13, 7), (17, 8)),            # C-14: C-12, C-13 | N-14, O-16, N-13, O-17
+        ((35, 17), (36, 17), (37, 17), (35, 16), (34, 16), (36, 18), (38, 18)),     # Cl-35: Cl-36, Cl-37 | S-35, S-34, Ar-36, Ar-38
+        ((56, 26), (54, 26), (57, 26), (56, 25), (55, 25), (57, 27), (59, 27)),     # Fe-56: Fe-54, Fe-57 | Mn-56, Mn-55, Co-57, Co-59
+        ((131, 53), (127, 53), (129, 53), (131, 54), (128, 52), (129, 54), (130, 52)),  # I-131: I-127, I-129 | Xe-131, Te-128, Xe-129, Te-130
+        ((40, 19), (39, 19), (41, 19), (40, 18), (36, 18), (41, 20), (42, 20)),     # K-40: K-39, K-41 | Ar-40, Ar-36, Ca-41, Ca-42
+        ((24, 12), (25, 12), (26, 12), (24, 11), (23, 11), (26, 13), (27, 13))]     # Mg-24: Mg-25, Mg-26 | Na-24, Na-23, Al-26, Al-27
+for s0, k1, k2, m3, o4, m5, o6 in ISOV:
+    assert k1[1] == k2[1] == s0[1] and m3[0] == s0[0] and m3[1] != s0[1] and m5[0] in (k1[0], k2[0]) and m5[1] != s0[1]
+    assert o4[1] != s0[1] and o6[1] != s0[1] and o4[0] not in (s0[0], k1[0], k2[0]) and o6[1] in (m3[1], m5[1], o4[1])
 add(id="S51-20", star=S, spec="P7.3", type="multi", pick="all", level=2,
     stem="Every nucleus here is shown as X instead of its element symbol. Which of these nuclei are isotopes of [[{A}|{Z}|X]]?",
     options=[o("[[{A1}|{Z1}|X]]", True), o("[[{A2}|{Z2}|X]]", True),
-             o("[[{A3}|{Z3}|X]]", why=WHY20), o("[[{A4}|{Z4}|X]]", why=WHY20),
-             o("[[{A5}|{Z5}|X]]", why=WHY20), o("[[{A6}|{Z6}|X]]", why=WHY20)],
+             o("[[{A3}|{Z3}|X]]", why="It has the same mass number as the nucleus in the question, but a different atomic number, so it is a different element. Isotopes share the atomic number, not the mass number."),
+             o("[[{A4}|{Z4}|X]]", why="Its atomic number is not the same as the nucleus in the question. A different number of protons means a different element."),
+             o("[[{A5}|{Z5}|X]]", why="It has the same mass number as one of the isotopes here, but its atomic number is different from the nucleus in the question, so it is a different element."),
+             o("[[{A6}|{Z6}|X]]", why="Only the atomic number decides the element. This one's atomic number is different from the nucleus in the question.")],
     variants=[dict({"A": s0[0], "Z": s0[1]}, **{k: v for i, (a, z) in enumerate(rest, 1) for k, v in (("A%d" % i, a), ("Z%d" % i, z))})
               for s0, *rest in ISOV],
-    feedback="Isotopes have the same atomic number and different mass numbers. The other nuclei here pair up as isotopes of other elements, not of the nucleus in the question.",
+    feedback="Isotopes have the same atomic number and different mass numbers. The other nuclei here are other elements, even where a mass number matches.",
     key_terms=["isotope", "atomic number", "mass number"])
 
 add(id="S51-21", star=S, spec="P7.3", type="spot", level=2,
@@ -323,9 +331,9 @@ S = "S55"
 add(id="S55-01", star=S, spec="P7.11", type="typed", level=1,
     stem="Activity is measured in which unit? Give the unit's name.",
     answer_hint="One word",
-    accept=["becquerel", "becquerels", "Bq", "kilobecquerel", "kilobecquerels", "kBq"],
+    accept=["becquerel", "becquerels", "Bq", "kilobecquerel", "kilobecquerels", "kBq", "becquerel Bq", "becquerels Bq", "Bq becquerel"],
     reject=["hertz", "hz", "counts per second", "cps", "gray", "sievert"],
-    tests={"right": ["Becquerel", "becquerels", "Bq", "bequerel", "becquerell", "beckerel", "kBq", "kilobecquerels"], "wrong": ["counts per second", "Hz", "curie", "sievert", "gray"], "suggest": {"bekerel": "becquerel"}},
+    tests={"right": ["Becquerel", "becquerels", "Bq", "bequerel", "becquerell", "beckerel", "kBq", "kilobecquerels", "becquerel (Bq)", "Becquerels (Bq)"], "wrong": ["counts per second", "Hz", "curie", "sievert", "gray"], "suggest": {"bekerel": "becquerel"}},
     feedback="Activity is measured in becquerels (Bq); 1 kBq = 1000 Bq. Counts per second is a count rate from a detector, not activity.",
     key_terms=["activity", "becquerel"])
 
@@ -362,7 +370,7 @@ add(id="S55-05", star=S, spec="P7.11", type="multi", pick="all", level=2,
     stem="Which statements are true as time passes for a radioactive source?",
     options=[o("The number of undecayed nuclei goes down.", True),
              o("Its half-life stays the same.", True),
-             o("Its half-life gets shorter.", why="The half-life is fixed for each isotope. It does not change as the source decays."),
+             o("Its mass halves every half-life.", why="The mass hardly changes: each nucleus that decays becomes a daughter nucleus, which is still in the source."),
              o("Its activity stays the same.", why="Fewer undecayed nuclei are left, so the activity falls."),
              o("Its activity falls by the same amount every hour.", why="It falls by the same fraction in each half-life, so the drop gets smaller over time."),
              o("The number of undecayed nuclei reaches zero after two half-lives.", why="After two half-lives a quarter are left.")],
@@ -392,9 +400,15 @@ add(id="S55-08", star=S, spec="P7.12", type="typed", level=2,
     answer_hint="One to four words",
     accept=["activity", "count rate", "number of unstable nuclei", "number of undecayed nuclei",
             "number of radioactive nuclei", "number of undecayed atoms", "number of radioactive atoms", "number of unstable atoms",
-            "undecayed nuclei", "unstable nuclei", "radioactive nuclei", "undecayed atoms", "unstable atoms", "radioactive atoms"],
+            "undecayed nuclei", "unstable nuclei", "radioactive nuclei", "undecayed atoms", "unstable atoms", "radioactive atoms",
+            "number of parent nuclei", "parent nuclei", "number of parent atoms", "parent atoms",
+            "amount of radioactive nuclei", "amount of undecayed nuclei", "amount of unstable nuclei",
+            "amount of radioactive atoms", "amount of undecayed atoms", "amount of unstable atoms",
+            "number of unstable nucleus", "number of undecayed nucleus", "number of radioactive nucleus",
+            "quantity of undecayed nuclei", "quantity of radioactive nuclei", "quantity of unstable nuclei"],
     reject=["mass", "amount", "substance", "size", "half life", "energy", "radiation", "number of nuclei", "number of atoms", "nuclei", "atoms", "radioactivity"],
-    tests={"right": ["activity", "Activity.", "count rate", "number of undecayed nuclei", "activty", "number of radioactive nuclei", "radioactive atoms", "unstable atoms"],
+    tests={"right": ["activity", "Activity.", "count rate", "number of undecayed nuclei", "activty", "number of radioactive nuclei", "radioactive atoms", "unstable atoms",
+                     "number of parent nuclei", "parent nuclei", "amount of radioactive nuclei", "number of unstable nucleus", "amount of undecayed nuclei"],
            "wrong": ["mass", "amount", "substance", "radiation", "energy", "time", "number of nuclei", "radioactivity", "nuclei"]},
     feedback="Say what halves: the activity, or the number of undecayed nuclei. 'Mass' or 'amount' is not precise enough to earn the mark.",
     key_terms=["half-life", "activity", "undecayed nuclei"])
@@ -527,9 +541,9 @@ add(id="S55-19", star=S, spec="P7.13", type="numeric", level=2,
 # ---- Spot the error (fix activities; can also sit in a Star check)
 add(id="S55-20", star=S, spec="P7.13", type="spot", level=2,
     stem="Spot the error. A source has an activity of 2400 Bq and a half-life of 5 hours. A student works out its activity after 20 hours.",
-    lines=["Number of half-lives = 20 ÷ 5 = 4", "Activity = 2400 ÷ 4", "= 600 Bq"],
-    wrong=1,
-    carried=[2],  # later lines that are wrong only because of the first mistake
+    lines=["Number of half-lives = 20 ÷ 5", "= 4", "Activity = 2400 ÷ 4", "= 600 Bq"],
+    wrong=2,
+    carried=[3],  # later lines that are wrong only because of the first mistake
     fix={"q": "What should that line say?",
          "options": [o("Activity = 2400 ÷ 16 = 150 Bq", True),
                      o("Activity = 2400 ÷ 8 = 300 Bq", why="4 half-lives means halving 4 times: ÷ 2 ÷ 2 ÷ 2 ÷ 2 = ÷ 16. 2 × 4 = 8 is not the same."),
@@ -564,16 +578,17 @@ add(id="S55-22", star=S, spec="P7.13", type="spot", level=3,
     feedback="If you start reading partway along, subtract the start time: 40 − 10 = 30 minutes.",
     key_terms=["half-life", "graph"])
 
-add(id="S55-23", star=S, spec="P7.13", type="spot", level=3,
+# fix only (review 2): S55-16 tests the same background-then-halve skill in the Star check.
+add(id="S55-23", star=S, spec="P7.13", type="spot", level=3, use=["fix"],
     stem="Spot the error. A counter reads 460 counts per minute near a source. The background count rate is 30 counts per minute. The half-life is 2 hours. A student predicts the reading after 2 hours.",
     lines=["One half-life passes in 2 hours.", "After 2 hours the reading = 460 ÷ 2", "= 230 counts per minute"],
     wrong=1,
     carried=[2],  # later lines that are wrong only because of the first mistake
     fix={"q": "What should that line say?",
          "options": [o("After 2 hours the reading = (460 − 30) ÷ 2 + 30 = 245", True),
-                     o("After 2 hours the reading = (460 + 30) ÷ 2 − 30 = 215", why="The background is already in the 460. Take it off first, halve, then add it back."),
+                     o("After 2 hours the reading = 460 ÷ 2 − 30 = 200", why="The counter still picks up the background, so the reading must include it. Take the 30 off before halving, then add it back."),
                      o("After 2 hours the reading = (460 − 30) ÷ 2 = 215", why="That is the source's part only. The counter still picks up the background, so add the 30 back on."),
-                     o("After 2 hours the reading = 460 ÷ 2 + 30 = 260", why="Take the background off before halving. Here the background is halved along with the source, then added on again.")]},
+                     o("After 2 hours the reading = 460 − 30 ÷ 2 + 30 = 475", why="Without brackets only the 30 is halved: 460 − 15 + 30. Put brackets round 460 − 30 so the source's part is what halves.")]},
     feedback="Only the source's part halves. The background stays the same.",
     key_terms=["background radiation", "count rate"])
 
@@ -600,7 +615,9 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivit
 REJECT_WHY = {
     "S51-05": {"proton": "Protons are in the nucleus, but they are positive.", "electron": "Electrons are negative, and they are outside the nucleus."},
     "S51-11": {"nucleus": "The nucleus is the centre of the atom. Electrons are in shells around it.",
-               "orbitals": "Orbitals go beyond this course. Say shells (or energy levels)."},
+               "orbitals": "Orbitals go beyond this course. Say shells (or energy levels).",
+               "space": "True, the atom is mostly empty space, but name where the electrons are: in shells.",
+               "empty space": "True, the atom is mostly empty space, but name where the electrons are: in shells."},
     "S51-14": {"mass number": "Mass number counts protons and neutrons together.", "nucleon number": "Nucleon number counts protons and neutrons together.",
                "neutron number": "The number of protons is what we want here: the atomic number."},
     "S51-15": {"atomic number": "Atomic number counts only the protons.", "proton number": "Proton number counts only the protons.",
@@ -680,7 +697,8 @@ for it in items:
         assert sum(1 for x in it["fix"]["options"] if x["ok"]) == 1, it["id"]
         assert 0 <= it["wrong"] < len(it["lines"])
         assert all(c > it["wrong"] for c in it.get("carried", [])), it["id"]   # the marked line is the FIRST mistake
-        if it.get("carried"):
+        keep = it.pop("keep_values", False)   # set when no later line holds this line's value (e.g. S57-62's total)
+        if it.get("carried") and not keep:
             # The next line already holds "= answer", so a correction replaces only this line: drop its final "= value".
             for x in it["fix"]["options"]:
                 if x["t"].count("=") >= 2:

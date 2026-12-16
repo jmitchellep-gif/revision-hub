@@ -1162,9 +1162,9 @@
       "why": ""
      },
      {
-      "t": "Neutrons = atomic number − mass number",
+      "t": "Neutrons = mass number − 2 × atomic number",
       "ok": false,
-      "why": "That gives a negative number (27 − 59). The mass number is the bigger one, so take the atomic number from it."
+      "why": "That takes away the electrons as well as the protons. Electrons are not in the nucleus and are not counted in the mass number, so take away the 27 protons only."
      },
      {
       "t": "Neutrons = mass number ÷ atomic number",
@@ -1217,14 +1217,14 @@
       "why": "Electrons balance the protons' charge, not the neutrons."
      },
      {
-      "t": "A neutral atom of it has 37 electrons, the same as its mass number.",
+      "t": "A neutral atom of it has 0 electrons, as it has no overall charge.",
       "ok": false,
-      "why": "The mass number counts protons and neutrons. Electrons match the protons only."
+      "why": "Neutral means the charges balance, not that there are no charged particles. 17 electrons balance the 17 protons."
      },
      {
       "t": "A neutral atom of it has 54 electrons, its mass number plus its atomic number.",
       "ok": false,
-      "why": "There is no reason to add the two numbers."
+      "why": "Electrons balance only the protons' charge. Adding the mass number counts the protons twice, and the neutrons too."
      }
     ]
    },
@@ -1259,7 +1259,9 @@
    "reject": [
     "nucleus",
     "neutrons",
-    "orbitals"
+    "orbitals",
+    "space",
+    "empty space"
    ],
    "tests": {
     "right": [
@@ -1272,6 +1274,7 @@
      "nucleus",
      "cloud of protons",
      "space",
+     "empty space",
      "orbitals"
     ]
    },
@@ -1287,7 +1290,9 @@
    "source": "original",
    "reject_why": {
     "nucleus": "The nucleus is the centre of the atom. Electrons are in shells around it.",
-    "orbitals": "Orbitals go beyond this course. Say shells (or energy levels)."
+    "orbitals": "Orbitals go beyond this course. Say shells (or energy levels).",
+    "space": "True, the atom is mostly empty space, but name where the electrons are: in shells.",
+    "empty space": "True, the atom is mostly empty space, but name where the electrons are: in shells."
    }
   },
   {
@@ -1317,9 +1322,9 @@
       "why": ""
      },
      {
-      "t": "Neutrons = 23 + 11",
+      "t": "Neutrons = 23 ÷ 11",
       "ok": false,
-      "why": "23 already includes the protons. Take them away: 23 − 11."
+      "why": "Dividing gives about 2, not a number of particles. The mass number counts protons and neutrons together, so take the 11 protons away."
      },
      {
       "t": "Neutrons = 23 − 11 − 11",
@@ -1780,7 +1785,10 @@
     "2 neutrons",
     "two neutrons",
     "2 more neutrons",
-    "two more neutrons"
+    "two more neutrons",
+    "extra neutrons",
+    "2 extra neutrons",
+    "two extra neutrons"
    ],
    "reject": [
     "proton",
@@ -1795,7 +1803,10 @@
      "neutrons",
      "Neutron",
      "2 more neutrons",
-     "neutrons."
+     "neutrons.",
+     "2 extra neutrons",
+     "two extra neutrons",
+     "extra neutrons"
     ],
     "wrong": [
      "protons",
@@ -1956,9 +1967,9 @@
       "sup": "No"
      },
      {
-      "t": "They have different numbers of neutrons.",
+      "t": "Their nuclei have different charges.",
       "ok": false,
-      "why": "True, but neutrons don't decide the element. The number of protons does.",
+      "why": "Both have 92 protons, so both nuclei have the same charge. Only the number of neutrons is different.",
       "sup": "No"
      }
     ]
@@ -1996,22 +2007,22 @@
     {
      "t": "[[{A3}|{Z3}|X]]",
      "ok": false,
-     "why": "Its atomic number is not the same as the nucleus in the question, so it is a different element. A matching mass number does not make isotopes."
+     "why": "It has the same mass number as the nucleus in the question, but a different atomic number, so it is a different element. Isotopes share the atomic number, not the mass number."
     },
     {
      "t": "[[{A4}|{Z4}|X]]",
      "ok": false,
-     "why": "Its atomic number is not the same as the nucleus in the question, so it is a different element. A matching mass number does not make isotopes."
+     "why": "Its atomic number is not the same as the nucleus in the question. A different number of protons means a different element."
     },
     {
      "t": "[[{A5}|{Z5}|X]]",
      "ok": false,
-     "why": "Its atomic number is not the same as the nucleus in the question, so it is a different element. A matching mass number does not make isotopes."
+     "why": "It has the same mass number as one of the isotopes here, but its atomic number is different from the nucleus in the question, so it is a different element."
     },
     {
      "t": "[[{A6}|{Z6}|X]]",
      "ok": false,
-     "why": "Its atomic number is not the same as the nucleus in the question, so it is a different element. A matching mass number does not make isotopes."
+     "why": "Only the atomic number decides the element. This one's atomic number is different from the nucleus in the question."
     }
    ],
    "variants": [
@@ -2024,10 +2035,10 @@
      "Z2": 6,
      "A3": 14,
      "Z3": 7,
-     "A4": 15,
-     "Z4": 7,
-     "A5": 16,
-     "Z5": 8,
+     "A4": 16,
+     "Z4": 8,
+     "A5": 13,
+     "Z5": 7,
      "A6": 17,
      "Z6": 8
     },
@@ -2038,9 +2049,9 @@
      "Z1": 17,
      "A2": 37,
      "Z2": 17,
-     "A3": 34,
+     "A3": 35,
      "Z3": 16,
-     "A4": 35,
+     "A4": 34,
      "Z4": 16,
      "A5": 36,
      "Z5": 18,
@@ -2054,13 +2065,13 @@
      "Z1": 26,
      "A2": 57,
      "Z2": 26,
-     "A3": 55,
+     "A3": 56,
      "Z3": 25,
-     "A4": 56,
+     "A4": 55,
      "Z4": 25,
-     "A5": 59,
+     "A5": 57,
      "Z5": 27,
-     "A6": 60,
+     "A6": 59,
      "Z6": 27
     },
     {
@@ -2070,12 +2081,12 @@
      "Z1": 53,
      "A2": 129,
      "Z2": 53,
-     "A3": 129,
+     "A3": 131,
      "Z3": 54,
-     "A4": 131,
-     "Z4": 54,
-     "A5": 128,
-     "Z5": 52,
+     "A4": 128,
+     "Z4": 52,
+     "A5": 129,
+     "Z5": 54,
      "A6": 130,
      "Z6": 52
     },
@@ -2086,11 +2097,11 @@
      "Z1": 19,
      "A2": 41,
      "Z2": 19,
-     "A3": 36,
+     "A3": 40,
      "Z3": 18,
-     "A4": 40,
+     "A4": 36,
      "Z4": 18,
-     "A5": 40,
+     "A5": 41,
      "Z5": 20,
      "A6": 42,
      "Z6": 20
@@ -2102,9 +2113,9 @@
      "Z1": 12,
      "A2": 26,
      "Z2": 12,
-     "A3": 23,
+     "A3": 24,
      "Z3": 11,
-     "A4": 24,
+     "A4": 23,
      "Z4": 11,
      "A5": 26,
      "Z5": 13,
@@ -2112,7 +2123,7 @@
      "Z6": 13
     }
    ],
-   "feedback": "Isotopes have the same atomic number and different mass numbers. The other nuclei here pair up as isotopes of other elements, not of the nucleus in the question.",
+   "feedback": "Isotopes have the same atomic number and different mass numbers. The other nuclei here are other elements, even where a mass number matches.",
    "key_terms": [
     "isotope",
     "atomic number",
@@ -2390,9 +2401,9 @@
      "why": "Alpha, beta and gamma don't make things radioactive. They knock electrons out of atoms."
     },
     {
-     "t": "It adds neutrons to nuclei.",
+     "t": "It adds electrons to the nuclei it hits.",
      "ok": false,
-     "why": "The nucleus is not changed. Electrons are knocked out of the atom."
+     "why": "Nothing is added to the nucleus. Ionising radiation knocks electrons out of atoms, leaving ions."
     }
    ],
    "feedback": "Ionising radiation knocks electrons out of atoms, turning them into ions.",
@@ -2538,7 +2549,13 @@
     "random",
     "randomly",
     "random process",
-    "unpredictable"
+    "unpredictable",
+    "random decay",
+    "randomly decays",
+    "decays randomly",
+    "random event",
+    "it is random",
+    "random and unpredictable"
    ],
    "reject": [
     "regular",
@@ -2551,7 +2568,11 @@
      "random",
      "Random",
      "unpredictable",
-     "randum"
+     "randum",
+     "random decay",
+     "randomly decays",
+     "random event",
+     "it is random"
     ],
     "wrong": [
      "regular",
@@ -2687,7 +2708,7 @@
    "stem": "Which statements about radioactive decay are true? Choose all that apply.",
    "options": [
     {
-     "t": "One nucleus decays at a random time.",
+     "t": "Each nucleus decays at a random time.",
      "ok": true,
      "why": ""
     },
@@ -2745,17 +2766,17 @@
       "why": ""
      },
      {
-      "t": "Radioactive decay happens in heavy nuclei only.",
+      "t": "Radioactive decay happens in heavy nuclei.",
       "ok": false,
       "why": "Light nuclei such as carbon-14 decay too. What matters is that the nucleus is unstable."
      },
      {
-      "t": "Radioactive decay happens in ions only.",
+      "t": "Radioactive decay happens in ionised atoms.",
       "ok": false,
-      "why": "Ions have gained or lost electrons. Decay happens in nuclei that are unstable."
+      "why": "Ions have gained or lost electrons, which doesn't affect the nucleus. Decay happens in nuclei that are unstable."
      },
      {
-      "t": "Radioactive decay happens in old nuclei only.",
+      "t": "Radioactive decay happens in old nuclei.",
       "ok": false,
       "why": "Nuclei don't age. Any unstable nucleus can decay at any time."
      }
@@ -3404,9 +3425,9 @@
       "why": "A hydrogen nucleus is one proton. Alpha has 2 protons and 2 neutrons, like a helium nucleus."
      },
      {
-      "t": "Alpha particles are hydrogen atoms.",
+      "t": "Alpha particles are pairs of hydrogen nuclei.",
       "ok": false,
-      "why": "Alpha has 2 protons, so it is helium, and it has no electrons, so it is a nucleus, not an atom."
+      "why": "Two hydrogen nuclei would be just 2 protons. An alpha particle also has 2 neutrons: it is a helium nucleus."
      }
     ]
    },
@@ -3465,29 +3486,69 @@
    "id": "S52-20",
    "star": "S52",
    "spec": "P7.5",
-   "type": "mcq",
+   "type": "columns",
    "level": 2,
-   "stem": "Which list puts the radiations in order from most to least penetrating?",
-   "options": [
+   "stem": "Put alpha, beta and gamma in order of how penetrating they are. Choose one answer in each column.",
+   "columns": [
     {
-     "t": "Gamma, beta, alpha",
-     "ok": true,
-     "why": ""
+     "q": "Most penetrating",
+     "options": [
+      {
+       "t": "Gamma",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Beta",
+       "ok": false,
+       "why": "Beta is stopped by a few mm of aluminium. Gamma gets through and is only reduced by thick lead."
+      },
+      {
+       "t": "Alpha",
+       "ok": false,
+       "why": "Alpha is the least penetrating: paper stops it."
+      }
+     ]
     },
     {
-     "t": "Beta, alpha, gamma",
-     "ok": false,
-     "why": "Gamma is the most penetrating, and alpha the least."
+     "q": "In between",
+     "options": [
+      {
+       "t": "Beta",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Gamma",
+       "ok": false,
+       "why": "Gamma is the most penetrating: it gets through aluminium."
+      },
+      {
+       "t": "Alpha",
+       "ok": false,
+       "why": "Alpha is the least penetrating: paper stops it."
+      }
+     ]
     },
     {
-     "t": "Beta, gamma, alpha",
-     "ok": false,
-     "why": "Gamma penetrates further than beta."
-    },
-    {
-     "t": "Gamma, alpha, beta",
-     "ok": false,
-     "why": "Alpha is the least penetrating."
+     "q": "Least penetrating",
+     "options": [
+      {
+       "t": "Alpha",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Beta",
+       "ok": false,
+       "why": "Beta gets through paper. Alpha doesn't."
+      },
+      {
+       "t": "Gamma",
+       "ok": false,
+       "why": "Gamma is the most penetrating, not the least."
+      }
+     ]
     }
    ],
    "feedback": "Most penetrating: gamma, then beta, then alpha. Ionising power runs the opposite way.",
@@ -4177,19 +4238,19 @@
       "why": ""
      },
      {
-      "t": "Gamma is about as ionising as beta is.",
+      "t": "Beta is the most ionising of the three.",
       "ok": false,
-      "why": "Beta is much more ionising than gamma, which is the least ionising of the three."
+      "why": "Alpha is the most ionising, then beta. Gamma is the least ionising of the three."
      },
      {
-      "t": "Gamma is the second most ionising of the three.",
+      "t": "Gamma is the least penetrating of the three.",
       "ok": false,
-      "why": "Beta is more ionising than gamma. The order is alpha, then beta, then gamma."
+      "why": "Gamma is the most penetrating: only thick lead or concrete reduces it. The mistake in the line is about how ionising it is."
      },
      {
-      "t": "Gamma does not ionise any atoms at all.",
+      "t": "Beta is the least penetrating of the three.",
       "ok": false,
-      "why": "Gamma is an ionising radiation. It just ionises far fewer atoms than alpha or beta."
+      "why": "Alpha is the least penetrating: paper stops it. The mistake in the line is about how ionising gamma is."
      }
     ]
    },
@@ -4492,19 +4553,19 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Lead made no difference, so the source does not emit gamma.",
+      "t": "Both readings are background, so there is no gamma.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Lead made no difference, so the source does not emit beta.",
+      "t": "Aluminium let nothing through, so there is no beta.",
       "ok": false,
-      "why": "Aluminium stops beta before the lead is added, so the lead reading tells you nothing about beta."
+      "why": "Aluminium stops beta, so nothing getting through is just what you'd see if the source did emit beta."
      },
      {
-      "t": "Lead made no difference, so the source emits only gamma.",
+      "t": "Lead lowered the count by 1, so there is a little gamma.",
       "ok": false,
-      "why": "Gamma would get through the aluminium. Both readings are just background, so there is no gamma."
+      "why": "A change of 1 count per minute is just random variation. Both readings are background, so there is no gamma."
      },
      {
       "t": "Lead made no difference, so the source emits only beta.",
@@ -5462,12 +5523,12 @@
       {
        "A": 236,
        "Z": 88,
-       "why": "The 4 comes off the top (mass) and the 2 off the bottom (atomic)."
+       "why": "The 4 comes off the mass number and the 2 off the atomic number."
       },
       {
        "A": 234,
        "Z": 92,
-       "why": "Alpha takes 2 protons, so the bottom number falls by 2 as well."
+       "why": "Alpha takes 2 protons, so the atomic number falls by 2 as well."
       },
       {
        "A": 242,
@@ -5489,12 +5550,12 @@
       {
        "A": 224,
        "Z": 84,
-       "why": "The 4 comes off the top (mass) and the 2 off the bottom (atomic)."
+       "why": "The 4 comes off the mass number and the 2 off the atomic number."
       },
       {
        "A": 222,
        "Z": 88,
-       "why": "Alpha takes 2 protons, so the bottom number falls by 2 as well."
+       "why": "Alpha takes 2 protons, so the atomic number falls by 2 as well."
       },
       {
        "A": 230,
@@ -5516,12 +5577,12 @@
       {
        "A": 208,
        "Z": 80,
-       "why": "The 4 comes off the top (mass) and the 2 off the bottom (atomic)."
+       "why": "The 4 comes off the mass number and the 2 off the atomic number."
       },
       {
        "A": 206,
        "Z": 84,
-       "why": "Alpha takes 2 protons, so the bottom number falls by 2 as well."
+       "why": "Alpha takes 2 protons, so the atomic number falls by 2 as well."
       },
       {
        "A": 214,
@@ -5543,12 +5604,12 @@
       {
        "A": 239,
        "Z": 91,
-       "why": "The 4 comes off the top (mass) and the 2 off the bottom (atomic)."
+       "why": "The 4 comes off the mass number and the 2 off the atomic number."
       },
       {
        "A": 237,
        "Z": 95,
-       "why": "Alpha takes 2 protons, so the bottom number falls by 2 as well."
+       "why": "Alpha takes 2 protons, so the atomic number falls by 2 as well."
       },
       {
        "A": 245,
@@ -5570,12 +5631,12 @@
       {
        "A": 228,
        "Z": 86,
-       "why": "The 4 comes off the top (mass) and the 2 off the bottom (atomic)."
+       "why": "The 4 comes off the mass number and the 2 off the atomic number."
       },
       {
        "A": 226,
        "Z": 90,
-       "why": "Alpha takes 2 protons, so the bottom number falls by 2 as well."
+       "why": "Alpha takes 2 protons, so the atomic number falls by 2 as well."
       },
       {
        "A": 234,
@@ -5597,12 +5658,12 @@
       {
        "A": 237,
        "Z": 90,
-       "why": "The 4 comes off the top (mass) and the 2 off the bottom (atomic)."
+       "why": "The 4 comes off the mass number and the 2 off the atomic number."
       },
       {
        "A": 235,
        "Z": 94,
-       "why": "Alpha takes 2 protons, so the bottom number falls by 2 as well."
+       "why": "Alpha takes 2 protons, so the atomic number falls by 2 as well."
       },
       {
        "A": 243,
@@ -5612,7 +5673,7 @@
      ]
     }
    ],
-   "feedback": "Top numbers must add up on both sides, and so must bottom numbers: A − 4 and Z − 2.",
+   "feedback": "Mass numbers must add up on both sides, and so must atomic numbers: A − 4 and Z − 2.",
    "key_terms": [
     "nuclear equation",
     "alpha decay"
@@ -5646,12 +5707,12 @@
       {
        "A": 14,
        "Z": 5,
-       "why": "The bottom numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
+       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
       },
       {
        "A": 13,
        "Z": 7,
-       "why": "A beta particle has mass number 0, so the top number doesn't change."
+       "why": "A beta particle has mass number 0, so the mass number doesn't change."
       }
      ]
     },
@@ -5668,12 +5729,12 @@
       {
        "A": 90,
        "Z": 37,
-       "why": "The bottom numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
+       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
       },
       {
        "A": 89,
        "Z": 39,
-       "why": "A beta particle has mass number 0, so the top number doesn't change."
+       "why": "A beta particle has mass number 0, so the mass number doesn't change."
       }
      ]
     },
@@ -5690,12 +5751,12 @@
       {
        "A": 131,
        "Z": 52,
-       "why": "The bottom numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
+       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
       },
       {
        "A": 130,
        "Z": 54,
-       "why": "A beta particle has mass number 0, so the top number doesn't change."
+       "why": "A beta particle has mass number 0, so the mass number doesn't change."
       }
      ]
     },
@@ -5712,12 +5773,12 @@
       {
        "A": 137,
        "Z": 54,
-       "why": "The bottom numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
+       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
       },
       {
        "A": 136,
        "Z": 56,
-       "why": "A beta particle has mass number 0, so the top number doesn't change."
+       "why": "A beta particle has mass number 0, so the mass number doesn't change."
       }
      ]
     },
@@ -5734,12 +5795,12 @@
       {
        "A": 60,
        "Z": 26,
-       "why": "The bottom numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
+       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
       },
       {
        "A": 59,
        "Z": 28,
-       "why": "A beta particle has mass number 0, so the top number doesn't change."
+       "why": "A beta particle has mass number 0, so the mass number doesn't change."
       }
      ]
     },
@@ -5756,17 +5817,17 @@
       {
        "A": 40,
        "Z": 18,
-       "why": "The bottom numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
+       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
       },
       {
        "A": 39,
        "Z": 20,
-       "why": "A beta particle has mass number 0, so the top number doesn't change."
+       "why": "A beta particle has mass number 0, so the mass number doesn't change."
       }
      ]
     }
    ],
-   "feedback": "The beta particle is [[0|−1|β]]. To balance the bottom numbers the new nucleus has one more proton.",
+   "feedback": "The beta particle is [[0|−1|β]]. To balance the atomic numbers the new nucleus has one more proton.",
    "key_terms": [
     "nuclear equation",
     "beta decay"
@@ -5934,7 +5995,7 @@
      "answer": 3
     }
    ],
-   "feedback": "Top numbers on the left: 235 + 1 = 236. Take off the two nuclei; what's left is the number of neutrons. Don't forget the neutron on the left.",
+   "feedback": "Mass numbers on the left: 235 + 1 = 236. Take off the two nuclei; what's left is the number of neutrons. Don't forget the neutron on the left.",
    "key_terms": [
     "nuclear equation",
     "fission"
@@ -6031,12 +6092,12 @@
     {
      "t": "Mass number 0, atomic number +1",
      "ok": false,
-     "why": "The bottom numbers must balance. The new nucleus has 1 more, so P must have −1."
+     "why": "The atomic numbers must balance. The new nucleus has 1 more, so P must have −1."
     },
     {
      "t": "Mass number −1, atomic number 0",
      "ok": false,
-     "why": "The top numbers already balance, so P has mass number 0. The −1 belongs at the bottom."
+     "why": "The mass numbers already balance, so P has mass number 0. The −1 is its atomic number."
     },
     {
      "t": "Mass number 1, atomic number 0",
@@ -6044,7 +6105,7 @@
      "why": "That is a neutron. The mass number didn't change, so P has mass number 0."
     }
    ],
-   "feedback": "Balance each row. Top: nothing is lost, so P has mass number 0. Bottom: the new nucleus has 1 more, so P has atomic number −1. P is a beta particle, [[0|−1|β]].",
+   "feedback": "Balance each row. Mass numbers: nothing is lost, so P has mass number 0. Atomic numbers: the new nucleus has 1 more, so P has atomic number −1. P is a beta particle, [[0|−1|β]].",
    "key_terms": [
     "nuclear equation",
     "beta decay"
@@ -6107,8 +6168,8 @@
    "level": 2,
    "stem": "Spot the error. A student checks whether [[226|88|Ra]] → [[222|86|Rn]] + [[4|2|α]] balances.",
    "lines": [
-    "Top numbers: 226 = 222 + 4",
-    "Bottom numbers: 88 = 86 + 4",
+    "Mass numbers: 226 = 222 + 4",
+    "Atomic numbers: 88 = 86 + 4",
     "So the equation does not balance."
    ],
    "wrong": 1,
@@ -6116,28 +6177,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Bottom numbers: 88 = 86 + 2",
+      "t": "Atomic numbers: 88 = 86 + 2",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Bottom numbers: 88 = 84 + 4",
+      "t": "Atomic numbers: 88 = 84 + 4",
       "ok": false,
       "why": "The alpha's atomic number is 2, not 4 (4 is its mass number). Radon's 86 was right."
      },
      {
-      "t": "Bottom numbers: 88 = 90 − 2",
+      "t": "Atomic numbers: 88 = 90 − 2",
       "ok": false,
       "why": "Both products are on the right, so the alpha's 2 is added to radon's 86, not taken away."
      },
      {
-      "t": "Bottom numbers: 88 = 90 − 4",
+      "t": "Atomic numbers: 88 = 90 − 4",
       "ok": false,
       "why": "Radon is 86, as given, and the alpha's atomic number (2) is added to it."
      }
     ]
    },
-   "feedback": "An alpha particle is [[4|2|α]]: 4 on top, 2 at the bottom. Both rows balance.",
+   "feedback": "An alpha particle is [[4|2|α]]: mass number 4, atomic number 2. Both the mass numbers and the atomic numbers balance.",
    "key_terms": [
     "nuclear equation",
     "alpha particle"
@@ -6161,7 +6222,7 @@
    "lines": [
     "Strontium-90 decays by beta emission.",
     "[[90|38|Sr]] → [[90|39|Y]] + [[0|1|β]]",
-    "Bottom numbers: 39 + 1 = 40, which is not 38."
+    "Mass numbers: 90 = 90 + 0, so they balance."
    ],
    "wrong": 1,
    "fix": {
@@ -6175,7 +6236,7 @@
      {
       "t": "[[90|38|Sr]] → [[90|39|Y]] + [[−1|0|β]]",
       "ok": false,
-      "why": "Mass number goes on top: a beta particle is 0 on top and −1 at the bottom."
+      "why": "The mass number goes on top: a beta particle has mass number 0 and atomic number −1."
      },
      {
       "t": "[[90|38|Sr]] → [[90|37|Y]] + [[0|−1|β]]",
@@ -6185,17 +6246,14 @@
      {
       "t": "[[90|38|Sr]] → [[90|37|Y]] + [[−1|0|β]]",
       "ok": false,
-      "why": "Yttrium is 39 (beta raises the atomic number), and a beta particle is 0 on top, −1 at the bottom."
+      "why": "Yttrium is 39 (beta raises the atomic number), and a beta particle has mass number 0 and atomic number −1."
      }
     ]
    },
-   "feedback": "The beta particle is [[0|−1|β]]. Without the minus sign the equation can't balance, and it loses the marks.",
+   "feedback": "The beta particle is [[0|−1|β]]. Without the minus sign the atomic numbers don't balance (39 + 1 = 40, not 38), and the equation loses the marks.",
    "key_terms": [
     "nuclear equation",
     "beta particle"
-   ],
-   "carried": [
-    2
    ],
    "use": [
     "check",
@@ -6221,12 +6279,12 @@
       {
        "A": 2,
        "Z": 4,
-       "why": "Mass number (4) on top, atomic number (2) at the bottom."
+       "why": "Mass number (4) on top, atomic number (2) below it."
       },
       {
        "A": 4,
        "Z": 4,
-       "why": "Alpha has 2 protons, so the bottom number is 2."
+       "why": "Alpha has 2 protons, so the atomic number is 2."
       }
      ]
     }
@@ -6259,12 +6317,12 @@
       {
        "A": 0,
        "Z": 1,
-       "why": "A beta particle is an electron: its bottom number is −1, with the minus sign."
+       "why": "A beta particle is an electron: its atomic number is −1, with the minus sign."
       },
       {
        "A": 1,
        "Z": -1,
-       "why": "An electron has almost no mass, so its top number is 0."
+       "why": "An electron has almost no mass, so its mass number is 0."
       }
      ]
     }
@@ -6297,12 +6355,12 @@
       {
        "A": 0,
        "Z": 1,
-       "why": "Mass number 1 on top; a neutron has no charge, so 0 at the bottom."
+       "why": "Mass number 1 on top; a neutron has no charge, so its atomic number is 0."
       },
       {
        "A": 1,
        "Z": 1,
-       "why": "That's a proton. A neutron has no charge: 0 at the bottom."
+       "why": "That's a proton. A neutron has no charge: atomic number 0."
       }
      ]
     }
@@ -6352,7 +6410,7 @@
      "why": "In alpha decay one nucleus becomes two particles, so the number of particles goes up."
     }
    ],
-   "feedback": "The top numbers (mass numbers) balance and the bottom numbers (atomic numbers) balance. The beta particle's −1 is what makes the bottom row balance in beta decay.",
+   "feedback": "The mass numbers balance and the atomic numbers balance. The beta particle's −1 is what makes the atomic numbers balance in beta decay.",
    "key_terms": [
     "nuclear equation"
    ],
@@ -6404,7 +6462,7 @@
      "answer": 27
     }
    ],
-   "feedback": "Top numbers balance: {A} = ? + 1, so the mass number goes down by 1.",
+   "feedback": "Mass numbers balance: {A} = ? + 1, so the mass number goes down by 1.",
    "key_terms": [
     "nuclear equation",
     "neutron"
@@ -6479,39 +6537,40 @@
    "use": [
     "practice"
    ],
-   "stem": "Spot the error. A student completes [[60|27|X]] → [[60|28|Y]] + ?.",
+   "stem": "Spot the error. A student works out the particle ? in [[60|27|X]] → [[60|28|Y]] + ?.",
    "lines": [
-    "Mass numbers: 60 = 60 + ?, so the particle's mass number is 0",
-    "Atomic numbers: 27 = 28 + ?, so the particle's atomic number is +1",
-    "So the particle is a beta particle."
+    "Mass numbers: 60 = 60 + ?",
+    "? = 0",
+    "Atomic numbers: 27 = 28 + ?",
+    "? = 28 − 27 = +1"
    ],
-   "wrong": 1,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Atomic numbers: 27 = 28 + ?, so the particle's atomic number is −1",
+      "t": "? = 27 − 28 = −1",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Atomic numbers: 27 = 28 + ?, so the particle's atomic number is 0",
+      "t": "? = 28 − 27 = −1",
       "ok": false,
-      "why": "27 and 28 are different, so the particle must carry the difference: 27 − 28 = −1."
+      "why": "−1 is the right answer, but 28 − 27 is +1. Rearranging 27 = 28 + ? gives ? = 27 − 28."
      },
      {
-      "t": "Atomic numbers: 27 = 28 + ?, so the particle's atomic number is −55",
+      "t": "? = 27 − 28 = +1",
       "ok": false,
-      "why": "Rearrange to ? = 27 − 28 = −1. Don't add 27 and 28."
+      "why": "27 − 28 is the right working, but the answer is negative: 27 − 28 = −1."
      },
      {
-      "t": "Atomic numbers: 27 = 28 + ?, so the particle's atomic number is +2",
+      "t": "? = 28 + 27 = 55",
       "ok": false,
-      "why": "+2 is an alpha particle, which has mass number 4. Here ? = 27 − 28 = −1."
+      "why": "Moving 28 to the other side changes its sign: ? = 27 − 28 = −1. Nothing given out in decay has an atomic number of 55."
      }
     ]
    },
-   "feedback": "27 − 28 = −1: a beta particle, [[0|−1|β]].",
+   "feedback": "Rearrange 27 = 28 + ? to get ? = 27 − 28 = −1. Mass number 0 and atomic number −1: a beta particle, [[0|−1|β]].",
    "key_terms": [
     "beta particle",
     "balance"
@@ -6541,7 +6600,26 @@
     "geiger muller counter and tube",
     "geiger muller detector",
     "gm detector",
-    "geiger tube and counter"
+    "geiger tube and counter",
+    "geiger muller",
+    "gm",
+    "geiger muller tube with a counter",
+    "geiger muller tube and a counter",
+    "gm tube with a counter",
+    "gm tube and a counter",
+    "geiger muller tube and ratemeter",
+    "geiger muller tube and a ratemeter",
+    "geiger muller tube with a ratemeter",
+    "geiger muller tube with ratemeter",
+    "gm tube and ratemeter",
+    "gm tube and a ratemeter",
+    "gm tube with a ratemeter",
+    "gm tube with ratemeter",
+    "geiger muller tube and rate meter",
+    "geiger muller tube with a rate meter",
+    "gm tube and rate meter",
+    "gm tube with a rate meter",
+    "geiger counter and tube"
    ],
    "reject": [
     "radiation detector",
@@ -6557,7 +6635,13 @@
      "Geiger Muller tube",
      "Geiger-Müller tube and counter",
      "GM detector",
-     "Geiger-Müller detector"
+     "Geiger-Müller detector",
+     "Geiger muller",
+     "Geiger-Müller",
+     "GM",
+     "Geiger-Muller tube with a ratemeter",
+     "GM tube and ratemeter",
+     "Geiger-Müller tube with a counter"
     ],
     "wrong": [
      "radiation detector",
@@ -6594,15 +6678,22 @@
     "photographic film",
     "film",
     "photographic plate",
+    "photographic plates",
+    "photographic paper",
     "x-ray film",
     "film badge",
+    "film badges",
     "cloud chamber",
     "spark counter",
-    "spark chamber"
+    "spark chamber",
+    "scintillator",
+    "scintillation counter",
+    "scintillation detector"
    ],
    "reject": [
     "geiger counter",
     "gm tube",
+    "geiger muller tube",
     "thermometer"
    ],
    "tests": {
@@ -6612,22 +6703,28 @@
      "photographic flim",
      "film badge",
      "cloud chamber",
-     "spark counter"
+     "spark counter",
+     "scintillator",
+     "scintillation counter",
+     "photographic paper",
+     "photographic plates"
     ],
     "wrong": [
      "geiger counter",
+     "Geiger-Müller tube",
      "thermometer",
      "camera",
      "microscope"
     ]
    },
-   "feedback": "Photographic film darkens when ionising radiation hits it. This is the one the course names; a cloud chamber or spark counter also detects it.",
+   "feedback": "Photographic film darkens when ionising radiation hits it. This is the one the course names; a cloud chamber, spark counter or scintillator also detects it.",
    "key_terms": [
     "photographic film"
    ],
    "reject_why": {
     "geiger counter": "That is a Geiger-Müller tube. The other detector in the course is photographic film.",
-    "gm tube": "That is a Geiger-Müller tube. The other detector in the course is photographic film."
+    "gm tube": "That is a Geiger-Müller tube. The other detector in the course is photographic film.",
+    "geiger muller tube": "The question asks for a way other than a Geiger-Müller tube. The other detector in the course is photographic film."
    },
    "use": [
     "check",
@@ -6683,7 +6780,7 @@
    "stem": "People who work with radiation wear a film badge. What is it for?",
    "options": [
     {
-     "t": "To record the dose of radiation the wearer receives",
+     "t": "To record the dose each worker receives",
      "ok": true,
      "why": ""
     },
@@ -6695,15 +6792,15 @@
     {
      "t": "To measure the activity of the sources they use",
      "ok": false,
-     "why": "It records the dose reaching the wearer, not the activity of a source."
+     "why": "It records the dose reaching the worker, not the activity of a source."
     },
     {
      "t": "To show which sources in the lab are leaking",
      "ok": false,
-     "why": "It records the wearer's dose, not where it came from."
+     "why": "It records the worker's dose, not where it came from."
     }
    ],
-   "feedback": "The film darkens with exposure, so it records the dose each wearer has received over time.",
+   "feedback": "The film darkens with exposure, so it records the dose each worker has received over time.",
    "key_terms": [
     "photographic film",
     "dose"
@@ -6720,9 +6817,9 @@
    "spec": "P7.9",
    "type": "twotier",
    "level": 2,
-   "stem": "A Geiger-Müller tube is used to compare two sources.",
+   "stem": "A Geiger-Müller tube is placed near a source.",
    "tier1": {
-    "q": "Does the count rate equal the activity of each source?",
+    "q": "Does the count rate equal the activity of the source?",
     "options": [
      {
       "t": "No",
@@ -6958,33 +7055,33 @@
    "spec": "P7.9",
    "type": "mcq",
    "level": 2,
-   "stem": "How does a Geiger-Müller tube detect radiation?",
+   "stem": "A Geiger-Müller detector is switched on with no radioactive source nearby. It still records counts. Why?",
    "options": [
     {
-     "t": "It counts radiation that ionises the gas inside it.",
+     "t": "It detects background radiation all around.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It counts every nucleus that decays in the source.",
+     "t": "The tube stays radioactive from earlier use.",
      "ok": false,
-     "why": "It only counts the radiation that reaches the tube and ionises its gas, not every decay."
+     "why": "Radiation reaching the tube doesn't make it radioactive. The counts come from background radiation, which is everywhere."
     },
     {
-     "t": "It measures how much the radiation heats its gas.",
+     "t": "It picks up radio waves from phones nearby.",
      "ok": false,
-     "why": "It counts each burst of ionisation in the gas, not heating."
+     "why": "Radio waves aren't ionising, so the detector doesn't count them. The counts come from background radiation."
     },
     {
-     "t": "It records the light the radiation makes in its gas.",
+     "t": "The counter is faulty and needs mending.",
      "ok": false,
-     "why": "It counts the ionisation in the gas as pulses of current, not light."
+     "why": "A working detector always records some counts: background radiation is everywhere."
     }
    ],
-   "feedback": "Radiation entering the tube ionises the gas, making a pulse that the counter records.",
+   "feedback": "Background radiation (radon from rocks, cosmic rays, food, buildings) is everywhere, so a Geiger-Müller detector always records some counts, even with no source nearby.",
    "key_terms": [
     "Geiger-Müller tube",
-    "ionising"
+    "background radiation"
    ],
    "use": [
     "check",
@@ -7007,7 +7104,12 @@
     "counts per second",
     "counts per minute",
     "the count rate",
-    "number of counts"
+    "number of counts",
+    "rate of counts",
+    "counts per unit time",
+    "count rates",
+    "counts per min",
+    "counts per s"
    ],
    "reject": [
     "activity",
@@ -7019,7 +7121,9 @@
      "count rate",
      "Count rate",
      "counts per minute",
-     "cont rate"
+     "cont rate",
+     "rate of counts",
+     "counts per unit time"
     ],
     "wrong": [
      "activity",
@@ -7149,19 +7253,19 @@
       "why": ""
      },
      {
+      "t": "A Geiger-Müller detector can detect beta and gamma only.",
+      "ok": false,
+      "why": "Alpha is detected too. It is the most ionising, so the detector counts it easily, as long as the source is close."
+     },
+     {
+      "t": "A Geiger-Müller detector can detect alpha and gamma only.",
+      "ok": false,
+      "why": "Beta is detected too. A Geiger-Müller detector detects all three ionising radiations."
+     },
+     {
       "t": "A Geiger-Müller detector can detect alpha and beta only.",
       "ok": false,
-      "why": "Gamma ionises the gas in the tube too, so it is counted."
-     },
-     {
-      "t": "A Geiger-Müller detector can detect alpha only, the most ionising.",
-      "ok": false,
-      "why": "Beta and gamma ionise the gas in the tube too, just less strongly."
-     },
-     {
-      "t": "A Geiger-Müller detector can detect alpha, beta and radio waves.",
-      "ok": false,
-      "why": "Radio waves are not ionising, so they don't set it off. Gamma does: it ionises the gas in the tube."
+      "why": "Gamma is detected too. It is less ionising than alpha or beta, but the detector still counts it."
      }
     ]
    },
@@ -7379,32 +7483,32 @@
    "spec": "P7.10",
    "type": "mcq",
    "level": 2,
-   "stem": "Why does an airline pilot receive more background radiation than someone on the ground?",
+   "stem": "Why does a worker in a deep underground mine receive more background radiation than most people?",
    "options": [
     {
-     "t": "There is less atmosphere above to absorb cosmic rays.",
+     "t": "Radon gas from the rocks builds up in the air.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "There is more radon gas high in the air.",
+     "t": "Cosmic rays get stronger the deeper you go.",
      "ok": false,
-     "why": "Radon comes from rocks and stays near the ground."
+     "why": "The rock above blocks most cosmic rays. The extra dose is from radon gas seeping out of the rocks."
     },
     {
-     "t": "The plane's engines give out ionising radiation.",
+     "t": "The digging machines give out ionising radiation.",
      "ok": false,
-     "why": "Jet engines aren't radioactive."
+     "why": "The machines aren't radioactive. Radon gas from the rocks collects in the mine."
     },
     {
-     "t": "The Sun's visible light is brighter higher up.",
+     "t": "Heat from the deep rock is a kind of ionising radiation.",
      "ok": false,
-     "why": "Visible light isn't ionising. The extra dose is from cosmic rays."
+     "why": "Heat (infrared) isn't ionising. The extra dose is from radon gas seeping out of the rocks."
     }
    ],
-   "feedback": "Higher up, less air shields you from cosmic rays.",
+   "feedback": "Rocks contain uranium, which decays to radon gas. Underground the radon collects in the air, so miners breathe in more of it. The rock above actually blocks most cosmic rays.",
    "key_terms": [
-    "cosmic rays",
+    "radon",
     "background radiation"
    ],
    "use": [
@@ -7664,7 +7768,7 @@
    "stem": "What is background radiation?",
    "options": [
     {
-     "t": "Ionising radiation that is around us all the time",
+     "t": "Radiation that is around us all the time",
      "ok": true,
      "why": ""
     },
@@ -8009,7 +8113,7 @@
    "spec": "P7.10",
    "type": "twotier",
    "level": 2,
-   "stem": "Two students measure background radiation, one in an area of Scotland built on granite and one in London.",
+   "stem": "Two students measure background radiation, one in Aberdeen and one in London.",
    "tier1": {
     "q": "Will background radiation be the same in both places?",
     "options": [
@@ -8037,7 +8141,7 @@
      {
       "t": "London gets more cosmic rays than Scotland.",
       "ok": false,
-      "why": "Cosmic rays are much the same in both. The difference is the rocks: granite gives off radon.",
+      "why": "Cosmic rays are much the same in both. The difference is the rocks: Aberdeen is built on granite, which gives off radon.",
       "sup": "No"
      },
      {
@@ -8054,7 +8158,7 @@
      }
     ]
    },
-   "feedback": "Background varies from place to place: more where rocks like granite give off radon, and higher up.",
+   "feedback": "Background varies from place to place: it is higher where rocks such as granite (as in Aberdeen) give off radon, and higher up.",
    "key_terms": [
     "background radiation",
     "radon"
@@ -8082,28 +8186,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Most of it comes from natural sources.",
+      "t": "The largest part comes from radon gas.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Most of it comes from medical X-rays.",
+      "t": "The largest part comes from medical X-rays.",
       "ok": false,
-      "why": "Medical X-rays are the biggest man-made part, but most background is natural."
+      "why": "Medical X-rays are the largest man-made part, but radon gas from rocks gives us more."
      },
      {
-      "t": "Most of it comes from cosmic rays.",
+      "t": "The largest part comes from cosmic rays.",
       "ok": false,
-      "why": "Cosmic rays are only part of it. The biggest part is radon gas from rocks."
+      "why": "Cosmic rays are only part of it. The largest part is radon gas from rocks."
      },
      {
-      "t": "Most of it comes from weapons tests.",
+      "t": "The largest part comes from weapons tests.",
       "ok": false,
-      "why": "Fallout from old weapons tests adds only a tiny amount. Most is natural."
+      "why": "Fallout from old weapons tests adds only a tiny amount. The largest part is radon gas from rocks."
      }
     ]
    },
-   "feedback": "Most background radiation is natural, mainly radon from rocks. Nuclear power adds very little.",
+   "feedback": "Most background radiation is natural, and the largest part is radon gas from rocks. Nuclear power adds very little.",
    "key_terms": [
     "background radiation"
    ],
@@ -8127,6 +8231,7 @@
     "cosmic rays",
     "cosmic radiation",
     "rocks",
+    "rock",
     "soil",
     "food",
     "food and drink",
@@ -8139,7 +8244,23 @@
     "drink",
     "water",
     "carbon 14",
-    "potassium 40"
+    "potassium 40",
+    "radioactive rocks",
+    "radioactive rock",
+    "granite rocks",
+    "granite rock",
+    "radon from rocks",
+    "radon from the ground",
+    "radon from soil",
+    "uranium",
+    "uranium in rocks",
+    "earth",
+    "the earth",
+    "space",
+    "outer space",
+    "sun",
+    "the sun",
+    "stars"
    ],
    "reject": [
     "mobile phones",
@@ -8149,29 +8270,36 @@
     "x rays",
     "nuclear power",
     "nuclear power stations",
-    "space",
-    "sun",
-    "stars",
-    "outer space"
+    "nuclear waste",
+    "nuclear weapons",
+    "radio waves"
    ],
    "tests": {
     "right": [
      "radon",
      "Cosmic rays",
      "rocks",
-     "food and drink"
+     "food and drink",
+     "radioactive rocks",
+     "granite rocks",
+     "radon from rocks",
+     "uranium",
+     "the Earth",
+     "space",
+     "outer space",
+     "Sun",
+     "the Sun",
+     "stars"
     ],
     "wrong": [
      "mobile phones",
      "wifi",
      "X-rays",
      "nuclear power",
-     "space",
-     "the Sun",
-     "stars"
+     "nuclear waste"
     ]
    },
-   "feedback": "Natural background: radon from rocks, cosmic rays, food and drink, buildings.",
+   "feedback": "Natural background comes from the Earth and from space: radon gas from rocks, cosmic rays from space (including the Sun), food and drink, and buildings.",
    "key_terms": [
     "background radiation"
    ],
@@ -8180,13 +8308,12 @@
     "medical x rays": "Medical X-rays are man-made.",
     "nuclear power": "Nuclear power is man-made.",
     "nuclear power stations": "Nuclear power is man-made.",
+    "nuclear waste": "Nuclear waste is man-made.",
+    "nuclear weapons": "Fallout from weapons tests is man-made.",
     "mobile phones": "Mobile phones don't give out ionising radiation.",
     "wifi": "Wi-Fi doesn't give out ionising radiation.",
     "microwaves": "Microwaves aren't ionising.",
-    "space": "Name the source: cosmic rays (from space).",
-    "outer space": "Name the source: cosmic rays (from space).",
-    "sun": "Name the source: cosmic rays (some come from the Sun).",
-    "stars": "Name the source: cosmic rays (from space)."
+    "radio waves": "Radio waves aren't ionising."
    },
    "use": [
     "check",
@@ -8200,20 +8327,20 @@
    "spec": "P7.10",
    "type": "mcq",
    "level": 3,
-   "stem": "Background is 25 counts per minute. Near a source the reading is 27 counts per minute. What can you conclude?",
+   "stem": "Background is 25 counts per minute. A detector is placed near a source and reads 27 counts per minute. What can you conclude?",
    "options": [
     {
-     "t": "Little or none of its radiation reaches it.",
+     "t": "The detector picks up little from the source.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The source gives out 27 counts per minute.",
+     "t": "The source itself gives 27 counts per minute.",
      "ok": false,
      "why": "Take off background: only about 2 counts per minute are from the source."
     },
     {
-     "t": "The source is more active than background.",
+     "t": "The source is much more active than background.",
      "ok": false,
      "why": "The reading is almost all background."
     },
@@ -8223,7 +8350,7 @@
      "why": "A reading near background is normal when little radiation reaches the tube."
     }
    ],
-   "feedback": "Corrected count rate = 27 − 25 = 2 counts per minute. That is within the random variation of background, so little or none of the source's radiation reaches the tube.",
+   "feedback": "Corrected count rate = 27 − 25 = 2 counts per minute. That is within the random variation of background, so little or none of the source's radiation reaches the detector.",
    "key_terms": [
     "background radiation",
     "count rate"
@@ -8255,7 +8382,7 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Medical X-rays and scans",
+      "t": "Medical X-rays and CT scans",
       "ok": true,
       "why": ""
      },
@@ -8315,9 +8442,9 @@
       "why": "54 is the count in 3 minutes. Take off the background count rate, 18 counts per minute."
      },
      {
-      "t": "Corrected count rate = 18 − 150",
+      "t": "Corrected count rate = (150 − 18) ÷ 3",
       "ok": false,
-      "why": "Take the background from the reading, not the reading from the background."
+      "why": "150 and 18 are both already per minute, so don't divide by the 3 minutes again."
      },
      {
       "t": "Corrected count rate = 150 ÷ 18",
@@ -8371,9 +8498,9 @@
       "why": "The count took 5 minutes, not 60 seconds. Divide by the 5 minutes."
      },
      {
-      "t": "Background count rate = 5 ÷ 95",
+      "t": "Background count rate = 95 − 5",
       "ok": false,
-      "why": "Count rate = count ÷ time, not time ÷ count."
+      "why": "Taking the time away doesn't give a rate. Count rate = count ÷ time: 95 ÷ 5."
      }
     ]
    },
@@ -8401,7 +8528,10 @@
     "Bq",
     "kilobecquerel",
     "kilobecquerels",
-    "kBq"
+    "kBq",
+    "becquerel Bq",
+    "becquerels Bq",
+    "Bq becquerel"
    ],
    "reject": [
     "hertz",
@@ -8420,7 +8550,9 @@
      "becquerell",
      "beckerel",
      "kBq",
-     "kilobecquerels"
+     "kilobecquerels",
+     "becquerel (Bq)",
+     "Becquerels (Bq)"
     ],
     "wrong": [
      "counts per second",
@@ -8602,9 +8734,9 @@
      "why": ""
     },
     {
-     "t": "Its half-life gets shorter.",
+     "t": "Its mass halves every half-life.",
      "ok": false,
-     "why": "The half-life is fixed for each isotope. It does not change as the source decays."
+     "why": "The mass hardly changes: each nucleus that decays becomes a daughter nucleus, which is still in the source."
     },
     {
      "t": "Its activity stays the same.",
@@ -8799,9 +8931,9 @@
       "why": "That is a count rate from a detector. Activity is decays per second, in becquerels."
      },
      {
-      "t": "It is measured in sieverts.",
+      "t": "It is measured in joules.",
       "ok": false,
-      "why": "The sievert measures radiation dose, not activity."
+      "why": "Joules measure energy. Activity is the number of decays each second, in becquerels."
      }
     ]
    },
@@ -8874,7 +9006,23 @@
     "radioactive nuclei",
     "undecayed atoms",
     "unstable atoms",
-    "radioactive atoms"
+    "radioactive atoms",
+    "number of parent nuclei",
+    "parent nuclei",
+    "number of parent atoms",
+    "parent atoms",
+    "amount of radioactive nuclei",
+    "amount of undecayed nuclei",
+    "amount of unstable nuclei",
+    "amount of radioactive atoms",
+    "amount of undecayed atoms",
+    "amount of unstable atoms",
+    "number of unstable nucleus",
+    "number of undecayed nucleus",
+    "number of radioactive nucleus",
+    "quantity of undecayed nuclei",
+    "quantity of radioactive nuclei",
+    "quantity of unstable nuclei"
    ],
    "reject": [
     "mass",
@@ -8899,7 +9047,12 @@
      "activty",
      "number of radioactive nuclei",
      "radioactive atoms",
-     "unstable atoms"
+     "unstable atoms",
+     "number of parent nuclei",
+     "parent nuclei",
+     "amount of radioactive nuclei",
+     "number of unstable nucleus",
+     "amount of undecayed nuclei"
     ],
     "wrong": [
      "mass",
@@ -9197,7 +9350,7 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "It is the time for half the unstable nuclei to decay.",
+      "t": "It is the time for the number of unstable nuclei to halve.",
       "ok": true,
       "why": ""
      },
@@ -9207,14 +9360,14 @@
       "why": "The mass hardly changes: decayed nuclei become daughter nuclei, which are still there."
      },
      {
-      "t": "It is the time for the radiation to lose half its energy.",
+      "t": "It is the time for the energy of each particle to halve.",
       "ok": false,
       "why": "Each particle or ray keeps its energy. It is the number of unstable nuclei that halves."
      },
      {
-      "t": "It is the time for the radiation to become half as ionising.",
+      "t": "It is the time for each nucleus to lose half its mass.",
       "ok": false,
-      "why": "The radiation itself doesn't change. There is just less of it as nuclei decay."
+      "why": "A nucleus decays all at once, at a random moment. Half-life is about how many of a large number of nuclei have decayed."
      }
     ]
    },
@@ -10164,13 +10317,14 @@
    "level": 2,
    "stem": "Spot the error. A source has an activity of 2400 Bq and a half-life of 5 hours. A student works out its activity after 20 hours.",
    "lines": [
-    "Number of half-lives = 20 ÷ 5 = 4",
+    "Number of half-lives = 20 ÷ 5",
+    "= 4",
     "Activity = 2400 ÷ 4",
     "= 600 Bq"
    ],
-   "wrong": 1,
+   "wrong": 2,
    "carried": [
-    2
+    3
    ],
    "fix": {
     "q": "What should that line say?",
@@ -10312,6 +10466,9 @@
    "spec": "P7.13",
    "type": "spot",
    "level": 3,
+   "use": [
+    "fix"
+   ],
    "stem": "Spot the error. A counter reads 460 counts per minute near a source. The background count rate is 30 counts per minute. The half-life is 2 hours. A student predicts the reading after 2 hours.",
    "lines": [
     "One half-life passes in 2 hours.",
@@ -10331,9 +10488,9 @@
       "why": ""
      },
      {
-      "t": "After 2 hours the reading = (460 + 30) ÷ 2 − 30",
+      "t": "After 2 hours the reading = 460 ÷ 2 − 30",
       "ok": false,
-      "why": "The background is already in the 460. Take it off first, halve, then add it back."
+      "why": "The counter still picks up the background, so the reading must include it. Take the 30 off before halving, then add it back."
      },
      {
       "t": "After 2 hours the reading = (460 − 30) ÷ 2",
@@ -10341,9 +10498,9 @@
       "why": "That is the source's part only. The counter still picks up the background, so add the 30 back on."
      },
      {
-      "t": "After 2 hours the reading = 460 ÷ 2 + 30",
+      "t": "After 2 hours the reading = 460 − 30 ÷ 2 + 30",
       "ok": false,
-      "why": "Take the background off before halving. Here the background is halved along with the source, then added on again."
+      "why": "Without brackets only the 30 is halved: 460 − 15 + 30. Put brackets round 460 − 30 so the source's part is what halves."
      }
     ]
    },
@@ -10351,10 +10508,6 @@
    "key_terms": [
     "background radiation",
     "count rate"
-   ],
-   "use": [
-    "check",
-    "fix"
    ],
    "source": "original"
   },
@@ -10389,9 +10542,9 @@
       "why": "Halve once for each half-life. Dividing by the number of half-lives isn't halving."
      },
      {
-      "t": "Activity = 640 ÷ (2 × 2)",
+      "t": "Activity = 640 ÷ (2 × 2 × 2 × 2)",
       "ok": false,
-      "why": "6 hours is 3 half-lives, so halve three times, not two."
+      "why": "Count the half-lives, not the times 0, 2, 4 and 6 hours. 6 hours is 3 half-lives, so halve three times."
      },
      {
       "t": "Activity = 640 ÷ (2 + 2 + 2)",
@@ -10494,7 +10647,7 @@
      "q": "Half-life",
      "options": [
       {
-       "t": "A few seconds",
+       "t": "Under a minute",
        "ok": false,
        "why": "It would decay before the scan could be done."
       },
@@ -10555,7 +10708,7 @@
      "q": "Half-life",
      "options": [
       {
-       "t": "A few seconds",
+       "t": "Under a minute",
        "ok": false,
        "why": "The detector would stop working almost at once."
       },
@@ -10616,7 +10769,7 @@
      "q": "Half-life",
      "options": [
       {
-       "t": "A few seconds",
+       "t": "Under a minute",
        "ok": false,
        "why": "The count rate would drop too fast to compare readings."
       },
@@ -10656,7 +10809,7 @@
      "q": "Why gamma?",
      "options": [
       {
-       "t": "It passes through the packaging",
+       "t": "It is very penetrating",
        "ok": true,
        "why": ""
       },
@@ -10676,19 +10829,19 @@
      "q": "What it does",
      "options": [
       {
-       "t": "Kills bacteria",
+       "t": "Kills the bacteria on it",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Makes bacteria radioactive",
+       "t": "Makes the bacteria radioactive",
        "ok": false,
        "why": "Irradiation doesn't make anything radioactive. The gamma rays kill the bacteria."
       },
       {
-       "t": "Stops bacteria growing for a day",
+       "t": "Slows the bacteria for a day",
        "ok": false,
-       "why": "The bacteria are killed, and the sealed bag keeps the equipment sterile until it is opened."
+       "why": "The bacteria are killed, not just slowed, and the sealed bag keeps the equipment sterile until it is opened."
       }
      ]
     }
@@ -10790,33 +10943,34 @@
    "spec": "P7.14",
    "type": "mcq",
    "level": 3,
-   "stem": "Gamma rays from outside the body are used to treat a deep tumour. Why gamma?",
+   "stem": "A deep tumour is treated with radiation from a source outside the body. Why is gamma used rather than beta?",
    "options": [
     {
-     "t": "It is the most penetrating radiation.",
+     "t": "Beta would be stopped before it got deep enough.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It is the most strongly ionising radiation.",
+     "t": "Beta is too weakly ionising to kill cancer cells.",
      "ok": false,
-     "why": "Gamma is the least ionising; it is chosen because it penetrates."
+     "why": "Beta is more ionising than gamma. The problem is that a few mm of tissue absorbs it."
     },
     {
-     "t": "It has the longest half-life of the three radiations.",
+     "t": "Gamma is more strongly ionising than beta.",
      "ok": false,
-     "why": "Half-life belongs to an isotope, not to a type of radiation."
+     "why": "Gamma is less ionising than beta. It is chosen because it penetrates deep into the body."
     },
     {
-     "t": "It does no harm to healthy tissue.",
+     "t": "Gamma does no harm to the healthy tissue.",
      "ok": false,
-     "why": "It can harm healthy cells too, so beams are aimed carefully."
+     "why": "Gamma harms healthy cells too, so beams from several directions are aimed to meet at the tumour."
     }
    ],
-   "feedback": "Gamma penetrates far enough to reach a deep tumour. Beams from several directions meet at the tumour.",
+   "feedback": "Beta is absorbed by a few mm of tissue, so it can't reach a deep tumour. Gamma penetrates far enough; beams from several directions meet at the tumour so healthy tissue gets less.",
    "key_terms": [
     "radiotherapy",
-    "gamma"
+    "gamma",
+    "penetrating"
    ],
    "use": [
     "check",
@@ -10904,6 +11058,51 @@
    "key_terms": [
     "tracer",
     "gamma"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-20",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A tracer is added to a town's water pipes to find a leak. What half-life should it have?",
+   "options": [
+    {
+     "t": "A few hours",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A few seconds",
+     "ok": false,
+     "why": "It would decay before the water carried it to the leak."
+    },
+    {
+     "t": "A few months",
+     "ok": false,
+     "why": "People would be drinking radioactive water for months after the test."
+    },
+    {
+     "t": "A few years",
+     "ok": false,
+     "why": "The water supply would stay radioactive for years."
+    },
+    {
+     "t": "Thousands of years",
+     "ok": false,
+     "why": "The water supply would stay radioactive for thousands of years."
+    }
+   ],
+   "feedback": "Long enough for the water to carry it to the leak, short enough that the water supply is safe again soon: hours.",
+   "key_terms": [
+    "tracer",
+    "half-life"
    ],
    "use": [
     "check",
@@ -11133,7 +11332,13 @@
     "carbon14",
     "c14",
     "radiocarbon",
-    "14c"
+    "14c",
+    "carbon 14 isotope",
+    "carbon fourteen",
+    "c 14 isotope",
+    "c14 isotope",
+    "carbon14 isotope",
+    "radiocarbon 14"
    ],
    "reject": [
     "carbon 12",
@@ -11149,7 +11354,10 @@
      "carbon-14",
      "C-14",
      "Carbon 14",
-     "carbon14"
+     "carbon14",
+     "carbon-14 isotope",
+     "carbon fourteen",
+     "C-14 isotope"
     ],
     "wrong": [
      "carbon-12",
@@ -11561,9 +11769,9 @@
       "why": "Less active, but for much longer: the patient keeps getting a dose long after the scan."
      },
      {
-      "t": "It should have a half-life of a few seconds so it is safe.",
+      "t": "It should have a short half-life so it decays before the scan.",
       "ok": false,
-      "why": "It would decay before the scan was finished. A few hours is about right."
+      "why": "It must last long enough for the scan. The short half-life is so that the dose after the scan is low."
      },
      {
       "t": "It should have a long half-life so its activity is steady.",
@@ -11694,9 +11902,9 @@
    "spec": "P7.15",
    "type": "twotier",
    "level": 2,
-   "stem": "A worker is irradiated by a gamma source, then walks well away from it.",
+   "stem": "A worker is irradiated by a gamma source, then leaves the room where the source is kept.",
    "tier1": {
-    "q": "Do they keep receiving a dose from it?",
+    "q": "Do they carry on receiving a dose from that source wherever they go?",
     "options": [
      {
       "t": "No",
@@ -11706,7 +11914,7 @@
      {
       "t": "Yes",
       "ok": false,
-      "why": "Irradiation stops once you are away from the source."
+      "why": "Irradiation only goes on near the source. Nothing radioactive leaves with the worker."
      }
     ]
    },
@@ -11714,7 +11922,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The exposure stops once the source is out of range.",
+      "t": "No radioactive material goes with them.",
       "ok": true,
       "why": "",
       "sup": "No"
@@ -11722,7 +11930,7 @@
      {
       "t": "The gamma source has stopped decaying.",
       "ok": false,
-      "why": "The source keeps decaying. The dose stops because the worker has moved out of range.",
+      "why": "The source keeps decaying. It stays behind in the room, and none of it is on or in the worker.",
       "sup": "No"
      },
      {
@@ -11873,24 +12081,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So the food does not become radioactive.",
+      "t": "So nothing in the food becomes radioactive.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So the food does not absorb any gamma rays.",
+      "t": "So only the bacteria become radioactive instead.",
       "ok": false,
-      "why": "It does absorb some gamma: that is what kills the bacteria. It just doesn't become radioactive."
+      "why": "Nothing becomes radioactive, bacteria included. Gamma kills them by ionising their cells."
      },
      {
-      "t": "So the food becomes contaminated.",
+      "t": "So the bacteria absorb all the gamma instead.",
       "ok": false,
-      "why": "It never touched the source, so it isn't contaminated."
+      "why": "The food absorbs some gamma too. Absorbing gamma doesn't make anything radioactive."
      },
      {
-      "t": "So the food becomes slightly radioactive.",
+      "t": "So it becomes contaminated instead.",
       "ok": false,
-      "why": "Gamma irradiation doesn't make food radioactive at all."
+      "why": "It never touched the source, so nothing radioactive got onto or into it: it isn't contaminated."
      }
     ]
    },
@@ -12168,7 +12376,7 @@
      "why": "Gamma from outside can reach deep inside. The difference is that you can move away from it."
     },
     {
-     "t": "It makes your whole body radioactive.",
+     "t": "Contamination makes your whole body radioactive.",
      "ok": false,
      "why": "Only the material on or in you is radioactive. The danger is that you can't get away from it."
     }
@@ -12296,24 +12504,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "An irradiated object does not become radioactive.",
+      "t": "An irradiated object does not become radioactive at all.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "An irradiated object does not stay radioactive once the source is removed.",
+      "t": "An irradiated object becomes contaminated, not radioactive.",
       "ok": false,
-      "why": "It never becomes radioactive in the first place."
+      "why": "Contamination needs radioactive material to get on or into it. Irradiation is only exposure to the radiation."
      },
      {
-      "t": "An irradiated object becomes radioactive only while the source is near.",
+      "t": "An irradiated object is radioactive only while exposed.",
       "ok": false,
       "why": "It is exposed only while the source is near, but it never becomes radioactive itself."
      },
      {
-      "t": "An irradiated object becomes contaminated as well.",
+      "t": "An irradiated object stays radioactive for a short time.",
       "ok": false,
-      "why": "Contamination needs the radioactive material itself to get on or in it."
+      "why": "It never becomes radioactive in the first place, so there is nothing to wear off."
      }
     ]
    },
@@ -12330,7 +12538,7 @@
    "spec": "P7.16",
    "type": "mcq",
    "level": 1,
-   "stem": "How can ionising radiation harm the body?",
+   "stem": "How can alpha, beta and gamma radiation harm the body?",
    "options": [
     {
      "t": "It ionises atoms and can damage DNA.",
@@ -12537,51 +12745,6 @@
    "source": "original"
   },
   {
-   "id": "S56-20",
-   "star": "S56",
-   "spec": "P7.16",
-   "type": "mcq",
-   "level": 2,
-   "stem": "A tracer is added to a town's water pipes to find a leak. What half-life should it have?",
-   "options": [
-    {
-     "t": "A few hours",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "A few seconds",
-     "ok": false,
-     "why": "It would decay before the water carried it to the leak."
-    },
-    {
-     "t": "A few months",
-     "ok": false,
-     "why": "People would be drinking radioactive water for months after the test."
-    },
-    {
-     "t": "A few years",
-     "ok": false,
-     "why": "The water supply would stay radioactive for years."
-    },
-    {
-     "t": "Thousands of years",
-     "ok": false,
-     "why": "Its activity would be too low to detect, and it would stay in the water supply."
-    }
-   ],
-   "feedback": "Long enough for the water to carry it to the leak, short enough that the water supply is safe again soon: hours.",
-   "key_terms": [
-    "tracer",
-    "half-life"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
    "id": "S56-41",
    "star": "S56",
    "spec": "P7.16",
@@ -12598,12 +12761,12 @@
        "why": ""
       },
       {
-       "t": "Cannot do any harm at all",
+       "t": "Can do no harm to the cells",
        "ok": false,
        "why": "Even low doses can damage DNA, causing mutations that may lead to cancer."
       },
       {
-       "t": "Makes the cells radioactive",
+       "t": "Can make the cells radioactive",
        "ok": false,
        "why": "Radiation doesn't make cells radioactive. It can damage their DNA."
       }
@@ -12618,12 +12781,12 @@
        "why": ""
       },
       {
-       "t": "Makes the cells radioactive",
+       "t": "Can make the cells radioactive",
        "ok": false,
        "why": "Radiation doesn't make cells radioactive. A high dose kills cells."
       },
       {
-       "t": "Only affects the skin's surface",
+       "t": "Can only affect the skin's surface",
        "ok": false,
        "why": "Penetrating radiation such as gamma reaches cells deep inside the body."
       }
@@ -12702,12 +12865,12 @@
      "why": ""
     },
     {
-     "t": "Kept in steel tanks at the power station",
+     "t": "Stored in steel tanks at the power station",
      "ok": false,
      "why": "Tanks are used for a few years while it cools, but it stays dangerous for thousands of years, so it must go deep underground."
     },
     {
-     "t": "Sealed in barrels on the sea bed",
+     "t": "Dumped in barrels on the sea bed",
      "ok": false,
      "why": "Barrels corrode and can leak, contaminating the sea."
     },
@@ -12810,9 +12973,9 @@
       "sup": "Sample X"
      },
      {
-      "t": "Its activity is higher, so it lasts longer.",
+      "t": "Its nuclei are more unstable, so it lasts longer.",
       "ok": false,
-      "why": "They start with the same activity.",
+      "why": "A shorter half-life does mean its nuclei decay sooner, but that makes its activity fall faster, so it is safe sooner.",
       "sup": "Sample X"
      }
     ]
@@ -12973,14 +13136,16 @@
     "leukemia",
     "skin cancer",
     "lung cancer",
-    "thyroid cancer"
+    "thyroid cancer",
+    "tumour",
+    "tumor",
+    "tumours",
+    "tumors",
+    "cancerous tumour"
    ],
    "reject": [
     "flu",
     "diabetes",
-    "tumour",
-    "tumor",
-    "tumours",
     "mutation",
     "mutations"
    ],
@@ -12989,25 +13154,23 @@
      "cancer",
      "Leukaemia",
      "cancr",
-     "skin cancer"
+     "skin cancer",
+     "tumour",
+     "tumours"
     ],
     "wrong": [
      "flu",
      "diabetes",
      "asthma",
-     "tumour",
      "mutation"
     ]
    },
-   "feedback": "DNA damage can cause mutations, which can lead to cancer (including leukaemia).",
+   "feedback": "DNA damage can cause mutations, which can lead to cancer (including leukaemia). A cancer can grow as a tumour.",
    "key_terms": [
     "cancer",
     "mutation"
    ],
    "reject_why": {
-    "tumour": "A tumour is a growth, and not every tumour is harmful. Name the disease: cancer.",
-    "tumor": "A tumour is a growth, and not every tumour is harmful. Name the disease: cancer.",
-    "tumours": "A tumour is a growth, and not every tumour is harmful. Name the disease: cancer.",
     "mutation": "A mutation is the change in the DNA. Name the disease it can lead to: cancer.",
     "mutations": "A mutation is the change in the DNA. Name the disease it can lead to: cancer."
    },
@@ -13099,12 +13262,12 @@
       "why": ""
      },
      {
-      "t": "So it is safe once one half-life has passed.",
+      "t": "So it stays radioactive for just one half-life.",
       "ok": false,
-      "why": "After one half-life, half the unstable nuclei are still there."
+      "why": "After one half-life, half the unstable nuclei are still there, so it is still radioactive."
      },
      {
-      "t": "So it stays radioactive only until it cools down.",
+      "t": "So it stays radioactive until it has cooled down.",
       "ok": false,
       "why": "Temperature doesn't change radioactive decay."
      },
@@ -13183,7 +13346,7 @@
    "stem": "Which of these releases energy from a nuclear store?",
    "options": [
     {
-     "t": "Uranium in a reactor",
+     "t": "Hydrogen in the Sun",
      "ok": true,
      "why": ""
     },
@@ -13203,10 +13366,10 @@
      "why": "A battery releases energy from a chemical store."
     }
    ],
-   "feedback": "Only uranium in a reactor uses a nuclear store: its nuclei split by fission. Coal, glucose and battery chemicals are all chemical stores.",
+   "feedback": "Only the Sun uses a nuclear store: its hydrogen nuclei join by fusion. Coal, glucose and battery chemicals are all chemical stores.",
    "key_terms": [
     "nuclear energy",
-    "fission"
+    "fusion"
    ],
    "use": [
     "check",
@@ -13280,19 +13443,19 @@
      "why": ""
     },
     {
-     "t": "The chemical store of the uranium",
+     "t": "The nuclear store of the neutron",
      "ok": false,
-     "why": "Chemical energy comes from bonds between atoms. Fission is nuclear."
+     "why": "The neutron only starts the split. The energy comes from the uranium nucleus as it splits."
+    },
+    {
+     "t": "The kinetic store of the uranium",
+     "ok": false,
+     "why": "The uranium nucleus is barely moving before it splits. The energy comes from its nuclear store."
     },
     {
      "t": "The kinetic store of the neutron",
      "ok": false,
-     "why": "The neutron starts the fission, but the energy comes from the nucleus."
-    },
-    {
-     "t": "The thermal store of the reactor",
-     "ok": false,
-     "why": "The reactor gets hot because of fission, not the other way round."
+     "why": "The neutron starts the fission, but the energy comes from the uranium nucleus."
     }
    ],
    "feedback": "Fission transfers energy from the nuclear store of the uranium, mostly into the kinetic store of the products.",
@@ -13496,27 +13659,27 @@
    "spec": "P7.17",
    "type": "mcq",
    "level": 2,
-   "stem": "Nuclear and coal power stations both boil water to drive a turbine. What is different?",
+   "stem": "Nuclear and coal power stations both boil water to drive a turbine. In the nuclear station, what releases the energy that boils the water?",
    "options": [
     {
-     "t": "The nuclear station gets its energy from nuclei.",
+     "t": "Fission of uranium nuclei",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The nuclear station does not need to boil water.",
+     "t": "Burning of uranium fuel",
      "ok": false,
-     "why": "Both boil water to make steam."
+     "why": "Uranium isn't burned. Its nuclei split (fission): a nuclear reaction, not a chemical one."
     },
     {
-     "t": "The coal station splits atoms to get energy.",
+     "t": "Fusion of hydrogen nuclei",
      "ok": false,
-     "why": "Coal is burned: a chemical reaction. No atoms or nuclei are split."
+     "why": "Fusion powers the Sun. Today's power stations use fission of uranium-235; fusion power is still being developed."
     },
     {
-     "t": "The nuclear station burns its uranium in air.",
+     "t": "Burning of hydrogen gas",
      "ok": false,
-     "why": "Uranium isn't burned. Its nuclei split."
+     "why": "Burning is a chemical reaction, like in the coal station. A nuclear station uses fission of uranium."
     }
    ],
    "feedback": "A nuclear station gets thermal energy from fission of nuclei. A coal station gets it from burning (chemical).",
@@ -13916,40 +14079,40 @@
    "spec": "P7.18",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A student describes where the energy from fission goes.",
+   "stem": "Spot the error. A student describes what happens to the energy from fission.",
    "lines": [
-    "A uranium-235 nucleus absorbs a neutron.",
-    "It splits into two daughter nuclei and some neutrons.",
-    "Most of the energy is released as gamma radiation.",
-    "This energy heats the reactor core."
+    "A uranium-235 nucleus absorbs a neutron and splits.",
+    "The fission products fly apart with a lot of kinetic energy.",
+    "They soon slow down inside the fuel rod.",
+    "So their kinetic energy is used up and gone."
    ],
-   "wrong": 2,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Most of the energy is kinetic energy of the products.",
+      "t": "So their energy goes to the atoms they hit, heating the fuel.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Most of the energy is chemical energy of the products.",
+      "t": "So their energy goes back into the nuclear store of the uranium.",
       "ok": false,
-      "why": "Fission is nuclear, not chemical. The products fly apart, so the energy is kinetic."
+      "why": "Energy isn't put back into the uranium. The products pass it to the atoms they hit, so the fuel heats up."
      },
      {
-      "t": "Most of the energy is nuclear energy of the products.",
+      "t": "So their energy goes to the control rods, which absorb and store it.",
       "ok": false,
-      "why": "The energy comes FROM the nuclear store. It is released as the kinetic energy of the fast-moving products."
+      "why": "Control rods absorb neutrons, not the products' energy. The atoms the products hit gain the energy, so the fuel heats up."
      },
      {
-      "t": "Most of the energy is electrical energy of the products.",
+      "t": "So their energy goes into making the 2 or 3 new neutrons.",
       "ok": false,
-      "why": "Electricity comes much later, from the generator. At first the products fly apart: kinetic energy."
+      "why": "The neutrons are made in the split itself. The products' kinetic energy goes to the atoms they hit, heating the fuel."
      }
     ]
    },
-   "feedback": "Most of the energy from fission is the kinetic energy of the daughter nuclei and neutrons. They then heat the core.",
+   "feedback": "Energy is never used up. The fast fission products collide with atoms around them and pass on their kinetic energy, so the fuel and the reactor core get hot.",
    "key_terms": [
     "fission",
     "kinetic energy"
@@ -14229,9 +14392,9 @@
      "why": "The turbine's kinetic store comes before the electrical output of the generator."
     },
     {
-     "t": "thermal → nuclear → kinetic → electrical",
+     "t": "chemical → thermal → electrical → kinetic",
      "ok": false,
-     "why": "It starts in the nuclear store of the fuel."
+     "why": "Uranium's energy is in its nuclear store, not a chemical store. And the spinning turbine (kinetic) drives the generator (electrical), so kinetic comes first."
     }
    ],
    "feedback": "Nuclear store of the fuel → thermal store of the core and water (the fast fission products heat it) → kinetic store of the turbine → electrical (generator).",
@@ -14325,7 +14488,7 @@
     {
      "t": "It splits and the fuel loses mass.",
      "ok": false,
-     "why": "It transfers kinetic energy to the atoms, heating the fuel."
+     "why": "Fission products don't split again when they hit atoms. They slow down, giving kinetic energy to the atoms, so the fuel heats up."
     }
    ],
    "feedback": "Fast products share their kinetic energy with nearby atoms, so the fuel heats up.",
@@ -14646,7 +14809,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "They have too many neutrons.",
+      "t": "They are unstable nuclei.",
       "ok": true,
       "why": "",
       "sup": "Yes"
@@ -14671,7 +14834,7 @@
      }
     ]
    },
-   "feedback": "The daughter nuclei have too many neutrons, so they are unstable and radioactive.",
+   "feedback": "Fission products are unstable, so they decay: this is why spent fuel is dangerous.",
    "key_terms": [
     "daughter nuclei",
     "radioactive"
@@ -14820,7 +14983,7 @@
      "answer": 89
     }
    ],
-   "feedback": "Top numbers: 235 + 1 = 236. Take off the first nucleus and the neutrons: what's left is the other nucleus.",
+   "feedback": "Mass numbers: 235 + 1 = 236. Take off the first nucleus and the neutrons: what's left is the other nucleus.",
    "key_terms": [
     "fission",
     "daughter nuclei"
@@ -14850,7 +15013,15 @@
     "neutron",
     "2 or 3 neutrons",
     "two or three neutrons",
-    "free neutrons"
+    "free neutrons",
+    "2 neutrons",
+    "3 neutrons",
+    "two neutrons",
+    "three neutrons",
+    "2 3 neutrons",
+    "fast neutrons",
+    "neutrons and gamma rays",
+    "neutrons and gamma"
    ],
    "reject": [
     "protons",
@@ -14867,7 +15038,12 @@
      "neutrons",
      "Neutrons",
      "2 or 3 neutrons",
-     "nuetrons"
+     "nuetrons",
+     "2 neutrons",
+     "three neutrons",
+     "two neutrons",
+     "3 neutrons",
+     "2-3 neutrons"
     ],
     "wrong": [
      "protons",
@@ -15051,34 +15227,34 @@
    "star": "S57",
    "spec": "P7.19",
    "type": "mcq",
-   "level": 3,
-   "stem": "Daughter nuclei from fission are radioactive. Which radiation do they usually give out?",
+   "level": 2,
+   "stem": "Used fuel rods taken out of a nuclear reactor are very dangerous. Why?",
    "options": [
     {
-     "t": "Beta",
+     "t": "They contain radioactive daughter nuclei.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Alpha",
+     "t": "They contain uranium that is still burning.",
      "ok": false,
-     "why": "Alpha comes mostly from very heavy nuclei. Neutron-rich nuclei decay by beta."
+     "why": "Uranium isn't burned. Fission has filled the rods with daughter nuclei, and these are radioactive."
     },
     {
-     "t": "Protons",
+     "t": "They contain neutrons trapped in the metal.",
      "ok": false,
-     "why": "Neutron-rich nuclei turn a neutron into a proton: beta decay."
+     "why": "Neutrons from fission don't stay trapped. The danger is the daughter nuclei, which are radioactive."
     },
     {
-     "t": "None at all",
+     "t": "They contain helium made by fusion.",
      "ok": false,
-     "why": "They are radioactive, so they do decay."
+     "why": "There is no fusion in a reactor. Fission makes daughter nuclei, and these are radioactive."
     }
    ],
-   "feedback": "In beta decay a neutron turns into a proton, which suits nuclei with too many neutrons.",
+   "feedback": "Fission of uranium-235 produces two radioactive daughter nuclei, so used fuel is highly radioactive and must be stored safely for a long time.",
    "key_terms": [
     "daughter nuclei",
-    "beta decay"
+    "radioactive waste"
    ],
    "use": [
     "check",
@@ -15212,22 +15388,22 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Total mass number before = 235 + 1",
+      "t": "Total mass number before = 235 + 1 = 236",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Total mass number before = 235 + 0",
+      "t": "Total mass number before = 235 + 0 = 235",
       "ok": false,
       "why": "0 is the neutron's atomic number. Its mass number is 1."
      },
      {
-      "t": "Total mass number before = 235 + 92",
+      "t": "Total mass number before = 235 + 92 = 327",
       "ok": false,
       "why": "92 is uranium's atomic number. Its protons are already counted in 235."
      },
      {
-      "t": "Total mass number before = 235 − 92",
+      "t": "Total mass number before = 235 − 92 = 143",
       "ok": false,
       "why": "That is the number of neutrons in U-235. You need the total mass number before: 235 + 1."
      }
@@ -15271,17 +15447,17 @@
      {
       "t": "The daughter nuclei are radioactive, but only while they are moving fast.",
       "ok": false,
-      "why": "Their speed doesn't matter. They stay radioactive because they have too many neutrons."
+      "why": "Their speed doesn't matter. The daughter nuclei are unstable, so they stay radioactive and decay later."
      },
      {
       "t": "The daughter nuclei are stable, because they are smaller than uranium.",
       "ok": false,
-      "why": "Smaller doesn't mean stable. These daughter nuclei have too many neutrons, so they decay."
+      "why": "Smaller doesn't mean stable. These daughter nuclei are unstable, so they give out radiation as they decay."
      },
      {
       "t": "The daughter nuclei are stable, because the energy has already been released.",
       "ok": false,
-      "why": "The energy of fission doesn't make the products stable. They have too many neutrons and decay later."
+      "why": "Releasing the fission energy doesn't make the products stable. The daughter nuclei are unstable and decay later."
      }
     ]
    },
@@ -15908,9 +16084,9 @@
      "why": "Nothing is burned. Control rods absorb spare neutrons."
     },
     {
-     "t": "The moderator absorbs all the neutrons.",
+     "t": "The moderator slows all the neutrons down.",
      "ok": false,
-     "why": "The moderator slows neutrons; that makes fission more likely."
+     "why": "Slowing neutrons makes fission more likely, not less. Control rods absorb the spare neutrons."
     },
     {
      "t": "The neutrons there have a positive charge.",
@@ -16135,9 +16311,9 @@
        "why": ""
       },
       {
-       "t": "Pull the control rods further out",
+       "t": "Add more fuel rods to the core",
        "ok": false,
-       "why": "Pulling them out means fewer neutrons are absorbed, so the rate rises."
+       "why": "More fuel means more U-235 nuclei to split, so the rate would rise."
       },
       {
        "t": "Leave the control rods where they are",
@@ -16155,9 +16331,9 @@
        "why": ""
       },
       {
-       "t": "Absorb fewer neutrons",
+       "t": "Give out fewer neutrons",
        "ok": false,
-       "why": "Fewer absorbed means more neutrons cause fission, so the rate would rise."
+       "why": "Control rods don't give out neutrons at all. They absorb them."
       },
       {
        "t": "Slow neutrons down",
@@ -16193,7 +16369,7 @@
     {
      "t": "Fast neutrons would melt the fuel rods.",
      "ok": false,
-     "why": "Speed matters because slow neutrons are absorbed more easily."
+     "why": "The neutrons' speed doesn't melt the fuel; the heat comes from the fission products. Neutrons are slowed so that U-235 nuclei absorb them."
     },
     {
      "t": "Slow neutrons release more energy each.",
@@ -16203,7 +16379,7 @@
     {
      "t": "Fast neutrons would get past the control rods.",
      "ok": false,
-     "why": "The point is that slow neutrons cause fission more easily."
+     "why": "Control rods are there to absorb spare neutrons, not to be got past. Neutrons are slowed so that U-235 nuclei absorb them and split."
     }
    ],
    "feedback": "The moderator slows neutrons so U-235 nuclei can absorb them and split.",
@@ -16228,7 +16404,12 @@
    "accept": [
     "moderator",
     "the moderator",
-    "graphite moderator"
+    "graphite moderator",
+    "water moderator",
+    "heavy water moderator",
+    "moderators",
+    "moderator graphite",
+    "moderator water"
    ],
    "reject": [
     "control rods",
@@ -16242,7 +16423,10 @@
     "right": [
      "Moderator",
      "moderater",
-     "modarator"
+     "modarator",
+     "water moderator",
+     "heavy water moderator",
+     "moderator (graphite)"
     ],
     "wrong": [
      "control rods",
@@ -16282,7 +16466,16 @@
     "control rods",
     "control rod",
     "boron rods",
-    "boron control rods"
+    "boron control rods",
+    "cadmium rods",
+    "cadmium control rods",
+    "boron steel rods",
+    "boron rod",
+    "cadmium rod",
+    "control rods boron",
+    "control rods cadmium",
+    "control rods of boron",
+    "control rods made of boron"
    ],
    "reject": [
     "moderator",
@@ -16295,7 +16488,11 @@
     "right": [
      "Control rods",
      "control rod",
-     "controll rods"
+     "controll rods",
+     "cadmium rods",
+     "cadmium control rods",
+     "boron steel rods",
+     "control rods (boron)"
     ],
     "wrong": [
      "moderator",
@@ -16404,19 +16601,19 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Fewer neutrons are absorbed by the rods.",
+      "t": "The rods absorb fewer neutrons, so more cause fission.",
       "ok": true,
       "why": "",
       "sup": "It increases"
      },
      {
-      "t": "The rods give out more neutrons, so more cause fission.",
+      "t": "The rods give out more neutrons, so the rate goes up.",
       "ok": false,
       "why": "Control rods never give out neutrons. They absorb them.",
       "sup": "It increases"
      },
      {
-      "t": "The rods slow fewer neutrons down, so fewer cause fission.",
+      "t": "The rods slow down fewer neutrons, so the rate falls.",
       "ok": false,
       "why": "Slowing neutrons is the moderator's job. Control rods absorb neutrons.",
       "sup": "It decreases"
@@ -16941,7 +17138,7 @@
     {
      "t": "The neutrons would slow down more.",
      "ok": false,
-     "why": "Control rods absorb neutrons; they don't speed them up. The moderator slows them."
+     "why": "Control rods don't slow neutrons; the moderator does. Without rods, fewer neutrons are absorbed, so more cause fission."
     },
     {
      "t": "The moderator would absorb the neutrons.",
@@ -17168,9 +17365,9 @@
       "why": "More U-235 means more fissions, not fewer."
      },
      {
-      "t": "So more moderator is put into the core.",
+      "t": "So more moderator is lowered into the core.",
       "ok": false,
-      "why": "The moderator slows neutrons so U-235 absorbs them, which helps fission."
+      "why": "The moderator slows neutrons so U-235 absorbs them, which helps fission. Control rods are what absorb neutrons."
      },
      {
       "t": "So the control rods are pulled out halfway.",
@@ -17234,33 +17431,33 @@
    "spec": "P7.22",
    "type": "mcq",
    "level": 2,
-   "stem": "Why is the concrete shielding around a reactor several metres thick?",
+   "stem": "A reactor is shut down with its control rods fully in. Why is its thick shielding still needed?",
    "options": [
     {
-     "t": "Gamma rays and neutrons get through a lot of material.",
+     "t": "The daughter nuclei in the fuel are still decaying.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Alpha and beta particles get through a lot of material.",
+     "t": "The chain reaction carries on at the same rate.",
      "ok": false,
-     "why": "Alpha is stopped by paper and beta by a few mm of aluminium."
+     "why": "With the rods fully in, the chain reaction stops. But the daughter nuclei in the fuel are radioactive and keep decaying."
     },
     {
-     "t": "Gamma rays and alpha particles get through a lot of material.",
+     "t": "Fission keeps going without any more neutrons.",
      "ok": false,
-     "why": "Gamma does, but alpha is stopped by paper. It's gamma and neutrons that need thick shielding."
+     "why": "Each fission needs a neutron to start it. The radiation now comes from the radioactive daughter nuclei."
     },
     {
-     "t": "Heat from the core could crack thinner concrete walls.",
+     "t": "The control rods now give out the radiation.",
      "ok": false,
-     "why": "The shielding is there to absorb radiation."
+     "why": "Control rods absorb neutrons; they are not the source. The radioactive daughter nuclei in the fuel keep decaying."
     }
    ],
-   "feedback": "Gamma and neutrons get through a lot of material, so the shielding must be thick.",
+   "feedback": "Shutting down stops the chain reaction, but the used fuel is full of radioactive daughter nuclei that keep decaying and giving out gamma rays. The shielding is still needed to absorb that radiation.",
    "key_terms": [
     "shielding",
-    "gamma"
+    "daughter nuclei"
    ],
    "use": [
     "check",
@@ -17476,14 +17673,14 @@
      "why": ""
     },
     {
-     "t": "The chain reaction would stop at once.",
+     "t": "People nearby would be safe, as the core is sealed.",
      "ok": false,
-     "why": "Shielding doesn't control fission. It protects people."
+     "why": "Gamma rays and neutrons pass through the core's walls. Thick shielding is what absorbs them."
     },
     {
-     "t": "The fuel would run out much faster.",
+     "t": "People nearby would be safe, as air absorbs it all.",
      "ok": false,
-     "why": "Shielding doesn't change the fuel use. It protects people."
+     "why": "Air stops alpha, but gamma rays and neutrons travel a long way through air."
     },
     {
      "t": "People nearby would become radioactive.",
@@ -17660,7 +17857,9 @@
    "answer_hint": "One word",
    "accept": [
     "fusion",
-    "nuclear fusion"
+    "nuclear fusion",
+    "fusing",
+    "nuclear fusing"
    ],
    "reject": [
     "fission",
@@ -17670,7 +17869,9 @@
     "right": [
      "Fusion",
      "nuclear fusion",
-     "fuson"
+     "fuson",
+     "fusing",
+     "nuclear fusing"
     ],
     "wrong": [
      "fission",
@@ -17779,7 +17980,7 @@
      {
       "t": "In fusion, two small elements join together.",
       "ok": false,
-      "why": "An element is a kind of atom, not a particle. Say nuclei: it is the nuclei that join."
+      "why": "An element is a substance, not a particle. In fusion it is the nuclei that join."
      }
     ]
    },
@@ -18186,9 +18387,9 @@
      "why": ""
     },
     {
-     "t": "Energy as kinetic energy",
+     "t": "Fast-moving product nuclei",
      "ok": false,
-     "why": "Both fission and fusion release energy, much of it as kinetic energy of the products."
+     "why": "Both fission and fusion products fly apart fast, carrying kinetic energy."
     },
     {
      "t": "Larger, heavier nuclei",
@@ -18302,9 +18503,9 @@
       "why": "Fusion joins small nuclei, such as hydrogen. Large nuclei split in fission."
      },
      {
-      "t": "Fusion joins gas molecules together.",
+      "t": "Fusion splits large nuclei apart.",
       "ok": false,
-      "why": "Joining molecules is chemistry. Fusion joins small nuclei."
+      "why": "That is fission, as in the first line. Fusion joins small nuclei together."
      },
      {
       "t": "Fusion joins a nucleus and a neutron.",
@@ -18437,7 +18638,17 @@
    "answer_hint": "One or two words",
    "accept": [
     "energy",
-    "kinetic energy"
+    "kinetic energy",
+    "a lot of energy",
+    "lots of energy",
+    "large amount of energy",
+    "a large amount of energy",
+    "huge amount of energy",
+    "lots of kinetic energy",
+    "nuclear energy",
+    "energy and neutrons",
+    "energy and a neutron",
+    "some energy"
    ],
    "reject": [
     "neutrons",
@@ -18452,7 +18663,12 @@
      "energy",
      "Energy",
      "enrgy",
-     "kinetic energy"
+     "kinetic energy",
+     "a lot of energy",
+     "lots of energy",
+     "large amount of energy",
+     "nuclear energy",
+     "energy and neutrons"
     ],
     "wrong": [
      "electrons",
@@ -18957,7 +19173,11 @@
    "accept": [
     "fusion",
     "nuclear fusion",
-    "hydrogen fusion"
+    "hydrogen fusion",
+    "fusion of hydrogen",
+    "fusion of hydrogen nuclei",
+    "nuclear fusion of hydrogen",
+    "fusion of hydrogen into helium"
    ],
    "reject": [
     "fission",
@@ -18968,7 +19188,9 @@
     "right": [
      "Fusion",
      "nuclear fusion",
-     "fuson"
+     "fuson",
+     "fusion of hydrogen",
+     "fusion of hydrogen nuclei"
     ],
     "wrong": [
      "fission",
@@ -19074,7 +19296,7 @@
    "stem": "Why is fusion not yet used to generate electricity on Earth?",
    "options": [
     {
-     "t": "The temperature and pressure needed are very hard to reach.",
+     "t": "The conditions it needs are hard to reach.",
      "ok": true,
      "why": ""
     },
@@ -19308,29 +19530,49 @@
    "id": "S59-37",
    "star": "S59",
    "spec": "P7.25",
-   "type": "mcq",
+   "type": "columns",
    "level": 2,
-   "stem": "Which statement about the Sun and today's nuclear power stations is correct?",
-   "options": [
+   "stem": "What releases the energy in each of these? Choose one answer in each column.",
+   "columns": [
     {
-     "t": "The Sun uses fusion; power stations use fission.",
-     "ok": true,
-     "why": ""
+     "q": "The Sun",
+     "options": [
+      {
+       "t": "Fusion",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Fission",
+       "ok": false,
+       "why": "The Sun joins hydrogen nuclei: fusion. Fission is used in today's power stations."
+      },
+      {
+       "t": "Burning",
+       "ok": false,
+       "why": "Nothing burns in the Sun. It is powered by fusion."
+      }
+     ]
     },
     {
-     "t": "The Sun and power stations both use fission.",
-     "ok": false,
-     "why": "The Sun is powered by fusion. Only the power stations use fission."
-    },
-    {
-     "t": "The Sun and power stations both use fusion.",
-     "ok": false,
-     "why": "The Sun uses fusion, but today's power stations use fission. Fusion power is still being developed."
-    },
-    {
-     "t": "The Sun uses burning; power stations use fission.",
-     "ok": false,
-     "why": "Nothing burns in the Sun. It is powered by fusion."
+     "q": "Today's nuclear power stations",
+     "options": [
+      {
+       "t": "Fission",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Fusion",
+       "ok": false,
+       "why": "Fusion power is still being developed. Today's power stations split uranium-235: fission."
+      },
+      {
+       "t": "Burning",
+       "ok": false,
+       "why": "Uranium isn't burned. Its nuclei split: fission."
+      }
+     ]
     }
    ],
    "feedback": "Stars, including the Sun, are powered by fusion of hydrogen into helium. Today's nuclear power stations use fission of uranium-235.",
@@ -19556,19 +19798,19 @@
       "why": ""
      },
      {
-      "t": "Charges of the same sign don't affect each other.",
+      "t": "Unlike charges push each other away.",
       "ok": false,
-      "why": "Charges of the same sign push each other away: they repel."
+      "why": "Unlike charges attract. It is like charges (both positive here) that push each other away."
      },
      {
-      "t": "Neutral nuclei attract each other.",
+      "t": "Like charges repel each other only when hot.",
       "ok": false,
-      "why": "The nuclei are positive, not neutral, and like charges repel."
+      "why": "Like charges repel at any temperature. Heating just gives the nuclei enough energy to get close despite the repulsion."
      },
      {
-      "t": "Positive charges cancel out.",
+      "t": "Like charges cancel each other out.",
       "ok": false,
-      "why": "Charges don't cancel; like charges repel."
+      "why": "Charges don't cancel out. Two positive nuclei push each other apart."
      }
     ]
    },
@@ -19647,15 +19889,48 @@
     "electrical force",
     "electrostatic",
     "coulomb repulsion",
-    "electrostatic repulsive force"
+    "electrostatic repulsive force",
+    "electrostatic forces of repulsion",
+    "electrostatic force of repulsion",
+    "electrostatic repulsion of protons",
+    "electrostatic repulsion between protons",
+    "electrostatic repulsion between nuclei",
+    "electrostatic repulsion between the nuclei",
+    "electrostatic repulsion of the protons",
+    "electrostatic repulsion of nuclei",
+    "coulomb force",
+    "coulomb forces",
+    "protons repel",
+    "the protons repel",
+    "they repel",
+    "they repel each other",
+    "nuclei repel",
+    "the nuclei repel",
+    "repulsion of positive charges",
+    "repulsion between positive charges",
+    "positive charges repel",
+    "positive charges repelling",
+    "repulsion between nuclei",
+    "repulsion between protons",
+    "repulsion of protons",
+    "positive charges",
+    "their positive charges",
+    "like charges",
+    "both positive",
+    "they are both positive",
+    "positive charge",
+    "electrostatic repulsion of positive charges",
+    "force of repulsion",
+    "forces of repulsion",
+    "repelling"
    ],
    "reject": [
     "gravity",
     "attraction",
     "strong force",
     "magnetism",
-    "positive charges",
-    "like charges"
+    "electrostatic attraction",
+    "nuclear force"
    ],
    "tests": {
     "right": [
@@ -19665,15 +19940,23 @@
      "electrostatic repulshun",
      "repulsive force",
      "electric force",
-     "electrostatic"
+     "electrostatic",
+     "electrostatic forces of repulsion",
+     "electrostatic repulsion of protons",
+     "Coulomb force",
+     "protons repel",
+     "they repel",
+     "positive charges",
+     "repulsion of positive charges",
+     "positive charges repel"
     ],
     "wrong": [
      "gravity",
      "attraction",
      "strong force",
      "magnetism",
-     "positive charges",
-     "like charges"
+     "electrostatic attraction",
+     "nuclear force"
     ]
    },
    "feedback": "Both nuclei are positive, so electrostatic repulsion pushes them apart. They need a high temperature to get close enough.",
@@ -19685,8 +19968,9 @@
     "gravity": "Gravity pulls things together. The push apart is electrostatic repulsion.",
     "attraction": "Both nuclei are positive, so they repel.",
     "magnetism": "It's an electric force: like charges repel.",
-    "positive charges": "Name the force: the positive charges repel, so it is electrostatic repulsion.",
-    "like charges": "Name the force: like charges repel, so it is electrostatic repulsion."
+    "electrostatic attraction": "Both nuclei are positive, so the electrostatic force between them is repulsion, not attraction.",
+    "strong force": "What pushes them apart is electrostatic repulsion: both nuclei are positive.",
+    "nuclear force": "What pushes them apart is electrostatic repulsion: both nuclei are positive."
    },
    "use": [
     "check",
@@ -19767,7 +20051,7 @@
      "q": "Pressure",
      "options": [
       {
-       "t": "Very high",
+       "t": "Much higher than air",
        "ok": true,
        "why": ""
       },
@@ -20056,17 +20340,17 @@
      "why": ""
     },
     {
-     "t": "Slowing the nuclei with a moderator",
+     "t": "Passing the fuel through a moderator",
      "ok": false,
-     "why": "A moderator slows neutrons for fission. Fusion needs nuclei moving very fast."
+     "why": "A moderator slows neutrons in a fission reactor. Fusion needs nuclei moving very fast."
     },
     {
-     "t": "Absorbing neutrons with control rods",
+     "t": "Surrounding the fuel with control rods",
      "ok": false,
-     "why": "Control rods control fission reactors. They don't help nuclei fuse."
+     "why": "Control rods absorb neutrons in fission reactors. They don't help nuclei fuse."
     },
     {
-     "t": "Using uranium-235 as the fuel",
+     "t": "Swapping the fuel for uranium-235",
      "ok": false,
      "why": "Uranium-235 is fission fuel. Fusion joins light nuclei such as hydrogen."
     }

@@ -79,6 +79,8 @@
     "atomic number", "proton number", "nucleon number", "becquerel", "gray", "sievert", "hertz", "decay", "radiation", "ionising",
     "irradiation", "contamination", "moderator", "control rod", "shielding", "shell", "shells", "orbit", "orbits", "energy level",
     "energy levels", "background", "geiger", "film", "atomic mass", "nucleus", "element", "elements", "electrons", "neutrons", "protons"];
+  // Real words that are one letter from an answer but never a slip for it (off-course words, so not used to block "Did you mean?").
+  var NOT_A_SLIP = CONFUSABLE.concat(["neutrino", "neutrinos", "isotone", "isotones", "positron", "positrons", "photons", "nucleons"]);
   function soundSuggest(item, answer) {
     if (item.soundalike === false) return null;
     var k = phraseKey(answer);
@@ -99,7 +101,7 @@
     if (rej && rej.exact) return { ok: false, rejected: rej.to, why: rw(rej) };
     if (acc && acc.exact) return { ok: true, matched: acc.to };
     if (rej) return { ok: false, rejected: rej.to, why: rw(rej) };
-    if (acc && CONFUSABLE.indexOf(a) >= 0) return { ok: false };   // a real physics word (e.g. "radiation") is never a slip for another ("irradiation")
+    if (acc && NOT_A_SLIP.indexOf(a) >= 0) return { ok: false };   // a real physics word (e.g. "radiation") is never a slip for another ("irradiation")
     if (acc) return { ok: true, matched: acc.to, slip: true };
     var sug = soundSuggest(item, answer);
     if (sug) return { ok: false, suggest: sug };
@@ -242,7 +244,7 @@
   // Stop early after 2 wrong of the first 2.
   function shouldStop(results) { return results.length === 2 && !results[0] && !results[1]; }
 
-  var api = { soundKey: soundKey, phraseKey: phraseKey, soundSuggest: soundSuggest, CONFUSABLE: CONFUSABLE, fill: fill, variantOf: variantOf, normText: normText, lev: lev, markTyped: markTyped,
+  var api = { soundKey: soundKey, phraseKey: phraseKey, soundSuggest: soundSuggest, CONFUSABLE: CONFUSABLE, NOT_A_SLIP: NOT_A_SLIP, fill: fill, variantOf: variantOf, normText: normText, lev: lev, markTyped: markTyped,
               parseNumber: parseNumber, sigFigs: sigFigs, markNumeric: markNumeric, markItem: markItem,
               buildCheck: buildCheck, shuffle: shuffle, shouldStop: shouldStop };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LKMark = api;
