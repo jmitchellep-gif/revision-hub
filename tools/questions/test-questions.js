@@ -63,6 +63,19 @@ for (const f of files) {
         M.markItem(it, 0, [k1, k2]).ok ? pass++ : bad(it.id, "key");
         M.markItem(it, 0, [k1, (k2 + 1) % it.tier2.options.length]).ok ? bad(it.id, "tier 2 wrong marked right") : pass++;
       }
+      if (it.type === "columns") {
+        const key = it.columns.map(c => c.options.findIndex(o => o.ok));
+        M.markItem(it, 0, key).ok ? pass++ : bad(it.id, "key");
+        it.columns.forEach((c, k) => { const r = key.slice(); r[k] = (r[k] + 1) % c.options.length; M.markItem(it, 0, r).ok ? bad(it.id, "one column wrong marked right") : pass++; });
+      }
+      if (it.type === "nuclide") it.variants.forEach((v, vi) => {
+        M.markItem(it, vi, { A: String(v.answer.A), Z: String(v.answer.Z) }).ok ? pass++ : bad(it.id, "key " + vi);
+        const sw = M.markItem(it, vi, { A: String(v.answer.Z), Z: String(v.answer.A) });
+        !sw.ok && sw.why.length ? pass++ : bad(it.id, "swap not caught " + vi);
+        const nn = M.markItem(it, vi, { A: String(v.N), Z: String(v.answer.Z) });
+        !nn.ok && nn.why.length ? pass++ : bad(it.id, "neutrons on top not caught " + vi);
+        !M.markItem(it, vi, { A: "", Z: "" }).ok ? pass++ : bad(it.id, "blank");
+      });
       if (it.type === "spot") {
         const k = it.fix.options.findIndex(o => o.ok);
         M.markItem(it, 0, { line: it.wrong, fix: k }).ok ? pass++ : bad(it.id, "key");
@@ -73,6 +86,65 @@ for (const f of files) {
         if (/\{\w+\}/.test(M.fill(txt, v))) bad(it.id, "unfilled placeholder");
         if (it.options) { const ts = it.options.map(o => M.fill(o.t, v)); if (new Set(ts).size !== ts.length) bad(it.id, "duplicate options in a variant"); }
       });
+    }
+  }
+}
+// ---------- clue checks: can a student find the answer from the pattern of the options? ----------
+const STOP = new Set("a an the of to in is it its and or but for on at by with as are be that this than then so has have each one all no not".split(" "));
+const words = t => String(t).toLowerCase().replace(/\[\[(\w+)\|(\w+)\|(\w+)\]\]/g, " $1 $2 $3 ").replace(/[^a-z0-9.\/+−-]+/g, " ").split(" ").filter(w => w && !STOP.has(w));
+function clueCheck(id, opts, v) {
+  const texts = opts.map(o => M.fill(o.t, v)), ok = opts.map(o => o.ok), n = texts.length, W = texts.map(t => new Set(words(t)));
+  if (n < 3) return;
+  const right = ok.map((b, i) => b ? i : -1).filter(i => i >= 0);
+  // 1. longest option is the answer
+  const len = texts.map(t => t.replace(/\[\[|\]\]|\|/g, "").length), sorted = len.slice().sort((a, b) => b - a);
+  right.forEach(i => { if (len[i] === sorted[0] && len[i] > sorted[1] * 1.15 && ok.filter(Boolean).length === 1) bad(id, `clue: answer is clearly the longest option ("${texts[i]}")`); });
+  // 2. answer shares the most words with the other options (the "middle" option)
+  const shared = W.map((w, i) => W.reduce((s, x, j) => j === i ? s : s + [...w].filter(t => x.has(t)).length, 0));
+  const top = Math.max(...shared);
+  if (shared.filter(x => x === top).length === 1 && right.includes(shared.indexOf(top)) && top > 0) bad(id, `clue: answer shares the most words with the others ("${texts[shared.indexOf(top)]}")`);
+  // 3. answer has a near-twin and no other option does
+  const twin = W.map((w, i) => W.some((x, j) => j !== i && [...w].filter(t => x.has(t)).length / new Set([...w, ...x]).size >= 0.6));
+  const twins = twin.map((b, i) => b ? i : -1).filter(i => i >= 0);
+  if (twins.length === 2 && right.length === 1 && twins.includes(right[0])) bad(id, `clue: answer and one other option are near-twins, so it is a 50-50 ("${texts[twins[0]]}" / "${texts[twins[1]]}")`);
+  // 4. for choose-two: the right pair is the only pair with something in common (same symbol or same number)
+  if (right.length === 2) {
+    const common = (a, b) => [...W[a]].filter(t => W[b].has(t)).length;
+    const pairs = []; for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (common(a, b) > 0) pairs.push([a, b]);
+    if (pairs.length === 1 && pairs[0][0] === right[0] && pairs[0][1] === right[1]) bad(id, "clue: the right pair is the only pair with anything in common");
+    const sym = texts.map(t => (t.match(/\|(\w+)\]\]/) || [])[1]);
+    if (sym[right[0]] && sym[right[0]] === sym[right[1]] && sym.filter(x => x === sym[right[0]]).length === 2) bad(id, "clue: the right pair share an element symbol");
+  }
+}
+for (const f of files) {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/questions", f), "utf8"));
+  for (const it of data.items) {
+    const vs = it.variants && !["numeric", "nuclide"].includes(it.type) ? it.variants : [{}];
+    vs.forEach((v, vi) => {
+      const sets = [];
+      if (it.options) sets.push(it.options);
+      if (it.columns) it.columns.forEach(c => sets.push(c.options));
+      if (it.tier1) sets.push(it.tier1.options, it.tier2.options);
+      if (it.fix) sets.push(it.fix.options);
+      const before = fail;
+      sets.forEach(o => clueCheck(it.id + (vs.length > 1 ? "#" + vi : ""), o, v));
+      if (fail === before) pass++;
+    });
+  }
+}
+// Star check builder: right length, one family each, every spec point covered
+for (const f of files) {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/questions", f), "utf8"));
+  for (const star of Object.keys(data.stars)) {
+    const specs = data.stars[star].spec;
+    if (!data.items.some(i => i.star === star)) continue;
+    for (let r = 0; r < 200; r++) {
+      const c = M.buildCheck(data.items, star, specs, {});
+      const fam = c.map(q => q.item.id.replace(/[abc]$/, ""));
+      const okLen = c.length === Math.max(4, Math.min(6, specs.length));
+      const okFam = new Set(fam).size === fam.length;
+      const okSpec = specs.every(s => c.some(q => q.item.spec === s));
+      okLen && okFam && okSpec ? pass++ : bad("buildCheck " + star, `len ${c.length} fam ${okFam} spec ${okSpec}`);
     }
   }
 }

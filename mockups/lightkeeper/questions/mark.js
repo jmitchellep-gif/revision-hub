@@ -130,6 +130,27 @@
     var a = item.tier1.options[resp[0]], b = item.tier2.options[resp[1]];
     return { ok: !!(a && a.ok && b && b.ok), tier1: !!(a && a.ok), tier2: !!(b && b.ok), why: [a && a.why, b && b.why].filter(Boolean) };
   }
+  // Two columns (e.g. what it contains | its charge): one pick per column, all must be right.
+  function markColumns(item, resp) {
+    resp = resp || [];
+    var parts = item.columns.map(function (c, k) { var o = c.options[resp[k]]; return { ok: !!(o && o.ok), why: o && !o.ok ? o.why : null }; });
+    return { ok: parts.every(function (p) { return p.ok; }), parts: parts, why: parts.map(function (p) { return p.why; }).filter(Boolean) };
+  }
+  // Complete a nuclide symbol: top (mass number) and bottom (atomic number) typed as whole numbers.
+  function markNuclide(item, vi, resp) {
+    var v = variantOf(item, vi), want = v.answer; resp = resp || {};
+    var A = String(resp.A == null ? "" : resp.A).trim(), Z = String(resp.Z == null ? "" : resp.Z).trim();
+    var a = /^\d+$/.test(A) ? +A : NaN, z = /^\d+$/.test(Z) ? +Z : NaN;
+    var res = { ok: a === want.A && z === want.Z, answer: want, why: [] };
+    if (!res.ok && item.errors) {
+      if (a === want.Z && z === want.A) res.why.push(item.errors.swap);
+      else {
+        if (a === v.N) res.why.push(item.errors["A=N"]);
+        if (z === v.N) res.why.push(item.errors["Z=N"]);
+      }
+    }
+    return res;
+  }
   function markSpot(item, resp) {
     resp = resp || {};
     var lineOk = resp.line === item.wrong;
@@ -145,6 +166,8 @@
       case "typed": return markTyped(item, resp);
       case "numeric": return markNumeric(item, vi, resp);
       case "spot": return markSpot(item, resp);
+      case "columns": return markColumns(item, resp);
+      case "nuclide": return markNuclide(item, vi, resp);
     }
     throw new Error("Unknown item type " + item.type);
   }
@@ -161,10 +184,15 @@
       if (!fresh.length) fresh = pool.filter(function (it) { return it.star === star && it.spec === s; });
       bySpec[s] = shuffle(fresh.slice(), rnd);
     });
-    var out = [], k = 0, guard = 0;
-    while (out.length < len && guard++ < 100) {
-      var s = specs[k++ % specs.length], it = bySpec[s].shift();
-      if (it) out.push({ item: it, variant: Math.floor(rnd() * 1000) });
+    // Never two versions of the same question (S51-03a and S51-03c) in one check.
+    // opts.level (1-3) prefers that difficulty first, then the nearest.
+    var out = [], used = {}, k = 0, guard = 0;
+    var fam = function (it) { return it.id.replace(/[abc]$/, ""); };
+    if (opts.level) specs.forEach(function (s) { bySpec[s].sort(function (a, b) { return Math.abs(a.level - opts.level) - Math.abs(b.level - opts.level); }); });
+    while (out.length < len && guard++ < 200) {
+      var s = specs[k++ % specs.length], list = bySpec[s], it = null;
+      while (list.length && !it) { var c = list.shift(); if (!used[fam(c)]) it = c; }
+      if (it) { used[fam(it)] = true; out.push({ item: it, variant: Math.floor(rnd() * 1000) }); }
     }
     return shuffle(out, rnd);
   }

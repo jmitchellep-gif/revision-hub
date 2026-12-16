@@ -34,3 +34,20 @@ All questions are original. Misconceptions come from the private exam analysis; 
 - Typed: case, spaces, punctuation and a leading the/a/an ignored. Letter slips allowed per word: 1 for 4-7 letters, 2 for 8+, none for short words or numbers. A not-accepted answer always wins over a slip match. The test script also checks that no rejected answer sits within a slip of an accepted one.
 - Numbers: accepted within 0.5% (so 3 s.f. or more is right); commas, `1.6 × 10^3`, `1.6e3` all read. Units marked only when the item asks; then number and unit must both be right.
 - Spot the error: right line and right correction.
+
+## Writing choice questions that can't be guessed from their pattern (John, 16 Dec)
+
+Students look for patterns before they think about physics. Every choice question follows these rules, and `test-questions.js` checks the ones a script can catch (marked *):
+
+- **Split two-feature questions into columns** (`type: "columns"`): for example what the nucleus contains on the left and its charge on the right. Each column is marked on its own, so 4 × 3 options make a 1 in 12 guess.
+- **Balance the features.** If the options are built from parts, each part appears equally often, so the answer is never the option that shares the most with the rest.*
+- **No twins.** The answer must not be one of only two near-identical options, which turns the question into a 50-50.*
+- **Same shape and length.** Every option uses the same sentence pattern; the answer is never clearly the longest.*
+- **No giveaway symbols.** Isotope questions use letters (Q, R, S) in place of element symbols, so a matching symbol can't give the pair away.* In "choose two", each option belongs to exactly one look-alike pair.
+- **Hide the count.** Where it fits, "Choose all that apply" instead of "Choose two".
+- **No opposite pairs** (one option saying the reverse of another), because one of the two must be true.
+- **Typed or numeric where it's natural** (e.g. complete a nuclide symbol by typing its two numbers).
+
+## Easier, medium and harder versions
+
+One idea can be asked at three levels. Each version is a **separate question** with its own ID and level (`S51-03a`, `S51-03b`, `S51-03c`), not one question with mixed numbers, so the level is always true and results stay meaningful per version. Templated numbers are split into bands (`band` says which), e.g. mass numbers up to 40, 41-99 and 100+; 2, 3 and 4+ half-lives. A Star check never uses two versions of the same question, and can prefer the level that suits the student's target grade.

@@ -116,7 +116,8 @@
   "sig_figs": "numbers marked right within 0.5% (3 s.f.) unless an item sets sf",
   "units": "unit shown after the box unless the item asks for it; then number and unit must both be right",
   "typed": "case, spaces, punctuation and 'the/a/an' ignored; 1 letter slip allowed in words of 4-7 letters, 2 in 8+; reject list checked first",
-  "mcq": "options shuffled each time; 'choose two' needs exactly both; two-tier needs both tiers right"
+  "mcq": "options shuffled each time; 'choose two' needs exactly both; two-tier and two-column items need every part right",
+  "nuclide": "student types the top and bottom numbers of the symbol; both must be exact"
  },
  "stars": {
   "S51": {
@@ -192,37 +193,107 @@
  },
  "items": [
   {
-   "id": "S51-01",
+   "id": "S51-01a",
    "star": "S51",
    "spec": "P7.2",
-   "type": "mcq",
+   "type": "multi",
+   "pick": "all",
    "level": 1,
-   "stem": "Which row describes the nucleus of an atom?",
+   "band": "what it contains",
+   "stem": "Which particles are found in the nucleus of an atom? Choose all that apply.",
    "options": [
     {
-     "t": "Protons and neutrons. Overall charge: positive",
+     "t": "Protons",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Protons and electrons. Overall charge: zero",
-     "ok": false,
-     "why": "Electrons are not in the nucleus. They are in shells around it."
+     "t": "Neutrons",
+     "ok": true,
+     "why": ""
     },
     {
-     "t": "Protons and neutrons. Overall charge: zero",
+     "t": "Electrons",
      "ok": false,
-     "why": "Neutrons have no charge but protons are positive, so the nucleus is positive."
+     "why": "Electrons are in shells around the nucleus, not in it."
     },
     {
-     "t": "Neutrons and electrons. Overall charge: negative",
+     "t": "Alpha particles",
      "ok": false,
-     "why": "Protons are always in the nucleus; electrons are outside it."
+     "why": "An alpha particle is made of 2 protons and 2 neutrons, but it only exists once it has been emitted."
     },
     {
-     "t": "Protons, neutrons and electrons. Overall charge: zero",
+     "t": "Beta particles",
      "ok": false,
-     "why": "It is the whole atom that is neutral. The nucleus on its own is positive."
+     "why": "A beta particle is an electron made when a nucleus decays. It is not sitting inside the nucleus."
+    }
+   ],
+   "feedback": "The nucleus contains protons and neutrons (together called nucleons). Electrons are in shells around it.",
+   "key_terms": [
+    "nucleus",
+    "proton",
+    "neutron",
+    "nucleon"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S51-01b",
+   "star": "S51",
+   "spec": "P7.2",
+   "type": "columns",
+   "level": 2,
+   "band": "contains + charge",
+   "stem": "Describe the nucleus of an atom. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "What it contains",
+     "options": [
+      {
+       "t": "Protons and neutrons",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Protons and electrons",
+       "ok": false,
+       "why": "Electrons are not in the nucleus. They are in shells around it."
+      },
+      {
+       "t": "Neutrons and electrons",
+       "ok": false,
+       "why": "Protons are always in the nucleus; electrons are outside it."
+      },
+      {
+       "t": "Protons, neutrons and electrons",
+       "ok": false,
+       "why": "Electrons are in shells around the nucleus, not in it."
+      }
+     ]
+    },
+    {
+     "q": "Its overall charge",
+     "options": [
+      {
+       "t": "Positive",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Negative",
+       "ok": false,
+       "why": "Nothing in the nucleus is negative: protons are positive and neutrons have no charge."
+      },
+      {
+       "t": "Zero",
+       "ok": false,
+       "why": "It is the whole atom that is neutral. The nucleus on its own is positive."
+      }
+     ]
     }
    ],
    "feedback": "The nucleus holds the protons (positive) and neutrons (no charge), so it is positive. Electrons are in shells around the nucleus.",
@@ -231,6 +302,75 @@
     "proton",
     "neutron",
     "electron"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S51-01c",
+   "star": "S51",
+   "spec": "P7.2",
+   "type": "numeric",
+   "level": 3,
+   "band": "use it with numbers",
+   "stem": "An atom has {p} protons, {n} neutrons and {e} electrons. What is the relative charge of its nucleus?",
+   "unit": {
+    "show": "(relative charge)"
+   },
+   "variants": [
+    {
+     "p": 11,
+     "n": 12,
+     "e": 11,
+     "answer": 11
+    },
+    {
+     "p": 6,
+     "n": 8,
+     "e": 6,
+     "answer": 6
+    },
+    {
+     "p": 17,
+     "n": 18,
+     "e": 18,
+     "answer": 17
+    },
+    {
+     "p": 8,
+     "n": 8,
+     "e": 10,
+     "answer": 8
+    },
+    {
+     "p": 26,
+     "n": 30,
+     "e": 23,
+     "answer": 26
+    },
+    {
+     "p": 3,
+     "n": 4,
+     "e": 2,
+     "answer": 3
+    }
+   ],
+   "feedback": "Only the protons in the nucleus carry charge: +1 each. Neutrons add nothing, and electrons are outside the nucleus.",
+   "tests": {
+    "wrong_from": [
+     "p-e",
+     "p+n",
+     "-e",
+     "p+n-e"
+    ]
+   },
+   "key_terms": [
+    "nucleus",
+    "relative charge",
+    "proton"
    ],
    "use": [
     "check",
@@ -253,17 +393,12 @@
      "why": ""
     },
     {
-     "t": "It is tiny compared with the size of the whole atom.",
+     "t": "It is far smaller across than the whole atom.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It takes up most of the atom's volume.",
-     "ok": false,
-     "why": "Most of an atom is empty space. The nucleus is about 100 000 times smaller across than the atom."
-    },
-    {
-     "t": "It contains the electrons.",
+     "t": "It contains the atom's electrons.",
      "ok": false,
      "why": "Electrons are in shells around the nucleus, not in it."
     },
@@ -271,6 +406,11 @@
      "t": "It has no overall charge.",
      "ok": false,
      "why": "Protons make the nucleus positive."
+    },
+    {
+     "t": "Its protons and neutrons have opposite charges.",
+     "ok": false,
+     "why": "Protons are positive; neutrons have no charge at all."
     }
    ],
    "feedback": "The nucleus is tiny but holds nearly all the mass, because protons and neutrons are each about 2000 times heavier than an electron.",
@@ -285,7 +425,7 @@
    "source": "original"
   },
   {
-   "id": "S51-03",
+   "id": "S51-03a",
    "star": "S51",
    "spec": "P7.2",
    "type": "numeric",
@@ -295,6 +435,36 @@
     "show": "neutrons"
    },
    "variants": [
+    {
+     "A": 7,
+     "Z": 3,
+     "X": "Li",
+     "answer": 4
+    },
+    {
+     "A": 16,
+     "Z": 8,
+     "X": "O",
+     "answer": 8
+    },
+    {
+     "A": 19,
+     "Z": 9,
+     "X": "F",
+     "answer": 10
+    },
+    {
+     "A": 27,
+     "Z": 13,
+     "X": "Al",
+     "answer": 14
+    },
+    {
+     "A": 32,
+     "Z": 15,
+     "X": "P",
+     "answer": 17
+    },
     {
      "A": 14,
      "Z": 6,
@@ -312,6 +482,43 @@
      "Z": 19,
      "X": "K",
      "answer": 21
+    }
+   ],
+   "feedback": "Neutrons = mass number (top) − atomic number (bottom).",
+   "tests": {
+    "wrong_from": [
+     "A+Z",
+     "Z",
+     "A"
+    ]
+   },
+   "key_terms": [
+    "mass number",
+    "atomic number"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "easier numbers"
+  },
+  {
+   "id": "S51-03b",
+   "star": "S51",
+   "spec": "P7.2",
+   "type": "numeric",
+   "level": 2,
+   "stem": "How many neutrons are in a nucleus of [[{A}|{Z}|{X}]]?",
+   "unit": {
+    "show": "neutrons"
+   },
+   "variants": [
+    {
+     "A": 56,
+     "Z": 26,
+     "X": "Fe",
+     "answer": 30
     },
     {
      "A": 60,
@@ -330,7 +537,38 @@
      "Z": 43,
      "X": "Tc",
      "answer": 56
-    },
+    }
+   ],
+   "feedback": "Neutrons = mass number (top) − atomic number (bottom).",
+   "tests": {
+    "wrong_from": [
+     "A+Z",
+     "Z",
+     "A"
+    ]
+   },
+   "key_terms": [
+    "mass number",
+    "atomic number"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "medium numbers"
+  },
+  {
+   "id": "S51-03c",
+   "star": "S51",
+   "spec": "P7.2",
+   "type": "numeric",
+   "level": 3,
+   "stem": "How many neutrons are in a nucleus of [[{A}|{Z}|{X}]]?",
+   "unit": {
+    "show": "neutrons"
+   },
+   "variants": [
     {
      "A": 131,
      "Z": 53,
@@ -384,7 +622,8 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "band": "harder numbers"
   },
   {
    "id": "S51-04",
@@ -397,6 +636,42 @@
     "show": "electrons"
    },
    "variants": [
+    {
+     "A": 7,
+     "Z": 3,
+     "X": "Li",
+     "answer": 3
+    },
+    {
+     "A": 16,
+     "Z": 8,
+     "X": "O",
+     "answer": 8
+    },
+    {
+     "A": 19,
+     "Z": 9,
+     "X": "F",
+     "answer": 9
+    },
+    {
+     "A": 27,
+     "Z": 13,
+     "X": "Al",
+     "answer": 13
+    },
+    {
+     "A": 32,
+     "Z": 15,
+     "X": "P",
+     "answer": 15
+    },
+    {
+     "A": 56,
+     "Z": 26,
+     "X": "Fe",
+     "answer": 26
+    },
     {
      "A": 14,
      "Z": 6,
@@ -534,34 +809,49 @@
    "id": "S51-06",
    "star": "S51",
    "spec": "P7.2",
-   "type": "mcq",
+   "type": "columns",
    "level": 1,
-   "stem": "Which row is correct for a neutron?",
-   "options": [
+   "stem": "Describe a neutron. Choose one answer in each column.",
+   "columns": [
     {
-     "t": "Relative mass 1, relative charge 0",
-     "ok": true,
-     "why": ""
+     "q": "Relative mass",
+     "options": [
+      {
+       "t": "1",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "0",
+       "ok": false,
+       "why": "A neutron has about the same mass as a proton: relative mass 1."
+      },
+      {
+       "t": "About 1/2000",
+       "ok": false,
+       "why": "That is the mass of an electron. Neutrons are about 2000 times heavier."
+      }
+     ]
     },
     {
-     "t": "Relative mass 0, relative charge 0",
-     "ok": false,
-     "why": "A neutron has about the same mass as a proton: relative mass 1."
-    },
-    {
-     "t": "Relative mass 1, relative charge +1",
-     "ok": false,
-     "why": "That is a proton."
-    },
-    {
-     "t": "Relative mass 1/2000, relative charge −1",
-     "ok": false,
-     "why": "That is an electron."
-    },
-    {
-     "t": "Relative mass 1/2000, relative charge 0",
-     "ok": false,
-     "why": "Neutrons are heavy, about the same mass as a proton."
+     "q": "Relative charge",
+     "options": [
+      {
+       "t": "0",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "+1",
+       "ok": false,
+       "why": "+1 is the charge of a proton."
+      },
+      {
+       "t": "−1",
+       "ok": false,
+       "why": "−1 is the charge of an electron."
+      }
+     ]
     }
    ],
    "feedback": "Proton: mass 1, charge +1. Neutron: mass 1, charge 0. Electron: mass about 1/2000, charge −1.",
@@ -645,72 +935,64 @@
    "source": "original"
   },
   {
-   "id": "S51-08",
+   "id": "S51-08a",
    "star": "S51",
    "spec": "P7.2",
-   "type": "mcq",
-   "level": 2,
-   "stem": "A nucleus has {Z} protons and {N} neutrons. Which symbol shows this nucleus?",
-   "options": [
-    {
-     "t": "[[{A}|{Z}|{X}]]",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "[[{N}|{Z}|{X}]]",
-     "ok": false,
-     "why": "The top number is the mass number: protons + neutrons, not just neutrons."
-    },
-    {
-     "t": "[[{Z}|{A}|{X}]]",
-     "ok": false,
-     "why": "The numbers are the wrong way round. Mass number goes on top, atomic number at the bottom."
-    },
-    {
-     "t": "[[{A}|{N}|{X}]]",
-     "ok": false,
-     "why": "The bottom number is the atomic number: the number of protons."
-    }
-   ],
+   "type": "nuclide",
+   "level": 1,
+   "stem": "A nucleus of {name} has {Z} protons and {N} neutrons. Complete its symbol.",
+   "symbol": "{X}",
    "variants": [
+    {
+     "Z": 3,
+     "N": 4,
+     "A": 7,
+     "X": "Li",
+     "name": "lithium",
+     "answer": {
+      "A": 7,
+      "Z": 3
+     }
+    },
     {
      "Z": 6,
      "N": 8,
      "A": 14,
-     "X": "C"
+     "X": "C",
+     "name": "carbon",
+     "answer": {
+      "A": 14,
+      "Z": 6
+     }
     },
     {
      "Z": 8,
      "N": 9,
      "A": 17,
-     "X": "O"
+     "X": "O",
+     "name": "oxygen",
+     "answer": {
+      "A": 17,
+      "Z": 8
+     }
     },
     {
      "Z": 11,
      "N": 13,
      "A": 24,
-     "X": "Na"
-    },
-    {
-     "Z": 17,
-     "N": 20,
-     "A": 37,
-     "X": "Cl"
-    },
-    {
-     "Z": 19,
-     "N": 21,
-     "A": 40,
-     "X": "K"
-    },
-    {
-     "Z": 26,
-     "N": 30,
-     "A": 56,
-     "X": "Fe"
+     "X": "Na",
+     "name": "sodium",
+     "answer": {
+      "A": 24,
+      "Z": 11
+     }
     }
    ],
+   "errors": {
+    "A=N": "The top number is the mass number: protons + neutrons, not just neutrons.",
+    "swap": "The numbers are the wrong way round. Mass number goes on top, atomic number at the bottom.",
+    "Z=N": "The bottom number is the atomic number: the number of protons."
+   },
    "feedback": "Top = mass number (protons + neutrons). Bottom = atomic number (protons).",
    "key_terms": [
     "mass number",
@@ -721,7 +1003,130 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "band": "easier numbers"
+  },
+  {
+   "id": "S51-08b",
+   "star": "S51",
+   "spec": "P7.2",
+   "type": "nuclide",
+   "level": 2,
+   "stem": "A nucleus of {name} has {Z} protons and {N} neutrons. Complete its symbol.",
+   "symbol": "{X}",
+   "variants": [
+    {
+     "Z": 17,
+     "N": 20,
+     "A": 37,
+     "X": "Cl",
+     "name": "chlorine",
+     "answer": {
+      "A": 37,
+      "Z": 17
+     }
+    },
+    {
+     "Z": 19,
+     "N": 21,
+     "A": 40,
+     "X": "K",
+     "name": "potassium",
+     "answer": {
+      "A": 40,
+      "Z": 19
+     }
+    },
+    {
+     "Z": 26,
+     "N": 30,
+     "A": 56,
+     "X": "Fe",
+     "name": "iron",
+     "answer": {
+      "A": 56,
+      "Z": 26
+     }
+    }
+   ],
+   "errors": {
+    "A=N": "The top number is the mass number: protons + neutrons, not just neutrons.",
+    "swap": "The numbers are the wrong way round. Mass number goes on top, atomic number at the bottom.",
+    "Z=N": "The bottom number is the atomic number: the number of protons."
+   },
+   "feedback": "Top = mass number (protons + neutrons). Bottom = atomic number (protons).",
+   "key_terms": [
+    "mass number",
+    "atomic number",
+    "nuclear symbol"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "medium numbers"
+  },
+  {
+   "id": "S51-08c",
+   "star": "S51",
+   "spec": "P7.2",
+   "type": "nuclide",
+   "level": 3,
+   "stem": "A nucleus of {name} has {Z} protons and {N} neutrons. Complete its symbol.",
+   "symbol": "{X}",
+   "variants": [
+    {
+     "Z": 92,
+     "N": 143,
+     "A": 235,
+     "X": "U",
+     "name": "uranium",
+     "answer": {
+      "A": 235,
+      "Z": 92
+     }
+    },
+    {
+     "Z": 38,
+     "N": 52,
+     "A": 90,
+     "X": "Sr",
+     "name": "strontium",
+     "answer": {
+      "A": 90,
+      "Z": 38
+     }
+    },
+    {
+     "Z": 53,
+     "N": 78,
+     "A": 131,
+     "X": "I",
+     "name": "iodine",
+     "answer": {
+      "A": 131,
+      "Z": 53
+     }
+    }
+   ],
+   "errors": {
+    "A=N": "The top number is the mass number: protons + neutrons, not just neutrons.",
+    "swap": "The numbers are the wrong way round. Mass number goes on top, atomic number at the bottom.",
+    "Z=N": "The bottom number is the atomic number: the number of protons."
+   },
+   "feedback": "Top = mass number (protons + neutrons). Bottom = atomic number (protons).",
+   "key_terms": [
+    "mass number",
+    "atomic number",
+    "nuclear symbol"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "harder numbers"
   },
   {
    "id": "S51-09",
@@ -751,14 +1156,14 @@
       "why": "Neutrons are found by subtracting, not dividing."
      },
      {
-      "t": "Neutrons = 53",
+      "t": "Neutrons = 131 ÷ 2 = 65.5",
       "ok": false,
-      "why": "53 is the number of protons."
+      "why": "Protons and neutrons are not always equal in number. Take the protons (53) off the mass number."
      },
      {
-      "t": "Neutrons = 131",
+      "t": "Neutrons = (131 + 53) ÷ 2 = 92",
       "ok": false,
-      "why": "131 counts protons and neutrons together."
+      "why": "There is no reason to average the numbers. Mass number − atomic number gives the neutrons."
      }
     ]
    },
@@ -791,24 +1196,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "A neutral atom of it has 17 electrons, the same as the number of protons.",
+      "t": "A neutral atom of it has 17 electrons, the same as its atomic number.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "A neutral atom of it has 20 electrons, the same as the number of neutrons.",
+      "t": "A neutral atom of it has 20 electrons, the same as its number of neutrons.",
       "ok": false,
       "why": "Electrons balance the protons' charge, not the neutrons."
      },
      {
-      "t": "A neutral atom of it has 54 electrons (37 + 17).",
+      "t": "A neutral atom of it has 37 electrons, the same as its mass number.",
       "ok": false,
-      "why": "There is no reason to add the two numbers."
+      "why": "The mass number counts protons and neutrons. Electrons match the protons only."
      },
      {
-      "t": "A neutral atom of it has no electrons.",
+      "t": "A neutral atom of it has 54 electrons, its mass number plus its atomic number.",
       "ok": false,
-      "why": "Every neutral atom has electrons: one for each proton."
+      "why": "There is no reason to add the two numbers."
      }
     ]
    },
@@ -882,24 +1287,19 @@
      "why": ""
     },
     {
-     "t": "Atoms with the same number of neutrons but different numbers of protons",
+     "t": "Atoms with the same number of neutrons but different numbers of electrons",
      "ok": false,
-     "why": "Changing the number of protons changes the element."
+     "why": "Different numbers of electrons make ions, not isotopes."
     },
     {
-     "t": "Atoms with the same number of protons but different numbers of electrons",
+     "t": "Atoms with the same number of electrons but different mass numbers",
      "ok": false,
-     "why": "Atoms with different numbers of electrons are ions, not isotopes."
+     "why": "This says nothing about the protons, which decide the element."
     },
     {
-     "t": "Atoms with the same mass number but different atomic numbers",
+     "t": "Atoms with the same mass number but different numbers of protons",
      "ok": false,
-     "why": "Different atomic numbers means different elements."
-    },
-    {
-     "t": "Atoms of different elements with the same mass",
-     "ok": false,
-     "why": "Isotopes are always the same element."
+     "why": "Different numbers of protons means different elements."
     }
    ],
    "feedback": "Isotopes: same number of protons (same element), different number of neutrons (different mass number).",
@@ -921,32 +1321,37 @@
    "type": "multi",
    "pick": 2,
    "level": 2,
-   "stem": "Choose the two nuclei that are isotopes of the same element.",
+   "stem": "The nuclei are shown with letters instead of element symbols. Choose the two that are isotopes of the same element.",
    "options": [
     {
-     "t": "[[35|17|Cl]]",
+     "t": "[[35|17|Q]]",
      "ok": true,
      "why": ""
     },
     {
-     "t": "[[37|17|Cl]]",
+     "t": "[[37|17|R]]",
      "ok": true,
      "why": ""
     },
     {
-     "t": "[[37|18|Ar]]",
+     "t": "[[40|18|S]]",
      "ok": false,
-     "why": "Same mass number as chlorine-37, but 18 protons: a different element."
+     "why": "S and T have the same mass number, but different numbers of protons: different elements."
     },
     {
-     "t": "[[40|19|K]]",
+     "t": "[[40|19|T]]",
      "ok": false,
-     "why": "19 protons: potassium, a different element."
+     "why": "S and T have the same mass number, but different numbers of protons: different elements."
     },
     {
-     "t": "[[40|20|Ca]]",
+     "t": "[[14|6|V]]",
      "ok": false,
-     "why": "Same mass number as potassium-40, but a different number of protons."
+     "why": "V and W have the same number of neutrons (8), but different numbers of protons: different elements."
+    },
+    {
+     "t": "[[16|8|W]]",
+     "ok": false,
+     "why": "V and W have the same number of neutrons (8), but different numbers of protons: different elements."
     }
    ],
    "feedback": "Isotopes share the bottom number (atomic number). A matching top number does not make isotopes.",
@@ -1045,7 +1450,7 @@
    "source": "original"
   },
   {
-   "id": "S51-16",
+   "id": "S51-16a",
    "star": "S51",
    "spec": "P7.3",
    "type": "numeric",
@@ -1055,6 +1460,31 @@
     "show": ""
    },
    "variants": [
+    {
+     "Z": 3,
+     "N": 4,
+     "answer": 7
+    },
+    {
+     "Z": 8,
+     "N": 8,
+     "answer": 16
+    },
+    {
+     "Z": 9,
+     "N": 10,
+     "answer": 19
+    },
+    {
+     "Z": 13,
+     "N": 14,
+     "answer": 27
+    },
+    {
+     "Z": 15,
+     "N": 17,
+     "answer": 32
+    },
     {
      "Z": 6,
      "N": 8,
@@ -1069,31 +1499,6 @@
      "Z": 19,
      "N": 21,
      "answer": 40
-    },
-    {
-     "Z": 27,
-     "N": 33,
-     "answer": 60
-    },
-    {
-     "Z": 38,
-     "N": 52,
-     "answer": 90
-    },
-    {
-     "Z": 43,
-     "N": 56,
-     "answer": 99
-    },
-    {
-     "Z": 53,
-     "N": 78,
-     "answer": 131
-    },
-    {
-     "Z": 55,
-     "N": 82,
-     "answer": 137
     }
    ],
    "feedback": "Mass number = protons + neutrons.",
@@ -1111,7 +1516,118 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "band": "easier numbers"
+  },
+  {
+   "id": "S51-16b",
+   "star": "S51",
+   "spec": "P7.3",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A nucleus has {Z} protons and {N} neutrons. What is its mass number?",
+   "unit": {
+    "show": ""
+   },
+   "variants": [
+    {
+     "Z": 26,
+     "N": 30,
+     "answer": 56
+    },
+    {
+     "Z": 27,
+     "N": 33,
+     "answer": 60
+    },
+    {
+     "Z": 38,
+     "N": 52,
+     "answer": 90
+    },
+    {
+     "Z": 43,
+     "N": 56,
+     "answer": 99
+    }
+   ],
+   "feedback": "Mass number = protons + neutrons.",
+   "tests": {
+    "wrong_from": [
+     "Z",
+     "N",
+     "N-Z"
+    ]
+   },
+   "key_terms": [
+    "mass number"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "medium numbers"
+  },
+  {
+   "id": "S51-16c",
+   "star": "S51",
+   "spec": "P7.3",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A nucleus has {Z} protons and {N} neutrons. What is its mass number?",
+   "unit": {
+    "show": ""
+   },
+   "variants": [
+    {
+     "Z": 53,
+     "N": 78,
+     "answer": 131
+    },
+    {
+     "Z": 55,
+     "N": 82,
+     "answer": 137
+    },
+    {
+     "Z": 88,
+     "N": 138,
+     "answer": 226
+    },
+    {
+     "Z": 92,
+     "N": 143,
+     "answer": 235
+    },
+    {
+     "Z": 95,
+     "N": 146,
+     "answer": 241
+    },
+    {
+     "Z": 94,
+     "N": 145,
+     "answer": 239
+    }
+   ],
+   "feedback": "Mass number = protons + neutrons.",
+   "tests": {
+    "wrong_from": [
+     "Z",
+     "N",
+     "N-Z"
+    ]
+   },
+   "key_terms": [
+    "mass number"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "harder numbers"
   },
   {
    "id": "S51-17",
@@ -1324,7 +1840,7 @@
      "why": ""
     },
     {
-     "t": "[[{A}|{Z1}|S]]",
+     "t": "[[{A}|{Zm}|S]]",
      "ok": false,
      "why": "Same mass number, but a different number of protons: a different element."
     },
@@ -1334,7 +1850,7 @@
      "why": "Same number of neutrons as Q, but a different number of protons."
     },
     {
-     "t": "[[{Am}|{Zm}|W]]",
+     "t": "[[{Am}|{Z2}|W]]",
      "ok": false,
      "why": "Different number of protons, so a different element."
     }
@@ -1347,7 +1863,8 @@
      "Z1": 7,
      "A1": 15,
      "Am": 12,
-     "Zm": 5
+     "Zm": 5,
+     "Z2": 8
     },
     {
      "A": 35,
@@ -1356,7 +1873,8 @@
      "Z1": 18,
      "A1": 36,
      "Am": 33,
-     "Zm": 16
+     "Zm": 16,
+     "Z2": 19
     },
     {
      "A": 56,
@@ -1365,7 +1883,8 @@
      "Z1": 27,
      "A1": 57,
      "Am": 54,
-     "Zm": 25
+     "Zm": 25,
+     "Z2": 28
     },
     {
      "A": 131,
@@ -1374,7 +1893,8 @@
      "Z1": 54,
      "A1": 132,
      "Am": 129,
-     "Zm": 52
+     "Zm": 52,
+     "Z2": 55
     },
     {
      "A": 40,
@@ -1383,7 +1903,8 @@
      "Z1": 20,
      "A1": 41,
      "Am": 38,
-     "Zm": 18
+     "Zm": 18,
+     "Z2": 21
     },
     {
      "A": 24,
@@ -1392,7 +1913,8 @@
      "Z1": 13,
      "A1": 25,
      "Am": 22,
-     "Zm": 11
+     "Zm": 11,
+     "Z2": 14
     }
    ],
    "feedback": "An isotope has the same bottom number (atomic number) and a different top number.",
@@ -1434,14 +1956,14 @@
       "why": "Then they would be different elements."
      },
      {
-      "t": "They have different charges.",
+      "t": "They have different numbers of electron shells.",
       "ok": false,
-      "why": "Isotopes can be neutral atoms. Charge is about ions."
+      "why": "Same element, same number of electrons in a neutral atom, so the same shells."
      },
      {
-      "t": "They have different numbers of shells.",
+      "t": "They have different numbers of nuclei.",
       "ok": false,
-      "why": "Same element, same number of electrons in a neutral atom, same shells."
+      "why": "Every atom has exactly one nucleus."
      }
     ]
    },
@@ -1559,24 +2081,19 @@
      "why": ""
     },
     {
-     "t": "A Geiger-Müller tube records one count each second.",
-     "ok": false,
-     "why": "That is a count rate. A detector only catches some of the radiation."
-    },
-    {
-     "t": "One nucleus decays each minute.",
+     "t": "One unstable nucleus decays each minute.",
      "ok": false,
      "why": "1 Bq is one decay per second, not per minute."
     },
     {
-     "t": "The source has one half-life each second.",
+     "t": "A detector records one count each second.",
      "ok": false,
-     "why": "Half-life is a time. Activity is a rate of decay."
+     "why": "That is a count rate. A detector only catches some of the radiation, so activity is not the same as count rate."
     },
     {
-     "t": "The radiation travels one metre each second.",
+     "t": "A detector records one count each minute.",
      "ok": false,
-     "why": "Activity says nothing about the speed of the radiation."
+     "why": "That is a count rate, and per minute, not per second."
     }
    ],
    "feedback": "Activity = the number of nuclei that decay each second. 1 Bq = 1 decay per second.",
@@ -1692,19 +2209,19 @@
    "stem": "Choose the two statements that are true as time passes for a radioactive source.",
    "options": [
     {
-     "t": "Its activity decreases.",
+     "t": "The number of undecayed nuclei goes down.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The number of undecayed nuclei decreases.",
+     "t": "Its half-life stays the same.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Its half-life decreases.",
+     "t": "Its activity stays the same.",
      "ok": false,
-     "why": "The half-life of an isotope is fixed."
+     "why": "Fewer undecayed nuclei are left, so the activity falls."
     },
     {
      "t": "Its activity falls by the same amount every hour.",
@@ -1712,12 +2229,12 @@
      "why": "It falls by the same fraction in each half-life, so the drop gets smaller over time."
     },
     {
-     "t": "Its activity reaches zero after two half-lives.",
+     "t": "The number of undecayed nuclei reaches zero after two half-lives.",
      "ok": false,
-     "why": "After two half-lives a quarter of the activity is left."
+     "why": "After two half-lives a quarter are left."
     }
    ],
-   "feedback": "Activity and the number of undecayed nuclei both fall, halving every half-life. The half-life stays the same.",
+   "feedback": "The number of undecayed nuclei and the activity both fall, halving every half-life. The half-life itself never changes.",
    "key_terms": [
     "activity",
     "half-life"
@@ -1729,7 +2246,7 @@
    "source": "original"
   },
   {
-   "id": "S55-06",
+   "id": "S55-06a",
    "star": "S55",
    "spec": "P7.11",
    "type": "numeric",
@@ -1740,24 +2257,57 @@
    },
    "variants": [
     {
-     "k": "3.2",
-     "answer": 3200
+     "k": "2",
+     "answer": 2000
     },
     {
-     "k": "0.45",
-     "answer": 450
+     "k": "5",
+     "answer": 5000
     },
     {
      "k": "12",
      "answer": 12000
     },
     {
-     "k": "1.5",
-     "answer": 1500
+     "k": "40",
+     "answer": 40000
+    }
+   ],
+   "feedback": "1 kBq = 1000 Bq, so multiply by 1000.",
+   "tests": {
+    "wrong_from": [
+     "k/1000",
+     "k*100"
+    ]
+   },
+   "key_terms": [
+    "becquerel"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "whole numbers"
+  },
+  {
+   "id": "S55-06b",
+   "star": "S55",
+   "spec": "P7.11",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A source has an activity of {k} kBq. What is its activity in Bq?",
+   "unit": {
+    "show": "Bq"
+   },
+   "variants": [
+    {
+     "k": "3.2",
+     "answer": 3200
     },
     {
-     "k": "7.25",
-     "answer": 7250
+     "k": "1.5",
+     "answer": 1500
     },
     {
      "k": "0.8",
@@ -1778,7 +2328,53 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "band": "one decimal place"
+  },
+  {
+   "id": "S55-06c",
+   "star": "S55",
+   "spec": "P7.11",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A source has an activity of {k} kBq. What is its activity in Bq?",
+   "unit": {
+    "show": "Bq"
+   },
+   "variants": [
+    {
+     "k": "0.45",
+     "answer": 450
+    },
+    {
+     "k": "7.25",
+     "answer": 7250
+    },
+    {
+     "k": "0.06",
+     "answer": 60
+    },
+    {
+     "k": "12.5",
+     "answer": 12500
+    }
+   ],
+   "feedback": "1 kBq = 1000 Bq, so multiply by 1000.",
+   "tests": {
+    "wrong_from": [
+     "k/1000",
+     "k*100"
+    ]
+   },
+   "key_terms": [
+    "becquerel"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "awkward decimals"
   },
   {
    "id": "S55-07",
@@ -1794,24 +2390,19 @@
      "why": ""
     },
     {
-     "t": "Half the time it takes for all the nuclei in a sample to decay",
-     "ok": false,
-     "why": "A sample never fully decays, so this time does not exist."
-    },
-    {
-     "t": "The time taken for one nucleus to decay",
-     "ok": false,
-     "why": "We cannot predict when one nucleus will decay. Half-life is about a large number of nuclei."
-    },
-    {
-     "t": "The time taken for the activity to fall to zero",
+     "t": "The time taken for the activity of a sample to fall to zero",
      "ok": false,
      "why": "Activity halves each half-life; it never quite reaches zero."
     },
     {
-     "t": "Half of the time the source has been radioactive",
+     "t": "Half the time taken for all the nuclei in a sample to decay",
      "ok": false,
-     "why": "Half-life is a fixed time for each isotope."
+     "why": "A sample never fully decays, so this time does not exist."
+    },
+    {
+     "t": "Half the time taken for one nucleus in a sample to decay",
+     "ok": false,
+     "why": "We cannot predict when one nucleus will decay. Half-life is about a large number of nuclei."
     }
    ],
    "feedback": "Half-life: the time for the activity (or the number of undecayed nuclei) to halve.",
@@ -2056,7 +2647,56 @@
    "source": "original"
   },
   {
-   "id": "S55-13",
+   "id": "S55-24",
+   "star": "S55",
+   "spec": "P7.12",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student explains half-life.",
+   "lines": [
+    "After one half-life, half of the unstable nuclei have decayed.",
+    "After two half-lives, the other half have decayed too.",
+    "So the activity has gone down."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "After two half-lives, a quarter of them are left.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "After two half-lives, none of them are left.",
+      "ok": false,
+      "why": "Each half-life halves what is left, so some always remain."
+     },
+     {
+      "t": "After two half-lives, a third of them are left.",
+      "ok": false,
+      "why": "Halve, then halve again: 1/2 × 1/2 = 1/4."
+     },
+     {
+      "t": "After two half-lives, an eighth of them are left.",
+      "ok": false,
+      "why": "An eighth is left after three half-lives, not two."
+     }
+    ]
+   },
+   "feedback": "Each half-life halves what is left: 1 → 1/2 → 1/4 → 1/8. It never reaches zero.",
+   "key_terms": [
+    "half-life",
+    "undecayed nuclei"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S55-13a",
    "star": "S55",
    "spec": "P7.13",
    "type": "numeric",
@@ -2067,18 +2707,18 @@
    },
    "variants": [
     {
-     "A0": 1600,
-     "T": 3,
-     "u": "hours",
-     "t": 12,
-     "answer": 100
+     "A0": 800,
+     "T": 10,
+     "u": "minutes",
+     "t": 20,
+     "answer": 200
     },
     {
-     "A0": 800,
-     "T": 5,
-     "u": "days",
-     "t": 15,
-     "answer": 100
+     "A0": 1200,
+     "T": 6,
+     "u": "hours",
+     "t": 12,
+     "answer": 300
     },
     {
      "A0": 2400,
@@ -2088,46 +2728,11 @@
      "answer": 600
     },
     {
-     "A0": 6400,
-     "T": 20,
-     "u": "minutes",
-     "t": 80,
-     "answer": 400
-    },
-    {
-     "A0": 3200,
-     "T": 6,
-     "u": "hours",
-     "t": 18,
-     "answer": 400
-    },
-    {
      "A0": 4800,
      "T": 12,
      "u": "years",
      "t": 24,
      "answer": 1200
-    },
-    {
-     "A0": 9600,
-     "T": 15,
-     "u": "minutes",
-     "t": 45,
-     "answer": 1200
-    },
-    {
-     "A0": 1200,
-     "T": 2,
-     "u": "hours",
-     "t": 8,
-     "answer": 75
-    },
-    {
-     "A0": 640,
-     "T": 30,
-     "u": "seconds",
-     "t": 90,
-     "answer": 80
     },
     {
      "A0": 2000,
@@ -2152,10 +2757,217 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "band": "2 half-lives"
   },
   {
-   "id": "S55-14",
+   "id": "S55-13b",
+   "star": "S55",
+   "spec": "P7.13",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A source has an activity of {A0} Bq. Its half-life is {T} {u}. What is its activity after {t} {u}?",
+   "unit": {
+    "show": "Bq"
+   },
+   "variants": [
+    {
+     "A0": 800,
+     "T": 5,
+     "u": "days",
+     "t": 15,
+     "answer": 100
+    },
+    {
+     "A0": 3200,
+     "T": 6,
+     "u": "hours",
+     "t": 18,
+     "answer": 400
+    },
+    {
+     "A0": 9600,
+     "T": 15,
+     "u": "minutes",
+     "t": 45,
+     "answer": 1200
+    },
+    {
+     "A0": 640,
+     "T": 30,
+     "u": "seconds",
+     "t": 90,
+     "answer": 80
+    }
+   ],
+   "feedback": "Number of half-lives = time ÷ half-life. Then halve the activity that many times.",
+   "tests": {
+    "wrong_from": [
+     "A0/(t/T)",
+     "A0/2"
+    ]
+   },
+   "key_terms": [
+    "half-life",
+    "activity"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "3 half-lives"
+  },
+  {
+   "id": "S55-13c",
+   "star": "S55",
+   "spec": "P7.13",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A source has an activity of {A0} Bq. Its half-life is {T} {u}. What is its activity after {t} {u}?",
+   "unit": {
+    "show": "Bq"
+   },
+   "variants": [
+    {
+     "A0": 1600,
+     "T": 3,
+     "u": "hours",
+     "t": 12,
+     "answer": 100
+    },
+    {
+     "A0": 6400,
+     "T": 20,
+     "u": "minutes",
+     "t": 80,
+     "answer": 400
+    },
+    {
+     "A0": 1200,
+     "T": 2,
+     "u": "hours",
+     "t": 8,
+     "answer": 75
+    }
+   ],
+   "feedback": "Number of half-lives = time ÷ half-life. Then halve the activity that many times.",
+   "tests": {
+    "wrong_from": [
+     "A0/(t/T)",
+     "A0/2"
+    ]
+   },
+   "key_terms": [
+    "half-life",
+    "activity"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "4 or more half-lives"
+  },
+  {
+   "id": "S55-14a",
+   "star": "S55",
+   "spec": "P7.13",
+   "type": "numeric",
+   "level": 1,
+   "stem": "The activity of a sample falls from {A0} Bq to {A1} Bq in {t} {u}. What is the half-life? Give the unit.",
+   "unit": {
+    "ask": true,
+    "accept_from": "ukey",
+    "accept_map": {
+     "h": [
+      "h",
+      "hr",
+      "hrs",
+      "hour",
+      "hours"
+     ],
+     "d": [
+      "d",
+      "day",
+      "days"
+     ],
+     "min": [
+      "min",
+      "mins",
+      "minute",
+      "minutes"
+     ],
+     "y": [
+      "y",
+      "yr",
+      "yrs",
+      "year",
+      "years"
+     ],
+     "s": [
+      "s",
+      "sec",
+      "secs",
+      "second",
+      "seconds"
+     ]
+    }
+   },
+   "variants": [
+    {
+     "A0": 800,
+     "A1": 200,
+     "t": 10,
+     "u": "hours",
+     "ukey": "h",
+     "answer": 5
+    },
+    {
+     "A0": 1200,
+     "A1": 300,
+     "t": 20,
+     "u": "minutes",
+     "ukey": "min",
+     "answer": 10
+    },
+    {
+     "A0": 5000,
+     "A1": 1250,
+     "t": 14,
+     "u": "days",
+     "ukey": "d",
+     "answer": 7
+    },
+    {
+     "A0": 3600,
+     "A1": 900,
+     "t": 90,
+     "u": "minutes",
+     "ukey": "min",
+     "answer": 45
+    }
+   ],
+   "feedback": "Count the halvings to get the number of half-lives, then half-life = time ÷ number of half-lives.",
+   "tests": {
+    "wrong_from": [
+     "t",
+     "t/2",
+     "A1"
+    ]
+   },
+   "key_terms": [
+    "half-life"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "2 half-lives"
+  },
+  {
+   "id": "S55-14b",
    "star": "S55",
    "spec": "P7.13",
    "type": "numeric",
@@ -2209,52 +3021,12 @@
      "answer": 4
     },
     {
-     "A0": 1200,
-     "A1": 300,
-     "t": 20,
-     "u": "minutes",
-     "ukey": "min",
-     "answer": 10
-    },
-    {
-     "A0": 6400,
-     "A1": 400,
-     "t": 12,
-     "u": "days",
-     "ukey": "d",
-     "answer": 3
-    },
-    {
      "A0": 2400,
      "A1": 300,
      "t": 75,
      "u": "years",
      "ukey": "y",
      "answer": 25
-    },
-    {
-     "A0": 960,
-     "A1": 60,
-     "t": 24,
-     "u": "seconds",
-     "ukey": "s",
-     "answer": 6
-    },
-    {
-     "A0": 5000,
-     "A1": 1250,
-     "t": 14,
-     "u": "days",
-     "ukey": "d",
-     "answer": 7
-    },
-    {
-     "A0": 3600,
-     "A1": 900,
-     "t": 90,
-     "u": "minutes",
-     "ukey": "min",
-     "answer": 45
     },
     {
      "A0": 4000,
@@ -2280,10 +3052,147 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "band": "3 half-lives"
   },
   {
-   "id": "S55-15",
+   "id": "S55-14c",
+   "star": "S55",
+   "spec": "P7.13",
+   "type": "numeric",
+   "level": 3,
+   "stem": "The activity of a sample falls from {A0} Bq to {A1} Bq in {t} {u}. What is the half-life? Give the unit.",
+   "unit": {
+    "ask": true,
+    "accept_from": "ukey",
+    "accept_map": {
+     "h": [
+      "h",
+      "hr",
+      "hrs",
+      "hour",
+      "hours"
+     ],
+     "d": [
+      "d",
+      "day",
+      "days"
+     ],
+     "min": [
+      "min",
+      "mins",
+      "minute",
+      "minutes"
+     ],
+     "y": [
+      "y",
+      "yr",
+      "yrs",
+      "year",
+      "years"
+     ],
+     "s": [
+      "s",
+      "sec",
+      "secs",
+      "second",
+      "seconds"
+     ]
+    }
+   },
+   "variants": [
+    {
+     "A0": 4800,
+     "A1": 300,
+     "t": 60,
+     "u": "minutes",
+     "ukey": "min",
+     "answer": 15
+    },
+    {
+     "A0": 6400,
+     "A1": 400,
+     "t": 12,
+     "u": "days",
+     "ukey": "d",
+     "answer": 3
+    },
+    {
+     "A0": 960,
+     "A1": 60,
+     "t": 24,
+     "u": "seconds",
+     "ukey": "s",
+     "answer": 6
+    }
+   ],
+   "feedback": "Count the halvings to get the number of half-lives, then half-life = time ÷ number of half-lives.",
+   "tests": {
+    "wrong_from": [
+     "t",
+     "t/2",
+     "A1"
+    ]
+   },
+   "key_terms": [
+    "half-life"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "4 or more half-lives"
+  },
+  {
+   "id": "S55-15a",
+   "star": "S55",
+   "spec": "P7.13",
+   "type": "numeric",
+   "level": 1,
+   "stem": "A sample has a half-life of {T} {u}. How long does it take for its activity to fall to {frac} of its starting value?",
+   "unit": {
+    "show": "{u}"
+   },
+   "variants": [
+    {
+     "T": 10,
+     "u": "minutes",
+     "frac": "one-quarter",
+     "answer": 20
+    },
+    {
+     "T": 6,
+     "u": "hours",
+     "frac": "one-quarter",
+     "answer": 12
+    },
+    {
+     "T": 12,
+     "u": "seconds",
+     "frac": "one-quarter",
+     "answer": 24
+    }
+   ],
+   "feedback": "1/2 → 1/4 → 1/8 → 1/16: count the halvings. One-eighth is 3 half-lives, not 8.",
+   "tests": {
+    "wrong_from": [
+     "T*8",
+     "T/8"
+    ]
+   },
+   "key_terms": [
+    "half-life"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "one-quarter"
+  },
+  {
+   "id": "S55-15b",
    "star": "S55",
    "spec": "P7.13",
    "type": "numeric",
@@ -2294,34 +3203,63 @@
    },
    "variants": [
     {
+     "T": 4,
+     "u": "hours",
+     "frac": "one-eighth",
+     "answer": 12
+    },
+    {
      "T": 8,
      "u": "days",
      "frac": "one-eighth",
      "answer": 24
     },
     {
-     "T": 6,
-     "u": "hours",
-     "frac": "one-quarter",
-     "answer": 12
+     "T": 30,
+     "u": "years",
+     "frac": "one-eighth",
+     "answer": 90
+    }
+   ],
+   "feedback": "1/2 → 1/4 → 1/8 → 1/16: count the halvings. One-eighth is 3 half-lives, not 8.",
+   "tests": {
+    "wrong_from": [
+     "T*8",
+     "T/8"
+    ]
+   },
+   "key_terms": [
+    "half-life"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "one-eighth"
+  },
+  {
+   "id": "S55-15c",
+   "star": "S55",
+   "spec": "P7.13",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A sample has a half-life of {T} {u}. How long does it take for its activity to fall to {frac} of its starting value?",
+   "unit": {
+    "show": "{u}"
+   },
+   "variants": [
+    {
+     "T": 20,
+     "u": "seconds",
+     "frac": "one-sixteenth",
+     "answer": 80
     },
     {
      "T": 5,
      "u": "minutes",
      "frac": "one-sixteenth",
      "answer": 20
-    },
-    {
-     "T": 30,
-     "u": "years",
-     "frac": "one-eighth",
-     "answer": 90
-    },
-    {
-     "T": 12,
-     "u": "seconds",
-     "frac": "one-quarter",
-     "answer": 24
     },
     {
      "T": 2,
@@ -2344,7 +3282,8 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "band": "one-sixteenth"
   },
   {
    "id": "S55-16",
@@ -2472,7 +3411,7 @@
    "source": "original"
   },
   {
-   "id": "S55-18",
+   "id": "S55-18a",
    "star": "S55",
    "spec": "P7.13",
    "type": "numeric",
@@ -2483,14 +3422,102 @@
    },
    "variants": [
     {
-     "A0": 6400,
-     "A1": 400,
-     "answer": 4
+     "A0": 2000,
+     "A1": 500,
+     "answer": 2
+    },
+    {
+     "A0": 800,
+     "A1": 200,
+     "answer": 2
+    },
+    {
+     "A0": 1200,
+     "A1": 300,
+     "answer": 2
+    }
+   ],
+   "feedback": "Keep halving and count: for example 6400 → 3200 → 1600 → 800 → 400 is 4 half-lives.",
+   "tests": {
+    "wrong_from": [
+     "A0/A1",
+     "A0/A1/2"
+    ]
+   },
+   "key_terms": [
+    "half-life"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "2 half-lives"
+  },
+  {
+   "id": "S55-18b",
+   "star": "S55",
+   "spec": "P7.13",
+   "type": "numeric",
+   "level": 2,
+   "stem": "The activity of a source falls from {A0} Bq to {A1} Bq. How many half-lives have passed?",
+   "unit": {
+    "show": "half-lives"
+   },
+   "variants": [
+    {
+     "A0": 600,
+     "A1": 75,
+     "answer": 3
     },
     {
      "A0": 3200,
      "A1": 400,
      "answer": 3
+    },
+    {
+     "A0": 2000,
+     "A1": 250,
+     "answer": 3
+    }
+   ],
+   "feedback": "Keep halving and count: for example 6400 → 3200 → 1600 → 800 → 400 is 4 half-lives.",
+   "tests": {
+    "wrong_from": [
+     "A0/A1",
+     "A0/A1/2"
+    ]
+   },
+   "key_terms": [
+    "half-life"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "3 half-lives"
+  },
+  {
+   "id": "S55-18c",
+   "star": "S55",
+   "spec": "P7.13",
+   "type": "numeric",
+   "level": 3,
+   "stem": "The activity of a source falls from {A0} Bq to {A1} Bq. How many half-lives have passed?",
+   "unit": {
+    "show": "half-lives"
+   },
+   "variants": [
+    {
+     "A0": 9600,
+     "A1": 300,
+     "answer": 5
+    },
+    {
+     "A0": 6400,
+     "A1": 400,
+     "answer": 4
     },
     {
      "A0": 4800,
@@ -2501,11 +3528,6 @@
      "A0": 1600,
      "A1": 100,
      "answer": 4
-    },
-    {
-     "A0": 2000,
-     "A1": 250,
-     "answer": 3
     },
     {
      "A0": 9600,
@@ -2527,7 +3549,8 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "band": "4 or more half-lives"
   },
   {
    "id": "S55-19",
@@ -2621,14 +3644,14 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Activity = 1600 ÷ 2 ÷ 2 ÷ 2 ÷ 2 = 100 Bq",
+      "t": "Activity = 1600 ÷ 16 = 100 Bq",
       "ok": true,
       "why": ""
      },
      {
       "t": "Activity = 1600 ÷ 8 = 200 Bq",
       "ok": false,
-      "why": "4 half-lives means halving 4 times: ÷ 16, not ÷ 8."
+      "why": "4 half-lives means halving 4 times: ÷ 2 ÷ 2 ÷ 2 ÷ 2 = ÷ 16, not ÷ 8."
      },
      {
       "t": "Activity = 1600 ÷ 12 = 133 Bq",
@@ -2636,9 +3659,9 @@
       "why": "Divide by 2 for each half-life, not by the time."
      },
      {
-      "t": "Activity = 1600 − 4 = 1596 Bq",
+      "t": "Activity = 1600 ÷ 2 = 800 Bq",
       "ok": false,
-      "why": "Activity halves each half-life; it does not drop by a fixed number."
+      "why": "That is only one half-life. 12 hours is 4 half-lives."
      }
     ]
    },
@@ -2685,9 +3708,9 @@
       "why": "400 is the activity, read from the other axis."
      },
      {
-      "t": "So the half-life is 800 Bq.",
+      "t": "So the half-life is 30 minutes.",
       "ok": false,
-      "why": "Half-life is a time, so its unit is a unit of time."
+      "why": "The activity halved once, in 15 minutes. Don't double it."
      }
     ]
    },
@@ -2773,19 +3796,19 @@
       "why": ""
      },
      {
-      "t": "After 2 hours the reading = 340 ÷ 2 − 20 = 150",
+      "t": "After 2 hours the reading = (340 − 20) ÷ 2 − 20 = 140",
       "ok": false,
-      "why": "Take off the background before halving, then add it back."
+      "why": "The counter still picks up the background, so add it back. Don't take it off twice."
      },
      {
-      "t": "After 2 hours the reading = (340 − 20) ÷ 2 = 160",
+      "t": "After 2 hours the reading = (340 + 20) ÷ 2 − 20 = 160",
       "ok": false,
-      "why": "160 is the source's part only. The counter still picks up the background, so add the 20 back."
+      "why": "The background is already in the 340. Take it off first, halve, then add it back."
      },
      {
-      "t": "After 2 hours the reading = 340 − 20 = 320",
+      "t": "After 2 hours the reading = (340 ÷ 2) + 20 = 190",
       "ok": false,
-      "why": "One half-life has passed, so the source's part halves."
+      "why": "Take the background off before halving, or it gets halved too."
      }
     ]
    },
@@ -2793,55 +3816,6 @@
    "key_terms": [
     "background radiation",
     "count rate"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S55-24",
-   "star": "S55",
-   "spec": "P7.12",
-   "type": "spot",
-   "level": 2,
-   "stem": "Spot the error. A student explains half-life.",
-   "lines": [
-    "After one half-life, half of the unstable nuclei have decayed.",
-    "After two half-lives, the other half have decayed too.",
-    "So the activity has gone down."
-   ],
-   "wrong": 1,
-   "fix": {
-    "q": "What should that line say?",
-    "options": [
-     {
-      "t": "After two half-lives, half of the rest have decayed, so a quarter are left.",
-      "ok": true,
-      "why": ""
-     },
-     {
-      "t": "After two half-lives, none have decayed.",
-      "ok": false,
-      "why": "Nuclei keep decaying all the time."
-     },
-     {
-      "t": "After two half-lives, a third are left.",
-      "ok": false,
-      "why": "Halve, then halve again: 1/2 × 1/2 = 1/4."
-     },
-     {
-      "t": "After two half-lives, the half-life is shorter.",
-      "ok": false,
-      "why": "The half-life never changes."
-     }
-    ]
-   },
-   "feedback": "Each half-life halves what is left: 1 → 1/2 → 1/4 → 1/8. It never reaches zero.",
-   "key_terms": [
-    "half-life",
-    "undecayed nuclei"
    ],
    "use": [
     "check",

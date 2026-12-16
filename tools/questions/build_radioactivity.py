@@ -15,6 +15,18 @@ from fractions import Fraction
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+def split(item_id, band, notes=("easier numbers", "medium numbers", "harder numbers"), levels=(1, 2, 3)):
+    """Replace one templated item with easier (a), medium (b) and harder (c) questions, each with its own number band.
+    band(v) returns 0, 1 or 2 for each variant."""
+    i = next(k for k, it in enumerate(items) if it["id"] == item_id)
+    it = items.pop(i)
+    new = []
+    for k, suffix in enumerate("abc"):
+        vs = [v for v in it["variants"] if band(v) == k]
+        assert len(vs) >= 3, (item_id, suffix, len(vs))
+        new.append(dict(it, id=item_id + suffix, level=levels[k], band=notes[k], variants=vs))
+    items[i:i] = new
+
 def o(t, ok=False, why=""):
     return {"t": t, "ok": ok, "why": why}
 
@@ -26,7 +38,8 @@ def add(**k):
     items.append(k)
 
 # Real nuclides used in templates (A, Z, symbol, name)
-NUC = [(14, 6, "C", "carbon-14"), (23, 11, "Na", "sodium-23"), (40, 19, "K", "potassium-40"),
+NUC = [(7, 3, "Li", "lithium-7"), (16, 8, "O", "oxygen-16"), (19, 9, "F", "fluorine-19"), (27, 13, "Al", "aluminium-27"),
+       (32, 15, "P", "phosphorus-32"), (56, 26, "Fe", "iron-56"), (14, 6, "C", "carbon-14"), (23, 11, "Na", "sodium-23"), (40, 19, "K", "potassium-40"),
        (60, 27, "Co", "cobalt-60"), (90, 38, "Sr", "strontium-90"), (99, 43, "Tc", "technetium-99"),
        (131, 53, "I", "iodine-131"), (137, 55, "Cs", "caesium-137"), (226, 88, "Ra", "radium-226"),
        (235, 92, "U", "uranium-235"), (241, 95, "Am", "americium-241"), (239, 94, "Pu", "plutonium-239")]
@@ -36,23 +49,45 @@ NUC = [(14, 6, "C", "carbon-14"), (23, 11, "Na", "sodium-23"), (40, 19, "K", "po
 # =====================================================================
 S = "S51"
 
-add(id="S51-01", star=S, spec="P7.2", type="mcq", level=1,
-    stem="Which row describes the nucleus of an atom?",
-    options=[o("Protons and neutrons. Overall charge: positive", True),
-             o("Protons and electrons. Overall charge: zero", why="Electrons are not in the nucleus. They are in shells around it."),
-             o("Protons and neutrons. Overall charge: zero", why="Neutrons have no charge but protons are positive, so the nucleus is positive."),
-             o("Neutrons and electrons. Overall charge: negative", why="Protons are always in the nucleus; electrons are outside it."),
-             o("Protons, neutrons and electrons. Overall charge: zero", why="It is the whole atom that is neutral. The nucleus on its own is positive.")],
+# S51-01: one idea at three levels (John, 16 Dec): a = what's in it, b = what's in it + charge, c = use it with numbers
+add(id="S51-01a", star=S, spec="P7.2", type="multi", pick="all", level=1, band="what it contains",
+    stem="Which particles are found in the nucleus of an atom? Choose all that apply.",
+    options=[o("Protons", True), o("Neutrons", True),
+             o("Electrons", why="Electrons are in shells around the nucleus, not in it."),
+             o("Alpha particles", why="An alpha particle is made of 2 protons and 2 neutrons, but it only exists once it has been emitted."),
+             o("Beta particles", why="A beta particle is an electron made when a nucleus decays. It is not sitting inside the nucleus.")],
+    feedback="The nucleus contains protons and neutrons (together called nucleons). Electrons are in shells around it.",
+    key_terms=["nucleus", "proton", "neutron", "nucleon"])
+
+add(id="S51-01c", star=S, spec="P7.2", type="numeric", level=3, band="use it with numbers",
+    stem="An atom has {p} protons, {n} neutrons and {e} electrons. What is the relative charge of its nucleus?",
+    unit={"show": "(relative charge)"},
+    variants=[{"p": p, "n": n, "e": e, "answer": p} for p, n, e in [(11, 12, 11), (6, 8, 6), (17, 18, 18), (8, 8, 10), (26, 30, 23), (3, 4, 2)]],
+    feedback="Only the protons in the nucleus carry charge: +1 each. Neutrons add nothing, and electrons are outside the nucleus.",
+    tests={"wrong_from": ["p-e", "p+n", "-e", "p+n-e"]},
+    key_terms=["nucleus", "relative charge", "proton"])
+
+add(id="S51-01b", star=S, spec="P7.2", type="columns", level=2, band="contains + charge",
+    stem="Describe the nucleus of an atom. Choose one answer in each column.",
+    columns=[{"q": "What it contains",
+              "options": [o("Protons and neutrons", True),
+                          o("Protons and electrons", why="Electrons are not in the nucleus. They are in shells around it."),
+                          o("Neutrons and electrons", why="Protons are always in the nucleus; electrons are outside it."),
+                          o("Protons, neutrons and electrons", why="Electrons are in shells around the nucleus, not in it.")]},
+             {"q": "Its overall charge",
+              "options": [o("Positive", True),
+                          o("Negative", why="Nothing in the nucleus is negative: protons are positive and neutrons have no charge."),
+                          o("Zero", why="It is the whole atom that is neutral. The nucleus on its own is positive.")]}],
     feedback="The nucleus holds the protons (positive) and neutrons (no charge), so it is positive. Electrons are in shells around the nucleus.",
     key_terms=["nucleus", "proton", "neutron", "electron"])
 
 add(id="S51-02", star=S, spec="P7.2", type="multi", pick=2, level=1,
     stem="Choose the two statements that are true about the nucleus of an atom.",
     options=[o("It contains almost all of the atom's mass.", True),
-             o("It is tiny compared with the size of the whole atom.", True),
-             o("It takes up most of the atom's volume.", why="Most of an atom is empty space. The nucleus is about 100 000 times smaller across than the atom."),
-             o("It contains the electrons.", why="Electrons are in shells around the nucleus, not in it."),
-             o("It has no overall charge.", why="Protons make the nucleus positive.")],
+             o("It is far smaller across than the whole atom.", True),
+             o("It contains the atom's electrons.", why="Electrons are in shells around the nucleus, not in it."),
+             o("It has no overall charge.", why="Protons make the nucleus positive."),
+             o("Its protons and neutrons have opposite charges.", why="Protons are positive; neutrons have no charge at all.")],
     feedback="The nucleus is tiny but holds nearly all the mass, because protons and neutrons are each about 2000 times heavier than an electron.",
     key_terms=["nucleus", "mass"])
 
@@ -81,13 +116,14 @@ add(id="S51-05", star=S, spec="P7.2", type="typed", level=1,
     feedback="Neutrons have no charge. Protons are positive and electrons are negative.",
     key_terms=["neutron"])
 
-add(id="S51-06", star=S, spec="P7.2", type="mcq", level=1,
-    stem="Which row is correct for a neutron?",
-    options=[o("Relative mass 1, relative charge 0", True),
-             o("Relative mass 0, relative charge 0", why="A neutron has about the same mass as a proton: relative mass 1."),
-             o("Relative mass 1, relative charge +1", why="That is a proton."),
-             o("Relative mass 1/2000, relative charge −1", why="That is an electron."),
-             o("Relative mass 1/2000, relative charge 0", why="Neutrons are heavy, about the same mass as a proton.")],
+add(id="S51-06", star=S, spec="P7.2", type="columns", level=1,
+    stem="Describe a neutron. Choose one answer in each column.",
+    columns=[{"q": "Relative mass",
+              "options": [o("1", True),
+                          o("0", why="A neutron has about the same mass as a proton: relative mass 1."),
+                          o("About 1/2000", why="That is the mass of an electron. Neutrons are about 2000 times heavier.")]},
+             {"q": "Relative charge",
+              "options": [o("0", True), o("+1", why="+1 is the charge of a proton."), o("−1", why="−1 is the charge of an electron.")]}],
     feedback="Proton: mass 1, charge +1. Neutron: mass 1, charge 0. Electron: mass about 1/2000, charge −1.",
     key_terms=["relative mass", "relative charge"])
 
@@ -106,14 +142,14 @@ add(id="S51-07", star=S, spec="P7.2", type="twotier", level=2,
     key_terms=["ion", "electron", "proton"])
 
 # Nuclide symbol pick, with variants. Z = protons, N = neutrons.
-SYMV = [(6, 8, "C"), (8, 9, "O"), (11, 13, "Na"), (17, 20, "Cl"), (19, 21, "K"), (26, 30, "Fe")]
-add(id="S51-08", star=S, spec="P7.2", type="mcq", level=2,
-    stem="A nucleus has {Z} protons and {N} neutrons. Which symbol shows this nucleus?",
-    options=[o("[[{A}|{Z}|{X}]]", True),
-             o("[[{N}|{Z}|{X}]]", why="The top number is the mass number: protons + neutrons, not just neutrons."),
-             o("[[{Z}|{A}|{X}]]", why="The numbers are the wrong way round. Mass number goes on top, atomic number at the bottom."),
-             o("[[{A}|{N}|{X}]]", why="The bottom number is the atomic number: the number of protons.")],
-    variants=[{"Z": z, "N": n, "A": z + n, "X": x} for z, n, x in SYMV],
+SYMV = [(92, 143, "U", "uranium"), (3, 4, "Li", "lithium"), (38, 52, "Sr", "strontium"), (53, 78, "I", "iodine"), (6, 8, "C", "carbon"), (8, 9, "O", "oxygen"), (11, 13, "Na", "sodium"), (17, 20, "Cl", "chlorine"), (19, 21, "K", "potassium"), (26, 30, "Fe", "iron")]
+add(id="S51-08", star=S, spec="P7.2", type="nuclide", level=2,
+    stem="A nucleus of {name} has {Z} protons and {N} neutrons. Complete its symbol.",
+    symbol="{X}",
+    variants=[{"Z": z, "N": n, "A": z + n, "X": x, "name": nm, "answer": {"A": z + n, "Z": z}} for z, n, x, nm in SYMV],
+    errors={"A=N": "The top number is the mass number: protons + neutrons, not just neutrons.",
+            "swap": "The numbers are the wrong way round. Mass number goes on top, atomic number at the bottom.",
+            "Z=N": "The bottom number is the atomic number: the number of protons."},
     feedback="Top = mass number (protons + neutrons). Bottom = atomic number (protons).",
     key_terms=["mass number", "atomic number", "nuclear symbol"])
 
@@ -124,8 +160,8 @@ add(id="S51-09", star=S, spec="P7.2", type="spot", level=1,
     fix={"q": "What should that line say?",
          "options": [o("Neutrons = 131 − 53 = 78", True),
                      o("Neutrons = 131 ÷ 53 = 2.5", why="Neutrons are found by subtracting, not dividing."),
-                     o("Neutrons = 53", why="53 is the number of protons."),
-                     o("Neutrons = 131", why="131 counts protons and neutrons together.")]},
+                     o("Neutrons = 131 ÷ 2 = 65.5", why="Protons and neutrons are not always equal in number. Take the protons (53) off the mass number."),
+                     o("Neutrons = (131 + 53) ÷ 2 = 92", why="There is no reason to average the numbers. Mass number − atomic number gives the neutrons.")]},
     feedback="The mass number already includes the protons, so subtract: 131 − 53 = 78 neutrons.",
     key_terms=["mass number", "atomic number"])
 
@@ -137,10 +173,10 @@ add(id="S51-10", star=S, spec="P7.2", type="spot", level=2,
            "A neutral atom of it has 37 electrons."],
     wrong=3,
     fix={"q": "What should that line say?",
-         "options": [o("A neutral atom of it has 17 electrons, the same as the number of protons.", True),
-                     o("A neutral atom of it has 20 electrons, the same as the number of neutrons.", why="Electrons balance the protons' charge, not the neutrons."),
-                     o("A neutral atom of it has 54 electrons (37 + 17).", why="There is no reason to add the two numbers."),
-                     o("A neutral atom of it has no electrons.", why="Every neutral atom has electrons: one for each proton.")]},
+         "options": [o("A neutral atom of it has 17 electrons, the same as its atomic number.", True),
+                     o("A neutral atom of it has 20 electrons, the same as its number of neutrons.", why="Electrons balance the protons' charge, not the neutrons."),
+                     o("A neutral atom of it has 37 electrons, the same as its mass number.", why="The mass number counts protons and neutrons. Electrons match the protons only."),
+                     o("A neutral atom of it has 54 electrons, its mass number plus its atomic number.", why="There is no reason to add the two numbers.")]},
     feedback="In a neutral atom, electrons = protons = atomic number.",
     key_terms=["atomic number", "electron"])
 
@@ -157,19 +193,19 @@ add(id="S51-11", star=S, spec="P7.2", type="typed", level=1,
 add(id="S51-12", star=S, spec="P7.3", type="mcq", level=1,
     stem="What are isotopes?",
     options=[o("Atoms with the same number of protons but different numbers of neutrons", True),
-             o("Atoms with the same number of neutrons but different numbers of protons", why="Changing the number of protons changes the element."),
-             o("Atoms with the same number of protons but different numbers of electrons", why="Atoms with different numbers of electrons are ions, not isotopes."),
-             o("Atoms with the same mass number but different atomic numbers", why="Different atomic numbers means different elements."),
-             o("Atoms of different elements with the same mass", why="Isotopes are always the same element.")],
+             o("Atoms with the same number of neutrons but different numbers of electrons", why="Different numbers of electrons make ions, not isotopes."),
+             o("Atoms with the same number of electrons but different mass numbers", why="This says nothing about the protons, which decide the element."),
+             o("Atoms with the same mass number but different numbers of protons", why="Different numbers of protons means different elements.")],
     feedback="Isotopes: same number of protons (same element), different number of neutrons (different mass number).",
     key_terms=["isotope", "proton", "neutron"])
 
 add(id="S51-13", star=S, spec="P7.3", type="multi", pick=2, level=2,
-    stem="Choose the two nuclei that are isotopes of the same element.",
-    options=[o("[[35|17|Cl]]", True), o("[[37|17|Cl]]", True),
-             o("[[37|18|Ar]]", why="Same mass number as chlorine-37, but 18 protons: a different element."),
-             o("[[40|19|K]]", why="19 protons: potassium, a different element."),
-             o("[[40|20|Ca]]", why="Same mass number as potassium-40, but a different number of protons.")],
+    stem="The nuclei are shown with letters instead of element symbols. Choose the two that are isotopes of the same element.",
+    options=[o("[[35|17|Q]]", True), o("[[37|17|R]]", True),
+             o("[[40|18|S]]", why="S and T have the same mass number, but different numbers of protons: different elements."),
+             o("[[40|19|T]]", why="S and T have the same mass number, but different numbers of protons: different elements."),
+             o("[[14|6|V]]", why="V and W have the same number of neutrons (8), but different numbers of protons: different elements."),
+             o("[[16|8|W]]", why="V and W have the same number of neutrons (8), but different numbers of protons: different elements.")],
     feedback="Isotopes share the bottom number (atomic number). A matching top number does not make isotopes.",
     key_terms=["isotope", "atomic number"])
 
@@ -194,7 +230,7 @@ add(id="S51-15", star=S, spec="P7.3", type="typed", level=1,
 add(id="S51-16", star=S, spec="P7.3", type="numeric", level=1,
     stem="A nucleus has {Z} protons and {N} neutrons. What is its mass number?",
     unit={"show": ""},
-    variants=[{"Z": z, "N": a - z, "answer": a} for a, z, _, _ in NUC[:8]],
+    variants=[{"Z": z, "N": a - z, "answer": a} for a, z, _, _ in NUC],
     feedback="Mass number = protons + neutrons.",
     tests={"wrong_from": ["Z", "N", "N-Z"]},
     key_terms=["mass number"])
@@ -235,10 +271,10 @@ ISOV = [(14, 6), (35, 17), (56, 26), (131, 53), (40, 19), (24, 12)]
 add(id="S51-20", star=S, spec="P7.3", type="mcq", level=3,
     stem="Nucleus [[{A}|{Z}|Q]] is shown with a letter instead of its element symbol. Which nucleus is an isotope of Q?",
     options=[o("[[{Ai}|{Z}|R]]", True),
-             o("[[{A}|{Z1}|S]]", why="Same mass number, but a different number of protons: a different element."),
+             o("[[{A}|{Zm}|S]]", why="Same mass number, but a different number of protons: a different element."),
              o("[[{A1}|{Z1}|T]]", why="Same number of neutrons as Q, but a different number of protons."),
-             o("[[{Am}|{Zm}|W]]", why="Different number of protons, so a different element.")],
-    variants=[{"A": a, "Z": z, "Ai": a + 2, "Z1": z + 1, "A1": a + 1, "Am": a - 2, "Zm": z - 1} for a, z in ISOV],
+             o("[[{Am}|{Z2}|W]]", why="Different number of protons, so a different element.")],
+    variants=[{"A": a, "Z": z, "Ai": a + 2, "Z1": z + 1, "A1": a + 1, "Am": a - 2, "Zm": z - 1, "Z2": z + 2} for a, z in ISOV],
     feedback="An isotope has the same bottom number (atomic number) and a different top number.",
     key_terms=["isotope", "atomic number", "mass number"])
 
@@ -251,8 +287,8 @@ add(id="S51-21", star=S, spec="P7.3", type="spot", level=2,
     fix={"q": "What should that line say?",
          "options": [o("They have different numbers of neutrons.", True),
                      o("They have different numbers of protons.", why="Then they would be different elements."),
-                     o("They have different charges.", why="Isotopes can be neutral atoms. Charge is about ions."),
-                     o("They have different numbers of shells.", why="Same element, same number of electrons in a neutral atom, same shells.")]},
+                     o("They have different numbers of electron shells.", why="Same element, same number of electrons in a neutral atom, so the same shells."),
+                     o("They have different numbers of nuclei.", why="Every atom has exactly one nucleus.")]},
     feedback="Isotopes differ in neutrons. Electrons barely affect the mass, and changing them makes ions, not isotopes.",
     key_terms=["isotope", "neutron"])
 
@@ -282,10 +318,9 @@ add(id="S55-01", star=S, spec="P7.11", type="typed", level=1,
 add(id="S55-02", star=S, spec="P7.11", type="mcq", level=1,
     stem="A source has an activity of 1 Bq. What does this mean?",
     options=[o("One unstable nucleus decays each second.", True),
-             o("A Geiger-Müller tube records one count each second.", why="That is a count rate. A detector only catches some of the radiation."),
-             o("One nucleus decays each minute.", why="1 Bq is one decay per second, not per minute."),
-             o("The source has one half-life each second.", why="Half-life is a time. Activity is a rate of decay."),
-             o("The radiation travels one metre each second.", why="Activity says nothing about the speed of the radiation.")],
+             o("One unstable nucleus decays each minute.", why="1 Bq is one decay per second, not per minute."),
+             o("A detector records one count each second.", why="That is a count rate. A detector only catches some of the radiation, so activity is not the same as count rate."),
+             o("A detector records one count each minute.", why="That is a count rate, and per minute, not per second.")],
     feedback="Activity = the number of nuclei that decay each second. 1 Bq = 1 decay per second.",
     key_terms=["activity", "becquerel", "decay"])
 
@@ -311,18 +346,18 @@ add(id="S55-04", star=S, spec="P7.11", type="mcq", level=2,
 
 add(id="S55-05", star=S, spec="P7.11", type="multi", pick=2, level=2,
     stem="Choose the two statements that are true as time passes for a radioactive source.",
-    options=[o("Its activity decreases.", True),
-             o("The number of undecayed nuclei decreases.", True),
-             o("Its half-life decreases.", why="The half-life of an isotope is fixed."),
+    options=[o("The number of undecayed nuclei goes down.", True),
+             o("Its half-life stays the same.", True),
+             o("Its activity stays the same.", why="Fewer undecayed nuclei are left, so the activity falls."),
              o("Its activity falls by the same amount every hour.", why="It falls by the same fraction in each half-life, so the drop gets smaller over time."),
-             o("Its activity reaches zero after two half-lives.", why="After two half-lives a quarter of the activity is left.")],
-    feedback="Activity and the number of undecayed nuclei both fall, halving every half-life. The half-life stays the same.",
+             o("The number of undecayed nuclei reaches zero after two half-lives.", why="After two half-lives a quarter are left.")],
+    feedback="The number of undecayed nuclei and the activity both fall, halving every half-life. The half-life itself never changes.",
     key_terms=["activity", "half-life"])
 
 add(id="S55-06", star=S, spec="P7.11", type="numeric", level=1,
     stem="A source has an activity of {k} kBq. What is its activity in Bq?",
     unit={"show": "Bq"},
-    variants=[{"k": k, "answer": round(float(k) * 1000)} for k in ["3.2", "0.45", "12", "1.5", "7.25", "0.8"]],
+    variants=[{"k": k, "answer": round(float(k) * 1000)} for k in ["2", "5", "12", "40", "3.2", "1.5", "0.8", "0.45", "7.25", "0.06", "12.5"]],
     feedback="1 kBq = 1000 Bq, so multiply by 1000.",
     tests={"wrong_from": ["k/1000", "k*100"]},
     key_terms=["becquerel"])
@@ -331,10 +366,9 @@ add(id="S55-06", star=S, spec="P7.11", type="numeric", level=1,
 add(id="S55-07", star=S, spec="P7.12", type="mcq", level=1,
     stem="Which is the best definition of half-life?",
     options=[o("The time taken for the activity of a sample to halve", True),
-             o("Half the time it takes for all the nuclei in a sample to decay", why="A sample never fully decays, so this time does not exist."),
-             o("The time taken for one nucleus to decay", why="We cannot predict when one nucleus will decay. Half-life is about a large number of nuclei."),
-             o("The time taken for the activity to fall to zero", why="Activity halves each half-life; it never quite reaches zero."),
-             o("Half of the time the source has been radioactive", why="Half-life is a fixed time for each isotope.")],
+             o("The time taken for the activity of a sample to fall to zero", why="Activity halves each half-life; it never quite reaches zero."),
+             o("Half the time taken for all the nuclei in a sample to decay", why="A sample never fully decays, so this time does not exist."),
+             o("Half the time taken for one nucleus in a sample to decay", why="We cannot predict when one nucleus will decay. Half-life is about a large number of nuclei.")],
     feedback="Half-life: the time for the activity (or the number of undecayed nuclei) to halve.",
     key_terms=["half-life", "activity"])
 
@@ -397,7 +431,7 @@ UNIT_ACCEPT = {
     "s": ["s", "sec", "secs", "second", "seconds"]}
 
 v = []
-for A0, T, u, n in [(1600, 3, "h", 4), (800, 5, "d", 3), (2400, 8, "d", 2), (6400, 20, "min", 4), (3200, 6, "h", 3),
+for A0, T, u, n in [(800, 10, "min", 2), (1200, 6, "h", 2), (1600, 3, "h", 4), (800, 5, "d", 3), (2400, 8, "d", 2), (6400, 20, "min", 4), (3200, 6, "h", 3),
                     (4800, 12, "y", 2), (9600, 15, "min", 3), (1200, 2, "h", 4), (640, 30, "s", 3), (2000, 4, "d", 2)]:
     v.append({"A0": A0, "T": T, "u": UNITS[u], "t": n * T, "answer": A0 / 2 ** n})
 add(id="S55-13", star=S, spec="P7.13", type="numeric", level=1,
@@ -408,7 +442,7 @@ add(id="S55-13", star=S, spec="P7.13", type="numeric", level=1,
     key_terms=["half-life", "activity"])
 
 v = []
-for A0, T, u, n in [(800, 4, "h", 3), (1200, 10, "min", 2), (6400, 3, "d", 4), (2400, 25, "y", 3), (960, 6, "s", 4),
+for A0, T, u, n in [(4800, 15, "min", 4), (800, 5, "h", 2), (800, 4, "h", 3), (1200, 10, "min", 2), (6400, 3, "d", 4), (2400, 25, "y", 3), (960, 6, "s", 4),
                     (5000, 7, "d", 2), (3600, 45, "min", 2), (4000, 8, "h", 3)]:
     v.append({"A0": A0, "A1": A0 // 2 ** n, "t": n * T, "u": UNITS[u], "ukey": u, "answer": T})
 add(id="S55-14", star=S, spec="P7.13", type="numeric", level=2,
@@ -420,7 +454,7 @@ add(id="S55-14", star=S, spec="P7.13", type="numeric", level=2,
     key_terms=["half-life"])
 
 v = []
-for T, u, frac, n in [(8, "d", "one-eighth", 3), (6, "h", "one-quarter", 2), (5, "min", "one-sixteenth", 4),
+for T, u, frac, n in [(4, "h", "one-eighth", 3), (20, "s", "one-sixteenth", 4), (10, "min", "one-quarter", 2), (8, "d", "one-eighth", 3), (6, "h", "one-quarter", 2), (5, "min", "one-sixteenth", 4),
                       (30, "y", "one-eighth", 3), (12, "s", "one-quarter", 2), (2, "d", "one-sixteenth", 4)]:
     v.append({"T": T, "u": UNITS[u], "frac": frac, "answer": n * T})
 add(id="S55-15", star=S, spec="P7.13", type="numeric", level=2,
@@ -451,7 +485,7 @@ add(id="S55-17", star=S, spec="P7.13", type="numeric", level=2,
     key_terms=["half-life", "mass number"])
 
 v = []
-for A0, A1 in [(6400, 400), (3200, 400), (4800, 300), (1600, 100), (2000, 250), (9600, 600)]:
+for A0, A1 in [(2000, 500), (800, 200), (1200, 300), (600, 75), (9600, 300), (6400, 400), (3200, 400), (4800, 300), (1600, 100), (2000, 250), (9600, 600)]:
     n = 0; a = A0
     while a > A1:
         a //= 2; n += 1
@@ -481,10 +515,10 @@ add(id="S55-20", star=S, spec="P7.13", type="spot", level=2,
     lines=["Number of half-lives = 12 ÷ 3 = 4", "Activity = 1600 ÷ 4", "= 400 Bq"],
     wrong=1,
     fix={"q": "What should that line say?",
-         "options": [o("Activity = 1600 ÷ 2 ÷ 2 ÷ 2 ÷ 2 = 100 Bq", True),
-                     o("Activity = 1600 ÷ 8 = 200 Bq", why="4 half-lives means halving 4 times: ÷ 16, not ÷ 8."),
+         "options": [o("Activity = 1600 ÷ 16 = 100 Bq", True),
+                     o("Activity = 1600 ÷ 8 = 200 Bq", why="4 half-lives means halving 4 times: ÷ 2 ÷ 2 ÷ 2 ÷ 2 = ÷ 16, not ÷ 8."),
                      o("Activity = 1600 ÷ 12 = 133 Bq", why="Divide by 2 for each half-life, not by the time."),
-                     o("Activity = 1600 − 4 = 1596 Bq", why="Activity halves each half-life; it does not drop by a fixed number.")]},
+                     o("Activity = 1600 ÷ 2 = 800 Bq", why="That is only one half-life. 12 hours is 4 half-lives.")]},
     feedback="Halve once for each half-life. 4 half-lives = ÷ 2⁴ = ÷ 16.",
     key_terms=["half-life"])
 
@@ -497,7 +531,7 @@ add(id="S55-21", star=S, spec="P7.13", type="spot", level=2,
          "options": [o("So the half-life is 15 minutes.", True),
                      o("So the half-life is 7.5 minutes.", why="15 minutes is the time to halve once. Do not halve it again."),
                      o("So the half-life is 400 minutes.", why="400 is the activity, read from the other axis."),
-                     o("So the half-life is 800 Bq.", why="Half-life is a time, so its unit is a unit of time.")]},
+                     o("So the half-life is 30 minutes.", why="The activity halved once, in 15 minutes. Don't double it.")]},
     feedback="Half-life is a time. Read it off the time axis, not the activity axis.",
     key_terms=["half-life"])
 
@@ -520,9 +554,9 @@ add(id="S55-23", star=S, spec="P7.13", type="spot", level=3,
     wrong=1,
     fix={"q": "What should that line say?",
          "options": [o("After 2 hours the reading = (340 − 20) ÷ 2 + 20 = 180", True),
-                     o("After 2 hours the reading = 340 ÷ 2 − 20 = 150", why="Take off the background before halving, then add it back."),
-                     o("After 2 hours the reading = (340 − 20) ÷ 2 = 160", why="160 is the source's part only. The counter still picks up the background, so add the 20 back."),
-                     o("After 2 hours the reading = 340 − 20 = 320", why="One half-life has passed, so the source's part halves.")]},
+                     o("After 2 hours the reading = (340 − 20) ÷ 2 − 20 = 140", why="The counter still picks up the background, so add it back. Don't take it off twice."),
+                     o("After 2 hours the reading = (340 + 20) ÷ 2 − 20 = 160", why="The background is already in the 340. Take it off first, halve, then add it back."),
+                     o("After 2 hours the reading = (340 ÷ 2) + 20 = 190", why="Take the background off before halving, or it gets halved too.")]},
     feedback="Only the source's part halves. The background stays the same.",
     key_terms=["background radiation", "count rate"])
 
@@ -533,24 +567,41 @@ add(id="S55-24", star=S, spec="P7.12", type="spot", level=2,
            "So the activity has gone down."],
     wrong=1,
     fix={"q": "What should that line say?",
-         "options": [o("After two half-lives, half of the rest have decayed, so a quarter are left.", True),
-                     o("After two half-lives, none have decayed.", why="Nuclei keep decaying all the time."),
-                     o("After two half-lives, a third are left.", why="Halve, then halve again: 1/2 × 1/2 = 1/4."),
-                     o("After two half-lives, the half-life is shorter.", why="The half-life never changes.")]},
+         "options": [o("After two half-lives, a quarter of them are left.", True),
+                     o("After two half-lives, none of them are left.", why="Each half-life halves what is left, so some always remain."),
+                     o("After two half-lives, a third of them are left.", why="Halve, then halve again: 1/2 × 1/2 = 1/4."),
+                     o("After two half-lives, an eighth of them are left.", why="An eighth is left after three half-lives, not two.")]},
     feedback="Each half-life halves what is left: 1 → 1/2 → 1/4 → 1/8. It never reaches zero.",
     key_terms=["half-life", "undecayed nuclei"])
+
+# ---------------------------------------------------------------------
+# Easier and harder versions of the templated questions (John, 16 Dec: separate questions, one level each)
+nb = lambda n: 0 if n <= 40 else 1 if n < 100 else 2          # mass number bands
+split("S51-03", lambda v: nb(v["A"]))
+split("S51-08", lambda v: 0 if v["Z"] <= 11 else 1 if v["Z"] <= 26 else 2)
+split("S51-16", lambda v: nb(v["answer"]))
+split("S55-06", lambda v: 0 if "." not in v["k"] else 1 if len(v["k"].split(".")[1]) == 1 and v["k"] != "12.5" else 2,
+      notes=("whole numbers", "one decimal place", "awkward decimals"))
+hl = ("2 half-lives", "3 half-lives", "4 or more half-lives")
+split("S55-13", lambda v: v["t"] // v["T"] - 2, notes=hl)
+split("S55-14", lambda v: {4: 0, 8: 1, 16: 2}[v["A0"] // v["A1"]], notes=hl)
+split("S55-15", lambda v: ["one-quarter", "one-eighth", "one-sixteenth"].index(v["frac"]), notes=("one-quarter", "one-eighth", "one-sixteenth"))
+split("S55-18", lambda v: min(v["answer"] - 2, 2), notes=hl)
 
 # ---------------------------------------------------------------------
 # Small sanity checks
 for it in items:
     if it["type"] in ("mcq", "multi"):
         n_ok = sum(1 for x in it["options"] if x["ok"])
-        assert n_ok == (it.get("pick", 1)), it["id"]
+        assert n_ok == it.get("pick", 1) or it.get("pick") == "all", it["id"]
         for x in it["options"]:
             assert x["ok"] or x["why"], (it["id"], x["t"])
     if it["type"] == "twotier":
         for tier in ("tier1", "tier2"):
             assert sum(1 for x in it[tier]["options"] if x["ok"]) == 1, it["id"]
+    if it["type"] == "columns":
+        for col in it["columns"]:
+            assert sum(1 for x in col["options"] if x["ok"]) == 1, it["id"]
     if it["type"] == "spot":
         assert sum(1 for x in it["fix"]["options"] if x["ok"]) == 1, it["id"]
         assert 0 <= it["wrong"] < len(it["lines"])
@@ -560,6 +611,7 @@ for it in items:
             if isinstance(a, float) and a.is_integer():
                 vv["answer"] = int(a)
 
+items.sort(key=lambda i: (i["star"], int(i["spec"].split(".")[1]), i["id"]))
 ids = [i["id"] for i in items]
 assert len(ids) == len(set(ids))
 
@@ -595,7 +647,8 @@ out = {
         "sig_figs": "numbers marked right within 0.5% (3 s.f.) unless an item sets sf",
         "units": "unit shown after the box unless the item asks for it; then number and unit must both be right",
         "typed": "case, spaces, punctuation and 'the/a/an' ignored; 1 letter slip allowed in words of 4-7 letters, 2 in 8+; reject list checked first",
-        "mcq": "options shuffled each time; 'choose two' needs exactly both; two-tier needs both tiers right"
+        "mcq": "options shuffled each time; 'choose two' needs exactly both; two-tier and two-column items need every part right",
+        "nuclide": "student types the top and bottom numbers of the symbol; both must be exact"
     },
     "stars": STARS,
     "items": items,

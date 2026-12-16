@@ -83,6 +83,12 @@ table.vars th{color:var(--dim);font-weight:700}
 input.tx{min-height:var(--tap);padding:0 14px;font:inherit;color:var(--ink);background:var(--panel-solid);border:1px solid var(--edge2);border-radius:12px;width:260px}
 input.tx.num{width:180px}
 input.tx.unit{width:120px}
+input.tx.sm{width:76px;min-height:40px;text-align:right;padding:0 10px}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.cols b{display:block;margin-bottom:2px}
+.nucin{display:inline-flex;align-items:center;gap:8px;margin:4px 0}
+.nucin .st{display:flex;flex-direction:column;gap:6px}
+.nucin .sym{font:800 56px/1 var(--font-head)}
 input.tx:focus{outline:2px solid var(--focus);outline-offset:1px}
 .hint{color:var(--dim);font-size:var(--fs-cap)}
 .acts{display:flex;gap:10px;margin-top:14px;align-items:center}
@@ -126,7 +132,7 @@ svg.gr text{fill:var(--mut);font:600 13px var(--font-body)}
 "use strict";
 var D = window.LK_QUESTIONS.radioactivity, M = window.LKMark;
 var ITEMS = D.items, state = {star: "S51", mode: "review", vi: {}, resp: {}, done: {}};
-var KIND = {mcq: "Multiple choice", multi: "Choose two", twotier: "Two-part", typed: "Typed answer", numeric: "Calculation", spot: "Spot the error"};
+var KIND = {mcq: "Multiple choice", multi: "Choose several", twotier: "Two-part", columns: "Two columns", nuclide: "Complete the symbol", typed: "Typed answer", numeric: "Calculation", spot: "Spot the error"};
 var LEVEL = {1: "Recall", 2: "Apply", 3: "Stretch"};
 var $ = function(s, r){ return (r || document).querySelector(s); };
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -180,7 +186,9 @@ function markingLine(it){
     return "Marked: " + t + "; " + u + (it.sf ? "; must be " + it.sf + " s.f." : "") + ".";
   }
   if (it.type === "typed") return "Marked: case, spaces and punctuation ignored; small spelling slips allowed; not-accepted list checked first.";
-  if (it.type === "multi") return "Marked: both right answers needed, nothing else ticked.";
+  if (it.type === "multi") return "Marked: every right answer ticked and nothing else" + (it.pick === "all" ? " (the number of right answers is not given)." : ".");
+  if (it.type === "columns") return "Marked: one pick in each column; every column must be right. Options shuffled in each column.";
+  if (it.type === "nuclide") return "Marked: both numbers must be exact whole numbers.";
   if (it.type === "twotier") return "Marked: both parts must be right.";
   if (it.type === "spot") return "Marked: the right line and the right correction.";
   return "Marked: options shuffled each time.";
@@ -188,7 +196,7 @@ function markingLine(it){
 
 // ---------- review mode ----------
 function reviewCard(it){
-  var v = M.variantOf(it, 0), h = '<div class="card"><div class="meta"><b>' + it.id + '</b><span class="kind">' + KIND[it.type] + '</span>' + lvl(it.level) + '<span>' + it.spec + '</span></div>';
+  var v = M.variantOf(it, 0), h = '<div class="card"><div class="meta"><b>' + it.id + '</b><span class="kind">' + KIND[it.type] + '</span>' + lvl(it.level) + (it.band ? '<span>' + esc(it.band) + '</span>' : '') + '<span>' + it.spec + '</span></div>';
   h += '<p class="stem">' + rich(it.stem, v) + '</p>';
   if (it.graph) h += graph(it, v);
   if (it.type === "mcq" || it.type === "multi"){
@@ -202,6 +210,19 @@ function reviewCard(it){
         return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t) + '</span><span class="why">' + esc(o.why) + '</span>') + '</li>';
       }).join('') + '</ul></div>';
     });
+  }
+  if (it.type === "columns"){
+    h += '<div class="cols">' + it.columns.map(function(c){
+      return '<div><b>' + esc(c.q) + '</b><ul class="opts">' + c.options.map(function(o){
+        return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t) + '</span><span class="why">' + esc(o.why) + '</span>') + '</li>';
+      }).join('') + '</ul></div>';
+    }).join('') + '</div>';
+  }
+  if (it.type === "nuclide"){
+    h += '<div class="rowl"><span class="lab">' + it.variants.length + ' versions</span>' + it.variants.map(function(vv){
+      return '<span class="chip">' + esc(vv.name) + ' → <b class="ans">' + rich('[[' + vv.answer.A + '|' + vv.answer.Z + '|' + vv.X + ']]') + '</b></span>';
+    }).join('') + '</div>';
+    h += '<div class="rowl"><span class="lab">Wrong answers it explains</span><span class="hint">' + Object.keys(it.errors).map(function(k){ return esc(it.errors[k]); }).join(' · ') + '</span></div>';
   }
   if (it.type === "typed"){
     h += '<div class="rowl"><span class="lab">Accepted</span>' + it.accept.map(function(a){ return '<span class="chip">' + esc(a) + '</span>'; }).join('') + '</div>';
@@ -232,21 +253,27 @@ function tryCard(it, key, opts){
   opts = opts || {};
   var vi = state.vi[key] || 0, v = M.variantOf(it, vi), r = state.resp[key], res = state.done[key];
   var h = '<div class="card" data-key="' + key + '" data-id="' + it.id + '">';
-  if (!opts.bare) h += '<div class="meta"><b>' + it.id + '</b><span class="kind">' + KIND[it.type] + '</span>' + lvl(it.level) + '<span>' + it.spec + '</span></div>';
+  if (!opts.bare) h += '<div class="meta"><b>' + it.id + '</b><span class="kind">' + KIND[it.type] + '</span>' + lvl(it.level) + (it.band ? '<span>' + esc(it.band) + '</span>' : '') + '<span>' + it.spec + '</span></div>';
   h += '<p class="stem">' + rich(it.stem, v) + '</p>';
   if (it.graph) h += graph(it, v);
   function choices(list, k, multi, field){
     var ord = shuffled(key + field, list.length);
     return ord.map(function(i){
-      var o = list[i], on = multi ? (r && r.indexOf(i) >= 0) : (field === "t1" ? r && r[0] === i : field === "t2" ? r && r[1] === i : field === "fix" ? r && r.fix === i : r === i);
+      var o = list[i], ck = /^c\d$/.test(field) ? +field[1] : -1;
+      var on = multi ? (r && r.indexOf(i) >= 0) : ck >= 0 ? (r && r[ck] === i) : (field === "t1" ? r && r[0] === i : field === "t2" ? r && r[1] === i : field === "fix" ? r && r.fix === i : r === i);
       var cls = 'choice' + (multi ? ' sq' : '') + (on ? ' on' : '');
       if (res && on) cls += o.ok ? ' right' : ' wrong';
       return '<button class="' + cls + '" data-f="' + field + '" data-i="' + i + '"' + (res ? ' disabled' : '') + '><span class="bx"></span><span>' + rich(o.t, v) + '</span></button>';
     }).join('');
   }
   if (it.type === "mcq") h += choices(it.options, key, false, "one");
-  if (it.type === "multi") h += '<div class="hint">Choose two.</div>' + choices(it.options, key, true, "multi");
+  if (it.type === "multi") h += '<div class="hint">' + (it.pick === "all" ? 'Choose all that apply.' : 'Choose two.') + '</div>' + choices(it.options, key, true, "multi");
   if (it.type === "twotier") h += '<div class="tier"><b>' + esc(it.tier1.q) + '</b>' + choices(it.tier1.options, key, false, "t1") + '</div><div class="tier"><b>' + esc(it.tier2.q) + '</b>' + choices(it.tier2.options, key, false, "t2") + '</div>';
+  if (it.type === "columns") h += '<div class="cols">' + it.columns.map(function(c, k){ return '<div><b>' + esc(c.q) + '</b>' + choices(c.options, key, false, "c" + k) + '</div>'; }).join('') + '</div>';
+  if (it.type === "nuclide"){
+    var nr = r || {};
+    h += '<div class="nucin"><span class="st"><input class="tx sm" data-f="A" inputmode="numeric" aria-label="Top number" value="' + esc(nr.A || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off"><input class="tx sm" data-f="Z" inputmode="numeric" aria-label="Bottom number" value="' + esc(nr.Z || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off"></span><span class="sym">' + esc(M.fill(it.symbol, v)) + '</span></div>';
+  }
   if (it.type === "typed") h += '<div class="inrow"><input class="tx" data-f="text" value="' + esc(r || '') + '" placeholder="' + esc(it.answer_hint || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off" spellcheck="false"></div>';
   if (it.type === "numeric"){
     var rr = r || {};
@@ -272,6 +299,7 @@ function tryCard(it, key, opts){
       if (res.unreadable) why.push("That isn't a number the hub can read. Type digits only, e.g. 1600 or 1.6 × 10^3.");
       why.push("Answer: " + res.answer + " " + M.fill((it.unit && it.unit.show) || (v.u || ''), v));
     }
+    if (it.type === "nuclide" && !res.ok) why.push("Answer: " + res.answer.A + " on top, " + res.answer.Z + " at the bottom.");
     if (it.type === "typed" && !res.ok) why.push("Accepted: " + it.accept.slice(0, 3).join(", "));
     if (it.type === "spot" && !res.ok && !res.lineOk) why.unshift("The error is in line " + (it.wrong + 1) + ".");
     h += '<div class="res ' + (res.ok ? 'ok' : 'no') + '"><span class="rt">' + (res.ok ? '✓ Correct' : '✗ Not yet') + '</span>' + (why.length ? why.map(function(w){ return '<div class="why">' + esc(w) + '</div>'; }).join('') : '') + '</div>';
@@ -289,12 +317,13 @@ document.addEventListener("click", function(e){
   if (state.done[key] && !el.dataset.act) return;
   var f = el.dataset.f, i = +el.dataset.i, r = state.resp[key];
   if (f === "one") state.resp[key] = i;
-  if (f === "multi"){ r = (r || []).slice(); var p = r.indexOf(i); if (p >= 0) r.splice(p, 1); else if (r.length < it.pick) r.push(i); state.resp[key] = r; }
+  if (f === "multi"){ r = (r || []).slice(); var p = r.indexOf(i); if (p >= 0) r.splice(p, 1); else if (it.pick === "all" || r.length < it.pick) r.push(i); state.resp[key] = r; }
   if (f === "t1" || f === "t2"){ r = (r || [null, null]).slice(); r[f === "t1" ? 0 : 1] = i; state.resp[key] = r; }
+  if (/^c\d$/.test(f)){ r = (r || it.columns.map(function(){ return null; })).slice(); r[+f[1]] = i; state.resp[key] = r; }
   if (f === "line"){ state.resp[key] = {line: i, fix: (r || {}).fix}; }
   if (f === "fix"){ state.resp[key] = {line: (r || {}).line, fix: i}; }
   if (el.dataset.act === "check"){ readInputs(card, key, it); state.done[key] = M.markItem(it, state.vi[key] || 0, state.resp[key]); if (state.check) state.check.results.push(state.done[key].ok); }
-  if (el.dataset.act === "again"){ delete state.done[key]; delete state.resp[key]; delete order[key + "one"]; delete order[key + "multi"]; delete order[key + "fix"]; state.vi[key] = (state.vi[key] || 0) + 1; }
+  if (el.dataset.act === "again"){ delete state.done[key]; delete state.resp[key]; delete order[key + "one"]; delete order[key + "multi"]; delete order[key + "fix"]; delete order[key + "c0"]; delete order[key + "c1"]; state.vi[key] = (state.vi[key] || 0) + 1; }
   if (el.dataset.act === "next"){ state.check.pos++; }
   paint(card, key, it);
 });
@@ -303,6 +332,7 @@ document.addEventListener("keydown", function(e){
 });
 function readInputs(card, key, it){
   if (it.type === "typed") state.resp[key] = card.querySelector('[data-f="text"]').value;
+  if (it.type === "nuclide") state.resp[key] = {A: card.querySelector('[data-f="A"]').value, Z: card.querySelector('[data-f="Z"]').value};
   if (it.type === "numeric"){ var u = card.querySelector('[data-f="unit"]'); state.resp[key] = {value: card.querySelector('[data-f="value"]').value, unit: u ? u.value : undefined}; }
 }
 function paint(card, key, it){
