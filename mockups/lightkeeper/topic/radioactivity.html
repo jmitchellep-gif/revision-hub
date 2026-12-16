@@ -222,6 +222,32 @@ table.rtab{width:100%;border-collapse:collapse}
 .prow .txt b,.ex .txt b{font-weight:inherit}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--panel-solid);border:1px solid var(--edge2);border-radius:12px;padding:12px 20px;font-size:var(--fs-small);box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
+/* phones: one column, star list as a scrolling strip, map rows stacked (no sideways page scroll) */
+@media (max-width:760px){
+.top{flex-wrap:wrap;gap:8px 12px;padding:10px 14px}
+.top .who{margin-left:0}
+.wrap{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px 14px 60px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+nav h2,nav .sub{display:none}
+nav a.item{flex:none;margin:0;border-color:var(--edge)}
+nav a.item .nm{white-space:nowrap}
+.grid,.split{grid-template-columns:minmax(0,1fr)}
+.lgrid{grid-template-columns:minmax(0,1fr)}
+.headrow{flex-direction:column;align-items:stretch}
+.conf{align-items:flex-start}
+.next{flex-direction:column;align-items:stretch;gap:14px;padding:18px}
+.next .or{flex-wrap:wrap}
+.legend{flex-wrap:wrap;gap:8px 18px}
+h1.title{font-size:26px}
+table.map,table.map tbody,table.map tr,table.map td{display:block;width:100%}
+table.map thead{display:none}
+table.map tr{border-bottom:1px solid var(--edge)}
+table.map td{border-bottom:0;padding:6px 14px}
+table.map td:first-child{padding-top:14px}
+table.map td:last-child{padding-bottom:14px}
+.bs{white-space:normal}
+.work{grid-template-columns:max-content max-content minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -247,7 +273,7 @@ table.rtab{width:100%;border-collapse:collapse}
 <script src="../questions/mark.js"></script><script src="../questions/radioactivity-data.js"></script>
 <script>
 var T = window.COSMOS_TOPIC, S = T.stars;
-var VIEWS = {parts: function(id){ return (window.COSMOS_EXAM || []).filter(function(p){ return p.star === id; }); }};
+var VIEWS = {parts: function(id){ return window.COSMOS_VIEWS ? window.COSMOS_VIEWS.parts(id) : []; }}; // route-aware (4SD0 skips Paper 2P)
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 var I = {
   star: '<path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3L2.9 9.4l6.4-.7z" fill="currentColor"/>',
@@ -327,6 +353,8 @@ function renderNav(cur){
   });
   h += '<a class="item rv' + (cur === "review" ? " on" : "") + '" href="#review">' + ic("check", "") .replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Topic review</span></a>';
   document.getElementById("nav").innerHTML = '<h2>Radioactivity</h2>' + h;
+  var nav = document.getElementById("nav"), on = nav.querySelector("a.item.on");   // phones: keep the current star in view in the strip
+  if (on && window.innerWidth <= 760) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
 }
 
 /* build status of each part, for the topic map */

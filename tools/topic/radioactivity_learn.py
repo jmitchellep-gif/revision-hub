@@ -35,7 +35,7 @@ CARDS = {
        "Unstable nuclei can give out three types of ionising radiation: alpha (α) particles, beta (β−) particles and gamma (γ) rays.",
        "Ionising radiation knocks electrons out of atoms, turning them into ions.",
        "Decay is random: you cannot predict which nucleus will decay next, or when."],
-  ex=dict(q="A detector clicks 30 times one minute and 26 times the next, with the same source. Why?",
+  ex=dict(q="A detector clicks 30 times in one minute and 26 times the next, with the same source. Why?",
           steps=["decay is random: each nucleus decays at an unpredictable moment",
                  "so the number of decays in each minute varies",
                  "background radiation also varies randomly"]),
