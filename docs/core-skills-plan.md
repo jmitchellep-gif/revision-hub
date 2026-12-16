@@ -128,7 +128,7 @@ Rocket parts and the observation-deck restore groups are being remapped to these
 4. Target grade sets start only, same bar. 5. Mk I for launch, II/III upgrades.
 6. Interpreting opens after 8.3, alongside drawing. 7. First build: clickable mock-up of skill 8 (9 rungs).
 
-## Exam weight per skill spec point (16 Dec, from the tagged question bank; counts kept in project files only)
+## Exam weight per skill spec point (16 Dec, PROVISIONAL: first tagging capped at 2-3 tags per question; to be redone after uncapped retag)
 - Weights: Heavy (40+ student-bank parts, 18 points), Regular (10-39, 22 points), Rare (under 10, 8 points: S1.6, S1.9, S1.12, S1.15, S1.17, S2.3, S2.4, S2.14).
 - Proposed: Skill tests, Mk checks and the diagnostic give Heavy 3 items, Regular 2, Rare 1.
 - Exam-style items from the bank for Heavy/Regular; Rare points get school-written items (~3 templates each, fresh values, ~24 in all). Rung practice is our own writing for every rung.
