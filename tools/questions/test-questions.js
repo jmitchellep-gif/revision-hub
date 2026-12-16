@@ -50,7 +50,9 @@ for (const f of files) {
         const a = v.answer;
         [String(a), Number(a).toPrecision(3), Number(a).toPrecision(4)].forEach(s => ok(s) ? pass++ : bad(it.id + "#" + vi, `answer ${s} not right`));
         if (a >= 1000) ok(Number(a).toLocaleString("en-GB")) ? pass++ : bad(it.id, "comma number");
-        const off = it.tol && it.tol.abs_from_tmax ? a + 1.5 * v.tmax / it.tol.abs_from_tmax : a * 1.02; // graph items allow one small square
+        const absTol = it.tol && it.tol.abs != null ? it.tol.abs : null;
+        const off = it.tol && it.tol.abs_from_tmax ? a + 1.5 * v.tmax / it.tol.abs_from_tmax : absTol != null ? a + 1.5 * absTol : a * 1.02; // graph items allow one small square
+        if (absTol != null) ok(String(+(a + 0.9 * absTol).toPrecision(6))) ? pass++ : bad(it.id, "within the stated reading tolerance not right");
         !ok(String(+off.toPrecision(6))) ? pass++ : bad(it.id + "#" + vi, `${off} (just outside tolerance) marked right`);
         if (it.tol && it.tol.abs_from_tmax) ok(String(a + 0.9 * v.tmax / it.tol.abs_from_tmax)) ? pass++ : bad(it.id, "within one small square not right");
         !ok("") ? pass++ : bad(it.id, "blank marked right");

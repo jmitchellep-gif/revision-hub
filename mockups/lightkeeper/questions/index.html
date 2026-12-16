@@ -212,7 +212,29 @@ $("#nav").addEventListener("click", function(e){
 
 function lvl(n){ var h = '<span class="lvl" title="' + LEVEL[n] + '">'; for (var i = 1; i <= 3; i++) h += '<i class="' + (i <= n ? 'f' : '') + '"></i>'; return h + '<b>' + LEVEL[n] + '</b></span>'; }
 
+function lineGraph(g){
+  // kind "line": axes from 0, gridlines (major every xstep/ystep, 5 small squares each), straight segments through pts.
+  var W = 520, H = 330, L = 64, B = 50, R = 30, Tp = 14, pw = W - L - R, ph = H - B - Tp;
+  var xm = +g.xmax, ym = +g.ymax, xs = +g.xstep, ys = +g.ystep, nx = Math.round(xm / xs), ny = Math.round(ym / ys);
+  var X = function(x){ return L + pw * x / xm; }, Y = function(y){ return Tp + ph - ph * y / ym; };
+  var s = '<svg class="gr" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="Graph of ' + esc(g.ylabel) + ' against ' + esc(g.xlabel) + '">', i;
+  for (i = 0; i <= nx * 5; i++) s += '<line x1="' + X(xm * i / (nx * 5)) + '" y1="' + Tp + '" x2="' + X(xm * i / (nx * 5)) + '" y2="' + (Tp + ph) + '" stroke="var(--edge' + (i % 5 ? '' : '2') + ')" stroke-width="' + (i % 5 ? .5 : 1) + '"/>';
+  for (i = 0; i <= ny * 5; i++) s += '<line x1="' + L + '" y1="' + Y(ym * i / (ny * 5)) + '" x2="' + (L + pw) + '" y2="' + Y(ym * i / (ny * 5)) + '" stroke="var(--edge' + (i % 5 ? '' : '2') + ')" stroke-width="' + (i % 5 ? .5 : 1) + '"/>';
+  var num = function(n){ return String(+n.toPrecision(6)); };
+  for (i = 0; i <= nx; i++) s += '<text x="' + X(xs * i) + '" y="' + (Tp + ph + 20) + '" text-anchor="middle">' + num(xs * i) + '</text>';
+  for (i = 0; i <= ny; i++) s += '<text x="' + (L - 8) + '" y="' + (Y(ys * i) + 4) + '" text-anchor="end">' + num(ys * i) + '</text>';
+  (g.lines || []).forEach(function(ln, k){
+    var d = ln.pts.map(function(p, j){ return (j ? 'L' : 'M') + X(+p[0]).toFixed(1) + ' ' + Y(+p[1]).toFixed(1); }).join('');
+    s += '<path d="' + d + '" fill="none" stroke="var(--ink)" stroke-width="2.2"' + (k ? ' stroke-dasharray="7 5"' : '') + '/>';
+    if (ln.label){ var e = ln.pts[ln.pts.length - 1]; s += '<text x="' + (X(+e[0]) + 6) + '" y="' + (Y(+e[1]) + 5) + '" font-weight="700">' + esc(ln.label) + '</text>'; }
+  });
+  s += '<text x="' + (L + pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(g.xlabel) + '</text>';
+  s += '<text transform="translate(16 ' + (Tp + ph / 2) + ') rotate(-90)" text-anchor="middle">' + esc(g.ylabel) + '</text>';
+  return s + '</svg>';
+}
+
 function graph(it, v){
+  if (it.graph.kind === "line") return lineGraph(JSON.parse(M.fill(JSON.stringify(it.graph), v)));
   var g = it.graph, A0 = +M.fill(g.A0, v), T = +M.fill(g.T, v), tmax = +M.fill(g.tmax, v);
   var W = 520, H = 330, L = 64, B = 50, R = 14, Tp = 14, pw = W - L - R, ph = H - B - Tp;
   var ymax = Math.ceil(A0 / 200) * 200; if (ymax < A0 * 1.05) ymax += 200;

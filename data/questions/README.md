@@ -91,3 +91,17 @@ A typed item may carry `accept_if` and `reject_words` as well as `accept`/`rejec
 ```
 
 `accept_if` is a list of word sets: the answer is right if every word of ANY set appears in it (plurals and letter slips allowed, never for NOT_A_SLIP words). `reject_words` vetoes the key-word route when any of those words appears. Listed `reject` answers are still checked first, so their reject_why feedback still shows. Use this for explanation answers where students phrase the same idea many ways; keep exact `accept` lists for single-term answers.
+
+## Lessons from the Electricity reviews (17 Dec)
+
+Two more blind rounds (Electricity) added these to the Radioactivity list:
+
+10. **Explanation answers need key-word marking** (`accept_if` / `reject_words`): a fixed phrase list always misses fair phrasings ("they're equal", "same as the supply"). Use veto words for answers that go the wrong way ("not", "less", "different").
+11. **Spot the error "hub" sets:** when every wrong correction is the key with one thing changed, the key is the option sharing most with the others. Build corrections as a 2 × 2 grid of two independent choices.
+12. **Numbers students round:** choose data whose answers are exact or clearly 3 s.f., so a student giving 2 s.f. from 2 s.f. data isn't marked wrong.
+13. **Easier/medium/harder versions must differ by a real step** (a conversion, a rearrangement, an extra stage), not just bigger numbers.
+14. **Lines in Spot the error start with a capital letter** and are laid out as a student writes them.
+
+## Line graphs (17 Dec)
+
+Any item can carry a graph students read: `graph=dict(kind="line", xlabel="time in s", ylabel="distance in m", xmax=40, ymax=200, xstep=5, ystep=20, lines=[dict(pts=[[0,0],[20,"{d}"],[40,"{d}"]], label="A")])`. Axes start at 0; labelled every step, 5 small squares per step; straight segments join the points (give more points for a curve). One line, or two labelled lines (the second is dashed). Values can be `{variant}` fills. For a reading, set `tol=dict(abs=...)` to one small square. The build checks every point lies on the axes.

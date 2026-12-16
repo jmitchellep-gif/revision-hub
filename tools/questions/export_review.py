@@ -48,6 +48,9 @@ def render(it, rnd):
             a0, T, tm = float(g["A0"]), float(g["T"]), float(g["tmax"])
             pts = ", ".join(f"t={tm*i/10:g}: {a0*0.5**(tm*i/10/T):.0f}" for i in range(11))
             out.append(f"  [graph, {g['ylabel']} against {g['xlabel']}; points read off the curve: {pts}]")
+        elif g.get("kind") == "line":  # what a student sees: axes and the straight segments between the given points
+            segs = "; ".join((f"line {ln['label']}: " if ln.get("label") else "line: ") + " -> ".join(f"({p[0]}, {p[1]})" for p in ln["pts"]) for ln in g["lines"])
+            out.append(f"  [graph, {g['ylabel']} against {g['xlabel']}; x axis 0-{g['xmax']} (labelled every {g['xstep']}, 5 small squares each), y axis 0-{g['ymax']} (every {g['ystep']}); straight segments joining {segs}]")
         else:
             out.append(f"  [graph: {json.dumps(g)[:400]}]")
     if t in ("mcq", "multi"):

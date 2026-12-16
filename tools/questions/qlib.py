@@ -8,6 +8,11 @@ Text markup: [[A|Z|X]] = stacked nuclide. {name} in any text is filled from the 
 """
 import json, os, csv
 from collections import Counter
+import re as _re
+
+
+def fill(text, v):
+    return _re.sub(r"\{(\w+)\}", lambda m: str(v.get(m.group(1), m.group(0))), text)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 items = []
@@ -103,7 +108,7 @@ def split(item_id, band, notes=("easier numbers", "medium numbers", "harder numb
     for k, suffix in enumerate("abc"):
         vs = [v for v in it["variants"] if band(v) == k]
         assert len(vs) >= 3, (item_id, suffix, len(vs))
-        new.append(dict(it, id=item_id + suffix, level=levels[k], band=notes[k], variants=vs))
+        new.append(dict(json.loads(json.dumps(it)), id=item_id + suffix, level=levels[k], band=notes[k], variants=vs))
     items[i:i] = new
 
 
@@ -120,6 +125,18 @@ def check(stars):
             assert n_ok == it.get("pick", 1) or (it.get("pick") == "all" and n_ok >= 1), it["id"]
             for x in it["options"]:
                 assert x["ok"] or x["why"], (it["id"], x["t"])
+        g = it.get("graph")
+        if g and g.get("kind") == "line":   # a graph students read: every point on the grid, whole number of labelled steps
+            for v in (it.get("variants") or [{}]):
+                gg = json.loads(fill(json.dumps(g), v))
+                for k in ("xlabel", "ylabel", "xmax", "ymax", "xstep", "ystep", "lines"):
+                    assert k in gg, (it["id"], "line graph needs " + k)
+                xm, ym = float(gg["xmax"]), float(gg["ymax"])
+                assert abs(xm / float(gg["xstep"]) - round(xm / float(gg["xstep"]))) < 1e-9 and abs(ym / float(gg["ystep"]) - round(ym / float(gg["ystep"]))) < 1e-9, (it["id"], "axis max must be whole steps")
+                assert 1 <= len(gg["lines"]) <= 2 and (len(gg["lines"]) == 1 or all(l.get("label") for l in gg["lines"])), (it["id"], "one line, or two labelled lines")
+                for l in gg["lines"]:
+                    for x, y in l["pts"]:
+                        assert 0 <= float(x) <= xm and 0 <= float(y) <= ym, (it["id"], "graph point off the axes", x, y)
         if it["type"] == "twotier":
             for tier in ("tier1", "tier2"):
                 assert sum(1 for x in it[tier]["options"] if x["ok"]) == 1, it["id"]
