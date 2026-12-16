@@ -309,7 +309,7 @@ function hitTest(x,y){let best=null,bd=24;NODES.forEach(n=>{if(!n.vis)return;let
  const tl=TOP.find(T=>(T.lab&&x>=T.lab[0]&&x<=T.lab[0]+T.lab[2]&&y>=T.lab[1]&&y<=T.lab[1]+T.lab[3]));if(tl)return{topic:tl,title:true};
  const tz=TOP.find(T=>T.tease&&Math.hypot(T.tease[0]-x,T.tease[1]-y)<T.tease[2]+10);if(tz)return{topic:tz};
  /* anywhere on an arm picks that arm: the traced arm shape first */
- if(AM){const [fx,fy]=SCi(x,y),ix=Math.round(fx),iy=Math.round(fy);if(ix>=0&&iy>=0&&ix<IW&&iy<IH){const p=iy*IW+ix;if(AM.lab[p]&&AM.al[p]>.25)return{topic:TOP[AM.lab[p]-1]}}}
+ if(AM){const [fx,fy]=SCi(x,y),ix=Math.round(fx),iy=Math.round(fy);if(ix>=0&&iy>=0&&ix<IW&&iy<IH){const p=iy*IW+ix;if(AM.lab[p]&&AM.al[p]>.06)return{topic:TOP[AM.lab[p]-1]}}}
  let ba=null,bd2=1e9;TOP.forEach(T=>T.arm.pts.forEach((p,i)=>{const [px,py]=SC(p[0],p[1]),d=Math.hypot(px-x,py-y);if(d<36*cam.s&&d<bd2&&T.arm.L[i]>40){bd2=d;ba=T}}));return ba?{topic:ba}:null}
 cv.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
  if(drag){ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2&&drag.d0){goal.s=clampS(drag.s0*dist()/drag.d0);userMoved=true;return}
@@ -324,6 +324,7 @@ cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.
  /* while an arm is in focus, a click anywhere that isn't that arm (its stars, names or body) goes back to the whole galaxy */
  if(FOC>=0&&!(h&&((h.star&&h.star.s.t-1===FOC)||(h.topic&&h.topic.i===FOC)))){userMoved=false;FOC=-1;home();dirty=1;return}
  if(!h)return;
+ if(FOC<0&&h.star){focusOn(h.star.s.t-1);return}
  if(h.star)nav("#star-"+h.star.s.id);else if(h.disc)nav(GAME?"#codex":"#realm-"+h.disc.t);else if(h.topic){if(FOC===h.topic.i&&h.title)nav("#realm-"+(h.topic.i+1));else focusOn(h.topic.i)}});
 cv.addEventListener("wheel",e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:.87,e.clientX-b.left,e.clientY-b.top)},{passive:false});
 document.getElementById("zin").onclick=()=>zoomAt(1.35);document.getElementById("zout").onclick=()=>zoomAt(1/1.35);
