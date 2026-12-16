@@ -110,6 +110,36 @@ There is one confidence scale everywhere students rate (decided by John, Wed 16 
 
 Students rate each star on this scale. Choosing level 3, or tapping "Not sure, show me the points", opens that star's spec points so each one can be rated on the same scale, and the star's level then follows from its point ratings. This catches stars that are strong on one point and weak on another without multiplying the taps for everyone. Quizzes still confirm or overturn ratings at either level, and point ratings give the next-step rules a sharper target for Check your rating and the fix activities.
 
+### Target grade sets the bar (proposal)
+
+The student's target grade (one editable value, decided by John on Wed 16 Dec) moves the game thresholds in steps of 5 percentage points per grade, anchored on target 6, which keeps today's rules (Young at 40%, Bright at 70%). Real scores never change: the student and teacher always see the actual percentage.
+
+| Target grade | Star lit (Young): every point at least | Bright: every point at least | Extra for Bright | Question mix when starting (recall / apply / multi-step or extended) |
+| --- | --- | --- | --- | --- |
+| 1-3 | 25% | 55% | none | 70 / 30 / 0 |
+| 4 | 30% | 60% | none | 60 / 35 / 5 |
+| 5 | 35% | 65% | none | 50 / 40 / 10 |
+| 6 | 40% | 70% | none | 40 / 40 / 20 |
+| 7 | 45% | 75% | one multi-step item right on that star | 30 / 40 / 30 |
+| 8 | 50% | 80% | one multi-step or extended item right | 20 / 40 / 40 |
+| 9 | 55% | 85% | one extended (6-mark style) item right | 20 / 35 / 45 |
+
+Formula for the build: Young = 40 + 5 × (target − 6), Bright = 70 + 5 × (target − 6), each clamped to 25-55% and 55-85%.
+
+What stays the same for everyone, and why:
+
+- **The pass mark on a Star check stays at 3 of 4 (about 75-80%).** A high success rate is what makes retrieval useful (Rosenshine), so the difficulty of the items changes with the target, not the pass mark.
+- **Review gaps stay the same** (7, 14, 30, 60 days). Forgetting doesn't depend on the target.
+- **Questions adapt after the start.** The mix in the table is only where a student begins; two strong checks in a row move them one step harder, two weak ones one step easier.
+
+How the target changes the next step:
+
+- **Targets 1-5: coverage first.** Unlit stars across all topics come before stretch, and exam questions start with low-mark items.
+- **Targets 7-9: stretch earlier.** Exam questions and 6-mark items are offered once a star is Young, not only when it is Bright.
+- **Rating ahead of the evidence** means a rating of 4 or 5 with results below that target's Bright line.
+
+When the target changes, nothing earned is lost: rewards count stages ever reached. Stars are re-judged against the new bar at once, and a one-line note says what moved ("Your new target asks more: 6 stars need one more check to be Bright"). Lowering is flagged to the teacher, as the profile already does.
+
 ## Rewards that pay for learning, not quiz volume
 
 Rewards follow the state of the galaxy and the student's improvement, never the number of questions answered. This fits the rewards plan as it stands; these rules make it farm-proof.
@@ -197,7 +227,7 @@ Once approved, the dashboard thread would need these changes; most of the data a
 
 ## Decisions for John
 
-Twelve decisions, each with a recommendation; nothing goes into the dashboard until these are settled.
+Fifteen decisions, each with a recommendation; nothing goes into the dashboard until these are settled.
 
 | # | Decision | Recommendation | Alternative |
 | --- | --- | --- | --- |
@@ -214,6 +244,8 @@ Twelve decisions, each with a recommendation; nothing goes into the dashboard un
 | 11 | Weekly target counts due reviews rather than any marked result | Yes, 3 due reviews a week | Keep 3 marked results |
 | 12 | Fold the three expedition cards into the next-step card's Or options | Yes, less to choose from | Keep the cards below the next step |
 | 13 | Confidence ratings per star on the 5-level scale, with spec points opened on level 3 or "Not sure" | DECIDED by John (Wed 16 Dec): yes; star level follows from its point ratings | Full point-level checklist (not chosen) |
+| 14 | How thresholds scale with target grade | 5 points per grade, anchored on target 6 (Young 40%, Bright 70%); multi-step or extended item needed for Bright at 7-9; check pass mark and review gaps the same for all | Three bands only (1-4, 5-6, 7-9), or change only the question mix and keep one threshold |
+| 15 | When the target changes, are stars re-judged at once? | Yes, with a one-line note; rewards already earned are kept | Only new evidence is judged against the new bar |
 
 ## Sources
 
