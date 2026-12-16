@@ -70,10 +70,10 @@ Deduce and conclude 4.1 marks/Paper 1P -> rung 9.6. Per-mark pattern checked aga
 - Titles are not marked; labels with units are.
 - Describe mark by mark: direction, then shape, then values or proportion.
 
-## Skip-ahead and predicted grade
+## Skip-ahead and target grade
 - Learn or Test (John 16 Dec, like the sims): every rung has Learn (5 steps) and a thorough Test. Test = 8 questions covering every case in the rung incl. one Spot the error, no hints, no worked answers until the end; pass 7/8 = rung done. Fail opens Learn at the step matching the mistakes; retry next session, not straight away.
 - Skill test: every Mk I rung at once, 3 questions each; rungs at 3/3 pass, the rest open in Learn.
-- Predicted grade sets the start only: 7+ is offered the Skill test first; 6 or below starts in Learn at rung 1 with the Test offered. Results override within a few questions.
+- Target grade sets the start only: 7+ is offered the Skill test first; 6 or below starts in Learn at rung 1 with the Test offered. Results override within a few questions.
 - Same bar for all (4PH1 is untiered): extra support (worked examples, hints, easier items) instead of a lower bar. No visible easy track.
 - Bars reachable: rungs 4/5, Mk checks 8/10, never 10/10.
 - Mk I for launch; Mk II/III are post-launch upgrades and a stretch for everyone.
@@ -81,7 +81,7 @@ Deduce and conclude 4.1 marks/Paper 1P -> rung 9.6. Per-mark pattern checked aga
 
 ### Diagnostic check at the start (John 16 Dec)
 - One-off, adaptive, 3 short sittings (~15 min each: Maths, Data and graphs, Exam and practical), ~3-4 Qs per skill.
-- Suggests a starting rung per skill; passes nothing (passing still needs a Test). Replaces predicted grade as the start once taken. Retake once a term.
+- Suggests a starting rung per skill; passes nothing (passing still needs a Test). Replaces target grade as the start once taken. Retake once a term.
 
 ### Keeping tests honest
 - Mostly typed numbers and on-screen actions (place crosses, drag line, choose scale), not multiple choice.
@@ -91,11 +91,13 @@ Deduce and conclude 4.1 marks/Paper 1P -> rung 9.6. Per-mark pattern checked aga
 - Bigger checks for bigger claims: rung Test 8 Qs; Mk check ~3 per rung; straight to mastery of a whole block (e.g. all maths) ~40 Qs, timed.
 - Teacher flags (not student warnings): answers faster than reading time, or a pass with no Learn time after several fails.
 
-### Suggesting a route or target change
-- Switch faster/fuller route: after about 20-30 checked answers over 3+ sessions (delayed checks only). Both ways, an offer, reversible.
-- Skip rest of one skill: pass its placement check (no long-run data needed).
-- Raise target grade: 2-3 timed past-paper sections over several weeks clearly above predicted grade. Core skills alone are too narrow.
-- Lower target grade: never suggested to the student; flag in teacher view.
+### Target grade rules (agreed by John, 16 Dec)
+- One editable target grade per student; no easier/harder switch.
+- Changes: game thresholds (lighting stars, Bright), starting points, worked-example support, next-step priorities.
+- Never changes: real scores, ratings, teacher view (always the exam standard; 60% shows as 60%).
+- Setting it: clear dialog that it is not a prediction, can be changed any time, and what it is used for.
+- Raising: quick confirm. Lowering: warning + flagged in teacher view.
+- The hub never suggests a target change; adaptivity moves students through ladders from their start.
 
 ## Changes from the past-papers report (16 Dec; report kept in project files only)
 - One fixed calculation routine in every calculation rung: convert to SI, write the equation, substitute, then rearrange. Most Mk II weight on skills 4 (prefixes/conversions) and 5 (standard form): units are the biggest maths error.
@@ -115,5 +117,5 @@ Exam and practical 11-14 unchanged, plus 15 Precise language (John 16 Dec: build
 
 ## Decisions for John
 1. Graph split as above. 2. Five-step pattern for every rung. 3. Learn or Test per rung (thorough Test bypasses Learn).
-4. Predicted grade sets start only, same bar. 5. Mk I for launch, II/III upgrades.
+4. Target grade sets start only, same bar. 5. Mk I for launch, II/III upgrades.
 6. Interpreting opens after 8.3, alongside drawing. 7. First build: clickable mock-up of skill 8 (9 rungs).
