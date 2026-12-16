@@ -2,6 +2,21 @@
 
 The story needs one idea that explains why learning lights a star. Three options are below. I recommend **A, Read the light**, because its reason is real: nobody has ever seen our galaxy from outside, and every map of it was worked out from starlight by people who knew the physics to read it. The key lines for A are written out; B and C would reuse most of them.
 
+## Opening montage (John's draft, 16 Dec)
+
+John's chosen opening: seven quotes, then his own closing line (John's own words, not AI-written).
+
+| # | Words | Who, where | Note |
+| --- | --- | --- | --- |
+| 1 | "We are all in the gutter, but some of us are looking at the stars." | Oscar Wilde, *Lady Windermere's Fan* (1892) | Public domain |
+| 2 | "Though my soul may set in darkness, it will rise in perfect light; / I have loved the stars too fondly to be fearful of the night." | Sarah Williams, "The Old Astronomer" (1867) | Public domain |
+| 3 | "For my own part, I declare I know nothing whatever about it. But to look at the stars always makes me dream…" | Vincent van Gogh, letter to Theo, July 1888 | Add "…": the sentence continues |
+| 4 | "Poets say science takes away from the beauty of the stars, mere globs of gas atoms. Nothing is 'mere'… stuck on this carousel my little eye can catch one-million-year-old light… It does not do harm to the mystery to know a little about it." | Richard Feynman, *The Feynman Lectures on Physics*, Vol. I, ch. 3 (1963) | Check punctuation against Caltech text |
+| 5 | "The nitrogen in our DNA, the calcium in our teeth, the iron in our blood, the carbon in our apple pies were made in the interiors of collapsing stars. We are made of starstuff." | Carl Sagan, *Cosmos* (1980), ch. 9 | Check wording in a copy |
+| 6 | "We are the cosmos made conscious and life is the means by which the universe understands itself." | Brian Cox, *Wonders of the Universe* (BBC, 2011) | Episode to pin down |
+| 7 | "Humanity has the stars in its future, and that future is too important to be lost under the burden of juvenile folly…" | Isaac Asimov, intro to James Randi's *Flim-Flam!* (1982) | Original continues "and ignorant superstition": needs "…" |
+| | We are children of stars, we give them meaning by looking back. | John | John's own line |
+
 ## Opening quote (John's idea, 16 Dec)
 
 The game opens on a quote about light in the universe, and the whole story hangs on one line after it: **understanding is the light we add**. Three checked candidates, best fit first:
