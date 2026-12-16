@@ -87,8 +87,8 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
 <div class="notes">
 <h2>How they fit</h2>
 <ul>
-<li>The opening is the Sarah Williams quote on its own. When the student carries on, it is saved as their first card (gold, number 00).</li>
-<li>Every other quote card is a silver "Voices" card, earned along the way. The four here are the Radioactivity line; the "Earned" line under each card is a suggestion.</li>
+<li>The Sarah Williams quote belongs to the opening of the whole site, not to Radioactivity, so it is not in this row. "Demo: the opening" shows it, then saves it as the first card (gold, number 00).</li>
+<li>Every other quote card is a silver "Voices" card, earned along the way. The five here are the Radioactivity line; the "Earned" line under each card is a suggestion.</li>
 <li>Front: real photo, the quote, who said it and where. Back: who they were, one line of real physics, how you earned it, and credits.</li>
 <li>The photos load from Wikimedia Commons in the repo copy of this page. Where they can't load, the photo area says which photo goes there. The finished cards will keep local copies.</li>
 </ul>
@@ -97,6 +97,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
 <li>Sarah Williams, "The Old Astronomer" (1867). Photo: Milky Way over the Black Rock Desert, Nevada, by Steve Jurvetson, CC BY 2.0.</li>
 <li>Marie Curie, <i>Pierre Curie</i> (1923), translated by Charlotte and Vernon Kellogg, chapter V; wording checked against the Project Gutenberg text. Photo: Henri Manuel, about 1920, public domain.</li>
 <li>Ernest Rutherford, lecture "The development of the theory of atomic structure" (1936), published in <i>Background to Modern Science</i> (1938). Photo: Bain News Service, 1908, Library of Congress, public domain.</li>
+<li>Rutherford to Soddy, 1901, as Soddy recalled it in Muriel Howorth's biography <i>Pioneer Research on the Atom</i> (1958): a remembered conversation, not a recording. Photo: Frederick Soddy, Nobel portrait 1921, public domain.</li>
 <li>Carl Sagan, <i>Cosmos</i> (1980), chapter 9 "The Lives of the Stars". Photo: Cassiopeia A, NASA/JPL-Caltech (Spitzer, Hubble and Chandra), public domain.</li>
 <li>Jocelyn Bell Burnell, quoted in <i>The Irish Times</i>, 16 July 2012. Photo: Crab Nebula, NASA, ESA, J. Hester and A. Loll, public domain.</li>
 </ul>
@@ -130,13 +131,19 @@ const CARDS=[
  back:["In 1909 Geiger and Marsden, working for Rutherford, fired alpha particles at very thin gold foil. Almost all went straight through, but a very few bounced back. Rutherford worked out why: an atom's mass is packed into a tiny, positive nucleus."],
  ph:"An alpha particle is two protons and two neutrons: a helium nucleus.",
  earn:"Earned by passing your first Radioactivity Star check",when:"Earned: first Radioactivity Star check passed",credit:"Photo: Bain News Service, 1908, Library of Congress, public domain"},
-{id:"sagan",fin:"silver",set:"Voices",no:"57",long:1,img:WM+"c/cb/Cassiopeia_A_Spitzer_Crop.jpg/960px-Cassiopeia_A_Spitzer_Crop.jpg",pos:"50% 50%",
+{id:"soddy",fin:"silver",set:"Voices",no:"57",img:"https://upload.wikimedia.org/wikipedia/commons/5/5c/Frederick_Soddy.jpg",pos:"50% 22%",
+ q:"For Mike's sake, Soddy, don't call it transmutation. They'll have our heads off as alchemists.",
+ who:"Ernest Rutherford",src:"to Soddy, 1901, as Soddy recalled",alt:"Photo: Frederick Soddy, 1921",
+ back:["In 1901 Frederick Soddy and Rutherford found that radioactive thorium was slowly turning into a different element, a gas. Soddy cried out that it was transmutation, the old alchemists' dream. Rutherford was worried what other scientists would say."],
+ ph:"In alpha decay the nucleus loses two protons, so its atomic number falls by 2 and it becomes a new element.",
+ earn:"Earned by getting your first decay equation right",when:"Earned: first decay equation right",credit:"Photo: Frederick Soddy, 1921, public domain"},
+{id:"sagan",fin:"silver",set:"Voices",no:"58",long:1,img:WM+"c/cb/Cassiopeia_A_Spitzer_Crop.jpg/960px-Cassiopeia_A_Spitzer_Crop.jpg",pos:"50% 50%",
  q:"The nitrogen in our DNA, the calcium in our teeth, the iron in our blood, the carbon in our apple pies were made in the interiors of collapsing stars. We are made of starstuff.",
  who:"Carl Sagan",src:"Cosmos (book), 1980",alt:"Photo: Cassiopeia A",
  back:["The photo shows Cassiopeia A, the remains of an exploded star. Its light reached Earth about 340 years ago, and telescopes have found radioactive titanium-44 made in the blast."],
  ph:"Its half-life is about 60 years. 340 years is nearly six half-lives, so only about 2% is left.",
  earn:"Earned by finishing the half-life sim lab",when:"Earned: half-life sim lab finished",credit:"Photo: NASA/JPL-Caltech, false colour, public domain"},
-{id:"bell",fin:"silver",set:"Voices",no:"58",img:WM+"0/00/Crab_Nebula.jpg/960px-Crab_Nebula.jpg",pos:"50% 50%",
+{id:"bell",fin:"silver",set:"Voices",no:"59",img:WM+"0/00/Crab_Nebula.jpg/960px-Crab_Nebula.jpg",pos:"50% 50%",
  q:"There is stardust in your veins, we are literally, ultimately children of the stars.",
  who:"Jocelyn Bell Burnell",src:"The Irish Times, 2012",alt:"Photo: the Crab Nebula",
  back:["In 1967, as a PhD student, she spotted a tiny repeating signal on her radio telescope's chart paper: the first pulsar, a spinning neutron star. The Crab Nebula has one at its centre, left by a supernova seen in 1054."],
@@ -169,7 +176,7 @@ function wire(root){pics(root);root.querySelectorAll(".qc").forEach(el=>{
  const flip=()=>el.classList.toggle("flip");el.addEventListener("click",flip);
  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}})})}
 const row=document.getElementById("row");
-row.innerHTML=CARDS.map(c=>`<div class="slotw">${cardHTML(c)}<div class="when">${c.when}</div></div>`).join("");wire(row);
+row.innerHTML=CARDS.filter(c=>c.id!=="williams").map(c=>`<div class="slotw">${cardHTML(c)}<div class="when">${c.when}</div></div>`).join("");wire(row);
 addEventListener("deviceorientation",e=>{if(e.gamma==null)return;document.querySelectorAll(".qc:not(.live)").forEach(el=>{const gx=Math.max(-1,Math.min(1,e.gamma/30)),gy=Math.max(-1,Math.min(1,(e.beta-40)/30));el.classList.add("shine");el.style.setProperty("--mx",50+gx*40+"%");el.style.setProperty("--my",50+gy*40+"%")})});
 /* reveal a card */
 const rv=document.getElementById("rv");
