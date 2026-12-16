@@ -48,6 +48,8 @@
  --paper:#f3ead6; --paper-shade:#d9cba8; --paper-edge:#e6dbc1; --paper-ink:#2b2418; --paper-mut:#6b5e46;
  --endpaper:#e9dfc8; --gutter:rgba(60,40,15,.35);
  --acc-silver:#cfd8ff; --acc-rare:#8fe6ff; --acc-gold:#ffd84a;
+ /* plinth light (John 16 Dec): colour = that topic's labs, cool white -> amber -> gold only when every lab is 10/10 */
+ --lab-cool:#eef2ff; --lab-amber:#ffb547; --lab-gold:#ffd84a;
 
  /* topic arms: the same colours as the nebula map */
  --arm1:#ff9f43; --arm2:#ffd84a; --arm3:#5ecbff; --arm4:#7bed6f;
