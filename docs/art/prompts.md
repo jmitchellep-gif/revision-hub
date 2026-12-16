@@ -27,6 +27,7 @@ Status key: **Done** · **Next** · **Waiting** (on a limit, a layout OK or anot
 | 5 | Shutters moment frames (closed, opening, open) | same chat as 2 | `moments/shutters-1..3.jpg` | Waiting on 2 |
 | 6 | Quote card frame, card back, pack art | new chat "Cosmos Quote Cards" | `quotes/card-frame.png`, `quotes/card-back.jpg`, `quotes/pack.png` | Next while Gemini allows |
 | 7 | Plinth artefacts checked against final plates | "Rocket Cutaway Render" / artefact chat | `artefacts/*` | After 1 and 2 |
+| 7b | Curie notebook artefact repaint (no glow) | the chat that made the 8 artefacts (find it; else new chat with the old image attached) | `artefacts/curie-notebook.png` | Queued (story strand request, 16 Dec) |
 | 8 | Prelude to Foundation cover, discovery placements, destinations, core-skill and sim images | tbc | | Later |
 
 ## 1. Earth night plate: wider plinths (Gemini edit of v1, attach `earth-night-v1.jpg`)
@@ -68,6 +69,10 @@ Card size 268×430 (portrait, about 5:8). The mock-up is `mockups/lightkeeper/qu
 - **Back:** *The back of the same card: dark navy with a fine engraved spiral galaxy at the centre, gold foil linework, a narrow plain border. No text.*
 - **Pack:** *A sealed foil trading-card pack, portrait, on pure black: crinkled metallic foil in a single deep colour, a perforated tear strip across the top, a faint embossed spiral galaxy on the front. No text, no logos.*
 The set colour is applied in code (hue shift) so one pack image serves every set.
+
+## 7b. Curie notebook repaint (attach `artefacts/curie-notebook.png`)
+
+> Keep this image exactly the same in style, composition, lighting and background, but remove the green glow from the notebook page completely: the paper looks like ordinary aged paper in normal light. Radium-contaminated paper does not glow. If any light is shown at all, it is only a very faint bluish glow from a tiny glass vial of radium salt beside the notebook, barely visible. No text added.
 
 ## Upscales (ChatGPT)
 
