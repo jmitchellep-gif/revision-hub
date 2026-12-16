@@ -1,9 +1,15 @@
-# Sub-topic constellations: draft figures (16 Dec 2026)
+# Finished sub-topics on the galaxy (16 Dec 2026)
+
+**Current default: the trail.** John (16 Dec) felt clustering stars into figures broke up the steady progress along each arm. Now the stars keep their even spacing. When every star in a sub-topic is Bright, a line follows the arm through its stars (sky blue on the star chart, white on the colour galaxy) and stays. It turns dashed while one of them is fading. Earned trails are kept in `localStorage` `lk-trail` for the mock-up. Awaiting John's pick: trail, constellations or neither.
+
+The constellation figures below are kept for comparison behind `?figures=1` (preview: "Constellations").
+
+## Earlier draft: constellation figures
 
 Rule (decided): when every star in a sub-topic is Bright, thin lines join its stars into a named figure that stays for good. If a star in it later fades, the lines turn dashed until it is reviewed.
 
 Source of truth: `mockups/lightkeeper/constellations.js` (shared by `map.html` and `chart.html`, so both views line up).
-Preview: `mockups/lightkeeper/constellations.html` (switch Star chart / Colour galaxy; "All constellations" shows every figure as if earned). Either page also takes `?const=all`.
+Preview: `mockups/lightkeeper/constellations.html` (Star chart / Colour galaxy, Trail along the arm / Constellations, "All finished"). Either page also takes `?const=all` and `?figures=1`.
 
 | Topic | Sub-topic | Stars | Figure |
 |---|---|---|---|

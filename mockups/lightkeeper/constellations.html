@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lightkeeper constellations: preview</title>
-<meta name="claude:search" content="Preview of the sub-topic constellations for the Lightkeeper physics galaxy: 18 named figures, one per sub-topic, drawn on the pre-launch star chart and the colour galaxy.">
+<title>Lightkeeper finished sub-topics: preview</title>
+<meta name="claude:search" content="Preview of how a finished sub-topic shows on the Lightkeeper physics galaxy: a glowing trail along the spiral arm through its stars, or named constellation figures. Switch between the black-and-white star chart and the colour galaxy.">
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <style>
-/* Design preview (John, 16 Dec): when every star in a sub-topic is Bright, thin lines join its stars into a named figure that stays.
-   This page shows every figure at once, on both galaxy views. */
+/* Design preview (John, 16 Dec): how a finished sub-topic (every star Bright) shows on the galaxy: a trail along the arm (default)
+   or the earlier named constellations. "All finished" shows every sub-topic finished, on either galaxy view. */
 html,body{margin:0;height:100%;background:#03050d;overflow:hidden;font-family:var(--font-body);color:var(--ink)}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .bar{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:2;display:flex;gap:12px}
@@ -23,12 +23,15 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
  <div class="seg" role="group" aria-label="View">
   <button data-v="chart" aria-pressed="true">Star chart</button><button data-v="map" aria-pressed="false">Colour galaxy</button>
  </div>
- <div class="seg"><button id="all" aria-pressed="true" title="Draw every constellation as if earned, with its name"><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>All constellations</button></div>
+ <div class="seg" role="group" aria-label="Finished sub-topic shows as">
+  <button data-m="trail" aria-pressed="true">Trail along the arm</button><button data-m="figures" aria-pressed="false">Constellations</button>
+ </div>
+ <div class="seg"><button id="all" aria-pressed="true" title="Every star Bright and every sub-topic finished"><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>All finished</button></div>
 </div>
 <script>
 "use strict";
-let V="chart",ALL=true;const fr=document.getElementById("fr"),all=document.getElementById("all");
-function go(){fr.src=`${V}.html${ALL?"?const=all":""}`;document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===V));all.setAttribute("aria-pressed",ALL)}
-document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{V=b.dataset.v;go()});all.onclick=()=>{ALL=!ALL;go()};go();
+let V="chart",M="trail",ALL=true;const fr=document.getElementById("fr"),all=document.getElementById("all");
+function go(){const q=[ALL?"const=all":"",M==="figures"?"figures=1":""].filter(Boolean).join("&");fr.src=`${V}.html${q?"?"+q:""}`;document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===V));document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===M));all.setAttribute("aria-pressed",ALL)}
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{V=b.dataset.v;go()});document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{M=b.dataset.m;go()});all.onclick=()=>{ALL=!ALL;go()};go();
 </script>
 </body></html>

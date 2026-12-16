@@ -230,7 +230,7 @@ function draw(){if(REF){ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);const s=W/IW
  if(BG)return;
  const z=cam.s/homeS(),k=Math.max(.9,Math.min(1.8,z*.95));
  const F=focusArm(z);
- if(SHOW.stars)LK_CONST.draw(ctx,RUNS,SC,{col:C.ink,alpha:NIGHT?.6:.75,k,focus:F,only:ARMSET?t=>ARMSET.has(t+1):null});
+ if(SHOW.stars)LK_CONST.draw(ctx,RUNS,SC,{col:LK_CONST.FIGMODE||!NIGHT?C.ink:PAL.info,alpha:LK_CONST.FIGMODE&&NIGHT?.6:.9,w:LK_CONST.FIGMODE?1.3:2.6,k,focus:F,only:ARMSET?t=>ARMSET.has(t+1):null});
  NODES.forEach(n=>{const [x,y]=SC(n.x,n.y);n.sx=x;n.sy=y;n.vis=SHOW.stars&&(!ARMSET||ARMSET.has(n.ti+1));if(n.vis){ctx.save();if(F>=0&&n.ti!==F)ctx.globalAlpha=.45;drawStar(n,x,y,k);ctx.restore()}});
  PLACED=[];TOP.forEach(T=>{T.lab=null;if(!SHOW.topics||(ARMSET&&!ARMSET.has(T.i+1)))return;const tipn=LK_CONST.tip(T,at),[lx,ly]=SC(tipn.x,tipn.y),c=Math.cos(tipn.a),sn=Math.sin(tipn.a);
   const lines=[[T.n,`${Math.round(22*Math.min(1.25,Math.max(1,z*.8)))}px ${FONTSC}`,LAB]];if(SHOW.stars)lines.push([T.L<0?"not yet explored":`${T.lit} of ${T.nodes.length} lit`,`italic 15px ${FONT}`,C.sepia]);
