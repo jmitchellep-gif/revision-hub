@@ -27,8 +27,11 @@ def split(item_id, band, notes=("easier numbers", "medium numbers", "harder numb
         new.append(dict(it, id=item_id + suffix, level=levels[k], band=notes[k], variants=vs))
     items[i:i] = new
 
-def o(t, ok=False, why=""):
-    return {"t": t, "ok": ok, "why": why}
+def o(t, ok=False, why="", sup=None):
+    d = {"t": t, "ok": ok, "why": why}
+    if sup is not None:
+        d["sup"] = sup   # two-part items: which part-1 answer this reason points to (checked for balance)
+    return d
 
 items = []
 def add(**k):
@@ -131,13 +134,12 @@ add(id="S51-07", star=S, spec="P7.2", type="twotier", level=2,
     stem="A neutral atom loses one electron.",
     tier1={"q": "What is its overall charge now?",
            "options": [o("+1", True), o("−1", why="Losing a negative particle leaves the atom positive."),
-                       o("0", why="It was neutral; now there is one more proton than electrons."),
-                       o("+2", why="Only one electron was lost, so the charge is +1.")]},
+                       o("0", why="It was neutral; now there is one more proton than electrons.")]},
     tier2={"q": "Why?",
-           "options": [o("It now has one more proton than electrons.", True),
-                       o("It has gained a proton.", why="The nucleus does not change. Only the electron was lost."),
-                       o("Its neutrons have become positive.", why="Neutrons always have zero charge."),
-                       o("Its nucleus has lost negative charge.", why="The nucleus has no negative charge to lose. The electron came from a shell.")]},
+           "options": [o("It now has more protons than electrons.", True, sup="+1"),
+                       o("It has gained a proton.", why="The nucleus does not change. Only the electron was lost.", sup="+1"),
+                       o("It now has more electrons than protons.", why="It lost an electron, so it now has fewer electrons than protons.", sup="−1"),
+                       o("Its protons and electrons still balance.", why="One electron has gone, so they no longer balance.", sup="0")]},
     feedback="Losing an electron leaves more protons than electrons, so the atom becomes a positive ion. The nucleus is unchanged.",
     key_terms=["ion", "electron", "proton"])
 
@@ -259,10 +261,10 @@ add(id="S51-19", star=S, spec="P7.3", type="twotier", level=2,
     tier1={"q": "Are they the same element?",
            "options": [o("Yes", True), o("No", why="The element depends only on the number of protons.")]},
     tier2={"q": "Why?",
-           "options": [o("They both have 92 protons.", True),
-                       o("They both have the same number of neutrons.", why="235 − 92 = 143 and 238 − 92 = 146: different numbers of neutrons."),
-                       o("Their mass numbers are nearly the same.", why="Mass number does not decide the element. Nuclei with the same mass number can be different elements."),
-                       o("They are both radioactive.", why="Many different elements are radioactive. That does not make them the same element.")]},
+           "options": [o("They both have 92 protons.", True, sup="Yes"),
+                       o("Their mass numbers are nearly the same.", why="Mass number does not decide the element. Nuclei with the same mass number can be different elements.", sup="Yes"),
+                       o("They have different mass numbers.", why="Isotopes of one element have different mass numbers. Only the number of protons decides the element.", sup="No"),
+                       o("They have different numbers of neutrons.", why="True, but neutrons don't decide the element. The number of protons does.", sup="No")]},
     feedback="Same atomic number (92) = same element. Different mass numbers = different numbers of neutrons. So they are isotopes.",
     key_terms=["isotope", "atomic number"])
 
@@ -599,6 +601,13 @@ for it in items:
     if it["type"] == "twotier":
         for tier in ("tier1", "tier2"):
             assert sum(1 for x in it[tier]["options"] if x["ok"]) == 1, it["id"]
+        # Part 2 must not give part 1 away (John, 16 Dec): reasons point to different part-1 answers,
+        # and no more than half point to the right one. Part 2 is shown only after part 1 is locked.
+        sups = [x.get("sup") for x in it["tier2"]["options"]]
+        key1 = next(x["t"] for x in it["tier1"]["options"] if x["ok"])
+        assert all(sups), (it["id"], "every reason needs sup")
+        assert sups.count(key1) * 2 <= len(sups), (it["id"], "most reasons point to the right part-1 answer")
+        assert len(set(sups)) >= 2, (it["id"], "all reasons point the same way")
     if it["type"] == "columns":
         for col in it["columns"]:
             assert sum(1 for x in col["options"] if x["ok"]) == 1, it["id"]

@@ -131,7 +131,7 @@ svg.gr text{fill:var(--mut);font:600 13px var(--font-body)}
 (function(){
 "use strict";
 var D = window.LK_QUESTIONS.radioactivity, M = window.LKMark;
-var ITEMS = D.items, state = {star: "S51", mode: "review", vi: {}, resp: {}, done: {}};
+var ITEMS = D.items, state = {star: "S51", mode: "review", vi: {}, resp: {}, done: {}, part: {}};
 var KIND = {mcq: "Multiple choice", multi: "Choose several", twotier: "Two-part", columns: "Two columns", nuclide: "Complete the symbol", typed: "Typed answer", numeric: "Calculation", spot: "Spot the error"};
 var LEVEL = {1: "Recall", 2: "Apply", 3: "Stretch"};
 var $ = function(s, r){ return (r || document).querySelector(s); };
@@ -186,11 +186,11 @@ function markingLine(it){
     return "Marked: " + t + "; " + u + (it.sf ? "; must be " + it.sf + " s.f." : "") + ".";
   }
   if (it.type === "typed") return "Marked: case, spaces and punctuation ignored; small spelling slips allowed; not-accepted list checked first.";
+  if (it.type === "twotier") return "Marked: both parts must be right. Part 2 appears only after part 1 is locked, and its reasons point to different part-1 answers.";
   if (it.type === "multi") return "Marked: every right answer ticked and nothing else" + (it.pick === "all" ? " (the number of right answers is not given)." : ".");
   if (it.type === "columns") return "Marked: one pick in each column; every column must be right. Options shuffled in each column.";
   if (it.type === "nuclide") return "Marked: both numbers must be exact whole numbers.";
-  if (it.type === "twotier") return "Marked: both parts must be right.";
-  if (it.type === "spot") return "Marked: the right line and the right correction.";
+  if (it.type === "spot") return "Marked: the right line and the right correction. The line is locked before the corrections appear.";
   return "Marked: options shuffled each time.";
 }
 
@@ -268,7 +268,9 @@ function tryCard(it, key, opts){
   }
   if (it.type === "mcq") h += choices(it.options, key, false, "one");
   if (it.type === "multi") h += '<div class="hint">' + (it.pick === "all" ? 'Choose all that apply.' : 'Choose two.') + '</div>' + choices(it.options, key, true, "multi");
-  if (it.type === "twotier") h += '<div class="tier"><b>' + esc(it.tier1.q) + '</b>' + choices(it.tier1.options, key, false, "t1") + '</div><div class="tier"><b>' + esc(it.tier2.q) + '</b>' + choices(it.tier2.options, key, false, "t2") + '</div>';
+  // Part 2 appears only once part 1 is locked, so its reasons can't be used to answer part 1.
+  var p2 = it.type === "twotier" && (state.part[key] === 2 || res);
+  if (it.type === "twotier") h += '<div class="tier"><b>' + esc(it.tier1.q) + '</b>' + (p2 ? choices(it.tier1.options, key, false, "t1").replace(/<button /g, '<button disabled ') : choices(it.tier1.options, key, false, "t1")) + '</div>' + (p2 ? '<div class="tier"><b>' + esc(it.tier2.q) + '</b>' + choices(it.tier2.options, key, false, "t2") + '</div>' : '');
   if (it.type === "columns") h += '<div class="cols">' + it.columns.map(function(c, k){ return '<div><b>' + esc(c.q) + '</b>' + choices(c.options, key, false, "c" + k) + '</div>'; }).join('') + '</div>';
   if (it.type === "nuclide"){
     var nr = r || {};
@@ -284,13 +286,17 @@ function tryCard(it, key, opts){
   }
   if (it.type === "spot"){
     var sr = r || {};
-    h += '<div class="hint">Tap the line with the error.</div><ol class="lines pick">' + it.lines.map(function(l, i){
+    var locked = state.part[key] === 2 || res;
+    h += '<div class="hint">Tap the line with the error.</div><ol class="lines' + (locked ? '' : ' pick') + '">' + it.lines.map(function(l, i){
       var cls = sr.line === i ? 'on' : ''; if (res && i === it.wrong) cls = 'bad';
       return '<li class="' + cls + '" data-f="line" data-i="' + i + '">' + rich(l) + '</li>';
     }).join('') + '</ol>';
-    if (sr.line != null) h += '<b>' + esc(it.fix.q) + '</b>' + choices(it.fix.options, key, false, "fix");
+    // The correction options would show which line is wrong, so they appear only once the line is locked.
+    if (locked) h += '<b>' + esc(it.fix.q) + '</b>' + choices(it.fix.options, key, false, "fix");
   }
-  if (!res) h += '<div class="acts"><button class="btn main" data-act="check">Check</button></div>';
+  if (!res && it.type === "spot" && state.part[key] !== 2) h += '<div class="acts"><button class="btn main" data-act="part2"' + (r && r.line != null ? '' : ' disabled') + '>Next part</button></div>';
+  else if (!res && it.type === "twotier" && !p2) h += '<div class="acts"><button class="btn main" data-act="part2"' + (r && r[0] != null ? '' : ' disabled') + '>Next part</button></div>';
+  else if (!res) h += '<div class="acts"><button class="btn main" data-act="check">Check</button></div>';
   else if (res.suggest) {
     h += '<div class="res"><span class="rt">Did you mean <i>' + esc(res.suggest) + '</i>?</span><div class="acts"><button class="btn main" data-act="yes">Yes</button><button class="btn" data-act="no">No</button></div></div>';
   } else {
@@ -322,15 +328,17 @@ document.addEventListener("click", function(e){
   if (f === "multi"){ r = (r || []).slice(); var p = r.indexOf(i); if (p >= 0) r.splice(p, 1); else if (it.pick === "all" || r.length < it.pick) r.push(i); state.resp[key] = r; }
   if (f === "t1" || f === "t2"){ r = (r || [null, null]).slice(); r[f === "t1" ? 0 : 1] = i; state.resp[key] = r; }
   if (/^c\d$/.test(f)){ r = (r || it.columns.map(function(){ return null; })).slice(); r[+f[1]] = i; state.resp[key] = r; }
+  if (f === "line" && state.part[key] === 2) return;
   if (f === "line"){ state.resp[key] = {line: i, fix: (r || {}).fix}; }
   if (f === "fix"){ state.resp[key] = {line: (r || {}).line, fix: i}; }
   if (el.dataset.act === "check"){ readInputs(card, key, it); state.done[key] = M.markItem(it, state.vi[key] || 0, state.resp[key]); if (state.check && !state.done[key].suggest) state.check.results.push(state.done[key].ok); }
+  if (el.dataset.act === "part2") state.part[key] = 2;
   if (el.dataset.act === "yes" || el.dataset.act === "no"){
     var sg = state.done[key].suggest, yes = el.dataset.act === "yes";
     state.done[key] = yes ? {ok: true, matched: sg, why: ["Marked right. It's spelled " + sg + "."]} : {ok: false};
     if (state.check) state.check.results.push(yes);
   }
-  if (el.dataset.act === "again"){ delete state.done[key]; delete state.resp[key]; delete order[key + "one"]; delete order[key + "multi"]; delete order[key + "fix"]; delete order[key + "c0"]; delete order[key + "c1"]; state.vi[key] = (state.vi[key] || 0) + 1; }
+  if (el.dataset.act === "again"){ delete state.done[key]; delete state.resp[key]; delete order[key + "one"]; delete order[key + "multi"]; delete order[key + "fix"]; delete order[key + "c0"]; delete order[key + "c1"]; delete order[key + "t1"]; delete order[key + "t2"]; delete state.part[key]; state.vi[key] = (state.vi[key] || 0) + 1; }
   if (el.dataset.act === "next"){ state.check.pos++; }
   paint(card, key, it);
 });

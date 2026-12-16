@@ -893,11 +893,6 @@
       "t": "0",
       "ok": false,
       "why": "It was neutral; now there is one more proton than electrons."
-     },
-     {
-      "t": "+2",
-      "ok": false,
-      "why": "Only one electron was lost, so the charge is +1."
      }
     ]
    },
@@ -905,24 +900,28 @@
     "q": "Why?",
     "options": [
      {
-      "t": "It now has one more proton than electrons.",
+      "t": "It now has more protons than electrons.",
       "ok": true,
-      "why": ""
+      "why": "",
+      "sup": "+1"
      },
      {
       "t": "It has gained a proton.",
       "ok": false,
-      "why": "The nucleus does not change. Only the electron was lost."
+      "why": "The nucleus does not change. Only the electron was lost.",
+      "sup": "+1"
      },
      {
-      "t": "Its neutrons have become positive.",
+      "t": "It now has more electrons than protons.",
       "ok": false,
-      "why": "Neutrons always have zero charge."
+      "why": "It lost an electron, so it now has fewer electrons than protons.",
+      "sup": "−1"
      },
      {
-      "t": "Its nucleus has lost negative charge.",
+      "t": "Its protons and electrons still balance.",
       "ok": false,
-      "why": "The nucleus has no negative charge to lose. The electron came from a shell."
+      "why": "One electron has gone, so they no longer balance.",
+      "sup": "0"
      }
     ]
    },
@@ -1801,22 +1800,26 @@
      {
       "t": "They both have 92 protons.",
       "ok": true,
-      "why": ""
-     },
-     {
-      "t": "They both have the same number of neutrons.",
-      "ok": false,
-      "why": "235 − 92 = 143 and 238 − 92 = 146: different numbers of neutrons."
+      "why": "",
+      "sup": "Yes"
      },
      {
       "t": "Their mass numbers are nearly the same.",
       "ok": false,
-      "why": "Mass number does not decide the element. Nuclei with the same mass number can be different elements."
+      "why": "Mass number does not decide the element. Nuclei with the same mass number can be different elements.",
+      "sup": "Yes"
      },
      {
-      "t": "They are both radioactive.",
+      "t": "They have different mass numbers.",
       "ok": false,
-      "why": "Many different elements are radioactive. That does not make them the same element."
+      "why": "Isotopes of one element have different mass numbers. Only the number of protons decides the element.",
+      "sup": "No"
+     },
+     {
+      "t": "They have different numbers of neutrons.",
+      "ok": false,
+      "why": "True, but neutrons don't decide the element. The number of protons does.",
+      "sup": "No"
      }
     ]
    },
