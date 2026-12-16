@@ -291,7 +291,9 @@ function tryCard(it, key, opts){
     if (sr.line != null) h += '<b>' + esc(it.fix.q) + '</b>' + choices(it.fix.options, key, false, "fix");
   }
   if (!res) h += '<div class="acts"><button class="btn main" data-act="check">Check</button></div>';
-  else {
+  else if (res.suggest) {
+    h += '<div class="res"><span class="rt">Did you mean <i>' + esc(res.suggest) + '</i>?</span><div class="acts"><button class="btn main" data-act="yes">Yes</button><button class="btn" data-act="no">No</button></div></div>';
+  } else {
     var why = [];
     if (res.why) why = why.concat(res.why);
     if (it.type === "numeric" && !res.ok){
@@ -322,7 +324,12 @@ document.addEventListener("click", function(e){
   if (/^c\d$/.test(f)){ r = (r || it.columns.map(function(){ return null; })).slice(); r[+f[1]] = i; state.resp[key] = r; }
   if (f === "line"){ state.resp[key] = {line: i, fix: (r || {}).fix}; }
   if (f === "fix"){ state.resp[key] = {line: (r || {}).line, fix: i}; }
-  if (el.dataset.act === "check"){ readInputs(card, key, it); state.done[key] = M.markItem(it, state.vi[key] || 0, state.resp[key]); if (state.check) state.check.results.push(state.done[key].ok); }
+  if (el.dataset.act === "check"){ readInputs(card, key, it); state.done[key] = M.markItem(it, state.vi[key] || 0, state.resp[key]); if (state.check && !state.done[key].suggest) state.check.results.push(state.done[key].ok); }
+  if (el.dataset.act === "yes" || el.dataset.act === "no"){
+    var sg = state.done[key].suggest, yes = el.dataset.act === "yes";
+    state.done[key] = yes ? {ok: true, matched: sg, why: ["Marked right. It's spelled " + sg + "."]} : {ok: false};
+    if (state.check) state.check.results.push(yes);
+  }
   if (el.dataset.act === "again"){ delete state.done[key]; delete state.resp[key]; delete order[key + "one"]; delete order[key + "multi"]; delete order[key + "fix"]; delete order[key + "c0"]; delete order[key + "c1"]; state.vi[key] = (state.vi[key] || 0) + 1; }
   if (el.dataset.act === "next"){ state.check.pos++; }
   paint(card, key, it);

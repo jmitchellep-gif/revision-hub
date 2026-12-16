@@ -32,6 +32,7 @@ All questions are original. Misconceptions come from the private exam analysis; 
 
 - Multiple choice: options shuffled each time. Choose two: exactly both. Two-part: both parts right.
 - Typed: case, spaces, punctuation and a leading the/a/an ignored. Letter slips allowed per word: 1 for 4-7 letters, 2 for 8+, none for short words or numbers. A not-accepted answer always wins over a slip match. The test script also checks that no rejected answer sits within a slip of an accepted one.
+- Spelling by sound (John agreed, 16 Dec): if a typed answer sounds like an accepted one (e.g. "nootron", "bekerel") and not like a rejected word or another physics word (fission/fusion, neutron/neutral...), the student sees "Did you mean neutron?". Yes marks it right and shows the correct spelling. No spelling bank is needed; the tests check that no rejected or look-alike physics word can trigger the prompt. Later: a teacher list of typed answers marked wrong, with one tap to accept.
 - Numbers: accepted within 0.5% (so 3 s.f. or more is right); commas, `1.6 × 10^3`, `1.6e3` all read. Units marked only when the item asks; then number and unit must both be right.
 - Spot the error: right line and right correction.
 

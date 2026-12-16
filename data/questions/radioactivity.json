@@ -115,7 +115,7 @@
   "equations": "never recalled: students have Pearson's equation sheet",
   "sig_figs": "numbers marked right within 0.5% (3 s.f.) unless an item sets sf",
   "units": "unit shown after the box unless the item asks for it; then number and unit must both be right",
-  "typed": "case, spaces, punctuation and 'the/a/an' ignored; 1 letter slip allowed in words of 4-7 letters, 2 in 8+; reject list checked first",
+  "typed": "case, spaces, punctuation and 'the/a/an' ignored; 1 letter slip allowed in words of 4-7 letters, 2 in 8+; reject list checked first; a spelling that sounds like an accepted answer (and not like a rejected or other physics word) prompts 'Did you mean ...?', and Yes marks it right",
   "mcq": "options shuffled each time; 'choose two' needs exactly both; two-tier and two-column items need every part right",
   "nuclide": "student types the top and bottom numbers of the symbol; both must be exact"
  },
@@ -786,14 +786,18 @@
      "Neutron",
      "neutrons",
      "nuetron",
-     "neutron."
+     "neutron.",
+     "newtron"
     ],
     "wrong": [
      "proton",
      "electron",
      "nucleus",
      "neutral"
-    ]
+    ],
+    "suggest": {
+     "nootron": "neutron"
+    }
    },
    "feedback": "Neutrons have no charge. Protons are positive and electrons are negative.",
    "key_terms": [
@@ -1243,6 +1247,7 @@
     "energy levels",
     "energy level",
     "orbits",
+    "orbit",
     "orbitals"
    ],
    "reject": [
@@ -2000,14 +2005,18 @@
      "Isotopes",
      "isotope",
      "isotops",
-     "isoptopes"
+     "isoptopes",
+     "isitopes"
     ],
     "wrong": [
      "ions",
      "isomers",
      "elements",
      "nuclei"
-    ]
+    ],
+    "suggest": {
+     "isotoop": "isotope"
+    }
    },
    "feedback": "They are isotopes of that element.",
    "key_terms": [
@@ -2046,7 +2055,8 @@
      "becquerels",
      "Bq",
      "bequerel",
-     "becquerell"
+     "becquerell",
+     "beckerel"
     ],
     "wrong": [
      "counts per second",
@@ -2054,7 +2064,10 @@
      "curie",
      "sievert",
      "gray"
-    ]
+    ],
+    "suggest": {
+     "bekerel": "becquerel"
+    }
    },
    "feedback": "Activity is measured in becquerels (Bq). Counts per second is a count rate from a detector, not activity.",
    "key_terms": [

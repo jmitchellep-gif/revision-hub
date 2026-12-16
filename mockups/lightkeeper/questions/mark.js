@@ -59,6 +59,37 @@
     }
     return null;
   }
+  // ---------- sound-alike spellings ----------
+  // A rough "sounds like" key for English spellings: nootron ~ neutron, bekerel ~ becquerel.
+  function soundKey(word) {
+    var w = String(word).toLowerCase().replace(/[^a-z]/g, "");
+    if (!w) return "";
+    w = w.replace(/ph/g, "f").replace(/gh/g, "g").replace(/ck|cq|qu|q/g, "k").replace(/c(?=[eiy])/g, "s").replace(/c/g, "k")
+         .replace(/x/g, "ks").replace(/z/g, "s").replace(/w(?=[aeiou])/g, "").replace(/([bcdfgjklmnprstvz])h/g, "$1")
+         .replace(/y/g, "i");
+    w = w.replace(/([a-z])\1+/g, "$1");                 // double letters
+    w = w.charAt(0) + w.slice(1).replace(/[aeiou]+/g, "a"); // every vowel sound alike after the first letter
+    w = w.replace(/^[aeiou]+/, "a");
+    return w.replace(/a$/, "");                          // a trailing vowel ("neutrone")
+  }
+  function phraseKey(s) { return normText(s).split(" ").map(soundKey).join(" "); }
+  // Physics words a sound-alike must never be steered towards (the item's own reject list is added to these).
+  var CONFUSABLE = ["fission", "fusion", "ion", "ions", "iron", "isotope", "isomer", "neutron", "neutral", "proton", "photon", "electron",
+    "nucleus", "nuclei", "nucleon", "atom", "alpha", "beta", "gamma", "activity", "half life", "count rate", "mass", "mass number",
+    "atomic number", "proton number", "nucleon number", "becquerel", "gray", "sievert", "hertz", "decay", "radiation", "ionising",
+    "irradiation", "contamination", "moderator", "control rod", "shielding", "shell", "shells", "orbit", "orbits", "energy level",
+    "energy levels", "background", "geiger", "film", "atomic mass", "nucleus", "element", "elements", "electrons", "neutrons", "protons"];
+  function soundSuggest(item, answer) {
+    if (item.soundalike === false) return null;
+    var k = phraseKey(answer);
+    if (!k.replace(/ /g, "")) return null;
+    var acc = (item.accept || []).filter(function (a) { return phraseKey(a) === k; });
+    if (!acc.length) return null;
+    var accN = (item.accept || []).map(normText);
+    var others = (item.reject || []).concat(CONFUSABLE).filter(function (w) { return accN.indexOf(normText(w)) < 0; });
+    if (others.some(function (w) { return phraseKey(w) === k; })) return null;
+    return acc[0];
+  }
   function markTyped(item, answer) {
     var a = normText(answer);
     if (!a) return { ok: false, blank: true };
@@ -68,6 +99,8 @@
     if (acc && acc.exact) return { ok: true, matched: acc.to };
     if (rej) return { ok: false, rejected: rej.to };
     if (acc) return { ok: true, matched: acc.to, slip: true };
+    var sug = soundSuggest(item, answer);
+    if (sug) return { ok: false, suggest: sug };
     return { ok: false };
   }
 
@@ -204,7 +237,7 @@
   // Stop early after 2 wrong of the first 2.
   function shouldStop(results) { return results.length === 2 && !results[0] && !results[1]; }
 
-  var api = { fill: fill, variantOf: variantOf, normText: normText, lev: lev, markTyped: markTyped,
+  var api = { soundKey: soundKey, phraseKey: phraseKey, soundSuggest: soundSuggest, CONFUSABLE: CONFUSABLE, fill: fill, variantOf: variantOf, normText: normText, lev: lev, markTyped: markTyped,
               parseNumber: parseNumber, sigFigs: sigFigs, markNumeric: markNumeric, markItem: markItem,
               buildCheck: buildCheck, shuffle: shuffle, shouldStop: shouldStop };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LKMark = api;

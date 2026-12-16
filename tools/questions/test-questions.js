@@ -19,6 +19,16 @@ for (const f of files) {
       for (const w of t.wrong || []) !M.markTyped(it, w).ok ? pass++ : bad(it.id, `"${w}" should be wrong`);
       for (const a of it.accept) M.markTyped(it, a).ok ? pass++ : bad(it.id, `accepted "${a}" not marked right`);
       for (const a of it.reject || []) !M.markTyped(it, a).ok ? pass++ : bad(it.id, `rejected "${a}" marked right`);
+      // sound-alike prompt: never offered for a rejected or confusable word
+      for (const w of (it.reject || []).concat(M.CONFUSABLE)) {
+        if (it.accept.map(M.normText).includes(M.normText(w))) continue;
+        const r = M.markTyped(it, w);
+        !r.ok && !r.suggest ? pass++ : bad(it.id, `"${w}" is marked right or prompted "Did you mean"`);
+      }
+      for (const [w, want] of Object.entries(t.suggest || {})) {
+        const r = M.markTyped(it, w);
+        r.suggest === want ? pass++ : bad(it.id, `"${w}" should prompt "Did you mean ${want}?" (got ${JSON.stringify(r)})`);
+      }
       // no accepted answer may sit within slip range of a rejected one
       for (const a of it.accept) for (const r of it.reject || []) {
         const fake = { accept: [a], reject: [] };
