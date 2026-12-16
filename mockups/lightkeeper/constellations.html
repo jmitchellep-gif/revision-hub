@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lightkeeper constellations: preview</title>
+<meta name="claude:search" content="Preview of the sub-topic constellations for the Lightkeeper physics galaxy: 18 named figures, one per sub-topic, drawn on the pre-launch star chart and the colour galaxy.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* Design preview (John, 16 Dec): when every star in a sub-topic is Bright, thin lines join its stars into a named figure that stays.
+   This page shows every figure at once, on both galaxy views. */
+html,body{margin:0;height:100%;background:#03050d;overflow:hidden;font-family:var(--font-body);color:var(--ink)}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.bar{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:2;display:flex;gap:12px}
+.seg{display:flex;border-radius:12px;box-shadow:0 6px 18px #0008}
+.seg button{height:var(--tap);padding:0 16px;border:1px solid var(--edge2);background:var(--panel-solid);color:var(--mut);font:700 var(--fs-small)/1 var(--font-body);cursor:pointer;margin-left:-1px;display:flex;align-items:center;gap:8px}
+.seg button:first-child{border-radius:12px 0 0 12px;margin-left:0}.seg button:last-child{border-radius:0 12px 12px 0}
+.seg button[aria-pressed="true"]{background:var(--change);color:var(--ink);border-color:var(--change-edge)}
+.seg button[aria-pressed="false"] .tick{visibility:hidden}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+</style></head>
+<body>
+<iframe id="fr" title="Galaxy view"></iframe>
+<div class="bar">
+ <div class="seg" role="group" aria-label="View">
+  <button data-v="chart" aria-pressed="true">Star chart</button><button data-v="map" aria-pressed="false">Colour galaxy</button>
+ </div>
+ <div class="seg"><button id="all" aria-pressed="true" title="Draw every constellation as if earned, with its name"><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>All constellations</button></div>
+</div>
+<script>
+"use strict";
+let V="chart",ALL=true;const fr=document.getElementById("fr"),all=document.getElementById("all");
+function go(){fr.src=`${V}.html${ALL?"?const=all":""}`;document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===V));all.setAttribute("aria-pressed",ALL)}
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{V=b.dataset.v;go()});all.onclick=()=>{ALL=!ALL;go()};go();
+</script>
+</body></html>

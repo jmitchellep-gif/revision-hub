@@ -18,7 +18,7 @@ canvas.hot{cursor:pointer}canvas:active{cursor:grabbing}
 <canvas id="cv" role="img" aria-label="Galaxy map: a painted spiral galaxy hidden in dark nebula. Colour appears along the arms you have explored. The list view has the same information as text."></canvas>
 <div class="ctl"><button id="zin" title="Zoom in" aria-label="Zoom in">+</button><button id="zout" title="Zoom out" aria-label="Zoom out">−</button><button id="homeb" title="Whole galaxy" aria-label="Whole galaxy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button></div>
 <div class="tip" id="tip"></div>
-<script src="data.js"></script><script src="stars.js"></script><script src="palette.js"></script>
+<script src="data.js"></script><script src="stars.js"></script><script src="palette.js"></script><script src="constellations.js"></script>
 <script>
 "use strict";
 /* ?bg=1: backdrop for the Home hero. The student's own lit galaxy only: no stars, labels, controls, polling or ignition. */
@@ -48,13 +48,15 @@ function smooth(pts){const out=[];for(let i=0;i<pts.length-1;i++){const p0=pts[M
 function at(a,d){d=Math.max(0,Math.min(a.len,d));let i=1;while(i<a.L.length-1&&a.L[i]<d)i++;const u=(d-a.L[i-1])/(a.L[i]-a.L[i-1]||1),p=a.pts[i-1],q=a.pts[i];return[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,Math.atan2(q[1]-p[1],q[0]-p[0])]}
 /* lay the 65 stars along their arms in teaching order, with a small gap between sub-topics */
 const SUBS=[];STARS.forEach(s=>{if(!SUBS.some(x=>x.t===s.t&&x.n===s.sub))SUBS.push({t:s.t,n:s.sub})});SUBS.forEach((sb,i)=>{sb.d=DISC[i];sb.stars=STARS.filter(s=>s.t===sb.t&&s.sub===sb.n)});
-const TOP=TOPN.map((n,i)=>{const A=smooth(ARMS[i]),ss=STARS.filter(s=>s.t===i+1),subs=new Set(ss.map(s=>s.sub)).size,start=A.len*.1,step=(A.len*.95-start)/(ss.length-1+(subs-1)*.6);let d=start,prev=null;
+const TOP=TOPN.map((n,i)=>{const A=smooth(ARMS[i]),ss=LK_CONST.order(STARS.filter(s=>s.t===i+1)),subs=new Set(ss.map(s=>s.sub)).size,start=A.len*.1,step=(A.len*.95-start)/(ss.length-1+(subs-1)*.6);let d=start,prev=null;
  const nodes=ss.map((s,j)=>{if(prev&&s.sub!==prev)d+=step*.6;prev=s.sub;const [x,y,a]=at(A,d);const nd={s,x,y,a,d,j,ti:i,seed:(Math.sin((i+1)*91.7+j*12.9)*43758.5)%1};d+=step;return nd});
  return{n,i,c:ARMC[i],arm:A,nodes}});
 const NODES=TOP.flatMap(T=>T.nodes);
+/* sub-topic constellations: stars move into their figures (constellations.js, shared with the other galaxy view) */
+const RUNS=LK_CONST.place(TOP,at);
 /* --- state snapshot (re-read when the dashboard changes) --- */
 let ST={};const sig=()=>NODES.map(n=>stage(n.s)+(fading(n.s)?"f":"")).join("");
-function snap(){NODES.forEach(n=>{n.st=stage(n.s);n.fd=fading(n.s)});TOP.forEach(T=>{T.L=-1;T.nodes.forEach(n=>{if(n.st>=1)T.L=n.j});T.lit=T.nodes.filter(n=>n.st>=2).length});
+function snap(){NODES.forEach(n=>{n.st=stage(n.s);n.fd=fading(n.s);if(LK_CONST.DEMO){n.st=3;n.fd=false}});TOP.forEach(T=>{T.L=-1;T.nodes.forEach(n=>{if(n.st>=1)T.L=n.j});T.lit=T.nodes.filter(n=>n.st>=2).length});LK_CONST.earn(RUNS,n=>n.st,n=>n.fd);
  SUBS.forEach(sb=>{sb.done=sb.stars.every(s=>stage(s)>=2)})}
 /* --- plates: dark nebula, with the lit galaxy showing through only where explored --- */
 const LIT=new Image(),DARK=new Image();let ready=0;LIT.onload=DARK.onload=()=>{if(++ready===2){bakeVeil();bakeMask();compose();bakeBG();dirty=1}};LIT.src="img/plate-lit-4k.jpg";DARK.src="img/plate-dark-4k.jpg";
@@ -62,7 +64,7 @@ const MASK=document.createElement("canvas"),COMP=document.createElement("canvas"
 const STR=[0,.6,.85,1];
 function blob(g,x,y,r,a){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.55,`rgba(255,255,255,${a*.6})`);q.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
 function bakeMask(){const g=MASK.getContext("2d");g.clearRect(0,0,IW,IH);g.globalCompositeOperation="lighter";blob(g,CORE[0],CORE[1],120,1);
- TOP.forEach(T=>{if(T.L<0)return;const end=T.nodes[T.L].d+18;
+ TOP.forEach(T=>{if(T.L<0)return;const end=Math.max(...T.nodes.slice(0,T.L+1).map(n=>n.d))+18;
   for(let d=0;d<end;d+=10){const near=T.nodes.reduce((b,n)=>Math.abs(n.d-d)<Math.abs(b.d-d)?n:b,T.nodes[0]);const [x,y]=at(T.arm,d);
    /* skipped stretches keep only a thin, faint thread so a lit outer star still reads as part of its arm */
    if(near.st===0){blob(g,x,y,16,.06);continue}const s=STR[near.st]*(near.fd?.55:1);blob(g,x,y,58,.2*s)}
@@ -123,13 +125,14 @@ function draw(now){
   const r=5*k,sp=r*2.2;ctx.save();ctx.translate(x,y);const h=ctx.createRadialGradient(0,0,0,0,0,r*2.4);h.addColorStop(0,"rgba(255,236,170,.6)");h.addColorStop(1,"rgba(255,236,170,0)");ctx.fillStyle=h;ctx.beginPath();ctx.arc(0,0,r*2.4,0,7);ctx.fill();
   /* no spikes: diffraction spikes come from the telescope, so only stars carry them, all one way. A discovery is a gold orb in a thin gold ring */
   ctx.fillStyle="rgba(255,236,170,.95)";ctx.beginPath();ctx.arc(0,0,r*.55,0,7);ctx.fill();ctx.strokeStyle="rgba(255,226,140,.9)";ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(0,0,r*1.5,0,7);ctx.stroke();ctx.restore();sb.hit=[x,y,Math.max(18,r*2.2)]});
+ LK_CONST.draw(ctx,RUNS,SC,{col:"#ffffff",alpha:.7,k,focus:-1});
  TOP.forEach((T,i)=>{const L=T.L;
   T.nodes.forEach(n=>{n.vis=n.j<=L+1;if(!n.vis)return;const [x,y]=SC(n.x,n.y);n.sx=x;n.sy=y;drawStar(n,x,y,k,T.c)});
   /* a warm glow deeper in the dark marks where the arm continues */
   T.tease=null;if(L<T.nodes.length-3){const m=T.nodes[Math.min(T.nodes.length-1,Math.floor((L+1+T.nodes.length)/2))],[x,y]=SC(m.x,m.y),r=30*cam.s;
    const q=ctx.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,"rgba(255,200,140,.32)");q.addColorStop(.4,T.c+"44");q.addColorStop(1,T.c+"00");ctx.fillStyle=q;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();T.tease=[x,y,r]}});
  /* labels last, so they sit above everything: topic names first, then star names where they fit */
- PLACED=[];TOP.forEach(T=>{const L=T.L,tip=T.nodes[T.nodes.length-1],[lx,ly]=SC(tip.x,tip.y),c=Math.cos(tip.a),sn=Math.sin(tip.a),dim=L<0;
+ PLACED=[];TOP.forEach(T=>{const L=T.L,tip=LK_CONST.tip(T,at),[lx,ly]=SC(tip.x,tip.y),c=Math.cos(tip.a),sn=Math.sin(tip.a),dim=L<0;
   /* names live at the outer end of each arm; unexplored arms are muted */
   ctx.globalAlpha=dim?.6:1;T.lab=pill(lx+c*22,ly+sn*22,L>=0?`${T.n} · ${T.lit} of ${T.nodes.length}`:T.n,dim?"#c9cde0":T.c,dim?14:15,c>.35?"left":c<-.35?"right":"center");ctx.globalAlpha=1});
  NODES.forEach(n=>n.lab=null);
