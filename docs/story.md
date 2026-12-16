@@ -16,6 +16,24 @@ The short line "We are a way for the cosmos to know itself" is also Sagan's, but
 
 Honesty note: we never say students make real stars shine. The stars' light is real and was always there; what lights up is the student's map, because understanding is what lets you see it.
 
+### More quotes: knowledge, life, humanity and the stars
+
+"Checked" = wording seen in a reliable copy; "Located" = source found, John to check the exact words.
+
+| Quote | Who, where | Ties together | Status |
+| --- | --- | --- | --- |
+| "The nitrogen in our DNA, the calcium in our teeth, the iron in our blood, the carbon in our apple pies were made in the interiors of collapsing stars. We are made of starstuff." | Carl Sagan, *Cosmos* (1980), ch. 9 "The Lives of the Stars" | Life, stars; true physics | Located; in copyright |
+| "…the Universe is in us… I feel big, because my atoms came from those stars." | Neil deGrasse Tyson, answering a *TIME* reader's question | Humanity, stars | Checked ([The Marginalian](https://www.themarginalian.org/2012/03/06/neil-degrasse-tyson-space-chronicles-universe/)) |
+| "We are the cosmos made conscious and life is the means by which the universe understands itself." | Brian Cox, *Wonders of the Universe* (BBC, 2011) | Closest to "we are the light" | Episode not pinned down; check |
+| "Two things fill the mind with ever new and increasing admiration and awe, the oftener and the more steadily we reflect on them: the starry heavens above and the moral law within." | Immanuel Kant, *Critique of Practical Reason* (1788), Conclusion; Abbott translation (1889) | Stars and what is inside us | Located; public domain |
+| "We are all in the gutter, but some of us are looking at the stars." | Oscar Wilde, *Lady Windermere's Fan* (1892), Act III | Humanity, hope | Public domain |
+| "Though my soul may set in darkness, it will rise in perfect light; / I have loved the stars too fondly to be fearful of the night." | Sarah Williams, "The Old Astronomer" (*Good Words*, 1867) | Light, stars, knowledge passed on | Public domain; about death, better for an end moment |
+| "Equipped with his five senses, man explores the universe around him and calls the adventure Science." | Edwin Hubble, *The Nature of Science* (1954) | Curiosity, the universe | Located; check |
+| "The eternal mystery of the world is its comprehensibility." | Albert Einstein, "Physics and Reality" (1936) | Knowledge, the universe (popular version is a paraphrase) | Located |
+| "Philosophy is written in this grand book, the universe… It is written in the language of mathematics…" | Galileo, *The Assayer* (1623) | Knowledge, maths (core skills) | Public domain; translation to choose |
+
+Already in the app: HPMOR ch. 45 (Patronus scene) and the Pale Blue Dot. Shortlist for the opening: Feynman, Sagan's starstuff, or Cox.
+
 ## Three options
 
 | | A. Read the light (recommended) | B. Keep the lamps | C. Mission brief |
