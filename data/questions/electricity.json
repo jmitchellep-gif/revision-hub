@@ -292,9 +292,22 @@
     "alternate current",
     "alternating current ac",
     "ac alternating current",
-    "alternating electric current"
+    "alternating electric current",
+    "a/c",
+    "230 v a.c.",
+    "230 v ac",
+    "230 v alternating current",
+    "ac mains",
+    "a.c. mains",
+    "mains a.c.",
+    "a.c. supply",
+    "ac supply",
+    "alternating current supply",
+    "alternating supply"
    ],
    "reject": [
+    "alternative current",
+    "alternative",
     "direct current",
     "direct",
     "d.c.",
@@ -316,9 +329,15 @@
      "a.c",
      "alternating current (a.c.)",
      "ac current",
-     "Alternating current."
+     "Alternating current.",
+     "a/c",
+     "230 V a.c.",
+     "230 V AC",
+     "AC mains",
+     "a.c. supply"
     ],
     "wrong": [
+     "alternative current",
      "direct current",
      "DC",
      "d.c.",
@@ -332,6 +351,7 @@
     "alternating current"
    ],
    "reject_why": {
+    "alternative current": "Close, but the name is alternating current: it keeps changing direction.",
     "direct current": "Direct current (d.c.) comes from cells and batteries. Mains is alternating current (a.c.).",
     "direct": "Direct current (d.c.) comes from cells and batteries. Mains is alternating current (a.c.).",
     "d.c.": "d.c. comes from cells and batteries. Mains is a.c. (alternating current).",
@@ -382,17 +402,17 @@
      "why": "Wall sockets are mains, which is alternating current (a.c.)."
     },
     {
-     "t": "The mains supply to a kettle",
-     "ok": false,
-     "why": "Mains is alternating current (a.c.)."
+     "t": "A solar cell",
+     "ok": true,
+     "why": ""
     },
     {
-     "t": "The mains supply to a ceiling light",
+     "t": "The mains supply to a kettle",
      "ok": false,
      "why": "Mains is alternating current (a.c.), whatever it powers."
     }
    ],
-   "feedback": "Cells and batteries supply d.c. The mains supply is a.c.",
+   "feedback": "Cells and batteries, including solar cells, supply d.c. The mains supply is a.c.",
    "key_terms": [
     "d.c.",
     "direct current",
@@ -443,7 +463,7 @@
     "q": "Which feature of the graph shows this?",
     "options": [
      {
-      "t": "Its current goes above and below the axis, so it keeps reversing direction.",
+      "t": "Its current goes negative as well as positive, so it keeps reversing.",
       "ok": true,
       "why": "",
       "sup": "Supply Q"
@@ -451,7 +471,7 @@
      {
       "t": "Its current keeps changing size, so it must be changing direction.",
       "ok": false,
-      "why": "A current can change size and still flow one way. The evidence for a.c. is the current going below the axis: it reverses.",
+      "why": "A current can change size and still flow one way. The evidence for a.c. is the current changing sign: it reverses.",
       "sup": "Supply Q"
      },
      {
@@ -494,9 +514,9 @@
      "why": ""
     },
     {
-     "t": "They move steadily in one direction, from the socket to the kettle.",
+     "t": "They move steadily in one direction, many times faster than in a torch.",
      "ok": false,
-     "why": "That is direct current. Mains is a.c., so the electrons keep reversing."
+     "why": "Flowing one way is direct current. Mains is a.c., so the electrons keep reversing direction."
     },
     {
      "t": "They move in one direction, in short bursts many times a second.",
@@ -539,31 +559,36 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "In a.c. the current keeps changing direction, over and over.",
+      "t": "In a.c. the current keeps reversing, over and over.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "In a.c. the current keeps changing size, but flows one way.",
+      "t": "In a.c. the current keeps changing size, but never its direction.",
       "ok": false,
       "why": "Changing size alone isn't a.c. Alternating current keeps changing direction."
      },
      {
-      "t": "In a.c. the current changes direction once every second.",
+      "t": "In a.c. the current changes direction once in every second.",
       "ok": false,
       "why": "Mains reverses direction many times every second, not once."
      },
      {
-      "t": "In a.c. the current flows from the live wire to the earth.",
+      "t": "In a.c. the current goes out along the live wire and back again.",
       "ok": false,
-      "why": "That doesn't describe a.c. Alternating current keeps changing direction."
+      "why": "That describes a current going one way round the circuit. Alternating current keeps changing direction."
      }
     ]
    },
-   "feedback": "Examiners want 'keeps changing direction' (continuously) for a.c. and 'one direction only' for d.c.",
+   "feedback": "Alternating current keeps reversing: it changes direction over and over. Examiners want 'keeps changing direction' for a.c. and 'one direction only' for d.c.",
    "key_terms": [
     "a.c.",
     "alternating current"
+   ],
+   "not_with": [
+    "S13-18",
+    "S13-19",
+    "S13-20"
    ],
    "use": [
     "check",
@@ -589,24 +614,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "The mains supply in a house is a.c.",
+      "t": "The mains supply in a house is a.c., which keeps changing direction.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "The mains supply in a house is d.c. at a higher voltage.",
+      "t": "The mains supply in a house is d.c., which keeps changing direction.",
       "ok": false,
-      "why": "Mains has a higher voltage, but it is a.c., not d.c."
+      "why": "A current that keeps changing direction is a.c., not d.c. Mains is a.c."
      },
      {
-      "t": "The mains supply in a house is a.c. only when appliances are on.",
+      "t": "The mains supply in a house is a.c., which flows in one direction only.",
       "ok": false,
-      "why": "Mains is always a.c. It doesn't depend on what is switched on."
+      "why": "A current that flows one way only is d.c. Mains is a.c.: it keeps changing direction."
      },
      {
-      "t": "The mains supply in a house is d.c. that keeps changing size.",
+      "t": "The mains supply in a house is d.c., which keeps changing in size.",
       "ok": false,
-      "why": "A current that keeps changing direction is a.c. Mains current keeps changing direction."
+      "why": "Changing size doesn't make a current a.c. Mains current keeps changing direction, so it is a.c."
      }
     ]
    },
@@ -689,7 +714,9 @@
     "total",
     "flow",
     "number",
-    "volume"
+    "volume",
+    "race",
+    "rat"
    ],
    "tests": {
     "right": [
@@ -705,7 +732,9 @@
      "flow",
      "volume",
      "total",
-     "quantity"
+     "quantity",
+     "race",
+     "rat"
     ]
    },
    "feedback": "Current is the rate of flow of charge: how much charge passes a point each second. Without 'rate' the definition doesn't earn the mark.",
@@ -722,7 +751,9 @@
     "total": "A total is not a current. Current is how much charge passes each second: the rate of flow.",
     "flow": "'Flow' is already in the sentence. The missing word says it is per second: rate.",
     "number": "Current is not a number of charges: it is how much charge passes each second, the rate of flow.",
-    "volume": "Charge doesn't have a volume. Current is how much charge passes each second: the rate of flow."
+    "volume": "Charge doesn't have a volume. Current is how much charge passes each second: the rate of flow.",
+    "race": "Check the spelling: the word is rate, how much charge passes each second.",
+    "rat": "Check the spelling: the word is rate, how much charge passes each second."
    },
    "not_with": [
     "S13-01"
@@ -788,17 +819,17 @@
      "why": ""
     },
     {
-     "t": "Each coulomb of charge carries twice as much energy.",
+     "t": "Twice as much energy is carried by each coulomb.",
      "ok": false,
      "why": "Energy per coulomb is the voltage. A bigger current means more charge passing each second."
     },
     {
-     "t": "Twice as much charge is used up in the wire each second.",
+     "t": "Twice as much charge is used up as it flows round.",
      "ok": false,
      "why": "Charge is never used up: it flows on round the circuit. Double the current means double the charge passing each second."
     },
     {
-     "t": "The same charge now takes twice as long to pass a point.",
+     "t": "Twice as much time is needed for a coulomb to pass.",
      "ok": false,
      "why": "That would halve the current. Current = charge ÷ time, so double the current means twice the charge in the same time."
     }
@@ -1590,7 +1621,7 @@
      "I": 0.8,
      "Iu": "A",
      "Q": 2400,
-     "thing": "a fridge light",
+     "thing": "a television",
      "gw": " Give your answer in minutes.",
      "u": "minutes",
      "answer": 50
@@ -1713,9 +1744,9 @@
       "why": "Charge = current × time, so multiply. The time in seconds is right."
      },
      {
-      "t": "= 300 ÷ 0.4",
+      "t": "= 0.4 ÷ 18 000",
       "ok": false,
-      "why": "That is time ÷ current. Charge = current × time: 0.4 × 300."
+      "why": "Two slips: charge = current × time, so multiply, and five minutes is 5 × 60 = 300 s, not 5 × 3600."
      }
     ]
    },
@@ -1739,7 +1770,7 @@
    "spec": "P2.15",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A charge of 30 C flows through a heater. The current is 0.5 A. A student works out how long this takes.",
+   "stem": "Spot the error. A charge of 30 C flows through a lamp. The current is 0.5 A. A student works out how long this takes.",
    "lines": [
     "Q = I × t",
     "t = Q × I",
@@ -1761,14 +1792,14 @@
       "why": "That is upside down: it gives 0.5 ÷ 30. Divide both sides of Q = I × t by I: t = Q ÷ I."
      },
      {
-      "t": "I = Q ÷ t",
-      "ok": false,
-      "why": "That rearranges for the current, which is already known. The question asks for the time: t = Q ÷ I."
-     },
-     {
       "t": "Q = t ÷ I",
       "ok": false,
-      "why": "That is not a rearrangement of Q = I × t. To find t, divide both sides by I: t = Q ÷ I."
+      "why": "That is not a rearrangement of Q = I × t, and the line must start t = to find the time. Divide both sides by I: t = Q ÷ I."
+     },
+     {
+      "t": "Q = I ÷ t",
+      "ok": false,
+      "why": "That is not a rearrangement of Q = I × t (it would make I = Q × t), and the line must start t = to find the time."
      }
     ]
    },
@@ -1882,9 +1913,9 @@
       "why": "The current is right now, but the time must be in seconds: 2 minutes = 120 s."
      },
      {
-      "t": "= 250 × 2",
+      "t": "= 2.5 × 2",
       "ok": false,
-      "why": "Both need converting: 250 mA = 0.25 A and 2 minutes = 120 s."
+      "why": "Two slips: 250 mA ÷ 1000 = 0.25 A, not 2.5 A, and 2 minutes = 120 s."
      },
      {
       "t": "= 2.5 × 120",
@@ -2103,9 +2134,9 @@
       "sup": "The negative terminal"
      },
      {
-      "t": "Electrons are positive, so they are pushed away from the positive terminal.",
+      "t": "The negative terminal is at a lower voltage, so charges flow down to it.",
       "ok": false,
-      "why": "Electrons are negative. Examiners reject any idea of positive electrons.",
+      "why": "Electrons are negative, so they move towards the positive terminal. The direction from + to − is the conventional current, not the electron flow.",
       "sup": "The negative terminal"
      },
      {
@@ -2251,9 +2282,9 @@
       "why": "Uncharged particles couldn't make a current. Electrons are negative."
      },
      {
-      "t": "Each ion carries a positive charge.",
+      "t": "Each ion carries no charge.",
       "ok": false,
-      "why": "That is true of the copper ions, but they don't move. The line is about the moving electrons, which are negative."
+      "why": "Copper ions are positive (atoms that have lost electrons), and they stay in place. The moving electrons are negative."
      }
     ]
    },
@@ -2286,19 +2317,14 @@
      "why": "Energy per second is power. Voltage is energy transferred per unit charge (per coulomb)."
     },
     {
-     "t": "Energy transferred per unit current",
-     "ok": false,
-     "why": "Voltage is per unit of charge (per coulomb), not per amp of current."
-    },
-    {
      "t": "Charge passed per unit time",
      "ok": false,
      "why": "Charge per second is current. Voltage is energy transferred per unit charge."
     },
     {
-     "t": "Joules per coulomb",
+     "t": "Charge passed per unit energy",
      "ok": false,
-     "why": "That is the unit (J/C = V), not the definition. Examiners don't accept it: say energy transferred per unit charge."
+     "why": "That is upside down. Voltage is energy transferred per unit charge: joules per coulomb."
     }
    ],
    "feedback": "Voltage is the energy transferred per unit charge passed. Its unit, the volt, is a joule per coulomb.",
@@ -2400,7 +2426,13 @@
     "electric charge",
     "coulomb",
     "coulombs",
-    "coulomb of charge"
+    "coulomb of charge",
+    "charge passed",
+    "unit of charge",
+    "quantity of charge",
+    "amount of charge",
+    "coulomb (c)",
+    "electric charge passed"
    ],
    "reject": [
     "time",
@@ -2422,7 +2454,11 @@
      "Charge",
      "coulomb",
      "chrage",
-     "electric charge"
+     "electric charge",
+     "charge passed",
+     "unit of charge",
+     "quantity of charge",
+     "amount of charge"
     ],
     "wrong": [
      "time",
@@ -2500,6 +2536,13 @@
     "voltage",
     "joule",
     "coulomb"
+   ],
+   "not_with": [
+    "S14-01",
+    "S14-02",
+    "S14-03",
+    "S14-05",
+    "S14-09"
    ],
    "use": [
     "check",
@@ -2579,7 +2622,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Voltage is the energy transferred per unit charge.",
+      "t": "Its voltage tells you the energy each coulomb transfers there.",
       "ok": true,
       "why": "",
       "sup": "Lamp B"
@@ -2608,6 +2651,13 @@
    "key_terms": [
     "voltage",
     "energy transferred per unit charge"
+   ],
+   "not_with": [
+    "S14-01",
+    "S14-02",
+    "S14-03",
+    "S14-05",
+    "S14-09"
    ],
    "use": [
     "check",
@@ -2659,6 +2709,13 @@
     "voltage",
     "energy transferred per unit charge"
    ],
+   "not_with": [
+    "S14-01",
+    "S14-02",
+    "S14-03",
+    "S14-05",
+    "S14-09"
+   ],
    "use": [
     "check",
     "fix"
@@ -2674,12 +2731,12 @@
    "stem": "In a working series circuit, a voltmeter is connected across one of the copper connecting wires. It reads almost 0 V. What does this show?",
    "options": [
     {
-     "t": "Each coulomb transfers almost no energy in the wire.",
+     "t": "Each coulomb transfers very little energy in the wire.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Almost no charge flows through the wire each second.",
+     "t": "Hardly any charge flows through the wire each second.",
      "ok": false,
      "why": "The wire carries the same current as the rest of the series circuit. 0 V means almost no energy is transferred per coulomb."
     },
@@ -2716,7 +2773,12 @@
    "accept": [
     "volt",
     "volts",
-    "V"
+    "V",
+    "volt (V)",
+    "volts (V)",
+    "V (volt)",
+    "V (volts)",
+    "the volt"
    ],
    "reject": [
     "watt",
@@ -2729,21 +2791,27 @@
     "coulomb",
     "joule",
     "voltage",
-    "potential difference"
+    "potential difference",
+    "bolt",
+    "bolts"
    ],
    "tests": {
     "right": [
      "volt",
      "Volts",
      "V",
-     "vlot"
+     "vlot",
+     "volt (V)",
+     "volts (V)",
+     "V (volt)"
     ],
     "wrong": [
      "watt",
      "amp",
      "ohm",
      "voltage",
-     "joule"
+     "joule",
+     "bolt"
     ]
    },
    "feedback": "One joule per coulomb is one volt (V).",
@@ -2763,7 +2831,9 @@
     "coulomb": "The coulomb is the unit of charge.",
     "joule": "The joule is the unit of energy.",
     "voltage": "Voltage is the quantity. The question asks for its unit: the volt.",
-    "potential difference": "That is another name for the quantity. Its unit is the volt."
+    "potential difference": "That is another name for the quantity. Its unit is the volt.",
+    "bolt": "Check the spelling: the unit is the volt (V).",
+    "bolts": "Check the spelling: the unit is the volt (V)."
    },
    "not_with": [
     "S14-02",
@@ -2808,24 +2878,24 @@
      "q": "The energy it carries",
      "options": [
       {
-       "t": "Some is transferred in the lamp",
+       "t": "Is transferred to the surroundings by the lamp",
        "ok": true,
        "why": ""
       },
       {
-       "t": "All of it returns to the battery",
+       "t": "Is stored in the lamp until it is switched off",
        "ok": false,
-       "why": "Energy is transferred in the lamp (to light and heat), not returned to the battery."
+       "why": "The lamp doesn't store energy. It transfers it to the surroundings as light and heat while it is on."
       },
       {
-       "t": "Is destroyed in the lamp",
+       "t": "Is used up along with the charge",
        "ok": false,
-       "why": "Energy is never destroyed. It is transferred in the lamp to the surroundings as light and heat."
+       "why": "Neither is used up. The charge flows on round the circuit; the energy is transferred to the surroundings as light and heat."
       }
      ]
     }
    ],
-   "feedback": "Charge flows all the way round and isn't used up. Each coulomb transfers some of its energy in the lamp: the voltage across the lamp tells you how much.",
+   "feedback": "Charge flows all the way round and isn't used up. Each coulomb transfers energy in the lamp, which passes it to the surroundings as light and heat: the voltage across the lamp tells you how much per coulomb.",
    "key_terms": [
     "voltage",
     "charge",
@@ -2845,10 +2915,10 @@
    "level": 1,
    "stem": "Spot the error. A student writes about voltage.",
    "lines": [
-    "Voltage is the energy transferred per unit charge.",
+    "A voltmeter measures the voltage across a component.",
     "The unit of voltage is the volt.",
     "One volt is one joule per second.",
-    "So a 9 V battery gives 9 J to each coulomb."
+    "So a 9 V battery has six times the voltage of a 1.5 V cell."
    ],
    "wrong": 2,
    "fix": {
@@ -2996,12 +3066,12 @@
      "answer": 44.4
     },
     {
-     "Q": 0.25,
+     "Q": 0.5,
      "Qu": "C",
      "V": 230,
      "Vu": "V",
      "thing": "a mains lamp",
-     "answer": 57.5
+     "answer": 115
     },
     {
      "Q": 1.8,
@@ -3626,14 +3696,14 @@
       "why": "1 kV = 1000 V, so 8 kV = 8000 V, not 800 V."
      },
      {
-      "t": "= 8000 ÷ 0.0005",
-      "ok": false,
-      "why": "Energy = charge × voltage, so multiply: 0.0005 × 8000."
-     },
-     {
       "t": "= 0.0005 ÷ 8000",
       "ok": false,
-      "why": "Energy = charge × voltage, so multiply."
+      "why": "Energy = charge × voltage, so multiply. The voltage in volts is right."
+     },
+     {
+      "t": "= 0.0005 ÷ 800",
+      "ok": false,
+      "why": "Two slips: energy = charge × voltage, so multiply, and 8 kV = 8000 V, not 800 V."
      }
     ]
    },
@@ -3679,14 +3749,14 @@
       "why": "Dividing both sides of E = Q × V by Q gives V = E ÷ Q, not E × Q."
      },
      {
-      "t": "Q = E ÷ V",
+      "t": "Q = V ÷ E",
       "ok": false,
-      "why": "That rearranges for the charge, which is already known. The question asks for the voltage."
+      "why": "That isn't a rearrangement of E = Q × V (it would be Q = E ÷ V), and the line must start V = to find the voltage."
      },
      {
-      "t": "E = V ÷ Q",
+      "t": "Q = V × E",
       "ok": false,
-      "why": "That isn't a rearrangement of E = Q × V. To find V, divide both sides by Q."
+      "why": "That isn't a rearrangement of E = Q × V, and the line must start V = to find the voltage. Divide both sides by Q."
      }
     ]
    },
@@ -3923,10 +3993,10 @@
       "sup": "The 12 V battery"
      },
      {
-      "t": "Each coulomb carries more energy, so more coulombs can flow.",
+      "t": "Its circuit has less resistance to push against, so more charge flows.",
       "ok": false,
-      "why": "More energy per coulomb means fewer coulombs are needed for the same total energy.",
-      "sup": "The 12 V battery"
+      "why": "Nothing tells you the resistances. Q = E ÷ V: for the same energy, a smaller voltage needs more coulombs.",
+      "sup": "The 6 V battery"
      },
      {
       "t": "The energy is the same, so the charge must be the same.",
@@ -4028,14 +4098,14 @@
       "why": "Q = E ÷ V, so divide. The energy in joules is right."
      },
      {
-      "t": "= 6 000 000 ÷ 3000",
+      "t": "= 6000 ÷ 3000",
       "ok": false,
-      "why": "That treats mJ as MJ. The m (milli) means ÷ 1000: 6 mJ = 0.006 J."
+      "why": "That multiplies by 1000 instead of dividing. The m (milli) means ÷ 1000: 6 mJ = 0.006 J."
      },
      {
-      "t": "= 3000 ÷ 0.006",
+      "t": "= 6000 × 3000",
       "ok": false,
-      "why": "That is upside down: Q = E ÷ V, energy over voltage."
+      "why": "Two slips: Q = E ÷ V, so divide, and 6 mJ = 6 ÷ 1000 = 0.006 J, not 6000 J."
      }
     ]
    },
@@ -4079,14 +4149,14 @@
       "why": "Energy = charge × voltage: multiply, don't divide."
      },
      {
-      "t": "E = Q + V",
+      "t": "V = Q × E",
       "ok": false,
-      "why": "Energy = charge × voltage: multiply, don't add."
+      "why": "That isn't the equation: E = Q × V. The line must start E = to find the energy."
      },
      {
-      "t": "E = Q × V ÷ 60",
+      "t": "V = Q ÷ E",
       "ok": false,
-      "why": "There is no time in this equation. Energy = charge × voltage."
+      "why": "That is upside down (V = E ÷ Q), and the line must start E = to find the energy: E = Q × V."
      }
     ]
    },
@@ -4428,7 +4498,7 @@
      "why": ""
     },
     {
-     "t": "Put one more identical cell next to it, the same way round",
+     "t": "Put another identical cell in series, facing the same way",
      "ok": true,
      "why": ""
     },
@@ -4518,7 +4588,7 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So the same voltage drives a smaller current all round the circuit.",
+      "t": "So the current is smaller at every point in the circuit.",
       "ok": true,
       "why": ""
      },
@@ -4745,14 +4815,14 @@
       "why": ""
      },
      {
-      "t": "The battery voltage is smaller, so the current is larger.",
+      "t": "The battery voltage is smaller, so the current is smaller.",
       "ok": false,
-      "why": "The battery hasn't changed, so its voltage is the same. More resistance means a smaller current."
+      "why": "The battery hasn't changed, so its voltage is the same. The current is smaller because the resistance is larger."
      },
      {
-      "t": "The battery voltage is larger, so the current is the same.",
+      "t": "The battery voltage is smaller, so the current is the same.",
       "ok": false,
-      "why": "The battery hasn't changed. With the same voltage and more resistance, the current is smaller."
+      "why": "The battery hasn't changed, so its voltage is the same. With more resistance, the current is smaller."
      },
      {
       "t": "The battery voltage is the same, so the current is the same.",
@@ -5292,11 +5362,11 @@
     },
     {
      "V": 12,
-     "I": 19,
+     "I": 24,
      "Iu": "mA",
      "gw": "",
      "u": "Ω",
-     "answer": 631.578947368
+     "answer": 500
     },
     {
      "V": 9,
@@ -5517,14 +5587,14 @@
       "why": "40 mA = 40 ÷ 1000 = 0.04 A, not 0.4 A."
      },
      {
-      "t": "= 6 ÷ 40 000",
+      "t": "= 0.04 ÷ 6",
       "ok": false,
-      "why": "To change mA to A, divide by 1000: 40 mA = 0.04 A."
+      "why": "That is current ÷ voltage, upside down. R = V ÷ I. The current in amperes is right."
      },
      {
-      "t": "= 40 ÷ 6",
+      "t": "= 0.4 ÷ 6",
       "ok": false,
-      "why": "Resistance = voltage ÷ current, and the current must be in amperes: 6 ÷ 0.04."
+      "why": "Two slips: R = V ÷ I, not I ÷ V, and 40 mA = 0.04 A, not 0.4 A."
      }
     ]
    },
@@ -5570,14 +5640,14 @@
       "why": "Dividing both sides of V = I × R by I gives R = V ÷ I."
      },
      {
-      "t": "I = V ÷ R",
+      "t": "I = R ÷ V",
       "ok": false,
-      "why": "That rearranges for the current, which is already known. The question asks for the resistance."
+      "why": "That isn't a rearrangement of V = I × R (it would be I = V ÷ R), and the line must start R = to find the resistance."
      },
      {
-      "t": "V = R ÷ I",
+      "t": "I = R × V",
       "ok": false,
-      "why": "That isn't a rearrangement of V = I × R. To find R, divide both sides by I."
+      "why": "That isn't a rearrangement of V = I × R, and the line must start R = to find the resistance. Divide both sides by I."
      }
     ]
    },
@@ -5866,39 +5936,39 @@
    "spec": "P2.13",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. At 50 °C a thermistor has a resistance of 80 Ω. The voltage across it is 9.6 V. A student calculates the current.",
+   "stem": "Spot the error. At 40 °C a thermistor has a resistance of 60 Ω. The voltage across it is 4.8 V. A student calculates the current.",
    "lines": [
     "I = V ÷ R",
-    "= 9.6 ÷ 50",
-    "= 0.19 A"
+    "= 4.8 ÷ 40",
+    "= 0.12 A"
    ],
    "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 9.6 ÷ 80",
+      "t": "= 4.8 ÷ 60",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 80 ÷ 9.6",
+      "t": "= 4.8 × 60",
       "ok": false,
-      "why": "That is resistance ÷ voltage, upside down. I = V ÷ R."
+      "why": "I = V ÷ R, so divide. The resistance is right."
      },
      {
-      "t": "= 9.6 × 80",
+      "t": "= 40 ÷ 4.8",
       "ok": false,
-      "why": "I = V ÷ R, so divide."
+      "why": "40 is the temperature, and it's upside down too. Use the resistance: 4.8 ÷ 60."
      },
      {
-      "t": "= 50 ÷ 9.6",
+      "t": "= 40 × 4.8",
       "ok": false,
-      "why": "50 is the temperature, and it's upside down too. Use the resistance: 9.6 ÷ 80."
+      "why": "40 is the temperature, not the resistance, and I = V ÷ R, so divide: 4.8 ÷ 60."
      }
     ]
    },
-   "feedback": "The temperature (50 °C) only tells you the resistance. I = 9.6 ÷ 80 = 0.12 A.",
+   "feedback": "The temperature (40 °C) only tells you the resistance. I = 4.8 ÷ 60 = 0.08 A.",
    "key_terms": [
     "current",
     "resistance"
@@ -5940,12 +6010,12 @@
      {
       "t": "= 9 × 4700",
       "ok": false,
-      "why": "I = V ÷ R, so divide."
+      "why": "I = V ÷ R, so divide. The resistance in ohms is right."
      },
      {
-      "t": "= 4700 ÷ 9",
+      "t": "= 9 × 470",
       "ok": false,
-      "why": "That is upside down: I = V ÷ R."
+      "why": "Two slips: I = V ÷ R, so divide, and 4.7 kΩ = 4700 Ω, not 470 Ω."
      }
     ]
    },
@@ -5998,7 +6068,8 @@
     "directly proportional"
    ],
    "not_with": [
-    "S16-16"
+    "S16-16",
+    "S16-02"
    ],
    "use": [
     "check",
@@ -6012,7 +6083,7 @@
    "spec": "P2.9",
    "type": "columns",
    "level": 1,
-   "stem": "The current-voltage (I-V) graph of each component is described. Choose one shape in each column.",
+   "stem": "The current-voltage (I-V) graph of each component is described, with current on the vertical axis and voltage on the horizontal axis. Choose one shape in each column.",
    "columns": [
     {
      "q": "Fixed resistor",
@@ -6081,6 +6152,12 @@
     "filament lamp",
     "diode"
    ],
+   "not_with": [
+    "S16-01",
+    "S16-05",
+    "S16-17",
+    "S16-22"
+   ],
    "use": [
     "check",
     "fix"
@@ -6100,8 +6177,15 @@
     "diodes",
     "a diode",
     "LED",
+    "LEDs",
+    "an LED",
     "light emitting diode",
-    "light-emitting diode"
+    "light-emitting diode",
+    "light emitting diodes",
+    "light-emitting diodes",
+    "rectifier",
+    "rectifier diode",
+    "semiconductor diode"
    ],
    "reject": [
     "resistor",
@@ -6110,6 +6194,7 @@
     "lamp",
     "thermistor",
     "LDR",
+    "LDRs",
     "variable resistor",
     "switch"
    ],
@@ -6120,7 +6205,10 @@
      "doide",
      "a diode",
      "LED",
-     "light emitting diode"
+     "LEDs",
+     "light emitting diode",
+     "light emitting diodes",
+     "rectifier"
     ],
     "wrong": [
      "resistor",
@@ -6243,20 +6331,23 @@
      "why": "The current keeps rising all the way up; it just rises less for each extra volt. Saying it decreases scores nothing in the exam."
     },
     {
-     "t": "The current increases at a constant rate.",
+     "t": "The current rises by the same amount for each volt.",
      "ok": false,
-     "why": "A constant rate is a straight line, like a fixed resistor. The lamp's graph curves because the filament's resistance rises as it heats up."
+     "why": "That is a straight line, like a fixed resistor. The lamp's graph curves because the filament's resistance rises as it heats up."
     },
     {
-     "t": "The current increases at an increasing rate.",
+     "t": "The current stays the same above a few volts.",
      "ok": false,
-     "why": "It's the other way round: each extra volt adds less current, because the hot filament has more resistance."
+     "why": "The current keeps rising all the way up, just by less for each extra volt. The graph gets less steep but never goes flat."
     }
    ],
    "feedback": "For a filament lamp the current always increases with voltage, but at a decreasing rate: the graph gets less steep.",
    "key_terms": [
     "filament lamp",
     "I-V graph"
+   ],
+   "not_with": [
+    "S16-02"
    ],
    "use": [
     "check",
@@ -6270,7 +6361,7 @@
    "spec": "P2.9",
    "type": "columns",
    "level": 1,
-   "stem": "A student sets up a circuit to measure the current through a component and the voltage across it. How should each meter be connected? Choose one answer in each column.",
+   "stem": "A student sets up a circuit with a variable resistor to measure the current through a component and the voltage across it. How should each meter be connected? Choose one answer in each column.",
    "columns": [
     {
      "q": "Ammeter",
@@ -6376,7 +6467,7 @@
    "type": "multi",
    "pick": "all",
    "level": 2,
-   "stem": "A student is planning an investigation into how the current through a filament lamp varies with the voltage across it. Which of these would improve the investigation? Choose all that apply.",
+   "stem": "A student is planning an investigation into how the current through a filament lamp varies with the voltage across it. Which of these are good practice in this investigation? Choose all that apply.",
    "options": [
     {
      "t": "Measure the voltage across the lamp with a voltmeter",
@@ -6389,7 +6480,7 @@
      "why": ""
     },
     {
-     "t": "Reverse the connections to the lamp and repeat",
+     "t": "Repeat each reading and find the mean",
      "ok": true,
      "why": ""
     },
@@ -6399,17 +6490,17 @@
      "why": "The dial doesn't give the voltage across the lamp: some of the supply voltage is across the other components. Measure it with a voltmeter."
     },
     {
-     "t": "Take only three readings, at low voltages",
+     "t": "Keep the voltage below 1 V so the lamp stays cool",
      "ok": false,
-     "why": "The lamp's curve only shows clearly over a wide range. Take many readings, up to the lamp's working voltage."
+     "why": "The lamp's curve comes from the filament heating up. Below 1 V you only see the nearly straight start of the graph. Take readings up to its working voltage."
     },
     {
-     "t": "Put the voltmeter in series with the ammeter",
+     "t": "Use the same voltage for every reading, for a fair test",
      "ok": false,
-     "why": "A voltmeter goes in parallel across the lamp. In series it would stop the current."
+     "why": "The voltage is the thing you change. Keep the same lamp, and change the voltage to get a range of readings for the graph."
     }
    ],
-   "feedback": "Measure V with a voltmeter across the lamp and I with an ammeter in series; take many readings over a wide range, in both directions; repeat and plot I against V.",
+   "feedback": "Measure V with a voltmeter across the lamp and I with an ammeter in series; take many readings over a wide range of voltages; repeat each reading, find the means and plot I against V.",
    "key_terms": [
     "voltmeter",
     "range",
@@ -6433,10 +6524,17 @@
     "variable resistor",
     "a variable resistor",
     "rheostat",
+    "a rheostat",
     "potentiometer",
     "variable resister",
     "variable power supply",
-    "variable supply"
+    "variable supply",
+    "variable resistance",
+    "adjustable resistor",
+    "potential divider",
+    "rheostat (variable resistor)",
+    "variable resistor (rheostat)",
+    "variable resistors"
    ],
    "reject": [
     "resistor",
@@ -6456,7 +6554,11 @@
      "variable resister",
      "rheostat",
      "a variable resistor",
-     "variable power supply"
+     "variable power supply",
+     "variable resistance",
+     "adjustable resistor",
+     "potential divider",
+     "a rheostat (variable resistor)"
     ],
     "wrong": [
      "resistor",
@@ -6666,7 +6768,7 @@
      {
       "t": "P has the larger current, so it gets hotter and its resistance rises.",
       "ok": false,
-      "why": "These are fixed resistors kept cool: both lines are straight, so neither resistance is changing.",
+      "why": "Both lines are straight, so neither resistance is changing as the current rises.",
       "sup": "P"
      },
      {
@@ -6697,7 +6799,7 @@
    "stem": "A student has plotted the I-V graph of a filament lamp for positive voltages. The connections to the lamp are then reversed. What does the graph look like for negative voltages?",
    "options": [
     {
-     "t": "The same curve, turned half a turn about the origin",
+     "t": "The same shape, with negative currents",
      "ok": true,
      "why": ""
     },
@@ -6717,7 +6819,7 @@
      "why": "The lamp behaves the same both ways: at −6 V the current has the same size as at +6 V, just reversed."
     }
    ],
-   "feedback": "A filament lamp behaves the same both ways. For negative voltages the curve is the positive one rotated half a turn (180°) about the origin.",
+   "feedback": "A filament lamp behaves the same both ways. At −6 V the current has the same size as at +6 V, but is negative, so the curve has the same shape for negative voltages.",
    "key_terms": [
     "filament lamp",
     "I-V graph"
@@ -6742,9 +6844,9 @@
      "why": ""
     },
     {
-     "t": "Divide the current read at 4.0 V by 4.0 V",
+     "t": "Divide 4.0 V by the gradient of the curve at 4.0 V",
      "ok": false,
-     "why": "That is upside down. Resistance = voltage ÷ current."
+     "why": "The gradient isn't used to find resistance here. Read the current at 4.0 V, then R = V ÷ I."
     },
     {
      "t": "Multiply 4.0 V by the current read at 4.0 V",
@@ -6845,6 +6947,10 @@
     "diode",
     "I-V graph"
    ],
+   "not_with": [
+    "S16-02",
+    "S16-25"
+   ],
    "use": [
     "check",
     "fix"
@@ -6879,7 +6985,41 @@
     "no change",
     "constant resistance",
     "same",
-    "it stays constant"
+    "it stays constant",
+    "it is the same",
+    "it's the same",
+    "it's constant",
+    "its constant",
+    "it remains constant",
+    "the resistance is constant",
+    "resistance is constant",
+    "resistance constant",
+    "resistance stays the same",
+    "the resistance stays the same",
+    "resistance stays constant",
+    "the resistance stays constant",
+    "resistance does not change",
+    "resistance doesn't change",
+    "the resistance doesn't change",
+    "the resistance does not change",
+    "resistance remains constant",
+    "resistance remains the same",
+    "resistance is the same",
+    "the resistance is the same",
+    "resistance is fixed",
+    "remains unchanged",
+    "it remains unchanged",
+    "stays the same throughout",
+    "constant throughout",
+    "the same throughout",
+    "it doesn't change, it stays constant",
+    "it does not change, it stays constant",
+    "it doesn't change it stays the same",
+    "it stays the same throughout",
+    "it is constant throughout",
+    "resistance is unchanged",
+    "the resistance is unchanged",
+    "does not change it is constant"
    ],
    "reject": [
     "increases",
@@ -6903,7 +7043,15 @@
      "doesn't change",
      "it does not change",
      "unchanged",
-     "it is constant"
+     "it is constant",
+     "it is the same",
+     "it's constant",
+     "the resistance is constant",
+     "resistance stays the same",
+     "remains unchanged",
+     "stays the same throughout",
+     "it doesn't change, it stays constant",
+     "fixed"
     ],
     "wrong": [
      "increases",
@@ -7041,19 +7189,19 @@
       "why": ""
      },
      {
-      "t": "So the current through the filament decreases.",
+      "t": "So the resistance of the filament stays the same.",
       "ok": false,
-      "why": "The current still increases, just by less each time. It's the resistance that changes."
+      "why": "A constant resistance gives a straight line, with the same extra current for each volt. Here each volt adds less, so the resistance increases."
      },
      {
-      "t": "So the voltage across the filament decreases.",
+      "t": "So the current through the filament stays the same.",
       "ok": false,
-      "why": "The voltage is what the student is increasing. The change is in the resistance."
+      "why": "Each extra volt still adds some current, so the current keeps rising. It's the resistance that changes."
      },
      {
-      "t": "So the temperature of the filament decreases.",
+      "t": "So the gradient of the graph increases.",
       "ok": false,
-      "why": "The filament gets hotter, not cooler, and that raises its resistance."
+      "why": "Less extra current for each volt means the graph gets less steep: its gradient falls. It's the resistance that increases."
      }
     ]
    },
@@ -7075,38 +7223,41 @@
    "type": "multi",
    "pick": "all",
    "level": 1,
-   "stem": "Which of these have an I-V graph that is a straight line through the origin, if kept at a constant temperature? Choose all that apply.",
+   "stem": "Which of these have an I-V graph that is a straight line through the origin? Choose all that apply.",
    "options": [
     {
-     "t": "Fixed resistor",
+     "t": "Fixed resistor kept at a constant temperature",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Metal wire",
+     "t": "Metal wire kept at a constant temperature",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Filament lamp",
+     "t": "Diode kept at a constant temperature",
      "ok": false,
-     "why": "A filament lamp's graph curves: the filament heats up and its resistance rises."
+     "why": "Keeping a diode at a constant temperature doesn't change how it works: almost no current in reverse, so its graph is not a straight line."
     },
     {
-     "t": "Diode",
+     "t": "Filament lamp used at its normal voltage",
      "ok": false,
-     "why": "A diode lets almost no current through in reverse, so its graph is not a straight line."
+     "why": "In use the filament heats up as the current rises, so its resistance rises and the graph curves."
     },
     {
-     "t": "LED",
+     "t": "LED used at its normal voltage",
      "ok": false,
-     "why": "An LED is a diode: almost no current in reverse, so not a straight line."
+     "why": "An LED is a diode: almost no current in reverse, so its graph is not a straight line."
     }
    ],
-   "feedback": "Fixed resistors and metal wires at constant temperature: straight line through the origin. Lamps curve; diodes (including LEDs) conduct one way only.",
+   "feedback": "Fixed resistors and metal wires at constant temperature: straight line through the origin. A lamp's filament heats up, so its graph curves. Diodes (including LEDs) conduct one way only, whatever the temperature.",
    "key_terms": [
     "fixed resistor",
     "I-V graph"
+   ],
+   "not_with": [
+    "S16-02"
    ],
    "use": [
     "check",
@@ -7161,7 +7312,7 @@
    "type": "typed",
    "level": 2,
    "stem": "The resistance of a filament lamp rises as the current through it rises. Which property of the filament goes up and causes this?",
-   "answer_hint": "One word",
+   "answer_hint": "One word or a short phrase",
    "accept": [
     "temperature",
     "its temperature",
@@ -7171,7 +7322,26 @@
     "how hot it is",
     "hotness",
     "temperature of the filament",
-    "filament temperature"
+    "filament temperature",
+    "hotter",
+    "it gets hotter",
+    "gets hotter",
+    "the filament gets hotter",
+    "temperature rises",
+    "its temperature rises",
+    "the temperature rises",
+    "temperature goes up",
+    "temperature increases",
+    "its temperature increases",
+    "the temperature increases",
+    "temperature increased",
+    "its temperature goes up",
+    "higher temperature",
+    "a higher temperature",
+    "it heats up",
+    "heats up",
+    "the filament heats up",
+    "rise in temperature"
    ],
    "reject": [
     "current",
@@ -7192,7 +7362,12 @@
      "tempreture",
      "its temperature",
      "temp",
-     "heat"
+     "heat",
+     "hotter",
+     "it gets hotter",
+     "temperature rises",
+     "its temperature rises",
+     "higher temperature"
     ],
     "wrong": [
      "current",
@@ -7200,7 +7375,11 @@
      "brightness",
      "length",
      "power",
-     "energy"
+     "energy",
+     "temperature decreases",
+     "temperature falls",
+     "it gets colder",
+     "lower temperature"
     ]
    },
    "feedback": "A bigger current heats the filament. The hotter the metal, the higher its resistance, so the I-V graph gets less steep.",
@@ -7280,6 +7459,9 @@
     "diode",
     "resistance"
    ],
+   "not_with": [
+    "S16-17"
+   ],
    "use": [
     "check",
     "fix"
@@ -7334,14 +7516,27 @@
     "voltmeter",
     "volt meter",
     "a voltmeter",
-    "voltmeters"
+    "voltmeters",
+    "voltmeter in parallel",
+    "a voltmeter in parallel",
+    "voltmeter across it",
+    "a voltmeter across it",
+    "voltmeter in parallel with it",
+    "a voltmeter in parallel with it",
+    "voltmeter connected in parallel",
+    "a voltmeter connected in parallel",
+    "voltmeter in parallel with the component",
+    "a voltmeter in parallel with the component"
    ],
    "reject": [
     "ammeter",
     "multimeter",
     "galvanometer",
     "ohmmeter",
-    "volts"
+    "volts",
+    "potentiometer",
+    "voltmeter in series",
+    "a voltmeter in series"
    ],
    "tests": {
     "right": [
@@ -7349,7 +7544,10 @@
      "voltmetre",
      "volt meter",
      "votlmeter",
-     "a voltmeter"
+     "a voltmeter",
+     "a voltmeter in parallel",
+     "voltmeter in parallel",
+     "voltmeter across it"
     ],
     "wrong": [
      "ammeter",
@@ -7368,7 +7566,10 @@
     "multimeter": "A multimeter can be set to measure voltage, but the exam answer is a voltmeter.",
     "galvanometer": "A galvanometer detects small currents. Voltage is measured with a voltmeter.",
     "ohmmeter": "An ohmmeter measures resistance. Voltage is measured with a voltmeter.",
-    "volts": "Volts is the unit. The meter is a voltmeter."
+    "volts": "Volts is the unit. The meter is a voltmeter.",
+    "potentiometer": "A potentiometer is a kind of variable resistor. Voltage is measured with a voltmeter.",
+    "voltmeter in series": "Right meter, but it goes across the component, in parallel. In series it would stop the current.",
+    "a voltmeter in series": "Right meter, but it goes across the component, in parallel. In series it would stop the current."
    },
    "not_with": [
     "S16-06",
@@ -7800,12 +8001,14 @@
    "level": 2,
    "stem": "Spot the error. A filament lamp carries 0.20 A at 2.0 V and 0.30 A at 6.0 V. A student works out its resistance at 6.0 V.",
    "lines": [
-    "Change in voltage = 6.0 − 2.0 = 4.0 V",
-    "Change in current = 0.30 − 0.20 = 0.10 A",
+    "Change in voltage = 6.0 − 2.0",
+    "= 4.0 V",
+    "Change in current = 0.30 − 0.20",
+    "= 0.10 A",
     "Resistance = 4.0 ÷ 0.10",
     "= 40 Ω"
    ],
-   "wrong": 2,
+   "wrong": 4,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -7820,18 +8023,18 @@
       "why": "That is current ÷ voltage, upside down. R = V ÷ I."
      },
      {
-      "t": "Resistance = 6.0 × 0.30",
+      "t": "Resistance = 2.0 ÷ 0.20",
       "ok": false,
-      "why": "Voltage × current is the power, not the resistance."
+      "why": "That is the resistance at 2.0 V. The question asks for it at 6.0 V, so use the readings at 6.0 V."
      },
      {
-      "t": "Resistance = 0.10 ÷ 4.0",
+      "t": "Resistance = 0.20 ÷ 2.0",
       "ok": false,
-      "why": "That is the change in current ÷ the change in voltage. Use the readings at 6.0 V: R = 6.0 ÷ 0.30."
+      "why": "That uses the readings at 2.0 V, and upside down. At 6.0 V, R = V ÷ I = 6.0 ÷ 0.30."
      }
     ]
    },
-   "feedback": "Resistance at a point = V ÷ I at that point: 6.0 ÷ 0.30 = 20 Ω. For a curve, changes in V and I don't give the resistance.",
+   "feedback": "Resistance at a point = V ÷ I at that point: 6.0 ÷ 0.30 = 20 Ω. Lines 1 to 4 are correct sums; the error is using the changes in V and I for the resistance in line 5. For a curve, they don't give it.",
    "key_terms": [
     "resistance",
     "filament lamp"
@@ -7840,7 +8043,7 @@
     "practice"
    ],
    "carried": [
-    3
+    5
    ],
    "source": "original"
   },
@@ -7867,12 +8070,12 @@
       "why": ""
      },
      {
-      "t": "In the reverse direction its current is very high.",
+      "t": "In the reverse direction its resistance is zero.",
       "ok": false,
-      "why": "In reverse almost no current flows. That's why the graph lies along the axis."
+      "why": "Zero resistance in reverse would let a huge current through. In reverse almost no current flows, which is why the graph lies along the axis."
      },
      {
-      "t": "In the forward direction its resistance is very high.",
+      "t": "In the forward direction its resistance is high.",
       "ok": false,
       "why": "Forwards a diode conducts well. The line with the error is about the reverse direction."
      },
@@ -7921,14 +8124,14 @@
       "why": "That measures the voltage across the variable resistor, not the lamp."
      },
      {
-      "t": "Connect the ammeter in parallel with the lamp.",
+      "t": "Connect the voltmeter in parallel with the power supply.",
       "ok": false,
-      "why": "The ammeter is already correct, in series. The voltmeter must go across the lamp."
+      "why": "That measures the supply's voltage. Some of it is across the variable resistor, so it isn't the voltage across the lamp."
      },
      {
-      "t": "Connect the voltmeter in series with the variable resistor.",
+      "t": "Connect the voltmeter in series with the ammeter.",
       "ok": false,
-      "why": "A voltmeter in series stops the current. It goes in parallel across the lamp."
+      "why": "A voltmeter in series stops the current, wherever in the loop it goes. It goes in parallel across the lamp."
      }
     ]
    },
@@ -8046,6 +8249,9 @@
     "thermistor",
     "resistance"
    ],
+   "not_with": [
+    "S17-06"
+   ],
    "use": [
     "check",
     "fix"
@@ -8068,7 +8274,14 @@
     "light dependant resistor",
     "an LDR",
     "light dependent resistors",
-    "photoresistor"
+    "photoresistor",
+    "light sensitive resistor",
+    "light-sensitive resistor",
+    "light sensitive resistors",
+    "light dependent resistor (LDR)",
+    "LDR (light dependent resistor)",
+    "light-dependant resistor",
+    "photo resistor"
    ],
    "reject": [
     "thermistor",
@@ -8079,7 +8292,8 @@
     "lamp",
     "variable resistor",
     "resistor",
-    "solar cell"
+    "solar cell",
+    "light sensor"
    ],
    "tests": {
     "right": [
@@ -8089,7 +8303,11 @@
      "light dependent resistor",
      "light dependant resistor",
      "Light-Dependent Resistor",
-     "light dependent resistr"
+     "light dependent resistr",
+     "light-sensitive resistor",
+     "light sensitive resistor",
+     "photoresistor",
+     "light-dependant resistor"
     ],
     "wrong": [
      "thermistor",
@@ -8098,7 +8316,8 @@
      "lamp",
      "resistor",
      "solar cell",
-     "light emitting diode"
+     "light emitting diode",
+     "light sensor"
     ]
    },
    "feedback": "An LDR (light dependent resistor): the brighter the light, the lower its resistance.",
@@ -8114,7 +8333,8 @@
     "lamp": "A lamp gives out light. The component whose resistance depends on light is an LDR.",
     "variable resistor": "You set a variable resistor by hand. An LDR's resistance changes with light.",
     "resistor": "Which kind? Say light dependent resistor (LDR).",
-    "solar cell": "A solar cell produces a voltage. The component whose resistance depends on light is an LDR."
+    "solar cell": "A solar cell produces a voltage. The component whose resistance depends on light is an LDR.",
+    "light sensor": "Which component? Name it: a light dependent resistor (LDR)."
    },
    "not_with": [
     "S17-01",
@@ -8139,7 +8359,12 @@
     "thermistor",
     "thermistors",
     "a thermistor",
-    "thermister"
+    "thermister",
+    "NTC thermistor",
+    "an NTC thermistor",
+    "NTC thermistors",
+    "thermistor (NTC)",
+    "negative temperature coefficient thermistor"
    ],
    "reject": [
     "LDR",
@@ -8159,7 +8384,9 @@
      "thermister",
      "thermisor",
      "a thermistor",
-     "themistor"
+     "themistor",
+     "NTC thermistor",
+     "ntc thermistor"
     ],
     "wrong": [
      "LDR",
@@ -8250,6 +8477,9 @@
    "key_terms": [
     "LDR",
     "thermistor"
+   ],
+   "not_with": [
+    "S17-23"
    ],
    "use": [
     "check",
@@ -8387,6 +8617,12 @@
     "resistance",
     "current"
    ],
+   "not_with": [
+    "S17-01",
+    "S17-15",
+    "S17-16",
+    "S17-22"
+   ],
    "use": [
     "check",
     "fix"
@@ -8399,7 +8635,7 @@
    "spec": "P2.11",
    "type": "mcq",
    "level": 1,
-   "stem": "A thermistor is used to sense the temperature of a car engine. What makes its resistance change?",
+   "stem": "A thermistor is fitted to a car engine. What makes its resistance change?",
    "options": [
     {
      "t": "A change in its temperature",
@@ -8442,30 +8678,34 @@
    "stem": "A student measures an LDR's resistance at different light levels: level 1: 4.0 kΩ, level 2: 2.0 kΩ, level 4: 1.2 kΩ, level 8: 0.8 kΩ. Which statement best describes the pattern?",
    "options": [
     {
-     "t": "Resistance falls as the light level rises, quickly at first, then more slowly.",
+     "t": "It falls by less at each step up in light level.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Resistance is inversely proportional to the light level.",
+     "t": "It is inversely proportional to the light level.",
      "ok": false,
      "why": "Check: level × resistance is 4.0, 4.0, 4.8 and 6.4. Not constant, so not inversely proportional. A fall alone doesn't make it inverse proportion."
     },
     {
-     "t": "Resistance falls by the same amount for each step up in light level.",
+     "t": "It drops by the same amount each time the light doubles.",
      "ok": false,
-     "why": "The falls get smaller: 2.0 kΩ, then 0.8 kΩ, then 0.4 kΩ. It isn't a straight line."
+     "why": "The falls get smaller: 2.0 kΩ, then 0.8 kΩ, then 0.4 kΩ."
     },
     {
-     "t": "Resistance falls slowly at first as the light rises, then faster.",
+     "t": "It falls to zero at the highest light level.",
      "ok": false,
-     "why": "The biggest fall is at the start (4.0 to 2.0 kΩ), then the falls get smaller."
+     "why": "The falls get smaller and smaller: at level 8 it is still 0.8 kΩ. An LDR's resistance doesn't fall to zero."
     }
    ],
    "feedback": "An LDR's resistance falls as the light gets brighter, but not in proportion: it falls quickly at first, then more slowly. Don't call it inversely proportional unless you've checked.",
    "key_terms": [
     "LDR",
     "resistance"
+   ],
+   "not_with": [
+    "S17-63",
+    "S17-11"
    ],
    "use": [
     "check",
@@ -8516,6 +8756,9 @@
    "key_terms": [
     "thermistor",
     "resistance"
+   ],
+   "not_with": [
+    "S17-64"
    ],
    "use": [
     "check",
@@ -8597,33 +8840,36 @@
    "spec": "P2.11",
    "type": "mcq",
    "level": 2,
-   "stem": "How does the resistance of a thermistor change as it is heated from 0 °C to 100 °C?",
+   "stem": "A thermistor is heated from 0 °C to 100 °C. Its resistance is 6500 Ω at 0 °C, 2000 Ω at 25 °C, 720 Ω at 50 °C, 300 Ω at 75 °C and 140 Ω at 100 °C. Which statement describes how its resistance changes?",
    "options": [
     {
-     "t": "It decreases, quickly at first and then more slowly.",
+     "t": "It falls quickly at first, then more slowly.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It decreases steadily, by the same amount each degree.",
+     "t": "It falls steadily, by the same amount each time.",
      "ok": false,
-     "why": "The fall isn't steady: it is biggest at low temperatures and gets smaller."
+     "why": "The falls get smaller: 4500 Ω, then 1280 Ω, then 420 Ω, then 160 Ω."
     },
     {
-     "t": "It increases, slowly at first and then more quickly.",
+     "t": "It halves for each 25 °C rise.",
      "ok": false,
-     "why": "A thermistor's resistance decreases as it gets hotter."
+     "why": "From 0 °C to 25 °C it falls from 6500 Ω to 2000 Ω, much more than half. The fraction it falls by changes too."
     },
     {
-     "t": "It increases steadily, by the same amount each degree.",
+     "t": "It is inversely proportional to the temperature.",
      "ok": false,
-     "why": "A thermistor's resistance decreases as it gets hotter, and not steadily."
+     "why": "Inverse proportion would mean temperature × resistance stays the same: 25 × 2000 = 50 000, but 50 × 720 = 36 000."
     }
    ],
-   "feedback": "A thermistor's resistance falls as its temperature rises: steeply at first, then more gently.",
+   "feedback": "A thermistor's resistance falls as its temperature rises. Here the biggest fall is at the start (4500 Ω from 0 °C to 25 °C), and each fall after that is smaller.",
    "key_terms": [
     "thermistor",
     "resistance"
+   ],
+   "not_with": [
+    "S17-08"
    ],
    "use": [
     "check",
@@ -8815,35 +9061,59 @@
    "id": "S17-15",
    "star": "S17",
    "spec": "P2.11",
-   "type": "mcq",
+   "type": "columns",
    "level": 2,
-   "stem": "A thermistor and a fixed resistor are connected in series with a battery. The temperature of the room falls. Which statement is correct?",
-   "options": [
+   "stem": "A thermistor and a fixed resistor are connected in series with a battery. The temperature of the room falls. Choose one answer in each column.",
+   "columns": [
     {
-     "t": "The thermistor's resistance increases.",
-     "ok": true,
-     "why": ""
+     "q": "Resistance of the thermistor",
+     "options": [
+      {
+       "t": "Increases",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Decreases",
+       "ok": false,
+       "why": "A colder thermistor has a higher resistance."
+      },
+      {
+       "t": "Stays the same",
+       "ok": false,
+       "why": "A thermistor's resistance depends on its temperature, so it changes when the room cools."
+      }
+     ]
     },
     {
-     "t": "The thermistor's resistance decreases.",
-     "ok": false,
-     "why": "A colder thermistor has a higher resistance."
-    },
-    {
-     "t": "The fixed resistor's resistance increases.",
-     "ok": false,
-     "why": "A fixed resistor's resistance doesn't depend on the room temperature. The thermistor's does."
-    },
-    {
-     "t": "The fixed resistor's resistance decreases.",
-     "ok": false,
-     "why": "A fixed resistor's resistance doesn't depend on the room temperature. The thermistor's does."
+     "q": "Resistance of the fixed resistor",
+     "options": [
+      {
+       "t": "Stays the same",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Increases",
+       "ok": false,
+       "why": "A fixed resistor's resistance doesn't depend on the room temperature. The thermistor's does."
+      },
+      {
+       "t": "Decreases",
+       "ok": false,
+       "why": "A fixed resistor's resistance doesn't depend on the room temperature. The thermistor's does."
+      }
+     ]
     }
    ],
-   "feedback": "Name the component: 'resistance increases' alone doesn't score. The thermistor's resistance increases when it gets colder.",
+   "feedback": "Name the component: 'resistance increases' alone doesn't score. The thermistor's resistance increases when it gets colder; the fixed resistor's stays the same.",
    "key_terms": [
     "thermistor",
     "resistance"
+   ],
+   "not_with": [
+    "S17-16",
+    "S17-06"
    ],
    "use": [
     "check",
@@ -8925,6 +9195,10 @@
     "thermistor",
     "series",
     "voltage"
+   ],
+   "not_with": [
+    "S17-15",
+    "S17-06"
    ],
    "use": [
     "check",
@@ -9161,7 +9435,11 @@
     "much lower",
     "much smaller",
     "lesser",
-    "lower resistance"
+    "lower resistance",
+    "low",
+    "a lower",
+    "smaller resistance",
+    "less resistance"
    ],
    "reject": [
     "higher",
@@ -9181,7 +9459,8 @@
      "less",
      "lwoer",
      "much lower",
-     "smallar"
+     "smallar",
+     "low"
     ],
     "wrong": [
      "higher",
@@ -9211,7 +9490,8 @@
     "S17-03",
     "S17-01",
     "S17-11",
-    "S17-26"
+    "S17-26",
+    "S17-06"
    ],
    "use": [
     "check",
@@ -9280,6 +9560,9 @@
     "thermistor",
     "LDR"
    ],
+   "not_with": [
+    "S17-04"
+   ],
    "use": [
     "check",
     "fix"
@@ -9334,7 +9617,7 @@
    "type": "typed",
    "level": 2,
    "stem": "An LDR's resistance changes from 10 kΩ to 300 Ω. Did the light falling on it get brighter or dimmer?",
-   "answer_hint": "One word",
+   "answer_hint": "One word or a short phrase",
    "accept": [
     "brighter",
     "it got brighter",
@@ -9346,7 +9629,22 @@
     "brightened",
     "brighter light",
     "the light got brighter",
-    "light got brighter"
+    "light got brighter",
+    "bright",
+    "it got lighter",
+    "got lighter",
+    "increased",
+    "brightness increased",
+    "the brightness increased",
+    "light increased",
+    "it increased",
+    "light intensity increased",
+    "brightness went up",
+    "the brightness went up",
+    "light went up",
+    "the light went up",
+    "it got more light",
+    "more light fell on it"
    ],
    "reject": [
     "dimmer",
@@ -9356,7 +9654,10 @@
     "got dimmer",
     "it got darker",
     "dimmed",
-    "same"
+    "same",
+    "light",
+    "dark",
+    "decreased"
    ],
    "tests": {
     "right": [
@@ -9365,14 +9666,24 @@
      "it got brighter",
      "brigther",
      "more light",
-     "lighter"
+     "lighter",
+     "bright",
+     "increased",
+     "brightness went up"
     ],
     "wrong": [
      "dimmer",
      "darker",
      "less light",
      "it got darker",
-     "dimmed"
+     "dimmed",
+     "light",
+     "decreased",
+     "dark",
+     "it decreased",
+     "light decreased",
+     "brightness decreased",
+     "brightness went down"
     ]
    },
    "feedback": "The resistance fell, and an LDR's resistance falls as the light gets brighter.",
@@ -9388,7 +9699,10 @@
     "got dimmer": "The resistance fell. For an LDR that means more light, not less.",
     "it got darker": "The resistance fell. For an LDR that means more light, not less.",
     "dimmed": "The resistance fell. For an LDR that means more light, not less.",
-    "same": "The resistance changed a lot, so the light changed."
+    "same": "The resistance changed a lot, so the light changed.",
+    "light": "Say which way the light changed: brighter or dimmer.",
+    "dark": "The resistance fell. For an LDR that means more light, not less.",
+    "decreased": "The resistance fell. For an LDR that means the light increased."
    },
    "use": [
     "check",
@@ -9402,7 +9716,7 @@
    "spec": "P2.11",
    "type": "mcq",
    "level": 2,
-   "stem": "A thermistor's resistance is 800 Ω at 9 am and 300 Ω at noon. What happened between 9 am and noon?",
+   "stem": "A thermistor's resistance falls from 800 Ω to 300 Ω. What caused this change?",
    "options": [
     {
      "t": "The temperature rose.",
@@ -9442,7 +9756,7 @@
    "spec": "P2.11",
    "type": "numeric",
    "level": 1,
-   "stem": "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.6 kΩ at 80 °C. It is connected on its own to a {V} V supply at {T} °C. What is the current through it?",
+   "stem": "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.60 kΩ at 80 °C. It is connected on its own to a {V} V supply at {T} °C. What is the current through it?",
    "unit": {
     "show": "mA"
    },
@@ -9457,7 +9771,7 @@
     {
      "V": "6.0",
      "T": 80,
-     "Rk": "0.6",
+     "Rk": "0.60",
      "R": 600.0,
      "answer": 10
     },
@@ -9495,17 +9809,17 @@
    "spec": "P2.11",
    "type": "numeric",
    "level": 2,
-   "stem": "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.6 kΩ at 80 °C. It is connected on its own to a {V} V supply at {T} °C. What is the current through it?",
+   "stem": "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.60 kΩ at 80 °C. It is connected on its own to a {V} V supply at {T} °C. What is the current through it?",
    "unit": {
     "show": "mA"
    },
    "variants": [
     {
-     "V": "4.5",
+     "V": "6.0",
      "T": 40,
      "Rk": "2.4",
      "R": 2400.0,
-     "answer": 1.875
+     "answer": 2.5
     },
     {
      "V": "9.0",
@@ -9548,7 +9862,7 @@
    "spec": "P2.11",
    "type": "numeric",
    "level": 3,
-   "stem": "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.6 kΩ at 80 °C. It is connected on its own to a {V} V supply at {T} °C. What is the current through it?",
+   "stem": "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.60 kΩ at 80 °C. It is connected on its own to a {V} V supply at {T} °C. What is the current through it?",
    "unit": {
     "show": "mA"
    },
@@ -9556,7 +9870,7 @@
     {
      "V": "1.5",
      "T": 80,
-     "Rk": "0.6",
+     "Rk": "0.60",
      "R": 600.0,
      "answer": 2.5
     },
@@ -9568,11 +9882,11 @@
      "answer": 0.9
     },
     {
-     "V": "5.0",
+     "V": "4.2",
      "T": 60,
      "Rk": "1.2",
      "R": 1200.0,
-     "answer": 4.166667
+     "answer": 3.5
     }
    ],
    "feedback": "Read the resistance at that temperature, then current = voltage ÷ resistance. Volts ÷ kilohms gives milliamps.",
@@ -9864,14 +10178,14 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So the resistance falls as the light rises, but not in proportion.",
+      "t": "So the resistance falls as the light gets brighter.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So the resistance rises as the light level rises.",
+      "t": "So the resistance falls by the same amount for each level.",
       "ok": false,
-      "why": "The readings fall: 8.0, 4.0, 2.5 kΩ."
+      "why": "From level 1 to 2 it falls by 4.0 kΩ; from level 2 to 4 by only 1.5 kΩ."
      },
      {
       "t": "So the resistance is directly proportional to the light level.",
@@ -9885,13 +10199,16 @@
      }
     ]
    },
-   "feedback": "Inverse proportion needs level × resistance to stay the same: 8.0, 8.0, 10. It doesn't, so it's a fall but not inverse proportion.",
+   "feedback": "Inverse proportion needs level × resistance to stay the same: 8.0, 8.0, 10. It doesn't, so all the readings show is that the resistance falls as the light gets brighter.",
    "key_terms": [
     "LDR",
     "resistance"
    ],
    "use": [
     "practice"
+   ],
+   "not_with": [
+    "S17-08"
    ],
    "source": "original"
   },
@@ -9946,6 +10263,9 @@
     2,
     3
    ],
+   "not_with": [
+    "S17-09"
+   ],
    "source": "original"
   },
   {
@@ -9972,9 +10292,9 @@
      "why": "Current isn't used up by components. Energy is transferred, but the current is the same all the way round."
     },
     {
-     "t": "It is largest in the bigger resistance.",
+     "t": "It is the same only if all the components are identical.",
      "ok": false,
-     "why": "There is only one path, so the same current passes through every component."
+     "why": "In series the current is the same at every point, whatever the components: there is only one path."
     }
    ],
    "feedback": "In a series circuit there is one path, so the current is the same at every point. Components transfer energy; they don't use up current.",
@@ -10036,7 +10356,7 @@
      {
       "t": "The current is the same everywhere in a series circuit.",
       "ok": false,
-      "why": "True at any moment, but that doesn't mean it can't change. More resistance means less current everywhere.",
+      "why": "This doesn't explain a change: the current is the same everywhere, but it is smaller everywhere when the total resistance rises.",
       "sup": "It stays the same"
      },
      {
@@ -10053,6 +10373,9 @@
     "resistance",
     "current"
    ],
+   "not_with": [
+    "S18-08"
+   ],
    "use": [
     "check",
     "fix"
@@ -10063,37 +10386,67 @@
    "id": "S18-03",
    "star": "S18",
    "spec": "P2.8",
-   "type": "mcq",
+   "type": "numeric",
    "level": 1,
-   "stem": "In a series circuit, ammeter A1 is between the battery and a lamp, and ammeter A2 is after the lamp. A1 reads 0.25 A. What does A2 read?",
-   "options": [
+   "stem": "In a series circuit, ammeter A1 is between the battery and a lamp, and ammeter A2 is after the lamp. A1 reads {I} A. What does A2 read?",
+   "unit": {
+    "show": "A"
+   },
+   "variants": [
     {
-     "t": "0.25 A",
-     "ok": true,
-     "why": ""
+     "I": "0.25",
+     "answer": 0.25
     },
     {
-     "t": "0.125 A",
-     "ok": false,
-     "why": "The current isn't halved by the lamp. In series it is the same at every point."
+     "I": "0.40",
+     "answer": 0.4
     },
     {
-     "t": "0.50 A",
-     "ok": false,
-     "why": "The current doesn't grow. In series it is the same at every point."
+     "I": "0.15",
+     "answer": 0.15
     },
     {
-     "t": "0 A",
-     "ok": false,
-     "why": "The lamp doesn't use up the current. It transfers energy, and the same current carries on round the circuit."
+     "I": "0.30",
+     "answer": 0.3
+    },
+    {
+     "I": "0.60",
+     "answer": 0.6
+    },
+    {
+     "I": "0.12",
+     "answer": 0.12
+    },
+    {
+     "I": "0.50",
+     "answer": 0.5
+    },
+    {
+     "I": "0.20",
+     "answer": 0.2
+    },
+    {
+     "I": "0.35",
+     "answer": 0.35
+    },
+    {
+     "I": "0.18",
+     "answer": 0.18
     }
    ],
-   "feedback": "In series the current is the same everywhere: the lamp transfers energy but doesn't use up current.",
+   "feedback": "In series the current is the same everywhere: the lamp transfers energy but doesn't use up current, so A2 reads the same as A1.",
    "key_terms": [
     "series",
     "current",
     "ammeter"
    ],
+   "tests": {
+    "wrong_from": [
+     "I/2",
+     "2*I",
+     "0"
+    ]
+   },
    "not_with": [
     "S18-01"
    ],
@@ -10275,14 +10628,14 @@
      "why": "In series the current is the same everywhere, so moving the ammeter changes nothing."
     },
     {
-     "t": "Swap the resistor for one with a larger resistance",
+     "t": "Swap the positions of the lamp and the resistor",
      "ok": false,
-     "why": "More resistance means less current."
+     "why": "In series the order doesn't matter: the same current passes through every component wherever it is."
     },
     {
-     "t": "Add a second cell, the opposite way round",
+     "t": "Add a voltmeter across the lamp",
      "ok": false,
-     "why": "Cells facing opposite ways cancel out, so the total voltage falls."
+     "why": "A voltmeter in parallel takes almost no current, so the current in the loop doesn't change."
     }
    ],
    "feedback": "More voltage or less total resistance gives a bigger current.",
@@ -10330,9 +10683,9 @@
       "why": "The current does decrease, but not because it is shared: in series every component gets all of it. The total resistance is bigger."
      },
      {
-      "t": "So the current stays the same, because the battery voltage is the same.",
+      "t": "So the current increases, because it is shared between more components.",
       "ok": false,
-      "why": "The same battery across a bigger resistance gives a smaller current."
+      "why": "Current isn't shared out in series: every component gets all of it. And more resistance makes the current smaller, not bigger."
      }
     ]
    },
@@ -10341,6 +10694,9 @@
     "series",
     "resistance",
     "current"
+   ],
+   "not_with": [
+    "S18-02"
    ],
    "use": [
     "check",
@@ -10399,7 +10755,7 @@
      {
       "t": "The current is the same everywhere in a series circuit.",
       "ok": false,
-      "why": "The same everywhere, yes, but smaller than before, because the total resistance rose.",
+      "why": "This doesn't explain a change: the current is the same everywhere, but it is smaller everywhere once the total resistance rises.",
       "sup": "It stays the same"
      }
     ]
@@ -10439,19 +10795,19 @@
       "why": ""
      },
      {
+      "t": "The total resistance is the same, so the current is smaller.",
+      "ok": false,
+      "why": "With the same resistance, a bigger voltage pushes a bigger current, not a smaller one."
+     },
+     {
       "t": "The total resistance is now smaller, so the current is larger.",
       "ok": false,
       "why": "The resistors haven't changed, so the total resistance is the same. It's the bigger voltage that raises the current."
      },
      {
-      "t": "The total resistance is the same, so the current is the same.",
+      "t": "The total resistance is now smaller, so the current is smaller.",
       "ok": false,
-      "why": "With the same resistance, a bigger voltage pushes a bigger current."
-     },
-     {
-      "t": "The total resistance is now bigger, so the current is larger.",
-      "ok": false,
-      "why": "The resistors haven't changed. And a bigger resistance would give a smaller current, not a larger one."
+      "why": "The resistors haven't changed, so the total resistance is the same. And a smaller resistance would give a larger current, not a smaller one."
      }
     ]
    },
@@ -10658,7 +11014,7 @@
    "spec": "P2.12",
    "type": "twotier",
    "level": 2,
-   "stem": "A battery, a switch, a resistor and an LED are connected in series. The switch is closed but the LED does not light.",
+   "stem": "A battery, a switch, a resistor and an LED are connected in series. The LED has been connected the wrong way round. The switch is closed and the LED does not light.",
    "tier1": {
     "q": "What can you say about the current in the resistor?",
     "options": [
@@ -10690,20 +11046,20 @@
       "sup": "There is a current"
      },
      {
-      "t": "An LED only lights when the current is very large.",
+      "t": "A reversed LED still lets current through; it just doesn't light.",
       "ok": false,
-      "why": "An LED lights with a small current. An unlit LED here means no current.",
+      "why": "An LED is a diode: the wrong way round, its resistance is very high and it blocks the current.",
       "sup": "There is a current"
      },
      {
       "t": "The switch is closed, so a current must be flowing.",
       "ok": false,
-      "why": "A closed switch completes the loop, but a reversed LED (or a fault) can still stop the current.",
+      "why": "A closed switch completes the loop, but the reversed LED blocks the current.",
       "sup": "There is a current"
      }
     ]
    },
-   "feedback": "An LED that doesn't light shows there is no current through it, and in series that means no current anywhere in the loop.",
+   "feedback": "A reversed LED blocks the current. In series one current passes through every part, so there is no current in the resistor either.",
    "key_terms": [
     "LED",
     "series",
@@ -10913,7 +11269,7 @@
      "answer": 3
     }
    ],
-   "feedback": "Add the resistances first, then current = voltage ÷ total resistance. Volts ÷ kilohms gives milliamps.",
+   "feedback": "Add the resistances first, then current = voltage ÷ total resistance.",
    "key_terms": [
     "series",
     "total resistance",
@@ -10933,7 +11289,11 @@
     "fix"
    ],
    "source": "original",
-   "band": "whole numbers"
+   "band": "whole numbers",
+   "not_with": [
+    "S18-22",
+    "S18-24"
+   ]
   },
   {
    "id": "S18-21b",
@@ -10965,16 +11325,16 @@
      "answer": 0.15
     },
     {
-     "V": "3.0",
-     "r1": "4.7 Ω",
-     "r2": "5.3 Ω",
-     "R1": "4.7",
-     "R2": "5.3",
+     "V": "6.0",
+     "r1": "12 Ω",
+     "r2": "8 Ω",
+     "R1": 12,
+     "R2": "8.0",
      "u": "A",
      "answer": 0.3
     }
    ],
-   "feedback": "Add the resistances first, then current = voltage ÷ total resistance. Volts ÷ kilohms gives milliamps.",
+   "feedback": "Add the resistances first, then current = voltage ÷ total resistance.",
    "key_terms": [
     "series",
     "total resistance",
@@ -10994,7 +11354,11 @@
     "fix"
    ],
    "source": "original",
-   "band": "decimals"
+   "band": "decimals",
+   "not_with": [
+    "S18-22",
+    "S18-24"
+   ]
   },
   {
    "id": "S18-21c",
@@ -11055,7 +11419,11 @@
     "fix"
    ],
    "source": "original",
-   "band": "kΩ, answer in mA"
+   "band": "kΩ, answer in mA",
+   "not_with": [
+    "S18-22",
+    "S18-24"
+   ]
   },
   {
    "id": "S18-22a",
@@ -11185,28 +11553,28 @@
    },
    "variants": [
     {
-     "V": "9.0",
-     "r1": "4.7 kΩ",
-     "r2": "2.2 kΩ",
-     "R1": 4700,
-     "R2": 2200,
-     "answer": 6.130435
+     "V": 12,
+     "r1": "1.8 kΩ",
+     "r2": "1.2 kΩ",
+     "R1": 1800,
+     "R2": 1200,
+     "answer": 7.2
     },
     {
-     "V": 12,
-     "r1": "1.5 kΩ",
+     "V": "9.0",
+     "r1": "2.2 kΩ",
      "r2": "3.3 kΩ",
-     "R1": 1500,
+     "R1": 2200,
      "R2": 3300,
-     "answer": 3.75
+     "answer": 3.6
     },
     {
      "V": "6.0",
-     "r1": "680 Ω",
-     "r2": "1.0 kΩ",
-     "R1": 680,
-     "R2": 1000,
-     "answer": 2.428571
+     "r1": "1.2 kΩ",
+     "r2": "1.8 kΩ",
+     "R1": 1200,
+     "R2": 1800,
+     "answer": 2.4
     }
    ],
    "feedback": "Find the current (I = V ÷ total R), then the voltage across A = I × R_A. Check: the two voltages add up to the supply.",
@@ -11295,6 +11663,9 @@
      "VL-V"
     ]
    },
+   "not_with": [
+    "S18-62"
+   ],
    "use": [
     "check",
     "fix"
@@ -11499,10 +11870,10 @@
     },
     {
      "V": "3.0",
-     "R": 47,
-     "I": 30,
-     "Ia": 0.03,
-     "answer": 1.59
+     "R": 20,
+     "I": 40,
+     "Ia": 0.04,
+     "answer": 2.2
     },
     {
      "V": "4.5",
@@ -11535,9 +11906,9 @@
     {
      "V": "9.0",
      "R": 270,
-     "I": 18,
-     "Ia": 0.018,
-     "answer": 4.14
+     "I": 20,
+     "Ia": 0.02,
+     "answer": 3.6
     }
    ],
    "feedback": "Voltage across the resistor = I × R (current in amps). The LDR has the rest of the supply voltage: V_LDR = V − V_resistor. Don't use V = I × R for the LDR without its resistance.",
@@ -11588,14 +11959,14 @@
       "why": "That is resistance ÷ voltage, upside down. I = V ÷ R."
      },
      {
-      "t": "Current = 6.0 × 12",
-      "ok": false,
-      "why": "Voltage × resistance isn't a current. I = V ÷ R."
-     },
-     {
       "t": "Current = 6.0 ÷ 8",
       "ok": false,
       "why": "The full 6.0 V is across both resistors together, so divide by the total resistance, 12 Ω."
+     },
+     {
+      "t": "Current = 8 ÷ 6.0",
+      "ok": false,
+      "why": "That uses one resistor only, and upside down. I = V ÷ R, with the total resistance: 6.0 ÷ 12."
      }
     ]
    },
@@ -11724,42 +12095,43 @@
    "level": 2,
    "stem": "Spot the error. A current of 25 mA passes through a 120 Ω resistor in a series circuit. A student works out the voltage across the resistor.",
    "lines": [
-    "Current = 25 mA",
-    "Voltage = 25 × 120",
-    "= 3000 V"
+    "Current = 25 mA = 0.25 A",
+    "Voltage = 0.25 × 120",
+    "= 30 V"
    ],
-   "wrong": 1,
+   "wrong": 0,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Voltage = 0.025 × 120",
+      "t": "Current = 25 mA = 0.025 A",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Voltage = 0.025 ÷ 120",
+      "t": "Current = 25 mA = 2.5 A",
       "ok": false,
-      "why": "V = I × R, so multiply the current by the resistance."
+      "why": "Milli means one thousandth: divide by 1000, not by 10."
      },
      {
-      "t": "Voltage = 0.25 × 120",
+      "t": "Current = 25 mA = 0.0025 A",
       "ok": false,
-      "why": "25 mA = 0.025 A: divide by 1000, not 100."
+      "why": "That divides by 10 000. Milli means one thousandth: 25 ÷ 1000 = 0.025 A."
      },
      {
-      "t": "Voltage = 120 ÷ 0.025",
+      "t": "Current = 25 mA = 25 000 A",
       "ok": false,
-      "why": "That is R ÷ I. V = I × R."
+      "why": "That multiplies by 1000. A milliamp is smaller than an amp, so divide: 25 ÷ 1000 = 0.025 A."
      }
     ]
    },
-   "feedback": "Change mA to A first: 25 mA = 0.025 A. V = 0.025 × 120 = 3.0 V. 3000 V from a school circuit should look wrong.",
+   "feedback": "25 mA = 0.025 A (divide by 1000, not by 100). Then V = 0.025 × 120 = 3.0 V. Lines 2 and 3 are wrong only because of line 1.",
    "key_terms": [
     "milliamp",
     "voltage"
    ],
    "carried": [
+    1,
     2
    ],
    "use": [
@@ -11800,12 +12172,12 @@
      {
       "t": "Voltage across 12 Ω = 9.0 ÷ 12",
       "ok": false,
-      "why": "9.0 V is across both resistors, not just the 12 Ω one. Use V = I × R with the current, 0.50 A."
+      "why": "9.0 V ÷ 12 Ω gives a current, not a voltage. Use V = I × R with the current, 0.50 A."
      },
      {
-      "t": "Voltage across 12 Ω = 0.50 ÷ 12",
+      "t": "Voltage across 12 Ω = 9.0 ÷ 6",
       "ok": false,
-      "why": "V = I × R, so multiply the current by the resistance."
+      "why": "Supply voltage ÷ resistance gives a current, not a voltage, and 6 Ω is the other resistor. Use V = I × R: 0.50 × 12."
      }
     ]
    },
@@ -11845,9 +12217,9 @@
       "why": ""
      },
      {
-      "t": "Voltage across resistor = 3.6 − 6.0",
+      "t": "Voltage across resistor = 6.0 ÷ 2",
       "ok": false,
-      "why": "That gives a negative voltage. Take the lamp's share from the supply: 6.0 − 3.6."
+      "why": "The voltage is only shared equally when the two resistances are equal. The lamp has 3.6 V, so the resistor has the rest: 6.0 − 3.6."
      },
      {
       "t": "Voltage across resistor = 6.0 ÷ 3.6",
@@ -11871,6 +12243,9 @@
    ],
    "carried": [
     3
+   ],
+   "not_with": [
+    "S18-23"
    ],
    "source": "original"
   },
@@ -11902,14 +12277,14 @@
       "why": "In series resistances add, so take the known one away: 300 − 100."
      },
      {
-      "t": "Resistance of X = 12 ÷ 0.040",
+      "t": "Resistance of X = 100 − 300",
       "ok": false,
-      "why": "12 ÷ 0.040 is the total resistance of both. X is the total minus 100 Ω."
+      "why": "That gives a negative resistance. Take the known resistor from the total: 300 − 100."
      },
      {
-      "t": "Resistance of X = (300 + 100) ÷ 2",
+      "t": "Resistance of X = 300 − 40",
       "ok": false,
-      "why": "There is no averaging. Total = 100 + R_X, so R_X = 300 − 100."
+      "why": "40 is the current in milliamps, not a resistance. Take the known resistor from the total: 300 − 100."
      }
     ]
    },
@@ -11961,9 +12336,9 @@
      "why": "Each branch adds its own current, so the supply current is bigger, not smaller."
     },
     {
-     "t": "The lamps then don't need a fuse.",
+     "t": "Each lamp takes the same current as the others.",
      "ok": false,
-     "why": "Lighting circuits still need a fuse or circuit breaker to cut off a current that is too high."
+     "why": "Each lamp's current depends on its own resistance, so different lamps take different currents. What they share is the full mains voltage."
     }
    ],
    "feedback": "Parallel lighting: each lamp has the full mains voltage, has its own switch, and keeps working if another lamp fails.",
@@ -11971,6 +12346,11 @@
     "parallel",
     "series",
     "voltage"
+   ],
+   "not_with": [
+    "S19-22",
+    "S19-24",
+    "S19-26"
    ],
    "use": [
     "check",
@@ -11984,7 +12364,7 @@
    "spec": "P2.7",
    "type": "twotier",
    "level": 2,
-   "stem": "A string of 20 small decorative lamps is connected in series to a supply. One lamp breaks.",
+   "stem": "Twenty identical filament lamps are connected in series to a supply. The filament of one lamp breaks.",
    "tier1": {
     "q": "What happens to the other lamps?",
     "options": [
@@ -12054,12 +12434,12 @@
    "stem": "Which is an advantage of connecting a set of lamps in series rather than in parallel?",
    "options": [
     {
-     "t": "The lamps can all be controlled by one switch.",
+     "t": "The lamps can each be rated below the supply voltage.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The lamps all get the full supply voltage.",
+     "t": "The lamps all get the full supply voltage across them.",
      "ok": false,
      "why": "That is an advantage of parallel. In series the supply voltage is shared between the lamps."
     },
@@ -12069,15 +12449,19 @@
      "why": "That is an advantage of parallel. In series one break stops the current in every lamp."
     },
     {
-     "t": "The lamps can each be switched on separately.",
+     "t": "The lamps take a bigger current from the supply.",
      "ok": false,
-     "why": "That needs separate branches, so it is an advantage of parallel."
+     "why": "In series the resistances add, so the current from the supply is smaller, not bigger."
     }
    ],
-   "feedback": "Series: one switch controls everything and the circuit is simpler. Parallel: each lamp gets the full voltage, can be switched on its own, and keeps working if another fails.",
+   "feedback": "In series the supply voltage is shared, so each lamp can be made for a lower voltage than the supply, and the circuit needs less wire. Parallel: each lamp gets the full voltage, can be switched on its own, and keeps working if another fails.",
    "key_terms": [
     "series",
     "parallel"
+   ],
+   "not_with": [
+    "S19-20",
+    "S19-26"
    ],
    "use": [
     "check",
@@ -12206,29 +12590,44 @@
    "id": "S19-25",
    "star": "S19",
    "spec": "P2.7",
-   "type": "mcq",
+   "type": "columns",
    "level": 3,
-   "stem": "A heater has a warning lamp. The lamp must be on whenever the heater is on and off whenever it is off. If the lamp breaks, the heater must still work. How should they be connected?",
-   "options": [
+   "stem": "A heater has a warning lamp. The lamp must be on whenever the heater is on and off whenever it is off. If the lamp breaks, the heater must still work. One switch controls them. Choose one answer in each column.",
+   "columns": [
     {
-     "t": "Lamp in parallel with the heater, switch in the main wire",
-     "ok": true,
-     "why": ""
+     "q": "Lamp connected to the heater",
+     "options": [
+      {
+       "t": "In parallel",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "In series",
+       "ok": false,
+       "why": "In series a broken lamp would stop the heater too, and the two would share the voltage."
+      }
+     ]
     },
     {
-     "t": "Lamp in series with the heater, switch in the main wire",
-     "ok": false,
-     "why": "In series a broken lamp would stop the heater too, and the two would share the voltage."
-    },
-    {
-     "t": "Lamp in parallel with the heater, switch in the heater's branch",
-     "ok": false,
-     "why": "Then the lamp would stay on when the heater is switched off."
-    },
-    {
-     "t": "Lamp in parallel with the heater, switch in the lamp's branch",
-     "ok": false,
-     "why": "Then switching off would only turn off the lamp, not the heater."
+     "q": "Where the switch goes",
+     "options": [
+      {
+       "t": "In the main wire",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "In the heater's branch",
+       "ok": false,
+       "why": "Then the lamp would stay on when the heater is switched off."
+      },
+      {
+       "t": "In the lamp's branch",
+       "ok": false,
+       "why": "Then switching off would only turn off the lamp, not the heater."
+      }
+     ]
     }
    ],
    "feedback": "Parallel means a broken lamp doesn't stop the heater, and both get the full voltage. A switch in the main wire, before the junction, turns both on and off together.",
@@ -12257,9 +12656,9 @@
      "why": ""
     },
     {
-     "t": "Each lamp gets the full 230 V across it.",
+     "t": "Each lamp takes a bigger current than in parallel.",
      "ok": false,
-     "why": "That would happen in parallel, and 6 V lamps would burn out. In series the 230 V is shared."
+     "why": "In series the current is smaller: the 40 lamps share the 230 V, so each has only about 6 V across it."
     },
     {
      "t": "The others stay lit when one of the lamps breaks.",
@@ -12276,6 +12675,10 @@
    "key_terms": [
     "series",
     "voltage"
+   ],
+   "not_with": [
+    "S19-20",
+    "S19-22"
    ],
    "use": [
     "check",
@@ -12682,7 +13085,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "All the charge that leaves the battery comes back.",
+      "t": "All the charge that leaves the battery comes back to it along the wire.",
       "ok": true,
       "why": "",
       "sup": "The same"
@@ -12734,7 +13137,7 @@
      "why": ""
     },
     {
-     "t": "The two branch currents can be different.",
+     "t": "The branch with less resistance carries more current.",
      "ok": true,
      "why": ""
     },
@@ -12751,10 +13154,10 @@
     {
      "t": "The two branch currents must always be equal.",
      "ok": false,
-     "why": "They are only equal if the branches are identical. A branch with less resistance carries more current."
+     "why": "They are only equal if the branches are identical. Different branches can carry different currents."
     }
    ],
-   "feedback": "Current in = total current out. The split depends on the branches, but the total never changes.",
+   "feedback": "Current in = total current out. The split depends on the branches (more current through the one with less resistance), but the total never changes.",
    "key_terms": [
     "junction",
     "current"
@@ -13055,7 +13458,7 @@
    "spec": "P2.18",
    "type": "mcq",
    "level": 1,
-   "stem": "A {V} V battery is connected to two different lamps in parallel. What is the voltage across each lamp?",
+   "stem": "A {V} V battery is connected across a {R1} Ω resistor and a {R2} Ω resistor in parallel. What is the voltage across the {R2} Ω resistor?",
    "options": [
     {
      "t": "{V} V",
@@ -13063,46 +13466,61 @@
      "why": ""
     },
     {
+     "t": "{s} V",
+     "ok": false,
+     "why": "That shares the battery voltage in the ratio of the resistances, which happens in series. In parallel each resistor has the full battery voltage."
+    },
+    {
      "t": "{h} V",
      "ok": false,
-     "why": "The battery voltage is not shared between parallel branches. Each branch is connected straight across the battery."
+     "why": "That shares the battery voltage equally, which happens to identical components in series. In parallel each resistor has the full battery voltage."
     },
     {
      "t": "{d} V",
      "ok": false,
-     "why": "Voltages in parallel don't add up. Each lamp has the battery voltage across it."
-    },
-    {
-     "t": "0 V",
-     "ok": false,
-     "why": "There is a voltage across each lamp: each one is connected across the battery."
+     "why": "Voltages in parallel don't add up. Each resistor is connected straight across the battery, so it has the battery voltage."
     }
    ],
-   "feedback": "Components in parallel have the same voltage across them. Each lamp is connected straight across the battery, so each has the battery voltage.",
+   "feedback": "Components in parallel have the same voltage across them. Each resistor is connected straight across the battery, so each has the battery voltage, whatever its resistance.",
    "key_terms": [
     "parallel",
     "voltage"
    ],
+   "not_with": [
+    "S19-16"
+   ],
    "variants": [
     {
      "V": 6,
+     "R1": 4,
+     "R2": 8,
+     "s": 4,
      "h": 3,
      "d": 12
     },
     {
-     "V": 9,
-     "h": 4.5,
-     "d": 18
-    },
-    {
      "V": 12,
+     "R1": 10,
+     "R2": 30,
+     "s": 9,
      "h": 6,
      "d": 24
     },
     {
-     "V": "4.5",
-     "h": "2.25",
-     "d": 9
+     "V": 9,
+     "R1": 12,
+     "R2": 6,
+     "s": 3,
+     "h": "4.5",
+     "d": 18
+    },
+    {
+     "V": 10,
+     "R1": 20,
+     "R2": 30,
+     "s": 6,
+     "h": 5,
+     "d": 20
     }
    ],
    "use": [
@@ -13314,9 +13732,9 @@
       "sup": "It stays the same"
      },
      {
-      "t": "All of the battery current now flows through it.",
+      "t": "The current from the broken branch now adds to its own current.",
       "ok": false,
-      "why": "Its own current is set by its voltage and resistance, which haven't changed. It is the battery current that falls.",
+      "why": "The broken branch carries no current, so nothing is added. The working lamp's voltage and current are unchanged.",
       "sup": "It gets brighter"
      },
      {
@@ -13363,14 +13781,14 @@
      "why": "That is why an ammeter goes in series. Components in parallel have the same voltage, which is what a voltmeter measures."
     },
     {
-     "t": "So it takes half the voltage away from the component.",
+     "t": "So it has half the voltage across it that the component has.",
      "ok": false,
-     "why": "Parallel components don't share the voltage: they each have the same voltage."
+     "why": "Parallel components don't share the voltage: they each have the same voltage, so the voltmeter reads the component's voltage."
     },
     {
-     "t": "So it stops any current reaching the component.",
+     "t": "So it has half the current through it that the component has.",
      "ok": false,
-     "why": "A voltmeter in parallel leaves the current through the component almost unchanged."
+     "why": "A voltmeter takes almost no current. It goes in parallel because parallel components have the same voltage."
     }
    ],
    "feedback": "Components in parallel have the same voltage across them, so a voltmeter connected across a component reads that component's voltage.",
@@ -13589,7 +14007,20 @@
     "both the same",
     "they are both the same",
     "same voltage across each",
-    "the same voltage across each"
+    "the same voltage across each",
+    "equal to each other",
+    "they are both the same voltage",
+    "the voltage is the same across both",
+    "same as the supply voltage",
+    "equal to the supply voltage",
+    "equal to the battery voltage",
+    "both equal to the supply voltage",
+    "both have the full voltage",
+    "both have full voltage",
+    "same as the battery",
+    "they both have the supply voltage",
+    "same as the battery voltage",
+    "both equal"
    ],
    "reject": [
     "shared",
@@ -13598,7 +14029,9 @@
     "different",
     "they add up",
     "half each",
-    "they add up to the supply"
+    "they add up to the supply",
+    "they share the voltage",
+    "the bigger resistor has more"
    ],
    "tests": {
     "right": [
@@ -13608,14 +14041,25 @@
      "they're equal",
      "same voltage",
      "the voltages are equal",
-     "the sme"
+     "the sme",
+     "equal to each other",
+     "they are both the same voltage",
+     "the voltage is the same across both",
+     "same as the supply voltage",
+     "both equal to the supply voltage",
+     "equal to the battery voltage",
+     "both have full voltage",
+     "both have the full voltage",
+     "same as the battery"
     ],
     "wrong": [
      "shared",
      "different",
      "they add up",
      "half each",
-     "split equally"
+     "split equally",
+     "they share the voltage",
+     "the bigger resistor has more"
     ]
    },
    "feedback": "Components in parallel always have the same voltage across them. In series the voltage is shared; in parallel it isn't.",
@@ -13630,7 +14074,9 @@
     "half each": "That's two identical components in series. In parallel the voltages are the same.",
     "they share it": "That's series. In parallel each component has the same voltage.",
     "they add up to the supply": "That's series. In parallel each one equals the others.",
-    "different": "In parallel the voltages are always the same, even if the resistances differ."
+    "different": "In parallel the voltages are always the same, even if the resistances differ.",
+    "they share the voltage": "That's series. In parallel each component has the same voltage.",
+    "the bigger resistor has more": "That's series. In parallel the voltages are the same, whatever the resistances."
    },
    "not_with": [
     "S19-12",
@@ -13670,9 +14116,9 @@
       "why": "Halving the voltage is what two identical lamps in series would do. Each parallel lamp has the full 12 V."
      },
      {
-      "t": "So the lamps share 12 V between them.",
+      "t": "So the lamp with more resistance has 12 V across it.",
       "ok": false,
-      "why": "Sharing happens in series. In parallel each lamp has the full 12 V."
+      "why": "Both lamps are connected straight across the battery, so both have 12 V, whatever their resistance."
      },
      {
       "t": "So the lamps share 24 V between them.",
@@ -13713,9 +14159,9 @@
      "why": "Examiners don't credit 'friction'. The electrons collide with the metal ions and make them vibrate more."
     },
     {
-     "t": "Hot air flows along the wire with the current, so the wire warms.",
+     "t": "Electrons collide with each other, so they move faster and heat up.",
      "ok": false,
-     "why": "No air flows in a wire. Electrons flow, and they transfer energy to the ions they collide with."
+     "why": "The electrons collide with the metal ions, not mainly with each other. They transfer energy to the ions, so the ions vibrate more."
     },
     {
      "t": "Electrons are used up in the wire, so their heat is given out.",
@@ -13729,6 +14175,10 @@
     "electron",
     "ion",
     "temperature"
+   ],
+   "not_with": [
+    "S20-04",
+    "S20-05"
    ],
    "use": [
     "check",
@@ -13756,7 +14206,11 @@
     "positive metal ions",
     "the ions",
     "metal ion",
-    "atom"
+    "atom",
+    "metal lattice",
+    "lattice",
+    "cations",
+    "positive metal ions in the lattice"
    ],
    "reject": [
     "electrons",
@@ -13773,7 +14227,11 @@
      "positive ions",
      "lattice ions",
      "atoms",
-     "the metal atoms"
+     "the metal atoms",
+     "metal lattice",
+     "lattice",
+     "cations",
+     "positive metal ions in the lattice"
     ],
     "wrong": [
      "electrons",
@@ -13867,22 +14325,22 @@
    "level": 2,
    "stem": "A current flows through the heating element of a toaster.",
    "tier1": {
-    "q": "What happens to the temperature of the element?",
+    "q": "What happens to the vibration of the ions in the element?",
     "options": [
      {
-      "t": "It rises",
+      "t": "They vibrate more",
       "ok": true,
       "why": ""
      },
      {
-      "t": "It stays the same",
+      "t": "They vibrate the same as before",
       "ok": false,
-      "why": "Energy is transferred to the element whenever a current flows in it, so it heats up."
+      "why": "Energy is transferred to the ions whenever a current flows in the element, so they vibrate more."
      },
      {
-      "t": "It falls",
+      "t": "They vibrate less",
       "ok": false,
-      "why": "The electrons transfer energy to the element, so it gets hotter, not colder."
+      "why": "The electrons give energy to the ions, so the ions vibrate more, not less."
      }
     ]
    },
@@ -13893,25 +14351,25 @@
       "t": "Electrons transfer energy to the ions they collide with.",
       "ok": true,
       "why": "",
-      "sup": "It rises"
+      "sup": "They vibrate more"
      },
      {
       "t": "The current is used up as it flows through the element.",
       "ok": false,
       "why": "Current is not used up. Electrons transfer energy when they collide with the ions.",
-      "sup": "It rises"
+      "sup": "They vibrate more"
      },
      {
       "t": "The element's resistance stops the current from flowing.",
       "ok": false,
       "why": "Resistance reduces the current, but a current still flows, and that is what heats the element.",
-      "sup": "It stays the same"
+      "sup": "They vibrate the same as before"
      },
      {
-      "t": "Electrons take energy away from the ions as they flow.",
+      "t": "The flowing electrons push the ions into fixed places.",
       "ok": false,
-      "why": "It is the other way round: electrons give energy to the ions.",
-      "sup": "It falls"
+      "why": "Electrons don't fix the ions in place. They collide with the ions and give them energy, so the ions vibrate more.",
+      "sup": "They vibrate less"
      }
     ]
    },
@@ -13920,6 +14378,10 @@
     "resistance",
     "electron",
     "ion"
+   ],
+   "not_with": [
+    "S20-01",
+    "S20-05"
    ],
    "use": [
     "check",
@@ -14081,9 +14543,9 @@
       "why": ""
      },
      {
-      "t": "The electrons rub together, causing friction.",
+      "t": "The electrons collide with each other.",
       "ok": false,
-      "why": "Exams don't credit friction. The flowing electrons collide with the metal ions."
+      "why": "They collide with the metal ions, not each other; the ions then vibrate more."
      },
      {
       "t": "The electrons are used up in the coil.",
@@ -14281,6 +14743,9 @@
      "230/kW"
     ]
    },
+   "not_with": [
+    "S20-12"
+   ],
    "band": "kW",
    "use": [
     "check",
@@ -14438,7 +14903,7 @@
    "band": "current between 3 A and 5 A",
    "variants": [
     {
-     "P": "800 W",
+     "P": "750 W",
      "dev": "microwave oven"
     },
     {
@@ -14450,7 +14915,7 @@
      "dev": "steam iron"
     },
     {
-     "P": "1100 W",
+     "P": "950 W",
      "dev": "coffee machine"
     }
    ],
@@ -14489,6 +14954,9 @@
     "fuse",
     "power",
     "current"
+   ],
+   "not_with": [
+    "S20-10"
    ],
    "band": "current between 5 A and 13 A",
    "variants": [
@@ -14557,9 +15025,9 @@
       "sup": "Y"
      },
      {
-      "t": "It has the smallest current, so the most energy is left for it.",
+      "t": "It has the smallest current, so it must have the most voltage.",
       "ok": false,
-      "why": "Power = current × voltage. The same voltage with a smaller current means less power.",
+      "why": "In parallel all three lamps have the same 12 V. Power = current × voltage, so the smallest current gives the least power.",
       "sup": "X"
      },
      {
@@ -14702,7 +15170,7 @@
    "stem": "Why is the fuse in an appliance's plug rated a little above the appliance's normal current?",
    "options": [
     {
-     "t": "So normal use doesn't melt it, but a fault does.",
+     "t": "So it carries the normal current but melts in a fault.",
      "ok": true,
      "why": ""
     },
@@ -14890,9 +15358,9 @@
       "why": "That is a correct rearrangement, but it gives the voltage. You need current = power ÷ voltage."
      },
      {
-      "t": "current = power − voltage",
+      "t": "power = voltage ÷ current",
       "ok": false,
-      "why": "Rearranging a multiplication needs a division: current = power ÷ voltage."
+      "why": "Power = current × voltage, not voltage ÷ current, and this line needs the current on its own: current = power ÷ voltage."
      }
     ]
    },
@@ -15118,7 +15586,7 @@
    "spec": "P2.5",
    "type": "numeric",
    "level": 3,
-   "stem": "A kettle on the {V} V mains transfers {E} J of energy in {m} minutes. What current does it take?",
+   "stem": "A kettle on the {V} V mains transfers {Es} J of energy in {m} minutes. What current does it take?",
    "unit": {
     "show": "A"
    },
@@ -15126,30 +15594,35 @@
     {
      "V": 230,
      "E": 331200,
+     "Es": "331 200",
      "m": 3,
      "answer": 8
     },
     {
      "V": 230,
      "E": 414000,
+     "Es": "414 000",
      "m": "2.5",
      "answer": 12
     },
     {
      "V": 230,
      "E": 524400,
+     "Es": "524 400",
      "m": 4,
      "answer": 9.5
     },
     {
      "V": 230,
      "E": 227700,
+     "Es": "227 700",
      "m": "1.5",
      "answer": 11
     },
     {
      "V": 230,
      "E": 496800,
+     "Es": "496 800",
      "m": 6,
      "answer": 6
     }
@@ -15363,7 +15836,7 @@
    "spec": "P2.5",
    "type": "twotier",
    "level": 2,
-   "stem": "Two heaters work on the same 230 V mains. Heater A takes 4 A for 10 minutes. Heater B takes 8 A for 5 minutes.",
+   "stem": "Two heaters work on the same 230 V mains. Heater A takes 4 A for 9 minutes. Heater B takes 6 A for 6 minutes.",
    "tier1": {
     "q": "Which heater transfers more energy?",
     "options": [
@@ -15375,12 +15848,12 @@
      {
       "t": "Heater A",
       "ok": false,
-      "why": "A runs for twice as long, but B takes twice the current. Work out current × time for each."
+      "why": "A runs for longer, but B takes a bigger current. Work out current × time for each: 4 × 9 = 36 and 6 × 6 = 36."
      },
      {
       "t": "Heater B",
       "ok": false,
-      "why": "B takes twice the current, but A runs for twice as long. Work out current × time for each."
+      "why": "B takes a bigger current, but A runs for longer. Work out current × time for each: 4 × 9 = 36 and 6 × 6 = 36."
      }
     ]
    },
@@ -15388,7 +15861,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Current × time is the same for both, and so is the voltage.",
+      "t": "Current × time works out the same for both heaters.",
       "ok": true,
       "why": "",
       "sup": "Equal"
@@ -15396,13 +15869,13 @@
      {
       "t": "Heater A runs for longer, so it must transfer more.",
       "ok": false,
-      "why": "Time is only one factor. B's current is twice as big.",
+      "why": "Time is only one factor. B's current is bigger.",
       "sup": "Heater A"
      },
      {
       "t": "Heater B has the bigger current, so it must transfer more.",
       "ok": false,
-      "why": "Current is only one factor. A runs for twice as long.",
+      "why": "Current is only one factor. A runs for longer.",
       "sup": "Heater B"
      },
      {
@@ -15413,7 +15886,7 @@
      }
     ]
    },
-   "feedback": "E = I × V × t. Both have V = 230 V, and I × t is 4 × 600 = 8 × 300 = 2400, so both transfer 552 000 J.",
+   "feedback": "E = I × V × t. Both have V = 230 V, and I × t is 4 × 540 = 6 × 360 = 2160, so both transfer 496 800 J.",
    "key_terms": [
     "energy",
     "current",
@@ -15490,7 +15963,12 @@
     "the live wire",
     "live one",
     "in the live wire",
-    "live cable"
+    "live cable",
+    "brown",
+    "brown wire",
+    "the brown wire",
+    "live (brown)",
+    "brown live wire"
    ],
    "reject": [
     "earth",
@@ -15506,7 +15984,11 @@
      "live wire",
      "the live",
      "liv wire",
-     "live wier"
+     "live wier",
+     "brown",
+     "brown wire",
+     "the brown wire",
+     "live (brown)"
     ],
     "wrong": [
      "earth",
@@ -15639,6 +16121,11 @@
     "fuse",
     "current"
    ],
+   "not_with": [
+    "S21-17",
+    "S21-23",
+    "S21-29"
+   ],
    "use": [
     "check",
     "fix"
@@ -15678,6 +16165,9 @@
    "key_terms": [
     "earth wire",
     "fuse"
+   ],
+   "not_with": [
+    "S21-13"
    ],
    "variants": [
     {
@@ -16122,9 +16612,9 @@
       "why": "The fuse is in the live wire, so that melting it cuts the appliance off from the high voltage."
      },
      {
-      "t": "This makes the earth wire in the plug melt.",
+      "t": "This makes the neutral wire in the plug melt.",
       "ok": false,
-      "why": "The earth wire is thick, with a low resistance, so it doesn't melt. The fuse in the live wire melts."
+      "why": "The fault current flows from the case along the earth wire, not the neutral, and a thick wire doesn't melt. The fuse in the live wire melts."
      },
      {
       "t": "This makes the live wire in the plug melt.",
@@ -16159,9 +16649,9 @@
      "why": ""
     },
     {
-     "t": "So a fault makes a small current, which is safe to touch.",
+     "t": "So the fault current flows through the neutral wire instead.",
      "ok": false,
-     "why": "The aim is a large current, big enough to melt the fuse straight away."
+     "why": "The fault current flows from the case along the earth wire. Its low resistance makes that current large, so the fuse melts."
     },
     {
      "t": "So the appliance takes less current in normal use.",
@@ -16179,6 +16669,9 @@
     "earth wire",
     "resistance",
     "fuse"
+   ],
+   "not_with": [
+    "S21-04"
    ],
    "use": [
     "check",
@@ -16240,12 +16733,12 @@
    "stem": "Which of these appliances must have an earth wire? Choose all that apply.",
    "options": [
     {
-     "t": "A toaster with a metal case",
+     "t": "A metal kettle",
      "ok": true,
      "why": ""
     },
     {
-     "t": "A washing machine with a metal case",
+     "t": "A washing machine with a steel case",
      "ok": true,
      "why": ""
     },
@@ -16260,7 +16753,7 @@
      "why": "A plastic case can't become live, so no earth wire is needed."
     },
     {
-     "t": "A radio with a plastic case",
+     "t": "A plastic radio",
      "ok": false,
      "why": "A plastic case can't become live, so no earth wire is needed."
     }
@@ -16302,25 +16795,25 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The current through the person is too small.",
+      "t": "Only a small current flows, not enough to melt the fuse.",
       "ok": true,
       "why": "",
       "sup": "No"
      },
      {
-      "t": "The person's body stops all of the current through it.",
+      "t": "The person's body stops all of the current flowing through it.",
       "ok": false,
       "why": "A current does flow through the person: that is the electric shock.",
       "sup": "No"
      },
      {
-      "t": "Any fault current is big enough to melt it.",
+      "t": "Any fault current is big enough to melt it straight away.",
       "ok": false,
       "why": "A fuse only melts when the current goes above its rating.",
       "sup": "Yes"
      },
      {
-      "t": "A live case always makes the fuse melt.",
+      "t": "A live metal case always blows it, earthed or not.",
       "ok": false,
       "why": "A live case only melts the fuse if a large current flows to earth, and here the earth wire is loose.",
       "sup": "Yes"
@@ -16492,10 +16985,15 @@
     "melts and breaks the circuit",
     "breaks",
     "it breaks",
-    "snaps",
     "the wire melts",
     "wire melts",
-    "it melts and breaks"
+    "it melts and breaks",
+    "melted",
+    "it melted",
+    "gets hot and melts",
+    "it gets hot and melts",
+    "heats up and melts",
+    "it heats up and melts"
    ],
    "reject": [
     "burns",
@@ -16504,7 +17002,10 @@
     "sparks",
     "resets",
     "it trips",
-    "gets hot"
+    "gets hot",
+    "snaps",
+    "it snaps",
+    "heats up"
    ],
    "tests": {
     "right": [
@@ -16513,13 +17014,18 @@
      "melts and breaks the circuit",
      "blows",
      "meltz",
-     "the wire melts"
+     "the wire melts",
+     "melted",
+     "it gets hot and melts",
+     "heats up and melts"
     ],
     "wrong": [
      "burns",
      "trips",
      "explodes",
-     "gets hot"
+     "gets hot",
+     "snaps",
+     "heats up"
     ]
    },
    "feedback": "The fuse wire gets hot enough to melt, which breaks the circuit and stops the current.",
@@ -16533,7 +17039,10 @@
     "it trips": "A circuit breaker trips. A fuse wire melts.",
     "sparks": "Say what happens to the wire: it melts.",
     "resets": "A circuit breaker can be reset. A fuse wire melts.",
-    "gets hot": "True, but not enough: it gets hot enough to melt."
+    "gets hot": "True, but not enough: it gets hot enough to melt.",
+    "heats up": "True, but not enough: it gets hot enough to melt.",
+    "snaps": "The wire melts; say melts.",
+    "it snaps": "The wire melts; say melts."
    },
    "not_with": [
     "S21-03",
@@ -16564,24 +17073,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "It is faster to act than a fuse.",
+      "t": "It is faster to act than a fuse, and can be reset.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "It is slower to act, but it never needs resetting.",
+      "t": "It is faster to act than a fuse, but must be replaced.",
       "ok": false,
-      "why": "It does need resetting after it trips. Its advantage is that it acts faster than a fuse."
+      "why": "It does act faster, but unlike a fuse, a circuit breaker is reset after it trips, not replaced."
      },
      {
-      "t": "It is faster to act, but it must be replaced each time.",
+      "t": "It is as fast to act as a fuse, and can be reset.",
       "ok": false,
-      "why": "Unlike a fuse, a circuit breaker is reset, not replaced."
+      "why": "It can be reset, but it is not just as fast: a circuit breaker acts faster than a fuse melts."
      },
      {
-      "t": "It only acts when the earth wire is connected.",
+      "t": "It is as fast to act as a fuse, but must be replaced.",
       "ok": false,
-      "why": "It responds to the current being too high in any fault. Its advantage is that it acts faster than a fuse."
+      "why": "A circuit breaker acts faster than a fuse melts, and it is reset after it trips, not replaced."
      }
     ]
    },
@@ -16615,9 +17124,9 @@
      "why": "An open switch stops the current. It is in the live wire so nothing after it is at a high voltage."
     },
     {
-     "t": "So the live wire carries no current when on.",
+     "t": "So the neutral wire carries all the current when on.",
      "ok": false,
-     "why": "When the switch is on, current flows in the live wire to the appliance."
+     "why": "The live and neutral wires carry the same current. The switch is in the live wire so nothing after it is at a high voltage when off."
     },
     {
      "t": "So the fuse can't melt when the appliance is on.",
@@ -16730,6 +17239,11 @@
     "fuse",
     "current"
    ],
+   "not_with": [
+    "S21-03",
+    "S21-17",
+    "S21-29"
+   ],
    "use": [
     "check",
     "fix"
@@ -16831,14 +17345,23 @@
     "the earth wire",
     "earth cable",
     "earthing wire",
-    "the earth"
+    "the earth",
+    "earthing",
+    "green and yellow",
+    "yellow and green",
+    "green and yellow wire",
+    "green/yellow",
+    "green yellow",
+    "green-yellow",
+    "green and yellow earth wire"
    ],
    "reject": [
     "live",
     "live wire",
     "neutral",
     "neutral wire",
-    "fuse"
+    "fuse",
+    "ground"
    ],
    "tests": {
     "right": [
@@ -16846,13 +17369,18 @@
      "earth wire",
      "erth",
      "the earth wire",
-     "eath wire"
+     "eath wire",
+     "green and yellow",
+     "yellow and green",
+     "green/yellow",
+     "earthing"
     ],
     "wrong": [
      "live",
      "neutral",
      "fuse",
-     "live wire"
+     "live wire",
+     "ground"
     ]
    },
    "feedback": "The earth wire is connected to the metal case. In a fault it gives the current an easy path, so the fuse melts.",
@@ -16864,7 +17392,8 @@
     "live wire": "If the live wire were connected to the case, the case would be live all the time. The earth wire is.",
     "neutral": "The neutral wire completes the circuit back to the supply. The earth wire is connected to the case.",
     "neutral wire": "The neutral wire completes the circuit back to the supply. The earth wire is connected to the case.",
-    "fuse": "The fuse is in the live wire. The case is connected to the earth wire."
+    "fuse": "The fuse is in the live wire. The case is connected to the earth wire.",
+    "ground": "In the UK this is called the earth wire."
    },
    "not_with": [
     "S21-04",
@@ -16901,19 +17430,19 @@
       "why": ""
      },
      {
-      "t": "Plastic is a thermal insulator.",
+      "t": "Plastic is a good conductor of heat.",
       "ok": false,
-      "why": "Keeping heat in is not the point here. Plastic doesn't conduct electricity, so the case can't become live."
+      "why": "Plastic is a poor conductor of heat, and heat is not the point here. Plastic doesn't conduct electricity, so the case can't become live."
+     },
+     {
+      "t": "Plastic soaks up any current that leaks.",
+      "ok": false,
+      "why": "Plastic doesn't soak up current. It doesn't conduct electricity at all, so the case can't become live."
      },
      {
       "t": "Plastic stops the current getting too high.",
       "ok": false,
       "why": "That is the fuse's job. Plastic is an electrical insulator, so the case can't become live."
-     },
-     {
-      "t": "Plastic is earthed through the cable.",
-      "ok": false,
-      "why": "Plastic isn't connected to earth. It is an electrical insulator, so it can't become live."
      }
     ]
    },
@@ -16937,7 +17466,7 @@
    "stem": "A fuse has melted because of a fault. What should be done before a new fuse is fitted?",
    "options": [
     {
-     "t": "Find and repair the fault.",
+     "t": "Find the fault and get it repaired.",
      "ok": true,
      "why": ""
     },
@@ -16947,14 +17476,14 @@
      "why": "A higher rating might not melt in the next fault. Fix the fault, then fit the right fuse."
     },
     {
-     "t": "Move the fuse to the neutral wire.",
+     "t": "Nothing, as long as the rating is the same.",
      "ok": false,
-     "why": "The fuse must stay in the live wire. Fix the fault first."
+     "why": "The fault is still there, so the new fuse would melt again. Find and repair the fault first."
     },
     {
-     "t": "Remove the earth wire from the case.",
+     "t": "Let the old fuse cool, then reset it.",
      "ok": false,
-     "why": "The earth wire must stay connected to a metal case. Fix the fault first."
+     "why": "A melted fuse can't be reset; it must be replaced. Circuit breakers are the ones you reset. Fix the fault first."
     }
    ],
    "feedback": "A melted fuse means something went wrong. Find and repair the fault, then fit a new fuse of the correct rating.",
@@ -17062,6 +17591,10 @@
     "fuse",
     "heating effect"
    ],
+   "not_with": [
+    "S21-03",
+    "S21-23"
+   ],
    "use": [
     "check",
     "fix"
@@ -17086,7 +17619,9 @@
     "polythene",
     "polypropylene",
     "nylon",
-    "bakelite"
+    "bakelite",
+    "polymer",
+    "polymers"
    ],
    "reject": [
     "metal",
@@ -17103,7 +17638,9 @@
      "plastics",
      "plastik",
      "PVC",
-     "rubber"
+     "rubber",
+     "polymer",
+     "polymers"
     ],
     "wrong": [
      "metal",
@@ -17176,6 +17713,7 @@
    ],
    "not_with": [
     "S21-04",
+    "S21-05",
     "S21-12"
    ],
    "variants": [
@@ -17243,7 +17781,7 @@
      "app": "radio"
     },
     {
-     "app": "phone charger"
+     "app": "table lamp"
     }
    ],
    "use": [
@@ -17261,7 +17799,7 @@
    "stem": "Why can a circuit breaker give better protection than a fuse?",
    "options": [
     {
-     "t": "It acts more quickly than a fuse melts.",
+     "t": "It reacts more quickly, so less harm is done in a fault.",
      "ok": true,
      "why": ""
     },
@@ -17271,7 +17809,7 @@
      "why": "Tripping at a higher current would protect less. A circuit breaker's advantage is that it acts faster."
     },
     {
-     "t": "It melts faster, so the circuit is broken sooner.",
+     "t": "It melts at a lower current, so the circuit is broken sooner.",
      "ok": false,
      "why": "A circuit breaker doesn't melt: it opens a switch. Its advantage is that it acts faster than a fuse melts."
     },
@@ -17447,7 +17985,7 @@
    "spec": "P2.2",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A lamp's 3 A fuse melted when a fault made the current too high. The fault has now been repaired.",
+   "stem": "Spot the error. A lamp's 3 A fuse melted when a fault made the current too high. The fault has now been repaired. Fuses of 3 A, 5 A and 13 A are available.",
    "lines": [
     "The lamp normally takes about 0.3 A.",
     "So I will fit a 13 A fuse so it doesn't melt again.",
@@ -17463,19 +18001,19 @@
       "why": ""
      },
      {
-      "t": "So I will fit a piece of copper wire instead of a fuse.",
+      "t": "So I will fit a new 5 A fuse, a little higher.",
       "ok": false,
-      "why": "Copper wire won't melt, so nothing would cut off a fault current."
+      "why": "A higher rating than needed might not melt quickly in the next fault. The smallest rating above 0.3 A is 3 A."
      },
      {
-      "t": "So I will fit the new fuse in the neutral wire instead.",
+      "t": "So I will fit a 13 A fuse in the neutral wire.",
       "ok": false,
-      "why": "The fuse must be in the live wire, so that melting it cuts off the high voltage."
+      "why": "13 A is far too high, and the fuse must be in the live wire so that melting it cuts off the high voltage."
      },
      {
-      "t": "So I will plug the lamp in without any fuse.",
+      "t": "So I will fit a new 3 A fuse in the neutral wire.",
       "ok": false,
-      "why": "Without a fuse a fault current would not be cut off."
+      "why": "The rating is right, but the fuse must be in the live wire so that melting it cuts off the high voltage."
      }
     ]
    },

@@ -43,6 +43,7 @@
     if (g.length !== t.length) return false;
     for (var i = 0; i < t.length; i++) {
       if (/\d/.test(t[i]) || /\d/.test(g[i])) { if (g[i] !== t[i]) return false; continue; }
+      if (g[i] !== t[i] && g[i] + "s" !== t[i] && t[i] + "s" !== g[i] && NOT_A_SLIP.indexOf(g[i]) >= 0) return false;   // "decreased" is never a slip for "increased", even inside a longer answer
       if (lev(g[i], t[i]) > slipsAllowed(t[i])) return false;
     }
     return true;
@@ -81,7 +82,8 @@
     "energy levels", "background", "geiger", "film", "atomic mass", "nucleus", "element", "elements", "electrons", "neutrons", "protons"];
   // Real words that are one letter from an answer but never a slip for it (off-course words, so not used to block "Did you mean?").
   var NOT_A_SLIP = CONFUSABLE.concat(["neutrino", "neutrinos", "isotone", "isotones", "positron", "positrons", "photons", "nucleons", "modulator", "modulators",
-    "increase", "increases", "increased", "decrease", "decreases", "decreased"]);
+    "increase", "increases", "increased", "decrease", "decreases", "decreased",
+    "bolt", "bolts", "race", "rat", "rats", "rage", "snaps", "late", "rare", "alternative"]);
   function soundSuggest(item, answer) {
     if (item.soundalike === false) return null;
     var k = phraseKey(answer);

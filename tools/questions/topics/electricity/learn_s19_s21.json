@@ -1,20 +1,20 @@
 {
  "P2.17": {
   "key": [
-   "A junction is a point where the current splits into branches or the branches join again.",
+   "A junction is a point where a circuit divides into branches, or where branches join again.",
    "Charge is not lost or gained at a junction, so the total current into a junction equals the total current out of it.",
    "In a parallel circuit the branch currents add up to the current from the supply. They are only equal if the branches are identical."
   ],
   "ex": {
-   "q": "A battery supplies 0.9 A to two lamps in parallel. One lamp takes 0.35 A. What is the current in the other lamp?",
+   "q": "A battery supplies 0.90 A to two lamps in parallel. One lamp takes 0.35 A. What is the current in the other lamp?",
    "steps": [
     "current in = total current out",
-    "0.9 A = 0.35 A + current in other lamp",
-    "current in other lamp = 0.9 − 0.35",
+    "0.90 = 0.35 + current in other lamp",
+    "current in other lamp = 0.90 − 0.35",
     " = 0.55 A"
    ]
   },
-  "wrong": "Writing 'the current is shared' or 'the current splits', which doesn't say why, or saying charge is used up by the components.",
+  "wrong": "Writing 'the current is shared' or 'the current splits', which doesn't say why the currents add up.",
   "right": "Charge is conserved: no charge is lost or gained at the junction, so the current into it equals the total current out of it."
  },
  "P2.18": {
@@ -27,28 +27,27 @@
   "ex": {
    "q": "A 6 V battery is connected across a 4 Ω resistor and a 12 Ω resistor in parallel. What is the current in the 12 Ω resistor?",
    "steps": [
-    "voltage across the 12 Ω resistor = 6 V (parallel)",
-    "current = voltage ÷ resistance",
+    "voltage across the 12 Ω resistor = 6 V (parallel, straight across the battery)",
+    "I = V ÷ R",
     " = 6 ÷ 12",
     " = 0.5 A"
    ]
   },
   "wrong": "Sharing the battery voltage between the parallel branches (for example 3 V each from a 6 V battery).",
-  "right": "Each parallel branch has the same voltage as the battery: 6 V across each resistor."
+  "right": "Components in parallel have the same voltage across them. Here both resistors are connected straight across the battery, so each has 6 V across it."
  },
  "P2.7": {
   "key": [
-   "Parallel: each component gets the full supply voltage, can be switched on and off on its own, and keeps working if another one fails.",
+   "Parallel: each component connected across the supply gets the full supply voltage, can be switched on and off on its own, and keeps working if another one fails.",
    "House lighting is wired in parallel for these reasons: every lamp gets 230 V and has its own switch.",
-   "Series: one switch controls everything and the circuit is simpler, but if one component breaks they all stop, and the supply voltage is shared.",
+   "Series: one switch controls everything and the circuit is simpler (e.g. a string of decorative lights), but if one component breaks they all stop, and the supply voltage is shared.",
    "A switch or a fuse goes in series with the thing it controls or protects, so it can break that path."
   ],
   "ex": {
    "q": "Give two reasons why the lamps in a house are connected in parallel.",
    "steps": [
-    "each lamp gets the full mains voltage, 230 V",
-    "each lamp can be switched on and off on its own",
-    "if one lamp breaks, the others stay on"
+    "the lamps are in parallel, so each lamp gets the full mains voltage, 230 V",
+    "the lamps are in parallel, so each one can be switched on and off on its own"
    ]
   },
   "wrong": "Giving an advantage (such as 'if one breaks the others still work') without saying that it is because the lamps are in parallel.",
@@ -74,15 +73,15 @@
  },
  "P2.4": {
   "key": [
-   "power = current × voltage (P = I × V), with P in watts (W), I in amps (A) and V in volts (V). It is on the equation sheet.",
-   "Change kW to W first (× 1000) and mA to A (÷ 1000). Rearranged: current = power ÷ voltage.",
-   "To choose a fuse, work out the normal current, then pick the smallest rating a little above it (plug fuses: 3 A, 5 A, 13 A)."
+   "power = current × voltage (P = I × V): P in watts (W), I in amperes (A), V in volts (V). Write P for power, never W.",
+   "Change the units first: kW × 1000 gives W; mA ÷ 1000 gives A. To find I or V, rearrange: I = P ÷ V and V = P ÷ I.",
+   "To choose a fuse, work out the normal current, then pick the smallest rating above it (plug fuses: 3 A, 5 A, 13 A). A much higher rating might not melt when there is a fault."
   ],
   "ex": {
    "q": "A 2.8 kW kettle works on the 230 V mains. Fuses of 3 A, 5 A and 13 A are available. Which fuse should be fitted?",
    "steps": [
-    "power = 2.8 kW = 2800 W",
-    "current = power ÷ voltage",
+    "P = 2.8 kW = 2800 W",
+    "I = P ÷ V",
     " = 2800 ÷ 230",
     " = 12.2 A",
     "choose the 13 A fuse: the smallest rating above 12.2 A"
@@ -93,39 +92,39 @@
  },
  "P2.5": {
   "key": [
-   "energy transferred = current × voltage × time (E = I × V × t), with E in joules (J), I in amps (A), V in volts (V) and t in seconds (s). It is on the equation sheet.",
-   "The time must be in seconds: minutes × 60, hours × 3600.",
-   "For several identical lamps in parallel, add up their currents (or multiply the energy for one lamp by the number of lamps)."
+   "energy transferred = current × voltage × time (E = I × V × t): E in joules (J), I in amperes (A), V in volts (V), t in seconds (s).",
+   "Change the units first: minutes × 60 gives s; hours × 3600 gives s; kV × 1000 gives V.",
+   "For several identical lamps in parallel, multiply one lamp's current (or energy) by the number of lamps."
   ],
   "ex": {
    "q": "A kettle takes 10 A from the 230 V mains for 3 minutes. How much energy does it transfer?",
    "steps": [
-    "time = 3 × 60 = 180 s",
-    "energy = current × voltage × time",
+    "t = 3 × 60 = 180 s",
+    "E = I × V × t",
     " = 10 × 230 × 180",
     " = 414 000 J"
    ]
   },
   "wrong": "Leaving the time in minutes or hours, or using one lamp's current when several lamps are switched on.",
-  "right": "Change the time to seconds first, and use the total current: E = I × V × t with t in s."
+  "right": "Change the time to seconds first, and use the total current of all the lamps."
  },
  "P2.2": {
   "key": [
-   "Fuse: a thin wire in the live wire. If the current is higher than its rating it melts and breaks the circuit, so the appliance and wiring can't overheat.",
+   "Fuse: a thin wire in the live wire. If the current is above its rating it melts and breaks the circuit, before the appliance or wiring overheats.",
    "Circuit breaker: a switch that opens automatically when the current is too high. It acts faster than a fuse and can be reset.",
-   "Earth wire: connected to a metal case. If the live wire touches the case, a large current flows to earth and melts the fuse, so the case can't stay live.",
-   "Insulation stops you touching live parts. Double insulation: an insulating (plastic) case as well, so no earth wire is needed."
+   "Earth wire: connected to a metal case. If the live wire touches the case, a large current flows to earth and melts the fuse, so the case can't stay live and give an electric shock.",
+   "Insulation stops you touching live parts, so you don't get an electric shock. Double insulation: an insulating (plastic) case as well, so no earth wire is needed."
   ],
   "ex": {
    "q": "The live wire inside a kettle with a metal case comes loose and touches the case. Explain how the earth wire and fuse protect the user.",
    "steps": [
     "the earth wire connects the metal case to earth",
-    "a large current flows from the live wire, through the case, to earth",
+    "a large current flows from the live wire, through the case and the earth wire, to earth",
     "this current is above the fuse's rating, so the fuse melts",
-    "the circuit is broken, so the case is no longer live"
+    "this disconnects the live wire, so the user can't get an electric shock from the case"
    ]
   },
-  "wrong": "Saying the fuse is in the earth wire, or that a fuse breaks 'when the current increases' or 'to stop electrocution'.",
+  "wrong": "Saying the fuse is in the earth wire, saying a fuse melts 'when the current increases', or writing that a fuse is there 'to stop electrocution' without saying it melts when the current is too high.",
   "right": "The fuse is in the live wire. It melts when the current is too high (above its rating), which breaks the circuit."
  }
 }

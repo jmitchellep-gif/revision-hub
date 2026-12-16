@@ -1,28 +1,29 @@
 {
  "P2.9": {
   "key": [
-   "Fixed resistor or metal wire at constant temperature: a straight line through the origin. Current is directly proportional to voltage, so the resistance is constant.",
-   "Filament lamp: a curve that gets less steep. The current always rises, but at a decreasing rate, because the filament gets hotter and its resistance increases. Same shape for negative voltages.",
-   "Diode: current in one direction only. Forwards, almost no current until a small voltage, then a steep rise; in reverse its resistance is very high, so almost no current.",
-   "Practical: ammeter in series, voltmeter in parallel across the component, a variable resistor (or variable supply) to change the current. Take many readings over a wide range, reverse the connections for negative values, plot I against V."
+   "Fixed resistor, or metal wire at constant temperature: a straight line through the origin. The current is directly proportional to the voltage (constant resistance).",
+   "Filament lamp: a curve that gets less steep, because the filament gets hotter and its resistance increases. For negative voltages, the graph is the same curve turned through 180° about the origin.",
+   "Diode: current in one direction only. Forwards, almost no current until a small voltage, then a steep rise. In reverse, its resistance is very high, so almost no current.",
+   "Practical: ammeter in series, voltmeter across the component, variable resistor to change the current. Take readings over a wide range, repeat them and find the mean, reverse the connections for negative values, then plot I against V."
   ],
   "ex": {
-   "q": "A filament lamp carries 0.30 A when the voltage across it is 6.0 V. What is its resistance at 6.0 V?",
+   "q": "Describe and explain the shape of the I–V graph for a filament lamp.",
    "steps": [
-    "resistance = voltage ÷ current",
-    " = 6.0 ÷ 0.30",
-    " = 20 Ω"
+    "as the voltage increases, the current increases",
+    "but at a decreasing rate, so the graph curves and gets less steep",
+    "the current heats the filament",
+    "so its resistance increases, and the current rises more slowly"
    ]
   },
-  "wrong": "Reading the voltage from the power supply dial instead of measuring it, leaving out a way to change the current, or saying the lamp's current decreases at higher voltages.",
-  "right": "Measure the voltage across the component with a voltmeter and change the current with a variable resistor. For a lamp: the current increases at a decreasing rate, because the filament heats up and its resistance increases."
+  "wrong": "Reading the voltage from the power supply dial instead of measuring it, leaving out a way to change the current, or saying a lamp's current decreases at higher voltages.",
+  "right": "Measure the voltage across the component with a voltmeter, and change the current with a variable resistor. A lamp's current keeps increasing, at a decreasing rate."
  },
  "P2.11": {
   "key": [
    "LDR (light dependent resistor): the brighter the light, the lower its resistance. In the dark its resistance is high.",
    "Thermistor: the higher its temperature, the lower its resistance.",
-   "Both changes are not in proportion: the resistance falls quickly at first, then more slowly.",
-   "In a series circuit, a lower LDR or thermistor resistance means a bigger current. LDRs sense light (e.g. street lights); thermistors sense temperature (e.g. fire alarms, thermostats)."
+   "Neither change is linear: the resistance falls quickly at first, then more slowly.",
+   "In a series circuit, a lower LDR or thermistor resistance means a bigger current. LDRs sense light (e.g. street lights); thermistors sense temperature (e.g. thermostats, heat alarms)."
   ],
   "ex": {
    "q": "An LDR is in series with a lamp and a battery. A cloud covers the Sun. What happens to the lamp?",
@@ -48,7 +49,7 @@
     "the third lamp adds resistance",
     "so the total resistance of the circuit increases",
     "the battery voltage is the same, so the current decreases",
-    "the current is still the same at every point, so every lamp is dimmer"
+    "the smaller current passes through every lamp, so every lamp is dimmer"
    ]
   },
   "wrong": "Saying the current does not change 'because the current is the same everywhere in a series circuit'.",
@@ -58,10 +59,10 @@
   "key": [
    "A lamp or an LED lights up when there is a current through it, so it shows that a current is flowing.",
    "An LED (light emitting diode) is a diode: it only lets current through, and only lights, when connected the right way round.",
-   "A lamp or LED shows that there is a current; to measure its size, use an ammeter in series."
+   "A lamp or LED only shows whether there is a current. To measure how big the current is, use an ammeter in series."
   ],
   "ex": {
-   "q": "An LED in a series circuit does not light, although the battery and LED both work. Give a likely reason and what it tells you about the current.",
+   "q": "An LED in a series circuit does not light, although the battery is not flat and the LED is not broken. Give a likely reason and what it tells you about the current.",
    "steps": [
     "the LED is connected the wrong way round",
     "so it blocks the current, like any diode",
@@ -76,21 +77,23 @@
    "Total resistance: add them, R = R₁ + R₂.",
    "The current is the same through both: I = supply voltage ÷ total resistance.",
    "Voltage across each component = I × its own resistance. The two voltages add up to the supply voltage, and the bigger resistance has the bigger voltage.",
-   "Convert first: mA to A (÷ 1000), kΩ to Ω (× 1000)."
+   "Change the units first: mA ÷ 1000 gives A; kΩ × 1000 gives Ω."
   ],
   "ex": {
    "q": "A 9.0 V battery is connected in series with a 6 Ω resistor and a 12 Ω resistor. What is the voltage across the 12 Ω resistor?",
    "steps": [
-    "total resistance = 6 + 12",
+    "R = 6 + 12",
     " = 18 Ω",
-    "current = 9.0 ÷ 18",
+    "I = V ÷ R",
+    " = 9.0 ÷ 18",
     " = 0.50 A",
-    "voltage across 12 Ω = 0.50 × 12",
+    "voltage across 12 Ω = I × R",
+    " = 0.50 × 12",
     " = 6.0 V",
-    "check: 0.50 × 6 = 3.0 V, and 3.0 + 6.0 = 9.0 V"
+    "check: voltage across 6 Ω = 0.50 × 6 = 3.0 V, and 3.0 + 6.0 = 9.0 V"
    ]
   },
   "wrong": "Using the full supply voltage with just one resistor (9.0 ÷ 12), or forgetting to change mA to A.",
-  "right": "Use the total resistance to find the current, then V = I × R for each resistor on its own, with the current in amps. Check that the voltages add up to the supply."
+  "right": "Use the total resistance to find the current, then V = I × R for each resistor on its own, with the current in A. Check that the voltages add up to the supply voltage."
  }
 }
