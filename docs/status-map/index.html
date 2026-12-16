@@ -75,6 +75,12 @@ ol.focus span{color:var(--mute)}
 .card p{margin:0 0 10px}
 .card ul{margin:0 0 10px;padding-left:20px}
 .foot{color:var(--mute);font-size:14px;max-width:1400px;margin:0 auto;padding:0 24px 32px}
+.demo{padding:22px 24px;border-bottom:1px solid var(--line);background:#0b1222}
+.demo h2{font-size:26px;line-height:1.1;margin:0 0 4px}.dsub{margin:0 0 14px;color:var(--mute)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.dcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.dcard b{display:block;font-size:17px;margin-bottom:6px}.dcard p{margin:8px 0 0;color:var(--mute);font-size:14px}
+.dcard .mini{width:100%;height:10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -85,6 +91,11 @@ ol.focus span{color:var(--mute)}
 <div class="figs" id="figs"></div>
 </div></header>
 
+<section class="demo"><div class="wrap">
+<h2>Must be finished for the staff demo, Tue 5 Jan</h2>
+<p class="dsub">Everything else can carry on alongside, as ideas come. These five are the ones that must land.</p>
+<div class="dgrid" id="demo"></div>
+</div></section>
 <div class="bar">
 <div class="seg" role="group" aria-label="View">
 <button id="vMap" aria-pressed="true">Spider map</button>
@@ -245,6 +256,14 @@ const totD=B.reduce((t,b)=>t+b.d,0),all=B.flatMap(b=>b.subs),zero=all.filter(s=>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('figs').innerHTML=[[`~${ovr}%`,'overall, averaged by area'],[totD,'decisions waiting on you'],[all.filter(s=>s.p>=90).length,'parts done or nearly'],[zero,'parts not started'],[unk,'sims I can\'t see yet']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
 
+const DEMO=[
+ {n:'Dashboard and Home',p:70,need:'Pick a Home version (6E recommended), then a full polish pass to your style guide.',d:1},
+ {n:'Interactive galaxy',p:60,need:'Art pass so it looks as good as the plates: star ignition, zoom, labels. You said the visuals aren\'t there yet.',d:0},
+ {n:'Rocket view',p:25,need:'Plan and all art done; 6 rocket decisions, then build the hangar view from the 18 part cards.',d:6},
+ {n:'Rocket launch',p:10,need:'7 launch stills ready; build the launch sequence (nice to have).',d:0},
+ {n:'Artefacts on show',p:50,need:'Plinths, books and a few album cards filled and openable in the Observatory; 2 placeholder covers to replace.',d:1}
+];
+document.getElementById('demo').innerHTML=DEMO.map(x=>`<div class="dcard"><b>${x.n}</b><div class="mini"><i style="width:${x.p}%"></i></div><p>~${x.p}% · ${esc(x.need)}${x.d?` <span class="badge">${x.d}</span>`:''}</p></div>`).join('');
 // layout
 const NS='http://www.w3.org/2000/svg',svg=document.getElementById('svg'),W=1600,H=1600,CX=800,CY=800;
 let html='';
