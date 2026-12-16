@@ -33,7 +33,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
 .q{position:relative;margin:2px 16px 0;font:italic 500 16.5px/1.42 var(--font-quote);color:var(--ink);flex:1;display:flex;flex-direction:column;justify-content:center}
 .q::before{content:"\201C";position:absolute;left:-6px;top:-30px;font:500 58px/1 var(--font-quote);color:var(--acc);opacity:.85}
 .q.long{font-size:16px;line-height:1.38}
-.who{padding:8px 16px 14px;border-top:1px solid var(--edge);margin:8px 10px 0}
+.who{padding:8px 36px 14px 16px;border-top:1px solid var(--edge);margin:8px 10px 0}
 .who b{display:block;font:800 16px/1.2 var(--font-head);color:var(--ink)}
 .who span{display:block;font:600 var(--fs-cap)/1.3 var(--font-body);color:var(--mut);margin-top:2px}
 .fl{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--dim);z-index:2}
@@ -55,9 +55,13 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
  background-size:100% 100%,240% 240%;background-position:center,var(--mx) var(--my)}
 .qc:hover .foil,.qc.live .foil,.qc.shine .foil{opacity:.7}
 .silver{--frame:var(--fin-silver);--acc:var(--acc-silver)}
+.s7{--acc:var(--arm7)}
 .gold{--frame:var(--fin-gold);--acc:var(--acc-gold)}
 .gold .foil{background:radial-gradient(circle at var(--mx) var(--my),var(--qc-gold-hi) 0%,var(--qc-foil-0) 40%),repeating-linear-gradient(115deg,var(--qc-gold-a) 0 5%,var(--ink) 5% 6%,var(--qc-gold-b) 6% 11%);background-size:100% 100%,240% 240%;background-position:center,var(--mx) var(--my)}
 /* notes */
+.seth{font:800 22px var(--font-head);margin:0 0 18px;text-align:center;color:var(--ink)}.seth b{color:var(--arm7)}.seth small{display:block;font:600 var(--fs-small) var(--font-body);color:var(--mut);margin-top:4px}
+.readset{max-width:760px;margin:34px auto 0;padding:20px 26px;border-left:3px solid var(--arm7);background:var(--panel)}.readset h2{font:800 17px var(--font-head);margin:0 0 10px}
+.readset p{margin:0 0 12px;font:italic 400 18px/1.55 var(--font-quote);color:var(--ink)}.readset p b{display:block;font:700 var(--fs-cap) var(--font-body);font-style:normal;color:var(--mut);margin-top:2px}
 .notes{max-width:980px;margin:38px auto 0;color:var(--mut);font:500 var(--fs-small)/1.55 var(--font-body)}
 .notes h2{font:800 17px var(--font-head);color:var(--ink);margin:22px 0 6px}
 .notes ul{margin:0;padding-left:20px}
@@ -83,23 +87,26 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
 <button class="btn" id="openBtn">Demo: the opening</button>
 <button class="btn main" id="earnBtn">Demo: earn a card</button></div>
 <div class="wrap">
+<h2 class="seth">Radioactivity set: <b>Looking up</b><small>5 cards, earned along the Radioactivity topic</small></h2>
 <div class="row" id="row"></div>
+<div class="readset"><h2>The set read together</h2><div id="read"></div></div>
 <div class="notes">
-<h2>How they fit</h2>
+<h2>How sets work</h2>
 <ul>
-<li>The Sarah Williams quote belongs to the opening of the whole site, not to Radioactivity, so it is not in this row. "Demo: the opening" shows it, then saves it as the first card (gold, number 00).</li>
-<li>Every other quote card is a silver "Voices" card, earned along the way. The five here are the Radioactivity line; the "Earned" line under each card is a suggestion.</li>
-<li>Front: real photo, the quote, who said it and where. Back: who they were, one line of real physics, how you earned it, and credits.</li>
-<li>The photos load from Wikimedia Commons in the repo copy of this page. Where they can't load, the photo area says which photo goes there. The finished cards will keep local copies.</li>
+<li>Each topic has one set of five quote cards that tell a small story when read in order. This one follows your montage: we look up (Wilde), we dream (Van Gogh), knowing more makes us see more (Feynman), we are made of the stars (Sagan), and through us the universe understands itself (Cox).</li>
+<li>The set takes its topic's colour from the galaxy map (Radioactivity's arm), always shown with the topic and set name. Cards are numbered 1 to 5 so they line up in the album.</li>
+<li>Each card is earned at a step through the topic (the line under each card; a suggestion). Each back gives one real Radioactivity fact, so the set also revises fusion, fission and half-life.</li>
+<li>Sarah Williams is the opening of the whole site, so she sits outside the sets: "Demo: the opening" shows her card.</li>
+<li>The photos load from Wikimedia Commons in the repo copy of this page. Where they can't load, the photo area says which photo goes there.</li>
 </ul>
 <h2>Sources and photo credits</h2>
 <ul>
-<li>Sarah Williams, "The Old Astronomer" (1867). Photo: Milky Way over the Black Rock Desert, Nevada, by Steve Jurvetson, CC BY 2.0.</li>
-<li>Marie Curie, <i>Pierre Curie</i> (1923), translated by Charlotte and Vernon Kellogg, chapter V; wording checked against the Project Gutenberg text. Photo: Henri Manuel, about 1920, public domain.</li>
-<li>Ernest Rutherford, lecture "The development of the theory of atomic structure" (1936), published in <i>Background to Modern Science</i> (1938). Photo: Bain News Service, 1908, Library of Congress, public domain.</li>
-<li>Rutherford to Soddy, 1901, as Soddy recalled it in Muriel Howorth's biography <i>Pioneer Research on the Atom</i> (1958): a remembered conversation, not a recording. Photo: Frederick Soddy, Nobel portrait 1921, public domain.</li>
-<li>Carl Sagan, <i>Cosmos</i> (1980), chapter 9 "The Lives of the Stars". Photo: Cassiopeia A, NASA/JPL-Caltech (Spitzer, Hubble and Chandra), public domain.</li>
-<li>Jocelyn Bell Burnell, quoted in <i>The Irish Times</i>, 16 July 2012. Photo: Crab Nebula, NASA, ESA, J. Hester and A. Loll, public domain.</li>
+<li>Oscar Wilde, <i>Lady Windermere's Fan</i> (1892), Act III. Photo: Napoleon Sarony, 1882, public domain.</li>
+<li>Vincent van Gogh, letter to Theo, July 1888 (1914 English translation; the popular online version is a rewording). Painting: <i>Starry Night Over the Rhône</i>, 1888, Musée d'Orsay, public domain.</li>
+<li>Richard Feynman, <i>The Feynman Lectures on Physics</i>, Vol. I, ch. 3, footnote (1963). Photo: Los Alamos ID badge, public domain.</li>
+<li>Carl Sagan, <i>Cosmos</i> (1980), ch. 9. Photo: Cassiopeia A, NASA/JPL-Caltech, public domain.</li>
+<li>Brian Cox, <i>Wonders of the Universe</i> (BBC, 2011): which episode is not yet pinned down. Photo: Pillars of Creation, NASA, ESA, CSA, STScI, public domain.</li>
+<li>Sarah Williams, "The Old Astronomer" (1867). Photo: Steve Jurvetson, CC BY 2.0.</li>
 </ul>
 </div>
 </div>
@@ -112,6 +119,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
 
 <script>
 const WM="https://upload.wikimedia.org/wikipedia/commons/thumb/";
+const WM2="https://upload.wikimedia.org/wikipedia/commons/";
 const CARDS=[
 {id:"williams",fin:"gold",set:"First card",no:"00",img:WM+"c/c6/Milky_Way_Night_Sky_Black_Rock_Desert_Nevada.jpg/960px-Milky_Way_Night_Sky_Black_Rock_Desert_Nevada.jpg",pos:"50% 40%",
  q:"Though my soul may set in darkness, it will rise in perfect light; I have loved the stars too fondly to be fearful of the night.",
@@ -119,40 +127,40 @@ const CARDS=[
  back:["A Victorian poet. In this poem an old astronomer, near the end of his life, talks to his pupil about the stars he has spent his life studying."],
  ph:"Deneb, a bright summer star, is about 2,600 light years away. The light you see tonight set off before the Roman Empire.",
  earn:"Saved when you first opened Cosmos",when:"The opening: saved when you press Begin",credit:"Photo: Steve Jurvetson, CC BY 2.0"},
-{id:"curie",fin:"silver",set:"Voices",no:"55",img:WM+"7/7e/Marie_Curie_c1920.jpg/960px-Marie_Curie_c1920.jpg",pos:"50% 18%",
- q:"From all sides we could see their slightly luminous silhouettes, and these gleamings, which seemed suspended in the darkness, stirred us with ever new emotion and enchantment.",
- who:"Marie Curie",src:"Pierre Curie (book), 1923",alt:"Photo: Marie Curie, about 1920",
- back:["Marie and Pierre Curie boiled down tonnes of ore in a leaky shed in Paris to find a few specks of radium. At night they went back to watch it glow. They did not yet know how dangerous it was."],
- ph:"Her notebooks are still radioactive and kept in lead-lined boxes. Radium-226 has a half-life of about 1,600 years.",
- earn:"Earned by lighting your first Radioactivity star",when:"Earned: first Radioactivity star lit",credit:"Photo: Henri Manuel, about 1920, public domain"},
-{id:"rutherford",fin:"silver",set:"Voices",no:"56",img:WM+"d/de/Ernest_Rutherford_1908.jpg/960px-Ernest_Rutherford_1908.jpg",pos:"50% 14%",
- q:"It was almost as incredible as if you fired a 15-inch shell at a piece of tissue paper and it came back and hit you.",
- who:"Ernest Rutherford",src:"Lecture, 1936",alt:"Photo: Ernest Rutherford, 1908",
- back:["In 1909 Geiger and Marsden, working for Rutherford, fired alpha particles at very thin gold foil. Almost all went straight through, but a very few bounced back. Rutherford worked out why: an atom's mass is packed into a tiny, positive nucleus."],
- ph:"An alpha particle is two protons and two neutrons: a helium nucleus.",
- earn:"Earned by passing your first Radioactivity Star check",when:"Earned: first Radioactivity Star check passed",credit:"Photo: Bain News Service, 1908, Library of Congress, public domain"},
-{id:"soddy",fin:"silver",set:"Voices",no:"57",img:"https://upload.wikimedia.org/wikipedia/commons/5/5c/Frederick_Soddy.jpg",pos:"50% 22%",
- q:"For Mike's sake, Soddy, don't call it transmutation. They'll have our heads off as alchemists.",
- who:"Ernest Rutherford",src:"to Soddy, 1901, as Soddy recalled",alt:"Photo: Frederick Soddy, 1921",
- back:["In 1901 Frederick Soddy and Rutherford found that radioactive thorium was slowly turning into a different element, a gas. Soddy cried out that it was transmutation, the old alchemists' dream. Rutherford was worried what other scientists would say."],
- ph:"In alpha decay the nucleus loses two protons, so its atomic number falls by 2 and it becomes a new element.",
- earn:"Earned by getting your first decay equation right",when:"Earned: first decay equation right",credit:"Photo: Frederick Soddy, 1921, public domain"},
-{id:"sagan",fin:"silver",set:"Voices",no:"58",long:1,img:WM+"c/cb/Cassiopeia_A_Spitzer_Crop.jpg/960px-Cassiopeia_A_Spitzer_Crop.jpg",pos:"50% 50%",
+{id:"wilde",fin:"silver",set:"Looking up",no:"1 of 5",img:WM+"e/e8/Oscar_Wilde_by_Sarony_1882_01.jpg/960px-Oscar_Wilde_by_Sarony_1882_01.jpg",pos:"50% 12%",
+ q:"We are all in the gutter, but some of us are looking at the stars.",
+ who:"Oscar Wilde",src:"Lady Windermere's Fan, 1892",alt:"Photo: Oscar Wilde, 1882",
+ back:["A line from Oscar Wilde's comedy Lady Windermere's Fan, said by Lord Darlington. It is the first card in the set Looking up: five voices on why people look at the stars."],
+ ph:"Starlight comes from nuclear fusion: in a star's core, hydrogen nuclei join to make helium and release energy.",
+ earn:"Earned by lighting your first Radioactivity star",when:"Earned: first Radioactivity star lit",credit:"Photo: Napoleon Sarony, 1882, public domain"},
+{id:"vangogh",fin:"silver",set:"Looking up",no:"2 of 5",img:WM+"9/94/Starry_Night_Over_the_Rhone.jpg/960px-Starry_Night_Over_the_Rhone.jpg",pos:"50% 30%",
+ q:"For my own part, I declare I know nothing whatever about it. But to look at the stars always makes me dream\u2026",
+ who:"Vincent van Gogh",src:"Letter to his brother Theo, July 1888",alt:"Painting: Starry Night Over the Rh\u00f4ne, 1888",
+ back:["Van Gogh wrote this from Arles in the south of France. Two months later he painted the stars over the river Rh\u00f4ne: the picture on the front."],
+ ph:"Every second, the Sun turns about 4 million tonnes of its mass into energy by fusion.",
+ earn:"Earned by passing your first Radioactivity Star check",when:"Earned: first Radioactivity Star check passed",credit:"Painting: Vincent van Gogh, 1888, Mus\u00e9e d'Orsay, public domain"},
+{id:"feynman",fin:"silver",set:"Looking up",no:"3 of 5",img:WM2+"2/20/Richard_Feynman_Los_Alamos_ID_badge_(cropped).jpg",pos:"50% 20%",
+ q:"Poets say science takes away from the beauty of the stars, mere globs of gas atoms. Nothing is \u2018mere\u2019. I too can see the stars on a desert night, and feel them. But do I see less or more?",
+ who:"Richard Feynman",src:"The Feynman Lectures on Physics, 1963",alt:"Photo: Feynman's Los Alamos ID badge",long:1,
+ back:["From a footnote in Feynman's famous physics lectures. Twenty years earlier, at Los Alamos (his ID badge is on the front), he worked on the first nuclear bombs."],
+ ph:"In fission a uranium-235 nucleus absorbs a neutron and splits into two smaller nuclei and two or three neutrons, which can split more nuclei: a chain reaction.",
+ earn:"Earned by getting your first fission question right",when:"Earned: first fission question right",credit:"Photo: Los Alamos National Laboratory, public domain"},
+{id:"sagan",fin:"silver",set:"Looking up",no:"4 of 5",long:1,img:WM+"c/cb/Cassiopeia_A_Spitzer_Crop.jpg/960px-Cassiopeia_A_Spitzer_Crop.jpg",pos:"50% 50%",
  q:"The nitrogen in our DNA, the calcium in our teeth, the iron in our blood, the carbon in our apple pies were made in the interiors of collapsing stars. We are made of starstuff.",
  who:"Carl Sagan",src:"Cosmos (book), 1980",alt:"Photo: Cassiopeia A",
  back:["The photo shows Cassiopeia A, the remains of an exploded star. Its light reached Earth about 340 years ago, and telescopes have found radioactive titanium-44 made in the blast."],
  ph:"Its half-life is about 60 years. 340 years is nearly six half-lives, so only about 2% is left.",
  earn:"Earned by finishing the half-life sim lab",when:"Earned: half-life sim lab finished",credit:"Photo: NASA/JPL-Caltech, false colour, public domain"},
-{id:"bell",fin:"silver",set:"Voices",no:"59",img:WM+"0/00/Crab_Nebula.jpg/960px-Crab_Nebula.jpg",pos:"50% 50%",
- q:"There is stardust in your veins, we are literally, ultimately children of the stars.",
- who:"Jocelyn Bell Burnell",src:"The Irish Times, 2012",alt:"Photo: the Crab Nebula",
- back:["In 1967, as a PhD student, she spotted a tiny repeating signal on her radio telescope's chart paper: the first pulsar, a spinning neutron star. The Crab Nebula has one at its centre, left by a supernova seen in 1054."],
- ph:"A neutron star is as dense as an atomic nucleus: a teaspoonful would weigh billions of tonnes.",
- earn:"Earned by passing the Radioactivity topic review",when:"Earned: Radioactivity topic review passed",credit:"Photo: NASA, ESA, J. Hester and A. Loll, public domain"}
+{id:"cox",fin:"silver",set:"Looking up",no:"5 of 5",img:WM+"f/f1/Pillars_of_Creation_(NIRCam_Image).jpg/960px-Pillars_of_Creation_(NIRCam_Image).jpg",pos:"50% 45%",
+ q:"We are the cosmos made conscious and life is the means by which the universe understands itself.",
+ who:"Brian Cox",src:"Wonders of the Universe, BBC, 2011",alt:"Photo: the Pillars of Creation, Webb telescope",
+ back:["Physicist Brian Cox, in his BBC series. The photo shows the Pillars of Creation, clouds of gas and dust where new stars are forming, seen by the Webb telescope."],
+ ph:"Living things contain a little radioactive carbon-14. After death it decays with a half-life of 5,730 years, which is how we date things that were once alive.",
+ earn:"Earned by passing the Radioactivity topic review",when:"Earned: Radioactivity topic review passed",credit:"Photo: NASA, ESA, CSA, STScI, public domain"}
 ];
 const FLIP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0115.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 01-15.5 6.2L3 16M3 21v-5h5"/></svg>';
 function cardHTML(c){
- return `<div class="qw"><div class="qc ${c.fin}" tabindex="0" role="button" aria-label="${c.who}: quote card. Flip">
+ return `<div class="qw"><div class="qc ${c.fin} ${c.set==="Looking up"?"s7":""}" tabindex="0" role="button" aria-label="${c.who}: quote card. Flip">
  <div class="face front"><div class="in">
   <div class="pic" data-img="${c.img}" style="background-image:url('${c.img}');background-position:${c.pos}"><span class="alt">${c.alt}</span></div>
   <span class="qp set">${c.set}</span><span class="qp no">${c.no}</span>
@@ -161,7 +169,7 @@ function cardHTML(c){
   <span class="fl" title="Flip">${FLIP}</span>
  </div><div class="foil"></div></div>
  <div class="face back"><div class="in">
-  <span class="rar">${c.fin==="gold"?"Gold · ":"Silver · "}${c.set} · ${c.no}</span>
+  <span class="rar">${c.fin==="gold"?"Gold · "+c.set+" · "+c.no:"Radioactivity set · "+c.no}</span>
   <h3>${c.who}</h3>${c.back.map(p=>`<p>${p}</p>`).join("")}
   <p class="ph"><b>The physics:</b> ${c.ph}</p>
   <div class="meta"><div class="earn">${c.earn}</div><div>${c.credit}</div></div>
@@ -176,6 +184,7 @@ function wire(root){pics(root);root.querySelectorAll(".qc").forEach(el=>{
  const flip=()=>el.classList.toggle("flip");el.addEventListener("click",flip);
  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}})})}
 const row=document.getElementById("row");
+document.getElementById("read").innerHTML=CARDS.filter(c=>c.id!=="williams").map(c=>`<p><span class="rq">${c.q}</span> <b>${c.who}</b></p>`).join("");
 row.innerHTML=CARDS.filter(c=>c.id!=="williams").map(c=>`<div class="slotw">${cardHTML(c)}<div class="when">${c.when}</div></div>`).join("");wire(row);
 addEventListener("deviceorientation",e=>{if(e.gamma==null)return;document.querySelectorAll(".qc:not(.live)").forEach(el=>{const gx=Math.max(-1,Math.min(1,e.gamma/30)),gy=Math.max(-1,Math.min(1,(e.beta-40)/30));el.classList.add("shine");el.style.setProperty("--mx",50+gx*40+"%");el.style.setProperty("--my",50+gy*40+"%")})});
 /* reveal a card */
@@ -189,7 +198,7 @@ const op=document.getElementById("open"),reduce=matchMedia("(prefers-reduced-mot
 document.getElementById("openBtn").onclick=()=>{op.classList.add("on");const parts=[...op.querySelectorAll("blockquote span, cite, .btn")];parts.forEach(p=>p.classList.remove("show"));
  timers.forEach(clearTimeout);timers=parts.map((p,i)=>setTimeout(()=>p.classList.add("show"),reduce?0:600+i*1900))};
 document.getElementById("openGo").onclick=()=>{op.classList.remove("on");reveal("williams","Your first card")};
-document.getElementById("earnBtn").onclick=()=>reveal("curie","New card for your collection");
+document.getElementById("earnBtn").onclick=()=>reveal("wilde","New card for your collection");
 addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(rv.classList.contains("on"))closeRv();else if(op.classList.contains("on"))op.classList.remove("on")});
 </script>
 </body></html>
