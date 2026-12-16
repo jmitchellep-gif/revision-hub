@@ -129,7 +129,13 @@ function nightArms(g){const r=rng(23),wid=(A,d)=>40-26*(d/A.len);g.lineCap="roun
  /* core: dense point cloud and a soft glow */
  g.save();g.filter=`blur(${18*RES}px)`;g.fillStyle=C.ink;g.globalAlpha=.22;g.beginPath();g.ellipse(CORE[0],CORE[1],70,52,-.3,0,7);g.fill();g.restore();
  for(let i=0;i<5000;i++){const a=r()*7,rr=Math.abs(gauss(r))*80,x=CORE[0]+Math.cos(a)*rr*1.2,y=CORE[1]+Math.sin(a)*rr*.85,m=Math.pow(r(),4);g.fillStyle=C.ink;g.globalAlpha=Math.min(1,(.18+.6*m)*(1.2-rr/110));g.beginPath();g.arc(x,y,.35+m*.9,0,7);g.fill()}
+ /* each arm's traced spine starts a little way out from the core: a short curved lead-in joins it to the core, so no arm stops short (John, 17 Dec) */
+ const lead=A=>{const [x2,y2,a2]=at(A,0),dx=x2-CORE[0],dy=y2-CORE[1],D=Math.hypot(dx,dy),x0=CORE[0]+dx/D*12,y0=CORE[1]+dy/D*12,L=D-12,x1=x2-Math.cos(a2)*L*.5,y1=y2-Math.sin(a2)*L*.5;
+  return u=>{const v=1-u,x=v*v*x0+2*v*u*x1+u*u*x2,y=v*v*y0+2*v*u*y1+u*u*y2,tx=2*v*(x1-x0)+2*u*(x2-x1),ty=2*v*(y1-y0)+2*u*(y2-y1);return[x,y,Math.atan2(ty,tx),L]}};
  TOP.forEach(T=>{if(ARMSET&&!ARMSET.has(T.i+1))return;const A=T.arm,end=armEnd(T),dn=T.done;
+  {const P=lead(A),L=P(0)[3],lit=end>0||dn;if(L>4){g.save();g.filter=`blur(${12*RES}px)`;g.strokeStyle=C.ink;g.globalAlpha=lit?.07:.03;g.lineWidth=wid(A,0)*1.2;g.beginPath();for(let u=0;u<=1.001;u+=.1){const [x,y]=P(u);u?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.restore();
+   const N=Math.round(L*14);for(let i=0;i<N;i++){const u=r(),[x,y,a]=P(u),w=(.35+.65*u)*wid(A,0),off=gauss(r)*w*.9,px=x-Math.sin(a)*off+gauss(r)*3,py=y+Math.cos(a)*off+gauss(r)*3,m=Math.pow(r(),5);
+    g.fillStyle=lit?C.ink:C.sepia;g.globalAlpha=Math.min(1,lit?.3+.7*m:.2+.4*m);g.beginPath();g.arc(px,py,.3+m*(lit?1.1:.6)+(dn?.25:0),0,7);g.fill()}}}
   /* faint glow band, in short chunks so it tapers; a finished arm (every star Bright) glows at full brightness (John, 16 Dec) */
   g.save();g.filter=`blur(${12*RES}px)`;for(let d=0;d<A.len;d+=40){const lit=d<=end;g.strokeStyle=C.ink;g.globalAlpha=dn?.07+.13*Math.min(1,d/160):lit?.07:.03;g.lineWidth=wid(A,d+20)*1.5;g.beginPath();for(let e=d;e<=Math.min(A.len,d+40);e+=4){const [x,y]=at(A,e);e===d?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}g.restore();
   /* points: more near the core, scattered wider at the edges; a few brighter ones */
