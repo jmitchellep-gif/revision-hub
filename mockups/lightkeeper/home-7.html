@@ -110,7 +110,7 @@ body{background:#07060a}
 {
 const {esc,ic}=HK;
 /* before launch (demo default) the window and the map show the grainy pad view; ?launched=1 shows the sharp view from space */
-const LAUNCHED=/[?&]launched=1/.test(location.search);if(!LAUNCHED)document.getElementById("sky").src="map.html?bg=1&win=1&see=1";
+const LAUNCHED=/[?&]launched=1/.test(location.search),DRIVE=(location.search.match(/[?&]drive=(\d)/)||[])[1]||0;document.getElementById("sky").src="map.html?bg=1&win=1"+(LAUNCHED?"&drive="+DRIVE:"&see=1");
 const PX=[314,409,513,618,726,832,936,1030];           /* plinth centres in the room image */
 /* each plinth's own geometry in the room image (the arc brings the outer ones nearer, lower and larger):
    cap = top of the marble capital, mid = middle of the shaft (where the plaque hangs), bot = foot of the base, s = perspective scale */
