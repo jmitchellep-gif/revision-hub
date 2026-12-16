@@ -92,9 +92,10 @@ body{background:#07060a}
 @media (max-width:1300px){.st7.wk{display:none}}
 .plain .strip7{width:auto;margin-left:0;justify-self:stretch;max-width:860px}
 @media (max-height:720px){.lcol .nx{padding:12px 16px}.lcol .nx-t{font-size:1.5rem}.lcol .nx-why,.guide .bub{font-size:13.5px}.guide .bub{padding:5px 10px}.lcol .nx-a{margin-top:8px}.lcol .nx-a .btn.big{min-height:48px}.lcol .nx-a .or-btn{min-height:44px}.chip7{min-height:42px;padding:4px 12px}.lcol .chip7 .cap2{display:none}}
+.seecap{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);margin:0;padding:8px 14px;border-radius:10px;background:rgba(5,8,20,.82);color:var(--mut);font-size:14px;z-index:2}
 </style></head><body>
 <div class="room"><div class="stage" id="stage">
- <iframe class="sky" src="map.html?bg=1&amp;win=1" tabindex="-1" title=""></iframe>
+ <iframe class="sky" id="sky" src="map.html?bg=1&amp;win=1" tabindex="-1" title=""></iframe>
  <img class="rm" src="img/observatory-room.png" alt="">
  <button class="hot win" data-door="galaxy" style="left:262px;top:-115px;width:820px;height:500px" aria-label="Your galaxy: open the map"><span class="hl">Your galaxy · open the map</span></button>
  <div id="plinths"></div>
@@ -108,6 +109,8 @@ body{background:#07060a}
 <script>
 {
 const {esc,ic}=HK;
+/* before launch (demo default) the window and the map show the grainy pad view; ?launched=1 shows the sharp view from space */
+const LAUNCHED=/[?&]launched=1/.test(location.search);if(!LAUNCHED)document.getElementById("sky").src="map.html?bg=1&win=1&see=1";
 const PX=[314,409,513,618,726,832,936,1030];           /* plinth centres in the room image */
 /* each plinth's own geometry in the room image (the arc brings the outer ones nearer, lower and larger):
    cap = top of the marble capital, mid = middle of the shaft (where the plaque hangs), bot = foot of the base, s = perspective scale */
@@ -152,7 +155,7 @@ function coll(){const nb=3,nc=9,arts=HK.TOPICS.map((t,i)=>({t,f:ART[i],got:t.lit
  <div class="shelf7"><h3>Cards</h3><div class="row">${CARDS.map((f,i)=>i<nc?`<button class="it card${i===2?" rare":i===5?" gold":""}" data-item="${f.replace(/-/g," ")}"><img src="img/disc/${f}.png" alt="${f.replace(/-/g," ")}"></button>`:`<span class="it lock">?</span>`).join("")}</div></div>`}
 let VIEW=null;
 function show(v,t){VIEW=v;const g=document.getElementById("gview"),c=document.getElementById("cview");
- if(v==="galaxy"){g.innerHTML=`<button class="btn back" data-door="close">${ic("close",18)}Back to the room</button><iframe src="map.html${t?"#topic-"+t:""}" title="Your galaxy"></iframe>`}
+ if(v==="galaxy"){g.innerHTML=`<button class="btn back" data-door="close">${ic("close",18)}Back to the room</button><iframe src="map.html${LAUNCHED?"":"?see=1"}${t?"#topic-"+t:""}" title="Your galaxy"></iframe>${LAUNCHED?"":`<p class="seecap">Seen from the launch pad, through Earth&rsquo;s air. Every arm is open to explore.</p>`}`}
  g.classList.toggle("open",v==="galaxy");c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(!VIEW)g.innerHTML=""},600)}
 document.addEventListener("click",e=>{const d=e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;
   if(k==="close")show(null);else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic")show("galaxy",d.dataset.t);else if(k==="plan")HKP.open();return}

@@ -22,7 +22,7 @@ canvas.hot{cursor:pointer}canvas:active{cursor:grabbing}
 <script>
 "use strict";
 /* ?bg=1: backdrop for the Home hero. The student's own lit galaxy only: no stars, labels, controls, polling or ignition. */
-const BG=/[?&]bg=1/.test(location.search),WIN=/[?&]win=1/.test(location.search);if(BG)document.documentElement.classList.add("bg");
+const BG=/[?&]bg=1/.test(location.search),WIN=/[?&]win=1/.test(location.search),SEE=/[?&]see=1/.test(location.search);if(BG)document.documentElement.classList.add("bg");
 /* Data: use the dashboard's live state when embedded (same origin), else this page's own copy. */
 const HOST=(()=>{try{if(parent!==window&&parent.LK&&parent.LK_STARS&&typeof parent.stageOf==="function")return parent}catch(e){}return null})();
 const SRC=HOST||window,STARS=SRC.LK_STARS;
@@ -75,13 +75,18 @@ const VEIL=document.createElement("canvas");VEIL.width=IW*RS;VEIL.height=IH*RS;
 function bakeVeil(){const v=VEIL.getContext("2d"),w=IW*RS,h=IH*RS;v.drawImage(DARK,0,0,w,h);v.globalAlpha=.55;try{v.filter="saturate(.5) brightness(.62)"}catch(e){}v.drawImage(LIT,0,0,w,h);v.filter="none";v.globalAlpha=1}
 function compose(){if(ready<2)return;const c=COMP.getContext("2d"),w=IW*RS,h=IH*RS;c.globalCompositeOperation="source-over";c.clearRect(0,0,w,h);c.drawImage(LIT,0,0,w,h);
  c.globalCompositeOperation="destination-in";c.drawImage(MASK,0,0,w,h);c.globalCompositeOperation="destination-over";c.drawImage(VEIL,0,0,w,h);
- c.globalCompositeOperation="destination-in";c.drawImage(FEATHER,0,0,w,h);c.globalCompositeOperation="source-over"}
+ c.globalCompositeOperation="destination-in";c.drawImage(FEATHER,0,0,w,h);c.globalCompositeOperation="source-over";if(SEE)seeing(c,w,h)}
+/* ?see=1: before launch the student sees the galaxy from the pad, through Earth's air: softer, duller and grainy. Stars, labels and clicks are unchanged. */
+let GRAIN=null;function seeing(c,w,h){const t=document.createElement("canvas");t.width=w;t.height=h;const x=t.getContext("2d");try{x.filter=`blur(${Math.round(w/900)}px) saturate(.7) brightness(.8)`}catch(e){}x.drawImage(COMP,0,0);
+ if(!GRAIN){GRAIN=document.createElement("canvas");GRAIN.width=GRAIN.height=160;const g=GRAIN.getContext("2d"),d=g.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=60}g.putImageData(d,0,0)}
+ x.filter="none";x.globalCompositeOperation="source-atop";x.fillStyle=x.createPattern(GRAIN,"repeat");x.fillRect(0,0,w,h);
+ c.clearRect(0,0,w,h);c.drawImage(t,0,0)}
 let BGC=null;function bakeBG(){if(ready<2||!W)return;BGC=document.createElement("canvas");BGC.width=W;BGC.height=H;const b=BGC.getContext("2d");const s=Math.max(W/IW,H/IH)*1.1;try{b.filter="blur(10px) brightness(.65)"}catch(e){}b.drawImage(DARK,(W-IW*s)/2,(H-IH*s)/2,IW*s,IH*s)}
 /* discovery sprites */
 /* --- camera --- */
 let W=0,H=0,cam={x:IW/2,y:IH/2,s:1},goal={...cam},userMoved=false,dirty=1;
 const homeS=()=>Math.min(Math.max(W/IW,H/IH),Math.min(W/IW,H/IH)*1.18);
-function home(){if(BG&&WIN){const s=Math.max(W/IW,H/IH)*1.05;goal={x:IW/2,y:IH/2,s};return}if(BG){const s=Math.max(W/IW,H/IH);goal={x:W/s/2+.62*(IW-W/s),y:H/s/2+.45*(IH-H/s),s};return}goal={x:IW/2,y:IH/2,s:homeS()}}
+function home(){if(BG&&WIN){const s=Math.max(W/IW,H/IH)*(SEE?.72:1.05);goal={x:IW/2,y:IH/2,s};return}if(BG){const s=Math.max(W/IW,H/IH);goal={x:W/s/2+.62*(IW-W/s),y:H/s/2+.45*(IH-H/s),s};return}goal={x:IW/2,y:IH/2,s:homeS()}}
 function resize(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);bakeBG();if(!userMoved){home();cam={...goal}}dirty=1}
 new ResizeObserver(resize).observe(cv);
 const SC=(x,y)=>[(x-cam.x)*cam.s+W/2,(y-cam.y)*cam.s+H/2];
