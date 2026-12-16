@@ -33,3 +33,7 @@ window.LK_ARTEFACTS=[
    ["BnF: Un héritage qui rayonne. Les carnets de Marie Curie","https://www.bnf.fr/fr/un-heritage-qui-rayonne-les-carnets-de-marie-curie"]]},
  {id:"golden-record",t:8,name:"Voyager's Golden Record",line:"Sounds and pictures of Earth, sent out of the solar system in 1977."}
 ];
+
+/* Which arms the demo student has completed (every star lit), in topic order. Null when no demo student is chosen. */
+window.LK_ARMS_DONE=function(){const D=window.LK_STUDENT,S=D&&D.student;if(!S)return null;const mod=(D.mod&&D.mod.lit)||[],out=[];
+ S.stars.forEach((row,i)=>{let lit=0;for(let j=0;j<row.length;j++){const c=row[j];if(c==="2"||c==="3"||c==="f"||c==="F"||mod.includes((i+1)+":"+j))lit++}if(lit===row.length&&row.length)out.push(i+1)});return out};
