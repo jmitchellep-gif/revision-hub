@@ -109,22 +109,31 @@ body{background:#07060a}
 <script>
 {
 const {esc,ic}=HK;
-/* before launch (demo default) the window and the map show the grainy pad view; ?launched=1 shows the sharp view from space */
-const LAUNCHED=/[?&]launched=1/.test(location.search),DRIVE=(location.search.match(/[?&]drive=(\d)/)||[])[1]||0;document.getElementById("sky").src="map.html?bg=1&win=1"+(LAUNCHED?"&drive="+DRIVE:"&see=1");
-const PX=[314,409,513,618,726,832,936,1030];           /* plinth centres in the room image */
-/* each plinth's own geometry in the room image (the arc brings the outer ones nearer, lower and larger):
-   cap = top of the marble capital, mid = middle of the shaft (where the plaque hangs), bot = foot of the base, s = perspective scale */
-const PG=[[505,562,638,1.18],[497,553,618,1.09],[492,546,604,1.03],[490,543,597,1],[490,543,597,1],[492,546,604,1.03],[497,553,618,1.09],[505,562,638,1.18]];
+const LAUNCHED=/[?&]launched=1/.test(location.search),EARTH=!LAUNCHED&&!/[?&]scene=deck/.test(location.search),DRIVE=(location.search.match(/[?&]drive=(\d)/)||[])[1]||0;
+/* each plinth's own geometry in the scene image: x, top of the bell jar, top of the capital, plaque centre, foot, perspective scale */
+const GEO=EARTH?[[441,497,552,587,685,1.12],[515,495,546,581,670,1.04],[589,492,541,574,660,.98],[663,491,536,568,650,.94],[739,490,533,564,642,.92],[816,489,531,561,637,.9],[892,489,530,560,635,.9],[970,488,529,560,635,.9]]
+ :[[314,428,505,562,638,1.18],[409,428,497,553,618,1.09],[513,428,492,546,604,1.03],[618,428,490,543,597,1],[726,428,490,543,597,1],[832,428,492,546,604,1.03],[936,428,497,553,618,1.09],[1030,428,505,562,638,1.18]];
+const PX=GEO.map(g=>g[0]);
+if(EARTH){const R=document.querySelector(".rm");R.src="img/home/earth-night-v1.jpg";const k=document.getElementById("sky");if(k)k.remove();
+ const st=document.getElementById("stage");st.querySelector('[data-door="plan"]').remove();
+ const w=st.querySelector('[data-door="galaxy"]');w.classList.remove("win");Object.assign(w.style,{left:"360px",top:"60px",width:"420px",height:"260px"});w.setAttribute("aria-label","Your galaxy, seen from Earth: open the map");w.querySelector(".hl").textContent="Your galaxy · seen from Earth";
+ const sh=st.querySelector('[data-door="shelf"]');Object.assign(sh.style,{left:"1236px",top:"250px",width:"108px",height:"440px"});sh.setAttribute("aria-label","Field cabin: collection and tools");
+ st.insertAdjacentHTML("beforeend",`<button class="hot" data-door="galaxy" style="left:990px;top:400px;width:110px;height:300px" aria-label="Telescope: the grainy view of your galaxy"><span class="hl">Telescope · your galaxy</span></button><button class="hot" data-door="rocket" style="left:850px;top:360px;width:90px;height:120px" aria-label="Your rocket: the build view"><span class="hl">Your rocket</span></button>`)}
+else document.getElementById("sky").src="map.html?bg=1&win=1"+(LAUNCHED?"&drive="+DRIVE:"&see=1");
+/* before launch (demo default) Home is the Earth night scene (John, 16 Dec); ?launched=1 shows the deck in space. ?scene=deck forces the deck. */
 const ART=["hammer-feather","tesla-coil","galileo-telescope","heat-shield","depth-gauge","lodestone-compass","curie-notebook","golden-record"];
 let S=1,X=0;
 function fit(){const r=document.querySelector(".room"),W=r.clientWidth,H=r.clientHeight,lw=W<1300?330:Math.min(380,W*.26);
- S=Math.min(H/756,(W-lw-46)/1031);X=W-1344*S;const Y=H-756*S;
+ S=Math.min(H/756,(W-lw-46)/1031);
+ /* Earth scene: plinth plaques sit low (~605px of 756), so on short screens zoom in (sky crops) until they clear the floor strip */
+ if(EARTH){const sh=(document.querySelector(".strip7")||{}).offsetHeight||120;S=Math.max(S,Math.min((sh+18)/150,H/560))}
+ X=W-1344*S;const Y=H-756*S;
  document.getElementById("stage").style.transform=`translate(${X}px,${Y}px) scale(${S})`;
  const ui=document.getElementById("ui");ui.style.setProperty("--lw",lw+"px");
  /* the strip sits on the floor between the left column and the lectern */
  const sx=Math.max(0,X+262*S-lw-30),ex=X+1050*S-lw-30;ui.style.setProperty("--sx",sx+"px");ui.style.setProperty("--sw",Math.max(420,ex-sx)+"px")}
 function plinths(){document.getElementById("plinths").innerHTML=HK.TOPICS.map((t,i)=>{const f=t.total?t.lit/t.total:0,full=t.lit===t.total&&t.total>0,fd=t.stars.filter(s=>s.fading).length;
- return `<button class="hot pl" data-door="topic" data-t="${t.i}" style="left:${PX[i]-42}px;top:418px;height:${PG[i][2]-418}px;--s:${PG[i][3]};--cap:${PG[i][0]-418}px;--mid:${PG[i][1]-418}px" aria-label="${esc(t.n)}: ${t.lit} of ${t.total} lit">
+ return `<button class="hot pl" data-door="topic" data-t="${t.i}" style="left:${GEO[i][0]-42}px;top:${GEO[i][1]-10}px;height:${GEO[i][4]-GEO[i][1]+10}px;--s:${GEO[i][5]};--cap:${GEO[i][2]-GEO[i][1]+10}px;--mid:${GEO[i][3]-GEO[i][1]+10}px" aria-label="${esc(t.n)}: ${t.lit} of ${t.total} lit">
   ${full?`<img class="obj" src="img/artefacts/${ART[i]}.png" alt="">`:f?`<span class="glow" style="background:radial-gradient(circle,${t.hue} 0%,transparent 70%);opacity:${(.25+.75*f).toFixed(2)};transform:translate(-50%,-50%) scale(${(.5+.6*f).toFixed(2)})"></span>`:""}
   <span class="ticks">${t.stars.map(s=>`<i style="${s.stage>=2?`background:${s.fading?"var(--fade)":t.hue}`:""}"></i>`).join("").replace(/(<i[^>]*><\/i>){7}/,m=>m+"</span><span class=\"ticks t2\">")}</span>
   <span class="plq">${esc(t.short==="Radioactivity"?"Radioactivity":t.short)}<small>${t.fog?"—":t.lit+"/"+t.total}${fd?`<span class="fd"> ⚠${fd}</span>`:""}</small></span>
@@ -155,10 +164,10 @@ function coll(){const nb=3,nc=9,arts=HK.TOPICS.map((t,i)=>({t,f:ART[i],got:t.lit
  <div class="shelf7"><h3>Cards</h3><div class="row">${CARDS.map((f,i)=>i<nc?`<button class="it card${i===2?" rare":i===5?" gold":""}" data-item="${f.replace(/-/g," ")}"><img src="img/disc/${f}.png" alt="${f.replace(/-/g," ")}"></button>`:`<span class="it lock">?</span>`).join("")}</div></div>`}
 let VIEW=null;
 function show(v,t){VIEW=v;const g=document.getElementById("gview"),c=document.getElementById("cview");
- if(v==="galaxy"){g.innerHTML=`<button class="btn back" data-door="close">${ic("close",18)}Back to the room</button><iframe src="map.html${LAUNCHED?"":"?see=1"}${t?"#topic-"+t:""}" title="Your galaxy"></iframe>${LAUNCHED?"":`<p class="seecap">Seen from the launch pad, through Earth&rsquo;s air. Every arm is open to explore.</p>`}`}
+ if(v==="galaxy"){g.innerHTML=`<button class="btn back" data-door="close">${ic("close",18)}${EARTH?"Back to Earth":"Back to the room"}</button><iframe src="map.html${LAUNCHED?"":"?see=1"}${t?"#topic-"+t:""}" title="Your galaxy"></iframe>${LAUNCHED?"":`<p class="seecap">Seen from the launch pad, through Earth&rsquo;s air. Every arm is open to explore.</p>`}`}
  g.classList.toggle("open",v==="galaxy");c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(!VIEW)g.innerHTML=""},600)}
 document.addEventListener("click",e=>{const d=e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;
-  if(k==="close")show(null);else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic")show("galaxy",d.dataset.t);else if(k==="plan")HKP.open();return}
+  if(k==="close")show(null);else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic")show("galaxy",d.dataset.t);else if(k==="plan")HKP.open();else if(k==="rocket")HK.toast("In the real hub this opens your rocket build view.");return}
  const to=e.target.closest("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
  const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-home7-tab",TAB)}catch(x){}render();return}
  const it=e.target.closest("[data-item]");if(it)HK.toast(`In the real hub this opens <b>${esc(it.dataset.item)}</b> close up.`)});
@@ -169,7 +178,7 @@ HK.on(render);addEventListener("resize",render);
 <script>
 /* Room art planning aid (?zones=1): where the three restorable areas go, and a rough preview of their four states.
    Stand-in only: the CSS filters fake "shabby" and "gleaming" on today's image; the real states come from Gemini plates. */
-(function(){if(!/[?&]zones=1/.test(location.search))return;
+(function(){if(!/[?&]zones=1/.test(location.search)||!/[?&]scene=deck/.test(location.search)&&!/[?&]launched=1/.test(location.search))return;
 const Z=[["scope","Telescope and clockwork drive","S1 Calculations","1076,700 1190,700 1176,520 1118,92 1062,76 1040,104 1112,520"],
  ["cab","Instrument cabinet and lab bench","S3 Practical skills","1226,470 1344,470 1344,650 1226,650"],
  ["chart","Chart table","S2 Data and graphs","250,756 318,634 1060,634 1112,756"],
@@ -197,7 +206,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-zk]");if(b
 <script>
 /* Earth scene layout study (?scene=earth): before launch Home is a night launch site, not the ship deck (John, 16 Dec).
    Stand-in photo only (img/rocket/l2-ready.jpg). Dashed zones show where each part of the final painting goes. */
-(function(){if(!/[?&]scene=earth/.test(location.search))return;
+(function(){if(!/[?&]zones=earth/.test(location.search))return;
 const st=document.getElementById("stage");st.querySelector(".rm").src="img/rocket/l2-ready.jpg";const sky=document.getElementById("sky");if(sky)sky.remove();
 const w=st.querySelector('[data-door="galaxy"]');if(w){w.dataset.door="scope";w.setAttribute("aria-label","Telescope: the grainy view of your galaxy")}
 const Z=[["Your rocket on the pad, to the side","Smaller, in the middle distance on the horizon. Built part by part from your 4 core skills. Click: the rocket build view","905,190 985,190 1010,440 880,440"],
