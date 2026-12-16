@@ -14,27 +14,16 @@ Draft 15 Dec 2026 for John's review. Images made in Gemini (see the image sectio
 - **Drives (Act 2):** the ship itself travels; at each destination the window shows it.
 - **Still no heat tiles:** the ship never comes back through an atmosphere.
 
-**Revised parts (15, one per core skill if Precise language is kept):**
+**Revised parts: 4 core skills build 4 ship systems (John cut 15 skills to 4, 16 Dec):**
 
-| # | Part | Change | Core skill |
-| --- | --- | --- | --- |
-| 1 | Booster engines |  | Reading data and sense-checking |
-| 2 | Booster propellant tanks |  | Substituting and calculating |
-| 3 | Grid fins and landing legs |  | Rearranging |
-| 4 | Staging ring |  | Prefixes and conversions |
-| 5 | Vacuum engines |  | Standard form |
-| 6 | Upper-stage tanks |  | Significant figures |
-| 7 | Flight computer |  | Gradient and area |
-| 8 | Life support (oxygen supply, CO₂ scrubbers) | New: a crew must breathe | Drawing graphs |
-| 9 | Observation window blast shutters | Replaces the nose fairing | Reading and describing graphs |
-| 10 | Main telescope (gold mirror) | Now the ship's own telescope | Command words |
-| 11 | Radiation shielding | Replaces the sunshield: protects the crew from cosmic rays and solar storms (gives Radioactivity a link) | Extended answers |
-| 12 | Camera and spectrometer |  | Variables and fair tests |
-| 13 | Power: solar panels and batteries | Batteries merged in | Measuring well |
-| 14 | Radio dish | Split from the solar panel | Precise language (if kept) |
-| 15 | Star tracker and reaction wheels |  | Equation-sheet symbols and units |
+| Core skill (John, 16 Dec: 4 skills) | Ship system | Parts, each built when its topic inside the skill reaches Young |
+| --- | --- | --- |
+| **S1 Calculations** | Propulsion | Booster engines (symbols and units), booster tanks (substituting), grid fins and legs (rearranging), staging ring (prefixes and conversions), vacuum engines (standard form), upper-stage tanks (significant figures) |
+| **S2 Data and graphs** | Flight systems | Star tracker and reaction wheels (reading data and sense-checking), life support (drawing graphs), power system (reading and describing graphs), flight computer (gradient and area) |
+| **S3 Practical skills** | Science deck | Camera and spectrometer (variables and fair tests), main telescope (measuring well) |
+| **S4 Exam technique** | Hull and comms | Window blast shutters (command words), radiation shielding (extended answers), radio dish (precise language) |
 
-If Precise language is not kept, the radio dish joins the power system again and there are 14 parts.
+15 parts in 4 systems. Students choose from the 4 skills; the parts inside show their progress through each skill's topics. Launch needs all 15 parts (every topic at Young). Topic names follow the Core skills builder tab (codes S1.1 to S4.9); the mapping above uses the old 15-skill names and may shift slightly with it.
 
 **New art needed:** a crewed cutaway (observation deck, life support, shielding), cards for life support, shutters and radiation shielding, the shutters-opening moment, and the ship in space with its window lit (replacing the fairing and lone-telescope stills).
 
@@ -89,7 +78,7 @@ Every topic is represented except Radioactivity (see the next section for why th
 
 **Rules.** Evidence only, as for every reward. Counts use "ever reached", so a part is never taken away. Parts can be earned in any order. Unbuilt parts show on the launch pad as faint blueprint outlines, each labelled with the skill it needs ("Standard form: 2 question types to go"), and the next part joins the "Nearly there" strip.
 
-**The rocket is built only from core skills (John, 16 Dec).** There are 14 core skills, one per part, and a part is built when its skill reaches Young (every question type in it at 40% or better). Lit stars no longer build parts. Equations are not recalled: Pearson gives the equation sheet, so the skill is knowing what is on it.
+**Superseded (16 Dec):** John cut the core skills to 4 (S1 Calculations, S2 Data and graphs, S3 Practical skills, S4 Exam technique). The table below is the earlier 14-skill draft, kept for its pairings; the current mapping is the 4-system table in the update at the top. Equations are never recalled: Pearson gives the equation sheet.
 
 | # | Core skill | Part | Why this pairing |
 | --- | --- | --- | --- |
@@ -123,7 +112,7 @@ Each skill needs its own short question bank (to be written from scratch), using
 
 ## After launch: upgrades and destinations
 
-**Skills keep growing (John, 16 Dec: not one-and-done).** Each part has three marks: **Mk I** when its skill reaches Young (builds the part; all 14 needed for launch), **Mk II** at Bright, **Mk III** at Bright on the hardest exam-style questions. The part card's finish goes silver, then rainbow foil, then gold, matching the album.
+**Skills keep growing (John, 16 Dec: not one-and-done).** Each of the 4 skills, and so its ship system, has three marks: **Mk I** when every part in the system is built (all its topics at Young), **Mk II** when the skill reaches Bright, **Mk III** at Bright on the hardest exam-style questions. The system's part cards change finish together: silver, then rainbow foil, then gold, matching the album.
 
 **Two acts.** Act 1 is the real rocket, all true physics. Act 2 is the propulsion ladder below, which goes past today's technology; every part carries an honest badge (Real, Theoretical or Science fiction) and a one-line "what real physics says" note.
 
@@ -131,19 +120,19 @@ Each skill needs its own short question bank (to be written from scratch), using
 
 | Drive | Honest badge | Earned by (draft) | Destination | Physics there (4PH1) |
 | --- | --- | --- | --- | --- |
-| Chemical rocket | Real | Launch (all 14 parts at Mk I) | Arrival in the galaxy: the sharp view |  |
-| Ion drive | Real (the Dawn probe used one) | Maths skills at Mk II | Outer arms: star nurseries and dying stars | Life cycle of stars |
-| Solar sail | Real (Japan's IKAROS flew one) | Data and graphs skills at Mk II | Galactic core: the central black hole with stars racing round it | Orbits, v = 2πr/T |
-| Fusion drive | Theoretical | Exam and practical skills at Mk II | Large Magellanic Cloud: Supernova 1987A | How massive stars end |
-| Warp drive | Science fiction | All skills at Mk III | Andromeda, moving towards us so its light is blue-shifted | Red-shift and the Big Bang |
+| Chemical rocket | Real | Launch (all 15 parts built) | Arrival in the galaxy: the sharp view |  |
+| Ion drive | Real (the Dawn probe used one) | S1 Calculations at Mk II | Outer arms: star nurseries and dying stars | Life cycle of stars |
+| Solar sail | Real (Japan's IKAROS flew one) | S2 Data and graphs at Mk II | Galactic core: the central black hole with stars racing round it | Orbits, v = 2πr/T |
+| Fusion drive | Theoretical | S3 Practical skills and S4 Exam technique at Mk II | Large Magellanic Cloud: Supernova 1987A | How massive stars end |
+| Warp drive | Science fiction | All 4 skills at Mk III | Andromeda, moving towards us so its light is blue-shifted | Red-shift and the Big Bang |
 
 **A visit takes about a minute:** a real image, two or three lines of physics, and one optional question that counts as evidence for the matching Astrophysics star. Then back to revision. It is not a free-roaming side game.
 
 **Also decided (John, 16 Dec: observatory restoration and the radio dish split agreed):**
 
-- The observatory (Home) starts shabby and restores as skills grow: Maths restores the telescope mount and clockwork drive, Data and graphs the chart table, Exam and practical the instrument cabinet and lab bench (Mk I tidied, Mk II restored, Mk III gleaming). The Home page thread has been warned it may need several room states.
-- Before launch the ground telescope view sharpens a little with skills, ending with adaptive optics (a real laser guide star that cancels air blur).
-- If a 15th skill, Precise language, is added, split the solar panel and radio dish into two parts; Precise language builds the radio dish.
+- The observatory deck starts plain and is fitted out as skills grow, one area per skill: S1 Calculations the telescope mount and clockwork drive, S2 Data and graphs the chart table, S3 Practical skills the instrument cabinet and lab bench, S4 Exam technique the captain's desk and logbook (Mk I tidied, Mk II restored, Mk III gleaming).
+- Before launch the simple telescope's view sharpens a little with skills (proposed: ending with adaptive optics, a real laser guide star that cancels air blur).
+- The radio dish is its own part, built by precise language inside S4 Exam technique.
 - Tools (calculator, equations, specification) stay free from day one: students have them in the exam.
 
 ## Image set and ChatGPT prompts
