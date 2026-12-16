@@ -1,6 +1,6 @@
 # John's build standards (all projects)
 
-**Version 1.7, 17 Dec 2026. Master copy.** Companion file: **`docs/STYLE-GUIDE.md`** (John's style guide, v4.6), which covers how things look. This file covers how things get built, checked and handed over. It replaces the old efficiency guide (`ks4-revision/EFFICIENCY-GUIDE.md`, now retired). This version merges 10 feedback reports from John's own projects with his project memory and the Nov–Dec 2026 reviews. The reports are kept in `feedback/`, and the earlier draft is `BUILD-STANDARDS-v0.1-draft.md`.
+**Version 1.9, 17 Dec 2026. Master copy.** Companion file: **`docs/STYLE-GUIDE.md`** (John's style guide, v4.8), which covers how things look. This file covers how things get built, checked and handed over. It replaces the old efficiency guide (`ks4-revision/EFFICIENCY-GUIDE.md`, now retired). This version merges 10 feedback reports from John's own projects with his project memory and the Nov–Dec 2026 reviews. The reports are kept in `feedback/`, and the earlier draft is `BUILD-STANDARDS-v0.1-draft.md`.
 
 **How to use it**
 - Put this file in the project as `docs/BUILD-STANDARDS.md`, next to `docs/STYLE-GUIDE.md`. That's John's style guide, the master copy for how things look.
@@ -10,7 +10,7 @@
 
 **How this file is organised**
 - "How to read these rules" and the **12 core rules** come first. They're the only rules every project must follow.
-- Part 0, No AI tells and the independent review pass explain why, and how to check.
+- Part 0, No AI tells and the full check explain why, and how to check.
 - Parts 1 to 7 are **defaults**: good starting points, which a project's own decisions override.
 - Part 8 is **examples** only.
 - Part 4 covers apps, sims and tools.
@@ -56,7 +56,7 @@ Not every rule here applies to every project. Many came from a decision in one a
 7. **Correct physics notation.** Stacked nuclide notation. Equations on one line, never wrapped. Worked calculations aligned on the = sign, one step per line.
 8. **Plain UK English.** Short and friendly, with no jargon or developer terms.
 9. **Do exactly what was asked.** Extras go in a suggestions list. Never delete, remove or share anything without John's OK for that exact thing.
-10. **Check it before John sees it.** Look at the real output at real size, then do the independent review pass. Hand over with where the files are, what to test and what you guessed.
+10. **Check it before John sees it.** Look at the real output at real size on every build. Every few builds, and before staff or students get a version, prompt John to run the full check (all sizes plus a fresh reviewer). Hand over with where the files are, what to test and what you guessed.
 11. **No real student data** in Claude, any repo or any shared file. Embargoed exam papers never go anywhere public.
 12. **John's master files are read-only.** Never edit the style guide or build standards in a project. Send suggestions to John instead.
 
@@ -85,14 +85,14 @@ The work must read as professional software or a professional resource, not some
 - [ ] No leftover build talk on user screens: version numbers, "to build", counts of items, code names.
 - [ ] No generic stock look: one deliberate style, with real photos or proper artwork. It should feel finished, not "a little bit PowerPoint".
 
-## Independent review pass (required before every handover)
+## Full check with an independent reviewer (every few builds)
 
-The builder can't see its own blind spots, so every handover gets a second, separate check.
+The builder can't see its own blind spots, so the work regularly gets a second, separate check. **Every build** still gets a quick real-size look at the changed screens or slides. **Every few builds, and always before staff or students get a version**, Claude prompts John: "Time for a full check?" When he says yes, run this:
 
 1. **Use a fresh reviewer:** a new subagent, or a new thread where subagents aren't available. Give it only the finished file or screenshots, this file, the style guide and the project's past corrections. **Don't** give it the builder's notes or its opinion, so it isn't anchored on them.
 2. The reviewer checks at real size (all widths, or every changed slide), runs Part 2 and the No AI tells list, and reports problems as a numbered list.
 3. The builder fixes everything the reviewer found, or explains why an item is wrong. Repeat until the list is clear.
-4. The handover says the review was done and lists anything left open. John should only ever see work that has passed it.
+4. The handover says the review was done and lists anything left open. (How often to prompt is still being tried out: start with about every 3 builds and adjust with John.)
 
 ## Part 1. The patterns that cost the most rounds
 
@@ -103,7 +103,7 @@ These came up in several projects. Get them right and most review rounds disappe
 1. **Check it yourself before John sees it.** [AL, IG, SIM, K3R, K3A, PR, COS, ST, MAP]
    - Open the exact file at real size.
    - Look at screenshots of every changed screen or slide. Check for overlaps, spills, font size, backgrounds that don't fit, missing answers and notation.
-   - Review it a second time, independently, against this file, the style guide and the project's past corrections.
+   - Every few builds, prompt John for the full check with a fresh reviewer (see above).
    - Never report "done" from the code alone.
 2. **Do exactly what was asked, and propose the minimum.** [AL, K3A, ST, COS, SIM, MAP]
    - Don't add panels, slides, videos, practicals or features.
@@ -172,7 +172,7 @@ These came up in several projects. Get them right and most review rounds disappe
    - Its palette (the app's own choice, Okabe–Ito or another) has been checked for colourblindness, with labels and keys.
    - Colours and button roles are consistent within the app.
    - Pale tints never carry meaning.
-6. **The independent review pass and the No AI tells check are done** (see above).
+6. **The No AI tells check is done**, and the full check with a fresh reviewer has been offered if it's due (see above).
 7. **The handover says:**
    - where the files are;
    - what to test, in 3–6 clicks or checks;
@@ -233,9 +233,10 @@ These came up in several projects. Get them right and most review rounds disappe
 
 **Interaction rules** (apply them to every page at once)
 - Clicking something shows only that thing.
-- Detail opens beside the item or in place where possible.
+- Pop-ups open centred on screen (one shell everywhere).
 - Never open a pop-up on top of another pop-up.
-- Any pop-up closes on a click outside, Esc or ×.
+- Pop-ups have no × button. They close on a click outside, Esc or Done.
+- Anything you can edit looks subtly clickable: a faint button style and a hover highlight. Edit icons appear only on hover, never permanently (they look messy).
 - Hover detail goes beside the label, never over it or repeating it.
 - No instructions or example text on screen.
 - No scrolling drop-downs or pop-up time pickers. Use visible chips or lists. Clicking a field selects everything in it, and typing replaces it.
@@ -280,7 +281,7 @@ These came up in several projects. Get them right and most review rounds disappe
 
 **Efficiency and bulk work** (merged from the retired efficiency guide)
 - Modules talk to each other only through the shared core, never directly. All storage goes through one layer: IndexedDB for apps that store progress, not localStorage. Keep content and student progress apart.
-- At most 1 or 2 builds a day. Work in deadline order: what users need first comes first.
+- Several builds a day are fine. Combine fixes from one review into one build. Work in deadline order: what users need first comes first.
 - Every build runs a full-size fake-data test (a realistic class and realistic amount of content), so speed and storage problems show early. Keep a fake-data generator in the repo.
 - Bulk content (tagging, question banks):
   - Pilot 5 to 10 items, measure the usage, then estimate the full run before starting it.
@@ -417,7 +418,7 @@ Images:           from Gemini → ChatGPT / John supplies photos / none
 | Red/amber/green | School Tool: never red against green for feedback. Cosmos: RAG allowed if the shades are distinct | Allowed where agreed, if the shades are clearly distinct and there's a key (John, 17 Dec) |
 | Delivery | Cosmos and Paper reviews: Git, modules, push every change. Sims, Map and School Tool: one numbered offline HTML file | Settings card |
 | Old versions | Cosmos: delete dead ends. Sims: keep numbered source and a deletions page | Keep the source in Git, delete dead-end pages |
-| Pop-up position | Sims: in the centre (except graphs). Map and the style guide: beside the item or in place | Editors beside or in place; short messages in the centre |
+| Pop-up position | Sims and School Tool: centred. Map: plans beside the map | Centred by default (John, 17 Dec); a project can choose otherwise |
 | Opening slide | KS3 audits: big question, starter and objectives on one slide. A Level: no "hook" or "starter" labels | Show the content without the label (inferred) |
 | Screen size | ST: design at 1470×956. Sims and Map: 1280 and 1180 wide at ~700 tall | Check all three widths at ~700 tall |
 | Exam board | AQA 7408 now, Edexcel International A level from next school year; Edexcel IGCSE (Physics with a Double Award switch, or Double Award only); KS3 | Settings card, no default |
@@ -457,7 +458,7 @@ Images:           from Gemini → ChatGPT / John supplies photos / none
   - pop-up time pickers and pop-up floor plans;
   - pace warnings on the Dashboard;
   - an icon on every lesson;
-  - Edit drop-downs;
+  - Edit drop-downs (but the thing being edited must then look clickable);
   - card side stripes;
   - "go and do it elsewhere" messages;
   - box layouts for floors that haven't been traced;
@@ -496,7 +497,7 @@ CORE (always):
 - Physics: stacked nuclide notation; equations on one line; worked calculations aligned on =.
 - Plain UK English.
 - Do exactly what was asked; extras go in Suggestions; never delete or share without OK for that exact thing.
-- Before handing over: check the real output at real size, run the independent review pass, then say where files are, what to test and what you guessed.
+- Every build: check the real output at real size, then say where files are, what to test and what you guessed. Every few builds, and before staff/students get a version, prompt John to run the full check (all sizes + fresh reviewer).
 - No real student data; embargoed papers never public.
 FLEXIBLE: John can override any rule, core included, at any time; his current instruction always wins.
 DEFAULTS: everything else in the two files is a default. Use it only where this project hasn't decided otherwise. Never change how this project works, or how you work with John, because of a default: list the difference and ask.

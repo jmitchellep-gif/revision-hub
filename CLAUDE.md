@@ -31,7 +31,7 @@ CORE (always):
 - Physics: stacked nuclide notation; equations on one line; worked calculations aligned on =.
 - Plain UK English.
 - Do exactly what was asked; extras go in Suggestions; never delete or share without OK for that exact thing.
-- Before handing over: check the real output at real size, run the independent review pass, then say where files are, what to test and what you guessed.
+- Every build: check the real output at real size, then say where files are, what to test and what you guessed. Every few builds, and before staff/students get a version, prompt John to run the full check (all sizes + fresh reviewer).
 - No real student data; embargoed papers never public.
 FLEXIBLE: John can override any rule, core included, at any time; his current instruction always wins.
 DEFAULTS: everything else in the two files is a default. Use it only where this project hasn't decided otherwise. Never change how this project works, or how you work with John, because of a default: list the difference and ask.

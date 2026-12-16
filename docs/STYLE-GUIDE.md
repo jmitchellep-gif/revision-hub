@@ -1,6 +1,6 @@
 # John's style guide (all apps and resources)
 
-Version 4.6, 17 Dec 2026. **Master copy.** Companion file: **`docs/BUILD-STANDARDS.md`** (John's build standards, v1.7), which covers how things get built, checked and handed over. This file covers how things look; where the two overlap on a visual rule, this file wins. Replaces "John's design philosophy" (School Tool project) and the general parts of the revision hub's style guide. Applies to every app, simulation, tool and teaching resource I make with AI. Each app picks its own **theme** (colours, fonts, artwork, mood). Only the **core rules** below are fixed for every project; everything else is a default that a project's own decisions override.
+Version 4.8, 17 Dec 2026. **Master copy.** Companion file: **`docs/BUILD-STANDARDS.md`** (John's build standards, v1.9), which covers how things get built, checked and handed over. This file covers how things look; where the two overlap on a visual rule, this file wins. Replaces "John's design philosophy" (School Tool project) and the general parts of the revision hub's style guide. Applies to every app, simulation, tool and teaching resource I make with AI. Each app picks its own **theme** (colours, fonts, artwork, mood). Only the **core rules** below are fixed for every project; everything else is a default that a project's own decisions override.
 
 **How to use it**
 - New app or project: put this file in the repo as `docs/STYLE-GUIDE.md` (with `docs/BUILD-STANDARDS.md` beside it) and paste the short block at the end into `CLAUDE.md`.
@@ -38,7 +38,7 @@ Not every rule here applies to every project. Many came from a decision in one a
 7. **Correct physics notation.** Stacked nuclide notation. Equations on one line, never wrapped. Worked calculations aligned on the = sign, one step per line.
 8. **Plain UK English.** Short and friendly, with no jargon or developer terms.
 9. **Do exactly what was asked.** Extras go in a suggestions list. Never delete, remove or share anything without John's OK for that exact thing.
-10. **Check it before John sees it.** Look at the real output at real size, then do the independent review pass. Hand over with where the files are, what to test and what you guessed.
+10. **Check it before John sees it.** Look at the real output at real size on every build. Every few builds, and before staff or students get a version, prompt John to run the full check (all sizes plus a fresh reviewer). Hand over with where the files are, what to test and what you guessed.
 11. **No real student data** in Claude, any repo or any shared file. Embargoed exam papers never go anywhere public.
 12. **John's master files are read-only.** Never edit the style guide or build standards in a project. Send suggestions to John instead.
 
@@ -128,7 +128,7 @@ Not every rule here applies to every project. Many came from a decision in one a
 ## 6. Few clicks, little mouse travel
 
 - **One editor per kind of thing.** Wherever that thing appears, clicking it opens the same editor, in place. No second versions with slightly different fields.
-- **Edit where you see it.** Click a lesson, day or time to change it. Avoid page-wide edit modes; where one is unavoidable, one clear way in and one clear Done out.
+- **Edit where you see it.** Click a lesson, day or time to change it. **Anything you can edit must look subtly clickable**: a faint button style and a highlight on hover. Any edit (pencil) icon appears only on hover, never permanently, because rows of icons look messy. Avoid page-wide edit modes; where one is unavoidable, one clear way in and one clear Done out.
 - Go straight to the thing: no menus that only lead to another menu.
 - **Keep the hand still.** When one click leads to another, the second button appears under the mouse (a confirm sits where the first button was).
 - **Buttons stay put.** View, mode and page buttons never move, so they can be pressed again without looking.
@@ -150,7 +150,7 @@ Not every rule here applies to every project. Many came from a decision in one a
 
 ## 8. Pop-ups, saving and undo
 
-- **One pop-up shell:** same size, look, header and close button everywhere. Closes on click outside, Esc, or the close button. Cancel on the left, Done on the right.
+- **One pop-up shell:** same size, look and header everywhere, **centred on screen** by default. No × close button: it closes on a click outside, Esc or Done. Cancel on the left, Done on the right.
 - **Quiet feedback.** No pop-ups for routine actions; a small note in place is enough.
 - **Undo instead of "Are you sure?"** Undo and Redo sit side by side in one fixed place and are never hidden or covered.
 - **Confirm only when saved work would be lost**, and then in an in-app box, never the browser's own pop-up.
@@ -260,7 +260,7 @@ CORE (always):
 - Physics: stacked nuclide notation; equations on one line; worked calculations aligned on =.
 - Plain UK English.
 - Do exactly what was asked; extras go in Suggestions; never delete or share without OK for that exact thing.
-- Before handing over: check the real output at real size, run the independent review pass, then say where files are, what to test and what you guessed.
+- Every build: check the real output at real size, then say where files are, what to test and what you guessed. Every few builds, and before staff/students get a version, prompt John to run the full check (all sizes + fresh reviewer).
 - No real student data; embargoed papers never public.
 FLEXIBLE: John can override any rule, core included, at any time; his current instruction always wins.
 DEFAULTS: everything else in the two files is a default. Use it only where this project hasn't decided otherwise. Never change how this project works, or how you work with John, because of a default: list the difference and ask.
