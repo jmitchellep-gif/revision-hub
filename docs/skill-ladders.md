@@ -32,13 +32,13 @@ Format: rung | what students do | error to spot | level.
 - 3.6 Brackets and minus signs (a = (v - u)/t) | subtracting before multiplying | Mk III
 
 ### 4 Prefixes and conversions (most Mk II practice: units are the top maths error)
-Spec lists no prefixes (unit lists use kg, cm). Question bank, 54 papers: k 136 parts, m (milli) 36, M 31, n almost only on Paper 2P (red-shift nm, separate physics), G only GHz on two 1P papers, micro about 2 parts. So core = k, M, c, m; nm and GHz at Mk III; micro left out.
-- 4.1 Prefixes k, M, c, m | milli read as mega | Mk I
+Spec lists no prefixes (unit lists use kg, cm). Question bank, 54 papers: k 136 parts, m (milli) 36, M 31, n almost only on Paper 2P (red-shift nm, separate physics), G only GHz on two 1P papers, micro about 2 parts. A GHz conversion carried its own mark on one 1P paper and many missed it, so core = k, M, G, c, m; nm recognised only (Mk III, cancels in red-shift ratio); micro left out.
+- 4.1 Prefixes k, M, G, c, m | milli read as mega | Mk I
 - 4.2 Convert before substituting | grams in a kg equation | Mk I
 - 4.3 Time to seconds | hours x60 | Mk I
 - 4.4 Answer in the unit asked | J when kJ asked | Mk II
 - 4.5 Area and volume units | cm^3 to m^3 by /100 | Mk II
-- 4.6 C to K; oscilloscope ms/div to s; rarer prefixes nm (red-shift), GHz | timebase left in ms | Mk III
+- 4.6 C to K; oscilloscope ms/div to s; recognise nm in red-shift (cancels in ratio) | timebase left in ms | Mk III
 
 ### 5 Standard form
 - 5.1 Read and write | 3.2x10^-3 as 0.32 | Mk I
