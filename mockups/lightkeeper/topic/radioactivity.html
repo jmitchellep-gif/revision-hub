@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmos · Radioactivity, star by star</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.5 var(--font-body)}
+button,a.btn{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--info)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:12px 28px;background:var(--panel-solid);border-bottom:1px solid var(--edge)}
+.top .brand{font:800 22px/1.2 var(--font-head);letter-spacing:.02em}
+.top .crumb{color:var(--mut);font-size:var(--fs-small)}
+.top .who{margin-left:auto;display:flex;gap:10px;align-items:center;color:var(--mut);font-size:var(--fs-cap)}
+.top .who span{padding:5px 12px;border:1px solid var(--edge2);border-radius:999px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;max-width:1400px;margin:0 auto;padding:22px 28px 80px}
+nav h2{font:700 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:14px 0 8px 12px}
+nav a.item{display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:6px 12px;margin-bottom:4px;border:1px solid transparent;border-radius:12px;color:var(--ink);text-decoration:none}
+nav a.item:hover{border-color:var(--edge2)}
+nav a.item.on{background:var(--sel);border-color:var(--sel-edge)}
+nav a.item .id{font:700 var(--fs-cap) var(--font-head);color:var(--dim);width:32px;flex:none}
+nav a.item .nm{flex:1;line-height:1.25}
+nav .sub{font:700 var(--fs-cap) var(--font-head);color:var(--dim);margin:12px 0 4px 12px}
+/* star state: icon + word, never colour alone */
+.st{display:inline-flex;align-items:center;gap:6px;flex:none}
+.st svg{width:20px;height:20px}
+.st.lit{color:var(--st-bright)}
+.st.fading{color:var(--fade)}
+.st.dark{color:var(--dim)}
+.st.rescue{color:var(--info)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border:1px solid var(--edge2);border-radius:999px;font-size:var(--fs-cap);color:var(--mut);white-space:nowrap}
+h1.title{margin:0;font:800 32px/1.15 var(--font-head)}
+.headrow{display:flex;align-items:flex-start;gap:18px;margin:6px 0 18px}
+.headrow .grow{flex:1;min-width:0}
+.headrow .pts{color:var(--mut);font-size:var(--fs-small);margin-top:4px}
+.conf{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.conf .lab{font-size:var(--fs-cap);color:var(--dim)}
+.conf .scale{display:flex;gap:4px}
+.conf .scale button{width:44px;height:var(--tap);border-radius:10px;background:var(--change);border:1px solid var(--change-edge);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.conf .scale button small{font-size:11px;margin-top:3px}
+.conf .scale button.on{background:var(--sel);box-shadow:inset 0 0 0 2px var(--sel-edge)}
+.conf .scale .r{color:var(--conf-r)} .conf .scale .a{color:var(--conf-a)} .conf .scale .g{color:var(--conf-g)}
+.conf .word{font-size:var(--fs-cap);color:var(--mut)}
+/* next step */
+.next{display:flex;align-items:center;gap:24px;padding:22px 26px;margin-bottom:22px;border-radius:var(--r);background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--edge2)}
+.next .why{flex:1}
+.next .why .k{font:700 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.next .why p{margin:4px 0 0;font-size:20px;font-weight:700;line-height:1.35}
+.next .or{display:flex;gap:16px;margin-top:8px;font-size:var(--fs-small);color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);padding:0 20px;border-radius:12px;border:1px solid var(--change-edge);background:var(--change);color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
+.btn.main{background:var(--main);color:var(--main-ink);border-color:var(--main);font-size:18px;padding:0 26px;min-height:56px}
+.btn svg{width:20px;height:20px}
+.linkbtn{background:none;border:0;padding:0;color:var(--info);text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer}
+/* sections */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{background:var(--panel);border:1px solid var(--edge);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.box.wide{grid-column:1/-1}
+.grid .learn{grid-row:span 2}
+.grid .tall{grid-column:1/3}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;grid-column:1/-1}
+.reward{display:flex;gap:16px;align-items:center}
+.reward .card{flex:none;width:92px;height:128px;border-radius:10px;border:2px dashed var(--edge2);display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:var(--fs-cap);text-align:center;padding:6px}
+.box h2{margin:0;font:800 21px/1.2 var(--font-head);display:flex;align-items:center;gap:10px}
+.box h2 svg{width:24px;height:24px;color:var(--mut)}
+.box h2 .chip{margin-left:auto}
+.box p{margin:0;color:var(--mut)}
+.box .acts{margin-top:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.kicard{padding:12px 14px;border:1px solid var(--edge);border-radius:12px;background:rgba(255,255,255,.02)}
+.kicard b{display:block}
+.kicard span{color:var(--mut);font-size:var(--fs-small)}
+.kicard .pid{font:700 var(--fs-cap) var(--font-head);color:var(--dim);margin-right:6px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{flex:1;min-width:110px;padding:10px 12px;border:1px solid var(--edge);border-radius:12px}
+.stat b{display:block;font:800 26px/1.1 var(--font-head)}
+.stat span{font-size:var(--fs-cap);color:var(--mut)}
+.modes{display:flex;gap:8px}
+.ex{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ex li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 12px;border:1px solid var(--edge);border-radius:12px}
+.ex .src{font-size:var(--fs-cap);color:var(--dim)}
+.ex .txt{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex .mk{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-size:var(--fs-cap);color:var(--mut)}
+.ex .mk b{display:block;font:800 20px/1 var(--font-head);color:var(--ink)}
+.hist{display:flex;gap:10px;flex-wrap:wrap}
+.hist .h{padding:8px 12px;border:1px solid var(--edge);border-radius:12px;font-size:var(--fs-small);display:flex;gap:8px;align-items:center}
+.hist .h svg{width:18px;height:18px}
+.hist .h .ok{color:var(--done)} .hist .h .no{color:var(--notyet)}
+.hist .h .ok svg,.hist .h .no svg{display:block}
+/* topic map table */
+table.map{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--edge);border-radius:var(--r);overflow:hidden}
+.map th,.map td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--edge)}
+.map tr:last-child td{border-bottom:0}
+.map th{font:700 var(--fs-cap) var(--font-head);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);background:var(--panel-solid)}
+.map td .n{font:800 20px/1.1 var(--font-head)}
+.map td .s{display:block;font-size:var(--fs-cap);color:var(--mut)}
+.map td a{color:var(--ink);font-weight:700;text-decoration:none}
+.map td a:hover{text-decoration:underline}
+.map tr.review td{background:rgba(255,255,255,.03)}
+.bs{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-size:var(--fs-cap);white-space:nowrap}
+.bs svg{width:16px;height:16px}
+.bs.ready{color:var(--info)} .bs.part{color:var(--warn)} .bs.todo{color:var(--dim)}
+.legend{display:flex;gap:22px;margin:10px 0 18px;color:var(--mut);font-size:var(--fs-small)}
+.intro{color:var(--mut);max-width:880px;margin:6px 0 10px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--panel-solid);border:1px solid var(--edge2);border-radius:12px;padding:12px 20px;font-size:var(--fs-small);box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand">Cosmos</span>
+  <span class="crumb">Radioactivity</span>
+  <div class="who"><span>Demo student</span><span>Target 6</span></div>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="radioactivity-stars.js"></script>
+<script>
+var T = window.COSMOS_TOPIC, S = T.stars;
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+var I = {
+  star: '<path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3L2.9 9.4l6.4-.7z" fill="currentColor"/>',
+  starO: '<path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3L2.9 9.4l6.4-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  warn: '<path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+  fix: '<path d="M14.5 5.5a4 4 0 00-5 5L4 16v4h4l5.5-5.5a4 4 0 005-5l-2.5 2.5-3-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  book: '<path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="1.8"/>',
+  check: '<rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  paper: '<path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 11h7M9 15h7M9 7h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  spot: '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 10.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  tick: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  cross: '<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+  ready: '<circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  part: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 010 17z" fill="currentColor"/>',
+  todo: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>',
+  map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.8"/>'
+};
+function ic(n, cls){ return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : '') + '>' + I[n] + '</svg>'; }
+
+/* Demo student: made-up progress so each kind of star page can be seen. */
+var DEMO = {
+  S51: {state: "lit", conf: 4, due: "Fri 8 Jan", hist: [["Mon 14 Dec", "Star check", 9, 10, true], ["Wed 16 Dec", "Exam question", 3, 4, true]]},
+  S52: {state: "lit", conf: 5, due: "Tue 12 Jan", hist: [["Thu 10 Dec", "Star check", 8, 10, true], ["Fri 11 Dec", "Star check", 5, 6, true]]},
+  S53: {state: "fading", conf: 3, hist: [["Tue 1 Dec", "Star check", 8, 10, true]]},
+  S54: {state: "dark", conf: 2, hist: []},
+  S55: {state: "rescue", conf: 3, miss: "half-lives read from a graph", hist: [["Wed 16 Dec", "Star check", 5, 10, false]]},
+  S56: {state: "lit", conf: 4, due: "Mon 4 Jan", hist: [["Sat 12 Dec", "Star check", 9, 10, true]]},
+  S57: {state: "dark", conf: 1, hist: []},
+  S58: {state: "dark", conf: 0, hist: []},
+  S59: {state: "dark", conf: 0, hist: []}
+};
+var STATE = {lit: ["star", "Lit"], fading: ["warn", "Fading"], dark: ["starO", "Not lit yet"], rescue: ["fix", "Fixing"]};
+function stateTag(id){ var s = STATE[DEMO[id].state]; return '<span class="st ' + DEMO[id].state + '">' + ic(s[0]) + s[1] + '</span>'; }
+
+function renderNav(cur){
+  var h = '<a class="item' + (cur === "map" ? " on" : "") + '" href="#map">' + ic("map", "") .replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Topic map</span></a>';
+  var sub = "";
+  S.forEach(function(s){
+    if (s.sub !== sub){ sub = s.sub; h += '<div class="sub">' + esc(sub) + '</div>'; }
+    h += '<a class="item' + (cur === s.id ? " on" : "") + '" href="#' + s.id + '"><span class="id">' + s.id + '</span><span class="nm">' + esc(s.name) + '</span>' + '<span class="st ' + DEMO[s.id].state + '" title="' + STATE[DEMO[s.id].state][1] + '">' + ic(STATE[DEMO[s.id].state][0]) + '</span></a>';
+  });
+  document.getElementById("nav").innerHTML = '<h2>Radioactivity</h2>' + h;
+}
+
+/* build status of each part, for the topic map */
+function bs(kind, word){ return '<span class="bs ' + kind + '">' + ic(kind) + word + '</span>'; }
+
+function renderMap(){
+  var rows = S.map(function(s){
+    return '<tr><td><a href="#' + s.id + '">' + esc(s.name) + '</a><span class="s">' + s.id + ' · ' + s.pts.map(function(p){ return p.id; }).join(', ') + '</span></td>' +
+      '<td><span class="n">' + s.pts.length + '</span><span class="s">key idea cards</span>' + bs("todo", "To write") + '</td>' +
+      '<td><span class="n">' + s.check.questions + '</span><span class="s">questions, ' + s.check.versions + ' versions</span>' + bs("ready", "Written") + '</td>' +
+      '<td><span class="n">' + s.spot + '</span><span class="s">in the Star check pool</span>' + bs("part", "Practice set to write") + '</td>' +
+      '<td><span class="n">' + s.exam.parts + '</span><span class="s">parts, ' + s.exam.marks + ' marks · ' + s.exam.auto + ' auto-marked</span>' + bs("part", "Marking screen to build") + '</td>' +
+      '<td><span class="n" style="font-size:17px">' + esc(s.lab.name) + '</span><span class="s">Radioactivity Lab</span>' + bs("part", "Link to section to add") + '</td></tr>';
+  }).join("");
+  var tot = S.reduce(function(a, s){ a.q += s.check.questions; a.v += s.check.versions; a.sp += s.spot; a.p += s.exam.parts; a.m += s.exam.marks; return a; }, {q: 0, v: 0, sp: 0, p: 0, m: 0});
+  rows += '<tr class="review"><td><b>Topic review</b><span class="s">Whole topic, timed</span></td><td></td>' +
+    '<td colspan="2"><span class="s">One own question per spec point, no hints</span></td>' +
+    '<td><span class="s">About twice as many marks from exam parts, ~40 min</span></td><td>' + bs("todo", "To build") + '</td></tr>';
+  document.getElementById("main").innerHTML =
+    '<div class="headrow"><div class="grow"><h1 class="title">Radioactivity, star by star</h1>' +
+    '<p class="intro">Each star has five parts: Learn, the lab, a Star check, Spot the error and real exam questions. ' + tot.q + ' Star check questions (' + tot.v + ' versions), ' + tot.sp + ' Spot the error items and ' + tot.p + ' released exam parts (' + tot.m + ' marks) are in place.</p></div></div>' +
+    '<div class="legend">' + bs("ready", "Ready") + bs("part", "Content ready, screen or link to build") + bs("todo", "To write or build") + '</div>' +
+    '<table class="map"><thead><tr><th>Star</th><th>Learn</th><th>Star check</th><th>Spot the error</th><th>Exam questions</th><th>Lab</th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
+var LEVELS = ["Not learnt yet", "Seen it but can't do it yet", "Can do it with notes or help", "Can do it from memory", "Exam-ready"];
+function nextStep(s){
+  var d = DEMO[s.id];
+  if (d.state === "rescue") return {why: "Last Star check: 5 of 10. Most slips were on " + d.miss + ".", btn: "Fix it in the lab", note: "Opens " + s.lab.name + " in Learn mode, then a Star check.", or: ["Read the key idea card", "Spot the error"]};
+  if (d.state === "fading") return {why: "This star is fading. A short Star check keeps it bright.", btn: "Start Star check", note: "5 questions", or: ["Learn first", "Try an exam question"]};
+  if (d.state === "lit") return {why: "Lit and steady. Next look on " + d.due + ". Push it further with a real exam question.", btn: "Try an exam question", note: s.exam.parts + " to choose from", or: ["Spot the error", "Open the lab"]};
+  return {why: "Not lit yet. A first Star check shows where you are.", btn: "Start Star check", note: "10 questions", or: ["Learn first", "Open the lab"]};
+}
+
+function renderStar(id){
+  var s = S.filter(function(x){ return x.id === id; })[0], d = DEMO[id], n = nextStep(s);
+  var scale = [1, 2, 3, 4, 5].map(function(l){ var c = l <= 2 ? "r" : l === 3 ? "a" : "g", sh = l <= 2 ? "▼" : l === 3 ? "■" : "▲";
+    return '<button class="' + (l === d.conf ? "on" : "") + '" title="' + LEVELS[l - 1] + '"><span class="' + c + '">' + l + '</span><small class="' + c + '">' + sh + '</small></button>'; }).join("");
+  var ki = s.pts.map(function(p){ return '<div class="kicard"><b><span class="pid">' + p.id + '</span>' + esc(p.k) + '</b><span>' + esc(p.m) + '</span></div>'; }).join("");
+  var ex = s.exam.list.filter(function(p){ return !p.fig; }).slice(0, 4).map(function(p){
+    return '<li><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(p.cmd || p.type) + (p.auto ? ' · marked for you' : ' · you mark it with the scheme') + '</span><span class="txt">' + esc(p.first) + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span></li>'; }).join("");
+  var hist = d.hist.length ? d.hist.map(function(h){ return '<span class="h"><span class="' + (h[4] ? "ok" : "no") + '">' + ic(h[4] ? "tick" : "cross") + '</span>' + esc(h[0]) + ' · ' + esc(h[1]) + ' ' + h[2] + '/' + h[3] + '</span>'; }).join("") : '<p>Nothing yet.</p>';
+  var types = s.check.types, tlist = [["mcq", "multiple choice"], ["columns", "columns"], ["typed", "typed"], ["numeric", "calculations"], ["twotier", "two-part"], ["spot", "Spot the error"], ["nuclide", "symbols"], ["multi", "choose several"]]
+    .filter(function(t){ return types[t[0]]; }).map(function(t){ return types[t[0]] + " " + t[1]; }).join(", ");
+  document.getElementById("main").innerHTML =
+    '<div class="headrow"><div class="grow"><div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><span class="chip">' + s.id + ' · ' + esc(s.sub) + '</span>' + stateTag(id) + '</div>' +
+      '<h1 class="title">' + esc(s.name) + '</h1><div class="pts">' + s.pts.map(function(p){ return p.id; }).join(" · ") + '</div></div>' +
+      '<div class="conf"><span class="lab">How confident are you?</span><div class="scale">' + scale + '</div><span class="word">' + (d.conf ? LEVELS[d.conf - 1] : "Not rated yet") + '</span></div></div>' +
+    '<section class="next"><div class="why"><div class="k">Next step</div><p>' + esc(n.why) + '</p><div class="or">Or: ' + n.or.map(function(o){ return '<button class="linkbtn" data-todo="' + esc(o) + '">' + esc(o) + '</button>'; }).join(" ") + '</div></div>' +
+      '<div style="text-align:center"><button class="btn main" data-todo="' + esc(n.btn) + '">' + esc(n.btn) + '</button><div style="margin-top:6px;font-size:var(--fs-cap);color:var(--mut)">' + esc(n.note) + '</div></div></section>' +
+    '<div class="grid">' +
+      '<section class="box learn"><h2>' + ic("book") + 'Learn' + bs("todo", "To write") + '</h2><p>One key idea card per spec point, with a worked example and a common mistake.</p>' + ki +
+        '<div class="acts"><button class="btn" data-todo="Learn">Open Learn</button></div></section>' +
+      '<section class="box"><h2>' + ic("flask") + 'Radioactivity Lab' + bs("part", "Link to add") + '</h2><p><b style="color:var(--ink)">' + esc(s.lab.name) + '.</b> ' + esc(s.lab.does) + '</p>' +
+        '<div class="modes"><span class="chip">Explore</span><span class="chip">Learn</span><span class="chip">Check</span></div>' +
+        '<p>The lab\'s own Check questions count as evidence for this star.</p>' +
+        '<div class="acts"><button class="btn" data-todo="Open the lab at ' + esc(s.lab.name) + '">Open in the lab</button></div></section>' +
+      '<section class="box"><h2>' + ic("check") + 'Star check' + bs("ready", "Ready") + '</h2>' +
+        '<div class="stats"><div class="stat"><b>' + s.check.questions + '</b><span>different questions</span></div><div class="stat"><b>' + s.check.versions + '</b><span>with number versions</span></div><div class="stat"><b>10</b><span>first time, 4 to 6 after</span></div></div>' +
+        '<p>' + esc(tlist) + '. Pass: 70% and every point right at least once.</p>' +
+        '<div class="acts"><a class="btn" href="../questions/index.html#' + s.id + '/check">Start Star check</a></div></section>' +
+      '<section class="box wide"><h2>' + ic("spot") + 'Spot the error' + bs("part", "Practice set to write") + '</h2><p>Find the line where a worked answer goes wrong, then fix it. ' + s.spot + ' are already in the Star check. A separate practice set keeps those fresh.</p>' +
+        '<div class="acts"><a class="btn" href="../questions/index.html#' + s.id + '/try">Try the ' + s.spot + ' written so far</a></div></section>' +
+      '<section class="box wide"><h2>' + ic("paper") + 'Exam questions' + bs("part", "Marking screen to build") + '</h2>' +
+        '<div class="stats"><div class="stat"><b>' + s.exam.parts + '</b><span>released parts</span></div><div class="stat"><b>' + s.exam.marks + '</b><span>marks</span></div><div class="stat"><b>' + s.exam.papers + '</b><span>papers</span></div><div class="stat"><b>' + s.exam.auto + '</b><span>marked for you</span></div></div>' +
+        '<ul class="ex">' + ex + '</ul>' +
+        '<div class="acts"><button class="btn" data-todo="Exam question">Answer one</button><span style="color:var(--mut);font-size:var(--fs-small)">Self-marked answers use the guided marking steps from the exam hub.</span></div></section>' +
+      '<div class="split"><section class="box"><h2>Your evidence</h2><div class="hist">' + hist + '</div></section>' +
+      '<section class="box"><h2>When it lights' + bs("todo", "Cards being designed") + '</h2><div class="reward"><div class="card">Quote card</div><p>Lighting a star can earn a quote card: a real photo with a quote on it.</p></div></section></div>' +
+    '</div>';
+}
+
+function route(){
+  var h = location.hash.slice(1) || "map";
+  if (!S.some(function(s){ return s.id === h; })) h = "map";
+  renderNav(h);
+  if (h === "map") renderMap(); else renderStar(h);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-todo]"); if (!b) return;
+  var t = document.getElementById("toast"); t.textContent = "Under construction: " + b.dataset.todo + ".";
+  t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+});
+route();
+</script>
+</body>
+</html>
