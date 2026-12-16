@@ -4,7 +4,7 @@ S1.2,Equation-sheet symbols and units,Pick the right equation from a worded ques
 S1.3,Equation-sheet symbols and units,Work out derived units and link two equations,1.5-1.6,AO2
 S2.1,Substituting and calculating,"Substitute values and calculate, giving the unit",2.1-2.3,Maths 3C
 S2.2,Substituting and calculating,"Use percentages and ratios, including efficiency",2.4,Maths 1C
-S2.3,Substituting and calculating,Calculate areas and volumes of simple shapes,2.5,Maths 5C
+S2.3,Substituting and calculating,"Calculate areas of rectangles and triangles, and surface areas and volumes of cubes",2.5,Maths 5C
 S2.4,Substituting and calculating,Use sin and inverse sin with angles in degrees,2.6,Maths 1E
 S2.5,Substituting and calculating,Carry values through several steps and give a change when asked,2.7-2.9,AO2
 S2.6,Substituting and calculating,Say what a calculated value shows,2.10,AO3
@@ -15,7 +15,7 @@ S4.1,Prefixes and conversions,Convert prefixed units (nano to giga) to base unit
 S4.2,Prefixes and conversions,"Convert every value before substituting, including time and temperature",4.4-4.5,Maths 3C
 S4.3,Prefixes and conversions,Convert area and volume units and handle two conversions in one question,4.7-4.8,Maths 5C
 S5.1,Standard form,"Read, write and enter numbers in standard form",5.1-5.3,Maths 1B
-S5.2,Standard form,Estimate and sense-check orders of magnitude,5.4-5.5,"Maths 1D, 2I"
+S5.2,Standard form,Estimate without a calculator and sense-check orders of magnitude,5.4-5.5,"Maths 1D, 2I"
 S6.1,Significant figures and rounding,Give answers to a sensible number of significant figures,6.1-6.3,"Maths 1A, 2A"
 S6.2,Significant figures and rounding,"Give show-that answers, means and readings to the right precision",6.4-6.6,Maths 2A; AO3
 S7.1,Reading data,"Calculate a mean, leaving out anomalies",7.1,Maths 2B; AO3
@@ -32,15 +32,15 @@ S9.3,Describing and explaining graphs,Explain what a graph shows and draw conclu
 S10.1,Gradient and area,Find and explain the gradient and intercept of a straight line,10.1-10.3,"Maths 4B, 4D"
 S10.2,Gradient and area,Find the area under a graph,"10.4, 10.6",Maths 4F
 S10.3,Gradient and area,Find the gradient of a curve by drawing a tangent,10.5,Maths 4E
-S11.1,Command words,"Answer state, calculate and draw questions in the way they ask",11.1-11.3,Exam technique
-S11.2,Command words,Tell describe questions from explain questions,11.4,Exam technique
-S11.3,Command words,"Follow instructions and answer suggest, discuss and evaluate questions",11.5-11.7,AO2; exam technique
+S11.1,Command words,"Answer state, identify, calculate, estimate, draw, sketch and plot questions in the way they ask",11.1-11.3,Appendix 5 command words
+S11.2,Command words,Tell describe questions from explain questions,11.4,Appendix 5 command words
+S11.3,Command words,"Follow instructions and answer suggest, predict, justify, deduce, discuss, evaluate and design questions",11.5-11.7,Appendix 5 command words; AO2
 S12.1,Explanations and extended answers,Write one linked idea per mark,12.1-12.2,"AO1, AO2"
 S12.2,Explanations and extended answers,"Compare properly, avoid repeating the question and avoid common confusions",12.3-12.5,"AO1, AO2"
 S12.3,Explanations and extended answers,Plan 6-mark answers and mark them against a mark scheme,12.6-12.7,AO2
 S13.1,Variables and planning,"Identify independent, dependent and control variables",13.1-13.2,AO3
 S13.2,Variables and planning,Record results in tables and use repeats properly,13.3-13.4,AO3
-S13.3,Variables and planning,"Write and improve methods, including the named practicals",13.5-13.7,AO3
+S13.3,Variables and planning,"Write safe methods and improve them, including the named practicals",13.5-13.8,AO3
 S14.1,Measuring well,Choose instruments and connect meters correctly,14.1-14.2,AO3
 S14.2,Measuring well,Read instruments precisely and say exactly how,14.3-14.6,Maths 5A; AO3
 S14.3,Measuring well,"Judge accuracy, precision, reliability, validity and uncertainty",14.7-14.8,AO3

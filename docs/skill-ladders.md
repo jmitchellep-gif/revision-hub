@@ -23,7 +23,7 @@ How rungs get harder (John, 16 Dec: difficulty must visibly rise): each rung tur
 - 2.2 Units on the answer | no unit | Mk I
 - 2.3 Calculator: squares, roots, brackets, x10^x key | not squaring in 1/2mv^2 | Mk I
 - 2.4 Percentages and ratios, incl. efficiency (spec Maths 1C) | efficiency over 100% or in J | Mk I
-- 2.5 Areas and volumes of simple shapes (Maths 5C) | diameter as radius | Mk II
+- 2.5 Areas of rectangles and triangles; surface area and volume of cubes/cuboids (Maths 5C) | wrong face counted | Mk II
 - 2.6 sin and sin^-1 in degrees (Maths 1E) | dividing angles not sines | Mk II
 - 2.7 Carry a value through 2-3 steps | rounding mid-way | Mk II
 - 2.8 A change, not a final value | final temp for a rise | Mk II
@@ -54,7 +54,7 @@ mark on one 1P paper; nano appears only in red-shift ratios (units cancel). Rung
 - 5.1 Read and write | 3.2x10^-3 as 0.32 | Mk I
 - 5.2 Calculator entry | x10^ typed as multiply | Mk I
 - 5.3 Prefixes as powers | power of ten off by three | Mk II
-- 5.4 Sense-check order of magnitude | absurd value accepted | Mk II
+- 5.4 Estimate without a calculator; sense-check order of magnitude (Maths 1D, 2I) | absurd value accepted | Mk II
 - 5.5 Very big and very small (astro, nm, days) | nm left in | Mk III
 
 ### 6 Significant figures and rounding
@@ -70,14 +70,14 @@ Extra figures are almost never penalised: in the question bank a mark depends on
 
 ## Exam and practical
 
-### 11 Command words (hint in Learn only, never in Tests)
-- 11.1 State, Give, Name, Which | paragraph for one word | Mk I
-- 11.2 Calculate, Determine, Show that | no working | Mk I
-- 11.3 Draw, Sketch, Complete, Add | arrow not on object | Mk I
+### 11 Command words (all 27 in Issue 4 Appendix 5; hint in Learn only, never in Tests)
+- 11.1 State, Give, Name, Identify, Which | paragraph for one word | Mk I
+- 11.2 Calculate, Determine, Estimate, Show that | no working | Mk I
+- 11.3 Draw, Sketch, Plot, Complete, Add/Label (Plot = scale + best fit; Sketch = no scale) | sketch scaled, plot with no line | Mk I
 - 11.4 Describe or explain | the wrong one | Mk I
-- 11.5 Instructions in the question ("use ideas about forces") | ignored | Mk II
-- 11.6 Suggest: apply to unfamiliar context | no physics | Mk II
-- 11.7 Discuss, Evaluate, Compare | one side; cost as an energy point | Mk III
+- 11.5 Instructions in the question ("use ideas about forces", "analyse the data to explain") | ignored | Mk II
+- 11.6 Suggest, Predict, Justify, Give a reason | no physics | Mk II
+- 11.7 Deduce, Comment on, Discuss, Evaluate, Design | one side; cost as an energy point | Mk III
 
 ### 12 Explanations and extended answers
 - 12.1 One idea per mark | one idea for 2 marks | Mk I
@@ -94,8 +94,9 @@ Extra figures are almost never penalised: in the question bank a mark depends on
 - 13.3 Results tables: IV first, units in headings only | units in cells | Mk I
 - 13.4 Repeats: mean + anomalies | "repeat" alone | Mk II
 - 13.5 Write a method: instrument, what, how, order | what not how | Mk II
-- 13.6 Improve: change the quantity being found | bald repeat and average | Mk III
-- 13.7 Plan a named practical (6 marks) | recalled not done | Mk III
+- 13.6 Safety: specific hazard + matching precaution | vague 'be careful', lab coat | Mk II
+- 13.7 Improve: change the quantity being found | bald repeat and average | Mk III
+- 13.8 Plan a named practical (6 marks) | recalled not done | Mk III
 
 ### 14 Measuring well
 - 14.1 Name the instrument | "a scale" | Mk I
@@ -119,3 +120,7 @@ missing comparison words, wrong store names, "heat" for energy/IR. Frame for eve
 - 15.6 Phrases that earn marks (stores + transferred to surroundings; collisions with the walls, more frequent; oscillation direction vs energy transfer; activity halves) | "heat lost" | Mk II
 - 15.7 Replace the vague word | bald "pollution" | Mk III
 - 15.8 Rewrite a whole answer precisely | one vague word kept | Mk III
+
+## Spec check (Issue 4, Sept 2024)
+Maths appendix + experimental skills: 35 of 37 covered (left out: 2E sampling, 5B 2D/3D drawings - no physics use).
+All 27 command words covered by skill 11. Beyond spec (examiner-backed): S12 explanations, S15.2-15.3 wording, half-range uncertainty.
