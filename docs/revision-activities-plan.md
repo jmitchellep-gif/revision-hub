@@ -57,7 +57,7 @@ Eleven activities cover learning, retrieval and exam skill. Only marked, fresh a
 
 | Activity | What the student does | Research basis | Offered when | Lights a star? |
 | --- | --- | --- | --- | --- |
-| Star check | 4-6 unseen questions on that star only, at least one per spec point; mixed formats (MCQ, numeric entry, label, order steps); confidence on each | Retrieval, hypercorrection | A star is due or fading; start of every fix | Yes, if fresh and not straight after re-study |
+| Star check | Unseen questions on that star only: about 10 the first time it is lit (two or more per spec point), 4-6 on later reviews (one per spec point); mixed formats (MCQ, numeric entry, label, order steps); confidence on each | Retrieval, hypercorrection | A star is due or fading; start of every fix | Yes, if fresh and not straight after re-study |
 | Key idea card | Reads the star's Key idea and What this means (already drafted), then closes it and answers one recall question | Rosenshine small steps | Before a worked example, after a poor check | No |
 | Worked then faded example | Studies a full worked calculation, then completes two versions with steps missing (last step, then two steps); equation sheet shown | Worked examples, fading | Missed calculation items; first time on a star with equations | No (practice); marked for feedback |
 | Explain it | Types a 2-3 sentence answer to a why/how prompt, then ticks which model points it contained | Self-explanation, elaborative interrogation | After a worked example; missed explanation items | No (self-checked) |
@@ -79,7 +79,7 @@ A fading star moves from retrieval to learning and back to retrieval, and a fix 
 
 The first check costs a strong student under two minutes, so nobody re-studies what they already know. The next-day Star check is the anti-cramming rule: re-reading then quizzing at once feels like knowing (fluency), but only recall after a gap predicts the exam. It is never shown as a wait or a penalty. The star relights straight after a passed fix and simply fades again within 24 hours, with a friendly line such as "Lit! One more look tomorrow keeps it bright." Successive relearning sits inside both fix routes: a missed item comes back later in the same session until answered correctly once, then again in the next-day Star check.
 
-**Check length and mixing (decided by John, Wed 16 Dec).** Star checks use questions from that star only. Every Star check asks one question per spec point (4 to 6 in all) and stops early after 2 wrong out of the first 2, going straight to the fix. It passes at the target grade's pass mark with every point answered correctly at least once. Mixing topics belongs in topic reviews (expeditions) once a topic is taught and lit, and these lean on exam-style questions. A session still visits stars from different topics one after another, which keeps some of the benefit of mixing without muddling a single check.
+**Check length and mixing (decided by John, Wed 16 Dec).** Star checks use questions from that star only. The first Star check that lights a star from dark has about 10 questions, at least two per spec point, because the questions are quick and a first pass needs to be thorough (decided by John, Wed 16 Dec). Review Star checks on a star that has been lit before are shorter: one question per spec point, 4 to 6 in all. Either kind stops early once a pass is no longer possible, going straight to the fix. It passes at the target grade's pass mark with every point answered correctly at least once. Mixing topics belongs in topic reviews (expeditions) once a topic is taught and lit, and these lean on exam-style questions. A session still visits stars from different topics one after another, which keeps some of the benefit of mixing without muddling a single check.
 
 ## Review timing (proposal)
 
@@ -245,7 +245,7 @@ Each of the 65 stars needs a small, fixed content pack; Claude can draft all of 
 | Item | Per star | Notes |
 | --- | --- | --- |
 | Key idea card | 1 | Already drafted (Key idea + What this means) |
-| Retrieval items | 12 or more | Enough for 14-day freshness; calculation items as templates with random numbers |
+| Retrieval items | 20 or more | Enough for 14-day freshness; calculation items as templates with random numbers |
 | Worked example + 2 faded versions | 1 set (stars with equations) | Uses Pearson's equation sheet wording |
 | Spot the error items | 2-3 | Built from the most common real errors; mixed formats |
 | Which is right? items | 2-3 | Each with a short refutation |
@@ -253,7 +253,7 @@ Each of the 65 stars needs a small, fixed content pack; Claude can draft all of 
 | Exam questions | 2-4 | Tagged to the star; auto-markable parts flagged |
 | Practical task | Stars with practical points only | Method order, variables, errors |
 
-At about 25 items a star that is roughly 1,600 items for physics, so pilot one arm first (suggest Electricity, 9 stars), then roll out.
+At about 35 items a star that is roughly 2,300 items for physics, so pilot one arm first (suggest Electricity, 9 stars), then roll out.
 
 ## Recommended next step
 
@@ -321,7 +321,7 @@ Twenty-two decisions, each with a recommendation; nothing goes into the dashboar
 | 13 | Confidence ratings per star on the 5-level scale, with spec points opened on level 3 or "Not sure" | DECIDED by John (Wed 16 Dec): yes; star level follows from its point ratings | Full point-level checklist (not chosen) |
 | 14 | How thresholds scale with target grade | 5 points per grade, anchored on target 6 (Young 40%, Bright 70%); multi-step or extended item needed for Bright at 7-9; check pass mark and review gaps the same for all | Three bands only (1-4, 5-6, 7-9), or change only the question mix and keep one threshold |
 | 15 | When the target changes, are stars re-judged at once? | Yes, with a one-line note; rewards already earned are kept | Only new evidence is judged against the new bar |
-| 16 | Star check length and mixing | DECIDED by John (Wed 16 Dec): star-only questions; 4-6 questions, one per spec point, in every Star check; mixing only in topic reviews | One mixed-in item per check (not chosen) |
+| 16 | Star check length and mixing | DECIDED by John (Wed 16 Dec): star-only questions; about 10 questions to light a star the first time, 4-6 (one per spec point) on later reviews; mixing only in topic reviews | One mixed-in item per check (not chosen) |
 | 17 | Gap ladder per star | 1 day after a rescue, then 7, 14, 30, 60, 90 days; a perfect pass on an overdue star jumps two steps | Keep 7/14/30/60 with no 90 |
 | 18 | Daily cap on Star checks | DECIDED by John (Wed 16 Dec): Home suggests 2 a day (1 in the exam weeks); students can always keep going and extra checks on due stars count | 3 a day |
 | 19 | Exam phases from the planner's first physics paper | Learning until 10 weeks before; run-in 10 to 4 weeks (every lit star checked once); exam weeks: Star checks only when exam practice shows a weakness | 8 and 3 weeks |
