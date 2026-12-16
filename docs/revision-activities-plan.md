@@ -150,6 +150,8 @@ A **topic review** reviews a whole arm in one sitting instead of star by star, a
 
 **A topic review can light stars, not just refresh them.** Because it is always available, a student who already knows a topic can take it instead of working through one Star check at a time. It is deliberately a much harder, more intense exercise than Star checks (decided by John, Wed 16 Dec), so it is no shortcut. Its questions are a mix (decided by John, Wed 16 Dec): mostly exam questions, which test whether students can apply the physics, plus some of our own questions that check each spec point directly. Split (decided by John, Wed 16 Dec): one of our own questions per spec point, plus about twice as many marks from exam parts (including multi-step or explain parts), no hints, about 40 minutes. To light a star from dark, those marks must be auto-marked or teacher-marked (self-marked parts refresh only). Each star that passes at the target's pass mark lights; the rest are queued for Star checks and fixes. The fresh-question rule still applies, so retaking it the same week draws different questions.
 
+**Timer (decided by John, Wed 16 Dec).** The app gets one timer, used the same way everywhere. It is compulsory in topic reviews and optional for exam questions. Proposed detail, not yet confirmed: about 1 minute per mark; extra time set by the teacher for students with access arrangements; when time runs out, answers so far are submitted and unanswered parts score zero.
+
 **Single exam questions count too.** A correct answer to a momentum question is a review of the momentum star. Marks on a star from exam questions add up over 7 days: once they reach 3 marks at the pass mark, the star moves up the ladder (or relights if it had faded). A 6-mark momentum question does this on its own; three 1-mark questions do it together.
 
 ## Evidence rules that stop quiz farming
@@ -300,7 +302,7 @@ Once approved, the dashboard thread would need these changes; most of the data a
 
 ## Decisions for John
 
-Twenty-one decisions, each with a recommendation; nothing goes into the dashboard until these are settled.
+Twenty-two decisions, each with a recommendation; nothing goes into the dashboard until these are settled.
 
 | # | Decision | Recommendation | Alternative |
 | --- | --- | --- | --- |
@@ -325,6 +327,7 @@ Twenty-one decisions, each with a recommendation; nothing goes into the dashboar
 | 19 | Exam phases from the planner's first physics paper | Learning until 10 weeks before; run-in 10 to 4 weeks (every lit star checked once); exam weeks: Star checks only when exam practice shows a weakness | 8 and 3 weeks |
 | 20 | Topic review | DECIDED by John (Wed 16 Dec): always available and can light stars, but a much harder, more intense challenge than Star checks, pass mark set by target grade. Mix: mostly exam questions plus our own spec-point questions. Split decided: one own question per spec point plus about twice as many marks from exam parts, no hints, about 40 min | Only refreshes lit stars; dark stars need Star checks |
 | 21 | Do self-marked exam answers count as reviews? | Yes, for stars already lit, at the target's pass mark; paused if the honesty check flags them; never lights a dark star | Only auto-marked and teacher-marked parts count |
+| 22 | Timer | DECIDED by John (Wed 16 Dec): one timer, compulsory in topic reviews, optional for exam questions. To confirm: about 1 min per mark, teacher-set extra time for access arrangements, unanswered parts score zero at time up | Untimed topic reviews (not chosen) |
 
 ## Sources
 
