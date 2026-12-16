@@ -131,8 +131,8 @@ spot("S13-11", "P2.15", 2, "A charge of 30 C flows through a lamp. The current i
      ["Q = I × t", "t = Q × I", "= 30 × 0.5", "= 15 s"], 1,
      [o("t = Q ÷ I", True),
       o("t = I ÷ Q", why="That is upside down: it gives 0.5 ÷ 30. Divide both sides of Q = I × t by I: t = Q ÷ I."),
-      o("Q = t ÷ I", why="That is not a rearrangement of Q = I × t, and the line must start t = to find the time. Divide both sides by I: t = Q ÷ I."),
-      o("Q = I ÷ t", why="That is not a rearrangement of Q = I × t (it would make I = Q × t), and the line must start t = to find the time.")],
+      o("t = Q − I", why="Q = I × t is a multiplication, so undo it by dividing, not subtracting: t = Q ÷ I."),
+      o("t = I − Q", why="Two slips: undo a multiplication by dividing, not subtracting, and the charge goes on top: t = Q ÷ I.")],
      "Q = I × t, so t = Q ÷ I = 30 ÷ 0.5 = 60 s. A sense check: a small current takes a long time to move a lot of charge.",
      ["charge", "current", "rearranging"], carried=[2, 3])
 
@@ -241,17 +241,17 @@ typed("S13-19", "P2.6", 1, "What type of current does the mains supply in a hous
 
 multi("S13-20", "P2.6", 1, "Which of these supply direct current (d.c.)? Choose all that apply.",
       [o("A torch battery", True), o("A single 1.5 V cell", True), o("A car battery", True),
-       o("A wall socket in a house", why="Wall sockets are mains, which is alternating current (a.c.)."),
+       o("A phone power bank", True),
        o("A solar cell", True),
        o("The mains supply to a kettle", why="Mains is alternating current (a.c.), whatever it powers.")],
-      "Cells and batteries, including solar cells, supply d.c. The mains supply is a.c.", ["d.c.", "direct current", "a.c."], not_with=["S13-18"])
+      "Cells and batteries, including solar cells and the battery inside a power bank, supply d.c. The mains supply is a.c.", ["d.c.", "direct current", "a.c."], not_with=["S13-18"])
 
-twotier("S13-21", "P2.6", 3, "A student records how the current from two supplies changes with time. For supply P the graph is a horizontal straight line above the time axis. For supply Q it is a smooth wave that rises above the time axis, falls below it, and repeats.",
+twotier("S13-21", "P2.6", 3, "A student records how the current from two supplies changes with time. For supply P the graph is a horizontal straight line above the time axis. For supply Q it is a smooth wave that crosses the time axis and repeats.",
         "Which supply gives alternating current?",
         [o("Supply Q", True), o("Supply P", why="A steady line on one side of the axis is a current that flows one way all the time: direct current."),
          o("Both supplies", why="P's current never goes below the axis, so it never changes direction."), o("Neither supply", why="Q's current goes below the axis, so it changes direction.")],
         "Which feature of the graph shows this?",
-        [o("Its current goes negative as well as positive, so it keeps reversing.", True, sup="Supply Q"),
+        [o("Its current changes sign, so its direction keeps reversing.", True, sup="Supply Q"),
          o("Its current keeps changing size, so it must be changing direction.", why="A current can change size and still flow one way. The evidence for a.c. is the current changing sign: it reverses.", sup="Supply Q"),
          o("Its current never falls to zero, so it flows all the time.", why="A steady current flowing one way is direct current. Look for a current that changes sign.", sup="Supply P"),
          o("Both currents come from a supply, so both keep changing.", why="Only Q's current goes below the axis. P's stays on one side: it never reverses.", sup="Both supplies")],
@@ -268,12 +268,12 @@ mcq("S13-22", "P2.6", 3, "A kettle is plugged into the mains. What happens to th
 
 spot("S13-23", "P2.6", 2, "A student compares two supplies.",
      ["A battery supplies direct current (d.c.).", "In d.c. the current flows in one direction only.", "The mains supplies alternating current (a.c.).",
-      "In a.c. the current changes direction once, each time it is switched on."], 3,
-     [o("In a.c. the current keeps reversing, over and over.", True),
-      o("In a.c. the current keeps changing size, but never its direction.", why="Changing size alone isn't a.c. Alternating current keeps changing direction."),
-      o("In a.c. the current changes direction once in every second.", why="Mains reverses direction many times every second, not once."),
-      o("In a.c. the current goes out along the live wire and back again.", why="That describes a current going one way round the circuit. Alternating current keeps changing direction.")],
-     "Alternating current keeps reversing: it changes direction over and over. Examiners want 'keeps changing direction' for a.c. and 'one direction only' for d.c.", ["a.c.", "alternating current"],
+      "In mains a.c. the current changes direction once, each time it is switched on."], 3,
+     [o("In mains a.c. the current changes direction many times each second.", True),
+      o("In mains a.c. the current changes direction once in every second.", why="Mains current reverses many times every second, not once."),
+      o("In mains a.c. the current rises and falls many times each second, always one way.", why="A current that only rises and falls, always flowing one way, is still d.c. Alternating current changes direction."),
+      o("In mains a.c. the current rises and falls once in every second, always one way.", why="Two slips: a current that always flows one way is d.c., and mains current reverses many times every second, not once.")],
+     "Alternating current keeps reversing: it changes direction many times every second. Examiners want 'keeps changing direction' for a.c. and 'one direction only' for d.c.", ["a.c.", "alternating current"],
      not_with=["S13-18", "S13-19", "S13-20"])
 
 # =====================================================================
@@ -311,9 +311,9 @@ typed("S14-02", "P2.20", 1, "Complete the sentence. One volt is one ________ per
 
 typed("S14-03", "P2.20", 2, "Complete the definition. Voltage is the energy transferred per unit ________ passed.", "One word",
       ["charge", "charges", "electric charge", "coulomb", "coulombs", "coulomb of charge", "charge passed", "unit of charge", "quantity of charge",
-       "amount of charge", "coulomb (c)", "electric charge passed"],
+       "amount of charge", "coulomb (c)", "electric charge passed", "coulombs passed", "coulomb passed"],
       ["time", "second", "current", "electron", "electrons", "resistance", "power", "volt", "joule", "energy", "amp", "ampere"],
-      ["charge", "Charge", "coulomb", "chrage", "electric charge", "charge passed", "unit of charge", "quantity of charge", "amount of charge"],
+      ["charge", "Charge", "coulomb", "chrage", "electric charge", "charge passed", "unit of charge", "quantity of charge", "amount of charge", "coulombs passed", "coulomb passed"],
       ["time", "current", "electron", "electrons", "second", "energy"],
       "Voltage is the energy transferred per unit charge: per coulomb. That is why 1 V = 1 J/C.",
       ["voltage", "energy transferred per unit charge"],
@@ -352,9 +352,9 @@ twotier("S14-06", "P2.20", 2, "Lamp A and lamp B are in series with a battery, s
         [o("Lamp B", True), o("Lamp A", why="Lamp A has the smaller voltage, so less energy is transferred per coulomb (2 J)."),
          o("Both transfer the same", why="The current is the same, but the voltages differ, so the energy per coulomb differs.")],
         "Why?",
-        [o("Its voltage tells you the energy each coulomb transfers there.", True, sup="Lamp B"),
+        [o("Voltage is energy per coulomb, and its voltage is the bigger one.", True, sup="Lamp B"),
          o("Its larger voltage pushes more coulombs through it each second.", why="The lamps are in series, so the same charge passes through each every second.", sup="Lamp B"),
-         o("The charge reaches it first, while it still has all its energy.", why="The order doesn't matter. The voltage tells you the energy per coulomb: 2 J in A, 4 J in B.", sup="Lamp A"),
+         o("Each coulomb reaches it first, while it still has all its energy.", why="The order doesn't matter. The voltage tells you the energy per coulomb: 2 J in A, 4 J in B.", sup="Lamp A"),
          o("The current is the same, so each coulomb gives the same energy.", why="The same current means the same charge each second, but the energy per coulomb is the voltage.", sup="Both transfer the same")],
         "Voltage = energy per coulomb, so each coulomb transfers 4 J in lamp B and 2 J in lamp A.",
         ["voltage", "energy transferred per unit charge"], not_with=["S14-01", "S14-02", "S14-03", "S14-05", "S14-09"])
@@ -414,6 +414,9 @@ numeric("S14-11", "P2.21", 1, "A charge of {Q} {Qu} passes through {thing}. The 
         ["energy", "charge", "voltage"], wrong_from=["Q/V", "V/Q", "Q*V", "Q*V*1000"])
 split("S14-11", lambda v: 2 if v["Qu"] == "mC" or v["Vu"] == "kV" else 0 if float(v["Q"]).is_integer() and float(v["V"]).is_integer() else 1,
       notes=("whole numbers", "decimals", "kV or mC"))
+for _it in items:   # only the kV/mC version needs the unit reminder
+    if _it["id"] in ("S14-11a", "S14-11b"):
+        _it["feedback"] = "Energy transferred = charge × voltage, with charge in coulombs and voltage in volts."
 
 v = []
 for E, Eu, V, Vu, th in [(60, "J", 12, "V", "a car lamp"), (90, "J", 6, "V", "a motor"), (36, "J", 9, "V", "a buzzer"), (150, "J", 3, "V", "a torch"), (4600, "J", 230, "V", "a mains lamp"),
@@ -458,8 +461,8 @@ spot("S14-16", "P2.21", 2, "A motor transfers 360 J of energy when 30 C of charg
      ["E = Q × V", "V = Q ÷ E", "= 30 ÷ 360", "= 0.083 V"], 1,
      [o("V = E ÷ Q", True),
       o("V = E × Q", why="Dividing both sides of E = Q × V by Q gives V = E ÷ Q, not E × Q."),
-      o("Q = V ÷ E", why="That isn't a rearrangement of E = Q × V (it would be Q = E ÷ V), and the line must start V = to find the voltage."),
-      o("Q = V × E", why="That isn't a rearrangement of E = Q × V, and the line must start V = to find the voltage. Divide both sides by Q.")],
+      o("V = E − Q", why="E = Q × V is a multiplication, so undo it by dividing, not subtracting: V = E ÷ Q."),
+      o("V = Q − E", why="Two slips: undo a multiplication by dividing, not subtracting, and the energy goes on top: V = E ÷ Q.")],
      "E = Q × V, so V = E ÷ Q = 360 ÷ 30 = 12 V. Check: each coulomb transfers 12 J.", ["voltage", "rearranging"], carried=[2, 3])
 
 v = []
@@ -584,8 +587,8 @@ spot("S15-07", "P2.10", 2, "A circuit has a battery and a lamp in series. A stud
       "In a series circuit the current is the same everywhere, so it does not change.", "So the lamp is just as bright as before."], 2,
      [o("So the current is smaller at every point in the circuit.", True),
       o("So the current is smaller after the resistor than before it.", why="Current isn't used up: it is the same at every point in a series circuit. It is smaller everywhere."),
-      o("So the current splits, and half of it goes through the resistor.", why="Current only splits at a junction in a parallel circuit. In series, all the current goes through every component."),
-      o("So the battery pushes harder, and the current stays the same.", why="The battery voltage hasn't changed. More resistance with the same voltage means a smaller current.")],
+      o("So the current is smaller in the resistor than in the lamp.", why="Components in series carry the same current. The resistor makes the current smaller everywhere, in the lamp too."),
+      o("So the current is smaller for a moment, then goes back up.", why="The battery gives the same voltage, not the same current. With more resistance the current stays smaller.")],
      "The current is the same at every point in a series circuit, but its size depends on the total resistance. Add a resistor and the current falls everywhere, so the lamp is dimmer.",
      ["resistance", "current", "series"], carried=[3])
 
@@ -655,6 +658,11 @@ numeric("S15-12", "P2.13", 2, "The voltage across a resistor is {V} V and the cu
         ["resistance", "voltage", "current"], wrong_from=["I/V", "V*I", "V/I", "V/I/1000", "V/I*1000"])
 split("S15-12", lambda v: 2 if v["u"] == "kΩ" else 1 if v["Iu"] == "mA" else 0,
       notes=("amperes", "current in mA", "answer in kΩ"), levels=(1, 2, 3))
+for _it in items:   # unit reminders only where the version uses those units
+    if _it["id"] == "S15-12a":
+        _it["feedback"] = "Resistance = voltage ÷ current."
+    elif _it["id"] == "S15-12b":
+        _it["feedback"] = "Resistance = voltage ÷ current, with the current in amperes: change mA to A first (1 mA = 0.001 A)."
 
 numeric("S15-13", "P2.13", 2, "The current through {thing} is {I} A when the voltage across it is {V} V. Calculate its resistance. Give the unit.",
         {"ask": True, "accept": ["Ω", "ohm", "ohms", "ohm (Ω)"]},
@@ -675,8 +683,8 @@ spot("S15-15", "P2.13", 2, "A filament lamp has a current of 0.25 A through it w
      ["V = I × R", "R = I ÷ V", "= 0.25 ÷ 12", "= 0.021 Ω"], 1,
      [o("R = V ÷ I", True),
       o("R = V × I", why="Dividing both sides of V = I × R by I gives R = V ÷ I."),
-      o("I = R ÷ V", why="That isn't a rearrangement of V = I × R (it would be I = V ÷ R), and the line must start R = to find the resistance."),
-      o("I = R × V", why="That isn't a rearrangement of V = I × R, and the line must start R = to find the resistance. Divide both sides by I.")],
+      o("R = V − I", why="V = I × R is a multiplication, so undo it by dividing, not subtracting: R = V ÷ I."),
+      o("R = I − V", why="Two slips: undo a multiplication by dividing, not subtracting, and the voltage goes on top: R = V ÷ I.")],
      "V = I × R, so R = V ÷ I = 12 ÷ 0.25 = 48 Ω.", ["resistance", "rearranging"], carried=[2, 3])
 
 v = []
@@ -743,8 +751,8 @@ spot("S13-64", "P2.6", 1, "A student compares a car battery with the mains.",
       "The mains supply in a house is also d.c.", "So the current from the mains also flows in one direction only."], 2,
      [o("The mains supply in a house is a.c., which keeps changing direction.", True),
       o("The mains supply in a house is d.c., which keeps changing direction.", why="A current that keeps changing direction is a.c., not d.c. Mains is a.c."),
-      o("The mains supply in a house is a.c., which flows in one direction only.", why="A current that flows one way only is d.c. Mains is a.c.: it keeps changing direction."),
-      o("The mains supply in a house is d.c., which keeps changing in size.", why="Changing size doesn't make a current a.c. Mains current keeps changing direction, so it is a.c.")],
+      o("The mains supply in a house is a.c., which changes size but never direction.", why="A current that only changes size, never direction, is d.c. Mains is a.c.: it keeps changing direction."),
+      o("The mains supply in a house is d.c., which changes size but never direction.", why="A current that changes size but never direction is d.c., but mains isn't d.c. Mains is a.c.: it keeps changing direction.")],
      "Cells and batteries supply d.c. (one direction only). Mains is a.c. (keeps changing direction).", ["a.c.", "d.c."], carried=[3], practice=True)
 
 # S14
@@ -758,19 +766,19 @@ spot("S14-61", "P2.21", 2, "A spark transfers 6 mJ of energy at a voltage of 300
 
 spot("S14-62", "P2.20", 1, "A student writes about voltage.",
      ["A voltmeter measures the voltage across a component.", "The unit of voltage is the volt.",
-      "One volt is one joule per second.", "So a 9 V battery has six times the voltage of a 1.5 V cell."], 2,
+      "One volt is one joule per ampere.", "A 9 V battery has six times the voltage of a 1.5 V cell."], 2,
      [o("One volt is one joule per coulomb.", True),
-      o("One volt is one coulomb per joule.", why="That is upside down: energy per charge, so joules per coulomb."),
-      o("One volt is one watt per coulomb.", why="The watt is a unit of power. A volt is a joule per coulomb."),
-      o("One volt is one coulomb per second.", why="A coulomb per second is an ampere. A volt is a joule per coulomb.")],
-     "1 V = 1 J/C. (1 J/s is a watt.)", ["volt", "joule", "coulomb"], practice=True)
+      o("One volt is one coulomb per joule.", why="That is upside down: voltage is energy per charge, so joules per coulomb."),
+      o("One volt is one joule per second.", why="A joule per second is a watt (power). A volt is a joule per coulomb."),
+      o("One volt is one coulomb per second.", why="A coulomb per second is an ampere (current). A volt is a joule per coulomb.")],
+     "1 V = 1 J/C: voltage is energy per unit charge, not per unit current. (1 J/s is a watt; 1 C/s is an ampere.)", ["volt", "joule", "coulomb"], practice=True)
 
 spot("S14-63", "P2.21", 1, "A charge of 40 C passes through a 12 V car lamp. A student calculates the energy transferred.",
      ["E = Q ÷ V", "= 40 ÷ 12", "= 3.3 J"], 0,
      [o("E = Q × V", True),
       o("E = V ÷ Q", why="Energy = charge × voltage: multiply, don't divide."),
-      o("V = Q × E", why="That isn't the equation: E = Q × V. The line must start E = to find the energy."),
-      o("V = Q ÷ E", why="That is upside down (V = E ÷ Q), and the line must start E = to find the energy: E = Q × V.")],
+      o("E = Q + V", why="Energy = charge × voltage: multiply, don't add."),
+      o("E = Q − V", why="Energy = charge × voltage: multiply, don't subtract.")],
      "E = Q × V = 40 × 12 = 480 J. Read the equation sheet carefully.", ["energy", "charge", "voltage"], carried=[1, 2], practice=True)
 
 spot("S14-64", "P2.21", 1, "A 1.5 V cell moves 15 C of charge round a circuit. A student calculates the energy transferred.",

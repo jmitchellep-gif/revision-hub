@@ -19,7 +19,7 @@
    ]
   },
   "wrong": "Leaving out the idea of rate ('the amount of charge that flows'), or saying 'the number of electrons per second'.",
-  "right": "Current is the rate of flow of charge: the amount of charge passing a point per second. Say charge, not electrons."
+  "right": "Current is the rate of flow of charge: the amount of charge passing a point per second. Say charge, not electrons: the definition is about charge, whatever carries it."
  },
  "P2.15": {
   "key": [
@@ -37,13 +37,13 @@
    ]
   },
   "wrong": "Rearranging Q = I × t wrongly (for example I = t ÷ Q), or not converting ms or minutes to seconds, so the answer is out by a factor of 1000 or 60.",
-  "right": "Rearrange before you substitute: I = Q ÷ t and t = Q ÷ I. Convert to A and s first, and give the unit (C for charge)."
+  "right": "Rearrange before you substitute: I = Q ÷ t and t = Q ÷ I. Convert to A and s first, and give the unit of your answer (C, A or s)."
  },
  "P2.16": {
   "key": [
    "In a metal wire, the current is a flow of electrons, which are negatively charged.",
    "The electrons are free to move between the metal ions. The ions stay in place.",
-   "Electrons move away from the negative terminal of the battery, towards the positive terminal. (The current arrow on a circuit diagram, from + to −, points the other way.)"
+   "Electrons move away from the negative terminal of the battery, towards the positive terminal. (Conventional current, from + to −, is shown the other way.)"
   ],
   "ex": {
    "q": "Why can a copper wire carry a current?",
@@ -63,7 +63,7 @@
    "On a current–time graph or an oscilloscope trace (voltage against time), a.c. goes above and below the time axis. d.c. stays on one side."
   ],
   "ex": {
-   "q": "A current-time graph is a wave that goes above and below the time axis. Is the supply a.c. or d.c.?",
+   "q": "A current–time graph is a wave that goes above and below the time axis. Is the supply a.c. or d.c.?",
    "steps": [
     "below the axis the current is negative: it flows the other way",
     "so the current keeps changing direction",
@@ -86,7 +86,7 @@
     "so each coulomb passing through the lamp transfers 6 J of energy"
    ]
   },
-  "wrong": "Writing 'joules per coulomb', 'potential difference' or 'current × resistance' as the definition of voltage.",
+  "wrong": "Writing 'joules per coulomb', 'current × resistance' or just 'potential difference' (another name for voltage) as the definition of voltage.",
   "right": "Voltage is the energy transferred per unit charge passed. (Joules per coulomb is its unit, not its definition.)"
  },
  "P2.21": {
@@ -110,7 +110,7 @@
  "P2.10": {
   "key": [
    "For the same voltage, more resistance means less current, and less resistance means more current.",
-   "A longer or thinner wire has more resistance, so for the same voltage the current is smaller.",
+   "A longer wire has more resistance, so for the same voltage the current is smaller.",
    "A variable resistor changes the resistance in the circuit, and so changes the current."
   ],
   "ex": {
@@ -132,11 +132,11 @@
    "To find I or R, rearrange: I = V ÷ R and R = V ÷ I."
   ],
   "ex": {
-   "q": "The current through a resistor is 40 mA when the voltage across it is 6 V. What is its resistance?",
+   "q": "The current through a resistor is 40 mA when the voltage across it is 6.0 V. What is its resistance?",
    "steps": [
-    "I = 40 mA = 0.04 A",
+    "I = 40 mA = 0.040 A",
     "R = V ÷ I",
-    " = 6 ÷ 0.04",
+    " = 6.0 ÷ 0.040",
     " = 150 Ω"
    ]
   },

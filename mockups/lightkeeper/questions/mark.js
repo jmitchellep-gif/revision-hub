@@ -83,7 +83,7 @@
   // Real words that are one letter from an answer but never a slip for it (off-course words, so not used to block "Did you mean?").
   var NOT_A_SLIP = CONFUSABLE.concat(["neutrino", "neutrinos", "isotone", "isotones", "positron", "positrons", "photons", "nucleons", "modulator", "modulators",
     "increase", "increases", "increased", "decrease", "decreases", "decreased",
-    "bolt", "bolts", "race", "rat", "rats", "rage", "snaps", "late", "rare", "alternative"]);
+    "bolt", "bolts", "race", "rat", "rats", "rage", "snaps", "late", "rare", "alternative", "iron", "irons", "elastic"]);
   function soundSuggest(item, answer) {
     if (item.soundalike === false) return null;
     var k = phraseKey(answer);

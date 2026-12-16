@@ -2,8 +2,8 @@
  "P2.17": {
   "key": [
    "A junction is a point where a circuit divides into branches, or where branches join again.",
-   "Charge is not lost or gained at a junction, so the total current into a junction equals the total current out of it.",
-   "In a parallel circuit the branch currents add up to the current from the supply. They are only equal if the branches are identical."
+   "Charge is not lost or gained at a junction, so the charge flowing in each second equals the charge flowing out each second: the total current in equals the total current out.",
+   "In a parallel circuit the branch currents add up to the current from the supply. They are only equal if the branches have the same resistance."
   ],
   "ex": {
    "q": "A battery supplies 0.90 A to two lamps in parallel. One lamp takes 0.35 A. What is the current in the other lamp?",
@@ -25,16 +25,16 @@
    "Adding another branch in parallel doesn't change the voltage across the other branches, but the supply current goes up because the new branch adds its own current."
   ],
   "ex": {
-   "q": "A 6 V battery is connected across a 4 Ω resistor and a 12 Ω resistor in parallel. What is the current in the 12 Ω resistor?",
+   "q": "A 6.0 V battery is connected across a 4 Ω resistor and a 12 Ω resistor in parallel. What is the current in the 12 Ω resistor?",
    "steps": [
-    "voltage across the 12 Ω resistor = 6 V (parallel, straight across the battery)",
+    "voltage across the 12 Ω resistor = 6.0 V (parallel, straight across the battery)",
     "I = V ÷ R",
-    " = 6 ÷ 12",
-    " = 0.5 A"
+    " = 6.0 ÷ 12",
+    " = 0.50 A"
    ]
   },
-  "wrong": "Sharing the battery voltage between the parallel branches (for example 3 V each from a 6 V battery).",
-  "right": "Components in parallel have the same voltage across them. Here both resistors are connected straight across the battery, so each has 6 V across it."
+  "wrong": "Sharing the battery voltage between the parallel branches (for example 3.0 V each from a 6.0 V battery).",
+  "right": "Components in parallel have the same voltage across them. Here both resistors are connected straight across the battery, so each has 6.0 V across it."
  },
  "P2.7": {
   "key": [
@@ -74,7 +74,8 @@
  "P2.4": {
   "key": [
    "power = current × voltage (P = I × V): P in watts (W), I in amperes (A), V in volts (V). Write P for power, never W.",
-   "Change the units first: kW × 1000 gives W; mA ÷ 1000 gives A. To find I or V, rearrange: I = P ÷ V and V = P ÷ I.",
+   "Change the units first: kW × 1000 gives W; mA ÷ 1000 gives A.",
+   "To find I or V, rearrange: I = P ÷ V and V = P ÷ I.",
    "To choose a fuse, work out the normal current, then pick the smallest rating above it (plug fuses: 3 A, 5 A, 13 A). A much higher rating might not melt when there is a fault."
   ],
   "ex": {
@@ -88,12 +89,13 @@
    ]
   },
   "wrong": "Using the power in kW (2.8 ÷ 230 = 0.012 A) instead of changing it to watts first.",
-  "right": "Change kW to W before substituting: 2.8 kW = 2800 W, so the current is 2800 ÷ 230 = 12.2 A."
+  "right": "Change kW to W before you substitute: 2.8 kW = 2800 W, so the current is 2800 ÷ 230 = 12.2 A. Then choose the smallest fuse rating above the normal current: 13 A."
  },
  "P2.5": {
   "key": [
    "energy transferred = current × voltage × time (E = I × V × t): E in joules (J), I in amperes (A), V in volts (V), t in seconds (s).",
    "Change the units first: minutes × 60 gives s; hours × 3600 gives s; kV × 1000 gives V.",
+   "To find I, V or t, rearrange: I = E ÷ (V × t), V = E ÷ (I × t) and t = E ÷ (I × V).",
    "For several identical lamps in parallel, multiply one lamp's current (or energy) by the number of lamps."
   ],
   "ex": {
