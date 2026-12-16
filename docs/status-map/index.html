@@ -86,8 +86,8 @@ ol.focus span{color:var(--mute)}
 </head>
 <body>
 <header><div class="wrap">
-<h1>Lightkeeper: where the whole app stands</h1>
-<p class="lede">The design is well along and the artwork is nearly all made. What students would actually <em>do</em> is still thin: no quick-check questions are written, only one simulation is finished, and the game isn't yet connected to real data. <span id="dcount"></span></p>
+<h1>Cosmos: where the whole app stands</h1>
+<p class="lede">The look and the game are coming together fast. What students actually <em>do</em> is still the thinnest part: only Radioactivity has its Star check questions, only one simulation is finished, and nothing is connected to real data yet. <span id="dcount"></span></p>
 <div class="figs" id="figs"></div>
 </div></header>
 
@@ -141,7 +141,7 @@ ol.focus span{color:var(--mute)}
 </div>
 </section>
 </div>
-<p class="foot">Updated Wed 16 Dec, 19:10, against the repo, the project files, your Downloads folder and Drive, the Sheet, and each project thread. Percentages are my estimates unless marked as decided or measured; decision counts come from the "Decisions for John" lists in each design-doc tab.</p>
+<p class="foot">Updated Thu 17 Dec, 00:35, against the repo, the project files, your Downloads folder and Drive, the Sheet, and each project thread. Percentages are my estimates unless marked as decided or measured; decision counts come from the "Decisions for John" lists in each design-doc tab.</p>
 
 <script>
 {
@@ -176,8 +176,8 @@ const B=[
  {n:'Sim rewards',p:40,dec:['OK the instrument per sim, gold instrument card and free mode'],done:['Decided: story unlocks when every thread has at least one star','Best-attempt rule: 6–7, 8–9, 10 out of 10'],miss:['Not built']}
 ]},
 {n:'Galaxy map',sum:'The Living galaxy with nebula fog, on your painted plates.',subs:[
- {n:'Star chart (Earth)',p:15,done:['Grainy telescope view of the map works from the Earth Home (stand-in)','Decided 16 Dec: hand-drawn, black and white; arms, stars, topic titles and star details as separate layers to show or hide; colour first appears when the shutters open'],miss:['Gemini chart art and the layered build: in progress in its own thread','Telescope upgrades at 10, 20 and 30% not built']},
- {n:'Painted galaxy (space)',p:60,done:['map.html on the 4K plates, 65 stars with live stages, edge labels','It is the dashboard\'s Map tab'],miss:['You said the visuals aren\'t there yet: art pass, star ignition, semantic zoom'],links:[L('Map thread',T.map)]},
+ {n:'Star chart (Earth)',p:65,done:['chart.html built: night-sky look by default (white points on black, arms as point clouds), aged-paper look kept as an option','Layers: arms, stars, topics, names, spec points; names show for the arm you look at','Finished arms glow on the chart too'],miss:['Telescope upgrades at 10, 20 and 30% not built','Final look not yet signed off by you']},
+ {n:'Painted galaxy (space)',p:70,done:['map.html on the 4K plates, live star stages','Constellation lines dropped: stars sit naturally in each arm; a finished arm glows at full brightness','Twinkling stars by default; six finishing moments to choose from (preview page)','Skills light the galaxy core (decided 16 Dec)'],miss:['Shutters-opening reveal (Pale Blue Dot first, then the galaxy) not built']},
  {n:'Star stage names',p:80,dec:['OK the names Glimmer and Fading'],done:['Protostar, Young star, Bright star agreed']},
  {n:'Discoveries on the map',p:50,dec:['Map the 18 discovery objects to sub-topics'],done:['18 objects painted'],miss:['Not placed by sub-topic yet']},
  {n:'Story (Lightkeeper)',p:40,dec:['OK the light story beats (first spark … Full Light)'],done:['Light = knowledge, dimming = forgetting, no villains'],miss:['Beat lines not written into the app']},
@@ -185,40 +185,40 @@ const B=[
  {n:'Chemistry and biology',p:5,done:['Ideas: living planet for biology, mansion or molecules for chemistry'],miss:['Physics first by agreement']}
 ]},
 {n:'Home and dashboard',sum:'What a student sees first and the pages around it.',subs:[
- {n:'Observatory Home (story on)',p:60,dec:['OK the room layout zones (telescope, cabinet, chart table) so the room art can be made'],done:['Home is the observatory room (agreed 16 Dec): your own lit galaxy in the dome window, 8 topic plinths, bookshelf for everything earned plus tools','Next step and "Needs you" on crisp panels; floor strip with Progress, Practice and Skills','Room starts shabby and is restored by core skills (approved)'],miss:['Final room art: 4 states (shabby to gleaming), 4K','Polish pass for the demo'],links:[L('Home mock-ups','https://claude.ai/artifact/5CrptkXPimYnNeVciQnttd'),L('Room art tab',DOC+'#1b0a73b5-91eb'),L('Thread',T.home)]},
+ {n:'Earth Home (story on)',p:75,done:['Pre-launch Home is a Gemini night launch site: 8 topic plinths, telescope (opens the star chart), cabin (collection and tools)','Plinth light = share of Bright stars; lab gems on each plinth glow at 10/10'],miss:['Wider plinths (one more Gemini edit) and 4K upscale','The ship deck Home after launch'],links:[L('Home mock-ups','https://claude.ai/artifact/5CrptkXPimYnNeVciQnttd'),L('Thread',T.home)]},
  {n:'Story-off Home',p:75,dec:['Review the plain Home (home-plain)'],done:['Next step, topic infographic cards, Progress/Practice/Skills panel, content dock, tools','Fits one screen at 1180 to 1470 px'],links:[L('Thread',T.plain)]},
  {n:'Tools',p:95,done:['One drawer: Calculator, Equations (Pearson booklet copied exactly, plus our Units tab), Specification with editable 5-level ratings','Open beside a question inside tasks','Double Award students never see Physics-only content']},
- {n:'Profile and target grade',p:70,done:['Profile pop-up: name, class, route (4PH1 or 4SD0), board, target grade, Story mode','Target rules agreed: one editable target, never changes real scores, lowering flagged to you'],miss:['Thresholds per target grade proposed, not agreed (activities decisions 14 and 15)']},
+ {n:'Profile and target grade',p:80,done:['Profile pop-up: route, board, target grade, Story mode, and an Extra time switch students set themselves','Target rules agreed'],miss:['Thresholds per target grade still proposed']},
  {n:'Next-step engine',p:60,done:['6-rule ladder working in the Home mock-ups','Uses the one "Star check" name, never worded as a wait'],miss:['Ladder itself awaits your OK (activities decision 10)']},
  {n:'Dashboard v2',p:75,done:['Galaxy, Observatory, Tool chest views (15 Dec)'],miss:['Its pages need folding into the new Home'],links:[L('Mock-up','https://claude.ai/artifact/VvdMKSEcy5uucZjUcw3rZB'),L('Thread',T.dash)]},
  {n:'Plan my own session',p:60,done:['Suggestion, one topic or several; 20 to 60 minutes; timed programme']},
  {n:'Vega guide',p:15,done:['Idea: observatory guide in the next-step card, story mode only'],miss:['Not designed']}
 ]},
 {n:'Revision and questions',sum:'What students actually do. Still the biggest gap.',subs:[
- {n:'Activities plan',p:75,decN:12,dec:['12 of 16 decisions left, incl. pass mark by target (60/70/80%), thresholds by target, Home next-step ladder, Spot the error set'],done:['Decided 16 Dec: one "Star check" (4 to 6 star-only questions), fix then relight that fades within 24 h, 5-level confidence scale'],links:[L('Tab',DOC+'#d4846408-87c6'),L('Thread',T.act)]},
+ {n:'Activities plan',p:85,decN:15,dec:['About 15 rows still open in the tab table, incl. pass mark by target and thresholds by target'],done:['Star check, ~10 questions to light a star first time, 4–6 on reviews','Topic reviews can light stars and mix in exam questions; timer rules; students set their own extra time'],links:[L('Tab',DOC+'#d4846408-87c6'),L('Thread',T.act)]},
  {n:'Exam question hub',p:45,decN:14,dec:['14 decisions in the Exam question hub tab (commit first, tick per point, calculation rule, repeats, fix step, figures …)'],done:['Plan: answer, then guided self-marking against the mark scheme; one "Guided" on/off toggle (decided)','Phases to a pilot in late January'],miss:['Not built; a small Electricity demo slice is optional for 5 Jan'],links:[L('Tab',DOC+'#3877236b-010b'),L('Thread',T.exam)]},
  {n:'Exam questions bank',p:60,done:['Full bank shared 16 Dec: 54 papers, 2,212 parts with mark schemes and examiner comments','1,978 cleared for students; Electricity has 283, 86 auto-markable without figures','Filed privately (exam-analysis/question-bank), not on GitHub'],miss:['Not imported into the hub','Not mapped to the 65 stars','Figure images (346) not shared: the 05_prototype_figures zip']},
  {n:'Confidence ratings',p:80,done:['One 5-level scale everywhere, rated per star, opens to spec points on level 3 or "Not sure"','Editable in the Specification tool'],miss:['Not yet saving to the Sheet']},
- {n:'Quick-check questions',p:0,done:['Star check format agreed: 4 to 6 per star, one per spec point'],miss:['None written (about 25 per star planned)']},
- {n:'Spot the error items',p:0,miss:['None written']},
+ {n:'Star check questions',p:15,done:['Radioactivity done: all 9 stars, 339 items, 546 versions (50+ per star), easy/medium/hard, typed answers with "Did you mean…?"','Review page with answers and wrong-answer notes'],miss:['7 more topics to write (Electricity next for the pilot)'],links:[L('Radioactivity questions','https://github.com/jmitchellep-gif/revision-hub/tree/main/mockups/lightkeeper/questions')]},
+ {n:'Spot the error items',p:10,done:['Format settled: "Spot the first mistake", carried-on lines marked; Radioactivity samples'],miss:['Other topics']},
  {n:'Learning activities',p:10,done:['Designed: Key idea card, Explain it, Which is right?, Plan the practical, Expeditions'],miss:['No content, no screens']}
 ]},
 {n:'Core skills and rocket',sum:'Maths and exam skills that build the rocket.',subs:[
- {n:'Core skills plan',p:85,decN:4,dec:['Graph split into 4 skills','Five-step pattern per rung','Mk I for launch, II and III as upgrades','First build: Drawing graphs mock-up'],done:['15 skills (Precise language added as 15th, builds the radio dish)','Diagnostic, test integrity, target grade and command-word hint rules decided','Checked against the past-papers report and mark schemes'],links:[L('Tab',DOC+'#7c876490-07f4'),L('Thread',T.core)]},
+ {n:'Core skills plan',p:85,decN:2,dec:['Proposed Mk structure after the exam weights','First build: Drawing graphs mock-up'],done:['4 skills (Calculations, Data and graphs, Practical skills, Exam technique) with 48 skill spec points','Decided 16 Dec: skills brighten the galaxy core and no longer build rocket parts or gate launch','Your long-answer routine for 4–6 mark questions'],links:[L('Tab',DOC+'#7c876490-07f4'),L('Thread',T.core)]},
  {n:'Skill ladders',p:60,dec:['Review the ladders for skills 1–6 and 11–15'],done:['Rung-by-rung ladders drafted, each with an exam "error to spot"','Prefixes and sig figs settled from past papers'],links:[L('Tab',DOC+'#8853243e-d8cb')]},
  {n:'Skill spec points (48)',p:90,done:['S1.1 to S15.3, checked against 4PH1 Issue 4: 35 of 37 maths and practical skills, all 27 command words'],links:[L('Tab',DOC+'#8f6dbc50-eaf9')]},
  {n:'Drawing graphs mock-up',p:0,miss:['Not started; starts once the plan decisions are OK']},
  {n:'Skills diagnostic',p:25,done:['Rules agreed: adaptive, three 15-minute sittings, suggests a start only'],miss:['No questions or screens']},
  {n:'Skill question banks',p:0,miss:['One bank per skill, 15 in all']},
- {n:'Rocket plan',p:85,decN:4,dec:['Mission: space telescope (recommended) or crewed ship','Keep all parts or merge some','Fuel rule: 12 of 15 skills not due','Dome: open from the start, launch its own moment'],done:['Parts only from core skills, 15 parts','Mk I to III upgrades; post-launch propulsion ladder and 4 destinations decided'],links:[L('Tab',DOC+'#1c800402-4f65'),L('Thread',T.rocket)]},
- {n:'Rocket build and launch view',p:50,done:['rocket.html: 4 skills build 15 parts, tower plaques, fuel, launch sequence'],miss:['Your feedback 16 Dec: real full Starship, pre-dawn sky, pad and horizon, clearer Mk meaning, fuel only once built']},
+ {n:'Rocket plan',p:90,decN:2,dec:['Part list: 15 parts (14 if Precise language goes)','The window and shutters details'],done:['Crewed Starship; parts built by quick setup and first-revision tasks; fuel from lit stars','Fuel rule kept; Mk I for launch; shutters trigger and deck on boarding decided'],links:[L('Tab',DOC+'#1c800402-4f65'),L('Thread',T.rocket)]},
+ {n:'Rocket build and launch view',p:70,done:['rocket.html: real Starship V3 and crewed ship on a flat pre-dawn pad','Clearer Mk plaques; fuelling only once every part is built; launch sequence'],miss:['Shutters opening and first view from the deck']},
  {n:'Post-launch destinations',p:35,done:['Ion drive, solar sail, fusion, warp; outer arms, galactic core, SN 1987A, Andromeda images made'],miss:['Visit screens not built']}
 ]},
 {n:'Rewards and Observatory',sum:'Books, cards, plinths and instruments.',subs:[
  {n:'Rewards plan',p:70,decN:7,dec:['Fixed book order or student choice','Keep Honest judge?','Two discovery swaps (Mains, Electromagnetism)','Plinth list','Dome opens at 25% or 50%','Tool chest empty at start?','Source for the Musk quote'],done:['13 decisions made on 14 Dec'],links:[L('Tab',DOC+'#c45dd07b-4878'),L('Thread',T.rew)]},
  {n:'Bookshelf and excerpts',p:95,decN:2,dec:['HPMOR / Dawkins: card or reserve','The Martian: Classroom Edition?'],done:['Shelf of 8 confirmed 16 Dec, Northern Lights in for The War of the Worlds','Every excerpt chosen; Robbins is a quote card'],links:[L('Tab',DOC+'#914f8c3d-795d'),L('Thread',T.books)]},
  {n:'Album (86 cards)',p:25,done:['Card list drafted; foil card design mocked up'],miss:['Real archive images (Pale Blue Dot etc.) need saving by you']},
- {n:'Quote cards (16)',p:30,done:['List drafted'],miss:['In-copyright passages to paste','Two quotes need source checks']},
+ {n:'Quote cards',p:55,done:['Opening montage quotes are now cards; Musk quote sourced (Starship update, 28 Sep 2019)'],miss:['In-copyright passages to paste']},
  {n:'Fact cards (16)',p:30,done:['List drafted']},
  {n:'Plinth artefacts',p:60,done:['8 artefacts painted'],miss:['List not confirmed']},
  {n:'Instruments',p:40,done:['Spectrometer and telescope liked; calculator first'],miss:['Not built']}
@@ -226,7 +226,7 @@ const B=[
 {n:'Graphics',sum:'The artwork made so far, mostly with Gemini.',subs:[
  {n:'Galaxy plates (4K)',p:100,done:['Lit and dark plates, aligned, web and 4K copies']},
  {n:'Discovery objects (18)',p:100,done:['Three sprite sheets cut into 18 objects']},
- {n:'Rocket set',p:100,done:['Cutaway, 18 part cards, 7 launch stills, 4 drives, 4 destinations']},
+ {n:'Rocket set',p:100,done:['Cutaway, part cards, launch stills, 4 drives, 4 destinations','Crewed ship art: cutaway, 4 crew parts, shutters, galaxy stills']},
  {n:'Observatory room art',p:20,done:['First room image (14 Dec), used as a stand-in'],miss:['4 states from shabby to gleaming, 4K, black behind the dome glass; waits on the layout OK']},
  {n:'Plinth artefacts',p:90,done:['8 painted artefacts']},
  {n:'Book covers',p:85,done:['5 final cloth hardbacks','We Are Legion, HPMOR and Northern Lights made in ChatGPT'],miss:['Waiting for you to save that image']},
@@ -242,9 +242,10 @@ const B=[
 ]},
 {n:'Getting started',sum:'Sign-up and the first ten minutes.',subs:[
  {n:'Sign-up and target grade',p:40,done:['Target grade explainer opens on first visit','Rules agreed: target, not prediction; editable any time'],miss:['Class join and sign-in flow not designed']},
+ {n:'Welcome and why cards',p:70,dec:['Edit the welcome and the ten "Why it\'s built this way" cards'],done:['Draft welcome text and ten evidence cards (The evidence / How Cosmos uses it / What you do)','Working name Cosmos'],links:[L('Draft','https://github.com/jmitchellep-gif/revision-hub/blob/main/docs/welcome-and-why.md')]},
  {n:'Starting content check',p:0,miss:['Not designed']},
  {n:'Tools from day one',p:90,done:['Decided 16 Dec: tools are simply there, inside every task (no chest to find)']},
- {n:'Story opening',p:20,done:['Prologue idea'],miss:['Not written']}
+ {n:'Story opening',p:65,done:['Opening = Sarah Williams quote, saved as the first collected card','Montage of six quotes, each a collectable card (sources checked)'],miss:['Your final OK on the montage']}
 ]},
 {n:'Teacher view and pilot',sum:'What you see, and getting it in front of a class.',subs:[
  {n:'Teacher view',p:5,done:['Referred to everywhere (flags, alerts)'],miss:['Never designed']},
@@ -264,11 +265,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 document.getElementById('figs').innerHTML=[[`~${ovr}%`,'overall, averaged by area'],[totD,'decisions waiting on you'],[all.filter(s=>s.p>=90).length,'parts done or nearly'],[zero,'parts not started'],[unk,'sims I can\'t see yet']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
 
 const DEMO=[
- {n:'Dashboard and Home',p:75,need:'Earth Home (Gemini scene, plinths, telescope, cabin) and plain Home built. Plinth edit and 4K upscale next, then polish.',d:1},
- {n:'Star chart and galaxy',p:45,need:'Painted map works (space). Hand-drawn black-and-white star chart for Earth now being made; shutters reveal still to build.',d:0},
- {n:'Rocket view',p:55,need:'Built (rocket.html). Now: real Starship detail, pre-dawn sky and pad, clearer Mk plaques, fuel rule.',d:0},
- {n:'Rocket launch',p:35,need:'First launch sequence in rocket.html; shutters opening and the Pale Blue Dot moment still to build.',d:0},
- {n:'Artefacts on show',p:60,need:'Shelf of 8 confirmed, 3 new covers made (save needed), plinths ready; make them openable in the room.',d:0}
+ {n:'Dashboard and Home',p:75,need:'Earth Home and plain Home built, with plinths and lab gems. Next: wider plinths, 4K upscale, polish pass.',d:0},
+ {n:'Star chart and galaxy',p:70,need:'Star chart (Earth) and colour map (space) both work; finished arms glow. Next: telescope upgrades and your sign-off on the chart look.',d:0},
+ {n:'Rocket view',p:70,need:'Real Starship on a pre-dawn pad, parts from setup tasks, fuel from lit stars. Next: polish.',d:2},
+ {n:'Rocket launch',p:40,need:'Launch sequence works. Next: shutters opening with the Pale Blue Dot, then the galaxy reveal.',d:0},
+ {n:'Artefacts on show',p:60,need:'Shelf of 8, plinth artefacts and quote cards ready. Next: make them openable from the Earth Home cabin.',d:0}
 ];
 document.getElementById('demo').innerHTML=DEMO.map(x=>`<div class="dcard"><b>${x.n}</b><div class="mini"><i style="width:${x.p}%"></i></div><p>~${x.p}% · ${esc(x.need)}${x.d?` <span class="badge">${x.d}</span>`:''}</p></div>`).join('');
 // layout
