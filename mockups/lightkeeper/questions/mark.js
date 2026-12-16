@@ -80,7 +80,7 @@
     "irradiation", "contamination", "moderator", "control rod", "shielding", "shell", "shells", "orbit", "orbits", "energy level",
     "energy levels", "background", "geiger", "film", "atomic mass", "nucleus", "element", "elements", "electrons", "neutrons", "protons"];
   // Real words that are one letter from an answer but never a slip for it (off-course words, so not used to block "Did you mean?").
-  var NOT_A_SLIP = CONFUSABLE.concat(["neutrino", "neutrinos", "isotone", "isotones", "positron", "positrons", "photons", "nucleons"]);
+  var NOT_A_SLIP = CONFUSABLE.concat(["neutrino", "neutrinos", "isotone", "isotones", "positron", "positrons", "photons", "nucleons", "modulator", "modulators"]);
   function soundSuggest(item, answer) {
     if (item.soundalike === false) return null;
     var k = phraseKey(answer);
@@ -100,6 +100,8 @@
     var rw = function (r) { return (item.reject_why || {})[r.to]; };
     if (rej && rej.exact) return { ok: false, rejected: rej.to, why: rw(rej) };
     if (acc && acc.exact) return { ok: true, matched: acc.to };
+    // both only slips: the closer one wins ("modarator" is 1 from moderator, 2 from modulator); a tie goes to the reject
+    if (rej && acc && lev(a, normText(acc.to)) < lev(a, normText(rej.to))) rej = null;
     if (rej) return { ok: false, rejected: rej.to, why: rw(rej) };
     if (acc && NOT_A_SLIP.indexOf(a) >= 0) return { ok: false };   // a real physics word (e.g. "radiation") is never a slip for another ("irradiation")
     if (acc) return { ok: true, matched: acc.to, slip: true };
@@ -113,7 +115,7 @@
     if (s == null) return NaN;
     s = String(s).trim();
     s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, function (m) { return "^" + m.split("").map(function (c) { return SUP[c]; }).join(""); });
-    s = s.replace(/\s+/g, "").replace(/,(?=\d{3}(\D|$))/g, "").replace(/−/g, "-");
+    s = s.replace(/\s+/g, "").replace(/,(?=\d{3}(\D|$))/g, "").replace(/[−–—]/g, "-");
     s = s.replace(/[x×*]10\^?\(?(-?\d+)\)?/i, "e$1");      // 1.6 × 10^3, 1.6x10³
     if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)) return NaN;
     return parseFloat(s);
@@ -177,7 +179,7 @@
   function markNuclide(item, vi, resp) {
     var v = variantOf(item, vi), want = v.answer; resp = resp || {};
     var A = String(resp.A == null ? "" : resp.A).trim(), Z = String(resp.Z == null ? "" : resp.Z).trim();
-    var num = function (t) { t = t.replace(/−/g, "-"); return /^[-+]?\d+$/.test(t) ? +t : NaN; };
+    var num = function (t) { t = t.replace(/[−–—]/g, "-").replace(/\s+/g, ""); return /^[-+]?\d+$/.test(t) ? +t : NaN; };
     var a = num(A), z = num(Z);
     var res = { ok: a === want.A && z === want.Z, answer: want, why: [] };
     if (!res.ok && v.common) v.common.forEach(function (c) { if (c.A === a && c.Z === z) res.why.push(c.why); });
@@ -228,10 +230,13 @@
     // opts.level (1-3) prefers that difficulty first, then the nearest.
     var out = [], used = {}, k = 0, guard = 0;
     var fam = function (it) { return it.id.replace(/[abc]$/, ""); };
+    // Items whose text shows another's answer list each other in not_with (question families, e.g. "S53-14"): never in one check.
+    var clash = function (c) { return out.some(function (o) {
+      return (c.not_with || []).indexOf(fam(o.item)) >= 0 || (o.item.not_with || []).indexOf(fam(c)) >= 0; }); };
     if (opts.level) specs.forEach(function (s) { bySpec[s].sort(function (a, b) { return Math.abs(a.level - opts.level) - Math.abs(b.level - opts.level); }); });
     while (out.length < len && guard++ < 200) {
       var s = specs[k++ % specs.length], list = bySpec[s], it = null;
-      while (list.length && !it) { var c = list.shift(); if (!used[fam(c)]) it = c; }
+      while (list.length && !it) { var c = list.shift(); if (!used[fam(c)] && !clash(c)) it = c; }
       if (it) { used[fam(it)] = true; out.push({ item: it, variant: Math.floor(rnd() * 1000) }); }
     }
     return shuffle(out, rnd);

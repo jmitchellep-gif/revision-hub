@@ -175,7 +175,7 @@ mcq("S52-18", "P7.6", 1, "Which is a sensible way to handle a radioactive source
 
 spot("S52-19", "P7.6", 2, "A student interprets their results. Background is 30 counts per minute.",
      ["With 5 mm aluminium: 31 counts per minute.", "With 2 cm lead: 30 counts per minute.",
-      "Lead made no difference, so the source emits gamma."], 2,
+      "No reading was taken with paper, so alpha can't be ruled out.", "Lead made no difference, so the source emits gamma."], 3,
      [o("Both readings are background, so there is no gamma.", True),
       o("Aluminium let nothing through, so there is no beta.", why="Aluminium stops beta, so nothing getting through is just what you'd see if the source did emit beta."),
       o("Lead lowered the count by 1, so there is a little gamma.", why="A change of 1 count per minute is just random variation. Both readings are background, so there is no gamma."),
@@ -283,7 +283,8 @@ mcq("S53-11", "P7.8", 2, "[[{A}|{Z}|{X}]] → [[{A}|{Z1}|{Y}]] + particle P. Wha
      o("Mass number −1, atomic number 0", why="The mass numbers already balance, so P has mass number 0. The −1 is its atomic number."),
      o("Mass number 1, atomic number 0", why="That is a neutron. The mass number didn't change, so P has mass number 0.")],
     "Balance each row. Mass numbers: nothing is lost, so P has mass number 0. Atomic numbers: the new nucleus has 1 more, so P has atomic number −1. P is a beta particle, [[0|−1|β]].", ["nuclear equation", "beta decay"],
-    variants=[{"A": a, "Z": z, "X": x, "Z1": z + 1, "Y": y} for a, z, x, y in BETA])
+    variants=[{"A": a, "Z": z, "X": x, "Z1": z + 1, "Y": y} for a, z, x, y in BETA],
+    not_with=["S53-08", "S53-13"])   # S53-08b's stem and S53-13's options show [[0|−1|β]]
 
 spot("S53-12", "P7.8", 2, "A student checks whether [[226|88|Ra]] → [[222|86|Rn]] + [[4|2|α]] balances.",
      ["Mass numbers: 226 = 222 + 4", "Atomic numbers: 88 = 86 + 4", "So the equation does not balance."], 1,
@@ -302,12 +303,15 @@ spot("S53-13", "P7.8", 2, "A student writes the equation for the beta decay of s
      "The beta particle is [[0|−1|β]]. Without the minus sign the atomic numbers don't balance (39 + 1 = 40, not 38), and the equation loses the marks.", ["nuclear equation", "beta particle"])
 
 add(id="S53-14", star="S53", spec="P7.8", type="nuclide", level=1, stem="Complete the symbol for an alpha particle.", symbol="α",
+    not_with=["S53-08", "S53-12", "S53-18"],   # their text shows the alpha particle's numbers
     variants=[{"answer": {"A": 4, "Z": 2}, "common": [{"A": 2, "Z": 4, "why": "Mass number (4) on top, atomic number (2) below it."}, {"A": 4, "Z": 4, "why": "Alpha has 2 protons, so the atomic number is 2."}]}],
     feedback="Alpha particle: [[4|2|α]] (2 protons + 2 neutrons).", key_terms=["alpha particle"])
 add(id="S53-15", star="S53", spec="P7.8", type="nuclide", level=2, stem="Complete the symbol for a beta particle.", symbol="β",
+    not_with=["S53-08", "S53-11", "S53-13"],   # their text shows [[0|−1|β]]
     variants=[{"answer": {"A": 0, "Z": -1}, "common": [{"A": 0, "Z": 1, "why": "A beta particle is an electron: its atomic number is −1, with the minus sign."}, {"A": 1, "Z": -1, "why": "An electron has almost no mass, so its mass number is 0."}]}],
     feedback="Beta particle: [[0|−1|β]]. The minus sign matters.", key_terms=["beta particle"])
 add(id="S53-16", star="S53", spec="P7.8", type="nuclide", level=1, stem="Complete the symbol for a neutron.", symbol="n",
+    not_with=["S53-09", "S53-20"],   # their stems show [[1|0|n]]
     variants=[{"answer": {"A": 1, "Z": 0}, "common": [{"A": 0, "Z": 1, "why": "Mass number 1 on top; a neutron has no charge, so its atomic number is 0."}, {"A": 1, "Z": 1, "why": "That's a proton. A neutron has no charge: atomic number 0."}]}],
     feedback="Neutron: [[1|0|n]].", key_terms=["neutron"])
 
@@ -424,8 +428,8 @@ twotier("S54-13", "P7.9", 2, "A Geiger-Müller tube is placed near a source.",
         "Does the count rate equal the activity of the source?",
         [o("No", True), o("Yes", why="The tube only catches some of the radiation, so the count rate is lower than the activity.")],
         "Why?",
-        [o("Radiation spreads out, so only some enters the tube.", True, sup="No"),
-         o("The tube counts each decay twice.", why="Each particle that enters makes one count. The count rate is lower because most of the radiation misses the tube.", sup="No"),
+        [o("Only some of the radiation enters the tube.", True, sup="No"),
+         o("The tube counts each decay twice, so it reads high.", why="Each particle that enters makes one count. The count rate is lower because most of the radiation misses the tube.", sup="No"),
          o("Every decay produces one count in the tube.", why="Most of the radiation never reaches the tube.", sup="Yes"),
          o("Count rate and activity are both measured in Bq.", why="Count rate is counts per second, not Bq. They are different things.", sup="Yes")],
         "Activity is decays per second (Bq). A detector only records the radiation that reaches it, so its count rate is lower.", ["activity", "count rate"])
@@ -545,9 +549,9 @@ mcq("S56-15", "P7.16", 2, "A hospital worker uses a gamma source every day. What
 spot("S56-16", "P7.15", 2, "A student explains food irradiation.",
      ["Food is irradiated with gamma rays to kill bacteria.", "The food never touches the source.", "So the food becomes radioactive.", "So it must not be eaten."], 2,
      [o("So nothing in the food becomes radioactive.", True),
-      o("So only the bacteria become radioactive instead.", why="Nothing becomes radioactive, bacteria included. Gamma kills them by ionising their cells."),
-      o("So the bacteria absorb all the gamma instead.", why="The food absorbs some gamma too. Absorbing gamma doesn't make anything radioactive."),
-      o("So it becomes contaminated instead.", why="It never touched the source, so nothing radioactive got onto or into it: it isn't contaminated.")],
+      o("So only the bacteria become radioactive.", why="Nothing becomes radioactive, bacteria included. Gamma kills them by ionising their cells."),
+      o("So the bacteria absorb all the gamma.", why="The food absorbs some gamma too. Absorbing gamma doesn't make anything radioactive."),
+      o("So it becomes contaminated.", why="It never touched the source, so nothing radioactive got onto or into it: it isn't contaminated.")],
      "Irradiation doesn't make things radioactive. The food is safe to eat.", ["irradiation"], carried=[3])
 
 mcq("S56-17", "P7.16", 3, "A doctor gives a patient a gamma tracer and stays with them during the scan. During this one scan, who receives the larger dose, and why?",
@@ -703,11 +707,13 @@ mcq("S58-08", "P7.21", 3, "Why do neutrons need to be slowed down in a reactor?"
     "The moderator slows neutrons so U-235 nuclei can absorb them and split.", ["moderator", "fission"])
 
 typed("S58-09", "P7.21", 1, "What is the name of the part of a reactor that slows neutrons down?", "One word",
-      ["moderator", "the moderator", "graphite moderator", "water moderator", "heavy water moderator", "moderators", "moderator graphite", "moderator water"], ["control rods", "control rod", "shielding", "coolant", "graphite", "water"],
-      ["Moderator", "moderater", "modarator", "water moderator", "heavy water moderator", "moderator (graphite)"], ["control rods", "shielding", "coolant", "reactor", "graphite", "water"],
+      ["moderator", "moderators", "the moderator", "graphite moderator", "water moderator", "heavy water moderator", "moderator graphite", "moderator water"],
+      ["control rods", "control rod", "shielding", "coolant", "graphite", "water", "modulator", "modulators"],
+      ["Moderator", "moderater", "modarator", "moderators", "water moderator", "heavy water moderator", "moderator (graphite)"], ["control rods", "shielding", "coolant", "reactor", "graphite", "water", "modulator", "modulators", "modulater"],
       "The moderator slows neutrons down.", ["moderator"],
       rw={"control rods": "Control rods absorb neutrons; the moderator slows them.", "control rod": "Control rods absorb neutrons; the moderator slows them.", "shielding": "Shielding stops radiation escaping.",
-          "graphite": "That's what it is made of. Name the part: the moderator.", "water": "That's what it is made of. Name the part: the moderator."})
+          "graphite": "That's what it is made of. Name the part: the moderator.", "water": "That's what it is made of. Name the part: the moderator.",
+          "modulator": "A modulator is something else. The part that slows neutrons is the moderator.", "modulators": "A modulator is something else. The part that slows neutrons is the moderator."})
 
 typed("S58-10", "P7.21", 1, "Which part of a reactor absorbs neutrons to control the rate of fission?", "One or two words",
       ["control rods", "control rod", "boron rods", "boron control rods", "cadmium rods", "cadmium control rods", "boron steel rods", "boron rod", "cadmium rod",
@@ -765,10 +771,12 @@ cols("S59-01", "P7.23", 1, "Compare fission and fusion. Choose one answer in eac
      "Fission splits a large nucleus. Fusion joins small nuclei.", ["fission", "fusion"])
 
 typed("S59-02", "P7.23", 1, "What is the name for the joining of two small nuclei to make a larger nucleus?", "One word",
-      ["fusion", "nuclear fusion", "fusing", "nuclear fusing"], ["fission", "nuclear fission"],
-      ["Fusion", "nuclear fusion", "fuson", "fusing", "nuclear fusing"], ["fission", "decay", "joining", "bonding", "fussion"],
+      ["fusion", "nuclear fusion", "fusing", "nuclear fusing", "fusion reaction", "fusion reactions", "nuclear fusion reaction", "nuclear fusion reactions", "it is fusion"],
+      ["fission", "nuclear fission", "fission reaction", "nuclear fission reaction"],
+      ["Fusion", "nuclear fusion", "fuson", "fusing", "nuclear fusing", "fusion reaction", "fusion reactions", "nuclear fusion reaction", "it is fusion"], ["fission", "decay", "joining", "bonding", "fussion"],
       "Fusion: small nuclei join.", ["fusion"],
-      rw={"fission": "Fission is splitting. Joining is fusion, spelt with one s.", "nuclear fission": "Fission is splitting. Joining is fusion, spelt with one s."})
+      rw={"fission": "Fission is splitting. Joining is fusion, spelt with one s.", "nuclear fission": "Fission is splitting. Joining is fusion, spelt with one s.",
+          "fission reaction": "Fission is splitting. Joining is fusion, spelt with one s.", "nuclear fission reaction": "Fission is splitting. Joining is fusion, spelt with one s."})
 
 multi("S59-03", "P7.23", 2, "Which statements are true for nuclear fusion? Choose all that apply.",
       [o("Small nuclei join to make a larger nucleus.", True), o("It releases energy.", True), o("It needs very high temperature and pressure.", True),
@@ -780,7 +788,7 @@ spot("S59-04", "P7.23", 2, "A student describes fusion.",
      ["In fusion, two small atoms join together.", "This makes a heavier element.", "Some mass is lost, and energy is released."], 0,
      [o("In fusion, two small nuclei join together.", True),
       o("In fusion, two small molecules join together.", why="Molecules join by chemical bonds. In fusion it is the nuclei that join."),
-      o("In fusion, two small ions join together.", why="An ion is an atom that has gained or lost electrons. In fusion it is the nuclei that join."),
+      o("In fusion, two small cells join together.", why="Cells are living things, made of many atoms. In fusion it is the nuclei that join."),
       o("In fusion, two small elements join together.", why="An element is a substance, not a particle. In fusion it is the nuclei that join.")],
      "Nuclei fuse, not atoms: say 'nuclei' to get the mark.", ["fusion", "nucleus"])
 
@@ -801,20 +809,27 @@ twotier("S59-06", "P7.24", 2, "Two small nuclei fuse to make a larger nucleus.",
 
 typed("S59-07", "P7.24", 2, "In fusion, the products have slightly less mass than the nuclei that fused. What is released?", "One or two words",
       ["energy", "kinetic energy", "a lot of energy", "lots of energy", "large amount of energy", "a large amount of energy", "huge amount of energy",
-       "lots of kinetic energy", "nuclear energy", "energy and neutrons", "energy and a neutron", "some energy"],
-      ["neutrons", "electrons", "mass", "heat", "heat energy", "thermal energy"],
-      ["energy", "Energy", "enrgy", "kinetic energy", "a lot of energy", "lots of energy", "large amount of energy", "nuclear energy", "energy and neutrons"], ["electrons", "mass", "atoms", "carbon dioxide", "heat", "thermal energy"],
+       "lots of kinetic energy", "nuclear energy", "energy and neutrons", "energy and a neutron", "some energy",
+       "energy released", "energy is released", "energy was released", "energy given out", "energy is given out", "a lot of energy is released",
+       "heat energy", "thermal energy", "light and heat energy", "heat and light energy", "heat and light", "light and heat"],
+      ["neutrons", "electrons", "mass", "heat", "light"],
+      ["energy", "Energy", "enrgy", "kinetic energy", "a lot of energy", "lots of energy", "large amount of energy", "nuclear energy", "energy and neutrons",
+       "energy released", "energy is released", "heat energy", "thermal energy", "light and heat energy"], ["electrons", "mass", "atoms", "carbon dioxide", "heat", "neutrons"],
       "The 'lost' mass is released as energy.", ["fusion", "energy"],
       rw={"heat": "Say energy. Heat is only where some of it ends up, and the exam does not credit heat on its own.",
-          "heat energy": "Say energy. Heat is only where some of it ends up, and the exam does not credit heat on its own.",
-          "thermal energy": "Say energy. It is released as kinetic energy of the products and only later heats things up."})
+          "light": "Say energy. Light is only one form some of it takes.",
+          "neutrons": "Some fusion reactions do release a neutron, but the 'lost' mass becomes energy.",
+          "electrons": "No electrons are released. The 'lost' mass becomes energy.", "mass": "The mass is what is 'lost'. It is released as energy."})
 
 typed("S59-08", "P7.25", 1, "Which nuclear process is the energy source of stars?", "One word",
-      ["fusion", "nuclear fusion", "hydrogen fusion", "fusion of hydrogen", "fusion of hydrogen nuclei", "nuclear fusion of hydrogen", "fusion of hydrogen into helium"],
-      ["fission", "burning", "combustion"],
-      ["Fusion", "nuclear fusion", "fuson", "fusion of hydrogen", "fusion of hydrogen nuclei"], ["fission", "burning", "combustion", "gravity", "fussion"],
+      ["fusion", "nuclear fusion", "hydrogen fusion", "fusion of hydrogen", "fusion of hydrogen nuclei", "nuclear fusion of hydrogen", "fusion of hydrogen into helium",
+       "fusion reaction", "fusion reactions", "nuclear fusion reaction", "nuclear fusion reactions", "it is fusion"],
+      ["fission", "burning", "combustion", "fission reaction", "nuclear fission"],
+      ["Fusion", "nuclear fusion", "fuson", "fusion of hydrogen", "fusion of hydrogen nuclei", "fusion reaction", "fusion reactions", "nuclear fusion reactions", "it is fusion"], ["fission", "burning", "combustion", "gravity", "fussion"],
       "Stars are powered by fusion.", ["fusion", "star"],
-      rw={"fission": "Fission splits heavy nuclei. Stars join light ones: fusion, spelt with one s.", "burning": "Burning is chemical. Stars are powered by nuclear fusion.", "combustion": "Combustion is chemical. Stars are powered by nuclear fusion."})
+      rw={"fission": "Fission splits heavy nuclei. Stars join light ones: fusion, spelt with one s.",
+          "fission reaction": "Fission splits heavy nuclei. Stars join light ones: fusion, spelt with one s.",
+          "nuclear fission": "Fission splits heavy nuclei. Stars join light ones: fusion, spelt with one s.", "burning": "Burning is chemical. Stars are powered by nuclear fusion.", "combustion": "Combustion is chemical. Stars are powered by nuclear fusion."})
 
 cols("S59-09", "P7.25", 2, "In a star like the Sun, fusion joins one kind of nucleus to make another. Choose one answer in each column.",
      [("Joins nuclei of", [o("Hydrogen", True), o("Uranium", why="Uranium nuclei split in fission."), o("Iron", why="Iron can't be fused to release energy."), o("Oxygen", why="The Sun fuses hydrogen.")]),
@@ -822,7 +837,7 @@ cols("S59-09", "P7.25", 2, "In a star like the Sun, fusion joins one kind of nuc
      "The Sun fuses hydrogen nuclei into helium.", ["fusion", "hydrogen", "helium"])
 
 mcq("S59-10", "P7.25", 2, "Why is fusion not yet used to generate electricity on Earth?",
-    [o("The conditions it needs are hard to reach.", True), o("Fusion releases too little energy to be useful.", why="Fusion releases a huge amount of energy. The problem is reaching and holding the conditions it needs."),
+    [o("The temperature and pressure it needs are hard to reach.", True), o("Fusion only happens inside stars, never on Earth.", why="Fusion has been done on Earth in experiments. The problem is reaching and holding the temperature and pressure it needs."),
      o("The hydrogen fuel it needs cannot be found on Earth.", why="Hydrogen isotopes are found in water."), o("It needs uranium, and uranium is too rare on Earth.", why="Fusion uses light nuclei, not uranium.")],
     "Fusion needs extreme temperatures and pressures that are very hard to reach and contain.", ["fusion"])
 
@@ -838,9 +853,9 @@ mcq("S59-12", "P7.26", 3, "What does a very high temperature do in fusion?",
 
 spot("S59-13", "P7.26", 2, "A student explains why fusion is difficult.",
      ["Hydrogen nuclei are positively charged.", "Like charges attract each other.", "So nuclei need a lot of kinetic energy to get close enough to fuse."], 1,
-     [o("Like charges repel each other.", True),
-      o("Unlike charges push each other away.", why="Unlike charges attract. It is like charges (both positive here) that push each other away."),
-      o("Like charges repel each other only when hot.", why="Like charges repel at any temperature. Heating just gives the nuclei enough energy to get close despite the repulsion."),
+     [o("Like charges push each other apart.", True),
+      o("Opposite charges repel each other.", why="Opposite charges attract. It is like charges (both positive here) that repel each other."),
+      o("Like charges only repel when they are hot.", why="Like charges repel at any temperature. Heating just gives the nuclei enough energy to get close despite the repulsion."),
       o("Like charges cancel each other out.", why="Charges don't cancel out. Two positive nuclei push each other apart.")],
      "Positive nuclei repel, so they need high kinetic energy (high temperature) to get close.", ["repulsion", "fusion"])
 
@@ -941,16 +956,20 @@ mcq("S57-17", "P7.18", 2, "Why does fission make the reactor core hot?",
      o("The control rods rub against the fuel rods.", why="Control rods don't rub on the fuel. They absorb neutrons."), o("Gamma rays are a kind of heat that spreads out.", why="Gamma rays are electromagnetic waves, not heat, and carry only a small part of the energy.")],
     "The fission products move fast. As they collide with nearby atoms, their kinetic energy becomes thermal energy.", ["fission", "kinetic energy"])
 
+# Different splits from S53-09's, so one doesn't hand a student the other's numbers (each balances: mass 236, atomic 92)
+FISS2 = [(90, 38, "Sr", 143, 54, "Xe"), (146, 57, "La", 87, 35, "Br"), (100, 40, "Zr", 134, 52, "Te"), (95, 39, "Y", 139, 53, "I")]
 numeric("S57-18", "P7.19", 3, "[[235|92|U]] absorbs a neutron and splits into [[{A1}|{Z1}|{X1}]], one other nucleus and {k} neutrons. What is the mass number of the other nucleus?", "",
-        [{"A1": a1, "Z1": z1, "X1": x1, "k": 236 - a1 - a2, "answer": a2} for a1, z1, x1, a2, z2, x2 in FISS],
+        [{"A1": a1, "Z1": z1, "X1": x1, "k": 236 - a1 - a2, "answer": a2} for a1, z1, x1, a2, z2, x2 in FISS2],
         "Mass numbers: 235 + 1 = 236. Take off the first nucleus and the neutrons: what's left is the other nucleus.", ["fission", "daughter nuclei"],
         wrong_from=["235-A1-k", "236-A1"])
 
 typed("S57-19", "P7.19", 1, "When uranium-235 splits, two daughter nuclei are made. Which particles are also released?", "One word",
       ["neutrons", "neutron", "2 or 3 neutrons", "two or three neutrons", "free neutrons", "2 neutrons", "3 neutrons", "two neutrons", "three neutrons",
-       "2 3 neutrons", "fast neutrons", "neutrons and gamma rays", "neutrons and gamma"],
+       "2 3 neutrons", "fast neutrons", "neutrons and gamma rays", "neutrons and gamma",
+       "neutrons released", "neutrons are released", "more neutrons", "extra neutrons", "some neutrons", "a few neutrons"],
       ["protons", "proton", "electrons", "electron", "alpha particles", "gamma", "gamma rays", "photons"],
-      ["neutrons", "Neutrons", "2 or 3 neutrons", "nuetrons", "2 neutrons", "three neutrons", "two neutrons", "3 neutrons", "2-3 neutrons"],
+      ["neutrons", "Neutrons", "2 or 3 neutrons", "nuetrons", "2 neutrons", "three neutrons", "two neutrons", "3 neutrons", "2-3 neutrons",
+       "neutrons released", "neutrons are released", "more neutrons", "extra neutrons"],
       ["protons", "electrons", "alpha particles", "photons", "gamma", "gamma rays"],
       "Fission releases 2 or 3 neutrons, which can cause more fissions.", ["fission", "neutron"],
       rw={"protons": "The protons stay in the daughter nuclei. Fission releases neutrons.", "electrons": "Electrons are not released by fission. Neutrons are.",

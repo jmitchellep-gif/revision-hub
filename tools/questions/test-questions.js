@@ -35,7 +35,7 @@ for (const f of files) {
         !M.markTyped(it, w).ok ? pass++ : bad(it.id, `"${w}" (a different physics word) marked right`);
       }
       // no accepted answer may sit within slip range of a rejected one
-      for (const a of it.accept) for (const r of it.reject || []) {
+      for (const a of it.accept) for (const r of (it.reject || []).filter(r => !M.NOT_A_SLIP.includes(M.normText(r)))) {   // known real words are never slips
         const fake = { accept: [a], reject: [] };
         if (M.markTyped(fake, r).ok) bad(it.id, `reject "${r}" is within a slip of accept "${a}"`);
       }
@@ -166,12 +166,13 @@ for (const f of files) {
       const okLen = c.length === want;
       const okFam = new Set(fam).size === fam.length;
       const okSpec = specs.every(s => c.some(q => q.item.spec === s));
-      okLen && okFam && okSpec ? pass++ : bad("buildCheck " + star, `len ${c.length} fam ${okFam} spec ${okSpec}`);
+      const okWith = c.every(q => (q.item.not_with || []).every(n => !fam.includes(n)));   // no item beside one whose answer it shows
+      okLen && okFam && okSpec && okWith ? pass++ : bad("buildCheck " + star, `len ${c.length} fam ${okFam} spec ${okSpec} not_with ${okWith}`);
     }
   }
 }
 // engine checks
-[["1600", 1600], ["1,600", 1600], ["1.6 × 10^3", 1600], ["1.6x10³", 1600], ["1.6e3", 1600], ["0.45", 0.45], ["abc", NaN]]
+[["–1", -1], ["- 1", -1], ["1600", 1600], ["1,600", 1600], ["1.6 × 10^3", 1600], ["1.6x10³", 1600], ["1.6e3", 1600], ["0.45", 0.45], ["abc", NaN]]
   .forEach(([s, n]) => (Object.is(M.parseNumber(s), n) || M.parseNumber(s) === n) ? pass++ : bad("parseNumber", s));
 M.shouldStop([false, false]) && !M.shouldStop([true, false]) && !M.shouldStop([false, false, true]) ? pass++ : bad("shouldStop", "");
 console.log(`${pass} checks passed, ${fail} failed`);

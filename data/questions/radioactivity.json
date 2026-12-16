@@ -1167,9 +1167,9 @@
       "why": "That takes away the electrons as well as the protons. Electrons are not in the nucleus and are not counted in the mass number, so take away the 27 protons only."
      },
      {
-      "t": "Neutrons = mass number ÷ atomic number",
+      "t": "Neutrons = mass number",
       "ok": false,
-      "why": "The mass number is protons + neutrons added together, so take the protons away. Dividing gives 2.2, not a number of particles."
+      "why": "The mass number counts protons and neutrons together, so 59 is too many. Take the 27 protons away."
      },
      {
       "t": "Neutrons = mass number ÷ 2",
@@ -1317,24 +1317,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Neutrons = 23 − 11",
+      "t": "Neutrons = 12",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Neutrons = 23 ÷ 11",
+      "t": "Neutrons = 11",
       "ok": false,
-      "why": "Dividing gives about 2, not a number of particles. The mass number counts protons and neutrons together, so take the 11 protons away."
+      "why": "11 is the atomic number: the number of protons. The neutrons are the rest of the mass number: 23 − 11 = 12."
      },
      {
-      "t": "Neutrons = 23 − 11 − 11",
+      "t": "Neutrons = 34",
       "ok": false,
-      "why": "Electrons are not counted in the mass number, so only take away the 11 protons."
+      "why": "That is 23 + 11. The mass number already includes the 11 protons, so take them away: 23 − 11 = 12."
      },
      {
-      "t": "Neutrons = 23 ÷ 2",
+      "t": "Neutrons = 1",
       "ok": false,
-      "why": "Protons and neutrons are not always equal in number. Take the 11 protons away from 23."
+      "why": "That is 23 − 11 − 11, taking the electrons away too. Electrons are not in the nucleus, so the mass number doesn't count them: 23 − 11 = 12."
      }
     ]
    },
@@ -1788,7 +1788,13 @@
     "two more neutrons",
     "extra neutrons",
     "2 extra neutrons",
-    "two extra neutrons"
+    "two extra neutrons",
+    "it has more neutrons",
+    "has more neutrons",
+    "it has 2 more neutrons",
+    "it has two more neutrons",
+    "carbon 14 has more neutrons",
+    "carbon 14 has 2 more neutrons"
    ],
    "reject": [
     "proton",
@@ -1806,7 +1812,11 @@
      "neutrons.",
      "2 extra neutrons",
      "two extra neutrons",
-     "extra neutrons"
+     "extra neutrons",
+     "it has more neutrons",
+     "has more neutrons",
+     "it has 2 more neutrons",
+     "carbon-14 has more neutrons"
     ],
     "wrong": [
      "protons",
@@ -1949,7 +1959,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "They both have 92 protons.",
+      "t": "Their atomic numbers are the same.",
       "ok": true,
       "why": "",
       "sup": "Yes"
@@ -1992,7 +2002,7 @@
    "type": "multi",
    "pick": "all",
    "level": 2,
-   "stem": "Every nucleus here is shown as X instead of its element symbol. Which of these nuclei are isotopes of [[{A}|{Z}|X]]?",
+   "stem": "Every nucleus here is shown as X instead of its element symbol. Which of these nuclei are isotopes of [[{A}|{Z}|X]]? Choose all that apply.",
    "options": [
     {
      "t": "[[{A1}|{Z1}|X]]",
@@ -2771,9 +2781,9 @@
       "why": "Light nuclei such as carbon-14 decay too. What matters is that the nucleus is unstable."
      },
      {
-      "t": "Radioactive decay happens in ionised atoms.",
+      "t": "Radioactive decay happens in uncharged nuclei.",
       "ok": false,
-      "why": "Ions have gained or lost electrons, which doesn't affect the nucleus. Decay happens in nuclei that are unstable."
+      "why": "Every nucleus is positively charged, as it contains protons. What matters is that the nucleus is unstable."
      },
      {
       "t": "Radioactive decay happens in old nuclei.",
@@ -4238,9 +4248,9 @@
       "why": ""
      },
      {
-      "t": "Beta is the most ionising of the three.",
+      "t": "Alpha is the least ionising of the three.",
       "ok": false,
-      "why": "Alpha is the most ionising, then beta. Gamma is the least ionising of the three."
+      "why": "Alpha is the most ionising: it ionises so strongly that paper stops it. Gamma is the least ionising of the three."
      },
      {
       "t": "Gamma is the least penetrating of the three.",
@@ -4546,9 +4556,10 @@
    "lines": [
     "With 5 mm aluminium: 31 counts per minute.",
     "With 2 cm lead: 30 counts per minute.",
+    "No reading was taken with paper, so alpha can't be ruled out.",
     "Lead made no difference, so the source emits gamma."
    ],
-   "wrong": 2,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -6154,6 +6165,10 @@
      "Y": "Ca"
     }
    ],
+   "not_with": [
+    "S53-08",
+    "S53-13"
+   ],
    "use": [
     "check",
     "fix"
@@ -6269,6 +6284,11 @@
    "level": 1,
    "stem": "Complete the symbol for an alpha particle.",
    "symbol": "α",
+   "not_with": [
+    "S53-08",
+    "S53-12",
+    "S53-18"
+   ],
    "variants": [
     {
      "answer": {
@@ -6307,6 +6327,11 @@
    "level": 2,
    "stem": "Complete the symbol for a beta particle.",
    "symbol": "β",
+   "not_with": [
+    "S53-08",
+    "S53-11",
+    "S53-13"
+   ],
    "variants": [
     {
      "answer": {
@@ -6345,6 +6370,10 @@
    "level": 1,
    "stem": "Complete the symbol for a neutron.",
    "symbol": "n",
+   "not_with": [
+    "S53-09",
+    "S53-20"
+   ],
    "variants": [
     {
      "answer": {
@@ -6541,39 +6570,44 @@
    "lines": [
     "Mass numbers: 60 = 60 + ?",
     "? = 0",
-    "Atomic numbers: 27 = 28 + ?",
-    "? = 28 − 27 = +1"
+    "Atomic numbers: 27 + ? = 28",
+    "? = 28 − 27",
+    "= +1"
    ],
-   "wrong": 3,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "? = 27 − 28 = −1",
+      "t": "Atomic numbers: 27 = 28 + ?",
       "ok": true,
       "why": ""
      },
      {
-      "t": "? = 28 − 27 = −1",
+      "t": "Atomic numbers: 27 = 28 − ?",
       "ok": false,
-      "why": "−1 is the right answer, but 28 − 27 is +1. Rearranging 27 = 28 + ? gives ? = 27 − 28."
+      "why": "Everything on the right of the arrow is added together: 27 = 28 + ?. The particle's atomic number can be negative."
      },
      {
-      "t": "? = 27 − 28 = +1",
+      "t": "Atomic numbers: 60 = 28 + ?",
       "ok": false,
-      "why": "27 − 28 is the right working, but the answer is negative: 27 − 28 = −1."
+      "why": "60 is the mass number. On the left the atomic number is 27, so 27 = 28 + ?."
      },
      {
-      "t": "? = 28 + 27 = 55",
+      "t": "Atomic numbers: 27 + 28 = ?",
       "ok": false,
-      "why": "Moving 28 to the other side changes its sign: ? = 27 − 28 = −1. Nothing given out in decay has an atomic number of 55."
+      "why": "The particle is on the right, with the new nucleus, so 27 = 28 + ?. That gives ? = 27 − 28 = −1."
      }
     ]
    },
-   "feedback": "Rearrange 27 = 28 + ? to get ? = 27 − 28 = −1. Mass number 0 and atomic number −1: a beta particle, [[0|−1|β]].",
+   "feedback": "? is on the right of the arrow with the new nucleus, so 27 = 28 + ? and ? = 27 − 28 = −1. Mass number 0 and atomic number −1: a beta particle, [[0|−1|β]].",
    "key_terms": [
     "beta particle",
     "balance"
+   ],
+   "carried": [
+    3,
+    4
    ],
    "source": "original"
   },
@@ -6837,13 +6871,13 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Radiation spreads out, so only some enters the tube.",
+      "t": "Only some of the radiation enters the tube.",
       "ok": true,
       "why": "",
       "sup": "No"
      },
      {
-      "t": "The tube counts each decay twice.",
+      "t": "The tube counts each decay twice, so it reads high.",
       "ok": false,
       "why": "Each particle that enters makes one count. The count rate is lower because most of the radiation misses the tube.",
       "sup": "No"
@@ -7095,7 +7129,7 @@
    "spec": "P7.9",
    "type": "typed",
    "level": 2,
-   "stem": "What do a Geiger-Müller tube and counter measure?",
+   "stem": "A Geiger-Müller tube is connected to a counter. What quantity does the counter show?",
    "answer_hint": "Two words",
    "accept": [
     "count rate",
@@ -7114,7 +7148,11 @@
    "reject": [
     "activity",
     "half life",
-    "dose"
+    "dose",
+    "ionising radiation",
+    "radiation",
+    "amount of radiation",
+    "ionizing radiation"
    ],
    "tests": {
     "right": [
@@ -7129,7 +7167,10 @@
      "activity",
      "half-life",
      "dose",
-     "energy"
+     "energy",
+     "ionising radiation",
+     "radiation",
+     "amount of radiation"
     ]
    },
    "feedback": "A Geiger-Müller tube and counter measure the count rate: the radiation that reaches the tube each second or minute.",
@@ -7140,7 +7181,11 @@
    "reject_why": {
     "activity": "Activity is decays per second in the source. The tube only counts what reaches it: the count rate.",
     "half life": "Half-life is worked out from count rates over time.",
-    "dose": "A film badge records dose. The tube gives a count rate."
+    "dose": "A film badge records dose. The tube gives a count rate.",
+    "ionising radiation": "It detects ionising radiation. The quantity the counter gives is the count rate.",
+    "ionizing radiation": "It detects ionising radiation. The quantity the counter gives is the count rate.",
+    "radiation": "It detects radiation. The quantity the counter gives is the count rate.",
+    "amount of radiation": "Too vague for the mark. The quantity the counter gives is the count rate."
    },
    "use": [
     "check",
@@ -7253,19 +7298,19 @@
       "why": ""
      },
      {
-      "t": "A Geiger-Müller detector can detect beta and gamma only.",
+      "t": "A Geiger-Müller detector can detect alpha, beta and radio waves.",
       "ok": false,
-      "why": "Alpha is detected too. It is the most ionising, so the detector counts it easily, as long as the source is close."
+      "why": "Radio waves are not ionising, so the detector doesn't count them. It detects alpha, beta and gamma."
      },
      {
-      "t": "A Geiger-Müller detector can detect alpha and gamma only.",
+      "t": "A Geiger-Müller detector can detect alpha, beta and microwaves.",
       "ok": false,
-      "why": "Beta is detected too. A Geiger-Müller detector detects all three ionising radiations."
+      "why": "Microwaves are not ionising, so the detector doesn't count them. It detects alpha, beta and gamma."
      },
      {
-      "t": "A Geiger-Müller detector can detect alpha and beta only.",
+      "t": "A Geiger-Müller detector can detect alpha, beta and infrared.",
       "ok": false,
-      "why": "Gamma is detected too. It is less ionising than alpha or beta, but the detector still counts it."
+      "why": "Infrared is not ionising, so the detector doesn't count it. It detects alpha, beta and gamma."
      }
     ]
    },
@@ -8133,7 +8178,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "It depends on the local rocks.",
+      "t": "Each area's rocks give off different radon.",
       "ok": true,
       "why": "",
       "sup": "No"
@@ -8252,6 +8297,9 @@
     "radon from rocks",
     "radon from the ground",
     "radon from soil",
+    "radon gas from rocks",
+    "radon gas from the ground",
+    "radon gas from soil",
     "uranium",
     "uranium in rocks",
     "earth",
@@ -8283,6 +8331,8 @@
      "radioactive rocks",
      "granite rocks",
      "radon from rocks",
+     "radon gas from rocks",
+     "radon gas from the ground",
      "uranium",
      "the Earth",
      "space",
@@ -8382,17 +8432,17 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Medical X-rays and CT scans",
+      "t": "X-rays from hospitals",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Microwave background from space",
+      "t": "Microwaves from space",
       "ok": false,
       "why": "The microwave background is not ionising. The ionising radiation from space is cosmic rays."
      },
      {
-      "t": "Visible light from the Sun",
+      "t": "Light from the Sun",
       "ok": false,
       "why": "Visible light is not ionising."
      },
@@ -8403,7 +8453,7 @@
      }
     ]
    },
-   "feedback": "Background radiation is ionising radiation. Mobile phone radio waves are not ionising, so they are not part of it.",
+   "feedback": "Background radiation is ionising radiation. Mobile phone radio waves are not ionising, so they are not part of it. Medical X-rays from hospitals are a man-made part of background.",
    "key_terms": [
     "background radiation",
     "ionising"
@@ -8498,9 +8548,9 @@
       "why": "The count took 5 minutes, not 60 seconds. Divide by the 5 minutes."
      },
      {
-      "t": "Background count rate = 95 − 5",
+      "t": "Background count rate = 5 ÷ 95",
       "ok": false,
-      "why": "Taking the time away doesn't give a rate. Count rate = count ÷ time: 95 ÷ 5."
+      "why": "That is upside down. Count rate = count ÷ time: 95 ÷ 5."
      }
     ]
    },
@@ -8721,7 +8771,7 @@
    "type": "multi",
    "pick": "all",
    "level": 2,
-   "stem": "Which statements are true as time passes for a radioactive source?",
+   "stem": "Which statements are true as time passes for a radioactive source? Choose all that apply.",
    "options": [
     {
      "t": "The number of undecayed nuclei goes down.",
@@ -10488,19 +10538,19 @@
       "why": ""
      },
      {
-      "t": "After 2 hours the reading = 460 ÷ 2 − 30",
+      "t": "After 2 hours the reading = 460 ÷ 2 − 30 + 30",
       "ok": false,
-      "why": "The counter still picks up the background, so the reading must include it. Take the 30 off before halving, then add it back."
+      "why": "Taking 30 off and adding it straight back changes nothing: this still halves the background. Take the 30 off before halving, then add it back."
      },
      {
       "t": "After 2 hours the reading = (460 − 30) ÷ 2",
       "ok": false,
-      "why": "That is the source's part only. The counter still picks up the background, so add the 30 back on."
+      "why": "That is the source's part only (215). The counter still picks up the background, so add the 30 back on."
      },
      {
-      "t": "After 2 hours the reading = 460 − 30 ÷ 2 + 30",
+      "t": "After 2 hours the reading = (460 + 30) ÷ 2 − 30",
       "ok": false,
-      "why": "Without brackets only the 30 is halved: 460 − 15 + 30. Put brackets round 460 − 30 so the source's part is what halves."
+      "why": "The background is already in the 460, so take it off before halving, not add it: (460 − 30) ÷ 2 + 30 = 245."
      }
     ]
    },
@@ -10542,9 +10592,9 @@
       "why": "Halve once for each half-life. Dividing by the number of half-lives isn't halving."
      },
      {
-      "t": "Activity = 640 ÷ (2 × 2 × 2 × 2)",
+      "t": "Activity = 640 ÷ (2 × 6)",
       "ok": false,
-      "why": "Count the half-lives, not the times 0, 2, 4 and 6 hours. 6 hours is 3 half-lives, so halve three times."
+      "why": "6 is the time in hours, not the number of half-lives. 6 hours is 3 half-lives, so halve three times: ÷ (2 × 2 × 2)."
      },
      {
       "t": "Activity = 640 ÷ (2 + 2 + 2)",
@@ -12086,17 +12136,17 @@
       "why": ""
      },
      {
-      "t": "So only the bacteria become radioactive instead.",
+      "t": "So only the bacteria become radioactive.",
       "ok": false,
       "why": "Nothing becomes radioactive, bacteria included. Gamma kills them by ionising their cells."
      },
      {
-      "t": "So the bacteria absorb all the gamma instead.",
+      "t": "So the bacteria absorb all the gamma.",
       "ok": false,
       "why": "The food absorbs some gamma too. Absorbing gamma doesn't make anything radioactive."
      },
      {
-      "t": "So it becomes contaminated instead.",
+      "t": "So it becomes contaminated.",
       "ok": false,
       "why": "It never touched the source, so nothing radioactive got onto or into it: it isn't contaminated."
      }
@@ -12361,17 +12411,17 @@
    "stem": "Why is contamination usually more dangerous than irradiation?",
    "options": [
     {
-     "t": "You cannot move away from the source.",
+     "t": "The source is on or in you, so you can't get away.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Contamination uses stronger radiation.",
+     "t": "Contamination uses stronger types of radiation.",
      "ok": false,
      "why": "The radiation can be the same. The source just goes wherever you go."
     },
     {
-     "t": "Irradiation cannot reach inside you.",
+     "t": "Irradiation cannot reach the organs inside you.",
      "ok": false,
      "why": "Gamma from outside can reach deep inside. The difference is that you can move away from it."
     },
@@ -12504,7 +12554,7 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "An irradiated object does not become radioactive at all.",
+      "t": "An irradiated object does not become radioactive.",
       "ok": true,
       "why": ""
      },
@@ -12967,9 +13017,9 @@
       "sup": "Sample Y"
      },
      {
-      "t": "A shorter half-life means it decays more slowly.",
+      "t": "A shorter half-life keeps the activity high for longer.",
       "ok": false,
-      "why": "A shorter half-life means it decays faster.",
+      "why": "A shorter half-life means the activity falls faster.",
       "sup": "Sample X"
      },
      {
@@ -13272,9 +13322,9 @@
       "why": "Temperature doesn't change radioactive decay."
      },
      {
-      "t": "So it gets more radioactive as time goes on.",
+      "t": "So it stays radioactive for thousands of years, then stops.",
       "ok": false,
-      "why": "Activity always falls. With a long half-life it just falls slowly."
+      "why": "It never just stops. Each half-life halves the activity, so it keeps falling slowly for many half-lives."
      }
     ]
    },
@@ -14955,32 +15005,32 @@
    },
    "variants": [
     {
-     "A1": 141,
-     "Z1": 56,
-     "X1": "Ba",
+     "A1": 90,
+     "Z1": 38,
+     "X1": "Sr",
      "k": 3,
-     "answer": 92
+     "answer": 143
     },
     {
-     "A1": 140,
-     "Z1": 54,
-     "X1": "Xe",
+     "A1": 146,
+     "Z1": 57,
+     "X1": "La",
+     "k": 3,
+     "answer": 87
+    },
+    {
+     "A1": 100,
+     "Z1": 40,
+     "X1": "Zr",
      "k": 2,
-     "answer": 94
+     "answer": 134
     },
     {
-     "A1": 137,
-     "Z1": 55,
-     "X1": "Cs",
-     "k": 3,
-     "answer": 96
-    },
-    {
-     "A1": 144,
-     "Z1": 56,
-     "X1": "Ba",
-     "k": 3,
-     "answer": 89
+     "A1": 95,
+     "Z1": 39,
+     "X1": "Y",
+     "k": 2,
+     "answer": 139
     }
    ],
    "feedback": "Mass numbers: 235 + 1 = 236. Take off the first nucleus and the neutrons: what's left is the other nucleus.",
@@ -15021,7 +15071,13 @@
     "2 3 neutrons",
     "fast neutrons",
     "neutrons and gamma rays",
-    "neutrons and gamma"
+    "neutrons and gamma",
+    "neutrons released",
+    "neutrons are released",
+    "more neutrons",
+    "extra neutrons",
+    "some neutrons",
+    "a few neutrons"
    ],
    "reject": [
     "protons",
@@ -15043,7 +15099,11 @@
      "three neutrons",
      "two neutrons",
      "3 neutrons",
-     "2-3 neutrons"
+     "2-3 neutrons",
+     "neutrons released",
+     "neutrons are released",
+     "more neutrons",
+     "extra neutrons"
     ],
     "wrong": [
      "protons",
@@ -15450,14 +15510,14 @@
       "why": "Their speed doesn't matter. The daughter nuclei are unstable, so they stay radioactive and decay later."
      },
      {
-      "t": "The daughter nuclei are stable, because they are smaller than uranium.",
+      "t": "The daughter nuclei are radioactive, but all decay within a second.",
       "ok": false,
-      "why": "Smaller doesn't mean stable. These daughter nuclei are unstable, so they give out radiation as they decay."
+      "why": "Some decay quickly, but many have long half-lives. That is why used fuel stays dangerous for many years."
      },
      {
-      "t": "The daughter nuclei are stable, because the energy has already been released.",
+      "t": "The daughter nuclei are radioactive, because they are made of uranium.",
       "ok": false,
-      "why": "Releasing the fission energy doesn't make the products stable. The daughter nuclei are unstable and decay later."
+      "why": "They are new, smaller nuclei of other elements, not uranium. They are radioactive because they are unstable."
      }
     ]
    },
@@ -16403,11 +16463,11 @@
    "answer_hint": "One word",
    "accept": [
     "moderator",
+    "moderators",
     "the moderator",
     "graphite moderator",
     "water moderator",
     "heavy water moderator",
-    "moderators",
     "moderator graphite",
     "moderator water"
    ],
@@ -16417,13 +16477,16 @@
     "shielding",
     "coolant",
     "graphite",
-    "water"
+    "water",
+    "modulator",
+    "modulators"
    ],
    "tests": {
     "right": [
      "Moderator",
      "moderater",
      "modarator",
+     "moderators",
      "water moderator",
      "heavy water moderator",
      "moderator (graphite)"
@@ -16434,7 +16497,10 @@
      "coolant",
      "reactor",
      "graphite",
-     "water"
+     "water",
+     "modulator",
+     "modulators",
+     "modulater"
     ]
    },
    "feedback": "The moderator slows neutrons down.",
@@ -16446,7 +16512,9 @@
     "control rod": "Control rods absorb neutrons; the moderator slows them.",
     "shielding": "Shielding stops radiation escaping.",
     "graphite": "That's what it is made of. Name the part: the moderator.",
-    "water": "That's what it is made of. Name the part: the moderator."
+    "water": "That's what it is made of. Name the part: the moderator.",
+    "modulator": "A modulator is something else. The part that slows neutrons is the moderator.",
+    "modulators": "A modulator is something else. The part that slows neutrons is the moderator."
    },
    "use": [
     "check",
@@ -17126,14 +17194,14 @@
    "stem": "What would happen if all the control rods were removed?",
    "options": [
     {
-     "t": "The fission rate would rise out of control.",
+     "t": "More neutrons would go on to cause fission.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Fission would slow down and stop.",
+     "t": "The neutrons would all escape from the core.",
      "ok": false,
-     "why": "Without rods, fewer neutrons are absorbed, so more cause fission, not fewer."
+     "why": "Most neutrons stay in the core. Without rods to absorb the spare ones, more are absorbed by U-235 and cause fission."
     },
     {
      "t": "The neutrons would slow down more.",
@@ -17365,9 +17433,9 @@
       "why": "More U-235 means more fissions, not fewer."
      },
      {
-      "t": "So more moderator is lowered into the core.",
+      "t": "So the coolant is pumped round more slowly.",
       "ok": false,
-      "why": "The moderator slows neutrons so U-235 absorbs them, which helps fission. Control rods are what absorb neutrons."
+      "why": "Slower coolant carries less heat away, so the core gets hotter. Lowering the control rods is what reduces the fissions."
      },
      {
       "t": "So the control rods are pulled out halfway.",
@@ -17683,9 +17751,9 @@
      "why": "Air stops alpha, but gamma rays and neutrons travel a long way through air."
     },
     {
-     "t": "People nearby would become radioactive.",
+     "t": "People nearby would be harmed only if they touched it.",
      "ok": false,
-     "why": "Radiation from outside doesn't make people radioactive. They would get a dangerous dose."
+     "why": "Gamma rays and neutrons travel through air and the core's walls, so people nearby get a dose without touching anything."
     }
    ],
    "feedback": "Shielding protects people outside by absorbing the radiation that escapes the core.",
@@ -17859,11 +17927,18 @@
     "fusion",
     "nuclear fusion",
     "fusing",
-    "nuclear fusing"
+    "nuclear fusing",
+    "fusion reaction",
+    "fusion reactions",
+    "nuclear fusion reaction",
+    "nuclear fusion reactions",
+    "it is fusion"
    ],
    "reject": [
     "fission",
-    "nuclear fission"
+    "nuclear fission",
+    "fission reaction",
+    "nuclear fission reaction"
    ],
    "tests": {
     "right": [
@@ -17871,7 +17946,11 @@
      "nuclear fusion",
      "fuson",
      "fusing",
-     "nuclear fusing"
+     "nuclear fusing",
+     "fusion reaction",
+     "fusion reactions",
+     "nuclear fusion reaction",
+     "it is fusion"
     ],
     "wrong": [
      "fission",
@@ -17887,7 +17966,9 @@
    ],
    "reject_why": {
     "fission": "Fission is splitting. Joining is fusion, spelt with one s.",
-    "nuclear fission": "Fission is splitting. Joining is fusion, spelt with one s."
+    "nuclear fission": "Fission is splitting. Joining is fusion, spelt with one s.",
+    "fission reaction": "Fission is splitting. Joining is fusion, spelt with one s.",
+    "nuclear fission reaction": "Fission is splitting. Joining is fusion, spelt with one s."
    },
    "use": [
     "check",
@@ -17973,9 +18054,9 @@
       "why": "Molecules join by chemical bonds. In fusion it is the nuclei that join."
      },
      {
-      "t": "In fusion, two small ions join together.",
+      "t": "In fusion, two small cells join together.",
       "ok": false,
-      "why": "An ion is an atom that has gained or lost electrons. In fusion it is the nuclei that join."
+      "why": "Cells are living things, made of many atoms. In fusion it is the nuclei that join."
      },
      {
       "t": "In fusion, two small elements join together.",
@@ -18498,9 +18579,9 @@
       "why": ""
      },
      {
-      "t": "Fusion joins two large nuclei together.",
+      "t": "Fusion splits small nuclei into neutrons.",
       "ok": false,
-      "why": "Fusion joins small nuclei, such as hydrogen. Large nuclei split in fission."
+      "why": "Fusion doesn't split anything. Small nuclei, such as hydrogen, join to make a larger one."
      },
      {
       "t": "Fusion splits large nuclei apart.",
@@ -18648,15 +18729,26 @@
     "nuclear energy",
     "energy and neutrons",
     "energy and a neutron",
-    "some energy"
+    "some energy",
+    "energy released",
+    "energy is released",
+    "energy was released",
+    "energy given out",
+    "energy is given out",
+    "a lot of energy is released",
+    "heat energy",
+    "thermal energy",
+    "light and heat energy",
+    "heat and light energy",
+    "heat and light",
+    "light and heat"
    ],
    "reject": [
     "neutrons",
     "electrons",
     "mass",
     "heat",
-    "heat energy",
-    "thermal energy"
+    "light"
    ],
    "tests": {
     "right": [
@@ -18668,7 +18760,12 @@
      "lots of energy",
      "large amount of energy",
      "nuclear energy",
-     "energy and neutrons"
+     "energy and neutrons",
+     "energy released",
+     "energy is released",
+     "heat energy",
+     "thermal energy",
+     "light and heat energy"
     ],
     "wrong": [
      "electrons",
@@ -18676,7 +18773,7 @@
      "atoms",
      "carbon dioxide",
      "heat",
-     "thermal energy"
+     "neutrons"
     ]
    },
    "feedback": "The 'lost' mass is released as energy.",
@@ -18686,8 +18783,10 @@
    ],
    "reject_why": {
     "heat": "Say energy. Heat is only where some of it ends up, and the exam does not credit heat on its own.",
-    "heat energy": "Say energy. Heat is only where some of it ends up, and the exam does not credit heat on its own.",
-    "thermal energy": "Say energy. It is released as kinetic energy of the products and only later heats things up."
+    "light": "Say energy. Light is only one form some of it takes.",
+    "neutrons": "Some fusion reactions do release a neutron, but the 'lost' mass becomes energy.",
+    "electrons": "No electrons are released. The 'lost' mass becomes energy.",
+    "mass": "The mass is what is 'lost'. It is released as energy."
    },
    "use": [
     "check",
@@ -19177,12 +19276,19 @@
     "fusion of hydrogen",
     "fusion of hydrogen nuclei",
     "nuclear fusion of hydrogen",
-    "fusion of hydrogen into helium"
+    "fusion of hydrogen into helium",
+    "fusion reaction",
+    "fusion reactions",
+    "nuclear fusion reaction",
+    "nuclear fusion reactions",
+    "it is fusion"
    ],
    "reject": [
     "fission",
     "burning",
-    "combustion"
+    "combustion",
+    "fission reaction",
+    "nuclear fission"
    ],
    "tests": {
     "right": [
@@ -19190,7 +19296,11 @@
      "nuclear fusion",
      "fuson",
      "fusion of hydrogen",
-     "fusion of hydrogen nuclei"
+     "fusion of hydrogen nuclei",
+     "fusion reaction",
+     "fusion reactions",
+     "nuclear fusion reactions",
+     "it is fusion"
     ],
     "wrong": [
      "fission",
@@ -19207,6 +19317,8 @@
    ],
    "reject_why": {
     "fission": "Fission splits heavy nuclei. Stars join light ones: fusion, spelt with one s.",
+    "fission reaction": "Fission splits heavy nuclei. Stars join light ones: fusion, spelt with one s.",
+    "nuclear fission": "Fission splits heavy nuclei. Stars join light ones: fusion, spelt with one s.",
     "burning": "Burning is chemical. Stars are powered by nuclear fusion.",
     "combustion": "Combustion is chemical. Stars are powered by nuclear fusion."
    },
@@ -19296,14 +19408,14 @@
    "stem": "Why is fusion not yet used to generate electricity on Earth?",
    "options": [
     {
-     "t": "The conditions it needs are hard to reach.",
+     "t": "The temperature and pressure it needs are hard to reach.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Fusion releases too little energy to be useful.",
+     "t": "Fusion only happens inside stars, never on Earth.",
      "ok": false,
-     "why": "Fusion releases a huge amount of energy. The problem is reaching and holding the conditions it needs."
+     "why": "Fusion has been done on Earth in experiments. The problem is reaching and holding the temperature and pressure it needs."
     },
     {
      "t": "The hydrogen fuel it needs cannot be found on Earth.",
@@ -19793,17 +19905,17 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Like charges repel each other.",
+      "t": "Like charges push each other apart.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Unlike charges push each other away.",
+      "t": "Opposite charges repel each other.",
       "ok": false,
-      "why": "Unlike charges attract. It is like charges (both positive here) that push each other away."
+      "why": "Opposite charges attract. It is like charges (both positive here) that repel each other."
      },
      {
-      "t": "Like charges repel each other only when hot.",
+      "t": "Like charges only repel when they are hot.",
       "ok": false,
       "why": "Like charges repel at any temperature. Heating just gives the nuclei enough energy to get close despite the repulsion."
      },

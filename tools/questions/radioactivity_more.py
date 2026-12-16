@@ -281,8 +281,8 @@ spot("S56-37", "P7.15", 2, "A student describes a medical tracer.",
      "Radioactive material inside the body is contamination.", ["contamination", "tracer"])
 
 mcq("S56-38", "P7.15", 2, "Why is contamination usually more dangerous than irradiation?",
-    [o("You cannot move away from the source.", True), o("Contamination uses stronger radiation.", why="The radiation can be the same. The source just goes wherever you go."),
-     o("Irradiation cannot reach inside you.", why="Gamma from outside can reach deep inside. The difference is that you can move away from it."), o("Contamination makes your whole body radioactive.", why="Only the material on or in you is radioactive. The danger is that you can't get away from it.")],
+    [o("The source is on or in you, so you can't get away.", True), o("Contamination uses stronger types of radiation.", why="The radiation can be the same. The source just goes wherever you go."),
+     o("Irradiation cannot reach the organs inside you.", why="Gamma from outside can reach deep inside. The difference is that you can move away from it."), o("Contamination makes your whole body radioactive.", why="Only the material on or in you is radioactive. The danger is that you can't get away from it.")],
     "With contamination the source is on or in you, so you keep being exposed until it is removed or decays.", ["contamination", "irradiation"])
 
 multi("S56-39", "P7.15", 2, "Which of these reduce the risk of contamination when handling sources? Choose all that apply.",
@@ -325,7 +325,7 @@ twotier("S56-45", "P7.16", 3, "Two waste samples have the same activity now. Sam
         "Why?",
         [o("Its activity stays high for much longer.", True, sup="Sample Y"),
          o("A longer half-life gives more dangerous radiation.", why="The type of radiation doesn't depend on half-life. Its activity just lasts longer.", sup="Sample Y"),
-         o("A shorter half-life means it decays more slowly.", why="A shorter half-life means it decays faster.", sup="Sample X"),
+         o("A shorter half-life keeps the activity high for longer.", why="A shorter half-life means the activity falls faster.", sup="Sample X"),
          o("Its nuclei are more unstable, so it lasts longer.", why="A shorter half-life does mean its nuclei decay sooner, but that makes its activity fall faster, so it is safe sooner.", sup="Sample X")],
         "A long half-life means the activity falls slowly, so the waste stays dangerous for longer.", ["half-life", "radioactive waste"])
 
@@ -557,7 +557,7 @@ spot("S58-32", "P7.21", 2, "A student explains the moderator.",
      "Slowing the neutrons makes them more likely to be absorbed by U-235, so fission continues.", ["moderator"])
 
 mcq("S58-33", "P7.21", 2, "What would happen if all the control rods were removed?",
-    [o("The fission rate would rise out of control.", True), o("Fission would slow down and stop.", why="Without rods, fewer neutrons are absorbed, so more cause fission, not fewer."),
+    [o("More neutrons would go on to cause fission.", True), o("The neutrons would all escape from the core.", why="Most neutrons stay in the core. Without rods to absorb the spare ones, more are absorbed by U-235 and cause fission."),
      o("The neutrons would slow down more.", why="Control rods don't slow neutrons; the moderator does. Without rods, fewer neutrons are absorbed, so more cause fission."), o("The moderator would absorb the neutrons.", why="The moderator slows neutrons; it doesn't absorb them.")],
     "Without control rods, spare neutrons cause more fissions, so the rate can grow out of control.", ["control rods", "chain reaction"])
 
@@ -584,7 +584,7 @@ twotier("S58-36", "P7.22", 2, "Workers stand outside the shielding of a working 
 
 mcq("S58-37", "P7.22", 1, "What would happen if a reactor had no shielding?",
     [o("People nearby would get a dangerous dose.", True), o("People nearby would be safe, as the core is sealed.", why="Gamma rays and neutrons pass through the core's walls. Thick shielding is what absorbs them."),
-     o("People nearby would be safe, as air absorbs it all.", why="Air stops alpha, but gamma rays and neutrons travel a long way through air."), o("People nearby would become radioactive.", why="Radiation from outside doesn't make people radioactive. They would get a dangerous dose.")],
+     o("People nearby would be safe, as air absorbs it all.", why="Air stops alpha, but gamma rays and neutrons travel a long way through air."), o("People nearby would be harmed only if they touched it.", why="Gamma rays and neutrons travel through air and the core's walls, so people nearby get a dose without touching anything.")],
     "Shielding protects people outside by absorbing the radiation that escapes the core.", ["shielding"])
 
 multi("S58-38", "P7.22", 2, "Which of these must the reactor shielding absorb? Choose all that apply.",
@@ -636,7 +636,7 @@ multi("S52-25", "P7.4", 2, "Which statements about radioactive decay are true? C
 spot("S52-26", "P7.4", 1, "A student describes radioactive decay.",
      ["Radioactive decay happens in stable nuclei.", "The nucleus gives out alpha, beta or gamma radiation.", "No one can predict when any one nucleus will decay."], 0,
      [o("Radioactive decay happens in unstable nuclei.", True), o("Radioactive decay happens in heavy nuclei.", why="Light nuclei such as carbon-14 decay too. What matters is that the nucleus is unstable."),
-      o("Radioactive decay happens in ionised atoms.", why="Ions have gained or lost electrons, which doesn't affect the nucleus. Decay happens in nuclei that are unstable."), o("Radioactive decay happens in old nuclei.", why="Nuclei don't age. Any unstable nucleus can decay at any time.")],
+      o("Radioactive decay happens in uncharged nuclei.", why="Every nucleus is positively charged, as it contains protons. What matters is that the nucleus is unstable."), o("Radioactive decay happens in old nuclei.", why="Nuclei don't age. Any unstable nucleus can decay at any time.")],
      "Radioactive decay happens in unstable nuclei. They give out radiation at random times.", ["unstable nucleus", "random"])
 
 mcq("S52-27", "P7.4", 1, "A Geiger counter near a source clicks at irregular times. What does this show?",
@@ -753,11 +753,17 @@ mcq("S54-22", "P7.9", 2, "A Geiger-Müller detector is switched on with no radio
      o("It picks up radio waves from phones nearby.", why="Radio waves aren't ionising, so the detector doesn't count them. The counts come from background radiation."), o("The counter is faulty and needs mending.", why="A working detector always records some counts: background radiation is everywhere.")],
     "Background radiation (radon from rocks, cosmic rays, food, buildings) is everywhere, so a Geiger-Müller detector always records some counts, even with no source nearby.", ["Geiger-Müller tube", "background radiation"])
 
-typed("S54-23", "P7.9", 2, "What do a Geiger-Müller tube and counter measure?", "Two words",
-      ["count rate", "counts", "count", "counts per second", "counts per minute", "the count rate", "number of counts", "rate of counts", "counts per unit time", "count rates", "counts per min", "counts per s"], ["activity", "half life", "dose"],
-      ["count rate", "Count rate", "counts per minute", "cont rate", "rate of counts", "counts per unit time"], ["activity", "half-life", "dose", "energy"],
+typed("S54-23", "P7.9", 2, "A Geiger-Müller tube is connected to a counter. What quantity does the counter show?", "Two words",
+      ["count rate", "counts", "count", "counts per second", "counts per minute", "the count rate", "number of counts", "rate of counts", "counts per unit time", "count rates", "counts per min", "counts per s"],
+      ["activity", "half life", "dose", "ionising radiation", "radiation", "amount of radiation", "ionizing radiation"],
+      ["count rate", "Count rate", "counts per minute", "cont rate", "rate of counts", "counts per unit time"],
+      ["activity", "half-life", "dose", "energy", "ionising radiation", "radiation", "amount of radiation"],
       "A Geiger-Müller tube and counter measure the count rate: the radiation that reaches the tube each second or minute.", ["count rate", "Geiger-Müller tube"],
-      rw={"activity": "Activity is decays per second in the source. The tube only counts what reaches it: the count rate.", "half life": "Half-life is worked out from count rates over time.", "dose": "A film badge records dose. The tube gives a count rate."})
+      rw={"activity": "Activity is decays per second in the source. The tube only counts what reaches it: the count rate.", "half life": "Half-life is worked out from count rates over time.", "dose": "A film badge records dose. The tube gives a count rate.",
+         "ionising radiation": "It detects ionising radiation. The quantity the counter gives is the count rate.",
+         "ionizing radiation": "It detects ionising radiation. The quantity the counter gives is the count rate.",
+         "radiation": "It detects radiation. The quantity the counter gives is the count rate.",
+         "amount of radiation": "Too vague for the mark. The quantity the counter gives is the count rate."})
 
 mcq("S54-24", "P7.10", 2, "An airline pilot spends many hours a year flying high above the ground. Which source of background radiation gives them a bigger dose than most people?",
     [o("Cosmic rays", True), o("Radon gas", why="Radon comes from rocks and builds up in buildings on the ground. High up, cosmic rays are stronger."),
@@ -774,7 +780,7 @@ twotier("S54-26", "P7.10", 2, "Two students measure background radiation, one in
         "Will background radiation be the same in both places?",
         [o("No", True), o("Yes", why="It depends on the local rocks and height above sea level.")],
         "Why?",
-        [o("It depends on the local rocks.", True, sup="No"),
+        [o("Each area's rocks give off different radon.", True, sup="No"),
          o("London gets more cosmic rays than Scotland.", why="Cosmic rays are much the same in both. The difference is the rocks: Aberdeen is built on granite, which gives off radon.", sup="No"),
          o("Cosmic rays reach every place equally.", why="Cosmic rays are only part of it. Rocks (radon) vary a lot.", sup="Yes"),
          o("Background comes only from the Sun.", why="Most comes from rocks, radon, food and buildings.", sup="Yes")],
@@ -789,9 +795,9 @@ spot("S54-27", "P7.10", 1, "A student writes about background radiation.",
 typed("S54-28", "P7.10", 1, "Name ONE natural source of background radiation.", "One or two words",
       ["radon", "radon gas", "cosmic rays", "cosmic radiation", "rocks", "rock", "soil", "food", "food and drink", "the ground", "granite", "building materials", "buildings",
        "our bodies", "rocks and soil", "drink", "water", "carbon 14", "potassium 40", "radioactive rocks", "radioactive rock", "granite rocks", "granite rock",
-       "radon from rocks", "radon from the ground", "radon from soil", "uranium", "uranium in rocks", "earth", "the earth", "space", "outer space", "sun", "the sun", "stars"],
+       "radon from rocks", "radon from the ground", "radon from soil", "radon gas from rocks", "radon gas from the ground", "radon gas from soil", "uranium", "uranium in rocks", "earth", "the earth", "space", "outer space", "sun", "the sun", "stars"],
       ["mobile phones", "wifi", "microwaves", "medical x rays", "x rays", "nuclear power", "nuclear power stations", "nuclear waste", "nuclear weapons", "radio waves"],
-      ["radon", "Cosmic rays", "rocks", "food and drink", "radioactive rocks", "granite rocks", "radon from rocks", "uranium", "the Earth", "space", "outer space", "Sun", "the Sun", "stars"],
+      ["radon", "Cosmic rays", "rocks", "food and drink", "radioactive rocks", "granite rocks", "radon from rocks", "radon gas from rocks", "radon gas from the ground", "uranium", "the Earth", "space", "outer space", "Sun", "the Sun", "stars"],
       ["mobile phones", "wifi", "X-rays", "nuclear power", "nuclear waste"],
       "Natural background comes from the Earth and from space: radon gas from rocks, cosmic rays from space (including the Sun), food and drink, and buildings.", ["background radiation"],
       rw={"x rays": "Medical X-rays are man-made.", "medical x rays": "Medical X-rays are man-made.", "nuclear power": "Nuclear power is man-made.",
