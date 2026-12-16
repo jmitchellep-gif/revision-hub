@@ -2,7 +2,7 @@
 
 Plan for John to review. Written Thu 17 Dec 2026. **Nothing here has started yet:** no new threads are opened until John says go.
 
-Read with: `HANDOVER.md` (what Cosmos is and every decision so far), `docs/STYLE-GUIDE.md` (master, never edited), `CLAUDE.md`, the status map (`docs/status-map/`).
+Read with: `HANDOVER.md` (what Cosmos is and every decision so far), `docs/BUILD-STANDARDS.md` (John's build standards v1.2: how things get built, checked and handed over) and `docs/STYLE-GUIDE.md` (John's style guide v4.2: how things look), both masters that are never edited here, `CLAUDE.md` (settings card + short rules), the status map (`docs/status-map/`).
 
 ---
 
@@ -10,7 +10,7 @@ Read with: `HANDOVER.md` (what Cosmos is and every decision so far), `docs/STYLE
 
 - **8 workstreams ("strands")**, each run by its own thread, each with a written brief, an ordered task list, a "done" standard and a named reviewer step.
 - **5 start now, 3 wait for the demo.** Before Tue 5 Jan, only the strands that feed the demo run. Core skills, simulations and the engine start on Wed 6 Jan.
-- **Nothing reaches John until an independent reviewer has passed it.** The reviewer is a fresh thread that didn't build the work. It screenshots every changed page at 1470, 1280 and 1180 px, checks it against the style guide and the strand's done standard, answers questions as a student, and sends the work back with a numbered list until it passes.
+- **Nothing reaches John until an independent reviewer has passed it.** The reviewer is a fresh thread that didn't build the work. It screenshots every changed page at 1470, 1280 and 1180 px, checks it against the build standards (including the **No AI tells** list), the style guide and the strand's done standard, answers questions as a student, and sends the work back with a numbered list until it passes.
 - **Visuals rule (standing):** Claude writes code and mocks up layouts only. Gemini creates every image and ChatGPT upscales it. The reviewer checks the image matches the mock-up.
 - **The coordinator (project chat) runs it:** one daily summary at 07:00 Malaysia time, decisions to John only as cards with a recommendation, and the demo must-haves checked every day.
 - **Rules live in the repo** (`docs/standards/`) so any thread, or any other AI John hands the repo to, follows the same rules.
@@ -40,12 +40,12 @@ Every strand thread is started with the **common brief** below plus its own stra
 
 > You run the **[strand name]** strand of Cosmos, the IGCSE Physics revision website in `jmitchellep-gif/revision-hub`.
 >
-> 1. Before any work, read `HANDOVER.md`, `CLAUDE.md`, `docs/STYLE-GUIDE.md`, `docs/standards/common.md`, `docs/standards/review.md` and your strand file `docs/standards/[strand].md`, plus the project memory notes it lists. Where these disagree, the newest dated decision by John wins; ask the coordinator if unsure.
+> 1. Before any work, read `HANDOVER.md`, `CLAUDE.md` (settings card first), `docs/BUILD-STANDARDS.md`, `docs/STYLE-GUIDE.md`, `docs/standards/common.md`, `docs/standards/review.md` and your strand file `docs/standards/[strand].md`, plus the project memory notes it lists. Where these disagree, the newest dated decision by John wins; ask the coordinator if unsure.
 > 2. Work through the task list in your strand file **in order**. Put the list on your checklist. John may drop ideas in at any time: add them to the list, and flag any that would push a demo task past its date.
 > 3. **Change only the files your strand owns** (ownership table in `docs/standards/common.md`). For a change to someone else's file, message the coordinator.
 > 4. `git pull --rebase` before every push. Push to `main` after every change, with a plain-words commit message.
 > 5. **Visuals:** you write code and mock layouts at real size. You never draw final art in code. Anything needing an image goes to the Visuals strand as an image request (mock-up link + size + what it must show).
-> 6. When a piece is finished, run your own checks (section "Self-check" in your strand file), then tell the coordinator it is **ready for review**, with the commit range, the pages and what changed. Do **not** present it to John as finished.
+> 6. When a piece is finished, run your own checks (section "Self-check" in your strand file) and the **No AI tells** check in `docs/BUILD-STANDARDS.md`, then tell the coordinator it is **ready for review** (the build standards' **independent review pass**, run as in section 4), with the commit range, the pages and what changed. Do **not** present it to John as finished.
 > 7. Fix everything the reviewer returns, then ask for re-review of those items only.
 > 8. A choice only John can make: post one decision card with your recommendation, and carry on with the recommended option unless the step can't be undone.
 > 9. End every working session by updating your strand file's task list (done / next) and the project memory note for your area, so a fresh thread can pick up from the repo alone.
@@ -103,7 +103,7 @@ Build  →  Self-check  →  Review (fresh thread)  →  Pass?  ─ yes →  Coo
 
 | File | Holds |
 | --- | --- |
-| `README.md` | What each file is; which wins when they disagree (John's newest decision > style guide > standards > strand file) |
+| `README.md` | What each file is; which wins when they disagree (John's newest decision > settings card in `CLAUDE.md` > style guide on visual rules > build standards > these standards > strand file) |
 | `common.md` | The common brief, file ownership table, git rules, privacy and embargo rules, visuals rule, UI rules John has repeated (no instruction text; hover detail beside the label, never over it), words list (Star check, Igniting star, website not app…) |
 | `review.md` | The reviewer brief, screenshot set-up, fault list format, severity rules |
 | `questions.md`, `exam-practice.md`, `home-galaxy-rocket.md`, `visuals.md`, `story-rewards.md`, `core-skills.md`, `sims.md`, `engine.md` | One per strand: section 5 below |
@@ -137,10 +137,12 @@ A change to a shared file (for example a new colour token) is requested from its
 
 > You are an independent reviewer for Cosmos. You did not build this work, and you are not here to fix it. Your job is to find every fault before John sees it. "Nearly right" is not finished; "looking good isn't good enough".
 >
-> Read `docs/STYLE-GUIDE.md`, `docs/standards/common.md`, `docs/standards/review.md` and the strand file named below, then the change: [commit range, pages, demo student, what changed].
+> You get only the finished work, the standards files and John's past corrections, never the builder's notes or opinion, so you aren't anchored on them.
+>
+> Read `docs/BUILD-STANDARDS.md` (Part 0, Part 2 and the Part that fits the work), `docs/STYLE-GUIDE.md`, `docs/standards/common.md`, `docs/standards/review.md` and the strand file named below, then the change: [commit range, pages, demo student, what changed].
 >
 > 1. Serve the repo locally. For every changed page, screenshot at **1470, 1280 and 1180 px wide** (830 px tall), with **each demo student** that shows it (new, discovering, halfway, ready) and with empty data. Add 390 px for question pages. Note any console errors.
-> 2. Go through the style guide's **Quick check** (7 questions) and the strand's **done standard** line by line.
+> 2. Go through the style guide's **Quick check** (7 questions), the build standards' **No AI tells** list and Part 2 ("What finished means"), and the strand's **done standard**, line by line.
 > 3. Use it as a student would: every button, Esc, Enter, Undo, story on and off, route 4PH1 and 4SD0.
 > 4. For questions: answer each one **as a student, before seeing the key** (once as a strong student, once as a typical one who holds the common misconceptions), then compare with the key and challenge it (section 5, strand 3).
 > 5. For images: lay the image over its code mock-up and check composition, size and physical honesty.

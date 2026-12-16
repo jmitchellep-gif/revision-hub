@@ -1,9 +1,9 @@
 # John's style guide (all apps and resources)
 
-Version 4, 14 Dec 2026. **Master copy.** Replaces "John's design philosophy" (School Tool project) and the general parts of the revision hub's style guide. Applies to every app, simulation, tool and teaching resource I make with AI. Each app picks its own **theme** (colours, fonts, artwork, mood). The **rules** below never change.
+Version 4.2, 16 Dec 2026. **Master copy.** Companion file: **`docs/BUILD-STANDARDS.md`** (John's build standards, v1.2), which covers how things get built, checked and handed over. This file covers how things look; where the two overlap on a visual rule, this file wins. Replaces "John's design philosophy" (School Tool project) and the general parts of the revision hub's style guide. Applies to every app, simulation, tool and teaching resource I make with AI. Each app picks its own **theme** (colours, fonts, artwork, mood). The **rules** below never change.
 
 **How to use it**
-- New app or project: put this file in the repo as `docs/STYLE-GUIDE.md` and paste the short block at the end into `CLAUDE.md`.
+- New app or project: put this file in the repo as `docs/STYLE-GUIDE.md` (with `docs/BUILD-STANDARDS.md` beside it) and paste the short block at the end into `CLAUDE.md`.
 - Claude chat or Gemini project: paste the short block into the project instructions and upload this file.
 - Fill in the "This app's theme" box (section 12) once per app. App-specific looks (Midnight & Marigold, labs dark, revision hub artwork) live in that app's own guide.
 
@@ -199,7 +199,7 @@ Merges with School Tool?  Yes -> Midnight & Marigold kit.  No -> own theme.
 ## Short block to paste into CLAUDE.md or project instructions
 
 ```
-Follow docs/STYLE-GUIDE.md (John's style guide). Key rules:
+Follow docs/STYLE-GUIDE.md (John's style guide, v4.2) for how things look, and docs/BUILD-STANDARDS.md for how to build and check. Key style rules:
 - Standard: "nearly right" is not finished, and "looking good isn't good enough": aim for stunning, not just tidy. No spills, overlaps, misalignment or extra clicks.
 - Artwork: real images (photos, realistic painting) over clip art, realism with rich colour, one style per set. Special things look special (frame, finish, number, rarity). Progress visibly grows, not just numbers.
 - Start from the jobs; mock up the whole thing at real size before building; match existing parts.
@@ -207,7 +207,7 @@ Follow docs/STYLE-GUIDE.md (John's style guide). Key rules:
 - I am colourblind: never colour alone; never red vs green (use blue/orange); no pale tints carrying meaning; one colour = one meaning; Okabe-Ito; all colours in tokens.css only.
 - Button roles: amber = main/start, blue #0072B2 = Done, navy = edit/reset (reset with undo icon), delete soft until a red final confirm, selected = solid navy segment. One obvious main action. Icons with hover names where clear; main action/Done/Delete confirm show words. ~48px targets.
 - One editor per thing, opened in place from everywhere; avoid edit modes. Follow-up buttons appear under the mouse; view buttons never move. Click to place as well as drag. Enter/Esc/Ctrl+Z work; show Cmd on Mac, Ctrl elsewhere.
-- One pop-up shell; Cancel left, Done right; title and Done always visible. Undo/Redo side by side, never hidden; Undo instead of "are you sure"; in-app confirm only when saved work would be lost. One saving rule per app. Say what changed in one line.
+- One pop-up shell; closes on click outside, Esc or ×; Cancel left, Done right; title and Done always visible. Undo/Redo side by side, never hidden; Undo instead of "are you sure"; in-app confirm only when saved work would be lost. One saving rule per app. Say what changed in one line.
 - Laptops first: check 1470, 1280, 1180 px with real and empty data. Text sizes from tokens (teacher tools match School Tool; students 16px+ body). Fast on modest hardware.
 - Plain UK English; same job, same words; dates like "Fri 11 Dec"; 24-hour times; stacked nuclide notation; facts checked and true.
 - Student apps: discovery over scores, earned stays earned, no public ranking, plain list view available.

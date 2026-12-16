@@ -1,0 +1,18 @@
+# Where Cosmos's own rules differ from the two guides
+
+Written Wed 16 Dec 2026, when `docs/BUILD-STANDARDS.md` v1.2 and `docs/STYLE-GUIDE.md` v4.2 were added. **Nothing has been changed for these yet.** John answers each one with "keep as exception" or "follow the file". Once he has, the answer moves into the settings card in `CLAUDE.md` or into `HANDOVER.md` section 3, and this file is deleted.
+
+| # | Cosmos rule now | What the guides say | Recommendation |
+| --- | --- | --- | --- |
+| 1 | Red/amber/green confidence bands (red 1–2, amber 3, green 4–5); distinct shades are enough, no icons needed (John, 16 Dec) | Avoid RAG; where agreed, always with an icon or word (build standards Part 6); never red against green (style guide 4) | **Keep as exception.** The 1–5 number and level name already sit beside the colour, so it never relies on colour alone. |
+| 2 | Released past-paper data, report and teacher summary on the public repo (John, 16 Dec) | Part 7 already notes this as Cosmos's choice, but says check the licence before publishing exam content publicly | **Keep as exception.** Embargoed series stay off GitHub as now. |
+| 3 | Stars twinkle on the whole galaxy view; still when zoomed or focused (John, 16–17 Dec) | Still by default, no twinkling; nothing animating constantly | **Keep as exception.** `map.html` already stops it under reduced motion. |
+| 4 | Delete dead-end versions, don't archive (John, 16 Dec) | Settings card offers "delete dead ends"; default is keep source in Git, delete dead-end pages | **No real conflict.** Git history keeps the source; carry on deleting. |
+| 5 | Mock-ups save state in per-browser `localStorage` (`lk-` keys); live hub will save to the Google Sheet | IndexedDB for apps that store progress, never localStorage; one storage layer | **Keep localStorage for the mock-ups until after 5 Jan**, then put all saving behind one storage module when the Sheet wiring is built. |
+| 6 | Student screens say "Weakest" (Home charts, story-off Home, next-step reasons) | Never label anything "weak" (Parts 4 and 8) | **Follow the file.** Reword to something like "Needs most work" in the next Home build. |
+| 7 | John's own names: Star check, Nebula → Main-sequence stages, Mk I/II/III, core ignition, Cosmos | No gimmicky or invented names, themed titles or branding | **Keep as exception** for names John chose (real astronomy terms). Reviewers flag only new names Claude invents. |
+| 8 | Ideation mock-ups needn't follow the style guide (John, 15 Dec) | Everything is brought up to standard before John sees it | **Keep as exception**, only for "go wide" idea rounds clearly marked as ideas; the chosen idea then meets both guides. |
+| 9 | First Star check on a dark star tests before any Learn step (fail leads to learning mode) | Teach first; nothing tested before it's taught | **Keep as exception.** Cosmos revises content already taught in class; keep the positive wording. |
+| 10 | Live hub sits behind the school Google sign-in | Students need a way in without a login | **Keep.** It's the sign-in students already use on school laptops, and it keeps real data in Workspace (Part 7). |
+| 11 | Workstreams plan (awaiting OK): up to 5 build threads, a daily 07:00 scheduled summary | At most 1–2 builds a day; nothing runs on a schedule unless John starts it | **Follow the file**, read as: at most 1–2 reviewed pieces reach John a day; the daily summary runs only if John OKs it as part of the plan. |
+| 12 | Decisions live in `HANDOVER.md` section 4 and project memory; the workstreams plan proposes `docs/decisions.md` too | One living decisions file, superseded rules removed | **Follow the file.** Keep `HANDOVER.md` as the one decisions file; drop the separate log from the plan. |
