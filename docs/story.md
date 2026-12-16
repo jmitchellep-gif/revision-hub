@@ -151,3 +151,11 @@ Options: one perfect quote, a montage, or John's own words (written by John, no 
 | 4. Curiosity makes them shine | "If the stars should appear one night in a thousand years, how would men believe and adore…! But every night come out these envoys of beauty, and light the universe with their admonishing smile." | Emerson, *Nature* (1836), ch. 1 | Public domain |
 
 Closest single quote: Sagan's "starstuff pondering the stars". Closest montage: Bell Burnell, Pascal (silence), Pascal (thinking reed), Emerson or Feynman.
+
+## Musk quote card (card 69), found 16 Dec
+
+Source: Elon Musk, Starship update, SpaceX Boca Chica site, Texas, 28 Sep 2019 ([ScienceAlert report](https://www.sciencealert.com/elon-musk-just-unveiled-spacex-s-audacious-new-plan-to-build-cities-on-mars-with-giant-starship-rockets)). John's transcript:
+
+> There are so many things to worry about, so many things to be concerned about. There are many troubles in the world, of course, and these are important, and we need to solve them. But we also need things that make us excited to be alive, that make us glad to wake up in the morning and be fired up about the future and think, yeah, the future is going to be great. You know, and this space exploration is one of those things. And becoming a spacefaring civilization, being out there among the stars, this is one of the things that I know makes me glad to be alive. I think it makes many people glad to be alive. It's one of the best things. And this really, we're faced with a choice. Which future do you want? Do you want the future where we become a spacefaring civilization and are in many worlds and are out there among the stars, or one where we are forever confined to Earth? And I say it is the first. And I hope you agree with me.
+
+Check wording against the video before use (the printed transcript has small differences, e.g. "makes me be glad to be alive").
