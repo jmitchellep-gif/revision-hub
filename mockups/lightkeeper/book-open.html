@@ -58,6 +58,7 @@ const isOpening=bk=>/opening|^Chapter 1, Sol/i.test(bk.where)||bk.opening;
 function body(bk){const ps=bk.text?bk.text.split(/\n\n+/):[bk.from+" …"];
  let h=ps.map((p,i)=>'<p'+(i?'':' class="first"')+'>'+esc(p)+'</p>').join("");
  if(!bk.text)h+='<p class="note">The full extract goes here, from “'+esc(bk.from)+'” to “'+esc(bk.to)+'”</p>';
+ if(isOpening(bk))h='<p class="chap">Chapter 1</p>'+h;
  return h+'<p class="end">⁂</p>'}
 /* page slots: opening book = [plate, p0], [p1,p2], ...; mid book = [p0,p1], [p2,p3], ... */
 function slots(k,bk){if(isOpening(bk)){if(k===0)return[null,0];return[2*k-1,2*k]}return[2*k,2*k+1]}
@@ -84,7 +85,7 @@ function show(){const bk=LIST[cur],[l,r]=slots(sp,bk),B=document.getElementById(
  B.style.setProperty("--ltilt",first?"none":"var(--midl)");B.style.setProperty("--rtilt",first?"none":"var(--midr)");
  document.getElementById("plate").classList.toggle("hide",!first);
  place(document.getElementById("wl"),l);place(document.getElementById("wr"),r);
- document.getElementById("hl").textContent=first?"":bk.t;document.getElementById("hr").textContent=bk.where}
+ document.getElementById("hl").textContent=first?"":bk.t;document.getElementById("hr").textContent=first?"":bk.where}
 function turn(d){const k=sp+d;if(k<0||k>=N)return;const ws=document.querySelectorAll(".ob-win");ws.forEach(w=>w.style.opacity=0);
  setTimeout(()=>{sp=k;show();ws.forEach(w=>w.style.opacity=1);ctrl()},180)}
 function ctrl(){const bk=LIST[cur],C=document.getElementById("ctrl");
