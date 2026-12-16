@@ -1,6 +1,6 @@
 # Cosmos: running the build as parallel workstreams
 
-Plan for John to review. Version 2, Thu 17 Dec 2026, updated to follow **`docs/BUILD-STANDARDS.md` v1.2** and **`docs/STYLE-GUIDE.md` v4.2**. **Nothing here has started yet:** no new threads are opened until John says go.
+Plan for John to review. Version 3, Thu 17 Dec 2026: follows **`docs/BUILD-STANDARDS.md` v1.2** and **`docs/STYLE-GUIDE.md` v4.2**, with John's answers of 17 Dec 04:36. **Nothing here has started yet:** no new threads are opened until John says go.
 
 Read with: `HANDOVER.md` (what Cosmos is, every decision so far, past corrections), `docs/BUILD-STANDARDS.md` (how things get built, checked and handed over) and `docs/STYLE-GUIDE.md` (how things look), both masters never edited here, `CLAUDE.md` (settings card + short rules), `docs/guide-conflicts.md` (where Cosmos differs from the guides, awaiting John), the status map (`docs/status-map/`).
 
@@ -11,11 +11,11 @@ Read with: `HANDOVER.md` (what Cosmos is, every decision so far, past correction
 - **8 strands of work**, each with a written brief, an ordered task list, a done standard and a review step.
 - **Few threads at a time (usage is a requirement).** Only **3 threads run before the demo**: Home, galaxy and rocket (which also takes the demo's artefact and card tasks), Visuals, and Question bank. Story and rewards, Exam practice, Core skills, Simulations and the Engine start on or after Wed 6 Jan, and not all at once.
 - **List first, build on "go".** Each thread's first reply is its numbered build list and all its questions at once, each with a best guess. It builds only when John says go, then runs to the end without stopping; minor calls are its own, listed as guesses in the handover.
-- **At most 1 to 2 reviewed pieces reach John a day**, in deadline order.
+- **No limit on builds a day** (John, 17 Dec). Work reaches John as soon as it has passed review.
 - **Nothing reaches John until the independent review pass is done.** The reviewer is a **fresh subagent** that didn't build the work and never sees the builder's notes. It screenshots every changed page at 1470×956, 1280 and 1180 wide (~700 tall), runs the **No AI tells** list and "What finished means", answers questions as a student, and returns a numbered list until it's clear.
 - **Graphics spec first.** No new image is made until John has agreed a short graphics spec. Then: Claude mocks the layout in code, Gemini creates, ChatGPT upscales, Claude places it and adds the labels.
-- **One living decisions file: `HANDOVER.md`.** Superseded rules are removed, not kept, so they can't come back.
-- **Nothing runs on a schedule unless John starts it**, including any daily summary.
+- **`HANDOVER.md` is a guide, not a rulebook that overrides anything** (John, 17 Dec). Where old rules look superseded, they're listed for John to review; nothing is removed or changed until he has.
+- **No scheduled or daily summary** (John, 17 Dec). Updates go to John when there's something worth reporting, however much or little that is on a given day.
 
 ### The strands at a glance
 
@@ -53,7 +53,7 @@ Every strand thread starts with the **common brief** below plus its own strand b
 > 8. Change only the files your strand owns (`docs/standards/common.md`). For anyone else's file, message the coordinator.
 > 9. `git pull --rebase` before every push; push to `main` after every change, in plain words.
 > 10. Visuals: you mock layouts in code at real size and never draw final art. Image needs go to the Visuals strand with the mock-up, size and what it must show.
-> 11. **One combined build per review, at most one build a day.**
+> 11. **One combined build per review.**
 >
 > **Before handover**
 > 12. Self-check at real size (1470×956, 1280, 1180, ~700 tall) with demo **and** empty data, plus your strand's scripts, plus the **No AI tells** list.
@@ -74,7 +74,7 @@ Every strand thread starts with the **common brief** below plus its own strand b
 | Role | Who | Does | Doesn't |
 | --- | --- | --- | --- |
 | **John** | Creative director | Decides what to build and how it should feel; says "go" on each build list; answers each thread's one up-front question list; signs off ("this is good" approves only what he was shown) | Bring work up to standard; check for spills; chase threads |
-| **Coordinator** | Project chat | Starts threads when John says so; routes requests; checks each handover says the review pass is done; picks the 1 to 2 pieces a day John sees; keeps `HANDOVER.md` (decisions and past corrections), the status map and the strand files current | Build features; edit the master guides |
+| **Coordinator** | Project chat | Starts threads when John says so; routes requests; checks each handover says the review pass is done; passes reviewed work to John as it arrives; keeps `HANDOVER.md`, the status map and the strand files current; lists rules that look out of date for John to review | Build features; edit the master guides |
 | **Strand thread** | One per active strand | Lists, asks once, builds on go, reviews, hands over | Edit files it doesn't own; show John unreviewed work; re-ask settled questions |
 | **Reviewer** | Fresh subagent per handover | Checks the work against the guides and the strand's done standard; returns a numbered list | Fix the work; see the builder's notes |
 
@@ -83,9 +83,9 @@ Every strand thread starts with the **common brief** below plus its own strand b
 | When | What | Where |
 | --- | --- | --- |
 | Start of each build | Thread posts its numbered list + questions; John says go (or edits the list) | Strand thread |
-| End of each build (at most one a day per thread) | Handover to the coordinator, after the review pass | Strand thread |
-| Each day John checks in | Coordinator sends **up to 2** reviewed pieces, in deadline order, plus any batched questions and a one-line demo must-haves status. **Not scheduled**: written when John opens the chat, unless he chooses to start a scheduled summary | Project chat |
-| Sunday (when John says) | `HANDOVER.md` and status map refreshed; superseded rules removed; each strand's next build list prepared; long threads restarted from their strand file | Repo |
+| End of each build | Handover to the coordinator, after the review pass | Strand thread |
+| When there's something to report | Coordinator posts reviewed work, any batched questions and the demo must-haves status. **No schedule and no daily summary**: busy days bring more, quiet days less | Project chat |
+| When John wants a reset | `HANDOVER.md` and status map refreshed; any rules that look out of date listed for John; next build lists prepared; long threads restarted from their strand file | Repo |
 | Any time | John's bursts are welcome in any thread; the coordinator files each idea into the right strand's list | Any thread |
 
 ### Review gates
@@ -95,16 +95,16 @@ Every strand thread starts with the **common brief** below plus its own strand b
 3. **Independent review pass**: a fresh subagent with only the work, the standards and the past corrections. Numbered list back, rated **Blocker / Must fix / Polish**.
 4. **Fix and repeat** until the list is clear. Polish items that are left go in the handover as open items.
 5. **Handover** to the coordinator in the standard form (section 2, step 14).
-6. **Coordinator check**: the handover says the review was done, the open items are acceptable, and it's in deadline order. Then John sees it.
+6. **Coordinator check**: the handover says the review was done and the open items are acceptable. Then John sees it.
 7. If a piece is stuck after 3 review rounds, John gets one question with a recommendation (usually "the standard and the design disagree").
 
 ### How decisions reach John
 
 - **Ask once, up front.** Each build's questions come together, numbered, each with a best guess, before "go". Nothing mid-build unless it truly blocks.
 - **Easy to answer.** Batched so John can reply in a word ("keep / keep / delete"), led by a recommendation he can accept wholesale. Anything spatial comes with a picture (A/B/C diagram).
-- **One living decisions file: `HANDOVER.md`** (section 3 rules and agreed exceptions, section 4 decisions, plus a **Past corrections** list). When a decision changes, the old rule is **deleted**, not kept beside it. Memory notes follow the same rule.
+- **`HANDOVER.md` is the guide to decisions** (section 3 rules and agreed exceptions, section 4 decisions, plus a **Past corrections** list). It is a guide and doesn't override other rules on its own. When an old rule looks superseded, it goes on a **review list for John**; it is changed or removed only after he has reviewed it. Memory notes follow the same rule.
 - **Don't re-ask** anything already decided. Don't call a rule John's unless he set it. Pasted outside reviews aren't his decisions.
-- Week 1: the coordinator sorts the ~60 waiting decisions into needed before 5 Jan / before mid-Jan / can wait, and removes the ones already superseded (for example "Young star", the wood deck, Electricity as the pilot topic, 15 core skills, skills building rocket parts). Only the first group goes to John now.
+- First job: the coordinator sorts the ~60 waiting decisions into needed before 5 Jan / before mid-Jan / can wait, and lists old rules that still appear in docs and memory after John changed them (for example "Young star", the wood deck, 15 core skills, skills building rocket parts) for John to review.
 
 ### Shared rules files (`docs/standards/`)
 
@@ -116,7 +116,7 @@ Every strand thread starts with the **common brief** below plus its own strand b
 | One file per strand | Section 5 below |
 | `docs/art/graphics-spec.md` | The graphics spec (strand 2, agreed with John before the next image) |
 
-There is **no separate decisions log**: `HANDOVER.md` is the one decisions file. `data/questions/README.md` stays where it is; the questions file points to it.
+There is **no separate decisions log**: `HANDOVER.md` is the guide to decisions. `data/questions/README.md` stays where it is; the questions file points to it.
 
 ### Files: who owns what
 
@@ -128,7 +128,7 @@ There is **no separate decisions log**: `HANDOVER.md` is the one decisions file.
 | 4 Exam practice | `data/exam/**`, `topic/*-exam.js`, `topic/topic-views.js`, `tools/topic/gen_*_exam.py`, the marking screen |
 | 5 Story, rewards | from Wed 6 Jan: the card and book pages above, `docs/story.md`, `docs/rewards-plan.md`, `docs/welcome-and-why.md`, artefact and card data |
 | 6 Core skills | new `mockups/lightkeeper/skills/`, `data/skill-*.csv`, `docs/core-skills-plan.md`, `docs/skill-ladders.md` |
-| 7 Simulations | links and the results bridge only (the labs themselves live in John's labs project) |
+| 7 Simulations | links and the results bridge; the Radioactivity Lab page until it moves to the labs project |
 | 8 Engine | new `hub/` (Apps Script), the storage module, the fake-data generator, teacher view |
 | Coordinator | `HANDOVER.md`, `docs/workstreams.md`, `docs/standards/**`, `docs/status-map/**`, `README.md`, `CLAUDE.md` |
 
@@ -368,9 +368,9 @@ Already done: opening quote as the first card; pack-opening demo; 8 reward books
 **Brief.**
 > Physics sims stay in John's labs project; Cosmos **links** to them rather than copying them in (build standards Part 4). You build the deep links, the "back to star" route and the results bridge (`postMessage` with an origin check). Changes to a lab itself (such as realigning the Radioactivity Lab to the 9 stars) are proposed to the labs project in a `HANDOFF.md`, never made here.
 
-**Tasks.** (1) John's call on the Radioactivity Lab copy already in this repo (see open conflict below); (2) deep links to the hosted labs; (3) results bridge to star evidence and plinth gems; (4) a `HANDOFF.md` for the labs project with the realignment request.
+**Tasks.** (1) Move the Radioactivity Lab page to the labs project and link to it from Cosmos (see below); (2) deep links to the hosted labs; (3) results bridge to star evidence and plinth gems; (4) a `HANDOFF.md` for the labs project with the realignment request.
 
-**Open conflict.** Commit 150dbce copied the Radioactivity Lab v19 into `mockups/lightkeeper/sims/` for the demo. The build standards say sims stay in the labs project and are linked. Recommendation: keep the copy for the 5 Jan demo only, then link to the labs project's hosted copy and remove ours (only with John's OK).
+**The Radioactivity Lab page.** It is currently a page in this repo (`mockups/lightkeeper/sims/radioactivity-lab.html`), opened as another GitHub page. That works. The build standards say sims live in the labs project and other projects link to them. John (17 Dec): moving it is probably fine. So after the demo it moves to the labs project's own pages and Cosmos links there; nothing changes for students. Nothing is deleted from this repo until the linked copy works and John has OKed it.
 
 **Done standard.** Every star links to the right section; results arrive origin-checked; John's lab design untouched.
 
@@ -399,12 +399,12 @@ Already done: opening quote as the first card; pack-opening demo; 8 reward books
 
 | Week | Strand 1 Home, galaxy, rocket | Strand 2 Visuals | Strand 3 Questions | Coordinator |
 | --- | --- | --- | --- | --- |
-| **Thu 17 – Sun 20 Dec** | Build list + questions → go; demo path; "Not available yet" card; stage labels; wording | Graphics spec for John's OK; prompt book; Earth plate upscale | Review pass on Radioactivity; shared builder | `docs/standards/`; clean superseded rules from `HANDOVER.md` and memory; sort waiting decisions |
-| **Mon 21 – Sun 27 Dec** | Core brightness; Earth Home final; rocket view; launch | Deck interior + exterior; rocket cutaway + launch stills | Electricity pilot + estimate → go; Electricity pool (part) | Up to 2 pieces a day to John |
+| **Thu 17 – Sun 20 Dec** | Build list + questions → go; demo path; "Not available yet" card; stage labels; wording | Graphics spec for John's OK; prompt book; Earth plate upscale | Review pass on Radioactivity; shared builder | `docs/standards/`; list out-of-date rules for John's review; sort waiting decisions |
+| **Mon 21 – Sun 27 Dec** | Core brightness; Earth Home final; rocket view; launch | Deck interior + exterior; rocket cutaway + launch stills | Electricity pilot + estimate → go; Electricity pool (part) | Reviewed work to John as it's ready |
 | **Mon 28 Dec – Fri 1 Jan** | Shutters moment; deck Home; artefact + card set + book; presenter controls; front page | Shutters frames; card art; artefact checks | Electricity done + reviewed | **Whole demo-path review Wed 30 Dec** |
 | **Sat 2 – Mon 4 Jan** | **Freeze**: fixes only | Last swaps | Freeze | **Second demo-path review Sun 3 Jan**; rehearsal script for John |
 
-At one build a day per thread, strand 1 has about 13 build days to the freeze for 16 tasks, so several tasks share a build. **If time runs short** (protects the must-haves): first drop the presenter controls beyond launch and story toggle, then the book, then the deck Home (show the shutters moment only).
+The weeks are a guide, not a timetable: John works in bursts and holiday days aren't fixed, so threads work when he can. **If time runs short** (protects the must-haves): first drop the presenter controls beyond launch and story toggle, then the book, then the deck Home (show the shutters moment only).
 
 ### To the bare-bones student version (~Fri 15 Jan)
 
@@ -436,14 +436,16 @@ John is on Claude Max with a weekly limit, and **Fable is the tight part**. Roug
 
 ---
 
-## 8. Questions for John (once, with my best guesses)
+## 8. John's answers (17 Dec) and what's still open
 
-1. **Threads before the demo**: 3 (Home/galaxy/rocket incl. artefacts and cards, Visuals, Question bank), with Exam practice and Story/rewards moving to Wed 6 Jan? *Guess: yes.*
-2. **Builds a day**: read as at most one build a day per thread and at most 2 reviewed pieces reaching you a day? *Guess: yes (matches `guide-conflicts.md` item 11).*
-3. **Daily summary**: no scheduled summary; the coordinator writes it when you open the chat each day. Or do you want to start a scheduled one at 07:00? *Guess: unscheduled.*
-4. **Decisions file**: `HANDOVER.md` is the one living decisions file, with superseded rules deleted and a Past corrections list added? *Guess: yes (item 12).*
-5. **Radioactivity Lab copy**: keep the copy in this repo for the demo, then link to the labs project and remove ours after 5 Jan? *Guess: yes.*
-6. **Old threads**: close each once its strand thread has taken over its open items? *Guess: yes.*
-7. **Holiday cover**: which days over Christmas and New Year can you say go on build lists and click Save on images? *No guess: needed for the Visuals strand.*
+| Question | John's answer |
+| --- | --- |
+| Threads before the demo | Not objected to: 3 threads (Home/galaxy/rocket, Visuals, Question bank). John isn't worried about the date: "we'll be at a point where we're able to share it regardless". |
+| Builds a day | **No limit.** |
+| Daily summary | **Unscheduled, and not one-a-day**: report when there's something to report. |
+| Decisions file | **`HANDOVER.md` is a guide; it doesn't automatically replace any rules.** Rules that might be edited go to John for review first. |
+| Radioactivity Lab page | Moving it to the labs project is probably fine; it works now as another GitHub page. |
+| Old threads | Close them when they're no longer needed. |
+| Holiday cover | Not fixed: work when John can. |
 
-Once John says go, the coordinator writes `docs/standards/`, cleans superseded rules out of `HANDOVER.md` and memory, and starts strands 1 to 3 with their briefs. Each thread's first reply is its build list and questions, for John's go.
+**Still open:** John's review of the list of rules that look out of date (sent in the thread on 17 Dec), and his go to start strands 1 to 3. Then the coordinator writes `docs/standards/` and starts them. Each thread's first reply is its build list and questions, for John's go.
