@@ -137,7 +137,7 @@ const overlaps=(a,b)=>a[0]<b[0]+b[2]+4&&b[0]<a[0]+a[2]+4&&a[1]<b[1]+b[3]+3&&b[1]
 const xStar=n=>HOV===n?`  ·  ${STN[n.st]}${n.fd?(GAME?" · fading":" · needs review"):""}`:"";
 function pill(x,y,txt,c,size,align,opt){ctx.font=`700 ${size}px ${HEADF}`;const w=ctx.measureText(txt).width+20,h=size+12;let bx=align==="left"?x:align==="right"?x-w:x-w/2,by=y-h/2;
  if(opt==="star"){const r=[bx,by,w,h];if(bx<4||by<4||bx+w>W-70||by+h>H-4||PLACED.some(q=>overlaps(q,r)))return null}
- else{bx=Math.max(6,Math.min(W-w-6-(y<200?64:0),bx));by=Math.max(6,Math.min(H-h-6,by));const up=by>H/2?-1:1;for(let t=0;t<8&&PLACED.some(q=>overlaps(q,[bx,by,w,h]));t++)by+=up*(h+2)}
+ else{bx=Math.max(6,Math.min(W-w-40-(y<200?30:0),bx));by=Math.max(6,Math.min(H-h-6,by));const up=by>H/2?-1:1;for(let t=0;t<8&&PLACED.some(q=>overlaps(q,[bx,by,w,h]));t++)by+=up*(h+2)}
  PLACED.push([bx,by,w,h]);
  ctx.textAlign="left";const tx=bx+10,ty=by+h/2+size*.36;ctx.save();
  /* star names sit on a dark panel so they read over the bright arm */
