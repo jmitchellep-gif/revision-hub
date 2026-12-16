@@ -37,10 +37,14 @@ const BK2=[["1. Forces and Motion",[["momentum = mass × velocity",ps("p = m × 
   ["input power = output power",ps("V<sub>p</sub> I<sub>p</sub> = V<sub>s</sub> I<sub>s</sub>")+`<span class="pn">for 100% efficiency</span>`]]],
  ["8. Astrophysics",[[pf("change in wavelength","reference wavelength")+" = "+pf("velocity of a galaxy","speed of light"),ps(pf("λ − λ<sub>0</sub>","λ<sub>0</sub>")+" = "+pf(u("Δ")+"λ","λ<sub>0</sub>")+" = "+pf("v","c"))]]]];
 const bkT=B=>`<table class="pbk">${B.map(([h,R])=>`<tr><th colspan="2">${h}</th></tr>`+R.map(([w,s,wide])=>wide===2?`<tr><td colspan="2">${w}</td></tr>`:wide?`<tr class="wide${wide===3?" t3":""}"><td colspan="2">${w}<div class="pws">${s}</div></td></tr>`:`<tr><td>${w}</td><td>${s}</td></tr>`).join("")).join("")}</table>`;
+/* Student's route (John, 16 Dec): "4PH1" separate Physics (default) or "4SD0" Double Award. Double Award never sees Physics-only
+   content: the booklet's Physics-only page and its lead-in line, and Physics-only units. Set in the student's profile; ?route=4SD0 for demos. */
+const ROUTE=()=>{const q=(location.search.match(/[?&]route=(4PH1|4SD0)/)||[])[1];if(q)return q;try{return localStorage.getItem("lk-route")||"4PH1"}catch(e){return "4PH1"}};
+const setRoute=r=>{try{localStorage.setItem("lk-route",r)}catch(e){}render()};
 const bookletHTML=()=>`<div class="ltlist"><div class="pbook" aria-label="Equation list, as given in the exam">
  <p>These equations may be required for both International GCSE Physics (4PH1) and International GCSE Combined Science (4SD0) papers.</p>${bkT(BK1)}
- <p>The equations on the following page will only be required for International GCSE Physics.</p><hr>
- <p>These additional equations may be required in International GCSE Physics papers 2P and 2PR.</p>${bkT(BK2)}
+ ${ROUTE()==="4PH1"?`<p>The equations on the following page will only be required for International GCSE Physics.</p><hr>
+ <p>These additional equations may be required in International GCSE Physics papers 2P and 2PR.</p>${bkT(BK2)}`:""}
  <p><b>END OF EQUATION LIST</b></p></div><p class="cap" style="margin-top:10px">Pearson's 4PH1 Equation Booklet, exactly as given in the exam (June 2026 papers).</p></div>`;
 let EQV="eq",TOOL=0,VIEW="grouped",TOPIC=1,OPENST=null,CALC="",CANS="",CJUST=false,UNDO=[];
 try{const v=JSON.parse(localStorage.getItem("lk-tools")||"null");if(v){TOOL=v.t;VIEW=v.v;TOPIC=v.p}}catch(e){}
@@ -82,7 +86,7 @@ function html(){const tabs=[["calc","Calculator"],["paper","Equations"],["book",
  return `<div class="mhead" style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--edge)"><h2 style="flex:1;margin:0">Tools</h2><button class="icon quiet" data-lt="close" aria-label="Close (Esc)" title="Close (Esc)">${ic("close")}</button></div>
  <div class="ltbody"><div class="ltseg main" role="tablist">${tabs.map(([i,n],k)=>`<button role="tab" data-tool="${k}" aria-selected="${TOOL===k}">${ic(i,18)}${n}</button>`).join("")}</div>
  ${TOOL===0?`<div class="calc"><div class="scr" id="ltScr" role="status">${esc(CALC)||"0"}</div>${CKEYS.map(([k,c])=>`<button data-k="${k}" class="${c}">${k}</button>`).join("")}<div class="cap" id="ltAns" style="grid-column:1/-1;text-align:right">${CANS!==""?"Ans = "+esc(CANS):""}</div></div><p class="cap" style="margin-top:10px">Only what 4PH1 needs: standard form, powers, roots and sine (degrees). Keys work too.</p>`
- :TOOL===1?`<div class="ltseg"><button data-eqv="eq" aria-pressed="${EQV==="eq"}">Exam equation list</button><button data-eqv="units" aria-pressed="${EQV==="units"}">Units and prefixes (ours)</button></div>${EQV==="units"?`<div class="ltlist"><p class="cap" style="margin:0 0 8px">Our own help sheet. Not part of the exam booklet.</p>${UNITS.map(([g,L])=>`<h3 class="eqh">${g}</h3><table class="units">${L.map(([q,n,sy,po])=>`<tr${po?' class="po"':""}><td>${q}${po?' <span class="cap">Physics only</span>':""}</td><td>${n}</td><td class="sym">${sy}</td></tr>`).join("")}</table>`).join("")}<h3 class="eqh">Prefixes</h3><table class="units">${PREF.map(([n,sy,v])=>`<tr><td>${n}</td><td class="sym">${sy}</td><td class="sym">${v}</td></tr>`).join("")}</table></div>`:bookletHTML()}`
+ :TOOL===1?`<div class="ltseg"><button data-eqv="eq" aria-pressed="${EQV==="eq"}">Exam equation list</button><button data-eqv="units" aria-pressed="${EQV==="units"}">Units and prefixes (ours)</button></div>${EQV==="units"?`<div class="ltlist"><p class="cap" style="margin:0 0 8px">Our own help sheet. Not part of the exam booklet.</p>${UNITS.map(([g,L])=>`<h3 class="eqh">${g}</h3><table class="units">${L.filter(r=>!r[3]||ROUTE()==="4PH1").map(([q,n,sy,po])=>`<tr${po?' class="po"':""}><td>${q}${po?' <span class="cap">Physics only</span>':""}</td><td>${n}</td><td class="sym">${sy}</td></tr>`).join("")}</table>`).join("")}<h3 class="eqh">Prefixes</h3><table class="units">${PREF.map(([n,sy,v])=>`<tr><td>${n}</td><td class="sym">${sy}</td><td class="sym">${v}</td></tr>`).join("")}</table></div>`:bookletHTML()}`
  :specHTML()}</div>`}
 function render(){const d=$("#ltDrawer");if(d)d.innerHTML=html()}
 function open(i){if(i!=null)TOOL=i;save();let d=$("#ltDrawer");if(!d){d=document.createElement("aside");d.id="ltDrawer";d.className="drawer lt";d.setAttribute("aria-label","Tools");document.body.appendChild(d)}
@@ -104,5 +108,5 @@ document.addEventListener("keydown",e=>{const d=$("#ltDrawer");if(!d||!d.classLi
  if(e.key==="Escape"){close();return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&TOOL===2){e.preventDefault();undo();return}
  if(TOOL!==0||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=/^[0-9]$/.test(e.key)?e.key:CKB[e.key];if(!k)return;e.preventDefault();press(k)});
-return {open,close,starR,LV5,band};
+return {open,close,starR,LV5,band,route:ROUTE,setRoute};
 })();
