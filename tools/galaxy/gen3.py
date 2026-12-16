@@ -56,16 +56,23 @@ def fnv(st):
     for ch in st: h^=ord(ch);h=(h*16777619)&0xffffffff
     return h/4294967296
 old=json.load(open('layout.json'));stars={}
+QS={};PX={}
+for k,a in enumerate(A):
+    r,f=tabs[k];n=len(a['stars']);x,y=toimg(r,centre(k,r)+np.log(r)/b)
+    qa,qb=.16,.9;xa,ya=np.interp(qa,f,x),np.interp(qa,f,y);xb,yb=np.interp(qb,f,x),np.interp(qb,f,y)
+    ux,uy=(xb-xa),(yb-ya);L=np.hypot(ux,uy);ux/=L;uy/=L
+    m=(f>=qa)&(f<=qb);pr=np.maximum.accumulate((x[m]-xa)*ux+(y[m]-ya)*uy)
+    PX[k]=(-uy,ux);tg=np.linspace(pr[0],pr[-1],n);QS[k]=list(np.interp(tg,pr+np.arange(len(pr))*1e-6,f[m]))
 for k,a in enumerate(A):
     r,f=tabs[k]
     for j,st in enumerate(a['stars']):
-        qq=old['stars'][st['id']][2];h=fnv(st['id']);h2=fnv(st['id']+'~');side=(1 if j%2 else -1)*(-1 if h2>.85 else 1)
-        qn=qq*.93;off=side*(.05+.17*h)
+        h=fnv(st['id']);h2=fnv(st['id']+'~');side=(1 if j%2 else -1)*(-1 if h2>.85 else 1)
+        qn=QS[k][j];off=side*(.05+.17*h)
         for _ in range(40):
-            rr=float(np.interp(qn,f,r));lo,w=sector(k,rr);x,y=toimg(rr,centre(k,rr)+w*off*.55+np.log(rr)/b)
+            rr=float(np.interp(qn,f,r));lo,w=sector(k,rr);x,y=toimg(rr,centre(k,rr)+np.log(rr)/b);x=x+PX[k][0]*off*w*rr*.85*.6;y=y+PX[k][1]*off*w*rr*.85*.6
             xi,yi=int(round(x)),int(round(y))
             if 0<=xi<W and 0<=yi<H and lab[yi,xi]==k+1 and al[yi,xi]>.6: break
-            off*=.7;qn-=.006
+            off*=.6
         qq=float(np.interp(rr,r,f))
         stars[st['id']]=[round(float(x),1),round(float(y),1),round(qq,4)]
 json.dump({'arms':arms,'stars':stars},open('layout3.json','w'))

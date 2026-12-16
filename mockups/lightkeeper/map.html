@@ -202,11 +202,11 @@ function draw(now){
  /* labels last, so they sit above everything: topic names first, then star names where they fit */
  PLACED=[];TOP.forEach(T=>{const L=T.L,tip=LK_LAYOUT.tip(T,at),[lx,ly]=SC(tip.x,tip.y),c=Math.cos(tip.a),sn=Math.sin(tip.a),dim=L<0;
   /* names live at the outer end of each arm; unexplored arms are muted */
-  ctx.globalAlpha=(dim?.6:1)*(FOCA>.01&&FOCI>=0&&TOP.indexOf(T)!==FOCI?1-.55*FOCA:1);T.lab=pill(lx+c*22,ly+sn*22,L>=0?`${T.n} · ${T.lit} of ${T.nodes.length}`:T.n,dim?"#c9cde0":T.c,dim?14:15,c>.35?"left":c<-.35?"right":"center");ctx.globalAlpha=1});
+  const other=FOCA>.01&&FOCI>=0&&TOP.indexOf(T)!==FOCI;if(other&&FOCA>.6){T.lab=null;return}ctx.globalAlpha=(dim?.6:1)*(other?1-FOCA/.6:1);T.lab=pill(lx+c*22,ly+sn*22,L>=0?`${T.n} · ${T.lit} of ${T.nodes.length}`:T.n,dim?"#c9cde0":T.c,dim?14:15,c>.35?"left":c<-.35?"right":"center");ctx.globalAlpha=1});
  NODES.forEach(n=>n.lab=null);
  /* star names only for the arm being looked at (John, 16 Dec): chosen by clicking its name or its stars' cloud, or the arm nearest the centre when zoomed in */
  const F=focusArm(z);
- if(FOC>=0&&F===FOC&&FOCA>.3){const ns=NODES.filter(n=>n.vis&&n.s.t-1===F).sort((p,q)=>p.sy-q.sy);if(ns.length){
+ if(FOC>=0&&F===FOC&&FOCA>.3){const ns=NODES.filter(n=>n.vis&&n.s.t-1===F).sort((p,q)=>p.j-q.j);if(ns.length){
   /* a list beside the upright arm, in the arm's own order; each name is tied to its star by a fine line */
   const gx=Math.min(W-300,Math.max(...ns.map(n=>n.sx))+70),gap=32,ys=[];ns.forEach((n,j)=>ys.push(Math.max(n.sy,j?ys[j-1]+gap:56)));
   const over=ys[ys.length-1]-(H-40);if(over>0)for(let j=ys.length-1;j>=0;j--){ys[j]-=over;if(j&&ys[j-1]>ys[j]-gap)ys[j-1]=ys[j]-gap;else break}
@@ -230,7 +230,7 @@ function flareOf(i){if(FLARES[i])return FLARES[i];const c=document.createElement
 /* light spreading through the arm: everything nearer the core than the front is lit; the edge is ragged (noise) and a little brighter, like light catching */
 const SPM=document.createElement("canvas"),SPT=document.createElement("canvas");let SPD=null;
 function spread(i,front){const {HW,HH,hl,prog,noi,al}=AM;if(SPM.width!==HW){SPM.width=SPT.width=HW;SPM.height=SPT.height=HH;SPD=SPM.getContext("2d").createImageData(HW,HH)}
- const d=SPD.data;d.fill(0);const L=hl[i];for(let k=0;k<L.length;k+=2){const h=L[k],p=L[k+1],x=front-prog[p]+(noi[p]-.5)*.09;if(x<=-.04)continue;const fill=Math.min(1,(x+.04)/.06),rim=Math.exp(-x*x/.0016),o=h*4;d[o]=d[o+1]=d[o+2]=255;d[o+3]=Math.min(255,255*al[p]*(fill*.8+rim*.6))}
+ const d=SPD.data;d.fill(0);const L=hl[i];for(let k=0;k<L.length;k+=2){const h=L[k],p=L[k+1],x=front-prog[p]+(noi[p]-.5)*.09;if(x<=-.04)continue;const fill=Math.min(1,(x+.04)/.06),rim=Math.exp(-x*x/.0016),o=h*4;d[o]=d[o+1]=d[o+2]=255;d[o+3]=Math.min(255,255*al[p]*Math.min(1,fill+rim*.35))}
  SPM.getContext("2d").putImageData(SPD,0,0);const g=SPT.getContext("2d");g.clearRect(0,0,HW,HH);g.globalCompositeOperation="source-over";try{g.filter="blur(3px)"}catch(e){}g.drawImage(SPM,0,0);g.filter="none";g.globalCompositeOperation="source-in";g.drawImage(flareOf(i),0,0,HW,HH);g.globalCompositeOperation="source-over";return SPT}
 /* arms in order round the spiral (by where each leaves the core), starting from arm 1 */
 let SPIRAL=null;const spiralOrder=()=>{const a0=TOP.map(T=>{const [x,y]=at(T.arm,0);return Math.atan2(y-CORE[1],x-CORE[0])});return TOP.map((T,i)=>i).sort((p,q)=>((a0[p]-a0[0]+20*Math.PI)%(2*Math.PI))-((a0[q]-a0[0]+20*Math.PI)%(2*Math.PI)))};
@@ -250,7 +250,7 @@ function celState(now){if(!CEL)return null;const t=CELT!=null?+CELT:now-CEL.t0,T
   /* timing (John, 17 Dec): the wave; then a SLOW dim until the galaxy is really faint; a SUDDEN bright flare held about half a second; then a fade back to the new, brighter arm */
   const sd=t<d0?0:t<d1?ramp(t,d0,d1)**1.3:t<f1?1-ramp(t,d1,f1):0;
   return{tw:t<d0?.3:.55*(1-ramp(t,h1+600,e1)),dim:t<d1?.5*ramp(t,0,500)+.32*sd:.82*sd,surge:t<d1?0:.6*ramp(t,d1,f1)*(1-ramp(t,h1,e1)),
-   flares:[{i:CEL.arm,a:t<d0?1:t<d1?1-.92*ramp(t,d0,d1):t<h1?.08+1.22*ramp(t,d1,f1):1.3*(1-ramp(t,h1,e1)),front:t<2900?front:null}],
+   flares:[{i:CEL.arm,a:t<d0?1:t<d1?1-.92*ramp(t,d0,d1):t<h1?.08+1.22*ramp(t,d1,f1):1.3*(1-ramp(t,h1,e1)),front:t<2900?front:t<d1?1.3:null}],
    lit:n=>{const tt=t-(500+2400*n.d/A.len);if(tt<0)return -1;ring(n);return tt}}}
  if(CEL.v==="ignite"){const gap=230,last=500+gap*(ns.length-1),end=last+4200;if(stop(end))return null;
   return{tw:.4*(1-ramp(t,last+1500,end)),dim:.55*ramp(t,0,500)*(1-ramp(t,last+300,last+700)),surge:.35*ramp(t,last+300,last+650)*(1-ramp(t,last+800,last+3600)),flares:[{i:CEL.arm,a:1.1*ramp(t,last+300,last+650)*(1-ramp(t,last+800,last+3800))}],
@@ -264,7 +264,7 @@ function celState(now){if(!CEL)return null;const t=CELT!=null?+CELT:now-CEL.t0,T
     then the galaxy dims down while the stars twinkle hard, and every arm flares at once and settles */
  if(CEL.v==="armsflare"){const per=170,s0=400,E=2900,d0=3000,d1=4500,f1=4580,h1=5100,end=7600;if(stop(end))return null;
   const sd=t<d0?0:t<d1?ramp(t,d0,d1)**1.3:t<f1?1-ramp(t,d1,f1):0;
-  const fl=TOP.map((T,i)=>{const o=s0+per*SPIRAL.indexOf(i),u=ramp(t,o,E);if(u<=0)return null;return{i,a:t<d0?1:t<d1?1-.92*ramp(t,d0,d1):t<h1?.08+1.1*ramp(t,d1,f1):1.18*(1-ramp(t,h1,end-200)),front:u<1?(1-(1-u)**1.8)*1.08:null}}).filter(Boolean);
+  const fl=TOP.map((T,i)=>{const o=s0+per*SPIRAL.indexOf(i),u=ramp(t,o,E);if(u<=0)return null;return{i,a:t<d0?1:t<d1?1-.92*ramp(t,d0,d1):t<h1?.08+1.1*ramp(t,d1,f1):1.18*(1-ramp(t,h1,end-200)),front:u<1?(1-(1-u)**1.8)*1.08:t<d1?1.3:null}}).filter(Boolean);
   return{tw:t<d0?.3:.5*(1-ramp(t,h1+600,end)),dim:t<d1?.55*ramp(t,0,400)+.27*sd:.82*sd,surge:t<d1?0:.6*ramp(t,d1,f1)*(1-ramp(t,h1,end-200)),flares:fl,
    lit:(n,i)=>{const o=s0+per*SPIRAL.indexOf(i),tt=t-(o+(E-o)*(1-Math.pow(1-Math.min(1,n.d/TOP[i].arm.len/1.08),1/1.8)));if(tt<0)return -1;ring(n);return tt}}}
  /* whole galaxy, "core": the galaxy dims, light gathers at the dim core, then it ignites in a burst that sweeps out over the arms and settles */
@@ -278,7 +278,14 @@ addEventListener("message",e=>{const d=e.data;if(d&&d.lkCelebrate)celebrate(d.lk
 /* draw only when something changes: still by default, light on Chromebooks */
 /* the galaxy can never be dragged off screen: it fills the view, or stays centred when smaller than it */
 function clampCam(o){if(Math.abs(o.r||0)>.01)return o;const hw=W/(2*o.s),hh=H/(2*o.s);o.x=IW*o.s>=W?Math.max(hw,Math.min(IW-hw,o.x)):IW/2;o.y=IH*o.s>=H?Math.max(hh,Math.min(IH-hh,o.y)):IH/2;return o}
-function frame(now){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;{const d=Math.atan2(Math.sin((goal.r||0)-cam.r),Math.cos((goal.r||0)-cam.r));if(Math.abs(d)>1e-3){cam.r+=d*(RM?1:.045);moving=true}else cam.r=goal.r||0;TURN=Math.abs(d)>.02}for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:TURN?.05:.14);moving=true}else cam[q]=goal[q]}
+function frame(now){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;
+ /* turning the view is a timed, eased swing (John, 17 Dec: slower, never jerky); the further it turns, the longer it takes */
+ if(goal!==TWG){TWG=goal;const dr=Math.atan2(Math.sin((goal.r||0)-cam.r),Math.cos((goal.r||0)-cam.r));TW=Math.abs(dr)>.02&&!RM?{t0:now,dur:1100+900*Math.abs(dr)/Math.PI,f:{x:cam.x,y:cam.y,s:cam.s,r:cam.r},dr}:null}
+ if(TW){const u=Math.min(1,(now-TW.t0)/TW.dur),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,f=TW.f;
+  /* zoom eases through a log scale so it feels even; position and turn share the same curve */
+  cam.x=f.x+(goal.x-f.x)*e;cam.y=f.y+(goal.y-f.y)*e;cam.s=Math.exp(Math.log(f.s)+(Math.log(goal.s)-Math.log(f.s))*e);cam.r=f.r+TW.dr*e;moving=true;if(u>=1){TW=null;cam.r=goal.r||0}}
+ else{const d=Math.atan2(Math.sin((goal.r||0)-cam.r),Math.cos((goal.r||0)-cam.r));if(Math.abs(d)>1e-3){cam.r+=d*(RM?1:.06);moving=true}else cam.r=goal.r||0
+ for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}}
  if(IGN.length){bakeMask();compose();if(IGN.every(f=>now-f.t0>1400))IGN.length=0;moving=true}
  {const tg=FOC>=0?1:0;if(FOC>=0)FOCI=FOC;const dA=tg-FOCA;if(Math.abs(dA)>.005){FOCA+=dA*(RM?1:.12);moving=true}else FOCA=tg}
  if(FX.length||(TWZ>.01&&!RM)||CEL)moving=true;if(moving||dirty){draw(now);dirty=0}}
@@ -322,18 +329,18 @@ addEventListener("keydown",e=>{if(e.key==="+"||e.key==="=")zoomAt(1.25);else if(
 /* #topic-N in the map's own address focuses an arm */
 function focusHash(){const m=location.hash.match(/topic-(\d)/);if(m)focusOn(+m[1]-1)}
 /* one arm at a time (same as chart.html) */
-let FOC=-1,FOCI=-1,FOCA=0,TWZ=1,TURN=false;const MUTES={};
+let FOC=-1,FOCI=-1,FOCA=0,TWZ=1,TURN=false,TW=null,TWG=null,FOCS=0;const MUTES={};
 /* everything outside the arm darkened; inside the arm only lightly, following the arm's true shape */
 function muteOf(i){if(MUTES[i])return MUTES[i];const c=document.createElement("canvas");c.width=IW;c.height=IH;const g=c.getContext("2d");g.fillStyle="rgba(3,5,13,.72)";g.fillRect(0,0,IW,IH);
  const id=g.createImageData(IW,IH),d=id.data,{lab,al}=AM;for(let p=0;p<lab.length;p++)if(lab[p]===i+1){const o=p*4;d[o]=d[o+1]=d[o+2]=255;d[o+3]=Math.min(1,al[p]*1.6)*255*.7}
  const m=document.createElement("canvas");m.width=IW;m.height=IH;m.getContext("2d").putImageData(id,0,0);g.globalCompositeOperation="destination-out";try{g.filter="blur(10px)"}catch(e){}g.drawImage(m,0,0);g.filter="none";g.globalCompositeOperation="source-over";return MUTES[i]=c}
-function focusArm(z){if(z<1.12&&FOC>=0&&userMoved&&goal.s<=homeS()*1.12){FOC=-1;goal.r=0}if(FOC>=0)return FOC;if(z<1.6)return -1;let best=-1,bd=1e9;NODES.forEach(n=>{if(!n.vis)return;const d=Math.hypot(n.sx-W/2,n.sy-H/2);if(d<bd){bd=d;best=n.s.t-1}});return best}
+function focusArm(z){if(FOC>=0&&!TW&&goal.s<FOCS*.8&&goal.s<=homeS()*1.12){FOC=-1;goal={...goal,r:0}}if(FOC>=0)return FOC;if(z<1.6)return -1;let best=-1,bd=1e9;NODES.forEach(n=>{if(!n.vis)return;const d=Math.hypot(n.sx-W/2,n.sy-H/2);if(d<bd){bd=d;best=n.s.t-1}});return best}
 function focusOn(i){FOC=i;if(!W){setTimeout(()=>focusOn(i),60);return}
  /* the arm is turned to hang down from the core (core at the top, John 17 Dec), so its stars run up the screen and their names can sit in a list beside them (John, 17 Dec) */
  const ns=TOP[i].nodes,a=ns[0],b=ns[ns.length-1];let r=Math.PI/2-Math.atan2(b.y-a.y,b.x-a.x);r=Math.atan2(Math.sin(r),Math.cos(r));const c=Math.cos(r),sn=Math.sin(r);
  const R=ns.map(n=>[n.x*c-n.y*sn,n.x*sn+n.y*c]),xs=R.map(p=>p[0]),ys=R.map(p=>p[1]),x0=Math.min(...xs)-50,x1=Math.max(...xs)+50,y0=Math.min(...ys)-50,y1=Math.max(...ys)+50;
  const sc=clampS(Math.min(W*.46/(x1-x0),(H-120)/(y1-y0))),ux=(x0+x1)/2+W*.16/sc,uy=(y0+y1)/2;
- userMoved=true;goal={x:ux*c+uy*sn,y:-ux*sn+uy*c,s:sc,r};dirty=1}
+ userMoved=true;goal={x:ux*c+uy*sn,y:-ux*sn+uy*c,s:sc,r};FOCS=sc;dirty=1}
 addEventListener("hashchange",focusHash);setTimeout(focusHash,50);
 </script>
 </body></html>
