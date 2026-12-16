@@ -22,6 +22,8 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .tip b{font:400 19px/1.2 var(--font-chart-sc);display:block}
 .tip small{display:block;font-style:italic;color:var(--chart-sepia);font-size:16px}
 .tip ul{margin:6px 0 0;padding:0;list-style:none}.tip li{margin:3px 0;font-size:16px}.tip li i{font-style:normal;font-family:var(--font-body);font-weight:700;font-size:13px;color:var(--chart-sepia);margin-right:6px}
+.night body,.night{background:var(--night-desk)}
+.night .tip{background:var(--panel-solid);border-color:var(--edge2);color:var(--ink)}.night .tip small,.night .tip li i{color:var(--mut)}
 .bg .ctl,.bg .lay,.bg .tip{display:none}.bg canvas{pointer-events:none;cursor:default}
 </style></head>
 <body>
@@ -44,7 +46,9 @@ const fading=s=>stage(s)>=2&&s.pts.map(ptById).some(ptDue);
 let GAME=true;try{GAME=localStorage.getItem("lk-game")!=="off"}catch(e){}
 const STN=GAME?["Glimmer","Protostar","Young star","Bright star"]:["Not started","Started","Secure","Exam-ready"];
 const nav=h=>{try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
-const C=PAL.chart,cv=document.getElementById("cv"),ctx=cv.getContext("2d"),tip=document.getElementById("tip");
+/* two looks: NIGHT (default: white star points on black) and ?style=paper (ink on aged paper, Gemini plate + arms) */
+const NIGHT=!/[?&]style=paper/.test(location.search);if(NIGHT)document.documentElement.classList.add("night");
+const C=NIGHT?PAL.night:PAL.chart,cv=document.getElementById("cv"),ctx=cv.getContext("2d"),tip=document.getElementById("tip");
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 /* --- geometry: the SAME arm centre-lines and star layout as map.html (traced from the painted galaxy, 1344 x 756 image pixels), so the chart and the painted map line up --- */
@@ -86,11 +90,12 @@ const mk=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;r
 /* --- the paper plate. If Gemini's plate (img/chart/plate.jpg) exists it is used; until then code draws a stand-in --- */
 const PLATE=mk(SW*RES,SH*RES),INK=mk(SW*RES,SH*RES);
 const toP=(g)=>{g.setTransform(RES,0,0,RES,-SX*RES,-SY*RES)};
-const PIMG=new Image();let plateImg=false;PIMG.onload=()=>{plateImg=true;bakePlate();dirty=1};PIMG.src="img/chart/plate.jpg";
-const AIMG=new Image();let armImg=false;AIMG.onload=()=>{armImg=true;bakeArms();dirty=1};AIMG.src="img/chart/arms.png";
+const PIMG=new Image();let plateImg=false;PIMG.onload=()=>{plateImg=true;bakePlate();dirty=1};if(!NIGHT)PIMG.src="img/chart/plate.jpg?v=1";
+const AIMG=new Image();let armImg=false;AIMG.onload=()=>{armImg=true;bakeArms();dirty=1};if(!NIGHT)AIMG.src="img/chart/arms.jpg?v=1";
 function bakePlate(){const g=PLATE.getContext("2d"),W2=SW*RES,H2=SH*RES;g.setTransform(1,0,0,1,0,0);
- if(plateImg){g.drawImage(PIMG,0,0,W2,H2);return}
+ if(plateImg){g.drawImage(PIMG,0,0,W2,H2);toP(g);cartoText(g);g.setTransform(1,0,0,1,0,0);return}
  g.fillStyle=C.paper;g.fillRect(0,0,W2,H2);const r=rng(7);
+ if(NIGHT){nightSky(g,r,W2,H2)}else{
  /* foxing and tea stains */
  g.globalCompositeOperation="multiply";
  for(let i=0;i<70;i++){const x=r()*W2,y=r()*H2,R=(60+r()*320)*RES,q=g.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,C.paper2);q.addColorStop(1,C.paper);g.globalAlpha=.12+r()*.22;g.fillStyle=q;g.beginPath();g.arc(x,y,R,0,7);g.fill()}
@@ -98,21 +103,39 @@ function bakePlate(){const g=PLATE.getContext("2d"),W2=SW*RES,H2=SH*RES;g.setTra
  g.globalAlpha=.55;[[0,0,90*RES,0],[W2,0,W2-90*RES,0],[0,0,0,90*RES],[0,H2,0,H2-90*RES]].forEach(([x0,y0,x1,y1])=>{const q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,C.stain);q.addColorStop(1,C.paper);g.fillStyle=q;g.fillRect(0,0,W2,H2)});
  g.globalCompositeOperation="source-over";
  /* fibre grain */
- const id=g.getImageData(0,0,W2,H2),d=id.data;for(let i=0;i<d.length;i+=4){const v=(r()-.5)*16;d[i]+=v;d[i+1]+=v;d[i+2]+=v}g.putImageData(id,0,0);
+ const id=g.getImageData(0,0,W2,H2),d=id.data;for(let i=0;i<d.length;i+=4){const v=(r()-.5)*16;d[i]+=v;d[i+1]+=v;d[i+2]+=v}g.putImageData(id,0,0);}
  toP(g);
  /* graticule: faint pencil grid, then the border with its scale */
- g.strokeStyle=C.pencil;g.lineWidth=.6;g.globalAlpha=.28;for(let x=SX+60;x<SX+SW-40;x+=100){g.beginPath();g.moveTo(x,SY+34);g.lineTo(x,SY+SH-34);g.stroke()}for(let y=SY+50;y<SY+SH-40;y+=100){g.beginPath();g.moveTo(SX+34,y);g.lineTo(SX+SW-34,y);g.stroke()}
+ g.strokeStyle=C.pencil;g.lineWidth=.6;g.globalAlpha=NIGHT?.7:.28;for(let x=SX+60;x<SX+SW-40;x+=100){g.beginPath();g.moveTo(x,SY+34);g.lineTo(x,SY+SH-34);g.stroke()}for(let y=SY+50;y<SY+SH-40;y+=100){g.beginPath();g.moveTo(SX+34,y);g.lineTo(SX+SW-34,y);g.stroke()}
  g.globalAlpha=.85;g.strokeStyle=C.ink;g.lineWidth=2.2;g.strokeRect(SX+22,SY+22,SW-44,SH-44);g.lineWidth=.8;g.strokeRect(SX+32,SY+32,SW-64,SH-64);
  for(let x=SX+32;x<=SX+SW-32;x+=10){const t=(x-SX-32)%100===0?8:(x-SX-32)%50===0?6:3;[SY+32,SY+SH-32].forEach((y,k)=>{g.beginPath();g.moveTo(x,y);g.lineTo(x,y+(k?-t:t));g.stroke()})}
  for(let y=SY+32;y<=SY+SH-32;y+=10){const t=(y-SY-32)%100===0?8:(y-SY-32)%50===0?6:3;[SX+32,SX+SW-32].forEach((x,k)=>{g.beginPath();g.moveTo(x,y);g.lineTo(x+(k?-t:t),y);g.stroke()})}
  g.fillStyle=C.sepia;g.font=`italic 11px ${getComputedStyle(document.documentElement).getPropertyValue("--font-chart")}`;g.textAlign="center";
  for(let i=0,x=SX+32;x<=SX+SW-32;x+=100,i++){g.fillText(`${(i*24/((SW-64)/100))|0}h`,x,SY+16)}
- compass(g,SX+SW-150,SY+150,70);cartouche(g);g.globalAlpha=1;g.setTransform(1,0,0,1,0,0)}
+ compass(g,SX+150,SY+150,62);cartouche(g);g.globalAlpha=1;g.setTransform(1,0,0,1,0,0)}
 function compass(g,x,y,R){g.save();g.translate(x,y);g.strokeStyle=C.ink;g.fillStyle=C.ink;g.globalAlpha=.8;g.lineWidth=.9;
  [R,R*.82,R*.3].forEach(r=>{g.beginPath();g.arc(0,0,r,0,7);g.stroke()});
  for(let i=0;i<32;i++){const a=i*Math.PI/16,t=i%4?4:9;g.beginPath();g.moveTo(Math.cos(a)*R,Math.sin(a)*R);g.lineTo(Math.cos(a)*(R-t),Math.sin(a)*(R-t));g.stroke()}
  for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,L=i%2?R*.55:R*.95,w=i%2?6:9;g.save();g.rotate(a);g.beginPath();g.moveTo(L,0);g.lineTo(0,-w);g.lineTo(0,w);g.closePath();g.globalAlpha=.85;g.stroke();g.beginPath();g.moveTo(L,0);g.lineTo(0,-w);g.lineTo(0,0);g.closePath();g.fill();g.restore()}
  g.font=`15px ${getComputedStyle(document.documentElement).getPropertyValue("--font-chart-sc")}`;g.textAlign="center";g.globalAlpha=.9;g.fillText("N",0,-R-8);g.restore()}
+/* night: a few faint background field stars, so the sky never looks like flat paint */
+function nightSky(g,r,W2,H2){for(let i=0;i<900;i++){const x=r()*W2,y=r()*H2,m=Math.pow(r(),3);g.fillStyle=C.sepia;g.globalAlpha=.15+.45*m;g.beginPath();g.arc(x,y,(.4+m*1.1)*RES,0,7);g.fill()}g.globalAlpha=1}
+/* night arms: each arm is a cloud of thousands of tiny white points, densest along its spine, with a faint glow.
+   Explored stretches are bright; the rest stays dim but visible (every arm is open from day one). */
+function nightArms(g){const r=rng(23),wid=(A,d)=>40-26*(d/A.len);g.lineCap="round";
+ /* core: dense point cloud and a soft glow */
+ g.save();g.filter=`blur(${18*RES}px)`;g.fillStyle=C.ink;g.globalAlpha=.22;g.beginPath();g.ellipse(CORE[0],CORE[1],70,52,-.3,0,7);g.fill();g.restore();
+ for(let i=0;i<5000;i++){const a=r()*7,rr=Math.abs(gauss(r))*80,x=CORE[0]+Math.cos(a)*rr*1.2,y=CORE[1]+Math.sin(a)*rr*.85,m=Math.pow(r(),4);g.fillStyle=C.ink;g.globalAlpha=Math.min(1,(.18+.6*m)*(1.2-rr/110));g.beginPath();g.arc(x,y,.35+m*.9,0,7);g.fill()}
+ TOP.forEach(T=>{if(ARMSET&&!ARMSET.has(T.i+1))return;const A=T.arm,end=armEnd(T);
+  /* faint glow band, in short chunks so it tapers */
+  g.save();g.filter=`blur(${12*RES}px)`;for(let d=0;d<A.len;d+=40){const lit=d<=end;g.strokeStyle=C.ink;g.globalAlpha=lit?.07:.03;g.lineWidth=wid(A,d+20)*1.5;g.beginPath();for(let e=d;e<=Math.min(A.len,d+40);e+=4){const [x,y]=at(A,e);e===d?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}g.restore();
+  /* points: more near the core, scattered wider at the edges; a few brighter ones */
+  const N=Math.round(A.len*16);for(let i=0;i<N;i++){const d=A.len*Math.pow(r(),1.25),[x,y,a]=at(A,d),off=gauss(r)*wid(A,d)*.9,px=x-Math.sin(a)*off+gauss(r)*3,py=y+Math.cos(a)*off+gauss(r)*3,lit=d<=end,m=Math.pow(r(),5),fall=1-.45*d/A.len;
+   g.fillStyle=lit?C.ink:C.sepia;g.globalAlpha=Math.min(1,(lit?.3+.7*m:.2+.4*m)*fall);g.beginPath();g.arc(px,py,.3+m*(lit?1.1:.6),0,7);g.fill()}});
+ g.globalAlpha=1;g.setTransform(1,0,0,1,0,0)}
+/* Gemini's plate has an empty cartouche (bottom left, about 14% across and 81% down the sheet): code letters the title into it */
+function cartoText(g){const F=getComputedStyle(document.documentElement),x=SX+SW*.141,y=SY+SH*.808;g.save();g.textAlign="center";g.fillStyle=C.ink;
+ g.font=`22px ${F.getPropertyValue("--font-chart-sc")}`;g.fillText("The Physics Galaxy",x,y-4);g.font=`italic 14px ${F.getPropertyValue("--font-chart")}`;g.fillStyle=C.sepia;g.fillText("as charted from Earth",x,y+18);g.restore()}
 function cartouche(g){const x=SX+60,y=SY+SH-150,w=330,h=104,F=getComputedStyle(document.documentElement);g.save();g.globalAlpha=.9;g.strokeStyle=C.ink;g.lineWidth=1.6;
  g.beginPath();g.roundRect(x,y,w,h,14);g.stroke();g.lineWidth=.7;g.beginPath();g.roundRect(x+6,y+6,w-12,h-12,10);g.stroke();
  g.fillStyle=C.ink;g.textAlign="center";g.font=`26px ${F.getPropertyValue("--font-chart-sc")}`;g.fillText("The Physics Galaxy",x+w/2,y+44);
@@ -124,11 +147,14 @@ function cartouche(g){const x=SX+60,y=SY+SH-150,w=330,h=104,F=getComputedStyle(d
 function armEnd(T){return REF?1e9:T.L<0?0:T.nodes[T.L].d+22}
 function bakeArms(){const g=INK.getContext("2d");g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,INK.width,INK.height);toP(g);g.lineCap="round";
  if(armImg&&!REF){armsFromImage(g);return}
+ if(NIGHT&&!REF){nightArms(g);return}
  const r=rng(11);
  /* the core: a dense stippled bulge */
  for(let i=0;i<2600;i++){const a=r()*7,rr=Math.abs(gauss(r))*95,x=CORE[0]+Math.cos(a)*rr*1.15,y=CORE[1]+Math.sin(a)*rr*.85;g.fillStyle=C.ink;g.globalAlpha=.18+.5*(1-rr/120);g.beginPath();g.arc(x,y,.5+r()*.8,0,7);g.fill()}
  g.strokeStyle=C.ink;for(let k=0;k<5;k++){g.globalAlpha=.35;g.lineWidth=.7;g.beginPath();g.ellipse(CORE[0],CORE[1],28+k*11+r()*4,20+k*8+r()*3,-.25+r()*.1,0,7);g.stroke()}
  TOP.forEach(T=>{if(ARMSET&&!ARMSET.has(T.i+1))return;const A=T.arm,end=armEnd(T),wid=d=>46-32*(d/A.len);
+  /* soft graphite glow under the arm: a smudged band, wider near the core */
+  g.save();g.filter=`blur(${10*RES}px)`;g.lineCap="round";g.lineCap="butt";for(let d=0;d<A.len;d+=40){const inked=d<=end;g.strokeStyle=inked?C.sepia:C.pencil;g.globalAlpha=inked?.13:.06;g.lineWidth=wid(d+20)*1.7;g.beginPath();for(let e=d;e<=Math.min(A.len,d+40);e+=4){const [x,y]=at(A,e);e===d?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}g.restore();
   /* strands: several loose, slightly wandering pen lines */
   for(let k=0;k<7;k++){const o=-1+2*k/6+(r()-.5)*.2,ph=r()*7,amp=.12+r()*.12;let prev=null;
    for(let d=0;d<=A.len;d+=3){const [x,y,a]=at(A,d),w=wid(d),off=(o+Math.sin(d/38+ph)*amp)*w,px=x-Math.sin(a)*off,py=y+Math.cos(a)*off;
@@ -137,14 +163,14 @@ function bakeArms(){const g=INK.getContext("2d");g.setTransform(1,0,0,1,0,0);g.c
   const N=Math.round(A.len*5);for(let i=0;i<N;i++){const d=r()*A.len,[x,y,a]=at(A,d),off=gauss(r)*wid(d)*1.4,px=x-Math.sin(a)*off,py=y+Math.cos(a)*off,inked=d<=end;
    g.fillStyle=inked?C.ink:C.pencil;g.globalAlpha=inked?.25+r()*.45:.12+r()*.2;g.beginPath();g.arc(px,py,inked?.4+r()*.9:.4+r()*.5,0,7);g.fill()}
   /* hatching on the trailing edge, as engravers shade a curve */
-  for(let d=10;d<A.len;d+=9){const [x,y,a]=at(A,d),w=wid(d),nx=-Math.sin(a),ny=Math.cos(a),inked=d<=end,bx=x-nx*w*.9,by=y-ny*w*.9;
+  if(!REF)for(let d=10;d<A.len;d+=9){const [x,y,a]=at(A,d),w=wid(d),nx=-Math.sin(a),ny=Math.cos(a),inked=d<=end,bx=x-nx*w*.9,by=y-ny*w*.9;
    g.strokeStyle=inked?C.sepia:C.pencil;g.globalAlpha=inked?.16:.07;g.lineWidth=.5;g.beginPath();g.moveTo(bx,by);g.lineTo(bx-nx*w*.5+Math.cos(a)*5,by-ny*w*.5+Math.sin(a)*5);g.stroke()}});
  g.globalAlpha=1;g.setTransform(1,0,0,1,0,0)}
 /* Gemini's arm sheet: ink on white, same framing as the plate. Each arm is cut out by its own centre-line so arms show and hide one by one;
    the explored stretch is full ink, the rest a faint pencil ghost. */
 function armsFromImage(g){g.setTransform(1,0,0,1,0,0);const W2=INK.width,H2=INK.height,src=mk(W2,H2),s=src.getContext("2d");
  /* white -> transparent, keep the ink */
- s.drawImage(AIMG,-SX*RES,-SY*RES,IW*RES,IH*RES);const id=s.getImageData(0,0,W2,H2),d=id.data;for(let i=0;i<d.length;i+=4){const l=(d[i]+d[i+1]+d[i+2])/3;d[i+3]=Math.max(0,Math.min(255,(235-l)*1.6))}s.putImageData(id,0,0);
+ s.drawImage(AIMG,-SX*RES,-SY*RES,IW*RES,IH*RES);const id=s.getImageData(0,0,W2,H2),d=id.data;for(let i=0;i<d.length;i+=4){const l=(d[i]+d[i+1]+d[i+2])/3;d[i+3]=Math.max(0,Math.min(255,(230-l)*1.9))}s.putImageData(id,0,0);
  const cut=(fn)=>{const m=mk(W2,H2),q=m.getContext("2d");toP(q);q.lineCap="round";q.lineJoin="round";q.filter=`blur(${6*RES}px)`;fn(q);q.filter="none";q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation="source-in";q.drawImage(src,0,0);return m};
  const stroke=(q,A,d0,d1,w)=>{q.strokeStyle="#000";q.lineWidth=w;q.beginPath();for(let d=d0;d<=d1;d+=4){const [x,y]=at(A,d);d===d0?q.moveTo(x,y):q.lineTo(x,y)}q.stroke()};
  g.drawImage(cut(q=>{q.fillStyle="#000";q.beginPath();q.ellipse(CORE[0],CORE[1],120,95,0,0,7);q.fill()}),0,0);
@@ -175,8 +201,11 @@ function letter(lines,x,y,align,force){/* lines: [[text,font,colour]] */let w=0,
  lines.forEach(([t,f,c])=>{ctx.font=f;const tx=align==="right"?bx+w-ctx.measureText(t).width:align==="left"?bx:bx+(w-ctx.measureText(t).width)/2;ctx.strokeStyle=C.halo;ctx.lineWidth=4;ctx.strokeText(t,tx,yy);ctx.fillStyle=c;ctx.fillText(t,tx,yy);yy+=parseInt(f.match(/(\d+)px/)[1])*1.2});ctx.textBaseline="alphabetic";return r}
 
 /* --- star marks, as on an old atlas: size and fill say the stage, never colour --- */
-function drawStar(n,x,y,k){const st=n.st;ctx.strokeStyle=C.ink;ctx.fillStyle=C.ink;
- if(st===0){/* not started: a faint pencil ring, still clickable */ctx.globalAlpha=.55;ctx.strokeStyle=C.pencil;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,3.2*k,0,7);ctx.stroke();ctx.globalAlpha=1;return}
+function drawStar(n,x,y,k){const st=n.st;
+ /* night: a lit star also gets a soft glow, bigger for a brighter stage */
+ if(NIGHT&&st>=2){const R=(st===3?16:10)*k,q=ctx.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,C.ink);q.addColorStop(1,"rgba(0,0,0,0)");ctx.globalAlpha=st===3?.55:.35;ctx.fillStyle=q;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();ctx.globalAlpha=1}
+ ctx.strokeStyle=C.ink;ctx.fillStyle=C.ink;
+ if(st===0){/* not started: a faint pencil ring, still clickable */ctx.globalAlpha=NIGHT?.8:.55;ctx.strokeStyle=NIGHT?C.sepia:C.pencil;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,3.2*k,0,7);ctx.stroke();ctx.globalAlpha=1;return}
  if(st===1){/* started: open ink circle with a centre dot */ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(x,y,4.2*k,0,7);ctx.stroke();ctx.beginPath();ctx.arc(x,y,1.2*k,0,7);ctx.fill();}
  else if(st===2){/* secure: solid disc */ctx.beginPath();ctx.arc(x,y,4.6*k,0,7);ctx.fill()}
  else{/* exam-ready: solid disc in a fine ring, with four short rays, all the same way round */ctx.beginPath();ctx.arc(x,y,5.4*k,0,7);ctx.fill();ctx.lineWidth=.9;ctx.beginPath();ctx.arc(x,y,8.6*k,0,7);ctx.stroke();
@@ -192,7 +221,7 @@ function key(){const x=W-262,y=H-196;if(x<300||!SHOW.stars)return;ctx.save();ctx
 function draw(){if(REF){ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);const s=W/IW;ctx.drawImage(INK,(-SX)*RES,(-SY)*RES,IW*RES,IH*RES,0,0,W,IH*s);return}
  ctx.fillStyle=C.desk;ctx.fillRect(0,0,W,H);
  const [ox,oy]=SC(SX,SY);ctx.save();ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=30;ctx.shadowOffsetY=8;ctx.drawImage(PLATE,ox,oy,SW*cam.s,SH*cam.s);ctx.restore();
- ctx.imageSmoothingQuality="high";if(SHOW.arms){ctx.globalCompositeOperation="multiply";ctx.drawImage(INK,ox,oy,SW*cam.s,SH*cam.s);ctx.globalCompositeOperation="source-over"}
+ ctx.imageSmoothingQuality="high";if(SHOW.arms){ctx.globalCompositeOperation=NIGHT?"lighter":"multiply";ctx.drawImage(INK,ox,oy,SW*cam.s,SH*cam.s);ctx.globalCompositeOperation="source-over"}
  if(BG)return;
  const z=cam.s/homeS(),k=Math.max(.9,Math.min(1.8,z*.95));
  NODES.forEach(n=>{const [x,y]=SC(n.x,n.y);n.sx=x;n.sy=y;n.vis=SHOW.stars&&(!ARMSET||ARMSET.has(n.ti+1));if(n.vis)drawStar(n,x,y,k)});

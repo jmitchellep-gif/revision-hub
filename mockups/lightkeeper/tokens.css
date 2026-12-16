@@ -51,6 +51,8 @@
  /* pre-launch star chart (chart.html): paper, ink and pencil shades, no map colours (John 16 Dec) */
  --chart-paper:#e8dcc0; --chart-paper-2:#d8c7a0; --chart-stain:#a8875a; --chart-ink:#2a2118; --chart-sepia:#5e4630;
  --chart-pencil:#6f6a60; --chart-desk:#15110c; --chart-halo:rgba(232,220,192,.92);
+ /* night chart (default pre-launch view, John 16 Dec): white points on black, greys only */
+ --night-bg:#04050a; --night-ink:#eef1f8; --night-dim:#9aa1b8; --night-grid:#2b3146; --night-desk:#000000; --night-halo:rgba(4,5,10,.88);
  --font-chart:"IM Fell English",Georgia,serif; --font-chart-sc:"IM Fell English SC","IM Fell English",Georgia,serif;
  /* plinth light (John 16 Dec): colour = that topic's labs, cool white -> amber -> gold only when every lab is 10/10 */
  --lab-cool:#eef2ff; --lab-amber:#ffb547; --lab-gold:#ffd84a;
