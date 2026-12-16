@@ -20,7 +20,7 @@ The hub already has six strong ways to **practise and prove** knowledge, but alm
 
 | Already planned | What it is, in research terms | Role in the loop |
 | --- | --- | --- |
-| Confidence rating (red, amber, green, over time) | Self-assessment; feeds calibration | Shown beside evidence, never lights a star |
+| Confidence rating (5 levels in red, amber, green bands, over time) | Self-assessment; feeds calibration | Shown beside evidence, never lights a star |
 | Quizzes (MCQ, short answer) | Retrieval practice | The Star check and the delayed check |
 | Simulations and their quizzes | Guided inquiry plus retrieval | Repair for hard stars; sim stars as now |
 | Core skill builders | Practice of procedures (units, rearranging, graphs) | Repair for calculation errors; worked and faded examples fit here |
@@ -98,7 +98,17 @@ The confidence rating stays separate: it is shown beside the evidence so the gap
 
 ### Confidence ratings: star first, points when unsure (decided by John, Wed 16 Dec)
 
-Students rate each star red, amber or green as now. Choosing amber, or tapping "Not sure, show me the points", opens that star's spec points so each one can be rated, and the star's colour then follows from its point ratings. This catches stars that are green on one point and red on another without tripling the taps for everyone. Quizzes still confirm or overturn ratings at either level, and point ratings give the next-step rules a sharper target for Check your rating and the fix activities.
+There is one confidence scale everywhere students rate (decided by John, Wed 16 Dec), with five levels shown in RAG bands:
+
+| Level | Meaning | Band |
+| --- | --- | --- |
+| 1 | Not learnt yet | Red |
+| 2 | Seen it but can't do it yet | Red |
+| 3 | Can do it with notes or help | Amber |
+| 4 | Can do it from memory | Green |
+| 5 | Exam-ready | Green |
+
+Students rate each star on this scale. Choosing level 3, or tapping "Not sure, show me the points", opens that star's spec points so each one can be rated on the same scale, and the star's level then follows from its point ratings. This catches stars that are strong on one point and weak on another without multiplying the taps for everyone. Quizzes still confirm or overturn ratings at either level, and point ratings give the next-step rules a sharper target for Check your rating and the fix activities.
 
 ## Rewards that pay for learning, not quiz volume
 
@@ -148,7 +158,7 @@ Home shows **one** next step, picked from the student's data by a fixed priority
 | --- | --- | --- | --- |
 | 1 | A fix route is half done, or a delayed check has unlocked after one | Finish it ("Your check on Refraction is ready") | Star check: the rescue moment |
 | 2 | Stars are fading (review due) | Check first on the most faded star, in its arm's order | Quiz, or the sim quiz when the star has a sim and the last review was a quiz |
-| 3 | A rating is ahead of the evidence (green rating, no evidence or a weak result) | "Check your rating": a 3-question check | Quiz; result shown beside the rating |
+| 3 | A rating is ahead of the evidence (level 4 or 5, with no evidence or a weak result) | "Check your rating": a 3-question check | Quiz; result shown beside the rating |
 | 4 | A weak area (last check under 50%, Protostar stage, or a core skill under 50%) | The fix activity matched to the errors made | Worked then faded example, Spot the error, Which is right?, Explain it, sim lab, core skill builder |
 | 5 | Stars taught in class but not rated or never checked | Rate, then a first check | Confidence rating, then quiz |
 | 6 | Nothing due or weak | Stretch on a bright star, or the weekly expedition | Exam questions, exam skill builders |
@@ -156,7 +166,7 @@ Home shows **one** next step, picked from the student's data by a fixed priority
 Three rules keep it varied and honest:
 
 - **Variety.** Never the same activity type three times in a row, and consecutive steps come from different arms where possible (interleaving).
-- **A reason with every step,** in one plain line from the data: "You rated this green on Mon 1 Dec but haven't shown it yet." No instructions, just why.
+- **A reason with every step,** in one plain line from the data: "You rated this 4, Can do it from memory, on Mon 1 Dec but haven't shown it yet." No instructions, just why.
 - **Not now is fine.** Two other options sit under the main card (the next two rules that apply), so a student who wants a sim today can pick it. Skipping costs nothing.
 
 ## Home built around the next step
@@ -203,7 +213,7 @@ Twelve decisions, each with a recommendation; nothing goes into the dashboard un
 | 10 | Home leads with one next step, chosen by the six priority rules | Yes, with two Or options and a one-line reason | A ranked list of 3-5 suggestions |
 | 11 | Weekly target counts due reviews rather than any marked result | Yes, 3 due reviews a week | Keep 3 marked results |
 | 12 | Fold the three expedition cards into the next-step card's Or options | Yes, less to choose from | Keep the cards below the next step |
-| 13 | Confidence ratings per star, with spec points opened on amber or "Not sure" | DECIDED by John (Wed 16 Dec): yes; star colour follows from its point ratings | Full point-level checklist (not chosen) |
+| 13 | Confidence ratings per star on the 5-level scale, with spec points opened on level 3 or "Not sure" | DECIDED by John (Wed 16 Dec): yes; star level follows from its point ratings | Full point-level checklist (not chosen) |
 
 ## Sources
 
