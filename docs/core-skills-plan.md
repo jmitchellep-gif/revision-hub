@@ -1,141 +1,169 @@
-# Core skills builder: graphs first (draft, 16 Dec 2026)
+<!-- Copy of the "Core skills builder" tab: https://claude.ai/artifact/4XvHbxJCKqaGNwV9zpKqVX#7c876490-07f4 (tidied 16 Dec). Question-bank counts are kept in project files only. -->
+# Core skills builder
 
-Copy of the "Core skills builder" tab in the design doc:
-https://claude.ai/artifact/4XvHbxJCKqaGNwV9zpKqVX#7c876490-07f4
-Nothing here is approved or built yet.
+Dec 16, 2026 · @John
 
-Every core skill is a ladder of small rungs taught from the real basics, using the
-five-step pattern from John's KS3 graph booklet. A placement check lets stronger
-students test out of rungs. Students see FOUR skills (John, 16 Dec): S1 Calculations, S2 Data and graphs,
-S3 Practical skills, S4 Exam technique. The 15 earlier skills are now topics inside these; rung numbers
-(1.1, 8.3...) are unchanged. Rocket parts are no longer one per skill.
-The KS3 lessons are used for approach only; no resources or images are reused.
+Students build four core skills. Each one is a ladder of short rungs, taught from the real basics. This tab is the current plan; nothing is built yet.
 
-## Pattern for every rung (5-10 min)
-1. Rule: one sentence + memory hook (SPLAT for drawing graphs)
-2. How to: numbered steps + one fully worked example
-3. Recognise: yes/no or "which is right?"
-4. Spot the error
-5. Do it: easier to harder, worked method shown after each answer
+## Your decision now
 
-Pass a rung at 4/5. On screen: click to place crosses, drag a ruler, pick a scale,
-type labels; marking tolerance half a small square. Occasional paper "Draw it" with SPLAT self-check.
+**Agree the Mk structure below?** Every rung sits at one level. Students must pass all the Mk I rungs before the rocket can launch, and Mk II and Mk III are upgrades after launch.
 
-DECIDED (John, 16 Dec): command words are taught as lessons in skill 11. In Learn only, a small hint can
-appear on a question's command word; never in Tests. Key terms are not a lookup tool; they appear in feedback after an answer.
+The proposal moves 8 skills that come up often in exams into Mk I, so no student can launch without them. That raises the number of Mk I rungs from 42 to 50:
 
-## Graph ladder (GCSE scope only, revised after John's feedback 16 Dec)
-Titles are never marked, so not a rung. Axes are usually printed, so choosing a scale comes after plotting, with a simpler method than KS3.
-Interpreting (skills 9, 10) opens once 8.3 (read the scale) is passed, alongside drawing.
+- 2.7 Carry a value through 2 or 3 calculation steps
+- 4.4 Convert units first, then substitute
+- New rung: Read values from a table
+- 9.6 Conclude from data
+- 11.6 Answer suggest, predict and justify questions
+- 12.3 Compare properly, describing both things
+- 13.5 Write a method: instrument, what, how, order
+- 15.5 Use the right word in pairs examiners mark, such as weight and gravity
 
-| Skill | Rung | Level |
+**Recommendation:** agree all 8. Answer on the card in the thread or in a comment here.
+
+## Still open after that
+
+| Decision | Recommendation |
+| --- | --- |
+| Every rung uses the five steps: Rule, How to, Recognise, Spot the error, Do it | Yes |
+| Every rung has Learn or Test; a thorough Test (7 out of 8) lets a student skip Learn | Yes |
+| Interpreting graphs opens once rung 8.3, Read the scale, is passed | Yes |
+| First build: a clickable mock-up of topic 8, Drawing graphs, with made-up questions | Yes, once the Mk structure is agreed |
+
+## Already agreed
+
+- Four skills, S1 to S4, with the 15 earlier skills as topics inside them.
+- The diagnostic check at the start, and the rules that keep tests honest.
+- The target grade rules.
+- Command words are taught in S4; a hint appears in Learn only, never in Tests.
+- Prefixes from nano to giga, including micro; rungs visibly rise in difficulty.
+- Answers default to at least 3 significant figures.
+- Skill spec points are rated on the hub's 5-level confidence scale.
+
+## Four skills
+
+| Skill | Topics inside it | Skill spec points |
 | --- | --- | --- |
-| 7 Reading data | 7.1 Means and anomalies | Mk I |
-| | 7.2 Sense-checking answers | Mk II |
-| | 7.3 Bar chart or line graph | Mk II |
-| | 7.4 Frequency tables, mode, median, simple chance | Mk II |
-| | 7.5 Unfamiliar tables | Mk III |
-| 8 Drawing graphs | 8.1 Variables in a table (IV/DV/control; IV in first column, on x-axis) | Mk I |
-| | 8.2 Label the axes (quantity + unit from table heading) | Mk I |
-| | 8.3 Read the scale (value of one small square) | Mk I |
-| | 8.4 Plot points on a printed grid (within half a small square) | Mk I |
-| | 8.5 Straight line of best fit, ignore anomaly | Mk I |
-| | 8.6 Smooth curve of best fit | Mk II |
-| | 8.7 Finish an exam graph (some points given) | Mk II |
-| | 8.8 Choose a scale: count big squares, try 1, 2, 5 or 10 per big square, take the first that fits the biggest value; points fill over half the grid; never 3s or 4s | Mk II |
-| | 8.9 Awkward scales (decimals, standard form, false origin) | Mk III |
-| 9 Describing and explaining graphs | 9.1 Read values, interpolate, extrapolate | Mk I |
-| | 9.2 Describe, 1st mark: direction (as x increases, y increases) | Mk I |
-| | 9.3 Describe, 2nd mark: shape (linear, non-linear, at a decreasing rate) | Mk II |
-| | 9.4 Describe, 3rd mark: split the graph into parts or quote values; straight but not through origin = linear, not proportional | Mk II |
-| | 9.5 "How does the graph show...?": what the gradient represents, how it changes, what that means; then physics reasons, one idea per mark | Mk III |
-| | 9.6 Conclude from data (quote values, compare, clear yes/no) | Mk II |
-| 10 Gradient and area | 10.1 Gradient of a straight line, with units | Mk I |
-| | 10.2 What a gradient means | Mk I |
-| | 10.3 Intercept and y = mx + c | Mk II |
-| | 10.4 Area under a graph (shapes) | Mk II |
-| | 10.5 Tangent to a curve | Mk III |
-| | 10.6 Counting squares | Mk III |
+| S1 Calculations | 1 Equation-sheet symbols and units, 2 Substituting, 3 Rearranging, 4 Prefixes and conversions, 5 Standard form, 6 Significant figures | S1.1 to S1.19 |
+| S2 Data and graphs | 7 Reading data, 8 Drawing graphs, 9 Describing and explaining graphs, 10 Gradient and area | S2.1 to S2.14 |
+| S3 Practical skills | 13 Variables and planning, 14 Measuring well | S3.1 to S3.6 |
+| S4 Exam technique | 11 Command words, 12 Explanations and extended answers, 15 Precise language | S4.1 to S4.9 |
 
-Rungs 9.2-9.5 are marked one mark at a time.
+Topic and rung numbers (1.1, 8.3 and so on) keep their earlier numbering for now. The rocket plan maps its parts to these four skills.
 
-Exam analysis check (exam-analysis/4PH1-teacher-summary-Dec2026.pdf, 54 papers): Sketch or draw 13.0 marks/Paper 1P, 68% done well
-(unlabelled axes, dots joined instead of smooth curve). Graph or data reading 4.9 marks/Paper 1P (no construction lines,
-one period measured not several, explaining when asked to describe). Describe 75% done well vs Explain 26%.
-Deduce and conclude 4.1 marks/Paper 1P -> rung 9.6. Per-mark pattern checked against the question bank mark schemes (14 describe-the-relationship parts):
-1st mark always direction, 2nd always shape (linear / non-linear / decreasing rate); a 3rd splits the graph or uses data.
+## Mk structure (the decision above)
+
+Every rung is at one level. All Mk I rungs must be passed before launch; Mk II and Mk III are upgrades after launch. **Bold** rungs are the proposed changes: 7 rungs move up to Mk I, and one new Mk I rung, "Read values from a table", is added because table reading comes up in 64 student-bank parts while the old rung 7.5 covers only unfamiliar tables. Within each topic, Mk I rungs come first, so a moved rung is taught straight after the other Mk I rungs. Rung numbers will be tidied to match this order once agreed.
+
+Totals: **50 Mk I** (up from 42), 34 Mk II, 22 Mk III.
+
+### S1 Calculations (19 Mk I, 14 Mk II, 8 Mk III)
+
+| Topic | Mk I (needed for launch) | Mk II | Mk III |
+| --- | --- | --- | --- |
+| 1 Equation-sheet symbols | 1.1 What the symbol means; 1.2 SI unit of each quantity; 1.3 Find the equation linking named quantities | 1.4 Choose from a worded question; 1.5 Derived units | 1.6 Chain two equations |
+| 2 Substituting | 2.1 Write, substitute, calculate; 2.2 Units on the answer; 2.3 Calculator: squares, roots, brackets, x10^x key; 2.4 Percentages and ratios, incl. efficiency; **2.7 Carry a value through 2-3 steps** | 2.5 Areas and volumes; 2.6 sin and sin⁻¹ in degrees; 2.8 A change, not a final value | 2.9 Signs and directions (momentum); 2.10 "What does this show?" |
+| 3 Rearranging | 3.1 Two quantities multiplied (V = IR, F = ma); 3.2 Substitute first, then rearrange | 3.3 Fractions; 3.4 Squares and roots; 3.5 Ratios | 3.6 Brackets and minus signs |
+| 4 Prefixes and conversions | 4.1 The ladder of thousands; 4.2 One step up; 4.3 One step down; **4.4 Convert, then substitute** | 4.5 Time and °C to K; 4.6 Answer in the unit asked | 4.7 Two conversions in one question; 4.8 Area and volume units |
+| 5 Standard form | 5.1 Read and write; 5.2 Calculator entry | 5.3 Prefixes as powers; 5.4 Estimate and sense-check | 5.5 Very big and very small |
+| 6 Significant figures | 6.1 Count significant figures; 6.2 Default at least 3 s.f., never round mid-way; 6.3 Follow the instruction | 6.4 Show that; 6.5 Means to the same d.p. as readings | 6.6 Readings to instrument resolution |
+
+### S2 Data and graphs (12 Mk I, 10 Mk II, 5 Mk III)
+
+| Topic | Mk I (needed for launch) | Mk II | Mk III |
+| --- | --- | --- | --- |
+| 7 Reading data | 7.1 Means and anomalies; **New: Read values from a table** | 7.2 Sense-checking answers; 7.3 Bar chart or line graph; 7.4 Frequency tables, mode, median, simple chance | 7.5 Unfamiliar tables |
+| 8 Drawing graphs | 8.1 Variables in a table; 8.2 Label the axes; 8.3 Read the scale; 8.4 Plot points on a printed grid; 8.5 Straight line of best fit | 8.6 Smooth curve of best fit; 8.7 Finish an exam graph; 8.8 Choose a scale | 8.9 Awkward scales |
+| 9 Describing and explaining graphs | 9.1 Read values, interpolate, extrapolate; 9.2 Describe, 1st mark: direction; **9.6 Conclude from data (quote values, compare, clear yes/no)** | 9.3 Describe, 2nd mark: shape; 9.4 Describe, 3rd mark: split the graph or quote values | 9.5 "How does the graph show...?" |
+| 10 Gradient and area | 10.1 Gradient of a straight line, with units; 10.2 What a gradient means | 10.3 Intercept and y = mx + c; 10.4 Area under a graph (shapes) | 10.5 Tangent to a curve; 10.6 Counting squares |
+
+### S3 Practical skills (7 Mk I, 5 Mk II, 4 Mk III)
+
+| Topic | Mk I (needed for launch) | Mk II | Mk III |
+| --- | --- | --- | --- |
+| 13 Variables and planning | 13.1 IV, DV, control from a description; 13.2 Specific controls; 13.3 Results tables; **13.5 Write a method: instrument, what, how, order** | 13.4 Repeats: mean and anomalies; 13.6 Safety: hazard and matching precaution | 13.7 Improve the method; 13.8 Plan a named practical (6 marks) |
+| 14 Measuring well | 14.1 Name the instrument; 14.2 Ammeter in series, voltmeter in parallel; 14.3 Read to the resolution | 14.4 Angles from the normal; 14.5 Measure many, divide; 14.6 Say exactly how | 14.7 Accuracy, precision, reliability, validity; 14.8 Uncertainty = half the range |
+
+### S4 Exam technique (12 Mk I, 5 Mk II, 5 Mk III)
+
+| Topic | Mk I (needed for launch) | Mk II | Mk III |
+| --- | --- | --- | --- |
+| 11 Command words | 11.1 State, give, name, identify; 11.2 Calculate, determine, estimate, show that; 11.3 Draw, sketch, plot, label; 11.4 Describe or explain; **11.6 Suggest, predict, justify, give a reason** | 11.5 Instructions in the question | 11.7 Deduce, comment on, discuss, evaluate, design |
+| 12 Extended answers | 12.1 One idea per mark; 12.2 Link the steps (so, because); **12.3 Compare properly (both things)** | 12.4 Don't repeat the question; 12.5 Common confusions | 12.6 Plan a 6-mark answer; 12.7 Mark it like an examiner |
+| 15 Precise language | 15.1 Increase/decrease frame; 15.2 Name the quantity; 15.3 Comparison words with both things named; **15.5 Word pairs (weight/gravity, nucleus/atom, mass/weight...)** | 15.4 Rate words; 15.6 Phrases that earn marks | 15.7 Replace the vague word; 15.8 Rewrite a whole answer precisely |
+
+## How every rung works
+
+Each rung takes 5 to 10 minutes and follows the same five steps, so students learn the routine once.
+
+- **Rule.** One sentence, plus a memory hook where there is one.
+- **How to.** Numbered steps and one worked example, with every step filled in.
+- **Recognise.** Quick yes/no or "which is right?" items.
+- **Spot the error.** A flawed answer, scale or graph to find and explain, built on a real mistake from the examiner reports.
+- **Do it.** Easier to harder, with the worked method shown after each answer. A rung is passed at 4 out of 5.
+
+On screen, students type answers and use interactive tools: they click to place crosses, drag a ruler for a line of best fit and choose a scale. Key terms appear in feedback after an answer, never as a lookup tool during questions.
+
+## Starting points and tests
+
+- **Learn or Test, like the simulations.** Every rung has a Learn route (the five steps) and a Test. The Test has 8 questions covering every case in the rung, with no hints. A pass is 7 out of 8, and a failed Test can be retried next session with new questions.
+- **Skill test.** Students who think they know a whole skill can take 3 questions per Mk I rung at once; each rung they get 3 out of 3 on is passed, and the rest open in Learn.
+- **Diagnostic check.** A one-off adaptive check in three sittings of about 15 minutes suggests a starting rung in every skill. It passes nothing; passing still needs a Test.
+- **Mk checks.** About 3 questions per rung, pass mark 8 out of 10. Going straight to mastery of a whole skill needs a longer, timed check of about 40 questions.
+- **Keeping tests honest.** Most items are typed numbers or on-screen actions, not multiple choice. Where multiple choice is used, every wrong option is a real mistake. Each question uses fresh numbers from a template. Very fast answers, or a pass with no Learn time after several fails, show as a teacher flag, never as a warning to the student.
+- **Target grade.** It sets where a student starts and how much support they see, never the pass marks or real scores. Grade 7 or above is offered the Skill test first; grade 6 or below starts in Learn with the Test offered. Raising it asks for a confirm; lowering it shows a warning and flags the teacher. The hub never suggests a target.
+
+## Graph rungs in detail
+
+Current levels are in the Mk structure tables above. The ladder covers only what 4PH1 papers ask for: titles are never marked, and axes are usually printed.
+
+| Rung | What students do |
+| --- | --- |
+| 7.1 Means and anomalies | Find a mean from repeats, leave out an anomaly and say why |
+| New: Read values from a table | Find the value a question needs in an exam-style table, with its unit |
+| 7.2 Sense-checking | Spot impossible answers, such as 300 m/s for a cyclist |
+| 7.3 Bar chart or line graph | Pick the right chart for categoric or continuous data |
+| 7.4 Frequency, mode and median | Read frequency tables, find the mode and median, use simple chance |
+| 7.5 Unfamiliar tables | Pull values from a large or awkward table under time pressure |
+| 8.1 Variables in a table | Independent variable in the first column and on the x-axis |
+| 8.2 Label the axes | Quantity and unit from the table heading, such as current (A) |
+| 8.3 Read the scale | Work out what one small square is worth, including oscilloscope timebases |
+| 8.4 Plot points | Place crosses on a printed grid to within half a small square |
+| 8.5 Straight line of best fit | Balance points either side and ignore an anomaly; don't force it through the origin |
+| 8.6 Smooth curve of best fit | One smooth curve, no joining the dots |
+| 8.7 Finish an exam graph | Add the rest of the points, pick a line or curve, circle the anomaly |
+| 8.8 Choose a scale | Count the big squares, try 1, 2, 5 or 10 per big square, take the first that fits; points fill over half the grid |
+| 8.9 Awkward scales | Decimal and standard form axes, and a false origin |
+| 9.1 Read values | Read off with construction lines, interpolate and extrapolate |
+| 9.2 Describe, first mark | Direction: as x increases, y increases |
+| 9.3 Describe, second mark | Shape: linear, non-linear, or at a decreasing rate |
+| 9.4 Describe, third mark | Split the graph into parts or quote values; linear is not always proportional |
+| 9.5 Explain a trend | What the gradient represents, how it changes, what that means |
+| 9.6 Conclude from data | Quote the values, compare them directly, answer yes or no |
+| 10.1 Gradient of a straight line | Big triangle, change in y divided by change in x, with units |
+| 10.2 What a gradient means | Speed from distance-time, acceleration from velocity-time |
+| 10.3 Intercept and y = mx + c | Read the intercept and say what it means |
+| 10.4 Area under a graph | Distance from a velocity-time graph using rectangles and triangles |
+| 10.5 Tangent to a curve | Gradient at one point on a curve |
+| 10.6 Counting squares | Area under a curve by counting squares |
+
+In rungs 9.2 to 9.5 every answer is marked one mark at a time, matching the question bank's mark schemes.
 
 ## KS3 rules that change at GCSE
-- Usually read the printed scale; when choosing one, try 1, 2, 5 or 10 per big square and fill over half the grid.
-- Extend the line when extrapolating.
-- Straight line or smooth curve, whichever fits.
-- Titles are not marked; labels with units are.
-- Describe mark by mark: direction, then shape, then values or proportion.
 
-## Skip-ahead and target grade
-- Learn or Test (John 16 Dec, like the sims): every rung has Learn (5 steps) and a thorough Test. Test = 8 questions covering every case in the rung incl. one Spot the error, no hints, no worked answers until the end; pass 7/8 = rung done. Fail opens Learn at the step matching the mistakes; retry next session, not straight away.
-- Skill test: every Mk I rung at once, 3 questions each; rungs at 3/3 pass, the rest open in Learn.
-- Target grade sets the start only: 7+ is offered the Skill test first; 6 or below starts in Learn at rung 1 with the Test offered. Results override within a few questions.
-- Same bar for all (4PH1 is untiered): extra support (worked examples, hints, easier items) instead of a lower bar. No visible easy track.
-- Bars reachable: rungs 4/5, Mk checks 8/10, never 10/10.
-- Mk I for launch; Mk II/III are post-launch upgrades and a stretch for everyone.
-- Teacher view shows start route and tested-out rungs.
+The builder teaches the KS3 version first, then a Spot the error item shows where it changes.
 
-### Diagnostic check at the start (John 16 Dec)
-- One-off, adaptive, 3 short sittings (~15 min each: Maths, Data and graphs, Exam and practical), ~3-4 Qs per skill.
-- Suggests a starting rung per skill; passes nothing (passing still needs a Test). Replaces target grade as the start once taken. Retake once a term.
+| KS3 rule | GCSE version |
+| --- | --- |
+| Draw the axes and choose the scale | Usually read the printed scale; when choosing one, try 1, 2, 5 or 10 per big square |
+| Don't draw past the last cross | Extend the line when the question asks you to extrapolate |
+| Straight line of best fit | Straight or a smooth curve, whichever fits the points |
+| Always write a title | Titles are not marked; labels with units are |
+| Describe the pattern | Describe it mark by mark: direction, then shape, then values |
 
-### Keeping tests honest
-- Mostly typed numbers and on-screen actions (place crosses, drag line, choose scale), not multiple choice.
-- MCQ only when distractors are real common mistakes, 4-5 options, some ask for the reason too.
-- Questions from templates with fresh values each time; options shuffled.
-- Failed Test: retry next session with new questions.
-- Bigger checks for bigger claims: rung Test 8 Qs; Mk check ~3 per rung; straight to mastery of a whole block (e.g. all maths) ~40 Qs, timed.
-- Teacher flags (not student warnings): answers faster than reading time, or a pass with no Learn time after several fails.
+## Where the plan comes from
 
-### Target grade rules (agreed by John, 16 Dec)
-- One editable target grade per student; no easier/harder switch.
-- Changes: game thresholds (lighting stars, Bright), starting points, worked-example support, next-step priorities.
-- Never changes: real scores, ratings, teacher view (always the exam standard; 60% shows as 60%).
-- Setting it: clear dialog that it is not a prediction, can be changed any time, and what it is used for.
-- Raising: quick confirm. Lowering: warning + flagged in teacher view.
-- The hub never suggests a target change; adaptivity moves students through ladders from their start.
-
-## Changes from the past-papers report (16 Dec; report kept in project files only)
-- One fixed calculation routine in every calculation rung: convert to SI, write the equation, substitute, then rearrange. Most Mk II weight on skills 4 (prefixes/conversions) and 5 (standard form): units are the biggest maths error.
-- Skill 2 adds Mk II "carry a value through 2-3 steps" and Mk III "give a change, not a final value".
-- Skill 10 (gradient/area) gets the first full Mk II/III bank (weakest graph skill).
-- 9.6 Conclude from data confirmed; every calculation Test ends with a "What does this show?" item.
-- Skill 6 adds a Show that rung (one more sig fig than given).
-- 8.3 includes oscilloscope timebase scales; 9.1 counting several cycles.
-- Spot the error items: line forced through origin (8.5), axes without labels/units (8.2).
-- Skill 13 opens with IV/DV/control (shared with 8.1). Skill 14 adds "say exactly what you do" and "name the instrument" rungs.
-- Skill 11 starts with Describe or explain; skill 12 uses mark-by-mark marking (one idea per mark).
-
-## Four skills (John, 16 Dec: 15 pathways was too many)
-| Skill | Topics inside it (old skill numbers) | Skill spec points |
-|---|---|---|
-| S1 Calculations | 1 Equation-sheet symbols, 2 Substituting, 3 Rearranging, 4 Prefixes, 5 Standard form, 6 Sig figs | S1.1-S1.19 |
-| S2 Data and graphs | 7 Reading data, 8 Drawing graphs, 9 Describing and explaining graphs, 10 Gradient and area | S2.1-S2.14 |
-| S3 Practical skills | 13 Variables and planning, 14 Measuring well | S3.1-S3.6 |
-| S4 Exam technique | 11 Command words, 12 Extended answers, 15 Precise language | S4.1-S4.9 |
-
-Old-to-new code mapping (S7.3 -> S2.3 etc.): data/skill-spec-points-old-to-new.csv.
-Rocket parts and the observation-deck restore groups are being remapped to these four by the rocket and Home work.
-
-## Decisions for John
-1. Graph topics as above, shown to students inside the one Data and graphs skill. 2. Five-step pattern for every rung. 3. Learn or Test per rung (thorough Test bypasses Learn).
-4. Target grade sets start only, same bar. 5. Mk I for launch, II/III upgrades.
-6. Interpreting opens after 8.3, alongside drawing. 7. First build: clickable mock-up of skill 8 (9 rungs).
-
-## Exam weight per skill spec point (16 Dec, from the question bank tagged with every skill a part uses; counts kept in project files only)
-- Weights: Heavy (60+ student-bank parts, 18 points), Regular (10-59, 25 points), Rare (under 10, 5 points: S1.9, S1.15, S1.17, S2.3, S2.14).
-- Proposed: Skill tests, Mk checks and the diagnostic give Heavy 3 items, Regular 2, Rare 1.
-- Exam-style items from the bank for Heavy/Regular; Rare points get school-written items (~3 templates each, fresh values, ~15 in all). Rung practice is our own writing for every rung.
-- Rare points are all Mk II/III, so they never hold up launch. S2.3 carries no Mk-check weight.
-- Proposed (awaiting John): move one rung of each Heavy point that has no Mk I rung to Mk I (2.7, 11.6, 12.3, 13.5, 9.6, 7.5, 4.4, 15.5). Launch rungs 42 -> 50.
-
-## Proposed Mk structure (16 Dec, awaiting John; full tables in the tab)
-Mk I = needed for launch. Moves to Mk I: 2.7, 4.4, 9.6, 11.6, 12.3, 13.5, 15.5, plus a NEW Mk I rung "Read values from a table" in topic 7 (7.5 unfamiliar tables stays Mk III).
-Within each topic Mk I rungs come first; rung numbers tidied after agreement.
-Per skill (Mk I / II / III): S1 19/14/8, S2 12/10/5, S3 7/5/4, S4 12/5/5. Totals 50 / 34 / 22 (Mk I was 42).
+- **John's KS3 graph lessons**, for approach only: one rule then numbered steps, worked answers that show the method, recognise before doing, spot the error in every lesson, easier to harder. No slides, questions or images are reused.
+- **John's past-papers report** (54 papers): units are the biggest maths error, so conversions get the most practice; multi-step calculations, gradient and area, and concluding from data score low; describe questions are marked direction, shape, then values.
+- **The tagged question bank**: how often each skill spec point is examined, which sets the weights and the Mk I proposal. See the Skill spec points tab.
