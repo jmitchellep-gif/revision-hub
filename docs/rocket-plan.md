@@ -1,4 +1,3 @@
-<!-- Copy of the 'Rocket plan' tab of the design doc https://claude.ai/artifact/4XvHbxJCKqaGNwV9zpKqVX (copied 16 Dec 2026). The doc is the master. -->
 
 # Rocket plan
 
@@ -6,10 +5,10 @@ Draft 15 Dec 2026 for John's review. Images made in Gemini (see the image sectio
 
 ## Update 16 Dec: the student is on board (John)
 
-**This replaces the uncrewed telescope mission below wherever they differ.** The student travels on the ship, and the observatory (Home) is the ship's observation deck.
+**This replaces the uncrewed telescope mission below wherever they differ.** The student travels on the ship. The ship's observation deck, with its big window, is built as part of the rocket, so it only becomes Home once the student is on board.
 
-- **On the pad (John, 16 Dec):** a simple telescope at the deck's one big window gives a grainy, low-resolution view of a slightly distant spiral galaxy. Plain by design: the further into the game, the better everything looks. Every arm can still be opened and worked on before any core skill is built; nothing is locked. (The exact way in is being designed in the Home page thread.)
-- **Fitting out:** building the rocket and restoring the observatory are one story. The plain deck is fitted out around the student as skills grow (Mk I tidied, Mk II restored, Mk III gleaming).
+- **Before launch, Home is on Earth (John, 16 Dec):** a night scene with a simple ground telescope and the rocket being built on the pad. Looking through the telescope gives a grainy, low-resolution view of a slightly distant spiral galaxy, blurred by Earth's air. There is no big window yet. Plain by design: the further into the game, the better everything looks. Every arm can still be opened and worked on before any core skill is built; nothing is locked. (The Earth scene itself is being designed in the Home page thread.)
+- **Fitting out:** the deck and its window are part of the build. The student boards at launch and sees the deck for the first time. Mk I, II and III upgrades then fit it out further in space (Mk I tidied, Mk II restored, Mk III gleaming). Open question for John: should the deck show fitted-out areas straight away for skills already at Mk I before launch?
 - **Launch:** heavy blast shutters close over the window for launch. In space they slide open on the sharp galaxy. This doors-opening moment gets its own simple graphic.
 - **Drives (Act 2):** the ship itself travels; at each destination the window shows it.
 - **Still no heat tiles:** the ship never comes back through an atmosphere.
@@ -181,5 +180,5 @@ Same layout and rules, six new items: 1) a dark-blue solar panel on a short arm 
 2. **Part list:** 15 parts as in the update (14 if Precise language is dropped).
 3. **DECIDED (John, 16 Dec):** parts come only from the core skills, and equations are never recalled.
 4. **Fuelling rule:** launch needs at least 12 of the core skills not due for review. Keep, soften, or drop.
-5. **The window (replaces "the dome"):** there is no separate dome any more. The deck's one big observation window is open from day one on the pad (grainy view through the air), its blast shutters close for launch, and they reopen in space on the sharp galaxy. The old rewards-plan idea "dome opens at 25%" is retired; launch is the big moment.
+5. **The window (replaces "the dome"):** there is no dome. The deck's one big observation window exists only on the ship: it is not available on Earth. Its blast shutters stay closed through launch and open in space on the sharp galaxy, which is the student's first view from the window. The old rewards-plan idea "dome opens at 25%" is retired; launch is the big moment.
 6. **Images:** DONE 16 Dec (Gemini), files in rocket/img.
