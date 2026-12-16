@@ -60,3 +60,23 @@ One idea can be asked at three levels. Each version is a **separate question** w
 - A nuclear equation never breaks across lines, at any screen size. The page wraps every chain of symbols joined by + and → in one unbreakable span. On a narrow phone it scrolls sideways rather than wrapping.
 - Every typing box must take typing when clicked.
 - Run `node tools/questions/check-layout.js` (with a local server on port 8765 serving `mockups/lightkeeper`) after any change to questions or the page. It checks both rules at 1470, 1280, 1180 and 390 px.
+
+## Lessons from the Radioactivity reviews (17 Dec)
+
+Three blind review rounds (reviewers answered every question as students before seeing the keys) found these faults most often. Check every new item against this list before review.
+
+1. **Typed answers marked too strictly.** Accept everything a fair examiner would credit: plurals, "the", extra correct detail ("2 neutrons", "radon gas from rocks"), synonyms ("electrostatic repulsion", "repulsive force"), symbol or name ("Bq", "becquerel (Bq)"). Put each in `tests.right`. Reject vague answers with a `reject_why` that says what's missing ("Which nuclei? Say undecayed nuclei").
+2. **A real word one letter from the answer** ("neutrinos" for neutrons, "modulator" for moderator) must never count as a slip: reject it (engine list `NOT_A_SLIP` in `mark.js`).
+3. **Guessable options:** the key the longest, the only one with a reason, the only one without "only", the only one with a different first word, the option sharing most words with the others, a twin pair, an opposite pair, a word echoed from the stem. Build options as a balanced grid (2 × 2 of features) where you can.
+4. **Spot the error:** the right correction must not be the only "plain reverse" of the faulty line; give other corrections that reverse or change other parts of it. Every correction must be a line a real student might write. Corrections replace just the line (the build drops a trailing "= value" when later lines are carried), so the fix must still visibly fix the error.
+5. **A second true answer:** a distractor that is also true (often a "partly true" reason in a two-part item). If its feedback starts "True, but...", it is a second key: replace it.
+6. **Items that show each other's answers** (one stem prints the particle another asks for): list them in `not_with` so a Star check never draws both. Near-duplicate questions in one star: make them a/b/c versions or rewrite one.
+7. **Off-spec content** (how a Geiger-Müller tube works inside, neutron-proton ratio, sieverts) and non-exam wording ("top/bottom number" for mass/atomic number): use the spec's own terms.
+8. **Numbers:** real nuclides and real decay modes only; no variant where a common wrong method gives the right answer (add it to `wrong_from`); the stem must match every variant (e.g. "atom or ion").
+9. **Feedback** (`why`) must explain that particular wrong choice, be true, and not just restate the key.
+
+## New topics: shared builder
+
+`tools/questions/build_topic.py <topic>` builds a topic from the content files in `tools/questions/topics/<topic>/` using the helpers in `qlib.py` (`mcq`, `multi`, `cols`, `typed`, `twotier`, `spot`, `numeric`, `split`, `o`). `--only NAME` builds just the files whose name contains NAME into `/tmp/qbuild/` so writers can test their stars alone: `node tools/questions/test-questions.js /tmp/qbuild/<file>.json`. Review page: `questions/index.html?topic=<topic>`. Physics-only spec points are tagged `route: "4PH1"` automatically from the master spec list.
+
+Blind review export: `python3 tools/questions/export_review.py data/questions/<topic>.json OUTDIR` writes the student view (no keys, options shuffled) for reviewers.

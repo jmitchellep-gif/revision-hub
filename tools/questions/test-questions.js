@@ -2,7 +2,10 @@
 // Checks that each item's right answers mark right and its likely wrong answers mark wrong.
 const path = require("path"), fs = require("fs");
 const M = require(path.join(__dirname, "../../mockups/lightkeeper/questions/mark.js"));
-const files = fs.readdirSync(path.join(__dirname, "../../data/questions")).filter(f => f.endsWith(".json"));
+// node test-questions.js            tests every pool in data/questions
+// node test-questions.js FILE.json  tests just that file (e.g. a part-built pool from build_topic.py --only)
+const QDIR = path.join(__dirname, "../../data/questions");
+const files = process.argv[2] ? [path.resolve(process.argv[2])] : fs.readdirSync(QDIR).filter(f => f.endsWith(".json")).map(f => path.join(QDIR, f));
 let pass = 0, fail = 0;
 const bad = (id, msg) => { fail++; console.log("FAIL", id, msg); };
 function evalExpr(expr, v) { // tiny safe evaluator for test expressions like "A0/2**(t/T)"
@@ -11,7 +14,7 @@ function evalExpr(expr, v) { // tiny safe evaluator for test expressions like "A
   return Function(...names, "return (" + expr + ");")(...names.map(k => Number(v[k])));
 }
 for (const f of files) {
-  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/questions", f), "utf8"));
+  const data = JSON.parse(fs.readFileSync(f, "utf8"));
   for (const it of data.items) {
     const t = it.tests || {};
     if (it.type === "typed") {
@@ -136,7 +139,7 @@ function clueCheck(id, opts, v, grid) {
   }
 }
 for (const f of files) {
-  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/questions", f), "utf8"));
+  const data = JSON.parse(fs.readFileSync(f, "utf8"));
   for (const it of data.items) {
     const vs = it.variants && !["numeric", "nuclide"].includes(it.type) ? it.variants : [{}];
     vs.forEach((v, vi) => {
@@ -155,7 +158,7 @@ for (const f of files) {
 }
 // Star check builder: right length, one family each, every spec point covered
 for (const f of files) {
-  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/questions", f), "utf8"));
+  const data = JSON.parse(fs.readFileSync(f, "utf8"));
   for (const star of Object.keys(data.stars)) {
     const specs = data.stars[star].spec;
     if (!data.items.some(i => i.star === star)) continue;

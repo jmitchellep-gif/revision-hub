@@ -1,0 +1,74 @@
+{
+ "P2.14": {
+  "key": ["Current is the rate of flow of charge: how much charge passes a point each second.",
+          "Charge is measured in coulombs (C) and current in amperes (A). 1 A = 1 C passing each second.",
+          "Charge is not used up in a circuit: it flows all the way round."],
+  "ex": {"q": "In wire A, 6 C passes a point in 3 s. In wire B, 10 C passes in 10 s. Which has the bigger current?",
+         "steps": ["wire A: charge each second = 6 ÷ 3", " = 2 A", "wire B: charge each second = 10 ÷ 10", " = 1 A", "so wire A has the bigger current"]},
+  "wrong": "Leaving out the idea of rate ('the amount of charge that flows'), or saying 'the number of electrons per second'.",
+  "right": "Current is the rate of flow of charge (the amount of charge passing a point per second)."
+ },
+ "P2.15": {
+  "key": ["charge = current × time (Q = I × t): Q in coulombs (C), I in amperes (A), t in seconds (s).",
+          "Change the units first: minutes × 60, hours × 3600, mA ÷ 1000. 'ms' is milliseconds, never minutes.",
+          "To find t or I, rearrange: t = Q ÷ I and I = Q ÷ t."],
+  "ex": {"q": "A current of 250 mA flows through a lamp for 2 minutes. How much charge flows?",
+         "steps": ["I = 250 mA = 0.25 A", "t = 2 × 60 = 120 s", "Q = I × t", " = 0.25 × 120", " = 30 C"]},
+  "wrong": "Rearranging Q = I × t wrongly, or not converting mA and minutes, so the answer is out by 1000 or 60.",
+  "right": "Write the equation, convert to A and s, then substitute, and give the unit C for charge."
+ },
+ "P2.16": {
+  "key": ["In a metal wire, the current is a flow of electrons, which are negatively charged.",
+          "The electrons are free to move between the metal ions. The ions stay in place.",
+          "Electrons move away from the negative terminal of the battery, towards the positive terminal."],
+  "ex": {"q": "Why can a copper wire carry a current?",
+         "steps": ["copper has electrons that are free to move", "when a battery is connected, these electrons flow through the wire", "this flow of charge is the current"]},
+  "wrong": "Saying positive charges, protons or 'positive electrons' move in the wire.",
+  "right": "Only negatively charged electrons move in a metal. Never write that positive charge moves."
+ },
+ "P2.6": {
+  "key": ["Direct current (d.c.) flows in one direction only. Cells and batteries supply d.c.",
+          "Alternating current (a.c.) keeps changing direction, many times a second. Mains electricity is a.c.",
+          "On a graph of current against time, a.c. goes above and below the time axis. d.c. stays on one side."],
+  "ex": {"q": "A current-time graph is a wave that goes above and below the time axis. Is the supply a.c. or d.c.?",
+         "steps": ["below the axis the current is negative: it flows the other way", "so the current keeps changing direction", "so the supply is a.c."]},
+  "wrong": "Describing a.c. as 'changes direction' without saying it keeps doing so, or just giving the definition when asked for evidence from a graph.",
+  "right": "a.c. keeps changing direction (continuously). Point to the evidence: the current goes above and below the axis."
+ },
+ "P2.20": {
+  "key": ["Voltage is the energy transferred per unit charge passed.",
+          "The volt is a joule per coulomb: 1 V = 1 J/C.",
+          "A 12 V battery gives 12 J of energy to each coulomb of charge that passes through it."],
+  "ex": {"q": "The voltage across a lamp is 6 V. What does this mean?",
+         "steps": ["voltage = energy transferred per unit charge", "so each coulomb passing through the lamp transfers 6 J of energy"]},
+  "wrong": "Writing 'joules per coulomb', 'potential difference' or 'current × resistance' as the definition of voltage.",
+  "right": "Voltage is the energy transferred per unit charge passed. (Joules per coulomb is its unit, not its definition.)"
+ },
+ "P2.21": {
+  "key": ["energy transferred = charge × voltage (E = Q × V): E in joules (J), Q in coulombs (C), V in volts (V).",
+          "Change the units first: kV × 1000, kJ × 1000, mJ ÷ 1000 (milli, not mega).",
+          "To find Q or V, rearrange: Q = E ÷ V and V = E ÷ Q."],
+  "ex": {"q": "Each pulse from an electric fence moves 0.0005 C of charge at 8 kV. How much energy is in each pulse?",
+         "steps": ["V = 8 kV = 8000 V", "E = Q × V", " = 0.0005 × 8000", " = 4 J"]},
+  "wrong": "Not converting kV to V, or mJ to J (treating mJ as MJ), so the answer is a power of ten out.",
+  "right": "Convert to J, C and V before substituting into E = Q × V."
+ },
+ "P2.10": {
+  "key": ["For the same voltage, more resistance means less current. Less resistance means more current.",
+          "In a series circuit the current is the same at every point, but adding a resistor makes it smaller everywhere.",
+          "A variable resistor lets you change the resistance, and so change the current."],
+  "ex": {"q": "A resistor is added in series with a lamp and a battery. What happens to the lamp?",
+         "steps": ["the total resistance of the circuit goes up", "the battery voltage is the same", "so the current is smaller everywhere in the circuit", "so the lamp is dimmer"]},
+  "wrong": "Saying 'the current is the same in a series circuit, so nothing changes', or linking lower resistance to lower current.",
+  "right": "Say which resistance changes (the total resistance of the circuit increases), then that the current decreases."
+ },
+ "P2.13": {
+  "key": ["voltage = current × resistance (V = I × R): V in volts (V), I in amperes (A), R in ohms (Ω).",
+          "Change the units first: mA ÷ 1000 gives A, kΩ × 1000 gives Ω.",
+          "To find I or R, rearrange: I = V ÷ R and R = V ÷ I."],
+  "ex": {"q": "The current through a resistor is 40 mA when the voltage across it is 6 V. What is its resistance?",
+         "steps": ["I = 40 mA = 0.04 A", "R = V ÷ I", " = 6 ÷ 0.04", " = 150 Ω"]},
+  "wrong": "Not converting mA to A, which makes the answer 1000 times too big or too small.",
+  "right": "Convert mA to A before substituting, and give the unit Ω. If asked for kΩ, divide by 1000 at the end."
+ }
+}

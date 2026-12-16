@@ -1,0 +1,96 @@
+{
+ "P2.9": {
+  "key": [
+   "Fixed resistor or metal wire at constant temperature: a straight line through the origin. Current is directly proportional to voltage, so the resistance is constant.",
+   "Filament lamp: a curve that gets less steep. The current always rises, but at a decreasing rate, because the filament gets hotter and its resistance increases. Same shape for negative voltages.",
+   "Diode: current in one direction only. Forwards, almost no current until a small voltage, then a steep rise; in reverse its resistance is very high, so almost no current.",
+   "Practical: ammeter in series, voltmeter in parallel across the component, a variable resistor (or variable supply) to change the current. Take many readings over a wide range, reverse the connections for negative values, plot I against V."
+  ],
+  "ex": {
+   "q": "A filament lamp carries 0.30 A when the voltage across it is 6.0 V. What is its resistance at 6.0 V?",
+   "steps": [
+    "resistance = voltage ÷ current",
+    " = 6.0 ÷ 0.30",
+    " = 20 Ω"
+   ]
+  },
+  "wrong": "Reading the voltage from the power supply dial instead of measuring it, leaving out a way to change the current, or saying the lamp's current decreases at higher voltages.",
+  "right": "Measure the voltage across the component with a voltmeter and change the current with a variable resistor. For a lamp: the current increases at a decreasing rate, because the filament heats up and its resistance increases."
+ },
+ "P2.11": {
+  "key": [
+   "LDR (light dependent resistor): the brighter the light, the lower its resistance. In the dark its resistance is high.",
+   "Thermistor: the higher its temperature, the lower its resistance.",
+   "Both changes are not in proportion: the resistance falls quickly at first, then more slowly.",
+   "In a series circuit, a lower LDR or thermistor resistance means a bigger current. LDRs sense light (e.g. street lights); thermistors sense temperature (e.g. fire alarms, thermostats)."
+  ],
+  "ex": {
+   "q": "An LDR is in series with a lamp and a battery. A cloud covers the Sun. What happens to the lamp?",
+   "steps": [
+    "less light falls on the LDR, so its resistance increases",
+    "so the total resistance of the circuit increases",
+    "so the current decreases and the lamp gets dimmer"
+   ]
+  },
+  "wrong": "Writing 'the resistance increases' without saying which component, or saying the current through a thermistor is what changes its resistance.",
+  "right": "Name the component and link it to the cause: 'the thermistor's resistance increases because its temperature falls'. Temperature (or light) changes the resistance; the current changes as a result."
+ },
+ "P2.8": {
+  "key": [
+   "In a series circuit there is one path, so the current is the same at every point. Components transfer energy; they do not use up current.",
+   "A bigger supply voltage gives a bigger current.",
+   "Adding components in series adds resistance, so the current everywhere decreases (lamps get dimmer).",
+   "The type of component matters too: a diode turned the wrong way stops the current in the whole circuit."
+  ],
+  "ex": {
+   "q": "Two lamps are in series with a battery. A third lamp is added in series. What happens to the current?",
+   "steps": [
+    "the third lamp adds resistance",
+    "so the total resistance of the circuit increases",
+    "the battery voltage is the same, so the current decreases",
+    "the current is still the same at every point, so every lamp is dimmer"
+   ]
+  },
+  "wrong": "Saying the current does not change 'because the current is the same everywhere in a series circuit'.",
+  "right": "The current is the same at every point, but its size depends on the total resistance: more resistance in series means less current everywhere."
+ },
+ "P2.12": {
+  "key": [
+   "A lamp or an LED lights up when there is a current through it, so it shows that a current is flowing.",
+   "An LED (light emitting diode) is a diode: it only lets current through, and only lights, when connected the right way round.",
+   "A lamp or LED shows that there is a current; to measure its size, use an ammeter in series."
+  ],
+  "ex": {
+   "q": "An LED in a series circuit does not light, although the battery and LED both work. Give a likely reason and what it tells you about the current.",
+   "steps": [
+    "the LED is connected the wrong way round",
+    "so it blocks the current, like any diode",
+    "in series, that means there is no current anywhere in the circuit"
+   ]
+  },
+  "wrong": "Saying a lamp's brightness measures the current, or not linking the LED lighting up to whether there is a current.",
+  "right": "The LED (or lamp) lights when there is a current, so it shows whether a current is flowing. An ammeter measures how big it is."
+ },
+ "P2.19": {
+  "key": [
+   "Total resistance: add them, R = R₁ + R₂.",
+   "The current is the same through both: I = supply voltage ÷ total resistance.",
+   "Voltage across each component = I × its own resistance. The two voltages add up to the supply voltage, and the bigger resistance has the bigger voltage.",
+   "Convert first: mA to A (÷ 1000), kΩ to Ω (× 1000)."
+  ],
+  "ex": {
+   "q": "A 9.0 V battery is connected in series with a 6 Ω resistor and a 12 Ω resistor. What is the voltage across the 12 Ω resistor?",
+   "steps": [
+    "total resistance = 6 + 12",
+    " = 18 Ω",
+    "current = 9.0 ÷ 18",
+    " = 0.50 A",
+    "voltage across 12 Ω = 0.50 × 12",
+    " = 6.0 V",
+    "check: 0.50 × 6 = 3.0 V, and 3.0 + 6.0 = 9.0 V"
+   ]
+  },
+  "wrong": "Using the full supply voltage with just one resistor (9.0 ÷ 12), or forgetting to change mA to A.",
+  "right": "Use the total resistance to find the current, then V = I × R for each resistor on its own, with the current in amps. Check that the voltages add up to the supply."
+ }
+}

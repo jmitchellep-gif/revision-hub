@@ -1,0 +1,1072 @@
+# Electricity stars S16 (I-V graphs, P2.9), S17 (LDRs and thermistors, P2.11), S18 (Series circuits, P2.8, P2.12, P2.19).
+# Original questions. Distractors and Spot the error mistakes come from the examiner reports (/tmp/elec/misconceptions.md).
+# Exec'd by tools/questions/build_topic.py with the qlib helpers. Rules: data/questions/README.md.
+# Circuits and graphs are described in words: the page draws neither.
+
+
+def _r(x):
+    """Round a computed answer so float noise never shows (answers are exact to 6 decimal places)."""
+    return round(x, 6)
+
+
+def _ohm(x):
+    """Resistance for display: 1000 -> 1.0 kΩ, 4700 -> 4.7 kΩ, 470 -> 470 Ω."""
+    x = float(x)
+    return ("%.1f kΩ" % (x / 1000)) if x >= 1000 else ("%g Ω" % x)
+
+
+def f(x):
+    """Number from a display string such as "0.30"."""
+    return float(x)
+
+
+def _split_by(item_id, notes=("easier numbers", "medium numbers", "harder numbers"), levels=(1, 2, 3)):
+    """Split on the _b band index stored in each variant, then drop _b."""
+    split(item_id, lambda v: v["_b"], notes=notes, levels=levels)
+    for it in items:
+        if it["id"].startswith(item_id):
+            for v in it["variants"]:
+                v.pop("_b", None)
+
+
+# =====================================================================
+# S16 I-V graphs (P2.9: how current varies with voltage for wires, resistors, filament lamps and diodes; the practical)
+# =====================================================================
+mcq("S16-01", "P2.9", 1,
+    "A student plots current (vertical axis) against voltage (horizontal axis) for a fixed resistor kept at a constant temperature. What does the graph look like?",
+    [o("A straight line through the origin", True),
+     o("A straight line that misses the origin", why="With no voltage across the resistor there is no current, so the line must pass through (0, 0)."),
+     o("A curved line through the origin", why="A curve is what a filament lamp gives, because it heats up. A resistor at constant temperature has a constant resistance, so its line is straight."),
+     o("A curved line that misses the origin", why="No voltage means no current, so the graph passes through (0, 0). And a constant resistance gives a straight line, not a curve.")],
+    "A fixed resistor (or a wire) at constant temperature: a straight line through the origin. Current is directly proportional to voltage.",
+    ["I-V graph", "fixed resistor", "directly proportional"], not_with=["S16-16"])
+
+cols("S16-02", "P2.9", 1,
+     "The current-voltage (I-V) graph of each component is described. Choose one shape in each column.",
+     [("Fixed resistor", [o("A straight line through the origin", True),
+                          o("A curve that gets less steep as the voltage rises", why="That is a filament lamp: it heats up and its resistance rises. A fixed resistor at constant temperature gives a straight line."),
+                          o("Almost no current until a small forward voltage, then a steep rise; none in reverse", why="That is a diode. A resistor lets current through equally well in both directions.")]),
+      ("Filament lamp", [o("A curve that gets less steep as the voltage rises", True),
+                         o("A straight line through the origin", why="The filament heats up as the current rises, so its resistance rises and the graph bends over."),
+                         o("Almost no current until a small forward voltage, then a steep rise; none in reverse", why="That is a diode. A lamp conducts in both directions.")]),
+      ("Diode", [o("Almost no current until a small forward voltage, then a steep rise; none in reverse", True),
+                 o("A straight line through the origin", why="That is a fixed resistor. A diode lets current through in one direction only."),
+                 o("A curve that gets less steep as the voltage rises", why="That is a filament lamp. A diode lets current through in one direction only.")])],
+     "Resistor or wire: straight line through the origin. Filament lamp: a curve that gets less steep (resistance rises as it heats up). Diode: current in one direction only.",
+     ["I-V graph", "filament lamp", "diode"])
+
+typed("S16-03", "P2.9", 1, "Which component lets a current pass through it in one direction only?", "One or two words",
+      ["diode", "diodes", "a diode", "LED", "light emitting diode", "light-emitting diode"],
+      ["resistor", "fixed resistor", "filament lamp", "lamp", "thermistor", "LDR", "variable resistor", "switch"],
+      ["Diode", "diod", "doide", "a diode", "LED", "light emitting diode"],
+      ["resistor", "lamp", "filament lamp", "thermistor", "switch", "fuse"],
+      "A diode lets current through in one direction only: in reverse its resistance is very high. An LED is a diode too.",
+      ["diode"],
+      rw={"resistor": "A resistor lets current through equally well both ways.",
+          "fixed resistor": "A resistor lets current through equally well both ways.",
+          "filament lamp": "A lamp conducts both ways: its I-V graph has the same shape for negative voltages.",
+          "lamp": "A lamp conducts both ways: its I-V graph has the same shape for negative voltages.",
+          "thermistor": "A thermistor's resistance depends on temperature, not on the direction of the current.",
+          "LDR": "An LDR's resistance depends on light, not on the direction of the current.",
+          "switch": "A closed switch lets current through both ways; an open one stops it both ways."}, not_with=["S16-02", "S16-12", "S16-20", "S16-25"])
+
+twotier("S16-04", "P2.9", 2, "The voltage across a filament lamp is increased from 1 V to 6 V.",
+        "What happens to the resistance of the lamp?",
+        [o("It increases", True),
+         o("It decreases", why="The filament gets hotter, and a hotter metal has a higher resistance."),
+         o("It stays the same", why="That is true for a fixed resistor at constant temperature. The filament heats up, so its resistance rises.")],
+        "Why?",
+        [o("The filament gets hotter as the current through it rises.", True, sup="It increases"),
+         o("The current falls at higher voltages, as the graph bends over.", why="The current still rises, just more slowly. The graph gets less steep, it doesn't go down.", sup="It increases"),
+         o("The graph gets steeper, so the current rises more quickly.", why="The lamp's graph gets less steep, not steeper: each extra volt adds less current.", sup="It decreases"),
+         o("The voltage and current rise together, so their ratio is fixed.", why="Both rise, but not in proportion: the current rises less and less for each extra volt.", sup="It stays the same")],
+        "As the current rises the filament gets hotter. A hotter metal has more resistance, so the I-V graph gets less steep.",
+        ["filament lamp", "resistance", "temperature"])
+
+mcq("S16-05", "P2.9", 2,
+    "A student measures the current through a filament lamp as the voltage rises from 0 to 12 V. Which statement describes how the current changes?",
+    [o("The current increases at a decreasing rate.", True),
+     o("The current decreases at higher voltages.", why="The current keeps rising all the way up; it just rises less for each extra volt. Saying it decreases scores nothing in the exam."),
+     o("The current increases at a constant rate.", why="A constant rate is a straight line, like a fixed resistor. The lamp's graph curves because the filament's resistance rises as it heats up."),
+     o("The current increases at an increasing rate.", why="It's the other way round: each extra volt adds less current, because the hot filament has more resistance.")],
+    "For a filament lamp the current always increases with voltage, but at a decreasing rate: the graph gets less steep.",
+    ["filament lamp", "I-V graph"])
+
+cols("S16-06", "P2.9", 1,
+     "A student sets up a circuit to measure the current through a component and the voltage across it. How should each meter be connected? Choose one answer in each column.",
+     [("Ammeter", [o("In series with the component", True),
+                   o("In parallel with the component", why="An ammeter measures the current through the component, so the same current must pass through both: connect it in series."),
+                   o("In parallel with the variable resistor", why="An ammeter must be in series so the component's current passes through it.")]),
+      ("Voltmeter", [o("In parallel with the component", True),
+                     o("In series with the component", why="A voltmeter measures the voltage across the component, so it goes across it, in parallel. In series it would stop the current."),
+                     o("In parallel with the variable resistor", why="That measures the voltage across the variable resistor, not across the component.")])],
+     "Ammeter in series with the component; voltmeter in parallel with (across) the component.",
+     ["ammeter", "voltmeter", "series", "parallel"])
+
+mcq("S16-07", "P2.9", 2, "Why is a variable resistor included in the circuit for an I-V investigation?",
+    [o("To change the current, so that a range of readings can be taken", True),
+     o("To keep the current constant, so that the test is fair", why="The point is to get many different currents and voltages to plot. Changing the variable resistor changes the current."),
+     o("To measure the resistance, so that no graph is needed", why="A variable resistor doesn't measure anything. Its job is to change the current and voltage for the component."),
+     o("To reverse the current, so that negative readings can be taken", why="A variable resistor can't reverse the current. To get negative readings you swap the connections to the component.")],
+    "The variable resistor changes the current in the circuit, and so the voltage across the component, giving a range of readings for the graph.",
+    ["variable resistor", "I-V graph"], not_with=["S16-09"])
+
+multi("S16-08", "P2.9", 2,
+      "A student is planning an investigation into how the current through a filament lamp varies with the voltage across it. Which of these would improve the investigation? Choose all that apply.",
+      [o("Measure the voltage across the lamp with a voltmeter", True),
+       o("Take readings over a wide range of voltages", True),
+       o("Reverse the connections to the lamp and repeat", True),
+       o("Read the voltage from the dial on the power supply", why="The dial doesn't give the voltage across the lamp: some of the supply voltage is across the other components. Measure it with a voltmeter."),
+       o("Take only three readings, at low voltages", why="The lamp's curve only shows clearly over a wide range. Take many readings, up to the lamp's working voltage."),
+       o("Put the voltmeter in series with the ammeter", why="A voltmeter goes in parallel across the lamp. In series it would stop the current.")],
+      "Measure V with a voltmeter across the lamp and I with an ammeter in series; take many readings over a wide range, in both directions; repeat and plot I against V.",
+      ["voltmeter", "range", "I-V graph"])
+
+typed("S16-09", "P2.9", 1, "In an I-V investigation, which component is added to the circuit so that the current can be changed?", "One or two words",
+      ["variable resistor", "a variable resistor", "rheostat", "potentiometer", "variable resister", "variable power supply", "variable supply"],
+      ["resistor", "fixed resistor", "thermistor", "LDR", "switch", "ammeter", "voltmeter", "fuse"],
+      ["variable resistor", "Variable Resistor", "varible resistor", "variable resister", "rheostat", "a variable resistor", "variable power supply"],
+      ["resistor", "thermistor", "switch", "ammeter", "LDR", "fuse"],
+      "A variable resistor (rheostat) in series lets you change the current, so you get a range of readings. A variable power supply does the same job.",
+      ["variable resistor"],
+      rw={"resistor": "A fixed resistor can't be changed. Say a variable resistor.",
+          "fixed resistor": "A fixed resistor can't be changed. Say a variable resistor.",
+          "thermistor": "A thermistor's resistance depends on temperature, so you can't set it. A common exam mistake: use a variable resistor.",
+          "LDR": "An LDR's resistance depends on light. Use a variable resistor to set the current.",
+          "switch": "A switch only turns the current on or off. A variable resistor changes its size.",
+          "ammeter": "An ammeter measures the current; it doesn't change it.",
+          "voltmeter": "A voltmeter measures the voltage; it doesn't change the current.",
+          "fuse": "A fuse protects the circuit; it doesn't change the current."}, not_with=["S16-06"])
+
+spot("S16-10", "P2.9", 2, "A student describes how to collect readings for the I-V graph of a filament lamp.",
+     ["Connect an ammeter in series with the lamp.",
+      "Connect a voltmeter in parallel with the lamp.",
+      "Set the voltage, and read it from the power supply dial.",
+      "Record the current shown on the ammeter."], 2,
+     [o("Set the voltage, and read it from the voltmeter.", True),
+      o("Set the current, and read it from the voltmeter.", why="A voltmeter measures voltage, not current. The current is read from the ammeter."),
+      o("Set the voltage, and read it from the ammeter.", why="An ammeter measures current. The voltage across the lamp is read from the voltmeter."),
+      o("Set the current, and read it from the power supply dial.", why="The current is read from the ammeter, and the dial doesn't measure what reaches the lamp.")],
+     "Examiners often see this: the supply dial is not the voltage across the lamp. Read the voltage across the lamp from the voltmeter connected across it.",
+     ["voltmeter", "filament lamp"])
+
+cols("S16-12", "P2.9", 2,
+     "A student measures three components, A, B and C. "
+     "A: 1.0 V gives 0.10 A, 2.0 V gives 0.20 A, 4.0 V gives 0.40 A, −2.0 V gives −0.20 A. "
+     "B: 1.0 V gives 0.20 A, 2.0 V gives 0.32 A, 4.0 V gives 0.45 A, −2.0 V gives −0.32 A. "
+     "C: 1.0 V gives 0.15 A, 2.0 V gives 0.60 A, −1.0 V gives 0 A, −2.0 V gives 0 A. "
+     "Which component is each one? Choose one answer in each column.",
+     [("Component A", [o("Fixed resistor", True), o("Filament lamp", why="A's current doubles when the voltage doubles: directly proportional, so its resistance is constant."), o("Diode", why="A conducts in reverse too (−2.0 V gives −0.20 A), so it isn't a diode.")]),
+      ("Component B", [o("Filament lamp", True), o("Fixed resistor", why="Doubling B's voltage from 2.0 V to 4.0 V doesn't double the current: its resistance is rising."), o("Diode", why="B conducts in reverse (−2.0 V gives −0.32 A), so it isn't a diode.")]),
+      ("Component C", [o("Diode", True), o("Fixed resistor", why="C gives no current in reverse. A resistor conducts both ways."), o("Filament lamp", why="C gives no current in reverse. A lamp conducts both ways.")])],
+     "Proportional both ways: resistor. Rising less and less, same both ways: filament lamp. No current in reverse: diode.",
+     ["fixed resistor", "filament lamp", "diode"])
+
+twotier("S16-13", "P2.9", 3,
+        "Two fixed resistors, P and Q, are tested. On a graph of current (vertical) against voltage (horizontal) both give straight lines through the origin. P's line is steeper than Q's.",
+        "Which resistor has the larger resistance?",
+        [o("Q", True),
+         o("P", why="A steeper line means more current for each volt, so less resistance. Q has the larger resistance."),
+         o("They are the same", why="The lines have different slopes, so for the same voltage they carry different currents: their resistances differ.")],
+        "Why?",
+        [o("At any voltage, Q has the smaller current.", True, sup="Q"),
+         o("A steeper line on this graph means a larger resistance.", why="With current on the vertical axis, steeper means more current per volt: less resistance.", sup="P"),
+         o("P has the larger current, so it gets hotter and its resistance rises.", why="These are fixed resistors kept cool: both lines are straight, so neither resistance is changing.", sup="P"),
+         o("Both lines are straight, so both have the same resistance.", why="Straight means each resistance is constant, not that they are equal. The slopes differ.", sup="They are the same")],
+        "Resistance = voltage ÷ current. At the same voltage, the resistor with the smaller current (the less steep line) has the larger resistance.",
+        ["resistance", "I-V graph"])
+
+mcq("S16-14", "P2.9", 2,
+    "A student has plotted the I-V graph of a filament lamp for positive voltages. The connections to the lamp are then reversed. What does the graph look like for negative voltages?",
+    [o("The same curve, turned half a turn about the origin", True),
+     o("A flat line on the voltage axis, as no current flows", why="That is a diode in reverse. A lamp conducts both ways, so the current is just reversed."),
+     o("A straight line, as the filament stays cool in reverse", why="The filament heats up whichever way the current flows, so the graph still curves."),
+     o("The same curve, but with larger currents than before", why="The lamp behaves the same both ways: at −6 V the current has the same size as at +6 V, just reversed.")],
+    "A filament lamp behaves the same both ways. For negative voltages the curve is the positive one rotated half a turn (180°) about the origin.",
+    ["filament lamp", "I-V graph"])
+
+mcq("S16-15", "P2.9", 2, "How should a student use an I-V graph to find the resistance of a filament lamp at 4.0 V?",
+    [o("Divide 4.0 V by the current read at 4.0 V", True),
+     o("Divide the current read at 4.0 V by 4.0 V", why="That is upside down. Resistance = voltage ÷ current."),
+     o("Multiply 4.0 V by the current read at 4.0 V", why="Voltage × current gives the power, not the resistance."),
+     o("Find the gradient of the curve at 4.0 V", why="For a curve the gradient isn't the resistance. Use one point: R = V ÷ I.")],
+    "Read the current at that voltage, then R = V ÷ I. For a curve, never use the gradient.",
+    ["resistance", "filament lamp"])
+
+mcq("S16-16", "P2.9", 1,
+    "A metal wire is kept at a constant temperature. How does the current through it change as the voltage across it increases?",
+    [o("The current is directly proportional to the voltage.", True),
+     o("The current is inversely proportional to the voltage.", why="Inversely proportional would mean the current falls as the voltage rises. It rises."),
+     o("The current is proportional to the square of the voltage.", why="That would give a curve getting steeper. A constant resistance gives a straight line: current proportional to voltage."),
+     o("The current is independent of the voltage.", why="A bigger voltage pushes a bigger current through the same resistance.")],
+    "At constant temperature a wire's resistance doesn't change, so doubling the voltage doubles the current: directly proportional.",
+    ["directly proportional", "resistance"], not_with=["S16-01"])
+
+mcq("S16-17", "P2.9", 2, "The voltage across a diode is slowly increased from zero in the forward direction. How does the current change?",
+    [o("Almost none at first, then a steep rise", True),
+     o("A steady rise, in proportion to the voltage", why="That is a fixed resistor. A diode lets almost no current through until the voltage reaches a small value."),
+     o("A quick rise to begin with, then it levels off", why="That is more like a filament lamp. A diode's current starts near zero, then rises steeply."),
+     o("Hardly any, whatever the voltage", why="That is a diode in reverse. In the forward direction, once past a small voltage, the current rises steeply.")],
+    "Forwards: almost no current until a small voltage (under 1 V), then the current rises steeply. Reverse: almost no current.",
+    ["diode", "I-V graph"])
+
+typed("S16-18", "P2.9", 2,
+      "A component's I-V graph is a straight line through the origin. What can you say about its resistance as the voltage changes?", "One word or a short phrase",
+      ["constant", "it is constant", "stays constant", "the same", "stays the same", "it stays the same", "does not change", "doesn't change",
+       "it does not change", "it doesn't change", "unchanged", "fixed", "it is fixed", "remains constant", "remains the same", "never changes", "no change",
+       "constant resistance", "same", "it stays constant"],
+      ["increases", "decreases", "zero", "it increases", "it decreases", "proportional", "goes up", "goes down", "changes", "it changes", "infinite"],
+      ["constant", "Constant", "constnat", "stays the same", "doesn't change", "it does not change", "unchanged", "it is constant"],
+      ["increases", "decreases", "zero", "it increases", "goes down", "proportional", "changes"],
+      "A straight line through the origin means V ÷ I is the same at every point: the resistance is constant.",
+      ["resistance", "I-V graph"],
+      rw={"increases": "A rising resistance would make the line bend over, like a filament lamp.",
+          "it increases": "A rising resistance would make the line bend over, like a filament lamp.",
+          "goes up": "A rising resistance would make the line bend over, like a filament lamp.",
+          "decreases": "A falling resistance would make the line bend upwards.",
+          "it decreases": "A falling resistance would make the line bend upwards.",
+          "goes down": "A falling resistance would make the line bend upwards.",
+          "zero": "Zero resistance would mean a huge current for any voltage. V ÷ I is the same at every point: constant.",
+          "proportional": "The current is proportional to the voltage. The resistance itself is constant.",
+          "changes": "V ÷ I is the same at every point on a straight line through the origin, so it doesn't change.",
+          "it changes": "V ÷ I is the same at every point on a straight line through the origin, so it doesn't change."})
+
+mcq("S16-19", "P2.9", 2, "When measuring the I-V graph of a fixed resistor, why should the current be switched off between readings?",
+    [o("So the resistor does not heat up and change its resistance", True),
+     o("So the ammeter can reset itself to zero between readings", why="An ammeter doesn't need resetting. The risk is the resistor warming up, which changes its resistance."),
+     o("So the voltmeter can be checked against the supply voltage", why="That isn't why. The risk is the resistor warming up, which changes its resistance."),
+     o("So the current can change direction for the next reading", why="Switching off doesn't reverse the current. It stops the resistor warming up.")],
+    "A current heats the resistor, and a hotter resistor has more resistance. Switching off between readings keeps the temperature, and so the resistance, constant.",
+    ["resistance", "temperature"])
+
+mcq("S16-20", "P2.9", 3,
+    "A diode is connected in series with a resistor to an a.c. supply. Which describes the current in the resistor?",
+    [o("It flows one way only, for about half of the time.", True),
+     o("It flows one way only, for all of the time.", why="The a.c. supply pushes the current each way in turn. When it pushes the wrong way, the diode stops it, so there is no current for that half."),
+     o("It flows both ways, for about half of the time.", why="The diode never lets current through in reverse, so the current only ever flows one way."),
+     o("It flows both ways, for all of the time.", why="That is what would happen without the diode. The diode blocks the reverse half of each cycle.")],
+    "a.c. changes direction again and again. A diode lets the current through in one direction only, so the current flows one way, for about half of each cycle.",
+    ["diode", "a.c."])
+
+spot("S16-21", "P2.9", 2, "A student describes the I-V graph of a filament lamp.",
+     ["At low voltages the graph is almost a straight line.",
+      "As the voltage rises, each extra volt adds less current.",
+      "So the resistance of the filament decreases.",
+      "This is because the filament gets hotter."], 2,
+     [o("So the resistance of the filament increases.", True),
+      o("So the current through the filament decreases.", why="The current still increases, just by less each time. It's the resistance that changes."),
+      o("So the voltage across the filament decreases.", why="The voltage is what the student is increasing. The change is in the resistance."),
+      o("So the temperature of the filament decreases.", why="The filament gets hotter, not cooler, and that raises its resistance.")],
+     "Less current for each extra volt means a bigger resistance. The filament gets hotter, so its resistance increases.",
+     ["filament lamp", "resistance"])
+
+multi("S16-22", "P2.9", 1,
+      "Which of these have an I-V graph that is a straight line through the origin, if kept at a constant temperature? Choose all that apply.",
+      [o("Fixed resistor", True), o("Metal wire", True),
+       o("Filament lamp", why="A filament lamp's graph curves: the filament heats up and its resistance rises."),
+       o("Diode", why="A diode lets almost no current through in reverse, so its graph is not a straight line."),
+       o("LED", why="An LED is a diode: almost no current in reverse, so not a straight line.")],
+      "Fixed resistors and metal wires at constant temperature: straight line through the origin. Lamps curve; diodes (including LEDs) conduct one way only.",
+      ["fixed resistor", "I-V graph"])
+
+mcq("S16-23", "P2.9", 3,
+    "A student measures the current through an unknown component at 0.5 V, 1.0 V and 1.5 V. The three points lie close to a straight line through the origin. The component is either a fixed resistor or a filament lamp. What should the student do next to decide?",
+    [o("Take more readings at higher voltages", True),
+     o("Repeat the three readings and find the means", why="Repeats make each point more reliable, but a lamp's graph is nearly straight at low voltages. Only readings at higher voltages show whether it curves."),
+     o("Draw a straight line through the points and the origin", why="Three close-together points can't show a curve. A lamp's graph only bends clearly at higher voltages."),
+     o("Use a more precise voltmeter for the readings", why="Precision isn't the problem. A lamp's graph is nearly straight at low voltages, so readings over a wider range are needed.")],
+    "A filament lamp's graph is nearly straight at low voltages. More readings across a wider range of voltages show whether it curves.",
+    ["filament lamp", "range"])
+
+typed("S16-24", "P2.9", 2,
+      "The resistance of a filament lamp rises as the current through it rises. Which property of the filament goes up and causes this?", "One word",
+      ["temperature", "its temperature", "temp", "the temperature", "heat", "how hot it is", "hotness", "temperature of the filament", "filament temperature"],
+      ["current", "voltage", "brightness", "length", "power", "light", "energy", "charge", "thickness"],
+      ["temperature", "Temperature", "temprature", "tempreture", "its temperature", "temp", "heat"],
+      ["current", "voltage", "brightness", "length", "power", "energy"],
+      "A bigger current heats the filament. The hotter the metal, the higher its resistance, so the I-V graph gets less steep.",
+      ["filament lamp", "temperature", "resistance"],
+      rw={"current": "The current is in the question. What does it do to the filament? It raises its temperature.",
+          "voltage": "Say what changes in the filament itself: its temperature.",
+          "brightness": "It does glow brighter, but brightness isn't the cause. The cause is its higher temperature.",
+          "light": "It does give out more light, but that isn't the cause. The cause is its higher temperature.",
+          "power": "The power does rise, and that heats it. The property that sets the resistance is its temperature.",
+          "energy": "Energy is transferred to the filament, and that raises its temperature. Temperature is the property that sets the resistance.",
+          "length": "Any change in length is tiny. The cause is its higher temperature.",
+          "thickness": "The thickness doesn't change. The cause is its higher temperature.",
+          "charge": "The filament doesn't store charge. The cause is its higher temperature."})
+
+cols("S16-25", "P2.9", 1, "How big is the resistance of a diode in each direction? Choose one answer in each column.",
+     [("Forward direction (once past a small voltage)", [o("Low", True), o("Very high", why="Forwards, once past a small voltage, a diode conducts well: its resistance is low."),
+                                                         o("Zero", why="A diode always has some resistance. With zero resistance the current would be enormous.")]),
+      ("Reverse direction", [o("Very high", True), o("Low", why="In reverse a diode lets almost no current through: its resistance is very high."),
+                             o("Zero", why="Zero resistance would let a huge current through. In reverse a diode lets almost none through.")])],
+     "A diode has a low resistance forwards and a very high resistance in reverse, so current flows one way only.",
+     ["diode", "resistance"])
+
+mcq("S16-26", "P2.9", 3,
+    "A fixed resistor and a filament lamp each carry 0.30 A when the voltage across them is 3.0 V. Which carries the bigger current when the voltage across each is 6.0 V?",
+    [o("The fixed resistor", True),
+     o("The filament lamp", why="The lamp gets hotter at 6.0 V, so its resistance rises and its current is less than double. The resistor's current doubles to 0.60 A."),
+     o("They carry the same current", why="They match at 3.0 V only. Above that the lamp's resistance rises, so its current grows more slowly than the resistor's.")],
+    "The resistor's current doubles to 0.60 A. The lamp's resistance rises as it heats, so its current is less than 0.60 A.",
+    ["filament lamp", "fixed resistor", "resistance"])
+
+typed("S16-27", "P2.9", 1, "Which meter is connected across a component to measure the voltage across it?", "One word",
+      ["voltmeter", "volt meter", "a voltmeter", "voltmeters"],
+      ["ammeter", "multimeter", "galvanometer", "ohmmeter", "volts"],
+      ["Voltmeter", "voltmetre", "volt meter", "votlmeter", "a voltmeter"],
+      ["ammeter", "ohmmeter", "galvanometer", "amp meter"],
+      "A voltmeter is connected in parallel across the component to measure the voltage across it.",
+      ["voltmeter", "parallel"],
+      rw={"ammeter": "An ammeter measures current and goes in series. Voltage is measured with a voltmeter.",
+          "multimeter": "A multimeter can be set to measure voltage, but the exam answer is a voltmeter.",
+          "galvanometer": "A galvanometer detects small currents. Voltage is measured with a voltmeter.",
+          "ohmmeter": "An ohmmeter measures resistance. Voltage is measured with a voltmeter.",
+          "volts": "Volts is the unit. The meter is a voltmeter."},
+      not_with=["S16-06", "S16-08", "S16-10"])
+
+# ---- S16 calculations from I-V readings ----
+S16R = ([("fixed resistor", 10, 2, "A", 2, 0), ("filament lamp", 12, 3, "A", 3, 0), ("fixed resistor", 8, 4, "A", 4, 0)]
+        + [("filament lamp", "6.0", "0.25", "A", "0.25", 1), ("fixed resistor", "4.5", "0.30", "A", "0.30", 1), ("fixed resistor", "3.6", "0.12", "A", "0.12", 1)]
+        + [("fixed resistor", "2.4", 150, "mA", "0.150", 2), ("filament lamp", "1.5", 60, "mA", "0.060", 2), ("fixed resistor", "5.0", 20, "mA", "0.020", 2)])
+numeric("S16-30", "P2.9", 2,
+        "In an I-V investigation, the current through a {comp} is {I} {u} when the voltage across it is {V} V. What is its resistance at this voltage?", "Ω",
+        [{"comp": c, "V": v, "I": i, "u": u, "Ia": ia, "answer": _r(f(v) / f(ia)), "_b": b} for c, v, i, u, ia, b in S16R],
+        "Resistance = voltage ÷ current, using the current in amps (1 mA = 0.001 A). For a lamp this gives its resistance at that voltage only.",
+        ["resistance", "milliamp"], wrong_from=["Ia/V", "V*Ia", "V/I"])
+_split_by("S16-30", notes=("whole numbers", "decimals", "current in mA"))
+
+S16P = ([("1.5", "0.20", "A", "3.0", 0), ("2.0", "0.30", "A", "6.0", 0), ("4.0", "0.50", "A", "2.0", 0)]
+        + [("2.0", "0.40", "A", "5.0", 1), ("3.0", "0.24", "A", "4.5", 1), ("5.0", "0.60", "A", "8.0", 1)]
+        + [("1.2", 30, "mA", "4.0", 2), ("2.5", 50, "mA", "6.0", 2), ("4.0", 16, "mA", "9.0", 2)])
+numeric("S16-31", "P2.9", 2,
+        "A fixed resistor is kept at a constant temperature. The current through it is {I1} {u} when the voltage across it is {V1} V. What is the current when the voltage across it is {V2} V?", "{u}",
+        [{"V1": v1, "I1": i1, "u": u, "V2": v2, "answer": _r(f(i1) * f(v2) / f(v1)), "_b": b} for v1, i1, u, v2, b in S16P],
+        "At constant temperature the current is directly proportional to the voltage: multiply the current by the same factor as the voltage.",
+        ["directly proportional", "fixed resistor"], wrong_from=["I1*V1/V2", "I1*V2", "I1+V2-V1", "V2/I1"])
+_split_by("S16-31", notes=("simple factor", "harder factor", "current in mA"))
+
+S16L = [("1.0", "0.50", "6.0", "1.5"), ("2.0", "0.40", "12.0", "1.2"), ("0.5", "0.10", "6.0", "0.30"), ("1.5", "0.30", "4.5", "0.50"),
+        ("2.0", "0.25", "6.0", "0.40"), ("1.0", "0.20", "3.0", "0.30"), ("3.0", "0.60", "12.0", "1.5"), ("0.6", "0.15", "2.4", "0.30")]
+numeric("S16-32", "P2.9", 3,
+        "A filament lamp carries a current of {I1} A when the voltage across it is {V1} V, and {I2} A when the voltage is {V2} V. By how much does its resistance increase between these two voltages?", "Ω",
+        [{"V1": v1, "I1": i1, "V2": v2, "I2": i2, "answer": _r(f(v2) / f(i2) - f(v1) / f(i1))} for v1, i1, v2, i2 in S16L],
+        "Work out R = V ÷ I at each point, then subtract. Don't use the change in voltage ÷ the change in current: for a curve that isn't the resistance.",
+        ["resistance", "filament lamp"], wrong_from=["(V2-V1)/(I2-I1)", "V2/I2", "(I2-I1)/(V2-V1)", "V1/I1+V2/I2"])
+
+# ---- S16 Spot the error practice ----
+spot("S16-61", "P2.9", 2, "A filament lamp carries 0.20 A at 2.0 V and 0.30 A at 6.0 V. A student works out its resistance at 6.0 V.",
+     ["Change in voltage = 6.0 − 2.0 = 4.0 V",
+      "Change in current = 0.30 − 0.20 = 0.10 A",
+      "Resistance = 4.0 ÷ 0.10",
+      "= 40 Ω"], 2,
+     [o("Resistance = 6.0 ÷ 0.30", True),
+      o("Resistance = 0.30 ÷ 6.0", why="That is current ÷ voltage, upside down. R = V ÷ I."),
+      o("Resistance = 6.0 × 0.30", why="Voltage × current is the power, not the resistance."),
+      o("Resistance = 0.10 ÷ 4.0", why="That is the change in current ÷ the change in voltage. Use the readings at 6.0 V: R = 6.0 ÷ 0.30.")],
+     "Resistance at a point = V ÷ I at that point: 6.0 ÷ 0.30 = 20 Ω. For a curve, changes in V and I don't give the resistance.",
+     ["resistance", "filament lamp"], carried=[3], practice=True)
+
+spot("S16-62", "P2.9", 1, "A student describes a diode.",
+     ["A diode lets current pass in one direction only.",
+      "In the forward direction its resistance is low.",
+      "In the reverse direction its resistance is low too.",
+      "So its graph lies along the voltage axis for negative voltages."], 2,
+     [o("In the reverse direction its resistance is very high.", True),
+      o("In the reverse direction its current is very high.", why="In reverse almost no current flows. That's why the graph lies along the axis."),
+      o("In the forward direction its resistance is very high.", why="Forwards a diode conducts well. The line with the error is about the reverse direction."),
+      o("In the forward direction its current is zero.", why="Forwards, once past a small voltage, a diode conducts well. The line with the error is about the reverse direction.")],
+     "A diode: low resistance forwards, very high resistance in reverse. So almost no current flows in reverse.",
+     ["diode", "resistance"], practice=True)
+
+spot("S16-63", "P2.9", 1, "A student plans the circuit for an I-V investigation of a lamp.",
+     ["Connect the lamp in series with an ammeter and a variable resistor.",
+      "Connect the voltmeter in series with the lamp.",
+      "Change the variable resistor to get different currents.",
+      "Record the voltage and current each time."], 1,
+     [o("Connect the voltmeter in parallel with the lamp.", True),
+      o("Connect the voltmeter in parallel with the variable resistor.", why="That measures the voltage across the variable resistor, not the lamp."),
+      o("Connect the ammeter in parallel with the lamp.", why="The ammeter is already correct, in series. The voltmeter must go across the lamp."),
+      o("Connect the voltmeter in series with the variable resistor.", why="A voltmeter in series stops the current. It goes in parallel across the lamp.")],
+     "Voltmeter in parallel across the component; ammeter in series. A voltmeter in series is one of the commonest exam errors.",
+     ["voltmeter", "parallel"], practice=True)
+
+spot("S16-64", "P2.9", 2, "A student describes the I-V graph of a fixed resistor.",
+     ["The graph is a straight line through the origin.",
+      "So the current is directly proportional to the voltage.",
+      "So the resistance increases as the voltage increases.",
+      "Doubling the voltage doubles the current."], 2,
+     [o("So the resistance stays the same as the voltage increases.", True),
+      o("So the resistance decreases as the voltage increases.", why="V ÷ I is the same at every point on a straight line through the origin, so it doesn't change."),
+      o("So the current stays the same as the voltage increases.", why="The current rises in proportion to the voltage. The resistance stays the same."),
+      o("So the current decreases as the voltage increases.", why="The line slopes upwards: the current rises with the voltage. The error is about the resistance, which stays the same.")],
+     "Straight line through the origin: V ÷ I is constant, so the resistance stays the same.",
+     ["resistance", "directly proportional"], practice=True)
+
+
+# =====================================================================
+# S17 LDRs and thermistors (P2.11: how LDR resistance varies with light and thermistor resistance with temperature)
+# =====================================================================
+UDS = [o("Decreases", True), o("Increases"), o("Stays the same")]
+cols("S17-01", "P2.11", 1, "How does the resistance of each component change? Choose one answer in each column.",
+     [("LDR, as the light on it gets brighter", [o("Decreases", True),
+                                                 o("Increases", why="An LDR's resistance goes down as the light gets brighter."),
+                                                 o("Stays the same", why="An LDR's resistance depends on the light falling on it: brighter light, lower resistance.")]),
+      ("Thermistor, as it gets hotter", [o("Decreases", True),
+                                         o("Increases", why="A thermistor's resistance goes down as its temperature goes up. (A filament lamp is the one whose resistance rises when hot.)"),
+                                         o("Stays the same", why="A thermistor's resistance depends on its temperature: hotter, lower resistance.")])],
+     "LDR: more light, less resistance. Thermistor: higher temperature, less resistance.",
+     ["LDR", "thermistor", "resistance"])
+
+typed("S17-02", "P2.11", 1, "Which component has a resistance that decreases as the light falling on it gets brighter?", "One to three words",
+      ["LDR", "LDRs", "light dependent resistor", "light-dependent resistor", "light dependant resistor", "an LDR", "light dependent resistors", "photoresistor"],
+      ["thermistor", "LED", "light emitting diode", "diode", "filament lamp", "lamp", "variable resistor", "resistor", "solar cell"],
+      ["LDR", "ldr", "an LDR", "light dependent resistor", "light dependant resistor", "Light-Dependent Resistor", "light dependent resistr"],
+      ["thermistor", "LED", "diode", "lamp", "resistor", "solar cell", "light emitting diode"],
+      "An LDR (light dependent resistor): the brighter the light, the lower its resistance.",
+      ["LDR"],
+      rw={"thermistor": "A thermistor responds to temperature, not light.",
+          "LED": "An LED gives out light. The component whose resistance depends on light is an LDR.",
+          "light emitting diode": "An LED gives out light. The component whose resistance depends on light is an LDR.",
+          "diode": "A diode lets current through one way. The component whose resistance depends on light is an LDR.",
+          "filament lamp": "A lamp gives out light. The component whose resistance depends on light is an LDR.",
+          "lamp": "A lamp gives out light. The component whose resistance depends on light is an LDR.",
+          "variable resistor": "You set a variable resistor by hand. An LDR's resistance changes with light.",
+          "resistor": "Which kind? Say light dependent resistor (LDR).",
+          "solar cell": "A solar cell produces a voltage. The component whose resistance depends on light is an LDR."},
+      not_with=["S17-01", "S17-14", "S17-17"])
+
+typed("S17-03", "P2.11", 1, "Which component has a resistance that decreases as its temperature increases?", "One word",
+      ["thermistor", "thermistors", "a thermistor", "thermister"],
+      ["LDR", "filament lamp", "lamp", "resistor", "thermometer", "thermostat", "diode", "thermocouple", "wire"],
+      ["thermistor", "Thermistor", "thermister", "thermisor", "a thermistor", "themistor"],
+      ["LDR", "filament lamp", "thermostat", "thermometer", "resistor", "wire"],
+      "A thermistor: the hotter it is, the lower its resistance.",
+      ["thermistor"],
+      rw={"LDR": "An LDR responds to light, not temperature.",
+          "filament lamp": "A filament lamp's resistance increases as it gets hotter.",
+          "lamp": "A filament lamp's resistance increases as it gets hotter.",
+          "resistor": "Which kind? The resistor that responds to temperature is a thermistor.",
+          "wire": "A metal wire's resistance rises slightly as it gets hotter, not falls.",
+          "thermometer": "A thermometer measures temperature. The component is a thermistor.",
+          "thermostat": "A thermostat is a device that may contain a thermistor. The component itself is a thermistor.",
+          "thermocouple": "Not on this course. The component whose resistance falls when hot is a thermistor.",
+          "diode": "A diode lets current through one way; it isn't used to sense temperature."},
+      not_with=["S17-01", "S17-22", "S17-11", "S17-26"])
+
+cols("S17-04", "P2.11", 1, "Choose the best sensor for each device. Choose one answer in each column.",
+     [("A garden light that switches on at dusk", [o("LDR", True), o("Thermistor", why="Dusk means less light, so the sensor must respond to light: an LDR."),
+                                                    o("Diode", why="A diode doesn't respond to light or temperature. Use an LDR.")]),
+      ("A fire alarm that detects heat", [o("Thermistor", True), o("LDR", why="Heat means a rise in temperature, so the sensor must respond to temperature: a thermistor."),
+                                          o("Diode", why="A diode doesn't respond to light or temperature. Use a thermistor.")])],
+     "Light-sensing circuits use an LDR. Temperature-sensing circuits use a thermistor.",
+     ["LDR", "thermistor"])
+
+twotier("S17-05", "P2.11", 3,
+        "An LDR and a fixed resistor are connected in series with a 6 V battery. A voltmeter is connected across the fixed resistor. The room gets brighter.",
+        "What happens to the voltmeter reading?",
+        [o("It increases", True),
+         o("It decreases", why="Brighter light lowers the LDR's resistance, so the current rises and the fixed resistor gets more of the voltage."),
+         o("It stays the same", why="The LDR's resistance changes, so the current changes, and so does the voltage across the fixed resistor.")],
+        "Why?",
+        [o("The current rises, so the voltage across the fixed resistor rises.", True, sup="It increases"),
+         o("The LDR's resistance rises in brighter light.", why="It's the other way round: brighter light lowers an LDR's resistance.", sup="It decreases"),
+         o("The current is the same in series, so nothing changes.", why="The current is the same at every point, but its size changes when a resistance changes.", sup="It stays the same"),
+         o("The LDR's resistance falls, so it takes a bigger share of the voltage.", why="A smaller resistance takes a smaller share of the voltage, so the fixed resistor's share rises.", sup="It decreases")],
+        "Brighter light: LDR resistance falls, total resistance falls, current rises, so the voltage across the fixed resistor (V = I × R) rises. The LDR's share falls.",
+        ["LDR", "series", "voltage"])
+
+twotier("S17-06", "P2.11", 2, "A thermistor is connected in series with an ammeter and a battery. The thermistor is put into hot water.",
+        "What happens to the ammeter reading?",
+        [o("It increases", True),
+         o("It decreases", why="A thermistor's resistance falls when it is heated, so the current rises."),
+         o("It stays the same", why="The thermistor's resistance changes with temperature, so the current changes.")],
+        "Why?",
+        [o("Heating it lowers its resistance.", True, sup="It increases"),
+         o("A bigger current makes the thermistor hotter.", why="That gets cause and effect the wrong way round. The hot water raises its temperature, which lowers its resistance.", sup="It increases"),
+         o("Its resistance rises as it warms, like a filament lamp.", why="A thermistor is the opposite of a filament lamp: hotter means lower resistance.", sup="It decreases"),
+         o("Temperature changes the voltage, not the current.", why="The battery's voltage doesn't change. The thermistor's resistance falls, so the current rises.", sup="It stays the same")],
+        "Hot water raises the thermistor's temperature, its resistance falls, so the current rises.",
+        ["thermistor", "resistance", "current"])
+
+mcq("S17-07", "P2.11", 1, "A thermistor is used to sense the temperature of a car engine. What makes its resistance change?",
+    [o("A change in its temperature", True),
+     o("A change in the current through it", why="A common exam mistake. The current changes because the resistance changes, and the resistance changes because the temperature does."),
+     o("A change in the voltage across it", why="The voltage doesn't control a thermistor's resistance. Its temperature does."),
+     o("A change in the light falling on it", why="That is an LDR. A thermistor responds to temperature.")],
+    "A thermistor's resistance depends on its temperature. The current changes as a result, not the other way round.",
+    ["thermistor", "temperature"])
+
+mcq("S17-08", "P2.11", 3,
+    "A student measures an LDR's resistance at different light levels: level 1: 4.0 kΩ, level 2: 2.0 kΩ, level 4: 1.2 kΩ, level 8: 0.8 kΩ. Which statement best describes the pattern?",
+    [o("Resistance falls as the light level rises, quickly at first, then more slowly.", True),
+     o("Resistance is inversely proportional to the light level.", why="Check: level × resistance is 4.0, 4.0, 4.8 and 6.4. Not constant, so not inversely proportional. A fall alone doesn't make it inverse proportion."),
+     o("Resistance falls by the same amount for each step up in light level.", why="The falls get smaller: 2.0 kΩ, then 0.8 kΩ, then 0.4 kΩ. It isn't a straight line."),
+     o("Resistance falls slowly at first as the light rises, then faster.", why="The biggest fall is at the start (4.0 to 2.0 kΩ), then the falls get smaller.")],
+    "An LDR's resistance falls as the light gets brighter, but not in proportion: it falls quickly at first, then more slowly. Don't call it inversely proportional unless you've checked.",
+    ["LDR", "resistance"])
+
+spot("S17-09", "P2.11", 2, "A student explains how a thermistor in a fire alarm works.",
+     ["When there is a fire, the thermistor gets hotter.",
+      "So the resistance of the thermistor increases.",
+      "So the current in the circuit increases.",
+      "The bigger current sets off the alarm."], 1,
+     [o("So the resistance of the thermistor decreases.", True),
+      o("So the resistance of the thermistor stays the same.", why="A thermistor's resistance depends on its temperature, so it changes when it gets hotter."),
+      o("So the temperature of the thermistor decreases.", why="The line above says the thermistor gets hotter. What changes next is its resistance, which falls."),
+      o("So the temperature of the thermistor stays the same.", why="The line above says it gets hotter. This line should say what that does to its resistance: it falls.")],
+     "Hotter thermistor, lower resistance, bigger current. Line 3 is right: it follows from the resistance falling.",
+     ["thermistor", "resistance"])
+
+twotier("S17-10", "P2.11", 2, "A lamp is connected in series with an LDR and a battery. A student covers the LDR with a card.",
+        "What happens to the lamp?",
+        [o("It gets dimmer", True),
+         o("It gets brighter", why="Covering the LDR raises its resistance, so less current flows and the lamp dims."),
+         o("It stays the same", why="The LDR's resistance changes when it is covered, so the current changes too.")],
+        "Why?",
+        [o("Less light on the LDR raises its resistance.", True, sup="It gets dimmer"),
+         o("The card blocks the lamp's light from reaching your eye.", why="The card covers the LDR, not the lamp. The lamp really is dimmer: less current flows through it.", sup="It gets dimmer"),
+         o("Its resistance falls when it is covered.", why="Covering it means less light, and less light raises an LDR's resistance.", sup="It gets brighter"),
+         o("The current is the same all round a series circuit.", why="The current is the same at every point, but its size falls when the LDR's resistance rises.", sup="It stays the same")],
+        "Covered LDR: less light, higher resistance, smaller current, so the lamp is dimmer.",
+        ["LDR", "resistance", "current"])
+
+mcq("S17-11", "P2.11", 2, "How does the resistance of a thermistor change as it is heated from 0 °C to 100 °C?",
+    [o("It decreases, quickly at first and then more slowly.", True),
+     o("It decreases steadily, by the same amount each degree.", why="The fall isn't steady: it is biggest at low temperatures and gets smaller."),
+     o("It increases, slowly at first and then more quickly.", why="A thermistor's resistance decreases as it gets hotter."),
+     o("It increases steadily, by the same amount each degree.", why="A thermistor's resistance decreases as it gets hotter, and not steadily.")],
+    "A thermistor's resistance falls as its temperature rises: steeply at first, then more gently.",
+    ["thermistor", "resistance"])
+
+multi("S17-12", "P2.11", 2, "Which of these would make the resistance of an LDR decrease? Choose all that apply.",
+      [o("Moving a lamp closer to it", True),
+       o("Opening the curtains on a sunny day", True),
+       o("Covering it with black tape", why="Less light reaches it, so its resistance increases."),
+       o("Switching off the lights in the room", why="Less light reaches it, so its resistance increases."),
+       o("Increasing the voltage across it", why="The voltage changes the current, not the LDR's resistance. Its resistance depends on the light."),
+       o("Connecting it the other way round", why="An LDR works the same both ways. Its resistance depends on the light.")],
+      "More light on an LDR, less resistance.",
+      ["LDR", "resistance"])
+
+multi("S17-13", "P2.11", 2, "Which of these would make the resistance of a thermistor increase? Choose all that apply.",
+      [o("Putting it in a freezer", True),
+       o("Blowing cold air over it", True),
+       o("Holding it in a warm hand", why="Warming a thermistor lowers its resistance."),
+       o("Dipping it in hot water", why="Heating a thermistor lowers its resistance."),
+       o("Shining a bright light on it", why="A thermistor responds to temperature, not light. (An LDR responds to light.)")],
+      "Colder thermistor, higher resistance.",
+      ["thermistor", "resistance"])
+
+typed("S17-14", "P2.11", 2, "Complete the sentence: in bright light an LDR has a low resistance, and in the dark it has a ____ resistance.", "One word",
+      ["high", "higher", "very high", "large", "larger", "big", "bigger", "much higher", "greater", "huge", "very large", "much bigger", "much larger", "higher resistance", "high resistance"],
+      ["low", "lower", "zero", "same", "the same", "small", "smaller", "infinite", "medium", "constant"],
+      ["high", "High", "higher", "very high", "hihg", "larger", "much higher", "big"],
+      ["low", "zero", "the same", "smaller", "small"],
+      "Less light, more resistance: in the dark an LDR's resistance is high.",
+      ["LDR", "resistance"],
+      rw={"low": "Low resistance is in bright light. In the dark it is high.", "lower": "It goes the other way: less light, more resistance.",
+          "small": "Small resistance is in bright light. In the dark it is high.", "smaller": "It goes the other way: less light, more resistance.",
+          "zero": "Zero would mean a huge current. In the dark the resistance is high.",
+          "same": "An LDR's resistance depends on the light, so it changes.", "the same": "An LDR's resistance depends on the light, so it changes.",
+          "constant": "An LDR's resistance depends on the light, so it changes.",
+          "infinite": "It is high, but not infinite: a small current still flows in the dark."},
+      not_with=["S17-02", "S17-01", "S17-19"])
+
+mcq("S17-15", "P2.11", 2,
+    "A thermistor and a fixed resistor are connected in series with a battery. The temperature of the room falls. Which statement is correct?",
+    [o("The thermistor's resistance increases.", True),
+     o("The thermistor's resistance decreases.", why="A colder thermistor has a higher resistance."),
+     o("The fixed resistor's resistance increases.", why="A fixed resistor's resistance doesn't depend on the room temperature. The thermistor's does."),
+     o("The fixed resistor's resistance decreases.", why="A fixed resistor's resistance doesn't depend on the room temperature. The thermistor's does.")],
+    "Name the component: 'resistance increases' alone doesn't score. The thermistor's resistance increases when it gets colder.",
+    ["thermistor", "resistance"])
+
+cols("S17-16", "P2.11", 3,
+     "A thermistor and a fixed resistor are connected in series with a battery. The thermistor is warmed. Choose one answer in each column.",
+     [("Resistance of the thermistor", [o("Decreases", True), o("Increases", why="A warmer thermistor has a lower resistance."),
+                                         o("Stays the same", why="A thermistor's resistance depends on its temperature.")]),
+      ("Current in the circuit", [o("Increases", True), o("Decreases", why="The total resistance falls, so the current rises."),
+                                  o("Stays the same", why="The total resistance changes, so the current changes.")]),
+      ("Voltage across the thermistor", [o("Decreases", True), o("Increases", why="A smaller resistance takes a smaller share of the battery's voltage."),
+                                         o("Stays the same", why="The thermistor's share of the voltage depends on its resistance, which has fallen.")])],
+     "Warmer thermistor: resistance down, current up, and its share of the voltage down (the fixed resistor's share goes up).",
+     ["thermistor", "series", "voltage"])
+
+mcq("S17-17", "P2.11", 1, "What does LDR stand for?",
+    [o("Light dependent resistor", True),
+     o("Light dependent rheostat", why="A rheostat is a variable resistor you adjust by hand. LDR: light dependent resistor."),
+     o("Light detecting resistor", why="Close, but the D is for dependent: its resistance depends on the light."),
+     o("Light detecting rheostat", why="LDR stands for light dependent resistor.")],
+    "LDR: light dependent resistor. Its resistance depends on the light falling on it.",
+    ["LDR"])
+
+mcq("S17-18", "P2.11", 2, "An LDR is connected in series with an ammeter and a battery. Evening comes and the light fades. Which describes what happens?",
+    [o("Its resistance rises, so the current falls.", True),
+     o("Its resistance falls, so the current rises.", why="Less light means more resistance for an LDR, not less."),
+     o("Its resistance falls, so the current falls.", why="Less light raises an LDR's resistance. And a lower resistance would mean a bigger current, not a smaller one."),
+     o("Its resistance rises, so the current rises.", why="The resistance does rise, but more resistance means less current.")],
+    "Less light, more resistance, less current.",
+    ["LDR", "current"])
+
+mcq("S17-19", "P2.11", 2, "Which pair of readings could be for the same LDR?",
+    [o("Bright light: 200 Ω; darkness: 500 kΩ", True),
+     o("Bright light: 500 kΩ; darkness: 200 Ω", why="That is the wrong way round: an LDR has its lowest resistance in bright light."),
+     o("Bright light: 200 Ω; darkness: 200 Ω", why="An LDR's resistance changes with light, so the two readings should differ."),
+     o("Bright light: 500 kΩ; darkness: 500 kΩ", why="An LDR's resistance changes with light, so the two readings should differ.")],
+    "An LDR has a low resistance in bright light (hundreds of ohms) and a high resistance in the dark (hundreds of kilohms or more).",
+    ["LDR", "resistance"])
+
+mcq("S17-20", "P2.11", 2,
+    "A thermistor in series with an ammeter and a battery is used to monitor the temperature of an engine. The ammeter reading increases. What has happened?",
+    [o("The engine has warmed up.", True),
+     o("The engine has cooled down.", why="Cooling would raise the thermistor's resistance and lower the current."),
+     o("The battery has run down.", why="A weaker battery would give a smaller current, not a bigger one."),
+     o("A second thermistor was added in series.", why="Adding resistance in series lowers the current.")],
+    "A bigger current means the thermistor's resistance has fallen, so its temperature has risen.",
+    ["thermistor", "current"])
+
+spot("S17-21", "P2.11", 3, "An LDR and a fixed resistor are connected in series with a battery. A student explains what happens as it gets dark.",
+     ["Less light falls on the LDR.",
+      "So the resistance of the LDR increases.",
+      "So the total resistance of the circuit increases.",
+      "So the current in the circuit increases.",
+      "So the voltage across the fixed resistor increases."], 3,
+     [o("So the current in the circuit decreases.", True),
+      o("So the current in the circuit stays the same.", why="The current is the same at every point in series, but it gets smaller when the total resistance rises."),
+      o("So the voltage across the LDR decreases.", why="The LDR's bigger resistance takes a bigger share of the voltage. And the line above is about total resistance, so this line should give the current: it decreases."),
+      o("So the voltage across the LDR stays the same.", why="The LDR's share of the voltage changes as its resistance changes. This line should give the current, which decreases.")],
+     "More total resistance means less current. Then V = I × R for the fixed resistor: its voltage decreases too, so line 5 is wrong only because of line 4.",
+     ["LDR", "current", "series"], carried=[4])
+
+typed("S17-22", "P2.11", 1, "Complete the sentence: a hot thermistor has a ____ resistance than the same thermistor when cold.", "One word",
+      ["lower", "smaller", "less", "much lower", "much smaller", "lesser", "lower resistance"],
+      ["higher", "bigger", "greater", "larger", "more", "same", "the same", "much higher"],
+      ["lower", "Lower", "smaller", "less", "lwoer", "much lower", "smallar"],
+      ["higher", "bigger", "greater", "more", "the same", "larger"],
+      "Hotter thermistor, lower resistance.",
+      ["thermistor", "resistance"],
+      rw={"higher": "That is a filament lamp. A thermistor's resistance falls as it gets hotter.",
+          "bigger": "That is a filament lamp. A thermistor's resistance falls as it gets hotter.",
+          "greater": "That is a filament lamp. A thermistor's resistance falls as it gets hotter.",
+          "larger": "That is a filament lamp. A thermistor's resistance falls as it gets hotter.",
+          "more": "That is a filament lamp. A thermistor's resistance falls as it gets hotter.",
+          "much higher": "That is a filament lamp. A thermistor's resistance falls as it gets hotter.",
+          "same": "A thermistor's resistance depends on its temperature, so it changes.",
+          "the same": "A thermistor's resistance depends on its temperature, so it changes."},
+      not_with=["S17-03", "S17-01", "S17-11", "S17-26"])
+
+twotier("S17-23", "P2.11", 2, "A fan in a greenhouse must switch on when the air gets too hot.",
+        "Which component should be used as the sensor?",
+        [o("Thermistor", True),
+         o("LDR", why="An LDR responds to light. On a hot, cloudy day it would not switch the fan on."),
+         o("Fixed resistor", why="A fixed resistor's resistance doesn't change, so it can't sense anything.")],
+        "Why?",
+        [o("Its resistance changes with temperature.", True, sup="Thermistor"),
+         o("Its resistance rises as the temperature rises.", why="A thermistor's resistance falls as the temperature rises.", sup="Thermistor"),
+         o("Sunlight heats the greenhouse, and its resistance changes with light.", why="Light and temperature don't always go together: a hot, cloudy day would fool it.", sup="LDR"),
+         o("Its resistance stays steady, so its readings are reliable.", why="A sensor must change when conditions change. A steady resistance senses nothing.", sup="Fixed resistor")],
+        "To sense temperature use a thermistor: its resistance falls as the temperature rises.",
+        ["thermistor", "LDR"])
+
+mcq("S17-24", "P2.11", 3,
+    "An LDR and a thermistor are connected in series with a battery and an ammeter. Which change is certain to increase the ammeter reading?",
+    [o("Brighter light and a higher temperature", True),
+     o("Brighter light and a lower temperature", why="Brighter light lowers the LDR's resistance, but cooling raises the thermistor's. The total could go either way."),
+     o("Dimmer light and a higher temperature", why="Dimmer light raises the LDR's resistance, but warming lowers the thermistor's. The total could go either way."),
+     o("Dimmer light and a lower temperature", why="Both changes raise a resistance, so the current is certain to fall.")],
+    "Brighter light lowers the LDR's resistance; a higher temperature lowers the thermistor's. Both falling means the current must rise.",
+    ["LDR", "thermistor", "current"])
+
+typed("S17-25", "P2.11", 2, "An LDR's resistance changes from 10 kΩ to 300 Ω. Did the light falling on it get brighter or dimmer?", "One word",
+      ["brighter", "it got brighter", "got brighter", "lighter", "more light", "became brighter", "it became brighter", "brightened",
+       "brighter light", "the light got brighter", "light got brighter"],
+      ["dimmer", "darker", "less light", "it got dimmer", "got dimmer", "it got darker", "dimmed", "same"],
+      ["brighter", "Brighter", "it got brighter", "brigther", "more light", "lighter"],
+      ["dimmer", "darker", "less light", "it got darker", "dimmed"],
+      "The resistance fell, and an LDR's resistance falls as the light gets brighter.",
+      ["LDR", "resistance"],
+      rw={"dimmer": "The resistance fell. For an LDR that means more light, not less.",
+          "darker": "The resistance fell. For an LDR that means more light, not less.",
+          "less light": "The resistance fell. For an LDR that means more light, not less.",
+          "it got dimmer": "The resistance fell. For an LDR that means more light, not less.",
+          "got dimmer": "The resistance fell. For an LDR that means more light, not less.",
+          "it got darker": "The resistance fell. For an LDR that means more light, not less.",
+          "dimmed": "The resistance fell. For an LDR that means more light, not less.",
+          "same": "The resistance changed a lot, so the light changed."})
+
+mcq("S17-26", "P2.11", 2, "A thermistor's resistance is 800 Ω at 9 am and 300 Ω at noon. What happened between 9 am and noon?",
+    [o("The temperature rose.", True),
+     o("The temperature fell.", why="A colder thermistor would have a higher resistance. It fell, so it got warmer."),
+     o("The light got brighter.", why="A thermistor responds to temperature, not light. (That would be an LDR.)"),
+     o("The light got dimmer.", why="A thermistor responds to temperature, not light.")],
+    "The resistance fell, so the thermistor got warmer.",
+    ["thermistor", "temperature"])
+
+# ---- S17 calculations in LDR and thermistor circuits ----
+S17T = [("6.0", 60, "1.2", 0), ("6.0", 80, "0.6", 0), (10, 20, "5.0", 0),
+        ("4.5", 40, "2.4", 1), ("9.0", 60, "1.2", 1), ("3.0", 20, "5.0", 1),
+        ("1.5", 80, "0.6", 2), ("4.5", 20, "5.0", 2), ("5.0", 60, "1.2", 2)]
+numeric("S17-30", "P2.11", 2,
+        "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.6 kΩ at 80 °C. "
+        "It is connected on its own to a {V} V supply at {T} °C. What is the current through it?", "mA",
+        [{"V": v, "T": t, "Rk": rk, "R": _r(f(rk) * 1000), "answer": _r(f(v) / f(rk)), "_b": b} for v, t, rk, b in S17T],
+        "Read the resistance at that temperature, then current = voltage ÷ resistance. Volts ÷ kilohms gives milliamps.",
+        ["thermistor", "resistance", "milliamp"], wrong_from=["V/R", "V*Rk", "Rk/V"])
+_split_by("S17-30", notes=("whole-number answers", "decimal answers", "harder decimals"))
+
+S17L = [("6.0", 3000, 600), ("6.0", 2000, 500), ("9.0", 4500, 900), (12, 6000, 1500),
+        ("4.5", 1500, 300), ("3.0", 1000, 250), ("9.0", 3000, 450), ("6.0", 1200, 400)]
+numeric("S17-31", "P2.11", 3,
+        "An LDR is connected in series with an ammeter and a {V} V battery. In dim light its resistance is {R1} Ω. In bright light it is {R2} Ω. By how much does the current increase when the light gets brighter?", "mA",
+        [{"V": v, "R1": r1, "R2": r2, "answer": _r(1000 * (f(v) / r2 - f(v) / r1))} for v, r1, r2 in S17L],
+        "Work out each current (I = V ÷ R), then subtract. Don't divide the voltage by the change in resistance.",
+        ["LDR", "current", "milliamp"], wrong_from=["1000*V/(R1-R2)", "1000*V/R2", "V/R2-V/R1", "1000*V/R1"])
+
+S17D = [(10, 400), (20, 500), ("5.0", 250), (50, 1000), (12, 300), ("8.0", 200), (30, 600), ("4.5", 150)]
+numeric("S17-32", "P2.11", 2,
+        "An LDR has a resistance of {Rk} kΩ in the dark and {Rl} Ω in daylight. How many times bigger is its resistance in the dark than in daylight?", "times",
+        [{"Rk": rk, "Rl": rl, "answer": _r(f(rk) * 1000 / rl)} for rk, rl in S17D],
+        "Change kΩ to Ω first (× 1000), then divide the dark resistance by the daylight resistance.",
+        ["LDR", "resistance", "kilohm"], wrong_from=["Rk/Rl", "Rl/(Rk*1000)", "Rk*1000-Rl"])
+
+# ---- S17 Spot the error practice ----
+spot("S17-61", "P2.11", 1, "A student describes an LDR.",
+     ["An LDR's resistance depends on the light falling on it.",
+      "In bright light its resistance is high.",
+      "So in bright light only a small current flows through it."], 1,
+     [o("In bright light its resistance is low.", True),
+      o("In bright light its resistance stays the same.", why="The line above says its resistance depends on light, so it can't stay the same."),
+      o("In dim light its resistance is low.", why="It's the other way round: dim light, high resistance."),
+      o("In dim light its resistance stays the same.", why="An LDR's resistance changes with light. The line is about bright light: its resistance is low.")],
+     "Bright light, low resistance, so a bigger current. Line 3 is wrong only because of line 2.",
+     ["LDR", "resistance"], carried=[2], practice=True)
+
+spot("S17-62", "P2.11", 2, "A student explains how a thermistor senses temperature.",
+     ["A thermistor is used to sense temperature.",
+      "When it warms up, its resistance decreases.",
+      "This happens because a bigger current flows through it.",
+      "So thermistors are used in fire alarms and thermostats."], 2,
+     [o("This happens because its temperature has increased.", True),
+      o("This happens because the voltage across it has increased.", why="The voltage doesn't control a thermistor's resistance. Its temperature does."),
+      o("This happens because it is in brighter light.", why="That is an LDR. A thermistor responds to temperature."),
+      o("This happens because the current through it has decreased.", why="Current doesn't cause the change either way. The resistance falls because its temperature rises.")],
+     "The temperature change causes the resistance change; the current change is the result. Examiners see this the wrong way round.",
+     ["thermistor", "temperature"], practice=True)
+
+spot("S17-63", "P2.11", 3, "A student analyses readings for an LDR.",
+     ["Light level 1: resistance 8.0 kΩ",
+      "Light level 2: resistance 4.0 kΩ",
+      "Light level 4: resistance 2.5 kΩ",
+      "So the resistance is inversely proportional to the light level."], 3,
+     [o("So the resistance falls as the light rises, but not in proportion.", True),
+      o("So the resistance rises as the light level rises.", why="The readings fall: 8.0, 4.0, 2.5 kΩ."),
+      o("So the resistance is directly proportional to the light level.", why="Directly proportional would mean the resistance rises with the light. It falls."),
+      o("So the resistance halves each time the light level doubles.", why="From level 2 to 4 it goes from 4.0 to 2.5 kΩ, not to 2.0 kΩ.")],
+     "Inverse proportion needs level × resistance to stay the same: 8.0, 8.0, 10. It doesn't, so it's a fall but not inverse proportion.",
+     ["LDR", "resistance"], practice=True)
+
+spot("S17-64", "P2.11", 2, "A thermistor is connected in series with a lamp and a battery. A student explains what happens when the thermistor is cooled.",
+     ["The thermistor is cooled.",
+      "Its resistance decreases.",
+      "So the current in the circuit increases.",
+      "So the lamp gets brighter."], 1,
+     [o("Its resistance increases.", True),
+      o("Its resistance stays the same.", why="A thermistor's resistance depends on its temperature, so it changes."),
+      o("Its temperature increases.", why="The line above says it is cooled. Its resistance is what changes."),
+      o("Its temperature stays the same.", why="It is being cooled, so its temperature falls. This line should say what happens to its resistance: it increases.")],
+     "Colder thermistor: higher resistance, smaller current, dimmer lamp. Lines 3 and 4 are wrong only because of line 2.",
+     ["thermistor", "resistance"], carried=[2, 3], practice=True)
+
+
+# =====================================================================
+# S18 Series circuits (P2.8 what sets the current; P2.12 lamps and LEDs show a current; P2.19 series calculations)
+# =====================================================================
+mcq("S18-01", "P2.8", 1, "A battery, a lamp and a resistor are connected in series. How does the current compare at different points in the circuit?",
+    [o("It is the same at every point.", True),
+     o("It is largest next to the battery.", why="Charge can't pile up or vanish anywhere in a single loop, so the current is the same at every point."),
+     o("It gets smaller after each component.", why="Current isn't used up by components. Energy is transferred, but the current is the same all the way round."),
+     o("It is largest in the bigger resistance.", why="There is only one path, so the same current passes through every component.")],
+    "In a series circuit there is one path, so the current is the same at every point. Components transfer energy; they don't use up current.",
+    ["series", "current"], not_with=["S18-03"])
+
+twotier("S18-02", "P2.8", 2, "A lamp and a resistor are connected in series with a battery. A second resistor is added in series.",
+        "What happens to the current in the lamp?",
+        [o("It decreases", True),
+         o("It stays the same", why="The current is the same at every point, but its size depends on the total resistance, which has gone up."),
+         o("It increases", why="Adding a resistor in series adds resistance, so the current falls.")],
+        "Why?",
+        [o("The total resistance of the circuit increases.", True, sup="It decreases"),
+         o("The current is shared between more components.", why="Current is only shared between branches in parallel. In series all of it passes through every component.", sup="It decreases"),
+         o("The current is the same everywhere in a series circuit.", why="True at any moment, but that doesn't mean it can't change. More resistance means less current everywhere.", sup="It stays the same"),
+         o("There are now more paths for the current to take.", why="Series means one path. Adding a component in series doesn't add a path.", sup="It increases")],
+        "Adding a component in series increases the total resistance, so the current everywhere in the circuit decreases.",
+        ["series", "resistance", "current"])
+
+mcq("S18-03", "P2.8", 1,
+    "In a series circuit, ammeter A1 is between the battery and a lamp, and ammeter A2 is after the lamp. A1 reads 0.25 A. What does A2 read?",
+    [o("0.25 A", True),
+     o("0.125 A", why="The current isn't halved by the lamp. In series it is the same at every point."),
+     o("0.50 A", why="The current doesn't grow. In series it is the same at every point."),
+     o("0 A", why="The lamp doesn't use up the current. It transfers energy, and the same current carries on round the circuit.")],
+    "In series the current is the same everywhere: the lamp transfers energy but doesn't use up current.",
+    ["series", "current", "ammeter"], not_with=["S18-01"])
+
+mcq("S18-04", "P2.8", 1, "A resistor and a lamp are connected in series to a 3 V battery. The battery is replaced with a 6 V battery. What happens to the current?",
+    [o("It increases everywhere in the circuit.", True),
+     o("It increases only in the lamp.", why="In series the current is the same at every point, so it changes everywhere."),
+     o("It stays the same everywhere in the circuit.", why="A bigger voltage pushes a bigger current through the same components."),
+     o("It decreases only in the lamp.", why="A bigger voltage pushes more current, not less, and in series the current is the same everywhere.")],
+    "A bigger supply voltage gives a bigger current, and in series it is the same at every point.",
+    ["series", "voltage", "current"])
+
+cols("S18-05", "P2.8", 2, "Two identical lamps are connected in series with a battery. A third identical lamp is added in series. Choose one answer in each column.",
+     [("Current from the battery", [o("Decreases", True), o("Increases", why="Another lamp in series adds resistance, so the current falls."),
+                                    o("Stays the same", why="The total resistance goes up, so the current goes down.")]),
+      ("Brightness of each lamp", [o("Dimmer", True), o("Brighter", why="Less current flows through each lamp, so each is dimmer."),
+                                   o("No change", why="Less current and a smaller share of the voltage each, so each lamp is dimmer.")])],
+     "More lamps in series: more total resistance, less current, so every lamp is dimmer.",
+     ["series", "resistance", "current"])
+
+mcq("S18-06", "P2.8", 2,
+    "A diode, a lamp and a battery are connected in series and the lamp lights. The diode is then turned round the other way. What happens to the lamp?",
+    [o("It goes out, as the diode now blocks the current.", True),
+     o("It stays lit, as current can flow both ways.", why="A diode lets current through in one direction only. Turned round, it stops the current."),
+     o("It gets brighter, as the diode's resistance falls.", why="Turned round, the diode's resistance becomes very high, not low."),
+     o("It gets dimmer, but some current still flows.", why="In reverse a diode lets almost no current through, so the lamp goes out.")],
+    "The nature of the components matters: a diode in reverse has a very high resistance, so the current in the whole series circuit stops.",
+    ["diode", "series"])
+
+multi("S18-07", "P2.8", 2, "A series circuit has a battery, a resistor and a lamp. Which of these changes would increase the current? Choose all that apply.",
+      [o("Add a second cell, the same way round", True),
+       o("Swap the resistor for one with a smaller resistance", True),
+       o("Add a second lamp in series", why="Another lamp adds resistance, so the current falls."),
+       o("Move the ammeter to the other side of the lamp", why="In series the current is the same everywhere, so moving the ammeter changes nothing."),
+       o("Swap the resistor for one with a larger resistance", why="More resistance means less current."),
+       o("Add a second cell, the opposite way round", why="Cells facing opposite ways cancel out, so the total voltage falls.")],
+      "More voltage or less total resistance gives a bigger current.",
+      ["series", "voltage", "resistance"])
+
+spot("S18-08", "P2.8", 2, "A lamp and a resistor are connected in series with a battery. A student predicts what happens when a second resistor is added in series.",
+     ["The lamp and resistor are in series.",
+      "So the current is the same in both.",
+      "Adding a second resistor in series adds resistance.",
+      "But the current stays the same, because it is a series circuit."], 3,
+     [o("So the current decreases, because the total resistance increases.", True),
+      o("So the current increases, because there is more resistance to push through.", why="More resistance means less current, not more."),
+      o("So the current decreases, because it is shared between more components.", why="The current does decrease, but not because it is shared: in series every component gets all of it. The total resistance is bigger."),
+      o("So the current stays the same, because the battery voltage is the same.", why="The same battery across a bigger resistance gives a smaller current.")],
+     "Examiners see this every year: 'the current is the same everywhere' doesn't mean it can't change. More total resistance means less current.",
+     ["series", "resistance", "current"])
+
+twotier("S18-09", "P2.8", 2, "Two identical lamps are connected in series with a battery. One lamp is replaced by a lamp with a bigger resistance.",
+        "What happens to the brightness of the other, unchanged lamp?",
+        [o("It gets dimmer", True),
+         o("It gets brighter", why="The total resistance has risen, so less current flows through the unchanged lamp."),
+         o("It stays the same", why="In series every component shares one current, so a change anywhere changes the current everywhere.")],
+        "Why?",
+        [o("The total resistance rises, so the current falls.", True, sup="It gets dimmer"),
+         o("The new lamp takes less current, leaving more for the other.", why="In series both lamps carry the same current. There is no 'leaving more' for one of them.", sup="It gets brighter"),
+         o("Each lamp is on its own, so a change in one doesn't affect the other.", why="That is true in parallel. In series there is one current through both.", sup="It stays the same"),
+         o("The current is the same everywhere in a series circuit.", why="The same everywhere, yes, but smaller than before, because the total resistance rose.", sup="It stays the same")],
+        "Bigger resistance anywhere in a series circuit: total resistance up, current down, so the other lamp is dimmer.",
+        ["series", "resistance", "current"])
+
+# ---- P2.12 lamps and LEDs ----
+multi("S18-11", "P2.12", 1, "Which of these components show that there is a current in a circuit? Choose all that apply.",
+      [o("Filament lamp", True), o("LED", True), o("Ammeter", True),
+       o("Fixed resistor", why="A resistor gives no visible sign of a current."),
+       o("Thermistor", why="A thermistor gives no visible sign of a current."),
+       o("Switch", why="A switch turns the current on and off; it doesn't show whether there is one.")],
+      "A lamp or LED lights up when there is a current; an ammeter gives a reading.",
+      ["lamp", "LED", "ammeter"])
+
+mcq("S18-12", "P2.12", 2,
+    "An LED is connected in series with a battery and a resistor. The battery and the LED both work and the circuit is complete, but the LED does not light. What is the most likely reason?",
+    [o("The LED is connected the wrong way round.", True),
+     o("The LED needs an a.c. supply to light.", why="LEDs work on d.c. from a battery. An LED only lights when connected the right way round."),
+     o("The current is too large for the LED to light.", why="A larger current would make it brighter (or damage it). The usual reason is that it is the wrong way round."),
+     o("The resistor uses up all of the current.", why="Current isn't used up. An LED is a diode, so the wrong way round it blocks the current.")],
+    "An LED is a diode: it lets current through, and lights, only when connected the right way round.",
+    ["LED", "diode"])
+
+mcq("S18-13", "P2.12", 2,
+    "A student uses a lamp in a series circuit to check for a current. The lamp is lit but dim. The student says the lamp's brightness tells them the size of the current in amps. Is the student right?",
+    [o("No: the lamp shows there is a current, but an ammeter is needed to measure it.", True),
+     o("Yes: the brighter the lamp, the bigger the current, so it measures the current.", why="Brightness rises with current, but you can't read a value in amps from it. Use an ammeter."),
+     o("No: a lamp only lights when the current is a.c., so it shows nothing here.", why="Lamps light on d.c. too. A lit lamp shows a current, but doesn't measure it."),
+     o("Yes: a dim lamp always means a current of less than one amp.", why="Different lamps need different currents. Brightness can't give a value in amps.")],
+    "Lamps and LEDs show that a current is flowing. To measure its size, use an ammeter.",
+    ["lamp", "ammeter", "current"])
+
+typed("S18-14", "P2.12", 1, "LED stands for light emitting ____.", "One word",
+      ["diode", "diodes"],
+      ["device", "display", "detector", "dynamo", "resistor"],
+      ["diode", "Diode", "diod", "doide", "diodes"],
+      ["device", "display", "detector", "resistor", "dial"],
+      "LED: light emitting diode. Like any diode, it lets current through one way only, and it lights when current passes.",
+      ["LED", "diode"],
+      rw={"device": "The D stands for diode.", "display": "LEDs are used in displays, but the D stands for diode.",
+          "detector": "An LED gives out light; it doesn't detect it. The D stands for diode.", "dynamo": "The D stands for diode.",
+          "resistor": "That is the R in LDR. LED: light emitting diode."})
+
+twotier("S18-15", "P2.12", 2, "A battery, a switch, a resistor and an LED are connected in series. The switch is closed but the LED does not light.",
+        "What can you say about the current in the resistor?",
+        [o("There is no current", True),
+         o("There is a current", why="In series one current passes through everything. If none passes through the LED, none passes through the resistor.")],
+        "Why?",
+        [o("The same current passes through every part of a series circuit.", True, sup="There is no current"),
+         o("The resistor uses up the current before it reaches the LED.", why="Current isn't used up: whatever passes through the resistor also passes through the LED.", sup="There is a current"),
+         o("An LED only lights when the current is very large.", why="An LED lights with a small current. An unlit LED here means no current.", sup="There is a current"),
+         o("The switch is closed, so a current must be flowing.", why="A closed switch completes the loop, but a reversed LED (or a fault) can still stop the current.", sup="There is a current")],
+        "An LED that doesn't light shows there is no current through it, and in series that means no current anywhere in the loop.",
+        ["LED", "series", "current"])
+
+# ---- P2.19 series calculations ----
+spot("S18-27", "P2.19", 2, "A 6.0 V battery is connected in series with a 4 Ω resistor and an 8 Ω resistor. A student works out the current.",
+     ["Total resistance = 4 + 8",
+      "= 12 Ω",
+      "Current = 6.0 ÷ 4",
+      "= 1.5 A"], 2,
+     [o("Current = 6.0 ÷ 12", True),
+      o("Current = 12 ÷ 6.0", why="That is resistance ÷ voltage, upside down. I = V ÷ R."),
+      o("Current = 6.0 × 12", why="Voltage × resistance isn't a current. I = V ÷ R."),
+      o("Current = 6.0 ÷ 8", why="The full 6.0 V is across both resistors together, so divide by the total resistance, 12 Ω.")],
+     "The battery's voltage is shared between the two resistors, so use the total resistance: I = 6.0 ÷ 12 = 0.50 A. Applying the full voltage to one resistor is a common exam error.",
+     ["series", "total resistance", "current"], carried=[3])
+
+cols("S18-28", "P2.19", 2,
+     "Two resistors are connected in series with a battery. The voltage across one is 4.5 V and across the other is 1.5 V. Choose one answer in each column.",
+     [("Voltage of the battery", [o("6.0 V", True), o("4.5 V", why="The voltages across series components add up to the supply: 4.5 + 1.5 = 6.0 V."),
+                                  o("3.0 V", why="Add the two voltages, don't subtract: 4.5 + 1.5 = 6.0 V.")]),
+      ("Resistor with the larger resistance", [o("The one with 4.5 V across it", True),
+                                               o("The one with 1.5 V across it", why="The same current flows through both, so the bigger resistance needs the bigger voltage (V = I × R)."),
+                                               o("Neither: they are equal", why="Equal resistors in series would have equal voltages. These don't.")])],
+     "In series the voltages add up to the supply voltage. With the same current through both, the larger resistance has the larger voltage.",
+     ["series", "voltage", "resistance"])
+
+mcq("S18-29", "P2.19", 1, "Two resistors are connected in series with a battery. Which statement is always true?",
+    [o("The two voltages add up to the supply voltage.", True),
+     o("The two currents add up to the supply current.", why="That is parallel branches. In series the same current passes through both."),
+     o("Each voltage is equal to the supply voltage.", why="That is parallel. In series the supply voltage is shared between the resistors."),
+     o("Each current is half of the supply current.", why="In series the full current passes through each resistor.")],
+    "Series: same current through each component; the voltages add up to the supply voltage.",
+    ["series", "voltage", "current"])
+
+spot("S18-30", "P2.19", 2, "A current of 25 mA passes through a 120 Ω resistor in a series circuit. A student works out the voltage across the resistor.",
+     ["Current = 25 mA",
+      "Voltage = 25 × 120",
+      "= 3000 V"], 1,
+     [o("Voltage = 0.025 × 120", True),
+      o("Voltage = 0.025 ÷ 120", why="V = I × R, so multiply the current by the resistance."),
+      o("Voltage = 0.25 × 120", why="25 mA = 0.025 A: divide by 1000, not 100."),
+      o("Voltage = 120 ÷ 0.025", why="That is R ÷ I. V = I × R.")],
+     "Change mA to A first: 25 mA = 0.025 A. V = 0.025 × 120 = 3.0 V. 3000 V from a school circuit should look wrong.",
+     ["milliamp", "voltage"], carried=[2])
+
+# Numbers: realistic school-circuit values. Each variant's answer is precomputed.
+S18T = ([("2 Ω", "4 Ω", 2, 4, 0), ("5 Ω", "10 Ω", 5, 10, 0), ("12 Ω", "8 Ω", 12, 8, 0)]
+        + [("4.7 Ω", "2.2 Ω", "4.7", "2.2", 1), ("6.8 Ω", "3.3 Ω", "6.8", "3.3", 1), ("1.5 Ω", "12 Ω", "1.5", 12, 1)]
+        + [("2.2 kΩ", "470 Ω", 2200, 470, 2), ("1.5 kΩ", "330 Ω", 1500, 330, 2), ("680 Ω", "4.7 kΩ", 680, 4700, 2)])
+numeric("S18-20", "P2.19", 1, "A {r1} resistor and a {r2} resistor are connected in series. What is their total resistance?", "Ω",
+        [{"r1": a, "r2": b, "R1": x, "R2": y, "answer": _r(f(x) + f(y)), "_b": k} for a, b, x, y, k in S18T],
+        "In series, add the resistances: R = R₁ + R₂. Put both in ohms first (1 kΩ = 1000 Ω).",
+        ["series", "total resistance", "kilohm"], wrong_from=["R1*R2/(R1+R2)", "R1*R2", "(R1+R2)/2"])
+_split_by("S18-20", notes=("whole numbers", "decimals", "kΩ and Ω mixed"), levels=(1, 1, 2))
+
+S18I = ([(12, 2, 4, "A", 1, 0), (6, 1, 2, "A", 1, 0), (9, 1, 2, "A", 1, 0)]
+        + [("4.5", 10, 20, "A", 1, 1), ("6.0", 15, 25, "A", 1, 1), ("3.0", "4.7", "5.3", "A", 1, 1)]
+        + [("9.0", 1000, 2000, "mA", 1000, 2), ("6.0", 1500, 2500, "mA", 1000, 2), (12, 2200, 1800, "mA", 1000, 2)])
+numeric("S18-21", "P2.19", 2, "A {V} V battery is connected in series with a {r1} resistor and a {r2} resistor. What is the current in the circuit?", "{u}",
+        [{"V": v, "r1": _ohm(a), "r2": _ohm(b),
+          "R1": a, "R2": b, "u": u, "answer": _r(m * f(v) / (f(a) + f(b))), "_b": k} for v, a, b, u, m, k in S18I],
+        "Add the resistances first, then current = voltage ÷ total resistance. Volts ÷ kilohms gives milliamps.",
+        ["series", "total resistance", "current"], wrong_from=["V/R1", "V/R2", "V/(R1+R2)", "(R1+R2)/V", "V/R1+V/R2"])
+_split_by("S18-21", notes=("whole numbers", "decimals", "kΩ, answer in mA"))
+
+S18V = ([(12, 2, 4, 0), (9, 1, 2, 0), (6, 4, 2, 0)]
+        + [("9.0", 22, 68, 1), ("6.0", 10, 15, 1), ("4.5", 33, 12, 1)]
+        + [("9.0", 4700, 2200, 2), (12, 1500, 3300, 2), ("6.0", 680, 1000, 2)])
+numeric("S18-22", "P2.19", 2,
+        "A {V} V supply is connected in series with resistor A ({r1}) and resistor B ({r2}). What is the voltage across resistor A?", "V",
+        [{"V": v, "r1": _ohm(a), "r2": _ohm(b),
+          "R1": a, "R2": b, "answer": _r(f(v) * a / (a + b)), "_b": k} for v, a, b, k in S18V],
+        "Find the current (I = V ÷ total R), then the voltage across A = I × R_A. Check: the two voltages add up to the supply.",
+        ["series", "voltage", "total resistance"], wrong_from=["V", "V/2", "V*R2/(R1+R2)", "V/(R1+R2)", "V*R1/R2"])
+_split_by("S18-22", levels=(2, 2, 3))
+
+S18M = [("6.0", "3.6"), (12, "7.5"), ("9.0", "2.4"), ("4.5", "1.8"), ("3.0", "0.7"), ("6.0", "2.2"), ("9.0", "6.3"), (12, "4.6")]
+numeric("S18-23", "P2.19", 1,
+        "A {V} V battery is connected in series with a lamp and a resistor. The voltage across the lamp is {VL} V. What is the voltage across the resistor?", "V",
+        [{"V": v, "VL": vl, "answer": _r(f(v) - f(vl))} for v, vl in S18M],
+        "In series the voltages across the components add up to the supply voltage, so subtract.",
+        ["series", "voltage"], wrong_from=["V+VL", "V/2", "VL-V"])
+
+S18X = ([(12, 2, 2, "A", 2, 0), (9, 1, 1, "A", 1, 0), (6, 2, 1, "A", 1, 0)]
+        + [("6.0", 10, "0.25", "A", "0.25", 1), ("4.5", 20, "0.15", "A", "0.15", 1), ("9.0", 15, "0.20", "A", "0.20", 1)]
+        + [("9.0", 220, 12, "mA", "0.012", 2), ("6.0", 100, 40, "mA", "0.040", 2), (12, 470, 15, "mA", "0.015", 2)])
+numeric("S18-24", "P2.19", 2,
+        "A {V} V supply is connected in series with a {R1} Ω resistor and component X. The current in the circuit is {I} {u}. What is the resistance of X?", "Ω",
+        [{"V": v, "R1": r, "I": i, "u": u, "Ia": ia, "answer": _r(f(v) / f(ia) - r), "_b": k} for v, r, i, u, ia, k in S18X],
+        "Total resistance = supply voltage ÷ current (current in amps). Then subtract the known resistor: R_X = R_total − R₁.",
+        ["series", "total resistance", "milliamp"], wrong_from=["V/Ia", "V/Ia+R1", "V/I-R1", "V*Ia-R1"])
+_split_by("S18-24", levels=(2, 2, 3))
+
+S18D = [("6.0", 220, 15), ("9.0", 150, 40), ("3.0", 47, 30), ("4.5", 100, 25), (12, 330, 20), ("5.0", 68, 50), ("6.0", 120, 35), ("9.0", 270, 18)]
+numeric("S18-25", "P2.19", 3,
+        "An LDR is connected in series with a {R} Ω resistor and a {V} V battery. The current is {I} mA. What is the voltage across the LDR?", "V",
+        [{"V": v, "R": r, "I": i, "Ia": i / 1000, "answer": _r(f(v) - i / 1000 * r)} for v, r, i in S18D],
+        "Voltage across the resistor = I × R (current in amps). The LDR has the rest of the supply voltage: V_LDR = V − V_resistor. Don't use V = I × R for the LDR without its resistance.",
+        ["series", "voltage", "milliamp"], wrong_from=["Ia*R", "V/2", "V-I*R", "I*R"])
+
+# ---- S18 Spot the error practice ----
+spot("S18-61", "P2.19", 2, "A 9.0 V battery is connected in series with a 6 Ω resistor and a 12 Ω resistor. A student works out the voltage across the 12 Ω resistor.",
+     ["Total resistance = 6 + 12",
+      "= 18 Ω",
+      "Current = 9.0 ÷ 18",
+      "= 0.50 A",
+      "Voltage across 12 Ω = 0.50 × 18",
+      "= 9.0 V"], 4,
+     [o("Voltage across 12 Ω = 0.50 × 12", True),
+      o("Voltage across 12 Ω = 0.50 × 6", why="That gives the voltage across the 6 Ω resistor. Use the resistance of the one you want: 12 Ω."),
+      o("Voltage across 12 Ω = 9.0 ÷ 12", why="9.0 V is across both resistors, not just the 12 Ω one. Use V = I × R with the current, 0.50 A."),
+      o("Voltage across 12 Ω = 0.50 ÷ 12", why="V = I × R, so multiply the current by the resistance.")],
+     "Use the resistance of that resistor only: 0.50 × 12 = 6.0 V. Check: 6.0 V + 3.0 V = 9.0 V, the supply.",
+     ["series", "voltage"], carried=[5], practice=True)
+
+spot("S18-62", "P2.19", 1, "A 6.0 V battery is connected in series with a lamp and a resistor. A student works out the voltage across the resistor.",
+     ["Supply voltage = 6.0 V",
+      "Voltage across lamp = 3.6 V",
+      "Voltage across resistor = 6.0 + 3.6",
+      "= 9.6 V"], 2,
+     [o("Voltage across resistor = 6.0 − 3.6", True),
+      o("Voltage across resistor = 3.6 − 6.0", why="That gives a negative voltage. Take the lamp's share from the supply: 6.0 − 3.6."),
+      o("Voltage across resistor = 6.0 ÷ 3.6", why="Voltages in series add up to the supply, so subtract, don't divide."),
+      o("Voltage across resistor = (6.0 + 3.6) ÷ 2", why="There is no averaging. The two voltages add up to 6.0 V.")],
+     "In series the two voltages add up to the supply: 6.0 − 3.6 = 2.4 V. More than the supply voltage (9.6 V) can't be right.",
+     ["series", "voltage"], carried=[3], practice=True)
+
+spot("S18-63", "P2.19", 2, "A 12 V supply is connected in series with a 100 Ω resistor and component X. The current is 40 mA. A student works out the resistance of X.",
+     ["Total resistance = 12 ÷ 0.040",
+      "= 300 Ω",
+      "Resistance of X = 300 + 100",
+      "= 400 Ω"], 2,
+     [o("Resistance of X = 300 − 100", True),
+      o("Resistance of X = 300 ÷ 100", why="In series resistances add, so take the known one away: 300 − 100."),
+      o("Resistance of X = 12 ÷ 0.040", why="12 ÷ 0.040 is the total resistance of both. X is the total minus 100 Ω."),
+      o("Resistance of X = (300 + 100) ÷ 2", why="There is no averaging. Total = 100 + R_X, so R_X = 300 − 100.")],
+     "The total (300 Ω) is the 100 Ω resistor plus X, so X = 300 − 100 = 200 Ω.",
+     ["series", "total resistance"], carried=[3], practice=True)
+
+spot("S18-64", "P2.8", 2, "A student predicts what happens when the battery in a series circuit is changed.",
+     ["A 3.0 V battery is connected to two resistors in series.",
+      "The current is 0.20 A.",
+      "The battery is replaced with a 6.0 V battery.",
+      "The total resistance is now bigger, so the current is smaller."], 3,
+     [o("The total resistance is the same, so the current is larger.", True),
+      o("The total resistance is now smaller, so the current is larger.", why="The resistors haven't changed, so the total resistance is the same. It's the bigger voltage that raises the current."),
+      o("The total resistance is the same, so the current is the same.", why="With the same resistance, a bigger voltage pushes a bigger current."),
+      o("The total resistance is now bigger, so the current is larger.", why="The resistors haven't changed. And a bigger resistance would give a smaller current, not a larger one.")],
+     "Same resistors, so the same total resistance. Doubling the voltage doubles the current: 0.40 A.",
+     ["series", "voltage", "current"], practice=True)

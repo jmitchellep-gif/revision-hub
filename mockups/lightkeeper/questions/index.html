@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Star check questions: Radioactivity</title>
+<title>Star check questions</title>
 <meta name="claude:search" content="A review page for physics revision quiz questions on radioactivity: atoms and isotopes, activity and half-life. Shows each question with its answer, distractor explanations and marking rules, lets you try each one, and runs a short star check quiz. Dark space-themed layout with a list of stars on the left.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
@@ -125,6 +125,27 @@ a.btn{display:inline-flex;align-items:center;color:var(--ink);text-decoration:no
 .empty{color:var(--mut);padding:40px 0}
 svg.gr text{fill:var(--mut);font:600 13px var(--font-body)}
 .top a.back{color:var(--info)}
+/* phones: one column, stars as a scrolling strip, no sideways page scroll */
+@media (max-width:760px){
+.top{flex-wrap:wrap;gap:6px 12px;padding:10px 14px}
+.pill{margin-left:0}
+.wrap{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 14px 60px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+nav h2{display:none}
+nav .star{flex:none;width:auto;margin:0;border-color:var(--edge)}
+nav .star .nm{white-space:nowrap}
+.head{flex-direction:column;align-items:stretch;gap:12px}
+.head h2{font-size:24px}
+.seg{margin-left:0;display:flex}
+.seg button{min-width:0;flex:1;padding:0 6px;font-size:15px}
+.card{padding:14px 14px}
+.lines{grid-template-columns:22px max-content 18px minmax(0,1fr) max-content;overflow-x:auto}
+table.vars{display:block;overflow-x:auto}
+.cols{grid-template-columns:minmax(0,1fr);gap:8px}
+.meta{flex-wrap:wrap}
+.choice{min-width:0}
+svg.gr{max-width:100%;height:auto}
+}
 </style>
 </head>
 <body>
@@ -137,12 +158,19 @@ svg.gr text{fill:var(--mut);font:600 13px var(--font-body)}
   <main id="main"></main>
 </div>
 <script src="mark.js"></script>
-<script src="radioactivity-data.js"></script>
+<script>
+// One page for every topic: ?topic=electricity loads electricity-data.js (default Radioactivity).
+var TOPIC = (/[?&]topic=([a-z-]+)/.exec(location.search) || [0, "radioactivity"])[1];
+document.write('<script src="' + TOPIC + '-data.js"><\/script>');
+</script>
 <script>
 (function(){
 "use strict";
-var D = window.LK_QUESTIONS.radioactivity, M = window.LKMark;
-var ITEMS = D.items, state = {star: "S51", mode: "review", vi: {}, resp: {}, done: {}, part: {}};
+var D = window.LK_QUESTIONS[TOPIC], M = window.LKMark;
+var PAGE = TOPIC === "radioactivity" ? "../topic/radioactivity.html" : null;   // topic pages so far
+var SAVE = TOPIC === "radioactivity" ? "lk-rad-results" : "lk-" + TOPIC + "-results";
+document.title = "Star check questions: " + D.topic;
+var ITEMS = D.items, state = {star: Object.keys(D.stars)[0], mode: "review", vi: {}, resp: {}, done: {}, part: {}};
 var KIND = {mcq: "Multiple choice", multi: "Choose several", twotier: "Two-part", columns: "Columns", nuclide: "Complete the symbol", typed: "Typed answer", numeric: "Calculation", spot: "Spot the error"};
 var LEVEL = {1: "Recall", 2: "Apply", 3: "Stretch"};
 var $ = function(s, r){ return (r || document).querySelector(s); };
@@ -164,16 +192,18 @@ function workLine(l){
 }
 function count(star){ return ITEMS.filter(function(i){ return i.star === star; }).length; }
 
-$("#status").textContent = "Radioactivity · " + ITEMS.length + " questions · " + new Set(ITEMS.map(function (it) { return it.star; })).size + " of 9 stars";
+$("#status").textContent = D.topic + " · " + ITEMS.length + " questions · " + new Set(ITEMS.map(function (it) { return it.star; })).size + " of " + Object.keys(D.stars).length + " stars";
 
 function nav(){
-  var tb = document.getElementById("toStar"); if (tb) tb.href = "../topic/radioactivity.html#" + state.star;
+  var tb = document.getElementById("toStar"); if (tb) { if (PAGE) tb.href = PAGE + "#" + state.star; else tb.hidden = true; }
   var h = '<h2>Stars</h2>';
   Object.keys(D.stars).forEach(function(id){
     var n = count(id);
     h += '<button class="star' + (id === state.star ? ' on' : '') + (n ? '' : ' empty') + '" data-star="' + id + '"><span class="id">' + id + '</span><span class="nm">' + esc(D.stars[id].name) + '</span><span class="n">' + (n ? n + ' Qs' : 'Not yet') + '</span></button>';
   });
   $("#nav").innerHTML = h;
+  var nv = $("#nav"), on = nv.querySelector(".star.on");   // phones: keep the current star in view in the strip
+  if (on && window.innerWidth <= 760) nv.scrollLeft = on.offsetLeft - (nv.clientWidth - on.offsetWidth) / 2;
 }
 $("#nav").addEventListener("click", function(e){
   var b = e.target.closest("[data-star]"); if (!b) return;
@@ -405,11 +435,11 @@ function renderCheck(){
       h += '<p class="big">Not lit yet</p><p>' + (stop ? 'You missed the first two, so the check stopped early.' : right + ' of ' + n + ' right.') + '</p>';
       h += '<p>Next: a fix on ' + missed.map(function(s){ return s + ' (' + esc(D.spec[s].key_idea) + ')'; }).join(', ') + '. Key idea card, worked example, then Spot the error, then a fresh Star check.</p>';
     }
-    h += '<div class="acts"><button class="btn main" id="again">New Star check</button><a class="btn" href="../topic/radioactivity.html#' + state.star + '">Back to the star page</a></div>';
+    h += '<div class="acts"><button class="btn main" id="again">New Star check</button>' + (PAGE ? '<a class="btn" href="' + PAGE + '#' + state.star + '">Back to the star page</a>' : '') + '</div>';
     if (!c.saved){ c.saved = true; // the star page lists it under "Your evidence" (this browser only, demo data)
-      try { var d = new Date(), all = JSON.parse(localStorage.getItem("lk-rad-results")) || [];
+      try { var d = new Date(), all = JSON.parse(localStorage.getItem(SAVE)) || [];
         all.push({star: state.star, kind: "Star check", got: right, of: n, date: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]});
-        localStorage.setItem("lk-rad-results", JSON.stringify(all)); } catch (e) {} }
+        localStorage.setItem(SAVE, JSON.stringify(all)); } catch (e) {} }
   }
   $("#body").innerHTML = h + '</div>';
   var a = $("#again"); if (a) a.onclick = function(){ startCheck(c.list.length); };

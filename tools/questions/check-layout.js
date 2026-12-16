@@ -5,7 +5,9 @@
 // 3. Every typing box can be clicked and typed into.
 const { chromium } = require("playwright");
 const BASE = process.env.BASE || "http://localhost:8765/questions/index.html";
-const STARS = ["S51", "S52", "S53", "S54", "S55", "S56", "S57", "S58", "S59"];
+// [page query, star] for every topic built so far
+const STARS = ["S51", "S52", "S53", "S54", "S55", "S56", "S57", "S58", "S59"].map(s => ["", s])
+  .concat(["S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21"].map(s => ["?topic=electricity", s]));
 const WIDTHS = [1470, 1280, 1180, 390];
 
 (async () => {
@@ -13,8 +15,8 @@ const WIDTHS = [1470, 1280, 1180, 390];
   let fail = 0, eqs = 0, boxes = 0;
   for (const w of WIDTHS) {
     const page = await browser.newPage({ viewport: { width: w, height: 900 } });
-    for (const s of STARS) {
-      await page.goto(BASE + "#" + s + "/try");
+    for (const [q, s] of STARS) {
+      await page.goto(BASE + q + "#" + s + "/try");
       await page.reload();
       await page.waitForSelector(".card");
       const res = await page.evaluate((laptop) => {
@@ -28,6 +30,7 @@ const WIDTHS = [1470, 1280, 1180, 390];
           const p = n.parentElement;
           if (!n.closest(".eq") && p.textContent.indexOf("→") >= 0) out.push("symbol next to an arrow but not in an equation span: " + p.textContent);
         });
+        if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) out.push("page scrolls sideways");
         return { out, n: document.querySelectorAll(".eq").length };
       }, w >= 1180);
       eqs += res.n;
