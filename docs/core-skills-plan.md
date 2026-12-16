@@ -31,7 +31,8 @@ Interpreting (skills 9, 10) opens once 8.3 (read the scale) is passed, alongside
 | 7 Reading data | 7.1 Means and anomalies | Mk I |
 | | 7.2 Sense-checking answers | Mk II |
 | | 7.3 Bar chart or line graph | Mk II |
-| | 7.4 Unfamiliar tables | Mk III |
+| | 7.4 Frequency tables, mode, median, simple chance | Mk II |
+| | 7.5 Unfamiliar tables | Mk III |
 | 8 Drawing graphs | 8.1 Variables in a table (IV/DV/control; IV in first column, on x-axis) | Mk I |
 | | 8.2 Label the axes (quantity + unit from table heading) | Mk I |
 | | 8.3 Read the scale (value of one small square) | Mk I |
@@ -49,9 +50,10 @@ Interpreting (skills 9, 10) opens once 8.3 (read the scale) is passed, alongside
 | | 9.6 Conclude from data (quote values, compare, clear yes/no) | Mk II |
 | 10 Gradient and area | 10.1 Gradient of a straight line, with units | Mk I |
 | | 10.2 What a gradient means | Mk I |
-| | 10.3 Area under a graph (shapes) | Mk II |
-| | 10.4 Tangent to a curve | Mk III |
-| | 10.5 Counting squares | Mk III |
+| | 10.3 Intercept and y = mx + c | Mk II |
+| | 10.4 Area under a graph (shapes) | Mk II |
+| | 10.5 Tangent to a curve | Mk III |
+| | 10.6 Counting squares | Mk III |
 
 Rungs 9.2-9.5 are marked one mark at a time.
 

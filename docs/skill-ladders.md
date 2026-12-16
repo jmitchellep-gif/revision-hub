@@ -1,7 +1,7 @@
 # Skill ladders: all 15 core skills (draft, 16 Dec 2026)
 
 Copy of the "Skill ladders" tab: https://claude.ai/artifact/4XvHbxJCKqaGNwV9zpKqVX#8853243e-d8cb
-Each rung: Rule, How to, Recognise, Spot the error, Do it; Learn route + Test. Graph skills 7-10 are in docs/core-skills-plan.md.
+Each rung: Rule, How to, Recognise, Spot the error, Do it; Learn route + Test. Graph skills 7-10 are in docs/core-skills-plan.md. Skill spec points (S1.1-S15.3) for confidence ratings: data/skill-spec-points.csv.
 Format: rung | what students do | error to spot | level.
 
 How rungs get harder (John, 16 Dec: difficulty must visibly rise): each rung turns up one of three dials:
@@ -22,10 +22,13 @@ How rungs get harder (John, 16 Dec: difficulty must visibly rise): each rung tur
 - 2.1 Write, substitute, calculate | numbers with no equation | Mk I
 - 2.2 Units on the answer | no unit | Mk I
 - 2.3 Calculator: squares, roots, brackets, x10^x key | not squaring in 1/2mv^2 | Mk I
-- 2.4 Carry a value through 2-3 steps | rounding mid-way | Mk II
-- 2.5 A change, not a final value | final temp for a rise | Mk II
-- 2.6 Signs and directions (momentum) | ignoring sign | Mk III
-- 2.7 "What does this show?" | number with no conclusion | Mk III
+- 2.4 Percentages and ratios, incl. efficiency (spec Maths 1C) | efficiency over 100% or in J | Mk I
+- 2.5 Areas and volumes of simple shapes (Maths 5C) | diameter as radius | Mk II
+- 2.6 sin and sin^-1 in degrees (Maths 1E) | dividing angles not sines | Mk II
+- 2.7 Carry a value through 2-3 steps | rounding mid-way | Mk II
+- 2.8 A change, not a final value | final temp for a rise | Mk II
+- 2.9 Signs and directions (momentum) | ignoring sign | Mk III
+- 2.10 "What does this show?" | number with no conclusion | Mk III
 
 ### 3 Rearranging
 - 3.1 Two quantities multiplied (V = IR, F = ma) | dividing wrong way | Mk I
@@ -101,7 +104,7 @@ Extra figures are almost never penalised: in the question bank a mark depends on
 - 14.4 Angles from the normal | from the surface | Mk II
 - 14.5 Measure many, divide | one swing timed | Mk II
 - 14.6 Say exactly how (eye level, fixed marker) | "human error", "avoid parallax" | Mk II
-- 14.7 Zero error, accuracy vs precision | mixed up | Mk III
+- 14.7 Zero error, accuracy vs precision, reliability and validity (AO3) | mixed up | Mk III
 - 14.8 Uncertainty = half the range | whole range | Mk III
 
 ### 15 Precise language (John, 16 Dec; proposed 15th skill and rocket part)
