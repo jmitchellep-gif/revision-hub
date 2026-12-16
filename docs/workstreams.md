@@ -1,6 +1,6 @@
 # Cosmos: running the build as parallel workstreams
 
-Plan for John to review. Version 4, Thu 17 Dec 2026. Follows the **12 core rules** in `docs/BUILD-STANDARDS.md` v1.7 and `docs/STYLE-GUIDE.md` v4.6 (commit 9a269d8) and John's answers of 17 Dec. **Defaults from the guides are not applied** unless John asks for them; they're listed in section 9 as options. **Nothing here has started yet:** no new threads open until John says go.
+Plan for John to review. Version 5, Thu 17 Dec 2026. Follows the **12 core rules** in `docs/BUILD-STANDARDS.md` v1.9 and `docs/STYLE-GUIDE.md` v4.8 and John's answers of 17 Dec. **Defaults from the guides are not applied** unless John asks for them; they're listed in section 9 as options. **Nothing here has started yet:** no new threads open until John says go.
 
 Read with: `HANDOVER.md` (what Cosmos is and every decision so far; a guide, not a rulebook), `CLAUDE.md` (settings card and Cosmos's own rules), `docs/BUILD-STANDARDS.md` and `docs/STYLE-GUIDE.md` (John's masters, never edited here), `docs/guide-conflicts.md` (where Cosmos differs from the guides, awaiting John), the status map (`docs/status-map/`).
 
@@ -12,9 +12,9 @@ Read with: `HANDOVER.md` (what Cosmos is and every decision so far; a guide, not
 
 - **8 workstreams ("strands")**, each run by its own thread, each with a written brief, an ordered task list, a "done" standard and a review step.
 - **5 start now, 3 wait for the demo.** Before Tue 5 Jan, only the strands that feed the demo run (exam practice lightly). Core skills, simulations and the engine start on Wed 6 Jan.
-- **Nothing reaches John until an independent reviewer has passed it** (core rule 10). The reviewer is a fresh thread that didn't build the work and never sees the builder's notes. It screenshots every changed page at the settings-card sizes (1470×956, 1280 and 1180 wide, ~700 tall), runs the **No AI tells** list and "What finished means", answers questions as a student, and sends the work back with a numbered list until it's clear.
+- **Every build gets a real-size check by its builder** (core rule 10): the changed pages at the settings-card sizes (1470×956, 1280 and 1180 wide, ~700 tall), demo and empty data, and the **No AI tells** list. **The full check** (all sizes plus a fresh reviewer that never sees the builder's notes) runs **every few builds, starting at about every 3, and always before staff or students get a version**, and only when Claude asks John "Time for a full check?" and he says yes.
 - **Visuals rule (standing):** Claude writes code and mocks up layouts only. Gemini creates every image and ChatGPT upscales it. The reviewer checks the image matches the mock-up.
-- **No limit on builds a day, and no scheduled or daily summary** (John, 17 Dec). Work reaches John as soon as it has passed review; updates come when there's something worth reporting.
+- **No limit on builds a day, and no scheduled or daily summary** (John, 17 Dec). Work reaches John as soon as its builder has checked it; updates come when there's something worth reporting.
 - **Decisions reach John as cards with a recommendation**; the thread keeps working on the recommended option meanwhile, unless the step can't be undone.
 - **`HANDOVER.md` is a guide** (John, 17 Dec). It never replaces a rule on its own. Rules that look out of date are listed for John; nothing is changed or removed until he has reviewed them.
 - **Rules live in the repo** (`docs/standards/`) so any thread, or any other AI John hands the repo to, follows the same rules.
@@ -50,9 +50,9 @@ Every strand thread starts with the **common brief** below plus its own strand b
 > 4. **Change only the files your strand owns** (ownership table in `docs/standards/common.md`). For a change to someone else's file, message the coordinator.
 > 5. `git pull --rebase` before every push. Push to `main` after every change, with a plain-words commit message.
 > 6. **Visuals:** you write code and mock layouts at real size. You never draw final art in code. Anything needing an image goes to the Visuals strand as an image request (mock-up link + size + what it must show).
-> 7. When a piece is finished, run your own checks (your strand file's self-check, at real size, with demo **and** empty data, plus the **No AI tells** list), then tell the coordinator it is **ready for review**, with the commit range, the pages and what changed. Do **not** present it to John as finished.
-> 8. Fix everything the reviewer returns (or say why an item is wrong), then ask for re-review of those items only.
-> 9. Handover after the review passes: where the files are; What to test (3 to 6 clicks); what you guessed; Suggestions (separate); that the review was done and anything left open.
+> 7. **Every build:** run your strand file's self-check at real size, with demo **and** empty data, plus the **No AI tells** list. Never report "done" from the code alone.
+> 8. Keep a count of builds since the last full check. At about 3, or before staff or students get a version, ask John "Time for a full check?" in your handover. If he says yes, tell the coordinator, who starts the reviewer; fix everything it returns (or say why an item is wrong) until its list is clear.
+> 9. Handover to the coordinator: where the files are; What to test (3 to 6 clicks); what you guessed; Suggestions (separate); builds since the last full check, and if one ran, that it's done and anything left open.
 > 10. A choice only John can make: post one decision card with your recommendation, and carry on with the recommended option unless the step can't be undone.
 > 11. End every working session by updating your strand file's task list (done / next) and the memory note for your area, so a fresh thread can pick up from the repo alone.
 
@@ -68,16 +68,16 @@ Every strand thread starts with the **common brief** below plus its own strand b
 
 | Role | Who | Does | Doesn't |
 | --- | --- | --- | --- |
-| **John** | Creative director | Makes the calls only he can make (taste, teaching, anything changing an agreed decision, anything public); creative bursts in any strand; signs off what he's shown | Chase threads, check for spills, read unreviewed work (unless he wants to) |
+| **John** | Creative director | Makes the calls only he can make (taste, teaching, anything changing an agreed decision, anything public); creative bursts in any strand; says yes or no when a full check is offered; signs off what he's shown | Chase threads, check for spills, bring work up to standard |
 | **Coordinator** | Project chat | Starts threads when John says so; routes requests between strands; runs review gates; keeps `docs/decisions.md`, the status map and `HANDOVER.md` current; lists rules that look out of date for John to review | Build features; edit the master guides; change a rule without John's review |
-| **Strand thread** | One per strand | Builds its task list to its done standard | Edit files it doesn't own; show John unreviewed work |
-| **Reviewer** | Fresh thread per finished piece | Checks one piece against the standards; returns a numbered fault list or "Clear" | Fix the work; see the builder's notes; review its own work |
+| **Strand thread** | One per strand | Builds its task list to its done standard | Edit files it doesn't own; show John work it hasn't checked at real size |
+| **Reviewer** | Fresh thread per full check (when John says yes) | Checks the work since the last full check against the standards; returns a numbered fault list or "Clear" | Fix the work; see the builder's notes; review its own work |
 
 ### Cadence
 
 | When | What | Where |
 | --- | --- | --- |
-| When there's something to report | Coordinator posts what passed review (with links and What to test), what's blocked, any decision cards, and the demo must-haves status. **No schedule and no daily summary**: busy days bring more, quiet days less | Project chat |
+| When there's something to report | Coordinator posts what's been built and checked (with links and What to test), what's blocked, any decision cards, and the demo must-haves status. **No schedule and no daily summary**: busy days bring more, quiet days less | Project chat |
 | End of each thread session | Strand file task list and memory note updated | Repo + memory |
 | When John wants a reset, or a thread gets long | Status map and `HANDOVER.md` refreshed; out-of-date rules listed for John; long threads restarted from their strand file | Repo |
 | Any time | John's bursts are welcome in any thread; the coordinator files each idea into the right strand | Any thread |
@@ -85,17 +85,20 @@ Every strand thread starts with the **common brief** below plus its own strand b
 ### Review gates
 
 ```
-Build  →  Self-check  →  Review (fresh thread)  →  Clear?  ─ yes →  Coordinator shows John
-                               ↑                        │
-                               └──── Fix the list ← no ─┘   (max 3 rounds, then John decides)
+Every build:   Build  →  Real-size self-check + No AI tells  →  Handover  →  John sees it
+
+Every ~3 builds, and before staff or students get a version:
+               "Time for a full check?"  ─ John: yes →  Fresh reviewer  →  Clear?  ─ yes →  Handover
+                                                            ↑                │
+                                                            └── Fix list ← no┘   (max 3 rounds, then John decides)
 ```
 
-1. **Self-check.** The builder runs its strand's self-check (scripts, own screenshots, No AI tells).
-2. **Review request.** Builder tells the coordinator: commit range, pages, what changed, which demo student shows it.
-3. **Review.** Coordinator opens a fresh reviewer thread with the reviewer brief (section 4). The reviewer gets only the work, the standards and John's past corrections, never the builder's reasoning.
-4. **Verdict.** "Clear", or a numbered list of faults rated **Blocker / Must fix / Polish**. Clear = no Blockers or Must-fixes left. Polish items go on the strand's list and in the handover as open items.
-5. **Round limit.** If a piece fails 3 rounds, it goes to John as a decision (usually "the standard and the design disagree").
-6. **John sees it.** The coordinator posts one short message: what it is, link, What to test (3 to 6 clicks), guesses, Suggestions, and any decision.
+1. **Every build: self-check.** The builder looks at every changed page at real size (the settings-card widths, demo and empty data), runs its strand's scripts and the No AI tells list, and fixes what it finds. Never "done" from the code alone.
+2. **Handover.** What it is, link, What to test (3 to 6 clicks), guesses, Suggestions, any decision, and how many builds since the last full check. The coordinator passes it to John.
+3. **Offer the full check.** Every few builds (start at about 3 and adjust with John), and always before staff or students get a version (the demo on Tue 5 Jan, the pilot class), the handover asks John "Time for a full check?". It runs only if he says yes.
+4. **Full check.** The coordinator opens a fresh reviewer thread with the reviewer brief (section 4). It gets only the work, the standards and John's past corrections, never the builder's reasoning. It covers everything built since the last full check.
+5. **Verdict.** "Clear", or faults rated **Blocker / Must fix / Polish**. Clear = no Blockers or Must-fixes left. Polish items go on the strand's list and in the handover as open items.
+6. **Round limit.** If it fails 3 rounds, John gets one decision (usually "the standard and the design disagree").
 
 ### How decisions reach John
 
@@ -137,11 +140,11 @@ A change to a shared file (for example a new colour token) is requested from its
 
 ---
 
-## 4. The reviewer (independent review pass)
+## 4. The reviewer (full check)
 
-### Reviewer brief (`docs/standards/review.md`, given to every review thread)
+### Reviewer brief (`docs/standards/review.md`, given to every full-check reviewer)
 
-> You are an independent reviewer for Cosmos. You did not build this work and you are not here to fix it. Find every fault before John sees it. "Nearly right" is not finished; "looking good isn't good enough"; nothing should feel wrong, rushed or AI-made.
+> You are an independent reviewer for Cosmos. You did not build this work and you are not here to fix it. Find every fault before staff or students see it. "Nearly right" is not finished; "looking good isn't good enough"; nothing should feel wrong, rushed or AI-made.
 >
 > You get only the finished work, the standards files and John's past corrections (in `HANDOVER.md` and the project notes), never the builder's notes or opinion.
 >
@@ -166,7 +169,7 @@ A change to a shared file (for example a new colour token) is requested from its
 
 ### Cost control for reviews
 
-- Review **by finished piece, not by edit**: one review covers, say, "Electricity Star check pool" or "Launch sequence", not every commit.
+- A full check covers **everything built since the last one**, not each commit, and runs only when John says yes.
 - Questions: review **every distinct question** and **3 versions of each template**; the test script covers the rest.
 - Re-reviews check **only the returned items** plus a quick regression screenshot set.
 
@@ -216,7 +219,7 @@ If John decides to change "Weakest" (`docs/guide-conflicts.md` B4), the wording 
 
 **Self-check.** Screenshot script over the demo path at 3 widths × 4 students + empty; console error log; reduced-motion pass.
 
-**Review.** Full UI review (section 4) per finished piece; a **whole demo-path review** on Wed 30 Dec and again on Sun 3 Jan.
+**Review.** Real-size self-check every build; full check when John says yes (about every 3 builds); before the demo, offer John a **whole demo-path full check** around Wed 30 Dec and again around Sun 3 Jan.
 
 **Inputs from John.** Demo path OK; stage-label pick; story-off Home v4 review; Earth and deck layout OK before final art; "How this was built" words if wanted.
 
@@ -261,13 +264,13 @@ Already done: 4K galaxy plates, 18 discovery objects, old rocket set, crewed shi
 **Purpose.** Star check pools for all 8 topics, plus Spot the error practice and Learn cards, at a standard John would put his name to. **The questions must be truly excellent.**
 
 **Brief.**
-> You write and maintain the Star check pools, Spot the error sets and Learn cards, topic by topic, to the rules in `data/questions/README.md` and `docs/standards/questions.md`. Radioactivity is done and is your model. Every question is original (no Pearson text); misconceptions come from the exam analysis in `data/exam/`. Next topic: **Electricity** (the pilot topic). Each pool is generated by a build script in `tools/questions/` and must pass `test-questions.js` and `check-layout.js`. A pool is finished only when an independent reviewer has answered every question as a student and passed it. Memory notes: star-check-questions, radioactivity-topic, revision-activities.
+> You write and maintain the Star check pools, Spot the error sets and Learn cards, topic by topic, to the rules in `data/questions/README.md` and `docs/standards/questions.md`. Radioactivity is done and is your model. Every question is original (no Pearson text); misconceptions come from the exam analysis in `data/exam/`. Next topic: **Electricity** (the pilot topic). Each pool is generated by a build script in `tools/questions/` and must pass `test-questions.js` and `check-layout.js`. A pool goes to students only after a full check (offered to John) in which a fresh reviewer has answered every question as a student and passed it. Memory notes: star-check-questions, radioactivity-topic, revision-activities.
 
 **Tasks (in order).**
 
 Already done: Radioactivity, 9 stars: 375 items, 546+ versions (50+ per star), easy/medium/hard versions, typed answers with "Did you mean…?", 36 Spot the error practice items, 25 Learn cards, review page; 8,618 test checks and the layout check pass.
 
-1. **Reviewer trial on Radioactivity**: the full question review on the finished pool, to prove the method and catch anything John hasn't seen (he has looked at S51 and S55). Fix what comes back.
+1. **Full check on Radioactivity** (offered to John, since staff will see it): the full question review on the finished pool, to prove the method and catch anything John hasn't seen (he has looked at S51 and S55). Fix what comes back.
 2. **Shared builder**: `build_topic.py` plus one content file per topic, so new topics don't copy code.
 3. **Electricity** (pilot topic): stars, Star check pool (50+ versions per star), Spot the error set, Learn cards. Review.
 4. **Topic page** for Electricity (`topic/electricity.html`), reusing Radioactivity's.
@@ -409,10 +412,10 @@ Already done: opening quote (Sarah Williams) as the first card; quote card pack-
 
 | Week | 1 Home, galaxy, rocket | 2 Visuals | 3 Questions | 4 Exam practice | 5 Story, rewards | Coordinator |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Thu 17 – Sun 20 Dec** | Demo path; Under construction card; stage labels; core brightness | Prompt book; Earth plate upscale; deck interior + exterior | Reviewer trial on Radioactivity; shared builder | Decisions batch; shared exam module | Card set themes; Curie artefact on show | `docs/standards/`, `docs/decisions.md`; decisions clear-out; out-of-date rules listed for John |
+| **Thu 17 – Sun 20 Dec** | Demo path; Under construction card; stage labels; core brightness | Prompt book; Earth plate upscale; deck interior + exterior | Offer full check on Radioactivity; shared builder | Decisions batch; shared exam module | Card set themes; Curie artefact on show | `docs/standards/`, `docs/decisions.md`; decisions clear-out; out-of-date rules listed for John |
 | **Mon 21 – Sun 27 Dec** | Earth Home final; rocket view; launch with new stills | Rocket cutaway + launch stills; shutters frames | Electricity pool (half) | Parts mapped to stars; Electricity key words | Demo card set; book opening wired | Reviewed work to John as it's ready |
-| **Mon 28 Dec – Fri 1 Jan** | Shutters moment; deck Home; presenter controls; front page | Card frame, back, pack; artefact checks | Electricity done + reviewed | Electricity exam practice | Artefact close-up | **Whole demo-path review Wed 30 Dec** |
-| **Sat 2 – Mon 4 Jan** | **Freeze**: fixes only | Last swaps | Freeze | Freeze | Freeze | **Second demo-path review Sun 3 Jan**; rehearsal script for John |
+| **Mon 28 Dec – Fri 1 Jan** | Shutters moment; deck Home; presenter controls; front page | Card frame, back, pack; artefact checks | Electricity done + reviewed | Electricity exam practice | Artefact close-up | **Offer John a whole demo-path full check ~Wed 30 Dec** |
+| **Sat 2 – Mon 4 Jan** | **Freeze**: fixes only | Last swaps | Freeze | Freeze | Freeze | **Offer a second full check ~Sun 3 Jan**; rehearsal script for John |
 
 The weeks are a guide, not a timetable: John works in bursts and holiday days aren't fixed, so threads work when he can (John, 17 Dec). **Cut order if time runs short** (protects the must-haves): first drop Electricity exam practice from the demo, then presenter controls beyond launch and story toggle, then the deck Home (show the shutters moment only).
 
@@ -435,7 +438,7 @@ Rough guide, not measured figures.
 | **Number of live threads** | Each active thread uses John's allowance; 5 in parallel uses it about 5 times as fast | At most **5 build threads before the demo**, 6 to 7 after; idle strands pause rather than poll |
 | **Long threads** | Every turn re-reads the whole conversation | Strand files let us **restart a thread cheaply** from the file alone |
 | **Screenshots** | Images are token-heavy | Only changed pages; 3 widths × the students that matter |
-| **Independent review** | Roughly a third to a half again on top of building (estimate) | Review by finished piece, not per edit; re-review only returned items |
+| **Full check** | Roughly a third to a half again on top of the builds it covers (estimate) | Only every few builds and before a release, only on John's yes; re-review only returned items |
 | **Question review** | Thousands of versions | Every distinct question + 3 versions per template; scripts check the rest |
 | **Browser image work** | Screenshots of Gemini/ChatGPT and retries | One chat per set; prompts written in the prompt book first; John runs steps when a daily limit is hit |
 | **Re-reading the repo** | Each new thread loads `HANDOVER.md`, the guides and its strand file | Keep them short and current; strand files under about 4 pages |
@@ -460,7 +463,7 @@ Rough guide, not measured figures.
 
 **Still open for John:**
 1. Go on the plan: the 8 strands, with 1 to 5 starting now and 6 to 8 on Wed 6 Jan.
-2. Reviewer as a **fresh thread per finished piece** (as first planned), or a subagent (see section 9).
+2. Full-check reviewer as a **fresh thread** (as first planned) or a subagent (see section 9); and whether about every 3 builds is the right start.
 3. His review of the list of rules that look out of date (sent in the thread on 17 Dec). Nothing changes until he has.
 4. Any of the optional defaults in section 9 he wants.
 
@@ -470,7 +473,7 @@ Once John says go, the coordinator writes `docs/standards/` and `docs/decisions.
 
 ## 9. Optional defaults from the guides (not applied; John's call)
 
-Version 2 of this plan applied these from the guides. They are **defaults**, not core rules, and John didn't ask for them, so version 4 takes them out. Any of them can go back in if John wants it.
+Version 2 of this plan applied these from the guides. They are **defaults**, not core rules, and John didn't ask for them, so versions 4 and 5 leave them out. Any of them can go back in if John wants it.
 
 | # | Default | What it would change | Note |
 | --- | --- | --- | --- |
