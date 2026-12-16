@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home, story mode off</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css">
+<style>
+/* Story mode OFF Home, version 3: the visual guide. The page is a picture of the whole course and how it's going;
+   the way into revision is one compact next step and a small set of doors. Shares HK, HKC, HKP, LKT, LKP. */
+body{overflow:hidden;background:radial-gradient(1200px 700px at 60% -10%,rgba(86,180,233,.09),transparent 60%),var(--bg)}
+.hello{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:1400px){.hello span{display:none}}
+.pg{height:calc(100vh - var(--nav));display:grid;grid-template-columns:var(--lw,310px) minmax(0,1fr) var(--rw,370px);grid-template-rows:56px minmax(0,1fr);gap:14px;padding:0 18px 14px}
+.top6{grid-column:1/4;margin-bottom:-14px}
+.toolg{display:flex;border-radius:999px;border:1px solid var(--edge2);overflow:hidden;background:var(--panel)}
+.toolg button{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:0;background:none;color:var(--ink);font:700 var(--fs-small) var(--font-body);cursor:pointer;white-space:nowrap}
+.toolg button+button{border-left:1px solid var(--edge)}.toolg button:hover{background:rgba(255,255,255,.07)}
+@media (max-width:1300px){.toolg .tl{display:none}.toolg button{padding:0 13px}}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}
+.pn3{border-radius:18px;background:var(--panel);border:1px solid var(--edge);padding:12px 14px;min-height:0;display:flex;flex-direction:column;gap:6px}
+.pn3 h3{margin:0;display:flex;align-items:baseline;gap:8px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.pn3 h3 span{margin-left:auto;font:700 13px var(--font-body);letter-spacing:0;text-transform:none;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.big{font:800 34px/1 var(--font-head);font-variant-numeric:tabular-nums}.big small{font-size:16px;color:var(--mut);font-weight:700}
+.sub{font-size:13.5px;color:var(--mut)}.sub b{color:var(--ink)}
+/* readiness gauge */
+.rdy{align-items:stretch}.rdy svg{display:block;width:100%;height:auto;max-height:150px}
+.rdy .lg{display:flex;justify-content:center;gap:14px;font-size:13px;color:var(--mut)}.rdy .lg span{display:flex;align-items:center;gap:5px}.rdy .lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* compact next step */
+.nx3{border-radius:18px;padding:12px 14px;background:linear-gradient(160deg,rgba(245,179,1,.12),rgba(11,15,36,.95) 55%);border:1px solid rgba(245,179,1,.5);display:flex;flex-direction:column;gap:8px}
+.nx3 .tag{font-size:12px;letter-spacing:.05em}
+.nx3 b.t{font:800 1.2rem/1.2 var(--font-head)}
+.nx3 .row{display:flex;gap:8px}.nx3 .row .btn{flex:1;justify-content:center;min-height:50px}
+.nx3 .or{flex:none;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--edge2);background:var(--panel2);color:var(--ink);font:700 15px var(--font-body);cursor:pointer;display:flex;align-items:center;gap:6px}
+.nx3 .or:hover{background:rgba(255,255,255,.08)}
+/* doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.doors a{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 10px;border-radius:14px;background:var(--panel);border:1px solid var(--edge);color:inherit;text-decoration:none;font:800 14.5px var(--font-head);min-width:0}
+.doors a span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doors a svg{flex:none;color:var(--info)}
+.doors a:hover,.doors a:focus-visible{border-color:var(--edge2);background:rgba(22,28,64,.95)}
+.doors a.wide{grid-column:1/3}
+.cdt{display:flex;flex-direction:column;font-size:13.5px;color:var(--mut);white-space:nowrap;min-width:0}.cdt b{color:var(--ink)}
+.cdn{margin-top:auto;flex-direction:row;align-items:center;gap:14px;color:inherit;text-decoration:none}.cdn:hover{border-color:var(--edge2)}
+.doors a small{margin-left:auto;font:700 12.5px var(--font-body);color:var(--mut);white-space:nowrap}
+/* the course mosaic */
+.mos{padding:12px 14px 12px;height:100%;box-sizing:border-box}
+.mh{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-width:0}
+.mh h2{margin:0;font:800 1.2rem var(--font-head);white-space:nowrap}
+.mh .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.key{margin-left:auto;display:flex;gap:12px;font-size:12.5px;color:var(--mut);white-space:nowrap}.key span{display:flex;align-items:center;gap:5px}
+.mbox{position:relative;flex:1;min-height:0;margin-top:6px}
+.tb{position:absolute;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--edge);overflow:hidden;cursor:pointer;color:inherit;text-decoration:none}
+.tb:hover,.tb:focus-visible{border-color:var(--c);outline:0}
+.tb .lb{position:absolute;left:0;right:0;top:0;height:28px;display:flex;align-items:center;gap:6px;padding:0 8px;font:800 14px var(--font-head);white-space:nowrap;overflow:hidden}
+.tb .lb svg{flex:none;color:var(--c)}.tb .lb .pc{margin-left:auto;display:flex;align-items:center;gap:3px;font:800 13px var(--font-body);color:var(--mut)}.tb .lb>span:nth-child(2){overflow:hidden;text-overflow:ellipsis}.tb .lb .pc b{color:var(--ink)}
+.tb .lb .dn{color:var(--fade);font:800 12.5px var(--font-body);display:flex;align-items:center;gap:3px}
+.kt3{position:absolute;border-radius:7px;overflow:hidden;cursor:pointer}
+.kt3 svg{position:absolute;inset:0;width:100%;height:100%}.kt3 svg.tk{inset:auto;right:4px;top:4px;width:16px;height:16px}
+.kt3 .nm{position:absolute;left:6px;right:6px;bottom:4px;font:700 11.5px/1.15 var(--font-body);color:var(--ink);text-shadow:0 1px 3px rgba(0,0,0,.9);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;pointer-events:none}
+.kt3.s2 .nm,.kt3.s3 .nm{color:#0b0f24;text-shadow:none}
+.kt3:hover{outline:2px solid #fff;outline-offset:-1px;z-index:2}
+/* growth */
+.gr .viz{flex:1;min-height:0}
+/* confidence check */
+.cfb{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:2px 0}.cfb i{display:block;height:100%}
+.cfl{display:flex;gap:12px;font-size:12.5px;color:var(--mut);flex-wrap:wrap}.cfl span{display:flex;align-items:center;gap:5px}.cfl i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.cfr{display:flex;align-items:center;gap:10px;min-height:40px;padding:2px 4px 2px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--edge);font-size:13.5px}
+.cfr .w{flex:1;min-width:0}.cfr .w b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cfr .w span{font-size:12.5px;color:var(--mut)}
+.cfr .btn{min-height:38px;padding:0 12px;flex:none}
+/* habits calendar */
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;flex:1;min-height:0}
+.cal i{border-radius:3px;background:rgba(255,255,255,.06);min-height:6px}
+.cal i.l1{background:rgba(86,180,233,.35)}.cal i.l2{background:rgba(86,180,233,.65)}.cal i.l3{background:var(--info)}.cal i.td{outline:2px solid var(--main);outline-offset:1px}
+.calk{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut)}.calk i{width:11px;height:11px;border-radius:3px;display:inline-block}
+@media (max-width:1300px){.pg{--lw:280px;--rw:310px}.doors a{font-size:13.5px;gap:6px}.big{font-size:28px}.doors a small{display:none}.key .kx{display:none}.mh .sub{display:none}}
+@media (max-height:800px){.rdy svg{max-height:118px}.doors a{min-height:46px}.nx3 .row .btn,.nx3 .or{min-height:46px}.pn3{padding:10px 12px}}
+</style></head><body class="plain">
+<div class="pg">
+ <header class="top6" id="top"></header>
+ <aside class="col" id="lcol" aria-label="Readiness and what to do next"></aside>
+ <main class="pn3 mos" id="mos" style="max-width:none;margin:0" aria-label="Your course"></main>
+ <aside class="col" id="rcol" aria-label="How it's going"></aside>
+</div>
+<script>try{localStorage.setItem("lk-game","off")}catch(e){}</script>
+<script src="data.js"></script><script src="stars.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script>
+{
+const {ic,esc}=HK;
+const CLASS_T=4;
+/* each key idea's share of past-paper marks (per thousand), from the 4PH1 question bank's student-cleared parts.
+   Made with src: parts_index.csv, marks summed by primary spec point, then by star. */
+const MW={"S1": 4, "S2": 21, "S3": 5, "S4": 24, "S5": 24, "S6": 8, "S7": 9, "S8": 14, "S9": 9, "S10": 13, "S11": 9, "S12": 18, "S13": 21, "S14": 10, "S15": 26, "S16": 26, "S17": 7, "S18": 19, "S19": 14, "S20": 21, "S21": 5, "S22": 13, "S23": 31, "S24": 19, "S25": 9, "S26": 11, "S27": 19, "S28": 29, "S29": 20, "S30": 27, "S31": 18, "S32": 31, "S33": 19, "S34": 11, "S35": 27, "S36": 17, "S37": 15, "S38": 16, "S39": 14, "S40": 20, "S41": 8, "S42": 4, "S43": 8, "S44": 27, "S45": 10, "S46": 19, "S47": 5, "S48": 23, "S49": 15, "S50": 5, "S51": 9, "S52": 21, "S53": 12, "S54": 7, "S55": 28, "S56": 12, "S57": 8, "S58": 12, "S59": 16, "S60": 4, "S61": 5, "S62": 16, "S63": 18, "S64": 8, "S65": 26};
+const TIC=['<rect x="3" y="9" width="9" height="9" rx="1"/><path d="M14 13.5h7M18 10.5l3 3-3 3"/>',
+ '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ '<path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4 5-2"/>',
+ '<path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/>',
+ '<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="17" r="3"/>',
+ '<path d="M5 3v9a7 7 0 0014 0V3h-4v9a3 3 0 01-6 0V3z"/><path d="M5 7h4M15 7h4"/>',
+ '<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/>',
+ '<circle cx="12" cy="12" r="5"/><path d="M4.5 16.5C2 19 3.5 20 7 18.6l10.5-5c3.6-1.8 4.6-4 2.6-4.6"/>'];
+const tIcon=(i,sz=22)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TIC[i-1]}</svg>`;
+/* stage fills: shape and pattern carry the stage, the topic colour says which topic */
+function tileSVG(s,col){const id="h"+s.id;
+ if(s.stage===0)return `<svg aria-hidden="true"><rect x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="6" fill="none" stroke="rgba(188,197,228,.35)" stroke-dasharray="4 3"/></svg>`;
+ if(s.stage===1)return `<svg aria-hidden="true"><defs><pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" style="fill:${col}" fill-opacity=".55"/></pattern></defs><rect width="100%" height="100%" fill="url(#${id})"/><rect x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="6" fill="none" style="stroke:${col}" stroke-opacity=".6"/></svg>`;
+ return `<svg aria-hidden="true"><rect width="100%" height="100%" style="fill:${col}" fill-opacity="${s.stage===3?1:.62}"/>${s.fading?`<rect x="1.5" y="1.5" width="calc(100% - 3px)" height="calc(100% - 3px)" rx="6" fill="none" style="stroke:var(--fade)" stroke-width="3"/>`:""}</svg>${s.stage===3?`<svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="#0b0f24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}`}
+const keySw=(k,col="var(--info)")=>{const s={id:"k"+k,stage:k===4?2:k,fading:k===4};return `<span style="position:relative;display:inline-block;width:16px;height:14px;border-radius:4px;overflow:hidden">${tileSVG(s,col).replace(/rx="6"/g,'rx="3"')}</span>`};
+/* squarified treemap */
+function squarify(items,x,y,w,h){const out=[],tot=items.reduce((a,b)=>a+b.v,0);if(!tot)return out;const sc=w*h/tot;let rest=items.map(i=>Object.assign({},i,{a:i.v*sc}));
+ while(rest.length){const short=Math.min(w,h);let row=[],best=Infinity;
+  for(const it of rest){const r=[...row,it],s=r.reduce((a,b)=>a+b.a,0),mx=Math.max(...r.map(z=>z.a)),mn=Math.min(...r.map(z=>z.a)),worst=Math.max(short*short*mx/(s*s),s*s/(short*short*mn));if(worst<=best){row=r;best=worst}else break}
+  rest=rest.slice(row.length);const s=row.reduce((a,b)=>a+b.a,0);
+  if(w>=h){const cw=s/h;let cy=y;row.forEach(it=>{const ch=it.a/cw;out.push(Object.assign(it,{x,y:cy,w:cw,h:ch}));cy+=ch});x+=cw;w-=cw}
+  else{const rh=s/w;let cx=x;row.forEach(it=>{const cw=it.a/rh;out.push(Object.assign(it,{x:cx,y,w:cw,h:rh}));cx+=cw});y+=rh;h-=rh}}
+ return out}
+const secureW=()=>HK.S.filter(s=>s.stage>=2).reduce((a,s)=>a+MW[s.id],0)/10,strongW=()=>HK.S.filter(s=>s.stage===3).reduce((a,s)=>a+MW[s.id],0)/10;
+function mosaic(){const el=document.getElementById("mos"),S=HK.S;
+ el.innerHTML=`<div class="mh"><h2>Your course</h2><span class="sub">Sized by exam marks</span><span class="key" aria-label="Key">${[[0,"Not started"],[1,"Started"],[2,"Secure"],[3,"Strong"],[4,"Needs review"]].map(([k,n])=>`<span class="${k<2?"kx":""}">${keySw(k)}${n}</span>`).join("")}</span></div><div class="mbox" id="mbox"></div>`;
+ const box=document.getElementById("mbox"),W=box.clientWidth,H=box.clientHeight,G=6;
+ const tw=HK.TOPICS.map(t=>({t,v:t.stars.reduce((a,s)=>a+MW[s.id],0)})).sort((a,b)=>b.v-a.v);
+ let h="";squarify(tw,0,0,W,H).forEach(b=>{const t=b.t,x=b.x+G/2,y=b.y+G/2,w=b.w-G,hh=b.h-G,f=t.stars.filter(s=>s.fading).length,pct=Math.round(100*t.stars.filter(s=>s.stage>=2).reduce((a,s)=>a+MW[s.id],0)/b.v);
+  const inner=squarify(t.stars.map(s=>({s,v:MW[s.id]})).sort((a,c)=>c.v-a.v),0,0,w-8,hh-28-6);
+  h+=`<a href="#" class="tb" data-hk="topic" data-t="${t.i}" style="--c:${t.hue};left:${x}px;top:${y}px;width:${w}px;height:${hh}px" title="${esc(t.n)}: ${t.lit} of ${t.total} key ideas secure, ${Math.round(b.v/10)}% of exam marks">
+   <span class="lb">${tIcon(t.i,18)}<span>${esc(t.short)}</span>${f?`<span class="dn">${ic("warn",14)}${f}</span>`:""}<span class="pc">${t.fog?"–":pct===100?`${ic("check",14)}<b>all</b>`:`<b>${pct}%</b>`}</span></span>
+   ${inner.map(c=>{const s=c.s,cw=c.w-3,ch=c.h-3,big=cw>96&&ch>34;return `<span class="kt3 s${s.stage}" data-hk="star" data-s="${s.id}" style="left:${4+c.x}px;top:${28+c.y}px;width:${cw}px;height:${ch}px" title="${esc(s.n)}: ${HK.SN()[s.stage]}${s.fading?", needs review":""}${s.ev!=null?", results "+s.ev+"%":""} · ${(MW[s.id]/10).toFixed(1)}% of marks">${tileSVG(s,t.hue)}${big?`<span class="nm">${esc(HKC.short(s.n))}</span>`:""}</span>`}).join("")}</a>`});
+ box.innerHTML=h}
+/* readiness: share of exam marks on key ideas you've secured, as a half gauge */
+function readiness(){const sw=secureW(),st=strongW(),R=78,c=100,arc=(f0,f1,r)=>{const a0=Math.PI*(1+f0),a1=Math.PI*(1+f1),p=a=>`${(c+r*Math.cos(a)).toFixed(1)} ${(96+r*Math.sin(a)).toFixed(1)}`;return `M${p(a0)}A${r} ${r} 0 ${f1-f0>1?1:0} 1 ${p(a1)}`};
+ return `<div class="pn3 rdy"><h3>Exam readiness<span>+6 since 1 Nov</span></h3>
+ <svg viewBox="0 0 200 112" role="img" aria-label="${Math.round(sw)}% of exam marks are on key ideas you have secured"><path d="${arc(0,1,R)}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="18" stroke-linecap="round"/>
+ <path d="${arc(0,sw/100,R)}" fill="none" style="stroke:var(--info)" stroke-opacity=".6" stroke-width="18" stroke-linecap="round"/><path d="${arc(0,st/100,R)}" fill="none" style="stroke:var(--info)" stroke-width="18" stroke-linecap="round"/>
+ <text x="100" y="88" text-anchor="middle" style="fill:var(--ink);font:800 38px var(--font-head)">${Math.round(sw)}%</text><text x="100" y="108" text-anchor="middle" style="fill:var(--mut);font-size:12px">of exam marks secured</text></svg>
+ <div class="lg"><span><i style="background:var(--info)"></i>Strong ${Math.round(st)}%</span><span><i style="background:var(--info);opacity:.6"></i>Secure ${Math.round(sw-st)}%</span></div></div>`}
+/* compact next step: one line, one button, one Or */
+function nextStep(){const s=HK.step(0);return `<div class="nx3"><span class="tag" style="color:var(--main)">Next step · ${esc(s.kind)} · ${s.mins} min</span><b class="t">${esc(s.title)}</b>
+ <div class="row"><a class="btn main" href="#" data-hk="start">${esc(s.btn)}</a><button class="or" data-hkp-open title="Other choices, or plan your own session">${ic("swap",18)}Or…</button></div></div>`}
+function doors(){const sims=window.LK.sims;return `<nav class="doors" aria-label="Go to">
+ <a href="#" class="wide" data-hk="more" data-msg="In the real hub this opens <b>Topics</b>: every key idea, to learn, rate and check.">${ic("map",22)}<span class="n">Topics and key ideas</span><small>${HK.lit} of 65</small></a>
+ <a href="#" data-hk="more" data-msg="In the real hub this opens <b>Exam practice</b>.">${ic("paper",22)}<span class="n">Exam practice</span></a>
+ <a href="#" data-hk="more" data-msg="In the real hub this opens <b>Simulations</b>.">${ic("sim",22)}<span class="n">Simulations</span></a>
+ <a href="#" data-hk="more" data-msg="In the real hub this opens <b>Core skills</b>.">${ic("skills",22)}<span class="n">Core skills</span></a>
+ <a href="#" data-hk="more" data-msg="In the real hub this opens the <b>Planner</b>.">${ic("clock",22)}<span class="n">Planner</span></a></nav>`}
+function countdown(){const d=Math.round((new Date("2027-05-26")-new Date("2026-12-16"))/864e5);return `<a href="#" class="pn3 cdn" data-hk="more" data-msg="In the real hub this opens <b>Exams and goals</b> in the planner."><span class="big">${Math.round(d/7)}</span><span class="cdt"><span>weeks to <b>Physics Paper 1P</b></span><span>Wed 26 May 2027</span></span></a>`}
+/* growth: key ideas secure each week since September, with the pace line to the exam */
+const GROW=[0,2,4,7,9,12,15,17,20,23,26,29,33,36,38];
+function growth(el){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;const N=GROW.length,wk=N+23,x=i=>30+i*(w-40)/wk,y=v=>6+(h-24)*(1-v/65);
+ const pace=(GROW[N-1]-GROW[N-6])/5,full=Math.ceil((65-GROW[N-1])/pace);
+ let g=`<line x1="30" x2="${w-6}" y1="${y(65)}" y2="${y(65)}" stroke="rgba(255,255,255,.2)" stroke-dasharray="3 4"/><text x="26" y="${y(65)+4}" text-anchor="end" style="fill:var(--dim);font-size:11px">65</text><text x="26" y="${y(0)+4}" text-anchor="end" style="fill:var(--dim);font-size:11px">0</text>`;
+ g+=`<path d="M${x(0)} ${y(0)} ${GROW.map((v,i)=>`L${x(i)} ${y(v)}`).join(" ")} L${x(N-1)} ${y(0)}Z" style="fill:var(--info)" fill-opacity=".22"/><polyline points="${GROW.map((v,i)=>x(i)+","+y(v)).join(" ")}" fill="none" style="stroke:var(--info)" stroke-width="2.4" stroke-linejoin="round"/>`;
+ g+=`<line x1="${x(N-1)}" y1="${y(GROW[N-1])}" x2="${x(N-1+full)}" y2="${y(65)}" style="stroke:var(--info)" stroke-width="2" stroke-dasharray="4 4" opacity=".7"/><circle cx="${x(N-1)}" cy="${y(GROW[N-1])}" r="4.5" style="fill:var(--info)"/>`;
+ g+=`<line x1="${x(wk)}" x2="${x(wk)}" y1="4" y2="${h-18}" style="stroke:var(--main)" stroke-width="1.5"/><text x="${x(wk)-4}" y="14" text-anchor="end" style="fill:var(--main);font-size:11.5px;font-weight:800">Exam</text>`;
+ g+=`<text x="${x(0)}" y="${h-3}" style="fill:var(--dim);font-size:11px">Sep</text><text x="${x(N-1)}" y="${h-3}" text-anchor="middle" style="fill:var(--ink);font-size:11px;font-weight:800">Now</text><text x="${x(wk)}" y="${h-3}" text-anchor="end" style="fill:var(--dim);font-size:11px">May</text>`;
+ el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Key ideas secure rose from 0 in September to ${GROW[N-1]} now; at this pace all 65 in about ${full} weeks">${g}</svg>`}
+/* confidence check: do your ratings match your results? */
+function confidence(){const R=HK.S.filter(s=>s.lv&&s.ev!=null),over=R.filter(s=>s.lv>=4&&s.ev<50),under=R.filter(s=>s.lv<=2&&s.ev>=70),ok=R.length-over.length-under.length,f=n=>100*n/R.length;
+ return `<div class="pn3"><h3>Ratings check<span>${R.length} rated</span></h3>
+ <div class="cfb" role="img" aria-label="${ok} about right, ${over.length} rated too high, ${under.length} better than you think"><i style="width:${f(ok)}%;background:rgba(188,197,228,.45)"></i><i style="width:${f(over.length)}%;background:var(--fade)"></i><i style="width:${f(under.length)}%;background:var(--info)"></i></div>
+ <div class="cfl"><span><i style="background:rgba(188,197,228,.45)"></i>${ok} about right</span><span><i style="background:var(--fade)"></i>⚠ ${over.length} too high</span><span><i style="background:var(--info)"></i>${under.length} better than you think</span></div>
+ ${over.slice(0,1).map(s=>`<div class="cfr"><span class="w"><b>${esc(HKC.short(s.n))}</b><span>You said ${({2:"1-2",3:"3",4:"4-5"})[s.lv]}, results ${s.ev}%</span></span><a class="btn" href="#" data-hk="need" data-or="2">Check it</a></div>`).join("")}</div>`}
+/* habits: days revised over the last 15 weeks */
+function habits(){let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280,days=15*7,todayI=days-5;
+ const cells=Array.from({length:days},(_,i)=>{if(i>todayI)return '<i style="visibility:hidden"></i>';const r=rnd(),p=.3+.5*i/days,l=r<p?(r<p*.35?3:r<p*.7?2:1):0;return `<i class="${l?"l"+l:""}${i===todayI?" td":""}" title="${l?["","Up to 15 min","15 to 30 min","Over 30 min"][l]:"No revision"}"></i>`}).join("");
+ return `<div class="pn3" style="flex:1"><h3>Revision days<span>5-week run</span></h3><div class="cal" role="img" aria-label="Revision days over the last 15 weeks">${cells}</div>
+ <div class="calk"><span>Sep</span><span style="flex:1"></span>Less<i style="background:rgba(255,255,255,.06)"></i><i style="background:rgba(86,180,233,.35)"></i><i style="background:rgba(86,180,233,.65)"></i><i style="background:var(--info)"></i>More</div></div>`}
+const tools=()=>`<div class="toolg" role="group" aria-label="Tools">${[["calc","Calculator","Calculator"],["paper","Equations","Equations and units"],["book","Specification","Specification with your ratings"]].map(([i,n,t],k)=>`<button data-lt-open="${k}" title="${t}">${ic(i,20)}<span class="tl">${n}</span></button>`).join("")}</div>`;
+function render(){
+ if(HK.story){location.href="home-7.html";return}
+ document.getElementById("top").innerHTML=HKC.head().replace(/<button class="pill" data-hk="tools">[\s\S]*?<\/button>/,tools());
+ document.getElementById("lcol").innerHTML=readiness()+nextStep()+doors()+countdown();
+ document.getElementById("rcol").innerHTML=`<div class="pn3 gr" style="flex:1.1"><h3>Key ideas secure<span>+${GROW[14]-GROW[10]} this month</span></h3><div class="viz" id="gviz"></div></div>${confidence()}${habits()}`;
+ const draw=()=>{mosaic();growth(document.getElementById("gviz"))};requestAnimationFrame(draw);(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(draw))}
+HK.on(render);let rT;addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(render,80)});
+}
+</script>
+</body></html>
