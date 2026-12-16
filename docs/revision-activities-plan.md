@@ -8,7 +8,7 @@ Give every star a short **learning loop** (check, fix, check again later), not a
 
 Five rules carry the design:
 
-1. **Check first, study second.** A fading star opens with a 3-question check. The result decides what comes next, so strong students skip re-study and weak students get help before more questions.
+1. **Check first, study second.** A fading star opens with a 4-question check on that star only. The result decides what comes next, so strong students skip re-study and weak students get help before more questions.
 2. **Fix with learning activities, matched to the error.** Missed a calculation: worked example, then a faded example. Fell for a misconception: a "which is right?" refutation task. Can't explain a process: an explain-it prompt against model points. Needs to see it: the sim.
 3. **Light the star only from a fresh, delayed check.** A quiz straight after re-study measures short-term fluency, not memory. The relighting check uses unseen items and comes at the next session (next day or later).
 4. **Nothing to gain from bright stars.** Once a star is bright and not due, more quizzes on it change nothing and earn nothing. The hub says so and points to what is due.
@@ -38,7 +38,7 @@ Retrieval and spacing have the strongest evidence, but the science-specific guid
 | Practice testing (retrieval) | High | Dunlosky et al. 2013; EEF Secondary Science rec. 4 | Short checks are the main measure and a strong learning tool, but only with feedback |
 | Distributed (spaced) practice | High | Dunlosky et al. 2013; Learning Scientists | The fading curve schedules reviews; no cramming one star |
 | Successive relearning | High | Rawson and Dunlosky 2022 | Missed items return in the same session until right once, then again on later days |
-| Interleaving | Moderate (strong for maths-like problem choice) | Dunlosky 2013; Rohrer and Taylor 2007 | Mix 1-2 items from other stars into each check; weekly expedition |
+| Interleaving | Moderate (strong for maths-like problem choice) | Dunlosky 2013; Rohrer and Taylor 2007 | Star checks stay on one star; mixing happens in topic reviews (expeditions) and across a session's stars |
 | Worked and faded examples | Strong for novices | Sweller; Renkl and Atkinson 2003 | Calculations start from a full model, then steps disappear; drop the model once secure (expertise reversal) |
 | Self-explanation, elaborative interrogation | Moderate | Chi et al. 1989; Dunlosky 2013 | "Explain why" prompts against model points, after a worked example |
 | Addressing misconceptions | Strong in science | EEF Secondary Science rec. 1; refutation-text research | Two-tier "which is right?" items; wrong answers get a refutation, not just the right answer |
@@ -57,7 +57,7 @@ Eleven activities cover learning, retrieval and exam skill. Only marked, fresh a
 
 | Activity | What the student does | Research basis | Offered when | Lights a star? |
 | --- | --- | --- | --- | --- |
-| Star check | 3-5 unseen questions on one star plus 1-2 from other stars; mixed formats (MCQ, numeric entry, label, order steps); confidence on each | Retrieval, interleaving, hypercorrection | A star is due or fading; start of every fix | Yes, if fresh and not straight after re-study |
+| Star check | 4-6 unseen questions on that star only, at least one per spec point; mixed formats (MCQ, numeric entry, label, order steps); confidence on each | Retrieval, hypercorrection | A star is due or fading; start of every fix | Yes, if fresh and not straight after re-study |
 | Key idea card | Reads the star's Key idea and What this means (already drafted), then closes it and answers one recall question | Rosenshine small steps | Before a worked example, after a poor check | No |
 | Worked then faded example | Studies a full worked calculation, then completes two versions with steps missing (last step, then two steps); equation sheet shown | Worked examples, fading | Missed calculation items; first time on a star with equations | No (practice); marked for feedback |
 | Explain it | Types a 2-3 sentence answer to a why/how prompt, then ticks which model points it contained | Self-explanation, elaborative interrogation | After a worked example; missed explanation items | No (self-checked) |
@@ -67,7 +67,7 @@ Eleven activities cover learning, retrieval and exam skill. Only marked, fresh a
 | Plan the practical | Orders method steps, names variables, picks equipment, spots an error, reads a results table | Purposeful practical work, EEF rec. 5 | Stars that include practical spec points | Yes (auto-marked parts) |
 | Exam question | Past-paper style questions with command words; short parts auto-marked, long answers self-marked against the mark scheme or teacher-marked | Transfer, Rosenshine independent practice | Star is bright (stretch); weekly expedition | Auto or teacher-marked parts only |
 | Blank page / draw it (offline) | 3 minutes writing everything they know, or drawing the circuit, ray or force diagram; compare with the key idea card | Free recall, dual coding | Suggested at the start of a session | No (suggested, not tracked) |
-| Expedition | 15-20 interleaved questions across one arm, including 2-3 exam questions | Cumulative review, interleaving | Optional, once per arm per week | Yes; also counts as a review for every star it covers |
+| Expedition | Topic review: 15-20 questions mixing the stars, sub-topics and spec points of one arm, weighted towards exam-style questions | Cumulative review, interleaving | Once a topic has been taught and its stars lit; optional, once per arm per week | Yes; also counts as a review for every star it covers |
 
 A **weekly reflection** sits alongside the menu: before each check the student predicts their score (one tap), and on Fridays the hub shows prediction versus result and asks them to pick next week's three stars (EEF plan, monitor, evaluate).
 
@@ -78,6 +78,8 @@ A fading star moves from retrieval to learning and back to retrieval, and only t
 *Diagram: A fading star relights only from a fresh check taken after a gap (Fading star flow · check, fix, delayed check)*
 
 The first check costs a strong student under two minutes, so nobody re-studies what they already know. The delayed check is the key anti-cramming rule: re-reading then quizzing at once feels like knowing (fluency), but only recall after a gap predicts the exam. Successive relearning sits inside both fix routes: a missed item comes back later in the same session until answered correctly once, then again at the delayed check.
+
+**Check length and mixing (decided by John, Wed 16 Dec).** Star checks use questions from that star only. The first check has 4 questions and stops early after 2 wrong out of the first 2, going straight to the fix. The lighting check asks at least one question per spec point (4 to 6 in all) and passes at about 75% with every point answered correctly at least once. Mixing topics belongs in topic reviews (expeditions) once a topic is taught and lit, and these lean on exam-style questions. A session still visits stars from different topics one after another, which keeps some of the benefit of mixing without muddling a single check.
 
 ## Evidence rules that stop quiz farming
 
@@ -128,7 +130,7 @@ Formula for the build: Young = 40 + 5 × (target − 6), Bright = 70 + 5 × (tar
 
 What stays the same for everyone, and why:
 
-- **The pass mark on a Star check stays at 3 of 4 (about 75-80%).** A high success rate is what makes retrieval useful (Rosenshine), so the difficulty of the items changes with the target, not the pass mark.
+- **The pass mark on a Star check stays at about 75%, with every spec point answered correctly at least once.** A high success rate is what makes retrieval useful (Rosenshine), so the difficulty of the items changes with the target, not the pass mark.
 - **Review gaps stay the same** (7, 14, 30, 60 days). Forgetting doesn't depend on the target.
 - **Questions adapt after the start.** The mix in the table is only where a student begins; two strong checks in a row move them one step harder, two weak ones one step easier.
 
@@ -157,7 +159,7 @@ Rewards follow the state of the galaxy and the student's improvement, never the 
 The Today list builds a 20-minute session in Rosenshine's order: review, then new learning in small steps, then independent practice. Students can stop after any block.
 
 1. **Warm-up, 3 min (optional, offline):** Blank page on one due star, then compare with its key idea card.
-2. **Due checks, about 6 min:** Star checks on the 2-3 most faded stars, each with 1 interleaved item.
+2. **Due checks, about 10 min:** Star checks on the 2 most faded stars, ideally from different topics.
 3. **Fix, about 8 min:** the fix route for the weakest result (worked and faded example, Spot the error, Which is right?, Explain it, or the sim). Missed items come back at the end of the session.
 4. **Stretch, about 3 min:** one exam question or exam skill builder on a bright star.
 
@@ -188,7 +190,7 @@ Home shows **one** next step, picked from the student's data by a fixed priority
 | --- | --- | --- | --- |
 | 1 | A fix route is half done, or a delayed check has unlocked after one | Finish it ("Your check on Refraction is ready") | Star check: the rescue moment |
 | 2 | Stars are fading (review due) | Check first on the most faded star, in its arm's order | Quiz, or the sim quiz when the star has a sim and the last review was a quiz |
-| 3 | A rating is ahead of the evidence (level 4 or 5, with no evidence or a weak result) | "Check your rating": a 3-question check | Quiz; result shown beside the rating |
+| 3 | A rating is ahead of the evidence (level 4 or 5, with no evidence or a weak result) | "Check your rating": a 4-question check | Quiz; result shown beside the rating |
 | 4 | A weak area (last check under 50%, Protostar stage, or a core skill under 50%) | The fix activity matched to the errors made | Worked then faded example, Spot the error, Which is right?, Explain it, sim lab, core skill builder |
 | 5 | Stars taught in class but not rated or never checked | Rate, then a first check | Confidence rating, then quiz |
 | 6 | Nothing due or weak | Stretch on a bright star, or the weekly expedition | Exam questions, exam skill builders |
@@ -227,11 +229,11 @@ Once approved, the dashboard thread would need these changes; most of the data a
 
 ## Decisions for John
 
-Fifteen decisions, each with a recommendation; nothing goes into the dashboard until these are settled.
+Sixteen decisions, each with a recommendation; nothing goes into the dashboard until these are settled.
 
 | # | Decision | Recommendation | Alternative |
 | --- | --- | --- | --- |
-| 1 | Should a fading star open with a check before any re-study? | Yes, 3 fresh questions + 1 mixed | Let students pick study or check first |
+| 1 | Should a fading star open with a check before any re-study? | DECIDED by John (Wed 16 Dec): yes, 4 fresh questions on that star only | Let students pick study or check first |
 | 2 | Relight only from a delayed check after re-study? | Yes, next session (next day) | Allow a same-day check after 30 minutes |
 | 3 | Threshold to relight | 80% on the check | 70% |
 | 4 | Learning activities (worked examples, Explain it, Blank page) never light stars; they pay off through rescues | Yes | Small "effort" credit (risks farming) |
@@ -246,6 +248,7 @@ Fifteen decisions, each with a recommendation; nothing goes into the dashboard u
 | 13 | Confidence ratings per star on the 5-level scale, with spec points opened on level 3 or "Not sure" | DECIDED by John (Wed 16 Dec): yes; star level follows from its point ratings | Full point-level checklist (not chosen) |
 | 14 | How thresholds scale with target grade | 5 points per grade, anchored on target 6 (Young 40%, Bright 70%); multi-step or extended item needed for Bright at 7-9; check pass mark and review gaps the same for all | Three bands only (1-4, 5-6, 7-9), or change only the question mix and keep one threshold |
 | 15 | When the target changes, are stars re-judged at once? | Yes, with a one-line note; rewards already earned are kept | Only new evidence is judged against the new bar |
+| 16 | Star check length and mixing | DECIDED by John (Wed 16 Dec): star-only questions; 4 in the first check, 4-6 (one per spec point) in the lighting check; mixing only in topic reviews | One mixed-in item per check (not chosen) |
 
 ## Sources
 
