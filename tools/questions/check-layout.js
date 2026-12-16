@@ -1,0 +1,53 @@
+// Layout check for the question review page.
+// Run: node tools/questions/check-layout.js (with a server on :8765 serving mockups/lightkeeper).
+// 1. Every nuclear equation stays on ONE line (John, 16 Dec), at laptop sizes and on a phone.
+// 2. At laptop sizes no equation needs scrolling sideways.
+// 3. Every typing box can be clicked and typed into.
+const { chromium } = require("playwright");
+const BASE = process.env.BASE || "http://localhost:8765/questions/index.html";
+const STARS = ["S51", "S52", "S53", "S54", "S55", "S56", "S57", "S58", "S59"];
+const WIDTHS = [1470, 1280, 1180, 390];
+
+(async () => {
+  const browser = await chromium.launch();
+  let fail = 0, eqs = 0, boxes = 0;
+  for (const w of WIDTHS) {
+    const page = await browser.newPage({ viewport: { width: w, height: 900 } });
+    for (const s of STARS) {
+      await page.goto(BASE + "#" + s + "/try");
+      await page.reload();
+      await page.waitForSelector(".card");
+      const res = await page.evaluate((laptop) => {
+        const out = [];
+        document.querySelectorAll(".eq").forEach(eq => {
+          const tops = [...eq.querySelectorAll(".nuc")].map(n => Math.round(n.getBoundingClientRect().top));
+          if (Math.max(...tops) - Math.min(...tops) > 4) out.push("equation on more than one line: " + eq.textContent);
+          if (laptop && eq.scrollWidth > eq.clientWidth + 1) out.push("equation needs scrolling: " + eq.textContent);
+        });
+        document.querySelectorAll(".card .nuc").forEach(n => {
+          const p = n.parentElement;
+          if (!n.closest(".eq") && p.textContent.indexOf("→") >= 0) out.push("symbol next to an arrow but not in an equation span: " + p.textContent);
+        });
+        return { out, n: document.querySelectorAll(".eq").length };
+      }, w >= 1180);
+      eqs += res.n;
+      res.out.forEach(m => { fail++; console.log("FAIL " + w + "px " + s + ": " + m); });
+      if (w === 1280) {
+        const count = (await page.$$("input.tx")).length;
+        for (let i = 0; i < count; i++) {
+          const box = (await page.$$("input.tx"))[i];
+          if (!(await box.isEnabled())) continue;
+          await box.click();
+          await page.keyboard.type("12");
+          const v = await (await page.$$("input.tx"))[i].inputValue();
+          boxes++;
+          if (v !== "12") { fail++; console.log("FAIL " + s + ": typing box " + i + " did not take typing (got '" + v + "')"); }
+        }
+      }
+    }
+    await page.close();
+  }
+  await browser.close();
+  console.log(eqs + " equations checked at " + WIDTHS.join(", ") + " px, " + boxes + " typing boxes typed into, " + fail + " failed");
+  process.exit(fail ? 1 : 0);
+})();

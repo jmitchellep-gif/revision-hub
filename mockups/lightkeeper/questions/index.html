@@ -72,6 +72,7 @@ table.vars th{color:var(--dim);font-weight:700}
 .fb{margin-top:12px;padding:10px 14px;border-left:3px solid var(--info);background:rgba(86,180,233,.08);border-radius:0 10px 10px 0;font-size:var(--fs-small)}
 .fb .kt{display:block;color:var(--mut);margin-top:4px}
 .mk{color:var(--dim);font-size:var(--fs-cap);margin-top:6px}
+.eq{display:inline-block;white-space:nowrap;max-width:100%;overflow-x:auto;vertical-align:middle}
 .nuc{display:inline-flex;align-items:center;vertical-align:middle;margin:0 1px}
 .nuc .st{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.68em;line-height:1.05;margin-right:2px}
 /* try mode */
@@ -146,6 +147,9 @@ var $ = function(s, r){ return (r || document).querySelector(s); };
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function rich(s, v){
   s = esc(M.fill(s, v));
+  // A nuclear equation never breaks across lines (John, 16 Dec): wrap the whole chain of symbols in one unbreakable span.
+  var NUC = "\\[\\[[^\\]]+\\]\\]", TERM = "(?:\\d+ )?(?:" + NUC + "|\\?)";
+  s = s.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+(?: \\+ [a-z]+(?: [a-z]+)?(?=[.,?]|$))?", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   return s.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
     return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="st"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>';
   });
@@ -337,6 +341,7 @@ function itemOf(card){ return ITEMS.find(function(i){ return i.id === card.datas
 document.addEventListener("click", function(e){
   var card = e.target.closest(".card[data-key]"); if (!card) return;
   var key = card.dataset.key, it = itemOf(card), el = e.target.closest("[data-f],[data-act]"); if (!el) return;
+  if (el.matches("input")) return;   // clicking into a box must not redraw the card (that took the cursor away, so typing did nothing)
   if (state.done[key] && !el.dataset.act) return;
   var f = el.dataset.f, i = +el.dataset.i, r = state.resp[key];
   if (f === "one") state.resp[key] = i;

@@ -54,3 +54,9 @@ Students look for patterns before they think about physics. Every choice questio
 ## Easier, medium and harder versions
 
 One idea can be asked at three levels. Each version is a **separate question** with its own ID and level (`S51-03a`, `S51-03b`, `S51-03c`), not one question with mixed numbers, so the level is always true and results stay meaningful per version. Templated numbers are split into bands (`band` says which), e.g. mass numbers up to 40, 41-99 and 100+; 2, 3 and 4+ half-lives. A Star check never uses two versions of the same question, and can prefer the level that suits the student's target grade.
+
+## Layout rules checked every time (John, 16 Dec)
+
+- A nuclear equation never breaks across lines, at any screen size. The page wraps every chain of symbols joined by + and → in one unbreakable span. On a narrow phone it scrolls sideways rather than wrapping.
+- Every typing box must take typing when clicked.
+- Run `node tools/questions/check-layout.js` (with a local server on port 8765 serving `mockups/lightkeeper`) after any change to questions or the page. It checks both rules at 1470, 1280, 1180 and 390 px.

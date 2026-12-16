@@ -583,6 +583,7 @@ add(id="S55-24", star=S, spec="P7.12", type="spot", level=2,
 
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivity_rest.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivity_more.py"), encoding="utf-8").read())
 
 # Feedback for specific wrong typed answers (John, 16 Dec: say why a listed wrong answer is wrong)
 REJECT_WHY = {

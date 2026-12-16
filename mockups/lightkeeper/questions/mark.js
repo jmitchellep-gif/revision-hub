@@ -99,6 +99,7 @@
     if (rej && rej.exact) return { ok: false, rejected: rej.to, why: rw(rej) };
     if (acc && acc.exact) return { ok: true, matched: acc.to };
     if (rej) return { ok: false, rejected: rej.to, why: rw(rej) };
+    if (acc && CONFUSABLE.indexOf(a) >= 0) return { ok: false };   // a real physics word (e.g. "radiation") is never a slip for another ("irradiation")
     if (acc) return { ok: true, matched: acc.to, slip: true };
     var sug = soundSuggest(item, answer);
     if (sug) return { ok: false, suggest: sug };

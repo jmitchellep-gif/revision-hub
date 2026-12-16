@@ -8045,6 +8045,618 @@
    "source": "original"
   },
   {
+   "id": "S56-21",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Why does a smoke detector use an alpha source and not gamma?",
+   "options": [
+    {
+     "t": "Alpha ionises the air strongly.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Alpha is the most penetrating.",
+     "ok": false,
+     "why": "Alpha is the least penetrating. It's chosen because it ionises the air strongly."
+    },
+    {
+     "t": "Alpha has the longest half-life.",
+     "ok": false,
+     "why": "Half-life belongs to an isotope, not a type of radiation."
+    },
+    {
+     "t": "Alpha passes easily through smoke.",
+     "ok": false,
+     "why": "Smoke absorbs alpha. That's how the detector works."
+    }
+   ],
+   "feedback": "Alpha ionises the air strongly, so a current flows. Smoke absorbs the alpha, the current falls and the alarm sounds.",
+   "key_terms": [
+    "smoke detector",
+    "alpha",
+    "ionising"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-22",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "mcq",
+   "level": 2,
+   "stem": "In a smoke detector, what happens when smoke enters?",
+   "options": [
+    {
+     "t": "Smoke absorbs the alpha, so the current falls.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Smoke gives out alpha, so the current rises.",
+     "ok": false,
+     "why": "Smoke isn't radioactive. It absorbs the alpha."
+    },
+    {
+     "t": "Smoke reflects gamma back to a sensor.",
+     "ok": false,
+     "why": "The detector uses alpha, which smoke absorbs."
+    },
+    {
+     "t": "Smoke makes the source decay faster.",
+     "ok": false,
+     "why": "Nothing changes the rate of decay. Smoke absorbs the alpha."
+    }
+   ],
+   "feedback": "Smoke absorbs the alpha particles, so less air is ionised, the current falls, and the alarm sounds.",
+   "key_terms": [
+    "smoke detector",
+    "alpha"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-23",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "columns",
+   "level": 2,
+   "stem": "A factory checks the thickness of paper with a radioactive source. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Radiation used",
+     "options": [
+      {
+       "t": "Beta",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Alpha",
+       "ok": false,
+       "why": "Alpha would be stopped completely by paper."
+      },
+      {
+       "t": "Gamma",
+       "ok": false,
+       "why": "Gamma would pass through almost unchanged, whatever the thickness."
+      }
+     ]
+    },
+    {
+     "q": "Why",
+     "options": [
+      {
+       "t": "Paper partly absorbs it",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Paper stops it completely",
+       "ok": false,
+       "why": "Then the count would be zero whatever the thickness."
+      },
+      {
+       "t": "It passes through unchanged",
+       "ok": false,
+       "why": "Then the count wouldn't change with thickness."
+      }
+     ]
+    }
+   ],
+   "feedback": "Beta is partly absorbed by paper, so the count rate changes when the thickness changes.",
+   "key_terms": [
+    "beta",
+    "thickness gauge"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-24",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A beta source and detector check paper thickness. The paper comes out thicker.",
+   "tier1": {
+    "q": "What happens to the count rate?",
+    "options": [
+     {
+      "t": "It falls",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It rises",
+      "ok": false,
+      "why": "Thicker paper absorbs more beta."
+     },
+     {
+      "t": "It stays the same",
+      "ok": false,
+      "why": "Beta is partly absorbed, so thickness changes the count."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Thicker paper absorbs more of the beta.",
+      "ok": true,
+      "why": "",
+      "sup": "It falls"
+     },
+     {
+      "t": "Thicker paper makes the source decay slower.",
+      "ok": false,
+      "why": "Nothing changes the rate of decay. More beta is absorbed.",
+      "sup": "It falls"
+     },
+     {
+      "t": "Thicker paper gives out more radiation.",
+      "ok": false,
+      "why": "Paper isn't radioactive.",
+      "sup": "It rises"
+     },
+     {
+      "t": "Beta passes through paper of any thickness.",
+      "ok": false,
+      "why": "Beta is partly absorbed by paper.",
+      "sup": "It stays the same"
+     }
+    ]
+   },
+   "feedback": "Thicker paper absorbs more beta, so fewer particles reach the detector and the count rate falls.",
+   "key_terms": [
+    "beta",
+    "thickness gauge"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-25",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "typed",
+   "level": 1,
+   "stem": "Which isotope is used to date things that were once alive?",
+   "answer_hint": "Name and mass number",
+   "accept": [
+    "carbon 14",
+    "c 14",
+    "carbon14",
+    "c14",
+    "radiocarbon",
+    "14c"
+   ],
+   "reject": [
+    "carbon 12",
+    "c 12",
+    "carbon 13",
+    "uranium 238"
+   ],
+   "tests": {
+    "right": [
+     "carbon-14",
+     "C-14",
+     "Carbon 14",
+     "carbon14"
+    ],
+    "wrong": [
+     "carbon-12",
+     "uranium-238",
+     "carbon"
+    ]
+   },
+   "feedback": "Carbon dating uses carbon-14, which living things take in until they die.",
+   "key_terms": [
+    "carbon dating"
+   ],
+   "reject_why": {
+    "carbon 12": "Carbon-12 is stable, so it doesn't decay. Carbon-14 is used.",
+    "c 12": "Carbon-12 is stable, so it doesn't decay. Carbon-14 is used."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-26",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "numeric",
+   "level": 2,
+   "stem": "The carbon-14 activity of an ancient bone is {frac} of the activity in living bone. The half-life of carbon-14 is 5730 years. How old is the bone?",
+   "unit": {
+    "show": "years"
+   },
+   "variants": [
+    {
+     "frac": "half",
+     "answer": 5730
+    },
+    {
+     "frac": "a quarter",
+     "answer": 11460
+    },
+    {
+     "frac": "an eighth",
+     "answer": 17190
+    },
+    {
+     "frac": "a sixteenth",
+     "answer": 22920
+    }
+   ],
+   "feedback": "Count the half-lives: half = 1, a quarter = 2, an eighth = 3, a sixteenth = 4. Age = number of half-lives × 5730 years.",
+   "key_terms": [
+    "carbon dating",
+    "half-life"
+   ],
+   "tests": {
+    "wrong_from": []
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-27",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Why can carbon dating only date things that were once alive?",
+   "options": [
+    {
+     "t": "Only living things take in carbon-14.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Only living things contain carbon-12.",
+     "ok": false,
+     "why": "Carbon-12 is everywhere. Living things take in carbon-14 until they die."
+    },
+    {
+     "t": "Rocks have no radioactive isotopes.",
+     "ok": false,
+     "why": "Many rocks are radioactive, but they never took in carbon-14 from the air."
+    },
+    {
+     "t": "Carbon-14 decays faster in rocks.",
+     "ok": false,
+     "why": "Decay rate doesn't depend on surroundings."
+    }
+   ],
+   "feedback": "Living things take in carbon-14 until they die. After death it decays, so its activity tells us when they died.",
+   "key_terms": [
+    "carbon dating"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-28",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "columns",
+   "level": 1,
+   "stem": "Which radiation is used for each job? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Smoke detector",
+     "options": [
+      {
+       "t": "Alpha",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Beta",
+       "ok": false,
+       "why": "Beta is used for thickness gauges."
+      },
+      {
+       "t": "Gamma",
+       "ok": false,
+       "why": "Gamma would pass straight through smoke."
+      }
+     ]
+    },
+    {
+     "q": "Paper thickness",
+     "options": [
+      {
+       "t": "Beta",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Alpha",
+       "ok": false,
+       "why": "Alpha would be stopped by any paper."
+      },
+      {
+       "t": "Gamma",
+       "ok": false,
+       "why": "Gamma would pass through any paper almost unchanged."
+      }
+     ]
+    },
+    {
+     "q": "Sterilising equipment",
+     "options": [
+      {
+       "t": "Gamma",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Alpha",
+       "ok": false,
+       "why": "Alpha can't get through the packaging."
+      },
+      {
+       "t": "Beta",
+       "ok": false,
+       "why": "Gamma is used: it passes right through packaging and equipment."
+      }
+     ]
+    }
+   ],
+   "feedback": "Smoke detector: alpha. Thickness gauge for paper: beta. Sterilising: gamma.",
+   "key_terms": [
+    "smoke detector",
+    "sterilising",
+    "thickness gauge"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-29",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "mcq",
+   "level": 3,
+   "stem": "In radiotherapy, gamma beams come from several directions and meet at the tumour. Why?",
+   "options": [
+    {
+     "t": "The tumour gets a high dose, healthy tissue a low one.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Gamma from one direction would not reach the tumour.",
+     "ok": false,
+     "why": "Gamma reaches it easily. Several beams spread the dose to healthy tissue."
+    },
+    {
+     "t": "The beams cancel out in healthy tissue.",
+     "ok": false,
+     "why": "They don't cancel. Each beam alone gives healthy tissue only a low dose."
+    },
+    {
+     "t": "Each beam on its own is too weak to detect.",
+     "ok": false,
+     "why": "The point is to protect healthy tissue while the tumour gets a high dose."
+    }
+   ],
+   "feedback": "Only the tumour gets all the beams, so it gets a high dose. Healthy tissue on each path gets only a small dose.",
+   "key_terms": [
+    "radiotherapy",
+    "gamma"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-30",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A hospital sterilises surgical instruments that are sealed in plastic bags.",
+   "tier1": {
+    "q": "Should it use an alpha source?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "Alpha can't get through the plastic. Gamma is used."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Alpha can't pass through the plastic bags.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "Alpha would make the instruments radioactive.",
+      "ok": false,
+      "why": "Irradiation doesn't make things radioactive. Alpha just can't get through.",
+      "sup": "No"
+     },
+     {
+      "t": "Alpha kills bacteria best because it ionises most.",
+      "ok": false,
+      "why": "It would, if it could reach them. It is stopped by the plastic.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Alpha is the safest, so it is used for everything.",
+      "ok": false,
+      "why": "Each job needs a radiation that can reach the target.",
+      "sup": "Yes"
+     }
+    ]
+   },
+   "feedback": "Gamma is used: it passes through the packaging and kills bacteria on the instruments inside.",
+   "key_terms": [
+    "sterilising",
+    "gamma"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-31",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "typed",
+   "level": 1,
+   "stem": "In radiotherapy, what is the radiation used to kill?",
+   "answer_hint": "One or two words",
+   "accept": [
+    "cancer cells",
+    "cancer",
+    "tumour",
+    "tumour cells",
+    "tumor",
+    "tumor cells",
+    "tumours",
+    "cancerous cells",
+    "cancer cell"
+   ],
+   "reject": [
+    "bacteria",
+    "healthy cells",
+    "germs"
+   ],
+   "tests": {
+    "right": [
+     "cancer cells",
+     "Tumour",
+     "the cancer",
+     "cancr cells"
+    ],
+    "wrong": [
+     "bacteria",
+     "healthy cells",
+     "germs"
+    ]
+   },
+   "feedback": "Radiotherapy uses ionising radiation to kill cancer cells.",
+   "key_terms": [
+    "radiotherapy"
+   ],
+   "reject_why": {
+    "bacteria": "Killing bacteria is sterilising. Radiotherapy kills cancer cells.",
+    "germs": "Killing bacteria is sterilising. Radiotherapy kills cancer cells."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-32",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Fruit is irradiated with gamma rays. What does this do?",
+   "options": [
+    {
+     "t": "It kills bacteria, so it keeps for longer.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It makes the fruit radioactive, so it keeps.",
+     "ok": false,
+     "why": "Irradiated food does not become radioactive."
+    },
+    {
+     "t": "It cooks the fruit inside its packaging.",
+     "ok": false,
+     "why": "The dose kills bacteria without cooking the food."
+    },
+    {
+     "t": "It adds extra vitamins to the fruit.",
+     "ok": false,
+     "why": "It kills bacteria; it doesn't add anything."
+    }
+   ],
+   "feedback": "Gamma kills bacteria in food, so it lasts longer. The food does not become radioactive.",
+   "key_terms": [
+    "irradiation",
+    "gamma"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S56-08",
    "star": "S56",
    "spec": "P7.15",
@@ -8324,6 +8936,374 @@
    "source": "original"
   },
   {
+   "id": "S56-33",
+   "star": "S56",
+   "spec": "P7.15",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which of these is an example of contamination?",
+   "options": [
+    {
+     "t": "Breathing in radioactive dust",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Having an X-ray at the dentist",
+     "ok": false,
+     "why": "The source is outside you: that's irradiation."
+    },
+    {
+     "t": "Standing near a gamma source",
+     "ok": false,
+     "why": "The source is outside you: that's irradiation."
+    },
+    {
+     "t": "Flying high in an aeroplane",
+     "ok": false,
+     "why": "Cosmic rays come from outside: that's irradiation."
+    }
+   ],
+   "feedback": "Contamination: radioactive material gets on or into you. Irradiation: you are exposed to radiation from outside.",
+   "key_terms": [
+    "contamination",
+    "irradiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-34",
+   "star": "S56",
+   "spec": "P7.15",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which of these is an example of irradiation?",
+   "options": [
+    {
+     "t": "Standing near a gamma source",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Breathing in radioactive dust",
+     "ok": false,
+     "why": "The material is now inside you: that's contamination."
+    },
+    {
+     "t": "Drinking radioactive water",
+     "ok": false,
+     "why": "The material is now inside you: that's contamination."
+    },
+    {
+     "t": "Getting radioactive mud on your skin",
+     "ok": false,
+     "why": "The material is on you: that's contamination."
+    }
+   ],
+   "feedback": "Irradiation: radiation reaches you from a source outside your body. You don't become radioactive.",
+   "key_terms": [
+    "irradiation",
+    "contamination"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-35",
+   "star": "S56",
+   "spec": "P7.15",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A worker gets radioactive dust on their hands, then leaves the lab.",
+   "tier1": {
+    "q": "Does their exposure stop when they leave?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "The dust is on them, so it goes with them."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The source is on them, so exposure continues.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "The radiation stays in the air of the lab.",
+      "ok": false,
+      "why": "That isn't the reason. The dust is on their hands, so it goes with them.",
+      "sup": "No"
+     },
+     {
+      "t": "Moving away from a source always ends the risk.",
+      "ok": false,
+      "why": "Not when the source is on you: that's contamination.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Dust only gives out radiation inside a lab.",
+      "ok": false,
+      "why": "Radioactive material gives out radiation wherever it is.",
+      "sup": "Yes"
+     }
+    ]
+   },
+   "feedback": "This is contamination: the source is on the worker, so they are exposed until it is washed off or decays.",
+   "key_terms": [
+    "contamination"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-36",
+   "star": "S56",
+   "spec": "P7.15",
+   "type": "typed",
+   "level": 1,
+   "stem": "What word means being exposed to radiation from a source outside the body?",
+   "answer_hint": "One word",
+   "accept": [
+    "irradiation",
+    "irradiated",
+    "being irradiated",
+    "irradiate"
+   ],
+   "reject": [
+    "contamination",
+    "contaminated"
+   ],
+   "tests": {
+    "right": [
+     "irradiation",
+     "Irradiation",
+     "irradiated",
+     "iradiation"
+    ],
+    "wrong": [
+     "contamination",
+     "ionisation",
+     "decay"
+    ]
+   },
+   "feedback": "Irradiation: exposure to radiation from outside. Contamination: radioactive material gets on or into you.",
+   "key_terms": [
+    "irradiation",
+    "contamination"
+   ],
+   "reject_why": {
+    "contamination": "Contamination is when the radioactive material gets on or into you.",
+    "contaminated": "Contamination is when the radioactive material gets on or into you."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-37",
+   "star": "S56",
+   "spec": "P7.15",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student describes a medical tracer.",
+   "lines": [
+    "A patient swallows a tracer.",
+    "The tracer is now inside the body.",
+    "This is an example of irradiation.",
+    "The patient is exposed until the tracer decays or leaves the body."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "This is an example of contamination.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "This is an example of fission.",
+      "ok": false,
+      "why": "Nothing is splitting. The material is inside the body."
+     },
+     {
+      "t": "This is an example of background radiation.",
+      "ok": false,
+      "why": "The tracer was given on purpose. Material inside the body is contamination."
+     },
+     {
+      "t": "This is an example of ionisation.",
+      "ok": false,
+      "why": "The question is about where the source is: inside the body means contamination."
+     }
+    ]
+   },
+   "feedback": "Radioactive material inside the body is contamination.",
+   "key_terms": [
+    "contamination",
+    "tracer"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-38",
+   "star": "S56",
+   "spec": "P7.15",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Why is contamination usually more dangerous than irradiation?",
+   "options": [
+    {
+     "t": "You can't move away from the source.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Contamination uses stronger radiation.",
+     "ok": false,
+     "why": "The radiation can be the same. The source just goes wherever you go."
+    },
+    {
+     "t": "Irradiation never causes any harm.",
+     "ok": false,
+     "why": "Irradiation can harm you too, but it stops when you move away."
+    },
+    {
+     "t": "It makes the body radioactive forever.",
+     "ok": false,
+     "why": "Contamination lasts until it is removed or decays."
+    }
+   ],
+   "feedback": "With contamination the source is on or in you, so you keep being exposed until it is removed or decays.",
+   "key_terms": [
+    "contamination",
+    "irradiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-39",
+   "star": "S56",
+   "spec": "P7.15",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Which of these reduce the risk of contamination when handling sources? Choose all that apply.",
+   "options": [
+    {
+     "t": "Wearing gloves",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Using tongs",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Washing hands afterwards",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Wearing a film badge",
+     "ok": false,
+     "why": "A badge records your dose. It doesn't stop contamination."
+    },
+    {
+     "t": "Using a more active source",
+     "ok": false,
+     "why": "That would increase the risk."
+    },
+    {
+     "t": "Eating in the lab",
+     "ok": false,
+     "why": "That risks swallowing radioactive material."
+    }
+   ],
+   "feedback": "Gloves, tongs and washing hands stop radioactive material getting on or into you.",
+   "key_terms": [
+    "contamination"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-40",
+   "star": "S56",
+   "spec": "P7.15",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Radon gas is breathed in and decays inside the lungs. Why is this especially dangerous?",
+   "options": [
+    {
+     "t": "Its alpha particles ionise lung cells.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It gives out gamma that leaves the body.",
+     "ok": false,
+     "why": "Radon is an alpha emitter. Inside the lungs, alpha does a lot of damage."
+    },
+    {
+     "t": "It makes the lungs radioactive forever.",
+     "ok": false,
+     "why": "It decays away. The danger is alpha ionising nearby cells."
+    },
+    {
+     "t": "It stops the lungs taking in oxygen.",
+     "ok": false,
+     "why": "The harm is from ionising radiation, not lack of oxygen."
+    }
+   ],
+   "feedback": "Radon emits alpha. Inside the body (contamination) alpha ionises nearby cells strongly.",
+   "key_terms": [
+    "radon",
+    "contamination",
+    "alpha"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S56-12",
    "star": "S56",
    "spec": "P7.16",
@@ -8568,6 +9548,487 @@
    "key_terms": [
     "tracer",
     "half-life"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-41",
+   "star": "S56",
+   "spec": "P7.16",
+   "type": "columns",
+   "level": 2,
+   "stem": "How can ionising radiation affect living cells? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Low dose",
+     "options": [
+      {
+       "t": "Damages DNA and can cause cancer",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Cannot do any harm",
+       "ok": false,
+       "why": "Even low doses can damage DNA."
+      },
+      {
+       "t": "Kills cells straight away",
+       "ok": false,
+       "why": "That happens at high doses."
+      }
+     ]
+    },
+    {
+     "q": "High dose",
+     "options": [
+      {
+       "t": "Kills cells straight away",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Damages DNA and can cause cancer",
+       "ok": false,
+       "why": "At high doses, cells are killed outright (radiation burns, radiation sickness)."
+      },
+      {
+       "t": "Cannot do any harm",
+       "ok": false,
+       "why": "High doses are very harmful."
+      }
+     ]
+    }
+   ],
+   "feedback": "Low doses can damage DNA, causing mutations and cancer. High doses kill cells.",
+   "key_terms": [
+    "mutation",
+    "cancer"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-42",
+   "star": "S56",
+   "spec": "P7.16",
+   "type": "typed",
+   "level": 1,
+   "stem": "Ionising radiation can damage the DNA in a cell. What is a change in a cell's DNA called?",
+   "answer_hint": "One word",
+   "accept": [
+    "mutation",
+    "mutations",
+    "a mutation",
+    "genetic mutation",
+    "gene mutation"
+   ],
+   "reject": [
+    "ionisation",
+    "cancer",
+    "decay"
+   ],
+   "tests": {
+    "right": [
+     "mutation",
+     "Mutations",
+     "mutaton"
+    ],
+    "wrong": [
+     "ionisation",
+     "cancer",
+     "fission"
+    ]
+   },
+   "feedback": "A change in DNA is a mutation. Mutations can lead to cancer.",
+   "key_terms": [
+    "mutation",
+    "DNA"
+   ],
+   "reject_why": {
+    "cancer": "Cancer can follow, but the change in DNA itself is a mutation.",
+    "ionisation": "Ionisation causes the damage. The change in DNA is a mutation."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-43",
+   "star": "S56",
+   "spec": "P7.16",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which is the safest way to store high-level radioactive waste?",
+   "options": [
+    {
+     "t": "Sealed in containers deep underground",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Buried in shallow pits near towns",
+     "ok": false,
+     "why": "It must be kept well away from people for a very long time."
+    },
+    {
+     "t": "Dumped in the sea in barrels",
+     "ok": false,
+     "why": "Barrels can leak and contaminate the sea."
+    },
+    {
+     "t": "Burnt in a furnace to destroy it",
+     "ok": false,
+     "why": "Burning doesn't change nuclei, so it stays radioactive."
+    }
+   ],
+   "feedback": "High-level waste is sealed in containers and stored deep underground, away from people and water.",
+   "key_terms": [
+    "radioactive waste"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-44",
+   "star": "S56",
+   "spec": "P7.16",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Why can't radioactive waste be made safe by burning it?",
+   "options": [
+    {
+     "t": "Burning doesn't change the nuclei.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Burning makes it more radioactive.",
+     "ok": false,
+     "why": "Burning is chemical. It doesn't change radioactivity either way."
+    },
+    {
+     "t": "Burning makes its half-life longer.",
+     "ok": false,
+     "why": "Nothing changes half-life. Burning just doesn't affect nuclei."
+    },
+    {
+     "t": "Burning only works on liquids.",
+     "ok": false,
+     "why": "Burning is chemical: it can't change the nuclei."
+    }
+   ],
+   "feedback": "Burning is a chemical change. Radioactivity comes from the nucleus, so the waste stays radioactive.",
+   "key_terms": [
+    "radioactive waste"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-45",
+   "star": "S56",
+   "spec": "P7.16",
+   "type": "twotier",
+   "level": 3,
+   "stem": "Two waste samples have the same activity now. Sample A has a half-life of 10 years. Sample B has a half-life of 10 000 years.",
+   "tier1": {
+    "q": "Which needs to be stored safely for longer?",
+    "options": [
+     {
+      "t": "B",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "A",
+      "ok": false,
+      "why": "A's activity halves every 10 years, so it falls quickly."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Its activity stays high for much longer.",
+      "ok": true,
+      "why": "",
+      "sup": "B"
+     },
+     {
+      "t": "A longer half-life gives more dangerous radiation.",
+      "ok": false,
+      "why": "The type of radiation doesn't depend on half-life. Its activity just lasts longer.",
+      "sup": "B"
+     },
+     {
+      "t": "A shorter half-life means it decays more slowly.",
+      "ok": false,
+      "why": "A shorter half-life means it decays faster.",
+      "sup": "A"
+     },
+     {
+      "t": "Its activity is higher, so it lasts longer.",
+      "ok": false,
+      "why": "They start with the same activity.",
+      "sup": "A"
+     }
+    ]
+   },
+   "feedback": "A long half-life means the activity falls slowly, so the waste stays dangerous for longer.",
+   "key_terms": [
+    "half-life",
+    "radioactive waste"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-46",
+   "star": "S56",
+   "spec": "P7.16",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Why are radioactive sources handled with long tongs?",
+   "options": [
+    {
+     "t": "So the hand is kept further away",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "To stop the source decaying so fast",
+     "ok": false,
+     "why": "Nothing stops decay. Tongs keep the source away from you."
+    },
+    {
+     "t": "To make the source a lot less active",
+     "ok": false,
+     "why": "Tongs don't change the source. They keep it further away."
+    },
+    {
+     "t": "To absorb the radiation coming from it",
+     "ok": false,
+     "why": "Tongs don't absorb much. Distance reduces the dose."
+    }
+   ],
+   "feedback": "Distance reduces your dose, and tongs stop the source touching your skin.",
+   "key_terms": [
+    "safety",
+    "dose"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-47",
+   "star": "S56",
+   "spec": "P7.16",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student explains the dangers of radiation.",
+   "lines": [
+    "Radiation can damage the DNA in cells.",
+    "This can cause mutations.",
+    "Mutations can lead to cancer.",
+    "So any exposure to radiation will cause cancer."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "So exposure increases the risk of cancer.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "So exposure can never lead to cancer at all.",
+      "ok": false,
+      "why": "It can: the risk goes up with the dose."
+     },
+     {
+      "t": "So exposure always cures cancer cells.",
+      "ok": false,
+      "why": "Radiotherapy uses high targeted doses; exposure in general raises the risk."
+     },
+     {
+      "t": "So exposure only harms the outside of the skin.",
+      "ok": false,
+      "why": "Penetrating radiation can damage cells deep inside the body."
+     }
+    ]
+   },
+   "feedback": "Radiation increases the risk of cancer. It doesn't mean every exposure causes it: we all receive background radiation.",
+   "key_terms": [
+    "cancer",
+    "risk"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-48",
+   "star": "S56",
+   "spec": "P7.16",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Why should the time spent near a source be kept short?",
+   "options": [
+    {
+     "t": "The dose increases with time.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The source gets stronger over time.",
+     "ok": false,
+     "why": "Activity falls over time. Your dose builds up the longer you stay."
+    },
+    {
+     "t": "Radiation only harms after a few minutes.",
+     "ok": false,
+     "why": "There is no safe start period. Dose builds up with time."
+    },
+    {
+     "t": "The half-life gets shorter over time.",
+     "ok": false,
+     "why": "Half-life never changes."
+    }
+   ],
+   "feedback": "The longer you are near a source, the bigger your dose.",
+   "key_terms": [
+    "dose",
+    "safety"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-49",
+   "star": "S56",
+   "spec": "P7.16",
+   "type": "typed",
+   "level": 1,
+   "stem": "Name one disease that damage to DNA from ionising radiation can cause.",
+   "answer_hint": "One word",
+   "accept": [
+    "cancer",
+    "cancers",
+    "leukaemia",
+    "leukemia",
+    "skin cancer",
+    "tumour",
+    "tumor",
+    "tumours",
+    "lung cancer",
+    "thyroid cancer"
+   ],
+   "reject": [
+    "flu",
+    "diabetes"
+   ],
+   "tests": {
+    "right": [
+     "cancer",
+     "Leukaemia",
+     "cancr",
+     "skin cancer"
+    ],
+    "wrong": [
+     "flu",
+     "diabetes",
+     "asthma"
+    ]
+   },
+   "feedback": "DNA damage can cause mutations, which can lead to cancer (including leukaemia).",
+   "key_terms": [
+    "cancer",
+    "mutation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-50",
+   "star": "S56",
+   "spec": "P7.16",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Which of these are dangers of ionising radiation? Choose all that apply.",
+   "options": [
+    {
+     "t": "Damage to DNA",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Mutations",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Cancer",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Death of cells",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Becoming magnetic",
+     "ok": false,
+     "why": "Radiation doesn't make anything magnetic."
+    },
+    {
+     "t": "Becoming radioactive after irradiation",
+     "ok": false,
+     "why": "Irradiation doesn't make you radioactive."
+    },
+    {
+     "t": "Lower body temperature",
+     "ok": false,
+     "why": "The harm is from ionisation, not cooling."
+    }
+   ],
+   "feedback": "Ionising radiation can kill cells or damage DNA, causing mutations and cancer.",
+   "key_terms": [
+    "mutation",
+    "cancer"
    ],
    "use": [
     "check",
@@ -10867,6 +12328,444 @@
    "source": "original"
   },
   {
+   "id": "S59-21",
+   "star": "S59",
+   "spec": "P7.23",
+   "type": "columns",
+   "level": 1,
+   "stem": "What does each process start with? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Fission starts with",
+     "options": [
+      {
+       "t": "One large nucleus",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Two small nuclei",
+       "ok": false,
+       "why": "Fission splits one large nucleus."
+      },
+      {
+       "t": "One small nucleus",
+       "ok": false,
+       "why": "Fission splits a large nucleus, like uranium-235."
+      }
+     ]
+    },
+    {
+     "q": "Fusion starts with",
+     "options": [
+      {
+       "t": "Two small nuclei",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "One large nucleus",
+       "ok": false,
+       "why": "Fusion joins small nuclei together."
+      },
+      {
+       "t": "One small nucleus",
+       "ok": false,
+       "why": "Fusion needs two nuclei to join."
+      }
+     ]
+    }
+   ],
+   "feedback": "Fission splits one large nucleus. Fusion joins two small nuclei.",
+   "key_terms": [
+    "fission",
+    "fusion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-22",
+   "star": "S59",
+   "spec": "P7.23",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which process joins two nuclei together?",
+   "options": [
+    {
+     "t": "Fusion",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Fission",
+     "ok": false,
+     "why": "Fission splits a nucleus."
+    },
+    {
+     "t": "Radioactive decay",
+     "ok": false,
+     "why": "Decay is one nucleus giving out radiation."
+    },
+    {
+     "t": "Ionisation",
+     "ok": false,
+     "why": "Ionisation removes electrons from atoms."
+    }
+   ],
+   "feedback": "Fusion joins (fuses) small nuclei. Fission splits a large one.",
+   "key_terms": [
+    "fusion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-23",
+   "star": "S59",
+   "spec": "P7.23",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A student says that fission and fusion both release energy.",
+   "tier1": {
+    "q": "Is the student right?",
+    "options": [
+     {
+      "t": "Yes",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "No",
+      "ok": false,
+      "why": "Both release energy from the nucleus."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "In both, the products have less mass than the start.",
+      "ok": true,
+      "why": "",
+      "sup": "Yes"
+     },
+     {
+      "t": "Both of them happen only inside stars.",
+      "ok": false,
+      "why": "Fission happens in power stations on Earth; that's not the reason anyway.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Only fission releases energy; fusion takes it in.",
+      "ok": false,
+      "why": "Fusion releases energy too: it powers the stars.",
+      "sup": "No"
+     },
+     {
+      "t": "Only fusion releases energy; fission takes it in.",
+      "ok": false,
+      "why": "Fission releases energy: it is used in power stations.",
+      "sup": "No"
+     }
+    ]
+   },
+   "feedback": "Fission and fusion both release energy. In both, the products have slightly less mass than what went in.",
+   "key_terms": [
+    "fission",
+    "fusion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-24",
+   "star": "S59",
+   "spec": "P7.23",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student compares fission and fusion.",
+   "lines": [
+    "Fission splits a large nucleus into two smaller nuclei.",
+    "Fusion joins two small nuclei to make a larger nucleus.",
+    "Fission happens naturally in the Sun.",
+    "Both processes release energy."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Fusion happens naturally in the Sun.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The Sun is powered by burning gas.",
+      "ok": false,
+      "why": "Nothing burns in the Sun. Fusion powers it."
+     },
+     {
+      "t": "Fission happens in the Sun's outer layers.",
+      "ok": false,
+      "why": "The Sun is powered by fusion in its core."
+     },
+     {
+      "t": "Both happen equally in the Sun.",
+      "ok": false,
+      "why": "The Sun is powered by fusion."
+     }
+    ]
+   },
+   "feedback": "Stars, including the Sun, are powered by fusion. Fission is used in nuclear power stations.",
+   "key_terms": [
+    "fusion",
+    "fission"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-25",
+   "star": "S59",
+   "spec": "P7.23",
+   "type": "typed",
+   "level": 1,
+   "stem": "Which nuclear process do today's nuclear power stations use?",
+   "answer_hint": "One word",
+   "accept": [
+    "fission",
+    "nuclear fission"
+   ],
+   "reject": [
+    "fusion",
+    "nuclear fusion"
+   ],
+   "tests": {
+    "right": [
+     "fission",
+     "Nuclear fission",
+     "fisson"
+    ],
+    "wrong": [
+     "fusion",
+     "decay",
+     "burning"
+    ]
+   },
+   "feedback": "Power stations use fission of uranium-235. Fusion power is still being developed.",
+   "key_terms": [
+    "fission"
+   ],
+   "reject_why": {
+    "fusion": "Fusion power stations are still being developed. Today's use fission.",
+    "nuclear fusion": "Fusion power stations are still being developed. Today's use fission."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-26",
+   "star": "S59",
+   "spec": "P7.23",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Which nuclei are used as fuel for fusion?",
+   "options": [
+    {
+     "t": "Isotopes of hydrogen",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Isotopes of uranium",
+     "ok": false,
+     "why": "Uranium is fission fuel. Fusion joins light nuclei."
+    },
+    {
+     "t": "Isotopes of carbon",
+     "ok": false,
+     "why": "Fusion reactors use the lightest nuclei: hydrogen."
+    },
+    {
+     "t": "Isotopes of iron",
+     "ok": false,
+     "why": "Fusion uses light nuclei such as hydrogen."
+    }
+   ],
+   "feedback": "Fusion joins light nuclei, mainly isotopes of hydrogen. Fission uses heavy nuclei such as uranium-235.",
+   "key_terms": [
+    "fusion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-27",
+   "star": "S59",
+   "spec": "P7.23",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Which statements are true for BOTH fission and fusion? Choose all that apply.",
+   "options": [
+    {
+     "t": "Energy is released",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Nuclei change into different nuclei",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A large nucleus splits in two",
+     "ok": false,
+     "why": "Only fission splits a nucleus."
+    },
+    {
+     "t": "Small nuclei join together",
+     "ok": false,
+     "why": "Only fusion joins nuclei."
+    },
+    {
+     "t": "It powers the Sun",
+     "ok": false,
+     "why": "Only fusion powers the Sun."
+    }
+   ],
+   "feedback": "Both release energy and change nuclei into other nuclei. Fission splits; fusion joins.",
+   "key_terms": [
+    "fission",
+    "fusion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-46",
+   "star": "S59",
+   "spec": "P7.23",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Why is fusion often called a cleaner energy source than fission?",
+   "options": [
+    {
+     "t": "Its main product, helium, isn't radioactive.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It releases no energy at all as heat.",
+     "ok": false,
+     "why": "Fusion releases a lot of energy, much of it as heat."
+    },
+    {
+     "t": "It does not need any fuel to keep going.",
+     "ok": false,
+     "why": "It needs hydrogen isotopes as fuel."
+    },
+    {
+     "t": "It gives out no radiation of any kind.",
+     "ok": false,
+     "why": "Fusion reactors still give out neutrons and need shielding."
+    }
+   ],
+   "feedback": "Fission makes radioactive daughter nuclei. Fusion's main product, helium, is not radioactive.",
+   "key_terms": [
+    "fusion",
+    "fission"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-47",
+   "star": "S59",
+   "spec": "P7.23",
+   "type": "columns",
+   "level": 1,
+   "stem": "What fuel does each process use? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Fission",
+     "options": [
+      {
+       "t": "Uranium",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Hydrogen",
+       "ok": false,
+       "why": "Hydrogen is fusion fuel."
+      },
+      {
+       "t": "Helium",
+       "ok": false,
+       "why": "Helium is a product of fusion."
+      }
+     ]
+    },
+    {
+     "q": "Fusion",
+     "options": [
+      {
+       "t": "Hydrogen",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Uranium",
+       "ok": false,
+       "why": "Uranium is fission fuel."
+      },
+      {
+       "t": "Helium",
+       "ok": false,
+       "why": "Helium is what hydrogen fusion makes."
+      }
+     ]
+    }
+   ],
+   "feedback": "Fission splits uranium-235. Fusion joins hydrogen nuclei.",
+   "key_terms": [
+    "fission",
+    "fusion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S59-05",
    "star": "S59",
    "spec": "P7.24",
@@ -11126,6 +13025,319 @@
    "source": "original"
   },
   {
+   "id": "S59-28",
+   "star": "S59",
+   "spec": "P7.24",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which nucleus can be made when two hydrogen nuclei fuse?",
+   "options": [
+    {
+     "t": "Helium",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Uranium",
+     "ok": false,
+     "why": "Uranium is a very heavy nucleus. Fusing hydrogen makes helium."
+    },
+    {
+     "t": "Oxygen",
+     "ok": false,
+     "why": "Two hydrogen nuclei give a nucleus with 2 protons: helium."
+    },
+    {
+     "t": "Iron",
+     "ok": false,
+     "why": "Two hydrogen nuclei give a nucleus with 2 protons: helium."
+    }
+   ],
+   "feedback": "Hydrogen nuclei fuse to make helium.",
+   "key_terms": [
+    "fusion",
+    "helium"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-29",
+   "star": "S59",
+   "spec": "P7.24",
+   "type": "numeric",
+   "level": 2,
+   "stem": "Complete the fusion equation: [[{a}|1|H]] + [[{b}|{zb}|{Xb}]] → [[?|2|He]]{rest}. What is the missing mass number?",
+   "unit": {
+    "show": ""
+   },
+   "variants": [
+    {
+     "a": 2,
+     "b": 2,
+     "zb": 1,
+     "Xb": "H",
+     "rest": " + [[1|0|n]]",
+     "answer": 3
+    },
+    {
+     "a": 2,
+     "b": 3,
+     "zb": 1,
+     "Xb": "H",
+     "rest": " + [[1|0|n]]",
+     "answer": 4
+    },
+    {
+     "a": 1,
+     "b": 2,
+     "zb": 1,
+     "Xb": "H",
+     "rest": "",
+     "answer": 3
+    },
+    {
+     "a": 2,
+     "b": 3,
+     "zb": 2,
+     "Xb": "He",
+     "rest": " + [[1|1|H]]",
+     "answer": 4
+    }
+   ],
+   "feedback": "Top numbers balance: add the two mass numbers on the left, then take off anything else on the right.",
+   "key_terms": [
+    "fusion",
+    "nuclear equation"
+   ],
+   "tests": {
+    "wrong_from": [
+     "a+b"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-30",
+   "star": "S59",
+   "spec": "P7.24",
+   "type": "columns",
+   "level": 2,
+   "stem": "Two small nuclei fuse. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "The new nucleus is",
+     "options": [
+      {
+       "t": "Larger",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Smaller",
+       "ok": false,
+       "why": "Fusion joins nuclei, so the new one is larger."
+      },
+      {
+       "t": "The same size",
+       "ok": false,
+       "why": "Two nuclei join into one larger nucleus."
+      }
+     ]
+    },
+    {
+     "q": "Total mass after",
+     "options": [
+      {
+       "t": "Slightly less",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Slightly more",
+       "ok": false,
+       "why": "A little mass is lost and released as energy."
+      },
+      {
+       "t": "Exactly the same",
+       "ok": false,
+       "why": "A little mass is lost as energy is released."
+      }
+     ]
+    }
+   ],
+   "feedback": "Fusion makes a larger nucleus, with slightly less mass than the nuclei that joined. The lost mass is released as energy.",
+   "key_terms": [
+    "fusion",
+    "mass"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-31",
+   "star": "S59",
+   "spec": "P7.24",
+   "type": "mcq",
+   "level": 2,
+   "stem": "In fusion, a little mass seems to go missing. What happens to it?",
+   "options": [
+    {
+     "t": "It is released as energy.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It escapes as electrons.",
+     "ok": false,
+     "why": "No electrons are given out. The mass is released as energy."
+    },
+    {
+     "t": "It is destroyed and gone.",
+     "ok": false,
+     "why": "It isn't simply gone: it is released as energy."
+    },
+    {
+     "t": "It is stored in the nucleus.",
+     "ok": false,
+     "why": "The new nucleus has less mass. The difference is released as energy."
+    }
+   ],
+   "feedback": "The mass lost in fusion is released as energy.",
+   "key_terms": [
+    "fusion",
+    "mass",
+    "energy"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-32",
+   "star": "S59",
+   "spec": "P7.24",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student describes fusion in the Sun.",
+   "lines": [
+    "Two hydrogen nuclei collide at very high speed.",
+    "They join to make a helium nucleus.",
+    "The helium nucleus has more mass than the two hydrogen nuclei.",
+    "So energy is released."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The helium nucleus has less mass than the two nuclei.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The helium nucleus has the same mass as the two nuclei.",
+      "ok": false,
+      "why": "A little mass is lost as energy is released."
+     },
+     {
+      "t": "The helium nucleus has twice the mass of the two nuclei.",
+      "ok": false,
+      "why": "Fusion loses a little mass; it doesn't double it."
+     },
+     {
+      "t": "The helium nucleus has no mass, as it is all energy.",
+      "ok": false,
+      "why": "Only a tiny fraction of the mass is released as energy."
+     }
+    ]
+   },
+   "feedback": "In fusion the new nucleus has slightly less mass than the nuclei that joined. The lost mass is released as energy.",
+   "key_terms": [
+    "fusion",
+    "mass"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-33",
+   "star": "S59",
+   "spec": "P7.24",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Two hydrogen nuclei fuse to make a new nucleus.",
+   "tier1": {
+    "q": "Is the new nucleus a different element?",
+    "options": [
+     {
+      "t": "Yes",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "No",
+      "ok": false,
+      "why": "The new nucleus has 2 protons, so it is helium."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "It has a different number of protons.",
+      "ok": true,
+      "why": "",
+      "sup": "Yes"
+     },
+     {
+      "t": "It is larger, so it must be a new element.",
+      "ok": false,
+      "why": "Size doesn't decide the element. The number of protons does.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Its proton number is the same as hydrogen's.",
+      "ok": false,
+      "why": "1 + 1 = 2 protons, which is helium.",
+      "sup": "No"
+     },
+     {
+      "t": "Fusion only changes the number of neutrons.",
+      "ok": false,
+      "why": "The protons add together too.",
+      "sup": "No"
+     }
+    ]
+   },
+   "feedback": "The element depends on the number of protons. Two hydrogen nuclei (1 proton each) make helium (2 protons).",
+   "key_terms": [
+    "fusion",
+    "atomic number"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S59-08",
    "star": "S59",
    "spec": "P7.25",
@@ -11353,6 +13565,197 @@
     }
    ],
    "feedback": "Stars are powered by nuclear fusion, mainly hydrogen into helium.",
+   "key_terms": [
+    "fusion",
+    "star"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-34",
+   "star": "S59",
+   "spec": "P7.25",
+   "type": "twotier",
+   "level": 2,
+   "stem": "The Sun has shone for about 4.6 billion years.",
+   "tier1": {
+    "q": "Will the Sun keep shining in the same way forever?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "Its hydrogen fuel for fusion will eventually run low."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Its fuel will eventually run out.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "It burns gas, and the gas will burn out.",
+      "ok": false,
+      "why": "The Sun doesn't burn. It is powered by fusion, and its hydrogen will run low.",
+      "sup": "No"
+     },
+     {
+      "t": "Fusion makes new hydrogen as it goes.",
+      "ok": false,
+      "why": "Fusion uses hydrogen up, making helium.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Light never runs out once it is made.",
+      "ok": false,
+      "why": "The light comes from fusion, which uses up hydrogen.",
+      "sup": "Yes"
+     }
+    ]
+   },
+   "feedback": "Stars are powered by fusion of hydrogen. When the hydrogen in the core runs low, the star changes.",
+   "key_terms": [
+    "fusion",
+    "star"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-36",
+   "star": "S59",
+   "spec": "P7.25",
+   "type": "spot",
+   "level": 1,
+   "stem": "Spot the error. A student explains where the Sun's energy comes from.",
+   "lines": [
+    "The Sun gives out a huge amount of energy.",
+    "This energy comes from burning hydrogen gas.",
+    "Hydrogen nuclei join to form helium."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "This energy comes from nuclear fusion.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "This energy comes from splitting uranium.",
+      "ok": false,
+      "why": "That is fission. The Sun joins light nuclei: fusion."
+     },
+     {
+      "t": "This energy comes from chemical reactions.",
+      "ok": false,
+      "why": "Burning is chemical. The Sun's energy is nuclear: fusion."
+     },
+     {
+      "t": "This energy comes from radioactive decay.",
+      "ok": false,
+      "why": "The Sun is powered by fusion."
+     }
+    ]
+   },
+   "feedback": "The Sun is powered by nuclear fusion of hydrogen into helium, not by burning.",
+   "key_terms": [
+    "fusion",
+    "star"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-37",
+   "star": "S59",
+   "spec": "P7.25",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which statement about stars is correct?",
+   "options": [
+    {
+     "t": "Stars release energy by fusing light nuclei.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Stars release energy by splitting heavy nuclei.",
+     "ok": false,
+     "why": "That's fission. Stars are powered by fusion."
+    },
+    {
+     "t": "Stars release energy by burning in oxygen.",
+     "ok": false,
+     "why": "There is no burning. Stars are powered by fusion."
+    },
+    {
+     "t": "Stars release energy from radioactive rocks.",
+     "ok": false,
+     "why": "Stars are powered by fusion in their cores."
+    }
+   ],
+   "feedback": "Stars are powered by fusion of light nuclei, mainly hydrogen into helium.",
+   "key_terms": [
+    "fusion",
+    "star"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-38",
+   "star": "S59",
+   "spec": "P7.25",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Sunlight reaches the Earth. Where did its energy first come from?",
+   "options": [
+    {
+     "t": "Nuclei fusing in the Sun's core",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Hydrogen burning at the Sun's surface",
+     "ok": false,
+     "why": "Nothing burns. The energy comes from fusion in the core."
+    },
+    {
+     "t": "Uranium splitting inside the Sun",
+     "ok": false,
+     "why": "The Sun is powered by fusion, not fission."
+    },
+    {
+     "t": "Light reflected from other stars",
+     "ok": false,
+     "why": "The Sun makes its own energy by fusion."
+    }
+   ],
+   "feedback": "The Sun's energy comes from nuclear fusion in its core.",
    "key_terms": [
     "fusion",
     "star"
@@ -11600,6 +14003,395 @@
     "attraction": "Both nuclei are positive, so they repel.",
     "magnetism": "It's an electric force: like charges repel."
    },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-35",
+   "star": "S59",
+   "spec": "P7.26",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Why can fusion happen in the core of the Sun?",
+   "options": [
+    {
+     "t": "The core is extremely hot and dense.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The core is made of uranium.",
+     "ok": false,
+     "why": "The Sun's core is mostly hydrogen and helium."
+    },
+    {
+     "t": "The core is cold enough for nuclei to stick.",
+     "ok": false,
+     "why": "Fusion needs very high temperatures, not cold."
+    },
+    {
+     "t": "The core has no charged particles.",
+     "ok": false,
+     "why": "Nuclei are positive. The heat lets them overcome their repulsion."
+    }
+   ],
+   "feedback": "The core's very high temperature and pressure let nuclei get close enough to fuse.",
+   "key_terms": [
+    "fusion",
+    "temperature",
+    "pressure"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-39",
+   "star": "S59",
+   "spec": "P7.26",
+   "type": "columns",
+   "level": 1,
+   "stem": "What conditions does fusion need? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Temperature",
+     "options": [
+      {
+       "t": "Very high",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Low",
+       "ok": false,
+       "why": "At low temperatures nuclei move too slowly to overcome their repulsion."
+      },
+      {
+       "t": "Room temperature",
+       "ok": false,
+       "why": "Nuclei would move far too slowly."
+      }
+     ]
+    },
+    {
+     "q": "Pressure",
+     "options": [
+      {
+       "t": "Very high",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Low",
+       "ok": false,
+       "why": "High pressure packs nuclei together so they meet more often."
+      },
+      {
+       "t": "Normal air pressure",
+       "ok": false,
+       "why": "Fusion needs very high pressure."
+      }
+     ]
+    }
+   ],
+   "feedback": "Fusion needs very high temperature and very high pressure.",
+   "key_terms": [
+    "fusion",
+    "temperature",
+    "pressure"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-40",
+   "star": "S59",
+   "spec": "P7.26",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A balloon is filled with hydrogen gas at room temperature.",
+   "tier1": {
+    "q": "Do the hydrogen nuclei fuse?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "At room temperature nuclei move far too slowly to get close."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "They move too slowly to overcome their repulsion.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "Hydrogen nuclei have no charge, so can't join.",
+      "ok": false,
+      "why": "They are positive. That's why they repel.",
+      "sup": "No"
+     },
+     {
+      "t": "Nuclei fuse whenever they meet each other.",
+      "ok": false,
+      "why": "Positive nuclei repel. They only fuse if they move very fast.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Hydrogen is the fuel used for fusion.",
+      "ok": false,
+      "why": "It is, but only at very high temperature and pressure.",
+      "sup": "Yes"
+     }
+    ]
+   },
+   "feedback": "At low temperature nuclei move slowly, so electrostatic repulsion keeps them apart.",
+   "key_terms": [
+    "fusion",
+    "electrostatic repulsion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-41",
+   "star": "S59",
+   "spec": "P7.26",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Why do two nuclei repel each other?",
+   "options": [
+    {
+     "t": "Both are positively charged.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Both are negatively charged.",
+     "ok": false,
+     "why": "Nuclei contain protons, so they are positive."
+    },
+    {
+     "t": "One is positive and one negative.",
+     "ok": false,
+     "why": "Opposite charges attract. Both nuclei are positive."
+    },
+    {
+     "t": "Neither of them has any charge.",
+     "ok": false,
+     "why": "Uncharged objects wouldn't repel. Nuclei are positive."
+    }
+   ],
+   "feedback": "All nuclei are positive (they contain protons), and like charges repel.",
+   "key_terms": [
+    "electrostatic repulsion",
+    "nucleus"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-42",
+   "star": "S59",
+   "spec": "P7.26",
+   "type": "typed",
+   "level": 1,
+   "stem": "Fusion is difficult because nuclei repel each other. What type of charge does every nucleus have?",
+   "answer_hint": "One word",
+   "accept": [
+    "positive",
+    "positive charge",
+    "positively charged",
+    "plus"
+   ],
+   "reject": [
+    "negative",
+    "neutral",
+    "no charge",
+    "negative charge"
+   ],
+   "tests": {
+    "right": [
+     "positive",
+     "Positive",
+     "positively charged",
+     "postive"
+    ],
+    "wrong": [
+     "negative",
+     "neutral",
+     "no charge"
+    ]
+   },
+   "feedback": "Every nucleus contains protons, so it is positive. Like charges repel.",
+   "key_terms": [
+    "nucleus",
+    "electrostatic repulsion"
+   ],
+   "reject_why": {
+    "negative": "Electrons are negative. The nucleus contains protons, so it is positive.",
+    "neutral": "The nucleus contains protons, so it is positive.",
+    "no charge": "The nucleus contains protons, so it is positive."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-43",
+   "star": "S59",
+   "spec": "P7.26",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student explains why fusion needs a high temperature.",
+   "lines": [
+    "Fusion needs a very high temperature.",
+    "At high temperature the nuclei move more slowly.",
+    "So they can get close enough to fuse."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "At high temperature the nuclei move very fast.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "At high temperature the nuclei lose their charge.",
+      "ok": false,
+      "why": "Nuclei stay positive. Speed lets them get close."
+     },
+     {
+      "t": "At high temperature the nuclei start to attract.",
+      "ok": false,
+      "why": "They still repel. Moving fast lets them get close anyway."
+     },
+     {
+      "t": "At high temperature the nuclei get much larger.",
+      "ok": false,
+      "why": "Their size doesn't change. They move faster."
+     }
+    ]
+   },
+   "feedback": "Hot nuclei move very fast, so they can get close despite their electrostatic repulsion.",
+   "key_terms": [
+    "fusion",
+    "kinetic energy"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-44",
+   "star": "S59",
+   "spec": "P7.26",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Nuclei with fewer protons fuse more easily. Why?",
+   "options": [
+    {
+     "t": "They repel each other less.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "They attract each other more.",
+     "ok": false,
+     "why": "Nuclei always repel. Smaller charges mean weaker repulsion."
+    },
+    {
+     "t": "They move more slowly.",
+     "ok": false,
+     "why": "Slower nuclei are less likely to fuse."
+    },
+    {
+     "t": "They have more neutrons.",
+     "ok": false,
+     "why": "It's the charge (protons) that causes the repulsion."
+    }
+   ],
+   "feedback": "Fewer protons means a smaller positive charge, so less electrostatic repulsion to overcome.",
+   "key_terms": [
+    "electrostatic repulsion",
+    "fusion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S59-45",
+   "star": "S59",
+   "spec": "P7.26",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Which of these help nuclei to fuse? Choose all that apply.",
+   "options": [
+    {
+     "t": "A very high temperature",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A very high pressure",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A low temperature",
+     "ok": false,
+     "why": "Slow nuclei can't overcome their repulsion."
+    },
+    {
+     "t": "A low pressure",
+     "ok": false,
+     "why": "Nuclei would rarely meet."
+    },
+    {
+     "t": "Adding control rods",
+     "ok": false,
+     "why": "Control rods absorb neutrons in fission reactors."
+    }
+   ],
+   "feedback": "High temperature (fast nuclei) and high pressure (nuclei close together) both help fusion.",
+   "key_terms": [
+    "fusion",
+    "temperature",
+    "pressure"
+   ],
    "use": [
     "check",
     "fix"
