@@ -160,4 +160,31 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW)show(null)});
 HK.on(render);addEventListener("resize",render);
 }
 </script>
+<script>
+/* Room art planning aid (?zones=1): where the three restorable areas go, and a rough preview of their four states.
+   Stand-in only: the CSS filters fake "shabby" and "gleaming" on today's image; the real states come from Gemini plates. */
+(function(){if(!/[?&]zones=1/.test(location.search))return;
+const Z=[["scope","Telescope and clockwork drive","Maths skills","1076,700 1190,700 1176,520 1118,92 1062,76 1040,104 1112,520"],
+ ["cab","Instrument cabinet and lab bench","Exam and practical skills","1226,470 1344,470 1344,720 1226,720"],
+ ["chart","Chart table","Data and graph skills","250,756 318,634 1060,634 1112,756"]];
+const ST=["Shabby","Mk I tidied","Mk II restored","Mk III gleaming"],F=["grayscale(.75) brightness(.5) contrast(.9) sepia(.35)","grayscale(.45) brightness(.72)","none","brightness(1.15) saturate(1.3) contrast(1.05)"];
+let S={scope:0,cab:1,chart:3};
+const st=document.getElementById("stage");
+st.querySelector('[data-door="plan"]').remove();
+st.insertAdjacentHTML("beforeend",Z.map(([k,n,g,pts])=>`<img class="rm zimg" data-z="${k}" src="img/observatory-room.png" alt="" style="clip-path:polygon(${pts.split(" ").map(p=>p.replace(",","px ")+"px").join(",")})">`).join("")+
+ `<svg class="zsvg" viewBox="0 0 1344 756" width="1344" height="756">${Z.map(([k,n,g,pts])=>`<polygon points="${pts}"/>`).join("")}</svg>`+
+ Z.map(([k,n,g,pts])=>{const P=pts.split(" ").map(p=>p.split(",").map(Number)),x=Math.min(...P.map(p=>p[0])),y=Math.min(...P.map(p=>p[1]));return `<div class="zlab" data-zl="${k}" style="left:${k==="cab"?1226:k==="chart"?1062:x-150}px;top:${k==="chart"?600:y+(k==="scope"?250:0)}px"><b>${n}</b><span>${g}</span><span class="zs"></span></div>`}).join(""));
+document.body.insertAdjacentHTML("beforeend",`<div class="zpan" aria-label="Room state preview"><b>Room states (preview)</b>${Z.map(([k,n])=>`<div><span>${n}</span><div class="ltseg">${ST.map((s,i)=>`<button data-zk="${k}" data-zs="${i}">${["Shabby","I","II","III"][i]}</button>`).join("")}</div></div>`).join("")}</div>`);
+const paint=()=>{Z.forEach(([k])=>{st.querySelector(`[data-z="${k}"]`).style.filter=F[S[k]];st.querySelector(`[data-zl="${k}"] .zs`).textContent=ST[S[k]];
+ document.querySelectorAll(`[data-zk="${k}"]`).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.zs===S[k]))})};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-zk]");if(b){S[b.dataset.zk]=+b.dataset.zs;paint()}});paint()})();
+</script>
+<style>
+.zimg{position:absolute;left:0;top:0;pointer-events:none;transition:filter .4s}
+.zsvg{position:absolute;left:0;top:0;pointer-events:none}.zsvg polygon{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:9 6;opacity:.9}
+.zlab{position:absolute;width:150px;padding:6px 8px;border-radius:8px;background:rgba(10,14,30,.86);color:#fff;font-size:13px;line-height:1.25;pointer-events:none}
+.zlab b{display:block;font-size:13px}.zlab span{display:block;color:#cfd6e6}.zlab .zs{color:#F0E442;font-weight:700}
+.zpan{position:fixed;left:50%;transform:translateX(-30%);top:calc(var(--nav,0px) + 74px);z-index:60;background:rgba(10,14,30,.94);color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;display:grid;gap:8px;width:300px}
+.zpan .ltseg{margin-top:3px}.zpan .ltseg button{min-height:32px;font-size:13px}
+</style>
 </body></html>
