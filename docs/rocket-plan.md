@@ -105,7 +105,7 @@ Each skill needs its own short question bank (to be written from scratch), using
 
 **A visit takes about a minute:** a real image, two or three lines of physics, and one optional question that counts as evidence for the matching Astrophysics star. Then back to revision. It is not a free-roaming side game.
 
-**Also proposed, awaiting John:**
+**Also decided (John, 16 Dec: observatory restoration and the radio dish split agreed):**
 
 - The observatory (Home) starts shabby and restores as skills grow: Maths restores the telescope mount and clockwork drive, Data and graphs the chart table, Exam and practical the instrument cabinet and lab bench (Mk I tidied, Mk II restored, Mk III gleaming). The Home page thread has been warned it may need several room states.
 - Before launch the ground telescope view sharpens a little with skills, ending with adaptive optics (a real laser guide star that cancels air blur).
