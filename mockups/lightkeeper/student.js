@@ -13,7 +13,7 @@
    No real student data, ever. */
 (function(){
 "use strict";
-const Q=location.search,TOP=(()=>{try{return window.top===window}catch(e){return false}})();
+const SRC=document.currentScript&&document.currentScript.src.replace(/[?#].*$/,""),Q=location.search,TOP=(()=>{try{return window.top===window}catch(e){return false}})();
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const getJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 
@@ -134,7 +134,8 @@ if(S&&TOP){
 /* ---- the Demo button and panel (top window only) ---- */
 if(!TOP||window.LK_DEMO_NOBAR)return;
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const HERE=location.pathname.replace(/[^/]*$/,"");
+/* links are relative to this script's folder, so pages in subfolders (topic/...) still work */
+const HERE=(SRC||location.pathname).replace(/[^/]*$/,"");
 const firstOpen=()=>{if(!S)return 1;const p=pick(x=>x.st<2);return p?p[0]:7};
 const unfinished=()=>{if(!S)return 7;for(const t of PRI){if(S.stars[t-1].split("").some(c=>c!=="3"&&c!=="F"))return t}return 3};
 const mapURL=(extra,t)=>`map.html?${S&&API.launched?"":"see=1&"}${extra}#topic-${t}`;
