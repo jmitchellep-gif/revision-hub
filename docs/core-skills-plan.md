@@ -43,9 +43,9 @@ Interpreting (skills 9, 10) opens once 8.3 (read the scale) is passed, alongside
 | | 8.9 Awkward scales (decimals, standard form, false origin) | Mk III |
 | 9 Describing and explaining graphs | 9.1 Read values, interpolate, extrapolate | Mk I |
 | | 9.2 Describe, 1st mark: direction (as x increases, y increases) | Mk I |
-| | 9.3 Describe, 2nd mark: shape (gradient increases, levels off, straight) | Mk II |
-| | 9.4 Describe, 3rd mark: quote values with units, or name the proportion | Mk II |
-| | 9.5 Explain a trend (describe first, then the physics reason, matched to marks) | Mk III |
+| | 9.3 Describe, 2nd mark: shape (linear, non-linear, at a decreasing rate) | Mk II |
+| | 9.4 Describe, 3rd mark: split the graph into parts or quote values; straight but not through origin = linear, not proportional | Mk II |
+| | 9.5 "How does the graph show...?": what the gradient represents, how it changes, what that means; then physics reasons, one idea per mark | Mk III |
 | | 9.6 Conclude from data (quote values, compare, clear yes/no) | Mk II |
 | 10 Gradient and area | 10.1 Gradient of a straight line, with units | Mk I |
 | | 10.2 What a gradient means | Mk I |
@@ -58,8 +58,8 @@ Rungs 9.2-9.5 are marked one mark at a time.
 Exam analysis check (exam-analysis/4PH1-teacher-summary-Dec2026.pdf, 54 papers): Sketch or draw 13.0 marks/Paper 1P, 68% done well
 (unlabelled axes, dots joined instead of smooth curve). Graph or data reading 4.9 marks/Paper 1P (no construction lines,
 one period measured not several, explaining when asked to describe). Describe 75% done well vs Explain 26%.
-Deduce and conclude 4.1 marks/Paper 1P -> rung 9.6. Per-mark structure of describe questions still to check against
-question bank mark schemes.
+Deduce and conclude 4.1 marks/Paper 1P -> rung 9.6. Per-mark pattern checked against the question bank mark schemes (14 describe-the-relationship parts):
+1st mark always direction, 2nd always shape (linear / non-linear / decreasing rate); a 3rd splits the graph or uses data.
 
 ## KS3 rules that change at GCSE
 - Usually read the printed scale; when choosing one, try 1, 2, 5 or 10 per big square and fill over half the grid.
@@ -105,7 +105,6 @@ question bank mark schemes.
 - Spot the error items: line forced through origin (8.5), axes without labels/units (8.2).
 - Skill 13 opens with IV/DV/control (shared with 8.1). Skill 14 adds "say exactly what you do" and "name the instrument" rungs.
 - Skill 11 starts with Describe or explain; skill 12 uses mark-by-mark marking (one idea per mark).
-- Per-mark describe pattern still unchecked (needs October 2026 reports' wording guide).
 
 ## Rocket fit (14 parts kept)
 Maths 1-6 unchanged. Data and graphs: 7 Reading data, 8 Drawing graphs,
