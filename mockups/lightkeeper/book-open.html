@@ -4,67 +4,99 @@
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
 <style>
 body{min-height:100vh;margin:0;background:radial-gradient(ellipse at 50% 30%,#141a3a,var(--bg) 70%);color:var(--ink);font:var(--fs)/1.5 var(--font-body)}
-main{max-width:1200px;margin:0 auto;padding:24px 24px 40px;display:flex;flex-direction:column;align-items:center;gap:22px}
+main{max-width:1200px;margin:0 auto;padding:24px 24px 40px;display:flex;flex-direction:column;align-items:center;gap:20px}
 h1{font:800 1.6rem var(--font-head);margin:0}
 .ob-shelf{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .ob-shelf button{padding:0;min-height:0;background:none;border:2px solid transparent;border-radius:6px;width:54px;height:69px;overflow:hidden}
 .ob-shelf button img{width:100%;height:100%;object-fit:cover;display:block}
 .ob-shelf button[aria-pressed=true]{border-color:var(--acc-gold)}
-.ob-stage{--W:min(34vw,380px);--H:calc(var(--W)*1.2725);width:calc(var(--W)*2);height:calc(var(--H) + 20px);perspective:2400px;display:flex;justify-content:center}
+.ob-stage{--W:min(34vw,380px);--H:calc(var(--W)*1.2725);width:calc(var(--W)*2);height:var(--H);perspective:2400px;display:flex;justify-content:center}
 .ob-book{position:relative;width:var(--W);height:var(--H);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
 .ob-book.ob-open{transform:translateX(calc(var(--W)/2))}
-.ob-page{position:absolute;inset:0;background:var(--open) 100% 0/200% 100% no-repeat;color:var(--paper-ink);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.6)}
-.ob-page .ob-txt{position:absolute;inset:6% 9% 6% 6%;overflow:auto;padding:4% 5% 4% 6%;font:1.02rem/1.62 Georgia,"Times New Roman",serif}
-.ob-page .ob-txt p{margin:0 0 .8em;text-indent:1.4em}.ob-page .ob-txt p:first-of-type{text-indent:0}
-.ob-page .ob-txt p:first-of-type::first-letter{float:left;font-size:3.1em;line-height:.85;padding:.06em .08em 0 0;color:var(--paper-ink)}
-.ob-page .ob-run{font:italic .8rem Georgia,serif;color:var(--paper-mut);text-align:center;margin:0 0 1.4em;letter-spacing:.04em}
-.ob-page .ob-note{font:italic .95rem Georgia,serif;color:var(--paper-mut)}
+.ob-page{position:absolute;inset:0;background:var(--rbg) 100% 0/200% 100% no-repeat;color:var(--paper-ink);box-shadow:0 18px 40px rgba(0,0,0,.6)}
 .ob-cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1);cursor:pointer}
-.ob-book.ob-open .ob-cover{transform:rotateY(-178deg);cursor:default}
-.ob-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:2px 6px 6px 2px;overflow:hidden}
+.ob-book.ob-open .ob-cover{transform:rotateY(-179.5deg);cursor:default}
+.ob-face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
+.ob-front{border-radius:2px 6px 6px 2px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
 .ob-front img{width:100%;height:100%;object-fit:cover;display:block}
-.ob-front{box-shadow:0 18px 40px rgba(0,0,0,.6)}
-.ob-inside{transform:rotateY(180deg);background:var(--open) 0 0/200% 100% no-repeat}
-.ob-inside .ob-end{position:absolute;inset:4% 4% 4% 6%;display:flex;align-items:center;justify-content:center}
-.ob-plate{width:64%;padding:7% 6%;border:1.5px solid var(--paper-mut);outline:1px solid var(--paper-mut);outline-offset:4px;text-align:center;color:var(--paper-ink);font-family:Georgia,serif}
-.ob-plate .ob-k{font:italic .78rem Georgia,serif;color:var(--paper-mut);letter-spacing:.06em}
-.ob-plate .ob-t{font-size:1.25rem;line-height:1.25;margin:.5em 0 .3em}
-.ob-plate .ob-a{font-size:.95rem}
-.ob-plate .ob-w{font:italic .82rem Georgia,serif;color:var(--paper-mut);margin-top:.8em}
+.ob-inside{transform:rotateY(180deg);background:var(--lbg) 0 0/200% 100% no-repeat}
+/* text windows on each page */
+.ob-win{position:absolute;overflow:hidden;color:var(--paper-ink);transition:opacity .18s}
+.ob-win.r{top:8.5%;bottom:8%;left:8%;right:11%;transform:var(--rtilt)}
+.ob-win.l{top:8.5%;bottom:8%;left:11%;right:8%;transform:var(--ltilt)}
+.ob-head{position:absolute;top:4.2%;left:0;right:0;text-align:center;font:italic .78rem Georgia,serif;letter-spacing:.06em;color:var(--paper-mut)}
+.ob-head.r{left:8%;right:11%;transform:var(--rtilt)}.ob-head.l{left:11%;right:8%;transform:var(--ltilt)}
+.ob-strip{position:absolute;top:0;left:0;height:100%;width:var(--pw);column-width:var(--pw);column-gap:var(--gap);column-fill:auto;font:16px/1.55 Georgia,"Times New Roman",serif;hyphens:auto;text-align:justify}
+.ob-strip p{margin:0;text-indent:1.4em}
+.ob-strip p.first{text-indent:0}
+.ob-strip p.first::first-letter{float:left;font-size:3.05em;line-height:.85;padding:.05em .08em 0 0}
+.ob-strip .note{font-style:italic;color:var(--paper-mut);text-indent:0;margin-top:.8em;text-align:left}
+.ob-strip .chap{text-align:center;text-indent:0;margin:22% 0 1.4em;font-size:1.15em;letter-spacing:.12em;font-variant:small-caps}
+.ob-strip .end{text-align:center;text-indent:0;margin-top:1em;color:var(--paper-mut);letter-spacing:.3em}
+.ob-plate{position:absolute;left:18%;right:16%;top:34%;padding:7% 6%;border:1.5px solid var(--paper-mut);outline:1px solid var(--paper-mut);outline-offset:4px;text-align:center;color:var(--paper-ink);font-family:Georgia,serif}
+.ob-plate .k{font:italic .78rem Georgia,serif;color:var(--paper-mut);letter-spacing:.06em}
+.ob-plate .t{font-size:1.25rem;line-height:1.25;margin:.5em 0 .3em}
+.ob-plate .w{font:italic .82rem Georgia,serif;color:var(--paper-mut);margin-top:.8em}
 .ob-ctrl{display:flex;gap:12px;align-items:center;min-height:var(--tap)}
-@media (prefers-reduced-motion:reduce){.ob-book,.ob-cover{transition:none}}
+.ob-ctrl .pg{min-width:7em;text-align:center;color:var(--dim)}
+.hide{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.ob-book,.ob-cover,.ob-win{transition:none}}
 </style></head><body><main>
 <h1 id="h">Open a reward book</h1>
 <div class="ob-shelf" id="shelf" role="group" aria-label="Choose a book"></div>
-<div class="ob-stage"><div class="ob-book" id="book"></div></div>
+<div class="ob-stage" id="stage"><div class="ob-book" id="book"></div></div>
 <div class="ob-ctrl" id="ctrl"></div>
-<p class="small mut" style="max-width:62ch;text-align:center">Mock-up. The open pages are one ChatGPT image, recoloured in code to each book's cloth. In-copyright extracts are not stored in this public repository, so those books show where the extract goes; the sample (The War of the Worlds, public domain) shows a full page.</p>
+<p class="small mut" style="max-width:64ch;text-align:center">Mock-up. Opening scenes start on the first page; every other extract opens in the middle of the book at the ribbon. Page images are ChatGPT photos, recoloured in code to each book's cloth. In-copyright extracts are not stored in this public repository, so those books show where the extract goes; the sample (The War of the Worlds, public domain) shows full pages.</p>
 </main>
 <script src="books.js"></script>
 <script>
 const SAMPLE={t:"The War of the Worlds",a:"H.G. Wells",cover:"war-of-the-worlds.png",where:"Book 1, Chapter 5, “The Heat-Ray”",url:"https://www.gutenberg.org/ebooks/36",sample:true,text:"Suddenly there was a flash of light, and a quantity of luminous greenish smoke came out of the pit in three distinct puffs, which drove up, one after the other, straight into the still air.\n\nThis smoke (or flame, perhaps, would be the better word for it) was so bright that the deep blue sky overhead and the hazy stretches of brown common towards Chertsey, set with black pine trees, seemed to darken abruptly as these puffs arose, and to remain the darker after their dispersal. At the same time a faint hissing sound became audible.\n\nBeyond the pit stood the little wedge of people with the white flag at its apex, arrested by these phenomena, a little knot of small vertical black shapes upon the black ground. As the green smoke arose, their faces flashed out pallid green, and faded again as it vanished. Then slowly the hissing passed into a humming, into a long, loud, droning noise. Slowly a humped shape rose out of the pit, and the ghost of a beam of light seemed to flicker out from it.\n\nForthwith flashes of actual flame, a bright glare leaping from one to another, sprang from the scattered group of men. It was as if some invisible jet impinged upon them and flashed into white flame. It was as if each man were suddenly and momentarily turned to fire.\n\nThen, by the light of their own destruction, I saw them staggering and falling, and their supporters turning to run.\n\nI stood staring, not as yet realising that this was death leaping from man to man in that little distant crowd. All I felt was that it was something very strange. An almost noiseless and blinding flash of light, and a man fell headlong and lay still; and as the unseen shaft of heat passed over them, pine trees burst into fire, and every dry furze bush became with one dull thud a mass of flames. And far away towards Knaphill I saw the flashes of trees and hedges and wooden buildings suddenly set alight.\n\nIt was sweeping round swiftly and steadily, this flaming death, this invisible, inevitable sword of heat. I perceived it coming towards me by the flashing bushes it touched, and was too astounded and stupefied to stir. I heard the crackle of fire in the sand-pits and the sudden squeal of a horse that was as suddenly stilled. Then it was as if an invisible yet intensely heated finger were drawn through the heather between me and the Martians, and all along a curving line beyond the sand-pits the dark ground smoked and crackled. Something fell with a crash far away to the left where the road from Woking station opens out on the common. Forth-with the hissing and humming ceased, and the black, dome-like object sank slowly out of sight into the pit.\n\nAll this had happened with such swiftness that I had stood motionless, dumbfounded and dazzled by the flashes of light. Had that death swept through a full circle, it must inevitably have slain me in my surprise. But it passed and spared me, and left the night about me suddenly dark and unfamiliar."};
 const LIST=[...BOOKS,SAMPLE];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let cur=LIST.length-1;
+let cur=LIST.length-1,open=false,sp=0,N=1;
+const isOpening=bk=>/opening|^Chapter 1, Sol/i.test(bk.where)||bk.opening;
+function body(bk){const ps=bk.text?bk.text.split(/\n\n+/):[bk.from+" …"];
+ let h=ps.map((p,i)=>'<p'+(i?'':' class="first"')+'>'+esc(p)+'</p>').join("");
+ if(!bk.text)h+='<p class="note">The full extract goes here, from “'+esc(bk.from)+'” to “'+esc(bk.to)+'”</p>';
+ return h+'<p class="end">⁂</p>'}
+/* page slots: opening book = [plate, p0], [p1,p2], ...; mid book = [p0,p1], [p2,p3], ... */
+function slots(k,bk){if(isOpening(bk)){if(k===0)return[null,0];return[2*k-1,2*k]}return[2*k,2*k+1]}
 function draw(){const bk=LIST[cur],src="img/books/"+bk.cover,n=bk.sample?"Sample from the reserve shelf":"Book "+(cur+1)+" of 8";
- const body=bk.text?bk.text.split(/\n\n+/).map(p=>"<p>"+esc(p)+"</p>").join(""):
-  '<p>'+esc(bk.from)+' …</p><p class="ob-note">The full extract goes here, from “'+esc(bk.from)+'” to “'+esc(bk.to)+'”.</p>';
- const B=document.getElementById("book");B.className="ob-book";B.style.setProperty("--open","url('img/books/open/"+bk.cover+"')");
- B.innerHTML='<div class="ob-page"><div class="ob-txt" tabindex="0" aria-label="Extract"><div class="ob-run">'+esc(bk.where)+'</div>'+body+'</div></div>'+
+ const B=document.getElementById("book");B.className="ob-book";open=false;sp=0;
+ B.style.setProperty("--open","url('img/books/open/"+bk.cover+"')");B.style.setProperty("--mid","url('img/books/mid/"+bk.cover+"')");
+ const strip='<div class="ob-strip">'+body(bk)+'</div>';
+ B.innerHTML='<div class="ob-page"><div class="ob-head r" id="hr"></div><div class="ob-win r" id="wr">'+strip+'</div></div>'+
   '<div class="ob-cover" id="cv" role="button" tabindex="0" aria-label="Open '+esc(bk.t)+'"><div class="ob-face ob-front"><img src="'+src+'" alt="'+esc(bk.t)+': cloth cover"></div>'+
-  '<div class="ob-face ob-inside"><div class="ob-end"><div class="ob-plate"><div class="ob-k">Lightkeeper Library</div><div class="ob-t">'+esc(bk.t)+'</div><div class="ob-a">'+esc(bk.a)+'</div><div class="ob-w">'+n+'</div></div></div></div></div>';
+  '<div class="ob-face ob-inside"><div class="ob-plate" id="plate"><div class="k">Lightkeeper Library</div><div class="t">'+esc(bk.t)+'</div><div>'+esc(bk.a)+'</div><div class="w">'+n+'</div></div>'+
+  '<div class="ob-head l" id="hl"></div><div class="ob-win l" id="wl">'+strip+'</div></div></div>';
  document.getElementById("h").textContent=bk.t;
  document.querySelectorAll("#shelf button").forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
- const cv=document.getElementById("cv");cv.onclick=()=>setOpen(true);cv.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setOpen(true)}};
- ctrl(false)}
-function ctrl(open){const bk=LIST[cur],C=document.getElementById("ctrl");
- C.innerHTML=open?'<button id="cl">Close the book</button><button class="quiet" id="rd">'+(bk.url?"Read it free":"Borrow it")+'</button>':'<button class="main" id="op">Open the book</button>';
- if(open){document.getElementById("cl").onclick=()=>setOpen(false);document.getElementById("rd").onclick=()=>{if(bk.url)window.open(bk.url,"_blank","noopener")}}
- else document.getElementById("op").onclick=()=>setOpen(true)}
-function setOpen(o){const B=document.getElementById("book");B.classList.toggle("ob-open",o);ctrl(o);
- if(o)setTimeout(()=>{const t=document.querySelector(".ob-page .ob-txt");if(t)t.focus({preventScroll:true})},600)}
+ const cv=document.getElementById("cv");cv.onclick=()=>{if(!open)setOpen(true)};cv.onkeydown=e=>{if(!open&&(e.key==="Enter"||e.key===" ")){e.preventDefault();setOpen(true)}};
+ layout();show();ctrl()}
+function layout(){const w=document.getElementById("wr"),pw=w.clientWidth,gap=60;
+ document.querySelectorAll(".ob-strip").forEach(s=>{s.style.setProperty("--pw",pw+"px");s.style.setProperty("--gap",gap+"px")});
+ const s=w.querySelector(".ob-strip");const cols=Math.max(1,Math.round((s.scrollWidth+gap)/(pw+gap)));
+ const bk=LIST[cur];N=isOpening(bk)?1+Math.ceil((cols-1)/2):Math.ceil(cols/2)}
+function place(win,idx){const s=win.querySelector(".ob-strip");if(idx==null){win.classList.add("hide");return}
+ win.classList.remove("hide");const pw=parseFloat(s.style.getPropertyValue("--pw")),gap=60;s.style.transform="translateX("+(-idx*(pw+gap))+"px)"}
+function show(){const bk=LIST[cur],[l,r]=slots(sp,bk),B=document.getElementById("book"),first=isOpening(bk)&&sp===0;
+ B.style.setProperty("--lbg",first?"var(--open)":"var(--mid)");B.style.setProperty("--rbg",first?"var(--open)":"var(--mid)");
+ B.style.setProperty("--ltilt",first?"none":"var(--midl)");B.style.setProperty("--rtilt",first?"none":"var(--midr)");
+ document.getElementById("plate").classList.toggle("hide",!first);
+ place(document.getElementById("wl"),l);place(document.getElementById("wr"),r);
+ document.getElementById("hl").textContent=first?"":bk.t;document.getElementById("hr").textContent=bk.where}
+function turn(d){const k=sp+d;if(k<0||k>=N)return;const ws=document.querySelectorAll(".ob-win");ws.forEach(w=>w.style.opacity=0);
+ setTimeout(()=>{sp=k;show();ws.forEach(w=>w.style.opacity=1);ctrl()},180)}
+function ctrl(){const bk=LIST[cur],C=document.getElementById("ctrl");
+ if(!open){C.innerHTML='<button class="main" id="op">Open the book</button>';document.getElementById("op").onclick=()=>setOpen(true);return}
+ C.innerHTML='<button id="cl">Close the book</button><button class="quiet" id="pv" '+(sp?'':'disabled')+' aria-label="Previous pages">←</button><span class="pg">Pages '+(sp+1)+' of '+N+'</span><button class="quiet" id="nx" '+(sp<N-1?'':'disabled')+' aria-label="Next pages">→</button><button class="quiet" id="rd">'+(bk.url?"Read it free":"Borrow it")+'</button>';
+ document.getElementById("cl").onclick=()=>setOpen(false);document.getElementById("pv").onclick=()=>turn(-1);document.getElementById("nx").onclick=()=>turn(1);
+ document.getElementById("rd").onclick=()=>{if(bk.url)window.open(bk.url,"_blank","noopener")}}
+function setOpen(o){open=o;if(!o){sp=0;show()}document.getElementById("book").classList.toggle("ob-open",o);ctrl()}
 document.getElementById("shelf").innerHTML=LIST.map((b,i)=>'<button title="'+esc(b.t)+'" aria-label="'+esc(b.t)+'" data-i="'+i+'"><img src="img/books/'+b.cover+'" alt=""></button>').join("");
 document.querySelectorAll("#shelf button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false);if(open&&e.key==="ArrowRight")turn(1);if(open&&e.key==="ArrowLeft")turn(-1)});
+addEventListener("resize",()=>{layout();show();ctrl()});
+document.fonts.ready.then(()=>{layout();show();ctrl()});
 draw();
 </script></body></html>
