@@ -1328,37 +1328,37 @@
    "type": "multi",
    "pick": 2,
    "level": 2,
-   "stem": "The nuclei are shown with letters instead of element symbols. Choose the two that are isotopes of the same element.",
+   "stem": "Every nucleus is shown as X instead of its element symbol. Choose the two that are isotopes of the same element.",
    "options": [
     {
-     "t": "[[35|17|Q]]",
+     "t": "[[35|17|X]]",
      "ok": true,
      "why": ""
     },
     {
-     "t": "[[37|17|R]]",
+     "t": "[[37|17|X]]",
      "ok": true,
      "why": ""
     },
     {
-     "t": "[[40|18|S]]",
+     "t": "[[40|18|X]]",
      "ok": false,
-     "why": "S and T have the same mass number, but different numbers of protons: different elements."
+     "why": "It shares its mass number (40) with another nucleus here, but they have different numbers of protons: different elements."
     },
     {
-     "t": "[[40|19|T]]",
+     "t": "[[40|19|X]]",
      "ok": false,
-     "why": "S and T have the same mass number, but different numbers of protons: different elements."
+     "why": "It shares its mass number (40) with another nucleus here, but they have different numbers of protons: different elements."
     },
     {
-     "t": "[[14|6|V]]",
+     "t": "[[14|6|X]]",
      "ok": false,
-     "why": "V and W have the same number of neutrons (8), but different numbers of protons: different elements."
+     "why": "It has the same number of neutrons (8) as another nucleus here, but a different number of protons: a different element."
     },
     {
-     "t": "[[16|8|W]]",
+     "t": "[[16|8|X]]",
      "ok": false,
-     "why": "V and W have the same number of neutrons (8), but different numbers of protons: different elements."
+     "why": "It has the same number of neutrons (8) as another nucleus here, but a different number of protons: a different element."
     }
    ],
    "feedback": "Isotopes share the bottom number (atomic number). A matching top number does not make isotopes.",
@@ -1843,25 +1843,25 @@
    "spec": "P7.3",
    "type": "mcq",
    "level": 3,
-   "stem": "Nucleus [[{A}|{Z}|Q]] is shown with a letter instead of its element symbol. Which nucleus is an isotope of Q?",
+   "stem": "Every nucleus here is shown as X instead of its element symbol. Which nucleus is an isotope of [[{A}|{Z}|X]]?",
    "options": [
     {
-     "t": "[[{Ai}|{Z}|R]]",
+     "t": "[[{Ai}|{Z}|X]]",
      "ok": true,
      "why": ""
     },
     {
-     "t": "[[{A}|{Zm}|S]]",
+     "t": "[[{A}|{Zm}|X]]",
      "ok": false,
      "why": "Same mass number, but a different number of protons: a different element."
     },
     {
-     "t": "[[{A1}|{Z1}|T]]",
+     "t": "[[{A1}|{Z1}|X]]",
      "ok": false,
-     "why": "Same number of neutrons as Q, but a different number of protons."
+     "why": "Same number of neutrons, but a different number of protons."
     },
     {
-     "t": "[[{Am}|{Z2}|W]]",
+     "t": "[[{Am}|{Z2}|X]]",
      "ok": false,
      "why": "Different number of protons, so a different element."
     }

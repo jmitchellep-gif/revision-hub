@@ -203,12 +203,12 @@ add(id="S51-12", star=S, spec="P7.3", type="mcq", level=1,
     key_terms=["isotope", "proton", "neutron"])
 
 add(id="S51-13", star=S, spec="P7.3", type="multi", pick=2, level=2,
-    stem="The nuclei are shown with letters instead of element symbols. Choose the two that are isotopes of the same element.",
-    options=[o("[[35|17|Q]]", True), o("[[37|17|R]]", True),
-             o("[[40|18|S]]", why="S and T have the same mass number, but different numbers of protons: different elements."),
-             o("[[40|19|T]]", why="S and T have the same mass number, but different numbers of protons: different elements."),
-             o("[[14|6|V]]", why="V and W have the same number of neutrons (8), but different numbers of protons: different elements."),
-             o("[[16|8|W]]", why="V and W have the same number of neutrons (8), but different numbers of protons: different elements.")],
+    stem="Every nucleus is shown as X instead of its element symbol. Choose the two that are isotopes of the same element.",
+    options=[o("[[35|17|X]]", True), o("[[37|17|X]]", True),
+             o("[[40|18|X]]", why="It shares its mass number (40) with another nucleus here, but they have different numbers of protons: different elements."),
+             o("[[40|19|X]]", why="It shares its mass number (40) with another nucleus here, but they have different numbers of protons: different elements."),
+             o("[[14|6|X]]", why="It has the same number of neutrons (8) as another nucleus here, but a different number of protons: a different element."),
+             o("[[16|8|X]]", why="It has the same number of neutrons (8) as another nucleus here, but a different number of protons: a different element.")],
     feedback="Isotopes share the bottom number (atomic number). A matching top number does not make isotopes.",
     key_terms=["isotope", "atomic number"])
 
@@ -269,14 +269,14 @@ add(id="S51-19", star=S, spec="P7.3", type="twotier", level=2,
     feedback="Same atomic number (92) = same element. Different mass numbers = different numbers of neutrons. So they are isotopes.",
     key_terms=["isotope", "atomic number"])
 
-# Letters hide the element, so students must use the numbers, not the symbol.
+# X hides the element (John, 16 Dec), so students must use the numbers, not the symbol.
 ISOV = [(14, 6), (35, 17), (56, 26), (131, 53), (40, 19), (24, 12)]
 add(id="S51-20", star=S, spec="P7.3", type="mcq", level=3,
-    stem="Nucleus [[{A}|{Z}|Q]] is shown with a letter instead of its element symbol. Which nucleus is an isotope of Q?",
-    options=[o("[[{Ai}|{Z}|R]]", True),
-             o("[[{A}|{Zm}|S]]", why="Same mass number, but a different number of protons: a different element."),
-             o("[[{A1}|{Z1}|T]]", why="Same number of neutrons as Q, but a different number of protons."),
-             o("[[{Am}|{Z2}|W]]", why="Different number of protons, so a different element.")],
+    stem="Every nucleus here is shown as X instead of its element symbol. Which nucleus is an isotope of [[{A}|{Z}|X]]?",
+    options=[o("[[{Ai}|{Z}|X]]", True),
+             o("[[{A}|{Zm}|X]]", why="Same mass number, but a different number of protons: a different element."),
+             o("[[{A1}|{Z1}|X]]", why="Same number of neutrons, but a different number of protons."),
+             o("[[{Am}|{Z2}|X]]", why="Different number of protons, so a different element.")],
     variants=[{"A": a, "Z": z, "Ai": a + 2, "Z1": z + 1, "A1": a + 1, "Am": a - 2, "Zm": z - 1, "Z2": z + 2} for a, z in ISOV],
     feedback="An isotope has the same bottom number (atomic number) and a different top number.",
     key_terms=["isotope", "atomic number", "mass number"])
