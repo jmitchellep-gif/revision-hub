@@ -93,6 +93,20 @@ Totals: **50 Mk I** (up from 42), 34 Mk II, 22 Mk III.
 | 12 Extended answers | 12.1 One idea per mark; 12.2 Link the steps (so, because); **12.3 Compare properly (both things)** | 12.4 Don't repeat the question; 12.5 Common confusions | 12.6 Plan a 6-mark answer; 12.7 Mark it like an examiner |
 | 15 Precise language | 15.1 Increase/decrease frame; 15.2 Name the quantity; 15.3 Comparison words with both things named; **15.5 Word pairs (weight/gravity, nucleus/atom, mass/weight...)** | 15.4 Rate words; 15.6 Phrases that earn marks | 15.7 Replace the vague word; 15.8 Rewrite a whole answer precisely |
 
+## Long answers (4 to 6 marks)
+
+John's routine (16 Dec) replaces the usual Do it step in the long-answer rungs: 12.6 Plan a 6-mark answer, 12.7 Mark it like an examiner, 11.7 Deduce, discuss, evaluate and design, 13.8 Plan a named practical, and 15.8 Rewrite a whole answer precisely. Shorter S4 rungs (2 or 3 marks) use the same steps in miniature: answer, tick against the scheme, fix.
+
+1. **Revise.** A short revision card on the physics the question needs: key ideas and key words.
+2. **First answer.** A real 4PH1 question; the answer is saved, not scored, to compare later.
+3. **Mark scheme.** One marking point at a time, with key words and accepted/rejected wording.
+4. **Mark the exemplars.** Three answers we write from real examiner-named errors (weak, middle, strong); the student marks each, then sees the examiner's mark and any point ticked wrongly.
+5. **Rewrite and self-mark.** Rewrite, mark it, submit the score; first and final answers side by side.
+
+**Shared with the exam question hub.** Steps 3-5 use the hub's marking screen (tick per point, one Guided on/off toggle). Step 4 is the hub's "Mark like an examiner"; exemplars written once, used in both. Self-marks feed the hub's honesty check and 1-in-10 teacher moderation. Real past-paper parts, so a finished rung also counts as an exam-hub attempt (can refresh an already-lit content star).
+
+**When the rung counts as done (proposed, John to choose).** Exemplar marking within 1 mark of the examiner on at least 2 of 3, and own rewrite at least 4 out of 6 (or 3 out of 4). If exemplar marking is out by more than 1, the self-mark is still recorded, the student sees where their marking differed, and the answer goes to the teacher for moderation.
+
 ## How every rung works
 
 Each rung takes 5 to 10 minutes and follows the same five steps, so students learn the routine once.
