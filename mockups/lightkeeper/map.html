@@ -205,6 +205,7 @@ function draw(now){
 /* --- the moment an arm (or the whole galaxy) is finished (John, 16 Dec): versions to compare. Played once, never with reduced motion.
    "flare": the arm's stars twinkle hard, the whole galaxy dims, then surges back past full brightness and settles into its colours.
    "wave": the galaxy dims; light spreads out through the arm from the core, with a ragged bright edge, lighting each star as it passes, then the arm glows and settles.
+   "waveflare": wave, then the galaxy dims down and the arm flares (John's blend, 17 Dec).
    "ignite": the galaxy dims; the arm's stars burst into light one by one from the core outwards, then the whole galaxy pulses and settles.
    Whole galaxy: "arms" lights the arms one at a time round the spiral, each spreading from the core to its tip;
    "core": the core, dim until now, ignites and the light sweeps out over the arms. --- */
@@ -220,7 +221,7 @@ function spread(i,front){const {HW,HH,hl,prog,noi,al}=AM;if(SPM.width!==HW){SPM.
  SPM.getContext("2d").putImageData(SPD,0,0);const g=SPT.getContext("2d");g.clearRect(0,0,HW,HH);g.globalCompositeOperation="source-over";try{g.filter="blur(3px)"}catch(e){}g.drawImage(SPM,0,0);g.filter="none";g.globalCompositeOperation="source-in";g.drawImage(flareOf(i),0,0,HW,HH);g.globalCompositeOperation="source-over";return SPT}
 /* arms in order round the spiral (by where each leaves the core), starting from arm 1 */
 let SPIRAL=null;const spiralOrder=()=>{const a0=TOP.map(T=>{const [x,y]=at(T.arm,0);return Math.atan2(y-CORE[1],x-CORE[0])});return TOP.map((T,i)=>i).sort((p,q)=>((a0[p]-a0[0]+20*Math.PI)%(2*Math.PI))-((a0[q]-a0[0]+20*Math.PI)%(2*Math.PI)))};
-const ALLV=new Set(["arms","core"]);
+const ALLV=new Set(["arms","armsflare","core"]);
 function celebrate(v,arm){if(RM||ready<2)return;CEL={v,all:ALLV.has(v),arm:Math.max(0,Math.min(7,arm|0)),t0:performance.now(),rung:{}};if(!SPIRAL)SPIRAL=spiralOrder();if(CEL.all)TOP.forEach((T,i)=>flareOf(i));else flareOf(CEL.arm);dirty=1}
 const ramp=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
 /* ?celt=ms freezes the moment at that time (for checking frames) */
@@ -231,6 +232,11 @@ function celState(now){if(!CEL)return null;const t=CELT!=null?+CELT:now-CEL.t0,T
  if(CEL.v==="wave"){if(stop(5400))return null;const A=T.arm,front=ramp(t,500,2900)*1.08;
   return{tw:.35*(1-ramp(t,3200,5400)),dim:.5*ramp(t,0,500)*(1-ramp(t,2900,3600)),flares:[{i:CEL.arm,a:t<2900?1:1-ramp(t,3100,5200),front:t<2900?front:null}],
    lit:n=>{const tt=t-(500+2400*n.d/A.len);if(tt<0)return -1;ring(n);return tt}}}
+ /* one arm, "waveflare" (John, 17 Dec): the wave spreads out through the arm, the galaxy dims down while the stars twinkle hard, then the arm flares and settles */
+ if(CEL.v==="waveflare"){if(stop(7000))return null;const A=T.arm,front=ramp(t,500,2900)*1.08,d0=3100,d1=3700,f1=4050;
+  return{tw:t<d0?.3:.55*(1-ramp(t,f1+1200,7000)),dim:.5*ramp(t,0,500)*(1-ramp(t,2900,3300))+.6*ramp(t,d0,d1)*(1-ramp(t,d1,f1)),surge:.35*ramp(t,d1,f1)*(1-ramp(t,f1+200,6400)),
+   flares:[{i:CEL.arm,a:t<d0?1:t<d1?1-ramp(t,d0,d1)*.85:.15+.95*ramp(t,d1,f1)*(1-ramp(t,f1+300,6600)),front:t<2900?front:null}],
+   lit:n=>{const tt=t-(500+2400*n.d/A.len);if(tt<0)return -1;ring(n);return tt}}}
  if(CEL.v==="ignite"){const gap=230,last=500+gap*(ns.length-1),end=last+4200;if(stop(end))return null;
   return{tw:.4*(1-ramp(t,last+1500,end)),dim:.55*ramp(t,0,500)*(1-ramp(t,last+300,last+700)),surge:.35*ramp(t,last+300,last+650)*(1-ramp(t,last+800,last+3600)),flares:[{i:CEL.arm,a:1.1*ramp(t,last+300,last+650)*(1-ramp(t,last+800,last+3800))}],
    lit:n=>{const tt=t-(500+gap*n.j);if(tt<0)return -1;ring(n);return tt}}}
@@ -239,6 +245,12 @@ function celState(now){if(!CEL)return null;const t=CELT!=null?+CELT:now-CEL.t0,T
   const fl=[];TOP.forEach((T,i)=>{const o=s0+per*SPIRAL.indexOf(i),u=ramp(t,o,o+run);if(u<=0)return;fl.push({i,a:u<1?1:1-ramp(t,last+300,end),front:u<1?(1-(1-u)**1.8)*1.08:null})});
   return{tw:.3*(1-ramp(t,last,end)),dim:.55*ramp(t,0,400)*(1-ramp(t,last,last+500)),surge:.3*ramp(t,last,last+300)*(1-ramp(t,last+400,end)),flares:fl,
    lit:(n,i)=>{const tt=t-(s0+per*SPIRAL.indexOf(i)+run*(1-Math.pow(1-Math.min(1,n.d/TOP[i].arm.len/1.08),1/1.8)));if(tt<0)return -1;ring(n);return tt}}}
+ /* whole galaxy, "armsflare" (John, 17 Dec): the arms start their waves one after another round the spiral but all reach their tips together;
+    then the galaxy dims down while the stars twinkle hard, and every arm flares at once and settles */
+ if(CEL.v==="armsflare"){const per=170,s0=400,E=2900,d0=3100,d1=3700,f1=4050,end=7200;if(stop(end))return null;
+  const fl=TOP.map((T,i)=>{const o=s0+per*SPIRAL.indexOf(i),u=ramp(t,o,E);if(u<=0)return null;return{i,a:t<d0?1:t<d1?1-ramp(t,d0,d1)*.85:.15+.85*ramp(t,d1,f1)*(1-ramp(t,f1+300,6800)),front:u<1?(1-(1-u)**1.8)*1.08:null}}).filter(Boolean);
+  return{tw:t<d0?.3:.5*(1-ramp(t,f1+1200,end)),dim:.55*ramp(t,0,400)*(1-ramp(t,E,E+400))+.6*ramp(t,d0,d1)*(1-ramp(t,d1,f1)),surge:.35*ramp(t,d1,f1)*(1-ramp(t,f1+200,6600)),flares:fl,
+   lit:(n,i)=>{const o=s0+per*SPIRAL.indexOf(i),tt=t-(o+(E-o)*(1-Math.pow(1-Math.min(1,n.d/TOP[i].arm.len/1.08),1/1.8)));if(tt<0)return -1;ring(n);return tt}}}
  /* whole galaxy, "core": the galaxy dims, light gathers at the dim core, then it ignites in a burst that sweeps out over the arms and settles */
  if(CEL.v==="core"){const ig=2200,end=ig+4000;if(stop(end))return null;
   return{tw:.35*ramp(t,ig,ig+200)*(1-ramp(t,ig+1500,end)),dim:.55*ramp(t,0,500)*(1-ramp(t,ig,ig+500)),surge:.45*ramp(t,ig+100,ig+500)*(1-ramp(t,ig+700,end)),
