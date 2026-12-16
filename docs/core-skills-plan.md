@@ -42,14 +42,21 @@ Interpreting (skills 9, 10) opens once 8.3 (read the scale) is passed, alongside
 | | 9.2 Describe, 1st mark: direction (as x increases, y increases) | Mk I |
 | | 9.3 Describe, 2nd mark: shape (gradient increases, levels off, straight) | Mk II |
 | | 9.4 Describe, 3rd mark: quote values with units, or name the proportion | Mk II |
-| | 9.5 Explain a trend (physics reason, matched to marks) | Mk III |
+| | 9.5 Explain a trend (describe first, then the physics reason, matched to marks) | Mk III |
+| | 9.6 Conclude from data (quote values, compare, clear yes/no) | Mk II |
 | 10 Gradient and area | 10.1 Gradient of a straight line, with units | Mk I |
 | | 10.2 What a gradient means | Mk I |
 | | 10.3 Area under a graph (shapes) | Mk II |
 | | 10.4 Tangent to a curve | Mk III |
 | | 10.5 Counting squares | Mk III |
 
-Rungs 9.2-9.5 are marked one mark at a time. Mark ladder is a draft until checked against the exam analysis.
+Rungs 9.2-9.5 are marked one mark at a time.
+
+Exam analysis check (exam-analysis/4PH1-teacher-summary-Dec2026.pdf, 54 papers): Sketch or draw 13.0 marks/Paper 1P, 68% done well
+(unlabelled axes, dots joined instead of smooth curve). Graph or data reading 4.9 marks/Paper 1P (no construction lines,
+one period measured not several, explaining when asked to describe). Describe 75% done well vs Explain 26%.
+Deduce and conclude 4.1 marks/Paper 1P -> rung 9.6. Per-mark structure of describe questions still to check against
+question bank mark schemes.
 
 ## KS3 rules that change at GCSE
 - Usually read the printed scale; when choosing one, try 1, 2, 5 or 10 per big square and fill over half the grid.
