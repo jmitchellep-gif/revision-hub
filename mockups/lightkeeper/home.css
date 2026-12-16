@@ -158,3 +158,38 @@ svg text{font-family:var(--font-body)}
 .places.rich .pa.room{position:absolute;inset:0;width:auto;height:auto;margin:0}
 .places.rich .pi{position:relative;right:auto;top:auto;height:48px;display:grid;place-items:center}
 .places.rich a:hover{transform:translateY(-2px);border-color:var(--edge2)}}
+/* shared tools drawer (tools.js) */
+.drawer.lt{width:min(560px,100%);z-index:70;top:var(--nav)}
+.ltbody{padding:14px 18px;display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}
+.ltseg{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--edge)}
+.ltseg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:var(--mut);font:800 13.5px var(--font-head);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ltseg button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.ltseg button[aria-selected=true],.ltseg button[aria-pressed=true]{background:var(--sel);color:#fff}
+.ltseg.main button{min-height:46px;font-size:15px}
+.lttopics{display:flex;flex-wrap:wrap;gap:5px}
+.lttopics button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border-radius:99px;border:1px solid var(--edge);background:none;color:var(--ink);font-size:13px;font-weight:700;cursor:pointer}
+.lttopics button i{width:9px;height:9px;border-radius:50%}
+.lttopics button[aria-pressed=true]{background:var(--sel);border-color:var(--sel-edge)}
+.ltundo{display:flex;align-items:center;gap:10px}.ltundo .cap{flex:1}.ltundo .btn{min-height:36px}
+.ltlist{flex:1;min-height:0;overflow:auto;padding-right:4px}
+.ltstar{border-top:1px solid var(--edge);padding:6px 0}
+.lth{display:flex;align-items:center;gap:8px}
+.ltname{flex:1;min-width:0;display:grid;grid-template-columns:16px minmax(0,1fr);gap:0 6px;align-items:center;text-align:left;border:0;background:none;color:var(--ink);cursor:pointer;padding:4px 0;font:inherit}
+.ltname svg{transition:transform .15s;color:var(--mut)}.ltname[aria-expanded=true] svg{transform:rotate(90deg)}
+.ltname b{font-size:14.5px}.ltname .cap{grid-column:2}
+.ltpts{list-style:none;margin:4px 0 4px 22px;padding:0;display:flex;flex-direction:column;gap:4px}
+.ltpts.flat{margin-left:0}
+.ltpts li{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px;padding:5px 0;border-top:1px dashed var(--edge)}
+.ltpts .pid{font-size:12px;color:var(--mut);font-weight:700}
+.rpick{display:inline-flex;gap:3px;flex:none}
+.rpick button{min-height:32px;padding:0 8px;border-radius:8px;border:1px solid var(--edge2);background:none;color:var(--mut);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.rpick button:hover{color:var(--ink)}
+.rpick button.r-r[aria-checked=true]{background:var(--conf-r);border-color:var(--conf-r);color:#2a0a05}
+.rpick button.r-a[aria-checked=true]{background:var(--conf-a);border-color:var(--conf-a);color:#2a1a00}
+.rpick button.r-g[aria-checked=true]{background:var(--conf-g);border-color:var(--conf-g);color:#05220f}
+/* tool rail inside tasks: always on screen, opens the same drawer */
+.toolrail{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:65}
+.toolrail button{display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;min-height:64px;padding:0 4px;border-radius:14px;border:1px solid var(--edge2);background:var(--panel-solid);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer}
+.toolrail button:hover{background:var(--panel2)}
+body.lt-open .toolrail{right:min(574px,100%)}
+body.lt-open .toolrail button[aria-current]{background:var(--sel)}

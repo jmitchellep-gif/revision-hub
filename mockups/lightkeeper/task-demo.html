@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside a question: tools on screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css">
+<style>
+body{background:var(--bg);overflow:hidden}
+.tq{height:calc(100vh - var(--nav));display:flex;flex-direction:column;padding:0 120px 20px 28px;transition:padding .25s}
+body.lt-open .tq{padding-right:680px}
+.tqh{display:flex;align-items:center;gap:14px;height:64px}
+.tqh .tag{color:var(--main);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.tqh .prog{white-space:nowrap}.tqh .prog{margin-left:auto;color:var(--mut);font-weight:700}
+.qcard{max-width:820px;margin:20px 0;padding:26px 30px;border-radius:22px;background:var(--panel);border:1px solid var(--edge)}
+.qcard h1{font-size:1.5rem;line-height:1.35;margin:0 0 6px}
+.qcard p{color:var(--mut);margin:0 0 18px}
+.ans{display:flex;align-items:center;gap:10px}
+.ans input{width:180px;min-height:52px;font:800 1.3rem var(--font-head);padding:0 14px;border-radius:12px;border:1px solid var(--edge2);background:var(--bg);color:var(--ink)}
+.mark{margin-top:16px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.tq{transition:none}}
+</style></head><body>
+<main class="tq" style="max-width:none;margin:0">
+ <div class="tqh"><a class="btn quiet" href="home-7.html">${"Home"}</a><span class="tag">Star check · Refraction and refractive index</span><span class="prog">Question 2 of 4</span></div>
+ <section class="qcard">
+  <h1>Light passes from air into a glass block. The angle of incidence is 40° and the angle of refraction is 25°.</h1>
+  <p>Calculate the refractive index of the glass. Give your answer to 2 significant figures.</p>
+  <div class="ans"><label for="a" class="mut">n =</label><input id="a" inputmode="decimal" autocomplete="off"><button class="btn main big" id="chk">Check</button></div>
+  <div class="mark" id="mk" role="status"></div>
+ </section>
+ <p class="cap" style="max-width:820px">The tool rail stays on screen in every question. The calculator, the equation sheet and the specification open beside the question, never on top of it.</p>
+</main>
+<nav class="toolrail" aria-label="Tools"><button data-lt-open="0" title="Calculator">${"c"}</button><button data-lt-open="1" title="Equations and units">${"e"}</button><button data-lt-open="2" title="Specification">${"s"}</button></nav>
+<script src="data.js"></script><script src="stars.js"></script><script src="home.js"></script><script src="tools.js"></script>
+<script>
+{const {ic}=HK;
+ document.querySelector(".tqh .btn").innerHTML=ic("home",18)+"Home";
+ const r=document.querySelectorAll(".toolrail button");[["calc","Calculator"],["paper","Equations"],["book","Spec"]].forEach(([i,n],k)=>r[k].innerHTML=ic(i,22)+n);
+ const chk=()=>{const v=parseFloat(document.getElementById("a").value),m=document.getElementById("mk");
+  if(isNaN(v)){m.textContent="Type a number first.";return}
+  m.innerHTML=Math.abs(v-1.5)<0.051?`<span style="color:var(--info)">${ic("check",18)} Correct: n = sin 40° ÷ sin 25° = 1.5</span>`:`<span style="color:var(--notyet)">Not quite. Use n = sin i ÷ sin r, with sine in degrees.</span>`};
+ document.getElementById("chk").onclick=chk;document.getElementById("a").addEventListener("keydown",e=>{if(e.key==="Enter")chk()});
+ LKT.open(0);
+}
+</script>
+</body></html>

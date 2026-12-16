@@ -117,7 +117,7 @@ document.addEventListener("click",e=>{const sw=e.target.closest(".hk-story");if(
  const a=e.target.closest("[data-hk]");const dr=$("#hkDrawer");
  if(dr&&dr.classList.contains("open")&&!e.target.closest("#hkDrawer")&&!(a&&a.dataset.hk==="tools")){dr.classList.remove("open")}
  if(!a)return;const k=a.dataset.hk;e.preventDefault();
- if(k==="start")finish();else if(k==="or")pick(+a.dataset.i);else if(k==="tools")tools();else if(k==="tclose")dr&&dr.classList.remove("open");
+ if(k==="start")finish();else if(k==="or")pick(+a.dataset.i);else if(k==="tools")(window.LKT?window.LKT.open():tools());else if(k==="tclose")dr&&dr.classList.remove("open");
  else if(k==="tcalc"||k==="tunits")toast("In the real hub this is the same tool chest as the dashboard.");
  else if(k==="need"){const r=+a.dataset.or+1,i=Q.findIndex(q=>STEPS[q].rule===r);if(i>=0)pick(i)}
  else if(k==="go")go(a.dataset.d);else if(k==="star")toast(`In the real hub this opens the ${W("star")} <b>${esc((S.find(s=>s.id===a.dataset.s)||{}).n||"")}</b>.`);
