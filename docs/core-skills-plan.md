@@ -134,3 +134,8 @@ Rocket parts and the observation-deck restore groups are being remapped to these
 - Exam-style items from the bank for Heavy/Regular; Rare points get school-written items (~3 templates each, fresh values, ~15 in all). Rung practice is our own writing for every rung.
 - Rare points are all Mk II/III, so they never hold up launch. S2.3 carries no Mk-check weight.
 - Proposed (awaiting John): move one rung of each Heavy point that has no Mk I rung to Mk I (2.7, 11.6, 12.3, 13.5, 9.6, 7.5, 4.4, 15.5). Launch rungs 42 -> 50.
+
+## Proposed Mk structure (16 Dec, awaiting John; full tables in the tab)
+Mk I = needed for launch. Moves to Mk I: 2.7, 4.4, 9.6, 11.6, 12.3, 13.5, 15.5, plus a NEW Mk I rung "Read values from a table" in topic 7 (7.5 unfamiliar tables stays Mk III).
+Within each topic Mk I rungs come first; rung numbers tidied after agreement.
+Per skill (Mk I / II / III): S1 19/14/8, S2 12/10/5, S3 7/5/4, S4 12/5/5. Totals 50 / 34 / 22 (Mk I was 42).
