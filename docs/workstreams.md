@@ -1,34 +1,38 @@
 # Cosmos: running the build as parallel workstreams
 
-Plan for John to review. Version 3, Thu 17 Dec 2026: follows **`docs/BUILD-STANDARDS.md` v1.2** and **`docs/STYLE-GUIDE.md` v4.2**, with John's answers of 17 Dec 04:36. **Nothing here has started yet:** no new threads are opened until John says go.
+Plan for John to review. Version 4, Thu 17 Dec 2026. Follows the **12 core rules** in `docs/BUILD-STANDARDS.md` v1.7 and `docs/STYLE-GUIDE.md` v4.6 (commit 9a269d8) and John's answers of 17 Dec. **Defaults from the guides are not applied** unless John asks for them; they're listed in section 9 as options. **Nothing here has started yet:** no new threads open until John says go.
 
-Read with: `HANDOVER.md` (what Cosmos is, every decision so far, past corrections), `docs/BUILD-STANDARDS.md` (how things get built, checked and handed over) and `docs/STYLE-GUIDE.md` (how things look), both masters never edited here, `CLAUDE.md` (settings card + short rules), `docs/guide-conflicts.md` (where Cosmos differs from the guides, awaiting John), the status map (`docs/status-map/`).
+Read with: `HANDOVER.md` (what Cosmos is and every decision so far; a guide, not a rulebook), `CLAUDE.md` (settings card and Cosmos's own rules), `docs/BUILD-STANDARDS.md` and `docs/STYLE-GUIDE.md` (John's masters, never edited here), `docs/guide-conflicts.md` (where Cosmos differs from the guides, awaiting John), the status map (`docs/status-map/`).
+
+**Which rule wins** (from the guides): what John asks now → Cosmos's own decisions (`CLAUDE.md`, `HANDOVER.md`, `docs/decisions.md`, the settings card) → the 12 core rules → the guides' defaults. A default never changes how Cosmos already works; any difference is listed for John.
 
 ---
 
 ## 1. The short version
 
-- **8 strands of work**, each with a written brief, an ordered task list, a done standard and a review step.
-- **Few threads at a time (usage is a requirement).** Only **3 threads run before the demo**: Home, galaxy and rocket (which also takes the demo's artefact and card tasks), Visuals, and Question bank. Story and rewards, Exam practice, Core skills, Simulations and the Engine start on or after Wed 6 Jan, and not all at once.
-- **List first, build on "go".** Each thread's first reply is its numbered build list and all its questions at once, each with a best guess. It builds only when John says go, then runs to the end without stopping; minor calls are its own, listed as guesses in the handover.
-- **No limit on builds a day** (John, 17 Dec). Work reaches John as soon as it has passed review.
-- **Nothing reaches John until the independent review pass is done.** The reviewer is a **fresh subagent** that didn't build the work and never sees the builder's notes. It screenshots every changed page at 1470×956, 1280 and 1180 wide (~700 tall), runs the **No AI tells** list and "What finished means", answers questions as a student, and returns a numbered list until it's clear.
-- **Graphics spec first.** No new image is made until John has agreed a short graphics spec. Then: Claude mocks the layout in code, Gemini creates, ChatGPT upscales, Claude places it and adds the labels.
-- **`HANDOVER.md` is a guide, not a rulebook that overrides anything** (John, 17 Dec). Where old rules look superseded, they're listed for John to review; nothing is removed or changed until he has.
-- **No scheduled or daily summary** (John, 17 Dec). Updates go to John when there's something worth reporting, however much or little that is on a given day.
+- **8 workstreams ("strands")**, each run by its own thread, each with a written brief, an ordered task list, a "done" standard and a review step.
+- **5 start now, 3 wait for the demo.** Before Tue 5 Jan, only the strands that feed the demo run (exam practice lightly). Core skills, simulations and the engine start on Wed 6 Jan.
+- **Nothing reaches John until an independent reviewer has passed it** (core rule 10). The reviewer is a fresh thread that didn't build the work and never sees the builder's notes. It screenshots every changed page at the settings-card sizes (1470×956, 1280 and 1180 wide, ~700 tall), runs the **No AI tells** list and "What finished means", answers questions as a student, and sends the work back with a numbered list until it's clear.
+- **Visuals rule (standing):** Claude writes code and mocks up layouts only. Gemini creates every image and ChatGPT upscales it. The reviewer checks the image matches the mock-up.
+- **No limit on builds a day, and no scheduled or daily summary** (John, 17 Dec). Work reaches John as soon as it has passed review; updates come when there's something worth reporting.
+- **Decisions reach John as cards with a recommendation**; the thread keeps working on the recommended option meanwhile, unless the step can't be undone.
+- **`HANDOVER.md` is a guide** (John, 17 Dec). It never replaces a rule on its own. Rules that look out of date are listed for John; nothing is changed or removed until he has reviewed them.
+- **Rules live in the repo** (`docs/standards/`) so any thread, or any other AI John hands the repo to, follows the same rules.
 
 ### The strands at a glance
 
-| # | Strand | Thread runs | Demo-critical? | Takes over from these threads |
+| # | Strand | Starts | Demo-critical? | Takes over from these threads |
 | --- | --- | --- | --- | --- |
-| 1 | Home, galaxy and rocket | Now | **Yes** (Home, galaxy, rocket, launch, artefacts on show) | Design the Home page; Plan the rocket build; Design the story-off dashboard; Set up demo students |
+| 1 | Home, galaxy and rocket | Now | **Yes** (3 of 5 must-haves) | Design the Home page; Plan the rocket build; Design the story-off dashboard; Set up demo students |
 | 2 | Visuals (art pipeline) | Now | **Yes** (all final art) | Gemini work inside the Home and rocket threads |
 | 3 | Question bank | Now | Partly (Radioactivity end to end) | Write the Radioactivity Star check questions; Finish Radioactivity star by star |
-| 4 | Exam practice and guided marking | From Wed 6 Jan | No | Plan the exam question hub |
-| 5 | Story, rewards and artefacts | From Wed 6 Jan (its demo tasks run in strand 1) | Partly | Write the story; Plan the rewards schedule; Find great excerpts |
-| 6 | Core skills | From mid-Jan | No | Build the core skills builder |
-| 7 | Simulations (links to the labs project) | From mid-Jan | No | none yet |
-| 8 | Engine and teacher view | From Wed 6 Jan | No | Build first full version; Add version control |
+| 4 | Exam practice and guided marking | Now (light) | Partly | Plan the exam question hub |
+| 5 | Story, rewards and artefacts | Now | **Yes** ("some artefacts on show") | Write the story; Plan the rewards schedule; Find great excerpts |
+| 6 | Core skills | Wed 6 Jan | No (one galaxy effect is in strand 1) | Build the core skills builder |
+| 7 | Simulations (links to the labs project) | Wed 6 Jan | No | none yet |
+| 8 | Engine and teacher view | Wed 6 Jan | No | Build first full version; Add version control |
+
+Old threads are closed once their strand thread has taken over their open items (John, 17 Dec). Nothing is lost: memory notes and the repo carry over.
 
 ---
 
@@ -40,30 +44,21 @@ Every strand thread starts with the **common brief** below plus its own strand b
 
 > You run the **[strand name]** strand of Cosmos, the IGCSE Physics revision website in `jmitchellep-gif/revision-hub`. John is the creative director; you bring everything up to standard before he sees it.
 >
-> **First reply (before any building)**
-> 1. Read `HANDOVER.md`, `CLAUDE.md` (settings card first), `docs/BUILD-STANDARDS.md`, `docs/STYLE-GUIDE.md`, `docs/guide-conflicts.md`, `docs/standards/common.md`, `docs/standards/review.md`, your strand file `docs/standards/[strand].md`, and the memory notes it lists. List what each covers in one line.
-> 2. Confirm the settings card, and say if any task will use a big share of the weekly limit.
-> 3. Give your **numbered build list** (1.1, 1.2 …) for the next build, taken from your strand file's task list in order.
-> 4. Ask **every** question you have, once, as one short numbered list, each with your best guess. List anything John must supply (photos, files, access).
-> 5. Wait for "go". "Don't build yet" means keep listing.
->
-> **After "go"**
-> 6. Run to the end without stopping or re-asking. Minor calls are yours: decide, and list your guesses in the handover. "Make an executive choice" means decide.
-> 7. Do exactly what's on the list. Extras go in a **Suggestions** list, not the build. Never delete or share anything without John's OK for that exact thing.
-> 8. Change only the files your strand owns (`docs/standards/common.md`). For anyone else's file, message the coordinator.
-> 9. `git pull --rebase` before every push; push to `main` after every change, in plain words.
-> 10. Visuals: you mock layouts in code at real size and never draw final art. Image needs go to the Visuals strand with the mock-up, size and what it must show.
-> 11. **One combined build per review.**
->
-> **Before handover**
-> 12. Self-check at real size (1470×956, 1280, 1180, ~700 tall) with demo **and** empty data, plus your strand's scripts, plus the **No AI tells** list.
-> 13. Run the **independent review pass**: start a fresh subagent with `docs/standards/review.md`, giving it only the finished work, the standards files and the past corrections in `HANDOVER.md`, never your notes or opinion. Fix everything it finds (or say why an item is wrong) and repeat until its list is clear.
-> 14. Handover to the coordinator: where the files are; What to test (3 to 6 clicks); your guesses; Suggestions (separate); that the review pass is done and anything left open; any change you made that wasn't asked for.
-> 15. End every session by updating your strand file's task list and your memory note, so a fresh thread can pick up from the repo alone.
+> 1. Before any work, read `HANDOVER.md`, `CLAUDE.md` (settings card first), `docs/BUILD-STANDARDS.md`, `docs/STYLE-GUIDE.md`, `docs/guide-conflicts.md`, `docs/standards/common.md`, `docs/standards/review.md` and your strand file `docs/standards/[strand].md`, plus the memory notes it lists. Where they disagree: what John asks now, then Cosmos's own decisions, then the 12 core rules, then the guides' defaults. A default never changes how Cosmos already works. Ask the coordinator if unsure.
+> 2. Work through the task list in your strand file **in order**. Put the list on your checklist. John may drop ideas in at any time: add them to the list, and flag any that would push a demo task past its date.
+> 3. **Do exactly what was asked.** Extras go in a **Suggestions** list, not the build. Never delete, remove or share anything without John's OK for that exact thing.
+> 4. **Change only the files your strand owns** (ownership table in `docs/standards/common.md`). For a change to someone else's file, message the coordinator.
+> 5. `git pull --rebase` before every push. Push to `main` after every change, with a plain-words commit message.
+> 6. **Visuals:** you write code and mock layouts at real size. You never draw final art in code. Anything needing an image goes to the Visuals strand as an image request (mock-up link + size + what it must show).
+> 7. When a piece is finished, run your own checks (your strand file's self-check, at real size, with demo **and** empty data, plus the **No AI tells** list), then tell the coordinator it is **ready for review**, with the commit range, the pages and what changed. Do **not** present it to John as finished.
+> 8. Fix everything the reviewer returns (or say why an item is wrong), then ask for re-review of those items only.
+> 9. Handover after the review passes: where the files are; What to test (3 to 6 clicks); what you guessed; Suggestions (separate); that the review was done and anything left open.
+> 10. A choice only John can make: post one decision card with your recommendation, and carry on with the recommended option unless the step can't be undone.
+> 11. End every working session by updating your strand file's task list (done / next) and the memory note for your area, so a fresh thread can pick up from the repo alone.
 
 ### What each strand file holds
 
-`docs/standards/[strand].md`: purpose, files owned, ordered tasks (ticked as they finish), done standard, self-check, review focus, inputs from John, links to other strands. Section 5 is the first version of each.
+`docs/standards/[strand].md`: purpose, files owned, ordered tasks (ticked as they finish), done standard, self-check, review method, inputs from John, links to other strands. Section 5 below is the first version of each.
 
 ---
 
@@ -73,181 +68,189 @@ Every strand thread starts with the **common brief** below plus its own strand b
 
 | Role | Who | Does | Doesn't |
 | --- | --- | --- | --- |
-| **John** | Creative director | Decides what to build and how it should feel; says "go" on each build list; answers each thread's one up-front question list; signs off ("this is good" approves only what he was shown) | Bring work up to standard; check for spills; chase threads |
-| **Coordinator** | Project chat | Starts threads when John says so; routes requests; checks each handover says the review pass is done; passes reviewed work to John as it arrives; keeps `HANDOVER.md`, the status map and the strand files current; lists rules that look out of date for John to review | Build features; edit the master guides |
-| **Strand thread** | One per active strand | Lists, asks once, builds on go, reviews, hands over | Edit files it doesn't own; show John unreviewed work; re-ask settled questions |
-| **Reviewer** | Fresh subagent per handover | Checks the work against the guides and the strand's done standard; returns a numbered list | Fix the work; see the builder's notes |
+| **John** | Creative director | Makes the calls only he can make (taste, teaching, anything changing an agreed decision, anything public); creative bursts in any strand; signs off what he's shown | Chase threads, check for spills, read unreviewed work (unless he wants to) |
+| **Coordinator** | Project chat | Starts threads when John says so; routes requests between strands; runs review gates; keeps `docs/decisions.md`, the status map and `HANDOVER.md` current; lists rules that look out of date for John to review | Build features; edit the master guides; change a rule without John's review |
+| **Strand thread** | One per strand | Builds its task list to its done standard | Edit files it doesn't own; show John unreviewed work |
+| **Reviewer** | Fresh thread per finished piece | Checks one piece against the standards; returns a numbered fault list or "Clear" | Fix the work; see the builder's notes; review its own work |
 
 ### Cadence
 
 | When | What | Where |
 | --- | --- | --- |
-| Start of each build | Thread posts its numbered list + questions; John says go (or edits the list) | Strand thread |
-| End of each build | Handover to the coordinator, after the review pass | Strand thread |
-| When there's something to report | Coordinator posts reviewed work, any batched questions and the demo must-haves status. **No schedule and no daily summary**: busy days bring more, quiet days less | Project chat |
-| When John wants a reset | `HANDOVER.md` and status map refreshed; any rules that look out of date listed for John; next build lists prepared; long threads restarted from their strand file | Repo |
-| Any time | John's bursts are welcome in any thread; the coordinator files each idea into the right strand's list | Any thread |
+| When there's something to report | Coordinator posts what passed review (with links and What to test), what's blocked, any decision cards, and the demo must-haves status. **No schedule and no daily summary**: busy days bring more, quiet days less | Project chat |
+| End of each thread session | Strand file task list and memory note updated | Repo + memory |
+| When John wants a reset, or a thread gets long | Status map and `HANDOVER.md` refreshed; out-of-date rules listed for John; long threads restarted from their strand file | Repo |
+| Any time | John's bursts are welcome in any thread; the coordinator files each idea into the right strand | Any thread |
 
 ### Review gates
 
-1. **Build** to the agreed list.
-2. **Self-check** (real size, demo and empty data, scripts, No AI tells).
-3. **Independent review pass**: a fresh subagent with only the work, the standards and the past corrections. Numbered list back, rated **Blocker / Must fix / Polish**.
-4. **Fix and repeat** until the list is clear. Polish items that are left go in the handover as open items.
-5. **Handover** to the coordinator in the standard form (section 2, step 14).
-6. **Coordinator check**: the handover says the review was done and the open items are acceptable. Then John sees it.
-7. If a piece is stuck after 3 review rounds, John gets one question with a recommendation (usually "the standard and the design disagree").
+```
+Build  →  Self-check  →  Review (fresh thread)  →  Clear?  ─ yes →  Coordinator shows John
+                               ↑                        │
+                               └──── Fix the list ← no ─┘   (max 3 rounds, then John decides)
+```
+
+1. **Self-check.** The builder runs its strand's self-check (scripts, own screenshots, No AI tells).
+2. **Review request.** Builder tells the coordinator: commit range, pages, what changed, which demo student shows it.
+3. **Review.** Coordinator opens a fresh reviewer thread with the reviewer brief (section 4). The reviewer gets only the work, the standards and John's past corrections, never the builder's reasoning.
+4. **Verdict.** "Clear", or a numbered list of faults rated **Blocker / Must fix / Polish**. Clear = no Blockers or Must-fixes left. Polish items go on the strand's list and in the handover as open items.
+5. **Round limit.** If a piece fails 3 rounds, it goes to John as a decision (usually "the standard and the design disagree").
+6. **John sees it.** The coordinator posts one short message: what it is, link, What to test (3 to 6 clicks), guesses, Suggestions, and any decision.
 
 ### How decisions reach John
 
-- **Ask once, up front.** Each build's questions come together, numbered, each with a best guess, before "go". Nothing mid-build unless it truly blocks.
-- **Easy to answer.** Batched so John can reply in a word ("keep / keep / delete"), led by a recommendation he can accept wholesale. Anything spatial comes with a picture (A/B/C diagram).
-- **`HANDOVER.md` is the guide to decisions** (section 3 rules and agreed exceptions, section 4 decisions, plus a **Past corrections** list). It is a guide and doesn't override other rules on its own. When an old rule looks superseded, it goes on a **review list for John**; it is changed or removed only after he has reviewed it. Memory notes follow the same rule.
-- **Don't re-ask** anything already decided. Don't call a rule John's unless he set it. Pasted outside reviews aren't his decisions.
-- First job: the coordinator sorts the ~60 waiting decisions into needed before 5 Jan / before mid-Jan / can wait, and lists old rules that still appear in docs and memory after John changed them (for example "Young star", the wood deck, 15 core skills, skills building rocket parts) for John to review.
+- Only questions **only John can answer** reach him. Everything else the strand decides, writes down as a guess in the handover, and moves on.
+- Each is **one decision card** with a recommendation. The strand keeps working on the recommended option while it waits (unless it can't be undone). Cards are grouped by strand and sent when they're ready, not on a timetable.
+- All open and settled decisions are listed in **`docs/decisions.md`** (one table: date, strand, question, recommendation, John's answer). The coordinator keeps it; it replaces hunting through the design doc's "Decisions to make" tab and the status map counts.
+- **`HANDOVER.md` is a guide** (John, 17 Dec). It summarises the rules and decisions but doesn't replace any rule by itself. When an old rule looks superseded (in a doc, a memory note or the code), it goes on a **review list for John**; it is changed or removed only after he has reviewed it.
+- About 60 decisions are waiting (status map). First job: the coordinator sorts them into "needed before 5 Jan", "needed before mid-Jan" and "can wait"; only the first group goes to John now.
 
 ### Shared rules files (`docs/standards/`)
 
 | File | Holds |
 | --- | --- |
-| `README.md` | What each file is; which wins: John's newest decision > settings card in `CLAUDE.md` > style guide on visual rules > build standards > these files > strand file |
-| `common.md` | Common brief, file owners, git rules, privacy and embargo, visuals rule and graphics spec, Cosmos words (Star check, Igniting star, website not app; never "weak", "mastery", "dummy") |
-| `review.md` | Reviewer brief, screenshot set-up, fault list format, severities |
-| One file per strand | Section 5 below |
-| `docs/art/graphics-spec.md` | The graphics spec (strand 2, agreed with John before the next image) |
+| `README.md` | What each file is; which wins (what John asks now → Cosmos's own decisions → core rules → defaults) |
+| `common.md` | The common brief, file ownership table, git rules, privacy and embargo rules, visuals rule, UI rules John has repeated (no instruction text; hover detail beside the label, never over it), words list (Star check, Igniting star, website not app) |
+| `review.md` | The reviewer brief, screenshot set-up, fault list format, severity rules |
+| `questions.md`, `exam-practice.md`, `home-galaxy-rocket.md`, `visuals.md`, `story-rewards.md`, `core-skills.md`, `sims.md`, `engine.md` | One per strand: section 5 below |
+| `docs/decisions.md` | The decisions log (coordinator) |
 
-There is **no separate decisions log**: `HANDOVER.md` is the guide to decisions. `data/questions/README.md` stays where it is; the questions file points to it.
+`data/questions/README.md` stays where it is; `questions.md` points to it rather than copying it.
 
 ### Files: who owns what
 
+Parallel threads pushing to one `main` only works if each file has one owner.
+
 | Owner | Files |
 | --- | --- |
-| 1 Home, galaxy and rocket | `home-7.html`, `home-plain.html`, `home*.js`, `home.css`, `map.html`, `chart.html`, `rocket.html`, `moment.html`, `galaxy-layout.js`, `stars.js`, `student.js`, `demo.js`, `planner*`, root `index.html`; **shared code** `tokens.css`, `palette.js`, `app.css`, `tools.js`, `profile.js`; before Wed 6 Jan also `quote-cards.html`, `book-open.html`, `books.js`, `book-pages.js` |
-| 2 Visuals | `mockups/lightkeeper/img/**`, `docs/IMAGES-TO-REPLACE.md`, `docs/art/` |
+| 1 Home, galaxy and rocket | `home-7.html`, `home-plain.html`, `home*.js`, `home.css`, `map.html`, `chart.html`, `rocket.html`, `moment.html`, `galaxy-layout.js`, `stars.js`, `student.js`, `demo.js`, `planner*`, root `index.html`; **shared code** `tokens.css`, `palette.js`, `app.css`, `tools.js`, `profile.js` |
+| 2 Visuals | `mockups/lightkeeper/img/**`, `docs/IMAGES-TO-REPLACE.md`, `docs/art/` (prompt book) |
 | 3 Question bank | `data/questions/**`, `tools/questions/**`, `mockups/lightkeeper/questions/**`, `topic/*.html` shells, `topic/*-learn.js`, `topic/*-stars.js` |
 | 4 Exam practice | `data/exam/**`, `topic/*-exam.js`, `topic/topic-views.js`, `tools/topic/gen_*_exam.py`, the marking screen |
-| 5 Story, rewards | from Wed 6 Jan: the card and book pages above, `docs/story.md`, `docs/rewards-plan.md`, `docs/welcome-and-why.md`, artefact and card data |
+| 5 Story, rewards | `quote-cards.html`, `book-open.html`, `books.js`, `book-pages.js`, `docs/story.md`, `docs/rewards-plan.md`, `docs/welcome-and-why.md`, artefact and card data |
 | 6 Core skills | new `mockups/lightkeeper/skills/`, `data/skill-*.csv`, `docs/core-skills-plan.md`, `docs/skill-ladders.md` |
 | 7 Simulations | links and the results bridge; the Radioactivity Lab page until it moves to the labs project |
-| 8 Engine | new `hub/` (Apps Script), the storage module, the fake-data generator, teacher view |
-| Coordinator | `HANDOVER.md`, `docs/workstreams.md`, `docs/standards/**`, `docs/status-map/**`, `README.md`, `CLAUDE.md` |
+| 8 Engine | new `hub/` (Apps Script), teacher view pages |
+| Coordinator | `HANDOVER.md`, `docs/workstreams.md`, `docs/standards/**`, `docs/decisions.md`, `docs/status-map/**`, `README.md`, `CLAUDE.md` |
+
+A change to a shared file (for example a new colour token) is requested from its owner through the coordinator, so one change is applied everywhere at once.
 
 ---
 
 ## 4. The reviewer (independent review pass)
 
-### Reviewer brief (`docs/standards/review.md`, given to every reviewer subagent)
+### Reviewer brief (`docs/standards/review.md`, given to every review thread)
 
 > You are an independent reviewer for Cosmos. You did not build this work and you are not here to fix it. Find every fault before John sees it. "Nearly right" is not finished; "looking good isn't good enough"; nothing should feel wrong, rushed or AI-made.
 >
-> You get only the finished work, the standards files and the **Past corrections** in `HANDOVER.md`, never the builder's notes or opinion.
+> You get only the finished work, the standards files and John's past corrections (in `HANDOVER.md` and the project notes), never the builder's notes or opinion.
 >
-> Read `docs/BUILD-STANDARDS.md` (Part 0, Part 2 and the Part that fits the work), `docs/STYLE-GUIDE.md`, `docs/standards/common.md`, this file and the strand file named below, then the change: [pages, demo students, what changed].
+> Read `docs/BUILD-STANDARDS.md` (the core rules, No AI tells, Part 2 "What finished means"), `docs/STYLE-GUIDE.md`, `docs/standards/common.md`, this file and the strand file named below, then the change: [commit range, pages, demo student, what changed].
 >
-> 1. Serve the repo locally. Screenshot every changed page at **1470×956, 1280×700 and 1180×700**, with each demo student that shows it (new, discovering, halfway, ready) and with empty data. Add 390 px for question pages. Pop-ups and panels must fit ~700 tall without scrolling. Note console errors.
-> 2. Go line by line through the **No AI tells** list, Part 2 "What finished means", the style guide's Quick check, Part 4's interaction rules, and the strand's done standard.
+> 1. Serve the repo locally. Screenshot every changed page at **1470×956, 1280 and 1180 wide (~700 tall)**, with each demo student that shows it (new, discovering, halfway, ready) and with empty data. Add 390 px for question pages. Note any console errors.
+> 2. Go line by line through the **No AI tells** list, Part 2 "What finished means", the style guide's Quick check, and the strand's done standard.
 > 3. Use it as a student would: every button, click outside, Esc, Enter, Undo, story on and off, route 4PH1 and 4SD0.
 > 4. Questions: answer each one as a student **before seeing the key** (strong student, then typical student with the common misconceptions), then challenge the key (strand 3).
-> 5. Images: lay the image over its code mock-up; check it against the graphics spec and the story it illustrates.
+> 5. Images: lay the image over its code mock-up; check composition, size and physical honesty.
 > 6. Return a numbered list: fault · where (page, width, student) · rule broken · severity (Blocker / Must fix / Polish) · screenshot. Or "Clear", with the screenshots. Don't soften findings; don't suggest new features.
 
 ### What the reviewer checks by kind of work
 
 | Work | Method | Clear means |
 | --- | --- | --- |
-| Pages and UI | Screenshots at 3 widths × demo students × empty data; click-through; keyboard; story on/off; route switch; layout script | No AI tells; no spills, overlaps, cut-offs or sideways scroll; one main action; never colour alone; nothing jumps; click shows only that thing; no pop-up on a pop-up; no stand-in that looks real; no console errors |
-| Questions | Blind answering ×2; key challenge; accept/reject challenge; guess test; spec and notation check; test script | Every key right and clear; not guessable (answer never the longest, no word repeated across options, not the most common option); parts don't answer each other; nothing tested before it's taught; hardest last or in the centre |
-| Exam marking | 10 parts answered four ways (right, half right, misconception, blank), Guided on and off | Marks match the scheme; Guided never blocks; Done is one tap; no answer leaks; no embargoed series |
-| Images | Overlay on mock-up; graphics spec; resolution; physical honesty | Same composition; consistent perspective; inside and outside match; one spike orientation; nothing on the rocket that wouldn't be there; fills the space and looks real |
-| Quotes, excerpts | Source check; spoiler check | Real, exact, sourced; no spoilers; no AI-written story text |
+| Pages and UI | Screenshots at 3 widths × demo students × empty data; click-through; keyboard; story on/off; route switch; `check-layout.js` where it applies | No AI tells; no spills, overlaps, cut-offs or sideways scroll; one main action; colour never alone and every colour meaning keyed; buttons stay put; no stand-in that looks real; no console errors |
+| Questions | Blind answering ×2 personas; key challenge; accept/reject challenge; pattern-guess test; spec and notation check; test script | Every key right and unambiguous; not guessable from patterns; parts don't answer each other; all plausible right answers accepted; every wrong option has specific feedback |
+| Exam marking | 10 parts answered four ways (right, half right, misconception, blank); Guided on and off | Marks match the scheme; Guided never blocks; Done is one tap; no answer leaks; no embargoed series anywhere |
+| Images | Overlay on mock-up; style matches the set; resolution; physical honesty | Same composition as the mock-up; one spike orientation; no add-ons; no text in the image; right size and resolution |
+| Story text, quotes, excerpts | Source check of every quote; spoiler check | Real and exact; sourced; no spoilers; no AI-written story text |
 
-### Keeping review affordable
+### Cost control for reviews
 
-- One review per combined build, not per edit.
-- Questions: every distinct question plus 3 versions per template; the test script covers the rest.
-- Re-review only the returned items plus a quick regression set.
-- The reviewer subagent can run on a lighter model for screenshot and layout passes; question judgement uses the strongest model (see section 7).
+- Review **by finished piece, not by edit**: one review covers, say, "Electricity Star check pool" or "Launch sequence", not every commit.
+- Questions: review **every distinct question** and **3 versions of each template**; the test script covers the rest.
+- Re-reviews check **only the returned items** plus a quick regression screenshot set.
 
 ---
 
 ## 5. The strands
 
-Each strand below is written as it will appear in its `docs/standards/[strand].md` file. Task lists are the **order** of work; each build's exact numbered list is agreed with John before "go".
+Each strand below is written as it will appear in its `docs/standards/[strand].md` file.
 
 ---
 
 ### Strand 1: Home, galaxy and rocket
 
-**Purpose.** Everything staff see on 5 Jan: the Earth Home, the story-off Home, the galaxy and star chart, the rocket and launch, the shutters moment, demo students, and (before Wed 6 Jan) the artefacts and card set on show.
+**Purpose.** Everything a staff member sees on 5 Jan: the Earth Home, the story-off Home, the galaxy and star chart, the rocket and its launch, the shutters moment, demo students and presenter moments. Three of the five demo must-haves live here.
 
 **Brief.**
-> Your strand owns the demo. By Fri 1 Jan a staff member must be able to open the front page, pick a demo student, explore Home, the galaxy, the star chart and the rocket, watch a launch and the shutters opening, see an earned artefact and a card set, and reach every other area (unbuilt ones show a plain "Not available yet" card). It must feel like excellent professional software. Stand-in art is marked honestly or left out. Send image requests to Visuals with a mock-up. You own the shared code (`tokens.css`, `tools.js`, `profile.js`). Memory notes: home-observatory, home-story-off, rocket-plan, star-chart, constellations, demo-students, student-profile, quote-cards, book-opening.
+> Your strand owns the demo. By Fri 1 Jan a staff member must be able to open the front page, pick a demo student, explore Home, the galaxy, the star chart and the rocket, watch a launch and the shutters opening, and reach every other area (unbuilt ones show a clean "Under construction" card). Quality bar: excellent professional software that staff would want to show someone else. Stand-in art is marked honestly or left out until Visuals delivers; send image requests to Visuals with a mock-up for each. You own the shared code (`tokens.css`, `tools.js`, `profile.js`): other strands ask you for changes. Memory notes: home-observatory, home-story-off, rocket-plan, star-chart, constellations, demo-students, student-profile.
 
 **Tasks (in order).**
 
-Already done (from the repo): Earth night Home with plinths, telescope and cabin; deck version (stand-in art); story-off Home v4; galaxy with focus view, twinkle, wave and flare, core ignition, finished-arm brightness; star chart; rocket view with 15 parts, fuel and launch sequence; demo students and Demo tab; `moment.html` (opening, shutters); profile and tools; stage names; old Homes deleted; quote card pack-opening demo; book opening animation.
+Already done (from the repo): Earth night Home with plinths, telescope and cabin (`home-7.html`); deck version with stand-in art; story-off Home v4 (`home-plain.html`); galaxy with focus view, twinkle, wave and flare, core ignition, finished-arm brightness (`map.html`); star chart (`chart.html`); rocket view with 15 parts, fuel gauge and launch sequence (`rocket.html`); demo students and Demo tab (`student.js`); `moment.html` (opening, shutters); profile and tools drawer; stage names; old Home versions deleted.
 
-1. **Demo path**: `docs/demo-path.md`, every page and moment and which student shows it. Part of the first build list for John's go.
-2. **"Not available yet" card**: one plain design for every unbuilt area.
-3. **Stage labels**: John picks under / line / left; remove the other two.
-4. **Wording**: replace "Weakest" on student screens if John follows the guide (`guide-conflicts.md` item 6).
-5. **Core brightness from core skills** on the galaxy.
-6. **Earth Home** with the final upscaled plate; wider plinths.
-7. **Story-off Home**: John's review of v4, then fixes.
-8. **Rocket view** with final Starship art.
-9. **Launch** with new stills; skippable; reduced-motion version.
-10. **Shutters moment**: Pale Blue Dot with Sagan's reading over that image only, then the sharp colour galaxy, then deck Home.
-11. **Deck Home** with final art.
-12. **Artefact on show**: the Curie notebook earned on its plinth for the "ready" student, with a close-up that looks special (frame, finish, number).
-13. **Card set and book** for the demo: one real Radioactivity card set (themes from John); book opening wired to the Radioactivity arm.
-14. **Presenter controls** (light a star, jump 3 weeks, rescue a star, unlock a book, story toggle, launch).
-15. **Front page**: one clear entry to try it as a student.
-16. Optional: a "How this was built" page (John writes the words).
+1. **Demo path** (`docs/demo-path.md`): the exact route a staff member takes, every page and moment, which demo student shows what. Agree it with John (one card).
+2. **"Under construction" card**: one design, used on every unbuilt area, reachable from Home. No instruction text.
+3. **Stage labels**: John picks under / line / left on the focus list; apply it and remove the other two (with his OK).
+4. **Core brightness from core skills** on `map.html` (Mk I/II/III per skill brightens the core; demo students show different levels).
+5. **Earth Home final**: the final upscaled Earth plate from Visuals; wider plinths.
+6. **Story-off Home**: John's review of v4, then fixes.
+7. **Rocket view** with final Starship art; tower plaques; fuel rule as decided.
+8. **Launch** with new stills; skippable; reduced-motion version.
+9. **Shutters moment**: Pale Blue Dot with Sagan's reading over that image only, then the sharp colour galaxy, then deck Home (`?launched=1`).
+10. **Deck Home** with final deck art.
+11. **Presenter controls** (light a star, jump 3 weeks, rescue a star, unlock a book, story toggle, launch).
+12. **Front page**: one clear "Try it as a student" entry; mock-up links grouped.
+13. Optional: a **"How this was built"** page for the CPD angle (John writes the words; we lay it out).
+14. After the demo: revision planner (9 decisions), getting started flow, folding the old dashboard v2 pages in.
+
+If John decides to change "Weakest" (`docs/guide-conflicts.md` B4), the wording change is added here.
 
 **Done standard.**
-- Build standards Part 2 and No AI tells pass; style guide Quick check passes at 1470×956, 1280 and 1180 (~700 tall), all 4 demo students and empty data; no console errors.
-- Every area in `HANDOVER.md` reachable in at most 2 clicks from Home; unbuilt ones show "Not available yet".
-- Hover detail beside its label, never over it; click shows only that thing; no pop-up on a pop-up.
-- Motion short, plays once, skippable, honours reduced motion; twinkle only on the whole galaxy (agreed exception, if John keeps it).
-- Physically honest: one spike orientation, no rocket add-ons, inside and outside views match.
-- Story off shows no game anywhere. Never "weak". Loads in under 3 s on a school laptop.
+- Core rules met: No AI tells and Part 2 pass; style guide Quick check passes at 1470×956, 1280 and 1180 (~700 tall) for all 4 demo students and empty data; no console errors.
+- Every area named in `HANDOVER.md` reachable in at most 2 clicks from Home; unbuilt ones show the "Under construction" card.
+- No instruction text on screen; hover detail sits beside its label, never over it.
+- Every motion short, plays once, can be skipped, honours reduced motion; the galaxy twinkles only on the whole view (`guide-conflicts.md` B1: kept).
+- Physical honesty: one spike orientation; no outside add-ons on the rocket; grainy view only before launch; deck window matches the exterior.
+- Story off shows no game anywhere. Loads in under 3 s on a school laptop.
 
-**Self-check.** Screenshot script over the demo path (3 widths × 4 students + empty), console log, reduced-motion pass.
+**Self-check.** Screenshot script over the demo path at 3 widths × 4 students + empty; console error log; reduced-motion pass.
 
-**Review focus.** UI review per build; a whole demo-path review on Wed 30 Dec and again on Sun 3 Jan.
+**Review.** Full UI review (section 4) per finished piece; a **whole demo-path review** on Wed 30 Dec and again on Sun 3 Jan.
 
-**Inputs from John.** Go on each build list; demo path OK; stage-label pick; story-off Home review; Earth and deck layout OK; card set themes; "How this was built" words if wanted.
+**Inputs from John.** Demo path OK; stage-label pick; story-off Home v4 review; Earth and deck layout OK before final art; "How this was built" words if wanted.
 
-**Links.** Visuals (all art); Question bank (star pages); Core skills (core brightness rules); Story and rewards (takes over the card and book pages on Wed 6 Jan).
+**Links.** Visuals (all final art); Story and rewards (artefacts, cards, books shown on Home and plinths); Question bank and Exam practice (Radioactivity star pages linked from Home and map); Core skills (core brightness rules).
 
 ---
 
 ### Strand 2: Visuals (art pipeline)
 
-**Purpose.** Every final image, made the standing way: Claude mocks the layout in code → Gemini creates → ChatGPT upscales → Claude places it and adds labels. This strand runs the pipeline, keeps the graphics spec and prompt book, and checks every image against its mock-up and its story.
+**Purpose.** Every final image, made by the standing rule: **Claude mocks the layout in code → Gemini creates → ChatGPT upscales**. This strand runs the pipeline, keeps the prompt book, and makes sure each image matches its mock-up and its set.
 
 **Brief.**
-> You turn image requests into finished art. **No new image is made until John has agreed the graphics spec** (`docs/art/graphics-spec.md`: style, perspective, mix of people where they appear, sizes). Each request comes with a code mock-up and a size. Write the Gemini prompt in `docs/art/prompts.md`, generate in the named Gemini chat (one chat per set), then upscale in ChatGPT. Use the built-in browser on John's computer where it reaches Gemini and ChatGPT; John clicks Save on downloads. Never draw final art in code. Rules: real images or realistic painting, never "a little bit PowerPoint"; one style per set; consistent perspective; inside and outside match; nothing on a rocket that wouldn't be there; no wood on the ship; covers are real cloth hardbacks; colours make sense; no text in images. Memory notes: rocket-plan, home-observatory, book-opening, quote-cards, star-chart.
+> You turn image requests into finished art. For each request you get a code mock-up and a size. Write the Gemini prompt into `docs/art/prompts.md`, generate in the named Gemini chat (one chat per set, so the set stays consistent), then upscale in ChatGPT. Use the built-in browser on John's computer where it can reach Gemini and ChatGPT; John clicks Save on downloads. You never draw final art in code. Check each image against its mock-up before handing it back. Rules (John's, from the project notes): real images and realistic painting over clip art; one style per set; special things look special; physical honesty (one spike orientation, no rocket add-ons, no wood on the ship); covers are real hardcover cloth bindings, no dust jackets; no text inside images. Memory notes: rocket-plan, home-observatory, book-opening, quote-cards, star-chart.
 
 **Tasks (in order).**
 
 Already done: 4K galaxy plates, 18 discovery objects, old rocket set, crewed ship cutaway and parts, 8 plinth artefacts, 8 covers and spines, open-book template, Earth night plate v1, quote card photos (placeholders).
 
-1. **Graphics spec** for the remaining Cosmos art, from what John has already decided (one page), for his OK before any new image.
-2. **Prompt book** `docs/art/prompts.md`: every set, its Gemini chat, prompt history and status; fold in `IMAGES-TO-REPLACE.md`.
-3. Earth night plate: wider plinths edit, then upscale.
-4. Observation deck interior, then exterior, in the chat "Spacecraft Observation Deck".
-5. Rocket pad cutaway and launch stills on Starship, in the same chat.
-6. Shutters frames (closed, opening, open).
-7. Quote card frame, card back and pack art.
-8. Plinth artefacts checked against the final plates; redone where they clash.
-9. After the demo: Prelude cover, destinations, core-skill and sim images.
+1. **Prompt book** `docs/art/prompts.md`: every set, its Gemini chat, prompt history and status; fold in `docs/IMAGES-TO-REPLACE.md`.
+2. **Earth night plate**: wider plinths edit, then ChatGPT upscale.
+3. **Observation deck interior** (chat "Spacecraft Observation Deck"): real spaceship look, tall window, riveted frame, shutters. Then the **exterior** in the same chat.
+4. **Rocket pad cutaway and launch stills** redone on Starship in the same chat, so window and room match.
+5. **Shutters frames** (closed, opening, open).
+6. **Quote card frame, card back and pack art**, then upscale.
+7. **Plinth artefacts** checked against the final Earth and deck plates (lighting and scale), redone where they clash.
+8. After the demo: Prelude to Foundation cover, discovery placements, destination images, core-skill images, simulation thumbnails.
 
-**Done standard.** Matches its mock-up (overlay check) and the graphics spec; target size (4K for full plates); physically honest; checked against the story it illustrates; compressed web copy plus master; logged in the prompt book.
+**Done standard.** Matches its mock-up (overlay check) at target size (4K for full plates); one style across the set, colour rich; physically honest; no text, logos or watermarks; compressed web copy plus a full-size master; listed in the prompt book.
 
-**Review focus.** Image review; John signs off each set once (taste is his call).
+**Self-check.** Overlay the image on the mock-up screenshot; view it in the page at 3 widths.
 
-**Inputs from John.** Graphics spec OK; Save clicks; a step when a daily Gemini or ChatGPT limit is hit; layout OKs (through strand 1).
+**Review.** Image review (section 4). John signs off each set once (taste is his call).
+
+**Inputs from John.** Save clicks on downloads; a step when a daily Gemini or ChatGPT limit is hit; taste sign-off per set; layout OKs (through strand 1).
 
 **Links.** Takes requests from strands 1, 5, 6 and 7. Never changes page code.
 
@@ -255,184 +258,191 @@ Already done: 4K galaxy plates, 18 discovery objects, old rocket set, crewed shi
 
 ### Strand 3: Question bank
 
-**Purpose.** Star check pools for all 8 topics, plus Spot the error practice and Learn cards, at a standard John would put his name to. **Questions must be excellent, not "okay".**
+**Purpose.** Star check pools for all 8 topics, plus Spot the error practice and Learn cards, at a standard John would put his name to. **The questions must be truly excellent.**
 
 **Brief.**
-> You write and maintain the Star check pools, Spot the error sets and Learn cards, topic by topic, to `data/questions/README.md`, build standards pattern 9 and Part 4 (student apps), and `docs/standards/questions.md`. Radioactivity is done and is your model. Every question is original (no Pearson text); misconceptions come from the exam analysis in `data/exam/`. Next topic: Electricity. **Bulk rules:** pilot 5 to 10 items first, measure the usage, then give John an estimate for the full topic before running it; save each item as soon as it's done; each run has a fixed cap and starts only when John says so; on a usage-limit error, save, note where you stopped and exit. Memory notes: star-check-questions, radioactivity-topic, revision-activities.
+> You write and maintain the Star check pools, Spot the error sets and Learn cards, topic by topic, to the rules in `data/questions/README.md` and `docs/standards/questions.md`. Radioactivity is done and is your model. Every question is original (no Pearson text); misconceptions come from the exam analysis in `data/exam/`. Next topic: **Electricity** (the pilot topic). Each pool is generated by a build script in `tools/questions/` and must pass `test-questions.js` and `check-layout.js`. A pool is finished only when an independent reviewer has answered every question as a student and passed it. Memory notes: star-check-questions, radioactivity-topic, revision-activities.
 
 **Tasks (in order).**
 
 Already done: Radioactivity, 9 stars: 375 items, 546+ versions (50+ per star), easy/medium/hard versions, typed answers with "Did you mean…?", 36 Spot the error practice items, 25 Learn cards, review page; 8,618 test checks and the layout check pass.
 
-1. **Review pass on Radioactivity**: run the full question review on the finished pool, to prove the method and catch what John hasn't seen (he has looked at S51 and S55). Add the new option rule (no word repeated across options) to the test script and fix what fails.
-2. **Shared builder**: one build script plus one content file per topic.
-3. **Electricity pilot**: 5 to 10 items, measure usage, estimate the whole topic for John's go.
-4. **Electricity** in full: stars, Star check pool, Spot the error set, Learn cards (Learn teaches first: teach the point, say what to look at, Ready or Look again, quick check). Review.
-5. Electricity topic page, reusing Radioactivity's.
-6. Remaining topics, one at a time, in the order John picks (Physics-only points marked so 4SD0 never sees them).
-7. Topic review question sets (one own question per spec point).
-8. Teacher list of typed answers marked wrong, one tap to accept (after the engine).
+1. **Reviewer trial on Radioactivity**: the full question review on the finished pool, to prove the method and catch anything John hasn't seen (he has looked at S51 and S55). Fix what comes back.
+2. **Shared builder**: `build_topic.py` plus one content file per topic, so new topics don't copy code.
+3. **Electricity** (pilot topic): stars, Star check pool (50+ versions per star), Spot the error set, Learn cards. Review.
+4. **Topic page** for Electricity (`topic/electricity.html`), reusing Radioactivity's.
+5. **Forces**, then **Waves**, **Energy**, **Matter**, **Magnetism**, **Astrophysics** (order to agree with John; Physics-only points marked so 4SD0 never sees them).
+6. **Topic review question sets** per topic (one own question per spec point).
+7. Teacher list of typed answers marked wrong, one tap to accept (after the engine).
 
-**Done standard.**
-- At least 50 presentable versions per star; about 20 distinct families per star; easier, medium and harder as separate questions; hardest last or in the centre of any set.
-- Not guessable: the answer is never the longest option, no word repeated across options, never the most common option, balanced features, no twins, no opposite pairs, isotopes as X, two-feature questions in columns.
-- Multi-part questions never answer themselves; no answer leaks, even for a moment; Check can't be passed by button-mashing.
-- Nothing tested that isn't taught in Learn; each topic's material can answer 1 to 2 real past-paper questions.
-- Every listed wrong answer has its own feedback; key terms in feedback only.
-- Typed answers by the agreed slip and "Did you mean…?" rules; numbers within 0.5%; units marked only when asked; stacked nuclide notation; equations never break across lines.
-- Physics true, on-spec, exam-safe wording; never "mastery"; plain UK English. Both scripts pass at 1470, 1280, 1180 and 390.
+**Done standard** (John's rules, 16 Dec).
+- At least **50 presentable versions per star**; about 20 distinct families per star so retries stay fresh; easier / medium / harder as separate questions.
+- **Not guessable from patterns:** balanced features, no twins, same shape and length, isotopes as X, no opposite pairs, count hidden where it fits, two-feature questions in columns.
+- **Multi-part questions never answer themselves**; part 2 only after part 1 is locked.
+- **Spot the error** asks "In which line was the error made?", working laid out as students should write it (aligned on the = sign), carried lines marked.
+- Every listed wrong answer carries **specific feedback**; key terms in feedback only.
+- Typed answers: slips allowed by the agreed rule; "Did you mean…?" never for a confusable physics word.
+- Numbers within 0.5%; units marked only when asked; stacked nuclide notation; equations never break across lines.
+- Physics true, on-spec, exam-safe wording, plain UK English. Both scripts pass at 1470, 1280, 1180 and 390.
 
 **Self-check.** Both scripts; 10 random items in the review page at each width.
 
-**Review focus (questions).** The reviewer gets the student view only, with no keys, and: (1) answers every distinct question as a strong student, then a typical one with the exam-analysis misconceptions; (2) challenges the key; (3) guess test without the physics, any success is a fault; (4) writes 5 plausible student answers per typed item, each one mis-marked is a fault and becomes a test; (5) checks each wrong-option note explains that mistake; (6) checks spec point, level and Physics-only flag.
+**Review (questions).** The reviewer gets the **student view only** (no keys) and: (1) answers every distinct question as a strong student, then a typical one with the exam-analysis misconceptions; (2) challenges the key; (3) guess test without the physics, any success is a fault; (4) writes 5 plausible student answers per typed item, each one mis-marked is a fault and becomes a test; (5) checks each wrong-option note explains that mistake; (6) checks spec point, level and Physics-only flag.
 
-**Inputs from John.** Go on each topic after its usage estimate; topic order; a look at one reviewed star per topic; Star check pass mark by target grade.
+**Inputs from John.** Topic order after Electricity; a look at one reviewed star per topic; decision 3 (Star check pass mark by target grade).
 
-**Links.** Exam practice (topic reviews, shared marking engine); Home (star pages); Core skills (shared item rules); Engine (results).
+**Links.** Exam practice (topic reviews, `mark.js`); Home (star pages and evidence); Core skills (shared skill tags); Engine (results to the Sheet).
 
 ---
 
-### Strand 4: Exam practice and guided marking (from Wed 6 Jan)
+### Strand 4: Exam practice and guided marking (light until the demo)
 
 **Purpose.** Real released past-paper parts, answered and then marked by the student against the mark scheme, with marking as a learning activity that never gets in the way.
 
 **Brief.**
-> You build exam practice: choose parts by star, answer, commit, then mark against the scheme with one "Guided" toggle (every marking screen, remembered per student). Radioactivity's 131 figure-free released parts are your model. **Embargoed series (Nov 2025, June 2026) never appear in the repo**; every generator asserts this. Bulk work (mapping parts to stars, key words per mark-scheme point) follows the bulk rules: pilot, measure, estimate, run on John's go, tag once then check low-confidence items plus a 10% sample for 90%+ agreement. Memory notes: exam-question-hub, radioactivity-topic, revision-activities.
+> You build exam practice: choose parts by star, answer, commit, then mark against the scheme with one "Guided" toggle (every marking screen, remembered per student). Radioactivity's 131 figure-free released parts are your model (`topic/radioactivity-exam.js`, `topic-views.js`). Extend to every topic from the released bank in `data/exam/`. **Embargoed series (Nov 2025, June 2026) never appear anywhere in the repo**; every generator asserts this. Memory notes: exam-question-hub, radioactivity-topic, revision-activities.
 
 **Tasks (in order).**
 
 Already done: plan and flow; released bank in the repo with mark schemes, accepted and rejected answers, examiner comments; Radioactivity exam practice (commit, tick per point, Guided with key words and "Did you…?", examiner comment, optional Fix it); timed topic review.
 
-1. The exam hub's open questions, cut to those needed before mid-Jan, asked once with best guesses.
-2. Shared exam module lifted from Radioactivity, used by every topic page.
-3. Map released parts to stars (pilot, estimate, run, second check).
-4. Key words per mark-scheme point for Electricity (Claude drafts; John checks a sample of 20).
-5. Electricity exam practice; then the other topics.
-6. Topic review generalised.
-7. Later: result-to-star rules; figure parts (page reference plus crop box, needs the figures zip); whole-paper mode; long-answer routine shared with core skills.
+1. **Decisions clear-out**: the exam hub's open decisions, cut to those needed before mid-Jan (one batch of cards).
+2. **Shared exam module** lifted from Radioactivity, used by every topic page.
+3. **Map released parts to stars** for all topics (script + spot checks); report parts per star.
+4. **Key words per mark-scheme point** for Electricity (Claude drafts; John checks a sample of 20).
+5. **Electricity exam practice** on its topic page.
+6. **Topic review** generalised.
+7. After the demo: whole figure-free bank by topic; result-to-star rules; figure parts (needs the figures zip); whole-paper mode; long-answer routine shared with core skills S4.
 
-**Done standard.** Commit before the scheme shows; Done always one tap; Guided off = tick boxes and Done; Guided never blocks or covers the answer; marks match the scheme for right, part-right, misconception and blank answers; no embargoed series in any file; no figure part without its figure; page rules as strand 1.
+**Done standard.** Commit before the scheme shows; Done always one tap; Guided off = tick boxes and Done; Guided never blocks or covers the answer; marks match the scheme for right, part-right, misconception and blank answers; calculations: right final value = full marks, wrong = self-mark the method; no embargoed series in any file; no figure part without its figure; page rules as strand 1.
 
-**Review focus.** 10 parts answered four ways, Guided on and off.
+**Self-check.** Embargo assertion; part-count report per star; marking screenshots at 3 widths.
 
-**Inputs from John.** Answers to the question list; key-word sample check; the figures zip.
+**Review.** 10 parts answered four ways, Guided on and off.
 
-**Links.** Question bank; Core skills (long answers, command words); Engine (marks); Home ("Proved in exams" panel).
+**Inputs from John.** The decisions batch; key-word sample check; the figures zip when he can.
+
+**Links.** Question bank (topic reviews, `mark.js`); Core skills (long answers, command words); Engine (marks); Home ("Proved in exams" panel).
 
 ---
 
-### Strand 5: Story, rewards and artefacts (from Wed 6 Jan)
+### Strand 5: Story, rewards and artefacts
 
-**Purpose.** The story layer and everything collectable, and the schedule that decides when each arrives. Before Wed 6 Jan its demo tasks (one artefact, one card set, one book) are built by strand 1.
+**Purpose.** The story layer and everything collectable: opening, quote cards, reward books, plinth artefacts, discoveries, welcome and "Why it's built this way" cards, and the rewards schedule that decides when each arrives.
 
 **Brief.**
-> You own the content and rules of the story and rewards. Real, verified quotes only, with sources. **No AI-written story text**: if John's own words are used, John writes them. No spoilers. John supplies in-copyright passages. Rewards pay for evidence only; earned stays earned; no leaderboards. Plain names, no gimmicks: real stories and real objects. Memory notes: story, quote-cards, rewards-plan, book-excerpts, book-opening.
+> You own the content and rules of the story and rewards: what is earned, when, and what it says. **Real, verified quotes only, with sources. No AI-written story text: if John's own words are used, John writes them.** No spoilers; whole scenes beat one-liners. In-copyright passages: John supplies them. Rewards pay for evidence only; earned stays earned; no leaderboards. Visual work goes to Visuals with a mock-up. For the demo: some artefacts and one card set on show. Memory notes: story, quote-cards, rewards-plan, lightkeeper-rewards-plan, book-excerpts, book-opening.
 
 **Tasks (in order).**
 
-Already done: opening quote as the first card; pack-opening demo; 8 reward books with covers, spines and opening; 8 plinth artefacts painted; rewards plan with 13 decisions; welcome and "Why" cards drafted.
+Already done: opening quote (Sarah Williams) as the first card; quote card pack-opening demo; 8 reward books with covers, spines and opening; 8 plinth artefacts painted; rewards plan with 13 decisions; welcome and "Why" cards drafted.
 
-1. Rewards schedule as one table: every reward, its trigger, which page shows it.
-2. Welcome and "Why" cards: John's edits.
-3. Remaining card sets, discoveries by sub-topic, destination visits, 100% finale.
+1. **Demo set**: card set themes and how many sets, with John; then one real set for Radioactivity.
+2. **Artefact on show**: the Curie notebook earned on its plinth for the "ready" demo student, with a close-up that looks special (frame, finish, number).
+3. **Book opening** wired to the Radioactivity arm for a demo student.
+4. **Rewards schedule** as one table: every reward, its trigger, which page shows it.
+5. Welcome and "Why" cards: John's edits.
+6. After the demo: remaining card sets, discoveries by sub-topic, destination visits, 100% finale.
 
-**Done standard.** Every quote exact and sourced; no spoilers; no AI-written story text; every reward has an evidence trigger and can't be farmed; collectables look special; story off shows nothing but still tracks.
+**Done standard.** Every quote exact and sourced (link or edition + page); no spoilers; no AI-written story text; every reward has an evidence trigger and can't be farmed; collectables look special; story off shows nothing but still tracks.
 
-**Review focus.** Source and spoiler check, plus UI review for any page.
+**Self-check.** Source list complete; trigger table matches the demo students' states.
 
-**Inputs from John.** His own words where used; in-copyright passages; book order; plinth list OK.
+**Review.** Source and spoiler check, plus UI review for any page.
 
-**Links.** Visuals; Home; Question bank (rescue rules that trigger rewards).
+**Inputs from John.** Card set themes; his own words where used; in-copyright passages; book order; plinth list OK.
+
+**Links.** Visuals; Home (plinths, cabin, deck); Question bank (rescue rules that trigger rewards).
 
 ---
 
-### Strand 6: Core skills (from mid-Jan)
+### Strand 6: Core skills (starts Wed 6 Jan)
 
 **Purpose.** The four core skills (S1 Calculations, S2 Data and graphs, S3 Practical skills, S4 Exam technique) as rung ladders with Learn and Test, an adaptive diagnostic, and Mk I, II and III levels that brighten the galaxy core.
 
 **Brief.**
-> Build from `docs/core-skills-plan.md` and `docs/skill-ladders.md`. GCSE scope only. Learn teaches first (teach, say what to look at, Ready or Look again, quick check); never predict before teaching. A thorough Test lets strong students skip ahead and can't be button-mashed. Command-word hints in Learn only, never in Tests. Never "mastery". Start with S2 drawing graphs as a clickable mock-up at real size. Memory note: core-skills-builder.
+> Build from `docs/core-skills-plan.md` and `docs/skill-ladders.md`. GCSE scope only. Each rung: rule + hook, worked example, recognise, spot the error, do it; or a thorough Test that lets strong students skip ahead. Start with **S2 drawing graphs** as a clickable mock-up at real size. Command-word hints in Learn only, never in Tests. Questions follow the question bank's rules and review. Memory note: core-skills-builder.
 
-**Tasks.** (1) The plan's open questions, asked once; (2) drawing graphs mock-up; (3) item bank for that ladder (question bank rules, bulk rules); (4) other S2 ladders, then S1, S4, S3; (5) diagnostic; (6) Mk levels feed the core brightness.
+**Tasks.** (1) John's outstanding plan decisions as one batch; (2) drawing graphs mock-up, all rungs; (3) item bank for that ladder; (4) other S2 ladders, then S1, S4, S3; (5) diagnostic (3 short sittings, suggests a start only); (6) Mk levels feed the core brightness (data contract with strand 1).
 
-**Done standard.** Page standard as strand 1; question standard as strand 3; each rung visibly harder; no command-word hint in any Test.
+**Done standard.** Page standard as strand 1; question standard as strand 3; each rung visibly harder; no command-word hint in any Test; skip-ahead Test is thorough.
 
-**Inputs from John.** Answers to the question list; a look at the graphs mock-up. His KS3 graph lessons are approach only.
+**Inputs from John.** Plan decisions; a look at the graphs mock-up. His KS3 graph lessons are approach only.
 
 ---
 
-### Strand 7: Simulations (from mid-Jan)
+### Strand 7: Simulations (starts Wed 6 Jan)
 
 **Purpose.** John's Physics Labs reachable from Cosmos: linked from star pages, results feeding star evidence and plinth gems.
 
 **Brief.**
-> Physics sims stay in John's labs project; Cosmos **links** to them rather than copying them in (build standards Part 4). You build the deep links, the "back to star" route and the results bridge (`postMessage` with an origin check). Changes to a lab itself (such as realigning the Radioactivity Lab to the 9 stars) are proposed to the labs project in a `HANDOFF.md`, never made here.
+> The Radioactivity Lab is currently a page in this repo (`mockups/lightkeeper/sims/radioactivity-lab.html`) with deep links (`#sim=…&mode=…&from=S5x`), opened as another GitHub page. That works for the demo. Don't redesign John's labs without his OK: change only what's needed to link and report results.
 
-**Tasks.** (1) Move the Radioactivity Lab page to the labs project and link to it from Cosmos (see below); (2) deep links to the hosted labs; (3) results bridge to star evidence and plinth gems; (4) a `HANDOFF.md` for the labs project with the realignment request.
+**Tasks.** (1) Get the other labs' status from John; (2) move the Radioactivity Lab page to the labs project and link to it (see below); (3) realign its sections to the 9 stars (agreed for after the demo); (4) results bridge (`postMessage` with origin check) to star evidence and plinth gems; (5) each further lab: deep links, results, review.
 
-**The Radioactivity Lab page.** It is currently a page in this repo (`mockups/lightkeeper/sims/radioactivity-lab.html`), opened as another GitHub page. That works. The build standards say sims live in the labs project and other projects link to them. John (17 Dec): moving it is probably fine. So after the demo it moves to the labs project's own pages and Cosmos links there; nothing changes for students. Nothing is deleted from this repo until the linked copy works and John has OKed it.
+**The Radioactivity Lab page.** John (17 Dec): moving it to the labs project is probably fine; it works now as another GitHub page. So after the demo it moves to the labs project's own pages and Cosmos links there; nothing changes for students. Nothing is deleted from this repo until the linked copy works and John has OKed that deletion.
 
-**Done standard.** Every star links to the right section; results arrive origin-checked; John's lab design untouched.
+**Done standard.** Runs clean at 3 widths on a school laptop; every star links to the right section; results arrive origin-checked; John's design kept.
 
-**Inputs from John.** Where the labs project hosts its sims; the other labs' status.
+**Inputs from John.** Where the labs project hosts its sims; the other labs; OK on any change to how a lab looks.
 
 ---
 
-### Strand 8: Engine and teacher view (from Wed 6 Jan)
+### Strand 8: Engine and teacher view (starts Wed 6 Jan)
 
 **Purpose.** Turn the mock-ups into a working student website on the school's Google Workspace: sign-in, saving, a minimal teacher view, and a pilot with one class.
 
 **Brief.**
-> Connect Cosmos to the Apps Script web app and the central Google Sheet. **No real student data ever goes into Claude, any repo or any file.** Build storage before features: one storage module that every page uses (the mock-ups' `localStorage` moves behind it), saved progress survives every update, and every build runs a data round-trip test and a full-size fake-data test (a realistic class) from a fake-data generator kept in the repo. LockService on every write; caching for reads.
+> Connect Cosmos to the Apps Script web app and the central Google Sheet (test build exists outside this repo; IT approval done). **No real student data ever goes into Claude, any repo or any shared file.** First put the Apps Script code in the repo (`hub/`), then add the star layer to the Sheet, then wire ratings, Star check results and exam marks. LockService on every write; caching for reads. Teacher view minimum: class overview by star, "rated high, scored low" flags, moderation queue.
 
-**Tasks.** (1) Apps Script code into the repo (`hub/`); (2) one storage module + round-trip test + fake-data generator; (3) star layer in the Sheet; (4) save ratings, Star checks and exam marks, tested with 30 saves at once; (5) caching, timed before and after; (6) teacher view minimum (percentages, real bars, hide results from only a few questions, misconceptions in full sentences, never "weak"); (7) pilot checklist.
+**Tasks.** (1) Apps Script code into the repo (`hub/`); (2) star layer in the Sheet (65 stars, stages, route flags); (3) save ratings, Star checks and exam marks, tested with 30 saves at once; (4) caching, timed before and after; (5) teacher view minimum; (6) pilot checklist (1 class, 1 topic, 2 weeks).
 
-**Done standard.** 30 simultaneous saves lose nothing; progress survives an update; pages load in under 3 s; no student data outside school Workspace.
+**Done standard.** 30 simultaneous saves lose nothing; saved progress survives updates; pages load in under 3 s; no student data outside school Workspace; teacher view matches School Tool text sizes.
 
-**Inputs from John.** Sheet access on his school account; pilot class and dates; mark sheet headings; whether "extra time" should be teacher-only (build standards Part 7 treats it as SEN data; Cosmos currently lets students tick it).
+**Inputs from John.** Sheet access on his school account; pilot class and dates; mark sheet headings.
 
 ---
 
 ## 6. Sequence
 
-### To the demo (Tue 5 Jan): 3 threads
+### To the demo (Tue 5 Jan)
 
-| Week | Strand 1 Home, galaxy, rocket | Strand 2 Visuals | Strand 3 Questions | Coordinator |
-| --- | --- | --- | --- | --- |
-| **Thu 17 – Sun 20 Dec** | Build list + questions → go; demo path; "Not available yet" card; stage labels; wording | Graphics spec for John's OK; prompt book; Earth plate upscale | Review pass on Radioactivity; shared builder | `docs/standards/`; list out-of-date rules for John's review; sort waiting decisions |
-| **Mon 21 – Sun 27 Dec** | Core brightness; Earth Home final; rocket view; launch | Deck interior + exterior; rocket cutaway + launch stills | Electricity pilot + estimate → go; Electricity pool (part) | Reviewed work to John as it's ready |
-| **Mon 28 Dec – Fri 1 Jan** | Shutters moment; deck Home; artefact + card set + book; presenter controls; front page | Shutters frames; card art; artefact checks | Electricity done + reviewed | **Whole demo-path review Wed 30 Dec** |
-| **Sat 2 – Mon 4 Jan** | **Freeze**: fixes only | Last swaps | Freeze | **Second demo-path review Sun 3 Jan**; rehearsal script for John |
+| Week | 1 Home, galaxy, rocket | 2 Visuals | 3 Questions | 4 Exam practice | 5 Story, rewards | Coordinator |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Thu 17 – Sun 20 Dec** | Demo path; Under construction card; stage labels; core brightness | Prompt book; Earth plate upscale; deck interior + exterior | Reviewer trial on Radioactivity; shared builder | Decisions batch; shared exam module | Card set themes; Curie artefact on show | `docs/standards/`, `docs/decisions.md`; decisions clear-out; out-of-date rules listed for John |
+| **Mon 21 – Sun 27 Dec** | Earth Home final; rocket view; launch with new stills | Rocket cutaway + launch stills; shutters frames | Electricity pool (half) | Parts mapped to stars; Electricity key words | Demo card set; book opening wired | Reviewed work to John as it's ready |
+| **Mon 28 Dec – Fri 1 Jan** | Shutters moment; deck Home; presenter controls; front page | Card frame, back, pack; artefact checks | Electricity done + reviewed | Electricity exam practice | Artefact close-up | **Whole demo-path review Wed 30 Dec** |
+| **Sat 2 – Mon 4 Jan** | **Freeze**: fixes only | Last swaps | Freeze | Freeze | Freeze | **Second demo-path review Sun 3 Jan**; rehearsal script for John |
 
-The weeks are a guide, not a timetable: John works in bursts and holiday days aren't fixed, so threads work when he can. **If time runs short** (protects the must-haves): first drop the presenter controls beyond launch and story toggle, then the book, then the deck Home (show the shutters moment only).
+The weeks are a guide, not a timetable: John works in bursts and holiday days aren't fixed, so threads work when he can (John, 17 Dec). **Cut order if time runs short** (protects the must-haves): first drop Electricity exam practice from the demo, then presenter controls beyond launch and story toggle, then the deck Home (show the shutters moment only).
 
 ### To the bare-bones student version (~Fri 15 Jan)
 
-Threads: strand 8 (engine), strand 4 (exam practice), strand 3 continues; strand 1 pauses or drops to fixes; strand 5 starts when strand 1 pauses. Work: storage module, star layer, saving ratings and Star checks, LockService, caching, teacher view minimum; one or two more topics' questions; figure-free exam practice for the finished topics; pilot checklist.
+Strand 8 starts: code in repo, star layer, saving ratings and Star checks, LockService, caching, teacher view minimum. Strand 3: Forces + one more topic. Strand 4: figure-free bank for all topics. Strand 6: graphs mock-up. Strand 7: Radioactivity Lab moved and realigned. Pilot checklist ready.
 
 ### To the complete site (~Fri 12 Feb)
 
-All 8 topics' pools and exam practice; core skills S2 and S1 ladders and the diagnostic; sims linked from the labs project; rewards live (books, cards, discoveries); planner; figures for exam parts; accessibility pass; pilot run and fixes. Still at most 3 or 4 threads at once.
+All 8 topics' pools and exam practice; core skills S2 and S1 ladders + diagnostic; other sims linked; rewards live (books, cards, discoveries); planner; figures for exam parts; accessibility pass; pilot run and fixes.
 
 ---
 
-## 7. Usage plan (a requirement, not a nice-to-have)
+## 7. Token and cost trade-offs
 
-John is on Claude Max with a weekly limit, and **Fable is the tight part**. Rough guide, not measured figures.
+Rough guide, not measured figures.
 
-| Cost driver | Why it costs | What we do |
+| Cost driver | Why it costs | What we do about it |
 | --- | --- | --- |
-| Number of live threads | Each active thread spends the weekly allowance | **3 threads before the demo**, 3 to 4 after; idle strands stop rather than wait |
-| Long threads | Every turn re-reads the conversation | Strand files let a fresh thread pick up from the repo; restart long threads on Sundays |
-| Redoing work | A rebuild costs as much as the build | List first, ask once, build on go; one combined build per review |
-| Screenshots | Images are token-heavy | Only changed pages; 3 widths and the students that matter |
-| Review pass | Roughly a third to a half again on top of the build (estimate) | One review per combined build; re-review only returned items |
-| Bulk question and tagging runs | Thousands of items | Pilot 5 to 10 items, measure, estimate, then run only on John's go with a fixed cap; save each item as it's done |
-| Browser image work | Screenshots of Gemini and ChatGPT, retries | Graphics spec first; prompts written in the prompt book first; one chat per set |
+| **Number of live threads** | Each active thread uses John's allowance; 5 in parallel uses it about 5 times as fast | At most **5 build threads before the demo**, 6 to 7 after; idle strands pause rather than poll |
+| **Long threads** | Every turn re-reads the whole conversation | Strand files let us **restart a thread cheaply** from the file alone |
+| **Screenshots** | Images are token-heavy | Only changed pages; 3 widths × the students that matter |
+| **Independent review** | Roughly a third to a half again on top of building (estimate) | Review by finished piece, not per edit; re-review only returned items |
+| **Question review** | Thousands of versions | Every distinct question + 3 versions per template; scripts check the rest |
+| **Browser image work** | Screenshots of Gemini/ChatGPT and retries | One chat per set; prompts written in the prompt book first; John runs steps when a daily limit is hit |
+| **Re-reading the repo** | Each new thread loads `HANDOVER.md`, the guides and its strand file | Keep them short and current; strand files under about 4 pages |
 
-**Model choice.** Threads build on the standard model. **Fable only for judgement**: question review and the hardest question writing, if John agrees. Routine write-out (templated question versions, mapping parts to stars, screenshot passes) on a cheaper model.
+**Model choice.** Question writing, question review and design work need the strongest model. Mechanical work (scripts, screenshots, mapping parts to stars, file moves) can run on a lighter model if John wants to save allowance; the coordinator can suggest this per task.
 
-**Big items flagged up front.** The full question bank (7 more topics, about 50+ versions per star) and the exam-part mapping are the largest uses of the weekly limit. Each topic gets its own usage estimate from its pilot before John says go.
+**Where the money is best spent.** Questions and review: they're what students use, and errors there cost trust. Where to save: re-reviews, repeat screenshots, old threads kept alive.
 
 ---
 
@@ -440,12 +450,40 @@ John is on Claude Max with a weekly limit, and **Fable is the tight part**. Roug
 
 | Question | John's answer |
 | --- | --- |
-| Threads before the demo | Not objected to: 3 threads (Home/galaxy/rocket, Visuals, Question bank). John isn't worried about the date: "we'll be at a point where we're able to share it regardless". |
+| Demo date | Not worried: "we'll be at a point where we're able to share it regardless". |
 | Builds a day | **No limit.** |
-| Daily summary | **Unscheduled, and not one-a-day**: report when there's something to report. |
-| Decisions file | **`HANDOVER.md` is a guide; it doesn't automatically replace any rules.** Rules that might be edited go to John for review first. |
+| Daily summary | **Unscheduled, not one a day**: report when there's something to report. |
+| `HANDOVER.md` | **A guide; it doesn't automatically replace any rules.** Rule changes go to John for review first. |
 | Radioactivity Lab page | Moving it to the labs project is probably fine; it works now as another GitHub page. |
 | Old threads | Close them when they're no longer needed. |
 | Holiday cover | Not fixed: work when John can. |
 
-**Still open:** John's review of the list of rules that look out of date (sent in the thread on 17 Dec), and his go to start strands 1 to 3. Then the coordinator writes `docs/standards/` and starts them. Each thread's first reply is its build list and questions, for John's go.
+**Still open for John:**
+1. Go on the plan: the 8 strands, with 1 to 5 starting now and 6 to 8 on Wed 6 Jan.
+2. Reviewer as a **fresh thread per finished piece** (as first planned), or a subagent (see section 9).
+3. His review of the list of rules that look out of date (sent in the thread on 17 Dec). Nothing changes until he has.
+4. Any of the optional defaults in section 9 he wants.
+
+Once John says go, the coordinator writes `docs/standards/` and `docs/decisions.md` from this plan, then starts strands 1 to 5 with their briefs.
+
+---
+
+## 9. Optional defaults from the guides (not applied; John's call)
+
+Version 2 of this plan applied these from the guides. They are **defaults**, not core rules, and John didn't ask for them, so version 4 takes them out. Any of them can go back in if John wants it.
+
+| # | Default | What it would change | Note |
+| --- | --- | --- | --- |
+| 1 | **List first, build on "go"** | Each thread's first reply is a numbered build list; nothing is built until John says go | `guide-conflicts.md` B8: Cosmos builds straight through in bursts |
+| 2 | **Ask every question once, up front**, each with a best guess | Replaces decision cards as they come up | Fewer interruptions; slower start |
+| 3 | **Reviewer as a subagent** inside the strand thread, not a separate review thread | Cheaper and quicker; the guide's review section names this first | Still fresh and not given the builder's notes |
+| 4 | **Fewer threads before the demo** (3: Home/galaxy/rocket, Visuals, Questions) | Saves usage; strands 4 and 5 wait to Wed 6 Jan, strand 1 takes the demo artefact, card set and book | |
+| 5 | **Graphics spec** (`docs/art/graphics-spec.md`) agreed before the next image | One page on style, perspective, sizes | `guide-conflicts.md` B11 |
+| 6 | **Bulk-run rules**: pilot 5 to 10 items, measure usage, estimate, run on John's go with a cap | For question pools and part tagging | |
+| 7 | **Question defaults**: no word repeated across options; nothing tested before it's taught; hardest last or in the centre; each topic answers 1 to 2 real past-paper questions | Adds to the strand 3 done standard and test script | Teach first is `guide-conflicts.md` B3 |
+| 8 | **One storage module** (IndexedDB) and a **fake-data generator** with round-trip tests | Strand 8 builds storage before features | `guide-conflicts.md` B2 |
+| 9 | **Extra time as teacher-only data** (treated as SEN data) | Students could no longer tick it themselves | |
+| 10 | **Never "Weakest" or "mastery"** on student screens | Wording change in Home, planner and demo pages | `guide-conflicts.md` B4 |
+| 11 | **A "Past corrections" list** in `HANDOVER.md` | Every correction John makes is written down for reviewers | |
+| 12 | **Strongest model for judgement only** (question review, hardest writing); routine write-out on a cheaper model | Saves usage | |
+| 13 | **"Not available yet"** wording on unbuilt areas | Replaces "Under construction" | "Under construction" is John's own wording |
