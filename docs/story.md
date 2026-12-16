@@ -4,7 +4,7 @@ The story needs one idea that explains why learning lights a star. Three options
 
 ## Opening montage (John's draft, 16 Dec)
 
-John's chosen opening: seven quotes, then his own closing line (John's own words, not AI-written).
+John's chosen opening: six quotes.
 
 | # | Words | Who, where | Note |
 | --- | --- | --- | --- |
@@ -14,8 +14,6 @@ John's chosen opening: seven quotes, then his own closing line (John's own words
 | 4 | "Poets say science takes away from the beauty of the stars, mere globs of gas atoms. Nothing is 'mere'… stuck on this carousel my little eye can catch one-million-year-old light… It does not do harm to the mystery to know a little about it." | Richard Feynman, *The Feynman Lectures on Physics*, Vol. I, ch. 3 (1963) | Check punctuation against Caltech text |
 | 5 | "The nitrogen in our DNA, the calcium in our teeth, the iron in our blood, the carbon in our apple pies were made in the interiors of collapsing stars. We are made of starstuff." | Carl Sagan, *Cosmos* (1980), ch. 9 | Check wording in a copy |
 | 6 | "We are the cosmos made conscious and life is the means by which the universe understands itself." | Brian Cox, *Wonders of the Universe* (BBC, 2011) | Episode to pin down |
-| 7 | "Humanity has the stars in its future, and that future is too important to be lost under the burden of juvenile folly…" | Isaac Asimov, intro to James Randi's *Flim-Flam!* (1982) | Original continues "and ignorant superstition": needs "…" |
-| | We are children of stars, we give them meaning by looking back. | John | John's own line |
 
 ## Opening quote (John's idea, 16 Dec)
 
