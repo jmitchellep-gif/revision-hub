@@ -6,25 +6,27 @@ Draft 15 Dec 2026 for John's review. Images made in Gemini (see the image sectio
 
 ## Update 16 Dec, evening: core skills light the galaxy core; setup and first revision build the rocket (John)
 
-**This replaces "4 core skills build 4 ship systems" below wherever they differ.** The core skills now brighten the galaxy's core from day one, so there is no switch later from "skills build the rocket" to "skills light the core". The rocket's 15 parts come from getting set up and from a first taste of each kind of revision, so parts arrive fast in the first days. Fuel is the reason students stay on the ground for 2 to 3 weeks: launch needs real revision. Improvements inside the ship after launch come from artefacts and rewards, not skills. Art stays as it is for now. Proposed, awaiting John:
+**This replaces "4 core skills build 4 ship systems" below wherever they differ.** The core skills now brighten the galaxy's core from day one, so there is no switch later from "skills build the rocket" to "skills light the core". The rocket's 15 parts come from quick setup and familiarisation wins (John, 16 Dec: from the admin side, each a quick win that gets students finding their way around the app), so parts arrive fast in the first days. Fuel is the reason students stay on the ground for 2 to 3 weeks: launch needs real revision. Improvements inside the ship after launch come from artefacts and rewards, not skills. Art stays as it is for now. Proposed, awaiting John:
 
-| # | Part | Earned by | When |
+| # | Part | Built by (one quick win each) | Section |
 | --- | --- | --- | --- |
-| 1 | Booster engines | Profile done: name, course route, target grade | Day 1 |
-| 2 | Booster tanks | Every star rated for confidence | Days 1 to 3 |
-| 3 | Grid fins | Open the specification and find a spec point | Day 1 |
-| 4 | Staging ring | Use the equation sheet in a question | Day 1 |
-| 5 | Vacuum engines | Use the calculator in a question | Day 1 |
-| 6 | Upper-stage tanks | Revision planner set up (exam dates and weekly times) | Days 1 to 3 |
-| 7 | Star tracker | First Star check passed (first star lit) | Week 1 |
-| 8 | Life support | First rating checked by a quiz | Week 1 |
-| 9 | Power system | First sim lab finished | Week 1 |
-| 10 | Flight computer | First exam question marked | Week 1 |
-| 11 | Window blast shutters | First rung of any core skill passed | Week 1 |
-| 12 | Radiation shielding | First rescue: a failed Star check fixed and passed | Weeks 1 to 2 |
-| 13 | Camera and spectrometer | Stars lit in 3 different topics | Weeks 1 to 2 |
-| 14 | Main telescope | A star kept lit by a next-day Star check | Weeks 1 to 2 |
-| 15 | Radio dish | First topic review attempted | Weeks 1 to 2 |
+| 1 | Booster engines | Profile and target grade | Propulsion: get set up |
+| 2 | Booster tanks | Course and exam board | Propulsion |
+| 3 | Grid fins | Rate every star for confidence | Propulsion |
+| 4 | Staging ring | Find a spec point | Propulsion |
+| 5 | Vacuum engines | Use the equation sheet in a question | Propulsion |
+| 6 | Upper-stage tanks | Use the calculator in a question | Propulsion |
+| 7 | Star tracker | Explore a topic arm on the star chart | Flight systems: find your way around |
+| 8 | Life support | Add your exam dates to the planner | Flight systems |
+| 9 | Power system | Open a simulation | Flight systems |
+| 10 | Flight computer | Try an exam question and mark it | Flight systems |
+| 13 | Camera and spectrometer | Try a Spot the error | Science deck: try the tools |
+| 14 | Main telescope | Look through the telescope | Science deck |
+| 12 | Radiation shielding | Try a rung of a core skill | Hull and comms: make it yours |
+| 11 | Window blast shutters | Try a Star check | Hull and comms |
+| 15 | Radio dish | Set your weekly revision times | Hull and comms |
+
+Every part is a first try, never a pass mark, so the whole rocket can be built in the first sessions. Minor artefacts can also be collected on the ground (main plinth artefacts stay for finished arms).
 
 **Fuel (the reason they're still on the ground):** the tanks fill only with lit stars. Launch needs all 15 parts plus full tanks: proposed 15 stars lit across at least 4 topics, with no more than 2 stars fading. That is about 2 to 3 weeks of steady revision. Fading stars drain the tanks (real liquid oxygen boils off on the pad), so keeping stars lit matters before launch too.
 
