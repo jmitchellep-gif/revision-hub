@@ -93,7 +93,7 @@ ol.focus span{color:var(--mute)}
 
 <section class="demo"><div class="wrap">
 <h2>Must be finished for the staff demo, Tue 5 Jan</h2>
-<p class="dsub">Everything else can carry on alongside, as ideas come. These five are the ones that must land.</p>
+<p class="dsub">Everything else can carry on alongside, as ideas come. These are the ones that must land.</p>
 <div class="dgrid" id="demo"></div>
 </div></section>
 <div class="bar">
@@ -267,6 +267,7 @@ const DEMO=[
  {n:'Star chart and galaxy',p:70,need:'Star chart (Earth) and colour map (space) both work; finished arms glow. Next: telescope upgrades and your sign-off on the chart look.',d:0},
  {n:'Rocket view',p:70,need:'Real Starship on a pre-dawn pad, parts from setup tasks, fuel from lit stars. Next: polish.',d:2},
  {n:'Rocket launch',p:40,need:'Launch sequence works. Next: shutters opening with the Pale Blue Dot, then the galaxy reveal.',d:0},
+ {n:'Demo students and moments',p:5,need:'Choose a student (New, Discovering, Halfway, Exam-ready), Show me moments, story-off switch, Reset. Just started.',d:0},
  {n:'Artefacts on show',p:60,need:'Shelf of 8, plinth artefacts and quote cards ready. Next: make them openable from the Earth Home cabin.',d:0}
 ];
 document.getElementById('demo').innerHTML=DEMO.map(x=>`<div class="dcard"><b>${x.n}</b><div class="mini"><i style="width:${x.p}%"></i></div><p>~${x.p}% · ${esc(x.need)}${x.d?` <span class="badge">${x.d}</span>`:''}</p></div>`).join('');
