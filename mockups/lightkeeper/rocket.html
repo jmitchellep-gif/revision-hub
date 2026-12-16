@@ -112,7 +112,7 @@ h1{font-size:1.8rem}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox" tabindex="-1"><div class="mhead"><h2 id="mTitle"></h2></div><div class="mbody" id="mBody"></div><div class="mfoot" id="mFoot"></div></div></div>
 
 <div class="seq" id="seq" aria-live="polite"><button class="quiet skip" id="skip">Skip</button><div class="cap" id="cap"></div>
- <div class="fin" id="fin"><div class="kick">Lift-off complete</div><h2 style="font-size:2rem;margin:6px 0 10px">You're on board</h2><p class="mut" style="margin:0 0 18px">The ship is clear of Earth. The blast shutters stay closed for now: the window opens as its own achievement.</p><button class="done" id="finDone">Done</button></div>
+ <div class="fin" id="fin"><div class="kick">Lift-off complete</div><h2 style="font-size:2rem;margin:6px 0 10px">You're on board</h2><p class="mut" style="margin:0 0 18px">The ship is clear of Earth. The blast shutters are still closed.</p><button class="done" id="finDone">Done</button></div>
 </div>
 
 <script src="student.js"></script>
@@ -202,7 +202,7 @@ function drawSkills(){$("#skills").innerHTML=SK.map(s=>`<div class="rsk"><div cl
 
 function drawTower(){const left=ALLID.filter(id=>!P.has(id)).length,built=!left,fuel=Math.min(100,Math.round(100*D.lit/NEED)),fuelOK=D.lit>=NEED&&D.tp>=4&&D.fade<=2,ready=built&&fuelOK;
  $("#tower").innerHTML=`<div class="kick">Launch tower</div>${SK.map(s=>{const b=s.t.filter(t=>P.has(t.id)).length,done=b===s.t.length;return `<button class="plq" data-sk="${s.id}"><div class="t"><span>${esc(s.n)}</span>${done?`<span class="mk">Ready ✓</span>`:""}</div><div class="s">${esc(s.sys)}</div><div class="pips">${s.t.map(t=>`<i class="${state(t)}"></i>`).join("")}<em>${b} of ${s.t.length} parts</em></div></button>`}).join("")}
- <div class="fuel"><div class="row"><b>Fuel</b><span class="small mut">${D.lit>=NEED?"Tanks full":`${D.lit} of ${NEED} stars lit`}</span></div><div class="gauge" role="img" aria-label="Fuel ${fuel} percent"><i style="width:${fuel}%"></i></div><div class="small mut">${fuelOK?"Fuelled and ready":`Light stars across the galaxy to fill the tanks · ${D.tp} of 4 topics`}${D.fade?` · ${D.fade} fading`:""}</div></div>
+ <div class="fuel"><div class="row"><b>Fuel</b><span class="small mut">${D.lit>=NEED?"Tanks full":`${D.lit} of ${NEED} stars lit`}</span></div><div class="gauge" role="img" aria-label="Fuel ${fuel} percent"><i style="width:${fuel}%"></i></div><div class="small mut">${fuelOK?"Fuelled and ready":`${D.tp} of 4 topics`}${D.fade?` · ${D.fade} fading`:""}</div></div>
  <button class="main launch" id="launch" ${ready?"":"aria-disabled=\"true\""}>Launch</button><div class="why" id="why">${ready?"":left?`${left} more part${left===1?"":"s"} to build`:"Fill the tanks first"}</div>`}
 
 function draw(){drawScene();drawRocket();drawSkills();drawTower()}
