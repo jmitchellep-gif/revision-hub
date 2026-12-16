@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightkeeper status map</title>
+<meta name="claude:search" content="An interactive spider diagram of a GCSE physics revision app under construction. Each area and part has a completion ring and a count of decisions waiting. Click a node to see what is done, what is missing and the open decisions, or switch to a plain list. Ends with a ranked list of where to focus next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070b16;--panel:#0f1628;--panel2:#141d33;--line:#26314d;--ink:#eef2fb;--mute:#a6b0c8;--ring:#56B4E9;--track:#2a3552;--dec:#E69F00;--done:#0072B2;--accent:#F0E442}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ring)}
+header{position:relative;padding:28px 24px 20px;background:linear-gradient(180deg,rgba(7,11,22,.35),var(--bg)),url(galaxy.jpg) center 40%/cover}
+.wrap{max-width:1400px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
+.lede{max-width:760px;margin:0 0 18px;color:#d8deec;font-size:17px}
+.figs{display:flex;flex-wrap:wrap;gap:12px}
+.fig{background:rgba(15,22,40,.82);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:150px}
+.fig b{display:block;font-size:30px;line-height:1.1}
+.fig span{color:var(--mute);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(7,11,22,.95);z-index:5}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:transparent;color:var(--ink);border:0;padding:0 18px;height:44px;font:600 15px Manrope,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#1e2a4a;box-shadow:inset 0 -3px 0 var(--ring)}
+button:focus-visible,.node:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.key{display:flex;flex-wrap:wrap;gap:16px;color:var(--mute);font-size:14px;align-items:center}
+.key i{display:inline-block;vertical-align:middle;margin-right:6px}
+.k-ring{width:16px;height:16px;border-radius:50%;border:3px solid var(--ring)}
+.k-unk{width:16px;height:16px;border-radius:50%;border:2px dashed var(--mute)}
+.k-dec{background:var(--dec);color:#000;font-weight:800;font-style:normal;border-radius:9px;padding:0 6px;font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0;max-width:1400px;margin:0 auto}
+#mapbox{position:relative;border-right:1px solid var(--line)}
+svg{display:block;width:100%;height:auto;max-height:calc(100vh - 70px)}
+svg text{font-family:Manrope,sans-serif;fill:var(--ink)}
+.node{cursor:pointer}
+.node:hover circle.fill,.node.sel circle.fill{fill:#1e2a4a}
+.node.sel circle.halo{stroke:var(--accent);stroke-width:3}
+.dim{opacity:.18;transition:opacity .2s}
+aside{padding:20px 22px;background:var(--panel);max-height:calc(100vh - 70px);overflow:auto;position:sticky;top:69px}
+aside h2{font-size:24px;line-height:1.15;margin:0 0 4px}
+.crumb{color:var(--mute);font-size:14px;margin-bottom:10px}
+.pct{display:flex;align-items:center;gap:14px;margin:10px 0 14px}
+.pct b{font-size:34px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:13px;color:var(--mute);margin-right:6px}
+aside h3{font-size:15px;margin:16px 0 6px;color:var(--mute);font-weight:700}
+aside ul{margin:0;padding-left:20px}
+aside li{margin:3px 0}
+.decs li::marker{content:"◆  ";color:var(--dec)}
+.subs{display:grid;gap:6px;margin-top:6px}
+.subs button{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:8px 12px;min-height:44px;font:500 15px Manrope,sans-serif;cursor:pointer}
+.subs button:hover{border-color:var(--ring)}
+.mini{width:110px;height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--ring)}
+.mini.unk{background:repeating-linear-gradient(90deg,var(--track) 0 6px,transparent 6px 10px)}
+.badge{background:var(--dec);color:#000;font-weight:800;border-radius:9px;padding:0 7px;font-size:13px}
+.links a{display:inline-block;margin:4px 10px 0 0}
+#list{display:none;padding:20px 24px;max-width:1400px;margin:0 auto}
+#list section{margin-bottom:24px}
+#list h3{font-size:20px;margin:0 0 6px;display:flex;gap:12px;align-items:center}
+.row{display:grid;grid-template-columns:minmax(0,260px) 130px 60px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row .note{color:var(--mute)}
+@media(max-width:1000px){main{grid-template-columns:1fr}#mapbox{border-right:0}aside{position:static;max-height:none}svg{max-height:none}}
+@media(max-width:640px){.row{grid-template-columns:1fr 100px 40px}.row .note{grid-column:1/-1}}
+.lower{max-width:1400px;margin:0 auto;padding:28px 24px 48px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;border-top:1px solid var(--line)}
+@media(max-width:900px){.lower{grid-template-columns:1fr}}
+.lower h2{font-size:28px;line-height:1.1;margin:0 0 12px}
+ol.focus{padding:0;margin:0;list-style:none;counter-reset:f}
+ol.focus li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.focus li::before{content:counter(f);width:40px;height:40px;border-radius:50%;background:var(--ring);color:#000;font-weight:800;display:grid;place-items:center;font-size:18px}
+ol.focus b{display:block;font-size:17px}
+ol.focus span{color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card p{margin:0 0 10px}
+.card ul{margin:0 0 10px;padding-left:20px}
+.foot{color:var(--mute);font-size:14px;max-width:1400px;margin:0 auto;padding:0 24px 32px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Lightkeeper: where the whole app stands</h1>
+<p class="lede">The design is well along and the artwork is nearly all made. What students would actually <em>do</em> is still thin: no quick-check questions are written, only one simulation is finished, and the game isn't yet connected to real data. 52 decisions are waiting on you.</p>
+<div class="figs" id="figs"></div>
+</div></header>
+
+<div class="bar">
+<div class="seg" role="group" aria-label="View">
+<button id="vMap" aria-pressed="true">Spider map</button>
+<button id="vList" aria-pressed="false">List</button>
+</div>
+<div class="key">
+<span><i class="k-ring"></i>Ring = how complete</span>
+<span><i class="k-unk"></i>Dashed = I can't see it yet</span>
+<span><i class="k-dec">3</i>Decisions waiting on you</span>
+<span>~ = my estimate</span>
+</div>
+</div>
+
+<main id="mapview">
+<div id="mapbox"><svg id="svg" viewBox="0 0 1600 1600" role="img" aria-label="Spider diagram of the app's areas"></svg></div>
+<aside id="panel" aria-live="polite"></aside>
+</main>
+<div id="list"></div>
+
+<div class="lower">
+<section>
+<h2>Where I'd focus, in order</h2>
+<ol class="focus">
+<li><div><b>One decision sitting (about an hour)</b><span>Clear the waiting decisions in one go, starting with the ones that block building: the Home pick, the 12 revision-activity decisions and the rest of the core skills plan. The rest (rewards, books, rocket, planner) can follow in the same sitting or wait.</span></div></li>
+<li><div><b>Build one complete slice: Electricity</b><span>Write the quick-check questions for the 9 Electricity stars (about 225), import your 4PH1 exam-question bank for Electricity, and wire Home, map, check and tracker end to end with fake students. This turns a lot of design into something a class could use.</span></div></li>
+<li><div><b>Show me the other simulations</b><span>Put the partly built sims somewhere I can reach (Drive, Downloads or the repo) so each gets an honest ring like the Radioactivity Lab, and an Electricity sim can join the slice.</span></div></li>
+<li><div><b>Core skills: the Drawing graphs mock-up</b><span>Already planned and waiting for your yes. It is the template for all 14 skills and the rocket.</span></div></li>
+<li><div><b>Then the pilot</b><span>Teacher view (just enough to watch one class), safe saving and speed fixes, then one class for two weeks.</span></div></li>
+</ol>
+<p style="color:var(--mute);margin-top:12px">Park until after the pilot: more artwork, the album's real images, Vega, the launch view, chemistry and biology themes.</p>
+</section>
+<section>
+<h2>A calmer way to work</h2>
+<div class="card">
+<p>Sharing ideas the moment you have them is good: it's how half the best parts of this app arrived. The cost is that each idea tends to start its own piece of work, so there are now around a dozen areas moving at once and decisions pile up in each.</p>
+<p><b>Suggestion, if it helps:</b></p>
+<ul>
+<li><b>Ideas inbox.</b> Keep sending ideas whenever they come. Each gets one line in an inbox (date, idea, which area) and nothing is built yet.</li>
+<li><b>Current focus: one or two areas.</b> Only those get new work. Right now that would be the Electricity slice and the core skills mock-up.</li>
+<li><b>A short weekly look.</b> Ten minutes to move ideas from the inbox into the focus, or bin them, and refresh this map.</li>
+</ul>
+<p style="color:var(--mute);margin:0">Say the word and I'll set the inbox up as a tab in the design doc.</p>
+</div>
+</section>
+</div>
+<p class="foot">Checked on Wed 16 Dec against the repo, the project files, your Downloads folder and Drive, the Sheet, and each project thread. Percentages are my estimates unless marked as decided or measured; decision counts come from the "Decisions for John" lists in each design-doc tab.</p>
+
+<script>
+{
+const DOC='https://claude.ai/artifact/4XvHbxJCKqaGNwV9zpKqVX';
+const TH=id=>'https://claude.ai/code/project/chan_01SbX8qSXpA6xHtsvoaTDXmw?thread='+id;
+const T={act:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwSn5pGvS8N3k1fKxGZvuiBm'),core:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwKkWKZmDJvvwPqLwxHHscW1'),rocket:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmw35axsghZKLGzaUnfXdg1oC'),home:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwGb18ejZTr2sMuwTMXJWYiT'),plan:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwVXwVD96XKNHXh88NbkH6PJ'),dash:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwMUntMobDC2p2H7TFwFdz6g'),map:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwWG13KesvQ47bFeDisMaSYH'),books:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmw9Bu32Yv8pAQQpkZmhFUw4S'),rew:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmw1FoyMLksRKGYYEtma7vTv2'),git:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwP4c4WHQr8GEpW2snJNhehU'),build:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmw1rrGrmjX6ZsoNgVn1AgAYC'),spec:TH('cmsg_01SbX8qSXpA6xHtsvoaTDXmwV3BkdMoiSA3te2PYykky1u')};
+const L=(t,u)=>({t,u});
+const SIMQ='You say this one is partly built. I couldn\'t find it in the project files, the repo, your Downloads folder or Drive (only the Radioactivity Lab is there), so I can\'t give it an honest ring yet.';
+const simQ=n=>({n,p:null,miss:['Share the file so it can be checked like the Radioactivity Lab','Check questions tagged to its stars, results sent to the tracker'],done:[SIMQ]});
+
+const B=[
+{n:'Foundations',sum:'The content skeleton everything hangs on.',subs:[
+ {n:'Master spec list',p:95,done:['553 statements for biology, chemistry and physics, from the current Pearson specs','Hub IDs (P1.19 style), Double Award flag, paper column','Student wording ("Key idea") plus teacher-only answer notes'],miss:['Official/student wording switch is in the mock-up only, not the live hub'],links:[L('Thread',T.spec)]},
+ {n:'Star groupings (65)',p:85,dec:['Check the Waves star groupings','Check the Energy star groupings'],done:['65 stars agreed for Forces, Electricity, Matter, Magnetism, Astrophysics and Radioactivity','Teaching order, not spec order'],miss:['Waves and Energy not yet checked by you']},
+ {n:'Unit points in the Core',p:50,dec:['OK that unit points (P1.1, P2.1 …) live in the Core as unit skills'],done:['Each unit tagged to the star that uses it (N/kg to Weight, Ω to Resistance)'],miss:['Not confirmed']},
+ {n:'Exam weighting analysis',p:100,done:['Average Paper 1P marks per topic from 54 papers, 2019 to 2026']},
+ {n:'Style guide v4',p:100,done:['Master guide in the repo and CLAUDE.md; red/amber/green kept as a conscious exception']}
+]},
+{n:'Hub engine',sum:'The Apps Script web app and Sheet: sign-in, saving, tracking. Built on 7 Dec, before the game design.',subs:[
+ {n:'Test build',p:75,done:['Sheet with 12 tabs (Ratings, Results, Exams, PPQBank…) and fake students','Web app deployed (version 4) behind school sign-in','Evidence colours, teacher alerts after 2+ results'],miss:['Knows nothing about stars, stages, rewards or the new Home','Built for spec points, not the 65 stars'],links:[L('Build thread',T.build)]},
+ {n:'Radioactivity Lab link',p:80,done:['Hub loads the lab from Drive and its check answers save to the tracker'],miss:['Hub points at an older Drive copy; radioactivity-lab-v19 (16 Nov) is the newest']},
+ {n:'Move guide',p:90,done:['Every ID, setting and step for moving to a school account']},
+ {n:'Hub code in Git',p:15,dec:['Go ahead with putting the Apps Script code in the repo'],done:['Repo exists and holds mock-ups and plans'],miss:['Code.gs and Index.html are not in it; that thread has waited since 8 Dec'],links:[L('Thread',T.git)]},
+ {n:'Safe simultaneous saves',p:0,miss:['LockService on Ratings, Results and ExamMarks, tested with 30 saves at once']},
+ {n:'Sim hosting',p:0,done:['Plan approved: host on GitHub Pages, iframe with origin check, Drive as fallback'],miss:['Not started']},
+ {n:'Speed (caching)',p:0,miss:['Cache reads, time calls before and after']},
+ {n:'Game wired to real data',p:0,miss:['All mock-ups run on made-up data; nothing yet reads the Sheet','Needs the star layer in the Sheet first']}
+]},
+{n:'Simulations',sum:'Your Physics Labs. One finished; the rest partly built.',subs:[
+ {n:'Radioactivity Lab',p:95,est:false,done:['Atoms, decay, half-life, Geiger counter, uses, fission and fusion','Check questions tagged to spec points save to the tracker','Version 19 on Drive (16 Nov)'],miss:['Link its threads to the 9 Radioactivity stars','Hidden story and full-marks unlock (designed, not built)']},
+ simQ('Forces sim'),simQ('Electricity sim'),simQ('Waves sim'),simQ('Energy sim'),simQ('Matter sim'),simQ('Magnetism sim'),simQ('Astrophysics sim'),
+ {n:'Sim rewards',p:40,dec:['OK the instrument per sim, gold instrument card and free mode'],done:['Decided: story unlocks when every thread has at least one star','Best-attempt rule: 6–7, 8–9, 10 out of 10'],miss:['Not built']}
+]},
+{n:'Galaxy map',sum:'The Living galaxy with nebula fog, on your painted plates.',subs:[
+ {n:'Living galaxy map',p:60,done:['map.html on the 4K plates, 65 stars with live stages, edge labels','It is the dashboard\'s Map tab'],miss:['You said the visuals aren\'t there yet: art pass, star ignition, semantic zoom'],links:[L('Map thread',T.map)]},
+ {n:'Star stage names',p:80,dec:['OK the names Glimmer and Fading'],done:['Protostar, Young star, Bright star agreed']},
+ {n:'Discoveries on the map',p:50,dec:['Map the 18 discovery objects to sub-topics'],done:['18 objects painted'],miss:['Not placed by sub-topic yet']},
+ {n:'Story (Lightkeeper)',p:40,dec:['OK the light story beats (first spark … Full Light)'],done:['Light = knowledge, dimming = forgetting, no villains'],miss:['Beat lines not written into the app']},
+ {n:'Map lenses',p:10,done:['Idea: radar for fading stars, evidence scanner, links between points'],miss:['Not designed']},
+ {n:'Chemistry and biology',p:5,done:['Ideas: living planet for biology, mansion or molecules for chemistry'],miss:['Physics first by agreement']}
+]},
+{n:'Home and dashboard',sum:'What a student sees first and the pages around it.',subs:[
+ {n:'Dashboard v2',p:75,done:['Galaxy, Observatory (album, bookshelf, plinths, achievements, instruments), tool chest','Rebuilt to your style guide on 15 Dec'],miss:['Waiting on your review'],links:[L('Mock-up','https://claude.ai/artifact/VvdMKSEcy5uucZjUcw3rZB'),L('Thread',T.dash)]},
+ {n:'Home page',p:70,dec:['Pick a Home version (6E recommended)'],done:['Six concepts, then five versions of idea 6 (6A to 6E)','6E has place tiles, scoreboard and Plan my own session'],miss:['Live Home not yet replaced'],links:[L('Compare','https://claude.ai/artifact/5CrptkXPimYnNeVciQnttd'),L('Thread',T.home)]},
+ {n:'Next-step engine',p:50,dec:['Approve the 6-rule priority ladder'],done:['Ladder drafted and working in the Home mock-up'],miss:['Runs on fake data'],links:[L('Tab',DOC+'#d4846408-87c6')]},
+ {n:'Tool chest',p:85,done:['Calculator with Ans and sin⁻¹, equations in words and symbols, units'],miss:['First-join unlock moment not built']},
+ {n:'Plan my own session',p:60,done:['Suggestion, one topic or several; 20 to 60 minutes; timed programme']},
+ {n:'Story off / plain view',p:60,done:['Plain words and no rewards when story is off'],miss:['Plain list view of the map not finished']},
+ {n:'Vega guide',p:15,done:['Idea: observatory guide in the next-step card, story mode only'],miss:['Not designed']}
+]},
+{n:'Revision and questions',sum:'What students actually do. The biggest gap.',subs:[
+ {n:'Activities plan',p:60,decN:12,dec:['12 decisions in the tab (fading-star flow, Spot the error, rescues, Honest judge and more)'],done:['Fading-star flow: check, fix, delayed re-check','Spot the error in 5 formats; anti-farming rules'],links:[L('Tab',DOC+'#d4846408-87c6'),L('Thread',T.act)]},
+ {n:'Confidence ratings',p:70,done:['Decided 16 Dec: rate per star, amber expands to spec points','5 levels in the Sheet'],miss:['Point-level expand not built']},
+ {n:'Quick-check questions',p:0,done:['Plan: about 25 per star, so about 1,600 in all; Electricity first (about 225)'],miss:['None written']},
+ {n:'Exam questions bank',p:40,done:['Your 4PH1_question_bank.xlsx: 2,230 question parts tagged by paper, series, spec point, command word and type'],miss:['Not imported (the hub has 4 sample parts)','Not mapped to the 65 stars','Question images and mark schemes not shared yet']},
+ {n:'Spot the error items',p:0,miss:['None written']},
+ {n:'Learning activities',p:10,done:['Designed: Key idea card, Explain it, Which is right?, Plan the practical, Expeditions'],miss:['No content, no screens']}
+]},
+{n:'Core skills and rocket',sum:'Maths and exam skills that build the rocket.',subs:[
+ {n:'Core skills plan',p:70,decN:4,dec:['Graph skills split into 4','The 5-step pattern for every rung','Mk I, II and III levels','Drop the titles rung'],done:['14 skills, graph ladder of 22 rungs','Diagnostic and test-integrity rules agreed 16 Dec'],links:[L('Tab',DOC+'#7c876490-07f4'),L('Thread',T.core)]},
+ {n:'Drawing graphs mock-up',p:0,dec:['Say yes to start it'],miss:['Next step, waiting on you']},
+ {n:'Skills diagnostic',p:25,done:['Rules agreed: adaptive, three 15-minute sittings, suggests a start only'],miss:['No questions or screens']},
+ {n:'Skill question banks',p:0,miss:['One bank per skill, 14 in all']},
+ {n:'Rocket plan',p:70,decN:6,dec:['6 decisions in the Rocket plan tab (Mk upgrades, sci-fi Act 2, fuel rule …)'],done:['14 parts, one per core skill; telescope to L2; no heat tiles'],links:[L('Tab',DOC+'#1c800402-4f65'),L('Thread',T.rocket)]},
+ {n:'Launch view',p:0,miss:['Not built; art is ready']}
+]},
+{n:'Rewards and Observatory',sum:'Books, cards, plinths and instruments.',subs:[
+ {n:'Rewards plan',p:70,decN:7,dec:['Fixed book order or student choice','Keep Honest judge?','Two discovery swaps (Mains, Electromagnetism)','Plinth list','Dome opens at 25% or 50%','Tool chest empty at start?','Source for the Musk quote'],done:['13 decisions made on 14 Dec'],links:[L('Tab',DOC+'#c45dd07b-4878'),L('Thread',T.rew)]},
+ {n:'Bookshelf and excerpts',p:85,decN:3,dec:['Robbins: quote card or book','HPMOR / Dawkins: card or reserve','The Martian: Classroom Edition?'],done:['8 books in shelf order','Excerpts chosen and pasted for most books'],links:[L('Tab',DOC+'#914f8c3d-795d'),L('Thread',T.books)]},
+ {n:'Album (86 cards)',p:25,done:['Card list drafted; foil card design mocked up'],miss:['Real archive images (Pale Blue Dot etc.) need saving by you']},
+ {n:'Quote cards (16)',p:30,done:['List drafted'],miss:['In-copyright passages to paste','Two quotes need source checks']},
+ {n:'Fact cards (16)',p:30,done:['List drafted']},
+ {n:'Plinth artefacts',p:60,done:['8 artefacts painted'],miss:['List not confirmed']},
+ {n:'Instruments',p:40,done:['Spectrometer and telescope liked; calculator first'],miss:['Not built']}
+]},
+{n:'Graphics',sum:'The artwork made so far, mostly with Gemini.',subs:[
+ {n:'Galaxy plates (4K)',p:100,done:['Lit and dark plates, aligned, web and 4K copies']},
+ {n:'Discovery objects (18)',p:100,done:['Three sprite sheets cut into 18 objects']},
+ {n:'Rocket set',p:100,done:['Cutaway, 18 part cards, 7 launch stills']},
+ {n:'Observatory room',p:100,done:['Accepted 14 Dec']},
+ {n:'Plinth artefacts',p:90,done:['8 painted artefacts']},
+ {n:'Book covers',p:75,done:['6 final cloth hardbacks'],miss:['We Are Legion and HPMOR are placeholders']},
+ {n:'Book spines',p:0,miss:['8 spines to match the covers']},
+ {n:'Unlock and place icons',p:10,miss:['Not made']},
+ {n:'Real archive images',p:5,miss:['NASA and archive images for the album; the sites are blocked here, so you save them']}
+]},
+{n:'Revision planner',sum:'Exams, free time, weekly timetable and timed sessions.',subs:[
+ {n:'Planner mock-up',p:70,decN:9,dec:['9 decisions in the Revision planner tab'],done:['Calmer version after your feedback'],links:[L('Mock-up','https://claude.ai/artifact/C18VthYZi6sdd24mVSmH8P'),L('Tab',DOC+'#8ef972aa-0a1f'),L('Thread',T.plan)]},
+ {n:'Exams and free times',p:75,done:['Exam dates, weekly targets, Fill my week']},
+ {n:'Weekly timetable',p:70,done:['Mon to Sun blocks, repeats weekly, undo and redo']},
+ {n:'Session builder',p:70,done:['"How long have you got?" builds a timed physics session']}
+]},
+{n:'Getting started',sum:'Sign-up and the first ten minutes.',subs:[
+ {n:'Sign-up and predicted grade',p:10,done:['Rule agreed: predicted grade sets the starting point only'],miss:['Not designed']},
+ {n:'Starting content check',p:0,miss:['Not designed']},
+ {n:'First-join tool chest',p:50,done:['Decided: tool chest unlocks on joining']},
+ {n:'Story opening',p:20,done:['Prologue idea'],miss:['Not written']}
+]},
+{n:'Teacher view and pilot',sum:'What you see, and getting it in front of a class.',subs:[
+ {n:'Teacher view',p:5,done:['Referred to everywhere (flags, alerts)'],miss:['Never designed']},
+ {n:'Alerts',p:40,done:['Test build flags "rated high, scored low" after 2+ results'],miss:['Not in any mock-up']},
+ {n:'Teacher marks import',p:30,done:['ExamMarks tab, one row per student per question part'],miss:['Your mark sheet headings still to come']},
+ {n:'Pilot (1 class, 2 weeks)',p:0,miss:['Checklist and what to watch not written']},
+ {n:'Full rollout',p:0}
+]}
+];
+
+// compute
+const avg=a=>{const v=a.filter(x=>x!=null);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length):null};
+B.forEach(b=>{b.subs.forEach(s=>{s.d=s.decN||(s.dec?s.dec.length:0)});b.p=avg(b.subs.map(s=>s.p));b.d=b.subs.reduce((t,s)=>t+s.d,0)});
+const totD=B.reduce((t,b)=>t+b.d,0),all=B.flatMap(b=>b.subs),zero=all.filter(s=>s.p===0).length,unk=all.filter(s=>s.p==null).length,ovr=avg(B.map(b=>b.p));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('figs').innerHTML=[[`~${ovr}%`,'overall, averaged by area'],[totD,'decisions waiting on you'],[all.filter(s=>s.p>=90).length,'parts done or nearly'],[zero,'parts not started'],[unk,'sims I can\'t see yet']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
+
+// layout
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('svg'),W=1600,H=1600,CX=800,CY=800;
+let html='';
+const ring=(x,y,r,p,w)=>{
+ if(p==null)return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#a6b0c8" stroke-width="2" stroke-dasharray="4 4"/>`;
+ const c=2*Math.PI*r,len=c*p/100;
+ return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--track)" stroke-width="${w}"/>`+(p>0?`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--ring)" stroke-width="${w}" stroke-linecap="${p<100?'round':'butt'}" stroke-dasharray="${len} ${c}" transform="rotate(-90 ${x} ${y})"/>`:'');
+};
+const badge=(x,y,n)=>n?`<g><rect x="${x-11}" y="${y-10}" width="${n>9?28:22}" height="20" rx="10" fill="var(--dec)"/><text x="${x+(n>9?3:0)}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="800" style="fill:#000">${n}</text></g>`:'';
+let lines='',nodes='';
+const slots=all.length+B.length,step=2*Math.PI/slots,RB=270,RS=560;let k=0;
+B.forEach((b,i)=>{
+ const n=b.subs.length,a0=-Math.PI/2+(k+0.5)*step,mid=a0+(n-1)*step/2;
+ const rb=i%2?RB+70:RB-20;b.x=CX+rb*Math.cos(mid);b.y=CY+rb*Math.sin(mid);
+ lines+=`<line data-b="${i}" x1="${CX}" y1="${CY}" x2="${b.x}" y2="${b.y}" stroke="#3a4666" stroke-width="3"/>`;
+ b.subs.forEach((s,j)=>{
+  const t=a0+j*step;s.t=t;
+  s.x=CX+RS*Math.cos(t);s.y=CY+RS*Math.sin(t);
+  const ex=CX+(RS-120)*Math.cos(t),ey=CY+(RS-120)*Math.sin(t);
+  lines+=`<path data-b="${i}" d="M${b.x},${b.y} Q${ex},${ey} ${s.x},${s.y}" fill="none" stroke="#2c3756" stroke-width="1.5"/>`;
+  let deg=t*180/Math.PI;const flip=Math.cos(t)<0;if(flip)deg+=180;const sg=flip?-1:1;
+  const bd=s.d?`<rect x="${sg*24-(flip?24:0)}" y="-10" width="24" height="20" rx="10" fill="var(--dec)"/><text x="${sg*24+(flip?-12:12)}" y="5" text-anchor="middle" font-size="13" font-weight="800" style="fill:#000">${s.d}</text>`:'';
+  nodes+=`<g class="node" tabindex="0" role="button" data-b="${i}" data-s="${j}" aria-label="${esc(s.n)}"><circle class="halo" cx="${s.x}" cy="${s.y}" r="20" fill="none" stroke="none"/><circle class="fill" cx="${s.x}" cy="${s.y}" r="15" fill="#10182c"/>${ring(s.x,s.y,15,s.p,5)}<text x="${s.x}" y="${s.y+4}" text-anchor="middle" font-size="10" font-weight="700">${s.p==null?'?':s.p}</text><g transform="translate(${s.x},${s.y}) rotate(${deg})">${bd}<text x="${sg*(s.d?54:24)}" y="5" text-anchor="${flip?'end':'start'}" font-size="16" font-weight="500">${esc(s.n)}</text></g></g>`;
+ });
+ k+=n+1;
+});
+B.forEach((b,i)=>{
+ nodes+=`<g class="node" tabindex="0" role="button" data-b="${i}" aria-label="${esc(b.n)}"><circle class="halo" cx="${b.x}" cy="${b.y}" r="50" fill="none" stroke="none"/><circle class="fill" cx="${b.x}" cy="${b.y}" r="42" fill="#121b33"/>${ring(b.x,b.y,42,b.p,9)}<text x="${b.x}" y="${b.y+8}" text-anchor="middle" font-size="22" font-weight="800">${b.p}%</text><text x="${b.x}" y="${b.y+68}" text-anchor="middle" font-size="18" font-weight="800" paint-order="stroke" stroke="#070b16" stroke-width="5">${esc(b.n)}</text>${badge(b.x+36,b.y-36,b.d)}</g>`;
+});
+nodes+=`<g class="node" tabindex="0" role="button" data-c="1" aria-label="Whole app"><circle class="fill" cx="${CX}" cy="${CY}" r="70" fill="#121b33" stroke="#3a4666" stroke-width="2"/>${ring(CX,CY,70,ovr,12)}<text x="${CX}" y="${CY-4}" text-anchor="middle" font-size="20" font-weight="800">Lightkeeper</text><text x="${CX}" y="${CY+22}" text-anchor="middle" font-size="18">~${ovr}%</text></g>`;
+svg.innerHTML=`<g id="lines">${lines}</g><g id="nodes">${nodes}</g>`;
+
+// fit viewBox to content
+const bb=svg.getBBox();const pad=30;const FULL=[bb.x-pad,bb.y-pad,bb.width+2*pad,bb.height+2*pad];
+let cur=FULL.slice(),anim;
+const setVB=v=>svg.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const zoomTo=v=>{cancelAnimationFrame(anim);if(reduce){cur=v;setVB(v);return}const from=cur.slice(),t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);cur=from.map((f,i)=>f+(v[i]-f)*e);setVB(cur);if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+setVB(FULL);
+
+const panel=document.getElementById('panel');
+const subBtns=b=>`<div class="subs">${b.subs.map((s,j)=>`<button data-b="${B.indexOf(b)}" data-s="${j}"><span>${esc(s.n)}</span><span class="mini${s.p==null?' unk':''}"><i style="width:${s.p||0}%"></i></span><span>${s.p==null?'?':s.p+'%'} ${s.d?`<span class="badge">${s.d}</span>`:''}</span></button>`).join('')}</div>`;
+const showCentre=()=>{panel.innerHTML=`<div class="crumb">Whole app</div><h2>Twelve areas</h2><p>Click any area on the map, or one below, to zoom in. Click a part to see what's done, what's missing and what's waiting on you.</p><div class="subs">${B.map((b,i)=>`<button data-b="${i}"><span>${esc(b.n)}</span><span class="mini"><i style="width:${b.p}%"></i></span><span>${b.p}% ${b.d?`<span class="badge">${b.d}</span>`:''}</span></button>`).join('')}</div>`};
+const showBranch=i=>{const b=B[i];panel.innerHTML=`<div class="crumb"><a href="#" data-c="1">Whole app</a> › ${esc(b.n)}</div><h2>${esc(b.n)}</h2><p>${esc(b.sum)}</p><div class="pct"><svg width="70" height="70" viewBox="0 0 70 70">${ring(35,35,28,b.p,8)}</svg><b>~${b.p}%</b>${b.d?`<span class="badge">${b.d} to decide</span>`:''}</div><h3>Parts</h3>${subBtns(b)}`};
+const li=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+const showSub=(i,j)=>{const b=B[i],s=b.subs[j];panel.innerHTML=`<div class="crumb"><a href="#" data-c="1">Whole app</a> › <a href="#" data-b="${i}">${esc(b.n)}</a></div><h2>${esc(s.n)}</h2><div class="pct"><svg width="70" height="70" viewBox="0 0 70 70">${ring(35,35,28,s.p,8)}</svg><b>${s.p==null?'Not seen':(s.est===false?'':'~')+s.p+'%'}</b></div>${s.dec?`<h3>Waiting on you</h3><ul class="decs">${s.dec.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${s.done?`<h3>Done</h3>${li(s.done)}`:''}${s.miss?`<h3>Missing</h3>${li(s.miss)}`:''}${s.links?`<h3>Open</h3><div class="links">${s.links.map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join('')}</div>`:''}`};
+
+const sel=(bi,si)=>{
+ document.querySelectorAll('.node').forEach(n=>n.classList.remove('sel'));
+ document.querySelectorAll('#nodes .node,#lines line').forEach(n=>n.classList.toggle('dim',bi!=null&&n.dataset.b!=null&&+n.dataset.b!==bi));
+ if(bi==null){zoomTo(FULL);showCentre();return}
+ const b=B[bi],xs=[b.x,...b.subs.map(s=>s.x)],ys=[b.y,...b.subs.map(s=>s.y)];
+ let x0=Math.min(...xs)-250,x1=Math.max(...xs)+250,y0=Math.min(...ys)-200,y1=Math.max(...ys)+200;
+ const asp=FULL[2]/FULL[3];let w=x1-x0,h=y1-y0;if(w/h<asp){const nw=h*asp;x0-=(nw-w)/2;w=nw}else{const nh=w/asp;y0-=(nh-h)/2;h=nh}
+ zoomTo([x0,y0,w,h]);
+ const q=si==null?`.node[data-b="${bi}"]:not([data-s])`:`.node[data-b="${bi}"][data-s="${si}"]`;
+ document.querySelector(q)?.classList.add('sel');
+ si==null?showBranch(bi):showSub(bi,si);
+};
+const act=e=>{const t=e.target.closest('[data-b],[data-c]');if(!t)return;e.preventDefault();if(t.dataset.c){sel(null);return}sel(+t.dataset.b,t.dataset.s!=null?+t.dataset.s:null)};
+svg.addEventListener('click',act);panel.addEventListener('click',act);
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')act(e)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')sel(null)});
+
+// list
+document.getElementById('list').innerHTML=B.map(b=>`<section><h3>${esc(b.n)} <span class="tag">~${b.p}%</span>${b.d?`<span class="badge">${b.d}</span>`:''}</h3>${b.subs.map(s=>`<div class="row"><span>${esc(s.n)}</span><span class="mini${s.p==null?' unk':''}"><i style="width:${s.p||0}%"></i></span><span>${s.p==null?'?':s.p+'%'}${s.d?` <span class="badge">${s.d}</span>`:''}</span><span class="note">${esc((s.dec&&s.dec.length?'Decide: '+s.dec.join('; '):(s.miss||s.done||[''])[0]))}</span></div>`).join('')}</section>`).join('');
+const views={vMap:'map',vList:'list'};
+const setView=v=>{for(const id in views)document.getElementById(id).setAttribute('aria-pressed',views[id]===v);document.getElementById('mapview').style.display=v==='list'?'none':'';document.getElementById('list').style.display=v==='list'?'block':'none';if(v!=='list')sel(null)};
+for(const id in views)document.getElementById(id).addEventListener('click',()=>setView(views[id]));
+showCentre();
+}
+</script>
+</body>
+</html>
