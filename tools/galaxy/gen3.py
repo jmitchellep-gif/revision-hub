@@ -19,10 +19,17 @@ def bnd(i,r):  # border phase (absolute, spiral-relative) after arm o[i] at radi
 def sector(k,r):
     i=pos[k];lo=bnd(i-1,r);hi=bnd(i,r);w=(hi-lo)%TAU;return lo,w
 CF={}
+Lb=rgb2lab(nd.gaussian_filter(img,(7,7,0)))[...,0]
 for k in range(8):
-    rr=np.linspace(25,600,300);lo,w=sector(k,rr);mid=np.angle(np.exp(1j*(lo+w/2-ph[k])))
-    CF[k]=np.polyfit(np.log(rr),mid,2,w=np.sqrt(rr))
-def centre(k,r): return ph[k]+np.polyval(CF[k],np.log(r))
+    rr=np.linspace(25,600,300);lo,w=sector(k,rr);mid=[];wt=[]
+    for r_,l_,w_ in zip(rr,lo,w):
+        f=np.linspace(.12,.88,60);x,y=toimg(np.full_like(f,r_),l_+f*w_+np.log(r_)/b)
+        v=nd.map_coordinates(Lb,[y,x],order=1,mode='nearest');v=v-v.min()
+        wv=v**3+1e-9;fc=(f*wv).sum()/wv.sum()   # brightness-weighted centre across the arm
+        mid.append(np.angle(np.exp(1j*(l_+fc*w_-ph[k]))));wt.append(np.sqrt(r_)*(v.max()+1))
+    mid=nd.gaussian_filter1d(np.array(mid),6)
+    CF[k]=np.polyfit(np.log(rr),mid,3,w=np.array(wt))
+def centre(k,r): return ph[k]+np.polyval(CF[k],np.log(np.maximum(r,50)))
 R0=30.;rmax=np.zeros(8);lab=np.zeros((H,W),int);al=np.zeros((H,W));prog=np.zeros((H,W))
 ss=lambda a,b_,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b_-a),0,1))
 arms=[];tabs=[];cent=[]
@@ -55,7 +62,7 @@ for k,a in enumerate(A):
         qq=old['stars'][st['id']][2];h=fnv(st['id']);h2=fnv(st['id']+'~');side=(1 if j%2 else -1)*(-1 if h2>.85 else 1)
         qn=qq*.93;off=side*(.05+.17*h)
         for _ in range(40):
-            rr=float(np.interp(qn,f,r));lo,w=sector(k,rr);x,y=toimg(rr,centre(k,rr)+w*off+np.log(rr)/b)
+            rr=float(np.interp(qn,f,r));lo,w=sector(k,rr);x,y=toimg(rr,centre(k,rr)+w*off*.55+np.log(rr)/b)
             xi,yi=int(round(x)),int(round(y))
             if 0<=xi<W and 0<=yi<H and lab[yi,xi]==k+1 and al[yi,xi]>.6: break
             off*=.7;qn-=.006
