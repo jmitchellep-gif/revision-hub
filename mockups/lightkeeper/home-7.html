@@ -109,7 +109,7 @@ body{background:#07060a}
 <div class="ui" id="ui"><header class="top6" id="top"></header><section class="lcol" id="lcol"></section><section class="ppan" id="ppan" aria-label="Topics"></section><section class="strip7" id="strip" aria-label="At a glance"></section></div>
 <div class="gview" id="gview" role="dialog" aria-label="Your galaxy"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
-<script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="artefacts.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
 <script>
 {
 const {esc,ic}=HK;
@@ -168,13 +168,14 @@ function render(){const st=HK.story;if(!st){location.href="home-plain.html";retu
  document.getElementById("ppan").innerHTML=`<h3 style="margin:0 0 8px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)">Topics</h3>${HK.topicRows(11,0,1)}`;
  plinths();const s=document.getElementById("strip");s.innerHTML=strip();fit();requestAnimationFrame(()=>HKC.drawIn(s))}
 /* collection and tools behind the bookshelf (made-up earned items) */
-const BOOKS=[["hitchhikers-guide","The Hitchhiker's Guide to the Galaxy"],["the-martian","The Martian"],["enders-game","Ender's Game"],["foundation","Prelude to Foundation"],["northern-lights","Northern Lights"],["all-systems-red","All Systems Red"],["we-are-legion","We Are Legion (We Are Bob)"],["hpmor","Harry Potter and the Methods of Rationality"]];
+/* same shelf order as books.js: the i-th book earned is book-open.html?b=i */
+const BOOKS=[["hitchhikers-guide","The Hitchhiker's Guide to the Galaxy"],["all-systems-red","All Systems Red"],["the-martian","The Martian"],["we-are-legion","We Are Legion (We Are Bob)"],["enders-game","Ender's Game"],["hpmor","Harry Potter and the Methods of Rationality"],["foundation","Prelude to Foundation"],["northern-lights","Northern Lights"]];
 const CARDS=["star-cluster","binary-star","comet","ringed-planet","sun-like-star","pulsar","earth-aurora","cratered-moon","red-giant","white-dwarf","magnetar","quasar"];
-function coll(){const nb=3,nc=9,arts=HK.TOPICS.map((t,i)=>({t,f:ART[i],got:t.lit===t.total&&t.total>0}));
+function coll(){const HA=window.LK_ARMS&&LK_ARMS("half"),nb=HA?HA.length:3,nc=9,arts=HK.TOPICS.map((t,i)=>({t,f:ART[i],got:t.lit===t.total&&t.total>0}));
  return `<button class="btn back" data-door="close">${ic("back",18)}Back to the room</button><h2>Collection and tools</h2><span class="cnt">${nb} of 8 books · ${arts.filter(a=>a.got).length} of 8 artefacts · 38 of 86 cards</span>
  <div class="shelf7" style="flex:.8"><h3>Tools</h3><div class="row">${[["calc","Calculator","Also on screen in every question"],["paper","Equations","Pearson's list, words and symbols"],["book","Specification","Every point, with your ratings"]].map(([i,n,d],k)=>`<button class="it tool" data-tool-open="${k}">${ic(i,26)}${n}<span>${d}</span></button>`).join("")}</div></div>
- <div class="shelf7"><h3>Books</h3><div class="row">${BOOKS.map(([f,t],i)=>i<nb?`<button class="it" data-item="${esc(t)}"><img src="img/books/${f}.png" alt="${esc(t)}"></button>`:`<span class="it lock">${i===nb?"Next: complete an arm":"?"}</span>`).join("")}</div></div>
- <div class="shelf7"><h3>Artefacts</h3><div class="row">${arts.map(a=>a.got?`<button class="it art" data-item="${esc(a.t.short)} artefact"><img src="img/artefacts/${a.f}.png" alt=""></button>`:`<span class="it lock">${esc(a.t.short)}<br>light every star</span>`).join("")}</div></div>
+ <div class="shelf7"><h3>Books</h3><div class="row">${BOOKS.map(([f,t],i)=>i<nb?`<button class="it" data-go="book-open.html?b=${i}" title="${esc(t)}"><img src="img/books/${f}.png" alt="${esc(t)}"></button>`:`<span class="it lock">${i===nb?"Next: light half an arm":"?"}</span>`).join("")}</div></div>
+ <div class="shelf7"><h3>Artefacts</h3><div class="row">${arts.map(a=>a.got?`<button class="it art" data-go="artefact.html?a=${a.f}" title="${esc(a.t.short)}"><img src="img/artefacts/${a.f}.png" alt="${esc(a.t.short)} artefact"></button>`:`<span class="it lock">${esc(a.t.short)}<br>light every star</span>`).join("")}</div></div>
  <div class="shelf7"><h3>Cards</h3><div class="row">${CARDS.map((f,i)=>i<nc?`<button class="it card${i===2?" rare":i===5?" gold":""}" data-item="${f.replace(/-/g," ")}"><img src="img/disc/${f}.png" alt="${f.replace(/-/g," ")}"></button>`:`<span class="it lock">?</span>`).join("")}</div></div>`}
 let VIEW=null;
 function show(v,t){VIEW=v;const g=document.getElementById("gview"),c=document.getElementById("cview");
@@ -184,6 +185,7 @@ document.addEventListener("click",e=>{const d=e.target.closest("[data-door]");if
   if(k==="close")show(null);else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic")show("galaxy",d.dataset.t);else if(k==="plan")HKP.open();else if(k==="rocket")location.href="rocket.html";return}
  const to=e.target.closest("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
  const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-home7-tab",TAB)}catch(x){}render();return}
+ const gl=e.target.closest("[data-go]");if(gl){location.href=gl.dataset.go;return}
  const it=e.target.closest("[data-item]");if(it)HK.toast(`In the real hub this opens <b>${esc(it.dataset.item)}</b> close up.`)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW)show(null)});
 HK.on(render);addEventListener("resize",render);

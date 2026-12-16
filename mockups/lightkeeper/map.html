@@ -250,7 +250,7 @@ function celebrate(v,arm){if(RM||ready<2)return;CEL={v,all:ALLV.has(v),arm:Math.
 const ramp=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
 /* ?celt=ms freezes the moment at that time (for checking frames) */
 const CELT=(location.search.match(/[?&]celt=(\d+)/)||[])[1];
-function celState(now){if(!CEL)return null;const t=CELT!=null?+CELT:now-CEL.t0,T=TOP[CEL.arm],ns=T.nodes,ring=n=>{if(!CEL.rung[n.s.id]){CEL.rung[n.s.id]=1;FX.push({x:n.x,y:n.y,t0:now})}},stop=e=>{if(t>e&&CELT==null){CEL=null;return true}};
+function celState(now){if(!CEL)return null;const t=CELT!=null?+CELT:now-CEL.t0,T=TOP[CEL.arm],ns=T.nodes,ring=n=>{if(!CEL.rung[n.s.id]){CEL.rung[n.s.id]=1;FX.push({x:n.x,y:n.y,t0:now})}},stop=e=>{if(t>e&&CELT==null){CEL=null;celEnd();return true}};
  if(CEL.v==="flare"){if(stop(5200))return null;
   return{tw:.5*(1-ramp(t,3000,5200)),dim:.62*ramp(t,500,1300)*(1-ramp(t,1300,1550)),surge:.35*ramp(t,1300,1600)*(1-ramp(t,1700,4600)),flares:[{i:CEL.arm,a:1.1*ramp(t,1300,1650)*(1-ramp(t,1750,4800))}]}}
  if(CEL.v==="wave"){if(stop(5400))return null;const A=T.arm,front=ramp(t,500,2900)*1.08;
@@ -283,7 +283,9 @@ function celState(now){if(!CEL)return null;const t=CELT!=null?+CELT:now-CEL.t0,T
   return{tw:.35*ramp(t,ig,ig+200)*(1-ramp(t,ig+1500,end)),dim:.55*ramp(t,0,500)*(1-ramp(t,ig,ig+500)),surge:.45*ramp(t,ig+100,ig+500)*(1-ramp(t,ig+700,end)),
    flares:TOP.map((T,i)=>({i,a:.7*ramp(t,ig+150,ig+700)*(1-ramp(t,ig+1000,end))})),
    core:{g:ramp(t,300,ig)*(1-ramp(t,ig,ig+250)),f:ramp(t,ig,ig+90)*(1-ramp(t,ig+120,ig+1800)),r:ramp(t,ig,ig+1200)**.5,sw:ramp(t,ig+40,ig+1500),lit:ramp(t,ig,ig+400)}}}
- CEL=null;return null}
+ CEL=null;celEnd();return null}
+/* ?then=artefact.html?a=<id>&reveal=1: after a finishing moment, open what it earned (only that page is allowed) */
+function celEnd(){const m=location.search.match(/[?&]then=([^&]+)/),u=m&&decodeURIComponent(m[1]);if(!u||!/^artefact\.html\?a=[a-z-]+(&reveal=1)?$/.test(u))return;setTimeout(()=>{const h=new URL(u,location.href).href;try{top.location.href=h}catch(e){location.href=h}},500)}
 addEventListener("message",e=>{const d=e.data;if(d&&d.lkCelebrate)celebrate(d.lkCelebrate,d.arm)});
 {const m=location.search.match(/[?&]celebrate=(\w+)/);if(m){const a=+((location.search.match(/[?&]arm=(\d)/)||[])[1]||7)-1;const go=()=>ready<2?setTimeout(go,100):setTimeout(()=>celebrate(m[1],a),CELT!=null?0:600);go()}}
 /* draw only when something changes: still by default, light on Chromebooks */

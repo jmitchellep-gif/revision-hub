@@ -147,7 +147,7 @@ const MOMENTS=[
  ["part","Build a rocket part","A setup task fits a part",()=>"rocket.html?moment=part"],
  ["launch","Launch","Lift-off to orbit",()=>"rocket.html?moment=launch"],
  ["shutters","The shutters open","Pale Blue Dot, then the colour galaxy",()=>"moment.html?m=shutters"],
- ["arm","Finish a topic","Every star on the main sequence: the arm lights fully",()=>{const t=unfinished();return `map.html?bright=${t}&celebrate=waveflare&arm=${t}#topic-${t}`}],
+ ["arm","Finish a topic","Every star on the main sequence: the arm lights fully",()=>{const t=unfinished();const art=["hammer-feather","tesla-coil","galileo-telescope","heat-shield","depth-gauge","lodestone-compass","curie-notebook","golden-record"][t-1];return `map.html?bright=${t}&celebrate=waveflare&arm=${t}&then=${encodeURIComponent("artefact.html?a="+art+"&reveal=1")}#topic-${t}`}],
  ["core","Every star lit","The galaxy core ignites",()=>"map.html?const=all&celebrate=core"],
  ["book","Open a reward book","A book earned along the way",()=>"book-open.html"]];
 
