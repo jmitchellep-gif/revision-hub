@@ -50,7 +50,7 @@ The proposal moves 8 skills that come up often in exams into Mk I, so every stud
 | S3 Practical skills | 13 Variables and planning, 14 Measuring well | S3.1 to S3.6 |
 | S4 Exam technique | 11 Command words, 12 Explanations and extended answers, 15 Precise language | S4.1 to S4.9 |
 
-Topic and rung numbers (1.1, 8.3 and so on) keep their earlier numbering for now. Each skill's Mk level adds to the brightness of the galaxy core; the rocket and its parts now come from other rewards.
+Topic and rung numbers (1.1, 8.3 and so on) keep their earlier numbering for now. Each skill's Mk level adds to the brightness of the galaxy core; the rocket and its parts now come from other rewards, apart from one taster part for a student's first core-skill rung.
 
 ## Mk structure (the decision above)
 
