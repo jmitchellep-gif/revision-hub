@@ -1,0 +1,117 @@
+{
+ "P1.19": {
+  "key": [
+   "Stopping distance = thinking distance + braking distance.",
+   "Thinking distance: how far the car travels during the driver's reaction time, before the brakes come on.",
+   "Braking distance: how far the car travels while the brakes slow it to a stop."
+  ],
+  "ex": {
+   "q": "A car travels at 20 m/s. The driver's reaction time is 0.7 s and the braking distance is 24 m. What is the stopping distance?",
+   "steps": [
+    "thinking distance = speed × reaction time",
+    " = 20 × 0.7",
+    " = 14 m",
+    "stopping distance = thinking distance + braking distance",
+    " = 14 + 24",
+    " = 38 m"
+   ]
+  },
+  "wrong": "Reading the thinking distance and the braking distance correctly, then giving only one of them as the stopping distance.",
+  "right": "Add the two parts: stopping distance = thinking distance + braking distance."
+ },
+ "P1.20": {
+  "key": [
+   "Thinking distance increases with a higher speed and a longer reaction time: tiredness, alcohol, drugs and distractions such as a phone.",
+   "Braking distance increases with a higher speed, a larger mass, a wet or icy road, and worn tyres or brakes.",
+   "Speed is the only factor that increases both. Double the speed doubles the thinking distance, but the braking distance increases by much more."
+  ],
+  "ex": {
+   "q": "A driver's reaction time goes from 0.6 s to 1.4 s while she uses a phone. How much longer is her stopping distance at 25 m/s?",
+   "steps": [
+    "braking distance doesn't depend on the driver, so only the thinking distance changes",
+    "extra reaction time = 1.4 − 0.6 = 0.8 s",
+    "extra distance = speed × extra reaction time",
+    " = 25 × 0.8",
+    " = 20 m"
+   ]
+  },
+  "wrong": "Naming a factor without saying which way it changes ('mass', 'the weather'), or saying alcohol or tiredness increases the braking distance.",
+  "right": "Give the factor with its direction and link it to the right distance: 'a larger mass increases the braking distance'; 'alcohol increases the reaction time, so the thinking distance increases'."
+ },
+ "P1.21": {
+  "key": [
+   "A falling object has two forces on it: its weight downwards and air resistance (drag) upwards. Call the downward force weight, never 'gravity'.",
+   "At first weight is bigger than air resistance, so it accelerates. Air resistance grows with speed, so the resultant force and the acceleration get smaller.",
+   "When air resistance equals weight, the resultant force is zero and the object falls at a constant speed: its terminal velocity.",
+   "Opening a parachute makes air resistance bigger than weight, so the skydiver slows down (still moving down) until the forces balance at a lower terminal velocity."
+  ],
+  "ex": {
+   "q": "A skydiver of mass 75 kg falls. At one moment the air resistance on him is 450 N. g = 10 N/kg. What is the resultant force on him?",
+   "steps": [
+    "W = m × g",
+    " = 75 × 10",
+    " = 750 N",
+    "resultant force = 750 − 450",
+    " = 300 N downwards"
+   ]
+  },
+  "wrong": "Saying the object slows down as air resistance increases, before it reaches terminal velocity.",
+  "right": "It keeps speeding up, but its acceleration decreases, because the resultant force (weight − air resistance) gets smaller."
+ },
+ "P1.22": {
+  "key": [
+   "Hang the spring, wire or rubber band from a clamp stand. Clamp a metre rule vertically beside it and measure its original length.",
+   "Add masses one at a time. Force = weight of the masses (100 g gives 1 N with g = 10 N/kg). Measure the new length each time, with your eye level with a pointer to avoid parallax.",
+   "Extension = stretched length − original length. Plot a graph of extension against force, including the point at the origin."
+  ],
+  "ex": {
+   "q": "A spring is 4.0 cm long. A 300 g mass stretches it to 9.6 cm. g = 10 N/kg. Find the force and the extension.",
+   "steps": [
+    "m = 300 g = 0.3 kg",
+    "F = m × g",
+    " = 0.3 × 10",
+    " = 3 N",
+    "extension = stretched length − original length",
+    " = 9.6 − 4.0",
+    " = 5.6 cm"
+   ]
+  },
+  "wrong": "Plotting the stretched length instead of the extension, or leaving out the measuring instrument (a ruler) when describing the method.",
+  "right": "Measure the length with a metre rule, then work out extension = stretched length − original length for every load before plotting."
+ },
+ "P1.23": {
+  "key": [
+   "Hooke's law: the extension is directly proportional to the force, up to the limit of proportionality.",
+   "On a force-extension graph this is the first straight section through the origin.",
+   "Beyond the limit of proportionality the graph curves: extension is no longer proportional to force. Springs and metal wires obey Hooke's law for small forces; rubber bands don't."
+  ],
+  "ex": {
+   "q": "A spring obeys Hooke's law. A 4 N force stretches it by 5.0 cm. What extension does a 6 N force give (below the limit of proportionality)?",
+   "steps": [
+    "extension for 1 N = 5.0 ÷ 4",
+    " = 1.25 cm",
+    "extension for 6 N = 1.25 × 6",
+    " = 7.5 cm"
+   ]
+  },
+  "wrong": "Describing only a pattern ('as the force increases, the extension increases'), or calling the end of the straight section the 'elastic limit'.",
+  "right": "Say 'the extension is directly proportional to the force, up to the limit of proportionality', and point to the straight line through the origin."
+ },
+ "P1.24": {
+  "key": [
+   "Elastic behaviour: the ability of a material to recover its original shape after the forces causing deformation have been removed.",
+   "Elastic is not the same as obeying Hooke's law: a rubber band does not obey Hooke's law, but it does return to its original length.",
+   "A material stretched too far is permanently deformed: when unloaded, it stays longer than its original length."
+  ],
+  "ex": {
+   "q": "A spring is 4.0 cm long. With a large load it is 9.5 cm long. When the load is removed it is 4.6 cm long. Did it behave elastically?",
+   "steps": [
+    "length after unloading − original length = 4.6 − 4.0",
+    " = 0.6 cm",
+    "it did not return to its original length, so it did not behave elastically"
+   ]
+  },
+  "wrong": "Writing about Hooke's law instead of elastic behaviour, or saying 'it returns to its original shape' without saying when.",
+  "right": "Say it recovers its original shape (or length) when the forces causing the deformation are removed."
+ }
+}

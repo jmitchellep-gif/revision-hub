@@ -1,0 +1,97 @@
+{
+ "P1.13": {
+  "key": [
+   "A vector quantity has a size (magnitude) and a direction. A scalar quantity has a size only. Both have a size: only vectors have a direction.",
+   "Vectors: velocity, acceleration and every force (weight, friction, drag, tension, upthrust, thrust).",
+   "Scalars: speed, distance, mass, time, energy, temperature, power and charge. A + or − sign on a charge or a temperature is not a direction.",
+   "Velocity is speed in a given direction. Moving at a steady speed round a bend, the velocity changes because the direction changes."
+  ],
+  "ex": {
+   "q": "Car P drives north at 20 m/s. Car Q drives south at 20 m/s. Compare their speeds and their velocities.",
+   "steps": [
+    "speed has a size only: P and Q both have a speed of 20 m/s",
+    "velocity has a size and a direction: P is 20 m/s north, Q is 20 m/s south",
+    "so they have the same speed but different velocities"
+   ]
+  },
+  "wrong": "Saying 'a vector has a direction' without its size, or calling weight a scalar because mass is one.",
+  "right": "A vector has a size and a direction; a scalar has a size only. Weight is a force, so it is a vector; mass is a scalar."
+ },
+ "P1.14": {
+  "key": [
+   "Every force has a size (in newtons) and acts in a direction, so force is a vector.",
+   "On a force diagram the length of an arrow shows the size of the force and the arrowhead shows its direction.",
+   "Weight always acts downwards, towards the centre of the Earth, whichever way the object is moving.",
+   "Because force is a vector, forces in the same direction add and forces in opposite directions partly cancel."
+  ],
+  "ex": {
+   "q": "A box is pushed to the right with a force of 50 N. Friction of 20 N acts on it to the left. What is the resultant force?",
+   "steps": [
+    "the forces act in opposite directions, so subtract",
+    "resultant force = 50 − 20",
+    " = 30 N to the right"
+   ]
+  },
+  "wrong": "Adding the sizes of forces whatever their directions, or labelling weight as 'gravity'.",
+  "right": "Force is a vector: give its size and its direction (30 N to the right), and call the downward force weight."
+ },
+ "P1.4": {
+  "key": [
+   "Average speed = distance moved ÷ time taken. It is on the equation sheet: rearrange it to distance = speed × time, or time = distance ÷ speed.",
+   "For m/s, the distance must be in metres (km × 1000) and the time in seconds (minutes × 60, hours × 3600). To change km/h to m/s, divide by 3.6.",
+   "For a journey in parts, average speed = total distance ÷ total time, including time spent stopped. Never take the mean of the speeds.",
+   "Check your answer is sensible: walking about 1.5 m/s, cycling about 6 m/s, a car on a motorway about 30 m/s."
+  ],
+  "ex": {
+   "q": "A cyclist rides 3 km in 10 minutes. What is her average speed in m/s?",
+   "steps": [
+    "distance = 3 km = 3000 m",
+    "time = 10 × 60 = 600 s",
+    "average speed = distance ÷ time",
+    " = 3000 ÷ 600",
+    " = 5 m/s"
+   ]
+  },
+  "wrong": "Leaving the distance in km or the time in minutes or hours, and so getting an answer that is not in m/s.",
+  "right": "Change to metres and seconds before you substitute: 3 km = 3000 m, 10 minutes = 600 s, so 3000 ÷ 600 = 5 m/s."
+ },
+ "P1.5": {
+  "key": [
+   "Measure the distance with a metre rule or tape measure and the time with a stopwatch, or with light gates connected to a timer. Then average speed = distance ÷ time.",
+   "Light gates remove the error from human reaction time. With one light gate, speed = length of the card ÷ time the beam is blocked.",
+   "Independent variable: what you change (e.g. ramp height). Dependent variable: what you measure (e.g. time or speed). Control variables: what you keep the same (the same car, the same release point, no push).",
+   "Repeat each run, leave out any anomalous result, and calculate the mean. Distance ÷ time gives the average speed, not the speed at the end."
+  ],
+  "ex": {
+   "q": "A toy car rolls 1.20 m. Its times are 2.2 s, 2.5 s and 2.5 s. What is its average speed?",
+   "steps": [
+    "mean time = (2.2 + 2.5 + 2.5) ÷ 3",
+    " = 2.4 s",
+    "average speed = distance ÷ time",
+    " = 1.20 ÷ 2.4",
+    " = 0.50 m/s"
+   ]
+  },
+  "wrong": "Naming light gates or a stopwatch without saying what they measure, or not saying which variable is changed and which is measured.",
+  "right": "Say what you measure and with what: 'measure the time with a stopwatch' or 'light gates connected to a timer'. Name the independent variable (what you change) and the dependent variable (what you measure)."
+ },
+ "P1.3": {
+  "key": [
+   "Gradient of a distance-time graph = speed. A steeper line means a greater speed.",
+   "Horizontal line: stationary. Straight sloping line: constant speed. Curve getting steeper: speeding up. Curve getting less steep: slowing down.",
+   "For one section, speed = change in distance ÷ change in time. Average speed for the whole journey = total distance ÷ total time, including stops.",
+   "Time and distance are both continuous, so plot a line graph and draw a line of best fit, not dot-to-dot."
+  ],
+  "ex": {
+   "q": "A scooter is at 100 m after 40 s and at 250 m after 60 s, at a constant speed between these times. What is its speed in this section?",
+   "steps": [
+    "speed = change in distance ÷ change in time",
+    " = (250 − 100) ÷ (60 − 40)",
+    " = 150 ÷ 20",
+    " = 7.5 m/s"
+   ]
+  },
+  "wrong": "Mixing up distance-time and velocity-time graphs: saying a horizontal line means constant speed, or that a line going down means slowing down.",
+  "right": "On a distance-time graph a horizontal line means stationary, and the speed is the gradient: say 'the gradient gives the speed' when explaining a shape."
+ }
+}

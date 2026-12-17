@@ -1,0 +1,144 @@
+{
+ "P1.6": {
+  "key": [
+   "Acceleration is the change in velocity each second: a = (v − u) ÷ t, in m/s². u is the starting velocity, v the final velocity.",
+   "Slowing down gives a negative acceleration (a deceleration).",
+   "Rearrange as needed: v − u = a × t, or t = (v − u) ÷ a. Velocities in m/s and time in s (minutes × 60; km/h ÷ 3.6)."
+  ],
+  "ex": {
+   "q": "A train speeds up from 15 m/s to 35 m/s in 25 s. Calculate its acceleration.",
+   "steps": [
+    "a = (v − u) ÷ t",
+    " = (35 − 15) ÷ 25",
+    " = 20 ÷ 25",
+    " = 0.80 m/s²"
+   ]
+  },
+  "wrong": "Using the final velocity on its own (35 ÷ 25) when the object didn't start from rest, or giving a positive acceleration for something slowing down.",
+  "right": "Write a = (v − u) ÷ t and substitute both velocities: v − u is final minus starting velocity, so slowing down gives a minus sign."
+ },
+ "P1.10": {
+  "key": [
+   "v² = u² + 2as links the starting speed u, final speed v, acceleration a and distance s. Use it when no time is given.",
+   "Dropped from rest: u = 0. A falling object with no air resistance has a = g = 10 m/s². A vehicle that stops has v = 0.",
+   "Square the speeds before adding or subtracting, and take the square root at the end when finding a speed. Distances in m (km × 1000)."
+  ],
+  "ex": {
+   "q": "A car travelling at 18 m/s brakes steadily and stops in 27 m. Calculate its acceleration.",
+   "steps": [
+    "v² = u² + 2as",
+    "0² = 18² + 2 × a × 27",
+    "0 = 324 + 54a",
+    "a = −324 ÷ 54",
+    " = −6.0 m/s²"
+   ]
+  },
+  "wrong": "Forgetting the square root at the end, swapping u and v, or subtracting the speeds before squaring them (20 − 10 instead of 20² − 10²).",
+  "right": "Substitute first: u is the speed at the start, v at the end. Square each speed, and if you want a speed, take the square root as the last step."
+ },
+ "P1.7": {
+  "key": [
+   "Velocity on the vertical axis, time on the horizontal axis.",
+   "Horizontal line above the axis: constant velocity. Sloping up: speeding up. Sloping down: slowing down. Along the time axis: stationary.",
+   "Straight sloping line: constant acceleration. A curve getting less steep: the acceleration is decreasing."
+  ],
+  "ex": {
+   "q": "A car's velocity-time graph slopes up from 0 to 20 m/s in 10 s, is horizontal until 25 s, then slopes down to 0 at 35 s. Describe the motion.",
+   "steps": [
+    "0 s to 10 s: speeding up at a constant rate",
+    "10 s to 25 s: moving at a constant velocity of 20 m/s",
+    "25 s to 35 s: slowing down at a constant rate until it stops"
+   ]
+  },
+  "wrong": "Reading a velocity-time graph as if it were a distance-time graph: calling a horizontal line 'stationary', or drawing a sloping straight line for a constant velocity.",
+  "right": "On a velocity-time graph a horizontal line above the axis means a constant velocity. Stationary is a line along the time axis (velocity = 0)."
+ },
+ "P1.8": {
+  "key": [
+   "Acceleration = gradient of a velocity-time graph = change in velocity ÷ change in time.",
+   "Read both ends of the section: if the line starts at 5 m/s, the change in velocity is the final value minus 5 m/s.",
+   "A line sloping down has a negative gradient (deceleration). For a curve, draw a tangent and find its gradient."
+  ],
+  "ex": {
+   "q": "A velocity-time graph is a straight line from 5 m/s at 0 s to 25 m/s at 10 s. Find the acceleration.",
+   "steps": [
+    "acceleration = gradient",
+    " = change in velocity ÷ change in time",
+    " = (25 − 5) ÷ 10",
+    " = 2.0 m/s²"
+   ]
+  },
+  "wrong": "Dividing one velocity by one time read from the graph, ignoring the starting velocity, or leaving out the minus sign for a line sloping down.",
+  "right": "Say 'acceleration = gradient', then use the change in velocity ÷ the change in time between two points on the line."
+ },
+ "P1.9": {
+  "key": [
+   "Distance travelled = area between the velocity-time line and the time axis.",
+   "Split the area into rectangles (base × height) and triangles (½ × base × height), then add them.",
+   "For a curve, count squares: distance = number of squares × the distance one square stands for (its velocity × its time)."
+  ],
+  "ex": {
+   "q": "A car speeds up steadily from rest to 20 m/s in 4 s, then travels at 20 m/s for 8 s. How far does it travel in the 12 s?",
+   "steps": [
+    "distance = area under the line",
+    " = (½ × 4 × 20) + (8 × 20)",
+    " = 40 + 160",
+    " = 200 m"
+   ]
+  },
+  "wrong": "Multiplying a velocity by a time (distance = speed × time) when the speed is changing, or finding only part of the area.",
+  "right": "Find the whole area under the line, using ½ × base × height for each sloping part."
+ },
+ "P1.11": {
+  "key": [
+   "A force can change an object's speed (including starting or stopping it).",
+   "A force can change its direction of motion, even at a constant speed, such as going round a bend.",
+   "A force can change its shape: stretching, squashing, bending or twisting it."
+  ],
+  "ex": {
+   "q": "A tennis racket hits a ball back the way it came. What does the force from the racket change?",
+   "steps": [
+    "its speed: the ball stops, then moves off again",
+    "its direction: the ball reverses",
+    "its shape: the ball squashes while touching the strings"
+   ]
+  },
+  "wrong": "Saying a force can change an object's mass or weight, or thinking an object moving at a constant speed has no resultant force when its direction is changing.",
+  "right": "The three effects are a change in speed, a change in direction and a change in shape."
+ },
+ "P1.12": {
+  "key": [
+   "Contact forces need touching: friction, air resistance, drag, tension, upthrust, thrust, normal reaction.",
+   "Non-contact forces act at a distance: gravitational (weight), electrostatic (between charges) and magnetic.",
+   "Weight is the force due to gravity. Upthrust is the push of a liquid or gas; thrust is the driving force of an engine."
+  ],
+  "ex": {
+   "q": "Name the forces on a box dragged across a floor by a rope at a steady speed.",
+   "steps": [
+    "weight: downwards",
+    "normal reaction from the floor: upwards",
+    "tension in the rope: forwards",
+    "friction: backwards, against the motion"
+   ]
+  },
+  "wrong": "Labelling the downward force 'gravity', or calling it 'downthrust'.",
+  "right": "Call it weight (or gravitational force). 'Gravity' on its own does not earn the mark."
+ },
+ "P1.16": {
+  "key": [
+   "Friction acts along a surface in the opposite direction to the motion (or to the way the object would move).",
+   "Air resistance and drag are frictional forces from air and water; they also oppose motion.",
+   "Friction transfers energy to the thermal store of the surfaces, so they warm up."
+  ],
+  "ex": {
+   "q": "A hockey puck slides across ice and slows down. Explain why.",
+   "steps": [
+    "friction acts on the puck from the ice",
+    "it acts in the opposite direction to the puck's motion",
+    "so the resultant force is backwards and the puck slows down"
+   ]
+  },
+  "wrong": "Saying the puck slows down without saying which way the force acts, or saying the force of the hit gets used up.",
+  "right": "Say both: friction acts opposite to the direction of motion, so the object slows down."
+ }
+}

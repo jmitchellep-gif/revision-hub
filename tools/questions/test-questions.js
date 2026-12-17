@@ -34,7 +34,9 @@ for (const f of files) {
       }
       // a real physics word one letter from an answer ("neutrinos" for "neutrons") is never marked right as a slip
       for (const w of M.NOT_A_SLIP) {
-        if (it.accept.map(M.normText).includes(M.normText(w))) continue;
+        const nw = M.normText(w), sq = x => M.normText(x).replace(/ /g, "");
+        if (it.accept.some(a => sq(a) === nw.replace(/ /g, ""))) continue;   // it is this item's own answer ("un stretched" = "unstretched")
+        if ((it.accept_if || []).some(set => set.length === 1 && M.normText(set[0]) === nw)) continue;
         !M.markTyped(it, w).ok ? pass++ : bad(it.id, `"${w}" (a different physics word) marked right`);
       }
       // no accepted answer may sit within slip range of a rejected one
