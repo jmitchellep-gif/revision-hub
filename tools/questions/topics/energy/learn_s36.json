@@ -1,0 +1,41 @@
+{
+ "P4.16": {
+  "key": [
+   "Power is the rate of energy transfer, or the rate of doing work: the energy transferred per second.",
+   "The unit is the watt (W). 1 W = 1 J/s, so a 60 W lamp transfers 60 J every second.",
+   "Greater power means energy is transferred faster: the same work done in less time. It doesn't always mean more energy in total."
+  ],
+  "ex": {
+   "q": "Motor A transfers 600 J in 30 s. Motor B transfers 600 J in 20 s. Which has the greater power?",
+   "steps": [
+    "A: P = 600 ÷ 30",
+    " = 20 W",
+    "B: P = 600 ÷ 20",
+    " = 30 W",
+    "B has the greater power: the same energy in less time."
+   ]
+  },
+  "wrong": "Defining power as 'the energy in a given time' (still an amount of energy), or giving a formula such as P = I × V instead of what power is.",
+  "right": "Power is the energy transferred per second (the rate of energy transfer, or the rate of doing work)."
+ },
+ "P4.17": {
+  "key": [
+   "power = work done ÷ time taken, P = W ÷ t: W in J and t in s give P in W.",
+   "Rearrange as needed: W = P × t, or t = W ÷ P.",
+   "Convert first: kW and kJ × 1000, MJ × 1 000 000, minutes × 60, hours × 3600, one day = 86 400 s."
+  ],
+  "ex": {
+   "q": "A 2.0 kW heater is switched on for 4.0 minutes. How much energy does it transfer?",
+   "steps": [
+    "P = 2000 W",
+    "t = 4.0 × 60",
+    " = 240 s",
+    "W = P × t",
+    " = 2000 × 240",
+    " = 480 000 J"
+   ]
+  },
+  "wrong": "Leaving the time in minutes or hours (or missing a factor of 60 when changing hours to seconds), or not changing kJ and kW to J and W.",
+  "right": "Change every value to J, W and s before substituting: 4.0 minutes = 240 s, so W = 2000 × 240 = 480 000 J."
+ }
+}

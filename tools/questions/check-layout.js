@@ -9,7 +9,8 @@ const BASE = process.env.BASE || "http://localhost:8765/questions/index.html";
 const STARS = ["S51", "S52", "S53", "S54", "S55", "S56", "S57", "S58", "S59"].map(s => ["", s])
   .concat(["S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21"].map(s => ["?topic=electricity", s]))
   .concat(Array.from({length: 12}, (_, i) => "S" + (i + 1)).map(s => ["?topic=forces", s]))
-  .concat(Array.from({length: 8}, (_, i) => "S" + (i + 22)).map(s => ["?topic=waves", s]));
+  .concat(Array.from({length: 8}, (_, i) => "S" + (i + 22)).map(s => ["?topic=waves", s]))
+  .concat(Array.from({length: 7}, (_, i) => "S" + (i + 30)).map(s => ["?topic=energy", s]));
 const WIDTHS = [1470, 1280, 1180, 390];
 
 (async () => {

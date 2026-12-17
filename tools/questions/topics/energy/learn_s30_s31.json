@@ -1,0 +1,71 @@
+{
+ "P4.2": {
+  "key": [
+   "The eight energy stores: chemical, kinetic, gravitational, elastic, thermal, magnetic, electrostatic and nuclear.",
+   "The four ways energy is transferred: mechanically (a force moves something), electrically (a current), by heating, and by radiation (light and sound).",
+   "Describe a change by naming the object and its store, then the transfer: 'the chemical store of the battery decreases; energy is transferred electrically to the motor'.",
+   "Constant speed means the kinetic store doesn't change. A flat road means the gravitational store doesn't change."
+  ],
+  "ex": {
+   "q": "A car brakes and stops on a flat road. Describe the energy transfer.",
+   "steps": [
+    "The kinetic store of the car decreases.",
+    "Friction in the brakes transfers the energy mechanically.",
+    "The thermal store of the brakes increases, and they then heat the air."
+   ]
+  },
+  "wrong": "Saying the energy is 'lost as heat and sound' without saying which store it goes to, or using names that aren't stores (electrical, mechanical, sound).",
+  "right": "Name the store and the object: 'energy is transferred to the thermal store of the brakes and the surroundings'."
+ },
+ "P4.3": {
+  "key": [
+   "Energy cannot be created or destroyed, only transferred from one store to another. The total stays the same.",
+   "Energy supplied = useful energy output + wasted energy output.",
+   "Wasted energy still exists: it is dissipated, mostly into the thermal store of the surroundings."
+  ],
+  "ex": {
+   "q": "A falling ball's gravitational store decreases by 45 J. Air resistance transfers 3 J to the thermal store of the air. How much energy is in its kinetic store just before it lands?",
+   "steps": [
+    "kinetic store = 45 − 3",
+    " = 42 J"
+   ]
+  },
+  "wrong": "Writing that energy is 'lost', 'used up' or 'removed', or giving only half of the principle.",
+  "right": "Energy cannot be created or destroyed; it is only transferred between stores, so the total energy stays the same."
+ },
+ "P4.4": {
+  "key": [
+   "Efficiency = (useful energy output ÷ total energy output) × 100%. The total energy output equals the total energy supplied, because energy is conserved.",
+   "Give efficiency as a decimal (0.35) or a percentage (35%), never with a unit such as J. It can never be more than 100%.",
+   "Rearrange: useful output = efficiency × energy supplied; energy supplied = useful output ÷ efficiency (efficiency as a decimal). Put both energies in the same unit first."
+  ],
+  "ex": {
+   "q": "A motor is supplied with 2.0 kJ and transfers 1500 J usefully. Find its efficiency.",
+   "steps": [
+    "2.0 kJ = 2000 J",
+    "efficiency = 1500 ÷ 2000 × 100%",
+    " = 75%"
+   ]
+  },
+  "wrong": "Mixing up the useful and total energies (dividing the wrong way, or using the wasted energy), which can give an answer over 100%.",
+  "right": "Useful energy goes on top and the energy supplied underneath: efficiency = useful ÷ total supplied × 100%."
+ },
+ "P4.5": {
+  "key": [
+   "A Sankey diagram is drawn to scale: the width of each arrow shows the amount of energy.",
+   "The input arrow splits into a useful arrow and wasted arrows; their widths add up to the input width.",
+   "Whether energy is useful depends on the job: heating is wasted in a lamp but useful in a heater. Most wasted energy ends up in the thermal store of the surroundings."
+  ],
+  "ex": {
+   "q": "A motor is supplied with 500 J and transfers 350 J usefully. With 1 small square = 10 J, how wide is the wasted arrow?",
+   "steps": [
+    "wasted energy = 500 − 350",
+    " = 150 J",
+    "width = 150 ÷ 10",
+    " = 15 small squares"
+   ]
+  },
+  "wrong": "Drawing the arrows with widths that are not to scale, or leaving the input, useful and wasted arrows unlabelled.",
+  "right": "Work out each width from the scale, check that the outputs add up to the input, and label every arrow with its energy and what it is."
+ }
+}

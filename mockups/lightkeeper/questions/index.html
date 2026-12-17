@@ -274,20 +274,20 @@ function reviewCard(it){
   if (it.graph) h += graph(it, v);
   if (it.type === "mcq" || it.type === "multi"){
     h += '<ul class="opts">' + it.options.map(function(o){
-      return '<li>' + (o.ok ? '<span class="tick" aria-label="Answer">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + esc(o.why) + '</span>') + '</li>';
+      return '<li>' + (o.ok ? '<span class="tick" aria-label="Answer">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + esc(M.fill(o.why || '', v)) + '</span>') + '</li>';
     }).join('') + '</ul>';
   }
   if (it.type === "twotier"){
     [it.tier1, it.tier2].forEach(function(t){
       h += '<div class="tier"><b>' + esc(t.q) + '</b><ul class="opts">' + t.options.map(function(o){
-        return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t) + '</span><span class="why">' + esc(o.why) + '</span>') + '</li>';
+        return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t) + '</span><span class="why">' + esc(M.fill(o.why || '', v)) + '</span>') + '</li>';
       }).join('') + '</ul></div>';
     });
   }
   if (it.type === "columns"){
     h += '<div class="cols' + (it.columns.length > 2 ? ' n3' : '') + '">' + it.columns.map(function(c){
       return '<div><b>' + esc(c.q) + '</b><ul class="opts">' + c.options.map(function(o){
-        return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t) + '</span><span class="why">' + esc(o.why) + '</span>') + '</li>';
+        return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t) + '</span><span class="why">' + esc(M.fill(o.why || '', v)) + '</span>') + '</li>';
       }).join('') + '</ul></div>';
     }).join('') + '</div>';
   }
@@ -311,10 +311,10 @@ function reviewCard(it){
   if (it.type === "spot"){
     h += '<div class="hint">In which line was the error made?</div><ol class="lines">' + it.lines.map(function(l, i){ return '<li class="' + (i === it.wrong ? 'bad' : (it.carried || []).indexOf(i) >= 0 ? 'carry' : '') + '">' + workLine(l) + '</li>'; }).join('') + '</ol>';
     h += '<b>' + esc(it.fix.q) + '</b><ul class="opts">' + it.fix.options.map(function(o){
-      return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t) + '</span><span class="why">' + esc(o.why) + '</span>') + '</li>';
+      return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t) + '</span><span class="why">' + esc(M.fill(o.why || '', v)) + '</span>') + '</li>';
     }).join('') + '</ul>';
   }
-  h += '<div class="fb">' + esc(it.feedback) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
+  h += '<div class="fb">' + esc(M.fill(it.feedback || '', v)) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
   h += '<div class="mk">' + markingLine(it) + '</div>';
   return h + '</div>';
 }
@@ -384,8 +384,8 @@ function tryCard(it, key, opts){
     if (it.type === "typed" && !res.ok && res.why) why.push(res.why);
     if (it.type === "typed" && !res.ok) why.push("Accepted: " + it.accept.slice(0, 3).join(", "));
     if (it.type === "spot" && !res.ok && !res.lineOk) why.unshift("The error was made in line " + (it.wrong + 1) + "." + ((it.carried || []).indexOf(state.resp[key].line) >= 0 ? " Line " + (state.resp[key].line + 1) + " is wrong too, but only because of that error." : ""));
-    h += '<div class="res ' + (res.ok ? 'ok' : 'no') + '"><span class="rt">' + (res.ok ? '✓ Correct' : '✗ Not yet') + '</span>' + (why.length ? why.map(function(w){ return '<div class="why">' + esc(w) + '</div>'; }).join('') : '') + '</div>';
-    h += '<div class="fb">' + esc(it.feedback) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
+    h += '<div class="res ' + (res.ok ? 'ok' : 'no') + '"><span class="rt">' + (res.ok ? '✓ Correct' : '✗ Not yet') + '</span>' + (why.length ? why.map(function(w){ return '<div class="why">' + esc(M.fill(String(w), v)) + '</div>'; }).join('') : '') + '</div>';
+    h += '<div class="fb">' + esc(M.fill(it.feedback || '', v)) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
     if (!opts.bare) h += '<div class="acts"><button class="btn" data-act="again">' + (it.variants ? 'Try new numbers' : 'Try again') + '</button></div>';
     else h += '<div class="acts"><button class="btn main" data-act="next">' + (opts.last ? 'See result' : 'Next') + '</button></div>';
   }
