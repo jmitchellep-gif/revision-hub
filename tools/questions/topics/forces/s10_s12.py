@@ -14,7 +14,7 @@ def r6(x):
 # S10 Falling objects and terminal velocity (P1.21)
 # =====================================================================
 
-cols("S10-01", "P1.21", 1, "A skydiver has just jumped from a plane and is falling through the air. Name the two vertical forces on her. Choose one answer in each column.",
+cols("S10-01", "P1.21", 1, "A skydiver has just jumped from a plane. Name the two vertical forces on her. Choose one answer in each column.",
      [("The downward force", [o("Weight", True),
                               o("Gravity", why="Gravity causes the force, but the force is called weight. Examiners don't accept 'gravity' as the name of a force."),
                               o("Mass", why="Mass is the amount of matter in her, measured in kg. It is not a force. The downward force is her weight."),
@@ -26,13 +26,14 @@ cols("S10-01", "P1.21", 1, "A skydiver has just jumped from a plane and is falli
      "A falling object has two vertical forces on it: its weight downwards and air resistance (drag) upwards. Call the downward force weight, never 'gravity'.",
      ["weight", "air resistance", "drag"])
 
-typed("S10-02", "P1.21", 1, "A ball falls through the air. Name the upward force on it caused by the air.", "One or two words",
+typed("S10-02", "P1.21", 1, "A ball falls through the air. Name the upward force on it that gets bigger as the ball falls faster.", "One or two words",
       ["air resistance", "drag", "air friction", "friction", "drag force", "air drag", "wind resistance", "friction from the air", "frictional force",
        "resistance of the air", "air resistance drag", "drag air resistance", "air resistance force", "resistance from the air", "force of air resistance", "frictional drag"],
       ["upthrust", "lift", "gravity", "weight", "reaction", "normal reaction", "reaction force", "thrust", "tension", "air pressure", "pressure",
        "resistance", "resultant force", "terminal velocity", "gravitational force", "mass"],
-      ["air resistance", "Drag", "Air Resistance.", "air resistence", "friction", "air friction", "wind resistance", "drag force", "air resistanse", "air resistance (drag)", "resistance from the air"],
-      ["upthrust", "lift", "gravity", "weight", "reaction", "thrust", "resistance", "pressure"],
+      ["air resistance", "Drag", "Air Resistance.", "air resistence", "friction", "air friction", "wind resistance", "drag force", "air resistanse", "air resistance (drag)", "resistance from the air",
+       "air resistance force upwards", "the air resistance acting upwards", "drag from the air", "upward drag force"],
+      ["upthrust", "lift", "gravity", "weight", "reaction", "thrust", "resistance", "pressure", "not air resistance", "upthrust from the air"],
       "The air pushes back on anything moving through it. This force is called air resistance or drag, and it gets bigger as the object goes faster.",
       ["air resistance", "drag"],
       rw={"upthrust": "Upthrust from air is tiny and doesn't depend on speed. The force that grows as the ball falls faster is air resistance (drag).",
@@ -51,19 +52,25 @@ typed("S10-02", "P1.21", 1, "A ball falls through the air. Name the upward force
           "resultant force": "The resultant force is what's left when all the forces are combined. The force from the air is air resistance (drag).",
           "terminal velocity": "Terminal velocity is a speed, not a force. The force from the air is air resistance (drag).",
           "mass": "Mass is not a force. The force from the air is air resistance (drag)."},
+      accept_if=[["air", "resistance"], ["drag"], ["air", "friction"]],
+      reject_words=["upthrust", "lift", "not", "weight", "gravity", "gravitational", "downwards"],
       not_with=["S10-01"])
 
 typed("S10-03", "P1.21", 1, "A stone falls through the air. Name the downward force on it.", "One to three words",
       ["weight", "its weight", "the weight of the stone", "weight of stone", "gravitational force", "force of gravity", "gravitational pull", "pull of gravity",
-       "force due to gravity", "gravitational attraction", "weight force", "earth's gravitational pull", "gravitational force of earth", "weight w"],
-      ["gravity", "mass", "gravitational field strength", "g", "acceleration", "air resistance", "drag", "upthrust", "pressure", "air pressure", "momentum",
+       "force due to gravity", "gravitational attraction", "weight force", "earth's gravitational pull", "gravitational force of earth", "weight w",
+       "pull of the earth", "earth's pull", "pull of earth", "the earth's pull", "gravitational pull of the earth"],
+      ["gravity", "earth's gravity", "gravity pulling it down", "gravity of the earth", "mass", "gravitational field strength", "g", "acceleration", "air resistance", "drag", "upthrust", "pressure", "air pressure", "momentum",
        "gravity force", "g force", "terminal velocity", "downforce"],
       ["weight", "Weight.", "wieght", "weigth", "force of gravity", "gravitational force", "its weight", "Gravitational pull", "weight force", "weight (gravity)",
-       "gravitational pull of the Earth", "the weight of the stone"],
-      ["gravity", "mass", "g", "gravitational field strength", "air resistance", "acceleration"],
+       "gravitational pull of the Earth", "the weight of the stone", "pull of the earth", "the earths pull", "Earth's gravitational pull", "earths pull on it"],
+      ["gravity", "mass", "g", "gravitational field strength", "air resistance", "acceleration", "the earths gravity", "gravity pulling it down"],
       "The downward force on a falling object is its weight, caused by the Earth's gravity. Weight = mass × gravitational field strength.",
       ["weight", "gravitational field strength"],
       rw={"gravity": "Gravity is the cause, but examiners want the name of the force: weight (or gravitational force).",
+          "earth's gravity": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
+          "gravity of the earth": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
+          "gravity pulling it down": "Name the force: weight (or gravitational force). 'Gravity' on its own isn't credited.",
           "gravity force": "Call it weight (or gravitational force). Examiners don't credit 'gravity' as a force name.",
           "g force": "g is the gravitational field strength, not a force. The force is weight.",
           "mass": "Mass is measured in kg and is not a force. The force is weight = mass × g.",
@@ -78,7 +85,7 @@ typed("S10-03", "P1.21", 1, "A stone falls through the air. Name the downward fo
           "momentum": "Momentum is not a force. The downward force is weight.",
           "terminal velocity": "Terminal velocity is a speed. The downward force is weight.",
           "downforce": "Downforce is a car-racing term for air pushing down on a moving car. The force pulling a stone down is its weight."},
-      accept_if=[["weight"], ["gravitational", "force"], ["gravitational", "pull"], ["force", "gravity"], ["pull", "gravity"]],
+      accept_if=[["weight"], ["gravitational", "force"], ["gravitational", "pull"], ["force", "gravity"], ["pull", "gravity"], ["pull", "earth"]],
       reject_words=["mass", "air", "drag", "upthrust", "resistance"],
       not_with=["S10-01"])
 
@@ -120,9 +127,11 @@ mcq("S10-06", "P1.21", 1, "Why does the air resistance on a falling stone increa
 typed("S10-07", "P1.21", 1, "A falling object stops speeding up when the air resistance on it equals its weight. It then falls at a steady speed. What is this speed called?", "Two words",
       ["terminal velocity", "terminal speed", "terminal", "terminal velocity speed", "its terminal velocity", "terminal v", "terminal velocities"],
       ["constant velocity", "constant speed", "steady speed", "maximum speed", "max speed", "top speed", "final velocity", "final speed", "equilibrium", "free fall",
-       "velocity", "speed", "average speed", "escape velocity", "uniform velocity", "balanced", "zero", "maximum velocity"],
-      ["terminal velocity", "Terminal Velocity", "terminal speed", "terminal velosity", "termianl velocity", "teminal velocity", "terminal veloctiy", "terminal", "terminal velocity (constant speed)"],
-      ["constant velocity", "maximum speed", "top speed", "final velocity", "velocity", "steady speed", "free fall"],
+       "velocity", "speed", "average speed", "escape velocity", "uniform velocity", "balanced", "zero", "maximum velocity", "terminal acceleration", "terminal force"],
+      ["terminal velocity", "Terminal Velocity", "terminal speed", "terminal velosity", "termianl velocity", "teminal velocity", "terminal veloctiy", "terminal", "terminal velocity (constant speed)",
+       "its terminal speed", "the terminal velocity of the object"],
+      ["constant velocity", "maximum speed", "top speed", "final velocity", "velocity", "steady speed", "free fall", "terminal acceleration", "terminal force",
+       "not terminal velocity", "terminal point"],
       "When air resistance equals weight, the resultant force is zero, so the object stops accelerating and falls at its terminal velocity.",
       ["terminal velocity"],
       rw={"constant velocity": "The speed is constant, but the question asks for its name: terminal velocity.",
@@ -142,15 +151,18 @@ typed("S10-07", "P1.21", 1, "A falling object stops speeding up when the air res
           "escape velocity": "Escape velocity is about leaving a planet. A steady falling speed is the terminal velocity.",
           "balanced": "The forces are balanced. The speed is called the terminal velocity.",
           "zero": "The resultant force is zero, but the speed isn't. Its name is terminal velocity.",
-          "maximum velocity": "Give the physics name: terminal velocity."},
-      accept_if=[["terminal"]])
+          "maximum velocity": "Give the physics name: terminal velocity.",
+          "terminal acceleration": "At this point the acceleration is zero. The steady speed is the terminal velocity.",
+          "terminal force": "The question asks for the name of the speed: terminal velocity."},
+      accept_if=[["terminal", "velocity"], ["terminal", "speed"]],
+      reject_words=["not", "isnt"])
 
-mcq("S10-08", "P1.21", 1, "A hailstone is falling at its terminal velocity. What is the resultant force on it?",
-    [o("Zero", True),
-     o("Equal to its weight, downwards", why="That would be true only with no air resistance. At terminal velocity air resistance cancels the weight."),
-     o("Equal to the air resistance, upwards", why="Air resistance is cancelled by the weight. At terminal velocity the resultant force is zero."),
-     o("Small, but still downwards", why="A downward resultant force would still make it speed up. At terminal velocity the speed is constant, so the resultant force is zero.")],
-    "At terminal velocity the weight and the air resistance are equal and opposite, so the resultant force is zero and the speed stays constant.",
+mcq("S10-08", "P1.21", 1, "A skydiver of mass 65 kg is falling at her terminal velocity. g = 10 N/kg. What is the resultant force on her?",
+    [o("0 N", True),
+     o("65 N", why="65 is her mass in kg, not a force. At terminal velocity the forces on her are balanced, so the resultant force is zero."),
+     o("650 N", why="650 N is her weight. At terminal velocity the air resistance is also 650 N, upwards, so the two cancel and the resultant force is zero."),
+     o("1300 N", why="Weight and air resistance act in opposite directions, so they don't add. They are equal at terminal velocity, so the resultant force is zero.")],
+    "At terminal velocity the weight (650 N) and the air resistance (650 N) are equal and opposite, so the resultant force is zero and the speed stays constant.",
     ["terminal velocity", "resultant force"], not_with=["S10-07"])
 
 # ---------- resultant force on a falling skydiver ----------
@@ -176,7 +188,7 @@ for m, e, what in [(68, 12, "equipment"), (75, 15, "a parachute"), (62, 10, "a s
     v.append({"desc": "A parachutist of mass %d kg, carrying %s of mass %d kg, falls with the parachute open" % (m, what, e) if what == "a parachute"
               else "A skydiver of mass %d kg, wearing %s of mass %d kg, falls" % (m, what, e), "x": m, "m": m + e, "answer": (m + e) * 10})
 numeric("S10-10", "P1.21", 2, "{desc} at terminal velocity. g = 10 N/kg. What is the size of the air resistance at this moment?", "N", v,
-        "At terminal velocity the air resistance equals the weight. Weight = mass × g, with the mass in kg (g ÷ 1000) and every mass that is falling added together.",
+        "At terminal velocity the air resistance equals the weight. Weight = mass × g, with the mass in kg (grams ÷ 1000) and every mass that is falling added together.",
         ["terminal velocity", "weight", "air resistance"], wrong_from=["m", "x*10", "m/10", "x"])
 split("S10-10", lambda v: 0 if v["desc"].startswith("A skydiver of mass") and "wearing" not in v["desc"] else 1 if " g falls" in v["desc"] else 2,
       notes=("mass in kg", "mass in grams", "two masses to add"), levels=(2, 2, 3))
@@ -195,6 +207,7 @@ for vt in [36, 40, 44, 48, 50, 52, 56, 60]:
     d = {"vt": vt, "answer": vt}
     for k, t in enumerate(TS):
         d["p%d" % k] = round(vt * math.tanh(10 * t / vt), 1)
+    d["p1"] = 10.0   # first second: a = g = 10 m/s², as everywhere else in the course
     v.append(d)
 numeric("S10-12", "P1.21", 1, "The graph shows the velocity of a skydiver from the moment she jumps. What is her terminal velocity?", "m/s", v,
         "Terminal velocity is the steady velocity where the line levels off and becomes horizontal.",
@@ -206,17 +219,17 @@ numeric("S10-12", "P1.21", 1, "The graph shows the velocity of a skydiver from t
 PARA = [[0, 0], [1, 9.9], [2, 19.0], [3, 26.9], [4, 33.2], [5, 38.1], [6, 41.8], [8, 46.1], [10, 48.2], [12, 49.2], [15, 49.8], [18, 50], [30, 50],
         [31, 28], [32, 16], [33, 10], [34, 7], [35, 5.6], [36, 5], [50, 5]]
 PG = dict(kind="line", xlabel="time in s", ylabel="velocity in m/s", xmax=50, ymax=60, xstep=10, ystep=10, lines=[dict(pts=PARA)])
-mcq("S10-13", "P1.21", 2, "The graph shows the velocity of a skydiver as she falls. She opens her parachute at 30 s. During which time is the resultant force on her upwards?",
+mcq("S10-13", "P1.21", 2, "The graph shows the velocity of a skydiver as she falls. She opens her parachute part-way down. During which time is the resultant force on her upwards?",
     [o("30 s to 35 s", True),
-     o("0 s to 10 s", why="Her velocity is increasing here, so the resultant force is downwards: weight is bigger than air resistance."),
-     o("20 s to 30 s", why="Her velocity is constant here (terminal velocity), so the resultant force is zero."),
-     o("40 s to 50 s", why="Her velocity is constant here at a new, lower terminal velocity, so the resultant force is zero.")],
+     o("0 s to 5 s", why="Her velocity is increasing here, so the resultant force is downwards: weight is bigger than air resistance."),
+     o("20 s to 25 s", why="Her velocity is constant here (terminal velocity), so the resultant force is zero."),
+     o("40 s to 45 s", why="Her velocity is constant here at a new, lower terminal velocity, so the resultant force is zero.")],
     "An upward resultant force makes a falling object slow down. That happens just after the parachute opens, when air resistance is bigger than her weight. She still moves downwards.",
     ["resultant force", "terminal velocity", "velocity-time graph"], graph=PG, not_with=["S10-14"])
 
-multi("S10-14", "P1.21", 2, "The graph shows the velocity of a skydiver as she falls. She opens her parachute at 30 s. During which times is the resultant force on her zero? Choose all that apply.",
-      [o("20 s to 30 s", True), o("40 s to 50 s", True),
-       o("0 s to 10 s", why="Her velocity is increasing, so there is a downward resultant force: weight is bigger than air resistance."),
+multi("S10-14", "P1.21", 2, "The graph shows the velocity of a skydiver as she falls. She opens her parachute part-way down. During which times is the resultant force on her zero? Choose all that apply.",
+      [o("20 s to 25 s", True), o("40 s to 45 s", True),
+       o("0 s to 5 s", why="Her velocity is increasing, so there is a downward resultant force: weight is bigger than air resistance."),
        o("30 s to 35 s", why="Her velocity is falling, so there is an upward resultant force: air resistance is bigger than her weight.")],
       "The resultant force is zero wherever the velocity is constant: at her first terminal velocity (before the parachute opens) and at her second, lower one.",
       ["resultant force", "terminal velocity", "velocity-time graph"], graph=PG)
@@ -236,17 +249,17 @@ twotier("S10-15", "P1.21", 2, "A skydiver is falling at terminal velocity. She o
         ["resultant force", "air resistance", "terminal velocity"], not_with=["S10-04"])
 
 mcq("S10-16", "P1.21", 2, "With her parachute open, a skydiver reaches a new terminal velocity. Why is it lower than her terminal velocity before?",
-    [o("Her weight is balanced by air resistance at a lower speed.", True),
+    [o("Air resistance balances her weight when she moves more slowly.", True),
      o("Her weight becomes smaller, so less air resistance is needed.", why="Her weight (mass × g) doesn't change. The parachute changes how much air resistance she gets at each speed."),
      o("Air resistance stays bigger than her weight at every speed.", why="If air resistance stayed bigger than her weight she would keep slowing down. At terminal velocity they are equal."),
-     o("Air resistance stops growing as her speed increases.", why="Air resistance still grows with speed. The parachute's large area just gives much more air resistance at each speed.")],
+     o("Air resistance stops growing as her speed increases further.", why="Air resistance still grows with speed. The parachute's large area just gives much more air resistance at each speed.")],
     "A parachute gives much more air resistance at each speed. Air resistance balances her weight at a lower speed, so the new terminal velocity is lower.",
     ["terminal velocity", "air resistance"])
 
 multi("S10-17", "P1.21", 2, "A raindrop is falling at its terminal velocity. Which statements are true? Choose all that apply.",
       [o("The resultant force on it is zero.", True),
        o("Its acceleration is zero.", True),
-       o("The air resistance on it equals its weight.", True),
+       o("The air resistance on it is smaller than its weight.", why="Then there would be a downward resultant force and it would still be speeding up. At terminal velocity the two forces are equal."),
        o("No forces act on it.", why="Two forces still act: weight and air resistance. They are balanced, so they cancel."),
        o("Its speed is slowly decreasing.", why="At terminal velocity the speed is constant: it neither increases nor decreases."),
        o("The air resistance on it is bigger than its weight.", why="Then it would slow down. At terminal velocity the two forces are equal.")],
@@ -255,15 +268,15 @@ multi("S10-17", "P1.21", 2, "A raindrop is falling at its terminal velocity. Whi
 
 twotier("S10-18", "P1.21", 3, "An astronaut drops a hammer on the Moon, which has no atmosphere. The hammer falls a long way into a deep crater.",
         "Does the hammer reach a terminal velocity?",
-        [o("No", True),
+        [o("No, it keeps speeding up until it lands", True),
          o("Yes, at a lower speed than on Earth", why="Terminal velocity needs air resistance to grow until it balances the weight. With no air, nothing balances the hammer's weight."),
          o("Yes, at a higher speed than on Earth", why="With no air there is no air resistance, so the forces never balance and there is no terminal velocity at all."),
-         o("Yes, as soon as it is let go", why="When it is let go, only its weight acts, so it accelerates straight away.")],
+         o("No, it falls at a steady speed all the way", why="The Moon's gravity is weaker than the Earth's, but the hammer still has a weight. With nothing to balance it, the hammer speeds up all the way down.")],
         "Why?",
-        [o("No air resistance acts, so the resultant force never becomes zero.", True, sup="No"),
+        [o("Nothing ever balances its weight, so it keeps accelerating.", True, sup="No, it keeps speeding up until it lands"),
          o("Its weight on the Moon is smaller, so air resistance balances it sooner.", why="There is no air on the Moon, so there is no air resistance to balance the weight.", sup="Yes, at a lower speed than on Earth"),
          o("With no air resistance to slow it, it reaches a higher steady speed.", why="With nothing to balance its weight, it never reaches a steady speed: it keeps accelerating.", sup="Yes, at a higher speed than on Earth"),
-         o("Its weight is balanced by the Moon's gravity from the moment it is let go.", why="The Moon's gravity is what causes its weight. Nothing balances it, so the hammer keeps accelerating.", sup="Yes, as soon as it is let go")],
+         o("There is no gravity on the Moon, so no resultant force acts on it.", why="The Moon's gravity is weaker than the Earth's, not zero. It gives the hammer a weight, which makes it speed up.", sup="No, it falls at a steady speed all the way")],
         "Terminal velocity happens when air resistance grows to equal the weight. With no air, only the weight acts, so the hammer keeps accelerating until it hits the ground.",
         ["terminal velocity", "air resistance", "weight"])
 
@@ -300,9 +313,9 @@ spot("S10-21", "P1.21", 2, "A student explains how a dropped ball's motion chang
 
 mcq("S10-22", "P1.21", 2, "A heavy ball is dropped from a very tall tower and falls until it reaches terminal velocity. Which describes the shape of its velocity-time graph?",
     [o("A curve that gets less steep, then becomes horizontal", True),
-     o("A straight line sloping upwards all the way", why="That is constant acceleration, which happens only with no air resistance. Air resistance makes the acceleration fall to zero."),
+     o("A curve that gets less steep, then slopes back down", why="Sloping down would mean the ball slows down. Air resistance only grows until it equals the weight, so the speed then stays constant."),
      o("A curve that gets steeper, then becomes horizontal", why="Getting steeper would mean the acceleration is increasing. It decreases as air resistance grows."),
-     o("A curve that rises to a peak, then falls back down", why="That would mean the ball slows down after a while. At terminal velocity its speed stays constant.")],
+     o("A curve that gets steeper, then slopes back down", why="Two slips: the acceleration decreases as air resistance grows, so the curve gets less steep, and at terminal velocity the speed stays constant, so it becomes horizontal.")],
     "The gradient of a velocity-time graph is the acceleration. It starts steep (about 10 m/s²), gets less steep as air resistance grows, and becomes horizontal at terminal velocity.",
     ["terminal velocity", "velocity-time graph", "acceleration"], not_with=["S10-12"])
 
@@ -357,8 +370,8 @@ typed("S11-02", "P1.19", 1, "A driver sees a hazard and brakes. The car travels 
 mcq("S11-03", "P1.19", 1, "What is the stopping distance of a car?",
     [o("The distance it travels from when the driver sees a hazard until it stops", True),
      o("The distance it travels from when the brakes come on until it stops", why="That is only the braking distance. The stopping distance adds the thinking distance, travelled before the brakes come on."),
-     o("The distance it travels from when the driver sees a hazard until the brakes come on", why="That is only the thinking distance. The stopping distance adds the braking distance."),
-     o("The distance between the car and the hazard when the driver sees it", why="That is how far away the hazard is. The stopping distance is how far the car travels before it stops.")],
+     o("The distance it travels from when the driver sees a hazard until it reaches it", why="That is how far away the hazard is. The car may stop before it gets there: the stopping distance ends when the car stops."),
+     o("The distance it travels from when the brakes come on until it reaches the hazard", why="It starts when the driver sees the hazard, not when the brakes come on, and it ends when the car stops, wherever the hazard is.")],
     "Stopping distance = thinking distance + braking distance: everything from seeing the hazard to the car stopping.",
     ["stopping distance", "thinking distance", "braking distance"])
 
@@ -446,16 +459,20 @@ multi("S11-14", "P1.20", 2, "Which of these increase the thinking distance of a 
       "Thinking distance = speed × reaction time. Anything that slows the driver's reactions, or a higher speed, increases it.",
       ["thinking distance", "reaction time"], not_with=["S11-11", "S11-12"])
 
-typed("S11-15", "P1.20", 2, "Give one change to the car or the road that would increase a car's braking distance. Say which way it changes.", "A short phrase",
+typed("S11-15", "P1.20", 2, "Give one change, not to do with the driver, that would increase a car's braking distance. Say which way it changes.", "A short phrase",
       ["higher speed", "more speed", "faster", "going faster", "faster speed", "greater speed", "increased speed", "more mass", "bigger mass", "greater mass",
        "heavier car", "heavier", "heavy load", "more passengers", "wet road", "icy road", "ice", "wet", "snow", "rain", "oil on the road", "worn tyres", "worn brakes",
-       "bald tyres", "worn out tyres", "worn out brakes", "slippery road", "gravel", "leaves on the road", "a wet road", "an icy road", "more weight"],
+       "bald tyres", "worn out tyres", "worn out brakes", "slippery road", "gravel", "leaves on the road", "a wet road", "an icy road", "more weight",
+       "bigger load", "more load", "larger load", "bad brakes", "faulty brakes", "damaged tyres", "smooth tyres", "under inflated tyres", "road going downhill",
+       "heavier driver", "flat tyres", "going downhill"],
       ["speed", "mass", "weather", "road", "road condition", "tyres", "brakes", "alcohol", "drugs", "tiredness", "tired", "drunk", "phone", "distraction",
        "slower", "lower speed", "less mass", "lighter car", "dry road", "new tyres", "fog", "dark", "night", "reaction time", "visibility", "weight", "friction", "bad weather",
        "drunk driver", "tired driver", "more friction"],
       ["going faster", "Higher speed", "a heavier car", "wet road", "icy road", "worn tyres", "the road is icy", "the tyres are worn", "if the car is heavier",
        "more mass", "the brakes are worn", "car is going faster", "carrying more passengers", "wet roads", "worn tires", "increase the speed", "increased mass",
-       "rain on the road", "less friction between the tyres and the road", "the road is wet", "less friction", "lower friction", "a heavy car", "poor road conditions", "less grip"],
+       "rain on the road", "less friction between the tyres and the road", "the road is wet", "less friction", "lower friction", "a heavy car", "poor road conditions", "less grip",
+       "bigger load", "more load", "larger load", "bad brakes", "faulty brakes", "damaged tyres", "smooth tyres", "under-inflated tyres", "road going downhill",
+       "heavier driver", "flat tyres", "damaged brakes", "driving downhill", "a heavier load in the boot"],
       ["speed", "mass", "weather", "tyres", "alcohol", "tired", "slower", "fog", "reaction time", "dry road", "lighter car", "friction", "bad weather", "drunk driver",
        "not worn tyres", "more friction", "a bad driver"],
       "Braking distance increases with a higher speed, a bigger mass, a wet or icy road, and worn tyres or brakes. Examiners want the direction: 'a larger mass', not just 'mass'.",
@@ -464,8 +481,11 @@ typed("S11-15", "P1.20", 2, "Give one change to the car or the road that would i
                  ["more", "mass"], ["greater", "mass"], ["bigger", "mass"], ["larger", "mass"], ["increase", "mass"], ["increased", "mass"], ["more", "passengers"],
                  ["heavy"], ["wet"], ["icy"], ["ice"], ["snow"], ["rain"], ["oil"], ["worn"], ["bald", "tyres"], ["bald", "tires"], ["slippery"], ["gravel"], ["leaves"],
                  ["less", "friction"], ["lower", "friction"], ["reduced", "friction"], ["low", "friction"], ["less", "grip"], ["reduced", "grip"], ["poor", "grip"],
-                 ["poor", "road"], ["poor", "brakes"], ["poor", "tyres"]],
-      reject_words=["slower", "lighter", "dry", "new", "not", "alcohol", "drunk", "drugs", "tired", "tiredness", "phone", "driver"],
+                 ["poor", "road"], ["poor", "brakes"], ["poor", "tyres"], ["more", "load"], ["bigger", "load"], ["larger", "load"], ["bad", "brakes"],
+                 ["faulty", "brakes"], ["damaged", "tyres"], ["damaged", "brakes"], ["smooth", "tyres"], ["flat", "tyres"], ["under", "inflated"], ["downhill"],
+                 ["down", "hill"]],
+      reject_words=["slower", "lighter", "dry", "new", "not", "alcohol", "drunk", "drugs", "tired", "tiredness", "phone", "distracted", "distraction", "reaction",
+                    "sleepy", "asleep"],
       rw={"speed": "Say which way: a higher speed increases the braking distance.",
           "mass": "Say which way: a larger mass increases the braking distance.",
           "weight": "Say which way: a heavier car (larger mass) increases the braking distance.",
@@ -492,10 +512,10 @@ typed("S11-15", "P1.20", 2, "Give one change to the car or the road that would i
           "lighter car": "A lighter car has a shorter braking distance.",
           "dry road": "A dry road gives good grip, so the braking distance is shorter than on a wet road.",
           "new tyres": "New tyres grip well. Worn tyres increase the braking distance.",
-          "fog": "Fog makes hazards harder to see, but examiners don't credit visibility as changing the braking distance. Give a change to the car or road surface.",
-          "dark": "Darkness affects what the driver sees, not the braking distance. Give a change to the car or road surface.",
-          "night": "Darkness affects what the driver sees, not the braking distance. Give a change to the car or road surface.",
-          "visibility": "Examiners don't credit visibility for braking distance. Give a change to the car or road surface.",
+          "fog": "Fog makes hazards harder to see, but it doesn't change how far the car travels once the brakes are on. Give a change to the car or the road surface.",
+          "dark": "Darkness affects what the driver sees, not the braking distance. Give a change to the car or the road surface.",
+          "night": "Darkness affects what the driver sees, not the braking distance. Give a change to the car or the road surface.",
+          "visibility": "Visibility affects what the driver sees, not the braking distance. Give a change to the car or the road surface.",
           "reaction time": "Reaction time affects the thinking distance, not the braking distance."},
       not_with=["S11-11", "S11-12", "S11-13"])
 
@@ -548,32 +568,32 @@ numeric("S11-20", "P1.20", 3, "The graph shows a car's thinking distance (line T
         [{"d": d, "answer": r6(d / 30)} for d in (18, 24, 30, 36, 42)],
         "Thinking distance = speed × reaction time, so reaction time = thinking distance ÷ speed. Read any point on line T, e.g. at 30 m/s.",
         ["reaction time", "thinking distance"], wrong_from=["30/d", "d", "d/60"],
-        graph=DG, tol=dict(abs=0.05))
+        graph=DG, tol=dict(abs=0.07))
 
-spot("S11-21", "P1.20", 2, "A car travels at 20 m/s. The driver's reaction time is 700 ms. A student calculates the thinking distance.",
-     ["Thinking distance = speed × reaction time", "= 20 × 700", "= 14 000 m"], 1,
-     [o("= 20 × 0.7", True),
-      o("= 20 ÷ 0.7", why="Thinking distance = speed × reaction time: multiply. The 0.7 s is right."),
-      o("= 20 × 0.07", why="700 ms ÷ 1000 = 0.7 s, not 0.07 s."),
-      o("= 20 ÷ 0.07", why="Two slips: multiply speed by time, and 700 ms = 0.7 s.")],
-     "Change ms to s first: 700 ms = 0.7 s. Thinking distance = 20 × 0.7 = 14 m. A sense check: 14 km to react is impossible.",
+spot("S11-21", "P1.20", 2, "A car travels at 24 m/s. The driver's reaction time is 750 ms. A student calculates the thinking distance.",
+     ["Thinking distance = speed × reaction time", "= 24 × 750", "= 18 000 m"], 1,
+     [o("= 24 × 0.75", True),
+      o("= 24 ÷ 0.75", why="Thinking distance = speed × reaction time: multiply. The 0.75 s is right."),
+      o("= 24 × 0.075", why="750 ms ÷ 1000 = 0.75 s, not 0.075 s."),
+      o("= 24 ÷ 0.075", why="Two slips: multiply speed by time, and 750 ms = 0.75 s.")],
+     "Change ms to s first: 750 ms = 0.75 s. Thinking distance = 24 × 0.75 = 18 m. A sense check: 18 km to react is impossible.",
      ["thinking distance", "reaction time"], carried=[2])
 
 spot("S11-22", "P1.20", 2, "A student writes about how the weather affects stopping distance.",
      ["On a dry road, the tyres grip well.", "Rain makes the road wet, so the thinking distance increases.",
       "So in the rain, the stopping distance is longer.", "Drivers should leave a bigger gap in wet weather."], 1,
      [o("Rain makes the road wet, so the braking distance increases.", True),
-      o("Rain makes the road wet, so the braking distance decreases.", why="A wet road gives less grip, so the car needs further to stop: the braking distance increases."),
-      o("Rain makes the driver tired, so the thinking distance increases.", why="Rain doesn't make the driver tired. It wets the road, which reduces grip."),
-      o("Rain makes the driver tired, so the braking distance increases.", why="Rain doesn't make the driver tired. A wet road reduces grip, which increases the braking distance.")],
+      o("Rain makes the road wet, so the reaction time increases.", why="Water on the road doesn't change how quickly the driver reacts. It reduces the grip, which increases the braking distance."),
+      o("Rain makes the driver tired, so the reaction time increases.", why="Rain doesn't make the driver tired. It wets the road, which reduces the grip and increases the braking distance."),
+      o("Rain makes the driver tired, so the braking distance increases.", why="Rain doesn't make the driver tired, and tiredness changes the thinking distance, not the braking distance. A wet road reduces the grip.")],
      "A wet road reduces the friction between the tyres and the road, so the braking distance increases. Weather on the road doesn't change the driver's reaction time.",
      ["braking distance", "thinking distance"], not_with=["S11-12", "S11-13"])
 
 mcq("S11-23", "P1.20", 1, "Which change increases a car's thinking distance but does NOT change its braking distance?",
     [o("The driver is distracted by her phone.", True),
-     o("The car is driven at a higher speed.", why="A higher speed increases both the thinking distance and the braking distance."),
-     o("The road is covered in ice.", why="Ice reduces grip, which increases the braking distance."),
-     o("The car carries four extra passengers.", why="More mass increases the braking distance.")],
+     o("The driver goes at a higher speed.", why="A higher speed increases both the thinking distance and the braking distance."),
+     o("The driver brakes on an icy road.", why="Ice reduces grip, which increases the braking distance."),
+     o("The driver takes four extra passengers.", why="More mass increases the braking distance. The reaction time doesn't change.")],
     "Distractions, tiredness, alcohol and drugs lengthen the reaction time, so only the thinking distance increases.",
     ["thinking distance", "braking distance", "reaction time"], not_with=["S11-11", "S11-12", "S11-14", "S11-16"])
 
@@ -595,7 +615,7 @@ numeric("S12-01", "P1.22", 1, "{intro} {L0} {u} long. {mid} {L1} {u} long. {ask}
         "Extension = stretched length − original length. Convert mm to cm by dividing by 10. The change in extension between two loads is the change in length.",
         ["extension", "length"], wrong_from=["L1+L0", "L1", "L1-L0", "L0"])
 split("S12-01", lambda v: 1 if v["u"] == "mm" else 2 if "2 N" in v["intro"] else 0,
-      notes=("lengths in cm", "lengths in mm", "between two loads"), levels=(1, 2, 2))
+      notes=("lengths in cm", "lengths in mm", "between two loads"), levels=(1, 2, 1))
 
 numeric("S12-02", "P1.22", 2, "A student hangs a load on a spring. The spring's length is now {L1} cm and its extension is {e} cm. What was its original length?", "cm",
         [{"L1": a, "e": b, "answer": r6(a - b)} for a, b in [(12.5, 4.5), (9.6, 3.2), (15.0, 6.5), (7.3, 2.8), (20.4, 11.4), (10.0, 2.5)]],
@@ -603,37 +623,48 @@ numeric("S12-02", "P1.22", 2, "A student hangs a load on a spring. The spring's 
         ["extension", "original length"], wrong_from=["L1+e", "L1/e", "e"])
 
 v = []
+FQ = "What is the force on the spring?"
 for n in [3, 4, 5, 6, 8]:
-    v.append({"desc": "%d slotted masses of 100 g each" % n, "n": n, "each": 100, "hanger": 0, "answer": r6(n * 100 / 1000 * 10)})
+    v.append({"desc": "A student hangs %d slotted masses of 100 g each from a spring." % n, "ask": FQ, "u": "N", "F": r6(n * 100 / 1000 * 10), "n": n, "each": 100, "hanger": 0, "answer": r6(n * 100 / 1000 * 10)})
 for n in [3, 5, 7, 4, 9]:
-    v.append({"desc": "%d slotted masses of 50 g each" % n, "n": n, "each": 50, "hanger": 0, "answer": r6(n * 50 / 1000 * 10)})
+    v.append({"desc": "A student hangs %d slotted masses of 50 g each from a spring." % n, "ask": FQ, "u": "N", "F": r6(n * 50 / 1000 * 10), "n": n, "each": 50, "hanger": 0, "answer": r6(n * 50 / 1000 * 10)})
 for n in [4, 6, 3, 8, 5]:
-    v.append({"desc": "a 100 g mass hanger carrying %d slotted masses of 50 g each" % n, "n": n, "each": 50, "hanger": 100, "answer": r6((100 + n * 50) / 1000 * 10)})
-numeric("S12-03", "P1.22", 1, "A student hangs {desc} from a spring. g = 10 N/kg. What is the force on the spring?", "N", v,
-        "The force on the spring is the weight of everything hanging from it. Add the masses, change g to kg (÷ 1000), then weight = mass × 10 N/kg.",
-        ["weight", "force", "mass"], wrong_from=["(hanger+n*each)*10", "(hanger+n*each)/1000", "n*each/100", "n*10", "n"])
-split("S12-03", lambda v: 2 if v["hanger"] else 1 if v["each"] == 50 else 0,
-      notes=("100 g masses", "50 g masses", "hanger and masses"), levels=(1, 2, 2))
+    v.append({"desc": "A student hangs a 100 g mass hanger carrying %d slotted masses of 50 g each from a spring." % n, "ask": FQ, "u": "N", "F": r6((100 + n * 50) / 1000 * 10),
+              "n": n, "each": 50, "hanger": 100, "answer": r6((100 + n * 50) / 1000 * 10)})
+for n in [4, 3, 6, 5, 7]:
+    F = r6((100 + n * 50) / 1000 * 10)
+    v.append({"desc": "A student hangs a 100 g mass hanger from a spring and puts 50 g slotted masses on it.", "ask": "The force on the spring is %s N. How many slotted masses are on the hanger?" % F,
+              "u": "", "F": F, "n": n, "each": 50, "hanger": 100, "count": 1, "answer": n})
+numeric("S12-03", "P1.22", 1, "{desc} g = 10 N/kg. {ask}", "{u}", v,
+        "The force on the spring is the weight of everything hanging from it: weight = mass × 10 N/kg, with the mass in kg (grams ÷ 1000). "
+        "Each 50 g mass adds 0.5 N and a 100 g hanger adds 1 N.",
+        ["weight", "force", "mass"], wrong_from=["(hanger+n*each)*10", "(hanger+n*each)/1000", "n*each/100", "n*10", "F*2", "F", "F*10", "F-1"])
+split("S12-03", lambda v: 2 if v.get("count") else 1 if v["hanger"] else 0,
+      notes=("masses only", "hanger and masses", "how many masses"), levels=(1, 2, 3))
 
 cols("S12-04", "P1.22", 1, "A student measures the length of a spring as she adds masses to it. A pointer is fixed to the bottom of the spring. Choose one answer in each column.",
      [("What she should measure the length with", [o("Metre rule", True),
                                                    o("Newtonmeter", why="A newtonmeter measures force, not length. A metre rule measures the length."),
                                                    o("Top-pan balance", why="A balance measures mass, not length. A metre rule measures the length."),
                                                    o("Measuring cylinder", why="A measuring cylinder measures volume. A metre rule measures the length.")]),
-      ("Where her eye should be", [o("At the same level as the pointer", True),
-                                   o("Looking down from above the pointer", why="Looking from above makes the reading look wrong (parallax). Put your eye level with the pointer."),
-                                   o("Looking up from below the pointer", why="Looking from below makes the reading look wrong (parallax). Put your eye level with the pointer.")])],
+      ("Where her eye should be", [o("Level with the tip of the pointer", True),
+                                   o("Level with the top of the spring", why="The top of the spring doesn't move. Read where the pointer is, with your eye level with it, to avoid parallax."),
+                                   o("Level with the bottom of the masses", why="The pointer marks the bottom of the spring, so read the rule there. From the level of the masses you look at the pointer at an angle (parallax)."),
+                                   o("Level with the middle of the spring", why="From there you look down at the pointer at an angle, so the reading is off (parallax). Put your eye level with the pointer.")])],
      "Measure length with a metre rule, clamped vertically next to the spring. Read it with your eye level with the bottom of the spring (or a pointer fixed to it) to avoid parallax.",
      ["extension", "parallax"])
 
-VARS = ["The force on the spring", "The extension of the spring", "The spring that is used"]
+VARS = ["The force on the spring", "The extension of the spring", "The spring that is used", "The original length of the spring", "The number of masses added"]
 cols("S12-05", "P1.22", 2, "A student investigates how the extension of a spring depends on the force on it. Choose one answer in each column.",
      [("Independent variable (what she changes)", [o(VARS[0], True), o(VARS[1], why="The extension is what she measures each time: the dependent variable."),
-                                                    o(VARS[2], why="She keeps the same spring all through, so it is a control variable.")]),
+                                                    o(VARS[2], why="She keeps the same spring all through, so it is a control variable."),
+                                                    o(VARS[3], why="She measures the original length once, at the start, and doesn't change it. What she changes is the force.")]),
       ("Dependent variable (what she measures)", [o(VARS[1], True), o(VARS[0], why="She chooses the force by adding masses: that is the independent variable."),
-                                                  o(VARS[2], why="She keeps the same spring all through: a control variable.")]),
+                                                  o(VARS[2], why="She keeps the same spring all through: a control variable."),
+                                                  o(VARS[3], why="The original length is measured once, before any masses go on. What she measures for each force is the extension.")]),
       ("Control variable (what she keeps the same)", [o(VARS[2], True), o(VARS[0], why="She changes the force on purpose: it is the independent variable."),
-                                                      o(VARS[1], why="The extension changes as she adds masses: it is the dependent variable.")])],
+                                                      o(VARS[1], why="The extension changes as she adds masses: it is the dependent variable."),
+                                                      o(VARS[4], why="Adding masses is how she changes the force, so the number of masses changes: it goes with the independent variable.")])],
      "Independent variable: the force (the weight of the masses). Dependent variable: the extension. Control variable: the same spring (and the same way of measuring).",
      ["independent variable", "dependent variable", "control variable"])
 
@@ -697,7 +728,7 @@ twotier("S12-10", "P1.24", 3, "A student stretches a rubber band, then removes t
          o("Only for the smallest forces", why="Elastic behaviour is about getting back the original shape once the forces are removed. The band did that.")],
         "Why?",
         [o("It went back to its original length once the forces were removed.", True, sup="Yes"),
-         o("Its graph is curved, so it does not obey Hooke's law.", why="True of rubber, but elastic behaviour isn't the same as obeying Hooke's law. It is getting back the original shape.", sup="No"),
+         o("Its extension was not proportional to the force, so it is not elastic.", why="Proportional is Hooke's law, not elastic behaviour. Elastic means it gets back its original shape, which the band did.", sup="No"),
          o("Its unloading graph does not match its loading graph.", why="The two curves differ, but the band still ended at its original length. That is what makes it elastic.", sup="No"),
          o("Only the first part of its graph is close to a straight line.", why="A straight line shows Hooke's law, not elastic behaviour. Elastic means it recovers its original shape.", sup="Only for the smallest forces")],
         "Elastic behaviour: a material recovers its original shape when the forces are removed. A rubber band is elastic even though it does not obey Hooke's law.",
@@ -737,18 +768,18 @@ mcq("S12-12", "P1.23", 1, "Which of these is Hooke's law for a spring?",
     ["Hooke's law", "directly proportional", "limit of proportionality"], not_with=["S12-11"])
 
 v = []
-CX = [0.2, 0.4, 0.6, 0.8, 1.0]   # curve points just past the limit of proportionality
+CX = [0.2, 0.4, 0.6, 0.8]   # curve points past the limit of proportionality: at least one small square off the line from the first one
 for P, k in [(3, 2.5), (4, 2), (5, 2), (6, 1.5), (7, 2), (4, 3)]:
     d = {"P": P, "k": k, "answer": P, "x0": P, "y0": r6(k * P)}
     for j, dx in enumerate(CX):
         d["x%d" % (j + 1)] = r6(P + dx)
-        d["y%d" % (j + 1)] = r6(round(k * (P + dx) + 6 * dx * dx, 2))
+        d["y%d" % (j + 1)] = r6(round(k * (P + dx) + 5 * dx + 5 * dx * dx, 2))
     v.append(d)
 numeric("S12-13", "P1.23", 2, "The graph shows how the extension of a spring changes as the force on it increases. Up to what force does the spring obey Hooke's law?", "N", v,
         "The spring obeys Hooke's law while the graph is a straight line through the origin. The point where it starts to curve is the limit of proportionality.",
         ["Hooke's law", "limit of proportionality", "force-extension graph"], wrong_from=["P*k", "P+2", "P-2"], tol=dict(abs=0.2), not_with=["S12-17"],
         graph=dict(kind="line", xlabel="force in N", ylabel="extension in cm", xmax=10, ymax=25, xstep=1, ystep=5,
-                   lines=[dict(pts=[[0, 0]] + [["{x%d}" % j, "{y%d}" % j] for j in range(6)])]))
+                   lines=[dict(pts=[[0, 0]] + [["{x%d}" % j, "{y%d}" % j] for j in range(len(CX) + 1)])]))
 
 numeric("S12-14", "P1.23", 2, "A spring obeys Hooke's law. A force of {F1} N stretches it by {e1} cm. What is its extension when the force is {F2} N? Neither force takes it past its limit of proportionality.", "cm",
         [{"F1": a, "e1": b, "F2": c, "answer": r6(b * c / a)} for a, b, c in [(2, 3.0, 6), (4, 5.0, 6), (3, 4.5, 5), (5, 8.0, 2), (1.5, 2.4, 4.5), (4, 6.4, 7), (2.5, 4.0, 6)]],
@@ -814,27 +845,28 @@ mcq("S12-18", "P1.23", 3, "A spring obeys Hooke's law. The force on it is double
 
 spot("S12-19", "P1.23", 2, "A student describes her results for a spring.",
      ["I measured the original length of the spring.", "I added masses and measured the new length each time.",
-      "My graph of extension against force was a straight line through the origin.", "So, as the force increased, the extension increased."], 3,
+      "My graph of extension against force was a straight line through the origin.", "So the length was directly proportional to the force."], 3,
      [o("So the extension was directly proportional to the force.", True),
-      o("So the length was directly proportional to the force.", why="It is the extension that is proportional, not the length: the line through the origin was the extension graph."),
+      o("So the extension was inversely proportional to the force.", why="Inversely proportional would mean more force gives less extension. Her line goes up through the origin: directly proportional."),
       o("So the extension was equal to the force.", why="Extension in cm can't equal force in N. A straight line through the origin means proportional."),
       o("So the length was equal to the force.", why="Two slips: the graph was of extension, not length, and a straight line through the origin means proportional, not equal.")],
-     "A straight line through the origin means directly proportional. 'Extension increases as force increases' is only a pattern and earns less credit.",
+     "Her graph was of extension, so the extension is directly proportional to the force. The length isn't: at zero force the spring still has its original length.",
      ["Hooke's law", "directly proportional"], not_with=["S12-12", "S12-11"])
 
 # ---------------- P1.24 elastic behaviour ----------------
 mcq("S12-20", "P1.24", 1, "What is elastic behaviour?",
     [o("Getting back its original shape once the forces are removed", True),
      o("Stretching in proportion to the forces acting on it, up to a limit", why="That is Hooke's law. Elastic behaviour is about getting back the original shape once the forces are removed."),
-     o("Keeping its new shape once the forces on it are removed", why="That is the opposite: a material that stays deformed is not behaving elastically."),
+     o("Changing its shape as soon as any force acts on it", why="Every material changes shape a little when a force acts. Elastic means it gets back its original shape once the forces are removed."),
      o("Stretching a long way when only small forces act on it", why="Elastic isn't about how easily it stretches. It means it recovers its original shape once the forces are removed.")],
     "Elastic behaviour: the ability of a material to recover its original shape after the forces causing deformation are removed. Examiners want both parts: original shape, forces removed.",
     ["elastic behaviour"])
 
 typed("S12-21", "P1.24", 2, "Complete the sentence. Elastic behaviour is the ability of a material to recover its ________ shape after the forces causing deformation have been removed.", "One word",
-      ["original", "initial", "starting", "first", "natural", "previous", "un stretched", "original shape", "starting shape", "normal", "former", "old", "usual"],
+      ["original", "initial", "starting", "first", "natural", "previous", "un stretched", "original shape", "starting shape", "normal", "former", "old", "usual",
+       "un deformed", "un deformed shape", "unloaded", "unstretched", "relaxed"],
       ["new", "stretched", "final", "deformed", "same", "elastic", "own", "proper", "different", "plastic", "bigger"],
-      ["original", "Original", "orignal", "initial", "natural", "previous", "orginal", "original shape", "unstretched"],
+      ["original", "Original", "orignal", "initial", "natural", "previous", "orginal", "original shape", "unstretched", "undeformed", "un-deformed", "undeformed shape"],
       ["new", "stretched", "final", "deformed", "same", "elastic"],
       "Elastic behaviour: the material recovers its original shape after the forces causing deformation are removed.",
       ["elastic behaviour", "original shape"],
@@ -884,11 +916,11 @@ numeric("S12-24", "P1.24", 3, "A student loads a metal wire past its limit of pr
                    lines=[dict(pts=[[0, 0], [20, 1.0]] + [[F, "{l%d}" % j] for j, F in enumerate(LF)] + [[0, "{p}"]])]))
 
 multi("S12-25", "P1.24", 1, "Which of these show elastic behaviour? Choose all that apply.",
-      [o("A squashed tennis ball that regains its round shape", True),
-       o("A diving board that returns to flat after a jump", True),
-       o("A lump of modelling clay that keeps a thumbprint", why="The clay keeps its new shape when the thumb is removed, so it is not elastic."),
-       o("A paperclip that stays bent after it is unfolded", why="The paperclip keeps its new shape, so it has not behaved elastically."),
-       o("A spring that stays longer after a very heavy load is removed", why="It didn't recover its original length, so it was stretched beyond its elastic limit.")],
+      [o("A tennis ball that is round again after it is squashed", True),
+       o("A diving board that goes back to flat after a jump", True),
+       o("A lump of modelling clay that keeps a thumbprint after it is pressed", why="The clay keeps its new shape when the thumb is removed, so it is not elastic."),
+       o("A paperclip that stays open after it is pulled apart", why="The paperclip keeps its new shape, so it has not behaved elastically."),
+       o("A spring that goes only part of the way back after a heavy load", why="It didn't recover its original length, so it was stretched beyond its elastic limit.")],
       "Elastic behaviour: getting back the original shape once the forces are removed. Clay, a bent paperclip and an overstretched spring keep a new shape.",
       ["elastic behaviour"], not_with=["S12-20"])
 
@@ -904,7 +936,7 @@ spot("S10-61", "P1.21", 1, "A student describes the forces on a falling skydiver
      [o("The downward force is her weight.", True),
       o("The downward force is her mass.", why="Mass is measured in kg and is not a force. The downward force is her weight."),
       o("The downward force is her acceleration.", why="Acceleration is not a force. The downward force is her weight."),
-      o("The downward force is her air resistance.", why="Air resistance acts upwards on a falling object. The downward force is her weight.")],
+      o("The downward force is air resistance.", why="Air resistance acts upwards on a falling object. The downward force is her weight.")],
      "The downward force is weight (or gravitational force). Examiners don't accept 'gravity' as the name of the force.",
      ["weight", "air resistance"], practice=True)
 
@@ -921,10 +953,10 @@ spot("S10-62", "P1.21", 1, "A student explains terminal velocity.",
 spot("S10-63", "P1.21", 2, "A student describes what happens when a skydiver opens her parachute.",
      ["The parachute has a large area.", "So the air resistance suddenly increases.", "Air resistance is now bigger than her weight.",
       "So she moves upwards for a moment."], 3,
-     [o("So she slows down, while still falling.", True),
-      o("So she speeds up, while still falling.", why="A force upwards bigger than her weight makes her slow down, not speed up."),
-      o("So she stops for a moment, then falls.", why="She never stops in mid-air. The upward resultant force just slows her down."),
-      o("So she falls at a constant speed straight away.", why="Constant speed needs balanced forces. Air resistance is now bigger than her weight, so she slows down.")],
+     [o("So she slows down, but keeps moving downwards.", True),
+      o("So she speeds up, but keeps moving downwards.", why="The resultant force is upwards, against her motion, so she slows down, not speeds up."),
+      o("So she slows down, and then moves upwards.", why="As she slows, air resistance falls back until it equals her weight. Her velocity never reverses: she keeps moving down."),
+      o("So she speeds up, and then moves upwards.", why="An upward resultant force on a falling object slows it down. It doesn't send her upwards.")],
      "An upward resultant force on a falling object slows it down; it doesn't make it rise. Air resistance then falls as she slows, until it equals her weight again.",
      ["resultant force", "air resistance", "terminal velocity"], practice=True)
 
@@ -960,14 +992,14 @@ spot("S11-63", "P1.20", 1, "A student writes about a tired driver.",
      ["A tired driver takes longer to react.", "So the tired driver's reaction time is longer.", "So the car's braking distance is longer.",
       "So the stopping distance is longer."], 2,
      [o("So the car's thinking distance is longer.", True),
-      o("So the car's thinking distance is shorter.", why="A longer reaction time means the car travels further before braking: the thinking distance is longer."),
+      o("So the car's braking force is smaller.", why="Tiredness affects how quickly the driver reacts, not how hard the brakes work once they are on. It increases the thinking distance."),
       o("So the car's braking distance is shorter.", why="Tiredness doesn't change the braking at all. It increases the thinking distance."),
       o("So the car's speed is lower.", why="Tiredness doesn't change the car's speed. It increases the thinking distance.")],
      "Tiredness, alcohol, drugs and distractions lengthen the reaction time, so the thinking distance increases. The braking distance doesn't change.",
      ["thinking distance", "reaction time"], practice=True)
 
 spot("S11-64", "P1.20", 2, "A student writes about driving on an icy road.",
-     ["The car is driven on an icy road.", "The ice makes the driver's reaction time longer.", "So the car takes further to stop.",
+     ["The car is driven on an icy road.", "The ice makes the driver's reaction time longer.", "So the car travels further before it stops.",
       "Drivers should slow down on icy roads."], 1,
      [o("The ice reduces the grip of the tyres, so the braking distance is longer.", True),
       o("The ice reduces the grip of the tyres, so the thinking distance is longer.", why="Grip only matters once the brakes are on. Less grip increases the braking distance."),
@@ -980,29 +1012,29 @@ spot("S11-64", "P1.20", 2, "A student writes about driving on an icy road.",
 spot("S12-61", "P1.22", 1, "A spring is 4.0 cm long. With a 3 N load it is 9.6 cm long. A student works out the extension.",
      ["Original length = 4.0 cm", "Stretched length = 9.6 cm", "Extension = 9.6 + 4.0", "= 13.6 cm"], 2,
      [o("Extension = 9.6 − 4.0", True),
-      o("Extension = 4.0 − 9.6", why="That gives a negative answer. Extension = stretched length − original length."),
+      o("Extension = 9.6 − 3", why="3 is the load in newtons, not a length. Extension = stretched length − original length."),
       o("Extension = 9.6 ÷ 4.0", why="Extension is how much longer the spring is: subtract, don't divide."),
-      o("Extension = 9.6 × 4.0", why="Extension is how much longer the spring is: subtract the original length.")],
+      o("Extension = 9.6 ÷ 3", why="That divides the length by the load. Extension is how much longer the spring is: stretched length − original length.")],
      "Extension = stretched length − original length = 9.6 − 4.0 = 5.6 cm.",
      ["extension", "original length"], carried=[3], practice=True)
 
 spot("S12-62", "P1.23", 1, "A student writes about Hooke's law.",
-     ["Hooke's law is about how springs stretch.", "It says that the extension increases as the force increases.",
-      "It only applies up to the limit of proportionality.", "On a graph, it is shown by a straight line through the origin."], 1,
-     [o("It says that the extension is directly proportional to the force.", True),
-      o("It says that the length is directly proportional to the force.", why="It is the extension, not the length, that is proportional to the force."),
-      o("It says that the extension is inversely proportional to the force.", why="Inversely would mean more force gives less extension. Both go up together."),
-      o("It says that the length is inversely proportional to the force.", why="Two slips: it is about extension, not length, and both go up together, so directly proportional.")],
-     "Hooke's law: extension is directly proportional to force, up to the limit of proportionality. 'Increases as' is only a pattern.",
+     ["Hooke's law is about how springs stretch.", "It says that the extension is directly proportional to the force.",
+      "It only applies up to the limit of proportionality.", "On a force-extension graph, it is shown by a curve through the origin."], 3,
+     [o("On a force-extension graph, it is shown by a straight line through the origin.", True),
+      o("On a force-extension graph, it is shown by a straight line that starts above zero.", why="Zero force gives zero extension, so the line must start at the origin."),
+      o("On a force-extension graph, it is shown by a curve that starts above zero.", why="Two slips: directly proportional means the same extra extension for each newton, so the line is straight, and zero force gives zero extension."),
+      o("On a force-extension graph, it is shown by a horizontal straight line.", why="A horizontal line would mean the extension doesn't change when the force does.")],
+     "Hooke's law: extension is directly proportional to force, up to the limit of proportionality. On a force-extension graph that is a straight line through the origin.",
      ["Hooke's law", "directly proportional"], practice=True)
 
-spot("S12-63", "P1.24", 2, "A student stretches a rubber band and then removes the masses. It goes back to its original length.",
-     ["The rubber band's graph was a curve.", "So it does not obey Hooke's law.", "The band went back to its original length.",
+spot("S12-63", "P1.24", 2, "A student hangs masses on a rubber band, then takes them all off again.",
+     ["The rubber band's force-extension graph was a curve.", "So it does not obey Hooke's law.", "With the masses off, its extension was zero.",
       "So it is not elastic, because its graph was not a straight line."], 3,
      [o("So it is elastic, because it recovered its original shape.", True),
       o("So it is elastic, because its graph went through the origin.", why="Starting at the origin doesn't show elastic behaviour. Getting back its original shape once unloaded does."),
-      o("So it is not elastic, because it does not obey Hooke's law.", why="Elastic behaviour isn't the same as obeying Hooke's law. It went back to its original length, so it is elastic."),
-      o("So it is elastic, because it stretched a long way.", why="Stretching a lot doesn't make a material elastic. Getting back its original shape does.")],
+      o("So it is not elastic, because it does not obey Hooke's law.", why="Elastic behaviour isn't the same as obeying Hooke's law. Its extension went back to zero, so it is elastic."),
+      o("So it is not elastic, because it stretched a long way.", why="Stretching a long way doesn't decide it. Its extension went back to zero once the masses were off, so it is elastic.")],
      "Elastic means recovering the original shape once the forces are removed. A rubber band is elastic, even though it doesn't obey Hooke's law.",
      ["elastic behaviour", "Hooke's law"], practice=True)
 

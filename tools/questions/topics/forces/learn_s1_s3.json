@@ -22,44 +22,47 @@
    "Every force has a size (in newtons) and acts in a direction, so force is a vector.",
    "On a force diagram the length of an arrow shows the size of the force and the arrowhead shows its direction.",
    "Weight always acts downwards, towards the centre of the Earth, whichever way the object is moving.",
-   "Because force is a vector, forces in the same direction add and forces in opposite directions partly cancel."
+   "Because force is a vector, forces in the same direction add, and forces in opposite directions cancel, partly or completely."
   ],
   "ex": {
-   "q": "A box is pushed to the right with a force of 50 N. Friction of 20 N acts on it to the left. What is the resultant force?",
+   "q": "A cable holds up a lift with a tension of 6000 N. Describe this force in full, and explain why force is a vector.",
    "steps": [
-    "the forces act in opposite directions, so subtract",
-    "resultant force = 50 − 20",
-    " = 30 N to the right"
+    "size: 6000 N",
+    "direction: upwards, along the cable",
+    "so the tension is 6000 N upwards",
+    "it has a size and a direction, so it is a vector"
    ]
   },
-  "wrong": "Adding the sizes of forces whatever their directions, or labelling weight as 'gravity'.",
-  "right": "Force is a vector: give its size and its direction (30 N to the right), and call the downward force weight."
+  "wrong": "Giving a force's size without its direction, or using 'north' or 'below' for a vertical force.",
+  "right": "Give the size in newtons and the direction as up, down, left, right, forwards or backwards: '6000 N upwards', '30 N to the left'."
  },
  "P1.4": {
   "key": [
-   "Average speed = distance moved ÷ time taken. It is on the equation sheet: rearrange it to distance = speed × time, or time = distance ÷ speed.",
+   "Average speed = distance moved ÷ time taken. Learn this equation well enough to write it down and use it: papers can ask you to state it.",
+   "Rearrange it to distance = average speed × time, or time = distance ÷ average speed.",
    "For m/s, the distance must be in metres (km × 1000) and the time in seconds (minutes × 60, hours × 3600). To change km/h to m/s, divide by 3.6.",
-   "For a journey in parts, average speed = total distance ÷ total time, including time spent stopped. Never take the mean of the speeds.",
-   "Check your answer is sensible: walking about 1.5 m/s, cycling about 6 m/s, a car on a motorway about 30 m/s."
+   "For a journey in parts, average speed = total distance ÷ total time, including time spent stopped. Don't just take the mean of the speeds."
   ],
   "ex": {
    "q": "A cyclist rides 3 km in 10 minutes. What is her average speed in m/s?",
    "steps": [
-    "distance = 3 km = 3000 m",
-    "time = 10 × 60 = 600 s",
+    "distance = 3 × 1000",
+    " = 3000 m",
+    "time = 10 × 60",
+    " = 600 s",
     "average speed = distance ÷ time",
     " = 3000 ÷ 600",
-    " = 5 m/s"
+    " = 5.0 m/s"
    ]
   },
   "wrong": "Leaving the distance in km or the time in minutes or hours, and so getting an answer that is not in m/s.",
-  "right": "Change to metres and seconds before you substitute: 3 km = 3000 m, 10 minutes = 600 s, so 3000 ÷ 600 = 5 m/s."
+  "right": "Change to metres and seconds before you substitute: 3 km = 3000 m and 10 minutes = 600 s, so the average speed is 3000 ÷ 600, which is 5.0 m/s."
  },
  "P1.5": {
   "key": [
    "Measure the distance with a metre rule or tape measure and the time with a stopwatch, or with light gates connected to a timer. Then average speed = distance ÷ time.",
-   "Light gates remove the error from human reaction time. With one light gate, speed = length of the card ÷ time the beam is blocked.",
-   "Independent variable: what you change (e.g. ramp height). Dependent variable: what you measure (e.g. time or speed). Control variables: what you keep the same (the same car, the same release point, no push).",
+   "Light gates connected to a timer remove the error from human reaction time.",
+   "Independent variable: what you change (e.g. ramp height). Dependent variable: what you measure (e.g. time or speed). Control variables: what you keep the same (the mass of the car, the release point, the ramp surface, released without a push).",
    "Repeat each run, leave out any anomalous result, and calculate the mean. Distance ÷ time gives the average speed, not the speed at the end."
   ],
   "ex": {
@@ -78,7 +81,7 @@
  "P1.3": {
   "key": [
    "Gradient of a distance-time graph = speed. A steeper line means a greater speed.",
-   "Horizontal line: stationary. Straight sloping line: constant speed. Curve getting steeper: speeding up. Curve getting less steep: slowing down.",
+   "Horizontal line: stationary. Straight sloping line: constant speed. Curve getting steeper: speeding up. Curve getting less steep: slowing down. Line sloping down: moving back towards the start.",
    "For one section, speed = change in distance ÷ change in time. Average speed for the whole journey = total distance ÷ total time, including stops.",
    "Time and distance are both continuous, so plot a line graph and draw a line of best fit, not dot-to-dot."
   ],
@@ -92,6 +95,6 @@
    ]
   },
   "wrong": "Mixing up distance-time and velocity-time graphs: saying a horizontal line means constant speed, or that a line going down means slowing down.",
-  "right": "On a distance-time graph a horizontal line means stationary, and the speed is the gradient: say 'the gradient gives the speed' when explaining a shape."
+  "right": "On a distance-time graph the gradient gives the speed (say so when you explain a shape): a horizontal line means stationary, and a line sloping down means moving back towards the start."
  }
 }

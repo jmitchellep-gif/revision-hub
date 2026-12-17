@@ -105,3 +105,5 @@ Two more blind rounds (Electricity) added these to the Radioactivity list:
 ## Line graphs (17 Dec)
 
 Any item can carry a graph students read: `graph=dict(kind="line", xlabel="time in s", ylabel="distance in m", xmax=40, ymax=200, xstep=5, ystep=20, lines=[dict(pts=[[0,0],[20,"{d}"],[40,"{d}"]], label="A")])`. Axes start at 0; labelled every step, 5 small squares per step; straight segments join the points (give more points for a curve). One line, or two labelled lines (the second is dashed). Values can be `{variant}` fills. For a reading, set `tol=dict(abs=...)` to one small square. The build checks every point lies on the axes.
+
+`either_sign: true` on a numeric item accepts the answer with either sign (for "deceleration" or "size of" questions where Edexcel condones the sign).

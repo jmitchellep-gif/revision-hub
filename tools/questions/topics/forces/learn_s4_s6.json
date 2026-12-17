@@ -1,8 +1,8 @@
 {
  "P1.6": {
   "key": [
-   "Acceleration is the change in velocity each second: a = (v − u) ÷ t, in m/s². u is the starting velocity, v the final velocity.",
-   "Slowing down gives a negative acceleration (a deceleration).",
+   "Acceleration = change in velocity ÷ time taken: a = (v − u) ÷ t, in m/s². u is the starting velocity, v the final velocity. Learn this equation well enough to write it down and use it: papers can ask you to state it.",
+   "Write 'change in velocity', not just 'velocity'. Slowing down gives a negative acceleration (a deceleration).",
    "Rearrange as needed: v − u = a × t, or t = (v − u) ÷ a. Velocities in m/s and time in s (minutes × 60; km/h ÷ 3.6)."
   ],
   "ex": {
@@ -19,7 +19,7 @@
  },
  "P1.10": {
   "key": [
-   "v² = u² + 2as links the starting speed u, final speed v, acceleration a and distance s. Use it when no time is given.",
+   "v² = u² + 2as links the starting speed u, final speed v, acceleration a and distance s. Use it when the acceleration is constant and no time is given. If the acceleration changes, find the distance from the area under the velocity-time graph instead.",
    "Dropped from rest: u = 0. A falling object with no air resistance has a = g = 10 m/s². A vehicle that stops has v = 0.",
    "Square the speeds before adding or subtracting, and take the square root at the end when finding a speed. Distances in m (km × 1000)."
   ],
@@ -29,6 +29,7 @@
     "v² = u² + 2as",
     "0² = 18² + 2 × a × 27",
     "0 = 324 + 54a",
+    "54a = −324",
     "a = −324 ÷ 54",
     " = −6.0 m/s²"
    ]
@@ -75,7 +76,7 @@
   "key": [
    "Distance travelled = area between the velocity-time line and the time axis.",
    "Split the area into rectangles (base × height) and triangles (½ × base × height), then add them.",
-   "For a curve, count squares: distance = number of squares × the distance one square stands for (its velocity × its time)."
+   "For a curve, count squares: distance = number of squares × the distance for one square (its height in m/s × its width in s)."
   ],
   "ex": {
    "q": "A car speeds up steadily from rest to 20 m/s in 4 s, then travels at 20 m/s for 8 s. How far does it travel in the 12 s?",
@@ -103,8 +104,8 @@
     "its shape: the ball squashes while touching the strings"
    ]
   },
-  "wrong": "Saying a force can change an object's mass or weight, or thinking an object moving at a constant speed has no resultant force when its direction is changing.",
-  "right": "The three effects are a change in speed, a change in direction and a change in shape."
+  "wrong": "Thinking a moving object needs a force to keep it moving.",
+  "right": "A resultant force changes speed, direction or shape. With no resultant force, a moving object keeps moving at a constant speed in a straight line."
  },
  "P1.12": {
   "key": [
@@ -122,23 +123,23 @@
    ]
   },
   "wrong": "Labelling the downward force 'gravity', or calling it 'downthrust'.",
-  "right": "Call it weight (or gravitational force). 'Gravity' on its own does not earn the mark."
+  "right": "Call the downward force weight (or gravitational force), not just 'gravity'. 'Gravity' on its own does not earn the mark."
  },
  "P1.16": {
   "key": [
    "Friction acts along a surface in the opposite direction to the motion (or to the way the object would move).",
-   "Air resistance and drag are frictional forces from air and water; they also oppose motion.",
+   "Drag is the frictional force from a liquid or gas: in air it is called air resistance. Drag also opposes motion.",
    "Friction transfers energy to the thermal store of the surfaces, so they warm up."
   ],
   "ex": {
-   "q": "A hockey puck slides across ice and slows down. Explain why.",
+   "q": "A curling stone slides along ice and slows down. Explain why.",
    "steps": [
-    "friction acts on the puck from the ice",
-    "it acts in the opposite direction to the puck's motion",
-    "so the resultant force is backwards and the puck slows down"
+    "friction acts on the stone from the ice",
+    "it acts in the opposite direction to the stone's motion",
+    "so the resultant force is backwards and the stone slows down"
    ]
   },
-  "wrong": "Saying the puck slows down without saying which way the force acts, or saying the force of the hit gets used up.",
+  "wrong": "Saying the stone slows down without saying which way the friction acts.",
   "right": "Say both: friction acts opposite to the direction of motion, so the object slows down."
  }
 }
