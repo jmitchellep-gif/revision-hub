@@ -36,8 +36,8 @@
     " = 25.4°"
    ]
   },
-  "wrong": "Dividing the angles instead of their sines (40 ÷ 25), or putting sin r on top, which gives a value less than 1.",
-  "right": "Write n = sin i ÷ sin r with the sines in it, and put the angle in air on top: n = sin 40° ÷ sin 25° = 1.52."
+  "wrong": "Dividing the angles instead of their sines (40 ÷ 25.4 = 1.57), or putting sin r on top, which gives a value less than 1.",
+  "right": "Keep the sines and put the angle in air on top: n = sin 40° ÷ sin 25.4° = 1.50."
  },
  "P3.19": {
   "key": [
@@ -61,7 +61,7 @@
   "key": [
    "Total internal reflection happens when light in a material with a higher refractive index (glass) meets a boundary with a lower one (air) at an angle of incidence greater than the critical angle. All of the light is reflected.",
    "Optical fibres: light is totally internally reflected again and again along the core, carrying information (internet, phone) or images (endoscopes). The core has a higher refractive index than the layer around it.",
-   "Prisms: in a right-angled prism with two 45° angles, light meets a glass-air face at 45°, more than glass's critical angle of about 42°. One reflection turns the light through 90° (periscope); two reflections turn it through 180° (binoculars)."
+   "Prisms: in a right-angled prism with two 45° angles, light meets a glass-air face at an angle of incidence of 45°, more than glass's critical angle of about 42°. One reflection turns the light through 90° (periscope); two reflections turn it through 180° (binoculars)."
   ],
   "ex": {
    "q": "In a periscope, light inside a right-angled glass prism (critical angle 42°) meets the long face at an angle of incidence of 45°. What happens?",

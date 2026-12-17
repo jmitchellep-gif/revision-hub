@@ -50,27 +50,8 @@
     "so it is refracted: it bends towards the normal"
    ]
   },
-  "wrong": "Saying light is longitudinal, or that light needs a medium to travel through, as sound does.",
+  "wrong": "Mixing up transverse and longitudinal, or saying light travels through a vacuum without saying that sound can't.",
   "right": "Light is transverse and, as an electromagnetic wave, can travel through a vacuum. Sound is longitudinal and can't."
- },
- "P3.23": {
-  "key": [
-   "Sound is a longitudinal wave: the particles vibrate parallel to the direction the wave travels, and pass the vibration on to the next particles.",
-   "This makes compressions (particles closer together) and rarefactions (particles further apart).",
-   "Sound can be reflected (an echo is reflected sound) and refracted (it changes direction when its speed changes, for example from warm air into cool air).",
-   "Sound needs particles to pass it on, so it can't travel through a vacuum."
-  ],
-  "ex": {
-   "q": "Explain how sound from a loudspeaker reaches a listener.",
-   "steps": [
-    "the loudspeaker cone vibrates backwards and forwards",
-    "the air particles next to it vibrate parallel to the direction of travel",
-    "each particle passes the vibration on to the next",
-    "so compressions and rarefactions travel to the listener's ear"
-   ]
-  },
-  "wrong": "Saying sound is transverse, or that the air particles travel with the wave all the way from the loudspeaker to the ear.",
-  "right": "Sound is longitudinal: each particle vibrates about one place, parallel to the direction of travel, and passes the vibration on to the next."
  },
  "P3.15": {
   "key": [
@@ -108,5 +89,24 @@
   },
   "wrong": "Drawing the refracted ray on the same side of the normal as the incident ray, or bending it towards the normal as it leaves glass into air.",
   "right": "Draw the normal first. The refracted ray crosses to the other side of the normal: towards the normal going into glass, away from it coming out into air."
+ },
+ "P3.23": {
+  "key": [
+   "Sound is a longitudinal wave: the particles vibrate parallel to the direction the wave travels, and pass the vibration on to the next particles.",
+   "This makes compressions (particles closer together) and rarefactions (particles further apart).",
+   "Sound can be reflected (an echo is reflected sound) and refracted (it changes direction when its speed changes, for example from warm air into cool air).",
+   "Sound needs particles to pass it on, so it can't travel through a vacuum."
+  ],
+  "ex": {
+   "q": "Explain how sound from a loudspeaker reaches a listener.",
+   "steps": [
+    "the loudspeaker cone vibrates backwards and forwards",
+    "the air particles next to it vibrate parallel to the direction of travel",
+    "each particle passes the vibration on to the next",
+    "so compressions and rarefactions travel to the listener's ear"
+   ]
+  },
+  "wrong": "Saying sound is transverse, or that the air particles travel with the wave all the way from the loudspeaker to the ear.",
+  "right": "Sound is longitudinal: each particle vibrates about one place, parallel to the direction of travel, and passes the vibration on to the next."
  }
 }

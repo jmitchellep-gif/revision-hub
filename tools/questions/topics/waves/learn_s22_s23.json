@@ -94,14 +94,14 @@
     " = 250 Hz"
    ]
   },
-  "wrong": "Leaving the time period in ms, or reading the time of the second crest from a graph as the period.",
-  "right": "Change ms to s first (4.0 ms = 0.0040 s), and take the period as the time between neighbouring crests."
+  "wrong": "Finding the period from a single wave on a graph, or misreading the time base.",
+  "right": "Measure the time for several complete waves using the time base, divide by the number of waves, then use f = 1 ÷ T with T in seconds."
  },
  "P3.7": {
   "key": [
    "Use v = f × λ and f = 1 / T for sound and for electromagnetic waves.",
    "All electromagnetic waves travel at 3.0 × 10⁸ m/s in a vacuum (and almost as fast in air). Sound in air travels at about 340 m/s, much slower: a flash is seen before the bang is heard.",
-   "Radio frequencies are often in MHz (× 10⁶) and microwaves in GHz (× 10⁹). Visible light has wavelengths of about 400-700 nm (1 nm = 10⁻⁹ m) and frequencies of about 4.0 × 10¹⁴ to 7.5 × 10¹⁴ Hz.",
+   "Radio frequencies are often in MHz (× 10⁶) and microwaves in GHz (× 10⁹). Visible light has wavelengths of about 400-700 nm (1 nm = 10⁻⁹ m) and frequencies of about 4.3 × 10¹⁴ to 7.5 × 10¹⁴ Hz.",
    "An echo travels to the surface and back, so distance to the surface = speed × time ÷ 2."
   ],
   "ex": {
