@@ -181,10 +181,10 @@ twotier("S16-13", "P2.9", 3,
 
 mcq("S16-14", "P2.9", 2,
     "A student has plotted the I-V graph of a filament lamp for positive voltages. The connections to the lamp are then reversed. What does the graph look like for negative voltages?",
-    [o("The same shape, with currents of equal size but negative", True),
-     o("A flat line on the voltage axis, as no current flows", why="That is a diode in reverse. A lamp conducts both ways, so the current is just reversed."),
-     o("A straight line, as the filament stays cool in reverse", why="The filament heats up whichever way the current flows, so the graph still curves."),
-     o("The same curve, but with larger currents than before", why="The lamp behaves the same both ways: at −6 V the current has the same size as at +6 V, just reversed.")],
+    [o("The same curve, with negative currents of equal size", True),
+     o("The same curve, with negative currents of larger size", why="The lamp behaves the same both ways: at −6 V the current has the same size as at +6 V, just reversed."),
+     o("A straight line, with negative currents of equal size", why="The filament heats up whichever way the current flows, so its resistance rises and the graph still curves."),
+     o("A straight line, with negative currents of larger size", why="The filament doesn't stay cool in reverse. It heats up whichever way the current flows, so the graph curves and the currents are the same size as before.")],
     "A filament lamp behaves the same both ways. At −6 V the current has the same size as at +6 V, but is negative, so the curve has the same shape for negative voltages.",
     ["filament lamp", "I-V graph"])
 
@@ -291,7 +291,7 @@ spot("S16-21", "P2.9", 2, "A student describes the I-V graph of a filament lamp.
       o("So the gradient of the graph increases.", why="Less extra current for each volt means the graph gets less steep: its gradient falls. It's the resistance that increases."),
       o("So the gradient of the graph stays the same.", why="A constant gradient is a straight line. Each extra volt adds less current, so the graph gets less steep, and the resistance increases.")],
      "Less current for each extra volt means a bigger resistance. The filament gets hotter, so its resistance increases.",
-     ["filament lamp", "resistance"])
+     ["filament lamp", "resistance"], not_with=["S16-24"])
 
 multi("S16-22", "P2.9", 1,
       "Which of these have an I-V graph that is a straight line through the origin? Choose all that apply.",
@@ -314,20 +314,22 @@ mcq("S16-23", "P2.9", 3,
 
 typed("S16-24", "P2.9", 2,
       "The resistance of a filament lamp rises as the current through it rises. Which property of the filament goes up and causes this?", "One word or a short phrase",
-      ["temperature", "its temperature", "temp", "the temperature", "heat", "how hot it is", "hotness", "temperature of the filament", "filament temperature",
+      ["temperature", "its temperature", "temp", "the temperature", "how hot it is", "hotness", "temperature of the filament", "filament temperature",
        "hotter", "it gets hotter", "gets hotter", "the filament gets hotter", "temperature rises", "its temperature rises",
        "the temperature rises", "temperature goes up", "temperature increases", "its temperature increases", "the temperature increases", "temperature increased", "its temperature goes up",
        "higher temperature", "a higher temperature", "it heats up", "heats up", "the filament heats up", "rise in temperature",
-       "it gets hot", "gets hot", "the filament gets hot", "hot", "its temp", "the temp", "temperature of it", "heat increases", "it heats",
-       "its heat", "the heat of the filament", "warmer", "it gets warmer"],
-      ["current", "voltage", "brightness", "length", "power", "light", "energy", "charge", "thickness"],
-      ["temperature", "Temperature", "temprature", "tempreture", "its temperature", "temp", "heat", "hotter", "it gets hotter",
+       "it gets hot", "gets hot", "the filament gets hot", "hot", "its temp", "the temp", "temperature of it", "it heats",
+       "warmer", "it gets warmer"],
+      ["current", "voltage", "brightness", "length", "power", "light", "energy", "charge", "thickness",
+       "heat", "its heat", "heat increases", "the heat of the filament", "the heat goes up", "more heat", "its heat increases"],
+      ["temperature", "Temperature", "temprature", "tempreture", "its temperature", "temp", "hotter", "it gets hotter",
        "temperature rises", "its temperature rises", "higher temperature",
-       "it gets hot", "gets hot", "the filament gets hot", "hot", "its temp", "the temp", "temperature of it", "heat increases", "it heats",
-       "its heat", "the heat of the filament", "the filament's temperature goes up", "it gets very hot", "the heat goes up", "it heats up a lot",
+       "it gets hot", "gets hot", "the filament gets hot", "hot", "its temp", "the temp", "temperature of it", "it heats",
+       "the filament's temperature goes up", "it gets very hot", "it heats up a lot",
        "how hot the filament is", "it warms up"],
       ["current", "voltage", "brightness", "length", "power", "energy", "temperature decreases", "temperature falls", "it gets colder", "lower temperature",
-       "it gets less hot", "not its temperature", "the temperature goes down", "it cools down", "less heat"],
+       "it gets less hot", "not its temperature", "the temperature goes down", "it cools down", "less heat",
+       "heat", "its heat", "heat increases", "the heat of the filament", "the heat goes up"],
       "A bigger current heats the filament. The hotter the metal, the higher its resistance, so the I-V graph gets less steep.",
       ["filament lamp", "temperature", "resistance"],
       rw={"current": "The current is in the question. What does it do to the filament? It raises its temperature.",
@@ -338,8 +340,16 @@ typed("S16-24", "P2.9", 2,
           "energy": "Energy is transferred to the filament, and that raises its temperature. Temperature is the property that sets the resistance.",
           "length": "Any change in length is tiny. The cause is its higher temperature.",
           "thickness": "The thickness doesn't change. The cause is its higher temperature.",
-          "charge": "The filament doesn't store charge. The cause is its higher temperature."},
-      accept_if=[["temperature"], ["temp"], ["hot"], ["hotter"], ["heat"], ["heats"], ["heating"], ["warm"], ["warmer"], ["warms"]],
+          "charge": "The filament doesn't store charge. The cause is its higher temperature.",
+          "heat": "Heat is energy being transferred. The property that rises is its temperature.",
+          "its heat": "Heat is energy being transferred. The property that rises is its temperature.",
+          "heat increases": "Heat is energy being transferred. The property that rises is its temperature.",
+          "the heat of the filament": "Heat is energy being transferred. The property that rises is its temperature.",
+          "the heat goes up": "Heat is energy being transferred. The property that rises is its temperature.",
+          "more heat": "Heat is energy being transferred. The property that rises is its temperature.",
+          "its heat increases": "Heat is energy being transferred. The property that rises is its temperature."},
+      not_with=["S16-21"],
+      accept_if=[["temperature"], ["temp"], ["hot"], ["hotter"], ["heats"], ["heating"], ["warm"], ["warmer"], ["warms"]],
       reject_words=["not", "less", "lower", "decrease", "decreases", "decreased", "fall", "falls", "fell", "drop", "drops", "down", "colder", "cooler", "cools", "cold", "cool", "loses", "loss"])
 
 cols("S16-25", "P2.9", 1, "How big is the resistance of a diode in each direction? Choose one answer in each column.",
@@ -432,7 +442,7 @@ spot("S16-62", "P2.9", 1, "A student describes a diode.",
      ["diode", "resistance"], practice=True)
 
 spot("S16-63", "P2.9", 1, "A student plans the circuit for an I-V investigation of a lamp.",
-     ["Connect the lamp in series with an ammeter and a variable resistor.",
+     ["Connect the lamp in series with a power supply, an ammeter and a variable resistor.",
       "Connect the voltmeter in series with the lamp.",
       "Change the variable resistor to get different currents.",
       "Record the voltage and current each time."], 1,
@@ -632,14 +642,14 @@ typed("S17-14", "P2.11", 2, "Complete the sentence: in bright light an LDR has a
       not_with=["S17-02", "S17-01", "S17-19"])
 
 cols("S17-15", "P2.11", 2,
-     "A thermistor and a fixed resistor are connected in series with a battery. The temperature of the room falls. Choose one answer in each column.",
+     "A thermistor and an LDR are connected in series with a battery. The LDR is inside a closed box, so no light reaches it. The temperature of the room falls. Choose one answer in each column.",
      [("Resistance of the thermistor", [o("Increases", True),
                                          o("Decreases", why="A colder thermistor has a higher resistance."),
                                          o("Stays the same", why="A thermistor's resistance depends on its temperature, so it changes when the room cools.")]),
-      ("Resistance of the fixed resistor", [o("Stays the same", True),
-                                             o("Increases", why="A fixed resistor's resistance doesn't depend on the room temperature. The thermistor's does."),
-                                             o("Decreases", why="A fixed resistor's resistance doesn't depend on the room temperature. The thermistor's does.")])],
-     "Colder thermistor: higher resistance. A fixed resistor's resistance does not depend on the room temperature.",
+      ("Resistance of the LDR", [o("Stays the same", True),
+                                 o("Increases", why="An LDR's resistance depends on the light falling on it, not on the temperature. The box stays dark, so it doesn't change."),
+                                 o("Decreases", why="An LDR's resistance depends on the light falling on it, not on the temperature. The box stays dark, so it doesn't change.")])],
+     "Colder thermistor: higher resistance. An LDR responds to light, not temperature, so in a dark box its resistance stays the same.",
      ["thermistor", "resistance"], not_with=["S17-16", "S17-06"])
 
 cols("S17-16", "P2.11", 3,
@@ -785,29 +795,33 @@ typed("S17-25", "P2.11", 2, "An LDR's resistance changes from 10 kΩ to 300 Ω. 
 
 mcq("S17-26", "P2.11", 2, "A thermistor's resistance falls from 800 Ω to 300 Ω. What caused this change?",
     [o("The temperature around it rose.", True),
-     o("The temperature around it fell.", why="A colder thermistor would have a higher resistance. Its resistance fell, so it got warmer."),
+     o("The light falling on it got brighter.", why="That is an LDR. A thermistor's resistance depends on its temperature: it got warmer."),
      o("The current through it fell.", why="A thermistor's resistance is set by its temperature, not by the current. A change in current is the result, not the cause."),
      o("The voltage across it rose.", why="The voltage doesn't control a thermistor's resistance. Its temperature does: it got warmer.")],
     "The resistance fell, so the thermistor got warmer.",
-    ["thermistor", "temperature"])
+    ["thermistor", "temperature"], not_with=["S17-06", "S17-09", "S17-15", "S17-23"])
 
 # ---- S17 calculations in LDR and thermistor circuits ----
-# a: whole-number answers in mA; b: decimal answers in mA; c: answer in amps, so kΩ must be changed to Ω.
+# a: current in mA from the supply voltage; b: rearranged, supply voltage from a current in mA; c: answer in amps, so kΩ must be changed to Ω.
 S17T = [("6.0", 60, "1.2", "mA", 0), ("6.0", 80, "0.60", "mA", 0), ("4.8", 40, "2.4", "mA", 0),
-        ("6.0", 40, "2.4", "mA", 1), ("9.0", 60, "1.2", "mA", 1), ("3.0", 20, "5.0", "mA", 1),
         ("1.8", 80, "0.60", "A", 2), ("4.5", 20, "5.0", "A", 2), ("4.2", 60, "1.2", "A", 2)]
+S17TB = [(20, "5.0", "1.2"), (40, "2.4", "2.5"), (60, "1.2", "7.5"), (40, "2.4", "5.0")]   # (temperature, kΩ, current in mA): b
+_v30 = [{"q": "It is connected on its own to a %s V supply at %s °C. What is the current through it?" % (v, t), "V": v, "T": t, "Rk": rk, "R": _r(f(rk) * 1000), "u": u,
+         "answer": _r(f(v) / f(rk) if u == "mA" else f(v) / (f(rk) * 1000)), "_b": b} for v, t, rk, u, b in S17T]
+_v30 += [{"q": "It is connected on its own to a supply at %s °C. The current through it is %s mA. What is the voltage of the supply?" % (t, i), "T": t, "Rk": rk, "R": _r(f(rk) * 1000),
+          "I": i, "u": "V", "answer": _r(f(i) * f(rk)), "_b": 1} for t, rk, i in S17TB]
 numeric("S17-30", "P2.11", 2,
-        "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.60 kΩ at 80 °C. "
-        "It is connected on its own to a {V} V supply at {T} °C. What is the current through it?", "{u}",
-        [{"V": v, "T": t, "Rk": rk, "R": _r(f(rk) * 1000), "u": u, "answer": _r(f(v) / f(rk) if u == "mA" else f(v) / (f(rk) * 1000)), "_b": b}
-         for v, t, rk, u, b in S17T],
+        "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.60 kΩ at 80 °C. {q}", "{u}", _v30,
         "Read the resistance at that temperature, then current = voltage ÷ resistance. Volts ÷ kilohms gives milliamps.",
         ["thermistor", "resistance", "milliamp"], wrong_from=["V/R", "V*Rk", "Rk/V"])
-_split_by("S17-30", notes=("whole-number answers in mA", "decimal answers in mA", "answer in amps"))
+_split_by("S17-30", notes=("current in mA", "supply voltage from a current in mA", "answer in amps"))
 for _it in items:
+    if _it["id"] == "S17-30b":
+        _it["feedback"] = "Read the resistance at that temperature, then voltage = current × resistance. Milliamps × kilohms gives volts."
+        _it["tests"] = {"wrong_from": ["I/Rk", "Rk/I", "I*R", "I*Rk/1000", "I/R"]}   # new dict: the split versions share one tests dict
     if _it["id"] == "S17-30c":
         _it["feedback"] = "Read the resistance at that temperature and change it to ohms (1 kΩ = 1000 Ω). Then current = voltage ÷ resistance gives the current in amps."
-        _it["tests"] = {"wrong_from": ["V/Rk", "V*Rk", "Rk/V", "V*R"]}   # new dict: the split versions share one tests dict
+        _it["tests"] = {"wrong_from": ["V/Rk", "V*Rk", "Rk/V", "V*R"]}
         _it["key_terms"] = ["thermistor", "resistance", "kilohm"]
 
 S17L = [("6.0", 3000, 600), ("6.0", 2000, 500), ("9.0", 4500, 900), (12, 6000, 1500),
@@ -849,13 +863,13 @@ spot("S17-62", "P2.11", 2, "A student explains how a thermistor senses temperatu
      "The temperature change causes the resistance change; the current change is the result. Examiners see this the wrong way round.",
      ["thermistor", "temperature"], practice=True)
 
-spot("S17-63", "P2.11", 3, "A student analyses readings for an LDR.",
+spot("S17-63", "P2.11", 3, "A student analyses readings for an LDR, taken at light levels 1, 2 and 4 on a light meter.",
      ["Light level 1: resistance 8.0 kΩ",
       "Light level 2: resistance 4.0 kΩ",
       "Light level 4: resistance 2.5 kΩ",
       "So the resistance is inversely proportional to the light level."], 3,
      [o("So the resistance goes down as the light increases.", True),
-      o("So the resistance falls by the same amount for each level.", why="From level 1 to 2 it falls by 4.0 kΩ; from level 2 to 4 by only 1.5 kΩ."),
+      o("So the resistance falls faster and faster as the light increases.", why="The falls get smaller, not bigger: 4.0 kΩ from level 1 to 2, then only 1.5 kΩ from level 2 to 4."),
       o("So the resistance would be zero in very bright light.", why="Nothing in the readings shows that: each fall is smaller than the last. An LDR always keeps some resistance."),
       o("So the resistance halves each time the light level doubles.", why="From level 2 to 4 it goes from 4.0 to 2.5 kΩ, not to 2.0 kΩ.")],
      "Inverse proportion needs level × resistance to stay the same: 8.0, 8.0, 10. It doesn't, so all the readings show is that the resistance falls as the light gets brighter.",
@@ -878,12 +892,12 @@ spot("S17-64", "P2.11", 2, "A thermistor is connected in series with a lamp and 
 # S18 Series circuits (P2.8 what sets the current; P2.12 lamps and LEDs show a current; P2.19 series calculations)
 # =====================================================================
 mcq("S18-01", "P2.8", 1, "A battery, a lamp and a resistor are connected in series. How does the current compare at different points in the circuit?",
-    [o("It has the same value at every point around the loop.", True),
+    [o("It is the same at every point in the loop.", True),
      o("It is largest at the points nearest the battery.", why="Charge can't pile up or vanish anywhere in a single loop, so the current is the same at every point."),
      o("It gets smaller after each component it passes.", why="Current isn't used up by components. Energy is transferred, but the current is the same all the way round."),
      o("It is equal only where the components are identical.", why="In series the current is the same at every point, whatever the components: there is only one path.")],
     "In a series circuit there is one path, so the current is the same at every point. Components transfer energy; they don't use up current.",
-    ["series", "current"], not_with=["S18-03"])
+    ["series", "current"], not_with=["S18-03", "S18-02"])
 
 twotier("S18-02", "P2.8", 2, "A lamp and a resistor are connected in series with a battery. A second resistor is added in series.",
         "What happens to the current in the lamp?",
@@ -893,10 +907,10 @@ twotier("S18-02", "P2.8", 2, "A lamp and a resistor are connected in series with
         "Why?",
         [o("The total resistance of the circuit increases.", True, sup="It decreases"),
          o("Each resistor now takes its own share of the current.", why="Current is only shared between branches in parallel. In series all of it passes through every component.", sup="It decreases"),
-         o("The current is the same everywhere in a series circuit.", why="This doesn't explain a change: the current is the same everywhere, but it is smaller everywhere when the total resistance rises.", sup="It stays the same"),
+         o("The battery's voltage hasn't changed, so the current can't change.", why="The voltage is the same, but the total resistance has gone up, so the current falls (I = V ÷ R).", sup="It stays the same"),
          o("The new resistor gives the current another path.", why="Series means one path. Adding a component in series doesn't add a path.", sup="It increases")],
         "Adding a component in series increases the total resistance, so the current everywhere in the circuit decreases.",
-        ["series", "resistance", "current"], not_with=["S18-08"])
+        ["series", "resistance", "current"], not_with=["S18-08", "S18-01"])
 
 numeric("S18-03", "P2.8", 1,
         "In a series circuit, ammeter A1 is between the battery and a lamp, and ammeter A2 is after the lamp. A1 reads {I} A. What does A2 read?", "A",

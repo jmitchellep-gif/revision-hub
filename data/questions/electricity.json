@@ -382,22 +382,7 @@
    "stem": "Which of these supply direct current (d.c.)? Choose all that apply.",
    "options": [
     {
-     "t": "A torch battery",
-     "ok": true,
-     "why": ""
-    },
-    {
      "t": "A single 1.5 V cell",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "A car battery",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "A phone power bank",
      "ok": true,
      "why": ""
     },
@@ -407,19 +392,35 @@
      "why": ""
     },
     {
+     "t": "A phone power bank",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A wall socket in a classroom",
+     "ok": false,
+     "why": "Wall sockets are connected to the mains, which is alternating current (a.c.)."
+    },
+    {
+     "t": "A power station generator",
+     "ok": false,
+     "why": "Power station generators produce alternating current (a.c.): that is what reaches the mains."
+    },
+    {
      "t": "The mains supply to a kettle",
      "ok": false,
      "why": "Mains is alternating current (a.c.), whatever it powers."
     }
    ],
-   "feedback": "Cells and batteries, including solar cells and the battery inside a power bank, supply d.c. The mains supply is a.c.",
+   "feedback": "Cells and batteries, including solar cells and the battery inside a power bank, supply d.c. Wall sockets, and the power station generators that feed the mains, supply a.c.",
    "key_terms": [
     "d.c.",
     "direct current",
     "a.c."
    ],
    "not_with": [
-    "S13-18"
+    "S13-18",
+    "S13-64"
    ],
    "use": [
     "check",
@@ -432,8 +433,8 @@
    "star": "S13",
    "spec": "P2.6",
    "type": "twotier",
-   "level": 3,
-   "stem": "A student records how the current from two supplies changes with time. For supply P the graph is a horizontal straight line above the time axis. For supply Q it is a smooth wave that crosses the time axis and repeats.",
+   "level": 2,
+   "stem": "A student records how the current from two supplies changes with time. For supply P the graph is a horizontal straight line above the time axis. For supply Q it is a smooth wave that goes above and below the time axis and repeats.",
    "tier1": {
     "q": "Which supply gives alternating current?",
     "options": [
@@ -552,31 +553,31 @@
     "A battery supplies direct current (d.c.).",
     "In d.c. the current flows in one direction only.",
     "The mains supplies alternating current (a.c.).",
-    "In mains a.c. the current changes direction once, each time it is switched on."
+    "In mains a.c. the current changes size many times each second, always one way."
    ],
    "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "In mains a.c. the current changes direction many times each second.",
+      "t": "In mains a.c. the current keeps changing direction, many times each second.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "In mains a.c. the current changes direction once in every second.",
+      "t": "In mains a.c. the current changes direction once every second.",
       "ok": false,
-      "why": "Mains current reverses many times every second, not once."
+      "why": "Changing direction is right, but mains current reverses many times every second, not once."
      },
      {
-      "t": "In mains a.c. the current rises and falls many times each second, always one way.",
+      "t": "In mains a.c. the current changes size once every second, always one way.",
       "ok": false,
-      "why": "A current that only rises and falls, always flowing one way, is still d.c. Alternating current changes direction."
+      "why": "A current that always flows one way is d.c., however often its size changes. Alternating current changes direction."
      },
      {
-      "t": "In mains a.c. the current rises and falls once in every second, always one way.",
+      "t": "In mains a.c. the current keeps stopping and starting, many times each second, always one way.",
       "ok": false,
-      "why": "Two slips: a current that always flows one way is d.c., and mains current reverses many times every second, not once."
+      "why": "A current that stops and starts but always flows one way is still not a.c. Alternating current changes direction."
      }
     ]
    },
@@ -588,7 +589,8 @@
    "not_with": [
     "S13-18",
     "S13-19",
-    "S13-20"
+    "S13-20",
+    "S13-64"
    ],
    "use": [
     "check",
@@ -645,6 +647,12 @@
    ],
    "carried": [
     3
+   ],
+   "not_with": [
+    "S13-23",
+    "S13-20",
+    "S13-18",
+    "S13-19"
    ],
    "source": "original"
   },
@@ -2493,7 +2501,8 @@
     "ampere": "Voltage is per unit of charge (per coulomb), not per ampere."
    },
    "not_with": [
-    "S14-01"
+    "S14-01",
+    "S14-62"
    ],
    "use": [
     "check",
@@ -2626,7 +2635,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Voltage is energy per coulomb, and its voltage is the bigger one.",
+      "t": "Its voltage is bigger, and a volt is a joule per coulomb.",
       "ok": true,
       "why": "",
       "sup": "Lamp B"
@@ -2644,7 +2653,7 @@
       "sup": "Lamp A"
      },
      {
-      "t": "The current is the same, so each coulomb gives the same energy.",
+      "t": "The current is the same, so the energy per coulomb is the same.",
       "ok": false,
       "why": "The same current means the same charge each second, but the energy per coulomb is the voltage.",
       "sup": "Both transfer the same"
@@ -2661,7 +2670,8 @@
     "S14-02",
     "S14-03",
     "S14-05",
-    "S14-09"
+    "S14-09",
+    "S14-62"
    ],
    "use": [
     "check",
@@ -2959,6 +2969,14 @@
    "use": [
     "practice"
    ],
+   "not_with": [
+    "S14-01",
+    "S14-02",
+    "S14-03",
+    "S14-05",
+    "S14-06",
+    "S14-09"
+   ],
    "source": "original"
   },
   {
@@ -2967,9 +2985,9 @@
    "spec": "P2.21",
    "type": "numeric",
    "level": 1,
-   "stem": "A charge of {Q} {Qu} passes through {thing}. The voltage across it is {V} {Vu}. How much energy is transferred?",
+   "stem": "A charge of {Q} {Qu} passes through {thing}. The voltage across it is {V} {Vu}. How much energy is transferred?{gw}",
    "unit": {
-    "show": "J"
+    "show": "{u}"
    },
    "variants": [
     {
@@ -2978,6 +2996,8 @@
      "V": 12,
      "Vu": "V",
      "thing": "a car lamp",
+     "gw": "",
+     "u": "J",
      "answer": 60
     },
     {
@@ -2986,6 +3006,8 @@
      "V": 6,
      "Vu": "V",
      "thing": "a motor",
+     "gw": "",
+     "u": "J",
      "answer": 120
     },
     {
@@ -2994,6 +3016,8 @@
      "V": 9,
      "Vu": "V",
      "thing": "a buzzer",
+     "gw": "",
+     "u": "J",
      "answer": 135
     },
     {
@@ -3002,6 +3026,8 @@
      "V": 3,
      "Vu": "V",
      "thing": "a torch lamp",
+     "gw": "",
+     "u": "J",
      "answer": 120
     },
     {
@@ -3010,48 +3036,9 @@
      "V": 230,
      "Vu": "V",
      "thing": "a mains lamp",
+     "gw": "",
+     "u": "J",
      "answer": 1840
-    }
-   ],
-   "feedback": "Energy transferred = charge × voltage, with charge in coulombs and voltage in volts.",
-   "key_terms": [
-    "energy",
-    "charge",
-    "voltage"
-   ],
-   "tests": {
-    "wrong_from": [
-     "Q/V",
-     "V/Q",
-     "Q*V",
-     "Q*V*1000"
-    ]
-   },
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original",
-   "band": "whole numbers"
-  },
-  {
-   "id": "S14-11b",
-   "star": "S14",
-   "spec": "P2.21",
-   "type": "numeric",
-   "level": 2,
-   "stem": "A charge of {Q} {Qu} passes through {thing}. The voltage across it is {V} {Vu}. How much energy is transferred?",
-   "unit": {
-    "show": "J"
-   },
-   "variants": [
-    {
-     "Q": 2.5,
-     "Qu": "C",
-     "V": 1.5,
-     "Vu": "V",
-     "thing": "a torch lamp",
-     "answer": 3.75
     },
     {
      "Q": 0.6,
@@ -3059,15 +3046,9 @@
      "V": 9,
      "Vu": "V",
      "thing": "a radio",
+     "gw": "",
+     "u": "J",
      "answer": 5.4
-    },
-    {
-     "Q": 12,
-     "Qu": "C",
-     "V": 3.7,
-     "Vu": "V",
-     "thing": "a phone speaker",
-     "answer": 44.4
     },
     {
      "Q": 0.5,
@@ -3075,6 +3056,8 @@
      "V": 230,
      "Vu": "V",
      "thing": "a mains lamp",
+     "gw": "",
+     "u": "J",
      "answer": 115
     },
     {
@@ -3083,6 +3066,8 @@
      "V": 4.5,
      "Vu": "V",
      "thing": "a toy motor",
+     "gw": "",
+     "u": "J",
      "answer": 8.1
     }
    ],
@@ -3097,7 +3082,8 @@
      "Q/V",
      "V/Q",
      "Q*V",
-     "Q*V*1000"
+     "Q*V*1000",
+     "Q*V/1000"
     ]
    },
    "use": [
@@ -3105,7 +3091,91 @@
     "fix"
    ],
    "source": "original",
-   "band": "decimals"
+   "band": "charge in C, voltage in V"
+  },
+  {
+   "id": "S14-11b",
+   "star": "S14",
+   "spec": "P2.21",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A charge of {Q} {Qu} passes through {thing}. The voltage across it is {V} {Vu}. How much energy is transferred?{gw}",
+   "unit": {
+    "show": "{u}"
+   },
+   "variants": [
+    {
+     "Q": 20,
+     "Qu": "C",
+     "V": 230,
+     "Vu": "V",
+     "thing": "a kettle",
+     "gw": " Give your answer in kJ.",
+     "u": "kJ",
+     "answer": 4.6
+    },
+    {
+     "Q": 150,
+     "Qu": "C",
+     "V": 12,
+     "Vu": "V",
+     "thing": "a car headlamp",
+     "gw": " Give your answer in kJ.",
+     "u": "kJ",
+     "answer": 1.8
+    },
+    {
+     "Q": 600,
+     "Qu": "C",
+     "V": 12,
+     "Vu": "V",
+     "thing": "a car heater",
+     "gw": " Give your answer in kJ.",
+     "u": "kJ",
+     "answer": 7.2
+    },
+    {
+     "Q": 40,
+     "Qu": "C",
+     "V": 230,
+     "Vu": "V",
+     "thing": "a hairdryer",
+     "gw": " Give your answer in kJ.",
+     "u": "kJ",
+     "answer": 9.2
+    },
+    {
+     "Q": 250,
+     "Qu": "C",
+     "V": 6,
+     "Vu": "V",
+     "thing": "a motor",
+     "gw": " Give your answer in kJ.",
+     "u": "kJ",
+     "answer": 1.5
+    }
+   ],
+   "feedback": "Energy transferred = charge × voltage gives joules. 1 kJ = 1000 J, so divide by 1000.",
+   "key_terms": [
+    "energy",
+    "charge",
+    "voltage"
+   ],
+   "tests": {
+    "wrong_from": [
+     "Q/V",
+     "V/Q",
+     "Q*V",
+     "Q*V*1000",
+     "Q*V/1000"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "answer in kJ"
   },
   {
    "id": "S14-11c",
@@ -3113,9 +3183,9 @@
    "spec": "P2.21",
    "type": "numeric",
    "level": 3,
-   "stem": "A charge of {Q} {Qu} passes through {thing}. The voltage across it is {V} {Vu}. How much energy is transferred?",
+   "stem": "A charge of {Q} {Qu} passes through {thing}. The voltage across it is {V} {Vu}. How much energy is transferred?{gw}",
    "unit": {
-    "show": "J"
+    "show": "{u}"
    },
    "variants": [
     {
@@ -3124,6 +3194,8 @@
      "V": 12,
      "Vu": "V",
      "thing": "a car headlamp",
+     "gw": "",
+     "u": "J",
      "answer": 3.6
     },
     {
@@ -3132,6 +3204,8 @@
      "V": 230,
      "Vu": "V",
      "thing": "a mains lamp",
+     "gw": "",
+     "u": "J",
      "answer": 57.5
     },
     {
@@ -3140,6 +3214,8 @@
      "V": 2,
      "Vu": "kV",
      "thing": "a neon sign",
+     "gw": "",
+     "u": "J",
      "answer": 40
     },
     {
@@ -3148,6 +3224,8 @@
      "V": 5,
      "Vu": "kV",
      "thing": "an electric fence",
+     "gw": "",
+     "u": "J",
      "answer": 20
     },
     {
@@ -3156,6 +3234,8 @@
      "V": 9,
      "Vu": "V",
      "thing": "a buzzer",
+     "gw": "",
+     "u": "J",
      "answer": 0.36
     }
    ],
@@ -3170,7 +3250,8 @@
      "Q/V",
      "V/Q",
      "Q*V",
-     "Q*V*1000"
+     "Q*V*1000",
+     "Q*V/1000"
     ]
    },
    "use": [
@@ -3748,9 +3829,9 @@
       "why": ""
      },
      {
-      "t": "V = E × Q",
+      "t": "V = Q × E",
       "ok": false,
-      "why": "Dividing both sides of E = Q × V by Q gives V = E ÷ Q, not E × Q."
+      "why": "Dividing both sides of E = Q × V by Q gives V = E ÷ Q, not Q × E."
      },
      {
       "t": "V = E − Q",
@@ -4153,7 +4234,7 @@
       "why": "Energy = charge × voltage: multiply, don't divide."
      },
      {
-      "t": "E = Q + V",
+      "t": "E = V + Q",
       "ok": false,
       "why": "Energy = charge × voltage: multiply, don't add."
      },
@@ -5639,9 +5720,9 @@
       "why": ""
      },
      {
-      "t": "R = V × I",
+      "t": "R = I × V",
       "ok": false,
-      "why": "Dividing both sides of V = I × R by I gives R = V ÷ I."
+      "why": "Dividing both sides of V = I × R by I gives R = V ÷ I, not I × V."
      },
      {
       "t": "R = V − I",
@@ -6803,24 +6884,24 @@
    "stem": "A student has plotted the I-V graph of a filament lamp for positive voltages. The connections to the lamp are then reversed. What does the graph look like for negative voltages?",
    "options": [
     {
-     "t": "The same shape, with currents of equal size but negative",
+     "t": "The same curve, with negative currents of equal size",
      "ok": true,
      "why": ""
     },
     {
-     "t": "A flat line on the voltage axis, as no current flows",
-     "ok": false,
-     "why": "That is a diode in reverse. A lamp conducts both ways, so the current is just reversed."
-    },
-    {
-     "t": "A straight line, as the filament stays cool in reverse",
-     "ok": false,
-     "why": "The filament heats up whichever way the current flows, so the graph still curves."
-    },
-    {
-     "t": "The same curve, but with larger currents than before",
+     "t": "The same curve, with negative currents of larger size",
      "ok": false,
      "why": "The lamp behaves the same both ways: at −6 V the current has the same size as at +6 V, just reversed."
+    },
+    {
+     "t": "A straight line, with negative currents of equal size",
+     "ok": false,
+     "why": "The filament heats up whichever way the current flows, so its resistance rises and the graph still curves."
+    },
+    {
+     "t": "A straight line, with negative currents of larger size",
+     "ok": false,
+     "why": "The filament doesn't stay cool in reverse. It heats up whichever way the current flows, so the graph curves and the currents are the same size as before."
     }
    ],
    "feedback": "A filament lamp behaves the same both ways. At −6 V the current has the same size as at +6 V, but is negative, so the curve has the same shape for negative voltages.",
@@ -7298,6 +7379,9 @@
     "filament lamp",
     "resistance"
    ],
+   "not_with": [
+    "S16-24"
+   ],
    "use": [
     "check",
     "fix"
@@ -7406,7 +7490,6 @@
     "its temperature",
     "temp",
     "the temperature",
-    "heat",
     "how hot it is",
     "hotness",
     "temperature of the filament",
@@ -7437,10 +7520,7 @@
     "its temp",
     "the temp",
     "temperature of it",
-    "heat increases",
     "it heats",
-    "its heat",
-    "the heat of the filament",
     "warmer",
     "it gets warmer"
    ],
@@ -7453,7 +7533,14 @@
     "light",
     "energy",
     "charge",
-    "thickness"
+    "thickness",
+    "heat",
+    "its heat",
+    "heat increases",
+    "the heat of the filament",
+    "the heat goes up",
+    "more heat",
+    "its heat increases"
    ],
    "tests": {
     "right": [
@@ -7463,7 +7550,6 @@
      "tempreture",
      "its temperature",
      "temp",
-     "heat",
      "hotter",
      "it gets hotter",
      "temperature rises",
@@ -7476,13 +7562,9 @@
      "its temp",
      "the temp",
      "temperature of it",
-     "heat increases",
      "it heats",
-     "its heat",
-     "the heat of the filament",
      "the filament's temperature goes up",
      "it gets very hot",
-     "the heat goes up",
      "it heats up a lot",
      "how hot the filament is",
      "it warms up"
@@ -7502,7 +7584,12 @@
      "not its temperature",
      "the temperature goes down",
      "it cools down",
-     "less heat"
+     "less heat",
+     "heat",
+     "its heat",
+     "heat increases",
+     "the heat of the filament",
+     "the heat goes up"
     ]
    },
    "feedback": "A bigger current heats the filament. The hotter the metal, the higher its resistance, so the I-V graph gets less steep.",
@@ -7520,8 +7607,18 @@
     "energy": "Energy is transferred to the filament, and that raises its temperature. Temperature is the property that sets the resistance.",
     "length": "Any change in length is tiny. The cause is its higher temperature.",
     "thickness": "The thickness doesn't change. The cause is its higher temperature.",
-    "charge": "The filament doesn't store charge. The cause is its higher temperature."
+    "charge": "The filament doesn't store charge. The cause is its higher temperature.",
+    "heat": "Heat is energy being transferred. The property that rises is its temperature.",
+    "its heat": "Heat is energy being transferred. The property that rises is its temperature.",
+    "heat increases": "Heat is energy being transferred. The property that rises is its temperature.",
+    "the heat of the filament": "Heat is energy being transferred. The property that rises is its temperature.",
+    "the heat goes up": "Heat is energy being transferred. The property that rises is its temperature.",
+    "more heat": "Heat is energy being transferred. The property that rises is its temperature.",
+    "its heat increases": "Heat is energy being transferred. The property that rises is its temperature."
    },
+   "not_with": [
+    "S16-21"
+   ],
    "accept_if": [
     [
      "temperature"
@@ -7534,9 +7631,6 @@
     ],
     [
      "hotter"
-    ],
-    [
-     "heat"
     ],
     [
      "heats"
@@ -8280,7 +8374,7 @@
    "level": 1,
    "stem": "Spot the error. A student plans the circuit for an I-V investigation of a lamp.",
    "lines": [
-    "Connect the lamp in series with an ammeter and a variable resistor.",
+    "Connect the lamp in series with a power supply, an ammeter and a variable resistor.",
     "Connect the voltmeter in series with the lamp.",
     "Change the variable resistor to get different currents.",
     "Record the voltage and current each time."
@@ -9248,7 +9342,7 @@
    "spec": "P2.11",
    "type": "columns",
    "level": 2,
-   "stem": "A thermistor and a fixed resistor are connected in series with a battery. The temperature of the room falls. Choose one answer in each column.",
+   "stem": "A thermistor and an LDR are connected in series with a battery. The LDR is inside a closed box, so no light reaches it. The temperature of the room falls. Choose one answer in each column.",
    "columns": [
     {
      "q": "Resistance of the thermistor",
@@ -9271,7 +9365,7 @@
      ]
     },
     {
-     "q": "Resistance of the fixed resistor",
+     "q": "Resistance of the LDR",
      "options": [
       {
        "t": "Stays the same",
@@ -9281,17 +9375,17 @@
       {
        "t": "Increases",
        "ok": false,
-       "why": "A fixed resistor's resistance doesn't depend on the room temperature. The thermistor's does."
+       "why": "An LDR's resistance depends on the light falling on it, not on the temperature. The box stays dark, so it doesn't change."
       },
       {
        "t": "Decreases",
        "ok": false,
-       "why": "A fixed resistor's resistance doesn't depend on the room temperature. The thermistor's does."
+       "why": "An LDR's resistance depends on the light falling on it, not on the temperature. The box stays dark, so it doesn't change."
       }
      ]
     }
    ],
-   "feedback": "Colder thermistor: higher resistance. A fixed resistor's resistance does not depend on the room temperature.",
+   "feedback": "Colder thermistor: higher resistance. An LDR responds to light, not temperature, so in a dark box its resistance stays the same.",
    "key_terms": [
     "thermistor",
     "resistance"
@@ -10086,9 +10180,9 @@
      "why": ""
     },
     {
-     "t": "The temperature around it fell.",
+     "t": "The light falling on it got brighter.",
      "ok": false,
-     "why": "A colder thermistor would have a higher resistance. Its resistance fell, so it got warmer."
+     "why": "That is an LDR. A thermistor's resistance depends on its temperature: it got warmer."
     },
     {
      "t": "The current through it fell.",
@@ -10106,6 +10200,12 @@
     "thermistor",
     "temperature"
    ],
+   "not_with": [
+    "S17-06",
+    "S17-09",
+    "S17-15",
+    "S17-23"
+   ],
    "use": [
     "check",
     "fix"
@@ -10118,12 +10218,13 @@
    "spec": "P2.11",
    "type": "numeric",
    "level": 1,
-   "stem": "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.60 kΩ at 80 °C. It is connected on its own to a {V} V supply at {T} °C. What is the current through it?",
+   "stem": "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.60 kΩ at 80 °C. {q}",
    "unit": {
     "show": "{u}"
    },
    "variants": [
     {
+     "q": "It is connected on its own to a 6.0 V supply at 60 °C. What is the current through it?",
      "V": "6.0",
      "T": 60,
      "Rk": "1.2",
@@ -10132,6 +10233,7 @@
      "answer": 5
     },
     {
+     "q": "It is connected on its own to a 6.0 V supply at 80 °C. What is the current through it?",
      "V": "6.0",
      "T": 80,
      "Rk": "0.60",
@@ -10140,6 +10242,7 @@
      "answer": 10
     },
     {
+     "q": "It is connected on its own to a 4.8 V supply at 40 °C. What is the current through it?",
      "V": "4.8",
      "T": 40,
      "Rk": "2.4",
@@ -10166,7 +10269,7 @@
     "fix"
    ],
    "source": "original",
-   "band": "whole-number answers in mA"
+   "band": "current in mA"
   },
   {
    "id": "S17-30b",
@@ -10174,37 +10277,49 @@
    "spec": "P2.11",
    "type": "numeric",
    "level": 2,
-   "stem": "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.60 kΩ at 80 °C. It is connected on its own to a {V} V supply at {T} °C. What is the current through it?",
+   "stem": "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.60 kΩ at 80 °C. {q}",
    "unit": {
     "show": "{u}"
    },
    "variants": [
     {
-     "V": "6.0",
-     "T": 40,
-     "Rk": "2.4",
-     "R": 2400.0,
-     "u": "mA",
-     "answer": 2.5
-    },
-    {
-     "V": "9.0",
-     "T": 60,
-     "Rk": "1.2",
-     "R": 1200.0,
-     "u": "mA",
-     "answer": 7.5
-    },
-    {
-     "V": "3.0",
+     "q": "It is connected on its own to a supply at 20 °C. The current through it is 1.2 mA. What is the voltage of the supply?",
      "T": 20,
      "Rk": "5.0",
      "R": 5000.0,
-     "u": "mA",
-     "answer": 0.6
+     "I": "1.2",
+     "u": "V",
+     "answer": 6
+    },
+    {
+     "q": "It is connected on its own to a supply at 40 °C. The current through it is 2.5 mA. What is the voltage of the supply?",
+     "T": 40,
+     "Rk": "2.4",
+     "R": 2400.0,
+     "I": "2.5",
+     "u": "V",
+     "answer": 6
+    },
+    {
+     "q": "It is connected on its own to a supply at 60 °C. The current through it is 7.5 mA. What is the voltage of the supply?",
+     "T": 60,
+     "Rk": "1.2",
+     "R": 1200.0,
+     "I": "7.5",
+     "u": "V",
+     "answer": 9
+    },
+    {
+     "q": "It is connected on its own to a supply at 40 °C. The current through it is 5.0 mA. What is the voltage of the supply?",
+     "T": 40,
+     "Rk": "2.4",
+     "R": 2400.0,
+     "I": "5.0",
+     "u": "V",
+     "answer": 12
     }
    ],
-   "feedback": "Read the resistance at that temperature, then current = voltage ÷ resistance. Volts ÷ kilohms gives milliamps.",
+   "feedback": "Read the resistance at that temperature, then voltage = current × resistance. Milliamps × kilohms gives volts.",
    "key_terms": [
     "thermistor",
     "resistance",
@@ -10212,9 +10327,11 @@
    ],
    "tests": {
     "wrong_from": [
-     "V/R",
-     "V*Rk",
-     "Rk/V"
+     "I/Rk",
+     "Rk/I",
+     "I*R",
+     "I*Rk/1000",
+     "I/R"
     ]
    },
    "use": [
@@ -10222,7 +10339,7 @@
     "fix"
    ],
    "source": "original",
-   "band": "decimal answers in mA"
+   "band": "supply voltage from a current in mA"
   },
   {
    "id": "S17-30c",
@@ -10230,12 +10347,13 @@
    "spec": "P2.11",
    "type": "numeric",
    "level": 3,
-   "stem": "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.60 kΩ at 80 °C. It is connected on its own to a {V} V supply at {T} °C. What is the current through it?",
+   "stem": "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.60 kΩ at 80 °C. {q}",
    "unit": {
     "show": "{u}"
    },
    "variants": [
     {
+     "q": "It is connected on its own to a 1.8 V supply at 80 °C. What is the current through it?",
      "V": "1.8",
      "T": 80,
      "Rk": "0.60",
@@ -10244,6 +10362,7 @@
      "answer": 0.003
     },
     {
+     "q": "It is connected on its own to a 4.5 V supply at 20 °C. What is the current through it?",
      "V": "4.5",
      "T": 20,
      "Rk": "5.0",
@@ -10252,6 +10371,7 @@
      "answer": 0.0009
     },
     {
+     "q": "It is connected on its own to a 4.2 V supply at 60 °C. What is the current through it?",
      "V": "4.2",
      "T": 60,
      "Rk": "1.2",
@@ -10538,7 +10658,7 @@
    "spec": "P2.11",
    "type": "spot",
    "level": 3,
-   "stem": "Spot the error. A student analyses readings for an LDR.",
+   "stem": "Spot the error. A student analyses readings for an LDR, taken at light levels 1, 2 and 4 on a light meter.",
    "lines": [
     "Light level 1: resistance 8.0 kΩ",
     "Light level 2: resistance 4.0 kΩ",
@@ -10555,9 +10675,9 @@
       "why": ""
      },
      {
-      "t": "So the resistance falls by the same amount for each level.",
+      "t": "So the resistance falls faster and faster as the light increases.",
       "ok": false,
-      "why": "From level 1 to 2 it falls by 4.0 kΩ; from level 2 to 4 by only 1.5 kΩ."
+      "why": "The falls get smaller, not bigger: 4.0 kΩ from level 1 to 2, then only 1.5 kΩ from level 2 to 4."
      },
      {
       "t": "So the resistance would be zero in very bright light.",
@@ -10649,7 +10769,7 @@
    "stem": "A battery, a lamp and a resistor are connected in series. How does the current compare at different points in the circuit?",
    "options": [
     {
-     "t": "It has the same value at every point around the loop.",
+     "t": "It is the same at every point in the loop.",
      "ok": true,
      "why": ""
     },
@@ -10675,7 +10795,8 @@
     "current"
    ],
    "not_with": [
-    "S18-03"
+    "S18-03",
+    "S18-02"
    ],
    "use": [
     "check",
@@ -10726,9 +10847,9 @@
       "sup": "It decreases"
      },
      {
-      "t": "The current is the same everywhere in a series circuit.",
+      "t": "The battery's voltage hasn't changed, so the current can't change.",
       "ok": false,
-      "why": "This doesn't explain a change: the current is the same everywhere, but it is smaller everywhere when the total resistance rises.",
+      "why": "The voltage is the same, but the total resistance has gone up, so the current falls (I = V ÷ R).",
       "sup": "It stays the same"
      },
      {
@@ -10746,7 +10867,8 @@
     "current"
    ],
    "not_with": [
-    "S18-08"
+    "S18-08",
+    "S18-01"
    ],
    "use": [
     "check",
@@ -12806,7 +12928,7 @@
    "stem": "Which is an advantage of connecting a set of lamps in series rather than in parallel?",
    "options": [
     {
-     "t": "The lamps need less wire to connect them up.",
+     "t": "The lamps can all be controlled by one switch.",
      "ok": true,
      "why": ""
     },
@@ -12821,12 +12943,12 @@
      "why": "That is an advantage of parallel. In series one break stops the current in every lamp."
     },
     {
-     "t": "The lamps can each be switched on and off alone.",
+     "t": "The lamps each take a bigger current than in parallel.",
      "ok": false,
-     "why": "That is an advantage of parallel. Series lamps share one path, so they go on and off together."
+     "why": "In series the total resistance is bigger, so each lamp takes a smaller current than it would in parallel."
     }
    ],
-   "feedback": "Series lamps share one path, so the circuit needs less wire, and each lamp can be made for a lower voltage than the supply. Parallel: each lamp gets the full voltage, can be switched on its own, and keeps working if another fails.",
+   "feedback": "Series lamps share one path, so one switch anywhere in the loop turns them all on and off, and each lamp can be made for a lower voltage than the supply. Parallel: each lamp gets the full voltage, can be switched on its own, and keeps working if another fails.",
    "key_terms": [
     "series",
     "parallel"
@@ -13519,19 +13641,19 @@
      "why": "No charge is lost at a junction, so no current is lost."
     },
     {
-     "t": "Some of the current is stored at the junction.",
+     "t": "All of the current goes through the branch with less resistance.",
      "ok": false,
-     "why": "A junction is just where wires meet. It stores no charge, so the current in = the total current out."
+     "why": "Both branches have the same voltage across them, so each carries a current. The branch with less resistance just carries more of it."
     },
     {
-     "t": "The branch currents add up to more than the current in.",
+     "t": "Each branch carries the full current flowing in.",
      "ok": false,
-     "why": "That would mean charge was being made at the junction. In = out."
+     "why": "That would mean charge was being made at the junction. The current splits, so the branch currents add up to the current in."
     },
     {
-     "t": "The branch with more resistance carries more current.",
+     "t": "The two branch currents are always equal.",
      "ok": false,
-     "why": "Both branches have the same voltage, so the branch with more resistance carries less current, not more."
+     "why": "They are equal only if the branches have the same resistance. Otherwise more current goes through the branch with less resistance."
     }
    ],
    "feedback": "Current in = total current out. The split depends on the branches (more current through the one with less resistance), but the total never changes.",
@@ -14394,7 +14516,15 @@
     "they both have the supply voltage",
     "same as the battery voltage",
     "both equal",
-    "same as the supply"
+    "same as the supply",
+    "same voltage, different current",
+    "same voltage, different currents",
+    "the voltage is the same, but the current differs",
+    "the voltage is the same but the current is different",
+    "the voltages are the same but the currents are different",
+    "same voltage but the currents can be different",
+    "they have the same voltage but different currents",
+    "same voltage but different current"
    ],
    "reject": [
     "shared",
@@ -14438,7 +14568,13 @@
      "they are equal to each other",
      "same as the supply",
      "the voltages are identical",
-     "both have the same voltage"
+     "both have the same voltage",
+     "same voltage, different current",
+     "the voltage is the same but the current differs",
+     "the voltage is the same, but the current differs",
+     "both have the battery voltage",
+     "each has the full supply voltage",
+     "both get the full voltage"
     ],
     "wrong": [
      "shared",
@@ -14453,7 +14589,14 @@
      "they aren't the same",
      "same current",
      "the current is the same in both",
-     "they're different"
+     "they're different",
+     "same if the resistances are equal",
+     "same if resistances are equal",
+     "the same if the resistances are equal",
+     "the battery voltage is split between them",
+     "each has half the supply voltage",
+     "equal only if the resistors are the same",
+     "same unless the resistances differ"
     ]
    },
    "feedback": "Components in parallel always have the same voltage across them. In series the voltage is shared; in parallel it isn't.",
@@ -14478,7 +14621,9 @@
     "S19-10",
     "S19-12",
     "S19-13",
-    "S19-14"
+    "S19-14",
+    "S19-16",
+    "S19-62"
    ],
    "accept_if": [
     [
@@ -14489,6 +14634,25 @@
     ],
     [
      "identical"
+    ],
+    [
+     "full"
+    ],
+    [
+     "both",
+     "supply"
+    ],
+    [
+     "both",
+     "battery"
+    ],
+    [
+     "each",
+     "supply"
+    ],
+    [
+     "each",
+     "battery"
     ]
    ],
    "reject_words": [
@@ -14508,7 +14672,12 @@
     "more",
     "less",
     "bigger",
-    "smaller"
+    "smaller",
+    "if",
+    "only",
+    "unless",
+    "depends",
+    "depend"
    ],
    "use": [
     "check",
@@ -14565,6 +14734,11 @@
    "carried": [
     2
    ],
+   "not_with": [
+    "S19-10",
+    "S19-16",
+    "S19-17"
+   ],
    "source": "original"
   },
   {
@@ -14581,9 +14755,9 @@
      "why": ""
     },
     {
-     "t": "Electrons rub against each other, so friction heats the wire.",
+     "t": "Electrons collide with the ions, so the electrons speed up.",
      "ok": false,
-     "why": "Examiners don't credit 'friction'. The electrons collide with the metal ions and make them vibrate more."
+     "why": "The electrons lose energy in these collisions; they don't gain it. They pass energy to the ions, so the ions vibrate more."
     },
     {
      "t": "Electrons collide with each other, so they move faster and heat up.",
@@ -14605,7 +14779,8 @@
    ],
    "not_with": [
     "S20-04",
-    "S20-05"
+    "S20-05",
+    "S20-63"
    ],
    "use": [
     "check",
@@ -14634,8 +14809,6 @@
     "the ions",
     "metal ion",
     "atom",
-    "metal lattice",
-    "lattice",
     "cations",
     "positive metal ions in the lattice"
    ],
@@ -14647,7 +14820,10 @@
     "particles",
     "nuclei",
     "irons",
-    "iron"
+    "iron",
+    "lattice",
+    "metal lattice",
+    "the lattice"
    ],
    "tests": {
     "right": [
@@ -14657,8 +14833,6 @@
      "lattice ions",
      "atoms",
      "the metal atoms",
-     "metal lattice",
-     "lattice",
      "cations",
      "positive metal ions in the lattice",
      "ions in the metal",
@@ -14678,7 +14852,9 @@
      "iron",
      "free electrons",
      "electrons and protons",
-     "nuclei"
+     "nuclei",
+     "lattice",
+     "metal lattice"
     ]
    },
    "feedback": "The electrons collide with the metal ions (atoms) in the wire. The ions vibrate more, so the temperature of the wire rises.",
@@ -14695,12 +14871,16 @@
     "particles": "Which particles? Name them: ions (or atoms) in the metal.",
     "nuclei": "Say ions (or atoms): the whole ion vibrates more.",
     "irons": "Irons are appliances. The particles are ions: atoms that have lost electrons.",
-    "iron": "Iron is one metal. Name the particles in any metal wire: ions (or atoms)."
+    "iron": "Iron is one metal. Name the particles in any metal wire: ions (or atoms).",
+    "lattice": "A lattice is how the particles are arranged. Which particles make it up? The metal ions.",
+    "metal lattice": "A lattice is how the particles are arranged. Which particles make it up? The metal ions.",
+    "the lattice": "A lattice is how the particles are arranged. Which particles make it up? The metal ions."
    },
    "not_with": [
     "S20-01",
     "S20-04",
-    "S20-05"
+    "S20-05",
+    "S20-63"
    ],
    "accept_if": [
     [
@@ -15034,6 +15214,10 @@
    "use": [
     "practice"
    ],
+   "not_with": [
+    "S20-01",
+    "S20-02"
+   ],
    "source": "original"
   },
   {
@@ -15171,29 +15355,29 @@
    },
    "variants": [
     {
-     "kW": "2.76",
+     "kW": "2.2",
      "dev": "kettle",
-     "answer": 12
+     "answer": 9.565217
     },
     {
-     "kW": "1.84",
+     "kW": "2.0",
      "dev": "fan heater",
-     "answer": 8
+     "answer": 8.695652
     },
     {
-     "kW": "2.53",
-     "dev": "tumble dryer",
-     "answer": 11
+     "kW": "1.5",
+     "dev": "hairdryer",
+     "answer": 6.521739
     },
     {
-     "kW": "0.69",
+     "kW": "0.9",
      "dev": "vacuum cleaner",
-     "answer": 3
+     "answer": 3.913043
     },
     {
-     "kW": "9.2",
+     "kW": "9.0",
      "dev": "electric shower",
-     "answer": 40
+     "answer": 39.130435
     }
    ],
    "feedback": "Power = current × voltage: P in W, I in A, V in V. Rearranged: current = power ÷ voltage, with the power in watts (1 kW = 1000 W).",
@@ -15641,9 +15825,9 @@
      "why": ""
     },
     {
-     "t": "So it melts as soon as the appliance is switched on.",
+     "t": "So it melts only if the voltage rises above 230 V.",
      "ok": false,
-     "why": "Then the appliance could never be used. The fuse must carry the normal current without melting."
+     "why": "A fuse responds to the current, not the voltage. It melts when the current gets too high."
     },
     {
      "t": "So it lets the appliance take extra current when it needs it.",
@@ -15742,15 +15926,14 @@
    "spec": "P2.4",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A 1.5 kW heater works on the 230 V mains. A student works out the current.",
+   "stem": "Spot the error. A 1.5 kW heater works on the 230 V mains. Fuses of 3 A, 5 A and 13 A are available. A student works out the current and chooses a fuse.",
    "lines": [
-    "Power = 1.5 kW",
     "Current = power ÷ voltage",
     "= 1.5 ÷ 230",
     "= 0.0065 A",
     "So a 3 A fuse is the right choice."
    ],
-   "wrong": 2,
+   "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -15786,8 +15969,8 @@
     "practice"
    ],
    "carried": [
-    3,
-    4
+    2,
+    3
    ],
    "source": "original"
   },
@@ -15814,19 +15997,19 @@
       "why": ""
      },
      {
-      "t": "Current = power × voltage",
+      "t": "Current = power − voltage",
       "ok": false,
-      "why": "Divide both sides of P = I × V by V: current = power ÷ voltage."
+      "why": "P = I × V is a multiplication, so undo it by dividing, not subtracting: current = power ÷ voltage."
      },
      {
-      "t": "Voltage = power ÷ current",
+      "t": "Current = voltage − power",
       "ok": false,
-      "why": "That is a correct rearrangement, but it gives the voltage. This line needs the current: current = power ÷ voltage."
+      "why": "Two slips: undo a multiplication by dividing, not subtracting, and the power goes on top: current = power ÷ voltage."
      },
      {
-      "t": "Voltage = power × current",
+      "t": "Current = voltage × power",
       "ok": false,
-      "why": "That rearranges P = I × V wrongly, and it gives the voltage. This line needs the current: current = power ÷ voltage."
+      "why": "Dividing both sides of P = I × V by V gives current = power ÷ voltage, not voltage × power."
      }
     ]
    },
@@ -16381,24 +16564,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 0.5 × 230 × 2 × 60 × 60",
+      "t": "= 0.5 × 230 × 7200",
       "ok": true,
       "why": ""
-     },
-     {
-      "t": "= 0.5 × 230 × 2",
-      "ok": false,
-      "why": "The time must be in seconds. 2 hours = 2 × 60 × 60 = 7200 s."
-     },
-     {
-      "t": "= 0.5 × 230 × 2 × 60 × 60 × 60",
-      "ok": false,
-      "why": "One × 60 changes hours to minutes and a second changes minutes to seconds. A third × 60 is one too many."
      },
      {
       "t": "= 0.5 × 230 ÷ 7200",
       "ok": false,
       "why": "7200 s is right, but time is multiplied: E = I × V × t."
+     },
+     {
+      "t": "= 0.5 × 230 × 120",
+      "ok": false,
+      "why": "120 is the time in minutes. Energy in joules needs the time in seconds: 2 × 60 × 60 = 7200 s."
+     },
+     {
+      "t": "= 0.5 × 230 ÷ 120",
+      "ok": false,
+      "why": "Two slips: time is multiplied (E = I × V × t), and it must be in seconds: 2 × 60 × 60 = 7200 s, not 120."
      }
     ]
    },
@@ -17491,8 +17674,6 @@
     "melts and breaks",
     "it melts and breaks the circuit",
     "melts and breaks the circuit",
-    "breaks",
-    "it breaks",
     "the wire melts",
     "wire melts",
     "it melts and breaks",
@@ -17502,8 +17683,6 @@
     "it gets hot and melts",
     "heats up and melts",
     "it heats up and melts",
-    "it breaks the circuit",
-    "breaks the circuit",
     "melting",
     "it overheats and melts"
    ],
@@ -17519,7 +17698,11 @@
     "it snaps",
     "heats up",
     "it burns",
-    "it gets hot"
+    "it gets hot",
+    "breaks",
+    "it breaks",
+    "breaks the circuit",
+    "it breaks the circuit"
    ],
    "tests": {
     "right": [
@@ -17537,7 +17720,7 @@
      "it melts and the circuit breaks",
      "melting",
      "melts down",
-     "it breaks the circuit"
+     "melts and breaks"
     ],
     "wrong": [
      "burns",
@@ -17549,7 +17732,11 @@
      "it doesn't melt",
      "it gets very hot",
      "it burns out",
-     "it trips"
+     "it trips",
+     "breaks",
+     "it breaks",
+     "it breaks the circuit",
+     "breaks the circuit"
     ]
    },
    "feedback": "The fuse wire gets hot enough to melt, which breaks the circuit and stops the current.",
@@ -17565,8 +17752,12 @@
     "resets": "A circuit breaker can be reset. A fuse wire melts.",
     "gets hot": "True, but not enough: it gets hot enough to melt.",
     "heats up": "True, but not enough: it gets hot enough to melt.",
-    "snaps": "The wire melts; say melts.",
-    "it snaps": "The wire melts; say melts.",
+    "snaps": "Say why it snaps: it melts.",
+    "it snaps": "Say why it snaps: it melts.",
+    "breaks": "Say why it breaks: it melts.",
+    "it breaks": "Say why it breaks: it melts.",
+    "breaks the circuit": "Say what happens to the wire first: it melts, and that breaks the circuit.",
+    "it breaks the circuit": "Say what happens to the wire first: it melts, and that breaks the circuit.",
     "it burns": "Exams don't credit 'burns'. The wire melts.",
     "it gets hot": "True, but not enough: it gets hot enough to melt."
    },
@@ -18225,7 +18416,12 @@
     "aluminium",
     "iron",
     "insulator",
-    "brass"
+    "brass",
+    "wood",
+    "glass",
+    "ceramic",
+    "ceramics",
+    "porcelain"
    ],
    "tests": {
     "right": [
@@ -18249,7 +18445,11 @@
      "aluminium",
      "brass",
      "iron",
-     "plastic coated metal"
+     "plastic coated metal",
+     "wood",
+     "glass",
+     "ceramic",
+     "porcelain"
     ]
    },
    "feedback": "Double-insulated appliances have cases made of an electrical insulator, usually plastic, so the case can't become live.",
@@ -18264,7 +18464,12 @@
     "aluminium": "Aluminium is a metal and conducts. A double-insulated case is plastic.",
     "iron": "Iron is a metal and conducts. A double-insulated case is plastic.",
     "brass": "Brass is a metal and conducts. A double-insulated case is plastic.",
-    "insulator": "Name the material: plastic."
+    "insulator": "Name the material: plastic.",
+    "wood": "Wood insulates, but appliance cases are made of plastic.",
+    "glass": "Glass insulates, but appliance cases are made of plastic.",
+    "ceramic": "Ceramic insulates, but appliance cases are made of plastic.",
+    "ceramics": "Ceramic insulates, but appliance cases are made of plastic.",
+    "porcelain": "Porcelain insulates, but appliance cases are made of plastic."
    },
    "not_with": [
     "S21-06",
@@ -18627,24 +18832,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So I will fit a new 3 A fuse in the live wire.",
+      "t": "So I will fit a 3 A fuse, the smallest rating above 0.3 A.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So I will fit a new 13 A fuse in the live wire.",
+      "t": "So I will fit a 5 A fuse, the smallest rating above 3 A.",
       "ok": false,
-      "why": "13 A is far above the normal 0.3 A, so it might not melt in the next fault. The smallest rating above 0.3 A is 3 A."
+      "why": "The old fuse melted because of the fault, not because 3 A was too small. The lamp takes 0.3 A, so 3 A is the smallest rating above it."
      },
      {
-      "t": "So I will fit a new 13 A fuse in the neutral wire.",
+      "t": "So I will fit a 13 A fuse, the standard rating for a plug.",
       "ok": false,
-      "why": "13 A is far too high, and the fuse must be in the live wire so that melting it cuts off the high voltage."
+      "why": "13 A is far above the normal 0.3 A, so it might not melt in the next fault. Use the smallest rating above the normal current: 3 A."
      },
      {
-      "t": "So I will fit a new 3 A fuse in the neutral wire.",
+      "t": "So I will fit a 5 A fuse, the standard rating for a lamp.",
       "ok": false,
-      "why": "The rating is right, but the fuse must be in the live wire so that melting it cuts off the high voltage."
+      "why": "There is no standard rating for a lamp: work it out. It takes 0.3 A, so the smallest rating above that is 3 A."
      }
     ]
    },
@@ -18654,6 +18859,9 @@
    ],
    "use": [
     "practice"
+   ],
+   "not_with": [
+    "S21-01"
    ],
    "source": "original"
   }

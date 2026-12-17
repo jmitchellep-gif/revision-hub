@@ -59,9 +59,9 @@ multi("S19-06", "P2.17", 2, "A current flows into a junction and splits into two
       [o("The branch currents add up to the current flowing in.", True),
        o("The branch with less resistance carries more current.", True),
        o("Some of the current is lost at the junction.", why="No charge is lost at a junction, so no current is lost."),
-       o("Some of the current is stored at the junction.", why="A junction is just where wires meet. It stores no charge, so the current in = the total current out."),
-       o("The branch currents add up to more than the current in.", why="That would mean charge was being made at the junction. In = out."),
-       o("The branch with more resistance carries more current.", why="Both branches have the same voltage, so the branch with more resistance carries less current, not more.")],
+       o("All of the current goes through the branch with less resistance.", why="Both branches have the same voltage across them, so each carries a current. The branch with less resistance just carries more of it."),
+       o("Each branch carries the full current flowing in.", why="That would mean charge was being made at the junction. The current splits, so the branch currents add up to the current in."),
+       o("The two branch currents are always equal.", why="They are equal only if the branches have the same resistance. Otherwise more current goes through the branch with less resistance.")],
       "Current in = total current out. The split depends on the branches (more current through the one with less resistance), but the total never changes.",
       ["junction", "current"])
 
@@ -161,16 +161,22 @@ typed("S19-17", "P2.18", 1, "Two components are connected in parallel. How do th
        "both the same", "they are both the same", "same voltage across each", "the same voltage across each",
        "equal to each other", "they are both the same voltage", "the voltage is the same across both", "same as the supply voltage", "equal to the supply voltage",
        "equal to the battery voltage", "both equal to the supply voltage", "both have the full voltage", "both have full voltage", "same as the battery",
-       "they both have the supply voltage", "same as the battery voltage", "both equal", "same as the supply"],
+       "they both have the supply voltage", "same as the battery voltage", "both equal", "same as the supply",
+       "same voltage, different current", "same voltage, different currents", "the voltage is the same, but the current differs",
+       "the voltage is the same but the current is different", "the voltages are the same but the currents are different",
+       "same voltage but the currents can be different", "they have the same voltage but different currents", "same voltage but different current"],
       ["shared", "they share it", "split", "different", "they add up", "half each", "they add up to the supply", "they share the voltage", "the bigger resistor has more",
        "same current", "they have the same current"],
       ["They are the same", "the same", "equal", "they're equal", "same voltage", "the voltages are equal", "the sme", "equal to each other",
        "they are both the same voltage", "the voltage is the same across both", "same as the supply voltage", "both equal to the supply voltage",
        "equal to the battery voltage", "both have full voltage", "both have the full voltage", "same as the battery",
        "they are identical", "both are equal", "they have equal voltage", "they're both the same", "it's the same", "the voltage is equal",
-       "same in both", "the same for both", "they are equal to each other", "same as the supply", "the voltages are identical", "both have the same voltage"],
+       "same in both", "the same for both", "they are equal to each other", "same as the supply", "the voltages are identical", "both have the same voltage",
+       "same voltage, different current", "the voltage is the same but the current differs", "the voltage is the same, but the current differs",
+       "both have the battery voltage", "each has the full supply voltage", "both get the full voltage"],
       ["shared", "different", "they add up", "half each", "split equally", "they share the voltage", "the bigger resistor has more",
-       "not the same", "they are not equal", "they aren't the same", "same current", "the current is the same in both", "they're different"],
+       "not the same", "they are not equal", "they aren't the same", "same current", "the current is the same in both", "they're different",
+       "same if the resistances are equal", "same if resistances are equal", "the same if the resistances are equal", "the battery voltage is split between them", "each has half the supply voltage", "equal only if the resistors are the same", "same unless the resistances differ"],
       "Components in parallel always have the same voltage across them. In series the voltage is shared; in parallel it isn't.", ["parallel", "voltage"],
       rw={"shared": "That's series. In parallel each component has the same voltage.", "split": "That's series. In parallel each component has the same voltage.",
           "they add up": "Voltages add up round a series loop. In parallel they are the same.", "half each": "That's two identical components in series. In parallel the voltages are the same.",
@@ -180,9 +186,10 @@ typed("S19-17", "P2.18", 1, "Two components are connected in parallel. How do th
           "the bigger resistor has more": "That's series. In parallel the voltages are the same, whatever the resistances.",
           "same current": "The question asks about voltage. In parallel the voltages are the same; the currents depend on the resistances.",
           "they have the same current": "The question asks about voltage. In parallel the voltages are the same; the currents depend on the resistances."},
-      accept_if=[["same"], ["equal"], ["identical"]],
-      reject_words=["not", "arent", "isnt", "dont", "never", "different", "differ", "shared", "share", "split", "half", "add", "current", "more", "less", "bigger", "smaller"],
-      not_with=['S19-10', 'S19-12', 'S19-13', 'S19-14'])
+      accept_if=[["same"], ["equal"], ["identical"], ["full"], ["both", "supply"], ["both", "battery"], ["each", "supply"], ["each", "battery"]],
+      reject_words=["not", "arent", "isnt", "dont", "never", "different", "differ", "shared", "share", "split", "half", "add", "current", "more", "less", "bigger", "smaller",
+                    "if", "only", "unless", "depends", "depend"],
+      not_with=['S19-10', 'S19-12', 'S19-13', 'S19-14', 'S19-16', 'S19-62'])
 
 # ---------- P2.7 series or parallel for an application ----------
 multi("S19-20", "P2.7", 1, "Why are the lamps in a house connected in parallel? Choose all that apply.",
@@ -208,11 +215,11 @@ twotier("S19-21", "P2.7", 2, "Twenty identical filament lamps are connected in s
         ["series", "parallel"])
 
 mcq("S19-22", "P2.7", 2, "Which is an advantage of connecting a set of lamps in series rather than in parallel?",
-    [o("The lamps need less wire to connect them up.", True),
+    [o("The lamps can all be controlled by one switch.", True),
      o("The lamps each get the full supply voltage.", why="That is an advantage of parallel. In series the supply voltage is shared between the lamps."),
      o("The lamps stay lit if one of them breaks.", why="That is an advantage of parallel. In series one break stops the current in every lamp."),
-     o("The lamps can each be switched on and off alone.", why="That is an advantage of parallel. Series lamps share one path, so they go on and off together.")],
-    "Series lamps share one path, so the circuit needs less wire, and each lamp can be made for a lower voltage than the supply. Parallel: each lamp gets the full voltage, can be switched on its own, and keeps working if another fails.",
+     o("The lamps each take a bigger current than in parallel.", why="In series the total resistance is bigger, so each lamp takes a smaller current than it would in parallel.")],
+    "Series lamps share one path, so one switch anywhere in the loop turns them all on and off, and each lamp can be made for a lower voltage than the supply. Parallel: each lamp gets the full voltage, can be switched on its own, and keeps working if another fails.",
     ["series", "parallel"], not_with=["S19-20", "S19-26"])
 
 cols("S19-23", "P2.7", 2, "Should each pair be connected in series or in parallel? Choose one answer in each column.",
@@ -256,18 +263,18 @@ mcq("S19-26", "P2.7", 3, "A string of 40 small lamps, each made to work at about
 # ---------- P2.3 heating effect ----------
 mcq("S20-01", "P2.3", 2, "Why does a wire get hotter when there is a current in it?",
     [o("Electrons collide with the ions, so the ions vibrate more.", True),
-     o("Electrons rub against each other, so friction heats the wire.", why="Examiners don't credit 'friction'. The electrons collide with the metal ions and make them vibrate more."),
+     o("Electrons collide with the ions, so the electrons speed up.", why="The electrons lose energy in these collisions; they don't gain it. They pass energy to the ions, so the ions vibrate more."),
      o("Electrons collide with each other, so they move faster and heat up.", why="The electrons collide with the metal ions, not mainly with each other. They transfer energy to the ions, so the ions vibrate more."),
      o("Electrons are used up in the wire, so their heat is given out.", why="Electrons are not used up: the current is the same all round. They transfer energy when they collide with ions.")],
     "A wire has resistance. As electrons flow they collide with the metal ions and transfer energy to them, so the ions vibrate more and the temperature rises.",
-    ["resistance", "electron", "ion", "temperature"], not_with=["S20-04", "S20-05"])
+    ["resistance", "electron", "ion", "temperature"], not_with=["S20-04", "S20-05", "S20-63"])
 
 typed("S20-02", "P2.3", 1, "In a metal wire carrying a current, the free electrons collide with particles that then vibrate more, so the wire heats up. What are these particles?", "One or two words",
-      ["ions", "ion", "metal ions", "positive ions", "lattice ions", "ions in the lattice", "atoms", "metal atoms", "positive metal ions", "the ions", "metal ion", "atom", "metal lattice", "lattice", "cations", "positive metal ions in the lattice"],
-      ["electrons", "protons", "neutrons", "molecules", "particles", "nuclei", "irons", "iron"],
-      ["ions", "metal ions", "positive ions", "lattice ions", "atoms", "the metal atoms", "metal lattice", "lattice", "cations", "positive metal ions in the lattice",
+      ["ions", "ion", "metal ions", "positive ions", "lattice ions", "ions in the lattice", "atoms", "metal atoms", "positive metal ions", "the ions", "metal ion", "atom", "cations", "positive metal ions in the lattice"],
+      ["electrons", "protons", "neutrons", "molecules", "particles", "nuclei", "irons", "iron", "lattice", "metal lattice", "the lattice"],
+      ["ions", "metal ions", "positive ions", "lattice ions", "atoms", "the metal atoms", "cations", "positive metal ions in the lattice",
        "ions in the metal", "positively charged ions", "fixed ions", "vibrating ions", "the copper ions", "metal atoms in the lattice"],
-      ["electrons", "protons", "molecules", "neutrons", "air", "irons", "iron", "free electrons", "electrons and protons", "nuclei"],
+      ["electrons", "protons", "molecules", "neutrons", "air", "irons", "iron", "free electrons", "electrons and protons", "nuclei", "lattice", "metal lattice"],
       "The electrons collide with the metal ions (atoms) in the wire. The ions vibrate more, so the temperature of the wire rises.", ["ion", "electron", "resistance"],
       rw={"electrons": "The electrons are what flow. Name the particles they collide with: the metal ions.",
           "protons": "The electrons collide with whole ions (or atoms), not with protons on their own.",
@@ -276,9 +283,12 @@ typed("S20-02", "P2.3", 1, "In a metal wire carrying a current, the free electro
           "particles": "Which particles? Name them: ions (or atoms) in the metal.",
           "nuclei": "Say ions (or atoms): the whole ion vibrates more.",
           "irons": "Irons are appliances. The particles are ions: atoms that have lost electrons.",
-          "iron": "Iron is one metal. Name the particles in any metal wire: ions (or atoms)."},
+          "iron": "Iron is one metal. Name the particles in any metal wire: ions (or atoms).",
+          "lattice": "A lattice is how the particles are arranged. Which particles make it up? The metal ions.",
+          "metal lattice": "A lattice is how the particles are arranged. Which particles make it up? The metal ions.",
+          "the lattice": "A lattice is how the particles are arranged. Which particles make it up? The metal ions."},
       accept_if=[["ion"], ["atom"], ["cation"]], reject_words=["not", "electron", "electrons", "proton", "protons", "neutron", "neutrons", "anion", "anions", "nucleus", "nuclei"],
-      not_with=['S20-01', 'S20-04', 'S20-05'])
+      not_with=['S20-01', 'S20-04', 'S20-05', 'S20-63'])
 
 multi("S20-03", "P2.3", 1, "Which of these appliances use the heating effect of a current to do their main job? Choose all that apply.",
       [o("Kettle", True), o("Toaster", True), o("Electric iron", True),
@@ -337,7 +347,7 @@ numeric("S20-10b", "P2.4", 2, "A {P} W {dev} is connected to the {V} V mains. Wh
         FB_P + " Rearranged: current = power ÷ voltage.", ["power", "current", "voltage"], wrong_from=["P*V", "V/P"], band="rearranging")
 numeric("S20-10c", "P2.4", 3, "A {kW} kW {dev} is connected to the 230 V mains. What current does it take?",
         "A", [{"kW": k, "dev": d, "answer": r6(float(k) * 1000 / 230)} for k, d in
-              [("2.76", "kettle"), ("1.84", "fan heater"), ("2.53", "tumble dryer"), ("0.69", "vacuum cleaner"), ("9.2", "electric shower")]],
+              [("2.2", "kettle"), ("2.0", "fan heater"), ("1.5", "hairdryer"), ("0.9", "vacuum cleaner"), ("9.0", "electric shower")]],
         FB_P + " Rearranged: current = power ÷ voltage, with the power in watts (1 kW = 1000 W).", ["power", "current", "kilowatt"],
         wrong_from=["kW/230", "kW*230", "230/kW"], band="kW", not_with=["S20-12"])
 
@@ -395,7 +405,7 @@ spot("S20-15", "P2.4", 2, "A 2.2 kW kettle works on the 230 V mains. Fuses of 3 
 
 mcq("S20-16", "P2.4", 2, "Why is the fuse in a plug rated a little above the current the appliance takes when working properly?",
     [o("So it carries the normal current but melts in a fault.", True),
-     o("So it melts as soon as the appliance is switched on.", why="Then the appliance could never be used. The fuse must carry the normal current without melting."),
+     o("So it melts only if the voltage rises above 230 V.", why="A fuse responds to the current, not the voltage. It melts when the current gets too high."),
      o("So it lets the appliance take extra current when it needs it.", why="The fuse doesn't supply current. It is there to melt if the current gets too high."),
      o("So it melts whenever the current changes by any amount.", why="Small changes are normal. The fuse should melt only when the current is too high.")],
     "A fuse rated just above the normal current carries that current safely, but melts quickly if a fault makes the current much bigger.",
@@ -652,18 +662,23 @@ mcq("S21-18", S, 1, "What does a circuit breaker do when the current gets too hi
 
 typed("S21-19", S, 1, "A fuse contains a thin wire. What happens to this wire when the current goes above the fuse's rating?", "One word",
       ["melts", "it melts", "melt", "it will melt", "blows", "it blows", "melts and breaks", "it melts and breaks the circuit", "melts and breaks the circuit",
-       "breaks", "it breaks", "the wire melts", "wire melts", "it melts and breaks", "melted", "it melted", "gets hot and melts", "it gets hot and melts",
-       "heats up and melts", "it heats up and melts", "it breaks the circuit", "breaks the circuit", "melting", "it overheats and melts"],
-      ["burns", "explodes", "trips", "sparks", "resets", "it trips", "gets hot", "snaps", "it snaps", "heats up", "it burns", "it gets hot"],
+       "the wire melts", "wire melts", "it melts and breaks", "melted", "it melted", "gets hot and melts", "it gets hot and melts",
+       "heats up and melts", "it heats up and melts", "melting", "it overheats and melts"],
+      ["burns", "explodes", "trips", "sparks", "resets", "it trips", "gets hot", "snaps", "it snaps", "heats up", "it burns", "it gets hot",
+       "breaks", "it breaks", "breaks the circuit", "it breaks the circuit"],
       ["Melts", "it melts", "melts and breaks the circuit", "blows", "meltz", "the wire melts", "melted", "it gets hot and melts", "heats up and melts",
-       "it overheats and melts", "it gets very hot and melts", "it melts and the circuit breaks", "melting", "melts down", "it breaks the circuit"],
-      ["burns", "trips", "explodes", "gets hot", "snaps", "heats up", "it doesn't melt", "it gets very hot", "it burns out", "it trips"],
+       "it overheats and melts", "it gets very hot and melts", "it melts and the circuit breaks", "melting", "melts down", "melts and breaks"],
+      ["burns", "trips", "explodes", "gets hot", "snaps", "heats up", "it doesn't melt", "it gets very hot", "it burns out", "it trips",
+       "breaks", "it breaks", "it breaks the circuit", "breaks the circuit"],
       "The fuse wire gets hot enough to melt, which breaks the circuit and stops the current.", ["fuse"],
       rw={"burns": "Exams don't credit 'burns'. The wire melts.", "explodes": "The wire melts; it doesn't explode.",
           "trips": "A circuit breaker trips. A fuse wire melts.", "it trips": "A circuit breaker trips. A fuse wire melts.",
           "sparks": "Say what happens to the wire: it melts.", "resets": "A circuit breaker can be reset. A fuse wire melts.",
           "gets hot": "True, but not enough: it gets hot enough to melt.", "heats up": "True, but not enough: it gets hot enough to melt.",
-          "snaps": "The wire melts; say melts.", "it snaps": "The wire melts; say melts.",
+          "snaps": "Say why it snaps: it melts.", "it snaps": "Say why it snaps: it melts.",
+          "breaks": "Say why it breaks: it melts.", "it breaks": "Say why it breaks: it melts.",
+          "breaks the circuit": "Say what happens to the wire first: it melts, and that breaks the circuit.",
+          "it breaks the circuit": "Say what happens to the wire first: it melts, and that breaks the circuit.",
           "it burns": "Exams don't credit 'burns'. The wire melts.", "it gets hot": "True, but not enough: it gets hot enough to melt."},
       accept_if=[["melt"], ["melted"], ["melting"]], reject_words=["not", "doesnt", "dont", "wont", "never", "cant"],
       not_with=['S21-03', 'S21-04', 'S21-12', 'S21-13', 'S21-16', 'S21-18', 'S21-23', 'S21-27', 'S21-28'])
@@ -767,15 +782,18 @@ mcq("S21-29", S, 2, "How does a fuse help stop the wiring of an appliance from c
 typed("S21-30", S, 1, "Name a material used to make the case of a double-insulated appliance.", "One word",
       ["plastic", "plastics", "a plastic", "hard plastic", "rubber", "pvc", "polythene", "polypropylene", "nylon", "bakelite", "polymer", "polymers",
        "abs", "polycarbonate", "acrylic", "polyethylene", "polystyrene", "insulating plastic"],
-      ["metal", "steel", "copper", "aluminium", "iron", "insulator", "brass"],
+      ["metal", "steel", "copper", "aluminium", "iron", "insulator", "brass", "wood", "glass", "ceramic", "ceramics", "porcelain"],
       ["Plastic", "plastics", "plastik", "PVC", "rubber", "polymer", "polymers", "ABS", "polycarbonate", "acrylic", "polyethylene", "an insulating plastic"],
-      ["metal", "steel", "copper", "aluminium", "brass", "iron", "plastic coated metal"],
+      ["metal", "steel", "copper", "aluminium", "brass", "iron", "plastic coated metal", "wood", "glass", "ceramic", "porcelain"],
       "Double-insulated appliances have cases made of an electrical insulator, usually plastic, so the case can't become live.",
       ["double insulation", "insulator"],
       rw={"metal": "Metal conducts, so a metal case needs an earth wire. A double-insulated case is plastic.",
           "steel": "Steel is a metal and conducts. A double-insulated case is plastic.", "copper": "Copper conducts very well. A double-insulated case is plastic.",
           "aluminium": "Aluminium is a metal and conducts. A double-insulated case is plastic.", "iron": "Iron is a metal and conducts. A double-insulated case is plastic.",
-          "brass": "Brass is a metal and conducts. A double-insulated case is plastic.", "insulator": "Name the material: plastic."},
+          "brass": "Brass is a metal and conducts. A double-insulated case is plastic.", "insulator": "Name the material: plastic.",
+          "wood": "Wood insulates, but appliance cases are made of plastic.", "glass": "Glass insulates, but appliance cases are made of plastic.",
+          "ceramic": "Ceramic insulates, but appliance cases are made of plastic.", "ceramics": "Ceramic insulates, but appliance cases are made of plastic.",
+          "porcelain": "Porcelain insulates, but appliance cases are made of plastic."},
       accept_if=[["plastic"], ["polymer"], ["polycarbonate"], ["polyethylene"], ["polypropylene"], ["polystyrene"], ["acrylic"]],
       reject_words=["not", "metal", "metallic", "steel"], not_with=['S21-06', 'S21-07', 'S21-15', 'S21-26', 'S21-32'])
 
@@ -824,7 +842,7 @@ spot("S19-62", "P2.18", 2, "A 12 V battery is connected across two lamps in para
       o("So the 8 Ω lamp has 8 V across it.", why="That shares the 12 V in the ratio of the resistances, which happens in series. Each parallel lamp has the full 12 V."),
       o("So the 8 Ω lamp has 4 V across it.", why="More resistance doesn't mean less voltage here: both lamps are straight across the battery, so each has the full 12 V.")],
      "Parallel components each have the full supply voltage: 12 V across each lamp. Voltages are shared only in series.",
-     ["parallel", "voltage"], carried=[2], practice=True)
+     ["parallel", "voltage"], carried=[2], practice=True, not_with=["S19-10", "S19-16", "S19-17"])
 spot("S19-63", "P2.17", 1, "A student explains what happens at a junction.",
      ["At a junction the current splits into two branches.", "Some of the charge is used up at the junction.", "So the branch currents add up to less than the current flowing in."], 1,
      [o("No charge is lost at the junction.", True),
@@ -842,18 +860,19 @@ spot("S19-64", "P2.7", 2, "A student explains why the lamps in a house are wired
      "A switch in the main wire would turn every lamp on and off together. Each lamp has its own switch, in series with it, in its own branch.",
      ["parallel", "switch"], practice=True)
 
-spot("S20-61", "P2.4", 2, "A 1.5 kW heater works on the 230 V mains. A student works out the current.",
-     ["Power = 1.5 kW", "Current = power ÷ voltage", "= 1.5 ÷ 230", "= 0.0065 A", "So a 3 A fuse is the right choice."], 2,
+spot("S20-61", "P2.4", 2, "A 1.5 kW heater works on the 230 V mains. Fuses of 3 A, 5 A and 13 A are available. A student works out the current and chooses a fuse.",
+     ["Current = power ÷ voltage", "= 1.5 ÷ 230", "= 0.0065 A", "So a 3 A fuse is the right choice."], 1,
      [o("= 1500 ÷ 230", True), o("= 230 ÷ 1.5", why="That is voltage ÷ power. Current = power ÷ voltage, with the power in watts: 1500 W."),
       o("= 1.5 × 230", why="Multiplying gives power × voltage. Current = power ÷ voltage, with the power in watts."),
       o("= 1500 × 230", why="The watts are right, but current = power ÷ voltage, not ×.")],
      "Change kW to W first: 1.5 kW = 1500 W. Current = 1500 ÷ 230 = 6.5 A, so the fuse should be 13 A.",
-     ["power", "kilowatt", "fuse"], carried=[3, 4], practice=True)
+     ["power", "kilowatt", "fuse"], carried=[2, 3], practice=True)
 spot("S20-62", "P2.5", 2, "A television takes 0.5 A from the 230 V mains for 2 hours. A student works out the energy transferred.",
      ["Energy = current × voltage × time", "= 0.5 × 230 × 2 × 60", "= 13 800 J"], 1,
-     [o("= 0.5 × 230 × 2 × 60 × 60", True), o("= 0.5 × 230 × 2", why="The time must be in seconds. 2 hours = 2 × 60 × 60 = 7200 s."),
-      o("= 0.5 × 230 × 2 × 60 × 60 × 60", why="One × 60 changes hours to minutes and a second changes minutes to seconds. A third × 60 is one too many."),
-      o("= 0.5 × 230 ÷ 7200", why="7200 s is right, but time is multiplied: E = I × V × t.")],
+     [o("= 0.5 × 230 × 7200", True),
+      o("= 0.5 × 230 ÷ 7200", why="7200 s is right, but time is multiplied: E = I × V × t."),
+      o("= 0.5 × 230 × 120", why="120 is the time in minutes. Energy in joules needs the time in seconds: 2 × 60 × 60 = 7200 s."),
+      o("= 0.5 × 230 ÷ 120", why="Two slips: time is multiplied (E = I × V × t), and it must be in seconds: 2 × 60 × 60 = 7200 s, not 120.")],
      "× 60 only changes 2 hours into minutes. For seconds use × 3600: 2 × 3600 = 7200 s, so E = 0.5 × 230 × 7200 = 828 000 J.",
      ["energy", "time"], carried=[2], practice=True)
 spot("S20-63", "P2.3", 2, "A student explains why a heater coil gets hot.",
@@ -863,12 +882,13 @@ spot("S20-63", "P2.3", 2, "A student explains why a heater coil gets hot.",
       o("The electrons are used up in the coil.", why="Electrons are not used up: the current is the same all round. They collide with ions."),
       o("The ions collide with each other.", why="The ions stay in place and vibrate. It is the moving electrons that collide with them.")],
      "Electrons collide with the ions in the coil, making them vibrate more, so the temperature rises.",
-     ["electron", "ion", "resistance"], practice=True)
+     ["electron", "ion", "resistance"], practice=True, not_with=["S20-01", "S20-02"])
 spot("S20-64", "P2.4", 2, "A 12 V car lamp has a power of 48 W. A student works out the current.",
      ["Power = current × voltage", "Current = voltage ÷ power", "= 12 ÷ 48", "= 0.25 A"], 1,
-     [o("Current = power ÷ voltage", True), o("Current = power × voltage", why="Divide both sides of P = I × V by V: current = power ÷ voltage."),
-      o("Voltage = power ÷ current", why="That is a correct rearrangement, but it gives the voltage. This line needs the current: current = power ÷ voltage."),
-      o("Voltage = power × current", why="That rearranges P = I × V wrongly, and it gives the voltage. This line needs the current: current = power ÷ voltage.")],
+     [o("Current = power ÷ voltage", True),
+      o("Current = power − voltage", why="P = I × V is a multiplication, so undo it by dividing, not subtracting: current = power ÷ voltage."),
+      o("Current = voltage − power", why="Two slips: undo a multiplication by dividing, not subtracting, and the power goes on top: current = power ÷ voltage."),
+      o("Current = voltage × power", why="Dividing both sides of P = I × V by V gives current = power ÷ voltage, not voltage × power.")],
      "From P = I × V, current = power ÷ voltage = 48 ÷ 12 = 4 A.",
      ["power", "current"], carried=[2, 3], practice=True)
 
@@ -898,9 +918,9 @@ spot("S21-63", S, 1, "A student describes a circuit breaker.",
      ["circuit breaker"], practice=True)
 spot("S21-64", S, 2, "A lamp's 3 A fuse melted when a fault made the current too high. The fault has now been repaired. Fuses of 3 A, 5 A and 13 A are available.",
      ["The lamp normally takes about 0.3 A.", "So I will fit a 13 A fuse so it doesn't melt again.", "Then I will plug the lamp back in."], 1,
-     [o("So I will fit a new 3 A fuse in the live wire.", True),
-      o("So I will fit a new 13 A fuse in the live wire.", why="13 A is far above the normal 0.3 A, so it might not melt in the next fault. The smallest rating above 0.3 A is 3 A."),
-      o("So I will fit a new 13 A fuse in the neutral wire.", why="13 A is far too high, and the fuse must be in the live wire so that melting it cuts off the high voltage."),
-      o("So I will fit a new 3 A fuse in the neutral wire.", why="The rating is right, but the fuse must be in the live wire so that melting it cuts off the high voltage.")],
+     [o("So I will fit a 3 A fuse, the smallest rating above 0.3 A.", True),
+      o("So I will fit a 5 A fuse, the smallest rating above 3 A.", why="The old fuse melted because of the fault, not because 3 A was too small. The lamp takes 0.3 A, so 3 A is the smallest rating above it."),
+      o("So I will fit a 13 A fuse, the standard rating for a plug.", why="13 A is far above the normal 0.3 A, so it might not melt in the next fault. Use the smallest rating above the normal current: 3 A."),
+      o("So I will fit a 5 A fuse, the standard rating for a lamp.", why="There is no standard rating for a lamp: work it out. It takes 0.3 A, so the smallest rating above that is 3 A.")],
      "Fit the same rating: the smallest above the normal current (3 A here). A 13 A fuse might not melt in the next fault.",
-     ["fuse"], practice=True)
+     ["fuse"], practice=True, not_with=["S21-01"])
