@@ -9,10 +9,10 @@
   "ex": {
    "q": "Explain why energy from the Sun reaches the Earth by radiation, not by conduction or convection.",
    "steps": [
-    "space between the Sun and the Earth is a vacuum",
-    "a vacuum has no particles",
-    "conduction and convection both need particles",
-    "infrared radiation needs no particles, so it can cross the vacuum"
+    "The space between the Sun and the Earth is a vacuum.",
+    "A vacuum has no particles.",
+    "Conduction and convection both need particles.",
+    "Infrared radiation needs no particles, so it can cross the vacuum."
    ]
   },
   "wrong": "Saying the particles only start to vibrate when heated, or that 'energy is passed along' without saying how.",
@@ -28,10 +28,10 @@
   "ex": {
    "q": "A radiator is fixed low on the wall of a cold room. Explain how it warms the whole room.",
    "steps": [
-    "air next to the radiator is heated",
-    "its particles move further apart, so the air expands and becomes less dense",
-    "the warm air rises, and cooler, denser air sinks and moves in to take its place",
-    "this convection current carries energy round the whole room"
+    "Air next to the radiator is heated.",
+    "Its particles move further apart, so the air expands and becomes less dense.",
+    "The warm air rises, and cooler, denser air sinks and moves in to take its place.",
+    "This convection current carries energy round the whole room."
    ]
   },
   "wrong": "Saying the particles expand, or that the particles become less dense.",
@@ -47,10 +47,10 @@
   "ex": {
    "q": "Explain why a shiny silver teapot keeps tea hot for longer than a matt black teapot.",
    "steps": [
-    "the tea is hotter than the room, so the teapot loses energy by emitting infrared",
-    "a shiny silver surface is a poor emitter of infrared",
-    "so less energy is transferred to the room each second",
-    "so the tea stays hot for longer"
+    "The tea is hotter than the room, so the teapot loses energy by emitting infrared.",
+    "A shiny silver surface is a poor emitter of infrared.",
+    "So less energy is transferred to the room each second.",
+    "So the tea stays hot for longer."
    ]
   },
   "wrong": "Writing about 'heat' instead of radiation, or using absorption when the object is hotter than its surroundings and is losing energy.",
@@ -59,14 +59,14 @@
  "P4.9": {
   "key": [
    "Conduction: rods of different metals, same length and thickness, heated at one end by the same flame. Time how long a pin held on with wax takes to fall from the far end. The shortest time shows the best conductor.",
-   "Convection: drop a crystal of potassium permanganate into still, cold water at the bottom by one side and heat gently below it. The purple colour rises above the flame and sinks on the far side.",
+   "Convection: place a crystal of potassium permanganate at the bottom of a beaker of still, cold water, near one side, and heat gently below it. The purple colour rises above the flame and sinks on the far side.",
    "Radiation: containers with different surfaces, filled with the same hot water. Measure how fast each cools, or read an infrared detector held the same distance from each.",
    "Type of metal is categoric, so draw a bar chart. Repeat each test and take a mean, leaving out anomalous results."
   ],
   "ex": {
    "q": "The pin on a copper rod falls after 52 s, 50 s, 71 s and 51 s. Calculate the mean time, leaving out the anomalous result.",
    "steps": [
-    "anomalous result: 71 s",
+    "Anomalous result: 71 s",
     "mean = (52 + 50 + 51) ÷ 3",
     " = 153 ÷ 3",
     " = 51 s"
@@ -85,9 +85,9 @@
   "ex": {
    "q": "Explain how a vacuum flask keeps a drink hot.",
    "steps": [
-    "the vacuum between the walls has no particles, so no conduction or convection across it",
-    "the silvered surfaces are poor emitters and reflect infrared back, so less radiation",
-    "the stopper stops warm air and vapour escaping from the top, so less convection and evaporation"
+    "The vacuum between the walls has no particles, so no conduction or convection across it.",
+    "The silvered surfaces are poor emitters and reflect infrared back, so less radiation.",
+    "The stopper stops warm air and vapour escaping from the top, so less convection and evaporation."
    ]
   },
   "wrong": "Saying insulation 'traps heat', or that a vacuum has 'no air' or 'no medium'.",

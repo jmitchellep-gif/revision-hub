@@ -3,18 +3,19 @@
   "key": [
    "Work done = force × distance moved in the direction of the force: W = F × d. W in joules (J), F in newtons (N), d in metres (m).",
    "Use only the distance moved in the direction of the force. If the object doesn't move, no work is done on it.",
-   "Rearrange as needed: F = W ÷ d, or d = W ÷ F. Convert first: cm ÷ 100, mm ÷ 1000, kN × 1000, kJ × 1000."
+   "Rearrange as needed: F = W ÷ d, or d = W ÷ F. Convert first: cm ÷ 100, mm ÷ 1000, kN × 1000, kJ × 1000.",
+   "Learn this equation well enough to write it down and use it: papers can ask you to state it."
   ],
   "ex": {
    "q": "A winch does 3.6 kJ of work pulling a boat 24 m. Calculate the force on the boat.",
    "steps": [
-    "W = 3600 J",
+    "3.6 kJ = 3600 J",
     "F = W ÷ d",
     " = 3600 ÷ 24",
     " = 150 N"
    ]
   },
-  "wrong": "Not converting the units before substituting: kJ left as 4.8 instead of 4800 J, or a distance in cm or mm left unconverted.",
+  "wrong": "Not converting the units before substituting: kJ left as 3.6 instead of 3600 J, or a distance in cm or mm left unconverted.",
   "right": "Change every value to J, N and m first, then substitute into W = F × d (or its rearrangement)."
  },
  "P4.12": {
@@ -38,8 +39,9 @@
  "P4.13": {
   "key": [
    "GPE = m × g × h. GPE in J, m in kg, g = 10 N/kg on Earth (gravitational field strength), h in m.",
-   "Convert first: g ÷ 1000 to get kg, cm ÷ 100 to get m. Always use the value of g given.",
-   "Rearrange as needed: h = GPE ÷ (m × g), m = GPE ÷ (g × h). Moving on the level doesn't change GPE."
+   "Convert first: grams ÷ 1000 to get kg, cm ÷ 100 to get m. Always use the value of g given.",
+   "Rearrange as needed: h = GPE ÷ (m × g), m = GPE ÷ (g × h). Moving on the level doesn't change GPE.",
+   "Learn this equation well enough to write it down and use it: papers can ask you to state it."
   ],
   "ex": {
    "q": "A 250 g mug is lifted 2.0 m. Take g = 10 N/kg. Calculate the increase in its gravitational potential energy.",
@@ -57,7 +59,8 @@
   "key": [
    "KE = ½ × m × v². KE in J, m in kg, v in m/s.",
    "Square the speed first. Doubling the speed gives 4 times the KE; doubling the mass gives 2 times.",
-   "To find a speed: v² = 2 × KE ÷ m, then take the square root as the last step."
+   "To find a speed: v² = 2 × KE ÷ m, then take the square root as the last step.",
+   "Learn this equation well enough to write it down and use it: papers can ask you to state it."
   ],
   "ex": {
    "q": "A car of mass 900 kg travels at 20 m/s. Calculate its kinetic energy.",
@@ -69,12 +72,12 @@
    ]
   },
   "wrong": "Forgetting to square the speed (0.5 × 900 × 20 = 9000 J), or forgetting the square root when finding a speed.",
-  "right": "Write v² in the substitution and square it before multiplying: 0.5 × 900 × 20² = 180 000 J."
+  "right": "Write v² in the substitution and square it before multiplying: 0.5 × 900 × 20² = 180 000 J. When finding a speed, take the square root of v² as the last step."
  },
  "P4.15": {
   "key": [
    "Energy is conserved. With no friction or air resistance, GPE lost = KE gained: m × g × h = ½ × m × v².",
-   "At the top of a throw the object stops for an instant: all its KE has become GPE.",
+   "At the top of a vertical throw the object stops for an instant: with no air resistance, all its KE has become GPE.",
    "With friction: GPE lost = KE gained + work done against friction. So work against friction = GPE lost − KE gained."
   ],
   "ex": {

@@ -24,20 +24,21 @@
    "Wasted energy still exists: it is dissipated, mostly into the thermal store of the surroundings."
   ],
   "ex": {
-   "q": "A falling ball's gravitational store decreases by 45 J. Air resistance transfers 3 J to the thermal store of the air. How much energy is in its kinetic store just before it lands?",
+   "q": "A ball is dropped from rest. Its gravitational store decreases by 45 J as it falls. Air resistance transfers 3 J to the thermal store of the air. How much energy is in its kinetic store just before it lands?",
    "steps": [
-    "kinetic store = 45 − 3",
+    "energy in kinetic store = 45 − 3",
     " = 42 J"
    ]
   },
-  "wrong": "Writing that energy is 'lost', 'used up' or 'removed', or giving only half of the principle.",
+  "wrong": "Writing that energy is 'lost', 'used up' or 'removed', or writing only that energy can't be created (or only that it can't be destroyed).",
   "right": "Energy cannot be created or destroyed; it is only transferred between stores, so the total energy stays the same."
  },
  "P4.4": {
   "key": [
    "Efficiency = (useful energy output ÷ total energy output) × 100%. The total energy output equals the total energy supplied, because energy is conserved.",
    "Give efficiency as a decimal (0.35) or a percentage (35%), never with a unit such as J. It can never be more than 100%.",
-   "Rearrange: useful output = efficiency × energy supplied; energy supplied = useful output ÷ efficiency (efficiency as a decimal). Put both energies in the same unit first."
+   "Rearrange: useful output = efficiency × energy supplied; energy supplied = useful output ÷ efficiency (efficiency as a decimal). Put both energies in the same unit first.",
+   "Learn this equation well enough to write it down and use it: papers can ask you to state it."
   ],
   "ex": {
    "q": "A motor is supplied with 2.0 kJ and transfers 1500 J usefully. Find its efficiency.",

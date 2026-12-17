@@ -240,7 +240,13 @@
   // ---------- building a Star check ----------
   // One question per spec point, 4 to 6 in all. Skips items seen in the last 14 days where it can.
   function buildCheck(pool, star, specs, opts) {
+    // A random draw can strand itself on not_with clashes; try again rather than give a short check.
     opts = opts || {};
+    var best = [], want = opts.length || 10;
+    for (var t = 0; t < 25 && best.length < want; t++) { var c = buildOnce(pool, star, specs, opts); if (c.length > best.length) best = c; }
+    return best;
+  }
+  function buildOnce(pool, star, specs, opts) {
     var seen = opts.seen || {}, rnd = opts.random || Math.random;
     // First check on a star: 10 questions (John, 16 Dec). Review checks are shorter (opts.length).
     var len = opts.length || 10;
