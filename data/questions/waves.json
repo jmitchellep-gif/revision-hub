@@ -235,9 +235,9 @@
        "why": "Vibrations parallel to the direction of travel make a longitudinal wave, such as sound. In a transverse wave they are at right angles to it."
       },
       {
-       "t": "Always up and down, whatever way the wave travels",
+       "t": "Up and down, so each particle rises and falls in turn",
        "ok": false,
-       "why": "Up and down is only at right angles if the wave travels sideways. What matters is the direction of the vibrations compared with the direction the wave travels."
+       "why": "The vibrations don't have to be up and down: a slinky moved from side to side carries a transverse wave too. What matters is that they are at right angles to the direction the wave travels."
       }
      ]
     },
@@ -255,9 +255,9 @@
        "why": "Vibrations at right angles to the direction of travel make a transverse wave, such as light. In a longitudinal wave they are parallel to it."
       },
       {
-       "t": "Always up and down, whatever way the wave travels",
+       "t": "Back and forth, carrying the particles along with the wave",
        "ok": false,
-       "why": "In a longitudinal wave, such as sound, the particles vibrate back and forth along the direction the wave travels, not up and down."
+       "why": "The particles do vibrate back and forth along the direction of travel, but the wave doesn't carry them along: each one stays in about the same place."
       }
      ]
     }
@@ -325,19 +325,19 @@
      "k": "Sound waves in air",
      "a": "Light waves",
      "b": "Ripples on a pond",
-     "c": "Microwaves",
+     "c": "A rope flicked up and down at one end",
      "aw": "Light is an electromagnetic wave, and all electromagnetic waves are transverse.",
      "bw": "The water surface moves up and down while the ripples travel across it: at right angles, so transverse.",
-     "cw": "Microwaves are electromagnetic waves, and all electromagnetic waves are transverse."
+     "cw": "The rope moves up and down while the wave travels along it: at right angles, so transverse."
     },
     {
      "k": "Sound waves in water",
      "a": "Radio waves",
      "b": "Waves on the surface of the sea",
-     "c": "Light waves",
+     "c": "Waves on a guitar string after it is plucked",
      "aw": "Radio waves are electromagnetic waves, and all electromagnetic waves are transverse.",
      "bw": "The water surface moves up and down while the waves travel across it: at right angles, so transverse.",
-     "cw": "Light is an electromagnetic wave, and all electromagnetic waves are transverse."
+     "cw": "The string moves from side to side while the wave travels along it: at right angles, so transverse."
     },
     {
      "k": "Sound waves in a steel rail",
@@ -350,10 +350,10 @@
     },
     {
      "k": "A slinky pushed and pulled at one end",
-     "a": "A slinky moved from side to side at one end",
+     "a": "Ripples on a pond",
      "b": "Waves on a guitar string after it is plucked",
      "c": "Radio waves",
-     "aw": "The coils move from side to side while the wave travels along the slinky: at right angles, so transverse.",
+     "aw": "The water surface moves up and down while the ripples travel across it: at right angles, so transverse.",
      "bw": "The string moves from side to side while the wave travels along it: at right angles, so transverse.",
      "cw": "Radio waves are electromagnetic waves, and all electromagnetic waves are transverse."
     },
@@ -361,10 +361,10 @@
      "k": "Sound waves from a loudspeaker",
      "a": "Microwaves",
      "b": "Waves on a guitar string after it is plucked",
-     "c": "Light waves",
+     "c": "Waves on the surface of the sea",
      "aw": "Microwaves are electromagnetic waves, and all electromagnetic waves are transverse.",
      "bw": "The string moves from side to side while the wave travels along it: at right angles, so transverse.",
-     "cw": "Light is an electromagnetic wave, and all electromagnetic waves are transverse."
+     "cw": "The water surface moves up and down while the waves travel across it: at right angles, so transverse."
     },
     {
      "k": "Sound waves in air",
@@ -508,14 +508,16 @@
     "wavefront": "A wavefront is a line joining points in step on a wave. A region where the particles are close together is a compression.",
     "amplitude": "Amplitude is how far a point moves from its rest position. A region where the particles are close together is a compression.",
     "wavelength": "Wavelength is a distance along the wave. A region where the particles are close together is a compression.",
-    "condensation": "Condensation is a change of state. A region where the particles are close together is a compression.",
+    "condensation": "Some older books use that name, but the name used now is compression.",
     "contraction": "Contraction means getting smaller. A region where the particles of a wave are close together is a compression.",
     "high pressure": "The pressure is higher there, but the question asks for the name: a compression.",
     "density": "The density is higher there, but the question asks for the name: a compression.",
     "dense region": "It is a denser region, but the question asks for the name: a compression."
    },
    "not_with": [
-    "S22-05"
+    "S22-05",
+    "S22-07",
+    "S22-62"
    ],
    "accept_if": [
     [
@@ -613,7 +615,9 @@
     "spread out": "That describes it, as the question does. The name of the region is a rarefaction."
    },
    "not_with": [
-    "S22-04"
+    "S22-04",
+    "S22-07",
+    "S22-62"
    ],
    "accept_if": [
     [
@@ -643,7 +647,7 @@
    "spec": "P3.2",
    "type": "twotier",
    "level": 2,
-   "stem": "A student holds one end of a stretched slinky. She pushes and pulls that end along the length of the slinky, again and again. A wave travels along the slinky.",
+   "stem": "A student holds one end of a stretched slinky. Again and again, she pushes that end towards the far end and pulls it back. A wave travels along the slinky.",
    "tier1": {
     "q": "What type of wave is it?",
     "options": [
@@ -663,7 +667,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The coils vibrate along the direction of travel.",
+      "t": "The coils vibrate parallel to the direction of travel.",
       "ok": true,
       "why": "",
       "sup": "Longitudinal"
@@ -675,9 +679,9 @@
       "sup": "Longitudinal"
      },
      {
-      "t": "The coils vibrate up and down as the wave passes.",
+      "t": "The coils vibrate at right angles to the slinky.",
       "ok": false,
-      "why": "The end is pushed and pulled along the slinky, so the coils vibrate along it, not up and down.",
+      "why": "The end is pushed and pulled along the slinky, so the coils vibrate along it, not across it.",
       "sup": "Transverse"
      },
      {
@@ -729,19 +733,19 @@
       "why": ""
      },
      {
-      "t": "In a transverse wave, the vibrations are always up and down, never sideways.",
+      "t": "In a transverse wave, the vibrations are up and down, at right angles to the ground.",
       "ok": false,
-      "why": "Up and down is only at right angles if the wave travels sideways. The vibrations must be compared with the direction of travel."
+      "why": "The vibrations don't have to be vertical: a slinky moved from side to side carries a transverse wave too. Compare the vibrations with the direction the wave travels."
      },
      {
-      "t": "In a transverse wave, the vibrations are at right angles to their movement.",
+      "t": "In a transverse wave, the vibrations are at right angles to their own movement.",
       "ok": false,
-      "why": "Movement of what? Examiners don't credit 'perpendicular to motion': compare the vibrations with the direction the wave travels."
+      "why": "Movement of what? The vibrations are the particles' movement. Examiners don't credit 'perpendicular to motion': compare the vibrations with the direction the wave travels."
      },
      {
-      "t": "In a transverse wave, the vibrations make compressions and rarefactions.",
+      "t": "In a transverse wave, the vibrations make compressions and rarefactions as it travels.",
       "ok": false,
-      "why": "Compressions and rarefactions belong to longitudinal waves, such as sound."
+      "why": "Compressions and rarefactions belong to longitudinal waves, such as sound. In a transverse wave the vibrations are at right angles to the direction of travel."
      }
     ]
    },
@@ -753,7 +757,10 @@
    ],
    "not_with": [
     "S22-01",
-    "S22-09"
+    "S22-09",
+    "S22-04",
+    "S22-05",
+    "S22-62"
    ],
    "use": [
     "check",
@@ -831,7 +838,13 @@
     "longitudinal wave",
     "longitudinal waves",
     "a longitudinal wave",
-    "longitudinal type"
+    "longitudinal type",
+    "longitudinal not transverse",
+    "longitudinal and not transverse",
+    "longitudinal wave not transverse",
+    "longitudinal wave not a transverse wave",
+    "longitudinal not a transverse wave",
+    "longitudinal, not transverse wave"
    ],
    "reject": [
     "transverse",
@@ -858,7 +871,11 @@
      "longitudanal",
      "longitidinal",
      "a longitudinal wave",
-     "Longitudinal."
+     "Longitudinal.",
+     "longitudinal not transverse",
+     "Longitudinal, not transverse.",
+     "a longitudinal wave, not a transverse wave",
+     "longditudinal"
     ],
     "wrong": [
      "transverse",
@@ -1003,19 +1020,19 @@
       "why": ""
      },
      {
-      "t": "Its particles vibrate up and down as it passes.",
+      "t": "Its vibrations run parallel to the wavefronts of the sound wave.",
+      "ok": false,
+      "why": "In sound the vibrations are along the direction the wave travels, which is at right angles to the wavefronts, not parallel to them."
+     },
+     {
+      "t": "Its vibrations carry the air particles along with the wave.",
+      "ok": false,
+      "why": "The air particles vibrate back and forth in about the same place. The wave carries energy, not the air."
+     },
+     {
+      "t": "Its particles vibrate up and down as the sound wave passes by.",
       "ok": false,
       "why": "In sound the air particles vibrate back and forth along the direction of travel, not up and down."
-     },
-     {
-      "t": "Its particles move along with the wave, away from the source.",
-      "ok": false,
-      "why": "The particles only vibrate about fixed positions. The wave carries energy, not the air."
-     },
-     {
-      "t": "Its particles vibrate parallel to their own motion.",
-      "ok": false,
-      "why": "Compare the vibrations with the direction the wave travels, not with 'their motion'. Examiners don't credit that vague wording."
      }
     ]
    },
@@ -1029,6 +1046,11 @@
    "use": [
     "practice"
    ],
+   "not_with": [
+    "S22-04",
+    "S22-05",
+    "S22-07"
+   ],
    "source": "original"
   },
   {
@@ -1040,7 +1062,7 @@
    "stem": "What is the amplitude of a wave?",
    "options": [
     {
-     "t": "The greatest distance a point moves from its rest position",
+     "t": "The distance from the rest position to the top of a crest",
      "ok": true,
      "why": ""
     },
@@ -1156,8 +1178,8 @@
      "cw": "Amplitude is how far a point moves from its rest position, measured from the middle line to a crest."
     },
     {
-     "desc": "times how long one complete wave takes to pass a post",
-     "ask": "What is she measuring?",
+     "desc": "uses a stopwatch to find how long one complete wave takes to pass a post",
+     "ask": "What is she finding?",
      "k": "Time period",
      "a": "Frequency",
      "b": "Amplitude",
@@ -1206,14 +1228,14 @@
        "why": "That is the time period. Frequency counts waves: how many pass a point each second."
       },
       {
-       "t": "The number of waves passing a point each minute",
+       "t": "The number of metres a wave travels each second",
        "ok": false,
-       "why": "Frequency is waves per second (hertz), not per minute. Examiners report this slip."
+       "why": "That is the wave speed, in m/s. Frequency counts waves, not metres: how many pass a point each second."
       },
       {
-       "t": "The distance from one crest to the next crest",
+       "t": "The time taken for a wave to travel one metre",
        "ok": false,
-       "why": "That is the wavelength. Frequency counts how many waves pass a point each second."
+       "why": "That depends on the wave speed, not the frequency. Frequency counts how many waves pass a point each second."
       }
      ]
     },
@@ -1231,19 +1253,19 @@
        "why": "That is the frequency. The time period is a time: how long one complete wave takes to pass a point."
       },
       {
-       "t": "The number of waves passing a point each minute",
+       "t": "The number of metres a wave travels each second",
        "ok": false,
-       "why": "That is a count of waves, not a time. The time period is how long one complete wave takes to pass a point."
+       "why": "That is the wave speed, a distance each second. The time period is how long one complete wave takes to pass a point."
       },
       {
-       "t": "The distance from one crest to the next crest",
+       "t": "The time taken for a wave to travel one metre",
        "ok": false,
-       "why": "That is the wavelength, a distance. The time period is a time: how long one wave takes to pass a point."
+       "why": "That depends on the wave speed. The time period is how long one complete wave takes to pass a point."
       }
      ]
     }
    ],
-   "feedback": "Frequency is the number of waves passing a point each second (Hz). The time period is the time for one complete wave to pass a point (s). They are linked by f = 1 ÷ T.",
+   "feedback": "Frequency is the number of waves passing a point each second (Hz). The time period is the time for one complete wave to pass a point (s). They are linked by f = 1 ÷ T. Wave speed is the distance a wave travels each second (m/s).",
    "key_terms": [
     "frequency",
     "time period",
@@ -1433,7 +1455,9 @@
     "trough": "The lines are drawn along the crests. Each one is a wavefront."
    },
    "not_with": [
-    "S22-12"
+    "S22-12",
+    "S22-19",
+    "S22-64"
    ],
    "accept_if": [
     [
@@ -3168,94 +3192,94 @@
     },
     {
      "T": 6,
-     "xm": 15,
-     "xs": 3,
+     "xm": 20,
+     "xs": 2,
      "ym": 5,
      "ys": 1,
-     "tmax": 3,
+     "tmax": 2,
      "answer": 6,
      "x0": 0.0,
      "y0": 3.0,
-     "x1": 0.375,
-     "y1": 3.3827,
-     "x2": 0.75,
-     "y2": 3.7071,
-     "x3": 1.125,
-     "y3": 3.9239,
-     "x4": 1.5,
-     "y4": 4.0,
-     "x5": 1.875,
-     "y5": 3.9239,
-     "x6": 2.25,
-     "y6": 3.7071,
-     "x7": 2.625,
-     "y7": 3.3827,
-     "x8": 3.0,
-     "y8": 3.0,
-     "x9": 3.375,
-     "y9": 2.6173,
-     "x10": 3.75,
-     "y10": 2.2929,
-     "x11": 4.125,
-     "y11": 2.0761,
-     "x12": 4.5,
-     "y12": 2.0,
-     "x13": 4.875,
-     "y13": 2.0761,
-     "x14": 5.25,
-     "y14": 2.2929,
-     "x15": 5.625,
-     "y15": 2.6173,
-     "x16": 6.0,
-     "y16": 3.0,
-     "x17": 6.375,
-     "y17": 3.3827,
-     "x18": 6.75,
-     "y18": 3.7071,
-     "x19": 7.125,
-     "y19": 3.9239,
-     "x20": 7.5,
-     "y20": 4.0,
-     "x21": 7.875,
-     "y21": 3.9239,
-     "x22": 8.25,
-     "y22": 3.7071,
-     "x23": 8.625,
-     "y23": 3.3827,
-     "x24": 9.0,
+     "x1": 0.5,
+     "y1": 3.5,
+     "x2": 1.0,
+     "y2": 3.866,
+     "x3": 1.5,
+     "y3": 4.0,
+     "x4": 2.0,
+     "y4": 3.866,
+     "x5": 2.5,
+     "y5": 3.5,
+     "x6": 3.0,
+     "y6": 3.0,
+     "x7": 3.5,
+     "y7": 2.5,
+     "x8": 4.0,
+     "y8": 2.134,
+     "x9": 4.5,
+     "y9": 2.0,
+     "x10": 5.0,
+     "y10": 2.134,
+     "x11": 5.5,
+     "y11": 2.5,
+     "x12": 6.0,
+     "y12": 3.0,
+     "x13": 6.5,
+     "y13": 3.5,
+     "x14": 7.0,
+     "y14": 3.866,
+     "x15": 7.5,
+     "y15": 4.0,
+     "x16": 8.0,
+     "y16": 3.866,
+     "x17": 8.5,
+     "y17": 3.5,
+     "x18": 9.0,
+     "y18": 3.0,
+     "x19": 9.5,
+     "y19": 2.5,
+     "x20": 10.0,
+     "y20": 2.134,
+     "x21": 10.5,
+     "y21": 2.0,
+     "x22": 11.0,
+     "y22": 2.134,
+     "x23": 11.5,
+     "y23": 2.5,
+     "x24": 12.0,
      "y24": 3.0,
-     "x25": 9.375,
-     "y25": 2.6173,
-     "x26": 9.75,
-     "y26": 2.2929,
-     "x27": 10.125,
-     "y27": 2.0761,
-     "x28": 10.5,
-     "y28": 2.0,
-     "x29": 10.875,
-     "y29": 2.0761,
-     "x30": 11.25,
-     "y30": 2.2929,
-     "x31": 11.625,
-     "y31": 2.6173,
-     "x32": 12.0,
-     "y32": 3.0,
-     "x33": 12.375,
-     "y33": 3.3827,
-     "x34": 12.75,
-     "y34": 3.7071,
-     "x35": 13.125,
-     "y35": 3.9239,
-     "x36": 13.5,
-     "y36": 4.0,
-     "x37": 13.875,
-     "y37": 3.9239,
-     "x38": 14.25,
-     "y38": 3.7071,
-     "x39": 14.625,
-     "y39": 3.3827,
-     "x40": 15.0,
-     "y40": 3.0
+     "x25": 12.5,
+     "y25": 3.5,
+     "x26": 13.0,
+     "y26": 3.866,
+     "x27": 13.5,
+     "y27": 4.0,
+     "x28": 14.0,
+     "y28": 3.866,
+     "x29": 14.5,
+     "y29": 3.5,
+     "x30": 15.0,
+     "y30": 3.0,
+     "x31": 15.5,
+     "y31": 2.5,
+     "x32": 16.0,
+     "y32": 2.134,
+     "x33": 16.5,
+     "y33": 2.0,
+     "x34": 17.0,
+     "y34": 2.134,
+     "x35": 17.5,
+     "y35": 2.5,
+     "x36": 18.0,
+     "y36": 3.0,
+     "x37": 18.5,
+     "y37": 3.5,
+     "x38": 19.0,
+     "y38": 3.866,
+     "x39": 19.5,
+     "y39": 4.0,
+     "x40": 20.0,
+     "y40": 3.866
     },
     {
      "T": 8,
@@ -3441,185 +3465,185 @@
     },
     {
      "T": 5,
-     "xm": 12.5,
-     "xs": 2.5,
+     "xm": 20,
+     "xs": 2,
      "ym": 3,
      "ys": 0.5,
-     "tmax": 2.5,
+     "tmax": 2,
      "answer": 5,
      "x0": 0.0,
      "y0": 2.0,
-     "x1": 0.3125,
-     "y1": 2.2296,
-     "x2": 0.625,
-     "y2": 2.4243,
-     "x3": 0.9375,
-     "y3": 2.5543,
-     "x4": 1.25,
-     "y4": 2.6,
-     "x5": 1.5625,
-     "y5": 2.5543,
-     "x6": 1.875,
-     "y6": 2.4243,
-     "x7": 2.1875,
-     "y7": 2.2296,
-     "x8": 2.5,
-     "y8": 2.0,
-     "x9": 2.8125,
-     "y9": 1.7704,
-     "x10": 3.125,
-     "y10": 1.5757,
-     "x11": 3.4375,
-     "y11": 1.4457,
-     "x12": 3.75,
-     "y12": 1.4,
-     "x13": 4.0625,
-     "y13": 1.4457,
-     "x14": 4.375,
-     "y14": 1.5757,
-     "x15": 4.6875,
-     "y15": 1.7704,
-     "x16": 5.0,
-     "y16": 2.0,
-     "x17": 5.3125,
-     "y17": 2.2296,
-     "x18": 5.625,
-     "y18": 2.4243,
-     "x19": 5.9375,
-     "y19": 2.5543,
-     "x20": 6.25,
-     "y20": 2.6,
-     "x21": 6.5625,
-     "y21": 2.5543,
-     "x22": 6.875,
-     "y22": 2.4243,
-     "x23": 7.1875,
-     "y23": 2.2296,
-     "x24": 7.5,
-     "y24": 2.0,
-     "x25": 7.8125,
-     "y25": 1.7704,
-     "x26": 8.125,
-     "y26": 1.5757,
-     "x27": 8.4375,
-     "y27": 1.4457,
-     "x28": 8.75,
-     "y28": 1.4,
-     "x29": 9.0625,
-     "y29": 1.4457,
-     "x30": 9.375,
-     "y30": 1.5757,
-     "x31": 9.6875,
-     "y31": 1.7704,
-     "x32": 10.0,
-     "y32": 2.0,
-     "x33": 10.3125,
-     "y33": 2.2296,
-     "x34": 10.625,
-     "y34": 2.4243,
-     "x35": 10.9375,
-     "y35": 2.5543,
-     "x36": 11.25,
-     "y36": 2.6,
-     "x37": 11.5625,
-     "y37": 2.5543,
-     "x38": 11.875,
-     "y38": 2.4243,
-     "x39": 12.1875,
-     "y39": 2.2296,
-     "x40": 12.5,
+     "x1": 0.5,
+     "y1": 2.3527,
+     "x2": 1.0,
+     "y2": 2.5706,
+     "x3": 1.5,
+     "y3": 2.5706,
+     "x4": 2.0,
+     "y4": 2.3527,
+     "x5": 2.5,
+     "y5": 2.0,
+     "x6": 3.0,
+     "y6": 1.6473,
+     "x7": 3.5,
+     "y7": 1.4294,
+     "x8": 4.0,
+     "y8": 1.4294,
+     "x9": 4.5,
+     "y9": 1.6473,
+     "x10": 5.0,
+     "y10": 2.0,
+     "x11": 5.5,
+     "y11": 2.3527,
+     "x12": 6.0,
+     "y12": 2.5706,
+     "x13": 6.5,
+     "y13": 2.5706,
+     "x14": 7.0,
+     "y14": 2.3527,
+     "x15": 7.5,
+     "y15": 2.0,
+     "x16": 8.0,
+     "y16": 1.6473,
+     "x17": 8.5,
+     "y17": 1.4294,
+     "x18": 9.0,
+     "y18": 1.4294,
+     "x19": 9.5,
+     "y19": 1.6473,
+     "x20": 10.0,
+     "y20": 2.0,
+     "x21": 10.5,
+     "y21": 2.3527,
+     "x22": 11.0,
+     "y22": 2.5706,
+     "x23": 11.5,
+     "y23": 2.5706,
+     "x24": 12.0,
+     "y24": 2.3527,
+     "x25": 12.5,
+     "y25": 2.0,
+     "x26": 13.0,
+     "y26": 1.6473,
+     "x27": 13.5,
+     "y27": 1.4294,
+     "x28": 14.0,
+     "y28": 1.4294,
+     "x29": 14.5,
+     "y29": 1.6473,
+     "x30": 15.0,
+     "y30": 2.0,
+     "x31": 15.5,
+     "y31": 2.3527,
+     "x32": 16.0,
+     "y32": 2.5706,
+     "x33": 16.5,
+     "y33": 2.5706,
+     "x34": 17.0,
+     "y34": 2.3527,
+     "x35": 17.5,
+     "y35": 2.0,
+     "x36": 18.0,
+     "y36": 1.6473,
+     "x37": 18.5,
+     "y37": 1.4294,
+     "x38": 19.0,
+     "y38": 1.4294,
+     "x39": 19.5,
+     "y39": 1.6473,
+     "x40": 20.0,
      "y40": 2.0
     },
     {
      "T": 3,
-     "xm": 7.5,
-     "xs": 1.5,
+     "xm": 8,
+     "xs": 1,
      "ym": 2.5,
      "ys": 0.5,
-     "tmax": 1.5,
+     "tmax": 1,
      "answer": 3,
      "x0": 0.0,
      "y0": 1.5,
-     "x1": 0.1875,
-     "y1": 1.6913,
-     "x2": 0.375,
-     "y2": 1.8536,
-     "x3": 0.5625,
-     "y3": 1.9619,
-     "x4": 0.75,
-     "y4": 2.0,
-     "x5": 0.9375,
-     "y5": 1.9619,
-     "x6": 1.125,
-     "y6": 1.8536,
-     "x7": 1.3125,
-     "y7": 1.6913,
-     "x8": 1.5,
-     "y8": 1.5,
-     "x9": 1.6875,
-     "y9": 1.3087,
-     "x10": 1.875,
-     "y10": 1.1464,
-     "x11": 2.0625,
-     "y11": 1.0381,
-     "x12": 2.25,
-     "y12": 1.0,
-     "x13": 2.4375,
-     "y13": 1.0381,
-     "x14": 2.625,
-     "y14": 1.1464,
-     "x15": 2.8125,
-     "y15": 1.3087,
-     "x16": 3.0,
-     "y16": 1.5,
-     "x17": 3.1875,
-     "y17": 1.6913,
-     "x18": 3.375,
-     "y18": 1.8536,
-     "x19": 3.5625,
-     "y19": 1.9619,
-     "x20": 3.75,
-     "y20": 2.0,
-     "x21": 3.9375,
-     "y21": 1.9619,
-     "x22": 4.125,
-     "y22": 1.8536,
-     "x23": 4.3125,
-     "y23": 1.6913,
-     "x24": 4.5,
-     "y24": 1.5,
-     "x25": 4.6875,
-     "y25": 1.3087,
-     "x26": 4.875,
-     "y26": 1.1464,
-     "x27": 5.0625,
-     "y27": 1.0381,
-     "x28": 5.25,
-     "y28": 1.0,
-     "x29": 5.4375,
-     "y29": 1.0381,
-     "x30": 5.625,
-     "y30": 1.1464,
-     "x31": 5.8125,
-     "y31": 1.3087,
-     "x32": 6.0,
-     "y32": 1.5,
-     "x33": 6.1875,
-     "y33": 1.6913,
-     "x34": 6.375,
-     "y34": 1.8536,
-     "x35": 6.5625,
-     "y35": 1.9619,
-     "x36": 6.75,
-     "y36": 2.0,
-     "x37": 6.9375,
-     "y37": 1.9619,
-     "x38": 7.125,
-     "y38": 1.8536,
-     "x39": 7.3125,
-     "y39": 1.6913,
-     "x40": 7.5,
-     "y40": 1.5
+     "x1": 0.2,
+     "y1": 1.7034,
+     "x2": 0.4,
+     "y2": 1.8716,
+     "x3": 0.6,
+     "y3": 1.9755,
+     "x4": 0.8,
+     "y4": 1.9973,
+     "x5": 1.0,
+     "y5": 1.933,
+     "x6": 1.2,
+     "y6": 1.7939,
+     "x7": 1.4,
+     "y7": 1.604,
+     "x8": 1.6,
+     "y8": 1.396,
+     "x9": 1.8,
+     "y9": 1.2061,
+     "x10": 2.0,
+     "y10": 1.067,
+     "x11": 2.2,
+     "y11": 1.0027,
+     "x12": 2.4,
+     "y12": 1.0245,
+     "x13": 2.6,
+     "y13": 1.1284,
+     "x14": 2.8,
+     "y14": 1.2966,
+     "x15": 3.0,
+     "y15": 1.5,
+     "x16": 3.2,
+     "y16": 1.7034,
+     "x17": 3.4,
+     "y17": 1.8716,
+     "x18": 3.6,
+     "y18": 1.9755,
+     "x19": 3.8,
+     "y19": 1.9973,
+     "x20": 4.0,
+     "y20": 1.933,
+     "x21": 4.2,
+     "y21": 1.7939,
+     "x22": 4.4,
+     "y22": 1.604,
+     "x23": 4.6,
+     "y23": 1.396,
+     "x24": 4.8,
+     "y24": 1.2061,
+     "x25": 5.0,
+     "y25": 1.067,
+     "x26": 5.2,
+     "y26": 1.0027,
+     "x27": 5.4,
+     "y27": 1.0245,
+     "x28": 5.6,
+     "y28": 1.1284,
+     "x29": 5.8,
+     "y29": 1.2966,
+     "x30": 6.0,
+     "y30": 1.5,
+     "x31": 6.2,
+     "y31": 1.7034,
+     "x32": 6.4,
+     "y32": 1.8716,
+     "x33": 6.6,
+     "y33": 1.9755,
+     "x34": 6.8,
+     "y34": 1.9973,
+     "x35": 7.0,
+     "y35": 1.933,
+     "x36": 7.2,
+     "y36": 1.7939,
+     "x37": 7.4,
+     "y37": 1.604,
+     "x38": 7.6,
+     "y38": 1.396,
+     "x39": 7.8,
+     "y39": 1.2061,
+     "x40": 8.0,
+     "y40": 1.067
     }
    ],
    "feedback": "The time period is the time for one complete wave: from one crest to the next crest on a time graph (or trough to trough). Read the time of each crest and subtract; the time of the second crest on its own is not the period.",
@@ -3830,7 +3854,7 @@
    "spec": "P3.3",
    "type": "numeric",
    "level": 2,
-   "stem": "A diagram shows {n} straight wavefronts on the sea, evenly spaced. The first wavefront is {d} {u} from the last one. What is the wavelength?",
+   "stem": "Seen from above, {where} show {n} straight wavefronts, evenly spaced. The first wavefront is {d} {u} from the last one. What is the wavelength?",
    "unit": {
     "show": "{u}"
    },
@@ -3839,36 +3863,42 @@
      "n": 5,
      "d": 12,
      "u": "cm",
+     "where": "ripples in a tank",
      "answer": 3
     },
     {
      "n": 6,
      "d": 10,
      "u": "cm",
+     "where": "ripples in a tank",
      "answer": 2
     },
     {
      "n": 4,
      "d": 9,
      "u": "cm",
+     "where": "ripples in a tank",
      "answer": 3
     },
     {
      "n": 8,
      "d": 14,
      "u": "cm",
+     "where": "ripples in a tank",
      "answer": 2
     },
     {
      "n": 5,
-     "d": 6,
+     "d": 24,
      "u": "m",
-     "answer": 1.5
+     "where": "waves on the sea",
+     "answer": 6
     },
     {
      "n": 11,
      "d": 25,
      "u": "cm",
+     "where": "ripples in a tank",
      "answer": 2.5
     }
    ],
@@ -3886,7 +3916,8 @@
     ]
    },
    "not_with": [
-    "S22-64"
+    "S22-64",
+    "S22-15"
    ],
    "use": [
     "check",
@@ -3951,7 +3982,8 @@
     ]
    },
    "not_with": [
-    "S22-61"
+    "S22-61",
+    "S22-23"
    ],
    "use": [
     "check",
@@ -4113,14 +4145,14 @@
       "why": "The amplitude is the full height of a crest above the rest position, 0.30 m. It is not halved."
      },
      {
-      "t": "So the wavelength of the wave is 0.30 m.",
+      "t": "So the amplitude of the wave is 0.60 m above the trough.",
       "ok": false,
-      "why": "The wavelength is crest to next crest along the water: 2.0 m, as line 2 says. 0.30 m is the amplitude."
+      "why": "0.60 m is the height of a crest above a trough: twice the amplitude. Amplitude is measured from the rest position: 0.30 m."
      },
      {
-      "t": "So the wavelength of the wave is 0.15 m.",
+      "t": "So the amplitude of the wave is 2.0 m.",
       "ok": false,
-      "why": "The wavelength is crest to next crest along the water: 2.0 m. The 0.30 m height is the amplitude."
+      "why": "2.0 m is the wavelength, a distance along the water. Amplitude is a height above the rest position: 0.30 m."
      }
     ]
    },
@@ -4131,7 +4163,9 @@
     "rest position"
    ],
    "not_with": [
-    "S22-11"
+    "S22-11",
+    "S22-20",
+    "S22-61"
    ],
    "use": [
     "check",
@@ -4166,14 +4200,14 @@
       "why": "Amplitude is less than the crest-to-trough height, not more: it is from the rest position to the crest, half of 0.8 m."
      },
      {
-      "t": "So the wavelength is 0.4 m.",
+      "t": "So the amplitude is 0.2 m.",
       "ok": false,
-      "why": "Wavelength is measured along the wave, from crest to next crest. A height gives the amplitude."
+      "why": "That halves 0.8 m twice. The rest position is halfway between crest and trough, so halve it once: 0.4 m."
      },
      {
-      "t": "So the wavelength is 1.6 m.",
+      "t": "So the amplitude is 0.8 m above the rest position.",
       "ok": false,
-      "why": "Wavelength is measured along the wave, from crest to next crest. A height gives the amplitude."
+      "why": "The crest is only half of 0.8 m above the rest position: 0.4 m. 0.8 m is the crest-to-trough height."
      }
     ]
    },
@@ -4186,6 +4220,10 @@
    ],
    "use": [
     "practice"
+   ],
+   "not_with": [
+    "S22-20",
+    "S22-23"
    ],
    "source": "original"
   },
@@ -4308,12 +4346,12 @@
     {
      "t": "Matter",
      "ok": false,
-     "why": "Waves don't carry matter. The particles of the material only vibrate about fixed positions."
+     "why": "Waves don't carry matter. The particles of the material vibrate, but stay in about the same place."
     },
     {
-     "t": "Mass",
+     "t": "Water",
      "ok": false,
-     "why": "Waves don't carry mass along. The particles only vibrate about fixed positions."
+     "why": "Water waves don't carry the water along: it rises and falls in about the same place as each wave passes."
     },
     {
      "t": "Electric charge",
@@ -4363,6 +4401,7 @@
    "reject": [
     "energy",
     "information",
+    "energy and information",
     "sound",
     "light",
     "heat",
@@ -4373,7 +4412,6 @@
     "data",
     "vibrations",
     "speed",
-    "water",
     "air"
    ],
    "tests": {
@@ -4387,18 +4425,23 @@
      "matter (particles)",
      "they do not transfer matter",
      "mattter",
+     "mater",
      "the material it travels through",
-     "they don't transfer any matter"
+     "they don't transfer any matter",
+     "they dont transfer matter, only energy",
+     "matter, they only transfer energy"
     ],
     "wrong": [
      "energy",
      "information",
      "nothing",
      "sound",
-     "signals"
+     "signals",
+     "water",
+     "energy and information"
     ]
    },
-   "feedback": "Waves transfer energy and information without transferring matter. The particles of the material vibrate about fixed positions and pass the energy on.",
+   "feedback": "Waves transfer energy and information without transferring matter. The particles of the material vibrate in about the same place and pass the energy on.",
    "key_terms": [
     "energy",
     "information",
@@ -4417,7 +4460,7 @@
     "data": "Data is information, which waves do transfer. What they don't transfer is matter.",
     "vibrations": "Waves pass vibrations along, but the particles stay in about the same place. What waves don't transfer is matter.",
     "speed": "That's not the answer here: waves transfer energy and information, but not matter.",
-    "water": "Water is one example. Give the general answer for all waves: matter.",
+    "energy and information": "Waves do transfer both of those, as the question says. What they don't transfer is matter.",
     "air": "Air is one example. Give the general answer for all waves: matter."
    },
    "not_with": [
@@ -4449,10 +4492,6 @@
      "atoms"
     ]
    ],
-   "reject_words": [
-    "energy",
-    "information"
-   ],
    "use": [
     "check",
     "fix"
@@ -4477,12 +4516,12 @@
      {
       "t": "Yes",
       "ok": false,
-      "why": "The air particles only vibrate about fixed positions. The sound wave carries energy across the room, not the air."
+      "why": "Each air particle only vibrates back and forth in about the same place. The sound wave carries energy across the room, not the air."
      },
      {
       "t": "Only some of it",
       "ok": false,
-      "why": "None of the air travels across the room with the sound. Each particle vibrates about its own position."
+      "why": "None of the air travels across the room with the sound. Each particle vibrates back and forth in about the same place."
      }
     ]
    },
@@ -4490,7 +4529,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The air particles vibrate about fixed positions and pass the energy on.",
+      "t": "Each air particle vibrates and passes the energy on.",
       "ok": true,
       "why": "",
       "sup": "No"
@@ -4502,7 +4541,7 @@
       "sup": "Yes"
      },
      {
-      "t": "Sound is longitudinal, so its particles move along with the wave.",
+      "t": "Sound is longitudinal, so its particles travel with the energy.",
       "ok": false,
       "why": "In a longitudinal wave the particles vibrate back and forth along the direction of travel, but they don't travel with the wave.",
       "sup": "Yes"
@@ -4510,12 +4549,12 @@
      {
       "t": "Some air particles are carried along and some stay behind.",
       "ok": false,
-      "why": "No air is carried along. Every particle vibrates about its own position and passes the energy on.",
+      "why": "No air is carried along. Every particle vibrates in about the same place and passes the energy on.",
       "sup": "Only some of it"
      }
     ]
    },
-   "feedback": "A sound wave transfers energy (and information) without transferring matter. Each air particle vibrates about a fixed position and passes the vibration on to the next.",
+   "feedback": "A sound wave transfers energy (and information) without transferring matter. Each air particle vibrates back and forth in about the same place and passes the vibration on to the next.",
    "key_terms": [
     "energy",
     "matter",
@@ -4556,7 +4595,7 @@
      {
       "t": "These air particles travel and pass the vibration on to the particles next to them.",
       "ok": false,
-      "why": "The particles don't travel across the room. Each one vibrates about its own position."
+      "why": "The particles don't travel across the room. Each one vibrates back and forth in about the same place."
      },
      {
       "t": "These air particles vibrate and carry the vibration across the room to my ear.",
@@ -4570,7 +4609,7 @@
      }
     ]
    },
-   "feedback": "Each air particle vibrates about a fixed position and passes the vibration on to its neighbours. The sound wave transfers energy to your ear; the air itself doesn't cross the room.",
+   "feedback": "Each air particle vibrates back and forth in about the same place and passes the vibration on to its neighbours. The sound wave transfers energy to your ear; the air itself doesn't cross the room.",
    "key_terms": [
     "energy",
     "matter",
@@ -4591,40 +4630,40 @@
    "spec": "P3.4",
    "type": "spot",
    "level": 1,
-   "stem": "Spot the error. A student watches a floating ball as waves travel across the sea towards a beach.",
+   "stem": "Spot the error. A student watches a floating ball far out at sea as waves pass.",
    "lines": [
-    "A wave travels across the sea towards the beach.",
+    "A wave travels across the open sea.",
     "The floating ball bobs up and down as the wave passes.",
     "The ball stays in about the same place.",
-    "So the wave carries the water to the beach."
+    "So the wave carries the water across the sea."
    ],
    "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So the wave carries energy to the beach.",
+      "t": "So the wave carries energy across the sea.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So the wave carries the ball to the beach.",
+      "t": "So the wave carries the ball across the sea.",
       "ok": false,
-      "why": "Line 3 says the ball stays in about the same place. The wave carries energy, not the ball or the water."
+      "why": "Line 3 says the ball stays in about the same place. The wave carries energy, not the ball."
      },
      {
-      "t": "So the wave carries water and energy to the beach.",
+      "t": "So the wave carries energy and water across the sea.",
       "ok": false,
-      "why": "The water bobs up and down in about the same place, like the ball. Only the energy is carried to the beach."
+      "why": "The water bobs up and down in about the same place, like the ball. Only the energy travels across the sea."
      },
      {
-      "t": "So the wave carries nothing to the beach.",
+      "t": "So the wave carries the ball and water across the sea.",
       "ok": false,
-      "why": "The wave does carry something: energy (enough to move sand and pebbles)."
+      "why": "Line 3 says the ball stays in about the same place, and so does the water around it. The wave carries energy, not matter."
      }
     ]
    },
-   "feedback": "Waves transfer energy without transferring matter. The ball and the water bob up and down in about the same place while the energy travels to the beach.",
+   "feedback": "Waves transfer energy without transferring matter. The ball and the water bob up and down in about the same place while the energy travels on across the sea.",
    "key_terms": [
     "energy",
     "matter"
@@ -5698,43 +5737,43 @@
    "variants": [
     {
      "chg": "doubled",
-     "k": "It halves",
-     "a": "It doubles",
-     "b": "It stays the same",
-     "c": "It is divided by 4",
+     "k": "It is divided by 2",
+     "a": "It is multiplied by 2",
+     "b": "It is divided by 4",
+     "c": "It is multiplied by 4",
      "aw": "With the speed fixed, a higher frequency means a shorter wavelength, not a longer one.",
-     "bw": "v = f × λ and v stays the same, so if f changes, λ must change the other way.",
-     "cw": "Dividing by 4 would need the frequency to be multiplied by 4."
+     "bw": "f × λ must stay the same, so λ changes by the same factor as f, not by its square: it is divided by 2.",
+     "cw": "Two slips: λ changes the opposite way to f, and by the same factor, not its square. It is divided by 2."
     },
     {
      "chg": "halved",
-     "k": "It doubles",
-     "a": "It halves",
-     "b": "It stays the same",
-     "c": "It is multiplied by 4",
-     "aw": "Halving would need the frequency to double.",
-     "bw": "v = f × λ and v stays the same, so if f changes, λ must change the other way.",
-     "cw": "Multiplying by 4 would need the frequency to be divided by 4."
+     "k": "It is multiplied by 2",
+     "a": "It is divided by 2",
+     "b": "It is multiplied by 4",
+     "c": "It is divided by 4",
+     "aw": "With the speed fixed, a lower frequency means a longer wavelength, not a shorter one.",
+     "bw": "f × λ must stay the same, so λ changes by the same factor as f, not by its square: it is multiplied by 2.",
+     "cw": "Two slips: λ changes the opposite way to f, and by the same factor, not its square. It is multiplied by 2."
     },
     {
      "chg": "made 3 times bigger",
      "k": "It is divided by 3",
      "a": "It is multiplied by 3",
-     "b": "It stays the same",
+     "b": "It is divided by 9",
      "c": "It is multiplied by 9",
      "aw": "With the speed fixed, a higher frequency means a shorter wavelength, not a longer one.",
-     "bw": "v = f × λ and v stays the same, so if f changes, λ must change the other way.",
-     "cw": "f × λ must stay the same, so λ changes by the same factor as f, the other way: it is divided by 3."
+     "bw": "f × λ must stay the same, so λ changes by the same factor as f, not by its square: it is divided by 3.",
+     "cw": "Two slips: λ changes the opposite way to f, and by the same factor, not its square. It is divided by 3."
     },
     {
      "chg": "made 4 times bigger",
      "k": "It is divided by 4",
      "a": "It is multiplied by 4",
-     "b": "It stays the same",
-     "c": "It halves",
-     "aw": "Multiplying by 4 would need the frequency to be divided by 4.",
-     "bw": "v = f × λ and v stays the same, so if f changes, λ must change the other way.",
-     "cw": "Halving would need the frequency to double."
+     "b": "It is divided by 16",
+     "c": "It is multiplied by 16",
+     "aw": "With the speed fixed, a higher frequency means a shorter wavelength, not a longer one.",
+     "bw": "f × λ must stay the same, so λ changes by the same factor as f, not by its square: it is divided by 4.",
+     "cw": "Two slips: λ changes the opposite way to f, and by the same factor, not its square. It is divided by 4."
     }
    ],
    "use": [
@@ -5774,27 +5813,27 @@
     "q": "Why?",
     "options": [
      {
-      "t": "v = f × λ: v falls and f is fixed, so λ falls.",
+      "t": "λ = v ÷ f, and v falls while f stays the same.",
       "ok": true,
       "why": "",
       "sup": "It decreases"
      },
      {
-      "t": "Glass is denser than air, so the light is squashed.",
+      "t": "Glass is denser, so the light waves are squashed.",
       "ok": false,
-      "why": "'Denser' on its own doesn't explain it, and examiners report answers like this scoring nothing. The reason is v = f × λ: the speed falls and f is fixed, so λ falls.",
+      "why": "'Denser' on its own doesn't explain it, and examiners report answers like this scoring nothing. The reason is λ = v ÷ f: the speed falls and f stays the same, so λ falls.",
       "sup": "It decreases"
      },
      {
-      "t": "v = f × λ: v falls, so f falls and λ is fixed.",
+      "t": "λ = v ÷ f, but f stays the same, so λ does too.",
       "ok": false,
-      "why": "The frequency is set by the source and doesn't change at the boundary, as the question says.",
+      "why": "λ = v ÷ f depends on v as well as f. f stays the same, but v falls, so λ falls.",
       "sup": "It stays the same"
      },
      {
-      "t": "The light loses energy in the glass, so λ grows.",
+      "t": "λ = f ÷ v, so a slower wave has a longer λ.",
       "ok": false,
-      "why": "The wavelength depends on the speed and the frequency: λ = v ÷ f. The speed falls, so λ falls.",
+      "why": "That turns λ = v ÷ f upside down. From v = f × λ, λ = v ÷ f: a slower wave with the same f has a shorter λ.",
       "sup": "It increases"
      }
     ]
@@ -5806,7 +5845,8 @@
     "frequency"
    ],
    "not_with": [
-    "S23-64"
+    "S23-64",
+    "S23-23"
    ],
    "use": [
     "check",
@@ -5892,17 +5932,17 @@
      {
       "t": "λ = v × f",
       "ok": false,
-      "why": "v = f × λ, so λ = v ÷ f, not v × f. If unsure, substitute first: 1.8 = 0.6 × λ."
+      "why": "v = f × λ, so divide both sides by f: λ = v ÷ f, not v × f. If unsure, substitute first: 1.8 = 0.6 × λ."
      },
      {
-      "t": "v = f ÷ λ",
+      "t": "λ = 1 ÷ f",
       "ok": false,
-      "why": "v = f × λ, not f ÷ λ, and this line has to give the wavelength: λ = v ÷ f."
+      "why": "That mixes up the wavelength with the time period, T = 1 ÷ f. From v = f × λ, divide both sides by f: λ = v ÷ f."
      },
      {
-      "t": "f = λ ÷ v",
+      "t": "λ = 1 ÷ (v × f)",
       "ok": false,
-      "why": "That turns f = v ÷ λ upside down, and this line has to give the wavelength: λ = v ÷ f."
+      "why": "That mixes in T = 1 ÷ f. From v = f × λ, divide both sides by f: λ = v ÷ f. If unsure, substitute first: 1.8 = 0.6 × λ."
      }
     ]
    },
@@ -5955,7 +5995,7 @@
      {
       "t": "= 6 × 40",
       "ok": false,
-      "why": "To go from cm to m, divide by 100: 4 cm = 0.04 m."
+      "why": "That multiplies 4 by 10. To go from cm to m, divide by 100: 4 cm = 0.04 m."
      }
     ]
    },
@@ -5984,39 +6024,40 @@
     "Light travels from air into glass.",
     "Its speed falls.",
     "Its frequency stays the same.",
-    "So its wavelength increases."
+    "So its wavelength increases and its time period stays the same."
    ],
    "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So its wavelength decreases.",
+      "t": "So its wavelength decreases and its time period stays the same.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So its wavelength stays the same.",
+      "t": "So its wavelength decreases and its time period decreases.",
       "ok": false,
-      "why": "v = f × λ. With v falling and f fixed, λ must fall too."
+      "why": "The wavelength part is right. But T = 1 ÷ f and the frequency stays the same, so the time period stays the same too."
      },
      {
-      "t": "So its frequency decreases.",
+      "t": "So its wavelength stays the same and its time period stays the same.",
       "ok": false,
-      "why": "Line 3 says the frequency stays the same, which is right. It is the wavelength that falls."
+      "why": "The time period part is right, but v = f × λ: with v falling and f fixed, λ must fall too."
      },
      {
-      "t": "So its frequency increases.",
+      "t": "So its wavelength stays the same and its time period decreases.",
       "ok": false,
-      "why": "The frequency stays the same at the boundary. It is the wavelength that falls."
+      "why": "Both parts are wrong: λ = v ÷ f falls as v falls, and T = 1 ÷ f stays the same because f does."
      }
     ]
    },
-   "feedback": "v = f × λ. The frequency stays the same, so when the speed falls the wavelength falls in proportion.",
+   "feedback": "v = f × λ. The frequency stays the same, so when the speed falls the wavelength falls in proportion. T = 1 ÷ f, so the time period stays the same as well.",
    "key_terms": [
     "wavelength",
     "wave speed",
-    "frequency"
+    "frequency",
+    "time period"
    ],
    "use": [
     "practice"
@@ -7552,27 +7593,27 @@
     "q": "Why?",
     "options": [
      {
-      "t": "T = 1 ÷ f, so a lower f gives a longer T.",
+      "t": "Wave A has the lower frequency, and T = 1 ÷ f.",
       "ok": true,
       "why": "",
       "sup": "Wave A"
      },
      {
-      "t": "Its waves are further apart, so they take longer to arrive.",
+      "t": "Wave A has the lower frequency, so it travels more slowly.",
       "ok": false,
-      "why": "The wavelengths aren't given. The period follows from the frequency alone: T = 1 ÷ f.",
+      "why": "The speed isn't what sets the period. The period follows from the frequency alone: T = 1 ÷ f.",
       "sup": "Wave A"
      },
      {
-      "t": "It has the higher frequency, so it vibrates for longer.",
+      "t": "Wave B has the higher frequency, so it vibrates for longer.",
       "ok": false,
-      "why": "A higher frequency means more waves each second, so each one is shorter: T = 1 ÷ f.",
+      "why": "A higher frequency means more waves each second, so each one takes less time: T = 1 ÷ f gives 0.1 s for B.",
       "sup": "Wave B"
      },
      {
-      "t": "The time period depends only on the wave speed.",
+      "t": "Both waves travel at the same speed, and v = f × λ.",
       "ok": false,
-      "why": "The time period depends only on the frequency: T = 1 ÷ f.",
+      "why": "The speeds aren't given, and they don't matter here. The period depends only on the frequency: T = 1 ÷ f.",
       "sup": "They have the same time period"
      }
     ]
@@ -7614,7 +7655,7 @@
      {
       "t": "= 0.04 s",
       "ok": false,
-      "why": "1 ms = 0.001 s, so 4 ms = 4 × 0.001 = 0.004 s."
+      "why": "That divides by 100. Milli means a thousandth, so divide by 1000: 4 ms = 0.004 s."
      },
      {
       "t": "= 4000 s",
@@ -7624,7 +7665,7 @@
      {
       "t": "= 0.0004 s",
       "ok": false,
-      "why": "1 ms = 0.001 s, so 4 ms = 4 × 0.001 = 0.004 s."
+      "why": "That divides by 10 000. Milli means a thousandth, so divide by 1000: 4 ms = 0.004 s."
      }
     ]
    },
@@ -7652,7 +7693,7 @@
    "level": 2,
    "stem": "Spot the error. A float bobs up and down 15 times in 6 s as waves pass. A student works out the frequency and time period.",
    "lines": [
-    "Frequency = 6 ÷ 15",
+    "f = 6 ÷ 15",
     "= 0.4 Hz",
     "T = 1 ÷ f",
     "= 1 ÷ 0.4",
@@ -7663,24 +7704,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Frequency = 15 ÷ 6",
+      "t": "f = 15 ÷ 6",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Frequency = 15 × 6",
+      "t": "f = 15 × 6",
       "ok": false,
       "why": "Frequency is the number of waves each second: 15 waves ÷ 6 s, not ×."
      },
      {
-      "t": "Period = 15 ÷ 6",
+      "t": "T = 15 ÷ 6",
       "ok": false,
       "why": "15 ÷ 6 = 2.5 is the number of waves each second: that is the frequency, not the period."
      },
      {
-      "t": "Period = 15 × 6",
+      "t": "T = 15 × 6",
       "ok": false,
-      "why": "15 × 6 = 90 has no meaning here. Frequency = 15 ÷ 6 = 2.5 Hz, then T = 1 ÷ f = 0.4 s."
+      "why": "15 × 6 = 90 has no meaning here. f = 15 ÷ 6 = 2.5 Hz, then T = 1 ÷ f = 0.4 s."
      }
     ]
    },
@@ -8064,7 +8105,7 @@
    "star": "S23",
    "spec": "P3.7",
    "type": "numeric",
-   "level": 2,
+   "level": 1,
    "stem": "{q}",
    "unit": {
     "show": "{u}"
@@ -8182,7 +8223,7 @@
      "L": 6.000000000000001e-07,
      "F": 500000000000000.0,
      "answer": 500000000000000,
-     "q": "Orange light has a wavelength of 600 nm. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
+     "q": "Orange light has a wavelength of 600 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz"
     },
     {
@@ -8193,7 +8234,7 @@
      "L": 4.0000000000000003e-07,
      "F": 750000000000000.0,
      "answer": 750000000000000,
-     "q": "Violet light has a wavelength of 400 nm. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
+     "q": "Violet light has a wavelength of 400 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz"
     },
     {
@@ -8204,7 +8245,7 @@
      "L": 5.000000000000001e-07,
      "F": 600000000000000.0,
      "answer": 600000000000000,
-     "q": "Green light has a wavelength of 500 nm. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
+     "q": "Green light has a wavelength of 500 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz"
     },
     {
@@ -8215,7 +8256,7 @@
      "L": 7.5e-07,
      "F": 400000000000000.0,
      "answer": 400000000000000,
-     "q": "Red light has a wavelength of 750 nm. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
+     "q": "Red light has a wavelength of 750 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz"
     },
     {
@@ -8226,7 +8267,7 @@
      "L": 3.0000000000000004e-07,
      "F": 1000000000000000.0,
      "answer": 1000000000000000,
-     "q": "Ultraviolet radiation has a wavelength of 300 nm. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
+     "q": "Ultraviolet radiation has a wavelength of 300 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz"
     },
     {
@@ -8237,7 +8278,7 @@
      "L": 2.5000000000000004e-07,
      "F": 1200000000000000.0,
      "answer": 1200000000000000,
-     "q": "Ultraviolet radiation has a wavelength of 250 nm. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
+     "q": "Ultraviolet radiation has a wavelength of 250 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz"
     }
    ],
@@ -8531,13 +8572,13 @@
     {
      "band": 1,
      "v": 340,
-     "f": 4,
-     "fs": "4",
+     "f": 3.4,
+     "fs": "3.4",
      "fu": "kHz",
-     "F": 4000,
+     "F": 3400.0,
      "u": "m",
      "gw": "",
-     "answer": 0.085
+     "answer": 0.1
     },
     {
      "band": 1,
@@ -8961,8 +9002,8 @@
    "star": "S23",
    "spec": "P3.7",
    "type": "columns",
-   "level": 1,
-   "stem": "A student sees a firework explode and hears the bang about 2 s later. Choose one answer in each column.",
+   "level": 2,
+   "stem": "A student sees a firework explode and hears the bang 2.0 s later. Choose one answer in each column.",
    "columns": [
     {
      "q": "The speed of light in air is about",
@@ -8978,9 +9019,9 @@
        "why": "340 m/s is the speed of sound in air. Light is almost a million times faster: about 3 × 10⁸ m/s."
       },
       {
-       "t": "3 × 10⁴ m/s",
+       "t": "1.5 × 10³ m/s",
        "ok": false,
-       "why": "Light travels much faster than that: about 3 × 10⁸ m/s, the speed of all electromagnetic waves."
+       "why": "1.5 × 10³ m/s (1500 m/s) is about the speed of sound in water. Light travels far faster: about 3 × 10⁸ m/s, the speed of all electromagnetic waves."
       },
       {
        "t": "34 m/s",
@@ -9003,9 +9044,9 @@
        "why": "That is the speed of light. If sound were that fast, the bang would arrive with the flash."
       },
       {
-       "t": "3 × 10⁴ m/s",
+       "t": "1.5 × 10³ m/s",
        "ok": false,
-       "why": "Sound in air is much slower than that: about 340 m/s. At 3 × 10⁴ m/s the delay would be tiny."
+       "why": "1.5 × 10³ m/s (1500 m/s) is about the speed of sound in water. In air, sound is slower: about 340 m/s."
       },
       {
        "t": "34 m/s",
@@ -9013,9 +9054,34 @@
        "why": "Sound is about ten times faster than that: about 340 m/s."
       }
      ]
+    },
+    {
+     "q": "So the firework is about",
+     "options": [
+      {
+       "t": "680 m away",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "170 m away",
+       "ok": false,
+       "why": "That is 340 ÷ 2. Distance = speed × time: 340 × 2.0 = 680 m."
+      },
+      {
+       "t": "340 m away",
+       "ok": false,
+       "why": "That halves 340 × 2.0 as if it were an echo. The bang travels one way only: 340 × 2.0 = 680 m."
+      },
+      {
+       "t": "6 × 10⁸ m away",
+       "ok": false,
+       "why": "That uses the speed of light. The 2.0 s delay is the time the sound takes: 340 × 2.0 = 680 m."
+      }
+     ]
     }
    ],
-   "feedback": "Light (an electromagnetic wave) travels at about 3 × 10⁸ m/s; sound in air at about 340 m/s. The light from the firework arrives almost at once and the sound arrives later, so the flash is seen before the bang is heard.",
+   "feedback": "Light (an electromagnetic wave) travels at about 3 × 10⁸ m/s, so the flash arrives almost at once. Sound in air travels at about 340 m/s, so the bang takes 2.0 s: distance = 340 × 2.0 = 680 m.",
    "key_terms": [
     "speed of light",
     "speed of sound"
@@ -9044,16 +9110,22 @@
      "answer": 5e-06
     },
     {
-     "f": 500,
+     "f": 250,
      "fu": "kHz",
-     "F": 500000.0,
-     "answer": 2e-06
+     "F": 250000.0,
+     "answer": 4e-06
     },
     {
-     "f": 400,
+     "f": 625,
      "fu": "kHz",
-     "F": 400000.0,
-     "answer": 2.5e-06
+     "F": 625000.0,
+     "answer": 1.6e-06
+    },
+    {
+     "f": 800,
+     "fu": "kHz",
+     "F": 800000.0,
+     "answer": 1.25e-06
     },
     {
      "f": 1,
@@ -9062,19 +9134,13 @@
      "answer": 1e-06
     },
     {
-     "f": 2,
+     "f": 1.25,
      "fu": "MHz",
-     "F": 2000000.0,
-     "answer": 5e-07
-    },
-    {
-     "f": 250,
-     "fu": "kHz",
-     "F": 250000.0,
-     "answer": 4e-06
+     "F": 1250000.0,
+     "answer": 8e-07
     }
    ],
-   "feedback": "T = 1 ÷ f, with f in Hz: 1 kHz = 1000 Hz and 1 MHz = 1 000 000 Hz. For 500 kHz, T = 1 ÷ 500 000 = 2 × 10⁻⁶ s. A tiny time is right for radio waves.",
+   "feedback": "T = 1 ÷ f, with f in Hz: 1 kHz = 1000 Hz and 1 MHz = 1 000 000 Hz. For 200 kHz, T = 1 ÷ 200 000 = 5 × 10⁻⁶ s. A tiny time is right for radio waves.",
    "key_terms": [
     "time period",
     "frequency",
@@ -9128,10 +9194,16 @@
     "q": "Why?",
     "options": [
      {
-      "t": "v = f × λ: v rises and f is fixed, so λ rises.",
+      "t": "λ = v ÷ f: v gets bigger while f is unchanged.",
       "ok": true,
       "why": "",
       "sup": "It increases"
+     },
+     {
+      "t": "f is set by the source, so λ = v ÷ f stays the same.",
+      "ok": false,
+      "why": "f is set by the source, but v isn't: it rises in water. λ = v ÷ f, so λ rises too.",
+      "sup": "It stays the same"
      },
      {
       "t": "Water is denser, so the waves are squashed together.",
@@ -9140,15 +9212,9 @@
       "sup": "It decreases"
      },
      {
-      "t": "v = f × λ: v rises, so f rises and λ is fixed.",
+      "t": "λ = f ÷ v, so a faster wave has a shorter λ.",
       "ok": false,
-      "why": "The frequency is set by the source and stays the same, as the question says.",
-      "sup": "It stays the same"
-     },
-     {
-      "t": "The sound loses energy in the water, so λ shrinks.",
-      "ok": false,
-      "why": "The wavelength depends on the speed and the frequency: λ = v ÷ f. The speed rises, so λ rises.",
+      "why": "That turns λ = v ÷ f upside down. From v = f × λ, λ = v ÷ f: a faster wave with the same f has a longer λ.",
       "sup": "It decreases"
      }
     ]
@@ -9159,6 +9225,9 @@
     "wave speed",
     "frequency",
     "sound"
+   ],
+   "not_with": [
+    "S23-05"
    ],
    "use": [
     "check",
@@ -9190,9 +9259,9 @@
      "why": "The frequency must be in Hz: {fk} kHz = {F} Hz."
     },
     {
-     "t": "{v} × {F}",
+     "t": "{Fk} ÷ {v}",
      "ok": false,
-     "why": "v = f × λ, so λ = v ÷ f, not v × f."
+     "why": "Two slips: that is f ÷ v, upside down, and the frequency must be in Hz: {fk} kHz = {F} Hz."
     }
    ],
    "feedback": "λ = v ÷ f, with the frequency in Hz (kHz × 1000) and the speed in m/s, giving the wavelength in metres.",
@@ -9237,41 +9306,41 @@
    "spec": "P3.7",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A radio station broadcasts at 75 MHz. A student works out the wavelength. Electromagnetic waves travel at 3.0 × 10⁸ m/s.",
+   "stem": "Spot the error. A radio station broadcasts at 100 MHz. A student works out the wavelength. Electromagnetic waves travel at 3.0 × 10⁸ m/s.",
    "lines": [
-    "f = 75 × 10³",
-    "= 75 000 Hz",
+    "f = 100 × 10³",
+    "= 100 000 Hz",
     "λ = v ÷ f",
-    "= (3.0 × 10⁸) ÷ 75 000",
-    "= 4000 m"
+    "= (3.0 × 10⁸) ÷ 100 000",
+    "= 3000 m"
    ],
    "wrong": 0,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "f = 75 × 10⁶",
+      "t": "f = 100 × 10⁶",
       "ok": true,
       "why": ""
      },
      {
-      "t": "f = 75 ÷ 10⁶",
+      "t": "f = 100 ÷ 10⁶",
       "ok": false,
-      "why": "Mega means a million times bigger, so multiply: 75 MHz = 75 × 10⁶ Hz."
+      "why": "Mega means a million times bigger, so multiply: 100 MHz = 100 × 10⁶ Hz."
      },
      {
-      "t": "f = 75 × 10⁹",
+      "t": "f = 100 × 10⁹",
       "ok": false,
-      "why": "10⁹ is giga. Mega is 10⁶: 75 MHz = 75 × 10⁶ Hz."
+      "why": "10⁹ is giga. Mega is 10⁶: 100 MHz = 100 × 10⁶ Hz."
      },
      {
-      "t": "f = 75 ÷ 10⁹",
+      "t": "f = 100 ÷ 10⁹",
       "ok": false,
-      "why": "Mega means multiply by 10⁶: 75 MHz = 75 × 10⁶ Hz."
+      "why": "Mega means multiply by 10⁶: 100 MHz = 100 × 10⁶ Hz."
      }
     ]
    },
-   "feedback": "1 MHz = 10⁶ Hz, so 75 MHz = 7.5 × 10⁷ Hz and λ = (3.0 × 10⁸) ÷ (7.5 × 10⁷) = 4.0 m. Examiners report MHz conversion as the most common lost mark.",
+   "feedback": "1 MHz = 10⁶ Hz, so 100 MHz = 1.0 × 10⁸ Hz and λ = (3.0 × 10⁸) ÷ (1.0 × 10⁸) = 3.0 m. Examiners report MHz conversion as the most common lost mark.",
    "key_terms": [
     "wavelength",
     "megahertz",
@@ -9386,6 +9455,9 @@
     "standard form",
     "electromagnetic wave"
    ],
+   "not_with": [
+    "S23-17"
+   ],
    "use": [
     "check",
     "fix"
@@ -9441,6 +9513,10 @@
    ],
    "carried": [
     2
+   ],
+   "not_with": [
+    "S23-18",
+    "S23-24"
    ],
    "source": "original"
   },
@@ -9627,7 +9703,9 @@
      "The Doppler Effect.",
      "doppler shift",
      "Dopplar effect",
-     "Doppler's effect"
+     "Doppler's effect",
+     "Doppler effect of sound",
+     "the doppler effect for sound waves"
     ],
     "wrong": [
      "echo",
@@ -9635,7 +9713,8 @@
      "red shift",
      "pitch",
      "frequency",
-     "diffraction"
+     "diffraction",
+     "not the doppler effect"
     ]
    },
    "feedback": "This is the Doppler effect: movement of the source towards or away from the observer changes the wavelength and frequency detected.",
@@ -9661,6 +9740,14 @@
     "S24-13",
     "S24-18",
     "S24-26"
+   ],
+   "accept_if": [
+    [
+     "doppler"
+    ]
+   ],
+   "reject_words": [
+    "not"
    ],
    "use": [
     "check",
@@ -9946,30 +10033,30 @@
    "spec": "P3.8",
    "type": "mcq",
    "level": 3,
-   "stem": "A satellite stays above the same point on the Earth's surface. The radio waves from it reach a dish on the ground with no Doppler effect. Why?",
+   "stem": "A communications satellite orbits in step with the Earth's spin, so it always stays above the same point on the equator. A dish on the ground receives its radio waves and detects no Doppler effect. Why?",
    "options": [
     {
-     "t": "The distance between the satellite and the dish doesn't change.",
+     "t": "The satellite doesn't move towards or away from the dish.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The radio waves travel through a vacuum for most of the journey.",
+     "t": "The radio waves travel through a vacuum for most of the way.",
      "ok": false,
-     "why": "Waves in a vacuum still show the Doppler effect if the source moves towards or away. Here the distance to the dish doesn't change."
+     "why": "Waves in a vacuum still show the Doppler effect if the source moves towards or away. There is none here because the satellite keeps the same distance from the dish."
     },
     {
-     "t": "Radio waves are transverse, so they can't show the Doppler effect.",
+     "t": "Radio waves are transverse, so they show no Doppler effect.",
      "ok": false,
      "why": "Transverse waves such as light show the Doppler effect too. There is none here because the satellite doesn't move towards or away from the dish."
     },
     {
-     "t": "Radio waves are electromagnetic, so they can't show the Doppler effect.",
+     "t": "The satellite is too far away for a Doppler effect to show.",
      "ok": false,
-     "why": "Electromagnetic waves do show the Doppler effect. There is none here because the satellite doesn't move towards or away from the dish."
+     "why": "Being far away doesn't stop the Doppler effect. What matters is movement towards or away, and this satellite keeps the same distance from the dish."
     }
    ],
-   "feedback": "The Doppler effect needs the source to move towards or away from the observer. This satellite moves with the Earth, so its distance from the dish stays the same and the frequency is unchanged.",
+   "feedback": "The Doppler effect needs the source to move towards or away from the observer. This satellite turns with the Earth, so its distance from the dish stays the same and the frequency is unchanged.",
    "key_terms": [
     "Doppler effect"
    ],
@@ -10003,7 +10090,7 @@
     {
      "t": "The pitch is highest when the buzzer is at the point nearest her.",
      "ok": false,
-     "why": "At the nearest point the buzzer moves across her line of sight, not towards her, so the pitch is unchanged there. It is highest when the buzzer moves straight towards her."
+     "why": "Being close makes the sound louder, not higher. At the nearest point the buzzer is moving sideways, neither towards nor away from her. The pitch is highest while it moves towards her."
     },
     {
      "t": "The pitch rises steadily for as long as the buzzer keeps turning.",
@@ -10068,15 +10155,15 @@
       "sup": "It is higher"
      },
      {
-      "t": "The buzzer gives out the same frequency, whatever its speed.",
+      "t": "The frequency she hears is set only by the buzzer itself.",
       "ok": false,
-      "why": "It does give out the same frequency, but the frequency she hears depends on how fast it moves towards her.",
+      "why": "The buzzer sets the frequency it gives out, but what she hears also depends on how fast it moves towards her.",
       "sup": "It is the same"
      },
      {
-      "t": "The buzzer spends less time moving towards her in each turn.",
+      "t": "Swinging the buzzer faster makes it give out a lower note.",
       "ok": false,
-      "why": "How long each turn takes doesn't set the highest frequency. A faster approach squashes the waves more.",
+      "why": "The buzzer's own note doesn't change when it is swung faster. A faster approach squashes the waves more, so she hears a higher frequency.",
       "sup": "It is lower"
      }
     ]
@@ -10173,11 +10260,12 @@
     "wave speed",
     "speed",
     "speed of the waves",
-    "velocity",
-    "wave velocity",
     "speed of the wave",
     "their speed",
     "the speed",
+    "how fast they travel",
+    "how fast the waves travel",
+    "how fast they move",
     "speed does not change",
     "wave speed does not change",
     "the speed does not change",
@@ -10195,7 +10283,11 @@
     "energy",
     "height",
     "direction",
-    "speed of sound"
+    "speed of sound",
+    "velocity",
+    "wave velocity",
+    "speed and direction",
+    "velocity of the waves"
    ],
    "tests": {
     "right": [
@@ -10203,14 +10295,16 @@
      "wave speed",
      "the speed of the waves",
      "Speed.",
-     "wave velocity",
-     "velocity",
      "their speed is the same",
      "the wave speed",
      "spead",
      "the waves travel at the same speed",
      "speed doesn't change",
-     "the speed does not change"
+     "the speed does not change",
+     "how fast they travel",
+     "how fast the waves move",
+     "how fast the waves travel through the water",
+     "the speed they travel at"
     ],
     "wrong": [
      "frequency",
@@ -10219,7 +10313,13 @@
      "the speed changes",
      "time period",
      "speed is different",
-     "the speed is faster in front"
+     "the speed is faster in front",
+     "speed and direction",
+     "velocity",
+     "wave velocity",
+     "the speed and direction of the waves",
+     "how fast the boat bobs",
+     "how fast it vibrates"
     ]
    },
    "feedback": "Wave speed depends on the water, not on the source, so it is the same in front and behind. In front the wavelength is shorter and the frequency higher; behind, the opposite.",
@@ -10238,7 +10338,11 @@
     "energy": "Name a property of the waves that the water sets: the wave speed.",
     "height": "Nothing in the question fixes the wave height. The property set by the water itself is the wave speed.",
     "direction": "The waves spread out in all directions. The property that must be the same is the wave speed.",
-    "speed of sound": "These are water waves, not sound. The property that must be the same is the wave speed."
+    "speed of sound": "These are water waves, not sound. The property that must be the same is the wave speed.",
+    "velocity": "Velocity includes direction, and the waves in front and behind travel in opposite directions. Their speed is the same.",
+    "wave velocity": "Velocity includes direction, and the waves in front and behind travel in opposite directions. Their speed is the same.",
+    "velocity of the waves": "Velocity includes direction, and the waves in front and behind travel in opposite directions. Their speed is the same.",
+    "speed and direction": "The speed is the same, but the waves in front and behind travel in opposite directions."
    },
    "not_with": [
     "S24-02",
@@ -10251,7 +10355,8 @@
      "speed"
     ],
     [
-     "velocity"
+     "how",
+     "fast"
     ]
    ],
    "reject_words": [
@@ -10264,7 +10369,15 @@
     "decreases",
     "frequency",
     "wavelength",
-    "amplitude"
+    "amplitude",
+    "direction",
+    "velocity",
+    "bobs",
+    "bobbing",
+    "vibrates",
+    "vibrating",
+    "oscillates",
+    "boat"
    ],
    "use": [
     "check",
@@ -10344,7 +10457,7 @@
      ]
     },
     {
-     "q": "Where is the lowest frequency heard?",
+     "q": "Where does a listener standing still hear the lowest frequency?",
      "options": [
       {
        "t": "On the right",
@@ -10398,17 +10511,17 @@
     },
     {
      "thing": "buzzer",
-     "f": 500,
+     "f": 530,
      "dir": "away from",
-     "lam": 0.72,
-     "answer": 472.222222222
+     "lam": 0.68,
+     "answer": 500
     },
     {
      "thing": "car horn",
-     "f": 850,
+     "f": 800,
      "dir": "towards",
-     "lam": 0.38,
-     "answer": 894.736842105
+     "lam": 0.4,
+     "answer": 850
     },
     {
      "thing": "car horn",
@@ -10426,17 +10539,17 @@
     },
     {
      "thing": "siren",
-     "f": 400,
+     "f": 425,
      "dir": "away from",
-     "lam": 0.925,
-     "answer": 367.567567568
+     "lam": 0.85,
+     "answer": 400
     },
     {
      "thing": "train horn",
-     "f": 680,
+     "f": 640,
      "dir": "towards",
-     "lam": 0.45,
-     "answer": 755.555555556
+     "lam": 0.5,
+     "answer": 680
     },
     {
      "thing": "train horn",
@@ -10531,14 +10644,14 @@
    "stem": "Which kinds of wave can show the Doppler effect?",
    "options": [
     {
-     "t": "All kinds of wave, including light and sound",
+     "t": "All waves, including light and sound",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Sound waves only, because they need a medium",
+     "t": "All waves that need a medium, such as sound",
      "ok": false,
-     "why": "Light and radio waves show it too: radar speed guns use the Doppler effect of microwaves."
+     "why": "Waves that need no medium show it too: police radar speed guns use the Doppler effect of microwaves, which can cross a vacuum."
     },
     {
      "t": "Longitudinal waves only, such as sound",
@@ -10675,14 +10788,14 @@
    "stem": "Which statement about reflection and refraction is correct?",
    "options": [
     {
-     "t": "All waves can be reflected and refracted.",
+     "t": "All waves, including sound, can be reflected and refracted.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Only light waves can be reflected and refracted.",
+     "t": "All waves can be reflected, but sound waves never refract.",
      "ok": false,
-     "why": "Sound reflects (echoes) and water waves refract (in shallow water). Every kind of wave can do both."
+     "why": "Sound refracts too: it changes speed, and so direction, when it passes at an angle into water or into warmer air. All waves can do both."
     },
     {
      "t": "Only transverse waves can be reflected and refracted.",
@@ -10690,9 +10803,9 @@
      "why": "Sound is longitudinal, and it reflects as an echo and refracts too. All waves can do both."
     },
     {
-     "t": "All waves can be reflected, but only light is refracted.",
+     "t": "Only transverse waves can be refracted, but all can be reflected.",
      "ok": false,
-     "why": "Any wave that changes speed at a boundary can change direction: water waves and sound refract too."
+     "why": "Longitudinal waves such as sound refract too, whenever their speed changes at a boundary they meet at an angle. All waves can do both."
     }
    ],
    "feedback": "All waves can be reflected (bounce back from a surface) and refracted (change direction when their speed changes as they cross into a different material).",
@@ -10809,7 +10922,10 @@
      "the frequency stays the same",
      "frequency of the waves",
      "frequency doesn't change",
-     "the frequency does not change"
+     "the frequency does not change",
+     "the number of waves per second",
+     "number of waves each second",
+     "how many waves pass every second"
     ],
     "wrong": [
      "wavelength",
@@ -10818,7 +10934,8 @@
      "frequency decreases",
      "the wavelength stays the same",
      "direction",
-     "frequency changes"
+     "frequency changes",
+     "the number of waves per second decreases"
     ]
    },
    "feedback": "The source sets the frequency, so it doesn't change when the waves slow down. With the speed lower and the frequency the same, v = f × λ means the wavelength is shorter.",
@@ -10846,6 +10963,21 @@
     ],
     [
      "period"
+    ],
+    [
+     "waves",
+     "per",
+     "second"
+    ],
+    [
+     "waves",
+     "each",
+     "second"
+    ],
+    [
+     "waves",
+     "every",
+     "second"
     ]
    ],
    "reject_words": [
@@ -11436,38 +11568,38 @@
    "level": 1,
    "stem": "Spot the error. A student sorts four examples into reflection and refraction.",
    "lines": [
-    "An echo from a cliff is reflection.",
-    "Water waves turning as they reach shallow water is reflection.",
-    "Light bending as it enters water is refraction.",
-    "An image in a flat mirror is formed by reflection."
+    "An echo from a cliff is reflection, because the sound bounces back.",
+    "Water waves turning as they reach shallow water is reflection, because they bounce off the sea bed.",
+    "Light bending as it enters water is refraction, because its speed changes.",
+    "An image in a flat mirror is formed by reflection, because the light bounces back."
    ],
    "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Water waves turning as they reach shallow water is refraction.",
+      "t": "Water waves turning as they reach shallow water is refraction, because they slow down.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Water waves turning as they reach shallow water is the Doppler effect.",
+      "t": "Water waves turning as they reach shallow water is refraction, because they speed up.",
       "ok": false,
-      "why": "The Doppler effect is a change of frequency from a moving source. Waves turning because they slow down is refraction."
+      "why": "Refraction is right, but water waves slow down in shallow water: they don't speed up. The change of speed is what turns them."
      },
      {
-      "t": "Water waves bouncing off a harbour wall is refraction.",
+      "t": "Water waves turning as they reach shallow water is reflection, because they slow down.",
       "ok": false,
-      "why": "Bouncing back off a wall is reflection. The example in the line, waves turning in shallow water, is refraction."
+      "why": "Slowing down is right, but a change of direction caused by a change of speed is refraction. Reflection is bouncing back off a surface."
      },
      {
-      "t": "Water waves bouncing off a harbour wall is the Doppler effect.",
+      "t": "Water waves turning as they reach shallow water is reflection, because they speed up.",
       "ok": false,
-      "why": "Bouncing back off a wall is reflection, and the line's example, waves turning in shallow water, is refraction."
+      "why": "The waves don't bounce back, and they slow down in shallow water, not speed up. Turning because they slow down is refraction."
      }
     ]
    },
-   "feedback": "Water waves slow down in shallow water, and if they arrive at an angle they change direction: refraction. Reflection is bouncing back.",
+   "feedback": "Water waves slow down in shallow water, and if they arrive at an angle they change direction: refraction. Reflection is bouncing back off a surface.",
    "key_terms": [
     "reflection",
     "refraction"
@@ -11495,14 +11627,14 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "All waves can be refracted, including sound.",
+      "t": "All waves can be refracted, including sound and water waves.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "All waves can be reflected, but not refracted.",
+      "t": "All waves can be reflected, but sound can't be refracted.",
       "ok": false,
-      "why": "All waves can be refracted too. Light, sound and water waves all change direction when their speed changes at a boundary."
+      "why": "Sound can be refracted too: it changes speed as it enters water, so it changes direction if it arrives at an angle."
      },
      {
       "t": "Only transverse waves can be refracted, including light.",
@@ -11510,9 +11642,9 @@
       "why": "Longitudinal waves such as sound can be refracted too. All waves can."
      },
      {
-      "t": "Only transverse waves can be reflected, but not refracted.",
+      "t": "Only transverse waves can be refracted, but sound can be reflected.",
       "ok": false,
-      "why": "All waves, transverse and longitudinal, can be reflected and refracted."
+      "why": "Sound is longitudinal, but it can be refracted as well as reflected. All waves can be refracted."
      }
     ]
    },
@@ -11583,57 +11715,97 @@
    "star": "S25",
    "spec": "P3.10",
    "type": "numeric",
-   "level": 1,
-   "stem": "In a vacuum, the speed of {a} is 3.0 × 10⁸ m/s. What is the speed of {b} in a vacuum?",
+   "level": 2,
+   "stem": "In a vacuum, the wavelength of {a} of frequency {fs1} Hz is {ls1} m. What is the wavelength in a vacuum of {b} of frequency {fs2} Hz?",
    "unit": {
-    "show": "m/s"
+    "show": "m"
    },
    "variants": [
     {
-     "a": "radio waves",
-     "b": "gamma rays",
-     "answer": 300000000
-    },
-    {
-     "a": "microwaves",
-     "b": "x-rays",
-     "answer": 300000000
-    },
-    {
      "a": "visible light",
-     "b": "ultraviolet",
-     "answer": 300000000
-    },
-    {
-     "a": "infrared",
      "b": "radio waves",
-     "answer": 300000000
+     "fs1": "6.0 × 10¹⁴",
+     "ls1": "5.0 × 10⁻⁷",
+     "fs2": "1.5 × 10⁸",
+     "F1": 600000000000000.0,
+     "L1": 5e-07,
+     "F2": 150000000.0,
+     "answer": 2
     },
     {
      "a": "x-rays",
      "b": "microwaves",
-     "answer": 300000000
+     "fs1": "3.0 × 10¹⁸",
+     "ls1": "1.0 × 10⁻¹⁰",
+     "fs2": "1.2 × 10¹⁰",
+     "F1": 3e+18,
+     "L1": 1e-10,
+     "F2": 12000000000.0,
+     "answer": 0.025
+    },
+    {
+     "a": "infrared radiation",
+     "b": "radio waves",
+     "fs1": "1.5 × 10¹⁴",
+     "ls1": "2.0 × 10⁻⁶",
+     "fs2": "6.0 × 10⁷",
+     "F1": 150000000000000.0,
+     "L1": 2e-06,
+     "F2": 60000000.0,
+     "answer": 5
     },
     {
      "a": "gamma rays",
+     "b": "radio waves",
+     "fs1": "3.0 × 10²⁰",
+     "ls1": "1.0 × 10⁻¹²",
+     "fs2": "1.0 × 10⁸",
+     "F1": 3e+20,
+     "L1": 1e-12,
+     "F2": 100000000.0,
+     "answer": 3
+    },
+    {
+     "a": "radio waves",
      "b": "visible light",
-     "answer": 300000000
+     "fs1": "1.0 × 10⁸",
+     "ls1": "3.0",
+     "fs2": "5.0 × 10¹⁴",
+     "F1": 100000000.0,
+     "L1": 3.0,
+     "F2": 500000000000000.0,
+     "answer": 6e-07
+    },
+    {
+     "a": "microwaves",
+     "b": "ultraviolet radiation",
+     "fs1": "1.5 × 10¹⁰",
+     "ls1": "0.020",
+     "fs2": "1.2 × 10¹⁵",
+     "F1": 15000000000.0,
+     "L1": 0.02,
+     "F2": 1200000000000000.0,
+     "answer": 2.5e-07
     }
    ],
-   "feedback": "All electromagnetic waves travel at the same speed in a vacuum: 3.0 × 10⁸ m/s, whatever their frequency or wavelength.",
+   "feedback": "All electromagnetic waves travel at the same speed in a vacuum. Find it from the first wave: v = f × λ = 3.0 × 10⁸ m/s. Then for the second wave λ = v ÷ f.",
    "key_terms": [
     "electromagnetic spectrum",
-    "speed"
+    "speed",
+    "wavelength"
    ],
    "tests": {
     "wrong_from": [
-     "300000",
-     "30000000"
+     "L1",
+     "L1*F2/F1",
+     "F2/(F1*L1)",
+     "F1*L1*F2"
     ]
    },
    "not_with": [
     "S25-01",
     "S25-03",
+    "S25-04",
     "S25-05",
     "S25-10",
     "S25-14"
@@ -11940,10 +12112,10 @@
    "spec": "P3.10",
    "type": "mcq",
    "level": 2,
-   "stem": "A distant star explodes, giving out {a}, {b} and {c} at the same moment. Which reaches a space telescope near Earth first?",
+   "stem": "A distant star explodes, giving out {a}, {b} and {c} at the same moment. They cross the vacuum of space. Which reaches a space telescope near Earth first?",
    "options": [
     {
-     "t": "They all arrive at the same time.",
+     "t": "They arrive together, because their speed is the same.",
      "ok": true,
      "why": ""
     },
@@ -12794,7 +12966,7 @@
      ]
     }
    ],
-   "feedback": "Along the spectrum from radio waves to gamma rays, wavelength decreases and frequency increases. A longer wavelength always goes with a lower frequency. 'Different' alone doesn't earn the mark: say which way.",
+   "feedback": "Along the spectrum from radio waves to gamma rays, wavelength decreases and frequency increases. A longer wavelength always goes with a lower frequency.",
    "key_terms": [
     "electromagnetic spectrum",
     "wavelength",
@@ -12871,7 +13043,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Shorter waves at the same speed means more pass each second.",
+      "t": "Shorter waves at the same speed mean more pass each second.",
       "ok": true,
       "why": "",
       "sup": "Ultraviolet"
@@ -12883,7 +13055,7 @@
       "sup": "Microwaves"
      },
      {
-      "t": "It is used for cooking, so it must carry more energy.",
+      "t": "Microwaves are used for cooking, so they must carry more energy.",
       "ok": false,
       "why": "A use doesn't tell you the frequency. Microwaves have a longer wavelength than ultraviolet, so a lower frequency.",
       "sup": "Microwaves"
@@ -13284,7 +13456,7 @@
    "spec": "P3.11",
    "type": "mcq",
    "level": 3,
-   "stem": "A student is asked how {p} and {q} differ. She writes: 'They have different wavelengths.' Why does this not earn the mark?",
+   "stem": "A question asks: 'Compare the wavelengths of {p} and {q}.' A student writes: 'They have different wavelengths.' Why does this not earn the mark?",
    "options": [
     {
      "t": "It doesn't say which of the two has the longer wavelength.",
@@ -13292,22 +13464,22 @@
      "why": ""
     },
     {
-     "t": "It should compare their speeds in a vacuum instead.",
+     "t": "It doesn't give a value in metres for each of the two wavelengths.",
      "ok": false,
-     "why": "Their speeds in a vacuum are the same, so that can't be the difference. The answer needs to say which has the longer wavelength."
+     "why": "A comparison doesn't need values. It needs to say which way round: which has the longer wavelength."
+    },
+    {
+     "t": "It doesn't say why the two have different wavelengths.",
+     "ok": false,
+     "why": "The question asks for a comparison, not a reason. The answer needs to say which has the longer wavelength."
     },
     {
      "t": "They have the same wavelength, so the statement is wrong.",
      "ok": false,
      "why": "Their wavelengths really are different. The answer just needs to say which is longer."
-    },
-    {
-     "t": "It should compare their amplitudes instead.",
-     "ok": false,
-     "why": "Amplitude depends on the source, not on the part of the spectrum. The answer needs to say which has the longer wavelength."
     }
    ],
-   "feedback": "'Different wavelengths' or 'different frequencies' is too vague to earn a mark. Say which way: for example, 'radio waves have a longer wavelength than gamma rays'.",
+   "feedback": "To compare, say which way round: for example, 'radio waves have a longer wavelength than gamma rays'. 'Different wavelengths' alone doesn't compare them.",
    "key_terms": [
     "electromagnetic spectrum",
     "wavelength"
@@ -13343,35 +13515,35 @@
     "Gamma rays have a higher frequency than x-rays.",
     "All electromagnetic waves travel at the same speed in a vacuum.",
     "Wave speed = frequency × wavelength.",
-    "So gamma rays have a longer wavelength than x-rays."
+    "So gamma rays have a longer wavelength and a shorter time period than x-rays."
    ],
    "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So gamma rays have a shorter wavelength than x-rays.",
+      "t": "So gamma rays have a shorter wavelength and a shorter time period than x-rays.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So the wavelengths of gamma rays and x-rays are equal.",
+      "t": "So gamma rays have a shorter wavelength and a longer time period than x-rays.",
       "ok": false,
-      "why": "The same speed with a higher frequency needs a shorter wavelength, by v = f × λ."
+      "why": "The wavelength part is right, but time period = 1 ÷ frequency, so a higher frequency gives a shorter time period."
      },
      {
-      "t": "So gamma rays travel faster than x-rays.",
+      "t": "So gamma rays have a longer wavelength and a longer time period than x-rays.",
       "ok": false,
-      "why": "The second line says all EM waves have the same speed in a vacuum. This line should be about wavelength."
+      "why": "At the same speed, a higher frequency means a shorter wavelength (v = f × λ) and a shorter time period (T = 1 ÷ f)."
      },
      {
-      "t": "So gamma rays travel more slowly than x-rays.",
+      "t": "So gamma rays have the same wavelength and a shorter time period than x-rays.",
       "ok": false,
-      "why": "The second line says all EM waves have the same speed in a vacuum. This line should be about wavelength."
+      "why": "The time period part is right, but the same speed with a higher frequency needs a shorter wavelength, by v = f × λ."
      }
     ]
    },
-   "feedback": "At the same speed, a higher frequency means a shorter wavelength (v = f × λ). Gamma rays have a higher frequency and a shorter wavelength than x-rays.",
+   "feedback": "At the same speed, a higher frequency means a shorter wavelength (v = f × λ), and a shorter time period (T = 1 ÷ f). Gamma rays have a higher frequency, a shorter wavelength and a shorter time period than x-rays.",
    "key_terms": [
     "electromagnetic spectrum",
     "wavelength",
@@ -13522,33 +13694,33 @@
    "stem": "Spot the error. A student lists the parts of the electromagnetic spectrum in order of increasing frequency.",
    "lines": [
     "Radio waves come first, with the lowest frequency.",
-    "Next come infrared, then microwaves.",
-    "Then visible light, then ultraviolet.",
-    "Then x-rays, and gamma rays come last."
+    "Next come infrared, microwaves and then visible light.",
+    "Then ultraviolet, then x-rays.",
+    "Gamma rays come last, with the highest frequency."
    ],
    "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Next come microwaves, then infrared.",
+      "t": "Next come microwaves, infrared and then visible light.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Next come microwaves, then x-rays.",
+      "t": "Next come microwaves, visible light and then infrared.",
       "ok": false,
-      "why": "X-rays have a much higher frequency: they come after ultraviolet. After microwaves comes infrared."
+      "why": "Infrared has a lower frequency than visible light, so it comes before it: microwaves, infrared, then visible light."
      },
      {
-      "t": "Next come ultraviolet, then infrared.",
+      "t": "Next come visible light, microwaves and then infrared.",
       "ok": false,
-      "why": "Ultraviolet comes after visible light, as the next line says. After radio waves come microwaves."
+      "why": "Visible light has a higher frequency than both microwaves and infrared, so it comes after them: microwaves, infrared, then visible light."
      },
      {
-      "t": "Next come ultraviolet, then x-rays.",
+      "t": "Next come infrared, visible light and then microwaves.",
       "ok": false,
-      "why": "Ultraviolet and x-rays come after visible light. After radio waves come microwaves, then infrared."
+      "why": "Microwaves have the lowest frequency of these three, next to radio waves, so they come first: microwaves, infrared, then visible light."
      }
     ]
    },
@@ -13723,7 +13895,7 @@
    "stem": "How does a microwave oven cook food?",
    "options": [
     {
-     "t": "Water in the food absorbs the microwaves and heats up.",
+     "t": "Water in the food absorbs the microwaves and heats the food.",
      "ok": true,
      "why": ""
     },
@@ -13733,7 +13905,7 @@
      "why": "That is how an ordinary oven heats food. In a microwave oven the water in the food absorbs the microwaves."
     },
     {
-     "t": "Metal walls absorb the microwaves and heat up the food.",
+     "t": "The metal walls absorb the microwaves and heat the food.",
      "ok": false,
      "why": "The metal walls reflect the microwaves back into the oven. The water in the food absorbs them."
     },
@@ -13743,7 +13915,7 @@
      "why": "Microwaves pass through a plastic dish. It is the water in the food that absorbs them and heats up."
     }
    ],
-   "feedback": "Water molecules in the food absorb the microwaves and gain energy, so the food heats up from inside.",
+   "feedback": "Water molecules in the food absorb the microwaves and gain energy, so the food heats up.",
    "key_terms": [
     "microwaves",
     "cooking"
@@ -13828,7 +14000,7 @@
     ]
    },
    "tier2": {
-    "q": "So, compared with behind the soft tissue, what reaches the detector behind the bone?",
+    "q": "What reaches the detector behind the bone, compared with behind the soft tissue?",
     "options": [
      {
       "t": "Fewer x-rays",
@@ -13990,7 +14162,12 @@
     "infra red radiation",
     "infra red waves",
     "infrared heat",
-    "infrared heat radiation"
+    "infrared heat radiation",
+    "IR waves",
+    "IR rays",
+    "IR light",
+    "infrared thermal radiation",
+    "infrared IR"
    ],
    "reject": [
     "ultraviolet",
@@ -14003,7 +14180,9 @@
     "red",
     "red light",
     "visible light",
-    "radio waves"
+    "radio waves",
+    "thermal radiation",
+    "thermal"
    ],
    "tests": {
     "right": [
@@ -14014,7 +14193,11 @@
      "infared",
      "infrered",
      "infrared waves",
-     "infra-red rays"
+     "infra-red rays",
+     "IR radiation",
+     "IR waves",
+     "IR rays",
+     "infrared (IR)"
     ],
     "wrong": [
      "ultra violet",
@@ -14025,7 +14208,8 @@
      "red",
      "gamma",
      "x-rays",
-     "thermal"
+     "thermal",
+     "thermal radiation"
     ]
    },
    "feedback": "Heaters such as electric grills and patio heaters give out infrared, which warms whatever absorbs it.",
@@ -14043,8 +14227,34 @@
     "radiation": "Which part of the spectrum? Infrared.",
     "red": "Red is a colour of visible light. Heaters use infrared.",
     "red light": "Red light is visible light. Heaters warm you with infrared.",
-    "visible light": "Some heaters glow, but they warm you with infrared."
+    "visible light": "Some heaters glow, but they warm you with infrared.",
+    "thermal radiation": "That describes what the heater gives out. Name the part of the electromagnetic spectrum: infrared.",
+    "thermal": "Name the part of the electromagnetic spectrum: infrared."
    },
+   "accept_if": [
+    [
+     "ir",
+     "radiation"
+    ],
+    [
+     "ir",
+     "waves"
+    ],
+    [
+     "ir",
+     "rays"
+    ],
+    [
+     "infrared"
+    ]
+   ],
+   "reject_words": [
+    "not",
+    "ultraviolet",
+    "uv",
+    "microwave",
+    "microwaves"
+   ],
    "variants": [
     {
      "dev": "A patio heater warms people sitting outside a café."
@@ -14097,8 +14307,7 @@
     "fluorescent lamp"
    ],
    "not_with": [
-    "S26-18",
-    "S26-33"
+    "S26-18"
    ],
    "use": [
     "check",
@@ -14141,9 +14350,9 @@
      "why": "We see with visible light. Ultraviolet is used in fluorescent lamps, and too much of it damages the eyes."
     },
     {
-     "t": "Gamma rays: night vision",
+     "t": "Microwaves: night vision",
      "ok": false,
-     "why": "Night-vision equipment uses infrared. Gamma rays are used to sterilise food and medical equipment."
+     "why": "Night-vision equipment detects infrared, which warm bodies give out. Microwaves are used for cooking and satellite signals."
     }
    ],
    "feedback": "Radio waves: broadcasting and communications. Microwaves: cooking and satellites. Infrared: heaters and night vision. Visible light: optical fibres and photography. Ultraviolet: fluorescent lamps. X-rays: seeing inside objects and bodies. Gamma rays: sterilising food and medical equipment.",
@@ -14178,7 +14387,13 @@
     "visible light waves",
     "visible radiation",
     "light waves",
-    "white light"
+    "white light",
+    "light rays",
+    "visible light rays",
+    "visible rays",
+    "normal light",
+    "ordinary light",
+    "visible light radiation"
    ],
    "reject": [
     "x-rays",
@@ -14200,7 +14415,10 @@
      "visible",
      "visable light",
      "visible lihgt",
-     "visible light waves"
+     "visible light waves",
+     "light rays",
+     "visible light rays",
+     "normal light"
     ],
     "wrong": [
      "x-rays",
@@ -14258,29 +14476,29 @@
        "why": "In the dark there is too little visible light. Night-vision cameras detect the infrared that warm bodies give out."
       },
       {
-       "t": "X-rays",
+       "t": "Microwaves",
        "ok": false,
-       "why": "X-rays are used to see inside objects. Night-vision cameras detect infrared."
+       "why": "Microwaves are used for cooking and satellite signals. Night-vision cameras detect the infrared that warm bodies give out."
       }
      ]
     },
     {
-     "q": "Camera taking a holiday photograph",
+     "q": "Local radio station",
      "options": [
       {
-       "t": "Visible light",
+       "t": "Radio waves",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Infrared",
+       "t": "Microwaves",
        "ok": false,
-       "why": "An ordinary photograph records visible light. Infrared cameras are used for night vision."
+       "why": "Microwaves are used for cooking and for satellite signals. Broadcasting from a transmitter on the ground uses radio waves."
       },
       {
-       "t": "X-rays",
+       "t": "Gamma rays",
        "ok": false,
-       "why": "An ordinary photograph records visible light. X-rays are used to see inside objects."
+       "why": "Gamma rays are used to sterilise food and medical equipment. Broadcasting uses radio waves."
       }
      ]
     },
@@ -14293,28 +14511,30 @@
        "why": ""
       },
       {
+       "t": "Gamma rays",
+       "ok": false,
+       "why": "Gamma rays are used to sterilise food and medical equipment. Scanners use x-rays, which pass through a suitcase and are absorbed more by dense objects."
+      },
+      {
        "t": "Infrared",
        "ok": false,
        "why": "Infrared can't show what is inside a suitcase. X-rays pass through it and are absorbed more by dense objects."
-      },
-      {
-       "t": "Visible light",
-       "ok": false,
-       "why": "Visible light can't pass through a suitcase. X-rays can, and show what is inside."
       }
      ]
     }
    ],
-   "feedback": "Infrared: night vision. Visible light: photography. X-rays: seeing the internal structure of objects, such as the contents of luggage.",
+   "feedback": "Infrared: night vision. Radio waves: broadcasting. X-rays: seeing the internal structure of objects, such as the contents of luggage.",
    "key_terms": [
     "infrared",
-    "visible light",
+    "radio waves",
     "x-rays"
    ],
    "not_with": [
+    "S26-01",
     "S26-05",
     "S26-07",
     "S26-08",
+    "S26-11",
     "S26-16"
    ],
    "use": [
@@ -14329,7 +14549,7 @@
    "spec": "P3.12",
    "type": "mcq",
    "level": 2,
-   "stem": "Gamma rays are used to sterilise {food} after it has been sealed in its packaging. Why does this work?",
+   "stem": "Gamma rays are used to sterilise {food} after it has been sealed. Why does this work?",
    "options": [
     {
      "t": "They pass through the packaging and kill the bacteria.",
@@ -14363,13 +14583,13 @@
    ],
    "variants": [
     {
-     "food": "spices"
+     "food": "a packet of dried spices"
     },
     {
-     "food": "fresh strawberries"
+     "food": "a punnet of fresh strawberries"
     },
     {
-     "food": "raw chicken"
+     "food": "a tray of raw chicken"
     }
    ],
    "use": [
@@ -14528,9 +14748,9 @@
       "why": "The coating gives out visible light. What it absorbs is the ultraviolet from the gas."
      },
      {
-      "t": "The coating on the inside of the glass reflects the visible light.",
+      "t": "The coating on the inside of the glass lets the visible light through.",
       "ok": false,
-      "why": "The gas doesn't give out visible light for the coating to reflect. The coating absorbs ultraviolet and gives out visible light."
+      "why": "The visible light is made by the coating itself, not by the gas. The coating absorbs the ultraviolet from the gas and gives out visible light."
      },
      {
       "t": "The coating on the inside of the glass lets the ultraviolet through.",
@@ -14545,8 +14765,7 @@
     "fluorescent lamp"
    ],
    "not_with": [
-    "S26-10",
-    "S26-33"
+    "S26-10"
    ],
    "use": [
     "check",
@@ -14587,9 +14806,9 @@
       "why": "Soft tissue lets most x-rays through. It is bone that stops more of them, by absorbing them."
      },
      {
-      "t": "Bone gives out more x-rays than soft tissue does.",
+      "t": "Bone absorbs as many x-rays as soft tissue does.",
       "ok": false,
-      "why": "Bone doesn't give out x-rays. It absorbs more of the x-rays passing through the arm."
+      "why": "If bone and soft tissue absorbed the same amount, the bone wouldn't stand out on the image. Bone is denser, so it absorbs more."
      }
     ]
    },
@@ -14618,31 +14837,31 @@
     "Microwaves pass into the food.",
     "Water molecules in the food absorb the microwaves.",
     "This makes the food radioactive, which cooks it.",
-    "So the food heats up all the way through."
+    "So the food heats up."
    ],
    "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "This gives the water molecules energy, which heats the food.",
+      "t": "This makes the water molecules gain energy, which heats the food.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "This gives the water molecules mutations, which heat the food.",
+      "t": "This makes the water molecules ionised, which heats the food.",
       "ok": false,
-      "why": "Molecules don't mutate: that word is about cells and gamma rays. The water molecules gain energy, which heats the food."
+      "why": "Microwaves are not ionising radiation. The water molecules simply gain energy from them, which heats the food."
      },
      {
-      "t": "This makes the water molecules reflect the microwaves back out.",
+      "t": "This makes the water molecules give out infrared, which cooks the food.",
       "ok": false,
-      "why": "The water absorbs the microwaves; it doesn't reflect them. It gains energy, and the food heats up."
+      "why": "The food heats up because the water gains energy from the microwaves it absorbs, not because of infrared it gives out."
      },
      {
-      "t": "This makes the water molecules give out x-rays, which cook the food.",
+      "t": "This makes the water molecules reflect the microwaves, which heats the food.",
       "ok": false,
-      "why": "Nothing gives out x-rays here. The water molecules gain energy, which heats the food."
+      "why": "Line 2 is right: the water absorbs the microwaves. Reflected microwaves would carry their energy away instead of heating the food."
      }
     ]
    },
@@ -14742,14 +14961,14 @@
        "why": ""
       },
       {
+       "t": "Mutations that can lead to cancer",
+       "ok": false,
+       "why": "Examiners report this as the commonest mistake for infrared. Cancer and mutation come from gamma rays. Infrared is absorbed by the skin and burns it."
+      },
+      {
        "t": "Internal heating of body tissue",
        "ok": false,
        "why": "That is microwaves. Infrared is absorbed by the skin and burns it."
-      },
-      {
-       "t": "Damage to surface cells and blindness",
-       "ok": false,
-       "why": "That is ultraviolet. Infrared causes skin burns."
       }
      ]
     },
@@ -14767,9 +14986,9 @@
        "why": "Skin burns are the danger listed for infrared, which heats the skin. Ultraviolet's is damage to surface cells (as in sunburn) and blindness."
       },
       {
-       "t": "Internal heating of body tissue",
+       "t": "Mutations that can lead to cancer",
        "ok": false,
-       "why": "That is microwaves. Ultraviolet is absorbed at the surface, where it damages cells and the eyes."
+       "why": "Cancer and mutation are the dangers listed for gamma rays, which reach deep inside the body. Ultraviolet is absorbed at the surface, where it damages cells and the eyes."
       }
      ]
     }
@@ -14813,7 +15032,7 @@
      "why": "Skin burns are the danger from infrared. Microwaves pass into the body and heat tissue inside it."
     },
     {
-     "t": "Mutations in cells that cause cancer",
+     "t": "Mutations in body cells that cause cancer",
      "ok": false,
      "why": "Cancer and mutation are the danger from gamma rays. Microwaves heat tissue inside the body."
     },
@@ -14890,7 +15109,10 @@
      "cooks your organs",
      "internal heting",
      "warms up tissue inside the body",
-     "heating of tissues"
+     "heating of tissues",
+     "overheating of organs",
+     "they overheat your insides",
+     "internal overheating of body tissue"
     ],
     "wrong": [
      "they burn your skin",
@@ -15321,6 +15543,134 @@
      "tissues"
     ],
     [
+     "overheat",
+     "internal"
+    ],
+    [
+     "overheat",
+     "internally"
+    ],
+    [
+     "overheat",
+     "inside"
+    ],
+    [
+     "overheat",
+     "within"
+    ],
+    [
+     "overheat",
+     "organ"
+    ],
+    [
+     "overheat",
+     "organs"
+    ],
+    [
+     "overheat",
+     "tissue"
+    ],
+    [
+     "overheat",
+     "tissues"
+    ],
+    [
+     "overheats",
+     "internal"
+    ],
+    [
+     "overheats",
+     "internally"
+    ],
+    [
+     "overheats",
+     "inside"
+    ],
+    [
+     "overheats",
+     "within"
+    ],
+    [
+     "overheats",
+     "organ"
+    ],
+    [
+     "overheats",
+     "organs"
+    ],
+    [
+     "overheats",
+     "tissue"
+    ],
+    [
+     "overheats",
+     "tissues"
+    ],
+    [
+     "overheating",
+     "internal"
+    ],
+    [
+     "overheating",
+     "internally"
+    ],
+    [
+     "overheating",
+     "inside"
+    ],
+    [
+     "overheating",
+     "within"
+    ],
+    [
+     "overheating",
+     "organ"
+    ],
+    [
+     "overheating",
+     "organs"
+    ],
+    [
+     "overheating",
+     "tissue"
+    ],
+    [
+     "overheating",
+     "tissues"
+    ],
+    [
+     "overheated",
+     "internal"
+    ],
+    [
+     "overheated",
+     "internally"
+    ],
+    [
+     "overheated",
+     "inside"
+    ],
+    [
+     "overheated",
+     "within"
+    ],
+    [
+     "overheated",
+     "organ"
+    ],
+    [
+     "overheated",
+     "organs"
+    ],
+    [
+     "overheated",
+     "tissue"
+    ],
+    [
+     "overheated",
+     "tissues"
+    ],
+    [
      "heat",
      "water",
      "body"
@@ -15379,6 +15729,26 @@
      "warmed",
      "water",
      "body"
+    ],
+    [
+     "overheat",
+     "water",
+     "body"
+    ],
+    [
+     "overheats",
+     "water",
+     "body"
+    ],
+    [
+     "overheating",
+     "water",
+     "body"
+    ],
+    [
+     "overheated",
+     "water",
+     "body"
     ]
    ],
    "reject_words": [
@@ -15411,32 +15781,33 @@
    "stem": "{who} What harm can too much infrared do to the body?",
    "options": [
     {
-     "t": "Burns to the skin",
+     "t": "Burns to the skin's surface",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Mutations that cause cancer",
+     "t": "Burns to organs deep inside",
      "ok": false,
-     "why": "Cancer and mutation are the dangers from gamma rays. Examiners report this as a common mistake for infrared. Infrared burns the skin."
+     "why": "Heating deep inside the body is the danger from microwaves, which pass into the body. Infrared is absorbed by the skin and burns it."
     },
     {
-     "t": "Heating of internal organs",
+     "t": "Mutations in the skin's surface",
      "ok": false,
-     "why": "Internal heating is the danger from microwaves. Infrared is absorbed by the skin, which it burns."
+     "why": "Cancer and mutation are the dangers from gamma rays. Examiners report this as a common mistake for infrared. Infrared heats the skin and burns it."
     },
     {
-     "t": "Sunburn",
+     "t": "Mutations in organs deep inside",
      "ok": false,
-     "why": "Sunburn is caused by ultraviolet, and examiners did not accept it for infrared. Infrared heats the skin and causes skin burns."
+     "why": "That is the danger from gamma rays, which pass deep into the body. Infrared is absorbed by the skin and burns it."
     }
    ],
-   "feedback": "Infrared is absorbed by the skin and heats it, so too much causes skin burns. Write 'skin burns', not just 'burns'.",
+   "feedback": "Infrared is absorbed by the skin and heats it, so too much causes skin burns. Write 'skin burns', not just 'burns'. Examiners did not accept sunburn or skin cancer for infrared: those come from ultraviolet.",
    "key_terms": [
     "infrared",
     "skin burns"
    ],
    "not_with": [
+    "S26-09",
     "S26-20"
    ],
    "variants": [
@@ -15530,7 +15901,15 @@
     "ultraviolet waves",
     "UV light",
     "UV rays",
-    "UV radiation"
+    "UV radiation",
+    "UVA",
+    "UVB",
+    "UV-A",
+    "UV-B",
+    "UVA rays",
+    "UVB rays",
+    "UVA and UVB",
+    "UV waves"
    ],
    "reject": [
     "infrared",
@@ -15554,7 +15933,11 @@
      "ultravoilet",
      "ultravilet",
      "UV rays",
-     "ultraviolet radiation"
+     "ultraviolet radiation",
+     "UVA",
+     "UVB",
+     "UV-B",
+     "UVA rays"
     ],
     "wrong": [
      "infrared",
@@ -15613,12 +15996,12 @@
       "why": ""
      },
      {
-      "t": "Only cells at the skin's surface",
+      "t": "Cells on the skin's surface",
       "ok": false,
       "why": "That is ultraviolet, which is absorbed by the skin. Gamma rays are very penetrating and reach cells deep inside."
      },
      {
-      "t": "No cells, as they pass straight through",
+      "t": "No cells at all in the body",
       "ok": false,
       "why": "Gamma rays mostly pass through, but some are absorbed on the way. Those can damage cells all through the body."
      }
@@ -15637,19 +16020,19 @@
       "t": "Gamma rays are absorbed by the outer layer of the skin.",
       "ok": false,
       "why": "Thin materials like skin barely affect gamma rays. They pass deep into the body.",
-      "sup": "Only cells at the skin's surface"
+      "sup": "Cells on the skin's surface"
      },
      {
       "t": "Gamma rays are too weakly ionising to harm cells.",
       "ok": false,
       "why": "Gamma rays are ionising: they can damage cells and cause mutations and cancer.",
-      "sup": "No cells, as they pass straight through"
+      "sup": "No cells at all in the body"
      },
      {
       "t": "Gamma rays are reflected away by the skin.",
       "ok": false,
       "why": "Skin doesn't reflect gamma rays. They pass deep into the body.",
-      "sup": "Only cells at the skin's surface"
+      "sup": "Cells on the skin's surface"
      }
     ]
    },
@@ -15689,7 +16072,7 @@
      "why": ""
     },
     {
-     "t": "Wearing sunglasses that block ultraviolet",
+     "t": "Wearing sunglasses that block UV",
      "ok": true,
      "why": ""
     },
@@ -15704,9 +16087,9 @@
      "why": "Much of the ultraviolet still gets through cloud. Staying out longer adds to the exposure."
     },
     {
-     "t": "Wearing dark glasses that let ultraviolet through",
+     "t": "Drinking plenty of water in the sun",
      "ok": false,
-     "why": "In dark glasses the pupils open wider, so if the lenses let ultraviolet through, more of it reaches the eyes."
+     "why": "Water helps you stay cool and avoid dehydration, but it doesn't stop ultraviolet reaching the skin and eyes."
     }
    ],
    "feedback": "Reduce ultraviolet exposure: sunscreen, clothing and hats, sunglasses that block ultraviolet, and less time in strong sun.",
@@ -15737,19 +16120,19 @@
      "why": ""
     },
     {
-     "t": "Sunscreen on every part of their exposed skin",
+     "t": "A few millimetres of aluminium around the source",
      "ok": false,
-     "why": "Sunscreen absorbs ultraviolet. Gamma rays are very penetrating and need thick lead or concrete."
+     "why": "A few millimetres of aluminium stops beta particles, but gamma rays pass through it almost unchanged. Thick lead or concrete is needed."
     },
     {
-     "t": "Dark glasses that fully cover their eyes",
+     "t": "A sheet of paper or card around the source",
      "ok": false,
-     "why": "Glasses protect eyes from ultraviolet. Gamma rays pass through them, so thick lead or concrete is needed."
+     "why": "Paper stops alpha particles. Gamma rays are very penetrating and pass straight through it."
     },
     {
-     "t": "A thin sheet of aluminium around the source",
+     "t": "A thick layer of plastic around the source",
      "ok": false,
-     "why": "Gamma rays pass through thin aluminium almost unchanged. Thick lead or concrete is needed."
+     "why": "Plastic has a low density, so even a thick layer lets most gamma rays through. Thick lead or concrete is needed."
     }
    ],
    "feedback": "Gamma rays are very penetrating, so workers are shielded by thick lead or concrete, kept at a distance, and exposed for as short a time as possible.",
@@ -15759,6 +16142,9 @@
     "shielding"
    ],
    "not_with": [
+    "S26-11",
+    "S26-14",
+    "S26-15",
     "S26-30"
    ],
    "variants": [
@@ -15797,14 +16183,14 @@
      "why": "Mutation and cancer are the dangers from gamma rays. The danger from microwaves is internal heating of body tissue."
     },
     {
-     "t": "It lets microwaves out slowly, so the user's body is not heated inside.",
+     "t": "It absorbs the microwaves, so the user's body is not heated inside.",
      "ok": false,
-     "why": "The metal reflects the microwaves back in. Any leaking out could heat the user's body tissue."
+     "why": "Metal reflects microwaves; it doesn't absorb them. The case and mesh send the microwaves back into the oven, so they stay inside."
     },
     {
-     "t": "It lets microwaves out slowly, so the user's cells do not mutate.",
+     "t": "It absorbs the microwaves, so the user's cells do not mutate.",
      "ok": false,
-     "why": "The metal reflects the microwaves back in. The danger from microwaves is internal heating, not mutation."
+     "why": "Metal reflects microwaves back in, and the danger from microwaves is internal heating, not mutation."
     }
    ],
    "feedback": "Metal reflects microwaves, so the case and the door mesh keep them inside the oven. Microwaves escaping could heat the user's body tissue from inside.",
@@ -15815,7 +16201,9 @@
    ],
    "not_with": [
     "S26-04",
-    "S26-21"
+    "S26-20",
+    "S26-21",
+    "S26-22"
    ],
    "use": [
     "check",
@@ -15869,6 +16257,12 @@
     "cancer"
    ],
    "not_with": [
+    "S26-20",
+    "S26-21",
+    "S26-22",
+    "S26-23",
+    "S26-24",
+    "S26-25",
     "S26-26",
     "S26-28",
     "S26-32"
@@ -15907,17 +16301,30 @@
     "dont go out at midday",
     "dont stay in the sun too long",
     "dont sunbathe",
-    "dont stay out in the sun for long"
+    "dont stay out in the sun for long",
+    "use sun lotion",
+    "suntan lotion",
+    "wear a cap"
    ],
    "reject": [
     "sunbed",
     "use a sunbed",
     "stay out longer",
     "wear dark glasses",
+    "dark glasses",
     "drink water",
     "go in the sun when it is cloudy",
     "lead",
-    "wear lead"
+    "wear lead",
+    "dont use sunscreen",
+    "dont wear sunscreen",
+    "dont wear a hat",
+    "no sunscreen",
+    "not wearing sunscreen",
+    "dont use sun cream",
+    "do not use sunscreen",
+    "do not wear sunscreen",
+    "do not wear a hat"
    ],
    "tests": {
     "right": [
@@ -15938,19 +16345,35 @@
      "stay out of the sun",
      "wear long sleeves",
      "use factor 50 sunblock",
-     "sit under an umbrella"
+     "sit under an umbrella",
+     "use sun screen",
+     "use sun lotion",
+     "put on suntan lotion",
+     "wear dark clothing",
+     "stay under a tree",
+     "stay out of direct sunlight",
+     "wear a cap",
+     "don't go in the sun",
+     "dont stay out too long",
+     "avoid going out between 11 and 3",
+     "do not stay in the sun for too long",
+     "wear dark sunglasses"
     ],
     "wrong": [
      "use a sunbed",
      "stay out longer",
      "drink water",
      "wear dark glasses",
+     "dark glasses",
      "wear lead",
      "lead",
      "don't use sunscreen",
      "nothing",
      "take off your hat",
-     "spend more time in the sun"
+     "spend more time in the sun",
+     "go out at midday",
+     "stay out in the sun all day",
+     "do not use sunscreen"
     ]
    },
    "feedback": "Ways to reduce ultraviolet exposure: sunscreen, clothing and hats, sunglasses that block ultraviolet, shade, and less time in strong sun.",
@@ -15963,10 +16386,20 @@
     "use a sunbed": "Sunbeds give out ultraviolet too.",
     "stay out longer": "More time in the sun means more ultraviolet.",
     "wear dark glasses": "Dark glasses only help if they block ultraviolet. Say 'sunglasses that block UV'.",
+    "dark glasses": "Dark glasses only help if they block ultraviolet. Say 'sunglasses that block UV'.",
     "drink water": "Water helps you stay cool, but it doesn't block ultraviolet.",
     "go in the sun when it is cloudy": "Much of the ultraviolet still gets through cloud.",
     "lead": "Lead shields against gamma rays. For ultraviolet, sunscreen, clothing or shade is enough.",
-    "wear lead": "Lead shields against gamma rays. For ultraviolet, sunscreen, clothing or shade is enough."
+    "wear lead": "Lead shields against gamma rays. For ultraviolet, sunscreen, clothing or shade is enough.",
+    "dont use sunscreen": "Sunscreen absorbs ultraviolet before it reaches the skin, so using it reduces the risk.",
+    "dont wear sunscreen": "Sunscreen absorbs ultraviolet before it reaches the skin, so wearing it reduces the risk.",
+    "dont use sun cream": "Sun cream absorbs ultraviolet before it reaches the skin, so using it reduces the risk.",
+    "dont wear a hat": "A hat shades the face and eyes from ultraviolet, so wearing one reduces the risk.",
+    "no sunscreen": "Sunscreen absorbs ultraviolet before it reaches the skin, so using it reduces the risk.",
+    "not wearing sunscreen": "Sunscreen absorbs ultraviolet before it reaches the skin, so wearing it reduces the risk.",
+    "do not use sunscreen": "Sunscreen absorbs ultraviolet before it reaches the skin, so using it reduces the risk.",
+    "do not wear sunscreen": "Sunscreen absorbs ultraviolet before it reaches the skin, so wearing it reduces the risk.",
+    "do not wear a hat": "A hat shades the face and eyes from ultraviolet, so wearing one reduces the risk."
    },
    "not_with": [
     "S26-25",
@@ -15991,6 +16424,13 @@
      "block"
     ],
     [
+     "sun",
+     "screen"
+    ],
+    [
+     "lotion"
+    ],
+    [
      "clothes"
     ],
     [
@@ -16009,7 +16449,16 @@
      "hat"
     ],
     [
+     "cap"
+    ],
+    [
      "shade"
+    ],
+    [
+     "shady"
+    ],
+    [
+     "tree"
     ],
     [
      "indoors"
@@ -16074,15 +16523,92 @@
      "midday"
     ],
     [
+     "avoid",
+     "out"
+    ],
+    [
+     "avoid",
+     "between"
+    ],
+    [
      "factor"
     ],
     [
      "spf"
+    ],
+    [
+     "out",
+     "of",
+     "sun"
+    ],
+    [
+     "out",
+     "of",
+     "sunlight"
+    ],
+    [
+     "out",
+     "of",
+     "sunshine"
+    ],
+    [
+     "direct",
+     "sunlight"
+    ],
+    [
+     "dont",
+     "go",
+     "sun"
+    ],
+    [
+     "dont",
+     "stay",
+     "sun"
+    ],
+    [
+     "dont",
+     "sunbathe"
+    ],
+    [
+     "dont",
+     "long"
+    ],
+    [
+     "dont",
+     "midday"
+    ],
+    [
+     "dont",
+     "between"
+    ],
+    [
+     "not",
+     "go",
+     "sun"
+    ],
+    [
+     "not",
+     "stay",
+     "sun"
+    ],
+    [
+     "not",
+     "sunbathe"
+    ],
+    [
+     "not",
+     "long"
+    ],
+    [
+     "not",
+     "midday"
+    ],
+    [
+     "not",
+     "between"
     ]
    ],
    "reject_words": [
-    "not",
-    "dont",
     "never",
     "no",
     "nothing",
@@ -16092,7 +16618,6 @@
     "sunbed",
     "sunbeds",
     "longer",
-    "dark",
     "lead"
    ],
    "use": [
@@ -16152,65 +16677,70 @@
    "spec": "P3.13",
    "type": "twotier",
    "level": 3,
-   "stem": "Part of the coating inside a fluorescent tube has flaked off, leaving a patch of bare glass that lets ultraviolet through.",
+   "stem": "In an empty hospital room, a lamp gives out strong ultraviolet to kill bacteria on the surfaces. A cleaner walks in while the lamp is still switched on.",
    "tier1": {
-    "q": "Who could be at risk?",
+    "q": "Which parts of the cleaner's body are most at risk?",
     "options": [
      {
-      "t": "People sitting close to the lamp for hours",
+      "t": "The skin and the eyes",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Nobody, because the lamp still gives out light",
+      "t": "The organs deep inside",
       "ok": false,
-      "why": "The light isn't the problem: ultraviolet now escapes through the bare patch."
+      "why": "Ultraviolet doesn't get far into the body: it is absorbed by the skin and the eyes. Gamma rays are the ones that reach organs deep inside."
      },
      {
-      "t": "Only someone who touches the hot glass",
+      "t": "None, as the lamp is not hot",
       "ok": false,
-      "why": "Ultraviolet travels out through the bare patch, so you don't have to touch the lamp to be exposed."
+      "why": "Ultraviolet doesn't need to heat you to do harm. It damages surface cells and the eyes, which is why you can get sunburnt on a cool day."
      }
     ]
    },
    "tier2": {
-    "q": "What harm could it do them?",
+    "q": "Why?",
     "options": [
      {
-      "t": "Damage to surface cells of the skin and to the eyes",
+      "t": "Ultraviolet is absorbed at the body's surface, where it damages cells.",
       "ok": true,
       "why": "",
-      "sup": "People sitting close to the lamp for hours"
+      "sup": "The skin and the eyes"
      },
      {
-      "t": "Burns to the skin from the heat of the glass",
+      "t": "Ultraviolet passes deep into the body and heats the tissue there.",
       "ok": false,
-      "why": "That is a burn from touching hot glass, not harm from the ultraviolet.",
-      "sup": "Only someone who touches the hot glass"
+      "why": "Internal heating is the danger from microwaves. Ultraviolet is absorbed at the surface, by the skin and the eyes.",
+      "sup": "The organs deep inside"
      },
      {
-      "t": "Heating of tissue inside the body",
+      "t": "Ultraviolet passes through the skin without being absorbed.",
       "ok": false,
-      "why": "Internal heating is the danger from microwaves. Ultraviolet damages surface cells and eyes.",
-      "sup": "People sitting close to the lamp for hours"
+      "why": "Ultraviolet is absorbed by the skin and the eyes, which is why it damages them. Gamma rays are the ones that mostly pass through.",
+      "sup": "The organs deep inside"
      },
      {
-      "t": "None, as the ultraviolet is absorbed by the air",
+      "t": "Ultraviolet can only cause harm by heating what it hits.",
       "ok": false,
-      "why": "Ultraviolet passes through air. It would reach people near the lamp.",
-      "sup": "Nobody, because the lamp still gives out light"
+      "why": "Ultraviolet damages surface cells and the eyes without needing to heat them. Heating is how infrared and microwaves do harm.",
+      "sup": "None, as the lamp is not hot"
      }
     ]
    },
-   "feedback": "The coating normally absorbs the ultraviolet from the gas. Where it is missing, ultraviolet escapes and could damage the skin's surface cells and the eyes of people nearby for long periods.",
+   "feedback": "Ultraviolet is absorbed by the skin and the eyes. Too much damages surface cells and can cause blindness, so lamps like this are only switched on when nobody is in the room.",
    "key_terms": [
     "ultraviolet",
-    "fluorescent lamp",
-    "surface cells"
+    "surface cells",
+    "blindness"
    ],
    "not_with": [
-    "S26-10",
-    "S26-18"
+    "S26-15",
+    "S26-20",
+    "S26-21",
+    "S26-22",
+    "S26-24",
+    "S26-25",
+    "S26-26"
    ],
    "use": [
     "check",
@@ -16240,9 +16770,9 @@
       "why": ""
      },
      {
-      "t": "A bonfire gives out a lot of gamma rays.",
+      "t": "A bonfire gives out a lot of light.",
       "ok": false,
-      "why": "A bonfire doesn't give out gamma rays. Hot objects give out infrared, which burns the skin."
+      "why": "A bonfire does glow, but visible light isn't what burns the skin. Hot objects give out a lot of infrared, and that is what burns."
      },
      {
       "t": "A bonfire gives out a lot of microwaves.",
@@ -16250,9 +16780,9 @@
       "why": "Hot objects mainly give out infrared. Microwaves heat tissue inside the body; skin burns come from infrared."
      },
      {
-      "t": "A bonfire gives out a lot of x-rays.",
+      "t": "A bonfire gives out a lot of radio waves.",
       "ok": false,
-      "why": "A bonfire doesn't give out x-rays. Hot objects give out infrared, which burns the skin."
+      "why": "Radio waves are used for broadcasting and don't burn the skin. Hot objects give out a lot of infrared, which does."
      }
     ]
    },
@@ -16284,24 +16814,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So thick lead or concrete around the source protects the workers.",
+      "t": "So a thick layer of lead around the source protects the workers.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So sunscreen on the workers' skin protects them.",
+      "t": "So a thin layer of lead around the source protects the workers.",
       "ok": false,
-      "why": "Sunscreen absorbs ultraviolet. Gamma rays are very penetrating, so thick lead or concrete is needed."
+      "why": "Lead is the right idea, but a thin layer lets most gamma rays through. Very penetrating rays need thick lead or concrete."
      },
      {
-      "t": "So dark glasses on the workers' eyes protect them.",
+      "t": "So a thick layer of plastic around the source protects the workers.",
       "ok": false,
-      "why": "Glasses don't stop gamma rays. Thick lead or concrete is needed."
+      "why": "Plastic has a low density, so even a thick layer lets most gamma rays through. Thick lead or concrete is needed."
      },
      {
-      "t": "So a thin sheet of aluminium around the source protects the workers.",
+      "t": "So a thin layer of plastic around the source protects the workers.",
       "ok": false,
-      "why": "Gamma rays pass through thin aluminium almost unchanged. Thick lead or concrete is needed."
+      "why": "A thin layer of plastic can stop beta particles, but gamma rays pass through it almost unchanged. Thick lead or concrete is needed."
      }
     ]
    },
@@ -16352,9 +16882,24 @@
        "why": "In sound the particles vibrate parallel to the direction of travel, so it is longitudinal."
       }
      ]
+    },
+    {
+     "q": "Ripples on a pond",
+     "options": [
+      {
+       "t": "Transverse",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Longitudinal",
+       "ok": false,
+       "why": "The water surface moves up and down while the ripples spread outwards, at right angles to their direction of travel, so ripples are transverse."
+      }
+     ]
     }
    ],
-   "feedback": "Light is a transverse wave: its oscillations are at right angles to its direction of travel. Sound is longitudinal: the particles vibrate parallel to its direction of travel.",
+   "feedback": "Light is a transverse wave: its oscillations are at right angles to its direction of travel. Ripples on water are transverse too. Sound is longitudinal: the particles vibrate parallel to its direction of travel.",
    "key_terms": [
     "transverse",
     "longitudinal"
@@ -16377,7 +16922,7 @@
    "spec": "P3.14",
    "type": "columns",
    "level": 2,
-   "stem": "Light is a transverse wave. Choose one answer in each column.",
+   "stem": "Choose one answer in each column about light.",
    "columns": [
     {
      "q": "Direction of the oscillations",
@@ -16388,47 +16933,51 @@
        "why": ""
       },
       {
-       "t": "In the same direction as it travels",
+       "t": "Parallel to the direction of travel",
        "ok": false,
-       "why": "That would be a longitudinal wave. In a transverse wave the oscillations are at right angles to the direction of travel."
+       "why": "That is a longitudinal wave, such as sound. Light is transverse: it oscillates at right angles to its direction of travel."
       },
       {
-       "t": "Back and forth along the direction of travel",
+       "t": "In circles around the direction of travel",
        "ok": false,
-       "why": "That is a longitudinal wave, such as sound. A transverse wave oscillates at right angles to its direction of travel."
+       "why": "Light is a transverse wave: its oscillations are at right angles to its direction of travel, not round in circles."
       }
      ]
     },
     {
-     "q": "What light can do",
+     "q": "Where it travels fastest",
      "options": [
       {
-       "t": "Be reflected and refracted",
+       "t": "In a vacuum",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Be reflected but not refracted",
+       "t": "In a glass block",
        "ok": false,
-       "why": "Light is refracted too: it changes direction when it passes into glass or water at an angle."
+       "why": "Light slows down in glass, which is why it bends towards the normal as it enters. It travels fastest in a vacuum."
       },
       {
-       "t": "Be refracted but not reflected",
+       "t": "In deep water",
        "ok": false,
-       "why": "Light is reflected too: that is how you see yourself in a mirror."
+       "why": "Light slows down in water too. It travels fastest in a vacuum (and almost as fast in air)."
       }
      ]
     }
    ],
-   "feedback": "Light is transverse: it oscillates at right angles to its direction of travel. It can be both reflected and refracted.",
+   "feedback": "Light is transverse: it oscillates at right angles to its direction of travel. It travels fastest in a vacuum and slows down in glass and water, which is why it refracts.",
    "key_terms": [
     "transverse",
-    "reflection",
     "refraction"
    ],
    "not_with": [
     "S27-01",
-    "S27-03"
+    "S27-03",
+    "S27-21",
+    "S27-22",
+    "S27-26",
+    "S27-32",
+    "S27-34"
    ],
    "use": [
     "check",
@@ -16446,44 +16995,49 @@
    "stem": "Which of these are true for light? Choose all that apply.",
    "options": [
     {
-     "t": "It can be reflected.",
+     "t": "It can be reflected, as in a mirror.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It can be refracted.",
+     "t": "It passes through a vacuum.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It can travel through a vacuum.",
+     "t": "It oscillates across its direction of travel.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It travels as compressions and rarefactions.",
+     "t": "It is made of compressions and rarefactions.",
      "ok": false,
      "why": "Compressions and rarefactions belong to longitudinal waves such as sound. Light is transverse."
     },
     {
-     "t": "It needs particles to pass it on.",
+     "t": "It travels faster in glass than in air.",
      "ok": false,
-     "why": "Light is an electromagnetic wave and can travel through a vacuum, like light from the Sun. Sound needs particles."
+     "why": "Light slows down in glass. That is why it bends towards the normal as it enters a glass block."
     },
     {
-     "t": "It oscillates parallel to its direction of travel.",
+     "t": "It bends away from the normal entering glass.",
      "ok": false,
-     "why": "That is longitudinal. Light is transverse: it oscillates at right angles to its direction of travel."
+     "why": "Light slows down as it enters glass, so it bends towards the normal. It bends away when it speeds up, leaving the glass."
     }
    ],
-   "feedback": "Light is a transverse electromagnetic wave. It can be reflected and refracted, and it can travel through a vacuum.",
+   "feedback": "Light is a transverse electromagnetic wave: it oscillates at right angles to its direction of travel. It can be reflected and refracted, and it can travel through a vacuum.",
    "key_terms": [
     "transverse",
     "reflection",
     "refraction"
    ],
    "not_with": [
-    "S27-02"
+    "S27-01",
+    "S27-02",
+    "S27-21",
+    "S27-22",
+    "S27-31",
+    "S27-34"
    ],
    "use": [
     "check",
@@ -16824,9 +17378,9 @@
      "why": ""
     },
     {
-     "t": "The angle between the incident and reflected rays is 90°.",
+     "t": "The reflected ray is at right angles to the incident ray.",
      "ok": false,
-     "why": "The angle between the two rays is the angle of incidence plus the angle of reflection. It is 90° only for a 45° ray."
+     "why": "The angle between the two rays is the angle of incidence plus the angle of reflection. It is a right angle only for a 45° ray."
     },
     {
      "t": "The angle of incidence plus the angle of reflection is 90°.",
@@ -16844,6 +17398,9 @@
     "law of reflection",
     "angle of incidence",
     "angle of reflection"
+   ],
+   "not_with": [
+    "S27-10"
    ],
    "use": [
     "check",
@@ -16900,10 +17457,10 @@
       "sup": "Through the mirror without bending"
      },
      {
-      "t": "The angle to the mirror is 90°, so the angle of reflection is 90°.",
+      "t": "The ray is at 90° to the mirror, so it passes straight through.",
       "ok": false,
-      "why": "The angle of reflection is measured from the normal, not the mirror. Along the normal, it is 0°.",
-      "sup": "Along the surface of the mirror"
+      "why": "A mirror reflects light. Measured from the normal, the angle of incidence is 0°, so the angle of reflection is 0°: straight back.",
+      "sup": "Through the mirror without bending"
      }
     ]
    },
@@ -16932,19 +17489,19 @@
      "why": ""
     },
     {
-     "t": "She measured both angles from the normal by mistake.",
+     "t": "She read one angle off the protractor's wrong scale.",
      "ok": false,
-     "why": "Both angles should be measured from the normal. Then they would be equal. Her two angles add up to 90°, which shows one was measured from the mirror."
+     "why": "Reading the wrong scale gives 180° minus the angle, so the two angles would add up to 180°, not 90°. One was measured from the mirror."
     },
     {
-     "t": "The mirror refracted some of the light by mistake.",
+     "t": "She swapped the two angles when she wrote them down.",
      "ok": false,
-     "why": "A mirror reflects; refraction would not explain angles that add up to exactly 90°. One angle was measured from the mirror."
+     "why": "The two angles should be equal, so swapping them would change nothing. Angles that add up to 90° show one was measured from the mirror."
     },
     {
-     "t": "The ray of light speeded up after it was reflected.",
+     "t": "She shone the ray in at too steep an angle.",
      "ok": false,
-     "why": "Reflection doesn't change the speed of light in the same material. The angles add up to 90°, so one was measured from the mirror."
+     "why": "The law of reflection works at any angle: the two angles are always equal. Angles that add up to 90° show one was measured from the mirror."
     }
    ],
    "feedback": "Measured from the normal, the angles of incidence and reflection are equal. Two angles that add up to 90° show one was measured from the mirror's surface, a common exam mistake.",
@@ -17119,19 +17676,19 @@
       "why": ""
      },
      {
-      "t": "Angle between reflected ray and mirror = 90° − 70°",
+      "t": "Angle between reflected ray and mirror = 90° + 35°",
       "ok": false,
-      "why": "35° is the angle of reflection, measured from the normal. The mirror is at 90° to the normal, so take 35° from 90°."
+      "why": "The reflected ray lies between the normal and the mirror, so its angle to the mirror is 90° minus the angle of reflection. 125° would be past the mirror."
      },
      {
-      "t": "Angle between reflected ray and mirror = 180° − 70°",
+      "t": "Angle between reflected ray and mirror = 70° − 35°",
       "ok": false,
-      "why": "The mirror is at 90° to the normal, not 180°, and the angle of reflection is 35°, not 70°. Use 90° − 35°."
+      "why": "70° is the angle between the two rays, not between the normal and the mirror. The mirror is at 90° to the normal: 90° − 35°."
      },
      {
-      "t": "Angle between reflected ray and mirror = 35° + 35°",
+      "t": "Angle between reflected ray and mirror = 70° + 35°",
       "ok": false,
-      "why": "That is back to the angle between the two rays. The mirror is at 90° to the normal, so use 90° − 35°."
+      "why": "70° is the angle between the two rays, and adding takes you past the mirror. The mirror is at 90° to the normal: 90° − 35°."
      }
     ]
    },
@@ -17162,19 +17719,19 @@
      "why": ""
     },
     {
-     "t": "A line along the surface, through the point the ray meets it",
+     "t": "A line at 90° to the ray, where it meets the surface",
+     "ok": false,
+     "why": "The normal doesn't depend on the direction of the ray. It is always at 90° to the surface, and angles are measured from it."
+    },
+    {
+     "t": "A line parallel to the surface, where the ray meets it",
      "ok": false,
      "why": "That is the boundary itself. The normal is at 90° to the surface, and angles are measured from it."
     },
     {
-     "t": "A line parallel to the incident ray, through the surface",
+     "t": "A line parallel to the ray, where it meets the surface",
      "ok": false,
-     "why": "The normal doesn't depend on the ray at all. It is always at 90° to the surface."
-    },
-    {
-     "t": "A line along the reflected ray, from where the ray meets the surface",
-     "ok": false,
-     "why": "The reflected ray is drawn on the other side of the normal. The normal itself is at 90° to the surface."
+     "why": "That would just extend the ray. The normal is at 90° to the surface, whatever direction the ray comes from."
     }
    ],
    "feedback": "The normal is a line drawn at 90° to a surface where a ray meets it. Angles of incidence, reflection and refraction are all measured from the normal.",
@@ -17217,22 +17774,22 @@
      ]
     },
     {
-     "q": "Angle of refraction",
+     "q": "Speed in the glass",
      "options": [
       {
-       "t": "Smaller than the angle of incidence",
+       "t": "Slower than in the air",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Larger than the angle of incidence",
+       "t": "Faster than in the air",
        "ok": false,
-       "why": "Bending towards the normal makes the angle to the normal smaller, not larger."
+       "why": "Light travels more slowly in glass than in air. Slowing down is what makes it bend towards the normal."
       },
       {
-       "t": "Equal to the angle of incidence",
+       "t": "The same as in the air",
        "ok": false,
-       "why": "Equal angles would mean no bending. Entering glass at an angle, the ray bends towards the normal, so the angle gets smaller."
+       "why": "If the speed stayed the same, the ray wouldn't change direction. Light slows down in glass."
       }
      ]
     }
@@ -17244,7 +17801,11 @@
     "angle of refraction"
    ],
    "not_with": [
+    "S27-02",
+    "S27-03",
     "S27-22",
+    "S27-26",
+    "S27-32",
     "S27-34"
    ],
    "use": [
@@ -17282,22 +17843,22 @@
      ]
     },
     {
-     "q": "Angle in the air",
+     "q": "Speed in the air",
      "options": [
       {
-       "t": "Larger than the angle inside the glass",
+       "t": "Faster than in the glass",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Smaller than the angle inside the glass",
+       "t": "Slower than in the glass",
        "ok": false,
-       "why": "Bending away from the normal makes the angle to the normal larger."
+       "why": "Light travels faster in air than in glass. Speeding up is what makes it bend away from the normal."
       },
       {
-       "t": "Equal to the angle inside the glass",
+       "t": "The same as in the glass",
        "ok": false,
-       "why": "Equal angles would mean no bending. Leaving the glass at an angle, the ray bends away from the normal."
+       "why": "If the speed stayed the same, the ray wouldn't change direction. Light speeds up as it leaves the glass."
       }
      ]
     }
@@ -17308,8 +17869,12 @@
     "normal"
    ],
    "not_with": [
+    "S27-02",
+    "S27-03",
     "S27-21",
     "S27-24",
+    "S27-26",
+    "S27-32",
     "S27-34"
    ],
    "use": [
@@ -17367,24 +17932,24 @@
    "stem": "A ray of light passes through a rectangular glass block, entering one face at an angle and leaving through the opposite, parallel face. How does the ray leaving the block compare with the ray going in?",
    "options": [
     {
-     "t": "Parallel to it, but shifted sideways",
+     "t": "Parallel to it, and shifted sideways",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Along exactly the same line as it",
+     "t": "Parallel to it, on the same line",
      "ok": false,
      "why": "The ray bends at both faces, so it ends up shifted sideways. Only a ray along the normal stays on the same line."
     },
     {
-     "t": "Bent away, at a larger angle than it",
+     "t": "Closer to the normal, and shifted sideways",
      "ok": false,
-     "why": "It bends towards the normal going in and away by the same amount coming out, so it ends up parallel to the ray going in."
+     "why": "Leaving the glass, the ray speeds up and bends away from the normal by the same amount it bent towards it going in. So it ends up parallel to the ray going in, not closer to the normal."
     },
     {
-     "t": "Bent towards, at a smaller angle than it",
+     "t": "Closer to the normal, on the same line",
      "ok": false,
-     "why": "It bends back by the same amount as it leaves, so it ends up parallel to the ray going in, not at a smaller angle."
+     "why": "The ray bends away from the normal as it leaves, so it ends up parallel to the ray going in, and the two bends shift it sideways."
     }
    ],
    "feedback": "At the first face the ray bends towards the normal; at the parallel second face it bends away by the same amount. The ray leaving is parallel to the ray going in, but shifted sideways. Examiners report students not drawing the rays parallel.",
@@ -17606,7 +18171,7 @@
    "stem": "Which of these should a student do when drawing a ray diagram? Choose all that apply.",
    "options": [
     {
-     "t": "Draw every ray and normal with a ruler.",
+     "t": "Use a ruler for every ray and normal.",
      "ok": true,
      "why": ""
     },
@@ -17621,19 +18186,19 @@
      "why": ""
     },
     {
-     "t": "Measure every angle from the surface.",
+     "t": "Leave the arrows off the rays for neatness.",
      "ok": false,
-     "why": "Angles of incidence, reflection and refraction are measured from the normal, not the surface. Examiners report this as the most common angle mistake."
+     "why": "Arrows show which way the light travels. Without them, you can't tell the incident ray from the reflected or refracted ray."
     },
     {
-     "t": "Draw every normal along the surface.",
+     "t": "Draw a smooth curve where each ray bends.",
      "ok": false,
-     "why": "The normal is at 90° to the surface, where the ray meets it."
+     "why": "Light changes direction suddenly at the boundary, so a refracted ray is two straight lines that meet at the surface, not a curve."
     },
     {
-     "t": "Draw every ray freehand to save time.",
+     "t": "Draw thick lines so each ray shows up clearly.",
      "ok": false,
-     "why": "Rays and normals should be drawn with a ruler. Examiners report marks lost for normals that were not at 90°."
+     "why": "Thick lines make the angles hard to measure accurately. Use a sharp pencil for thin, clear lines."
     }
    ],
    "feedback": "Use a ruler and a sharp pencil, draw the normal at 90° to the surface where the ray meets it, add arrows to show the direction, and measure every angle from the normal.",
@@ -17708,9 +18273,9 @@
      "why": ""
     },
     {
-     "t": "On the same side of the normal as the incident ray",
+     "t": "Back into the air, at the same angle as the incident ray",
      "ok": false,
-     "why": "The light carries on forwards into the glass, so it crosses to the other side of the normal. Examiners report this as a common mistake."
+     "why": "That is the reflected ray. The refracted ray carries on into the glass, on the other side of the normal. Examiners report rays drawn on the wrong side of the normal as a common mistake."
     },
     {
      "t": "Along the normal, whatever the angle of incidence",
@@ -17829,6 +18394,7 @@
     "S27-21",
     "S27-22",
     "S27-24",
+    "S27-25",
     "S27-32"
    ],
    "use": [
@@ -17967,9 +18533,9 @@
      "why": ""
     },
     {
-     "t": "A region where the air particles are furthest apart",
+     "t": "A region where the air pressure is lowest",
      "ok": false,
-     "why": "That is a rarefaction. In a compression the particles are squashed closest together."
+     "why": "Low pressure is where the particles are spread out: a rarefaction. In a compression they are closest together, so the pressure is highest."
     },
     {
      "t": "The highest point the air particles reach",
@@ -18008,7 +18574,15 @@
     "an echo",
     "echos",
     "the echo",
-    "eco"
+    "eco",
+    "reflected sound",
+    "a reflected sound wave",
+    "reflected sound wave",
+    "reflected sound waves",
+    "an echo reflected sound",
+    "echo reflected sound",
+    "echo reflection",
+    "an echo a reflected sound"
    ],
    "reject": [
     "refraction",
@@ -18016,8 +18590,10 @@
     "vibration",
     "resonance",
     "reverb",
+    "reverberation",
     "compression",
-    "frequency"
+    "frequency",
+    "refracted sound"
    ],
    "tests": {
     "right": [
@@ -18025,7 +18601,10 @@
      "an echo",
      "echoe",
      "ecco",
-     "echoes"
+     "echoes",
+     "reflected sound",
+     "a reflected sound wave",
+     "an echo (reflected sound)"
     ],
     "wrong": [
      "refraction",
@@ -18033,7 +18612,9 @@
      "resonance",
      "compression",
      "sound wave",
-     "amplitude"
+     "amplitude",
+     "reverberation",
+     "refracted sound"
     ]
    },
    "feedback": "An echo is a reflected sound. Sound waves can be reflected, like light from a mirror, and refracted.",
@@ -18048,6 +18629,8 @@
     "vibration": "Sound is made of vibrations, but the reflected sound you hear is called an echo.",
     "resonance": "Resonance is something different. A reflected sound is an echo.",
     "reverb": "Name it: a single reflected sound is an echo.",
+    "reverberation": "Reverberation is many reflections blurring together in a room. A single reflected sound you hear separately is an echo.",
+    "refracted sound": "Refraction is a change of direction passing into a new material. Sound bouncing back is reflected: an echo.",
     "compression": "A compression is part of the sound wave. The reflected sound is an echo.",
     "frequency": "Frequency is a property of the wave. The reflected sound is an echo."
    },
@@ -18121,27 +18704,27 @@
      "why": ""
     },
     {
-     "t": "They can be refracted.",
+     "t": "They can bend at a boundary.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "They can travel through a vacuum.",
+     "t": "They can cross a vacuum.",
      "ok": false,
      "why": "Sound is passed on by vibrating particles, so it can't travel through a vacuum, where there are none."
     },
     {
-     "t": "They travel at the speed of light in air.",
-     "ok": false,
-     "why": "Light is far faster. Sound travels at about 340 m/s in air."
-    },
-    {
-     "t": "They are part of the electromagnetic spectrum.",
+     "t": "They are electromagnetic.",
      "ok": false,
      "why": "Sound is a vibration of particles, not an electromagnetic wave."
+    },
+    {
+     "t": "They travel as fast as light.",
+     "ok": false,
+     "why": "Light is far faster. Sound travels at about 340 m/s in air; light at 300 000 000 m/s."
     }
    ],
-   "feedback": "Sound is a longitudinal wave. It can be reflected (echoes) and refracted, but it needs a material to travel through.",
+   "feedback": "Sound is a longitudinal wave. It can be reflected (echoes) and refracted (it bends when it passes into a new material at an angle), but it needs a material to travel through.",
    "key_terms": [
     "longitudinal",
     "reflection",
@@ -18169,12 +18752,12 @@
    "spec": "P3.23",
    "type": "twotier",
    "level": 2,
-   "stem": "A bell rings inside a sealed glass jar. A pump slowly removes all the air from the jar.",
+   "stem": "A bell rings inside a sealed glass jar. A pump slowly removes almost all the air from the jar.",
    "tier1": {
     "q": "What happens to the sound heard outside the jar?",
     "options": [
      {
-      "t": "It fades until it can no longer be heard",
+      "t": "It fades until it can hardly be heard",
       "ok": true,
       "why": ""
      },
@@ -18194,10 +18777,10 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Sound is passed on by particles, and a vacuum has none.",
+      "t": "Sound is passed on by particles, and very few are left.",
       "ok": true,
       "why": "",
-      "sup": "It fades until it can no longer be heard"
+      "sup": "It fades until it can hardly be heard"
      },
      {
       "t": "Sound is a transverse wave, so it can cross a vacuum.",
@@ -18219,7 +18802,7 @@
      }
     ]
    },
-   "feedback": "Sound is a longitudinal wave passed on by vibrating particles. With no air in the jar there is nothing to carry the vibrations from the bell, so the sound fades away. Light can still cross the vacuum, so you still see the bell.",
+   "feedback": "Sound is a longitudinal wave passed on by vibrating particles. With almost no air left in the jar there is almost nothing to carry the vibrations from the bell, so the sound fades away. Light can cross a vacuum, so you still see the bell.",
    "key_terms": [
     "sound",
     "longitudinal",
@@ -18263,38 +18846,38 @@
      ]
     },
     {
-     "q": "What sound waves can do",
+     "q": "In a vacuum, sound",
      "options": [
       {
-       "t": "Be reflected and refracted",
+       "t": "Does not travel at all",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Be reflected but not refracted",
+       "t": "Travels as fast as light",
        "ok": false,
-       "why": "Sound is refracted too: it changes direction when its speed changes, for example passing from warm into cool air."
+       "why": "Light can cross a vacuum, but sound is not electromagnetic: it needs particles to pass the vibrations on."
       },
       {
-       "t": "Be refracted but not reflected",
+       "t": "Travels faster than in air",
        "ok": false,
-       "why": "Sound is reflected too: an echo is reflected sound."
+       "why": "With no particles there is nothing to pass the vibrations on, so sound can't travel through a vacuum at all."
       }
      ]
     }
    ],
-   "feedback": "Sound is a longitudinal wave, and like light it can be both reflected (echoes) and refracted.",
+   "feedback": "Sound is a longitudinal wave passed on by vibrating particles, so it can't travel through a vacuum. Like light, it can be reflected (echoes) and refracted.",
    "key_terms": [
     "longitudinal",
-    "reflection",
-    "refraction",
-    "sound"
+    "sound",
+    "vacuum"
    ],
    "not_with": [
     "S27-01",
     "S27-40",
     "S27-43",
     "S27-44",
+    "S27-45",
     "S27-48"
    ],
    "use": [
@@ -18309,7 +18892,7 @@
    "spec": "P3.23",
    "type": "mcq",
    "level": 1,
-   "stem": "A ship sends a pulse of sound down through the water. The ship detects the pulse after it bounces off the sea bed. Which property of sound does this use?",
+   "stem": "A ship sends a pulse of sound down through the water. A moment later the ship detects the pulse coming back up from the sea bed. Which property of sound does this use?",
    "options": [
     {
      "t": "Sound can be reflected.",
@@ -18317,9 +18900,9 @@
      "why": ""
     },
     {
-     "t": "Sound can be refracted.",
+     "t": "Sound is an electromagnetic wave.",
      "ok": false,
-     "why": "Refraction is a change of direction passing into a new material. Bouncing back off the sea bed is reflection."
+     "why": "Sound is a vibration of particles, not an electromagnetic wave. The pulse comes back because the sea bed reflects it."
     },
     {
      "t": "Sound is a transverse wave.",
@@ -18367,7 +18950,19 @@
     "in line with it",
     "same direction as the wave",
     "in line",
-    "in line with the direction of travel"
+    "in line with the direction of travel",
+    "parallel not perpendicular",
+    "they are parallel not perpendicular",
+    "parallel not at right angles",
+    "they are parallel not at right angles",
+    "in the same direction not at right angles",
+    "same direction not at right angles",
+    "same direction not perpendicular",
+    "parallel not transverse",
+    "parallel and not perpendicular",
+    "parallel rather than perpendicular",
+    "parallel instead of perpendicular",
+    "parallel not across"
    ],
    "reject": [
     "perpendicular",
@@ -18376,7 +18971,11 @@
     "up and down",
     "opposite",
     "sideways",
-    "across"
+    "across",
+    "antiparallel",
+    "anti parallel",
+    "opposite direction",
+    "opposite directions"
    ],
    "tests": {
     "right": [
@@ -18391,8 +18990,15 @@
      "back and forth in the direction of travel",
      "along the direction of the wave",
      "in line with the direction of travel",
-     "parallel (or anti-parallel)",
-     "they are parallel to each other"
+     "they are parallel to each other",
+     "the same way",
+     "in the direction the wave travels",
+     "they vibrate in the direction of travel",
+     "they go the same way as the wave",
+     "same",
+     "both the same",
+     "they are parallel not perpendicular",
+     "in the same direction, not at right angles"
     ],
     "wrong": [
      "perpendicular",
@@ -18404,7 +19010,11 @@
      "not parallel",
      "sideways",
      "they move with the wave",
-     "across the direction of travel"
+     "across the direction of travel",
+     "antiparallel",
+     "anti-parallel",
+     "opposite directions",
+     "not the same"
     ]
    },
    "feedback": "In a longitudinal wave such as sound, the particles vibrate parallel to the direction the wave travels (back and forth along it). In a transverse wave they vibrate at right angles to it.",
@@ -18420,7 +19030,11 @@
     "up and down": "Up and down across the direction of travel is transverse. Sound particles vibrate back and forth along it.",
     "opposite": "Too vague: the particles move both ways, back and forth along the direction of travel. Say parallel.",
     "sideways": "Sideways is across the direction of travel: transverse. Sound vibrations are parallel to it.",
-    "across": "Across the direction of travel is transverse. Sound vibrations are parallel to it."
+    "across": "Across the direction of travel is transverse. Sound vibrations are parallel to it.",
+    "antiparallel": "Antiparallel means pointing in opposite directions. The particles vibrate back and forth along the direction of travel: parallel to it.",
+    "anti parallel": "Antiparallel means pointing in opposite directions. The particles vibrate back and forth along the direction of travel: parallel to it.",
+    "opposite direction": "The particles move both ways, back and forth along the direction of travel. Say parallel.",
+    "opposite directions": "The particles move both ways, back and forth along the direction of travel. Say parallel."
    },
    "not_with": [
     "S27-01",
@@ -18468,11 +19082,23 @@
      "forwards"
     ],
     [
-     "antiparallel"
+     "same",
+     "way"
     ],
     [
-     "anti",
-     "parallel"
+     "direction",
+     "travel"
+    ],
+    [
+     "direction",
+     "travels"
+    ],
+    [
+     "direction",
+     "wave"
+    ],
+    [
+     "same"
     ]
    ],
    "reject_words": [
@@ -18485,7 +19111,9 @@
     "sideways",
     "across",
     "opposite",
-    "transverse"
+    "transverse",
+    "anti",
+    "antiparallel"
    ],
    "use": [
     "check",
@@ -18537,6 +19165,13 @@
     "longitudinal",
     "vibration",
     "sound"
+   ],
+   "not_with": [
+    "S27-40",
+    "S27-41",
+    "S27-44",
+    "S27-46",
+    "S27-48"
    ],
    "use": [
     "check",
@@ -18603,24 +19238,24 @@
    "stem": "A ray of light passes from air into a rectangular glass block. The angle of incidence is 40°. What happens to the ray as it enters the glass?",
    "options": [
     {
-     "t": "It bends towards the normal.",
+     "t": "It slows down and bends towards the normal.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It bends away from the normal.",
+     "t": "It slows down and bends away from the normal.",
      "ok": false,
-     "why": "Light slows down as it goes from air into glass, so it bends towards the normal. It bends away from the normal when it leaves the glass."
+     "why": "It does slow down, but slowing down as it enters makes it bend towards the normal. It bends away from the normal when it speeds up leaving the glass."
     },
     {
-     "t": "It carries on in a straight line.",
+     "t": "It speeds up and bends towards the normal.",
      "ok": false,
-     "why": "A ray only goes straight on if it meets the surface along the normal (angle of incidence 0°). At 40° it changes direction."
+     "why": "It does bend towards the normal, but light travels more slowly in glass than in air, so it slows down."
     },
     {
-     "t": "It reflects back into the air.",
+     "t": "It speeds up and bends away from the normal.",
      "ok": false,
-     "why": "A little light is reflected, but the ray you trace goes into the glass and bends towards the normal."
+     "why": "That is what happens when light leaves glass. Going in, it slows down and bends towards the normal."
     }
    ],
    "feedback": "Going from air into glass, light slows down and bends towards the normal, so the angle of refraction is smaller than the angle of incidence.",
@@ -18732,13 +19367,13 @@
     "q": "Why?",
     "options": [
      {
-      "t": "It slows down, but it meets the boundary at 90°.",
+      "t": "It slows down, but it travels along the normal.",
       "ok": true,
       "why": "",
       "sup": "It goes straight on"
      },
      {
-      "t": "Its speed stays the same at a 90° boundary.",
+      "t": "It keeps the same speed along the normal.",
       "ok": false,
       "why": "It still slows down in glass. Only its direction stays the same.",
       "sup": "It goes straight on"
@@ -18887,9 +19522,9 @@
      "why": ""
     },
     {
-     "t": "It travels along the curved side, which has no normal to bend from.",
+     "t": "It meets the curved side at a small angle, so it bends too little to see.",
      "ok": false,
-     "why": "Every point on a curved surface has a normal: the radius through that point. The ray travels along it, so it doesn't bend."
+     "why": "Aimed at the centre, its angle of incidence is exactly 0°, not just small: it travels along a radius, which is the normal, so it doesn't bend at all."
     },
     {
      "t": "It slows down only at a flat side, never at a curved side.",
@@ -19147,14 +19782,14 @@
      "why": ""
     },
     {
-     "t": "So the light bends more as it enters the glass.",
+     "t": "So the angles can be read straight off the ray box.",
      "ok": false,
-     "why": "The width of the beam doesn't change how much it bends. A thin ray is just easier to mark accurately."
+     "why": "A ray box has no scale. The angles are measured on the tracing with a protractor. A thin ray is used because its centre can be marked accurately."
     },
     {
-     "t": "So the light travels faster through the glass.",
+     "t": "So the ray is bright enough to see through the glass.",
      "ok": false,
-     "why": "The speed of light in glass doesn't depend on the width of the beam. A thin ray is easier to mark accurately."
+     "why": "A narrow slit lets through less light, so the ray is dimmer, not brighter. That is why a darkened room helps. A thin ray is used because its centre can be marked accurately."
     },
     {
      "t": "So less of the light is reflected by the glass.",
@@ -19256,24 +19891,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "It bends towards the normal as it enters.",
+      "t": "It slows down and bends towards the normal as it enters.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "It does not change direction as it enters.",
+      "t": "It slows down and bends away from the normal as it enters.",
       "ok": false,
-      "why": "It enters at an angle, not along the normal, so it bends."
+      "why": "It does slow down, but slowing down makes it bend towards the normal, not away."
      },
      {
-      "t": "It slows down but goes straight on as it enters.",
+      "t": "It speeds up and bends towards the normal as it enters.",
       "ok": false,
-      "why": "It does slow down, but it enters at an angle to the normal, so it also changes direction: towards the normal."
+      "why": "It does bend towards the normal, but light is slower in glass than in air, so it slows down."
      },
      {
-      "t": "It reflects back into the air as it enters.",
+      "t": "It speeds up and bends away from the normal as it enters.",
       "ok": false,
-      "why": "That would be reflection. The ray goes into the glass and bends towards the normal."
+      "why": "That is what happens as it leaves the glass. Going in, it slows down and bends towards the normal."
      }
     ]
    },
@@ -19305,24 +19940,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "It leaves the prism and bends away from the normal.",
+      "t": "It speeds up and bends away from the normal as it leaves.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "It leaves the prism without changing direction.",
+      "t": "It slows down and bends away from the normal as it leaves.",
       "ok": false,
-      "why": "It meets the face at an angle to the normal, so it bends as it leaves."
+      "why": "It does bend away from the normal, but light is faster in air than in glass, so it speeds up."
      },
      {
-      "t": "It reflects back into the prism at the second face.",
+      "t": "It speeds up and bends towards the normal as it leaves.",
       "ok": false,
-      "why": "At a small angle of incidence the ray is below the critical angle, so it leaves the prism."
+      "why": "It does speed up, but speeding up makes it bend away from the normal, not towards it."
      },
      {
-      "t": "It leaves the prism along the second face.",
+      "t": "It slows down and bends towards the normal as it leaves.",
       "ok": false,
-      "why": "That happens only at the critical angle. At a small angle the ray leaves and bends away from the normal."
+      "why": "That is what happens as light enters glass. Leaving, it speeds up and bends away from the normal."
      }
     ]
    },
@@ -19647,7 +20282,7 @@
    "spec": "P3.18",
    "type": "numeric",
    "level": 2,
-   "stem": "A ray of light {q}",
+   "stem": "A ray of light {q} Give your answer to 3 significant figures.",
    "unit": {
     "show": "°"
    },
@@ -19751,7 +20386,7 @@
    "spec": "P3.18",
    "type": "numeric",
    "level": 2,
-   "stem": "A ray of light {q}",
+   "stem": "A ray of light {q} Give your answer to 3 significant figures.",
    "unit": {
     "show": "°"
    },
@@ -19843,7 +20478,7 @@
    "spec": "P3.18",
    "type": "numeric",
    "level": 3,
-   "stem": "A ray of light {q}",
+   "stem": "A ray of light {q} Give your answer to 3 significant figures.",
    "unit": {
     "show": "°"
    },
@@ -19953,9 +20588,9 @@
      "why": "That is upside down: it gives less than 1. The angle in air (i = 55°) goes on top: n = sin i ÷ sin r."
     },
     {
-     "t": "sin (55° ÷ 33°)",
+     "t": "33 ÷ 55",
      "ok": false,
-     "why": "Take the sine of each angle first, then divide: sin 55° ÷ sin 33°."
+     "why": "Two slips: divide the sines, not the angles, and the angle in air (i = 55°) goes on top: n = sin 55° ÷ sin 33°."
     }
    ],
    "feedback": "n = sin i ÷ sin r = sin 55° ÷ sin 33° = 0.819 ÷ 0.545 = 1.50. A refractive index is always more than 1.",
@@ -19985,17 +20620,17 @@
      "why": ""
     },
     {
-     "t": "Dividing i by r, without sines",
+     "t": "Dividing i by r",
      "ok": false,
      "why": "40 ÷ 25 = 1.6, not 0.657. The student did use sines, but the wrong way up."
     },
     {
-     "t": "Measuring both angles from the surface",
+     "t": "Dividing sin i by sin r",
      "ok": false,
-     "why": "With angles from the surface, sin 50° ÷ sin 65° = 0.845, not 0.657."
+     "why": "That is the right method: sin 40° ÷ sin 25° = 1.52, not 0.657. The student turned it upside down."
     },
     {
-     "t": "Dividing r by i, without sines",
+     "t": "Dividing r by i",
      "ok": false,
      "why": "25 ÷ 40 = 0.625, not 0.657. The student did use sines, but the wrong way up."
     }
@@ -20003,6 +20638,9 @@
    "feedback": "sin 25° ÷ sin 40° = 0.423 ÷ 0.643 = 0.657, so the sines were divided the wrong way up. The right answer is sin 40° ÷ sin 25° = 1.52. A refractive index less than 1 is a sign of this mistake.",
    "key_terms": [
     "refractive index"
+   ],
+   "not_with": [
+    "S28-12"
    ],
    "use": [
     "check",
@@ -20041,19 +20679,19 @@
     "q": "Why?",
     "options": [
      {
-      "t": "It bends more in X, so sin r is smaller.",
+      "t": "For X, sin r is smaller, so sin i ÷ sin r is bigger.",
       "ok": true,
       "why": "",
       "sup": "Block X"
      },
      {
-      "t": "It slows down less in X, so it bends more.",
+      "t": "Light slows down less in X, so it bends more.",
       "ok": false,
       "why": "Bending more means the light slows down more, not less.",
       "sup": "Block X"
      },
      {
-      "t": "Its angle of refraction is bigger, so n is bigger.",
+      "t": "Y has the bigger angle of refraction, so its n is bigger.",
       "ok": false,
       "why": "n = sin i ÷ sin r: a bigger angle of refraction gives a smaller n.",
       "sup": "Block Y"
@@ -20097,7 +20735,7 @@
      "why": ""
     },
     {
-     "t": "A larger value means light bends more as it enters from air.",
+     "t": "A larger value means light bends more as it enters from air at the same angle.",
      "ok": true,
      "why": ""
     },
@@ -20173,7 +20811,8 @@
     2
    ],
    "not_with": [
-    "S28-14"
+    "S28-14",
+    "S28-12"
    ],
    "use": [
     "check",
@@ -20230,6 +20869,9 @@
     1,
     2,
     3
+   ],
+   "not_with": [
+    "S28-13"
    ],
    "use": [
     "check",
@@ -20330,12 +20972,12 @@
      "w2": 0.7
     },
     {
-     "x": 0.8,
+     "x": 0.6,
      "y": 1.0,
-     "hx": 0.4,
+     "hx": 0.3,
      "hy": 0.5,
-     "answer": 1.25,
-     "w1": 0.8,
+     "answer": 1.666667,
+     "w1": 0.6,
      "w2": 1.0
     },
     {
@@ -20360,7 +21002,8 @@
     ]
    },
    "not_with": [
-    "S28-22"
+    "S28-22",
+    "S28-21"
    ],
    "graph": {
     "kind": "line",
@@ -20429,11 +21072,11 @@
     },
     {
      "x": 1.0,
-     "y": 0.8,
+     "y": 0.66,
      "hx": 0.5,
-     "hy": 0.4,
-     "answer": 1.25,
-     "w1": 0.8,
+     "hy": 0.33,
+     "answer": 1.515152,
+     "w1": 0.66,
      "w2": 1.0
     },
     {
@@ -20467,7 +21110,8 @@
     ]
    },
    "not_with": [
-    "S28-22"
+    "S28-22",
+    "S28-20"
    ],
    "graph": {
     "kind": "line",
@@ -20551,7 +21195,10 @@
      "Gradient.",
      "its gradient",
      "slope of graph",
-     "steepness of the line"
+     "steepness of the line",
+     "how steep it is",
+     "how steep the line is",
+     "steep"
     ],
     "wrong": [
      "intercept",
@@ -20598,6 +21245,9 @@
     ],
     [
      "steepness"
+    ],
+    [
+     "steep"
     ]
    ],
    "reject_words": [
@@ -20652,9 +21302,9 @@
      "why": "Different blocks may be different glass, with different refractive indices. Keep the same block: it is a control variable."
     },
     {
-     "t": "Leave the lights on so the rays are easier to see.",
+     "t": "Draw the rays with a thick pen so they are easier to see.",
      "ok": false,
-     "why": "In a bright room the ray is harder to see clearly. A darkened room makes the ray easier to mark."
+     "why": "A thick line hides exactly where the ray is, so the angles can't be measured precisely. Use a sharp pencil."
     }
    ],
    "feedback": "Take readings at several angles of incidence, then plot sin i against sin r and use the gradient. A narrow ray in a dark room makes each ray easier to mark accurately.",
@@ -20675,7 +21325,7 @@
    "spec": "P3.19",
    "type": "columns",
    "level": 1,
-   "stem": "A student shines a ray into a glass block at different angles of incidence and measures the angle of refraction each time. She uses the same block throughout. Choose one answer in each column.",
+   "stem": "A student shines a ray into a glass block at different angles of incidence and measures the angle of refraction each time. Choose one answer in each column.",
    "columns": [
     {
      "q": "Independent variable",
@@ -20831,7 +21481,7 @@
    "spec": "P3.19",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A student describes how she measures the refractive index of a glass block.",
+   "stem": "Spot the error. A student writes a method for measuring the refractive index of a glass block.",
    "lines": [
     "Place the block on paper and draw round it.",
     "Shine a narrow ray from a ray box at one side of the block.",
@@ -20906,9 +21556,9 @@
       "why": "A gradient is a division: change up ÷ change across."
      },
      {
-      "t": "Gradient = 0.60 − 0.90",
+      "t": "Gradient = sin⁻¹ 0.90 ÷ sin⁻¹ 0.60",
       "ok": false,
-      "why": "A gradient is a division, change up ÷ change across: 0.90 ÷ 0.60."
+      "why": "The axes are already sin i and sin r, so use the values as you read them: 0.90 ÷ 0.60. Dividing the angles gives 1.74, not n."
      },
      {
       "t": "Gradient = 0.90 × 0.60",
@@ -20983,7 +21633,7 @@
    "spec": "P3.20",
    "type": "typed",
    "level": 1,
-   "stem": "Light can travel along a bent glass fibre without escaping, because it reflects off the inside of the fibre's surface again and again. What is the name of this process?",
+   "stem": "Light can travel along a bent glass fibre without escaping through its sides. What is the name of the process that keeps the light in?",
    "answer_hint": "Three words, or the letters for them",
    "accept": [
     "TIR",
@@ -21097,7 +21747,7 @@
    "stem": "An optical fibre has a glass core, surrounded by a layer of a different glass. Why must the core have a higher refractive index than the layer around it?",
    "options": [
     {
-     "t": "So light in the core can be totally internally reflected at the boundary.",
+     "t": "So light in the core can be totally internally reflected at the side.",
      "ok": true,
      "why": ""
     },
@@ -21107,7 +21757,7 @@
      "why": "A higher refractive index means light travels more slowly, not faster. The point is that light in the core can be totally internally reflected."
     },
     {
-     "t": "So light in the core bends towards the normal at the boundary.",
+     "t": "So light in the core bends towards the normal as it meets the boundary.",
      "ok": false,
      "why": "Light going into a material with a lower refractive index bends away from the normal. Above the critical angle it is totally internally reflected."
     },
@@ -21150,7 +21800,7 @@
       "why": "It would only refract out if the angle of incidence were less than the critical angle."
      },
      {
-      "t": "It skims along the edge of the core",
+      "t": "It travels along the boundary",
       "ok": false,
       "why": "That happens only when the angle of incidence equals the critical angle."
      }
@@ -21178,10 +21828,10 @@
       "sup": "It refracts out of the fibre's side"
      },
      {
-      "t": "{i}° is close to 90°, so the light skims along the boundary.",
+      "t": "{i}° is close to 90°, so the light travels along the boundary.",
       "ok": false,
       "why": "Light travels along the boundary only at exactly the critical angle. Above it, the light is totally internally reflected.",
-      "sup": "It skims along the edge of the core"
+      "sup": "It travels along the boundary"
      }
     ]
    },
@@ -21281,7 +21931,7 @@
    "spec": "P3.20",
    "type": "twotier",
    "level": 3,
-   "stem": "A periscope uses two right-angled glass prisms. In each prism, light meets the long face at an angle of incidence of 45° and is totally internally reflected. A student suggests making the prisms from a clear plastic with a critical angle of 48°.",
+   "stem": "A periscope uses two right-angled glass prisms. In each prism, light meets the long face at an angle of incidence of 45° and is totally internally reflected. A student suggests making the prisms from a clear material with a critical angle of 48°.",
    "tier1": {
     "q": "Would the periscope still work?",
     "options": [
@@ -21293,7 +21943,7 @@
      {
       "t": "Yes",
       "ok": false,
-      "why": "45° is less than the plastic's critical angle of 48°, so the light would not be totally internally reflected."
+      "why": "45° is less than the material's critical angle of 48°, so the light would not be totally internally reflected."
      }
     ]
    },
@@ -21315,18 +21965,18 @@
      {
       "t": "Any clear material totally internally reflects light at 45°.",
       "ok": false,
-      "why": "It depends on the material: glass has a critical angle of about 42°, below 45°. This plastic's is 48°, above 45°.",
+      "why": "It depends on the material: glass has a critical angle of about 42°, below 45°. This material's is 48°, above 45°.",
       "sup": "Yes"
      },
      {
-      "t": "Light would speed up in the plastic and pass straight through it.",
+      "t": "Light would speed up in the material and pass straight through it.",
       "ok": false,
       "why": "Speed isn't the reason. Compare the angle of incidence with the critical angle: 45° is below 48°.",
       "sup": "No"
      }
     ]
    },
-   "feedback": "Total internal reflection needs the angle of incidence to be greater than the critical angle. Glass (critical angle about 42°) works at 45°; this plastic (48°) does not.",
+   "feedback": "Total internal reflection needs the angle of incidence to be greater than the critical angle. Glass (critical angle about 42°) works at 45°; this material (48°) does not.",
    "key_terms": [
     "total internal reflection",
     "critical angle",
@@ -21355,19 +22005,19 @@
      "why": ""
     },
     {
-     "t": "The light is split into colours, so the image is clear.",
+     "t": "Most of the light is refracted, so the image is brighter.",
      "ok": false,
-     "why": "Splitting light into colours would blur the image. The advantage is that all of the light is reflected."
+     "why": "Inside the prism the light meets the long face above the critical angle, so it is reflected, not refracted. The advantage is that all of it is reflected."
     },
     {
-     "t": "The light travels faster in glass, so the image is sharper.",
+     "t": "The prism focuses the light, so the image is sharper.",
      "ok": false,
-     "why": "Light travels more slowly in glass than in air, and its speed doesn't make the image sharper. The advantage is that all of the light is reflected."
+     "why": "A prism has flat faces, so it doesn't focus light: the lenses do that. The advantage is that all of the light is reflected."
     },
     {
-     "t": "The light is bent into a curve, so the image is bigger.",
+     "t": "The prism magnifies the light, so the image is bigger.",
      "ok": false,
-     "why": "Total internal reflection doesn't magnify. Its advantage is that all of the light is reflected."
+     "why": "The lenses magnify the image. Total internal reflection doesn't. Its advantage is that all of the light is reflected."
     }
    ],
    "feedback": "Total internal reflection reflects all of the light. A mirror absorbs some of it, so prisms give a brighter image.",
@@ -21588,7 +22238,9 @@
     "same",
     "equal",
     "different",
-    "denser"
+    "denser",
+    "lower density",
+    "less dense"
    ],
    "tests": {
     "right": [
@@ -21598,7 +22250,8 @@
      "less",
      "lowerr",
      "smaler",
-     "LOWER."
+     "LOWER.",
+     "lower refractive index"
     ],
     "wrong": [
      "higher",
@@ -21606,7 +22259,11 @@
      "bigger",
      "larger",
      "more",
-     "same"
+     "same",
+     "lower density",
+     "less dense",
+     "a less dense",
+     "lower density material"
     ]
    },
    "feedback": "Total internal reflection can only happen when light is going from a higher refractive index to a lower one, such as glass to air. Examiners often see this condition left out.",
@@ -21623,7 +22280,9 @@
     "same": "With the same refractive index the light doesn't bend or reflect at all. It must be going towards a lower one.",
     "equal": "With an equal refractive index the light doesn't bend or reflect at all. It must be going towards a lower one.",
     "different": "Which way? It must be lower, such as from glass towards air.",
-    "denser": "The word needed is about the refractive index: lower."
+    "denser": "The word needed is about the refractive index: lower.",
+    "lower density": "Density is not refractive index. The material must have a lower refractive index.",
+    "less dense": "Density is not refractive index. The material must have a lower refractive index."
    },
    "not_with": [
     "S29-01",
@@ -21650,7 +22309,10 @@
     "larger",
     "more",
     "same",
-    "not"
+    "not",
+    "density",
+    "dense",
+    "denser"
    ],
    "use": [
     "check",
@@ -21667,24 +22329,24 @@
    "stem": "An optical fibre is bent very sharply. Some light escapes through the side of the fibre at the bend. Why?",
    "options": [
     {
-     "t": "The light meets the side at less than the critical angle, so some refracts out.",
+     "t": "The angle of incidence at the side falls below the critical angle.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The light meets the side at more than the critical angle, so some refracts out.",
+     "t": "The light meets the side along the normal, so it passes straight out.",
      "ok": false,
-     "why": "Above the critical angle no light escapes: it is all reflected. At a sharp bend the angle of incidence falls below the critical angle."
+     "why": "It would have to hit the side head-on for that. At a sharp bend the angle of incidence gets smaller, and once it is below the critical angle some light refracts out."
     },
     {
-     "t": "The light slows down at the bend, so some of it escapes through the side.",
+     "t": "The glass at the bend has a lower refractive index, so light escapes.",
      "ok": false,
-     "why": "The light's speed in the glass doesn't change at a bend. At a sharp bend the angle of incidence falls below the critical angle."
+     "why": "Bending the fibre doesn't change the glass, so its refractive index stays the same. What changes is the angle at which the light meets the side."
     },
     {
-     "t": "The light speeds up at the bend, so some of it escapes through the side.",
+     "t": "The light is going too fast to follow the bend, so it carries straight on.",
      "ok": false,
-     "why": "The light's speed in the glass doesn't change at a bend. At a sharp bend the angle of incidence falls below the critical angle."
+     "why": "Light isn't steered round a bend: it stays in only by total internal reflection. At a sharp bend the angle of incidence falls below the critical angle, so some refracts out."
     }
    ],
    "feedback": "At a sharp bend, light meets the side at a smaller angle of incidence. If this is less than the critical angle, the light is no longer totally internally reflected and some refracts out.",
@@ -21722,19 +22384,19 @@
       "why": ""
      },
      {
-      "t": "The core has the same refractive index as the material around it.",
+      "t": "The core has a lower density than the material around it.",
       "ok": false,
-      "why": "With the same refractive index there is no boundary for light to reflect from: it would pass straight out."
+      "why": "Density is not what matters. Light can be totally internally reflected only if the core has the higher refractive index."
+     },
+     {
+      "t": "The core has a higher density than the material around it.",
+      "ok": false,
+      "why": "Density is not what matters. Light can be totally internally reflected only if the core has the higher refractive index."
      },
      {
       "t": "Light travels faster in the core than in the material around it.",
       "ok": false,
       "why": "A higher refractive index means slower light. Light is slower in the core, because the core has the higher refractive index."
-     },
-     {
-      "t": "Light travels at the same speed in the core as in the material around it.",
-      "ok": false,
-      "why": "Then there would be no boundary for light to reflect from. The core must have a higher refractive index."
      }
     ]
    },
@@ -21818,9 +22480,9 @@
      "why": "That is the wrong way round. The critical angle is an angle of incidence, inside the glass. Examiners say many students don't make this clear."
     },
     {
-     "t": "Any angle of incidence at which all of the light is reflected",
+     "t": "The angle of refraction that gives an angle of incidence of 0°",
      "ok": false,
-     "why": "All of the light is reflected at angles bigger than the critical angle. The critical angle is the one angle where the refracted ray travels along the boundary."
+     "why": "That describes a ray along the normal, where both angles are 0°. The critical angle is the angle of incidence that gives an angle of refraction of 90°."
     },
     {
      "t": "The angle of incidence that gives an angle of refraction of 0°",
@@ -21978,7 +22640,7 @@
       "sup": "It is totally internally reflected"
      },
      {
-      "t": "Near the critical angle, the ray always skims along the surface.",
+      "t": "Near the critical angle, the ray always travels along the boundary.",
       "ok": false,
       "why": "Only exactly the critical angle sends the ray along the boundary. Below it, the light refracts out.",
       "sup": "It travels along the boundary"
@@ -22126,7 +22788,13 @@
      "it refracts at 90° to the normal along the surface",
      "angle of refraction is 90°",
      "it is refracted at 90 degrees",
-     "skims along the surface"
+     "skims along the surface",
+     "at right angles to the normal",
+     "perpendicular to the normal",
+     "it grazes the surface",
+     "it grazes along the boundary",
+     "at 90° to the normal",
+     "it travels at right angles to the normal along the boundary"
     ],
     "wrong": [
      "along the normal",
@@ -22136,7 +22804,11 @@
      "straight through",
      "away from the normal",
      "towards the normal",
-     "it is not along the boundary"
+     "it is not along the boundary",
+     "at right angles to the surface",
+     "perpendicular to the boundary",
+     "perpendicular to the surface",
+     "it reflects back"
     ]
    },
    "feedback": "At the critical angle the angle of refraction is 90°, so the refracted ray travels along the boundary between the glass and the air.",
@@ -22221,6 +22893,36 @@
     [
      "along",
      "interface"
+    ],
+    [
+     "right",
+     "angles",
+     "normal"
+    ],
+    [
+     "right",
+     "angle",
+     "normal"
+    ],
+    [
+     "perpendicular",
+     "normal"
+    ],
+    [
+     "grazes",
+     "surface"
+    ],
+    [
+     "grazes",
+     "boundary"
+    ],
+    [
+     "grazes",
+     "edge"
+    ],
+    [
+     "skims",
+     "edge"
     ]
    ],
    "reject_words": [
@@ -22297,6 +22999,9 @@
      "w2"
     ]
    },
+   "not_with": [
+    "S29-63"
+   ],
    "use": [
     "check",
     "fix"
@@ -22407,7 +23112,7 @@
      "n": "1.50",
      "mat": "glass",
      "band": 0,
-     "q": "The refractive index of glass is 1.50. Calculate the critical angle for light going from glass into air.",
+     "q": "The refractive index of glass is 1.50. Calculate the critical angle for light going from glass into air. Give your answer to 3 significant figures.",
      "u": "°",
      "answer": 41.810315,
      "w1": 0.6666666666666666,
@@ -22418,7 +23123,7 @@
      "n": "1.33",
      "mat": "water",
      "band": 0,
-     "q": "The refractive index of water is 1.33. Calculate the critical angle for light going from water into air.",
+     "q": "The refractive index of water is 1.33. Calculate the critical angle for light going from water into air. Give your answer to 3 significant figures.",
      "u": "°",
      "answer": 48.753467,
      "w1": 0.7518796992481203,
@@ -22429,7 +23134,7 @@
      "n": "2.42",
      "mat": "diamond",
      "band": 0,
-     "q": "The refractive index of diamond is 2.42. Calculate the critical angle for light going from diamond into air.",
+     "q": "The refractive index of diamond is 2.42. Calculate the critical angle for light going from diamond into air. Give your answer to 3 significant figures.",
      "u": "°",
      "answer": 24.407469,
      "w1": 0.4132231404958678,
@@ -22440,7 +23145,7 @@
      "n": "1.60",
      "mat": "a dense glass",
      "band": 0,
-     "q": "The refractive index of a dense glass is 1.60. Calculate the critical angle for light going from this glass into air.",
+     "q": "The refractive index of a dense glass is 1.60. Calculate the critical angle for light going from this glass into air. Give your answer to 3 significant figures.",
      "u": "°",
      "answer": 38.682187,
      "w1": 0.625,
@@ -22451,7 +23156,7 @@
      "n": "1.49",
      "mat": "Perspex",
      "band": 0,
-     "q": "The refractive index of Perspex is 1.49. Calculate the critical angle for light going from Perspex into air.",
+     "q": "The refractive index of Perspex is 1.49. Calculate the critical angle for light going from Perspex into air. Give your answer to 3 significant figures.",
      "u": "°",
      "answer": 42.155184,
      "w1": 0.6711409395973155,
@@ -22462,7 +23167,7 @@
      "n": "1.46",
      "mat": "the core of an optical fibre",
      "band": 0,
-     "q": "The refractive index of the core of an optical fibre is 1.46. Calculate the critical angle for light going from the core into air.",
+     "q": "The refractive index of the core of an optical fibre is 1.46. Calculate the critical angle for light going from the core into air. Give your answer to 3 significant figures.",
      "u": "°",
      "answer": 43.230221,
      "w1": 0.684931506849315,
@@ -22520,21 +23225,21 @@
     },
     {
      "band": 1,
-     "q": "The critical angle for light going from diamond into air is 24°. Calculate the refractive index. Give your answer to 3 significant figures.",
+     "q": "The critical angle for light going from diamond into air is 24.4°. Calculate the refractive index. Give your answer to 3 significant figures.",
      "u": "",
-     "answer": 2.458593,
-     "w1": 0.4067366430758002,
-     "w2": 0.041666666666666664,
-     "w3": 1.0946362785060468
+     "answer": 2.420695,
+     "w1": 0.41310442982454176,
+     "w2": 0.04098360655737705,
+     "w3": 1.0980761410770852
     },
     {
      "band": 1,
-     "q": "The critical angle for light going from a glass block into air is 40°. Calculate the refractive index. Give your answer to 3 significant figures.",
+     "q": "The critical angle for light going from a glass block into air is 39°. Calculate the refractive index. Give your answer to 3 significant figures.",
      "u": "",
-     "answer": 1.555724,
-     "w1": 0.6427876096865393,
-     "w2": 0.025,
-     "w3": 1.3054072893322786
+     "answer": 1.589016,
+     "w1": 0.6293203910498374,
+     "w2": 0.02564102564102564,
+     "w3": 1.2867595658931672
     },
     {
      "band": 1,
@@ -22547,12 +23252,12 @@
     },
     {
      "band": 1,
-     "q": "The critical angle for light going from a plastic block into air is 47°. Calculate the refractive index. Give your answer to 3 significant figures.",
+     "q": "The critical angle for light going from a quartz block into air is 43°. Calculate the refractive index. Give your answer to 3 significant figures.",
      "u": "",
-     "answer": 1.367327,
-     "w1": 0.7313537016191705,
-     "w2": 0.02127659574468085,
-     "w3": 1.466279185639625
+     "answer": 1.466279,
+     "w1": 0.6819983600624985,
+     "w2": 0.023255813953488372,
+     "w3": 1.3673274610985953
     }
    ],
    "feedback": "sin c = 1 ÷ n. To find c, work out 1 ÷ n, then use sin⁻¹ (shift sin). To find n, rearrange: n = 1 ÷ sin c. A refractive index is always more than 1.",
@@ -22587,12 +23292,12 @@
    "variants": [
     {
      "band": 2,
-     "q": "A ray of light passes from air into a block of a clear material. The angle of incidence is 40° and the angle of refraction is 25°. Calculate the critical angle for the material. Give your answer to 3 significant figures.",
+     "q": "A ray of light passes from air into a block of a clear material. The angle of incidence is 40° and the angle of refraction is 26°. Calculate the critical angle for the material. Give your answer to 3 significant figures.",
      "u": "°",
-     "answer": 41.10776,
-     "w1": 38.68218745348944,
-     "w2": 48.892240082719425,
-     "w3": 0.6574772994563364
+     "answer": 42.998909,
+     "w1": 40.541601873504526,
+     "w2": 47.001090668512326,
+     "w3": 0.6819844380678911
     },
     {
      "band": 2,
@@ -22713,27 +23418,27 @@
    "variants": [
     {
      "m": "glass",
-     "n": "1.60",
+     "n": "1.75",
      "i": 40,
-     "c": "38.7",
-     "c1": "0.625",
-     "w": "51.3"
+     "c": "34.8",
+     "c1": "0.571",
+     "w": "55.2"
     },
     {
      "m": "glass",
-     "n": "1.50",
+     "n": "1.56",
      "i": 45,
-     "c": "41.8",
-     "c1": "0.667",
-     "w": "48.2"
+     "c": "39.9",
+     "c1": "0.641",
+     "w": "50.1"
     },
     {
-     "m": "diamond",
-     "n": "2.42",
-     "i": 30,
-     "c": "24.4",
-     "c1": "0.413",
-     "w": "65.6"
+     "m": "dense glass",
+     "n": "1.90",
+     "i": 35,
+     "c": "31.8",
+     "c1": "0.526",
+     "w": "58.2"
     },
     {
      "m": "glass",
@@ -22745,11 +23450,11 @@
     },
     {
      "m": "glass",
-     "n": "1.55",
+     "n": "1.58",
      "i": 42,
-     "c": "40.2",
-     "c1": "0.645",
-     "w": "49.8"
+     "c": "39.3",
+     "c1": "0.633",
+     "w": "50.7"
     }
    ],
    "use": [
@@ -22764,7 +23469,7 @@
    "spec": "P3.22",
    "type": "columns",
    "level": 3,
-   "stem": "Material A has a refractive index of 1.30. Material B has a refractive index of 1.60. In each material, light meets the boundary with air at an angle of incidence of 45°. What happens to the light? Choose one answer in each column.",
+   "stem": "Material A has a refractive index of 1.30. Material B has a refractive index of 1.70. In each material, light meets the boundary with air at an angle of incidence of 45°. What happens to the light? Choose one answer in each column.",
    "columns": [
     {
      "q": "In material A",
@@ -22797,17 +23502,17 @@
       {
        "t": "Refracts out into the air",
        "ok": false,
-       "why": "For B, sin c = 1 ÷ 1.60, so c = 38.7°. 45° is more than this, so the light is totally internally reflected."
+       "why": "For B, sin c = 1 ÷ 1.70, so c = 36.0°. 45° is more than this, so the light is totally internally reflected."
       },
       {
        "t": "Travels along the boundary",
        "ok": false,
-       "why": "That needs exactly the critical angle. For B, c = 38.7°, not 45°."
+       "why": "That needs exactly the critical angle. For B, c = 36.0°, not 45°."
       }
      ]
     }
    ],
-   "feedback": "Find each critical angle with sin c = 1 ÷ n: A 50.3°, B 38.7°. Total internal reflection happens only where 45° is bigger than the critical angle: in B. The larger refractive index gives the smaller critical angle.",
+   "feedback": "Find each critical angle with sin c = 1 ÷ n: A 50.3°, B 36.0°. Total internal reflection happens only where 45° is bigger than the critical angle: in B. The larger refractive index gives the smaller critical angle.",
    "key_terms": [
     "critical angle",
     "refractive index",
@@ -22842,12 +23547,12 @@
      {
       "t": "Diamond's is larger",
       "ok": false,
-      "why": "sin c = 1 ÷ n: a larger n gives a smaller sin c, so a smaller critical angle. Diamond: 24.4°; glass: 41.8°."
+      "why": "sin c = 1 ÷ n: a larger n gives a smaller sin c, so a smaller critical angle. Diamond has the larger n."
      },
      {
       "t": "They are the same",
       "ok": false,
-      "why": "The critical angle depends on the refractive index, and these are different. Diamond: 24.4°; glass: 41.8°."
+      "why": "The critical angle depends on the refractive index, and these are different: sin c = 1 ÷ n."
      }
     ]
    },
@@ -22880,7 +23585,7 @@
      }
     ]
    },
-   "feedback": "sin c = 1 ÷ n. Diamond: c = sin⁻¹(1 ÷ 2.42) = 24.4°. Glass: c = sin⁻¹(1 ÷ 1.50) = 41.8°. Diamond's small critical angle traps light inside it, which is why it sparkles.",
+   "feedback": "sin c = 1 ÷ n, so the larger refractive index gives the smaller sin c and the smaller critical angle. Diamond's small critical angle traps light inside it, which is why it sparkles.",
    "key_terms": [
     "critical angle",
     "refractive index"
@@ -22908,11 +23613,6 @@
      "why": ""
     },
     {
-     "t": "1 ÷ 1.45",
-     "ok": false,
-     "why": "1 ÷ 1.45 = 0.690 is sin c, not c. Use sin⁻¹ to get the angle."
-    },
-    {
      "t": "sin (1 ÷ 1.45)",
      "ok": false,
      "why": "sin c = 1 ÷ n, so you need the inverse sine, sin⁻¹, not sin."
@@ -22921,9 +23621,14 @@
      "t": "sin⁻¹ (1.45)",
      "ok": false,
      "why": "No angle has a sine of 1.45: a sine can't be more than 1. Use sin⁻¹ (1 ÷ 1.45)."
+    },
+    {
+     "t": "sin (1.45)",
+     "ok": false,
+     "why": "Two slips: sin c is 1 ÷ n, not n, and to get the angle you need the inverse sine: sin⁻¹ (1 ÷ 1.45)."
     }
    ],
-   "feedback": "sin c = 1 ÷ n, so c = sin⁻¹ (1 ÷ n) = sin⁻¹ (1 ÷ 1.45) = 43.6°. Forgetting the sine, or the inverse sine, is the commonest slip.",
+   "feedback": "sin c = 1 ÷ n, so c = sin⁻¹ (1 ÷ n) = sin⁻¹ (1 ÷ 1.45) = 43.6°. Using sin instead of sin⁻¹, or n instead of 1 ÷ n, are the common slips.",
    "key_terms": [
     "critical angle",
     "refractive index"
@@ -22960,14 +23665,14 @@
       "why": ""
      },
      {
-      "t": "c = 48.9°",
+      "t": "c = 33.3°",
       "ok": false,
-      "why": "That is 90° minus the critical angle. sin⁻¹ 0.658 = 41.1°."
+      "why": "That is tan⁻¹ 0.658: the wrong button. sin c = 0.658, so c = sin⁻¹ 0.658 = 41.1°."
      },
      {
-      "t": "c = 1.52°",
+      "t": "c = 0.718°",
       "ok": false,
-      "why": "1.52 is the refractive index, not an angle."
+      "why": "That is sin⁻¹ 0.658 with the calculator set to radians. In degrees, sin⁻¹ 0.658 = 41.1°."
      },
      {
       "t": "c = 0.0115°",
@@ -23018,9 +23723,9 @@
       "why": "Keep the sine: n = 1 ÷ sin c. 1 ÷ 40 = 0.025 can't be a refractive index."
      },
      {
-      "t": "n = sin (1 ÷ c)",
+      "t": "n = 1 − c",
       "ok": false,
-      "why": "Rearrange sin c = 1 ÷ n by swapping sin c and n: n = 1 ÷ sin c."
+      "why": "Two slips: keep the sine, and undo the division by dividing, not subtracting: n = 1 ÷ sin c."
      },
      {
       "t": "n = 1 − sin c",
@@ -23068,19 +23773,19 @@
       "why": ""
      },
      {
+      "t": "= 1 ÷ sin 132°",
+      "ok": false,
+      "why": "The normal is at 90° to the flat side, so c = 90° − 48° = 42°, not 180° − 48°. sin 132° = sin 48°, so this still gives 1.35."
+     },
+     {
       "t": "= sin 42° ÷ 1",
       "ok": false,
-      "why": "n = 1 ÷ sin c, so sin c goes on the bottom."
+      "why": "The angle is right, but n = 1 ÷ sin c, so sin c goes on the bottom."
      },
      {
-      "t": "= sin 48° ÷ 1",
+      "t": "= sin 132° ÷ 1",
       "ok": false,
-      "why": "Two slips: sin c goes on the bottom, and the critical angle is measured from the normal: 90° − 48° = 42°."
-     },
-     {
-      "t": "= 1 ÷ 42",
-      "ok": false,
-      "why": "Keep the sine: n = 1 ÷ sin c. 1 ÷ 42 = 0.024 can't be a refractive index."
+      "why": "Two slips: c = 90° − 48° = 42°, not 180° − 48°, and n = 1 ÷ sin c, so sin c goes on the bottom."
      }
     ]
    },
@@ -23095,6 +23800,9 @@
    ],
    "carried": [
     3
+   ],
+   "not_with": [
+    "S29-18"
    ],
    "source": "original"
   }

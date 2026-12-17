@@ -33,10 +33,10 @@ def _far(v, keys):
 
 # ---------------- P3.17 practical: refraction in rectangular blocks, semicircular blocks and prisms ----------------
 mcq("S28-01", "P3.17", 1, "A ray of light passes from air into a rectangular glass block. The angle of incidence is 40°. What happens to the ray as it enters the glass?",
-    [o("It bends towards the normal.", True),
-     o("It bends away from the normal.", why="Light slows down as it goes from air into glass, so it bends towards the normal. It bends away from the normal when it leaves the glass."),
-     o("It carries on in a straight line.", why="A ray only goes straight on if it meets the surface along the normal (angle of incidence 0°). At 40° it changes direction."),
-     o("It reflects back into the air.", why="A little light is reflected, but the ray you trace goes into the glass and bends towards the normal.")],
+    [o("It slows down and bends towards the normal.", True),
+     o("It slows down and bends away from the normal.", why="It does slow down, but slowing down as it enters makes it bend towards the normal. It bends away from the normal when it speeds up leaving the glass."),
+     o("It speeds up and bends towards the normal.", why="It does bend towards the normal, but light travels more slowly in glass than in air, so it slows down."),
+     o("It speeds up and bends away from the normal.", why="That is what happens when light leaves glass. Going in, it slows down and bends towards the normal.")],
     "Going from air into glass, light slows down and bends towards the normal, so the angle of refraction is smaller than the angle of incidence.",
     ["refraction", "normal", "angle of incidence"], not_with=["S28-02"])
 
@@ -56,8 +56,8 @@ twotier("S28-03", "P3.17", 2, "A ray of light meets the side of a rectangular gl
          o("It bends towards the normal", why="It is already travelling along the normal, so there is no angle to bend through. It goes straight on."),
          o("It bends away from the normal", why="A ray along the normal doesn't change direction, whichever way it crosses the boundary.")],
         "Why?",
-        [o("It slows down, but it meets the boundary at 90°.", True, sup="It goes straight on"),
-         o("Its speed stays the same at a 90° boundary.", why="It still slows down in glass. Only its direction stays the same.", sup="It goes straight on"),
+        [o("It slows down, but it travels along the normal.", True, sup="It goes straight on"),
+         o("It keeps the same speed along the normal.", why="It still slows down in glass. Only its direction stays the same.", sup="It goes straight on"),
          o("It slows down, so it must bend towards the normal.", why="Slowing down only changes the direction if the ray meets the boundary at an angle. Along the normal it goes straight on.", sup="It bends towards the normal"),
          o("It speeds up, so it must bend away from the normal.", why="Light slows down in glass. And a ray along the normal goes straight on.", sup="It bends away from the normal")],
         "A ray along the normal (angle of incidence 0°) still changes speed, but it doesn't change direction. Every other ray bends.",
@@ -83,7 +83,7 @@ cols("S28-05", "P3.17", 2, "A ray of light enters a semicircular glass block thr
 
 mcq("S28-06", "P3.17", 2, "A ray of light is aimed at the centre of the flat side of a semicircular glass block, entering through the curved side. Why doesn't the ray change direction at the curved side?",
     [o("It travels along a radius, which is the normal to the curved side.", True),
-     o("It travels along the curved side, which has no normal to bend from.", why="Every point on a curved surface has a normal: the radius through that point. The ray travels along it, so it doesn't bend."),
+     o("It meets the curved side at a small angle, so it bends too little to see.", why="Aimed at the centre, its angle of incidence is exactly 0°, not just small: it travels along a radius, which is the normal, so it doesn't bend at all."),
      o("It slows down only at a flat side, never at a curved side.", why="Light slows down when it enters glass through any surface. It doesn't bend here because it travels along the normal."),
      o("It bends only when it leaves the glass, never when it enters.", why="Light bends going in as well as coming out, unless it travels along the normal.")],
     "The normal to a curved surface is the radius. A ray aimed at the centre travels along a radius, so its angle of incidence is 0° and it doesn't bend at the curved side.",
@@ -137,8 +137,8 @@ typed("S28-09", "P3.17", 1, "A student traces rays through a glass block. Which 
 
 mcq("S28-10", "P3.17", 1, "Why does a student use a narrow ray from a ray box, rather than a wide beam from a torch, to trace refraction through a glass block?",
     [o("So the middle of the ray can be marked accurately.", True),
-     o("So the light bends more as it enters the glass.", why="The width of the beam doesn't change how much it bends. A thin ray is just easier to mark accurately."),
-     o("So the light travels faster through the glass.", why="The speed of light in glass doesn't depend on the width of the beam. A thin ray is easier to mark accurately."),
+     o("So the angles can be read straight off the ray box.", why="A ray box has no scale. The angles are measured on the tracing with a protractor. A thin ray is used because its centre can be marked accurately."),
+     o("So the ray is bright enough to see through the glass.", why="A narrow slit lets through less light, so the ray is dimmer, not brighter. That is why a darkened room helps. A thin ray is used because its centre can be marked accurately."),
      o("So less of the light is reflected by the glass.", why="A narrow ray reflects in the same way. It is used because its path can be marked accurately.")],
     "A thin ray has a clear centre line, so its path can be marked accurately with crosses. A darkened room helps for the same reason.",
     ["ray box", "accuracy"])
@@ -197,7 +197,7 @@ for n, g, mat, m in [(1.50, 20, "a glass block", "glass"), (1.50, 25, "a glass b
     v.append(_far({"n": "%.2f" % n, "i": g, "mat": mat, "m": m, "band": 2,
                    "q": "inside {} (refractive index {:.2f}) meets the surface and passes out into the air. Inside the {}, it makes an angle of {}° with the normal. Calculate the angle between the ray and the normal in the air.".format(mat, n, m, g),
                    "answer": r6(_asin(sa)), "w1": _asin(_sin(g) / n), "w2": g * n, "w3": sa}, ["w1", "w2", "w3"]))
-numeric("S28-13", "P3.18", 2, "A ray of light {q}", "°", v,
+numeric("S28-13", "P3.18", 2, "A ray of light {q} Give your answer to 3 significant figures.", "°", v,
         "n = sin i ÷ sin r, with i the angle in air and r the angle in the material. Rearrange for the sine you need, then use sin⁻¹ (shift sin) to get the angle. The angle in air is always the bigger one.",
         ["refractive index", "angle of refraction", "angle of incidence"], wrong_from=["w1", "w2", "w3"])
 split("S28-13", lambda x: x["band"], notes=("angle of incidence given", "angle to the surface given", "ray leaving the material"), levels=(2, 2, 3))
@@ -206,17 +206,17 @@ mcq("S28-14", "P3.18", 1, "A ray of light passes from air into a glass block. Th
     [o("sin 55° ÷ sin 33°", True),
      o("55 ÷ 33", why="Divide the sines of the angles, not the angles themselves. Examiners often see this mistake: 55 ÷ 33 = 1.67, but n = 1.50."),
      o("sin 33° ÷ sin 55°", why="That is upside down: it gives less than 1. The angle in air (i = 55°) goes on top: n = sin i ÷ sin r."),
-     o("sin (55° ÷ 33°)", why="Take the sine of each angle first, then divide: sin 55° ÷ sin 33°.")],
+     o("33 ÷ 55", why="Two slips: divide the sines, not the angles, and the angle in air (i = 55°) goes on top: n = sin 55° ÷ sin 33°.")],
     "n = sin i ÷ sin r = sin 55° ÷ sin 33° = 0.819 ÷ 0.545 = 1.50. A refractive index is always more than 1.",
     ["refractive index"], not_with=["S28-18"])
 
 mcq("S28-15", "P3.18", 3, "A ray of light passes from air into a glass block with an angle of incidence of 40° and an angle of refraction of 25°. A student works out the refractive index of the glass as 0.657. What mistake has the student made?",
     [o("Dividing sin r by sin i", True),
-     o("Dividing i by r, without sines", why="40 ÷ 25 = 1.6, not 0.657. The student did use sines, but the wrong way up."),
-     o("Measuring both angles from the surface", why="With angles from the surface, sin 50° ÷ sin 65° = 0.845, not 0.657."),
-     o("Dividing r by i, without sines", why="25 ÷ 40 = 0.625, not 0.657. The student did use sines, but the wrong way up.")],
+     o("Dividing i by r", why="40 ÷ 25 = 1.6, not 0.657. The student did use sines, but the wrong way up."),
+     o("Dividing sin i by sin r", why="That is the right method: sin 40° ÷ sin 25° = 1.52, not 0.657. The student turned it upside down."),
+     o("Dividing r by i", why="25 ÷ 40 = 0.625, not 0.657. The student did use sines, but the wrong way up.")],
     "sin 25° ÷ sin 40° = 0.423 ÷ 0.643 = 0.657, so the sines were divided the wrong way up. The right answer is sin 40° ÷ sin 25° = 1.52. A refractive index less than 1 is a sign of this mistake.",
-    ["refractive index"])
+    ["refractive index"], not_with=["S28-12"])
 
 twotier("S28-16", "P3.18", 2, "The same ray of light enters two blocks made of different clear materials, X and Y. The angle of incidence is 45° each time. In block X the angle of refraction is 28°. In block Y it is 32°.",
         "Which block has the larger refractive index?",
@@ -224,9 +224,9 @@ twotier("S28-16", "P3.18", 2, "The same ray of light enters two blocks made of d
          o("Block Y", why="Y has the bigger angle of refraction, so the ray bends less in Y. Less bending means a smaller refractive index."),
          o("They have the same refractive index", why="Both have the same angle of incidence, but the angles of refraction are different, so the refractive indices are different.")],
         "Why?",
-        [o("It bends more in X, so sin r is smaller.", True, sup="Block X"),
-         o("It slows down less in X, so it bends more.", why="Bending more means the light slows down more, not less.", sup="Block X"),
-         o("Its angle of refraction is bigger, so n is bigger.", why="n = sin i ÷ sin r: a bigger angle of refraction gives a smaller n.", sup="Block Y"),
+        [o("For X, sin r is smaller, so sin i ÷ sin r is bigger.", True, sup="Block X"),
+         o("Light slows down less in X, so it bends more.", why="Bending more means the light slows down more, not less.", sup="Block X"),
+         o("Y has the bigger angle of refraction, so its n is bigger.", why="n = sin i ÷ sin r: a bigger angle of refraction gives a smaller n.", sup="Block Y"),
          o("The angles of incidence match, so n is the same.", why="n depends on both angles. The angles of refraction differ, so n differs.", sup="They have the same refractive index")],
         "n = sin i ÷ sin r. For the same i, a smaller angle of refraction (more bending) gives a larger n. X: sin 45° ÷ sin 28° = 1.51. Y: sin 45° ÷ sin 32° = 1.33.",
         ["refractive index", "angle of refraction"])
@@ -234,7 +234,7 @@ twotier("S28-16", "P3.18", 2, "The same ray of light enters two blocks made of d
 multi("S28-17", "P3.18", 2, "Which statements about the refractive index of a material are true? Choose all that apply.",
       [o("It has no unit.", True),
        o("For glass, it is about 1.5.", True),
-       o("A larger value means light bends more as it enters from air.", True),
+       o("A larger value means light bends more as it enters from air at the same angle.", True),
        o("It equals the angle of incidence divided by the angle of refraction.", why="It is the sine of one divided by the sine of the other: n = sin i ÷ sin r. Dividing the angles gives the wrong value."),
        o("It is the same for every transparent material.", why="Each material has its own value: about 1.33 for water and about 1.5 for glass."),
        o("For glass, it is less than 1.", why="Light bends towards the normal going into glass, so sin i is bigger than sin r and n is more than 1.")],
@@ -248,7 +248,7 @@ spot("S28-18", "P3.18", 2, "A ray of light passes from air into a glass block. T
       o("= sin (50° ÷ 30°)", why="Take the sine of each angle first, then divide."),
       o("= sin (30° ÷ 50°)", why="Two slips: take the sine of each angle separately, and the angle in air, 50°, goes on top.")],
      "The first line is right, but the student divided the angles, not their sines. n = sin 50° ÷ sin 30° = 0.766 ÷ 0.500 = 1.53.",
-     ["refractive index"], carried=[2], not_with=["S28-14"])
+     ["refractive index"], carried=[2], not_with=["S28-14", "S28-12"])
 
 spot("S28-19", "P3.18", 3, "A ray of light passes from air into a glass block with a refractive index of 1.50. The angle of incidence is 40°. A student calculates the angle of refraction.",
      ["sin r = n × sin i", "= 1.50 × sin 40°", "= 0.964", "r = 74.6°"], 0,
@@ -257,30 +257,31 @@ spot("S28-19", "P3.18", 3, "A ray of light passes from air into a glass block wi
       o("r = sin i ÷ n", why="sin i ÷ n gives sin r, not r. You then need sin⁻¹ to find the angle."),
       o("r = n ÷ sin i", why="Two slips: this is upside down, and it gives sin r, not r.")],
      "n = sin i ÷ sin r, so sin r = sin i ÷ n = 0.643 ÷ 1.50 = 0.429, and r = sin⁻¹ 0.429 = 25.4°. An angle of refraction bigger than the angle of incidence should look wrong for light entering glass.",
-     ["refractive index", "angle of refraction", "rearranging"], carried=[1, 2, 3])
+     ["refractive index", "angle of refraction", "rearranging"], carried=[1, 2, 3], not_with=["S28-13"])
 
 # ---------------- P3.19 practical: refractive index of glass ----------------
 GR = lambda x, y: dict(kind="line", xlabel="sin r", ylabel="sin i", xmax=0.8, xstep=0.1, ymax=1.0, ystep=0.1, lines=[dict(pts=[[0, 0], ["{hx}", "{hy}"], ["{x}", "{y}"]])])
 v = []
-for x, y in [(0.6, 0.9), (0.5, 0.8), (0.5, 0.7), (0.8, 1.0), (0.4, 0.7)]:
+for x, y in [(0.6, 0.9), (0.5, 0.8), (0.5, 0.7), (0.6, 1.0), (0.4, 0.7)]:
     v.append(_far({"x": x, "y": y, "hx": round(x / 2, 2), "hy": round(y / 2, 2), "answer": r6(y / x), "w1": x / y, "w2": y}, ["w1", "w2"]))
 numeric("S28-20", "P3.19", 3, "A student measures the angle of refraction for several angles of incidence. The graph shows her line of best fit for sin i against sin r. Use the graph to find the refractive index of the glass.", "", v,
         "n = sin i ÷ sin r, so on a graph of sin i (up) against sin r (across) the gradient is n. Use a big triangle: gradient = change in sin i ÷ change in sin r.",
-        ["refractive index", "gradient"], wrong_from=["w1", "w2"], tol=dict(abs=0.04), graph=GR(0, 0), not_with=["S28-22"])
+        ["refractive index", "gradient"], wrong_from=["w1", "w2"], tol=dict(abs=0.04), graph=GR(0, 0), not_with=["S28-22", "S28-21"])
 
 v = []
-for x, y in [(0.9, 0.6), (0.8, 0.5), (1.0, 0.8), (0.7, 0.5), (1.0, 0.6)]:
+for x, y in [(0.9, 0.6), (0.8, 0.5), (1.0, 0.66), (0.7, 0.5), (1.0, 0.6)]:
     v.append(_far({"x": x, "y": y, "hx": round(x / 2, 2), "hy": round(y / 2, 2), "answer": r6(x / y), "w1": y / x, "w2": x}, ["w1", "w2"]))
 numeric("S28-21", "P3.19", 3, "A student measures the angle of refraction for several angles of incidence. She plots sin r up the graph and sin i across it. The graph shows her line of best fit. Use the graph to find the refractive index of the glass.", "", v,
         "With sin r up and sin i across, the gradient is sin r ÷ sin i = 1 ÷ n. So n = 1 ÷ gradient. A refractive index is always more than 1.",
         ["refractive index", "gradient"], wrong_from=["w1", "w2"], tol=dict(abs=0.05),
         graph=dict(kind="line", xlabel="sin i", ylabel="sin r", xmax=1.0, xstep=0.1, ymax=0.8, ystep=0.1, lines=[dict(pts=[[0, 0], ["{hx}", "{hy}"], ["{x}", "{y}"]])]),
-        not_with=["S28-22"])
+        not_with=["S28-22", "S28-20"])
 
 typed("S28-22", "P3.19", 2, "A student plots sin i on the y-axis against sin r on the x-axis. The points lie on a straight line through the origin. Which feature of the line gives the refractive index of the glass?", "One word",
       ["gradient", "slope", "the gradient of the line", "gradient of the graph", "slope of the line", "steepness", "the gradient of the line of best fit", "gradient of line of best fit"],
       ["y intercept", "intercept", "x intercept", "area", "area under the line", "length", "length of the line", "1 ÷ gradient", "1 over gradient", "inverse of the gradient", "highest point", "origin", "y value"],
-      ["gradient", "Gradient", "the gradient", "slope", "gradiant", "graident", "the slope of the line", "gradient of the line of best fit", "Gradient.", "its gradient", "slope of graph", "steepness of the line"],
+      ["gradient", "Gradient", "the gradient", "slope", "gradiant", "graident", "the slope of the line", "gradient of the line of best fit", "Gradient.", "its gradient", "slope of graph", "steepness of the line",
+       "how steep it is", "how steep the line is", "steep"],
       ["intercept", "area under the line", "1 ÷ gradient", "area", "y-intercept", "1/gradient", "inverse of gradient", "one over the gradient"],
       "n = sin i ÷ sin r, which is (y-value) ÷ (x-value) for every point on the line: the gradient. Using the whole line averages out the error in single readings.",
       ["gradient", "refractive index"],
@@ -297,7 +298,7 @@ typed("S28-22", "P3.19", 2, "A student plots sin i on the y-axis against sin r o
           "highest point": "One point gives one value. n is the gradient of the whole line.",
           "origin": "Every line of this kind passes through the origin. n is the gradient.",
           "y value": "A y-value alone is sin i. n = sin i ÷ sin r: the gradient."},
-      accept_if=[["gradient"], ["slope"], ["steepness"]], reject_words=["1", "one", "inverse", "over", "reciprocal", "intercept", "area", "not", "divided"],
+      accept_if=[["gradient"], ["slope"], ["steepness"], ["steep"]], reject_words=["1", "one", "inverse", "over", "reciprocal", "intercept", "area", "not", "divided"],
       not_with=["S28-20", "S28-21"])
 
 multi("S28-23", "P3.19", 3, "A student wants a more accurate value for the refractive index of a glass block. Which of these would help? Choose all that apply.",
@@ -306,11 +307,11 @@ multi("S28-23", "P3.19", 3, "A student wants a more accurate value for the refra
        o("Use a ray box with a narrow slit, in a darkened room.", True),
        o("Measure the angles from the side of the block instead.", why="Angles must be measured from the normal. Angles from the side give the wrong value of n."),
        o("Use a different glass block for each reading.", why="Different blocks may be different glass, with different refractive indices. Keep the same block: it is a control variable."),
-       o("Leave the lights on so the rays are easier to see.", why="In a bright room the ray is harder to see clearly. A darkened room makes the ray easier to mark.")],
+       o("Draw the rays with a thick pen so they are easier to see.", why="A thick line hides exactly where the ray is, so the angles can't be measured precisely. Use a sharp pencil.")],
       "Take readings at several angles of incidence, then plot sin i against sin r and use the gradient. A narrow ray in a dark room makes each ray easier to mark accurately.",
       ["refractive index", "gradient", "accuracy"])
 
-cols("S28-24", "P3.19", 1, "A student shines a ray into a glass block at different angles of incidence and measures the angle of refraction each time. She uses the same block throughout. Choose one answer in each column.",
+cols("S28-24", "P3.19", 1, "A student shines a ray into a glass block at different angles of incidence and measures the angle of refraction each time. Choose one answer in each column.",
      [("Independent variable", [o("Angle of incidence", True), o("Angle of refraction", why="The angle of refraction is what she measures: the dependent variable."),
                                 o("The glass block", why="She keeps the same block: it is a control variable.")]),
       ("Dependent variable", [o("Angle of refraction", True), o("Angle of incidence", why="She chooses the angle of incidence: it is the independent variable."),
@@ -329,7 +330,7 @@ numeric("S28-25", "P3.19", 2, "A student calculates the refractive index of a gl
         "One value is anomalous: it is far from the others. Leave it out, then find the mean of the other three.",
         ["refractive index", "anomalous", "mean"], wrong_from=["w1", "w2"])
 
-spot("S28-26", "P3.19", 2, "A student describes how she measures the refractive index of a glass block.",
+spot("S28-26", "P3.19", 2, "A student writes a method for measuring the refractive index of a glass block.",
      ["Place the block on paper and draw round it.", "Shine a narrow ray from a ray box at one side of the block.", "Mark the rays with crosses, then remove the block and join them.",
       "Draw the normal where the ray enters the block.", "Measure the angles between the rays and the side of the block."], 4,
      [o("Measure the angles between the rays and the normal.", True),
@@ -353,7 +354,7 @@ multi("S29-01", "P3.20", 2, "Light travelling in a glass block can be totally in
       "Two conditions: the light is travelling in the material with the higher refractive index (glass) towards one with a lower refractive index (air), and the angle of incidence is greater than the critical angle.",
       ["total internal reflection", "critical angle"])
 
-typed("S29-02", "P3.20", 1, "Light can travel along a bent glass fibre without escaping, because it reflects off the inside of the fibre's surface again and again. What is the name of this process?", "Three words, or the letters for them",
+typed("S29-02", "P3.20", 1, "Light can travel along a bent glass fibre without escaping through its sides. What is the name of the process that keeps the light in?", "Three words, or the letters for them",
       ["TIR", "T.I.R."],
       ["reflection", "refraction", "internal reflection", "internal refraction", "diffraction", "total reflection", "dispersion", "partial reflection"],
       ["total internal reflection", "Total internal reflection", "TIR", "T.I.R", "total internal reflections", "totel internal reflection", "total internal relfection",
@@ -373,9 +374,9 @@ typed("S29-02", "P3.20", 1, "Light can travel along a bent glass fibre without e
       reject_words=["refraction", "refracted", "refracts", "refract", "not", "partial", "partly"])
 
 mcq("S29-03", "P3.20", 2, "An optical fibre has a glass core, surrounded by a layer of a different glass. Why must the core have a higher refractive index than the layer around it?",
-    [o("So light in the core can be totally internally reflected at the boundary.", True),
+    [o("So light in the core can be totally internally reflected at the side.", True),
      o("So light in the core travels faster than light in the outer layer.", why="A higher refractive index means light travels more slowly, not faster. The point is that light in the core can be totally internally reflected."),
-     o("So light in the core bends towards the normal at the boundary.", why="Light going into a material with a lower refractive index bends away from the normal. Above the critical angle it is totally internally reflected."),
+     o("So light in the core bends towards the normal as it meets the boundary.", why="Light going into a material with a lower refractive index bends away from the normal. Above the critical angle it is totally internally reflected."),
      o("So light in the core is absorbed less than light in the outer layer.", why="The refractive index doesn't decide how much light is absorbed. It decides whether total internal reflection can happen.")],
     "Total internal reflection only happens when light is in the material with the higher refractive index. So the core must have a higher refractive index than the layer around it. Very few students give this point.",
     ["optical fibre", "refractive index", "total internal reflection"])
@@ -384,12 +385,12 @@ twotier("S29-04", "P3.20", 2, "Light travelling along an optical fibre meets the
         "What happens to the light?",
         [o("It is totally internally reflected", True),
          o("It refracts out of the fibre's side", why="It would only refract out if the angle of incidence were less than the critical angle."),
-         o("It skims along the edge of the core", why="That happens only when the angle of incidence equals the critical angle.")],
+         o("It travels along the boundary", why="That happens only when the angle of incidence equals the critical angle.")],
         "Why?",
         [o("{i}° is greater than the critical angle, {c}°.", True, sup="It is totally internally reflected"),
          o("Light inside glass is always reflected at its surface.", why="Below the critical angle most light refracts out. It is reflected here only because {i}° is above the critical angle.", sup="It is totally internally reflected"),
          o("{i}° is greater than {c}°, so the light bends away from the normal and escapes.", why="Above the critical angle no light escapes: it is all reflected back into the core.", sup="It refracts out of the fibre's side"),
-         o("{i}° is close to 90°, so the light skims along the boundary.", why="Light travels along the boundary only at exactly the critical angle. Above it, the light is totally internally reflected.", sup="It skims along the edge of the core")],
+         o("{i}° is close to 90°, so the light travels along the boundary.", why="Light travels along the boundary only at exactly the critical angle. Above it, the light is totally internally reflected.", sup="It travels along the boundary")],
         "When light in glass meets the surface at an angle of incidence greater than the critical angle, it is totally internally reflected. This happens again and again along an optical fibre.",
         ["total internal reflection", "critical angle", "optical fibre"],
         variants=[{"i": 70, "c": 42}, {"i": 75, "c": 41}, {"i": 64, "c": 42}, {"i": 80, "c": 43}], not_with=["S29-14"])
@@ -405,22 +406,22 @@ multi("S29-05", "P3.20", 1, "Which of these use total internal reflection? Choos
       "Optical fibres (communications and endoscopes) and prisms (binoculars and periscopes) use total internal reflection. Mirrors use ordinary reflection; lenses use refraction.",
       ["total internal reflection", "optical fibre", "prism"])
 
-twotier("S29-06", "P3.20", 3, "A periscope uses two right-angled glass prisms. In each prism, light meets the long face at an angle of incidence of 45° and is totally internally reflected. A student suggests making the prisms from a clear plastic with a critical angle of 48°.",
+twotier("S29-06", "P3.20", 3, "A periscope uses two right-angled glass prisms. In each prism, light meets the long face at an angle of incidence of 45° and is totally internally reflected. A student suggests making the prisms from a clear material with a critical angle of 48°.",
         "Would the periscope still work?",
-        [o("No", True), o("Yes", why="45° is less than the plastic's critical angle of 48°, so the light would not be totally internally reflected.")],
+        [o("No", True), o("Yes", why="45° is less than the material's critical angle of 48°, so the light would not be totally internally reflected.")],
         "Why?",
         [o("45° is less than 48°, so most of the light would refract out of the long face.", True, sup="No"),
          o("45° is less than 48°, so the light would be totally internally reflected.", why="Total internal reflection needs an angle of incidence greater than the critical angle. 45° is less than 48°.", sup="Yes"),
-         o("Any clear material totally internally reflects light at 45°.", why="It depends on the material: glass has a critical angle of about 42°, below 45°. This plastic's is 48°, above 45°.", sup="Yes"),
-         o("Light would speed up in the plastic and pass straight through it.", why="Speed isn't the reason. Compare the angle of incidence with the critical angle: 45° is below 48°.", sup="No")],
-        "Total internal reflection needs the angle of incidence to be greater than the critical angle. Glass (critical angle about 42°) works at 45°; this plastic (48°) does not.",
+         o("Any clear material totally internally reflects light at 45°.", why="It depends on the material: glass has a critical angle of about 42°, below 45°. This material's is 48°, above 45°.", sup="Yes"),
+         o("Light would speed up in the material and pass straight through it.", why="Speed isn't the reason. Compare the angle of incidence with the critical angle: 45° is below 48°.", sup="No")],
+        "Total internal reflection needs the angle of incidence to be greater than the critical angle. Glass (critical angle about 42°) works at 45°; this material (48°) does not.",
         ["total internal reflection", "critical angle", "prism"], not_with=["S29-08"])
 
 mcq("S29-07", "P3.20", 2, "Good binoculars use glass prisms instead of mirrors to reflect the light. What is the advantage of using a prism?",
     [o("All of the light is reflected, so the image is bright.", True),
-     o("The light is split into colours, so the image is clear.", why="Splitting light into colours would blur the image. The advantage is that all of the light is reflected."),
-     o("The light travels faster in glass, so the image is sharper.", why="Light travels more slowly in glass than in air, and its speed doesn't make the image sharper. The advantage is that all of the light is reflected."),
-     o("The light is bent into a curve, so the image is bigger.", why="Total internal reflection doesn't magnify. Its advantage is that all of the light is reflected.")],
+     o("Most of the light is refracted, so the image is brighter.", why="Inside the prism the light meets the long face above the critical angle, so it is reflected, not refracted. The advantage is that all of it is reflected."),
+     o("The prism focuses the light, so the image is sharper.", why="A prism has flat faces, so it doesn't focus light: the lenses do that. The advantage is that all of the light is reflected."),
+     o("The prism magnifies the light, so the image is bigger.", why="The lenses magnify the image. Total internal reflection doesn't. Its advantage is that all of the light is reflected.")],
     "Total internal reflection reflects all of the light. A mirror absorbs some of it, so prisms give a brighter image.",
     ["total internal reflection", "prism"])
 
@@ -456,9 +457,9 @@ typed("S29-09", "P3.20", 1, "An endoscope lets a doctor see inside a patient's b
 
 typed("S29-10", "P3.20", 2, "Complete the sentence. For total internal reflection, light must be travelling towards a material with a ________ refractive index than the material it is in.", "One word",
       ["lower", "smaller", "less", "lesser", "lower refractive index", "smaller refractive index"],
-      ["higher", "greater", "bigger", "larger", "more", "same", "equal", "different", "denser"],
-      ["lower", "Lower", "smaller", "less", "lowerr", "smaler", "LOWER."],
-      ["higher", "greater", "bigger", "larger", "more", "same"],
+      ["higher", "greater", "bigger", "larger", "more", "same", "equal", "different", "denser", "lower density", "less dense"],
+      ["lower", "Lower", "smaller", "less", "lowerr", "smaler", "LOWER.", "lower refractive index"],
+      ["higher", "greater", "bigger", "larger", "more", "same", "lower density", "less dense", "a less dense", "lower density material"],
       "Total internal reflection can only happen when light is going from a higher refractive index to a lower one, such as glass to air. Examiners often see this condition left out.",
       ["total internal reflection", "refractive index"],
       rw={"higher": "Light going into a material with a higher refractive index bends towards the normal and always gets in. It must be going towards a lower one.",
@@ -469,15 +470,17 @@ typed("S29-10", "P3.20", 2, "Complete the sentence. For total internal reflectio
           "same": "With the same refractive index the light doesn't bend or reflect at all. It must be going towards a lower one.",
           "equal": "With an equal refractive index the light doesn't bend or reflect at all. It must be going towards a lower one.",
           "different": "Which way? It must be lower, such as from glass towards air.",
-          "denser": "The word needed is about the refractive index: lower."},
+          "denser": "The word needed is about the refractive index: lower.",
+          "lower density": "Density is not refractive index. The material must have a lower refractive index.",
+          "less dense": "Density is not refractive index. The material must have a lower refractive index."},
       accept_if=[["lower"], ["smaller"], ["less"], ["lesser"]],
-      reject_words=["higher", "greater", "bigger", "larger", "more", "same", "not"], not_with=["S29-01", "S29-03"])
+      reject_words=["higher", "greater", "bigger", "larger", "more", "same", "not", "density", "dense", "denser"], not_with=["S29-01", "S29-03"])
 
 mcq("S29-11", "P3.20", 3, "An optical fibre is bent very sharply. Some light escapes through the side of the fibre at the bend. Why?",
-    [o("The light meets the side at less than the critical angle, so some refracts out.", True),
-     o("The light meets the side at more than the critical angle, so some refracts out.", why="Above the critical angle no light escapes: it is all reflected. At a sharp bend the angle of incidence falls below the critical angle."),
-     o("The light slows down at the bend, so some of it escapes through the side.", why="The light's speed in the glass doesn't change at a bend. At a sharp bend the angle of incidence falls below the critical angle."),
-     o("The light speeds up at the bend, so some of it escapes through the side.", why="The light's speed in the glass doesn't change at a bend. At a sharp bend the angle of incidence falls below the critical angle.")],
+    [o("The angle of incidence at the side falls below the critical angle.", True),
+     o("The light meets the side along the normal, so it passes straight out.", why="It would have to hit the side head-on for that. At a sharp bend the angle of incidence gets smaller, and once it is below the critical angle some light refracts out."),
+     o("The glass at the bend has a lower refractive index, so light escapes.", why="Bending the fibre doesn't change the glass, so its refractive index stays the same. What changes is the angle at which the light meets the side."),
+     o("The light is going too fast to follow the bend, so it carries straight on.", why="Light isn't steered round a bend: it stays in only by total internal reflection. At a sharp bend the angle of incidence falls below the critical angle, so some refracts out.")],
     "At a sharp bend, light meets the side at a smaller angle of incidence. If this is less than the critical angle, the light is no longer totally internally reflected and some refracts out.",
     ["critical angle", "optical fibre", "total internal reflection"])
 
@@ -485,7 +488,7 @@ mcq("S29-11", "P3.20", 3, "An optical fibre is bent very sharply. Some light esc
 mcq("S29-12", "P3.21", 2, "Light travels inside a glass block towards the boundary with air. Which statement describes the critical angle?",
     [o("The angle of incidence that gives an angle of refraction of 90°", True),
      o("The angle of refraction that gives an angle of incidence of 90°", why="That is the wrong way round. The critical angle is an angle of incidence, inside the glass. Examiners say many students don't make this clear."),
-     o("Any angle of incidence at which all of the light is reflected", why="All of the light is reflected at angles bigger than the critical angle. The critical angle is the one angle where the refracted ray travels along the boundary."),
+     o("The angle of refraction that gives an angle of incidence of 0°", why="That describes a ray along the normal, where both angles are 0°. The critical angle is the angle of incidence that gives an angle of refraction of 90°."),
      o("The angle of incidence that gives an angle of refraction of 0°", why="An angle of refraction of 0° happens only when the light travels along the normal. At the critical angle, the angle of refraction is 90°.")],
     "The critical angle is the angle of incidence (in the material with the higher refractive index) for which the angle of refraction is 90°: the refracted ray travels along the boundary.",
     ["critical angle", "angle of incidence"], not_with=["S29-13", "S29-14", "S29-16", "S29-17"])
@@ -511,7 +514,7 @@ twotier("S29-15", "P3.21", 2, "Light inside a glass block meets the boundary wit
         "Why?",
         [o("{i}° is less than the critical angle, {c}°.", True, sup="It refracts out into the air"),
          o("Below the critical angle, all of the light is reflected back.", why="It is the other way round: above the critical angle, all of the light is reflected.", sup="It is totally internally reflected"),
-         o("Near the critical angle, the ray always skims along the surface.", why="Only exactly the critical angle sends the ray along the boundary. Below it, the light refracts out.", sup="It travels along the boundary"),
+         o("Near the critical angle, the ray always travels along the boundary.", why="Only exactly the critical angle sends the ray along the boundary. Below it, the light refracts out.", sup="It travels along the boundary"),
          o("Light reaching a surface from inside glass cannot escape.", why="Light can leave glass: it does whenever the angle of incidence is less than the critical angle.", sup="It is totally internally reflected")],
         "Below the critical angle, light leaving glass refracts out, bending away from the normal (a little is reflected too). At the critical angle it travels along the boundary. Above it, all of it is reflected.",
         ["critical angle", "refraction", "total internal reflection"],
@@ -533,8 +536,10 @@ typed("S29-17", "P3.21", 2, "Light inside a glass block meets the boundary with 
       ["along the normal", "back into the glass", "it is reflected", "reflected", "total internal reflection", "straight through", "towards the normal",
        "away from the normal", "straight out", "into the air"],
       ["along the boundary", "Along the surface", "it travels along the boundary between the glass and air", "goes along the edge of the block", "parallel to the surface",
-       "along the bounduary", "it refracts at 90° to the normal along the surface", "angle of refraction is 90°", "it is refracted at 90 degrees", "skims along the surface"],
-      ["along the normal", "back into the glass", "it is reflected", "reflected back into the block", "straight through", "away from the normal", "towards the normal", "it is not along the boundary"],
+       "along the bounduary", "it refracts at 90° to the normal along the surface", "angle of refraction is 90°", "it is refracted at 90 degrees", "skims along the surface",
+       "at right angles to the normal", "perpendicular to the normal", "it grazes the surface", "it grazes along the boundary", "at 90° to the normal", "it travels at right angles to the normal along the boundary"],
+      ["along the normal", "back into the glass", "it is reflected", "reflected back into the block", "straight through", "away from the normal", "towards the normal", "it is not along the boundary",
+       "at right angles to the surface", "perpendicular to the boundary", "perpendicular to the surface", "it reflects back"],
       "At the critical angle the angle of refraction is 90°, so the refracted ray travels along the boundary between the glass and the air.",
       ["critical angle", "angle of refraction"],
       rw={"along the normal": "Along the normal is an angle of refraction of 0°. At the critical angle it is 90°: along the boundary.",
@@ -549,7 +554,8 @@ typed("S29-17", "P3.21", 2, "Light inside a glass block meets the boundary with 
           "into the air": "Say which way it goes: at the critical angle it travels along the boundary."},
       accept_if=[["along", "boundary"], ["along", "surface"], ["along", "edge"], ["along", "face"], ["parallel", "surface"], ["parallel", "boundary"],
                  ["parallel", "edge"], ["parallel", "face"], ["90", "normal"], ["refraction", "90"], ["refracted", "90"], ["refracts", "90"], ["skims", "surface"],
-                 ["skims", "boundary"], ["along", "interface"]],
+                 ["skims", "boundary"], ["along", "interface"], ["right", "angles", "normal"], ["right", "angle", "normal"],
+                 ["perpendicular", "normal"], ["grazes", "surface"], ["grazes", "boundary"], ["grazes", "edge"], ["skims", "edge"]],
       reject_words=["not", "reflected", "reflects", "reflection", "back", "towards"], not_with=["S29-12", "S29-13", "S29-14"])
 
 v = []
@@ -557,7 +563,7 @@ for f in [48, 49, 46, 51, 50, 52]:
     v.append(_far({"f": f, "answer": 90 - f, "w1": f, "w2": 180 - f}, ["w1", "w2"]))
 numeric("S29-18", "P3.21", 2, "A student shines a ray into a semicircular glass block through its curved side, aimed at the centre of the flat side. She turns the block until the ray leaving the flat side just travels along it. Inside the block, the ray now makes an angle of {f}° with the flat side. What is the critical angle for the glass?", "°", v,
         "The critical angle is an angle of incidence, so it is measured from the normal, not from the flat side. Critical angle = 90° − the angle to the flat side.",
-        ["critical angle", "normal", "semicircular block"], wrong_from=["w1", "w2"])
+        ["critical angle", "normal", "semicircular block"], wrong_from=["w1", "w2"], not_with=["S29-63"])
 
 mcq("S29-19", "P3.21", 3, "Why is there no critical angle for light going from air into glass?",
     [o("The ray bends towards the normal, so its angle of refraction never reaches 90°.", True),
@@ -571,13 +577,13 @@ mcq("S29-19", "P3.21", 3, "Why is there no critical angle for light going from a
 v = []
 for n, mat in [(1.50, "glass"), (1.33, "water"), (2.42, "diamond"), (1.60, "a dense glass"), (1.49, "Perspex"), (1.46, "the core of an optical fibre")]:
     c = _asin(1 / n)
-    v.append(_far({"n": "%.2f" % n, "mat": mat, "band": 0, "q": "The refractive index of {} is {:.2f}. Calculate the critical angle for light going from {} into air.".format(mat, n, {"a dense glass": "this glass", "the core of an optical fibre": "the core"}.get(mat, mat)),
+    v.append(_far({"n": "%.2f" % n, "mat": mat, "band": 0, "q": "The refractive index of {} is {:.2f}. Calculate the critical angle for light going from {} into air. Give your answer to 3 significant figures.".format(mat, n, {"a dense glass": "this glass", "the core of an optical fibre": "the core"}.get(mat, mat)),
                    "u": "°", "answer": r6(c), "w1": 1 / n, "w2": 90 - c, "w3": n}, ["w1", "w2", "w3"]))
-for c, mat in [(42, "a glass block"), (49, "water"), (24, "diamond"), (40, "a glass block"), (37, "a dense glass"), (47, "a plastic block")]:
+for c, mat in [(42, "a glass block"), (49, "water"), (24.4, "diamond"), (39, "a glass block"), (37, "a dense glass"), (43, "a quartz block")]:
     n = 1 / _sin(c)
     v.append(_far({"band": 1, "q": "The critical angle for light going from {} into air is {}°. Calculate the refractive index. Give your answer to 3 significant figures.".format(mat, c),
                    "u": "", "answer": r6(n), "w1": _sin(c), "w2": 1 / c, "w3": 1 / _sin(90 - c)}, ["w1", "w2", "w3"]))
-for i, r in [(40, 25), (50, 30), (60, 35), (45, 32), (55, 31)]:
+for i, r in [(40, 26), (50, 30), (60, 35), (45, 32), (55, 31)]:
     n = _sin(i) / _sin(r)
     c = _asin(1 / n)
     v.append(_far({"band": 2, "q": "A ray of light passes from air into a block of a clear material. The angle of incidence is {}° and the angle of refraction is {}°. Calculate the critical angle for the material. Give your answer to 3 significant figures.".format(i, r),
@@ -598,45 +604,45 @@ twotier("S29-21", "P3.22", 3, "Light travels inside a block of {m} with a refrac
         "sin c = 1 ÷ n gives the critical angle. If the angle of incidence is bigger than the critical angle, the light is totally internally reflected.",
         ["critical angle", "refractive index", "total internal reflection"],
         variants=[{"m": m, "n": "%.2f" % n, "i": i, "c": "%.1f" % _asin(1 / n), "c1": ("%.3f" % (1 / n)).rstrip("0"), "w": "%.1f" % (90 - _asin(1 / n))}
-                  for m, n, i in [("glass", 1.60, 40), ("glass", 1.50, 45), ("diamond", 2.42, 30), ("glass", 1.70, 40), ("glass", 1.55, 42)]],
+                  for m, n, i in [("glass", 1.75, 40), ("glass", 1.56, 45), ("dense glass", 1.90, 35), ("glass", 1.70, 40), ("glass", 1.58, 42)]],
         not_with=["S29-22"])
 
-cols("S29-22", "P3.22", 3, "Material A has a refractive index of 1.30. Material B has a refractive index of 1.60. In each material, light meets the boundary with air at an angle of incidence of 45°. What happens to the light? Choose one answer in each column.",
+cols("S29-22", "P3.22", 3, "Material A has a refractive index of 1.30. Material B has a refractive index of 1.70. In each material, light meets the boundary with air at an angle of incidence of 45°. What happens to the light? Choose one answer in each column.",
      [("In material A", [o("Refracts out into the air", True),
                          o("Totally internally reflected", why="For A, sin c = 1 ÷ 1.30, so c = 50.3°. 45° is less than this, so the light refracts out."),
                          o("Travels along the boundary", why="That needs exactly the critical angle. For A, c = 50.3°, not 45°.")]),
       ("In material B", [o("Totally internally reflected", True),
-                         o("Refracts out into the air", why="For B, sin c = 1 ÷ 1.60, so c = 38.7°. 45° is more than this, so the light is totally internally reflected."),
-                         o("Travels along the boundary", why="That needs exactly the critical angle. For B, c = 38.7°, not 45°.")])],
-     "Find each critical angle with sin c = 1 ÷ n: A 50.3°, B 38.7°. Total internal reflection happens only where 45° is bigger than the critical angle: in B. The larger refractive index gives the smaller critical angle.",
+                         o("Refracts out into the air", why="For B, sin c = 1 ÷ 1.70, so c = 36.0°. 45° is more than this, so the light is totally internally reflected."),
+                         o("Travels along the boundary", why="That needs exactly the critical angle. For B, c = 36.0°, not 45°.")])],
+     "Find each critical angle with sin c = 1 ÷ n: A 50.3°, B 36.0°. Total internal reflection happens only where 45° is bigger than the critical angle: in B. The larger refractive index gives the smaller critical angle.",
      ["critical angle", "refractive index", "total internal reflection"], not_with=["S29-21", "S29-16", "S29-23"])
 
 twotier("S29-23", "P3.22", 2, "Diamond has a refractive index of 2.42. Glass has a refractive index of 1.50.",
         "How does the critical angle of diamond compare with the critical angle of glass?",
         [o("Diamond's is smaller", True),
-         o("Diamond's is larger", why="sin c = 1 ÷ n: a larger n gives a smaller sin c, so a smaller critical angle. Diamond: 24.4°; glass: 41.8°."),
-         o("They are the same", why="The critical angle depends on the refractive index, and these are different. Diamond: 24.4°; glass: 41.8°.")],
+         o("Diamond's is larger", why="sin c = 1 ÷ n: a larger n gives a smaller sin c, so a smaller critical angle. Diamond has the larger n."),
+         o("They are the same", why="The critical angle depends on the refractive index, and these are different: sin c = 1 ÷ n.")],
         "Why?",
         [o("sin c = 1 ÷ n, so a larger n gives a smaller sin c.", True, sup="Diamond's is smaller"),
          o("A larger n means light bends less, so c is larger.", why="A larger refractive index means light bends more, not less. And sin c = 1 ÷ n, so c is smaller.", sup="Diamond's is larger"),
          o("The critical angle depends only on the angle of incidence.", why="The critical angle is a property of the material: sin c = 1 ÷ n.", sup="They are the same"),
          o("Light travels faster in diamond, so c is larger.", why="Light travels more slowly in diamond. And sin c = 1 ÷ n gives diamond the smaller critical angle.", sup="Diamond's is larger")],
-        "sin c = 1 ÷ n. Diamond: c = sin⁻¹(1 ÷ 2.42) = 24.4°. Glass: c = sin⁻¹(1 ÷ 1.50) = 41.8°. Diamond's small critical angle traps light inside it, which is why it sparkles.",
+        "sin c = 1 ÷ n, so the larger refractive index gives the smaller sin c and the smaller critical angle. Diamond's small critical angle traps light inside it, which is why it sparkles.",
         ["critical angle", "refractive index"], not_with=["S29-22"])
 
 mcq("S29-24", "P3.22", 2, "A type of glass has a refractive index of 1.45. Which calculation gives its critical angle?",
     [o("sin⁻¹ (1 ÷ 1.45)", True),
-     o("1 ÷ 1.45", why="1 ÷ 1.45 = 0.690 is sin c, not c. Use sin⁻¹ to get the angle."),
      o("sin (1 ÷ 1.45)", why="sin c = 1 ÷ n, so you need the inverse sine, sin⁻¹, not sin."),
-     o("sin⁻¹ (1.45)", why="No angle has a sine of 1.45: a sine can't be more than 1. Use sin⁻¹ (1 ÷ 1.45).")],
-    "sin c = 1 ÷ n, so c = sin⁻¹ (1 ÷ n) = sin⁻¹ (1 ÷ 1.45) = 43.6°. Forgetting the sine, or the inverse sine, is the commonest slip.",
+     o("sin⁻¹ (1.45)", why="No angle has a sine of 1.45: a sine can't be more than 1. Use sin⁻¹ (1 ÷ 1.45)."),
+     o("sin (1.45)", why="Two slips: sin c is 1 ÷ n, not n, and to get the angle you need the inverse sine: sin⁻¹ (1 ÷ 1.45).")],
+    "sin c = 1 ÷ n, so c = sin⁻¹ (1 ÷ n) = sin⁻¹ (1 ÷ 1.45) = 43.6°. Using sin instead of sin⁻¹, or n instead of 1 ÷ n, are the common slips.",
     ["critical angle", "refractive index"], not_with=["S29-25"])
 
 spot("S29-25", "P3.22", 2, "The refractive index of a glass is 1.52. A student calculates its critical angle.",
      ["sin c = 1 ÷ n", "= 1 ÷ 1.52", "= 0.658", "c = 0.658°"], 3,
      [o("c = 41.1°", True),
-      o("c = 48.9°", why="That is 90° minus the critical angle. sin⁻¹ 0.658 = 41.1°."),
-      o("c = 1.52°", why="1.52 is the refractive index, not an angle."),
+      o("c = 33.3°", why="That is tan⁻¹ 0.658: the wrong button. sin c = 0.658, so c = sin⁻¹ 0.658 = 41.1°."),
+      o("c = 0.718°", why="That is sin⁻¹ 0.658 with the calculator set to radians. In degrees, sin⁻¹ 0.658 = 41.1°."),
       o("c = 0.0115°", why="That is sin 0.658°. You need the inverse, sin⁻¹ 0.658 = 41.1°.")],
      "The first three lines are right: sin c = 0.658. The last step needs sin⁻¹ (shift sin): c = sin⁻¹ 0.658 = 41.1°.",
      ["critical angle", "refractive index"], not_with=["S29-24"])
@@ -645,7 +651,7 @@ spot("S29-26", "P3.22", 2, "A student finds that the critical angle for a glass 
      ["sin c = 1 ÷ n", "n = sin c", "= sin 40°", "= 0.643"], 1,
      [o("n = 1 ÷ sin c", True),
       o("n = 1 ÷ c", why="Keep the sine: n = 1 ÷ sin c. 1 ÷ 40 = 0.025 can't be a refractive index."),
-      o("n = sin (1 ÷ c)", why="Rearrange sin c = 1 ÷ n by swapping sin c and n: n = 1 ÷ sin c."),
+      o("n = 1 − c", why="Two slips: keep the sine, and undo the division by dividing, not subtracting: n = 1 ÷ sin c."),
       o("n = 1 − sin c", why="sin c = 1 ÷ n is a division, so undo it by dividing, not subtracting: n = 1 ÷ sin c.")],
      "sin c = 1 ÷ n, so n = 1 ÷ sin c = 1 ÷ sin 40° = 1 ÷ 0.643 = 1.56. A refractive index of 0.643 (less than 1) should look wrong.",
      ["refractive index", "critical angle", "rearranging"], carried=[2, 3])
@@ -655,10 +661,10 @@ spot("S29-26", "P3.22", 2, "A student finds that the critical angle for a glass 
 # =====================================================================
 spot("S28-61", "P3.17", 1, "A student describes a ray of light passing through a rectangular glass block.",
      ["The ray enters the block from the air at an angle.", "It bends away from the normal as it enters.", "It bends away from the normal as it leaves.", "It leaves parallel to the ray that went in."], 1,
-     [o("It bends towards the normal as it enters.", True),
-      o("It does not change direction as it enters.", why="It enters at an angle, not along the normal, so it bends."),
-      o("It slows down but goes straight on as it enters.", why="It does slow down, but it enters at an angle to the normal, so it also changes direction: towards the normal."),
-      o("It reflects back into the air as it enters.", why="That would be reflection. The ray goes into the glass and bends towards the normal.")],
+     [o("It slows down and bends towards the normal as it enters.", True),
+      o("It slows down and bends away from the normal as it enters.", why="It does slow down, but slowing down makes it bend towards the normal, not away."),
+      o("It speeds up and bends towards the normal as it enters.", why="It does bend towards the normal, but light is slower in glass than in air, so it slows down."),
+      o("It speeds up and bends away from the normal as it enters.", why="That is what happens as it leaves the glass. Going in, it slows down and bends towards the normal.")],
      "Going into glass, light slows down and bends towards the normal. Coming out, it speeds up and bends away from the normal.",
      ["refraction", "normal"], practice=True)
 
@@ -675,7 +681,7 @@ spot("S28-63", "P3.19", 2, "A student plots sin i on the y-axis against sin r on
      ["The line passes through the origin.", "It also passes through the point (0.60, 0.90).", "Gradient = 0.60 ÷ 0.90", "= 0.67", "So the refractive index is 0.67."], 2,
      [o("Gradient = 0.90 ÷ 0.60", True),
       o("Gradient = 0.90 − 0.60", why="A gradient is a division: change up ÷ change across."),
-      o("Gradient = 0.60 − 0.90", why="A gradient is a division, change up ÷ change across: 0.90 ÷ 0.60."),
+      o("Gradient = sin⁻¹ 0.90 ÷ sin⁻¹ 0.60", why="The axes are already sin i and sin r, so use the values as you read them: 0.90 ÷ 0.60. Dividing the angles gives 1.74, not n."),
       o("Gradient = 0.90 × 0.60", why="A gradient is a division, change up ÷ change across: 0.90 ÷ 0.60.")],
      "Gradient = change up ÷ change across = 0.90 ÷ 0.60 = 1.5, and that is the refractive index. A value below 1 should look wrong.",
      ["gradient", "refractive index"], carried=[3, 4], practice=True)
@@ -683,10 +689,10 @@ spot("S28-63", "P3.19", 2, "A student plots sin i on the y-axis against sin r on
 spot("S28-64", "P3.17", 2, "A student describes a ray of light passing through a triangular glass prism.",
      ["The ray enters the first face and bends towards the normal.", "Inside the prism, the ray travels in a straight line.", "It meets the second face at a small angle of incidence.",
       "It leaves the prism and bends towards the normal."], 3,
-     [o("It leaves the prism and bends away from the normal.", True),
-      o("It leaves the prism without changing direction.", why="It meets the face at an angle to the normal, so it bends as it leaves."),
-      o("It reflects back into the prism at the second face.", why="At a small angle of incidence the ray is below the critical angle, so it leaves the prism."),
-      o("It leaves the prism along the second face.", why="That happens only at the critical angle. At a small angle the ray leaves and bends away from the normal.")],
+     [o("It speeds up and bends away from the normal as it leaves.", True),
+      o("It slows down and bends away from the normal as it leaves.", why="It does bend away from the normal, but light is faster in air than in glass, so it speeds up."),
+      o("It speeds up and bends towards the normal as it leaves.", why="It does speed up, but speeding up makes it bend away from the normal, not towards it."),
+      o("It slows down and bends towards the normal as it leaves.", why="That is what happens as light enters glass. Leaving, it speeds up and bends away from the normal.")],
      "Leaving glass, light speeds up and bends away from the normal. Examiners report that only a quarter of students draw this correctly for a prism.",
      ["refraction", "prism", "normal"], practice=True)
 
@@ -694,9 +700,9 @@ spot("S29-61", "P3.20", 2, "A student explains how light travels along an optica
      ["Light travels along the glass core of the fibre.", "The core has a lower refractive index than the material around it.", "The light meets the side at more than the critical angle.",
       "So the light is totally internally reflected."], 1,
      [o("The core has a higher refractive index than the material around it.", True),
-      o("The core has the same refractive index as the material around it.", why="With the same refractive index there is no boundary for light to reflect from: it would pass straight out."),
-      o("Light travels faster in the core than in the material around it.", why="A higher refractive index means slower light. Light is slower in the core, because the core has the higher refractive index."),
-      o("Light travels at the same speed in the core as in the material around it.", why="Then there would be no boundary for light to reflect from. The core must have a higher refractive index.")],
+      o("The core has a lower density than the material around it.", why="Density is not what matters. Light can be totally internally reflected only if the core has the higher refractive index."),
+      o("The core has a higher density than the material around it.", why="Density is not what matters. Light can be totally internally reflected only if the core has the higher refractive index."),
+      o("Light travels faster in the core than in the material around it.", why="A higher refractive index means slower light. Light is slower in the core, because the core has the higher refractive index.")],
      "Total internal reflection needs light to be in the material with the higher refractive index. So the core must have a higher refractive index than the material around it.",
      ["optical fibre", "refractive index", "total internal reflection"], practice=True)
 
@@ -713,11 +719,11 @@ spot("S29-62", "P3.21", 1, "A student explains what the critical angle is.",
 spot("S29-63", "P3.22", 2, "A student finds the critical angle of a glass block. Inside the block, the ray makes an angle of 48° with the flat side when the ray leaving just travels along it. She calculates the refractive index.",
      ["sin c = 1 ÷ n", "n = 1 ÷ sin c", "= 1 ÷ sin 48°", "= 1.35"], 2,
      [o("= 1 ÷ sin 42°", True),
-      o("= sin 42° ÷ 1", why="n = 1 ÷ sin c, so sin c goes on the bottom."),
-      o("= sin 48° ÷ 1", why="Two slips: sin c goes on the bottom, and the critical angle is measured from the normal: 90° − 48° = 42°."),
-      o("= 1 ÷ 42", why="Keep the sine: n = 1 ÷ sin c. 1 ÷ 42 = 0.024 can't be a refractive index.")],
+      o("= 1 ÷ sin 132°", why="The normal is at 90° to the flat side, so c = 90° − 48° = 42°, not 180° − 48°. sin 132° = sin 48°, so this still gives 1.35."),
+      o("= sin 42° ÷ 1", why="The angle is right, but n = 1 ÷ sin c, so sin c goes on the bottom."),
+      o("= sin 132° ÷ 1", why="Two slips: c = 90° − 48° = 42°, not 180° − 48°, and n = 1 ÷ sin c, so sin c goes on the bottom.")],
      "The critical angle is measured from the normal: c = 90° − 48° = 42°. n = 1 ÷ sin 42° = 1.49.",
-     ["critical angle", "refractive index", "normal"], carried=[3], practice=True)
+     ["critical angle", "refractive index", "normal"], carried=[3], practice=True, not_with=["S29-18"])
 
 spot("S29-64", "P3.20", 2, "A student explains how a right-angled glass prism in a periscope reflects light. The critical angle of the glass is 42°.",
      ["Light enters the prism along the normal, so it bends towards the normal.", "It meets the long face at an angle of incidence of 45°.",

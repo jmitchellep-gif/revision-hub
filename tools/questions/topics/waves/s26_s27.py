@@ -43,11 +43,11 @@ mcq("S26-03", "P3.12", 2, "Why are microwaves used to send signals to satellites
     ["microwaves", "satellite"], not_with=["S26-02"])
 
 mcq("S26-04", "P3.12", 2, "How does a microwave oven cook food?",
-    [o("Water in the food absorbs the microwaves and heats up.", True),
+    [o("Water in the food absorbs the microwaves and heats the food.", True),
      o("Air in the oven absorbs the microwaves and heats the food.", why="That is how an ordinary oven heats food. In a microwave oven the water in the food absorbs the microwaves."),
-     o("Metal walls absorb the microwaves and heat up the food.", why="The metal walls reflect the microwaves back into the oven. The water in the food absorbs them."),
+     o("The metal walls absorb the microwaves and heat the food.", why="The metal walls reflect the microwaves back into the oven. The water in the food absorbs them."),
      o("The plastic dish absorbs the microwaves and heats the food.", why="Microwaves pass through a plastic dish. It is the water in the food that absorbs them and heats up.")],
-    "Water molecules in the food absorb the microwaves and gain energy, so the food heats up from inside.",
+    "Water molecules in the food absorb the microwaves and gain energy, so the food heats up.",
     ["microwaves", "cooking"], not_with=["S26-29"])
 
 mcq("S26-05", "P3.12", 1, "Which of these is a use of x-rays?",
@@ -63,7 +63,7 @@ twotier("S26-06", "P3.12", 2, "An x-ray image shows a broken bone clearly agains
         [o("It absorbs more of them", True),
          o("It lets more of them through", why="If more x-rays got through bone, the bone would not stand out in this way. Bone is denser, so it absorbs more."),
          o("It reflects more of them", why="The detector is on the far side of the body, so it records x-rays that get through. Bone stands out because it absorbs more of them.")],
-        "So, compared with behind the soft tissue, what reaches the detector behind the bone?",
+        "What reaches the detector behind the bone, compared with behind the soft tissue?",
         [o("Fewer x-rays", True, sup="It absorbs more of them"),
          o("More x-rays", why="X-rays that are absorbed by the bone never reach the detector, so fewer arrive behind the bone.", sup="It lets more of them through"),
          o("Reflected x-rays", why="The detector is behind the body, on the far side from the x-ray source, so it can't receive x-rays reflected back towards the source.", sup="It reflects more of them")],
@@ -92,16 +92,21 @@ mcq("S26-08", "P3.12", 2, "On a cold night, a person shows up clearly on a night
     ["infrared", "night vision"], not_with=["S26-07", "S26-13"])
 
 typed("S26-09", "P3.12", 1, "{dev} Name the part of the electromagnetic spectrum it uses.", "One or two words",
-      ["infrared", "infra red", "infrared radiation", "infrared waves", "infrared rays", "infrared light", "IR", "infra red radiation", "infra red waves", "infrared heat", "infrared heat radiation"],
-      ["ultraviolet", "UV", "microwaves", "microwave", "heat", "heat radiation", "radiation", "red", "red light", "visible light", "radio waves"],
-      ["Infrared", "infra-red", "Infra red radiation", "IR", "infared", "infrered", "infrared waves", "infra-red rays"],
-      ["ultra violet", "UV", "microwaves", "heat", "light", "red", "gamma", "x-rays", "thermal"],
+      ["infrared", "infra red", "infrared radiation", "infrared waves", "infrared rays", "infrared light", "IR", "infra red radiation", "infra red waves", "infrared heat", "infrared heat radiation",
+       "IR waves", "IR rays", "IR light", "infrared thermal radiation", "infrared IR"],
+      ["ultraviolet", "UV", "microwaves", "microwave", "heat", "heat radiation", "radiation", "red", "red light", "visible light", "radio waves", "thermal radiation", "thermal"],
+      ["Infrared", "infra-red", "Infra red radiation", "IR", "infared", "infrered", "infrared waves", "infra-red rays", "IR radiation", "IR waves", "IR rays", "infrared (IR)"],
+      ["ultra violet", "UV", "microwaves", "heat", "light", "red", "gamma", "x-rays", "thermal", "thermal radiation"],
       "Heaters such as electric grills and patio heaters give out infrared, which warms whatever absorbs it.", ["infrared", "heater"],
       rw={"ultraviolet": "Ultraviolet is used in fluorescent lamps. Heaters give out infrared.", "UV": "UV (ultraviolet) is used in fluorescent lamps. Heaters give out infrared.",
           "microwaves": "Microwaves heat food in a microwave oven. A heater that warms by radiation uses infrared.", "microwave": "Microwaves heat food in a microwave oven. A heater that warms by radiation uses infrared.",
           "heat": "Name the part of the electromagnetic spectrum: infrared.", "heat radiation": "Name the part of the electromagnetic spectrum by its name: infrared.",
           "radiation": "Which part of the spectrum? Infrared.", "red": "Red is a colour of visible light. Heaters use infrared.", "red light": "Red light is visible light. Heaters warm you with infrared.",
-          "visible light": "Some heaters glow, but they warm you with infrared."},
+          "visible light": "Some heaters glow, but they warm you with infrared.",
+          "thermal radiation": "That describes what the heater gives out. Name the part of the electromagnetic spectrum: infrared.",
+          "thermal": "Name the part of the electromagnetic spectrum: infrared."},
+      accept_if=[["ir", "radiation"], ["ir", "waves"], ["ir", "rays"], ["infrared"]],
+      reject_words=["not", "ultraviolet", "uv", "microwave", "microwaves"],
       variants=[{"dev": "A patio heater warms people sitting outside a café."}, {"dev": "An electric grill cooks the top of a slice of toast."},
                 {"dev": "An electric bar heater warms a cold room."}])
 
@@ -111,7 +116,7 @@ mcq("S26-10", "P3.12", 2, "In a fluorescent lamp, the gas inside the tube gives 
      o("Visible light", why="Visible light is what the coating gives out, not what it absorbs. The gas gives out ultraviolet."),
      o("Microwaves", why="Microwaves are used for cooking and satellites. The gas in a fluorescent lamp gives out ultraviolet.")],
     "Fluorescent lamps use ultraviolet: the gas gives out ultraviolet, the coating absorbs it and gives out visible light.",
-    ["ultraviolet", "fluorescent lamp"], not_with=["S26-18", "S26-33"])
+    ["ultraviolet", "fluorescent lamp"], not_with=["S26-18"])
 
 multi("S26-11", "P3.12", 1, "Which of these pair a part of the electromagnetic spectrum with one of its uses? Choose all that apply.",
       [o("Radio waves: broadcasting", True),
@@ -119,14 +124,15 @@ multi("S26-11", "P3.12", 1, "Which of these pair a part of the electromagnetic s
        o("Gamma rays: sterilising food", True),
        o("X-rays: cooking food", why="Microwaves are used for cooking. X-rays are used to see inside the body and objects."),
        o("Ultraviolet: human vision", why="We see with visible light. Ultraviolet is used in fluorescent lamps, and too much of it damages the eyes."),
-       o("Gamma rays: night vision", why="Night-vision equipment uses infrared. Gamma rays are used to sterilise food and medical equipment.")],
+       o("Microwaves: night vision", why="Night-vision equipment detects infrared, which warm bodies give out. Microwaves are used for cooking and satellite signals.")],
       "Radio waves: broadcasting and communications. Microwaves: cooking and satellites. Infrared: heaters and night vision. Visible light: optical fibres and photography. Ultraviolet: fluorescent lamps. X-rays: seeing inside objects and bodies. Gamma rays: sterilising food and medical equipment.",
       ["uses", "electromagnetic spectrum"], not_with=["S26-01", "S26-10", "S26-14", "S26-15"])
 
 typed("S26-12", "P3.12", 2, "A doctor looks at a colour picture of the inside of a patient's stomach, sent up a thin, flexible bundle of optical fibres. Name the part of the electromagnetic spectrum that carries the picture.", "One or two words",
-      ["visible light", "light", "visible", "visible light waves", "visible radiation", "light waves", "white light"],
+      ["visible light", "light", "visible", "visible light waves", "visible radiation", "light waves", "white light", "light rays", "visible light rays",
+       "visible rays", "normal light", "ordinary light", "visible light radiation"],
       ["x-rays", "x ray", "infrared", "IR", "ultraviolet", "UV", "gamma rays", "microwaves", "radio waves", "lasers", "radiation"],
-      ["Visible light", "light", "visible", "visable light", "visible lihgt", "visible light waves"],
+      ["Visible light", "light", "visible", "visable light", "visible lihgt", "visible light waves", "light rays", "visible light rays", "normal light"],
       ["x-rays", "infra red", "UV", "gamma", "microwaves", "radiation", "rays"],
       "Visible light is used in optical fibres: it travels along the fibres, so a doctor can see a colour picture of the inside of the body (an endoscope).",
       ["visible light", "optical fibre"],
@@ -141,22 +147,22 @@ typed("S26-12", "P3.12", 2, "A doctor looks at a colour picture of the inside of
 
 cols("S26-13", "P3.12", 1, "Which part of the electromagnetic spectrum does each of these use? Choose one answer in each column.",
      [("Night-vision camera", [o("Infrared", True), o("Visible light", why="In the dark there is too little visible light. Night-vision cameras detect the infrared that warm bodies give out."),
-                               o("X-rays", why="X-rays are used to see inside objects. Night-vision cameras detect infrared.")]),
-      ("Camera taking a holiday photograph", [o("Visible light", True), o("Infrared", why="An ordinary photograph records visible light. Infrared cameras are used for night vision."),
-                                              o("X-rays", why="An ordinary photograph records visible light. X-rays are used to see inside objects.")]),
-      ("Airport luggage scanner", [o("X-rays", True), o("Infrared", why="Infrared can't show what is inside a suitcase. X-rays pass through it and are absorbed more by dense objects."),
-                                   o("Visible light", why="Visible light can't pass through a suitcase. X-rays can, and show what is inside.")])],
-     "Infrared: night vision. Visible light: photography. X-rays: seeing the internal structure of objects, such as the contents of luggage.",
-     ["infrared", "visible light", "x-rays"], not_with=["S26-05", "S26-07", "S26-08", "S26-16"])
+                               o("Microwaves", why="Microwaves are used for cooking and satellite signals. Night-vision cameras detect the infrared that warm bodies give out.")]),
+      ("Local radio station", [o("Radio waves", True), o("Microwaves", why="Microwaves are used for cooking and for satellite signals. Broadcasting from a transmitter on the ground uses radio waves."),
+                               o("Gamma rays", why="Gamma rays are used to sterilise food and medical equipment. Broadcasting uses radio waves.")]),
+      ("Airport luggage scanner", [o("X-rays", True), o("Gamma rays", why="Gamma rays are used to sterilise food and medical equipment. Scanners use x-rays, which pass through a suitcase and are absorbed more by dense objects."),
+                                   o("Infrared", why="Infrared can't show what is inside a suitcase. X-rays pass through it and are absorbed more by dense objects.")])],
+     "Infrared: night vision. Radio waves: broadcasting. X-rays: seeing the internal structure of objects, such as the contents of luggage.",
+     ["infrared", "radio waves", "x-rays"], not_with=["S26-01", "S26-05", "S26-07", "S26-08", "S26-11", "S26-16"])
 
-mcq("S26-14", "P3.12", 2, "Gamma rays are used to sterilise {food} after it has been sealed in its packaging. Why does this work?",
+mcq("S26-14", "P3.12", 2, "Gamma rays are used to sterilise {food} after it has been sealed. Why does this work?",
     [o("They pass through the packaging and kill the bacteria.", True),
      o("They pass through the packaging and make the food radioactive.", why="Gamma rays do not make the food radioactive. They kill the bacteria and pass on."),
      o("They are stopped by the packaging and kill the bacteria on it.", why="Gamma rays are very penetrating, so the packaging doesn't stop them. They reach and kill bacteria in the food."),
      o("They are stopped by the packaging and make it radioactive.", why="Gamma rays are very penetrating, so the packaging doesn't stop them, and they don't make anything radioactive.")],
     "Gamma rays are very penetrating, so they pass through sealed packaging and kill bacteria inside. The food is not made radioactive, and the seal keeps it sterile.",
     ["gamma rays", "sterilising"], not_with=["S26-11", "S26-15"],
-    variants=[{"food": "spices"}, {"food": "fresh strawberries"}, {"food": "raw chicken"}])
+    variants=[{"food": "a packet of dried spices"}, {"food": "a punnet of fresh strawberries"}, {"food": "a tray of raw chicken"}])
 
 mcq("S26-15", "P3.12", 1, "Surgical instruments are sealed in plastic packs and then sterilised, so they stay free of bacteria until they are used. Which part of the electromagnetic spectrum is used?",
     [o("Gamma rays", True),
@@ -190,10 +196,10 @@ spot("S26-18", "P3.12", 2, "A student explains how a fluorescent lamp lights a r
       "The coating gives out visible light, which lights the room."], 2,
      [o("The coating on the inside of the glass absorbs the ultraviolet.", True),
       o("The coating on the inside of the glass absorbs the visible light.", why="The coating gives out visible light. What it absorbs is the ultraviolet from the gas."),
-      o("The coating on the inside of the glass reflects the visible light.", why="The gas doesn't give out visible light for the coating to reflect. The coating absorbs ultraviolet and gives out visible light."),
+      o("The coating on the inside of the glass lets the visible light through.", why="The visible light is made by the coating itself, not by the gas. The coating absorbs the ultraviolet from the gas and gives out visible light."),
       o("The coating on the inside of the glass lets the ultraviolet through.", why="Ultraviolet escaping into the room would be a hazard to skin and eyes. The coating absorbs it and gives out visible light.")],
      "The gas gives out ultraviolet. The coating absorbs the ultraviolet and gives out visible light, so little ultraviolet escapes from the tube.",
-     ["ultraviolet", "fluorescent lamp"], not_with=["S26-10", "S26-33"])
+     ["ultraviolet", "fluorescent lamp"], not_with=["S26-10"])
 
 spot("S26-19", "P3.12", 2, "A student explains how an x-ray image of a broken arm is made.",
      ["X-rays are sent through the arm towards a detector.", "Soft tissue absorbs more x-rays than bone does.", "So fewer x-rays reach the detector behind the bone.",
@@ -201,7 +207,7 @@ spot("S26-19", "P3.12", 2, "A student explains how an x-ray image of a broken ar
      [o("Bone absorbs more x-rays than soft tissue does.", True),
       o("Bone reflects more x-rays than soft tissue does.", why="The detector is behind the arm, so it records x-rays that pass through. Bone stands out because it absorbs more of them."),
       o("Soft tissue reflects more x-rays than bone does.", why="Soft tissue lets most x-rays through. It is bone that stops more of them, by absorbing them."),
-      o("Bone gives out more x-rays than soft tissue does.", why="Bone doesn't give out x-rays. It absorbs more of the x-rays passing through the arm.")],
+      o("Bone absorbs as many x-rays as soft tissue does.", why="If bone and soft tissue absorbed the same amount, the bone wouldn't stand out on the image. Bone is denser, so it absorbs more.")],
      "Bone is denser than soft tissue, so it absorbs more x-rays. Fewer x-rays reach the detector behind the bone, so the bone shows up.",
      ["x-rays", "absorb"], not_with=["S26-06"])
 
@@ -209,22 +215,23 @@ spot("S26-19", "P3.12", 2, "A student explains how an x-ray image of a broken ar
 cols("S26-20", "P3.13", 1, "Each of these can harm the body after too much exposure. Choose the harm for each one.",
      [("Microwaves", [o("Internal heating of body tissue", True), o("Skin burns", why="Skin burns come from infrared. Microwaves heat tissue inside the body."),
                       o("Damage to surface cells and blindness", why="That is ultraviolet. Microwaves heat tissue inside the body.")]),
-      ("Infrared", [o("Skin burns", True), o("Internal heating of body tissue", why="That is microwaves. Infrared is absorbed by the skin and burns it."),
-                    o("Damage to surface cells and blindness", why="That is ultraviolet. Infrared causes skin burns.")]),
+      ("Infrared", [o("Skin burns", True), o("Mutations that can lead to cancer", why="Examiners report this as the commonest mistake for infrared. Cancer and mutation come from gamma rays. Infrared is absorbed by the skin and burns it."),
+                    o("Internal heating of body tissue", why="That is microwaves. Infrared is absorbed by the skin and burns it.")]),
       ("Ultraviolet", [o("Damage to surface cells and blindness", True), o("Skin burns", why="Skin burns are the danger listed for infrared, which heats the skin. Ultraviolet's is damage to surface cells (as in sunburn) and blindness."),
-                       o("Internal heating of body tissue", why="That is microwaves. Ultraviolet is absorbed at the surface, where it damages cells and the eyes.")])],
+                       o("Mutations that can lead to cancer", why="Cancer and mutation are the dangers listed for gamma rays, which reach deep inside the body. Ultraviolet is absorbed at the surface, where it damages cells and the eyes.")])],
      "Microwaves: internal heating of body tissue. Infrared: skin burns. Ultraviolet: damage to surface cells and blindness. Gamma rays: cancer and mutation.",
      ["microwaves", "infrared", "ultraviolet", "hazard"], not_with=["S26-21", "S26-22", "S26-23", "S26-24", "S26-25"])
 
 mcq("S26-21", "P3.13", 1, "What harm can too much exposure to microwaves do to the human body?",
     [o("Heating of tissue inside the body", True),
      o("Burns on the surface of the skin", why="Skin burns are the danger from infrared. Microwaves pass into the body and heat tissue inside it."),
-     o("Mutations in cells that cause cancer", why="Cancer and mutation are the danger from gamma rays. Microwaves heat tissue inside the body."),
+     o("Mutations in body cells that cause cancer", why="Cancer and mutation are the danger from gamma rays. Microwaves heat tissue inside the body."),
      o("Sunburn of the skin's surface cells", why="That is the danger from ultraviolet. Microwaves pass into the body and heat tissue inside it.")],
     "Microwaves pass into the body and are absorbed by the water in its tissues, heating them from the inside: internal heating of body tissue.",
     ["microwaves", "internal heating"], not_with=["S26-20", "S26-22", "S26-29"])
 
-_heat = ["heat", "heats", "heating", "heated", "cook", "cooks", "cooking", "cooked", "warm", "warms", "warming", "warmed"]
+_heat = ["heat", "heats", "heating", "heated", "cook", "cooks", "cooking", "cooked", "warm", "warms", "warming", "warmed",
+         "overheat", "overheats", "overheating", "overheated"]
 _where = ["internal", "internally", "inside", "within", "organ", "organs", "tissue", "tissues"]
 typed("S26-22", "P3.13", 2, "Too much exposure to microwaves is harmful. What do microwaves do to the body?", "A few words",
       ["internal heating", "internal heating of body tissue", "heats internal organs", "heats tissue inside the body", "they heat your insides",
@@ -232,7 +239,8 @@ typed("S26-22", "P3.13", 2, "Too much exposure to microwaves is harmful. What do
        "heats the inside of your body", "they heat up your organs", "they heat the water in your body"],
       ["burns", "skin burns", "burn", "cancer", "mutation", "mutations", "cell damage", "heats the skin", "damage to surface cells", "heat", "heating", "blindness", "sunburn", "internal heating of cells"],
       ["Internal heating", "internal heating of body tissue", "They heat up tissue inside you", "they heat the water inside your body", "heats your internal organs", "heats the body from the inside",
-       "they heat up the water in your body tissue", "cooks your organs", "internal heting", "warms up tissue inside the body", "heating of tissues"],
+       "they heat up the water in your body tissue", "cooks your organs", "internal heting", "warms up tissue inside the body", "heating of tissues",
+       "overheating of organs", "they overheat your insides", "internal overheating of body tissue"],
       ["they burn your skin", "skin cancer", "burns", "cancer", "they cause mutations", "damage to surface cells", "heat", "heats the skin surface", "heating",
        "they do not heat tissue", "they damage cells", "blindness", "burns your organs", "heats your cells", "internal heating of cells"],
       "Microwaves pass into the body and heat tissue inside it (internal heating of body tissue). Examiners did not credit burns, cancer or mutation for microwaves.",
@@ -251,12 +259,12 @@ typed("S26-22", "P3.13", 2, "Too much exposure to microwaves is harmful. What do
       not_with=["S26-20", "S26-21"])
 
 mcq("S26-23", "P3.13", 1, "{who} What harm can too much infrared do to the body?",
-    [o("Burns to the skin", True),
-     o("Mutations that cause cancer", why="Cancer and mutation are the dangers from gamma rays. Examiners report this as a common mistake for infrared. Infrared burns the skin."),
-     o("Heating of internal organs", why="Internal heating is the danger from microwaves. Infrared is absorbed by the skin, which it burns."),
-     o("Sunburn", why="Sunburn is caused by ultraviolet, and examiners did not accept it for infrared. Infrared heats the skin and causes skin burns.")],
-    "Infrared is absorbed by the skin and heats it, so too much causes skin burns. Write 'skin burns', not just 'burns'.",
-    ["infrared", "skin burns"], not_with=["S26-20"],
+    [o("Burns to the skin's surface", True),
+     o("Burns to organs deep inside", why="Heating deep inside the body is the danger from microwaves, which pass into the body. Infrared is absorbed by the skin and burns it."),
+     o("Mutations in the skin's surface", why="Cancer and mutation are the dangers from gamma rays. Examiners report this as a common mistake for infrared. Infrared heats the skin and burns it."),
+     o("Mutations in organs deep inside", why="That is the danger from gamma rays, which pass deep into the body. Infrared is absorbed by the skin and burns it.")],
+    "Infrared is absorbed by the skin and heats it, so too much causes skin burns. Write 'skin burns', not just 'burns'. Examiners did not accept sunburn or skin cancer for infrared: those come from ultraviolet.",
+    ["infrared", "skin burns"], not_with=["S26-09", "S26-20"],
     variants=[{"who": "A person stands very close to a large bonfire."}, {"who": "A cook leans over a very hot grill."},
               {"who": "A worker stands next to an open furnace."}])
 
@@ -271,9 +279,10 @@ mcq("S26-24", "P3.13", 1, "{who} What harm can too much ultraviolet do to the bo
               {"who": "A welder works without a face shield."}])
 
 typed("S26-25", "P3.13", 1, "Which part of the electromagnetic spectrum, given out by the Sun and by sunbeds, can damage the surface cells of the skin and cause blindness?", "One word",
-      ["ultraviolet", "ultra violet", "UV", "ultraviolet radiation", "ultraviolet light", "ultraviolet rays", "ultraviolet waves", "UV light", "UV rays", "UV radiation"],
+      ["ultraviolet", "ultra violet", "UV", "ultraviolet radiation", "ultraviolet light", "ultraviolet rays", "ultraviolet waves", "UV light", "UV rays", "UV radiation",
+       "UVA", "UVB", "UV-A", "UV-B", "UVA rays", "UVB rays", "UVA and UVB", "UV waves"],
       ["infrared", "infra red", "IR", "x-rays", "gamma rays", "gamma", "microwaves", "visible light", "radiation", "violet", "violet light", "sunlight"],
-      ["Ultraviolet", "ultra-violet", "UV", "ultravoilet", "ultravilet", "UV rays", "ultraviolet radiation"],
+      ["Ultraviolet", "ultra-violet", "UV", "ultravoilet", "ultravilet", "UV rays", "ultraviolet radiation", "UVA", "UVB", "UV-B", "UVA rays"],
       ["infrared", "infra-red", "IR", "x-rays", "gamma", "violet", "light", "sunlight"],
       "Ultraviolet damages surface cells of the skin and the eyes. Mixing up infrared and ultraviolet is a common exam mistake.", ["ultraviolet"],
       rw={"infrared": "Infrared causes skin burns by heating. Damage to surface cells and blindness come from ultraviolet.",
@@ -291,43 +300,43 @@ typed("S26-25", "P3.13", 1, "Which part of the electromagnetic spectrum, given o
 twotier("S26-26", "P3.13", 2, "A worker is exposed to too much gamma radiation.",
         "Which cells in the body can the gamma rays damage?",
         [o("Cells deep inside the body", True),
-         o("Only cells at the skin's surface", why="That is ultraviolet, which is absorbed by the skin. Gamma rays are very penetrating and reach cells deep inside."),
-         o("No cells, as they pass straight through", why="Gamma rays mostly pass through, but some are absorbed on the way. Those can damage cells all through the body.")],
+         o("Cells on the skin's surface", why="That is ultraviolet, which is absorbed by the skin. Gamma rays are very penetrating and reach cells deep inside."),
+         o("No cells at all in the body", why="Gamma rays mostly pass through, but some are absorbed on the way. Those can damage cells all through the body.")],
         "Why?",
         [o("Gamma rays are very penetrating, so they reach internal organs.", True, sup="Cells deep inside the body"),
-         o("Gamma rays are absorbed by the outer layer of the skin.", why="Thin materials like skin barely affect gamma rays. They pass deep into the body.", sup="Only cells at the skin's surface"),
-         o("Gamma rays are too weakly ionising to harm cells.", why="Gamma rays are ionising: they can damage cells and cause mutations and cancer.", sup="No cells, as they pass straight through"),
-         o("Gamma rays are reflected away by the skin.", why="Skin doesn't reflect gamma rays. They pass deep into the body.", sup="Only cells at the skin's surface")],
+         o("Gamma rays are absorbed by the outer layer of the skin.", why="Thin materials like skin barely affect gamma rays. They pass deep into the body.", sup="Cells on the skin's surface"),
+         o("Gamma rays are too weakly ionising to harm cells.", why="Gamma rays are ionising: they can damage cells and cause mutations and cancer.", sup="No cells at all in the body"),
+         o("Gamma rays are reflected away by the skin.", why="Skin doesn't reflect gamma rays. They pass deep into the body.", sup="Cells on the skin's surface")],
         "Gamma rays are very penetrating, so they reach cells deep inside the body. They can cause mutations in those cells, which can lead to cancer.",
         ["gamma rays", "mutation", "cancer"], not_with=["S26-30", "S26-32"])
 
 multi("S26-27", "P3.13", 2, "Which of these reduce the risk of harm from ultraviolet in strong sunshine? Choose all that apply.",
       [o("Putting on sunscreen", True),
        o("Covering the skin with clothing", True),
-       o("Wearing sunglasses that block ultraviolet", True),
+       o("Wearing sunglasses that block UV", True),
        o("Using a sunbed instead of sunbathing", why="Sunbeds give out ultraviolet too, so this doesn't reduce the risk."),
        o("Staying out longer on cloudy days", why="Much of the ultraviolet still gets through cloud. Staying out longer adds to the exposure."),
-       o("Wearing dark glasses that let ultraviolet through", why="In dark glasses the pupils open wider, so if the lenses let ultraviolet through, more of it reaches the eyes.")],
+       o("Drinking plenty of water in the sun", why="Water helps you stay cool and avoid dehydration, but it doesn't stop ultraviolet reaching the skin and eyes.")],
       "Reduce ultraviolet exposure: sunscreen, clothing and hats, sunglasses that block ultraviolet, and less time in strong sun.",
       ["ultraviolet", "protection"], not_with=["S26-31"])
 
 mcq("S26-28", "P3.13", 1, "{who} How are they protected from the gamma rays?",
     [o("Thick lead or concrete around the source", True),
-     o("Sunscreen on every part of their exposed skin", why="Sunscreen absorbs ultraviolet. Gamma rays are very penetrating and need thick lead or concrete."),
-     o("Dark glasses that fully cover their eyes", why="Glasses protect eyes from ultraviolet. Gamma rays pass through them, so thick lead or concrete is needed."),
-     o("A thin sheet of aluminium around the source", why="Gamma rays pass through thin aluminium almost unchanged. Thick lead or concrete is needed.")],
+     o("A few millimetres of aluminium around the source", why="A few millimetres of aluminium stops beta particles, but gamma rays pass through it almost unchanged. Thick lead or concrete is needed."),
+     o("A sheet of paper or card around the source", why="Paper stops alpha particles. Gamma rays are very penetrating and pass straight through it."),
+     o("A thick layer of plastic around the source", why="Plastic has a low density, so even a thick layer lets most gamma rays through. Thick lead or concrete is needed.")],
     "Gamma rays are very penetrating, so workers are shielded by thick lead or concrete, kept at a distance, and exposed for as short a time as possible.",
-    ["gamma rays", "protection", "shielding"], not_with=["S26-30"],
+    ["gamma rays", "protection", "shielding"], not_with=["S26-11", "S26-14", "S26-15", "S26-30"],
     variants=[{"who": "Workers run a factory that sterilises food with gamma rays."}, {"who": "Hospital staff work near a machine that treats cancer with gamma rays."},
               {"who": "Workers run a plant that sterilises medical equipment with gamma rays."}])
 
 mcq("S26-29", "P3.13", 2, "A microwave oven has a metal case and a metal mesh in its glass door. Why?",
     [o("It reflects microwaves back in, so the user's body is not heated inside.", True),
      o("It reflects microwaves back in, so the user's cells do not mutate.", why="Mutation and cancer are the dangers from gamma rays. The danger from microwaves is internal heating of body tissue."),
-     o("It lets microwaves out slowly, so the user's body is not heated inside.", why="The metal reflects the microwaves back in. Any leaking out could heat the user's body tissue."),
-     o("It lets microwaves out slowly, so the user's cells do not mutate.", why="The metal reflects the microwaves back in. The danger from microwaves is internal heating, not mutation.")],
+     o("It absorbs the microwaves, so the user's body is not heated inside.", why="Metal reflects microwaves; it doesn't absorb them. The case and mesh send the microwaves back into the oven, so they stay inside."),
+     o("It absorbs the microwaves, so the user's cells do not mutate.", why="Metal reflects microwaves back in, and the danger from microwaves is internal heating, not mutation.")],
     "Metal reflects microwaves, so the case and the door mesh keep them inside the oven. Microwaves escaping could heat the user's body tissue from inside.",
-    ["microwaves", "internal heating", "protection"], not_with=["S26-04", "S26-21"])
+    ["microwaves", "internal heating", "protection"], not_with=["S26-04", "S26-20", "S26-21", "S26-22"])
 
 spot("S26-30", "P3.13", 2, "A student writes about the dangers of electromagnetic waves.",
      ["Gamma rays can only damage cells on the surface of the skin.", "Microwaves can heat tissue inside the body.", "Infrared can burn the skin.",
@@ -337,28 +346,45 @@ spot("S26-30", "P3.13", 2, "A student writes about the dangers of electromagneti
       o("Gamma rays can heat tissue deep inside the body.", why="Internal heating is the danger from microwaves. Gamma rays cause mutations, which can lead to cancer."),
       o("Gamma rays can heat tissue only on the skin's surface.", why="Burning the skin is the danger from infrared. Gamma rays reach deep inside the body and cause mutations.")],
      "Gamma rays are very penetrating: they reach cells deep inside the body and can cause mutations and cancer. The other three lines are right.",
-     ["gamma rays", "mutation", "cancer"], not_with=["S26-26", "S26-28", "S26-32"])
+     ["gamma rays", "mutation", "cancer"], not_with=["S26-20", "S26-21", "S26-22", "S26-23", "S26-24", "S26-25", "S26-26", "S26-28", "S26-32"])
 
-_uvp = [["sunscreen"], ["suncream"], ["sun", "cream"], ["sunblock"], ["sun", "block"], ["clothes"], ["clothing"], ["cover"], ["covering"], ["covered"],
-        ["hat"], ["shade"], ["indoors"], ["inside"], ["sunglasses"], ["goggles"], ["limit"], ["limiting"], ["less", "time"], ["shorter"], ["reduce", "time"],
-        ["avoid", "sun"], ["avoiding", "sun"], ["long", "sleeves"], ["shirt"], ["umbrella"], ["parasol"], ["avoid", "sunlight"], ["avoid", "sunshine"], ["avoid", "midday"], ["factor"], ["spf"]]
+_uvp = [["sunscreen"], ["suncream"], ["sun", "cream"], ["sunblock"], ["sun", "block"], ["sun", "screen"], ["lotion"], ["clothes"], ["clothing"], ["cover"], ["covering"], ["covered"],
+        ["hat"], ["cap"], ["shade"], ["shady"], ["tree"], ["indoors"], ["inside"], ["sunglasses"], ["goggles"], ["limit"], ["limiting"], ["less", "time"], ["shorter"], ["reduce", "time"],
+        ["avoid", "sun"], ["avoiding", "sun"], ["long", "sleeves"], ["shirt"], ["umbrella"], ["parasol"], ["avoid", "sunlight"], ["avoid", "sunshine"], ["avoid", "midday"],
+        ["avoid", "out"], ["avoid", "between"], ["factor"], ["spf"], ["out", "of", "sun"], ["out", "of", "sunlight"], ["out", "of", "sunshine"], ["direct", "sunlight"],
+        ["dont", "go", "sun"], ["dont", "stay", "sun"], ["dont", "sunbathe"], ["dont", "long"], ["dont", "midday"], ["dont", "between"],
+        ["not", "go", "sun"], ["not", "stay", "sun"], ["not", "sunbathe"], ["not", "long"], ["not", "midday"], ["not", "between"]]
 typed("S26-31", "P3.13", 1, "Give one way a person can reduce the risk of harm from the ultraviolet in strong sunshine.", "A few words",
       ["sunscreen", "wear sunscreen", "sun cream", "suncream", "put on sun cream", "sunblock", "cover up", "wear clothes that cover the skin", "wear a hat",
        "stay in the shade", "stay indoors", "wear sunglasses", "limit time in the sun", "spend less time in the sun", "stay out of the sun", "avoid the midday sun",
-       "dont go out at midday", "dont stay in the sun too long", "dont sunbathe", "dont stay out in the sun for long"],
-      ["sunbed", "use a sunbed", "stay out longer", "wear dark glasses", "drink water", "go in the sun when it is cloudy", "lead", "wear lead"],
+       "dont go out at midday", "dont stay in the sun too long", "dont sunbathe", "dont stay out in the sun for long", "use sun lotion", "suntan lotion", "wear a cap"],
+      ["sunbed", "use a sunbed", "stay out longer", "wear dark glasses", "dark glasses", "drink water", "go in the sun when it is cloudy", "lead", "wear lead",
+       "dont use sunscreen", "dont wear sunscreen", "dont wear a hat", "no sunscreen", "not wearing sunscreen", "dont use sun cream",
+       "do not use sunscreen", "do not wear sunscreen", "do not wear a hat"],
       ["Wear sunscreen", "Put on sun cream", "sunscrean", "Cover your skin with clothes", "wear a hat", "Stay in the shade", "Stay indoors at midday",
        "sunglasses that block UV", "Spend less time in the sun", "don't go out at midday", "avoid sunlight", "wear more sunscreen", "put on factor 50", "limit your time outside", "stay out of the sun", "wear long sleeves", "use factor 50 sunblock",
-       "sit under an umbrella"],
-      ["use a sunbed", "stay out longer", "drink water", "wear dark glasses", "wear lead", "lead", "don't use sunscreen", "nothing", "take off your hat", "spend more time in the sun"],
+       "sit under an umbrella", "use sun screen", "use sun lotion", "put on suntan lotion", "wear dark clothing", "stay under a tree", "stay out of direct sunlight", "wear a cap",
+       "don't go in the sun", "dont stay out too long", "avoid going out between 11 and 3", "do not stay in the sun for too long", "wear dark sunglasses"],
+      ["use a sunbed", "stay out longer", "drink water", "wear dark glasses", "dark glasses", "wear lead", "lead", "don't use sunscreen", "nothing", "take off your hat", "spend more time in the sun",
+       "go out at midday", "stay out in the sun all day", "do not use sunscreen"],
       "Ways to reduce ultraviolet exposure: sunscreen, clothing and hats, sunglasses that block ultraviolet, shade, and less time in strong sun.",
       ["ultraviolet", "protection"],
       rw={"sunbed": "Sunbeds give out ultraviolet too.", "use a sunbed": "Sunbeds give out ultraviolet too.",
           "stay out longer": "More time in the sun means more ultraviolet.", "wear dark glasses": "Dark glasses only help if they block ultraviolet. Say 'sunglasses that block UV'.",
+          "dark glasses": "Dark glasses only help if they block ultraviolet. Say 'sunglasses that block UV'.",
           "drink water": "Water helps you stay cool, but it doesn't block ultraviolet.", "go in the sun when it is cloudy": "Much of the ultraviolet still gets through cloud.",
-          "lead": "Lead shields against gamma rays. For ultraviolet, sunscreen, clothing or shade is enough.", "wear lead": "Lead shields against gamma rays. For ultraviolet, sunscreen, clothing or shade is enough."},
+          "lead": "Lead shields against gamma rays. For ultraviolet, sunscreen, clothing or shade is enough.", "wear lead": "Lead shields against gamma rays. For ultraviolet, sunscreen, clothing or shade is enough.",
+          "dont use sunscreen": "Sunscreen absorbs ultraviolet before it reaches the skin, so using it reduces the risk.",
+          "dont wear sunscreen": "Sunscreen absorbs ultraviolet before it reaches the skin, so wearing it reduces the risk.",
+          "dont use sun cream": "Sun cream absorbs ultraviolet before it reaches the skin, so using it reduces the risk.",
+          "dont wear a hat": "A hat shades the face and eyes from ultraviolet, so wearing one reduces the risk.",
+          "no sunscreen": "Sunscreen absorbs ultraviolet before it reaches the skin, so using it reduces the risk.",
+          "not wearing sunscreen": "Sunscreen absorbs ultraviolet before it reaches the skin, so wearing it reduces the risk.",
+          "do not use sunscreen": "Sunscreen absorbs ultraviolet before it reaches the skin, so using it reduces the risk.",
+          "do not wear sunscreen": "Sunscreen absorbs ultraviolet before it reaches the skin, so wearing it reduces the risk.",
+          "do not wear a hat": "A hat shades the face and eyes from ultraviolet, so wearing one reduces the risk."},
       accept_if=_uvp,
-      reject_words=["not", "dont", "never", "no", "nothing", "without", "off", "remove", "sunbed", "sunbeds", "longer", "dark", "lead"],
+      reject_words=["never", "no", "nothing", "without", "off", "remove", "sunbed", "sunbeds", "longer", "lead"],
       not_with=["S26-25", "S26-27"])
 
 mcq("S26-32", "P3.13", 1, "What harm can too much exposure to gamma rays do to the human body?",
@@ -369,27 +395,27 @@ mcq("S26-32", "P3.13", 1, "What harm can too much exposure to gamma rays do to t
     "Gamma rays pass deep into the body. They can damage cells and cause mutations, which can lead to cancer.",
     ["gamma rays", "mutation", "cancer"], not_with=["S26-26", "S26-30"])
 
-twotier("S26-33", "P3.13", 3, "Part of the coating inside a fluorescent tube has flaked off, leaving a patch of bare glass that lets ultraviolet through.",
-        "Who could be at risk?",
-        [o("People sitting close to the lamp for hours", True),
-         o("Nobody, because the lamp still gives out light", why="The light isn't the problem: ultraviolet now escapes through the bare patch."),
-         o("Only someone who touches the hot glass", why="Ultraviolet travels out through the bare patch, so you don't have to touch the lamp to be exposed.")],
-        "What harm could it do them?",
-        [o("Damage to surface cells of the skin and to the eyes", True, sup="People sitting close to the lamp for hours"),
-         o("Burns to the skin from the heat of the glass", why="That is a burn from touching hot glass, not harm from the ultraviolet.", sup="Only someone who touches the hot glass"),
-         o("Heating of tissue inside the body", why="Internal heating is the danger from microwaves. Ultraviolet damages surface cells and eyes.", sup="People sitting close to the lamp for hours"),
-         o("None, as the ultraviolet is absorbed by the air", why="Ultraviolet passes through air. It would reach people near the lamp.", sup="Nobody, because the lamp still gives out light")],
-        "The coating normally absorbs the ultraviolet from the gas. Where it is missing, ultraviolet escapes and could damage the skin's surface cells and the eyes of people nearby for long periods.",
-        ["ultraviolet", "fluorescent lamp", "surface cells"], not_with=["S26-10", "S26-18"])
+twotier("S26-33", "P3.13", 3, "In an empty hospital room, a lamp gives out strong ultraviolet to kill bacteria on the surfaces. A cleaner walks in while the lamp is still switched on.",
+        "Which parts of the cleaner's body are most at risk?",
+        [o("The skin and the eyes", True),
+         o("The organs deep inside", why="Ultraviolet doesn't get far into the body: it is absorbed by the skin and the eyes. Gamma rays are the ones that reach organs deep inside."),
+         o("None, as the lamp is not hot", why="Ultraviolet doesn't need to heat you to do harm. It damages surface cells and the eyes, which is why you can get sunburnt on a cool day.")],
+        "Why?",
+        [o("Ultraviolet is absorbed at the body's surface, where it damages cells.", True, sup="The skin and the eyes"),
+         o("Ultraviolet passes deep into the body and heats the tissue there.", why="Internal heating is the danger from microwaves. Ultraviolet is absorbed at the surface, by the skin and the eyes.", sup="The organs deep inside"),
+         o("Ultraviolet passes through the skin without being absorbed.", why="Ultraviolet is absorbed by the skin and the eyes, which is why it damages them. Gamma rays are the ones that mostly pass through.", sup="The organs deep inside"),
+         o("Ultraviolet can only cause harm by heating what it hits.", why="Ultraviolet damages surface cells and the eyes without needing to heat them. Heating is how infrared and microwaves do harm.", sup="None, as the lamp is not hot")],
+        "Ultraviolet is absorbed by the skin and the eyes. Too much damages surface cells and can cause blindness, so lamps like this are only switched on when nobody is in the room.",
+        ["ultraviolet", "surface cells", "blindness"], not_with=["S26-15", "S26-20", "S26-21", "S26-22", "S26-24", "S26-25", "S26-26"])
 
 
 # Spot the error practice set (never in a Star check)
 spot("S26-61", "P3.12", 2, "A student explains how a microwave oven cooks food.",
-     ["Microwaves pass into the food.", "Water molecules in the food absorb the microwaves.", "This makes the food radioactive, which cooks it.", "So the food heats up all the way through."], 2,
-     [o("This gives the water molecules energy, which heats the food.", True),
-      o("This gives the water molecules mutations, which heat the food.", why="Molecules don't mutate: that word is about cells and gamma rays. The water molecules gain energy, which heats the food."),
-      o("This makes the water molecules reflect the microwaves back out.", why="The water absorbs the microwaves; it doesn't reflect them. It gains energy, and the food heats up."),
-      o("This makes the water molecules give out x-rays, which cook the food.", why="Nothing gives out x-rays here. The water molecules gain energy, which heats the food.")],
+     ["Microwaves pass into the food.", "Water molecules in the food absorb the microwaves.", "This makes the food radioactive, which cooks it.", "So the food heats up."], 2,
+     [o("This makes the water molecules gain energy, which heats the food.", True),
+      o("This makes the water molecules ionised, which heats the food.", why="Microwaves are not ionising radiation. The water molecules simply gain energy from them, which heats the food."),
+      o("This makes the water molecules give out infrared, which cooks the food.", why="The food heats up because the water gains energy from the microwaves it absorbs, not because of infrared it gives out."),
+      o("This makes the water molecules reflect the microwaves, which heats the food.", why="Line 2 is right: the water absorbs the microwaves. Reflected microwaves would carry their energy away instead of heating the food.")],
      "Water in the food absorbs the microwaves and gains energy, so the food heats up. Microwaves don't make food radioactive.",
      ["microwaves", "cooking"], practice=True)
 spot("S26-62", "P3.12", 2, "A student explains how television programmes reach a house from a satellite.",
@@ -404,17 +430,17 @@ spot("S26-62", "P3.12", 2, "A student explains how television programmes reach a
 spot("S26-63", "P3.13", 1, "A student writes about the danger of standing too close to a bonfire.",
      ["A bonfire gives out a lot of ultraviolet.", "Too much of it can burn the skin.", "So stand well back from the fire."], 0,
      [o("A bonfire gives out a lot of infrared.", True),
-      o("A bonfire gives out a lot of gamma rays.", why="A bonfire doesn't give out gamma rays. Hot objects give out infrared, which burns the skin."),
+      o("A bonfire gives out a lot of light.", why="A bonfire does glow, but visible light isn't what burns the skin. Hot objects give out a lot of infrared, and that is what burns."),
       o("A bonfire gives out a lot of microwaves.", why="Hot objects mainly give out infrared. Microwaves heat tissue inside the body; skin burns come from infrared."),
-      o("A bonfire gives out a lot of x-rays.", why="A bonfire doesn't give out x-rays. Hot objects give out infrared, which burns the skin.")],
+      o("A bonfire gives out a lot of radio waves.", why="Radio waves are used for broadcasting and don't burn the skin. Hot objects give out a lot of infrared, which does.")],
      "Hot objects give out infrared, and too much infrared causes skin burns. Mixing up infrared and ultraviolet is a common exam mistake.",
      ["infrared", "skin burns"], practice=True)
 spot("S26-64", "P3.13", 2, "A student explains how workers in a food-sterilising factory are protected.",
      ["Gamma rays can cause mutations in cells.", "Mutations can lead to cancer.", "Gamma rays are very penetrating.", "So a thin sheet of paper around the source protects the workers."], 3,
-     [o("So thick lead or concrete around the source protects the workers.", True),
-      o("So sunscreen on the workers' skin protects them.", why="Sunscreen absorbs ultraviolet. Gamma rays are very penetrating, so thick lead or concrete is needed."),
-      o("So dark glasses on the workers' eyes protect them.", why="Glasses don't stop gamma rays. Thick lead or concrete is needed."),
-      o("So a thin sheet of aluminium around the source protects the workers.", why="Gamma rays pass through thin aluminium almost unchanged. Thick lead or concrete is needed.")],
+     [o("So a thick layer of lead around the source protects the workers.", True),
+      o("So a thin layer of lead around the source protects the workers.", why="Lead is the right idea, but a thin layer lets most gamma rays through. Very penetrating rays need thick lead or concrete."),
+      o("So a thick layer of plastic around the source protects the workers.", why="Plastic has a low density, so even a thick layer lets most gamma rays through. Thick lead or concrete is needed."),
+      o("So a thin layer of plastic around the source protects the workers.", why="A thin layer of plastic can stop beta particles, but gamma rays pass through it almost unchanged. Thick lead or concrete is needed.")],
      "Because gamma rays are very penetrating, the source is surrounded by thick lead or concrete, and workers stay as far away and for as short a time as possible.",
      ["gamma rays", "shielding"], practice=True)
 
@@ -426,28 +452,29 @@ spot("S26-64", "P3.13", 2, "A student explains how workers in a food-sterilising
 # ---------- P3.14 light is transverse; reflected and refracted ----------
 cols("S27-01", "P3.14", 1, "What type of wave is each of these? Choose one answer in each column.",
      [("Light", [o("Transverse", True), o("Longitudinal", why="Light's oscillations are at right angles to its direction of travel, so it is transverse.")]),
-      ("Sound", [o("Longitudinal", True), o("Transverse", why="In sound the particles vibrate parallel to the direction of travel, so it is longitudinal.")])],
-     "Light is a transverse wave: its oscillations are at right angles to its direction of travel. Sound is longitudinal: the particles vibrate parallel to its direction of travel.",
+      ("Sound", [o("Longitudinal", True), o("Transverse", why="In sound the particles vibrate parallel to the direction of travel, so it is longitudinal.")]),
+      ("Ripples on a pond", [o("Transverse", True), o("Longitudinal", why="The water surface moves up and down while the ripples spread outwards, at right angles to their direction of travel, so ripples are transverse.")])],
+     "Light is a transverse wave: its oscillations are at right angles to its direction of travel. Ripples on water are transverse too. Sound is longitudinal: the particles vibrate parallel to its direction of travel.",
      ["transverse", "longitudinal"], not_with=["S27-02", "S27-40", "S27-46", "S27-48"])
 
-cols("S27-02", "P3.14", 2, "Light is a transverse wave. Choose one answer in each column.",
+cols("S27-02", "P3.14", 2, "Choose one answer in each column about light.",
      [("Direction of the oscillations", [o("At right angles to the direction of travel", True),
-                                         o("In the same direction as it travels", why="That would be a longitudinal wave. In a transverse wave the oscillations are at right angles to the direction of travel."),
-                                         o("Back and forth along the direction of travel", why="That is a longitudinal wave, such as sound. A transverse wave oscillates at right angles to its direction of travel.")]),
-      ("What light can do", [o("Be reflected and refracted", True), o("Be reflected but not refracted", why="Light is refracted too: it changes direction when it passes into glass or water at an angle."),
-                             o("Be refracted but not reflected", why="Light is reflected too: that is how you see yourself in a mirror.")])],
-     "Light is transverse: it oscillates at right angles to its direction of travel. It can be both reflected and refracted.",
-     ["transverse", "reflection", "refraction"], not_with=["S27-01", "S27-03"])
+                                         o("Parallel to the direction of travel", why="That is a longitudinal wave, such as sound. Light is transverse: it oscillates at right angles to its direction of travel."),
+                                         o("In circles around the direction of travel", why="Light is a transverse wave: its oscillations are at right angles to its direction of travel, not round in circles.")]),
+      ("Where it travels fastest", [o("In a vacuum", True), o("In a glass block", why="Light slows down in glass, which is why it bends towards the normal as it enters. It travels fastest in a vacuum."),
+                                    o("In deep water", why="Light slows down in water too. It travels fastest in a vacuum (and almost as fast in air).")])],
+     "Light is transverse: it oscillates at right angles to its direction of travel. It travels fastest in a vacuum and slows down in glass and water, which is why it refracts.",
+     ["transverse", "refraction"], not_with=["S27-01", "S27-03", "S27-21", "S27-22", "S27-26", "S27-32", "S27-34"])
 
 multi("S27-03", "P3.14", 2, "Which of these are true for light? Choose all that apply.",
-      [o("It can be reflected.", True),
-       o("It can be refracted.", True),
-       o("It can travel through a vacuum.", True),
-       o("It travels as compressions and rarefactions.", why="Compressions and rarefactions belong to longitudinal waves such as sound. Light is transverse."),
-       o("It needs particles to pass it on.", why="Light is an electromagnetic wave and can travel through a vacuum, like light from the Sun. Sound needs particles."),
-       o("It oscillates parallel to its direction of travel.", why="That is longitudinal. Light is transverse: it oscillates at right angles to its direction of travel.")],
-      "Light is a transverse electromagnetic wave. It can be reflected and refracted, and it can travel through a vacuum.",
-      ["transverse", "reflection", "refraction"], not_with=["S27-02"])
+      [o("It can be reflected, as in a mirror.", True),
+       o("It passes through a vacuum.", True),
+       o("It oscillates across its direction of travel.", True),
+       o("It is made of compressions and rarefactions.", why="Compressions and rarefactions belong to longitudinal waves such as sound. Light is transverse."),
+       o("It travels faster in glass than in air.", why="Light slows down in glass. That is why it bends towards the normal as it enters a glass block."),
+       o("It bends away from the normal entering glass.", why="Light slows down as it enters glass, so it bends towards the normal. It bends away when it speeds up, leaving the glass.")],
+      "Light is a transverse electromagnetic wave: it oscillates at right angles to its direction of travel. It can be reflected and refracted, and it can travel through a vacuum.",
+      ["transverse", "reflection", "refraction"], not_with=["S27-01", "S27-02", "S27-21", "S27-22", "S27-31", "S27-34"])
 
 mcq("S27-04", "P3.14", 1, "A ray of light passes from air into a glass block at an angle and changes direction at the surface. What is this called?",
     [o("Refraction", True),
@@ -481,10 +508,10 @@ numeric("S27-10c", "P3.15", 3, "A ray of light hits a flat mirror. The angle bet
 
 mcq("S27-11", "P3.15", 1, "Which of these is the law of reflection?",
     [o("The angle of incidence equals the angle of reflection.", True),
-     o("The angle between the incident and reflected rays is 90°.", why="The angle between the two rays is the angle of incidence plus the angle of reflection. It is 90° only for a 45° ray."),
+     o("The reflected ray is at right angles to the incident ray.", why="The angle between the two rays is the angle of incidence plus the angle of reflection. It is a right angle only for a 45° ray."),
      o("The angle of incidence plus the angle of reflection is 90°.", why="The two angles are equal, whatever their size. They add to 90° only for a 45° ray."),
      o("The angle of reflection is double the angle of incidence.", why="The two angles are equal. Double the angle of incidence is the angle between the incident and reflected rays.")],
-    FB_R, ["law of reflection", "angle of incidence", "angle of reflection"])
+    FB_R, ["law of reflection", "angle of incidence", "angle of reflection"], not_with=["S27-10"])
 
 twotier("S27-12", "P3.15", 2, "A ray of light hits a flat mirror travelling along the normal (at 90° to the mirror).",
         "Where does the reflected ray go?",
@@ -495,15 +522,15 @@ twotier("S27-12", "P3.15", 2, "A ray of light hits a flat mirror travelling alon
         [o("The angle of incidence is 0°, so the angle of reflection is 0°.", True, sup="Straight back along the same path"),
          o("The angle of incidence is 90°, so the angle of reflection is 90°.", why="Angles are measured from the normal. A ray along the normal has an angle of incidence of 0°, not 90°.", sup="Along the surface of the mirror"),
          o("The angle of incidence is 0°, so no reflection happens.", why="Light is still reflected. An angle of incidence of 0° gives an angle of reflection of 0°: straight back.", sup="Through the mirror without bending"),
-         o("The angle to the mirror is 90°, so the angle of reflection is 90°.", why="The angle of reflection is measured from the normal, not the mirror. Along the normal, it is 0°.", sup="Along the surface of the mirror")],
+         o("The ray is at 90° to the mirror, so it passes straight through.", why="A mirror reflects light. Measured from the normal, the angle of incidence is 0°, so the angle of reflection is 0°: straight back.", sup="Through the mirror without bending")],
         "Angles are measured from the normal. A ray along the normal has an angle of incidence of 0°, so its angle of reflection is 0°: it goes straight back.",
         ["law of reflection", "normal"])
 
 mcq("S27-13", "P3.15", 2, "A student shines a ray at a flat mirror. She records the angle of incidence as {a}° and the angle of reflection as {b}°. What is the most likely mistake?",
     [o("She measured one angle from the mirror, not the normal.", True),
-     o("She measured both angles from the normal by mistake.", why="Both angles should be measured from the normal. Then they would be equal. Her two angles add up to 90°, which shows one was measured from the mirror."),
-     o("The mirror refracted some of the light by mistake.", why="A mirror reflects; refraction would not explain angles that add up to exactly 90°. One angle was measured from the mirror."),
-     o("The ray of light speeded up after it was reflected.", why="Reflection doesn't change the speed of light in the same material. The angles add up to 90°, so one was measured from the mirror.")],
+     o("She read one angle off the protractor's wrong scale.", why="Reading the wrong scale gives 180° minus the angle, so the two angles would add up to 180°, not 90°. One was measured from the mirror."),
+     o("She swapped the two angles when she wrote them down.", why="The two angles should be equal, so swapping them would change nothing. Angles that add up to 90° show one was measured from the mirror."),
+     o("She shone the ray in at too steep an angle.", why="The law of reflection works at any angle: the two angles are always equal. Angles that add up to 90° show one was measured from the mirror.")],
     "Measured from the normal, the angles of incidence and reflection are equal. Two angles that add up to 90° show one was measured from the mirror's surface, a common exam mistake.",
     ["law of reflection", "normal"],
     variants=[{"a": 40, "b": 50}, {"a": 25, "b": 65}, {"a": 35, "b": 55}, {"a": 62, "b": 28}])
@@ -525,27 +552,27 @@ numeric("S27-15", "P3.15", 3, "Two flat mirrors are joined at a right angle (90�
 # ---------- P3.16 ray diagrams ----------
 mcq("S27-20", "P3.16", 1, "What is the normal in a ray diagram?",
     [o("A line at 90° to the surface, where the ray meets it", True),
-     o("A line along the surface, through the point the ray meets it", why="That is the boundary itself. The normal is at 90° to the surface, and angles are measured from it."),
-     o("A line parallel to the incident ray, through the surface", why="The normal doesn't depend on the ray at all. It is always at 90° to the surface."),
-     o("A line along the reflected ray, from where the ray meets the surface", why="The reflected ray is drawn on the other side of the normal. The normal itself is at 90° to the surface.")],
+     o("A line at 90° to the ray, where it meets the surface", why="The normal doesn't depend on the direction of the ray. It is always at 90° to the surface, and angles are measured from it."),
+     o("A line parallel to the surface, where the ray meets it", why="That is the boundary itself. The normal is at 90° to the surface, and angles are measured from it."),
+     o("A line parallel to the ray, where it meets the surface", why="That would just extend the ray. The normal is at 90° to the surface, whatever direction the ray comes from.")],
     "The normal is a line drawn at 90° to a surface where a ray meets it. Angles of incidence, reflection and refraction are all measured from the normal.",
     ["normal", "ray diagram"])
 
 cols("S27-21", "P3.16", 1, "A ray of light travels from air into a glass block, meeting the surface at an angle to the normal. Choose one answer in each column.",
      [("Direction at the surface", [o("Bends towards the normal", True), o("Bends away from the normal", why="Light slows down as it enters glass, so it bends towards the normal. It bends away when it speeds up, as it leaves."),
                                     o("Carries straight on", why="Only a ray along the normal carries straight on. At an angle, light changes direction as it enters glass.")]),
-      ("Angle of refraction", [o("Smaller than the angle of incidence", True), o("Larger than the angle of incidence", why="Bending towards the normal makes the angle to the normal smaller, not larger."),
-                               o("Equal to the angle of incidence", why="Equal angles would mean no bending. Entering glass at an angle, the ray bends towards the normal, so the angle gets smaller.")])],
+      ("Speed in the glass", [o("Slower than in the air", True), o("Faster than in the air", why="Light travels more slowly in glass than in air. Slowing down is what makes it bend towards the normal."),
+                              o("The same as in the air", why="If the speed stayed the same, the ray wouldn't change direction. Light slows down in glass.")])],
      "Light slows down as it passes from air into glass, so it bends towards the normal: the angle of refraction is smaller than the angle of incidence.",
-     ["refraction", "normal", "angle of refraction"], not_with=["S27-22", "S27-34"])
+     ["refraction", "normal", "angle of refraction"], not_with=["S27-02", "S27-03", "S27-22", "S27-26", "S27-32", "S27-34"])
 
 cols("S27-22", "P3.16", 2, "A ray of light inside a glass block reaches the surface at a small angle to the normal and passes out into the air. Choose one answer in each column.",
      [("Direction at the surface", [o("Bends away from the normal", True), o("Bends towards the normal", why="Light speeds up as it leaves glass into air, so it bends away from the normal. Examiners report this as a common mistake on ray diagrams."),
                                     o("Carries straight on", why="Only a ray along the normal carries straight on. At an angle, light changes direction as it leaves the glass.")]),
-      ("Angle in the air", [o("Larger than the angle inside the glass", True), o("Smaller than the angle inside the glass", why="Bending away from the normal makes the angle to the normal larger."),
-                            o("Equal to the angle inside the glass", why="Equal angles would mean no bending. Leaving the glass at an angle, the ray bends away from the normal.")])],
+      ("Speed in the air", [o("Faster than in the glass", True), o("Slower than in the glass", why="Light travels faster in air than in glass. Speeding up is what makes it bend away from the normal."),
+                            o("The same as in the glass", why="If the speed stayed the same, the ray wouldn't change direction. Light speeds up as it leaves the glass.")])],
      "Light speeds up as it passes from glass into air, so it bends away from the normal: the angle in the air is larger than the angle in the glass.",
-     ["refraction", "normal"], not_with=["S27-21", "S27-24", "S27-34"])
+     ["refraction", "normal"], not_with=["S27-02", "S27-03", "S27-21", "S27-24", "S27-26", "S27-32", "S27-34"])
 
 mcq("S27-23", "P3.16", 1, "A ray of light enters a glass block along the normal, at 90° to the surface. What happens to the ray?",
     [o("It carries straight on, without bending.", True),
@@ -556,10 +583,10 @@ mcq("S27-23", "P3.16", 1, "A ray of light enters a glass block along the normal,
     ["refraction", "normal"])
 
 mcq("S27-24", "P3.16", 2, "A ray of light passes through a rectangular glass block, entering one face at an angle and leaving through the opposite, parallel face. How does the ray leaving the block compare with the ray going in?",
-    [o("Parallel to it, but shifted sideways", True),
-     o("Along exactly the same line as it", why="The ray bends at both faces, so it ends up shifted sideways. Only a ray along the normal stays on the same line."),
-     o("Bent away, at a larger angle than it", why="It bends towards the normal going in and away by the same amount coming out, so it ends up parallel to the ray going in."),
-     o("Bent towards, at a smaller angle than it", why="It bends back by the same amount as it leaves, so it ends up parallel to the ray going in, not at a smaller angle.")],
+    [o("Parallel to it, and shifted sideways", True),
+     o("Parallel to it, on the same line", why="The ray bends at both faces, so it ends up shifted sideways. Only a ray along the normal stays on the same line."),
+     o("Closer to the normal, and shifted sideways", why="Leaving the glass, the ray speeds up and bends away from the normal by the same amount it bent towards it going in. So it ends up parallel to the ray going in, not closer to the normal."),
+     o("Closer to the normal, on the same line", why="The ray bends away from the normal as it leaves, so it ends up parallel to the ray going in, and the two bends shift it sideways.")],
     "At the first face the ray bends towards the normal; at the parallel second face it bends away by the same amount. The ray leaving is parallel to the ray going in, but shifted sideways. Examiners report students not drawing the rays parallel.",
     ["refraction", "ray diagram"], not_with=["S27-22", "S27-25", "S27-34"])
 
@@ -593,12 +620,12 @@ mcq("S27-28", "P3.16", 3, "A ray of light hits the curved side of a semicircular
     ["normal", "ray diagram"])
 
 multi("S27-29", "P3.16", 1, "Which of these should a student do when drawing a ray diagram? Choose all that apply.",
-      [o("Draw every ray and normal with a ruler.", True),
+      [o("Use a ruler for every ray and normal.", True),
        o("Draw each normal at 90° to the surface.", True),
        o("Measure every angle from the normal.", True),
-       o("Measure every angle from the surface.", why="Angles of incidence, reflection and refraction are measured from the normal, not the surface. Examiners report this as the most common angle mistake."),
-       o("Draw every normal along the surface.", why="The normal is at 90° to the surface, where the ray meets it."),
-       o("Draw every ray freehand to save time.", why="Rays and normals should be drawn with a ruler. Examiners report marks lost for normals that were not at 90°.")],
+       o("Leave the arrows off the rays for neatness.", why="Arrows show which way the light travels. Without them, you can't tell the incident ray from the reflected or refracted ray."),
+       o("Draw a smooth curve where each ray bends.", why="Light changes direction suddenly at the boundary, so a refracted ray is two straight lines that meet at the surface, not a curve."),
+       o("Draw thick lines so each ray shows up clearly.", why="Thick lines make the angles hard to measure accurately. Use a sharp pencil for thin, clear lines.")],
       "Use a ruler and a sharp pencil, draw the normal at 90° to the surface where the ray meets it, add arrows to show the direction, and measure every angle from the normal.",
       ["ray diagram", "normal"], not_with=["S27-20"])
 
@@ -612,7 +639,7 @@ mcq("S27-30", "P3.16", 2, "A student draws the reflected ray for a ray that hits
 
 mcq("S27-31", "P3.16", 2, "A ray of light in air hits the surface of a glass block at an angle to the normal. Where is the refracted ray inside the glass drawn?",
     [o("On the opposite side of the normal from the incident ray", True),
-     o("On the same side of the normal as the incident ray", why="The light carries on forwards into the glass, so it crosses to the other side of the normal. Examiners report this as a common mistake."),
+     o("Back into the air, at the same angle as the incident ray", why="That is the reflected ray. The refracted ray carries on into the glass, on the other side of the normal. Examiners report rays drawn on the wrong side of the normal as a common mistake."),
      o("Along the normal, whatever the angle of incidence", why="Only a ray that arrives along the normal travels along it. At an angle, the ray bends towards the normal but doesn't reach it."),
      o("Along the surface, between the air and the glass", why="The ray passes into the glass, bending towards the normal, on the far side of it from the incident ray.")],
     "The refracted ray carries on into the glass on the other side of the normal, bent towards the normal.",
@@ -634,7 +661,7 @@ spot("S27-34", "P3.16", 2, "A student describes the ray diagram for a ray of lig
       o("At the far side it bends towards the normal as it speeds up.", why="Speeding up makes the ray bend away from the normal."),
       o("At the far side it bends towards the normal as it slows down.", why="Light speeds up as it leaves glass into air, so it bends away from the normal.")],
      "Going in, light slows and bends towards the normal. Coming out, it speeds up and bends away from the normal by the same amount, so the ray leaving is parallel to the ray going in.",
-     ["refraction", "normal", "ray diagram"], not_with=["S27-21", "S27-22", "S27-24", "S27-32"])
+     ["refraction", "normal", "ray diagram"], not_with=["S27-21", "S27-22", "S27-24", "S27-25", "S27-32"])
 
 # ---------- P3.23 sound is longitudinal; reflected and refracted ----------
 twotier("S27-40", "P3.23", 1, "A loudspeaker sends a sound wave through the air.",
@@ -650,23 +677,26 @@ twotier("S27-40", "P3.23", 1, "A loudspeaker sends a sound wave through the air.
 
 mcq("S27-41", "P3.23", 1, "In a sound wave in air, what is a compression?",
     [o("A region where the air particles are closest together", True),
-     o("A region where the air particles are furthest apart", why="That is a rarefaction. In a compression the particles are squashed closest together."),
+     o("A region where the air pressure is lowest", why="Low pressure is where the particles are spread out: a rarefaction. In a compression they are closest together, so the pressure is highest."),
      o("The highest point the air particles reach", why="That describes the crest of a transverse wave. Sound is longitudinal: a compression is where particles are closest together."),
      o("The point where the air particles stop vibrating", why="The particles keep vibrating. A compression is where they are closest together at that moment.")],
     "Sound is a longitudinal wave made of compressions (particles closest together) and rarefactions (particles furthest apart).",
     ["compression", "rarefaction", "longitudinal"])
 
 typed("S27-42", "P3.23", 1, "A walker shouts towards a tall cliff and hears the shout again a moment later, after the sound bounces off the cliff. What is the sound that comes back called?", "One word",
-      ["echo", "echoes", "an echo", "echos", "the echo", "eco"],
-      ["refraction", "reflection", "vibration", "resonance", "reverb", "compression", "frequency"],
-      ["Echo", "an echo", "echoe", "ecco", "echoes"],
-      ["refraction", "vibration", "resonance", "compression", "sound wave", "amplitude"],
+      ["echo", "echoes", "an echo", "echos", "the echo", "eco", "reflected sound", "a reflected sound wave", "reflected sound wave", "reflected sound waves",
+       "an echo reflected sound", "echo reflected sound", "echo reflection", "an echo a reflected sound"],
+      ["refraction", "reflection", "vibration", "resonance", "reverb", "reverberation", "compression", "frequency", "refracted sound"],
+      ["Echo", "an echo", "echoe", "ecco", "echoes", "reflected sound", "a reflected sound wave", "an echo (reflected sound)"],
+      ["refraction", "vibration", "resonance", "compression", "sound wave", "amplitude", "reverberation", "refracted sound"],
       "An echo is a reflected sound. Sound waves can be reflected, like light from a mirror, and refracted.",
       ["echo", "reflection", "sound"],
       rw={"refraction": "Refraction is a change of direction passing into a new material. Sound bouncing back is reflected, and we hear it as an echo.",
           "reflection": "That is what happens to the sound. The question asks what the returning sound is called: an echo.",
           "vibration": "Sound is made of vibrations, but the reflected sound you hear is called an echo.",
           "resonance": "Resonance is something different. A reflected sound is an echo.", "reverb": "Name it: a single reflected sound is an echo.",
+          "reverberation": "Reverberation is many reflections blurring together in a room. A single reflected sound you hear separately is an echo.",
+          "refracted sound": "Refraction is a change of direction passing into a new material. Sound bouncing back is reflected: an echo.",
           "compression": "A compression is part of the sound wave. The reflected sound is an echo.", "frequency": "Frequency is a property of the wave. The reflected sound is an echo."})
 
 mcq("S27-43", "P3.23", 2, "Which of these is an example of a sound wave being refracted?",
@@ -680,53 +710,58 @@ mcq("S27-43", "P3.23", 2, "Which of these is an example of a sound wave being re
 multi("S27-44", "P3.23", 2, "Which of these are true for sound waves? Choose all that apply.",
       [o("They are longitudinal.", True),
        o("They can be reflected.", True),
-       o("They can be refracted.", True),
-       o("They can travel through a vacuum.", why="Sound is passed on by vibrating particles, so it can't travel through a vacuum, where there are none."),
-       o("They travel at the speed of light in air.", why="Light is far faster. Sound travels at about 340 m/s in air."),
-       o("They are part of the electromagnetic spectrum.", why="Sound is a vibration of particles, not an electromagnetic wave.")],
-      "Sound is a longitudinal wave. It can be reflected (echoes) and refracted, but it needs a material to travel through.",
+       o("They can bend at a boundary.", True),
+       o("They can cross a vacuum.", why="Sound is passed on by vibrating particles, so it can't travel through a vacuum, where there are none."),
+       o("They are electromagnetic.", why="Sound is a vibration of particles, not an electromagnetic wave."),
+       o("They travel as fast as light.", why="Light is far faster. Sound travels at about 340 m/s in air; light at 300 000 000 m/s.")],
+      "Sound is a longitudinal wave. It can be reflected (echoes) and refracted (it bends when it passes into a new material at an angle), but it needs a material to travel through.",
       ["longitudinal", "reflection", "refraction", "sound"], not_with=["S27-01", "S27-40", "S27-43", "S27-45", "S27-46", "S27-47", "S27-48"])
 
-twotier("S27-45", "P3.23", 2, "A bell rings inside a sealed glass jar. A pump slowly removes all the air from the jar.",
+twotier("S27-45", "P3.23", 2, "A bell rings inside a sealed glass jar. A pump slowly removes almost all the air from the jar.",
         "What happens to the sound heard outside the jar?",
-        [o("It fades until it can no longer be heard", True),
+        [o("It fades until it can hardly be heard", True),
          o("It stays as loud as before", why="Sound needs particles to pass it on. With the air removed, the sound can't get from the bell to the glass."),
          o("It gets louder as the air is removed", why="Sound needs particles to pass it on. Removing the air takes those particles away.")],
         "Why?",
-        [o("Sound is passed on by particles, and a vacuum has none.", True, sup="It fades until it can no longer be heard"),
+        [o("Sound is passed on by particles, and very few are left.", True, sup="It fades until it can hardly be heard"),
          o("Sound is a transverse wave, so it can cross a vacuum.", why="Sound is longitudinal, and it needs particles to pass the vibrations on.", sup="It stays as loud as before"),
          o("Sound travels faster when there is less air in its way.", why="Sound can't travel through a vacuum at all. It needs particles.", sup="It gets louder as the air is removed"),
          o("Sound is an electromagnetic wave, so it can cross a vacuum.", why="Light can cross a vacuum, but sound is not electromagnetic: it needs particles.", sup="It stays as loud as before")],
-        "Sound is a longitudinal wave passed on by vibrating particles. With no air in the jar there is nothing to carry the vibrations from the bell, so the sound fades away. Light can still cross the vacuum, so you still see the bell.",
+        "Sound is a longitudinal wave passed on by vibrating particles. With almost no air left in the jar there is almost nothing to carry the vibrations from the bell, so the sound fades away. Light can cross a vacuum, so you still see the bell.",
         ["sound", "longitudinal", "vacuum"], not_with=["S27-44"])
 
 cols("S27-46", "P3.23", 2, "Choose one answer in each column about sound waves.",
      [("Type of wave", [o("Longitudinal", True), o("Transverse", why="Sound particles vibrate parallel to the direction of travel, so sound is longitudinal."),
                         o("Electromagnetic", why="Sound is a vibration of particles, not an electromagnetic wave.")]),
-      ("What sound waves can do", [o("Be reflected and refracted", True), o("Be reflected but not refracted", why="Sound is refracted too: it changes direction when its speed changes, for example passing from warm into cool air."),
-                                   o("Be refracted but not reflected", why="Sound is reflected too: an echo is reflected sound.")])],
-     "Sound is a longitudinal wave, and like light it can be both reflected (echoes) and refracted.",
-     ["longitudinal", "reflection", "refraction", "sound"], not_with=["S27-01", "S27-40", "S27-43", "S27-44", "S27-48"])
+      ("In a vacuum, sound", [o("Does not travel at all", True), o("Travels as fast as light", why="Light can cross a vacuum, but sound is not electromagnetic: it needs particles to pass the vibrations on."),
+                              o("Travels faster than in air", why="With no particles there is nothing to pass the vibrations on, so sound can't travel through a vacuum at all.")])],
+     "Sound is a longitudinal wave passed on by vibrating particles, so it can't travel through a vacuum. Like light, it can be reflected (echoes) and refracted.",
+     ["longitudinal", "sound", "vacuum"], not_with=["S27-01", "S27-40", "S27-43", "S27-44", "S27-45", "S27-48"])
 
-mcq("S27-47", "P3.23", 1, "A ship sends a pulse of sound down through the water. The ship detects the pulse after it bounces off the sea bed. Which property of sound does this use?",
+mcq("S27-47", "P3.23", 1, "A ship sends a pulse of sound down through the water. A moment later the ship detects the pulse coming back up from the sea bed. Which property of sound does this use?",
     [o("Sound can be reflected.", True),
-     o("Sound can be refracted.", why="Refraction is a change of direction passing into a new material. Bouncing back off the sea bed is reflection."),
+     o("Sound is an electromagnetic wave.", why="Sound is a vibration of particles, not an electromagnetic wave. The pulse comes back because the sea bed reflects it."),
      o("Sound is a transverse wave.", why="Sound is longitudinal. The pulse returning from the sea bed is a reflection."),
      o("Sound can travel through a vacuum.", why="Sound can't travel through a vacuum, and here it travels through water. The pulse returning is a reflection.")],
     "The pulse is reflected by the sea bed, like an echo. Timing the echo tells the crew how deep the water is.",
     ["reflection", "echo", "sound"], not_with=["S27-44"])
 
 _par = [["parallel"], ["same", "direction"], ["along"], ["in", "line", "with"], ["backwards", "forwards"], ["back", "forth"], ["back", "forward"], ["backward", "forward"],
-        ["back", "forwards"], ["backward", "forwards"], ["antiparallel"], ["anti", "parallel"]]
+        ["back", "forwards"], ["backward", "forwards"], ["same", "way"], ["direction", "travel"], ["direction", "travels"], ["direction", "wave"], ["same"]]
 typed("S27-48", "P3.23", 2, "Sound is a longitudinal wave. How does the direction in which the particles vibrate compare with the direction the wave travels?", "A few words",
       ["parallel", "they are parallel", "parallel to it", "the same direction", "in the same direction", "along the direction of travel",
-       "back and forth along the direction of travel", "parallel to the direction of travel", "in line with it", "same direction as the wave", "in line", "in line with the direction of travel"],
-      ["perpendicular", "at right angles", "at 90 degrees", "up and down", "opposite", "sideways", "across"],
+       "back and forth along the direction of travel", "parallel to the direction of travel", "in line with it", "same direction as the wave", "in line", "in line with the direction of travel",
+       "parallel not perpendicular", "they are parallel not perpendicular", "parallel not at right angles", "they are parallel not at right angles",
+       "in the same direction not at right angles", "same direction not at right angles", "same direction not perpendicular", "parallel not transverse",
+       "parallel and not perpendicular", "parallel rather than perpendicular", "parallel instead of perpendicular", "parallel not across"],
+      ["perpendicular", "at right angles", "at 90 degrees", "up and down", "opposite", "sideways", "across", "antiparallel", "anti parallel", "opposite direction", "opposite directions"],
       ["Parallel", "parallel to the direction of travel", "They vibrate parallel to it", "in the same direction", "same direction",
        "they vibrate backwards and forwards along the direction the wave travels", "paralel", "parralel", "back and forth in the direction of travel",
-       "along the direction of the wave", "in line with the direction of travel", "parallel (or anti-parallel)", "they are parallel to each other"],
+       "along the direction of the wave", "in line with the direction of travel", "they are parallel to each other",
+       "the same way", "in the direction the wave travels", "they vibrate in the direction of travel", "they go the same way as the wave", "same", "both the same",
+       "they are parallel not perpendicular", "in the same direction, not at right angles"],
       ["perpendicular", "at right angles", "90 degrees", "up and down", "opposite", "at right angles to the direction of travel", "not parallel",
-       "sideways", "they move with the wave", "across the direction of travel"],
+       "sideways", "they move with the wave", "across the direction of travel", "antiparallel", "anti-parallel", "opposite directions", "not the same"],
       "In a longitudinal wave such as sound, the particles vibrate parallel to the direction the wave travels (back and forth along it). In a transverse wave they vibrate at right angles to it.",
       ["longitudinal", "vibration", "sound"],
       rw={"perpendicular": "Perpendicular (at right angles) is a transverse wave. Sound is longitudinal: parallel.",
@@ -735,9 +770,13 @@ typed("S27-48", "P3.23", 2, "Sound is a longitudinal wave. How does the directio
           "up and down": "Up and down across the direction of travel is transverse. Sound particles vibrate back and forth along it.",
           "opposite": "Too vague: the particles move both ways, back and forth along the direction of travel. Say parallel.",
           "sideways": "Sideways is across the direction of travel: transverse. Sound vibrations are parallel to it.",
-          "across": "Across the direction of travel is transverse. Sound vibrations are parallel to it."},
+          "across": "Across the direction of travel is transverse. Sound vibrations are parallel to it.",
+          "antiparallel": "Antiparallel means pointing in opposite directions. The particles vibrate back and forth along the direction of travel: parallel to it.",
+          "anti parallel": "Antiparallel means pointing in opposite directions. The particles vibrate back and forth along the direction of travel: parallel to it.",
+          "opposite direction": "The particles move both ways, back and forth along the direction of travel. Say parallel.",
+          "opposite directions": "The particles move both ways, back and forth along the direction of travel. Say parallel."},
       accept_if=_par,
-      reject_words=["not", "perpendicular", "right", "90", "up", "down", "sideways", "across", "opposite", "transverse"],
+      reject_words=["not", "perpendicular", "right", "90", "up", "down", "sideways", "across", "opposite", "transverse", "anti", "antiparallel"],
       not_with=["S27-01", "S27-40", "S27-46"])
 
 spot("S27-49", "P3.23", 2, "A student explains how sound travels from a loudspeaker to a listener.",
@@ -748,16 +787,16 @@ spot("S27-49", "P3.23", 2, "A student explains how sound travels from a loudspea
       o("Each air particle moves with the wave, along the direction of travel.", why="The particles don't travel with the wave. Each vibrates about one place and passes the vibration on."),
       o("Each air particle moves with the wave, at right angles to the direction of travel.", why="The particles don't travel with the wave, and in sound they vibrate parallel to the direction of travel, not across it.")],
      "In sound, each particle vibrates back and forth about one place, parallel to the direction of travel, and passes the vibration on. The wave moves; the air doesn't flow along with it.",
-     ["longitudinal", "vibration", "sound"])
+     ["longitudinal", "vibration", "sound"], not_with=["S27-40", "S27-41", "S27-44", "S27-46", "S27-48"])
 
 
 # Spot the error practice set (never in a Star check)
 spot("S27-61", "P3.15", 3, "The angle between the incident ray and the reflected ray at a flat mirror is 70°. A student works out the angle between the reflected ray and the mirror.",
      ["Angle of incidence + angle of reflection = 70°", "Angle of reflection = 70° ÷ 2", "= 35°", "Angle between reflected ray and mirror = 180° − 35°", "= 145°"], 3,
      [o("Angle between reflected ray and mirror = 90° − 35°", True),
-      o("Angle between reflected ray and mirror = 90° − 70°", why="35° is the angle of reflection, measured from the normal. The mirror is at 90° to the normal, so take 35° from 90°."),
-      o("Angle between reflected ray and mirror = 180° − 70°", why="The mirror is at 90° to the normal, not 180°, and the angle of reflection is 35°, not 70°. Use 90° − 35°."),
-      o("Angle between reflected ray and mirror = 35° + 35°", why="That is back to the angle between the two rays. The mirror is at 90° to the normal, so use 90° − 35°.")],
+      o("Angle between reflected ray and mirror = 90° + 35°", why="The reflected ray lies between the normal and the mirror, so its angle to the mirror is 90° minus the angle of reflection. 125° would be past the mirror."),
+      o("Angle between reflected ray and mirror = 70° − 35°", why="70° is the angle between the two rays, not between the normal and the mirror. The mirror is at 90° to the normal: 90° − 35°."),
+      o("Angle between reflected ray and mirror = 70° + 35°", why="70° is the angle between the two rays, and adding takes you past the mirror. The mirror is at 90° to the normal: 90° − 35°.")],
      "The angle of reflection (35°) is measured from the normal. The mirror is at 90° to the normal, so the reflected ray makes 90° − 35° = 55° with the mirror.",
      ["law of reflection", "normal"], carried=[4], practice=True)
 spot("S27-62", "P3.16", 3, "A student describes how to draw the normal where a ray meets the curved side of a semicircular glass block.",

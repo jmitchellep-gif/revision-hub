@@ -20,13 +20,14 @@
  },
  "P3.18": {
   "key": [
-   "n = sin i ÷ sin r (on the equation sheet). i is the angle in air, r is the angle in the material, both measured from the normal.",
+   "n = sin i ÷ sin r, where i is the angle in air and r is the angle in the material, both measured from the normal. Learn this equation well enough to write it down and use it: papers can ask you to state it.",
    "n has no unit and is always more than 1: about 1.5 for glass and 1.33 for water.",
    "To find an angle, rearrange first: sin r = sin i ÷ n, then use sin⁻¹ to get r."
   ],
   "ex": {
    "q": "Light passes from air into glass (n = 1.50) with an angle of incidence of 40°. Calculate the angle of refraction.",
    "steps": [
+    "n = sin i ÷ sin r",
     "sin r = sin i ÷ n",
     " = sin 40° ÷ 1.50",
     " = 0.643 ÷ 1.50",
@@ -40,7 +41,7 @@
  },
  "P3.19": {
   "key": [
-   "Trace rays through the block for a range of angles of incidence, measuring i and r from the normal each time.",
+   "Draw round the block, shine a narrow ray in, mark the rays with crosses, then join them and draw the normal. Repeat for a range of angles of incidence (for example 20° to 70°), measuring i and r from the normal each time.",
    "Work out sin i and sin r. Plot sin i (y-axis) against sin r (x-axis): a straight line through the origin.",
    "The gradient of the line is n: use a large triangle. (With sin r on the y-axis, the gradient is 1 ÷ n.)",
    "A narrow ray, a darkened room and crosses far apart make each reading more accurate."
@@ -60,10 +61,10 @@
   "key": [
    "Total internal reflection happens when light in a material with a higher refractive index (glass) meets a boundary with a lower one (air) at an angle of incidence greater than the critical angle. All of the light is reflected.",
    "Optical fibres: light is totally internally reflected again and again along the core, carrying information (internet, phone) or images (endoscopes). The core has a higher refractive index than the layer around it.",
-   "Prisms: light meets the long face of a 45° prism at 45°, more than glass's critical angle of about 42°. A periscope prism turns light through 90°; a binocular prism turns it through 180°."
+   "Prisms: in a right-angled prism with two 45° angles, light meets a glass-air face at 45°, more than glass's critical angle of about 42°. One reflection turns the light through 90° (periscope); two reflections turn it through 180° (binoculars)."
   ],
   "ex": {
-   "q": "Light inside a glass prism (critical angle 42°) meets the long face at an angle of incidence of 45°. What happens?",
+   "q": "In a periscope, light inside a right-angled glass prism (critical angle 42°) meets the long face at an angle of incidence of 45°. What happens?",
    "steps": [
     "45° is greater than the critical angle, 42°",
     "so the light is totally internally reflected",
@@ -80,7 +81,7 @@
    "Below c the light refracts out. At c it travels along the boundary. Above c it is totally internally reflected. For glass, c is about 42°."
   ],
   "ex": {
-   "q": "Inside a semicircular glass block, the ray makes 48° with the flat side when the ray leaving just travels along it. What is the critical angle?",
+   "q": "Inside a semicircular glass block, a ray meets the flat side at 48° to the side, and the ray leaving travels along the flat side. What is the critical angle?",
    "steps": [
     "critical angle = 90° − 48°",
     " = 42°"
@@ -91,7 +92,7 @@
  },
  "P3.22": {
   "key": [
-   "sin c = 1 ÷ n (on the equation sheet).",
+   "sin c = 1 ÷ n. Learn this equation well enough to write it down and use it: papers can ask you to state it.",
    "To find c: work out 1 ÷ n, then use sin⁻¹. To find n: n = 1 ÷ sin c.",
    "A larger refractive index gives a smaller critical angle: diamond 24°, glass 42°, water 49°."
   ],

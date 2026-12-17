@@ -39,8 +39,8 @@ mcq("S24-02", "P3.8", 1, "A {src} sounding its horn moves away from you at a ste
 typed("S24-03", "P3.8", 1, "A source of waves moves towards or away from an observer. The frequency the observer detects is different from the frequency the source gives out. What is this effect called?", "Two words",
       ["Doppler effect", "Doppler", "Doppler shift", "Doppler effects", "Dopplers effect", "Doppler's effect", "the Doppler effect", "doppla effect"],
       ["red shift", "redshift", "echo", "refraction", "reflection", "resonance", "frequency shift", "pitch", "pitch change", "interference", "diffraction", "sonic boom"],
-      ["Doppler effect", "doppler", "Dopler effect", "doppler efect", "The Doppler Effect.", "doppler shift", "Dopplar effect", "Doppler's effect"],
-      ["echo", "refraction", "red shift", "pitch", "frequency", "diffraction"],
+      ["Doppler effect", "doppler", "Dopler effect", "doppler efect", "The Doppler Effect.", "doppler shift", "Dopplar effect", "Doppler's effect", "Doppler effect of sound", "the doppler effect for sound waves"],
+      ["echo", "refraction", "red shift", "pitch", "frequency", "diffraction", "not the doppler effect"],
       "This is the Doppler effect: movement of the source towards or away from the observer changes the wavelength and frequency detected.",
       ["Doppler effect"],
       rw={"red shift": "Red shift is one example, for light from galaxies moving away. The name for any kind of wave is the Doppler effect.",
@@ -55,6 +55,7 @@ typed("S24-03", "P3.8", 1, "A source of waves moves towards or away from an obse
           "interference": "Interference is something else. A change of frequency caused by a moving source is the Doppler effect.",
           "diffraction": "Diffraction is waves spreading out through a gap. This is the Doppler effect.",
           "sonic boom": "A sonic boom comes from something moving faster than sound. The change of frequency from a moving source is the Doppler effect."},
+      accept_if=[["doppler"]], reject_words=["not"],
       not_with=["S24-08", "S24-13", "S24-18", "S24-26"])
 
 twotier("S24-04", "P3.8", 2, "A fire engine drives towards a person with its siren on. The person stands still in front of it.",
@@ -107,18 +108,18 @@ twotier("S24-07", "P3.8", 2, "{src} drives along a straight road towards Mia wit
         not_with=["S24-06", "S24-62"],
         variants=[{"src": "A fire engine"}, {"src": "An ambulance"}, {"src": "A police car"}])
 
-mcq("S24-08", "P3.8", 3, "A satellite stays above the same point on the Earth's surface. The radio waves from it reach a dish on the ground with no Doppler effect. Why?",
-    [o("The distance between the satellite and the dish doesn't change.", True),
-     o("The radio waves travel through a vacuum for most of the journey.", why="Waves in a vacuum still show the Doppler effect if the source moves towards or away. Here the distance to the dish doesn't change."),
-     o("Radio waves are transverse, so they can't show the Doppler effect.", why="Transverse waves such as light show the Doppler effect too. There is none here because the satellite doesn't move towards or away from the dish."),
-     o("Radio waves are electromagnetic, so they can't show the Doppler effect.", why="Electromagnetic waves do show the Doppler effect. There is none here because the satellite doesn't move towards or away from the dish.")],
-    "The Doppler effect needs the source to move towards or away from the observer. This satellite moves with the Earth, so its distance from the dish stays the same and the frequency is unchanged.",
+mcq("S24-08", "P3.8", 3, "A communications satellite orbits in step with the Earth's spin, so it always stays above the same point on the equator. A dish on the ground receives its radio waves and detects no Doppler effect. Why?",
+    [o("The satellite doesn't move towards or away from the dish.", True),
+     o("The radio waves travel through a vacuum for most of the way.", why="Waves in a vacuum still show the Doppler effect if the source moves towards or away. There is none here because the satellite keeps the same distance from the dish."),
+     o("Radio waves are transverse, so they show no Doppler effect.", why="Transverse waves such as light show the Doppler effect too. There is none here because the satellite doesn't move towards or away from the dish."),
+     o("The satellite is too far away for a Doppler effect to show.", why="Being far away doesn't stop the Doppler effect. What matters is movement towards or away, and this satellite keeps the same distance from the dish.")],
+    "The Doppler effect needs the source to move towards or away from the observer. This satellite turns with the Earth, so its distance from the dish stays the same and the frequency is unchanged.",
     ["Doppler effect"], not_with=["S24-18"])
 
 mcq("S24-09", "P3.8", 3, "A buzzer on a string is swung round in a horizontal circle at a steady speed. A student stands a few metres outside the circle, level with it. What does she hear as the buzzer goes round once?",
     [o("The pitch goes up and then down once in each turn.", True),
      o("The pitch stays steady, but the sound gets louder and quieter.", why="The pitch doesn't stay steady: it is higher while the buzzer moves towards her and lower while it moves away."),
-     o("The pitch is highest when the buzzer is at the point nearest her.", why="At the nearest point the buzzer moves across her line of sight, not towards her, so the pitch is unchanged there. It is highest when the buzzer moves straight towards her."),
+     o("The pitch is highest when the buzzer is at the point nearest her.", why="Being close makes the sound louder, not higher. At the nearest point the buzzer is moving sideways, neither towards nor away from her. The pitch is highest while it moves towards her."),
      o("The pitch rises steadily for as long as the buzzer keeps turning.", why="The buzzer moves towards her for half of each turn and away for the other half, so the pitch goes up and then down.")],
     "For part of each turn the buzzer moves towards her (higher frequency), and for part it moves away (lower frequency). Being closer makes it louder, not higher.",
     ["Doppler effect", "frequency"], not_with=["S24-10"])
@@ -131,8 +132,8 @@ twotier("S24-10", "P3.8", 3, "A buzzer on a string is swung round in a horizonta
         "Why?",
         [o("Faster movement towards her squashes the waves more.", True, sup="It is higher"),
          o("The sound waves leave a faster buzzer at a higher speed.", why="The speed of sound is set by the air, not by the buzzer. The waves are squashed closer together, so the frequency is higher.", sup="It is higher"),
-         o("The buzzer gives out the same frequency, whatever its speed.", why="It does give out the same frequency, but the frequency she hears depends on how fast it moves towards her.", sup="It is the same"),
-         o("The buzzer spends less time moving towards her in each turn.", why="How long each turn takes doesn't set the highest frequency. A faster approach squashes the waves more.", sup="It is lower")],
+         o("The frequency she hears is set only by the buzzer itself.", why="The buzzer sets the frequency it gives out, but what she hears also depends on how fast it moves towards her.", sup="It is the same"),
+         o("Swinging the buzzer faster makes it give out a lower note.", why="The buzzer's own note doesn't change when it is swung faster. A faster approach squashes the waves more, so she hears a higher frequency.", sup="It is lower")],
         "The faster the source moves towards you, the more the waves are squashed, so the shorter the wavelength and the higher the frequency you hear. The wave speed stays the same.",
         ["Doppler effect", "frequency"], not_with=["S24-09"])
 
@@ -150,11 +151,14 @@ multi("S24-11", "P3.8", 2, "A {src} moves steadily away from Leo. Compared with 
 
 typed("S24-12", "P3.8", 2, "A toy boat moves forward across a still pond of the same depth everywhere, bobbing up and down to make water waves. The wavefronts in front of the boat are closer together than those behind it. Which property of the waves must be the same in front of the boat and behind it?",
       "One or two words",
-      ["wave speed", "speed", "speed of the waves", "velocity", "wave velocity", "speed of the wave", "their speed", "the speed",
+      ["wave speed", "speed", "speed of the waves", "speed of the wave", "their speed", "the speed", "how fast they travel", "how fast the waves travel", "how fast they move",
        "speed does not change", "wave speed does not change", "the speed does not change", "the wave speed does not change", "speed of the waves does not change"],
-      ["frequency", "wavelength", "amplitude", "time period", "period", "pitch", "wavefronts", "energy", "height", "direction", "speed of sound"],
-      ["speed", "wave speed", "the speed of the waves", "Speed.", "wave velocity", "velocity", "their speed is the same", "the wave speed", "spead", "the waves travel at the same speed", "speed doesn't change", "the speed does not change"],
-      ["frequency", "wavelength", "amplitude", "the speed changes", "time period", "speed is different", "the speed is faster in front"],
+      ["frequency", "wavelength", "amplitude", "time period", "period", "pitch", "wavefronts", "energy", "height", "direction", "speed of sound",
+       "velocity", "wave velocity", "speed and direction", "velocity of the waves"],
+      ["speed", "wave speed", "the speed of the waves", "Speed.", "their speed is the same", "the wave speed", "spead", "the waves travel at the same speed", "speed doesn't change", "the speed does not change",
+       "how fast they travel", "how fast the waves move", "how fast the waves travel through the water", "the speed they travel at"],
+      ["frequency", "wavelength", "amplitude", "the speed changes", "time period", "speed is different", "the speed is faster in front",
+       "speed and direction", "velocity", "wave velocity", "the speed and direction of the waves", "how fast the boat bobs", "how fast it vibrates"],
       "Wave speed depends on the water, not on the source, so it is the same in front and behind. In front the wavelength is shorter and the frequency higher; behind, the opposite.",
       ["Doppler effect", "wave speed"],
       rw={"frequency": "The frequency is higher in front of the boat, where the waves are squashed, and lower behind. The wave speed is the same.",
@@ -167,9 +171,14 @@ typed("S24-12", "P3.8", 2, "A toy boat moves forward across a still pond of the 
           "energy": "Name a property of the waves that the water sets: the wave speed.",
           "height": "Nothing in the question fixes the wave height. The property set by the water itself is the wave speed.",
           "direction": "The waves spread out in all directions. The property that must be the same is the wave speed.",
-          "speed of sound": "These are water waves, not sound. The property that must be the same is the wave speed."},
-      accept_if=[["speed"], ["velocity"]],
-      reject_words=["not", "different", "faster", "slower", "changes", "increases", "decreases", "frequency", "wavelength", "amplitude"],
+          "speed of sound": "These are water waves, not sound. The property that must be the same is the wave speed.",
+          "velocity": "Velocity includes direction, and the waves in front and behind travel in opposite directions. Their speed is the same.",
+          "wave velocity": "Velocity includes direction, and the waves in front and behind travel in opposite directions. Their speed is the same.",
+          "velocity of the waves": "Velocity includes direction, and the waves in front and behind travel in opposite directions. Their speed is the same.",
+          "speed and direction": "The speed is the same, but the waves in front and behind travel in opposite directions."},
+      accept_if=[["speed"], ["how", "fast"]],
+      reject_words=["not", "different", "faster", "slower", "changes", "increases", "decreases", "frequency", "wavelength", "amplitude",
+                    "direction", "velocity", "bobs", "bobbing", "vibrates", "vibrating", "oscillates", "boat"],
       not_with=["S24-02", "S24-04", "S24-05", "S24-06"])
 
 mcq("S24-13", "P3.8", 1, "What causes the Doppler effect?",
@@ -184,15 +193,16 @@ cols("S24-14", "P3.8", 2, "A diagram shows circular wavefronts from a source of 
      [("Which way is the source moving?", [o("To the left", True),
                                            o("To the right", why="The source squashes the waves in front of it. They are closest together on the left, so it is moving left."),
                                            o("It is not moving", why="A still source makes evenly spaced circles. Uneven spacing shows it is moving, towards where they are squashed.")]),
-      ("Where is the lowest frequency heard?", [o("On the right", True),
+      ("Where does a listener standing still hear the lowest frequency?", [o("On the right", True),
                                                  o("On the left", why="The left has the shortest wavelength, so the highest frequency. The lowest is on the right, behind the source."),
                                                  o("The same everywhere", why="The wave speed is the same everywhere, but the wavelength isn't, so the frequency isn't either.")])],
      "The wavefronts bunch up in front of a moving source and spread out behind it. Behind it, the wavelength is longest and the frequency lowest.",
      ["Doppler effect", "wavefront"], not_with=["S24-01"])
 
 v = []
-for th, f, dirn, lam in [("buzzer", 500, "towards", 0.64), ("buzzer", 500, "away from", 0.72), ("car horn", 850, "towards", 0.38), ("car horn", 850, "away from", 0.42),
-                         ("siren", 400, "towards", 0.775), ("siren", 400, "away from", 0.925), ("train horn", 680, "towards", 0.45), ("train horn", 680, "away from", 0.55)]:
+# Answers exact, or 3 s.f. that a 2 s.f. answer still matches within 0.5%; source speeds 17-34 m/s.
+for th, f, dirn, lam in [("buzzer", 500, "towards", 0.64), ("buzzer", 530, "away from", 0.68), ("car horn", 800, "towards", 0.40), ("car horn", 850, "away from", 0.42),
+                         ("siren", 400, "towards", 0.775), ("siren", 425, "away from", 0.85), ("train horn", 640, "towards", 0.50), ("train horn", 680, "away from", 0.55)]:
     v.append({"thing": th, "f": f, "dir": dirn, "lam": lam, "answer": r9(340 / lam)})
 numeric("S24-15", "P3.8", 2, "A {thing} gives out sound of frequency {f} Hz. It moves {dir} you at a steady speed. The sound waves reaching you have a wavelength of {lam} m. The speed of sound in air is 340 m/s. What frequency do you hear?",
         "Hz", v,
@@ -212,8 +222,8 @@ spot("S24-16", "P3.8", 2, "A car sounding its horn drives away from you. A stude
      ["Doppler effect", "wavefront", "wavelength"], carried=[1, 3])
 
 mcq("S24-18", "P3.8", 1, "Which kinds of wave can show the Doppler effect?",
-    [o("All kinds of wave, including light and sound", True),
-     o("Sound waves only, because they need a medium", why="Light and radio waves show it too: radar speed guns use the Doppler effect of microwaves."),
+    [o("All waves, including light and sound", True),
+     o("All waves that need a medium, such as sound", why="Waves that need no medium show it too: police radar speed guns use the Doppler effect of microwaves, which can cross a vacuum."),
      o("Longitudinal waves only, such as sound", why="Transverse waves show it too: light from a moving source has its wavelength changed in the same way."),
      o("Electromagnetic waves only, such as light", why="Sound shows it too: a siren sounds higher as it comes towards you and lower as it moves away.")],
     "Every kind of wave shows the Doppler effect when its source moves towards or away from the observer: sound, water waves, light and other electromagnetic waves.",
@@ -221,10 +231,10 @@ mcq("S24-18", "P3.8", 1, "Which kinds of wave can show the Doppler effect?",
 
 # ---------------- P3.9 all waves can be reflected and refracted ----------------
 mcq("S24-20", "P3.9", 1, "Which statement about reflection and refraction is correct?",
-    [o("All waves can be reflected and refracted.", True),
-     o("Only light waves can be reflected and refracted.", why="Sound reflects (echoes) and water waves refract (in shallow water). Every kind of wave can do both."),
+    [o("All waves, including sound, can be reflected and refracted.", True),
+     o("All waves can be reflected, but sound waves never refract.", why="Sound refracts too: it changes speed, and so direction, when it passes at an angle into water or into warmer air. All waves can do both."),
      o("Only transverse waves can be reflected and refracted.", why="Sound is longitudinal, and it reflects as an echo and refracts too. All waves can do both."),
-     o("All waves can be reflected, but only light is refracted.", why="Any wave that changes speed at a boundary can change direction: water waves and sound refract too.")],
+     o("Only transverse waves can be refracted, but all can be reflected.", why="Longitudinal waves such as sound refract too, whenever their speed changes at a boundary they meet at an angle. All waves can do both.")],
     "All waves can be reflected (bounce back from a surface) and refracted (change direction when their speed changes as they cross into a different material).",
     ["reflection", "refraction"], not_with=["S24-25", "S24-31"])
 
@@ -242,8 +252,9 @@ typed("S24-22", "P3.9", 2, "Water waves move from deep water into shallow water,
       ["frequency", "the frequency", "time period", "period", "frequency and time period", "frequency and period", "frequency of the waves", "the frequency of the waves",
        "frequency does not change", "the frequency does not change", "frequency of the waves does not change", "time period does not change", "period does not change"],
       ["wavelength", "speed", "wave speed", "amplitude", "direction", "energy", "velocity", "height"],
-      ["frequency", "Frequency.", "the frequency", "frequncy", "time period", "period", "the frequency stays the same", "frequency of the waves", "frequency doesn't change", "the frequency does not change"],
-      ["wavelength", "speed", "amplitude", "frequency decreases", "the wavelength stays the same", "direction", "frequency changes"],
+      ["frequency", "Frequency.", "the frequency", "frequncy", "time period", "period", "the frequency stays the same", "frequency of the waves", "frequency doesn't change", "the frequency does not change",
+       "the number of waves per second", "number of waves each second", "how many waves pass every second"],
+      ["wavelength", "speed", "amplitude", "frequency decreases", "the wavelength stays the same", "direction", "frequency changes", "the number of waves per second decreases"],
       "The source sets the frequency, so it doesn't change when the waves slow down. With the speed lower and the frequency the same, v = f × λ means the wavelength is shorter.",
       ["refraction", "frequency"],
       rw={"wavelength": "The wavelength gets shorter: the waves slow down but the same number arrive each second. The frequency stays the same.",
@@ -254,7 +265,7 @@ typed("S24-22", "P3.9", 2, "Water waves move from deep water into shallow water,
           "direction": "The direction can change as they slow down: that is refraction. The frequency stays the same.",
           "energy": "Name a property of the waves: the frequency, which the source sets.",
           "height": "The height of the waves can change in shallow water. The frequency stays the same."},
-      accept_if=[["frequency"], ["period"]],
+      accept_if=[["frequency"], ["period"], ["waves", "per", "second"], ["waves", "each", "second"], ["waves", "every", "second"]],
       reject_words=["not", "changes", "increases", "decreases", "higher", "lower", "wavelength", "speed", "amplitude", "shorter", "longer"],
       not_with=["S24-23", "S24-29"])
 
@@ -371,12 +382,34 @@ mcq("S25-01", "P3.10", 1, "What do all electromagnetic waves have in common when
     "All electromagnetic waves travel at the same speed in a vacuum (free space): 3.0 × 10⁸ m/s.",
     ["electromagnetic spectrum", "speed"], not_with=["S25-02", "S25-03", "S25-04", "S25-05", "S25-10", "S25-14"])
 
-numeric("S25-02", "P3.10", 1, "In a vacuum, the speed of {a} is 3.0 × 10⁸ m/s. What is the speed of {b} in a vacuum?", "m/s",
-        [{"a": a, "b": b, "answer": 300000000} for a, b in [("radio waves", "gamma rays"), ("microwaves", "x-rays"), ("visible light", "ultraviolet"),
-                                                          ("infrared", "radio waves"), ("x-rays", "microwaves"), ("gamma rays", "visible light")]],
-        "All electromagnetic waves travel at the same speed in a vacuum: 3.0 × 10⁸ m/s, whatever their frequency or wavelength.",
-        ["electromagnetic spectrum", "speed"], wrong_from=["300000", "30000000"],
-        not_with=["S25-01", "S25-03", "S25-05", "S25-10", "S25-14"])
+_SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def _std(m, e):
+    """Standard form as printed on Edexcel papers: 3.0 × 10⁸ (plain decimal for powers 0 to -2)."""
+    if e == 0:
+        return "%.1f" % m
+    if e in (-1, -2):
+        return ("%." + str(1 - e) + "f") % (m * 10 ** e)
+    return "%.1f × 10%s" % (m, str(e).translate(_SUP))
+
+
+# The speed is never printed: the student finds it from the first wave and uses it for the second (same speed in a vacuum).
+v = []
+for a, f1, l1, b, f2 in [("visible light", (6.0, 14), (5.0, -7), "radio waves", (1.5, 8)),
+                         ("x-rays", (3.0, 18), (1.0, -10), "microwaves", (1.2, 10)),
+                         ("infrared radiation", (1.5, 14), (2.0, -6), "radio waves", (6.0, 7)),
+                         ("gamma rays", (3.0, 20), (1.0, -12), "radio waves", (1.0, 8)),
+                         ("radio waves", (1.0, 8), (3.0, 0), "visible light", (5.0, 14)),
+                         ("microwaves", (1.5, 10), (2.0, -2), "ultraviolet radiation", (1.2, 15))]:
+    F1, L1, F2 = f1[0] * 10 ** f1[1], l1[0] * 10 ** l1[1], f2[0] * 10 ** f2[1]
+    v.append({"a": a, "b": b, "fs1": _std(*f1), "ls1": _std(*l1), "fs2": _std(*f2), "F1": F1, "L1": L1, "F2": F2,
+              "answer": float("%.6g" % (F1 * L1 / F2))})
+numeric("S25-02", "P3.10", 2, "In a vacuum, the wavelength of {a} of frequency {fs1} Hz is {ls1} m. What is the wavelength in a vacuum of {b} of frequency {fs2} Hz?", "m",
+        v,
+        "All electromagnetic waves travel at the same speed in a vacuum. Find it from the first wave: v = f × λ = 3.0 × 10⁸ m/s. Then for the second wave λ = v ÷ f.",
+        ["electromagnetic spectrum", "speed", "wavelength"], wrong_from=["L1", "L1*F2/F1", "F2/(F1*L1)", "F1*L1*F2"],
+        not_with=["S25-01", "S25-03", "S25-04", "S25-05", "S25-10", "S25-14"])
 
 twotier("S25-03", "P3.10", 2, "Gamma rays have a much higher frequency than radio waves.",
         "How does the speed of gamma rays in a vacuum compare with the speed of radio waves?",
@@ -428,8 +461,8 @@ mcq("S25-09", "P3.10", 2, "Light is part of a continuous electromagnetic spectru
     "The electromagnetic spectrum is continuous: there are no gaps, and one region merges into the next. The names are just labels for ranges of wavelength.",
     ["electromagnetic spectrum", "continuous"])
 
-mcq("S25-10", "P3.10", 2, "A distant star explodes, giving out {a}, {b} and {c} at the same moment. Which reaches a space telescope near Earth first?",
-    [o("They all arrive at the same time.", True),
+mcq("S25-10", "P3.10", 2, "A distant star explodes, giving out {a}, {b} and {c} at the same moment. They cross the vacuum of space. Which reaches a space telescope near Earth first?",
+    [o("They arrive together, because their speed is the same.", True),
      o("The {hi}, because they have the highest frequency.", why="Frequency doesn't change the speed. All electromagnetic waves cross the vacuum of space at the same speed."),
      o("The {hi}, because they are the most penetrating.", why="Penetrating power isn't speed. All electromagnetic waves cross the vacuum of space at the same speed."),
      o("The {lo}, because they have the longest wavelength.", why="Wavelength doesn't change the speed. All electromagnetic waves cross the vacuum of space at the same speed.")],
@@ -580,7 +613,7 @@ cols("S25-26", "P3.11", 2, "Compare {p} and {q}. Choose one answer in each colum
       ("Which has the higher frequency?", [o("{S}", True),
                                            o("{L}", why="{L} {lv} the longer wavelength, so the lower frequency: at the same wave speed, longer waves mean fewer each second."),
                                            o("Neither: they are the same", why="Different parts of the spectrum have different frequencies. {S} {sv} the higher frequency.")])],
-     "Along the spectrum from radio waves to gamma rays, wavelength decreases and frequency increases. A longer wavelength always goes with a lower frequency. 'Different' alone doesn't earn the mark: say which way.",
+     "Along the spectrum from radio waves to gamma rays, wavelength decreases and frequency increases. A longer wavelength always goes with a lower frequency.",
      ["electromagnetic spectrum", "wavelength", "frequency"], not_with=["S25-27", "S25-31", "S25-32"],
      variants=[{"p": "ultraviolet", "q": "infrared", "L": "Infrared", "S": "Ultraviolet", "lv": "has", "sv": "has", "sp": "it is"},
                {"p": "microwaves", "q": "x-rays", "L": "Microwaves", "S": "X-rays", "lv": "have", "sv": "have", "sp": "they are"},
@@ -592,9 +625,9 @@ twotier("S25-27", "P3.11", 2, "Microwaves and ultraviolet are both parts of the 
          o("Microwaves", why="Microwaves are near the long-wavelength, low-frequency end of the spectrum. Ultraviolet is beyond visible light, at higher frequency."),
          o("Neither: they are the same", why="Different parts of the spectrum have different frequencies. Ultraviolet's is higher.")],
         "Why?",
-        [o("Shorter waves at the same speed means more pass each second.", True, sup="Ultraviolet"),
+        [o("Shorter waves at the same speed mean more pass each second.", True, sup="Ultraviolet"),
          o("Longer waves carry more energy, so their frequency is higher.", why="A longer wavelength at the same speed means fewer waves pass each second, so a lower frequency.", sup="Microwaves"),
-         o("It is used for cooking, so it must carry more energy.", why="A use doesn't tell you the frequency. Microwaves have a longer wavelength than ultraviolet, so a lower frequency.", sup="Microwaves"),
+         o("Microwaves are used for cooking, so they must carry more energy.", why="A use doesn't tell you the frequency. Microwaves have a longer wavelength than ultraviolet, so a lower frequency.", sup="Microwaves"),
          o("Every EM wave has the same frequency in a vacuum.", why="It is the speed that is the same in a vacuum. Frequencies range from radio waves (lowest) to gamma rays (highest).", sup="Neither: they are the same")],
         "All EM waves have the same speed in a vacuum, so by v = f × λ a shorter wavelength means a higher frequency. Ultraviolet has a shorter wavelength than microwaves.",
         ["electromagnetic spectrum", "frequency", "wavelength"], not_with=["S25-26", "S25-31"])
@@ -664,12 +697,12 @@ multi("S25-32", "P3.11", 2, "Which statements about the electromagnetic spectrum
       "Order of decreasing wavelength (increasing frequency): radio waves, microwaves, infrared, visible light (red to violet), ultraviolet, x-rays, gamma rays.",
       ["electromagnetic spectrum", "wavelength", "frequency"], not_with=["S25-22", "S25-26", "S25-31"])
 
-mcq("S25-33", "P3.11", 3, "A student is asked how {p} and {q} differ. She writes: 'They have different wavelengths.' Why does this not earn the mark?",
+mcq("S25-33", "P3.11", 3, "A question asks: 'Compare the wavelengths of {p} and {q}.' A student writes: 'They have different wavelengths.' Why does this not earn the mark?",
     [o("It doesn't say which of the two has the longer wavelength.", True),
-     o("It should compare their speeds in a vacuum instead.", why="Their speeds in a vacuum are the same, so that can't be the difference. The answer needs to say which has the longer wavelength."),
-     o("They have the same wavelength, so the statement is wrong.", why="Their wavelengths really are different. The answer just needs to say which is longer."),
-     o("It should compare their amplitudes instead.", why="Amplitude depends on the source, not on the part of the spectrum. The answer needs to say which has the longer wavelength.")],
-    "'Different wavelengths' or 'different frequencies' is too vague to earn a mark. Say which way: for example, 'radio waves have a longer wavelength than gamma rays'.",
+     o("It doesn't give a value in metres for each of the two wavelengths.", why="A comparison doesn't need values. It needs to say which way round: which has the longer wavelength."),
+     o("It doesn't say why the two have different wavelengths.", why="The question asks for a comparison, not a reason. The answer needs to say which has the longer wavelength."),
+     o("They have the same wavelength, so the statement is wrong.", why="Their wavelengths really are different. The answer just needs to say which is longer.")],
+    "To compare, say which way round: for example, 'radio waves have a longer wavelength than gamma rays'. 'Different wavelengths' alone doesn't compare them.",
     ["electromagnetic spectrum", "wavelength"],
     variants=[{"p": "gamma rays", "q": "radio waves"}, {"p": "infrared", "q": "ultraviolet"}, {"p": "microwaves", "q": "x-rays"}])
 
@@ -677,12 +710,12 @@ spot("S25-35", "P3.11", 2, "A student compares gamma rays and x-rays.",
      ["Gamma rays have a higher frequency than x-rays.",
       "All electromagnetic waves travel at the same speed in a vacuum.",
       "Wave speed = frequency × wavelength.",
-      "So gamma rays have a longer wavelength than x-rays."], 3,
-     [o("So gamma rays have a shorter wavelength than x-rays.", True),
-      o("So the wavelengths of gamma rays and x-rays are equal.", why="The same speed with a higher frequency needs a shorter wavelength, by v = f × λ."),
-      o("So gamma rays travel faster than x-rays.", why="The second line says all EM waves have the same speed in a vacuum. This line should be about wavelength."),
-      o("So gamma rays travel more slowly than x-rays.", why="The second line says all EM waves have the same speed in a vacuum. This line should be about wavelength.")],
-     "At the same speed, a higher frequency means a shorter wavelength (v = f × λ). Gamma rays have a higher frequency and a shorter wavelength than x-rays.",
+      "So gamma rays have a longer wavelength and a shorter time period than x-rays."], 3,
+     [o("So gamma rays have a shorter wavelength and a shorter time period than x-rays.", True),
+      o("So gamma rays have a shorter wavelength and a longer time period than x-rays.", why="The wavelength part is right, but time period = 1 ÷ frequency, so a higher frequency gives a shorter time period."),
+      o("So gamma rays have a longer wavelength and a longer time period than x-rays.", why="At the same speed, a higher frequency means a shorter wavelength (v = f × λ) and a shorter time period (T = 1 ÷ f)."),
+      o("So gamma rays have the same wavelength and a shorter time period than x-rays.", why="The time period part is right, but the same speed with a higher frequency needs a shorter wavelength, by v = f × λ.")],
+     "At the same speed, a higher frequency means a shorter wavelength (v = f × λ), and a shorter time period (T = 1 ÷ f). Gamma rays have a higher frequency, a shorter wavelength and a shorter time period than x-rays.",
      ["electromagnetic spectrum", "wavelength", "frequency"], not_with=["S25-28", "S25-31"])
 
 mcq("S25-36", "P3.11", 1, "Which colour of visible light lies between {a} and {b} in the spectrum?",
@@ -726,15 +759,15 @@ spot("S24-62", "P3.8", 2, "An ambulance with its siren on drives past Jo towards
      ["Doppler effect", "frequency"], practice=True)
 
 spot("S24-63", "P3.9", 1, "A student sorts four examples into reflection and refraction.",
-     ["An echo from a cliff is reflection.",
-      "Water waves turning as they reach shallow water is reflection.",
-      "Light bending as it enters water is refraction.",
-      "An image in a flat mirror is formed by reflection."], 1,
-     [o("Water waves turning as they reach shallow water is refraction.", True),
-      o("Water waves turning as they reach shallow water is the Doppler effect.", why="The Doppler effect is a change of frequency from a moving source. Waves turning because they slow down is refraction."),
-      o("Water waves bouncing off a harbour wall is refraction.", why="Bouncing back off a wall is reflection. The example in the line, waves turning in shallow water, is refraction."),
-      o("Water waves bouncing off a harbour wall is the Doppler effect.", why="Bouncing back off a wall is reflection, and the line's example, waves turning in shallow water, is refraction.")],
-     "Water waves slow down in shallow water, and if they arrive at an angle they change direction: refraction. Reflection is bouncing back.",
+     ["An echo from a cliff is reflection, because the sound bounces back.",
+      "Water waves turning as they reach shallow water is reflection, because they bounce off the sea bed.",
+      "Light bending as it enters water is refraction, because its speed changes.",
+      "An image in a flat mirror is formed by reflection, because the light bounces back."], 1,
+     [o("Water waves turning as they reach shallow water is refraction, because they slow down.", True),
+      o("Water waves turning as they reach shallow water is refraction, because they speed up.", why="Refraction is right, but water waves slow down in shallow water: they don't speed up. The change of speed is what turns them."),
+      o("Water waves turning as they reach shallow water is reflection, because they slow down.", why="Slowing down is right, but a change of direction caused by a change of speed is refraction. Reflection is bouncing back off a surface."),
+      o("Water waves turning as they reach shallow water is reflection, because they speed up.", why="The waves don't bounce back, and they slow down in shallow water, not speed up. Turning because they slow down is refraction.")],
+     "Water waves slow down in shallow water, and if they arrive at an angle they change direction: refraction. Reflection is bouncing back off a surface.",
      ["reflection", "refraction"], practice=True)
 
 spot("S24-64", "P3.9", 2, "A student explains what happens when sound passes at an angle from air into water.",
@@ -742,10 +775,10 @@ spot("S24-64", "P3.9", 2, "A student explains what happens when sound passes at 
       "Sound is a longitudinal wave.",
       "So sound cannot change direction as it enters the water.",
       "So sound can only be reflected at the water surface."], 0,
-     [o("All waves can be refracted, including sound.", True),
-      o("All waves can be reflected, but not refracted.", why="All waves can be refracted too. Light, sound and water waves all change direction when their speed changes at a boundary."),
+     [o("All waves can be refracted, including sound and water waves.", True),
+      o("All waves can be reflected, but sound can't be refracted.", why="Sound can be refracted too: it changes speed as it enters water, so it changes direction if it arrives at an angle."),
       o("Only transverse waves can be refracted, including light.", why="Longitudinal waves such as sound can be refracted too. All waves can."),
-      o("Only transverse waves can be reflected, but not refracted.", why="All waves, transverse and longitudinal, can be reflected and refracted.")],
+      o("Only transverse waves can be refracted, but sound can be reflected.", why="Sound is longitudinal, but it can be refracted as well as reflected. All waves can be refracted.")],
      "All waves can be reflected and refracted. Sound changes speed as it enters water, so it changes direction if it arrives at an angle.",
      ["refraction", "reflection"], carried=[2, 3], practice=True)
 
@@ -788,12 +821,12 @@ spot("S25-63", "P3.11", 1, "A student describes the colours of visible light.",
 
 spot("S25-64", "P3.11", 2, "A student lists the parts of the electromagnetic spectrum in order of increasing frequency.",
      ["Radio waves come first, with the lowest frequency.",
-      "Next come infrared, then microwaves.",
-      "Then visible light, then ultraviolet.",
-      "Then x-rays, and gamma rays come last."], 1,
-     [o("Next come microwaves, then infrared.", True),
-      o("Next come microwaves, then x-rays.", why="X-rays have a much higher frequency: they come after ultraviolet. After microwaves comes infrared."),
-      o("Next come ultraviolet, then infrared.", why="Ultraviolet comes after visible light, as the next line says. After radio waves come microwaves."),
-      o("Next come ultraviolet, then x-rays.", why="Ultraviolet and x-rays come after visible light. After radio waves come microwaves, then infrared.")],
+      "Next come infrared, microwaves and then visible light.",
+      "Then ultraviolet, then x-rays.",
+      "Gamma rays come last, with the highest frequency."], 1,
+     [o("Next come microwaves, infrared and then visible light.", True),
+      o("Next come microwaves, visible light and then infrared.", why="Infrared has a lower frequency than visible light, so it comes before it: microwaves, infrared, then visible light."),
+      o("Next come visible light, microwaves and then infrared.", why="Visible light has a higher frequency than both microwaves and infrared, so it comes after them: microwaves, infrared, then visible light."),
+      o("Next come infrared, visible light and then microwaves.", why="Microwaves have the lowest frequency of these three, next to radio waves, so they come first: microwaves, infrared, then visible light.")],
      "In order of increasing frequency: radio waves, microwaves, infrared, visible light, ultraviolet, x-rays, gamma rays.",
      ["electromagnetic spectrum", "frequency"], practice=True)

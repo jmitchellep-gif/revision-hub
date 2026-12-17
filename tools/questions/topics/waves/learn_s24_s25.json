@@ -1,10 +1,10 @@
 {
  "P3.8": {
   "key": [
-   "When a wave source moves towards an observer, the waves in front of it are squashed closer together: shorter wavelength, higher frequency (a higher pitch for sound).",
+   "When a wave source moves towards an observer, the waves in front of it are squashed closer together: shorter wavelength, higher frequency.",
    "Behind a moving source the waves are stretched further apart: longer wavelength, lower frequency.",
    "The wave speed does not change: it depends on the material the wave travels through, not on the source. So by v = f × λ, a shorter wavelength means a higher frequency.",
-   "This is the Doppler effect. It needs movement towards or away: someone moving with the source (such as the driver) hears no change, and being close or far away changes only the loudness."
+   "This is the Doppler effect. It needs movement towards or away: someone moving with the source (such as the driver) hears no change, and being close or far away does not change the frequency."
   ],
   "ex": {
    "q": "An ambulance with its siren on drives towards Sam. Explain why Sam hears a higher frequency than the siren gives out.",
@@ -12,7 +12,7 @@
     "the ambulance moves towards Sam, so the wavefronts in front of it are closer together",
     "so the wavelength of the sound reaching Sam is shorter",
     "the speed of the sound waves stays the same",
-    "wave speed = frequency × wavelength, so more waves reach Sam each second",
+    "wave speed = frequency × wavelength, so with the same speed and a shorter wavelength, the frequency is higher",
     "so Sam hears a higher frequency: this is the Doppler effect"
    ]
   },
@@ -23,7 +23,7 @@
   "key": [
    "All waves can be reflected and refracted: light, sound, water waves, radio waves and other EM waves, transverse and longitudinal.",
    "Reflection: a wave bounces back from a surface. An echo is reflected sound.",
-   "Refraction: a wave changes direction as it crosses into a different material at an angle, because its speed changes.",
+   "Refraction: a wave changes direction when its speed changes as it crosses a boundary at an angle: into a different material, or for water waves into a different depth.",
    "At the boundary the frequency stays the same (the source sets it). If the wave slows down, its wavelength gets shorter. Along the normal, the speed changes but the direction doesn't."
   ],
   "ex": {
@@ -36,7 +36,7 @@
    ]
   },
   "wrong": "Describing refraction as just 'the wave bends', without saying it happens when the wave passes into a different material.",
-  "right": "Refraction is a change of direction when a wave passes from one material into another, because its speed changes."
+  "right": "Refraction is a change of direction because the wave's speed changes, when it passes into a different material (or water of a different depth)."
  },
  "P3.10": {
   "key": [

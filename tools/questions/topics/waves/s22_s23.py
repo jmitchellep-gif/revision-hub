@@ -53,16 +53,15 @@ def sine_graph(n, xl, yl):
 # ---------------- P3.2 transverse and longitudinal waves ----------------
 RA = "At right angles to the direction the wave travels"
 PA = "Parallel to the direction the wave travels"
-UD = "Always up and down, whatever way the wave travels"
 cols("S22-01", "P3.2", 1, "Complete the descriptions of the two types of wave. Choose one answer in each column.",
      [("In a transverse wave, the vibrations are", [
          o(RA, True),
          o(PA, why="Vibrations parallel to the direction of travel make a longitudinal wave, such as sound. In a transverse wave they are at right angles to it."),
-         o(UD, why="Up and down is only at right angles if the wave travels sideways. What matters is the direction of the vibrations compared with the direction the wave travels.")]),
+         o("Up and down, so each particle rises and falls in turn", why="The vibrations don't have to be up and down: a slinky moved from side to side carries a transverse wave too. What matters is that they are at right angles to the direction the wave travels.")]),
       ("In a longitudinal wave, the vibrations are", [
          o(PA, True),
          o(RA, why="Vibrations at right angles to the direction of travel make a transverse wave, such as light. In a longitudinal wave they are parallel to it."),
-         o(UD, why="In a longitudinal wave, such as sound, the particles vibrate back and forth along the direction the wave travels, not up and down.")])],
+         o("Back and forth, carrying the particles along with the wave", why="The particles do vibrate back and forth along the direction of travel, but the wave doesn't carry them along: each one stays in about the same place.")])],
      "Transverse: the vibrations are at right angles (90°) to the direction the wave travels, which is the direction of energy transfer. Longitudinal: the vibrations are parallel to it, making compressions and rarefactions. Always say what the vibrations are compared with.",
      ["transverse", "longitudinal", "vibration", "direction of travel"],
      not_with=["S22-06", "S22-07", "S22-09"])
@@ -79,11 +78,11 @@ TRW = {
     "Waves on the surface of the sea": "The water surface moves up and down while the waves travel across it: at right angles, so transverse.",
 }
 v = []
-for k, a, b, c in [("Sound waves in air", "Light waves", "Ripples on a pond", "Microwaves"),
-                   ("Sound waves in water", "Radio waves", "Waves on the surface of the sea", "Light waves"),
+for k, a, b, c in [("Sound waves in air", "Light waves", "Ripples on a pond", "A rope flicked up and down at one end"),
+                   ("Sound waves in water", "Radio waves", "Waves on the surface of the sea", "Waves on a guitar string after it is plucked"),
                    ("Sound waves in a steel rail", "X-rays", "A rope flicked up and down at one end", "Ripples on a pond"),
-                   ("A slinky pushed and pulled at one end", "A slinky moved from side to side at one end", "Waves on a guitar string after it is plucked", "Radio waves"),
-                   ("Sound waves from a loudspeaker", "Microwaves", "Waves on a guitar string after it is plucked", "Light waves"),
+                   ("A slinky pushed and pulled at one end", "Ripples on a pond", "Waves on a guitar string after it is plucked", "Radio waves"),
+                   ("Sound waves from a loudspeaker", "Microwaves", "Waves on a guitar string after it is plucked", "Waves on the surface of the sea"),
                    ("Sound waves in air", "X-rays", "Waves on the surface of the sea", "A rope flicked up and down at one end")]:
     v.append({"k": k, "a": a, "b": b, "c": c, "aw": TRW[a], "bw": TRW[b], "cw": TRW[c]})
 mcq("S22-02", "P3.2", 1, "Which of these is a longitudinal wave?",
@@ -116,13 +115,13 @@ typed("S22-04", "P3.2", 1, "In a longitudinal wave, the particles are pushed clo
           "wavefront": "A wavefront is a line joining points in step on a wave. A region where the particles are close together is a compression.",
           "amplitude": "Amplitude is how far a point moves from its rest position. A region where the particles are close together is a compression.",
           "wavelength": "Wavelength is a distance along the wave. A region where the particles are close together is a compression.",
-          "condensation": "Condensation is a change of state. A region where the particles are close together is a compression.",
+          "condensation": "Some older books use that name, but the name used now is compression.",
           "contraction": "Contraction means getting smaller. A region where the particles of a wave are close together is a compression.",
           "high pressure": "The pressure is higher there, but the question asks for the name: a compression.",
           "density": "The density is higher there, but the question asks for the name: a compression.",
           "dense region": "It is a denser region, but the question asks for the name: a compression."},
       accept_if=[["compression"], ["compressions"], ["compressed"]], reject_words=["rarefaction", "rarefactions", "not"],
-      not_with=["S22-05"])
+      not_with=["S22-05", "S22-07", "S22-62"])
 
 typed("S22-05", "P3.2", 1, "In a longitudinal wave, the particles are pushed closer together in some places and spread further apart in others. What is the name for a region where the particles are spread further apart?", "One word",
       ["rarefaction", "rarefactions", "a rarefaction", "rarefaction region", "region of rarefaction"],
@@ -147,16 +146,16 @@ typed("S22-05", "P3.2", 1, "In a longitudinal wave, the particles are pushed clo
           "gap": "The particles are spread out there, but the name of the region is a rarefaction.",
           "spread out": "That describes it, as the question does. The name of the region is a rarefaction."},
       accept_if=[["rarefaction"], ["rarefactions"], ["rarefied"]], reject_words=["compression", "compressions", "not"],
-      not_with=["S22-04"])
+      not_with=["S22-04", "S22-07", "S22-62"])
 
-twotier("S22-06", "P3.2", 2, "A student holds one end of a stretched slinky. She pushes and pulls that end along the length of the slinky, again and again. A wave travels along the slinky.",
+twotier("S22-06", "P3.2", 2, "A student holds one end of a stretched slinky. Again and again, she pushes that end towards the far end and pulls it back. A wave travels along the slinky.",
         "What type of wave is it?",
         [o("Longitudinal", True),
          o("Transverse", why="In a transverse wave the coils would move at right angles to the slinky, as when you move the end from side to side. Pushing and pulling moves them along it.")],
         "Why?",
-        [o("The coils vibrate along the direction of travel.", True, sup="Longitudinal"),
+        [o("The coils vibrate parallel to the direction of travel.", True, sup="Longitudinal"),
          o("The coils move along the slinky with the wave.", why="Each coil only vibrates back and forth about its own rest position. The wave carries energy along the slinky, not the coils.", sup="Longitudinal"),
-         o("The coils vibrate up and down as the wave passes.", why="The end is pushed and pulled along the slinky, so the coils vibrate along it, not up and down.", sup="Transverse"),
+         o("The coils vibrate at right angles to the slinky.", why="The end is pushed and pulled along the slinky, so the coils vibrate along it, not across it.", sup="Transverse"),
          o("The wave travels along the slinky in a straight line.", why="Every wave travels away from its source. What decides the type is the direction of the vibrations compared with the direction of travel.", sup="Transverse")],
         "The coils vibrate back and forth parallel to the direction the wave travels, making compressions and rarefactions: a longitudinal wave. Each coil stays in about the same place.",
         ["longitudinal", "vibration", "compression", "rarefaction"], not_with=["S22-01", "S22-02", "S22-09"])
@@ -165,11 +164,11 @@ spot("S22-07", "P3.2", 2, "A student explains the difference between transverse 
      ["Waves are made by vibrations.", "In a transverse wave, the vibrations are parallel to the direction of travel.",
       "Light waves and water waves are transverse.", "In a longitudinal wave such as sound, there are compressions and rarefactions."], 1,
      [o("In a transverse wave, the vibrations are at right angles to the direction of travel.", True),
-      o("In a transverse wave, the vibrations are always up and down, never sideways.", why="Up and down is only at right angles if the wave travels sideways. The vibrations must be compared with the direction of travel."),
-      o("In a transverse wave, the vibrations are at right angles to their movement.", why="Movement of what? Examiners don't credit 'perpendicular to motion': compare the vibrations with the direction the wave travels."),
-      o("In a transverse wave, the vibrations make compressions and rarefactions.", why="Compressions and rarefactions belong to longitudinal waves, such as sound.")],
+      o("In a transverse wave, the vibrations are up and down, at right angles to the ground.", why="The vibrations don't have to be vertical: a slinky moved from side to side carries a transverse wave too. Compare the vibrations with the direction the wave travels."),
+      o("In a transverse wave, the vibrations are at right angles to their own movement.", why="Movement of what? The vibrations are the particles' movement. Examiners don't credit 'perpendicular to motion': compare the vibrations with the direction the wave travels."),
+      o("In a transverse wave, the vibrations make compressions and rarefactions as it travels.", why="Compressions and rarefactions belong to longitudinal waves, such as sound. In a transverse wave the vibrations are at right angles to the direction of travel.")],
      "Transverse: vibrations at right angles to the direction of travel (light, water waves). Longitudinal: vibrations parallel to it, with compressions and rarefactions (sound). Examiners report students swapping the two.",
-     ["transverse", "longitudinal", "vibration"], not_with=["S22-01", "S22-09"])
+     ["transverse", "longitudinal", "vibration"], not_with=["S22-01", "S22-09", "S22-04", "S22-05", "S22-62"])
 
 multi("S22-08", "P3.2", 2, "A student compares sound waves and light waves. Which statements are true? Choose all that apply.",
       [o("Sound waves are longitudinal.", True), o("Light waves are transverse.", True), o("Both transfer energy.", True),
@@ -180,10 +179,13 @@ multi("S22-08", "P3.2", 2, "A student compares sound waves and light waves. Whic
       ["longitudinal", "transverse", "energy"], not_with=["S22-02", "S22-03", "S22-10"])
 
 typed("S22-09", "P3.2", 1, "What type of wave has vibrations parallel to the direction in which the wave travels?", "One word",
-      ["longitudinal", "longitudinal wave", "longitudinal waves", "a longitudinal wave", "longitudinal type"],
+      ["longitudinal", "longitudinal wave", "longitudinal waves", "a longitudinal wave", "longitudinal type",
+       "longitudinal not transverse", "longitudinal and not transverse", "longitudinal wave not transverse", "longitudinal wave not a transverse wave",
+       "longitudinal not a transverse wave", "longitudinal, not transverse wave"],
       ["transverse", "transverse wave", "transverse waves", "sound", "sound wave", "sound waves", "compression wave", "compression", "mechanical", "electromagnetic",
        "parallel", "horizontal", "horizontal wave", "light", "pressure wave"],
-      ["Longitudinal", "longitudinal wave", "longitudnal", "longitudanal", "longitidinal", "a longitudinal wave", "Longitudinal."],
+      ["Longitudinal", "longitudinal wave", "longitudnal", "longitudanal", "longitidinal", "a longitudinal wave", "Longitudinal.",
+       "longitudinal not transverse", "Longitudinal, not transverse.", "a longitudinal wave, not a transverse wave", "longditudinal"],
       ["transverse", "sound", "compression wave", "parallel", "horizontal"],
       "A longitudinal wave has vibrations parallel to the direction of travel; sound is an example. A transverse wave has vibrations at right angles to it.",
       ["longitudinal", "transverse"],
@@ -214,7 +216,7 @@ cols("S22-10", "P3.2", 1, "Is each wave transverse or longitudinal? Choose one a
 
 # ---------------- P3.3 amplitude, wavefront, frequency, wavelength and period ----------------
 mcq("S22-11", "P3.3", 1, "What is the amplitude of a wave?",
-    [o("The greatest distance a point moves from its rest position", True),
+    [o("The distance from the rest position to the top of a crest", True),
      o("The distance from the top of a crest to the bottom of a trough", why="That is twice the amplitude. Amplitude is measured from the rest position to a crest (or to a trough)."),
      o("The distance from one crest to the next crest", why="That is the wavelength. Amplitude is how far a point moves from its rest position."),
      o("The distance the wave travels in one second", why="That is the wave speed. Amplitude is how far a point moves from its rest position.")],
@@ -230,7 +232,7 @@ v = []
 for desc, ask, k, a, b, c in [("measures the distance from one crest of a water wave to the next crest", "What is she measuring?", "Wavelength", "Amplitude", "Wavefront", "Time period"),
                               ("measures the height of a crest above the rest position of the water", "What is she measuring?", "Amplitude", "Wavelength", "Frequency", "Wavefront"),
                               ("counts how many waves pass a post each second", "What is she finding?", "Frequency", "Time period", "Wavelength", "Amplitude"),
-                              ("times how long one complete wave takes to pass a post", "What is she measuring?", "Time period", "Frequency", "Amplitude", "Wavelength"),
+                              ("uses a stopwatch to find how long one complete wave takes to pass a post", "What is she finding?", "Time period", "Frequency", "Amplitude", "Wavelength"),
                               ("looks down on ripples on a pond and draws a line along one crest", "What has she drawn?", "Wavefront", "Wavelength", "Amplitude", "Frequency")]:
     v.append({"desc": desc, "ask": ask, "k": k, "a": a, "b": b, "c": c, "aw": TERMS[a], "bw": TERMS[b], "cw": TERMS[c]})
 mcq("S22-12", "P3.3", 1, "A student {desc}. {ask}",
@@ -241,20 +243,20 @@ mcq("S22-12", "P3.3", 1, "A student {desc}. {ask}",
 
 F1 = "The number of waves passing a point each second"
 F2 = "The time taken for one wave to pass a point"
-F3 = "The number of waves passing a point each minute"
-F4 = "The distance from one crest to the next crest"
+F3 = "The number of metres a wave travels each second"
+F4 = "The time taken for a wave to travel one metre"
 cols("S22-13", "P3.3", 1, "Complete the definitions. Choose one answer in each column.",
      [("The frequency of a wave is", [
          o(F1, True),
          o(F2, why="That is the time period. Frequency counts waves: how many pass a point each second."),
-         o(F3, why="Frequency is waves per second (hertz), not per minute. Examiners report this slip."),
-         o(F4, why="That is the wavelength. Frequency counts how many waves pass a point each second.")]),
+         o(F3, why="That is the wave speed, in m/s. Frequency counts waves, not metres: how many pass a point each second."),
+         o(F4, why="That depends on the wave speed, not the frequency. Frequency counts how many waves pass a point each second.")]),
       ("The time period of a wave is", [
          o(F2, True),
          o(F1, why="That is the frequency. The time period is a time: how long one complete wave takes to pass a point."),
-         o(F3, why="That is a count of waves, not a time. The time period is how long one complete wave takes to pass a point."),
-         o(F4, why="That is the wavelength, a distance. The time period is a time: how long one wave takes to pass a point.")])],
-     "Frequency is the number of waves passing a point each second (Hz). The time period is the time for one complete wave to pass a point (s). They are linked by f = 1 ÷ T.",
+         o(F3, why="That is the wave speed, a distance each second. The time period is how long one complete wave takes to pass a point."),
+         o(F4, why="That depends on the wave speed. The time period is how long one complete wave takes to pass a point.")])],
+     "Frequency is the number of waves passing a point each second (Hz). The time period is the time for one complete wave to pass a point (s). They are linked by f = 1 ÷ T. Wave speed is the distance a wave travels each second (m/s).",
      ["frequency", "time period", "hertz"], not_with=["S22-12", "S22-14", "S22-21"])
 
 typed("S22-14", "P3.3", 1, "What is the name of the quantity that is the time taken for one complete wave to pass a point?", "One word or a short phrase",
@@ -308,7 +310,7 @@ typed("S22-15", "P3.3", 1, "A diagram shows ripples on a pond, seen from above. 
           "waves": "Use the physics name for a line along a crest: a wavefront.",
           "trough": "The lines are drawn along the crests. Each one is a wavefront."},
       accept_if=[["wavefront"], ["wavefronts"], ["wave", "front"], ["wave", "fronts"]], reject_words=["not"],
-      not_with=["S22-12"])
+      not_with=["S22-12", "S22-19", "S22-64"])
 
 # Snapshot graphs of a wave (height against distance): read the wavelength, or the amplitude.
 SNAP = [  # where, x label, y label, unit, wavelength, amplitude, rest height, xmax, xstep, ymax, ystep
@@ -343,8 +345,8 @@ numeric("S22-17", "P3.3", 2, "The graph shows the shape of {where} at one instan
 
 # A buoy bobbing on the sea: height against time. The first crest is at T/4, so the time of a crest is never the period.
 v = []
-for T, A, m, xm, xs, ym, ys in [(4, 0.5, 2, 10, 1, 3, 0.5), (6, 1, 3, 15, 3, 5, 1), (8, 0.8, 2.5, 20, 2, 4, 0.5),
-                                (2, 0.4, 1.5, 5, 0.5, 2.5, 0.5), (5, 0.6, 2, 12.5, 2.5, 3, 0.5), (3, 0.5, 1.5, 7.5, 1.5, 2.5, 0.5)]:
+for T, A, m, xm, xs, ym, ys in [(4, 0.5, 2, 10, 1, 3, 0.5), (6, 1, 3, 20, 2, 5, 1), (8, 0.8, 2.5, 20, 2, 4, 0.5),
+                                (2, 0.4, 1.5, 5, 0.5, 2.5, 0.5), (5, 0.6, 2, 20, 2, 3, 0.5), (3, 0.5, 1.5, 8, 1, 2.5, 0.5)]:
     vv = {"T": T, "xm": xm, "xs": xs, "ym": ym, "ys": ys, "tmax": xs, "answer": T}
     sine_pts(vv, m, A, T, xm, 40)
     v.append(vv)
@@ -354,18 +356,19 @@ numeric("S22-18", "P3.3", 2, "A buoy bobs up and down as waves pass it. The grap
         graph=sine_graph(40, "time in s", "height above the sea bed in m"), tol={"abs_from_tmax": 5})
 
 v = []
-for n, d, u in [(5, 12, "cm"), (6, 10, "cm"), (4, 9, "cm"), (8, 14, "cm"), (5, 6, "m"), (11, 25, "cm")]:
-    v.append({"n": n, "d": d, "u": u, "answer": r6(d / (n - 1))})
-numeric("S22-19", "P3.3", 2, "A diagram shows {n} straight wavefronts on the sea, evenly spaced. The first wavefront is {d} {u} from the last one. What is the wavelength?", "{u}", v,
+for n, d, u in [(5, 12, "cm"), (6, 10, "cm"), (4, 9, "cm"), (8, 14, "cm"), (5, 24, "m"), (11, 25, "cm")]:
+    where = "waves on the sea" if u == "m" else "ripples in a tank"
+    v.append({"n": n, "d": d, "u": u, "where": where, "answer": r6(d / (n - 1))})
+numeric("S22-19", "P3.3", 2, "Seen from above, {where} show {n} straight wavefronts, evenly spaced. The first wavefront is {d} {u} from the last one. What is the wavelength?", "{u}", v,
         "Neighbouring wavefronts are one wavelength apart. Count the gaps, not the lines: 5 wavefronts have 4 gaps between them, so divide the distance by the number of gaps.",
-        ["wavefront", "wavelength"], wrong_from=["d/n", "d/(n+1)", "d", "d*n"], not_with=["S22-64"])
+        ["wavefront", "wavelength"], wrong_from=["d/n", "d/(n+1)", "d", "d*n"], not_with=["S22-64", "S22-15"])
 
 v = []
 for h in [1.2, 3.0, 0.8, 2.4, 5, 0.5]:
     v.append({"h": num(h), "H": h, "answer": r6(h / 2)})
 numeric("S22-20", "P3.3", 2, "A sea wave measures {h} m from the top of a crest down to the bottom of a trough. What is the amplitude of the wave?", "m", v,
         "Amplitude is measured from the rest position to the top of a crest. The rest position is halfway between crest and trough, so the amplitude is half the crest-to-trough height.",
-        ["amplitude", "crest", "trough", "rest position"], wrong_from=["H", "2*H", "H/4"], not_with=["S22-61"])
+        ["amplitude", "crest", "trough", "rest position"], wrong_from=["H", "2*H", "H/4"], not_with=["S22-61", "S22-23"])
 
 v = []
 for k in [40, 25, 2, 15]:
@@ -393,10 +396,10 @@ spot("S22-23", "P3.3", 2, "A student describes a water wave.",
       "The water rises 0.30 m above its rest position at each crest.", "So the amplitude of the wave is 0.60 m."], 3,
      [o("So the amplitude of the wave is 0.30 m.", True),
       o("So the amplitude of the wave is 0.15 m.", why="The amplitude is the full height of a crest above the rest position, 0.30 m. It is not halved."),
-      o("So the wavelength of the wave is 0.30 m.", why="The wavelength is crest to next crest along the water: 2.0 m, as line 2 says. 0.30 m is the amplitude."),
-      o("So the wavelength of the wave is 0.15 m.", why="The wavelength is crest to next crest along the water: 2.0 m. The 0.30 m height is the amplitude.")],
+      o("So the amplitude of the wave is 0.60 m above the trough.", why="0.60 m is the height of a crest above a trough: twice the amplitude. Amplitude is measured from the rest position: 0.30 m."),
+      o("So the amplitude of the wave is 2.0 m.", why="2.0 m is the wavelength, a distance along the water. Amplitude is a height above the rest position: 0.30 m.")],
      "Amplitude is measured from the rest position to a crest, so it is 0.30 m. 0.60 m would be the crest-to-trough height, which is twice the amplitude.",
-     ["amplitude", "wavelength", "rest position"], not_with=["S22-11"])
+     ["amplitude", "wavelength", "rest position"], not_with=["S22-11", "S22-20", "S22-61"])
 
 # ---------------- P3.4 waves transfer energy and information, not matter ----------------
 mcq("S22-25", "P3.4", 1, "Waves pass a duck floating on a pond. There is no wind or current. What does the duck do as the waves pass?",
@@ -409,8 +412,8 @@ mcq("S22-25", "P3.4", 1, "Waves pass a duck floating on a pond. There is no wind
 
 multi("S22-26", "P3.4", 1, "Which of these do waves transfer from one place to another? Choose all that apply.",
       [o("Energy", True), o("Information", True),
-       o("Matter", why="Waves don't carry matter. The particles of the material only vibrate about fixed positions."),
-       o("Mass", why="Waves don't carry mass along. The particles only vibrate about fixed positions."),
+       o("Matter", why="Waves don't carry matter. The particles of the material vibrate, but stay in about the same place."),
+       o("Water", why="Water waves don't carry the water along: it rises and falls in about the same place as each wave passes."),
        o("Electric charge", why="Waves don't carry charge. They transfer energy and information.")],
       "Waves transfer energy and information without transferring matter: the particles vibrate, but stay in about the same place.",
       ["energy", "information", "matter"], not_with=["S22-27"])
@@ -418,11 +421,11 @@ multi("S22-26", "P3.4", 1, "Which of these do waves transfer from one place to a
 typed("S22-27", "P3.4", 1, "Waves transfer energy and information from one place to another. What do they not transfer?", "One word",
       ["matter", "mass", "material", "materials", "particles", "the medium", "medium", "substance", "the material", "the particles", "molecules", "atoms",
        "matter particles", "matter (particles)"],
-      ["energy", "information", "sound", "light", "heat", "charge", "electricity", "nothing", "signals", "data", "vibrations", "speed", "water", "air"],
-      ["matter", "Matter.", "mass", "particles", "the material", "the medium", "matter (particles)", "they do not transfer matter", "mattter",
-       "the material it travels through", "they don't transfer any matter"],
-      ["energy", "information", "nothing", "sound", "signals"],
-      "Waves transfer energy and information without transferring matter. The particles of the material vibrate about fixed positions and pass the energy on.",
+      ["energy", "information", "energy and information", "sound", "light", "heat", "charge", "electricity", "nothing", "signals", "data", "vibrations", "speed", "air"],
+      ["matter", "Matter.", "mass", "particles", "the material", "the medium", "matter (particles)", "they do not transfer matter", "mattter", "mater",
+       "the material it travels through", "they don't transfer any matter", "they dont transfer matter, only energy", "matter, they only transfer energy"],
+      ["energy", "information", "nothing", "sound", "signals", "water", "energy and information"],
+      "Waves transfer energy and information without transferring matter. The particles of the material vibrate in about the same place and pass the energy on.",
       ["energy", "information", "matter"],
       rw={"energy": "Waves do transfer energy, as the question says. What they don't transfer is matter.",
           "information": "Waves do transfer information, as the question says. What they don't transfer is matter.",
@@ -436,31 +439,31 @@ typed("S22-27", "P3.4", 1, "Waves transfer energy and information from one place
           "data": "Data is information, which waves do transfer. What they don't transfer is matter.",
           "vibrations": "Waves pass vibrations along, but the particles stay in about the same place. What waves don't transfer is matter.",
           "speed": "That's not the answer here: waves transfer energy and information, but not matter.",
-          "water": "Water is one example. Give the general answer for all waves: matter.",
+          "energy and information": "Waves do transfer both of those, as the question says. What they don't transfer is matter.",
           "air": "Air is one example. Give the general answer for all waves: matter."},
       accept_if=[["matter"], ["material"], ["particles"], ["particle"], ["medium"], ["substance"], ["molecules"], ["atoms"]],
-      reject_words=["energy", "information"], not_with=["S22-26"])
+      not_with=["S22-26"])
 
 twotier("S22-28", "P3.4", 2, "A loudspeaker plays music in a room. A listener 5 m away hears it.",
         "Does the air next to the loudspeaker travel to the listener?",
-        [o("No", True), o("Yes", why="The air particles only vibrate about fixed positions. The sound wave carries energy across the room, not the air."),
-         o("Only some of it", why="None of the air travels across the room with the sound. Each particle vibrates about its own position.")],
+        [o("No", True), o("Yes", why="Each air particle only vibrates back and forth in about the same place. The sound wave carries energy across the room, not the air."),
+         o("Only some of it", why="None of the air travels across the room with the sound. Each particle vibrates back and forth in about the same place.")],
         "Why?",
-        [o("The air particles vibrate about fixed positions and pass the energy on.", True, sup="No"),
+        [o("Each air particle vibrates and passes the energy on.", True, sup="No"),
          o("Sound waves carry air particles to the listener's ear.", why="Waves transfer energy, not matter. The air particles stay in about the same place.", sup="Yes"),
-         o("Sound is longitudinal, so its particles move along with the wave.", why="In a longitudinal wave the particles vibrate back and forth along the direction of travel, but they don't travel with the wave.", sup="Yes"),
-         o("Some air particles are carried along and some stay behind.", why="No air is carried along. Every particle vibrates about its own position and passes the energy on.", sup="Only some of it")],
-        "A sound wave transfers energy (and information) without transferring matter. Each air particle vibrates about a fixed position and passes the vibration on to the next.",
+         o("Sound is longitudinal, so its particles travel with the energy.", why="In a longitudinal wave the particles vibrate back and forth along the direction of travel, but they don't travel with the wave.", sup="Yes"),
+         o("Some air particles are carried along and some stay behind.", why="No air is carried along. Every particle vibrates in about the same place and passes the energy on.", sup="Only some of it")],
+        "A sound wave transfers energy (and information) without transferring matter. Each air particle vibrates back and forth in about the same place and passes the vibration on to the next.",
         ["energy", "matter", "longitudinal", "vibration"], not_with=["S22-29"])
 
 spot("S22-29", "P3.4", 2, "A student explains how sound from a loudspeaker reaches her ear.",
      ["The loudspeaker cone vibrates.", "It makes the air particles next to it vibrate.", "These air particles travel across the room to my ear.",
       "So the sound wave transfers energy to my ear."], 2,
      [o("These air particles vibrate and pass the vibration on to the particles next to them.", True),
-      o("These air particles travel and pass the vibration on to the particles next to them.", why="The particles don't travel across the room. Each one vibrates about its own position."),
+      o("These air particles travel and pass the vibration on to the particles next to them.", why="The particles don't travel across the room. Each one vibrates back and forth in about the same place."),
       o("These air particles vibrate and carry the vibration across the room to my ear.", why="No particle crosses the room. Each one vibrates in about the same place and passes the vibration to its neighbours."),
       o("These air particles travel across the room and carry the energy to my ear.", why="The particles stay in about the same place. The wave carries the energy, not the air.")],
-     "Each air particle vibrates about a fixed position and passes the vibration on to its neighbours. The sound wave transfers energy to your ear; the air itself doesn't cross the room.",
+     "Each air particle vibrates back and forth in about the same place and passes the vibration on to its neighbours. The sound wave transfers energy to your ear; the air itself doesn't cross the room.",
      ["energy", "matter", "vibration"], not_with=["S22-28"])
 
 # ---------------- S22 Spot the error practice set ----------------
@@ -469,29 +472,29 @@ spot("S22-61", "P3.3", 2, "A student works out the amplitude of a sea wave.",
       "So the amplitude is 0.8 m."], 2,
      [o("So the amplitude is 0.4 m.", True),
       o("So the amplitude is 1.6 m.", why="Amplitude is less than the crest-to-trough height, not more: it is from the rest position to the crest, half of 0.8 m."),
-      o("So the wavelength is 0.4 m.", why="Wavelength is measured along the wave, from crest to next crest. A height gives the amplitude."),
-      o("So the wavelength is 1.6 m.", why="Wavelength is measured along the wave, from crest to next crest. A height gives the amplitude.")],
+      o("So the amplitude is 0.2 m.", why="That halves 0.8 m twice. The rest position is halfway between crest and trough, so halve it once: 0.4 m."),
+      o("So the amplitude is 0.8 m above the rest position.", why="The crest is only half of 0.8 m above the rest position: 0.4 m. 0.8 m is the crest-to-trough height.")],
      "The rest position is halfway between crest and trough, so the amplitude is 0.8 ÷ 2 = 0.4 m. Examiners often see the crest-to-trough height given as the amplitude.",
-     ["amplitude", "rest position", "crest", "trough"], practice=True)
+     ["amplitude", "rest position", "crest", "trough"], practice=True, not_with=["S22-20", "S22-23"])
 
 spot("S22-62", "P3.2", 1, "A student describes sound waves.",
      ["Sound is a longitudinal wave.", "Its vibrations are at right angles to the direction the wave travels.",
       "It has compressions and rarefactions.", "Light, unlike sound, is a transverse wave."], 1,
      [o("Its vibrations are parallel to the direction the wave travels.", True),
-      o("Its particles vibrate up and down as it passes.", why="In sound the air particles vibrate back and forth along the direction of travel, not up and down."),
-      o("Its particles move along with the wave, away from the source.", why="The particles only vibrate about fixed positions. The wave carries energy, not the air."),
-      o("Its particles vibrate parallel to their own motion.", why="Compare the vibrations with the direction the wave travels, not with 'their motion'. Examiners don't credit that vague wording.")],
+      o("Its vibrations run parallel to the wavefronts of the sound wave.", why="In sound the vibrations are along the direction the wave travels, which is at right angles to the wavefronts, not parallel to them."),
+      o("Its vibrations carry the air particles along with the wave.", why="The air particles vibrate back and forth in about the same place. The wave carries energy, not the air."),
+      o("Its particles vibrate up and down as the sound wave passes by.", why="In sound the air particles vibrate back and forth along the direction of travel, not up and down.")],
      "In a longitudinal wave such as sound, the particles vibrate parallel to the direction of travel, making compressions and rarefactions. At right angles describes a transverse wave.",
-     ["longitudinal", "transverse", "compression", "rarefaction"], practice=True)
+     ["longitudinal", "transverse", "compression", "rarefaction"], practice=True, not_with=["S22-04", "S22-05", "S22-07"])
 
-spot("S22-63", "P3.4", 1, "A student watches a floating ball as waves travel across the sea towards a beach.",
-     ["A wave travels across the sea towards the beach.", "The floating ball bobs up and down as the wave passes.",
-      "The ball stays in about the same place.", "So the wave carries the water to the beach."], 3,
-     [o("So the wave carries energy to the beach.", True),
-      o("So the wave carries the ball to the beach.", why="Line 3 says the ball stays in about the same place. The wave carries energy, not the ball or the water."),
-      o("So the wave carries water and energy to the beach.", why="The water bobs up and down in about the same place, like the ball. Only the energy is carried to the beach."),
-      o("So the wave carries nothing to the beach.", why="The wave does carry something: energy (enough to move sand and pebbles).")],
-     "Waves transfer energy without transferring matter. The ball and the water bob up and down in about the same place while the energy travels to the beach.",
+spot("S22-63", "P3.4", 1, "A student watches a floating ball far out at sea as waves pass.",
+     ["A wave travels across the open sea.", "The floating ball bobs up and down as the wave passes.",
+      "The ball stays in about the same place.", "So the wave carries the water across the sea."], 3,
+     [o("So the wave carries energy across the sea.", True),
+      o("So the wave carries the ball across the sea.", why="Line 3 says the ball stays in about the same place. The wave carries energy, not the ball."),
+      o("So the wave carries energy and water across the sea.", why="The water bobs up and down in about the same place, like the ball. Only the energy travels across the sea."),
+      o("So the wave carries the ball and water across the sea.", why="Line 3 says the ball stays in about the same place, and so does the water around it. The wave carries energy, not matter.")],
+     "Waves transfer energy without transferring matter. The ball and the water bob up and down in about the same place while the energy travels on across the sea.",
      ["energy", "matter"], practice=True)
 
 spot("S22-64", "P3.3", 2, "A diagram shows straight wavefronts on a pond. A student works out the wavelength.",
@@ -558,20 +561,16 @@ numeric("S23-03", "P3.5", 2, "{ctx} travel at {vs} m/s. Their wavelength is {ls}
         ["frequency", "wave speed", "wavelength", "rearranging"], wrong_from=["l/v", "v*l", "v/l", "v/Lm", "Lm/v", "v*Lm"])
 split("S23-03", lambda v: v["band"], notes=("metres", "wavelength in cm", "cm, answer in kHz"))
 
-FWHY = {"It halves": "Halving would need the frequency to double.",
-        "It doubles": "With the speed fixed, a higher frequency means a shorter wavelength, not a longer one.",
-        "It stays the same": "v = f × λ and v stays the same, so if f changes, λ must change the other way.",
-        "It is divided by 4": "Dividing by 4 would need the frequency to be multiplied by 4.",
-        "It is multiplied by 4": "Multiplying by 4 would need the frequency to be divided by 4.",
-        "It is multiplied by 3": "With the speed fixed, a higher frequency means a shorter wavelength, not a longer one.",
-        "It is multiplied by 9": "f × λ must stay the same, so λ changes by the same factor as f, the other way: it is divided by 3.",
-        "It is divided by 3": "Dividing by 3 would need the frequency to be multiplied by 3."}
-v = []
-for chg, k, a, b, c in [("doubled", "It halves", "It doubles", "It stays the same", "It is divided by 4"),
-                        ("halved", "It doubles", "It halves", "It stays the same", "It is multiplied by 4"),
-                        ("made 3 times bigger", "It is divided by 3", "It is multiplied by 3", "It stays the same", "It is multiplied by 9"),
-                        ("made 4 times bigger", "It is divided by 4", "It is multiplied by 4", "It stays the same", "It halves")]:
-    v.append({"chg": chg, "k": k, "a": a, "b": b, "c": c, "aw": FWHY[a], "bw": FWHY[b], "cw": FWHY[c]})
+v = []   # 2 x 2 grid: right or wrong way x same factor or its square, so no option is the odd one out
+for chg, k, up in [("doubled", 2, True), ("halved", 2, False), ("made 3 times bigger", 3, True), ("made 4 times bigger", 4, True)]:
+    smaller, bigger = "It is divided by %s", "It is multiplied by %s"
+    key, same = (smaller, bigger) if up else (bigger, smaller)
+    k2 = k * k
+    way = "a higher frequency means a shorter wavelength, not a longer one" if up else "a lower frequency means a longer wavelength, not a shorter one"
+    v.append({"chg": chg, "k": key % str(k), "a": same % str(k), "b": key % str(k2), "c": same % str(k2),
+              "aw": "With the speed fixed, %s." % way,
+              "bw": "f × λ must stay the same, so λ changes by the same factor as f, not by its square: %s." % (key % str(k)).replace("It is", "it is"),
+              "cw": "Two slips: λ changes the opposite way to f, and by the same factor, not its square. %s." % (key % str(k))})
 mcq("S23-04", "P3.5", 2, "Waves travel along a rope at a steady speed. The frequency of the waves is {chg}, and the speed stays the same. What happens to the wavelength?",
     [o("{k}", True), o("{a}", why="{aw}"), o("{b}", why="{bw}"), o("{c}", why="{cw}")],
     "v = f × λ. If v stays the same, f × λ stays the same, so the wavelength changes by the same factor as the frequency, the other way: double the frequency, half the wavelength.",
@@ -583,12 +582,12 @@ twotier("S23-05", "P3.5", 3, "Light passes from air into a glass block. It slows
          o("It increases", why="λ = v ÷ f. The speed falls and the frequency stays the same, so the wavelength falls."),
          o("It stays the same", why="λ = v ÷ f. The speed changes and the frequency doesn't, so the wavelength must change.")],
         "Why?",
-        [o("v = f × λ: v falls and f is fixed, so λ falls.", True, sup="It decreases"),
-         o("Glass is denser than air, so the light is squashed.", why="'Denser' on its own doesn't explain it, and examiners report answers like this scoring nothing. The reason is v = f × λ: the speed falls and f is fixed, so λ falls.", sup="It decreases"),
-         o("v = f × λ: v falls, so f falls and λ is fixed.", why="The frequency is set by the source and doesn't change at the boundary, as the question says.", sup="It stays the same"),
-         o("The light loses energy in the glass, so λ grows.", why="The wavelength depends on the speed and the frequency: λ = v ÷ f. The speed falls, so λ falls.", sup="It increases")],
+        [o("λ = v ÷ f, and v falls while f stays the same.", True, sup="It decreases"),
+         o("Glass is denser, so the light waves are squashed.", why="'Denser' on its own doesn't explain it, and examiners report answers like this scoring nothing. The reason is λ = v ÷ f: the speed falls and f stays the same, so λ falls.", sup="It decreases"),
+         o("λ = v ÷ f, but f stays the same, so λ does too.", why="λ = v ÷ f depends on v as well as f. f stays the same, but v falls, so λ falls.", sup="It stays the same"),
+         o("λ = f ÷ v, so a slower wave has a longer λ.", why="That turns λ = v ÷ f upside down. From v = f × λ, λ = v ÷ f: a slower wave with the same f has a shorter λ.", sup="It increases")],
         "When a wave crosses into a new material its frequency stays the same. v = f × λ, so if the speed falls, the wavelength falls in proportion.",
-        ["wavelength", "wave speed", "frequency"], not_with=["S23-64"])
+        ["wavelength", "wave speed", "frequency"], not_with=["S23-64", "S23-23"])
 
 spot("S23-06", "P3.5", 2, "A wave on a wire has a frequency of 2.5 kHz and a wavelength of 0.12 m. A student works out its speed.",
      ["f = 2.5 kHz", "v = f × λ", "= 2.5 × 0.12", "= 0.30 m/s"], 2,
@@ -602,9 +601,9 @@ spot("S23-06", "P3.5", 2, "A wave on a wire has a frequency of 2.5 kHz and a wav
 spot("S23-07", "P3.5", 2, "A water wave travels at 1.8 m/s with a frequency of 0.6 Hz. A student works out the wavelength.",
      ["λ = f ÷ v", "= 0.6 ÷ 1.8", "= 0.33 m"], 0,
      [o("λ = v ÷ f", True),
-      o("λ = v × f", why="v = f × λ, so λ = v ÷ f, not v × f. If unsure, substitute first: 1.8 = 0.6 × λ."),
-      o("v = f ÷ λ", why="v = f × λ, not f ÷ λ, and this line has to give the wavelength: λ = v ÷ f."),
-      o("f = λ ÷ v", why="That turns f = v ÷ λ upside down, and this line has to give the wavelength: λ = v ÷ f.")],
+      o("λ = v × f", why="v = f × λ, so divide both sides by f: λ = v ÷ f, not v × f. If unsure, substitute first: 1.8 = 0.6 × λ."),
+      o("λ = 1 ÷ f", why="That mixes up the wavelength with the time period, T = 1 ÷ f. From v = f × λ, divide both sides by f: λ = v ÷ f."),
+      o("λ = 1 ÷ (v × f)", why="That mixes in T = 1 ÷ f. From v = f × λ, divide both sides by f: λ = v ÷ f. If unsure, substitute first: 1.8 = 0.6 × λ.")],
      "Rearranging v = f × λ gives λ = v ÷ f = 1.8 ÷ 0.6 = 3.0 m. Examiners advise substituting before rearranging if you find rearranging hard.",
      ["wavelength", "rearranging"], carried=[1, 2])
 
@@ -663,28 +662,28 @@ twotier("S23-13", "P3.6", 2, "Wave A has a frequency of 5 Hz. Wave B has a frequ
          o("Wave B", why="T = 1 ÷ f. B: 1 ÷ 10 = 0.1 s. A: 1 ÷ 5 = 0.2 s, which is longer."),
          o("They have the same time period", why="T = 1 ÷ f, and the frequencies are different, so the periods are different: A 0.2 s, B 0.1 s.")],
         "Why?",
-        [o("T = 1 ÷ f, so a lower f gives a longer T.", True, sup="Wave A"),
-         o("Its waves are further apart, so they take longer to arrive.", why="The wavelengths aren't given. The period follows from the frequency alone: T = 1 ÷ f.", sup="Wave A"),
-         o("It has the higher frequency, so it vibrates for longer.", why="A higher frequency means more waves each second, so each one is shorter: T = 1 ÷ f.", sup="Wave B"),
-         o("The time period depends only on the wave speed.", why="The time period depends only on the frequency: T = 1 ÷ f.", sup="They have the same time period")],
+        [o("Wave A has the lower frequency, and T = 1 ÷ f.", True, sup="Wave A"),
+         o("Wave A has the lower frequency, so it travels more slowly.", why="The speed isn't what sets the period. The period follows from the frequency alone: T = 1 ÷ f.", sup="Wave A"),
+         o("Wave B has the higher frequency, so it vibrates for longer.", why="A higher frequency means more waves each second, so each one takes less time: T = 1 ÷ f gives 0.1 s for B.", sup="Wave B"),
+         o("Both waves travel at the same speed, and v = f × λ.", why="The speeds aren't given, and they don't matter here. The period depends only on the frequency: T = 1 ÷ f.", sup="They have the same time period")],
         "T = 1 ÷ f. A: 1 ÷ 5 = 0.2 s. B: 1 ÷ 10 = 0.1 s. The lower the frequency, the longer each wave takes.",
         ["time period", "frequency"])
 
 spot("S23-14", "P3.6", 2, "A wave has a time period of 4 ms. A student works out its frequency.",
      ["T = 4 ms", "= 0.4 s", "f = 1 ÷ T", "= 1 ÷ 0.4", "= 2.5 Hz"], 1,
      [o("= 0.004 s", True),
-      o("= 0.04 s", why="1 ms = 0.001 s, so 4 ms = 4 × 0.001 = 0.004 s."),
+      o("= 0.04 s", why="That divides by 100. Milli means a thousandth, so divide by 1000: 4 ms = 0.004 s."),
       o("= 4000 s", why="A millisecond is a thousandth of a second, so divide by 1000: 4 ms = 0.004 s."),
-      o("= 0.0004 s", why="1 ms = 0.001 s, so 4 ms = 4 × 0.001 = 0.004 s.")],
+      o("= 0.0004 s", why="That divides by 10 000. Milli means a thousandth, so divide by 1000: 4 ms = 0.004 s.")],
      "1 ms = 0.001 s, so 4 ms = 0.004 s and f = 1 ÷ 0.004 = 250 Hz. Examiners report power-of-ten errors with the milli prefix.",
      ["frequency", "time period", "millisecond"], carried=[3, 4])
 
 spot("S23-15", "P3.6", 2, "A float bobs up and down 15 times in 6 s as waves pass. A student works out the frequency and time period.",
-     ["Frequency = 6 ÷ 15", "= 0.4 Hz", "T = 1 ÷ f", "= 1 ÷ 0.4", "= 2.5 s"], 0,
-     [o("Frequency = 15 ÷ 6", True),
-      o("Frequency = 15 × 6", why="Frequency is the number of waves each second: 15 waves ÷ 6 s, not ×."),
-      o("Period = 15 ÷ 6", why="15 ÷ 6 = 2.5 is the number of waves each second: that is the frequency, not the period."),
-      o("Period = 15 × 6", why="15 × 6 = 90 has no meaning here. Frequency = 15 ÷ 6 = 2.5 Hz, then T = 1 ÷ f = 0.4 s.")],
+     ["f = 6 ÷ 15", "= 0.4 Hz", "T = 1 ÷ f", "= 1 ÷ 0.4", "= 2.5 s"], 0,
+     [o("f = 15 ÷ 6", True),
+      o("f = 15 × 6", why="Frequency is the number of waves each second: 15 waves ÷ 6 s, not ×."),
+      o("T = 15 ÷ 6", why="15 ÷ 6 = 2.5 is the number of waves each second: that is the frequency, not the period."),
+      o("T = 15 × 6", why="15 × 6 = 90 has no meaning here. f = 15 ÷ 6 = 2.5 Hz, then T = 1 ÷ f = 0.4 s.")],
      "Frequency = number of waves ÷ time = 15 ÷ 6 = 2.5 Hz. Then T = 1 ÷ f = 0.4 s: each bob takes 0.4 s.",
      ["frequency", "time period"], carried=[1, 3, 4], not_with=["S23-11"])
 
@@ -720,7 +719,7 @@ for what, F_m, F_e in [("orange light", 5.0, 14), ("violet light", 7.5, 14), ("g
 for vv in v:
     w = vv["what"][0].upper() + vv["what"][1:] + (" have" if vv["what"].endswith("s") else " has")
     if vv["band"] < 2:
-        vv["q"] = "%s a wavelength of %s. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency." % (w, vv["ls"])
+        vv["q"] = "%s a wavelength of %s%s. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency." % (w, vv["ls"], " (1 nm = 10⁻⁹ m)" if vv["band"] == 1 else "")
         vv["u"] = "Hz"
     else:
         vv["q"] = "%s a frequency of %s Hz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength in nm (1 nm = 10⁻⁹ m)." % (w, vv["fs"])
@@ -729,11 +728,11 @@ numeric("S23-17", "P3.7", 2, "{q}", "{u}", v,
         "Use v = f × λ with v = 3.0 × 10⁸ m/s. f = v ÷ λ with λ in metres (1 nm = 10⁻⁹ m), or λ = v ÷ f, giving metres; divide by 10⁻⁹ for nm. Check the power of ten: visible light is about 10¹⁴ Hz.",
         ["frequency", "wavelength", "electromagnetic wave", "standard form"],
         wrong_from=["L/300000000", "300000000*L", "300000000/x", "300000000/(x*0.000001)", "300000000/(x*0.001)", "300000000/F", "F/300000000", "300000000/F*1000000"])
-split("S23-17", lambda v: v["band"], notes=("wavelength in m", "wavelength in nm", "answer in nm"), levels=(2, 2, 3))
+split("S23-17", lambda v: v["band"], notes=("wavelength in m", "wavelength in nm", "answer in nm"), levels=(1, 2, 3))
 
 v = []
 for band, sp, f, fu in [(0, 340, 170, "Hz"), (0, 340, 680, "Hz"), (0, 330, 110, "Hz"), (0, 340, 85, "Hz"), (0, 330, 1320, "Hz"), (0, 340, 500, "Hz"),
-                        (1, 340, 1.7, "kHz"), (1, 330, 3.3, "kHz"), (1, 340, 2, "kHz"), (1, 330, 1.5, "kHz"), (1, 340, 4, "kHz"), (1, 330, 2.2, "kHz"),
+                        (1, 340, 1.7, "kHz"), (1, 330, 3.3, "kHz"), (1, 340, 2, "kHz"), (1, 330, 1.5, "kHz"), (1, 340, 3.4, "kHz"), (1, 330, 2.2, "kHz"),
                         (2, 340, 8.5, "kHz"), (2, 330, 5.5, "kHz"), (2, 340, 6.8, "kHz"), (2, 330, 11, "kHz"), (2, 340, 17, "kHz"), (2, 330, 2.75, "kHz")]:
     F = f * (1000 if fu == "kHz" else 1)
     cm = band == 2
@@ -759,26 +758,31 @@ numeric("S23-19", "P3.7", 2, "{q}", "{u}", v,
         ["echo", "speed of sound", "reflection"], wrong_from=["v*t", "v/t", "2*v*t", "d/v", "v/d", "d*v", "v*t/2", "v*t/1000"])
 split("S23-19", lambda v: v["band"], notes=("distance to a cliff", "time for an echo", "sonar time in ms"), levels=(2, 2, 3))
 
-cols("S23-20", "P3.7", 1, "A student sees a firework explode and hears the bang about 2 s later. Choose one answer in each column.",
+cols("S23-20", "P3.7", 2, "A student sees a firework explode and hears the bang 2.0 s later. Choose one answer in each column.",
      [("The speed of light in air is about", [
          o("3 × 10⁸ m/s", True),
          o("340 m/s", why="340 m/s is the speed of sound in air. Light is almost a million times faster: about 3 × 10⁸ m/s."),
-         o("3 × 10⁴ m/s", why="Light travels much faster than that: about 3 × 10⁸ m/s, the speed of all electromagnetic waves."),
+         o("1.5 × 10³ m/s", why="1.5 × 10³ m/s (1500 m/s) is about the speed of sound in water. Light travels far faster: about 3 × 10⁸ m/s, the speed of all electromagnetic waves."),
          o("34 m/s", why="That is about the speed of a fast car. Light travels at about 3 × 10⁸ m/s.")]),
       ("The speed of sound in air is about", [
          o("340 m/s", True),
          o("3 × 10⁸ m/s", why="That is the speed of light. If sound were that fast, the bang would arrive with the flash."),
-         o("3 × 10⁴ m/s", why="Sound in air is much slower than that: about 340 m/s. At 3 × 10⁴ m/s the delay would be tiny."),
-         o("34 m/s", why="Sound is about ten times faster than that: about 340 m/s.")])],
-     "Light (an electromagnetic wave) travels at about 3 × 10⁸ m/s; sound in air at about 340 m/s. The light from the firework arrives almost at once and the sound arrives later, so the flash is seen before the bang is heard.",
+         o("1.5 × 10³ m/s", why="1.5 × 10³ m/s (1500 m/s) is about the speed of sound in water. In air, sound is slower: about 340 m/s."),
+         o("34 m/s", why="Sound is about ten times faster than that: about 340 m/s.")]),
+      ("So the firework is about", [
+         o("680 m away", True),
+         o("170 m away", why="That is 340 ÷ 2. Distance = speed × time: 340 × 2.0 = 680 m."),
+         o("340 m away", why="That halves 340 × 2.0 as if it were an echo. The bang travels one way only: 340 × 2.0 = 680 m."),
+         o("6 × 10⁸ m away", why="That uses the speed of light. The 2.0 s delay is the time the sound takes: 340 × 2.0 = 680 m.")])],
+     "Light (an electromagnetic wave) travels at about 3 × 10⁸ m/s, so the flash arrives almost at once. Sound in air travels at about 340 m/s, so the bang takes 2.0 s: distance = 340 × 2.0 = 680 m.",
      ["speed of light", "speed of sound"])
 
 v = []
-for f, fu in [(200, "kHz"), (500, "kHz"), (400, "kHz"), (1, "MHz"), (2, "MHz"), (250, "kHz")]:
+for f, fu in [(200, "kHz"), (250, "kHz"), (625, "kHz"), (800, "kHz"), (1, "MHz"), (1.25, "MHz")]:
     F = f * (1e6 if fu == "MHz" else 1e3)
     v.append({"f": f, "fu": fu, "F": F, "answer": r6(1 / F)})
 numeric("S23-22", "P3.7", 3, "A radio station broadcasts at a frequency of {f} {fu}. Calculate the time period of its radio waves.", "s", v,
-        "T = 1 ÷ f, with f in Hz: 1 kHz = 1000 Hz and 1 MHz = 1 000 000 Hz. For 500 kHz, T = 1 ÷ 500 000 = 2 × 10⁻⁶ s. A tiny time is right for radio waves.",
+        "T = 1 ÷ f, with f in Hz: 1 kHz = 1000 Hz and 1 MHz = 1 000 000 Hz. For 200 kHz, T = 1 ÷ 200 000 = 5 × 10⁻⁶ s. A tiny time is right for radio waves.",
         ["time period", "frequency", "megahertz", "standard form"], wrong_from=["1/f", "F", "1/(f*1000)", "1/(f*1000000)", "f*1000000", "300000000/F"])
 
 twotier("S23-23", "P3.7", 3, "A sound wave passes from air into water. Its speed rises from 340 m/s to 1500 m/s. Its frequency stays the same.",
@@ -787,12 +791,12 @@ twotier("S23-23", "P3.7", 3, "A sound wave passes from air into water. Its speed
          o("It decreases", why="λ = v ÷ f. The speed rises and the frequency stays the same, so the wavelength rises."),
          o("It stays the same", why="λ = v ÷ f. The speed changes and the frequency doesn't, so the wavelength must change.")],
         "Why?",
-        [o("v = f × λ: v rises and f is fixed, so λ rises.", True, sup="It increases"),
+        [o("λ = v ÷ f: v gets bigger while f is unchanged.", True, sup="It increases"),
+         o("f is set by the source, so λ = v ÷ f stays the same.", why="f is set by the source, but v isn't: it rises in water. λ = v ÷ f, so λ rises too.", sup="It stays the same"),
          o("Water is denser, so the waves are squashed together.", why="Sound travels faster in water than in air. With f fixed, λ = v ÷ f gets bigger.", sup="It decreases"),
-         o("v = f × λ: v rises, so f rises and λ is fixed.", why="The frequency is set by the source and stays the same, as the question says.", sup="It stays the same"),
-         o("The sound loses energy in the water, so λ shrinks.", why="The wavelength depends on the speed and the frequency: λ = v ÷ f. The speed rises, so λ rises.", sup="It decreases")],
+         o("λ = f ÷ v, so a faster wave has a shorter λ.", why="That turns λ = v ÷ f upside down. From v = f × λ, λ = v ÷ f: a faster wave with the same f has a longer λ.", sup="It decreases")],
         "When a wave crosses into a new material its frequency stays the same. λ = v ÷ f, so a faster wave has a longer wavelength: in water, 1500 ÷ 340 ≈ 4.4 times longer.",
-        ["wavelength", "wave speed", "frequency", "sound"])
+        ["wavelength", "wave speed", "frequency", "sound"], not_with=["S23-05"])
 
 v = []
 for sp, fk, F in [(340, "2", 2000), (330, "1.5", 1500), (340, "0.5", 500)]:
@@ -801,17 +805,17 @@ mcq("S23-24", "P3.7", 1, "A sound wave in air has a frequency of {fk} kHz. The s
     [o("{v} ÷ {F}", True),
      o("{F} ÷ {v}", why="That is f ÷ v, upside down. v = f × λ, so λ = v ÷ f."),
      o("{v} ÷ {Fk}", why="The frequency must be in Hz: {fk} kHz = {F} Hz."),
-     o("{v} × {F}", why="v = f × λ, so λ = v ÷ f, not v × f.")],
+     o("{Fk} ÷ {v}", why="Two slips: that is f ÷ v, upside down, and the frequency must be in Hz: {fk} kHz = {F} Hz.")],
     "λ = v ÷ f, with the frequency in Hz (kHz × 1000) and the speed in m/s, giving the wavelength in metres.",
     ["wavelength", "frequency", "sound", "rearranging"], variants=v, not_with=["S23-63"])
 
-spot("S23-25", "P3.7", 2, "A radio station broadcasts at 75 MHz. A student works out the wavelength. Electromagnetic waves travel at 3.0 × 10⁸ m/s.",
-     ["f = 75 × 10³", "= 75 000 Hz", "λ = v ÷ f", "= (3.0 × 10⁸) ÷ 75 000", "= 4000 m"], 0,
-     [o("f = 75 × 10⁶", True),
-      o("f = 75 ÷ 10⁶", why="Mega means a million times bigger, so multiply: 75 MHz = 75 × 10⁶ Hz."),
-      o("f = 75 × 10⁹", why="10⁹ is giga. Mega is 10⁶: 75 MHz = 75 × 10⁶ Hz."),
-      o("f = 75 ÷ 10⁹", why="Mega means multiply by 10⁶: 75 MHz = 75 × 10⁶ Hz.")],
-     "1 MHz = 10⁶ Hz, so 75 MHz = 7.5 × 10⁷ Hz and λ = (3.0 × 10⁸) ÷ (7.5 × 10⁷) = 4.0 m. Examiners report MHz conversion as the most common lost mark.",
+spot("S23-25", "P3.7", 2, "A radio station broadcasts at 100 MHz. A student works out the wavelength. Electromagnetic waves travel at 3.0 × 10⁸ m/s.",
+     ["f = 100 × 10³", "= 100 000 Hz", "λ = v ÷ f", "= (3.0 × 10⁸) ÷ 100 000", "= 3000 m"], 0,
+     [o("f = 100 × 10⁶", True),
+      o("f = 100 ÷ 10⁶", why="Mega means a million times bigger, so multiply: 100 MHz = 100 × 10⁶ Hz."),
+      o("f = 100 × 10⁹", why="10⁹ is giga. Mega is 10⁶: 100 MHz = 100 × 10⁶ Hz."),
+      o("f = 100 ÷ 10⁹", why="Mega means multiply by 10⁶: 100 MHz = 100 × 10⁶ Hz.")],
+     "1 MHz = 10⁶ Hz, so 100 MHz = 1.0 × 10⁸ Hz and λ = (3.0 × 10⁸) ÷ (1.0 × 10⁸) = 3.0 m. Examiners report MHz conversion as the most common lost mark.",
      ["wavelength", "megahertz", "frequency"], carried=[1, 3, 4])
 
 spot("S23-26", "P3.7", 2, "A student claps in front of a cliff and hears the echo 1.2 s later. The speed of sound in air is 340 m/s. She works out the distance to the cliff.",
@@ -830,7 +834,7 @@ spot("S23-27", "P3.7", 3, "Light has a wavelength of 6.0 × 10⁻⁷ m. Its spee
       o("= 2.0 × 10¹⁴ Hz", why="6.0 ÷ 3.0 = 2.0 is upside down. The line above divides 3.0 by 6.0, which gives 0.5."),
       o("= 2.0 × 10⁻¹⁵ Hz", why="That is λ ÷ v, upside down. f = v ÷ λ = 5.0 × 10¹⁴ Hz.")],
      "(3.0 × 10⁸) ÷ (6.0 × 10⁻⁷) = 0.5 × 10¹⁵ = 5.0 × 10¹⁴ Hz. Put standard form into the calculator with the ×10ˣ key, and check the size: visible light is about 10¹⁴ Hz, not 5 Hz.",
-     ["frequency", "standard form", "electromagnetic wave"])
+     ["frequency", "standard form", "electromagnetic wave"], not_with=["S23-17"])
 
 # ---------------- S23 Spot the error practice set ----------------
 spot("S23-61", "P3.5", 2, "Ripples in a tank have a frequency of 6 Hz and a wavelength of 4 cm. A student works out their speed in m/s.",
@@ -838,7 +842,7 @@ spot("S23-61", "P3.5", 2, "Ripples in a tank have a frequency of 6 Hz and a wave
      [o("= 6 × 0.04", True),
       o("= 6 × 400", why="To go from cm to m, divide by 100: 4 cm = 0.04 m."),
       o("= 6 × 0.004", why="That divides by 1000, which is for mm. 4 cm = 4 ÷ 100 = 0.04 m."),
-      o("= 6 × 40", why="To go from cm to m, divide by 100: 4 cm = 0.04 m.")],
+      o("= 6 × 40", why="That multiplies 4 by 10. To go from cm to m, divide by 100: 4 cm = 0.04 m.")],
      "There are 100 cm in a metre, so 4 cm = 0.04 m and v = 6 × 0.04 = 0.24 m/s. Ripples moving at 2.4 m/s would be fast for a tank.",
      ["wave speed", "wavelength", "units"], carried=[2], practice=True)
 
@@ -858,13 +862,14 @@ spot("S23-63", "P3.7", 2, "A sound in air has a frequency of 1.7 kHz. The speed 
       o("= 340 ÷ 17 000", why="1 kHz = 1000 Hz, so 1.7 kHz = 1700 Hz, not 17 000 Hz."),
       o("= 17 000 ÷ 340", why="Two slips: 1.7 kHz = 1700 Hz, and λ = v ÷ f, not f ÷ v.")],
      "1.7 kHz = 1700 Hz, so λ = 340 ÷ 1700 = 0.20 m. A sound wavelength of 200 m should look wrong.",
-     ["wavelength", "kilohertz", "sound"], carried=[2], practice=True)
+     ["wavelength", "kilohertz", "sound"], carried=[2], practice=True, not_with=["S23-18", "S23-24"])
 
 spot("S23-64", "P3.5", 2, "A student explains what happens to light as it enters a glass block.",
-     ["Light travels from air into glass.", "Its speed falls.", "Its frequency stays the same.", "So its wavelength increases."], 3,
-     [o("So its wavelength decreases.", True),
-      o("So its wavelength stays the same.", why="v = f × λ. With v falling and f fixed, λ must fall too."),
-      o("So its frequency decreases.", why="Line 3 says the frequency stays the same, which is right. It is the wavelength that falls."),
-      o("So its frequency increases.", why="The frequency stays the same at the boundary. It is the wavelength that falls.")],
-     "v = f × λ. The frequency stays the same, so when the speed falls the wavelength falls in proportion.",
-     ["wavelength", "wave speed", "frequency"], practice=True)
+     ["Light travels from air into glass.", "Its speed falls.", "Its frequency stays the same.",
+      "So its wavelength increases and its time period stays the same."], 3,
+     [o("So its wavelength decreases and its time period stays the same.", True),
+      o("So its wavelength decreases and its time period decreases.", why="The wavelength part is right. But T = 1 ÷ f and the frequency stays the same, so the time period stays the same too."),
+      o("So its wavelength stays the same and its time period stays the same.", why="The time period part is right, but v = f × λ: with v falling and f fixed, λ must fall too."),
+      o("So its wavelength stays the same and its time period decreases.", why="Both parts are wrong: λ = v ÷ f falls as v falls, and T = 1 ÷ f stays the same because f does.")],
+     "v = f × λ. The frequency stays the same, so when the speed falls the wavelength falls in proportion. T = 1 ÷ f, so the time period stays the same as well.",
+     ["wavelength", "wave speed", "frequency", "time period"], practice=True)

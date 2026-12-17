@@ -22,15 +22,16 @@
    "Amplitude: the greatest distance a point moves from its rest position, from the middle line to a crest. Crest to trough is twice the amplitude.",
    "Wavelength: the distance from a point on one wave to the same point on the next wave, such as crest to next crest. Neighbouring wavefronts are one wavelength apart.",
    "Frequency: the number of waves passing a point each second, in hertz (Hz). 40 kHz means 40 000 waves each second.",
-   "Time period: the time for one complete wave to pass a point, in seconds. Wavefront: a line joining points on a wave that are in step, such as a line along one crest."
+   "Time period: the time for one complete wave to pass a point, in seconds.",
+   "Wavefront: a line joining points on a wave that are in step, such as a line along one crest."
   ],
   "ex": {
-   "q": "A sea wave measures 1.2 m from the top of a crest to the bottom of a trough, and its crests are 8.0 m apart. Find the amplitude and the wavelength.",
+   "q": "A sea wave measures 1.2 m from the top of a crest to the bottom of a trough, and its crests are 20 m apart. Find the amplitude and the wavelength.",
    "steps": [
     "amplitude = 1.2 ÷ 2",
     " = 0.60 m",
     "wavelength = distance from crest to next crest",
-    " = 8.0 m"
+    " = 20 m"
    ]
   },
   "wrong": "Measuring the amplitude from crest to trough, which gives twice the real value.",
@@ -51,12 +52,12 @@
     "so energy and information reach the listener, but the air does not"
    ]
   },
-  "wrong": "Saying that the particles (the air, the water) travel along with the wave.",
-  "right": "Waves transfer energy and information, not matter: the particles only vibrate about fixed positions."
+  "wrong": "Asked what all waves do, giving properties of electromagnetic waves only (for example, travelling through a vacuum).",
+  "right": "All waves, including sound and water waves, transfer energy and information without transferring matter."
  },
  "P3.5": {
   "key": [
-   "Wave speed = frequency × wavelength (v = f × λ), with v in m/s, f in Hz and λ in m. It is on the equation sheet.",
+   "Wave speed = frequency × wavelength (v = f × λ), with v in m/s, f in Hz and λ in m. Learn this equation well enough to write it down and use it: papers can ask you to state it.",
    "Rearranged: λ = v ÷ f and f = v ÷ λ. If rearranging is hard, substitute the numbers first, then solve.",
    "Change units before you substitute: kHz × 1000, MHz × 1 000 000, GHz × 1 000 000 000 for Hz; cm ÷ 100 and mm ÷ 1000 for m.",
    "At a fixed speed, a higher frequency means a shorter wavelength. When a wave enters a new material its frequency stays the same, so if it slows down its wavelength gets shorter."
@@ -81,7 +82,7 @@
    "Frequency = 1 ÷ time period (f = 1 / T), with f in Hz and T in s. Rearranged: T = 1 ÷ f.",
    "Change ms to s (÷ 1000) and µs to s (÷ 1 000 000) before you substitute.",
    "On a graph against time, the time period is crest to next crest. Measure across several waves and divide for a better value.",
-   "If a float bobs 15 times in 6 s, the frequency is 15 ÷ 6 = 2.5 Hz and the time period is 6 ÷ 15 = 0.4 s."
+   "If a float bobs 15 times in 6 s, the frequency is 15 ÷ 6 = 2.5 Hz and the time period is 6 ÷ 15 = 0.40 s."
   ],
   "ex": {
    "q": "A wave has a time period of 4.0 ms. Calculate its frequency.",
@@ -100,20 +101,20 @@
   "key": [
    "Use v = f × λ and f = 1 / T for sound and for electromagnetic waves.",
    "All electromagnetic waves travel at 3.0 × 10⁸ m/s in a vacuum (and almost as fast in air). Sound in air travels at about 340 m/s, much slower: a flash is seen before the bang is heard.",
-   "Radio frequencies are often in MHz (× 10⁶) and microwaves in GHz (× 10⁹). Visible light has wavelengths of about 400-700 nm (1 nm = 10⁻⁹ m) and frequencies of about 10¹⁴ Hz.",
+   "Radio frequencies are often in MHz (× 10⁶) and microwaves in GHz (× 10⁹). Visible light has wavelengths of about 400-700 nm (1 nm = 10⁻⁹ m) and frequencies of about 4.0 × 10¹⁴ to 7.5 × 10¹⁴ Hz.",
    "An echo travels to the surface and back, so distance to the surface = speed × time ÷ 2."
   ],
   "ex": {
-   "q": "A radio station broadcasts at 75 MHz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength.",
+   "q": "A radio station broadcasts at 100 MHz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength.",
    "steps": [
-    "f = 75 × 10⁶",
-    " = 7.5 × 10⁷ Hz",
+    "f = 100 × 10⁶",
+    " = 1.0 × 10⁸ Hz",
     "λ = v ÷ f",
-    " = (3.0 × 10⁸) ÷ (7.5 × 10⁷)",
-    " = 4.0 m"
+    " = (3.0 × 10⁸) ÷ (1.0 × 10⁸)",
+    " = 3.0 m"
    ]
   },
   "wrong": "Not converting MHz to Hz, or making a power-of-ten error when dividing numbers in standard form.",
-  "right": "Write the frequency in Hz first (75 MHz = 7.5 × 10⁷ Hz), use the ×10ˣ key, and check the size of the answer: radio waves are metres long."
+  "right": "Write the frequency in Hz first (100 MHz = 1.0 × 10⁸ Hz), use the ×10ˣ key, and check the size of the answer: radio waves are metres long."
  }
 }
