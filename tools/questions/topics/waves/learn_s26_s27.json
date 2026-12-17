@@ -1,0 +1,112 @@
+{
+ "P3.12": {
+  "key": [
+   "Radio waves: broadcasting and communications. Microwaves: cooking and satellite transmissions.",
+   "Infrared: heaters and night-vision equipment. Visible light: optical fibres and photography. Ultraviolet: fluorescent lamps.",
+   "X-rays: seeing the internal structure of objects and materials, such as bones, teeth and luggage. Gamma rays: sterilising food and medical equipment.",
+   "To explain a use, link it to a property: microwaves pass through the atmosphere; bone absorbs more x-rays than soft tissue; warm bodies give out more infrared."
+  ],
+  "ex": {
+   "q": "Explain why gamma rays are used to sterilise surgical instruments that are sealed in plastic packs.",
+   "steps": [
+    "gamma rays are very penetrating",
+    "so they pass through the sealed pack",
+    "they kill the bacteria on the instruments inside",
+    "the pack stays sealed, so the instruments stay sterile until they are used"
+   ]
+  },
+  "wrong": "Mixing up uses, especially infrared and ultraviolet: for example saying ultraviolet is used for night vision or for seeing, or that x-rays cook food.",
+  "right": "Infrared: heaters and night vision. Ultraviolet: fluorescent lamps. We see with visible light, and food is cooked with microwaves."
+ },
+ "P3.13": {
+  "key": [
+   "Microwaves: internal heating of body tissue.",
+   "Infrared: skin burns. Ultraviolet: damage to surface cells (as in sunburn) and blindness.",
+   "Gamma rays: cancer and mutation. They are very penetrating, so they reach cells deep inside the body.",
+   "Protection: the metal case of a microwave oven; sunscreen, clothing and sunglasses that block ultraviolet; thick lead or concrete for gamma rays; less time exposed and more distance from the source."
+  ],
+  "ex": {
+   "q": "Give one harmful effect of too much infrared, and one way to reduce the risk.",
+   "steps": [
+    "harm: infrared heats the skin, so it can cause skin burns",
+    "protection: keep a safe distance from the hot source, such as a fire or heater"
+   ]
+  },
+  "wrong": "Giving another wave's harm: 'cancer' or 'skin burns' for microwaves, or 'cancer' or just 'burns' for infrared.",
+  "right": "Microwaves: internal heating of body tissue. Infrared: skin burns (say 'skin'). Keep cancer and mutation for gamma rays."
+ },
+ "P3.14": {
+  "key": [
+   "Light is a transverse wave: its oscillations are at right angles to its direction of travel.",
+   "Light can be reflected: it bounces off a surface, as in a mirror.",
+   "Light can be refracted: it changes direction when it passes from one material into another at an angle, because its speed changes.",
+   "Light is an electromagnetic wave, so it can travel through a vacuum. Sound can't."
+  ],
+  "ex": {
+   "q": "A ray of light in air meets a glass block at an angle to the normal. What happens to it?",
+   "steps": [
+    "some of the light is reflected at the surface",
+    "the rest passes into the glass and slows down",
+    "so it is refracted: it bends towards the normal"
+   ]
+  },
+  "wrong": "Describing refraction as just 'the light bends', without saying it happens as the light passes from one material into another.",
+  "right": "Refraction is a change in direction as light passes from one material into another, for example from air into glass."
+ },
+ "P3.15": {
+  "key": [
+   "The law of reflection: the angle of incidence equals the angle of reflection.",
+   "Both angles are measured from the normal: the line at 90° to the mirror where the ray hits it. Never measure from the mirror's surface.",
+   "If you are given the angle between a ray and the mirror, the angle to the normal is 90° minus it."
+  ],
+  "ex": {
+   "q": "A ray of light hits a flat mirror. The angle between the ray and the mirror is 30°. What is the angle of reflection?",
+   "steps": [
+    "angle of incidence = 90° − 30°",
+    " = 60°",
+    "angle of reflection = angle of incidence",
+    " = 60°"
+   ]
+  },
+  "wrong": "Quoting the angle between the ray and the mirror's surface as the angle of incidence.",
+  "right": "Measure from the normal: angle of incidence = 90° − angle to the mirror. Then angle of reflection = angle of incidence."
+ },
+ "P3.16": {
+  "key": [
+   "Use a ruler. Draw the normal at 90° to the surface where the ray meets it (on a curved surface, along the radius through the centre). Put arrows on the rays.",
+   "Reflection: the reflected ray goes on the other side of the normal, at the same angle to it as the incident ray.",
+   "Refraction: going into a slower material (air into glass) the ray bends towards the normal; coming out (glass into air) it bends away. A ray along the normal doesn't bend.",
+   "Through a rectangular block, the ray leaving is parallel to the ray going in, but shifted sideways. Wavefronts are drawn at 90° to the ray, closer together in the slower material."
+  ],
+  "ex": {
+   "q": "A ray of light in air meets a glass block with an angle of incidence of 40°. How do you draw the ray diagram?",
+   "steps": [
+    "draw the normal at 90° to the surface where the ray meets it",
+    "draw the incident ray at 40° to the normal, with an arrow",
+    "draw the refracted ray on the other side of the normal, bent towards it",
+    "so the angle of refraction is less than 40°"
+   ]
+  },
+  "wrong": "Drawing the refracted ray on the same side of the normal as the incident ray, or bending it towards the normal as it leaves glass into air.",
+  "right": "Draw the normal first. The refracted ray crosses to the other side of the normal: towards the normal going into glass, away from it coming out into air."
+ },
+ "P3.23": {
+  "key": [
+   "Sound is a longitudinal wave: the particles vibrate parallel to the direction the wave travels, and pass the vibration on to the next particles.",
+   "This makes compressions (particles closest together) and rarefactions (particles furthest apart).",
+   "Sound can be reflected (an echo is reflected sound) and refracted (it changes direction when its speed changes, for example from warm air into cool air).",
+   "Sound needs particles to pass it on, so it can't travel through a vacuum."
+  ],
+  "ex": {
+   "q": "Explain how sound from a loudspeaker reaches a listener.",
+   "steps": [
+    "the loudspeaker cone vibrates backwards and forwards",
+    "the air particles next to it vibrate parallel to the direction of travel",
+    "each particle passes the vibration on to the next",
+    "so compressions and rarefactions travel to the listener's ear"
+   ]
+  },
+  "wrong": "Saying sound is transverse, or that the air particles travel with the wave all the way from the loudspeaker to the ear.",
+  "right": "Sound is longitudinal: each particle vibrates about one place, parallel to the direction of travel, and passes the vibration on to the next."
+ }
+}

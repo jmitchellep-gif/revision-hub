@@ -1,0 +1,77 @@
+{
+ "P3.8": {
+  "key": [
+   "When a wave source moves towards an observer, the waves in front of it are squashed closer together: shorter wavelength, higher frequency (a higher pitch for sound).",
+   "Behind a moving source the waves are stretched further apart: longer wavelength, lower frequency.",
+   "The wave speed does not change: it depends on the material the wave travels through, not on the source. So by v = f × λ, a shorter wavelength means a higher frequency.",
+   "This is the Doppler effect. It needs movement towards or away: someone moving with the source (such as the driver) hears no change, and being close or far away changes only the loudness."
+  ],
+  "ex": {
+   "q": "An ambulance with its siren on drives towards Sam. Explain why Sam hears a higher frequency than the siren gives out.",
+   "steps": [
+    "the ambulance moves towards Sam, so the wavefronts in front of it are closer together",
+    "so the wavelength of the sound reaching Sam is shorter",
+    "the speed of the sound waves stays the same",
+    "wave speed = frequency × wavelength, so more waves reach Sam each second",
+    "so Sam hears a higher frequency: this is the Doppler effect"
+   ]
+  },
+  "wrong": "Saying the sound waves speed up (or slow down) because the source is moving, or saying the frequency rises because the source is closer.",
+  "right": "The wavefronts in front of the moving source are closer together, so the wavelength is shorter. The wave speed is unchanged, so the frequency is higher."
+ },
+ "P3.9": {
+  "key": [
+   "All waves can be reflected and refracted: light, sound, water waves, radio waves and other EM waves, transverse and longitudinal.",
+   "Reflection: a wave bounces back from a surface. An echo is reflected sound.",
+   "Refraction: a wave changes direction as it crosses into a different material at an angle, because its speed changes.",
+   "At the boundary the frequency stays the same (the source sets it). If the wave slows down, its wavelength gets shorter. Along the normal, the speed changes but the direction doesn't."
+  ],
+  "ex": {
+   "q": "Water waves travel from deep water into shallow water, where they move more slowly. What happens to their frequency and wavelength?",
+   "steps": [
+    "the source sets the frequency, so the frequency stays the same",
+    "wave speed = frequency × wavelength",
+    "the speed falls and the frequency stays the same",
+    "so the wavelength gets shorter"
+   ]
+  },
+  "wrong": "Describing refraction as just 'the wave bends', without saying it happens when the wave passes into a different material.",
+  "right": "Refraction is a change of direction when a wave passes from one material into another, because its speed changes."
+ },
+ "P3.10": {
+  "key": [
+   "Light is one part of the electromagnetic (EM) spectrum: radio waves, microwaves, infrared, visible light, ultraviolet, x-rays and gamma rays.",
+   "The spectrum is continuous: there are no gaps, and each region merges into the next.",
+   "All EM waves are transverse, can travel through a vacuum, and travel at the same speed in a vacuum (free space): 3.0 × 10⁸ m/s.",
+   "Sound and water waves are not EM waves: they need a medium to travel through."
+  ],
+  "ex": {
+   "q": "A star gives out gamma rays and radio waves at the same moment. Which reaches a telescope in space first?",
+   "steps": [
+    "gamma rays and radio waves are both electromagnetic waves",
+    "all EM waves travel at the same speed in a vacuum, 3.0 × 10⁸ m/s",
+    "so they arrive at the same time"
+   ]
+  },
+  "wrong": "Asked what two EM waves have in common, giving their uses, or saying they are all harmful.",
+  "right": "Give shared properties: both are electromagnetic, transverse and travel at the same speed (3.0 × 10⁸ m/s) in a vacuum."
+ },
+ "P3.11": {
+  "key": [
+   "In order of decreasing wavelength and increasing frequency: radio waves, microwaves, infrared, visible light, ultraviolet, x-rays, gamma rays.",
+   "The colours of visible light, in the same order: red, orange, yellow, green, blue, indigo, violet. Red is next to infrared; violet is next to ultraviolet.",
+   "All EM waves have the same speed in a vacuum, so by v = f × λ a longer wavelength always goes with a lower frequency."
+  ],
+  "ex": {
+   "q": "Compare the wavelength and frequency of infrared and ultraviolet.",
+   "steps": [
+    "infrared is beyond red, so it has a longer wavelength than visible light",
+    "ultraviolet is beyond violet, so it has a shorter wavelength than visible light",
+    "so infrared has a longer wavelength than ultraviolet",
+    "same speed, longer wavelength, so infrared has a lower frequency than ultraviolet"
+   ]
+  },
+  "wrong": "Writing 'they have different wavelengths' (or 'different frequencies') without saying which is bigger, or getting wavelength and frequency the wrong way round.",
+  "right": "Say which way: 'infrared has a longer wavelength and a lower frequency than ultraviolet'."
+ }
+}

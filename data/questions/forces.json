@@ -395,7 +395,11 @@
      "which way it goes",
      "which way it acts",
      "Which way it points.",
-     "it shows which way it is going"
+     "it shows which way it is going",
+     "the way it points",
+     "the way it acts",
+     "heading",
+     "a heading"
     ],
     "wrong": [
      "size",
@@ -451,6 +455,25 @@
     [
      "which",
      "way"
+    ],
+    [
+     "way",
+     "points"
+    ],
+    [
+     "way",
+     "acts"
+    ],
+    [
+     "way",
+     "goes"
+    ],
+    [
+     "way",
+     "moves"
+    ],
+    [
+     "heading"
     ]
    ],
    "reject_words": [
@@ -1261,7 +1284,11 @@
     "count rate",
     "speed of a car",
     "time taken",
-    "electrical resistance"
+    "electrical resistance",
+    "pd",
+    "p.d.",
+    "electric charge",
+    "electrical charge"
    ],
    "reject": [
     "mass",
@@ -1306,7 +1333,10 @@
      "speed of a car",
      "the energy stored in a battery",
      "time taken to run 100 m",
-     "the temperature of a room"
+     "the temperature of a room",
+     "pd",
+     "p.d.",
+     "electric charge"
     ],
     "wrong": [
      "mass",
@@ -1390,6 +1420,9 @@
     [
      "potential",
      "difference"
+    ],
+    [
+     "charge"
     ],
     [
      "resistance"
@@ -2768,19 +2801,19 @@
       "why": ""
      },
      {
-      "t": "So force has a size and a unit.",
+      "t": "So force has a direction instead of a size.",
       "ok": false,
-      "why": "Scalars have a size and a unit too. What makes force a vector is its direction."
+      "why": "A force has a size too, measured in newtons, as the first line says. A vector has a size and a direction."
      },
      {
-      "t": "So force has a direction but no size.",
+      "t": "So force has a direction and a unit.",
       "ok": false,
-      "why": "A force has a size too, in newtons, as the first line says."
+      "why": "Scalars such as mass have a unit too, so a unit doesn't make force a vector. Force has a size and a direction."
      },
      {
-      "t": "So force has a unit but no size.",
+      "t": "So force has a size and a speed.",
       "ok": false,
-      "why": "A force has a size, in newtons, as the first line says, and it acts in a direction, as the second line says."
+      "why": "A force needn't move anything: a book resting on a table has forces on it but no speed. Force is a vector because it has a size and a direction."
      }
     ]
    },
@@ -4045,9 +4078,9 @@
      "why": "The bus stops and starts, so its speed keeps changing. 24 km/h is the average over the whole trip."
     },
     {
-     "t": "The bus's top speed while it was moving",
+     "t": "The bus's steady speed while it was moving",
      "ok": false,
-     "why": "Between stops the bus must go faster than 24 km/h to make up for the time spent stopped."
+     "why": "Between stops the bus speeds up and slows down, so its speed isn't steady. It must also go faster than 24 km/h at times to make up for the time spent stopped."
     }
    ],
    "feedback": "Total distance ÷ total time gives the average speed. The real speed changes: sometimes 0, sometimes faster than the average.",
@@ -4140,14 +4173,14 @@
       "why": "That is upside down: it gives 40 ÷ 4800, a tiny fraction of a second. Time = distance ÷ speed."
      },
      {
-      "t": "Speed = time ÷ distance",
+      "t": "Time = distance − speed",
       "ok": false,
-      "why": "That turns the speed equation upside down, and this line has to give the time. Time = distance ÷ speed."
+      "why": "Speed = distance ÷ time is a divide, so rearranging it means dividing, not taking away. You can't take m/s away from m: time = distance ÷ speed."
      },
      {
-      "t": "Distance = speed ÷ time",
+      "t": "Time = speed − distance",
       "ok": false,
-      "why": "Distance = speed × time, and this line has to give the time. Time = distance ÷ speed."
+      "why": "Rearranging a divide equation needs a divide, not a subtraction, and this gives a negative time. Time = distance ÷ speed."
      }
     ]
    },
@@ -4404,14 +4437,14 @@
       "why": "That gives 180 ÷ 4 = 45, which has no meaning here. Speed = distance ÷ time, so distance = speed × time."
      },
      {
-      "t": "Speed = distance × time",
+      "t": "Distance = speed × time × 60",
       "ok": false,
-      "why": "Speed = distance ÷ time, not ×, and this line has to give the distance: distance = speed × time."
+      "why": "The first line has already changed 3 minutes to 180 s. Multiplying by 60 again converts the time twice."
      },
      {
-      "t": "Time = distance × speed",
+      "t": "Distance = time ÷ speed × 60",
       "ok": false,
-      "why": "Time = distance ÷ speed, and this line has to give the distance: distance = speed × time."
+      "why": "Time ÷ speed isn't a distance, and the first line has already changed the minutes to seconds, so don't multiply by 60 again."
      }
     ]
    },
@@ -5379,7 +5412,7 @@
      "x2": 40,
      "y2": 160,
      "who": "a cyclist",
-     "ask": "Calculate its speed.",
+     "ask": "Calculate the cyclist's speed.",
      "xl": "time in s",
      "yl": "distance in m",
      "answer": 4
@@ -5395,7 +5428,7 @@
      "x2": 20,
      "y2": 100,
      "who": "a runner",
-     "ask": "Calculate its speed.",
+     "ask": "Calculate the runner's speed.",
      "xl": "time in s",
      "yl": "distance in m",
      "answer": 5
@@ -5411,7 +5444,7 @@
      "x2": 50,
      "y2": 300,
      "who": "a bus",
-     "ask": "Calculate its speed.",
+     "ask": "Calculate the bus's speed.",
      "xl": "time in s",
      "yl": "distance in m",
      "answer": 6
@@ -5427,7 +5460,7 @@
      "x2": 40,
      "y2": 60,
      "who": "a walker",
-     "ask": "Calculate its speed.",
+     "ask": "Calculate the walker's speed.",
      "xl": "time in s",
      "yl": "distance in m",
      "answer": 1.5
@@ -5443,7 +5476,7 @@
      "x2": 10,
      "y2": 80,
      "who": "a sprinter",
-     "ask": "Calculate its speed.",
+     "ask": "Calculate the sprinter's speed.",
      "xl": "time in s",
      "yl": "distance in m",
      "answer": 8
@@ -5459,7 +5492,7 @@
      "x2": 25,
      "y2": 250,
      "who": "a car",
-     "ask": "Calculate its speed.",
+     "ask": "Calculate the car's speed.",
      "xl": "time in s",
      "yl": "distance in m",
      "answer": 10
@@ -5539,7 +5572,7 @@
      "x2": 40,
      "y2": 160,
      "who": "a cyclist",
-     "ask": "Calculate its speed between 20 s and 40 s.",
+     "ask": "Calculate the cyclist's speed between 20 s and 40 s.",
      "xl": "time in s",
      "yl": "distance in m",
      "answer": 6
@@ -5555,7 +5588,7 @@
      "x2": 60,
      "y2": 300,
      "who": "a bus",
-     "ask": "Calculate its speed between 20 s and 60 s.",
+     "ask": "Calculate the bus's speed between 20 s and 60 s.",
      "xl": "time in s",
      "yl": "distance in m",
      "answer": 6.5
@@ -5571,7 +5604,7 @@
      "x2": 50,
      "y2": 100,
      "who": "a jogger",
-     "ask": "Calculate its speed between 30 s and 50 s.",
+     "ask": "Calculate the jogger's speed between 30 s and 50 s.",
      "xl": "time in s",
      "yl": "distance in m",
      "answer": 3
@@ -5587,7 +5620,7 @@
      "x2": 25,
      "y2": 130,
      "who": "a runner",
-     "ask": "Calculate its speed between 10 s and 25 s.",
+     "ask": "Calculate the runner's speed between 10 s and 25 s.",
      "xl": "time in s",
      "yl": "distance in m",
      "answer": 2
@@ -5603,7 +5636,7 @@
      "x2": 80,
      "y2": 400,
      "who": "a car",
-     "ask": "Calculate its speed between 40 s and 80 s.",
+     "ask": "Calculate the car's speed between 40 s and 80 s.",
      "xl": "time in s",
      "yl": "distance in m",
      "answer": 8
@@ -5683,7 +5716,7 @@
      "x2": 10,
      "y2": 15,
      "who": "a car",
-     "ask": "Calculate its speed in m/s.",
+     "ask": "Calculate the car's speed in m/s.",
      "xl": "time in minutes",
      "yl": "distance in km",
      "answer": 25
@@ -5699,7 +5732,7 @@
      "x2": 20,
      "y2": 6,
      "who": "a cyclist",
-     "ask": "Calculate its speed in m/s.",
+     "ask": "Calculate the cyclist's speed in m/s.",
      "xl": "time in minutes",
      "yl": "distance in km",
      "answer": 5
@@ -5715,7 +5748,7 @@
      "x2": 5,
      "y2": 9,
      "who": "a train",
-     "ask": "Calculate its speed in m/s.",
+     "ask": "Calculate the train's speed in m/s.",
      "xl": "time in minutes",
      "yl": "distance in km",
      "answer": 30
@@ -5731,7 +5764,7 @@
      "x2": 30,
      "y2": 18,
      "who": "a bus",
-     "ask": "Calculate its speed in m/s.",
+     "ask": "Calculate the bus's speed in m/s.",
      "xl": "time in minutes",
      "yl": "distance in km",
      "answer": 10
@@ -5747,7 +5780,7 @@
      "x2": 4,
      "y2": 3,
      "who": "a moped",
-     "ask": "Calculate its speed in m/s.",
+     "ask": "Calculate the moped's speed in m/s.",
      "xl": "time in minutes",
      "yl": "distance in km",
      "answer": 12.5
@@ -5853,8 +5886,8 @@
      "y3": 260
     },
     {
-     "T": 45,
-     "answer": 170,
+     "T": 40,
+     "answer": 140,
      "x0": 0,
      "y0": 0,
      "x1": 10,
@@ -6765,7 +6798,12 @@
     "0 metres per second",
     "speed is 0 metres per second",
     "no movement",
-    "no motion"
+    "no motion",
+    "the distance stays the same",
+    "the distance is the same",
+    "the distance is constant",
+    "the distance is not changing",
+    "distance stays constant"
    ],
    "reject": [
     "constant speed",
@@ -6825,7 +6863,14 @@
      "its position doesn't change",
      "the object is at rest",
      "it is not moving at all",
-     "the speed is 0 m/s"
+     "the speed is 0 m/s",
+     "stationary for a few seconds",
+     "it stopped for 20 seconds",
+     "it has stopped moving each time",
+     "it stayed still",
+     "it stood still",
+     "the speed is zero metres per second",
+     "it is stationary for 10 seconds"
     ],
     "wrong": [
      "constant speed",
@@ -6841,7 +6886,12 @@
      "not stationary",
      "moving slowly",
      "it is slowing down to a stop",
-     "constant speed then stops"
+     "constant speed then stops",
+     "it travels the same distance every second",
+     "it covers the same distance per second",
+     "the distance it moves each second is the same",
+     "same distance each second",
+     "the distance is the same every second"
     ]
    },
    "feedback": "A horizontal line means the distance isn't changing, so the object is stationary. On a velocity-time graph a horizontal line means constant speed: don't mix them up.",
@@ -6992,10 +7042,22 @@
     ],
     [
      "distance",
+     "stays",
      "same"
     ],
     [
      "distance",
+     "remains",
+     "same"
+    ],
+    [
+     "distance",
+     "stays",
+     "constant"
+    ],
+    [
+     "distance",
+     "remains",
      "constant"
     ],
     [
@@ -7012,6 +7074,18 @@
     ],
     [
      "staying",
+     "still"
+    ],
+    [
+     "stayed",
+     "still"
+    ],
+    [
+     "stood",
+     "still"
+    ],
+    [
+     "stands",
      "still"
     ],
     [
@@ -7048,11 +7122,6 @@
     "faster",
     "slower",
     "quickly",
-    "every",
-    "each",
-    "per",
-    "second",
-    "seconds",
     "then"
    ],
    "use": [
@@ -8052,9 +8121,9 @@
       "why": "The time is now in seconds, but the distance must be in metres too: 6 km = 6000 m."
      },
      {
-      "t": "= 6000 ÷ 4 × 60",
+      "t": "= 6000 × 60 ÷ 4",
       "ok": false,
-      "why": "6000 ÷ 4 is metres per minute. A second is shorter than a minute, so divide by 60 to get metres per second, not multiply."
+      "why": "6000 ÷ 4 is metres per minute. A second is shorter than a minute, so to get metres per second divide by 60, don't multiply."
      },
      {
       "t": "= 6 ÷ 4",
@@ -8443,7 +8512,13 @@
      "meters per second per second",
      "m/s per second",
      "m per s squared",
-     "m/s squared"
+     "m/s squared",
+     "metre per second squared",
+     "meter per second squared",
+     "metre per second per second",
+     "meter per second per second",
+     "m/(s^2)",
+     "m/(s²)"
     ]
    },
    "variants": [
@@ -8464,7 +8539,7 @@
     {
      "th": "car",
      "u": "5.0",
-     "v": "20",
+     "v": "20.0",
      "t": "6.0",
      "answer": 2.5
     },
@@ -8478,14 +8553,14 @@
     {
      "th": "train",
      "u": "8.0",
-     "v": "20",
+     "v": "20.0",
      "t": "15",
      "answer": 0.8
     },
     {
      "th": "skier",
      "u": "4.0",
-     "v": "13",
+     "v": "13.0",
      "t": "5.0",
      "answer": 1.8
     }
@@ -9043,7 +9118,7 @@
    "star": "S4",
    "spec": "P1.6",
    "type": "numeric",
-   "level": 2,
+   "level": 1,
    "stem": "A {th} accelerates steadily at {a} m/s² {verb}. How long does this take?",
    "unit": {
     "show": "s"
@@ -9490,7 +9565,7 @@
      }
     ]
    },
-   "feedback": "v − u is the final velocity minus the starting one: (0 − 24) ÷ 5.0 = −4.8 m/s². The minus sign shows it is slowing down; examiners mark a positive acceleration wrong here.",
+   "feedback": "v − u is the final velocity minus the starting one: (0 − 24) ÷ 5.0 = −4.8 m/s². The minus sign shows it is slowing down: a deceleration of 4.8 m/s². Leaving out the minus sign when an acceleration is asked for is a common exam mistake.",
    "key_terms": [
     "acceleration",
     "deceleration"
@@ -9790,9 +9865,9 @@
       "why": "That changes seconds into minutes. To change minutes into seconds, multiply by 60: 120 s."
      },
      {
-      "t": "t = 60 ÷ 2.0",
+      "t": "t = 2.0 ÷ 3600",
       "ok": false,
-      "why": "There are 60 s in each minute, so 2.0 minutes is 2.0 × 60 = 120 s."
+      "why": "That divides, and uses the seconds in an hour. One minute is 60 s, so multiply: 2.0 × 60 = 120 s."
      }
     ]
    },
@@ -10472,7 +10547,7 @@
      "answer": 1.75
     }
    ],
-   "feedback": "Rearrange v² = u² + 2as: a = (v² − u²) ÷ 2s. Square each speed before you subtract. A deceleration is the size of a slowing-down acceleration, so it is given as a positive number.",
+   "feedback": "Rearrange v² = u² + 2as: a = (v² − u²) ÷ 2s. Square each speed before you subtract.",
    "key_terms": [
     "v² = u² + 2as",
     "acceleration"
@@ -10624,7 +10699,7 @@
      "answer": 5
     }
    ],
-   "feedback": "Rearrange v² = u² + 2as: a = (v² − u²) ÷ 2s. Square each speed before you subtract. A deceleration is the size of a slowing-down acceleration, so it is given as a positive number.",
+   "feedback": "Rearrange v² = u² + 2as: a = (v² − u²) ÷ 2s. Square each speed before you subtract.",
    "key_terms": [
     "v² = u² + 2as",
     "acceleration"
@@ -11785,7 +11860,7 @@
    "spec": "P1.7",
    "type": "mcq",
    "level": 2,
-   "stem": "A ball is dropped from rest. Air resistance is small enough to ignore. Which describes its velocity-time graph while it falls?",
+   "stem": "A ball is dropped from rest. Air resistance is small enough to ignore. Take downwards as positive. Which describes its velocity-time graph while it falls?",
    "options": [
     {
      "t": "A straight line through the origin, sloping upwards",
@@ -11805,10 +11880,10 @@
     {
      "t": "A straight line from the origin going down below the time axis",
      "ok": false,
-     "why": "The ball falls downwards, but the graph shows its velocity, which rises from zero. So the line slopes upwards."
+     "why": "Downwards is positive here, so the falling ball's velocity is positive and grows from zero. The line slopes upwards, above the time axis."
     }
    ],
-   "feedback": "With no air resistance the ball accelerates at a constant 10 m/s², so its velocity rises by the same amount each second: a straight line sloping up from the origin.",
+   "feedback": "With no air resistance the ball accelerates at a constant g (about 10 m/s² on Earth), so its velocity rises by the same amount each second: a straight line sloping up from the origin.",
    "key_terms": [
     "velocity-time graph",
     "acceleration"
@@ -11842,19 +11917,19 @@
       "why": ""
      },
      {
-      "t": "From 20 s to 30 s the line is horizontal, so the car is moving with its greatest acceleration.",
+      "t": "From 20 s to 30 s the line is horizontal, so the car is moving at a decreasing velocity.",
       "ok": false,
-      "why": "The highest part of the line shows the greatest velocity. A horizontal line has zero gradient, so the acceleration is zero."
+      "why": "A decreasing velocity is a line sloping downwards, as from 30 s to 40 s. A horizontal line means the velocity stays the same."
      },
      {
-      "t": "From 20 s to 30 s the line is horizontal, so the car has stopped accelerating and is slowing down.",
+      "t": "From 20 s to 30 s the line is horizontal, so the car is accelerating at a constant rate.",
       "ok": false,
-      "why": "Zero acceleration means the velocity stays the same. Slowing down would be a line sloping downwards."
+      "why": "A straight line sloping upwards means a constant acceleration. A horizontal line has zero gradient, so the car isn't accelerating at all."
      },
      {
-      "t": "From 20 s to 30 s the line is horizontal, so the car has reached its top speed and is slowing down.",
+      "t": "From 20 s to 30 s the line is horizontal, so the car is accelerating at a decreasing rate.",
       "ok": false,
-      "why": "It is at its top speed, but a horizontal line means the velocity stays the same. Slowing down would be a line sloping downwards."
+      "why": "The acceleration got smaller from 10 s to 20 s, but a horizontal line has zero gradient: no acceleration, so the velocity stays the same."
      }
     ]
    },
@@ -12081,6 +12156,11 @@
     "force": "Force needs the mass too. The gradient of a velocity-time graph is the acceleration.",
     "momentum": "The gradient of a velocity-time graph is the acceleration."
    },
+   "not_with": [
+    "S5-13",
+    "S5-14",
+    "S5-15"
+   ],
    "accept_if": [
     [
      "acceleration"
@@ -12574,7 +12654,7 @@
     {
      "t": "Divide the velocity at 4 s by 4 s",
      "ok": false,
-     "why": "That gives the average acceleration from 0 s, not the acceleration at 4 s. Examiners give no credit for it."
+     "why": "That uses one reading, not a change. Even from rest it gives only the average acceleration over 4 s, not the acceleration at 4 s."
     },
     {
      "t": "Find the gradient of the steepest part of the curve",
@@ -12592,6 +12672,9 @@
     "gradient",
     "tangent",
     "acceleration"
+   ],
+   "not_with": [
+    "S5-10"
    ],
    "use": [
     "check",
@@ -12634,7 +12717,8 @@
     "acceleration"
    ],
    "not_with": [
-    "S5-06"
+    "S5-06",
+    "S5-10"
    ],
    "use": [
     "check",
@@ -12668,17 +12752,17 @@
      {
       "t": "a = 28 ÷ 8",
       "ok": false,
-      "why": "Dividing by the time is right, but use the change in velocity: the line starts at 4 m/s, so 28 − 4 = 24 m/s."
+      "why": "Velocity ÷ time is the right way up, but use the change in velocity: the line starts at 4 m/s, so 28 − 4 = 24 m/s."
+     },
+     {
+      "t": "a = 8 ÷ 28",
+      "ok": false,
+      "why": "The change in velocity is 24 m/s, as in line 2. The real error is the order: change in velocity ÷ change in time."
      },
      {
       "t": "a = 24 × 8",
       "ok": false,
       "why": "The gradient is a division: change in velocity ÷ change in time."
-     },
-     {
-      "t": "a = 28 × 8",
-      "ok": false,
-      "why": "Two slips: the gradient is change in velocity ÷ change in time, and the change in velocity is 28 − 4 = 24 m/s."
      }
     ]
    },
@@ -12689,6 +12773,9 @@
    ],
    "carried": [
     4
+   ],
+   "not_with": [
+    "S5-10"
    ],
    "use": [
     "check",
@@ -13291,24 +13378,24 @@
    "spec": "P1.9",
    "type": "twotier",
    "level": 2,
-   "stem": "A cyclist accelerates steadily from rest to 8.0 m/s in 10 s.",
+   "stem": "A cyclist accelerates steadily from rest to 8.0 m/s in 5.0 s.",
    "tier1": {
     "q": "How far does she travel in this time?",
     "options": [
      {
-      "t": "40 m",
+      "t": "20 m",
       "ok": true,
       "why": ""
      },
      {
-      "t": "80 m",
+      "t": "40 m",
       "ok": false,
-      "why": "8.0 m/s is only her speed at the end. She was slower before that, so she travels less than 80 m."
+      "why": "8.0 m/s is only her speed at the end. She was slower before that, so she travels less than 8.0 × 5.0 = 40 m."
      },
      {
-      "t": "0.80 m",
+      "t": "1.6 m",
       "ok": false,
-      "why": "8.0 ÷ 10 is the gradient, the acceleration (0.80 m/s²), not a distance."
+      "why": "8.0 ÷ 5.0 is the gradient, her acceleration (1.6 m/s²), not a distance."
      }
     ]
    },
@@ -13316,32 +13403,32 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The area under the graph is a triangle: ½ × 10 × 8.0.",
+      "t": "Distance is the area under the graph: ½ × 5.0 × 8.0.",
       "ok": true,
       "why": "",
+      "sup": "20 m"
+     },
+     {
+      "t": "Her speed is 8.0 m/s, so the area is a 5.0 × 8.0 rectangle.",
+      "ok": false,
+      "why": "Her speed rises from 0 to 8.0 m/s, so the area is a triangle, not a rectangle: ½ × 5.0 × 8.0.",
       "sup": "40 m"
      },
      {
-      "t": "Distance = speed × time, and her speed is 8.0 m/s.",
+      "t": "Distance is speed × time, and her speed is 8.0 m/s.",
       "ok": false,
       "why": "Her speed is only 8.0 m/s at the end. Use the area under the graph, a triangle.",
-      "sup": "80 m"
+      "sup": "40 m"
      },
      {
-      "t": "Her speed is 8.0 m/s for the whole 10 s.",
-      "ok": false,
-      "why": "She starts from rest, so her speed rises from 0 to 8.0 m/s.",
-      "sup": "80 m"
-     },
-     {
-      "t": "Distance is the gradient: 8.0 ÷ 10.",
+      "t": "Distance is the gradient of the graph: 8.0 ÷ 5.0.",
       "ok": false,
       "why": "The gradient gives the acceleration. Distance is the area under the line.",
-      "sup": "0.80 m"
+      "sup": "1.6 m"
      }
     ]
    },
-   "feedback": "Distance = area under the velocity-time graph = ½ × 10 × 8.0 = 40 m. Multiplying the final speed by the time is a common exam mistake.",
+   "feedback": "Distance = area under the velocity-time graph = ½ × 5.0 × 8.0 = 20 m. Multiplying the final speed by the time is a common exam mistake.",
    "key_terms": [
     "area",
     "distance",
@@ -13513,7 +13600,7 @@
    "stem": "Spot the error. A train's velocity-time graph shows it moving at a steady 20 m/s for 3 minutes. A student calculates how far it travels.",
    "lines": [
     "Distance = area under the line",
-    "The area is a rectangle: height × width",
+    "Distance = height × width",
     "= 20 × 3",
     "= 60 m"
    ],
@@ -13727,16 +13814,17 @@
     "shape"
    ],
    "not_with": [
-    "S6-02"
+    "S6-02",
+    "S6-05"
    ],
    "variants": [
     {
-     "sit": "A toy car resting on a table is given a push and starts to roll.",
+     "sit": "A toy car rolling along a table is pushed from behind and goes faster.",
      "k": "How fast it moves",
      "d1": "Which way it moves",
      "d2": "What shape it is",
-     "w1": "It was at rest, so it had no direction of motion to change. The push starts it moving: a change of speed.",
-     "w2": "The toy car keeps its shape. The push starts it moving."
+     "w1": "The push is along its line of travel, so it keeps rolling the same way, only faster.",
+     "w2": "The toy car keeps its shape. The push makes it go faster."
     },
     {
      "sit": "A rocket's engines fire along its line of travel, in deep space, and it goes faster.",
@@ -13897,12 +13985,7 @@
     "stretch it",
     "its length",
     "length",
-    "shape (deform it)",
-    "volume",
-    "its volume",
-    "dimensions",
-    "its dimensions",
-    "the object's dimensions"
+    "shape (deform it)"
    ],
    "reject": [
     "mass",
@@ -13920,7 +14003,12 @@
     "gravity",
     "material",
     "kinetic energy",
-    "its kinetic energy"
+    "its kinetic energy",
+    "volume",
+    "its volume",
+    "dimensions",
+    "its dimensions",
+    "the object's dimensions"
    ],
    "tests": {
     "right": [
@@ -13936,11 +14024,8 @@
      "it can stretch or squash it",
      "the object's shape",
      "it changes shape",
-     "volume",
-     "its volume",
-     "the object's dimensions",
-     "dimensions",
-     "change its size"
+     "change its size",
+     "change its volume and shape"
     ],
     "wrong": [
      "mass",
@@ -13952,7 +14037,11 @@
      "velocity",
      "density",
      "not its shape",
-     "kinetic energy"
+     "kinetic energy",
+     "volume",
+     "its volume",
+     "dimensions",
+     "the object's dimensions"
     ]
    },
    "feedback": "A force can change an object's speed, its direction of motion or its shape (stretching, squashing, bending or twisting it).",
@@ -13976,10 +14065,16 @@
     "kinetic energy": "Kinetic energy changes when the speed changes, already in the question. The third effect is a change of shape.",
     "its kinetic energy": "Kinetic energy changes when the speed changes, already in the question. The third effect is a change of shape.",
     "gravity": "Name the effect on the object: the third one is a change of shape.",
-    "material": "A force doesn't change what an object is made of. The third effect is a change of shape."
+    "material": "A force doesn't change what an object is made of. The third effect is a change of shape.",
+    "volume": "Name the effect: a change of shape.",
+    "its volume": "Name the effect: a change of shape.",
+    "dimensions": "Name the effect: a change of shape.",
+    "its dimensions": "Name the effect: a change of shape.",
+    "the object's dimensions": "Name the effect: a change of shape."
    },
    "not_with": [
-    "S6-01"
+    "S6-01",
+    "S6-03"
    ],
    "accept_if": [
     [
@@ -14014,12 +14109,6 @@
     ],
     [
      "size"
-    ],
-    [
-     "volume"
-    ],
-    [
-     "dimensions"
     ]
    ],
    "reject_words": [
@@ -14213,7 +14302,9 @@
     "electrostatic force"
    ],
    "not_with": [
-    "S6-06"
+    "S6-06",
+    "S6-10",
+    "S6-11"
    ],
    "use": [
     "check",
@@ -14266,7 +14357,8 @@
     "pull",
     "attraction",
     "acceleration due to gravity",
-    "gravitation"
+    "gravitation",
+    "gravitational"
    ],
    "tests": {
     "right": [
@@ -14298,7 +14390,8 @@
      "gravitation",
      "gravitational field",
      "acceleration due to gravity",
-     "not weight"
+     "not weight",
+     "gravitational"
     ]
    },
    "feedback": "The force on an object due to gravity is its weight (a gravitational force). Examiners do not accept 'gravity' on its own as the name of the force.",
@@ -14308,7 +14401,8 @@
    ],
    "reject_why": {
     "gravity": "Examiners don't accept 'gravity' on its own. The force is called weight (or gravitational force).",
-    "gravitation": "Examiners don't accept 'gravity' on its own. The force is called weight (or gravitational force).",
+    "gravitation": "Say what it is: the gravitational force, called weight.",
+    "gravitational": "Say what it is: the gravitational force, called weight.",
     "mass": "Mass is the amount of matter, in kg. The force caused by gravity is weight, in N.",
     "gravitational field strength": "Field strength, g, is the force on each kilogram (N/kg). The force itself is the weight.",
     "g": "g is the gravitational field strength, not the force. The force is called weight.",
@@ -14479,7 +14573,9 @@
     "the tension in the cable",
     "cable tension",
     "tensile force",
-    "tension (pull)"
+    "tension (pull)",
+    "tensional force",
+    "tensional"
    ],
    "reject": [
     "weight",
@@ -14492,7 +14588,9 @@
     "thrust",
     "compression",
     "lift",
-    "support force"
+    "support force",
+    "the pull of the cable",
+    "pull of the cable"
    ],
    "tests": {
     "right": [
@@ -14505,7 +14603,9 @@
      "tension from the cable",
      "upward tension",
      "tensile",
-     "tension pulling up"
+     "tension pulling up",
+     "tensional force",
+     "tensional force from the cable"
     ],
     "wrong": [
      "weight",
@@ -14514,7 +14614,8 @@
      "normal reaction",
      "pull",
      "compression",
-     "not tension"
+     "not tension",
+     "the pull of the cable"
     ]
    },
    "feedback": "A stretched rope, string or cable pulls on whatever it is attached to: this force is tension. Here it balances the lamp's weight.",
@@ -14532,10 +14633,13 @@
     "thrust": "Thrust is a driving force from an engine. A cable pulls with tension.",
     "compression": "The cable is being stretched, not squashed. A stretched cable pulls with tension.",
     "lift": "Lift is the force on a wing. A cable pulls with tension.",
-    "support force": "Name the force: a cable pulls with tension."
+    "support force": "Name the force: a cable pulls with tension.",
+    "the pull of the cable": "Name the force: a cable pulls with tension.",
+    "pull of the cable": "Name the force: a cable pulls with tension."
    },
    "not_with": [
-    "S6-29"
+    "S6-29",
+    "S6-07"
    ],
    "accept_if": [
     [
@@ -14543,6 +14647,9 @@
     ],
     [
      "tensile"
+    ],
+    [
+     "tensional"
     ]
    ],
    "reject_words": [
@@ -14637,7 +14744,9 @@
     "upthrust from the floor": "Upthrust is the push of a liquid or gas. A solid floor pushes up with the normal reaction."
    },
    "not_with": [
-    "S6-15"
+    "S6-15",
+    "S6-07",
+    "S6-28"
    ],
    "accept_if": [
     [
@@ -15154,9 +15263,9 @@
      "why": ""
     },
     {
-     "t": "They must be touching each other.",
+     "t": "They must both be very large objects.",
      "ok": false,
-     "why": "Gravity is a non-contact force: the Earth pulls on the Moon across space."
+     "why": "Every mass attracts every other mass. Between small objects the force is just too tiny to notice."
     },
     {
      "t": "They must both carry an electric charge.",
@@ -15204,6 +15313,7 @@
     "tension",
     "normal reaction",
     "reaction",
+    "reaction force",
     "weight",
     "gravity",
     "drag",
@@ -15233,7 +15343,8 @@
      "push",
      "drag",
      "up thrust",
-     "not thrust"
+     "not thrust",
+     "reaction force"
     ]
    },
    "feedback": "Engines, propellers and jets produce a driving force called thrust. Upthrust is something different: the upward push of a liquid or gas.",
@@ -15245,7 +15356,8 @@
     "lift": "Lift is the force on a wing from the air flowing past it. An engine's driving force is thrust.",
     "tension": "Tension is the pull of a stretched rope. An engine's driving force is thrust.",
     "normal reaction": "Normal reaction is the push of a surface. An engine's driving force is thrust.",
-    "reaction": "Name the force on the rocket: an engine's driving force is thrust.",
+    "reaction": "It is the reaction to the rocket pushing the gas out, but the force has a name: thrust.",
+    "reaction force": "It is the reaction to the rocket pushing the gas out, but the force has a name: thrust.",
     "weight": "Weight pulls the rocket down. The engines' upward push is thrust.",
     "gravity": "Gravity pulls the rocket down (its weight). The engines' upward push is thrust.",
     "drag": "Drag acts against motion through air. The engines' push is thrust.",
@@ -15343,7 +15455,8 @@
     "pressure": "Name the force: air resistance (drag)."
    },
    "not_with": [
-    "S6-17"
+    "S6-17",
+    "S6-28"
    ],
    "use": [
     "check",
@@ -15520,8 +15633,8 @@
    "stem": "Spot the error. A student describes the forces on a ship floating at rest in a harbour.",
    "lines": [
     "The ship's weight acts downwards.",
-    "The water pushes up on the ship.",
-    "This upward force is called normal reaction.",
+    "The water exerts a force on the ship.",
+    "This force is called normal reaction.",
     "The two forces are equal in size."
    ],
    "wrong": 2,
@@ -15529,22 +15642,22 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "This upward force is called upthrust.",
+      "t": "This force is called upthrust.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "This upward force is called thrust.",
+      "t": "This force is called thrust.",
       "ok": false,
       "why": "Thrust is the driving force from an engine or propeller. The water's upward push is upthrust."
      },
      {
-      "t": "This upward force is called tension.",
+      "t": "This force is called tension.",
       "ok": false,
       "why": "Tension is the pull of a stretched rope or cable. The water pushes up with upthrust."
      },
      {
-      "t": "This upward force is called lift.",
+      "t": "This force is called lift.",
       "ok": false,
       "why": "Lift is the force on a wing in moving air. The water pushes up with upthrust."
      }
@@ -15983,17 +16096,17 @@
    "stem": "A student pushes horizontally on a heavy box resting on a flat floor with a force of 50 N, but the box does not move. What is the friction force on the box?",
    "options": [
     {
-     "t": "50 N, in the opposite direction to the push",
+     "t": "50 N, acting against the push",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Less than 50 N, in the opposite direction to the push",
+     "t": "Less than 50 N, acting against the push",
      "ok": false,
      "why": "Then the forces wouldn't balance and the box would move. It stays still, so friction is exactly 50 N."
     },
     {
-     "t": "More than 50 N, in the opposite direction to the push",
+     "t": "More than 50 N, acting against the push",
      "ok": false,
      "why": "Then the box would move backwards towards the student. It stays still, so the forces balance: 50 N."
     },
@@ -16051,7 +16164,9 @@
     "opposes motion"
    ],
    "not_with": [
-    "S6-03"
+    "S6-03",
+    "S6-11",
+    "S6-20"
    ],
    "use": [
     "check",
@@ -16493,6 +16608,9 @@
    "key_terms": [
     "resultant force",
     "balanced forces"
+   ],
+   "not_with": [
+    "S7-17"
    ],
    "use": [
     "check",
@@ -17229,27 +17347,27 @@
    "stem": "A ball rests on the ground. Which describes the forces acting on it?",
    "options": [
     {
-     "t": "Its weight and the ground's push, equal in size.",
+     "t": "Its weight and the normal reaction, equal in size.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Its weight and the ground's push; the weight is larger.",
+     "t": "Its weight and the normal reaction; the weight is larger.",
      "ok": false,
      "why": "Then there would be a resultant force downwards and the ball would move down. At rest, the forces are equal."
     },
     {
      "t": "Only its weight, as nothing pushes up on it.",
      "ok": false,
-     "why": "If only the weight acted, the ball would accelerate downwards. The ground pushes up with an equal force."
+     "why": "If only the weight acted, the ball would accelerate downwards. The ground pushes up on it with the normal reaction, equal to the weight."
     },
     {
      "t": "No forces at all, as the ball is not moving.",
      "ok": false,
-     "why": "Forces still act on an object at rest. Its weight pulls down and the ground pushes up."
+     "why": "Forces still act on an object at rest. Its weight pulls down and the normal reaction from the ground pushes up."
     }
    ],
-   "feedback": "At rest, the resultant force is zero: the weight (down) and the upward force from the ground are equal and opposite.",
+   "feedback": "At rest, the resultant force is zero: the weight (down) and the normal reaction from the ground (up) are equal and opposite.",
    "key_terms": [
     "weight",
     "balanced forces"
@@ -17293,7 +17411,943 @@
     "nil",
     "no net force",
     "net force is zero",
-    "zero net force"
+    "zero net force",
+    "0 it is not accelerating",
+    "0 its not accelerating",
+    "0 it isnt accelerating",
+    "0 it does not accelerate",
+    "0 it doesnt accelerate",
+    "0 it is not speeding up or slowing down",
+    "0 its speed is not changing",
+    "0 its speed does not change",
+    "0 its speed doesnt change",
+    "0 the speed is not changing",
+    "0 the speed does not change",
+    "0 its velocity is not changing",
+    "0 its velocity does not change",
+    "0 its velocity doesnt change",
+    "0 the velocity doesnt change",
+    "0 its speed isnt changing",
+    "0 the car is not accelerating",
+    "0 the car isnt accelerating",
+    "0 because it is not accelerating",
+    "0 because its not accelerating",
+    "0 because it isnt accelerating",
+    "0 because it does not accelerate",
+    "0 because it doesnt accelerate",
+    "0 because it is not speeding up or slowing down",
+    "0 because its speed is not changing",
+    "0 because its speed does not change",
+    "0 because its speed doesnt change",
+    "0 because the speed is not changing",
+    "0 because the speed does not change",
+    "0 because its velocity is not changing",
+    "0 because its velocity does not change",
+    "0 because its velocity doesnt change",
+    "0 because the velocity doesnt change",
+    "0 because its speed isnt changing",
+    "0 because the car is not accelerating",
+    "0 because the car isnt accelerating",
+    "0 as it is not accelerating",
+    "0 as its not accelerating",
+    "0 as it isnt accelerating",
+    "0 as it does not accelerate",
+    "0 as it doesnt accelerate",
+    "0 as it is not speeding up or slowing down",
+    "0 as its speed is not changing",
+    "0 as its speed does not change",
+    "0 as its speed doesnt change",
+    "0 as the speed is not changing",
+    "0 as the speed does not change",
+    "0 as its velocity is not changing",
+    "0 as its velocity does not change",
+    "0 as its velocity doesnt change",
+    "0 as the velocity doesnt change",
+    "0 as its speed isnt changing",
+    "0 as the car is not accelerating",
+    "0 as the car isnt accelerating",
+    "0 since it is not accelerating",
+    "0 since its not accelerating",
+    "0 since it isnt accelerating",
+    "0 since it does not accelerate",
+    "0 since it doesnt accelerate",
+    "0 since it is not speeding up or slowing down",
+    "0 since its speed is not changing",
+    "0 since its speed does not change",
+    "0 since its speed doesnt change",
+    "0 since the speed is not changing",
+    "0 since the speed does not change",
+    "0 since its velocity is not changing",
+    "0 since its velocity does not change",
+    "0 since its velocity doesnt change",
+    "0 since the velocity doesnt change",
+    "0 since its speed isnt changing",
+    "0 since the car is not accelerating",
+    "0 since the car isnt accelerating",
+    "0 N it is not accelerating",
+    "0 N its not accelerating",
+    "0 N it isnt accelerating",
+    "0 N it does not accelerate",
+    "0 N it doesnt accelerate",
+    "0 N it is not speeding up or slowing down",
+    "0 N its speed is not changing",
+    "0 N its speed does not change",
+    "0 N its speed doesnt change",
+    "0 N the speed is not changing",
+    "0 N the speed does not change",
+    "0 N its velocity is not changing",
+    "0 N its velocity does not change",
+    "0 N its velocity doesnt change",
+    "0 N the velocity doesnt change",
+    "0 N its speed isnt changing",
+    "0 N the car is not accelerating",
+    "0 N the car isnt accelerating",
+    "0 N because it is not accelerating",
+    "0 N because its not accelerating",
+    "0 N because it isnt accelerating",
+    "0 N because it does not accelerate",
+    "0 N because it doesnt accelerate",
+    "0 N because it is not speeding up or slowing down",
+    "0 N because its speed is not changing",
+    "0 N because its speed does not change",
+    "0 N because its speed doesnt change",
+    "0 N because the speed is not changing",
+    "0 N because the speed does not change",
+    "0 N because its velocity is not changing",
+    "0 N because its velocity does not change",
+    "0 N because its velocity doesnt change",
+    "0 N because the velocity doesnt change",
+    "0 N because its speed isnt changing",
+    "0 N because the car is not accelerating",
+    "0 N because the car isnt accelerating",
+    "0 N as it is not accelerating",
+    "0 N as its not accelerating",
+    "0 N as it isnt accelerating",
+    "0 N as it does not accelerate",
+    "0 N as it doesnt accelerate",
+    "0 N as it is not speeding up or slowing down",
+    "0 N as its speed is not changing",
+    "0 N as its speed does not change",
+    "0 N as its speed doesnt change",
+    "0 N as the speed is not changing",
+    "0 N as the speed does not change",
+    "0 N as its velocity is not changing",
+    "0 N as its velocity does not change",
+    "0 N as its velocity doesnt change",
+    "0 N as the velocity doesnt change",
+    "0 N as its speed isnt changing",
+    "0 N as the car is not accelerating",
+    "0 N as the car isnt accelerating",
+    "0 N since it is not accelerating",
+    "0 N since its not accelerating",
+    "0 N since it isnt accelerating",
+    "0 N since it does not accelerate",
+    "0 N since it doesnt accelerate",
+    "0 N since it is not speeding up or slowing down",
+    "0 N since its speed is not changing",
+    "0 N since its speed does not change",
+    "0 N since its speed doesnt change",
+    "0 N since the speed is not changing",
+    "0 N since the speed does not change",
+    "0 N since its velocity is not changing",
+    "0 N since its velocity does not change",
+    "0 N since its velocity doesnt change",
+    "0 N since the velocity doesnt change",
+    "0 N since its speed isnt changing",
+    "0 N since the car is not accelerating",
+    "0 N since the car isnt accelerating",
+    "zero it is not accelerating",
+    "zero its not accelerating",
+    "zero it isnt accelerating",
+    "zero it does not accelerate",
+    "zero it doesnt accelerate",
+    "zero it is not speeding up or slowing down",
+    "zero its speed is not changing",
+    "zero its speed does not change",
+    "zero its speed doesnt change",
+    "zero the speed is not changing",
+    "zero the speed does not change",
+    "zero its velocity is not changing",
+    "zero its velocity does not change",
+    "zero its velocity doesnt change",
+    "zero the velocity doesnt change",
+    "zero its speed isnt changing",
+    "zero the car is not accelerating",
+    "zero the car isnt accelerating",
+    "zero because it is not accelerating",
+    "zero because its not accelerating",
+    "zero because it isnt accelerating",
+    "zero because it does not accelerate",
+    "zero because it doesnt accelerate",
+    "zero because it is not speeding up or slowing down",
+    "zero because its speed is not changing",
+    "zero because its speed does not change",
+    "zero because its speed doesnt change",
+    "zero because the speed is not changing",
+    "zero because the speed does not change",
+    "zero because its velocity is not changing",
+    "zero because its velocity does not change",
+    "zero because its velocity doesnt change",
+    "zero because the velocity doesnt change",
+    "zero because its speed isnt changing",
+    "zero because the car is not accelerating",
+    "zero because the car isnt accelerating",
+    "zero as it is not accelerating",
+    "zero as its not accelerating",
+    "zero as it isnt accelerating",
+    "zero as it does not accelerate",
+    "zero as it doesnt accelerate",
+    "zero as it is not speeding up or slowing down",
+    "zero as its speed is not changing",
+    "zero as its speed does not change",
+    "zero as its speed doesnt change",
+    "zero as the speed is not changing",
+    "zero as the speed does not change",
+    "zero as its velocity is not changing",
+    "zero as its velocity does not change",
+    "zero as its velocity doesnt change",
+    "zero as the velocity doesnt change",
+    "zero as its speed isnt changing",
+    "zero as the car is not accelerating",
+    "zero as the car isnt accelerating",
+    "zero since it is not accelerating",
+    "zero since its not accelerating",
+    "zero since it isnt accelerating",
+    "zero since it does not accelerate",
+    "zero since it doesnt accelerate",
+    "zero since it is not speeding up or slowing down",
+    "zero since its speed is not changing",
+    "zero since its speed does not change",
+    "zero since its speed doesnt change",
+    "zero since the speed is not changing",
+    "zero since the speed does not change",
+    "zero since its velocity is not changing",
+    "zero since its velocity does not change",
+    "zero since its velocity doesnt change",
+    "zero since the velocity doesnt change",
+    "zero since its speed isnt changing",
+    "zero since the car is not accelerating",
+    "zero since the car isnt accelerating",
+    "zero N it is not accelerating",
+    "zero N its not accelerating",
+    "zero N it isnt accelerating",
+    "zero N it does not accelerate",
+    "zero N it doesnt accelerate",
+    "zero N it is not speeding up or slowing down",
+    "zero N its speed is not changing",
+    "zero N its speed does not change",
+    "zero N its speed doesnt change",
+    "zero N the speed is not changing",
+    "zero N the speed does not change",
+    "zero N its velocity is not changing",
+    "zero N its velocity does not change",
+    "zero N its velocity doesnt change",
+    "zero N the velocity doesnt change",
+    "zero N its speed isnt changing",
+    "zero N the car is not accelerating",
+    "zero N the car isnt accelerating",
+    "zero N because it is not accelerating",
+    "zero N because its not accelerating",
+    "zero N because it isnt accelerating",
+    "zero N because it does not accelerate",
+    "zero N because it doesnt accelerate",
+    "zero N because it is not speeding up or slowing down",
+    "zero N because its speed is not changing",
+    "zero N because its speed does not change",
+    "zero N because its speed doesnt change",
+    "zero N because the speed is not changing",
+    "zero N because the speed does not change",
+    "zero N because its velocity is not changing",
+    "zero N because its velocity does not change",
+    "zero N because its velocity doesnt change",
+    "zero N because the velocity doesnt change",
+    "zero N because its speed isnt changing",
+    "zero N because the car is not accelerating",
+    "zero N because the car isnt accelerating",
+    "zero N as it is not accelerating",
+    "zero N as its not accelerating",
+    "zero N as it isnt accelerating",
+    "zero N as it does not accelerate",
+    "zero N as it doesnt accelerate",
+    "zero N as it is not speeding up or slowing down",
+    "zero N as its speed is not changing",
+    "zero N as its speed does not change",
+    "zero N as its speed doesnt change",
+    "zero N as the speed is not changing",
+    "zero N as the speed does not change",
+    "zero N as its velocity is not changing",
+    "zero N as its velocity does not change",
+    "zero N as its velocity doesnt change",
+    "zero N as the velocity doesnt change",
+    "zero N as its speed isnt changing",
+    "zero N as the car is not accelerating",
+    "zero N as the car isnt accelerating",
+    "zero N since it is not accelerating",
+    "zero N since its not accelerating",
+    "zero N since it isnt accelerating",
+    "zero N since it does not accelerate",
+    "zero N since it doesnt accelerate",
+    "zero N since it is not speeding up or slowing down",
+    "zero N since its speed is not changing",
+    "zero N since its speed does not change",
+    "zero N since its speed doesnt change",
+    "zero N since the speed is not changing",
+    "zero N since the speed does not change",
+    "zero N since its velocity is not changing",
+    "zero N since its velocity does not change",
+    "zero N since its velocity doesnt change",
+    "zero N since the velocity doesnt change",
+    "zero N since its speed isnt changing",
+    "zero N since the car is not accelerating",
+    "zero N since the car isnt accelerating",
+    "it is zero it is not accelerating",
+    "it is zero its not accelerating",
+    "it is zero it isnt accelerating",
+    "it is zero it does not accelerate",
+    "it is zero it doesnt accelerate",
+    "it is zero it is not speeding up or slowing down",
+    "it is zero its speed is not changing",
+    "it is zero its speed does not change",
+    "it is zero its speed doesnt change",
+    "it is zero the speed is not changing",
+    "it is zero the speed does not change",
+    "it is zero its velocity is not changing",
+    "it is zero its velocity does not change",
+    "it is zero its velocity doesnt change",
+    "it is zero the velocity doesnt change",
+    "it is zero its speed isnt changing",
+    "it is zero the car is not accelerating",
+    "it is zero the car isnt accelerating",
+    "it is zero because it is not accelerating",
+    "it is zero because its not accelerating",
+    "it is zero because it isnt accelerating",
+    "it is zero because it does not accelerate",
+    "it is zero because it doesnt accelerate",
+    "it is zero because it is not speeding up or slowing down",
+    "it is zero because its speed is not changing",
+    "it is zero because its speed does not change",
+    "it is zero because its speed doesnt change",
+    "it is zero because the speed is not changing",
+    "it is zero because the speed does not change",
+    "it is zero because its velocity is not changing",
+    "it is zero because its velocity does not change",
+    "it is zero because its velocity doesnt change",
+    "it is zero because the velocity doesnt change",
+    "it is zero because its speed isnt changing",
+    "it is zero because the car is not accelerating",
+    "it is zero because the car isnt accelerating",
+    "it is zero as it is not accelerating",
+    "it is zero as its not accelerating",
+    "it is zero as it isnt accelerating",
+    "it is zero as it does not accelerate",
+    "it is zero as it doesnt accelerate",
+    "it is zero as it is not speeding up or slowing down",
+    "it is zero as its speed is not changing",
+    "it is zero as its speed does not change",
+    "it is zero as its speed doesnt change",
+    "it is zero as the speed is not changing",
+    "it is zero as the speed does not change",
+    "it is zero as its velocity is not changing",
+    "it is zero as its velocity does not change",
+    "it is zero as its velocity doesnt change",
+    "it is zero as the velocity doesnt change",
+    "it is zero as its speed isnt changing",
+    "it is zero as the car is not accelerating",
+    "it is zero as the car isnt accelerating",
+    "it is zero since it is not accelerating",
+    "it is zero since its not accelerating",
+    "it is zero since it isnt accelerating",
+    "it is zero since it does not accelerate",
+    "it is zero since it doesnt accelerate",
+    "it is zero since it is not speeding up or slowing down",
+    "it is zero since its speed is not changing",
+    "it is zero since its speed does not change",
+    "it is zero since its speed doesnt change",
+    "it is zero since the speed is not changing",
+    "it is zero since the speed does not change",
+    "it is zero since its velocity is not changing",
+    "it is zero since its velocity does not change",
+    "it is zero since its velocity doesnt change",
+    "it is zero since the velocity doesnt change",
+    "it is zero since its speed isnt changing",
+    "it is zero since the car is not accelerating",
+    "it is zero since the car isnt accelerating",
+    "it is 0 N it is not accelerating",
+    "it is 0 N its not accelerating",
+    "it is 0 N it isnt accelerating",
+    "it is 0 N it does not accelerate",
+    "it is 0 N it doesnt accelerate",
+    "it is 0 N it is not speeding up or slowing down",
+    "it is 0 N its speed is not changing",
+    "it is 0 N its speed does not change",
+    "it is 0 N its speed doesnt change",
+    "it is 0 N the speed is not changing",
+    "it is 0 N the speed does not change",
+    "it is 0 N its velocity is not changing",
+    "it is 0 N its velocity does not change",
+    "it is 0 N its velocity doesnt change",
+    "it is 0 N the velocity doesnt change",
+    "it is 0 N its speed isnt changing",
+    "it is 0 N the car is not accelerating",
+    "it is 0 N the car isnt accelerating",
+    "it is 0 N because it is not accelerating",
+    "it is 0 N because its not accelerating",
+    "it is 0 N because it isnt accelerating",
+    "it is 0 N because it does not accelerate",
+    "it is 0 N because it doesnt accelerate",
+    "it is 0 N because it is not speeding up or slowing down",
+    "it is 0 N because its speed is not changing",
+    "it is 0 N because its speed does not change",
+    "it is 0 N because its speed doesnt change",
+    "it is 0 N because the speed is not changing",
+    "it is 0 N because the speed does not change",
+    "it is 0 N because its velocity is not changing",
+    "it is 0 N because its velocity does not change",
+    "it is 0 N because its velocity doesnt change",
+    "it is 0 N because the velocity doesnt change",
+    "it is 0 N because its speed isnt changing",
+    "it is 0 N because the car is not accelerating",
+    "it is 0 N because the car isnt accelerating",
+    "it is 0 N as it is not accelerating",
+    "it is 0 N as its not accelerating",
+    "it is 0 N as it isnt accelerating",
+    "it is 0 N as it does not accelerate",
+    "it is 0 N as it doesnt accelerate",
+    "it is 0 N as it is not speeding up or slowing down",
+    "it is 0 N as its speed is not changing",
+    "it is 0 N as its speed does not change",
+    "it is 0 N as its speed doesnt change",
+    "it is 0 N as the speed is not changing",
+    "it is 0 N as the speed does not change",
+    "it is 0 N as its velocity is not changing",
+    "it is 0 N as its velocity does not change",
+    "it is 0 N as its velocity doesnt change",
+    "it is 0 N as the velocity doesnt change",
+    "it is 0 N as its speed isnt changing",
+    "it is 0 N as the car is not accelerating",
+    "it is 0 N as the car isnt accelerating",
+    "it is 0 N since it is not accelerating",
+    "it is 0 N since its not accelerating",
+    "it is 0 N since it isnt accelerating",
+    "it is 0 N since it does not accelerate",
+    "it is 0 N since it doesnt accelerate",
+    "it is 0 N since it is not speeding up or slowing down",
+    "it is 0 N since its speed is not changing",
+    "it is 0 N since its speed does not change",
+    "it is 0 N since its speed doesnt change",
+    "it is 0 N since the speed is not changing",
+    "it is 0 N since the speed does not change",
+    "it is 0 N since its velocity is not changing",
+    "it is 0 N since its velocity does not change",
+    "it is 0 N since its velocity doesnt change",
+    "it is 0 N since the velocity doesnt change",
+    "it is 0 N since its speed isnt changing",
+    "it is 0 N since the car is not accelerating",
+    "it is 0 N since the car isnt accelerating",
+    "its zero it is not accelerating",
+    "its zero its not accelerating",
+    "its zero it isnt accelerating",
+    "its zero it does not accelerate",
+    "its zero it doesnt accelerate",
+    "its zero it is not speeding up or slowing down",
+    "its zero its speed is not changing",
+    "its zero its speed does not change",
+    "its zero its speed doesnt change",
+    "its zero the speed is not changing",
+    "its zero the speed does not change",
+    "its zero its velocity is not changing",
+    "its zero its velocity does not change",
+    "its zero its velocity doesnt change",
+    "its zero the velocity doesnt change",
+    "its zero its speed isnt changing",
+    "its zero the car is not accelerating",
+    "its zero the car isnt accelerating",
+    "its zero because it is not accelerating",
+    "its zero because its not accelerating",
+    "its zero because it isnt accelerating",
+    "its zero because it does not accelerate",
+    "its zero because it doesnt accelerate",
+    "its zero because it is not speeding up or slowing down",
+    "its zero because its speed is not changing",
+    "its zero because its speed does not change",
+    "its zero because its speed doesnt change",
+    "its zero because the speed is not changing",
+    "its zero because the speed does not change",
+    "its zero because its velocity is not changing",
+    "its zero because its velocity does not change",
+    "its zero because its velocity doesnt change",
+    "its zero because the velocity doesnt change",
+    "its zero because its speed isnt changing",
+    "its zero because the car is not accelerating",
+    "its zero because the car isnt accelerating",
+    "its zero as it is not accelerating",
+    "its zero as its not accelerating",
+    "its zero as it isnt accelerating",
+    "its zero as it does not accelerate",
+    "its zero as it doesnt accelerate",
+    "its zero as it is not speeding up or slowing down",
+    "its zero as its speed is not changing",
+    "its zero as its speed does not change",
+    "its zero as its speed doesnt change",
+    "its zero as the speed is not changing",
+    "its zero as the speed does not change",
+    "its zero as its velocity is not changing",
+    "its zero as its velocity does not change",
+    "its zero as its velocity doesnt change",
+    "its zero as the velocity doesnt change",
+    "its zero as its speed isnt changing",
+    "its zero as the car is not accelerating",
+    "its zero as the car isnt accelerating",
+    "its zero since it is not accelerating",
+    "its zero since its not accelerating",
+    "its zero since it isnt accelerating",
+    "its zero since it does not accelerate",
+    "its zero since it doesnt accelerate",
+    "its zero since it is not speeding up or slowing down",
+    "its zero since its speed is not changing",
+    "its zero since its speed does not change",
+    "its zero since its speed doesnt change",
+    "its zero since the speed is not changing",
+    "its zero since the speed does not change",
+    "its zero since its velocity is not changing",
+    "its zero since its velocity does not change",
+    "its zero since its velocity doesnt change",
+    "its zero since the velocity doesnt change",
+    "its zero since its speed isnt changing",
+    "its zero since the car is not accelerating",
+    "its zero since the car isnt accelerating",
+    "the resultant force is zero it is not accelerating",
+    "the resultant force is zero its not accelerating",
+    "the resultant force is zero it isnt accelerating",
+    "the resultant force is zero it does not accelerate",
+    "the resultant force is zero it doesnt accelerate",
+    "the resultant force is zero it is not speeding up or slowing down",
+    "the resultant force is zero its speed is not changing",
+    "the resultant force is zero its speed does not change",
+    "the resultant force is zero its speed doesnt change",
+    "the resultant force is zero the speed is not changing",
+    "the resultant force is zero the speed does not change",
+    "the resultant force is zero its velocity is not changing",
+    "the resultant force is zero its velocity does not change",
+    "the resultant force is zero its velocity doesnt change",
+    "the resultant force is zero the velocity doesnt change",
+    "the resultant force is zero its speed isnt changing",
+    "the resultant force is zero the car is not accelerating",
+    "the resultant force is zero the car isnt accelerating",
+    "the resultant force is zero because it is not accelerating",
+    "the resultant force is zero because its not accelerating",
+    "the resultant force is zero because it isnt accelerating",
+    "the resultant force is zero because it does not accelerate",
+    "the resultant force is zero because it doesnt accelerate",
+    "the resultant force is zero because it is not speeding up or slowing down",
+    "the resultant force is zero because its speed is not changing",
+    "the resultant force is zero because its speed does not change",
+    "the resultant force is zero because its speed doesnt change",
+    "the resultant force is zero because the speed is not changing",
+    "the resultant force is zero because the speed does not change",
+    "the resultant force is zero because its velocity is not changing",
+    "the resultant force is zero because its velocity does not change",
+    "the resultant force is zero because its velocity doesnt change",
+    "the resultant force is zero because the velocity doesnt change",
+    "the resultant force is zero because its speed isnt changing",
+    "the resultant force is zero because the car is not accelerating",
+    "the resultant force is zero because the car isnt accelerating",
+    "the resultant force is zero as it is not accelerating",
+    "the resultant force is zero as its not accelerating",
+    "the resultant force is zero as it isnt accelerating",
+    "the resultant force is zero as it does not accelerate",
+    "the resultant force is zero as it doesnt accelerate",
+    "the resultant force is zero as it is not speeding up or slowing down",
+    "the resultant force is zero as its speed is not changing",
+    "the resultant force is zero as its speed does not change",
+    "the resultant force is zero as its speed doesnt change",
+    "the resultant force is zero as the speed is not changing",
+    "the resultant force is zero as the speed does not change",
+    "the resultant force is zero as its velocity is not changing",
+    "the resultant force is zero as its velocity does not change",
+    "the resultant force is zero as its velocity doesnt change",
+    "the resultant force is zero as the velocity doesnt change",
+    "the resultant force is zero as its speed isnt changing",
+    "the resultant force is zero as the car is not accelerating",
+    "the resultant force is zero as the car isnt accelerating",
+    "the resultant force is zero since it is not accelerating",
+    "the resultant force is zero since its not accelerating",
+    "the resultant force is zero since it isnt accelerating",
+    "the resultant force is zero since it does not accelerate",
+    "the resultant force is zero since it doesnt accelerate",
+    "the resultant force is zero since it is not speeding up or slowing down",
+    "the resultant force is zero since its speed is not changing",
+    "the resultant force is zero since its speed does not change",
+    "the resultant force is zero since its speed doesnt change",
+    "the resultant force is zero since the speed is not changing",
+    "the resultant force is zero since the speed does not change",
+    "the resultant force is zero since its velocity is not changing",
+    "the resultant force is zero since its velocity does not change",
+    "the resultant force is zero since its velocity doesnt change",
+    "the resultant force is zero since the velocity doesnt change",
+    "the resultant force is zero since its speed isnt changing",
+    "the resultant force is zero since the car is not accelerating",
+    "the resultant force is zero since the car isnt accelerating",
+    "resultant force is zero it is not accelerating",
+    "resultant force is zero its not accelerating",
+    "resultant force is zero it isnt accelerating",
+    "resultant force is zero it does not accelerate",
+    "resultant force is zero it doesnt accelerate",
+    "resultant force is zero it is not speeding up or slowing down",
+    "resultant force is zero its speed is not changing",
+    "resultant force is zero its speed does not change",
+    "resultant force is zero its speed doesnt change",
+    "resultant force is zero the speed is not changing",
+    "resultant force is zero the speed does not change",
+    "resultant force is zero its velocity is not changing",
+    "resultant force is zero its velocity does not change",
+    "resultant force is zero its velocity doesnt change",
+    "resultant force is zero the velocity doesnt change",
+    "resultant force is zero its speed isnt changing",
+    "resultant force is zero the car is not accelerating",
+    "resultant force is zero the car isnt accelerating",
+    "resultant force is zero because it is not accelerating",
+    "resultant force is zero because its not accelerating",
+    "resultant force is zero because it isnt accelerating",
+    "resultant force is zero because it does not accelerate",
+    "resultant force is zero because it doesnt accelerate",
+    "resultant force is zero because it is not speeding up or slowing down",
+    "resultant force is zero because its speed is not changing",
+    "resultant force is zero because its speed does not change",
+    "resultant force is zero because its speed doesnt change",
+    "resultant force is zero because the speed is not changing",
+    "resultant force is zero because the speed does not change",
+    "resultant force is zero because its velocity is not changing",
+    "resultant force is zero because its velocity does not change",
+    "resultant force is zero because its velocity doesnt change",
+    "resultant force is zero because the velocity doesnt change",
+    "resultant force is zero because its speed isnt changing",
+    "resultant force is zero because the car is not accelerating",
+    "resultant force is zero because the car isnt accelerating",
+    "resultant force is zero as it is not accelerating",
+    "resultant force is zero as its not accelerating",
+    "resultant force is zero as it isnt accelerating",
+    "resultant force is zero as it does not accelerate",
+    "resultant force is zero as it doesnt accelerate",
+    "resultant force is zero as it is not speeding up or slowing down",
+    "resultant force is zero as its speed is not changing",
+    "resultant force is zero as its speed does not change",
+    "resultant force is zero as its speed doesnt change",
+    "resultant force is zero as the speed is not changing",
+    "resultant force is zero as the speed does not change",
+    "resultant force is zero as its velocity is not changing",
+    "resultant force is zero as its velocity does not change",
+    "resultant force is zero as its velocity doesnt change",
+    "resultant force is zero as the velocity doesnt change",
+    "resultant force is zero as its speed isnt changing",
+    "resultant force is zero as the car is not accelerating",
+    "resultant force is zero as the car isnt accelerating",
+    "resultant force is zero since it is not accelerating",
+    "resultant force is zero since its not accelerating",
+    "resultant force is zero since it isnt accelerating",
+    "resultant force is zero since it does not accelerate",
+    "resultant force is zero since it doesnt accelerate",
+    "resultant force is zero since it is not speeding up or slowing down",
+    "resultant force is zero since its speed is not changing",
+    "resultant force is zero since its speed does not change",
+    "resultant force is zero since its speed doesnt change",
+    "resultant force is zero since the speed is not changing",
+    "resultant force is zero since the speed does not change",
+    "resultant force is zero since its velocity is not changing",
+    "resultant force is zero since its velocity does not change",
+    "resultant force is zero since its velocity doesnt change",
+    "resultant force is zero since the velocity doesnt change",
+    "resultant force is zero since its speed isnt changing",
+    "resultant force is zero since the car is not accelerating",
+    "resultant force is zero since the car isnt accelerating",
+    "no resultant force it is not accelerating",
+    "no resultant force its not accelerating",
+    "no resultant force it isnt accelerating",
+    "no resultant force it does not accelerate",
+    "no resultant force it doesnt accelerate",
+    "no resultant force it is not speeding up or slowing down",
+    "no resultant force its speed is not changing",
+    "no resultant force its speed does not change",
+    "no resultant force its speed doesnt change",
+    "no resultant force the speed is not changing",
+    "no resultant force the speed does not change",
+    "no resultant force its velocity is not changing",
+    "no resultant force its velocity does not change",
+    "no resultant force its velocity doesnt change",
+    "no resultant force the velocity doesnt change",
+    "no resultant force its speed isnt changing",
+    "no resultant force the car is not accelerating",
+    "no resultant force the car isnt accelerating",
+    "no resultant force because it is not accelerating",
+    "no resultant force because its not accelerating",
+    "no resultant force because it isnt accelerating",
+    "no resultant force because it does not accelerate",
+    "no resultant force because it doesnt accelerate",
+    "no resultant force because it is not speeding up or slowing down",
+    "no resultant force because its speed is not changing",
+    "no resultant force because its speed does not change",
+    "no resultant force because its speed doesnt change",
+    "no resultant force because the speed is not changing",
+    "no resultant force because the speed does not change",
+    "no resultant force because its velocity is not changing",
+    "no resultant force because its velocity does not change",
+    "no resultant force because its velocity doesnt change",
+    "no resultant force because the velocity doesnt change",
+    "no resultant force because its speed isnt changing",
+    "no resultant force because the car is not accelerating",
+    "no resultant force because the car isnt accelerating",
+    "no resultant force as it is not accelerating",
+    "no resultant force as its not accelerating",
+    "no resultant force as it isnt accelerating",
+    "no resultant force as it does not accelerate",
+    "no resultant force as it doesnt accelerate",
+    "no resultant force as it is not speeding up or slowing down",
+    "no resultant force as its speed is not changing",
+    "no resultant force as its speed does not change",
+    "no resultant force as its speed doesnt change",
+    "no resultant force as the speed is not changing",
+    "no resultant force as the speed does not change",
+    "no resultant force as its velocity is not changing",
+    "no resultant force as its velocity does not change",
+    "no resultant force as its velocity doesnt change",
+    "no resultant force as the velocity doesnt change",
+    "no resultant force as its speed isnt changing",
+    "no resultant force as the car is not accelerating",
+    "no resultant force as the car isnt accelerating",
+    "no resultant force since it is not accelerating",
+    "no resultant force since its not accelerating",
+    "no resultant force since it isnt accelerating",
+    "no resultant force since it does not accelerate",
+    "no resultant force since it doesnt accelerate",
+    "no resultant force since it is not speeding up or slowing down",
+    "no resultant force since its speed is not changing",
+    "no resultant force since its speed does not change",
+    "no resultant force since its speed doesnt change",
+    "no resultant force since the speed is not changing",
+    "no resultant force since the speed does not change",
+    "no resultant force since its velocity is not changing",
+    "no resultant force since its velocity does not change",
+    "no resultant force since its velocity doesnt change",
+    "no resultant force since the velocity doesnt change",
+    "no resultant force since its speed isnt changing",
+    "no resultant force since the car is not accelerating",
+    "no resultant force since the car isnt accelerating",
+    "there is no resultant force it is not accelerating",
+    "there is no resultant force its not accelerating",
+    "there is no resultant force it isnt accelerating",
+    "there is no resultant force it does not accelerate",
+    "there is no resultant force it doesnt accelerate",
+    "there is no resultant force it is not speeding up or slowing down",
+    "there is no resultant force its speed is not changing",
+    "there is no resultant force its speed does not change",
+    "there is no resultant force its speed doesnt change",
+    "there is no resultant force the speed is not changing",
+    "there is no resultant force the speed does not change",
+    "there is no resultant force its velocity is not changing",
+    "there is no resultant force its velocity does not change",
+    "there is no resultant force its velocity doesnt change",
+    "there is no resultant force the velocity doesnt change",
+    "there is no resultant force its speed isnt changing",
+    "there is no resultant force the car is not accelerating",
+    "there is no resultant force the car isnt accelerating",
+    "there is no resultant force because it is not accelerating",
+    "there is no resultant force because its not accelerating",
+    "there is no resultant force because it isnt accelerating",
+    "there is no resultant force because it does not accelerate",
+    "there is no resultant force because it doesnt accelerate",
+    "there is no resultant force because it is not speeding up or slowing down",
+    "there is no resultant force because its speed is not changing",
+    "there is no resultant force because its speed does not change",
+    "there is no resultant force because its speed doesnt change",
+    "there is no resultant force because the speed is not changing",
+    "there is no resultant force because the speed does not change",
+    "there is no resultant force because its velocity is not changing",
+    "there is no resultant force because its velocity does not change",
+    "there is no resultant force because its velocity doesnt change",
+    "there is no resultant force because the velocity doesnt change",
+    "there is no resultant force because its speed isnt changing",
+    "there is no resultant force because the car is not accelerating",
+    "there is no resultant force because the car isnt accelerating",
+    "there is no resultant force as it is not accelerating",
+    "there is no resultant force as its not accelerating",
+    "there is no resultant force as it isnt accelerating",
+    "there is no resultant force as it does not accelerate",
+    "there is no resultant force as it doesnt accelerate",
+    "there is no resultant force as it is not speeding up or slowing down",
+    "there is no resultant force as its speed is not changing",
+    "there is no resultant force as its speed does not change",
+    "there is no resultant force as its speed doesnt change",
+    "there is no resultant force as the speed is not changing",
+    "there is no resultant force as the speed does not change",
+    "there is no resultant force as its velocity is not changing",
+    "there is no resultant force as its velocity does not change",
+    "there is no resultant force as its velocity doesnt change",
+    "there is no resultant force as the velocity doesnt change",
+    "there is no resultant force as its speed isnt changing",
+    "there is no resultant force as the car is not accelerating",
+    "there is no resultant force as the car isnt accelerating",
+    "there is no resultant force since it is not accelerating",
+    "there is no resultant force since its not accelerating",
+    "there is no resultant force since it isnt accelerating",
+    "there is no resultant force since it does not accelerate",
+    "there is no resultant force since it doesnt accelerate",
+    "there is no resultant force since it is not speeding up or slowing down",
+    "there is no resultant force since its speed is not changing",
+    "there is no resultant force since its speed does not change",
+    "there is no resultant force since its speed doesnt change",
+    "there is no resultant force since the speed is not changing",
+    "there is no resultant force since the speed does not change",
+    "there is no resultant force since its velocity is not changing",
+    "there is no resultant force since its velocity does not change",
+    "there is no resultant force since its velocity doesnt change",
+    "there is no resultant force since the velocity doesnt change",
+    "there is no resultant force since its speed isnt changing",
+    "there is no resultant force since the car is not accelerating",
+    "there is no resultant force since the car isnt accelerating",
+    "none it is not accelerating",
+    "none its not accelerating",
+    "none it isnt accelerating",
+    "none it does not accelerate",
+    "none it doesnt accelerate",
+    "none it is not speeding up or slowing down",
+    "none its speed is not changing",
+    "none its speed does not change",
+    "none its speed doesnt change",
+    "none the speed is not changing",
+    "none the speed does not change",
+    "none its velocity is not changing",
+    "none its velocity does not change",
+    "none its velocity doesnt change",
+    "none the velocity doesnt change",
+    "none its speed isnt changing",
+    "none the car is not accelerating",
+    "none the car isnt accelerating",
+    "none because it is not accelerating",
+    "none because its not accelerating",
+    "none because it isnt accelerating",
+    "none because it does not accelerate",
+    "none because it doesnt accelerate",
+    "none because it is not speeding up or slowing down",
+    "none because its speed is not changing",
+    "none because its speed does not change",
+    "none because its speed doesnt change",
+    "none because the speed is not changing",
+    "none because the speed does not change",
+    "none because its velocity is not changing",
+    "none because its velocity does not change",
+    "none because its velocity doesnt change",
+    "none because the velocity doesnt change",
+    "none because its speed isnt changing",
+    "none because the car is not accelerating",
+    "none because the car isnt accelerating",
+    "none as it is not accelerating",
+    "none as its not accelerating",
+    "none as it isnt accelerating",
+    "none as it does not accelerate",
+    "none as it doesnt accelerate",
+    "none as it is not speeding up or slowing down",
+    "none as its speed is not changing",
+    "none as its speed does not change",
+    "none as its speed doesnt change",
+    "none as the speed is not changing",
+    "none as the speed does not change",
+    "none as its velocity is not changing",
+    "none as its velocity does not change",
+    "none as its velocity doesnt change",
+    "none as the velocity doesnt change",
+    "none as its speed isnt changing",
+    "none as the car is not accelerating",
+    "none as the car isnt accelerating",
+    "none since it is not accelerating",
+    "none since its not accelerating",
+    "none since it isnt accelerating",
+    "none since it does not accelerate",
+    "none since it doesnt accelerate",
+    "none since it is not speeding up or slowing down",
+    "none since its speed is not changing",
+    "none since its speed does not change",
+    "none since its speed doesnt change",
+    "none since the speed is not changing",
+    "none since the speed does not change",
+    "none since its velocity is not changing",
+    "none since its velocity does not change",
+    "none since its velocity doesnt change",
+    "none since the velocity doesnt change",
+    "none since its speed isnt changing",
+    "none since the car is not accelerating",
+    "none since the car isnt accelerating",
+    "no net force it is not accelerating",
+    "no net force its not accelerating",
+    "no net force it isnt accelerating",
+    "no net force it does not accelerate",
+    "no net force it doesnt accelerate",
+    "no net force it is not speeding up or slowing down",
+    "no net force its speed is not changing",
+    "no net force its speed does not change",
+    "no net force its speed doesnt change",
+    "no net force the speed is not changing",
+    "no net force the speed does not change",
+    "no net force its velocity is not changing",
+    "no net force its velocity does not change",
+    "no net force its velocity doesnt change",
+    "no net force the velocity doesnt change",
+    "no net force its speed isnt changing",
+    "no net force the car is not accelerating",
+    "no net force the car isnt accelerating",
+    "no net force because it is not accelerating",
+    "no net force because its not accelerating",
+    "no net force because it isnt accelerating",
+    "no net force because it does not accelerate",
+    "no net force because it doesnt accelerate",
+    "no net force because it is not speeding up or slowing down",
+    "no net force because its speed is not changing",
+    "no net force because its speed does not change",
+    "no net force because its speed doesnt change",
+    "no net force because the speed is not changing",
+    "no net force because the speed does not change",
+    "no net force because its velocity is not changing",
+    "no net force because its velocity does not change",
+    "no net force because its velocity doesnt change",
+    "no net force because the velocity doesnt change",
+    "no net force because its speed isnt changing",
+    "no net force because the car is not accelerating",
+    "no net force because the car isnt accelerating",
+    "no net force as it is not accelerating",
+    "no net force as its not accelerating",
+    "no net force as it isnt accelerating",
+    "no net force as it does not accelerate",
+    "no net force as it doesnt accelerate",
+    "no net force as it is not speeding up or slowing down",
+    "no net force as its speed is not changing",
+    "no net force as its speed does not change",
+    "no net force as its speed doesnt change",
+    "no net force as the speed is not changing",
+    "no net force as the speed does not change",
+    "no net force as its velocity is not changing",
+    "no net force as its velocity does not change",
+    "no net force as its velocity doesnt change",
+    "no net force as the velocity doesnt change",
+    "no net force as its speed isnt changing",
+    "no net force as the car is not accelerating",
+    "no net force as the car isnt accelerating",
+    "no net force since it is not accelerating",
+    "no net force since its not accelerating",
+    "no net force since it isnt accelerating",
+    "no net force since it does not accelerate",
+    "no net force since it doesnt accelerate",
+    "no net force since it is not speeding up or slowing down",
+    "no net force since its speed is not changing",
+    "no net force since its speed does not change",
+    "no net force since its speed doesnt change",
+    "no net force since the speed is not changing",
+    "no net force since the speed does not change",
+    "no net force since its velocity is not changing",
+    "no net force since its velocity does not change",
+    "no net force since its velocity doesnt change",
+    "no net force since the velocity doesnt change",
+    "no net force since its speed isnt changing",
+    "no net force since the car is not accelerating",
+    "no net force since the car isnt accelerating"
    ],
    "reject": [
     "forwards",
@@ -17356,7 +18410,10 @@
      "net force is zero",
      "0 because its speed is not changing",
      "zero, as it does not accelerate",
-     "equal and opposite forces"
+     "equal and opposite forces",
+     "0 because the car isn't accelerating",
+     "zero since its velocity doesn't change",
+     "zero because there is no acceleration"
     ],
     "wrong": [
      "forwards",
@@ -17373,7 +18430,14 @@
      "the resultant force is not zero",
      "they don't cancel",
      "the resultant force is not zero because it is moving",
-     "not zero, because the car is moving"
+     "not zero, because the car is moving",
+     "the forces arent balanced",
+     "they dont cancel out",
+     "it is not 0 N",
+     "the forces are not equal",
+     "it is never zero",
+     "it doesnt balance",
+     "equal to the driving force"
     ]
    },
    "feedback": "Constant speed in a straight line means the forces are balanced: the resultant force is zero.",
@@ -17418,7 +18482,8 @@
    },
    "not_with": [
     "S7-03",
-    "S7-19"
+    "S7-19",
+    "S7-04"
    ],
    "accept_if": [
     [
@@ -17459,7 +18524,15 @@
     "unbalanced",
     "forwards",
     "forward",
-    "backwards"
+    "backwards",
+    "not",
+    "arent",
+    "dont",
+    "isnt",
+    "doesnt",
+    "never",
+    "cant",
+    "wont"
    ],
    "use": [
     "check",
@@ -17754,9 +18827,9 @@
       "why": "That has the directions mixed up. The two pushes act to the right, so add them; take away the friction."
      },
      {
-      "t": "Resultant force = 40 − 25",
+      "t": "Resultant force = 40 + 35",
       "ok": false,
-      "why": "That leaves out the second push. Both students push to the right: 40 + 35 = 75 N, then take away the 25 N friction."
+      "why": "That leaves out the friction. It acts to the left, against the pushes, so take it away: 75 − 25 = 50 N."
      }
     ]
    },
@@ -17789,28 +18862,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So the forces on the box are balanced.",
+      "t": "So its weight is balanced by the normal reaction.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So only its weight acts on the box.",
-      "ok": false,
-      "why": "If only the weight acted, the box would accelerate downwards. The floor pushes up too."
-     },
-     {
-      "t": "So its weight is larger than the floor's push.",
+      "t": "So its weight is larger than the normal reaction.",
       "ok": false,
       "why": "Then there would be a resultant force downwards and the box would move down. At rest, the forces are equal."
      },
      {
-      "t": "So its mass balances its weight.",
+      "t": "So its mass is balanced by the normal reaction.",
       "ok": false,
-      "why": "Mass is the amount of matter, not a force, so it can't balance anything. The floor's upward push balances the weight."
+      "why": "Mass is the amount of matter, not a force, so it can't be balanced by a force. The normal reaction balances the weight."
+     },
+     {
+      "t": "So its mass is larger than the normal reaction.",
+      "ok": false,
+      "why": "Mass is in kg and a force is in N, so they can't be compared. At rest, the weight and the normal reaction are equal."
      }
     ]
    },
-   "feedback": "Forces still act on an object at rest: its weight and the upward push of the floor. They are balanced, so the resultant is zero.",
+   "feedback": "Forces still act on an object at rest: its weight (down) and the normal reaction from the floor (up). They are balanced, so the resultant is zero.",
    "key_terms": [
     "balanced forces",
     "weight"
@@ -17833,8 +18906,8 @@
    "lines": [
     "The driving force is 400 N forwards.",
     "The resistive forces total 650 N backwards.",
-    "So the resultant force is 250 N forwards.",
-    "So the car speeds up."
+    "So the resultant force is 1050 N backwards.",
+    "So the car slows down."
    ],
    "wrong": 2,
    "fix": {
@@ -17846,32 +18919,29 @@
       "why": ""
      },
      {
-      "t": "So the resultant force is 1050 N backwards.",
+      "t": "So the resultant force is 250 N forwards.",
       "ok": false,
-      "why": "Forces in opposite directions are subtracted, not added: 650 − 400 = 250 N."
+      "why": "650 − 400 = 250 N is right, but the larger force sets the direction. The resistive forces are larger, so the resultant is backwards."
+     },
+     {
+      "t": "So the resultant force is 1050 N forwards.",
+      "ok": false,
+      "why": "The forces act in opposite directions, so subtract them: 650 − 400 = 250 N. The car moving forwards doesn't make the resultant forwards."
      },
      {
       "t": "So the resultant force is 650 N backwards.",
       "ok": false,
       "why": "The larger force sets the direction, but the other force still counts: 650 − 400 = 250 N."
-     },
-     {
-      "t": "So the resultant force is 400 N forwards.",
-      "ok": false,
-      "why": "The driving force is only one of the forces. The resistive forces are larger, so the resultant is 650 − 400 = 250 N backwards."
      }
     ]
    },
-   "feedback": "650 N backwards is larger than 400 N forwards, so the resultant is 650 − 400 = 250 N backwards, against the motion: the car slows down.",
+   "feedback": "The forces act in opposite directions, so subtract: 650 − 400 = 250 N. The larger force is backwards, so the resultant is 250 N backwards, against the motion: the car slows down.",
    "key_terms": [
     "resultant force",
     "direction"
    ],
    "use": [
     "practice"
-   ],
-   "carried": [
-    3
    ],
    "source": "original"
   },
@@ -18509,13 +19579,13 @@
    },
    "variants": [
     {
-     "F": 30,
+     "F": 60,
      "Fu": "N",
-     "obj": "a cart that weighs 150 N on Earth, where g = 10 N/kg",
-     "m": 15.0,
-     "W": 150,
+     "obj": "a cart that weighs 240 N on Earth, where g = 10 N/kg",
+     "m": 24.0,
+     "W": 240,
      "pos": "its",
-     "answer": 2
+     "answer": 2.5
     },
     {
      "F": 3000,
@@ -19306,7 +20376,8 @@
     "fix"
    ],
    "source": "original",
-   "band": "from rest"
+   "band": "from rest",
+   "either_sign": true
   },
   {
    "id": "S8-06b",
@@ -19407,7 +20478,8 @@
     "fix"
    ],
    "source": "original",
-   "band": "speeding up"
+   "band": "speeding up",
+   "either_sign": true
   },
   {
    "id": "S8-06c",
@@ -19508,7 +20580,8 @@
     "fix"
    ],
    "source": "original",
-   "band": "slowing down"
+   "band": "slowing down",
+   "either_sign": true
   },
   {
    "id": "S8-07",
@@ -20004,7 +21077,53 @@
      "meters per second squared",
      "metre per second squared",
      "metres per second per second",
-     "meters per second per second"
+     "meters per second per second",
+     "m / s²",
+     "m / s2",
+     "m / s^2",
+     "m/ s²",
+     "m /s²",
+     "m / s / s",
+     "m/s / s",
+     "m/s squared",
+     "m / s squared",
+     "m/s sq",
+     "m per s²",
+     "m per s2",
+     "m per s^2",
+     "m per s squared",
+     "m per second squared",
+     "m per second per second",
+     "metres/second²",
+     "metres/second2",
+     "metres/second^2",
+     "metres/second squared",
+     "metres/s²",
+     "metres/s2",
+     "metres/s^2",
+     "meters/second²",
+     "meters/second2",
+     "meters/second^2",
+     "meters/second squared",
+     "meters/s²",
+     "meters/s2",
+     "meters/s^2",
+     "metres per second²",
+     "meters per second²",
+     "metres per s²",
+     "metres per s squared",
+     "meters per s squared",
+     "metre per second per second",
+     "metres per sec squared",
+     "meters per sec squared",
+     "m/sec²",
+     "m/sec2",
+     "m/sec^2",
+     "m/sec squared",
+     "metres/second/second",
+     "meters/second/second",
+     "metre/second²",
+     "metre/second squared"
     ]
    },
    "variants": [
@@ -20309,7 +21428,8 @@
      "it increases",
      "it does not triple",
      "it is divided by 3",
-     "one third as big"
+     "one third as big",
+     "it increases by 3"
     ]
    },
    "feedback": "a = F ÷ m. With the same mass, the acceleration is proportional to the resultant force: three times the force gives three times the acceleration.",
@@ -21376,7 +22496,7 @@
     ]
    },
    "tol": {
-    "abs": 0.1
+    "abs": 0.04
    },
    "use": [
     "check",
@@ -21390,7 +22510,7 @@
    "spec": "P1.18",
    "type": "columns",
    "level": 2,
-   "stem": "An astronaut has a mass of 80 kg. On Earth, g = 10 N/kg. She travels to the Moon, where g = 1.6 N/kg. Choose one answer in each column.",
+   "stem": "An astronaut weighs 800 N on Earth, where g = 10 N/kg. She travels to the Moon, where g = 1.6 N/kg. Choose one answer in each column.",
    "columns": [
     {
      "q": "Her mass on the Moon",
@@ -21401,14 +22521,19 @@
        "why": ""
       },
       {
-       "t": "12.8 kg",
+       "t": "800 kg",
        "ok": false,
-       "why": "Mass is the amount of matter in her. It doesn't change when she moves to the Moon."
+       "why": "800 N is her weight, a force. Her mass is m = W ÷ g = 800 ÷ 10 = 80 kg, and it is the same on the Moon."
       },
       {
-       "t": "0 kg",
+       "t": "500 kg",
        "ok": false,
-       "why": "She still has all her matter on the Moon. Her mass is still 80 kg."
+       "why": "That divides her Earth weight by the Moon's g. Find her mass with Earth's g: 800 ÷ 10 = 80 kg. It doesn't change on the Moon."
+      },
+      {
+       "t": "128 kg",
+       "ok": false,
+       "why": "128 N is her weight on the Moon. Mass is the amount of matter in her, so it stays 80 kg."
       }
      ]
     },
@@ -21423,17 +22548,22 @@
       {
        "t": "800 N",
        "ok": false,
-       "why": "That is her weight on Earth. On the Moon use g = 1.6 N/kg: 80 × 1.6 = 128 N."
+       "why": "That is her weight on Earth. Weight depends on g: on the Moon W = 80 × 1.6 = 128 N."
       },
       {
-       "t": "12.8 N",
+       "t": "500 N",
        "ok": false,
-       "why": "W = m × g = 80 × 1.6 = 128 N. Don't divide by 10: that g is for Earth."
+       "why": "That divides her Earth weight by g. Find her mass first, 800 ÷ 10 = 80 kg, then W = m × g = 80 × 1.6 = 128 N."
+      },
+      {
+       "t": "80 N",
+       "ok": false,
+       "why": "80 kg is her mass, and it doesn't turn into a weight in N. W = m × g = 80 × 1.6 = 128 N."
       }
      ]
     }
    ],
-   "feedback": "Mass stays 80 kg everywhere. Weight depends on g: on the Moon W = 80 × 1.6 = 128 N.",
+   "feedback": "Mass = 800 ÷ 10 = 80 kg, the same everywhere. Weight depends on g: on the Moon W = 80 × 1.6 = 128 N.",
    "key_terms": [
     "mass",
     "weight",
@@ -21442,7 +22572,8 @@
    "not_with": [
     "S9-08",
     "S9-19",
-    "S9-64"
+    "S9-64",
+    "S9-14"
    ],
    "use": [
     "check",
@@ -21518,8 +22649,8 @@
     "gravity": "Examiners don't accept 'gravity'. g is the gravitational field strength, in N/kg.",
     "gravitational force": "That is the weight, W. g is the gravitational field strength: the force on each kilogram.",
     "weight": "Weight is W, in N. g is the gravitational field strength, in N/kg.",
-    "acceleration due to gravity": "That name goes with the unit m/s². Measured in N/kg, g is the gravitational field strength.",
-    "acceleration": "That name goes with the unit m/s². Measured in N/kg, g is the gravitational field strength.",
+    "acceleration due to gravity": "In W = m × g the exam calls g the gravitational field strength, measured in N/kg.",
+    "acceleration": "In W = m × g the exam calls g the gravitational field strength, measured in N/kg.",
     "gravitational pull": "That is the weight, W. g is the gravitational field strength: the pull on each kilogram.",
     "force of gravity": "That is the weight, W. g is the gravitational field strength: the force on each kilogram.",
     "mass": "Mass is m, in kg. g is the gravitational field strength, in N/kg.",
@@ -21931,7 +23062,6 @@
     "pull of gravity",
     "weight (gravitational force)",
     "weight W",
-    "W",
     "weights",
     "force due to gravity",
     "the force due to gravity",
@@ -21940,10 +23070,21 @@
     "gravitational force of attraction",
     "weight in newtons",
     "weight (N)",
-    "weight W in N"
+    "weight W in N",
+    "earth's pull",
+    "the earth's pull",
+    "pull of the earth",
+    "pull of earth",
+    "earth's gravitational pull",
+    "gravitational pull of the earth",
+    "the pull of the earth's gravity",
+    "earth's pull on it"
    ],
    "reject": [
     "gravity",
+    "W",
+    "earth's gravity",
+    "gravity of the earth",
     "mass",
     "g",
     "gravitational field strength",
@@ -21976,7 +23117,12 @@
      "weight W in N",
      "the gravitational force on it",
      "its weight, which pulls it down",
-     "the pull of the Earth's gravity"
+     "the pull of the Earth's gravity",
+     "earth's pull",
+     "the Earth's pull",
+     "pull of the Earth",
+     "earths pull on it",
+     "Earth's gravitational pull"
     ],
     "wrong": [
      "gravity",
@@ -21989,7 +23135,9 @@
      "gravitational field",
      "not weight",
      "mass times gravity",
-     "field strength"
+     "field strength",
+     "W",
+     "earth's gravity"
     ]
    },
    "feedback": "The force on an object due to gravity is its weight, measured in newtons. Examiners don't accept 'gravity' as the name of the force.",
@@ -21998,6 +23146,9 @@
    ],
    "reject_why": {
     "gravity": "Examiners don't accept 'gravity' as the name of a force. The force is called weight.",
+    "W": "W is the symbol. Give the name of the force: weight.",
+    "earth's gravity": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
+    "gravity of the earth": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
     "mass": "Mass is the amount of matter, in kg, not a force. The force is weight, in N.",
     "g": "g is the gravitational field strength, in N/kg. The force on the object is its weight.",
     "gravitational field strength": "That is g, the force on each kilogram. The force on the whole object is its weight.",
@@ -22033,6 +23184,10 @@
     [
      "pull",
      "gravity"
+    ],
+    [
+     "pull",
+     "earth"
     ]
    ],
    "reject_words": [
@@ -22185,27 +23340,27 @@
    "spec": "P1.18",
    "type": "mcq",
    "level": 1,
-   "stem": "Object A has a mass of 6 kg. Object B has a mass of 3 kg. Both are on Earth. How does A's weight compare with B's?",
+   "stem": "A box has a mass of 6 kg. A bag has a mass of 3 kg. Both are on Earth. How does the box's weight compare with the bag's?",
    "options": [
     {
-     "t": "A's weight is twice B's.",
+     "t": "The box's weight is twice the bag's.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "A's weight is half B's.",
+     "t": "The box's weight is three times the bag's.",
      "ok": false,
-     "why": "More mass means more weight: W = m × g, so twice the mass gives twice the weight."
+     "why": "6 − 3 = 3 is the difference in mass, not how many times bigger it is. 6 kg is twice 3 kg, so the weight is twice as big."
     },
     {
-     "t": "A's weight is four times B's.",
+     "t": "The box's weight is four times the bag's.",
      "ok": false,
      "why": "W = m × g. Weight is proportional to mass, not to mass squared: twice the mass, twice the weight."
     },
     {
-     "t": "A's weight is the same as B's.",
+     "t": "The box's weight is the same as the bag's.",
      "ok": false,
-     "why": "g is the same for both, but the masses aren't. W = m × g, so A's weight is twice B's."
+     "why": "g is the same for both, but the masses aren't. W = m × g, so the box's weight is twice the bag's."
     }
    ],
    "feedback": "W = m × g. In the same place g is the same, so weight is proportional to mass.",
@@ -22541,9 +23696,9 @@
       "why": "Two slips: 200 N is the weight on Earth, not the mass, and W = m × g, so multiply."
      },
      {
-      "t": "Weight on Mars = 20 × 10",
+      "t": "Weight on Mars = 200 ÷ 10",
       "ok": false,
-      "why": "10 N/kg is g on Earth, so that gives the Earth weight again. On Mars use g = 3.7 N/kg."
+      "why": "That works out the mass again (20 kg), not the weight. Weight on Mars = mass × g on Mars = 20 × 3.7."
      }
     ]
    },
@@ -22622,7 +23777,7 @@
    "spec": "P1.21",
    "type": "columns",
    "level": 1,
-   "stem": "A skydiver has just jumped from a plane. Name the two vertical forces on her. Choose one answer in each column.",
+   "stem": "A skydiver is falling through the air. Name the two vertical forces on her. Choose one answer in each column.",
    "columns": [
     {
      "q": "The downward force",
@@ -22843,7 +23998,9 @@
     "earth's pull",
     "pull of earth",
     "the earth's pull",
-    "gravitational pull of the earth"
+    "gravitational pull of the earth",
+    "gravity force",
+    "the force due to gravity"
    ],
    "reject": [
     "gravity",
@@ -22860,7 +24017,6 @@
     "pressure",
     "air pressure",
     "momentum",
-    "gravity force",
     "g force",
     "terminal velocity",
     "downforce"
@@ -22882,7 +24038,11 @@
      "pull of the earth",
      "the earths pull",
      "Earth's gravitational pull",
-     "earths pull on it"
+     "earths pull on it",
+     "gravity force",
+     "force due to gravity",
+     "pull of gravity",
+     "the pull of the Earth"
     ],
     "wrong": [
      "gravity",
@@ -22905,7 +24065,6 @@
     "earth's gravity": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
     "gravity of the earth": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
     "gravity pulling it down": "Name the force: weight (or gravitational force). 'Gravity' on its own isn't credited.",
-    "gravity force": "Call it weight (or gravitational force). Examiners don't credit 'gravity' as a force name.",
     "g force": "g is the gravitational field strength, not a force. The force is weight.",
     "mass": "Mass is measured in kg and is not a force. The force is weight = mass × g.",
     "gravitational field strength": "That is g, in N/kg. The force is weight = mass × g.",
@@ -22946,6 +24105,10 @@
     [
      "pull",
      "earth"
+    ],
+    [
+     "earths",
+     "pull"
     ]
    ],
    "reject_words": [
@@ -23167,7 +24330,6 @@
    "accept": [
     "terminal velocity",
     "terminal speed",
-    "terminal",
     "terminal velocity speed",
     "its terminal velocity",
     "terminal v",
@@ -23193,7 +24355,8 @@
     "zero",
     "maximum velocity",
     "terminal acceleration",
-    "terminal force"
+    "terminal force",
+    "terminal"
    ],
    "tests": {
     "right": [
@@ -23204,7 +24367,6 @@
      "termianl velocity",
      "teminal velocity",
      "terminal veloctiy",
-     "terminal",
      "terminal velocity (constant speed)",
      "its terminal speed",
      "the terminal velocity of the object"
@@ -23220,7 +24382,9 @@
      "terminal acceleration",
      "terminal force",
      "not terminal velocity",
-     "terminal point"
+     "terminal point",
+     "terminal",
+     "Terminal."
     ]
    },
    "feedback": "When air resistance equals weight, the resultant force is zero, so the object stops accelerating and falls at its terminal velocity.",
@@ -23247,7 +24411,8 @@
     "zero": "The resultant force is zero, but the speed isn't. Its name is terminal velocity.",
     "maximum velocity": "Give the physics name: terminal velocity.",
     "terminal acceleration": "At this point the acceleration is zero. The steady speed is the terminal velocity.",
-    "terminal force": "The question asks for the name of the speed: terminal velocity."
+    "terminal force": "The question asks for the name of the speed: terminal velocity.",
+    "terminal": "Give the full name: terminal velocity."
    },
    "accept_if": [
     [
@@ -23293,9 +24458,9 @@
      "why": "650 N is her weight. At terminal velocity the air resistance is also 650 N, upwards, so the two cancel and the resultant force is zero."
     },
     {
-     "t": "1300 N",
+     "t": "10 N",
      "ok": false,
-     "why": "Weight and air resistance act in opposite directions, so they don't add. They are equal at terminal velocity, so the resultant force is zero."
+     "why": "10 N/kg is g, the force on each kilogram, not a force on her. At terminal velocity her weight and the air resistance cancel, so the resultant force is zero."
     }
    ],
    "feedback": "At terminal velocity the weight (650 N) and the air resistance (650 N) are equal and opposite, so the resultant force is zero and the speed stays constant.",
@@ -23554,7 +24719,7 @@
      "answer": 550
     }
    ],
-   "feedback": "At terminal velocity the air resistance equals the weight. Weight = mass × g, with the mass in kg (grams ÷ 1000) and every mass that is falling added together.",
+   "feedback": "At terminal velocity the air resistance equals the weight. Weight = mass × g = mass × 10 N/kg.",
    "key_terms": [
     "terminal velocity",
     "weight",
@@ -23617,7 +24782,7 @@
      "answer": 0.004
     }
    ],
-   "feedback": "At terminal velocity the air resistance equals the weight. Weight = mass × g, with the mass in kg (grams ÷ 1000) and every mass that is falling added together.",
+   "feedback": "At terminal velocity the air resistance equals the weight. Change the mass to kg first (grams ÷ 1000), then weight = mass × 10 N/kg.",
    "key_terms": [
     "terminal velocity",
     "weight",
@@ -23674,7 +24839,7 @@
      "answer": 940
     }
    ],
-   "feedback": "At terminal velocity the air resistance equals the weight. Weight = mass × g, with the mass in kg (grams ÷ 1000) and every mass that is falling added together.",
+   "feedback": "At terminal velocity the air resistance equals the weight of everything that is falling. Add the two masses, then weight = total mass × 10 N/kg.",
    "key_terms": [
     "terminal velocity",
     "weight",
@@ -24376,22 +25541,22 @@
    "stem": "With her parachute open, a skydiver reaches a new terminal velocity. Why is it lower than her terminal velocity before?",
    "options": [
     {
-     "t": "Air resistance balances her weight when she moves more slowly.",
+     "t": "The parachute gives more drag at each speed, so the forces balance at a lower speed.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Her weight becomes smaller, so less air resistance is needed.",
+     "t": "The parachute makes her weight smaller, so the forces balance at a lower speed.",
      "ok": false,
-     "why": "Her weight (mass × g) doesn't change. The parachute changes how much air resistance she gets at each speed."
+     "why": "Her weight (mass × g) doesn't change. The parachute's large area gives much more air resistance at each speed."
     },
     {
-     "t": "Air resistance stays bigger than her weight at every speed.",
+     "t": "The parachute adds upthrust to the air resistance, so the forces balance at a lower speed.",
      "ok": false,
-     "why": "If air resistance stayed bigger than her weight she would keep slowing down. At terminal velocity they are equal."
+     "why": "The upward force from the parachute is air resistance (drag), not upthrust. Its large area gives much more air resistance at each speed."
     },
     {
-     "t": "Air resistance stops growing as her speed increases further.",
+     "t": "The parachute keeps air resistance the same at all speeds, so the forces balance at a lower speed.",
      "ok": false,
      "why": "Air resistance still grows with speed. The parachute's large area just gives much more air resistance at each speed."
     }
@@ -24442,9 +25607,9 @@
      "why": "At terminal velocity the speed is constant: it neither increases nor decreases."
     },
     {
-     "t": "The air resistance on it is bigger than its weight.",
+     "t": "Its weight has become smaller than when it started to fall.",
      "ok": false,
-     "why": "Then it would slow down. At terminal velocity the two forces are equal."
+     "why": "Its weight (mass × g) stays the same. Air resistance has grown until it equals the weight."
     }
    ],
    "feedback": "At terminal velocity, air resistance = weight. The forces are balanced, so the resultant force is zero, the acceleration is zero and the speed is constant.",
@@ -26322,7 +27487,7 @@
    "spec": "P1.20",
    "type": "typed",
    "level": 2,
-   "stem": "Give one change, not to do with the driver, that would increase a car's braking distance. Say which way it changes.",
+   "stem": "Give one change, not to do with the driver's condition, that would increase a car's braking distance. Say which way it changes.",
    "answer_hint": "A short phrase",
    "accept": [
     "higher speed",
@@ -26368,7 +27533,20 @@
     "road going downhill",
     "heavier driver",
     "flat tyres",
-    "going downhill"
+    "going downhill",
+    "greater weight",
+    "bigger weight",
+    "increased weight",
+    "higher velocity",
+    "greater velocity",
+    "more velocity",
+    "old tyres",
+    "lower tyre pressure",
+    "low tyre pressure",
+    "loaded car",
+    "towing a trailer",
+    "more kinetic energy",
+    "fully loaded"
    ],
    "reject": [
     "speed",
@@ -26443,7 +27621,20 @@
      "flat tyres",
      "damaged brakes",
      "driving downhill",
-     "a heavier load in the boot"
+     "a heavier load in the boot",
+     "greater weight",
+     "bigger weight",
+     "increased weight",
+     "car carrying more weight",
+     "higher velocity",
+     "more velocity",
+     "old tyres",
+     "lower tyre pressure",
+     "loaded car",
+     "towing a trailer",
+     "the car is fully loaded",
+     "more kinetic energy",
+     "higher speed of the car"
     ],
     "wrong": [
      "speed",
@@ -26462,7 +27653,12 @@
      "drunk driver",
      "not worn tyres",
      "more friction",
-     "a bad driver"
+     "a bad driver",
+     "less weight",
+     "lower velocity",
+     "unloaded car",
+     "new tyres",
+     "higher tyre pressure"
     ]
    },
    "feedback": "Braking distance increases with a higher speed, a bigger mass, a wet or icy road, and worn tyres or brakes. Examiners want the direction: 'a larger mass', not just 'mass'.",
@@ -26692,6 +27888,79 @@
     [
      "down",
      "hill"
+    ],
+    [
+     "more",
+     "weight"
+    ],
+    [
+     "greater",
+     "weight"
+    ],
+    [
+     "bigger",
+     "weight"
+    ],
+    [
+     "increased",
+     "weight"
+    ],
+    [
+     "increase",
+     "weight"
+    ],
+    [
+     "higher",
+     "velocity"
+    ],
+    [
+     "greater",
+     "velocity"
+    ],
+    [
+     "more",
+     "velocity"
+    ],
+    [
+     "increased",
+     "velocity"
+    ],
+    [
+     "old",
+     "tyres"
+    ],
+    [
+     "old",
+     "tires"
+    ],
+    [
+     "old",
+     "brakes"
+    ],
+    [
+     "low",
+     "pressure"
+    ],
+    [
+     "lower",
+     "pressure"
+    ],
+    [
+     "trailer"
+    ],
+    [
+     "loaded"
+    ],
+    [
+     "towing"
+    ],
+    [
+     "more",
+     "kinetic"
+    ],
+    [
+     "greater",
+     "kinetic"
     ]
    ],
    "reject_words": [
@@ -26710,7 +27979,8 @@
     "distraction",
     "reaction",
     "sleepy",
-    "asleep"
+    "asleep",
+    "unloaded"
    ],
    "use": [
     "check",
@@ -27058,7 +28328,7 @@
      }
     ]
    },
-   "feedback": "Change ms to s first: 750 ms = 0.75 s. Thinking distance = 24 × 0.75 = 18 m. A sense check: 18 km to react is impossible.",
+   "feedback": "Change ms to s first: 750 ms = 0.75 s. Thinking distance = 24 × 0.75 = 18 m. Sense check: a car cannot travel 18 km while the driver reacts.",
    "key_terms": [
     "thinking distance",
     "reaction time"
@@ -27150,7 +28420,7 @@
      "why": "Ice reduces grip, which increases the braking distance."
     },
     {
-     "t": "The driver takes four extra passengers.",
+     "t": "The car carries four extra passengers.",
      "ok": false,
      "why": "More mass increases the braking distance. The reaction time doesn't change."
     }
@@ -27389,7 +28659,7 @@
      "L1": 5.0
     }
    ],
-   "feedback": "Extension = stretched length − original length. Convert mm to cm by dividing by 10. The change in extension between two loads is the change in length.",
+   "feedback": "Extension = stretched length − original length.",
    "key_terms": [
     "extension",
     "length"
@@ -27398,7 +28668,6 @@
     "wrong_from": [
      "L1+L0",
      "L1",
-     "L1-L0",
      "L0"
     ]
    },
@@ -27466,7 +28735,7 @@
      "L1": 116
     }
    ],
-   "feedback": "Extension = stretched length − original length. Convert mm to cm by dividing by 10. The change in extension between two loads is the change in length.",
+   "feedback": "Extension = stretched length − original length. The lengths are in mm, so divide by 10 to give the extension in cm.",
    "key_terms": [
     "extension",
     "length"
@@ -27476,7 +28745,8 @@
      "L1+L0",
      "L1",
      "L1-L0",
-     "L0"
+     "L0",
+     "(L1-L0)/100"
     ]
    },
    "use": [
@@ -27491,7 +28761,7 @@
    "star": "S12",
    "spec": "P1.22",
    "type": "numeric",
-   "level": 1,
+   "level": 2,
    "stem": "{intro} {L0} {u} long. {mid} {L1} {u} long. {ask}",
    "unit": {
     "show": "cm"
@@ -27543,7 +28813,7 @@
      "L1": 6.1
     }
    ],
-   "feedback": "Extension = stretched length − original length. Convert mm to cm by dividing by 10. The change in extension between two loads is the change in length.",
+   "feedback": "The extra stretch is the change in length: length with 5 N − length with 2 N.",
    "key_terms": [
     "extension",
     "length"
@@ -27552,7 +28822,6 @@
     "wrong_from": [
      "L1+L0",
      "L1",
-     "L1-L0",
      "L0"
     ]
    },
@@ -27635,7 +28904,7 @@
    },
    "variants": [
     {
-     "desc": "A student hangs 3 slotted masses of 100 g each from a spring.",
+     "desc": "A student hangs 3 masses of 100 g each from a spring.",
      "ask": "What is the force on the spring?",
      "u": "N",
      "F": 3.0,
@@ -27645,7 +28914,7 @@
      "answer": 3
     },
     {
-     "desc": "A student hangs 4 slotted masses of 100 g each from a spring.",
+     "desc": "A student hangs 4 masses of 100 g each from a spring.",
      "ask": "What is the force on the spring?",
      "u": "N",
      "F": 4.0,
@@ -27655,7 +28924,7 @@
      "answer": 4
     },
     {
-     "desc": "A student hangs 5 slotted masses of 100 g each from a spring.",
+     "desc": "A student hangs 5 masses of 100 g each from a spring.",
      "ask": "What is the force on the spring?",
      "u": "N",
      "F": 5.0,
@@ -27665,7 +28934,7 @@
      "answer": 5
     },
     {
-     "desc": "A student hangs 6 slotted masses of 100 g each from a spring.",
+     "desc": "A student hangs 6 masses of 100 g each from a spring.",
      "ask": "What is the force on the spring?",
      "u": "N",
      "F": 6.0,
@@ -27675,7 +28944,7 @@
      "answer": 6
     },
     {
-     "desc": "A student hangs 8 slotted masses of 100 g each from a spring.",
+     "desc": "A student hangs 8 masses of 100 g each from a spring.",
      "ask": "What is the force on the spring?",
      "u": "N",
      "F": 8.0,
@@ -27685,7 +28954,7 @@
      "answer": 8
     },
     {
-     "desc": "A student hangs 3 slotted masses of 50 g each from a spring.",
+     "desc": "A student hangs 3 masses of 50 g each from a spring.",
      "ask": "What is the force on the spring?",
      "u": "N",
      "F": 1.5,
@@ -27695,7 +28964,7 @@
      "answer": 1.5
     },
     {
-     "desc": "A student hangs 5 slotted masses of 50 g each from a spring.",
+     "desc": "A student hangs 5 masses of 50 g each from a spring.",
      "ask": "What is the force on the spring?",
      "u": "N",
      "F": 2.5,
@@ -27705,7 +28974,7 @@
      "answer": 2.5
     },
     {
-     "desc": "A student hangs 7 slotted masses of 50 g each from a spring.",
+     "desc": "A student hangs 7 masses of 50 g each from a spring.",
      "ask": "What is the force on the spring?",
      "u": "N",
      "F": 3.5,
@@ -27715,7 +28984,7 @@
      "answer": 3.5
     },
     {
-     "desc": "A student hangs 4 slotted masses of 50 g each from a spring.",
+     "desc": "A student hangs 4 masses of 50 g each from a spring.",
      "ask": "What is the force on the spring?",
      "u": "N",
      "F": 2.0,
@@ -27725,7 +28994,7 @@
      "answer": 2
     },
     {
-     "desc": "A student hangs 9 slotted masses of 50 g each from a spring.",
+     "desc": "A student hangs 9 masses of 50 g each from a spring.",
      "ask": "What is the force on the spring?",
      "u": "N",
      "F": 4.5,
@@ -27976,24 +29245,24 @@
      "q": "Where her eye should be",
      "options": [
       {
-       "t": "Level with the tip of the pointer",
+       "t": "Level with the tip of the pointer, looking across at it",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Level with the top of the spring",
+       "t": "Level with the top of the spring, looking down at the pointer",
        "ok": false,
-       "why": "The top of the spring doesn't move. Read where the pointer is, with your eye level with it, to avoid parallax."
+       "why": "Looking down at the pointer at an angle makes the reading wrong (parallax). Put your eye level with the pointer."
       },
       {
-       "t": "Level with the bottom of the masses",
+       "t": "Level with the bottom of the masses, looking up at the pointer",
        "ok": false,
-       "why": "The pointer marks the bottom of the spring, so read the rule there. From the level of the masses you look at the pointer at an angle (parallax)."
+       "why": "Looking up at the pointer at an angle makes the reading wrong (parallax). Put your eye level with the pointer."
       },
       {
-       "t": "Level with the middle of the spring",
+       "t": "Level with the middle of the spring, looking down at the pointer",
        "ok": false,
-       "why": "From there you look down at the pointer at an angle, so the reading is off (parallax). Put your eye level with the pointer."
+       "why": "From there you still look down at the pointer at an angle, so the reading is off (parallax). Put your eye level with the pointer."
       }
      ]
     }
@@ -29296,14 +30565,14 @@
       "why": "Inversely proportional would mean more force gives less extension. Her line goes up through the origin: directly proportional."
      },
      {
-      "t": "So the extension was equal to the force.",
+      "t": "So the extension was inversely proportional to the length.",
       "ok": false,
-      "why": "Extension in cm can't equal force in N. A straight line through the origin means proportional."
+      "why": "Two slips: her graph was of extension against force, so it says nothing about length, and a line going up through the origin means directly proportional."
      },
      {
-      "t": "So the length was equal to the force.",
+      "t": "So the extension was directly proportional to the length.",
       "ok": false,
-      "why": "Two slips: the graph was of extension, not length, and a straight line through the origin means proportional, not equal."
+      "why": "Her graph was of extension against force, so it tells you how extension depends on force. Length isn't on it."
      }
     ]
    },
@@ -29431,6 +30700,10 @@
    "key_terms": [
     "elastic behaviour",
     "Hooke's law"
+   ],
+   "not_with": [
+    "S12-20",
+    "S12-63"
    ],
    "use": [
     "check",

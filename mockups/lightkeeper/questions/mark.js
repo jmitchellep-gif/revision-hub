@@ -83,7 +83,7 @@
   // Real words that are one letter from an answer but never a slip for it (off-course words, so not used to block "Did you mean?").
   var NOT_A_SLIP = CONFUSABLE.concat(["neutrino", "neutrinos", "isotone", "isotones", "positron", "positrons", "photons", "nucleons", "modulator", "modulators",
     "increase", "increases", "increased", "decrease", "decreases", "decreased",
-    "bolt", "bolts", "race", "rat", "rats", "rage", "snaps", "late", "rare", "alternative", "iron", "irons", "elastic", "increasing", "decreasing", "accelerating", "decelerating", "stretched", "unstretched", "loaded", "unloaded", "balanced", "unbalanced", "thrust", "upthrust", "acceleration", "round", "around", "height"]);
+    "bolt", "bolts", "race", "rat", "rats", "rage", "snaps", "late", "rare", "alternative", "iron", "irons", "elastic", "increasing", "decreasing", "accelerating", "decelerating", "stretched", "unstretched", "loaded", "unloaded", "balanced", "unbalanced", "thrust", "upthrust", "acceleration", "round", "around", "height", "deceleration", "reflection", "reflections", "refraction", "refractions", "reflected", "refracted", "reflect", "refract", "violent"]);
   function soundSuggest(item, answer) {
     if (item.soundalike === false) return null;
     var k = phraseKey(answer);
@@ -163,8 +163,8 @@
     var x = parseNumber(resp.value);
     var res = { ok: false, answer: v.answer, numberOk: false, unitOk: true, sfOk: true };
     if (isNaN(x)) { res.blank = !String(resp.value || "").trim(); res.unreadable = !res.blank; return res; }
-    res.numberOk = Math.abs(x - v.answer) <= tolerance(item, v) + 1e-9;
-    if (!res.numberOk && item.either_sign) res.numberOk = Math.abs(-x - v.answer) <= tolerance(item, v) + 1e-9;   // "deceleration" given as -8 or 8
+    res.numberOk = Math.abs(x - v.answer) <= tolerance(item, v) + Math.abs(v.answer) * 1e-9 + 1e-15;
+    if (!res.numberOk && item.either_sign) res.numberOk = Math.abs(-x - v.answer) <= tolerance(item, v) + Math.abs(v.answer) * 1e-9 + 1e-15;   // "deceleration" given as -8 or 8
     if (item.sf) res.sfOk = sigFigs(resp.value) === item.sf;
     var ul = unitList(item, v);
     if (ul) {

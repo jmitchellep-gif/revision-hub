@@ -24,14 +24,13 @@
    "Square the speeds before adding or subtracting, and take the square root at the end when finding a speed. Distances in m (km × 1000)."
   ],
   "ex": {
-   "q": "A car travelling at 18 m/s brakes steadily and stops in 27 m. Calculate its acceleration.",
+   "q": "A stone is dropped from rest. Ignoring air resistance, calculate its speed after it has fallen 20 m. Take g = 10 m/s².",
    "steps": [
     "v² = u² + 2as",
-    "0² = 18² + 2 × a × 27",
-    "0 = 324 + 54a",
-    "54a = −324",
-    "a = −324 ÷ 54",
-    " = −6.0 m/s²"
+    "v² = 0² + 2 × 10 × 20",
+    " = 400",
+    "v = √400",
+    " = 20 m/s"
    ]
   },
   "wrong": "Forgetting the square root at the end, swapping u and v, or subtracting the speeds before squaring them (20 − 10 instead of 20² − 10²).",
@@ -41,7 +40,7 @@
   "key": [
    "Velocity on the vertical axis, time on the horizontal axis.",
    "Horizontal line above the axis: constant velocity. Sloping up: speeding up. Sloping down: slowing down. Along the time axis: stationary.",
-   "Straight sloping line: constant acceleration. A curve getting less steep: the acceleration is decreasing."
+   "Straight sloping line: constant acceleration. A curve getting steeper: the acceleration is increasing. A curve getting less steep: the acceleration is decreasing."
   ],
   "ex": {
    "q": "A car's velocity-time graph slopes up from 0 to 20 m/s in 10 s, is horizontal until 25 s, then slopes down to 0 at 35 s. Describe the motion.",
@@ -105,7 +104,7 @@
    ]
   },
   "wrong": "Thinking a moving object needs a force to keep it moving.",
-  "right": "A resultant force changes speed, direction or shape. With no resultant force, a moving object keeps moving at a constant speed in a straight line."
+  "right": "A resultant force changes an object's speed or direction. With no resultant force, a moving object keeps moving at a constant speed in a straight line."
  },
  "P1.12": {
   "key": [
@@ -129,7 +128,7 @@
   "key": [
    "Friction acts along a surface in the opposite direction to the motion (or to the way the object would move).",
    "Drag is the frictional force from a liquid or gas: in air it is called air resistance. Drag also opposes motion.",
-   "Friction transfers energy to the thermal store of the surfaces, so they warm up."
+   "Friction transfers energy to the thermal energy store of the surfaces, so they warm up."
   ],
   "ex": {
    "q": "A curling stone slides along ice and slows down. Explain why.",

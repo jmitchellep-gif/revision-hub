@@ -67,7 +67,7 @@
    "For a spring or rubber band: hang it from a clamp stand, clamp a metre rule vertically beside it and measure its original length.",
    "Add masses one at a time. Force = weight of the masses (100 g gives 1.0 N with g = 10 N/kg). Read the new length each time with your eye level with a pointer, to avoid parallax.",
    "For a metal wire, use a long wire (about 2 m) clamped at one end and passing over a pulley, with a marker on the wire against a fixed metre rule. Wear eye protection in case anything snaps.",
-   "Extension = stretched length − original length. Plot a force-extension graph (extension on the y-axis, force on the x-axis), include the point at the origin, and draw a line of best fit, not dot-to-dot."
+   "Extension = stretched length − original length. Plot a force-extension graph (extension on the vertical axis, force on the horizontal axis), include the point at the origin, and draw a line of best fit, not dot-to-dot."
   ],
   "ex": {
    "q": "A spring is 4.0 cm long. A 300 g mass stretches it to 9.6 cm. g = 10 N/kg. Find the force and the extension.",
@@ -88,26 +88,27 @@
  "P1.23": {
   "key": [
    "Hooke's law: the extension is directly proportional to the force, up to the limit of proportionality.",
-   "On a force-extension graph this is the first straight section, through the origin. Read the axis labels: some graphs put force on the y-axis.",
+   "On a force-extension graph this is the first straight section, through the origin. Read the axis labels: some graphs put force on the vertical axis.",
    "Beyond the limit of proportionality the graph curves: extension is no longer proportional to force. Springs and metal wires obey Hooke's law for small forces; rubber bands don't."
   ],
   "ex": {
-   "q": "A spring obeys Hooke's law. A 4 N force stretches it by 5.0 cm. What extension does a 6 N force give (below the limit of proportionality)?",
+   "q": "A spring obeys Hooke's law. A 4.0 N force stretches it by 5.0 cm. What extension does a 6.0 N force give (below the limit of proportionality)?",
    "steps": [
-    "extension for 1 N = 5.0 ÷ 4",
+    "extension for 1 N = 5.0 ÷ 4.0",
     " = 1.25 cm",
-    "extension for 6 N = 1.25 × 6",
+    "extension for 6.0 N = 1.25 × 6.0",
     " = 7.5 cm"
    ]
   },
-  "wrong": "Describing only a pattern ('as the force increases, the extension increases'), or calling the end of the straight section the 'elastic limit'.",
+  "wrong": "Describing only a pattern ('as the force increases, the extension increases'), or calling the end of the straight section the 'elastic limit' (it is the limit of proportionality; the elastic limit is at or just beyond it).",
   "right": "Say 'the extension is directly proportional to the force, up to the limit of proportionality', and point to the straight line through the origin."
  },
  "P1.24": {
   "key": [
    "Elastic behaviour: the ability of a material to recover its original shape after the forces causing deformation have been removed.",
    "Elastic is not the same as obeying Hooke's law: a rubber band does not obey Hooke's law, but it does return to its original length.",
-   "Beyond the elastic limit a material is permanently deformed: when unloaded, it stays longer than its original length. The elastic limit is at or just beyond the limit of proportionality."
+   "Beyond the elastic limit a material is permanently deformed: when unloaded, it stays longer than its original length. The elastic limit is at or just beyond the limit of proportionality.",
+   "On a force-extension graph, elastic behaviour means the unloading line comes back to the origin. Beyond the elastic limit it ends with a positive extension at zero force."
   ],
   "ex": {
    "q": "A spring is 4.0 cm long. With a large load it is 9.5 cm long. When the load is removed it is 4.6 cm long. Did it behave elastically?",

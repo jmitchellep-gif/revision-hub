@@ -91,7 +91,8 @@ typed("S1-02", "P1.13", 1, "Both scalar and vector quantities have a size. What 
        "which way it acts", "which way it points", "which way it goes", "which way it moves", "which way"],
       ["size", "magnitude", "speed", "velocity", "force", "angle", "unit", "units", "a unit", "acceleration", "value", "a value", "an amount", "amount", "number", "no direction", "mass"],
       ["direction", "Direction", "a direction", "dirction", "direcion", "size and direction", "Magnitude and direction.", "it has a direction", "direction it acts in",
-       "which way it goes", "which way it acts", "Which way it points.", "it shows which way it is going"],
+       "which way it goes", "which way it acts", "Which way it points.", "it shows which way it is going", "the way it points", "the way it acts",
+       "heading", "a heading"],
       ["size", "magnitude", "speed", "velocity", "force", "no direction", "angle", "units"],
       "A vector has a direction as well as a size. Velocity, acceleration and force are vectors. A scalar, such as speed or mass, has a size only.",
       ["vector", "scalar", "direction"],
@@ -112,7 +113,7 @@ typed("S1-02", "P1.13", 1, "Both scalar and vector quantities have a size. What 
           "number": "A number is a size, and scalars have that too. A vector also has a direction.",
           "no direction": "That's backwards: a scalar has no direction. A vector has a direction.",
           "mass": "Mass is a scalar quantity. What a vector has extra is a direction."},
-      accept_if=[["direction"], ["directions"], ["which", "way"]], reject_words=["no", "not", "without", "doesnt", "dont", "only"],
+      accept_if=[["direction"], ["directions"], ["which", "way"], ["way", "points"], ["way", "acts"], ["way", "goes"], ["way", "moves"], ["heading"]], reject_words=["no", "not", "without", "doesnt", "dont", "only"],
       not_with=["S1-01", "S1-14", "S1-19", "S1-13", "S1-21", "S1-28"])
 
 multi("S1-05", "P1.13", 2, "A skydiver jumps from a plane. Which of these quantities about her fall are vectors? Choose all that apply.",
@@ -182,12 +183,12 @@ typed("S1-10", "P1.13", 2, "Mass is a scalar quantity. Name one other scalar qua
       ["speed", "distance", "time", "energy", "temperature", "power", "length", "volume", "density", "charge", "area", "work done", "work", "pressure",
        "frequency", "resistance", "voltage", "kinetic energy", "the speed", "average speed", "current", "potential difference", "wavelength", "efficiency",
        "gravitational potential energy", "thermal energy", "heat", "half life", "activity", "specific heat capacity", "count rate", "speed of a car",
-       "time taken", "electrical resistance"],
+       "time taken", "electrical resistance", "pd", "p.d.", "electric charge", "electrical charge"],
       ["mass", "velocity", "acceleration", "force", "weight", "displacement", "momentum", "friction", "drag", "tension", "thrust", "upthrust", "air resistance",
        "gravity", "size", "magnitude", "direction", "deceleration"],
       ["speed", "Distance", "tempreture", "temperature", "energy", "Time.", "power", "volume", "work done", "kinetic energy", "current", "wavelength",
        "potential difference", "gravitational potential energy", "heat", "efficiency", "half-life", "activity", "speed of a car", "the energy stored in a battery",
-       "time taken to run 100 m", "the temperature of a room"],
+       "time taken to run 100 m", "the temperature of a room", "pd", "p.d.", "electric charge"],
       ["mass", "velocity", "acceleration", "weight", "force", "displacement", "gravity", "magnitude", "air resistance", "the speed in a direction",
        "speed to the north", "energy level", "energy levels", "frictional force"],
       "Scalars have a size only: speed, distance, time, energy, temperature, power and others. Weight is a force, so it is a vector, even though mass is a scalar.",
@@ -208,7 +209,7 @@ typed("S1-10", "P1.13", 2, "Mass is a scalar quantity. Name one other scalar qua
           "magnitude": "Magnitude (size) is what every scalar has, not a quantity. Name one, such as speed or energy.",
           "direction": "Direction is what scalars don't have. Name a scalar quantity, such as speed or energy."},
       accept_if=[["speed"], ["distance"], ["time"], ["energy"], ["temperature"], ["power"], ["volume"], ["density"], ["length"],
-                 ["current"], ["voltage"], ["potential", "difference"], ["resistance"], ["frequency"], ["wavelength"], ["efficiency"], ["pressure"]],
+                 ["current"], ["voltage"], ["potential", "difference"], ["charge"], ["resistance"], ["frequency"], ["wavelength"], ["efficiency"], ["pressure"]],
       reject_words=["force", "forces", "weight", "velocity", "acceleration", "displacement", "momentum", "direction", "air", "frictional", "drag",
                     "north", "south", "east", "west", "upwards", "downwards", "level", "levels", "not", "mass"],
       not_with=["S1-04"])
@@ -506,7 +507,7 @@ mcq("S2-08", "P1.4", 2, "A bus takes 30 minutes to travel 12 km through a town. 
     [o("The bus's average speed over the whole trip", True),
      o("The bus's average speed while it was moving", why="The 30 minutes includes the time at bus stops, so this is the average over the whole trip. Its average while moving is higher."),
      o("The bus's steady speed over the whole trip", why="The bus stops and starts, so its speed keeps changing. 24 km/h is the average over the whole trip."),
-     o("The bus's top speed while it was moving", why="Between stops the bus must go faster than 24 km/h to make up for the time spent stopped.")],
+     o("The bus's steady speed while it was moving", why="Between stops the bus speeds up and slows down, so its speed isn't steady. It must also go faster than 24 km/h at times to make up for the time spent stopped.")],
     "Total distance ÷ total time gives the average speed. The real speed changes: sometimes 0, sometimes faster than the average.",
     ["average speed"])
 
@@ -523,8 +524,8 @@ spot("S2-10", "P1.4", 2, "A train travels 4800 m at an average speed of 40 m/s. 
      ["Speed = distance ÷ time", "Time = distance × speed", "= 4800 × 40", "= 192 000 s"], 1,
      [o("Time = distance ÷ speed", True),
       o("Time = speed ÷ distance", why="That is upside down: it gives 40 ÷ 4800, a tiny fraction of a second. Time = distance ÷ speed."),
-      o("Speed = time ÷ distance", why="That turns the speed equation upside down, and this line has to give the time. Time = distance ÷ speed."),
-      o("Distance = speed ÷ time", why="Distance = speed × time, and this line has to give the time. Time = distance ÷ speed.")],
+      o("Time = distance − speed", why="Speed = distance ÷ time is a divide, so rearranging it means dividing, not taking away. You can't take m/s away from m: time = distance ÷ speed."),
+      o("Time = speed − distance", why="Rearranging a divide equation needs a divide, not a subtraction, and this gives a negative time. Time = distance ÷ speed.")],
      "Speed = distance ÷ time, so time = distance ÷ speed = 4800 ÷ 40 = 120 s. If unsure, put the numbers in first: 40 = 4800 ÷ t.",
      ["average speed", "rearranging"], carried=[2, 3])
 
@@ -697,7 +698,8 @@ for band, xm, xs, ym, ys, x1, y1, x2, y2, who in [
         (2, 10, 2, 15, 3, 5, 7.5, 10, 15, "a car"), (2, 20, 5, 8, 2, 10, 3, 20, 6, "a cyclist"), (2, 5, 1, 10, 2, 2.5, 4.5, 5, 9, "a train"),
         (2, 30, 5, 20, 5, 15, 9, 30, 18, "a bus"), (2, 4, 1, 3, 1, 2, 1.5, 4, 3, "a moped")]:
     k = 1000 / 60 if band == 2 else 1
-    ask = "Calculate its speed between {} s and {} s.".format(x1, x2) if band == 1 else "Calculate its speed in m/s." if band == 2 else "Calculate its speed."
+    whose = "the " + who.split(" ", 1)[1] + "'s"
+    ask = "Calculate {} speed between {} s and {} s.".format(whose, x1, x2) if band == 1 else "Calculate {} speed in m/s.".format(whose) if band == 2 else "Calculate {} speed.".format(whose)
     v.append({"band": band, "xm": xm, "xs": xs, "ym": ym, "ys": ys, "x1": x1, "y1": y1, "x2": x2, "y2": y2, "who": who, "ask": ask,
               "xl": "time in minutes" if band == 2 else "time in s", "yl": "distance in km" if band == 2 else "distance in m",
               "answer": r6((y2 - y1) / (x2 - x1) * k) if band == 1 else r6(y2 / x2 * k)})
@@ -709,7 +711,7 @@ split("S3-03", lambda v: v["band"], notes=("line from the origin", "one section 
 
 v = []
 for pts, T in [([[0, 0], [30, 150], [50, 150], [60, 250]], 20), ([[0, 0], [20, 60], [40, 60], [60, 300]], 50), ([[0, 0], [20, 100], [40, 200], [60, 260]], 30),
-               ([[0, 0], [10, 80], [30, 80], [60, 260]], 45), ([[0, 0], [20, 120], [40, 120], [60, 240]], 10)]:
+               ([[0, 0], [10, 80], [30, 80], [60, 260]], 40), ([[0, 0], [20, 120], [40, 120], [60, 240]], 10)]:
     ans = next(y0 + (y1 - y0) * (T - x0) / (x1 - x0) for (x0, y0), (x1, y1) in zip(pts, pts[1:]) if x0 <= T <= x1)
     v.append({"T": T, "p": pts, "answer": r6(ans)})
 for k, vv in enumerate(v):
@@ -809,7 +811,8 @@ typed("S3-12", "P1.3", 1, "Part of a distance-time graph is a horizontal line. W
        "speed is 0", "0 speed", "0 m/s", "speed 0", "it stopped", "it stops", "not moving stationary", "stationary not moving", "it is stationary not moving",
        "it has stopped moving", "stopped moving", "it doesnt move", "it does not move", "zero velocity", "velocity is zero", "object has no speed",
        "it stays in the same place", "distance is not changing", "not moving it has stopped", "it is staying still", "it stays still", "it is keeping still",
-       "0 metres per second", "speed is 0 metres per second", "no movement", "no motion"],
+       "0 metres per second", "speed is 0 metres per second", "no movement", "no motion", "the distance stays the same", "the distance is the same",
+       "the distance is constant", "the distance is not changing", "distance stays constant"],
       ["constant speed", "moving at a constant speed", "steady speed", "constant velocity", "moving", "speeding up", "accelerating", "slowing down", "decelerating",
        "still moving", "same speed", "it is moving at a constant speed", "constant", "no acceleration", "zero acceleration", "travelling at constant speed",
        "it is moving", "it is still moving", "not stationary", "it is not stationary", "not at rest", "it is not at rest", "not stopped", "it has not stopped",
@@ -817,10 +820,13 @@ typed("S3-12", "P1.3", 1, "Part of a distance-time graph is a horizontal line. W
       ["stationary", "Stationary", "stationery", "statonary", "at rest", "It is not moving.", "it has stopped", "its speed is zero", "standing still", "it is stationary, not moving",
        "it has stopped moving", "it doesn't move", "it does not move", "zero velocity", "velocity is zero", "the object has no speed", "it stays in the same place",
        "distance is not changing", "not moving, it has stopped", "the distance stays the same", "the distance is constant", "it isn't going anywhere",
-       "it stays in one place", "its position doesn't change", "the object is at rest", "it is not moving at all", "the speed is 0 m/s"],
+       "it stays in one place", "its position doesn't change", "the object is at rest", "it is not moving at all", "the speed is 0 m/s",
+       "stationary for a few seconds", "it stopped for 20 seconds", "it has stopped moving each time", "it stayed still", "it stood still",
+       "the speed is zero metres per second", "it is stationary for 10 seconds"],
       ["constant speed", "steady speed", "constant velocity", "still moving", "no acceleration", "moving", "it is moving at a steady speed",
        "it travels the same distance every second", "it moves the same distance each second", "it is still moving", "not stationary", "moving slowly",
-       "it is slowing down to a stop", "constant speed then stops"],
+       "it is slowing down to a stop", "constant speed then stops", "it travels the same distance every second", "it covers the same distance per second",
+       "the distance it moves each second is the same", "same distance each second", "the distance is the same every second"],
       "A horizontal line means the distance isn't changing, so the object is stationary. On a velocity-time graph a horizontal line means constant speed: don't mix them up.",
       ["stationary", "distance-time graph"],
       rw={"constant speed": "That is what a horizontal line means on a velocity-time graph. On a distance-time graph the distance isn't changing: stationary.",
@@ -846,10 +852,11 @@ typed("S3-12", "P1.3", 1, "Part of a distance-time graph is a horizontal line. W
                  ["no", "motion"], ["zero", "speed"], ["speed", "zero"], ["speed", "0"], ["0", "speed"], ["has", "no", "speed"], ["zero", "velocity"],
                  ["velocity", "zero"], ["velocity", "0"], ["same", "place"], ["one", "place"], ["same", "position"], ["position", "not", "change"],
                  ["position", "doesnt", "change"], ["distance", "not", "changing"], ["distance", "not", "change"], ["distance", "doesnt", "change"],
-                 ["distance", "same"], ["distance", "constant"], ["distance", "unchanged"], ["standing", "still"], ["stays", "still"], ["staying", "still"],
+                 ["distance", "stays", "same"], ["distance", "remains", "same"], ["distance", "stays", "constant"], ["distance", "remains", "constant"],
+                 ["distance", "unchanged"], ["standing", "still"], ["stays", "still"], ["staying", "still"], ["stayed", "still"], ["stood", "still"], ["stands", "still"],
                  ["keeps", "still"], ["keeping", "still"], ["remains", "still"], ["not", "going", "anywhere"], ["isnt", "going", "anywhere"]],
       reject_words=["speeding", "slowing", "slowly", "accelerating", "accelerates", "decelerating", "decelerates", "faster", "slower", "quickly",
-                    "every", "each", "per", "second", "seconds", "then"],
+                    "then"],
       not_with=["S3-02", "S3-23"])
 
 typed("S3-13", "P1.3", 2, "The line on a distance-time graph gets steeper and steeper. What is happening to the object's speed?", "A few words",
@@ -1010,9 +1017,9 @@ spot("S1-62", "P1.13", 2, "A student describes a runner going round a circular t
 spot("S1-63", "P1.14", 1, "A student explains why force is a vector.",
      ["Force is measured in newtons.", "A force always acts in a particular direction.", "So force has a size only.", "This means that force is a vector."], 2,
      [o("So force has a size and a direction.", True),
-      o("So force has a size and a unit.", why="Scalars have a size and a unit too. What makes force a vector is its direction."),
-      o("So force has a direction but no size.", why="A force has a size too, in newtons, as the first line says."),
-      o("So force has a unit but no size.", why="A force has a size, in newtons, as the first line says, and it acts in a direction, as the second line says.")],
+      o("So force has a direction instead of a size.", why="A force has a size too, measured in newtons, as the first line says. A vector has a size and a direction."),
+      o("So force has a direction and a unit.", why="Scalars such as mass have a unit too, so a unit doesn't make force a vector. Force has a size and a direction."),
+      o("So force has a size and a speed.", why="A force needn't move anything: a book resting on a table has forces on it but no speed. Force is a vector because it has a size and a direction.")],
      "A force has a size (in newtons) and acts in a direction, so it is a vector.",
      ["force", "vector"], practice=True)
 
@@ -1040,8 +1047,8 @@ spot("S2-62", "P1.4", 2, "A runner runs at an average speed of 4 m/s for 3 minut
      ["Time = 3 × 60 = 180 s", "Distance = speed ÷ time", "= 4 ÷ 180", "= 0.022 m"], 1,
      [o("Distance = speed × time", True),
       o("Distance = time ÷ speed", why="That gives 180 ÷ 4 = 45, which has no meaning here. Speed = distance ÷ time, so distance = speed × time."),
-      o("Speed = distance × time", why="Speed = distance ÷ time, not ×, and this line has to give the distance: distance = speed × time."),
-      o("Time = distance × speed", why="Time = distance ÷ speed, and this line has to give the distance: distance = speed × time.")],
+      o("Distance = speed × time × 60", why="The first line has already changed 3 minutes to 180 s. Multiplying by 60 again converts the time twice."),
+      o("Distance = time ÷ speed × 60", why="Time ÷ speed isn't a distance, and the first line has already changed the minutes to seconds, so don't multiply by 60 again.")],
      "Distance = speed × time = 4 × 180 = 720 m. A runner going 0.022 m in 3 minutes should look wrong.",
      ["average speed", "rearranging"], carried=[2, 3], practice=True)
 
@@ -1068,7 +1075,7 @@ spot("S3-61", "P1.3", 2, "The graph shows a car's journey. A student works out t
      ["Speed = gradient", "= 6000 ÷ 4", "= 1500 m/s"], 1,
      [o("= 6000 ÷ 240", True),
       o("= 6 ÷ 240", why="The time is now in seconds, but the distance must be in metres too: 6 km = 6000 m."),
-      o("= 6000 ÷ 4 × 60", why="6000 ÷ 4 is metres per minute. A second is shorter than a minute, so divide by 60 to get metres per second, not multiply."),
+      o("= 6000 × 60 ÷ 4", why="6000 ÷ 4 is metres per minute. A second is shorter than a minute, so to get metres per second divide by 60, don't multiply."),
       o("= 6 ÷ 4", why="That gives km per minute. For m/s, use metres and seconds: 6000 ÷ 240.")],
      "The graph is in km and minutes. For m/s, use 6 km = 6000 m and 4 minutes = 240 s: 6000 ÷ 240 = 25 m/s.",
      ["gradient", "speed", "units"], carried=[2], practice=True,

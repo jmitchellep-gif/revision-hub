@@ -103,7 +103,7 @@ multi("S7-04", "P1.15", 2,
        o("It slows down at a steady rate.", why="Slowing down needs a resultant force acting against the motion."),
        o("It goes round a bend at a constant speed.", why="Changing direction needs a resultant force too, even if the speed stays the same.")],
       "Zero resultant force: an object at rest stays at rest, and a moving object keeps the same speed in the same direction. Any change of speed or direction needs a resultant force.",
-      ["resultant force", "balanced forces"])
+      ["resultant force", "balanced forces"], not_with=["S7-17"])
 
 cols("S7-05", "P1.15", 1,
      "A lamp hangs at rest from a cable. The weight of the lamp is 30 N. Choose one answer in each column.",
@@ -231,18 +231,28 @@ mcq("S7-15", "P1.15", 2, "Which pair of forces, acting along the same line, has 
     ["resultant force", "direction"])
 
 mcq("S7-16", "P1.15", 1, "A ball rests on the ground. Which describes the forces acting on it?",
-    [o("Its weight and the ground's push, equal in size.", True),
-     o("Its weight and the ground's push; the weight is larger.", why="Then there would be a resultant force downwards and the ball would move down. At rest, the forces are equal."),
-     o("Only its weight, as nothing pushes up on it.", why="If only the weight acted, the ball would accelerate downwards. The ground pushes up with an equal force."),
-     o("No forces at all, as the ball is not moving.", why="Forces still act on an object at rest. Its weight pulls down and the ground pushes up.")],
-    "At rest, the resultant force is zero: the weight (down) and the upward force from the ground are equal and opposite.",
+    [o("Its weight and the normal reaction, equal in size.", True),
+     o("Its weight and the normal reaction; the weight is larger.", why="Then there would be a resultant force downwards and the ball would move down. At rest, the forces are equal."),
+     o("Only its weight, as nothing pushes up on it.", why="If only the weight acted, the ball would accelerate downwards. The ground pushes up on it with the normal reaction, equal to the weight."),
+     o("No forces at all, as the ball is not moving.", why="Forces still act on an object at rest. Its weight pulls down and the normal reaction from the ground pushes up.")],
+    "At rest, the resultant force is zero: the weight (down) and the normal reaction from the ground (up) are equal and opposite.",
     ["weight", "balanced forces"], not_with=["S7-62"])
+
+# Right answers that give a reason with "not" in it: listed in full, because "not" is a veto word for the key-word route
+# ("it is not 0 N", "the forces aren't balanced" must stay wrong).
+_S717_NOT = [p + c + r for p in ["0", "0 N", "zero", "zero N", "it is zero", "it is 0 N", "its zero", "the resultant force is zero", "resultant force is zero",
+                                  "no resultant force", "there is no resultant force", "none", "no net force"]
+             for c in [" ", " because ", " as ", " since "]
+             for r in ["it is not accelerating", "its not accelerating", "it isnt accelerating", "it does not accelerate", "it doesnt accelerate",
+                       "it is not speeding up or slowing down", "its speed is not changing", "its speed does not change", "its speed doesnt change",
+                       "the speed is not changing", "the speed does not change", "its velocity is not changing", "its velocity does not change", "its velocity doesnt change", "the velocity doesnt change", "its speed isnt changing",
+                       "the car is not accelerating", "the car isnt accelerating"]]
 
 typed("S7-17", "P1.15", 1,
       "A car travels at a constant speed along a straight, flat road. What is the resultant force on the car?", "A number, a word or a short phrase",
       ["0", "0 N", "zero", "0 newtons", "zero newtons", "zero N", "none", "no resultant force", "there is no resultant force", "it is zero",
        "nothing", "no force", "it is 0 N", "the resultant force is zero", "resultant force is zero", "0 because the forces are balanced",
-       "zero because the forces are balanced", "zero, the forces balance", "nil", "no net force", "net force is zero", "zero net force"],
+       "zero because the forces are balanced", "zero, the forces balance", "nil", "no net force", "net force is zero", "zero net force"] + _S717_NOT,
       ["forwards", "forward", "driving force", "the driving force", "friction", "weight", "air resistance",
        "it is forwards", "it is moving forwards", "backwards",
        "not zero", "it is not zero", "it isnt zero", "the resultant force is not zero", "resultant force is not zero", "not 0", "it is not 0",
@@ -252,10 +262,13 @@ typed("S7-17", "P1.15", 1,
       ["0", "0 N", "0N", "zero", "Zero N", "zero newtons", "none", "no resultant force", "the resultant force is zero", "nothing",
        "the forces are balanced", "balanced", "it's balanced so zero", "forces cancel out", "they cancel", "zero, balanced forces", "0 (balanced)",
        "zero because it is not accelerating", "0 N as it is not accelerating", "zero, it isn't accelerating", "no net force", "net force is zero",
-       "0 because its speed is not changing", "zero, as it does not accelerate", "equal and opposite forces"],
+       "0 because its speed is not changing", "zero, as it does not accelerate", "equal and opposite forces",
+       "0 because the car isn't accelerating", "zero since its velocity doesn't change", "zero because there is no acceleration"],
       ["forwards", "driving force", "unbalanced", "the forces are unbalanced", "not zero", "it is not balanced", "1 N", "10 N", "air resistance",
        "it isn't zero", "the forces are not balanced", "the resultant force is not zero", "they don't cancel",
-       "the resultant force is not zero because it is moving", "not zero, because the car is moving"],
+       "the resultant force is not zero because it is moving", "not zero, because the car is moving",
+       "the forces arent balanced", "they dont cancel out", "it is not 0 N", "the forces are not equal", "it is never zero", "it doesnt balance",
+       "equal to the driving force"],
       "Constant speed in a straight line means the forces are balanced: the resultant force is zero.",
       ["resultant force", "balanced forces"],
       rw={"forwards": "Moving forwards doesn't need a resultant force. At a constant speed the forces balance, so the resultant is zero.",
@@ -275,7 +288,8 @@ typed("S7-17", "P1.15", 1,
               "the resultant force is not zero because it is moving", "not zero because it is moving", "it is not zero because it is moving", "not zero because the car is moving", "it isnt zero because it is moving", "the forces are not balanced because it is moving"]}},
       accept_if=[["zero"], ["0"], ["balanced"], ["balance"], ["no", "resultant"], ["no", "net"], ["none"], ["nothing"], ["cancel"],
                  ["equal", "opposite"]],
-      reject_words=["unbalanced", "forwards", "forward", "backwards"], not_with=["S7-03", "S7-19"])
+      reject_words=["unbalanced", "forwards", "forward", "backwards", "not", "arent", "dont", "isnt", "doesnt", "never", "cant", "wont"],
+      not_with=["S7-03", "S7-19", "S7-04"])
 
 twotier("S7-18", "P1.15", 2,
         "A space probe moves in a straight line far from any planet or star. Its engine is switched off. No forces act on it.",
@@ -366,7 +380,7 @@ for b, F, Fu, th, m, mu in [
     kg = m / 1000 if mu == "g" else m
     v.append({"_b": b, "F": F, "Fu": Fu, "obj": "a %s of mass %s %s" % (th, _nf(m), mu), "m": m, "W": _r(kg * 10),
               "pos": "their" if th in _PEOPLE else "its", "answer": _r(N / kg)})
-for th, W, F in [("cart", 150, 30), ("car", 12000, 3000), ("boat", 4000, 1200), ("trolley", 40, 6), ("motorbike", 2500, 1500), ("skater", 500, 40)]:
+for th, W, F in [("cart", 240, 60), ("car", 12000, 3000), ("boat", 4000, 1200), ("trolley", 40, 6), ("motorbike", 2500, 1500), ("skater", 500, 40)]:
     v.append({"_b": 2, "F": F, "Fu": "N", "obj": "a %s that weighs %s N on Earth, where g = 10 N/kg" % (th, _nf(W)), "m": _r(W / 10), "W": W,
               "pos": "their" if th in _PEOPLE else "its", "answer": _r(F / (W / 10))})
 numeric("S8-02", "P1.17", 1, "A resultant force of {F} {Fu} acts on {obj}. What is {pos} acceleration?", "m/s²", v,
@@ -460,6 +474,8 @@ numeric("S8-06", "P1.17", 2,
         "First the acceleration: a = (v − u) ÷ t, using the change in velocity. Then F = m × a.",
         ["resultant force", "acceleration", "change in velocity"], wrong_from=["m*v/t", "m*(v+u)/t", "m*(v-u)*t", "(v-u)/t", "m*u/t", "m*(v-u)"])
 _split_by("S8-06", notes=("from rest", "speeding up", "slowing down"), levels=(2, 3, 3))
+for _s in "abc":
+    _item("S8-06" + _s)["either_sign"] = True   # "size of": a = (4 − 20) ÷ 4 = −4 gives −4800 N, which Edexcel condones
 
 v = []
 for th, m, v1, t1 in [("car", 1000, 12, 4), ("cyclist (with bike)", 80, 6, 5), ("motorbike", 200, 16, 4), ("van", 2500, 10, 5), ("bus", 8000, 6, 4), ("sprinter", 60, 10, 2)]:
@@ -536,7 +552,14 @@ twotier("S8-13", "P1.17", 3,
         ["resultant force", "acceleration", "weight"])
 
 _ACC = ["m/s²", "m/s2", "m/s^2", "m s⁻²", "m s-2", "m s^-2", "ms⁻²", "ms-2", "ms^-2", "m/s/s", "metres per second squared",
-        "meters per second squared", "metre per second squared", "metres per second per second", "meters per second per second"]
+        "meters per second squared", "metre per second squared", "metres per second per second", "meters per second per second",
+        "m / s²", "m / s2", "m / s^2", "m/ s²", "m /s²", "m / s / s", "m/s / s", "m/s squared", "m / s squared", "m/s sq",
+        "m per s²", "m per s2", "m per s^2", "m per s squared", "m per second squared", "m per second per second",
+        "metres/second²", "metres/second2", "metres/second^2", "metres/second squared", "metres/s²", "metres/s2", "metres/s^2",
+        "meters/second²", "meters/second2", "meters/second^2", "meters/second squared", "meters/s²", "meters/s2", "meters/s^2",
+        "metres per second²", "meters per second²", "metres per s²", "metres per s squared", "meters per s squared",
+        "metre per second per second", "metres per sec squared", "meters per sec squared", "m/sec²", "m/sec2", "m/sec^2", "m/sec squared",
+        "metres/second/second", "meters/second/second", "metre/second²", "metre/second squared"]
 numeric("S8-14", "P1.17", 2, "A resultant force of {F} N acts on a {thing} of mass {m} kg. Calculate {pos} acceleration. Give the unit.",
         {"ask": True, "accept": _ACC},
         [{"thing": th, "F": F, "m": m, "pos": "their" if th in _PEOPLE else "its", "answer": _r(F / m)} for th, F, m in [("cyclist (with bike)", 120, 80), ("car", 3000, 1250), ("sledge", 75, 30),
@@ -585,7 +608,7 @@ typed("S8-18", "P1.17", 2,
        "it triples because a is proportional to F", "threefold", "three fold", "it increases threefold", "multiply by 3", "multiply by three",
        "it is multiplied by three"],
       ["it decreases", "a third", "it stays the same", "it doubles", "three times smaller", "it increases", "it does not triple", "it is divided by 3",
-       "one third as big"],
+       "one third as big", "it increases by 3"],
       "a = F ÷ m. With the same mass, the acceleration is proportional to the resultant force: three times the force gives three times the acceleration.",
       ["acceleration", "resultant force"],
       rw={"it decreases": "A bigger resultant force gives a bigger acceleration, not a smaller one.",
@@ -716,20 +739,22 @@ numeric("S9-04", "P1.18", 3,
         "N/kg", v,
         "g = W ÷ m. Read a point on the line, such as its end, and divide the weight by the mass. This is the gradient of the line.",
         ["gravitational field strength", "gradient"], wrong_from=["mend/Wend", "Wend", "Wend*mend"],
-        not_with=["S9-03"], tol=dict(abs=0.1),
+        not_with=["S9-03"], tol=dict(abs=0.04),   # one small square on the weight axis ÷ the mass read (0.02 to 0.04 N/kg)
         graph=dict(kind="line", xlabel="mass in kg", ylabel="weight in N", xmax=10, ymax="{ymax}", xstep=1, ystep="{ystep}",
                    lines=[dict(pts=[[0, 0], ["{mend}", "{Wend}"]])]))
 
 cols("S9-05", "P1.18", 2,
-     "An astronaut has a mass of 80 kg. On Earth, g = 10 N/kg. She travels to the Moon, where g = 1.6 N/kg. Choose one answer in each column.",
+     "An astronaut weighs 800 N on Earth, where g = 10 N/kg. She travels to the Moon, where g = 1.6 N/kg. Choose one answer in each column.",
      [("Her mass on the Moon", [o("80 kg", True),
-                                o("12.8 kg", why="Mass is the amount of matter in her. It doesn't change when she moves to the Moon."),
-                                o("0 kg", why="She still has all her matter on the Moon. Her mass is still 80 kg.")]),
+                                o("800 kg", why="800 N is her weight, a force. Her mass is m = W ÷ g = 800 ÷ 10 = 80 kg, and it is the same on the Moon."),
+                                o("500 kg", why="That divides her Earth weight by the Moon's g. Find her mass with Earth's g: 800 ÷ 10 = 80 kg. It doesn't change on the Moon."),
+                                o("128 kg", why="128 N is her weight on the Moon. Mass is the amount of matter in her, so it stays 80 kg.")]),
       ("Her weight on the Moon", [o("128 N", True),
-                                  o("800 N", why="That is her weight on Earth. On the Moon use g = 1.6 N/kg: 80 × 1.6 = 128 N."),
-                                  o("12.8 N", why="W = m × g = 80 × 1.6 = 128 N. Don't divide by 10: that g is for Earth.")])],
-     "Mass stays 80 kg everywhere. Weight depends on g: on the Moon W = 80 × 1.6 = 128 N.",
-     ["mass", "weight", "gravitational field strength"], not_with=["S9-08", "S9-19", "S9-64"])
+                                  o("800 N", why="That is her weight on Earth. Weight depends on g: on the Moon W = 80 × 1.6 = 128 N."),
+                                  o("500 N", why="That divides her Earth weight by g. Find her mass first, 800 ÷ 10 = 80 kg, then W = m × g = 80 × 1.6 = 128 N."),
+                                  o("80 N", why="80 kg is her mass, and it doesn't turn into a weight in N. W = m × g = 80 × 1.6 = 128 N.")])],
+     "Mass = 800 ÷ 10 = 80 kg, the same everywhere. Weight depends on g: on the Moon W = 80 × 1.6 = 128 N.",
+     ["mass", "weight", "gravitational field strength"], not_with=["S9-08", "S9-19", "S9-64", "S9-14"])
 
 typed("S9-06", "P1.18", 1, "In the equation W = m × g, what is the name of the quantity g, measured in N/kg?", "A few words",
       ["gravitational field strength", "the gravitational field strength", "field strength", "gravitational field strength g",
@@ -747,8 +772,8 @@ typed("S9-06", "P1.18", 1, "In the equation W = m × g, what is the name of the 
       rw={"gravity": "Examiners don't accept 'gravity'. g is the gravitational field strength, in N/kg.",
           "gravitational force": "That is the weight, W. g is the gravitational field strength: the force on each kilogram.",
           "weight": "Weight is W, in N. g is the gravitational field strength, in N/kg.",
-          "acceleration due to gravity": "That name goes with the unit m/s². Measured in N/kg, g is the gravitational field strength.",
-          "acceleration": "That name goes with the unit m/s². Measured in N/kg, g is the gravitational field strength.",
+          "acceleration due to gravity": "In W = m × g the exam calls g the gravitational field strength, measured in N/kg.",
+          "acceleration": "In W = m × g the exam calls g the gravitational field strength, measured in N/kg.",
           "gravitational pull": "That is the weight, W. g is the gravitational field strength: the pull on each kilogram.",
           "force of gravity": "That is the weight, W. g is the gravitational field strength: the force on each kilogram.",
           "mass": "Mass is m, in kg. g is the gravitational field strength, in N/kg.",
@@ -821,18 +846,24 @@ mcq("S9-12", "P1.18", 1, "A student writes: 'The weight of my bag is 5 kg.' What
 
 typed("S9-13", "P1.18", 1, "What name is given to the downward force on an object caused by the Earth's gravitational field?", "One word or a short phrase",
       ["weight", "its weight", "weight force", "the weight of the object", "gravitational force", "force of gravity", "gravitational pull",
-       "pull of gravity", "weight (gravitational force)", "weight W", "W", "weights", "force due to gravity", "the force due to gravity",
-       "gravity force", "gravitational attraction", "gravitational force of attraction", "weight in newtons", "weight (N)", "weight W in N"],
-      ["gravity", "mass", "g", "gravitational field strength", "reaction", "normal reaction", "friction", "upthrust", "air resistance", "tension",
+       "pull of gravity", "weight (gravitational force)", "weight W", "weights", "force due to gravity", "the force due to gravity",
+       "gravity force", "gravitational attraction", "gravitational force of attraction", "weight in newtons", "weight (N)", "weight W in N",
+       "earth's pull", "the earth's pull", "pull of the earth", "pull of earth", "earth's gravitational pull", "gravitational pull of the earth",
+       "the pull of the earth's gravity", "earth's pull on it"],
+      ["gravity", "W", "earth's gravity", "gravity of the earth", "mass", "g", "gravitational field strength", "reaction", "normal reaction", "friction", "upthrust", "air resistance", "tension",
        "drag", "thrust"],
       ["Weight", "wieght", "weigth", "its weight", "the weight", "gravitational force", "force of gravity", "weight force", "weight (W)",
        "force due to gravity", "the force due to gravity", "gravity force", "gravitational attraction", "weight, in newtons", "weight (N)",
-       "weight W in N", "the gravitational force on it", "its weight, which pulls it down", "the pull of the Earth's gravity"],
+       "weight W in N", "the gravitational force on it", "its weight, which pulls it down", "the pull of the Earth's gravity",
+       "earth's pull", "the Earth's pull", "pull of the Earth", "earths pull on it", "Earth's gravitational pull"],
       ["gravity", "mass", "gravitational field strength", "upthrust", "tension", "the mass", "its mass", "gravitational field",
-       "not weight", "mass times gravity", "field strength"],
+       "not weight", "mass times gravity", "field strength", "W", "earth's gravity"],
       "The force on an object due to gravity is its weight, measured in newtons. Examiners don't accept 'gravity' as the name of the force.",
       ["weight"],
       rw={"gravity": "Examiners don't accept 'gravity' as the name of a force. The force is called weight.",
+          "W": "W is the symbol. Give the name of the force: weight.",
+          "earth's gravity": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
+          "gravity of the earth": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
           "mass": "Mass is the amount of matter, in kg, not a force. The force is weight, in N.",
           "g": "g is the gravitational field strength, in N/kg. The force on the object is its weight.",
           "gravitational field strength": "That is g, the force on each kilogram. The force on the whole object is its weight.",
@@ -845,7 +876,7 @@ typed("S9-13", "P1.18", 1, "What name is given to the downward force on an objec
           "drag": "Drag opposes motion through a fluid. The downward pull of gravity is weight.",
           "thrust": "Thrust is a pushing force, for example from an engine. The downward pull of gravity is weight."},
       accept_if=[["weight"], ["force", "gravity"], ["gravitational", "force"], ["gravitational", "attraction"], ["gravitational", "pull"],
-                 ["pull", "gravity"]],
+                 ["pull", "gravity"], ["pull", "earth"]],
       reject_words=["mass", "field", "strength", "not", "reaction", "upthrust", "upward", "upwards", "tension", "normal"])
 
 v = []
@@ -865,11 +896,11 @@ mcq("S9-15", "P1.18", 2, "Which is the best estimate of the weight of an adult o
     "A typical adult mass is about 70 kg, so the weight on Earth is about 70 × 10 = 700 N.",
     ["weight", "mass"])
 
-mcq("S9-16", "P1.18", 1, "Object A has a mass of 6 kg. Object B has a mass of 3 kg. Both are on Earth. How does A's weight compare with B's?",
-    [o("A's weight is twice B's.", True),
-     o("A's weight is half B's.", why="More mass means more weight: W = m × g, so twice the mass gives twice the weight."),
-     o("A's weight is four times B's.", why="W = m × g. Weight is proportional to mass, not to mass squared: twice the mass, twice the weight."),
-     o("A's weight is the same as B's.", why="g is the same for both, but the masses aren't. W = m × g, so A's weight is twice B's.")],
+mcq("S9-16", "P1.18", 1, "A box has a mass of 6 kg. A bag has a mass of 3 kg. Both are on Earth. How does the box's weight compare with the bag's?",
+    [o("The box's weight is twice the bag's.", True),
+     o("The box's weight is three times the bag's.", why="6 − 3 = 3 is the difference in mass, not how many times bigger it is. 6 kg is twice 3 kg, so the weight is twice as big."),
+     o("The box's weight is four times the bag's.", why="W = m × g. Weight is proportional to mass, not to mass squared: twice the mass, twice the weight."),
+     o("The box's weight is the same as the bag's.", why="g is the same for both, but the masses aren't. W = m × g, so the box's weight is twice the bag's.")],
     "W = m × g. In the same place g is the same, so weight is proportional to mass.",
     ["weight", "mass"])
 
@@ -917,28 +948,28 @@ spot("S7-61", "P1.15", 1, "Two students push a box to the right with forces of 4
      [o("Resultant force = 40 + 35 − 25", True),
       o("Resultant force = 40 − 35 − 25", why="Both pushes act to the right, so add them. Only the friction acts the other way: take that away."),
       o("Resultant force = 40 − 35 + 25", why="That has the directions mixed up. The two pushes act to the right, so add them; take away the friction."),
-      o("Resultant force = 40 − 25", why="That leaves out the second push. Both students push to the right: 40 + 35 = 75 N, then take away the 25 N friction.")],
+      o("Resultant force = 40 + 35", why="That leaves out the friction. It acts to the left, against the pushes, so take it away: 75 − 25 = 50 N.")],
      "Add the forces to the right and take away the force to the left: 40 + 35 − 25 = 50 N, to the right.", ["resultant force"],
      carried=[1], practice=True)
 
 spot("S7-62", "P1.15", 1, "A student describes the forces on a box.",
      ["The box is at rest on the floor.", "So there are no forces acting on the box.", "So the resultant force on the box is zero."], 1,
-     [o("So the forces on the box are balanced.", True),
-      o("So only its weight acts on the box.", why="If only the weight acted, the box would accelerate downwards. The floor pushes up too."),
-      o("So its weight is larger than the floor's push.", why="Then there would be a resultant force downwards and the box would move down. At rest, the forces are equal."),
-      o("So its mass balances its weight.", why="Mass is the amount of matter, not a force, so it can't balance anything. The floor's upward push balances the weight.")],
-     "Forces still act on an object at rest: its weight and the upward push of the floor. They are balanced, so the resultant is zero.",
+     [o("So its weight is balanced by the normal reaction.", True),
+      o("So its weight is larger than the normal reaction.", why="Then there would be a resultant force downwards and the box would move down. At rest, the forces are equal."),
+      o("So its mass is balanced by the normal reaction.", why="Mass is the amount of matter, not a force, so it can't be balanced by a force. The normal reaction balances the weight."),
+      o("So its mass is larger than the normal reaction.", why="Mass is in kg and a force is in N, so they can't be compared. At rest, the weight and the normal reaction are equal.")],
+     "Forces still act on an object at rest: its weight (down) and the normal reaction from the floor (up). They are balanced, so the resultant is zero.",
      ["balanced forces", "weight"], practice=True, not_with=["S7-16"])
 
 spot("S7-63", "P1.15", 2, "A car is moving forwards. A student works out the resultant force on it and what happens next.",
-     ["The driving force is 400 N forwards.", "The resistive forces total 650 N backwards.", "So the resultant force is 250 N forwards.",
-      "So the car speeds up."], 2,
+     ["The driving force is 400 N forwards.", "The resistive forces total 650 N backwards.", "So the resultant force is 1050 N backwards.",
+      "So the car slows down."], 2,
      [o("So the resultant force is 250 N backwards.", True),
-      o("So the resultant force is 1050 N backwards.", why="Forces in opposite directions are subtracted, not added: 650 − 400 = 250 N."),
-      o("So the resultant force is 650 N backwards.", why="The larger force sets the direction, but the other force still counts: 650 − 400 = 250 N."),
-      o("So the resultant force is 400 N forwards.", why="The driving force is only one of the forces. The resistive forces are larger, so the resultant is 650 − 400 = 250 N backwards.")],
-     "650 N backwards is larger than 400 N forwards, so the resultant is 650 − 400 = 250 N backwards, against the motion: the car slows down.",
-     ["resultant force", "direction"], carried=[3], practice=True)
+      o("So the resultant force is 250 N forwards.", why="650 − 400 = 250 N is right, but the larger force sets the direction. The resistive forces are larger, so the resultant is backwards."),
+      o("So the resultant force is 1050 N forwards.", why="The forces act in opposite directions, so subtract them: 650 − 400 = 250 N. The car moving forwards doesn't make the resultant forwards."),
+      o("So the resultant force is 650 N backwards.", why="The larger force sets the direction, but the other force still counts: 650 − 400 = 250 N.")],
+     "The forces act in opposite directions, so subtract: 650 − 400 = 250 N. The larger force is backwards, so the resultant is 250 N backwards, against the motion: the car slows down.",
+     ["resultant force", "direction"], practice=True)
 
 spot("S7-64", "P1.15", 1, "A lamp of mass 2 kg hangs at rest from a cable. On Earth, g = 10 N/kg. A student describes the forces on the lamp.",
      ["The lamp is at rest.", "So the resultant force on the lamp is zero.", "Its weight pulls the lamp downwards with a force of 2 N.",
@@ -1006,7 +1037,7 @@ spot("S9-63", "P1.18", 2, "A toolbox weighs 200 N on Earth, where g = 10 N/kg. A
      [o("Weight on Mars = 20 × 3.7", True),
       o("Weight on Mars = 20 ÷ 3.7", why="W = m × g, so multiply the mass by g. Using the mass, 20 kg, was right."),
       o("Weight on Mars = 200 ÷ 3.7", why="Two slips: 200 N is the weight on Earth, not the mass, and W = m × g, so multiply."),
-      o("Weight on Mars = 20 × 10", why="10 N/kg is g on Earth, so that gives the Earth weight again. On Mars use g = 3.7 N/kg.")],
+      o("Weight on Mars = 200 ÷ 10", why="That works out the mass again (20 kg), not the weight. Weight on Mars = mass × g on Mars = 20 × 3.7.")],
      "The mass is the same everywhere: 20 kg. Weight on Mars = m × g = 20 × 3.7 = 74 N.", ["weight", "mass", "gravitational field strength"],
      carried=[3], practice=True)
 

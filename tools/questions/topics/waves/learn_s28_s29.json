@@ -1,0 +1,111 @@
+{
+ "P3.17": {
+  "key": [
+   "Shine a narrow ray from a ray box at the block. Draw round the block, mark each ray with two crosses far apart, then take the block away and join the crosses.",
+   "Draw the normal at 90° to the surface where the ray meets it. Measure every angle from the normal with a protractor.",
+   "Rectangular block: the ray bends towards the normal going in and away from it coming out, so it leaves parallel to the incident ray, shifted sideways.",
+   "Semicircular block: a ray aimed at the centre enters the curved side along the normal, so it only bends at the flat side. Triangular prism: the ray bends at both faces."
+  ],
+  "ex": {
+   "q": "On a tracing, the incident ray makes 50° with the side of a glass block and the refracted ray makes 65° with the side. Find the angles of incidence and refraction.",
+   "steps": [
+    "angle of incidence = 90° − 50°",
+    " = 40°",
+    "angle of refraction = 90° − 65°",
+    " = 25°"
+   ]
+  },
+  "wrong": "Measuring the angle between the ray and the side of the block, or drawing the ray bending towards the normal as it leaves the glass.",
+  "right": "Measure every angle from the normal. Light bends towards the normal going into glass and away from the normal coming out."
+ },
+ "P3.18": {
+  "key": [
+   "n = sin i ÷ sin r (on the equation sheet). i is the angle in air, r is the angle in the material, both measured from the normal.",
+   "n has no unit and is always more than 1: about 1.5 for glass and 1.33 for water.",
+   "To find an angle, rearrange first: sin r = sin i ÷ n, then use sin⁻¹ to get r."
+  ],
+  "ex": {
+   "q": "Light passes from air into glass (n = 1.50) with an angle of incidence of 40°. Calculate the angle of refraction.",
+   "steps": [
+    "sin r = sin i ÷ n",
+    " = sin 40° ÷ 1.50",
+    " = 0.643 ÷ 1.50",
+    " = 0.429",
+    "r = sin⁻¹ 0.429",
+    " = 25.4°"
+   ]
+  },
+  "wrong": "Dividing the angles instead of their sines (40 ÷ 25), or putting sin r on top, which gives a value less than 1.",
+  "right": "Write n = sin i ÷ sin r with the sines in it, and put the angle in air on top: n = sin 40° ÷ sin 25° = 1.52."
+ },
+ "P3.19": {
+  "key": [
+   "Trace rays through the block for a range of angles of incidence, measuring i and r from the normal each time.",
+   "Work out sin i and sin r. Plot sin i (y-axis) against sin r (x-axis): a straight line through the origin.",
+   "The gradient of the line is n: use a large triangle. (With sin r on the y-axis, the gradient is 1 ÷ n.)",
+   "A narrow ray, a darkened room and crosses far apart make each reading more accurate."
+  ],
+  "ex": {
+   "q": "A student's line of sin i against sin r passes through (0, 0) and (0.60, 0.90). Find the refractive index of the glass.",
+   "steps": [
+    "n = gradient",
+    " = 0.90 ÷ 0.60",
+    " = 1.5"
+   ]
+  },
+  "wrong": "Saying what to measure but not how (no drawing round the block or marking the rays), or just 'repeat and average' with no range of angles or graph.",
+  "right": "Draw round the block, mark and join the rays, draw the normal, measure i and r with a protractor for several angles of incidence, then plot sin i against sin r: the gradient is n."
+ },
+ "P3.20": {
+  "key": [
+   "Total internal reflection happens when light in a material with a higher refractive index (glass) meets a boundary with a lower one (air) at an angle of incidence greater than the critical angle. All of the light is reflected.",
+   "Optical fibres: light is totally internally reflected again and again along the core, carrying information (internet, phone) or images (endoscopes). The core has a higher refractive index than the layer around it.",
+   "Prisms: light meets the long face of a 45° prism at 45°, more than glass's critical angle of about 42°. A periscope prism turns light through 90°; a binocular prism turns it through 180°."
+  ],
+  "ex": {
+   "q": "Light inside a glass prism (critical angle 42°) meets the long face at an angle of incidence of 45°. What happens?",
+   "steps": [
+    "45° is greater than the critical angle, 42°",
+    "so the light is totally internally reflected",
+    "it is turned through 90°"
+   ]
+  },
+  "wrong": "Writing just 'reflection' or 'total internal refraction', or leaving out a condition: most often that the light must be going from glass towards air (a lower refractive index).",
+  "right": "Total internal reflection: the light is going from glass towards air (a lower refractive index), and the angle of incidence is greater than the critical angle."
+ },
+ "P3.21": {
+  "key": [
+   "The critical angle c is the angle of incidence for which the angle of refraction is 90°: the refracted ray travels along the boundary.",
+   "It only exists for light going from a higher refractive index to a lower one, such as glass into air.",
+   "Below c the light refracts out. At c it travels along the boundary. Above c it is totally internally reflected. For glass, c is about 42°."
+  ],
+  "ex": {
+   "q": "Inside a semicircular glass block, the ray makes 48° with the flat side when the ray leaving just travels along it. What is the critical angle?",
+   "steps": [
+    "critical angle = 90° − 48°",
+    " = 42°"
+   ]
+  },
+  "wrong": "Calling it 'the angle at which total internal reflection happens', or not saying that it is an angle of incidence.",
+  "right": "The critical angle is the angle of incidence (in the glass) for which the angle of refraction is 90°."
+ },
+ "P3.22": {
+  "key": [
+   "sin c = 1 ÷ n (on the equation sheet).",
+   "To find c: work out 1 ÷ n, then use sin⁻¹. To find n: n = 1 ÷ sin c.",
+   "A larger refractive index gives a smaller critical angle: diamond 24°, glass 42°, water 49°."
+  ],
+  "ex": {
+   "q": "The refractive index of a glass is 1.60. Calculate its critical angle.",
+   "steps": [
+    "sin c = 1 ÷ n",
+    " = 1 ÷ 1.60",
+    " = 0.625",
+    "c = sin⁻¹ 0.625",
+    " = 38.7°"
+   ]
+  },
+  "wrong": "Leaving out the sine (writing n = 1 ÷ c), or stopping at sin c = 0.625 without using sin⁻¹.",
+  "right": "Write sin c = 1 ÷ n, work out sin c, then use sin⁻¹ (shift sin) for the angle: c = sin⁻¹ (1 ÷ 1.60) = 38.7°."
+ }
+}

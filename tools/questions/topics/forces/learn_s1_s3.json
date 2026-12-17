@@ -56,13 +56,13 @@
    ]
   },
   "wrong": "Leaving the distance in km or the time in minutes or hours, and so getting an answer that is not in m/s.",
-  "right": "Change to metres and seconds before you substitute: 3 km = 3000 m and 10 minutes = 600 s, so the average speed is 3000 ÷ 600, which is 5.0 m/s."
+  "right": "Change km to m, and minutes or hours to s, before you substitute: then the answer is in m/s."
  },
  "P1.5": {
   "key": [
    "Measure the distance with a metre rule or tape measure and the time with a stopwatch, or with light gates connected to a timer. Then average speed = distance ÷ time.",
    "Light gates connected to a timer remove the error from human reaction time.",
-   "Independent variable: what you change (e.g. ramp height). Dependent variable: what you measure (e.g. time or speed). Control variables: what you keep the same (the mass of the car, the release point, the ramp surface, released without a push).",
+   "Independent variable: what you change (such as the ramp height). Dependent variable: what you measure (such as the time or the speed). Control variables: what you keep the same (the mass of the car, the release point, the ramp surface, released without a push).",
    "Repeat each run, leave out any anomalous result, and calculate the mean. Distance ÷ time gives the average speed, not the speed at the end."
   ],
   "ex": {

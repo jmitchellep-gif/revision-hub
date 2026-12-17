@@ -36,12 +36,13 @@ mcq("S4-01", "P1.6", 1, "Which of these describes the acceleration of an object?
     ["acceleration", "change in velocity"], not_with=["S4-12"])
 
 v = []
-for th, u, vv, t in [("runner", "2.0", "8.0", "3.0"), ("cyclist", "3.0", "9.0", "4.0"), ("car", "5.0", "20", "6.0"),
-                     ("lift", "0", "2.4", "1.5"), ("train", "8.0", "20", "15"), ("skier", "4.0", "13", "5.0")]:
+for th, u, vv, t in [("runner", "2.0", "8.0", "3.0"), ("cyclist", "3.0", "9.0", "4.0"), ("car", "5.0", "20.0", "6.0"),
+                     ("lift", "0", "2.4", "1.5"), ("train", "8.0", "20.0", "15"), ("skier", "4.0", "13.0", "5.0")]:
     v.append({"th": th, "u": u, "v": vv, "t": t, "answer": r6((float(vv) - float(u)) / float(t))})
 numeric("S4-02", "P1.6", 2, "A {th} speeds up from {u} m/s to {v} m/s in {t} s. Calculate the acceleration. Give the unit.",
         {"ask": True, "accept": ["m/s²", "m/s2", "m/s^2", "ms-2", "m s-2", "ms^-2", "m s^-2", "ms⁻²", "m s⁻²", "m/s/s", "m/s per s", "metres per second squared",
-                                 "metres per second per second", "meters per second squared", "meters per second per second", "m/s per second", "m per s squared", "m/s squared"]},
+                                 "metres per second per second", "meters per second squared", "meters per second per second", "m/s per second", "m per s squared", "m/s squared",
+                                 "metre per second squared", "meter per second squared", "metre per second per second", "meter per second per second", "m/(s^2)", "m/(s²)"]},
         v, "Acceleration = change in velocity ÷ time = (v − u) ÷ t. Its unit is metres per second squared, m/s²: the velocity changes by that many m/s every second.",
         ["acceleration", "m/s²"], wrong_from=["v/t", "(v-u)*t", "t/(v-u)", "(v+u)/t"])
 
@@ -98,7 +99,7 @@ for th, u, vv, a, b in [("car", 0, 20, 4, 0), ("cyclist", 0, 12, 1.5, 0), ("trai
 numeric("S4-06", "P1.6", 2, "A {th} accelerates steadily at {a} m/s² {verb}. How long does this take?", "s", v,
         "Rearrange a = (v − u) ÷ t to get t = (v − u) ÷ a, with the velocities in m/s (km/h ÷ 3.6).",
         ["acceleration", "time"], wrong_from=["(v-u)*a", "a/(v-u)", "v/a", "(v-u)/a", "(v+u)/a"])
-_split_by("S4-06", notes=("from rest", "from a moving start", "speeds in km/h"), levels=(2, 2, 3))
+_split_by("S4-06", notes=("from rest", "from a moving start", "speeds in km/h"), levels=(1, 2, 3))
 for _it in items:
     if _it["id"] in ("S4-06a", "S4-06b"):
         _it["feedback"] = "Rearrange a = (v − u) ÷ t to get t = (v − u) ÷ a."
@@ -139,7 +140,7 @@ spot("S4-10", "P1.6", 2, "A car slows down from 24 m/s to rest in 5.0 s. A stude
       o("= (0 + 24) ÷ 5.0", why="v − u means final minus starting velocity: 0 − 24, not 0 + 24."),
       o("= (0 − 24) × 5.0", why="Right change in velocity, but divide it by the time, don't multiply."),
       o("= (0 + 24) × 5.0", why="Two slips: v − u is 0 − 24, and acceleration is the change in velocity divided by the time.")],
-     "v − u is the final velocity minus the starting one: (0 − 24) ÷ 5.0 = −4.8 m/s². The minus sign shows it is slowing down; examiners mark a positive acceleration wrong here.",
+     "v − u is the final velocity minus the starting one: (0 − 24) ÷ 5.0 = −4.8 m/s². The minus sign shows it is slowing down: a deceleration of 4.8 m/s². Leaving out the minus sign when an acceleration is asked for is a common exam mistake.",
      ["acceleration", "deceleration"], carried=[3])
 
 typed("S4-11", "P1.6", 2, "A car is moving forwards along a straight road. Its acceleration is −2 m/s². What is happening to its speed?", "One word or a short phrase",
@@ -227,7 +228,7 @@ for th, u, vv, s in [("car", 10, 20, 50), ("cyclist", 5, 15, 40), ("van", 8, 12,
     v.append({"txt": "A %s speeds up steadily from %s m/s to %s m/s over a distance of %s m. Calculate the acceleration." % (th, u, vv, s), "u": u, "v": vv, "s": s,
               "answer": r6((vv * vv - u * u) / (2 * s)), "_b": 2})
 numeric("S4-15", "P1.10", 2, "{txt}", "m/s²", v,
-        "Rearrange v² = u² + 2as: a = (v² − u²) ÷ 2s. Square each speed before you subtract. A deceleration is the size of a slowing-down acceleration, so it is given as a positive number.",
+        "Rearrange v² = u² + 2as: a = (v² − u²) ÷ 2s. Square each speed before you subtract.",
         ["v² = u² + 2as", "acceleration"],
         wrong_from=["(v-u)**2/(2*s)", "(v**2-u**2)/s", "(v-u)/(2*s)", "(v**2+u**2)/(2*s)", "(v-u)/s", "v/s", "u/s", "u**2/s", "v**2/s"])
 _split_by("S4-15", notes=("from rest", "stops: deceleration", "between two speeds"), levels=(2, 2, 3))
@@ -316,7 +317,7 @@ spot("S4-61", "P1.6", 2, "A train speeds up from 10 m/s to 34 m/s in 2.0 minutes
      [o("t = 2.0 × 60 = 120 s", True),
       o("t = 2.0 × 3600 = 7200 s", why="3600 s is one hour. One minute is 60 s, so 2.0 minutes = 120 s."),
       o("t = 2.0 ÷ 60 = 0.033 s", why="That changes seconds into minutes. To change minutes into seconds, multiply by 60: 120 s."),
-      o("t = 60 ÷ 2.0 = 30 s", why="There are 60 s in each minute, so 2.0 minutes is 2.0 × 60 = 120 s.")],
+      o("t = 2.0 ÷ 3600 = 0.00056 s", why="That divides, and uses the seconds in an hour. One minute is 60 s, so multiply: 2.0 × 60 = 120 s.")],
      "A minute is 60 s, not 100 s, so 2.0 minutes = 120 s. a = (34 − 10) ÷ 120 = 0.20 m/s².", ["acceleration", "unit conversion"], carried=[2, 3], practice=True)
 
 spot("S4-62", "P1.10", 2, "A cyclist moving at 10 m/s accelerates at 2.0 m/s² over 24 m. A student calculates her final speed.",
@@ -432,12 +433,12 @@ mcq("S5-07", "P1.7", 3,
     "The velocity falls from 15 m/s to 0 either way. Taking longer means a smaller deceleration, so the line on the velocity-time graph is less steep.",
     ["velocity-time graph", "deceleration", "gradient"])
 
-mcq("S5-08", "P1.7", 2, "A ball is dropped from rest. Air resistance is small enough to ignore. Which describes its velocity-time graph while it falls?",
+mcq("S5-08", "P1.7", 2, "A ball is dropped from rest. Air resistance is small enough to ignore. Take downwards as positive. Which describes its velocity-time graph while it falls?",
     [o("A straight line through the origin, sloping upwards", True),
      o("A curve through the origin, getting less steep", why="That would happen if air resistance grew as it fell. With no air resistance the acceleration stays at g, so the line is straight."),
      o("A curve through the origin, getting steeper", why="That is the shape of the distance-time graph for a falling ball. Its velocity rises by the same amount each second."),
-     o("A straight line from the origin going down below the time axis", why="The ball falls downwards, but the graph shows its velocity, which rises from zero. So the line slopes upwards.")],
-    "With no air resistance the ball accelerates at a constant 10 m/s², so its velocity rises by the same amount each second: a straight line sloping up from the origin.",
+     o("A straight line from the origin going down below the time axis", why="Downwards is positive here, so the falling ball's velocity is positive and grows from zero. The line slopes upwards, above the time axis.")],
+    "With no air resistance the ball accelerates at a constant g (about 10 m/s² on Earth), so its velocity rises by the same amount each second: a straight line sloping up from the origin.",
     ["velocity-time graph", "acceleration"])
 
 spot("S5-09", "P1.7", 1, "A student describes the velocity-time graph of a car's journey.",
@@ -446,9 +447,9 @@ spot("S5-09", "P1.7", 1, "A student describes the velocity-time graph of a car's
       "From 20 s to 30 s the line is horizontal, so the car is stationary.",
       "From 30 s to 40 s the line slopes downwards, so the car is slowing down."], 2,
      [o("From 20 s to 30 s the line is horizontal, so the car is moving at a constant velocity.", True),
-      o("From 20 s to 30 s the line is horizontal, so the car is moving with its greatest acceleration.", why="The highest part of the line shows the greatest velocity. A horizontal line has zero gradient, so the acceleration is zero."),
-      o("From 20 s to 30 s the line is horizontal, so the car has stopped accelerating and is slowing down.", why="Zero acceleration means the velocity stays the same. Slowing down would be a line sloping downwards."),
-      o("From 20 s to 30 s the line is horizontal, so the car has reached its top speed and is slowing down.", why="It is at its top speed, but a horizontal line means the velocity stays the same. Slowing down would be a line sloping downwards.")],
+      o("From 20 s to 30 s the line is horizontal, so the car is moving at a decreasing velocity.", why="A decreasing velocity is a line sloping downwards, as from 30 s to 40 s. A horizontal line means the velocity stays the same."),
+      o("From 20 s to 30 s the line is horizontal, so the car is accelerating at a constant rate.", why="A straight line sloping upwards means a constant acceleration. A horizontal line has zero gradient, so the car isn't accelerating at all."),
+      o("From 20 s to 30 s the line is horizontal, so the car is accelerating at a decreasing rate.", why="The acceleration got smaller from 10 s to 20 s, but a horizontal line has zero gradient: no acceleration, so the velocity stays the same.")],
      "A horizontal line above the time axis on a velocity-time graph means a constant velocity. 'Stationary' is what a horizontal line means on a distance-time graph, a common mix-up.",
      ["velocity-time graph", "distance-time graph"], not_with=["S5-01", "S5-04"])
 
@@ -485,7 +486,7 @@ typed("S5-10", "P1.8", 1, "What does the gradient of a velocity-time graph repre
       accept_if=[["acceleration"], ["accelerating"], ["deceleration"], ["change", "velocity", "time"], ["change", "velocity", "second"], ["rate", "velocity"],
                  ["how", "velocity", "changes"], ["how", "speed", "changes"], ["how", "quickly", "velocity"], ["how", "fast", "velocity"], ["how", "quickly", "speed"],
                  ["how", "fast", "speed"], ["rate", "speed"], ["change", "speed", "time"], ["change", "speed", "second"]],
-      reject_words=["not", "distance", "area", "momentum", "force", "displacement", "terminal"])
+      reject_words=["not", "distance", "area", "momentum", "force", "displacement", "terminal"], not_with=["S5-13", "S5-14", "S5-15"])
 
 v = []
 for u, t0, v1, t1, b in [(0, 0, 20, 4, 0), (0, 0, 15, 5, 0), (0, 0, 20, 8, 0), (0, 0, 15, 10, 0), (0, 0, 30, 6, 0),
@@ -509,11 +510,11 @@ numeric("S5-12", "P1.8", 2, "The graph shows a car slowing down to a stop. Calcu
 
 mcq("S5-13", "P1.8", 3, "A velocity-time graph is a curve. How should a student find the acceleration at exactly 4 s?",
     [o("Draw a tangent at 4 s and find its gradient", True),
-     o("Divide the velocity at 4 s by 4 s", why="That gives the average acceleration from 0 s, not the acceleration at 4 s. Examiners give no credit for it."),
+     o("Divide the velocity at 4 s by 4 s", why="That uses one reading, not a change. Even from rest it gives only the average acceleration over 4 s, not the acceleration at 4 s."),
      o("Find the gradient of the steepest part of the curve", why="That gives the greatest acceleration, wherever it happens. You want the gradient at 4 s: draw a tangent there."),
      o("Join the origin to the point at 4 s and find that line's gradient", why="That gives the average acceleration over the first 4 s. A tangent touches the curve at 4 s only.")],
     "On a curve the gradient keeps changing. Draw a tangent touching the curve at that time; its gradient is the acceleration at that moment.",
-    ["gradient", "tangent", "acceleration"])
+    ["gradient", "tangent", "acceleration"], not_with=["S5-10"])
 
 mcq("S5-14", "P1.8", 1, "Two straight lines on a velocity-time graph start at the origin. Line P is steeper than line Q. What does this tell you?",
     [o("P has the greater acceleration", True),
@@ -521,16 +522,16 @@ mcq("S5-14", "P1.8", 1, "Two straight lines on a velocity-time graph start at th
      o("Q has the greater velocity at every time", why="Both start at zero, and P rises faster, so P's velocity is higher at every later time."),
      o("Both have the same acceleration", why="Straight lines mean each acceleration is constant, but different gradients mean different accelerations.")],
     "The gradient of a velocity-time graph is the acceleration: the steeper line has the greater acceleration.",
-    ["gradient", "acceleration"], not_with=["S5-06"])
+    ["gradient", "acceleration"], not_with=["S5-06", "S5-10"])
 
 spot("S5-15", "P1.8", 2, "A velocity-time graph is a straight line from 4 m/s at 0 s to 28 m/s at 8 s. A student calculates the acceleration.",
      ["Acceleration = gradient of the line", "Change in velocity = 28 − 4 = 24 m/s", "Change in time = 8 − 0 = 8 s", "a = 8 ÷ 24", "= 0.33 m/s²"], 3,
      [o("a = 24 ÷ 8", True),
-      o("a = 28 ÷ 8", why="Dividing by the time is right, but use the change in velocity: the line starts at 4 m/s, so 28 − 4 = 24 m/s."),
-      o("a = 24 × 8", why="The gradient is a division: change in velocity ÷ change in time."),
-      o("a = 28 × 8", why="Two slips: the gradient is change in velocity ÷ change in time, and the change in velocity is 28 − 4 = 24 m/s.")],
+      o("a = 28 ÷ 8", why="Velocity ÷ time is the right way up, but use the change in velocity: the line starts at 4 m/s, so 28 − 4 = 24 m/s."),
+      o("a = 8 ÷ 28", why="The change in velocity is 24 m/s, as in line 2. The real error is the order: change in velocity ÷ change in time."),
+      o("a = 24 × 8", why="The gradient is a division: change in velocity ÷ change in time.")],
      "Gradient = change in velocity ÷ change in time = 24 ÷ 8 = 3.0 m/s². The student's division is upside down.",
-     ["gradient", "acceleration"], carried=[4])
+     ["gradient", "acceleration"], carried=[4], not_with=["S5-10"])
 
 multi("S5-16", "P1.7", 2, "A student has a velocity-time graph for a cyclist. Which of these can be found from the graph alone? Choose all that apply.",
       [o("Her acceleration at any time", True),
@@ -589,17 +590,17 @@ numeric("S5-19", "P1.9", 2, "The area under a curved velocity-time graph is abou
         ["area", "distance"], wrong_from=["n*dv", "n*dt", "n*dv/dt", "n*dt/dv", "dv*dt", "n+dv*dt"])
 
 twotier("S5-20", "P1.9", 2,
-        "A cyclist accelerates steadily from rest to 8.0 m/s in 10 s.",
+        "A cyclist accelerates steadily from rest to 8.0 m/s in 5.0 s.",
         "How far does she travel in this time?",
-        [o("40 m", True),
-         o("80 m", why="8.0 m/s is only her speed at the end. She was slower before that, so she travels less than 80 m."),
-         o("0.80 m", why="8.0 ÷ 10 is the gradient, the acceleration (0.80 m/s²), not a distance.")],
+        [o("20 m", True),
+         o("40 m", why="8.0 m/s is only her speed at the end. She was slower before that, so she travels less than 8.0 × 5.0 = 40 m."),
+         o("1.6 m", why="8.0 ÷ 5.0 is the gradient, her acceleration (1.6 m/s²), not a distance.")],
         "Why?",
-        [o("The area under the graph is a triangle: ½ × 10 × 8.0.", True, sup="40 m"),
-         o("Distance = speed × time, and her speed is 8.0 m/s.", why="Her speed is only 8.0 m/s at the end. Use the area under the graph, a triangle.", sup="80 m"),
-         o("Her speed is 8.0 m/s for the whole 10 s.", why="She starts from rest, so her speed rises from 0 to 8.0 m/s.", sup="80 m"),
-         o("Distance is the gradient: 8.0 ÷ 10.", why="The gradient gives the acceleration. Distance is the area under the line.", sup="0.80 m")],
-        "Distance = area under the velocity-time graph = ½ × 10 × 8.0 = 40 m. Multiplying the final speed by the time is a common exam mistake.",
+        [o("Distance is the area under the graph: ½ × 5.0 × 8.0.", True, sup="20 m"),
+         o("Her speed is 8.0 m/s, so the area is a 5.0 × 8.0 rectangle.", why="Her speed rises from 0 to 8.0 m/s, so the area is a triangle, not a rectangle: ½ × 5.0 × 8.0.", sup="40 m"),
+         o("Distance is speed × time, and her speed is 8.0 m/s.", why="Her speed is only 8.0 m/s at the end. Use the area under the graph, a triangle.", sup="40 m"),
+         o("Distance is the gradient of the graph: 8.0 ÷ 5.0.", why="The gradient gives the acceleration. Distance is the area under the line.", sup="1.6 m")],
+        "Distance = area under the velocity-time graph = ½ × 5.0 × 8.0 = 20 m. Multiplying the final speed by the time is a common exam mistake.",
         ["area", "distance", "velocity-time graph"])
 
 mcq("S5-21", "P1.9", 1, "Which feature of a velocity-time graph gives the distance travelled?",
@@ -651,7 +652,7 @@ spot("S5-63", "P1.8", 3, "A velocity-time graph is curved. At 4.0 s the velocity
      ["tangent", "gradient", "acceleration"], carried=[2, 3], practice=True)
 
 spot("S5-64", "P1.9", 2, "A train's velocity-time graph shows it moving at a steady 20 m/s for 3 minutes. A student calculates how far it travels.",
-     ["Distance = area under the line", "The area is a rectangle: height × width", "= 20 × 3", "= 60 m"], 2,
+     ["Distance = area under the line", "Distance = height × width", "= 20 × 3", "= 60 m"], 2,
      [o("= 20 × 180", True),
       o("= 20 ÷ 180", why="The area of a rectangle is height × width: multiply."),
       o("= 20 × 10 800", why="10 800 s is 3 hours. 3 minutes = 3 × 60 = 180 s."),
@@ -687,8 +688,8 @@ cols("S6-02", "P1.11", 1, "What does the force mainly change in each situation? 
 
 v = []
 for sit, key, w in [
-        ("A toy car resting on a table is given a push and starts to roll.", _EF[0],
-         {_EF[1]: "It was at rest, so it had no direction of motion to change. The push starts it moving: a change of speed.", _EF[2]: "The toy car keeps its shape. The push starts it moving."}),
+        ("A toy car rolling along a table is pushed from behind and goes faster.", _EF[0],
+         {_EF[1]: "The push is along its line of travel, so it keeps rolling the same way, only faster.", _EF[2]: "The toy car keeps its shape. The push makes it go faster."}),
         ("A rocket's engines fire along its line of travel, in deep space, and it goes faster.", _EF[0],
          {_EF[1]: "The engines push along its line of travel, so it keeps going the same way, only faster.", _EF[2]: "The rocket keeps its shape. The thrust makes it go faster."}),
         ("A satellite moves in a circular orbit at a constant speed.", _EF[1],
@@ -708,7 +709,7 @@ for sit, key, w in [
 mcq("S6-03", "P1.11", 2, "{sit} What does the force mainly change?",
     [o("{k}", True), o("{d1}", why="{w1}"), o("{d2}", why="{w2}")],
     "A force can change an object's speed, its direction of motion or its shape. Starting to move or slowing down is a change of speed; a curving path at a steady speed is a change of direction.",
-    ["force", "speed", "direction", "shape"], variants=v, not_with=["S6-02"])
+    ["force", "speed", "direction", "shape"], variants=v, not_with=["S6-02", "S6-05"])
 
 twotier("S6-04", "P1.11", 3, "A car goes round a bend at a constant speed of 15 m/s.",
         "Is a resultant force acting on the car?",
@@ -725,13 +726,12 @@ twotier("S6-04", "P1.11", 3, "A car goes round a bend at a constant speed of 15 
 
 typed("S6-05", "P1.11", 1, "A force can change an object's speed or its direction of motion. Name the third effect that a force can have on an object.", "One word or a short phrase",
       ["shape", "its shape", "the shape", "shape of the object", "the object's shape", "form", "its form", "shape or size", "size or shape", "shape and size", "size",
-       "it can deform it", "deform it", "deformation", "it can squash or stretch it", "squash it", "stretch it", "its length", "length", "shape (deform it)",
-       "volume", "its volume", "dimensions", "its dimensions", "the object's dimensions"],
+       "it can deform it", "deform it", "deformation", "it can squash or stretch it", "squash it", "stretch it", "its length", "length", "shape (deform it)"],
       ["mass", "its mass", "weight", "its weight", "colour", "temperature", "energy", "density", "position", "velocity", "acceleration", "momentum",
-       "gravity", "material", "kinetic energy", "its kinetic energy"],
+       "gravity", "material", "kinetic energy", "its kinetic energy", "volume", "its volume", "dimensions", "its dimensions", "the object's dimensions"],
       ["shape", "Shape", "shpae", "its shape", "the shape of the object", "it can change its shape", "change its shape", "shape or size", "deform it", "it can stretch or squash it",
-       "the object's shape", "it changes shape", "volume", "its volume", "the object's dimensions", "dimensions", "change its size"],
-      ["mass", "its mass", "weight", "colour", "energy", "position", "velocity", "density", "not its shape", "kinetic energy"],
+       "the object's shape", "it changes shape", "change its size", "change its volume and shape"],
+      ["mass", "its mass", "weight", "colour", "energy", "position", "velocity", "density", "not its shape", "kinetic energy", "volume", "its volume", "dimensions", "the object's dimensions"],
       "A force can change an object's speed, its direction of motion or its shape (stretching, squashing, bending or twisting it).",
       ["force", "shape"],
       rw={"mass": "Mass is the amount of matter in the object; a push or pull doesn't change it. The third effect is a change of shape.",
@@ -749,9 +749,14 @@ typed("S6-05", "P1.11", 1, "A force can change an object's speed or its directio
           "kinetic energy": "Kinetic energy changes when the speed changes, already in the question. The third effect is a change of shape.",
           "its kinetic energy": "Kinetic energy changes when the speed changes, already in the question. The third effect is a change of shape.",
           "gravity": "Name the effect on the object: the third one is a change of shape.",
-          "material": "A force doesn't change what an object is made of. The third effect is a change of shape."},
-      accept_if=[["shape"], ["deform"], ["deforms"], ["deformation"], ["stretch"], ["squash"], ["compress"], ["bend"], ["twist"], ["length"], ["size"], ["volume"], ["dimensions"]],
-      reject_words=["not", "mass", "weight", "colour"], not_with=["S6-01"])
+          "material": "A force doesn't change what an object is made of. The third effect is a change of shape.",
+          "volume": "Name the effect: a change of shape.",
+          "its volume": "Name the effect: a change of shape.",
+          "dimensions": "Name the effect: a change of shape.",
+          "its dimensions": "Name the effect: a change of shape.",
+          "the object's dimensions": "Name the effect: a change of shape."},
+      accept_if=[["shape"], ["deform"], ["deforms"], ["deformation"], ["stretch"], ["squash"], ["compress"], ["bend"], ["twist"], ["length"], ["size"]],
+      reject_words=["not", "mass", "weight", "colour"], not_with=["S6-01", "S6-03"])
 
 # ---------------- P1.12 types of force ----------------
 _CN = ["Contact force", "Non-contact force"]
@@ -769,21 +774,22 @@ multi("S6-07", "P1.12", 1, "Which of these are non-contact forces? Choose all th
        o("Tension force", why="Tension acts through a rope, string or cable attached to the object, so it is a contact force."),
        o("Normal reaction force", why="Normal reaction is the push of a surface on an object resting on it, so they must touch.")],
       "Gravitational, electrostatic and magnetic forces act at a distance. Friction, tension, normal reaction, air resistance, upthrust and thrust need contact.",
-      ["non-contact force", "gravitational force", "electrostatic force"], not_with=["S6-06"])
+      ["non-contact force", "gravitational force", "electrostatic force"], not_with=["S6-06", "S6-10", "S6-11"])
 
 typed("S6-08", "P1.12", 1, "What is the name of the force on an object caused by the Earth's gravitational pull?", "One word or a short phrase",
       ["weight", "its weight", "the weight", "weight force", "gravitational force", "gravitational pull", "force of gravity", "the force of gravity", "force due to gravity",
        "gravitational pull of the earth", "earth's gravitational pull", "weight (gravitational force)", "gravitational attraction", "gravity force", "w", "weight (W)", "weight w",
        "pull of gravity", "the pull of gravity", "earth's pull", "pull of the earth", "the earth's pull"],
       ["gravity", "mass", "gravitational field strength", "g", "gfs", "gravitational field", "upthrust", "downthrust", "normal reaction", "pull", "attraction",
-       "acceleration due to gravity", "gravitation"],
+       "acceleration due to gravity", "gravitation", "gravitational"],
       ["weight", "Weight", "wieght", "weigth", "its weight", "gravitational force", "force of gravity", "force due to gravity", "the gravitational pull of the Earth",
        "weight (W)", "the pull of gravity", "earth's pull", "pull of the earth", "the earth's pull on it", "the gravitational force of the earth", "its weight in newtons"],
-      ["gravity", "Gravity", "mass", "g", "gravitational field strength", "downthrust", "pull", "gravitation", "gravitational field", "acceleration due to gravity", "not weight"],
+      ["gravity", "Gravity", "mass", "g", "gravitational field strength", "downthrust", "pull", "gravitation", "gravitational field", "acceleration due to gravity", "not weight", "gravitational"],
       "The force on an object due to gravity is its weight (a gravitational force). Examiners do not accept 'gravity' on its own as the name of the force.",
       ["weight", "gravitational force"],
       rw={"gravity": "Examiners don't accept 'gravity' on its own. The force is called weight (or gravitational force).",
-          "gravitation": "Examiners don't accept 'gravity' on its own. The force is called weight (or gravitational force).",
+          "gravitation": "Say what it is: the gravitational force, called weight.",
+          "gravitational": "Say what it is: the gravitational force, called weight.",
           "mass": "Mass is the amount of matter, in kg. The force caused by gravity is weight, in N.",
           "gravitational field strength": "Field strength, g, is the force on each kilogram (N/kg). The force itself is the weight.",
           "g": "g is the gravitational field strength, not the force. The force is called weight.",
@@ -822,10 +828,11 @@ typed("S6-09", "P1.12", 1, "A boat floats on a lake. What is the name of the upw
       accept_if=[["upthrust"], ["up", "thrust"], ["buoyancy"], ["buoyant"]], reject_words=["not", "down", "downthrust"])
 
 typed("S6-10", "P1.12", 1, "A lamp hangs at rest from a cable fixed to the ceiling. What is the name of the force that the cable exerts on the lamp?", "One word or a short phrase",
-      ["tension", "the tension", "tension force", "tension in the cable", "the tension in the cable", "cable tension", "tensile force", "tension (pull)"],
-      ["weight", "gravity", "upthrust", "normal reaction", "reaction", "pull", "friction", "thrust", "compression", "lift", "support force"],
-      ["tension", "Tension", "tenson", "tention", "the tension in the cable", "tension force", "tension from the cable", "upward tension", "tensile", "tension pulling up"],
-      ["weight", "gravity", "upthrust", "normal reaction", "pull", "compression", "not tension"],
+      ["tension", "the tension", "tension force", "tension in the cable", "the tension in the cable", "cable tension", "tensile force", "tension (pull)",
+       "tensional force", "tensional"],
+      ["weight", "gravity", "upthrust", "normal reaction", "reaction", "pull", "friction", "thrust", "compression", "lift", "support force", "the pull of the cable", "pull of the cable"],
+      ["tension", "Tension", "tenson", "tention", "the tension in the cable", "tension force", "tension from the cable", "upward tension", "tensile", "tension pulling up", "tensional force", "tensional force from the cable"],
+      ["weight", "gravity", "upthrust", "normal reaction", "pull", "compression", "not tension", "the pull of the cable"],
       "A stretched rope, string or cable pulls on whatever it is attached to: this force is tension. Here it balances the lamp's weight.",
       ["tension"],
       rw={"weight": "Weight is the Earth's pull on the lamp, acting down. The cable pulls up: tension.",
@@ -838,8 +845,10 @@ typed("S6-10", "P1.12", 1, "A lamp hangs at rest from a cable fixed to the ceili
           "thrust": "Thrust is a driving force from an engine. A cable pulls with tension.",
           "compression": "The cable is being stretched, not squashed. A stretched cable pulls with tension.",
           "lift": "Lift is the force on a wing. A cable pulls with tension.",
-          "support force": "Name the force: a cable pulls with tension."},
-      accept_if=[["tension"], ["tensile"]], reject_words=["not", "compression"], not_with=["S6-29"])
+          "support force": "Name the force: a cable pulls with tension.",
+          "the pull of the cable": "Name the force: a cable pulls with tension.",
+          "pull of the cable": "Name the force: a cable pulls with tension."},
+      accept_if=[["tension"], ["tensile"], ["tensional"]], reject_words=["not", "compression"], not_with=["S6-29", "S6-07"])
 
 typed("S6-11", "P1.12", 2, "A box rests on a flat floor. What is the name of the upward force that the floor exerts on the box?", "One word or a short phrase",
       ["normal reaction", "reaction", "reaction force", "normal force", "normal reaction force", "the normal reaction", "normal contact force", "contact force",
@@ -863,7 +872,7 @@ typed("S6-11", "P1.12", 2, "A box rests on a flat floor. What is the name of the
           "pressure": "Name the force: the normal reaction.",
           "upthrust from the floor": "Upthrust is the push of a liquid or gas. A solid floor pushes up with the normal reaction."},
       accept_if=[["reaction"], ["normal"], ["contact", "force"], ["support"]], reject_words=["not", "upthrust", "friction", "tension"],
-      not_with=["S6-15"])
+      not_with=["S6-15", "S6-07", "S6-28"])
 
 _NF = {"Upthrust": "Upthrust is the upward push of a liquid or gas on an object in it.",
        "Normal reaction": "Normal reaction is the push of a solid surface on an object resting against it.",
@@ -951,7 +960,7 @@ multi("S6-17", "P1.12", 2, "A skydiver jumps from a plane and falls with her par
 
 mcq("S6-18", "P1.12", 2, "Two objects attract each other with a gravitational force. What must be true about them?",
     [o("They must both have mass.", True),
-     o("They must be touching each other.", why="Gravity is a non-contact force: the Earth pulls on the Moon across space."),
+     o("They must both be very large objects.", why="Every mass attracts every other mass. Between small objects the force is just too tiny to notice."),
      o("They must both carry an electric charge.", why="That describes electrostatic forces. Gravity acts between all masses, charged or not."),
      o("They must both be made of iron or steel.", why="That describes magnetic forces. Gravity acts between all masses, whatever they are made of.")],
     "Every mass attracts every other mass. The force is tiny unless one of them is very massive, like the Earth.",
@@ -959,16 +968,17 @@ mcq("S6-18", "P1.12", 2, "Two objects attract each other with a gravitational fo
 
 typed("S6-19", "P1.12", 1, "A rocket's engines push hot gas out downwards. What is the name of the force that pushes the rocket upwards?", "One word or a short phrase",
       ["thrust", "the thrust", "thrust force", "engine thrust", "forward thrust", "upward thrust", "thrust from the engines", "driving force"],
-      ["upthrust", "lift", "tension", "normal reaction", "reaction", "weight", "gravity", "drag", "air resistance", "friction", "push", "propulsion"],
+      ["upthrust", "lift", "tension", "normal reaction", "reaction", "reaction force", "weight", "gravity", "drag", "air resistance", "friction", "push", "propulsion"],
       ["thrust", "Thrust", "thrst", "the thrust", "thrust force", "thrust from the engines", "rocket thrust", "thrust from the gas", "upward thrust", "the engines' thrust"],
-      ["upthrust", "lift", "tension", "weight", "push", "drag", "up thrust", "not thrust"],
+      ["upthrust", "lift", "tension", "weight", "push", "drag", "up thrust", "not thrust", "reaction force"],
       "Engines, propellers and jets produce a driving force called thrust. Upthrust is something different: the upward push of a liquid or gas.",
       ["thrust"],
       rw={"upthrust": "Upthrust is the push of a liquid or gas that an object sits in, as on a floating boat. An engine's driving force is thrust.",
           "lift": "Lift is the force on a wing from the air flowing past it. An engine's driving force is thrust.",
           "tension": "Tension is the pull of a stretched rope. An engine's driving force is thrust.",
           "normal reaction": "Normal reaction is the push of a surface. An engine's driving force is thrust.",
-          "reaction": "Name the force on the rocket: an engine's driving force is thrust.",
+          "reaction": "It is the reaction to the rocket pushing the gas out, but the force has a name: thrust.",
+          "reaction force": "It is the reaction to the rocket pushing the gas out, but the force has a name: thrust.",
           "weight": "Weight pulls the rocket down. The engines' upward push is thrust.",
           "gravity": "Gravity pulls the rocket down (its weight). The engines' upward push is thrust.",
           "drag": "Drag acts against motion through air. The engines' push is thrust.",
@@ -996,7 +1006,7 @@ typed("S6-20", "P1.12", 1, "A cyclist rides along a flat road. What is the name 
           "normal reaction": "Normal reaction is the push of the road. The force from the air is air resistance (drag).",
           "air pressure": "Name the force: air resistance (drag).",
           "pressure": "Name the force: air resistance (drag)."},
-      not_with=["S6-17"])
+      not_with=["S6-17", "S6-28"])
 
 # ---------------- P1.16 friction opposes motion ----------------
 _FD = {}
@@ -1091,9 +1101,9 @@ spot("S6-26", "P1.16", 1, "A student describes the forces on a box being pushed 
      ["friction", "opposes motion"], not_with=["S6-08", "S6-14"])
 
 mcq("S6-27", "P1.16", 3, "A student pushes horizontally on a heavy box resting on a flat floor with a force of 50 N, but the box does not move. What is the friction force on the box?",
-    [o("50 N, in the opposite direction to the push", True),
-     o("Less than 50 N, in the opposite direction to the push", why="Then the forces wouldn't balance and the box would move. It stays still, so friction is exactly 50 N."),
-     o("More than 50 N, in the opposite direction to the push", why="Then the box would move backwards towards the student. It stays still, so the forces balance: 50 N."),
+    [o("50 N, acting against the push", True),
+     o("Less than 50 N, acting against the push", why="Then the forces wouldn't balance and the box would move. It stays still, so friction is exactly 50 N."),
+     o("More than 50 N, acting against the push", why="Then the box would move backwards towards the student. It stays still, so the forces balance: 50 N."),
      o("Zero, because the box is not moving", why="Friction acts even before a box moves, against the direction it would move. Here it balances the 50 N push.")],
     "Friction opposes the motion an object would have. While the box stays still, friction is equal and opposite to the push: 50 N.",
     ["friction", "opposes motion", "balanced forces"])
@@ -1104,7 +1114,7 @@ mcq("S6-28", "P1.16", 2, "A cyclist stops pedalling on a flat road and gradually
      o("Her weight and the normal reaction", why="Both act vertically: weight down, the road's normal reaction up. Neither acts against her forward motion."),
      o("Upthrust and the normal reaction", why="Both act upwards, and upthrust from the air is tiny. The forces against her motion are friction and air resistance.")],
     "Friction and air resistance oppose motion. With no forward force to balance them, the resultant force is backwards and she slows down.",
-    ["friction", "air resistance", "opposes motion"], not_with=["S6-03"])
+    ["friction", "air resistance", "opposes motion"], not_with=["S6-03", "S6-11", "S6-20"])
 
 spot("S6-29", "P1.12", 1, "A student lists the forces on a lamp hanging at rest from a cable.",
      ["Gravity acts downwards on the lamp.", "Tension in the cable acts upwards on the lamp.", "The lamp is at rest, so these forces are balanced.",
@@ -1153,10 +1163,10 @@ spot("S6-63", "P1.16", 2, "A student explains why a box pushed across a floor sl
      ["friction", "opposes motion"], practice=True)
 
 spot("S6-64", "P1.12", 2, "A student describes the forces on a ship floating at rest in a harbour.",
-     ["The ship's weight acts downwards.", "The water pushes up on the ship.", "This upward force is called normal reaction.", "The two forces are equal in size."], 2,
-     [o("This upward force is called upthrust.", True),
-      o("This upward force is called thrust.", why="Thrust is the driving force from an engine or propeller. The water's upward push is upthrust."),
-      o("This upward force is called tension.", why="Tension is the pull of a stretched rope or cable. The water pushes up with upthrust."),
-      o("This upward force is called lift.", why="Lift is the force on a wing in moving air. The water pushes up with upthrust.")],
+     ["The ship's weight acts downwards.", "The water exerts a force on the ship.", "This force is called normal reaction.", "The two forces are equal in size."], 2,
+     [o("This force is called upthrust.", True),
+      o("This force is called thrust.", why="Thrust is the driving force from an engine or propeller. The water's upward push is upthrust."),
+      o("This force is called tension.", why="Tension is the pull of a stretched rope or cable. The water pushes up with upthrust."),
+      o("This force is called lift.", why="Lift is the force on a wing in moving air. The water pushes up with upthrust.")],
      "Normal reaction is the push of a solid surface. The upward push of a liquid or gas on an object in it is upthrust.",
      ["upthrust", "normal reaction"], practice=True)
