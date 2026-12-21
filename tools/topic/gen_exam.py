@@ -22,7 +22,9 @@ TOPICS = {1: "forces", 2: "electricity", 3: "waves", 4: "energy", 5: "solids-liq
 SLUG2T = {v: k for k, v in TOPICS.items()}
 
 STARS = json.loads(re.search(r"window\.LK_STARS=(\[.*?\]);", open(P("mockups/lightkeeper/stars.js"), encoding="utf-8").read(), re.S).group(1))
-SPEC2STAR = {"4PH1:" + p[1:]: s for s in STARS for p in s["pts"]}   # "P7.2" -> "4PH1:7.2"
+# "P7.2" -> "4PH1:7.2"; Physics-only points are tagged "4PH1:1.25P" in the bank and live on the 4PH1-only stars (S66-S82)
+STAR_BY_ID = {s["id"]: s for s in STARS}
+SPEC2STAR = {"4PH1:" + p[1:] + suf: s for s in STARS for p in s["pts"] for suf in ("", "P")}
 
 
 def paper_name(pid):
@@ -82,7 +84,7 @@ def part_record(p, r, blocks, star, kw=None, ans=None):
     if p["mcq_key"]:
         lines = text.rstrip().split("\n")
         while lines:   # the options are the last lines: "A alpha" or "- A alpha"
-            m = re.match(r"^(?:-\s*)?([A-D])\s+(.+)$", lines[-1].strip())
+            m = re.match(r"^(?:-\s*)?(?:\*\*)?([A-D])(?:\*\*)?\s+(.+)$", lines[-1].strip())
             if m:
                 opts.insert(0, [m.group(1), m.group(2)]); lines.pop()
             elif not lines[-1].strip():
@@ -90,7 +92,8 @@ def part_record(p, r, blocks, star, kw=None, ans=None):
             else:
                 break
         text = "\n".join(lines)
-        assert [o[0] for o in opts] == list("ABCD"), (p["id"], opts)
+        if [o[0] for o in opts] != list("ABCD"):
+            return None   # options only in a picture (e.g. bare "A B C D" labels): can't be served without it
     er = p.get("er") or {}
     return {
         "id": p["id"], "star": star, "spec": r["spec_primary"].replace("4PH1:", "P"),
@@ -100,7 +103,8 @@ def part_record(p, r, blocks, star, kw=None, ans=None):
         "stem": "\n\n".join(clean(b["text"]) for b in need_blocks if clean(b["text"])),
         "text": clean(text), "opts": opts, "key": p["mcq_key"],
         "ms": p["ms"], "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
-        "kw": None if kw is None else ([[] for _ in p["ms"]] if p["tags"].get("question_type") == "calculation"
+        "po": bool(STAR_BY_ID[star].get("route")),   # Physics-only star: 4PH1 route only
+        "kw": None if kw is None or (p["id"] not in kw and p["tags"].get("question_type") != "calculation") else ([[] for _ in p["ms"]] if p["tags"].get("question_type") == "calculation"
                                        else [[k.split(" / ") for k in kw.get(p["id"], {}).get(str(i), [])] for i in range(len(p["ms"]))]),
         "ans": (ans or {}).get(p["id"]),
         "er": {"comment": er.get("comment", ""), "band": er.get("band", ""), "errors": [e["text"] for e in er.get("errors", [])]},
@@ -135,8 +139,13 @@ def main(topics):
             c["multiple choice"] += 1
         if p["tags"].get("question_type") == "calculation":
             c["calculation"] += 1
+        rec = part_record(p, r, blocks, s["id"], KW.get(s["t"]), ANS[s["t"]])
+        if rec is None:
+            c["ready now"] -= 1; c["figure"] += 1
+            if p["mcq_key"]: c["multiple choice"] -= 1
+            continue
         if TOPICS[s["t"]] in topics:
-            out[s["t"]].append(part_record(p, r, blocks, s["id"], KW.get(s["t"]), ANS[s["t"]]))
+            out[s["t"]].append(rec)
 
     cols = ["released", "ready now", "figure", "uses an earlier answer", "paper 1P", "paper 2P", "multiple choice", "calculation", "tag unsure", "marks"]
     with open(P("data/exam/parts-per-star.csv"), "w", encoding="utf-8", newline="") as f:
