@@ -33,7 +33,6 @@ const stage=s=>{if(HOST)return HOST.stageOf(s);const ts=s.pts.map(ptById).map(pt
 const fading=s=>stage(s)>=2&&s.pts.map(ptById).some(ptDue);
 let GAME=true;try{GAME=localStorage.getItem("lk-game")!=="off"}catch(e){}
 /* star looks to compare (John, 16 Dec): ?look=dim (default: plain white stars, galaxy a little darker), twinkle (stars scintillate), outline (fine dark edge) */
-const STAGE=((location.search.match(/[?&]stage=(\w+)/)||[])[1])||"under";
 const LOOK=((location.search.match(/[?&]look=(\w+)/)||[])[1])||"twinkle";
 const STN=GAME?["Nebula","Protostar","Igniting star","Main-sequence star"]:["Not started","Started","Secure","Exam-ready"];
 /* set the dashboard's hash from inside its own realm: the artifact viewer blocks a child frame from navigating its parent */
@@ -51,8 +50,9 @@ function smooth(pts){const out=[];for(let i=0;i<pts.length-1;i++){const p0=pts[M
  for(let t=0;t<1;t+=.05){const t2=t*t,t3=t2*t,f=(a,b,c,d)=>.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);out.push([f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])])}}out.push(pts[pts.length-1]);
  const L=[0];for(let i=1;i<out.length;i++)L.push(L[i-1]+Math.hypot(out[i][0]-out[i-1][0],out[i][1]-out[i-1][1]));return{pts:out,L,len:L[L.length-1]}}
 function at(a,d){d=Math.max(0,Math.min(a.len,d));let i=1;while(i<a.L.length-1&&a.L[i]<d)i++;const u=(d-a.L[i-1])/(a.L[i]-a.L[i-1]||1),p=a.pts[i-1],q=a.pts[i];return[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,Math.atan2(q[1]-p[1],q[0]-p[0])]}
-/* lay the 65 stars along their arms in teaching order, with a small gap between sub-topics */
-const SUBS=[];STARS.forEach(s=>{if(!SUBS.some(x=>x.t===s.t&&x.n===s.sub))SUBS.push({t:s.t,n:s.sub})});SUBS.forEach((sb,i)=>{sb.d=DISC[i];sb.stars=STARS.filter(s=>s.t===sb.t&&s.sub===sb.n)});
+/* lay the stars along their arms in teaching order, with a small gap between sub-topics */
+/* discoveries belong to the shared sub-topics (Physics-only stars join their sub-topic but add none) */
+const SUBS=[];STARS.forEach(s=>{if(!s.route&&!SUBS.some(x=>x.t===s.t&&x.n===s.sub))SUBS.push({t:s.t,n:s.sub})});SUBS.forEach((sb,i)=>{sb.d=DISC[i];sb.stars=STARS.filter(s=>s.t===sb.t&&s.sub===sb.n)});
 const TOP=TOPN.map((n,i)=>{const A=smooth(ARMS[i]),ss=STARS.filter(s=>s.t===i+1),subs=new Set(ss.map(s=>s.sub)).size,start=A.len*.1,step=(A.len*.95-start)/(ss.length-1+(subs-1)*.6);let d=start,prev=null;
  const nodes=ss.map((s,j)=>{if(prev&&s.sub!==prev)d+=step*.6;prev=s.sub;const [x,y,a]=at(A,d);const nd={s,x,y,a,d,j,ti:i,seed:(Math.sin((i+1)*91.7+j*12.9)*43758.5)%1};d+=step;return nd});
  return{n,i,c:ARMC[i],arm:A,nodes}});
@@ -216,16 +216,16 @@ function draw(now){
  const F=focusArm(z);
  if(FOC>=0&&F===FOC&&FOCA>.3){const ns=NODES.filter(n=>n.vis&&n.s.t-1===F).sort((p,q)=>p.j-q.j);if(ns.length){
   /* a list beside the upright arm, in the arm's own order; each name is tied to its star by a fine line */
-  const gx=Math.min(W-300,Math.max(...ns.map(n=>n.sx))+(STAGE==="line"?150:70)),gap=STAGE==="under"?44:32,ys=[];ns.forEach((n,j)=>ys.push(Math.max(n.sy,j?ys[j-1]+gap:104)));
-  const over=ys[ys.length-1]-(H-40);if(over>0)for(let j=ys.length-1;j>=0;j--){ys[j]-=over;if(j&&ys[j-1]>ys[j]-gap)ys[j-1]=ys[j]-gap;else break}
+  const gx=Math.min(W-300,Math.max(...ns.map(n=>n.sx))+70),gap=44,top=104,bot=H-40,ys=[];ns.forEach((n,j)=>ys.push(Math.max(n.sy,j?ys[j-1]+gap:top)));
+  /* long arms (16 stars on Forces for 4PH1): pull the list back up above the bottom edge, and close the gaps evenly if it still doesn't fit */
+  if(ys[ys.length-1]>bot){ys[ys.length-1]=bot;for(let j=ys.length-2;j>=0;j--)ys[j]=Math.min(ys[j],ys[j+1]-gap);if(ys[0]<top){const g=(bot-top)/Math.max(1,ys.length-1);ys.forEach((y,j)=>ys[j]=top+g*j)}}
   ctx.globalAlpha=Math.min(1,(FOCA-.3)/.5);
   /* the arm's own title heads the list (John, 17 Dec) */
   {const T=TOP[F];T.lab=pill(gx,Math.max(30,ys[0]-56),T.L>=0?`${T.n} · ${T.lit} of ${T.nodes.length}`:T.n,T.c,20,"left")}
   ns.forEach((n,j)=>{ctx.strokeStyle="rgba(232,236,255,.32)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(n.sx+10*k,n.sy);ctx.lineTo(gx-30,ys[j]);ctx.lineTo(gx-6,ys[j]);ctx.stroke();
    const stg=STN[n.st]+(n.fd?(GAME?" · fading":" · needs review"):"");ctx.font=`italic 500 12px ${HEADF}`;ctx.fillStyle="rgba(200,208,235,.85)";ctx.textBaseline="middle";
-   /* its stage, smaller and in italics, so the life-cycle word is always visible (John, 17 Dec). Versions to compare: ?stage=under (default) | line | left */
-   if(STAGE==="under"){n.lab=pill(gx,ys[j]-7,n.s.n,"#e8ecff",15,"left");ctx.font=`italic 500 12px ${HEADF}`;ctx.fillStyle="rgba(200,208,235,.85)";ctx.textAlign="left";ctx.fillText(stg,gx+10,ys[j]+13);n.lab=[n.lab[0],n.lab[1],n.lab[2],n.lab[3]+16]}
-   else{if(STAGE==="line"){ctx.textAlign="right";ctx.fillText(stg,gx-12,ys[j]-9)}else{ctx.textAlign="right";ctx.fillText(stg,n.sx-14*k,n.sy)}n.lab=pill(gx,ys[j],n.s.n,"#e8ecff",15,"left")}});ctx.globalAlpha=1}}
+   /* its stage, smaller and in italics, under the name (John chose this, 21 Dec) */
+   n.lab=pill(gx,ys[j]-7,n.s.n,"#e8ecff",15,"left");ctx.font=`italic 500 12px ${HEADF}`;ctx.fillStyle="rgba(200,208,235,.85)";ctx.textAlign="left";ctx.fillText(stg,gx+10,ys[j]+13);n.lab=[n.lab[0],n.lab[1],n.lab[2],n.lab[3]+16]});ctx.globalAlpha=1}}
  else if(F>=0){const cx=W/2,cy=H/2;NODES.filter(n=>n.vis&&n.s.t-1===F&&n.sx>-50&&n.sx<W+50&&n.sy>-50&&n.sy<H+50).sort((a,b)=>Math.hypot(a.sx-cx,a.sy-cy)-Math.hypot(b.sx-cx,b.sy-cy)).forEach(n=>{
   const nx=-Math.sin(n.a),ny=Math.cos(n.a);for(const sd of[n.j%2?1:-1,n.j%2?-1:1]){const r=pill(n.sx+nx*18*sd,n.sy+ny*18*sd,n.s.n+xStar(n),"#e8ecff",14,nx*sd>0?"left":"right","star");if(r){n.lab=r;break}}})}
  for(let q=FX.length-1;q>=0;q--){const f=FX[q],u=Math.max(0,(now-f.t0)/1200);if(u>1){FX.splice(q,1);continue}const [x,y]=SC(f.x,f.y);ctx.strokeStyle="#fff";ctx.globalAlpha=(1-u)*.8;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,6+u*60*Math.min(1.5,z),0,7);ctx.stroke();ctx.globalAlpha=1}}

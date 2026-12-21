@@ -98,7 +98,7 @@ const PAPERS=LK.missions.slice(0,4).map(m=>({n:m.n,parts:m.parts,got:m.got,of:m.
 
 /* ---- places a student can go ---- */
 const DEST=()=>[
- {k:"map",n:W("map"),ic:"map",d:`${lit} of 65 ${W("lit")}`},
+ {k:"map",n:W("map"),ic:"map",d:`${lit} of ${S.length} ${W("lit")}`},
  {k:"conf",n:"My confidence",ic:"conf",d:"2 to check"},
  {k:"sims",n:"Simulations",ic:"sim",d:"7 of 9 started"},
  {k:"papers",n:"Past papers",ic:"paper",d:"1 new"},

@@ -4,11 +4,11 @@ window.HKC=(function(){
 const {ic,esc}=HK;
 const short=n=>n.replace(/ \(.*\)/,"").replace("Doppler, reflection and refraction","Doppler and refraction");
 /* galaxy: one ring segment per topic, filled by the share of its stars lit */
-function galaxyRing(){const W=150,c=W/2,R=60,r=44,tot=65,gap=.025;let a0=-Math.PI/2,out="";
+function galaxyRing(){const W=150,c=W/2,R=60,r=44,tot=HK.S.length,gap=.025;let a0=-Math.PI/2,out="";
  const arc=(a,b,R1,R2)=>{const p=(rr,t)=>`${(c+rr*Math.cos(t)).toFixed(1)} ${(c+rr*Math.sin(t)).toFixed(1)}`,lg=b-a>Math.PI?1:0;return `M${p(R1,a)}A${R1} ${R1} 0 ${lg} 1 ${p(R1,b)}L${p(R2,b)}A${R2} ${R2} 0 ${lg} 0 ${p(R2,a)}Z`};
  HK.TOPICS.forEach(t=>{const span=2*Math.PI*t.total/tot,a=a0+gap,b=a0+span-gap,f=a+(b-a)*t.lit/t.total;
   out+=`<g data-hk="topic" data-t="${t.i}" style="cursor:pointer"><title>${esc(t.short)}: ${t.fog?"not started":t.lit+" of "+t.total+" "+HK.W("lit")}</title><path d="${arc(a,b,R,r)}" fill="rgba(255,255,255,.09)"/>${t.lit?`<path d="${arc(a,f,R,r)}" style="fill:${HK.story?t.hue:"var(--info)"}"/>`:""}</g>`;a0+=span});
- return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${HK.lit} of 65 ${HK.W("stars")} ${HK.W("lit")}">${out}<text x="${c}" y="${c+2}" text-anchor="middle" style="fill:var(--ink);font:800 30px var(--font-head)">${HK.lit}</text><text x="${c}" y="${c+20}" text-anchor="middle" style="fill:var(--dim);font-size:12px">of 65 ${HK.W("lit")}</text></svg>`}
+ return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${HK.lit} of ${HK.S.length} ${HK.W("stars")} ${HK.W("lit")}">${out}<text x="${c}" y="${c+2}" text-anchor="middle" style="fill:var(--ink);font:800 30px var(--font-head)">${HK.lit}</text><text x="${c}" y="${c+20}" text-anchor="middle" style="fill:var(--dim);font-size:12px">of 65 ${HK.W("lit")}</text></svg>`}
 /* week ring */
 function weekRing(){const v=HK.weekNow(),W=110,c=W/2,r=42,C=2*Math.PI*r;return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${v} of 3 reviews this week"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/><circle cx="${c}" cy="${c}" r="${r}" fill="none" style="stroke:var(--done)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*Math.min(1,v/3)} ${C}" transform="rotate(-90 ${c} ${c})"/><text x="${c}" y="${c+8}" text-anchor="middle" style="fill:var(--ink);font:800 24px var(--font-head)">${v}/3</text></svg>`}
 /* review next: stars coming due over the next 14 days, overdue at the left */
@@ -74,7 +74,7 @@ const due7=()=>HK.S.filter(x=>x.stage>=2&&x.next!=null&&x.next<7).length;
 const legend=a=>`<div class="legend">${a.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
 /* the glance items: headline, tiny visual, and the full chart it opens */
 const G=()=>{const st=HK.story,w=weak(1)[0],s=strong(1)[0],sims=window.LK.sims;return [
- {k:"galaxy",ic:"map",n:HK.W("map"),v:`${HK.lit} of 65`,d:`${HK.fadingN} ${st?"fading":"to review"}`,mini:`<span style="display:inline-flex;width:64px;justify-content:center">${miniRing(HK.lit,65,st?"var(--st-bright)":"var(--info)")}</span>`,
+ {k:"galaxy",ic:"map",n:HK.W("map"),v:`${HK.lit} of ${HK.S.length}`,d:`${HK.fadingN} ${st?"fading":"to review"}`,mini:`<span style="display:inline-flex;width:64px;justify-content:center">${miniRing(HK.lit,65,st?"var(--st-bright)":"var(--info)")}</span>`,
   full:()=>`<div class="fc-galaxy"><div class="fc-ring">${galaxyRing()}</div><div class="gl big">${HK.TOPICS.map(t=>`<span data-hk="topic" data-t="${t.i}"><i style="background:${st?t.hue:"var(--info)"}"></i><span>${t.n}</span><b>${t.fog?"not started":t.lit+" of "+t.total}</b></span>`).join("")}</div></div>`},
  {k:"week",ic:"check",n:"This week",v:`${HK.weekNow()} of 3`,d:"5 weeks running",mini:`<span style="display:inline-flex;width:64px;justify-content:center">${miniRing(HK.weekNow(),3,"var(--done)")}</span>`,
   full:()=>`<div class="fc-week"><div style="width:180px">${weekRing()}</div><div><b style="font-size:1.3rem">${HK.weekNow()>=3?"Target met":"1 more review this week"}</b><p class="mut">3 due reviews a week. 5 weeks running.</p><div class="wkrow">${HK.WEEK.map(([w,v],i)=>`<span><i class="${v>=3?"on":i===5?"now":""}">${v>=3?ic("check",16):v+"/3"}</i>${w}</span>`).join("")}</div></div></div>`},

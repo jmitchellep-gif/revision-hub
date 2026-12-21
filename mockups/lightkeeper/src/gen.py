@@ -94,6 +94,12 @@ for pid,rt in [('P2.9','g'),('P6.4','a'),('P4.4','g'),('P2.16','a')]:
   for p in pts:
     if p['id']==pid:p['r']=rt
 [p.pop('flip',None) for p in pts]
+# Physics-only points (4PH1 only, John 21 Dec): added after the sample evidence is drawn, so the shared points' sample data is unchanged.
+# The sample student hasn't started them (no evidence); demo students (student.js) write their own.
+for x in csv.DictReader(open(os.path.join(HERE,'..','..','..','data','master-spec-points.csv'),encoding='utf-8-sig')):
+  if x['Subject']!='Physics' or x['In Double Award (4SD0)'].strip().lower().startswith('y'):continue
+  sb=re.sub(r'^\([a-z]\)\s*','',x['Sub-topic'])
+  pts.append(dict(id=x['Hub ID'],t=int(x['Topic no']),s=sb,k=x['Key idea'],m=x['What this means (student)'],o=x['Official statement'].replace('\n',' '),pr=1 if x['Practical'].strip() else 0,ma=1 if x['Maths skill'].strip() else 0,ev=None,n=0,h=[],r=None,inf=0,route='4PH1'))
 open(os.path.join(HERE,'..','data.js'),'w').write('window.LK='+json.dumps({'points':pts,'sims':SIMS,'missions':MIS,'mock':mock},separators=(',',':'),ensure_ascii=False)+';\n')
 import collections
 for t in range(1,9):
