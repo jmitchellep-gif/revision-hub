@@ -1,0 +1,138 @@
+{
+ "P5.8": {
+  "key": [
+   "Heating a system transfers energy to it, so the energy stored in it (its thermal store) increases.",
+   "Below its melting or boiling point, the extra energy raises its temperature: the particles move faster on average.",
+   "At its melting or boiling point, the extra energy changes its state instead. The temperature stays constant until the change of state is complete."
+  ],
+  "ex": {
+   "q": "A kettle of water at 100 °C keeps boiling. Its temperature stays at 100 °C. Explain what the energy supplied is doing.",
+   "steps": [
+    "The energy stored in the water still increases.",
+    "The energy separates the particles, so liquid water turns into steam.",
+    "The particles' average kinetic energy doesn't increase,",
+    "so the temperature stays at 100 °C."
+   ]
+  },
+  "wrong": "Saying that the particles' kinetic energy increases during a change of state.",
+  "right": "During a change of state the energy stored increases but the temperature stays constant: the energy separates the particles, and their average kinetic energy stays the same."
+ },
+ "P5.9": {
+  "key": [
+   "Melting: the particles gain enough energy to break free of their fixed positions. They stay close together but can now move past each other.",
+   "Boiling: at the boiling point, particles throughout the liquid separate and escape as a gas, forming bubbles.",
+   "Evaporating: particles escape from the surface of a liquid, at any temperature below its boiling point.",
+   "Describe the change: say how the particles are before, and how they are after."
+  ],
+  "ex": {
+   "q": "Describe how evaporating and boiling are different.",
+   "steps": [
+    "Evaporating happens only at the surface of the liquid.",
+    "Boiling happens throughout the liquid, with bubbles of gas.",
+    "Evaporating happens at any temperature below the boiling point.",
+    "Boiling happens only at the boiling point."
+   ]
+  },
+  "wrong": "Describing the particles in each state separately, instead of the change between them.",
+  "right": "When a solid melts, its particles break free of their fixed positions: they stay close together but are now able to move past each other."
+ },
+ "P5.10": {
+  "key": [
+   "Solid: particles close together in a regular pattern, vibrating about fixed positions.",
+   "Liquid: particles close together (most still touching), arranged randomly, moving around and sliding past each other.",
+   "Gas: particles far apart, arranged randomly, moving quickly in all directions.",
+   "Answer the question asked: arrangement (spacing, pattern) or motion (how they move)."
+  ],
+  "ex": {
+   "q": "Describe the motion of the particles in a solid, a liquid and a gas.",
+   "steps": [
+    "Solid: the particles vibrate about fixed positions.",
+    "Liquid: the particles move around, sliding past each other.",
+    "Gas: the particles move quickly and randomly in all directions."
+   ]
+  },
+  "wrong": "Drawing or describing the particles in a liquid with big gaps between them, like a gas.",
+  "right": "In a liquid the particles are close together, most of them touching, but arranged randomly. Only in a gas are they far apart."
+ },
+ "P5.11": {
+  "key": [
+   "Heat the solid steadily (stirring) and record its temperature at regular times, for example every 30 s, then plot temperature against time.",
+   "The graph rises, goes flat while the substance changes state, then rises again.",
+   "The flat section is at the melting point (or boiling point): the energy changes the state instead of raising the temperature.",
+   "A cooling curve falls, goes flat while the liquid freezes, then falls again. It freezes at its melting point."
+  ],
+  "ex": {
+   "q": "Ice at −20 °C is heated steadily until it is water at 20 °C. Describe the temperature-time graph.",
+   "steps": [
+    "The temperature rises from −20 °C to 0 °C as the ice warms.",
+    "It stays flat at 0 °C while the ice melts.",
+    "It rises again from 0 °C to 20 °C as the water warms.",
+    "The two rising parts have different gradients: ice warms faster than water."
+   ]
+  },
+  "wrong": "Leaving out the flat section at the melting point, or drawing it at the start of the graph.",
+  "right": "The graph has a flat section at the melting point, during the time the substance is melting, between two rising sections."
+ },
+ "P5.12": {
+  "key": [
+   "Specific heat capacity is the energy needed to change the temperature of 1 kg of a substance by 1 °C.",
+   "Its unit is J/kg °C. Water's is high: 4200 J/kg °C.",
+   "A material with a high specific heat capacity stores a lot of energy per kg for each °C, so it warms up and cools down slowly."
+  ],
+  "ex": {
+   "q": "Aluminium has a specific heat capacity of 900 J/kg °C. What does this mean?",
+   "steps": [
+    "900 J of energy is needed to raise the temperature of 1 kg of aluminium by 1 °C."
+   ]
+  },
+  "wrong": "Defining it as the energy to raise the temperature of a substance by 1 °C, with no mention of the mass.",
+  "right": "The energy needed to change the temperature of 1 kg of the substance by 1 °C: say both the 1 kg and the 1 °C."
+ },
+ "P5.13": {
+  "key": [
+   "Change in thermal energy = mass × specific heat capacity × change in temperature: ΔQ = m × c × ΔT. It is on the equation sheet.",
+   "m in kg (g ÷ 1000), ΔQ in J (kJ × 1000), ΔT in °C.",
+   "ΔT is the change: final temperature − starting temperature. No kelvin needed.",
+   "Rearrange for the unknown: ΔT = ΔQ ÷ (m × c), c = ΔQ ÷ (m × ΔT), m = ΔQ ÷ (c × ΔT)."
+  ],
+  "ex": {
+   "q": "500 g of water is heated from 20 °C to 60 °C. Specific heat capacity of water = 4200 J/kg °C. Calculate the energy transferred.",
+   "steps": [
+    "m = 500 ÷ 1000",
+    " = 0.5 kg",
+    "ΔT = 60 − 20",
+    " = 40 °C",
+    "ΔQ = m × c × ΔT",
+    " = 0.5 × 4200 × 40",
+    " = 84 000 J"
+   ]
+  },
+  "wrong": "Using the final temperature instead of the change in temperature, or leaving the mass in g or the energy in kJ.",
+  "right": "Work out ΔT = final − start first, change g to kg and kJ to J, then substitute into ΔQ = m × c × ΔT."
+ },
+ "P5.14": {
+  "key": [
+   "Measure the mass of the block (or water) on a balance and its starting temperature with a thermometer.",
+   "Heat it with an electric heater. Read the energy supplied on a joulemeter, or use energy = power × time (time in s).",
+   "Switch off and record the highest temperature reached. Then c = ΔQ ÷ (m × ΔT).",
+   "Energy lost to the surroundings makes ΔT too small, so c comes out too high. Insulate the block and use a lid on a beaker."
+  ],
+  "ex": {
+   "q": "A 1.0 kg aluminium block is heated by a 50 W heater for 9 minutes. Its temperature rises from 18 °C to 48 °C. Calculate its specific heat capacity.",
+   "steps": [
+    "t = 9 × 60",
+    " = 540 s",
+    "ΔQ = P × t",
+    " = 50 × 540",
+    " = 27 000 J",
+    "ΔT = 48 − 18",
+    " = 30 °C",
+    "c = ΔQ ÷ (m × ΔT)",
+    " = 27 000 ÷ (1.0 × 30)",
+    " = 900 J/kg °C"
+   ]
+  },
+  "wrong": "Using the heater's power as the energy, without multiplying by the time in seconds.",
+  "right": "Energy supplied = power × time, with the time in seconds (or read it from a joulemeter), then c = ΔQ ÷ (m × ΔT)."
+ }
+}

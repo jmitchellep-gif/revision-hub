@@ -1,0 +1,122 @@
+{
+ "P6.9": {
+  "key": [
+   "An electromagnet is a coil of insulated wire wound around a soft iron core, connected to a d.c. supply.",
+   "Soft iron is easily magnetised, so it makes the field much stronger, and it loses its magnetism as soon as the current is switched off.",
+   "It is stronger with more turns on the coil or a larger current. Reversing the current swaps the poles but doesn't change the strength."
+  ],
+  "ex": {
+   "q": "A scrapyard crane lifts cars with an electromagnet. Why is its core soft iron, not steel?",
+   "steps": [
+    "Soft iron is magnetised strongly while the current flows.",
+    "It loses its magnetism when the current is switched off, so the crane can drop the car.",
+    "Steel would stay magnetised and keep hold of the car."
+   ]
+  },
+  "wrong": "Describing a permanent magnet, or leaving out the core: 'wrap wire round a magnet and connect it to a battery'.",
+  "right": "Wind a coil of insulated wire around a soft iron core and connect it to a d.c. supply so a current flows."
+ },
+ "P6.10": {
+  "key": [
+   "Straight wire: field lines are circles centred on the wire, further apart further from the wire (weaker field).",
+   "Flat circular coil: loops round the wire near each side, and a straight line through the centre at right angles to the coil.",
+   "Solenoid: like a bar magnet outside; inside, parallel, evenly spaced lines (a strong, uniform field).",
+   "Right-hand grip rule: thumb along the current, fingers curl the way the field goes. For a solenoid, fingers follow the current round the turns and the thumb points to the north pole."
+  ],
+  "ex": {
+   "q": "Current flows up a vertical wire through a horizontal card. Which way do the field lines go, seen from above?",
+   "steps": [
+    "Right thumb points up the wire, along the current.",
+    "Fingers curl anticlockwise, seen from above.",
+    "So the field lines are anticlockwise circles centred on the wire."
+   ]
+  },
+  "wrong": "Drawing a coil's field with only the outer loops or only the centre line, or leaving off the arrows.",
+  "right": "Draw loops round the wire on each side and a straight line through the centre, with arrows that agree with the right-hand grip rule."
+ },
+ "P6.11": {
+  "key": [
+   "A charged particle moving across a magnetic field feels a force. There is no force if it moves parallel to the field, if it is at rest, or if it has no charge (a neutron).",
+   "Find the direction with Fleming's left-hand rule. The current is the way a positive particle moves; for an electron, the current is the opposite way.",
+   "The force is at right angles to the motion, so it changes the direction but not the speed: in a uniform field the path curves, with the force towards the centre."
+  ],
+  "ex": {
+   "q": "A field points into the page. A proton moves to the right. Which way is the force?",
+   "steps": [
+    "First finger (field): into the page.",
+    "Second finger (current): to the right, the way the proton moves.",
+    "Thumb (force): up the page."
+   ]
+  },
+  "wrong": "Drawing the force along the path (a tangent), or saying the force makes the particle speed up.",
+  "right": "The force is at right angles to the motion, towards the centre of the curve; the speed stays the same."
+ },
+ "P6.17": {
+  "key": [
+   "A transformer has a primary coil and a secondary coil of insulated wire, wound on a soft iron core. No wire joins the two coils.",
+   "a.c. in the primary coil makes a changing magnetic field in the core. The changing field passes through the secondary coil and induces an alternating voltage in it.",
+   "More turns on the secondary than the primary gives a higher output voltage; fewer gives a lower one. A steady d.c. gives no output."
+  ],
+  "ex": {
+   "q": "Why does a transformer not work with a steady direct current?",
+   "steps": [
+    "A steady current makes a steady magnetic field in the core.",
+    "Only a changing field induces a voltage in the secondary coil.",
+    "So the output voltage is zero."
+   ]
+  },
+  "wrong": "Saying the current flows from the primary coil through the iron core into the secondary coil.",
+  "right": "The coils are linked only by the core's changing magnetic field, which induces a voltage in the secondary coil."
+ },
+ "P6.18": {
+  "key": [
+   "A step-up transformer at the power station raises the voltage for the transmission cables.",
+   "For the same power (P = I × V), a higher voltage means a smaller current. A smaller current heats the cables less, so less energy is wasted.",
+   "A step-down transformer near homes lowers the voltage to a safer level (230 V in the UK)."
+  ],
+  "ex": {
+   "q": "50 MW is sent along cables at 400 kV. What is the current?",
+   "steps": [
+    "I = P ÷ V",
+    " = 50 000 000 ÷ 400 000",
+    " = 125 A"
+   ]
+  },
+  "wrong": "Saying 'less energy is lost' without saying why, or that a high voltage lowers the resistance of the cables.",
+  "right": "A higher voltage means a smaller current in the cables, so they heat up less and less energy is wasted."
+ },
+ "P6.19": {
+  "key": [
+   "input (primary) voltage ÷ output (secondary) voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns.",
+   "Rearrange for what you need: Vs = Vp × Ns ÷ Np, or Ns = Np × Vs ÷ Vp.",
+   "Put both voltages in the same unit (kV × 1000 = V). Check: the coil with more turns has the higher voltage."
+  ],
+  "ex": {
+   "q": "A transformer steps 240 V down to 12 V. The primary coil has 1200 turns. How many turns are on the secondary coil?",
+   "steps": [
+    "Ns = Np × Vs ÷ Vp",
+    " = 1200 × 12 ÷ 240",
+    " = 60 turns"
+   ]
+  },
+  "wrong": "Turning the ratio upside down (Ns = Np × Vp ÷ Vs, giving 24 000 turns), or writing 'turns ratio' instead of the equation.",
+  "right": "Write the equation in full, Vp ÷ Vs = Np ÷ Ns, then rearrange: Ns = Np × Vs ÷ Vp."
+ },
+ "P6.20": {
+  "key": [
+   "For a 100% efficient transformer, input power = output power: Vp × Ip = Vs × Is.",
+   "If the voltage goes down, the current goes up by the same factor, and the other way round.",
+   "If the number of turns is given, you may need the turns equation first to find a voltage, then this one for the current."
+  ],
+  "ex": {
+   "q": "A 100% efficient transformer has an input of 230 V and 0.40 A. The output voltage is 11.5 V. What is the output current?",
+   "steps": [
+    "Is = Vp × Ip ÷ Vs",
+    " = 230 × 0.40 ÷ 11.5",
+    " = 8.0 A"
+   ]
+  },
+  "wrong": "Choosing the turns equation when currents are involved, or rearranging Vp × Ip = Vs × Is wrongly.",
+  "right": "Use input power = output power: Vp × Ip = Vs × Is, then divide both sides by Vs to get Is."
+ }
+}

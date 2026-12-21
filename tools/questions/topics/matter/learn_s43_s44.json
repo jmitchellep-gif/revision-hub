@@ -1,0 +1,99 @@
+{
+ "P5.18": {
+  "key": [
+   "Heating a gas transfers energy to the kinetic energy stores of its molecules.",
+   "The mass of each molecule doesn't change, so more kinetic energy means a higher speed: the molecules move faster on average.",
+   "Cooling does the reverse: the molecules move more slowly on average. At any temperature they still have a range of speeds."
+  ],
+  "ex": {
+   "q": "A sealed tin of gas is put in a freezer. Describe and explain how the motion of the gas molecules changes.",
+   "steps": [
+    "The gas is cooled, so energy is transferred away from it.",
+    "The molecules have less kinetic energy.",
+    "The mass of each molecule stays the same.",
+    "So the molecules move more slowly on average."
+   ]
+  },
+  "wrong": "Writing 'the motion of the molecules decreases' or 'they move less', which doesn't say what has changed.",
+  "right": "The molecules move more slowly: their average speed is lower because they have less kinetic energy."
+ },
+ "P5.19": {
+  "key": [
+   "The kelvin temperature of a gas is directly proportional to the average kinetic energy of its molecules.",
+   "Double the kelvin temperature and the average kinetic energy doubles. If the temperature doesn't change, neither does the average kinetic energy, whatever happens to the volume or pressure.",
+   "This works only in kelvin: change °C to K (+ 273) before comparing temperatures."
+  ],
+  "ex": {
+   "q": "The average kinetic energy of the molecules in a gas is 6.2 × 10⁻²¹ J at 27 °C. Calculate it at 177 °C.",
+   "steps": [
+    "T₁ = 27 + 273",
+    " = 300 K",
+    "T₂ = 177 + 273",
+    " = 450 K",
+    "New average kinetic energy = 6.2 × 10⁻²¹ × 450 ÷ 300",
+    " = 9.3 × 10⁻²¹ J"
+   ]
+  },
+  "wrong": "Answering with the pressure-temperature relationship, or failing to see that a constant temperature means a constant average kinetic energy.",
+  "right": "The average kinetic energy of the molecules is directly proportional to the kelvin temperature, so at the same temperature the average kinetic energy is the same."
+ },
+ "P5.20": {
+  "key": [
+   "Gas pressure comes from molecules hitting the walls of the container. Collisions between molecules don't cause it.",
+   "Constant volume, higher temperature: the molecules move faster, so they hit the walls more often and with more force. The pressure increases.",
+   "Constant temperature, smaller volume: the molecules move just as fast, but they hit each square metre of wall more often. The force of each hit is the same. The pressure increases.",
+   "For both, say how often (more or less frequently, per second) and how hard the molecules hit the walls."
+  ],
+  "ex": {
+   "q": "A sealed, rigid can of gas is heated. Explain why the pressure of the gas increases.",
+   "steps": [
+    "The molecules gain kinetic energy and move faster.",
+    "They hit the walls of the can more often.",
+    "Each hit exerts a larger force on the wall.",
+    "So the force on each square metre of wall, the pressure, increases."
+   ]
+  },
+  "wrong": "Writing about molecules colliding with each other, or stopping at 'they move faster' without linking it to more frequent, harder collisions with the walls.",
+  "right": "The molecules move faster, so they collide with the walls of the container more often and with more force, so the pressure increases."
+ },
+ "P5.21": {
+  "key": [
+   "For a fixed mass of gas at constant volume: p₁ ÷ T₁ = p₂ ÷ T₂. It is on the equation sheet.",
+   "T must be in kelvin (°C + 273). If the answer is wanted in °C, subtract 273 at the end.",
+   "Pressures can be in Pa or kPa, as long as both are in the same unit.",
+   "Use it when the volume is fixed (a rigid can or tank). If the temperature is fixed and the volume changes, use p₁V₁ = p₂V₂ instead."
+  ],
+  "ex": {
+   "q": "A sealed, rigid can holds gas at 150 kPa and 27 °C. The gas is heated to 87 °C. Calculate the new pressure.",
+   "steps": [
+    "T₁ = 27 + 273",
+    " = 300 K",
+    "T₂ = 87 + 273",
+    " = 360 K",
+    "p₂ = p₁ × T₂ ÷ T₁",
+    " = 150 × 360 ÷ 300",
+    " = 180 kPa"
+   ]
+  },
+  "wrong": "Putting the Celsius temperatures straight into the equation (150 × 87 ÷ 27 = 483 kPa).",
+  "right": "Change both temperatures to kelvin first (300 K and 360 K), then p₂ = 150 × 360 ÷ 300 = 180 kPa."
+ },
+ "P5.22": {
+  "key": [
+   "For a fixed mass of gas at constant temperature: p₁V₁ = p₂V₂. It is on the equation sheet.",
+   "A smaller volume gives a larger pressure: halve the volume and the pressure doubles.",
+   "Both pressures must be in the same unit (1 kPa = 1000 Pa), and both volumes in the same unit. Check the power of ten and the size of your answer."
+  ],
+  "ex": {
+   "q": "Air in a syringe has a volume of 60 cm³ at 100 kPa. It is squeezed at constant temperature until its pressure is 150 kPa. Calculate its new volume.",
+   "steps": [
+    "p₁V₁ = p₂V₂",
+    "V₂ = p₁V₁ ÷ p₂",
+    " = 100 × 60 ÷ 150",
+    " = 40 cm³"
+   ]
+  },
+  "wrong": "Mixing Pa and kPa in one calculation, giving an answer with the wrong power of ten, or using the wrong equation.",
+  "right": "Put both pressures in the same unit, rearrange p₁V₁ = p₂V₂ to the quantity asked for, and check that a larger pressure has given a smaller volume."
+ }
+}

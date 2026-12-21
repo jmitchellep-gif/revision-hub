@@ -15,7 +15,9 @@ const STARS = ["S51", "S52", "S53", "S54", "S55", "S56", "S57", "S58", "S59"].ma
   .concat(["S70", "S71", "S72"].map(s => ["?topic=electricity", s]))
   .concat(["S73", "S74"].map(s => ["?topic=waves", s]))
   .concat(["S75"].map(s => ["?topic=energy", s]))
-  .concat(["S37", "S38", "S39", "S40", "S41", "S42"].map(s => ["?topic=matter", s]));
+  .concat(["S37", "S38", "S39", "S40", "S41", "S42", "S43", "S44", "S76", "S77"].map(s => ["?topic=matter", s]))
+  .concat(["S45", "S46", "S47", "S48", "S49", "S50", "S78", "S79"].map(s => ["?topic=magnetism", s]))
+  .concat(["S60", "S61", "S62", "S63", "S64", "S65", "S80", "S81", "S82"].map(s => ["?topic=astrophysics", s]));
 const WIDTHS = [1470, 1280, 1180, 390];
 
 (async () => {

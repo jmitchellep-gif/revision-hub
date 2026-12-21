@@ -1,0 +1,146 @@
+{
+ "P8.11": {
+  "key": [
+   "Absolute magnitude is how bright a star would look from a standard distance (10 parsecs, about 32.6 light years).",
+   "Putting every star at the same distance means the comparison shows only the light each star gives out.",
+   "The scale runs backwards: the lower (more negative) the absolute magnitude, the brighter the star. Rigel, about −7.8, is far brighter than the Sun, about +4.8.",
+   "Two stars with the same absolute magnitude give out the same light, so the one that looks brighter from the Earth is closer."
+  ],
+  "ex": {
+   "q": "Star P has an absolute magnitude of −2. Star Q has an absolute magnitude of +8. Which gives out more light?",
+   "steps": [
+    "Lower absolute magnitude means brighter at the standard distance.",
+    "−2 is lower than +8.",
+    "Star P gives out more light."
+   ]
+  },
+  "wrong": "Leaving out the standard distance (\"how bright a star is\"), or reading a more negative absolute magnitude as dimmer.",
+  "right": "Absolute magnitude is the brightness of a star at a standard distance from the Earth; the more negative the value, the brighter the star."
+ },
+ "P8.12": {
+  "key": [
+   "An HR diagram plots absolute magnitude up the vertical axis (brightest at the top) against surface temperature along the horizontal axis.",
+   "Surface temperature decreases to the right: hot blue stars on the left, cool red stars on the right.",
+   "Main sequence: a band from top left (hot, bright) to bottom right (cool, dim); the Sun is near the middle. Red giants: top right (cool, bright). White dwarfs: bottom left (hot, dim).",
+   "Only stars are plotted: not nebulae, supernovae, black holes, planets or moons."
+  ],
+  "ex": {
+   "q": "A star has a surface temperature of about 25 000 K and an absolute magnitude of +11. Where is it on the HR diagram, and what type of star is it?",
+   "steps": [
+    "25 000 K is very hot, so it is on the left.",
+    "+11 is very dim, so it is near the bottom.",
+    "Bottom left: a white dwarf."
+   ]
+  },
+  "wrong": "Putting the axes the wrong way round, writing \"brightness\" instead of absolute magnitude, or saying the hottest stars are \"top left\".",
+  "right": "The vertical axis is absolute magnitude and the horizontal axis is surface temperature; the hottest stars are on the left-hand side."
+ },
+ "P8.13": {
+  "key": [
+   "The Big Bang theory: the universe began about 13.8 billion years ago from a single tiny point that was extremely hot and dense.",
+   "Since then it has been expanding and cooling, and becoming less dense.",
+   "Galaxies formed later; the Sun and the Earth formed about 4.6 billion years ago."
+  ],
+  "ex": {
+   "q": "Describe how the universe has changed since the Big Bang.",
+   "steps": [
+    "It started as a single point, extremely hot and dense.",
+    "It has been expanding ever since.",
+    "As it expanded, it cooled."
+   ]
+  },
+  "wrong": "Saying the universe started from a single point and expanded, but leaving out that it has cooled.",
+  "right": "The universe began from a single, extremely hot and dense point and has been expanding and cooling ever since."
+ },
+ "P8.14": {
+  "key": [
+   "Two main pieces of evidence: the red-shift of light from distant galaxies, and cosmic microwave background (CMB) radiation.",
+   "Red-shift: distant galaxies are moving apart, so they were once closer together, back to a single point.",
+   "CMB: microwave radiation reaching us from every direction in space, left over from the hot, dense early universe. Expansion has stretched its wavelength into microwaves.",
+   "CMB is not the ionising background radiation from rocks, and cosmic rays are not evidence for the Big Bang."
+  ],
+  "ex": {
+   "q": "Explain how CMB radiation supports the Big Bang theory.",
+   "steps": [
+    "CMB radiation reaches us from every direction in space.",
+    "It is left over from when the universe was very hot and dense.",
+    "Its wavelength has been stretched into microwaves as the universe expanded."
+   ]
+  },
+  "wrong": "Writing \"background radiation\" (confused with radiation from rocks) or \"red-shift\" without saying of galaxies; or describing the evidence without saying why it supports the theory.",
+  "right": "Red-shift of light from distant galaxies, and cosmic microwave background radiation from every direction in space."
+ },
+ "P8.15": {
+  "key": [
+   "If a wave source moves relative to an observer, the observed wavelength and frequency change.",
+   "Moving away: waves stretched, so a longer wavelength and lower frequency. For light this is red-shift.",
+   "Moving towards: waves squashed, so a shorter wavelength and higher frequency. For light this is blue-shift.",
+   "The wave speed doesn't change: light from a moving galaxy still travels at the speed of light."
+  ],
+  "ex": {
+   "q": "A galaxy is moving away from the Earth. What happens to the wavelength and frequency of its light as we observe it?",
+   "steps": [
+    "Moving away stretches the waves.",
+    "The observed wavelength is longer.",
+    "The observed frequency is lower: red-shift."
+   ]
+  },
+  "wrong": "Saying red-shift happens because the galaxy is further away, rather than moving away.",
+  "right": "The galaxy is moving away from the Earth, so its light has a longer wavelength and lower frequency (red-shift)."
+ },
+ "P8.16": {
+  "key": [
+   "change in wavelength ÷ reference wavelength = velocity of galaxy ÷ speed of light: Δλ ÷ λ₀ = v ÷ c. It is on the equation sheet.",
+   "λ₀ is the reference wavelength, measured in a laboratory from a source that isn't moving. Δλ = observed wavelength − λ₀.",
+   "Rearranged: v = Δλ × c ÷ λ₀ and Δλ = λ₀ × v ÷ c. Both wavelengths in the same unit (nm is fine); v and c in m/s (km/s × 1000).",
+   "For a galaxy moving away, the new wavelength is λ₀ + Δλ."
+  ],
+  "ex": {
+   "q": "A hydrogen line has a wavelength of 656 nm in a laboratory. In light from a galaxy it is at 669.12 nm. The speed of light is 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
+   "steps": [
+    "Δλ = 669.12 − 656",
+    " = 13.12 nm",
+    "v = Δλ × c ÷ λ₀",
+    " = 13.12 × 3.0 × 10⁸ ÷ 656",
+    " = 6.0 × 10⁶ m/s"
+   ]
+  },
+  "wrong": "Using the observed wavelength (669.12 nm) instead of the laboratory wavelength as λ₀, or giving the change in wavelength as the new wavelength.",
+  "right": "Divide by the reference (laboratory) wavelength: v = 13.12 × 3.0 × 10⁸ ÷ 656; and to find a new wavelength, add Δλ to λ₀."
+ },
+ "P8.17": {
+  "key": [
+   "Light from almost all galaxies is red-shifted: they are moving away from us.",
+   "The further away a galaxy is, the larger its red-shift, so the faster it is moving away.",
+   "A graph of red-shift against distance is a straight line through the origin: red-shift is directly proportional to distance."
+  ],
+  "ex": {
+   "q": "Galaxy A is twice as far from the Earth as galaxy B. Compare their red-shifts and speeds.",
+   "steps": [
+    "More distant galaxies have larger red-shifts.",
+    "So A has the larger red-shift (about twice B's).",
+    "So A is moving away faster (about twice as fast)."
+   ]
+  },
+  "wrong": "Saying more distant galaxies move faster without linking it to the observation of a greater red-shift, or reversing the logic.",
+  "right": "The more distant galaxy shows a greater red-shift, so it is moving away from us faster."
+ },
+ "P8.18": {
+  "key": [
+   "Red-shift shows distant galaxies moving away; the further away, the faster.",
+   "So galaxies are moving away from each other, not just from us: the universe is expanding. An observer in any galaxy would see the same, so there is no centre.",
+   "Run backwards, the galaxies were once closer together, all the way back to a single point: the Big Bang."
+  ],
+  "ex": {
+   "q": "Explain how the red-shift of galaxies is evidence that the universe is expanding.",
+   "steps": [
+    "Light from distant galaxies is red-shifted, so they are moving away.",
+    "Galaxies further away have larger red-shifts, so they move away faster.",
+    "So galaxies are moving apart from each other: the universe is expanding.",
+    "So long ago everything started from a single point."
+   ]
+  },
+  "wrong": "Saying galaxies are moving away from the Earth (as if it were the centre), and not linking the expansion back to a single point.",
+  "right": "Galaxies are moving away from each other, the most distant fastest, so the universe is expanding from what was once a single point."
+ }
+}

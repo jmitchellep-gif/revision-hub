@@ -1,0 +1,92 @@
+{
+ "P6.12": {
+  "key": [
+   "A current in a wire makes a magnetic field. In a magnet's field the two fields interact, so there is a force on the wire: the motor effect.",
+   "d.c. motor: the current flows opposite ways in the two sides of the coil, so one side is pushed up and the other down, and the coil turns.",
+   "The split-ring commutator turns with the coil; the brushes stay still and press on it. Every half turn it reverses the current in the coil, so the coil keeps turning the same way.",
+   "Loudspeaker: a.c. in the coil keeps reversing, so the force on the coil keeps reversing. The coil and cone vibrate and make sound waves."
+  ],
+  "ex": {
+   "q": "Explain how a loudspeaker makes a sound.",
+   "steps": [
+    "An alternating current flows in the coil.",
+    "The coil's magnetic field interacts with the field of the permanent magnet, so there is a force on the coil.",
+    "The current keeps reversing, so the force keeps reversing.",
+    "The coil and cone vibrate back and forth, making compressions and rarefactions: a sound wave."
+   ]
+  },
+  "wrong": "Explaining a motor or loudspeaker with induction ('the coil cuts the field lines'), or saying 'the force makes the coil rotate' without saying the forces on the two sides act in opposite directions.",
+  "right": "The current's field interacts with the magnet's field, giving a force on each side of the coil; the currents in the two sides are opposite, so the forces are opposite and the coil turns."
+ },
+ "P6.13": {
+  "key": [
+   "Fleming's left-hand rule: hold the thumb, first finger and second finger of your left hand at right angles.",
+   "First finger: the field, from north to south. Second finger: the current, from positive to negative.",
+   "Thumb: the force, the motion. It is at right angles to both the field and the current."
+  ],
+  "ex": {
+   "q": "A wire lies across the page with the current flowing to the right. The north pole of a magnet is towards the top of the page and the south pole towards the bottom. Which way is the force on the wire?",
+   "steps": [
+    "Field: from north to south, so towards the bottom of the page.",
+    "Current: to the right.",
+    "Left hand: first finger towards the bottom of the page, second finger to the right.",
+    "Thumb: into the page. The force is into the page."
+   ]
+  },
+  "wrong": "Getting the force exactly backwards: using the right hand, swapping the first and second fingers, or pointing the field from south to north.",
+  "right": "Left hand only: first finger along the field (north to south), second finger along the current, and read the force from the thumb."
+ },
+ "P6.14": {
+  "key": [
+   "The force is bigger with a bigger current or a stronger magnetic field (and, for a coil, more turns).",
+   "Reversing the current or the field reverses the force. Reversing both leaves it in the same direction.",
+   "There is no force when the current flows along the field lines; the force is biggest at right angles to the field.",
+   "A motor turns faster with a bigger current, a stronger magnet or more turns on the coil."
+  ],
+  "ex": {
+   "q": "State how to make a d.c. motor turn faster, and how to make it turn the other way.",
+   "steps": [
+    "Faster: use a bigger current, a stronger magnet, or more turns on the coil.",
+    "Other way: reverse the current (swap the cell's connections) or swap the magnet's poles.",
+    "Doing both reversals at once leaves it turning the same way."
+   ]
+  },
+  "wrong": "Vague or wrong changes: 'more coils' or 'a bigger magnet' instead of more turns or a stronger magnet, or saying reversing the current and the field 'has no effect' without explaining that each reverses the force.",
+  "right": "Say exactly what changes and which way: more turns on the coil, a stronger magnet, a bigger current; reversing both the current and the field reverses the force twice, so it is unchanged."
+ },
+ "P6.15": {
+  "key": [
+   "A voltage is induced across a wire or coil when it cuts magnetic field lines, or when the magnetic field through a coil changes.",
+   "There must be relative movement or a changing field: a magnet held still in a coil induces nothing.",
+   "Bigger voltage: move faster, use a stronger magnet, or use a coil with more turns.",
+   "Reversing the movement or the magnet reverses the voltage. A current flows only if there is a complete circuit."
+  ],
+  "ex": {
+   "q": "Pushing a magnet's north pole into a coil gives a reading of +2.0 mV. What happens if the magnet is pulled out at the same speed, and if it is pushed in faster?",
+   "steps": [
+    "Pulled out: the movement is reversed, so the voltage reverses: −2.0 mV.",
+    "Pushed in faster: field lines are cut faster, so the reading is bigger than +2.0 mV, in the same direction."
+   ]
+  },
+  "wrong": "Writing 'a current is induced' with no induced voltage, or saying the fields of the coil and magnet 'interact'.",
+  "right": "The wire cuts the magnet's field lines, which induces a voltage; if the circuit is complete, this voltage drives a current."
+ },
+ "P6.16": {
+  "key": [
+   "A generator is turned from outside (a handle, wind, steam turbine or wheel), not by the motor effect.",
+   "As a coil turns in a magnetic field, or a magnet turns inside a coil, field lines are cut and a voltage is induced.",
+   "Each side moves one way, then the other, through the field every turn, so the voltage reverses every half turn: a.c. One turn gives one cycle.",
+   "Bigger output: turn faster, use a stronger magnet, or a coil with more turns or a larger area. Turning faster also raises the frequency."
+  ],
+  "ex": {
+   "q": "A generator's coil turns 3000 times each minute. What is the frequency of its output?",
+   "steps": [
+    "Turns each second = 3000 ÷ 60",
+    " = 50",
+    "One turn gives one cycle, so f = 50 Hz"
+   ]
+  },
+  "wrong": "Saying the coil turns because of the motor effect, or describing a current in the coil interacting with the field, as if the generator were a motor.",
+  "right": "The handle (or turbine) turns the coil; its sides cut the magnet's field lines, which induces a voltage across the coil."
+ }
+}

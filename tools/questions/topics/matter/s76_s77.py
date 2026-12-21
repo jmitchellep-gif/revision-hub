@@ -1,0 +1,914 @@
+# Solids, liquids and gases stars S76 Changes of state (P5.8, P5.9, P5.10, P5.11) and
+# S77 Specific heat capacity (P5.12, P5.13, P5.14). Physics only (4PH1).
+# Original questions. Distractors and Spot the error mistakes come from the examiner reports (/tmp/inputs/t5/misconceptions.md):
+# thinking temperature (or the particles' kinetic energy) rises during melting or boiling; leaving out the flat section, or
+# drawing it at the start; same gradient for ice and water; liquid particles drawn far apart like a gas; describing
+# arrangement when motion was asked ('random', 'vibrating' for liquids); describing each state instead of the change;
+# evaporation versus boiling (where and at what temperature); stirring 'to keep the temperature constant'.
+# Specific heat capacity: leaving out 'per kg' in the definition; g not changed to kg; kJ not changed to J; using the final
+# temperature instead of the change; stopping at the change when the final temperature is asked; power used without time;
+# muddling energy and specific heat capacity; 'repeat and average' as the way to improve accuracy; energy lost to the
+# surroundings making c too high; not waiting for the highest temperature.
+# Exec'd by tools/questions/build_topic.py with the qlib helpers. Rules: data/questions/README.md.
+# Graph axes start at 0, so every heating or cooling curve drawn stays above 0 °C (ice below 0 °C is described in words).
+
+
+def r6(x):
+    """Round a computed answer so float noise never shows."""
+    return round(x, 6)
+
+
+def _n(x):
+    """Number as printed: thousands split by a space (5 digits or more)."""
+    s = ("%.6f" % x).rstrip("0").rstrip(".")
+    i, _, d = s.partition(".")
+    if len(i) >= 5:
+        i = "{:,}".format(int(i)).replace(",", " ")
+    return i + ("." + d if d else "")
+
+
+def _sf3(x):
+    """Answers must be exact to 3 significant figures (README lesson 12)."""
+    from decimal import Decimal
+    d = Decimal(repr(float(x))).normalize()
+    assert len(d.as_tuple().digits) <= 3, x
+    return x
+
+
+def _split_by(item_id, notes, levels=(1, 2, 3)):
+    """Split on the _b band index stored in each variant, then drop _b."""
+    split(item_id, lambda v: v["_b"], notes=notes, levels=levels)
+    for it in items:
+        if it["id"].rstrip("abc") == item_id:
+            for v in it["variants"]:
+                v.pop("_b", None)
+
+
+def _item(item_id):
+    return next(it for it in items if it["id"] == item_id)
+
+
+# =====================================================================
+# S76 Changes of state
+# =====================================================================
+
+# ---------------- P5.10 particles in solids, liquids and gases ----------------
+_ARR = ["Close together in a regular pattern", "Close together, arranged randomly", "Far apart, arranged randomly"]
+cols("S76-01", "P5.10", 1, "How are the particles arranged in each state? Choose one answer in each column.",
+     [("Solid", [o(_ARR[0], True),
+                 o(_ARR[1], why="In a solid the particles are in fixed positions in a regular pattern. A random arrangement with the particles still close is a liquid."),
+                 o(_ARR[2], why="Particles far apart describe a gas. In a solid they are close together in a regular pattern.")]),
+      ("Liquid", [o(_ARR[1], True),
+                  o(_ARR[0], why="A regular pattern is a solid. In a liquid the particles are still close together, but arranged randomly."),
+                  o(_ARR[2], why="Liquid particles are not far apart: most are still touching their neighbours. Far apart describes a gas.")]),
+      ("Gas", [o(_ARR[2], True),
+               o(_ARR[0], why="A gas has no pattern, and its particles are far apart compared with their size."),
+               o(_ARR[1], why="Close together describes a liquid. In a gas the particles are far apart, with large gaps between them.")])],
+     "Solid: close together in a regular pattern. Liquid: still close together (most particles touching), but arranged randomly. Gas: far apart, arranged randomly. Drawing liquid particles far apart, like a gas, is a common exam mistake.",
+     ["solid", "liquid", "gas", "particles"], not_with=["S76-05", "S76-06", "S76-03", "S76-08", "S76-62"])
+
+_MOT = ["Vibrate about fixed positions", "Move around, sliding past each other", "Move quickly in all directions"]
+cols("S76-02", "P5.10", 2, "How do the particles move in each state? Choose one answer in each column.",
+     [("Solid", [o(_MOT[0], True),
+                 o(_MOT[1], why="Particles sliding past each other describes a liquid. In a solid each particle stays in its place and vibrates."),
+                 o(_MOT[2], why="Fast, free movement in all directions describes a gas. Solid particles only vibrate about fixed positions.")]),
+      ("Liquid", [o(_MOT[1], True),
+                  o(_MOT[0], why="Vibrating about fixed positions is a solid. Liquid particles are not fixed: they move around and slide past each other."),
+                  o(_MOT[2], why="Liquid particles stay close together, so they can't move freely in all directions like a gas. They slide past each other.")]),
+      ("Gas", [o(_MOT[2], True),
+               o(_MOT[0], why="Gas particles are not held in fixed positions. They move quickly and randomly in all directions."),
+               o(_MOT[1], why="Sliding past each other needs the particles to be in contact, as in a liquid. Gas particles are far apart and move freely.")])],
+     "Solid: particles vibrate about fixed positions. Liquid: particles move around, sliding past each other. Gas: particles move quickly and randomly in all directions. Exam answers often describe the arrangement when the question asks about the motion.",
+     ["solid", "liquid", "gas", "particles"], not_with=["S76-04", "S76-05", "S76-06", "S76-08", "S76-62"])
+
+mcq("S76-03", "P5.10", 2, "A solid melts and becomes a liquid. How does the spacing of its particles change?",
+    [o("It hardly changes: the particles stay close together.", True),
+     o("It becomes many times bigger: the particles spread out.", why="That happens when a liquid boils into a gas. In a liquid most particles are still touching their neighbours."),
+     o("It becomes many times smaller: the particles squash up.", why="The particles in a solid are already touching, so they can't get much closer. The spacing hardly changes when it melts."),
+     o("It becomes zero: the particles join into one piece.", why="The particles stay separate particles in a liquid. They stay about as close as in the solid, but are no longer fixed.")],
+    "When a solid melts, the particles break free of their fixed positions but stay close together: the spacing hardly changes. In a gas they are far apart. Drawing a liquid with big gaps, like a gas, loses marks.",
+    ["melting", "liquid", "particles"], not_with=["S76-01", "S76-08", "S76-62"])
+
+typed("S76-04", "P5.10", 1, "Complete the sentence. In a solid, the particles ______ about fixed positions.", "One word",
+      ["vibrate", "vibrates", "vibrating", "oscillate", "oscillating", "jiggle", "shake", "wobble", "vibrate slightly", "move back and forth",
+       "move to and fro", "jiggle about", "shake slightly"],
+      ["move", "rotate", "spin", "flow", "slide", "stay still", "stay", "are fixed", "stay fixed", "move randomly", "move freely", "collide", "orbit", "sit", "rest", "float", "bounce", "rotate slowly"],
+      ["vibrate", "Vibrate", "vibrates", "vibrating", "vibrat", "oscillate", "jiggle", "shake", "vibrate slightly", "move back and forth", "vibrate around"],
+      ["move", "stay still", "flow", "move randomly", "slide", "rotate", "spin", "collide", "move freely", "are fixed"],
+      "Particles in a solid vibrate about fixed positions. They have kinetic energy, but they can't move from place to place.",
+      ["solid", "particles", "vibrate"],
+      rw={"move": "Say how they move: they can't move from place to place, they vibrate about their fixed positions.",
+          "rotate": "The particles in a solid vibrate (move to and fro) about fixed positions.",
+          "spin": "The particles in a solid vibrate (move to and fro) about fixed positions.",
+          "rotate slowly": "The particles in a solid vibrate (move to and fro) about fixed positions.",
+          "orbit": "The particles in a solid vibrate (move to and fro) about fixed positions.",
+          "flow": "Flowing needs particles that can move past each other, as in a liquid. Solid particles vibrate.",
+          "slide": "Sliding past each other describes a liquid. Solid particles vibrate about fixed positions.",
+          "stay still": "The particles are never still: they vibrate about their fixed positions.",
+          "stay": "The particles don't stay still: they vibrate about their fixed positions.",
+          "sit": "The particles don't stay still: they vibrate about their fixed positions.",
+          "rest": "The particles are never at rest: they vibrate about their fixed positions.",
+          "are fixed": "Their positions are fixed, but the particles still move: they vibrate.",
+          "stay fixed": "Their positions are fixed, but the particles still move: they vibrate.",
+          "move randomly": "Random movement from place to place is a liquid or a gas. Solid particles vibrate about fixed positions.",
+          "move freely": "Free movement describes a gas. Solid particles vibrate about fixed positions.",
+          "collide": "Colliding is how gas particles behave. Solid particles vibrate about fixed positions.",
+          "float": "The particles in a solid vibrate about fixed positions.",
+          "bounce": "The particles in a solid vibrate about fixed positions."},
+      accept_if=[["vibrate"], ["vibrating"], ["vibrates"], ["oscillate"], ["back", "forth"], ["to", "fro"], ["jiggle"], ["shake"]],
+      reject_words=["not", "dont", "don't", "still", "slide", "flow", "freely", "spin", "rotate"],
+      not_with=["S76-02", "S76-05", "S76-08", "S76-62"])
+
+multi("S76-05", "P5.10", 2, "Which of these describe the particles in a gas? Choose all that apply.",
+      [o("Large gaps separate them.", True),
+       o("They move quickly and randomly.", True),
+       o("There is no pattern in where they are.", True),
+       o("Each vibrates about a fixed position.", why="That describes a solid. Gas particles are free to move anywhere in their container."),
+       o("They form a regular pattern.", why="A regular pattern is a solid. Gas particles are spread out randomly."),
+       o("Most touch their neighbours.", why="Particles touching their neighbours describes a solid or a liquid. In a gas there are large gaps between the particles.")],
+      "Gas: particles far apart, arranged randomly, moving quickly and randomly in all directions. Say 'far apart' as well as 'random': most exam answers miss the large spacing.",
+      ["gas", "particles", "random"], not_with=["S76-01", "S76-02", "S76-04", "S76-06", "S76-07"])
+
+mcq("S76-06", "P5.10", 1, "In a substance, the particles are {d}. Which state is the substance in?",
+    [o("{k}", True),
+     o("{a}", why="{wa}"),
+     o("{b}", why="{wb}")],
+    "Solid: close, regular pattern, vibrating about fixed positions. Liquid: close, random, sliding past each other. Gas: far apart, random, moving quickly in all directions.",
+    ["solid", "liquid", "gas", "particles"],
+    variants=[{"d": "close together and arranged randomly, moving around and sliding past each other", "k": "A liquid", "a": "A solid", "b": "A gas",
+               "wa": "In a solid the particles are in a regular pattern and only vibrate about fixed positions. Close, random and sliding past each other is a liquid.",
+               "wb": "Gas particles are far apart. Close together and sliding past each other is a liquid."},
+              {"d": "close together in a regular pattern, vibrating about fixed positions", "k": "A solid", "a": "A liquid", "b": "A gas",
+               "wa": "Liquid particles are arranged randomly and slide past each other. A regular pattern with fixed positions is a solid.",
+               "wb": "Gas particles are far apart and move freely. A regular pattern with fixed positions is a solid."},
+              {"d": "far apart and arranged randomly, moving quickly in all directions", "k": "A gas", "a": "A liquid", "b": "A solid",
+               "wa": "Liquid particles are close together, mostly touching. Far apart and moving quickly is a gas.",
+               "wb": "Solid particles are close together in fixed positions. Far apart and moving quickly is a gas."}],
+    not_with=["S76-01", "S76-02", "S76-05"])
+
+twotier("S76-07", "P5.10", 2,
+        "A syringe is sealed at its tip. It is filled first with air and then with water. Each time, the plunger is pushed in hard.",
+        "Which can be squashed into a much smaller volume?",
+        [o("The air", True),
+         o("The water", why="The water particles are already close together, mostly touching, so there is almost no space to squash them into."),
+         o("Both, by about the same amount", why="Only the gas has large gaps between its particles. The water's particles are already close together.")],
+        "Why?",
+        [o("Its particles are far apart, so there is room to push them closer.", True, sup="The air"),
+         o("Its particles are close together, so the force is passed on easily.", why="Close particles are why a liquid can't be squashed much: there is no room to push them closer.", sup="The water"),
+         o("Its particles slide past each other, so they can fill smaller spaces.", why="Sliding past each other lets a liquid flow and change shape, but not shrink: the particles are already touching.", sup="The water"),
+         o("Its particles move around in both states, so they squash equally.", why="Moving particles don't make a substance squashable. Only a gas has large gaps between its particles.", sup="Both, by about the same amount")],
+        "In a gas the particles are far apart, so pushing them closer squashes the gas into a smaller volume. In a liquid the particles are already close together, so it hardly squashes at all.",
+        ["gas", "liquid", "particles"], not_with=["S76-05"])
+
+spot("S76-08", "P5.10", 2, "A student compares the particles in liquid water with those in steam.",
+     ["In liquid water the particles move around, sliding past each other.", "In steam the particles move quickly in all directions.",
+      "In liquid water the particles are far apart, arranged randomly.", "In steam the particles are far apart, arranged randomly."], 2,
+     [o("In liquid water the particles are close together, arranged randomly.", True),
+      o("In liquid water the particles are close together, in a regular pattern.", why="A regular pattern is a solid. In a liquid the particles are close together but arranged randomly."),
+      o("In liquid water the particles are slightly apart, in a regular pattern.", why="Liquid particles have no regular pattern, and most of them are touching their neighbours."),
+      o("In liquid water the particles are slightly apart, in fixed positions.", why="Fixed positions describe a solid. Liquid particles are close together, arranged randomly, and move around.")],
+     "In a liquid the particles are close together (most are touching) and arranged randomly. Only in a gas are they far apart. Drawing or describing liquid particles with big gaps is a common exam mistake.",
+     ["liquid", "gas", "particles"], not_with=["S76-01", "S76-03", "S76-02", "S76-04"])
+
+# ---------------- P5.9 melting, evaporating, boiling ----------------
+mcq("S76-09", "P5.9", 2, "A solid is heated at its melting point and melts. What happens to its particles as it melts?",
+    [o("They break free of their fixed positions but stay close together.", True),
+     o("They speed up, so they gain kinetic energy and move further apart.", why="During melting the temperature stays the same, so the particles' average kinetic energy doesn't increase. The energy goes into breaking them free of their fixed positions."),
+     o("They each expand, so they take up more space and push apart.", why="Particles don't change size when a substance changes state. They break free of their fixed positions."),
+     o("They spread far apart from each other and move about in all directions.", why="That describes a liquid boiling into a gas. In a liquid the particles stay close together.")],
+    "As a solid melts, the energy supplied breaks the particles free of their fixed positions. They stay close together and the temperature stays constant, so their average kinetic energy doesn't increase.",
+    ["melting", "particles", "kinetic energy"], not_with=["S76-14", "S76-17"])
+
+typed("S76-10", "P5.9", 1,
+      "A puddle dries up on a warm day, although the water never gets anywhere near 100 °C. Particles escape from the surface of the water. What is the name of this change of state?",
+      "One word",
+      ["evaporation", "evaporating", "evaporate", "evaporates", "it evaporates", "evaporated", "it is evaporating", "the water evaporates"],
+      ["boiling", "boil", "condensation", "condensing", "melting", "freezing", "vaporisation", "vaporising", "vaporization", "sublimation", "diffusion",
+       "drying", "evaporation and boiling", "dissolving", "heating", "precipitation", "transpiration"],
+      ["evaporation", "Evaporating", "evaporates", "evaperation", "evapouration", "it evaporates", "the water is evaporating"],
+      ["boiling", "condensation", "condensing", "melting", "drying", "vaporisation", "diffusion", "boils"],
+      "Evaporation: particles escape from the surface of a liquid, at any temperature below its boiling point. Boiling happens only at the boiling point, throughout the liquid.",
+      ["evaporation", "boiling", "change of state"],
+      rw={"boiling": "Boiling happens only at the boiling point (100 °C for water), with bubbles of gas forming throughout. Below it, at the surface, is evaporation.",
+          "boil": "Boiling happens only at the boiling point (100 °C for water), with bubbles of gas forming throughout. Below it, at the surface, is evaporation.",
+          "condensation": "Condensation is a gas turning into a liquid. Here the liquid is turning into a gas.",
+          "condensing": "Condensing is a gas turning into a liquid. Here the liquid is turning into a gas.",
+          "melting": "Melting is a solid turning into a liquid. Here a liquid is turning into a gas.",
+          "freezing": "Freezing is a liquid turning into a solid. Here a liquid is turning into a gas.",
+          "vaporisation": "Vaporisation covers boiling too. Below the boiling point, from the surface only, the name is evaporation.",
+          "vaporising": "Vaporising covers boiling too. Below the boiling point, from the surface only, the name is evaporation.",
+          "vaporization": "Vaporisation covers boiling too. Below the boiling point, from the surface only, the name is evaporation.",
+          "sublimation": "Sublimation goes straight from solid to gas. Here a liquid is turning into a gas.",
+          "diffusion": "Diffusion is particles spreading out. The change of state from liquid to gas at the surface is evaporation.",
+          "drying": "That describes what you see. Name the change of state: liquid to gas at the surface is evaporation.",
+          "evaporation and boiling": "The water never reaches its boiling point, so it isn't boiling. It is evaporation only.",
+          "dissolving": "Dissolving is a solid mixing into a liquid. Liquid turning into a gas at the surface is evaporation.",
+          "heating": "Name the change of state: liquid to gas at the surface is evaporation.",
+          "precipitation": "Precipitation is rain or snow falling. Liquid turning into a gas at the surface is evaporation.",
+          "transpiration": "Transpiration is water lost from plants. Liquid turning into a gas at the surface is evaporation."},
+      accept_if=[["evaporating"], ["evaporates"], ["evaporation"], ["evaporate"]], reject_words=["boiling", "boils", "not", "condensing"],
+      not_with=["S76-11", "S76-12"])
+
+_WH = ["Only at the surface", "Throughout the liquid", "Only next to the heater"]
+cols("S76-11", "P5.9", 2, "Where in a liquid does each change happen? Choose one answer in each column.",
+     [("Evaporating", [o(_WH[0], True),
+                       o(_WH[1], why="Bubbles of gas forming throughout the liquid is boiling. Evaporation happens only at the surface."),
+                       o(_WH[2], why="Evaporation doesn't need a heater: a puddle evaporates on its own. It happens at the surface.")]),
+      ("Boiling", [o(_WH[1], True),
+                   o(_WH[0], why="When a liquid boils, bubbles of gas form all through it, not just at the surface."),
+                   o(_WH[2], why="Bubbles may start near the heat, but at the boiling point they form throughout the liquid.")])],
+     "Evaporating happens only at the surface, at any temperature below the boiling point. Boiling happens throughout the liquid, with bubbles of gas, and only at the boiling point.",
+     ["evaporation", "boiling"], not_with=["S76-10", "S76-12", "S76-13"])
+
+mcq("S76-12", "P5.9", 2, "How does the temperature at which a liquid evaporates compare with the temperature at which it boils?",
+    [o("It evaporates at any temperature below its boiling point.", True),
+     o("It evaporates once it is above its boiling point.", why="Above its boiling point the liquid would all be boiling. Evaporation happens below the boiling point: puddles dry up on cool days."),
+     o("It evaporates at exactly its boiling point, as boiling does.", why="Only boiling needs the boiling point. Evaporation happens at lower temperatures: washing dries on a line far below 100 °C."),
+     o("It evaporates at temperatures close to its melting point.", why="Evaporation happens at any temperature below the boiling point, not just near the melting point.")],
+    "Evaporation happens at the surface at any temperature below the boiling point. Boiling happens throughout the liquid, at the boiling point only. Exam answers need this comparison, not just a fact about one of them.",
+    ["evaporation", "boiling", "boiling point"], not_with=["S76-10", "S76-11"])
+
+multi("S76-13", "P5.9", 2, "A pan of water is boiling steadily on a cooker. Which of these are true while it boils? Choose all that apply.",
+      [o("The cooker is still transferring energy to the water.", True),
+       o("The temperature of the water stays the same.", True),
+       o("Bubbles of steam form throughout the water.", True),
+       o("The temperature of the water rises steadily.", why="While water boils its temperature stays at the boiling point, 100 °C. The energy supplied turns liquid into gas."),
+       o("The water particles get faster on average.", why="The temperature stays the same while it boils, so the average kinetic energy of the particles doesn't increase."),
+       o("Particles leave from the surface of the water only.", why="Leaving only from the surface is evaporation. In boiling, bubbles of gas form throughout the liquid.")],
+      "While a liquid boils, energy is still supplied but the temperature stays at the boiling point. The energy separates the particles, forming bubbles of gas throughout the liquid.",
+      ["boiling", "boiling point", "change of state"], not_with=["S76-11", "S76-18", "S76-19"])
+
+spot("S76-14", "P5.9", 2, "A student explains what happens as ice at 0 °C is heated and melts.",
+     ["Energy is transferred to the ice.", "The particles' average kinetic energy increases, so the temperature rises.",
+      "The particles break free of their fixed positions.", "The particles stay close together, now arranged randomly."], 1,
+     [o("The temperature stays at 0 °C, so on average the particles do not speed up.", True),
+      o("The temperature falls below 0 °C, as the particles lose kinetic energy.", why="The ice is being heated, so the temperature doesn't fall. During melting it stays at 0 °C."),
+      o("The particles' average kinetic energy stays the same, but the temperature rises.", why="Temperature goes with the particles' average kinetic energy. If one stays the same, so does the other."),
+      o("The particles gain kinetic energy, while the temperature holds at 0 °C.", why="If the particles gained kinetic energy on average, the temperature would rise. During melting both stay the same.")],
+     "During melting the temperature stays constant, so the particles' average kinetic energy doesn't change. The energy supplied breaks the particles free of their fixed positions. Saying the kinetic energy increases during a change of state is a common exam mistake.",
+     ["melting", "kinetic energy", "temperature"], not_with=["S76-09", "S76-17"])
+
+typed("S76-15", "P5.9", 2,
+      "A liquid is being heated at its boiling point. Its temperature stays the same, but energy is still being transferred to it. What does this energy do to the particles?",
+      "A short phrase",
+      ["separates them", "pulls them apart", "moves them far apart", "breaks the bonds between them", "breaks the forces between them",
+       "overcomes the forces between them", "lets them escape as a gas", "spreads them far apart", "breaks them apart", "turns them into a gas"],
+      ["speeds them up", "makes them faster", "makes them move faster", "increases their kinetic energy", "makes them vibrate faster", "heats them up",
+       "makes them hotter", "nothing", "it is wasted", "makes them bigger", "makes them expand", "it raises the temperature", "slows them down", "melts them"],
+      ["separates them", "pulls them apart", "it moves them further apart", "breaks the bonds", "overcomes the attractive forces between them",
+       "makes them escape and become a gas", "breaks the bonds between particles", "they get far apart", "it seperates them", "it breaks the forces holding them together",
+       "pushes the particles away from each other", "overcomes the forces of attraction", "gives them enough energy to escape from the liquid"],
+      ["speeds them up", "makes them faster", "increases their kinetic energy", "heats them up", "makes them expand", "nothing", "makes them move faster",
+       "it increases the temperature", "gives them more kinetic energy", "they move faster and further apart"],
+      "At the boiling point the energy supplied separates the particles (overcoming the forces between them) so they escape as a gas. Their average kinetic energy doesn't increase, so the temperature stays the same.",
+      ["boiling", "particles", "change of state"],
+      rw={"speeds them up": "If the particles sped up, the temperature would rise. Here it stays the same: the energy separates the particles instead.",
+          "makes them faster": "If the particles got faster, the temperature would rise. Here it stays the same: the energy separates the particles instead.",
+          "makes them move faster": "If the particles got faster, the temperature would rise. Here it stays the same: the energy separates the particles instead.",
+          "increases their kinetic energy": "The temperature stays the same, so their average kinetic energy doesn't increase. The energy separates the particles.",
+          "makes them vibrate faster": "Faster particles would mean a higher temperature. The energy separates the particles into a gas.",
+          "heats them up": "The temperature doesn't rise. Say what the energy does: it separates the particles.",
+          "makes them hotter": "The temperature doesn't rise. Say what the energy does: it separates the particles.",
+          "it raises the temperature": "The question says the temperature stays the same. The energy separates the particles.",
+          "nothing": "The energy is not lost: it separates the particles, so the liquid turns into a gas.",
+          "it is wasted": "The energy is used: it separates the particles, so the liquid turns into a gas.",
+          "makes them bigger": "Particles don't change size. The energy separates them.",
+          "makes them expand": "Particles don't expand. The energy separates them.",
+          "slows them down": "Supplying energy doesn't slow the particles. It separates them, turning the liquid into a gas.",
+          "melts them": "Melting is solid to liquid. At the boiling point the energy separates the particles into a gas."},
+      accept_if=[["apart"], ["separate"], ["separates"], ["separating"], ["escape"], ["escapes"], ["bonds"], ["bond"], ["overcome"], ["overcomes"], ["overcoming"], ["away", "each", "other"], ["into", "gas"], ["breaks", "forces"], ["break", "forces"], ["breaking", "forces"], ["spread"], ["spreads"], ["further"]],
+      reject_words=["faster", "speed", "speeds", "quicker", "kinetic", "hotter", "temperature", "not", "expand", "bigger", "slower"],
+      not_with=["S76-13", "S76-14", "S76-17", "S76-18"])
+
+# ---------------- P5.8 heating changes the energy stored: temperature rise or change of state ----------------
+mcq("S76-16", "P5.8", 1, "{th} is heated. The energy stored in it increases. What can this do?",
+    [o("Raise its temperature, or change its state", True),
+     o("Raise its temperature, but never change its state", why="Heating can also change the state: when it reaches its melting or boiling point, the energy goes into changing the state."),
+     o("Change its state, but never raise its temperature", why="Below its melting or boiling point, heating raises the temperature. At those points it changes the state."),
+     o("Lower its temperature, or change its state", why="Heating adds energy, so it never lowers the temperature. It raises the temperature or changes the state.")],
+    "Heating a system increases the energy stored in it. This either raises its temperature or, at its melting or boiling point, changes its state.",
+    ["thermal energy store", "temperature", "change of state"],
+    variants=[{"th": "A block of ice"}, {"th": "A pan of water"}, {"th": "A lump of solid wax"}], not_with=["S76-19"])
+
+twotier("S76-17", "P5.8", 3,
+        "{s} is heated steadily. Its temperature stays at {t} °C until all of it has {ch}.",
+        "While the temperature stays at {t} °C, what happens to the energy stored in the {sub}?",
+        [o("It increases", True),
+         o("It stays the same", why="Energy is being transferred to the {sub} all the time, so the energy stored increases, even though the temperature doesn't."),
+         o("It decreases", why="The {sub} is being heated, so energy is going in, not out. The energy stored increases.")],
+        "Why does the temperature stay the same?",
+        [o("The energy is separating the particles, not making them faster.", True, sup="It increases"),
+         o("The thermometer can't respond until the change of state is over.", why="A thermometer responds within seconds. The temperature really does stay the same, because the energy separates the particles.", sup="It increases"),
+         o("No energy can enter the {sub} until it has all changed state.", why="Energy enters the whole time: that is why it changes state. The energy separates the particles.", sup="It stays the same"),
+         o("The {sub} gives out as much energy as it receives.", why="If it gave out as much as it received, it couldn't change state. The energy received separates the particles.", sup="It stays the same")],
+        "During a change of state the energy stored increases, but the temperature doesn't rise: the energy separates the particles (breaking them free of each other) instead of increasing their average kinetic energy.",
+        ["thermal energy store", "change of state", "temperature"],
+        variants=[{"s": "A beaker of crushed ice at 0 °C", "t": "0", "ch": "melted", "sub": "ice and water"},
+                  {"s": "A kettle of water at 100 °C", "t": "100", "ch": "boiled away", "sub": "water"},
+                  {"s": "A tube of solid lauric acid at its melting point, 44 °C,", "t": "44", "ch": "melted", "sub": "lauric acid"}],
+        not_with=["S76-09", "S76-14", "S76-15", "S76-18", "S76-19", "S76-63"])
+
+mcq("S76-18", "P5.8", 2, "A heater supplies energy to a beaker of water at a steady rate. In which case does the water's temperature stay the same, even though its energy store increases?",
+    [o("While the water is boiling at 100 °C", True),
+     o("While the water warms from 20 °C to 30 °C", why="Below the boiling point the energy supplied raises the temperature. It stays the same only while the water changes state."),
+     o("While the water warms from 90 °C to 99 °C", why="The water is still below its boiling point, so its temperature keeps rising. It stays the same only once it boils."),
+     o("While the water warms from 0 °C to 10 °C", why="Once the ice has all melted, the energy supplied raises the water's temperature. It stays the same only during a change of state.")],
+    "Heating raises the temperature except during a change of state. While water boils, its temperature stays at 100 °C: the energy turns liquid water into steam.",
+    ["change of state", "temperature", "boiling"], not_with=["S76-13", "S76-17", "S76-19"])
+
+_EF = ["Energy store increases, temperature rises", "Energy store increases, temperature stays the same",
+       "Energy store stays the same, temperature rises", "Energy store stays the same, temperature stays the same"]
+cols("S76-19", "P5.8", 2, "A heater supplies energy to some water. What happens in each case? Choose one answer in each column.",
+     [("Water warming from 20 °C to 60 °C", [o(_EF[0], True),
+          o(_EF[1], why="Below its boiling point the water's temperature rises as it is heated."),
+          o(_EF[2], why="Energy is transferred to the water, so its energy store increases as well as its temperature rising."),
+          o(_EF[3], why="Energy is going in, so the energy store increases, and below the boiling point the temperature rises.")]),
+      ("Water boiling at 100 °C", [o(_EF[1], True),
+          o(_EF[0], why="While water boils its temperature stays at 100 °C. The energy separates the particles into steam."),
+          o(_EF[2], why="The other way round: the energy store increases, but the temperature stays at 100 °C while it boils."),
+          o(_EF[3], why="Energy is still going in, so the energy store increases. Only the temperature stays the same.")])],
+     "Heating always increases the energy stored. Below the boiling point this raises the temperature. While the water boils the temperature stays the same: the energy changes its state.",
+     ["thermal energy store", "temperature", "change of state"], not_with=["S76-16", "S76-17", "S76-18", "S76-13"])
+
+# ---------------- P5.11 temperature-time graphs ----------------
+v = []
+for b, mp, t1, t2, y0, y3 in [(0, 40, 4, 10, 20, 70), (0, 50, 5, 12, 20, 80), (0, 60, 6, 13, 20, 90), (0, 70, 7, 13, 20, 95),
+                               (0, 30, 3, 11, 15, 60), (0, 80, 8, 14, 25, 100),
+                               (1, 44, 4, 11, 20, 74), (1, 52, 5, 11, 20, 82), (1, 66, 6, 14, 20, 92), (1, 38, 3, 10, 18, 68),
+                               (1, 74, 7, 13, 20, 98), (1, 58, 6, 12, 22, 86)]:
+    v.append({"_b": b, "st": "A solid is heated steadily from room temperature. The graph shows its temperature against time. What is the melting point of the substance?",
+              "y0": y0, "t1": t1, "t2": t2, "mp": mp, "y3": y3, "answer": mp})
+for mp, t1, t2, y0, y3 in [(54, 4, 11, 90, 30), (62, 3, 10, 94, 34), (48, 5, 13, 86, 26), (70, 3, 9, 98, 36), (46, 5, 12, 80, 24), (58, 4, 12, 96, 30)]:
+    v.append({"_b": 2, "st": "A hot liquid is left to cool. The graph shows its temperature against time. What is the melting point of the substance?",
+              "y0": y0, "t1": t1, "t2": t2, "mp": mp, "y3": y3, "answer": mp})
+numeric("S76-20", "P5.11", 1, "{st}", "°C", v,
+        "The flat section is where the substance changes state: its temperature stays constant at the melting point while it melts.",
+        ["melting point", "heating curve", "change of state"], wrong_from=["y0", "y3", "t1", "t2"], tol=dict(abs=2),
+        graph=dict(kind="line", xlabel="time in minutes", ylabel="temperature in °C", xmax=20, ymax=100, xstep=5, ystep=10,
+                   lines=[dict(pts=[[0, "{y0}"], ["{t1}", "{mp}"], ["{t2}", "{mp}"], [20, "{y3}"]])]),
+        not_with=["S76-21"])
+_split_by("S76-20", notes=("heating curve, flat section on a labelled line", "heating curve, read between labelled lines", "cooling curve: freezing happens at the melting point"),
+          levels=(1, 2, 3))
+_item("S76-20b").update(feedback="The flat section is where it melts. Each small square on the temperature axis is 2 °C, so read between the labelled lines carefully.")
+_item("S76-20c").update(feedback="On a cooling curve the flat section is where the liquid freezes. A substance freezes at the same temperature as it melts, so this is its melting point.")
+
+v = []
+for t1, t2, mp, y0, y3, ph in [(4, 10, 40, 20, 70, "melting"), (3, 11, 50, 20, 80, "melting"), (5, 12, 60, 18, 90, "melting"),
+                               (2, 9, 30, 16, 60, "melting"), (6, 15, 70, 22, 94, "melting"), (4, 13, 44, 20, 72, "melting")]:
+    v.append({"t1": t1, "t2": t2, "mp": mp, "y0": y0, "y3": y3, "answer": t2 - t1})
+numeric("S76-21", "P5.11", 2, "A solid is heated steadily from room temperature. The graph shows its temperature against time. For how many minutes was the substance melting?",
+        "minutes", v,
+        "The substance melts during the flat section. Read the times where it starts and ends, and subtract: {t2} − {t1} = {answer} minutes.",
+        ["heating curve", "melting", "change of state"], wrong_from=["t1", "t2", "t2+t1"], tol=dict(abs=1),
+        graph=dict(kind="line", xlabel="time in minutes", ylabel="temperature in °C", xmax=20, ymax=100, xstep=5, ystep=10,
+                   lines=[dict(pts=[[0, "{y0}"], ["{t1}", "{mp}"], ["{t2}", "{mp}"], [20, "{y3}"]])]),
+        not_with=["S76-20"])
+
+_ST = ["Solid only", "Solid and liquid", "Liquid only"]
+cols("S76-22", "P5.11", 2, "A solid is heated steadily. The graph shows its temperature against time. What state is the substance in during each time? Choose one answer in each column.",
+     [("0 to 5 minutes", [o(_ST[0], True),
+                          o(_ST[1], why="The temperature is still rising towards the melting point, so none of it has melted yet."),
+                          o(_ST[2], why="It starts as a solid. It can't become liquid until it reaches its melting point.")]),
+      ("5 to 12 minutes", [o(_ST[1], True),
+                           o(_ST[0], why="The flat section is where it melts: some is still solid and some has become liquid."),
+                           o(_ST[2], why="The temperature only starts to rise again once all of it has melted. During the flat section some is still solid.")]),
+      ("12 to 20 minutes", [o(_ST[2], True),
+                            o(_ST[0], why="By now the flat section is over: it has all melted, so the liquid warms up."),
+                            o(_ST[1], why="The temperature is rising again, so the melting has finished: it is all liquid.")])],
+     "Rising section: solid warming up. Flat section: melting, so solid and liquid together at the melting point. Rising again: all liquid, warming up.",
+     ["heating curve", "melting", "change of state"],
+     graph=dict(kind="line", xlabel="time in minutes", ylabel="temperature in °C", xmax=20, ymax=100, xstep=5, ystep=10,
+                lines=[dict(pts=[[0, 20], [5, 56], [12, 56], [20, 90]])]),
+     not_with=["S76-24", "S76-25"])
+
+mcq("S76-23", "P5.11", 2, "A student heats crushed ice in a beaker with a heater and records its temperature every 30 s. Why should the student stir the ice while heating it?",
+    [o("To spread the energy evenly through all of the ice", True),
+     o("To keep the temperature of the ice constant all the time", why="Stirring doesn't hold the temperature steady. It spreads the energy evenly, so the thermometer reads the temperature of all the ice, not just one spot."),
+     o("To make the ice melt at a lower temperature than usual", why="Stirring doesn't change the melting point. It spreads the energy evenly through the ice."),
+     o("To stop energy escaping from the ice to the surroundings", why="Insulation or a lid cuts energy losses. Stirring spreads the energy evenly through the ice.")],
+    "Stirring spreads the energy evenly, so the whole beaker is at one temperature and the thermometer reading is the temperature of all of it. Saying stirring 'keeps the temperature constant' confuses temperature with energy.",
+    ["heating curve", "practical", "temperature"])
+
+mcq("S76-24", "P5.11", 2, "Crushed ice at −20 °C is heated steadily until it is water at 20 °C. What shape is its temperature-time graph?",
+    [o("Rising, then flat at 0 °C, then rising again", True),
+     o("Rising steadily all the way, with no flat part", why="While the ice melts at 0 °C its temperature stays constant, so the graph has a flat section. Leaving it out is the most common mistake."),
+     o("Flat at −20 °C at first, then rising to 20 °C", why="The flat section comes during the change of state, at 0 °C, not at the start."),
+     o("Rising, then flat at 0 °C until the end", why="Once all the ice has melted, the water's temperature rises again to 20 °C.")],
+    "The ice warms from −20 °C to 0 °C, stays at 0 °C while it melts, then the water warms from 0 °C to 20 °C. Exam sketches often miss out the flat section or stop at 0 °C.",
+    ["heating curve", "melting point", "change of state"], not_with=["S76-22", "S76-27"])
+
+typed("S76-25", "P5.11", 1,
+      "A solid is heated steadily. Its temperature rises, then stays constant for several minutes, then rises again. What is happening to the substance while its temperature stays constant?",
+      "A short phrase",
+      ["melting", "it is melting", "it melts", "it is changing state", "changing state", "changing from solid to liquid", "turning into a liquid",
+       "it is turning from a solid into a liquid", "change of state", "a change of state", "solid to liquid", "turning to liquid", "becoming a liquid",
+       "changing from a solid to a liquid", "turning into liquid", "it is turning into liquid", "from solid to liquid", "going from solid to liquid"],
+      ["boiling", "freezing", "evaporating", "condensing", "solidifying", "cooling", "heating up", "nothing", "it is losing energy", "it is not being heated",
+       "liquid to solid", "turning into a solid", "it stops heating", "warming up", "it is getting hotter", "the heater is off",
+       "turning from liquid to solid", "it is turning from liquid to solid", "changing from liquid to solid", "it is turning into a solid"],
+      ["melting", "Melting", "it's melting", "meltin", "it is changing state", "changing from a solid to a liquid", "it is turning into liquid",
+       "it is changing state from solid to liquid", "a change of state is happening", "the solid is melting into a liquid", "It is changing state (melting)"],
+      ["boiling", "freezing", "cooling", "heating up", "nothing", "liquid to solid", "evaporating", "it stops being heated", "condensing", "it is changing from liquid to solid"],
+      "The flat section is a change of state: the solid is melting. The energy supplied breaks the particles free of their fixed positions instead of raising the temperature.",
+      ["melting", "change of state", "heating curve"],
+      rw={"boiling": "It started as a solid, so the first flat section is melting. Boiling is liquid to gas.",
+          "freezing": "Freezing is liquid to solid, which happens when it cools. It is being heated, so it is melting.",
+          "evaporating": "It started as a solid. The flat section is melting: solid to liquid.",
+          "condensing": "Condensing is gas to liquid, while cooling. It is being heated, so it is melting.",
+          "solidifying": "Solidifying happens when a liquid cools. It is being heated, so it is melting.",
+          "cooling": "It is being heated steadily, not cooled. The flat section is where it melts.",
+          "heating up": "Its temperature isn't rising during the flat section. Say what is happening: it is melting.",
+          "warming up": "Its temperature isn't rising during the flat section. Say what is happening: it is melting.",
+          "it is getting hotter": "Its temperature isn't rising during the flat section. Say what is happening: it is melting.",
+          "nothing": "Something is happening: it is melting. The energy supplied changes its state instead of raising its temperature.",
+          "it is losing energy": "It is being heated, so it gains energy. The energy melts it instead of raising its temperature.",
+          "it is not being heated": "It is heated steadily the whole time. The energy melts it instead of raising its temperature.",
+          "it stops heating": "It is heated steadily the whole time. The energy melts it instead of raising its temperature.",
+          "the heater is off": "It is heated steadily the whole time. The energy melts it instead of raising its temperature.",
+          "liquid to solid": "That is freezing, which happens when it cools. It is being heated: solid to liquid.",
+          "turning into a solid": "It is already a solid and is being heated: it is turning into a liquid.",
+          "it is turning into a solid": "It is already a solid and is being heated: it is turning into a liquid.",
+          "turning from liquid to solid": "That is freezing, which happens when it cools. It is being heated: solid to liquid.",
+          "it is turning from liquid to solid": "That is freezing, which happens when it cools. It is being heated: solid to liquid.",
+          "changing from liquid to solid": "That is freezing, which happens when it cools. It is being heated: solid to liquid."},
+      accept_if=[["melting"], ["melts"], ["changing", "state"], ["change", "state"], ["changes", "state"], ["turns", "liquid"], ["turning", "liquid"],
+                 ["becomes", "liquid"], ["becoming", "liquid"]],
+      reject_words=["freezing", "freezes", "boiling", "boils", "solidifying", "condensing", "evaporating", "not", "cooling"],
+      not_with=["S76-22", "S76-24"])
+
+multi("S76-26", "P5.11", 3, "A liquid cools in a test tube. The graph shows its temperature against time. Which of these are true while the temperature stays at 54 °C? Choose all that apply.",
+      [o("It is still giving out energy.", True),
+       o("Some is liquid and some is solid.", True),
+       o("It is freezing.", True),
+       o("No energy is leaving it.", why="It is still warmer than the room, so it keeps losing energy. The energy given out comes from the particles settling into fixed positions, so the temperature holds steady."),
+       o("Its particles are slowing down on average.", why="The temperature stays constant, so the particles' average kinetic energy stays the same while it freezes."),
+       o("All of it is still liquid.", why="The flat section is where it freezes: solid forms while some liquid is left.")],
+      "While a liquid freezes it keeps giving out energy, but its temperature stays at the melting point until it is all solid. Solid and liquid are both present during the flat section.",
+      ["cooling curve", "freezing", "change of state"],
+      graph=dict(kind="line", xlabel="time in minutes", ylabel="temperature in °C", xmax=20, ymax=100, xstep=5, ystep=10,
+                 lines=[dict(pts=[[0, 90], [4, 54], [12, 54], [20, 30]])]))
+
+twotier("S76-27", "P5.11", 3,
+        "A heater of constant power heats crushed ice from −10 °C until it becomes water at 10 °C. The temperature rises, stays at 0 °C while the ice melts, then rises again.",
+        "Compare how fast the temperature rises before and after the flat section.",
+        [o("Faster before the flat section, while it is ice", True),
+         o("Faster after the flat section, while it is water", why="Ice needs about half as much energy as water to warm each kg by 1 °C, so with the same heater the ice warms faster."),
+         o("The same rate before and after", why="Two lines with the same gradient lost marks in the exam: ice and water need different amounts of energy to warm each kg by 1 °C.")],
+        "Why?",
+        [o("Ice needs less energy than water to warm each kg by 1 °C.", True, sup="Faster before the flat section, while it is ice"),
+         o("Once melted, the particles are free to move, so they speed up more easily.", why="Being free to move doesn't make water warm faster: water needs about 4200 J per kg per °C, ice about 2100 J.", sup="Faster after the flat section, while it is water"),
+         o("The heater gives out more energy at the start than at the end.", why="The heater's power is constant, so it supplies energy at the same rate throughout.", sup="Faster before the flat section, while it is ice"),
+         o("Ice and water are the same substance, so they warm at the same rate.", why="Same substance, different state: ice and water need different amounts of energy per kg per °C.", sup="The same rate before and after")],
+        "Ice needs about 2100 J to warm 1 kg by 1 °C and water about 4200 J. With the same heater, the ice warms about twice as fast, so the line is steeper before the flat section.",
+        ["heating curve", "specific heat capacity", "change of state"], not_with=["S76-24"])
+
+# ---- S76 Spot the error practice ----
+spot("S76-61", "P5.9", 2, "A student describes what happens as a solid is heated and melts.",
+     ["As the solid melts, its temperature rises steadily.", "Energy is transferred to the particles.",
+      "The particles break free of their fixed positions.", "They stay close together but can now move past each other."], 0,
+     [o("As the solid melts, its temperature stays constant.", True),
+      o("As the solid melts, its temperature falls steadily.", why="It is being heated, so the temperature doesn't fall. While it melts it stays constant."),
+      o("Before the solid melts, its temperature stays constant.", why="Before it reaches its melting point, heating raises its temperature. The constant part is during melting."),
+      o("Before the solid melts, its temperature falls steadily.", why="It is being heated, so its temperature rises until it reaches the melting point, then stays constant while it melts.")],
+     "While a solid melts its temperature stays constant at the melting point: the energy breaks the particles free of their fixed positions instead of raising the temperature.",
+     ["melting", "temperature", "change of state"], practice=True)
+
+spot("S76-62", "P5.10", 2, "A student describes the particles in a solid, a liquid and a gas.",
+     ["Solid: the particles are close together in a regular pattern.", "Solid: the particles vibrate about fixed positions.",
+      "Liquid: the particles are close together, arranged randomly.", "Liquid: the particles vibrate about fixed positions.",
+      "Gas: the particles are far apart and move quickly in all directions."], 3,
+     [o("Liquid: the particles move around, sliding past each other.", True),
+      o("Liquid: the particles move quickly, far apart from each other.", why="That describes a gas. Liquid particles stay close together and slide past each other."),
+      o("Liquid: the particles stay still, sliding past each other.", why="Particles that slide past each other can't be still. Liquid particles move around."),
+      o("Liquid: the particles stay still, far apart from each other.", why="Liquid particles are never still, and they are close together. They move around, sliding past each other.")],
+     "Liquid particles are not fixed: they move around, sliding past each other. Vibrating about fixed positions is the motion in a solid.",
+     ["liquid", "particles"], practice=True)
+
+spot("S76-63", "P5.8", 2, "A student explains why the temperature of boiling water stays at 100 °C although the cooker is still on.",
+     ["The cooker transfers energy to the water.", "The energy stored in the water increases.",
+      "The energy makes the particles move faster.", "So the particles escape from the liquid as steam."], 2,
+     [o("The energy separates the particles from each other.", True),
+      o("The energy makes the particles move more slowly.", why="Supplying energy doesn't slow the particles. Their speed stays the same on average; the energy separates them."),
+      o("The energy makes the particles themselves expand.", why="Particles don't get bigger. The energy separates them from each other."),
+      o("The energy is all lost from the water to the air.", why="Then the energy stored in the water wouldn't increase, and the water wouldn't boil away. The energy separates the particles.")],
+     "At the boiling point the energy separates the particles into a gas. Their average kinetic energy doesn't increase, so the temperature stays at 100 °C.",
+     ["boiling", "change of state", "kinetic energy"], practice=True)
+
+spot("S76-64", "P5.11", 2, "A student describes the temperature-time graph for stearic acid as it cools from 90 °C to room temperature. Stearic acid melts at 69 °C.",
+     ["The temperature falls as the liquid cools.", "The graph is flat at 69 °C while the liquid freezes.",
+      "During the flat part, no energy is transferred to the surroundings.", "Once it is all solid, the temperature falls again."], 2,
+     [o("During the flat part, energy is still transferred to the surroundings.", True),
+      o("During the flat part, energy is transferred from the surroundings.", why="The stearic acid is hotter than the room, so energy flows out of it, not in."),
+      o("Before the flat part, no energy is transferred to the surroundings.", why="Energy leaves the whole time: that is why the liquid cools before the flat part."),
+      o("Before the flat part, energy is transferred from the surroundings.", why="The hot liquid loses energy to the room, so its temperature falls.")],
+     "While it freezes, the stearic acid keeps giving out energy to the cooler room. The temperature stays at 69 °C because the energy comes from the particles settling into fixed positions.",
+     ["cooling curve", "freezing", "change of state"], practice=True)
+
+
+# =====================================================================
+# S77 Specific heat capacity
+# =====================================================================
+
+_SHC = ["j/kg °c", "j/kg°c", "j/kg c", "j/kgc", "j/kg/°c", "j/kg/c", "j/(kg °c)", "j/(kg°c)", "j/(kg c)", "j/(kgc)", "j kg-1 °c-1", "j kg^-1 °c^-1",
+        "j kg⁻¹ °c⁻¹", "jkg-1°c-1", "j/kg k", "j/kgk", "j/kg/k", "j/(kg k)", "j kg-1 k-1", "j kg^-1 k^-1", "j kg⁻¹ k⁻¹", "j/kg deg c", "j/kg degc",
+        "j/kg °c ", "joules per kilogram per degree celsius", "joules per kilogram degree celsius", "joule per kilogram per degree celsius",
+        "joules per kg per °c", "joules per kg per degree celsius", "j per kg per °c", "j/kg per °c", "j / kg °c", "j / kg / °c", "j/kg x °c", "j/kg×°c"]
+
+# ---------------- P5.12 what specific heat capacity means ----------------
+mcq("S77-01", "P5.12", 1, "What is the specific heat capacity of a substance?",
+    [o("The energy needed to raise the temperature of 1 kg of it by 1 °C", True),
+     o("The energy it takes to heat an object made of it by one degree", why="That leaves out the mass. 'Specific' means per kilogram: it is the energy for 1 kg of the substance."),
+     o("How many degrees 1 kg of it warms up for each joule supplied", why="That is upside down: specific heat capacity is energy per kg per °C, so it is measured in J/kg °C."),
+     o("The energy needed to melt 1 kg of it at its melting point", why="That is about changing state. Specific heat capacity is about raising the temperature of 1 kg by 1 °C.")],
+    "Specific heat capacity is the energy needed to change the temperature of 1 kg of a substance by 1 °C. Exam definitions often lose a mark by leaving out the 'per kilogram' part.",
+    ["specific heat capacity"], not_with=["S77-02", "S77-03"])
+
+typed("S77-02", "P5.12", 1,
+      "Water has a specific heat capacity of 4200 J/kg °C. Complete the sentence. 4200 J of energy raises the temperature of ______ of water by 1 °C.",
+      "A mass, with its unit",
+      ["1 kg", "one kilogram", "1 kilogram", "a kilogram", "1kg", "one kg", "1 kilo", "1 kilograms", "1000 g", "1000 grams", "1 kg of water"],
+      ["1 g", "1 gram", "one gram", "4200 kg", "4200 g", "1 litre", "1 l", "1 ml", "4.2 kg", "100 g", "10 kg", "any amount", "1 kj", "1 °c"],
+      ["1 kg", "1 Kg", "one kilogram", "1 kilogram", "1kg", "a kilogram", "1000 g", "1 kilogramme", "1 kg of water"],
+      ["1 g", "1 gram", "4200 kg", "1 litre", "4.2 kg", "100 g", "any amount", "10 kg"],
+      "4200 J/kg °C means 4200 J raises the temperature of 1 kg of water by 1 °C. Specific heat capacity is always per kilogram.",
+      ["specific heat capacity", "kilogram"],
+      rw={"1 g": "The unit J/kg °C is per kilogram. 4200 J would raise 1 g of water by far more than 1 °C (by 1000 °C if it stayed liquid).",
+          "1 gram": "The unit J/kg °C is per kilogram, not per gram.",
+          "one gram": "The unit J/kg °C is per kilogram, not per gram.",
+          "4200 kg": "4200 is the energy in joules. The unit J/kg °C says the energy is for 1 kg.",
+          "4200 g": "4200 is the energy in joules. The unit J/kg °C says the energy is for 1 kg.",
+          "1 litre": "Specific heat capacity is per unit mass. 1 litre of water has a mass of about 1 kg, but give the mass: 1 kg.",
+          "1 l": "Specific heat capacity is per unit mass. Give the mass: 1 kg.",
+          "1 ml": "Specific heat capacity is per unit mass, and the unit J/kg °C says per kilogram: 1 kg.",
+          "4.2 kg": "The unit J/kg °C means the 4200 J is for 1 kg of water.",
+          "100 g": "The unit J/kg °C means the 4200 J is for 1 kg of water.",
+          "10 kg": "The unit J/kg °C means the 4200 J is for 1 kg of water.",
+          "any amount": "The energy depends on the mass. Specific heat capacity is per kilogram: 1 kg.",
+          "1 kj": "The blank needs a mass. The unit J/kg °C says per kilogram: 1 kg.",
+          "1 °c": "The blank needs a mass. The unit J/kg °C says per kilogram: 1 kg."},
+      soundalike=False, not_with=["S77-01", "S77-03"])
+
+mcq("S77-03", "P5.12", 1, "What is the unit of specific heat capacity?",
+    [o("J/kg °C", True),
+     o("J/°C", why="That leaves out the mass. Specific heat capacity is energy per kilogram per °C."),
+     o("J °C/kg", why="The °C should be dividing, not multiplying: it is energy per kilogram per degree Celsius."),
+     o("J kg/°C", why="The kg should be dividing, not multiplying: it is energy per kilogram per degree Celsius.")],
+    "Specific heat capacity = energy ÷ (mass × temperature change), so its unit is J/kg °C: joules per kilogram per degree Celsius.",
+    ["specific heat capacity", "J/kg °C"], not_with=["S77-01", "S77-02", "S77-15"])
+
+twotier("S77-04", "P5.12", 3,
+        "A storage heater holds a block that is heated at night and gives out energy to the room during the day. The designer can use equal masses of three materials: brick (840 J/kg °C), iron (450 J/kg °C) or copper (385 J/kg °C).",
+        "Which material stores the most energy for the same temperature rise?",
+        [o("Brick", True),
+         o("Copper", why="Copper has the lowest specific heat capacity, so each kilogram stores the least energy for each °C."),
+         o("Iron", why="Iron stores more than copper, but brick needs 840 J per kg per °C against iron's 450 J, so brick stores more.")],
+        "Why?",
+        [o("Each kg stores the most energy for each °C its temperature rises.", True, sup="Brick"),
+         o("It gives its energy out to the room fastest, so it warms the room quickly.", why="Giving energy out quickly would empty the heater early in the day. The aim is to store as much energy as possible.", sup="Copper"),
+         o("It needs the least energy to warm it up, so it is cheapest to run.", why="Needing the least energy per °C means it stores the least. The heater should store as much as possible.", sup="Copper"),
+         o("It has a middle value, so it heats up and cools down at a steady rate.", why="A middle value stores less than the highest. The most energy is stored by the highest specific heat capacity.", sup="Iron")],
+        "For the same mass and temperature rise, energy stored = m × c × ΔT is largest for the largest c. Brick, at 840 J/kg °C, stores more than twice as much as copper and releases it slowly through the day.",
+        ["specific heat capacity", "energy store"], not_with=["S77-10"])
+
+# ---------------- P5.13 ΔQ = m × c × ΔT ----------------
+v = []
+for b, th, m, mu, c, T1, T2 in [
+        (0, "water in a kettle", 1.5, "kg", 4200, None, 80), (0, "aluminium block", 2, "kg", 900, None, 15), (0, "copper block", 0.4, "kg", 385, None, 50),
+        (0, "iron pan", 3, "kg", 450, None, 12), (0, "brick", 2.5, "kg", 840, None, 30), (0, "cooking oil in a pan", 0.8, "kg", 2000, None, 150),
+        (1, "water in a mug", 250, "g", 4200, None, 60), (1, "aluminium block", 750, "g", 900, None, 40), (1, "copper pipe", 400, "g", 385, None, 25),
+        (1, "cooking oil in a pan", 150, "g", 2000, None, 70), (1, "brass weight", 200, "g", 380, None, 50), (1, "water in a beaker", 600, "g", 4200, None, 35),
+        (2, "water in a beaker", 250, "g", 4200, 20, 80), (2, "aluminium pan", 600, "g", 900, 20, 180), (2, "copper block", 200, "g", 385, 15, 95),
+        (2, "iron nail", 50, "g", 450, 20, 820), (2, "water in a mug", 400, "g", 4200, 12, 37), (2, "cooking oil in a pan", 500, "g", 2000, 25, 185)]:
+    kg = m / 1000 if mu == "g" else m
+    dT = T2 - T1 if T1 is not None else T2
+    if th.startswith(("water", "cooking")):
+        who = "%s %s of %s" % (_n(m), mu, th)
+    else:
+        who = "%s %s of mass %s %s" % ("an" if th[0] in "aeiou" else "a", th, _n(m), mu)
+    if T1 is None:
+        lead = "The temperature of %s rises by %s °C." % (who, _n(T2))
+    elif th.startswith(("water", "cooking")):
+        lead = "A student heats %s from %s °C to %s °C." % (who, T1, T2)
+    else:
+        lead = "%s is heated from %s °C to %s °C." % (who[0].upper() + who[1:], T1, T2)
+    sub = th.split(" in ")[0]
+    v.append({"_b": b, "lead": lead, "sub": sub, "c": c, "m": m, "kg": kg, "T1": T1 or 0, "T2": T2, "dT": dT, "answer": _sf3(r6(kg * c * dT))})
+numeric("S77-05", "P5.13", 1, "{lead} The specific heat capacity of the {sub} is {c} J/kg °C. How much energy is transferred to the {sub}?", "J", v,
+        "Change in thermal energy = mass × specific heat capacity × change in temperature: ΔQ = m × c × ΔT, with m in kg.",
+        ["specific heat capacity", "change in thermal energy"], wrong_from=["m*c/dT", "kg*c", "c*dT"])
+_split_by("S77-05", notes=("mass in kg, temperature rise given", "mass in g", "mass in g, start and end temperatures given"))
+_item("S77-05b").update(feedback="ΔQ = m × c × ΔT with the mass in kg: divide grams by 1000 first.")
+_item("S77-05b")["tests"]["wrong_from"] = ["m*c*dT", "kg*c", "m*c/dT"]
+_item("S77-05c").update(feedback="ΔQ = m × c × ΔT. Mass in kg (g ÷ 1000), and ΔT is the change: final temperature − starting temperature.")
+_item("S77-05c")["tests"]["wrong_from"] = ["m*c*dT", "kg*c*T2", "kg*c*T1", "kg*c*(T1+T2)", "m*c*T2"]
+
+v = []
+for b, th, m, mu, c, Q, Qu, T1 in [
+        (0, "water", 2, "kg", 4200, 168000, "J", None), (0, "an aluminium block", 0.5, "kg", 900, 9000, "J", None), (0, "an iron block", 4, "kg", 450, 54000, "J", None),
+        (0, "some cooking oil", 0.3, "kg", 2000, 27000, "J", None), (0, "a brick", 1.5, "kg", 840, 37800, "J", None), (0, "a copper block", 1.2, "kg", 385, 23100, "J", None),
+        (1, "water", 0.25, "kg", 4200, 21, "kJ", None), (1, "water", 1.5, "kg", 4200, 315, "kJ", None), (1, "an aluminium block", 2, "kg", 900, 45, "kJ", None),
+        (1, "an iron block", 0.6, "kg", 450, 8.1, "kJ", None), (1, "some cooking oil", 0.4, "kg", 2000, 64, "kJ", None), (1, "a copper block", 0.2, "kg", 385, 3.08, "kJ", None),
+        (2, "water", 0.5, "kg", 4200, 63, "kJ", 15), (2, "water", 0.2, "kg", 4200, 42, "kJ", 22), (2, "an aluminium block", 0.4, "kg", 900, 18, "kJ", 20),
+        (2, "an iron block", 0.25, "kg", 450, 4.5, "kJ", 18), (2, "some cooking oil", 0.3, "kg", 2000, 48, "kJ", 25), (2, "a brass block", 0.5, "kg", 380, 9.5, "kJ", 16)]:
+    Qj = Q * (1000 if Qu == "kJ" else 1)
+    dT = r6(Qj / (m * c))
+    liq = th in ("water", "some cooking oil")
+    at = "" if T1 is None else " at %s °C" % T1
+    if liq:
+        intro = "A beaker holds %s kg of %s%s. The %s is given" % (_n(m), th.replace("some ", ""), at, th.replace("some ", "").replace("cooking ", ""))
+    else:
+        intro = "%s of mass %s kg%s is given" % (th[0].upper() + th[1:], _n(m), "" if T1 is None else ", at %s °C," % T1)
+    q = "By how much does its temperature rise?" if T1 is None else "What is its final temperature?"
+    st = "%s %s %s of energy. %s specific heat capacity is %s J/kg °C. %s" % (intro, _n(Q), Qu, "Its" if not liq else "The " + th.replace("some ", "") + "'s", c, q)
+    v.append({"_b": b, "st": st, "m": m, "c": c, "Q": Q, "Qj": Qj, "dT": dT, "T1": T1 or 0, "answer": _sf3(r6(dT + (T1 or 0)))})
+numeric("S77-06", "P5.13", 2, "{st}", "°C", v,
+        "ΔQ = m × c × ΔT, so ΔT = ΔQ ÷ (m × c), with the energy in J.",
+        ["specific heat capacity", "temperature change", "rearranging"], wrong_from=["Q*m*c", "Q*m/c", "m*c/Q", "Q/c"])
+_split_by("S77-06", notes=("energy in J", "energy in kJ", "energy in kJ, find the final temperature"), levels=(1, 2, 3))
+_item("S77-06b").update(feedback="ΔT = ΔQ ÷ (m × c), with the energy in J: kJ × 1000.")
+_item("S77-06b")["tests"]["wrong_from"] = ["Q/(m*c)", "Qj*m*c", "Qj*m/c", "Qj/c"]
+_item("S77-06c").update(feedback="ΔT = ΔQ ÷ (m × c), with the energy in J (kJ × 1000). That is the rise: add it to the starting temperature to get the final temperature.")
+_item("S77-06c")["tests"]["wrong_from"] = ["dT", "T1-dT", "Q/(m*c)+T1", "Q/(m*c)", "Qj/c+T1"]
+
+v = []
+for b, desc, Qj, m, dT, extra in [
+        (0, "A metal block of mass 2 kg is given 36 000 J of energy. Its temperature rises by 20 °C.", 36000, 2, 20, {}),
+        (0, "A metal block of mass 0.5 kg is given 9000 J of energy. Its temperature rises by 40 °C.", 9000, 0.5, 40, {}),
+        (0, "A liquid of mass 1.2 kg is given 30 240 J of energy. Its temperature rises by 6 °C.", 30240, 1.2, 6, {}),
+        (0, "A block of mass 4 kg is given 67 200 J of energy. Its temperature rises by 20 °C.", 67200, 4, 20, {}),
+        (0, "A metal block of mass 0.25 kg is given 2500 J of energy. Its temperature rises by 25 °C.", 2500, 0.25, 25, {}),
+        (0, "A liquid of mass 0.6 kg is given 25 200 J of energy. Its temperature rises by 20 °C.", 25200, 0.6, 20, {}),
+        (1, "A metal block of mass 800 g is given 14 400 J of energy. Its temperature rises by 40 °C.", 14400, 0.8, 40, {"mg": 800}),
+        (1, "A liquid of mass 250 g is given 42 000 J of energy. Its temperature rises by 40 °C.", 42000, 0.25, 40, {"mg": 250}),
+        (1, "A metal block of mass 200 g is given 2400 J of energy. Its temperature rises by 30 °C.", 2400, 0.2, 30, {"mg": 200}),
+        (1, "A block of mass 1.5 kg is given 54 kJ of energy. Its temperature rises by 40 °C.", 54000, 1.5, 40, {"mg": 1.5}),
+        (1, "A liquid of mass 0.6 kg is given 25.2 kJ of energy. Its temperature rises by 20 °C.", 25200, 0.6, 20, {"mg": 0.6}),
+        (1, "A metal block of mass 0.5 kg is given 19.5 kJ of energy. Its temperature rises by 30 °C.", 19500, 0.5, 30, {"mg": 0.5})]:
+    v.append(dict({"_b": b, "desc": desc, "Q": Qj, "m": m, "dT": dT, "P": 0, "tmin": 0, "T1": 0, "T2": dT, "mg": m, "answer": _sf3(r6(Qj / (m * dT)))}, **extra))
+for desc, m, P, tmin, T1, T2 in [
+        ("An aluminium block of mass 1 kg is heated by a 50 W heater for 9 minutes. Its temperature rises from 18 °C to 48 °C.", 1, 50, 9, 18, 48),
+        ("A beaker holds 0.5 kg of water. A 100 W heater heats it for 7 minutes. Its temperature rises from 15 °C to 35 °C.", 0.5, 100, 7, 15, 35),
+        ("An iron block of mass 1 kg is heated by a 36 W heater for 5 minutes. Its temperature rises from 21 °C to 45 °C.", 1, 36, 5, 21, 45),
+        ("A metal block of mass 2 kg is heated by a 40 W heater for 5 minutes. Its temperature rises from 19 °C to 34 °C.", 2, 40, 5, 19, 34),
+        ("A beaker holds 0.8 kg of cooking oil. An 80 W heater heats it for 10 minutes. Its temperature rises from 20 °C to 50 °C.", 0.8, 80, 10, 20, 50),
+        ("A brick of mass 1.2 kg is heated by a 60 W heater for 7 minutes. Its temperature rises from 17 °C to 42 °C.", 1.2, 60, 7, 17, 42)]:
+    Qj = P * tmin * 60
+    v.append({"_b": 2, "desc": desc, "Q": Qj, "m": m, "dT": T2 - T1, "P": P, "tmin": tmin, "T1": T1, "T2": T2, "mg": m, "answer": _sf3(r6(Qj / (m * (T2 - T1))))})
+numeric("S77-07", "P5.13", 2, "{desc} Calculate its specific heat capacity.", "J/kg °C", v,
+        "ΔQ = m × c × ΔT, so c = ΔQ ÷ (m × ΔT).",
+        ["specific heat capacity", "rearranging"], wrong_from=["Q*m*dT", "Q*dT/m", "m*dT/Q", "Q/dT"])
+_split_by("S77-07", notes=("joules, kg and the temperature rise given", "one unit to convert (g or kJ)", "energy from a heater's power and time, start and end temperatures"),
+          levels=(1, 2, 3))
+_item("S77-07b").update(feedback="c = ΔQ ÷ (m × ΔT), with energy in J (kJ × 1000) and mass in kg (g ÷ 1000).")
+_item("S77-07b")["tests"]["wrong_from"] = ["Q/(mg*dT)", "Q/1000/(m*dT)", "Q*m*dT", "Q/dT"]
+_item("S77-07c").update(feedback="Energy supplied = power × time, with the time in seconds (minutes × 60). Temperature rise = final − start. Then c = ΔQ ÷ (m × ΔT).")
+_item("S77-07c")["tests"]["wrong_from"] = ["P*tmin/(m*dT)", "P/(m*dT)", "Q/(m*T2)", "Q/(m*(T1+T2))", "P*tmin*60*m*dT"]
+
+v = []
+for th, Q, Qs, c, dT in [("water", 126000, "126 000 J", 4200, 15), ("an aluminium block", 72000, "72 000 J", 900, 40), ("an iron block", 27000, "27 000 J", 450, 20),
+                         ("some cooking oil", 96000, "96 000 J", 2000, 32), ("a brick", 50400, "50 400 J", 840, 30), ("water", 50400, "50 400 J", 4200, 8)]:
+    v.append({"st": "%s is given %s of energy. Its temperature rises by %s °C. Its specific heat capacity is %s J/kg °C. What is its mass?" % (th[0].upper() + th[1:], Qs, dT, c),
+              "Q": Q, "c": c, "dT": dT, "answer": _sf3(r6(Q / (c * dT)))})
+numeric("S77-08", "P5.13", 2, "{st}", "kg", v,
+        "ΔQ = m × c × ΔT, so m = ΔQ ÷ (c × ΔT).",
+        ["specific heat capacity", "mass", "rearranging"], wrong_from=["Q*c*dT", "Q/c", "c*dT/Q", "Q*dT/c"])
+
+v = []
+for th, m, c, T1, T2 in [("An iron pan of mass %s kg", 2, 450, 180, 30), ("A mug holds %s kg of tea. The tea", 0.3, 4200, 80, 30), ("A hot brick of mass %s kg", 2, 840, 90, 40),
+                         ("A bath holds %s kg of water. The water", 150, 4200, 41, 35), ("An aluminium tray of mass %s kg", 0.5, 900, 220, 20),
+                         ("A pan holds %s kg of cooking oil. The oil", 1.5, 2000, 170, 20)]:
+    Qj = m * c * (T1 - T2)
+    v.append({"st": "%s cools from %s °C to %s °C. Its specific heat capacity is %s J/kg °C. How much energy does it transfer to the surroundings?" % (th % _n(m), T1, T2, c),
+              "m": m, "c": c, "T1": T1, "T2": T2, "Qj": Qj, "answer": _sf3(r6(Qj / 1000))})
+numeric("S77-09", "P5.13", 2, "{st}", "kJ", v,
+        "ΔQ = m × c × ΔT, where ΔT is the fall in temperature ({T1} − {T2} °C). The answer comes out in J: divide by 1000 for kJ.",
+        ["specific heat capacity", "change in thermal energy"], wrong_from=["Qj", "m*c*T2/1000", "m*c*T1/1000", "m*c*(T1+T2)/1000"])
+
+mcq("S77-10", "P5.13", 2,
+    "Blocks of {n1}, {n2}, {n3} and {n4} each have a mass of 1 kg. Each is given 9000 J of energy. Specific heat capacities in J/kg °C: {n1} {c1}, {n2} {c2}, {n3} {c3}, {n4} {c4}. Which block has the {q} temperature rise?",
+    [o("{k}", True), o("{a}", why="{wa}"), o("{b}", why="{wb}"), o("{d}", why="{wd}")],
+    "ΔT = ΔQ ÷ (m × c). With the same energy and mass, the lower the specific heat capacity, the larger the temperature rise.",
+    ["specific heat capacity", "temperature change"],
+    variants=[{"n1": "glass", "n2": "iron", "n3": "copper", "n4": "lead", "c1": 840, "c2": 450, "c3": 385, "c4": 130, "q": "largest",
+               "k": "Lead", "a": "Glass", "b": "Iron", "d": "Copper",
+               "wa": "Glass has the highest specific heat capacity, so it needs the most energy per °C: its rise is the smallest (about 11 °C).",
+               "wb": "Iron rises by 9000 ÷ 450 = 20 °C. Lead has the lowest specific heat capacity, so it rises the most (about 69 °C).",
+               "wd": "Copper rises by 9000 ÷ 385 ≈ 23 °C. Lead has the lowest specific heat capacity, so it rises the most."},
+              {"n1": "glass", "n2": "iron", "n3": "copper", "n4": "lead", "c1": 840, "c2": 450, "c3": 385, "c4": 130, "q": "smallest",
+               "k": "Glass", "a": "Lead", "b": "Iron", "d": "Copper",
+               "wa": "Lead has the lowest specific heat capacity, so it gets the largest rise. The highest specific heat capacity, glass, gets the smallest.",
+               "wb": "Iron rises by 9000 ÷ 450 = 20 °C. Glass rises by only 9000 ÷ 840 ≈ 11 °C.",
+               "wd": "Copper rises by 9000 ÷ 385 ≈ 23 °C. Glass rises by only about 11 °C."}],
+    not_with=["S77-04"])
+
+_CH = ["It doubles", "It halves", "It stays the same"]
+cols("S77-11", "P5.13", 2, "Some water is heated. How does the energy needed change in each case? Choose one answer in each column.",
+     [("Twice the mass, same temperature rise", [o(_CH[0], True),
+          o(_CH[1], why="ΔQ = m × c × ΔT: twice the mass needs twice the energy."),
+          o(_CH[2], why="Each kilogram needs its own energy, so twice the mass needs twice the energy.")]),
+      ("Same mass, half the temperature rise", [o(_CH[1], True),
+          o(_CH[0], why="A smaller temperature rise needs less energy: half the rise, half the energy."),
+          o(_CH[2], why="ΔQ = m × c × ΔT, so halving ΔT halves the energy needed.")]),
+      ("Twice the mass, half the temperature rise", [o(_CH[2], True),
+          o(_CH[0], why="The mass doubles but the rise halves: 2 × ½ = 1, so the energy is the same."),
+          o(_CH[1], why="The mass doubles but the rise halves: 2 × ½ = 1, so the energy is the same.")])],
+     "ΔQ = m × c × ΔT, so the energy needed is proportional to the mass and to the temperature rise. Doubling one and halving the other leaves it the same.",
+     ["specific heat capacity", "change in thermal energy"])
+
+spot("S77-12", "P5.13", 2, "A kettle gives 189 kJ of energy to 1.5 kg of water. Specific heat capacity of water = 4200 J/kg °C. A student calculates the temperature rise.",
+     ["ΔT = ΔQ ÷ (m × c)", "= 189 ÷ (1.5 × 4200)", "= 0.03 °C"], 1,
+     [o("= 189 000 ÷ (1.5 × 4200)", True),
+      o("= 189 000 ÷ (1500 × 4200)", why="The kJ is now in J, but 1.5 kg is already in kg: don't change it to grams."),
+      o("= 18 900 ÷ (1.5 × 4200)", why="1 kJ = 1000 J, so 189 kJ = 189 000 J, not 18 900 J."),
+      o("= 18 900 ÷ (1500 × 4200)", why="Two slips: 189 kJ = 189 000 J, and 1.5 kg is already in kg.")],
+     "Energy must be in J: 189 kJ = 189 000 J. ΔT = 189 000 ÷ (1.5 × 4200) = 30 °C. A rise of 0.03 °C from a kettle should look wrong. Not converting kJ to J is a common exam slip.",
+     ["specific heat capacity", "unit conversion"], carried=[2], not_with=["S77-06"])
+
+spot("S77-13", "P5.13", 2, "A copper block of mass 500 g is heated from 20 °C to 60 °C. Specific heat capacity of copper = 385 J/kg °C. A student calculates the energy transferred.",
+     ["ΔT = 60 − 20", "= 40 °C", "ΔQ = m × c × ΔT", "= 500 × 385 × 40", "= 7 700 000 J"], 3,
+     [o("= 0.5 × 385 × 40", True),
+      o("= 0.5 × 385 × 60", why="The mass is now in kg, but ΔT is the change in temperature, 40 °C, not the final temperature."),
+      o("= 5 × 385 × 40", why="500 g ÷ 1000 = 0.5 kg, not 5 kg."),
+      o("= 5 × 385 × 60", why="Two slips: 500 g = 0.5 kg, and ΔT is the change, 40 °C.")],
+     "Mass must be in kg: 500 g = 0.5 kg. ΔQ = 0.5 × 385 × 40 = 7700 J. Forgetting to change g to kg makes the answer 1000 times too big.",
+     ["specific heat capacity", "unit conversion"], carried=[4], not_with=["S77-05"])
+
+spot("S77-14", "P5.13", 2, "0.4 kg of water is heated from 15 °C to 65 °C. Specific heat capacity of water = 4200 J/kg °C. A student calculates the energy transferred.",
+     ["ΔT = 65 °C", "ΔQ = m × c × ΔT", "= 0.4 × 4200 × 65", "= 109 200 J"], 0,
+     [o("ΔT = 50 °C", True),
+      o("ΔT = 80 °C", why="That adds the temperatures. ΔT is the change: final − start = 65 − 15 = 50 °C."),
+      o("ΔT = 15 °C", why="15 °C is the starting temperature. The change is 65 − 15 = 50 °C."),
+      o("ΔT = 338 °C", why="That is 65 °C changed to kelvin, and still the final temperature. ΔT is the change, 65 − 15 = 50 °C, with no kelvin needed.")],
+     "ΔT is the change in temperature: 65 − 15 = 50 °C. ΔQ = 0.4 × 4200 × 50 = 84 000 J. Using the final temperature instead of the change is a common exam mistake.",
+     ["specific heat capacity", "temperature change"], carried=[2, 3], not_with=["S77-05"])
+
+v = []
+for th, Q, Qs, m, dT in [("A metal block", 13500, "13 500 J", 1.5, 10), ("A liquid", 33600, "33 600 J", 0.8, 20), ("A metal cylinder", 7800, "7800 J", 0.5, 40),
+                         ("A stone", 25200, "25 200 J", 2, 15), ("A metal block", 4500, "4500 J", 0.25, 40), ("A liquid", 48000, "48 000 J", 0.6, 40)]:
+    v.append({"st": "%s of mass %s kg is given %s of energy. Its temperature rises by %s °C. Calculate its specific heat capacity. Give the unit." % (th, _n(m), Qs, dT),
+              "Q": Q, "m": m, "dT": dT, "answer": _sf3(r6(Q / (m * dT)))})
+numeric("S77-15", "P5.13", 2, "{st}", {"ask": True, "accept": _SHC}, v,
+        "c = ΔQ ÷ (m × ΔT). The unit follows from the calculation: J ÷ (kg × °C) = J/kg °C.",
+        ["specific heat capacity", "J/kg °C"], wrong_from=["Q*m*dT", "Q/m", "Q/dT", "Q*dT/m"], not_with=["S77-03"])
+
+mcq("S77-16", "P5.13", 2, "Some water is heated. Which needs the most energy?",
+    [o("Warming 1 kg of water by 30 °C", True),
+     o("Warming 2 kg of water by 10 °C", why="Twice the mass but a third of the rise: 2 × 10 = 20 kg °C, less than 1 × 30 = 30 kg °C."),
+     o("Warming 0.5 kg of water by 50 °C", why="0.5 × 50 = 25 kg °C, less than 1 × 30 = 30 kg °C. The energy depends on mass × temperature rise."),
+     o("Warming 4 kg of water by 5 °C", why="The largest mass, but a small rise: 4 × 5 = 20 kg °C, less than 1 × 30 = 30 kg °C.")],
+    "For the same substance, ΔQ = m × c × ΔT depends on mass × temperature rise. 1 × 30 = 30 is the largest, so it needs the most energy (126 000 J).",
+    ["specific heat capacity", "change in thermal energy"], not_with=["S77-11"])
+
+# ---------------- P5.14 practical: measuring specific heat capacity ----------------
+multi("S77-17", "P5.14", 2, "A student heats an aluminium block with an electric heater to find its specific heat capacity. Which measurements must the student make? Choose all that apply.",
+      [o("The mass of the block", True),
+       o("The energy supplied by the heater", True),
+       o("The temperature of the block at the start and at the end", True),
+       o("The weight of the block in newtons", why="The equation uses mass in kg, measured on a balance. Using weight instead of mass is a common exam slip."),
+       o("The volume of the block", why="The volume isn't in ΔQ = m × c × ΔT. Measure the mass on a balance."),
+       o("The power of the heater only", why="Power on its own isn't energy. Energy = power × time, so the time is needed too, or a joulemeter reading.")],
+      "c = ΔQ ÷ (m × ΔT): measure the mass (balance), the energy supplied (joulemeter, or power × time) and the start and end temperatures (thermometer).",
+      ["specific heat capacity", "practical"], not_with=["S77-20", "S77-22"])
+
+twotier("S77-18", "P5.14", 3,
+        "A student measures the specific heat capacity of an aluminium block. The block is not insulated. Some energy from the heater warms the surrounding air.",
+        "How does the student's value compare with the true value?",
+        [o("Higher than the true value", True),
+         o("Lower than the true value", why="The energy supplied is counted in full, but less of it warms the block, so ΔT is smaller. Dividing by a smaller ΔT gives a bigger c."),
+         o("The same as the true value", why="Energy lost to the air still counts in the energy supplied, but doesn't warm the block. That changes the result.")],
+        "Why?",
+        [o("Some energy never reaches the block, so ΔT is too small.", True, sup="Higher than the true value"),
+         o("The joulemeter reads less energy than the heater really supplies.", why="The joulemeter measures the energy supplied correctly. Some of that energy then warms the air instead of the block.", sup="Lower than the true value"),
+         o("The air around the block adds extra energy to it as it warms.", why="The block is warmer than the air, so energy flows out of the block, not in.", sup="Lower than the true value"),
+         o("Energy lost and energy supplied cancel out in the calculation.", why="Nothing cancels: the energy lost is counted in ΔQ but doesn't warm the block, so ΔT is too small.", sup="The same as the true value")],
+        "c = ΔQ ÷ (m × ΔT). Energy lost to the surroundings is counted in ΔQ but doesn't warm the block, so ΔT is too small and the calculated c is too big. Insulating the block reduces this.",
+        ["specific heat capacity", "practical", "energy loss"], not_with=["S77-19"])
+
+mcq("S77-19", "P5.14", 2, "A student measures the specific heat capacity of some water in a beaker. Which change would make the result more accurate?",
+    [o("Wrapping the beaker in insulation and adding a lid", True),
+     o("Repeating the experiment and taking a mean", why="Repeats make random errors smaller, but they don't stop energy escaping, which makes every result too high. Insulation fixes that."),
+     o("Using a heater with a much higher power", why="A higher power doesn't stop the losses. The water could even boil, which spoils the measurement."),
+     o("Reading the thermometer as soon as the heater is switched off", why="The temperature can keep rising after switching off as energy spreads from the heater. Wait for the highest reading.")],
+    "Most of the error comes from energy lost to the surroundings. Insulation and a lid reduce it, so the result is closer to the true value. Repeating and averaging doesn't remove this error.",
+    ["specific heat capacity", "practical", "insulation"], not_with=["S77-18", "S77-23"])
+
+typed("S77-20", "P5.14", 1, "A student heats a metal block with an electric heater. Which meter, connected to the heater, reads the energy supplied in joules directly?", "One word",
+      ["joulemeter", "joule meter", "joulemeters", "a joulemeter", "energy meter", "joule-meter"],
+      ["voltmeter", "ammeter", "thermometer", "meter", "power meter", "wattmeter", "balance", "stopwatch", "multimeter", "newton meter", "ohmmeter",
+       "voltmeter and ammeter", "electricity meter", "kilowatt meter"],
+      ["joulemeter", "Joulemeter", "joule meter", "a joule meter", "joulmeter", "joulemetre", "jowlemeter", "energy meter"],
+      ["voltmeter", "ammeter", "thermometer", "meter", "power meter", "balance", "multimeter", "newton meter", "wattmeter"],
+      "A joulemeter reads the energy supplied in joules. Without one, measure the power (or voltage and current) and the time, then energy = power × time.",
+      ["joulemeter", "practical"],
+      rw={"voltmeter": "A voltmeter reads the voltage. You'd also need the current and the time to work out the energy. A joulemeter reads it directly.",
+          "ammeter": "An ammeter reads the current. You'd also need the voltage and the time to work out the energy. A joulemeter reads it directly.",
+          "voltmeter and ammeter": "With a stopwatch too, those let you calculate the energy. The meter that reads it directly is a joulemeter.",
+          "thermometer": "A thermometer measures the temperature. The energy supplied is read on a joulemeter.",
+          "meter": "Name the meter: 'meter' alone doesn't earn the mark. It is a joulemeter.",
+          "power meter": "A power meter reads the power in watts; you'd still need the time. A joulemeter reads the energy directly.",
+          "wattmeter": "A wattmeter reads the power in watts; you'd still need the time. A joulemeter reads the energy directly.",
+          "kilowatt meter": "That reads power. A joulemeter reads the energy in joules directly.",
+          "electricity meter": "A home electricity meter reads in kWh. In the lab, a joulemeter reads the energy in joules.",
+          "balance": "A balance measures the mass of the block. The energy supplied is read on a joulemeter.",
+          "stopwatch": "A stopwatch gives the time; you'd still need the power. A joulemeter reads the energy directly.",
+          "multimeter": "A multimeter reads voltage, current or resistance, not energy. A joulemeter reads the energy directly.",
+          "newton meter": "A newton meter measures force. The energy supplied is read on a joulemeter.",
+          "ohmmeter": "An ohmmeter measures resistance. The energy supplied is read on a joulemeter."},
+      not_with=["S77-17", "S77-22"])
+
+v = []
+for th, m, P, T1, T2, ts in [("An aluminium block", 1, 45, 20, 50, 600), ("A beaker of water", 0.5, 70, 20, 40, 600), ("An iron block", 1, 30, 20, 60, 600),
+                             ("A brick", 1, 42, 15, 45, 600), ("A beaker of cooking oil", 0.5, 50, 20, 50, 600), ("An aluminium block", 2, 90, 18, 48, 600)]:
+    v.append({"th": th, "m": _n(m), "mk": m, "P": P, "T1": T1, "T2": T2, "t": ts, "answer": _sf3(r6(P * ts / (m * (T2 - T1))))})
+numeric("S77-21", "P5.14", 3, "{th} of mass {m} kg is heated by a {P} W heater. The graph shows its temperature against time. Use the graph to calculate its specific heat capacity.",
+        "J/kg °C", v,
+        "Energy supplied = power × time = {P} × {t} J. Temperature rise from the graph = {T2} − {T1} °C. c = ΔQ ÷ (m × ΔT).",
+        ["specific heat capacity", "practical", "temperature-time graph"], wrong_from=["P/(mk*(T2-T1))", "P*t/(mk*T2)", "P*t/(T2-T1)", "P*t*mk*(T2-T1)"],
+        graph=dict(kind="line", xlabel="time in s", ylabel="temperature in °C", xmax=600, ymax=70, xstep=100, ystep=10,
+                   lines=[dict(pts=[[0, "{T1}"], [600, "{T2}"]])]))
+
+spot("S77-22", "P5.14", 3, "A 40 W heater warms a 1.0 kg metal block for 5 minutes. Its temperature rises from 20 °C to 50 °C. A student calculates its specific heat capacity.",
+     ["ΔT = 50 − 20", "= 30 °C", "ΔQ = 40 J", "c = ΔQ ÷ (m × ΔT)", "= 40 ÷ (1.0 × 30)", "= 1.3 J/kg °C"], 2,
+     [o("ΔQ = 40 × 300 = 12 000 J", True),
+      o("ΔQ = 40 × 5 = 200 J", why="Energy = power × time, but the time must be in seconds: 5 minutes = 300 s."),
+      o("ΔQ = 40 ÷ 300 = 0.13 J", why="Energy = power × time, not power ÷ time."),
+      o("ΔQ = 40 ÷ 5 = 8 J", why="Two slips: energy = power × time (not ÷), and the time must be in seconds, 300 s.")],
+     "A 40 W heater supplies 40 J every second. In 5 minutes (300 s) it supplies 40 × 300 = 12 000 J. c = 12 000 ÷ (1.0 × 30) = 400 J/kg °C. Using the power without the time is a common exam slip.",
+     ["specific heat capacity", "practical", "power"], carried=[4, 5], not_with=["S77-17", "S77-20"])
+
+mcq("S77-23", "P5.14", 2, "A student heats a metal block and then switches the heater off. Why should the student keep watching the thermometer before recording the final temperature?",
+    [o("The temperature keeps rising for a while as energy spreads from the heater.", True),
+     o("The temperature falls at once, so the first reading after switching off is too low.", why="The block doesn't cool straight away: energy is still spreading from the hot heater into it, so the reading rises."),
+     o("The thermometer needs time to cool down before it can be read correctly.", why="The thermometer is in the block and reads its temperature. Wait for the highest reading, because the block is still warming."),
+     o("The block must reach room temperature again before it can be measured.", why="Then the temperature rise would be zero. Record the highest temperature, reached after the heater is switched off.")],
+    "When the heater is switched off it is still hotter than the block, so energy keeps flowing in and the temperature keeps rising for a while. Record the highest temperature reached.",
+    ["specific heat capacity", "practical"], not_with=["S77-19"])
+
+typed("S77-24", "P5.14", 2,
+      "In a specific heat capacity experiment, a student puts the metal block on a mat of thick insulating material and wraps it in insulation. Why?",
+      "A short phrase",
+      ["to reduce energy losses", "to stop energy escaping", "to reduce energy lost to the surroundings", "to stop heat loss", "to reduce heat loss",
+       "so less energy is wasted", "to keep the energy in the block", "so less energy is lost to the air", "to reduce thermal energy loss",
+       "so the energy goes into the block", "to stop energy transferring to the surroundings", "to keep the heat in"],
+      ["to keep it safe", "safety", "to stop it moving", "to make it hotter faster", "to keep the temperature constant", "to make it accurate",
+       "to make it a fair test", "to stop it cooling", "to protect the table", "to stop the heater breaking", "to make it reliable", "so it doesnt burn"],
+      ["to reduce energy losses", "to stop energy escaping to the surroundings", "so less energy is lost", "to reduce heat loss", "so less thermal energy is transferred to the air",
+       "less energy wasted to the surroundings", "to stop heat escaping", "so the energy stays in the block", "to minimise energy loss", "reduce energy lost to the bench"],
+      ["to keep it safe", "safety", "to keep the temperature constant", "to make it accurate", "fair test", "to protect the table", "to make it reliable"],
+      "Insulation reduces the energy transferred from the block to the surroundings, so more of the energy supplied raises the block's temperature and the value of c is more accurate.",
+      ["specific heat capacity", "practical", "insulation"],
+      rw={"to keep it safe": "Safety isn't the reason here. Say what the insulation does to energy: it reduces losses to the surroundings.",
+          "safety": "Safety isn't the reason here. Say what the insulation does to energy: it reduces losses to the surroundings.",
+          "to stop it moving": "Say what the insulation does to energy: it reduces losses to the surroundings.",
+          "to make it hotter faster": "Say why: less energy is lost to the surroundings, so more of it warms the block.",
+          "to keep the temperature constant": "The block's temperature is meant to rise. The insulation reduces energy lost to the surroundings.",
+          "to make it accurate": "That is the aim, but say how: it reduces energy lost to the surroundings.",
+          "to make it a fair test": "Say what the insulation does: it reduces energy lost to the surroundings.",
+          "to stop it cooling": "Say what it reduces: energy lost to the surroundings, so more of the energy supplied warms the block.",
+          "to protect the table": "That may also happen, but the physics reason is to reduce energy lost to the surroundings.",
+          "to stop the heater breaking": "Say what the insulation does to energy: it reduces losses to the surroundings.",
+          "to make it reliable": "Say what the insulation does: it reduces energy lost to the surroundings.",
+          "so it doesnt burn": "Say what the insulation does to energy: it reduces losses to the surroundings."},
+      accept_if=[["energy", "loss"], ["energy", "losses"], ["energy", "lost"], ["energy", "escaping"], ["energy", "escape"], ["heat", "loss"], ["heat", "lost"],
+                 ["heat", "escaping"], ["heat", "escape"], ["energy", "wasted"], ["energy", "surroundings"], ["heat", "in"], ["energy", "in"], ["energy", "transfer"],
+                 ["energy", "transferred"]],
+      reject_words=["more", "increase", "increases", "temperature"],
+      not_with=["S77-18", "S77-19"])
+
+# ---- S77 Spot the error practice ----
+spot("S77-61", "P5.13", 2, "A 2.0 kg aluminium block is given 54 kJ of energy. Specific heat capacity of aluminium = 900 J/kg °C. Its starting temperature is 20 °C. A student calculates its final temperature.",
+     ["ΔT = ΔQ ÷ (m × c)", "= 54 000 ÷ (2.0 × 900)", "= 30 °C", "Final temperature = 30 − 20", "= 10 °C"], 3,
+     [o("Final temperature = 20 + 30", True),
+      o("Final temperature = 30", why="30 °C is the rise, not the final temperature. Add it to the starting temperature: 20 + 30."),
+      o("Final temperature = 303 K", why="That changes the rise to kelvin. No kelvin is needed: the final temperature is the start plus the rise, 20 + 30."),
+      o("Final temperature = 20 − 30", why="The block is heated, so its temperature goes up: add the rise to the start.")],
+     "ΔQ = m × c × ΔT gives the rise, 30 °C. The final temperature is the start plus the rise: 20 + 30 = 50 °C. Stopping at the change is a common exam slip.",
+     ["specific heat capacity", "temperature change"], carried=[4], practice=True)
+
+spot("S77-62", "P5.13", 2, "A student calculates the energy needed to heat 2.0 kg of water by 25 °C. Specific heat capacity of water = 4200 J/kg °C.",
+     ["ΔQ = m × ΔT ÷ c", "= 2.0 × 25 ÷ 4200", "= 0.012 J"], 0,
+     [o("ΔQ = m × c × ΔT", True),
+      o("ΔQ = m × c ÷ ΔT", why="All three multiply: ΔQ = m × c × ΔT. A bigger temperature rise needs more energy, not less."),
+      o("ΔQ = c ÷ (m × ΔT)", why="That is upside down. All three multiply: ΔQ = m × c × ΔT."),
+      o("ΔQ = ΔT ÷ (m × c)", why="That is upside down. All three multiply: ΔQ = m × c × ΔT.")],
+     "ΔQ = m × c × ΔT = 2.0 × 4200 × 25 = 210 000 J. 0.012 J could never warm 2 kg of water by 25 °C: check that an answer is sensible.",
+     ["specific heat capacity", "change in thermal energy"], carried=[1, 2], practice=True)
+
+spot("S77-63", "P5.13", 3, "A 250 g iron block cools from 120 °C to 40 °C. Specific heat capacity of iron = 450 J/kg °C. A student calculates the energy transferred to the surroundings in kJ.",
+     ["m = 0.25 kg", "ΔT = 80 °C", "ΔQ = 0.25 × 450 × 80", "= 9000 J", "= 9 000 000 kJ"], 4,
+     [o("= 9.0 kJ", True),
+      o("= 0.9 kJ", why="1 kJ = 1000 J, so 9000 J = 9.0 kJ. Dividing by 10 000 moves the point one place too far."),
+      o("= 90 kJ", why="1 kJ = 1000 J, so 9000 J = 9.0 kJ. Dividing by 100 isn't enough."),
+      o("= 900 kJ", why="1 kJ = 1000 J, so 9000 J = 9.0 kJ: divide by 1000.")],
+     "J to kJ: divide by 1000, so 9000 J = 9.0 kJ. Multiplying by 1000 instead gives an answer a million times too big.",
+     ["specific heat capacity", "unit conversion"], practice=True)
+
+spot("S77-64", "P5.14", 2, "A student plans how to find the specific heat capacity of water.",
+     ["Measure the mass of the water using a balance.", "Measure the starting temperature and read the joulemeter.",
+      "Heat the water until it boils, then switch off.", "Record the highest temperature and the joulemeter reading."], 2,
+     [o("Heat the water by about 20 °C, then switch off.", True),
+      o("Keep heating it for 5 minutes after it starts to boil.", why="Once water boils its temperature stops rising and energy goes into making steam, so ΔT no longer matches the energy supplied."),
+      o("Switch on for a few seconds, so it warms by under 1 °C.", why="A rise of 1 °C is too small to measure accurately with a thermometer. A rise of about 20 °C is better."),
+      o("Heat it until it is too hot to touch, then switch off.", why="That isn't a measurement, and it may be near boiling. Heat it by a measured amount, about 20 °C, well below boiling.")],
+     "Heat the water by a measurable amount, about 20 °C, and stop well below boiling. If it boils, energy goes into changing state instead of raising the temperature.",
+     ["specific heat capacity", "practical"], practice=True)

@@ -1,0 +1,95 @@
+{
+ "P8.2": {
+  "key": [
+   "The universe is a large collection of billions of galaxies.",
+   "A galaxy is a large collection of billions of stars.",
+   "Our solar system (the Sun and everything that orbits it) is in the Milky Way galaxy. Andromeda is a different galaxy."
+  ],
+  "ex": {
+   "q": "Put these in order of size, smallest first: the Milky Way, the Earth, the universe, the solar system.",
+   "steps": [
+    "The Earth orbits the Sun, so it is in the solar system.",
+    "The solar system is one star and its planets, inside the Milky Way.",
+    "The Milky Way is one of billions of galaxies in the universe.",
+    "Smallest first: the Earth, the solar system, the Milky Way, the universe."
+   ]
+  },
+  "wrong": "Naming the universe (or the solar system) as the galaxy our solar system is in.",
+  "right": "Our solar system is in the Milky Way galaxy. The universe contains billions of galaxies, and the Milky Way is one of them."
+ },
+ "P8.3": {
+  "key": [
+   "Gravitational field strength g is the force on each kilogram, in N/kg. Weight = mass × g.",
+   "g at the surface of a planet or moon depends on its mass, and on how far the surface is from its centre (its radius).",
+   "g is different on other worlds: about 10 N/kg on Earth, 1.6 N/kg on the Moon, 3.7 N/kg on Mars.",
+   "Mass stays the same everywhere. Only weight changes."
+  ],
+  "ex": {
+   "q": "An astronaut weighs 700 N on Earth, where g = 10 N/kg. Calculate her weight on the Moon, where g = 1.6 N/kg.",
+   "steps": [
+    "m = W ÷ g",
+    " = 700 ÷ 10",
+    " = 70 kg",
+    "W on the Moon = m × g",
+    " = 70 × 1.6",
+    " = 112 N"
+   ]
+  },
+  "wrong": "Saying g is smaller on Mars because Mars is further from the Sun, or because Mars is 'smaller', or giving the unit of g as N.",
+  "right": "g on Mars is smaller because Mars has a smaller mass than the Earth. The unit of g is N/kg."
+ },
+ "P8.4": {
+  "key": [
+   "Gravitational force keeps moons in orbit around planets, planets and comets in orbit around the Sun, and artificial satellites in orbit around the Earth.",
+   "The force always pulls towards the body being orbited (towards its centre).",
+   "It keeps changing the direction of the orbiting object. Without it, the object would move off in a straight line."
+  ],
+  "ex": {
+   "q": "Name the force that keeps the ISS in orbit, and give its direction.",
+   "steps": [
+    "The ISS is an artificial satellite of the Earth.",
+    "Force: the Earth's gravitational force (gravity) on the ISS.",
+    "Direction: towards the centre of the Earth."
+   ]
+  },
+  "wrong": "Naming gravitational field strength, gravitational potential energy or centripetal force as the force, or saying comets orbit the Earth.",
+  "right": "Gravitational force (gravity) keeps it in orbit, pulling towards the body it orbits. Comets orbit the Sun."
+ },
+ "P8.5": {
+  "key": [
+   "Planets (around the Sun) and moons (around planets) have almost circular orbits, so their speed hardly changes.",
+   "Comets orbit the Sun in very elliptical orbits, with the Sun near one end, not at the centre.",
+   "A comet speeds up as it falls towards the Sun: fastest when closest, slowest when furthest away.",
+   "Comets travel far beyond the planets, so their time periods are often much longer."
+  ],
+  "ex": {
+   "q": "Give two differences between the orbit of a planet and the orbit of a comet.",
+   "steps": [
+    "A planet's orbit is almost circular, but a comet's orbit is very elliptical.",
+    "A planet's speed is almost constant, but a comet's speed changes a lot: it is fastest closest to the Sun."
+   ]
+  },
+  "wrong": "Drawing or describing the Sun at the centre of a comet's ellipse, or describing only the comet (no comparison with the planet).",
+  "right": "Put the Sun near one end of the comet's orbit, and compare both: 'The planet's orbit is almost circular, but the comet's is very elliptical.'"
+ },
+ "P8.6": {
+  "key": [
+   "orbital speed = (2 × π × orbital radius) ÷ time period, v = 2πr ÷ T. It is on the equation sheet.",
+   "2πr is the distance round one orbit. Use v in m/s, r in m, T in s.",
+   "Convert first: km × 1000; minutes × 60; hours × 3600; days × 86 400. Rearrange: T = 2πr ÷ v, r = vT ÷ 2π.",
+   "r is measured from the centre of the body being orbited: height above the surface = r − the body's radius."
+  ],
+  "ex": {
+   "q": "The Moon's orbital radius is 3.84 × 10⁸ m and its time period is 27.3 days. Calculate its orbital speed.",
+   "steps": [
+    "T = 27.3 × 86 400",
+    " = 2 358 720 s",
+    "v = 2 × π × r ÷ T",
+    " = 2 × π × 3.84 × 10⁸ ÷ 2 358 720",
+    " = 1020 m/s"
+   ]
+  },
+  "wrong": "Leaving the time in days or hours (not seconds), or using the diameter instead of the radius.",
+  "right": "Change T to seconds and r to metres before substituting: 27.3 days = 27.3 × 86 400 s."
+ }
+}

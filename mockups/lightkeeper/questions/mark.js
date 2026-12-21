@@ -168,8 +168,8 @@
     var x = parseNumber(raw);
     var res = { ok: false, answer: v.answer, numberOk: false, unitOk: true, sfOk: true };
     if (isNaN(x)) { res.blank = !String(resp.value || "").trim(); res.unreadable = !res.blank; return res; }
-    res.numberOk = Math.abs(x - v.answer) <= tolerance(item, v) + Math.abs(v.answer) * 1e-9 + 1e-15;
-    if (!res.numberOk && item.either_sign) res.numberOk = Math.abs(-x - v.answer) <= tolerance(item, v) + Math.abs(v.answer) * 1e-9 + 1e-15;   // "deceleration" given as -8 or 8
+    res.numberOk = Math.abs(x - v.answer) <= tolerance(item, v) + Math.abs(v.answer) * 1e-9 + 1e-300;
+    if (!res.numberOk && item.either_sign) res.numberOk = Math.abs(-x - v.answer) <= tolerance(item, v) + Math.abs(v.answer) * 1e-9 + 1e-300;   // "deceleration" given as -8 or 8
     if (item.sf) res.sfOk = sigFigs(raw) === item.sf;
     var ul = unitList(item, v);
     if (ul) {
