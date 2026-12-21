@@ -36,16 +36,16 @@ v = []
 for txt, F, Fk, d, dk, b in [
         ("A student pushes a trolley with a steady force of 40 N. The trolley moves 15 m in the direction of the push.", 40, 1, 15, 1, 0),
         ("A dog pulls a sledge with a steady force of 120 N. The sledge moves 25 m in the direction of the pull.", 120, 1, 25, 1, 0),
-        ("A winch pulls a boat up a beach with a steady force of 850 N. The boat moves 12 m in the direction of the pull.", 850, 1, 12, 1, 0),
+        ("A winch pulls a boat up a beach with a steady force of 750 N. The boat moves 12 m in the direction of the pull.", 750, 1, 12, 1, 0),
         ("A shopper pushes a loaded trolley with a steady force of 35 N. It moves 8.0 m in the direction of the push.", 35, 1, 8, 1, 0),
-        ("A rope pulls a crate across a floor with a steady force of 64 N. The crate moves 4.5 m in the direction of the pull.", 64, 1, 4.5, 1, 0),
-        ("The driving force on a bicycle is a steady 45 N. The bike moves 300 m forwards.", 45, 1, 300, 1, 0),
+        ("A rope pulls a crate across a floor with a steady force of 64 N. The crate moves 2.5 m in the direction of the pull.", 64, 1, 2.5, 1, 0),
+        ("The driving force on a bicycle is a steady 40 N. The bike moves 300 m forwards.", 40, 1, 300, 1, 0),
         ("A student pulls a drawer open with a steady force of 50 N. The drawer moves 60 cm in the direction of the pull.", 50, 1, 60, 0.01, 1),
         ("A spring balance pulls a block along a bench with a steady force of 12 N. The block moves 45 cm in the direction of the pull.", 12, 1, 45, 0.01, 1),
         ("A hammer pushes a nail into wood with an average force of 800 N. The nail moves 25 mm into the wood.", 800, 1, 25, 0.001, 1),
         ("A door closer pushes a door with a steady force of 200 N. The edge of the door moves 35 cm in the direction of the push.", 200, 1, 35, 0.01, 1),
         ("A press pushes down on a metal sheet with an average force of 6000 N. The sheet is squashed by 12 mm in the direction of the force.", 6000, 1, 12, 0.001, 1),
-        ("A toy's motor pulls it with a steady force of 1.5 N. The toy moves 90 cm in the direction of the pull.", 1.5, 1, 90, 0.01, 1),
+        ("A toy's motor pulls it with a steady force of 1.5 N. The toy moves 80 cm in the direction of the pull.", 1.5, 1, 80, 0.01, 1),
         ("A tractor pulls a trailer with a steady force of 2.5 kN. The trailer moves 40 m in the direction of the pull.", 2.5, 1000, 40, 1, 2),
         ("A crane lifts a steel beam with a steady upward force of 1.2 kN. The beam rises 15 m.", 1.2, 1000, 15, 1, 2),
         ("A tug boat pulls a ship with a steady force of 0.80 kN. The ship moves 250 m in the direction of the pull.", 0.8, 1000, 250, 1, 2),
@@ -113,8 +113,8 @@ spot("S34-06", "P4.11", 2, "A drawer is pulled open with a steady force of 15 N.
      ["d = 4.0 m", "W = F × d", "= 15 × 4.0", "= 60 J"], 0,
      [o("d = 0.40 m", True),
       o("d = 0.040 m", why="That divides by 1000, which changes mm to m. There are 100 cm in a metre, so 40 cm = 0.40 m."),
-      o("d = 4000 m", why="Centimetres are smaller than metres, so the number of metres must be smaller: divide by 100, giving 0.40 m."),
-      o("d = 40 000 m", why="Multiplying by 1000 changes m to mm. To change cm to m, divide by 100: 0.40 m.")],
+      o("d = 0.0040 m", why="That divides by 10 000. There are 100 cm in 1 m, so divide by 100: 40 cm = 0.40 m."),
+      o("d = 40 m", why="That leaves the distance in centimetres. 40 cm is less than a metre: divide by 100 to get 0.40 m.")],
      "There are 100 cm in 1 m, so 40 cm = 0.40 m. W = 15 × 0.40 = 6.0 J. Not converting the distance to metres is a common exam mistake.",
      ["work done", "unit conversion"], carried=[2, 3], not_with=["S34-61"])
 
@@ -161,7 +161,7 @@ multi("S34-10", "P4.11", 2, "In which of these does the person do work on the ob
 
 v = []
 for F1, d1, F2, D, ymax, xmax, xstep in [(40, 10, 20, 25, 50, 25, 5), (60, 5, 30, 20, 70, 20, 5), (50, 8, 20, 20, 60, 20, 2),
-                                         (30, 12, 45, 20, 50, 20, 2), (80, 4, 40, 10, 90, 10, 1)]:
+                                         (30, 12, 44, 20, 50, 20, 2), (80, 4, 40, 10, 90, 10, 1)]:
     # tmax: one small square of force (2 N) over the longer of the two distances, the graph-reading tolerance
     v.append({"F1": F1, "d1": d1, "F2": F2, "D": D, "ymax": ymax, "xmax": xmax, "xstep": xstep, "tmax": 2 * max(d1, D - d1),
               "answer": F1 * d1 + F2 * (D - d1)})
@@ -205,7 +205,7 @@ cols("S34-21", "P4.11", 2, "A force pushes a box across a floor. What happens to
 
 # ---------------- P4.12 work done = energy transferred ----------------
 v = []
-for F, d in [(80, 25), (65, 40), (120, 15), (45, 32), (90, 7.5), (150, 12)]:
+for F, d in [(80, 25), (65, 40), (120, 15), (48, 25), (60, 7.5), (150, 12)]:
     v.append({"F": F, "d": d, "answer": r6(F * d)})
 numeric("S34-05", "P4.12", 2, "A gardener pushes a wheelbarrow with a steady force of {F} N. It moves {d} m in the direction of the push. How much energy does the push transfer?",
         "J", v,
@@ -241,14 +241,20 @@ typed("S34-14", "P4.12", 1,
       ["thermal", "thermal store", "thermal energy store", "thermal energy", "the thermal store", "thermal energy stores", "thermal stores", "heat", "heat energy", "heat store",
        "internal", "internal energy", "thermal store of the brakes", "thermal store of the brakes and wheels", "thermal store of the wheels", "thermal energy of the brakes",
        "thermal (heat)", "thermal or heat", "kinetic to thermal", "from kinetic to thermal", "kinetic store to thermal store", "kinetic energy to thermal energy",
-       "kinetic to heat", "kinetic energy to heat"],
+       "kinetic to heat", "kinetic energy to heat",
+       "thermal not kinetic", "thermal store not kinetic store", "thermal store not kinetic", "thermal store not the kinetic store", "the thermal store not the kinetic store",
+       "thermal energy not kinetic energy", "thermal energy not kinetic", "heat not kinetic", "thermal store of the brakes not the kinetic store",
+       "the thermal store of the brakes not the kinetic store", "thermal store of the brakes and wheels not the kinetic store",
+       "thermal stores of the brakes wheels and surroundings", "thermal stores of the brakes wheels and the surroundings", "thermal store of the brakes and the surroundings",
+       "thermal store of the brakes and surroundings", "thermal stores of the brakes and wheels and the surroundings", "thermal store of the brakes wheels and air"],
       ["kinetic and thermal", "thermal and kinetic", "kinetic and heat", "thermal store of the surroundings", "thermal store of the air", "thermal energy of the surroundings",
        "thermal energy of the air", "kinetic", "kinetic store", "kinetic energy", "chemical", "chemical store", "chemical energy", "gravitational", "gravitational store", "gravitational potential",
        "gravitational potential energy", "elastic", "elastic store", "elastic potential", "sound", "sound energy", "nuclear", "magnetic", "electrostatic", "electrical", "light",
-       "friction", "mechanical"],
-      ["Thermal", "thermall", "thermal stores", "the thermal energy store", "Heat", "heat energy store", "their thermal store", "a thermal store", "thermal energy store of the brakes", "kinetic to thermal", "thermal and sound", "heat and sound",
-       "from kinetic to thermal", "kinetic energy to heat", "thermal store of the brake pads"],
-      ["kinetic and thermal", "thermal store of the surroundings", "thermal energy of the air", "heat in the surroundings", "kinetic", "kinetic energy", "sound", "chemical", "gravitational potential", "elastic", "light", "friction", "electrical", "mechanical"],
+       "friction", "mechanical", "thermal and sound", "heat and sound", "thermal and sound energy", "thermal and light", "lost as heat", "heat lost", "wasted as heat"],
+      ["Thermal", "thermall", "thermal stores", "the thermal energy store", "Heat", "heat energy store", "their thermal store", "a thermal store", "thermal energy store of the brakes", "kinetic to thermal",
+       "from kinetic to thermal", "kinetic energy to heat", "thermal store of the brake pads",
+       "thermal, not kinetic", "the thermal store of the brakes, not the kinetic store", "thermal stores of the brakes, wheels and surroundings"],
+      ["kinetic and thermal", "thermal store of the surroundings", "thermal energy of the air", "heat in the surroundings", "kinetic", "kinetic energy", "sound", "chemical", "gravitational potential", "elastic", "light", "friction", "electrical", "mechanical", "thermal and sound", "heat and sound", "lost as heat", "thermal and light"],
       "The friction force does work on the brakes and wheels, transferring energy mechanically from the bike's kinetic store to the thermal stores of the brakes and wheels: they get warmer.",
       ["work done", "thermal store", "friction"],
       rw={"kinetic and thermal": "Only one of their stores increases. The bike's kinetic store goes down; the thermal store of the brakes and wheels goes up.",
@@ -279,22 +285,29 @@ typed("S34-14", "P4.12", 1,
           "electrical": "Electrical is a way of transferring energy (by a current), not a store. The brakes get warmer: their thermal store increases.",
           "light": "Light is radiation, a way of transferring energy, not a store. The brakes get warmer: their thermal store increases.",
           "friction": "Friction is the force doing the work. Name the store it fills: the thermal store of the brakes and wheels.",
-          "mechanical": "Mechanically is how the energy is transferred, not a store. The store that increases is the thermal store."},
+          "mechanical": "Mechanically is how the energy is transferred, not a store. The store that increases is the thermal store.",
+          "thermal and sound": "Sound is a way energy is transferred, not a store. The one store of the brakes and wheels that increases is thermal.",
+          "heat and sound": "Sound is a way energy is transferred, not a store. The one store of the brakes and wheels that increases is thermal.",
+          "thermal and sound energy": "Sound is a way energy is transferred, not a store. The one store of the brakes and wheels that increases is thermal.",
+          "thermal and light": "Light is a way energy is transferred, not a store. The one store of the brakes and wheels that increases is thermal.",
+          "lost as heat": "Name the store that increases. The energy isn't lost: it goes to the thermal store of the brakes and wheels.",
+          "heat lost": "Name the store that increases. The energy isn't lost: it goes to the thermal store of the brakes and wheels.",
+          "wasted as heat": "Name the store that increases. The energy isn't wasted away: it goes to the thermal store of the brakes and wheels."},
       accept_if=[["thermal"], ["heat"], ["internal"]],
-      reject_words=["not", "chemical", "gravitational", "elastic", "nuclear", "magnetic", "electrostatic", "decreases", "falls", "less", "kinetic", "surroundings", "air", "environment"])
+      reject_words=["not", "chemical", "gravitational", "elastic", "nuclear", "magnetic", "electrostatic", "decreases", "falls", "less", "kinetic", "surroundings", "air", "environment", "sound", "light", "lost", "wasted"])
 
 twotier("S34-15", "P4.12", 2,
         "A puck of mass 0.30 kg slides across a rough floor at 6.0 m/s. Friction slows it down until it stops. Air resistance can be ignored.",
         "How much work is done against friction as the puck stops?",
         [o("5.4 J", True),
          o("0 J", why="The puck slows down, so energy is transferred from its kinetic store. That transfer is the work done: ½ × 0.30 × 6.0² = 5.4 J."),
-         o("2.7 J", why="The whole kinetic store empties, not half of it: work done = ½ × 0.30 × 6.0² = 5.4 J."),
+         o("10.8 J", why="That is 0.30 × 6.0², without the ½. KE = ½ × m × v² = ½ × 0.30 × 6.0² = 5.4 J."),
          o("0.90 J", why="That is ½ × 0.30 × 6.0, with the speed not squared. KE = ½ × 0.30 × 6.0² = 5.4 J.")],
         "Why?",
         [o("All the puck's kinetic energy is transferred to thermal stores.", True, sup="5.4 J"),
          o("The puck ends with no kinetic energy, so no work is done.", why="Ending with zero kinetic energy shows the energy has been transferred. Emptying that store took 5.4 J of work against friction.", sup="0 J"),
-         o("Half the kinetic energy goes to the floor, so it doesn't count.", why="Energy that warms the floor still left the puck's kinetic store: all 5.4 J is work done against friction.", sup="2.7 J"),
-         o("Kinetic energy is ½ × mass × speed, and all of it is transferred.", why="KE = ½ × m × v²: the speed must be squared. ½ × 0.30 × 6.0² = 5.4 J.", sup="0.90 J")],
+         o("The work done is mass × speed², as the puck loses all its speed.", why="The kinetic energy has a ½ in it: KE = ½ × m × v² = ½ × 0.30 × 6.0² = 5.4 J, and that is the work done.", sup="10.8 J"),
+         o("Kinetic energy is ½ × mass × speed, and friction removes all of it.", why="KE = ½ × m × v²: the speed must be squared. ½ × 0.30 × 6.0² = 5.4 J.", sup="0.90 J")],
         "KE = ½ × m × v² = ½ × 0.30 × 6.0² = 5.4 J. Work done = energy transferred: friction transfers all 5.4 J from the puck's kinetic store to thermal stores (of the puck, the floor and the surroundings), so 5.4 J of work is done against friction.",
         ["work done", "energy transferred", "kinetic store"])
 
@@ -332,7 +345,7 @@ mcq("S34-19", "P4.12", 2,
 
 v = []
 for E, Ek, Es, obj in [(3.6, 1000, "3.6 kJ", "load"), (750, 1, "750 J", "bucket of water"), (48, 1000, "48 kJ", "lift"), (1.5, 1000, "1.5 kJ", "crate"),
-                       (240, 1, "240 J", "box of books"), (12.5, 1000, "12.5 kJ", "steel beam")]:
+                       (240, 1, "240 J", "box of books"), (12, 1000, "12 kJ", "steel beam")]:
     v.append({"E": E, "Ek": Ek, "Es": Es, "obj": obj, "answer": r6(E * Ek)})
 numeric("S34-20", "P4.12", 2,
         "A motor raises a {obj} at a steady speed. The {obj}'s gravitational potential energy increases by {Es}. How much work does the motor's lifting force do on the {obj}?",
@@ -358,25 +371,25 @@ spot("S34-62", "P4.11", 3, "A crane lifts a load with a steady upward force of 4
      [o("d = 15 m", True),
       o("d = 10 m", why="The 10 m sideways is at right angles to the upward force. The distance in the direction of the force is the 15 m upwards."),
       o("d = 5 m", why="Moving sideways doesn't undo the lift. Use the 15 m moved upwards, in the direction of the force."),
-      o("d = 18 m", why="That is the straight-line distance from start to finish. Only the 15 m upwards is in the direction of the upward force.")],
+      o("d = 150 m", why="That multiplies the two distances (15 × 10). Only the 15 m moved upwards is in the direction of the upward force, so d = 15 m.")],
      "Use the distance moved in the direction of the force. The upward force only moves the load 15 m (upwards), so W = 4000 × 15 = 60 000 J.",
      ["work done", "distance moved"], carried=[3, 4], practice=True)
 
-spot("S34-63", "P4.11", 2, "A shopper pushes a trolley with a steady force of 25 N. The trolley moves at a steady 0.75 m/s in the direction of the push for 40 s. A student calculates the work done.",
-     ["F = 25 N", "W = F × d", "= 25 × 40", "= 1000 J"], 2,
-     [o("= 25 × 0.75 × 40", True),
-      o("= 25 × 0.75", why="0.75 m/s is the speed, not the distance. The trolley moves 0.75 m every second for 40 s: d = 0.75 × 40 = 30 m."),
-      o("= 25 × 40 ÷ 0.75", why="Distance = speed × time, not time ÷ speed: d = 0.75 × 40 = 30 m."),
-      o("= 25 × 0.75 ÷ 40", why="Distance = speed × time, not speed ÷ time: d = 0.75 × 40 = 30 m.")],
-     "The 40 s is a time, not a distance. Distance = speed × time = 0.75 × 40 = 30 m, so W = 25 × 0.75 × 40 = 750 J.",
-     ["work done", "distance moved"], carried=[3], practice=True)
+spot("S34-63", "P4.11", 2, "A shopper pushes a trolley with a steady force of 25 N. The trolley moves at a steady 0.80 m/s in the direction of the push for 40 s. A student calculates the work done.",
+     ["F = 25 N", "d = 40 m", "W = F × d", "= 25 × 40", "= 1000 J"], 1,
+     [o("d = 32 m", True),
+      o("d = 0.80 m", why="0.80 m/s is the speed, not the distance. The trolley moves 0.80 m every second for 40 s: d = 0.80 × 40 = 32 m."),
+      o("d = 50 m", why="That is 40 ÷ 0.80. Distance = speed × time, not time ÷ speed: d = 0.80 × 40 = 32 m."),
+      o("d = 0.020 m", why="That is 0.80 ÷ 40. Distance = speed × time, not speed ÷ time: d = 0.80 × 40 = 32 m.")],
+     "The 40 s is a time, not a distance. Distance = speed × time = 0.80 × 40 = 32 m, so W = 25 × 32 = 800 J.",
+     ["work done", "distance moved"], carried=[3, 4], practice=True)
 
 spot("S34-64", "P4.12", 3, "A sledge has 480 J in its kinetic store. A steady friction force stops it in 16 m. A student calculates the friction force.",
      ["Work done by friction = 480 J", "W = F × d", "F = W × d", "= 480 × 16", "= 7680 N"], 2,
      [o("F = W ÷ d", True),
-      o("F = W ÷ 2d", why="There is no 2 here: the ½ belongs to KE = ½ × m × v². W = F × d, so F = W ÷ d."),
-      o("F = 2W ÷ d", why="Nothing needs doubling: W = F × d has no ½ in it, unlike KE = ½ × m × v². So F = W ÷ d."),
-      o("F = 2d ÷ W", why="Two slips: there is no 2, and the work goes on top. W = F × d, so F = W ÷ d.")],
+      o("F = d ÷ W", why="That is upside down. Divide both sides of W = F × d by d: F = W ÷ d, with the work on top."),
+      o("d = W ÷ F", why="That rearranges for the distance, but the distance is given (16 m). The unknown is the force: F = W ÷ d."),
+      o("d = F ÷ W", why="Two slips: the distance is given (16 m), so rearrange for F, and the work goes on top: F = W ÷ d.")],
      "W = F × d, so to find F divide both sides by d: F = W ÷ d = 480 ÷ 16 = 30 N. Line 1 is right: friction does work equal to the 480 J it transfers from the kinetic store.",
      ["work done", "energy transferred", "friction"], carried=[3, 4], practice=True)
 
@@ -390,10 +403,10 @@ for obj, m, ms, mk, h, hs, hk, b in [
         ("box", 2, "2.0 kg", 1, 1.5, "1.5 m", 1, 0), ("sack of rice", 50, "50 kg", 1, 4, "4.0 m", 1, 0), ("ball", 0.6, "0.60 kg", 1, 2.5, "2.5 m", 1, 0),
         ("crate", 75, "75 kg", 1, 12, "12 m", 1, 0), ("bag of flour", 1.2, "1.2 kg", 1, 0.8, "0.80 m", 1, 0), ("small car", 800, "800 kg", 1, 6, "6.0 m", 1, 0),
         ("book", 250, "250 g", 0.001, 1.6, "1.6 m", 1, 1), ("mug", 400, "400 g", 0.001, 2.2, "2.2 m", 1, 1), ("pear", 80, "80 g", 0.001, 1.5, "1.5 m", 1, 1),
-        ("pot plant", 650, "650 g", 0.001, 3, "3.0 m", 1, 1), ("toy", 120, "120 g", 0.001, 0.9, "0.90 m", 1, 1), ("hen's egg", 50, "50 g", 0.001, 4, "4.0 m", 1, 1),
-        ("tin of beans", 300, "300 g", 0.001, 45, "45 cm", 0.01, 2), ("bag of rice", 500, "500 g", 0.001, 80, "80 cm", 0.01, 2),
+        ("pot plant", 600, "600 g", 0.001, 3, "3.0 m", 1, 1), ("toy", 120, "120 g", 0.001, 2.5, "2.5 m", 1, 1), ("hen's egg", 50, "50 g", 0.001, 4, "4.0 m", 1, 1),
+        ("tin of beans", 300, "300 g", 0.001, 40, "40 cm", 0.01, 2), ("bag of rice", 500, "500 g", 0.001, 80, "80 cm", 0.01, 2),
         ("cup", 200, "200 g", 0.001, 35, "35 cm", 0.01, 2), ("dictionary", 750, "750 g", 0.001, 60, "60 cm", 0.01, 2),
-        ("phone", 150, "150 g", 0.001, 40, "40 cm", 0.01, 2), ("jar of honey", 900, "900 g", 0.001, 25, "25 cm", 0.01, 2)]:
+        ("phone", 150, "150 g", 0.001, 40, "40 cm", 0.01, 2), ("jar of honey", 900, "900 g", 0.001, 50, "50 cm", 0.01, 2)]:
     v.append({"obj": obj, "m": m, "ms": ms, "mk": mk, "h": h, "hs": hs, "hk": hk, "answer": r6(m * mk * 10 * h * hk), "_b": b})
 numeric("S35-01", "P4.13", 1, "A {obj} of mass {ms} is lifted {hs} straight up. Take g = 10 N/kg. Calculate the increase in its gravitational potential energy.", "J", v,
         "GPE = m × g × h, with the mass in kg and the height in m (1 g = 0.001 kg, 1 cm = 0.01 m).",
@@ -401,13 +414,14 @@ numeric("S35-01", "P4.13", 1, "A {obj} of mass {ms} is lifted {hs} straight up. 
         wrong_from=["m*10*h", "m*h", "m*mk*h*hk", "m*10*h*hk", "m*mk*10*h", "m*mk*10*h*hk*1000", "m*mk*10*h*hk*10", "m*mk*10*h*hk/10", "m*mk*h*hk/10", "m*mk*10*h*hk/2"])
 _split_by("S35-01", notes=("kilograms and metres", "mass in grams", "grams and centimetres"))
 _set("S35-01a", feedback="GPE = m × g × h: mass in kg × 10 N/kg × height in m gives joules.")
+_set("S35-01b", feedback="GPE = m × g × h, with the mass in kg: 1 g = 0.001 kg, so divide the grams by 1000 first.")
 
 v = []
 for obj, E, Es, Ek, m, ms, mk, b in [
-        ("box", 600, "600 J", 1, 20, "20 kg", 1, 0), ("suitcase", 1500, "1500 J", 1, 24, "24 kg", 1, 0), ("bucket of water", 90, "90 J", 1, 1.5, "1.5 kg", 1, 0),
+        ("box", 600, "600 J", 1, 20, "20 kg", 1, 0), ("suitcase", 1200, "1200 J", 1, 24, "24 kg", 1, 0), ("bucket of water", 90, "90 J", 1, 1.5, "1.5 kg", 1, 0),
         ("bag", 24, "24 J", 1, 0.3, "0.30 kg", 1, 0), ("load of bricks", 4800, "4800 J", 1, 80, "80 kg", 1, 0), ("toolbox", 35, "35 J", 1, 2.5, "2.5 kg", 1, 0),
-        ("bag of sand", 36, "36 kJ", 1000, 60, "60 kg", 1, 1), ("crate", 4.5, "4.5 kJ", 1000, 75, "75 kg", 1, 1), ("bag of cement", 2.4, "2.4 kJ", 1000, 50, "50 kg", 1, 1),
-        ("car", 150, "150 kJ", 1000, 1200, "1200 kg", 1, 1), ("barrel", 9, "9.0 kJ", 1000, 45, "45 kg", 1, 1), ("bike", 1.8, "1.8 kJ", 1000, 12, "12 kg", 1, 1),
+        ("pallet of bricks", 36, "36 kJ", 1000, 120, "120 kg", 1, 1), ("crate", 4.5, "4.5 kJ", 1000, 75, "75 kg", 1, 1), ("bag of cement", 2.4, "2.4 kJ", 1000, 50, "50 kg", 1, 1),
+        ("car", 120, "120 kJ", 1000, 1200, "1200 kg", 1, 1), ("barrel", 9, "9.0 kJ", 1000, 45, "45 kg", 1, 1), ("bike", 1.8, "1.8 kJ", 1000, 12, "12 kg", 1, 1),
         ("ball", 3, "3.0 J", 1, 200, "200 g", 0.001, 2), ("pear", 0.9, "0.90 J", 1, 150, "150 g", 0.001, 2), ("book", 6.4, "6.4 J", 1, 400, "400 g", 0.001, 2),
         ("pen", 1.2, "1.2 J", 1, 60, "60 g", 0.001, 2), ("bottle of water", 12, "12 J", 1, 500, "500 g", 0.001, 2), ("lemon", 0.45, "0.45 J", 1, 90, "90 g", 0.001, 2)]:
     v.append({"obj": obj, "E": E, "Es": Es, "Ek": Ek, "m": m, "ms": ms, "mk": mk, "answer": r6(E * Ek / (m * mk * 10)), "_b": b})
@@ -417,6 +431,8 @@ numeric("S35-02", "P4.13", 2, "A {obj} of mass {ms} is lifted straight up. Its g
         wrong_from=["E/(m*10)", "E/m", "E*Ek/(m*mk)", "E*Ek*m*mk*10", "m*mk*10/(E*Ek)", "E*Ek/(m*10)", "E/(m*mk*10)", "E*Ek*10/(m*mk)"])
 _split_by("S35-02", notes=("joules and kilograms", "energy in kJ", "mass in grams"), levels=(2, 2, 3))
 _set("S35-02a", feedback="Rearrange GPE = m × g × h: h = GPE ÷ (m × g).")
+_set("S35-02b", feedback="Change kJ to J first (1 kJ = 1000 J). Then rearrange GPE = m × g × h: h = GPE ÷ (m × g).")
+_set("S35-02c", feedback="Change grams to kilograms first (1 g = 0.001 kg). Then rearrange GPE = m × g × h: h = GPE ÷ (m × g).")
 
 v = []
 for E, Es, h, hs in [(240, "240 J", 4, "4.0 m"), (1800, "1800 J", 2.5, "2.5 m"), (45, "45 J", 1.5, "1.5 m"), (7.2, "7.2 J", 0.9, "0.90 m"), (13500, "13 500 J", 18, "18 m"), (96, "96 J", 1.2, "1.2 m")]:
@@ -461,12 +477,18 @@ typed("S35-07", "P4.13", 1, "In the equation GPE = m × g × h, what quantity do
        "acceleration of free fall", "acceleration due to free fall", "acceleration in free fall", "free fall acceleration", "freefall acceleration",
        "gravitational field strength or acceleration of free fall", "force per kg", "force per kilogram", "gravitational force per kg", "gravitational force per kilogram",
        "force on each kilogram", "force of gravity on each kilogram", "gravitational acceleration", "acceleration of gravity", "gravitational strength", "strength of gravity", "strength of the gravitational field",
-       "the strength of the gravitational field", "gravity field strength", "g field strength", "field strength of gravity"],
+       "the strength of the gravitational field", "gravity field strength", "g field strength", "field strength of gravity",
+       "force per unit mass", "gravitational force per unit mass", "acceleration due to gravity on earth", "the strength of gravity on earth",
+       "gravitational field strength not gravity", "gravitational field strength not weight", "the gravitational field strength not gravity", "field strength not gravity",
+       "gravitational field strength not the force of gravity"],
       ["gravity", "gravitational force", "weight", "force of gravity", "gravitational potential energy", "gravitational field", "gravitational pull", "gravitational energy",
        "gravitational constant", "gravitational potential", "acceleration", "mass", "grams", "gram", "height", "the pull of gravity", "gravitational", "speed"],
       ["Gravitational field strength", "gravitational feild strength", "gravitationel field strength", "grav field strength", "the gravitational field strength (10 N/kg)",
        "acceleration due to free fall", "acceleration of free fall", "the acceleration of free fall", "acceleration in free fall", "acceleration due to gravity",
-       "gravitational force per kg", "force per kilogram", "the force of gravity on each kilogram", "gravitational field strength in N/kg"],
+       "gravitational force per kg", "force per kilogram", "the force of gravity on each kilogram", "gravitational field strength in N/kg",
+       "force per unit mass", "acceleration due to gravity on Earth", "the strength of gravity on Earth", "the acceleration of gravity", "gravitational force per unit mass",
+       "strength of the gravity", "acceleration due to Earth's gravity", "force per unit of mass",
+       "gravitational field strength, not gravity", "weight per kg", "gravitational pull per kg", "weight per unit mass"],
       ["gravity", "weight", "force of gravity", "gravitational force", "gravitational field", "grams", "acceleration", "gravitational potential energy", "gravitational pull"],
       "g is the gravitational field strength: 10 N/kg on Earth, the force of gravity on each kilogram. Examiners don't accept 'gravity' for g.",
       ["gravitational field strength"],
@@ -489,19 +511,21 @@ typed("S35-07", "P4.13", 1, "In the equation GPE = m × g × h, what quantity do
           "height": "Height is h. g is the gravitational field strength.",
           "speed": "There is no speed in this equation. g is the gravitational field strength."},
       accept_if=[["field", "strength"], ["acceleration", "free", "fall"], ["acceleration", "freefall"], ["force", "per", "kg"], ["force", "per", "kilogram"],
-                 ["force", "each", "kg"], ["force", "each", "kilogram"]],
+                 ["force", "each", "kg"], ["force", "each", "kilogram"],
+                 ["force", "per", "unit", "mass"], ["acceleration", "due", "gravity"], ["acceleration", "of", "gravity"], ["strength", "gravity"],
+                 ["weight", "per", "kg"], ["weight", "per", "kilogram"], ["weight", "per", "unit", "mass"], ["pull", "per", "kg"], ["pull", "per", "kilogram"]],
       reject_words=["electric", "magnetic", "not"])
 
 # ---------------- P4.14 KE = ½ × m × v² ----------------
 v = []
 for obj, m, ms, mk, sp, ss, vk, b in [
         ("box", 2, "2.0 kg", 1, 3, "3.0 m/s", 1, 0), ("go-kart", 60, "60 kg", 1, 5, "5.0 m/s", 1, 0), ("ball", 0.5, "0.50 kg", 1, 12, "12 m/s", 1, 0),
-        ("car", 1200, "1200 kg", 1, 20, "20 m/s", 1, 0), ("scooter", 80, "80 kg", 1, 7, "7.0 m/s", 1, 0), ("trolley", 4, "4.0 kg", 1, 2.5, "2.5 m/s", 1, 0),
+        ("car", 1200, "1200 kg", 1, 20, "20 m/s", 1, 0), ("scooter", 80, "80 kg", 1, 5, "5.0 m/s", 1, 0), ("trolley", 4, "4.0 kg", 1, 3, "3.0 m/s", 1, 0),
         ("tennis ball", 60, "60 g", 0.001, 40, "40 m/s", 1, 1), ("golf ball", 45, "45 g", 0.001, 60, "60 m/s", 1, 1), ("cricket ball", 160, "160 g", 0.001, 25, "25 m/s", 1, 1),
         ("toy car", 250, "250 g", 0.001, 1.2, "1.2 m/s", 1, 1), ("hockey puck", 170, "170 g", 0.001, 10, "10 m/s", 1, 1), ("frisbee", 175, "175 g", 0.001, 8, "8.0 m/s", 1, 1),
         ("car", 1200, "1200 kg", 1, 72, "72 km/h", 1 / 3.6, 2), ("moped", 80, "80 kg", 1, 36, "36 km/h", 1 / 3.6, 2),
-        ("car", 1500, "1500 kg", 1, 54, "54 km/h", 1 / 3.6, 2), ("van", 1800, "1800 kg", 1, 90, "90 km/h", 1 / 3.6, 2),
-        ("racing go-kart", 60, "60 kg", 1, 54, "54 km/h", 1 / 3.6, 2), ("motorbike", 400, "400 kg", 1, 108, "108 km/h", 1 / 3.6, 2)]:
+        ("car", 1500, "1500 kg", 1, 72, "72 km/h", 1 / 3.6, 2), ("van", 1800, "1800 kg", 1, 90, "90 km/h", 1 / 3.6, 2),
+        ("racing go-kart", 60, "60 kg", 1, 72, "72 km/h", 1 / 3.6, 2), ("motorbike", 400, "400 kg", 1, 108, "108 km/h", 1 / 3.6, 2)]:
     v.append({"obj": obj, "m": m, "ms": ms, "mk": mk, "v": sp, "ss": ss, "vk": vk, "answer": r6(0.5 * m * mk * (sp * vk) ** 2), "_b": b})
 numeric("S35-08", "P4.14", 1, "A {obj} of mass {ms} moves at {ss}. Calculate its kinetic energy.", "J", v,
         "KE = ½ × m × v², with the mass in kg and the speed in m/s (1 g = 0.001 kg; km/h ÷ 3.6 gives m/s). Square the speed before multiplying.",
@@ -510,15 +534,16 @@ numeric("S35-08", "P4.14", 1, "A {obj} of mass {ms} moves at {ss}. Calculate its
 _split_by("S35-08", notes=("kilograms and m/s", "mass in grams", "speed in km/h"))
 _set("S35-08a", feedback="KE = ½ × m × v². Square the speed first, then multiply by the mass and halve.")
 _set("S35-08b", feedback="KE = ½ × m × v², with the mass in kg (1 g = 0.001 kg). Square the speed before multiplying.")
+_set("S35-08c", feedback="KE = ½ × m × v², with the speed in m/s: km/h ÷ 3.6 gives m/s. Square the speed before multiplying.")
 
 v = []
 for obj, E, Es, Ek, m, ms, mk, b in [
         ("trolley", 25, "25 J", 1, 2, "2.0 kg", 1, 0), ("go-kart", 900, "900 J", 1, 50, "50 kg", 1, 0), ("ball", 64, "64 J", 1, 0.5, "0.50 kg", 1, 0),
         ("toy truck", 1.8, "1.8 J", 1, 0.4, "0.40 kg", 1, 0), ("sledge", 196, "196 J", 1, 8, "8.0 kg", 1, 0), ("scooter", 2400, "2400 J", 1, 75, "75 kg", 1, 0),
-        ("car", 40, "40 kJ", 1000, 800, "800 kg", 1, 1), ("van", 90, "90 kJ", 1000, 1250, "1250 kg", 1, 1), ("go-kart", 3, "3.0 kJ", 1000, 15, "15 kg", 1, 1),
+        ("car", 40, "40 kJ", 1000, 800, "800 kg", 1, 1), ("van", 90, "90 kJ", 1000, 1250, "1250 kg", 1, 1), ("go-kart", 3, "3.0 kJ", 1000, 60, "60 kg", 1, 1),
         ("car", 375, "375 kJ", 1000, 1200, "1200 kg", 1, 1), ("small car", 360, "360 kJ", 1000, 800, "800 kg", 1, 1), ("moped", 1.8, "1.8 kJ", 1000, 100, "100 kg", 1, 1),
         ("ball", 2, "2.0 J", 1, 40, "40 g", 0.001, 2), ("toy", 4.5, "4.5 J", 1, 250, "250 g", 0.001, 2), ("cricket ball", 72, "72 J", 1, 160, "160 g", 0.001, 2),
-        ("ball bearing", 0.64, "0.64 J", 1, 20, "20 g", 0.001, 2), ("golf ball", 81, "81 J", 1, 45, "45 g", 0.001, 2), ("hockey ball", 12.5, "12.5 J", 1, 160, "160 g", 0.001, 2)]:
+        ("ball bearing", 0.64, "0.64 J", 1, 20, "20 g", 0.001, 2), ("golf ball", 81, "81 J", 1, 45, "45 g", 0.001, 2), ("hockey ball", 8, "8.0 J", 1, 160, "160 g", 0.001, 2)]:
     v.append({"obj": obj, "E": E, "Es": Es, "Ek": Ek, "m": m, "ms": ms, "mk": mk, "answer": r6((2 * E * Ek / (m * mk)) ** 0.5), "_b": b})
 numeric("S35-09", "P4.14", 2, "A {obj} of mass {ms} has {Es} of kinetic energy. How fast is it moving?", "m/s", v,
         "Rearrange KE = ½ × m × v²: v² = 2 × KE ÷ m, then take the square root. Energy in joules (1 kJ = 1000 J), mass in kg (1 g = 0.001 kg).",
@@ -546,7 +571,7 @@ twotier("S35-11", "P4.14", 3, "Car A has a mass of 1000 kg and moves at 20 m/s. 
         [o("Car A's speed is double Car B's, and the speed is squared.", True, sup="Car A"),
          o("Car B is twice as heavy, so it has twice the kinetic energy.", why="Twice the mass would double the KE at the same speed, but B is slower, and the speed is squared. A: 200 000 J; B: 100 000 J.", sup="Car B"),
          o("Mass × speed is 20 000 kg m/s for both of the cars.", why="Mass × speed is momentum, not kinetic energy. KE = ½ × m × v² uses speed squared.", sup="They have the same kinetic energy"),
-         o("Kinetic energy depends only on speed, and Car A is faster.", why="KE depends on the mass too: KE = ½ × m × v². A wins because its doubled speed is squared, which outweighs B's doubled mass.", sup="Car A")],
+         o("Kinetic energy depends only on speed squared, and Car A is faster.", why="KE depends on the mass too: KE = ½ × m × v². A wins because its doubled speed is squared, which outweighs B's doubled mass.", sup="Car A")],
         "KE = ½ × m × v². A: ½ × 1000 × 20² = 200 000 J. B: ½ × 2000 × 10² = 100 000 J. Doubling the speed multiplies the KE by 4; doubling the mass only by 2.",
         ["kinetic energy", "speed"])
 
@@ -606,9 +631,9 @@ for txt, m, mk, h1, h2, b in [
         ("A 650 g plant pot falls from rest from a height of 2.0 m.", 650, 0.001, 2, 0, 1), ("An 80 g toy falls from rest from a height of 1.25 m.", 80, 0.001, 1.25, 0, 1),
         ("A 2.0 kg box falls from rest off a shelf 2.0 m above the floor and lands on a table 0.80 m above the floor.", 2, 1, 2, 0.8, 2),
         ("A 0.50 kg ball falls from rest from a window 12 m above the ground and lands on a balcony 2.0 m above the ground.", 0.5, 1, 12, 2, 2),
-        ("A 3.0 kg bag falls from rest off a cupboard 1.8 m above the floor and lands on a bed 0.75 m above the floor.", 3, 1, 1.8, 0.75, 2),
+        ("A 3.0 kg bag falls from rest off a cupboard 1.8 m above the floor and lands on a bed 0.80 m above the floor.", 3, 1, 1.8, 0.8, 2),
         ("A 0.40 kg ball falls from rest from a ledge 6.5 m above the ground and lands on a wall 1.5 m above the ground.", 0.4, 1, 6.5, 1.5, 2),
-        ("A 1.2 kg brick falls from rest from a scaffold 15 m above the ground and lands on a roof 3.0 m above the ground.", 1.2, 1, 15, 3, 2),
+        ("A 2.5 kg brick falls from rest from a scaffold 15 m above the ground and lands on a roof 3.0 m above the ground.", 2.5, 1, 15, 3, 2),
         ("A 0.25 kg ball falls from rest from a branch 9.0 m above the ground and lands on a shed roof 1.4 m above the ground.", 0.25, 1, 9, 1.4, 2)]:
     v.append({"txt": txt, "m": m, "mk": mk, "h1": h1, "h2": h2, "answer": r6(m * mk * 10 * (h1 - h2)), "_b": b})
 numeric("S35-16", "P4.15", 2, "{txt} Air resistance can be ignored. Take g = 10 N/kg. What is its kinetic energy just before it lands?", "J", v,
@@ -629,7 +654,7 @@ numeric("S35-17", "P4.15", 3, "A ball of mass {ms} is dropped from rest from a h
 
 v = []
 for m, ms, sp, vs in [(0.2, "0.20 kg", 6, "6.0 m/s"), (0.5, "0.50 kg", 8, "8.0 m/s"), (0.15, "0.15 kg", 10, "10 m/s"), (0.06, "0.060 kg", 4, "4.0 m/s"),
-                      (0.4, "0.40 kg", 12, "12 m/s"), (0.25, "0.25 kg", 15, "15 m/s"), (1, "1.0 kg", 3, "3.0 m/s")]:
+                      (0.4, "0.40 kg", 12, "12 m/s"), (0.25, "0.25 kg", 14, "14 m/s"), (1, "1.0 kg", 3, "3.0 m/s")]:
     v.append({"m": m, "ms": ms, "v": sp, "vs": vs, "answer": r6(sp * sp / 20)})
 numeric("S35-18", "P4.15", 3, "A ball of mass {ms} is thrown straight up at {vs}. Air resistance can be ignored. Take g = 10 N/kg. How high does it rise above the point where it was thrown?", "m", v,
         "At the top the ball stops for an instant, so all its kinetic energy has become gravitational potential energy: ½ × m × v² = m × g × h. So h = v² ÷ 2g = v² ÷ 20.",
@@ -638,12 +663,12 @@ numeric("S35-18", "P4.15", 3, "A ball of mass {ms} is thrown straight up at {vs}
 
 v = []
 for obj, m, ms, mk, h, hs, hk, sp, b in [
-        ("box", 2, "2.0 kg", 1, 3, "3.0 m", 1, 7, 0), ("book", 0.5, "0.50 kg", 1, 4, "4.0 m", 1, 8, 0), ("sack of sand", 30, "30 kg", 1, 2.5, "2.5 m", 1, 5, 0),
-        ("wooden block", 1.2, "1.2 kg", 1, 5, "5.0 m", 1, 9, 0), ("crate", 4, "4.0 kg", 1, 1.8, "1.8 m", 1, 5, 0), ("loaded sledge", 70, "70 kg", 1, 20, "20 m", 1, 15, 0),
+        ("box", 2, "2.0 kg", 1, 3, "3.0 m", 1, 7, 0), ("book", 0.5, "0.50 kg", 1, 4, "4.0 m", 1, 8, 0), ("sack of sand", 30, "30 kg", 1, 2.5, "2.5 m", 1, 6, 0),
+        ("wooden block", 1, "1.0 kg", 1, 5, "5.0 m", 1, 8, 0), ("crate", 4, "4.0 kg", 1, 1.8, "1.8 m", 1, 5, 0), ("loaded sledge", 70, "70 kg", 1, 20, "20 m", 1, 15, 0),
         ("plastic block", 200, "200 g", 0.001, 1.5, "1.5 m", 1, 5, 1), ("small block", 50, "50 g", 0.001, 2, "2.0 m", 1, 6, 1), ("block", 400, "400 g", 0.001, 0.9, "0.90 m", 1, 4, 1),
-        ("block of ice", 120, "120 g", 0.001, 2.5, "2.5 m", 1, 6, 1), ("puck", 250, "250 g", 0.001, 1.6, "1.6 m", 1, 5, 1), ("toy sledge", 80, "80 g", 0.001, 3.2, "3.2 m", 1, 7, 1),
-        ("wooden block", 200, "200 g", 0.001, 80, "80 cm", 0.01, 3, 2), ("block", 500, "500 g", 0.001, 45, "45 cm", 0.01, 2, 2), ("puck", 150, "150 g", 0.001, 60, "60 cm", 0.01, 3, 2),
-        ("block of ice", 100, "100 g", 0.001, 90, "90 cm", 0.01, 4, 2), ("small box", 300, "300 g", 0.001, 50, "50 cm", 0.01, 2.5, 2)]:
+        ("block of ice", 120, "120 g", 0.001, 2.5, "2.5 m", 1, 6, 1), ("puck", 250, "250 g", 0.001, 1.6, "1.6 m", 1, 4, 1), ("toy sledge", 80, "80 g", 0.001, 3.2, "3.2 m", 1, 7, 1),
+        ("wooden block", 200, "200 g", 0.001, 80, "80 cm", 0.01, 3, 2), ("block", 500, "500 g", 0.001, 45, "45 cm", 0.01, 1, 2), ("puck", 150, "150 g", 0.001, 60, "60 cm", 0.01, 2, 2),
+        ("block of ice", 100, "100 g", 0.001, 90, "90 cm", 0.01, 4, 2), ("small box", 300, "300 g", 0.001, 50, "50 cm", 0.01, 2, 2)]:
     v.append({"obj": obj, "m": m, "ms": ms, "mk": mk, "h": h, "hs": hs, "hk": hk, "v": sp, "vs": ("%.1f m/s" % sp) if sp < 10 else "%d m/s" % sp,
               "answer": r6(m * mk * 10 * h * hk - 0.5 * m * mk * sp * sp), "_b": b})
 numeric("S35-19", "P4.15", 3,
@@ -730,9 +755,9 @@ twotier("S35-24", "P4.15", 3, "A 0.10 kg ball and a 1.0 kg ball are dropped from
          o("The 1.0 kg ball is faster", why="It has 10 times the GPE, but it needs 10 times the KE to reach each speed, so the speeds come out the same."),
          o("The 0.10 kg ball is faster", why="It has less mass to speed up, but also 10 times less GPE to turn into KE, so the speeds are the same.")],
         "Why?",
-        [o("Each kilogram of each ball gains the same KE, so they reach the same speed.", True, sup="Both have the same speed"),
-         o("The 1.0 kg ball loses more GPE, so it reaches a higher speed.", why="It loses 10 times the GPE, but it needs 10 times the KE for each m/s. Its speed ends up the same.", sup="The 1.0 kg ball is faster"),
-         o("Gravity pulls harder on the 1.0 kg ball, so it reaches a higher speed.", why="The pull is 10 times bigger, but there is 10 times the mass to speed up. Both reach the same speed.", sup="The 1.0 kg ball is faster"),
+        [o("Each kilogram of either ball gains equal KE, so the speeds are equal.", True, sup="Both have the same speed"),
+         o("The 1.0 kg ball loses more GPE, so it reaches a higher final speed.", why="It loses 10 times the GPE, but it needs 10 times the KE for each m/s. Its speed ends up the same.", sup="The 1.0 kg ball is faster"),
+         o("Gravity pulls equally hard on both balls, so the speeds are equal.", why="The speeds are equal, but gravity pulls 10 times harder on the 1.0 kg ball. It also has 10 times the mass to speed up, so each kilogram gains the same KE.", sup="Both have the same speed"),
          o("The 0.10 kg ball is easier to speed up, so it reaches a higher speed.", why="It is easier to speed up, but gravity pulls on it 10 times less, in the same ratio. Both reach the same speed.", sup="The 0.10 kg ball is faster")],
         "GPE lost = KE gained: m × g × h = ½ × m × v². Mass is on both sides, so it cancels: v² = 2 × g × h. With no air resistance, objects dropped from the same height land at the same speed.",
         ["conservation of energy", "kinetic energy", "gravitational potential energy"], not_with=["S35-17"])

@@ -6,12 +6,12 @@
    "Greater power means energy is transferred faster: the same work done in less time. It doesn't always mean more energy in total."
   ],
   "ex": {
-   "q": "Motor A transfers 600 J in 30 s. Motor B transfers 600 J in 20 s. Which has the greater power?",
+   "q": "Motor A transfers 600 J in 40 s. Motor B transfers 600 J in 25 s. Which has the greater power?",
    "steps": [
-    "A: P = 600 ÷ 30",
-    " = 20 W",
-    "B: P = 600 ÷ 20",
-    " = 30 W",
+    "A: P = 600 ÷ 40",
+    " = 15 W",
+    "B: P = 600 ÷ 25",
+    " = 24 W",
     "B has the greater power: the same energy in less time."
    ]
   },
@@ -23,7 +23,7 @@
    "power = work done ÷ time taken, P = W ÷ t: W in J and t in s give P in W.",
    "Rearrange as needed: W = P × t, or t = W ÷ P.",
    "Convert first: kW and kJ × 1000, MJ × 1 000 000, minutes × 60, hours × 3600, one day = 86 400 s.",
-   "Learn this equation well enough to write it down and use it: papers can ask you to state it."
+   "Learn this equation well enough to write it down, rearrange it and use it."
   ],
   "ex": {
    "q": "A 2.0 kW heater is switched on for 4.0 minutes. How much energy does it transfer?",
@@ -37,6 +37,6 @@
    ]
   },
   "wrong": "Leaving the time in minutes or hours (or missing a factor of 60 when changing hours to seconds), or not changing kJ and kW to J and W.",
-  "right": "Change every value to J, W and s before substituting: 4.0 minutes = 240 s, so W = 2000 × 240 = 480 000 J."
+  "right": "Change every value to J, W and s before substituting: 4.0 minutes is 240 s, so W = 2000 × 240."
  }
 }

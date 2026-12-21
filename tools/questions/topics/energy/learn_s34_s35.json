@@ -22,12 +22,12 @@
   "key": [
    "Work done = energy transferred. 1 J of work transfers 1 J of energy.",
    "When a force moves an object, energy is transferred mechanically.",
-   "Friction that slows an object does work equal to the kinetic energy it loses: that energy goes to thermal stores."
+   "On a level surface, friction that slows an object does work equal to the kinetic energy it loses: that energy goes to thermal stores."
   ],
   "ex": {
-   "q": "A trolley has 750 J in its kinetic store. A steady friction force stops it in 25 m. Calculate the friction force.",
+   "q": "A trolley moving on a level floor has 750 J in its kinetic store. A steady friction force stops it in 25 m. Calculate the friction force.",
    "steps": [
-    "work done by friction = 750 J",
+    "Work done by friction = 750 J",
     "F = W ÷ d",
     " = 750 ÷ 25",
     " = 30 N"
@@ -53,7 +53,7 @@
    ]
   },
   "wrong": "Leaving the mass in grams (250 × 10 × 2.0 = 5000 J), or leaving out g.",
-  "right": "Change grams to kilograms first (250 g = 0.25 kg), then GPE = 0.25 × 10 × 2.0 = 5.0 J."
+  "right": "Change grams to kilograms first (250 g is 0.25 kg) and always multiply by g: GPE = 0.25 × 10 × 2.0."
  },
  "P4.14": {
   "key": [
@@ -81,14 +81,14 @@
    "With friction: GPE lost = KE gained + work done against friction. So work against friction = GPE lost − KE gained."
   ],
   "ex": {
-   "q": "A 0.40 kg ball rolls from rest down a slope 2.0 m high and reaches 6.0 m/s. Take g = 10 N/kg. Calculate the work done against friction.",
+   "q": "A 0.60 kg block slides from rest down a slope 3.5 m high and reaches 8.0 m/s at the bottom. Air resistance can be ignored. Take g = 10 N/kg. Calculate the work done against friction.",
    "steps": [
-    "GPE lost = 0.40 × 10 × 2.0",
-    " = 8.0 J",
-    "KE gained = 0.5 × 0.40 × 6.0²",
-    " = 7.2 J",
-    "work against friction = 8.0 − 7.2",
-    " = 0.80 J"
+    "GPE lost = 0.60 × 10 × 3.5",
+    " = 21 J",
+    "KE gained = 0.5 × 0.60 × 8.0²",
+    " = 19.2 J",
+    "Work against friction = 21 − 19.2",
+    " = 1.8 J"
    ]
   },
   "wrong": "Adding the KE to the GPE instead of subtracting, or not converting the mass from grams to kilograms.",

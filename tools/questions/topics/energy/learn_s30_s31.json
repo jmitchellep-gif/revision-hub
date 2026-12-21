@@ -24,10 +24,10 @@
    "Wasted energy still exists: it is dissipated, mostly into the thermal store of the surroundings."
   ],
   "ex": {
-   "q": "A ball is dropped from rest. Its gravitational store decreases by 45 J as it falls. Air resistance transfers 3 J to the thermal store of the air. How much energy is in its kinetic store just before it lands?",
+   "q": "A ball is dropped from rest. Its gravitational store decreases by 30 J as it falls. Air resistance transfers 2 J to the thermal store of the air. How much energy is in its kinetic store just before it lands?",
    "steps": [
-    "energy in kinetic store = 45 − 3",
-    " = 42 J"
+    "Energy in kinetic store = 30 − 2",
+    " = 28 J"
    ]
   },
   "wrong": "Writing that energy is 'lost', 'used up' or 'removed', or writing only that energy can't be created (or only that it can't be destroyed).",
@@ -41,14 +41,14 @@
    "Learn this equation well enough to write it down and use it: papers can ask you to state it."
   ],
   "ex": {
-   "q": "A motor is supplied with 2.0 kJ and transfers 1500 J usefully. Find its efficiency.",
+   "q": "A lamp is supplied with 2.5 kJ and transfers 400 J usefully. Find its efficiency.",
    "steps": [
-    "2.0 kJ = 2000 J",
-    "efficiency = 1500 ÷ 2000 × 100%",
-    " = 75%"
+    "Energy supplied = 2500 J",
+    "Efficiency = 400 ÷ 2500 × 100%",
+    " = 16%"
    ]
   },
-  "wrong": "Mixing up the useful and total energies (dividing the wrong way, or using the wasted energy), which can give an answer over 100%.",
+  "wrong": "Mixing up the energies: dividing the wrong way (which gives an answer over 100%) or using the wasted energy as the useful energy.",
   "right": "Useful energy goes on top and the energy supplied underneath: efficiency = useful ÷ total supplied × 100%."
  },
  "P4.5": {
@@ -58,12 +58,12 @@
    "Whether energy is useful depends on the job: heating is wasted in a lamp but useful in a heater. Most wasted energy ends up in the thermal store of the surroundings."
   ],
   "ex": {
-   "q": "A motor is supplied with 500 J and transfers 350 J usefully. With 1 small square = 10 J, how wide is the wasted arrow?",
+   "q": "A motor is supplied with 800 J and transfers 600 J usefully. With 1 small square = 20 J, how wide is the wasted arrow?",
    "steps": [
-    "wasted energy = 500 − 350",
-    " = 150 J",
-    "width = 150 ÷ 10",
-    " = 15 small squares"
+    "Wasted energy = 800 − 600",
+    " = 200 J",
+    "Width = 200 ÷ 20",
+    " = 10 small squares"
    ]
   },
   "wrong": "Drawing the arrows with widths that are not to scale, or leaving the input, useful and wasted arrows unlabelled.",

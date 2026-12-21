@@ -608,6 +608,8 @@
     "heat",
     "thermal",
     "gravity",
+    "the force of gravity",
+    "by gravity",
     "kinetically",
     "mechanical store",
     "mechanical energy store",
@@ -646,7 +648,10 @@
      "kinetically",
      "mechanical store",
      "mechanical energy store",
-     "the mechanical store"
+     "the mechanical store",
+     "the force of gravity",
+     "gravitational",
+     "by gravity"
     ]
    },
    "feedback": "When a force moves an object, energy is transferred mechanically: the force does work. Here the student's push transfers energy from the student's chemical store to the box.",
@@ -674,6 +679,8 @@
     "pushing": "Pushing is the force. The name for energy transferred by a force is 'mechanically'.",
     "by pushing": "Pushing is the force. The name for energy transferred by a force is 'mechanically'.",
     "gravity": "Gravity isn't what moves the box. The student's push transfers energy mechanically.",
+    "the force of gravity": "Gravity acts downwards and the box moves along the level floor, so gravity transfers no energy to it. The push does: mechanically.",
+    "by gravity": "Gravity acts downwards and the box moves along the level floor, so gravity transfers no energy to it. The push does: mechanically.",
     "kinetically": "Kinetic is a store, not a way of transferring energy. A force moving the box transfers energy mechanically.",
     "mechanical store": "Mechanical is a way of transferring energy, not a store. The answer is mechanically.",
     "mechanical energy store": "Mechanical is a way of transferring energy, not a store. The answer is mechanically.",
@@ -708,7 +715,9 @@
     "radiation",
     "friction",
     "isnt",
-    "store"
+    "store",
+    "gravity",
+    "gravitational"
    ],
    "use": [
     "check",
@@ -739,7 +748,9 @@
     "elastic energy store",
     "strain energy",
     "strain energy store",
-    "elastic strain"
+    "elastic strain",
+    "elastic not kinetic",
+    "elastic store not kinetic"
    ],
    "reject": [
     "potential",
@@ -774,7 +785,9 @@
      "elasic",
      "elastic potential",
      "strain energy",
-     "elastic strain energy"
+     "elastic strain energy",
+     "elastic, not kinetic",
+     "elastic store, not kinetic"
     ],
     "wrong": [
      "potential",
@@ -1108,9 +1121,9 @@
      "why": "The magnets are held still at the end, so they have no kinetic store. The work done pulling them apart went into their magnetic store."
     },
     {
-     "t": "Their magnetic and kinetic stores",
+     "t": "Their kinetic and elastic stores",
      "ok": false,
-     "why": "The magnetic store does increase, but the magnets are held still at the end, so their kinetic store hasn't increased."
+     "why": "The magnets are held still at the end, so they have no kinetic store, and nothing has been stretched or squashed. The work done went into their magnetic store."
     },
     {
      "t": "Their magnetic and elastic stores",
@@ -1236,7 +1249,15 @@
     "pan",
     "thermal store of the burner",
     "thermal store of the air",
-    "thermal store of the gas"
+    "thermal store of the gas",
+    "the gas's thermal store",
+    "the gas heats the water",
+    "the gas",
+    "gas",
+    "it heats the water",
+    "heats up",
+    "the water heats up",
+    "chemical store of the gas"
    ],
    "tests": {
     "right": [
@@ -1251,7 +1272,10 @@
      "termal store",
      "thermal (heat) energy",
      "internal energy",
-     "thermal energy store of the water"
+     "thermal energy store of the water",
+     "thermal store increases as it heats up",
+     "heat energy from the gas",
+     "its thermal store, as the water heats up"
     ],
     "wrong": [
      "kinetic",
@@ -1265,7 +1289,12 @@
      "not thermal",
      "thermal store of the pan",
      "thermal store of the burner",
-     "the pan heats up"
+     "the pan heats up",
+     "thermal store of the gas",
+     "the gas's thermal store",
+     "the gas heats the water",
+     "gas",
+     "heats up"
     ]
    },
    "feedback": "The water gets hotter, so its thermal store increases. The energy comes from the chemical store of the gas (and oxygen) and reaches the water by heating.",
@@ -1292,7 +1321,15 @@
     "pan": "The question asks about the water. Name its store: thermal.",
     "thermal store of the burner": "The question asks about the water. Its thermal store increases.",
     "thermal store of the air": "The question asks about the water. Its thermal store increases.",
-    "thermal store of the gas": "The gas's chemical store decreases. The question asks about the water: its thermal store increases."
+    "the gas's thermal store": "The gas's chemical store decreases. The question asks about the water: its thermal store increases.",
+    "thermal store of the gas": "The gas's chemical store decreases. The question asks about the water: its thermal store increases.",
+    "chemical store of the gas": "That store decreases. The question asks which store of the water increases: its thermal store.",
+    "the gas heats the water": "That says how the water gets hotter. Name the store of the water that increases: thermal.",
+    "it heats the water": "That says how the water gets hotter. Name the store of the water that increases: thermal.",
+    "heats up": "That's what happens. Name the store that increases: thermal.",
+    "the water heats up": "That's what happens. Name the store that increases: thermal.",
+    "the gas": "The gas is where the energy comes from (its chemical store). Name the store of the water that increases: thermal.",
+    "gas": "The gas is where the energy comes from (its chemical store). Name the store of the water that increases: thermal."
    },
    "accept_if": [
     [
@@ -1311,11 +1348,9 @@
     "kinetic",
     "decreases",
     "heating",
-    "heats",
     "gravitational",
     "pan",
     "burner",
-    "gas",
     "air"
    ],
    "use": [
@@ -1488,17 +1523,17 @@
    "stem": "Which statement describes the principle of conservation of energy?",
    "options": [
     {
-     "t": "Energy can't be created, and it can't be destroyed.",
+     "t": "Energy cannot be created, and it cannot be destroyed.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Energy can be created, but it can't be destroyed.",
+     "t": "Energy can be created, but it cannot be destroyed.",
      "ok": false,
      "why": "Nothing creates energy. Burning a fuel, for example, transfers energy that was already in the fuel's chemical store."
     },
     {
-     "t": "Energy can't be created, but it can be destroyed.",
+     "t": "Energy cannot be created, but it can be destroyed.",
      "ok": false,
      "why": "Wasted energy still exists. It spreads out, usually into the thermal store of the surroundings."
     },
@@ -2022,7 +2057,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Friction and air resistance transfer it to thermal stores.",
+      "t": "The pendulum's energy is transferred to thermal stores around it.",
       "ok": true,
       "why": "",
       "sup": "It stays the same"
@@ -2068,22 +2103,22 @@
    "stem": "A ball is dropped onto a hard floor. At the top of each bounce, its gravitational store is smaller than it was at the top of the bounce before. What has happened to the difference?",
    "options": [
     {
-     "t": "It has gone to the thermal stores of the ball, floor and air.",
+     "t": "It has been transferred to thermal stores in the ball, floor and air.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It has been destroyed each time the ball has hit the floor.",
+     "t": "It has been destroyed each time the ball has hit the hard floor.",
      "ok": false,
      "why": "Energy can't be destroyed. Each impact transfers some of it to the thermal stores of the ball and floor (some goes by sound first)."
     },
     {
-     "t": "It has been transferred to the ball's elastic store, where it stays.",
+     "t": "It has been stored as elastic energy in the ball, where it stays.",
      "ok": false,
      "why": "The ball's elastic store fills as it squashes, but empties again as it springs back. The energy that doesn't come back is in thermal stores."
     },
     {
-     "t": "It has been used up by the force of gravity pulling on the ball.",
+     "t": "It has been used up by the force of gravity pulling the ball down.",
      "ok": false,
      "why": "Gravity transfers energy between the gravitational and kinetic stores. It doesn't use energy up."
     }
@@ -2113,12 +2148,12 @@
    "stem": "A toy car runs on a battery until the battery is flat, and then it stops. Which statements are true? Choose all that apply.",
    "options": [
     {
-     "t": "In the end, all the battery's energy is in thermal stores.",
+     "t": "In the end, all the energy from the battery is in thermal stores.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The battery's energy equals the useful plus the wasted energy.",
+     "t": "The energy from the battery equals the useful plus the wasted energy.",
      "ok": true,
      "why": ""
     },
@@ -2172,9 +2207,7 @@
     "heat",
     "heat energy",
     "internal energy",
-    "thermal energy store",
-    "heat lost to the surroundings",
-    "heat lost to surroundings"
+    "thermal energy store"
    ],
    "reject": [
     "kinetic",
@@ -2196,7 +2229,16 @@
     "the air",
     "air",
     "the surroundings",
-    "surroundings"
+    "surroundings",
+    "lost as heat and sound",
+    "heat lost to the surroundings",
+    "heat lost to surroundings",
+    "heat lost",
+    "energy lost as heat",
+    "lost as heat to the surroundings",
+    "it becomes heat and sound",
+    "heat and sound",
+    "thermal and sound"
    ],
    "tests": {
     "right": [
@@ -2214,10 +2256,8 @@
      "thermal (heat) store of brakes",
      "the brakes get hot",
      "kinetic to thermal store of brakes",
-     "heat lost to the surroundings",
-     "heat lost to surroundings",
-     "lost as heat to the surroundings",
-     "lost as heat and sound"
+     "thermal store of the brakes and the air",
+     "heat energy in the brakes and the air"
     ],
     "wrong": [
      "kinetic",
@@ -2231,7 +2271,17 @@
      "nowhere",
      "it is not in the thermal store",
      "surroundings",
-     "elastic"
+     "elastic",
+     "heat lost to the surroundings",
+     "heat lost to surroundings",
+     "lost as heat to the surroundings",
+     "lost as heat and sound",
+     "heat lost",
+     "energy lost as heat",
+     "it becomes heat and sound",
+     "thermal and sound",
+     "heat and sound",
+     "it is lost as heat"
     ]
    },
    "feedback": "The energy hasn't disappeared: friction in the brakes transfers it mechanically to the thermal store of the brakes, which then heats the surroundings. Energy can't be destroyed.",
@@ -2260,7 +2310,16 @@
     "the air": "Which store of the air? Say the thermal store.",
     "air": "Which store of the air? Say the thermal store.",
     "the surroundings": "Which store of the surroundings? Say the thermal store.",
-    "surroundings": "Which store of the surroundings? Say the thermal store."
+    "surroundings": "Which store of the surroundings? Say the thermal store.",
+    "lost as heat and sound": "Energy isn't lost, and sound is a transfer, not a store. Name the store it goes to: the thermal store of the brakes and surroundings.",
+    "heat lost to the surroundings": "Energy isn't lost. Name the store it goes to: the thermal store of the brakes and surroundings.",
+    "heat lost to surroundings": "Energy isn't lost. Name the store it goes to: the thermal store of the brakes and surroundings.",
+    "lost as heat to the surroundings": "Energy isn't lost. Name the store it goes to: the thermal store of the brakes and surroundings.",
+    "heat lost": "Energy isn't lost. Name the store it goes to: the thermal store of the brakes and surroundings.",
+    "energy lost as heat": "Energy isn't lost. Name the store it goes to: the thermal store of the brakes and surroundings.",
+    "it becomes heat and sound": "Sound is a transfer, not a store. Name the one store the energy ends up in: the thermal store of the brakes and surroundings.",
+    "heat and sound": "Sound is a transfer, not a store. Name the one store the energy ends up in: the thermal store of the brakes and surroundings.",
+    "thermal and sound": "Sound is a transfer, not a store. Name the one store the energy ends up in: the thermal store of the brakes and surroundings."
    },
    "accept_if": [
     [
@@ -2290,7 +2349,9 @@
     "destroyed",
     "disappears",
     "nowhere",
-    "isnt"
+    "isnt",
+    "lost",
+    "sound"
    ],
    "use": [
     "check",
@@ -2326,14 +2387,14 @@
       "why": "If all of it went, the ball wouldn't bounce at all. Only some is transferred to thermal stores."
      },
      {
-      "t": "When it hits the floor, some of the energy is transferred to the floor's kinetic store.",
+      "t": "When it hits the floor, some of the energy is transferred to the ball's chemical store.",
       "ok": false,
-      "why": "The floor barely moves. Any vibration soon dies away, and the energy that isn't returned ends up in the thermal stores of the ball and floor."
+      "why": "No chemical reaction happens when the ball hits the floor. The energy that isn't returned ends up in the thermal stores of the ball and floor."
      },
      {
-      "t": "When it hits the floor, all of the energy is transferred to the floor's kinetic store.",
+      "t": "When it hits the floor, all of the energy is transferred to the ball's chemical store.",
       "ok": false,
-      "why": "The floor barely moves, and if all the energy went the ball wouldn't bounce at all."
+      "why": "No chemical reaction happens in the ball, and if all the energy went the ball wouldn't bounce at all. Only some goes, to thermal stores."
      }
     ]
    },
@@ -3295,9 +3356,9 @@
       "sup": "A reading must be wrong"
      },
      {
-      "t": "Efficiency is the useful output ÷ the energy supplied: 540 ÷ 450.",
+      "t": "A motor can be over 100% efficient when it runs very fast.",
       "ok": false,
-      "why": "That sum gives 1.2, or 120%, which is impossible. A device can't give out more energy than it is supplied with.",
+      "why": "No device can be over 100% efficient, however fast it runs: the useful output can never be more than the energy supplied. So 540 J out from 450 J in means a reading is wrong.",
       "sup": "The motor is 120% efficient"
      },
      {
@@ -3307,9 +3368,9 @@
       "sup": "The motor is 83% efficient"
      },
      {
-      "t": "A well-designed motor gives out more energy than it takes in.",
+      "t": "A spinning motor makes extra energy, so its output can be larger.",
       "ok": false,
-      "why": "No device can create energy. The useful output is always less than the energy supplied.",
+      "why": "A motor can't make energy. It only transfers the energy it is supplied with, so its useful output must be less than the 450 J supplied.",
       "sup": "The motor is creating energy"
      }
     ]
@@ -3516,12 +3577,12 @@
      {
       "t": "Efficiency = 9 ÷ 60 ÷ 100%",
       "ok": false,
-      "why": "9 ÷ 60 is right, but dividing by 100% gives 0.0015%. Multiply by 100% to turn the fraction into a percentage."
+      "why": "9 ÷ 60 = 0.15 is right, but dividing by 100 gives 0.0015, far too small. Multiply by 100% to turn the fraction 0.15 into 15%."
      },
      {
       "t": "Efficiency = 60 ÷ 9 ÷ 100%",
       "ok": false,
-      "why": "Dividing by 100 makes the answer look sensible (6.67%), but 60 ÷ 9 is still upside down. Useful energy goes on top: 9 ÷ 60."
+      "why": "Dividing by 100 gives 0.0667, which looks small enough, but 60 ÷ 9 is still upside down. Useful energy goes on top: 9 ÷ 60."
      },
      {
       "t": "Efficiency = (60 − 9) ÷ 60 × 100%",
@@ -3849,7 +3910,7 @@
    "spec": "P4.5",
    "type": "twotier",
    "level": 2,
-   "stem": "A filament lamp and an LED lamp each give out 10 J of light every second. The LED lamp is more efficient.",
+   "stem": "A filament lamp and an LED lamp each give out 10 J of light every second. The filament lamp is 5% efficient and the LED lamp is 40% efficient.",
    "tier1": {
     "q": "Which lamp needs less energy supplied to it each second?",
     "options": [
@@ -3874,7 +3935,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "A larger fraction of the LED's energy supply becomes light.",
+      "t": "The LED wastes a smaller fraction of its supply, so it needs less.",
       "ok": true,
       "why": "",
       "sup": "The LED lamp"
@@ -3892,9 +3953,9 @@
       "sup": "The filament lamp"
      },
      {
-      "t": "The LED is more efficient, so it needs more energy for the same light.",
+      "t": "The LED's efficiency is higher, so it needs more energy for the same light.",
       "ok": false,
-      "why": "More efficient means a bigger fraction of the energy supplied is useful, so less is needed for the same light.",
+      "why": "Higher efficiency means a bigger fraction of the energy supplied is useful, so less is needed for the same light.",
       "sup": "The filament lamp"
      }
     ]
@@ -3951,7 +4012,15 @@
     "heating",
     "dissipated to the surroundings",
     "the environment",
-    "dissipated"
+    "dissipated",
+    "lost as heat and sound",
+    "heat lost to the surroundings",
+    "heat lost to surroundings",
+    "lost as heat",
+    "heat lost",
+    "thermal and sound",
+    "heat and sound",
+    "thermal and sound stores"
    ],
    "tests": {
     "right": [
@@ -3965,8 +4034,8 @@
      "thermal store (heat)",
      "thermall store",
      "into the thermal store of the room",
-     "heat lost to the surroundings",
-     "lost as heat and sound"
+     "thermal store of the air and the device",
+     "thermal energy of the room"
     ],
     "wrong": [
      "sound",
@@ -3977,7 +4046,12 @@
      "lost",
      "destroyed",
      "by heating",
-     "not thermal"
+     "not thermal",
+     "lost as heat and sound",
+     "heat lost to the surroundings",
+     "thermal and sound",
+     "heat and sound",
+     "lost as heat"
     ]
    },
    "feedback": "Wasted energy is dissipated: it spreads out, mostly into the thermal store of the surroundings, which warm up slightly. It still exists, but it is too spread out to be useful.",
@@ -4005,7 +4079,15 @@
     "dissipated to the surroundings": "That says what happens to it. Name the store it ends up in: the thermal store of the surroundings.",
     "dissipated": "That's what happens to it. Name the store it ends up in: the thermal store of the surroundings.",
     "the environment": "That's where it goes. Name the store: the thermal store of the surroundings.",
-    "heating": "That's how it gets there. Name the store it ends up in: thermal."
+    "heating": "That's how it gets there. Name the store it ends up in: thermal.",
+    "lost as heat and sound": "Sound is a transfer, not a store, and the energy isn't lost. Name the store: thermal.",
+    "heat lost to the surroundings": "The energy isn't lost: it is still there. Name the store: the thermal store of the surroundings.",
+    "heat lost to surroundings": "The energy isn't lost: it is still there. Name the store: the thermal store of the surroundings.",
+    "lost as heat": "The energy isn't lost: it is still there. Name the store: the thermal store of the surroundings.",
+    "heat lost": "The energy isn't lost: it is still there. Name the store: the thermal store of the surroundings.",
+    "thermal and sound": "Sound is a transfer, not a store. Name the one store wasted energy ends up in: thermal.",
+    "heat and sound": "Sound is a transfer, not a store. Name the one store wasted energy ends up in: thermal.",
+    "thermal and sound stores": "Sound is a transfer, not a store. Name the one store wasted energy ends up in: thermal."
    },
    "accept_if": [
     [
@@ -4024,7 +4106,9 @@
     "kinetic",
     "heating",
     "destroyed",
-    "isnt"
+    "isnt",
+    "lost",
+    "sound"
    ],
    "use": [
     "check",
@@ -4363,9 +4447,9 @@
       "why": "No light or sound carries energy along the cable. A current does, so it is transferred electrically."
      },
      {
-      "t": "Energy is transferred to the fan mechanically from the motor.",
+      "t": "Energy is transferred to the fan kinetically from the mains.",
       "ok": false,
-      "why": "The motor is part of the fan. The line is about how energy reaches the fan from the mains: a current carries it, so it is transferred electrically."
+      "why": "Kinetic is a store, not a way of transferring energy. A current carries the energy from the mains, so it is transferred electrically."
      }
     ]
    },
@@ -4762,32 +4846,32 @@
     "q": "What happens to the particles of the spoon?",
     "options": [
      {
-      "t": "Particles at the hot end vibrate more and pass energy to their neighbours",
+      "t": "Particles at the hot end vibrate more and make their neighbours vibrate more.",
       "ok": true,
       "why": "",
       "sup": "Conduction"
      },
      {
-      "t": "Particles at the hot end get bigger and push on their neighbours",
+      "t": "Particles at the hot end get bigger and push on their neighbours.",
       "ok": false,
-      "why": "Particles don't get bigger when heated. They vibrate more and pass energy on.",
+      "why": "Particles don't get bigger when heated. They vibrate more and collide with their neighbours, passing the vibrations on.",
       "sup": "Conduction"
      },
      {
-      "t": "Particles at the hot end become less dense and rise up the handle",
+      "t": "Particles at the hot end become less dense and rise up the handle.",
       "ok": false,
       "why": "Particles don't change density, and in a solid they can't flow upwards. That would be convection, which needs a fluid.",
       "sup": "Convection"
      },
      {
-      "t": "Particles at the hot end give out infrared that travels up the handle",
+      "t": "Particles at the hot end give out infrared that travels up the handle.",
       "ok": false,
-      "why": "Energy moves along a solid by particles passing it on to their neighbours, not by waves travelling inside it.",
+      "why": "Energy moves along a solid by vibrating particles colliding with their neighbours and passing the vibrations on, not by waves travelling inside it.",
       "sup": "Radiation"
      }
     ]
    },
-   "feedback": "In a solid the particles are always vibrating. At the hot end they vibrate more and pass energy on to neighbouring particles, so energy is conducted along the spoon.",
+   "feedback": "In a solid the particles are always vibrating. At the hot end they vibrate more, and they collide with neighbouring particles, passing the vibrations on. So energy is conducted along the spoon.",
    "key_terms": [
     "conduction",
     "particles",
@@ -4812,27 +4896,27 @@
    "stem": "One end of a metal bar is heated in a flame. Which statement describes what happens to the particles of the bar?",
    "options": [
     {
-     "t": "Particles at the hot end vibrate more and pass energy to their neighbours.",
+     "t": "Particles at the hot end vibrate more and collide with their neighbours.",
      "ok": true,
      "why": ""
     },
     {
      "t": "Particles at the hot end vibrate more and carry energy to the cold end.",
      "ok": false,
-     "why": "They do vibrate more, but they stay in fixed positions. They pass energy to their neighbours; they don't travel to the cold end."
+     "why": "They do vibrate more, but they stay in fixed positions. They collide with their neighbours and pass the vibrations on; they don't travel to the cold end."
     },
     {
-     "t": "Particles at the hot end move along the bar and pass energy to their neighbours.",
+     "t": "Particles at the hot end move along the bar and collide with their neighbours.",
      "ok": false,
      "why": "Particles in a solid can't move along the bar: they vibrate about fixed positions. Heating makes them vibrate more."
     },
     {
      "t": "Particles at the hot end move along the bar and carry energy to the cold end.",
      "ok": false,
-     "why": "Particles in a solid stay in fixed positions. They vibrate more and pass energy on; they don't travel along the bar."
+     "why": "Particles in a solid stay in fixed positions. They vibrate more and collide with their neighbours; they don't travel along the bar."
     }
    ],
-   "feedback": "In a solid the particles are always vibrating about fixed positions. Heating one end makes the particles there vibrate more, and they pass energy on to their neighbours. This is conduction.",
+   "feedback": "In a solid the particles are always vibrating about fixed positions. Heating one end makes the particles there vibrate more. They collide with neighbouring particles and pass the vibrations on along the bar. This is conduction.",
    "key_terms": [
     "conduction",
     "particles",
@@ -4864,7 +4948,7 @@
     {
      "t": "Its particles are far apart, so they cannot vibrate or move at all.",
      "ok": false,
-     "why": "Air particles move about quickly. Air conducts poorly because its particles are far apart, so they rarely pass energy on."
+     "why": "Air particles move about quickly. Air conducts poorly because its particles are far apart, so they rarely collide to pass energy on."
     },
     {
      "t": "Its particles are close together, so energy is rarely passed from one to the next.",
@@ -4877,7 +4961,7 @@
      "why": "Particles in a gas are far apart and move about quickly. They conduct poorly because they are far apart."
     }
    ],
-   "feedback": "Conduction needs particles to pass energy to their neighbours. In a gas the particles are far apart, so this rarely happens. Gases, and still air in particular, are poor conductors.",
+   "feedback": "Conduction needs particles to collide with their neighbours and pass energy on. In a gas the particles are far apart, so they collide far less often. Gases, and still air in particular, are poor conductors.",
    "key_terms": [
     "conduction",
     "particles",
@@ -4982,25 +5066,25 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The nail is at a higher temperature than the water",
+      "t": "The nail is at a higher temperature than the water.",
       "ok": true,
       "why": "",
       "sup": "From the nail to the water"
      },
      {
-      "t": "Iron is a metal, so it conducts better than water",
+      "t": "Iron is a metal, so it conducts better than water.",
       "ok": false,
       "why": "Being a good conductor affects how fast energy moves, not which way. The direction is set by temperature.",
       "sup": "From the nail to the water"
      },
      {
-      "t": "The water has a bigger thermal energy store than the nail",
+      "t": "The water has a bigger thermal energy store than the nail.",
       "ok": false,
       "why": "The size of the store doesn't decide the direction. Energy goes from the higher temperature to the lower.",
       "sup": "From the water to the nail"
      },
      {
-      "t": "Both have thermal energy, so the transfers balance out",
+      "t": "Both have thermal energy, so the transfers balance out.",
       "ok": false,
       "why": "They only balance when both are at the same temperature. Until then energy goes from hot nail to cold water.",
       "sup": "No overall transfer either way"
@@ -5042,7 +5126,7 @@
      "why": "Some infrared is given out, but most energy passes directly between the touching solids by conduction."
     }
    ],
-   "feedback": "When two solids touch, energy passes from the hotter one to the colder one by conduction: vibrating particles pass energy to their neighbours.",
+   "feedback": "When two solids touch, energy passes from the hotter one to the colder one by conduction: vibrating particles collide with their neighbours and pass the vibrations on.",
    "key_terms": [
     "conduction"
    ],
@@ -5082,12 +5166,12 @@
     {
      "t": "Conduction",
      "ok": false,
-     "why": "Conduction needs touching particles to pass the energy on. Nothing solid joins the source to what is warmed, so it is radiation."
+     "why": "{cd}"
     },
     {
      "t": "Convection",
      "ok": false,
-     "why": "Warm air from the source rises upwards, away from what is being warmed. The energy reaches it as infrared: radiation."
+     "why": "{cv}"
     }
    ],
    "feedback": "Infrared radiation travels in straight lines from a hot source and needs no particles. Warm air rises, so it does not carry energy sideways or downwards from the source.",
@@ -5100,13 +5184,19 @@
    ],
    "variants": [
     {
-     "s": "You sit a few metres to one side of a bonfire and feel its warmth on your face."
+     "s": "You sit a few metres to one side of a bonfire and feel its warmth on your face.",
+     "cd": "Nothing solid joins you to the fire, and air is a poor conductor. The energy reaches you as infrared: radiation.",
+     "cv": "Warm air from the fire rises upwards, not sideways towards you. The energy reaches you in straight lines as infrared: radiation."
     },
     {
-     "s": "A grill above a slice of bread browns the top of it."
+     "s": "A grill above a slice of bread browns the top of it.",
+     "cd": "The grill doesn't touch the bread, and air is a poor conductor. The energy reaches the bread as infrared: radiation.",
+     "cv": "Warm air from the grill rises upwards, away from the bread below it. The energy reaches the bread as infrared: radiation."
     },
     {
-     "s": "A lizard on a cool morning turns its side to the Sun and warms up."
+     "s": "A lizard on a cool morning turns its side to the Sun and warms up.",
+     "cd": "Conduction needs particles, and the space between the Sun and the Earth is a vacuum. The energy crosses it as infrared: radiation.",
+     "cv": "Convection needs a fluid that can flow, and the space between the Sun and the Earth is a vacuum. The energy crosses it as infrared: radiation."
     }
    ],
    "use": [
@@ -5341,7 +5431,7 @@
     "The flame heats the base of the pan.",
     "The base becomes hotter than the handle.",
     "Particles in the base start to vibrate when they are heated.",
-    "They pass energy on to their neighbours, all the way to the handle."
+    "They collide with their neighbours and pass the vibrations on, all the way to the handle."
    ],
    "wrong": 2,
    "fix": {
@@ -5360,7 +5450,7 @@
      {
       "t": "Particles in the base move up the handle when they are heated.",
       "ok": false,
-      "why": "Particles in a solid stay in fixed positions. They vibrate more and pass energy on."
+      "why": "Particles in a solid stay in fixed positions. They vibrate more and collide with their neighbours, passing the vibrations on."
      },
      {
       "t": "Particles in the base start to move about when they are heated.",
@@ -5369,7 +5459,7 @@
      }
     ]
    },
-   "feedback": "Particles in a solid are always vibrating. Heating makes them vibrate more, and they pass energy on to neighbouring particles: conduction.",
+   "feedback": "Particles in a solid are always vibrating. Heating makes them vibrate more, and they collide with neighbouring particles, passing the vibrations on: conduction.",
    "key_terms": [
     "conduction",
     "particles",
@@ -5556,7 +5646,15 @@
     "the particles become less dense so it rises",
     "particles are less dense",
     "less",
-    "the particles get lighter"
+    "the particles get lighter",
+    "the particles expand so it is less dense",
+    "the particles expand",
+    "the particles expand and become less dense",
+    "each particle becomes less dense",
+    "the air particles get less dense",
+    "the particles become less dense as they move apart",
+    "the particles get less dense as they spread out",
+    "the particles have a lower density"
    ],
    "tests": {
     "right": [
@@ -5573,7 +5671,12 @@
      "reduced",
      "the density gets less",
      "it decreases because the particles move further apart",
-     "it becomes less dense as the particles spread out"
+     "it becomes less dense as the particles spread out",
+     "density decreases as the particles spread further apart",
+     "it decreases because particles move apart",
+     "decreases, as particles move further apart",
+     "it decreases as the air expands",
+     "less dense because the particles are further apart"
     ],
     "wrong": [
      "increases",
@@ -5588,7 +5691,11 @@
      "the particles become less dense so it rises",
      "particles are less dense",
      "less",
-     "the particles expand so it is less dense"
+     "the particles expand so it is less dense",
+     "the particles expand",
+     "each particle becomes less dense",
+     "the particles become less dense as they move apart",
+     "the particles have a lower density"
     ]
    },
    "feedback": "Heated air expands: the same mass takes up more space, so its density decreases. Less dense air rises. It is the air that becomes less dense, not each particle.",
@@ -5615,7 +5722,15 @@
     "the particles become less dense so it rises": "The particles themselves don't change. The air becomes less dense because its particles move further apart.",
     "particles are less dense": "The particles themselves don't change. The air becomes less dense because its particles move further apart.",
     "less": "Less what? Say the density decreases.",
-    "the particles get lighter": "The particles don't change. The same mass of air takes up more space, so its density decreases."
+    "the particles get lighter": "The particles don't change. The same mass of air takes up more space, so its density decreases.",
+    "the particles expand so it is less dense": "Particles don't expand. They move further apart, so the air expands and its density decreases.",
+    "the particles expand": "Particles don't expand. They move further apart, so the air expands and its density decreases.",
+    "the particles expand and become less dense": "Particles don't expand or change density. They move further apart, so the air becomes less dense.",
+    "each particle becomes less dense": "The particles themselves don't change. The air becomes less dense because its particles move further apart.",
+    "the air particles get less dense": "The particles themselves don't change. The air becomes less dense because its particles move further apart.",
+    "the particles become less dense as they move apart": "The particles themselves don't change. The air becomes less dense because its particles move further apart.",
+    "the particles get less dense as they spread out": "The particles themselves don't change. The air becomes less dense because its particles move further apart.",
+    "the particles have a lower density": "The particles themselves don't change. The air becomes less dense because its particles move further apart."
    },
    "not_with": [
     "S32-14",
@@ -5672,9 +5787,7 @@
     "bigger",
     "denser",
     "same",
-    "not",
-    "particles",
-    "particle"
+    "not"
    ],
    "variants": [
     {
@@ -5719,25 +5832,25 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Warm air over the land rises; cooler air from the sea replaces it",
+      "t": "Air heated by the land rises; cooler sea air moves in to replace it.",
       "ok": true,
       "why": "",
       "sup": "Onto the land, from the sea"
      },
      {
-      "t": "Cool air over the sea rises and is drawn across towards the land",
+      "t": "Cool air over the sea rises and is drawn across towards the land.",
       "ok": false,
       "why": "Cool air is denser, so it doesn't rise. It is the warm air over the land that rises.",
       "sup": "Onto the land, from the sea"
      },
      {
-      "t": "Warm air over the land spreads out sideways and flows across the sea",
+      "t": "Warm air over the land spreads out sideways and flows across the sea.",
       "ok": false,
       "why": "Heated air becomes less dense and rises, not spreads along the ground. Air near the ground flows towards the land.",
       "sup": "Out to sea, off the land"
      },
      {
-      "t": "The sea stores more thermal energy, so the air above it rises",
+      "t": "The sea stores more thermal energy, so the air above it rises.",
       "ok": false,
       "why": "The size of the store doesn't decide this. Air rises where it is warmer and less dense: over the land on a sunny day.",
       "sup": "Out to sea, off the land"
@@ -6330,7 +6443,7 @@
    "stem": "A student records how long a pin takes to fall from rods of copper, aluminium, brass and iron. Why should the results be shown as a bar chart, not a line graph?",
    "options": [
     {
-     "t": "Type of metal is a categoric variable, not a number.",
+     "t": "Type of metal is a categoric variable, not a measured number.",
      "ok": true,
      "why": ""
     },
@@ -6340,14 +6453,14 @@
      "why": "Time is continuous, but a continuous variable suits a line graph. A bar chart is used because the metal is a category, not a number."
     },
     {
-     "t": "A bar chart shows the times more accurately than a line.",
+     "t": "Type of metal is a control variable, so it can't be joined.",
      "ok": false,
-     "why": "Accuracy comes from the measurements, not the type of chart. The reason is that the metal is a category."
+     "why": "The metal is changed on purpose, so it is the independent variable, not a control variable. Bars are used because it is a category, not a number."
     },
     {
-     "t": "The times are too far apart to be joined with a line.",
+     "t": "Time is a dependent variable, so it can't go on a line graph.",
      "ok": false,
-     "why": "Spread has nothing to do with it. The metals are categories, so there is nothing in between to join."
+     "why": "Dependent variables go on line graphs all the time. Bars are used here because the metal is a category, so there is nothing in between to join."
     }
    ],
    "feedback": "Use a bar chart when the independent variable is categoric (named groups, like types of metal). Use a line graph only when both variables are numbers.",
@@ -6589,7 +6702,7 @@
    "stem": "A metal cube is filled with hot water. Each of its four sides has a different surface. An infrared detector is held in front of each side in turn. Why must the detector be the same distance from each side?",
    "options": [
     {
-     "t": "The reading changes with distance as well as with surface.",
+     "t": "The reading depends on how far away the detector is.",
      "ok": true,
      "why": ""
     },
@@ -6633,7 +6746,7 @@
    "stem": "To compare how much infrared different surfaces give out, a student uses one metal cube full of hot water, with a different surface on each side, instead of four separate cans. Why is the cube better?",
    "options": [
     {
-     "t": "Every side is at the same temperature.",
+     "t": "A cube keeps all sides at one temperature.",
      "ok": true,
      "why": ""
     },
@@ -6691,9 +6804,9 @@
       "why": ""
      },
      {
-      "t": "The metal whose pin falls off last conducts energy the fastest.",
+      "t": "The metal whose pin falls off first is the worst conductor.",
       "ok": false,
-      "why": "That is the same mistake in other words. A late fall means energy reached the far end slowly: the first pin to fall is on the best conductor."
+      "why": "That is the same mistake turned round. A pin falls first when energy reaches the far end fastest, so that rod is the best conductor."
      },
      {
       "t": "The metal whose pin falls off last stores the most energy.",
@@ -6701,9 +6814,9 @@
       "why": "The test measures how fast energy travels along each rod, not how much it stores. The first pin to fall is on the best conductor."
      },
      {
-      "t": "The metal whose pin falls off first was heated for the longest.",
+      "t": "The metal whose pin falls off first stores the most energy.",
       "ok": false,
-      "why": "Every rod is heated from the same moment, so the time is what is measured. The first pin to fall shows energy travelled fastest: the best conductor."
+      "why": "The test compares how fast energy travels along each rod, not how much each one stores. The first pin to fall is on the best conductor."
      }
     ]
    },
@@ -6907,7 +7020,23 @@
     "black not shiny",
     "non shiny black",
     "not shiny black",
-    "dark not shiny"
+    "dark not shiny",
+    "non reflective black",
+    "black not reflective",
+    "black non reflective",
+    "black and not reflective",
+    "matt black not reflective",
+    "dark non reflective",
+    "dark not reflective",
+    "black not glossy",
+    "black and not glossy",
+    "matt black not glossy",
+    "matt black not gloss",
+    "black not gloss",
+    "non glossy black",
+    "dark not glossy",
+    "matt black not polished",
+    "black not polished"
    ],
    "reject": [
     "shiny black",
@@ -6944,7 +7073,13 @@
      "blak",
      "black because it is not a reflector",
      "matt black, not shiny",
-     "dark and not shiny"
+     "dark and not shiny",
+     "non-reflective black",
+     "black, not reflective",
+     "black not glossy",
+     "matt black not gloss",
+     "dark non-reflective",
+     "black, not glossy"
     ],
     "wrong": [
      "shiny black",
@@ -7063,25 +7198,25 @@
     "q": "Why?",
     "options": [
      {
-      "t": "It is a poor absorber of infrared from the Sun",
+      "t": "It is a poor absorber of infrared from the Sun.",
       "ok": true,
       "why": "",
       "sup": "Shiny white"
      },
      {
-      "t": "It is a poor conductor of heat from the Sun",
+      "t": "It is a poor emitter of infrared, so it keeps the heat out.",
       "ok": false,
-      "why": "Energy reaches the tent from the Sun by radiation, not conduction. What matters is how little infrared the surface absorbs.",
+      "why": "Energy flows in from the much hotter Sun, so absorption is what matters, not emission. Shiny white helps because it absorbs little infrared.",
       "sup": "Shiny white"
      },
      {
-      "t": "It is a good emitter of infrared to the surroundings",
+      "t": "It is a good emitter of infrared to the surroundings.",
       "ok": false,
       "why": "The Sun is far hotter than the tent, so energy flows into it. The property that matters is absorption: absorbing as little as possible.",
       "sup": "Matt black"
      },
      {
-      "t": "It absorbs the heat and stores it in the fabric",
+      "t": "It absorbs the heat and stores it in the fabric.",
       "ok": false,
       "why": "Absorbing more infrared would make the tent hotter, not cooler. It should absorb as little as possible.",
       "sup": "Matt black"
@@ -7231,12 +7366,12 @@
      "why": ""
     },
     {
-     "t": "Neither, because both are hotter than the room",
+     "t": "Can Y, because it is closer to room temperature",
      "ok": false,
-     "why": "Being hotter than the room doesn't make the rates equal. The hotter an object, the more infrared it gives out each second."
+     "why": "Being closer to room temperature means can Y is cooler, so it gives out less infrared each second, not more."
     },
     {
-     "t": "Neither, because their surfaces are identical",
+     "t": "Both the same, because their surfaces are identical",
      "ok": false,
      "why": "The surfaces are the same, but the temperatures aren't. Hotter objects give out infrared at a greater rate."
     },
@@ -7302,25 +7437,25 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Matt black is a good emitter, so that can cools faster",
+      "t": "Matt black is a good emitter, so that can cools faster.",
       "ok": true,
       "why": "",
       "sup": "Line A"
      },
      {
-      "t": "Matt black is a good absorber, so that can holds on to its heat",
+      "t": "Matt black is a good absorber, so that can holds on to its heat.",
       "ok": false,
       "why": "Absorbing is what happens to infrared arriving at the can. A hot can loses energy by emitting, and matt black emits well, so it cools faster.",
       "sup": "Line B"
      },
      {
-      "t": "Matt black is a dark colour, so that can stays hot for longer",
+      "t": "Matt black is a dark colour, so that can stays hot for longer.",
       "ok": false,
       "why": "Being dark doesn't keep energy in. A hot can loses energy by emitting infrared, and matt black emits well, so it cools faster.",
       "sup": "Line B"
      },
      {
-      "t": "Matt black is a good conductor, so heat leaves the water quickly",
+      "t": "Matt black is a good conductor, so heat leaves the water quickly.",
       "ok": false,
       "why": "Colour doesn't change how well a can conducts. The black can cools faster because matt black is a good emitter of infrared.",
       "sup": "Line A"
@@ -7707,7 +7842,9 @@
     "sunlight",
     "visible light",
     "infrared and light",
-    "infrared and visible light"
+    "infrared and visible light",
+    "thermal radiation",
+    "heat radiation"
    ],
    "reject": [
     "heat",
@@ -7723,8 +7860,6 @@
     "ultraviolet",
     "UV",
     "radiation",
-    "thermal radiation",
-    "heat radiation",
     "electromagnetic radiation",
     "electromagnetic waves",
     "electromagnetic",
@@ -7757,7 +7892,9 @@
      "infrared waves from the Sun",
      "IR radiation",
      "infrared light",
-     "visible light"
+     "visible light",
+     "thermal radiation",
+     "heat radiation"
     ],
     "wrong": [
      "heat",
@@ -7777,12 +7914,11 @@
      "nuclear radiation",
      "x-ray radiation",
      "UV light",
-     "thermal radiation",
      "irradiation",
      "red light"
     ]
    },
-   "feedback": "Black surfaces are good absorbers of radiation: infrared, and visible light too. Name the type: infrared. 'Heat' or 'radiation' alone doesn't say which.",
+   "feedback": "Black surfaces are good absorbers of infrared (often called thermal radiation), and of visible light too. 'Heat' or 'radiation' alone doesn't say which type.",
    "key_terms": [
     "absorber",
     "infrared",
@@ -7802,8 +7938,6 @@
     "ultraviolet": "Very little of the Sun's energy arrives as ultraviolet. Most of what warms the surface is infrared (and visible light).",
     "UV": "Very little of the Sun's energy arrives as ultraviolet. Most of what warms the surface is infrared (and visible light).",
     "radiation": "Which type? Name it: infrared.",
-    "thermal radiation": "Which type? Name it: infrared.",
-    "heat radiation": "Which type? Name it: infrared.",
     "electromagnetic radiation": "Which type? Name it: infrared.",
     "electromagnetic waves": "Which type? Name it: infrared.",
     "electromagnetic": "Which type? Name it: infrared.",
@@ -8050,19 +8184,19 @@
       "why": ""
      },
      {
-      "t": "A shiny silver surface is a good absorber of infrared.",
+      "t": "A shiny silver surface is a poor reflector of infrared.",
       "ok": false,
-      "why": "Shiny silver is a poor absorber. And a hot teapot loses energy by emitting, so emission is what matters."
+      "why": "Shiny silver is a good reflector of infrared. A hot teapot loses energy by emitting, and shiny silver is a poor emitter."
      },
      {
-      "t": "A shiny silver surface is a poor conductor of heat.",
+      "t": "A matt black surface is a poor emitter of infrared.",
       "ok": false,
-      "why": "Silver is a metal, so it is a good conductor. And the teapot is losing energy by radiation here, so what matters is that shiny silver is a poor emitter."
+      "why": "Matt black is the good emitter. Shiny silver is the poor emitter, so the shiny teapot keeps tea hot for longer."
      },
      {
-      "t": "A shiny silver surface is a good reflector, so it emits well.",
+      "t": "A matt black surface is a poor absorber of infrared.",
       "ok": false,
-      "why": "Shiny silver is a good reflector, and that goes with being a poor emitter, not a good one. So a shiny teapot keeps tea hot for longer."
+      "why": "Matt black is a good absorber. And a hot teapot loses energy by emitting, so what matters is that shiny silver is a poor emitter."
      }
     ]
    },
@@ -8106,19 +8240,19 @@
       "why": ""
      },
      {
-      "t": "Can A gives out infrared at a greater rate, because it is a better emitter.",
+      "t": "Can B gives out infrared at a greater rate, because it is cooler.",
       "ok": false,
-      "why": "Both cans are matt black, so they are equally good emitters. Can A gives out more because it is hotter."
+      "why": "A cooler object gives out less infrared each second, not more. With identical surfaces, the hotter can, A, gives out infrared at the greater rate."
+     },
+     {
+      "t": "Can A gives out infrared at a greater rate, because it absorbs more.",
+      "ok": false,
+      "why": "Absorbing is taking infrared in, not giving it out, and both cans have the same surface. Can A gives out more because it is hotter."
      },
      {
       "t": "Can B gives out infrared at a greater rate, because it absorbs more.",
       "ok": false,
       "why": "Absorbing is taking infrared in, not giving it out. The hotter can, A, gives out infrared at the greater rate."
-     },
-     {
-      "t": "Both cans give out infrared at the same rate, because they hold the same volume.",
-      "ok": false,
-      "why": "The volume is the same, but the temperatures aren't. The hotter can, A, gives out infrared at the greater rate."
      }
     ]
    },
@@ -8206,7 +8340,7 @@
    "stem": "The outer walls of a house are two layers of brick with an air gap between them. Filling the gap with foam reduces energy transfer, even though air is already a poor conductor. Why?",
    "options": [
     {
-     "t": "Air trapped in the foam cannot move, so convection in the gap stops.",
+     "t": "Foam holds the air still, so convection currents stop.",
      "ok": true,
      "why": ""
     },
@@ -8216,7 +8350,7 @@
      "why": "Air is already a very poor conductor, and the foam is mostly air. The gain comes from stopping the air moving."
     },
     {
-     "t": "Foam reflects infrared from the inner wall back into the house.",
+     "t": "Foam reflects infrared, so it goes back into the house.",
      "ok": false,
      "why": "Foam isn't a shiny reflector. It helps by holding the air still, so convection currents can't form."
     },
@@ -8294,24 +8428,24 @@
      "q": "The plastic stopper",
      "options": [
       {
-       "t": "Convection and evaporation",
+       "t": "Conduction and convection",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Radiation and conduction",
+       "t": "Radiation only",
        "ok": false,
-       "why": "The stopper is not a shiny surface, so it does little to radiation. Its main job is to stop warm air and vapour leaving the top: convection and evaporation."
+       "why": "The stopper is not a shiny surface, so it does little to radiation. Plastic is a poor conductor, and the stopper stops warm air rising out of the top: conduction and convection."
       },
       {
-       "t": "Conduction only",
+       "t": "Radiation and convection",
        "ok": false,
-       "why": "Plastic is a poor conductor, which helps a little, but the stopper's main job is to stop warm air and vapour leaving the top: convection and evaporation."
+       "why": "It does stop warm air rising out of the top, but it is not shiny, so it does little to radiation. Plastic is a poor conductor, so it reduces conduction instead."
       }
      ]
     }
    ],
-   "feedback": "Vacuum: no particles, so no conduction or convection. Silvered walls: poor emitters that reflect infrared, so less radiation. Plastic stopper: stops warm air and vapour leaving the top (and plastic is a poor conductor).",
+   "feedback": "Vacuum: no particles, so no conduction or convection. Silvered walls: poor emitters that reflect infrared, so less radiation. Plastic stopper: plastic is a poor conductor, and it stops warm air leaving the top, so less conduction and convection.",
    "key_terms": [
     "vacuum flask",
     "conduction",
@@ -8460,25 +8594,25 @@
     "q": "Why?",
     "options": [
      {
-      "t": "It cools more slowly, as warm air and vapour can't escape",
+      "t": "It cools more slowly, as warm air and vapour can't escape.",
       "ok": true,
       "why": "",
       "sup": "Line Q"
      },
      {
-      "t": "It cools more slowly, as the lid absorbs heat from the water",
+      "t": "It cools more slowly, as the lid absorbs heat from the water.",
       "ok": false,
       "why": "A lid doesn't work by soaking up energy. It cools more slowly because warm air and vapour can't leave the surface.",
       "sup": "Line Q"
      },
      {
-      "t": "It cools faster, as warm air is trapped above the water",
+      "t": "It cools faster, as the lid gives out infrared from its top.",
       "ok": false,
-      "why": "Trapping the warm air keeps energy in, so that beaker cools more slowly, not faster.",
+      "why": "The lid does give out some infrared, but it stops far more energy leaving as warm air and vapour, so that beaker cools more slowly.",
       "sup": "Line P"
      },
      {
-      "t": "It cools faster, as the lid is a good conductor of heat",
+      "t": "It cools faster, as the lid is a good conductor of heat.",
       "ok": false,
       "why": "A lid reduces energy transfer overall, because it stops warm air and vapour leaving. That beaker cools more slowly.",
       "sup": "Line P"
@@ -8712,25 +8846,25 @@
     "q": "How?",
     "options": [
      {
-      "t": "Its shiny surface reflects infrared back into the room",
+      "t": "Its shiny surface reflects infrared back into the room.",
       "ok": true,
       "why": "",
       "sup": "Radiation"
      },
      {
-      "t": "Shiny metal is a good conductor, so it carries heat back to the radiator",
+      "t": "Shiny metal is a good conductor, so it carries heat back to the radiator.",
       "ok": false,
       "why": "Shiny metal's conduction isn't what helps here. Its shiny surface reflects infrared.",
       "sup": "Conduction"
      },
      {
-      "t": "It is a poor conductor, so heat can't pass through it into the wall",
+      "t": "It is a poor conductor, so heat can't pass through it into the wall.",
       "ok": false,
       "why": "Metal foil is a good conductor. It helps because its shiny surface reflects infrared.",
       "sup": "Conduction"
      },
      {
-      "t": "Its smooth surface stops warm air rising behind the radiator",
+      "t": "Its smooth surface stops warm air rising behind the radiator.",
       "ok": false,
       "why": "Warm air still rises. The foil helps because its shiny surface reflects infrared.",
       "sup": "Convection"
@@ -8821,24 +8955,24 @@
    "stem": "{s} How does a blanket like this help keep {who} warm?",
    "options": [
     {
-     "t": "Its shiny surface reduces heat loss by radiation.",
+     "t": "Its shiny surface is a poor emitter, so less infrared is lost.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Its metal surface conducts energy back into the body.",
+     "t": "Its shiny surface is a poor conductor, so less heat is conducted.",
      "ok": false,
-     "why": "Shiny metal being a conductor isn't what helps. Its shiny surface reduces radiation: it is a poor emitter and reflects infrared."
+     "why": "The foil is a thin layer of metal, which is a good conductor. It helps because a shiny surface is a poor emitter and reflects infrared back."
     },
     {
-     "t": "Its shiny surface absorbs infrared given out by the Sun.",
+     "t": "Its shiny surface is a good absorber, so it keeps the heat in.",
      "ok": false,
-     "why": "Shiny surfaces are poor absorbers. The blanket helps by reducing radiation from the body."
+     "why": "Shiny surfaces are poor absorbers: they reflect infrared. The blanket helps because a shiny surface is a poor emitter."
     },
     {
-     "t": "Its thin layer stops all energy transfer by conduction.",
+     "t": "Its shiny surface is a good conductor, so heat flows back in.",
      "ok": false,
-     "why": "A thin sheet can't stop conduction. It reduces radiation, because shiny surfaces are poor emitters and good reflectors."
+     "why": "Conduction carries energy from hot to cold, so it can't carry energy back into the warmer body. The blanket helps because a shiny surface is a poor emitter."
     }
    ],
    "feedback": "A shiny surface is a poor emitter and a good reflector of infrared, so a foil blanket reduces energy transfer by radiation. Wrapped close, it also stops the wind carrying warm air away.",
@@ -8936,7 +9070,13 @@
     "bubbles of air",
     "still air",
     "gas",
-    "trapped gas"
+    "trapped gas",
+    "gases",
+    "trapped gases",
+    "pockets of gas",
+    "gas pockets",
+    "gas bubbles",
+    "bubbles of gas"
    ],
    "reject": [
     "fibres",
@@ -8972,7 +9112,11 @@
      "air, which is not a good conductor",
      "air that is not moving",
      "still air with no convection",
-     "air that can't move"
+     "air that can't move",
+     "gases",
+     "trapped gases",
+     "pockets of gas",
+     "trapped gas"
     ],
     "wrong": [
      "fibres",
@@ -9025,6 +9169,9 @@
     ],
     [
      "gas"
+    ],
+    [
+     "gases"
     ]
    ],
    "reject_words": [
@@ -9064,7 +9211,10 @@
     "heat radiation",
     "infrared waves",
     "radiating",
-    "infra red"
+    "infra red",
+    "radiant heat",
+    "radiated heat",
+    "heat radiated"
    ],
    "reject": [
     "conduction",
@@ -9090,7 +9240,11 @@
      "radiation (infrared)",
      "heat loss by radiation",
      "radiation of heat",
-     "energy transfer by radiation"
+     "energy transfer by radiation",
+     "radiant heat",
+     "radiated heat",
+     "heat radiated",
+     "heat radiation"
     ],
     "wrong": [
      "conduction",
@@ -9133,6 +9287,12 @@
     ],
     [
      "radiating"
+    ],
+    [
+     "radiant"
+    ],
+    [
+     "radiated"
     ],
     [
      "infra",
@@ -9410,12 +9570,12 @@
      "answer": 3000
     },
     {
-     "txt": "A winch pulls a boat up a beach with a steady force of 850 N. The boat moves 12 m in the direction of the pull.",
-     "F": 850,
+     "txt": "A winch pulls a boat up a beach with a steady force of 750 N. The boat moves 12 m in the direction of the pull.",
+     "F": 750,
      "Fk": 1,
      "d": 12,
      "dk": 1,
-     "answer": 10200
+     "answer": 9000
     },
     {
      "txt": "A shopper pushes a loaded trolley with a steady force of 35 N. It moves 8.0 m in the direction of the push.",
@@ -9426,20 +9586,20 @@
      "answer": 280
     },
     {
-     "txt": "A rope pulls a crate across a floor with a steady force of 64 N. The crate moves 4.5 m in the direction of the pull.",
+     "txt": "A rope pulls a crate across a floor with a steady force of 64 N. The crate moves 2.5 m in the direction of the pull.",
      "F": 64,
      "Fk": 1,
-     "d": 4.5,
+     "d": 2.5,
      "dk": 1,
-     "answer": 288
+     "answer": 160
     },
     {
-     "txt": "The driving force on a bicycle is a steady 45 N. The bike moves 300 m forwards.",
-     "F": 45,
+     "txt": "The driving force on a bicycle is a steady 40 N. The bike moves 300 m forwards.",
+     "F": 40,
      "Fk": 1,
      "d": 300,
      "dk": 1,
-     "answer": 13500
+     "answer": 12000
     }
    ],
    "feedback": "Work done = force × distance moved in the direction of the force: newtons × metres gives joules.",
@@ -9520,12 +9680,12 @@
      "answer": 72
     },
     {
-     "txt": "A toy's motor pulls it with a steady force of 1.5 N. The toy moves 90 cm in the direction of the pull.",
+     "txt": "A toy's motor pulls it with a steady force of 1.5 N. The toy moves 80 cm in the direction of the pull.",
      "F": 1.5,
      "Fk": 1,
-     "d": 90,
+     "d": 80,
      "dk": 0.01,
-     "answer": 1.35
+     "answer": 1.2
     }
    ],
    "feedback": "Work done = force × distance moved in the direction of the force, with the force in newtons and the distance in metres. 1 cm = 0.01 m, 1 mm = 0.001 m, 1 kN = 1000 N.",
@@ -10047,14 +10207,14 @@
       "why": "That divides by 1000, which changes mm to m. There are 100 cm in a metre, so 40 cm = 0.40 m."
      },
      {
-      "t": "d = 4000 m",
+      "t": "d = 0.0040 m",
       "ok": false,
-      "why": "Centimetres are smaller than metres, so the number of metres must be smaller: divide by 100, giving 0.40 m."
+      "why": "That divides by 10 000. There are 100 cm in 1 m, so divide by 100: 40 cm = 0.40 m."
      },
      {
-      "t": "d = 40 000 m",
+      "t": "d = 40 m",
       "ok": false,
-      "why": "Multiplying by 1000 changes m to mm. To change cm to m, divide by 100: 0.40 m."
+      "why": "That leaves the distance in centimetres. 40 cm is less than a metre: divide by 100 to get 0.40 m."
      }
     ]
    },
@@ -10341,13 +10501,13 @@
     {
      "F1": 30,
      "d1": 12,
-     "F2": 45,
+     "F2": 44,
      "D": 20,
      "ymax": 50,
      "xmax": 20,
      "xstep": 2,
      "tmax": 24,
-     "answer": 720
+     "answer": 712
     },
     {
      "F1": 80,
@@ -10638,9 +10798,9 @@
       "why": "Moving sideways doesn't undo the lift. Use the 15 m moved upwards, in the direction of the force."
      },
      {
-      "t": "d = 18 m",
+      "t": "d = 150 m",
       "ok": false,
-      "why": "That is the straight-line distance from start to finish. Only the 15 m upwards is in the direction of the upward force."
+      "why": "That multiplies the two distances (15 × 10). Only the 15 m moved upwards is in the direction of the upward force, so d = 15 m."
      }
     ]
    },
@@ -10664,40 +10824,41 @@
    "spec": "P4.11",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A shopper pushes a trolley with a steady force of 25 N. The trolley moves at a steady 0.75 m/s in the direction of the push for 40 s. A student calculates the work done.",
+   "stem": "Spot the error. A shopper pushes a trolley with a steady force of 25 N. The trolley moves at a steady 0.80 m/s in the direction of the push for 40 s. A student calculates the work done.",
    "lines": [
     "F = 25 N",
+    "d = 40 m",
     "W = F × d",
     "= 25 × 40",
     "= 1000 J"
    ],
-   "wrong": 2,
+   "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 25 × 0.75 × 40",
+      "t": "d = 32 m",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 25 × 0.75",
+      "t": "d = 0.80 m",
       "ok": false,
-      "why": "0.75 m/s is the speed, not the distance. The trolley moves 0.75 m every second for 40 s: d = 0.75 × 40 = 30 m."
+      "why": "0.80 m/s is the speed, not the distance. The trolley moves 0.80 m every second for 40 s: d = 0.80 × 40 = 32 m."
      },
      {
-      "t": "= 25 × 40 ÷ 0.75",
+      "t": "d = 50 m",
       "ok": false,
-      "why": "Distance = speed × time, not time ÷ speed: d = 0.75 × 40 = 30 m."
+      "why": "That is 40 ÷ 0.80. Distance = speed × time, not time ÷ speed: d = 0.80 × 40 = 32 m."
      },
      {
-      "t": "= 25 × 0.75 ÷ 40",
+      "t": "d = 0.020 m",
       "ok": false,
-      "why": "Distance = speed × time, not speed ÷ time: d = 0.75 × 40 = 30 m."
+      "why": "That is 0.80 ÷ 40. Distance = speed × time, not speed ÷ time: d = 0.80 × 40 = 32 m."
      }
     ]
    },
-   "feedback": "The 40 s is a time, not a distance. Distance = speed × time = 0.75 × 40 = 30 m, so W = 25 × 0.75 × 40 = 750 J.",
+   "feedback": "The 40 s is a time, not a distance. Distance = speed × time = 0.80 × 40 = 32 m, so W = 25 × 32 = 800 J.",
    "key_terms": [
     "work done",
     "distance moved"
@@ -10706,7 +10867,8 @@
     "practice"
    ],
    "carried": [
-    3
+    3,
+    4
    ],
    "source": "original"
   },
@@ -10737,14 +10899,14 @@
      "answer": 1800
     },
     {
-     "F": 45,
-     "d": 32,
-     "answer": 1440
+     "F": 48,
+     "d": 25,
+     "answer": 1200
     },
     {
-     "F": 90,
+     "F": 60,
      "d": 7.5,
-     "answer": 675
+     "answer": 450
     },
     {
      "F": 150,
@@ -10915,7 +11077,24 @@
     "kinetic store to thermal store",
     "kinetic energy to thermal energy",
     "kinetic to heat",
-    "kinetic energy to heat"
+    "kinetic energy to heat",
+    "thermal not kinetic",
+    "thermal store not kinetic store",
+    "thermal store not kinetic",
+    "thermal store not the kinetic store",
+    "the thermal store not the kinetic store",
+    "thermal energy not kinetic energy",
+    "thermal energy not kinetic",
+    "heat not kinetic",
+    "thermal store of the brakes not the kinetic store",
+    "the thermal store of the brakes not the kinetic store",
+    "thermal store of the brakes and wheels not the kinetic store",
+    "thermal stores of the brakes wheels and surroundings",
+    "thermal stores of the brakes wheels and the surroundings",
+    "thermal store of the brakes and the surroundings",
+    "thermal store of the brakes and surroundings",
+    "thermal stores of the brakes and wheels and the surroundings",
+    "thermal store of the brakes wheels and air"
    ],
    "reject": [
     "kinetic and thermal",
@@ -10946,7 +11125,14 @@
     "electrical",
     "light",
     "friction",
-    "mechanical"
+    "mechanical",
+    "thermal and sound",
+    "heat and sound",
+    "thermal and sound energy",
+    "thermal and light",
+    "lost as heat",
+    "heat lost",
+    "wasted as heat"
    ],
    "tests": {
     "right": [
@@ -10960,11 +11146,12 @@
      "a thermal store",
      "thermal energy store of the brakes",
      "kinetic to thermal",
-     "thermal and sound",
-     "heat and sound",
      "from kinetic to thermal",
      "kinetic energy to heat",
-     "thermal store of the brake pads"
+     "thermal store of the brake pads",
+     "thermal, not kinetic",
+     "the thermal store of the brakes, not the kinetic store",
+     "thermal stores of the brakes, wheels and surroundings"
     ],
     "wrong": [
      "kinetic and thermal",
@@ -10980,7 +11167,11 @@
      "light",
      "friction",
      "electrical",
-     "mechanical"
+     "mechanical",
+     "thermal and sound",
+     "heat and sound",
+     "lost as heat",
+     "thermal and light"
     ]
    },
    "feedback": "The friction force does work on the brakes and wheels, transferring energy mechanically from the bike's kinetic store to the thermal stores of the brakes and wheels: they get warmer.",
@@ -11018,7 +11209,14 @@
     "electrical": "Electrical is a way of transferring energy (by a current), not a store. The brakes get warmer: their thermal store increases.",
     "light": "Light is radiation, a way of transferring energy, not a store. The brakes get warmer: their thermal store increases.",
     "friction": "Friction is the force doing the work. Name the store it fills: the thermal store of the brakes and wheels.",
-    "mechanical": "Mechanically is how the energy is transferred, not a store. The store that increases is the thermal store."
+    "mechanical": "Mechanically is how the energy is transferred, not a store. The store that increases is the thermal store.",
+    "thermal and sound": "Sound is a way energy is transferred, not a store. The one store of the brakes and wheels that increases is thermal.",
+    "heat and sound": "Sound is a way energy is transferred, not a store. The one store of the brakes and wheels that increases is thermal.",
+    "thermal and sound energy": "Sound is a way energy is transferred, not a store. The one store of the brakes and wheels that increases is thermal.",
+    "thermal and light": "Light is a way energy is transferred, not a store. The one store of the brakes and wheels that increases is thermal.",
+    "lost as heat": "Name the store that increases. The energy isn't lost: it goes to the thermal store of the brakes and wheels.",
+    "heat lost": "Name the store that increases. The energy isn't lost: it goes to the thermal store of the brakes and wheels.",
+    "wasted as heat": "Name the store that increases. The energy isn't wasted away: it goes to the thermal store of the brakes and wheels."
    },
    "accept_if": [
     [
@@ -11045,7 +11243,11 @@
     "kinetic",
     "surroundings",
     "air",
-    "environment"
+    "environment",
+    "sound",
+    "light",
+    "lost",
+    "wasted"
    ],
    "use": [
     "check",
@@ -11074,9 +11276,9 @@
       "why": "The puck slows down, so energy is transferred from its kinetic store. That transfer is the work done: ½ × 0.30 × 6.0² = 5.4 J."
      },
      {
-      "t": "2.7 J",
+      "t": "10.8 J",
       "ok": false,
-      "why": "The whole kinetic store empties, not half of it: work done = ½ × 0.30 × 6.0² = 5.4 J."
+      "why": "That is 0.30 × 6.0², without the ½. KE = ½ × m × v² = ½ × 0.30 × 6.0² = 5.4 J."
      },
      {
       "t": "0.90 J",
@@ -11101,13 +11303,13 @@
       "sup": "0 J"
      },
      {
-      "t": "Half the kinetic energy goes to the floor, so it doesn't count.",
+      "t": "The work done is mass × speed², as the puck loses all its speed.",
       "ok": false,
-      "why": "Energy that warms the floor still left the puck's kinetic store: all 5.4 J is work done against friction.",
-      "sup": "2.7 J"
+      "why": "The kinetic energy has a ½ in it: KE = ½ × m × v² = ½ × 0.30 × 6.0² = 5.4 J, and that is the work done.",
+      "sup": "10.8 J"
      },
      {
-      "t": "Kinetic energy is ½ × mass × speed, and all of it is transferred.",
+      "t": "Kinetic energy is ½ × mass × speed, and friction removes all of it.",
       "ok": false,
       "why": "KE = ½ × m × v²: the speed must be squared. ½ × 0.30 × 6.0² = 5.4 J.",
       "sup": "0.90 J"
@@ -11346,11 +11548,11 @@
      "answer": 240
     },
     {
-     "E": 12.5,
+     "E": 12,
      "Ek": 1000,
-     "Es": "12.5 kJ",
+     "Es": "12 kJ",
      "obj": "steel beam",
-     "answer": 12500
+     "answer": 12000
     }
    ],
    "feedback": "Work done = energy transferred. At a steady speed, the lifting force's work all goes into the gravitational store, so the work done equals the increase in gravitational potential energy. Give it in joules: 1 kJ = 1000 J.",
@@ -11398,19 +11600,19 @@
       "why": ""
      },
      {
-      "t": "F = W ÷ 2d",
+      "t": "F = d ÷ W",
       "ok": false,
-      "why": "There is no 2 here: the ½ belongs to KE = ½ × m × v². W = F × d, so F = W ÷ d."
+      "why": "That is upside down. Divide both sides of W = F × d by d: F = W ÷ d, with the work on top."
      },
      {
-      "t": "F = 2W ÷ d",
+      "t": "d = W ÷ F",
       "ok": false,
-      "why": "Nothing needs doubling: W = F × d has no ½ in it, unlike KE = ½ × m × v². So F = W ÷ d."
+      "why": "That rearranges for the distance, but the distance is given (16 m). The unknown is the force: F = W ÷ d."
      },
      {
-      "t": "F = 2d ÷ W",
+      "t": "d = F ÷ W",
       "ok": false,
-      "why": "Two slips: there is no 2, and the work goes on top. W = F × d, so F = W ÷ d."
+      "why": "Two slips: the distance is given (16 m), so rearrange for F, and the work goes on top: F = W ÷ d."
      }
     ]
    },
@@ -11570,23 +11772,23 @@
     },
     {
      "obj": "pot plant",
-     "m": 650,
-     "ms": "650 g",
+     "m": 600,
+     "ms": "600 g",
      "mk": 0.001,
      "h": 3,
      "hs": "3.0 m",
      "hk": 1,
-     "answer": 19.5
+     "answer": 18
     },
     {
      "obj": "toy",
      "m": 120,
      "ms": "120 g",
      "mk": 0.001,
-     "h": 0.9,
-     "hs": "0.90 m",
+     "h": 2.5,
+     "hs": "2.5 m",
      "hk": 1,
-     "answer": 1.08
+     "answer": 3
     },
     {
      "obj": "hen's egg",
@@ -11599,7 +11801,7 @@
      "answer": 2
     }
    ],
-   "feedback": "GPE = m × g × h, with the mass in kg and the height in m (1 g = 0.001 kg, 1 cm = 0.01 m).",
+   "feedback": "GPE = m × g × h, with the mass in kg: 1 g = 0.001 kg, so divide the grams by 1000 first.",
    "key_terms": [
     "gravitational potential energy",
     "gravitational field strength"
@@ -11641,10 +11843,10 @@
      "m": 300,
      "ms": "300 g",
      "mk": 0.001,
-     "h": 45,
-     "hs": "45 cm",
+     "h": 40,
+     "hs": "40 cm",
      "hk": 0.01,
-     "answer": 1.35
+     "answer": 1.2
     },
     {
      "obj": "bag of rice",
@@ -11691,10 +11893,10 @@
      "m": 900,
      "ms": "900 g",
      "mk": 0.001,
-     "h": 25,
-     "hs": "25 cm",
+     "h": 50,
+     "hs": "50 cm",
      "hk": 0.01,
-     "answer": 2.25
+     "answer": 4.5
     }
    ],
    "feedback": "GPE = m × g × h, with the mass in kg and the height in m (1 g = 0.001 kg, 1 cm = 0.01 m).",
@@ -11746,13 +11948,13 @@
     },
     {
      "obj": "suitcase",
-     "E": 1500,
-     "Es": "1500 J",
+     "E": 1200,
+     "Es": "1200 J",
      "Ek": 1,
      "m": 24,
      "ms": "24 kg",
      "mk": 1,
-     "answer": 6.25
+     "answer": 5
     },
     {
      "obj": "bucket of water",
@@ -11831,14 +12033,14 @@
    },
    "variants": [
     {
-     "obj": "bag of sand",
+     "obj": "pallet of bricks",
      "E": 36,
      "Es": "36 kJ",
      "Ek": 1000,
-     "m": 60,
-     "ms": "60 kg",
+     "m": 120,
+     "ms": "120 kg",
      "mk": 1,
-     "answer": 60
+     "answer": 30
     },
     {
      "obj": "crate",
@@ -11862,13 +12064,13 @@
     },
     {
      "obj": "car",
-     "E": 150,
-     "Es": "150 kJ",
+     "E": 120,
+     "Es": "120 kJ",
      "Ek": 1000,
      "m": 1200,
      "ms": "1200 kg",
      "mk": 1,
-     "answer": 12.5
+     "answer": 10
     },
     {
      "obj": "barrel",
@@ -11891,7 +12093,7 @@
      "answer": 15
     }
    ],
-   "feedback": "Rearrange GPE = m × g × h: h = GPE ÷ (m × g), with the energy in joules (1 kJ = 1000 J) and the mass in kg (1 g = 0.001 kg).",
+   "feedback": "Change kJ to J first (1 kJ = 1000 J). Then rearrange GPE = m × g × h: h = GPE ÷ (m × g).",
    "key_terms": [
     "gravitational potential energy",
     "height"
@@ -11987,7 +12189,7 @@
      "answer": 0.5
     }
    ],
-   "feedback": "Rearrange GPE = m × g × h: h = GPE ÷ (m × g), with the energy in joules (1 kJ = 1000 J) and the mass in kg (1 g = 0.001 kg).",
+   "feedback": "Change grams to kilograms first (1 g = 0.001 kg). Then rearrange GPE = m × g × h: h = GPE ÷ (m × g).",
    "key_terms": [
     "gravitational potential energy",
     "height"
@@ -12282,7 +12484,16 @@
     "the strength of the gravitational field",
     "gravity field strength",
     "g field strength",
-    "field strength of gravity"
+    "field strength of gravity",
+    "force per unit mass",
+    "gravitational force per unit mass",
+    "acceleration due to gravity on earth",
+    "the strength of gravity on earth",
+    "gravitational field strength not gravity",
+    "gravitational field strength not weight",
+    "the gravitational field strength not gravity",
+    "field strength not gravity",
+    "gravitational field strength not the force of gravity"
    ],
    "reject": [
     "gravity",
@@ -12319,7 +12530,19 @@
      "gravitational force per kg",
      "force per kilogram",
      "the force of gravity on each kilogram",
-     "gravitational field strength in N/kg"
+     "gravitational field strength in N/kg",
+     "force per unit mass",
+     "acceleration due to gravity on Earth",
+     "the strength of gravity on Earth",
+     "the acceleration of gravity",
+     "gravitational force per unit mass",
+     "strength of the gravity",
+     "acceleration due to Earth's gravity",
+     "force per unit of mass",
+     "gravitational field strength, not gravity",
+     "weight per kg",
+     "gravitational pull per kg",
+     "weight per unit mass"
     ],
     "wrong": [
      "gravity",
@@ -12389,6 +12612,52 @@
     [
      "force",
      "each",
+     "kilogram"
+    ],
+    [
+     "force",
+     "per",
+     "unit",
+     "mass"
+    ],
+    [
+     "acceleration",
+     "due",
+     "gravity"
+    ],
+    [
+     "acceleration",
+     "of",
+     "gravity"
+    ],
+    [
+     "strength",
+     "gravity"
+    ],
+    [
+     "weight",
+     "per",
+     "kg"
+    ],
+    [
+     "weight",
+     "per",
+     "kilogram"
+    ],
+    [
+     "weight",
+     "per",
+     "unit",
+     "mass"
+    ],
+    [
+     "pull",
+     "per",
+     "kg"
+    ],
+    [
+     "pull",
+     "per",
      "kilogram"
     ]
    ],
@@ -12511,20 +12780,20 @@
      "m": 80,
      "ms": "80 kg",
      "mk": 1,
-     "v": 7,
-     "ss": "7.0 m/s",
+     "v": 5,
+     "ss": "5.0 m/s",
      "vk": 1,
-     "answer": 1960
+     "answer": 1000
     },
     {
      "obj": "trolley",
      "m": 4,
      "ms": "4.0 kg",
      "mk": 1,
-     "v": 2.5,
-     "ss": "2.5 m/s",
+     "v": 3,
+     "ss": "3.0 m/s",
      "vk": 1,
-     "answer": 12.5
+     "answer": 18
     }
    ],
    "feedback": "KE = ½ × m × v². Square the speed first, then multiply by the mass and halve.",
@@ -12683,10 +12952,10 @@
      "m": 1500,
      "ms": "1500 kg",
      "mk": 1,
-     "v": 54,
-     "ss": "54 km/h",
+     "v": 72,
+     "ss": "72 km/h",
      "vk": 0.2777777777777778,
-     "answer": 168750
+     "answer": 300000
     },
     {
      "obj": "van",
@@ -12703,10 +12972,10 @@
      "m": 60,
      "ms": "60 kg",
      "mk": 1,
-     "v": 54,
-     "ss": "54 km/h",
+     "v": 72,
+     "ss": "72 km/h",
      "vk": 0.2777777777777778,
-     "answer": 6750
+     "answer": 12000
     },
     {
      "obj": "motorbike",
@@ -12719,7 +12988,7 @@
      "answer": 180000
     }
    ],
-   "feedback": "KE = ½ × m × v², with the mass in kg and the speed in m/s (1 g = 0.001 kg; km/h ÷ 3.6 gives m/s). Square the speed before multiplying.",
+   "feedback": "KE = ½ × m × v², with the speed in m/s: km/h ÷ 3.6 gives m/s. Square the speed before multiplying.",
    "key_terms": [
     "kinetic energy",
     "speed"
@@ -12875,10 +13144,10 @@
      "E": 3,
      "Es": "3.0 kJ",
      "Ek": 1000,
-     "m": 15,
-     "ms": "15 kg",
+     "m": 60,
+     "ms": "60 kg",
      "mk": 1,
-     "answer": 20
+     "answer": 10
     },
     {
      "obj": "car",
@@ -12998,13 +13267,13 @@
     },
     {
      "obj": "hockey ball",
-     "E": 12.5,
-     "Es": "12.5 J",
+     "E": 8,
+     "Es": "8.0 J",
      "Ek": 1,
      "m": 160,
      "ms": "160 g",
      "mk": 0.001,
-     "answer": 12.5
+     "answer": 10
     }
    ],
    "feedback": "Change grams to kilograms first (÷ 1000). Then v² = 2 × KE ÷ m, and take the square root.",
@@ -13156,7 +13425,7 @@
       "sup": "They have the same kinetic energy"
      },
      {
-      "t": "Kinetic energy depends only on speed, and Car A is faster.",
+      "t": "Kinetic energy depends only on speed squared, and Car A is faster.",
       "ok": false,
       "why": "KE depends on the mass too: KE = ½ × m × v². A wins because its doubled speed is squared, which outweighs B's doubled mass.",
       "sup": "Car A"
@@ -13889,12 +14158,12 @@
      "answer": 50
     },
     {
-     "txt": "A 3.0 kg bag falls from rest off a cupboard 1.8 m above the floor and lands on a bed 0.75 m above the floor.",
+     "txt": "A 3.0 kg bag falls from rest off a cupboard 1.8 m above the floor and lands on a bed 0.80 m above the floor.",
      "m": 3,
      "mk": 1,
      "h1": 1.8,
-     "h2": 0.75,
-     "answer": 31.5
+     "h2": 0.8,
+     "answer": 30
     },
     {
      "txt": "A 0.40 kg ball falls from rest from a ledge 6.5 m above the ground and lands on a wall 1.5 m above the ground.",
@@ -13905,12 +14174,12 @@
      "answer": 20
     },
     {
-     "txt": "A 1.2 kg brick falls from rest from a scaffold 15 m above the ground and lands on a roof 3.0 m above the ground.",
-     "m": 1.2,
+     "txt": "A 2.5 kg brick falls from rest from a scaffold 15 m above the ground and lands on a roof 3.0 m above the ground.",
+     "m": 2.5,
      "mk": 1,
      "h1": 15,
      "h2": 3,
-     "answer": 144
+     "answer": 300
     },
     {
      "txt": "A 0.25 kg ball falls from rest from a branch 9.0 m above the ground and lands on a shed roof 1.4 m above the ground.",
@@ -14082,9 +14351,9 @@
     {
      "m": 0.25,
      "ms": "0.25 kg",
-     "v": 15,
-     "vs": "15 m/s",
-     "answer": 11.25
+     "v": 14,
+     "vs": "14 m/s",
+     "answer": 9.8
     },
     {
      "m": 1,
@@ -14161,21 +14430,21 @@
      "h": 2.5,
      "hs": "2.5 m",
      "hk": 1,
-     "v": 5,
-     "vs": "5.0 m/s",
-     "answer": 375
+     "v": 6,
+     "vs": "6.0 m/s",
+     "answer": 210
     },
     {
      "obj": "wooden block",
-     "m": 1.2,
-     "ms": "1.2 kg",
+     "m": 1,
+     "ms": "1.0 kg",
      "mk": 1,
      "h": 5,
      "hs": "5.0 m",
      "hk": 1,
-     "v": 9,
-     "vs": "9.0 m/s",
-     "answer": 11.4
+     "v": 8,
+     "vs": "8.0 m/s",
+     "answer": 18
     },
     {
      "obj": "crate",
@@ -14294,9 +14563,9 @@
      "h": 1.6,
      "hs": "1.6 m",
      "hk": 1,
-     "v": 5,
-     "vs": "5.0 m/s",
-     "answer": 0.875
+     "v": 4,
+     "vs": "4.0 m/s",
+     "answer": 2
     },
     {
      "obj": "toy sledge",
@@ -14367,9 +14636,9 @@
      "h": 45,
      "hs": "45 cm",
      "hk": 0.01,
-     "v": 2,
-     "vs": "2.0 m/s",
-     "answer": 1.25
+     "v": 1,
+     "vs": "1.0 m/s",
+     "answer": 2
     },
     {
      "obj": "puck",
@@ -14379,9 +14648,9 @@
      "h": 60,
      "hs": "60 cm",
      "hk": 0.01,
-     "v": 3,
-     "vs": "3.0 m/s",
-     "answer": 0.225
+     "v": 2,
+     "vs": "2.0 m/s",
+     "answer": 0.6
     },
     {
      "obj": "block of ice",
@@ -14403,9 +14672,9 @@
      "h": 50,
      "hs": "50 cm",
      "hk": 0.01,
-     "v": 2.5,
-     "vs": "2.5 m/s",
-     "answer": 0.5625
+     "v": 2,
+     "vs": "2.0 m/s",
+     "answer": 0.9
     }
    ],
    "feedback": "Conservation of energy: GPE lost = KE gained + work done against friction. So work against friction = m × g × h − ½ × m × v² (mass in kg, height in m).",
@@ -14797,22 +15066,22 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Each kilogram of each ball gains the same KE, so they reach the same speed.",
+      "t": "Each kilogram of either ball gains equal KE, so the speeds are equal.",
       "ok": true,
       "why": "",
       "sup": "Both have the same speed"
      },
      {
-      "t": "The 1.0 kg ball loses more GPE, so it reaches a higher speed.",
+      "t": "The 1.0 kg ball loses more GPE, so it reaches a higher final speed.",
       "ok": false,
       "why": "It loses 10 times the GPE, but it needs 10 times the KE for each m/s. Its speed ends up the same.",
       "sup": "The 1.0 kg ball is faster"
      },
      {
-      "t": "Gravity pulls harder on the 1.0 kg ball, so it reaches a higher speed.",
+      "t": "Gravity pulls equally hard on both balls, so the speeds are equal.",
       "ok": false,
-      "why": "The pull is 10 times bigger, but there is 10 times the mass to speed up. Both reach the same speed.",
-      "sup": "The 1.0 kg ball is faster"
+      "why": "The speeds are equal, but gravity pulls 10 times harder on the 1.0 kg ball. It also has 10 times the mass to speed up, so each kilogram gains the same KE.",
+      "sup": "Both have the same speed"
      },
      {
       "t": "The 0.10 kg ball is easier to speed up, so it reaches a higher speed.",
@@ -16104,12 +16373,12 @@
     {
      "th": "A toaster",
      "P": "1.2 kW",
-     "t": "90 s",
+     "t": "50 s",
      "Pw": 1200.0,
-     "ts": 90,
+     "ts": 50,
      "Pg": 1.2,
-     "tg": 90,
-     "answer": 108000
+     "tg": 50,
+     "answer": 60000
     },
     {
      "th": "A fan",
@@ -16159,23 +16428,23 @@
    "variants": [
     {
      "th": "A kettle",
-     "P": "2.2 kW",
+     "P": "2.5 kW",
      "t": "3 minutes",
-     "Pw": 2200.0,
+     "Pw": 2500.0,
      "ts": 180,
-     "Pg": 2.2,
+     "Pg": 2.5,
      "tg": 3,
-     "answer": 396000
+     "answer": 450000
     },
     {
      "th": "A heater",
      "P": "2.0 kW",
-     "t": "1.5 hours",
+     "t": "2.5 hours",
      "Pw": 2000.0,
-     "ts": 5400.0,
+     "ts": 9000.0,
      "Pg": 2.0,
-     "tg": 1.5,
-     "answer": 10800000
+     "tg": 2.5,
+     "answer": 18000000
     },
     {
      "th": "An oven",
@@ -16209,13 +16478,13 @@
     },
     {
      "th": "A heater",
-     "P": "1.5 kW",
-     "t": "2 hours",
-     "Pw": 1500.0,
-     "ts": 7200,
-     "Pg": 1.5,
-     "tg": 2,
-     "answer": 10800000
+     "P": "2.5 kW",
+     "t": "3 hours",
+     "Pw": 2500.0,
+     "ts": 10800,
+     "Pg": 2.5,
+     "tg": 3,
+     "answer": 27000000
     }
    ],
    "feedback": "Rearrange power = work done ÷ time to get energy transferred = power × time, with power in W (kW × 1000) and time in s (minutes × 60, hours × 3600).",
@@ -16449,7 +16718,7 @@
    "variants": [
     {
      "th": "A kettle",
-     "E": "0.6 MJ",
+     "E": "0.60 MJ",
      "P": "2500 W",
      "Ej": 600000.0,
      "Pw": 2500,
@@ -16479,7 +16748,7 @@
     },
     {
      "th": "A motor",
-     "E": "0.9 MJ",
+     "E": "0.90 MJ",
      "P": "1500 W",
      "Ej": 900000.0,
      "Pw": 1500,
@@ -16499,13 +16768,13 @@
     },
     {
      "th": "A lamp",
-     "E": "0.216 MJ",
+     "E": "0.18 MJ",
      "P": "60 W",
-     "Ej": 216000.0,
+     "Ej": 180000.0,
      "Pw": 60,
-     "Eg": 0.216,
+     "Eg": 0.18,
      "Pg": 60,
-     "answer": 60
+     "answer": 50
     }
    ],
    "feedback": "Time = energy transferred ÷ power, with energy in J (MJ × 1 000 000) and power in W. That gives the time in seconds: divide by 60 for minutes.",
@@ -16971,8 +17240,8 @@
      "m": "50",
      "mm": 50,
      "v": 6,
-     "t": 4,
-     "answer": 225
+     "t": 5,
+     "answer": 180
     }
    ],
    "feedback": "Energy transferred to the kinetic store = ½ × m × v². Power = that energy ÷ time taken.",
@@ -17118,12 +17387,12 @@
      "answer": 500
     },
     {
-     "m": 42,
+     "m": 45,
      "h": 3.6,
      "t1": 5.6,
      "t2": 6.1,
      "t3": 6.3,
-     "answer": 252
+     "answer": 270
     },
     {
      "m": 52,
@@ -17201,15 +17470,9 @@
       "sup": "Both transfer the same"
      },
      {
-      "t": "Power × time is 360 J for X and 360 000 J for Y.",
+      "t": "Power × time is 360 000 J for X and 6000 J for Y.",
       "ok": false,
-      "why": "X's power is in kW: change it to 2400 W first. Then X also comes to 2400 × 150 = 360 000 J.",
-      "sup": "Kettle Y transfers more"
-     },
-     {
-      "t": "Power × time is 408 000 J for X and 360 000 J for Y.",
-      "ok": false,
-      "why": "2.5 minutes is two and a half minutes, 150 s, not 2 minutes 50 s. 2400 × 150 = 360 000 J.",
+      "why": "Y's time is still in minutes: 3.0 minutes = 180 s, so Y is also 2000 × 180 = 360 000 J.",
       "sup": "Kettle X transfers more"
      },
      {
@@ -17217,6 +17480,12 @@
       "ok": false,
       "why": "Change both to W and s first: X is 2400 × 150 and Y is 2000 × 180, both 360 000 J.",
       "sup": "Kettle Y transfers more"
+     },
+     {
+      "t": "Power × time is 6000 J for X and 6000 J for Y.",
+      "ok": false,
+      "why": "Both times are still in minutes. In seconds, X is 2400 × 150 and Y is 2000 × 180: 360 000 J each, not 6000 J.",
+      "sup": "Both transfer the same"
      }
     ]
    },
@@ -17408,18 +17677,18 @@
       "why": "Energy on top is now right, but the power must be in watts: 1.5 kW = 1500 W. 4500 ÷ 1.5 gives 3000 s."
      },
      {
-      "t": "= 1.5 ÷ 4500",
-      "ok": false,
-      "why": "Still upside down: t = W ÷ P puts the energy on top. The power must also be in watts (1500 W)."
-     },
-     {
-      "t": "= 1500 × 4500",
+      "t": "= 4500 × 1500",
       "ok": false,
       "why": "t = W ÷ P: divide the energy by the power, don't multiply."
+     },
+     {
+      "t": "= 4500 × 1.5",
+      "ok": false,
+      "why": "Two slips: t = W ÷ P needs a divide, and the power must be in watts (1.5 kW = 1500 W)."
      }
     ]
    },
-   "feedback": "Line 2 is right: t = W ÷ P puts the energy on top. Substituting gives 4500 ÷ 1500 = 3.0 s. Dividing the smaller number by the larger turns it upside down.",
+   "feedback": "Line 2 is right: t = W ÷ P puts the energy on top. Substituting gives 4500 ÷ 1500 = 3.0 s. Check the answer: 0.33 s is far too short for a 1.5 kW motor to transfer 4500 J.",
    "key_terms": [
     "power",
     "rearranging"
@@ -17568,11 +17837,6 @@
       "why": ""
      },
      {
-      "t": "t = 2.5 × 100 s",
-      "ok": false,
-      "why": "An hour isn't 100 s: it is 60 minutes of 60 s, 60 × 60 = 3600 s."
-     },
-     {
       "t": "t = 2.5 ÷ 3600 s",
       "ok": false,
       "why": "Dividing makes the time smaller. Hours to seconds means multiplying: 2.5 × 3600 s."
@@ -17581,6 +17845,11 @@
       "t": "t = 2.5 × 360 s",
       "ok": false,
       "why": "One hour is 60 × 60 = 3600 s, not 360 s."
+     },
+     {
+      "t": "t = 2.5 ÷ 360 s",
+      "ok": false,
+      "why": "Two slips: hours to seconds means multiplying, and one hour is 60 × 60 = 3600 s, not 360 s."
      }
     ]
    },
@@ -17610,37 +17879,37 @@
    "lines": [
     "W = m × g × h",
     "= 45 × 10 × 3.0",
-    "= 1.35 kJ",
-    "P = 1.35 ÷ 4.5",
-    "= 0.30 W"
+    "= 1350 J",
+    "P = 1350 ÷ 4.5",
+    "= 300 J"
    ],
    "wrong": 4,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 0.30 kW",
+      "t": "= 300 W",
       "ok": true,
       "why": ""
      },
      {
+      "t": "= 0.30 W",
+      "ok": false,
+      "why": "The work done is already in joules, so 1350 ÷ 4.5 gives watts directly: 300 W. There is no need to divide by 1000."
+     },
+     {
       "t": "= 300 kW",
       "ok": false,
-      "why": "Multiplying by 1000 changes kW to W, so the unit would be W: 0.30 kW is 300 W, not 300 kW."
+      "why": "1350 J ÷ 4.5 s is 300 J every second, which is 300 W. 300 kW would be 300 000 J every second."
      },
      {
-      "t": "= 0.30 kJ",
+      "t": "= 3.0 kW",
       "ok": false,
-      "why": "That is a unit of energy. Energy ÷ time is power: kJ ÷ s gives kW."
-     },
-     {
-      "t": "= 300 kJ",
-      "ok": false,
-      "why": "Two slips: power is in watts, not joules, and 0.30 kW is 300 W, not 300 kW or kJ."
+      "why": "300 W is 0.30 kW, not 3.0 kW: 1 kW = 1000 W."
      }
     ]
    },
-   "feedback": "Lines 3 and 4 are fine: 1.35 kJ ÷ 4.5 s = 0.30 kJ/s, which is 0.30 kW (300 W). Working in kJ gives the power in kW, not W. A power of 0.30 W for someone running upstairs is far too small, a sign of a unit slip.",
+   "feedback": "Lines 1 to 4 are fine: 1350 J ÷ 4.5 s = 300 J/s. Power is measured in watts (1 W = 1 J/s), so the answer is 300 W. The joule is the unit of energy, not power.",
    "key_terms": [
     "power",
     "work done",

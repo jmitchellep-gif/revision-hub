@@ -1,7 +1,7 @@
 {
  "P4.6": {
   "key": [
-   "Conduction: the particles in a solid are always vibrating. Heating one end makes them vibrate more, and they pass energy on to neighbouring particles. Metals conduct well; gases conduct poorly because their particles are far apart.",
+   "Conduction: the particles in a solid are always vibrating. Heating one end makes them vibrate more, and they collide with neighbouring particles and pass the vibrations on along the solid. Metals conduct well; gases conduct poorly because their particles are far apart.",
    "Convection: a heated liquid or gas expands, becomes less dense and rises; cooler, denser fluid sinks to take its place. It can't happen in a solid.",
    "Radiation: energy carried by infrared waves. It needs no particles, so it is the only method that crosses a vacuum.",
    "Energy is transferred from hotter to colder. A difference in temperature, not in stored energy, decides the direction."
@@ -15,8 +15,8 @@
     "Infrared radiation needs no particles, so it can cross the vacuum."
    ]
   },
-  "wrong": "Saying the particles only start to vibrate when heated, or that 'energy is passed along' without saying how.",
-  "right": "The particles were already vibrating. At the hot end they vibrate more and pass energy on to neighbouring particles."
+  "wrong": "Saying the particles only start to vibrate when heated, or that 'energy is passed along' without saying how the particles pass it on.",
+  "right": "The particles were already vibrating. At the hot end they vibrate more, collide with their neighbours and pass the vibrations on along the solid."
  },
  "P4.7": {
   "key": [
@@ -67,7 +67,7 @@
    "q": "The pin on a copper rod falls after 52 s, 50 s, 71 s and 51 s. Calculate the mean time, leaving out the anomalous result.",
    "steps": [
     "Anomalous result: 71 s",
-    "mean = (52 + 50 + 51) ÷ 3",
+    "Mean = (52 + 50 + 51) ÷ 3",
     " = 153 ÷ 3",
     " = 51 s"
    ]
