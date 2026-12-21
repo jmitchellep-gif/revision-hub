@@ -16,13 +16,13 @@ Strand 1. Proposed Thu 17 Dec 2026; **agreed by John Mon 21 Dec and built** (ids
 | Waves | S73 Sound and hearing | P3.24, P3.25 | 35 |
 | Waves | S74 Oscilloscope traces | P3.26, P3.27, P3.28, P3.29 | 34 |
 | Energy | S75 Power stations | P4.18, P4.19 | 33 |
-| Solids, liquids and gases | Changes of state | P5.8, P5.9, P5.10, P5.11 | 41 |
-| Solids, liquids and gases | Specific heat capacity | P5.12, P5.13, P5.14 | 32 |
-| Magnetism | S76 Electromagnets and fields | P6.9, P6.10, P6.11 | 24 |
-| Magnetism | S77 Transformers | P6.17, P6.18, P6.19, P6.20 | 53 |
-| Astrophysics | S78 Absolute magnitude and the HR diagram | P8.11, P8.12 | 29 |
-| Astrophysics | S79 Red-shift | P8.15, P8.16, P8.17 | 23 |
-| Astrophysics | S80 The Big Bang | P8.13, P8.14, P8.18 | 15 |
+| Solids, liquids and gases | S76 Changes of state | P5.8, P5.9, P5.10, P5.11 | 41 |
+| Solids, liquids and gases | S77 Specific heat capacity | P5.12, P5.13, P5.14 | 32 |
+| Magnetism | S78 Electromagnets and fields | P6.9, P6.10, P6.11 | 24 |
+| Magnetism | S79 Transformers | P6.17, P6.18, P6.19, P6.20 | 53 |
+| Astrophysics | S80 Absolute magnitude and the HR diagram | P8.11, P8.12 | 29 |
+| Astrophysics | S81 Red-shift | P8.15, P8.16, P8.17 | 23 |
+| Astrophysics | S82 The Big Bang | P8.13, P8.14, P8.18 | 15 |
 
 **Unit points** (P1.1, P1.2, P2.1, P3.1, P4.1, P5.1, P5.2, P6.1, P7.1, P8.1; 7 exam parts): proposed home is the Calculations core skill (units and prefixes), not a star.
 
