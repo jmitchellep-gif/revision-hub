@@ -34,9 +34,14 @@ window.LK_ARTEFACTS=[
  {id:"golden-record",t:8,name:"Voyager's Golden Record",line:"Sounds and pictures of Earth, sent out of the solar system in 1977."}
 ];
 
+/* Per-arm counts for the demo student: {lit,tot} for topic t, counting only the stars on this student's route.
+   student.js strings follow LK_STARS_ALL order within each topic; Physics-only stars (route 4PH1) are skipped on 4SD0. */
+window.LK_ARM=function(t){const D=window.LK_STUDENT,S=D&&D.student;if(!S)return null;const mod=(D.mod&&D.mod.lit)||[],row=S.stars[t-1]||"";
+ const all=(window.LK_STARS_ALL||[]).filter(s=>s.t===t),vis=new Set((window.LK_STARS||[]).map(s=>s.id));let lit=0,tot=0;
+ for(let j=0;j<row.length;j++){if(all.length&&all[j]&&!vis.has(all[j].id))continue;tot++;const c=row[j];if(c==="2"||c==="3"||c==="f"||c==="F"||mod.includes(t+":"+j))lit++}
+ return {lit,tot}};
 /* Arms for the demo student, in topic order. Null when no demo student is chosen.
    "half": at least half the arm's stars lit, which earns a book (John, 16 Dec 12:39Z).
    "all": every star on the arm lit, which earns its plinth artefact (same test as the Earth Home's plinths). */
-window.LK_ARMS=function(kind){const D=window.LK_STUDENT,S=D&&D.student;if(!S)return null;const mod=(D.mod&&D.mod.lit)||[],out=[];
- S.stars.forEach((row,i)=>{let lit=0;for(let j=0;j<row.length;j++){const c=row[j];if(c==="2"||c==="3"||c==="f"||c==="F"||mod.includes((i+1)+":"+j))lit++}
-  if(row.length&&(kind==="half"?lit>=Math.ceil(row.length/2):lit===row.length))out.push(i+1)});return out};
+window.LK_ARMS=function(kind){const S=window.LK_STUDENT&&LK_STUDENT.student;if(!S)return null;const out=[];
+ S.stars.forEach((row,i)=>{const a=LK_ARM(i+1);if(a.tot&&(kind==="half"?a.lit>=Math.ceil(a.tot/2):a.lit===a.tot))out.push(i+1)});return out};

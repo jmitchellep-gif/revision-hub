@@ -177,13 +177,12 @@ The status map (`docs/status-map/index.html`, live on Pages) gives % per area; l
 1. **Radioactivity pathway**: finishing star pages (Learn cards, lab links, marking).
 2. **Observation deck redesign in Gemini** (chat "Spacecraft Observation Deck"): interior first, then the exterior hero, in one chat, real spaceship look, no wood. Hit Gemini's usage limit on 16 Dec.
 3. **Rocket exterior redo**: once the deck chat is done, redo the pad cutaway nose and launch stills in that same chat so window and room match.
-4. **Stage-label comparison**: focus list shows the stage three ways (`map.html?stage=under|line|left`) for John to pick.
-5. **Card art**: Gemini frame + card back + pack art, then ChatGPT upscale. Set themes still to decide.
+4. **Stage-label comparison**: SETTLED: John chose "under the name" (21 Dec).
+5. **Card art**: Gemini frame + card back + pack art, then ChatGPT upscale. Set themes decided (John, 16 Dec): 3 running sets of about 8, Looking up, Discoverers, Leaving Earth (draft in `docs/quote-sets.md`).
 6. **Old launch stills** (`img/rocket/l1`–`l7`) show the pre-Starship rocket: to replace.
 
 ### Open questions for John (main ones)
 
-- Quote card set themes and how many sets.
 - Stage-label layout (under / line / left).
 - Earth Home and deck layout OK before final art.
 - Target-grade thresholds per grade (proposed: Igniting 40+5(t−6), Main-sequence 70+5(t−6), clamped).

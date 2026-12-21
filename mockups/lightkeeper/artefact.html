@@ -98,8 +98,7 @@ document.documentElement.style.setProperty("--arm",`var(--arm${a.t})`);
 
 /* earned? the same test as the Earth Home's plinths: every star on the arm lit (Young/Igniting or better) */
 const S=window.LK_STUDENT&&LK_STUDENT.student;let lit=null,tot=null;
-if(S){const row=S.stars[a.t-1],mod=(LK_STUDENT.mod&&LK_STUDENT.mod.lit)||[];tot=row.length;lit=0;
- for(let j=0;j<row.length;j++){const c=row[j];if(c==="2"||c==="3"||c==="f"||c==="F"||mod.includes(a.t+":"+j))lit++}}
+if(S){const c=LK_ARM(a.t);lit=c.lit;tot=c.tot}
 const got=!S||lit===tot;
 
 document.title=a.name;
