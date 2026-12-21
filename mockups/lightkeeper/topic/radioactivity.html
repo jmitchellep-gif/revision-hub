@@ -119,7 +119,7 @@ table.map{width:100%;border-collapse:separate;border-spacing:0;background:var(--
 .backlink:hover{color:var(--ink)} .backlink svg{width:18px;height:18px}
 .lead{color:var(--mut);margin:-6px 0 16px;max-width:70ch}
 .small{font-size:var(--fs-cap);color:var(--mut)}
-.after{display:flex;gap:12px;align-items:center;margin-top:20px}
+.after{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
 .eq{display:inline-block;white-space:nowrap;max-width:100%;overflow-x:auto;vertical-align:middle}
 .nuc{display:inline-flex;align-items:center;vertical-align:middle;margin:0 1px}
 .nuc .nst{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.68em;line-height:1.05;margin-right:2px}
@@ -180,6 +180,7 @@ input.tx{min-height:var(--tap);max-width:420px} input.tx.num{max-width:200px}
 ol.ms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 ol.ms li{display:flex;gap:12px;align-items:flex-start;padding:8px 10px;border:1px solid var(--edge);border-radius:12px}
 ol.ms li.on{border-color:var(--done)}
+.sure{display:flex;align-items:center;gap:16px;justify-content:flex-end;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--edge2);border-radius:12px} .sure p{margin:0;color:var(--ink);flex:1 1 260px}
 ol.ms li.note{border:0;padding:0 10px 0 66px} ol.ms li.note .pt{padding-top:0;color:var(--mut);font-size:var(--fs-small)}
 .tick{flex:none;width:44px;height:44px;border-radius:10px;background:var(--panel2);border:2px solid var(--edge2);display:flex;align-items:center;justify-content:center}
 .tick svg{width:24px;height:24px;color:var(--done)}

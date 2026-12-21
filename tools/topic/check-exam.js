@@ -76,6 +76,15 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
         if (want === "right" && (!r.ok || r.done)) bad(`${w}px: right final answer ${val} not given full marks (${calc.id})`);
         if (want === "wrong" && (r.ok || !r.done)) bad(`${w}px: wrong final answer not sent to method marking (${calc.id})`);
         await over("calculation " + want); await shot("5-calc-" + want);
+        if (want === "wrong") {   // claiming full marks after a wrong final answer asks once (John, 21 Dec)
+          const ticks = await page.$$eval("[data-tick]", bs => bs.map(b => b.dataset.tick));
+          for (const k of ticks) await page.click(`[data-tick="${k}"]`);
+          await page.click("[data-done]"); await page.waitForTimeout(150);
+          if (!(await page.$(".sure"))) bad(`${w}px: full marks after a wrong final answer didn't ask "are you sure"`);
+          await over("are you sure"); await shot("5-calc-sure");
+          await page.click("[data-sure]"); await page.waitForTimeout(150);
+          if (!(await page.$("[data-fix]"))) bad(`${w}px: "Yes, full marks" didn't finish marking`);
+        }
       }
     }
     // topic review

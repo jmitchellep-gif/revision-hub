@@ -115,17 +115,19 @@ var EX = {};   // state per part id: {ans, pick, committed, ticks:{}, done, fix}
 function exState(pid){ return EX[pid] || (EX[pid] = {ans: "", pick: null, committed: false, ticks: {}, done: false, fix: ""}); }
 
 /* ---------- calculations that mark themselves (data/exam/answers/<topic>.json, via p.ans) ---------- */
-// A final value that rounds to one of the scheme's values (at that value's significant figures) scores full marks;
-// anything else goes to ticking the method points. Sign is ignored, as the schemes allow.
+// Full marks only when the final value is exactly one the scheme gives or allows (any way of writing that number;
+// sign ignored, as the schemes allow) or inside a range the scheme states (John, 21 Dec). Never on "Show that" parts.
+// Anything else: the student sees the scheme and marks their method.
 function parseNum(t){
   t = String(t || "").replace(/[\s,]/g, "").replace(/[−–]/g, "-").replace(/[×*X]/g, "x").replace(/^\(?-?\)?/, "");
   var m = /^(\d*\.?\d+)(?:x10\^?\(?([-+]?\d+)\)?|e([-+]?\d+))?$/i.exec(t);
   return m ? parseFloat(m[1]) * Math.pow(10, +(m[2] || m[3] || 0)) : null;
 }
-function sigFigs(v){ var m = String(v).toLowerCase().split("e")[0].replace("-", "").replace(".", "").replace(/^0+/, "").replace(/0+$/, ""); return Math.max(1, m.length); }
+function same(a, b){ return Math.abs(a - b) <= Math.abs(b) * 1e-9; }
 function finalRight(p, t){
   var v = parseNum(t); if (v == null || !p.ans) return false;
-  return p.ans.v.some(function(a){ var x = parseFloat(a); return Math.abs(parseFloat(v.toPrecision(sigFigs(a))) - x) <= Math.abs(x) * 1e-9; });
+  if (p.ans.r && v >= parseFloat(p.ans.r[0]) - 1e-12 && v <= parseFloat(p.ans.r[1]) + 1e-12) return true;
+  return p.ans.v.some(function(a){ return same(v, parseFloat(a)); });
 }
 function finalLabel(p){ var m = /([^\n]*?)\s*=\s*_{2,}[^\n]*$/.exec(p.text.trim()); return m && m[1] && m[1].length < 40 ? delatex(m[1]).replace(/[\u0001\u0002]/g, "") : "Final answer"; }
 function finalNice(t){ var v = parseNum(t); return v == null ? esc(t) : rich(String(t).replace(/\s*[x×*]\s*10\s*\^?\s*\(?([-−]?\d+)\)?/i, " × 10^{$1}").replace(/e([-+]?\d+)$/i, " × 10^{$1}")); }
@@ -174,7 +176,10 @@ function markingHTML(p, st){
   if (g && (p.accepted.length || p.rejected.length)) h += '<div class="acc">' + (p.accepted.length ? '<p><b>Also accepted:</b> ' + p.accepted.map(rich).join("; ") + '</p>' : '') + (p.rejected.length ? '<p><b>Not accepted:</b> ' + p.rejected.map(rich).join("; ") + '</p>' : '') + '</div>';
   if (g && p.er.errors.length) h += '<div class="didyou"><div class="k">Did you…?</div><ul>' + p.er.errors.map(function(e){ return '<li>' + rich(e) + '</li>'; }).join("") + '</ul><p class="small">Common slips from the examiners\' report.</p></div>';
   h += '<div class="mfoot"><span class="score"><b>' + got + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + (p.ms.filter(function(m, i){ return isPoint(p, i); }).reduce(function(t, m){ return t + weight(m); }, 0) > p.marks ? ' (up to ' + p.marks + ')' : '') + '</span>' +
-    (st.done ? '' : '<button class="btn done" data-done>Done</button>') + '</div>';
+    (st.done ? '' : st.sure ? '' : '<button class="btn done" data-done>Done</button>') + '</div>';
+  // Full marks claimed on a calculation whose final answer didn't match: ask once (John, 21 Dec)
+  if (st.sure && !st.done) h += '<div class="sure"><p>Your final answer doesn\'t match the mark scheme. Give yourself full marks anyway?</p>' +
+    '<div class="acts"><button class="btn" data-recheck>Check again</button><button class="btn done" data-done data-sure>Yes, full marks</button></div></div>';
   return h;
 }
 // How candidates did, in the examiners' own approximate terms (never a ranking or percentile)
@@ -231,7 +236,9 @@ function partClick(e, s, pid){
     renderPart(s, pid); return;
   }
   if (e.target.closest("[data-guided]")){ setGuided(!getGuided()); renderPart(s, pid); return; }
-  if ((t = e.target.closest("[data-tick]"))){ st.ticks[t.dataset.tick] = !st.ticks[t.dataset.tick]; renderPart(s, pid); return; }
+  if ((t = e.target.closest("[data-tick]"))){ st.ticks[t.dataset.tick] = !st.ticks[t.dataset.tick]; st.sure = false; renderPart(s, pid); return; }
+  if (e.target.closest("[data-recheck]")){ st.sure = false; renderPart(s, pid); return; }
+  if ((t = e.target.closest("[data-done]")) && !t.hasAttribute("data-sure") && p.ans && marksFor(p, st.ticks) === p.marks){ st.sure = true; renderPart(s, pid); return; }
   if (e.target.closest("[data-done]")){
     st.done = true; var got = marksFor(p, st.ticks);
     saveResult({star: s.id, kind: "Exam question", part: pid, got: got, of: p.marks, date: today(), auto: false}); renderPart(s, pid); return;

@@ -1,22 +1,137 @@
 {
-  "_about": "Final answers for calculation parts that can mark themselves (John's card, 17 Dec: recommended option applied while he decides). Values are the scheme's correct and allowed final answers, sign ignored; a student's number counts when it rounds to one of them at that value's significant figures. Parts with a separate unit mark, or more than one final answer, are left out and stay self-marked. Drafted by Claude 17 Dec 2026 for John to check.",
-  "IG-PH-1P-2001-R-Q7bii": {"v": ["4.3e-5", "4.265e-5"], "u": "A"},
-  "IG-PH-2P-2001-Q4biii": {"v": ["7.8e-10", "7.83e-10"], "u": "A"},
-  "IG-PH-1P-2206-R-Q10bi": {"v": ["1.8e-4", "1.79e-4"], "u": "A"},
-  "IG-PH-1P-2406-Q11bi": {"v": ["26", "27"], "u": "minutes"},
-  "IG-PH-2P-2506-Q3d": {"v": ["24000"], "u": "s"},
-  "IG-PH-2P-2011-Q2cii": {"v": ["1.1e-5", "1.13e-5"], "u": "A"},
-  "IG-PH-2P-2411-Q2biii": {"v": ["2.5e-8", "2.516e-8"], "u": "C"},
-  "IG-PH-1P-2001-R-Q7aiii": {"v": ["2.4e-14"], "u": "J"},
-  "IG-PH-1P-2201-R-Q9cii": {"v": ["0.91", "0.911"], "u": "C"},
-  "IG-PH-2P-2106-Q3d": {"v": ["860", "860.465"], "u": "V"},
-  "IG-PH-1P-2206-R-Q10bii": {"v": ["1.6e-2", "1.64e-2"], "u": "V"},
-  "IG-PH-2P-2306-R-Q3bi": {"v": ["8.3e-7", "8e-7", "8.33e-7"], "u": "C"},
-  "IG-PH-1P-2506-Q11aii": {"v": ["625", "630", "620"], "u": "V"},
-  "IG-PH-1P-2101-Q3cii": {"v": ["0.085", "0.0846", "0.08", "0.084"], "u": "A"},
-  "IG-PH-2P-2201-R-Q8aii": {"v": ["2.8e-7", "2.77e-7", "2.7e-7"], "u": "A"},
-  "IG-PH-1P-2406-R-Q10c": {"v": ["0.23", "0.2"], "u": "A"},
-  "IG-PH-1P-2406-R-Q2bii": {"v": ["2.5", "2.53"], "u": "kW"},
-  "IG-PH-1P-2111-Q2cii": {"v": ["6.1", "6", "6.09", "6.086"], "u": "A"},
-  "IG-PH-1P-2411-Q3bii": {"v": ["1.5", "1.52"], "u": "A"}
+ "_about": "Final answers for calculation parts that mark themselves (John, 21 Dec): full marks only when the final value is exactly one the scheme gives or allows (any way of writing the same number, e.g. 4.3 × 10^-5 or 0.000043; sign ignored), or inside a range the scheme states (\"r\"). Never for \"Show that\" parts, where the answer is given. Anything else: the student sees the scheme and marks the method. Parts with a separate unit mark, or more than one final answer, are left out. Drafted by Claude for John to check.",
+ "IG-PH-1P-2001-R-Q7bii": {
+  "v": [
+   "4.3e-5",
+   "4.265e-5"
+  ],
+  "u": "A"
+ },
+ "IG-PH-2P-2001-Q4biii": {
+  "v": [
+   "7.8e-10",
+   "7.83e-10"
+  ],
+  "u": "A"
+ },
+ "IG-PH-1P-2206-R-Q10bi": {
+  "v": [
+   "1.8e-4",
+   "1.79e-4"
+  ],
+  "u": "A"
+ },
+ "IG-PH-1P-2406-Q11bi": {
+  "v": [
+   "26",
+   "27"
+  ],
+  "r": [
+   "26",
+   "27"
+  ],
+  "u": "minutes"
+ },
+ "IG-PH-2P-2506-Q3d": {
+  "v": [
+   "24000"
+  ],
+  "u": "s"
+ },
+ "IG-PH-2P-2011-Q2cii": {
+  "v": [
+   "1.1e-5",
+   "1.13e-5"
+  ],
+  "u": "A"
+ },
+ "IG-PH-2P-2411-Q2biii": {
+  "v": [
+   "2.5e-8",
+   "2.516e-8"
+  ],
+  "u": "C"
+ },
+ "IG-PH-1P-2001-R-Q7aiii": {
+  "v": [
+   "2.4e-14"
+  ],
+  "u": "J"
+ },
+ "IG-PH-1P-2201-R-Q9cii": {
+  "v": [
+   "0.91",
+   "0.911"
+  ],
+  "u": "C"
+ },
+ "IG-PH-2P-2106-Q3d": {
+  "v": [
+   "860",
+   "860.465"
+  ],
+  "u": "V"
+ },
+ "IG-PH-1P-2206-R-Q10bii": {
+  "v": [
+   "1.6e-2",
+   "1.64e-2"
+  ],
+  "u": "V"
+ },
+ "IG-PH-2P-2306-R-Q3bi": {
+  "v": [
+   "8.3e-7",
+   "8e-7",
+   "8.33e-7"
+  ],
+  "u": "C"
+ },
+ "IG-PH-1P-2101-Q3cii": {
+  "v": [
+   "0.085",
+   "0.0846",
+   "0.08",
+   "0.084"
+  ],
+  "u": "A"
+ },
+ "IG-PH-2P-2201-R-Q8aii": {
+  "v": [
+   "2.8e-7",
+   "2.77e-7",
+   "2.7e-7"
+  ],
+  "u": "A"
+ },
+ "IG-PH-1P-2406-R-Q10c": {
+  "v": [
+   "0.23",
+   "0.2"
+  ],
+  "u": "A"
+ },
+ "IG-PH-1P-2406-R-Q2bii": {
+  "v": [
+   "2.5",
+   "2.53"
+  ],
+  "u": "kW"
+ },
+ "IG-PH-1P-2111-Q2cii": {
+  "v": [
+   "6.1",
+   "6",
+   "6.09",
+   "6.086"
+  ],
+  "u": "A"
+ },
+ "IG-PH-1P-2411-Q3bii": {
+  "v": [
+   "1.5",
+   "1.52"
+  ],
+  "u": "A"
+ }
 }

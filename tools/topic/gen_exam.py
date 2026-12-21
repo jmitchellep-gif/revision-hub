@@ -170,7 +170,10 @@ def main(topics):
             assert i in parts, f"keywords/{TOPICS[t]}.json: no part {i}"
             assert all(int(k) < len(parts[i]["ms"]) for k in v), f"keywords/{TOPICS[t]}.json: bad line in {i}"
         for i in ANS[t]:
-            if not i.startswith("_"): assert i in parts and parts[i]["tags"].get("question_type") == "calculation", f"answers/{TOPICS[t]}.json: {i}"
+            if i.startswith("_"): continue
+            assert i in parts and parts[i]["tags"].get("question_type") == "calculation", f"answers/{TOPICS[t]}.json: {i}"
+            assert "show" not in parts[i]["tags"].get("command_word", "").lower() and "show that" not in parts[i]["text"].lower(), \
+                f"answers/{TOPICS[t]}.json: {i} is a 'Show that' part: the answer is given, so it never marks itself (John, 21 Dec)"
     tot = collections.Counter()
     for s in STARS:
         tot.update(per[s["id"]])
