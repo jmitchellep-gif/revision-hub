@@ -1,0 +1,113 @@
+{
+ "P3.24": {
+  "key": [
+   "A healthy young person can hear frequencies from 20 Hz to 20 000 Hz (20 kHz).",
+   "Below 20 Hz or above 20 000 Hz the source still vibrates and makes sound, but humans can't hear it, however loud it is.",
+   "Change kHz to Hz (× 1000) before you compare a frequency with the range.",
+   "With age, the upper limit usually falls first: many adults can't hear the highest notes."
+  ],
+  "ex": {
+   "q": "A dog whistle gives out sound at 25 kHz. Can a teenager with healthy hearing hear it?",
+   "steps": [
+    "f = 25 × 1000",
+    " = 25 000 Hz",
+    "range of human hearing: 20 Hz to 20 000 Hz",
+    "25 000 Hz is above 20 000 Hz, so the teenager can't hear it"
+   ]
+  },
+  "wrong": "Giving only one limit, or the wrong upper limit (such as 2000 Hz), when asked for the range of human hearing.",
+  "right": "Give both limits with units: 20 Hz to 20 000 Hz."
+ },
+ "P3.25": {
+  "key": [
+   "Two observers far apart (at least 100 m): one bangs two blocks together; the other starts a stopwatch on seeing the blocks hit and stops it on hearing the bang.",
+   "Measure the distance with a trundle wheel or long tape measure. Speed = distance ÷ time.",
+   "Echo method: clap in time with the echoes from a wall at least 50 m away and time 20 intervals. The sound goes there and back, so speed = 2 × distance ÷ time for one interval.",
+   "Repeat and take a mean, leaving out anomalies. A large distance makes reaction time a smaller part of the reading; an electronic timer with two microphones removes it."
+  ],
+  "ex": {
+   "q": "A student stands 85 m from a wall and claps in time with the echoes. 20 intervals between claps take 10.0 s. Calculate the speed of sound.",
+   "steps": [
+    "time for one interval = 10.0 ÷ 20",
+    " = 0.50 s",
+    "distance there and back = 2 × 85",
+    " = 170 m",
+    "speed = 170 ÷ 0.50",
+    " = 340 m/s"
+   ]
+  },
+  "wrong": "Describing the method without saying how the distance and time are measured, or forgetting to double the distance (and divide the time by the number of intervals) in the echo method.",
+  "right": "Name each instrument (trundle wheel for distance, stopwatch for time), say when timing starts and stops, repeat and find a mean. For an echo, use 2 × distance."
+ },
+ "P3.26": {
+  "key": [
+   "A microphone turns the sound into an electrical signal: a voltage that changes in the same way as the sound.",
+   "The oscilloscope plots this voltage (up the screen) against time (across the screen).",
+   "The time base sets the time for each square across. Fewer ms per square shows fewer, wider waves; more ms per square crowds more waves on.",
+   "Amplitude = squares from the middle line to the top of a wave × the vertical scale (for example mV per square)."
+  ],
+  "ex": {
+   "q": "The top of each wave is 3 squares above the middle line. The vertical scale is 10 mV per square. What is the amplitude?",
+   "steps": [
+    "amplitude = 3 × 10",
+    " = 30 mV"
+   ]
+  },
+  "wrong": "Not knowing that a microphone is connected to the oscilloscope, or thinking that more time per square shows fewer waves.",
+  "right": "Connect a microphone. To see fewer waves, turn the time base down to fewer ms per square."
+ },
+ "P3.27": {
+  "key": [
+   "Get a steady trace of a few complete waves by adjusting the time base.",
+   "Count the squares across one complete wave (or across several and divide by the number of waves).",
+   "Time period T = squares for one wave × time base. Change ms or µs to s.",
+   "Frequency f = 1 ÷ T."
+  ],
+  "ex": {
+   "q": "One complete wave spans 4 squares. The time base is 0.5 ms per square. Calculate the frequency.",
+   "steps": [
+    "T = 4 × 0.5",
+    " = 2.0 ms",
+    " = 0.0020 s",
+    "f = 1 ÷ 0.0020",
+    " = 500 Hz"
+   ]
+  },
+  "wrong": "Using the width of the whole screen instead of one wave, or leaving the time base in ms (a power of ten error).",
+  "right": "Squares for ONE complete wave × time base gives T; change ms to s (÷ 1000), then f = 1 ÷ T."
+ },
+ "P3.28": {
+  "key": [
+   "Pitch depends on the frequency of vibration of the source: higher frequency, higher pitch.",
+   "On an oscilloscope with the same time base, a higher pitch shows more waves across the screen, each spanning fewer squares.",
+   "Changing the pitch does not change the speed of the sound in the same air."
+  ],
+  "ex": {
+   "q": "Trace A: one wave spans 4 squares. Trace B: one wave spans 2 squares. Same time base. Which note has the higher pitch?",
+   "steps": [
+    "B's waves last half as long as A's",
+    "so B's frequency is twice A's",
+    "higher frequency means higher pitch, so B is higher"
+   ]
+  },
+  "wrong": "Mixing up the links: saying amplitude sets the pitch, or frequency sets the loudness.",
+  "right": "Pitch depends on frequency (read across the screen). Loudness depends on amplitude (read up the screen)."
+ },
+ "P3.29": {
+  "key": [
+   "Loudness depends on the amplitude of vibration of the source: bigger amplitude, louder sound.",
+   "On an oscilloscope with the same settings, a louder sound shows taller waves.",
+   "A louder sound of the same pitch has the same frequency, so the waves are the same width."
+  ],
+  "ex": {
+   "q": "A sound is made quieter and lower in pitch. How does its trace change, with the same settings?",
+   "steps": [
+    "quieter: smaller amplitude, so the waves are shorter",
+    "lower pitch: lower frequency and longer period",
+    "so each wave spans more squares across the screen"
+   ]
+  },
+  "wrong": "Changing only the height when sketching a quieter, lower-pitched sound, and drawing the same or a shorter period.",
+  "right": "Draw both changes: shorter waves (smaller amplitude) AND wider waves (longer period, lower frequency)."
+ }
+}

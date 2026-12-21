@@ -81,7 +81,7 @@
     "irradiation", "contamination", "moderator", "control rod", "shielding", "shell", "shells", "orbit", "orbits", "energy level",
     "energy levels", "background", "geiger", "film", "atomic mass", "nucleus", "element", "elements", "electrons", "neutrons", "protons"];
   // Real words that are one letter from an answer but never a slip for it (off-course words, so not used to block "Did you mean?").
-  var NOT_A_SLIP = CONFUSABLE.concat(["neutrino", "neutrinos", "isotone", "isotones", "positron", "positrons", "photons", "nucleons", "modulator", "modulators",
+  var NOT_A_SLIP = CONFUSABLE.concat(["neutrino", "neutrinos", "moment", "moments", "momentum", "internal", "external", "isotone", "isotones", "positron", "positrons", "photons", "nucleons", "modulator", "modulators",
     "increase", "increases", "increased", "decrease", "decreases", "decreased",
     "bolt", "bolts", "race", "rat", "rats", "rage", "snaps", "late", "rare", "alternative", "iron", "irons", "elastic", "increasing", "decreasing", "accelerating", "decelerating", "stretched", "unstretched", "loaded", "unloaded", "balanced", "unbalanced", "thrust", "upthrust", "acceleration", "round", "around", "height", "deceleration", "reflection", "reflections", "refraction", "refractions", "reflected", "refracted", "reflect", "refract", "violent", "conduction", "convection", "conductor", "conductors", "convector", "conducted", "convected", "emitter", "emitters", "absorber", "absorbers", "plastic", "water"]);
   function soundSuggest(item, answer) {

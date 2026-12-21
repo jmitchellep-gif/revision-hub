@@ -1,0 +1,82 @@
+{
+ "P1.25": {
+  "key": [
+   "Momentum = mass × velocity: p = m × v, in kg m/s, with m in kg and v in m/s. Learn this equation well enough to write it down and use it: papers can ask you to state it. Use p for momentum, because m stands for mass.",
+   "Convert first: g ÷ 1000 gives kg; cm/s ÷ 100 gives m/s. Rearrange: v = p ÷ m and m = p ÷ v.",
+   "Momentum is a vector: it has a direction. Choose one direction as positive; a velocity the other way is negative, so its momentum is negative too.",
+   "When something bounces back, its momentum changes direction, so the change in momentum is m × (speed before + speed after)."
+  ],
+  "ex": {
+   "q": "A golf ball of mass 46 g moves at 50 m/s. Calculate its momentum.",
+   "steps": [
+    "m = 46 ÷ 1000",
+    " = 0.046 kg",
+    "p = m × v",
+    " = 0.046 × 50",
+    " = 2.3 kg m/s"
+   ]
+  },
+  "wrong": "Using the mass in grams (46 × 50 = 2300), or writing the unit as kg/m/s or kg m/s².",
+  "right": "Change grams to kilograms first, then p = m × v = 0.046 × 50 = 2.3 kg m/s. The unit is kg m/s (kilogram metres per second)."
+ },
+ "P1.26": {
+  "key": [
+   "In a crash, a person goes from the same speed to rest whatever happens, so their change in momentum is fixed.",
+   "Crumple zones, airbags, seat belts and the crushable foam in helmets make the stop take longer.",
+   "Force = change in momentum ÷ time. The same change in momentum over a longer time is a smaller rate of change of momentum, so a smaller force (and a smaller deceleration) acts on the person, and injuries are less severe."
+  ],
+  "ex": {
+   "q": "Explain how a crumple zone reduces the force on passengers in a crash.",
+   "steps": [
+    "The crumple zone crushes, so the car takes a longer time to stop.",
+    "The passengers' change in momentum is the same (from the same speed to rest).",
+    "So their rate of change of momentum is smaller.",
+    "Force = change in momentum ÷ time, so the force on them is smaller."
+   ]
+  },
+  "wrong": "Saying the safety feature 'absorbs the force', 'cushions the impact' or 'reduces the change in momentum'.",
+  "right": "Say the time taken to stop increases while the change in momentum stays the same, so the rate of change of momentum, and the force, are smaller."
+ },
+ "P1.27": {
+  "key": [
+   "Conservation of momentum: in a collision or explosion, total momentum before = total momentum after, as long as no external forces act.",
+   "Add the momenta of all the objects, with signs for direction: momentum one way is positive, the other way negative.",
+   "Objects that stick together move off with their total mass. In an explosion from rest the total momentum is zero, so the two momenta after are equal in size and opposite in direction.",
+   "If an object bounces back, its velocity after is negative: other objects gain more momentum than it had."
+  ],
+  "ex": {
+   "q": "A trolley of mass 3 kg moving at 2 m/s hits a stationary trolley of mass 1 kg. They stick together. Find their velocity just after the collision.",
+   "steps": [
+    "momentum before = 3 × 2 + 1 × 0",
+    " = 6 kg m/s",
+    "momentum after = momentum before",
+    " = 6 kg m/s",
+    "v = 6 ÷ (3 + 1)",
+    " = 1.5 m/s"
+   ]
+  },
+  "wrong": "Dividing by one object's mass when the objects move together, forgetting the momentum an object still has after the collision, or not making a velocity in the opposite direction negative.",
+  "right": "Write total momentum before = total momentum after, include every object (with its direction sign), and use the total mass for objects that move together."
+ },
+ "P1.28": {
+  "key": [
+   "Force = change in momentum ÷ time taken: F = (mv − mu) ÷ t. Force is the rate of change of momentum.",
+   "Multiply each velocity by the mass: mv − mu, not just v − u. Time in s (ms ÷ 1000); force in N (kN × 1000).",
+   "Rearrange: change in momentum = F × t, and t = change in momentum ÷ F.",
+   "The force acts in the direction of the change in momentum. For a bounce, the change in momentum is m × (speed before + speed after)."
+  ],
+  "ex": {
+   "q": "A rugby ball of mass 0.42 kg is kicked from rest to 25 m/s. The foot is in contact with the ball for 14 ms. Find the average force on the ball.",
+   "steps": [
+    "t = 14 ÷ 1000",
+    " = 0.014 s",
+    "F = (mv − mu) ÷ t",
+    " = (0.42 × 25 − 0.42 × 0) ÷ 0.014",
+    " = 10.5 ÷ 0.014",
+    " = 750 N"
+   ]
+  },
+  "wrong": "Forgetting to multiply the velocities by the mass, or leaving the time in ms.",
+  "right": "Work out the change in momentum first (mv − mu = 10.5 kg m/s), change the time to seconds, then F = 10.5 ÷ 0.014 = 750 N."
+ }
+}

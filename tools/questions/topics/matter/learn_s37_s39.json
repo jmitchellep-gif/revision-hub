@@ -1,0 +1,62 @@
+{
+ "P5.3": {
+  "key": [
+   "Density is the mass per unit volume: density = mass ÷ volume, ρ = m ÷ V.",
+   "Units: kg/m³ (mass in kg, volume in m³) or g/cm³ (mass in g, volume in cm³). 1 g/cm³ = 1000 kg/m³.",
+   "Rearrange as needed: m = ρ × V, or V = m ÷ ρ. 1 m³ = 1 000 000 cm³.",
+   "Density belongs to the material: cutting a block in half halves its mass and its volume, so the density stays the same."
+  ],
+  "ex": {
+   "q": "A stone has a mass of 0.26 kg and a volume of 100 cm³. Calculate its density in kg/m³.",
+   "steps": [
+    "V = 100 ÷ 1 000 000",
+    " = 0.0001 m³",
+    "ρ = m ÷ V",
+    " = 0.26 ÷ 0.0001",
+    " = 2600 kg/m³"
+   ]
+  },
+  "wrong": "Converting g to kg or cm³ to m³ when it isn't needed, slipping on the way, and ending with a unit that doesn't match the number (such as 1.3 kg/m³ for a liquid).",
+  "right": "Keep the units you are given: mass in g ÷ volume in cm³ gives density in g/cm³ (1.3 g/cm³, which is 1300 kg/m³)."
+ },
+ "P5.4": {
+  "key": [
+   "Mass: use a balance (zero it first). 'Scale' or 'meter' on its own doesn't name an instrument.",
+   "Regular solid: measure each side with a ruler; volume = length × width × height.",
+   "Irregular solid: lower it on a thread into water in a measuring cylinder; volume = rise in level. Too big? Use a displacement (eureka) can filled to the spout and collect the overflow.",
+   "Liquid: find the mass of the measuring cylinder empty and with the liquid, and subtract. Read volumes with your eye level with the bottom of the meniscus."
+  ],
+  "ex": {
+   "q": "A stone of mass 45 g is lowered into a measuring cylinder. The water level rises from 30 cm³ to 48 cm³. Calculate its density.",
+   "steps": [
+    "V = 48 − 30",
+    " = 18 cm³",
+    "ρ = m ÷ V",
+    " = 45 ÷ 18",
+    " = 2.5 g/cm³"
+   ]
+  },
+  "wrong": "Naming the instrument as a 'scale', or writing 'avoid parallax' without saying how to read the measuring cylinder.",
+  "right": "Measure the mass with a balance. Read the measuring cylinder with your eye level with the bottom of the meniscus."
+ },
+ "P5.5": {
+  "key": [
+   "Pressure is the force per unit area: pressure = force ÷ area, p = F ÷ A.",
+   "Units: p in pascals (Pa), F in N, A in m². 1 Pa = 1 N/m².",
+   "1 cm² = 0.0001 m²: divide cm² by 10 000, not by 100.",
+   "The same force on a smaller area gives a greater pressure. For an object resting on a surface, the force is its weight (m × g), not its mass."
+  ],
+  "ex": {
+   "q": "A box of weight 90 N rests on a face of area 450 cm². Calculate the pressure on the floor.",
+   "steps": [
+    "A = 450 ÷ 10 000",
+    " = 0.045 m²",
+    "p = F ÷ A",
+    " = 90 ÷ 0.045",
+    " = 2000 Pa"
+   ]
+  },
+  "wrong": "Leaving the area in cm² and giving the answer in Pa (or dividing cm² by 100), using the mass instead of the weight, or using one foot instead of both.",
+  "right": "Use the weight as the force and the total area in m²: divide cm² by 10 000 before using p = F ÷ A."
+ }
+}

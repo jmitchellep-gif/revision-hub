@@ -149,6 +149,13 @@
     "P4.16",
     "P4.17"
    ]
+  },
+  "S75": {
+   "name": "Power stations",
+   "spec": [
+    "P4.18",
+    "P4.19"
+   ]
   }
  },
  "items": [
@@ -17976,6 +17983,2879 @@
     5
    ],
    "source": "original"
+  },
+  {
+   "id": "S75-01",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "typed",
+   "level": 1,
+   "stem": "{s} Name this device.",
+   "answer_hint": "One word",
+   "accept": [
+    "generator",
+    "a generator",
+    "electric generator",
+    "electrical generator",
+    "dynamo",
+    "alternator",
+    "ac generator",
+    "the generator"
+   ],
+   "reject": [
+    "turbine",
+    "the turbine",
+    "motor",
+    "electric motor",
+    "transformer",
+    "magnet",
+    "coil",
+    "magnet and coil",
+    "battery",
+    "power station",
+    "the grid",
+    "national grid",
+    "cable",
+    "wire",
+    "transmitter",
+    "rotor",
+    "shaft",
+    "engine"
+   ],
+   "tests": {
+    "right": [
+     "Generator",
+     "generater",
+     "genarator",
+     "a generater",
+     "an electrical generator",
+     "generator (turned by the turbine)",
+     "dynamo",
+     "alternator",
+     "AC generator",
+     "the generator, which is turned by the turbine"
+    ],
+    "wrong": [
+     "turbine",
+     "motor",
+     "transformer",
+     "magnet",
+     "coil",
+     "battery",
+     "power station",
+     "engine",
+     "not a generator",
+     "rotor",
+     "shaft",
+     "transmitter"
+    ]
+   },
+   "feedback": "A turbine is turned by the wind, by moving water or by steam. The turbine turns a generator, which transfers the energy electrically to the grid.",
+   "key_terms": [
+    "generator",
+    "turbine",
+    "electrically"
+   ],
+   "reject_why": {
+    "turbine": "The turbine is what turns the device. The device that transfers the energy electrically is the generator.",
+    "the turbine": "The turbine is what turns the device. The device that transfers the energy electrically is the generator.",
+    "motor": "A motor does the opposite job: a current makes it turn. Here turning makes a current, so it is a generator.",
+    "electric motor": "A motor does the opposite job: a current makes it turn. Here turning makes a current, so it is a generator.",
+    "transformer": "A transformer changes the voltage of a supply that already exists. The device that turns kinetic energy into a current is the generator.",
+    "magnet": "A magnet is one part of the device. Name the whole device: the generator.",
+    "coil": "A coil is one part of the device. Name the whole device: the generator.",
+    "magnet and coil": "Those are the parts inside it. Name the whole device: the generator.",
+    "battery": "A battery stores energy in its chemical store. The device turned by the turbine is the generator.",
+    "power station": "The power station is the whole building. Name the device turned by the turbine: the generator.",
+    "the grid": "The grid carries the electricity away. The device that the turbine turns is the generator.",
+    "national grid": "The grid carries the electricity away. The device that the turbine turns is the generator.",
+    "cable": "Cables carry the electricity away. The device that the turbine turns is the generator.",
+    "wire": "Wires carry the electricity away. The device that the turbine turns is the generator.",
+    "transmitter": "Name the device turned by the turbine: the generator.",
+    "rotor": "The rotor is a spinning part. Name the device that transfers the energy electrically: the generator.",
+    "shaft": "The shaft joins the turbine to the device. Name the device: the generator.",
+    "engine": "An engine burns fuel. The device turned by the turbine is the generator."
+   },
+   "not_with": [
+    "S75-03",
+    "S75-08",
+    "S75-10",
+    "S75-11",
+    "S75-13"
+   ],
+   "accept_if": [
+    [
+     "generator"
+    ],
+    [
+     "dynamo"
+    ],
+    [
+     "alternator"
+    ]
+   ],
+   "reject_words": [
+    "not",
+    "motor",
+    "transformer"
+   ],
+   "variants": [
+    {
+     "s": "In a wind turbine, the spinning blades turn a shaft. The shaft turns a device that transfers the energy electrically to the grid."
+    },
+    {
+     "s": "In a coal-fired power station, steam turns a turbine. The turbine turns a device that transfers the energy electrically to the grid."
+    },
+    {
+     "s": "In a hydroelectric power station, falling water turns a turbine. The turbine turns a device that transfers the energy electrically to the grid."
+    }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-02a",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "columns",
+   "level": 2,
+   "stem": "Each power station draws its energy from a store. Which store is it? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Hydroelectric dam",
+     "options": [
+      {
+       "t": "Gravitational",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Kinetic",
+       "ok": false,
+       "why": "The water starts at rest, high up behind the dam. Its height gives it a gravitational store; it only gains a kinetic store as it falls."
+      },
+      {
+       "t": "Thermal",
+       "ok": false,
+       "why": "The water isn't hot. It is stored high up, so its energy is in its gravitational store."
+      },
+      {
+       "t": "Chemical",
+       "ok": false,
+       "why": "Nothing is burned. The water is stored high up, so its energy is in its gravitational store."
+      }
+     ]
+    },
+    {
+     "q": "Wind farm",
+     "options": [
+      {
+       "t": "Kinetic",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Gravitational",
+       "ok": false,
+       "why": "The air isn't falling. Wind is moving air, so its energy is in its kinetic store."
+      },
+      {
+       "t": "Thermal",
+       "ok": false,
+       "why": "The turbines are turned by moving air, not by hot air. The energy is in the kinetic store of the wind."
+      },
+      {
+       "t": "Chemical",
+       "ok": false,
+       "why": "Nothing is burned. Wind is moving air, so its energy is in its kinetic store."
+      }
+     ]
+    },
+    {
+     "q": "Geothermal power station",
+     "options": [
+      {
+       "t": "Thermal",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Gravitational",
+       "ok": false,
+       "why": "Nothing falls. Hot rocks underground heat water to make steam, so the energy comes from their thermal store."
+      },
+      {
+       "t": "Kinetic",
+       "ok": false,
+       "why": "The rocks don't move. They are hot, so the energy comes from their thermal store."
+      },
+      {
+       "t": "Chemical",
+       "ok": false,
+       "why": "Nothing is burned in a geothermal station. Hot rocks heat the water, so the energy comes from their thermal store."
+      }
+     ]
+    }
+   ],
+   "feedback": "Hydroelectric: the gravitational store of water held high up. Wind: the kinetic store of moving air. Geothermal: the thermal store of hot rocks underground.",
+   "key_terms": [
+    "gravitational store",
+    "kinetic store",
+    "thermal store"
+   ],
+   "not_with": [
+    "S75-07",
+    "S75-09",
+    "S75-10"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-02b",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "columns",
+   "level": 2,
+   "stem": "Each power station draws its energy from a store. Which store is it? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Coal-fired power station",
+     "options": [
+      {
+       "t": "Chemical",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Nuclear",
+       "ok": false,
+       "why": "Coal is a fossil fuel. Burning it releases energy from its chemical store; only nuclear fuels such as uranium have a nuclear store that is used."
+      },
+      {
+       "t": "Kinetic",
+       "ok": false,
+       "why": "The coal doesn't move. Burning it releases energy from its chemical store."
+      },
+      {
+       "t": "Thermal",
+       "ok": false,
+       "why": "The coal isn't hot until it burns. Burning releases energy from its chemical store, which then heats the water."
+      }
+     ]
+    },
+    {
+     "q": "Nuclear power station",
+     "options": [
+      {
+       "t": "Nuclear",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Chemical",
+       "ok": false,
+       "why": "Uranium isn't burned, and it isn't a fossil fuel. Its nuclei split, releasing energy from its nuclear store."
+      },
+      {
+       "t": "Kinetic",
+       "ok": false,
+       "why": "The fuel doesn't move. Its nuclei split, releasing energy from its nuclear store."
+      },
+      {
+       "t": "Thermal",
+       "ok": false,
+       "why": "The reactor gets hot because energy is released from the uranium's nuclear store. The nuclear store is where it starts."
+      }
+     ]
+    },
+    {
+     "q": "Wave power station",
+     "options": [
+      {
+       "t": "Kinetic",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Chemical",
+       "ok": false,
+       "why": "Nothing is burned. The moving water in the waves pushes the machine, so the energy comes from its kinetic store."
+      },
+      {
+       "t": "Nuclear",
+       "ok": false,
+       "why": "No nuclei split. The moving water in the waves pushes the machine, so the energy comes from its kinetic store."
+      },
+      {
+       "t": "Thermal",
+       "ok": false,
+       "why": "The water isn't hot. Moving water in the waves pushes the machine, so the energy comes from its kinetic store."
+      }
+     ]
+    }
+   ],
+   "feedback": "Coal: the chemical store of the fuel, released by burning. Nuclear: the nuclear store of uranium, released when its nuclei split. Waves: the kinetic store of the moving water.",
+   "key_terms": [
+    "chemical store",
+    "nuclear store",
+    "kinetic store"
+   ],
+   "not_with": [
+    "S75-08",
+    "S75-03",
+    "S75-11"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-03",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "mcq",
+   "level": 2,
+   "stem": "In a coal-fired power station, the energy passes through three stores before it reaches the generator. Which gives these stores in the right order?",
+   "options": [
+    {
+     "t": "Chemical store of the coal, then thermal store of the steam, then kinetic store of the turbine",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Thermal store of the coal, then chemical store of the steam, then kinetic store of the turbine",
+     "ok": false,
+     "why": "Coal has a chemical store; burning it heats the water. So the steam has a thermal store, not a chemical one."
+    },
+    {
+     "t": "Chemical store of the coal, then kinetic store of the steam, then thermal store of the turbine",
+     "ok": false,
+     "why": "Burning heats the water first, so the steam gains a thermal store. The useful store of the turbine is kinetic, because it spins."
+    },
+    {
+     "t": "Nuclear store of the coal, then thermal store of the steam, then kinetic store of the turbine",
+     "ok": false,
+     "why": "Coal is a fossil fuel: burning it releases energy from its chemical store. Only nuclear fuels such as uranium use a nuclear store."
+    }
+   ],
+   "feedback": "Burning coal transfers energy from its chemical store, by heating, to the thermal store of the water, which boils to make steam. The steam turns the turbine (kinetic store), and the generator transfers the energy electrically.",
+   "key_terms": [
+    "chemical store",
+    "thermal store",
+    "kinetic store"
+   ],
+   "not_with": [
+    "S75-11",
+    "S75-02"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-04",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "In which of these is water heated to make steam that turns the turbines? Choose all that apply.",
+   "options": [
+    {
+     "t": "Coal-fired power station",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Nuclear power station",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Geothermal power station",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Hydroelectric power station",
+     "ok": false,
+     "why": "Water held high up falls through the turbines and turns them directly. Nothing is heated."
+    },
+    {
+     "t": "Wind farm",
+     "ok": false,
+     "why": "The wind pushes the blades round directly. No water is heated."
+    },
+    {
+     "t": "Tidal barrage",
+     "ok": false,
+     "why": "Sea water trapped behind the barrage flows through the turbines and turns them directly. Nothing is heated."
+    },
+    {
+     "t": "Solar cell farm",
+     "ok": false,
+     "why": "Solar cells have no turbine at all: light falling on them transfers energy electrically."
+    }
+   ],
+   "feedback": "Coal, nuclear and geothermal stations all heat water to make steam, and the steam turns the turbines. Wind, tidal and hydroelectric stations turn their turbines directly; solar cells need no turbine.",
+   "key_terms": [
+    "turbine",
+    "steam",
+    "generator"
+   ],
+   "not_with": [
+    "S75-05"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-05",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which of these generates electricity without using a turbine?",
+   "options": [
+    {
+     "t": "A solar cell farm",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A wind farm",
+     "ok": false,
+     "why": "The wind pushes the blades of each turbine round, and the turbine turns a generator."
+    },
+    {
+     "t": "A tidal barrage",
+     "ok": false,
+     "why": "Water trapped behind the barrage flows through turbines, which turn generators."
+    },
+    {
+     "t": "A geothermal power station",
+     "ok": false,
+     "why": "Hot rocks make steam, and the steam turns a turbine that drives a generator."
+    }
+   ],
+   "feedback": "Solar cells transfer energy from light directly: energy arrives by radiation and leaves electrically. Nothing spins, so there is no turbine or generator.",
+   "key_terms": [
+    "solar cell",
+    "turbine",
+    "by radiation",
+    "electrically"
+   ],
+   "not_with": [
+    "S75-04"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-06",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "twotier",
+   "level": 2,
+   "stem": "In a hydroelectric power station, water held in a high reservoir flows down pipes to turbines at the bottom of the dam.",
+   "tier1": {
+    "q": "Which store of the water decreases as it flows down the pipes?",
+    "options": [
+     {
+      "t": "Gravitational",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Kinetic",
+      "ok": false,
+      "why": "The water speeds up as it flows down, so its kinetic store increases. The store that decreases is gravitational."
+     },
+     {
+      "t": "Thermal",
+      "ok": false,
+      "why": "The water's temperature hardly changes. As it loses height, its gravitational store decreases."
+     },
+     {
+      "t": "Electrostatic",
+      "ok": false,
+      "why": "The water isn't charged, so it has no electrostatic store to lose. As it loses height, its gravitational store decreases."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The water loses height as it flows down the pipes.",
+      "ok": true,
+      "why": "",
+      "sup": "Gravitational"
+     },
+     {
+      "t": "The water uses up its speed as it flows down the pipes.",
+      "ok": false,
+      "why": "The water speeds up on the way down, so it doesn't use up its speed. It loses height, so its gravitational store decreases.",
+      "sup": "Kinetic"
+     },
+     {
+      "t": "Moving water is always losing its moving energy.",
+      "ok": false,
+      "why": "Falling water gains speed. Its kinetic store increases while its gravitational store decreases.",
+      "sup": "Kinetic"
+     },
+     {
+      "t": "Friction with the pipes makes the water colder.",
+      "ok": false,
+      "why": "Friction warms things, it doesn't cool them. The store that decreases is gravitational, because the water loses height.",
+      "sup": "Thermal"
+     }
+    ]
+   },
+   "feedback": "Water high up has a large gravitational store. As it falls, its gravitational store decreases and its kinetic store increases. The moving water turns the turbines, which turn the generators.",
+   "key_terms": [
+    "gravitational store",
+    "kinetic store",
+    "hydroelectric"
+   ],
+   "not_with": [
+    "S75-02",
+    "S75-10"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-07",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "typed",
+   "level": 1,
+   "stem": "In a geothermal power station, cold water is pumped down to hot rocks deep underground and comes back up as steam. Which energy store of the rocks does the power station use?",
+   "answer_hint": "One or two words",
+   "accept": [
+    "thermal",
+    "thermal store",
+    "thermal energy",
+    "thermal energy store",
+    "thermal store of the rocks",
+    "heat",
+    "heat energy",
+    "heat store",
+    "internal energy",
+    "thermal (heat)",
+    "the rocks' thermal store",
+    "thermal store of the hot rocks"
+   ],
+   "reject": [
+    "geothermal",
+    "geothermal energy",
+    "geothermal store",
+    "kinetic",
+    "kinetic store",
+    "chemical",
+    "chemical store",
+    "nuclear",
+    "nuclear store",
+    "gravitational",
+    "gravitational store",
+    "by heating",
+    "heating",
+    "steam",
+    "magma",
+    "lava",
+    "temperature",
+    "elastic",
+    "potential",
+    "potential energy",
+    "thermal store of the water",
+    "thermal store of the steam",
+    "kinetic store of the steam",
+    "hot"
+   ],
+   "tests": {
+    "right": [
+     "Thermal",
+     "thermal store",
+     "thermel",
+     "termal store",
+     "thermal energy store",
+     "heat energy",
+     "the thermal store of the hot rocks",
+     "thermal (heat) energy",
+     "internal energy",
+     "their thermal store",
+     "thermal energy of the rocks",
+     "heat from the rocks"
+    ],
+    "wrong": [
+     "geothermal",
+     "kinetic",
+     "chemical",
+     "nuclear",
+     "gravitational",
+     "by heating",
+     "steam",
+     "magma",
+     "temperature",
+     "not thermal",
+     "thermal store of the water",
+     "thermal store of the steam",
+     "kinetic store of the steam",
+     "potential"
+    ]
+   },
+   "feedback": "Hot rocks have a large thermal store. The water is heated by the rocks, boils, and the steam turns a turbine that drives a generator.",
+   "key_terms": [
+    "thermal store",
+    "geothermal",
+    "by heating"
+   ],
+   "reject_why": {
+    "geothermal": "Geothermal is the name of the resource. Name the store of the hot rocks: thermal.",
+    "geothermal energy": "Geothermal is the name of the resource. Name the store of the hot rocks: thermal.",
+    "geothermal store": "There is no geothermal store. Hot rocks have energy in their thermal store.",
+    "kinetic": "The rocks don't move. They are hot, so the energy is in their thermal store.",
+    "kinetic store": "The rocks don't move. They are hot, so the energy is in their thermal store.",
+    "chemical": "Nothing is burned. The rocks are hot, so the store used is their thermal store.",
+    "chemical store": "Nothing is burned. The rocks are hot, so the store used is their thermal store.",
+    "nuclear": "Much of the Earth's heat does come from radioactive decay deep inside, but the store the power station draws on is the thermal store of the hot rocks.",
+    "nuclear store": "Much of the Earth's heat does come from radioactive decay deep inside, but the store the power station draws on is the thermal store of the hot rocks.",
+    "gravitational": "Nothing falls. The rocks are hot, so the energy is in their thermal store.",
+    "gravitational store": "Nothing falls. The rocks are hot, so the energy is in their thermal store.",
+    "by heating": "That is how the energy reaches the water. The question asks for the store of the rocks: thermal.",
+    "heating": "That is how the energy reaches the water. The question asks for the store of the rocks: thermal.",
+    "steam": "Steam is what the water becomes. Name the store of the rocks: thermal.",
+    "magma": "Name a store, not a material. The hot rocks' store is thermal.",
+    "lava": "Name a store, not a material. The hot rocks' store is thermal.",
+    "temperature": "Temperature tells you how hot the rocks are. Name the store: thermal.",
+    "elastic": "The rocks aren't stretched or squashed. They are hot, so the store is thermal.",
+    "potential": "Potential is used for gravitational and elastic stores. The rocks are hot, so the store is thermal.",
+    "potential energy": "Potential is used for gravitational and elastic stores. The rocks are hot, so the store is thermal.",
+    "thermal store of the water": "The water's thermal store increases, but the question asks which store of the rocks is used: their thermal store.",
+    "thermal store of the steam": "The steam's thermal store increases. The question asks which store of the rocks is used.",
+    "kinetic store of the steam": "The question asks about the rocks. They are hot, so their thermal store is used.",
+    "hot": "That describes the rocks. Name their store: thermal."
+   },
+   "not_with": [
+    "S75-02"
+   ],
+   "accept_if": [
+    [
+     "thermal"
+    ],
+    [
+     "heat",
+     "energy"
+    ],
+    [
+     "heat",
+     "store"
+    ],
+    [
+     "heat",
+     "rock"
+    ],
+    [
+     "internal",
+     "energy"
+    ]
+   ],
+   "reject_words": [
+    "not",
+    "geothermal",
+    "kinetic",
+    "chemical",
+    "nuclear",
+    "gravitational",
+    "water",
+    "steam"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-08",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "columns",
+   "level": 2,
+   "stem": "A nuclear power station generates electricity. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Store the energy comes from",
+     "options": [
+      {
+       "t": "Nuclear store of the uranium",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Chemical store of the uranium",
+       "ok": false,
+       "why": "Uranium isn't burned, and it isn't a fossil fuel. Its nuclei split, releasing energy from its nuclear store."
+      },
+      {
+       "t": "Thermal store of the uranium",
+       "ok": false,
+       "why": "The fuel does get very hot, but that is because energy is released from its nuclear store. That is where the energy starts."
+      },
+      {
+       "t": "Kinetic store of the uranium",
+       "ok": false,
+       "why": "The fuel rods don't move. The energy comes from the nuclear store of the uranium."
+      }
+     ]
+    },
+    {
+     "q": "How energy reaches the water from the reactor",
+     "options": [
+      {
+       "t": "By heating",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Electrically",
+       "ok": false,
+       "why": "No current carries energy to the water. The hot reactor heats the water to make steam."
+      },
+      {
+       "t": "Mechanically",
+       "ok": false,
+       "why": "Nothing pushes the water. The hot reactor heats it to make steam."
+      }
+     ]
+    },
+    {
+     "q": "How the useful energy leaves the generator",
+     "options": [
+      {
+       "t": "Electrically",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "By heating",
+       "ok": false,
+       "why": "Some energy is wasted by heating, but the useful energy leaves the generator as a current: electrically."
+      },
+      {
+       "t": "Mechanically",
+       "ok": false,
+       "why": "The turbine transfers energy mechanically to the generator. The generator sends it out as a current: electrically."
+      }
+     ]
+    }
+   ],
+   "feedback": "Energy from the nuclear store of the uranium heats the water to make steam. The steam turns the turbine, and the generator transfers the energy electrically to the grid.",
+   "key_terms": [
+    "nuclear store",
+    "by heating",
+    "electrically"
+   ],
+   "not_with": [
+    "S75-02",
+    "S75-10",
+    "S75-11"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-09",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "columns",
+   "level": 1,
+   "stem": "The wind turns the blades of a wind turbine. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Store of the wind that decreases",
+     "options": [
+      {
+       "t": "Kinetic",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Gravitational",
+       "ok": false,
+       "why": "The air isn't falling. Wind is moving air, and it slows down as it passes the blades: its kinetic store decreases."
+      },
+      {
+       "t": "Thermal",
+       "ok": false,
+       "why": "The air isn't cooled to turn the blades. It slows down, so its kinetic store decreases."
+      },
+      {
+       "t": "Elastic",
+       "ok": false,
+       "why": "The air isn't stretched or squashed. It slows down as it passes the blades, so its kinetic store decreases."
+      }
+     ]
+    },
+    {
+     "q": "How energy is transferred from the wind to the blades",
+     "options": [
+      {
+       "t": "Mechanically",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Electrically",
+       "ok": false,
+       "why": "No current flows between the wind and the blades. The wind pushes the blades: a force moves them, so it is mechanical."
+      },
+      {
+       "t": "By heating",
+       "ok": false,
+       "why": "The wind doesn't warm the blades. It pushes them round: a force moves them, so energy is transferred mechanically."
+      },
+      {
+       "t": "By radiation",
+       "ok": false,
+       "why": "No light or sound carries the energy. The wind pushes the blades round, so energy is transferred mechanically."
+      }
+     ]
+    }
+   ],
+   "feedback": "Moving air has a kinetic store. The wind pushes the blades round, transferring energy mechanically to their kinetic store. The generator then transfers it electrically.",
+   "key_terms": [
+    "kinetic store",
+    "mechanically"
+   ],
+   "not_with": [
+    "S75-02"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-10",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student describes the energy transfers in a hydroelectric power station.",
+   "lines": [
+    "Water held high behind the dam has a large gravitational store.",
+    "As the water falls, energy is transferred to its kinetic store.",
+    "The moving water turns the turbine, so the turbine's kinetic store increases.",
+    "The generator transfers the energy from the turbine to the grid by heating."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The generator transfers the energy from the turbine to the grid electrically.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The generator transfers the energy from the turbine to the grid mechanically.",
+      "ok": false,
+      "why": "Mechanically means a force moves something. The generator sends the energy out as a current, so it is electrically."
+     },
+     {
+      "t": "The generator transfers the energy from the grid to the turbine electrically.",
+      "ok": false,
+      "why": "That is the wrong way round. The turbine turns the generator, and the energy goes from the generator to the grid."
+     },
+     {
+      "t": "The generator transfers the energy from the grid to the turbine mechanically.",
+      "ok": false,
+      "why": "That is the wrong way round, and the wrong transfer. The energy goes from the generator to the grid, electrically."
+     }
+    ]
+   },
+   "feedback": "Gravitational store of the water, then its kinetic store, then the kinetic store of the turbine. The generator transfers the energy electrically to the grid. Some is wasted by heating, but that isn't the useful transfer.",
+   "key_terms": [
+    "gravitational store",
+    "kinetic store",
+    "generator",
+    "electrically"
+   ],
+   "not_with": [
+    "S75-06",
+    "S75-02",
+    "S75-08"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-11",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student describes the energy transfers in a coal-fired power station.",
+   "lines": [
+    "The coal's chemical store decreases as it burns.",
+    "Energy is transferred by heating to the thermal store of the water, which boils.",
+    "The steam turns the turbine, so energy is transferred to the turbine's electrical store.",
+    "The generator transfers the energy electrically to the grid."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The steam turns the turbine, so energy is transferred to the turbine's kinetic store.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The steam turns the turbine, so energy is transferred to the turbine's thermal store.",
+      "ok": false,
+      "why": "The turbine may warm up a little, but that is wasted. Its useful gain is in its kinetic store, because it spins."
+     },
+     {
+      "t": "The steam turns the turbine, so energy is transferred to the steam's kinetic store.",
+      "ok": false,
+      "why": "The steam loses energy as it pushes the turbine round. The store that gains is the turbine's kinetic store."
+     },
+     {
+      "t": "The steam turns the turbine, so energy is transferred to the steam's thermal store.",
+      "ok": false,
+      "why": "The steam cools as it turns the turbine, so its thermal store decreases. The turbine's kinetic store gains."
+     }
+    ]
+   },
+   "feedback": "There is no electrical store: electrically is a way of transferring energy. The spinning turbine has a kinetic store, and the generator transfers that energy electrically.",
+   "key_terms": [
+    "kinetic store",
+    "turbine",
+    "electrically"
+   ],
+   "not_with": [
+    "S75-03",
+    "S75-02",
+    "S75-08",
+    "S75-10"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-12",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "columns",
+   "level": 2,
+   "stem": "A solar heating system on a house roof heats water for washing. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "How energy gets from the Sun to the panel",
+     "options": [
+      {
+       "t": "By radiation",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "By heating",
+       "ok": false,
+       "why": "Heating by conduction or convection needs particles, and space has almost none. The Sun's energy crosses space by radiation."
+      },
+      {
+       "t": "Electrically",
+       "ok": false,
+       "why": "No circuit joins the Sun to the panel. Light and infrared carry the energy, so it is transferred by radiation."
+      },
+      {
+       "t": "Mechanically",
+       "ok": false,
+       "why": "No force pushes the panel. Light and infrared carry the energy, so it is transferred by radiation."
+      }
+     ]
+    },
+    {
+     "q": "Store of the water that increases",
+     "options": [
+      {
+       "t": "Thermal",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Chemical",
+       "ok": false,
+       "why": "No chemical reaction happens in the water. It gets hotter, so its thermal store increases."
+      },
+      {
+       "t": "Kinetic",
+       "ok": false,
+       "why": "The water may flow through the pipes, but the useful change is that it gets hotter: its thermal store increases."
+      },
+      {
+       "t": "Gravitational",
+       "ok": false,
+       "why": "The water isn't lifted to store energy. It gets hotter, so its thermal store increases."
+      }
+     ]
+    }
+   ],
+   "feedback": "A solar heating system makes no electricity itself. Energy from the Sun arrives by radiation and is absorbed by the panel, which heats the water: the water's thermal store increases.",
+   "key_terms": [
+    "by radiation",
+    "thermal store",
+    "solar heating"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-13",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "columns",
+   "level": 2,
+   "stem": "Much of the energy from the fuel in a coal-fired power station is wasted. Where does most of the wasted energy end up? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Store",
+     "options": [
+      {
+       "t": "Thermal store",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Kinetic store",
+       "ok": false,
+       "why": "The wasted energy doesn't keep things moving. It warms things up, so it ends up in a thermal store."
+      },
+      {
+       "t": "Chemical store",
+       "ok": false,
+       "why": "The fuel's chemical store is where the energy starts. Wasted energy warms things up, so it ends up in a thermal store."
+      },
+      {
+       "t": "Gravitational store",
+       "ok": false,
+       "why": "Nothing is lifted. Wasted energy warms things up, so it ends up in a thermal store."
+      }
+     ]
+    },
+    {
+     "q": "Of what",
+     "options": [
+      {
+       "t": "The surroundings",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "The turbine",
+       "ok": false,
+       "why": "Parts of the turbine do get warm, but they pass that energy on. It spreads out into the air and cooling water: the surroundings."
+      },
+      {
+       "t": "The generator",
+       "ok": false,
+       "why": "The generator does get warm, but it passes that energy on. It spreads out into the air and cooling water: the surroundings."
+      },
+      {
+       "t": "The national grid",
+       "ok": false,
+       "why": "The grid carries the useful energy away as electricity. The wasted energy spreads out into the air and cooling water: the surroundings."
+      }
+     ]
+    }
+   ],
+   "feedback": "Most wasted energy leaves by heating: hot gases from the chimney, warm water from the cooling towers, and warm machinery. It ends up spread out in the thermal store of the surroundings, where it is no longer useful.",
+   "key_terms": [
+    "thermal store",
+    "surroundings",
+    "wasted energy"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-14",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which of these is a fossil fuel?",
+   "options": [
+    {
+     "t": "{f}",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Uranium",
+     "ok": false,
+     "why": "Uranium is a nuclear fuel. It is mined from rocks and is non-renewable, but it isn't a fossil fuel: it didn't form from the remains of living things."
+    },
+    {
+     "t": "Biogas",
+     "ok": false,
+     "why": "Biogas is made today from rotting plant and animal waste, so it is renewable. Fossil fuels formed from remains buried millions of years ago."
+    },
+    {
+     "t": "Wood pellets",
+     "ok": false,
+     "why": "Wood comes from trees that grow today, so it is renewable. Fossil fuels formed from remains buried millions of years ago."
+    }
+   ],
+   "feedback": "The fossil fuels are coal, oil and natural gas. They formed over millions of years from the remains of plants and animals, so they are non-renewable. Uranium is a nuclear fuel, not a fossil fuel.",
+   "key_terms": [
+    "fossil fuel",
+    "non-renewable",
+    "nuclear fuel"
+   ],
+   "variants": [
+    {
+     "f": "Coal"
+    },
+    {
+     "f": "Natural gas"
+    },
+    {
+     "f": "Oil"
+    }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-61",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student describes the energy transfers in a wind turbine.",
+   "lines": [
+    "The moving air has energy in its kinetic store.",
+    "The wind pushes the blades round, transferring energy by heating.",
+    "The blades spin, so their kinetic store increases.",
+    "The generator transfers the energy electrically to the grid."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The wind pushes the blades round, transferring energy mechanically.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The wind pushes the blades round, transferring energy electrically.",
+      "ok": false,
+      "why": "No current flows from the wind to the blades. A force moves them, so energy is transferred mechanically."
+     },
+     {
+      "t": "The wind warms the blades up, transferring energy mechanically.",
+      "ok": false,
+      "why": "The wind doesn't warm the blades; it pushes them round. Mechanically is right, but the cause is the push."
+     },
+     {
+      "t": "The wind warms the blades up, transferring energy electrically.",
+      "ok": false,
+      "why": "The wind pushes the blades round. A force moving something transfers energy mechanically."
+     }
+    ]
+   },
+   "feedback": "When a force moves something, energy is transferred mechanically. The wind's push transfers energy from its kinetic store to the kinetic store of the blades. Then the generator transfers it electrically.",
+   "key_terms": [
+    "mechanically",
+    "kinetic store",
+    "generator"
+   ],
+   "use": [
+    "practice"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-62",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student describes the energy transfers in a nuclear power station.",
+   "lines": [
+    "The uranium fuel burns, so its chemical store decreases.",
+    "Energy is transferred by heating to the thermal store of the water, which boils.",
+    "The steam turns the turbine, so the turbine's kinetic store increases.",
+    "The generator transfers the energy electrically to the grid."
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Uranium nuclei split, so the fuel's nuclear store decreases.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Uranium nuclei split, so the fuel's thermal store decreases.",
+      "ok": false,
+      "why": "Splitting nuclei makes the fuel hotter, so its thermal store goes up. The store that decreases is the nuclear store."
+     },
+     {
+      "t": "The uranium burns, so the fuel's nuclear store decreases.",
+      "ok": false,
+      "why": "Nuclear store is right, but uranium isn't burned. Its nuclei split."
+     },
+     {
+      "t": "The uranium burns, so the fuel's thermal store decreases.",
+      "ok": false,
+      "why": "Uranium isn't burned, and the fuel gets hotter, not cooler. Its nuclei split, so its nuclear store decreases."
+     }
+    ]
+   },
+   "feedback": "In a nuclear reactor nothing burns: uranium nuclei split, releasing energy from the fuel's nuclear store. That energy heats the water to make steam, which turns the turbine and generator.",
+   "key_terms": [
+    "nuclear store",
+    "by heating",
+    "generator"
+   ],
+   "use": [
+    "practice"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-20",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "multi",
+   "pick": "all",
+   "level": 1,
+   "stem": "Which of these energy resources are renewable? Choose all that apply.",
+   "options": [
+    {
+     "t": "Wind",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Tides",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Sunlight",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Geothermal",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Coal",
+     "ok": false,
+     "why": "Coal formed over millions of years. Once it is burned it is gone, so it is non-renewable."
+    },
+    {
+     "t": "Natural gas",
+     "ok": false,
+     "why": "Natural gas formed over millions of years and will run out, so it is non-renewable. Don't confuse it with biogas, which is made from waste today."
+    },
+    {
+     "t": "Uranium",
+     "ok": false,
+     "why": "Uranium is mined, and the Earth's supply will run out, so it is non-renewable."
+    },
+    {
+     "t": "Oil",
+     "ok": false,
+     "why": "Oil formed over millions of years. Once it is burned it is gone, so it is non-renewable."
+    }
+   ],
+   "feedback": "Renewable resources are replaced naturally, so they won't run out: wind, tides, waves, falling water, sunlight and geothermal. Coal, oil, natural gas and nuclear fuels such as uranium are non-renewable.",
+   "key_terms": [
+    "renewable",
+    "non-renewable"
+   ],
+   "not_with": [
+    "S75-21",
+    "S75-14"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-21",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "columns",
+   "level": 2,
+   "stem": "Is each resource renewable or non-renewable? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Natural gas",
+     "options": [
+      {
+       "t": "Non-renewable",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Renewable",
+       "ok": false,
+       "why": "Natural gas formed over millions of years and will run out. Biogas, made from rotting waste today, is the renewable one."
+      }
+     ]
+    },
+    {
+     "q": "Uranium for a nuclear power station",
+     "options": [
+      {
+       "t": "Non-renewable",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Renewable",
+       "ok": false,
+       "why": "Uranium is mined, and the supply will run out. Nuclear power releases no carbon dioxide while generating, but that doesn't make it renewable."
+      }
+     ]
+    },
+    {
+     "q": "Water held behind a hydroelectric dam",
+     "options": [
+      {
+       "t": "Renewable",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Non-renewable",
+       "ok": false,
+       "why": "Rain refills the reservoir, so the water is replaced naturally. Hydroelectric power is renewable."
+      }
+     ]
+    },
+    {
+     "q": "Waves on the sea",
+     "options": [
+      {
+       "t": "Renewable",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Non-renewable",
+       "ok": false,
+       "why": "Waves are made by the wind, and they keep coming. They are replaced naturally, so they are renewable."
+      }
+     ]
+    }
+   ],
+   "feedback": "Renewable means replaced naturally, so it won't run out. Rain refills reservoirs and the wind makes waves. Natural gas and uranium will run out, so they are non-renewable.",
+   "key_terms": [
+    "renewable",
+    "non-renewable"
+   ],
+   "not_with": [
+    "S75-20",
+    "S75-14"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-22",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "typed",
+   "level": 1,
+   "stem": "Wind, sunlight and the tides are renewable energy resources. What does renewable mean?",
+   "answer_hint": "A short phrase",
+   "accept": [
+    "it will not run out",
+    "will not run out",
+    "it won't run out",
+    "it never runs out",
+    "it does not run out",
+    "it cannot run out",
+    "it is replaced naturally",
+    "it is replenished",
+    "replenished naturally",
+    "it can be replaced as fast as it is used",
+    "it is replaced as quickly as it is used up",
+    "infinite",
+    "it is infinite",
+    "an infinite resource",
+    "unlimited",
+    "it will never run out",
+    "it is naturally replaced and won't run out",
+    "it is replenished by nature",
+    "limitless"
+   ],
+   "reject": [
+    "always available",
+    "it is always available",
+    "available all the time",
+    "it can be recycled",
+    "recycled",
+    "recyclable",
+    "it can be reused",
+    "reused",
+    "reusable",
+    "it can be renewed",
+    "renewed",
+    "it can be used again",
+    "it is clean",
+    "it does not pollute",
+    "it is green",
+    "it is free",
+    "it causes no pollution",
+    "it will run out",
+    "it runs out slowly",
+    "it will not run out for a long time",
+    "it can be made again",
+    "it is natural",
+    "it comes from nature"
+   ],
+   "tests": {
+    "right": [
+     "it wont run out",
+     "Won't run out.",
+     "it will never run out",
+     "it doesnt run out",
+     "it can't run out",
+     "it is replaced naturally",
+     "it gets replenished",
+     "replaced by nature as fast as we use it",
+     "infinite supply",
+     "it is infinite and won't run out",
+     "a resource that will never run out",
+     "it is replaced naturally so it won't be used up",
+     "it is unlimited",
+     "replinished"
+    ],
+    "wrong": [
+     "it is always available",
+     "always there",
+     "it can be recycled",
+     "it can be reused",
+     "it can be renewed",
+     "it is clean",
+     "it does not pollute",
+     "it is free",
+     "it will run out",
+     "it will not run out for a long time",
+     "it will run out eventually",
+     "it can be recycled so it won't run out",
+     "it can be used again",
+     "it is natural",
+     "it will run out one day but not for ages"
+    ]
+   },
+   "feedback": "Renewable means the resource is replaced naturally, as fast as we use it, so it won't run out. It doesn't mean always available: the wind doesn't always blow, and the Sun sets at night.",
+   "key_terms": [
+    "renewable",
+    "non-renewable"
+   ],
+   "reject_why": {
+    "always available": "Wind isn't always available: on a calm day there is none. Renewable means replaced naturally, so it won't run out.",
+    "it is always available": "Wind isn't always available: on a calm day there is none. Renewable means replaced naturally, so it won't run out.",
+    "available all the time": "Sunlight isn't available at night. Renewable means replaced naturally, so it won't run out.",
+    "it can be recycled": "Nothing is collected and recycled. Renewable means replaced naturally, so it won't run out.",
+    "recycled": "Nothing is collected and recycled. Renewable means replaced naturally, so it won't run out.",
+    "recyclable": "Nothing is collected and recycled. Renewable means replaced naturally, so it won't run out.",
+    "it can be reused": "The same wind or sunlight isn't used again. New supplies keep arriving: it is replaced naturally, so it won't run out.",
+    "reused": "The same wind or sunlight isn't used again. New supplies keep arriving: it is replaced naturally, so it won't run out.",
+    "reusable": "The same wind or sunlight isn't used again. New supplies keep arriving: it is replaced naturally, so it won't run out.",
+    "it can be renewed": "That repeats the word. Say what it means: replaced naturally, so it won't run out.",
+    "renewed": "That repeats the word. Say what it means: replaced naturally, so it won't run out.",
+    "it can be used again": "The same wind or sunlight isn't used again. New supplies keep arriving, so it won't run out.",
+    "it is clean": "That is an advantage of some resources, not what renewable means. Renewable means it won't run out.",
+    "it does not pollute": "That is an advantage of some resources, not what renewable means. Renewable means it won't run out.",
+    "it is green": "That is a different idea. Renewable means it is replaced naturally, so it won't run out.",
+    "it is free": "That is a different idea. Renewable means it is replaced naturally, so it won't run out.",
+    "it causes no pollution": "That is an advantage of some resources, not what renewable means. Renewable means it won't run out.",
+    "it will run out": "That describes non-renewable resources. Renewable resources won't run out.",
+    "it runs out slowly": "That describes non-renewable resources. Renewable resources won't run out at all.",
+    "it will not run out for a long time": "Fossil fuels won't run out for a while either. Renewable means it never runs out, because it is replaced naturally.",
+    "it can be made again": "People don't make more wind or sunlight. It is replaced naturally, so it won't run out.",
+    "it is natural": "Coal is natural too. Renewable means it is replaced naturally, so it won't run out.",
+    "it comes from nature": "Coal comes from nature too. Renewable means it is replaced naturally, so it won't run out."
+   },
+   "accept_if": [
+    [
+     "not",
+     "run",
+     "out"
+    ],
+    [
+     "never",
+     "run",
+     "out"
+    ],
+    [
+     "wont",
+     "run",
+     "out"
+    ],
+    [
+     "doesnt",
+     "run",
+     "out"
+    ],
+    [
+     "cannot",
+     "run",
+     "out"
+    ],
+    [
+     "cant",
+     "run",
+     "out"
+    ],
+    [
+     "replaced"
+    ],
+    [
+     "replenished"
+    ],
+    [
+     "infinite"
+    ],
+    [
+     "unlimited"
+    ],
+    [
+     "not",
+     "used",
+     "up"
+    ],
+    [
+     "never",
+     "used",
+     "up"
+    ],
+    [
+     "wont",
+     "used",
+     "up"
+    ]
+   ],
+   "reject_words": [
+    "recycled",
+    "recycle",
+    "recycling",
+    "reused",
+    "reuse",
+    "reusable",
+    "long",
+    "ages",
+    "eventually",
+    "while"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-23",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "typed",
+   "level": 1,
+   "stem": "Burning coal, oil and natural gas in power stations adds to global warming. Name the gas that is mainly responsible.",
+   "answer_hint": "Name the gas",
+   "accept": [
+    "carbon dioxide",
+    "CO2",
+    "carbon dioxide gas",
+    "carbon dioxide (CO2)",
+    "CO2 (carbon dioxide)",
+    "carbon dioxide CO2"
+   ],
+   "reject": [
+    "greenhouse gas",
+    "greenhouse gases",
+    "a greenhouse gas",
+    "carbon",
+    "carbon monoxide",
+    "sulfur dioxide",
+    "sulphur dioxide",
+    "SO2",
+    "methane",
+    "smoke",
+    "oxygen",
+    "pollution",
+    "water vapour",
+    "steam",
+    "nitrogen",
+    "hydrogen",
+    "ozone",
+    "nitrogen oxides",
+    "carbon emissions",
+    "fumes",
+    "CFCs",
+    "exhaust gas"
+   ],
+   "tests": {
+    "right": [
+     "Carbon dioxide",
+     "carbon dixoide",
+     "carbon dioxde",
+     "co2",
+     "C O 2",
+     "carbon-dioxide",
+     "carbondioxide",
+     "CO2 gas",
+     "carbon dioxide and water vapour"
+    ],
+    "wrong": [
+     "greenhouse gas",
+     "greenhouse gases",
+     "carbon",
+     "carbon monoxide",
+     "sulfur dioxide",
+     "methane",
+     "smoke",
+     "pollution",
+     "water vapour",
+     "oxygen",
+     "not carbon dioxide",
+     "no carbon dioxide",
+     "carbon emissions"
+    ]
+   },
+   "feedback": "Burning fossil fuels releases carbon dioxide (CO2). It traps energy in the atmosphere and adds to global warming. Exam answers need the gas named: 'greenhouse gases' or 'pollution' on its own is too vague.",
+   "key_terms": [
+    "carbon dioxide",
+    "global warming",
+    "fossil fuel"
+   ],
+   "reject_why": {
+    "greenhouse gas": "Which one? Name the gas: carbon dioxide.",
+    "greenhouse gases": "Which one? Name the gas: carbon dioxide.",
+    "a greenhouse gas": "Which one? Name the gas: carbon dioxide.",
+    "carbon": "Carbon is the element in the fuel. Burning it makes the gas carbon dioxide.",
+    "carbon monoxide": "Carbon monoxide is a poisonous gas from poor burning, but it isn't the main cause of global warming. That is carbon dioxide.",
+    "sulfur dioxide": "Sulfur dioxide from burning coal causes acid rain. The main cause of global warming is carbon dioxide.",
+    "sulphur dioxide": "Sulphur dioxide from burning coal causes acid rain. The main cause of global warming is carbon dioxide.",
+    "SO2": "Sulfur dioxide from burning coal causes acid rain. The main cause of global warming is carbon dioxide.",
+    "methane": "Methane is a greenhouse gas, but burning natural gas (methane) turns it into carbon dioxide. Carbon dioxide is the gas released by burning.",
+    "smoke": "Smoke is tiny particles, not a gas. The gas is carbon dioxide.",
+    "oxygen": "Burning uses up oxygen. It releases carbon dioxide.",
+    "pollution": "Too vague: name the gas. It is carbon dioxide.",
+    "water vapour": "Burning does make water vapour, but it soon falls as rain. The gas that builds up and adds to global warming is carbon dioxide.",
+    "steam": "Steam is water vapour. The gas that builds up and adds to global warming is carbon dioxide.",
+    "nitrogen": "Nitrogen makes up most of the air and isn't a greenhouse gas. The gas is carbon dioxide.",
+    "hydrogen": "Burning fossil fuels doesn't release hydrogen gas. It releases carbon dioxide.",
+    "ozone": "Ozone isn't released by burning fuel. The gas released is carbon dioxide.",
+    "nitrogen oxides": "Nitrogen oxides add to acid rain. The main cause of global warming is carbon dioxide.",
+    "carbon emissions": "Name the gas: carbon dioxide.",
+    "fumes": "Too vague: name the gas. It is carbon dioxide.",
+    "CFCs": "CFCs were used in fridges and sprays, not released by burning fuel. The gas is carbon dioxide.",
+    "exhaust gas": "Name the gas: carbon dioxide."
+   },
+   "accept_if": [
+    [
+     "carbon",
+     "dioxide"
+    ],
+    [
+     "co2"
+    ],
+    [
+     "carbondioxide"
+    ]
+   ],
+   "reject_words": [
+    "not",
+    "no",
+    "monoxide"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-24",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "columns",
+   "level": 2,
+   "stem": "Choose one advantage and one disadvantage of a nuclear power station.",
+   "columns": [
+    {
+     "q": "Advantage",
+     "options": [
+      {
+       "t": "It releases no carbon dioxide while generating.",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Its fuel is renewable, so it will never run out.",
+       "ok": false,
+       "why": "Uranium is mined and the supply will run out, so nuclear fuel is non-renewable."
+      },
+      {
+       "t": "Its waste becomes safe as soon as it has cooled.",
+       "ok": false,
+       "why": "Used fuel stays radioactive for thousands of years, long after it has cooled. That is a disadvantage."
+      },
+      {
+       "t": "It needs no fuel once it has been built.",
+       "ok": false,
+       "why": "A reactor needs a steady supply of uranium fuel, which is mined and will run out."
+      }
+     ]
+    },
+    {
+     "q": "Disadvantage",
+     "options": [
+      {
+       "t": "Its waste stays radioactive for a very long time.",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "It releases sulfur dioxide, which causes acid rain.",
+       "ok": false,
+       "why": "That is a problem with burning coal. Nothing is burned in a nuclear power station."
+      },
+      {
+       "t": "It stops generating whenever the wind drops.",
+       "ok": false,
+       "why": "That is a problem with wind farms. A nuclear power station can run day and night in any weather."
+      },
+      {
+       "t": "It only works where hot rocks are near the surface.",
+       "ok": false,
+       "why": "That is a limit of geothermal power. A nuclear power station can be built in many places."
+      }
+     ]
+    }
+   ],
+   "feedback": "Nuclear power releases no carbon dioxide while generating and can run at any time. But uranium is non-renewable, and the waste stays radioactive for a very long time, so it must be stored safely; radiation from it can cause cancer.",
+   "key_terms": [
+    "nuclear",
+    "radioactive waste",
+    "carbon dioxide"
+   ],
+   "not_with": [
+    "S75-35",
+    "S75-36"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-25",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Electricity demand suddenly rises one evening. Why is a gas-fired power station better than a wind farm for meeting this?",
+   "options": [
+    {
+     "t": "It can be started up quickly, whatever the weather.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It releases no carbon dioxide while it generates.",
+     "ok": false,
+     "why": "Burning natural gas releases carbon dioxide. Wind farms are the ones that release none while generating."
+    },
+    {
+     "t": "Its fuel is renewable, so the supply is endless.",
+     "ok": false,
+     "why": "Natural gas is a fossil fuel and will run out. Don't confuse it with biogas, made from waste today."
+    },
+    {
+     "t": "It costs nothing to build or to run each day.",
+     "ok": false,
+     "why": "Every large power station costs a lot to build, and a gas station also has to buy its fuel. Cost isn't the reason."
+    }
+   ],
+   "feedback": "A gas-fired power station can be started up within minutes and doesn't depend on the wind, so it can follow sudden rises in demand. But it burns a non-renewable fuel and releases carbon dioxide.",
+   "key_terms": [
+    "demand",
+    "start-up time",
+    "reliable"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-26",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which of these is a disadvantage of generating electricity with solar cells?",
+   "options": [
+    {
+     "t": "They generate no electricity at night.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "They release carbon dioxide while working.",
+     "ok": false,
+     "why": "Nothing is burned, so solar cells release no carbon dioxide while they generate. That is an advantage."
+    },
+    {
+     "t": "They use up a fuel that will run out.",
+     "ok": false,
+     "why": "Sunlight is free and renewable. Solar cells use no fuel."
+    },
+    {
+     "t": "They produce waste that is radioactive.",
+     "ok": false,
+     "why": "That is a problem with nuclear power. Solar cells produce no radioactive waste."
+    }
+   ],
+   "feedback": "Solar cells need light, so they generate nothing at night and less on cloudy days. A large solar farm also takes up a lot of land. Say exactly what happens: 'depends on the weather' or 'expensive' on its own is too vague to earn a mark.",
+   "key_terms": [
+    "solar cell",
+    "disadvantage",
+    "renewable"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-27",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Which of these are disadvantages of a large wind farm? Choose all that apply.",
+   "options": [
+    {
+     "t": "It generates nothing on days with very little wind.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It needs a large area of land or sea.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It releases carbon dioxide while generating.",
+     "ok": false,
+     "why": "Nothing is burned in a wind turbine, so no carbon dioxide is released while it generates."
+    },
+    {
+     "t": "It uses up a fuel that will run out.",
+     "ok": false,
+     "why": "Wind is free and renewable. A wind farm uses no fuel."
+    },
+    {
+     "t": "It produces waste that stays radioactive.",
+     "ok": false,
+     "why": "That is a problem with nuclear power. Wind farms produce no radioactive waste."
+    },
+    {
+     "t": "It works only where hot rocks are near the surface.",
+     "ok": false,
+     "why": "That is a limit of geothermal power. Wind farms need windy places, such as hills or the sea."
+    }
+   ],
+   "feedback": "Wind farms release no carbon dioxide and use no fuel. But they generate nothing when the wind is too light, so the output varies, and they need a lot of space because each turbine gives a fairly small output.",
+   "key_terms": [
+    "wind farm",
+    "disadvantage",
+    "renewable"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-28",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Which is an advantage of a hydroelectric power station compared with a wind farm?",
+   "options": [
+    {
+     "t": "It can generate whenever it is needed, whether or not it is windy.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It uses a renewable energy resource, so it will not run out.",
+     "ok": false,
+     "why": "A wind farm is renewable too, so this isn't an advantage over it. A comparison must name something the wind farm can't do."
+    },
+    {
+     "t": "It releases no carbon dioxide at all while it is generating.",
+     "ok": false,
+     "why": "Neither releases carbon dioxide while generating, so this doesn't compare them."
+    },
+    {
+     "t": "It costs much less to build than a wind farm of the same power.",
+     "ok": false,
+     "why": "A dam is very expensive to build. Cost isn't an advantage here."
+    }
+   ],
+   "feedback": "Water can be held behind the dam and released through the turbines when demand rises, so a hydroelectric station is reliable and quick to respond. A wind farm needs the wind to blow. A comparison must name something only one of them does.",
+   "key_terms": [
+    "hydroelectric",
+    "wind farm",
+    "reliable"
+   ],
+   "not_with": [
+    "S75-32"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-29",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A tidal barrage is built across the mouth of a river estuary. Which is a disadvantage of this?",
+   "options": [
+    {
+     "t": "It can destroy the mudflats where wading birds feed.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It floods a whole valley in the mountains to make a lake.",
+     "ok": false,
+     "why": "That describes a hydroelectric dam. A tidal barrage is built across an estuary at the coast."
+    },
+    {
+     "t": "It stops generating on calm days when there are no waves.",
+     "ok": false,
+     "why": "That describes wave power. Tides rise and fall whatever the wind, so a tidal barrage still works on calm days."
+    },
+    {
+     "t": "It releases carbon dioxide each time the tide goes out.",
+     "ok": false,
+     "why": "Nothing is burned in a tidal barrage, so it releases no carbon dioxide while generating."
+    }
+   ],
+   "feedback": "A tidal barrage changes the estuary behind it, which can destroy habitats such as mudflats where wading birds feed, and block fish migration. Its output varies as the tides rise and fall, and it can only be built on suitable coasts.",
+   "key_terms": [
+    "tidal",
+    "habitat",
+    "disadvantage"
+   ],
+   "not_with": [
+    "S75-63"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-30",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Why are geothermal power stations found in only a few places?",
+   "options": [
+    {
+     "t": "Hot rocks lie close enough to the surface in only a few places.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "They need hot sunny weather to heat the rocks underground.",
+     "ok": false,
+     "why": "The rocks are heated from deep inside the Earth, not by the Sun. Geothermal power works in any weather."
+    },
+    {
+     "t": "They need fossil fuels to heat the rocks before they start.",
+     "ok": false,
+     "why": "No fuel is burned. The rocks are already hot because of heat from deep inside the Earth."
+    },
+    {
+     "t": "The rocks cool down for good after only a few years.",
+     "ok": false,
+     "why": "Heat from deep inside the Earth keeps the rocks hot, so geothermal energy is renewable."
+    }
+   ],
+   "feedback": "Geothermal power needs hot rocks near the surface, usually in volcanic areas. Where it can be built it is reliable: it works day and night in any weather.",
+   "key_terms": [
+    "geothermal",
+    "renewable"
+   ],
+   "not_with": [
+    "S75-31"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-31",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "twotier",
+   "level": 3,
+   "stem": "A remote island needs electricity at every hour of the day and night. It has volcanic rocks and hot springs, a sunny climate and a coast.",
+   "tier1": {
+    "q": "Which power station would give the most reliable supply?",
+    "options": [
+     {
+      "t": "Geothermal",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Solar cell farm",
+      "ok": false,
+      "why": "Solar cells generate nothing at night, so they can't supply electricity at every hour on their own."
+     },
+     {
+      "t": "Wind farm",
+      "ok": false,
+      "why": "A wind farm generates nothing when the wind drops, so it isn't reliable at every hour."
+     },
+     {
+      "t": "Wave power",
+      "ok": false,
+      "why": "Wave power varies with the weather: calm seas give little output."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Hot rocks heat water to make steam day and night, in any weather.",
+      "ok": true,
+      "why": "",
+      "sup": "Geothermal"
+     },
+     {
+      "t": "Renewable resources never stop, so the wind always turns the turbines.",
+      "ok": false,
+      "why": "Renewable means it won't run out, not that it is always available. Some days there is little wind.",
+      "sup": "Wind farm"
+     },
+     {
+      "t": "A sunny climate means the cells work all the time.",
+      "ok": false,
+      "why": "Even in a sunny climate the Sun sets every night, and solar cells generate nothing in the dark.",
+      "sup": "Solar cell farm"
+     },
+     {
+      "t": "There are always waves on the sea, so the output never changes.",
+      "ok": false,
+      "why": "Waves depend on the wind. On calm days they are small, so the output drops.",
+      "sup": "Wave power"
+     }
+    ]
+   },
+   "feedback": "Geothermal power doesn't depend on the weather or the time of day, so where hot rocks are near the surface it gives a steady supply. Renewable doesn't mean always available: sun, wind and waves all vary.",
+   "key_terms": [
+    "geothermal",
+    "reliable",
+    "renewable"
+   ],
+   "not_with": [
+    "S75-30",
+    "S75-22"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-32",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A hydroelectric power station has two lakes. At night, when demand is low, it uses electricity to pump water from the lower lake to the upper lake. Why?",
+   "options": [
+    {
+     "t": "To store energy in the gravitational store of the water until demand is high",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "To generate extra electricity at night, while the water is being pumped",
+     "ok": false,
+     "why": "Pumping uses electricity; it doesn't generate it. The energy is stored in the raised water and released later."
+    },
+    {
+     "t": "To cool the turbines with cold water, so that they waste less energy",
+     "ok": false,
+     "why": "The water isn't pumped up to cool anything. Raising it stores energy in its gravitational store."
+    },
+    {
+     "t": "To stop the upper lake drying out, as hydroelectric power is not renewable",
+     "ok": false,
+     "why": "Hydroelectric power is renewable: rain refills the lakes. The water is raised to store energy."
+    }
+   ],
+   "feedback": "Spare electricity at night pumps water up, storing energy in its gravitational store, like a battery. When demand is high, the water is let down through the turbines to generate quickly. Less of the spare electricity is wasted.",
+   "key_terms": [
+    "gravitational store",
+    "demand",
+    "hydroelectric"
+   ],
+   "not_with": [
+    "S75-28"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-33a",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "numeric",
+   "level": 2,
+   "stem": "{txt} What percentage of this energy came from renewable resources?",
+   "unit": {
+    "show": "%"
+   },
+   "variants": [
+    {
+     "txt": "In one day, the power stations on an island generated this much electrical energy: coal 90 GJ, natural gas 60 GJ, wind 50 GJ.",
+     "c": 90,
+     "g": 60,
+     "n": 0,
+     "r1": 50,
+     "r2": 0,
+     "answer": 25
+    },
+    {
+     "txt": "In one day, the power stations on an island generated this much electrical energy: coal 120 GJ, natural gas 45 GJ, wind 85 GJ.",
+     "c": 120,
+     "g": 45,
+     "n": 0,
+     "r1": 85,
+     "r2": 0,
+     "answer": 34
+    },
+    {
+     "txt": "In one day, the power stations on an island generated this much electrical energy: coal 150 GJ, natural gas 130 GJ, solar cells 120 GJ.",
+     "c": 150,
+     "g": 130,
+     "n": 0,
+     "r1": 120,
+     "r2": 0,
+     "answer": 30
+    },
+    {
+     "txt": "In one day, the power stations on an island generated this much electrical energy: coal 70 GJ, natural gas 54 GJ, hydroelectric 76 GJ.",
+     "c": 70,
+     "g": 54,
+     "n": 0,
+     "r1": 76,
+     "r2": 0,
+     "answer": 38
+    }
+   ],
+   "feedback": "Add up the renewable resources (wind, water, solar, geothermal), divide by the total from every source and multiply by 100. Coal, natural gas and nuclear are all non-renewable. Put every value in the same unit first: 1 GJ = 1000 MJ.",
+   "key_terms": [
+    "renewable",
+    "non-renewable",
+    "percentage"
+   ],
+   "tests": {
+    "wrong_from": [
+     "(c+g+n)/(c+g+n+r1+r2)*100",
+     "(r1+r2)/(c+g+n)*100",
+     "(r1+r2+n)/(c+g+n+r1+r2)*100",
+     "(r1+r2)/(c+g+n+r1+r2)",
+     "(r1+r2)/(c+g+n+r1+r2)*100",
+     "(r1+r2)/(c+g+n+(r1+r2)/1000)*100",
+     "(r1+r2)/1000/(c+g+n+r1+r2)*100",
+     "(r1+r2+1000*n)/1000/(c+g+n+(r1+r2)/1000)*100"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "one renewable source",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-33b",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "numeric",
+   "level": 2,
+   "stem": "{txt} What percentage of this energy came from renewable resources?",
+   "unit": {
+    "show": "%"
+   },
+   "variants": [
+    {
+     "txt": "In one day, the power stations on an island generated this much electrical energy: coal 60 GJ, natural gas 50 GJ, nuclear 40 GJ, wind 30 GJ, hydroelectric 20 GJ.",
+     "c": 60,
+     "g": 50,
+     "n": 40,
+     "r1": 30,
+     "r2": 20,
+     "answer": 25
+    },
+    {
+     "txt": "In one day, the power stations on an island generated this much electrical energy: coal 80 GJ, natural gas 90 GJ, nuclear 70 GJ, wind 40 GJ, solar cells 20 GJ.",
+     "c": 80,
+     "g": 90,
+     "n": 70,
+     "r1": 40,
+     "r2": 20,
+     "answer": 20
+    },
+    {
+     "txt": "In one day, the power stations on an island generated this much electrical energy: coal 35 GJ, natural gas 45 GJ, nuclear 60 GJ, wind 42 GJ, hydroelectric 18 GJ.",
+     "c": 35,
+     "g": 45,
+     "n": 60,
+     "r1": 42,
+     "r2": 18,
+     "answer": 30
+    },
+    {
+     "txt": "In one day, the power stations on an island generated this much electrical energy: coal 110 GJ, natural gas 130 GJ, nuclear 90 GJ, wind 48 GJ, geothermal 22 GJ.",
+     "c": 110,
+     "g": 130,
+     "n": 90,
+     "r1": 48,
+     "r2": 22,
+     "answer": 17.5
+    }
+   ],
+   "feedback": "Add up the renewable resources (wind, water, solar, geothermal), divide by the total from every source and multiply by 100. Coal, natural gas and nuclear are all non-renewable. Put every value in the same unit first: 1 GJ = 1000 MJ.",
+   "key_terms": [
+    "renewable",
+    "non-renewable",
+    "percentage"
+   ],
+   "tests": {
+    "wrong_from": [
+     "(c+g+n)/(c+g+n+r1+r2)*100",
+     "(r1+r2)/(c+g+n)*100",
+     "(r1+r2+n)/(c+g+n+r1+r2)*100",
+     "(r1+r2)/(c+g+n+r1+r2)",
+     "(r1+r2)/(c+g+n+r1+r2)*100",
+     "(r1+r2)/(c+g+n+(r1+r2)/1000)*100",
+     "(r1+r2)/1000/(c+g+n+r1+r2)*100",
+     "(r1+r2+1000*n)/1000/(c+g+n+(r1+r2)/1000)*100"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "nuclear among the sources",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-33c",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "numeric",
+   "level": 3,
+   "stem": "{txt} What percentage of this energy came from renewable resources?",
+   "unit": {
+    "show": "%"
+   },
+   "variants": [
+    {
+     "txt": "In one day, the power stations on an island generated this much electrical energy: coal 48 GJ, natural gas 36 GJ, nuclear 24 GJ, wind 9600 MJ, solar cells 2400 MJ.",
+     "c": 48,
+     "g": 36,
+     "n": 24,
+     "r1": 9600,
+     "r2": 2400,
+     "answer": 10
+    },
+    {
+     "txt": "In one day, the power stations on an island generated this much electrical energy: coal 70 GJ, natural gas 55 GJ, nuclear 35 GJ, wind 28 000 MJ, hydroelectric 12 000 MJ.",
+     "c": 70,
+     "g": 55,
+     "n": 35,
+     "r1": 28000,
+     "r2": 12000,
+     "answer": 20
+    },
+    {
+     "txt": "In one day, the power stations on an island generated this much electrical energy: coal 90 GJ, natural gas 75 GJ, nuclear 60 GJ, wind 52 500 MJ, solar cells 22 500 MJ.",
+     "c": 90,
+     "g": 75,
+     "n": 60,
+     "r1": 52500,
+     "r2": 22500,
+     "answer": 25
+    },
+    {
+     "txt": "In one day, the power stations on an island generated this much electrical energy: coal 130 GJ, natural gas 110 GJ, nuclear 100 GJ, wind 42 000 MJ, hydroelectric 18 000 MJ.",
+     "c": 130,
+     "g": 110,
+     "n": 100,
+     "r1": 42000,
+     "r2": 18000,
+     "answer": 15
+    }
+   ],
+   "feedback": "Add up the renewable resources (wind, water, solar, geothermal), divide by the total from every source and multiply by 100. Coal, natural gas and nuclear are all non-renewable. Put every value in the same unit first: 1 GJ = 1000 MJ.",
+   "key_terms": [
+    "renewable",
+    "non-renewable",
+    "percentage"
+   ],
+   "tests": {
+    "wrong_from": [
+     "(c+g+n)/(c+g+n+r1+r2)*100",
+     "(r1+r2)/(c+g+n)*100",
+     "(r1+r2+n)/(c+g+n+r1+r2)*100",
+     "(r1+r2)/(c+g+n+r1+r2)",
+     "(r1+r2)/(c+g+n+r1+r2)*100",
+     "(r1+r2)/(c+g+n+(r1+r2)/1000)*100",
+     "(r1+r2)/1000/(c+g+n+r1+r2)*100",
+     "(r1+r2+1000*n)/1000/(c+g+n+(r1+r2)/1000)*100"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "GJ and MJ mixed",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-34a",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "numeric",
+   "level": 2,
+   "stem": "{txt}",
+   "unit": {
+    "show": "turbines"
+   },
+   "variants": [
+    {
+     "txt": "A gas-fired power station has a power output of 600 MW. A wind turbine has a power output of 2 MW in a good wind. How many of these turbines would give the same power output?",
+     "P": 600,
+     "Pg": 0.6,
+     "p": 2,
+     "f": 100,
+     "answer": 300
+    },
+    {
+     "txt": "A gas-fired power station has a power output of 450 MW. A wind turbine has a power output of 3 MW in a good wind. How many of these turbines would give the same power output?",
+     "P": 450,
+     "Pg": 0.45,
+     "p": 3,
+     "f": 100,
+     "answer": 150
+    },
+    {
+     "txt": "A gas-fired power station has a power output of 720 MW. A wind turbine has a power output of 4 MW in a good wind. How many of these turbines would give the same power output?",
+     "P": 720,
+     "Pg": 0.72,
+     "p": 4,
+     "f": 100,
+     "answer": 180
+    },
+    {
+     "txt": "A gas-fired power station has a power output of 500 MW. A wind turbine has a power output of 2.5 MW in a good wind. How many of these turbines would give the same power output?",
+     "P": 500,
+     "Pg": 0.5,
+     "p": 2.5,
+     "f": 100,
+     "answer": 200
+    }
+   ],
+   "feedback": "Number of turbines = power of the station ÷ power of one turbine, with both in the same unit (1 GW = 1000 MW). If a turbine gives only part of its full output on average, use that average power. This is why wind farms need so much space.",
+   "key_terms": [
+    "wind farm",
+    "power",
+    "renewable"
+   ],
+   "tests": {
+    "wrong_from": [
+     "P/p",
+     "Pg/p",
+     "P*1000/p",
+     "P/p*f/100",
+     "P/(p*f)",
+     "Pg/(p*f/100)",
+     "P*f/100/p"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "same unit",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-34b",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "numeric",
+   "level": 2,
+   "stem": "{txt}",
+   "unit": {
+    "show": "turbines"
+   },
+   "variants": [
+    {
+     "txt": "A gas-fired power station has a power output of 1.2 GW. A wind turbine has a power output of 3 MW in a good wind. How many of these turbines would give the same power output?",
+     "P": 1200,
+     "Pg": 1.2,
+     "p": 3,
+     "f": 100,
+     "answer": 400
+    },
+    {
+     "txt": "A gas-fired power station has a power output of 1.8 GW. A wind turbine has a power output of 2 MW in a good wind. How many of these turbines would give the same power output?",
+     "P": 1800,
+     "Pg": 1.8,
+     "p": 2,
+     "f": 100,
+     "answer": 900
+    },
+    {
+     "txt": "A gas-fired power station has a power output of 2.4 GW. A wind turbine has a power output of 4 MW in a good wind. How many of these turbines would give the same power output?",
+     "P": 2400,
+     "Pg": 2.4,
+     "p": 4,
+     "f": 100,
+     "answer": 600
+    },
+    {
+     "txt": "A gas-fired power station has a power output of 3.6 GW. A wind turbine has a power output of 4.5 MW in a good wind. How many of these turbines would give the same power output?",
+     "P": 3600,
+     "Pg": 3.6,
+     "p": 4.5,
+     "f": 100,
+     "answer": 800
+    }
+   ],
+   "feedback": "Number of turbines = power of the station ÷ power of one turbine, with both in the same unit (1 GW = 1000 MW). If a turbine gives only part of its full output on average, use that average power. This is why wind farms need so much space.",
+   "key_terms": [
+    "wind farm",
+    "power",
+    "renewable"
+   ],
+   "tests": {
+    "wrong_from": [
+     "P/p",
+     "Pg/p",
+     "P*1000/p",
+     "P/p*f/100",
+     "P/(p*f)",
+     "Pg/(p*f/100)",
+     "P*f/100/p"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "GW and MW",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-34c",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "numeric",
+   "level": 3,
+   "stem": "{txt}",
+   "unit": {
+    "show": "turbines"
+   },
+   "variants": [
+    {
+     "txt": "A gas-fired power station has a steady power output of 600 MW. A wind turbine has a power output of 2 MW in a good wind, but over a year its average output is only 30% of this. How many of these turbines would give the same average power output?",
+     "P": 600,
+     "Pg": 0.6,
+     "p": 2,
+     "f": 30,
+     "answer": 1000
+    },
+    {
+     "txt": "A gas-fired power station has a steady power output of 1.2 GW. A wind turbine has a power output of 4 MW in a good wind, but over a year its average output is only 25% of this. How many of these turbines would give the same average power output?",
+     "P": 1200,
+     "Pg": 1.2,
+     "p": 4,
+     "f": 25,
+     "answer": 1200
+    },
+    {
+     "txt": "A gas-fired power station has a steady power output of 900 MW. A wind turbine has a power output of 3 MW in a good wind, but over a year its average output is only 40% of this. How many of these turbines would give the same average power output?",
+     "P": 900,
+     "Pg": 0.9,
+     "p": 3,
+     "f": 40,
+     "answer": 750
+    },
+    {
+     "txt": "A gas-fired power station has a steady power output of 1.8 GW. A wind turbine has a power output of 3 MW in a good wind, but over a year its average output is only 40% of this. How many of these turbines would give the same average power output?",
+     "P": 1800,
+     "Pg": 1.8,
+     "p": 3,
+     "f": 40,
+     "answer": 1500
+    }
+   ],
+   "feedback": "Number of turbines = power of the station ÷ power of one turbine, with both in the same unit (1 GW = 1000 MW). If a turbine gives only part of its full output on average, use that average power. This is why wind farms need so much space.",
+   "key_terms": [
+    "wind farm",
+    "power",
+    "renewable"
+   ],
+   "tests": {
+    "wrong_from": [
+     "P/p",
+     "Pg/p",
+     "P*1000/p",
+     "P/p*f/100",
+     "P/(p*f)",
+     "Pg/(p*f/100)",
+     "P*f/100/p"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "average output",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-35",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student compares a coal-fired power station with a nuclear power station.",
+   "lines": [
+    "Both power stations can generate electricity at any time of day.",
+    "Burning coal releases carbon dioxide, which adds to global warming.",
+    "The nuclear power station releases carbon dioxide too, because uranium is a fuel.",
+    "The nuclear power station produces radioactive waste that must be stored for a very long time."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The nuclear power station releases no carbon dioxide while generating, because no fuel is burned.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The nuclear power station releases no carbon dioxide while generating, because uranium is renewable.",
+      "ok": false,
+      "why": "No carbon dioxide is right, but uranium is mined and will run out: it is non-renewable. The reason is that nothing is burned."
+     },
+     {
+      "t": "The nuclear power station releases carbon dioxide too, because uranium is a fossil fuel.",
+      "ok": false,
+      "why": "Uranium is a nuclear fuel, not a fossil fuel, and it isn't burned. No carbon dioxide is released while generating."
+     },
+     {
+      "t": "The nuclear power station releases carbon dioxide too, because uranium is burned.",
+      "ok": false,
+      "why": "Uranium isn't burned: its nuclei split. So no carbon dioxide is released while generating."
+     }
+    ]
+   },
+   "feedback": "Nuclear power releases no carbon dioxide while generating, because nothing is burned. Its disadvantages are radioactive waste, the risk of an accident, and that uranium is non-renewable.",
+   "key_terms": [
+    "nuclear",
+    "carbon dioxide",
+    "fossil fuel"
+   ],
+   "not_with": [
+    "S75-24"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-36",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Burning coal in a power station releases sulfur dioxide. What problem does sulfur dioxide cause?",
+   "options": [
+    {
+     "t": "Acid rain",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Radioactive waste",
+     "ok": false,
+     "why": "Radioactive waste comes from nuclear power stations. Sulfur dioxide dissolves in rain water and makes it acidic."
+    },
+    {
+     "t": "Flooded valleys",
+     "ok": false,
+     "why": "Flooding a valley is a problem with hydroelectric dams. Sulfur dioxide dissolves in rain water and makes it acidic."
+    },
+    {
+     "t": "Noise from turbines",
+     "ok": false,
+     "why": "Noise is a complaint about wind turbines. Sulfur dioxide dissolves in rain water and makes it acidic."
+    }
+   ],
+   "feedback": "Coal contains sulfur. Burning it releases sulfur dioxide, which dissolves in rain to make acid rain that damages trees, lakes and buildings. Burning coal also releases carbon dioxide, which adds to global warming.",
+   "key_terms": [
+    "acid rain",
+    "sulfur dioxide",
+    "fossil fuel"
+   ],
+   "not_with": [
+    "S75-24"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-63",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student writes about a tidal barrage.",
+   "lines": [
+    "A tidal barrage traps sea water behind it at high tide.",
+    "The water is let out through turbines as the tide falls.",
+    "Its output changes through the day as the tides rise and fall.",
+    "It must be built high in the mountains, beside a deep valley."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "It must be built on a coast where the tide rises and falls a long way.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It must be built where the wind blows strongly on most days.",
+      "ok": false,
+      "why": "That is what a wind farm needs. A tidal barrage needs a coast where the tide rises and falls a long way."
+     },
+     {
+      "t": "It must be built where hot rocks lie close to the surface.",
+      "ok": false,
+      "why": "That is what a geothermal power station needs. A tidal barrage needs a coast with a large rise and fall of tide."
+     },
+     {
+      "t": "It must be built on a coast where big waves arrive every day.",
+      "ok": false,
+      "why": "That mixes up tidal and wave power. A tidal barrage uses the rise and fall of the tide, not waves."
+     }
+    ]
+   },
+   "feedback": "Hydroelectric dams are built in mountain valleys. A tidal barrage is built across an estuary on a coast with a large rise and fall of tide. Don't mix up tidal, wave and hydroelectric power.",
+   "key_terms": [
+    "tidal",
+    "hydroelectric",
+    "wave"
+   ],
+   "use": [
+    "practice"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-64",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student compares a gas-fired power station with a solar cell farm.",
+   "lines": [
+    "The gas-fired power station can be started up quickly when demand rises.",
+    "Natural gas is a renewable fuel, because more of it is always being made.",
+    "The solar cell farm releases no carbon dioxide while it generates.",
+    "The solar cell farm generates no electricity at night."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Natural gas is a non-renewable fuel, because it took millions of years to form.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Natural gas is a non-renewable fuel, because it cannot be recycled after burning.",
+      "ok": false,
+      "why": "Non-renewable is right, but recycling isn't the point. It took millions of years to form, so once used it is gone."
+     },
+     {
+      "t": "Natural gas is a renewable fuel, because it forms again from things that die today.",
+      "ok": false,
+      "why": "New remains would take millions of years to become gas. That is far too slow, so natural gas is non-renewable. (Biogas is renewable, but it isn't natural gas.)"
+     },
+     {
+      "t": "Natural gas is a renewable fuel, because it is always available when needed.",
+      "ok": false,
+      "why": "Being available when needed isn't what renewable means. Natural gas will run out, so it is non-renewable."
+     }
+    ]
+   },
+   "feedback": "Natural gas is a fossil fuel: it took millions of years to form and will run out, so it is non-renewable. Renewable means replaced naturally, as fast as it is used.",
+   "key_terms": [
+    "non-renewable",
+    "fossil fuel",
+    "renewable"
+   ],
+   "use": [
+    "practice"
+   ],
+   "source": "original",
+   "route": "4PH1"
   }
  ],
  "rules": {

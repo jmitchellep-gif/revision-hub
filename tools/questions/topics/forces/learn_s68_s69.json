@@ -1,0 +1,94 @@
+{
+ "P1.29": {
+  "key": [
+   "Newton's third law: if body A exerts a force on body B, then B exerts a force on A that is equal in size and opposite in direction.",
+   "The two forces are the same type (both gravitational, both contact, both magnetic) and act on two different bodies, so they never cancel each other.",
+   "The law applies whether the bodies are moving or at rest. Equal forces can have very different effects: a = F ÷ m, so the body with less mass has the larger acceleration."
+  ],
+  "ex": {
+   "q": "A book of weight 15 N rests on a table. Give the third-law partner of its weight, and of the table's upward push on it.",
+   "steps": [
+    "weight = the Earth pulling the book down with 15 N",
+    "partner = the book pulling the Earth up with 15 N (gravitational)",
+    "table's push = the table pushing the book up with 15 N",
+    "partner = the book pushing the table down with 15 N (contact)"
+   ]
+  },
+  "wrong": "Pairing the book's weight with the table's upward push, or giving the partner force's direction or size wrongly (for example 'below' or 'smaller').",
+  "right": "Weight and the table's push both act on the book, so they are balanced forces, not a pair. A third-law pair acts on two different bodies: 'the book pulls the Earth upwards with an equal force'. Give directions as up, down, left or right."
+ },
+ "P1.30": {
+  "key": [
+   "Moment = force × perpendicular distance from the pivot. Force in N, distance in m, moment in N m (or N cm if the distance is in cm).",
+   "Use the perpendicular distance: from the pivot to the line of the force, at right angles. A force pointing straight at the pivot has no moment.",
+   "A bigger moment comes from a bigger force, a longer distance from the pivot, or pushing at right angles."
+  ],
+  "ex": {
+   "q": "A force of 28 N acts at right angles to a spanner, 15 cm from the nut. Calculate the moment in N m.",
+   "steps": [
+    "distance = 15 ÷ 100",
+    " = 0.15 m",
+    "moment = force × perpendicular distance",
+    " = 28 × 0.15",
+    " = 4.2 N m"
+   ]
+  },
+  "wrong": "Not changing cm to m (giving 420 N m), or writing the unit as N/m.",
+  "right": "Change cm to m first (÷ 100), multiply force by distance, and write the unit as N m with a space, not a slash."
+ },
+ "P1.31": {
+  "key": [
+   "The weight of a body acts as if it were all at one point: its centre of gravity (also called the centre of mass).",
+   "For a uniform, regular object (a metre rule, a plank) the centre of gravity is at its middle.",
+   "Draw the weight as a vertical arrow pointing down, starting at the centre of gravity."
+  ],
+  "ex": {
+   "q": "A uniform plank 3.0 m long rests on a pivot 1.0 m from end A. How far is its centre of gravity from the pivot?",
+   "steps": [
+    "centre of gravity from end A = 3.0 ÷ 2",
+    " = 1.5 m",
+    "distance from pivot = 1.5 − 1.0",
+    " = 0.5 m"
+   ]
+  },
+  "wrong": "Drawing the weight arrow beside the object or from the ground below it, or measuring the weight's distance from the end instead of from the pivot.",
+  "right": "Start the weight arrow at the centre of gravity, and measure its distance from the pivot: here 1.5 − 1.0 = 0.5 m."
+ },
+ "P1.32": {
+  "key": [
+   "Principle of moments: when an object is balanced, the sum of the clockwise moments about a pivot equals the sum of the anticlockwise moments.",
+   "Measure every distance from the pivot, not from the end or from the other force.",
+   "Write the principle in words, then fill in the numbers: it earns the method mark and avoids slips."
+  ],
+  "ex": {
+   "q": "A seesaw balances. Child A, of weight 400 N, sits 1.5 m from the pivot. Child B sits 2.0 m from the pivot on the other side. Find B's weight.",
+   "steps": [
+    "clockwise moment = anticlockwise moment",
+    "W × 2.0 = 400 × 1.5",
+    "W = 600 ÷ 2.0",
+    " = 300 N"
+   ]
+  },
+  "wrong": "Using the wrong distance (from the end, or the distance between the two forces), or confusing moments with momentum.",
+  "right": "'Sum of clockwise moments = sum of anticlockwise moments about the pivot', with each distance measured from the pivot."
+ },
+ "P1.33": {
+  "key": [
+   "A light beam resting on a support at each end: the two upward forces add up to the weight of the load.",
+   "The support nearer the load pushes up with the larger force. As the load moves towards one support, that support's force increases and the other's decreases.",
+   "The forces change at a steady rate (a straight-line graph), not in inverse proportion. To find one support force, take moments about the other support."
+  ],
+  "ex": {
+   "q": "A light beam 4.0 m long rests on supports A and B at its ends. A 600 N load sits 1.0 m from A. Find the force from each support.",
+   "steps": [
+    "moments about A: force from B × 4.0 = 600 × 1.0",
+    "force from B = 600 ÷ 4.0",
+    " = 150 N",
+    "force from A = 600 − 150",
+    " = 450 N"
+   ]
+  },
+  "wrong": "Just saying the load is nearer support A, or calling the change 'inversely proportional', without saying how each support force changes.",
+  "right": "Name the forces and say how each changes: 'as the load moves towards A, the force from A increases and the force from B decreases; they always add up to the load's weight'."
+ }
+}

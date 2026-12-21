@@ -1,0 +1,127 @@
+{
+ "P2.22": {
+  "key": [
+   "A conductor lets electric charge flow through it easily. Metals (copper, aluminium, steel, gold) are good conductors, because some of their electrons are free to move.",
+   "An insulator does not let charge flow through it easily. Plastics (polythene, PVC, acetate), glass, rubber, wool and dry wood are insulators.",
+   "Charge can build up on an insulator, because it can't flow away. A metal held in your hand won't stay charged: the charge flows through it and you."
+  ],
+  "ex": {
+   "q": "Why are the pins of a plug made of brass and the case made of plastic?",
+   "steps": [
+    "brass is a metal, so it is a conductor: the pins carry the current",
+    "plastic is an insulator: charge can't flow through the case to anyone who touches it"
+   ]
+  },
+  "wrong": "Describing charge building up on a metal (conductor) part, instead of on the plastic (insulating) part.",
+  "right": "Charge builds up on an insulator such as plastic, because it can't flow away. On a metal it flows away through the metal."
+ },
+ "P2.23": {
+  "key": [
+   "Rub an insulating rod (polythene or acetate) with a dry cloth, such as a woollen duster. Don't use a wall or your skin.",
+   "To show it is charged: it picks up small pieces of paper, bends a thin stream of water towards it, or repels a rod charged the same way.",
+   "Hang one rod in a paper stirrup on a thread, so it can turn freely and even a small force moves it.",
+   "Variables: change one thing (such as the type of cloth), measure one thing (such as how far a hanging ball moves), keep the rest the same (number of rubs, distance). A categoric variable such as cloth type needs a bar chart."
+  ],
+  "ex": {
+   "q": "A rubbed rod pushes a hanging ball 3.4 cm, 3.6 cm, 6.1 cm and 3.5 cm in four tests. Find the mean distance.",
+   "steps": [
+    "6.1 cm doesn't fit the pattern, so it is anomalous: leave it out",
+    "mean = (3.4 + 3.6 + 3.5) ÷ 3",
+    " = 10.5 ÷ 3",
+    " = 3.5 cm"
+   ]
+  },
+  "wrong": "Including the anomalous result in the mean, or giving trivial control variables such as 'use the same ruler'.",
+  "right": "Leave the anomalous result out of the mean. Control variables are things that would change the result, such as the distance from the rod to the ball."
+ },
+ "P2.24": {
+  "key": [
+   "Rubbing two insulators together moves electrons from one to the other. Only electrons move: protons stay in the nuclei.",
+   "Electrons are negative. The object that gains electrons becomes negatively charged.",
+   "The object that loses electrons is left positively charged: it has more protons than electrons.",
+   "The two objects end up with equal and opposite charges. Charge is moved, never made."
+  ],
+  "ex": {
+   "q": "An acetate rod is rubbed with a cloth and becomes positively charged. Explain how.",
+   "steps": [
+    "friction between the rod and the cloth moves electrons",
+    "electrons move from the rod onto the cloth",
+    "the rod now has more protons than electrons, so it is positive",
+    "the cloth has gained electrons, so it is negative"
+   ]
+  },
+  "wrong": "Saying that positive charge (or protons) moved onto the rod. In exams this loses the marks, even if the rest is right.",
+  "right": "Only electrons move: the rod lost electrons to the cloth, so it is left positively charged."
+ },
+ "P2.25": {
+  "key": [
+   "Like charges repel: two positives, or two negatives, push each other apart.",
+   "Unlike (opposite) charges attract: a positive and a negative pull together.",
+   "The force acts without touching, on both objects, and gets weaker as they move further apart.",
+   "Only repulsion proves an object is charged. A charged object also attracts uncharged things."
+  ],
+  "ex": {
+   "q": "Two balloons rubbed on the same jumper hang side by side and swing apart. Explain why.",
+   "steps": [
+    "both balloons gained electrons from the jumper, so both are negative",
+    "they have like charges",
+    "like charges repel, so they push each other apart"
+   ]
+  },
+  "wrong": "Writing 'like poles repel' (poles belong to magnets), or saying 'they repel' without saying the charges are the same.",
+  "right": "Both balloons have the same (negative) charge, and like charges repel."
+ },
+ "P2.26": {
+  "key": [
+   "Static effects come from electrons moving onto or off objects.",
+   "Shocks and sparks: electrons flow suddenly between a charged object (or person) and something else, often through the air.",
+   "Earthing: a negative object loses electrons to earth; a positive object gains electrons from earth. The flow stops once it is neutral.",
+   "A charged object attracts small uncharged objects (paper, a stream of water) whatever its charge."
+  ],
+  "ex": {
+   "q": "A negatively charged metal sphere is touched with a wire connected to earth. Explain what happens.",
+   "steps": [
+    "the sphere has extra electrons",
+    "electrons flow down the wire from the sphere to earth",
+    "they stop flowing when the sphere is neutral, so the current falls to zero"
+   ]
+  },
+  "wrong": "Explaining a static effect without mentioning electrons moving, or saying a stream of water is repelled by a charged rod.",
+  "right": "Say which way the electrons move: for example, 'electrons flow from the sphere to earth until it is neutral'."
+ },
+ "P2.27": {
+  "key": [
+   "When fuel flows through a hose (or an aircraft flies through air), friction moves electrons and charge builds up.",
+   "The danger: a spark could ignite the fuel vapour, causing an explosion or fire.",
+   "Earthing the aircraft or tanker (a wire to the ground) and using a conducting hose let the charge flow away, so it can't build up and make a spark."
+  ],
+  "ex": {
+   "q": "Explain why an aircraft is connected to earth before it is refuelled.",
+   "steps": [
+    "fuel rubbing on the hose moves electrons, so charge builds up",
+    "a spark could jump and ignite the fuel vapour",
+    "the earth wire lets electrons flow to or from the ground",
+    "so charge can't build up, and no spark forms"
+   ]
+  },
+  "wrong": "Giving an electric shock, damage to electronics or the fuel getting hot as the danger, or just repeating 'it is safer'.",
+  "right": "Name the spark: charge builds up, and a spark could ignite the fuel vapour. Earthing lets the charge flow to the ground."
+ },
+ "P2.28": {
+  "key": [
+   "Photocopier: the drum is charged all over. Light from the white parts of the page removes the charge there. Oppositely charged toner sticks to the parts still charged, then is attracted onto the paper and heated to fix it.",
+   "Inkjet printer: each ink drop is given a charge. Charged plates attract or repel it, so it follows a curved path to the right place. A bigger charge or plate voltage gives more deflection.",
+   "Spray painting: every paint drop gets the same charge, so they repel and spread into a fine, even spray. The object has the opposite charge (or is earthed), so the paint is attracted even to hidden parts."
+  ],
+  "ex": {
+   "q": "Explain why giving all the paint drops the same charge helps in electrostatic spray painting.",
+   "steps": [
+    "every drop has the same charge",
+    "like charges repel, so the drops push each other apart",
+    "they spread out into a fine, even spray"
+   ]
+  },
+  "wrong": "Saying the paint drops are charged without linking it to the drops repelling each other.",
+  "right": "The drops all have the same charge, so they repel each other and spread out evenly."
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "P5.6": {
+  "key": [
+   "At any point in a liquid or gas at rest, the pressure acts equally in all directions: up, down and sideways.",
+   "So water squirts sideways out of a hole in the side of a container, and holes at the same depth give the same jet whichever way they face.",
+   "Pressure changes with depth, not with direction. A deeper point has a greater pressure, but at any one point it is the same in every direction."
+  ],
+  "ex": {
+   "q": "A bottle of water has two small holes at the same depth, on opposite sides. Explain why the two jets are the same.",
+   "steps": [
+    "Both holes are at the same depth.",
+    "So the pressure at each hole is the same.",
+    "The pressure at a point acts equally in all directions.",
+    "So the water is pushed out sideways equally hard through each hole."
+   ]
+  },
+  "wrong": "Expecting holes at the same depth to give different jets, for example because one of them has another hole above it.",
+  "right": "Holes at the same depth have the same pressure, and the pressure at a point acts equally in all directions, so the jets are the same."
+ },
+ "P5.7": {
+  "key": [
+   "Pressure difference = height × density × gravitational field strength: p = h × ρ × g. It is on the equation sheet, but papers can ask you to write it down.",
+   "h is the depth of liquid above the point, in m (100 cm = 1 m). ρ is in kg/m³ and g = 10 N/kg. p comes out in Pa (1 kPa = 1000 Pa).",
+   "Total pressure = atmospheric pressure + h × ρ × g. Put both pressures in the same unit before you add them.",
+   "Call g the gravitational field strength, not 'gravity'."
+  ],
+  "ex": {
+   "q": "A diver is 15 m below the surface of the sea. The density of sea water is 1030 kg/m³. Calculate the pressure difference between the surface and the diver. Take g = 10 N/kg.",
+   "steps": [
+    "p = h × ρ × g",
+    " = 15 × 1030 × 10",
+    " = 154 500 Pa"
+   ]
+  },
+  "wrong": "Leaving a depth in cm or a pressure in kPa unconverted, leaving out g, or adding 100 kPa to a pressure still in Pa.",
+  "right": "Change cm to m and kPa to Pa before substituting, multiply by g = 10 N/kg, and add atmospheric pressure only when both pressures are in the same unit."
+ },
+ "P5.15": {
+  "key": [
+   "Gas molecules move about randomly, in all directions, in straight lines between collisions.",
+   "They collide with the walls of the container and bounce off. Each collision exerts a force on the wall.",
+   "Pressure = total force ÷ area of the wall. Collisions between molecules don't cause the pressure on the walls.",
+   "Because the motion is random, every wall is hit equally often, so the pressure is the same on every wall."
+  ],
+  "ex": {
+   "q": "Explain how the gas in a sealed container exerts a pressure on the walls.",
+   "steps": [
+    "The gas molecules move about randomly.",
+    "They collide with the walls of the container.",
+    "Each collision exerts a force on the wall.",
+    "The total force divided by the area of the wall is the pressure."
+   ]
+  },
+  "wrong": "Describing molecules colliding with each other, or stopping at 'they hit the walls' without linking the collisions to force and then to pressure.",
+  "right": "Molecules collide with the walls; each collision exerts a force on the wall; the total force divided by the area is the pressure."
+ },
+ "P5.16": {
+  "key": [
+   "As a gas is cooled, its molecules move more slowly and have less kinetic energy.",
+   "Absolute zero, −273 °C, is the temperature at which the particles have the least possible kinetic energy. Nothing can be colder.",
+   "Extending a graph of gas pressure against temperature back to zero pressure meets the temperature axis at about −273 °C."
+  ],
+  "ex": {
+   "q": "Explain why a gas can't be cooled below −273 °C.",
+   "steps": [
+    "Cooling a gas lowers the kinetic energy of its molecules.",
+    "At −273 °C the molecules have the least kinetic energy possible.",
+    "They can't lose any more, so the temperature can't fall any lower.",
+    "−273 °C is absolute zero."
+   ]
+  },
+  "wrong": "Thinking absolute zero is the temperature at which every substance turns into a solid.",
+  "right": "Absolute zero is the lowest possible temperature: the particles have the least possible kinetic energy."
+ },
+ "P5.17": {
+  "key": [
+   "The Kelvin scale starts at absolute zero: 0 K = −273 °C. No kelvin temperature is negative.",
+   "Temperature in K = temperature in °C + 273. Temperature in °C = temperature in K − 273. The unit is K, with no degree sign.",
+   "One kelvin is the same size as one degree Celsius, so a rise of 50 °C is a rise of 50 K."
+  ],
+  "ex": {
+   "q": "Convert 27 °C to kelvin, and 77 K to °C.",
+   "steps": [
+    "Temperature in K = 27 + 273",
+    " = 300 K",
+    "Temperature in °C = 77 − 273",
+    " = −196 °C"
+   ]
+  },
+  "wrong": "Subtracting 273 instead of adding when changing °C to kelvin, which gives a negative kelvin temperature.",
+  "right": "To change °C to kelvin, add 273. A kelvin temperature can never be negative, so a negative answer means the sign is wrong."
+ }
+}
