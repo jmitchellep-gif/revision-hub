@@ -183,7 +183,6 @@ The status map (`docs/status-map/index.html`, live on Pages) gives % per area; l
 
 ### Open questions for John (main ones)
 
-- Stage-label layout (under / line / left).
 - Earth Home and deck layout OK before final art.
 - Target-grade thresholds per grade (proposed: Igniting 40+5(t−6), Main-sequence 70+5(t−6), clamped).
 - Star check pass mark by target (proposed 60/70/80%).
