@@ -19,6 +19,7 @@
   <nav id="nav"></nav>
   <main id="main"></main>
 </div>
+<script src="../sims/lab-map.js"></script>
 <script>
 (function(){ // back to whichever Home (story or plain) or dashboard the student came from
   var r = document.referrer, k = "cosmos-home", h;
@@ -26,7 +27,7 @@
   if (h) { document.getElementById("homeLink").href = h; document.getElementById("homeCrumb").href = h; }
 })();
 /* This topic. Everything else is shared: topic.css, topic-page.js (map and star pages), topic-views.js (Learn, exam questions, topic review). */
-window.COSMOS_PAGE = {slug: "electricity", name: "Electricity", t: 2, lab: null,
+window.COSMOS_PAGE = {slug: "electricity", name: "Electricity", t: 2, lab: COSMOS_LAB_MAP.electricity,
   /* made-up progress for the page's own sample student; a demo student chosen from the Demo tab replaces it */
   demo: null};
 </script>

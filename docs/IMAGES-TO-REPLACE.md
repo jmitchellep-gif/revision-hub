@@ -253,3 +253,7 @@ One comic style for the whole set (the pages already use comic lettering). 124 p
 | 133 | Nudging an asteroid | A bright plume of dust spraying from the small asteroid | Dust sprays back the way DART came from |
 | 134 | Nudging an asteroid | Astronomers comparing two orbit timings on a screen |  |
 | 135 | Nudging an asteroid | The Earth, safe, with a tiny asteroid passing far away |  |
+
+## Electricity Lab (`mockups/lightkeeper/sims/electricity-lab.html`)
+
+Current and voltage: no images planned. Circuits use the standard exam symbols and graphs are drawn by the page.

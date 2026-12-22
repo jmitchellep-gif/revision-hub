@@ -4,7 +4,8 @@
 window.COSMOS_LAB_MAP = (function(){
   var L = {
     motion: "Motion graphs", push: "Resultant force", lift: "Lift-off", air: "Air resistance", fma: "F = ma", fall: "Coming home",
-    orbit: "Orbit", stop: "Stopping distances", spring: "Springs", mom: "Momentum", moments: "Moments"};
+    orbit: "Orbit", stop: "Stopping distances", spring: "Springs", mom: "Momentum", moments: "Moments",
+    iv: "Current and voltage"};
   function s(sim, does, also){ return {sim: sim, name: L[sim], does: does, also: also || ""}; }
   return {
     forces: {file: "forces-lab.html", name: "Forces Lab", stars: {
@@ -24,6 +25,10 @@ window.COSMOS_LAB_MAP = (function(){
       S67: [s("mom", "Crash a car with and without a crumple zone and compare the forces.")],
       S68: [s("mom", "See the pair of forces when two objects push apart.")],
       S69: [s("moments", "Balance a beam, then move a load along a bridge.")]
+    }},
+    electricity: {file: "electricity-lab.html", name: "Electricity Lab", stars: {
+      S15: [s("iv", "Change the voltage and the resistance and see what happens to the current.")],
+      S16: [s("iv", "Take readings for a resistor, a wire, a lamp and a diode and plot each graph.")]
     }},
     astrophysics: {file: "forces-lab.html", name: "Forces Lab", stars: {
       S62: [s("orbit", "See how gravity keeps a spacecraft in orbit, and switch it off.")],
