@@ -781,6 +781,16 @@ select.sel::-ms-expand{display:none}
 @keyframes ledrun{0%,100%{outline-offset:5px;outline-color:rgba(255,226,92,1)}50%{outline-offset:8px;outline-color:rgba(255,226,92,.55)}}
 #lqpop{position:absolute;inset:0;display:grid;place-items:center;padding:14px;z-index:5;background:rgba(4,10,14,.3);animation:fadein .15s ease-out}
 #lqpop.hidden{display:none}
+.ework{display:grid;grid-template-columns:max-content max-content 1fr;column-gap:8px;justify-content:start;margin:6px 0;line-height:1.5;font-weight:650;white-space:nowrap}
+.ework>span{text-align:left}.ework>.wl{text-align:right}
+.ework .wn{grid-column:1/-1;white-space:normal;font-weight:400}
+.cc .ework{justify-content:center;grid-template-columns:max-content max-content max-content;font-size:1.15rem}.cc .ework .wn{text-align:center}
+/* long working: a smaller heading on one line, so the working itself never shrinks */
+.cc .ework.long{line-height:1.32;margin:2px 0}
+.cc:has(.ework.long){flex-flow:row wrap;justify-content:center;gap:6px 10px;padding:12px 22px}.cc:has(.ework.long)>*{width:100%}.cc:has(.ework.long)>.ci{width:34px;height:34px}.cc:has(.ework.long)>.ci svg{width:20px;height:20px}.cc:has(.ework.long)>.ct{width:auto;font-size:1.6rem}
+/* on a phone the question fills the screen, so it carries its own way past */
+#lqpop .qskip{display:none}
+@media (max-width:760px){#lqpop .qskip{display:block;margin:14px 0 0 auto;min-height:44px}}
 #lqpop.low{align-items:end}
 #lqpop .qbox{width:min(600px,100%);max-height:100%;overflow:auto;background:var(--card);border:4px solid var(--amber);border-radius:20px;padding:18px 22px;box-shadow:0 20px 50px rgba(0,0,0,.6);animation:ccin .28s cubic-bezier(.2,1.4,.4,1)}
 #lqpop .lb-tag{font-size:.8rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:var(--next);color:#1b1a00;border-radius:6px;padding:3px 8px;display:inline-block}
@@ -1487,6 +1497,7 @@ let btCache = null, infoCache = null, ovCache = '';
 function renderOv(){ const s = app.sim, q = curQ(), el = $('#ovctl'); const o = s && s.overlay && !(q && q.kind === 'board') && !WALK ? s.overlay() : null;
   /* v17: a lab can put several boxes of controls on the stage; while a slider on the stage is being dragged, leave it alone */
   if(ovDrag) return;
+  const fk = el.contains(document.activeElement) ? document.activeElement.dataset.k : null;
   const key = !o ? '' : o.boxes ? o.boxes.map(b => b.html + '|' + [b.x, b.y, b.w].map(Math.round).join(',') + (b.cls||'')).join('#') : o.html + '|' + [o.x, o.y, o.w].map(Math.round).join(',') + (o.off ? 'off' : ''); if(key === ovCache) return; ovCache = key;
   if(!o){ el.classList.add('hidden'); el.innerHTML = ''; return; }
   el.classList.remove('hidden');
@@ -1496,7 +1507,7 @@ function renderOv(){ const s = app.sim, q = curQ(), el = $('#ovctl'); const o = 
   if(o.boxes){ const top = Math.min(...[...el.children].map(b => H - 8 - b.offsetHeight)); for(const b of el.children) if(b.offsetTop > top && b.offsetTop + 60 > H*.6) b.style.top = Math.round(top) + 'px'; }
   else { el.classList.remove('multi'); el.classList.toggle('off', !!o.off); el.style.left = o.x + 'px'; el.style.top = o.y + 'px'; el.style.width = o.w + 'px'; el.innerHTML = o.html; }
   el.querySelectorAll('input[type=range]').forEach(r => r.style.setProperty('--p', (r.value - r.min)/(r.max - r.min)*100 + '%'));
-  if(typeof applyLock === 'function') applyLock(); }
+  if(typeof applyLock === 'function') applyLock(); if(fk){ const r = el.querySelector(`[data-k="${fk}"]`); if(r) r.focus({preventScroll:true}); } }
 let ovDrag = false;
 /* v17: the numbered info cards, shared by every lab (first made for Half-life in v13 to v16) */
 function infoCardsHTML(titles, n, pic, body, tr){
@@ -1893,12 +1904,12 @@ function renderCheck(){
   if(a.type === 'mc') ans = `<div class="cb-opts">${a.o.map((o,i) => `<button class="tile${c.solved && i===a.c ? ' right' : c.wrong.includes(i) ? ' wrong' : i === c.elim ? ' elim' : ''}" data-cact="mc" data-i="${i}"${c.solved || c.wrong.includes(i) || i === c.elim ? ' disabled' : ''}>${o}</button>`).join('')}</div>`;
   else if(a.type === 'num' || a.type === 'own') ans = `<div class="cb-num"><label for="cbIn">${a.label||'Answer'}</label><input id="cbIn" inputmode="decimal" autocomplete="off"${c.solved?' disabled':''}><span class="unit">${a.unit||''}</span><button class="btn primary" data-cact="num"${c.solved?' disabled':''}>Submit</button></div>`;
   else if(a.type === 'dd') ans = (q.kind === 'board' && !a.side ? '' : (ddState('chk', a).done = !!c.solved, ddHTML('chk', a))) + `<button class="btn primary" data-cact="dd"${c.solved?' disabled':''}>Submit</button>`;
-  else if(a.type === 'nums' && a.frac) ans = `<div class="cb-frac"><div class="fh">Answer as a <b>fraction</b>: a number on top, a number below.</div><div class="feq"><span class="fl">${a.flabel || 'Fraction'} =</span><span class="fs"><input id="cbIn0" inputmode="numeric" autocomplete="off" aria-label="Top of the fraction"${c.solved?' disabled':''}><i></i><input id="cbIn1" inputmode="numeric" autocomplete="off" aria-label="Bottom of the fraction"${c.solved?' disabled':''}></span><span class="fex">like <span class="fs sm"><b>3</b><i></i><b>5</b></span></span></div><button class="btn primary" data-cact="nums"${c.solved?' disabled':''}>Submit</button></div>`;
+  else if(a.type === 'nums' && a.frac) ans = `<div class="cb-frac"><div class="fh">Answer as a <b>fraction</b>: a number on top, a number below.</div><div class="feq"><span class="fl">${a.flabel || 'Fraction'} =</span><span class="fs"><input id="cbIn0" inputmode="numeric" autocomplete="off" aria-label="Top of the fraction"${c.solved?' disabled':''}><i></i><input id="cbIn1" inputmode="numeric" autocomplete="off" aria-label="Bottom of the fraction"${c.solved?' disabled':''}></span></div><button class="btn primary" data-cact="nums"${c.solved?' disabled':''}>Submit</button></div>`;
   else if(a.type === 'nums') ans = `<div class="cb-num${a.ratio ? '' : ' stk'}">${a.f.map((f,i) => `<label for="cbIn${i}">${f.label}</label><input id="cbIn${i}" inputmode="decimal" autocomplete="off"${c.solved?' disabled':''}>`).join('')}<button class="btn primary" data-cact="nums"${c.solved?' disabled':''}>Submit</button></div>`;
   const H = hintsOf(q), used = H.slice(0, c.stuck);
   const hintHTML = !c.solved && used.length ? `<div class="cb-hints">${used.map((h,k) => `<div class="cb-fb hint"><span><b>Hint${H.length > 1 ? ' ' + (k+1) : ''}:</b> ${h}</span></div>`).join('')}</div>` : '';
   const stuckBtn = !c.solved && c.stuck < H.length ? `<button class="btn stuck" data-cact="stuck">${c.stuck ? 'Another hint' : 'Stuck?'}</button>` : '';
-  const fb = c.solved ? `<div class="cb-fb ok"><span><b>${c.near != null ? `Very close! You typed ${fxn(c.near)}; the exact answer is ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.close != null ? `Close enough. You typed ${fxn(c.close)}; ${a.lo != null ? 'the expected answer is about' : 'the exact answer is'} ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.first ? 'Correct.' : (c.revealed ? 'The right answer.' : 'That’s it.')}</b>${q.why ? `<span class="howto"><b>How to get it:</b> ${q.why}</span>` : ''}${q.watch ? `<span class="watch"><b>Watch out:</b> ${q.watch}</span>` : ''}</span></div>`
+  const fb = c.solved ? `<div class="cb-fb ok"><span><b>${c.near != null ? `Very close! You typed ${fxn(c.near)}; the exact answer is ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.close != null ? `Close enough. You typed ${fxn(c.close)}; ${a.lo != null ? 'the expected answer is about' : 'the exact answer is'} ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.first ? 'Correct.' : (c.revealed ? 'The right answer.' : 'That’s it.')}</b>${q.why ? `<span class="howto"><b>How to get it:</b> ${whyHTML(q)}</span>` : ''}${q.watch ? `<span class="watch"><b>Watch out:</b> ${q.watch}</span>` : ''}</span></div>`
     : c.fb ? `<div class="cb-fb no"><span><b>Not quite.</b> ${c.fb}</span></div>`
     : c.hint ? `<div class="cb-fb hint"><span><b>First:</b> ${c.hint}</span></div>`
     : a.type === 'goal' ? `<div class="cb-fb goal" id="cbGoal">${a.prog ? a.prog(app.sim, c) : 'Use the controls to make it happen.'}</div>`
@@ -1922,11 +1933,14 @@ function renderCheck(){
 const ELIM = 'One wrong answer is crossed out.';
 function hintsOf(q){ const h = []; if(q.hint) h.push(q.hint); if(q.hint2) h.push(q.hint2); else if(q.a.type === 'mc' && q.a.o.length > 2) h.push(ELIM); return h.slice(0, 2); }
 /* an answer with more than 3 significant figures (187.5, 6.666…) is also right when it is rounded correctly to 2 or more */
-function numOk(v, target, tol){ if(Math.abs(v - target) <= tol + 1e-9) return true; if(!target || Math.abs(+target.toPrecision(3) - target) < 1e-9*Math.abs(target)) return false;
+function numOk(v, target, tol){ if(Math.abs(v - target) <= Math.max(tol + 1e-9, Math.abs(target)*1e-4)) return true; if(!target || Math.abs(+target.toPrecision(3) - target) < 1e-9*Math.abs(target)) return false;
   return [2, 3, 4, 5, 6].some(n => Math.abs(v - +target.toPrecision(n)) <= 1e-9*Math.abs(target)); }
 /* v20: a typed answer can have a lower and an upper bound (lo, hi) or a short list of right numbers (any) */
 function ansOk(v, a){ return a.lo != null ? v >= a.lo - 1e-9 && v <= a.hi + 1e-9 : a.any ? a.any.some(x => Math.abs(v - x) < 1e-9) : numOk(v, a.v, a.tol || 0); }
-function readNum(id){ const el = $('#' + id); if(!el) return NaN; let t = String(el.value).replace(/,/g,'').replace(/[−–]/g, '-').replace(/\s+/g, ''); const m = t.match(/^(\d+(?:\.\d+)?)([+-])$/); if(m) t = m[2] + m[1]; return parseFloat(t); }
+/* typed numbers: spaces, commas, any minus sign, fractions (10/3) and standard form (5.4 × 10^6, 5.4x10⁶) all count */
+function parseNum(s){ let t = String(s).replace(/[,\s]+/g, '').replace(/[−–]/g, '-').replace(/[⁰¹²³⁴-⁹⁻]+/g, x => '^' + [...x].map(c => c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/[×x*]10\^?(-?\d+)/i, 'e$1');
+  const f = t.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/); if(f) return +f[2] ? f[1]/f[2] : NaN; const m = t.match(/^(\d+(?:\.\d+)?)([+-])$/); if(m) t = m[2] + m[1]; return parseFloat(t); }
+function readNum(id){ const el = $('#' + id); return el ? parseNum(el.value) : NaN; }
 function checkAct(a, el){
   const c = CHK[app.sim.id], q = curQ();
   if(a === 'new'){ CHK[app.sim.id] = null; newCheckSet(); renderControls(); renderPlay(); return; }
@@ -1953,6 +1967,21 @@ function checkAct(a, el){
   if(a === 'nums'){ const vals = q.a.f.map((f,i) => readNum('cbIn'+i)); if(vals.some(isNaN)){ c.hint = 'Fill in every box first.'; renderCheck(); return; } ok = q.a.ratio ? vals[1] > 0 && Math.abs(vals[0]*q.a.f[1].v - vals[1]*q.a.f[0].v) < 1e-9 : q.a.f.every((f,i) => numOk(vals[i], f.v, f.tol||0)); }
   c.hint = null; if(ok) solveQ(); else { c.first = false; c.fb = msg; c.card = 'no'; blip(260,.15,.05,'triangle'); renderCheck(); }
 }
+/* ---- working: one step per line, every = in one column. 'a = b = c|next line'; a rearranged formula (a = F ÷ m) first shows the formula as given, then the numbers in it ---- */
+const FORMULA = {F:['m', 'a'], W:['m', 'g'], V:['I', 'R'], Q:['I', 't'], E:['Q', 'V'], P:['I', 'V'], M:['F', 'd'], p:['m', 'v']};
+function workHTML(t){ const rows = [], br = x => /[^(] [+−] /.test(x) && !/\(/.test(x) ? x.replace(/[\w.,½]+²?(?: [×÷] [\w.,½]+)+/g, '($&)') : x, row = (l, r) => rows.push(`<span class="wl">${br(l)}</span><span>=</span><span>${br(r)}</span>`); /* a product inside a sum has brackets round it */
+  for(const line of t.split('|')){ const p = line.trim().split(' = '); if(p.length < 2){ rows.push(`<span class="wn">${p[0]}${/[.:!?]$/.test(p[0]) ? '' : '.'}</span>`); continue; }
+    const m = /^(\S+) ÷ (\S+)$/.exec(p[1]), f = m && FORMULA[m[1]], n = f && p.length > 3 && f.includes(p[0]) && f.includes(m[2]) && /^(\S+) ÷ (\S+)$/.exec(p[2]);
+    if(n){ row(m[1], f.join(' × ')); row(n[1], f.map(x => x === p[0] ? x : n[2]).join(' × ')); p.splice(1, 1); }
+    p.slice(1).forEach((x, i) => row(i ? '' : p[0], x)); }
+  return `<span class="ework${rows.length > 6 ? ' long' : ''}">${rows.join('')}</span>`; }
+/* a typed answer's explanation, written as sentences, set out as working */
+function whyHTML(q){ const w = String(q.why || '').replace(/\u00a0/g, ' ').trim(), a = q.a; if(!a || a.type !== 'num' || /</.test(w) || !/ = /.test(w)) return w;
+  const out = [], segs = w.replace(/\.$/, '').replace(/(^|[ (])-(?=\d)/g, '$1−').split(/[.;]\s+/);
+  segs.forEach((g, i) => { if(!/ = /.test(g)){ out.push(g + '.'); return; }
+    const c = /^([^=]*?): (.* = .*)$/.exec(g); if(c){ out.push(c[1] + ':'); g = c[2]; }
+    const eqs = g.split(/, so |, (?=[A-Za-z]+ = )/); eqs.forEach((e, j) => { const l = e.split(' = ')[0], sum = /^[\d(½√]/.test(l) && / [×÷+−] |^√/.test(l) && !/(^|[×÷+−] )[A-Za-z]( |$)/.test(l); out.push(sum && a.label && i === segs.length - 1 && j === eqs.length - 1 ? a.label + ' = ' + e : e); }); });
+  return workHTML(out.join('|')); }
 function solveQ(){ const c = CHK[app.sim.id]; if(c.solved) return; c.solved = true; if(c.first) c.score++; c.fb = null; c.hint = null; c.card = 'ok'; app.playing = false; blip(990,.15,.06); renderCheck(); renderPlay(); }
 /* goals are tested every frame */
 function checkTick(dt){ const q = curQ(), c = chk(); if(!q || c.solved) return;
@@ -2048,7 +2077,7 @@ function renderCard(c, q){
         <div class="cbtns"><button class="btn" data-cc="keep">Keep going</button><button class="btn primary" data-cc="endyes">End round</button></div></div>`
     : ok
     ? `<div class="cc ok" role="alertdialog" aria-labelledby="ccT"><div class="ci">${TICK}</div><div class="ct" id="ccT">${c.first ? 'Correct!' : 'That’s it!'}</div>
-        ${q.why ? `<div class="cx">${q.why}</div>` : ''}${DDS.chk && DDS.chk.a === q.a && DDS.chk.spell && DDS.chk.spell.length ? `<div class="cx">Check the spelling: ${DDS.chk.spell.map(w => `<b>${w}</b>`).join(', ')}</div>` : ''}<div class="cs">${c.first ? (c.hinted && c.hinted[c.i] ? '+1 point, with a hint' : '+1 point') : 'No point this time, because it took more than one go'} · score ${c.score} of ${c.i+1}</div>
+        ${q.why ? `<div class="cx">${whyHTML(q)}</div>` : ''}${DDS.chk && DDS.chk.a === q.a && DDS.chk.spell && DDS.chk.spell.length ? `<div class="cx">Check the spelling: ${DDS.chk.spell.map(w => `<b>${w}</b>`).join(', ')}</div>` : ''}<div class="cs">${c.first ? (c.hinted && c.hinted[c.i] ? '+1 point, with a hint' : '+1 point') : 'No point this time, because it took more than one go'} · score ${c.score} of ${c.i+1}</div>
         <div class="cbtns hassug">${sugLink()}<button class="btn primary" data-cc="next">${c.i+1 < n ? 'Next question' : 'See my score'}</button></div></div>`
     : c.card === 'shown' ? `<div class="cc no" role="alertdialog" aria-labelledby="ccT"><div class="ci">${CROSS}</div><div class="ct" id="ccT">Here is the right answer</div>
         <div class="cx">Look at where each one goes.${q.why ? ' ' + q.why : ''}</div><div class="cs">No point this time · score ${c.score}</div>
@@ -2241,7 +2270,7 @@ function renderQPop(qp){ let el = $('#lqpop');
   if(!el){ el = document.createElement('div'); el.id = 'lqpop'; el.className = 'hidden'; $('#wrap').appendChild(el); el.addEventListener('click', lbClick); }
   if(!qp || app.mode !== 'learn'){ el.classList.add('hidden'); el.dataset.h = ''; return; }
   el.classList.remove('hidden'); el.classList.toggle('low', !!qp.low);
-  el.classList.toggle('wide', !!qp.wide); if(el.dataset.h !== qp.html){ const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.ddw : null; el.innerHTML = `<div class="qbox">${qp.html}</div>`; el.dataset.h = qp.html; ddFill(el, 'lrn'); if(f != null){ const i = el.querySelector(`[data-ddw="${f}"]`); if(i) i.focus({preventScroll:true}); } fitQPop(el); } }
+  el.classList.toggle('wide', !!qp.wide); if(el.dataset.h !== qp.html){ const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.ddw : null; el.innerHTML = `<div class="qbox">${qp.html}<button class="btn qskip" data-lact="skip">Skip step</button></div>`; el.dataset.h = qp.html; ddFill(el, 'lrn'); if(f != null){ const i = el.querySelector(`[data-ddw="${f}"]`); if(i) i.focus({preventScroll:true}); } fitQPop(el); } }
 /* v29 (item 416): a Learn question pop-up shrinks its diagram, then its text, so nothing is cut off at 700 tall */
 function fitQPop(el){ const q = el.querySelector('.qbox'); if(!q) return; q.classList.remove('tight','tight2'); const sv = [...q.querySelectorAll('.lb-dg svg, .lb-dg img')], lb = [...q.querySelectorAll('.ddlab')]; sv.forEach(v => v.style.maxHeight = ''); lb.forEach(v => v.style.width = '');
   const over = () => q.scrollHeight > q.clientHeight + 1, set = (hh, w) => { sv.forEach(v => v.style.maxHeight = hh + 'px'); lb.forEach(v => v.style.width = `min(100%,${w}px)`); };
@@ -2306,7 +2335,7 @@ function lbClick(e){ const b = e.target.closest('[data-lact]'); if(!b || b.disab
     showNote('', 'Not quite', `${w ? lstr(w, app.sim, L) + '<br>' : ''}${st.hint ? `<b>Hint:</b> ${lstr(st.hint, app.sim, L)}<br>` : ''}<b>Have another go.</b>`, 'no'); renderLearn(); return; }
   if(a === 'pick' && st && L.ph === 'ans'){ L.pick = +b.dataset.i; finishStep(); }
   else if(a === 'pick' && st && L.ph === 'pred'){ L.pick = +b.dataset.i; L.ph = 'do'; blip(700,.06,.04); if(!st.do && !st.test && !st.num) finishStep(); }
-  if(a === 'num' && st && st.num){ const v = parseFloat(String($('#lbIn').value).replace(/,/g,'')); if(isNaN(v)){ L.msg = 'Type a number first.'; }
+  if(a === 'num' && st && st.num){ const v = parseNum($('#lbIn').value); if(isNaN(v)){ L.msg = 'Type a number first.'; }
     else { L.lastTyped = v; const r = st.num.check(v, app.sim, L); if(r === true){ L.msg = null; finishStep(); }
       /* v15 (item 156): within 10% of a calculated answer is very close: show the exact answer */
       else if(st.num.near && st.num.v != null && Math.abs(v - st.num.v) <= Math.abs(st.num.v)*.1 + 1e-9){ L.msg = null; L.near = true; L.nearV = v; finishStep(); }
@@ -2373,7 +2402,7 @@ function ddGrade(a, s){ const marks = {}; let ok = true;
   return {ok, marks}; }
 /* v29 (item 419, John): a wrong answer says how many are right, not which ones; the cards go back so the next go is a real go */
 function ddCount(a, s, g){ if(a.mode === 'tick'){ const n = a.cards.filter(c => !!s.tk[c.id] === c.ok).length; return `${n} of ${a.cards.length} boxes are right.`; }
-  if(a.mode === 'word'){ const t = a.zones.length, n = a.zones.filter((z, i) => g.marks['w' + i]).length; return `${n} of ${t} gaps ${t === 1 ? 'is' : 'are'} right.`; }
+  if(a.mode === 'word'){ const t = a.zones.length, n = a.typed ? a.zones.filter((z, i) => g.marks['w' + i]).length : a.cards.filter(c => c.z && g.marks[c.id]).length; return `${n} of ${t} gaps ${n === 1 ? 'is' : 'are'} right.`; }
   const real = a.cards.filter(c => c.z), n = real.filter(c => g.marks[c.id]).length; return `${n} of ${real.length} ${a.mode === 'order' ? 'are in the right place' : 'are right'}.`; }
 function ddClear(a, s){ s.marks = null; s.spell = null; s.sel = null; if(a.mode === 'word' && a.typed) return; s.pl = {}; s.tk = {}; if(a.mode === 'word') s.ty = {}; }
 function ddReveal(a, s){ s.pl = {}; s.tk = {}; a.cards.forEach(c => { if(c.z) s.pl[c.id] = c.z; if(a.mode === 'tick') s.tk[c.id] = !!c.ok; }); if(a.mode === 'word' && a.typed) a.zones.forEach((z, i) => s.ty[i] = z.gap.show || z.gap.ans[0]); s.marks = null; s.done = true; }
@@ -2568,20 +2597,20 @@ function easySet(T, minSim){ T.lv = T.map(f => f.lv).join(''); return makeSet(T,
 const FIT = {max:1.3, step:.05};
 function fitOver(bar){ const P = bar.closest('.panel') || bar.parentElement; if(!P) return false; const pr = P.getBoundingClientRect(), br = bar.getBoundingClientRect(), pb = pr.bottom - 4;
   if(P.scrollHeight > P.clientHeight + 1 || P.scrollWidth > P.clientWidth + 1 || bar.scrollWidth > bar.clientWidth + 1) return true;
-  for(const c of bar.querySelectorAll(':scope > *, :scope > * > *, :scope .btn, :scope .tile, :scope input')){ if(c.offsetParent === null) continue; const r = c.getBoundingClientRect(); if(r.bottom > pb || r.right > br.right + .5 || r.left < br.left - .5) return true; if(c.scrollWidth > c.clientWidth + 2 && getComputedStyle(c).overflowX !== 'visible') return true; }
+  for(const c of bar.querySelectorAll(':scope > *, :scope > * > *, :scope .btn, :scope .tile, :scope input')){ if(c.offsetParent === null) continue; const r = c.getBoundingClientRect(); if(r.bottom > pb || r.right > br.right + .5 || r.left < br.left - .5) return true; if(c.tagName !== 'INPUT' && c.scrollWidth > c.clientWidth + 2 && getComputedStyle(c).overflowX !== 'visible') return true; }
   return false; }
 function fitKey(bar){ const s = app.sim; if(!s) return ''; if(bar.id === 'checkbar'){ const c = CHK[s.id]; return c ? ['c', s.id, c.i, c.solved, !!c.fb, !!c.hint, c.wrong.length, !!c.card, W > 1150].join('|') : ''; }
   const L = LRN[s.id]; return L ? ['l', s.id, L.i, L.ph, L.view, L.pick, W > 1150].join('|') : ''; }
 function fitBar(bar){ if(!bar || bar.classList.contains('hidden') || !bar.closest('.panel')) return;
   const k = fitKey(bar); let z = parseFloat(bar.style.getPropertyValue('--fz')) || 1;
-  if(k !== bar.dataset.fitk){ bar.dataset.fitk = k; z = 1; bar.style.setProperty('--fz', 1); if(fitOver(bar)){ /* v29 (item 416): too tall at normal size, so shrink a little (down to 80%) */ while(z > .8 + 1e-9 && fitOver(bar)){ z -= FIT.step; bar.style.setProperty('--fz', z.toFixed(2)); } return; }
+  if(k !== bar.dataset.fitk){ bar.dataset.fitk = k; z = 1; bar.style.setProperty('--fz', 1); bar.classList.remove('tight'); if(fitOver(bar)) bar.classList.add('tight'); if(fitOver(bar)){ /* v29 (item 416): too tall at normal size, so shrink a little (down to 80%) */ while(z > .8 + 1e-9 && fitOver(bar)){ z -= FIT.step; bar.style.setProperty('--fz', z.toFixed(2)); } return; }
     while(z + FIT.step <= FIT.max + 1e-9){ bar.style.setProperty('--fz', (z + FIT.step).toFixed(2)); if(fitOver(bar)){ bar.style.setProperty('--fz', z.toFixed(2)); break; } z += FIT.step; } return; }
   while(z > .8 + 1e-9 && fitOver(bar)){ z -= FIT.step; bar.style.setProperty('--fz', z.toFixed(2)); } }
 { const rl = renderLearn, rc = renderCheck;
   renderLearn = function(){ rl(); fitBar($('#learnbar')); };
   renderCheck = function(){ rc(); fitBar($('#checkbar')); };
   addEventListener('resize', () => { for(const b of [$('#learnbar'), $('#checkbar')]) if(b){ delete b.dataset.fitk; fitBar(b); } }); }
-{ const st = document.createElement('style'); st.textContent = `.panel .checkbar:not(.learnbar) > :not(.cb-top), .panel .learnbar > :not(.cb-top):not(.lb-foot){zoom:var(--fz,1)}`; document.head.appendChild(st); }
+{ const st = document.createElement('style'); st.textContent = `.panel .checkbar:not(.learnbar) > :not(.cb-top), .panel .learnbar > :not(.cb-top):not(.lb-foot){zoom:var(--fz,1)}\n.checkbar.tight{gap:7px}.checkbar.tight .cb-opts{gap:6px}.checkbar.tight .cb-opts .tile{min-height:40px;padding:5px 12px;line-height:1.2}.checkbar.tight .cb-q{line-height:1.22}`; document.head.appendChild(st); }
 /* v26 (item 352): the same for the pop-ups in the middle (Learn questions, explanations, Check result cards) */
 function fitPopBox(el){ const wrap = $('#wrap'); if(!wrap || !el.isConnected || el.offsetParent === null) return; const k = el.innerHTML.length + ':' + W + ':' + H; if(el.dataset.fitk === k) return; el.dataset.fitk = k;
   const over = () => { const w = wrap.getBoundingClientRect(), r = el.getBoundingClientRect(); return r.top < w.top + 6 || r.bottom > w.bottom - 6 || r.left < w.left + 6 || r.right > w.right - 6 || el.scrollHeight > el.clientHeight + 1; };
@@ -6676,7 +6705,7 @@ SIMS.push({
       () => ({kind:'board', q:'Type the missing words.', a:ddWord(['Control rods ', {ans:['absorb', 'absorbs'], rej:['slow', 'slows', 'speed', 'reflect']}, ' neutrons. The moderator ', {ans:['slows', 'slow'], rej:['absorbs', 'absorb', 'stops', 'speeds']}, ' them down.']), fig:() => boardBg('Control rods and moderator'),
         why:'Control rods absorb neutrons, so fewer cause fission. The moderator slows neutrons down so U-235 can absorb them.', hint:'One soaks neutrons up. The other makes them slower.'}),
       () => { const [d1, d2] = pick([[[141,56,'Ba'],[92,36,'Kr']], [[144,56,'Ba'],[89,36,'Kr']], [[140,54,'Xe'],[94,38,'Sr']]]), n = 235 + 1 - d1[0] - d2[0];
-        return {kind:'board', q:'How many neutrons are given out in this fission?', a:{type:'num', v:n, tol:0, label:'Neutrons'}, why:`1 + 235 = ${d1[0]} + ${d2[0]} + ${n}.`, hint:'The mass numbers on both sides must add up to the same total.',
+        return {kind:'board', q:'How many neutrons are given out in this fission?', a:{type:'num', v:n, tol:0, label:'Neutrons'}, why:`Neutrons = 236 − ${d1[0]} − ${d2[0]} = ${n}.`, hint:'The mass numbers on both sides must add up to the same total.',
           fig:() => { const r = boardBg('Balance the equation'); const bx = r.x + 20, bw = r.w - 40, bh = Math.min(170, r.h*.5); whiteboard(bx, r.y + 20, bw, bh); eqLine(bx, r.y + 20 + bh*.48, bw, [{A:1,Z:0,s:'n'}, '+', nTerm(235,92), '→', {A:d1[0], Z:d1[1], s:d1[2]}, '+', {A:d2[0], Z:d2[1], s:d2[2]}, '+', {A:'', Z:'', s:'? n', c:'#0072B2'}], 44);
             figText({x:r.x, y:r.y + bh + 40, w:r.w, h:60}, [{t:'Add up the top numbers on each side', size:17, c:C.muted}]); }}; },
       () => ({kind:'board', q:'The fission rate is going up and up. What should the operator do?', a:mcq(['Lower the control rods further in', 'Raise the control rods further out', 'Fire fewer neutrons into the core', 'Fire more neutrons into the core']), why:'Lowering the rods absorbs more neutrons, so the reaction slows.', hint:'Which way makes the rods absorb more?', fig:figReactor}),
@@ -6692,7 +6721,7 @@ SIMS.push({
       () => ({kind:'board', q:'How is radioactive waste from a reactor dealt with?', a:mcq(['Sealed in glass and steel, deep underground', 'Sealed in steel drums and sunk in the deep sea', 'Mixed with water and let out slowly into rivers', 'Burned in a furnace at a very high temperature']), why:'Some waste stays radioactive for thousands of years, so it is sealed, shielded and stored.', hint:'It stays dangerous for a very long time.', fig:() => { const r = boardBg('Radioactive waste'); fDrum(r, 'Radioactive waste'); }}),
       () => ({kind:'board', q:'What are the two smaller nuclei made in fission called?', a:mcq(['Daughter nuclei', 'Parent nuclei', 'Daughter cells', 'Parent atoms']), why:'U-235 splits into two daughter nuclei.', hint:'They come from the parent nucleus.', fig:() => { const r = boardBg('Fission'); figSplit(r, 'names'); }}),
       () => { const [d1, d2, n] = pick([[[141,56,'Ba'],[92,36,'Kr'],3], [[144,56,'Ba'],[90,36,'Kr'],2], [[140,54,'Xe'],[94,38,'Sr'],2], [[137,52,'Te'],[97,40,'Zr'],2]]), A = 236 - d1[0] - n;
-        return {kind:'board', q:`U-235 absorbs a neutron and splits into ${ELEM[d1[1]][1].toLowerCase()}-${d1[0]}, a second daughter nucleus and ${n} neutrons. What is the mass number of the second daughter nucleus?`, a:{type:'num', v:A, tol:0, label:'Mass number'}, why:`1 + 235 = 236. 236 − ${d1[0]} − ${n} = ${A}.`, hint:'Top numbers on both sides must add up to the same total.',
+        return {kind:'board', q:`U-235 absorbs a neutron and splits into ${ELEM[d1[1]][1].toLowerCase()}-${d1[0]}, a second daughter nucleus and ${n} neutrons. What is the mass number of the second daughter nucleus?`, a:{type:'num', v:A, tol:0, label:'Mass number'}, why:`Mass number = 236 − ${d1[0]} − ${n} = ${A}.`, hint:'Top numbers on both sides must add up to the same total.',
           fig:() => { const r = boardBg('Balance the equation'); const bx = r.x + 20, bw = r.w - 40, bh = Math.min(170, r.h*.5); whiteboard(bx, r.y + 20, bw, bh); eqLine(bx, r.y + 20 + bh*.48, bw, [{A:1,Z:0,s:'n'}, '+', nTerm(235,92), '→', {A:d1[0], Z:d1[1], s:d1[2]}, '+', {A:'?', Z:d2[1], s:d2[2], c:'#0072B2'}, '+', `${n} n`], 44); }}; },
       () => { const [d1, d2] = pick([[[141,56,'Ba'],[92,36,'Kr']], [[140,54,'Xe'],[94,38,'Sr']], [[137,52,'Te'],[97,40,'Zr']]]);
         return {kind:'board', q:'What is the atomic number of the second daughter nucleus?', a:{type:'num', v:d2[1], tol:0, label:'Atomic number'}, why:`92 = ${d1[1]} + ${d2[1]}. Neutrons have atomic number 0.`, hint:'The bottom numbers must add up to 92 on both sides.',
