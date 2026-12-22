@@ -19,6 +19,10 @@ Students aged 14 to 16, usually on a school or home laptop, often tired, often w
 - **Game aesthetics.** John, 22 Dec: "overall the game aesthetics tend to be the best".
 - Real warmth without childishness: no cartoon characters, no confetti.
 
+## Student led
+
+John, 22 Dec: the website is student led. Teachers don't set work, so nothing here says "set by your teacher". The site suggests and the student chooses.
+
 ## Every page
 
 - One top bar: Home, Topics, Exam questions, Labs, Skills, Plan, then Tools and the student's name.
@@ -56,11 +60,14 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 - One question on screen, large and centred, with a progress bar and "2 of 5". No topic list or side menus here. Tools stay to hand.
 - Each answer is a full-width box, easy to press.
 - Right: a green tick (John, 22 Dec: "green check"). Wrong: a cross on the student's own choice, a tick on the right answer, and the other choices fade.
+- In a mixed review, the star each question belongs to shows after marking, not before (*ours*).
+- A question that comes back has changed numbers (John).
 - Always say why, in a sentence or two. A cross appears only on a choice the student got wrong.
 
 ### 5. Result, then the next task (*ours*)
 
 - The score, what changed ("Now a main-sequence star"), and what to look at again, if anything.
+- After a mixed review, one line for each star: its result, and whether it's restored.
 - One gold button for the next task, by name. "Finish" beside it goes to Home.
 
 ## Each topic's measures
@@ -94,10 +101,12 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 | --- | --- | --- |
 | First visit | Set your target grade, then rate one topic, then a first Star check | Topics are empty and still look inviting |
 | A normal 20 minutes | The top suggestion | Nothing |
-| Back after a week | The longest-faded star, then up to two more | No count of what is overdue; nothing earned is lost |
+| Back after a week | One mixed review: six questions across up to three fading stars | No count of what is overdue; nothing earned is lost |
 | Night before a test | The test's name; lowest results in that topic, then exam questions on it | Other topics are quieter but still open |
 
 The student adds a test's date and topic in Plan (*ours*; needs new saving).
+
+**Mixed review.** John likes short mixed practice across stars already learned, merged with bringing back fading stars. With two or three stars fading, Next offers one mixed review in place of separate checks. With one fading, it stays a Star check. The number of questions and what restores a star are being planned in "Build an excellent question bank".
 
 ## Rules the design keeps
 
