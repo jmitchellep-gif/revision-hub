@@ -94,12 +94,20 @@ h1{font-size:1.8rem}
 @media (prefers-reduced-motion:reduce){.seq img.on{animation:none}.seq img{transition:none}}
 .rk-kick{display:none}
 @media (max-height:760px){.tower{padding:12px 14px;gap:7px}.plq{padding:6px 12px 6px 14px}.fuel{padding:9px 12px}.rdemo{flex-wrap:nowrap;gap:4px}.rdemo span{display:none}.rdemo button{flex:1 1 auto;padding:0 6px;white-space:nowrap}}
+/* phones (22 Dec): one scrolling column, the rocket first, then the tower and fuel, then the list of tasks */
+@media (max-width:600px){
+ body{overflow:auto}html,body{height:auto}html{overflow-x:hidden}body{position:relative;overflow-x:clip}
+ .world,.ov{position:absolute}
+ .wrap{height:auto;display:flex;flex-direction:column;gap:12px;padding:12px}
+ .wrap .col{display:contents}
+ .wrap .col>.row{order:1}.stagebox{order:2;height:50vh;min-height:360px}.tower{order:3}.rdemo{order:4}.skills{order:5;overflow:visible;flex:none}
+}
 @media (max-width:1300px){.rk-kick{display:none}.wrap{grid-template-columns:340px minmax(0,1fr) 300px;gap:14px}}
 </style></head>
 <body>
 <div class="world" id="world"><svg id="scene" viewBox="0 0 1344 756" width="1344" height="756" aria-hidden="true"></svg><div class="inner" id="inner" role="img" aria-label="The rocket on the launch mount, built part by part"></div></div>
 <div class="ov" id="ov"></div>
-<div class="wrap">
+<main class="wrap">
  <div class="col">
   <div class="row" style="align-items:center;gap:12px"><a class="btn quiet back" href="home-7.html" style="padding:0 .8rem 0 .5rem;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to Earth</a><h1 style="font-size:1.6rem;white-space:nowrap;flex:none">Your rocket</h1><span class="kick rk-kick">On the launch pad</span></div>
   <div class="pan skills" id="skills"></div>
@@ -109,7 +117,7 @@ h1{font-size:1.8rem}
   <div class="pan tower" id="tower"></div>
   <div class="pan rdemo" aria-label="Demo controls"><span>Demo</span><button data-demo="start">Day one</button><button data-demo="mid">Half built</button><button data-demo="built">Built</button><button data-demo="all">Fuelled</button></div>
  </div>
-</div>
+</main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox" tabindex="-1"><div class="mhead"><h2 id="mTitle"></h2></div><div class="mbody" id="mBody"></div><div class="mfoot" id="mFoot"></div></div></div>
 
@@ -189,8 +197,8 @@ function drawRocket(){const inner=$("#inner");inner.querySelectorAll(".pt,.hot")
  layout()}
 
 let K=1,OX=0,OY=0;
-function layout(){const H=innerHeight,W=innerWidth,bx=$("#box").getBoundingClientRect();K=Math.max(W/1344,H/756);
- const cx=bx.left+bx.width*0.36;OX=Math.min(0,Math.max(W-1344*K,cx-PAD.mx*K));OY=Math.min(0,Math.max(H-756*K,0.8*H-PAD.my*K));
+function layout(){const W=innerWidth,bx=$("#box").getBoundingClientRect(),PH=W<=600,H=PH?bx.bottom+scrollY:innerHeight;K=Math.max(W/1344,H/756);
+ const cx=bx.left+bx.width*(PH?0.5:0.36);OX=Math.min(0,Math.max(W-1344*K,cx-PAD.mx*K));OY=Math.min(0,Math.max(H-756*K,0.8*H-PAD.my*K));
  $("#world").style.transform=`translate(${OX}px,${OY}px) scale(${K})`;const inn=$("#inner");inn.style.left=RL+"px";inn.style.top=RT+"px";inn.style.transform=`scale(${RS})`;tags()}
 const px=(x,y)=>[OX+K*(RL+RS*x),OY+K*(RT+RS*y)];
 function tags(){const ov=$("#ov");ov.innerHTML='<div class="tip" id="tip"></div>';

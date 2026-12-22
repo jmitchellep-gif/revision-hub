@@ -102,6 +102,22 @@ a.dr:hover{border-color:var(--edge2);background:rgba(255,255,255,.06)}
 @media (max-width:1300px){.simg{grid-template-columns:minmax(0,1fr);gap:0;align-content:start}.simg span{flex-direction:row;gap:8px;text-align:left;line-height:1.2}.simg span svg{width:18px!important;height:18px!important;flex:none}.simg em{white-space:normal}.skey{gap:8px;white-space:nowrap}}
 @media (max-width:1300px){.pg{--rail:100px}.rail a{font-size:var(--fs-cap);min-height:52px;line-height:1.15}}
 @media (max-height:800px){.vrows{gap:1px;justify-content:flex-start}.vr{line-height:1.15;grid-template-columns:7.4em minmax(0,1fr)}.vkey{margin-top:auto}.simg{gap:2px 6px}.simg svg{width:34px;height:34px}.skg{gap:4px;justify-content:flex-start}.skg .bs{height:24px}.pn{gap:4px}}
+/* phones (22 Dec): one scrolling column; the page list becomes a row of buttons that wraps */
+@media (max-width:600px){
+ body{overflow:auto}
+ .pg{height:auto;display:flex;flex-direction:column;gap:12px;padding:0 12px 24px}
+ .top6{margin:0 -12px;padding:10px 12px;flex-wrap:wrap;gap:8px}.top6 .hello{flex:1 1 100%;white-space:normal}
+ .pg .rail{flex-direction:row;flex-wrap:wrap;gap:6px}
+ .pg .rail a{flex:1 1 30%;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:6px 4px;text-align:center;font-size:var(--fs-cap);border:1px solid var(--edge)}
+ .pg .rail a span{white-space:normal}
+ .dash{display:flex;flex-direction:column;gap:12px}
+ .pn{overflow:visible;min-height:auto}
+ .today .why{display:-webkit-box}
+ .rings{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 4px}
+ .pic,.ep .viz{min-height:160px}
+ .det{position:fixed;inset:0;border-radius:0;z-index:50}
+ .db.c2,.db.c3{grid-template-columns:minmax(0,1fr)}
+}
 </style></head><body class="plain">
 <div class="pg">
  <header class="top6" id="top"></header>
