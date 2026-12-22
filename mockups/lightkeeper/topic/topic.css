@@ -409,3 +409,13 @@ input,select,textarea,button{font:inherit}
 }
 @media (min-width:1000px){ .aside .fitbox .opts>.opt{flex-shrink:0}}
 @media (min-width:1000px){ .fitbox>.opts.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)} }
+.marking .mfoot{flex-wrap:wrap}
+.mfoot .score{white-space:nowrap}
+@media (min-width:1000px){
+ .aside .marking .mfoot::before{content:"";position:absolute;left:0;right:0;top:-33px;height:32px;background:linear-gradient(rgba(0,0,0,0),var(--panel-solid));pointer-events:none}
+ .qsplit .qtab th,.qsplit .qtab td{padding:5px 2px}
+}
+@media (min-width:1000px){
+ .qsplit{grid-template-columns:minmax(0,1.25fr) minmax(290px,1fr)}
+ .qsplit .qtab:has(td:nth-child(6)){font-size:13px}
+}

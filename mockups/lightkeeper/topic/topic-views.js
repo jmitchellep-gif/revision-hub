@@ -45,7 +45,7 @@ function rich(t){
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
   // a number never parts from its unit at a line end; "m / s" printed as "m/s"
-  t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) ?x ?(?=\d)/g, "$1 × ").replace(/\b(mm|cm|km|m|s)([23])\b/g, "$1<sup>$2</sup>").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\S) ([×÷]) (?=[\w(.])/g, "$1&nbsp;$2&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
+  t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) ?x ?(?=\d)/g, "$1 × ").replace(/\b(mm|cm|km|m|s)([23])\b/g, "$1<sup>$2</sup>").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\S) ([×÷/]) (?=[\w(.])/g, "$1&nbsp;$2&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
   return t.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
     return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="nst"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>'; });
 }
@@ -288,9 +288,9 @@ function renderPart(s, pid){
   var left = ctx, right = "";
   if (mcq){
     var ok = st.pick === p.key;
-    right = '<section class="box qbox abox fitbox">' + (st.committed ? '<div class="verdict ' + (ok ? "ok" : "no") + '">' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time") + '</div>' : '') + ask + answerHTML(p, st, st.committed);
+    right = '<section class="box qbox abox fitbox">' + ask + answerHTML(p, st, st.committed);
     right += '<div class="acts">' + (st.committed ? afterBtns(s, nx) : '<button class="btn main" data-commit' + (st.pick ? "" : " disabled") + '>Check</button>') + '</div></section>';
-    if (st.committed){ var ex = examinerHTML(p); left = progressHTML(s, st) + left + (ex ? '<div class="mine">' + ex + '</div>' : ''); }
+    if (st.committed){ var ex = examinerHTML(p); left = '<div class="verdict ' + (ok ? "ok" : "no") + '">' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time") + '</div>' + progressHTML(s, st) + left + (ex ? '<div class="mine">' + ex + '</div>' : ''); }
   } else if (!st.committed){
     right = '<section class="box qbox abox fitbox">' + ask + answerHTML(p, st, false) + '<div class="acts"><button class="btn main" data-commit>' + (onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' +
       (onPaper(p) ? '' : '<span class="small">You can\'t change your answer after this.</span>') + '</div></section>';
@@ -314,7 +314,10 @@ function renderPart(s, pid){
   // on moving to marking, the question and answer (now on the left) are brought into view
   if (stage && !kept){ var qs = $(".qside"), q = $(".qside [data-check=question]"); if (qs && q && window.innerWidth >= 1000) qs.scrollTop = Math.max(0, q.getBoundingClientRect().top - qs.getBoundingClientRect().top - 24); }
   var qs = $(".qside"), aq = $(".fitbox:not(.open)>.qtext");
-  if (qs && aq && window.innerWidth >= 1000 && aq.scrollHeight > aq.clientHeight + 2 && qs.scrollHeight + aq.scrollHeight + 16 <= qs.clientHeight){ aq.classList.add("moved"); qs.appendChild(aq); }
+  if (qs && aq && window.innerWidth >= 1000 && aq.scrollHeight > aq.clientHeight + 2 && qs.scrollHeight + aq.scrollHeight + 16 <= parseFloat(getComputedStyle(qs).maxHeight)){ aq.classList.add("moved"); qs.appendChild(aq); }
+  // a question still cut short: the answer box gives up its extra height for long answers first
+  aq = $(".fitbox>.qtext"); var lt = $(".fitbox>textarea[data-long]");
+  if (aq && lt && aq.scrollHeight > aq.clientHeight + 2) lt.removeAttribute("data-long");
   moreCue(); document.querySelectorAll(".qside img,.fitbox img").forEach(function(im){ if (!im.complete) im.addEventListener("load", moreCue); });
   var ta = $("[data-ans]"); if (ta) ta.addEventListener("input", function(){ st.ans = ta.value; });
   var fi = $("[data-fin]"); if (fi) fi.addEventListener("input", function(){ st.fin = fi.value; });
