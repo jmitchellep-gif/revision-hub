@@ -44,8 +44,8 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 
 ### 2. Topic
 
-- Its four measures at the top, then its stars once, by name, lowest results first. Each shows its stage, confidence and latest result.
-- The suggested star is the gold button. The topic review is an ordinary button unless it's the suggestion.
+- Its four measures at the top, then its stars once, by name, lowest results first. Each star's stage is its one clear sign of progress. Its confidence and latest result sit beside it, quieter.
+- One star is marked "Start here", with the gold button. The topic review is an ordinary button unless it's the suggestion.
 
 ### 3. Star, one step at a time (*ours*)
 
@@ -143,6 +143,10 @@ After the games, from our review of 51 revision sites. Borrow the idea, not the 
 - `prepwise-home-signed-in.jpg`: John says to learn from it, "both what to do, and what not to do". The points are ours. A reference for feel, not a design to copy.
   - **Do:** say how big the task is beside it; make things look pressable on a light page; give each topic its own colour and picture.
   - **Don't:** two Start buttons competing; a task "picked for you" with no name or reason; an exam date that has passed; adverts for features; menu icons with no words; slogans.
+
+- `prepwise-physics-signed-in.jpg`: their page for one subject, also from John. The points are ours.
+  - **Do:** one "Start here" in the list; activities in a row, each with a picture and a word.
+  - **Don't:** progress shown several ways at once; a wall of zeros for a new student; a main card that never names the topic; a menu that covers the content.
 
 ## What we need from ChatGPT
 
