@@ -8,41 +8,51 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../mockups/lightkeeper/tokens.css"><link rel="stylesheet" href="../mockups/lightkeeper/app.css"><link rel="stylesheet" href="../mockups/lightkeeper/home.css">
 <style>
-.pg{max-width:1360px;margin:0 auto;padding:12px 24px 32px}
-.bar1{display:flex;align-items:center;gap:10px;min-height:56px;margin-bottom:12px;flex-wrap:wrap}
+.pg{max-width:1400px;margin:0 auto;padding:8px 24px 10px}
+.bar1{display:flex;align-items:center;gap:10px;min-height:56px;margin-bottom:8px;flex-wrap:wrap}
+.bar1 .brand{min-height:44px}
 .bar1 .grow{flex:1}
-.saved{font-size:var(--fs-cap);color:var(--mut);display:inline-flex;align-items:center;gap:6px}
+.saved{font-size:16px;color:var(--mut);display:inline-flex;align-items:center;gap:6px}
 .saved.no{color:var(--fade);font-weight:700}
-.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
-.panel{padding:18px 20px}
-.panel h2{margin-bottom:8px}
-.main1 b.t{display:block;font:800 1.55rem/1.2 var(--font-head);margin:4px 0}
-.main1 p{color:var(--mut);margin:0 0 14px}
-.steps{list-style:none;margin:16px 0 0;padding:0}
-.steps a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;min-height:56px;padding:8px 4px;border-top:1px solid var(--edge);color:var(--ink);text-decoration:none}
+.bar1 .lkp-pill b{font-size:16px}.bar1 .lkp-pill small{font-size:16px}
+.cols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:14px;align-items:start}
+.panel{padding:14px 18px}
+.hd{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;min-height:32px}
+.hd h2{margin:0}
+.main1 .kick{font-size:16px;flex:1}
+.lnk{background:none;border:0;padding:0;min-height:32px;font:700 16px var(--font-body);color:var(--info);text-decoration:underline;text-underline-offset:3px}
+.main1 b.t{display:block;font:800 1.5rem/1.2 var(--font-head);margin:2px 0}
+.main1 p{color:var(--mut);margin:0 0 10px}
+.steps{list-style:none;margin:12px 0 0;padding:0}
+.steps a,.rec a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;min-height:52px;padding:5px 4px;border-top:1px solid var(--edge);color:var(--ink);text-decoration:none;line-height:1.3}
 .steps a:hover b,.tp a.n:hover,.rec a:hover b{text-decoration:underline}
-.steps span,.rec span{color:var(--mut);font-size:var(--fs-small)}
+.steps span,.rec span{color:var(--mut);font-size:16px}
 .steps svg{grid-row:1/3;grid-column:2;color:var(--mut)}
-.left>*+*{margin-top:16px}
-.tot{color:var(--mut);margin:0 0 6px}
-.tot b{color:var(--ink);font:800 1.3rem var(--font-head)}
-.tp{display:grid;grid-template-columns:11.5em minmax(0,1fr) 4.2em;gap:12px;align-items:center;min-height:62px;border-top:1px solid var(--edge)}
-.tp a.n{color:var(--ink);font-weight:800;text-decoration:none;line-height:1.2;padding:12px 0}
-.tp .st{display:flex;flex-wrap:wrap;gap:2px}
-.tp .st a{display:grid;place-items:center;width:32px;height:32px;border-radius:8px}
+.left>*+*{margin-top:14px}
+.tot b{color:var(--ink);font-weight:800}
+.tot,.now{color:var(--mut);margin:0;font-size:16px}
+.now{flex:1;text-align:right}.now b{color:var(--ink)}
+.tp{display:grid;grid-template-columns:9.6em minmax(0,1fr) 4em;gap:12px;align-items:center;min-height:48px;border-top:1px solid var(--edge)}
+.tp a.n{color:var(--ink);font-weight:800;text-decoration:none;line-height:1.2;padding:4px 0;min-height:44px;display:flex;align-items:center}
+.tp .st{display:flex}
+.tp .st a{display:grid;place-items:center;flex:0 1 36px;min-width:24px;height:40px;border-radius:8px}
 .tp .st a:hover{background:rgba(255,255,255,.12)}
-.tp .c{text-align:right;font-weight:800}
-.tp .c small{display:block;color:var(--fade);font-weight:700;font-size:var(--fs-cap)}
-.now{min-height:1.5em;margin:10px 0 0;font-size:var(--fs-small);color:var(--mut)}.now b{color:var(--ink)}
-.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--edge);font-size:var(--fs-cap);color:var(--mut)}
-.key span{display:inline-flex;align-items:center;gap:6px}
-.rec ul{list-style:none;margin:0;padding:0}
-.rec a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 4px;border-top:1px solid var(--edge);color:var(--ink);text-decoration:none}
-.rec a i{font-style:normal;font-weight:800;grid-row:1/3;grid-column:2;align-self:center}
+.tp .c{text-align:right;font-weight:800;white-space:nowrap}
+.tp .skl{color:var(--mut);grid-column:2/4}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:8px;border-top:1px solid var(--edge);font-size:16px;color:var(--mut)}
+.key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.rec ul{list-style:none;margin:4px 0 0;padding:0}
+.rec h2{margin:0}
+.rec a i{font-style:normal;font-weight:800;grid-row:1/3;grid-column:2;white-space:nowrap}
+.fadelist .mbox{width:min(620px,100%)}
+.fadelist .mbody{padding:0 22px}
+.fadelist .steps{margin:0}.fadelist li:first-child a{border-top:0}
+@media (min-width:901px) and (max-height:900px){.rec li:nth-child(n+3){display:none}}
 /* set by the teacher in the Sheet, so not changed here */
 #lkpName{pointer-events:none;background:none;border-color:transparent;padding-left:0}
 .lkp-seg button{pointer-events:none}.lkp-seg button[aria-checked=false]{display:none}
-@media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.pg{padding:8px 14px 24px}.tp{grid-template-columns:minmax(0,1fr) auto}.tp .st{grid-column:1/3;grid-row:2;padding-bottom:8px}.tl{display:none}}
+@media (max-width:1240px) and (min-width:901px){.pg{padding:8px 16px 12px}.tp{grid-template-columns:9em minmax(0,1fr) 3.4em;gap:8px}}
+@media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.pg{padding:8px 14px 24px}.tp{grid-template-columns:minmax(0,1fr) auto}.tp .st{grid-column:1/3;grid-row:2;flex-wrap:wrap;padding-bottom:8px}.tp .st a{flex:0 0 40px}.tp .skl{grid-column:1/3;padding-bottom:8px}.now{display:none}.tl{display:none}.bar1{gap:6px}.bar1 .btn,.bar1 button:not(.lkp-pill){padding:0;width:44px;justify-content:center}}
 </style>
 </head>
 <body>
@@ -70,7 +80,7 @@
       review: ['Review ' + s.n, x.why === 'missed' ? 'Your last review was below ' + CosmosStars.RULES.review + '%.' : story ? 'This star is fading. Last checked ' + date(v.last) + '.' : 'Due for review. Last checked ' + date(v.last) + '.', 'Start ' + word, check(s)],
       confirm: ['Check ' + s.n, x.why === 'over' ? 'You rated it ' + v.level + ', but your recent results are ' + v.pct + '%.' : 'You rated it ' + v.level + ' and haven\'t tried a question yet.', 'Start ' + word, check(s)],
       learn: ['Go over ' + s.n, 'Your recent results are ' + v.pct + '%.', 'Open it', page(s)],
-      check: [x.why === 'raise' ? (story ? 'Move ' + s.n + ' to the main sequence' : 'Make ' + s.n + ' strong') : (x.why === 'new' ? 'Try ' : story ? 'Light ' : 'Secure ') + s.n, x.why === 'new' ? HK.TOPICS[s.t - 1].n : 'Your recent results are ' + v.pct + '%.' + (x.why === 'raise' ? ' You need ' + CosmosStars.RULES.strong + '%.' : ''), 'Start ' + word, check(s)],
+      check: [x.why === 'raise' ? (story ? 'Move ' + s.n + ' to the main sequence' : 'Make ' + s.n + ' strong') : (x.why === 'new' ? 'Try ' : story ? 'Light ' : 'Secure ') + s.n, x.why === 'new' ? HK.TOPICS[s.t - 1].n : (x.why === 'raise' && v.pct >= CosmosStars.RULES.strong ? '' : 'Your recent results are ' + v.pct + '%. ') + (x.why === 'raise' ? 'You need ' + CosmosStars.RULES.strong + '% in one ' + word.toLowerCase().replace('star check', 'Star check') + '.' : ''), 'Start ' + word, check(s)],
       exam: ['Exam questions on ' + s.n, 'Real questions from past papers.', 'Start the questions', page(s) + '/exam']
     }[x.kind];
     return { t: o[0], why: o[1], btn: o[2], href: o[3] };
@@ -80,27 +90,53 @@
     var st = H.status();
     $('top').innerHTML = '<a class="brand" href="home.html">Cosmos</a><span class="grow"></span><span class="saved' + (st.problem ? ' no' : '') + '" role="status" title="' + esc(st.problem) + '">' +
       (st.problem ? ic('warn', 18) + 'Not saved yet. Trying again.' : st.waiting ? 'Saving…' : ic('check', 16) + 'Saved') + '</span>' +
-      (HK.story ? '<a class="btn" href="' + LKDIR + 'chart.html">' + ic('map', 20) + '<span class="tl">Star chart</span></a>' : '') +
+      (HK.story ? '<a class="btn" title="Star chart" href="' + LKDIR + 'chart.html">' + ic('map', 20) + '<span class="tl">Star chart</span></a>' : '') +
       [['calc', 'Calculator'], ['paper', 'Equations'], ['book', 'Specification']].map(function (b, i) { return '<button data-lt-open="' + i + '" title="' + b[1] + '">' + ic(b[0], 20) + '<span class="tl">' + b[1] + '</span></button>'; }).join('') + LKP.pill();
   }
 
+  function skills() {
+    var all = {}; try { all = JSON.parse(localStorage.getItem('lk-skills')) || {}; } catch (e) {}
+    var n = Object.keys(all).filter(function (k) { return all[k].pass; }).length;
+    return n ? n + (n === 1 ? ' skill' : ' skills') + ' passed' : 'Not started';
+  }
+  // every fading star, the longest faded first; Home itself suggests at most three a day
+  function due(d) { return d.stars.filter(function (s) { return d.state[s.id].fading; }).sort(function (a, b) { return d.state[a.id].due - d.state[b.id].due; }); }
+  var back = null;
+  function openFading() {
+    var d = H.read(), m = $('fadelist');
+    if (!m) { m = document.createElement('div'); m.id = 'fadelist'; m.className = 'modal fadelist'; document.body.appendChild(m); }
+    m.innerHTML = '<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="fadeT"><div class="mhead"><h2 id="fadeT">' + (HK.story ? 'Fading stars' : 'Due for review') + '</h2></div><div class="mbody"><ul class="steps">' +
+      due(d).map(function (s) { return '<li><a href="' + check(s) + '"><b>' + nm(s.n) + '</b><span>' + esc(HK.TOPICS[s.t - 1].n) + ' · last checked ' + date(d.state[s.id].last) + '</span>' + ic('go', 20) + '</a></li>'; }).join('') + '</ul></div><div class="mfoot"><span></span><button class="done" data-fading-done>Done</button></div></div>';
+    back = document.activeElement; m.classList.add('open'); m.querySelector('.done').focus();
+  }
+  function closeFading() { var m = $('fadelist'); if (m && m.classList.contains('open')) { m.classList.remove('open'); if (back && back.isConnected) back.focus(); } }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-fading]')) openFading();
+    else if (e.target.closest('[data-fading-done]') || e.target.id === 'fadelist') closeFading();
+  });
+  document.addEventListener('keydown', function (e) {
+    var m = $('fadelist'); if (!m || !m.classList.contains('open')) return;
+    if (e.key === 'Escape') closeFading();
+    if (e.key === 'Tab') { var f = m.querySelectorAll('a,button'), end = e.shiftKey ? f[0] : f[f.length - 1]; if (document.activeElement === end) { e.preventDefault(); (e.shiftKey ? f[f.length - 1] : f[0]).focus(); } }
+  });
+
   function render() {
-    var d = H.read(), story = HK.story, names = story ? CosmosStars.STAGES : CosmosStars.PLAIN;
+    var d = H.read(), fading = due(d), story = HK.story, names = story ? CosmosStars.STAGES : CosmosStars.PLAIN;
     var steps = d.steps.map(function (x) { return step(x, d); }), m = steps[0], unrated = d.stars.filter(function (s) { return d.state[s.id].level == null; }).length;
     var lit = d.stars.filter(function (s) { return d.state[s.id].stage >= 2; }).length;
     var all = d.results.slice().sort(function (a, b) { return b.t - a.t; }).slice(0, 6), byId = {};
     d.stars.forEach(function (s) { byId[s.id] = s; });
-    var left = '<section class="panel main1"><span class="kick">Next</span>' + (m ? '<b class="t">' + nm(m.t) + '</b><p>' + esc(m.why) + '</p><a class="btn main big" href="' + m.href + '">' + esc(m.btn) + '</a>' : '<b class="t">Everything is up to date</b>') +
-      '<ul class="steps">' + steps.slice(1, 4).map(function (x) { return '<li><a href="' + x.href + '"><b>' + nm(x.t) + '</b><span>' + esc(x.why) + '</span>' + ic('go', 20) + '</a></li>'; }).join('') +
+    var left = '<section class="panel main1"><div class="hd"><span class="kick">Next</span>' + (fading.length ? '<button class="lnk" data-fading>' + (story ? 'All fading stars' : 'All due for review') + '</button>' : '') + '</div>' + (m ? '<b class="t">' + nm(m.t) + '</b><p>' + esc(m.why) + '</p><a class="btn main big" href="' + m.href + '">' + esc(m.btn) + '</a>' : '<b class="t">Everything is up to date</b>') +
+      '<ul class="steps">' + steps.slice(1, unrated ? 3 : 4).map(function (x) { return '<li><a href="' + x.href + '"><b>' + nm(x.t) + '</b><span>' + esc(x.why) + '</span>' + ic('go', 20) + '</a></li>'; }).join('') +
       (unrated ? '<li><a href="#" data-lt-open="2"><b>Rate your confidence</b><span>' + unrated + ' ' + (unrated === 1 ? W('star') : W('stars')) + ' not rated yet</span>' + ic('go', 20) + '</a></li>' : '') + '</ul></section>' +
       '<section class="panel rec"><h2>Latest results</h2>' + (all.length ? '<ul>' + all.map(function (r) { var s = byId[r.star]; return s ? '<li><a href="' + page(s) + '"><b>' + nm(s.n) + '</b><span>' + esc(r.kind === 'Teacher exam' ? r.name : r.kind) + ' · ' + date(r.t) + '</span><i>' + r.got + ' / ' + r.of + '</i></a></li>' : ''; }).join('') + '</ul>' : '<p class="mut">None yet.</p>') + '</section>';
-    var right = '<section class="panel"><h2>Your topics</h2><p class="tot"><b>' + lit + '</b> of ' + d.stars.length + ' ' + W('stars') + ' ' + W('lit') + '</p>' + HK.TOPICS.map(function (T) {
+    var right = '<section class="panel"><div class="hd"><h2>Your topics</h2><p class="tot"><b>' + lit + '</b> of ' + d.stars.length + ' ' + W('stars') + ' ' + W('lit') + '</p><p class="now" id="now" aria-hidden="true"></p></div>' + HK.TOPICS.map(function (T) {
       var ss = d.stars.filter(function (s) { return s.t === T.i; }), l = ss.filter(function (s) { return d.state[s.id].stage >= 2; }).length;
       return '<div class="tp"><a class="n" href="' + LKDIR + 'topic/' + LK_TOPIC_PAGES[T.i] + '.html">' + esc(T.n) + '</a><div class="st">' + ss.map(function (s) {
         var v = d.state[s.id], w = names[v.stage] + (v.fading ? (story ? ', fading' : ', due for review') : '') + (v.pct != null ? ' · recent results ' + v.pct + '%' : '');
         return '<a href="' + page(s) + '" data-now="' + esc(s.n) + '|' + esc(w) + '" aria-label="' + esc(s.n + ': ' + w) + '">' + HK.stIcon(v.stage, 24, v.fading) + '</a>'; }).join('') +
         '</div><span class="c">' + l + ' / ' + ss.length + '' + '</span></div>'; }).join('') +
-      '<p class="now" id="now" aria-hidden="true"></p><div class="key">' + names.map(function (n, i) { return '<span>' + HK.stIcon(i, 20, false) + n + '</span>'; }).join('') + '<span>' + HK.stIcon(3, 20, true) + (story ? 'Fading' : 'Due for review') + '</span></div></section>';
+      '<div class="tp"><a class="n" href="' + LKDIR + 'skills/index.html">Core skills</a><span class="skl">' + skills() + '</span></div><div class="key">' + names.map(function (n, i) { return '<span>' + HK.stIcon(i, 20, false) + n + '</span>'; }).join('') + '<span>' + HK.stIcon(3, 20, true) + (story ? 'Fading' : 'Due for review') + '</span></div></section>';
     $('main').innerHTML = '<div class="cols"><div class="left">' + left + '</div>' + right + '</div>';
     top();
   }

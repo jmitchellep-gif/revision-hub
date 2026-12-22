@@ -36,7 +36,7 @@ var CosmosStars = (function () {
 
   /** One star's history (any order) -> where it stands at time `now`. exam = the exam date in ms, if one is set. */
   function star(results, target, now, exam) {
-    var P = lightMark(target), s = { lit: false, main: false, gap: 0, due: null, passed: null, reviewed: null, failed: false, tries: 0, last: null };
+    var P = lightMark(target), s = { lit: false, main: false, gap: 0, due: null, passed: null, reviewed: null, failed: false, tries: 0, last: null, passes: [] };
     var recentExam = [], seenPart = {}, checksOn = {};
     var list = (results || []).filter(function (r) { return r.of > 0; }).sort(function (a, b) { return a.t - b.t; });
 
@@ -45,9 +45,9 @@ var CosmosStars = (function () {
       s.failed = false; s.passed = dayOf(t);
       var day = s.passed + RULES.gaps[s.gap], last = exam ? dayOf(exam) - RULES.examLead : 0;
       if (exam && day > dayOf(exam) && last > s.passed) day = last;
-      s.due = dayStart(day);
+      s.due = dayStart(day); s.passes.push({ t: t, days: day - s.passed });
     }
-    function back(t) { s.failed = true; s.gap = Math.max(-1, s.gap - 1); s.due = Math.min(s.due, t); }
+    function back(t) { s.failed = true; s.gap = Math.max(-1, s.gap - 1); s.due = Math.min(s.due, t); s.passes.push({ t: t, back: true }); }
     /** One piece of evidence. own = the student marked it: it can restore a fading star, but never light or raise one. True if it changed the star. */
     function count(t, got, of, own) {
       if (fading(t)) {
@@ -95,7 +95,8 @@ var CosmosStars = (function () {
     return {
       stage: !s.tries ? 0 : !s.lit ? 1 : s.main ? 3 : 2,
       fading: fading(now),
-      due: s.due, gap: s.main ? RULES.gaps[Math.max(0, s.gap)] : null, reviewed: s.reviewed, tries: s.tries, last: s.last,
+      due: s.due, gap: s.main ? RULES.gaps[Math.max(0, s.gap)] : null, passes: s.passes,     // for drawing: each pass and the gap it set {t, days}, and each failed review {t, back}
+      reviewed: s.reviewed, tries: s.tries, last: s.last,
       failed: s.failed,
       pct: o3 ? Math.round(100 * g3 / o3) : null    // the last three results together, always the real score
     };

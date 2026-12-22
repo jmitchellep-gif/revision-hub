@@ -26,6 +26,7 @@ test('star rules: a review needs 4 out of 5; a failed one goes back one gap and 
   let s = at(l.concat(R(11, 3, 5)), 11.1); assert.deepEqual([s.stage, s.fading, s.gap], [3, true, 3]);
   s = at(l.concat(R(11, 3, 5), R(11.01, 1, 5), R(11.02, 4, 5)), 11.1); assert.deepEqual([s.fading, s.gap], [false, 7]);
   s = at([R(0, 9, 10), R(1, 0, 5), R(1.01, 4, 5)], 1.1); assert.deepEqual([s.fading, s.gap], [false, 1]);
+  assert.deepEqual(J(at(l.concat(R(11, 3, 5), R(11.01, 5, 5)), 11.1).passes).map(p => p.days || 'back'), [1, 3, 7, 'back', 7]);
   assert.equal(at(l.concat(R(5, 5, 5)), 5.1).gap, 7);                 // before it fades: practice
   assert.equal(at(l.concat(R(5, 1, 5)), 5.1).fading, true);           // unless it goes badly
 });
