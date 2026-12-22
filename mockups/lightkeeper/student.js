@@ -80,6 +80,22 @@ if(S){
  if(moment==="rescue"&&TOP){let p=pick(x=>x.fd);if(p){const [t,j]=p;API.was=Math.max(0,stageTJ(t,j).st-1);(MOD.rescue=MOD.rescue||[]).push(key(t,j));saveMod();API.focus={t,j}}
   else{p=pick(x=>x.st<2);if(p){const [t,j]=p;API.was=stageTJ(t,j).st;(MOD.lit=MOD.lit||[]).push(key(t,j));saveMod();API.focus={t,j}}}}
  const c=counts();API.counts=c;
+ /* made-up results behind each star's stage, for the star pages' forgetting curve (CosmosStars.star in star-rules.js), within the
+    student's time so far (AGE days). Protostar: one Star check below the light mark. Igniting: 3 of 5. Main-sequence: 5 of 5, then a
+    review (4 or 5 of 5) each time it was due, 1, 4, 11 and 41 days later, so it isn't due yet. Fading main-sequence: its last review never
+    happened. Leo's and Maya's first main-sequence Radioactivity star was first passed 50 days ago, so it shows all four reviews.
+    Igniting stars marked fading ("f") get igniting rows only: under the 22 Dec rule only main-sequence stars fade (guess, unconfirmed). */
+ {const R=[],now=Date.now(),D=86400000,AGE={discovering:21,halfway:60,ready:150}[ID]||0,CUM=[1,4,11,41,131],
+   h=x=>{let v=7;for(const c of x)v=(v*31+c.charCodeAt(0))%9973;return v},
+   row=(id,ago,kind,got,of)=>R.push({id:id+"-"+R.length,t:now-ago*D,star:id,kind,got,of,auto:true});let long=ID!=="discovering";
+  (window.LK_STARS_ALL||[]).forEach(s=>{const j=JALL[s.id];if(j==null||HID.has(s.t+":"+j)||!AGE)return;const {st,fd}=stageTJ(s.t,j),k=h(s.id+ID);
+   if(st===1)row(s.id,1+k%Math.min(20,AGE),"Star check",1,4);
+   else if(st===2)row(s.id,1+k%AGE,"Star check",3,5);
+   else if(st===3){let first=2+k%(AGE-2)+.5;if(long&&s.t===7&&!fd){first=50.5;long=false}
+    let rv=CUM.filter(d=>d<first);if(fd){if(!rv.length)first=2.5,rv=[1];rv=rv.slice(0,-1)}
+    row(s.id,first,"Star check",5,5);rv.forEach((d,i)=>row(s.id,first-d,"Star check",i%2?5:4,5))}});
+  API.results=R}
+
  API.rocket=API.launched?{p:ALLPARTS,lit:Math.max(c.lit,15),tp:Math.max(c.tp,4),fade:c.fade}:{p:S.parts.concat(MOD.parts||[]),lit:c.lit,tp:c.tp,fade:c.fade};
  API.addPart=id=>{(MOD.parts=MOD.parts||[]).includes(id)||MOD.parts.push(id);saveMod()};
  API.setLaunched=()=>{MOD.launched=true;saveMod()};
