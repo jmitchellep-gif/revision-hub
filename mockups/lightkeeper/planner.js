@@ -30,11 +30,13 @@ const SJ=[{k:"phys",n:"Physics",s:"Physics"},{k:"chem",n:"Chemistry",s:"Chem"},{
  {k:"eng",n:"English",s:"English"},{k:"hist",n:"History",s:"History"},{k:"lang",n:"French",s:"French"},{k:"geog",n:"Geography",s:"Geog"}];
 const sj=k=>SJ.find(x=>x.k===k)||SJ[0];
 
-/* ---------------- made-up starting state ---------------- */
+/* ---------------- made-up starting state ----------------
+   Exam dates from Pearson's final International GCSE summer 2027 timetable (checked 22 Dec 2026):
+   https://qualifications.pearson.com/content/dam/pdf/Support/Examination-timetables-for-Edexcel-International-GCSE/int-gcse-summer-2027-final.pdf */
 const DEFAULT=()=>({
- exams:[{id:1,sj:"eng",p:"English Language Paper 1",d:"2027-05-13"},{id:2,sj:"bio",p:"Science Paper 1B",d:"2027-05-17"},{id:3,sj:"maths",p:"Maths Paper 1H",d:"2027-05-18"},
-  {id:4,sj:"hist",p:"History Paper 1",d:"2027-05-19"},{id:5,sj:"chem",p:"Science Paper 1C",d:"2027-05-21"},{id:6,sj:"eng",p:"English Literature Paper 1",d:"2027-05-24"},
-  {id:7,sj:"phys",p:"Science Paper 1P",d:"2027-05-26"},{id:8,sj:"lang",p:"French Paper 1",d:"2027-06-04"},{id:9,sj:"maths",p:"Maths Paper 2H",d:"2027-06-07"}],
+ exams:[{id:1,sj:"eng",p:"English Language Paper 1",d:"2027-05-24"},{id:2,sj:"bio",p:"Science Paper 1B",d:"2027-05-11"},{id:3,sj:"maths",p:"Maths Paper 1H",d:"2027-05-14"},
+  {id:4,sj:"hist",p:"History Paper 1",d:"2027-05-20"},{id:5,sj:"chem",p:"Science Paper 1C",d:"2027-05-18"},{id:6,sj:"eng",p:"English Literature Paper 1",d:"2027-05-12"},
+  {id:7,sj:"phys",p:"Science Paper 1P",d:"2027-05-25"},{id:8,sj:"lang",p:"French Paper 1",d:"2027-05-26"},{id:9,sj:"maths",p:"Maths Paper 2H",d:"2027-05-27"}],
  avail:[[[990,1170]],[[990,1170]],[[990,1050]],[[990,1170]],[[960,1050]],[[570,750]],[[840,1020]]],
  targets:{phys:165,chem:90,bio:90,maths:120,eng:90,hist:60,lang:60},
  blocks:[{id:1,sj:"phys",d:0,s:1005,len:45,rep:1},{id:2,sj:"maths",d:0,s:1065,len:45,rep:1},{id:3,sj:"eng",d:0,s:1125,len:30,rep:1},
@@ -342,7 +344,7 @@ function openSmall(title,fields,onDone,onDel){$("#modal").innerHTML=`<div class=
   <div class="mfoot">${onDel?`<button class="quiet del" data-pl="sm-del">${ic("close",18)}Remove</button>`:`<button class="quiet" data-pl="close">Cancel</button>`}<span class="grow"></span><button class="btn done" data-pl="sm-done">${ic("check",20)}Done</button></div></div>`;
  SMALL={onDone,onDel};$("#modal").classList.add("open");setTimeout(()=>{const f=$("#modal input");f&&f.focus()},30)}
 let SMALL=null;
-function examEditor(e){const isNew=!e;e=e||{sj:"phys",p:"",d:"2027-05-26"};let pick=e.sj;
+function examEditor(e){const isNew=!e;e=e||{sj:"phys",p:"",d:"2027-05-25"};let pick=e.sj;
  openSmall(isNew?"Add an exam":"Change exam",`<span class="lbl">Subject</span><div class="chips">${SJ.map(s=>`<button class="chip sjchip" aria-pressed="${s.k===e.sj}" data-pl="sm-sj" data-k="${s.k}"><span class="sjdot" style="background:var(--sj-${s.k})"></span>${s.n}</button>`).join("")}</div>
   <span class="lbl">Paper</span><input id="smP" value="${esc(e.p)}" placeholder="Science Paper 1P">
   <span class="lbl">Date</span><input id="smD" value="${e.d?parseISO(e.d).getDate()+" "+MON[parseISO(e.d).getMonth()]+" "+parseISO(e.d).getFullYear():""}" placeholder="26 May">`,
