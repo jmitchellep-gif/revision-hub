@@ -22,6 +22,7 @@
   keep(); FakeGoogle.onWrite = keep;
   FakeGoogle.beforeCall = function () { var s = null; try { s = localStorage.getItem(KEY); } catch (e) {} if (s) FakeGoogle.reload(FakeGoogle.unpack(s)); };
   fetch('script/Index.html').then(function (r) { return r.text(); }).then(function (t) {
+    if (Q.get('as')) { var have = ready_(Q.get('as')); if (Q.has('ready')) { FakeGoogle.as('teacher@example.test'); keepReady(); FakeGoogle.as(Q.get('as')); have = ready_(Q.get('as')); } if (have) t = withWork_(t, have); }     // &ready=1 sends the work with the page, as Google does
     var doc = new DOMParser().parseFromString(t, 'text/html');
     document.title = 'Cosmos hub: made-up class';
     [].slice.call(doc.head.querySelectorAll('style,link')).forEach(function (n) { document.head.appendChild(document.importNode(n, true)); });

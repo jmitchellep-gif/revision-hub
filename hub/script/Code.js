@@ -25,8 +25,17 @@ var TEST_DOMAIN = '@example.test';
 
 function doGet(e) {
   if (timing_(e)) return HtmlService.createHtmlOutputFromFile('TimingPage').setTitle('30 at once');     // Timing.js: does nothing except for the Sheet's owner
-  return HtmlService.createHtmlOutputFromFile('Index').setTitle('Cosmos')
+  // a student whose work is ready gets it with the page, instead of asking for it once the page has opened
+  var html = HtmlService.createHtmlOutputFromFile('Index').getContent(), have = null;
+  try { have = ready_(low_(Session.getActiveUser().getEmail())); } catch (x) { Logger.log('Not ready: ' + x); }
+  if (have) html = withWork_(html, have);
+  return HtmlService.createHtmlOutput(html).setTitle('Cosmos')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+/** Safe inside a script tag: nothing in a name can end it. */
+function withWork_(html, have) {
+  return html.split('/*WORK*/null').join(JSON.stringify(have).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'));
 }
 
 /* ------------------------------------------------------------------ reading the Sheet */
@@ -103,7 +112,7 @@ function examResults_() {
   return out;
 }
 
-function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], profile: {}, set: {}, targets: [], last: 0 }; }
+function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], profile: {}, set: {}, targets: [], last: 0, end: '' }; }
 
 /** Add one log row to what is known about its student. Rows can arrive late from another laptop, so the newest "Done at" wins, not the last row. */
 function apply_(u, r) {
@@ -144,9 +153,12 @@ function readLog_(only, upTo) {
   var seen = {};
   sh.getRange(2, 1, last - 1, LOG_HEAD.length).getValues().forEach(function (r) {
     var email = low_(r[2]), k = email + ' ' + r[1];
-    if (!email || (only && email !== only) || seen[k]) return;
+    if (!email || (only && email !== only)) return;
+    var u = out[email] = out[email] || empty_();
+    u.end = String(r[1]);
+    if (seen[k]) return;
     seen[k] = 1;
-    apply_(out[email] = out[email] || empty_(), r);
+    apply_(u, r);
   });
   return out;
 }
@@ -170,16 +182,22 @@ function who_(viewAs) {
 
 /* ------------------------------------------------------------------ student */
 
-/* A copy of each student's work is kept in Google's cache with the number of log rows it covers. The log only ever grows, so signing in
-   needs just the rows added since: a copy can be old but never wrong. One small set of keys per student, so the cache doesn't fill up. */
-var CACHE_TIME = 21600, CHUNK = 30000;     // characters; Google counts bytes, up to 100 KB each
+/* Reading the Sheet takes seconds; Google's cache takes a fraction of one. So two copies per student are kept there, up to 6 hours:
+     work:<email>   what the log says about them, with the number of log rows it covers. api_save adds each new row to it.
+     me:<email>     who they are, the settings and their teacher-marked exams, trusted for ME_TIME only.
+     last:<email>   the last row saved for them, noted BEFORE the row is written. A copy of the work that doesn't end with it missed something and isn't used.
+   The Sheet is always the truth: a missing or doubtful copy means reading it again. keepReady() makes everyone's copies, run by a timer. */
+var CACHE_TIME = 21600, ME_TIME = 2 * 3600000, CHUNK = 30000;     // characters; Google counts bytes, up to 100 KB each
 
-function cacheGet_(email) {
+function cacheGet_(name) {
   try {
-    var c = CacheService.getScriptCache(), head = String(c.get('log:' + email) || '').split(' '), n = Number(head[1]), s = '';
+    var c = CacheService.getScriptCache(), first = String(c.get(name) || ''), head = first.split(' '), n = Number(head[1]), s = '', keys = [];
+    if (first[0] === '{') return JSON.parse(first);
     if (!n) return null;
-    for (var i = 0; i < n; i++) {
-      var part = c.get('log:' + email + ':' + i);
+    for (var i = 0; i < n; i++) keys.push(name + ':' + i);
+    var got = c.getAll(keys);
+    for (i = 0; i < n; i++) {
+      var part = got[keys[i]];
       if (part == null || part.indexOf(head[0] + ' ') !== 0) return null;      // dropped, or from another copy written at the same moment
       s += part.slice(head[0].length + 1);
     }
@@ -187,17 +205,55 @@ function cacheGet_(email) {
   } catch (e) { return null; }
 }
 
-function cachePut_(email, kept) {
-  try {
-    var c = CacheService.getScriptCache(), s = JSON.stringify(kept), n = Math.ceil(s.length / CHUNK), id = Utilities.getUuid();
-    if (n > 20) return;
-    for (var i = 0; i < n; i++) c.put('log:' + email + ':' + i, id + ' ' + s.slice(i * CHUNK, (i + 1) * CHUNK), CACHE_TIME);
-    c.put('log:' + email, id + ' ' + n, CACHE_TIME);
-  } catch (e) { Logger.log('No copy kept: ' + e); }      // slower next time, nothing lost
+/** The cache entries that hold one copy: one if it fits, or pieces and a list of them (Google keeps about 1,000 entries, so not more than needed). */
+function pieces_(name, value, into) {
+  var s = JSON.stringify(value), n = Math.ceil(s.length / CHUNK), id = Utilities.getUuid();
+  if (n > 20) return into;
+  if (n === 1) { into[name] = s; return into; }
+  for (var i = 0; i < n; i++) into[name + ':' + i] = id + ' ' + s.slice(i * CHUNK, (i + 1) * CHUNK);
+  into[name] = id + ' ' + n;
+  return into;
+}
+
+function cachePut_(name, value) {
+  try { CacheService.getScriptCache().putAll(pieces_(name, value, {}), CACHE_TIME); } catch (e) { Logger.log('No copy kept: ' + e); }      // slower next time, nothing lost
+}
+
+function me_(s, cfg, exams) { return { at: Date.now(), site: cfg.site, student: s, exams: exams || [] }; }
+
+/** The copy of who this is, or null if it is missing or too old. Never for teachers: what they may see is always checked in the Sheet. */
+function meCopy_(email) {
+  var me = email && email !== low_(Session.getEffectiveUser().getEmail()) ? cacheGet_('me:' + email) : null;
+  return me && Date.now() - me.at < ME_TIME ? me : null;
+}
+
+/** Everything a student's page needs, from the copies alone, or null. Reads no part of the Sheet. */
+function ready_(email) {
+  var me = meCopy_(email), kept = me && cacheGet_('work:' + email);
+  if (!kept) return null;
+  var last = CacheService.getScriptCache().get('last:' + email);
+  return last && last !== kept.u.end ? null : start_(me.student, kept.u, me.exams, me.site, false);
+}
+
+/** Make every student's copies. A timer runs this each hour, so the first student of the day doesn't wait for the Sheet either. */
+function keepReady() {
+  var once = CacheService.getScriptCache();
+  if (once.get('ready')) return;      // a timer has no signed-in person to check, so instead: at most once every 5 minutes, and it tells the caller nothing
+  once.put('ready', '1', 300);
+  var cfg = config_(), exams = examResults_(), sh = ss_().getSheetByName(LOG), rows = sh ? sh.getLastRow() : 1;
+  var end = rows > 1 ? String(sh.getRange(rows, 2, 1, 1).getValues()[0][0]) : '', log = readLog_(null, rows), all = {}, n = 0, c = CacheService.getScriptCache();
+  students_(cfg).forEach(function (s) {
+    if (cfg.teachers.indexOf(s.email) >= 0) return;
+    pieces_('me:' + s.email, me_(s, cfg, exams[s.email]), all);
+    pieces_('work:' + s.email, { rows: rows, end: end, u: log[s.email] || empty_() }, all);      // if they save meanwhile, last: no longer matches and the copy isn't used
+    if (++n % 20 === 0) { c.putAll(all, CACHE_TIME); all = {}; }
+  });
+  c.putAll(all, CACHE_TIME);
+  Logger.log('Ready: ' + n + ' students.');
 }
 
 function studentLog_(email) {
-  var sh = ss_().getSheetByName(LOG), last = sh ? sh.getLastRow() : 1, kept = cacheGet_(email), u, had = {};
+  var sh = ss_().getSheetByName(LOG), last = sh ? sh.getLastRow() : 1, kept = cacheGet_('work:' + email), u, had = {};
   // rows deleted or moved by hand: the last row the copy covers is no longer the same one, so read it all again
   if (kept && (kept.rows > last || kept.rows > 1 && String(sh.getRange(kept.rows, 2, 1, 1).getValues()[0][0]) !== kept.end)) kept = null;
   if (kept && kept.rows === last) return kept.u;
@@ -205,21 +261,25 @@ function studentLog_(email) {
     u = kept.u;
     u.results.concat(u.skills).forEach(function (r) { had[r.id] = 1; });
     sh.getRange(kept.rows + 1, 1, last - kept.rows, LOG_HEAD.length).getValues().forEach(function (r) {
-      if (low_(r[2]) !== email || had[r[1]]) return;
+      if (low_(r[2]) !== email) return;
+      u.end = String(r[1]);
+      if (had[r[1]]) return;
       had[r[1]] = 1;
       apply_(u, r);
     });
   } else {
     u = readLog_(email, last)[email] || empty_();
   }
-  cachePut_(email, { rows: last, end: last > 1 ? String(sh.getRange(last, 2, 1, 1).getValues()[0][0]) : '', u: u });
+  cachePut_('work:' + email, { rows: last, end: last > 1 ? String(sh.getRange(last, 2, 1, 1).getValues()[0][0]) : '', u: u });
   return u;
 }
 
 /** Run this after changing CosmosLog by hand, or students keep seeing the old rows for up to 6 hours. */
 function forgetCopies() {
   ownerOnly_();
-  CacheService.getScriptCache().removeAll(students_().map(function (s) { return 'log:' + s.email; }));
+  var gone = [];
+  students_().forEach(function (s) { gone.push('work:' + s.email, 'me:' + s.email, 'last:' + s.email); });
+  CacheService.getScriptCache().removeAll(gone);
   Logger.log('Done. Everyone gets the Sheet\'s rows when they next open Cosmos.');
 }
 
@@ -239,15 +299,22 @@ function link_() { try { return ScriptApp.getService().getUrl() || ''; } catch (
 
 /** Everything the page needs when it opens. */
 function api_start(viewAs) {
+  var have = viewAs ? null : ready_(low_(Session.getActiveUser().getEmail()));
+  if (have) return have;
   var w = who_(viewAs);
-  var out = { teacher: w.teacher, site: w.cfg.site, now: Date.now(), url: link_() };
-  if (!w.student) { out.first = classView_(w, ''); return out; }      // a teacher's first page, without a second call
-  var u = studentLog_(w.student.email);
-  if (w.teacher) out.email = w.student.email;      // so a slow answer never opens under another student
+  if (!w.student) return { teacher: true, site: w.cfg.site, now: Date.now(), url: link_(), first: classView_(w, '') };      // a teacher's first page, without a second call
+  var u = studentLog_(w.student.email), exams = examResults_()[w.student.email] || [], out = start_(w.student, u, exams, w.cfg.site, w.readOnly);
+  if (w.teacher) { out.teacher = true; out.email = w.student.email; }      // email: so a slow answer never opens under another student
+  else cachePut_('me:' + w.student.email, me_(w.student, w.cfg, exams));
+  return out;
+}
+
+function start_(s, u, exams, site, readOnly) {
+  var out = { teacher: false, site: site, now: Date.now(), url: link_() };
   out.student = {
-    key: key_(w.student.email),
-    name: firstName_(w.student.name),
-    cls: w.student.cls, route: w.student.route, exam: w.student.exam, readOnly: w.readOnly,
+    key: key_(s.email),
+    name: firstName_(s.name),
+    cls: s.cls, route: s.route, exam: s.exam, readOnly: readOnly,
     target: u.profile.target || null, extra: !!u.profile.extra, story: u.profile.story !== false
   };
   out.ratings = u.ratings;
@@ -255,7 +322,7 @@ function api_start(viewAs) {
   out.set = u.set;
   out.results = u.results;
   out.skills = u.skills || [];
-  out.exams = examResults_()[w.student.email] || [];
+  out.exams = exams;
   return out;
 }
 
@@ -264,7 +331,8 @@ function api_start(viewAs) {
  * Returns the ids now safely in the Sheet, so the website can stop holding them.
  */
 function api_save(events, viewAs, key) {
-  var w = who_(viewAs);
+  var email = low_(Session.getActiveUser().getEmail()), me = viewAs ? null : meCopy_(email);
+  var w = me ? { student: me.student, readOnly: false } : who_(viewAs);
   if (!w.student) throw new Error('Open a student first.');
   if (key !== key_(w.student.email)) throw new Error('A different person is signed in to Google now. Reload the page.');
   if (w.readOnly) throw new Error('You are looking at a real student, so nothing is saved.');
@@ -278,20 +346,38 @@ function api_save(events, viewAs, key) {
     var lock = LockService.getScriptLock();
     lock.waitLock(25000);
     try {
-      var sh = ss_().getSheetByName(LOG), last = sh.getLastRow(), have = {}, from = Math.max(2, last - LOOK_BACK + 1);
+      var sh = ss_().getSheetByName(LOG), last = sh.getLastRow(), have = {}, from = Math.max(2, last - LOOK_BACK + 1), ids = [];
       // a repeat older than this is still harmless: reading the log skips it
-      if (last > 1) sh.getRange(from, 2, last - from + 1, 2).getValues().forEach(function (r) { have[r[1] + ' ' + r[0]] = 1; });
+      if (last > 1 && from <= last) ids = sh.getRange(from, 2, last - from + 1, 2).getValues();
+      ids.forEach(function (r) { have[r[1] + ' ' + r[0]] = 1; });
       var add = rows.filter(function (r) { var k = r[2] + ' ' + r[1]; if (have[k]) return false; have[k] = 1; return true; });
       if (add.length) {
         room_(sh, last + add.length);
+        noteLast_(w.student.email, add[add.length - 1][1]);      // first, so a copy that misses these rows is never trusted
         sh.getRange(last + 1, 1, add.length, LOG_HEAD.length).setValues(add);
         SpreadsheetApp.flush();
+        addToCopy_(w.student.email, add, last, from, ids);
       }
     } finally {
       lock.releaseLock();
     }
   }
   return { saved: rows.map(function (r) { return r[1]; }), refused: refused };
+}
+
+function noteLast_(email, id) {
+  try { CacheService.getScriptCache().put('last:' + email, id, CACHE_TIME); } catch (e) { Logger.log('Last row not noted: ' + e); }      // saving comes first
+}
+
+/** Add the rows just saved to the student's copy, if it is complete. ids: the log's [event id, email] from row `from` to row `last`, before these rows. */
+function addToCopy_(email, add, last, from, ids) {
+  var kept = cacheGet_('work:' + email), had = {};
+  if (!kept || ids.some(function (r, i) { return from + i > kept.rows && low_(r[1]) === email; })) return;      // it missed a row: not used, and made again at the next sign-in
+  if (kept.rows < from - 1 && kept.rows < last) return;      // too old to tell
+  kept.u.results.concat(kept.u.skills).forEach(function (r) { had[r.id] = 1; });
+  add.forEach(function (r) { if (!had[r[1]]) apply_(kept.u, r); });
+  kept.u.end = kept.end = add[add.length - 1][1]; kept.rows = last + add.length;
+  cachePut_('work:' + email, kept);
 }
 
 /** A new tab has 1,000 rows: add more before they run out. */

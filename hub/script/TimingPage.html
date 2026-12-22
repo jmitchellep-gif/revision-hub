@@ -19,11 +19,11 @@
       google.script.run.withSuccessHandler(function (r) { c.ms = Date.now() - t; c.from = r.from; c.to = r.to; done(c); }).withFailureHandler(function (e) { c.ms = Date.now() - t; c.bad = String(e && e.message || e).slice(0, 120); done(c); }).api_time(kind, who[(off + i) % who.length]);
     })(i);
   }
-  function done(c) { calls.push(c); if (calls.length === 20) share(calls); }
+  function done(c) { calls.push(c); if (calls.length === 30) share(calls); }
   function share(mine) { google.script.run.withSuccessHandler(function (all) { show(all); if (!all || Object.keys(all).length < 3) setTimeout(function () { share(null); }, 4000); }).withFailureHandler(function (e) { say(e.message); }).api_timed(run, tab, mine); }
   function show(all) {
     var l = [], h = ''; Object.keys(all).forEach(function (k) { l = l.concat(all[k]); });
-    [['open', 'Opening Cosmos'], ['save', 'Saving']].forEach(function (k) {
+    [['ready', 'Opening, work ready'], ['open', 'Opening, reading the Sheet'], ['save', 'Saving']].forEach(function (k) {
       var x = l.filter(function (c) { return c.kind === k[0]; }), ok = x.filter(function (c) { return !c.bad; }), ms = ok.map(function (c) { return c.ms; }).sort(function (a, b) { return a - b; }), srv = ok.map(function (c) { return c.to - c.from; }).sort(function (a, b) { return a - b; });
       var most = 0; ok.forEach(function (c) { most = Math.max(most, ok.filter(function (d) { return d.from <= c.from && d.to > c.from; }).length); });
       var why = {}; x.forEach(function (c) { if (c.bad) why[c.bad] = (why[c.bad] || 0) + 1; });
@@ -36,7 +36,7 @@
     say('Tabs finished: ' + Object.keys(all).length + ' of 3');
   }
   google.script.run.withSuccessHandler(function (l) { who = l; if (!l.length) say('No made-up students have done any work yet.'); }).withFailureHandler(function (e) { clearInterval(t); say(e.message); }).api_timeWho();
-  var t = setInterval(function () { var n = Math.ceil((run - Date.now()) / 1000); if (n > 0) say('Starts in ' + n + ' s'); else { clearInterval(t); if (!who.length) return say('Google was too slow to start. Reload all three tabs.'); say('Opening…'); fire('open'); setTimeout(function () { say('Saving…'); fire('save'); }, 45000); } }, 100);
+  var t = setInterval(function () { var n = Math.ceil((run - Date.now()) / 1000); if (n > 0) say('Starts in ' + n + ' s'); else { clearInterval(t); if (!who.length) return say('Google was too slow to start. Reload all three tabs.'); say('Opening…'); fire('ready'); setTimeout(function () { fire('open'); }, 20000); setTimeout(function () { say('Saving…'); fire('save'); }, 50000); } }, 100);
 })();
 </script>
 </body>

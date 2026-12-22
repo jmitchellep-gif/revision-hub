@@ -269,8 +269,10 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     if (e.target.id === 'topic') { TOPIC = Number(e.target.value); teacher(); }
   });
 
+  var WORK = /*WORK*/null;     // filled in by doGet when this student's work is ready
   function start() {
     AGAIN = start; app.innerHTML = ''; frame();
+    if (WORK) { var w = WORK; WORK = null; return openSite(w); }
     call('api_start', [null], function (d) { if (d.student) openSite(d); else { SITE = d.site; START = null; C = d.first; teacher(); } });
   }
   start();

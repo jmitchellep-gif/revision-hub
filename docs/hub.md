@@ -65,11 +65,15 @@ Made-up students only. About 15 minutes. It replaces the December test build at 
 6. Open the link. You should see the teacher view with the made-up class. Click a student, then **Open their website**.
 7. If it says "Cosmos isn't set up for this link", it gives an address ending `script.googleusercontent.com`. Send that address to Claude, who puts it in `SCHOOL` in `hub/start.html`. Only that address can then start the website. (Done for John's link on 22 Dec.)
 
+**Keep students' work ready (John, once)**
+
+8. In Apps Script, click the clock (**Triggers**) on the left, then **Add Trigger**. Choose **keepReady**, **Head**, **Time-driven**, **Hour timer**, **Every hour**, and **Save**. Without it everything still works, but a student's first visit of the day takes about 3 s longer.
+
 **Check it works**
 
-8. As a made-up student, rate one star and answer one question. Look for the new rows at the bottom of the `CosmosLog` tab, then go back to the teacher view.
-9. Real sign-in can't be tested with made-up addresses. Add a second staff account to the Students tab and ask them to open the link. If they also get "isn't set up for this link", send Claude the address they see.
-10. Time 30 made-up students at once: open the script's test link (Deploy → Test deployments) with `?time=1` on the end in three tabs, within 20 seconds, as the Sheet's owner. After about a minute and a half each tab shows the waits (`hub/script/Timing.js`). It needs no new deployment.
+9. As a made-up student, rate one star and answer one question. Look for the new rows at the bottom of the `CosmosLog` tab, then go back to the teacher view.
+10. Real sign-in can't be tested with made-up addresses. Add a second staff account to the Students tab and ask them to open the link. If they also get "isn't set up for this link", send Claude the address they see.
+11. Time 30 made-up students at once: open the script's test link (Deploy → Test deployments) with `?time=1` on the end in three tabs, within 20 seconds, as the Sheet's owner. After about a minute and a half each tab shows the waits (`hub/script/Timing.js`). It needs no new deployment.
 
 If you change or delete rows in `CosmosLog` by hand, run **forgetCopies** (in **Code**) afterwards. Otherwise students keep seeing the old rows for up to 6 hours.
 
@@ -83,6 +87,8 @@ A result may carry `asked`: a list of `[question id, 1 or 0 for right]`, with `#
 
 - Page changes: `live.js` fetches what the next pages need while the student reads, so a suggested page opens in about 0.2 s instead of 0.75 s (150 ms connection). The star chart's glow is blurred once at quarter size: 1.4 s instead of 11.9 s on a machine with no graphics card.
 - Opening the link: the website starts loading while Google looks the student up, and a teacher's first page comes with the first answer, not a second one.
+- Ready work: reading the Sheet takes about 3 s, so each student's work is kept ready in Google's own cache (never on the laptop) and sent inside the page. `keepReady` makes everyone's copies each hour, and every save updates the student's own. A copy that is missing or may have missed a row isn't used; the Sheet is read instead. The rules are at the top of the cache section in `Code.js`.
+- New students, class changes and exam marks reach students within an hour. To send them at once, run **forgetCopies**. The teacher view always reads the Sheet.
 - Google's own time is in the Apps Script tab, under **Executions**.
 
 ## Tried on Google

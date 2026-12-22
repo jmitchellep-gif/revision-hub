@@ -33,7 +33,7 @@
       getSheetByName: function (n) { var s = F.sheet(n); return s ? Sheet(s) : null; },
       insertSheet: function (n) { var s = { name: n, rows: [] }; book.push(s); return Sheet(s); } }; } };
     g.Session = { getActiveUser: function () { return { getEmail: function () { return me; } }; }, getEffectiveUser: function () { return { getEmail: function () { return owner; } }; } };
-    g.CacheService = { getScriptCache: function () { return { get: function (k) { return k in cache ? cache[k] : null; }, put: function (k, v) { if (String(v).length > 100000) throw new Error('Argument too large: value'); cache[k] = String(v); }, removeAll: function (a) { a.forEach(function (k) { delete cache[k]; }); } }; } };
+    g.CacheService = { getScriptCache: function () { return { get: function (k) { return k in cache ? cache[k] : null; }, put: function (k, v) { if (String(v).length > 100000) throw new Error('Argument too large: value'); cache[k] = String(v); }, getAll: function (l) { var o = {}; l.forEach(function (k) { if (k in cache) o[k] = cache[k]; }); return o; }, putAll: function (o) { var t = this; Object.keys(o).forEach(function (k) { t.put(k, o[k]); }); }, removeAll: function (a) { a.forEach(function (k) { delete cache[k]; }); } }; } };
     g.LockService = { getScriptLock: function () { return { waitLock: function () {}, releaseLock: function () {} }; } };
     g.Utilities = { getUuid: function () { return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return Math.floor(Math.random() * 16).toString(16); }); }, DigestAlgorithm: { SHA_256: 1 },
       computeDigest: function (a, s) { var h1 = 5381, h2 = 52711, i; for (i = 0; i < s.length; i++) { h1 = h1 * 33 ^ s.charCodeAt(i); h2 = h2 * 31 ^ s.charCodeAt(i); } return (h1 >>> 0).toString(36) + 'x' + (h2 >>> 0).toString(36) + 'xxxxxxxxxxxxxxxx'; },
@@ -43,7 +43,7 @@
     g.PropertiesService = { getScriptProperties: function () { return { getProperty: function () { return 'made-up secret'; }, setProperty: function () {} }; } };
     g.ScriptApp = { getService: function () { return { getUrl: function () { return g.location ? g.location.href : ''; } }; } };
     g.Logger = { log: function (m) { F.logged = m; } };
-    g.HtmlService = {};
+    g.HtmlService = { createHtmlOutputFromFile: function (n) { return { getContent: function () { return F.files ? F.files[n] : ''; } }; }, createHtmlOutput: function (h) { var o = { html: h, setTitle: function () { return o; }, addMetaTag: function () { return o; } }; return o; } };
     // google.script.run: values are copied through JSON, as Google does
     function runner(ok, bad) { return new Proxy({}, { get: function (_, k) {
       if (k === 'withSuccessHandler') return function (f) { return runner(f, bad); };

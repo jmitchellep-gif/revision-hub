@@ -140,19 +140,38 @@ test('an old event sent again after many rows is not doubled, and a cache that f
   F.as(A); const x = { id: id(), t: Date.now(), type: 'result', star: 'S1', kind: 'Star check', got: 6, of: 10, auto: true }, n = () => J(g.api_start(null)).results.filter(r => r.id === x.id).length;
   save([x], null); assert.equal(n(), 1); g.LOOK_BACK = 0; save([x], null); g.LOOK_BACK = 3000; assert.equal(n(), 1); F.dropCache(); assert.equal(n(), 1);
   const real = g.CacheService, y = { ...x, id: id() }; g.CacheService = { getScriptCache() { throw new Error('Service error'); } };
-  assert.equal(save([y], null).saved.length, 1); g.CacheService = real; assert.ok(J(g.api_start(null)).results.some(r => r.id === y.id));
+  assert.equal(save([y], null).saved.length, 1); g.CacheService = real;
+  assert.ok(F.sheet('CosmosLog').rows.some(r => r[1] === y.id)); save([{ ...x, id: id() }], null); assert.ok(J(g.api_start(null)).results.some(r => r.id === y.id));      // a copy that missed it is not used after the next save
 });
 test('rows changed by hand in the log reach the student', () => {
   F.as(A); const ev = () => ({ id: id(), t: Date.now(), type: 'result', star: 'S2', kind: 'Star check', got: 6, of: 10, auto: true }), x = ev(), y = ev(), got = i => J(g.api_start(null)).results.filter(r => r.id === i.id).map(r => r.got);
-  save([x], null); assert.deepEqual(got(x), [6]); const L = F.sheet('CosmosLog').rows; L.pop(); save([y], null); assert.deepEqual([got(x), got(y)], [[], [6]]);
+  save([x], null); assert.deepEqual(got(x), [6]); const L = F.sheet('CosmosLog').rows; L.pop(); F.as('teacher@example.test'); g.forgetCopies(); F.as(A); save([y], null); assert.deepEqual([got(x), got(y)], [[], [6]]);
   L[L.length - 1][8] = 9; F.as('teacher@example.test'); g.forgetCopies(); F.as(A); assert.deepEqual(got(y), [9]); assert.throws(() => g.forgetCopies(), /owner/);
 });
 test('exam questions are one mark, with the share the website marked', () => {
   const x = (kind, got, of, auto) => ({ kind, got, of, auto }), m = J(g.marks_([x('Star check', 8, 10, true), x('Exam question', 2, 4, true), x('Exam question', 6, 6, false)]));
   assert.deepEqual(m.map(r => [r.pct, r.auto]), [[80, null], [80, 40]]);
 });
+test('ready work: right student only, never a teacher, never out of date, and safe inside the page', () => {
+  const T = 'teacher@example.test', strip = d => { d = J(d); delete d.now; return d; }, slow = e => { F.dropCache(); F.as(e); return strip(g.api_start(null)); };
+  const wantA = slow(A), wantB = slow(B); F.dropCache(); F.as(T); g.keepReady();
+  const real = g.SpreadsheetApp; g.SpreadsheetApp = { getActiveSpreadsheet() { throw new Error('read the Sheet'); } };
+  F.as(A); assert.deepEqual(strip(g.api_start(null)), wantA); F.as(B); assert.deepEqual(strip(g.api_start(null)), wantB); g.SpreadsheetApp = real;
+  assert.equal(g.ready_(T), null); assert.equal(g.ready_(''), null); assert.equal(g.ready_('nobody@example.test'), null);
+  F.as(T); assert.ok(J(g.api_start(null)).first); F.as('nobody@example.test'); assert.throws(() => g.api_start(null), /not on the Cosmos list/);
+  // a copy made from an older look at the log, written after a save: not used
+  F.as(A); const old = J(g.cacheGet_('work:' + A)), x = { id: id(), t: Date.now(), type: 'result', star: 'S1', kind: 'Star check', got: 9, of: 10, auto: true };
+  save([x], null); assert.ok(J(g.ready_(A)).results.some(r => r.id === x.id)); g.cachePut_('work:' + A, old); assert.equal(g.ready_(A), null); assert.ok(J(g.api_start(null)).results.some(r => r.id === x.id));
+  // a long history goes in pieces
+  const big = { a: 'é'.repeat(70000) }; g.cachePut_('big', big); assert.deepEqual(J(g.cacheGet_('big')), big);
+  F.files = { Index: 'var WORK = /*WORK*/null;' }; const m = J(g.cacheGet_('me:' + A)); m.student.name = '</script><b>x $& \u2028'; g.cachePut_('me:' + A, m);
+  const h = g.doGet({ parameter: {} }).html; assert.ok(!h.includes('</script>') && !h.includes('\u2028')); assert.equal(JSON.parse(h.slice(11, -1)).student.name, '</script><b>x');
+  F.as(T); assert.equal(g.doGet({ parameter: {} }).html, F.files.Index); g.forgetCopies(); F.as(A); assert.equal(g.doGet({ parameter: {} }).html, F.files.Index);
+  g.keepReady(); assert.equal(g.ready_(A), null);      // at most once every 5 minutes
+  F.dropCache(); g.keepReady(); assert.ok(g.ready_(A));
+});
 test('saving does not fill the cache', () => {
-  F.as(A); g.api_start(null); const n = F.cacheSize(); for (let i = 0; i < 20; i++) { save([{ id: id(), t: Date.now(), type: 'rating', pts: ['P1.13'], level: 1 + i % 5 }], null); }
+  F.as(A); g.api_start(null); save([{ id: id(), t: Date.now(), type: 'rating', pts: ['P1.13'], level: 1 }], null); const n = F.cacheSize(); for (let i = 0; i < 20; i++) { save([{ id: id(), t: Date.now(), type: 'rating', pts: ['P1.13'], level: 1 + i % 5 }], null); }
   assert.equal(F.cacheSize(), n);
 });
 test('a repeat is spotted per student, not across students', () => {
