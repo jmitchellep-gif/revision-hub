@@ -328,7 +328,13 @@ input,select,textarea,button{font:inherit}
  .qsplit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,1fr);gap:16px;align-items:start}
  .qsplit>.qside,.qsplit>.aside{max-height:calc(100vh - var(--qtop, 220px) - 16px);overflow-y:auto;overscroll-behavior:contain}
  .aside .mhead h2{font-size:1.15rem}
- .aside .marking .mfoot{position:sticky;bottom:-20px;margin:0 -22px -20px;padding:12px 22px 16px;background:var(--panel-solid);border-top:1px solid var(--edge);border-radius:0 0 var(--r) var(--r);z-index:1}
+ .aside .marking .mfoot{position:sticky;bottom:0;margin:0 -22px -20px;padding:12px 22px 16px;background:var(--panel-solid);border-top:1px solid var(--edge);border-radius:0 0 var(--r) var(--r);z-index:1}
+ .aside .ans.locked{max-height:132px;overflow-y:auto}
+ .qsplit.solo{grid-template-columns:minmax(0,760px)}
+ .wrap.fit{padding-bottom:0}
+ /* the star list scrolls on its own, so the page itself never needs to */
+ .wrap>nav{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 88px);overflow-y:auto;overscroll-behavior:contain}
  .aside{margin-top:0}
  .aside .after{flex-wrap:wrap}
 }
+.fscore{margin:0;font-size:var(--fs-body,1rem);color:var(--ink)}.fscore b{font:800 1.6rem/1 var(--font-head)}

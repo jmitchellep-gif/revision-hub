@@ -258,38 +258,43 @@ function renderPart(s, pid){
   var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1];
   var h = '<div class="headrow"><div class="grow">' + '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>' +
     '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + esc(p.spec) + ' · ' + esc(cap(p.cmd || p.type)) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
-  // laptops: the question on the left, scrolling in its own column if it's long; the answer, marking and next
-  // steps on the right, so the answer box and its button are always in view (John, 22 Dec: no scrolling to answer)
-  h += '<div class="qsplit"><section class="box qbox qside">' + askHTML(p) + '</section><div class="aside">';
-  h += '<section class="box qbox abox">' + answerHTML(p, st, st.committed);
-  if (!st.committed) h += '<div class="acts"><button class="btn main" data-commit' + (mcq && !st.pick ? " disabled" : "") + '>' + (mcq ? "Check" : onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' + (mcq || onPaper(p) ? '' : '<span class="small">You can\'t change your answer after this.</span>') + '</div>';
-  h += '</section>';
+  // laptops: the set-up (stem, pictures, earlier parts) on the left, scrolling in its own column if it's long; the
+  // question being asked, the answer box and its button on the right, always in view (John, 22 Dec: no scrolling
+  // to answer). Once finished, the result and Next question come to the top of the right column.
+  var ctx = contextHTML(p), fin = st.committed && (mcq || st.done || st.auto);
+  var abox = '<section class="box qbox abox"><div class="qtext" data-check="question">' + para(p.ans ? p.text.replace(/\n+[^\n]*=\s*_{2,}[^\n]*$/, "") : p.text) + '</div>' + answerHTML(p, st, st.committed);
+  if (!st.committed) abox += '<div class="acts"><button class="btn main" data-commit' + (mcq && !st.pick ? " disabled" : "") + '>' + (mcq ? "Check" : onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' + (mcq || onPaper(p) ? '' : '<span class="small">You can\'t change your answer after this.</span>') + '</div>';
+  abox += '</section>';
+  var top = "", rest = "";
   if (st.committed && mcq){
     var ok = st.pick === p.key;
-    h += '<section class="box result ' + (ok ? "ok" : "no") + '"><h2>' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time: the answer is " + esc(p.key)) + '</h2>' + examinerHTML(p) + '</section>';
+    top += '<section class="box result ' + (ok ? "ok" : "no") + '"><h2>' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time: the answer is " + esc(p.key)) + '</h2>' + examinerHTML(p) + '</section>';
   }
-  if (st.committed && st.auto){
-    h += '<section class="box result ok"><h2>' + ic("tick") + 'Right: full marks</h2>' + examinerHTML(p) + '</section>';
-    h += '<section class="box marking">' + markingHTML(p, st) + '</section>';
-  }
-  else if (st.committed && !mcq){
-    h += '<section class="box marking">' + markingHTML(p, st) + '</section>';
-    if (st.done){
-      h += '<section class="box">' + examinerHTML(p) + '<h2 class="fixh">' + ic("fix") + 'Fix it</h2><p>Rewrite your answer using the points you missed. This doesn\'t change your mark.</p>' +
+  if (st.committed && st.auto) top += '<section class="box result ok"><h2>' + ic("tick") + 'Right: full marks</h2>' + examinerHTML(p) + '</section>';
+  if (fin && !mcq) top += '<p class="fscore"><b>' + marksFor(p, st.ticks) + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</p>';
+  if (fin) top += progressHTML(s, st) + '<div class="after">' + (nx ? '<a class="btn main" href="#' + s.id + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : '') + '<a class="btn" href="#' + s.id + '">Back to ' + esc(s.name) + '</a></div>';
+  if (st.committed && !mcq){
+    if (st.done && !st.auto) top += '<section class="box">' + examinerHTML(p) + '<h2 class="fixh">' + ic("fix") + 'Fix it</h2><p>Rewrite your answer using the points you missed. This doesn\'t change your mark.</p>' +
         '<textarea class="ans" data-fix rows="4" aria-label="Your improved answer">' + esc(st.fix) + '</textarea>' +
         '<div class="acts"><button class="btn" data-savefix>Save</button><span class="small" id="fixsaved">' + (st.fixSaved ? "Saved." : "") + '</span></div></section>';
-    }
+    rest += '<section class="box marking">' + markingHTML(p, st) + '</section>';
   }
-  if (st.committed && (mcq || st.done || st.auto)) h += progressHTML(s, st) + '<div class="after">' + (nx ? '<a class="btn main" href="#' + s.id + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : '') + '<a class="btn" href="#' + s.id + '">Back to ' + esc(s.name) + '</a></div>';
+  h += '<div class="qsplit' + (ctx ? '' : ' solo') + '">' + (ctx ? '<section class="box qbox qside">' + ctx + '</section>' : '') +
+    '<div class="aside">' + top + abox + rest;
   h += '</div></div>';
+  // keep each column where the student had scrolled it (ticking re-draws the page); a finished part opens at the top
+  var keep = PART_KEY === pid + (fin ? ":fin" : "") ? [".qside", ".aside"].map(function(k){ var e = $(k); return e ? e.scrollTop : 0; }) : [0, 0];
+  PART_KEY = pid + (fin ? ":fin" : "");
   $("#main").innerHTML = h;
   fitSplit();
+  [".qside", ".aside"].forEach(function(k, j){ var e = $(k); if (e) e.scrollTop = keep[j]; });
   var ta = $("[data-ans]"); if (ta) ta.addEventListener("input", function(){ st.ans = ta.value; });
   var fi = $("[data-fin]"); if (fi) fi.addEventListener("input", function(){ st.fin = fi.value; });
   var fx = $("[data-fix]"); if (fx) fx.addEventListener("input", function(){ st.fix = fx.value; st.fixSaved = false; });
 }
+var PART_KEY = "";
 // the two columns fill the window below the title, so nothing on the page itself needs scrolling
-function fitSplit(){ var q = $(".qsplit"); if (q) q.style.setProperty("--qtop", Math.max(0, q.getBoundingClientRect().top + window.scrollY) + "px"); }
+function fitSplit(){ var q = $(".qsplit"), w = $(".wrap"); if (w) w.classList.toggle("fit", !!q); if (q) q.style.setProperty("--qtop", Math.max(0, q.getBoundingClientRect().top + window.scrollY) + "px"); }
 window.addEventListener("resize", fitSplit);
 // save an exam result and note the star's stage before and after, so the result can show what changed
 function saveExam(s, st, r){
