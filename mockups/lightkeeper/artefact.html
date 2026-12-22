@@ -32,7 +32,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.5 var(--fon
 .label .in.more::after{content:"";position:sticky;bottom:-30px;display:block;height:48px;margin:-48px -26px -30px;background:linear-gradient(180deg,transparent,var(--panel-solid));pointer-events:none}
 [hidden]{display:none!important}
 .no{display:inline-block;font:800 var(--fs-cap) var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--acc-gold);border:1px solid var(--acc-gold);border-radius:99px;padding:3px 11px}
-.no.arm{color:var(--arm);border-color:var(--arm);margin-left:6px}
+.no.arm{color:var(--arm);border-color:var(--arm)}
+.nos{display:flex;flex-wrap:wrap;gap:6px}
 h1{font:800 30px/1.15 var(--font-head);margin:14px 0 4px}
 .made{font:600 var(--fs-small)/1.4 var(--font-body);color:var(--mut);margin:0}
 .art{font:600 var(--fs-cap) var(--font-body);color:var(--dim);margin:4px 0 0}
@@ -48,7 +49,9 @@ h2{font:800 17px var(--font-head);margin:22px 0 6px}
 .acalc h2{margin:0 0 10px}
 .acalc table{border-collapse:collapse;font:600 var(--fs-small)/1.6 var(--font-body)}
 .acalc td{padding:0;white-space:nowrap}
-.acalc td.k{color:var(--mut);padding-right:10px;text-align:right}
+.acalc td.k{color:var(--mut);padding-right:10px;text-align:right;white-space:normal;vertical-align:top}
+.acalc td.e,.acalc td:last-child{vertical-align:top}
+@media (max-width:520px){.acalc{padding:12px 10px}.acalc td.k{padding-right:4px}.acalc td.e{padding:0 5px}}
 .acalc td.e{padding:0 8px;color:var(--mut)}
 .acalc p{margin:10px 0 0;font:700 var(--fs-small)/1.4 var(--font-body)}
 .src{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--edge);font:600 var(--fs-cap)/1.45 var(--font-body);color:var(--dim)}
@@ -106,7 +109,7 @@ const img=document.getElementById("img");img.src=`img/artefacts/${a.id}.png`;
 const page=document.getElementById("page");if(!got)page.classList.add("locked");
 
 const h=[];
-h.push(`<span class="no">Artefact ${a.t} of 8</span><span class="no arm">${esc(SHORT[a.t-1])}</span>`);
+h.push(`<div class="nos"><span class="no">Artefact ${a.t} of 8</span><span class="no arm">${esc(SHORT[a.t-1])}</span></div>`);
 h.push(`<h1>${got?esc(a.name):"Artefact "+a.t}</h1>`);
 if(got){
  if(a.made)h.push(`<p class="made">${esc(a.made)}</p>`);
