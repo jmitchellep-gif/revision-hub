@@ -166,6 +166,8 @@ def why_not(p, blocks, parts):
     """None if the part can be served now, else the reason it can't."""
     if p["id"] in HELD:
         return "held back by hand"
+    if reachable(split_points(p["ms"])) < int(p["marks"]):
+        return "full marks can't be ticked"
     if pictures(p, blocks, parts):
         return "figure"
     if earlier(p, parts) and not all(q["id"] in EARLIER.get(p["id"], {}) for q in earlier(p, parts)):
@@ -191,10 +193,22 @@ BLANK = re.compile(r"^[ \t]*(?:_{2,}|=[ \t]*_{2,}|\[answer lines\]|\d[ \t]+_{2,}
 ANSLINE = re.compile(r"^[^\n]{0,80}=[ \t]*_{2,}[^\n]*$", re.M)
 
 
+def reflow(t):
+    """A few bank texts (June 2025 Paper 1P) lost their line breaks: put each sentence of the question, the
+    instruction and the answer line back on lines of their own."""
+    out = []
+    for para in t.split("\n\n"):
+        if "\n" not in para and len(para) > 80 and not para.lstrip().startswith(("|", "[[")):
+            para = re.sub(r"\s+([^.?\n]{1,60}=\s*_{2,}[^\n]*)$", r"\n\1", para)
+            para = re.sub(r"(?<=[a-z0-9)%°][.?])\s+(?=[A-Z\[])", "\n\n", para)
+        out.append(para)
+    return "\n\n".join(out)
+
+
 def unblank(t, answer_lines=False):
     """Drop the paper's empty answer lines ("____", "= ____", "1 ____", "[answer lines]"); with answer_lines,
     also lines such as "mean force = ____ N" (for earlier parts, whose answer lines are never filled in here)."""
-    t = BLANK.sub("", t)
+    t = BLANK.sub("", reflow(t))
     # a bank note for a heading over several columns ("(The Test 1 to Test 3 columns are headed '...'.)") goes
     # back into the table as a grouped heading, which the page draws over those columns
     m = re.search(r"\n*\(The (.+?) to .+? columns are headed '([^']+)'\.\)", t)
@@ -203,6 +217,30 @@ def unblank(t, answer_lines=False):
     if answer_lines:
         t = ANSLINE.sub("", t)
     return re.sub(r"\n{3,}", "\n\n", t).strip()
+
+
+PT = re.compile(r"\((\d)\)\s*$")
+
+
+def split_points(ms):
+    """Scheme lines as tickable points: a line holding several "(1)" points is split into one line per point, and
+    an "any two from:" lead-in goes on its own line (a note, never ticked)."""
+    out = []
+    for m in ms:
+        m = re.sub(r"^\s*((?:any|max(?:imum)?)\b[^:]{0,30}?from:?)\s*(?=\S.*\(\d\)\s*$)", r"\1\n", m, flags=re.I)
+        for line in m.split("\n"):
+            if len(re.findall(r"\(\d\)", line)) > 1:
+                out += [x.strip(" ;|,") for x in re.split(r"(?<=\(\d\))\s*[;|,]?\s*(?=\S)", line) if x.strip(" ;|,")]
+            else:
+                # "... (1) (mark independently)" / "... (1); ignore units": the mark goes last, where the page looks for it
+                out.append(re.sub(r"\s*\((\d)\)\s*((?:\([^()]*\)|[;,]\s*[^()]*?)\s*)$", r" \2 (\1)", line).replace("  ", " ").replace(" ;", ";").replace(" ,", ","))
+    return out
+
+
+def reachable(ms):
+    """The most marks ticking every point can give (lines without "(n)" are notes, unless no line has one)."""
+    pts = [int(PT.search(m).group(1)) for m in ms if PT.search(m)]
+    return sum(pts) if pts else len(ms)
 
 
 def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
@@ -238,9 +276,10 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
         # earlier parts this one uses: their question (answer line dropped when the answer is shown) and the scheme's answer
         "prev": [{"label": q["label"], "text": unblank(clean(q["text"], q), True),
                   "ans": EARLIER[p["id"]][q["id"]]} for q in prev],
-        "ms": p["ms"], "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
+        "ms": split_points(p["ms"]), "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
         "po": bool(STAR_BY_ID[star].get("route")),   # Physics-only star: 4PH1 route only
-        "kw": None if kw is None or (p["id"] not in kw and p["tags"].get("question_type") != "calculation") else ([[] for _ in p["ms"]] if p["tags"].get("question_type") == "calculation"
+        # key words are written per line of the scheme as printed: a part whose lines were split keeps none
+        "kw": [[] for _ in split_points(p["ms"])] if kw is not None and p["id"] in kw and split_points(p["ms"]) != p["ms"] else None if kw is None or (p["id"] not in kw and p["tags"].get("question_type") != "calculation") else ([[] for _ in p["ms"]] if p["tags"].get("question_type") == "calculation"
                                        else [[k.split(" / ") for k in kw.get(p["id"], {}).get(str(i), [])] for i in range(len(p["ms"]))]),
         "ans": (ans or {}).get(p["id"]),
         "er": {"comment": er.get("comment", ""), "band": er.get("band", ""), "errors": [e["text"] for e in er.get("errors", [])]},
@@ -285,7 +324,7 @@ def main(topics):
         if TOPICS[s["t"]] in topics:
             out[s["t"]].append(rec)
 
-    cols = ["released", "ready now", "figure", "uses an earlier answer", "uses the student's own drawing", "held back by hand", "paper 1P", "paper 2P", "multiple choice", "calculation", "tag unsure", "marks"]
+    cols = ["released", "ready now", "figure", "uses an earlier answer", "uses the student's own drawing", "held back by hand", "full marks can't be ticked", "paper 1P", "paper 2P", "multiple choice", "calculation", "tag unsure", "marks"]
     with open(P("data/exam/parts-per-star.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["topic", "star", "star name"] + cols)

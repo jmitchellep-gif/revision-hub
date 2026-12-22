@@ -27,6 +27,7 @@ function delatex(t){
   t = t.replace(/\^\{?\\circ\}?/g, "°").replace(/\^°/g, "°");
   t = t.replace(/\\boxed\{\\phantom\{[^}]*\}\}/g, "□").replace(/\\(?:mathrm|text)\{([^}]*)\}/g, "$1").replace(/\\(?:mathrm|text)(?=[A-Z])/g, "");
   t = t.replace(/\\d?frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g, function(_, a, b){ return (/\s/.test(a) ? "(" + a + ")" : a) + " / " + (/\s/.test(b) ? "(" + b + ")" : b); });
+  t = t.replace(/\\sqrt\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g, function(_, a){ return /^[\w.]+$/.test(a) ? "√" + a : "√(" + a + ")"; }).replace(/\\sqrt\s*([\w.]+)/g, "√$1");
   t = t.replace(/\\([A-Za-z]+)/g, function(m, w){ return SYM[w] || m; });
   t = t.replace(/\\[,;: ]/g, " ").replace(/\{\}/g, "");
   // nuclide: ^{A}_{Z}X, also ^{A}_Z X, blanks to fill (……, □) and a symbol written just after
