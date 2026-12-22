@@ -12,8 +12,8 @@ window.COSMOS_LAB = (function(){
   function key(topic){ return topic === "radioactivity" ? "lk-rad-results" : "lk-" + topic + "-results"; }   // same names as topic-views.js
   function fresh(prefix){
     try {
-      var now = localStorage.getItem("lk-student"), was = localStorage.getItem(prefix + "student");
-      if (!now || now === was) return;
+      var now = localStorage.getItem("lk-student") || "none", was = localStorage.getItem(prefix + "student");   // none = the site's own sample student
+      if (now === was) return;
       if (was) Object.keys(localStorage).forEach(function(k){ if (k.indexOf(prefix) === 0 && k !== prefix + "sound") localStorage.removeItem(k); });
       localStorage.setItem(prefix + "student", now);
     } catch (e) {}

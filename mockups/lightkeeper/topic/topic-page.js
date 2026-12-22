@@ -18,7 +18,7 @@ S.forEach(function(s){   // fill in counts the topic's stars file doesn't give
   if (s.spot == null) s.spot = chk.filter(function(i){ return i.type === "spot"; }).length;
   if (s.practice == null) s.practice = its.filter(function(i){ return (i.use || []).indexOf("practice") >= 0; }).length;
   if (!s.exam) s.exam = EXI[s.id] || {parts: 0, marks: 0, papers: 0};
-  if (!s.lab) s.lab = [];
+  if (!s.lab) s.lab = (PAGE.lab && PAGE.lab.stars && PAGE.lab.stars[s.id]) || [];   // from sims/lab-map.js
 });
 function hasLearn(s){ return s.pts.some(function(p){ return LEARN0[p.id]; }); }
 function hasLab(s){ return !!(PAGE.lab && s.lab.length); }

@@ -1,0 +1,33 @@
+/* Which lab section covers which star, for the topic pages (window.COSMOS_LAB_MAP). Loaded before topic-page.js.
+   {topic slug: {file, name, stars: {star: [{sim, name, does, also}]}}}; sim = the section's id inside the lab.
+   A star left out here shows "Under construction" for its lab. Radioactivity keeps its own list in topic/radioactivity-stars.js. */
+window.COSMOS_LAB_MAP = (function(){
+  var L = {
+    motion: "Motion graphs", push: "Resultant force", lift: "Lift-off", air: "Air resistance", fma: "F = ma", fall: "Coming home",
+    orbit: "Orbit", stop: "Stopping distances", spring: "Springs", mom: "Momentum", moments: "Moments"};
+  function s(sim, does, also){ return {sim: sim, name: L[sim], does: does, also: also || ""}; }
+  return {
+    forces: {file: "forces-lab.html", name: "Forces Lab", stars: {
+      S1: [s("push", "Push a crate from both sides and see how direction changes the resultant force.")],
+      S2: [s("motion", "Time a car between two light gates and work out its average speed.")],
+      S3: [s("motion", "Change the starting speed and acceleration and watch the distance–time graph draw itself.")],
+      S4: [s("motion", "Set a starting speed and an acceleration, then check the final speed.")],
+      S5: [s("motion", "Read acceleration from the gradient and distance from the area of a velocity–time graph.")],
+      S6: [s("push", "Compare friction on ice, wood and carpet."), s("air", "Change the speed, shape and air and see the air resistance change.")],
+      S7: [s("push", "Balance the forces on a crate, then unbalance them."), s("lift", "Set a rocket's thrust against its weight.")],
+      S8: [s("fma", "Change the force and the mass and measure the acceleration."), s("lift", "See the acceleration grow as the fuel burns.")],
+      S9: [s("fma", "Hang the same crate on different worlds and compare its weight.")],
+      S10: [s("fall", "Fall with and without a parachute and find the terminal velocity.")],
+      S11: [s("stop", "Change the speed, road and driver and compare thinking and braking distance.")],
+      S12: [s("spring", "Load a spring, a rubber band and a copper wire and plot force against extension.")],
+      S66: [s("mom", "Collide two gliders and compare the total momentum before and after.")],
+      S67: [s("mom", "Crash a car with and without a crumple zone and compare the forces.")],
+      S68: [s("mom", "See the pair of forces when two objects push apart.")],
+      S69: [s("moments", "Balance a beam, then move a load along a bridge.")]
+    }},
+    astrophysics: {file: "forces-lab.html", name: "Forces Lab", stars: {
+      S62: [s("orbit", "See how gravity keeps a spacecraft in orbit, and switch it off.")],
+      S63: [s("orbit", "Compare speed, height and time for one orbit.")]
+    }}
+  };
+})();

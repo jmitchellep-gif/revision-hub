@@ -85,3 +85,171 @@ Gemini's full size is 1344 × 756, so every full-screen image also needs the Cha
 | `moments/shutters-1..3.jpg` | Shutters moment (`moment.html?m=shutters`), before the Pale Blue Dot | Deck camera: closed, half open with a thin line of starlight, fully open on black | 16:9, 3840 × 2160 | Yes, 5 |
 
 Kept as they are (no new art planned): `moments/pale-blue-dot.jpg` (NASA/JPL Voyager 1 photo); the colour galaxy `plate-lit-4k.jpg` / `plate-dark-4k.jpg` (`map.html`, already 4K); the star chart (`chart.html`), which is drawn in code; the 18 discovery-card images `disc/*.png` and 8 artefacts `artefacts/*.png` on Home (those belong to the story and rewards strand; `curie-notebook.png` repaint is prompt 7b).
+
+## Forces Lab (`mockups/lightkeeper/sims/forces-lab.html`, strand 7, 22 Dec 2026)
+
+List only: nothing is being made. John's lab already numbers its missing pictures (F44, F45 …); the same numbers are used here. The arrows, graphs, scales and labels stay drawn in code, so **no arrows, numbers or words in any image** unless listed.
+
+### Objects and scenes in the simulations
+
+Objects: alone on a transparent background, side-on, lit evenly, in one shared style. Sizes are twice the largest drawn size.
+
+| Number | Where it appears | What it is now | What it must show, and what the physics needs | Size |
+| --- | --- | --- | --- | --- |
+| F44 | Lift-off, Air resistance, the hover and launch games, Check questions | Dashed outline | Starship on its Super Heavy booster, whole, upright, no flame (the flame is separate). True proportions: 123 m tall, 9 m wide | 160 × 2,190 |
+| F45 | Air resistance, Coming home | Dashed outline | Dragon capsule, blunt heat shield at the bottom (it falls base first), no trunk | 400 × 400 |
+| F46 | Air resistance, Coming home | Dashed outline | Two small drogue parachutes, open, lines meeting at the bottom | 600 × 700 |
+| F47 | Air resistance, Coming home | Dashed outline | Four big main parachutes, open, orange and white; clearly much more area than F46 | 1,200 × 900 |
+| F48 | Orbit | Plain blue disc | The Earth as a round disc from space, edge exactly circular and centred (the orbit is drawn round it), no atmosphere glow outside the edge | 1,200 × 1,200 |
+| F50 | Motion graphs (booster catch), Momentum (separation), catch game | Dashed outline | Super Heavy booster alone, upright, grid fins at the top, 71 m by 9 m, no flame | 160 × 1,260 |
+| F51 | Momentum (docking) | Dashed box | International Space Station, docking port facing left at mid height | 1,400 × 700 |
+| F52 | F = ma, Orbit, Momentum (docking) | Dashed outline | Dragon with its trunk, side-on, nose to the right, nose cone open | 700 × 360 |
+| F53 | Momentum (separation) | Dashed outline | Starship upper stage alone, lying nose right, 52 m by 9 m (same scale as F50) | 1,260 × 220 |
+| no number | Lift-off, Motion graphs (booster catch), catch game | Lattice drawn in code | Launch tower with two catch arms, taller than F44 (about 146 m), arms at the height the booster is caught | 500 × 2,600 |
+| no number | Lift-off | Sunset, sea and pad drawn in code | Launch site on a flat coast at dusk, wide, empty pad on the right, horizon low and level; plain sky above so the numbers stay readable | 2,560 × 1,440 |
+| no number | Coming home | Clouds drawn in code | Two skies: high (dark blue, thin cloud) and low (clouds, sea at the bottom) that join top to bottom | 2,560 × 2,880 |
+| no number | Motion graphs, Stopping distances, Resultant force questions, Momentum | Blue car drawn in code | One modern car side-on, facing right; wheels as separate pictures so they can turn. The crash also needs a version with the front crumpled and the passenger space unharmed | 800 × 300 |
+| no number | Motion graphs | Hills and track drawn in code | Running track side-on with distant hills, wide, repeating left to right; no distance marks | 3,840 × 900 |
+| no number | Stopping distances | Flat colour | Three straight roads side-on, same view: dry, wet (shine, puddles), icy (frost). No skid marks | 3,840 × 500 each |
+| no number | Resultant force, F = ma | Crate drawn in code | Wooden crate, square, front-on, blank plate for the mass | 600 × 600 |
+| no number | Resultant force | Colour strips | Four floor surfaces that repeat: ice, wood, carpet, smooth air table. They must look clearly more or less slippery | 1,200 × 300 each |
+| no number | F = ma (weight) | Coloured backgrounds | Ground and sky for the Earth, the Moon, Mars and Jupiter. The Moon has a black sky; Jupiter has no solid ground, so cloud tops only | 2,560 × 1,440 each |
+| no number | F = ma (weight) | Drawn in code | Newtonmeter with a blank scale and hook (the pointer and numbers stay in code) | 300 × 900 |
+| no number | Coming home, Check questions | Stick figure | Skydiver in two poses: spread out flat, and head down; plus an open parachute. Same person, same scale | 800 × 800 each |
+| no number | Springs | Drawn in code | Clamp stand, mass hanger and 100 g slotted masses. The spring, rubber band, wire and ruler stay in code because they stretch and are measured | 600 × 1,600 |
+| no number | Momentum | Coloured blocks | Two air-track gliders (same length, one blue, one orange) and a level air track | 600 × 300; track 2,560 × 200 |
+| no number | Momentum (push off) | Simple figures | Two astronauts in spacesuits, side-on, facing each other, hands out, not touching anything else | 600 × 900 each |
+| no number | Moments | Drawn in code | Triangular pivot, wooden beam (uniform, no marks), hanging weights; and a flat bridge deck with two end supports and a lorry side-on | 2,000 × 200 beam; lorry 900 × 450 |
+| no number | Resultant force, Springs, Momentum, Moments | Wall, lamps and bench drawn in code | School physics laboratory wall and bench, dim and plain in the middle so arrows stay readable | 2,560 × 1,440 |
+| no number | Check questions | Drawn in code | Small objects: spanner on a nut, door from above, tennis ball and racket, book on a table, hanging lamp, tower crane with counterweight, hammer and feather | 800 × 600 each |
+
+### Story panels ("Beyond the spec")
+
+One comic style for the whole set (the pages already use comic lettering). 124 panels are empty. Panels are cropped to between 256 × 316 and 420 × 316, and the caption covers the top quarter, so make each **1,260 × 950** with the subject in the middle and quiet space at the top. Real people need a likeness checked by John. Panel 72 is the only picture already in the file.
+
+| Panel | Story | What it must show | What it must get right |
+| --- | --- | --- | --- |
+| 1 | 9.58 seconds | Berlin stadium at night, eight sprinters in the blocks |  |
+| 2 | 9.58 seconds | Young Bolt as a cricket fast bowler, Jamaica |  |
+| 3 | 9.58 seconds | The gun fires, Bolt rising out of the blocks |  |
+| 4 | 9.58 seconds | Bolt at full speed, mid-stride, crowd a blur |  |
+| 5 | 9.58 seconds | Bolt across the line, the clock reads 9.58 |  |
+| 6 | Still coasting | Rocket launch, Florida, 1977 |  |
+| 7 | Still coasting | Voyager 1 passing Jupiter | Voyager 1 has one large white dish and a long thin boom |
+| 8 | Still coasting | Voyager 1 alone in the dark, dish towards a tiny Sun | No flame or thrust: it is coasting |
+| 9 | Still coasting | Small thrusters puffing on the probe |  |
+| 10 | Still coasting | The golden record and its cover |  |
+| 11 | Still coasting | A faint distant star far ahead of the probe |  |
+| 12 | The hammer and the feather | Ancient Greek teacher with students, a stone and a leaf |  |
+| 13 | The hammer and the feather | Galileo with a ramp and rolling balls |  |
+| 14 | The hammer and the feather | David Scott on the Moon holding a hammer and a feather | No air: no dust hanging, black sky, sharp shadows |
+| 15 | The hammer and the feather | Hammer and feather side by side in the grey dust | Lying on the ground, already landed |
+| 16 | The hammer and the feather | The lunar module Falcon on the Moon |  |
+| 17 | From the edge of space | Joe Kittinger stepping out of an open gondola, 1960 |  |
+| 18 | From the edge of space | Huge thin balloon rising at dawn, capsule below |  |
+| 19 | From the edge of space | Older Kittinger at a mission control desk with a headset |  |
+| 20 | From the edge of space | Baumgartner standing on the capsule step, Earth curving below |  |
+| 21 | From the edge of space | Tiny figure falling against a black sky | No parachute yet |
+| 22 | From the edge of space | Parachute open over the New Mexico desert |  |
+| 23 | The trains that stopped themselves | Coastline of north-east Japan, the sea calm, 2:46 pm |  |
+| 24 | The trains that stopped themselves | Bullet train at speed through the countryside |  |
+| 25 | The trains that stopped themselves | Seismometer in a box by the shore, needle jumping |  |
+| 26 | The trains that stopped themselves | Train slowing, sparks under the wheels, power lines dark |  |
+| 27 | The trains that stopped themselves | Passengers safe in a stopped train, phones out |  |
+| 28 | Hooke’s secret code | Robert Hooke from behind at a workbench of springs (no confirmed portrait of him survives) |  |
+| 29 | Hooke’s secret code | Printed page with the jumbled letters |  |
+| 30 | Hooke’s secret code | Pocket watch opened to show its spiral balance spring |  |
+| 31 | Hooke’s secret code | Christiaan Huygens frowning at a letter |  |
+| 32 | Hooke’s secret code | Spring scales, car springs, a trampoline |  |
+| 33 | The fastest man on Earth | Desert test track, a rocket sled on rails, 1950s |  |
+| 34 | The fastest man on Earth | John Stapp strapped into the sled seat, helmet on |  |
+| 35 | The fastest man on Earth | Sled blasting along the track in a cloud of smoke |  |
+| 36 | The fastest man on Earth | Water brakes throwing up a wall of spray | Spray in front of and beside the sled, sled slowing |
+| 37 | The fastest man on Earth | Car seat belt clicking shut, an air bag behind |  |
+| 38 | Saving the Leaning Tower | Medieval builders on the first three floors, ground sinking |  |
+| 39 | Saving the Leaning Tower | The tower half built, upper floors bending back |  |
+| 40 | Saving the Leaning Tower | The tower in 1990, closed, tape across the door |  |
+| 41 | Saving the Leaning Tower | Lead blocks stacked at the foot of the high side |  |
+| 42 | Saving the Leaning Tower | Engineers drilling soil out from under the high side |  |
+| 43 | Saving the Leaning Tower | Tourists climbing the tower again |  |
+| 54 | The rocket that came back | Old rocket stages tumbling into the sea |  |
+| 55 | The rocket that came back | Falcon 9 booster tipping over on a drone ship at sea |  |
+| 56 | The rocket that came back | Falcon 9 lifting off at night, Cape Canaveral |  |
+| 57 | The rocket that came back | Booster turning round high above the Earth, engines lit |  |
+| 58 | The rocket that came back | Booster coming down on one engine, legs out, at night | Flame points down; the booster is falling more slowly, not rising |
+| 59 | The rocket that came back | Booster standing on the landing pad, floodlit |  |
+| 60 | Caught! | Starship lifting off from Starbase, Texas, early morning |  |
+| 61 | Caught! | Super Heavy booster falling back, engines first |  |
+| 62 | Caught! | Close-up of the grid fins at the top of the booster | Four lattice (waffle) grid fins |
+| 63 | Caught! | Booster hovering beside the tower on a column of flame |  |
+| 64 | Caught! | The tower’s two arms closing round the booster |  |
+| 65 | Caught! | Booster hanging from the arms, smoke clearing |  |
+| 66 | Splashdown | Behnken and Hurley in white suits, walking out to the rocket |  |
+| 67 | Splashdown | Dragon undocked, the space station behind it |  |
+| 68 | Splashdown | Dragon re-entering, heat shield glowing | Blunt base first; glow on the base, not the nose |
+| 69 | Splashdown | Dragon under four big orange and white parachutes | Four main parachutes |
+| 70 | Splashdown | Dragon floating in the sea, recovery boats coming |  |
+| 71 | Splashdown | The two astronauts waving beside the capsule on the ship |  |
+| 73 | Hari Raya in orbit | Soyuz rocket lifting off from Baikonur |  |
+| 74 | Hari Raya in orbit | The space station over the Earth at sunrise |  |
+| 75 | Hari Raya in orbit | Sheikh Muszaphar Shukor floating at a window, the Earth below |  |
+| 76 | Hari Raya in orbit | Sharing satay with the crew in weightlessness |  |
+| 77 | Hari Raya in orbit | Working at an experiment rack on the station |  |
+| 78 | Hari Raya in orbit | Soyuz capsule under its parachute over the Kazakh steppe |  |
+| 79 | A car in space | Falcon Heavy on the pad: three boosters side by side |  |
+| 80 | A car in space | Red sports car with a spacesuit dummy, the Earth behind |  |
+| 81 | A car in space | Two side boosters landing side by side |  |
+| 82 | A car in space | Splash in the sea beside a drone ship |  |
+| 83 | A car in space | The car and the dummy far from Earth, tiny Sun | No flame from the car |
+| 84 | A car in space | Orbit of the car round the Sun, past the orbit of Mars | The orbit is an ellipse crossing past Mars’s orbit, Sun at one focus |
+| 85 | Docking | Dragon approaching the space station, nose cone open |  |
+| 86 | Docking | Dragon and the station above the Earth, a small gap between |  |
+| 87 | Docking | Hurley and Behnken watching touch screens inside Dragon |  |
+| 88 | Docking | Dragon’s docking ring touching the station’s port |  |
+| 89 | Docking | Close-up of hooks locking the two together |  |
+| 90 | Docking | Astronauts hugging at the open hatch |  |
+| 91 | The bellyflop | Starship prototype SN8 standing on its pad at Boca Chica, Texas, late afternoon |  |
+| 92 | The bellyflop | Starship climbing on three engines |  |
+| 93 | The bellyflop | Starship tipping over on to its side, high up |  |
+| 94 | The bellyflop | Starship falling flat, belly down, four flaps out | Flat, belly to the ground; no engine flame |
+| 95 | The bellyflop | Starship swinging upright just above the ground, engines relit | Flames down |
+| 96 | The bellyflop | A fireball on the landing pad |  |
+| 97 | The bellyflop | Starship SN15 standing on the pad after landing, a little smoke at its base |  |
+| 98 | Dropping the empty stage | Saturn V on the pad at dawn, July 1969 |  |
+| 99 | Dropping the empty stage | Five huge F-1 engines at full power, seen from below |  |
+| 100 | Dropping the empty stage | Saturn V high in the sky, a long flame behind |  |
+| 101 | Dropping the empty stage | Three Apollo astronauts pressed back into their seats |  |
+| 102 | Dropping the empty stage | The empty first stage falling away, the second stage lighting | Gap between the stages; first stage engines off |
+| 103 | Dropping the empty stage | The tiny command module alone, the Earth behind |  |
+| 104 | The fastest thing ever built | Parker Solar Probe on top of its rocket, night launch, 2018 |  |
+| 105 | The fastest thing ever built | The probe swinging past Venus |  |
+| 106 | The fastest thing ever built | The probe diving towards a huge Sun, heat shield in front | Heat shield faces the Sun |
+| 107 | The fastest thing ever built | Close-up: white heat shield glowing, instruments in its shadow |  |
+| 108 | The fastest thing ever built | Mission control, one green signal on a screen |  |
+| 109 | The fastest thing ever built | The probe’s long thin orbit round the Sun, with Venus | Long thin ellipse with the Sun near one end, not in the middle |
+| 110 | Seven minutes to stop | Capsule streaking into the orange sky of Mars, heat shield glowing | Heat shield first |
+| 111 | Seven minutes to stop | Huge striped parachute open above the capsule |  |
+| 112 | Seven minutes to stop | Heat shield dropping away, the rover folded inside |  |
+| 113 | Seven minutes to stop | Rocket-powered descent stage firing its engines above the crater | Flames down, clear of the wheels |
+| 114 | Seven minutes to stop | Rover hanging on cables under the hovering descent stage | Cables straight and vertical |
+| 115 | Seven minutes to stop | Wheels touching the dust of Jezero Crater |  |
+| 116 | Seven minutes to stop | Mission control at JPL cheering, masks on, Swati Mohan at her desk |  |
+| 117 | Weighing an astronaut | Astronaut floating above bathroom scales that read zero | Feet not pressing on the scales |
+| 118 | Weighing an astronaut | Astronaut gripping the Russian body-mass device, like a pogo stick |  |
+| 119 | Weighing an astronaut | A spring pushing an astronaut along a guide rail (the NASA device) |  |
+| 120 | Weighing an astronaut | Stopwatch and a spring bouncing a small mass and a big mass | Same spring; the bigger mass must look bigger |
+| 121 | Weighing an astronaut | A 1960s test rig: a tray on springs bouncing with a weight on it |  |
+| 122 | Weighing an astronaut | Doctor checking an astronaut’s chart on Earth |  |
+| 123 | Steering a rocket | Rocket balanced on a finger, like a broomstick |  |
+| 124 | Steering a rocket | Close-up of a rocket engine tilted on its mount |  |
+| 125 | Steering a rocket | Rocket with its flame angled to one side, nose starting to turn | Flame angled the opposite way to how the tail is pushed: tail pushed one way, nose turns the other |
+| 126 | Steering a rocket | Saturn V engines: four outer ones tilted, the centre one fixed |  |
+| 127 | Steering a rocket | Rocket arcing over from straight up towards the horizon |  |
+| 128 | Steering a rocket | Super Heavy booster with its centre engines tilted as it lines up with the tower | Only the centre engines tilt |
+| 129 | Nudging an asteroid | Telescope dome at night, an asteroid dot circled on a screen |  |
+| 130 | Nudging an asteroid | DART spacecraft with two long solar panels |  |
+| 131 | Nudging an asteroid | Two asteroids: big Didymos and its small moon Dimorphos |  |
+| 132 | Nudging an asteroid | Last camera view: the boulder-covered surface filling the frame |  |
+| 133 | Nudging an asteroid | A bright plume of dust spraying from the small asteroid | Dust sprays back the way DART came from |
+| 134 | Nudging an asteroid | Astronomers comparing two orbit timings on a screen |  |
+| 135 | Nudging an asteroid | The Earth, safe, with a tiny asteroid passing far away |  |
