@@ -200,6 +200,7 @@ function finalHTML(p, st, lock){
 function questionHTML(p, st, lock){ return askHTML(p) + answerHTML(p, st, lock); }
 // split a part's own text into its set-up (left column) and the question being asked (right column):
 // the ask starts after the last picture or table; a long text with neither splits at the command word
+function pictureOpts(p){ return p.opts.length && p.opts.every(function(o){ return !o[1]; }); }
 function splitAsk(p){
   var t = p.ans ? p.text.replace(/\n+[^\n]*=\s*_{2,}[^\n]*$/, "") : p.text, ps = t.split(/\n{2,}/), k = -1, cw = String(p.cmd || "").split(" ")[0].toLowerCase();
   ps.forEach(function(x, i){ if (/\[\[fig:|^\s*\|/.test(x)) k = i + 1; });
@@ -214,7 +215,7 @@ function askHTML(p){ return contextHTML(p) + '<div class="qtext" data-check="que
 function answerHTML(p, st, lock){
   var h = "";
   if (p.opts.length){
-    h += '<div class="opts">' + p.opts.map(function(o){
+    h += '<div class="opts' + (pictureOpts(p) ? ' letters' : '') + '">' + p.opts.map(function(o){
       var cls = st.pick === o[0] ? " on" : "", mark = "";
       if (lock){ if (o[0] === p.key){ cls += " right"; mark = ic("tick"); } else if (st.pick === o[0]){ cls += " wrong"; mark = ic("cross"); } }
       return '<button class="opt' + cls + '" data-pick="' + o[0] + '"' + (lock ? ' disabled' : '') + '><b>' + o[0] + '</b><span>' + rich(o[1]) + '</span>' + mark + '</button>'; }).join("") + '</div>';
@@ -278,6 +279,10 @@ function renderPart(s, pid){
   // Once the answer is in, the question and answer join the set-up on the left and the right is all marking;
   // when finished, the score and Next question come to the top of the right column.
   var fin = st.committed && (mcq || st.done || st.auto), tx = splitAsk(p), cp = p;
+  // multiple choice whose options are pictures or table rows lettered A to D: they all go on the left, the question stays right
+  if (mcq && pictureOpts(p)){ var pp = p.text.split(/\n{2,}|\n(?=\[\[fig:)/), side = [], said = [];
+    pp.forEach(function(x){ (/\[\[fig:|^\s*\||^\s*(\*\*)?[A-D](\*\*)?\s*$/.test(x) ? side : said).push(x); });
+    tx = [side.join("\n\n"), said.join("\n\n")]; }
   // drawing on paper with the picture in the set-up: the picture to draw on goes under the question
   if (onPaper(p) && p.stem && !/\[\[fig:/.test(tx[1])){
     var sp = p.stem.split(/\n{2,}/), n = sp.length;

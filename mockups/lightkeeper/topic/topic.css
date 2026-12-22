@@ -451,3 +451,10 @@ input,select,textarea,button{font:inherit}
  .morecue button{pointer-events:auto;display:grid;place-items:center;width:44px;height:32px;margin-bottom:2px;border-radius:16px;border:1px solid var(--edge2);background:var(--panel2);color:var(--ink);cursor:pointer}
  .morecue button:hover{border-color:var(--ink)}
 }
+/* options lettered in a picture or table: four letter buttons in a row */
+.opts.letters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opts.letters .opt{justify-content:center;padding:8px 26px 8px 10px}
+.opts.letters .opt span{display:none}
+.opts.letters .opt b{width:auto}
+.opts.letters .opt svg{right:6px}
+.opts.letters,.aside .fitbox>.opts.letters{min-height:0}

@@ -312,7 +312,19 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
                 break
         text = "\n".join(lines)
         if [o[0] for o in opts] != list("ABCD"):
-            return None   # options only in a picture (e.g. bare "A B C D" labels): can't be served without it
+            # options shown in a picture (diagrams lettered A to D) or a table with rows A to D: the buttons carry the
+            # letters only. Trailing bare letters and extraction notes such as "A, B, C, D (four diagrams ...)" go.
+            # Checked by eye on 22 Dec: every such picture shows the letters A to D.
+            lines = text.rstrip().split("\n")
+            while lines and (not lines[-1].strip() or re.match(r"^\s*(?:\*\*)?[A-D](?:\*\*)?\s*$", lines[-1])
+                             or re.match(r"^\s*A, B, C, D\b", lines[-1])):
+                lines.pop()
+            text = "\n".join(lines)
+            stem_figs = any("[[fig:" in (b.get("text") or "") for b in need_blocks)
+            table = all(re.search(r"^\|\s*%s\s*\|" % L, text, re.M) for L in "ABCD")
+            if not ("[[fig:" in text or stem_figs or table):
+                return None   # options nowhere on screen: can't be served
+            opts = [[L, ""] for L in "ABCD"]
     er = p.get("er") or {}
     return {
         "id": p["id"], "star": star, "spec": r["spec_primary"].replace("4PH1:", "P"),
