@@ -1524,7 +1524,7 @@ const tPred = st => tStep(st) && !!st.pred;
 /* phases: teach → do (see it) → ready → check */
 { const enter0 = enterStep; enterStep = function(L, keepPick){ const prev = L.ph; enter0(L, keepPick); const st = L.steps[L.i];
     if(!tStep(st)) return; L.lab = false; if(keepPick && (prev === 'do' || prev === 'ready' || prev === 'check')){ L.ph = 'do'; L.pick = null; L.miss = null; return; }
-    L.ph = 'teach'; L.pick = null; L.rt = 0; app.playing = false; } }
+    L.ph = 'teach'; L.pick = null; L.rt = 0; L.run = app.playing; /* a step that starts moving waits for the teaching card */ app.playing = false; } }
 { const lt0 = learnTick; learnTick = function(dt){ const L = lrn(), st = curStep();
     if(L && tPred(st)){
       if(L.ph === 'do'){ lockT -= dt; if(lockT <= 0){ lockT = .2; applyLock(); updateDim(); } if(!st.test) return; L.t += dt;
@@ -1552,7 +1552,7 @@ const tLook = st => `<b>Now see it:</b> ${String(lstr(st.do, app.sim, lrn()) || 
       document.body.classList.add('lb-wait'); } }; }
 { const rp0 = renderPlay; renderPlay = function(){ rp0(); const L = lrn(); if(L && L.view == null && (L.ph === 'teach' || L.ph === 'check') && tStep(curStep())) document.body.classList.add('lb-wait'); }; }
 { const lc0 = lbClick; lbClick = function(e){ const b = e.target.closest('[data-lact]'); const L = lrn(), st = curStep(); if(!b || b.disabled || !L || !tStep(st)) return lc0(e); const a = b.dataset.lact;
-    if(a === 'tgo' && L.ph === 'teach'){ audio(); blip(700, .06, .04); L.ph = tPred(st) && !st.test ? 'check' : 'do'; L.t = 0; }
+    if(a === 'tgo' && L.ph === 'teach'){ audio(); blip(700, .06, .04); L.ph = tPred(st) && !st.test ? 'check' : 'do'; L.t = 0; if(L.ph === 'do' && L.run) app.playing = true; }
     else if(a === 'tready' && L.ph === 'ready'){ audio(); L.ph = 'check'; app.playing = false; }
     else if(a === 'tlook' && (L.ph === 'ready' || L.ph === 'check')){ audio(); app.playing = false; hidePop(); popAfter = null; if(st.setup) st.setup(app.sim, L); L.ph = 'do'; L.t = 0; L.rt = 0; }
     else if(a === 'tread' && L.ph === 'check'){ audio(); L.ph = 'teach'; }

@@ -2718,7 +2718,7 @@ const tPred = st => tStep(st) && !!st.pred;
 /* phases: teach → do (see it) → ready → check */
 { const enter0 = enterStep; enterStep = function(L, keepPick){ const prev = L.ph; enter0(L, keepPick); const st = L.steps[L.i];
     if(!tStep(st)) return; L.lab = false; if(keepPick && (prev === 'do' || prev === 'ready' || prev === 'check')){ L.ph = 'do'; L.pick = null; L.miss = null; return; }
-    L.ph = 'teach'; L.pick = null; L.rt = 0; app.playing = false; } }
+    L.ph = 'teach'; L.pick = null; L.rt = 0; L.run = app.playing; /* a step that starts moving waits for the teaching card */ app.playing = false; } }
 { const lt0 = learnTick; learnTick = function(dt){ const L = lrn(), st = curStep();
     if(L && tPred(st)){
       if(L.ph === 'do'){ lockT -= dt; if(lockT <= 0){ lockT = .2; applyLock(); updateDim(); } if(!st.test) return; L.t += dt;
@@ -2746,7 +2746,7 @@ const tLook = st => `<b>Now see it:</b> ${String(lstr(st.do, app.sim, lrn()) || 
       document.body.classList.add('lb-wait'); } }; }
 { const rp0 = renderPlay; renderPlay = function(){ rp0(); const L = lrn(); if(L && L.view == null && (L.ph === 'teach' || L.ph === 'check') && tStep(curStep())) document.body.classList.add('lb-wait'); }; }
 { const lc0 = lbClick; lbClick = function(e){ const b = e.target.closest('[data-lact]'); const L = lrn(), st = curStep(); if(!b || b.disabled || !L || !tStep(st)) return lc0(e); const a = b.dataset.lact;
-    if(a === 'tgo' && L.ph === 'teach'){ audio(); blip(700, .06, .04); L.ph = tPred(st) && !st.test ? 'check' : 'do'; L.t = 0; }
+    if(a === 'tgo' && L.ph === 'teach'){ audio(); blip(700, .06, .04); L.ph = tPred(st) && !st.test ? 'check' : 'do'; L.t = 0; if(L.ph === 'do' && L.run) app.playing = true; }
     else if(a === 'tready' && L.ph === 'ready'){ audio(); L.ph = 'check'; app.playing = false; }
     else if(a === 'tlook' && (L.ph === 'ready' || L.ph === 'check')){ audio(); app.playing = false; hidePop(); popAfter = null; if(st.setup) st.setup(app.sim, L); L.ph = 'do'; L.t = 0; L.rt = 0; }
     else if(a === 'tread' && L.ph === 'check'){ audio(); L.ph = 'teach'; }
@@ -2978,7 +2978,8 @@ SIMS.push({
   step(dt){ if(this.done) return; const t0 = this.t, dtt = Math.min(dt, MO_T - t0); let v = this.v + this.acc*dtt; let stop = false;
     if(v < 0){ const tt = this.v/(-this.acc); this.x += this.v*tt/2; this.v = 0; this.t += tt; stop = true; } else { this.x += (this.v + v)/2*dtt; this.v = v; this.t += dtt; }
     for(const [k, gx] of [['A', this.gA], ['B', this.gB]]) if(this.gT[k] == null && this.x >= gx){ const f = (gx - (this.x - (this.v)*dtt))/Math.max(1e-6, this.v*dtt); this.gT[k] = this.t - dtt + clamp(f, 0, 1)*dtt; blip(880, .05, .05); }
-    if(this.scene === 'booster' && !stop && this.x >= MO_ARM && this.v > 0){ this.miss = this.v; stop = true; this.x = MO_ARM; blip(130, .3, .12, 'triangle'); } else if(this.scene === 'booster' && stop) this.caught = Math.abs(this.x - MO_ARM) < .6;
+    if(this.scene === 'booster' && !stop && this.x >= MO_ARM && this.v > .15){ this.miss = this.v; stop = true; this.x = MO_ARM; blip(130, .3, .12, 'triangle'); } else if(this.scene === 'booster' && stop) this.caught = Math.abs(this.x - MO_ARM) < .6;
+    if(this.scene === 'booster' && !stop && this.t >= MO_T - 1e-9 && Math.abs(this.v) < .05){ this.v = 0; this.caught = Math.abs(this.x - MO_ARM) < .6; } /* stops at exactly 10 s, such as 5 m/s at −0.5 m/s² */
     this.pts.push([this.t, this.x, this.v]);
     if(this.t >= MO_T - 1e-9 || stop){ if(stop && !this.miss){ this.pts.push([MO_T, this.x, 0]); this.t = MO_T; } this.done = true; app.playing = false; this.runs++; if(app.mode === 'explore') autoCard(this, this.acc === 0 ? 2 : 3); renderPlay(); } },
   set(k, v){ if(k === 'scene'){ this.scene = v; this.ghost = null; this.gates = false; if(v === 'booster'){ this.u = 10; this.acc = -1; } else { this.u = 4; this.acc = 0; } this.fresh(); app.playing = false; if(app.mode === 'explore'){ this.card = null; this.autoCard = v === 'booster' ? 8 : 1; } renderControls(); renderTools(); renderPlay(); return; }
@@ -3035,7 +3036,7 @@ SIMS.push({
     const pinY = by + 14; for(const sd of [-1, 1]){ ctx.fillStyle = C.yellow; ctx.beginPath(); ctx.moveTo(cx + sd*13, pinY - 5); ctx.lineTo(cx + sd*21, pinY); ctx.lineTo(cx + sd*13, pinY + 5); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#03070c'; ctx.lineWidth = 1; ctx.stroke(); ctx.fillRect(cx + sd*(sd < 0 ? 28 : 22), armY - 5, 6, 10); ctx.strokeRect(cx + sd*(sd < 0 ? 28 : 22), armY - 5, 6, 10); }
     if(!this.done && Math.abs(pinY - armY) > 18) pill('Catch pins', cx - 46, pinY, {align:'right', size:10.5, bar:C.yellow, bg:'rgba(8,16,22,.75)'});
     if(this.v > .05) fLabArrow(cx - 30, by + 6, 0, Math.min(60, 8 + this.v*5), FC.vel, `${fmt(this.v, 1)} m/s`, {hollow:true, lx:-12});
-    const mx = Math.round(W*.8); if(this.miss) pill(`Too fast: it reached the arms at ${fmt(this.miss, 1)} m/s`, mx, top + 22, {align:'center', size:12, bar:C.verm}); else if(this.done && this.caught) pill('Caught: it stopped at the arms', mx, top + 22, {align:'center', size:12.5, bar:C.sky}); else if(this.done) pill(this.v > 0 ? 'Still falling after 10 s' : `It stopped ${fmt(Math.abs(MO_ARM - this.x), 1)} m above the arms`, mx, top + 22, {align:'center', size:12, bar:C.yellow}); },
+    const mx = cx + 100, my = armY + 26; if(this.miss) pill(`Too fast: it reached the arms at ${fmt(this.miss, 1)} m/s`, mx, my, {align:'left', size:12, bar:C.verm}); else if(this.done && this.caught) pill('Caught: it stopped at the arms', mx, my, {align:'left', size:12.5, bar:C.sky}); else if(this.done) pill(this.v > 0 ? 'Still falling after 10 s' : `It stopped ${fmt(Math.abs(MO_ARM - this.x), 1)} m above the arms`, mx, my, {align:'left', size:12, bar:C.yellow}); },
   CARDS:['Distance–time graphs', 'Steady speed', 'Speeding up', 'Velocity–time graphs', 'Distance from a v–t graph', 'Light gates', 'Speeding up without a graph', 'Catching a booster'],
   cardNow(){ return this.card || this.autoCard || 1; },
   info(){ const n = this.cardNow(), eq = (a, b, c) => `<div class="eqd" style="font-size:1.05rem">${a} = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle"><span style="border-bottom:2px solid currentColor;padding:0 4px">${b}</span><span>${c}</span></span></div>`;
@@ -4016,7 +4017,7 @@ SIMS.push({
         setup:s => go(s, {m:120, sp:5}), hint:'Terminal velocity is when air resistance = weight.', do:'Press <b>Jump</b> and wait for the steady speed.', glow:'#playBtn', test:s => s.term > 1 && !s.chute, title:'Heavier',
         ok:'More weight needs more air resistance to balance it, so the terminal velocity is <b>higher</b> (about 71 m/s instead of 58 m/s).'},
       {pred:{q:'The skydiver dives <b>head down</b>, making a smaller area. What happens to the terminal velocity?', o:['It increases', 'It decreases', 'It stays the same'], c:0, w:{1:'A smaller area means less air resistance at each speed, so they must go faster before it balances weight.', 2:'The area changes the air resistance at each speed, so the terminal velocity changes.'}},
-        setup:s => go(s, {pose:'head', sp:5}), hint:'Smaller area: less air resistance at each speed.', do:'Press <b>Jump</b> and wait for the steady speed.', glow:'#playBtn', test:s => s.term > 1 && !s.chute, title:'Smaller area',
+        setup:s => go(s, {pose:'head', sp:5, alt0:3000}), hint:'Smaller area: less air resistance at each speed.', do:'Press <b>Jump</b> and wait for the steady speed.', glow:'#playBtn', test:s => s.term > 1 && !s.chute, title:'Smaller area',
         ok:'Smaller area means less air resistance at each speed, so the terminal velocity is <b>higher</b> (about 82 m/s). Speed skydivers dive head down on purpose.'},
       {tag:'Your turn', q:'Put the stages of the jump in order.', dd:ddOrder(['Weight is bigger than air resistance, so the skydiver speeds up', 'Air resistance equals weight: terminal velocity', 'The parachute opens: air resistance is bigger than weight, so they slow down', 'Air resistance equals weight again: a lower terminal velocity']),
         ok:'Speed up, terminal velocity, slow down, lower terminal velocity. Examiners give marks for naming the forces and comparing them at each stage.'},
@@ -4184,13 +4185,13 @@ SIMS.push({
         setup:s => go(s, {}), hint:'Is there any air resistance?', do:'Press <b>Start</b> and watch the speed for one orbit.', glow:'#playBtn', test:s => s.t > 2400, title:'Engines off',
         ok:'The speed stays at about <b>7,700 m/s</b>. There is no air, so no air resistance. A force is not needed to keep something moving.'},
       {pred:{q:'The speed is constant. Is the <b>velocity</b> constant too?', o:['No: its direction keeps changing', 'Yes: constant speed means constant velocity', 'No: it is slowing down'], c:0, w:{1:'A common mistake. Velocity has a direction as well as a size.', 2:'The speed is not changing. Something else about the velocity is.'}},
-        setup:s => go(s, {go:true}), hint:'Velocity is speed in a given direction.', do:'Watch the velocity arrow for half an orbit.', test:s => s.t > 2000, title:'Speed and velocity',
+        setup:s => go(s, {go:true}), hint:'Velocity is speed in a given direction.', do:'Watch the velocity arrow for half an orbit.', allow:'#playBtn', test:s => s.t > 2000, title:'Speed and velocity',
         ok:'<b>Velocity changes because the direction changes.</b> So Dragon is accelerating, even at a constant speed.'},
       {pred:{q:'Dragon is accelerating, so there must be a resultant force. Which way does it act?', o:['Toward the centre of the Earth', 'Forward, along its path', 'There is no force: it is in space'], c:0, w:{1:'A common mistake. No forward force is needed to keep moving. The engines are off.', 2:'A common mistake. Gravity at 400 km is nearly as strong as on the ground.'}},
-        setup:s => go(s, {go:true}), hint:'What is the only force on it?', do:'Watch the blue arrow as Dragon goes round.', test:s => s.t > 1500, title:'The force',
+        setup:s => go(s, {go:true}), hint:'What is the only force on it?', do:'Watch the blue arrow as Dragon goes round.', allow:'#playBtn', test:s => s.t > 1500, title:'The force',
         ok:'The only force is its <b>weight</b>, toward the centre of the Earth. It acts at right angles to the motion, so it changes the <b>direction</b> but not the speed.'},
       {pred:{q:'Pretend the Earth’s gravity is switched off. What does Dragon do?', o:['Moves in a straight line at a steady speed', 'Stops', 'Keeps going round the Earth'], c:0, w:{1:'Stopping needs a force. With no force its velocity cannot change.', 2:'Going round needs a force toward the Earth to keep changing its direction.'}},
-        setup:s => go(s, {go:true}), hint:'No resultant force: what does Newton’s first law say?', do:'Pick <b>Off (pretend)</b>.', glow:'[data-set="grav"][data-v="0"]', test:s => !s.grav && (s.end === 'far' || s.alt() > 900), title:'No gravity',
+        setup:s => go(s, {go:true}), hint:'No resultant force: what does Newton’s first law say?', do:'Pick <b>Off (pretend)</b>.', glow:'[data-set="grav"][data-v="0"]', allow:'#playBtn', test:s => !s.grav && (s.end === 'far' || s.alt() > 900), title:'No gravity',
         ok:'With <b>no resultant force</b> it keeps a steady speed in a <b>straight line</b>. Gravity is what keeps it in orbit.'},
       {pred:{q:'Astronauts float inside Dragon. Why?', tag:'Question', o:['They and the capsule are falling round the Earth together', 'There is no gravity in space', 'The air inside holds them up'], c:0, w:{1:'A common mistake. Gravity at 400 km is about 8.7 N/kg.', 2:'Air does not hold people up on Earth either.'}},
         ok:'Gravity at 400 km is about <b>8.7 N/kg</b>, nearly as much as on the ground. Everything in the capsule falls together, so nothing presses on anything: they <b>float</b>.'},
@@ -4396,7 +4397,7 @@ function figStopBar(r){ const y = r.y + r.h*.5, x0 = r.x + 30, w = r.w - 60; ctx
   ctx.fillStyle = C.yellow; ctx.fillRect(x0, y + 44, w*.32, 18); ctx.fillStyle = C.sky; ctx.fillRect(x0 + w*.32, y + 44, w*.68, 18); fLab('Thinking', x0 + w*.16, y + 84, {size:15, color:C.yellow}); fLab('Braking', x0 + w*.66, y + 84, {size:15, color:C.sky}); ball(x0 + w - 10, y - 20, 12, C.orange); }
 { const st = document.createElement('style'); st.textContent = `.ovbox .brakeb{width:100%;min-height:52px;font-size:1.2rem;font-weight:900;letter-spacing:.08em;background:#D55E00;color:#fff;border-color:#8a3d00}
 .ovbox .brakeb:disabled{opacity:.45}.ovbox .brk-note{font-size:.78rem;color:var(--muted);text-align:center;margin-top:4px}`; document.head.appendChild(st); }
-document.addEventListener('keydown', e => { if(e.key === ' ' && app.sim && app.sim.id === 'stop' && app.sim.drv === 'you' && app.playing && !/INPUT|TEXTAREA/.test((e.target.tagName || ''))){ e.preventDefault(); app.sim.brake(); } });
+document.addEventListener('keydown', e => { if(e.key === ' ' && app.sim && app.sim.id === 'stop' && app.sim.drv === 'you' && app.playing && !/INPUT|TEXTAREA/.test((e.target.tagName || ''))){ e.preventDefault(); e.stopImmediatePropagation(); if(document.activeElement) document.activeElement.blur(); app.sim.brake(); } }, true); /* before the general space bar key, which would pause the car */
 /* ===================== Tab: Springs — spec 1.22 (practical), 1.23, 1.24 ===================== */
 /* Spring: 4 cm per newton up to the limit of proportionality (6 N), then it stretches more easily; past the elastic limit (7 N) it is left permanently longer.
    Rubber band: a curve from the start, but it goes back to its original length (elastic). Copper wire (1 m long, thin): 0.2 mm per newton, then it gives way and stays stretched. */
