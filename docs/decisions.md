@@ -126,7 +126,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 11 | `docs/rewards-schedule.md`; `HANDOVER.md` open questions | The shutters trigger is still proposed or open | John, 16 Dec: one topic fully lit, and its topic review passed | Mark it decided |
 | 12 | Design doc, "Decisions to make" tab | Constellation lines, Mk I needed for launch, and skills building the rocket are shown as decided | John dropped all three later on 16 Dec | Point the tab to this log |
 | 13 | `docs/guide-conflicts.md`, A3 | No full check has been run yet | Still true for the pages as far as the records show, so today's will be the first. Question pools have had their own blind reviews | Remove A3 once it's done |
-| 14 | `CLAUDE.md`: "students 16px+ body" | 16 px is enough for students | John, 22 Dec: 16 px body text on a core skills lesson was "too small". That page now uses 19 px | Set a bigger minimum for lesson and question pages. Suggested: 18 px body text and 20 px questions |
+| 14 | `CLAUDE.md`: "students 16px+ body" | 16 px is enough for students | John, 22 Dec: 16 px body text on a core skills lesson was "too small". That page now uses 19 px | Set a bigger minimum for lesson and question pages. Suggested: 18 px body text and 20 px questions. `tokens.css` also allows 14 px captions, which the shared layout check fails; suggested: keep 14 px for captions and card numbers only, and nothing smaller |
 
 **Added while writing the checklists, for John's OK:** what counts as a Blocker, Must fix or Polish (`review.md`; the plan named the three but didn't define them), and the check that one signed-in student can't see another's data (`engine.md`); and which small fixes can skip the gate's reviewer (`common.md`).
 
