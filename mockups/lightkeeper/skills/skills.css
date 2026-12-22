@@ -33,6 +33,7 @@ ol.steps{list-style:none;display:flex;gap:8px;margin:0 0 16px;padding:0;flex-wra
 .gfig .g-num{fill:var(--ink);font:600 16px var(--font-body)}
 .gfig .g-title{fill:var(--mut);font:600 16px var(--font-body)}
 .gfig .g-mark{fill:var(--info)}
+.gfig .g-arrow{stroke:var(--info);stroke-width:2.5}
 .gfig .g-let{fill:var(--info);font:800 18px var(--font-head)}
 .gfig .g-pt{stroke:var(--info);stroke-width:2.6;stroke-linecap:round}
 .gfig .sc-bg{fill:var(--panel-solid);stroke:var(--edge2);stroke-width:2}

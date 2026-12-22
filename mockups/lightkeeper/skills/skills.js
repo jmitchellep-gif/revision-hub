@@ -141,10 +141,10 @@
         const n = i + 1, cls = done ? (n === it.bad ? ' bad' : it.carried[i] ? ' carry' : '') : (String(n) === String(a) ? ' on' : '');
         return '<li><button class="lbtn' + cls + '" data-pick="' + j + ':' + n + '"' + (S.done[j] ? ' disabled' : '') + '><span class="ln">' + n + '</span>' +
           '<span class="lhs">' + esc(l[0]) + '</span><span class="eqs">=</span><span class="rhs eq">' + esc(l[1]) + '</span>' +
-          (done && n === it.bad ? '<span class="tag">Error made here</span>' : done && it.carried[i] ? '<span class="tag dim">Wrong because of the error above</span>' : '') + '</button></li>';
+          (done && n === it.bad ? '<span class="tag">Error made here</span>' : '') + '</button></li>';
       }).join('') + '</ol>' +
       (feedback && !S.done[j] ? '<div class="after"><button class="btn main" data-act="check" data-j="' + j + '"' + (a ? '' : ' disabled') + '>Check</button></div>' : '') +
-      (done ? fb(right(it, a), right(it, a) ? 'Right: line ' + it.bad : 'Not line ' + a + '. The error is in line ' + it.bad) + '<p class="whyline">' + esc(it.why) + '</p>' + work(it.steps) : '') + '</div>';
+      (done ? fb(right(it, a), right(it, a) ? 'Right: line ' + it.bad : 'Line ' + it.bad) + '<p class="whyline">' + esc(it.why) + '</p>' : '') + '</div>';
   }
 
   function fb(ok, word) { return '<p class="fb ' + (ok ? 'ok' : 'no') + '">' + (ok ? I.ok : I.no) + '<span>' + esc(word) + '</span></p>'; }

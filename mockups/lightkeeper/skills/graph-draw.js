@@ -28,15 +28,18 @@
     return out.join('');
   }
 
-  function arrowUp(x, y, letter) {   // a marker under the axis pointing up at x
-    return el('path', { d: `M${x} ${y} l-7 13 h14 z`, class: 'g-mark' }) + el('text', { x: x, y: y + 32, class: 'g-let', 'text-anchor': 'middle' }, esc(letter));
+  function arrowDown(x, top, axis, letter) {   // an arrow down through the grid, its tip on the axis at x
+    return el('line', { x1: x, y1: top, x2: x, y2: axis - 12, class: 'g-arrow' }) +
+      el('path', { d: `M${x} ${axis} l-7 -14 h14 z`, class: 'g-mark' }) +
+      el('text', { x: x, y: top - 6, class: 'g-let', 'text-anchor': 'middle' }, esc(letter));
   }
 
   /** A strip of graph paper along a labelled axis.
       o: {big, n, nBig, start, label, marks:[{k, letter}]}  (k = small squares from the start) */
   function strip(o) {
-    const px = o.px || (o.n === 5 ? 80 : 90), L = 30, T = 8, H = o.h || 2, W = o.nBig;
-    const w = L * 2 + W * px, h = T + H * px + (o.marks && o.marks.length ? 78 : 44);
+    const hasM = o.marks && o.marks.length;
+    const px = o.px || (o.n === 5 ? 80 : 90), L = 30, T = hasM ? 34 : 8, H = o.h || 2, W = o.nBig;
+    const w = L * 2 + W * px, h = T + H * px + 44;
     let s = paper(L, T, W, H, o.n, px);
     s += el('line', { x1: L, y1: T + H * px, x2: L + W * px, y2: T + H * px, class: 'g-ax' });
     for (let i = 0; i <= W; i++) {
@@ -44,7 +47,7 @@
       s += el('line', { x1: x, y1: y, x2: x, y2: y + 6, class: 'g-ax' });
       s += el('text', { x: x, y: y + 24, class: 'g-num', 'text-anchor': 'middle' }, lab(o.start + i * o.big, o.big));
     }
-    (o.marks || []).forEach(m => { s += arrowUp(L + m.k * px / o.n, T + H * px + 34, m.letter); });
+    (o.marks || []).forEach(m => { s += arrowDown(L + m.k * px / o.n, T - 2, T + H * px, m.letter); });
     return { svg: el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': esc(o.label + ' scale') }, s), label: o.label };
   }
 
