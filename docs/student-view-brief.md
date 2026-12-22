@@ -98,8 +98,8 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 
 | Band | Marks | Confidence | Colour on light pages |
 | --- | --- | --- | --- |
-| Red | Under 40% | Under 2.5 | `#D8433D` (`--res-0`) |
-| Dark blue | 40% to 59% | 2.5 to 3.4 | `#3B82D0` (`--res-1`) |
+| Red | Under 40% | Under 2.5 | `#D33C36` (`--res-0`) |
+| Dark blue | 40% to 59% | 2.5 to 3.4 | `#3176C2` (`--res-1`) |
 | Light blue | 60% to 79% | None | `#9CD2F8` (`--res-2`) |
 | Green | 80% and over | 3.5 and over | `#4FC78A` (`--res-3`) |
 
