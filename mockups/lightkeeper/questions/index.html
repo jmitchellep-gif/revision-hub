@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../tools.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.5 var(--font-body)}
@@ -150,7 +151,7 @@ svg.gr text{fill:var(--mut);font:600 16px var(--font-body)}
 .miss-list{margin:4px 0 14px;padding-left:22px}
 .back{color:var(--info);font-size:var(--fs-small)}
 /* student view (from a topic page): one star, no builder tools */
-body.stu .top,body.stu nav{display:none}
+body.stu .top,body.stu nav:not(.toolrail){display:none}
 body.stu .wrap{grid-template-columns:minmax(0,1fr);max-width:860px}
 body.stu .head{display:block;margin-bottom:22px}
 body.stu .head .kick{color:var(--mut);font-size:var(--fs-small);font-weight:700;margin:14px 0 4px}
@@ -183,18 +184,16 @@ svg.gr text{font-size:24px}
 .choice{min-width:0}
 svg.gr{max-width:100%;height:auto}
 }
-@media (max-width:480px){
-/* phone: each working label gets its own row, so "= value" lines stay aligned and nothing runs off the edge */
-.lines{grid-template-columns:22px 18px minmax(0,1fr)}
-.lines li{row-gap:2px}
-.lines li::before{grid-row:1}
-.lines .lhs{grid-column:2/-1;text-align:left}
-.lines .lhs:empty{display:none}
-.lines .eqs{grid-column:2}
-.lines .rhs{grid-column:3}
-.lines .txt{grid-column:2/-1}
-.lines li::after{grid-column:2/-1}
-}
+/* working too wide for the card (long labels on a phone): each label gets its own row, so "= value" lines stay aligned */
+.lines.stack{grid-template-columns:22px 18px minmax(0,1fr)}
+.lines.stack li{row-gap:2px}
+.lines.stack li::before{grid-row:1}
+.lines.stack .lhs{grid-column:2/-1;text-align:left}
+.lines.stack .lhs:empty{display:none}
+.lines.stack .eqs{grid-column:2}
+.lines.stack .rhs{grid-column:3}
+.lines.stack .txt{grid-column:2/-1}
+.lines.stack li::after{grid-column:2/-1}
 </style>
 </head>
 <body>
@@ -206,7 +205,7 @@ svg.gr{max-width:100%;height:auto}
   <nav id="nav"><h2>Stars</h2></nav>
   <main id="main"></main>
 </div>
-<script src="../stars.js"></script><script src="../live.js"></script><script src="../star-rules.js"></script>
+<script src="../data.js"></script><script src="../stars.js"></script><script src="../live.js"></script><script src="../star-rules.js"></script><script src="../student.js"></script><script src="../tools.js"></script>
 <script src="mark.js"></script>
 <script>
 // One page for every topic: ?topic=electricity loads electricity-data.js (default Radioactivity).
@@ -608,7 +607,7 @@ function renderCheck(){
 // ---------- page ----------
 var OFF_ROUTE = '<p class="empty">This star is for Physics only. It isn\'t part of Double Award Science.</p>';
 function render(){
-  if (STUDENT){ renderStudent(); return; }
+  if (STUDENT){ if (window.LKT) LKT.rail(["forces", "electricity", "waves", "energy", "matter", "magnetism", "radioactivity", "astrophysics"].indexOf(TOPIC) + 1); renderStudent(); return; }
   nav();
   if (!onRoute(state.star)){ $("#main").innerHTML = OFF_ROUTE; return; }
   var star = D.stars[state.star], items = ITEMS.filter(function(i){ return i.star === state.star; });
@@ -650,6 +649,15 @@ function renderStudent(){
   var hubNow = window.COSMOS_HUB ? COSMOS_HUB.read().state[state.star] : null, len = hubNow && hubNow.fading ? 5 : 10;
   startCheck(len);   // the star page's Start button already started it: no second start screen
 }
+function fitLines(){
+  document.querySelectorAll(".lines").forEach(function(ol){
+    ol.classList.remove("stack");
+    var wraps = [].some.call(ol.querySelectorAll(".lhs"), function(l){ return l.getClientRects().length > 1 || l.scrollWidth > l.clientWidth + 1; });
+    if (ol.scrollWidth > ol.clientWidth + 1 || wraps) ol.classList.add("stack");
+  });
+}
+new MutationObserver(function(){ if (!fitLines.busy){ fitLines.busy = true; requestAnimationFrame(function(){ fitLines(); fitLines.busy = false; }); } }).observe(document.getElementById("main"), {childList: true, subtree: true});
+addEventListener("resize", fitLines);
 if (D.stars[HM[0]]) state.star = HM[0]; if (HM[1]) state.mode = HM[1]; if (HM[2]) state.only = HM[2];
 render();
 
