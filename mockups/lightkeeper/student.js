@@ -56,7 +56,7 @@ const STARS=window.LK_STARS||null;
 const JALL={},HID=new Set();{const c={};(window.LK_STARS_ALL||STARS||[]).forEach(s=>{c[s.t]=c[s.t]||0;const j=c[s.t]++;JALL[s.id]=j;if(STARS&&!STARS.includes(s))HID.add(s.t+":"+j)})}
 const key=(t,j)=>t+":"+j;
 function stageTJ(t,j){let c=S.stars[t-1][j]||"0",st=c==="f"?2:c==="F"?3:+c,fd=c==="f"||c==="F";
- const k=key(t,j);if((MOD.lit||[]).includes(k)&&st<2){st=2;fd=false}if((MOD.fade||[]).includes(k)&&st>=2)fd=true;return {st,fd}}
+ const k=key(t,j);if((MOD.lit||[]).includes(k)&&st<2){st=2;fd=false}if((MOD.fade||[]).includes(k)&&st>=2)fd=true;if((MOD.rescue||[]).includes(k))fd=false;return {st,fd}}
 function counts(){let lit=0,fade=0;const tp=new Set();S.stars.forEach((row,i)=>{for(let j=0;j<row.length;j++){if(HID.has((i+1)+":"+j))continue;const x=stageTJ(i+1,j);if(x.st>=2){lit++;tp.add(i+1)}if(x.fd)fade++}});return {lit,tp:tp.size,fade}}
 const PRI=[7,1,2,3,4,6,5,8];
 function pick(test){for(const t of PRI){const row=S.stars[t-1];for(let j=0;j<row.length;j++)if(!HID.has(t+":"+j)&&test(stageTJ(t,j)))return [t,j]}return null}
@@ -69,6 +69,9 @@ if(S){
  API.launched=!!(S.launched||MOD.launched);API.shutters=!!(S.shutters||MOD.shutters);API.drive=S.drive||0;
  if(moment==="light"&&TOP){const p=pick(x=>x.st<2);if(p){const [t,j]=p;API.was=stageTJ(t,j).st;(MOD.lit=MOD.lit||[]).push(key(t,j));saveMod();API.focus={t,j}}}
  if(moment==="fade"&&TOP){let p=pick(x=>x.st>=2&&!x.fd);if(!p){p=pick(x=>x.st<2);if(p)(MOD.lit=MOD.lit||[]).push(key(p[0],p[1]))}if(p){(MOD.fade=MOD.fade||[]).push(key(p[0],p[1]));saveMod();API.focus={t:p[0],j:p[1]}}}
+ /* rescue: a Star check on a fading star brings it back (it flares on the map); with nothing fading, a star lights instead */
+ if(moment==="rescue"&&TOP){let p=pick(x=>x.fd);if(p){const [t,j]=p;API.was=Math.max(0,stageTJ(t,j).st-1);(MOD.rescue=MOD.rescue||[]).push(key(t,j));saveMod();API.focus={t,j}}
+  else{p=pick(x=>x.st<2);if(p){const [t,j]=p;API.was=stageTJ(t,j).st;(MOD.lit=MOD.lit||[]).push(key(t,j));saveMod();API.focus={t,j}}}}
  const c=counts();API.counts=c;
  API.rocket=API.launched?{p:ALLPARTS,lit:Math.max(c.lit,15),tp:Math.max(c.tp,4),fade:c.fade}:{p:S.parts.concat(MOD.parts||[]),lit:c.lit,tp:c.tp,fade:c.fade};
  API.addPart=id=>{(MOD.parts=MOD.parts||[]).includes(id)||MOD.parts.push(id);saveMod()};
@@ -144,12 +147,16 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 const HERE=(SRC||location.pathname).replace(/[^/]*$/,"");
 const firstOpen=()=>{if(!S)return 1;const p=pick(x=>x.st<2);return p?p[0]:7};
 const unfinished=()=>{if(!S)return 7;for(const t of PRI){if(S.stars[t-1].split("").some(c=>c!=="3"&&c!=="F"))return t}return 3};
-const mapURL=(extra,t)=>`map.html?${S&&API.launched?"":"see=1&"}${extra}#topic-${t}`;
-const MOMENTS=[
+/* before launch the galaxy is the star chart; after launch, the colour map */
+const mapURL=(extra,t)=>`${S&&API.launched?"map":"chart"}.html?${extra}#topic-${t}`;
+/* the next made-up student, a few weeks further on (same page) */
+const NEXT=S?ORDER[ORDER.indexOf(ID)+1]:null;
+const MOMENTS=[...(NEXT?[["jump","Jump ahead",`${STUDENTS[NEXT].name}, ${STUDENTS[NEXT].when.toLowerCase()}`,()=>location.pathname+"?student="+NEXT]]:[]),
  ["opening","The opening","Quote, then the welcome",()=>"moment.html?m=opening"],
  ["target","Choose a target grade","What it does and doesn't change",()=>"home-7.html?moment=target"],
  ["light","Light a star","A star lights up on the map",()=>mapURL("moment=light",firstOpen())],
  ["fade","A star starts fading","Due a check, shown on the map",()=>mapURL("moment=fade",firstOpen())],
+ ["rescue","Rescue a fading star","A Star check brings it back",()=>{const p=S&&pick(x=>x.fd);return mapURL("moment=rescue",p?p[0]:firstOpen())}],
  ["part","Build a rocket part","A setup task fits a part",()=>"rocket.html?moment=part"],
  ["launch","Launch","Lift-off to orbit",()=>"rocket.html?moment=launch"],
  ["shutters","The shutters open","Pale Blue Dot, then the colour galaxy",()=>"moment.html?m=shutters"],
@@ -193,7 +200,7 @@ function build(){
  pill.innerHTML=S?`${ICU}<span class="k">Demo</span><span>${esc(S.name)}</span>`:`${ICU}<span class="k">Demo</span><span>Choose a student</span>`;pill.setAttribute("aria-label",S?`Demo: ${S.name}, ${S.label}. Change student or show a moment`:"Demo: choose a student");
  const pan=document.createElement("div");pan.className="lkd-pan";pan.id="lkdPan";pan.setAttribute("role","dialog");pan.setAttribute("aria-label","Demo students and moments");
  pan.innerHTML=`<h3>Try Cosmos as</h3><p>Made-up students. Saved only in this browser.</p><div class="lkd-st">${ORDER.map(k=>{const s=STUDENTS[k];return `<a href="${HERE}home-7.html?student=${k}" aria-current="${k===ID}"><b>${esc(s.name)}</b><em>${esc(s.label)} · ${esc(s.when)}</em><span>${esc(s.blurb)}</span></a>`}).join("")}</div>
- <h3>Show me</h3><div class="lkd-mo">${MOMENTS.map(([k,n,d,u])=>`<a href="${HERE}${u()}" data-m="${k}">${esc(n)}<span>${esc(d)}</span></a>`).join("")}</div>
+ <h3>Show me</h3><div class="lkd-mo">${MOMENTS.map(([k,n,d,u])=>`<a href="${k==="jump"?"":HERE}${u()}" data-m="${k}">${esc(n)}<span>${esc(d)}</span></a>`).join("")}</div>
  <div class="lkd-row"><span class="lkd-lab">Story</span><span class="lkd-seg" role="group" aria-label="Story mode"><button type="button" data-story="on" aria-pressed="${story}">On</button><button type="button" data-story="off" aria-pressed="${!story}">Off</button></span><span class="lkd-grow"></span>${S?`<button type="button" class="lkd-btn" data-reset>${ICR}Reset ${esc(S.name)}</button>`:""}</div>
  <p class="lkd-note"><a href="${HERE}../../index.html" style="color:var(--info)">Every page</a></p>`;
  document.body.appendChild(pan);document.body.appendChild(pill);

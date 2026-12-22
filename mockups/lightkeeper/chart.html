@@ -250,6 +250,10 @@ function draw(){if(REF){ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);const s=W/IW
   NODES.filter(n=>n.vis&&n.ti===F&&n.sx>-50&&n.sx<W+50&&n.sy>-50&&n.sy<H+50).sort((a,b)=>Math.hypot(a.sx-cx,a.sy-cy)-Math.hypot(b.sx-cx,b.sy-cy)).forEach(n=>{
    const lines=[];if(SHOW.names)lines.push([n.s.n,`italic ${fs}px ${FONT}`,LAB]);if(SHOW.spec)lines.push([n.s.pts.join(" · "),`700 ${Math.max(14,fs-2)}px ${FS.getPropertyValue("--font-body")}`,C.sepia]);
    const nx=-Math.sin(n.a),ny=Math.cos(n.a);for(const sd of[n.j%2?1:-1,n.j%2?-1:1]){const r=letter(lines,n.sx+nx*16*sd*k,n.sy+ny*16*sd*k,nx*sd>0?"left":"right");if(r){n.lab=r;break}}})}
+ if(FL.length){const now=performance.now();ctx.save();ctx.globalCompositeOperation="lighter";FL.forEach(f=>{const u=Math.min(1,(now-f.t0)/1600),[x,y]=SC(f.n.x,f.n.y),k=Math.max(.9,Math.min(1.8,cam.s/homeS()*.95));
+  const g=ctx.createRadialGradient(x,y,0,x,y,40*k);g.addColorStop(0,`rgba(255,255,255,${.85*(1-u)})`);g.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,40*k,0,7);ctx.fill();
+  ctx.strokeStyle=`rgba(255,255,255,${.7*(1-u)})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,(10+50*u)*k,0,7);ctx.stroke()});ctx.restore();
+  for(let i=FL.length-1;i>=0;i--)if(now-FL[i].t0>1600)FL.splice(i,1);dirty=1}
  key();
  if(!userMoved&&SHOW.stars&&FIT>.7){const kr=[W-262,H-196,248,182];if(TOP.some(T=>T.lab&&overlaps(T.lab,kr,4))){FIT-=.03;home();cam={...goal};dirty=1}}}
 
@@ -262,7 +266,13 @@ function focusOn(i){FOC=i;if(!W){setTimeout(()=>focusOn(i),60);return}const ps=T
  userMoved=true;goal={x:(x0+x1)/2,y:(y0+y1)/2,s:clampS(Math.min((W-80)/(x1-x0),(H-160)/(y1-y0)))};dirty=1}
 /* --- frame loop: draw only when something changes (still by default) --- */
 function frame(){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}if(moving||dirty){dirty=0;draw()}}
-let last="";function refresh(first){const s=sig();if(s===last&&!first)return;last=s;snap();bakeArms();dirty=1}
+/* a star that went up a stage since the student last looked (either galaxy view) flares once: a soft glow and one widening ink ring */
+const FL=[];
+let last="";function refresh(first){const s=sig();if(s===last&&!first)return;last=s;snap();bakeArms();
+ let seen={};try{seen=JSON.parse(localStorage.getItem("lk-map-seen")||"{}")}catch(e){}
+ if(!RM&&!BG)NODES.forEach(n=>{const was=seen[n.s.id];if(was!=null&&n.st>was)FL.push({n,t0:performance.now()})});
+ NODES.forEach(n=>seen[n.s.id]=n.st);try{localStorage.setItem("lk-map-seen",JSON.stringify(seen))}catch(e){}
+ dirty=1}
 bakePlate();refresh(true);if(!BG){setInterval(refresh,1500);addEventListener("focus",()=>refresh())}
 document.fonts&&document.fonts.ready.then(()=>{bakePlate();dirty=1});
 requestAnimationFrame(frame);
