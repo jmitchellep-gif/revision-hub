@@ -32,8 +32,8 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
     const d = await p.evaluate(() => ({ exam: window.COSMOS_EXAM, stars: S.map(s => s.id) }));
     await p.close(); return d;
   })();
-  const star = data.stars.find(s => data.exam.some(p => p.star === s && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw"));
-  const written = data.exam.find(p => p.star === star && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw");
+  const star = data.stars.find(s => data.exam.some(p => p.star === s && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw" && !p.onpaper));
+  const written = data.exam.find(p => p.star === star && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw" && !p.onpaper);
   const mcq = data.exam.find(p => p.opts.length);
   for (const [w, h] of SIZES) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
