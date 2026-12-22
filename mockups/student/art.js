@@ -16,6 +16,8 @@ window.Art = (function () {
   /* a star's stage: dotted ring, dot, four points, eight points, dashed ring when it is due for review */
   function points(n, R, r, c) { var p = []; for (var i = 0; i < n * 2; i++) { var a = Math.PI * i / n - Math.PI / 2, q = i % 2 ? r : R; p.push((c + q * Math.cos(a)).toFixed(2) + ' ' + (c + q * Math.sin(a)).toFixed(2)); } return 'M' + p.join('L') + 'z'; }
   function stage(x) {
+    /* story off: a ring that fills, no stars */
+    if (!Stu.story() && !x.fading) { var a = [0, 120, 240][x.stage] * Math.PI / 180, big = x.stage === 2 ? 1 : 0; return svg(32, 32, x.stage === 3 ? '<circle class="f" cx="16" cy="16" r="12.500"/><path class="tk" d="M10.500 16.500l4 4 7.500-8.500"/>' : '<circle cx="16" cy="16" r="11.500"/>' + (x.stage ? '<path class="f" d="M16 16V4.500A11.500 11.500 0 ' + big + ' 1 ' + (16 + 11.5 * Math.sin(a)).toFixed(2) + ' ' + (16 - 11.5 * Math.cos(a)).toFixed(2) + 'z"/>' : ''), 'ic sg'); }
     if (x.fading) return svg(32, 32, '<circle cx="16" cy="16" r="13" stroke-dasharray="4.500 3.670"/><path d="M21.500 13a6.300 6.300 0 10.600 5M22 9v4.500h-4.500"/>', 'ic sg');
     return svg(32, 32, ['<circle cx="16" cy="16" r="11" stroke-dasharray=".1 4.930" stroke-width="2.800"/>', '<circle class="f" cx="16" cy="16" r="5.500"/>',
       '<path class="f" d="' + points(4, 13, 4, 16) + '"/>', '<path class="f" d="' + points(8, 14, 4.500, 16) + '"/>'][x.stage], 'ic sg');

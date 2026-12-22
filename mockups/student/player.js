@@ -128,7 +128,7 @@ window.Run = (function () {
         if (on && o.ok) { c = ' right'; mark = Art.icon('tick'); } else if (o.ok) { c = ' truth'; mark = '<span class="missed">' + (multi && !res.skipped ? 'Missed' : 'Answer') + '</span>'; } else if (on) { c = ' wrong'; mark = Art.icon('cross'); } else c = ' faded';
       } else if (on) c = ' on';
       return '<button class="ans' + c + (multi ? ' sq' : '') + '" data-f="' + f + '" data-i="' + n + '" aria-pressed="' + on + '"' + (res || off ? ' disabled' : '') + '><i>' + (multi ? (on ? Art.icon('tick') : '') : A[k]) + '</i><span class="t">' + eq(o.t, v) + '</span>' +
-        (mark ? '<span class="mk">' + mark + '<span class="sr">' + (c === ' right' ? 'You were right' : c === ' truth' ? 'Right answer' : 'Not right') + '</span></span>' : '') + '</button>';
+        '<span class="mk">' + (mark ? mark + '<span class="sr">' + (c === ' right' ? 'You were right' : c === ' truth' ? 'Right answer' : 'Not right') + '</span>' : '') + '</span></button>';
     }).join('') + '</div>';
   }
   /** The answer to show for a typed question: the usual wording, not the first of the unusual ones marking also accepts. */
@@ -172,7 +172,7 @@ window.Run = (function () {
         return '<li><button class="ln ' + c + '" data-f="line" data-i="' + n + '" aria-pressed="' + !!on + '"' + (lock ? ' disabled' : '') + '><i>' + (n + 1) + '</i>' + t + '<span class="mk">' + (say ? '<em>' + say + '</em>' : '') + (mk ? Art.icon(mk) : '') + '</span></button></li>';
       }).join('') + '</ol></div><div>' + (lock ? '<h3>' + eq(it.fix.q, v) + '</h3>' + choices(i, it.fix.options, 'fix', r && r.fix, res, v) + (res ? '<div class="say on" role="status">' + reason(it, v, res, r) + '</div>' : '') : '') + '</div></div>';
     }
-    return fig ? '<div class="cols fig">' + fig + '<div>' + stem + h + '</div></div>' : '<div class="one"><div class="qs">' + stem + '</div><div class="as">' + h + '</div></div>';
+    return fig ? '<div class="cols fig">' + fig + '<div>' + stem + '<div class="as">' + h + '</div></div></div>' : '<div class="one"><div class="qs">' + stem + '</div><div class="as">' + h + '</div></div>';
   }
   function lesson(s) {
     var L = Stu.LEARN[s.pt];
@@ -206,7 +206,7 @@ window.Run = (function () {
   function fit() {
     var c = document.querySelector('.card'); if (!c || !run) return;
     var s = run.steps[run.pos], bd = c.querySelector('.bd'), ft = c.querySelector('.ft'); if (!s) return;
-    c.classList.remove('f0', 'f1', 'f2', 'f3'); ft.style.minHeight = ''; if (innerWidth <= 760) return;
+    c.classList.remove('f0', 'f1', 'f2', 'f3', 'f4'); ft.style.minHeight = ''; if (innerWidth <= 760) return;
     function measure() {
       if (s.k !== 'q' || find(s).type === 'spot') return;
       var it = find(s), say = ft.querySelector('.say'), was = say.innerHTML, cls = say.className, act = ft.querySelector('.act'), acts = act.innerHTML, top = 0; say.className = 'say on'; ft.style.minHeight = '';
@@ -224,7 +224,7 @@ window.Run = (function () {
     }
     function over() { return states.some(function (h) { if (states.length > 1) bd.innerHTML = h; return bd.scrollHeight > bd.clientHeight + 1; }); }
     c.classList.add('f0'); measure(); if (over()) { c.classList.remove('f0'); measure(); }
-    for (var k = 1; k <= 3 && over(); k++) { c.classList.add('f' + k); measure(); }
+    for (var k = 1; k <= 4 && over(); k++) { c.classList.add('f' + k); measure(); }
     if (states.length > 1) bd.innerHTML = was;
   }
 
@@ -281,7 +281,7 @@ window.Run = (function () {
     stars(run).forEach(function (s) { if (s) before[s] = { stage: L0[s].stage, fading: L0[s].fading, full: L0[s].full }; });
     sc.forEach(function (x) { var p = byPt[x.s.pt] = byPt[x.s.pt] || { pt: x.s.pt, star: x.s.star, lost: 0, of: 0, t: now, missed: [] }; p.of++; if (!x.ok) { p.lost++; p.missed.push({ id: x.s.id, v: x.s.v }); } });
     var pts = Object.keys(byPt).map(function (k) { return byPt[k]; }).sort(function (a, b) { return b.lost - a.lost || b.lost / b.of - a.lost / a.of; });
-    var res = { type: run.type, star: run.star, stars: run.stars, pt: run.pt, marks: sc.map(function (x) { return x.ok; }), of: run.type === 'check' ? run.steps.length : sc.length, before: before, pts: pts, t: now, stop: stopped() && sc.length < run.steps.length };
+    var res = { type: run.type, star: run.star, stars: run.stars, pt: run.pt, marks: sc.map(function (x) { return x.ok; }), of: run.type === 'check' ? run.steps.length : sc.length, before: before, pts: pts, t: now, stop: stopped() && sc.length < run.steps.length, need: run.need ? Math.ceil(run.need * run.steps.length / 100) + '/' + run.steps.length : '' };
     res.got = res.marks.filter(Boolean).length;
     if (run.type === 'check' || run.type === 'mixed') {
       stars(run).forEach(function (s, n) {

@@ -9,7 +9,7 @@ window.Pages = (function () {
   /* ---- shared parts ---- */
   function bar(on) {
     var L = [['home', 'Home'], ['topics', 'Topics'], ['exams', 'Exam questions'], ['labs', 'Labs'], ['skills', 'Skills']];
-    $('#bar').innerHTML = '<a class="brand" href="#home">' + Art.LOGO + 'Cosmos</a><nav class="nav" aria-label="Main">' + L.map(function (x) { return '<a href="#' + x[0] + '"' + (on === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '<a href="../lightkeeper/planner.html?student=' + StudentDemo.WHO[S.id].old + '">Plan</a></nav>' +
+    $('#bar').innerHTML = '<a class="brand" href="#home">' + Art.LOGO + 'Cosmos</a><nav class="nav" aria-label="Main">' + L.map(function (x) { return '<a href="#' + x[0] + '"' + (on === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '<a href="../lightkeeper/planner.html?route=' + LK_ROUTE + '&student=' + StudentDemo.WHO[S.id].old + '">Plan</a></nav>' +
       '<div class="me"><button class="line tools" data-act="tools">' + I('calc') + 'Tools</button><button class="who" data-act="me" aria-expanded="false">' + esc(S.who) + I('down') + '</button><button class="who more" data-act="nav" aria-expanded="false">Menu' + I('menu') + '</button></div>';
   }
   /** One box for marks: solid once there is enough to judge, pale with the number of answers before that, a dash for nothing. */
@@ -37,7 +37,7 @@ window.Pages = (function () {
   function rows(full) {
     var h = '<div class="tb ' + (full ? 'full' : 'home') + '" role="table"><div class="tr th" role="row"><span role="columnheader">Topics</span><span role="columnheader">' + S.W.lit() + '</span><span role="columnheader">Confidence</span><span role="columnheader">Exam questions</span>' + (full ? '<span role="columnheader">Teacher marks</span>' : '') + '<span></span></div>';
     for (var t = 1; t <= 8; t++) { var m = S.topic(t), n = S.TOPICS[t];
-      h += '<a class="tr" role="row" href="#topic/' + t + '"><span class="nm" role="cell">' + Art.topic(t) + n + '</span><span role="cell">' + track(m.lit, m.of) + '</span><span role="cell">' + Art.dots(m.conf, n + ' confidence') + '</span><span role="cell">' + box(m.exam, n + ' exam questions') + '</span>' + (full ? '<span role="cell">' + box(m.teacher, n + ' teacher marks') + '</span>' : '') + I('go') + '</a>'; }
+      h += '<a class="tr" role="row" href="#topic/' + t + '"><span class="nm" role="cell">' + Art.topic(t) + n + '</span><span role="cell" data-l="' + S.W.lit() + '">' + track(m.lit, m.of) + '</span><span role="cell" data-l="Confidence">' + Art.dots(m.conf, n + ' confidence') + '</span><span role="cell" data-l="Exam questions">' + box(m.exam, n + ' exam questions') + '</span>' + (full ? '<span role="cell">' + box(m.teacher, n + ' teacher marks') + '</span>' : '') + I('go') + '</a>'; }
     return h + '</div>';
   }
   function rail() {
@@ -49,7 +49,7 @@ window.Pages = (function () {
   function home() {
     var t = S.three(), a = t[0], full = /[?&]home=full/.test(location.search);
     return '<div class="scene ' + (S.story() ? 'dawn' : 'day') + '">' + (S.story() ? '<picture><source media="(max-width:760px)" srcset="img/home-sunrise-phone.webp"><img src="img/home-sunrise.webp" alt=""></picture>' : Art.sky()) + '</div>' +
-      '<main class="wrap" id="main"><h1 class="sr">Home</h1><section class="panel home"><div class="nx"><p class="lab">' + nextGlyph(a) + (a.label ? esc(a.label) : 'Next') + '</p><h2>' + esc(a.title) + '</h2><p class="why">' + esc(a.why) + (a.len ? '<br>' + esc(a.len) : '') + '</p>' + gold(a) + '<div class="ors">' + t.slice(1).map(other).join('') + '</div></div>' +
+      '<main class="wrap" id="main"><h1 class="sr">Home</h1><section class="panel home"><div class="nx"><p class="lab">' + nextGlyph(a) + (a.label ? esc(a.label) : 'Next') + '</p><h2>' + esc(a.title).replace(/\S+-\S+/g, '<span class="nw">$&</span>') + '</h2><p class="why">' + esc(a.why) + (a.len ? '<br>' + esc(a.len) : '') + (a.pass ? '<br>' + esc(a.pass) : '') + '</p>' + gold(a) + '<div class="ors">' + t.slice(1).map(other).join('') + '</div></div>' +
       '<div class="tpc"><button class="fold" data-act="fold" aria-expanded="false">' + I('book') + '<b>Topics</b>' + I('down') + '</button>' + rows(full) + '</div>' + rail() + '</section>' + key() + '</main>';
   }
   function key() { return '<ul class="key"><li><i class="b0"></i>Under 40%</li><li><i class="b1"></i>40–59%</li><li><i class="b2"></i>60–79%</li><li><i class="b3"></i>80% or more</li><li><i class="e"><i></i></i>Early result</li></ul>'; }
@@ -98,7 +98,7 @@ window.Pages = (function () {
       '<main class="wrap" id="main"><section class="panel star"><div class="cf"><h2>Confidence</h2>' + rate(L.level, id) + '<button class="quiet res" data-act="results" data-star="' + id + '">Your results' + I('go') + '</button></div>' +
       step('learn', 'Learn', learn) + step('practise', 'Practise', prac) + step('check', 'Check', '<div class="ck"><div>' + chk + '</div>' + path(L) + '</div>') + step('exam', 'Exam questions', exm) + '</section></main>';
   }
-  function COSMOS_LAB(t, id) { var m = window.COSMOS_LAB_MAP && COSMOS_LAB_MAP[S.SLUGS[t]], l = m && m.stars && m.stars[id]; return l && l[0] ? { name: l[0].name, url: '../lightkeeper/sims/' + m.file + '#sim=' + l[0].sim + '&mode=explore&from=' + id } : null; }
+  function COSMOS_LAB(t, id) { var m = window.COSMOS_LAB_MAP && COSMOS_LAB_MAP[S.SLUGS[t]], l = m && m.stars && m.stars[id]; return l && l[0] ? { name: l[0].name, url: '../lightkeeper/sims/' + m.file + '?route=' + LK_ROUTE + '#sim=' + l[0].sim + '&mode=explore&from=' + id } : null; }
   function rating(t) {
     var L = S.life(), st = S.starsOf(t);
     return head(S.TOPICS[t], '<a href="#topic/' + t + '">' + Art.topic(t) + S.TOPICS[t] + '</a>').replace('<h1 tabindex="-1">' + S.TOPICS[t], '<h1 tabindex="-1">Rate your confidence') +
@@ -112,11 +112,11 @@ window.Pages = (function () {
     var L = S.life()[id], story = S.story(), a = story ? (L.stage === 2 ? 'an ' : 'a ') : '', nm = (story ? CosmosStars.STAGES : CosmosStars.PLAIN)[L.stage].toLowerCase(), next = L.due && !L.fading ? 'Next review ' + S.date(L.due) : '';
     if (b.fading && !L.fading) return ['up', story ? 'Restored' : 'Strong again', next];
     if (b.fading) return ['', 'Review still due', Math.ceil(5 * S.RULES.review / 100) + '/5 ' + (story ? 'restores it. It stays lit until then' : 'keeps it strong')];
-    if (L.stage > b.stage && L.stage > 1) return ['up', 'Now ' + a + nm, L.stage === 3 ? next : S.RULES.strong + '% makes it ' + (story ? 'a main-sequence star' : 'strong')];
+    if (L.stage > b.stage && L.stage > 1) return ['up', 'Now ' + a + nm, L.stage === 3 ? next : Math.ceil(S.RULES.strong / 10) + '/10 makes it ' + (story ? 'a main-sequence star' : 'strong')];
     if (b.full) return ['', 'Practice', 'Two checks already done today'];
     if (L.stage === 3) return ['', story ? 'Main-sequence star' : 'Strong', next];
-    if (L.stage === 2) return ['', 'Still ' + a + nm, S.RULES.strong + '% makes it ' + (story ? 'a main-sequence star' : 'strong')];
-    return ['', story ? 'Not lit yet' : 'Started', CosmosStars.lightMark(S.target()) + '% ' + (story ? 'lights this star' : 'moves it on')];
+    if (L.stage === 2) return ['', 'Still ' + a + nm, Math.ceil(S.RULES.strong / 10) + '/10 makes it ' + (story ? 'a main-sequence star' : 'strong')];
+    return ['', story ? 'Not lit yet' : 'Started', S.need(S.checkLength(id)) + ' ' + (story ? 'lights this star' : 'moves it on')];
   }
   function result() {
     var r = S.last; if (!r) try { r = S.last = JSON.parse(sessionStorage.getItem('cs-last-' + S.id)); } catch (e) {}
@@ -131,7 +131,7 @@ window.Pages = (function () {
       var again = r.type !== 'check' && r.type !== 'mixed' && r.star && !(L[r.star].stage === 3 && !L[r.star].fading) && !L[r.star].full;
       next = again ? S.task(L[r.star].fading ? 'review' : 'check', r.star, L[r.star].failed ? 'missed' : L[r.star].stage === 2 ? 'raise' : '') : S.tasks().filter(function (z) { return z.star !== r.star; })[0];
       if (again && r.type === 'improve') next.title = next.title.replace(/^(Review|Check) /, 'Check ') + ' again';
-      big = '<p class="lab">Next</p><h2>' + esc(next.title) + '</h2><p class="why">' + esc(next.why) + (next.len ? '<br>' + esc(next.len) : '') + '</p>' + gold(next);
+      big = '<p class="lab">Next</p><h2>' + esc(next.title) + '</h2><p class="why">' + esc(next.why) + (next.len ? '<br>' + esc(next.len) : '') + (next.pass ? '<br>' + esc(next.pass) : '') + '</p>' + gold(next);
     }
     if (r.type === 'mixed') side = '<h3>' + (S.story() ? 'Your three stars' : 'Your three key ideas') + '</h3><ul class="pts">' + r.stars.map(function (s) { var c = S.lastCheck(s), ch = change(s, r.before[s]); return '<li><a href="#star/' + s + '">' + Art.stage(L[s]) + '<span><b>' + esc(S.name(s)) + '</b><span>' + ch[1] + (ch[2] && ch[0] ? ' · ' + ch[2] : '') + '</span></span><b class="sc">' + c.got + '/' + c.of + '</b>' + I('go') + '</a></li>'; }).join('') + '</ul>';
     var rest = r.type === 'mixed' ? weak.slice(1) : r.pts;
@@ -143,7 +143,7 @@ window.Pages = (function () {
     if (r.type === 'improve') { var more = S.mine.weak.filter(function (z) { return z.star === r.star; }); if (more.length) side = '<h3>Also worth improving</h3><ul class="pts">' + more.slice(0, 2).map(function (p) { return '<li><button data-run="' + put(S.improve(p).run) + '"><span><b>' + esc(S.point(p.pt)) + '</b></span><b class="sc">' + p.lost + ' of ' + p.of + ' marks lost</b>' + I('go') + '</button></li>'; }).join('') + '</ul>'; }
     var ch = one ? change(r.star, r.before[r.star]) : null, sum = r.type === 'learn' ? '<p class="score wd">Finished</p>' : '<p class="score" aria-label="' + r.got + ' out of ' + r.of + '">' + r.got + '/' + r.of + '</p><div class="pips big n' + r.of + '" aria-hidden="true">' + pips(r.marks, r.of) + '</div>';
     return head(esc(name), '<span>' + ({ check: S.W.check(), mixed: '', improve: 'Improving', learn: 'Learn', practise: 'Practice' }[r.type]) + '</span>') + '<main class="wrap" id="main"><section class="panel result"><div class="sum">' + sum +
-      (ch ? '<div class="ch ' + ch[0] + '">' + (S.story() ? Art.night(L[r.star], ch[0]) : '<span class="stg">' + Art.stage(L[r.star]) + '</span>') + '<div><h2>' + ch[1] + '</h2><p>' + esc(ch[2]) + '</p></div></div>' : '') + '</div>' + (r.stop ? '<p class="stop">Stopped after ' + r.marks.length + (r.marks.length === 1 ? ' question' : ' questions') + ', because a pass was out of reach</p>' : '') +
+      (ch ? '<div class="ch ' + ch[0] + '">' + (S.story() ? Art.night(L[r.star], ch[0]) : '<span class="stg">' + Art.stage(L[r.star]) + '</span>') + '<div><h2>' + ch[1] + '</h2><p>' + esc(ch[2]) + '</p></div></div>' : '') + '</div>' + (r.stop ? '<p class="stop">Stopped after ' + r.marks.length + (r.marks.length === 1 ? ' question' : ' questions') + ', because ' + r.need + ' was out of reach</p>' : '') +
       '<div class="dn' + (side ? '' : ' solo') + '"><div class="mn">' + big + '</div>' + (side ? '<div class="sd">' + side + (r.type === 'check' && r.pts.length <= 2 && weak[0] ? Art.figure(weak[0].pt) : '') + '</div>' : '') + '</div><div class="end">' + (one ? link('#star/' + r.star, 'Back to ' + esc(S.name(r.star)), 'quiet') : '') + link('#home', 'Finish', 'line') + '</div></section></main>';
   }
 
@@ -154,7 +154,7 @@ window.Pages = (function () {
     var l = []; for (var i = 1; i <= 8; i++) { var m = S.topic(i).exam; l.push({ go: '#exams/' + i, ic: Art.topic(i), n: S.TOPICS[i], d: m.got != null ? m.got + ' of ' + m.answers + ' marks' : 'None tried yet', r: box(m, S.TOPICS[i]) }); }
     return list('Exam questions', l).replace('</section></main>', key() + '</section></main>');
   }
-  function labs() { return list('Labs', S.LABS.map(function (l) { var b = S.base.labs[l.t]; return { go: '../lightkeeper/sims/' + l.f, ic: Art.topic(l.t), n: l.n, d: b ? 'Best check ' + b[0] + '/' + b[1] : 'Not tried yet' }; })); }
+  function labs() { return list('Labs', S.LABS.map(function (l) { var b = S.base.labs[l.t]; return { go: '../lightkeeper/sims/' + l.f + '?route=' + LK_ROUTE, ic: Art.topic(l.t), n: l.n, d: b ? 'Best check ' + b[0] + '/' + b[1] : 'Not tried yet' }; })); }
   function skills() {     // only Drawing graphs is built so far
     return list('Skills', S.SKILLS.map(function (n, i) { var k = S.base.skills[i]; return { go: i === 1 ? '../lightkeeper/skills/index.html#8.3' : '', ic: I(['calcs', 'graph', 'bench', 'pen'][i]), n: n, d: i === 1 ? (k ? 'Mk ' + ['', 'I', 'II', 'III'][k] + ' reached' : 'Drawing graphs') : 'Under construction' }; }));
   }
@@ -173,6 +173,9 @@ window.Pages = (function () {
     menu(b, '<button data-act="target"><span>Target grade</span><b>' + (S.mine.target || '–') + '</b></button><button data-act="story" role="switch" aria-checked="' + S.story() + '"><span>Story</span><span class="sw"></span></button><p>Demo students</p>' +
       StudentDemo.ORDER.map(function (k) { var w = StudentDemo.WHO[k]; return '<button data-who="' + k + '"' + (k === S.id ? ' aria-current="true"' : '') + '><span>' + w.name + '</span><small>' + w.label + '</small></button>'; }).join('') + '<button data-act="reset"><span>Start ' + S.who + ' again</span></button>');
   }
+
+  /** Load afresh, without the demo options in the address, which would undo the change. */
+  function again(hash) { if (location.search) location.href = location.pathname + hash; else { location.hash = hash; location.reload(); } }
 
   /* ---- which page ---- */
   var shown = null;
@@ -203,7 +206,7 @@ window.Pages = (function () {
       b.closest('.rate').querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
     if (d.step) { S.mine.open = { star: d.star, step: b.getAttribute('aria-expanded') === 'true' ? '' : d.step }; S.save(); draw(); var f = document.querySelector('[data-step=' + d.step + ']'); if (f) f.focus({ preventScroll: true }); return; }
     if (d.grade) { var lit = function () { var l = S.life(); return S.STARS.filter(function (x) { return l[x.id].stage >= 2; }).length; }, n0 = lit(), n1; S.mine.target = +d.grade; S.save(); n1 = lit(); $('.pop .nr').textContent = n1 === n0 ? '' : n1 + ' ' + S.W.star(n1) + (S.story() ? ' lit, was ' : ' at this mark, was ') + n0 + '. Your results stay the same.'; document.querySelectorAll('[data-grade]').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
-    if (d.who) { S.setWho(d.who); location.href = location.pathname + '#home'; return location.reload(); }
+    if (d.who) { S.setWho(d.who); return again('#home'); }
     if (act === 'resume') { if (location.hash === '#run') draw(); else location.hash = '#run'; }
     if (act === 'reload') location.reload();
     if (act === 'tools') { shut(); LKT.open(0); }
@@ -211,8 +214,8 @@ window.Pages = (function () {
     if (act === 'nav') menu(b, $('.nav').innerHTML);
     if (act === 'target') targetPop();
     if (act === 'results') resultsPop(d.star);
-    if (act === 'story') { S.setStory(!S.story()); location.href = location.pathname + location.hash; location.reload(); }
-    if (act === 'reset') { S.reset(); location.href = location.pathname + '#home'; location.reload(); }
+    if (act === 'story') { S.setStory(!S.story()); again(location.hash); }
+    if (act === 'reset') { S.reset(); again('#home'); }
     if (act === 'shut') { shut(); draw(); }
     if (act === 'fold') { var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.parentNode.classList.toggle('open', o); }
   });
