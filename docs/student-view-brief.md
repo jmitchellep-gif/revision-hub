@@ -106,7 +106,8 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 - The number is always there, so nobody has to tell red from green.
 - The 1 to 5 rating buttons keep their agreed red, amber and green.
 - Nothing yet is an empty box, never 0%.
-- Fewer than 5 marks tried: show the marks, such as 1 / 2, with no colour. One or two answers can't judge a topic (*ours*).
+- **Not enough answers yet** (John, 22 Dec: "Yes, we build in a threshold"). The numbers are *ours*: 5 answers for a star; 10 answers across at least 3 stars for a topic. Until then, show "2 of 5 answers" with no colour or percentage. Teacher marks under 5 marks show as marks, such as 2 / 3, with no colour.
+- Marks lost are a fact, so the improving page can follow a single quiz.
 - The teacher view is still changing. Whatever it settles on, this follows.
 
 ## Four moments to design for

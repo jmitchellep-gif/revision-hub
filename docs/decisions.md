@@ -259,6 +259,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 22 Dec | No to teachers setting work through the teacher view: the website is student led. No to common wrong answers for the class |
 | 22 Dec | Question pages: one large question on a calm page, with a clear marked state and the reason |
 | 22 Dec | After a quiz, the student can go straight to an improving page built from what they just got wrong (John's idea). The details in `docs/student-view-brief.md` are ours |
+| 22 Dec | No judgement on a star or topic until there are enough answers. The threshold is John's; the numbers are ours: 5 answers for a star, 10 across at least 3 stars for a topic |
 | 22 Dec | **Ours, not John's:** a finished task offers the next one, and a star's page shows one step at a time. Asked by card, then withdrawn when he asked us to take the initiative |
 
 **Lighting a star** (John, 22 Dec, by card and in the project chat)
