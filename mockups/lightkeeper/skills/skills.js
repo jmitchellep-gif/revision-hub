@@ -123,10 +123,22 @@
       const t = svg.querySelector('.g-title:not([transform])'); if (!t) return;
       const vb = svg.viewBox.baseVal, k = w / vb.width, top = svg.getBoundingClientRect().top;
       const nums = [...svg.querySelectorAll('.g-num')].filter(n => n.getAttribute('text-anchor') === 'middle');
-      const below = Math.max(...nums.map(n => (n.getBoundingClientRect().bottom - top) / k));
+      const below = Math.max(...nums.map(n => vb.y + (n.getBoundingClientRect().bottom - top) / k));
       t.setAttribute('y', (below + 6).toFixed(1));
-      const h = (t.getBoundingClientRect().bottom - top) / k + 8;
-      svg.setAttribute('viewBox', '0 0 ' + vb.width + ' ' + h.toFixed(1)); svg.setAttribute('height', h.toFixed(1));
+      // a y-axis title goes just left of its numbers
+      const yt = svg.querySelector('.g-title[transform]'), left = svg.getBoundingClientRect().left;
+      if (yt) {
+        const yn = [...svg.querySelectorAll('.g-num[text-anchor="end"]')];
+        const nl = Math.min(...yn.map(n => vb.x + (n.getBoundingClientRect().left - left) / k));
+        const tw = yt.getBoundingClientRect().width / k, x = (nl - 8 - tw / 2).toFixed(1), y = yt.getAttribute('y');
+        yt.setAttribute('x', x); yt.setAttribute('transform', 'rotate(-90 ' + x + ' ' + y + ')');
+      }
+      // grow the drawing area to take in any text that would be cut off at its edges
+      let x0 = vb.x, x1 = vb.x + vb.width, y0 = vb.y;
+      svg.querySelectorAll('text').forEach(n => { if (n.style.display === 'none') return; const b = n.getBoundingClientRect();
+        x0 = Math.min(x0, vb.x + (b.left - left) / k - 2); x1 = Math.max(x1, vb.x + (b.right - left) / k + 2); y0 = Math.min(y0, vb.y + (b.top - top) / k - 2); });
+      const y1 = vb.y + (t.getBoundingClientRect().bottom - top) / k + 8;
+      svg.setAttribute('viewBox', [x0, y0, x1 - x0, y1 - y0].map(v => v.toFixed(1)).join(' ')); svg.setAttribute('height', (y1 - y0).toFixed(1)); svg.setAttribute('width', (x1 - x0).toFixed(1));
     });
   }
   window.addEventListener('resize', fitFigs);
@@ -142,7 +154,7 @@
   function learn(rung) {
     let b = '';
     if (S.step === 0) b = '<p class="rule">' + esc(rung.rule) + '</p><p class="hook">' + esc(rung.hook) + '</p>' + nextBtn();
-    else if (S.step === 1) b = '<p class="q" data-check="question">' + esc(rung.how.q) + '</p><div class="figw">' + rung.how.fig() + '</div>' + work(rung.how.steps) + nextBtn();
+    else if (S.step === 1) b = '<p class="q" data-check="question">' + esc(rung.how.q) + '</p><div class="figw">' + rung.how.fig() + '</div>' + work(typeof rung.how.steps === 'function' ? rung.how.steps() : rung.how.steps) + nextBtn();
     else if (S.step === 2) b = S.items.map((it, j) => choiceItem(it, j, true)).join('') + (S.items.every((_, j) => S.done[j]) ? nextBtn() : '');
     else if (S.step === 3) b = spotItem(S.items[0], 0, true) + (S.done[0] ? nextBtn() : '');
     else b = doit();
@@ -155,7 +167,7 @@
       const cls = done ? (o.k === it.answer ? ' right' : o.k === a ? ' wrong' : '') : (o.k === a ? ' on' : '');
       return '<button class="copt' + cls + '" data-pick="' + j + ':' + o.k + '"' + (done ? ' disabled' : '') + '><b>' + o.k + '</b>' + o.fig +
         (done && feedback && (o.k === a || o.k === it.answer) ? '<span class="why">' + esc(o.why) + '</span>' : '') + '</button>';
-    }).join('') + '</div>' + (done && feedback ? fb(right(it, a), right(it, a) ? 'Right' : 'Not this one') : '') + '</div>';
+    }).join('') + '</div>' + (done && feedback ? fb(right(it, a), right(it, a) ? 'Right' : 'Not yet: ' + it.answer) : '') + '</div>';
   }
 
   function spotItem(it, j, feedback) {
@@ -164,12 +176,12 @@
       '<ol class="lines">' + it.lines.map((l, i) => {
         const n = i + 1, cls = (String(n) === String(a) ? ' on' : '') + (done && n === it.bad ? ' bad' : '');
         return '<li><button class="lbtn' + cls + '" data-pick="' + j + ':' + n + '"' + (S.done[j] ? ' disabled' : '') + '><span class="ln">' + n + '</span>' +
-          (done && n === it.bad ? '<span class="tag">Error made here</span>' : '') +
+          (done && n === it.bad ? '<span class="tag">Error made here</span>' : done && it.carried[i] ? '<span class="tag dim">Follows from line ' + it.bad + '</span>' : '') +
           String(l[1]).split(' = ').map((part, k) => (k ? '' : '<span class="lhs">' + esc(l[0]) + '</span>') +
             '<span class="eqs">=</span><span class="rhs eq">' + esc(part) + '</span>').join('') + '</button></li>';
       }).join('') + '</ol>' +
       (feedback && !S.done[j] ? '<div class="after"><button class="btn main" data-act="check" data-j="' + j + '"' + (a ? '' : ' disabled') + '>Check</button></div>' : '') +
-      (done ? fb(right(it, a), right(it, a) ? 'Right: line ' + it.bad : 'Line ' + it.bad) + '<p class="whyline">' + esc(it.why) + '</p>' : '') + '</div>';
+      (done ? fb(right(it, a), right(it, a) ? 'Right' : 'Not yet: line ' + it.bad) + '<p class="whyline">' + esc(it.why) + '</p>' : '') + '</div>';
   }
 
   function fb(ok, word) { return '<p class="fb ' + (ok ? 'ok' : 'no') + '">' + (ok ? I.ok : I.no) + '<span>' + esc(word) + '</span></p>'; }
@@ -221,7 +233,7 @@
         const key = it.type === 'spot' ? 'line ' + it.bad : num(it.answer) + ' ' + it.unit;
         return '<details class="ritem"><summary><span class="rn">' + (j + 1) + '</span>' + (g ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') +
           '<span class="rq">' + esc(it.stem) + '</span><span class="ry">' + esc(yours) + (g ? '' : ' · Answer: ' + esc(key)) + '</span></summary>' +
-          '<div class="rb">' + figure(it) + (it.type === 'spot' ? '<p class="whyline">' + esc(it.why) + '</p>' : '') + work(it.steps) + '</div></details>';
+          '<div class="rb">' + (it.type === 'spot' ? spotItem(it, j, true).replace(/^<div class="qitem"><p[^>]*>.*?<\/p>/, '<div class="qitem">') : figure(it)) + work(it.steps) + '</div></details>';
       }).join('') +
       '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>';
   }

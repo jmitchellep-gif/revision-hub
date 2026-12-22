@@ -100,7 +100,8 @@ details.ritem[open] summary .rq{white-space:normal}
 
   .headrow .seg{align-self:flex-start}
   .copts{grid-template-columns:minmax(0,1fr)}
-  .lbtn{grid-template-columns:20px 7.4em 18px minmax(0,1fr);padding:6px 10px;font-size:16px}
+  .lbtn{grid-template-columns:18px 8.4em 16px minmax(0,1fr);padding:6px 8px;font-size:16px}
+  .lbtn .lhs,.work .wlhs{white-space:nowrap}
   .lbtn .lhs{line-height:1.2}
   .lbtn .tag{grid-column:2/-1;grid-row:auto;justify-self:start;padding-left:0;order:9}
   .copts.vals{grid-template-columns:minmax(0,1fr)}

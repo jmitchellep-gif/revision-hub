@@ -38,7 +38,7 @@
       o: {big, n, nBig, start, label, marks:[{k, letter}]}  (k = small squares from the start) */
   function strip(o) {
     const hasM = o.marks && o.marks.length;
-    const px = o.px || (o.n === 5 ? 130 : 150), L = 34, T = hasM ? 34 : 8, H = o.h || 1, W = o.nBig;
+    const px = o.px || (o.n === 5 ? 170 : 200), L = 34, T = hasM ? 34 : 8, H = o.h || 1, W = o.nBig;
     const w = L * 2 + W * px, h = T + H * px + (o.title === false ? 48 : 92);
     let s = paper(L, T, W, H, o.n, px);
     s += el('line', { x1: L, y1: T + H * px, x2: L + W * px, y2: T + H * px, class: 'g-ax' });
@@ -55,7 +55,7 @@
   /** A graph with both axes and one plotted point.
       o: {x:{big,n,nBig,label}, y:{...}, p:{kx, ky, letter}} (both axes start at 0; k = small squares) */
   function graph(o) {
-    const px = 90, L = 130, T = 14, W = o.x.nBig, H = o.y.nBig, ax = o.x, ay = o.y;
+    const px = 100, L = 130, T = 14, W = o.x.nBig, H = o.y.nBig, ax = o.x, ay = o.y;
     const nx = ax.n, ny = ay.n;
     // one paper, small squares sized for each axis separately (both are drawn with the same big square)
     let s = '';
@@ -90,5 +90,8 @@
     return el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': 'Oscilloscope trace' }, s);
   }
 
-  window.COSMOS_GRAPH = { num, lab, strip, graph, scope, esc };
+  /** Phones get 5 small squares to a big square, so each can still be counted when the figure shrinks. */
+  function narrow() { return typeof matchMedia === 'function' && matchMedia('(max-width: 760px)').matches; }
+
+  window.COSMOS_GRAPH = { narrow, num, lab, strip, graph, scope, esc };
 })();
