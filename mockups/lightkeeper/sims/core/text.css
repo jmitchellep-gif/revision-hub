@@ -23,6 +23,3 @@ body.quiet #ovctl .ecbtn button:not(:disabled):not(.lk){opacity:1 !important;fil
 .modal .box.x9 .mk i{letter-spacing:.02em;text-transform:none}
 .lb-miss .btn{white-space:normal;text-align:left;justify-content:flex-start}
 #lqpop .btn,#lqpop .lb-foot *{font-size:1.0625rem}
-/* pop-ups close on a click outside, Esc or Done */
-.modal .x{width:auto;height:44px;padding:0 16px;font-size:0;border-radius:12px}
-.modal .x::after{content:"Done";font-size:1rem;font-weight:700}

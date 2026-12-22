@@ -171,7 +171,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .modal .box.sm{width:min(440px,100%)}
 .modal .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}
 .modal h2{margin:0;font-size:1.2rem}
-.modal .x{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line2);background:var(--card2);cursor:pointer;font-size:1.2rem;line-height:1;flex:none}
+.modal .x{height:44px;padding:0 16px;font-weight:700;border-radius:12px;border:1.5px solid var(--line2);background:var(--card2);cursor:pointer;font-size:1rem;line-height:1;flex:none}
 .modal p{line-height:1.5;color:#d3e0e5;margin:0 0 10px}
 .modal dt{font-weight:700;margin-top:12px}
 .modal dd{margin:4px 0 0;line-height:1.5;color:#d3e0e5}

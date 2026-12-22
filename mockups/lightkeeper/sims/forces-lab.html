@@ -176,7 +176,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .modal .box.sm{width:min(440px,100%)}
 .modal .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}
 .modal h2{margin:0;font-size:1.2rem}
-.modal .x{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line2);background:var(--card2);cursor:pointer;font-size:1.2rem;line-height:1;flex:none}
+.modal .x{height:44px;padding:0 16px;font-weight:700;border-radius:12px;border:1.5px solid var(--line2);background:var(--card2);cursor:pointer;font-size:1rem;line-height:1;flex:none}
 .modal p{line-height:1.5;color:#d3e0e5;margin:0 0 10px}
 .modal dt{font-weight:700;margin-top:12px}
 .modal dd{margin:4px 0 0;line-height:1.5;color:#d3e0e5}
@@ -1638,7 +1638,7 @@ function quizAct(a, el){
 /* ----- modal and in-app confirm ----- */
 function openModal(html, cls=''){ const b = $('#modalBox'); b.className = 'box ' + cls; b.innerHTML = html; $('#modal').classList.remove('hidden'); }
 function closeModal(){ $('#modal').classList.add('hidden'); }
-const modalHead = t => `<div class="head"><h2>${t}</h2><button class="x" data-close aria-label="Close">×</button></div>`;
+const modalHead = t => `<div class="head"><h2>${t}</h2><button class="x" data-close>Done</button></div>`;
 $('#modal').addEventListener('click', e => { if(e.target.id === 'modal' || e.target.closest('[data-close]')) closeModal(); });
 let confirmCb = null;
 function confirmBox(title, text, yes, cb){
@@ -1981,7 +1981,6 @@ function figGraph(r, o){
   /* v12 (item 108): point at the graph to get read-off lines to both axes; click to keep them */
   const cf = o.curves.length === 1 && o.curves[0].f && !o.points ? o.curves[0].f : null, snap = p => cf ? {x:p.x, y:clamp(Y(cf((p.x - L)/Wd*o.xmax)), T, T + Ht)} : p;
   BRD.g = {L, T, Wd, Ht}; for(const p of [BRD.p, BRD.h]) if(p && p.x >= L && p.x <= L + Wd && p.y >= T && p.y <= T + Ht){ const q = snap(p); readMark(q.x, q.y, L, T, Wd, Ht, p === BRD.p); }
-  if(!BRD.p && !BRD.h) pill('Point at the graph to read it', L + Wd/2, T + 18, {align:'center', size:12, bar:C.sky});
   return {X, Y, L, T, Wd, Ht};
 }
 /* a simple data table drawn on the board */
@@ -2075,7 +2074,7 @@ function finishRound(c, ended){ if(c.logged) return; c.logged = true; toStars(c)
   delete PROG.check[app.sim.id]; delete SAVED.check[app.sim.id]; saveProg(); }
 const labName = id => (SIMS.find(s => s.id === id) || {name:id}).name;
 Storage.partName = labName;
-function scoreDate(t){ const d = new Date(t); return d.toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'}) + ', ' + d.toLocaleTimeString(undefined, {hour:'2-digit', minute:'2-digit'}); }
+function scoreDate(t){ const d = new Date(t); return d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}).replace(',', '') + ', ' + d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit', hour12:false}); }
 /* v36: My scores reads the saved results records (this lab's Check rounds) */
 function roundsFor(id){ const v = (r, n) => { const m = r.measurements.find(x => x.name === n); return m ? m.value : null; };
   return Storage.results({lab:LAB.id, part:id, activity:'check'}).map(r => { const n = +(String((r.measurements.find(x => x.name === 'Right first time') || {}).unit || '').match(/\d+/) || [10])[0];
@@ -3866,7 +3865,7 @@ SIMS.push({
 function boardB0(title){ boardBg(title); }
 /* Check figures for this tab (simple shapes, no pictures) */
 function figShip(r, F, m){ const nw = r.w < 480, b = nw ? 66 : 80, cx = nw ? r.x + b + 18 : r.x + r.w*.3, cy = r.y + r.h*.5; ctx.fillStyle = '#c9d3e6'; rr(cx - b, cy - 30, 2*b, 60, 10); ctx.fill(); ctx.strokeStyle = '#3e4b51'; ctx.lineWidth = 2.5; ctx.stroke();
-  pill(typeof m === 'number' ? m + ' kg' : m, cx, cy, {align:'center', size:16, w:800, bg:'rgba(10,16,22,.88)'});
+  pill(typeof m === 'number' ? m + ' kg' : nw ? m.replace(' and ', ', ') : m, cx, cy, {align:'center', size:16, w:800, bg:'rgba(10,16,22,.88)'});
   fLabArrow(cx + b + 6, cy, 100, 0, FC.res, typeof F === 'number' ? `Resultant force ${F} N` : 'Same resultant force', {size:15, up:nw ? 48 : 0});
   ctx.fillStyle = '#3a2b1e'; ctx.fillRect(r.x + 20, cy + 30, r.w - 40, 8); }
 function figCarA(r, top, acc){ const nw = r.w < 480, cw = nw ? 130 : 200, cx = nw ? r.x + 90 : r.x + r.w*(r.w < 620 ? .27 : .33), y = r.y + r.h*.62; ctx.fillStyle = '#3d4549'; ctx.fillRect(r.x + 20, y, r.w - 40, 30); carPic(cx, y, cw); pill(top, cx, y - (nw ? 118 : 95), {align:'center', size:16, w:800}); fLabArrow(cx + cw/2 + 10, y - (nw ? 26 : 40), 80, 0, FC.acc, 'Acceleration ' + acc, {hollow:true, size:15, up:nw ? 52 : 0}); }
@@ -4891,7 +4890,7 @@ SIMS.push({
     const T = [
       [1, () => { const F = pick([5, 8, 20, 40]), d = pick([.2, .25, .5, 1.5]); return {kind:'board', q:`A force of ${F} N acts ${d} m from a pivot, at right angles. What is its moment?`, a:{type:'num', v:+(F*d).toFixed(2), unit:'N m', label:'Moment', wv:{[+(F/d).toFixed(2)]:'Multiply: moment = force × distance.'}}, fig:() => { const r = boardBg('A spanner'); figSpanner(r, F + ' N', d + ' m'); }, why:`${F} × ${d} = ${fxn(F*d)} N m.`, hint:'Moment = force × distance.'}; }],
       [2, () => { const M = pick([6, 12, 15]), d = pick([.3, .5, .6]); return {kind:'board', q:`A moment of ${M} N m is needed to turn a nut. The spanner is ${d} m long. What force is needed at the end?`, a:{type:'num', v:+(M/d).toFixed(1), unit:'N', label:'Force', wv:{[+(M*d).toFixed(2)]:'F = moment ÷ distance.'}}, fig:() => { const r = boardBg('A spanner'); figSpanner(r, '? N', d + ' m'); }, why:`F = ${M} ÷ ${d} = ${fxn(+(M/d).toFixed(1))} N.`, hint:'F = moment ÷ distance.'}; }],
-      [2, () => { const WL = pick([4, 6, 8]), dL = pick([.2, .3]), WR = pick([2, 3, 4]); const dR = WL*dL/WR; if(dR > .6 || Math.abs(dR*100 - Math.round(dR*100)) > 1e-6) return null; return {kind:'board', q:`The beam is balanced. How far from the pivot is the ${WR} N weight?`, a:{type:'num', v:+dR.toFixed(2), unit:'m', label:'Distance', wv:{[dL]:'The weights are different, so the distances are different too.'}}, fig:bal({W:WL + ' N', d:dL + ' m', dd:dL}, {W:WR + ' N', d:'?', dd:dR}), why:`${WL} × ${dL} = ${WR} × d, so d = ${fxn(+dR.toFixed(2))} m.`, hint:'Clockwise moment = anticlockwise moment.'}; }],
+      [2, () => { const WL = pick([4, 6, 8]), dL = pick([.2, .3]), WR = pick([2, 3, 4]); const dR = WL*dL/WR; if(dR > .5 || Math.abs(dR*100 - Math.round(dR*100)) > 1e-6) return null; return {kind:'board', q:`The beam is balanced. How far from the pivot is the ${WR} N weight?`, a:{type:'num', v:+dR.toFixed(2), unit:'m', label:'Distance', wv:{[dL]:'The weights are different, so the distances are different too.'}}, fig:bal({W:WL + ' N', d:dL + ' m', dd:dL}, {W:WR + ' N', d:'?', dd:dR}), why:`${WL} × ${dL} = ${WR} × d, so d = ${fxn(+dR.toFixed(2))} m.`, hint:'Clockwise moment = anticlockwise moment.'}; }],
       [2, () => { const dL = pick([.2, .4]), WL = pick([3, 5, 6]), dR = pick([.3, .5]); const WR = WL*dL/dR; if(Math.abs(WR*10 - Math.round(WR*10)) > 1e-6) return null; return {kind:'board', q:'The beam is balanced. What is the weight on the right?', a:{type:'num', v:+WR.toFixed(1), unit:'N', label:'Weight', wv:{[WL]:'Equal weights only balance at equal distances.'}}, fig:bal({W:WL + ' N', d:dL + ' m', dd:dL}, {W:'?', d:dR + ' m', dd:dR}), why:`${WL} × ${dL} = W × ${dR}, so W = ${fxn(+WR.toFixed(1))} N.`, hint:'Clockwise moment = anticlockwise moment.'}; }],
       [3, () => { const [a, b] = pick([[6, 3], [2, 5], [3, 6], [4, 1], [5, 2]]), WR = 6, dR = (a*.2 + b*.4)/WR; return {kind:'board', q:`Two weights hang on the left: ${a} N at 0.2 m and ${b} N at 0.4 m. Where must a 6 N weight go on the right to balance?`, a:{type:'num', v:+dR.toFixed(2), unit:'m', label:'Distance', wv:{[+((a + b)*.3/6).toFixed(2)]:'Work out each moment separately, then add them.'}}, fig:() => { const r = boardBg('Two weights on one side'); figBeam(r, {W:b + ' N', d:'0.4 m', dd:.4}, {W:'6 N', d:'?', dd:.32}, {W:a + ' N', d:'0.2 m', dd:.2}); }, why:`Anticlockwise: ${a} × 0.2 + ${b} × 0.4 = ${fxn(a*.2 + b*.4)} N m. 6 × d = ${fxn(a*.2 + b*.4)}, d = ${fxn(+dR.toFixed(2))} m.`, hint:'Add the moments on the left.'}; }],
       [1, () => ({kind:'board', q:'Why is a door handle put far from the hinges?', a:mcqW([['A bigger distance gives a bigger moment for the same force', ''], ['It makes the door lighter', 'The handle’s position does not change the door’s weight.'], ['The force is bigger there', 'You choose the force. The distance makes the turning effect bigger.'], ['So the door cannot turn the other way', 'The handle position does not stop it turning either way.']]), fig:() => { const r = boardBg('A door'); figDoor(r); }, why:'Moment = force × distance: a bigger distance gives a bigger turning effect for the same push.', hint:'Moment = force × distance.'})],
@@ -4942,8 +4941,8 @@ function figSpanner(r, F, d){ const y = r.y + r.h*.5, x0 = r.x + r.w*.25, x1 = r
   fLabArrow(x1 - 10, y - 110, 0, 96, FC.push, F, {lx:14, size:16}); fArrow(x0, y + 50, x1 - 10, y + 50, '#cfe0e6', {lw:2}); fArrow(x1 - 10, y + 50, x0, y + 50, '#cfe0e6', {lw:2}); pill(d, (x0 + x1)/2, y + 50, {align:'center', size:16, w:800}); pill('Pivot (the nut)', x0, y + 84, {align:'center', size:13}); }
 function figDoor(r){ const x0 = r.x + r.w*.3, y0 = r.y + 20, w = r.w*.4, h = r.h - 40; ctx.fillStyle = '#8a6440'; ctx.fillRect(x0, y0, w, h); ctx.fillStyle = '#3e4b51'; for(const yy of [y0 + 30, y0 + h - 40]) ctx.fillRect(x0 - 6, yy, 10, 22); dot(x0 + w - 22, y0 + h*.55, 8, '#e8e0c8'); pill('Hinges (pivot)', x0 - 12, y0 + h/2, {align:'right', size:14}); pill('Handle', x0 + w + 12, y0 + h*.55, {size:14}); }
 function figBridge(r, lab, x, lorry){ const x0 = r.x + 50, x1 = r.x + r.w - 50, by = r.y + r.h*.55, pxm = (x1 - x0)/4; ctx.fillStyle = '#5b6770'; for(const xx of [x0, x1]){ ctx.beginPath(); ctx.moveTo(xx, by + 8); ctx.lineTo(xx - 24, by + 70); ctx.lineTo(xx + 24, by + 70); ctx.closePath(); ctx.fill(); }
-  ctx.fillStyle = '#8fa1b3'; ctx.fillRect(x0 - 14, by - 6, x1 - x0 + 28, 14); for(let m = 0; m <= 4; m++) txt(m + ' m', x0 + m*pxm, by + 24, {size:13, color:'#cfe0e6', align:'center'}); pill('A', x0, by + 86, {align:'center', size:15, w:800}); pill('B', x1, by + 86, {align:'center', size:15, w:800});
-  const lx = x0 + x*pxm; if(lorry){ carPic(lx, by - 6, 120); fLabArrow(lx + 70, by - 40, 80, 0, FC.vel, 'Velocity', {hollow:true, lx:0, ly:-18}); } else crate(lx - 32, by - 70, 64, lab); }
+  ctx.fillStyle = '#8fa1b3'; ctx.fillRect(x0 - 14, by - 6, x1 - x0 + 28, 14); for(let m = 0; m <= 4; m++) txt(m + ' m', x0 + m*pxm + (m === 0 ? -36 : m === 4 ? 36 : 0), by + 24, {size:15, color:'#cfe0e6', align:'center'}); pill('A', x0, by + 86, {align:'center', size:15, w:800}); pill('B', x1, by + 86, {align:'center', size:15, w:800});
+  const lx = x0 + x*pxm; if(lorry){ carPic(lx, by - 6, 120); fLabArrow(lx + 70, by - 40, 80, 0, FC.vel, 'Velocity', {hollow:true, size:15, up:24}); } else crate(lx - 32, by - 70, 64, lab); }
 /* ===== v20 (items 231–233): Beyond the spec. One extra per lab: a short story with moving pictures, opened from a button in Explore. Not taught in Learn, not asked in Check. ===== */
 const BEY = {}, BW = 820, BEYIMG = {}, BEYPIC = {};
 let BH = 300;

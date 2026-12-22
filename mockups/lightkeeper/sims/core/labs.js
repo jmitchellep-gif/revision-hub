@@ -563,7 +563,7 @@ function quizAct(a, el){
 /* ----- modal and in-app confirm ----- */
 function openModal(html, cls=''){ const b = $('#modalBox'); b.className = 'box ' + cls; b.innerHTML = html; $('#modal').classList.remove('hidden'); }
 function closeModal(){ $('#modal').classList.add('hidden'); }
-const modalHead = t => `<div class="head"><h2>${t}</h2><button class="x" data-close aria-label="Close">×</button></div>`;
+const modalHead = t => `<div class="head"><h2>${t}</h2><button class="x" data-close>Done</button></div>`;
 $('#modal').addEventListener('click', e => { if(e.target.id === 'modal' || e.target.closest('[data-close]')) closeModal(); });
 let confirmCb = null;
 function confirmBox(title, text, yes, cb){
@@ -906,7 +906,6 @@ function figGraph(r, o){
   /* v12 (item 108): point at the graph to get read-off lines to both axes; click to keep them */
   const cf = o.curves.length === 1 && o.curves[0].f && !o.points ? o.curves[0].f : null, snap = p => cf ? {x:p.x, y:clamp(Y(cf((p.x - L)/Wd*o.xmax)), T, T + Ht)} : p;
   BRD.g = {L, T, Wd, Ht}; for(const p of [BRD.p, BRD.h]) if(p && p.x >= L && p.x <= L + Wd && p.y >= T && p.y <= T + Ht){ const q = snap(p); readMark(q.x, q.y, L, T, Wd, Ht, p === BRD.p); }
-  if(!BRD.p && !BRD.h) pill('Point at the graph to read it', L + Wd/2, T + 18, {align:'center', size:12, bar:C.sky});
   return {X, Y, L, T, Wd, Ht};
 }
 /* a simple data table drawn on the board */
@@ -992,7 +991,7 @@ function finishRound(c, ended){ if(c.logged) return; c.logged = true; toStars(c)
   delete PROG.check[app.sim.id]; delete SAVED.check[app.sim.id]; saveProg(); }
 const labName = id => (SIMS.find(s => s.id === id) || {name:id}).name;
 Storage.partName = labName;
-function scoreDate(t){ const d = new Date(t); return d.toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'}) + ', ' + d.toLocaleTimeString(undefined, {hour:'2-digit', minute:'2-digit'}); }
+function scoreDate(t){ const d = new Date(t); return d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}).replace(',', '') + ', ' + d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit', hour12:false}); }
 /* v36: My scores reads the saved results records (this lab's Check rounds) */
 function roundsFor(id){ const v = (r, n) => { const m = r.measurements.find(x => x.name === n); return m ? m.value : null; };
   return Storage.results({lab:LAB.id, part:id, activity:'check'}).map(r => { const n = +(String((r.measurements.find(x => x.name === 'Right first time') || {}).unit || '').match(/\d+/) || [10])[0];

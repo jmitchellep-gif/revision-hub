@@ -34,7 +34,7 @@
   const tx = txt, tz = tw, zs = z => isPhone() && (inDraw || isBoard()) ? Math.max(z || 14, 13) : z; txt = (s, x, y, o = {}) => tx(s, x, y, Object.assign({}, o, {size:zs(o.size)})); tw = (s, z, w) => tz(s, zs(z), w);
   const fd = fitDDov; fitDDov = el => { if(isPhone()){ if(el.firstElementChild) el.firstElementChild.style.zoom = ''; } else fd(el); };
   /* labels stay on the screen; one whose place is off the screen is left out */
-  pill = function(s, x, y, o = {}){ const bd = isBoard(), m = bd ? 26 : 4; if(isPhone() && inDraw && o.align === 'center' && (x < 0 || x > W)) return 0; if(!isPhone() || !(inDraw || bd) || x < 0 || x > W) return pl(s, x, y, o); let q = o, w; const wide = z => tw(s, Math.round(z*1.12), o.w || 650) + (o.pad || 9)*2 + (o.bar ? 4 : 0);
+  pill = function(s, x, y, o = {}){ const bd = isBoard(), m = bd ? 36 : 4; if(isPhone() && inDraw && o.align === 'center' && (x < 0 || x > W)) return 0; if(!isPhone() || !(inDraw || bd) || x < 0 || x > W) return pl(s, x, y, o); let q = o, w; const wide = z => tw(s, Math.round(z*1.12), o.w || 650) + (o.pad || 9)*2 + (o.bar ? 4 : 0);
     w = wide(o.size || 13); while(w > W - 2*m && (q.size || 13) > 10){ q = Object.assign({}, q, {size:(q.size || 13) - .5}); w = wide(q.size); }
     const l = q.align === 'center' ? x - w/2 : q.align === 'right' ? x - w : x, d = clamp(l, m, Math.max(m, W - w - m)) - l; return pl(s, x + d, y, q); };
 
