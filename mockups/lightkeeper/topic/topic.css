@@ -319,3 +319,5 @@ input,select,textarea,button{font:inherit}
 .qfig a{display:inline-block;max-width:100%}
 /* narrow phones: the widest bank tables (seven columns) drop to the caption size to fit */
 @media (max-width:420px){.qtab{font-size:var(--fs-cap)}.qtab th,.qtab td{padding:6px 2px}}
+/* the top bar runs the full width under the tools rail (the rail keeps the body clear on the right) */
+@media (min-width:601px){body.has-toolrail .top{margin-right:-156px;padding-right:184px}body.lt-open.has-toolrail .top{margin-right:calc(-1 * min(520px,45vw));padding-right:calc(28px + min(520px,45vw))}}
