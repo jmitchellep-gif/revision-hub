@@ -173,7 +173,7 @@ function questionHTML(p, st, lock){
   }
   return h;
 }
-// mark the student's own words that match a scheme point (underline + bold, never colour alone)
+// mark the student's own words that match a scheme point (underline, never a tick: a matching word is not a right idea)
 function highlight(ans, p){
   if (!String(ans).trim()) return '<span class="none">No answer written.</span>';
   var keys = []; p.ms.forEach(function(m, i){ if (isPoint(p, i)) kwFor(p, i).forEach(function(forms){ forms.forEach(function(f){ keys = keys.concat(toks(f)); }); }); });
@@ -184,13 +184,13 @@ function markingHTML(p, st){
   var h = '<div class="mhead"><h2>Mark it with the mark scheme</h2>' +
     '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button></div>';
   if (p.ans && !st.auto && String(st.fin || "").trim()) h += '<p class="hint">' + finalNice(st.fin) + (p.ans.u ? " " + esc(p.ans.u) : "") + ' isn\'t a final answer the scheme accepts, so tick the method marks you earned.</p>';
-  if (g) h += '<p class="hint">Tick each point your answer makes. The words that earn each point are listed; yours are marked in your answer.</p>';
+  if (g) h += '<p class="hint">Underlined: key words your answer uses. A word on its own doesn\'t earn the mark; tick a point only if your answer says the whole idea correctly.</p>';
   h += '<ol class="ms">' + p.ms.map(function(m, i){
     if (!isPoint(p, i)) return '<li class="note"><span class="pt">' + rich(m) + '</span></li>';
     var on = !!st.ticks[i], kw = g && !onPaper(p) ? kwFor(p, i) : [];
     return '<li class="' + (on ? "on" : "") + '"><button class="tick" data-tick="' + i + '" aria-pressed="' + on + '" aria-label="I made this point"' + (st.done ? " disabled" : "") + '>' + (on ? ic("tick") : "") + '</button>' +
       '<div><span class="pt">' + rich(cleanPoint(m)) + '</span>' +
-      (kw.length ? '<span class="kw">' + kw.map(function(forms){ var y = kwUsed(st.ans, forms); return '<span class="chipw' + (y ? " y" : "") + '">' + (y ? ic("tick") : "") + rich(forms[0]) + '</span>'; }).join("") + '</span>' : '') + '</div></li>';
+      (kw.length ? '<span class="kw">' + kw.map(function(forms){ var y = kwUsed(st.ans, forms); return '<span class="chipw' + (y ? " y" : "") + '">' + rich(forms[0]) + '</span>'; }).join("") + '</span>' : '') + '</div></li>';
   }).join("") + '</ol>';
   if (g && (p.accepted.length || p.rejected.length)) h += '<div class="acc">' + (p.accepted.length ? '<p><b>Also accepted:</b> ' + p.accepted.map(rich).join("; ") + '</p>' : '') + (p.rejected.length ? '<p><b>Not accepted:</b> ' + p.rejected.map(rich).join("; ") + '</p>' : '') + '</div>';
   if (g && p.er.errors.length) h += '<div class="didyou"><div class="k">Did you…?</div><ul>' + p.er.errors.map(function(e){ return '<li>' + rich(e) + '</li>'; }).join("") + '</ul><p class="small">Common slips from the examiners\' report.</p></div>';

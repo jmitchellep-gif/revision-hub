@@ -57,7 +57,7 @@ h1.title{margin:0;font:800 32px/1.15 var(--font-head)}
 .split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;grid-column:1/-1}
 .reward{display:flex;gap:16px;align-items:center}
 .reward .card{flex:none;width:92px;height:128px;border-radius:10px;border:2px dashed var(--edge2);display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:var(--fs-cap);text-align:center;padding:6px}
-.box h2{margin:0;font:800 21px/1.2 var(--font-head);display:flex;align-items:center;gap:10px}
+.box h2{margin:0;font:800 21px/1.2 var(--font-head);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .box h2 svg{width:24px;height:24px;color:var(--mut)}
 .box h2 .chip{margin-left:auto}
 .box p{margin:0;color:var(--mut)}
@@ -147,7 +147,7 @@ input.tx{min-height:var(--tap);max-width:420px} input.tx.num{max-width:200px}
 .inrow{display:flex;gap:10px;align-items:center}
 .unit{color:var(--mut)}
 .ans.locked{background:rgba(255,255,255,.02);border:1px dashed var(--edge2);border-radius:12px;padding:12px 14px;white-space:normal}
-.ans.locked mark{background:none;color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-color:var(--info);text-decoration-thickness:2px;text-underline-offset:3px}
+.ans.locked mark{background:none;color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-color:var(--mut);text-decoration-thickness:2px;text-underline-offset:3px}
 .ans .none{color:var(--dim)}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--tap);padding:8px 14px;text-align:left;background:var(--panel2);border:1px solid var(--edge2);border-radius:12px}
@@ -179,7 +179,8 @@ li.on .tick{border-color:var(--done)}
 ol.ms .pt{display:block;color:var(--ink);padding-top:9px}
 .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chipw{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border:1px solid var(--edge2);border-radius:999px;font-size:var(--fs-cap);color:var(--mut)}
-.chipw.y{color:var(--ink);border-color:var(--info);font-weight:700} .chipw svg{width:14px;height:14px;color:var(--info)}
+/* a key word the answer uses: underlined like the same word in the answer; no tick or "right" colour, because a word is not an idea */
+.chipw.y{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mut);text-decoration-thickness:2px;text-underline-offset:3px}
 .acc p,.didyou p{margin:4px 0;font-size:var(--fs-small)}
 .didyou{padding:10px 14px;border:1px solid var(--edge2);border-radius:12px}
 .didyou ul{margin:4px 0;padding-left:20px;color:var(--ink)}
@@ -285,3 +286,4 @@ input,select,textarea,button{font:inherit}
 .qtext,.ritem .q,.worked .q{font-size:20px;line-height:1.45}
 .stem,.prev{font-size:18px;line-height:1.5}
 .prev .plab{font-size:var(--fs-cap)}
+.split.one{grid-template-columns:minmax(0,1fr)}
