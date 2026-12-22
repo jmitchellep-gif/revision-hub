@@ -163,6 +163,7 @@ The status map (`docs/status-map/index.html`, live on Pages) gives % per area; l
 | Rocket view (`rocket.html`) | Built: task list builds parts, tower plaques, fuel gauge, demo states, launch sequence. Uses Starship cutaway art. |
 | Launch | Sequence wired, but **stills show the old rocket** (redo needed). |
 | Radioactivity pathway | Topic map + 9 star pages (`topic/radioactivity.html`); Star check pool complete (339 items, 546 versions, all 9 stars, tests pass); links from Home, map and chart. Still to do: Learn cards per spec point, lab deep links, Spot-the-error practice set, guided marking screen. |
+| Simulation labs (22 Dec) | Radioactivity, Forces and the first section of Electricity are in `mockups/lightkeeper/sims/`; order, status and how to build one: `docs/labs-plan.md`. |
 | Quote cards (`quote-cards.html`) | Pack-opening demo built; art and set themes placeholders. |
 | Books (`book-open.html`) | Covers + spines done; opening animation built. Prelude cover still reuses Foundation. |
 | Profile, tools | `profile.js`, `tools.js` built (equation sheet copied from Pearson's booklet). |
