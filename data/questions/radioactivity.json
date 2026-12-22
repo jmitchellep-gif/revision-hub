@@ -2373,12 +2373,17 @@
    "stem": "Which definition of isotopes would score the mark?",
    "options": [
     {
-     "t": "Atoms of one element with the same number of protons but different numbers of neutrons.",
+     "t": "Forms of an element whose nuclei hold different numbers of neutrons.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Atoms of one element with the same number of protons but different numbers of electrons.",
+     "t": "Atoms of one element that have different numbers of protons in the nucleus.",
+     "ok": false,
+     "why": "The number of protons fixes the element. Change it and you have a different element, not an isotope."
+    },
+    {
+     "t": "Atoms of one element that have gained or lost some of their electrons.",
      "ok": false,
      "why": "Gaining or losing electrons makes an ion. Isotopes differ inside the nucleus: in the number of neutrons."
     },
@@ -2386,11 +2391,6 @@
      "t": "Atoms of different elements that have the same mass number as each other.",
      "ok": false,
      "why": "Isotopes are always one element. Atoms of different elements can share a mass number without being isotopes."
-    },
-    {
-     "t": "Atoms of one element with the same mass number but different numbers of neutrons.",
-     "ok": false,
-     "why": "Same protons with different neutrons gives a different mass number, so the mass numbers can't be the same."
     }
    ],
    "feedback": "Isotopes have the same number of protons, so they are the same element, but different numbers of neutrons, so their mass numbers differ.",
@@ -10448,30 +10448,21 @@
    "type": "typed",
    "level": 1,
    "stem": "Complete the definition. The half-life of a radioactive isotope is the time taken for the ________ of a sample to fall to half its starting value.",
-   "answer_hint": "A few words",
+   "answer_hint": "",
    "accept": [
     "activity",
     "radioactivity",
     "count rate",
     "rate of decay",
-    "decay rate",
-    "counts per second",
-    "decays per second",
-    "number of nuclei",
-    "number of unstable nuclei",
-    "number of radioactive nuclei",
-    "number of undecayed nuclei",
-    "radioactive nuclei",
-    "unstable nuclei",
-    "number of unstable atoms",
-    "number of radioactive atoms",
-    "number of undecayed atoms"
+    "decay rate"
    ],
    "reject": [
     "mass",
     "energy",
     "reactivity",
-    "actively"
+    "actively",
+    "number of nuclei",
+    "number of decayed nuclei"
    ],
    "tests": {
     "right": [
@@ -10489,15 +10480,57 @@
     "activity"
    ],
    "reject_why": {
-    "mass": "The mass hardly changes. A nucleus that decays is still there, as a new nucleus with nearly the same mass.",
+    "mass": "The mass hardly changes: each nucleus that decays becomes a new nucleus of nearly the same mass.",
     "reactivity": "Reactivity is about chemical reactions. Here it is the activity: the number of decays each second.",
     "actively": "The word needed is the activity: the number of decays each second.",
+    "number of nuclei": "Close, but it must be the nuclei that can still decay: the unstable ones.",
+    "number of decayed nuclei": "The decayed nuclei go up, not down. It is the undecayed (unstable) nuclei that halve.",
     "energy": "Energy isn't what is measured. The activity, the number of decays each second, halves in each half-life."
    },
    "use": [
     "sample"
    ],
    "source": "original",
+   "accept_if": [
+    [
+     "undecayed"
+    ],
+    [
+     "unstable"
+    ],
+    [
+     "radioactive"
+    ],
+    [
+     "activity"
+    ],
+    [
+     "radioactivity"
+    ],
+    [
+     "count",
+     "rate"
+    ],
+    [
+     "decay",
+     "rate"
+    ],
+    [
+     "decays",
+     "second"
+    ],
+    [
+     "counts",
+     "second"
+    ]
+   ],
+   "reject_words": [
+    "decayed",
+    "stable",
+    "mass",
+    "energy",
+    "not"
+   ],
    "kind": "Definition"
   },
   {
@@ -13042,7 +13075,7 @@
    "type": "multi",
    "pick": "all",
    "level": 2,
-   "stem": "A hospital sterilises sealed packs of syringes with gamma rays. Which statements would score marks in explaining why gamma is used? Choose all that would score.",
+   "stem": "A hospital sterilises sealed packs of syringes with gamma rays. Which statements would score marks in explaining why gamma is used? Choose all of them.",
    "options": [
     {
      "t": "Gamma rays pass through the sealed packaging.",
@@ -13818,24 +13851,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Irradiated food holds no radiation; none of it is left behind.",
+      "t": "They do not become radioactive, as the source never touches them.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Some radiation stays in them; gamma is too weak to cause harm.",
+      "t": "They do not become radioactive, as gamma rays are too weak to.",
       "ok": false,
-      "why": "Irradiated food holds no radiation at all. And gamma can harm cells: that is how it kills bacteria."
+      "why": "Gamma rays are energetic enough to kill bacteria. They don't make food radioactive because nothing radioactive gets in."
      },
      {
-      "t": "The bacteria become radioactive; the strawberries stay safe.",
+      "t": "They do not become radioactive, as the gamma rays are cold.",
       "ok": false,
-      "why": "Irradiation makes nothing radioactive, bacteria included. It kills them by ionisation."
+      "why": "Temperature has nothing to do with it. Nothing radioactive touches or enters the food."
      },
      {
-      "t": "They become slightly radioactive; it fades in a few seconds.",
+      "t": "They do not become radioactive, as they are washed afterwards.",
       "ok": false,
-      "why": "They never become radioactive, not even for a moment."
+      "why": "Washing removes contamination, but irradiated food was never contaminated: the source stays outside."
      }
     ]
    },
@@ -17568,7 +17601,7 @@
      "why": "Slow neutrons are far more likely to be absorbed."
     },
     {
-     "t": "Other uranium-235 nuclei absorb the slowed neutrons and split.",
+     "t": "More uranium-235 nuclei absorb neutrons and split in turn.",
      "why": "Each of these fissions frees more neutrons: a chain reaction."
     }
    ],

@@ -9,28 +9,34 @@ SAMPLE = {"use": ["sample"]}
 # 1. Definition: choose the one that would score
 add(id="S51-71", star="S51", spec="P7.3", type="mcq", level=1, kind="Definition", **SAMPLE,
     stem="Which definition of isotopes would score the mark?",
-    options=[o("Atoms of one element with the same number of protons but different numbers of neutrons.", True),
-             o("Atoms of one element with the same number of protons but different numbers of electrons.",
+    options=[o("Forms of an element whose nuclei hold different numbers of neutrons.", True),
+             o("Atoms of one element that have different numbers of protons in the nucleus.",
+               why="The number of protons fixes the element. Change it and you have a different element, not an isotope."),
+             o("Atoms of one element that have gained or lost some of their electrons.",
                why="Gaining or losing electrons makes an ion. Isotopes differ inside the nucleus: in the number of neutrons."),
              o("Atoms of different elements that have the same mass number as each other.",
-               why="Isotopes are always one element. Atoms of different elements can share a mass number without being isotopes."),
-             o("Atoms of one element with the same mass number but different numbers of neutrons.",
-               why="Same protons with different neutrons gives a different mass number, so the mass numbers can't be the same.")],
+               why="Isotopes are always one element. Atoms of different elements can share a mass number without being isotopes.")],
     feedback="Isotopes have the same number of protons, so they are the same element, but different numbers of neutrons, so their mass numbers differ.",
     key_terms=["isotope", "proton", "neutron"])
 
 # 2. Definition: fill in the missing key word
 typed("S55-71", "P7.12", 1,
       "Complete the definition. The half-life of a radioactive isotope is the time taken for the ________ of a sample to fall to half its starting value.",
-      "A few words", ["activity", "radioactivity", "count rate", "rate of decay", "decay rate", "counts per second", "decays per second", "number of nuclei", "number of unstable nuclei", "number of radioactive nuclei", "number of undecayed nuclei", "radioactive nuclei", "unstable nuclei", "number of unstable atoms", "number of radioactive atoms", "number of undecayed atoms"],
-      ["mass", "energy", "reactivity", "actively"],
+      "", ["activity", "radioactivity", "count rate", "rate of decay", "decay rate"],
+      ["mass", "energy", "reactivity", "actively", "number of nuclei", "number of decayed nuclei"],
       ["activity", "count rate"], ["mass", "energy"],
       "In one half-life the activity halves. It halves again in the next half-life: a quarter is left after two.",
       ["half-life", "activity"],
-      rw={"mass": "The mass hardly changes. A nucleus that decays is still there, as a new nucleus with nearly the same mass.",
+      rw={"mass": "The mass hardly changes: each nucleus that decays becomes a new nucleus of nearly the same mass.",
           "reactivity": "Reactivity is about chemical reactions. Here it is the activity: the number of decays each second.",
           "actively": "The word needed is the activity: the number of decays each second.",
+          "number of nuclei": "Close, but it must be the nuclei that can still decay: the unstable ones.",
+          "number of decayed nuclei": "The decayed nuclei go up, not down. It is the undecayed (unstable) nuclei that halve.",
           "energy": "Energy isn't what is measured. The activity, the number of decays each second, halves in each half-life."})
+# any phrasing with one of these key words (undecayed, unstable or radioactive nuclei; decays or counts each second)
+items[-1].update(accept_if=[["undecayed"], ["unstable"], ["radioactive"], ["activity"], ["radioactivity"], ["count", "rate"], ["decay", "rate"],
+                            ["decays", "second"], ["counts", "second"]],
+                 reject_words=["decayed", "stable", "mass", "energy", "not"])
 items[-1].update(SAMPLE, kind="Definition")
 
 # 3. Stepped explanation: which is right, then why (part 2 shows once part 1 is locked)
@@ -50,7 +56,7 @@ items[-1].update(SAMPLE, kind="Explain, in two steps")
 
 # 4. Choose the statements that would score (true statements that don't answer the question don't score)
 multi("S56-72", "P7.14", 2,
-      "A hospital sterilises sealed packs of syringes with gamma rays. Which statements would score marks in explaining why gamma is used? Choose all that would score.",
+      "A hospital sterilises sealed packs of syringes with gamma rays. Which statements would score marks in explaining why gamma is used? Choose all of them.",
       [o("Gamma rays pass through the sealed packaging.", True),
        o("Gamma rays kill the bacteria on the syringes.", True),
        o("Gamma rays do not make the syringes radioactive.", True),
@@ -67,7 +73,7 @@ add(id="S58-71", star="S58", spec="P7.20", type="order", level=2, kind="Put in o
     statements=[{"t": "The uranium nucleus becomes unstable and splits into two smaller nuclei.", "why": "This splitting is fission, and it releases energy."},
                 {"t": "Two or three neutrons are released, moving very fast.", "why": "Each fission frees new neutrons."},
                 {"t": "Collisions with moderator atoms slow the neutrons down.", "why": "Slow neutrons are far more likely to be absorbed."},
-                {"t": "Other uranium-235 nuclei absorb the slowed neutrons and split.", "why": "Each of these fissions frees more neutrons: a chain reaction."}],
+                {"t": "More uranium-235 nuclei absorb neutrons and split in turn.", "why": "Each of these fissions frees more neutrons: a chain reaction."}],
     feedback="The control rods absorb some of the neutrons, so on average one neutron from each fission goes on to cause another and the reaction stays steady.",
     key_terms=["chain reaction", "fission", "moderator"])
 
@@ -80,9 +86,9 @@ add(id="S56-73", star="S56", spec="P7.15", type="spot", level=2, kind="Spot the 
            "They are only safe to eat once that radioactivity has decayed."],
     wrong=2, carried=[3], not_with=["S56-72"],
     fix={"q": "What should that line say?", "options": [
-        o("Irradiated food holds no radiation; none of it is left behind.", True),
-        o("Some radiation stays in them; gamma is too weak to cause harm.", why="Irradiated food holds no radiation at all. And gamma can harm cells: that is how it kills bacteria."),
-        o("The bacteria become radioactive; the strawberries stay safe.", why="Irradiation makes nothing radioactive, bacteria included. It kills them by ionisation."),
-        o("They become slightly radioactive; it fades in a few seconds.", why="They never become radioactive, not even for a moment.")]},
+        o("They do not become radioactive, as the source never touches them.", True),
+        o("They do not become radioactive, as gamma rays are too weak to.", why="Gamma rays are energetic enough to kill bacteria. They don't make food radioactive because nothing radioactive gets in."),
+        o("They do not become radioactive, as the gamma rays are cold.", why="Temperature has nothing to do with it. Nothing radioactive touches or enters the food."),
+        o("They do not become radioactive, as they are washed afterwards.", why="Washing removes contamination, but irradiated food was never contaminated: the source stays outside.")]},
     feedback="This is irradiation, not contamination: the source never touches the food. The strawberries are safe to eat straight away.",
     key_terms=["irradiation", "contamination"])
