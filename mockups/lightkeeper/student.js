@@ -122,7 +122,8 @@ if(S&&window.LK&&STARS){
   {ic:"conf",col:"var(--info)",t:`${(window.LK_STARS||[]).length} stars not rated yet`,d:"Start with Radioactivity",btn:"Rate",or:1},
   {ic:"check",col:"var(--info)",t:"No Star checks yet",d:"Your first one lights a star",btn:"Try one",or:2},
   {ic:"skills",col:"var(--info)",t:"Rocket: 15 parts to build",d:"Each set-up task fits one",btn:"Start",or:3}]
- :[F.length?{ic:"warn",col:"var(--fade)",t:F.length+" fading",d:F.map(x=>x.n).join(" · "),btn:"Review",or:2}:{ic:"check",col:"var(--info)",t:"Nothing fading",d:"Every lit star is up to date",btn:"Next step",or:1},
+ :[/* at most 3 fading stars suggested a day, no overdue count (John, 22 Dec); the rest show on the galaxy */
+  F.length?{ic:"warn",col:"var(--fade)",t:(Math.min(3,F.length)===1?"1 star":Math.min(3,F.length)+" stars")+" to review today",d:F.slice(0,3).map(x=>x.n).join(" · "),btn:"Review",or:2}:{ic:"check",col:"var(--info)",t:"Nothing fading",d:"Every lit star is up to date",btn:"Next step",or:1},
   (PR[0]||NO[0])?{ic:"conf",col:"var(--fade)",t:(PR[0]||NO[0]).n+" rated too high",d:"You said 4, results 36%",btn:"Check it",or:1}:{ic:"conf",col:"var(--info)",t:BR[0].n+": better than you think",d:"You said 3, results 90%",btn:"Re-rate",or:1},
   {ic:"skills",col:"var(--notyet)",t:"Data and graphs is your weakest skill",d:SK[1]+"%, mostly gradients",btn:"Practise",or:4}];
  const fog={new:[5,8],discovering:[5,8],halfway:[8],ready:[]}[ID];

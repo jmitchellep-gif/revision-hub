@@ -6,7 +6,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 const LK=window.LK,P=LK.points;
 const pt=id=>P.find(x=>x.id===id);
 /* DRAFT (not approved by John): thresholds follow the student's target grade. Young = 40+5*(target-6), clamped 25-55%;
-   Bright = 70+5*(target-6), clamped 55-85%. Target 6 = 40/70. Targets 7-9 will also need a harder item right for Bright (not in mock data). */
+   Main-sequence star (John, 22 Dec) = one pass at 90% for every target; the light mark comes from star-rules.js. */
 const TGT=(()=>{try{const t=JSON.parse(localStorage.getItem("lk-profile")||"{}").target;return t==null?6:t}catch(e){return 6}})();
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),YT=cl(40+5*(TGT-6),25,55),BT=cl(70+5*(TGT-6),55,85);
 const ptTier=p=>p.ev==null?null:p.ev>=BT?3:p.ev>=YT?2:1;
@@ -67,7 +67,7 @@ const STEPS=[
   why:"Your class covered Work done, GPE and KE, and Power last week.",btn:"Rate them",res:"3 rated",resS:"3 stars rated",resP:"3 key ideas rated"},
  {rule:6,t:7,star:"S57",art:"img/disc/sun-like-star.png",mins:15,kind:"Exam questions",
   story:["Stretch: Inside the reactor","4 parts · 11 marks"],plain:["Stretch: Inside the reactor","4 parts · 11 marks"],
-  why:"Fission is Bright. Past-paper questions keep it there and earn marks practice.",btn:"Start the questions",res:"9 of 11 marks",resS:"Fission stays on the main sequence",resP:"Fission stays strong"}];
+  why:"Fission is a main-sequence star. Past-paper questions keep it there and earn marks practice.",btn:"Start the questions",res:"9 of 11 marks",resS:"Fission stays on the main sequence",resP:"Fission stays strong"}];
 /* demo students (student.js) bring their own next steps */
 const LKH=window.LK_STUDENT&&LK_STUDENT.home;if(LKH){STEPS.length=0;STEPS.push(...LKH.steps)}
 let Q=STEPS.map((_,i)=>i);
