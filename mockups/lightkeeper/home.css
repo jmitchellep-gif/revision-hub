@@ -203,7 +203,7 @@ body.lt-open .toolrail button[aria-current]{background:var(--sel)}
 .pf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px}.pf>span{padding:0 3px;line-height:1.25}.pf>span:first-child{border-bottom:1px solid #111}
 .ps{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:15.5px}.ps .pu,.pu{font-style:normal}
 .ps .pf>span:first-child{border-color:#111}.pbook sup,.pbook sub{font-size:.68em;line-height:0}
-.pbook sub{font-style:normal}.pn{display:block;font-family:"Myriad Pro","Segoe UI",Arial,sans-serif;font-style:normal;font-size:14px;margin-top:10px}
+.pbook sub{font-style:normal}.pbk-note{display:block;font-family:"Myriad Pro","Segoe UI",Arial,sans-serif;font-style:normal;font-size:14px;margin-top:10px}
 /* student profile pop-up (profile.js, window.LKP): uses the planner's pop-up shell (.hkp) */
 .lkp-pill{display:inline-flex;align-items:center;gap:8px;text-align:left;line-height:1.25}.lkp-pill b{display:block;font-size:14px}.lkp-pill small{display:block;font-size:12px;color:var(--mut);font-weight:600}
 .hkp.lkp{width:min(620px,calc(100vw - 40px));height:auto;max-height:calc(100vh - 40px)}
@@ -251,7 +251,13 @@ body.lt-open .toolrail button[aria-current]{background:var(--sel)}
 .rpick{gap:4px}.rpick button{min-height:48px;min-width:44px;font-size:16px}
 .lkp-grades button small{font-size:var(--fs-small)}.lkp-pill b{font-size:16px}
 #ltDrawer .mhead .btn{min-height:44px}
-.pbook{font-size:16px}.ps{font-size:17.5px}.pn{font-size:16px}
+.pbook{font-size:16px}.ps{font-size:17.5px}.pbk-note{font-size:16px}
+/* equation sheet: words wrap in their own column; symbols in one left-aligned column, "=" lined up, never broken (John, 22 Dec) */
+.pbk td.pw,.pbk td[colspan]{white-space:normal}
+.pbk td.pq{width:13.5em;white-space:nowrap;text-align:left}
+.ps.peq{display:inline-grid;grid-template-columns:minmax(3.3em,max-content) auto auto;align-items:center;column-gap:.3em}
+.ps.peq .peq-l{text-align:right}.ps.peq .peq-r{text-align:left}
+.pbk tr.t3 .pws{text-align:left;padding-left:0;white-space:normal}.pbk tr.t3 .pws .pf{white-space:nowrap}
 @media (max-width:600px){
  .drawer.lt{top:0;width:100%}
  .pbk tr:not(.wide) td{display:block;width:auto!important;border-bottom:0;padding:6px 6px 2px}.pbk tr:not(.wide) td+td{padding:0 6px 9px;border-bottom:1px solid #a6a6a6}

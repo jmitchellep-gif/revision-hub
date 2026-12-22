@@ -34,9 +34,12 @@ const BK1=[["1. Forces and Motion",[
 const BK2=[["1. Forces and Motion",[["momentum = mass × velocity",ps("p = m × v")],["force = "+pf("change in momentum","time taken"),ps("F = "+pf("(mv − mu)","t"))],["moment = force × perpendicular distance from the pivot","",2]]],
  ["5. Solids, liquids and gases",[["change in thermal energy = mass × specific heat capacity × change in temperature",ps(u("Δ")+"Q = m × c × "+u("Δ")+"T"),1]]],
  ["6. Magnetism and electromagnetism",[["relationship between input and output voltages for a transformer",pf("input (primary) voltage","output (secondary) voltage")+" = "+pf("primary turns","secondary turns"),3],
-  ["input power = output power",ps("V<sub>p</sub> I<sub>p</sub> = V<sub>s</sub> I<sub>s</sub>")+`<span class="pn">for 100% efficiency</span>`]]],
+  ["input power = output power",ps("V<sub>p</sub> I<sub>p</sub> = V<sub>s</sub> I<sub>s</sub>")+`<span class="pbk-note">for 100% efficiency</span>`]]],
  ["8. Astrophysics",[[pf("change in wavelength","reference wavelength")+" = "+pf("velocity of a galaxy","speed of light"),ps(pf("λ − λ<sub>0</sub>","λ<sub>0</sub>")+" = "+pf(u("Δ")+"λ","λ<sub>0</sub>")+" = "+pf("v","c"))]]]];
-const bkT=B=>`<table class="pbk">${B.map(([h,R])=>`<tr><th colspan="2">${h}</th></tr>`+R.map(([w,s,wide])=>wide===2?`<tr><td colspan="2">${w}</td></tr>`:wide?`<tr class="wide${wide===3?" t3":""}"><td colspan="2">${w}<div class="pws">${s}</div></td></tr>`:`<tr><td>${w}</td><td>${s}</td></tr>`).join("")).join("")}</table>`;
+/* symbol equations sit in one column with their equals signs lined up (John, 22 Dec): the part before the first "=" is right-aligned in a fixed width */
+const PSO='<span class="ps">';
+const eqAlign=s=>{const n=s.match(/<span class="pbk-note">.*$/);if(n)return eqAlign(s.slice(0,n.index))+n[0];if(!s.startsWith(PSO))return s;const i=s.indexOf(" = ",PSO.length);if(i<0)return s;return `<span class="ps peq"><span class="peq-l">${s.slice(PSO.length,i)}</span><span class="peq-e">=</span><span class="peq-r">${s.slice(i+3)}</span>`};
+const bkT=B=>`<table class="pbk">${B.map(([h,R])=>`<tr><th colspan="2">${h}</th></tr>`+R.map(([w,s,wide])=>wide===2?`<tr><td colspan="2">${w}</td></tr>`:wide===3?`<tr class="wide t3"><td colspan="2">${w}<div class="pws">${s}</div></td></tr>`:`<tr><td class="pw">${w}</td><td class="pq">${eqAlign(s)}</td></tr>`).join("")).join("")}</table>`;
 /* Student's route (John, 16 Dec): "4PH1" separate Physics (default) or "4SD0" Double Award. Double Award never sees Physics-only
    content: the booklet's Physics-only page and its lead-in line, and Physics-only units. Set in the student's profile; ?route=4SD0 for demos. */
 const ROUTE=()=>{const q=(location.search.match(/[?&]route=(4PH1|4SD0)/)||[])[1];if(q)return q;try{return localStorage.getItem("lk-route")||"4PH1"}catch(e){return "4PH1"}};
