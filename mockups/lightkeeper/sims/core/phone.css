@@ -12,7 +12,7 @@ body{overflow:auto}
 .main>*{min-width:0;width:100%}
 .rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:6px}.rail:not(:has(.tile:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}
 .rail .grp,.rail .spacer,.rail .rsep,.rail .tile svg,.rail .tile::before{display:none !important}
-.rail .tile{min-height:46px;padding:4px 2px;font-size:1rem;line-height:1.1;gap:0;min-width:0}
+.rail .tile{min-height:46px;justify-content:center;padding:4px 2px;font-size:1rem;line-height:1.1;gap:0;min-width:0}
 .rail .tile span{font-size:1rem;text-transform:none;letter-spacing:0}
 .panel{display:contents}
 .rail{order:-3}
@@ -23,7 +23,7 @@ body{overflow:auto}
 .stage-bar .sb-l{flex:1 1 auto;min-width:0;flex-wrap:wrap}
 .stage-bar .sb-sp{display:none}
 .toggles{flex-wrap:wrap}
-#playBtn{flex:1 1 100px;order:2}
+#playBtn{flex:1 1 150px;order:2;flex-direction:row;white-space:nowrap}
 #resetBtn{order:3}
 .canvas-wrap{flex:none;height:auto;padding-top:var(--crop,400px)}
 #stage{height:var(--sh,520px);bottom:auto;border-radius:0;clip-path:inset(0 0 calc(var(--sh,520px) - var(--crop,400px)) 0)}
@@ -58,3 +58,4 @@ body{overflow:auto}
 .ddlab .spot .ddz{min-width:92px}
 .ddlab .spot .ddc{white-space:normal;max-width:112px;padding:4px 8px !important;text-align:center;line-height:1.15}
 }
+@media (max-width:760px){.why .dg text{font-size:16px}}

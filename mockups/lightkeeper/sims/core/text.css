@@ -44,3 +44,4 @@ body.quiet #ovctl .ecbtn button:not(:disabled):not(.lk){opacity:1 !important;fil
 .ddw.m-order .ddc{padding:5px 10px !important;line-height:1.15;min-height:0}.ddw.m-order .ddz{min-height:36px !important;padding-top:3px;padding-bottom:3px}.ddw.m-order .ddpool,.ddw.m-order .ordr{gap:5px}
 .ovbox .tiles.sm4 .tile{padding-left:1px;padding-right:1px;letter-spacing:-.01em}}
 input,select{font-size:1rem}
+@media (min-width:761px) and (max-width:1300px){.lb-foot{gap:6px}.lb-foot .lb-r{gap:6px}.lb-foot .btn{padding:5px 7px;white-space:nowrap}.lb-foot .btn svg{display:none}}
