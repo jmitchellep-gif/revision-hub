@@ -297,3 +297,12 @@ John's lab numbers its own pictures; the same numbers are used here. These 13 ar
 | 119 | Added to the other stories | Lines of buses leave the town |
 | 120 | Added to the other stories | Doctors find her bones are radioactive |
 | 121 | Added to the other stories | Steel helmet: many holes, thin beams meeting |
+
+## Trial light lab page (`mockups/lightkeeper/sims/trial/motion.html`, 22 Dec 2026)
+
+Both pictures are cut out of ChatGPT's small page designs, so they are soft on a big screen. Needed only if John chooses this look.
+
+| File | What it is | Needed instead |
+|---|---|---|
+| `sims/trial/img/car.webp` | Blue hatchback, side view, 415 px wide | The same car on its own, clear background, wheels level, about 1200 px wide |
+| `sims/trial/img/road-view.webp` | Mountains, pines and the observatory at sunset, patched where the car and road were | The same view with no car or road, wide enough to slide past (about 3200 × 680) |

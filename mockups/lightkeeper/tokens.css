@@ -143,6 +143,8 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --res-0:#D33C36; --res-1:#5797E3; --res-2:#BFE1FA; --res-3:#59CB93;
 }
 :root{
+ /* the trial light lab page (sims/trial): road, graph paper, the velocity line */
+ --lab-road:#8A93A6; --lab-road-edge:#FFFFFF; --lab-grid:#B9C8E2; --lab-grid-small:#E3EAF6; --lab-velocity:#08797D;
  /* student view (mockups/student), from ChatGPT's student design (22 Dec); shares the --lt- and --res- colours above */
  --stu-warm:#FFF8ED; --stu-gold:#F5B301; --stu-gold-hover:#FFC632; --stu-gold-press:#DFA200; --stu-gold-ink:#151107;
  --stu-right:#08734B; --stu-right-fill:#E3F7EC; --stu-wrong:#B34700; --stu-wrong-fill:#FFEBD9;
