@@ -142,7 +142,7 @@
   function learn(rung) {
     let b = '';
     if (S.step === 0) b = '<p class="rule">' + esc(rung.rule) + '</p><p class="hook">' + esc(rung.hook) + '</p>' + nextBtn();
-    else if (S.step === 1) b = '<p class="q">' + esc(rung.how.q) + '</p><div class="figw">' + rung.how.fig() + '</div>' + work(rung.how.steps) + nextBtn();
+    else if (S.step === 1) b = '<p class="q" data-check="question">' + esc(rung.how.q) + '</p><div class="figw">' + rung.how.fig() + '</div>' + work(rung.how.steps) + nextBtn();
     else if (S.step === 2) b = S.items.map((it, j) => choiceItem(it, j, true)).join('') + (S.items.every((_, j) => S.done[j]) ? nextBtn() : '');
     else if (S.step === 3) b = spotItem(S.items[0], 0, true) + (S.done[0] ? nextBtn() : '');
     else b = doit();
@@ -151,7 +151,7 @@
 
   function choiceItem(it, j, feedback) {
     const a = S.ans[j], done = S.done[j];
-    return '<div class="qitem"><p class="q">' + esc(it.stem) + '</p>' + figure(it) + '<div class="copts' + (it.fig ? ' vals' : '') + '">' + it.opts.map(o => {
+    return '<div class="qitem"><p class="q" data-check="question">' + esc(it.stem) + '</p>' + figure(it) + '<div class="copts' + (it.fig ? ' vals' : '') + '">' + it.opts.map(o => {
       const cls = done ? (o.k === it.answer ? ' right' : o.k === a ? ' wrong' : '') : (o.k === a ? ' on' : '');
       return '<button class="copt' + cls + '" data-pick="' + j + ':' + o.k + '"' + (done ? ' disabled' : '') + '><b>' + o.k + '</b>' + o.fig +
         (done && feedback && (o.k === a || o.k === it.answer) ? '<span class="why">' + esc(o.why) + '</span>' : '') + '</button>';
@@ -160,7 +160,7 @@
 
   function spotItem(it, j, feedback) {
     const a = S.ans[j], done = S.done[j] && feedback;
-    return '<div class="qitem"><p class="q">' + esc(it.stem) + '</p>' + figure(it) +
+    return '<div class="qitem"><p class="q" data-check="question">' + esc(it.stem) + '</p>' + figure(it) +
       '<ol class="lines">' + it.lines.map((l, i) => {
         const n = i + 1, cls = (String(n) === String(a) ? ' on' : '') + (done && n === it.bad ? ' bad' : '');
         return '<li><button class="lbtn' + cls + '" data-pick="' + j + ':' + n + '"' + (S.done[j] ? ' disabled' : '') + '><span class="ln">' + n + '</span>' +
@@ -176,7 +176,7 @@
 
   function numItem(it, j, showWorking) {
     const a = S.ans[j], done = S.done[j];
-    return '<div class="qitem"><p class="q">' + esc(it.stem) + '</p>' + figure(it) +
+    return '<div class="qitem"><p class="q" data-check="question">' + esc(it.stem) + '</p>' + figure(it) +
       '<div class="ansrow"><input class="tx num" inputmode="decimal" autocomplete="off" aria-label="Answer" value="' + esc(a || '') + '"' + (done ? ' disabled' : '') + '><span class="unit">' + esc(it.unit) + '</span></div>' +
       (done && showWorking ? fb(right(it, a), right(it, a) ? 'Right' : 'Not yet: ' + num(it.answer) + ' ' + it.unit) + work(it.steps) : '') + '</div>';
   }

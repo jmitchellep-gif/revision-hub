@@ -6,7 +6,7 @@
 .q{font-size:18px} .tiny{font-size:12px} .clip{width:80px;overflow:hidden;white-space:nowrap} .wide{width:1600px;height:10px}
 .over{position:relative;height:30px} .over span{position:absolute;left:0;top:0}</style></head>
 <body><main>
-  <div class="box"><p class="q">Question text at 18 px (size: under 20)</p><p class="tiny">Body text at 12 px (size)</p></div>
+  <div class="box"><p class="q" data-check="question">Question text at 18 px (size: under 20)</p><p class="tiny">Body text at 12 px (size)</p></div>
   <div class="box"><svg class="gfig" viewBox="0 0 400 140" width="400" height="140">
     <line class="g-ax" x1="20" y1="60" x2="380" y2="60" stroke="#000"/>
     <path class="g-mark" d="M100 100 l-7 -14 h14 z"/><line class="g-arrow" x1="100" y1="10" x2="100" y2="80" stroke="#00f"/>
@@ -20,6 +20,22 @@
     <div class="wl"><span class="wlhs" style="padding-left:30px"></span><span class="weq" style="padding-left:12px">=</span><span class="wr">4</span></div>
   </div></div>
   <div class="box"><div class="clip">A line of text that is far too long for its box</div></div>
-  <div class="box"><div class="over"><span>Text one here</span><span>Text two here</span></div></div>
+  <div class="box"><div class="over"><span>Text one here</span><span style="left:40px;top:6px">Text two here</span></div></div>
+  <div class="box"><div class="work"><div class="wl"><span class="wlhs" style="display:inline-block;width:40px">one small square</span><span class="weq">=</span><span class="wr">2</span></div></div></div>
+  <div class="box"><svg class="gfig" viewBox="0 0 200 120" width="600" height="360">
+    <line class="g-ax" x1="10" y1="60" x2="190" y2="60" stroke="#000"/>
+    <line class="g-s" x1="10" y1="0" x2="10" y2="60" stroke="#999"/><line class="g-s" x1="12" y1="0" x2="12" y2="60" stroke="#999"/><line class="g-s" x1="14" y1="0" x2="14" y2="60" stroke="#999"/>
+    <text class="g-num" x="10" y="75" font-size="8" text-anchor="middle">0</text>
+    <text class="g-num" x="195" y="75" font-size="8" text-anchor="middle">2000</text>
+    <text class="g-title" x="100" y="115" font-size="8" text-anchor="middle">Height (cm)</text></svg>
+    <!-- small squares 6 px, "2000" cut off at the edge, title 30 px below its numbers -->
+  </div>
+  <div class="box" style="perspective:600px"><div style="position:relative;height:40px;transform-style:preserve-3d">
+    <div style="position:absolute;inset:0;backface-visibility:hidden;background:#fff">Front of a flip card</div>
+    <div style="position:absolute;inset:0;backface-visibility:hidden;transform:rotateY(180deg);background:#fff">Back of a flip card</div></div>
+    <!-- must NOT be reported: the back can't be seen -->
+    <span style="position:absolute;opacity:0">Hidden hover name over the card</span>
+    <span style="position:absolute;top:4px;left:10px;color:transparent">Hidden text drawn on a canvas</span>
+  </div>
   <div class="wide"></div>
 </main></body></html>

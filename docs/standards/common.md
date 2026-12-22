@@ -54,7 +54,7 @@ node tools/check-page.js <page address>
 
 It opens a page at 1470×956, 1280×700, 1180×700 and 390×844, and fails on:
 
-- text below the minimum size: 16 px for student text, 20 px for a question, 15 px for text in a graph as shown on screen
+- text below the minimum size: 16 px for student text, 20 px for a question, 15 px for text in a graph as shown on screen. Under 14 px always fails; 14 to 16 px on the caption size (`--fs-cap`, which tokens.css allows for captions) is printed as a note, not a failure, until John decides (decisions.md)
 - a label or marker too far from what it labels: a marker's tip within 3 px of its axis, an axis title centred on its scale within 3 px
 - overlaps
 - cut-off or spilling text, and sideways scroll
@@ -65,8 +65,9 @@ It opens a page at 1470×956, 1280×700, 1180×700 and 390×844, and fails on:
 - `--steps file.js` walks a page through its states (pop-ups open, answered right and wrong, results), with a screenshot of each: `module.exports = async (page, shot) => { await shot('start'); ... }`. The core-skills walker `tools/skills/check-layout.js` is the example.
 - `--out dir` says where the screenshots go (default `/tmp/check-page`). Look at every one: a pass never replaces looking, since the script can't tell whether a figure is clear, a wrong answer is believable or there is too much text.
 - `--self-test` runs it on `tools/check-page-selftest.html`, a page broken on purpose, and fails unless every kind of fault is caught. Run it after any change to the script.
-- It measures what pages mark: questions `.q` (or `data-check="question"`), working `.work` with the = in `.weq` (or `data-check="working"`), graphs `svg.gfig` with `.g-ax`, `.g-mark`, `.g-let`, `.g-title`, `.g-num`. A page that uses other names should add these classes so it gets checked.
-- It looks inside `main` (or `#main`). Every text on top of other text is a failure, so a fixed tab over the content shows up as one.
+- It measures what pages mark: questions `data-check="question"`, working `.work` with the = in `.weq` (or `data-check="working"`), graphs `svg.gfig` with `.g-ax`, `.g-mark`, `.g-let`, `.g-title`, `.g-num`. A page that uses other names should add these classes so it gets checked.
+- It looks inside `main` (or `#main`). Text that can't be seen is left out of the overlap and clipping checks: the back of a flip card, anything at opacity 0, transparent text drawn on a canvas. Text on top of text that can both be seen fails.
+- It also fails if the page sends you to a different address (a redirect), small squares on graph paper under 12 px (8 px on phones), graph text cut off at the figure's edge, an axis title more than 16 px from its numbers, and a working label that wraps.
 
 ## Handover for every build
 
