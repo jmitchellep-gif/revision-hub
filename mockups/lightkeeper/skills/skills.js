@@ -1,7 +1,7 @@
 /* Cosmos core skills: the page shell, Learn (five steps) and Test for one rung.
    Rung content comes from skills/rung-<id>.js (window.COSMOS_RUNG). Progress is kept in this browser:
      lk-skills          {"8.3": {pass: "2026-12-22", via: "learn"|"test", tests: [{d, got, of}]}}   (read by Home for core brightness)
-     lk-skills-results  [{star: "S2.6", kind: "Skill test"|"Skill learn", part: "8.3", got, of, auto: true, date}]
+     lk-skills-results  [{star: "S2.6", kind: "Skill test"|"Skill learn", part: "8.3", got, of, pass, auto: true, date}]  pass uses this page's marks: Learn 4/5, Test 7/8
    Inside the school hub, live.js queues every new lk-skills-results row for the Sheet (see docs/hub.md). */
 (function () {
   'use strict';
@@ -28,8 +28,8 @@
   function prog(id) { return load('lk-skills', {})[id] || {}; }
   function setProg(id, f) { const all = load('lk-skills', {}); all[id] = f(all[id] || {}); save('lk-skills', all); }
   function record(rung, kind, got, of) {
-    const list = load('lk-skills-results', []);
-    list.push({ star: rung.point, kind, part: rung.id, got, of, auto: true, date: today() });
+    const list = load('lk-skills-results', []), pass = got >= (kind === 'Skill test' ? PASS_TEST : PASS_DOIT);
+    list.push({ star: rung.point, kind, part: rung.id, got, of, pass, auto: true, date: today() });
     save('lk-skills-results', list);
   }
 
