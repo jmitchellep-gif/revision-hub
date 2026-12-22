@@ -86,7 +86,8 @@ function hasWord(answer, w){ var A = words(answer).map(stem); return A.indexOf(s
 // a form is used when all its words are in the answer. Without them, words are picked from the scheme line.
 var KSTOP = ["the", "a", "an", "of", "to", "in", "is", "and", "than", "will", "be"];
 function toks(t){ return delatex(t).toLowerCase().replace(/\b([a-z])\.([a-z])\.?/g, "$1$2").split(/[^a-z0-9]+/).filter(function(w){ return w && KSTOP.indexOf(w) < 0; }).map(stem); }
-function kwFor(p, i){ return p.kw ? (p.kw[i] || []) : keyWords(p.ms[i]).map(function(w){ return [w]; }); }
+// key words only where they've been written for the part (data/exam/keywords/<topic>.json); none rather than guessed ones
+function kwFor(p, i){ return p.kw ? (p.kw[i] || []) : []; }
 function kwUsed(ans, forms){ var A = toks(ans); return forms.some(function(f){ var F = toks(f); return F.length && F.every(function(w){ return A.indexOf(w) >= 0; }); }); }
 function cleanPoint(t){ return String(t).replace(/\s*\(\d\)\s*$/, "").replace(/^MP\d+[.:)]?\s*/i, ""); }
 function maxMarks(p){ return p.marks; }
@@ -184,7 +185,7 @@ function markingHTML(p, st){
   var h = '<div class="mhead"><h2>Mark it with the mark scheme</h2>' +
     '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button></div>';
   if (p.ans && !st.auto && String(st.fin || "").trim()) h += '<p class="hint">' + finalNice(st.fin) + (p.ans.u ? " " + esc(p.ans.u) : "") + ' isn\'t a final answer the scheme accepts, so tick the method marks you earned.</p>';
-  if (g) h += '<p class="hint">Underlined: key words your answer uses. A word on its own doesn\'t earn the mark; tick a point only if your answer says the whole idea correctly.</p>';
+  if (g && p.kw && !onPaper(p)) h += '<p class="hint">Underlined: key words your answer uses. A word on its own doesn\'t earn the mark; tick a point only if your answer says the whole idea correctly.</p>';
   h += '<ol class="ms">' + p.ms.map(function(m, i){
     if (!isPoint(p, i)) return '<li class="note"><span class="pt">' + rich(m) + '</span></li>';
     var on = !!st.ticks[i], kw = g && !onPaper(p) ? kwFor(p, i) : [];
@@ -236,11 +237,22 @@ function renderPart(s, pid){
         '<div class="acts"><button class="btn" data-savefix>Save</button><span class="small" id="fixsaved">' + (st.fixSaved ? "Saved." : "") + '</span></div></section>';
     }
   }
-  if (st.committed && (mcq || st.done || st.auto)) h += '<div class="after">' + (nx ? '<a class="btn main" href="#' + s.id + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : '') + '<a class="btn" href="#' + s.id + '">Back to ' + esc(s.name) + '</a></div>';
+  if (st.committed && (mcq || st.done || st.auto)) h += progressHTML(s, st) + '<div class="after">' + (nx ? '<a class="btn main" href="#' + s.id + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : '') + '<a class="btn" href="#' + s.id + '">Back to ' + esc(s.name) + '</a></div>';
   $("#main").innerHTML = h;
   var ta = $("[data-ans]"); if (ta) ta.addEventListener("input", function(){ st.ans = ta.value; });
   var fi = $("[data-fin]"); if (fi) fi.addEventListener("input", function(){ st.fin = fi.value; });
   var fx = $("[data-fix]"); if (fx) fx.addEventListener("input", function(){ st.fix = fx.value; st.fixSaved = false; });
+}
+// save an exam result and note the star's stage before and after, so the result can show what changed
+function saveExam(s, st, r){
+  var now = window.COSMOS_STAR_NOW;
+  st.was = now ? now(s.id) : null; saveResult(r); st.now = now ? now(s.id) : null;
+}
+function progressHTML(s, st){
+  if (!st.now) return "";
+  var up = st.was && st.was.word !== st.now.word;
+  return '<p class="prog">' + ic("star") + '<span>' + esc(s.name) + ': ' + (up ? esc(st.was.word) + ' → <b>' + esc(st.now.word) + '</b>' : '<b>' + esc(st.now.word) + '</b>') +
+    (st.now.due ? ' · next review ' + esc(st.now.due) : '') + '</span></p>';
 }
 function partClick(e, s, pid){
   var p = partsOf(s.id).filter(function(x){ return x.id === pid; })[0], st = exState(pid), t;
@@ -249,9 +261,9 @@ function partClick(e, s, pid){
     var ta = $("[data-ans]"); if (ta) st.ans = ta.value; var fi = $("[data-fin]"); if (fi) st.fin = fi.value; st.committed = true;
     if (p.ans && finalRight(p, st.fin)){
       st.auto = st.done = true; p.ms.forEach(function(m, i){ if (isPoint(p, i)) st.ticks[i] = true; });
-      saveResult({star: s.id, kind: "Exam question", part: pid, got: p.marks, of: p.marks, date: today(), auto: true});
+      saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: p.marks, of: p.marks, date: today(), auto: true});
     }
-    if (p.opts.length){ var ok = st.pick === p.key; saveResult({star: s.id, kind: "Exam question", part: pid, got: ok ? p.marks : 0, of: p.marks, date: today(), auto: true}); }
+    if (p.opts.length){ var ok = st.pick === p.key; saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: ok ? p.marks : 0, of: p.marks, date: today(), auto: true}); }
     renderPart(s, pid); return;
   }
   if (e.target.closest("[data-guided]")){ setGuided(!getGuided()); renderPart(s, pid); return; }
@@ -260,7 +272,7 @@ function partClick(e, s, pid){
   if ((t = e.target.closest("[data-done]")) && !t.hasAttribute("data-sure") && p.ans && marksFor(p, st.ticks) === p.marks){ st.sure = true; renderPart(s, pid); return; }
   if (e.target.closest("[data-done]")){
     st.done = true; var got = marksFor(p, st.ticks);
-    saveResult({star: s.id, kind: "Exam question", part: pid, got: got, of: p.marks, date: today(), auto: false}); renderPart(s, pid); return;
+    saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: got, of: p.marks, date: today(), auto: false}); renderPart(s, pid); return;
   }
   if (e.target.closest("[data-savefix]")){ st.fixSaved = true; var el = $("#fixsaved"); if (el) el.textContent = "Saved."; return; }
 }

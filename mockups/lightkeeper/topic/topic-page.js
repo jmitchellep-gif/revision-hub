@@ -79,6 +79,7 @@ function buildState(){   // run on every view, so a result saved a moment ago sh
   });
 }
 buildState();
+window.COSMOS_STAR_NOW = function(id){ buildState(); var d = DEMO[id]; return d ? {word: stateWord(id), due: d.due} : null; };
 var STORY = true; try { STORY = localStorage.getItem("lk-game") !== "off"; } catch (e) {}
 /* stage names (John, 17 Dec): Nebula, Protostar, Igniting star, Main-sequence star; plain words when the story is off */
 var STAGE = STORY ? ["Nebula", "Protostar", "Igniting star", "Main-sequence star"] : ["Not started", "Started", "Secure", "Strong"];
@@ -104,7 +105,23 @@ function bs(kind, word){ return '<span class="bs ' + kind + '">' + ic(kind) + wo
 function ucBtn(word, name){ return '<button class="btn" data-uc="' + esc(name) + '">' + esc(word) + '</button>'; }
 function ucLink(name){ return '<button class="linkbtn bs todo" data-uc="' + esc(name) + '">' + ic("todo") + 'Under construction</button>'; }
 
+/* the topic map a student sees: each star, where they are with it, and what to do next */
 function renderMap(){
+  var rows = S.map(function(s){
+    var d = DEMO[s.id], n = nextStep(s);
+    var when = d.state === "fading" ? '<span class="due">' + ic("warn") + (STORY ? "Review due now" : "Needs review now") + '</span>' : d.due ? esc(d.due) : '<span class="none">–</span>';
+    return '<tr><td><a class="sn" href="#' + s.id + '">' + esc(s.name) + '</a><span class="s">' + s.pts.map(function(p){ return p.id; }).join(" · ") + '</span></td>' +
+      '<td>' + stateTag(s.id) + '</td><td>' + when + '</td>' +
+      '<td><a class="btn sm" href="' + act(s, n.btn) + '">' + esc(n.btn) + '</a></td></tr>';
+  }).join("");
+  document.getElementById("main").innerHTML =
+    '<div class="headrow"><div class="grow"><h1 class="title">' + esc(PAGE.name) + '</h1></div>' +
+    '<a class="btn main" href="#review">Start the topic review</a></div>' +
+    '<table class="map smap"><thead><tr><th>Star</th><th>Where you are</th><th>Next review</th><th>Next step</th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
+/* the build map (what's written for each star); kept for the team at #build, not linked for students */
+function renderBuild(){
   var rows = S.map(function(s){
     return '<tr><td><a href="#' + s.id + '">' + esc(s.name) + '</a><span class="s">' + s.id + '</span>' + s.pts.map(function(p){ return '<span class="s pt"><b>' + p.id + '</b> ' + esc(p.k) + '</span>'; }).join('') + '</td>' +
       (hasLearn(s) ? '<td><a href="#' + s.id + '/learn"><span class="n">' + s.pts.length + '</span></a><span class="s">key idea cards</span>' + bs("ready", "Written") + '</td>' : '<td>' + ucLink("Learn: " + s.name) + '</td>') +
@@ -138,6 +155,7 @@ function nextStep0(s){
   var d = DEMO[s.id];
   if (d.state === "rescue") return {why: "Last Star check: 5 of 10. Most slips were on " + d.miss + ".", btn: "Fix it in the lab", note: hasLab(s) ? "Opens " + s.lab[0].name + " in Learn mode, then a Star check." : "", or: ["Read the key idea card", "Spot the error"]};
   if (d.state === "fading") return {why: STORY ? "This star is fading. A short Star check keeps it bright." : "Needs review. A short Star check keeps it strong.", btn: "Start Star check", note: "5 questions", or: ["Learn first", "Try an exam question"]};
+  if (d.state === "lit" && !d.due) return {why: (STORY ? "Lit." : "Secure.") + " A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : "strong") + ".", btn: "Start Star check", note: "4 to 6 questions", or: ["Try an exam question", "Learn first"]};
   if (d.state === "lit") return {why: (d.due ? "Next review " + d.due + "." : (STORY ? "Lit." : "Secure.") + " A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : "strong") + ".") + " Push it further with a real exam question.", btn: "Try an exam question", note: s.exam.parts + " to choose from", or: ["Spot the error", "Open the lab"]};
   if (d.state === "tried") return {why: "Started. A Star check at " + CosmosStars.lightMark(targetOf()) + "% " + (STORY ? "lights it." : "makes it secure."), btn: "Start Star check", note: "10 questions", or: ["Learn first", "Open the lab"]};
   return {why: (STORY ? "Not lit yet." : "Not started.") + " A first Star check shows where you are.", btn: "Start Star check", note: "10 questions", or: ["Learn first", "Open the lab"]};
@@ -224,14 +242,12 @@ function renderStar(id){
   var ki = s.pts.map(function(p){ return '<div class="kicard"><b><span class="pid">' + p.id + '</span>' + esc(p.k) + '</b><span>' + esc(p.m) + '</span></div>'; }).join("");
   var xp = VIEWS.parts(id), xm = xp.reduce(function(a, p){ return a + p.marks; }, 0);
   var ex = xp.slice(0, 4).map(function(p){
-    return '<li><a href="#' + id + '/exam/' + encodeURIComponent(p.id) + '"><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(p.cmd || p.type) + (p.opts.length ? ' · marked for you' : ' · you mark it with the scheme') + '</span><span class="txt">' + esc(p.text.split("\n")[0].replace(/\*\*/g, "")) + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span></a></li>'; }).join("");
+    return '<li><a href="#' + id + '/exam/' + encodeURIComponent(p.id) + '"><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(p.cmd || p.type) + (p.opts.length ? ' · marked for you' : '') + '</span><span class="txt">' + esc(p.text.split("\n")[0].replace(/\*\*/g, "")) + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span></a></li>'; }).join("");
   var target = targetOf();
   var LIGHT = CosmosStars.lightMark(target);   // the mark that lights a star, set in ../star-rules.js
   var mine = (window.COSMOS_RESULTS ? window.COSMOS_RESULTS() : []).filter(function(r){ return r.star === id && !r.t; })   // older rows saved without a time.map(function(r){ return [r.date, r.kind, r.got, r.of, 100 * r.got / r.of >= LIGHT]; });
   var hall = d.hist.concat(mine);
   var hist = hall.length ? hall.map(function(h){ return '<span class="h"><span class="' + (h[4] ? "ok" : "no") + '">' + ic(h[4] ? "tick" : "cross") + '</span>' + esc(h[0]) + ' · ' + esc(h[1]) + ' ' + h[2] + '/' + h[3] + '</span>'; }).join("") : '<p>Nothing yet.</p>';
-  var types = s.check.types, tlist = [["mcq", "multiple choice"], ["columns", "columns"], ["typed", "typed"], ["numeric", "calculations"], ["twotier", "two-part"], ["spot", "Spot the error"], ["nuclide", "symbols"], ["multi", "choose several"]]
-    .filter(function(t){ return types[t[0]]; }).map(function(t){ return types[t[0]] + " " + t[1]; }).join(", ");
   document.getElementById("main").innerHTML =
     '<div class="headrow"><div class="grow"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px"><span class="chip">' + s.id + ' · ' + esc(s.sub) + '</span>' + stateTag(id) + '</div>' +
       '<h1 class="title">' + esc(s.name) + '</h1><div class="pts">' + s.pts.map(function(p){ return p.id; }).join(" · ") + '</div></div>' +
@@ -239,22 +255,21 @@ function renderStar(id){
     '<section class="next"><div class="why"><div class="k">Next step</div><p>' + esc(n.why) + '</p><div class="or">Or: ' + n.or.map(function(o){ return '<a class="linkbtn" href="' + act(s, o) + '">' + esc(o) + '</a>'; }).join(" ") + '</div></div>' +
       '<div style="text-align:center"><a class="btn main" href="' + act(s, n.btn) + '">' + esc(n.btn) + '</a><div style="margin-top:6px;font-size:var(--fs-cap);color:var(--mut)">' + esc(n.note) + '</div></div></section>' +
     '<div class="grid">' +
-      '<section class="box learn"><h2>' + ic("book") + 'Learn</h2><p>One card per spec point: the key idea, a worked example and the common mistake.</p>' + ki +
+      '<section class="box learn"><h2>' + ic("book") + 'Learn</h2>' + ki +
         '<div class="acts">' + (hasLearn(s) ? '<a class="btn" href="#' + s.id + '/learn">Open Learn</a>' : ucBtn("Open Learn", "Learn: " + s.name)) + '</div></section>' +
       (!hasLab(s) ? '<section class="box"><h2>' + ic("flask") + esc(PAGE.lab ? PAGE.lab.name : "Lab") + bs("todo", "Under construction") + '</h2><div class="acts">' + ucBtn("Open the lab", PAGE.name + " lab") + '</div></section>' :
       '<section class="box"><h2>' + ic("flask") + esc(PAGE.lab.name) + '</h2>' + s.lab.map(function(l){ return '<div class="labsec"><p><b style="color:var(--ink)">' + esc(l.name) + '.</b> ' + esc(l.does) + (l.also ? ' <span class="also">' + esc(l.also) + '</span>' : '') + '</p>' +
           '<div class="modes">' + [["explore", "Explore"], ["learn", "Learn"], ["check", "Check"]].map(function(m){ return '<a class="chip go" href="' + labUrl(l, m[0], s.id) + '">' + m[1] + '</a>'; }).join("") + '</div></div>'; }).join("") +
-        '<p>The lab\'s own Check questions count as evidence for this star.</p></section>') +
+        '</section>') +
       '<section class="box"><h2>' + ic("check") + 'Star check</h2>' +
-        '<div class="stats"><div class="stat"><b>' + s.check.questions + '</b><span>different questions</span></div><div class="stat"><b>' + s.check.versions + '</b><span>with number versions</span></div><div class="stat"><b>10</b><span>first time, 4 to 6 after</span></div></div>' +
-        '<p>' + esc(tlist) + '. ' + (STORY ? 'Lights' : 'Secure') + ' at ' + LIGHT + '%.</p>' +
+        '<p>' + (d.state === "dark" ? '10 questions' : '4 to 6 questions') + '. ' + (STORY ? 'Lights' : 'Secure') + ' at ' + LIGHT + '%.</p>' +
         '<div class="acts">' + (s.check.questions ? '<a class="btn" href="' + checkUrl(s.id, "check") + '">Start Star check</a>' : ucBtn("Start Star check", "Star check: " + s.name)) + '</div></section>' +
-      '<section class="box wide"><h2>' + ic("spot") + 'Spot the error</h2><p>Find the line where a worked answer first goes wrong, then fix it. ' + s.practice + ' practice answers here, kept apart from the Star check.</p>' +
+      '<section class="box wide"><h2>' + ic("spot") + 'Spot the error</h2><p>' + s.practice + ' worked answers, each with one mistake to find and fix.</p>' +
         '<div class="acts">' + (s.practice ? '<a class="btn" href="' + checkUrl(s.id, "spot") + '">Spot the error</a>' : ucBtn("Spot the error", "Spot the error: " + s.name)) + '</div></section>' +
       '<section class="box wide"><h2>' + ic("paper") + 'Exam questions</h2>' +
-        '<div class="stats"><div class="stat"><b>' + xp.length + '</b><span>ready to answer</span></div><div class="stat"><b>' + xm + '</b><span>marks</span></div><div class="stat"><b>' + s.exam.papers + '</b><span>papers</span></div><div class="stat"><b>' + xp.filter(function(p){ return p.opts.length; }).length + '</b><span>marked for you</span></div></div>' +
+        (xp.length ? '<p>' + xp.length + ' questions from past papers, ' + xm + ' marks.</p>' : '') +
         '<ul class="ex">' + ex + '</ul>' +
-        '<div class="acts">' + (xp.length ? '<a class="btn" href="#' + s.id + '/exam">All ' + xp.length + ' exam questions</a>' : bs("part", "All " + s.exam.parts + " released parts need diagrams")) + (xp.length ? '<span style="color:var(--mut);font-size:var(--fs-small)">Written answers: you mark them with the examiners\' mark scheme, with Guided help.</span>' : '') + '</div></section>' +
+        '<div class="acts">' + (xp.length ? '<a class="btn" href="#' + s.id + '/exam">All ' + xp.length + ' exam questions</a>' : bs("part", "All " + s.exam.parts + " released parts need diagrams")) + '</div></section>' +
       '<section class="box wide fcbox"><h2>Forgetting curve</h2><div id="fc"></div></section>' +
       '<div class="split' + (STORY ? '' : ' one') + '"><section class="box"><h2>Your evidence</h2><div class="hist">' + hist + '</div></section>' +
       (STORY ? '<section class="box"><h2>When it lights' + bs("todo", "Cards being designed") + '</h2><div class="reward"><div class="card">Quote card</div><p>Lighting a star can earn a quote card: a real photo with a quote on it.</p></div></section>' : '') + '</div>' +
@@ -276,9 +291,9 @@ function route(){
   if (us && (un[2] === "lab" ? !hasLab(us) : !hasLearn(us))){ history.replaceState(null, "", "#" + us.id); h = us.id;
     setTimeout(function(){ uc((un[2] === "lab" ? PAGE.name + " lab" : "Learn: " + us.name)); }, 0); }
   else if (window.COSMOS_VIEWS && window.COSMOS_VIEWS.route(h)){ window.scrollTo(0, 0); return; }
-  if (!S.some(function(s){ return s.id === h; })) h = "map";
+  if (h !== "build" && !S.some(function(s){ return s.id === h; })) h = "map";
   buildState(); renderNav(h);
-  if (h === "map") renderMap(); else { renderStar(h); drawCurve(h); }
+  if (h === "map") renderMap(); else if (h === "build") renderBuild(); else { renderStar(h); drawCurve(h); }
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);

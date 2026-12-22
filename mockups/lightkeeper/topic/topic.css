@@ -287,3 +287,21 @@ input,select,textarea,button{font:inherit}
 .stem,.prev{font-size:18px;line-height:1.5}
 .prev .plab{font-size:var(--fs-cap)}
 .split.one{grid-template-columns:minmax(0,1fr)}
+/* after an exam question: where the star stands now */
+.prog{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:var(--fs);color:var(--ink)}
+.prog svg{width:22px;height:22px;color:var(--st-bright);flex:none}
+/* the student's topic map */
+.smap td{vertical-align:middle;font-size:var(--fs)}
+.smap td .sn{font-size:18px}
+.smap td .s{font-size:var(--fs-small);margin-top:2px}
+.smap td .due{display:inline-flex;align-items:center;gap:6px;color:var(--fade)}
+.smap td .due svg{width:18px;height:18px}
+.smap td a.btn{font-weight:700;text-decoration:none}
+.smap td a.btn:hover{text-decoration:none;border-color:var(--sel-edge)}
+.smap td .none{color:var(--dim)}
+@media (max-width:760px){
+  .smap thead{display:none}
+  .smap,.smap tbody,.smap tr,.smap td{display:block;width:100%}
+  .smap tr{padding:12px 14px;border-bottom:1px solid var(--edge)}
+  .smap td{border:0;padding:4px 0}
+}
