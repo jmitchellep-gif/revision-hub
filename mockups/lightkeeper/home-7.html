@@ -97,6 +97,11 @@ body{background:#07060a}
 @media (max-width:1300px){.st7.wk{display:none}}
 .plain .strip7{width:auto;margin-left:0;justify-self:stretch;max-width:860px}
 @media (max-height:720px){.lcol .nx{padding:12px 16px}.lcol .nx-t{font-size:1.5rem}.lcol .nx-why,.guide .bub{font-size:13.5px}.guide .bub{padding:5px 10px}.lcol .nx-a{margin-top:8px}.lcol .nx-a .btn.big{min-height:48px}.lcol .nx-a .or-btn{min-height:44px}.chip7{min-height:42px;padding:4px 12px}.lcol .chip7 .cap2{display:none}}
+/* readable sizes (layout check, 22 Dec): student text 16 px, captions and labels 14 px (--fs-cap) */
+.lcol .nx-k .tag,.gsw,.cf .n,.lcol .or-btn .cap2,.chip7 .cap2,.st7 span,.st7 i,.cf,.cf .lab,.skb>div,.it.lock,.it.tool span,.st7 b small{font-size:var(--fs-cap)}
+.lcol .nx-why,.guide .bub,.chip7,.tabs7 button,.skb b{font-size:var(--fs-small)}
+.dials>div{font-size:var(--fs-cap);width:56px}
+@media (max-height:720px){.lcol .nx-why,.guide .bub{font-size:var(--fs-small)}}
 </style></head><body>
 <div class="room"><div class="stage" id="stage">
  <iframe class="sky" id="sky" src="map.html?bg=1&amp;win=1" tabindex="-1" title=""></iframe>
@@ -158,7 +163,7 @@ function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p
  const tabs=`<div class="tabs7" role="tablist">${[["progress","Progress"],["practice","Practice"],["skills","Skills"]].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${TAB===k}">${l}</button>`).join("")}</div>`;
  let row;
  if(TAB==="progress"){const T=HK.TOPICS.map(t=>({t,s:HKP.topicStats(t)})).filter(x=>x.s.n>=5).sort((a,b)=>b.s.avg-a.s.avg),cf=(l,x)=>`<a href="#" data-hk="topic" data-t="${x.t.i}" title="${x.s.g} green, ${x.s.a} amber, ${x.s.r} red · results ${x.s.res}%"><span class="lab">${l}</span><i class="dot" style="background:${st?x.t.hue:"var(--info)"}"></i><b>${esc(x.t.short)}</b>${HKP.confBar(x.s,1)}<span class="n">${x.s.g}·${x.s.a}·${x.s.r}</span></a>`;
-  row=`<div class="st7"><b>${n("quiz")}</b><span>Quizzes</span><i>+${w("quiz")} this week</i></div><div class="st7"><b>${lab}<small>/${sims.length}</small></b><span>Labs tried</span><i>${sims.reduce((a,x)=>a+(x.tries||0),0)} runs</i></div><div class="st7"><b>${ex}</b><span>Exam Qs</span><i>${n("past paper")} papers</i></div><div class="st7 wk"><b>${HK.weekNow()}<small>/3</small></b><span>This week</span><i>reviews done</i></div><span class="sep"></span><div class="cf">${T.length?cf("Most sure",T[0])+cf("Least sure",T[T.length-1]):`<span class="n">No ratings yet</span>`}<span class="n" style="font-size:10.5px;white-space:nowrap">counts: green · amber · red ratings</span></div>`}
+  row=`<div class="st7"><b>${n("quiz")}</b><span>Quizzes</span><i>+${w("quiz")} this week</i></div><div class="st7"><b>${lab}<small>/${sims.length}</small></b><span>Labs tried</span><i>${sims.reduce((a,x)=>a+(x.tries||0),0)} runs</i></div><div class="st7"><b>${ex}</b><span>Exam Qs</span><i>${n("past paper")} papers</i></div><div class="st7 wk"><b>${HK.weekNow()}<small>/3</small></b><span>This week</span><i>reviews done</i></div><span class="sep"></span><div class="cf">${T.length?cf("Most sure",T[0])+cf("Least sure",T[T.length-1]):`<span class="n">No ratings yet</span>`}<span class="n" style="font-size:var(--fs-cap);white-space:nowrap">counts: green · amber · red ratings</span></div>`}
  else if(TAB==="practice")row=`<div class="dials">${HKC.simGrid().match(/<div title[\s\S]*?<\/div>/g).join("")}</div><span class="sep"></span><div class="st7"><b>73%</b><span>Last paper</span><i>up from 48%</i></div><div class="spk" data-draw="exam"></div>`;
  else row=`<div class="skb">${HK.SK.map(k=>`<div><b>${k.v<50?"⚠ ":""}${k.v}%</b>${esc(k.n)}${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</div>`).join("")}</div>`;
  return tabs+`<div class="srow">${row}</div>`}

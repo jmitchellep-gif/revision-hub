@@ -190,10 +190,10 @@ const MOMENTS=[...(NEXT?[["jump","Jump ahead",`${STUDENTS[NEXT].name}, ${STUDENT
  ["core","Every star lit","The galaxy core ignites",()=>"map.html?const=all&celebrate=core"],
  ["book","Open a reward book","A book earned along the way",()=>"book-open.html"]];
 
-const css=`.lkd-pill{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:900;display:flex;align-items:center;gap:8px;writing-mode:vertical-rl;padding:12px 6px;min-width:30px;border-radius:10px 0 0 10px;border:1px solid var(--change-edge);border-right:0;background:var(--change);color:var(--ink);font:700 13px/1.2 "Nunito Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+const css=`.lkd-pill{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:900;display:flex;align-items:center;gap:8px;writing-mode:vertical-rl;padding:12px 6px;min-width:30px;border-radius:10px 0 0 10px;border:1px solid var(--change-edge);border-right:0;background:var(--change);color:var(--ink);font:700 16px/1.2 "Nunito Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 .lkd-pill:hover,.lkd-pill:focus-visible,.lkd-pill[aria-expanded="true"]{border-color:var(--sel-edge);background:var(--sel);outline:none}
 .lkd-pill svg{transform:rotate(90deg)}
-.lkd-pill .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:800}
+.lkd-pill .k{font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:800}
 .lkd-pan{position:fixed;right:40px;top:50%;transform:translateY(-50%);z-index:901;width:min(400px,calc(100vw - 56px));max-height:calc(100vh - 24px);overflow:auto;background:var(--panel-solid);border:1px solid var(--edge2);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.6);color:var(--ink);font:15px/1.45 "Nunito Sans",system-ui,sans-serif;padding:14px;display:none}
 .lkd-pan.open{display:block}
 .lkd-pan h3{margin:4px 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:800}
