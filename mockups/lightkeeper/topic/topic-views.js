@@ -45,7 +45,7 @@ function rich(t){
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
   // a number never parts from its unit at a line end; "m / s" printed as "m/s"
-  t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) ?x ?(?=\d)/g, "$1 × ").replace(/\b(mm|cm|km|m|s)([23])\b/g, "$1<sup>$2</sup>").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\S) ([×÷]) (?=[\w(.])/g, "$1&nbsp;$2&nbsp;").replace(/([\d)]) \/ (?=[\d(])/g, "$1&nbsp;/&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
+  t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) ?x ?(?=\d)/g, "$1 × ").replace(/\b(mm|cm|km|m|s)([23])\b/g, "$1<sup>$2</sup>").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\S) ([×÷]) (?=\S)/g, "$1&nbsp;$2&nbsp;").replace(/([\d)²³⁰-⁹]) \/ (?=\S)/g, "$1&nbsp;/&nbsp;").replace(/(\d) (?=\d{3}\b)/g, "$1&nbsp;").replace(/(\S) (?=\([a-zA-Zµ]{1,3}\))/g, "$1&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
   return t.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
     return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="nst"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>'; });
 }
@@ -311,7 +311,7 @@ function renderPart(s, pid){
   $("#main").innerHTML = h;
   fitSplit();
   [".qside", ".aside"].forEach(function(k, j){ var e = $(k); if (e) e.scrollTop = keep[j]; });
-  if (st.sure && window.innerWidth < 1000){ var su = $(".mfoot .sure"); if (su) su.scrollIntoView({block: "center"}); }
+  if (window.innerWidth < 1000){ var su = st.sure ? $(".mfoot .sure") : mcq && st.committed ? $(".abox .acts") : null; if (su && stage && !kept || su && st.sure) su.scrollIntoView({block: "center"}); }
   // sizes are only known once the pictures and fonts have loaded (or after 1.2 s: lazy pictures out of view never do)
   document.querySelectorAll(".qsplit img").forEach(function(im){ im.loading = "eager"; });
   var wait = [].slice.call(document.querySelectorAll(".qsplit img")).filter(function(im){ return !im.complete; }).map(function(im){
@@ -333,7 +333,12 @@ function arrange(toMark, ready){
     document.querySelectorAll(".qsplit .qtab").forEach(function(t){ if (t.scrollWidth > t.parentElement.clientWidth + 1) t.classList.add("tight"); });
     var qs = $(".qside"), aq = $(".fitbox>.qtext:not(.moved)");
     if (ready && qs && aq && aq.scrollHeight > aq.clientHeight + 2 && qs.scrollHeight + aq.scrollHeight + 16 <= parseFloat(getComputedStyle(qs).maxHeight)){ aq.classList.add("moved"); qs.appendChild(aq); }
-    aq = $(".fitbox>.qtext"); var lt = $(".fitbox>textarea[data-long]");
+    // still cut: its pictures go to the foot of the set-up if they fit there
+    aq = $(".fitbox>.qtext");
+    if (ready && qs && aq && aq.scrollHeight > aq.clientHeight + 2) [].slice.call(aq.querySelectorAll(".qfig")).forEach(function(f){
+      var spare = parseFloat(getComputedStyle(qs).maxHeight) - qs.scrollHeight - 16, im = f.querySelector("img");
+      if (spare >= Math.min(220, f.offsetHeight)){ qs.appendChild(f); if (im){ im.style.maxHeight = (spare - 60) + "px"; im.style.width = "auto"; } } });
+    var lt = $(".fitbox>textarea[data-long]");
     if (ready && aq && lt && aq.scrollHeight > aq.clientHeight + 2) lt.removeAttribute("data-long");
     var q = $(".qside [data-check=question]"), mine = $(".qside .mine");
     if (toMark && qs && q){ var top0 = qs.getBoundingClientRect().top - qs.scrollTop, t = q.getBoundingClientRect().top - top0 - 24;
