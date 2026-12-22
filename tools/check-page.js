@@ -6,7 +6,8 @@
 //   node tools/check-page.js <page address> [--steps file.js] [--out dir] [--sizes 1470x956,390x844]
 //   node tools/check-page.js --self-test       (must report every kind of fault on a deliberately broken page)
 //
-// A steps file walks a page through its states:  module.exports = async (page, shot) => { await shot('start'); ... }
+// A steps file walks a page through its states:  module.exports = async (page, shot, ctx) => { await shot('start'); ... }
+//   ctx.pos(selector) records where those elements are; ctx.same(name, recorded, selector) fails if any has moved since
 // Exit code 1 if anything fails. What each check measures:
 //   size     text a student reads is at least 16 px (14-16 px on the caption size --fs-cap is only a note; under 14 always fails); questions (data-check="question") at least 20 px; figure text
 //            at least 15 px as shown on screen (a figure shrunk on a phone shrinks its text)
@@ -20,7 +21,9 @@
 //   title    (also) an axis title within 16 px of its numbers, x and y
 //   page     the address that opened is the one asked for (a redirect fails)
 //   figure   a lone graph (svg.gfig) uses at least 45% of its panel on laptops and 85% on phones
-//   fit      (also) on a laptop a question page needs no scrolling: question, figure, answer, feedback and button all in the first screen
+//   fit      (also) on a laptop a question page needs no scrolling: question, figure, answer (input, textarea, choices), feedback,
+//            button (.after .btn, [data-commit], [data-done]) all in the first screen; text hidden in a box that scrolls doesn't count
+//   fit      (also) a selected typing box's outline touches no text but its own; with ctx.same, nothing moves on answering
 // Pages mark their own parts with these classes, or with data-check attributes, so the check knows what to measure.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -35,11 +38,16 @@ function noScroll() {
   if (qs.length !== 1) return [];
   scrollTo(0, 0);
   const box = qs[0].closest('.qitem, section, main') || document.body, bad = [];
-  const parts = [['question', qs[0]], ['figure', box.querySelector('svg.gfig, .qfig')], ['answer', box.querySelector('input, .copts')],
-    ['feedback', [...box.querySelectorAll('.fb, .say')].pop()], ['button', [...document.querySelectorAll('#main .after .btn, main .after .btn')].pop()]];
+  const parts = [['question', qs[0]], ['figure', box.querySelector('svg.gfig, .qfig')], ['answer', box.querySelector('input, textarea, .copts')], ['written answer', document.querySelector('main textarea, #main textarea')],
+    ['feedback', [...box.querySelectorAll('.fb, .say')].pop()], ['button', [...document.querySelectorAll('#main .after .btn, main .after .btn')].pop()],
+    ['commit button', [...document.querySelectorAll('[data-commit]')].find(e => e.getBoundingClientRect().height)],
+    ['done button', [...document.querySelectorAll('[data-done]')].find(e => e.getBoundingClientRect().height)]];
   for (const [name, el] of parts) {
     if (!el) continue;
-    const r = el.getBoundingClientRect();
+    // a part inside a box that scrolls on its own is read by scrolling that box, not the page: only the box's own edge counts
+    const r0 = el.getBoundingClientRect(); let bottom = r0.bottom;
+    for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) if (/(auto|scroll|hidden|clip)/.test(getComputedStyle(e).overflowY)) bottom = Math.min(bottom, e.getBoundingClientRect().bottom);
+    const r = { height: r0.height, bottom };
     if (r.height && r.bottom > innerHeight + 1) bad.push('fit: needs scrolling: the ' + name + ' ends at ' + Math.round(r.bottom) + 'px on a ' + innerHeight + 'px screen');
   }
   return bad;
@@ -139,11 +147,29 @@ async function audit() {
   // overlaps: text-holding elements that sit on top of each other (outside figures), when both can really be seen
   const leaves = [...main.querySelectorAll('*')].filter(el => vis(el) && !el.closest('svg') && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
   const tb = leaves.map(el => ({ el, r: textRect(el) })).filter(o => o.r.width && o.r.height);
+  // the part of some text left showing once its own box and every parent that scrolls or clips have cut it down
+  function cut(el, r) {
+    let o = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      const cs = getComputedStyle(e); if (!/(hidden|auto|scroll|clip)/.test(cs.overflowX + cs.overflowY)) continue;
+      const p = e.getBoundingClientRect();
+      o = { left: Math.max(o.left, p.left), right: Math.min(o.right, p.right), top: Math.max(o.top, p.top), bottom: Math.min(o.bottom, p.bottom) };
+    }
+    return o;
+  }
+  const shown = (el, r) => { const c = cut(el, r); return c.right - c.left > 2 && c.bottom - c.top > 2; };
   const pairs = [];
   for (let i = 0; i < tb.length; i++) for (let j = i + 1; j < tb.length; j++) {
     const a = tb[i], b = tb[j]; if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
-    const ov = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), oh = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
-    if (ov > 2 && oh > 2) pairs.push([a.el, b.el]);
+    // a text box reaches well above and below the letters (line height), so compare the letters themselves: about
+    // 0.4 of the font size either side of the box's middle. Stacked lines set tight, like a nuclide's numbers, then pass.
+    const ink = o => { const f = 0.4 * parseFloat(getComputedStyle(o.el).fontSize), m = (o.r.top + o.r.bottom) / 2; return { top: Math.max(o.r.top, m - f), bottom: Math.min(o.r.bottom, m + f) }; };
+    const ia = ink(a), ib = ink(b), slack = 1;
+    const ov = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), oh = Math.min(ia.bottom, ib.bottom) - Math.max(ia.top, ib.top);
+    if (ov > 2 && oh > slack && shown(a.el, a.r) && shown(b.el, b.r)) {   // only where both can be seen: a box that scrolls or clips hides the rest
+      const ca = cut(a.el, a.r), cb = cut(b.el, b.r);
+      if (Math.min(ca.right, cb.right) - Math.max(ca.left, cb.left) > 2 && Math.min(ca.bottom, cb.bottom, ia.bottom, ib.bottom) - Math.max(ca.top, cb.top, ia.top, ib.top) > slack) pairs.push([a.el, b.el]);
+    }
   }
   // clipped: an element whose content is wider than it is and hides the rest
   const clipped = [...main.querySelectorAll('*')].filter(el => {
@@ -168,6 +194,23 @@ async function audit() {
     const xs = [...ol.querySelectorAll('.eqs')].filter(vis).map(glyphX);
     if (xs.length > 1 && Math.max(...xs) - Math.min(...xs) > 1.5) bad.push('equals: Spot the error "=" spread ' + (Math.max(...xs) - Math.min(...xs)).toFixed(1) + 'px');
   }
+  // a selected box's outline never reaches the words beside it (correction, revision exercises 22 Dec): focus each
+  // typing box in turn and look for any text, other than its own, that its outline would touch
+  const was = document.activeElement;
+  for (const i of main.querySelectorAll('input[type=text], input:not([type]), input[inputmode], textarea')) {
+    if (!vis(i) || i.disabled) continue;
+    i.focus({ preventScroll: true });
+    const cs = getComputedStyle(i), g = cs.outlineStyle === 'none' ? 0 : (parseFloat(cs.outlineWidth) || 0) + (parseFloat(cs.outlineOffset) || 0), b = i.getBoundingClientRect();
+    const wk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT); let t;
+    while ((t = wk.nextNode())) {
+      if (!t.data.trim() || i.contains(t) || t.parentElement.closest('svg, option, script, style') || !vis(t.parentElement)) continue;
+      const R = document.createRange(); R.selectNodeContents(t);
+      for (const q0 of R.getClientRects()) { const q = cut(t.parentElement, q0);   // only the part not hidden by a box that scrolls
+        if (q.right - q.left > 1 && q.bottom - q.top > 1 && q.left < b.right + g + 1 && q.right > b.left - g - 1 && q.top + 3 < b.bottom + g && q.bottom - 3 > b.top - g) {
+          bad.push('fit: the outline of a selected box touches "' + t.data.trim().slice(0, 25) + '"'); break; } }
+    }
+  }
+  if (was && was.focus) was.focus({ preventScroll: true }); else document.activeElement && document.activeElement.blur();
   // anything poking out of the main box
   const mr = main.getBoundingClientRect();
   for (const el of main.querySelectorAll('svg, .btn, .lbtn, .copt, .work, input')) {
@@ -195,11 +238,16 @@ async function checkPage(url, opts = {}) {
       res.bad.forEach(x => found.push(w + ' ' + name + ': ' + x));
       res.notes.forEach(x => notes.push(w + ' ' + name + ': ' + x));
     };
+    // nothing a student is reading or about to press may move when they answer (correction, revision exercises 22 Dec):
+    // const a = await ctx.pos(sel) before a click, then await ctx.same(name, a, sel) after it
+    const pos = sel => p.evaluate(q => [...document.querySelectorAll(q)].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y + scrollY)]; }), sel);
+    const same = async (name, before, sel) => { const now = await pos(sel);
+      if (JSON.stringify(before) !== JSON.stringify(now)) found.push(w + ' ' + name + ': moved: "' + sel + '" was at ' + JSON.stringify(before).slice(0, 60) + ', now ' + JSON.stringify(now).slice(0, 60)); };
     await p.goto(url); await p.waitForTimeout(400);
     // a page that sends you somewhere else would be checked instead of the one asked for
     const strip = u => u.replace(/[?#].*$/, '');
     if (strip(p.url()) !== strip(url)) found.push(w + ' page: opened ' + p.url() + ' instead of ' + url);
-    await steps(p, shot, { width: w, url });
+    await steps(p, shot, { width: w, url, pos, same });
     await p.close();
   }
   await b.close();
@@ -213,10 +261,16 @@ if (require.main === module) (async () => {
   const a = process.argv.slice(2), opt = k => { const i = a.indexOf(k); return i >= 0 ? a.splice(i, 2)[1] : undefined; };
   if (a[0] === '--self-test') {
     const page = 'file://' + path.join(__dirname, 'check-page-selftest.html');
-    const found = await checkPage(page, { sizes: [[1180, 700]], out: '/tmp/check-page-selftest' });
+    const found = await checkPage(page, { sizes: [[1180, 700]], out: '/tmp/check-page-selftest',
+      steps: async (p, shot, ctx) => { await shot('page'); const a = await ctx.pos('#mover'); await p.click('#reveal'); await ctx.same('reveal', a, '#mover'); } });
     const kinds = ['size:', 'marker:', 'title:', 'equals:', 'fit: page scrolls', 'fit: clipped', 'fit: text', 'figure: graph is', 'figure: small squares', 'cut off at the edge', 'label wraps', 'below its numbers', 'needs scrolling'];
     const missed = kinds.filter(k => !found.some(f => f.includes(k)));
-    if (found.some(f => /Back of a flip card|Hidden hover name|Hidden text drawn/.test(f))) missed.push('(false alarm on something that cannot be seen)');
+    if (found.some(f => /Back of a flip card|Hidden hover name|Hidden text drawn|scroll box|More scrolled|"234" overlaps/.test(f))) missed.push('(false alarm on something that cannot be seen)');
+    if (!found.some(f => f.includes('the commit button'))) missed.push('a Commit button below the first screen');
+    if (!found.some(f => f.includes('outline of a selected box touches "Right beside'))) missed.push('a focus outline touching text');
+    if (!found.some(f => f.includes('moved: "#mover"'))) missed.push('text that moves on answering');
+    if (found.some(f => f.includes('outline of a selected box touches "Well clear'))) missed.push('(false alarm on a focus outline with room)');
+    if (!found.some(f => f.includes('the written answer'))) missed.push('a written answer box below the first screen');
     found.forEach(f => console.log('  caught  ' + f));
     console.log(missed.length ? 'SELF-TEST FAILED: no fault reported for ' + missed.join(', ') : 'self-test passed: every kind of fault was caught');
     process.exit(missed.length ? 1 : 0);

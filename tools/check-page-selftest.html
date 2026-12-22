@@ -37,6 +37,18 @@
     <span style="position:absolute;opacity:0">Hidden hover name over the card</span>
     <span style="position:absolute;top:4px;left:10px;color:transparent">Hidden text drawn on a canvas</span>
   </div>
+  <div class="box"><div style="height:44px;overflow:auto;line-height:20px">First line in a scroll box<br>Second line<br>Text scrolled out of sight in a box<br>More scrolled text</div>
+    <p style="margin:0;line-height:20px">Just under the scroll box</p></div>
+    <!-- must NOT be reported: the box hides its own lines until scrolled, so they never sit on top of the line under it -->
+  <p>Decay: <span style="display:inline-flex;align-items:center"><span style="display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.68em;line-height:1.05"><span>234</span><span>92</span></span>U</span></p>
+    <!-- must NOT be reported: a stacked nuclide's numbers are set tight on purpose -->
+  <div class="box"><input type="text" aria-label="Close box" style="outline:3px solid #06c;outline-offset:6px;font-size:18px"><span style="font-size:18px;margin-left:4px">Right beside the box</span></div>
+  <div class="box"><input type="text" aria-label="Roomy box" style="outline:3px solid #06c;outline-offset:2px;font-size:18px"><span style="font-size:18px;margin-left:24px">Well clear of the box</span></div>
+  <div class="box"><p id="reveal-to" style="font-size:18px;margin:0"></p><p id="mover" style="font-size:18px;margin:0">Text that moves</p>
+    <button id="reveal" style="font-size:18px" onclick="document.getElementById('reveal-to').textContent='A line that appears above'">Reveal</button></div>
   <div class="wide"></div>
+  <div style="height:900px"></div>
+  <textarea aria-label="Answer">Written answer box</textarea>
+  <button data-commit>Commit (below the first screen: needs scrolling)</button>
   <div class="after"><span class="btn">Check (below the first screen: needs scrolling)</span></div>
 </main></body></html>
