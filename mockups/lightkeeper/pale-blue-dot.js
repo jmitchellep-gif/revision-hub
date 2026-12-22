@@ -12,6 +12,7 @@ const AUDIO="media/pale-blue-dot-reading.mp3";   /* John's recording with no mus
 const START=4.3, END=77.9;   /* John 22 Dec: first paragraph, start to 1:18. The voice stops at 76.7 s and starts again at 78.0 s, so it ends in that pause, after John's last tap (77.8) */
 const TIMES=[4.3,11.7,22.3,31.1,33.5,42.1,49.3,57.1,63.2,72.2];   /* John tapped as each line ENDED (11.7 ... 77.8); these are the starts. Ends fit the pauses and a steady 1.4-2.2 words a second */
 const BY="Carl Sagan, Pale Blue Dot (1994)";
+const VOICE="Words and voice: Carl Sagan, Pale Blue Dot (1994)";   /* John 22 Dec: the voice is Carl Sagan's */
 const IMG="img/moments/pale-blue-dot.jpg";
 /* the photo: "Pale Blue Dot Revisited" (NASA/JPL-Caltech, 2020), 1920 x 1899, not retouched; Earth is the dot at x 1141, y 986 (59.4%, 51.9%) */
 const CREDIT="Voyager 1, 14 Feb 1990, 6 billion km from the Sun. NASA/JPL-Caltech.";
@@ -71,7 +72,7 @@ function show(opts){
  o.innerHTML=`<div class="pic" role="img" aria-label="Voyager 1's photo of Earth as a tiny dot in a band of scattered sunlight"></div>
   <div class="words"><p class="cue" aria-live="polite"></p><div class="wnav"><button type="button" class="quiet ic pv" title="Previous line" aria-label="Previous line">${PREV}</button><span class="n"></span><button type="button" class="quiet ic nx" title="Next line" aria-label="Next line">${NEXT}</button></div></div>
   <div class="aud">${AUDIO?`<span class="t"></span><button type="button" class="ic pp" title="Play the reading" aria-label="Play the reading">${PLAY}</button>`:""}<button type="button" class="quiet sk">Skip</button></div>
-  <div class="cap"><b>That dot is Earth.</b><span>${esc(CREDIT)}</span><div class="row"><button type="button" class="quiet fl">Read it all</button><button type="button" class="quiet ab">About this photo</button><button class="main go" type="button">Continue</button></div></div>
+  <div class="cap"><b>That dot is Earth.</b><span>${esc(CREDIT)}</span><span>${esc(VOICE)}</span><div class="row"><button type="button" class="quiet fl">Read it all</button><button type="button" class="quiet ab">About this photo</button><button class="main go" type="button">Continue</button></div></div>
   <div class="full" role="dialog" aria-label="Pale Blue Dot, the whole passage"><div class="pbd-fbox"><div class="pbd-fh"><h2>Pale Blue Dot</h2><button type="button" class="done fd">Done</button></div><div class="pbd-fb">${PARAS.map(p=>`<p>${esc(p)}</p>`).join("")}<cite>${esc(BY)}</cite></div></div></div>
   <div class="full abt" role="dialog" aria-label="About this photo"><div class="pbd-fbox"><div class="pbd-fh"><h2>About this photo</h2><button type="button" class="done ad">Done</button></div><div class="pbd-fb abtb">${ABOUT.map(p=>`<p>${esc(p)}</p>`).join("")}<cite>NASA/JPL-Caltech</cite></div></div></div>`;
  document.body.appendChild(o);
