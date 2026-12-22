@@ -44,7 +44,7 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:var(--panel-soli
 <script src="pale-blue-dot.js"></script>
 <script>
 {
-const P=window.LK_PBD,C=P.cues,$=s=>document.querySelector(s),au=$("#au");au.src=P.audio;
+const P=window.LK_PBD,C=P.cues,$=s=>document.querySelector(s),au=$("#au");if(P.audio)au.src=P.audio;else{au.hidden=true;document.title+=" (no recording yet)"}
 const KEY="lk-pbd-timing";
 let st={start:P.start,end:P.end,times:[]};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.times))st=s}catch(e){}
 const r1=x=>Math.round(x*10)/10,mmss=s=>Math.floor(s/60)+":"+(s%60).toFixed(1).padStart(4,"0");
@@ -71,6 +71,7 @@ addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;
  if(e.code==="Space"){e.preventDefault();$("#tap").click()}
  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();$("#undo").click()}});
 paint();
+if(!P.audio){$("#tap").disabled=true;$("#cur").textContent="The recording isn't on the site yet.";$("#nxt").textContent=""}
 }
 </script>
 </body></html>

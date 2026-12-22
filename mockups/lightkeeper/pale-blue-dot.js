@@ -1,21 +1,15 @@
 /* The Pale Blue Dot: Voyager 1's photo of Earth, with Carl Sagan's words in writing and his reading as audio.
    Used at the end of the launch sequence (rocket.html) and in the staff demo's closing (moment.html?m=closing).
-   Sagan's words and recording are in copyright: John supplied both (22 Dec 2026), and asked for them to be hosted here.
+   Sagan's words and recording are in copyright: John supplies both and asked for them to be hosted here. 22 Dec: first paragraph only; a new recording with no music is coming.
    PARAS: the words exactly as John gave them, one string per paragraph. They show a line or two at a time ("cues").
    AUDIO: the recording. START and END (seconds) pick the part that plays; END 0 = to the end of the file.
    TIMES: when each cue begins, in seconds into the file. Empty until John taps them out on pbd-timing.html;
    until then the student moves through the words by hand.
    The recording only plays when the student presses Play, or once they have pressed Play before (lk-sound). */
 (function(){
-const PARAS=[
-"From this distant vantage point, the Earth might not seem of particular interest. But for us, it's different. Consider again that dot. That's here, that's home, that's us. On it everyone you love, everyone you know, everyone you ever heard of, every human being who ever was, lived out their lives. The aggregate of our joy and suffering, thousands of confident religions, ideologies, and economic doctrines, every hunter and forager, every hero and coward, every creator and destroyer of civilization, every king and peasant, every young couple in love, every mother and father, hopeful child, inventor and explorer, every teacher of morals, every corrupt politician, every \"superstar,\" every \"supreme leader,\" every saint and sinner in the history of our species lived there – on a mote of dust suspended in a sunbeam.",
-"The Earth is a very small stage in a vast cosmic arena. Think of the rivers of blood spilled by all those generals and emperors so that, in glory and triumph, they could become the momentary masters of a fraction of a dot. Think of the endless cruelties visited by the inhabitants of one corner of this pixel on the scarcely distinguishable inhabitants of some other corner, how frequent their misunderstandings, how eager they are to kill one another, how fervent their hatreds.",
-"Our posturings, our imagined self-importance, the delusion that we have some privileged position in the Universe, are challenged by this point of pale light. Our planet is a lonely speck in the great enveloping cosmic dark. In our obscurity, in all this vastness, there is no hint that help will come from elsewhere to save us from ourselves.",
-"The Earth is the only world known so far to harbor life. There is nowhere else, at least in the near future, to which our species could migrate. Visit, yes. Settle, not yet. Like it or not, for the moment the Earth is where we make our stand.",
-"It has been said that astronomy is a humbling and character-building experience. There is perhaps no better demonstration of the folly of human conceits than this distant image of our tiny world. To me, it underscores our responsibility to deal more kindly with one another, and to preserve and cherish the pale blue dot, the only home we've ever known"
-];
-const AUDIO="media/pale-blue-dot-reading.mp3";   /* 3 min 33 s; the first 8.7 s are silent */
-const START=8.5, END=0;
+const PARAS=["From this distant vantage point, the Earth might not seem of particular interest. But for us, it's different. Consider again that dot. That's here, that's home, that's us. On it everyone you love, everyone you know, everyone you ever heard of, every human being who ever was, lived out their lives. The aggregate of our joy and suffering, thousands of confident religions, ideologies, and economic doctrines, every hunter and forager, every hero and coward, every creator and destroyer of civilization, every king and peasant, every young couple in love, every mother and father, hopeful child, inventor and explorer, every teacher of morals, every corrupt politician, every \"superstar,\" every \"supreme leader,\" every saint and sinner in the history of our species lived there – on a mote of dust suspended in a sunbeam."];
+const AUDIO="";   /* John's new recording (no music) goes here as "media/pale-blue-dot-reading.mp3" */
+const START=0, END=78;   /* John 22 Dec: the first paragraph, from the start to 1:18; check against the new file */
 const TIMES=[];
 const BY="Carl Sagan, Pale Blue Dot (1994)";
 const IMG="img/moments/pale-blue-dot.jpg";
@@ -42,6 +36,7 @@ const css=`.pbd-ov{position:fixed;inset:0;z-index:200;background:#000;opacity:0;
 .pbd-ov .cap span{display:block;color:var(--mut);font-size:var(--fs-cap)}
 .pbd-ov .cap .row{margin-top:14px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .pbd-ov .aud{position:absolute;right:20px;top:20px;display:flex;align-items:center;gap:10px}
+.pbd-ov .aud .sk{min-height:48px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center}
 .pbd-ov .aud .t{font:700 var(--fs-cap) var(--font-body);color:var(--ink);background:rgba(3,5,13,.7);border-radius:10px;padding:6px 10px;font-variant-numeric:tabular-nums}
 .pbd-ov .full{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);z-index:3}
 .pbd-ov .full.on{display:flex}
