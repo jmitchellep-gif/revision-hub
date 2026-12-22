@@ -60,6 +60,7 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 
 - Start opens question 1, with no second "Start" page (*ours*).
 - One question on screen, large and centred, with a progress bar and "2 of 5". No topic list or side menus here. Tools stay to hand.
+- It fits a laptop screen without scrolling (1180 wide, about 700 tall), before and after marking, with the reason and the Next button in view. A figure sits beside the question when there isn't room above it. Only a long exam question may scroll (*ours*).
 - Each answer is a full-width box, easy to press.
 - Right: a green tick (John, 22 Dec: "green check"). Wrong: a cross on the student's own choice, a tick on the right answer, and the other choices fade.
 - In a mixed review, the star each question belongs to shows after marking, not before (*ours*).
