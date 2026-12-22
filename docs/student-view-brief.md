@@ -16,6 +16,7 @@ Students aged 14 to 16, usually on a school or home laptop, often tired, often w
 - **The galaxy, star chart and launch keep their night sky.** They should feel like somewhere special to go.
 - **Home sits between the two.** ChatGPT: please propose what is most inviting here. Story on and story off share one layout; story mode changes the picture, words and rewards, not where things are (John).
 - Same family as the teacher view: same colours, type and controls.
+- **Game aesthetics.** John, 22 Dec: "overall the game aesthetics tend to be the best".
 - Real warmth without childishness: no cartoon characters, no confetti.
 
 ## Every page
@@ -116,7 +117,7 @@ The student adds a test's date and topic in Plan (*ours*; needs new saving).
 ## Before John sees the build
 
 1. A fresh reviewer uses the route as a student, with no guidance.
-2. A fresh reviewer compares it at real size with ChatGPT's design and with two or three of the best real learning websites, and says whether ours looks weaker and why.
+2. A fresh reviewer compares it at real size with ChatGPT's design and with two or three well-designed game interfaces and learning websites, and says whether ours looks weaker and why.
 3. Everything they find is fixed.
 
 ## Faults found on the walk-through (22 Dec), to fix in the build
