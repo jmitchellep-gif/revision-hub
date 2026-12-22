@@ -32,7 +32,7 @@ Students aged 14 to 16, usually on a school or home laptop, often tired, often w
 
 | Part | Shows | Why a student needs it |
 | --- | --- | --- |
-| Next | One task, why it's suggested, and its length. Two "Or" choices | Starts work at once |
+| Next | One task, why it's suggested, and its length. Two "Or" choices. The reason uses the student's own results where it can: "You dropped 4 marks here on Fri 18 Dec" | Starts work at once |
 | Topics | One row per topic, with the four measures below | Shows where to put the time |
 | Three links | Exam questions: marks so far and when last done. Labs: the next one to do. Skills: the one that needs most work | A way in to each, with a reason |
 
@@ -53,8 +53,10 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 ### 4. Questions
 
 - Start opens question 1, with no second "Start" page (*ours*).
-- One question on screen, large, with progress such as "2 of 5".
-- Right: a tick. Wrong: a cross on the student's own choice, the right answer, and why.
+- One question on screen, large and centred, with a progress bar and "2 of 5". No topic list or side menus here. Tools stay to hand.
+- Each answer is a full-width box, easy to press.
+- Right: a green tick (John, 22 Dec: "green check"). Wrong: a cross on the student's own choice, a tick on the right answer, and the other choices fade.
+- Always say why, in a sentence or two. A cross appears only on a choice the student got wrong.
 
 ### 5. Result, then the next task (*ours*)
 
@@ -83,6 +85,7 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 - The number is always there, so nobody has to tell red from green.
 - The 1 to 5 rating buttons keep their agreed red, amber and green.
 - Nothing yet is an empty box, never 0%.
+- Fewer than 5 marks tried: show the marks, such as 1 / 2, with no colour. One or two answers can't judge a topic (*ours*).
 - The teacher view is still changing. Whatever it settles on, this follows.
 
 ## Four moments to design for
@@ -104,6 +107,14 @@ The student adds a test's date and topic in Plan (*ours*; needs new saving).
 - Equations stay on one line, with = signs lined up.
 - Sizes: 1470, 1280 and 1180 wide on laptops; 390 on phones.
 
+## Real sites worth a look
+
+After the games, from our review of 51 revision sites. Borrow the idea, not the design. Screenshots are in `/mnt/project-files/revision-sites-review/screens/`.
+
+- `cognito-question.jpg`, `cognito-marked-wrong.jpg`: a calm question page on a warm light background, with clear marked answers. It gives no reason for a wrong answer; ours does.
+- `sme-question.jpg`: what to avoid. Menus take most of the width and the question gets about a third.
+- `duolingo.jpg`: one picture, one sentence, two buttons.
+
 ## What we need from ChatGPT
 
 1. One recommended look, not a choice of several, for five screens: Home, topic, star, a question, and a result.
@@ -124,7 +135,7 @@ The student adds a test's date and topic in Plan (*ours*; needs new saving).
 
 1. "Start Star check" on Home opens a page with another "Start Star check".
 2. A Star check ends with "New Star check" or "Back to the star page", never the next task.
-3. Topic pages, Star checks, labs and skills have no tools drawer (corrections P10).
+3. Topic pages, labs and skills had no tools drawer (corrections P10). Star checks and Spot the error have it since.
 4. Home's symbols for Igniting and Fading differ from the topic page's.
 5. A star page is about 1,900 to 2,100 px tall, in panels of equal weight.
 6. Learn repeats each specification point in a second line (corrections T6).
