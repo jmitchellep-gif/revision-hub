@@ -50,3 +50,6 @@ Overall averages, total stars, share automarked, questions done each week, core 
 
 ## Tasks for the reviewer, with no guidance
 1. Who needs help in Waves? 2. What should I teach 11B next, and what mistake do I correct? 3. Who should I speak to today, and why? 4. A parent asks how Dina is doing in Electricity. 5. Has Beth improved since the mock? 6. Get back to the class. 7. Switch to 10A.
+
+## The visual test, before John sees it
+John, 22 Dec: our interfaces "always start with something so visually weak". So the page is built only from ChatGPT's finished design and its parts, never from a sketch of ours. A fresh reviewer then sees our page at real size beside that design and two or three of the best real dashboards, and says whether ours looks weaker and why. If it does, it is fixed first.
