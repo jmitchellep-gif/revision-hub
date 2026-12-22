@@ -47,15 +47,20 @@ When a build has many parts made the same way, take the **first one** through th
 
 One shared script for the whole site, owned by the core skills strand: **`tools/check-page.js`**. Don't write a second one; ask that strand for anything it misses.
 
+```
+(cd mockups/lightkeeper && python3 -m http.server 8765)
+node tools/check-page.js <page address>
+```
+
 It opens a page at 1470×956, 1280×700, 1180×700 and 390×844, and fails on:
 
-- text below the minimum size
-- a label or marker too far from what it labels
+- text below the minimum size: 16 px for student text, 20 px for a question, 15 px for text in a graph as shown on screen
+- a label or marker too far from what it labels: a marker's tip within 3 px of its axis, an axis title centred on its scale within 3 px
 - overlaps
 - cut-off or spilling text, and sideways scroll
-- = signs in worked calculations that don't line up
+- = signs in worked calculations that don't line up within 1.5 px
 
-**Being built (22 Dec).** Until it's on `main`, measure these by hand in the browser on every changed page. A pass from the script never replaces looking: it can't tell whether a figure is clear, a wrong answer is believable or there is too much text.
+**Being built (22 Dec).** Until it's on `main`, measure these by hand in the browser on every changed page. The limits are the core skills strand's suggestions. A pass from the script never replaces looking: it can't tell whether a figure is clear, a wrong answer is believable or there is too much text.
 
 ## Handover for every build
 
