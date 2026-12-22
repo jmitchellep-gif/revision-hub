@@ -378,3 +378,13 @@ input,select,textarea,button{font:inherit}
 .mfoot .sure{border:0;padding:0;margin:0;background:none}
 .mfoot .sure .btn{padding-left:16px;padding-right:16px}
 .fin{flex-wrap:wrap}
+@media (min-width:1000px){
+ .aside .fitbox>textarea.ans[data-long]{min-height:150px}
+ .aside .fitbox>.qtext{overflow-x:auto}
+}
+@media (min-width:1000px){
+ .qsplit .qtab th,.qsplit .qtab td{padding:6px 5px}
+ .qsplit .qtab{max-width:100%}
+}
+@media (min-width:1000px){ .qsplit .qtab td,.qsplit .qtab th{hyphens:auto;-webkit-hyphens:auto} }
+@media (min-width:1000px){ .aside .fitbox>.qtext .qfig img{max-height:calc(100vh - var(--qtop, 220px) - 340px);width:auto} }

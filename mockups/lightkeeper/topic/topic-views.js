@@ -205,6 +205,8 @@ function splitAsk(p){
   ps.forEach(function(x, i){ if (/\[\[fig:|^\s*\|/.test(x)) k = i + 1; });
   while (k > 0 && k < ps.length && /^\s*(diagram|figure|graph|table|photograph)\s*\d*\s*$/i.test(ps[k])) k++;
   if (cw && (k < 0 ? t.length > 700 : ps.slice(k).join(" ").length > 500)) ps.forEach(function(x, i){ if (i >= k && x.trim().toLowerCase().indexOf(cw) === 0) k = i; });
+  // drawing on paper: the picture to draw on (and the line introducing it) goes with the question
+  if (onPaper(p) && k > 0 && k < ps.length && /\[\[fig:/.test(ps[k - 1])){ k--; if (k > 0 && !/\[\[fig:|^\s*\|/.test(ps[k - 1]) && ps[k - 1].length < 200) k--; }
   if (k <= 0 || k >= ps.length) return ["", t];
   return [ps.slice(0, k).join("\n\n"), ps.slice(k).join("\n\n")];
 }
@@ -219,7 +221,7 @@ function answerHTML(p, st, lock){
   } else {
     h += onPaper(p) ? (lock ? '<div class="ans locked"><span class="none">Drawn on paper.</span></div>' : '')
        : lock ? '<div class="ans locked">' + (getGuided() ? highlight(st.ans, p) : (String(st.ans).trim() ? esc(st.ans).replace(/\n/g, "<br>") : '<span class="none">No answer written.</span>')) + '</div>'
-              : '<textarea class="ans" data-ans rows="' + Math.min(10, 2 + p.marks * 2) + '" aria-label="' + (p.ans ? "Your working" : "Your answer") + '" spellcheck="true">' + esc(st.ans) + '</textarea>';
+              : '<textarea class="ans" data-ans' + (p.marks >= 4 ? ' data-long' : '') + ' rows="' + Math.min(10, 2 + p.marks * 2) + '" aria-label="' + (p.ans ? "Your working" : "Your answer") + '" spellcheck="true">' + esc(st.ans) + '</textarea>';
     h += finalHTML(p, st, lock);
   }
   return h;
@@ -251,7 +253,7 @@ function markingHTML(p, st, after){
   h += '<div class="mfoot"><span class="score"><b>' + got + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + (p.ms.filter(function(m, i){ return isPoint(p, i); }).reduce(function(t, m){ return t + weight(m); }, 0) > p.marks ? ' (up to ' + p.marks + ')' : '') + '</span>' +
     (st.done ? (after || '') : st.sure ? '' : '<button class="btn done" data-done>Done</button>') +
     // Full marks claimed on a calculation whose final answer didn't match: ask once (John, 21 Dec), inside the pinned bar so it's in view
-    (st.sure && !st.done ? '<div class="sure"><p>Your final answer doesn\'t match the mark scheme. Give yourself full marks anyway?</p>' +
+    (st.sure && !st.done ? '<div class="sure"><p>Give yourself full marks anyway?</p>' +
       '<div class="acts"><button class="btn" data-recheck>Check again</button><button class="btn done" data-done data-sure>Yes, full marks</button></div></div>' : '') + '</div>';
   return h;
 }
@@ -275,13 +277,19 @@ function renderPart(s, pid){
   // scrolling in its own column if it's long; the question being asked, the answer box and its button on the right.
   // Once the answer is in, the question and answer join the set-up on the left and the right is all marking;
   // when finished, the score and Next question come to the top of the right column.
-  var fin = st.committed && (mcq || st.done || st.auto), tx = splitAsk(p), ctx = contextHTML(p) + (tx[0] ? '<div class="qtext">' + para(tx[0]) + '</div>' : '');
+  var fin = st.committed && (mcq || st.done || st.auto), tx = splitAsk(p), cp = p;
+  // drawing on paper with the picture in the set-up: the picture to draw on goes under the question
+  if (onPaper(p) && p.stem && !/\[\[fig:/.test(tx[1])){
+    var sp = p.stem.split(/\n{2,}/), n = sp.length;
+    if (/\[\[fig:/.test(sp[n - 1]) && !tx[0]){ cp = Object.create(p); cp.stem = sp.slice(0, n - 1).join("\n\n"); tx = ["", tx[1] + "\n\n" + sp[n - 1]]; }
+  }
+  var ctx = contextHTML(cp) + (tx[0] ? '<div class="qtext">' + para(tx[0]) + '</div>' : '');
   var ask = '<div class="qtext" data-check="question">' + para(tx[1]) + '</div>';
   var left = ctx, right = "";
   if (mcq){
     var ok = st.pick === p.key;
     right = '<section class="box qbox abox fitbox' + (st.committed ? ' open' : '') + '">' + ask + answerHTML(p, st, st.committed);
-    right += '<div class="acts">' + (st.committed ? afterBtns(s, nx) + '<span class="verdict ' + (ok ? "ok" : "no") + '">' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time: the answer is " + esc(p.key)) + '</span>' : '<button class="btn main" data-commit' + (st.pick ? "" : " disabled") + '>Check</button>') + '</div></section>';
+    right += '<div class="acts">' + (st.committed ? afterBtns(s, nx) + '<span class="verdict ' + (ok ? "ok" : "no") + '">' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time") + '</span>' : '<button class="btn main" data-commit' + (st.pick ? "" : " disabled") + '>Check</button>') + '</div></section>';
     if (st.committed){ var ex = examinerHTML(p); right += progressHTML(s, st) + (ex ? '<section class="box">' + ex + '</section>' : ''); }
   } else if (!st.committed){
     right = '<section class="box qbox abox fitbox">' + ask + answerHTML(p, st, false) + '<div class="acts"><button class="btn main" data-commit>' + (onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' +
@@ -305,7 +313,7 @@ function renderPart(s, pid){
   [".qside", ".aside"].forEach(function(k, j){ var e = $(k); if (e) e.scrollTop = keep[j]; });
   // on moving to marking, the question and answer (now on the left) are brought into view
   if (stage && !kept){ var qs = $(".qside"), q = $(".qside [data-check=question]"); if (qs && q && window.innerWidth >= 1000) qs.scrollTop = Math.max(0, q.getBoundingClientRect().top - qs.getBoundingClientRect().top - 24); }
-  moreCue();
+  moreCue(); document.querySelectorAll(".qside img,.fitbox img").forEach(function(im){ if (!im.complete) im.addEventListener("load", moreCue); });
   var ta = $("[data-ans]"); if (ta) ta.addEventListener("input", function(){ st.ans = ta.value; });
   var fi = $("[data-fin]"); if (fi) fi.addEventListener("input", function(){ st.fin = fi.value; });
   var fx = $("[data-fix]"); if (fx) fx.addEventListener("input", function(){ st.fix = fx.value; st.fixSaved = false; });
