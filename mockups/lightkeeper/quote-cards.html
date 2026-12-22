@@ -22,7 +22,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
 .qc:focus-visible .face{box-shadow:0 0 0 3px var(--focus),0 18px 40px var(--qc-shadow)}
 .face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--frame);padding:9px;display:flex;
  box-shadow:0 18px 40px var(--qc-shadow),0 0 0 1px var(--qc-rim) inset}
-.back{transform:rotateY(180deg)}
+.back{transform:rotateY(180deg);overflow-y:auto}
 .in{flex:1;border-radius:10px;background:var(--qc-inner);display:flex;flex-direction:column;overflow:hidden;position:relative}
 .pic{flex:1 1 auto;min-height:140px;background:var(--black) center/cover no-repeat;position:relative}
 .pic.nopic{background:var(--panel2)}

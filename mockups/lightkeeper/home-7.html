@@ -23,8 +23,8 @@ body{background:#07060a}
 .pl{position:absolute;width:84px;border-radius:14px}
 .pl .glow{position:absolute;left:50%;top:46px;width:60px;height:60px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen}
 .pl .obj{-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent);position:absolute;left:50%;top:44px;width:54px;height:54px;transform:translate(-50%,-50%) scale(var(--s));object-fit:contain;mix-blend-mode:screen;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,220,150,.5))}
-.pl .plq{position:absolute;left:50%;top:var(--mid);transform:translate(-50%,-50%) scale(var(--s));transform-origin:50% 50%;min-width:58px;max-width:92px;padding:3px 7px 3px;border-radius:4px;background:linear-gradient(180deg,#e3c37a 0%,#b88d44 55%,#9c7434 100%);color:#24170a;text-align:center;font:800 11.5px/1.1 var(--font-head);box-shadow:0 1px 0 rgba(255,240,200,.5) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 3px 6px rgba(0,0,0,.65);pointer-events:none;white-space:nowrap}
-.pl .plq small{display:block;font:800 15px/1.05 var(--font-head)}
+.pl .plq{position:absolute;left:50%;top:var(--mid);transform:translate(-50%,-50%) scale(var(--s));transform-origin:50% 50%;min-width:58px;max-width:92px;padding:3px 4px 3px;letter-spacing:-.015em;border-radius:4px;background:linear-gradient(180deg,#e3c37a 0%,#b88d44 55%,#9c7434 100%);color:#24170a;text-align:center;font:800 11.5px/1.1 var(--font-head);box-shadow:0 1px 0 rgba(255,240,200,.5) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 3px 6px rgba(0,0,0,.65);pointer-events:none;white-space:nowrap}
+.pl .plq small{display:block;font:800 15px/1.05 var(--font-head);white-space:normal}.pl .plq small .fd{display:inline-block}
 .pl .plq .fd{font:800 13px var(--font-head);color:#7a3000}
 .pl .gems{position:absolute;left:50%;top:calc(var(--mid) + 24px);transform:translateX(-50%) scale(var(--s));transform-origin:50% 0;display:flex;gap:7px;pointer-events:none}
 .pl .gem{width:10px;height:10px;transform:rotate(45deg);border:1.5px solid var(--gem-edge);background:var(--gem-off);border-radius:2px}

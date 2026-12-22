@@ -251,7 +251,7 @@ function spread(i,front){const {HW,HH,hl,prog,noi,al}=AM;if(SPM.width!==HW){SPM.
 /* arms in order round the spiral (by where each leaves the core), starting from arm 1 */
 let SPIRAL=null;const spiralOrder=()=>{const a0=TOP.map(T=>{const [x,y]=at(T.arm,0);return Math.atan2(y-CORE[1],x-CORE[0])});return TOP.map((T,i)=>i).sort((p,q)=>((a0[p]-a0[0]+20*Math.PI)%(2*Math.PI))-((a0[q]-a0[0]+20*Math.PI)%(2*Math.PI)))};
 const ALLV=new Set(["arms","armsflare","core"]);
-function celebrate(v,arm){if(RM||ready<2)return;CEL={v,all:ALLV.has(v),arm:Math.max(0,Math.min(7,arm|0)),t0:performance.now(),rung:{}};if(!SPIRAL)SPIRAL=spiralOrder();if(CEL.all)TOP.forEach((T,i)=>flareOf(i));else flareOf(CEL.arm);dirty=1}
+function celebrate(v,arm){/* reduced motion: no celebration, go straight on */if(RM){celEnd();return}if(ready<2)return;CEL={v,all:ALLV.has(v),arm:Math.max(0,Math.min(7,arm|0)),t0:performance.now(),rung:{}};if(!SPIRAL)SPIRAL=spiralOrder();if(CEL.all)TOP.forEach((T,i)=>flareOf(i));else flareOf(CEL.arm);dirty=1}
 const ramp=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
 /* ?celt=ms freezes the moment at that time (for checking frames) */
 const CELT=(location.search.match(/[?&]celt=(\d+)/)||[])[1];

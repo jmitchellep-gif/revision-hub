@@ -100,7 +100,7 @@ if(M==="shutters"){
 }else{
  $("#op").classList.add("on");document.title="Cosmos";
  at(600,()=>$("#opq").classList.add("in"));at(3200,()=>{$("#opNext").classList.add("in");$("#opNext").focus()});
- const welcome=()=>{T.forEach(clearTimeout);$("#opq").classList.remove("in");$("#opNext").style.display="none";$("#skip").style.display="none";$("#opW").style.display="";requestAnimationFrame(()=>requestAnimationFrame(()=>$("#opW").classList.add("in")));setTimeout(()=>$("#opStart").focus(),300)};
+ const welcome=()=>{T.forEach(clearTimeout);$("#opq").classList.remove("in");$("#opNext").style.display="none";$("#skip").style.display="none";$("#opW").style.display="";requestAnimationFrame(()=>requestAnimationFrame(()=>$("#opW").classList.add("in")));setTimeout(()=>{$("#opStart").focus({preventScroll:true});$("#opW").scrollTop=0;const w=$("#opW .welcome");if(w)w.scrollTop=0},300)};
  $("#opNext").onclick=welcome;$("#skip").onclick=welcome;
  $("#opStart").onclick=()=>{if(ST.student){ST.mod.opened=true;try{localStorage.setItem("lk-student-mod",JSON.stringify(ST.mod))}catch(e){}}home()};
 }
