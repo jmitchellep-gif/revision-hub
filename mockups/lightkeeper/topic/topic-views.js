@@ -45,7 +45,7 @@ function rich(t){
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
   // a number never parts from its unit at a line end; "m / s" printed as "m/s"
-  t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
+  t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
   return t.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
     return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="nst"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>'; });
 }
@@ -119,13 +119,14 @@ function toks(t){ return delatex(t).toLowerCase().replace(/\b([a-z])\.([a-z])\.?
 // key words only where they've been written for the part (data/exam/keywords/<topic>.json); none rather than guessed ones
 function kwFor(p, i){ return p.kw ? (p.kw[i] || []) : []; }
 function kwUsed(ans, forms){ var A = toks(ans); return forms.some(function(f){ var F = toks(f); return F.length && F.every(function(w){ return A.indexOf(w) >= 0; }); }); }
-function cleanPoint(t){ return String(t).replace(/\s*\(\d\)\s*$/, "").replace(/^MP\d+[.:)]?\s*/i, ""); }
+function cleanPoint(t){ return String(t).replace(/\s*(?:^|(?<=[^\d.]))\(\d\)\s*$/, "").replace(/^MP\d+[.:)]?\s*/i, ""); }
 function maxMarks(p){ return p.marks; }
 // A scheme line ending "(1)" is a mark point. Other lines ("any two from:", "ignore ...", "e.g. ...") are the
 // examiners' notes: shown, never ticked. A part with no "(1)" lines at all keeps every line tickable.
-function weight(m){ var w = /\((\d)\)\s*$/.exec(m); return w ? +w[1] : 1; }
+function weight(m){ var w = /(?:^|[^\d.])\(([1-9])\)\s*$/.exec(m); return w ? +w[1] : 1; }
 function marksFor(p, ticks){ var n = 0; Object.keys(ticks).forEach(function(k){ if (ticks[k] && isPoint(p, +k)) n += weight(p.ms[k]); }); return Math.min(p.marks, n); }
-function isPoint(p, i){ var pts = p.ms.filter(function(m){ return /\(\d\)\s*$/.test(m); }).length; return !pts || /\(\d\)\s*$/.test(p.ms[i]); }
+var PTRE = /(?:^|[^\d.])\([1-9]\)\s*$/;   // "(1)" after a space, never "0.59(2)"
+function isPoint(p, i){ var pts = p.ms.filter(function(m){ return PTRE.test(m); }).length; return !pts || PTRE.test(p.ms[i]); }
 
 /* ---------- Learn ---------- */
 function renderLearn(s){

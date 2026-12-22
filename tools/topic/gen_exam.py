@@ -162,13 +162,18 @@ def pictures(p, blocks, parts, seen=None):
 HELD = {k: v for k, v in json.load(open(P("data/exam/held-back.json"), encoding="utf-8")).items() if not k.startswith("_")}
 
 
+MEASURE = re.compile(r"\b(?:[Mm]easure|protractor|ruler)\b.*\b(?:diagram|photograph|figure|angle|length|distance|diameter|wavelength)|\b[Uu]se (?:a|your) (?:ruler|protractor)", re.S)
+
+
 def why_not(p, blocks, parts):
     """None if the part can be served now, else the reason it can't."""
     if p["id"] in HELD:
         return "held back by hand"
+    if MEASURE.search(p["text"]) or (p["tags"].get("command_word", "").lower() == "measure"):
+        return "needs a ruler or protractor on the printed page"
     if reachable(split_points(p["ms"])) < int(p["marks"]):
         return "full marks can't be ticked"
-    if scheme_fault(split_points(p["ms"]), int(p["marks"])):
+    if not p["mcq_key"] and scheme_fault(split_points(p["ms"]), int(p["marks"])):
         return "mark scheme can't be ticked fairly"
     if pictures(p, blocks, parts):
         return "figure"
@@ -223,7 +228,7 @@ def unblank(t, answer_lines=False):
     return re.sub(r"\n{3,}", "\n\n", t).strip()
 
 
-PT = re.compile(r"\((\d)\)\s*$")
+PT = re.compile(r"(?<![\d.])\(([1-9])\)\s*$")   # "(1)" after a space, never "0.59(2)"
 
 
 def split_points(ms):
@@ -231,13 +236,13 @@ def split_points(ms):
     an "any two from:" lead-in goes on its own line (a note, never ticked)."""
     out = []
     for m in ms:
-        m = re.sub(r"^\s*((?:any|max(?:imum)?)\b[^:]{0,30}?from:?)\s*(?=\S.*\(\d\)\s*$)", r"\1\n", m, flags=re.I)
+        m = re.sub(r"^\s*((?:any|max(?:imum)?)\b[^:]{0,30}?from:?)\s*(?=\S.*[^\d.]\(\d\)\s*$)", r"\1\n", m, flags=re.I)
         for line in m.split("\n"):
-            if len(re.findall(r"\(\d\)", line)) > 1:
-                out += [x.strip(" ;|,") for x in re.split(r"(?<=\(\d\))\s*[;|,]?\s*(?=\S)", line) if x.strip(" ;|,")]
+            if len(re.findall(r"(?<![\d.])\([1-9]\)", line)) > 1:
+                out += [x.strip(" ;|,") for x in re.split(r"(?<=[^\d.]\([1-9]\))\s*[;|,]?\s*(?=\S)", line) if x.strip(" ;|,")]
             else:
                 # "... (1) (mark independently)" / "... (1); ignore units": the mark goes last, where the page looks for it
-                out.append(re.sub(r"\s*\((\d)\)\s*((?:\([^()]*\)|[;,]\s*[^()]*?)\s*)$", r" \2 (\1)", line).replace("  ", " ").replace(" ;", ";").replace(" ,", ","))
+                out.append(re.sub(r"(?<![\d.])\s*\((\d)\)\s*((?:\([^()]*\)|[;,]\s*[^()]*?)\s*)$", r" \2 (\1)", line).replace("  ", " ").replace(" ;", ";").replace(" ,", ","))
     return out
 
 
@@ -273,6 +278,8 @@ def scheme_fault(ms, marks):
     worth every mark beside other points (an examiner's note ending in the total), or a single all-or-nothing
     point for a part worth 2 or more marks (partial marks can't be claimed)."""
     if any(re.search(r"not in extracted|not legible|extracted MS|MS grid", m, re.I) for m in ms):
+        return True
+    if any(PT.search(m) and not re.sub(r"\(\d\)|\W", "", m) for m in ms):   # a bare "(1)"
         return True
     w = [int(PT.search(m).group(1)) for m in ms if PT.search(m)]
     if marks >= 2 and len(w) >= 2 and any(x >= marks for x in w):
@@ -363,7 +370,7 @@ def main(topics):
         if TOPICS[s["t"]] in topics:
             out[s["t"]].append(rec)
 
-    cols = ["released", "ready now", "figure", "uses an earlier answer", "uses the student's own drawing", "held back by hand", "full marks can't be ticked", "mark scheme can't be ticked fairly", "paper 1P", "paper 2P", "multiple choice", "calculation", "tag unsure", "marks"]
+    cols = ["released", "ready now", "figure", "uses an earlier answer", "uses the student's own drawing", "held back by hand", "needs a ruler or protractor on the printed page", "full marks can't be ticked", "mark scheme can't be ticked fairly", "paper 1P", "paper 2P", "multiple choice", "calculation", "tag unsure", "marks"]
     with open(P("data/exam/parts-per-star.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["topic", "star", "star name"] + cols)
