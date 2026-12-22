@@ -284,3 +284,4 @@ Nothing here has been changed. Each stays as it is until John says so.
 | Meteorites, "firsts" photos, naming stars, map cosmetics | Nothing |
 | Quote sets tied to one topic | Three running sets |
 | Electricity as the first complete topic | Radioactivity, then all eight |
+| Star chart layer buttons (arms, stars, topics, star names, spec points) | Arms, stars and topic names always show; a star's name and spec points show on hover, or on a first tap on a phone (John, 22 Dec) |
