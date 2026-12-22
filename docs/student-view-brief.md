@@ -69,24 +69,20 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 
 ### 5. Result
 
-- The score, what changed ("Now a main-sequence star"), and the points missed, by name, with the marks lost: "Stopping distances: lost 3 of 4".
+- The score and what changed ("Now a main-sequence star").
 - After a mixed review, one line for each star: its result, and whether it's restored.
-- **Something missed:** the gold button opens the improving page, such as "Fix 2 points".
-- **Nothing missed:** the gold button is the next task, by name.
-- "Finish" is always beside it and goes to Home.
+- **Marks lost:** names the one point that lost the most, "You lost 3 of your 4 marks on half-life graphs", with one gold button, "Improve this now". Other weak points are listed below it and can be chosen instead.
+- **No marks lost:** the gold button is the next task, by name.
+- "Finish" is always there and goes to Home.
 
 ### 6. Improving page
 
 **John, 22 Dec:** after a quiz "we now know what their actual weaknesses are, so could directly take them to an improving page?" The details are ours.
 
-- Made only from what the student just missed: three points at most, those that lost most marks first.
-- One point on screen at a time, "1 of 2". Each has the short Learn card (with a worked example if it's a calculation), why their answer was wrong, then one similar question with changed numbers.
-- Marked like any other question. Practice here never lights a star, and the page doesn't pretend it does.
-- At the end, one gold button for the next task, with the reason in marks: "You lost 3 marks on stopping distances."
-- After a Star check that wasn't passed, the next task is another check on that star, now or later.
-- The student can skip a point or leave. Home then offers the same fix, with the same reason.
-
-"Why their answer was wrong" is only there straight after the quiz, because the answers themselves aren't saved (John). Opened later, the page shows the Learn card and the question.
+- One weak point only, in this order: the key idea, a worked example, two or three practice questions, then the question they missed with changed numbers.
+- One part on screen at a time, with progress, like a question page.
+- The student can pick another weak point or leave at any time. Home then offers the same fix, with the same reason.
+- Practice here never lights a star. After a Star check that wasn't passed, the next task is another check on that star.
 
 ## Each topic's measures
 
@@ -144,7 +140,7 @@ After the games, from our review of 51 revision sites. Borrow the idea, not the 
 
 ## What we need from ChatGPT
 
-1. One recommended look, not a choice of several, for six screens: Home, topic, star, a marked question, a result with two points missed, and the improving page. The improving page reuses the question's parts, so draw it last, and leave it out if the allowance runs short.
+1. One recommended look, not a choice of several, for six screens: Home, topic, star, a marked question, a result with marks lost, and the improving page. The improving page reuses the question's parts, so draw it last, and leave it out if the allowance runs short.
 2. Home with story on and with story off.
 3. Colours for light pages, with text contrast of at least 4.5 to 1.
 4. Real words and numbers from this brief. No made-up features.
