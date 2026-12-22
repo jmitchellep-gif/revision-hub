@@ -59,7 +59,7 @@ Home (`student.js`) · Question bank (what a Star check saves) · Exam practice 
 
 State on Tue 22 Dec, evening: both reviews' Must fixes are in, except what only a real Google account can show. Nothing is on Google yet.
 
-1. Last check of Home, the teacher view and the saving code by a fresh reviewer (round 3), when the coordinator says there's usage for it.
+1. The saving code has had its third independent review: clear for the test Sheet, and what it found is fixed. Home and the teacher view are covered by the full check on the evening of 22 Dec: fix what it finds.
 2. The four faults in the profile and tools drawers were fixed here (`profile.js`, `tools.js`, `home.css`); tell the Home strand. The tools drawer is now 700 px wide on laptops, so every exam equation fits on one line. On a phone the long ones scroll sideways.
 3. `questions/index.html` belongs to the question bank strand again, which is making a student-only Star check view. Then point Home's links at the address they give.
 4. On John's go-ahead: test Sheet, 30 at once, load times before and after caching.

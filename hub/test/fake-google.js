@@ -17,7 +17,7 @@
     };
   }
   function Sheet(s) {
-    return { getName: function () { return s.name; }, getLastRow: function () { return s.rows.length; }, setFrozenRows: function () {}, getMaxRows: function () { return s.max || 1000; }, getMaxColumns: function () { return s.cols || 26; }, deleteColumns: function (at, n) { s.cols = (s.cols || 26) - n; }, insertRowsAfter: function (at, n) { s.max = (s.max || 1000) + n; },
+    return { getName: function () { return s.name; }, getLastRow: function () { return s.rows.length; }, setFrozenRows: function () {}, getMaxRows: function () { return s.max || 1000; }, getLastColumn: function () { return Math.max.apply(null, [0].concat(s.rows.map(function (r) { return r.length; }))); }, getMaxColumns: function () { return s.cols || 26; }, deleteColumns: function (at, n) { s.cols = (s.cols || 26) - n; }, insertRowsAfter: function (at, n) { s.max = (s.max || 1000) + n; },
       getDataRange: function () { return Range(s, 1, 1, Math.max(1, s.rows.length), Math.max.apply(null, [1].concat(s.rows.map(function (r) { return r.length; })))); },
       getRange: function (r, c, nr, nc) { return Range(s, r, c, nr || 1, nc || 1); } };
   }

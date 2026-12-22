@@ -19,13 +19,14 @@
   if (window.parent === window) { say('Cosmos', 'Open Cosmos from your school link. <a href="demo.html">Try it with a made-up class</a>'); return; }
   if (!window.COSMOS_HUB) { say('Cosmos can\'t save here', 'This browser is blocking storage for the website. Allow third-party cookies for this site, then reload.'); return; }
   // Only the school's own Apps Script page may start the website: anyone can make one of those, so the exact address goes here after
-  // the first deployment (the browser console shows the address that was turned away). This site's own try-it page may too.
+  // the first deployment (while this is empty, the page shows the address it turned away). This site's own try-it page may too.
   var SCHOOL = '', started = false;
   addEventListener('message', function (e) {
     if (e.source !== window.parent || !e.data || e.data.cosmos !== 1 || e.data.type !== 'start') return;
     started = true;
-    if (e.origin !== location.origin && e.origin !== SCHOOL) { console.warn('Cosmos: start turned away from ' + e.origin); say('Cosmos isn\'t set up for this link', 'Open Cosmos from your school link.'); return; }
-    COSMOS_HUB.begin(e.data.data, e.origin);
+    if (e.origin !== location.origin && e.origin !== SCHOOL) { console.warn('Cosmos: start turned away from ' + e.origin); say('Cosmos isn\'t set up for this link', SCHOOL ? 'Open Cosmos from your school link.' : 'Its address is ' + e.origin.replace(/[^\w:/.-]/g, '')); return; }
+    try { COSMOS_HUB.begin(e.data.data, e.origin); }
+    catch (x) { console.error(x); say('Cosmos can\'t open here', 'This browser may be full. Close other tabs, then reload the page.'); return; }
     location.replace('home.html');
   });
   window.parent.postMessage({ cosmos: 1, type: 'ready' }, '*');   // carries no information

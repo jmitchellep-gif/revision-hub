@@ -195,8 +195,10 @@ function cachePut_(email, kept) {
 
 function studentLog_(email) {
   var sh = ss_().getSheetByName(LOG), last = sh ? sh.getLastRow() : 1, kept = cacheGet_(email), u, had = {};
+  // rows deleted or moved by hand: the last row the copy covers is no longer the same one, so read it all again
+  if (kept && (kept.rows > last || kept.rows > 1 && String(sh.getRange(kept.rows, 2, 1, 1).getValues()[0][0]) !== kept.end)) kept = null;
   if (kept && kept.rows === last) return kept.u;
-  if (kept && kept.rows < last) {
+  if (kept) {
     u = kept.u;
     u.results.concat(u.skills).forEach(function (r) { had[r.id] = 1; });
     sh.getRange(kept.rows + 1, 1, last - kept.rows, LOG_HEAD.length).getValues().forEach(function (r) {
@@ -207,8 +209,15 @@ function studentLog_(email) {
   } else {
     u = readLog_(email, last)[email] || empty_();
   }
-  cachePut_(email, { rows: last, u: u });
+  cachePut_(email, { rows: last, end: last > 1 ? String(sh.getRange(last, 2, 1, 1).getValues()[0][0]) : '', u: u });
   return u;
+}
+
+/** Run this after changing CosmosLog by hand, or students keep seeing the old rows for up to 6 hours. */
+function forgetCopies() {
+  ownerOnly_();
+  CacheService.getScriptCache().removeAll(students_().map(function (s) { return 'log:' + s.email; }));
+  Logger.log('Done. Everyone gets the Sheet\'s rows when they next open Cosmos.');
 }
 
 /** A code for each student that nobody can work out from their address: it keeps one student's saved work apart from another's. */
@@ -431,7 +440,9 @@ function setupCosmos() {
     sh = ss.insertSheet(LOG);
     sh.getRange(1, 1, 1, LOG_HEAD.length).setValues([LOG_HEAD]);
     sh.setFrozenRows(1);
-    if (sh.getMaxColumns() > LOG_HEAD.length) sh.deleteColumns(LOG_HEAD.length + 1, sh.getMaxColumns() - LOG_HEAD.length);     // empty columns count towards the Sheet's size limit
+  }
+  if (sh.getMaxColumns() > LOG_HEAD.length && sh.getLastColumn() <= LOG_HEAD.length) {
+    sh.deleteColumns(LOG_HEAD.length + 1, sh.getMaxColumns() - LOG_HEAD.length);     // empty columns count towards the Sheet's size limit
   }
   plainText_(sh);
   var cfg = ss.getSheetByName('Config');

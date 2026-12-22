@@ -142,6 +142,11 @@ test('an old event sent again after many rows is not doubled, and a cache that f
   const real = g.CacheService, y = { ...x, id: id() }; g.CacheService = { getScriptCache() { throw new Error('Service error'); } };
   assert.equal(save([y], null).saved.length, 1); g.CacheService = real; assert.ok(J(g.api_start(null)).results.some(r => r.id === y.id));
 });
+test('rows changed by hand in the log reach the student', () => {
+  F.as(A); const ev = () => ({ id: id(), t: Date.now(), type: 'result', star: 'S2', kind: 'Star check', got: 6, of: 10, auto: true }), x = ev(), y = ev(), got = i => J(g.api_start(null)).results.filter(r => r.id === i.id).map(r => r.got);
+  save([x], null); assert.deepEqual(got(x), [6]); const L = F.sheet('CosmosLog').rows; L.pop(); save([y], null); assert.deepEqual([got(x), got(y)], [[], [6]]);
+  L[L.length - 1][8] = 9; F.as('teacher@example.test'); g.forgetCopies(); F.as(A); assert.deepEqual(got(y), [9]); assert.throws(() => g.forgetCopies(), /owner/);
+});
 test('saving does not fill the cache', () => {
   F.as(A); g.api_start(null); const n = F.cacheSize(); for (let i = 0; i < 20; i++) { save([{ id: id(), t: Date.now(), type: 'rating', pts: ['P1.13'], level: 1 + i % 5 }], null); }
   assert.equal(F.cacheSize(), n);

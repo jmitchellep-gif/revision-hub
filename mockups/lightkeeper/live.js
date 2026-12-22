@@ -78,12 +78,12 @@
   }
 
   /* ---- the queue: each unsent event has its own key, so two tabs of one student never overwrite each other's ---- */
-  var problem = '', wait = 0, timer = 0, watchers = [], flying = null, mem = [];
+  var problem = '', wait = 0, timer = 0, watchers = [], flying = null, mem = [], memNo = [], TAB = null;
   function pre(kind) { return 'hub-' + kind + ':' + ((meta() || { student: { key: 'none' } }).student.key) + ':'; }
   function list(kind) {
     var p = pre(kind), out = [], had = {};
     [LS, SS].forEach(function (s) { for (var i = 0; i < s.length; i++) { var k = s.key(i), e = k.indexOf(p) === 0 && parse(get0.call(s, k), null); if (e && !had[e.id]) { had[e.id] = 1; out.push(e); } } });
-    if (kind === 'queue') mem.forEach(function (e) { if (!had[e.id]) out.push(e); });
+    (kind === 'queue' ? mem : memNo).forEach(function (e) { if (!had[e.id]) out.push(e); });
     return out.sort(function (a, b) { return a.t - b.t; });
   }
   /** Kept in the browser until the Sheet has it. If the browser is full, this tab's own storage, and if that is full too, the open page. */
@@ -98,7 +98,7 @@
     if (keep('queue', e)) return;
     if (window === top_) mem.push(e); else top_.postMessage({ cosmos: 1, type: 'queued', event: e }, location.origin);
   }
-  function tab() { var t = raw.get('hub:tab'); if (!t) { t = uid(); try { raw.set('hub:tab', t); } catch (e) {} } return t; }
+  function tab() { TAB = TAB || raw.get('hub:tab'); if (!TAB) { TAB = uid(); try { raw.set('hub:tab', TAB); } catch (e) {} } return TAB; }
 
   /** refused = what the Sheet turned down (say, a new kind of result it doesn't know yet). Kept, shown as not saved, and tried again at the next sign-in. */
   function status() { var n = list('queue').length; return { waiting: n, problem: n ? problem : '', refused: list('refused').length, readOnly: !!(meta() || { student: {} }).student.readOnly }; }
@@ -114,7 +114,7 @@
     var all = list('queue'), due = all.filter(function (e) { return e.tab === tab() || now + (m.skew || 0) - e.t > 60000; }).slice(0, 50);
     if (due.length) {
       flying = now;
-      window.parent.postMessage({ cosmos: 1, type: 'save', who: m.student.key, events: due.map(function (e) { var o = {}; for (var k in e) if (k !== 'tab') o[k] = e[k]; return o; }) }, m.origin);
+      window.parent.postMessage({ cosmos: 1, type: 'save', who: m.student.key, events: due.map(function (e) { var o = {}; for (var k in e) if (k !== 'tab' && e[k] !== undefined) o[k] = e[k]; return o; }) }, m.origin);
     }
     if (all.length) timer = setTimeout(send, 41000);      // no answer by then: try again
   }
@@ -128,7 +128,7 @@
         var q = {}; list('queue').forEach(function (x) { q[x.id] = x; });
         problem = ''; wait = 0; flying = null;
         (e.data.saved || []).forEach(function (id) { drop('queue', id); delete q[id]; });
-        (e.data.refused || []).forEach(function (id) { if (q[id] && keep('refused', q[id])) drop('queue', id); });
+        (e.data.refused || []).forEach(function (id) { if (!q[id]) return; if (!keep('refused', q[id])) memNo.push(q[id]); drop('queue', id); });
         show(); send();
       } else if (e.data.type === 'failed') {
         problem = e.data.message || 'No connection'; flying = null;
@@ -139,7 +139,9 @@
     });
     window.addEventListener('online', function () { problem = ''; send(); });
     window.addEventListener('load', send);
-    window.addEventListener('beforeunload', function (e) { if (mem.length) e.preventDefault(); });      // only when the browser had no room to keep it
+    window.addEventListener('beforeunload', function (e) {      // only when the browser had no room to keep it past this tab
+      if (mem.length || memNo.length || list('queue').some(function (x) { return get0.call(LS, pre('queue') + x.id) == null; })) e.preventDefault();
+    });
   }
   window.addEventListener('storage', function (e) { if (!e.key || /^hub-(queue|refused):/.test(e.key)) show(); });
 

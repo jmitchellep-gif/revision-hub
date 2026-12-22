@@ -3,6 +3,7 @@
 const { chromium } = require('playwright'), assert = require('assert');
 (async () => {
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 700 } })).newPage(), errs = [];
+  p.on('dialog', d => d.accept());
   p.on('pageerror', e => errs.push(e.message));
   const S = 'http://localhost:8123/', L = S + 'mockups/lightkeeper/', f = () => p.frame({ name: 'cosmos-frame' }), W = t => p.waitForTimeout(t);
   const rows = () => p.evaluate(() => (FakeGoogle.beforeCall(), FakeGoogle).sheet('CosmosLog').rows.slice(1).filter(r => r[2].startsWith('isla')).map(r => ({ id: r[1], done: +new Date(r[3]), what: r[4], star: r[5] || r[6], got: r[8], of: r[9], miss: r[12] })));
@@ -53,6 +54,8 @@ const { chromium } = require('playwright'), assert = require('assert');
   await f().evaluate(() => { for (const s of [localStorage, sessionStorage]) for (let n = 1 << 21; n > 0; n = n >> 1) { try { for (let i = 0; i < 9; i++) s.setItem('fill' + n + '-' + i, 'x'.repeat(n)); } catch (e) {} } });
   await put(f(), 'S57').catch(() => {}); await W(1500); // (the pretend Sheet itself lives in localStorage, so look at it before it is read back)
   assert.equal(await p.evaluate(() => FakeGoogle.sheet('CosmosLog').rows.filter(r => r[5] === 'S57' && r[2].startsWith('isla')).length), 1); assert.equal((await saved()).waiting, 0);
+  await p.evaluate(() => { window.N = 0; }); await f().evaluate(() => { const k = 'lk-rad-results', a = JSON.parse(localStorage.getItem(k) || '[]'); a.push({ star: 'S57', kind: 'Something new', got: 3, of: 4 }); try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} }); await W(2500);
+  assert.ok(await p.evaluate(() => window.N) <= 2); assert.equal((await saved()).waiting, 0); assert.ok((await saved()).refused >= 1);
   await f().evaluate(() => { for (const s of [localStorage, sessionStorage]) Object.keys(s).filter(k => /^fill/.test(k)).forEach(k => s.removeItem(k)); }); ok('a full browser still saves, and the warning does not stick');
 
   // many quick changes go together

@@ -45,15 +45,33 @@ Every number is in `RULES` at the top of `mockups/lightkeeper/star-rules.js`. Af
 
 **Guesses John hasn't agreed:** the exam and 3-a-day rules above; 80% to restore; at least 5 questions or marks for the 90%; igniting stars don't fade; "rated high, scored low" = rated 4 or 5 with results 10 points or more below 70% (at grade 6); "marks their own answers high" = 20 points above the site's marking, with at least 10 marks of each.
 
-## Putting it on the school's Google account
+## Putting it on the test Sheet
 
-In the Sheet's Apps Script project (**Extensions → Apps Script**):
+Made-up students only. About 15 minutes. It replaces the December test build at the same link; to go back, do step 5 and pick the older version. Only the Sheet's owner can do steps 3 and 4.
 
-1. Replace `Code.gs`, `Index.html` and `appsscript.json` with the ones in `hub/script/`, and add script files `Stars`, `StarList` and `TestData`. With clasp, copy the folder's files over the clone and run `clasp push`.
-2. Run **setupCosmos** once and allow access. It stops and names any heading that is missing from the Sheet's tabs, then adds the `CosmosLog` tab and a `Cosmos website` line in `Config`. It changes nothing else. Only the Sheet's owner can run this and addTestData.
-3. Run **addTestData** once to fill the made-up students. It skips any address that doesn't end `@example.test`.
-4. **Deploy → Manage deployments → pencil → New version → Deploy.** The link stays the same.
-5. First time only: open the link as a made-up student. The website says it isn't set up for this link, and the browser console shows the address it turned away. Put that address in `SCHOOL` in `hub/start.html` and push. Until then only the try-it page can start the website.
+**Load the code (Claude can do this on John's Mac, once John says go ahead)**
+
+1. Copy the seven files in `hub/script/` over the ones in `~/revision-hub-script` on John's Mac, then run `clasp push` there. Nothing changes for anyone yet. (Without the Mac: open the Sheet, **Extensions → Apps Script**, and paste each file over its namesake, adding script files `Stars`, `StarList` and `TestData`.)
+
+**Set up the Sheet (John)**
+
+2. Open **Revision Hub - central Sheet (TEST, dummy data)**, then **Extensions → Apps Script**. Click the file **Code**.
+3. In the bar at the top, choose **setupCosmos** next to **Debug**, and click **Run**. Google asks for permission: **Review permissions →** your school account **→ Allow**. The log at the bottom should say "Ready. Students: 8" (or however many are in the Students tab). If it lists missing headings instead, send that line to Claude.
+4. Click the file **TestData**, choose **addTestData**, and click **Run**. It fills in made-up results, and only for addresses ending `@example.test`.
+
+**Put it live at the test link (John)**
+
+5. **Deploy → Manage deployments → pencil → Version: New version → Deploy.** Check it says "Execute as: Me" and that only your school can open it. The link stays the same.
+6. Open the link. You should see the teacher view with the made-up class. Click a student, then **Open their website**.
+7. First time only, it says "Cosmos isn't set up for this link" and gives an address ending `script.googleusercontent.com`. Send that address to Claude, who puts it in `SCHOOL` in `hub/start.html`. Only that address can then start the website. Wait two minutes, reload and try again.
+
+**Check it works**
+
+8. As a made-up student, rate one star and answer one question. Look for the new rows at the bottom of the `CosmosLog` tab, then go back to the teacher view.
+9. Real sign-in can't be tested with made-up addresses. Add a second staff account to the Students tab and ask them to open the link. If they also get "isn't set up for this link", send Claude the address they see.
+10. Claude then times 30 made-up students saving at once.
+
+If you change or delete rows in `CosmosLog` by hand, run **forgetCopies** (in **Code**) afterwards. Otherwise students keep seeing the old rows for up to 6 hours.
 
 It no longer asks for Drive access, because the labs now come from the website.
 
