@@ -31,7 +31,7 @@
   roBox = function(x, y, rows, w){ if(!on()) return rb(x, y, rows, w); had.n = true; if(pick === 'g' && seen.g) return 0; const h = 14 + rows.length*24; want = Math.max(want, h + 12); ground(); rb(8, 6 - strip, rows, W - 16); return h; };
   let seen = {g:false, n:false};
   /* small print on the stage is bigger, and cards on a board are never shrunk: the board grows instead */
-  const tx = txt, tz = tw, zs = z => isPhone() && (inDraw || isBoard()) ? Math.max(z || 14, 13) : z; txt = (s, x, y, o = {}) => tx(s, x, y, Object.assign({}, o, {size:zs(o.size)})); tw = (s, z, w) => tz(s, zs(z), w);
+  const tx = txt, tz = tw, zs = z => Math.max(z || 14, 13); txt = (s, x, y, o = {}) => tx(s, x, y, Object.assign({}, o, {size:zs(o.size)})); tw = (s, z, w) => tz(s, zs(z), w);
   const fd = fitDDov; fitDDov = el => { if(isPhone()){ if(el.firstElementChild) el.firstElementChild.style.zoom = ''; } else fd(el); };
   /* labels stay on the screen; one whose place is off the screen is left out */
   pill = function(s, x, y, o = {}){ const bd = isBoard(), m = bd ? 36 : 4; if(isPhone() && inDraw && o.align === 'center' && (x < 0 || x > W)) return 0; if(!isPhone() || !(inDraw || bd) || x < 0 || x > W) return pl(s, x, y, o); let q = o, w; const wide = z => tw(s, Math.round(z*1.12), o.w || 650) + (o.pad || 9)*2 + (o.bar ? 4 : 0);

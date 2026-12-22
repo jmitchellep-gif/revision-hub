@@ -1020,7 +1020,7 @@ body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscal
 .bigsym{font-size:1.5em;line-height:1}
 .ddsent .ddnw{white-space:nowrap}.ddsent .ddz.gap{width:var(--gw,auto);min-width:var(--gw,150px);justify-content:center;white-space:normal}
 </style>
-<link rel="stylesheet" href="core/text.css" media="(max-width:760px)">
+<link rel="stylesheet" href="core/text.css">
 <link rel="stylesheet" href="core/phone.css">
 </head>
 <body>
@@ -2919,7 +2919,7 @@ function floorRuler(floorY, scrollX, pxm, x0){ for(let m = Math.floor((scrollX -
 /* a small live graph panel on the stage. pts: [[t, v]], o: {x, y, w, h, tmax, vmax, vmin, xl, yl, col, ghost} */
 function miniGraph(o){
   const {x, y, w, h} = o; rr(x, y, w, h, 10); ctx.fillStyle = 'rgba(8,18,23,.9)'; ctx.fill(); ctx.strokeStyle = 'rgba(159,195,208,.28)'; ctx.lineWidth = 1.5; ctx.stroke();
-  const vmin = o.vmin || 0, ys = o.ystep || niceStep(o.vmax - vmin); ctx.font = '600 10.5px ' + FONT; const L = x + 28 + Math.ceil(Math.max(ctx.measureText(fmt(o.vmax, ys < 1 ? 1 : 0)).width, vmin < 0 ? ctx.measureText(fmt(vmin, ys < 1 ? 1 : 0)).width : 0, 12)), T = y + 24, Wd = x + w - 14 - L, Ht = h - 57, X = t => L + t/o.tmax*Wd, Y = v => T + Ht - (v - vmin)/(o.vmax - vmin)*Ht;
+  const vmin = o.vmin || 0, ys = o.ystep || niceStep(o.vmax - vmin); ctx.font = '600 13px ' + FONT; const L = x + 28 + Math.ceil(Math.max(ctx.measureText(fmt(o.vmax, ys < 1 ? 1 : 0)).width, vmin < 0 ? ctx.measureText(fmt(vmin, ys < 1 ? 1 : 0)).width : 0, 12)), T = y + 24, Wd = x + w - 14 - L, Ht = h - 57, X = t => L + t/o.tmax*Wd, Y = v => T + Ht - (v - vmin)/(o.vmax - vmin)*Ht;
   txt(o.title || '', x + 12, y + 13, {size:11.5, w:800, color:C.muted});
   ctx.strokeStyle = 'rgba(159,195,208,.12)'; ctx.lineWidth = 1; ctx.beginPath(); const xs = o.xstep || niceStep(o.tmax);
   for(let v = Math.ceil(vmin/ys)*ys; v <= o.vmax + 1e-9; v += ys){ ctx.moveTo(L, Y(v) + .5); ctx.lineTo(L + Wd, Y(v) + .5); } for(let t = 0; t <= o.tmax + 1e-9; t += xs){ ctx.moveTo(X(t) + .5, T); ctx.lineTo(X(t) + .5, T + Ht); } ctx.stroke();
@@ -3279,10 +3279,10 @@ SIMS.push({
     const t = Math.floor(this.t), clock = `T+ ${String(Math.floor(t/3600)).padStart(2, '0')}:${String(Math.floor(t/60)%60).padStart(2, '0')}:${String(t%60).padStart(2, '0')}`;
     const ln = 'rgba(200,215,225,.5)';
     /* top centre: mission clock */
-    ctx.save(); ctx.font = `700 26px ${CF}`; ctx.fillStyle = '#eef4f6'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.textAlign = 'right'; ctx.fillText(clock, W - 18, 30); ctx.font = `500 12px ${CF}`; ctx.fillStyle = 'rgba(200,215,225,.7)'; ctx.fillText('STARSHIP  ·  SUPER HEAVY', W - 18, 52); ctx.restore();
+    ctx.save(); ctx.font = `700 26px ${CF}`; ctx.fillStyle = '#eef4f6'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.textAlign = 'right'; ctx.fillText(clock, W - 18, 30); ctx.font = `500 13px ${CF}`; ctx.fillStyle = 'rgba(200,215,225,.7)'; ctx.fillText('STARSHIP  ·  SUPER HEAVY', W - 18, 52); ctx.restore();
     /* left: telemetry column */
     if(n){ const x = 18, y0 = 18, w = 210; ctx.strokeStyle = ln; ctx.lineWidth = 1; ctx.strokeRect(x + .5, y0 + .5, w, 18 + this.rows(R).length*26);
-      ctx.save(); ctx.font = `500 11px ${CF}`; ctx.fillStyle = 'rgba(200,215,225,.7)'; ctx.textBaseline = 'middle'; ctx.fillText('TELEMETRY', x + 10, y0 + 11); ctx.restore();
+      ctx.save(); ctx.font = `500 13px ${CF}`; ctx.fillStyle = 'rgba(200,215,225,.7)'; ctx.textBaseline = 'middle'; ctx.fillText('TELEMETRY', x + 10, y0 + 11); ctx.restore();
       this.rows(R).forEach(([k, v, c], i) => { const yy = y0 + 32 + i*26; if(c){ ctx.fillStyle = c; ctx.fillRect(x + 10, yy - 7, 3, 14); }
         ctx.save(); ctx.textBaseline = 'middle'; ctx.font = `500 13px ${CF}`; ctx.fillStyle = '#c9d3e6'; ctx.fillText(k.toUpperCase(), x + 20, yy); ctx.font = `700 16px ${CF}`; ctx.fillStyle = '#eef4f6'; ctx.textAlign = 'right'; ctx.fillText(v, x + w - 10, yy); ctx.restore(); }); }
     /* right: graph */
@@ -3292,7 +3292,7 @@ SIMS.push({
     for(const [x0, gy, lab, val, unit, fr] of [[W - 62, 120, 'SPEED', fmt(Math.round(kmh)), 'KM/H', Math.min(1, kmh/8000)], [W - 62, 230, 'ALTITUDE', fmt(this.h/1000, 1), 'KM', Math.min(1, this.h/80000)]]){
       ctx.strokeStyle = 'rgba(200,215,225,.2)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x0, gy, 34, Math.PI*.75, Math.PI*2.25); ctx.stroke();
       ctx.strokeStyle = '#eef4f6'; ctx.beginPath(); ctx.arc(x0, gy, 34, Math.PI*.75, Math.PI*(.75 + 1.5*fr)); ctx.stroke();
-      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `700 17px ${CF}`; ctx.fillStyle = '#eef4f6'; ctx.fillText(val, x0, gy - 2); ctx.font = `500 10px ${CF}`; ctx.fillStyle = 'rgba(200,215,225,.75)'; ctx.fillText(unit, x0, gy + 14); ctx.fillText(lab, x0, gy + 44); ctx.restore(); }
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `700 17px ${CF}`; ctx.fillStyle = '#eef4f6'; ctx.fillText(val, x0, gy - 2); ctx.font = `500 13px ${CF}`; ctx.fillStyle = 'rgba(200,215,225,.75)'; ctx.fillText(unit, x0, gy + 14); ctx.fillText(lab, x0, gy + 44); ctx.restore(); }
     if(msg){ ctx.save(); ctx.font = `600 15px ${CF}`; const w = ctx.measureText(msg.toUpperCase()).width + 30; ctx.fillStyle = 'rgba(5,8,11,.85)'; const mx = (250 + W - 150)/2, my = 16; ctx.fillRect(mx - w/2, my, w, 28); ctx.strokeStyle = C.yellow; ctx.strokeRect(mx - w/2 + .5, my + .5, w, 28); ctx.fillStyle = '#eef4f6'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(msg.toUpperCase(), mx, my + 15); ctx.restore(); } },
   CARDS:['Thrust and weight', 'Resultant force', 'Air resistance', 'Burning fuel'],
   cardNow(){ return this.card || this.autoCard || 1; },

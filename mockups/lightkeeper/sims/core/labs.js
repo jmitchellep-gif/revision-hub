@@ -1724,7 +1724,7 @@ function floorRuler(floorY, scrollX, pxm, x0){ for(let m = Math.floor((scrollX -
 /* a small live graph panel on the stage. pts: [[t, v]], o: {x, y, w, h, tmax, vmax, vmin, xl, yl, col, ghost} */
 function miniGraph(o){
   const {x, y, w, h} = o; rr(x, y, w, h, 10); ctx.fillStyle = 'rgba(8,18,23,.9)'; ctx.fill(); ctx.strokeStyle = 'rgba(159,195,208,.28)'; ctx.lineWidth = 1.5; ctx.stroke();
-  const vmin = o.vmin || 0, ys = o.ystep || niceStep(o.vmax - vmin); ctx.font = '600 10.5px ' + FONT; const L = x + 28 + Math.ceil(Math.max(ctx.measureText(fmt(o.vmax, ys < 1 ? 1 : 0)).width, vmin < 0 ? ctx.measureText(fmt(vmin, ys < 1 ? 1 : 0)).width : 0, 12)), T = y + 24, Wd = x + w - 14 - L, Ht = h - 57, X = t => L + t/o.tmax*Wd, Y = v => T + Ht - (v - vmin)/(o.vmax - vmin)*Ht;
+  const vmin = o.vmin || 0, ys = o.ystep || niceStep(o.vmax - vmin); ctx.font = '600 13px ' + FONT; const L = x + 28 + Math.ceil(Math.max(ctx.measureText(fmt(o.vmax, ys < 1 ? 1 : 0)).width, vmin < 0 ? ctx.measureText(fmt(vmin, ys < 1 ? 1 : 0)).width : 0, 12)), T = y + 24, Wd = x + w - 14 - L, Ht = h - 57, X = t => L + t/o.tmax*Wd, Y = v => T + Ht - (v - vmin)/(o.vmax - vmin)*Ht;
   txt(o.title || '', x + 12, y + 13, {size:11.5, w:800, color:C.muted});
   ctx.strokeStyle = 'rgba(159,195,208,.12)'; ctx.lineWidth = 1; ctx.beginPath(); const xs = o.xstep || niceStep(o.tmax);
   for(let v = Math.ceil(vmin/ys)*ys; v <= o.vmax + 1e-9; v += ys){ ctx.moveTo(L, Y(v) + .5); ctx.lineTo(L + Wd, Y(v) + .5); } for(let t = 0; t <= o.tmax + 1e-9; t += xs){ ctx.moveTo(X(t) + .5, T); ctx.lineTo(X(t) + .5, T + Ht); } ctx.stroke();

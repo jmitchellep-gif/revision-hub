@@ -23,3 +23,24 @@ body.quiet #ovctl .ecbtn button:not(:disabled):not(.lk){opacity:1 !important;fil
 .modal .box.x9 .mk i{letter-spacing:.02em;text-transform:none}
 .lb-miss .btn{white-space:normal;text-align:left;justify-content:flex-start}
 #lqpop .btn,#lqpop .lb-foot *{font-size:1.0625rem}
+/* small print of the newer parts, at every width */
+.lawtag,.rail .tile .tag,.rail .tag,#beyBtn .bk,#beyBtn b,.awcur,.awcur span,.lb-tag,.cb-top *,.lb-foot *,.lb-btns *,.ikb,.why.info .xb,#task *,#readoutCard *,#fbdCard,#fbdCard *,.fbdh,.fbdh *,.fbd *{font-size:1rem !important;letter-spacing:0}
+.label,.ovbox .oh{white-space:nowrap}
+#playBtn,.btn.main{font-size:1.02rem}
+.ovbox .ctl-row .val{white-space:nowrap;width:auto;flex:none}
+.ovbox .btn{white-space:normal;line-height:1.15}
+#beyBtn{width:auto}#beyBtn .bk::before,#beyBtn b{display:none}#beyBtn .bk{text-transform:none}
+/* close-packed choices show the chosen one by its border and fill, without the dot */
+@media (min-width:761px){
+.ovbox .tiles.sm2 .tile::before,.ovbox .tiles.sm3 .tile::before,.ovbox .tiles.sm4 .tile::before{display:none}
+.ovbox .tiles .tile{padding-left:5px;padding-right:5px}
+.why svg.dg{flex:none;width:100%;max-width:300px;height:auto;display:block;margin:4px auto}.why .dg text{font-size:16px}
+}
+/* a short screen has no room for an icon above every section name */
+@media (min-width:761px) and (max-height:860px){.rail:has(.tile:nth-child(8)){gap:4px;padding:6px}.rail:has(.tile:nth-child(8)) .tile{padding:4px 3px;min-height:44px;gap:0;line-height:1.1;flex:0 0 auto}.rail:has(.tile:nth-child(8)) .tile svg{display:none}.rail:has(.tile:nth-child(8)) .tile::before{display:none !important}.rail:has(.tile:nth-child(8)) .rsep{margin:0 6px}}
+
+.brk-note{font-size:1rem !important}
+@media (min-width:761px) and (max-height:860px){
+.ddw.m-order .ddc{padding:5px 10px !important;line-height:1.15;min-height:0}.ddw.m-order .ddz{min-height:36px !important;padding-top:3px;padding-bottom:3px}.ddw.m-order .ddpool,.ddw.m-order .ordr{gap:5px}
+.ovbox .tiles.sm4 .tile{padding-left:1px;padding-right:1px;letter-spacing:-.01em}}
+input,select{font-size:1rem}

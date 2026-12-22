@@ -10,9 +10,9 @@ body{overflow:auto}
 #modeSeg button{flex:1 1 0;min-width:0;justify-content:center;padding:9px 4px;font-size:1rem}
 .main{display:flex;flex-direction:column;gap:10px;padding:8px}
 .main>*{min-width:0;width:100%}
-.rail{flex-direction:row;overflow-x:auto;gap:6px;padding:6px}
-.rail .grp,.rail .spacer{display:none}
-.rail .tile{flex:0 0 108px;min-height:62px;font-size:1rem}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:6px}.rail:not(:has(.tile:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}
+.rail .grp,.rail .spacer,.rail .rsep,.rail .tile svg,.rail .tile::before{display:none !important}
+.rail .tile{min-height:46px;padding:4px 2px;font-size:1rem;line-height:1.1;gap:0;min-width:0}
 .rail .tile span{font-size:1rem;text-transform:none;letter-spacing:0}
 .panel{display:contents}
 .rail{order:-3}
@@ -49,8 +49,6 @@ body{overflow:auto}
 @media (min-width:761px){.phseg{display:none}}
 @media (max-width:760px){.checkbar .cb-top{flex-wrap:wrap;gap:6px}}
 @media (max-width:760px){
-.lawtag,.rail .tile .tag,.rail .tag,#beyBtn .bk,#beyBtn b,.awcur,.awcur span,.lb-tag,.cb-top *,.lb-foot *,.lb-btns *,.ikb,.why.info .xb,#task *,#readoutCard *,#fbdCard,#fbdCard *,.fbdh,.fbdh *,.fbd *{font-size:1rem !important;letter-spacing:0}
-.rail .tile{flex-basis:118px}
 .ovbox .tiles.one3 .tile{min-height:44px !important}
 .ovctl.multi .ovbox[data-box="set"],.ovctl.multi .ovbox[data-box="sup"]{order:-1}
 #ddov .ddc,#ddov .ddz,#ddov .ddt{font-size:1rem;min-height:44px}
