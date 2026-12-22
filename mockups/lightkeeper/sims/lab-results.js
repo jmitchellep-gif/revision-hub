@@ -22,7 +22,7 @@ window.COSMOS_LAB = (function(){
     var by = {}, d = new Date(), rows;
     answers.forEach(function(a){ if (!a.star) return; var r = by[a.star] = by[a.star] || {got: 0, of: 0}; r.of++; if (a.ok) r.got++; });
     rows = Object.keys(by).filter(function(s){ return by[s].of >= MIN; }).sort().map(function(s){
-      return {star: s, kind: "Lab check", got: by[s].got, of: by[s].of, date: D[d.getDay()] + " " + d.getDate() + " " + MO[d.getMonth()]}; });
+      return {t: d.getTime(), id: d.getTime() + "-" + Math.random().toString(36).slice(2, 7), star: s, kind: "Lab check", got: by[s].got, of: by[s].of, date: D[d.getDay()] + " " + d.getDate() + " " + MO[d.getMonth()]}; });
     if (rows.length) try { localStorage.setItem(key(topic), JSON.stringify((JSON.parse(localStorage.getItem(key(topic))) || []).concat(rows))); } catch (e) { return []; }
     return rows;
   }
