@@ -49,7 +49,7 @@ mcq("S40-01", "P5.6", 1, "At one point in {fluid}, in which directions does the 
     [o("Equally in every direction", True),
      o("Only downwards", why="Pressure in a fluid at rest pushes in every direction at a point, not just down. That is why water squirts sideways out of a hole in the side of a bottle."),
      o("Downwards and sideways, but not upwards", why="It pushes upwards too, and just as hard: at a point in a fluid at rest the pressure is the same in every direction."),
-     o("In every direction, but most strongly downwards", why="Pressure is greater deeper down, but at any one point it pushes the same amount in every direction.")],
+     o("Mostly downwards, a little sideways", why="Pressure is greater deeper down, but at any one point it pushes the same amount in every direction, upwards included.")],
     "At any point in a liquid or gas at rest, the pressure acts equally in all directions: up, down and sideways.",
     ["pressure", "fluid"],
     variants=[{"fluid": "water at rest in a tank"}, {"fluid": "the still air in a closed room"}, {"fluid": "oil at rest in a drum"}],
@@ -62,10 +62,10 @@ twotier("S40-02", "P5.6", 2,
          o("The jet from C is stronger", why="Hole A doesn't take pressure away from B. B and C are at the same depth, so the pressure pushing water out of each is the same."),
          o("The jet from B is stronger", why="Water from A doesn't add to the push at B. B and C are at the same depth, so the pressure at each is the same.")],
         "Why?",
-        [o("They are at the same depth, and pressure acts equally in all directions.", True, sup="They are the same"),
+        [o("B and C have the same depth of water above them.", True, sup="They are the same"),
          o("Hole A lets some of the pressure escape before it can reach hole B.", why="Pressure at a point depends on the depth of water above it, not on other holes. B and C are at the same depth.", sup="The jet from C is stronger"),
          o("Water leaving through A pushes down on the water at B, adding to it.", why="The pressure at B comes from the depth of water above it, the same as at C. A hole higher up doesn't add to it.", sup="The jet from B is stronger"),
-         o("C has no hole above it, so the full weight of water presses on it.", why="The depth of water above B is the same as above C. A hole higher up doesn't change the pressure at B.", sup="The jet from C is stronger")],
+         o("Pressure acts equally in all directions, so A takes some away from B.", why="Pressure at a point does act equally in all directions, but hole A doesn't take any of it away from B. The pressure at B depends only on the depth of water above it, the same as at C.", sup="The jet from C is stronger")],
         "B and C are at the same depth, so the pressure is the same at both. Pressure at a point acts equally in all directions, so the water is pushed out sideways equally hard on both sides. Expecting the jets to differ because of the hole above B is a common exam mistake.",
         ["pressure", "depth"], not_with=["S40-04", "S40-03", "S40-19"])
 
@@ -110,8 +110,8 @@ twotier("S40-05", "P5.6", 3,
          o("About 6000 N downwards", why="The air also pushes up on the underside of the paper, just as hard, so the two forces cancel."),
          o("About 6000 N upwards", why="The air below pushes up with about 6000 N, but the air above pushes down just as hard, so the forces cancel.")],
         "Why?",
-        [o("Air pressure acts in all directions, so air pushes up underneath just as hard.", True, sup="About zero"),
-         o("Air pressure only acts downwards, so nothing at all pushes up on the paper.", why="Pressure at a point in a gas acts equally in all directions, so the air pushes up on the underside too.", sup="About 6000 N downwards"),
+        [o("The air below the paper pushes up on it with the same force.", True, sup="About zero"),
+         o("Air pressure acts in all directions, but it pushes down hardest from above.", why="At a point in a gas at rest the pressure is the same in every direction, so the air below pushes up as hard as the air above pushes down.", sup="About 6000 N downwards"),
          o("The air under the paper is lower down, so it pushes up on it far harder.", why="The paper is so thin that the air above and below is at almost the same height. The pushes are practically equal.", sup="About 6000 N upwards"),
          o("The weight of the paper balances the push of the air on its top surface.", why="Paper weighs far less than 1 N, so it can't balance 6000 N. The air below pushes up just as hard as the air above pushes down.", sup="About zero")],
         "Pressure at a point in a gas at rest acts equally in all directions. The air pushes up on the underside of the paper as hard as it pushes down on the top, so the forces cancel.",
@@ -122,7 +122,7 @@ spot("S40-06", "P5.6", 2, "A student explains why water squirts sideways out of 
       "So the water is pushed out through the hole."], 2,
      [o("The pressure at a point in the water acts equally in all directions.", True),
       o("The pressure at a point in the water acts most strongly downwards.", why="At a point in water at rest the pressure is the same in every direction, so it pushes sideways as hard as it pushes down."),
-      o("The pressure at a point in the water acts only sideways, onto the walls.", why="It pushes down and up as well. At a point the pressure acts equally in all directions."),
+      o("The pressure at a point in the water acts outwards, away from the centre.", why="Pressure doesn't push away from a centre. At a point it acts equally in all directions: up, down and sideways."),
       o("The pressure at a point in the water acts only towards the hole.", why="The water doesn't 'know' where the hole is. At a point the pressure acts equally in all directions, so some of it pushes towards the hole.")],
      "At a point in water at rest the pressure acts equally in all directions, so it pushes sideways as hard as it pushes down. At the hole there is nothing to push back, so the water squirts out sideways.",
      ["pressure", "fluid"], not_with=["S40-04", "S40-01"])
@@ -133,22 +133,22 @@ multi("S40-07", "P5.6", 2, "Which of these are true for the pressure at one poin
        o("It is greater than at a point higher up in the tank.", True),
        o("It pushes downwards only, not upwards or sideways.", why="Pressure at a point in a fluid acts in every direction, not just down. Water squirts sideways out of a hole in the side of a tank."),
        o("It pushes downwards harder than it pushes upwards or sideways.", why="At one point the pressure is the same in every direction. It is greater deeper down, but not greater in one direction."),
-       o("It is the same as at a point further down in the tank.", why="Pressure increases with depth: there is more water above a deeper point.")],
+       o("It depends on the shape of the tank.", why="The shape doesn't matter. The pressure at a point depends on the depth of water above it, its density and g: p = h × ρ × g.")],
       "At one point in a fluid at rest the pressure acts equally in all directions. It increases with depth, because there is more liquid above a deeper point.",
       ["pressure", "depth"], not_with=["S40-01", "S40-03", "S40-04", "S40-05", "S40-16"])
 
 twotier("S40-08", "P5.6", 2,
-        "A sealed glass jar full of air stands on a bench. The jar is small, so the height of the air in it makes no difference to the pressure.",
+        "A small sealed glass jar full of air stands on a bench. The air inside is at rest.",
         "Where does the air inside push hardest on each square centimetre of the jar?",
-        [o("The same everywhere", True),
-         o("On the base of the jar", why="The air pushes on each square centimetre of the base no harder than on the lid or the sides. Pressure in a gas at rest acts equally in all directions."),
-         o("On the lid of the jar", why="Warm air rising doesn't make the pressure on the lid bigger. Pressure in a gas at rest acts equally in all directions.")],
+        [o("Equally hard everywhere", True),
+         o("On the base of the jar", why="The air pushes on each square centimetre of the base no harder than on the lid or the sides. The pressure is the same all through the jar, and acts equally in all directions."),
+         o("On the lid of the jar", why="Warm air rising doesn't make the pressure on the lid bigger. The pressure is the same all through the jar, and acts equally in all directions.")],
         "Why?",
-        [o("Pressure at a point in a gas acts equally in all directions.", True, sup="The same everywhere"),
-         o("The weight of the air rests on the base of the jar.", why="Gas pressure isn't the weight of the gas resting on the base. At a point it acts equally in all directions, on every surface.", sup="On the base of the jar"),
-         o("Warmer air in the jar rises and pushes up on the lid.", why="The air in a sealed jar is all at the same temperature. Pressure at a point acts equally in all directions.", sup="On the lid of the jar"),
+        [o("Pressure is the same all through the jar, in every direction.", True, sup="Equally hard everywhere"),
+         o("The weight of the air in the jar rests on the base of the jar.", why="The air in a small jar weighs almost nothing. Its pressure comes from molecules hitting every surface, and it is the same all through the jar.", sup="On the base of the jar"),
+         o("Warmer air in the jar rises, so it pushes up hardest on the lid.", why="The air in a sealed jar is all at the same temperature. The pressure is the same all through the jar, and acts equally in all directions.", sup="On the lid of the jar"),
          o("Molecules sink to the bottom, so more of them hit the base.", why="Gas molecules move fast and randomly in all directions; they don't settle at the bottom.", sup="On the base of the jar")],
-        "Pressure at a point in a gas at rest acts equally in all directions. In a small jar the air pushes equally hard on each square centimetre of the base, the sides and the lid.",
+        "In a small jar the air weighs so little that the pressure is the same all through it. At each point it acts equally in all directions, so the air pushes equally hard on each square centimetre of the base, the sides and the lid.",
         ["pressure", "gas"], not_with=["S40-04", "S40-01"])
 
 # ---------------- P5.7 pressure difference = height × density × g ----------------
@@ -177,11 +177,12 @@ for txt, h, hm, rho, b in [
 numeric("S40-09", "P5.7", 1, "{txt} Take g = 10 N/kg.", "{u}", v,
         "Pressure difference = height × density × gravitational field strength, p = h × ρ × g. The height is the depth below the surface in metres (100 cm = 1 m). The answer comes out in pascals (1 kPa = 1000 Pa).",
         ["pressure difference", "density", "gravitational field strength"],
-        wrong_from=["hm*rho/k", "h*rho*10/k", "hm*rho*10", "hm*rho/10/k", "h/10*rho*10/k", "h/1000*rho*10/k", "hm*rho*10/k/100"])
+        wrong_from=["hm*rho/k", "h*rho*10/k", "hm*rho*10", "hm*rho/10/k", "h/10*rho*10/k", "h/1000*rho*10/k", "hm*rho*10/k/100"],
+        not_with=["S40-21"])
 _split_by("S40-09", notes=("depth in m", "depth in cm", "answer in kPa"))
-_set("S40-10a", feedback="Pressure difference = height × density × gravitational field strength, p = h × ρ × g, with the depth in metres. The answer comes out in pascals (Pa).")
-_set("S40-10b", feedback="p = h × ρ × g, with the depth in metres: divide centimetres by 100 (45 cm = 0.45 m). Leaving the depth in cm is the most common way marks are lost here.")
-_set("S40-10c", feedback="p = h × ρ × g gives the answer in pascals. There are 1000 Pa in 1 kPa, so divide by 1000 to give the answer in kPa.")
+_set("S40-09a", feedback="Pressure difference = height × density × gravitational field strength, p = h × ρ × g, with the depth in metres. The answer comes out in pascals (Pa).")
+_set("S40-09b", feedback="p = h × ρ × g, with the depth in metres: divide centimetres by 100 (45 cm = 0.45 m). Leaving the depth in cm is the most common way marks are lost here.")
+_set("S40-09c", feedback="p = h × ρ × g gives the answer in pascals. There are 1000 Pa in 1 kPa, so divide by 1000 to give the answer in kPa.")
 
 v = []
 for txt, who, h, rho in [("A diver is 8.0 m below the surface of a lake. The density of the water is 1000 kg/m³.", "the diver", 8.0, 1000),
@@ -211,9 +212,9 @@ numeric("S40-11", "P5.7", 2, "A pressure sensor is lowered into {liq} of density
         ["pressure difference", "depth"],
         wrong_from=["P*rho*10", "P/rho", "p/(rho*10)", "P*10/rho", "rho*10/P", "P/(rho*10)", "P/(rho*10)*1000", "P/(rho*10)/k/10"])
 _split_by("S40-11", notes=("pressure in Pa", "pressure in kPa", "answer in cm"), levels=(2, 2, 3))
-_set("S40-12a", feedback="Rearrange p = h × ρ × g to get h = p ÷ (ρ × g).")
-_set("S40-12b", feedback="Change kPa to Pa first (× 1000), then rearrange p = h × ρ × g: h = p ÷ (ρ × g). Not converting kPa to Pa is a common exam mistake.")
-_set("S40-12c", feedback="h = p ÷ (ρ × g) gives the depth in metres. There are 100 cm in 1 m, so multiply by 100 to give it in centimetres.")
+_set("S40-11a", feedback="Rearrange p = h × ρ × g to get h = p ÷ (ρ × g).")
+_set("S40-11b", feedback="Change kPa to Pa first (× 1000), then rearrange p = h × ρ × g: h = p ÷ (ρ × g). Not converting kPa to Pa is a common exam mistake.")
+_set("S40-11c", feedback="h = p ÷ (ρ × g) gives the depth in metres. There are 100 cm in 1 m, so multiply by 100 to give it in centimetres.")
 
 v = []
 for h, hu, hm, p in [(2.0, "m", 2.0, 16), (1.5, "m", 1.5, 18.9), (0.40, "m", 0.40, 54.4), (3.0, "m", 3.0, 30.9), (50, "cm", 0.50, 4.5), (25, "cm", 0.25, 2.0)]:
@@ -234,19 +235,23 @@ numeric("S40-13", "P5.7", 2, "The {liq} has a density of {rho} kg/m³. Point A i
         wrong_from=["h2*rho*10", "h1*rho*10", "(h1+h2)*rho*10", "(h2-h1)*rho", "(h2-h1)*rho/10", "h2/h1*rho*10"])
 
 typed("S40-14", "P5.7", 1, "In the equation p = h × ρ × g, what is the name of the quantity g?", "A few words",
-      ["gravitational field strength", "the gravitational field strength", "gravitational field", "field strength", "gfs", "g.f.s.", "gravitational field strength 10 N/kg",
+      ["gravitational field strength", "the gravitational field strength", "field strength", "gfs", "g.f.s.", "gravitational field strength 10 N/kg",
        "gravitational field strength (10 N/kg)", "acceleration due to gravity", "acceleration of free fall", "free fall acceleration", "gravitational field strength in N/kg",
-       "strength of the gravitational field", "earth's gravitational field strength", "gravitational acceleration"],
-      ["gravity", "gravitational force", "force of gravity", "gravity force", "gravitational pull", "weight", "gravitational potential energy", "gpe", "grams", "gas",
+       "strength of the gravitational field", "earth's gravitational field strength", "gravitational acceleration", "g.f.s", "gravitational field strength of earth"],
+      ["gravitational field", "the gravitational field", "earth's gravitational field", "gravity field", "gravity", "gravitational force", "force of gravity", "gravity force", "gravitational pull", "weight", "gravitational potential energy", "gpe", "grams", "gas",
        "gravitational energy", "pull of gravity", "gravitational constant", "g force", "height", "ground", "10"],
       ["gravitational field strength", "Gravitational field strength", "gravitational feild strength", "gravitaional field strength", "the gravitational field strength (10 N/kg)",
-       "g = gravitational field strength", "gravitational field strength, 10 N/kg", "field strength", "gravitational field", "GFS", "acceleration due to gravity",
+       "g = gravitational field strength", "gravitational field strength, 10 N/kg", "field strength", "GFS", "g.f.s", "acceleration due to gravity",
        "acceleration of free fall", "earth's gravitational field strength"],
       ["gravity", "Gravity", "gravitational force", "force of gravity", "weight", "gravitational potential energy", "pull of gravity", "gravitational pull", "grams", "10", "10 N/kg",
-       "gravitational constant", "height"],
-      "g is the gravitational field strength: 10 N/kg on Earth. Examiners don't accept 'gravity' on its own for g.",
+       "gravitational constant", "height", "gravitational field", "the gravitational field", "Earth's gravitational field", "gravity field"],
+      "g is the gravitational field strength: 10 N/kg on Earth. That is the name Edexcel uses (g.f.s. for short); on Earth it equals the acceleration of free fall. Examiners don't accept 'gravity' on its own for g.",
       ["gravitational field strength"],
       rw={"gravity": "Examiners don't accept 'gravity' on its own. Write gravitational field strength.",
+          "gravitational field": "That names the field. g is its strength: the gravitational field strength.",
+          "the gravitational field": "That names the field. g is its strength: the gravitational field strength.",
+          "earth's gravitational field": "That names the field. g is its strength: the gravitational field strength.",
+          "gravity field": "That names the field. g is its strength: the gravitational field strength.",
           "gravitational force": "That is a force (the weight), in newtons. g is the gravitational field strength, in N/kg.",
           "force of gravity": "That is a force (the weight), in newtons. g is the gravitational field strength, in N/kg.",
           "gravity force": "That is a force (the weight), in newtons. g is the gravitational field strength, in N/kg.",
@@ -263,7 +268,7 @@ typed("S40-14", "P5.7", 1, "In the equation p = h × ρ × g, what is the name o
           "height": "h is the height (depth). g is the gravitational field strength.",
           "ground": "g is the gravitational field strength.",
           "10": "That is its value on Earth. Its name is gravitational field strength."},
-      accept_if=[["gravitational", "field"], ["field", "strength"], ["free", "fall"], ["acceleration", "gravity"], ["gravitational", "acceleration"]],
+      accept_if=[["gravitational", "field", "strength"], ["field", "strength"], ["free", "fall"], ["acceleration", "gravity"], ["gravitational", "acceleration"]],
       reject_words=["force", "pull", "energy", "potential", "weight", "constant"])
 
 mcq("S40-15", "P5.7", 2, "A tank holds water 1.20 m deep. A small air bubble is stuck to a stone 0.30 m above the bottom of the tank. Which value of h should go into p = h × ρ × g to find the pressure difference between the surface and the bubble?",
@@ -274,16 +279,16 @@ mcq("S40-15", "P5.7", 2, "A tank holds water 1.20 m deep. A small air bubble is 
     "In p = h × ρ × g, h is the depth of liquid above the point: the vertical distance from the surface down to it. Here that is 1.20 − 0.30 = 0.90 m.",
     ["pressure difference", "depth"])
 
-mcq("S40-16", "P5.7", 2, "Three open containers stand on a table: a narrow tube, a wide tank, and a vase that is wider at the top than at the bottom. Each holds water to a depth of 20 cm. Which has the greatest pressure difference between the surface and the bottom?",
-    [o("They are all the same", True),
-     o("The wide tank", why="The tank holds the most water, but the extra water is spread over a bigger base. Pressure difference = h × ρ × g depends only on depth, density and g."),
-     o("The narrow tube", why="The water isn't 'squeezed' into the tube. Pressure difference = h × ρ × g depends only on depth, density and g, which are the same."),
-     o("The vase, wider at the top", why="The shape doesn't matter. Pressure difference = h × ρ × g depends only on depth, density and g.")],
+mcq("S40-16", "P5.7", 2, "Three open containers stand on a table: a narrow tube, a wide tank, and a vase that is wider at the top than at the bottom. Each holds water to a depth of 20 cm. How do the pressure differences between the surface and the bottom compare?",
+    [o("Equal in all three", True),
+     o("Greatest in the tank", why="The tank holds the most water, but the extra water is spread over a bigger base. Pressure difference = h × ρ × g depends only on depth, density and g."),
+     o("Greatest in the tube", why="The water isn't 'squeezed' into the tube. Pressure difference = h × ρ × g depends only on depth, density and g, which are the same."),
+     o("Greatest in the vase", why="The vase holds extra water above its sloping sides, but those sides also push back on the water. Only the depth, the density and g decide the pressure difference.")],
     "Pressure difference = h × ρ × g. The depth (20 cm), the density (water) and g are the same for all three, so the pressure difference at the bottom is the same. The shape and amount of water don't matter.",
     ["pressure difference", "depth"], not_with=["S40-07"])
 
 twotier("S40-17", "P5.7", 2,
-        "The wall of a dam holds back a deep lake. The wall is much thicker at the bottom than at the top.",
+        "The wall of a dam holds back a deep lake.",
         "Where on the dam wall is the pressure of the water greatest?",
         [o("At the bottom", True),
          o("At the top", why="The pressure is least at the top, where there is little water above. It increases with depth."),
@@ -323,12 +328,11 @@ twotier("S40-19", "P5.7", 2,
         ["pressure difference", "depth"], not_with=["S40-02"])
 
 multi("S40-20", "P5.7", 2, "The bottom of a swimming pool is 2.0 m below the surface. Which of these would increase the pressure difference between the surface and the bottom? Choose all that apply.",
-      [o("Filling the pool so the water is deeper", True),
+      [o("Raising the level so it is 3.0 m deep", True),
        o("Using salt water, which is denser", True),
-       o("Making the pool longer, at the same depth", why="Pressure difference = h × ρ × g. The length of the pool isn't in it; only depth, density and g are."),
-       o("Making the pool wider, at the same depth", why="Pressure difference = h × ρ × g. The width of the pool isn't in it; only depth, density and g are."),
-       o("Using a liquid that is less dense than water", why="Less density means less pressure difference at the same depth: p = h × ρ × g.")],
-      "Pressure difference = h × ρ × g. Only a greater depth, a denser liquid or a stronger gravitational field increase it. The length and width of the pool make no difference.",
+       o("Making the pool longer and wider, at the same depth", why="Pressure difference = h × ρ × g. The length and width of the pool aren't in it; only depth, density and g are."),
+       o("Waiting for a day when the air pressure is higher", why="Higher air pressure raises the pressure at the surface and at the bottom by the same amount, so the difference between them doesn't change.")],
+      "Pressure difference = h × ρ × g. Only a greater depth, a denser liquid or a stronger gravitational field increase it. The size of the pool and the air pressure above it make no difference to the pressure difference.",
       ["pressure difference", "density", "depth"], not_with=["S40-16"])
 
 spot("S40-21", "P5.7", 2, "A student calculates the pressure difference between the surface and the bottom of a fish tank. The water is 45 cm deep. Density of water = 1000 kg/m³. g = 10 N/kg.",
@@ -365,7 +369,7 @@ spot("S40-62", "P5.7", 3, "A diver is 15 m below the surface of the sea. Density
       o("Total pressure = 154.5 − 100", why="Atmospheric pressure pushes on the surface as well, so it adds to the pressure from the water."),
       o("Total pressure = 154 500 − 100", why="Two slips: the 100 is in kPa while 154 500 is in Pa, and atmospheric pressure adds on."),
       o("Total pressure = 1545 + 100", why="That divides by 100. There are 1000 Pa in 1 kPa, so 154 500 Pa = 154.5 kPa.")],
-     "Both pressures must be in the same unit before adding: 154 500 Pa = 154.5 kPa, so the total is 154.5 + 100 = 254.5 kPa. Adding 100 kPa to a pressure in Pa is a common exam mistake.",
+     "Both pressures must be in the same unit before adding: 154 500 Pa = 154.5 kPa, so the total is 154.5 + 100 = 254.5 kPa. Check that both pressures are in the same unit before you add them.",
      ["pressure difference", "atmospheric pressure", "unit conversion"], carried=[4], practice=True)
 
 spot("S40-63", "P5.7", 2, "A sensor in water measures a pressure difference of 25 000 Pa from the surface. Density of water = 1000 kg/m³. g = 10 N/kg. A student calculates how deep the sensor is.",
@@ -377,13 +381,13 @@ spot("S40-63", "P5.7", 2, "A sensor in water measures a pressure difference of 2
      "p = h × ρ × g, so h = p ÷ (ρ × g) = 25 000 ÷ 10 000 = 2.5 m. Check a rearrangement by putting the numbers back in.",
      ["pressure difference", "depth"], carried=[2, 3], practice=True)
 
-spot("S40-64", "P5.7", 2, "In a lake, point A is 1.5 m below the surface and point B is 4.0 m below the surface. Density of water = 1000 kg/m³. g = 10 N/kg. A student calculates the pressure difference between A and B.",
-     ["Difference in depth = 4.0 + 1.5", "= 5.5 m", "p = h × ρ × g", "= 5.5 × 1000 × 10", "= 55 000 Pa"], 0,
-     [o("Difference in depth = 4.0 − 1.5", True),
-      o("Difference in depth = 4.0 × 1.5", why="A difference is found by subtracting: B is 4.0 − 1.5 = 2.5 m deeper than A."),
-      o("Difference in depth = 4.0 ÷ 1.5", why="That compares the depths as a ratio. The difference is 4.0 − 1.5 = 2.5 m."),
-      o("Difference in depth = 4.0", why="4.0 m is B's depth below the surface. A is already 1.5 m down, so the difference is 4.0 − 1.5 = 2.5 m.")],
-     "The pressure difference between A and B depends on the difference in their depths: 4.0 − 1.5 = 2.5 m. p = 2.5 × 1000 × 10 = 25 000 Pa.",
+spot("S40-64", "P5.7", 2, "In a lake, point A is 1.4 m below the surface and point B is 3.6 m below the surface. Density of water = 1000 kg/m³. g = 10 N/kg. A student calculates the pressure difference between A and B.",
+     ["Difference in depth = 3.6 + 1.4", "= 5.0 m", "p = h × ρ × g", "= 5.0 × 1000 × 10", "= 50 000 Pa"], 0,
+     [o("Difference in depth = 3.6 − 1.4", True),
+      o("Difference in depth = 3.6 × 1.4", why="A difference is found by subtracting: B is 3.6 − 1.4 = 2.2 m deeper than A."),
+      o("Difference in depth = 3.6 ÷ 1.4", why="That compares the depths as a ratio. The difference is 3.6 − 1.4 = 2.2 m."),
+      o("Difference in depth = 3.6", why="3.6 m is B's depth below the surface. A is already 1.4 m down, so the difference is 3.6 − 1.4 = 2.2 m.")],
+     "The pressure difference between A and B depends on the difference in their depths: 3.6 − 1.4 = 2.2 m. p = 2.2 × 1000 × 10 = 22 000 Pa.",
      ["pressure difference", "depth"], carried=[1, 3, 4], practice=True)
 
 
@@ -393,9 +397,9 @@ spot("S40-64", "P5.7", 2, "In a lake, point A is 1.5 m below the surface and poi
 
 mcq("S41-01", "P5.15", 1, "A {c} is full of gas. What causes the pressure that the gas exerts on the {c}?",
     [o("Molecules colliding with its walls", True),
-     o("Molecules colliding with one another", why="Collisions between molecules don't push on the {c}. The pressure comes from molecules hitting its walls and bouncing off."),
-     o("Molecules being pulled down by their weight", why="Gas pressure acts on every surface, including the top and sides, so it isn't the weight of the gas. It comes from molecules hitting the walls."),
-     o("Molecules being pulled towards its walls", why="Molecules aren't pulled to the walls. They move randomly, hit the walls and bounce off, pushing on them.")],
+     o("Molecules colliding with each other", why="Collisions between molecules don't push on the {c}. The pressure comes from molecules hitting its walls and bouncing off."),
+     o("Molecules pulled towards each other", why="Gas molecules are far apart and hardly pull on each other at all. The pressure comes from molecules hitting the walls and bouncing off."),
+     o("Molecules pulled towards its walls", why="Molecules aren't pulled to the walls. They move randomly, hit the walls and bounce off, pushing on them.")],
     "Gas molecules move randomly. When they collide with the walls of the container they exert a force on them. The total force on each unit of area is the pressure. Collisions between molecules don't cause it.",
     ["gas pressure", "molecules", "collisions"],
     variants=[{"c": "sealed metal can"}, {"c": "balloon"}, {"c": "car tyre"}, {"c": "gas cylinder"}],
@@ -432,26 +436,27 @@ twotier("S41-03", "P5.15", 2,
         "A sealed {c} of gas stands on a bench. All its walls have the same area.",
         "Which wall do the gas molecules hit most often each second?",
         [o("Every wall about equally often", True),
-         o("The base, more often than the rest", why="Gas molecules move so fast that gravity makes almost no difference in a small container. They move randomly in every direction."),
+         o("The base, more often than the rest", why="Gas molecules move so fast that gravity makes almost no difference in a small container. They move randomly, so no direction is more likely than any other."),
          o("The top, more often than the rest", why="The gas is all at the same temperature, and the molecules move randomly in every direction, so the top is hit no more than the others.")],
         "Why?",
-        [o("The molecules move randomly, so they are equally likely to move in any direction.", True, sup="Every wall about equally often"),
-         o("Gravity pulls the molecules down, so most of them move towards the base.", why="Gravity has almost no effect on fast-moving gas molecules in a small container. They move randomly in all directions.", sup="The base, more often than the rest"),
+        [o("They move randomly, so no direction is more likely than any other.", True, sup="Every wall about equally often"),
+         o("They move randomly, but gravity pulls more of them towards the base.", why="Gravity has almost no effect on fast-moving gas molecules in a small container. Random motion means every direction is equally likely.", sup="The base, more often than the rest"),
          o("Warm molecules rise, so most of them end up moving towards the top.", why="All the gas is at the same temperature, and the molecules move randomly in all directions.", sup="The top, more often than the rest")],
         "Gas molecules move randomly, so a molecule is equally likely to move in any direction. Each wall is hit about equally often, so the pressure is the same on every wall.",
         ["random motion", "gas pressure"],
         variants=[{"c": "box"}, {"c": "metal tin"}, {"c": "glass tank"}],
         not_with=["S41-16", "S41-17", "S41-14"])
 
-cols("S41-04", "P5.15", 2, "Explain how a gas exerts a pressure on the walls of its container. Choose one answer in each column.",
+cols("S41-04", "P5.15", 2, "How does a gas cause a pressure on the walls of its container? Choose one answer in each column.",
      [("What the molecules do",
        [o("Move randomly and hit the walls", True),
         o("Move randomly and hit each other", why="Collisions between molecules don't push on the walls. The pressure comes from molecules hitting the walls."),
+        o("Move in one direction and hit the walls", why="Gas molecules move randomly, in all directions. That is why they hit every wall."),
         o("Move in one direction and hit each other", why="Gas molecules move randomly, in all directions, and the pressure comes from molecules hitting the walls.")]),
       ("What each collision does",
        [o("Exerts a force on the wall", True),
-        o("Pulls the wall inwards", why="A molecule bouncing off the wall pushes it outwards, not inwards."),
-        o("Adds a molecule to the wall", why="The molecule bounces off; it doesn't join the wall. Each collision exerts a force on the wall.")]),
+        o("Gives the wall some of its heat", why="On average the molecules bounce off with the energy they arrived with. Pressure comes from the force each hit exerts, not from heat."),
+        o("Pulls the wall inwards", why="A molecule bouncing off the wall pushes it outwards, not inwards.")]),
       ("How this gives a pressure",
        [o("Total force ÷ area of wall", True),
         o("Total force × area of wall", why="Pressure = force ÷ area, not force × area."),
@@ -471,28 +476,34 @@ multi("S41-05", "P5.15", 2, "Which of these describe how the molecules in a gas 
       ["random motion", "molecules"], not_with=["S41-14", "S41-17", "S41-20"])
 
 spot("S41-06", "P5.15", 2, "A student explains how a gas exerts a pressure on the walls of its container.",
-     ["The molecules of the gas move about randomly.", "They collide with each other many times each second.", "Each of these collisions exerts a force on the wall.",
+     ["The molecules of the gas move about randomly.", "Their collisions with each other push outwards on the walls.", "Each of these collisions exerts a force on the wall.",
       "The total force on the wall divided by its area is the pressure."], 1,
-     [o("They collide with the walls and bounce off.", True),
-      o("They collide with each other and bounce off.", why="Collisions between molecules don't push on the walls. Only collisions with the walls do."),
-      o("They collide with the walls and stick fast.", why="Gas molecules don't stick to the walls; they bounce off. If they stuck, the gas would soon be used up."),
-      o("They collide with each other and stick fast.", why="Gas molecules don't stick together, and collisions between them don't push on the walls. They hit the walls and bounce off.")],
-     "Gas pressure comes from molecules colliding with the walls of the container. Saying the molecules collide with each other is the most common mistake in exam answers.",
-     ["gas pressure", "collisions"], not_with=["S41-01", "S41-07", "S41-04", "S41-02", "S41-17"])
+     [o("Their collisions with the walls push outwards on the walls.", True),
+      o("Their collisions with the walls pull inwards on the walls.", why="A molecule bouncing back off a wall pushes the wall outwards, away from the gas. It doesn't pull it."),
+      o("Their collisions with each other and the walls push outwards on the walls.", why="Collisions between molecules don't push on the walls. Only collisions with the walls do."),
+      o("Their collisions with each other and the walls pull inwards on the walls.", why="Collisions between molecules don't touch the walls, and a molecule bouncing off a wall pushes it outwards, not inwards.")],
+     "Gas pressure comes from molecules colliding with the walls of the container: each one bouncing off pushes the wall outwards. Collisions between molecules don't push on the walls. Describing particles colliding with each other is the most common mistake in exam answers.",
+     ["gas pressure", "collisions"], carried=[2], not_with=["S41-01", "S41-07", "S41-04", "S41-02", "S41-17"])
 
 typed("S41-07", "P5.15", 2, "The molecules in a sealed container of gas collide with each other, and with the walls of the container. Which of these collisions cause the pressure on the walls?", "A short phrase",
       ["collisions with the walls", "with the walls", "the walls", "the ones with the walls", "the collisions with the walls", "molecules hitting the walls",
        "collisions with the container", "with the container", "molecules colliding with the walls", "between molecules and the walls", "the wall ones",
        "collisions with the walls of the container", "hitting the walls", "the molecules hitting the walls", "only the ones with the walls", "only with the walls",
        "the collisions with the container walls", "collisions with the sides", "with the walls not each other", "the walls not each other",
-       "with the walls not with each other", "the walls not the other molecules", "with the walls, not between molecules", "collisions with all the walls"],
+       "with the walls not with each other", "the walls not the other molecules", "with the walls, not between molecules", "collisions with all the walls",
+       "collisions between the molecules and the walls", "collisions between molecules and the walls", "collisions between molecules and the container", "collisions between gas molecules and the walls",
+       "between the molecules and the walls", "between molecules and the container walls", "between gas molecules and the container walls", "with the walls, not with one another", "the walls not one another"],
       ["with each other", "each other", "both", "collisions between molecules", "molecules hitting each other", "all of them", "neither", "between the molecules",
-       "the ones with each other", "molecules colliding with each other", "both kinds", "both of them", "all collisions", "all of the collisions", "all the collisions", "all"],
+       "the ones with each other", "molecules colliding with each other", "both kinds", "both of them", "all collisions", "all of the collisions", "all the collisions", "all",
+       "between molecules", "one another", "with one another", "molecules colliding with molecules", "collisions between molecules in the container",
+       "the ones between molecules near the wall", "between the molecules in the container"],
       ["the ones with the walls", "Collisions with the walls", "With the walls.", "molecules colliding with the walls of the container", "the collisions with the wall",
        "when they hit the walls", "hitting the walls", "the molecules bouncing off the walls", "the walls", "only the collisions with the walls", "collisions between molecules and the walls", "with the wall, not each other",
-       "with the container walls", "hitting the sides of the container", "colisions with the walls"],
+       "with the container walls", "hitting the sides of the container", "colisions with the walls", "collisions between the molecules and the walls",
+       "between gas molecules and the container walls", "with the walls, not with one another"],
       ["with each other", "both", "molecules hitting each other", "all of them", "collisions between molecules", "both of them", "with each other and the walls",
-       "each other and the walls", "neither", "with themselves"],
+       "each other and the walls", "neither", "with themselves", "collisions between molecules in the container", "the ones between molecules near the wall",
+       "with one another", "molecules colliding with molecules", "between the molecules", "collisions between molecules near the walls", "molecules hitting one another in the container"],
       "Only collisions with the walls push on the walls. Collisions between molecules don't exert a force on the wall, so they don't cause the pressure. Saying they do is a common exam mistake.",
       ["gas pressure", "collisions"],
       rw={"with each other": "When molecules hit each other, neither of them pushes on the wall. The pressure comes from collisions with the walls.",
@@ -510,14 +521,21 @@ typed("S41-07", "P5.15", 2, "The molecules in a sealed container of gas collide 
           "all of the collisions": "Only collisions with the walls push on the walls. Collisions between molecules don't.",
           "all the collisions": "Only collisions with the walls push on the walls. Collisions between molecules don't.",
           "all": "Only collisions with the walls push on the walls. Collisions between molecules don't.",
-          "neither": "Collisions with the walls do cause the pressure: each one exerts a force on the wall."},
+          "neither": "Collisions with the walls do cause the pressure: each one exerts a force on the wall.",
+          "between molecules": "Those don't push on the wall. The pressure comes from collisions with the walls.",
+          "one another": "When molecules hit one another, neither of them pushes on the wall. The pressure comes from collisions with the walls.",
+          "with one another": "When molecules hit one another, neither of them pushes on the wall. The pressure comes from collisions with the walls.",
+          "molecules colliding with molecules": "Those don't push on the wall. The pressure comes from collisions with the walls.",
+          "collisions between molecules in the container": "Those don't push on the wall, wherever they happen. The pressure comes from molecules hitting the walls.",
+          "the ones between molecules near the wall": "Two molecules hitting each other don't push on the wall, even near it. The pressure comes from molecules hitting the walls.",
+          "between the molecules in the container": "Those don't push on the wall, wherever they happen. The pressure comes from molecules hitting the walls."},
       accept_if=[["wall"], ["walls"], ["container"], ["sides"], ["side"]],
-      reject_words=["other", "themselves", "both", "neither", "not"],
+      reject_words=["other", "themselves", "both", "neither", "not", "between", "another"],
       not_with=["S41-01", "S41-04", "S41-06", "S41-10", "S41-12", "S41-16", "S41-19", "S41-22", "S41-02", "S41-20"])
 
 mcq("S41-08", "P5.15", 2, "A gas molecule hits the inside of a wall of a {c} and bounces back. In which direction does it push on the wall?",
     [o("Outwards, away from the gas", True),
-     o("Inwards, towards the gas", why="The wall pushes the molecule back inwards. The molecule pushes the wall the other way: outwards."),
+     o("No direction: it just bounces back", why="Bouncing back is exactly what makes it push. The wall pushes the molecule back inwards, so the molecule pushes the wall outwards."),
      o("Along the wall, parallel to it", why="The molecule is turned back by the wall, so it pushes into the wall: outwards, away from the gas."),
      o("Upwards, whichever wall it hits", why="The direction depends on which wall is hit. Each molecule pushes outwards on the wall it hits, so a gas pushes on every wall.")],
     "When a molecule bounces back off a wall, the wall pushes the molecule inwards and the molecule pushes the wall outwards. So a gas pushes outwards on every wall of its container.",
@@ -530,18 +548,18 @@ twotier("S41-09", "P5.15", 3,
         "Does the air exert a pressure on the walls of the tank?",
         [o("Yes, on every wall", True),
          o("No, because the air has no weight", why="Gas pressure doesn't come from the weight of the gas. It comes from molecules hitting the walls, which still happens."),
-         o("Yes, but only on the wall nearest the Earth", why="With no weight, nothing makes the molecules move one way more than another. They move randomly and hit every wall.")],
+         o("Yes, but only on one wall", why="With no weight, nothing makes the molecules move one way more than another. They move randomly and hit every wall.")],
         "Why?",
         [o("Its molecules still move randomly and collide with the walls.", True, sup="Yes, on every wall"),
          o("Gas pressure is caused by the weight of the gas pressing down.", why="Gas pressure comes from molecules colliding with the walls. It acts on the top and sides too, so it isn't the weight.", sup="No, because the air has no weight"),
          o("With no weight, the molecules stop moving and float still.", why="Gas molecules move because of their kinetic energy, not because of gravity. They keep moving randomly.", sup="No, because the air has no weight"),
-         o("The Earth still pulls the molecules towards that wall.", why="Far out in space the pull is too weak to matter. The molecules move randomly and hit every wall.", sup="Yes, but only on the wall nearest the Earth")],
+         o("With no weight, the molecules drift together at one wall.", why="Gas molecules move fast and randomly in all directions. Nothing makes them gather at one wall, so they hit every wall.", sup="Yes, but only on one wall")],
         "Gas pressure comes from molecules moving randomly and colliding with the walls, not from the weight of the gas. With no weight, the molecules still move and still hit every wall, so the pressure is still there.",
         ["gas pressure", "random motion"], not_with=["S41-24"])
 
 mcq("S41-10", "P5.15", 2, "Why does a blown-up {c} stay blown up?",
     [o("Air molecules inside keep hitting the rubber, pushing it outwards.", True),
-     o("Air molecules inside keep hitting each other, pushing them apart.", why="Molecules hitting each other don't push on the rubber. The molecules hitting the inside of the rubber push it outwards."),
+     o("Air molecules inside are packed so tightly that they hold the rubber out.", why="Gas molecules are far apart, with lots of space between them. It is their hits on the inside of the rubber that push it outwards."),
      o("Air molecules inside are larger than those outside, needing more room.", why="Molecules don't change size. The molecules inside push outwards on the rubber as they hit it."),
      o("Air molecules inside stay still, filling the space like a solid.", why="Gas molecules never stay still. They move randomly and keep hitting the rubber, pushing it outwards.")],
     "The air molecules inside move randomly and keep colliding with the inside of the rubber. Each collision pushes the rubber outwards, so the air inside exerts a pressure that keeps it blown up.",
@@ -556,7 +574,7 @@ twotier("S41-11", "P5.15", 2,
          o("It decreases", why="More molecules in the same space means more of them hitting the inside surface each second, so the pressure goes up."),
          o("It stays the same", why="Same temperature means each hit is the same on average, but there are more molecules, so there are more hits each second.")],
         "Why?",
-        [o("More molecules hit each part of the inside surface every second.", True, sup="It increases"),
+        [o("More molecules hit each part of the surface every second.", True, sup="It increases"),
          o("Each molecule hits the inside surface harder than before.", why="At the same temperature the molecules move at the same speeds on average, so each hit is no harder. There are just more hits.", sup="It increases"),
          o("The molecules are packed closer, so they can't move as freely.", why="Gas molecules are still far apart and move freely. More of them means more hits on the surface each second.", sup="It decreases"),
          o("The temperature is the same, so the pressure can't change.", why="Pressure also depends on how many molecules there are. More molecules means more hits each second.", sup="It stays the same")],
@@ -586,9 +604,9 @@ cols("S41-13", "P5.15", 3, "A sealed {c} of gas has one large face and one small
      ["gas pressure", "force", "area"], variants=[{"c": "box"}, {"c": "tank"}], not_with=["S41-02", "S41-12", "S41-18"])
 
 mcq("S41-14", "P5.15", 2, "What does it mean to say that the molecules in a gas move randomly?",
-    [o("Each moves in a direction that can't be predicted.", True),
+    [o("Each moves in a direction no one can predict.", True),
      o("Each moves in the same direction as the others.", why="Random motion means the directions are all different and keep changing, not all the same."),
-     o("Each vibrates about one fixed place.", why="That describes the particles in a solid. Gas molecules move freely through the container."),
+     o("Each vibrates to and fro about one fixed place.", why="That describes the particles in a solid. Gas molecules move freely through the container."),
      o("Each moves round in a circle at a steady speed.", why="Gas molecules move in straight lines between collisions, and change direction unpredictably when they collide.")],
     "Random motion means each molecule moves in an unpredictable direction, changing direction whenever it collides with another molecule or a wall.",
     ["random motion", "molecules"], not_with=["S41-05", "S41-17", "S41-03", "S41-16"])
@@ -604,10 +622,10 @@ mcq("S41-15", "P5.15", 3, "Which change would increase the pressure of a gas on 
 spot("S41-16", "P5.15", 3, "A student explains why the pressure of a gas is greatest on the base of its container.",
      ["The molecules of the gas move about randomly.", "They collide with the walls and with each other.", "Gravity makes more of the molecules move down than up.",
       "So the base is hit most often, and has the greatest pressure."], 2,
-     [o("The molecules are equally likely to move in any direction.", True),
-      o("The molecules are more likely to move up than down.", why="Random motion has no favourite direction, up or down. Each direction is equally likely."),
-      o("The molecules are more likely to move sideways than up or down.", why="Random motion has no favourite direction. Each direction is equally likely."),
-      o("The molecules all move in one direction at a time.", why="That isn't random motion. Random means each molecule's direction is unpredictable, so every direction is equally likely.")],
+     [o("No direction of motion is more likely than any other.", True),
+      o("Gravity makes the molecules move faster down than up.", why="Gravity has almost no effect on fast gas molecules in a container. Their motion is random, so every direction is equally likely and every wall is hit equally hard."),
+      o("Sideways motion is more likely than up or down motion.", why="Random motion has no favourite direction. Each direction is equally likely."),
+      o("Gravity makes most of the molecules stay near the base.", why="Gas molecules move fast and spread through the whole container. Gravity has almost no effect on them, so every direction is equally likely.")],
      "Gravity has almost no effect on fast gas molecules in a container. Because they move randomly, they are equally likely to move in any direction, so every wall is hit equally often and the pressure is the same on all of them.",
      ["random motion", "gas pressure"], carried=[3], not_with=["S41-03", "S41-07", "S41-14"])
 
@@ -643,11 +661,11 @@ typed("S41-17", "P5.15", 1, "Gas molecules move in all directions at different s
       not_with=["S41-03", "S41-04", "S41-05", "S41-06", "S41-14", "S41-16", "S41-20", "S41-22", "S41-09"])
 
 typed("S41-18", "P5.15", 2, "Complete the sentence. The pressure of a gas on a wall is the total force from the molecules hitting the wall divided by the ______ of the wall.", "One or two words",
-      ["area", "surface area", "its area", "area of the wall", "the area", "area of the surface", "area in m²", "area in m2", "total area", "surface"],
+      ["area", "surface area", "its area", "area of the wall", "the area", "area of the surface", "area in m²", "area in m2", "total area", "the area of the surface", "area of its surface"],
       ["volume", "mass", "size", "length", "weight", "time", "density", "height", "width", "thickness", "number of molecules", "temperature", "number of collisions",
-       "perimeter", "speed"],
+       "perimeter", "speed", "surface", "the surface", "its surface"],
       ["area", "Area", "aera", "surface area", "the area", "its area", "area of the wall", "area in m²", "total area", "the surface area"],
-      ["volume", "mass", "size", "length", "time", "density", "height", "width", "thickness", "number of molecules", "temperature", "number of collisions", "volume of the container"],
+      ["volume", "mass", "size", "length", "time", "density", "height", "width", "thickness", "number of molecules", "temperature", "number of collisions", "volume of the container", "surface"],
       "Pressure = force ÷ area. The total force from all the collisions, divided by the area of the wall, gives the gas pressure on it.",
       ["gas pressure", "force", "area"],
       rw={"volume": "Pressure is force ÷ area, not force ÷ volume. The wall is a surface: use its area.",
@@ -664,23 +682,26 @@ typed("S41-18", "P5.15", 2, "Complete the sentence. The pressure of a gas on a w
           "temperature": "Pressure = force ÷ area.",
           "speed": "Pressure = force ÷ area.",
           "number of molecules": "Pressure = force ÷ area. Divide by the area of the wall.",
-          "number of collisions": "Pressure = force ÷ area. Divide by the area of the wall."},
+          "number of collisions": "Pressure = force ÷ area. Divide by the area of the wall.",
+          "surface": "Divide by the area of the surface: pressure = force ÷ area.",
+          "the surface": "Divide by the area of the surface: pressure = force ÷ area.",
+          "its surface": "Divide by the area of the surface: pressure = force ÷ area."},
       accept_if=[["area"]], reject_words=["volume", "not", "mass", "length"],
       not_with=["S41-04", "S41-12", "S41-13", "S41-19", "S41-22", "S41-15"])
 
 mcq("S41-19", "P5.15", 2, "A student writes: 'A gas exerts a pressure because its molecules collide with the walls of the container.' What else should she write to explain the pressure fully?",
-    [o("Each collision exerts a force; force ÷ area is pressure.", True),
-     o("The molecules also collide with each other many times.", why="Collisions between molecules don't push on the walls, so this adds nothing to the explanation. Link the wall collisions to force, then to pressure."),
-     o("The gas has weight, which presses down on the base.", why="Gas pressure isn't caused by the weight of the gas: it acts on every wall. Link the collisions to force, then to pressure."),
-     o("The molecules lose kinetic energy when they hit a wall.", why="On average they bounce off without losing energy, and this doesn't explain pressure. Each collision exerts a force; force ÷ area is pressure.")],
+    [o("Each collision exerts a force, and force ÷ area is the pressure.", True),
+     o("The molecules also hit each other, and these hits add to the pressure.", why="Collisions between molecules don't push on the walls, so they add nothing to the pressure. Link the wall collisions to force, then to pressure."),
+     o("The gas has weight, and this presses down on the base of the container.", why="Gas pressure isn't caused by the weight of the gas: it acts on every wall. Link the collisions to force, then to pressure."),
+     o("The molecules lose kinetic energy at each hit, and this heats the walls.", why="On average they bounce off without losing energy, and heating doesn't explain pressure. Each collision exerts a force, and force ÷ area is the pressure.")],
     "A full answer links three steps: molecules collide with the walls; each collision exerts a force on the wall; the total force divided by the area is the pressure. Stopping at the collisions loses marks.",
     ["gas pressure", "force", "collisions"], not_with=["S41-01", "S41-02", "S41-04", "S41-07", "S41-18", "S41-22"])
 
 mcq("S41-20", "P5.15", 2, "A small amount of {g} is let into an empty sealed container. Very soon the gas fills the whole container. Why?",
-    [o("Its molecules move randomly in every direction until they hit a wall.", True),
+    [o("Its molecules move randomly in every direction, out to the walls.", True),
      o("Its molecules repel each other, pushing every molecule to the walls.", why="Gas molecules don't push each other apart from a distance. They spread out because they move randomly in every direction."),
      o("Its molecules grow larger until they fill up all of the space.", why="Molecules don't change size. The gas spreads out because its molecules move randomly in every direction."),
-     o("Its molecules are lighter than air, so they float up and fill it.", why="The container was empty, and many gases are not lighter than air. The molecules spread out because they move randomly in every direction.")],
+     o("Its molecules are sucked towards the walls by the empty space.", why="An empty space doesn't pull on anything. The molecules spread out because they move randomly in every direction.")],
     "Gas molecules move fast and randomly in every direction, so they spread through the whole container until they hit its walls.",
     ["random motion", "molecules"], variants=[{"g": "air"}, {"g": "helium"}, {"g": "carbon dioxide"}], not_with=["S41-05", "S41-17", "S41-07"])
 
@@ -689,7 +710,7 @@ multi("S41-21", "P5.15", 2, "Which of these are true for the gas in a sealed con
        o("Its pressure acts on every wall of the container.", True),
        o("Its pressure is caused by molecules hitting each other in the container.", why="Collisions between molecules don't push on the walls. The pressure comes from molecules hitting the walls."),
        o("Its molecules are at rest between collisions.", why="Gas molecules are always moving. They travel in straight lines between collisions."),
-       o("Its pressure acts only on the base of the container.", why="Molecules move randomly in all directions, so they hit every wall, not just the base.")],
+       o("Its pressure is caused by the weight of the gas pressing down.", why="Gas pressure acts on the top and sides as well as the base, so it isn't the weight of the gas. It comes from molecules hitting the walls.")],
       "Gas molecules move randomly and hit every wall. Each hit exerts a force on the wall, so the gas exerts a pressure on every wall. Collisions between molecules don't cause the pressure.",
       ["gas pressure", "collisions"], not_with=["S41-02", "S41-24", "S41-07"])
 
@@ -704,31 +725,31 @@ spot("S41-22", "P5.15", 2, "A student explains how the air in a car tyre exerts 
      ["gas pressure", "force", "area"], not_with=["S41-04", "S41-18", "S41-19", "S41-02", "S41-07", "S41-17"])
 
 mcq("S41-23", "P5.15", 3, "Each gas molecule that hits a wall of a {c} gives it only a tiny push. Why does the gas push on the wall with a steady force?",
-    [o("So many molecules hit each second that the pushes add up evenly.", True),
+    [o("Huge numbers hit each second, so the pushes add up evenly.", True),
      o("All the molecules hit the wall at exactly the same moment.", why="The molecules move randomly, so they don't arrive together. Huge numbers of hits every second add up to a steady force."),
      o("The molecules stick to the wall and keep pressing on it.", why="Gas molecules bounce off the wall. It is the huge number of hits every second that gives a steady force."),
      o("Only one molecule hits at a time, but it pushes very hard.", why="Huge numbers of molecules hit each second, each with a tiny push. Together they give a steady force.")],
-    "There are huge numbers of molecules, and millions of millions hit each square centimetre of wall every second. Their tiny pushes add up to a steady total force, and so a steady pressure.",
+    "There are huge numbers of molecules: far more than a million million million hit each square centimetre of wall every second. Their tiny pushes add up to a steady total force, and so a steady pressure.",
     ["gas pressure", "collisions", "force"], variants=[{"c": "gas cylinder"}, {"c": "sealed box"}, {"c": "car tyre"}], not_with=["S41-02"])
 
-mcq("S41-24", "P5.15", 1, "A {c} is filled with gas and sealed. On which of its inside surfaces does the gas exert a pressure?",
-    [o("All of them, equally", True),
-     o("Only its base, at the bottom", why="Gas molecules move randomly and hit every surface, not just the base. Gas pressure isn't the weight of the gas."),
-     o("Only its lid, at the top", why="Gas molecules move randomly and hit every surface, not just the top."),
-     o("Only its sides, not top or base", why="Gas molecules move randomly and hit every surface, including the top and the base.")],
-    "The molecules move randomly in all directions, so they hit every inside surface of the container. The gas exerts a pressure on all of them.",
+mcq("S41-24", "P5.15", 1, "A {c} is filled with gas and sealed. How does the gas pressure on its inside surfaces compare?",
+    [o("The same on the base, the lid and the sides", True),
+     o("The same on the sides, but greatest on the base", why="Gas pressure isn't the weight of the gas. The molecules move randomly and hit every surface equally often, so the pressure on the base is no greater."),
+     o("The same on the sides, but greatest on the lid", why="Warm gas doesn't gather at the top of a sealed container. The molecules move randomly and hit every surface equally often."),
+     o("The same on the base and lid, but least on the sides", why="The molecules move randomly in all directions, so they hit the sides as often as the base and the lid.")],
+    "The molecules move randomly in all directions, so they hit every inside surface of the container equally often. The gas pressure is the same on all of them.",
     ["gas pressure", "random motion"],
     variants=[{"c": "metal can"}, {"c": "glass jar"}, {"c": "plastic box"}],
-    not_with=["S41-21", "S41-08", "S41-09"])
+    not_with=["S41-21", "S41-08", "S41-09", "S41-03", "S41-16", "S41-13"])
 
 # ---- S41 Spot the error practice ----
 spot("S41-61", "P5.15", 2, "A student explains how the gas in a sealed container exerts a pressure.",
      ["Gas molecules are at rest until the gas is heated.", "The molecules hit the walls of the container and bounce off.", "Each hit exerts a force on the wall.",
       "The total force divided by the area of the wall is the pressure."], 0,
      [o("Gas molecules are always moving about randomly.", True),
-      o("Gas molecules vibrate about fixed positions.", why="That describes the particles in a solid. Gas molecules move about freely and randomly."),
-      o("Gas molecules all move in one direction together.", why="Gas molecules move randomly, in all directions."),
-      o("Gas molecules only move when they are squashed.", why="Gas molecules are always moving, whether or not the gas is squashed or heated.")],
+      o("Gas molecules move about randomly only while heated.", why="Gas molecules are always moving, whether or not the gas is being heated. Heating just makes them move faster."),
+      o("Gas molecules move about randomly until cooled to 0 °C.", why="0 °C is only the freezing point of water. Gas molecules keep moving far below it, slowing down all the way to absolute zero."),
+      o("Gas molecules vibrate about fixed positions.", why="That describes the particles in a solid. Gas molecules move about freely and randomly.")],
      "Gas molecules are always moving randomly. That is why they keep hitting the walls, exerting a force and so a pressure.",
      ["random motion", "gas pressure"], practice=True)
 
@@ -756,8 +777,8 @@ spot("S41-64", "P5.15", 2, "A student explains how the gas in a sealed tank push
      ["Gas molecules in the tank move randomly at high speed.", "When a molecule hits a wall, it stops and sticks to the wall.", "The wall is pushed outwards by each hit.",
       "The total force divided by the area of the wall is the pressure."], 1,
      [o("When a molecule hits a wall, it bounces back off it.", True),
-      o("When a molecule hits a wall, it passes through it.", why="A molecule can't pass through a solid wall. It bounces back off it, pushing the wall outwards."),
-      o("When a molecule hits a wall, it splits into atoms.", why="Molecules don't break up when they hit a wall. They bounce back off it."),
+      o("When a molecule hits a wall, it slides along the wall.", why="A molecule hitting a wall is turned back by it. Bouncing back is what pushes the wall outwards."),
+      o("When a molecule hits a wall, it gives the wall all its energy.", why="On average it bounces off with as much energy as it had. If molecules lost all their energy at the walls, the gas would quickly cool and its pressure fall."),
       o("When a molecule hits a wall, it pulls the wall inwards.", why="A molecule bouncing back pushes the wall outwards. It doesn't pull it.")],
      "Gas molecules bounce back off the walls. If they stuck, the gas would soon be used up. Each bounce pushes the wall outwards.",
      ["gas pressure", "collisions"], practice=True)
@@ -775,23 +796,23 @@ numeric("S42-01", "P5.16", 1, "What is absolute zero on the Celsius scale?", "°
         not_with=["S42-04", "S42-06", "S42-07", "S42-13"])
 
 mcq("S42-02", "P5.16", 1, "What is absolute zero?",
-    [o("The temperature at which particles have the least possible kinetic energy", True),
+    [o("The temperature at which particles have the least kinetic energy", True),
      o("The temperature at which every substance has turned into a solid", why="Different substances freeze at different temperatures, most of them far above absolute zero. Absolute zero is where the particles have the least possible kinetic energy."),
      o("The temperature at which pure water freezes", why="Water freezes at 0 °C (273 K). Absolute zero is far colder: −273 °C."),
-     o("The temperature at which particles move at their fastest", why="It is the other way round: as a substance cools its particles slow down. At absolute zero they have the least possible kinetic energy.")],
+     o("The temperature of empty space, far from any star", why="Space far from stars is very cold, about −270 °C, but still a little above absolute zero. Absolute zero is where the particles have the least possible kinetic energy.")],
     "Absolute zero, −273 °C, is the lowest possible temperature. The particles have the least possible kinetic energy, so nothing can be colder. Thinking it is the temperature at which everything turns solid is a common exam mistake.",
-    ["absolute zero", "kinetic energy"], not_with=["S42-06", "S42-07"])
+    ["absolute zero", "kinetic energy"], not_with=["S42-06", "S42-07", "S42-03"])
 
 twotier("S42-03", "P5.16", 2, "A scientist says she will cool a gas to −300 °C.",
         "Is this possible?",
         [o("No", True),
-         o("Yes, with powerful enough cooling", why="No amount of cooling can go below −273 °C. The particles would need less than the least possible kinetic energy."),
-         o("Yes, but only in outer space", why="Space is very cold, about −270 °C, but still above absolute zero. Nowhere can be colder than −273 °C.")],
+         o("Yes", why="No amount of cooling can go below −273 °C. The particles would need less than the least possible kinetic energy."),
+         o("Only in space", why="Space is very cold, about −270 °C, but still above absolute zero. Nowhere can be colder than −273 °C.")],
         "Why?",
-        [o("At −273 °C particles have the least possible kinetic energy and can't lose more.", True, sup="No"),
-         o("Temperatures have no lower limit; it just gets harder to remove the energy.", why="There is a lower limit, absolute zero (−273 °C), where the particles have the least possible kinetic energy.", sup="Yes, with powerful enough cooling"),
-         o("Particles can keep on slowing down for ever without ever reaching a limit.", why="They can't. At absolute zero they have the least possible kinetic energy, and can't slow down any more.", sup="Yes, with powerful enough cooling"),
-         o("Space is colder than anywhere on Earth, so it can reach lower temperatures.", why="Space is very cold, but still above absolute zero. Nothing can be colder than −273 °C.", sup="Yes, but only in outer space")],
+        [o("At −273 °C the particles already have the least possible kinetic energy.", True, sup="No"),
+         o("Temperatures have no lower limit; it just gets harder to remove the energy.", why="There is a lower limit, absolute zero (−273 °C), where the particles have the least possible kinetic energy.", sup="Yes"),
+         o("Below −273 °C every substance is a solid, so it can no longer be a gas.", why="Absolute zero isn't about freezing: substances turn solid at many different temperatures. Nothing can be colder than −273 °C because the particles can't have less than the least possible kinetic energy.", sup="No"),
+         o("Space is colder than −273 °C, so a gas can be cooled that far out there.", why="Space is very cold, about −270 °C, but still above absolute zero. Nothing can be colder than −273 °C.", sup="Only in space")],
         "−273 °C is absolute zero. There the particles have the least possible kinetic energy; they can't lose any more, so nothing can be colder. A kinetic energy below that would be impossible.",
         ["absolute zero", "kinetic energy"], not_with=["S42-09"])
 
@@ -811,9 +832,13 @@ cols("S42-04", "P5.16", 3,
 typed("S42-05", "P5.16", 2, "In theory, what would the pressure of a gas be at absolute zero?", "A word or a value",
       ["zero", "0", "0 Pa", "0 kPa", "nothing", "none", "no pressure", "zero pressure", "it would be zero", "nil", "0 pascals", "zero pascals", "0 N/m²", "0 N/m2",
        "there would be no pressure", "it would have no pressure", "it would be 0"],
-      ["-273", "maximum", "very high", "infinite", "100 kPa", "atmospheric pressure", "atmospheric", "negative", "273", "very low", "low", "the same", "high", "minimum"],
-      ["zero", "Zero", "0", "0 Pa", "nothing", "no pressure", "zero pressure", "it would be zero", "it would be 0", "pressure would be zero", "there would be no pressure", "zeroo"],
-      ["-273", "maximum", "very high", "infinite", "100 kPa", "atmospheric pressure", "negative", "273", "very low", "not zero", "the same", "high"],
+      ["-273", "maximum", "very high", "infinite", "100 kPa", "atmospheric pressure", "atmospheric", "negative", "273", "very low", "low", "the same", "high", "minimum",
+       "0 K", "zero K", "zero kelvin", "0 kelvin", "-273 °C", "0 °C", "zero degrees", "no change", "no change in pressure", "nothing changes", "it stays the same", "unchanged"],
+      ["zero", "Zero", "0", "0 Pa", "nothing", "no pressure", "zero pressure", "it would be zero", "it would be 0", "pressure would be zero", "there would be no pressure", "zeroo", "pressure would be 0", "0 pascals",
+       "the pressure would be 0 Pa", "zero pascals", "it would have zero pressure"],
+      ["-273", "maximum", "very high", "infinite", "100 kPa", "atmospheric pressure", "negative", "273", "very low", "not zero", "the same", "high",
+       "0 K", "zero kelvin", "no change in pressure", "nothing changes", "no change", "zero K", "0 kelvin", "the pressure would not change", "nothing would change",
+       "0 °C", "0 degrees C", "zero degrees celsius"],
       "Extending a pressure-temperature graph back to zero pressure gives −273 °C. At absolute zero the molecules would have the least possible kinetic energy, so in theory they would exert no pressure.",
       ["absolute zero", "pressure"],
       rw={"-273": "−273 °C is the temperature of absolute zero. The question asks for the pressure there: zero.",
@@ -829,9 +854,21 @@ typed("S42-05", "P5.16", 2, "In theory, what would the pressure of a gas be at a
           "very low": "Say how low: in theory it falls all the way to zero.",
           "low": "Say how low: in theory it falls all the way to zero.",
           "minimum": "Give the value: in theory the pressure would be zero.",
-          "the same": "A gas's pressure falls as it cools, to zero at absolute zero."},
-      accept_if=[["zero"], ["nothing"], ["no", "pressure"], ["none"]],
-      reject_words=["not", "negative", "minus", "never"],
+          "the same": "A gas's pressure falls as it cools, to zero at absolute zero.",
+          "0 K": "That is the temperature of absolute zero. The question asks for the pressure there: zero.",
+          "zero kelvin": "That is the temperature of absolute zero. The question asks for the pressure there: zero.",
+          "zero K": "That is the temperature of absolute zero. The question asks for the pressure there: zero.",
+          "0 °C": "0 °C is a temperature, and absolute zero is −273 °C, not 0 °C. The question asks for the pressure at absolute zero: zero.",
+          "zero degrees": "That is a temperature. The question asks for the pressure at absolute zero: zero.",
+          "0 kelvin": "That is the temperature of absolute zero. The question asks for the pressure there: zero.",
+          "-273 °C": "That is the temperature of absolute zero. The question asks for the pressure there: zero.",
+          "no change": "A gas's pressure falls as it cools, all the way to zero at absolute zero.",
+          "no change in pressure": "A gas's pressure falls as it cools, all the way to zero at absolute zero.",
+          "nothing changes": "A gas's pressure falls as it cools, all the way to zero at absolute zero.",
+          "it stays the same": "A gas's pressure falls as it cools, all the way to zero at absolute zero.",
+          "unchanged": "A gas's pressure falls as it cools, all the way to zero at absolute zero."},
+      accept_if=[["zero"], ["nothing"], ["no", "pressure"], ["none"], ["0"]],
+      reject_words=["not", "negative", "minus", "never", "change", "changes", "changed", "kelvin", "k", "same", "°c", "c", "degrees", "celsius"],
       not_with=["S42-04"])
 
 multi("S42-06", "P5.16", 2, "Which of these are true for absolute zero? Choose all that apply.",
@@ -856,7 +893,7 @@ spot("S42-07", "P5.16", 2, "A student explains what absolute zero is.",
 
 mcq("S42-08", "P5.16", 1, "A gas is cooled towards absolute zero. What happens to its molecules?",
     [o("They move more and more slowly.", True),
-     o("They move faster and faster.", why="Cooling takes energy away, so the molecules lose kinetic energy and slow down."),
+     o("They stop moving once they reach 0 °C.", why="0 °C is only the freezing point of water. Gas molecules keep moving well below 0 °C, slowing down all the way to absolute zero."),
      o("They get smaller and smaller.", why="Molecules don't change size when cooled. They move more slowly."),
      o("They break up into atoms.", why="Cooling doesn't break molecules apart. They just move more slowly.")],
     "Cooling a gas lowers the kinetic energy of its molecules, so they move more slowly. At absolute zero they have the least possible kinetic energy.",
@@ -865,13 +902,14 @@ mcq("S42-08", "P5.16", 1, "A gas is cooled towards absolute zero. What happens t
 mcq("S42-09", "P5.16", 2, "Which of these temperatures is impossible?",
     [o("{imp}", True),
      o("{a}", why="{a} is {aw}, which is above absolute zero, so it is possible."),
-     o("{b}", why="{b} is just above absolute zero (0 K), so it is possible."),
+     o("{b}", why="{b} is {bw}, which is above absolute zero, so it is possible."),
      o("{c}", why="{c} is {cw}, which is above absolute zero, so it is possible.")],
-    "Nothing can be colder than absolute zero, −273 °C or 0 K. {imp} is below it, so it is impossible.",
+    "Nothing can be colder than absolute zero, −273 °C or 0 K. {imp} is {iw}, so it is impossible.",
     ["absolute zero"],
-    variants=[{"imp": "−300 °C", "a": "−200 °C", "aw": "73 K", "b": "5 K", "c": "−270 °C", "cw": "3 K"},
-              {"imp": "−280 °C", "a": "−260 °C", "aw": "13 K", "b": "2 K", "c": "−150 °C", "cw": "123 K"},
-              {"imp": "−400 °C", "a": "−250 °C", "aw": "23 K", "b": "10 K", "c": "−100 °C", "cw": "173 K"}],
+    variants=[{"imp": "−5 K", "iw": "below 0 K", "a": "−270 °C", "aw": "3 K", "b": "5 K", "bw": "−268 °C", "c": "−200 °C", "cw": "73 K"},
+              {"imp": "−280 °C", "iw": "7 degrees below −273 °C", "a": "−260 °C", "aw": "13 K", "b": "2 K", "bw": "−271 °C", "c": "−150 °C", "cw": "123 K"},
+              {"imp": "−20 K", "iw": "below 0 K", "a": "−250 °C", "aw": "23 K", "b": "10 K", "bw": "−263 °C", "c": "−100 °C", "cw": "173 K"},
+              {"imp": "−10 K", "iw": "below 0 K", "a": "−263 °C", "aw": "10 K", "b": "263 K", "bw": "−10 °C", "c": "−73 °C", "cw": "200 K"}],
     not_with=["S42-03"])
 
 # ---------------- P5.17 the Kelvin scale ----------------
@@ -882,12 +920,12 @@ for txt, x, b in [("Room temperature is 20 °C.", 20, 0), ("Normal body temperat
                   ("Water in a kettle is at 360 K.", 360, 1), ("A gas in a cylinder is at 400 K.", 400, 1), ("The water in a bath is at 313 K.", 313, 1),
                   ("Liquid nitrogen boils at about −196 °C.", -196, 2), ("A freezer is kept at −18 °C.", -18, 2), ("Solid carbon dioxide turns into a gas at about −78 °C.", -78, 2),
                   ("Liquid oxygen boils at about 90 K.", 90, 2), ("Liquid helium boils at about 4 K.", 4, 2), ("A gas is cooled to 200 K.", 200, 2)]:
-    toK = ("°C." in txt)
+    toK = txt.rstrip(".").endswith("°C") or "°C at" in txt
     v.append({"txt": txt, "x": x, "q": "What is this temperature in kelvin?" if toK else "What is this temperature in °C?", "u": "K" if toK else "°C",
               "answer": x + 273 if toK else x - 273, "_b": b})
 numeric("S42-10", "P5.17", 1, "{txt} {q}", "{u}", v,
         "Temperature in K = temperature in °C + 273, and temperature in °C = temperature in K − 273. A kelvin temperature is never negative.",
-        ["kelvin", "Celsius"], wrong_from=["x-273", "x+273", "x", "273-x", "-(x+273)"], tol=dict(abs=0.5))
+        ["kelvin", "Celsius"], wrong_from=["x-273", "x+273", "x", "273-x", "-(x+273)"], tol=dict(abs=0.5), not_with=["S42-21"])
 _split_by("S42-10", notes=("°C to K", "K to °C", "below 0 °C"), levels=(1, 1, 2))
 _set("S42-10a", feedback="Temperature in K = temperature in °C + 273. Subtracting 273 instead of adding is the most common mistake: a kelvin temperature is never negative.")
 _set("S42-10b", feedback="Temperature in °C = temperature in K − 273.")
@@ -920,21 +958,21 @@ cols("S42-13", "P5.17", 1, "Write each temperature in kelvin. Choose one answer 
      "Temperature in K = temperature in °C + 273. So 0 °C = 273 K, 100 °C = 373 K, and −273 °C = 0 K, absolute zero.",
      ["kelvin", "Celsius", "absolute zero"], not_with=["S42-01", "S42-04", "S42-06", "S42-11"])
 
-mcq("S42-14", "P5.17", 2, "Which of these temperatures is the highest?",
+mcq("S42-14", "P5.17", 2, "Which of these temperatures is the {hl}?",
     [o("{k}", True),
      o("{d1}", why="{d1w}"),
      o("{d2}", why="{d2w}"),
      o("{d3}", why="{d3w}")],
     "Change them all to one scale before comparing (K = °C + 273). {kw}",
     ["kelvin", "Celsius"],
-    variants=[{"k": "30 °C", "d1": "300 K", "d2": "290 K", "d3": "20 °C", "d1w": "300 K is 27 °C, lower than 30 °C.", "d2w": "290 K is 17 °C, lower than 30 °C.",
+    variants=[{"hl": "highest", "k": "30 °C", "d1": "300 K", "d2": "290 K", "d3": "20 °C", "d1w": "300 K is 27 °C, lower than 30 °C.", "d2w": "290 K is 17 °C, lower than 30 °C.",
                "d3w": "20 °C is lower than 30 °C (303 K).", "kw": "30 °C is 303 K, the highest."},
-              {"k": "350 K", "d1": "70 °C", "d2": "60 °C", "d3": "340 K", "d1w": "70 °C is 343 K, lower than 350 K.", "d2w": "60 °C is 333 K, lower than 350 K.",
-               "d3w": "340 K is lower than 350 K (77 °C).", "kw": "350 K is 77 °C, the highest."},
-              {"k": "−10 °C", "d1": "250 K", "d2": "−30 °C", "d3": "260 K", "d1w": "250 K is −23 °C, lower than −10 °C.", "d2w": "−30 °C is lower than −10 °C.",
+              {"hl": "lowest", "k": "290 K", "d1": "20 °C", "d2": "300 K", "d3": "25 °C", "d1w": "20 °C is 293 K, higher than 290 K.", "d2w": "300 K is higher than 290 K (17 °C).",
+               "d3w": "25 °C is 298 K, higher than 290 K.", "kw": "290 K is 17 °C, the lowest."},
+              {"hl": "highest", "k": "−10 °C", "d1": "250 K", "d2": "−30 °C", "d3": "260 K", "d1w": "250 K is −23 °C, lower than −10 °C.", "d2w": "−30 °C is lower than −10 °C.",
                "d3w": "260 K is −13 °C, lower than −10 °C.", "kw": "−10 °C is 263 K, the highest."},
-              {"k": "400 K", "d1": "120 °C", "d2": "390 K", "d3": "100 °C", "d1w": "120 °C is 393 K, lower than 400 K.", "d2w": "390 K is lower than 400 K (127 °C).",
-               "d3w": "100 °C is 373 K, lower than 400 K.", "kw": "400 K is 127 °C, the highest."}])
+              {"hl": "lowest", "k": "380 K", "d1": "110 °C", "d2": "390 K", "d3": "120 °C", "d1w": "110 °C is 383 K, higher than 380 K.", "d2w": "390 K is higher than 380 K (107 °C).",
+               "d3w": "120 °C is 393 K, higher than 380 K.", "kw": "380 K is 107 °C, the lowest."}])
 
 twotier("S42-15", "P5.17", 3, "A gas is heated from 20 °C to 40 °C. Its Celsius temperature has doubled.",
         "Has its kelvin temperature doubled?",
@@ -963,10 +1001,10 @@ spot("S42-17", "P5.17", 2, "A student converts 25 °C to kelvin.",
      ["Temperature in K = temperature in °C − 273", "= 25 − 273", "= −248 K"], 0,
      [o("Temperature in K = temperature in °C + 273", True),
       o("Temperature in K = 273 − temperature in °C", why="That gives 273 − 25 = 248 K, which is below 0 °C. Add 273: 25 + 273 = 298 K."),
-      o("Temperature in K = temperature in °C × 273", why="Converting between the scales is adding or subtracting 273, not multiplying."),
-      o("Temperature in °C = temperature in K + 273", why="That is the wrong way round. To go from °C to K, add 273.")],
+      o("Temperature in °C = temperature in K + 273", why="That is a rule for changing K to °C, and even then you subtract 273. To change °C to K, add 273."),
+      o("Temperature in °C = 273 − temperature in K", why="That gives a Celsius temperature, and subtracting from 273 isn't the rule either way. To change °C to K, add 273: 25 + 273 = 298 K.")],
      "To change °C to kelvin, add 273: 25 + 273 = 298 K. A negative kelvin temperature is impossible, so −248 K should have looked wrong. Subtracting 273 instead of adding is the most common mistake.",
-     ["kelvin", "Celsius"], carried=[1, 2], not_with=["S42-20"])
+     ["kelvin", "Celsius"], carried=[1, 2], not_with=["S42-20", "S42-63"])
 
 spot("S42-18", "P5.17", 2, "A student converts 80 K to °C.",
      ["Temperature in °C = temperature in K − 273", "= 80 − 273", "= 193 °C"], 2,
@@ -980,7 +1018,7 @@ spot("S42-18", "P5.17", 2, "A student converts 80 K to °C.",
 mcq("S42-19", "P5.17", 2, "Why are there no negative temperatures on the Kelvin scale?",
     [o("Its zero is absolute zero, the lowest temperature possible.", True),
      o("Its zero is where water freezes, and water can't be colder than that.", why="0 K isn't where water freezes; that is 273 K (0 °C). Ice can be much colder than 0 °C."),
-     o("Its zero is set so low that nothing on Earth is ever colder than that.", why="It isn't just Earth: nothing anywhere can be colder than 0 K, because it is absolute zero."),
+     o("Its zero is the lowest temperature anyone has reached in a laboratory.", why="0 K isn't a record that might be beaten. It is absolute zero, a limit: nothing can ever be colder, so no kelvin temperature is negative."),
      o("Its degrees are larger than Celsius degrees, so values stay positive.", why="One kelvin is the same size as one degree Celsius. The scale is positive because it starts at absolute zero.")],
     "The Kelvin scale starts at absolute zero (0 K = −273 °C). Nothing can be colder, so no kelvin temperature is negative.",
     ["kelvin", "absolute zero"])
@@ -1001,7 +1039,7 @@ mcq("S42-21", "P5.17", 3, "Liquid nitrogen boils at 77 K. Liquid oxygen boils at
      o("Nitrogen, by 260 degrees", why="Nitrogen is right, but 260 compares numbers on two different scales. −183 °C = 90 K, and 90 − 77 = 13 K."),
      o("Oxygen, by 260 degrees", why="That compares −183 with 77 as if they were on the same scale. −183 °C = 90 K, which is higher than 77 K.")],
     "Put both on one scale: −183 °C = −183 + 273 = 90 K. 77 K is lower than 90 K by 13 K, so nitrogen boils at the lower temperature.",
-    ["kelvin", "Celsius"], not_with=["S42-10"])
+    ["kelvin", "Celsius"], not_with=["S42-10", "S42-16"])
 
 # ---- S42 Spot the error practice ----
 spot("S42-61", "P5.17", 2, "A student converts −40 °C to kelvin.",
@@ -1018,7 +1056,7 @@ spot("S42-62", "P5.17", 3, "Water is heated from 15 °C to 65 °C. A student wor
      [o("A rise of 1 °C is a rise of 1 K", True),
       o("A rise of 1 °C is a rise of 274 K", why="274 K is the temperature 1 °C, not the size of a 1 °C rise. One degree Celsius is the same size as one kelvin."),
       o("A rise of 1 K is a rise of 273 °C", why="One kelvin is the same size as one degree Celsius. 273 is the gap between the two zeros, not the size of a degree."),
-      o("A rise of 1 °C is a rise of −272 K", why="That converts the temperature −272 K, which doesn't exist. A rise of 1 °C is a rise of 1 K.")],
+      o("A rise of 1 °C is a rise of −272 K", why="That subtracts 273 from 1. A temperature change isn't converted at all: a rise of 1 °C is a rise of 1 K.")],
      "One kelvin is the same size as one degree Celsius, so a rise of 50 °C is a rise of 50 K. The 273 is only added when converting a temperature, not a change in temperature.",
      ["kelvin", "temperature change"], carried=[3, 4], practice=True)
 
@@ -1026,10 +1064,10 @@ spot("S42-63", "P5.17", 2, "A student converts 250 K to °C.",
      ["Temperature in °C = temperature in K + 273", "= 250 + 273", "= 523 °C"], 0,
      [o("Temperature in °C = temperature in K − 273", True),
       o("Temperature in °C = 273 − temperature in K", why="That gives 273 − 250 = +23 °C, but 250 K is below 0 °C (273 K). Subtract 273 from the kelvin value."),
-      o("Temperature in °C = temperature in K × 273", why="The scales differ by adding or subtracting 273, not multiplying."),
-      o("Temperature in °C = temperature in K ÷ 273", why="The scales differ by adding or subtracting 273, not dividing.")],
+      o("Temperature in K = temperature in °C − 273", why="That rule is the wrong way round: it would make kelvin values smaller than Celsius ones. To change K to °C, subtract 273: 250 − 273 = −23 °C."),
+      o("Temperature in K = 273 − temperature in °C", why="That isn't the rule either way, and it gives a kelvin value when you need °C. To change K to °C, subtract 273: 250 − 273 = −23 °C.")],
      "To change kelvin to °C, subtract 273: 250 − 273 = −23 °C. 250 K is below 273 K, so it must be below 0 °C.",
-     ["kelvin", "Celsius"], carried=[1, 2], practice=True)
+     ["kelvin", "Celsius"], carried=[1, 2], practice=True, not_with=["S42-17"])
 
 spot("S42-64", "P5.16", 2, "A student writes about absolute zero.",
      ["Absolute zero is −273 °C.", "It is the temperature at which water freezes.", "At this temperature the particles have the least kinetic energy possible.",

@@ -18020,7 +18020,13 @@
     "transmitter",
     "rotor",
     "shaft",
-    "engine"
+    "engine",
+    "turbine and generator",
+    "a turbine and a generator",
+    "the turbine and the generator",
+    "generator and turbine",
+    "turbine or generator",
+    "turbine generator"
    ],
    "tests": {
     "right": [
@@ -18047,7 +18053,10 @@
      "not a generator",
      "rotor",
      "shaft",
-     "transmitter"
+     "transmitter",
+     "turbine and generator",
+     "the turbine and the generator",
+     "generator and turbine"
     ]
    },
    "feedback": "A turbine is turned by the wind, by moving water or by steam. The turbine turns a generator, which transfers the energy electrically to the grid.",
@@ -18074,7 +18083,13 @@
     "transmitter": "Name the device turned by the turbine: the generator.",
     "rotor": "The rotor is a spinning part. Name the device that transfers the energy electrically: the generator.",
     "shaft": "The shaft joins the turbine to the device. Name the device: the generator.",
-    "engine": "An engine burns fuel. The device turned by the turbine is the generator."
+    "engine": "An engine burns fuel. The device turned by the turbine is the generator.",
+    "turbine and generator": "Name just the device the turbine turns: the generator.",
+    "a turbine and a generator": "Name just the device the turbine turns: the generator.",
+    "the turbine and the generator": "Name just the device the turbine turns: the generator.",
+    "generator and turbine": "Name just the device the turbine turns: the generator.",
+    "turbine or generator": "Choose one: the device the turbine turns is the generator.",
+    "turbine generator": "Name just the device the turbine turns: the generator."
    },
    "not_with": [
     "S75-03",
@@ -18253,7 +18268,7 @@
      ]
     },
     {
-     "q": "Nuclear power station",
+     "q": "Power station with uranium fuel",
      "options": [
       {
        "t": "Nuclear",
@@ -18335,9 +18350,9 @@
      "why": ""
     },
     {
-     "t": "Thermal store of the coal, then chemical store of the steam, then kinetic store of the turbine",
+     "t": "Thermal store of the coal, then thermal store of the steam, then thermal store of the turbine",
      "ok": false,
-     "why": "Coal has a chemical store; burning it heats the water. So the steam has a thermal store, not a chemical one."
+     "why": "Coal is cold until it burns: its energy is in its chemical store. And the turbine's useful store is kinetic, because it spins."
     },
     {
      "t": "Chemical store of the coal, then kinetic store of the steam, then thermal store of the turbine",
@@ -18345,9 +18360,9 @@
      "why": "Burning heats the water first, so the steam gains a thermal store. The useful store of the turbine is kinetic, because it spins."
     },
     {
-     "t": "Nuclear store of the coal, then thermal store of the steam, then kinetic store of the turbine",
+     "t": "Thermal store of the coal, then kinetic store of the steam, then kinetic store of the turbine",
      "ok": false,
-     "why": "Coal is a fossil fuel: burning it releases energy from its chemical store. Only nuclear fuels such as uranium use a nuclear store."
+     "why": "Coal is cold until it burns: its energy is in its chemical store. Burning it heats the water, so the steam gains a thermal store."
     }
    ],
    "feedback": "Burning coal transfers energy from its chemical store, by heating, to the thermal store of the water, which boils to make steam. The steam turns the turbine (kinetic store), and the generator transfers the energy electrically.",
@@ -18409,7 +18424,7 @@
     {
      "t": "Solar cell farm",
      "ok": false,
-     "why": "Solar cells have no turbine at all: light falling on them transfers energy electrically."
+     "why": "Solar cells have no turbine at all: energy arrives by radiation and the cells transfer it electrically."
     }
    ],
    "feedback": "Coal, nuclear and geothermal stations all heat water to make steam, and the steam turns the turbines. Wind, tidal and hydroelectric stations turn their turbines directly; solar cells need no turbine.",
@@ -18522,7 +18537,7 @@
       "sup": "Kinetic"
      },
      {
-      "t": "Moving water is always losing its moving energy.",
+      "t": "Moving water's kinetic store always decreases as it flows.",
       "ok": false,
       "why": "Falling water gains speed. Its kinetic store increases while its gravitational store decreases.",
       "sup": "Kinetic"
@@ -18598,7 +18613,13 @@
     "thermal store of the water",
     "thermal store of the steam",
     "kinetic store of the steam",
-    "hot"
+    "hot",
+    "the water's thermal store",
+    "the steam's thermal store",
+    "thermal energy of the water",
+    "thermal energy of the steam",
+    "thermal store of water",
+    "thermal store of steam"
    ],
    "tests": {
     "right": [
@@ -18613,7 +18634,12 @@
      "internal energy",
      "their thermal store",
      "thermal energy of the rocks",
-     "heat from the rocks"
+     "heat from the rocks",
+     "thermal store which heats the water",
+     "thermal energy, turning water to steam",
+     "heat from the earth",
+     "thermal, it heats the water into steam",
+     "the thermal store of the rocks heats the water"
     ],
     "wrong": [
      "geothermal",
@@ -18629,7 +18655,9 @@
      "thermal store of the water",
      "thermal store of the steam",
      "kinetic store of the steam",
-     "potential"
+     "potential",
+     "the water's thermal store",
+     "thermal energy of the steam"
     ]
    },
    "feedback": "Hot rocks have a large thermal store. The water is heated by the rocks, boils, and the steam turns a turbine that drives a generator.",
@@ -18662,7 +18690,13 @@
     "thermal store of the water": "The water's thermal store increases, but the question asks which store of the rocks is used: their thermal store.",
     "thermal store of the steam": "The steam's thermal store increases. The question asks which store of the rocks is used.",
     "kinetic store of the steam": "The question asks about the rocks. They are hot, so their thermal store is used.",
-    "hot": "That describes the rocks. Name their store: thermal."
+    "hot": "That describes the rocks. Name their store: thermal.",
+    "the water's thermal store": "The water's thermal store increases, but the question asks which store of the rocks is used: their thermal store.",
+    "the steam's thermal store": "The steam's thermal store increases. The question asks which store of the rocks is used.",
+    "thermal energy of the water": "The water gains thermal energy, but the question asks which store of the rocks is used: their thermal store.",
+    "thermal energy of the steam": "The steam gains thermal energy. The question asks which store of the rocks is used.",
+    "thermal store of water": "The water's thermal store increases, but the question asks which store of the rocks is used: their thermal store.",
+    "thermal store of steam": "The steam's thermal store increases. The question asks which store of the rocks is used."
    },
    "not_with": [
     "S75-02"
@@ -18684,6 +18718,10 @@
      "rock"
     ],
     [
+     "heat",
+     "earth"
+    ],
+    [
      "internal",
      "energy"
     ]
@@ -18694,9 +18732,7 @@
     "kinetic",
     "chemical",
     "nuclear",
-    "gravitational",
-    "water",
-    "steam"
+    "gravitational"
    ],
    "use": [
     "check",
@@ -18711,7 +18747,7 @@
    "spec": "P4.18",
    "type": "columns",
    "level": 2,
-   "stem": "A nuclear power station generates electricity. Choose one answer in each column.",
+   "stem": "A power station uses uranium fuel in a reactor to generate electricity. Choose one answer in each column.",
    "columns": [
     {
      "q": "Store the energy comes from",
@@ -18899,14 +18935,14 @@
       "why": "Mechanically means a force moves something. The generator sends the energy out as a current, so it is electrically."
      },
      {
-      "t": "The generator transfers the energy from the grid to the turbine electrically.",
+      "t": "The turbine transfers the energy from the generator to the grid electrically.",
       "ok": false,
-      "why": "That is the wrong way round. The turbine turns the generator, and the energy goes from the generator to the grid."
+      "why": "That mixes up the turbine and the generator. The turbine turns the generator, and the generator sends the energy to the grid."
      },
      {
-      "t": "The generator transfers the energy from the grid to the turbine mechanically.",
+      "t": "The turbine transfers the energy from the generator to the grid mechanically.",
       "ok": false,
-      "why": "That is the wrong way round, and the wrong transfer. The energy goes from the generator to the grid, electrically."
+      "why": "That mixes up the turbine and the generator, and the transfer. The generator sends the energy to the grid electrically."
      }
     ]
    },
@@ -19004,19 +19040,19 @@
        "why": ""
       },
       {
-       "t": "By heating",
+       "t": "By conduction",
        "ok": false,
-       "why": "Heating by conduction or convection needs particles, and space has almost none. The Sun's energy crosses space by radiation."
+       "why": "Conduction passes energy from particle to particle, and space has almost no particles. The Sun's energy crosses space by radiation."
+      },
+      {
+       "t": "By convection",
+       "ok": false,
+       "why": "Convection needs a liquid or gas that can flow, and space is almost empty. The Sun's energy crosses space by radiation."
       },
       {
        "t": "Electrically",
        "ok": false,
        "why": "No circuit joins the Sun to the panel. Light and infrared carry the energy, so it is transferred by radiation."
-      },
-      {
-       "t": "Mechanically",
-       "ok": false,
-       "why": "No force pushes the panel. Light and infrared carry the energy, so it is transferred by radiation."
       }
      ]
     },
@@ -19093,7 +19129,7 @@
      ]
     },
     {
-     "q": "Of what",
+     "q": "Where the store is",
      "options": [
       {
        "t": "The surroundings",
@@ -19464,7 +19500,23 @@
     "it will never run out",
     "it is naturally replaced and won't run out",
     "it is replenished by nature",
-    "limitless"
+    "limitless",
+    "it is limitless",
+    "endless",
+    "it is endless",
+    "it never ends",
+    "it isn't used up",
+    "it can't be used up",
+    "it cannot be used up",
+    "it is not used up",
+    "it won't be used up",
+    "it can be replaced",
+    "can be replaced",
+    "it can be replenished",
+    "they can be replaced",
+    "it can be replaced naturally",
+    "it can be replaced by nature",
+    "it can be replaced as it is used"
    ],
    "reject": [
     "always available",
@@ -19489,7 +19541,33 @@
     "it will not run out for a long time",
     "it can be made again",
     "it is natural",
-    "it comes from nature"
+    "it comes from nature",
+    "it cannot be replaced",
+    "it can't be replaced",
+    "cannot be replaced",
+    "can't be replaced",
+    "it can not be replaced",
+    "it is not replaced",
+    "it isn't replaced",
+    "not replaced",
+    "it is never replaced",
+    "it can never be replaced",
+    "it won't be replaced",
+    "it will not be replaced",
+    "it cannot be replaced once used",
+    "it can't be replaced once it is used",
+    "it cannot be replenished",
+    "it can't be replenished",
+    "it is not replenished",
+    "cannot be replenished",
+    "it cannot be replaced naturally",
+    "it is not replaced naturally",
+    "they cannot be replaced",
+    "they can't be replaced",
+    "it cannot be replaced once it has been used",
+    "once it is used it cannot be replaced",
+    "it cannot be replaced after it is used",
+    "it can't be replaced once used up"
    ],
    "tests": {
     "right": [
@@ -19506,7 +19584,18 @@
      "a resource that will never run out",
      "it is replaced naturally so it won't be used up",
      "it is unlimited",
-     "replinished"
+     "replinished",
+     "it is limitless",
+     "endless",
+     "it never ends",
+     "it isn't used up",
+     "it can't be used up",
+     "it cannot be used up",
+     "it can be replaced",
+     "it can be replenished",
+     "can be replaced",
+     "it can be replaced naturally",
+     "it gets replaced"
     ],
     "wrong": [
      "it is always available",
@@ -19523,7 +19612,12 @@
      "it can be recycled so it won't run out",
      "it can be used again",
      "it is natural",
-     "it will run out one day but not for ages"
+     "it will run out one day but not for ages",
+     "it cannot be replaced",
+     "it can't be replenished",
+     "it is not replaced",
+     "it can't be replaced",
+     "it is never replaced"
     ]
    },
    "feedback": "Renewable means the resource is replaced naturally, as fast as we use it, so it won't run out. It doesn't mean always available: the wind doesn't always blow, and the Sun sets at night.",
@@ -19554,7 +19648,33 @@
     "it will not run out for a long time": "Fossil fuels won't run out for a while either. Renewable means it never runs out, because it is replaced naturally.",
     "it can be made again": "People don't make more wind or sunlight. It is replaced naturally, so it won't run out.",
     "it is natural": "Coal is natural too. Renewable means it is replaced naturally, so it won't run out.",
-    "it comes from nature": "Coal comes from nature too. Renewable means it is replaced naturally, so it won't run out."
+    "it comes from nature": "Coal comes from nature too. Renewable means it is replaced naturally, so it won't run out.",
+    "it cannot be replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it can't be replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "cannot be replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "can't be replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it can not be replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it is not replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it isn't replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "not replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it is never replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it can never be replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it won't be replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it will not be replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it cannot be replaced once used": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it can't be replaced once it is used": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it cannot be replenished": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it can't be replenished": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it is not replenished": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "cannot be replenished": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it cannot be replaced naturally": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it is not replaced naturally": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "they cannot be replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it cannot be replaced once it has been used": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "once it is used it cannot be replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it cannot be replaced after it is used": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "it can't be replaced once used up": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out.",
+    "they can't be replaced": "That describes a non-renewable resource. Renewable means it is replaced naturally, so it won't run out."
    },
    "accept_if": [
     [
@@ -19611,6 +19731,35 @@
     ],
     [
      "wont",
+     "used",
+     "up"
+    ],
+    [
+     "limitless"
+    ],
+    [
+     "endless"
+    ],
+    [
+     "never",
+     "ends"
+    ],
+    [
+     "never",
+     "end"
+    ],
+    [
+     "isnt",
+     "used",
+     "up"
+    ],
+    [
+     "cant",
+     "used",
+     "up"
+    ],
+    [
+     "cannot",
      "used",
      "up"
     ]
@@ -19841,7 +19990,7 @@
    "stem": "Electricity demand suddenly rises one evening. Why is a gas-fired power station better than a wind farm for meeting this?",
    "options": [
     {
-     "t": "It can be started up quickly, whatever the weather.",
+     "t": "It can be started up quickly, at any time.",
      "ok": true,
      "why": ""
     },
@@ -19856,12 +20005,12 @@
      "why": "Natural gas is a fossil fuel and will run out. Don't confuse it with biogas, made from waste today."
     },
     {
-     "t": "It costs nothing to build or to run each day.",
+     "t": "It can store spare electricity until the evening.",
      "ok": false,
-     "why": "Every large power station costs a lot to build, and a gas station also has to buy its fuel. Cost isn't the reason."
+     "why": "A gas-fired power station can't store electricity: it burns gas to generate it when it is needed. It helps because it can be started up quickly."
     }
    ],
-   "feedback": "A gas-fired power station can be started up within minutes and doesn't depend on the wind, so it can follow sudden rises in demand. But it burns a non-renewable fuel and releases carbon dioxide.",
+   "feedback": "A gas-fired power station can be started up quickly and doesn't depend on the wind, so it can follow sudden rises in demand. But it burns a non-renewable fuel and releases carbon dioxide.",
    "key_terms": [
     "demand",
     "start-up time",
@@ -19978,14 +20127,14 @@
    "stem": "Which is an advantage of a hydroelectric power station compared with a wind farm?",
    "options": [
     {
-     "t": "It can generate whenever it is needed, whether or not it is windy.",
+     "t": "It can start generating whenever demand rises, in any weather.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It uses a renewable energy resource, so it will not run out.",
+     "t": "Unlike the wind, its energy resource will not run out.",
      "ok": false,
-     "why": "A wind farm is renewable too, so this isn't an advantage over it. A comparison must name something the wind farm can't do."
+     "why": "The wind won't run out either: both are renewable, so this isn't an advantage. A comparison must name something the wind farm can't do."
     },
     {
      "t": "It releases no carbon dioxide at all while it is generating.",
@@ -20038,9 +20187,9 @@
      "why": "That describes wave power. Tides rise and fall whatever the wind, so a tidal barrage still works on calm days."
     },
     {
-     "t": "It releases carbon dioxide each time the tide goes out.",
+     "t": "It makes the estuary water too warm for fish to live in.",
      "ok": false,
-     "why": "Nothing is burned in a tidal barrage, so it releases no carbon dioxide while generating."
+     "why": "Nothing is heated in a tidal barrage: the water just flows through the turbines. The harm is to habitats such as mudflats."
     }
    ],
    "feedback": "A tidal barrage changes the estuary behind it, which can destroy habitats such as mudflats where wading birds feed, and block fish migration. Its output varies as the tides rise and fall, and it can only be built on suitable coasts.",
@@ -20065,10 +20214,10 @@
    "spec": "P4.19",
    "type": "mcq",
    "level": 2,
-   "stem": "Why are geothermal power stations found in only a few places?",
+   "stem": "Why can most countries not build geothermal power stations?",
    "options": [
     {
-     "t": "Hot rocks lie close enough to the surface in only a few places.",
+     "t": "Few places have hot rocks close enough to the surface.",
      "ok": true,
      "why": ""
     },
@@ -20139,25 +20288,25 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Hot rocks heat water to make steam day and night, in any weather.",
+      "t": "Hot rocks keep heating water to make steam, whatever the weather.",
       "ok": true,
       "why": "",
       "sup": "Geothermal"
      },
      {
-      "t": "Renewable resources never stop, so the wind always turns the turbines.",
+      "t": "Wind is a renewable resource, so it keeps the turbines turning.",
       "ok": false,
-      "why": "Renewable means it won't run out, not that it is always available. Some days there is little wind.",
+      "why": "Renewable means it won't run out, not that it is always available. On calm days the turbines stop.",
       "sup": "Wind farm"
      },
      {
-      "t": "A sunny climate means the cells work all the time.",
+      "t": "A sunny climate gives the cells enough light to keep working.",
       "ok": false,
       "why": "Even in a sunny climate the Sun sets every night, and solar cells generate nothing in the dark.",
       "sup": "Solar cell farm"
      },
      {
-      "t": "There are always waves on the sea, so the output never changes.",
+      "t": "Waves keep reaching the coast, so the output stays steady.",
       "ok": false,
       "why": "Waves depend on the wind. On calm days they are small, so the output drops.",
       "sup": "Wave power"
@@ -20190,17 +20339,17 @@
    "stem": "A hydroelectric power station has two lakes. At night, when demand is low, it uses electricity to pump water from the lower lake to the upper lake. Why?",
    "options": [
     {
-     "t": "To store energy in the gravitational store of the water until demand is high",
+     "t": "To keep energy in the raised water, ready for when it is needed",
      "ok": true,
      "why": ""
     },
     {
-     "t": "To generate extra electricity at night, while the water is being pumped",
+     "t": "To generate extra electricity at night, when demand for it is low",
      "ok": false,
-     "why": "Pumping uses electricity; it doesn't generate it. The energy is stored in the raised water and released later."
+     "why": "Pumping uses electricity; it doesn't generate it. And when demand is low, extra electricity isn't needed: the energy is stored in the raised water for later."
     },
     {
-     "t": "To cool the turbines with cold water, so that they waste less energy",
+     "t": "To cool the turbines down, so that they run more efficiently",
      "ok": false,
      "why": "The water isn't pumped up to cool anything. Raising it stores energy in its gravitational store."
     },
@@ -20788,7 +20937,7 @@
       "why": "That is what a geothermal power station needs. A tidal barrage needs a coast with a large rise and fall of tide."
      },
      {
-      "t": "It must be built on a coast where big waves arrive every day.",
+      "t": "It must be built on a coast where the tide brings big waves every day.",
       "ok": false,
       "why": "That mixes up tidal and wave power. A tidal barrage uses the rise and fall of the tide, not waves."
      }

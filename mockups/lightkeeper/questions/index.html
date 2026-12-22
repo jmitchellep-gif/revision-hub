@@ -279,14 +279,14 @@ function reviewCard(it){
   }
   if (it.type === "twotier"){
     [it.tier1, it.tier2].forEach(function(t){
-      h += '<div class="tier"><b>' + esc(t.q) + '</b><ul class="opts">' + t.options.map(function(o){
+      h += '<div class="tier"><b>' + esc(M.fill(t.q, v)) + '</b><ul class="opts">' + t.options.map(function(o){
         return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + esc(M.fill(o.why || '', v)) + '</span>') + '</li>';
       }).join('') + '</ul></div>';
     });
   }
   if (it.type === "columns"){
     h += '<div class="cols' + (it.columns.length > 2 ? ' n3' : '') + '">' + it.columns.map(function(c){
-      return '<div><b>' + esc(c.q) + '</b><ul class="opts">' + c.options.map(function(o){
+      return '<div><b>' + esc(M.fill(c.q, v)) + '</b><ul class="opts">' + c.options.map(function(o){
         return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + esc(M.fill(o.why || '', v)) + '</span>') + '</li>';
       }).join('') + '</ul></div>';
     }).join('') + '</div>';
@@ -343,8 +343,8 @@ function tryCard(it, key, opts){
   if (it.type === "multi") h += '<div class="hint">' + (it.pick === "all" ? 'Choose all that apply.' : 'Choose two.') + '</div>' + choices(it.options, key, true, "multi");
   // Part 2 appears only once part 1 is locked, so its reasons can't be used to answer part 1.
   var p2 = it.type === "twotier" && (state.part[key] === 2 || res);
-  if (it.type === "twotier") h += '<div class="tier"><b>' + esc(it.tier1.q) + '</b>' + (p2 ? choices(it.tier1.options, key, false, "t1").replace(/<button /g, '<button disabled ') : choices(it.tier1.options, key, false, "t1")) + '</div>' + (p2 ? '<div class="tier"><b>' + esc(it.tier2.q) + '</b>' + choices(it.tier2.options, key, false, "t2") + '</div>' : '');
-  if (it.type === "columns") h += '<div class="cols' + (it.columns.length > 2 ? ' n3' : '') + '">' + it.columns.map(function(c, k){ return '<div><b>' + esc(c.q) + '</b>' + choices(c.options, key, false, "c" + k) + '</div>'; }).join('') + '</div>';
+  if (it.type === "twotier") h += '<div class="tier"><b>' + esc(M.fill(it.tier1.q, v)) + '</b>' + (p2 ? choices(it.tier1.options, key, false, "t1").replace(/<button /g, '<button disabled ') : choices(it.tier1.options, key, false, "t1")) + '</div>' + (p2 ? '<div class="tier"><b>' + esc(M.fill(it.tier2.q, v)) + '</b>' + choices(it.tier2.options, key, false, "t2") + '</div>' : '');
+  if (it.type === "columns") h += '<div class="cols' + (it.columns.length > 2 ? ' n3' : '') + '">' + it.columns.map(function(c, k){ return '<div><b>' + esc(M.fill(c.q, v)) + '</b>' + choices(c.options, key, false, "c" + k) + '</div>'; }).join('') + '</div>';
   if (it.type === "nuclide"){
     var nr = r || {};
     h += '<div class="nucin"><span class="st"><input class="tx sm" data-f="A" inputmode="numeric" aria-label="Top number" value="' + esc(nr.A || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off"><input class="tx sm" data-f="Z" inputmode="numeric" aria-label="Bottom number" value="' + esc(nr.Z || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off"></span><span class="sym">' + esc(M.fill(it.symbol, v)) + '</span></div>';

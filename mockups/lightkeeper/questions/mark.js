@@ -17,6 +17,7 @@
   var SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
   function normText(s) {
     s = String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");   // Müller -> muller
+    s = s.replace(/²/g, "2").replace(/³/g, "3");   // m² reads like m^2 and m2
     s = s.replace(/[‐-―\-_/]/g, " ");          // hyphens and slashes count as spaces
     s = s.replace(/[^a-z0-9\u03b1-\u03c9 ]/g, "");         // drop punctuation (keep Greek letters: α, β, γ)
     s = s.replace(/\s+/g, " ").trim();

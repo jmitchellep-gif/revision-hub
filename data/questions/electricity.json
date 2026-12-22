@@ -19012,7 +19012,15 @@
     "a poor conductor",
     "bad conductor",
     "a bad conductor",
-    "electric insulator"
+    "electric insulator",
+    "good insulator",
+    "a good insulator",
+    "not a conductor",
+    "not conductive",
+    "non conductive",
+    "poor conductor of electricity",
+    "isnt a conductor",
+    "not a good conductor"
    ],
    "reject": [
     "conductor",
@@ -19025,7 +19033,14 @@
     "rubber",
     "glass",
     "metal",
-    "resistance"
+    "resistance",
+    "good conductor",
+    "a good conductor",
+    "not an insulator",
+    "not insulating",
+    "conductor not insulator",
+    "it is not an insulator",
+    "its not an insulator"
    ],
    "tests": {
     "right": [
@@ -19038,7 +19053,13 @@
      "non-conductor",
      "a non-conductor",
      "insulating material",
-     "a poor conductor"
+     "a poor conductor",
+     "a good insulator",
+     "not a conductor",
+     "poor conductor of electricity",
+     "not conductive",
+     "non-conductive",
+     "a good electrical insulator"
     ],
     "wrong": [
      "conductor",
@@ -19048,7 +19069,9 @@
      "semiconductor",
      "resistance",
      "good conductor",
-     "a good conductor"
+     "a good conductor",
+     "not an insulator",
+     "it is not an insulator"
     ]
    },
    "feedback": "An insulator does not let charge flow through it easily. Plastics, glass and rubber are insulators; metals are conductors.",
@@ -19065,7 +19088,14 @@
     "rubber": "Rubber is an example. The name for this kind of material is insulator.",
     "glass": "Glass is an example. The name for this kind of material is insulator.",
     "metal": "Metals let charge flow easily: they are conductors. The answer is insulator.",
-    "resistance": "Resistance is a quantity, not a kind of material. The answer is insulator."
+    "resistance": "Resistance is a quantity, not a kind of material. The answer is insulator.",
+    "good conductor": "A good conductor lets charge flow easily. The answer is insulator.",
+    "a good conductor": "A good conductor lets charge flow easily. The answer is insulator.",
+    "not an insulator": "It is an insulator: it doesn't let charge flow easily.",
+    "not insulating": "It is an insulator: it doesn't let charge flow easily.",
+    "it is not an insulator": "It is an insulator: it doesn't let charge flow easily.",
+    "its not an insulator": "It is an insulator: it doesn't let charge flow easily.",
+    "conductor not insulator": "It is the other way round: a material that doesn't let charge flow is an insulator."
    },
    "not_with": [
     "S70-01",
@@ -19081,12 +19111,38 @@
     ],
     [
      "insulation"
+    ],
+    [
+     "nonconductor"
+    ],
+    [
+     "poor",
+     "conductor"
+    ],
+    [
+     "bad",
+     "conductor"
+    ],
+    [
+     "non",
+     "conductor"
+    ],
+    [
+     "not",
+     "conductor"
+    ],
+    [
+     "not",
+     "conductive"
+    ],
+    [
+     "non",
+     "conductive"
     ]
    ],
    "reject_words": [
-    "not",
-    "good",
-    "isnt"
+    "semiconductor",
+    "superconductor"
    ],
    "use": [
     "check",
@@ -19101,32 +19157,32 @@
    "spec": "P2.22",
    "type": "mcq",
    "level": 2,
-   "stem": "{m} is a metal. Why is it a good electrical conductor?",
+   "stem": "{m} is an electrical insulator. Why can't charge flow through it easily?",
    "options": [
     {
-     "t": "It has electrons that are free to move.",
+     "t": "Its electrons are held in place in the atoms.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It has protons that are free to move.",
+     "t": "It has no electrons at all in its atoms.",
      "ok": false,
-     "why": "Protons are held in the nuclei of the atoms and can't move. In a metal, some of the electrons are free to move."
+     "why": "Every atom has electrons. In an insulator they are held in place, so there are no free electrons to carry charge."
     },
     {
-     "t": "It has a magnetic field that pulls charge along.",
+     "t": "It is already charged, so no more can flow.",
      "ok": false,
-     "why": "Magnetism has nothing to do with it. A metal conducts because some of its electrons are free to move."
+     "why": "An insulator is usually uncharged. Charge can't flow because its electrons are held in place."
     },
     {
-     "t": "It gets hot, which helps charge to flow through.",
+     "t": "Its atoms are too far apart for charge to pass.",
      "ok": false,
-     "why": "Being hot doesn't make a material conduct. A metal conducts because some of its electrons are free to move."
+     "why": "The atoms in a solid are close together. It insulates because its electrons are held in place, not free to move."
     }
    ],
-   "feedback": "Metals conduct because some of their electrons are free to move through the metal. In an insulator such as plastic, the electrons are held in place.",
+   "feedback": "In an insulator such as {ml}, the electrons are held in place: there are no free electrons, so charge can't flow. In a metal, some electrons are free to move.",
    "key_terms": [
-    "conductor",
+    "insulator",
     "electron"
    ],
    "not_with": [
@@ -19134,10 +19190,16 @@
    ],
    "variants": [
     {
-     "m": "Copper"
+     "m": "Plastic",
+     "ml": "plastic"
     },
     {
-     "m": "Aluminium"
+     "m": "Rubber",
+     "ml": "rubber"
+    },
+    {
+     "m": "Polythene",
+     "ml": "polythene"
     }
    ],
    "use": [
@@ -19246,14 +19308,14 @@
      "why": ""
     },
     {
-     "t": "Metal atoms have no electrons, so none can be moved.",
+     "t": "Metals have no free electrons, so none can be moved.",
      "ok": false,
-     "why": "Metal atoms do have electrons, and some are free to move. That is why charge flows away through the metal and her body."
+     "why": "Metals do have free electrons: that is why they conduct. Charge moved by rubbing flows away through the metal and her body."
     },
     {
-     "t": "Rubbing only charges an object that is already charged.",
+     "t": "The rubbing makes the rod too hot to hold a charge.",
      "ok": false,
-     "why": "Rubbing charges uncharged insulators. The metal rod loses its charge because charge flows through it and her body."
+     "why": "Rubbing warms the rod a little, but that doesn't stop it holding charge. The charge flows away through the metal and her body."
     },
     {
      "t": "Charge flows back into the cloth as soon as rubbing stops.",
@@ -19309,6 +19371,8 @@
     "magnesium",
     "chromium",
     "carbon graphite",
+    "carbon",
+    "carbon (graphite)",
     "salt water",
     "sea water",
     "seawater"
@@ -19346,7 +19410,9 @@
      "metal",
      "any metal",
      "Brass",
-     "graphite"
+     "graphite",
+     "carbon",
+     "carbon (graphite)"
     ],
     "wrong": [
      "plastic",
@@ -19440,6 +19506,9 @@
     ],
     [
      "tungsten"
+    ],
+    [
+     "carbon"
     ]
    ],
    "reject_words": [
@@ -19474,9 +19543,9 @@
      "why": ""
     },
     {
-     "t": "Stroke it firmly with a magnet.",
+     "t": "Hold it near a charged rod for a while.",
      "ok": false,
-     "why": "Magnets have nothing to do with static charge. Rubbing with a cloth moves electrons between the cloth and the rod."
+     "why": "Holding it near a charged rod doesn't leave it charged. Rubbing with a dry cloth moves electrons between the cloth and the rod."
     },
     {
      "t": "Connect it to a battery for a while.",
@@ -19486,7 +19555,7 @@
     {
      "t": "Rub it firmly against a brick wall.",
      "ok": false,
-     "why": "A wall is not a suitable material, and exams don't credit it. Rub the rod with a dry cloth, such as a woollen duster."
+     "why": "A rough wall scrapes the rod rather than rubbing it evenly, and damp brick can let charge flow away. Rub it with a dry cloth."
     }
    ],
    "feedback": "Charge an insulating rod by rubbing it with a dry cloth (for example a woollen or cotton duster). Friction moves electrons between the cloth and the rod.",
@@ -19534,9 +19603,9 @@
      "why": ""
     },
     {
-     "t": "A thin stream of water bends away from it.",
+     "t": "It attracts iron filings but not paper.",
      "ok": false,
-     "why": "A charged rod attracts a stream of water, whatever its charge. Saying it is repelled is a common exam mistake."
+     "why": "That would be magnetism. A rubbed rod isn't a magnet: when charged, it attracts small pieces of paper."
     },
     {
      "t": "It feels warm just after being rubbed.",
@@ -19727,22 +19796,22 @@
      "why": ""
     },
     {
-     "t": "{triv}",
+     "t": "The ruler used to read the distance",
      "ok": false,
-     "why": "That makes no difference to how far the ball moves, so it isn't a control variable that matters."
+     "why": "Any accurate ruler gives the same reading, so changing it wouldn't change how far the ball moves."
     },
     {
-     "t": "How far the ball moves",
+     "t": "The colour of the thread holding the ball",
      "ok": false,
-     "why": "That is what she measures (the dependent variable), so she can't keep it the same."
+     "why": "The colour of the thread has no effect on the force, so it wouldn't change how far the ball moves."
     },
     {
-     "t": "{ivt}",
+     "t": "The person who reads the ruler each time",
      "ok": false,
-     "why": "That is what she changes on purpose (the independent variable)."
+     "why": "A different person reading carefully gets the same result, so this wouldn't change how far the ball moves."
     }
    ],
-   "feedback": "A control variable that matters is one that would change the result if it changed, such as {key2}. Trivial things like using the same ruler don't count.",
+   "feedback": "A control variable that matters is one that would change the result if it changed, such as {key2}. Trivial things like using the same ruler or thread don't count.",
    "key_terms": [
     "control variable"
    ],
@@ -19750,16 +19819,17 @@
     {
      "iv": "the material of the rod",
      "key": "The distance from the rod to the ball",
-     "key2": "the distance from the rod to the ball",
-     "triv": "The colour of the ball and the rod",
-     "ivt": "The material of the rod"
+     "key2": "the distance from the rod to the ball"
     },
     {
      "iv": "the distance from the rod to the ball",
      "key": "The number of times the rod is rubbed",
-     "key2": "the number of times the rod is rubbed",
-     "triv": "The colour of the stand holding the ball",
-     "ivt": "The distance from the rod to the ball"
+     "key2": "the number of times the rod is rubbed"
+    },
+    {
+     "iv": "the type of cloth used",
+     "key": "The number of times the rod is rubbed",
+     "key2": "the number of times the rod is rubbed"
     }
    ],
    "use": [
@@ -20050,7 +20120,8 @@
     "mean"
    ],
    "not_with": [
-    "S70-13"
+    "S70-13",
+    "S70-63"
    ],
    "use": [
     "check",
@@ -20123,24 +20194,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "When she brought it near, the hanging rod swung away from it.",
+      "t": "The hanging rod swung away from it, as the rods had like charges.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "When she brought it near, the hanging rod stayed still.",
+      "t": "The hanging rod swung away from it, as the rods had unlike charges.",
       "ok": false,
-      "why": "Both rods are charged, so there is a force between them. They have like charges, so they repel."
+      "why": "Unlike charges attract, so the rods would pull together. Rods rubbed with the same cloth get like charges."
      },
      {
-      "t": "When she brought it near, the two rods stuck together.",
+      "t": "The hanging rod swung towards it, as the rods had like charges.",
       "ok": false,
-      "why": "Sticking together needs attraction. Two rods charged the same way have like charges, which repel."
+      "why": "Like charges repel, so the hanging rod swings away, not towards."
      },
      {
-      "t": "When she brought it near, the hanging rod lost its charge.",
+      "t": "The hanging rod swung towards it, as the rods had unlike charges.",
       "ok": false,
-      "why": "Bringing a rod near doesn't remove charge. The two rods have like charges, so the hanging rod swings away."
+      "why": "Both rods were rubbed with the same cloth, so they have like charges, not unlike charges. They repel."
      }
     ]
    },
@@ -20179,19 +20250,19 @@
       "why": ""
      },
      {
-      "t": "If the paper is pulled up to it, the rod is uncharged.",
+      "t": "If the paper is pulled up to it, the rod is negative.",
       "ok": false,
-      "why": "An uncharged rod can't pull the paper. Attracting the paper shows the rod is charged."
+      "why": "A rod of either charge pulls the paper up, so this shows only that the rod is charged, not which charge it has."
      },
      {
       "t": "If the paper is pushed away, the rod is positive.",
       "ok": false,
-      "why": "The paper is uncharged, so a charged rod of either sign pulls it up rather than pushing it away."
+      "why": "The paper is uncharged, so a rod of either charge pulls it up rather than pushing it away."
      },
      {
-      "t": "If the paper is pushed away, the rod is negative.",
+      "t": "If the paper is pushed away, the rod is uncharged.",
       "ok": false,
-      "why": "The paper is uncharged, so a charged rod of either sign pulls it up rather than pushing it away."
+      "why": "An uncharged rod exerts no force on the paper, so it couldn't push it away. A charged rod pulls the paper up."
      }
     ]
    },
@@ -20256,6 +20327,10 @@
    "carried": [
     2,
     3
+   ],
+   "not_with": [
+    "S70-13",
+    "S70-14"
    ],
    "source": "original",
    "route": "4PH1"
@@ -20919,7 +20994,9 @@
    ],
    "not_with": [
     "S70-20",
-    "S70-23"
+    "S70-23",
+    "S70-61",
+    "S70-64"
    ],
    "use": [
     "check",
@@ -20998,7 +21075,15 @@
     "loss",
     "lost electrons to the cloth",
     "it lost some",
-    "losing"
+    "losing",
+    "lost some",
+    "it lost them to the silk",
+    "lost negative charge",
+    "it lost negative charge",
+    "lost negative electrons",
+    "lost not gained",
+    "lost electrons not gained",
+    "it lost electrons not gained them"
    ],
    "reject": [
     "gained",
@@ -21011,7 +21096,8 @@
     "neither",
     "both",
     "gains",
-    "it gained electrons"
+    "it gained electrons",
+    "lost positive charge"
    ],
    "tests": {
     "right": [
@@ -21023,7 +21109,13 @@
      "it loses electrons",
      "lsot",
      "lost some electrons to the silk",
-     "losing electrons"
+     "losing electrons",
+     "it lost them to the silk",
+     "lost some",
+     "lost negative charge",
+     "It lost some of its electrons to the silk.",
+     "lost, not gained",
+     "it lost electrons, so it is positive"
     ],
     "wrong": [
      "gained",
@@ -21033,7 +21125,10 @@
      "neither",
      "both",
      "it gained electrons",
-     "it didn't lose them"
+     "it didn't lose them",
+     "it lost protons to the silk",
+     "lost positive charge",
+     "it gained some"
     ]
    },
    "feedback": "Electrons are negative. A positively charged object has lost electrons, so it has more protons than electrons.",
@@ -21052,7 +21147,8 @@
     "gain protons": "Protons can't move. The rod lost electrons.",
     "lost protons": "Protons can't move. The rod lost electrons.",
     "neither": "Its charge changed, so electrons moved: it lost them.",
-    "both": "Only electrons move, and the rod lost them."
+    "both": "Only electrons move, and the rod lost them.",
+    "lost positive charge": "Positive charge never moves. The rod lost electrons, which are negative."
    },
    "not_with": [
     "S70-20",
@@ -21063,33 +21159,32 @@
    ],
    "accept_if": [
     [
-     "lost",
-     "electron"
+     "lost"
     ],
     [
-     "lose",
-     "electron"
+     "lose"
     ],
     [
-     "loses",
-     "electron"
+     "loses"
     ],
     [
-     "loss",
-     "electron"
+     "loss"
     ],
     [
-     "losing",
-     "electron"
+     "losing"
     ]
    ],
    "reject_words": [
     "gain",
     "gained",
     "gains",
+    "gaining",
+    "proton",
+    "protons",
     "not",
     "didnt",
-    "neither"
+    "neither",
+    "both"
    ],
    "use": [
     "check",
@@ -21200,46 +21295,50 @@
    "spec": "P2.24",
    "type": "spot",
    "level": 1,
-   "stem": "Spot the error. A student explains why a balloon becomes negatively charged when it is rubbed on dry hair.",
+   "stem": "Spot the error. A student explains what happens when a balloon is rubbed on dry hair.",
    "lines": [
-    "Rubbing moves electrons from the balloon onto the hair.",
+    "Rubbing moves electrons from the hair onto the balloon.",
     "So the balloon has more electrons than protons.",
     "So the balloon is negatively charged.",
-    "The hair is left positively charged."
+    "The hair is left negatively charged."
    ],
-   "wrong": 0,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Rubbing moves electrons from the hair onto the balloon.",
+      "t": "The hair is left positively charged, as it lost electrons.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Rubbing moves protons from the hair onto the balloon.",
+      "t": "The hair is left positively charged, as it lost protons.",
       "ok": false,
-      "why": "Protons can't move, and gaining protons would make the balloon positive anyway."
+      "why": "Protons can't move: they are held in the nuclei. And losing protons would leave the hair negative, not positive."
      },
      {
-      "t": "Rubbing makes new electrons on the balloon.",
+      "t": "The hair is left negatively charged, as it lost electrons.",
       "ok": false,
-      "why": "Rubbing doesn't make charge. It moves electrons from the hair to the balloon."
+      "why": "Electrons are negative, so losing them leaves the hair with more protons than electrons: positive."
      },
      {
-      "t": "Rubbing makes new protons on the balloon.",
+      "t": "The hair is left negatively charged, as it lost protons.",
       "ok": false,
-      "why": "Rubbing doesn't make charge, and protons can't move. Electrons move from the hair to the balloon."
+      "why": "Protons can't move: they are held in the nuclei. The hair lost electrons, so it is positive."
      }
     ]
    },
-   "feedback": "To end up negative, the balloon must gain electrons. They come from the hair, which is left positive.",
+   "feedback": "The balloon gained electrons from the hair. The hair lost electrons, so it has more protons than electrons and is left positive.",
    "key_terms": [
     "electron",
     "friction"
    ],
    "use": [
     "practice"
+   ],
+   "not_with": [
+    "S70-27",
+    "S70-64"
    ],
    "source": "original",
    "route": "4PH1"
@@ -21267,17 +21366,17 @@
       "why": ""
      },
      {
-      "t": "So the rod is left with fewer protons than electrons.",
+      "t": "So the rod is left with none of its electrons.",
       "ok": false,
-      "why": "That would make the rod negative. It lost electrons, so it has fewer electrons than protons."
+      "why": "The rod lost some of its electrons, not all of them. It now has more protons than electrons."
      },
      {
-      "t": "So the rod gains protons from the silk.",
+      "t": "So the rod gains protons from the silk cloth.",
       "ok": false,
       "why": "Protons can't move. The rod is positive because it lost electrons."
      },
      {
-      "t": "So the rod gains electrons from the silk.",
+      "t": "So the rod gains electrons from the silk cloth.",
       "ok": false,
       "why": "Line 2 says the rod lost electrons to the silk. Gaining electrons would make it negative."
      }
@@ -21290,6 +21389,10 @@
    ],
    "use": [
     "practice"
+   ],
+   "not_with": [
+    "S70-27",
+    "S70-61"
    ],
    "source": "original",
    "route": "4PH1"
@@ -21550,8 +21653,8 @@
    "spec": "P2.25",
    "type": "typed",
    "level": 1,
-   "stem": "A positively charged rod is held near a negatively charged ball hanging on a thread. What kind of force acts between them?",
-   "answer_hint": "One or two words",
+   "stem": "A positively charged rod is held near a negatively charged ball hanging on a thread. Is the force between them an attraction or a repulsion?",
+   "answer_hint": "One word",
    "accept": [
     "attraction",
     "attract",
@@ -21585,7 +21688,12 @@
     "friction",
     "repulsive force",
     "magnetic force",
-    "they repel"
+    "they repel",
+    "electrostatic",
+    "electrostatic force",
+    "electric force",
+    "neither",
+    "both"
    ],
    "tests": {
     "right": [
@@ -21598,7 +21706,9 @@
      "force of attraction",
      "electrostatic attraction",
      "an attractive electrostatic force",
-     "they pull towards each other"
+     "they pull towards each other",
+     "an attraction",
+     "attraction, as unlike charges attract"
     ],
     "wrong": [
      "repulsion",
@@ -21609,7 +21719,10 @@
      "gravity",
      "repulsive force",
      "magnetic attraction",
-     "they repel each other"
+     "they repel each other",
+     "a repulsion",
+     "electrostatic",
+     "neither"
     ]
    },
    "feedback": "Unlike (opposite) charges attract. A positive rod and a negative ball pull towards each other.",
@@ -21629,7 +21742,12 @@
     "magnetic force": "This is an electrostatic force between charges, not a magnetic one.",
     "no force": "Both are charged, so there is a force: unlike charges attract.",
     "gravity": "The force here is between the charges: unlike charges attract.",
-    "friction": "Friction charged them, but the force between them is attraction."
+    "friction": "Friction charged them, but the force between them is attraction.",
+    "electrostatic": "Yes, it is electrostatic, but which: attraction or repulsion? Unlike charges attract.",
+    "electrostatic force": "Yes, it is electrostatic, but which: attraction or repulsion? Unlike charges attract.",
+    "electric force": "Yes, it is electric, but which: attraction or repulsion? Unlike charges attract.",
+    "neither": "Both are charged, so there is a force: unlike charges attract.",
+    "both": "Pick one: unlike charges attract."
    },
    "not_with": [
     "S71-01",
@@ -21695,7 +21813,7 @@
    "spec": "P2.25",
    "type": "mcq",
    "level": 1,
-   "stem": "Two balloons hang side by side on threads. Balloon X is {sx} charged and balloon Y is {sy} charged. What happens?",
+   "stem": "Two balloons, X and Y, hang side by side on threads. {desc} What happens?",
    "options": [
     {
      "t": "{right}",
@@ -21729,29 +21847,25 @@
    ],
    "variants": [
     {
-     "sx": "negatively",
-     "sy": "negatively",
+     "desc": "Both are negatively charged.",
      "right": "They swing apart.",
      "wrong": "They swing towards each other.",
      "ww": "Both are negative: like charges repel, so they push apart."
     },
     {
-     "sx": "positively",
-     "sy": "positively",
+     "desc": "Both are positively charged.",
      "right": "They swing apart.",
      "wrong": "They swing towards each other.",
      "ww": "Both are positive: like charges repel, so they push apart."
     },
     {
-     "sx": "negatively",
-     "sy": "positively",
+     "desc": "X is negatively charged and Y is positively charged.",
      "right": "They swing towards each other.",
      "wrong": "They swing apart.",
      "ww": "One is negative and one positive: unlike charges attract."
     },
     {
-     "sx": "positively",
-     "sy": "negatively",
+     "desc": "X is positively charged and Y is negatively charged.",
      "right": "They swing towards each other.",
      "wrong": "They swing apart.",
      "ww": "One is positive and one negative: unlike charges attract."
@@ -21904,55 +22018,57 @@
    "star": "S71",
    "spec": "P2.25",
    "type": "mcq",
-   "level": 2,
-   "stem": "A charged rod is held near a hanging charged ball, and the ball swings away. The rod is then moved {dir} the ball. What happens?",
+   "level": 3,
+   "stem": "Three small balls hang on threads. Ball X is {s} charged. Ball Y is pushed away by X. Ball Z is pulled towards Y. What charge could ball Z have?",
    "options": [
     {
-     "t": "{k}",
+     "t": "{o1} or no charge",
      "ok": true,
      "why": ""
     },
     {
-     "t": "{w1}",
+     "t": "{o1} only",
      "ok": false,
-     "why": "{y1}"
+     "why": "Z could also be uncharged: a charged object such as Y attracts uncharged objects too."
     },
     {
-     "t": "{w2}",
+     "t": "{same} or no charge",
      "ok": false,
-     "why": "{y2}"
+     "why": "Y was pushed away by X, so Y is {samel}. A {samel} Z would be pushed away by Y, not pulled towards it."
     },
     {
-     "t": "{w3}",
+     "t": "{same} only",
      "ok": false,
-     "why": "{y3}"
+     "why": "Y was pushed away by X, so Y is {samel}. A {samel} Z would be pushed away by Y, not pulled towards it."
     }
    ],
-   "feedback": "The force between charges gets weaker as they get further apart, and stronger as they get closer. A bigger force moves the ball further.",
+   "feedback": "Y was repelled by X, so Y has the same charge as X: {samel}. Z is attracted to Y, so Z is either {o1l} (unlike charges attract) or uncharged (a charged object attracts uncharged objects too).",
    "key_terms": [
-    "repel",
-    "electrostatic force"
+    "like charges",
+    "unlike charges",
+    "attract"
+   ],
+   "not_with": [
+    "S71-05",
+    "S71-06",
+    "S71-11",
+    "S71-12",
+    "S71-24"
    ],
    "variants": [
     {
-     "dir": "further from",
-     "k": "The force gets weaker, so the ball moves less.",
-     "w1": "The force gets stronger, so the ball moves more.",
-     "y1": "Moving the charges apart makes the force weaker, not stronger.",
-     "w2": "The force gets weaker, so the ball moves more.",
-     "y2": "A weaker force pushes the ball less far, not further.",
-     "w3": "The force gets stronger, so the ball moves less.",
-     "y3": "Moving the charges apart makes the force weaker, and a weaker force moves the ball less."
+     "s": "positively",
+     "o1": "Negative",
+     "o1l": "negative",
+     "same": "Positive",
+     "samel": "positive"
     },
     {
-     "dir": "closer to",
-     "k": "The force gets stronger, so the ball moves more.",
-     "w1": "The force gets weaker, so the ball moves less.",
-     "y1": "Moving the charges closer makes the force stronger, not weaker.",
-     "w2": "The force gets weaker, so the ball moves more.",
-     "y2": "Moving the charges closer makes the force stronger, and a weaker force couldn't move it more.",
-     "w3": "The force gets stronger, so the ball moves less.",
-     "y3": "A stronger force pushes the ball further, not less far."
+     "s": "negatively",
+     "o1": "Positive",
+     "o1l": "positive",
+     "same": "Negative",
+     "samel": "negative"
     }
    ],
    "use": [
@@ -22187,7 +22303,7 @@
      "why": "{y3}"
     }
    ],
-   "feedback": "Like charges repel and unlike charges attract. The force acts without touching, and it gets weaker as the charges move further apart.",
+   "feedback": "Like charges repel and unlike charges attract. The force acts without touching, and a charged object also attracts small uncharged objects.",
    "key_terms": [
     "like charges",
     "unlike charges"
@@ -22195,30 +22311,33 @@
    "not_with": [
     "S71-02",
     "S71-03",
-    "S71-07"
+    "S71-06",
+    "S71-07",
+    "S71-11",
+    "S71-24"
    ],
    "variants": [
     {
      "t1": "Two negatively charged objects repel each other.",
      "t2": "A positive and a negative charge attract each other.",
-     "t3": "The force gets weaker as the charges move apart.",
+     "t3": "A charged rod attracts small bits of uncharged paper.",
      "f1": "Two positively charged objects attract each other.",
      "y1": "Two positive charges are like charges, so they repel.",
      "f2": "Charges must touch to exert a force on each other.",
      "y2": "Charged objects exert forces on each other without touching.",
-     "f3": "The size of the force does not depend on the distance.",
-     "y3": "The force gets weaker as the charges move apart, and stronger as they get closer."
+     "f3": "Rubbing an object creates new charge on it.",
+     "y3": "Rubbing doesn't create charge: it moves electrons from one object to the other."
     },
     {
      "t1": "Two positive charges repel each other.",
      "t2": "Charged objects can push or pull without touching.",
-     "t3": "The force gets stronger as the charges get closer.",
+     "t3": "A charged balloon can stick to an uncharged wall.",
      "f1": "Two negative charges attract each other.",
      "y1": "Two negative charges are like charges, so they repel.",
      "f2": "Positive and negative charges repel each other.",
      "y2": "Positive and negative are unlike charges, so they attract.",
-     "f3": "The force is the same however far apart they are.",
-     "y3": "The force gets weaker as the charges move apart."
+     "f3": "Only metal objects can be charged by rubbing.",
+     "y3": "Insulators such as plastic are charged by rubbing. A metal held in the hand loses its charge through the person."
     }
    ],
    "use": [
@@ -22234,7 +22353,7 @@
    "spec": "P2.25",
    "type": "typed",
    "level": 1,
-   "stem": "Charged objects push or pull on each other without touching. What name is given to this kind of force?",
+   "stem": "Charged objects attract or repel each other. What name is given to the force between charges?",
    "answer_hint": "One or two words",
    "accept": [
     "electrostatic",
@@ -22250,8 +22369,6 @@
     "static electricity",
     "electric",
     "electrical",
-    "electromagnetic",
-    "electromagnetic force",
     "static electric force",
     "electrostatics",
     "electric field force",
@@ -22274,7 +22391,10 @@
     "upthrust",
     "non contact",
     "non contact force",
-    "reaction force"
+    "reaction force",
+    "electromagnetic",
+    "electromagnetic force",
+    "electromagnetism"
    ],
    "tests": {
     "right": [
@@ -22295,7 +22415,9 @@
      "contact force",
      "magnetic force",
      "tension",
-     "non-contact"
+     "non-contact",
+     "electromagnetic",
+     "electromagnetic force"
     ]
    },
    "feedback": "The force between charged objects is the electrostatic force. It is a non-contact force: like charges repel and unlike charges attract.",
@@ -22311,8 +22433,11 @@
     "gravitational force": "Gravity acts between masses. Between charges it is the electrostatic force.",
     "friction": "Friction can charge objects, but the force between charges is the electrostatic force.",
     "contact force": "These objects don't touch. The force between charges is the electrostatic force.",
-    "non contact": "True, it is non-contact, but name it: the electrostatic force.",
-    "non contact force": "True, it is non-contact, but name it: the electrostatic force.",
+    "non contact": "It is a non-contact force, but which one? Between charges it is the electrostatic force.",
+    "non contact force": "It is a non-contact force, but which one? Between charges it is the electrostatic force.",
+    "electromagnetic": "Say electrostatic: between charges at rest the force is electrostatic, not magnetic.",
+    "electromagnetic force": "Say electrostatic: between charges at rest the force is electrostatic, not magnetic.",
+    "electromagnetism": "Say electrostatic: between charges at rest the force is electrostatic, not magnetic.",
     "nuclear": "Between charged objects the force is the electrostatic force.",
     "strong force": "Between charged objects the force is the electrostatic force.",
     "tension": "Between charged objects the force is the electrostatic force.",
@@ -22336,6 +22461,7 @@
    "reject_words": [
     "magnetic",
     "magnetism",
+    "electromagnetic",
     "gravity",
     "gravitational",
     "not"
@@ -22543,46 +22669,52 @@
    "spec": "P2.25",
    "type": "spot",
    "level": 1,
-   "stem": "Spot the error. Two balloons are rubbed on the same jumper and hung side by side. A student explains what happens.",
+   "stem": "Spot the error. Two balloons are rubbed on the same woollen jumper and hung side by side. A student explains why they push apart.",
    "lines": [
-    "Both balloons are rubbed on the same jumper.",
-    "Both balloons gain electrons from the jumper.",
+    "Each balloon is rubbed on the woollen jumper.",
+    "Both balloons gain protons from the jumper.",
     "So both balloons become negatively charged.",
-    "Unlike charges repel, so the balloons push apart."
+    "Like charges repel, so the balloons push apart."
    ],
-   "wrong": 3,
+   "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Like charges repel, so the balloons push apart.",
+      "t": "Both balloons gain electrons from the jumper.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Like charges attract, so the balloons pull together.",
+      "t": "Both balloons lose electrons to the jumper.",
       "ok": false,
-      "why": "Like charges repel, they don't attract."
+      "why": "Losing electrons would leave the balloons positive, but they are negative. They gained electrons."
      },
      {
-      "t": "Unlike charges attract, so the balloons pull together.",
+      "t": "Both balloons lose protons to the jumper.",
       "ok": false,
-      "why": "Both balloons are negative, so their charges are like, not unlike, and like charges repel."
+      "why": "Protons can't move: they are held in the nuclei. Only electrons move."
      },
      {
-      "t": "Unlike poles repel, so the balloons push apart.",
+      "t": "Both balloons gain new electrons made by rubbing.",
       "ok": false,
-      "why": "Charges aren't poles: poles belong to magnets. Both balloons are negative, and like charges repel."
+      "why": "Rubbing doesn't make electrons. It moves electrons that are already there, from the jumper to the balloons."
      }
     ]
    },
-   "feedback": "Both balloons are negative, so they have like charges. Like charges repel, so they push apart.",
+   "feedback": "Only electrons move when things are rubbed. Each balloon gains electrons from the jumper, so both are negative. Like charges repel, so they push apart.",
    "key_terms": [
-    "like charges",
-    "repel"
+    "electron",
+    "like charges"
    ],
    "use": [
     "practice"
+   ],
+   "not_with": [
+    "S71-01",
+    "S71-02",
+    "S71-04",
+    "S71-14"
    ],
    "source": "original",
    "route": "4PH1"
@@ -22989,32 +23121,40 @@
      "why": "{y3}"
     }
    ],
-   "feedback": "Static effects (charging by rubbing, shocks, sparks, earthing) all come from electrons moving onto or off objects. Magnets, gravity and light are something else.",
+   "feedback": "Charging by rubbing, shocks, sparks and earthing all happen because electrons move onto or off objects. The force between objects that are already charged acts across the gap: no electrons move between them.",
    "key_terms": [
     "electron"
    ],
+   "not_with": [
+    "S71-02",
+    "S71-04",
+    "S71-18",
+    "S71-20",
+    "S71-21",
+    "S71-30"
+   ],
    "variants": [
     {
-     "t1": "A balloon becomes charged when rubbed on hair.",
+     "t1": "A plastic ruler becomes charged when rubbed on a jumper.",
      "t2": "Someone gets a shock touching a door handle after walking on a carpet.",
      "t3": "A charged metal sphere loses its charge when touched by an earthed wire.",
-     "f1": "A magnet attracts an iron nail.",
-     "y1": "That is magnetism, not static charge.",
-     "f2": "A dropped ball falls to the ground.",
-     "y2": "That is gravity, not static charge.",
-     "f3": "A pencil looks bent in a glass of water.",
-     "y3": "That is refraction of light, not static charge."
+     "f1": "Two negatively charged balloons push each other apart.",
+     "y1": "That is the force between like charges. It acts across the gap: no electrons move from one balloon to the other.",
+     "f2": "A charged balloon stays charged for hours in dry air.",
+     "y2": "Staying charged means no electrons are moving onto or off the balloon.",
+     "f3": "A charged ink drop curves as it passes between charged plates.",
+     "y3": "The plates attract or repel the drop across the gap. No electrons move between the drop and the plates."
     },
     {
-     "t1": "Clothes cling together after a tumble dryer.",
+     "t1": "Clothes become charged as they rub together in a tumble dryer.",
      "t2": "A spark jumps from a charged dome to an earthed sphere.",
-     "t3": "A plastic comb picks up bits of paper after combing hair.",
-     "f1": "A compass needle points north.",
-     "y1": "That is magnetism, not static charge.",
-     "f2": "An apple hangs down on a spring balance.",
-     "y2": "That is gravity, not static charge.",
-     "f3": "A rainbow forms when sunlight passes through rain.",
-     "y3": "That is light being refracted, not static charge."
+     "t3": "A plastic comb becomes charged when it is pulled through dry hair.",
+     "f1": "A positively charged rod repels a positively charged ball.",
+     "y1": "That is the force between like charges. It acts across the gap: no electrons move between the rod and the ball.",
+     "f2": "A rubbed polythene rod keeps its charge on a dry day.",
+     "y2": "Keeping its charge means no electrons are moving onto or off the rod.",
+     "f3": "A charged dust particle moves towards a charged plate.",
+     "y3": "The plate pulls the particle across the gap. No electrons move between them while it moves."
     }
    ],
    "use": [
@@ -23042,24 +23182,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So the shirt becomes negatively charged.",
+      "t": "So the shirt gains electrons and becomes negative.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So the sock becomes negatively charged.",
+      "t": "So the shirt gains electrons and becomes positive.",
       "ok": false,
-      "why": "The sock lost electrons, so it becomes positive. The shirt gained them, so it is negative."
+      "why": "Electrons are negative, so gaining them makes the shirt negative, not positive."
      },
      {
-      "t": "So the shirt and the sock both become negative.",
+      "t": "So the shirt gains protons and becomes positive.",
       "ok": false,
-      "why": "Only one of them gained electrons. The other lost them, so they have opposite charges."
+      "why": "Protons can't move: they are held in the nuclei. The shirt gained electrons, so it is negative."
      },
      {
-      "t": "So the shirt and the sock both become positive.",
+      "t": "So the shirt loses protons and becomes negative.",
       "ok": false,
-      "why": "Only one of them lost electrons. The shirt gained them, so it is negative."
+      "why": "Protons can't move: they are held in the nuclei. The shirt is negative because it gained electrons from the sock."
      }
     ]
    },
@@ -23208,19 +23348,19 @@
      "why": ""
     },
     {
-     "t": "A sudden flow of protons through the air",
+     "t": "Protons jumping suddenly across the gap",
      "ok": false,
      "why": "Protons can't move: they are held in the nuclei. A spark is electrons flowing."
     },
     {
-     "t": "A burst of heat made by friction in the air",
+     "t": "New charge made by the air rubbing past it",
      "ok": false,
-     "why": "Friction charged the objects earlier, but the spark itself is electrons flowing through the air."
+     "why": "Rubbing never makes new charge, it only moves electrons. The spark is electrons flowing suddenly through the air."
     },
     {
-     "t": "A burst of magnetism made by friction in the air",
+     "t": "A burst of heat from friction in the air",
      "ok": false,
-     "why": "This has nothing to do with magnetism. The spark is electrons flowing through the air."
+     "why": "Friction charged the objects earlier, but it doesn't make the spark. The spark is electrons flowing through the air."
     }
    ],
    "feedback": "When enough charge builds up, electrons flow suddenly through the air between the charged object and the other object. That flow is the spark.",
@@ -23322,19 +23462,19 @@
       "why": ""
      },
      {
-      "t": "Friction moves neutrons between the driver and the seat.",
+      "t": "Friction moves positive charge between the driver and the seat.",
       "ok": false,
-      "why": "Neutrons have no charge and stay in the nuclei. Electrons move."
+      "why": "Positive charge never moves when things are rubbed. Electrons move between the driver and the seat."
      },
      {
-      "t": "Friction makes new electrons on the seat.",
+      "t": "Friction makes new electrons on the driver and the seat.",
       "ok": false,
-      "why": "Friction doesn't make charge. It moves electrons between the driver and the seat."
+      "why": "Friction doesn't make charge. It moves electrons that are already there between the driver and the seat."
      },
      {
-      "t": "Friction makes new neutrons on the seat.",
+      "t": "Friction makes new positive charge on the driver and the seat.",
       "ok": false,
-      "why": "Friction doesn't make particles, and neutrons have no charge. Electrons move between the driver and the seat."
+      "why": "Friction doesn't make charge, and positive charge never moves. Electrons move between the driver and the seat."
      }
     ]
    },
@@ -23415,12 +23555,12 @@
     {
      "t": "Charge builds up and could give a worker an electric shock.",
      "ok": false,
-     "why": "Exams treat a shock as the wrong answer here. The main danger is a spark igniting the fuel vapour, causing a fire or explosion."
+     "why": "A small shock is possible, but the far bigger danger is a spark igniting the fuel vapour, causing a fire or explosion."
     },
     {
      "t": "Charge builds up and could damage the electronic equipment.",
      "ok": false,
-     "why": "Exams don't credit damage to electronics here. The main danger is a spark igniting the fuel vapour."
+     "why": "The charge builds up on the outside of the vehicle and the hose, away from the electronics. The danger is a spark igniting the fuel vapour."
     },
     {
      "t": "Friction heats the hose until it is hot enough to start a fire.",
@@ -23435,7 +23575,8 @@
    ],
    "not_with": [
     "S72-10",
-    "S72-11"
+    "S72-11",
+    "S72-61"
    ],
    "variants": [
     {
@@ -23746,9 +23887,9 @@
      "why": ""
     },
     {
-     "t": "Using a fuel hose made of an insulator",
+     "t": "Wearing rubber gloves to hold the nozzle",
      "ok": false,
-     "why": "An insulating hose lets charge build up, because it can't flow away."
+     "why": "Insulating the worker doesn't stop charge building up on the aircraft and the fuel. The charge needs a path to earth."
     },
     {
      "t": "Pumping the fuel through faster",
@@ -23900,24 +24041,24 @@
    "stem": "{ctx} How does this protect it from lightning?",
    "options": [
     {
-     "t": "Charge flows safely through the strip to the ground.",
+     "t": "Charge flows through the strip down into the ground.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The strip stores the charge so it can't reach the ground.",
+     "t": "The strip stores the charge until the storm passes.",
      "ok": false,
-     "why": "The strip is a conductor connected to the ground: it carries the charge away, not stores it."
+     "why": "The strip is a conductor connected to the ground: it carries the charge away, it doesn't store it."
     },
     {
-     "t": "The strip insulates it, so no charge can get in.",
+     "t": "The strip insulates it, so the charge can't get in.",
      "ok": false,
      "why": "Copper is a conductor, not an insulator. It gives the charge an easy path to the ground."
     },
     {
-     "t": "The strip repels lightning, so it strikes somewhere else.",
+     "t": "The strip repels lightning, so it strikes elsewhere.",
      "ok": false,
-     "why": "The strip doesn't push lightning away. It carries the charge safely to the ground."
+     "why": "The strip doesn't push lightning away. It carries the charge down into the ground."
     }
    ],
    "feedback": "A thick copper strip connected to the ground gives charge an easy, low-resistance path to earth, so it doesn't pass through the building or structure.",
@@ -23962,7 +24103,7 @@
       {
        "t": "The pilot gets an electric shock",
        "ok": false,
-       "why": "Exams treat a shock as the wrong answer here. The danger is a spark igniting the fuel vapour."
+       "why": "A small shock is possible, but the far bigger danger is a spark igniting the fuel vapour, causing a fire or explosion."
       },
       {
        "t": "Friction makes the fuel boil",
@@ -24002,7 +24143,8 @@
     "S72-03",
     "S72-04",
     "S72-05",
-    "S72-11"
+    "S72-11",
+    "S72-61"
    ],
    "use": [
     "check",
@@ -24151,9 +24293,9 @@
      "why": ""
     },
     {
-     "t": "Charge only builds up after all the fuel is in.",
+     "t": "The wire takes several minutes to start working.",
      "ok": false,
-     "why": "Charge builds up while the fuel is flowing and rubbing on the hose, from the very start."
+     "why": "A metal wire conducts as soon as it is connected. It goes on first because charge builds up from the moment fuel flows."
     },
     {
      "t": "The wire stops conducting once fuel vapour is near.",
@@ -24172,7 +24314,8 @@
     "friction"
    ],
    "not_with": [
-    "S72-03"
+    "S72-03",
+    "S72-61"
    ],
    "use": [
     "check",
@@ -24266,7 +24409,7 @@
      {
       "t": "The charge could damage the aircraft's electronics.",
       "ok": false,
-      "why": "Exams don't credit this. The danger is a spark igniting the fuel vapour."
+      "why": "The charge builds up on the outside of the aircraft and the hose, away from the electronics. The danger is a spark igniting the fuel vapour."
      },
      {
       "t": "The charge could make the fuel flow back out.",
@@ -24282,6 +24425,13 @@
    ],
    "use": [
     "practice"
+   ],
+   "not_with": [
+    "S72-01",
+    "S72-03",
+    "S72-04",
+    "S72-10",
+    "S72-11"
    ],
    "source": "original",
    "route": "4PH1"
@@ -24372,7 +24522,7 @@
      "why": "The light removes the charge there, so toner will not stick to those parts."
     }
    ],
-   "feedback": "Light from the white parts of the page removes the charge from the drum there. Only the dark parts' image stays charged, so toner sticks only there.",
+   "feedback": "Light from the white parts of the page removes the charge from the drum there. The parts of the drum that match the dark parts of the page stay charged, so toner sticks only there.",
    "key_terms": [
     "photocopier"
    ],
@@ -24411,19 +24561,19 @@
       "why": ""
      },
      {
-      "t": "Those parts of the drum lose their toner.",
+      "t": "Those parts of the drum gain the opposite charge.",
+      "ok": false,
+      "why": "Light doesn't reverse the charge: it removes it, so those parts end up uncharged."
+     },
+     {
+      "t": "Those parts of the drum keep their charge.",
+      "ok": false,
+      "why": "If they kept their charge, toner would stick there and the white parts would print dark. Light removes the charge."
+     },
+     {
+      "t": "Those parts of the drum keep their toner.",
       "ok": false,
       "why": "There is no toner on the drum yet. The light removes the charge, so toner won't stick there later."
-     },
-     {
-      "t": "Those parts of the drum gain a negative charge.",
-      "ok": false,
-      "why": "Negative parts would repel negative toner, but the light simply removes the charge."
-     },
-     {
-      "t": "Those parts of the drum gain their toner.",
-      "ok": false,
-      "why": "The light removes the charge, so toner will not stick to those parts."
      }
     ]
    },
@@ -24434,7 +24584,8 @@
    ],
    "not_with": [
     "S72-20",
-    "S72-21"
+    "S72-21",
+    "S72-62"
    ],
    "use": [
     "check",
@@ -24672,7 +24823,7 @@
    "stem": "In an inkjet printer, charged ink drops are deflected as they pass between charged plates. Which changes would make a drop be deflected more? Choose all that apply.",
    "options": [
     {
-     "t": "Giving the drop a bigger charge",
+     "t": "Putting more charge on each drop",
      "ok": true,
      "why": ""
     },
@@ -24697,9 +24848,9 @@
      "why": "A faster drop spends less time between the plates, so it is deflected less."
     },
     {
-     "t": "Making each drop bigger, with more mass",
+     "t": "Earthing both of the plates",
      "ok": false,
-     "why": "The same force gives a bigger mass a smaller acceleration, so it is deflected less."
+     "why": "Earthed plates are uncharged, so they don't deflect the drop at all."
     }
    ],
    "feedback": "A bigger charge on the drop or a bigger voltage on the plates gives a bigger force. A smaller mass is accelerated more by the same force. Both give more deflection.",
@@ -24902,7 +25053,7 @@
    "spec": "P2.28",
    "type": "twotier",
    "level": 3,
-   "stem": "In electrostatic spray painting, the charged paint drops land on a metal panel. The panel is connected to earth while it is sprayed.",
+   "stem": "In electrostatic spray painting, the charged paint drops land on a metal panel. Instead of being given the opposite charge, the panel is connected to earth while it is sprayed.",
    "tier1": {
     "q": "What does the earth connection do?",
     "options": [
@@ -24935,7 +25086,7 @@
      {
       "t": "It is mainly there to stop the painter getting an electric shock.",
       "ok": false,
-      "why": "Exams don't treat earthing here as a safety measure. It stops the panel charging up and repelling the paint.",
+      "why": "Earthing does help safety, but here its job is to stop the panel charging up like the paint and repelling it.",
       "sup": "Lets charge flow away, so the panel stays neutral"
      },
      {
@@ -25072,6 +25223,11 @@
      "why": ""
     },
     {
+     "t": "{k3}",
+     "ok": true,
+     "why": ""
+    },
+    {
      "t": "{w1}",
      "ok": false,
      "why": "{y1}"
@@ -25092,31 +25248,35 @@
      "why": "{y4}"
     }
    ],
-   "feedback": "Photocopiers and inkjet printers both use static charge: charged toner sticks to charged parts of a drum, and charged ink drops are steered by charged plates.",
+   "feedback": "These all use static charge. In a photocopier, charged toner sticks to charged parts of a drum. In an inkjet printer, charged ink drops are steered by charged plates. {k3how}",
    "key_terms": [
     "photocopier",
     "inkjet printer"
    ],
    "variants": [
     {
-     "w1": "A loudspeaker",
-     "y1": "A loudspeaker uses a magnet and a current, not static charge.",
-     "w2": "An electric kettle",
-     "y2": "A kettle uses the heating effect of a current, not static charge.",
-     "w3": "A compass",
-     "y3": "A compass uses magnetism, not static charge.",
+     "k3": "A car-body paint sprayer",
+     "k3how": "In a car-body paint sprayer, charged paint drops are attracted to the car body.",
+     "w1": "A phone charger",
+     "y1": "A phone charger drives a current through the battery. It doesn't use static charge.",
+     "w2": "A loudspeaker",
+     "y2": "A loudspeaker uses a magnet and a current, not static charge.",
+     "w3": "An electric kettle",
+     "y3": "A kettle uses the heating effect of a current, not static charge.",
      "w4": "A microwave oven",
      "y4": "A microwave oven heats food with microwaves, not static charge."
     },
     {
-     "w1": "A hair dryer",
-     "y1": "A hair dryer uses the heating effect of a current and a motor, not static charge.",
+     "k3": "A bicycle-frame paint sprayer",
+     "k3how": "In a bicycle-frame paint sprayer, charged paint drops are attracted to the frame.",
+     "w1": "A rechargeable battery",
+     "y1": "A battery stores energy in chemicals and gives a current. It doesn't use static charge.",
      "w2": "An electric motor",
      "y2": "A motor uses the force on a current in a magnetic field, not static charge.",
      "w3": "A transformer",
      "y3": "A transformer uses electromagnetic induction, not static charge.",
-     "w4": "A torch",
-     "y4": "A torch uses a current from a battery to light a lamp, not static charge."
+     "w4": "A hair dryer",
+     "y4": "A hair dryer uses the heating effect of a current and a motor, not static charge."
     }
    ],
    "use": [
@@ -25203,24 +25363,24 @@
    "stem": "A crop sprayer gives every pesticide drop the same charge. The drops coat the undersides of the leaves as well as the tops. Why?",
    "options": [
     {
-     "t": "The drops are attracted to the plants, so they curve round onto hidden surfaces.",
+     "t": "The drops are attracted to the plants, so they curve round onto the undersides.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The drops bounce off the tops of the leaves and land underneath.",
+     "t": "The drops repel each other, so some of them are pushed round onto the undersides.",
      "ok": false,
-     "why": "Drops don't bounce up under leaves. The charged drops are attracted to the plants and curve round onto them."
+     "why": "Repulsion spreads the drops out, but it doesn't steer them onto the plants. Attraction to the plants pulls them round underneath."
     },
     {
-     "t": "The drops attract each other, so they clump into heavy drops that roll underneath.",
+     "t": "The drops attract each other, so they join up and drip down onto the undersides.",
      "ok": false,
-     "why": "Drops with the same charge repel each other; they don't clump."
+     "why": "Drops with the same charge repel each other, so they don't join up. And dripping drops fall onto the tops of leaves, not the undersides."
     },
     {
-     "t": "The drops lose their charge in the air, so gravity alone carries them underneath.",
+     "t": "The drops lose their charge in the air, so they drift round onto the undersides.",
      "ok": false,
-     "why": "Gravity pulls drops down onto the tops of leaves, not up onto the undersides. Attraction to the plant does that."
+     "why": "Uncharged drops just fall onto the tops of the leaves. It is their charge that pulls them round onto the undersides."
     }
    ],
    "feedback": "The charged drops are attracted to the plants, so they are pulled round onto every surface, including the undersides of leaves. Less pesticide is wasted.",
@@ -25246,42 +25406,46 @@
    "stem": "Spot the error. A student explains how an inkjet printer places its ink.",
    "lines": [
     "Each ink drop is given a negative charge.",
-    "It then passes between two uncharged plates.",
-    "The drop is pulled towards the positive plate.",
+    "It then passes between two plates, one positive and one negative.",
+    "The drop is pulled towards the negative plate.",
     "So it lands in the right place on the paper."
    ],
-   "wrong": 1,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "It then passes between two charged plates.",
+      "t": "The drop is pulled towards the positive plate, as unlike charges attract.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "It then passes between two strong magnets.",
+      "t": "The drop is pulled towards the positive plate, as like charges attract.",
       "ok": false,
-      "why": "The drops are steered by charged plates, not magnets."
+      "why": "The drop is negative and the plate positive: those are unlike charges. And like charges repel, they never attract."
      },
      {
-      "t": "It then passes between two hot plates.",
+      "t": "The drop is pulled towards the negative plate, as like charges attract.",
       "ok": false,
-      "why": "Heat doesn't steer the drops. Charged plates do."
+      "why": "Like charges repel. The negative plate pushes the negative drop away."
      },
      {
-      "t": "It then passes between two earthed plates.",
+      "t": "The drop is pulled towards the negative plate, as unlike charges attract.",
       "ok": false,
-      "why": "Earthed plates would be uncharged, so there would be no positive plate to pull the drop."
+      "why": "The drop and the negative plate both have negative charge: like charges, which repel."
      }
     ]
    },
-   "feedback": "The plates must be charged: the charged drop is attracted to one and repelled by the other, which steers it to the right place.",
+   "feedback": "The negative drop is attracted to the positive plate (unlike charges attract) and repelled by the negative plate (like charges repel), so it is steered towards the positive plate.",
    "key_terms": [
-    "inkjet printer"
+    "inkjet printer",
+    "unlike charges"
    ],
    "not_with": [
-    "S72-26"
+    "S72-26",
+    "S72-27",
+    "S72-28",
+    "S72-63"
    ],
    "use": [
     "check",
@@ -25313,19 +25477,19 @@
       "why": ""
      },
      {
-      "t": "The spray gun gives every paint drop zero charge.",
+      "t": "The spray gun gives every paint drop the opposite charge to the last.",
       "ok": false,
-      "why": "Uncharged drops wouldn't repel each other or be attracted to the car."
+      "why": "Neighbouring drops with opposite charges would attract and clump together. They need the same charge to repel."
      },
      {
-      "t": "The spray gun gives every paint drop a tiny magnet.",
+      "t": "The spray gun charges the paint to match the car body.",
       "ok": false,
-      "why": "Static painting uses charge, not magnetism. Every drop gets the same charge."
+      "why": "Line 3 is right: the car body has the opposite charge to the paint. Paint charged like the car would be repelled by it."
      },
      {
-      "t": "The spray gun heats every paint drop.",
+      "t": "The spray gun makes sure every paint drop is uncharged.",
       "ok": false,
-      "why": "Heating doesn't make the drops spread out or stick to the car. Every drop needs the same charge."
+      "why": "Uncharged drops wouldn't repel each other and spread out, or be pulled onto the car."
      }
     ]
    },
@@ -25378,9 +25542,9 @@
       "why": "Those parts have no charge left, so they don't push or pull the toner."
      },
      {
-      "t": "Toner is pushed off the parts of the drum that light has hit.",
+      "t": "Toner is attracted to the parts of the drum that light has charged.",
       "ok": false,
-      "why": "Those parts have no charge left, so they don't push the toner. Toner sticks to the parts still charged."
+      "why": "Light doesn't charge the drum: it removes the charge where it falls. Toner sticks to the parts still charged."
      }
     ]
    },
@@ -25392,6 +25556,11 @@
    "use": [
     "practice"
    ],
+   "not_with": [
+    "S72-20",
+    "S72-21",
+    "S72-23"
+   ],
    "source": "original",
    "route": "4PH1"
   },
@@ -25401,45 +25570,50 @@
    "spec": "P2.28",
    "type": "spot",
    "level": 1,
-   "stem": "Spot the error. A student explains how an inkjet printer works.",
+   "stem": "Spot the error. A student explains how an inkjet printer steers its ink.",
    "lines": [
-    "Each ink drop leaves the nozzle uncharged.",
-    "The drops pass between two charged plates.",
-    "The force from the plates moves each drop up or down.",
-    "So the drops land in the right places on the paper."
+    "Each ink drop is given a charge as it leaves the nozzle.",
+    "The drops pass between two plates with opposite charges.",
+    "The plates exert a magnetic force on each drop.",
+    "Changing the charge changes where each drop lands."
    ],
-   "wrong": 0,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Each ink drop is given a charge as it leaves the nozzle.",
+      "t": "The plates exert an electrostatic force on each drop.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Each ink drop is magnetised as it leaves the nozzle.",
+      "t": "The plates exert an electrostatic force only on drops that touch them.",
       "ok": false,
-      "why": "The drops are steered by charged plates, so they need a charge, not magnetism."
+      "why": "The electrostatic force acts without touching. The drops are steered as they pass between the plates."
      },
      {
-      "t": "Each ink drop is heated as it leaves the nozzle.",
+      "t": "The plates exert a magnetic force only on drops that touch them.",
       "ok": false,
-      "why": "Heat doesn't let the plates steer the drops. Each drop must be charged."
+      "why": "Charged plates and charged drops exert electrostatic forces, not magnetic ones, and these act without touching."
      },
      {
-      "t": "Each ink drop is earthed as it leaves the nozzle.",
+      "t": "The plates exert a frictional force on each drop.",
       "ok": false,
-      "why": "Earthing would leave the drop uncharged, so the plates couldn't steer it."
+      "why": "The drops don't rub on the plates. The charged plates attract or repel the charged drops: an electrostatic force."
      }
     ]
    },
-   "feedback": "Each ink drop must be given a charge, so that the charged plates can attract or repel it and steer it.",
+   "feedback": "The charged plates attract or repel each charged drop without touching it: an electrostatic force, not a magnetic one. This steers each drop to the right place.",
    "key_terms": [
-    "inkjet printer"
+    "inkjet printer",
+    "electrostatic force"
    ],
    "use": [
     "practice"
+   ],
+   "not_with": [
+    "S72-26",
+    "S72-45"
    ],
    "source": "original",
    "route": "4PH1"
@@ -25467,19 +25641,19 @@
       "why": ""
      },
      {
-      "t": "The bicycle frame is covered in plastic.",
+      "t": "The bicycle frame is given a mix of charges.",
       "ok": false,
-      "why": "An insulating cover would stop the frame being charged or earthed. The frame needs the opposite charge."
+      "why": "Parts with a negative charge would repel the negative paint. The whole frame needs the opposite charge: positive."
      },
      {
-      "t": "The paint drops are given a positive charge too.",
+      "t": "The bicycle frame is given a weaker negative charge.",
       "ok": false,
-      "why": "Line 1 is right: the drops are negative. The frame needs the opposite charge."
+      "why": "A negative frame repels negative paint, however weak its charge. The frame needs the opposite charge: positive."
      },
      {
-      "t": "The paint drops are given no charge at all.",
+      "t": "The bicycle frame is insulated from the ground.",
       "ok": false,
-      "why": "Line 1 is right: the drops are negative. The frame needs the opposite charge."
+      "why": "An insulated frame would soon charge up negative from the paint landing on it, then repel it. It needs a positive charge."
      }
     ]
    },
@@ -25490,6 +25664,11 @@
    ],
    "use": [
     "practice"
+   ],
+   "not_with": [
+    "S72-32",
+    "S72-33",
+    "S72-37"
    ],
    "source": "original",
    "route": "4PH1"

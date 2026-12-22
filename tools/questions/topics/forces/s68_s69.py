@@ -74,11 +74,11 @@ for b, thing, val in [(0, "apple", 1.5), (0, "skydiver", 720), (0, "cat", 45), (
                       (2, "tennis ball", 58), (2, "pencil", 9), (2, "coin", 12), (2, "golf ball", 46), (2, "orange", 180)]:
     d = {"_b": b, "thing": thing}
     if b == 0:
-        d.update(desc="The Earth pulls a falling %s downwards with a gravitational force (its weight) of %s N." % (thing, _nf(val)), W=val, answer=_r(val))
+        d.update(desc="The Earth pulls a falling %s downwards with a gravitational force (the %s's weight) of %s N." % (thing, thing, _nf(val)), W=val, answer=_r(val))
     elif b == 1:
-        d.update(desc="A %s of mass %s kg is falling towards the ground. g = 10 N/kg." % (thing, _nf(val)), m=val, answer=_r(val * 10))
+        d.update(desc="%s %s of mass %s kg is falling towards the ground. g = 10 N/kg." % ("An" if thing[0] in "aeiou" else "A", thing, _nf(val)), m=val, answer=_r(val * 10))
     else:
-        d.update(desc="A %s of mass %s g is falling towards the ground. g = 10 N/kg." % (thing, _nf(val)), mg=val, answer=_r(val / 1000 * 10))
+        d.update(desc="%s %s of mass %s g is falling towards the ground. g = 10 N/kg." % ("An" if thing[0] in "aeiou" else "A", thing, _nf(val)), mg=val, answer=_r(val / 1000 * 10))
     v.append(d)
 numeric("S68-03", "P1.29", 1, "{desc} What is the size of the gravitational force that the {thing} exerts on the Earth?", "N", v,
         "The Earth pulls the object down with its weight. By Newton's third law the object pulls the Earth up with a gravitational force of the same size.",
@@ -151,7 +151,7 @@ twotier("S68-08", "P1.29", 2,
          o("Less than 120 N", why="The two forces in a third-law pair are always equal in size."),
          o("More than 120 N", why="The two forces in a third-law pair are always equal in size, whatever the masses.")],
         "Why?",
-        [o("The wall and the student push on each other with equal and opposite forces.", True, sup="120 N"),
+        [o("The wall pushes back on her at the same time, with an equal force.", True, sup="120 N"),
          o("The wall does not move, so it cannot push on anything.", why="Bodies at rest still exert forces. The wall pushes back on the student all the time she leans on it.", sup="0 N"),
          o("A wall can only push back once the student starts to move.", why="The force from the wall acts at the same time as her push, whether or not anything moves.", sup="0 N"),
          o("The wall is much heavier than the student, so it pushes back harder.", why="Mass doesn't change the size of a third-law pair. The two forces are always equal.", sup="More than 120 N")],
@@ -165,7 +165,7 @@ twotier("S68-09", "P1.29", 3,
          o("The force on the fly is larger", why="The forces are a third-law pair, so they are equal in size. The fly is squashed because its mass is tiny, not because the force on it is bigger."),
          o("The force on the lorry is larger", why="The forces are a third-law pair, so they are equal in size.")],
         "Why?",
-        [o("They are a Newton's third-law pair.", True, sup="The forces are equal in size"),
+        [o("They are a third-law pair, so they are equal in size.", True, sup="The forces are equal in size"),
          o("The lorry has more mass, so it pushes harder.", why="Mass doesn't change the size of a third-law pair. The same force has very different effects on bodies of very different mass.", sup="The force on the fly is larger"),
          o("The fly is squashed, so the larger force acts on it.", why="Damage depends on how strong the body is and on its tiny mass, not on a larger force.", sup="The force on the fly is larger"),
          o("The fly slows the lorry, so the fly pushes harder.", why="The two forces are equal. The fly hardly changes the lorry's motion because the lorry's mass is so large.", sup="The force on the lorry is larger")],
@@ -195,7 +195,7 @@ for desc, ag, th, d1, d2 in [
         ("A canoeist pushes the water backwards with her paddle.", "canoeist", "water", "backwards", "forwards"),
         ("A jet engine pushes air backwards out of its exhaust.", "aircraft", "air", "backwards", "forwards")]:
     v.append({"desc": desc, "ag": ag, "th": th, "d1": d1, "d2": d2})
-mcq("S68-11", "P1.29", 2, "{desc} Which force makes the {ag} move {d2}?",
+mcq("S68-11", "P1.29", 2, "{desc} Which force makes the {ag} move?",
     [o("The {th} pushes the {ag} {d2}.", True),
      o("The {ag} pushes the {th} {d2}.", why="A force on the {th} can't move the {ag}. And the {ag} pushes the {th} {d1}, not {d2}."),
      o("The {th} pushes the {ag} {d1}.", why="The {th}'s force on the {ag} acts opposite to the {ag}'s push, so it acts {d2}, not {d1}."),
@@ -206,11 +206,14 @@ mcq("S68-11", "P1.29", 2, "{desc} Which force makes the {ag} move {d2}?",
 typed("S68-12", "P1.29", 1,
       "The spinning blades of a hovering helicopter push air downwards. In which direction does the air push on the blades?", "One word or a short phrase",
       ["up", "upwards", "upward", "vertically upwards", "vertically up", "straight up", "upwards direction", "up the way", "it pushes up", "it pushes upwards",
-       "the air pushes the blades upwards", "up not down", "upwards not downwards", "upwards, opposite to the blades' push", "upwards (opposite direction)", "towards the sky, upwards"],
+       "the air pushes the blades upwards", "up not down", "upwards not downwards", "upwards, opposite to the blades' push", "upwards (opposite direction)", "towards the sky, upwards",
+       "the air pushes the blades up not down", "the air pushes the blades upwards not downwards", "the air pushes them up not down", "pushes them up not down",
+       "pushes the blades up not down", "pushes up not down", "it pushes up not down", "it pushes upwards not downwards", "upwards not down", "up not downwards",
+       "up, not down like the blades push", "upwards, the opposite way to the blades"],
       ["down", "downwards", "downward", "vertically downwards", "above", "north", "same direction", "the same direction", "opposite", "the opposite direction",
        "sideways", "south", "below", "no direction", "it doesnt push"],
       ["Up", "upwards", "UPWARDS", "upwrds", "vertically upward", "it pushes them upwards", "upwards because of Newton's third law", "straight upwards",
-       "upwards, equal and opposite", "up wards"],
+       "upwards, equal and opposite", "up wards", "the air pushes the blades up not down", "pushes them up not down", "upwards, not downwards", "it pushes up, not down"],
       ["down", "downwards", "above", "north", "opposite", "the same direction", "upwards and downwards", "not upwards", "below", "it doesn't push up"],
       "The blades push the air down, so by Newton's third law the air pushes the blades up. This upward force holds the helicopter up.",
       ["Newton's third law", "direction"],
@@ -233,14 +236,15 @@ typed("S68-12", "P1.29", 1,
       reject_words=["down", "downwards", "downward", "not", "doesnt", "dont", "isnt", "sideways"])
 
 typed("S68-13", "P1.29", 2,
-      "A magnet is held just above a steel paper clip. The paper clip jumps up and sticks to the magnet. While the paper clip is still rising, what type of force does it exert on the magnet?",
+      "A magnet is held just above a steel paper clip. The paper clip jumps up and sticks to the magnet. While the paper clip is still rising, what type of force (for example, friction) does it exert on the magnet?",
       "One or two words",
       ["magnetic", "magnetic force", "a magnetic force", "magnetic attraction", "magnetic pull", "an attractive magnetic force", "attractive magnetic force",
-       "magnetism", "magnetic attractive force", "magnetic force of attraction", "magnetic not gravity", "magnetic not gravitational"],
+       "magnetism", "magnetic attractive force", "magnetic force of attraction", "magnetic not gravity", "magnetic not gravitational",
+       "electromagnetic", "electromagnetic force", "an electromagnetic force"],
       ["gravitational", "gravity", "gravitational force", "weight", "contact", "contact force", "normal reaction", "reaction", "none", "no force", "nothing",
-       "repulsion", "repulsive", "friction", "tension", "electrostatic", "electromagnetic", "air resistance", "upthrust", "attraction", "attractive force", "pull"],
+       "repulsion", "repulsive", "friction", "tension", "electrostatic", "air resistance", "upthrust", "attraction", "attractive force", "pull"],
       ["Magnetic", "magnetic force", "magnetic attraction", "magnatic", "magnetic forces", "magnetic (attraction)", "a magnetic pull towards the clip",
-       "magnetism", "magnetic, pulling the magnet down"],
+       "magnetism", "magnetic, pulling the magnet down", "electromagnetic"],
       ["gravity", "weight", "no force", "none", "contact force", "repulsion", "attraction", "not magnetic", "electrostatic", "a pull"],
       "The magnet pulls the paper clip with a magnetic force. By Newton's third law the clip pulls the magnet with a force of the same type (magnetic), equal in size and opposite in direction.",
       ["Newton's third law", "magnetic force"],
@@ -260,7 +264,6 @@ typed("S68-13", "P1.29", 2,
           "friction": "Friction needs surfaces sliding over each other. The clip pulls the magnet with a magnetic force.",
           "tension": "Tension is a pull in a string or cable. The clip pulls the magnet with a magnetic force.",
           "electrostatic": "Electrostatic forces are between charges. A magnet and steel attract with a magnetic force.",
-          "electromagnetic": "There is no electric current here: a permanent magnet and steel attract with a magnetic force.",
           "air resistance": "Air resistance acts on the clip as it moves. The force on the magnet from the clip is magnetic.",
           "upthrust": "Upthrust comes from a fluid. The force on the magnet from the clip is magnetic.",
           "attraction": "It is attractive, but which type of force? The same type as the magnet's pull: magnetic.",
@@ -296,9 +299,9 @@ twotier("S68-15", "P1.29", 3,
 
 mcq("S68-16", "P1.29", 1, "A footballer kicks a ball. When does the ball push back on her foot?",
     [o("At the same time as her foot pushes it.", True),
-     o("Just after her foot has stopped pushing it.", why="The two forces of a third-law pair act at the same time, for as long as the foot and ball touch."),
-     o("Only once the ball has stopped moving.", why="The ball pushes on the foot while they are in contact, whether or not it moves."),
-     o("Never, as a ball cannot push on a foot.", why="Every force has a partner. While the foot pushes the ball, the ball pushes back on the foot (you can feel it).")],
+     o("A moment after her foot starts pushing it.", why="The two forces of a third-law pair start and stop together. There is no delay: the ball pushes back from the instant her foot touches it."),
+     o("At the moment the ball leaves her foot.", why="Once the ball has left her foot they no longer touch, so neither pushes the other. The ball pushes back while they are in contact."),
+     o("When the ball comes to a stop later on.", why="By then the ball is nowhere near her foot. The ball pushes on the foot only while they touch, at the same time as the foot pushes it.")],
     "The two forces of a third-law pair act at the same time: while the foot pushes the ball, the ball pushes back on the foot with an equal and opposite force.",
     ["Newton's third law"])
 
@@ -307,7 +310,7 @@ mcq("S68-17", "P1.29", 3,
     [o("The Earth's mass is huge, so its acceleration is tiny.", True),
      o("The apple's pull is much smaller than the apple's weight.", why="The apple's pull on the Earth and its weight are a third-law pair, so they are equal in size."),
      o("The two forces cancel, so the Earth has no resultant force.", why="The two forces act on different bodies (one on the apple, one on the Earth), so they can't cancel."),
-     o("The apple only pulls on the Earth once it has landed.", why="The apple pulls on the Earth all the time, just as the Earth pulls on the apple.")],
+     o("The Sun's gravity holds the Earth in place, so it can't move.", why="The Sun's pull keeps the Earth in orbit; it doesn't stop other forces accelerating the Earth. The apple's pull does accelerate it, by a tiny amount.")],
     "The apple pulls the Earth with a force equal to its weight. a = F ÷ m, and the Earth's mass is so huge that this force gives it a far too small acceleration to notice.",
     ["Newton's third law", "acceleration"], not_with=["S68-03"])
 
@@ -322,9 +325,10 @@ typed("S68-18", "P1.29", 1,
       ["equal and opposite", "Equal and opposite.", "equal + opposite", "equal & opposite", "equal and oposite", "the same size but in the opposite direction",
        "equal in size, opposite in direction", "same magnitude, opposite direction", "equal in magnitude but opposite in direction",
        "equal and opposite, the same type of force", "an equal force in the opposite direction", "equal size and opposite direction",
-       "same size and opposite way", "equal and acts the opposite way"],
+       "same size and opposite way", "equal and acts the opposite way", "equal but in the other direction", "equal in size but in the other direction",
+       "same size, reverse direction", "the same size but the other way", "equal in size, reversed in direction"],
       ["equal", "opposite", "the same", "the same force", "equal and the same direction", "smaller", "bigger", "balanced", "a reaction",
-       "not equal but opposite", "opposite but not equal", "equal in size", "half the size and opposite"],
+       "not equal but opposite", "opposite but not equal", "equal in size", "half the size and opposite", "in the other direction", "smaller and in the other direction"],
       "Newton's third law: the forces are equal in size and opposite in direction (and the same type of force, acting on different bodies).",
       ["Newton's third law", "equal and opposite"],
       rw={"equal": "Equal in size, yes. Say the direction too: equal and opposite.",
@@ -344,7 +348,9 @@ typed("S68-18", "P1.29", 1,
           "equal and in the same direction": "Equal in size, yes, but in the opposite direction.",
           "the same size and direction": "The same size, yes, but in the opposite direction.",
           "zero": "Body B does push or pull back on A: with a force that is equal and opposite."},
-      accept_if=[["equal", "opposite"], ["same", "size", "opposite"], ["same", "magnitude", "opposite"], ["same", "strength", "opposite"]],
+      accept_if=[["equal", "opposite"], ["same", "size", "opposite"], ["same", "magnitude", "opposite"], ["same", "strength", "opposite"],
+                 ["equal", "other", "direction"], ["same", "size", "other", "direction"], ["equal", "other", "way"], ["same", "size", "other", "way"],
+                 ["equal", "reverse"], ["same", "size", "reverse"], ["equal", "reversed"], ["same", "size", "reversed"]],
       reject_words=["not", "smaller", "bigger", "larger", "greater", "less", "more", "half", "double", "twice", "isnt", "arent"],
       not_with=["S68-01", "S68-06", "S68-07", "S68-15"])
 
@@ -352,15 +358,15 @@ spot("S68-19", "P1.29", 2, "A book of weight 15 N rests on a table. A student de
      ["The Earth pulls the book downwards with a force of 15 N.",
       "The table pushes the book upwards with a force of 15 N.",
       "These forces balance, so the book stays at rest.",
-      "The third-law partner of the book's weight is the table's upward push."], 3,
-     [o("The third-law partner of the book's weight is the book's upward pull on the Earth.", True),
-      o("The third-law partner of the book's weight is the book's downward pull on the Earth.",
-        why="A third-law partner acts in the opposite direction. The Earth pulls the book down, so the book pulls the Earth up."),
-      o("The third-law partner of the book's weight is the book's downward push on the table.",
-        why="That is a contact force, and it pairs with the table's upward push. The weight is gravitational, so its partner is too."),
-      o("The third-law partner of the book's weight is the Earth's downward pull on the table.",
-        why="That is the table's weight, between the Earth and the table. The partner of the book's weight is between the book and the Earth.")],
-     "The weight (Earth pulls book) and the table's push both act on the book: they are balanced forces, not a pair. The weight's partner is the book pulling the Earth upwards with 15 N.",
+      "The third-law partner of the book's weight is the contact force of the table on the book."], 3,
+     [o("The third-law partner of the book's weight is the gravitational pull of the book on the Earth.", True),
+      o("The third-law partner of the book's weight is the contact force of the book on the table.",
+        why="That pairs with the table's push on the book: both are contact forces. The weight is gravitational, so its partner is gravitational too."),
+      o("The third-law partner of the book's weight is the gravitational pull of the Earth on the table.",
+        why="That is the table's weight, between the Earth and the table. The partner of the book's weight is between the book and the Earth."),
+      o("The third-law partner of the book's weight is the contact force of the table on the floor.",
+        why="That is a push between the table and the floor. The partner of the book's weight is the book pulling on the Earth, a gravitational force.")],
+     "The weight (Earth pulls book) and the table's push both act on the book: they are balanced forces, not a pair. The weight's partner is the book pulling the Earth upwards with a gravitational force of 15 N.",
      ["Newton's third law", "weight", "normal reaction"], not_with=["S68-04", "S68-05", "S68-07"])
 
 # ---- S68-20 two magnets of different mass repel: size, direction, which accelerates more ----
@@ -396,19 +402,19 @@ spot("S68-61", "P1.29", 2, "A crate of weight 300 N rests on the floor. A studen
      ["The crate pushes down on the floor with a force of 300 N.", "The floor does not move.",
       "So the floor cannot push back on the crate.", "So Newton's third law does not apply here."], 2,
      [o("So the floor pushes up on the crate with a force of 300 N.", True),
-      o("So the floor pushes up on the crate with a force of 600 N.", why="The two forces of a third-law pair are equal in size: 300 N."),
+      o("So the floor pushes up on the crate with a force smaller than 300 N.", why="A floor that doesn't move still pushes back fully. The two forces of a third-law pair are equal in size: 300 N."),
       o("So the floor pushes down on the crate with a force of 300 N.", why="The partner force acts in the opposite direction to the crate's downward push: upwards."),
-      o("So the floor pushes down on the crate with a force of 600 N.", why="The partner force is equal in size (300 N) and opposite in direction (upwards).")],
+      o("So the floor pushes down on the crate with a force smaller than 300 N.", why="The partner force is equal in size (300 N) and opposite in direction (upwards).")],
      "Newton's third law applies whether or not bodies move. The crate pushes down on the floor with 300 N, so the floor pushes up on the crate with 300 N.",
      ["Newton's third law"], carried=[3], practice=True)
 
 spot("S68-62", "P1.29", 1, "A ball hits a wall. A student describes the force of the wall on the ball.",
-     ["The ball pushes the wall to the right with a force of 40 N.", "The wall pushes the ball with a force of the same size.",
-      "So the wall pushes the ball with a force of 40 N.", "This force acts to the right, the same way as the ball's push."], 3,
-     [o("This force acts to the left, opposite to the ball's push.", True),
-      o("This force acts downwards, at right angles to the ball's push.", why="Third-law forces act along the same line, in opposite directions: to the left."),
-      o("This force acts to the right, along the line of the ball's push.", why="It does act along the same line, but in the opposite direction: to the left."),
-      o("This force acts to the left, but only after the ball stops.", why="Left is right, but the wall pushes on the ball at the same time as the ball pushes on the wall.")],
+     ["The ball pushes the wall to the right with a force of 40 N.", "By Newton's third law, the wall pushes back on the ball.",
+      "So the wall pushes the ball to the right with a force of 40 N.", "The wall's push acts at the same time as the ball's push."], 2,
+     [o("So the wall pushes the ball to the left with a force of 40 N.", True),
+      o("So the wall pushes the ball to the left with a force of 80 N.", why="Left is right, but the wall doesn't need a bigger force to send the ball back. Third-law forces are equal in size: 40 N."),
+      o("So the wall pushes the ball to the right with a force of 80 N.", why="Third-law forces are equal in size (40 N) and opposite in direction (to the left)."),
+      o("So the wall pushes the ball downwards with a force of 40 N.", why="40 N is right, but third-law forces act along the same line, in opposite directions: to the left.")],
      "Third-law forces are equal in size and opposite in direction. The ball pushes the wall to the right, so the wall pushes the ball to the left with 40 N.",
      ["Newton's third law", "direction"], practice=True)
 
@@ -416,21 +422,21 @@ spot("S68-63", "P1.29", 3,
      "An astronaut of mass 75 kg pushes a satellite of mass 300 kg with a force of 60 N. A student calculates the astronaut's acceleration.",
      ["The satellite pushes the astronaut with a force of 240 N.", "a = F ÷ m", "= 240 ÷ 75", "= 3.2 m/s²"], 0,
      [o("The satellite pushes the astronaut with a force of 60 N.", True),
-      o("The satellite pushes the astronaut with a force of 15 N.", why="Mass doesn't change the size of a third-law pair. The satellite pushes back with 60 N."),
-      o("The satellite pushes the astronaut with a force of 0 N.", why="The satellite does push back, with a force equal to the astronaut's push."),
-      o("The satellite pushes the astronaut with a force of 300 N.", why="300 is the satellite's mass in kg, not a force. The satellite pushes back with 60 N.")],
+      o("The satellite pushes the astronaut with a force of 15 N.", why="That scales the force by the masses (60 × 75 ÷ 300). Mass doesn't change the size of a third-law pair: the satellite pushes back with 60 N."),
+      o("The satellite pushes the astronaut with a force of 30 N.", why="The 60 N isn't shared between the two bodies. Each pushes the other with the full 60 N."),
+      o("The satellite pushes the astronaut with a force of 120 N.", why="There are two forces of 60 N, but only one of them acts on the astronaut: 60 N.")],
      "Third-law forces are equal in size whatever the masses: 60 N. a = 60 ÷ 75 = 0.80 m/s².",
-     ["Newton's third law", "acceleration"], carried=[2, 3], practice=True)
+     ["Newton's third law", "acceleration"], carried=[2, 3], practice=True, not_with=["S68-10", "S68-21"])
 
 spot("S68-64", "P1.29", 2, "A girl of mass 50 kg stands on the ground. On Earth, g = 10 N/kg. A student describes the gravitational forces.",
      ["The Earth pulls the girl downwards with a force of 500 N.", "By Newton's third law, she pulls the Earth upwards with a force of 50 N.",
       "The Earth's mass is huge, so this force gives the Earth a tiny acceleration."], 1,
      [o("By Newton's third law, she pulls the Earth upwards with a force of 500 N.", True),
       o("By Newton's third law, she pulls the Earth downwards with a force of 500 N.", why="500 N is right, but the partner acts in the opposite direction to her weight: upwards."),
-      o("By Newton's third law, she pulls the Earth downwards with a force of 50 N.", why="50 is her mass in kg, not a force, and the partner acts upwards."),
-      o("By Newton's third law, the ground pushes her upwards with a force of 500 N.", why="The ground's push also acts on her, and it is a contact force. It balances her weight, but it is not its third-law partner.")],
+      o("By Newton's third law, she pulls the Earth upwards with a force of 5 N.", why="That is 50 ÷ 10. The partner is the same size as her weight, and weight = m × g = 50 × 10 = 500 N."),
+      o("By Newton's third law, she pulls the Earth downwards with a force of 5 N.", why="Weight = m × g = 50 × 10 = 500 N (not 50 ÷ 10), and the partner acts opposite to her weight: upwards.")],
      "Her weight is 50 × 10 = 500 N. Its third-law partner is her pull on the Earth: 500 N upwards.",
-     ["Newton's third law", "weight"], practice=True)
+     ["Newton's third law", "weight"], practice=True, not_with=["S68-17", "S68-03"])
 
 
 # =====================================================================
@@ -439,32 +445,32 @@ spot("S68-64", "P1.29", 2, "A girl of mass 50 kg stands on the ground. On Earth,
 
 # ---- S69-01 moment = force × perpendicular distance (metres / cm / mass given) ----
 v = []
-for b, desc, piv, F, d, extra in [
-        (0, "A mechanic pushes on a spanner with a force of 40 N, at right angles to the handle, 0.25 m from the nut.", "nut", 40, 0.25, None),
-        (0, "A girl pushes a door at right angles with a force of 15 N, 0.80 m from the hinges.", "hinges", 15, 0.8, None),
-        (0, "A child of weight 350 N sits on a level seesaw, 1.5 m from the pivot.", "pivot", 350, 1.5, None),
-        (0, "A worker pushes down on the end of a crowbar with a force of 120 N, at right angles, 0.75 m from the pivot.", "pivot", 120, 0.75, None),
-        (0, "A girl pushes a revolving door at right angles with a force of 80 N, 1.2 m from its central axle.", "axle", 80, 1.2, None),
-        (0, "A boy pushes a gate at right angles with a force of 30 N, 1.4 m from its hinges.", "hinges", 30, 1.4, None),
-        (1, "A mechanic pushes on a spanner with a force of 30 N, at right angles to the handle, 22 cm from the nut.", "nut", 30, 0.22, 22),
-        (1, "A girl pushes a door at right angles with a force of 12 N, 75 cm from the hinges.", "hinges", 12, 0.75, 75),
-        (1, "A cook pushes on a bottle opener with a force of 25 N, at right angles, 8.0 cm from the pivot.", "pivot", 25, 0.08, 8),
-        (1, "A plumber pushes on a wrench with a force of 150 N, at right angles, 35 cm from the pipe it turns.", "pipe", 150, 0.35, 35),
-        (1, "A student presses down on the end of a stapler with a force of 18 N, 12 cm from its hinge.", "hinge", 18, 0.12, 12),
-        (1, "A cyclist pushes down on a pedal with a force of 400 N, at right angles to the crank, 17 cm from the axle.", "axle", 400, 0.17, 17),
-        (2, "A metre rule is pivoted at its centre. A 2.5 kg mass hangs from it, 30 cm from the pivot. g = 10 N/kg.", "pivot", 25, 0.3, 30),
-        (2, "A shop sign of mass 12 kg hangs from a horizontal bracket, 150 cm from the wall. g = 10 N/kg.", "wall", 120, 1.5, 150),
-        (2, "A tin of paint of mass 5.0 kg hangs from a horizontal pole, 40 cm from its pivot. g = 10 N/kg.", "pivot", 50, 0.4, 40),
-        (2, "A child of mass 32 kg sits on a level seesaw, 175 cm from the pivot. g = 10 N/kg.", "pivot", 320, 1.75, 175),
-        (2, "A bag of shopping of mass 4.0 kg hangs from the end of a horizontal handle, 60 cm from its hinge. g = 10 N/kg.", "hinge", 40, 0.6, 60),
-        (2, "A bucket of water of mass 8.0 kg hangs from a horizontal crane arm, 250 cm from the pivot. g = 10 N/kg.", "pivot", 80, 2.5, 250)]:
-    d_ = {"_b": b, "desc": desc, "piv": piv, "F": F, "d": d, "answer": _r(F * d)}
+for b, desc, fn, piv, F, d, extra in [
+        (0, "A mechanic pushes on a spanner with a force of 40 N, at right angles to the handle, 0.25 m from the nut.", "the mechanic's force", "nut", 40, 0.25, None),
+        (0, "A girl pushes a door at right angles with a force of 15 N, 0.80 m from the hinges.", "her force", "hinges", 15, 0.8, None),
+        (0, "A child of weight 350 N sits on a level seesaw, 1.5 m from the pivot.", "the child's weight", "pivot", 350, 1.5, None),
+        (0, "A worker pushes down on the end of a crowbar with a force of 120 N, at right angles, 0.75 m from the pivot.", "the worker's force", "pivot", 120, 0.75, None),
+        (0, "A girl pushes a revolving door at right angles with a force of 80 N, 1.2 m from its central axle.", "her force", "axle", 80, 1.2, None),
+        (0, "A boy pushes a gate at right angles with a force of 30 N, 1.4 m from its hinges.", "his force", "hinges", 30, 1.4, None),
+        (1, "A mechanic pushes on a spanner with a force of 30 N, at right angles to the handle, 22 cm from the nut.", "the mechanic's force", "nut", 30, 0.22, 22),
+        (1, "A girl pushes a door at right angles with a force of 12 N, 75 cm from the hinges.", "her force", "hinges", 12, 0.75, 75),
+        (1, "A cook pushes on a bottle opener with a force of 25 N, at right angles, 8.0 cm from the pivot.", "the cook's force", "pivot", 25, 0.08, 8),
+        (1, "A plumber pushes on a wrench with a force of 150 N, at right angles, 35 cm from the pipe it turns.", "the plumber's force", "pipe", 150, 0.35, 35),
+        (1, "A student presses down on the end of a stapler with a force of 18 N, 12 cm from its hinge.", "the student's force", "hinge", 18, 0.12, 12),
+        (1, "A cyclist pushes down on a pedal with a force of 400 N, at right angles to the crank, 17 cm from the axle.", "the cyclist's force", "axle", 400, 0.17, 17),
+        (2, "A metre rule is pivoted at its centre. A 2.5 kg mass hangs from it, 30 cm from the pivot. g = 10 N/kg.", "the weight of the mass", "pivot", 25, 0.3, 30),
+        (2, "A shop sign of mass 12 kg hangs from a horizontal bracket, 150 cm from the wall. g = 10 N/kg.", "the sign's weight", "wall", 120, 1.5, 150),
+        (2, "A tin of paint of mass 5.0 kg hangs from a horizontal pole, 40 cm from its pivot. g = 10 N/kg.", "the tin's weight", "pivot", 50, 0.4, 40),
+        (2, "A child of mass 32 kg sits on a level seesaw, 175 cm from the pivot. g = 10 N/kg.", "the child's weight", "pivot", 320, 1.75, 175),
+        (2, "A bag of shopping of mass 4.0 kg hangs from the end of a horizontal handle, 60 cm from its hinge. g = 10 N/kg.", "the bag's weight", "hinge", 40, 0.6, 60),
+        (2, "A bucket of water of mass 8.0 kg hangs from a horizontal crane arm, 250 cm from the pivot. g = 10 N/kg.", "the bucket's weight", "pivot", 80, 2.5, 250)]:
+    d_ = {"_b": b, "desc": desc, "fn": fn, "piv": piv, "F": F, "d": d, "answer": _r(F * d)}
     if b >= 1:
         d_["dc"] = extra
     if b == 2:
         d_["m"] = F / 10
     v.append(d_)
-numeric("S69-01", "P1.30", 1, "{desc} Calculate the moment of the force about the {piv}.", "N m", v,
+numeric("S69-01", "P1.30", 1, "{desc} Calculate the moment of {fn} about the {piv}.", "N m", v,
         "Moment = force × perpendicular distance from the pivot, with the force in N and the distance in m, giving N m.",
         ["moment", "perpendicular distance"])
 _split_by("S69-01", notes=("distance in m", "distance in cm", "mass in kg and distance in cm"), levels=(1, 2, 3))
@@ -476,15 +482,15 @@ _item("S69-01c")["feedback"] = "First find the weight: W = m × g. Change cm to 
 
 # ---- S69-02 rearranging: find the force, or the distance ----
 v = []
-for b, M, x, ans in [(0, 12, 0.30, 40), (0, 45, 0.90, 50), (0, 600, 2.5, 240), (0, 18, 0.40, 45), (0, 2.4, 0.08, 30), (0, 90, 1.5, 60),
+for b, M, x, ans in [(0, 12, 0.30, 40), (0, 45, 0.50, 90), (0, 60, 0.25, 240), (0, 18, 0.40, 45), (0, 2.4, 0.08, 30), (0, 36, 0.45, 80),
                      (1, 8.4, 28, 30), (1, 15, 25, 60), (1, 3.6, 12, 30), (1, 54, 45, 120), (1, 7.5, 30, 25), (1, 1.2, 4.0, 30),
                      (2, 12, 50, 24), (2, 9, 60, 15), (2, 4.5, 18, 25), (2, 30, 75, 40), (2, 2.8, 35, 8), (2, 16.5, 30, 55)]:
     d_ = {"_b": b, "M": M, "x": x, "answer": ans}
     if b == 0:
-        d_.update(desc="A moment of %s N m is needed to turn a valve. Its handle is pushed at right angles, %s m from the pivot." % (_nf(M), _nf(x)),
+        d_.update(desc="A moment of %s N m is needed to turn a valve. Its handle is pushed at right angles, %s m from the centre of the valve." % (_nf(M), _nf(x)),
                   q="What force is needed?", u="N")
     elif b == 1:
-        d_.update(desc="A moment of %s N m is needed to turn a valve. Its handle is pushed at right angles, %s cm from the pivot." % (_nf(M), _nf(x)),
+        d_.update(desc="A moment of %s N m is needed to turn a valve. Its handle is pushed at right angles, %s cm from the centre of the valve." % (_nf(M), _nf(x)),
                   q="What force is needed?", u="N")
     else:
         d_.update(desc="A force of %s N, at right angles to a lever, gives a moment of %s N m about the pivot." % (_nf(x), _nf(M)),
@@ -503,16 +509,16 @@ mcq("S69-03", "P1.30", 1, "Which is the unit of the moment of a force?",
     [o("N m", True),
      o("N/m", why="A moment is force × distance, so the units multiply: N m. N/m would mean newtons per metre."),
      o("kg m/s", why="kg m/s is the unit of momentum (mass × velocity), not of moment."),
-     o("N/m²", why="N/m² is the unit of pressure (force ÷ area). Moment is force × distance: N m.")],
+     o("N m/s", why="That would be force × velocity. A moment is force × distance, so its unit is N m.")],
     "Moment = force × distance, so its unit is the newton metre, N m (or N cm if the distance is in cm).",
-    ["moment", "unit"])
+    ["moment", "unit"], not_with=["S69-61"])
 
 mcq("S69-04", "P1.30", 3,
     "A girl pushes on the edge of a door, 0.80 m from its hinges, with a force of 20 N. She pushes straight towards the hinges, along the line of the door. What is the moment of her force about the hinges?",
     [o("0 N m", True),
      o("16 N m", why="0.80 m is not the perpendicular distance. Her force points straight at the hinges, so its line passes through the pivot: perpendicular distance 0 m."),
      o("25 N m", why="That is force ÷ distance. And the perpendicular distance here is 0 m, because the force points straight at the hinges."),
-     o("8.0 N m", why="There is no reason to halve. The force points at the hinges, so the perpendicular distance, and the moment, is zero.")],
+     o("20 N m", why="That is just the force. A moment also needs the perpendicular distance, which is 0 m here because the force points straight at the hinges.")],
     "Moment = force × PERPENDICULAR distance from the pivot to the line of the force. A force pointing straight at the pivot has zero perpendicular distance, so no turning effect.",
     ["moment", "perpendicular distance"])
 
@@ -522,7 +528,8 @@ multi("S69-05", "P1.30", 2,
        o("Push on the same point of the handle with a larger force.", True),
        o("Push at right angles to the handle instead of at a slant.", True),
        o("Push the handle at a point nearer to the nut.", why="A smaller distance from the pivot gives a smaller moment, not a larger one."),
-       o("Push along the handle, straight towards the nut.", why="A force along the handle passes through the pivot. Its perpendicular distance is zero, so it has no moment.")],
+       o("Push along the handle, straight towards the nut.", why="A force along the handle passes through the pivot. Its perpendicular distance is zero, so it has no moment."),
+       o("Use a heavier spanner with a handle of the same length.", why="The spanner's mass doesn't add to the moment she applies. Only her force and its perpendicular distance from the nut count.")],
       "Moment = force × perpendicular distance from the pivot. Increase it with a bigger force, a longer handle, or by pushing at right angles (which makes the perpendicular distance as big as possible).",
       ["moment", "perpendicular distance"], not_with=["S69-04"])
 
@@ -536,13 +543,13 @@ mcq("S69-06", "P1.30", 2, "Each force acts at right angles to a lever. Which one
 
 typed("S69-07", "P1.31", 1,
       "The weight of an object acts as if it were all concentrated at one point. What is this point called?", "A few words",
-      ["centre of gravity", "center of gravity", "centre of mass", "center of mass", "the centre of gravity", "c of g", "cog", "centre of weight",
+      ["centre of gravity", "center of gravity", "centre of mass", "center of mass", "the centre of gravity", "c of g", "cog",
        "centre of gravity (centre of mass)", "centre of mass or centre of gravity", "gravitational centre", "centre of gravity of the object"],
       ["centre", "center", "middle", "the middle", "pivot", "fulcrum", "gravity", "centre point", "midpoint", "point of gravity", "balance point",
-       "centre of the object", "mass", "weight", "centre of moments", "centre of force", "point of weight"],
+       "centre of the object", "mass", "weight", "centre of moments", "centre of force", "point of weight", "centre of weight", "centre of the weight", "center of weight"],
       ["Centre of gravity", "center of gravity", "centre of mass", "center of mass", "centre of gravitty", "the centre of mass", "COG",
-       "centre of gravity (CoG)", "its centre of gravity", "the object's centre of gravity", "centre of weight", "centre of gravity or centre of mass"],
-      ["centre", "middle", "pivot", "gravity", "midpoint", "balance point", "fulcrum", "centre of the object", "not the centre of gravity"],
+       "centre of gravity (CoG)", "its centre of gravity", "the object's centre of gravity", "centre of gravity or centre of mass"],
+      ["centre", "middle", "pivot", "gravity", "midpoint", "balance point", "fulcrum", "centre of the object", "not the centre of gravity", "centre of weight", "centre of the weight"],
       "The weight of a body acts through one point: its centre of gravity (also called the centre of mass).",
       ["centre of gravity"],
       rw={"centre": "Which centre? Say centre of gravity (or centre of mass).",
@@ -557,21 +564,24 @@ typed("S69-07", "P1.31", 1,
           "gravity": "Gravity causes the weight. The point it acts through is the centre of gravity.",
           "point of gravity": "Close: the name is the centre of gravity.",
           "point of weight": "Close: the name is the centre of gravity.",
+          "centre of weight": "Close: the name is the centre of gravity (or centre of mass).",
+          "centre of the weight": "Close: the name is the centre of gravity (or centre of mass).",
+          "center of weight": "Close: the name is the centre of gravity (or centre of mass).",
           "balance point": "It balances there, but name the point: the centre of gravity.",
           "mass": "Mass is the amount of matter. The point is the centre of gravity (or centre of mass).",
           "weight": "Weight is the force. The point it acts through is the centre of gravity.",
           "centre of moments": "The point is the centre of gravity (or centre of mass).",
           "centre of force": "The point is the centre of gravity (or centre of mass)."},
-      accept_if=[["centre", "gravity"], ["center", "gravity"], ["centre", "mass"], ["center", "mass"], ["centre", "weight"], ["center", "weight"]],
+      accept_if=[["centre", "gravity"], ["center", "gravity"], ["centre", "mass"], ["center", "mass"]],
       reject_words=["not", "pivot", "fulcrum"],
       not_with=["S69-08", "S69-10", "S69-11"])
 
-mcq("S69-08", "P1.31", 1, "A student draws the weight of a ladder that leans against a wall. Where should the weight arrow start?",
-    [o("At the ladder's centre of gravity.", True),
+mcq("S69-08", "P1.31", 1, "A student draws the weight of a uniform ladder that leans against a wall. Where should the weight arrow start?",
+    [o("At its middle, halfway along it.", True),
      o("At its lowest end, on the ground.", why="The weight acts through the centre of gravity, not where the ladder touches the ground."),
      o("At its top end, against the wall.", why="The weight acts through the centre of gravity, not where the ladder touches the wall."),
-     o("On the ground, directly below its middle.", why="In line with the centre of gravity, yes, but the arrow starts at the centre of gravity itself, on the ladder.")],
-    "Draw the weight as a vertical arrow, pointing down, starting at the centre of gravity.",
+     o("On the ground, directly below its centre.", why="In line with the centre of gravity, yes, but the arrow starts at the centre of gravity itself, on the ladder.")],
+    "The weight acts through the centre of gravity, which is at the middle of a uniform ladder. Draw it as a vertical arrow, pointing down, starting there.",
     ["centre of gravity", "weight"], not_with=["S69-07"])
 
 twotier("S69-09", "P1.31", 2,
@@ -581,10 +591,10 @@ twotier("S69-09", "P1.31", 2,
          o("Anticlockwise", why="The weight acts at the 50 cm mark, to the right of the pivot, so the right-hand (100 cm) end turns down: clockwise."),
          o("It does not turn", why="It would balance only if the pivot were under the 50 cm mark, where the weight acts.")],
         "Why?",
-        [o("Its weight acts at the 50 cm mark, to the right of the pivot.", True, sup="Clockwise"),
-         o("Its weight acts at the pivot, so its weight has no moment.", why="The weight acts at the middle of a uniform rule, the 50 cm mark, which is 10 cm from the pivot.", sup="It does not turn"),
-         o("The pivot pushes up harder on the longer side, lifting it.", why="The pivot pushes up at one point only, the 40 cm mark. The weight, at 50 cm, is what turns the rule.", sup="Anticlockwise"),
-         o("Its weight is spread evenly along it, so it balances anywhere.", why="The weight acts as if it were all at one point, the 50 cm mark. Only a pivot there gives balance.", sup="It does not turn")],
+        [o("Its weight acts at the 50 cm mark, 10 cm to the right of the pivot.", True, sup="Clockwise"),
+         o("Its weight acts at the 40 cm mark, at the pivot, so it has no moment.", why="The weight acts at the middle of a uniform rule, the 50 cm mark, which is 10 cm from the pivot.", sup="It does not turn"),
+         o("The pivot at the 40 cm mark pushes up harder on the 60 cm side, lifting it.", why="The pivot pushes up at one point only, the 40 cm mark, so its push has no moment about the pivot. The weight, at 50 cm, is what turns the rule.", sup="Anticlockwise"),
+         o("Its weight is spread evenly from 0 to 100 cm, so it balances anywhere.", why="The weight acts as if it were all at one point, the 50 cm mark. Only a pivot there gives balance.", sup="It does not turn")],
         "The weight of a uniform rule acts at its middle (50 cm). That is 10 cm to the right of the pivot, so the weight has a clockwise moment: the 100 cm end turns down.",
         ["centre of gravity", "moment"])
 
@@ -608,7 +618,7 @@ numeric("S69-11", "P1.31", 2,
 
 mcq("S69-12", "P1.32", 1, "Which statement is the principle of moments?",
     [o("For a balanced object, the sum of clockwise moments about a pivot equals the sum of anticlockwise moments.", True),
-     o("The moment of a force equals the force multiplied by its perpendicular distance from the pivot.",
+     o("Moments are found by multiplying each force by its perpendicular distance from the pivot.",
        why="That is how to work out one moment. The principle of moments compares the clockwise and anticlockwise moments on a balanced object."),
      o("If body A exerts a force on body B, then body B exerts an equal and opposite force on body A.",
        why="That is Newton's third law, about forces between two bodies, not about turning effects."),
@@ -675,7 +685,7 @@ twotier("S69-16", "P1.32", 2,
          o("Child Q", why="The lighter child has to sit further out to make an equal moment."),
          o("Both sit at the same distance", why="Equal distances only balance equal weights. Here the weights are different.")],
         "Why?",
-        [o("The larger weight needs a smaller distance to make an equal moment.", True, sup="Child P"),
+        [o("The heavier child needs a smaller distance to make an equal moment.", True, sup="Child P"),
          o("The lighter child sits nearer to push down with more force.", why="Sitting nearer doesn't change a child's weight. It makes their moment smaller.", sup="Child Q"),
          o("The seesaw only balances when the two distances are equal.", why="It balances when the moments are equal. Different weights need different distances.", sup="Both sit at the same distance"),
          o("The heavier child's larger moment must be balanced by sitting further out.", why="Sitting further out makes the heavier child's moment even bigger. P sits nearer to make the moments equal.", sup="Child Q")],
@@ -698,8 +708,8 @@ spot("S69-18", "P1.32", 2,
      ["Anticlockwise moment = 4.0 × 10", "= 40 N cm", "Clockwise moment = anticlockwise moment", "W × 20 = 40", "W = 2.0 N"], 0,
      [o("Anticlockwise moment = 4.0 × 40", True),
       o("Anticlockwise moment = 4.0 × 60", why="60 cm is the distance between the two weights. Measure from the pivot: 50 − 10 = 40 cm."),
-      o("Anticlockwise moment = 4.0 ÷ 40", why="40 cm is the right distance, but a moment is force × distance, not force ÷ distance."),
-      o("Anticlockwise moment = 4.0 ÷ 60", why="A moment is force × distance, and the distance is measured from the pivot: 40 cm.")],
+      o("Anticlockwise moment = 4.0 × 90", why="90 cm is the distance from the 100 cm end. Measure from the pivot: 50 − 10 = 40 cm."),
+      o("Anticlockwise moment = 4.0 × 50", why="50 cm is where the pivot is, not the weight's distance from it. Measure from the pivot: 50 − 10 = 40 cm.")],
      "Distances are from the pivot: 50 − 10 = 40 cm. Anticlockwise moment = 4.0 × 40 = 160 N cm, so W × 20 = 160 and W = 8.0 N.",
      ["principle of moments", "moment"], carried=[1, 3, 4], not_with=["S69-14"])
 
@@ -757,10 +767,10 @@ _BG = dict(kind="line", xlabel="distance of load from support A in m", ylabel="u
 
 mcq("S69-22", "P1.33", 2,
     "A heavy load is moved along a light beam 4.0 m long, which rests on supports A and B at its ends. The graph shows the upward force from support A as the load moves away from A. Which describes the relationship?",
-    [o("The force decreases at a steady rate as the distance increases.", True),
-     o("The force is inversely proportional to the distance from A.", why="Inverse proportion is a curve that never reaches zero. This is a straight line falling at a steady rate."),
-     o("The force decreases by smaller and smaller amounts each time.", why="That would be a curve that levels off. The line is straight, so the force falls by the same amount for each 0.5 m."),
-     o("The force is directly proportional to the distance from A.", why="Directly proportional means a straight line through the origin, rising. This line falls.")],
+    [o("The force decreases at a steady rate as the load moves.", True),
+     o("The force is inversely proportional to the load's distance from A.", why="Inverse proportion is a curve that never reaches zero. This is a straight line falling at a steady rate."),
+     o("The force decreases more and more slowly as the load moves.", why="That would be a curve that levels off. The line is straight, so the force falls by the same amount, 100 N, for each 0.5 m."),
+     o("The force halves each time the load moves 1.0 m further.", why="Halving each time gives a curve that levels off. Here the force falls from 800 N to 600 N in the first 1.0 m: the same 200 N for every metre.")],
     "The graph is a straight line sloping down: the force from A falls by the same amount for each metre the load moves (a linear decrease), reaching zero when the load is over B.",
     ["support forces"], graph=dict(_BG, lines=[dict(pts=[[0, 800], [4, 0]])]), not_with=["S69-20"])
 
@@ -781,10 +791,10 @@ twotier("S69-24", "P1.33", 3,
          o("Support Q", why="Q is further from the box. The support nearer the load takes more of its weight."),
          o("Both push equally", why="They share the weight equally only when the box is in the middle.")],
         "Why?",
-        [o("Taking moments about Q, the weight has a large moment that P must balance.", True, sup="Support P"),
-         o("Taking moments about P, the box has a small moment, so P pushes less than Q.", why="P's own force has no moment about P, so moments about P tell you Q's force, not P's: Q's force is small.", sup="Support Q"),
-         o("Q is further from the box, so Q pushes harder than P.", why="Being further from the load doesn't make a support push harder. The nearer support takes more of the weight.", sup="Support Q"),
-         o("The plank is light, so P and Q push up equally on the box.", why="A light plank adds no weight of its own, but the sharing still depends on where the box is.", sup="Both push equally")],
+        [o("Taking moments about Q, P's moment must balance the box's large moment.", True, sup="Support P"),
+         o("Taking moments about P, Q is further from the box, so Q must push harder.", why="About P, Q's force acts 5.0 m away and the box only 1.0 m away, so a small force from Q balances the box. Q pushes less, not more.", sup="Support Q"),
+         o("Taking moments about the box, P is nearer to it, so P needs less force.", why="About the box, P's force × 1.0 m must equal Q's force × 4.0 m. P has the smaller distance, so it needs the larger force.", sup="Support Q"),
+         o("Taking moments about the middle, P and Q are equally far, so they push equally.", why="About the middle, the box's weight has a moment too (it is 1.5 m from the middle), so the support forces can't be equal.", sup="Both push equally")],
         "Moments about Q: F(P) × 5.0 = W × 4.0, so P takes four-fifths of the weight. The support nearer the load always takes more.",
         ["principle of moments", "support forces"], not_with=["S69-20"])
 
@@ -801,20 +811,20 @@ numeric("S69-25", "P1.33", 1,
 spot("S69-61", "P1.30", 1, "A force of 35 N acts at right angles to a lever, 0.40 m from the pivot. A student calculates the moment.",
      ["Moment = force × perpendicular distance", "= 35 × 0.40", "= 14 N/m"], 2,
      [o("= 14 N m", True),
-      o("= 87.5 N m", why="That is 35 ÷ 0.40. A moment is force × distance, so 14 was right; only the unit was wrong."),
-      o("= 14 kg m/s", why="kg m/s is the unit of momentum (mass × velocity). The unit of moment is N m."),
-      o("= 87.5 kg m/s", why="A moment is force × distance (35 × 0.40 = 14), and its unit is N m. kg m/s is the unit of momentum.")],
+      o("= 14 N s", why="N s is force × time (the unit of impulse). A moment is force × distance, so its unit is N m."),
+      o("= 14 N/m²", why="N/m² is the unit of pressure (force ÷ area). A moment is force × distance: N m."),
+      o("= 14 kg m/s", why="kg m/s is the unit of momentum (mass × velocity). The unit of moment is N m.")],
      "Moment = 35 × 0.40 = 14 N m. Force × distance, so the units multiply: N m, not N/m.",
-     ["moment", "unit"], practice=True)
+     ["moment", "unit"], practice=True, not_with=["S69-03"])
 
 spot("S69-62", "P1.32", 2,
-     "A light lever is pivoted. A load of 600 N acts 0.25 m from the pivot. An effort force F acts on the other side, 1.5 m from the pivot. A student finds F.",
-     ["Clockwise moment = anticlockwise moment", "F × 1.25 = 600 × 0.25", "F = 150 ÷ 1.25", "F = 120 N"], 1,
+     "A light lever 1.75 m long is pivoted 0.25 m from one end. A load of 600 N acts at that end. An effort force F acts at the other end. A student finds F.",
+     ["Clockwise moment = anticlockwise moment", "F × 1.75 = 600 × 0.25", "F = 150 ÷ 1.75", "F = 86 N"], 1,
      [o("F × 1.5 = 600 × 0.25", True),
-      o("F × 1.75 = 600 × 0.25", why="Each distance is measured from the pivot, so F's distance is just 1.5 m. Don't add or subtract the two distances."),
-      o("F × 0.25 = 600 × 1.5", why="Each force goes with its own distance: F with 1.5 m and 600 N with 0.25 m."),
-      o("F × 1.25 = 600 × 1.5", why="F acts 1.5 m from the pivot, and the 600 N load acts 0.25 m from it.")],
-     "Distances are from the pivot, not from the other force. F × 1.5 = 600 × 0.25 = 150, so F = 100 N.",
+      o("F × 2.0 = 600 × 0.25", why="That adds the 0.25 m to the length. F acts at the far end, 1.75 − 0.25 = 1.5 m from the pivot."),
+      o("F × 0.25 = 600 × 1.5", why="Each force goes with its own distance from the pivot: F with 1.5 m and the 600 N load with 0.25 m."),
+      o("F × 1.25 = 600 × 0.25", why="That takes 0.25 m off twice. F acts 1.75 − 0.25 = 1.5 m from the pivot.")],
+     "Distances are measured from the pivot: F acts 1.75 − 0.25 = 1.5 m from it. F × 1.5 = 600 × 0.25 = 150, so F = 100 N.",
      ["principle of moments", "moment"], carried=[2, 3], practice=True)
 
 spot("S69-63", "P1.33", 2,

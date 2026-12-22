@@ -121,54 +121,69 @@ tmulti("S73-03", "P3.24", 2, "A healthy teenager listens to these sounds, all pl
        "Humans hear from 20 Hz to 20 000 Hz (20 kHz). Change kHz to Hz (× 1000) before comparing. Playing a sound louder does not bring a frequency outside this range into hearing.",
        ["range of hearing", "frequency", "kilohertz"])
 
-twotier("S73-04", "P3.24", 2, "A whale gives a call with a frequency of 10 Hz. A diver with healthy hearing is in the water nearby.",
-        "Can the diver hear the call?",
-        [o("No", True), o("Yes", why="10 Hz is below the lowest frequency humans can hear, so the diver can't hear it, however loud it is.")],
+twotier("S73-04", "P3.24", 2, "An elephant makes a deep rumble with a frequency of 14 Hz. A person with healthy hearing is standing nearby.",
+        "Can the person hear the rumble?",
+        [o("No", True), o("Yes", why="14 Hz is below the lowest frequency humans can hear, so the person can't hear it, however loud it is.")],
         "Why?",
-        [o("10 Hz is below the lowest frequency humans can hear.", True, sup="No"),
-         o("Sound cannot travel through water to reach the diver.", why="Sound travels well through water, faster than through air. The problem is the frequency: 10 Hz is too low to hear.", sup="No"),
-         o("Any frequency can be heard if the sound is loud enough.", why="Loudness depends on amplitude. A louder 10 Hz sound is still below the range of human hearing.", sup="Yes"),
-         o("Low frequencies are deep notes, and deep notes are easy to hear.", why="Deep notes are easy to hear only down to 20 Hz. Below that, humans can't hear them at all.", sup="Yes")],
-        "Humans hear from 20 Hz to 20 000 Hz. A 10 Hz vibration is below the lowest limit, so it can't be heard however loud it is.",
+        [o("14 Hz is below the lowest frequency humans can hear.", True, sup="No"),
+         o("A 14 Hz sound dies away before it can travel far through air.", why="Low-frequency sound travels a long way through air: elephants use rumbles like this to call to each other over kilometres. The problem is that 14 Hz is too low to hear.", sup="No"),
+         o("A 14 Hz sound can be heard as long as it is loud enough.", why="Loudness depends on amplitude. A louder 14 Hz sound is still below the range of human hearing.", sup="Yes"),
+         o("A 14 Hz sound is a deep note, and deep notes are easy to hear.", why="Deep notes are easy to hear only down to 20 Hz. Below that, humans can't hear them at all.", sup="Yes")],
+        "Humans hear from 20 Hz to 20 000 Hz. A 14 Hz vibration is below the lowest limit, so it can't be heard however loud it is.",
         ["range of hearing", "frequency"])
 
-mcq("S73-05", "P3.24", 2, "As people get older, their range of hearing usually changes. Which change usually happens first and most?",
-    [o("The highest frequency they can hear falls.", True),
-     o("The highest frequency they can hear rises.", why="The top limit doesn't rise with age. It is usually the first thing to fall: older people stop hearing the highest notes."),
-     o("The lowest frequency they can hear falls.", why="No one can hear below about 20 Hz, and age doesn't extend the range downwards. The upper limit is the one that falls."),
-     o("The lowest frequency they can hear rises.", why="The bottom of the range changes little. The change that comes first and most is the upper limit falling from 20 000 Hz.")],
-    "A healthy young person hears 20 Hz to 20 000 Hz. With age, or hearing damage, the upper limit usually falls first: many adults can't hear above about 15 000 Hz.",
-    ["range of hearing", "frequency"])
+mcq("S73-05", "P3.24", 2, "A bat makes calls with a frequency of about 45 000 Hz. A person with healthy hearing stands close to the bat but hears nothing. Why?",
+    [o("Its frequency is too high for humans to hear.", True),
+     o("Its frequency is too low for humans to hear.", why="45 000 Hz is above 20 000 Hz, the highest frequency humans can hear, not below the lowest (20 Hz)."),
+     o("Its amplitude is too low for humans to hear.", why="Close to the bat, the call is loud enough. The problem is its frequency: 45 000 Hz is above the 20 000 Hz limit."),
+     o("Its speed is too high for humans to hear.", why="All sounds travel at the same speed through the same air, high notes and low notes alike. 45 000 Hz is above the 20 000 Hz limit.")],
+    "Humans hear from 20 Hz to 20 000 Hz. 45 000 Hz is above the upper limit, so the call can't be heard however close the person is.",
+    ["range of hearing", "frequency"], not_with=["S73-01", "S73-02"])
 
-WL = [  # wavelength text, wavelength in m, where the right frequency lies
-    ("0.85 cm", 0.0085, "high"), ("34 m", 34, "low"), ("8.5 cm", 0.085, "ok"), ("68 m", 68, "low"), ("0.68 m", 0.68, "ok"), ("1.0 cm", 0.01, "high")]
-CONC = {"ok": "so a person can hear it", "high": "so it is too high to hear", "low": "so it is too low to hear"}
+WL = [  # wavelength text, wavelength in m; the right frequency and the slipped one both sit where a wrong verdict is still believable
+    ("8.0 mm", 0.008), ("34 m", 34), ("8.5 cm", 0.085), ("20 m", 20), ("5.0 cm", 0.05), ("6.8 mm", 0.0068)]
+CONC = {"ok": "so it is within the range of hearing", "high": "so it is above the range of hearing", "low": "so it is below the range of hearing"}
 WHYC = {"ok": "{f} Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing.",
         "high": "{f} Hz is above 20 000 Hz, so it is too high to hear.", "low": "{f} Hz is below 20 Hz, so it is too low to hear."}
 
 
-def grid4(fs, wfs, where, wplace, wnote):
-    """Options as a 2 x 2 grid: (right frequency or the slipped one) x (the right conclusion or another)."""
-    alt = wplace if wplace != where else {"low": "ok", "ok": "low", "high": "ok"}[where]
-    right = WHYC[where].format(f=fs)
-    return [("%s Hz, %s" % (fs, CONC[where]), ""),
-            ("%s Hz, %s" % (fs, CONC[alt]), "The frequency is right, but " + right),
-            ("%s Hz, %s" % (wfs, CONC[where]), wnote + " " + right),
-            ("%s Hz, %s" % (wfs, CONC[alt]), wnote + " " + right)]
+def zone(f):
+    return "low" if f < 20 else ("high" if f > 20000 else "ok")
+
+
+def near(f):
+    """The wrong verdict a student could believe for this frequency (misplacing a limit by a little, or 2000 Hz for 20 000 Hz).
+    Frequencies with no believable wrong verdict (below 10 Hz, 100-2000 Hz, above 50 000 Hz) are not used."""
+    if 10 <= f < 20 or 20000 < f <= 50000:
+        return "ok"
+    if 20 <= f <= 100:
+        return "low"
+    if 2000 < f <= 20000:
+        return "high"
+    raise AssertionError("no believable wrong verdict for %s Hz" % f)
+
+
+def grid4(f, wf, wnote):
+    """Options as a 2 x 2 grid: (right frequency or the slipped one) x (the verdict that fits that number or a believable wrong one).
+    Every option's verdict could be believed of its own number, so none can be dropped without working out the frequency."""
+    fs, wfs = num(f), num(wf)
+    right = WHYC[zone(f)].format(f=fs)
+    return [("%s Hz, %s" % (fs, CONC[zone(f)]), ""),
+            ("%s Hz, %s" % (fs, CONC[near(f)]), "The frequency is right, but " + right),
+            ("%s Hz, %s" % (wfs, CONC[zone(wf)]), wnote + " " + right),
+            ("%s Hz, %s" % (wfs, CONC[near(wf)]), wnote + " " + right)]
 
 
 rows = []
-for ls, L, where in WL:
+for ls, L in WL:
     f = r6(340 / L)
     fs = num(f)
-    if "cm" in ls:   # common slip: not changing cm to m
+    if not ls.endswith(" m"):   # common slip: not changing cm or mm to m
         Lr = float(ls.split()[0])
-        wf, wnote = r6(340 / Lr), "The wavelength must be in metres: %s = %s m. Then f = 340 ÷ %s = %s Hz." % (ls, num(L), num(L), fs)
-    else:            # common slip: f = v × λ
+        wf, wnote = r6(340 / Lr), "The wavelength must be in metres: %s = %s m. Then f = 340 ÷ %s = %s Hz." % (ls, dec(L), dec(L), fs)
+    else:                # common slip: f = v × λ
         wf, wnote = r6(340 * L), "That is v × λ. From v = f × λ, f = v ÷ λ = 340 ÷ %s = %s Hz." % (num(L), fs)
-    wfs = num(wf)
-    wplace = "ok" if 20 < wf < 20000 else ("high" if wf > 20000 else "low")
-    rows.append({"ls": ls, "opts": grid4(fs, wfs, where, wplace, wnote)})
+    rows.append({"ls": ls, "opts": grid4(f, wf, wnote)})
 tmcq("S73-06", "P3.24", 3, "A sound in air has a wavelength of {ls}. The speed of sound in air is 340 m/s. What is its frequency, and can a healthy young person hear it?",
      rows, "f = v ÷ λ, with λ in metres. Then compare with the range of human hearing, 20 Hz to 20 000 Hz.",
      ["range of hearing", "frequency", "wavelength"], not_with=["S73-01", "S73-02"])
@@ -183,24 +198,32 @@ spot("S73-07", "P3.24", 1, "A student decides whether a teenager with healthy he
      "The range of human hearing is 20 Hz to 20 000 Hz. 12 000 Hz is inside it, so the teenager can hear the whistle.",
      ["range of hearing", "frequency"], carried=[2, 3], not_with=["S73-01", "S73-02"])
 
-# frequency of a vibrating wire against its length: which lengths give a sound too low to hear?
+# frequency of two vibrating wires against length: which wire-and-length pairs give a sound too low to hear?
+# Two lines, so knowing "longer wire, lower note" is not enough: the 20 Hz crossing must be read for each wire.
 rows = []
 NG = 60   # points on each curve
-for kk, okL, noL in [(60, (1.0, 1.5, 2.0), (4.0, 4.5, 5.0)), (50, (1.0, 1.25, 1.5), (3.5, 4.0, 5.0)), (40, (0.8, 1.0, 1.25), (3.0, 3.5, 4.5))]:
-    v = {"kk": kk}
-    L0 = kk / 60   # the curve starts where f = 60 Hz
-    for i in range(NG):
-        L = round(L0 + (5 - L0) * i / (NG - 1), 4)
-        v["gx%d" % i], v["gy%d" % i] = L, round(kk / L, 4)
-    assert all(kk / x >= 26 for x in okL) and all(kk / x <= 15.5 for x in noL), kk   # well clear of 20 Hz
-    v["opts"] = [("%s m" % num(x), "") for x in noL] + [("%s m" % num(x), "At %s m the graph gives about %s Hz, which is above 20 Hz, so it can be heard." % (num(x), num(round(kk / x)))) for x in okL]
+for ka, kb, okP, noP in [(60, 40, (("P", 3.5), ("P", 4.5), ("Q", 2.5)), (("P", 2.5), ("Q", 1.5), ("P", 2.0))),
+                         (50, 30, (("P", 3.0), ("P", 4.0), ("Q", 2.0)), (("P", 2.0), ("Q", 1.25), ("Q", 1.0))),
+                         (70, 45, (("P", 4.0), ("P", 5.0), ("Q", 3.0)), (("P", 3.0), ("Q", 2.0), ("Q", 1.5)))]:
+    v = {"ca": num(ka / 20), "cb": num(kb / 20)}
+    K = {"P": ka, "Q": kb}
+    for w, kk in (("a", ka), ("b", kb)):
+        L0 = kk / 60   # each curve starts where f = 60 Hz
+        for i in range(NG):
+            L = round(L0 + (5 - L0) * i / (NG - 1), 4)
+            v["%sx%d" % (w, i)], v["%sy%d" % (w, i)] = L, round(kk / L, 4)
+    # every option at least one small square (2 Hz) clear of 20 Hz
+    assert all(K[w] / x <= 18 for w, x in okP) and all(K[w] / x >= 22 for w, x in noP), (ka, kb)
+    v["opts"] = [("Wire %s, %s m long" % (w, num(x)), "") for w, x in okP] + \
+                [("Wire %s, %s m long" % (w, num(x)), "Wire %s at %s m gives about %s Hz on the graph. That is above 20 Hz, so it can be heard." % (w, num(x), num(round(K[w] / x))))
+                 for w, x in noP]
     rows.append(v)
-npts = NG
-tmulti("S73-08", "P3.24", 3, "A long metal wire is stretched between two posts. A student changes the length of wire that vibrates and measures the frequency of the sound. The graph shows her results. For which lengths is the sound too low for a person to hear? Choose all that apply.", 3,
-       rows, "Read the length where the frequency falls to 20 Hz, the lowest frequency humans can hear. Longer wires vibrate more slowly, so every length beyond that point gives a sound too low to hear.",
+tmulti("S73-08", "P3.24", 3, "A student tests two stretched metal wires, P and Q. For each wire, she changes the length that vibrates and measures the frequency of the sound. The graph shows her results. Which of these give a sound too low for humans to hear? Choose all that apply.", 3,
+       rows, "For each wire, read the length where its line falls to 20 Hz, the lowest frequency humans can hear: {ca} m for wire P and {cb} m for wire Q. Any longer length of that wire vibrates more slowly, so its sound is too low to hear.",
        ["range of hearing", "frequency"],
        graph=dict(kind="line", xlabel="length of wire in m", ylabel="frequency in Hz", xmax=5, xstep=0.5, ymax=70, ystep=10,
-                  lines=[dict(pts=[["{gx%d}" % i, "{gy%d}" % i] for i in range(npts)])]))
+                  lines=[dict(pts=[["{ax%d}" % i, "{ay%d}" % i] for i in range(NG)], label="P"),
+                         dict(pts=[["{bx%d}" % i, "{by%d}" % i] for i in range(NG)], label="Q")]))
 
 mcq("S73-09", "P3.24", 2, "A loudspeaker is connected to a signal generator. A steady note is played, and the frequency is turned up slowly from 1000 Hz to 30 000 Hz. The loudspeaker keeps vibrating all the time. What does a teenager with healthy hearing notice?",
     [o("The note gets higher, then can't be heard above about 20 000 Hz.", True),
@@ -233,7 +256,7 @@ for d, ti in [(51, 0.30), (66, 0.40), (85, 0.50), (70, 0.40), (48, 0.30), (99, 0
 for d, n, tt in [(51, 20, 6.0), (66, 20, 8.0), (85, 10, 5.0), (70, 20, 8.0), (48, 20, 6.0), (99, 10, 6.0)]:
     v.append({"band": 1, "D": d, "TI": r6(tt / n), "TT": tt, "N": n, "answer": r6(2 * d * n / tt),
               "q": "A student stands %d m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times %d intervals between claps: %s s. Calculate the speed of sound." % (d, n, "%.1f" % tt)})
-for d, a, b, c in [(51, 5.9, 6.0, 6.1), (66, 8.1, 7.9, 8.0), (85, 9.8, 10.1, 10.1), (70, 8.2, 7.8, 8.0), (48, 6.1, 5.9, 6.0)]:
+for d, a, b, c in [(52, 6.3, 5.8, 6.2), (61, 7.4, 6.9, 7.3), (75, 9.0, 8.5, 8.9), (81, 9.7, 9.2, 9.6), (50, 6.1, 5.6, 6.0)]:   # the mean is none of the readings
     tt = r6((a + b + c) / 3)
     v.append({"band": 2, "D": d, "TI": r6(tt / 20), "TT": tt, "N": 20, "answer": r6(2 * d * 20 / tt),
               "q": "A student stands %d m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: %s s, %s s and %s s. Calculate the speed of sound." % (d, "%.1f" % a, "%.1f" % b, "%.1f" % c)})
@@ -242,11 +265,11 @@ numeric("S73-11", "P3.25", 2, "{q}", "m/s", v,
         ["speed of sound", "echo", "mean"], wrong_from=["D/TI", "2*D/TT", "D/TT", "D*N/TT", "TI/(2*D)", "2*D*TI"])
 split("S73-11", lambda v: v["band"], notes=("time between claps given", "time for several intervals", "mean of repeats first"), levels=(2, 2, 3))
 
-mcq("S73-12", "P3.25", 2, "Two students measure the speed of sound. One bangs two blocks together. The other, some distance away, times from seeing the blocks hit to hearing the bang. Why should they stand at least 100 m apart, not 10 m apart?",
-    [o("So the travel time is long enough to time by hand", True),
-     o("So the sound can reach its full speed", why="Sound travels at a steady speed through still air from the moment it is made. The problem with 10 m is that 0.03 s is far too short to time by hand."),
-     o("So the light can reach the person timing", why="Light crosses 10 m or 100 m almost instantly. The problem is the sound's time: over 10 m it is only about 0.03 s, shorter than human reaction time."),
-     o("So the sound is loud enough to hear clearly", why="A sound gets quieter the further it travels, not louder. The reason is the time: over 10 m it is far too short to measure by hand.")],
+mcq("S73-12", "P3.25", 2, "Two students measure the speed of sound. One bangs two blocks together. The other, some distance away, uses a stopwatch, started on seeing the blocks hit and stopped on hearing the bang. Why should they stand at least 100 m apart, not 10 m apart?",
+    [o("So the time taken is long enough to measure", True),
+     o("So the sound has room to reach its full speed", why="Sound travels at a steady speed through still air from the moment it is made. The problem with 10 m is that 0.03 s is far too short to time by hand."),
+     o("So the light has time to reach the person timing", why="Light crosses 10 m or 100 m almost instantly. The problem is the sound's time: over 10 m it is only about 0.03 s, shorter than human reaction time."),
+     o("So the echo of the bang is not heard by mistake", why="Standing further apart doesn't stop echoes. The problem with 10 m is the time: about 0.03 s, far shorter than human reaction time.")],
     "Over 10 m, sound takes only about 0.03 s, much shorter than a person's reaction time (about 0.2 s). A larger distance gives a longer time, so the reaction-time error is a smaller part of it.",
     ["speed of sound", "reaction time", "accuracy"])
 
@@ -254,21 +277,22 @@ multi("S73-13", "P3.25", 2, "Two students measure the speed of sound by timing a
       [o("Repeat the timing several times and work out a mean", True),
        o("Stand further apart, for example 300 m apart", True),
        o("Measure the distance between them with a trundle wheel", True),
-       o("Measure the distance between them with a 30 cm ruler", why="A ruler has to be put down hundreds of times over a field, adding errors each time. Use a trundle wheel or a long tape measure."),
-       o("Stand closer together so that the bang sounds louder", why="A shorter distance gives a shorter time, so reaction time becomes a bigger part of it. Stand further apart."),
+       o("Use a stopwatch reading to 0.01 s to remove reaction time", why="A finer stopwatch reading doesn't make the person any quicker: reaction time is still about 0.2 s. A longer distance and a mean of repeats make it matter less."),
+       o("Choose a windy day so that the sound carries further", why="Wind blowing along the field speeds the sound up or slows it down, so the result isn't the speed in still air. Choose a calm day."),
        o("Start the stopwatch when the bang is heard, not seen", why="The person timing hears the bang only when it has arrived, so the timing would miss the whole journey. Start on seeing the blocks hit.")],
-      "Use a large distance measured with a trundle wheel or long tape measure, start timing on seeing the bang made, and repeat to find a mean. A longer time makes reaction-time errors a smaller part of the reading.",
+      "Use a large distance measured with a trundle wheel or long tape measure, start timing on seeing the bang made, choose a calm day, and repeat to find a mean. A longer time makes reaction-time errors a smaller part of the reading.",
       ["speed of sound", "accuracy", "mean", "reaction time"], not_with=["S73-12", "S73-14", "S73-18", "S73-19", "S73-23"])
 
 typed("S73-14", "P3.25", 1, "Two students stand about 200 m apart on a playing field to measure the speed of sound. Name a suitable instrument for measuring the distance between them.", "A few words",
       ["trundle wheel", "a trundle wheel", "trundle wheels", "tape measure", "a tape measure", "measuring tape", "a long tape measure", "long tape measure",
        "100 m tape measure", "a 100 m tape measure", "30 m tape measure", "a 30 m tape measure", "surveyor's tape", "surveyors tape", "measuring wheel", "a measuring wheel",
        "laser rangefinder", "a laser rangefinder", "laser range finder", "laser distance meter", "laser measure", "a laser distance measurer", "click wheel",
-       "trundle wheel or tape measure", "metre tape", "long measuring tape", "trundle wheel not a ruler", "a trundle wheel, not a ruler", "tape measure not a ruler"],
-      ["ruler", "metre rule", "metre ruler", "a ruler", "30 cm ruler", "stopwatch", "timer", "stop clock", "oscilloscope", "microphone", "speedometer", "metre stick", "tape"],
+       "trundle wheel or tape measure", "metre tape", "long measuring tape", "trundle wheel not a ruler", "a trundle wheel, not a ruler", "tape measure not a ruler",
+       "long tape measure not a ruler", "a long tape measure, not a ruler", "trundle wheel not a metre ruler", "long tape", "a long tape", "100 m tape", "a 100 m tape", "100m tape", "50 m tape", "a 50 m tape", "50m tape", "30 m tape", "a 30 m tape"],
+      ["ruler", "metre rule", "metre ruler", "a ruler", "30 cm ruler", "stopwatch", "timer", "stop clock", "oscilloscope", "microphone", "speedometer", "metre stick", "tape", "sticky tape"],
       ["Trundle wheel", "a trundle wheel", "trundel wheel", "trundle weel", "a long tape measure", "tape measure", "measuring tape", "a 100 m tape measure",
        "measuring wheel", "laser rangefinder", "a laser distance meter", "surveyors tape", "a trundle wheel (click wheel)", "use a trundle wheel",
-       "trundle wheel or a long tape measure"],
+       "trundle wheel or a long tape measure", "100 m tape", "a 50 m tape", "long tape", "a 30 m tape", "100m tape", "a long tape measure, not a ruler"],
       ["ruler", "metre ruler", "a 30 cm ruler", "stopwatch", "timer", "oscilloscope", "microphone", "metre stick", "a ruler, many times", "light gate", "sticky tape"],
       "A trundle wheel or a long tape measure can measure hundreds of metres in one go. A ruler or metre rule would need to be moved hundreds of times, adding an error each time.",
       ["trundle wheel", "tape measure", "speed of sound"],
@@ -284,15 +308,16 @@ typed("S73-14", "P3.25", 1, "Two students stand about 200 m apart on a playing f
           "oscilloscope": "An oscilloscope displays a signal; it doesn't measure 200 m on a field. Use a trundle wheel or long tape measure.",
           "microphone": "A microphone picks up sound; it doesn't measure distance. Use a trundle wheel or long tape measure.",
           "speedometer": "A speedometer measures speed, not distance. Use a trundle wheel or long tape measure.",
-          "tape": "Say which: a tape measure (or a trundle wheel)."},
-      accept_if=[["trundle"], ["tape", "measure"], ["measuring", "tape"], ["measuring", "wheel"], ["laser"], ["surveyor"], ["surveyors"]],
+          "tape": "Say which: a tape measure (or a trundle wheel).",
+          "sticky tape": "Sticky tape doesn't measure anything. Use a long tape measure or a trundle wheel."},
+      accept_if=[["trundle"], ["tape", "measure"], ["measuring", "tape"], ["measuring", "wheel"], ["laser"], ["surveyor"], ["surveyors"], ["m", "tape"], ["long", "tape"]],
       reject_words=["ruler", "rule", "stick", "stopwatch", "timer", "clock", "not", "sticky"])
 
 mcq("S73-15", "P3.25", 2, "Students measure the speed of sound across a playing field on several different days, using the same method each time. Which of these could make their results differ from one day to another?",
     [o("The temperature of the air", True),
      o("The loudness of the bang", why="A louder bang has a bigger amplitude, but it travels at the same speed. All sounds travel at the same speed through the same air."),
      o("The pitch of the bang", why="Sounds of every frequency travel at the same speed through the same air, so a higher or lower bang arrives at the same time."),
-     o("The mass of the wooden blocks", why="The blocks only make the bang. Once made, the sound's speed depends on the air it travels through, not on what made it.")],
+     o("The length of the grass", why="Long grass may soak up a little sound, making it quieter, but the sound travels through the air above it. Its speed depends on the air, mainly its temperature.")],
     "The speed of sound depends on the air it travels through: its temperature, and also the wind. It does not depend on how loud the sound is or its frequency. Keep conditions the same, or take all readings at the same time.",
     ["speed of sound", "control variable", "temperature"])
 
@@ -334,18 +359,18 @@ mcq("S73-18", "P3.25", 2, "In a speed of sound experiment, the student with the 
 cols("S73-19", "P3.25", 1, "Two students measure the speed of sound across a playing field. Which instrument should they use for each measurement? Choose one answer in each column.",
      [("Distance between the students", [o("Trundle wheel", True), o("Stopwatch", why="A stopwatch measures time. Measure the distance with a trundle wheel."),
                                          o("Metre ruler", why="A metre ruler is far too short for a field: moving it hundreds of times adds errors. Use a trundle wheel."),
-                                         o("Thermometer", why="A thermometer measures temperature. Measure the distance with a trundle wheel.")]),
+                                         o("Oscilloscope", why="An oscilloscope displays a signal against time; it can't measure the distance across a field. Use a trundle wheel.")]),
       ("Time for the sound to travel", [o("Stopwatch", True), o("Trundle wheel", why="A trundle wheel measures distance. Time the sound with a stopwatch."),
                                         o("Metre ruler", why="A ruler measures distance. Time the sound with a stopwatch."),
-                                        o("Thermometer", why="A thermometer measures temperature. Time the sound with a stopwatch.")])],
+                                        o("Oscilloscope", why="An oscilloscope needs a microphone wired to it, and the students are hundreds of metres apart. Time the sound with a stopwatch, started on seeing the bang made.")])],
      "Distance with a trundle wheel (or long tape measure); time with a stopwatch, started on seeing the bang made and stopped on hearing it. Then speed = distance ÷ time.",
      ["trundle wheel", "stopwatch", "speed of sound"], not_with=["S73-14"])
 
 mcq("S73-20", "P3.25", 2, "A student improves her speed of sound experiment. She puts two microphones a measured distance apart, in line with a loudspeaker. A timer starts when a click reaches the first microphone and stops when it reaches the second. Why is this better than timing by hand with a stopwatch?",
-    [o("No human reaction time is involved in the timing.", True),
-     o("The sound travels faster between two microphones.", why="Microphones don't change the speed of sound. The gain is that the timer starts and stops itself, with no reaction time."),
-     o("The microphones make the click louder, so it travels further.", why="Microphones pick up sound; they don't make it louder or faster. The gain is that the timing has no human reaction time."),
-     o("The timer measures the distance as well as the time.", why="The distance between the microphones still has to be measured, with a tape measure or ruler. The gain is in the timing: no reaction time.")],
+    [o("The timer starts and stops with no human reaction time.", True),
+     o("A click is sharper than a bang, so it is easier to hear.", why="A click is easy to pick out, but nobody has to hear it here: the microphones start and stop the timer, so there is no reaction time."),
+     o("The microphones can be much further apart than two people.", why="The microphones are usually only a few metres apart. Because the timer has no reaction time, even a short distance can be timed."),
+     o("The timer shows the speed of sound without any calculation.", why="The timer measures only the time. The speed still has to be worked out: distance ÷ time.")],
     "Timing by hand adds reaction time at the start and the stop. An electronic timer started and stopped by microphones removes this, so even short distances can be timed accurately.",
     ["speed of sound", "reaction time", "accuracy"])
 
@@ -365,15 +390,17 @@ spot("S73-22", "P3.25", 2, "Two students stand 0.68 km apart. A bang takes 2.0 s
       o("= 6.8 m", why="That divides by 10. 1 km = 1000 m, so multiply: 0.68 × 1000 = 680 m."),
       o("= 0.00068 m", why="That divides by 1000. A kilometre is bigger than a metre, so multiply: 0.68 × 1000 = 680 m.")],
      "0.68 km = 680 m, so speed = 680 ÷ 2.0 = 340 m/s. 34 m/s should look wrong: sound in air travels at about 340 m/s.",
-     ["speed of sound", "units"], carried=[2, 3])
+     ["speed of sound", "units"], carried=[2, 3], not_with=["S73-10"])
 
 typed("S73-23", "P3.25", 1, "A student times a bang over the same distance five times. What should she work out from her five times before she calculates the speed of sound?", "One word or a short phrase",
       ["mean", "the mean", "average", "an average", "mean time", "the mean time", "average time", "the average time", "a mean", "mean of the times",
        "the mean of the five times", "average of the times", "mean value", "the mean leaving out any anomalous results", "mean without anomalies",
-       "mean excluding anomalies", "an average time", "mean average", "the mean average"],
+       "mean excluding anomalies", "an average time", "mean average", "the mean average", "the mean, not the median", "mean not median",
+       "the mean, not the total", "mean not the total"],
       ["total", "sum", "range", "median", "mode", "total time", "difference", "speed", "the sum of the times"],
       ["Mean", "the mean", "average", "the mean time", "an average of the times", "mean of the five times", "avarage", "the average time",
-       "mean, leaving out any anomalous results", "the mean, ignoring anomalies", "mean average"],
+       "mean, leaving out any anomalous results", "the mean, ignoring anomalies", "mean average", "add them up and divide by 5",
+       "add the times together and divide by five", "the total divided by 5", "the mean, not the median", "sum of the times divided by 5"],
       ["total", "the total time", "sum", "range", "median", "mode", "the largest time", "the smallest time", "speed", "difference"],
       "Repeat the timing and find the mean (leaving out any anomalous reading). The mean reduces the effect of random errors such as reaction time.",
       ["mean", "repeat readings", "anomalous result"],
@@ -386,7 +413,8 @@ typed("S73-23", "P3.25", 1, "A student times a bang over the same distance five 
           "difference": "The speed needs one time for the journey: the mean of the readings.",
           "speed": "Speed comes after. First find the mean time.",
           "the sum of the times": "The sum of five times is five journeys. Divide by 5 to get the mean."},
-      accept_if=[["mean"], ["average"]], reject_words=["not", "median", "mode", "range", "total", "sum"],
+      accept_if=[["mean"], ["average"], ["add", "divide"], ["total", "divide"], ["sum", "divide"], ["total", "divided"], ["sum", "divided"]],
+      reject_words=["not", "median", "mode", "range"],
       not_with=["S73-13", "S73-17"])
 
 # ---------------- S73 Spot the error practice set ----------------
@@ -394,8 +422,8 @@ spot("S73-61", "P3.25", 2, "Two students stand 400 m apart. A bang takes 1.25 s 
      ["Distance = 400 m", "Time = 1.25 s", "Speed = distance ÷ time", "= 1.25 ÷ 400", "= 0.003 m/s"], 3,
      [o("= 400 ÷ 1.25", True),
       o("= 400 × 1.25", why="Speed = distance ÷ time, not distance × time."),
-      o("= (2 × 400) ÷ 1.25", why="The bang travels once from one student to the other. Only an echo goes there and back."),
-      o("= 400 ÷ (2 × 1.25)", why="The time is for one journey, so it isn't doubled. Speed = 400 ÷ 1.25.")],
+      o("= 2 × 400 ÷ 1.25", why="The bang travels once from one student to the other, so the distance isn't doubled. Only an echo goes there and back."),
+      o("= 2 × 400 × 1.25", why="The distance isn't doubled (only an echo goes there and back), and speed = distance ÷ time, not distance × time.")],
      "Speed = distance ÷ time = 400 ÷ 1.25 = 320 m/s. 0.003 m/s should look wrong: sound in air travels at about 330–340 m/s.",
      ["speed of sound"], carried=[4], practice=True)
 spot("S73-62", "P3.25", 2, "A student plans how to measure the speed of sound using echoes.",
@@ -408,21 +436,21 @@ spot("S73-62", "P3.25", 2, "A student plans how to measure the speed of sound us
      "At 10 m, the sound goes there and back in about 0.06 s, too fast to clap in time with or measure. At 50 m or more, each interval is about 0.3 s, and timing 20 of them gives a time of several seconds.",
      ["echo", "speed of sound", "reaction time"], practice=True)
 spot("S73-63", "P3.24", 1, "A teenager with healthy hearing listens to a loudspeaker connected to a signal generator.",
-     ["The frequency is turned up slowly from 1000 Hz.", "The note gets higher as the frequency rises.",
-      "She stops hearing the note at about 2000 Hz.", "This is the top of the range of human hearing."], 2,
-     [o("She stops hearing the note at about 20 000 Hz.", True),
-      o("She stops hearing the note at about 200 Hz.", why="The note started at 1000 Hz and she heard it, so she can't stop at 200 Hz. The top of the range is about 20 000 Hz."),
-      o("She stops hearing the note at about 200 000 Hz.", why="200 000 Hz is ten times too high. The top of the range of human hearing is about 20 000 Hz."),
-      o("She stops hearing the note at about 20 Hz.", why="20 Hz is the bottom of the range. Turning the frequency up, she stops hearing at the top: about 20 000 Hz.")],
-     "The range of human hearing is 20 Hz to 20 000 Hz. A teenager with healthy hearing hears the note rise until about 20 000 Hz.",
+     ["The frequency starts at 30 000 Hz and is turned down slowly.", "At first she hears nothing at all.",
+      "She starts to hear the note at about 2000 Hz.", "This is the top of the range of human hearing."], 2,
+     [o("She starts to hear the note at about 20 000 Hz.", True),
+      o("She starts to hear the note at about 200 Hz.", why="200 Hz is a low hum, far inside the range. Coming down from 30 000 Hz, she first hears the note at the top of the range: about 20 000 Hz."),
+      o("She starts to hear the note at about 200 000 Hz.", why="The frequency started at 30 000 Hz, so it never reaches 200 000 Hz. The top of the range is about 20 000 Hz."),
+      o("She starts to hear the note at about 20 Hz.", why="20 Hz is the bottom of the range. Coming down from 30 000 Hz, she first hears the note at the top: about 20 000 Hz.")],
+     "The range of human hearing is 20 Hz to 20 000 Hz. Turning the frequency down from 30 000 Hz, a teenager with healthy hearing first hears the note at about 20 000 Hz.",
      ["range of hearing", "frequency"], practice=True)
 spot("S73-64", "P3.25", 3, "A student explains an anomalous reading from his speed of sound experiment.",
      ["The stopwatch was started late on one run.", "So the time recorded is longer than the true time.",
       "So the speed worked out from it is too low.", "This reading should be left out of the mean."], 1,
      [o("So the time recorded is shorter than the true time.", True),
-      o("So the time recorded is half the true time.", why="Starting late cuts only a little time off the start (about a reaction time), so the reading is a little shorter, not halved."),
-      o("So the distance recorded is shorter than the true distance.", why="The distance is measured separately with a trundle wheel and doesn't change. Starting late cuts time off the reading."),
-      o("So the distance recorded is longer than the true distance.", why="The distance is measured separately with a trundle wheel and doesn't change. Starting late cuts time off the reading.")],
+      o("So the time recorded is not affected.", why="Only the start was late; the stop was on time. So the stopwatch missed the first part of the journey, and the time recorded is too short."),
+      o("So the time recorded is longer by one reaction time.", why="A late start means the stopwatch runs for less time, not more: it misses the first part of the journey, so the time is too short."),
+      o("So the sound travelled more slowly on that run.", why="The sound's speed doesn't change from run to run. The error is in the timing: starting late cuts time off the reading.")],
      "Starting the stopwatch late misses part of the journey, so the time is too short and speed = distance ÷ time comes out too high. Leave the anomaly out of the mean.",
      ["anomalous result", "speed of sound", "reaction time"], carried=[2], practice=True)
 
@@ -505,12 +533,12 @@ numeric("S74-05", "P3.26", 2, "A microphone picks up a steady note. The graph sh
         graph=screen([dict(pts=pts)]), tol={"abs_from_tmax": 1})
 
 # ---------------- P3.27 practical: frequency from an oscilloscope trace ----------------
-mcq("S74-06", "P3.27", 1, "On an oscilloscope trace of a sound, one complete wave spans 4 squares across the screen. The time base is 2 ms per square. What does 4 × 2 ms = 8 ms give?",
+mcq("S74-06", "P3.27", 1, "On an oscilloscope trace of a sound, one complete wave spans 4 squares across the screen, which is 10 squares wide. The time base is 2 ms per square. What does 4 × 2 ms = 8 ms give?",
     [o("The time period of the wave", True),
-     o("The frequency of the wave", why="Frequency is in Hz, waves per second. 8 ms is a time: the time for one complete wave. Then f = 1 ÷ T."),
-     o("The wavelength of the wave", why="Wavelength is a distance in metres. Across an oscilloscope screen is time, so this is the time for one wave: the period."),
-     o("The amplitude of the wave", why="Amplitude is read up the screen, from the middle line to the top of a wave. Across the screen gives a time: the period.")],
-    "Squares for one complete wave × time base = the time period, T. Then frequency f = 1 ÷ T, with T in seconds: 8 ms = 0.008 s, so f = 125 Hz.",
+     o("The time for half of one wave", why="4 squares cover one complete wave, crest to the next crest, so 8 ms is the time for a whole wave: the time period."),
+     o("The time shown across the whole screen", why="The screen is 10 squares across, so it shows 10 × 2 ms = 20 ms. 4 squares cover one complete wave, so 8 ms is the time period."),
+     o("The time the sound takes to arrive", why="The trace doesn't show when the sound reached the microphone. 4 squares cover one complete wave, so 8 ms is the time period.")],
+    "Squares for one complete wave × time base = the time period, T, the time for one complete wave. Then frequency f = 1 ÷ T, with T in seconds: 8 ms = 0.008 s, so f = 125 Hz.",
     ["time period", "time base", "oscilloscope"])
 
 MS = {"ms": 0.001, "µs": 0.000001}
@@ -547,7 +575,7 @@ for vv in v:
 numeric("S74-11", "P3.27", 2, "A microphone picks up a steady note. The graph shows the trace on the oscilloscope screen. The time base is {tb} ms per square. Calculate the frequency of the note.", "Hz", v,
         "Count the squares across for one complete wave (crest to next crest, or across several waves and divide). Multiply by the time base to get the period T, change ms to s, then f = 1 ÷ T.",
         ["time period", "time base", "frequency"], wrong_from=["1/(P*tb)", "P*tb/1000", "1000/(10*tb)", "1000/tb", "500/(P*tb)", "2000/(P*tb)"],
-        graph=screen([dict(pts=pts)]), tol={"abs_from_tmax": 1}, not_with=["S74-05"])
+        graph=screen([dict(pts=pts)]), tol={"abs_from_tmax": 1}, not_with=["S74-05", "S74-10", "S74-12"])
 
 v = []
 for n, tb in [(4, 0.5), (5, 2), (2.5, 2), (4, 5), (5, 0.2), (2, 2.5)]:
@@ -567,11 +595,11 @@ mcq("S74-13", "P3.27", 1, "A student has a steady trace of a sound on an oscillo
 
 multi("S74-14", "P3.27", 2, "A student uses an oscilloscope to find the frequency of the note from a tuning fork. Which of these are part of a good method? Choose all that apply.",
       [o("Connect a microphone to the oscilloscope and hold it near the tuning fork", True),
-       o("Adjust the time base so a few complete waves fill the screen", True),
+       o("Adjust the time base until a few whole waves are on the screen", True),
        o("Measure across several complete waves and divide by the number of waves", True),
-       o("Connect a loudspeaker to the oscilloscope to pick up the note", why="A loudspeaker turns a signal into sound. To pick up the note and give a signal, use a microphone."),
+       o("Read the frequency from the dial of a signal generator", why="A signal generator makes a signal at a frequency you set; it can't measure the tuning fork's note. Pick the note up with a microphone and read the trace."),
        o("Measure the height of a wave to find the time period", why="Height (up the screen) gives the amplitude. The time period is read across the screen."),
-       o("Turn the time base up until a single wave fills the screen", why="Turning the time base up (more ms per square) puts more waves on the screen, not fewer. Several complete waves also give a more accurate reading than one.")],
+       o("Strike the fork harder so that more waves fit on the screen", why="Striking harder makes a louder sound: taller waves, not more of them. The fork's frequency, and so the number of waves, stays the same.")],
       "Microphone into the oscilloscope; adjust the time base for a few clear waves; count squares across several complete waves, divide by the number of waves, multiply by the time base to get T; then f = 1 ÷ T.",
       ["microphone", "time base", "time period", "frequency"], not_with=["S74-04", "S74-13"])
 
@@ -609,21 +637,21 @@ numeric("S74-18", "P3.27", 3, "A steady note of {Fs} Hz is displayed on an oscil
         not_with=["S74-17"])
 
 rows = []
-for n, tb, tu in [(4, 10, "µs"), (4, 5, "ms"), (5, 20, "ms"), (2, 10, "µs"), (4, 0.1, "ms"), (2.5, 2, "ms")]:
+WV = {1: "One complete wave spans {n} squares across the screen", 2: "Two complete waves fill the screen, which is 10 squares across"}
+for k, n, tb, tu in [(1, 4, 10, "µs"), (2, 5, 4, "ms"), (2, 5, 20, "µs"), (1, 2.5, 10, "µs"), (2, 5, 2.5, "ms"), (2, 5, 25, "µs")]:
     T = n * tb * MS[tu]
     f = r6(1 / T)
     fs = num(f)
-    where = "ok" if 20 < f < 20000 else ("high" if f >= 20000 else "low")
-    if tu == "µs":   # slip: µs taken as ms
+    if k == 1:   # slip: µs taken as ms
         wf = r6(1 / (n * tb * 0.001))
         wnote = "1 µs = 0.000 001 s, not 0.001 s. So T = %s × %s µs = %s s, and f = 1 ÷ %s = %s Hz." % (num(n), num(tb), dec(T), dec(T), fs)
-    else:            # slip: time base left in ms
-        wf = r6(1 / (n * tb))
-        wnote = "The period must be in seconds: %s × %s ms = %s s, so f = 1 ÷ %s = %s Hz." % (num(n), num(tb), dec(T), dec(T), fs)
-    wplace = "ok" if 20 < wf < 20000 else ("high" if wf >= 20000 else "low")
-    rows.append({"ns": num(n), "tbs": num(tb), "tu": tu, "opts": grid4(fs, num(wf), where, wplace, wnote)})
-tmcq("S74-19", "P3.27", 3, "A microphone picks up a sound and an oscilloscope displays it. One complete wave spans {ns} squares across the screen, with the time base at {tbs} {tu} per square. What is the frequency, and can a healthy young person hear the sound?",
-     rows, "T = squares × time base, in seconds (1 ms = 0.001 s, 1 µs = 0.000 001 s); then f = 1 ÷ T. Compare with the range of human hearing, 20 Hz to 20 000 Hz.",
+    else:        # slip: the whole screen taken as one wave
+        wf = r6(1 / (10 * tb * MS[tu]))
+        wnote = "Two waves fill the 10 squares, so one wave spans 5 squares, not 10. T = 5 × %s %s = %s s, so f = 1 ÷ %s = %s Hz." % (num(tb), tu, dec(T), dec(T), fs)
+    rows.append({"wv": WV[k].format(n=num(n)), "tbs": num(tb), "tu": tu, "note": " (1 µs = 0.000 001 s)" if tu == "µs" else "",
+                 "opts": grid4(f, wf, wnote)})
+tmcq("S74-19", "P3.27", 3, "A microphone picks up a sound and an oscilloscope displays it. {wv}. The time base is {tbs} {tu} per square{note}. What is the frequency, and can a healthy young person hear the sound?",
+     rows, "T = squares for one complete wave × time base, in seconds (1 ms = 0.001 s, 1 µs = 0.000 001 s); then f = 1 ÷ T. Compare with the range of human hearing, 20 Hz to 20 000 Hz.",
      ["time period", "frequency", "range of hearing"])
 
 # ---------------- P3.28 pitch and frequency ----------------
@@ -639,7 +667,7 @@ cols("S74-21", "P3.28", 2, "A singer sings a higher note than before, just as lo
      [("The frequency of the sound is", [o("Higher", True), o("Lower", why="A higher note means more vibrations each second: a higher frequency."),
                                          o("The same", why="Pitch depends on frequency, so a higher note must have a higher frequency.")]),
       ("On the screen there are", [o("More waves across it", True), o("Fewer waves across it", why="A higher frequency gives a shorter period, so each wave takes fewer squares and more fit across the screen."),
-                                   o("Taller waves", why="Taller waves mean a bigger amplitude: a louder sound. She sings just as loudly, so the height stays the same.")])],
+                                   o("The same number of waves across it", why="A higher note has a higher frequency and a shorter period, so each wave takes fewer squares and more fit across the screen.")])],
      "Higher pitch means higher frequency and a shorter time period. With the same time base, each wave spans fewer squares, so more waves fit across the screen. The height (amplitude) depends on loudness.",
      ["pitch", "frequency", "time period"], not_with=["S74-20"])
 
@@ -650,7 +678,7 @@ twotier("S74-22", "P3.28", 2, "Two notes are displayed on an oscilloscope with t
         "Why?",
         [o("B's waves last less time, so B has the higher frequency.", True, sup="B"),
          o("A's waves are wider, so A has the higher frequency.", why="Wider waves on the screen last longer: a longer period, so a lower frequency.", sup="A"),
-         o("A's waves are wider, so A vibrates with more energy.", why="Width across the screen is time, not energy. A's waves last longer, so A has the lower frequency and lower pitch.", sup="A"),
+         o("Both traces use the same time base, so the pitch is the same.", why="The time base is a setting on the oscilloscope, not a property of the notes. With the same setting, B's waves span fewer squares, so B has the higher frequency.", sup="They have the same pitch"),
          o("The traces are the same height, so the pitch is the same.", why="Height shows amplitude, which sets loudness. Pitch depends on frequency, read across the screen.", sup="They have the same pitch")],
         "With the same time base, B's period is half of A's, so B's frequency is twice A's: B has the higher pitch. The equal heights mean the two notes are equally loud.",
         ["pitch", "frequency", "time period"], not_with=["S74-20", "S74-21"])
@@ -706,14 +734,14 @@ spot("S74-25", "P3.28", 2, "A student explains why a short guitar string gives a
      ["The short string vibrates more times each second.", "So it has a shorter time period.", "So it has a larger amplitude.", "So the note has a higher pitch."], 2,
      [o("So it has a higher frequency.", True),
       o("So it has a lower frequency.", why="A shorter time period means more vibrations each second: a higher frequency."),
-      o("So it has a smaller amplitude.", why="Amplitude sets loudness, not pitch. The link to pitch is frequency: more vibrations each second, a higher frequency."),
-      o("So it has a longer wavelength.", why="Pitch depends on frequency. More vibrations each second means a higher frequency.")],
+      o("So it has a higher wave speed.", why="All sounds travel at the same speed through the same air. More vibrations each second means a higher frequency."),
+      o("So it has a lower wave speed.", why="All sounds travel at the same speed through the same air, high notes and low. The link to pitch is frequency: more vibrations each second, a higher frequency.")],
      "More vibrations each second means a shorter time period and a higher frequency, and a higher frequency gives a higher pitch. Amplitude sets the loudness. Examiners report students confusing amplitude and frequency with loudness and pitch.",
      ["pitch", "frequency", "amplitude"], not_with=["S74-20", "S74-24"])
 
 # ---------------- P3.29 loudness and amplitude ----------------
 mcq("S74-26", "P3.29", 1, "A drum is hit harder, so it makes a louder sound of the same pitch. How does its trace on an oscilloscope change, with the same settings?",
-    [o("The waves get taller; the number of waves on the screen stays the same.", True),
+    [o("The waves get taller, and the same number fit across the screen.", True),
      o("The waves get taller, and more waves fit across the screen.", why="Taller waves are right. But the pitch is the same, so the frequency is the same and so is the number of waves."),
      o("The waves stay the same height, and more waves fit across the screen.", why="More waves would mean a higher frequency and a higher pitch. A louder sound has a bigger amplitude: taller waves."),
      o("The waves stay the same height, and fewer waves fit across the screen.", why="Fewer waves would mean a lower pitch. A louder sound has a bigger amplitude: taller waves.")],
@@ -742,21 +770,22 @@ typed("S74-27", "P3.29", 1, "A student plucks a guitar string gently and then ha
 
 twotier("S74-28", "P3.29", 2, "A loudspeaker plays a steady note. A student moves a microphone further away from it. The microphone is connected to an oscilloscope, and the settings are not changed.",
         "What happens to the trace?",
-        [o("The waves get shorter, but stay the same width", True),
-         o("The waves get shorter and wider", why="Shorter is right: the sound is quieter. But the note is the same, so the frequency and the width of each wave stay the same."),
-         o("The waves stay the same height, but get wider", why="Wider waves would mean a lower frequency, but the note is unchanged. Further away, the sound is quieter, so the waves get shorter.")],
+        [o("The amplitude gets smaller, and the time period stays the same" , True),
+         o("The amplitude gets smaller, and the time period gets longer", why="A smaller amplitude is right: the sound is quieter further away. But the note is the same, so the frequency and the time period don't change."),
+         o("The amplitude stays the same, and the time period gets longer", why="The note is unchanged, so the time period is the same. Further away the sound is quieter, so the amplitude is smaller."),
+         o("The amplitude stays the same, and the time period stays the same", why="The time period is right: the note is unchanged. But further away the sound is quieter, so the amplitude is smaller.")],
         "Why?",
-        [o("The sound is quieter there, but its frequency is unchanged.", True, sup="The waves get shorter, but stay the same width"),
-         o("The sound is quieter there, and its frequency falls with distance.", why="Frequency is set by the source and doesn't change as the sound travels.", sup="The waves get shorter and wider"),
-         o("The sound has further to travel, so each wave takes longer to arrive.", why="Every wave takes the same extra time to arrive, so they are still the same time apart. The period and frequency don't change.", sup="The waves get shorter and wider"),
-         o("The sound is just as loud, but takes longer to reach the microphone.", why="The sound spreads out as it travels, so it is quieter further away: a smaller amplitude.", sup="The waves stay the same height, but get wider")],
-        "Further from the loudspeaker the sound is quieter, so the amplitude, the height of the waves, is smaller. The note is the same, so the frequency, and the width of each wave on the screen, doesn't change.",
-        ["amplitude", "loudness", "frequency"], not_with=["S74-26"])
+        [o("It is quieter there, but the loudspeaker still vibrates just as often.", True, sup="The amplitude gets smaller, and the time period stays the same"),
+         o("The sound loses energy as it travels, so its frequency falls.", why="Frequency is set by the source and doesn't change as the sound travels. Losing energy makes the sound quieter: a smaller amplitude.", sup="The amplitude gets smaller, and the time period gets longer"),
+         o("The sound has further to travel, so each wave takes longer to arrive.", why="Every wave takes the same extra time to arrive, so they are still the same time apart. The time period doesn't change; the amplitude gets smaller.", sup="The amplitude stays the same, and the time period gets longer"),
+         o("The note from the loudspeaker is the same, so the trace does not change.", why="The note is the same, so the time period is unchanged. But the sound spreads out as it travels, so it is quieter further away: a smaller amplitude.", sup="The amplitude stays the same, and the time period stays the same")],
+        "Further away the sound is quieter, so the amplitude is smaller. The frequency is unchanged, so the time period on the screen is the same.",
+        ["amplitude", "loudness", "frequency", "time period"], not_with=["S74-26"])
 
-cols("S74-29", "P3.29", 2, "A second sound is quieter and lower pitched than the first. Both are shown on an oscilloscope with the same settings. Compared with the first trace, the second trace has",
-     [("Height of the waves", [o("Smaller", True), o("Larger", why="Quieter means a smaller amplitude, so the waves are shorter."),
-                               o("The same", why="Loudness depends on amplitude, so a quieter sound must have shorter waves.")]),
-      ("Squares across for one wave", [o("More", True), o("Fewer", why="Lower pitch means lower frequency and a longer period, so each wave spans more squares."),
+cols("S74-29", "P3.29", 2, "A second sound is quieter and lower pitched than the first. Both are shown on an oscilloscope with the same settings. How does the second trace compare with the first? Choose one answer in each column.",
+     [("Height of the waves", [o("Smaller", True), o("Larger", why="Quieter means a smaller amplitude, so the waves are not as tall."),
+                               o("The same", why="Loudness depends on amplitude, so a quieter sound must have smaller waves.")]),
+      ("Squares for one complete wave", [o("More", True), o("Fewer", why="Lower pitch means lower frequency and a longer period, so each wave spans more squares."),
                                        o("The same", why="Pitch depends on frequency. A lower pitch has a longer period, so each wave spans more squares.")])],
      "Quieter means smaller amplitude: shorter waves. Lower pitch means lower frequency and a longer period: each wave spans more squares. Examiners report students drawing the right height but the same or a shorter period.",
      ["amplitude", "loudness", "pitch", "time period"], not_with=["S74-21", "S74-26"])
@@ -765,9 +794,9 @@ spot("S74-30", "P3.29", 2, "A student compares the traces of a quiet and a loud 
      ["Both sounds come from the same tuning fork, so they have the same pitch.", "So the loud sound has a higher frequency.",
       "So both traces have the same number of waves across the screen.", "The loud sound's trace has taller waves."], 1,
      [o("So both sounds have the same frequency.", True),
+      o("So both sounds are equally loud.", why="The same fork gives the same frequency, but one sound is louder: it has a bigger amplitude, which is why its trace has taller waves."),
       o("So the loud sound has a lower frequency.", why="The pitch is the same, so the frequency is the same. Loudness depends on amplitude, not frequency."),
-      o("So the loud sound has a bigger wavelength.", why="The pitch is the same, so the frequency is the same. The loud sound differs only in amplitude."),
-      o("So the quiet sound has a higher frequency.", why="The pitch is the same, so the frequency is the same. Loudness depends on amplitude, not frequency.")],
+      o("So the loud sound has a shorter time period.", why="A shorter time period would mean a higher frequency and a higher pitch. The pitch is the same, so the frequency and time period are the same.")],
      "The same tuning fork vibrates at the same frequency however hard it is struck, so the pitch and the number of waves across the screen are the same. A louder sound has a bigger amplitude: taller waves.",
      ["loudness", "amplitude", "frequency", "pitch"], not_with=["S74-26", "S74-28"])
 
@@ -783,18 +812,18 @@ spot("S74-61", "P3.27", 2, "On an oscilloscope trace, one complete wave spans 4 
 spot("S74-62", "P3.26", 3, "A student explains how to see fewer waves on an oscilloscope screen without changing the sound.",
      ["The microphone turns the sound into a changing voltage.", "Across the screen is time; up the screen is voltage.",
       "Each square across shows a set time, chosen by the time base.", "So turn the time base up to more ms per square."], 3,
-     [o("So turn the time base down to fewer ms per square.", True),
-      o("So turn the vertical scale up to more mV per square.", why="The vertical scale changes the height of the waves, not how many fit across the screen."),
-      o("So turn the vertical scale down to fewer mV per square.", why="The vertical scale changes the height of the waves, not how many fit across the screen."),
-      o("So move the microphone closer to the sound.", why="That makes the waves taller, not fewer. Fewer ms per square shows less time, so fewer waves fit.")],
-     "More ms per square shows more time across the screen, so more waves fit. To see fewer waves, turn the time base down. Examiners report many students getting this the wrong way round.",
-     ["time base", "oscilloscope"], practice=True)
+     [o("So use fewer ms per square, so each wave is wider.", True),
+      o("So use fewer ms per square, so each wave is narrower.", why="Fewer ms per square is right, but each square now shows less time, so each wave spreads over more squares: wider, not narrower."),
+      o("So use more ms per square, so each wave is wider.", why="More ms per square fits more time into each square, so each wave takes fewer squares and more waves crowd onto the screen."),
+      o("So use more ms per square, so each wave is narrower.", why="Narrower waves are what more ms per square gives, but narrower waves means more of them on the screen, not fewer.")],
+     "More ms per square shows more time across the screen, so more waves fit. To see fewer waves, use fewer ms per square: each wave then spreads over more squares. Examiners report many students getting this the wrong way round.",
+     ["time base", "oscilloscope"], practice=True, not_with=["S74-04"])
 spot("S74-63", "P3.29", 1, "A student describes what happens when a singer sings the same note more loudly.",
      ["The singer's vocal cords vibrate at the same frequency.", "So the pitch stays the same.", "The vocal cords vibrate with a smaller amplitude.", "So the trace on an oscilloscope has taller waves."], 2,
      [o("The vocal cords vibrate with a bigger amplitude.", True),
+      o("The vocal cords vibrate just as far as before.", why="Same frequency means the same pitch, but a louder sound needs a bigger amplitude: the vocal cords vibrate further. That is why the trace has taller waves."),
       o("The vocal cords vibrate with a higher frequency.", why="The first line says the frequency stays the same, and the pitch does too. A louder sound needs a bigger amplitude."),
-      o("The vocal cords vibrate with a longer period.", why="A longer period would mean a lower frequency and a lower note. A louder sound needs a bigger amplitude."),
-      o("The vocal cords vibrate with a lower frequency.", why="That would lower the pitch. A louder sound of the same pitch needs a bigger amplitude.")],
+      o("The vocal cords vibrate with a higher frequency and amplitude.", why="A bigger amplitude is right, but the first line says the frequency stays the same: the same note has the same frequency and pitch.")],
      "Loudness depends on amplitude: a louder note means a bigger amplitude, so taller waves on the trace. The same note means the same frequency and pitch.",
      ["loudness", "amplitude", "pitch"], practice=True)
 spot("S74-64", "P3.27", 2, "The trace of a note shows 3 complete waves across 6 squares. The time base is 1 ms per square. A student works out the frequency.",

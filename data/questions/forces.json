@@ -32155,7 +32155,7 @@
    "spec": "P1.25",
    "type": "typed",
    "level": 2,
-   "stem": "Two identical cars travel along a straight road at 20 m/s, one going north and one going south. They have the same mass and the same speed, but their momenta are not the same. Why not?",
+   "stem": "Two cars of the same mass travel along a straight road at 20 m/s, one going north and one going south. Their momenta are not the same. Why not?",
    "answer_hint": "A short phrase",
    "accept": [
     "they move in opposite directions",
@@ -32171,7 +32171,16 @@
     "momentum is a vector quantity",
     "different direction",
     "opposite direction",
-    "because momentum is a vector and they move in opposite directions"
+    "because momentum is a vector and they move in opposite directions",
+    "different ways",
+    "they are going different ways",
+    "they go different ways",
+    "opposite ways",
+    "they are going opposite ways",
+    "they are not going the same way",
+    "they are not going in the same way",
+    "they dont go the same way",
+    "not the same way"
    ],
    "reject": [
     "momentum is a scalar",
@@ -32214,7 +32223,14 @@
      "one has negative momentum",
      "they have the same speed but go in opposite directions",
      "momentum is a vector, not a scalar",
-     "they are not going in the same direction"
+     "they are not going in the same direction",
+     "they are going different ways",
+     "different ways",
+     "they go different ways",
+     "they travel different ways",
+     "they are moving opposite ways",
+     "they are not going the same way",
+     "they don't go the same way"
     ],
     "wrong": [
      "momentum is a scalar",
@@ -32279,6 +32295,14 @@
     ],
     [
      "negative"
+    ],
+    [
+     "different",
+     "ways"
+    ],
+    [
+     "different",
+     "way"
     ]
    ],
    "reject_words": [
@@ -32615,12 +32639,12 @@
    "spec": "P1.25",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A runner moving at 6 m/s has a momentum of 420 kg m/s. A student calculates the runner's mass.",
+   "stem": "Spot the error. A cyclist and bike moving at 8 m/s have a momentum of 720 kg m/s. A student calculates their total mass.",
    "lines": [
     "p = m × v",
     "m = p × v",
-    "= 420 × 6",
-    "= 2520 kg"
+    "= 720 × 8",
+    "= 5760 kg"
    ],
    "wrong": 1,
    "fix": {
@@ -32634,7 +32658,7 @@
      {
       "t": "m = v ÷ p",
       "ok": false,
-      "why": "That is upside down: it gives 6 ÷ 420. Divide both sides of p = m × v by v: m = p ÷ v."
+      "why": "That is upside down: it gives 8 ÷ 720. Divide both sides of p = m × v by v: m = p ÷ v."
      },
      {
       "t": "m = p − v",
@@ -32648,7 +32672,7 @@
      }
     ]
    },
-   "feedback": "p = m × v, so m = p ÷ v = 420 ÷ 6 = 70 kg. A sense check: 2520 kg is far too heavy for a runner.",
+   "feedback": "p = m × v, so m = p ÷ v = 720 ÷ 8 = 90 kg. A sense check: 5760 kg is far too heavy for a cyclist and bike.",
    "key_terms": [
     "momentum",
     "mass",
@@ -32660,6 +32684,9 @@
    "carried": [
     2,
     3
+   ],
+   "not_with": [
+    "S66-03"
    ],
    "source": "original",
    "route": "4PH1"
@@ -33331,24 +33358,24 @@
      "answer": 9
     },
     {
-     "desc": "Trolley A (mass 1.2 kg) moves at 1.5 m/s and hits trolley B (mass 0.8 kg), which is at rest. After the collision, A carries on in the same direction at 0.5 m/s.",
+     "desc": "Trolley A (mass 1.2 kg) moves at 1.5 m/s and hits trolley B (mass 0.8 kg), which is at rest. After the collision, A carries on in the same direction at 0.4 m/s.",
      "q": "What is the velocity of trolley B just after the collision?",
      "mA": 1.2,
      "uA": 1.5,
      "mB": 0.8,
-     "vA": 0.5,
+     "vA": 0.4,
      "vB": 0,
-     "answer": 1.5
+     "answer": 1.65
     },
     {
-     "desc": "A bowling ball of mass 6 kg rolls at 5 m/s and hits a pin of mass 1.5 kg, which is at rest. After the collision, the ball carries on in the same direction at 4 m/s.",
+     "desc": "A bowling ball of mass 6 kg rolls at 5 m/s and hits a pin of mass 1.5 kg, which is at rest. After the collision, the ball carries on in the same direction at 3.5 m/s.",
      "q": "What is the velocity of the pin just after the collision?",
      "mA": 6,
      "uA": 5,
      "mB": 1.5,
-     "vA": 4,
+     "vA": 3.5,
      "vB": 0,
-     "answer": 4
+     "answer": 6
     },
     {
      "desc": "A lorry of mass 8000 kg moves at 5 m/s and hits a stationary car of mass 1200 kg. After the collision, the lorry carries on in the same direction at 4.1 m/s.",
@@ -33369,7 +33396,10 @@
    "tests": {
     "wrong_from": [
      "mA*uA/mB",
-     "(mA*uA+mA*vA)/mB"
+     "(mA*uA+mA*vA)/mB",
+     "uA",
+     "vA",
+     "mA*(uA+vA)/mB"
     ]
    },
    "use": [
@@ -33392,14 +33422,14 @@
    },
    "variants": [
     {
-     "desc": "Trolley A (mass 2 kg) moves at 5 m/s and hits trolley B (mass 3 kg), which is at rest. After the collision, B moves forwards at 2 m/s.",
+     "desc": "Trolley A (mass 2 kg) moves at 5 m/s and hits trolley B (mass 3 kg), which is at rest. After the collision, B moves forwards at 2.5 m/s.",
      "q": "What is the velocity of trolley A just after the collision?",
      "mA": 2,
      "uA": 5,
      "mB": 3,
      "vA": 0,
-     "vB": 2,
-     "answer": 2
+     "vB": 2.5,
+     "answer": 1.25
     },
     {
      "desc": "A car of mass 1200 kg moves at 10 m/s and hits a parked car of mass 900 kg. After the collision, the parked car moves forwards at 8 m/s.",
@@ -33462,7 +33492,9 @@
      "mB*vB/mA",
      "uA-vB",
      "(mA*uA+mB*vB)/mA",
-     "(mA*uA-mB*vB)/mB"
+     "(mA*uA-mB*vB)/mB",
+     "vB",
+     "uA"
     ]
    },
    "use": [
@@ -33485,14 +33517,14 @@
    },
    "variants": [
     {
-     "desc": "Trolley A (mass 1 kg) moves to the right at 6 m/s and hits trolley B (mass 4 kg), which is at rest. A bounces back to the left at 2 m/s.",
+     "desc": "Trolley A (mass 1 kg) moves to the right at 6 m/s and hits trolley B (mass 4 kg), which is at rest. A bounces back to the left at 1 m/s.",
      "q": "What is the velocity of trolley B just after the collision?",
      "mA": 1,
      "uA": 6,
      "mB": 4,
-     "vA": 2,
+     "vA": 1,
      "vB": 0,
-     "answer": 2
+     "answer": 1.75
     },
     {
      "desc": "Ball A (mass 0.5 kg) moves to the right at 4 m/s and hits ball B (mass 2 kg), which is at rest. A bounces back to the left at 1.2 m/s.",
@@ -33505,14 +33537,14 @@
      "answer": 1.3
     },
     {
-     "desc": "Trolley A (mass 0.4 kg) moves to the right at 3 m/s and hits trolley B (mass 1.2 kg), which is at rest. A bounces back to the left at 0.6 m/s.",
+     "desc": "Trolley A (mass 0.4 kg) moves to the right at 3 m/s and hits trolley B (mass 1.2 kg), which is at rest. A bounces back to the left at 0.75 m/s.",
      "q": "What is the velocity of trolley B just after the collision?",
      "mA": 0.4,
      "uA": 3,
      "mB": 1.2,
-     "vA": 0.6,
+     "vA": 0.75,
      "vB": 0,
-     "answer": 1.2
+     "answer": 1.25
     },
     {
      "desc": "A small car of mass 800 kg moves to the right at 10 m/s and hits a stationary lorry of mass 4000 kg. The car bounces back to the left at 1.5 m/s.",
@@ -33535,14 +33567,14 @@
      "answer": 2
     },
     {
-     "desc": "Ball A (mass 0.3 kg) moves to the right at 8 m/s and hits ball B (mass 1.5 kg), which is at rest. A bounces back to the left at 2 m/s.",
+     "desc": "Ball A (mass 0.3 kg) moves to the right at 8 m/s and hits ball B (mass 1.5 kg), which is at rest. A bounces back to the left at 1.5 m/s.",
      "q": "What is the velocity of ball B just after the collision?",
      "mA": 0.3,
      "uA": 8,
      "mB": 1.5,
-     "vA": 2,
+     "vA": 1.5,
      "vB": 0,
-     "answer": 2
+     "answer": 1.9
     }
    ],
    "feedback": "Right is positive, so A's velocity after is negative. Before: mA × uA. After: mA × (−vA) + mB × vB. So mB × vB = mA × uA + mA × vA: B gains more momentum than A had.",
@@ -33554,7 +33586,9 @@
     "wrong_from": [
      "(mA*uA-mA*vA)/mB",
      "mA*uA/mB",
-     "mA*uA/(mA+mB)"
+     "mA*uA/(mA+mB)",
+     "vA",
+     "uA"
     ]
    },
    "use": [
@@ -33821,9 +33855,9 @@
    "lines": [
     "Momentum before = 0.2 × 3",
     "= 0.6 kg m/s",
-    "Momentum of A after = 0.2 × 1",
-    "= 0.2 kg m/s",
-    "Momentum of B after = 0.6 − 0.2",
+    "Momentum of A after = 0.2 × (+1)",
+    "= +0.2 kg m/s",
+    "Momentum of B after = 0.6 − (+0.2)",
     "= 0.4 kg m/s",
     "Velocity of B = 0.4 ÷ 0.4",
     "= 1 m/s"
@@ -33843,18 +33877,18 @@
       "why": "0.4 kg is B's mass. A's momentum uses A's mass, 0.2 kg."
      },
      {
-      "t": "Momentum of A after = 0.4 × 1",
-      "ok": false,
-      "why": "That uses B's mass, and A moves to the left after, so its velocity is −1 m/s."
-     },
-     {
       "t": "Momentum of A after = 0.2 × (−3)",
       "ok": false,
-      "why": "3 m/s was A's speed before. After the collision A moves at 1 m/s, to the left: −1 m/s."
+      "why": "3 m/s was A's speed before the collision. After it, A moves at 1 m/s to the left: −1 m/s."
+     },
+     {
+      "t": "Momentum of A after = 0.4 × (−3)",
+      "ok": false,
+      "why": "Two slips: use A's mass (0.2 kg), and A's velocity after the collision (1 m/s to the left: −1 m/s)."
      }
     ]
    },
-   "feedback": "A bounces back, so its momentum after is 0.2 × (−1) = −0.2 kg m/s. Then B's momentum = 0.6 − (−0.2) = 0.8 kg m/s, and B's velocity = 0.8 ÷ 0.4 = 2 m/s.",
+   "feedback": "A bounces back to the left, so its velocity after is −1 m/s and its momentum after is 0.2 × (−1) = −0.2 kg m/s. Then B's momentum = 0.6 − (−0.2) = 0.8 kg m/s, and B's velocity = 0.8 ÷ 0.4 = 2 m/s.",
    "key_terms": [
     "conservation of momentum",
     "vector",
@@ -34048,9 +34082,9 @@
       "why": "2.5 m/s is B's velocity. Add B's momentum, 7.5 kg m/s."
      },
      {
-      "t": "Total momentum = 10 − 2.5",
+      "t": "Total momentum = 5 + 2.5",
       "ok": false,
-      "why": "Both trolleys move the same way, so add their momenta, and use B's momentum (7.5 kg m/s), not its velocity."
+      "why": "That adds the two velocities. Momentum is conserved, not velocity: add the momenta, 10 + 7.5."
      },
      {
       "t": "Total momentum = 5 + 7.5",
@@ -34081,12 +34115,12 @@
    "spec": "P1.27",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A skater of mass 60 kg and a skater of mass 80 kg stand still, then push apart. The 60 kg skater moves off at 2 m/s. A student calculates the speed of the 80 kg skater.",
+   "stem": "Spot the error. Skater A (mass 60 kg) and skater B (mass 80 kg) stand still on ice, then push apart. A moves off at 2 m/s. A student calculates the speed of B.",
    "lines": [
     "Momentum before = 0",
-    "Momentum of 60 kg skater = 60 × 2",
+    "Momentum of A = 60 × 2",
     "= 120 kg m/s",
-    "Speed of 80 kg skater = 120 ÷ 140",
+    "Speed of B = 120 ÷ 140",
     "= 0.857 m/s"
    ],
    "wrong": 3,
@@ -34094,28 +34128,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Speed of 80 kg skater = 120 ÷ 80",
+      "t": "Speed of B = 120 ÷ 80",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Speed of 80 kg skater = 80 ÷ 120",
+      "t": "Speed of B = 80 ÷ 120",
       "ok": false,
       "why": "That is mass ÷ momentum, upside down. Speed = momentum ÷ mass."
      },
      {
-      "t": "Speed of 80 kg skater = 120 ÷ 60",
+      "t": "Speed of B = 120 ÷ 60",
       "ok": false,
-      "why": "60 kg is the other skater. Divide by the mass of the skater whose speed you want: 80 kg."
+      "why": "60 kg is A's mass. Divide by the mass of the skater whose speed you want: B, 80 kg."
      },
      {
-      "t": "Speed of 80 kg skater = 60 ÷ 120",
+      "t": "Speed of B = 60 ÷ 120",
       "ok": false,
-      "why": "Two slips: divide momentum by mass, and use this skater's mass, 80 kg."
+      "why": "Two slips: divide momentum by mass, and use B's mass, 80 kg."
      }
     ]
    },
-   "feedback": "The skaters move apart separately, so don't add their masses. The 80 kg skater's momentum is 120 kg m/s (equal and opposite), so speed = 120 ÷ 80 = 1.5 m/s.",
+   "feedback": "The skaters move apart separately, so don't add their masses. B's momentum is 120 kg m/s (equal and opposite to A's), so B's speed = 120 ÷ 80 = 1.5 m/s.",
    "key_terms": [
     "conservation of momentum",
     "explosion"
@@ -34208,7 +34242,7 @@
    "spec": "P1.26",
    "type": "columns",
    "level": 2,
-   "stem": "A car stops suddenly in a crash. Passenger A wears a seat belt. Passenger B does not, and hits the dashboard. How do these compare for passenger A? Choose one answer in each column.",
+   "stem": "A car stops suddenly in a crash. Passenger A wears a seat belt. Passenger B does not, and hits the dashboard. Compared with passenger B, is each of these smaller, the same or larger for passenger A? Choose one answer in each column.",
    "columns": [
     {
      "q": "The passenger's change in momentum",
@@ -34325,9 +34359,9 @@
      "why": "Tread gives grip on wet roads, so the car can brake in a shorter distance. It doesn't lengthen the collision itself."
     },
     {
-     "t": "Bright brake lights at the back of a car",
+     "t": "A rigid steel cage around the passenger seats",
      "ok": false,
-     "why": "Brake lights warn other drivers, which may stop a crash happening. They don't lengthen the collision itself."
+     "why": "The cage is built not to crush, so the passengers keep their space. It is the crumple zones around it that make the stop take longer."
     }
    ],
    "feedback": "Crumple zones, airbags, seat belts and helmet foam all make the stop take longer. The change in momentum is the same, so the force is smaller.",
@@ -34349,7 +34383,7 @@
    "spec": "P1.26",
    "type": "typed",
    "level": 1,
-   "stem": "In a crash, an airbag makes the time taken for a driver's head to stop longer. The change in momentum of the head is the same. What happens to the average force on the head?",
+   "stem": "In a crash, an airbag makes the driver's head take longer to stop. What happens to the average force on the head?",
    "answer_hint": "One or two words",
    "accept": [
     "it decreases",
@@ -34379,7 +34413,15 @@
     "lowered",
     "it reduces",
     "it is lower",
-    "it lessens"
+    "it lessens",
+    "it is not as big",
+    "not as big",
+    "not as large",
+    "it is not as large",
+    "not as much",
+    "it is not as much",
+    "it's not as big",
+    "not as strong"
    ],
    "reject": [
     "it increases",
@@ -34425,7 +34467,11 @@
      "lower force",
      "it gets smaller because the change in momentum is the same but the time is longer",
      "weaker",
-     "it gets less"
+     "it gets less",
+     "it is not as big",
+     "not as large",
+     "it's not as big",
+     "not as much"
     ],
     "wrong": [
      "it increases",
@@ -34820,7 +34866,7 @@
      "why": ""
     },
     {
-     "t": "The time taken for the driver to stop",
+     "t": "The time over which the driver's momentum changes",
      "ok": false,
      "why": "The belt and airbag make the stop take longer. That is how they reduce the force."
     },
@@ -34874,24 +34920,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So the rate of change of momentum of the passengers is smaller.",
+      "t": "So the passengers' momentum changes more slowly.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So the rate of change of momentum of the passengers is larger.",
+      "t": "So the passengers lose less kinetic energy.",
       "ok": false,
-      "why": "The same change in momentum over a longer time is a smaller rate of change, not a larger one."
+      "why": "The passengers go from the same speed to rest either way, so they lose the same kinetic energy. What changes is how quickly their momentum changes."
      },
      {
-      "t": "So the change in momentum of the passengers is larger.",
+      "t": "So the passengers move a shorter distance while stopping.",
       "ok": false,
-      "why": "The passengers go from the same speed to rest either way, so the change in momentum is the same."
+      "why": "Crushing makes the passengers move further while they stop, not less far. The longer time means their momentum changes more slowly."
      },
      {
-      "t": "So the kinetic energy of the passengers is smaller.",
+      "t": "So the passengers have less momentum just before the crash.",
       "ok": false,
-      "why": "The passengers have the same speed before the crash either way, so the same kinetic energy. The point is the rate of change of momentum."
+      "why": "The crumple zone does nothing until the crash starts, so their momentum just before is the same. The longer stop means it changes more slowly."
      }
     ]
    },
@@ -34902,6 +34948,13 @@
    ],
    "use": [
     "practice"
+   ],
+   "not_with": [
+    "S67-12",
+    "S67-13",
+    "S67-16",
+    "S67-19",
+    "S67-20"
    ],
    "source": "original",
    "route": "4PH1"
@@ -35504,38 +35557,38 @@
     {
      "thing": "tennis ball",
      "m": 0.06,
-     "u": 20,
-     "v": 15,
-     "tms": 10,
-     "t": 0.01,
-     "answer": 210
+     "u": 25,
+     "v": 20,
+     "tms": 6,
+     "t": 0.006,
+     "answer": 450
     },
     {
      "thing": "football",
      "m": 0.45,
-     "u": 12,
-     "v": 8,
-     "tms": 50,
-     "t": 0.05,
-     "answer": 180
+     "u": 15,
+     "v": 10,
+     "tms": 45,
+     "t": 0.045,
+     "answer": 250
     },
     {
      "thing": "squash ball",
-     "m": 0.025,
-     "u": 30,
-     "v": 20,
-     "tms": 5,
-     "t": 0.005,
-     "answer": 250
+     "m": 0.024,
+     "u": 35,
+     "v": 25,
+     "tms": 4,
+     "t": 0.004,
+     "answer": 360
     },
     {
      "thing": "basketball",
      "m": 0.6,
-     "u": 6,
-     "v": 4.5,
-     "tms": 20,
-     "t": 0.02,
-     "answer": 315
+     "u": 8,
+     "v": 6,
+     "tms": 30,
+     "t": 0.03,
+     "answer": 280
     },
     {
      "thing": "hockey ball",
@@ -35549,11 +35602,11 @@
     {
      "thing": "rubber ball",
      "m": 0.15,
-     "u": 12,
-     "v": 8,
-     "tms": 15,
-     "t": 0.015,
-     "answer": 200
+     "u": 14,
+     "v": 10,
+     "tms": 12,
+     "t": 0.012,
+     "answer": 300
     }
    ],
    "feedback": "The direction reverses, so the change in momentum = m × ({u} + {v}), not m × ({u} − {v}). Then F = change in momentum ÷ time, with the time in s ({tms} ms = {t} s).",
@@ -35665,6 +35718,9 @@
      "m/(Fn*t)"
     ]
    },
+   "not_with": [
+    "S67-64"
+   ],
    "use": [
     "check",
     "fix"
@@ -36047,7 +36103,7 @@
       {
        "t": "Downwards",
        "ok": false,
-       "why": "The momentum goes from downwards to upwards. Its change is upwards: up minus (minus down) is up."
+       "why": "The momentum changes from downwards to upwards, so the change (final momentum minus starting momentum) is upwards."
       },
       {
        "t": "It has no direction",
@@ -36114,9 +36170,9 @@
      "why": "Force = change in momentum ÷ time. Kinetic energy is not part of this equation."
     },
     {
-     "t": "Its moment",
+     "t": "Its acceleration",
      "ok": false,
-     "why": "A moment is the turning effect of a force, not a property of a moving object. Force = rate of change of momentum."
+     "why": "Force = mass × acceleration, and acceleration is itself the rate of change of velocity. Force = rate of change of momentum."
     }
    ],
    "feedback": "Force = change in momentum ÷ time taken. This is the rate of change of momentum.",
@@ -36219,14 +36275,14 @@
       "why": "That is force ÷ change in momentum, upside down. t = change in momentum ÷ F."
      },
      {
-      "t": "t = 5000 × 2500",
-      "ok": false,
-      "why": "F = change in momentum ÷ t, so t = change in momentum ÷ F, not ×."
-     },
-     {
       "t": "t = 5000 ÷ 250",
       "ok": false,
       "why": "2.5 kN = 2.5 × 1000 = 2500 N, not 250 N."
+     },
+     {
+      "t": "t = 250 ÷ 5000",
+      "ok": false,
+      "why": "Two slips: t = change in momentum ÷ F, and 2.5 kN = 2500 N."
      }
     ]
    },
@@ -36251,41 +36307,41 @@
    "spec": "P1.28",
    "type": "spot",
    "level": 3,
-   "stem": "Spot the error. A golf club hits a ball of mass 45 g, at rest, with an average force of 6300 N for 0.5 ms. A student calculates the ball's speed just after it is hit.",
+   "stem": "Spot the error. A squash ball of mass 24 g is at rest. A racket hits it with an average force of 600 N for 2 ms. A student calculates the ball's speed just after it is hit.",
    "lines": [
     "Change in momentum = F × t",
-    "= 6300 × 0.0005",
-    "= 3.15 kg m/s",
-    "v = 3.15 × 0.045",
-    "= 0.14 m/s"
+    "= 600 × 0.002",
+    "= 1.2 kg m/s",
+    "v = 1.2 × 0.024",
+    "= 0.0288 m/s"
    ],
    "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "v = 3.15 ÷ 0.045",
+      "t": "v = 1.2 ÷ 0.024",
       "ok": true,
       "why": ""
      },
      {
-      "t": "v = 0.045 ÷ 3.15",
+      "t": "v = 0.024 ÷ 1.2",
       "ok": false,
       "why": "That is mass ÷ momentum, upside down. v = momentum ÷ mass."
      },
      {
-      "t": "v = 3.15 ÷ 45",
+      "t": "v = 1.2 ÷ 24",
       "ok": false,
-      "why": "45 g = 0.045 kg. Use the mass in kg."
+      "why": "24 g = 0.024 kg. Use the mass in kg."
      },
      {
-      "t": "v = 45 ÷ 3.15",
+      "t": "v = 24 ÷ 1.2",
       "ok": false,
-      "why": "Two slips: v = momentum ÷ mass, and 45 g = 0.045 kg."
+      "why": "Two slips: v = momentum ÷ mass, and 24 g = 0.024 kg."
      }
     ]
    },
-   "feedback": "The ball starts at rest, so its momentum after is 3.15 kg m/s. v = 3.15 ÷ 0.045 = 70 m/s.",
+   "feedback": "The ball starts at rest, so its momentum after is 1.2 kg m/s. v = 1.2 ÷ 0.024 = 50 m/s.",
    "key_terms": [
     "change in momentum",
     "velocity"
@@ -36295,6 +36351,9 @@
    ],
    "carried": [
     4
+   ],
+   "not_with": [
+    "S67-04"
    ],
    "source": "original",
    "route": "4PH1"
@@ -36473,31 +36532,31 @@
    "variants": [
     {
      "thing": "apple",
-     "desc": "The Earth pulls a falling apple downwards with a gravitational force (its weight) of 1.5 N.",
+     "desc": "The Earth pulls a falling apple downwards with a gravitational force (the apple's weight) of 1.5 N.",
      "W": 1.5,
      "answer": 1.5
     },
     {
      "thing": "skydiver",
-     "desc": "The Earth pulls a falling skydiver downwards with a gravitational force (its weight) of 720 N.",
+     "desc": "The Earth pulls a falling skydiver downwards with a gravitational force (the skydiver's weight) of 720 N.",
      "W": 720,
      "answer": 720
     },
     {
      "thing": "cat",
-     "desc": "The Earth pulls a falling cat downwards with a gravitational force (its weight) of 45 N.",
+     "desc": "The Earth pulls a falling cat downwards with a gravitational force (the cat's weight) of 45 N.",
      "W": 45,
      "answer": 45
     },
     {
      "thing": "bowling ball",
-     "desc": "The Earth pulls a falling bowling ball downwards with a gravitational force (its weight) of 64 N.",
+     "desc": "The Earth pulls a falling bowling ball downwards with a gravitational force (the bowling ball's weight) of 64 N.",
      "W": 64,
      "answer": 64
     },
     {
      "thing": "football",
-     "desc": "The Earth pulls a falling football downwards with a gravitational force (its weight) of 4.2 N.",
+     "desc": "The Earth pulls a falling football downwards with a gravitational force (the football's weight) of 4.2 N.",
      "W": 4.2,
      "answer": 4.2
     }
@@ -36619,7 +36678,7 @@
     },
     {
      "thing": "orange",
-     "desc": "A orange of mass 180 g is falling towards the ground. g = 10 N/kg.",
+     "desc": "An orange of mass 180 g is falling towards the ground. g = 10 N/kg.",
      "mg": 180,
      "answer": 1.8
     }
@@ -36928,7 +36987,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The wall and the student push on each other with equal and opposite forces.",
+      "t": "The wall pushes back on her at the same time, with an equal force.",
       "ok": true,
       "why": "",
       "sup": "120 N"
@@ -36996,7 +37055,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "They are a Newton's third-law pair.",
+      "t": "They are a third-law pair, so they are equal in size.",
       "ok": true,
       "why": "",
       "sup": "The forces are equal in size"
@@ -37119,7 +37178,7 @@
    "spec": "P1.29",
    "type": "mcq",
    "level": 2,
-   "stem": "{desc} Which force makes the {ag} move {d2}?",
+   "stem": "{desc} Which force makes the {ag} move?",
    "options": [
     {
      "t": "The {th} pushes the {ag} {d2}.",
@@ -37214,7 +37273,19 @@
     "upwards not downwards",
     "upwards, opposite to the blades' push",
     "upwards (opposite direction)",
-    "towards the sky, upwards"
+    "towards the sky, upwards",
+    "the air pushes the blades up not down",
+    "the air pushes the blades upwards not downwards",
+    "the air pushes them up not down",
+    "pushes them up not down",
+    "pushes the blades up not down",
+    "pushes up not down",
+    "it pushes up not down",
+    "it pushes upwards not downwards",
+    "upwards not down",
+    "up not downwards",
+    "up, not down like the blades push",
+    "upwards, the opposite way to the blades"
    ],
    "reject": [
     "down",
@@ -37244,7 +37315,11 @@
      "upwards because of Newton's third law",
      "straight upwards",
      "upwards, equal and opposite",
-     "up wards"
+     "up wards",
+     "the air pushes the blades up not down",
+     "pushes them up not down",
+     "upwards, not downwards",
+     "it pushes up, not down"
     ],
     "wrong": [
      "down",
@@ -37315,7 +37390,7 @@
    "spec": "P1.29",
    "type": "typed",
    "level": 2,
-   "stem": "A magnet is held just above a steel paper clip. The paper clip jumps up and sticks to the magnet. While the paper clip is still rising, what type of force does it exert on the magnet?",
+   "stem": "A magnet is held just above a steel paper clip. The paper clip jumps up and sticks to the magnet. While the paper clip is still rising, what type of force (for example, friction) does it exert on the magnet?",
    "answer_hint": "One or two words",
    "accept": [
     "magnetic",
@@ -37329,7 +37404,10 @@
     "magnetic attractive force",
     "magnetic force of attraction",
     "magnetic not gravity",
-    "magnetic not gravitational"
+    "magnetic not gravitational",
+    "electromagnetic",
+    "electromagnetic force",
+    "an electromagnetic force"
    ],
    "reject": [
     "gravitational",
@@ -37348,7 +37426,6 @@
     "friction",
     "tension",
     "electrostatic",
-    "electromagnetic",
     "air resistance",
     "upthrust",
     "attraction",
@@ -37365,7 +37442,8 @@
      "magnetic (attraction)",
      "a magnetic pull towards the clip",
      "magnetism",
-     "magnetic, pulling the magnet down"
+     "magnetic, pulling the magnet down",
+     "electromagnetic"
     ],
     "wrong": [
      "gravity",
@@ -37402,7 +37480,6 @@
     "friction": "Friction needs surfaces sliding over each other. The clip pulls the magnet with a magnetic force.",
     "tension": "Tension is a pull in a string or cable. The clip pulls the magnet with a magnetic force.",
     "electrostatic": "Electrostatic forces are between charges. A magnet and steel attract with a magnetic force.",
-    "electromagnetic": "There is no electric current here: a permanent magnet and steel attract with a magnetic force.",
     "air resistance": "Air resistance acts on the clip as it moves. The force on the magnet from the clip is magnetic.",
     "upthrust": "Upthrust comes from a fluid. The force on the magnet from the clip is magnetic.",
     "attraction": "It is attractive, but which type of force? The same type as the magnet's pull: magnetic.",
@@ -37566,19 +37643,19 @@
      "why": ""
     },
     {
-     "t": "Just after her foot has stopped pushing it.",
+     "t": "A moment after her foot starts pushing it.",
      "ok": false,
-     "why": "The two forces of a third-law pair act at the same time, for as long as the foot and ball touch."
+     "why": "The two forces of a third-law pair start and stop together. There is no delay: the ball pushes back from the instant her foot touches it."
     },
     {
-     "t": "Only once the ball has stopped moving.",
+     "t": "At the moment the ball leaves her foot.",
      "ok": false,
-     "why": "The ball pushes on the foot while they are in contact, whether or not it moves."
+     "why": "Once the ball has left her foot they no longer touch, so neither pushes the other. The ball pushes back while they are in contact."
     },
     {
-     "t": "Never, as a ball cannot push on a foot.",
+     "t": "When the ball comes to a stop later on.",
      "ok": false,
-     "why": "Every force has a partner. While the foot pushes the ball, the ball pushes back on the foot (you can feel it)."
+     "why": "By then the ball is nowhere near her foot. The ball pushes on the foot only while they touch, at the same time as the foot pushes it."
     }
    ],
    "feedback": "The two forces of a third-law pair act at the same time: while the foot pushes the ball, the ball pushes back on the foot with an equal and opposite force.",
@@ -37616,9 +37693,9 @@
      "why": "The two forces act on different bodies (one on the apple, one on the Earth), so they can't cancel."
     },
     {
-     "t": "The apple only pulls on the Earth once it has landed.",
+     "t": "The Sun's gravity holds the Earth in place, so it can't move.",
      "ok": false,
-     "why": "The apple pulls on the Earth all the time, just as the Earth pulls on the apple."
+     "why": "The Sun's pull keeps the Earth in orbit; it doesn't stop other forces accelerating the Earth. The apple's pull does accelerate it, by a tiny amount."
     }
    ],
    "feedback": "The apple pulls the Earth with a force equal to its weight. a = F ÷ m, and the Earth's mass is so huge that this force gives it a far too small acceleration to notice.",
@@ -37694,7 +37771,12 @@
      "an equal force in the opposite direction",
      "equal size and opposite direction",
      "same size and opposite way",
-     "equal and acts the opposite way"
+     "equal and acts the opposite way",
+     "equal but in the other direction",
+     "equal in size but in the other direction",
+     "same size, reverse direction",
+     "the same size but the other way",
+     "equal in size, reversed in direction"
     ],
     "wrong": [
      "equal",
@@ -37709,7 +37791,9 @@
      "not equal but opposite",
      "opposite but not equal",
      "equal in size",
-     "half the size and opposite"
+     "half the size and opposite",
+     "in the other direction",
+     "smaller and in the other direction"
     ]
    },
    "feedback": "Newton's third law: the forces are equal in size and opposite in direction (and the same type of force, acting on different bodies).",
@@ -37761,6 +37845,46 @@
      "same",
      "strength",
      "opposite"
+    ],
+    [
+     "equal",
+     "other",
+     "direction"
+    ],
+    [
+     "same",
+     "size",
+     "other",
+     "direction"
+    ],
+    [
+     "equal",
+     "other",
+     "way"
+    ],
+    [
+     "same",
+     "size",
+     "other",
+     "way"
+    ],
+    [
+     "equal",
+     "reverse"
+    ],
+    [
+     "same",
+     "size",
+     "reverse"
+    ],
+    [
+     "equal",
+     "reversed"
+    ],
+    [
+     "same",
+     "size",
+     "reversed"
     ]
    ],
    "reject_words": [
@@ -37795,35 +37919,35 @@
     "The Earth pulls the book downwards with a force of 15 N.",
     "The table pushes the book upwards with a force of 15 N.",
     "These forces balance, so the book stays at rest.",
-    "The third-law partner of the book's weight is the table's upward push."
+    "The third-law partner of the book's weight is the contact force of the table on the book."
    ],
    "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "The third-law partner of the book's weight is the book's upward pull on the Earth.",
+      "t": "The third-law partner of the book's weight is the gravitational pull of the book on the Earth.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "The third-law partner of the book's weight is the book's downward pull on the Earth.",
+      "t": "The third-law partner of the book's weight is the contact force of the book on the table.",
       "ok": false,
-      "why": "A third-law partner acts in the opposite direction. The Earth pulls the book down, so the book pulls the Earth up."
+      "why": "That pairs with the table's push on the book: both are contact forces. The weight is gravitational, so its partner is gravitational too."
      },
      {
-      "t": "The third-law partner of the book's weight is the book's downward push on the table.",
-      "ok": false,
-      "why": "That is a contact force, and it pairs with the table's upward push. The weight is gravitational, so its partner is too."
-     },
-     {
-      "t": "The third-law partner of the book's weight is the Earth's downward pull on the table.",
+      "t": "The third-law partner of the book's weight is the gravitational pull of the Earth on the table.",
       "ok": false,
       "why": "That is the table's weight, between the Earth and the table. The partner of the book's weight is between the book and the Earth."
+     },
+     {
+      "t": "The third-law partner of the book's weight is the contact force of the table on the floor.",
+      "ok": false,
+      "why": "That is a push between the table and the floor. The partner of the book's weight is the book pulling on the Earth, a gravitational force."
      }
     ]
    },
-   "feedback": "The weight (Earth pulls book) and the table's push both act on the book: they are balanced forces, not a pair. The weight's partner is the book pulling the Earth upwards with 15 N.",
+   "feedback": "The weight (Earth pulls book) and the table's push both act on the book: they are balanced forces, not a pair. The weight's partner is the book pulling the Earth upwards with a gravitational force of 15 N.",
    "key_terms": [
     "Newton's third law",
     "weight",
@@ -38035,9 +38159,9 @@
       "why": ""
      },
      {
-      "t": "So the floor pushes up on the crate with a force of 600 N.",
+      "t": "So the floor pushes up on the crate with a force smaller than 300 N.",
       "ok": false,
-      "why": "The two forces of a third-law pair are equal in size: 300 N."
+      "why": "A floor that doesn't move still pushes back fully. The two forces of a third-law pair are equal in size: 300 N."
      },
      {
       "t": "So the floor pushes down on the crate with a force of 300 N.",
@@ -38045,7 +38169,7 @@
       "why": "The partner force acts in the opposite direction to the crate's downward push: upwards."
      },
      {
-      "t": "So the floor pushes down on the crate with a force of 600 N.",
+      "t": "So the floor pushes down on the crate with a force smaller than 300 N.",
       "ok": false,
       "why": "The partner force is equal in size (300 N) and opposite in direction (upwards)."
      }
@@ -38073,33 +38197,33 @@
    "stem": "Spot the error. A ball hits a wall. A student describes the force of the wall on the ball.",
    "lines": [
     "The ball pushes the wall to the right with a force of 40 N.",
-    "The wall pushes the ball with a force of the same size.",
-    "So the wall pushes the ball with a force of 40 N.",
-    "This force acts to the right, the same way as the ball's push."
+    "By Newton's third law, the wall pushes back on the ball.",
+    "So the wall pushes the ball to the right with a force of 40 N.",
+    "The wall's push acts at the same time as the ball's push."
    ],
-   "wrong": 3,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "This force acts to the left, opposite to the ball's push.",
+      "t": "So the wall pushes the ball to the left with a force of 40 N.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "This force acts downwards, at right angles to the ball's push.",
+      "t": "So the wall pushes the ball to the left with a force of 80 N.",
       "ok": false,
-      "why": "Third-law forces act along the same line, in opposite directions: to the left."
+      "why": "Left is right, but the wall doesn't need a bigger force to send the ball back. Third-law forces are equal in size: 40 N."
      },
      {
-      "t": "This force acts to the right, along the line of the ball's push.",
+      "t": "So the wall pushes the ball to the right with a force of 80 N.",
       "ok": false,
-      "why": "It does act along the same line, but in the opposite direction: to the left."
+      "why": "Third-law forces are equal in size (40 N) and opposite in direction (to the left)."
      },
      {
-      "t": "This force acts to the left, but only after the ball stops.",
+      "t": "So the wall pushes the ball downwards with a force of 40 N.",
       "ok": false,
-      "why": "Left is right, but the wall pushes on the ball at the same time as the ball pushes on the wall."
+      "why": "40 N is right, but third-law forces act along the same line, in opposite directions: to the left."
      }
     ]
    },
@@ -38139,17 +38263,17 @@
      {
       "t": "The satellite pushes the astronaut with a force of 15 N.",
       "ok": false,
-      "why": "Mass doesn't change the size of a third-law pair. The satellite pushes back with 60 N."
+      "why": "That scales the force by the masses (60 × 75 ÷ 300). Mass doesn't change the size of a third-law pair: the satellite pushes back with 60 N."
      },
      {
-      "t": "The satellite pushes the astronaut with a force of 0 N.",
+      "t": "The satellite pushes the astronaut with a force of 30 N.",
       "ok": false,
-      "why": "The satellite does push back, with a force equal to the astronaut's push."
+      "why": "The 60 N isn't shared between the two bodies. Each pushes the other with the full 60 N."
      },
      {
-      "t": "The satellite pushes the astronaut with a force of 300 N.",
+      "t": "The satellite pushes the astronaut with a force of 120 N.",
       "ok": false,
-      "why": "300 is the satellite's mass in kg, not a force. The satellite pushes back with 60 N."
+      "why": "There are two forces of 60 N, but only one of them acts on the astronaut: 60 N."
      }
     ]
    },
@@ -38164,6 +38288,10 @@
    "carried": [
     2,
     3
+   ],
+   "not_with": [
+    "S68-10",
+    "S68-21"
    ],
    "source": "original",
    "route": "4PH1"
@@ -38195,14 +38323,14 @@
       "why": "500 N is right, but the partner acts in the opposite direction to her weight: upwards."
      },
      {
-      "t": "By Newton's third law, she pulls the Earth downwards with a force of 50 N.",
+      "t": "By Newton's third law, she pulls the Earth upwards with a force of 5 N.",
       "ok": false,
-      "why": "50 is her mass in kg, not a force, and the partner acts upwards."
+      "why": "That is 50 ÷ 10. The partner is the same size as her weight, and weight = m × g = 50 × 10 = 500 N."
      },
      {
-      "t": "By Newton's third law, the ground pushes her upwards with a force of 500 N.",
+      "t": "By Newton's third law, she pulls the Earth downwards with a force of 5 N.",
       "ok": false,
-      "why": "The ground's push also acts on her, and it is a contact force. It balances her weight, but it is not its third-law partner."
+      "why": "Weight = m × g = 50 × 10 = 500 N (not 50 ÷ 10), and the partner acts opposite to her weight: upwards."
      }
     ]
    },
@@ -38214,6 +38342,10 @@
    "use": [
     "practice"
    ],
+   "not_with": [
+    "S68-17",
+    "S68-03"
+   ],
    "source": "original",
    "route": "4PH1"
   },
@@ -38223,13 +38355,14 @@
    "spec": "P1.30",
    "type": "numeric",
    "level": 1,
-   "stem": "{desc} Calculate the moment of the force about the {piv}.",
+   "stem": "{desc} Calculate the moment of {fn} about the {piv}.",
    "unit": {
     "show": "N m"
    },
    "variants": [
     {
      "desc": "A mechanic pushes on a spanner with a force of 40 N, at right angles to the handle, 0.25 m from the nut.",
+     "fn": "the mechanic's force",
      "piv": "nut",
      "F": 40,
      "d": 0.25,
@@ -38237,6 +38370,7 @@
     },
     {
      "desc": "A girl pushes a door at right angles with a force of 15 N, 0.80 m from the hinges.",
+     "fn": "her force",
      "piv": "hinges",
      "F": 15,
      "d": 0.8,
@@ -38244,6 +38378,7 @@
     },
     {
      "desc": "A child of weight 350 N sits on a level seesaw, 1.5 m from the pivot.",
+     "fn": "the child's weight",
      "piv": "pivot",
      "F": 350,
      "d": 1.5,
@@ -38251,6 +38386,7 @@
     },
     {
      "desc": "A worker pushes down on the end of a crowbar with a force of 120 N, at right angles, 0.75 m from the pivot.",
+     "fn": "the worker's force",
      "piv": "pivot",
      "F": 120,
      "d": 0.75,
@@ -38258,6 +38394,7 @@
     },
     {
      "desc": "A girl pushes a revolving door at right angles with a force of 80 N, 1.2 m from its central axle.",
+     "fn": "her force",
      "piv": "axle",
      "F": 80,
      "d": 1.2,
@@ -38265,6 +38402,7 @@
     },
     {
      "desc": "A boy pushes a gate at right angles with a force of 30 N, 1.4 m from its hinges.",
+     "fn": "his force",
      "piv": "hinges",
      "F": 30,
      "d": 1.4,
@@ -38296,13 +38434,14 @@
    "spec": "P1.30",
    "type": "numeric",
    "level": 2,
-   "stem": "{desc} Calculate the moment of the force about the {piv}.",
+   "stem": "{desc} Calculate the moment of {fn} about the {piv}.",
    "unit": {
     "show": "N m"
    },
    "variants": [
     {
      "desc": "A mechanic pushes on a spanner with a force of 30 N, at right angles to the handle, 22 cm from the nut.",
+     "fn": "the mechanic's force",
      "piv": "nut",
      "F": 30,
      "d": 0.22,
@@ -38311,6 +38450,7 @@
     },
     {
      "desc": "A girl pushes a door at right angles with a force of 12 N, 75 cm from the hinges.",
+     "fn": "her force",
      "piv": "hinges",
      "F": 12,
      "d": 0.75,
@@ -38319,6 +38459,7 @@
     },
     {
      "desc": "A cook pushes on a bottle opener with a force of 25 N, at right angles, 8.0 cm from the pivot.",
+     "fn": "the cook's force",
      "piv": "pivot",
      "F": 25,
      "d": 0.08,
@@ -38327,6 +38468,7 @@
     },
     {
      "desc": "A plumber pushes on a wrench with a force of 150 N, at right angles, 35 cm from the pipe it turns.",
+     "fn": "the plumber's force",
      "piv": "pipe",
      "F": 150,
      "d": 0.35,
@@ -38335,6 +38477,7 @@
     },
     {
      "desc": "A student presses down on the end of a stapler with a force of 18 N, 12 cm from its hinge.",
+     "fn": "the student's force",
      "piv": "hinge",
      "F": 18,
      "d": 0.12,
@@ -38343,6 +38486,7 @@
     },
     {
      "desc": "A cyclist pushes down on a pedal with a force of 400 N, at right angles to the crank, 17 cm from the axle.",
+     "fn": "the cyclist's force",
      "piv": "axle",
      "F": 400,
      "d": 0.17,
@@ -38376,13 +38520,14 @@
    "spec": "P1.30",
    "type": "numeric",
    "level": 3,
-   "stem": "{desc} Calculate the moment of the force about the {piv}.",
+   "stem": "{desc} Calculate the moment of {fn} about the {piv}.",
    "unit": {
     "show": "N m"
    },
    "variants": [
     {
      "desc": "A metre rule is pivoted at its centre. A 2.5 kg mass hangs from it, 30 cm from the pivot. g = 10 N/kg.",
+     "fn": "the weight of the mass",
      "piv": "pivot",
      "F": 25,
      "d": 0.3,
@@ -38392,6 +38537,7 @@
     },
     {
      "desc": "A shop sign of mass 12 kg hangs from a horizontal bracket, 150 cm from the wall. g = 10 N/kg.",
+     "fn": "the sign's weight",
      "piv": "wall",
      "F": 120,
      "d": 1.5,
@@ -38401,6 +38547,7 @@
     },
     {
      "desc": "A tin of paint of mass 5.0 kg hangs from a horizontal pole, 40 cm from its pivot. g = 10 N/kg.",
+     "fn": "the tin's weight",
      "piv": "pivot",
      "F": 50,
      "d": 0.4,
@@ -38410,6 +38557,7 @@
     },
     {
      "desc": "A child of mass 32 kg sits on a level seesaw, 175 cm from the pivot. g = 10 N/kg.",
+     "fn": "the child's weight",
      "piv": "pivot",
      "F": 320,
      "d": 1.75,
@@ -38419,6 +38567,7 @@
     },
     {
      "desc": "A bag of shopping of mass 4.0 kg hangs from the end of a horizontal handle, 60 cm from its hinge. g = 10 N/kg.",
+     "fn": "the bag's weight",
      "piv": "hinge",
      "F": 40,
      "d": 0.6,
@@ -38428,6 +38577,7 @@
     },
     {
      "desc": "A bucket of water of mass 8.0 kg hangs from a horizontal crane arm, 250 cm from the pivot. g = 10 N/kg.",
+     "fn": "the bucket's weight",
      "piv": "pivot",
      "F": 80,
      "d": 2.5,
@@ -38471,23 +38621,23 @@
      "M": 12,
      "x": 0.3,
      "answer": 40,
-     "desc": "A moment of 12 N m is needed to turn a valve. Its handle is pushed at right angles, 0.3 m from the pivot.",
+     "desc": "A moment of 12 N m is needed to turn a valve. Its handle is pushed at right angles, 0.3 m from the centre of the valve.",
      "q": "What force is needed?",
      "u": "N"
     },
     {
      "M": 45,
-     "x": 0.9,
-     "answer": 50,
-     "desc": "A moment of 45 N m is needed to turn a valve. Its handle is pushed at right angles, 0.9 m from the pivot.",
+     "x": 0.5,
+     "answer": 90,
+     "desc": "A moment of 45 N m is needed to turn a valve. Its handle is pushed at right angles, 0.5 m from the centre of the valve.",
      "q": "What force is needed?",
      "u": "N"
     },
     {
-     "M": 600,
-     "x": 2.5,
+     "M": 60,
+     "x": 0.25,
      "answer": 240,
-     "desc": "A moment of 600 N m is needed to turn a valve. Its handle is pushed at right angles, 2.5 m from the pivot.",
+     "desc": "A moment of 60 N m is needed to turn a valve. Its handle is pushed at right angles, 0.25 m from the centre of the valve.",
      "q": "What force is needed?",
      "u": "N"
     },
@@ -38495,7 +38645,7 @@
      "M": 18,
      "x": 0.4,
      "answer": 45,
-     "desc": "A moment of 18 N m is needed to turn a valve. Its handle is pushed at right angles, 0.4 m from the pivot.",
+     "desc": "A moment of 18 N m is needed to turn a valve. Its handle is pushed at right angles, 0.4 m from the centre of the valve.",
      "q": "What force is needed?",
      "u": "N"
     },
@@ -38503,15 +38653,15 @@
      "M": 2.4,
      "x": 0.08,
      "answer": 30,
-     "desc": "A moment of 2.4 N m is needed to turn a valve. Its handle is pushed at right angles, 0.08 m from the pivot.",
+     "desc": "A moment of 2.4 N m is needed to turn a valve. Its handle is pushed at right angles, 0.08 m from the centre of the valve.",
      "q": "What force is needed?",
      "u": "N"
     },
     {
-     "M": 90,
-     "x": 1.5,
-     "answer": 60,
-     "desc": "A moment of 90 N m is needed to turn a valve. Its handle is pushed at right angles, 1.5 m from the pivot.",
+     "M": 36,
+     "x": 0.45,
+     "answer": 80,
+     "desc": "A moment of 36 N m is needed to turn a valve. Its handle is pushed at right angles, 0.45 m from the centre of the valve.",
      "q": "What force is needed?",
      "u": "N"
     }
@@ -38550,7 +38700,7 @@
      "M": 8.4,
      "x": 28,
      "answer": 30,
-     "desc": "A moment of 8.4 N m is needed to turn a valve. Its handle is pushed at right angles, 28 cm from the pivot.",
+     "desc": "A moment of 8.4 N m is needed to turn a valve. Its handle is pushed at right angles, 28 cm from the centre of the valve.",
      "q": "What force is needed?",
      "u": "N"
     },
@@ -38558,7 +38708,7 @@
      "M": 15,
      "x": 25,
      "answer": 60,
-     "desc": "A moment of 15 N m is needed to turn a valve. Its handle is pushed at right angles, 25 cm from the pivot.",
+     "desc": "A moment of 15 N m is needed to turn a valve. Its handle is pushed at right angles, 25 cm from the centre of the valve.",
      "q": "What force is needed?",
      "u": "N"
     },
@@ -38566,7 +38716,7 @@
      "M": 3.6,
      "x": 12,
      "answer": 30,
-     "desc": "A moment of 3.6 N m is needed to turn a valve. Its handle is pushed at right angles, 12 cm from the pivot.",
+     "desc": "A moment of 3.6 N m is needed to turn a valve. Its handle is pushed at right angles, 12 cm from the centre of the valve.",
      "q": "What force is needed?",
      "u": "N"
     },
@@ -38574,7 +38724,7 @@
      "M": 54,
      "x": 45,
      "answer": 120,
-     "desc": "A moment of 54 N m is needed to turn a valve. Its handle is pushed at right angles, 45 cm from the pivot.",
+     "desc": "A moment of 54 N m is needed to turn a valve. Its handle is pushed at right angles, 45 cm from the centre of the valve.",
      "q": "What force is needed?",
      "u": "N"
     },
@@ -38582,7 +38732,7 @@
      "M": 7.5,
      "x": 30,
      "answer": 25,
-     "desc": "A moment of 7.5 N m is needed to turn a valve. Its handle is pushed at right angles, 30 cm from the pivot.",
+     "desc": "A moment of 7.5 N m is needed to turn a valve. Its handle is pushed at right angles, 30 cm from the centre of the valve.",
      "q": "What force is needed?",
      "u": "N"
     },
@@ -38590,7 +38740,7 @@
      "M": 1.2,
      "x": 4.0,
      "answer": 30,
-     "desc": "A moment of 1.2 N m is needed to turn a valve. Its handle is pushed at right angles, 4 cm from the pivot.",
+     "desc": "A moment of 1.2 N m is needed to turn a valve. Its handle is pushed at right angles, 4 cm from the centre of the valve.",
      "q": "What force is needed?",
      "u": "N"
     }
@@ -38720,15 +38870,18 @@
      "why": "kg m/s is the unit of momentum (mass × velocity), not of moment."
     },
     {
-     "t": "N/m²",
+     "t": "N m/s",
      "ok": false,
-     "why": "N/m² is the unit of pressure (force ÷ area). Moment is force × distance: N m."
+     "why": "That would be force × velocity. A moment is force × distance, so its unit is N m."
     }
    ],
    "feedback": "Moment = force × distance, so its unit is the newton metre, N m (or N cm if the distance is in cm).",
    "key_terms": [
     "moment",
     "unit"
+   ],
+   "not_with": [
+    "S69-61"
    ],
    "use": [
     "check",
@@ -38761,9 +38914,9 @@
      "why": "That is force ÷ distance. And the perpendicular distance here is 0 m, because the force points straight at the hinges."
     },
     {
-     "t": "8.0 N m",
+     "t": "20 N m",
      "ok": false,
-     "why": "There is no reason to halve. The force points at the hinges, so the perpendicular distance, and the moment, is zero."
+     "why": "That is just the force. A moment also needs the perpendicular distance, which is 0 m here because the force points straight at the hinges."
     }
    ],
    "feedback": "Moment = force × PERPENDICULAR distance from the pivot to the line of the force. A force pointing straight at the pivot has zero perpendicular distance, so no turning effect.",
@@ -38811,6 +38964,11 @@
      "t": "Push along the handle, straight towards the nut.",
      "ok": false,
      "why": "A force along the handle passes through the pivot. Its perpendicular distance is zero, so it has no moment."
+    },
+    {
+     "t": "Use a heavier spanner with a handle of the same length.",
+     "ok": false,
+     "why": "The spanner's mass doesn't add to the moment she applies. Only her force and its perpendicular distance from the nut count."
     }
    ],
    "feedback": "Moment = force × perpendicular distance from the pivot. Increase it with a bigger force, a longer handle, or by pushing at right angles (which makes the perpendicular distance as big as possible).",
@@ -38943,19 +39101,19 @@
       "why": ""
      },
      {
-      "t": "= 87.5 N m",
+      "t": "= 14 N s",
       "ok": false,
-      "why": "That is 35 ÷ 0.40. A moment is force × distance, so 14 was right; only the unit was wrong."
+      "why": "N s is force × time (the unit of impulse). A moment is force × distance, so its unit is N m."
+     },
+     {
+      "t": "= 14 N/m²",
+      "ok": false,
+      "why": "N/m² is the unit of pressure (force ÷ area). A moment is force × distance: N m."
      },
      {
       "t": "= 14 kg m/s",
       "ok": false,
       "why": "kg m/s is the unit of momentum (mass × velocity). The unit of moment is N m."
-     },
-     {
-      "t": "= 87.5 kg m/s",
-      "ok": false,
-      "why": "A moment is force × distance (35 × 0.40 = 14), and its unit is N m. kg m/s is the unit of momentum."
      }
     ]
    },
@@ -38966,6 +39124,9 @@
    ],
    "use": [
     "practice"
+   ],
+   "not_with": [
+    "S69-03"
    ],
    "source": "original",
    "route": "4PH1"
@@ -38986,7 +39147,6 @@
     "the centre of gravity",
     "c of g",
     "cog",
-    "centre of weight",
     "centre of gravity (centre of mass)",
     "centre of mass or centre of gravity",
     "gravitational centre",
@@ -39009,7 +39169,10 @@
     "weight",
     "centre of moments",
     "centre of force",
-    "point of weight"
+    "point of weight",
+    "centre of weight",
+    "centre of the weight",
+    "center of weight"
    ],
    "tests": {
     "right": [
@@ -39023,7 +39186,6 @@
      "centre of gravity (CoG)",
      "its centre of gravity",
      "the object's centre of gravity",
-     "centre of weight",
      "centre of gravity or centre of mass"
     ],
     "wrong": [
@@ -39035,7 +39197,9 @@
      "balance point",
      "fulcrum",
      "centre of the object",
-     "not the centre of gravity"
+     "not the centre of gravity",
+     "centre of weight",
+     "centre of the weight"
     ]
    },
    "feedback": "The weight of a body acts through one point: its centre of gravity (also called the centre of mass).",
@@ -39055,6 +39219,9 @@
     "gravity": "Gravity causes the weight. The point it acts through is the centre of gravity.",
     "point of gravity": "Close: the name is the centre of gravity.",
     "point of weight": "Close: the name is the centre of gravity.",
+    "centre of weight": "Close: the name is the centre of gravity (or centre of mass).",
+    "centre of the weight": "Close: the name is the centre of gravity (or centre of mass).",
+    "center of weight": "Close: the name is the centre of gravity (or centre of mass).",
     "balance point": "It balances there, but name the point: the centre of gravity.",
     "mass": "Mass is the amount of matter. The point is the centre of gravity (or centre of mass).",
     "weight": "Weight is the force. The point it acts through is the centre of gravity.",
@@ -39082,14 +39249,6 @@
     [
      "center",
      "mass"
-    ],
-    [
-     "centre",
-     "weight"
-    ],
-    [
-     "center",
-     "weight"
     ]
    ],
    "reject_words": [
@@ -39110,10 +39269,10 @@
    "spec": "P1.31",
    "type": "mcq",
    "level": 1,
-   "stem": "A student draws the weight of a ladder that leans against a wall. Where should the weight arrow start?",
+   "stem": "A student draws the weight of a uniform ladder that leans against a wall. Where should the weight arrow start?",
    "options": [
     {
-     "t": "At the ladder's centre of gravity.",
+     "t": "At its middle, halfway along it.",
      "ok": true,
      "why": ""
     },
@@ -39128,12 +39287,12 @@
      "why": "The weight acts through the centre of gravity, not where the ladder touches the wall."
     },
     {
-     "t": "On the ground, directly below its middle.",
+     "t": "On the ground, directly below its centre.",
      "ok": false,
      "why": "In line with the centre of gravity, yes, but the arrow starts at the centre of gravity itself, on the ladder."
     }
    ],
-   "feedback": "Draw the weight as a vertical arrow, pointing down, starting at the centre of gravity.",
+   "feedback": "The weight acts through the centre of gravity, which is at the middle of a uniform ladder. Draw it as a vertical arrow, pointing down, starting there.",
    "key_terms": [
     "centre of gravity",
     "weight"
@@ -39179,25 +39338,25 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Its weight acts at the 50 cm mark, to the right of the pivot.",
+      "t": "Its weight acts at the 50 cm mark, 10 cm to the right of the pivot.",
       "ok": true,
       "why": "",
       "sup": "Clockwise"
      },
      {
-      "t": "Its weight acts at the pivot, so its weight has no moment.",
+      "t": "Its weight acts at the 40 cm mark, at the pivot, so it has no moment.",
       "ok": false,
       "why": "The weight acts at the middle of a uniform rule, the 50 cm mark, which is 10 cm from the pivot.",
       "sup": "It does not turn"
      },
      {
-      "t": "The pivot pushes up harder on the longer side, lifting it.",
+      "t": "The pivot at the 40 cm mark pushes up harder on the 60 cm side, lifting it.",
       "ok": false,
-      "why": "The pivot pushes up at one point only, the 40 cm mark. The weight, at 50 cm, is what turns the rule.",
+      "why": "The pivot pushes up at one point only, the 40 cm mark, so its push has no moment about the pivot. The weight, at 50 cm, is what turns the rule.",
       "sup": "Anticlockwise"
      },
      {
-      "t": "Its weight is spread evenly along it, so it balances anywhere.",
+      "t": "Its weight is spread evenly from 0 to 100 cm, so it balances anywhere.",
       "ok": false,
       "why": "The weight acts as if it were all at one point, the 50 cm mark. Only a pivot there gives balance.",
       "sup": "It does not turn"
@@ -39394,7 +39553,7 @@
      "why": ""
     },
     {
-     "t": "The moment of a force equals the force multiplied by its perpendicular distance from the pivot.",
+     "t": "Moments are found by multiplying each force by its perpendicular distance from the pivot.",
      "ok": false,
      "why": "That is how to work out one moment. The principle of moments compares the clockwise and anticlockwise moments on a balanced object."
     },
@@ -39856,7 +40015,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The larger weight needs a smaller distance to make an equal moment.",
+      "t": "The heavier child needs a smaller distance to make an equal moment.",
       "ok": true,
       "why": "",
       "sup": "Child P"
@@ -40011,14 +40170,14 @@
       "why": "60 cm is the distance between the two weights. Measure from the pivot: 50 − 10 = 40 cm."
      },
      {
-      "t": "Anticlockwise moment = 4.0 ÷ 40",
+      "t": "Anticlockwise moment = 4.0 × 90",
       "ok": false,
-      "why": "40 cm is the right distance, but a moment is force × distance, not force ÷ distance."
+      "why": "90 cm is the distance from the 100 cm end. Measure from the pivot: 50 − 10 = 40 cm."
      },
      {
-      "t": "Anticlockwise moment = 4.0 ÷ 60",
+      "t": "Anticlockwise moment = 4.0 × 50",
       "ok": false,
-      "why": "A moment is force × distance, and the distance is measured from the pivot: 40 cm."
+      "why": "50 cm is where the pivot is, not the weight's distance from it. Measure from the pivot: 50 − 10 = 40 cm."
      }
     ]
    },
@@ -40048,12 +40207,12 @@
    "spec": "P1.32",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A light lever is pivoted. A load of 600 N acts 0.25 m from the pivot. An effort force F acts on the other side, 1.5 m from the pivot. A student finds F.",
+   "stem": "Spot the error. A light lever 1.75 m long is pivoted 0.25 m from one end. A load of 600 N acts at that end. An effort force F acts at the other end. A student finds F.",
    "lines": [
     "Clockwise moment = anticlockwise moment",
-    "F × 1.25 = 600 × 0.25",
-    "F = 150 ÷ 1.25",
-    "F = 120 N"
+    "F × 1.75 = 600 × 0.25",
+    "F = 150 ÷ 1.75",
+    "F = 86 N"
    ],
    "wrong": 1,
    "fix": {
@@ -40065,23 +40224,23 @@
       "why": ""
      },
      {
-      "t": "F × 1.75 = 600 × 0.25",
+      "t": "F × 2.0 = 600 × 0.25",
       "ok": false,
-      "why": "Each distance is measured from the pivot, so F's distance is just 1.5 m. Don't add or subtract the two distances."
+      "why": "That adds the 0.25 m to the length. F acts at the far end, 1.75 − 0.25 = 1.5 m from the pivot."
      },
      {
       "t": "F × 0.25 = 600 × 1.5",
       "ok": false,
-      "why": "Each force goes with its own distance: F with 1.5 m and 600 N with 0.25 m."
+      "why": "Each force goes with its own distance from the pivot: F with 1.5 m and the 600 N load with 0.25 m."
      },
      {
-      "t": "F × 1.25 = 600 × 1.5",
+      "t": "F × 1.25 = 600 × 0.25",
       "ok": false,
-      "why": "F acts 1.5 m from the pivot, and the 600 N load acts 0.25 m from it."
+      "why": "That takes 0.25 m off twice. F acts 1.75 − 0.25 = 1.5 m from the pivot."
      }
     ]
    },
-   "feedback": "Distances are from the pivot, not from the other force. F × 1.5 = 600 × 0.25 = 150, so F = 100 N.",
+   "feedback": "Distances are measured from the pivot: F acts 1.75 − 0.25 = 1.5 m from it. F × 1.5 = 600 × 0.25 = 150, so F = 100 N.",
    "key_terms": [
     "principle of moments",
     "moment"
@@ -40443,24 +40602,24 @@
    "stem": "A heavy load is moved along a light beam 4.0 m long, which rests on supports A and B at its ends. The graph shows the upward force from support A as the load moves away from A. Which describes the relationship?",
    "options": [
     {
-     "t": "The force decreases at a steady rate as the distance increases.",
+     "t": "The force decreases at a steady rate as the load moves.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The force is inversely proportional to the distance from A.",
+     "t": "The force is inversely proportional to the load's distance from A.",
      "ok": false,
      "why": "Inverse proportion is a curve that never reaches zero. This is a straight line falling at a steady rate."
     },
     {
-     "t": "The force decreases by smaller and smaller amounts each time.",
+     "t": "The force decreases more and more slowly as the load moves.",
      "ok": false,
-     "why": "That would be a curve that levels off. The line is straight, so the force falls by the same amount for each 0.5 m."
+     "why": "That would be a curve that levels off. The line is straight, so the force falls by the same amount, 100 N, for each 0.5 m."
     },
     {
-     "t": "The force is directly proportional to the distance from A.",
+     "t": "The force halves each time the load moves 1.0 m further.",
      "ok": false,
-     "why": "Directly proportional means a straight line through the origin, rising. This line falls."
+     "why": "Halving each time gives a curve that levels off. Here the force falls from 800 N to 600 N in the first 1.0 m: the same 200 N for every metre."
     }
    ],
    "feedback": "The graph is a straight line sloping down: the force from A falls by the same amount for each metre the load moves (a linear decrease), reaching zero when the load is over B.",
@@ -40627,27 +40786,27 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Taking moments about Q, the weight has a large moment that P must balance.",
+      "t": "Taking moments about Q, P's moment must balance the box's large moment.",
       "ok": true,
       "why": "",
       "sup": "Support P"
      },
      {
-      "t": "Taking moments about P, the box has a small moment, so P pushes less than Q.",
+      "t": "Taking moments about P, Q is further from the box, so Q must push harder.",
       "ok": false,
-      "why": "P's own force has no moment about P, so moments about P tell you Q's force, not P's: Q's force is small.",
+      "why": "About P, Q's force acts 5.0 m away and the box only 1.0 m away, so a small force from Q balances the box. Q pushes less, not more.",
       "sup": "Support Q"
      },
      {
-      "t": "Q is further from the box, so Q pushes harder than P.",
+      "t": "Taking moments about the box, P is nearer to it, so P needs less force.",
       "ok": false,
-      "why": "Being further from the load doesn't make a support push harder. The nearer support takes more of the weight.",
+      "why": "About the box, P's force × 1.0 m must equal Q's force × 4.0 m. P has the smaller distance, so it needs the larger force.",
       "sup": "Support Q"
      },
      {
-      "t": "The plank is light, so P and Q push up equally on the box.",
+      "t": "Taking moments about the middle, P and Q are equally far, so they push equally.",
       "ok": false,
-      "why": "A light plank adds no weight of its own, but the sharing still depends on where the box is.",
+      "why": "About the middle, the box's weight has a moment too (it is 1.5 m from the middle), so the support forces can't be equal.",
       "sup": "Both push equally"
      }
     ]
