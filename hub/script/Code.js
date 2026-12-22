@@ -20,7 +20,7 @@ var KINDS = ['Star check', 'Exam question', 'Topic review', 'Lab check'];
 var SKILL_KINDS = ['Skill learn', 'Skill test'];   // core skills: kept apart from the stars, so they never light one
 var SKILL_ID = /^S[1-4]\.[1-9][0-9]?$/;            // S2.6 is a skill point; S26 is a star
 var MAX_EVENTS = 100;
-var LOOK_BACK = 3000;     // rows checked for an event sent twice
+var LOOK_BACK = 2000;     // rows checked for an event sent twice
 var TEST_DOMAIN = '@example.test';
 
 function doGet(e) {
@@ -150,7 +150,7 @@ function readLog_(only, upTo) {
   var sh = ss_().getSheetByName(LOG), out = {};
   var last = upTo || (sh ? sh.getLastRow() : 0);
   if (!sh || last < 2) return out;
-  var seen = {};
+  var seen = Object.create(null);
   sh.getRange(2, 1, last - 1, LOG_HEAD.length).getValues().forEach(function (r) {
     var email = low_(r[2]), k = email + ' ' + r[1];
     if (!email || (only && email !== only)) return;
@@ -244,7 +244,7 @@ function ready_(email) {
 
 /** Put copies in the cache, leaving out any student with rows after the ones the copies cover. The lock keeps a save from landing in between. */
 function putCopies_(byEmail, rows, wait) {
-  var lock = LockService.getScriptLock(), all = {}, moved = {};
+  var lock = LockService.getScriptLock(), all = {}, moved = Object.create(null);
   if (!lock.tryLock(wait)) return;      // busy: no copies this time
   try {
     var sh = ss_().getSheetByName(LOG), last = sh ? sh.getLastRow() : 1;
@@ -275,7 +275,7 @@ function copies_() {
 }
 
 function studentLog_(email) {
-  var sh = ss_().getSheetByName(LOG), last = sh ? sh.getLastRow() : 1, kept = workCopy_(email), u, had = {};
+  var sh = ss_().getSheetByName(LOG), last = sh ? sh.getLastRow() : 1, kept = workCopy_(email), u, had = Object.create(null);
   // rows deleted or moved by hand: the last row the copy covers is no longer the same one, so read it all again
   if (kept && (kept.rows > last || kept.rows > 1 && String(sh.getRange(kept.rows, 2, 1, 1).getValues()[0][0]) !== kept.end)) kept = null;
   if (kept && kept.rows === last) return kept.u;
@@ -370,22 +370,21 @@ function save_(events, w) {
     if (row) rows.push(row); else refused.push(String(e && e.id));
   });
   if (rows.length) {
-    // the long read is done before waiting for the lock, so a class saving together waits only for each other's writing
-    var sh = ss_().getSheetByName(LOG), seen = sh.getLastRow(), from = Math.max(2, seen - LOOK_BACK + 1), ids = seen > 1 && from <= seen ? sh.getRange(from, 2, seen - from + 1, 2).getValues() : [], have = {};
     var lock = LockService.getScriptLock();
     lock.waitLock(25000);
     try {
-      var last = sh.getLastRow();
-      if (last < seen) throw new Error('The log has just been changed. Trying again.');
-      if (last > seen) ids = ids.concat(sh.getRange(seen + 1, 2, last - seen, 2).getValues());
-      // a repeat older than these is still harmless: reading the log skips it
+      // nothing in this tab is read before the lock: Google may answer a second read from the first, and two saves would then land on one row
+      var sh = ss_().getSheetByName(LOG), last = sh.getLastRow(), from = Math.max(2, last - LOOK_BACK + 1), have = Object.create(null);
+      var ids = last > 1 && from <= last ? sh.getRange(from, 2, last - from + 1, 2).getValues() : [];
+      // a repeat older than this is still harmless: reading the log skips it
       ids.forEach(function (r) { have[r[1] + ' ' + r[0]] = 1; });
       var add = rows.filter(function (r) { var k = r[2] + ' ' + r[1]; if (have[k]) return false; have[k] = 1; return true; });
       if (add.length) {
         room_(sh, last + add.length);
-        noteLast_(w.student.email, add[add.length - 1][1]);      // first, so a copy that misses these rows is never trusted
+        var end = add[add.length - 1][1], noted = noteLast_(w.student.email, end);      // first, so a copy that misses these rows is never trusted
         sh.getRange(last + 1, 1, add.length, LOG_HEAD.length).setValues(add);
         SpreadsheetApp.flush();
+        if (!noted) noteLast_(w.student.email, end);
         try { addToCopy_(w.student.email, add, last, from, ids); } catch (x) { Logger.log('Copy not updated: ' + x); }      // the rows are in the Sheet: that is what counts
       }
     } finally {
@@ -396,13 +395,14 @@ function save_(events, w) {
 }
 
 function noteLast_(email, id) {
-  try { CacheService.getScriptCache().put(FORMAT + 'last:' + email, id, CACHE_TIME); } catch (e) { Logger.log('Last row not noted: ' + e); }      // saving comes first
+  try { CacheService.getScriptCache().put(FORMAT + 'last:' + email, id, CACHE_TIME); return true; } catch (e) { Logger.log('Last row not noted: ' + e); return false; }      // saving comes first
 }
 
-/** Add the rows just saved to the student's copy, if it is complete. ids: the log's [event id, email] from row `from` to row `last`, before these rows. */
+/** Add the rows just saved to the student's copy, or drop a copy that isn't complete: the next sign-in makes it again. ids: the log's [event id, email] from row `from` to row `last`, before these rows. */
 function addToCopy_(email, add, last, from, ids) {
-  var kept = workCopy_(email), had = {};
-  if (!kept || ids.some(function (r, i) { return from + i > kept.rows && low_(r[1]) === email; })) return;      // it missed a row: not used, and made again at the next sign-in
+  var kept = workCopy_(email), had = Object.create(null);
+  CacheService.getScriptCache().remove(FORMAT + 'work:' + email);      // if anything below stops, no old copy is left
+  if (!kept || ids.some(function (r, i) { return from + i > kept.rows && low_(r[1]) === email; })) return;      // it missed a row
   if (kept.rows < from - 1 && kept.rows < last || kept.rows > last || kept.rows >= from && String(ids[kept.rows - from][0]) !== kept.end) return;      // too old to tell, or the log was changed by hand
   kept.u.results.concat(kept.u.skills).forEach(function (r) { had[r.id] = 1; });
   add.forEach(function (r) { if (!had[r[1]]) apply_(kept.u, r); });
@@ -436,7 +436,7 @@ function row_(e, student, now) {
   t = Math.min(t, now);
   var row = [new Date(now), String(e.id), student.email, new Date(t), '', '', '', '', '', '', '', '', ''];
   if (e.type === 'rating') {
-    var known = {};
+    var known = Object.create(null);
     COSMOS_STARS.forEach(function (s) { s.pts.forEach(function (p) { known[p] = 1; }); });
     var pts = (Array.isArray(e.pts) ? e.pts : []).filter(function (p) { return known[p]; });
     if (!pts.length || [0, 1, 2, 3, 4, 5].indexOf(e.level) < 0) return null;
