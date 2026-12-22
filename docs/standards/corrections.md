@@ -27,6 +27,7 @@
 | T2 | No more words than the task needs. Ask of every line: would a student miss it? | 22 Dec | |
 | T3 | Worked calculations line up on the = sign, with **every** = in one column. Don't run two = signs along a line: put the next step on a new line | 16 and 22 Dec | Yes |
 | T3a | Our working goes formula, substitute, rearrange, answer with its unit. Never rearrange before substituting. Pearson's mark schemes stay as printed | 22 Dec | |
+| T3b | A skill done by eye, such as reading a scale or plotting a point, is never shown as lines of working students might think they must write out ("not a method I want them to write out"). Teach it on the graph itself (mark the gap between labels, one square, then count to the point), with at most one short sentence. Students give only the reading and its unit. Written working is for real calculations | 22 Dec | |
 | T4 | An equation, in words, symbols or nuclides, never breaks across lines at any size | 15 and 16 Dec | Yes |
 | T5 | No instruction text or hints, such as "Show this arm's stars" | 16 Dec, repeated | |
 | T6 | A spec point shows as one line, without a second "what this means" line | 15 Dec | |
@@ -69,6 +70,7 @@
 | P12 | Columns that hold the same kind of thing are the same width, so headings are the same length: topics as "1. For", "2. Ele", "3. Wav", with the full name on hover | 22 Dec | |
 | P13 | Colours that show how well someone is doing are obviously different at a glance. Not shades of one colour. On the teacher view: red bad, two blues middling, green good | 22 Dec | |
 | P14 | Teacher pages are light and inviting, not black, with clear visuals and easy navigation. Info is useful, or it isn't there | 22 Dec | |
+| P15 | A question page fits a laptop with no scrolling: graph, question, answer box and button in view together, also after feedback, at 1470, 1280 and 1180 wide with the height a real browser leaves (about 700 px, less at 1180). Put the graph beside the question rather than shrink text ("need to scroll to do the scale Q") | 22 Dec | Yes |
 
 ## Galaxy, ship and rewards
 
