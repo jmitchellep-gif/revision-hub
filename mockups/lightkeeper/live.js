@@ -1,7 +1,8 @@
 /* Cosmos hub, website side. Does nothing unless the page is open inside the hub's own frame ("cosmos-frame", made by
    hub/script/Index.html after a school sign-in). There it replaces the demo student with the signed-in one:
 
-   - keeps every lk-* setting apart from the public demo's (stored as hub:lk-*), so the two never mix;
+   - keeps every lk-* setting in this tab only (sessionStorage, as hub:lk-*), so two students signed in on the same browser,
+     or the public demo, never mix; only the queue of unsent work is kept in the browser, under the student's own key;
    - watches what the pages already save (ratings, Star checks, exam questions, target grade) and queues each change
      for the school Sheet. Nothing leaves the queue until the Sheet confirms it, so a lost connection loses nothing;
    - fills in LK.points and LK_STUDENT from saved results, using the star rules in star-rules.js.
@@ -15,24 +16,24 @@
   var HERE = document.currentScript.src.replace(/live\.js.*$/, ''), ROOT = HERE + '../../hub/';
 
   /* ---- storage: lk-* becomes hub:lk-*, and writes are noticed ---- */
-  var LS = window.localStorage, SP = Storage.prototype, get0 = SP.getItem, set0 = SP.setItem, del0 = SP.removeItem;
+  var LS = window.localStorage, SS = window.sessionStorage, SP = Storage.prototype, get0 = SP.getItem, set0 = SP.setItem, del0 = SP.removeItem;
   var raw = {
-    get: function (k) { return get0.call(LS, k); }, set: function (k, v) { set0.call(LS, k, v); }, del: function (k) { del0.call(LS, k); },
-    json: function (k, d) { try { var v = JSON.parse(get0.call(LS, k)); return v == null ? d : v; } catch (e) { return d; } }
+    get: function (k) { return get0.call(SS, k); }, set: function (k, v) { set0.call(SS, k, v); }, del: function (k) { del0.call(SS, k); }
   };
   function mine(s, k) { return s === LS && /^lk-/.test(k); }
-  SP.getItem = function (k) { return get0.call(this, mine(this, k) ? 'hub:' + k : k); };
-  SP.removeItem = function (k) { return del0.call(this, mine(this, k) ? 'hub:' + k : k); };
+  SP.getItem = function (k) { return mine(this, k) ? raw.get('hub:' + k) : get0.call(this, k); };
+  SP.removeItem = function (k) { return mine(this, k) ? raw.del('hub:' + k) : del0.call(this, k); };
   SP.setItem = function (k, v) {
     if (!mine(this, k)) return set0.call(this, k, v);
-    var old = get0.call(LS, 'hub:' + k);
+    var old = raw.get('hub:' + k);
     v = String(v);
     try { v = notice(k, old, v); } catch (e) { console.error('hub: could not queue ' + k, e); }
-    return set0.call(LS, 'hub:' + k, v);
+    return raw.set('hub:' + k, v);
   };
 
   function uid() { return crypto.randomUUID ? crypto.randomUUID() : 'e' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); }
   function parse(s, d) { try { var v = JSON.parse(s); return v == null ? d : v; } catch (e) { return d; } }
+  raw.json = function (k, d) { return parse(raw.get(k), d); };
   var meta = function () { return raw.json('hub:meta', null); };
   var RES = /^lk-(.+)-results$/;
 
@@ -69,9 +70,9 @@
 
   /* ---- the queue ---- */
   function boxKey() { return 'hub-queue:' + ((meta() || { student: { key: 'none' } }).student.key); }
-  function box(v) { if (v === undefined) return raw.json(boxKey(), []); if (v.length) raw.set(boxKey(), JSON.stringify(v)); else raw.del(boxKey()); show(); }
+  function box(v) { if (v === undefined) return parse(get0.call(LS, boxKey()), []); if (v.length) set0.call(LS, boxKey(), JSON.stringify(v)); else del0.call(LS, boxKey()); show(); }
   var problem = '', wait = 0, timer = 0, watchers = [];
-  function status() { var n = box().length; return { waiting: n, problem: n ? problem : '' }; }
+  function status() { var n = box().length; return { waiting: n, problem: n ? problem : '', readOnly: !!(meta() || { student: {} }).student.readOnly }; }
   function show() { var s = status(); watchers.forEach(function (f) { f(s); }); }
 
   function send() {
@@ -117,9 +118,8 @@
   }
   function begin(d, origin) {
     var old = meta(), gone = [];
-    if (!old || old.student.key !== d.student.key) {     // someone else used this browser last: clear their copy, keep only their unsent queue
-      for (var i = 0; i < LS.length; i++) if (/^hub:/.test(LS.key(i))) gone.push(LS.key(i));
-    } else for (i = 0; i < LS.length; i++) if (/^hub:lk-.+-results$/.test(LS.key(i))) gone.push(LS.key(i));
+    var other = !old || old.student.key !== d.student.key;     // someone else used this tab last: clear all of it
+    for (var i = 0; i < SS.length; i++) if (other ? /^hub:/.test(SS.key(i)) : /^hub:lk-.+-results$/.test(SS.key(i))) gone.push(SS.key(i));
     gone.forEach(raw.del);
     raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin }));
     var rate = d.ratings, res = d.results.slice(), skills = (d.skills || []).slice(), st = d.student, have = {};
@@ -164,7 +164,7 @@
   /* ---- every page: the signed-in student instead of the demo one ---- */
   function results() {
     var out = [];
-    for (var i = 0; i < LS.length; i++) if (/^hub:lk-.+-results$/.test(LS.key(i))) out = out.concat(raw.json(LS.key(i), []));
+    for (var i = 0; i < SS.length; i++) if (/^hub:lk-.+-results$/.test(SS.key(i))) out = out.concat(raw.json(SS.key(i), []));
     return out.filter(function (r) { return r.id && r.star && !/^Skill /.test(r.kind); });    // skill points (S2.6) are not stars (S26)
   }
   function read() {

@@ -13,7 +13,7 @@
 **Data**
 - [ ] No real student data in Claude, this repo or any shared file. Tests use made-up students
 - [ ] Student data stays in the school's Google Workspace; students never get access to the Sheet itself
-- [ ] A student can only ever see their own data
+- [ ] A student can only ever see their own data, even with two students signed in on one browser
 - [ ] Every past rating and result is kept: new rows are added, none overwritten
 
 **Saving**
@@ -34,6 +34,8 @@
 - [ ] The public demo works exactly as before
 
 ## Self-check
+
+`node hub/test/hub.test.js` (rules, saving, access) and `node hub/test/check-layout.js <folder>` (every state of Home and the teacher view at every size, using the shared layout check; needs the repo root served on port 8123).
 
 Save as 30 made-up students at once and count the rows. Update the site and check that nothing is lost. Time page loads before and after caching. Sign in as one student and try to open another's data. Open the public demo.
 

@@ -28,7 +28,7 @@ test('star rules: a review needs 4 out of 5; a failed one goes back one gap and 
   s = at([R(0, 9, 10), R(1, 0, 5), R(1.01, 4, 5)], 1.1); assert.deepEqual([s.fading, s.gap], [false, 1]);
   assert.deepEqual(J(at(l.concat(R(11, 3, 5), R(11.01, 5, 5)), 11.1).passes).map(p => p.days || 'back'), [1, 3, 7, 'back', 7]);
   assert.equal(at(l.concat(R(5, 5, 5)), 5.1).gap, 7);                 // before it fades: practice
-  assert.equal(at(l.concat(R(5, 1, 5)), 5.1).fading, true);           // unless it goes badly
+  assert.equal(at(l.concat(R(5, 1, 5)), 5.1).fading, false);
 });
 test('star rules: reviewing late never changes the sequence', () => {
   const next = (...l) => { const s = at(l, l[l.length - 1].day + .1); return [s.fading, s.gap]; }, r = (day, got) => Object.assign(R(day, got, 5), { day });
@@ -52,6 +52,7 @@ test('star rules: Home offers three fading stars a day, longest faded first', ()
 });
 test('star rules: two checks a day count, but reviews of a fading star always do', () => {
   assert.equal(at([R(0, 1, 10), R(.01, 2, 10), R(.02, 10, 10)], .1).stage, 1);
+  assert.equal(at([R(0, 1, 10)], .1).full, false); assert.equal(at([R(0, 1, 10), R(.01, 2, 10)], .1).full, true); assert.equal(at([R(0, 1, 10), R(.01, 2, 10)], 1).full, false);
   assert.equal(at([R(0, 9, 10), R(1, 0, 5), R(1.01, 1, 5), R(1.02, 2, 5), R(1.03, 5, 5)], 1.1).fading, false);
 });
 test('star rules: self-marked work never lights or raises a star, but can restore one; auto-marked needs 3 marks', () => {

@@ -25,6 +25,7 @@
     book = o.sheet; me = o.me; owner = o.teacher;
     var cache = {};
     F.as = function (email) { me = email; };
+    F.reload = function (sheet) { book = sheet; };     // another tab may have changed the pretend Sheet
     F.sheet = function (n) { return book.filter(function (s) { return s.name === n; })[0]; };
     g.SpreadsheetApp = { flush: function () {}, getActiveSpreadsheet: function () { return {
       getSheetByName: function (n) { var s = F.sheet(n); return s ? Sheet(s) : null; },
@@ -41,7 +42,7 @@
     function runner(ok, bad) { return new Proxy({}, { get: function (_, k) {
       if (k === 'withSuccessHandler') return function (f) { return runner(f, bad); };
       if (k === 'withFailureHandler') return function (f) { return runner(ok, f); };
-      return function () { var a = JSON.parse(JSON.stringify([].slice.call(arguments))); setTimeout(function () { var r; try { if (F.offline) throw new Error('No connection'); r = g[k].apply(null, a); r = r === undefined ? r : JSON.parse(JSON.stringify(r)); } catch (e) { if (bad) bad(e); return; } if (ok) ok(r); }, F.delay || 60); };
+      return function () { var a = JSON.parse(JSON.stringify([].slice.call(arguments))); setTimeout(function () { var r; try { if (F.offline) throw new Error('No connection'); if (F.beforeCall) F.beforeCall(); r = g[k].apply(null, a); r = r === undefined ? r : JSON.parse(JSON.stringify(r)); } catch (e) { if (bad) bad(e); return; } if (ok) ok(r); }, F.delay || 60); };
     } }); }
     g.google = { script: { run: runner() } };
   };

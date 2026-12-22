@@ -57,10 +57,7 @@ var CosmosStars = (function () {
         return false;
       }
       if (own) return false;
-      if (s.main) {                              // not fading yet: practice, unless it went badly
-        if (!reaches(got, of, P)) back(t);
-        return false;
-      }
+      if (s.main) return false;                  // not fading yet: practice
       if (reaches(got, of, P)) s.lit = true;
       if (of >= RULES.strongMin && reaches(got, of, RULES.strong)) { s.lit = s.main = true; s.gap = 0; setDue(t); return true; }
       return false;
@@ -86,7 +83,7 @@ var CosmosStars = (function () {
       if (!fading(r.t)) {                        // the daily limit is for checks, not for reviews of a fading star
         var d = dayOf(r.t);
         checksOn[d] = (checksOn[d] || 0) + 1;
-        if (checksOn[d] > RULES.checksADay) return;
+        if (checksOn[d] > RULES.checksADay) return;     // practice
       }
       count(r.t, r.got, r.of);
     });
@@ -99,6 +96,7 @@ var CosmosStars = (function () {
       due: s.due, gap: s.main ? RULES.gaps[Math.max(0, s.gap)] : null, passes: s.passes,     // for drawing: each pass and the gap it set {t, days}, and each failed review {t, back}
       reviewed: s.reviewed, tries: s.tries, last: s.last,
       failed: s.failed,
+      full: !fading(now) && (checksOn[dayOf(now)] || 0) >= RULES.checksADay,     // today's checks are used up: another is practice
       pct: o3 ? Math.round(100 * g3 / o3) : null    // the last three results together, always the real score
     };
   }
@@ -134,7 +132,7 @@ var CosmosStars = (function () {
   function nextSteps(stars, state, now) {
     var steps = [], used = {};
     function add(kind, s, why) { if (!used[s.id]) { used[s.id] = 1; steps.push({ kind: kind, star: s.id, why: why }); } }
-    function pick(test, sort) { var l = stars.filter(function (s) { return !used[s.id] && test(state[s.id], s); }); return sort ? l.sort(sort) : l; }
+    function pick(test, sort) { var l = stars.filter(function (s) { return !used[s.id] && !state[s.id].full && test(state[s.id], s); }); return sort ? l.sort(sort) : l; }
     function late(a, b) { return state[a.id].due - state[b.id].due; }
     var today = dayOf(now), done = stars.filter(function (s) { return state[s.id].reviewed === today; }).length;
     pick(function (x) { return x.fading; }, late).slice(0, Math.max(0, RULES.reviewsADay - done)).forEach(function (s) { add('review', s, state[s.id].failed ? 'missed' : 'due'); });

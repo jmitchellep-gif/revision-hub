@@ -157,7 +157,7 @@ svg.gr{max-width:100%;height:auto}
   <nav id="nav"><h2>Stars</h2></nav>
   <main id="main"></main>
 </div>
-<script src="../live.js"></script><script src="../star-rules.js"></script>
+<script src="../stars.js"></script><script src="../live.js"></script><script src="../star-rules.js"></script>
 <script src="mark.js"></script>
 <script>
 // One page for every topic: ?topic=electricity loads electricity-data.js (default Radioactivity).
@@ -442,6 +442,16 @@ function startCheck(len){
   list.forEach(function(q, i){ var k = "chk" + state.check.run + "-" + i; state.vi[k] = q.variant; });
   renderCheck();
 }
+/** The result in a few words. was, is = the star before and after this check for a signed-in student; null on the public demo. */
+function resultHead(was, is, right, n, stop){
+  var story = true, reach = CosmosStars.reaches; try { story = localStorage.getItem("lk-game") !== "off"; } catch (e) {}
+  var W = story ? ['Not lit yet', 'Lit!', 'Main-sequence star!', 'Still fading', 'Bright again!'] : ['Not secure yet', 'Secure!', 'Strong!', 'Still due for review', 'Strong again!'];
+  if (!is) return W[stop || !reach(right, n, LIGHT) ? 0 : n >= RULES.strongMin && reach(right, n, RULES.strong) ? 2 : 1];
+  if (was.fading) return W[is.fading ? 3 : 4];
+  if (was.full || was.stage === 3) return 'Practice';
+  if (is.stage > was.stage && is.stage >= 2) return W[is.stage - 1];
+  return is.stage < 2 ? W[0] : (story ? 'Igniting star' : 'Secure');
+}
 function renderCheck(){
   var c = state.check, star = D.stars[state.star], h = '<div class="chk">';
   var stop = M.shouldStop(c.results);
@@ -453,19 +463,16 @@ function renderCheck(){
   } else {
     var right = c.results.filter(Boolean).length, n = c.list.length;
     var pts = {}; c.list.forEach(function(q, i){ if (c.results[i]) pts[q.item.spec] = true; });
-    var missed = star.spec.filter(function(s){ return !pts[s]; }), reach = CosmosStars.reaches;
-    if (c.fading == null) c.fading = !!(window.COSMOS_HUB && (COSMOS_HUB.read().state[state.star] || {}).fading);   // signed in: was this a review of a fading star?
-    var pass = !stop && reach(right, n, c.fading ? RULES.review : LIGHT), strong = n >= RULES.strongMin && reach(right, n, RULES.strong);
-    if (pass) h += '<p class="big">' + (c.fading ? 'Bright again!' : strong ? 'Main-sequence star!' : 'Lit!') + '</p><p>' + right + ' of ' + n + ' right.' + (missed.length ? ' Still to get right: ' + missed.map(function(s){ return s + ' (' + esc(D.spec[s].key_idea) + ')'; }).join(', ') + '.' : '') + '</p>';
-    else {
-      h += '<p class="big">' + (c.fading ? 'Still fading' : 'Not lit yet') + '</p><p>' + (stop ? 'You missed the first two, so the check stopped early.' : right + ' of ' + n + ' right.') + '</p>';
-      if (missed.length) h += '<p>Next: a fix on ' + missed.map(function(s){ return s + ' (' + esc(D.spec[s].key_idea) + ')'; }).join(', ') + '. Key idea card, worked example, then Spot the error, then a fresh Star check.</p>';
-    }
-    h += '<div class="acts"><button class="btn main" id="again">New Star check</button>' + (PAGE ? '<a class="btn" href="' + PAGE + '#' + state.star + '">Back to the star page</a>' : '') + '</div>';
+    var missed = star.spec.filter(function(s){ return !pts[s]; });
+    var hub = function(){ return window.COSMOS_HUB ? COSMOS_HUB.read().state[state.star] : null; }, was = c.saved ? null : hub();
     if (!c.saved){ c.saved = true; // the star page lists it under "Your evidence" (this browser only, demo data)
       try { var d = new Date(), all = JSON.parse(localStorage.getItem(SAVE)) || [];
         all.push({star: state.star, kind: "Star check", got: right, of: n, miss: missed, stop: stop, date: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]});
         localStorage.setItem(SAVE, JSON.stringify(all)); } catch (e) {} }
+    if (!c.head) c.head = resultHead(was, hub(), right, n, stop);
+    h += '<p class="big">' + c.head + '</p><p>' + (stop ? 'You missed the first two, so the check stopped early.' : right + ' of ' + n + ' right.') + '</p>';
+    if (missed.length) h += '<p>Still to get right: ' + missed.map(function(s){ return s + ' (' + esc(D.spec[s].key_idea) + ')'; }).join(', ') + '.</p>';
+    h += '<div class="acts"><button class="btn main" id="again">New Star check</button>' + (PAGE ? '<a class="btn" href="' + PAGE + '#' + state.star + '">Back to the star page</a>' : '') + '</div>';
   }
   $("#body").innerHTML = h + '</div>';
   var a = $("#again"); if (a) a.onclick = function(){ startCheck(c.list.length); };

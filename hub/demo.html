@@ -19,6 +19,7 @@
   if (!saved) { setupCosmos(); addTestData(); }
   var keep = function () { try { localStorage.setItem(KEY, FakeGoogle.pack()); } catch (e) {} };
   keep(); FakeGoogle.onWrite = keep;
+  FakeGoogle.beforeCall = function () { var s = null; try { s = localStorage.getItem(KEY); } catch (e) {} if (s) FakeGoogle.reload(FakeGoogle.unpack(s)); };
   fetch('script/Index.html').then(function (r) { return r.text(); }).then(function (t) {
     var doc = new DOMParser().parseFromString(t, 'text/html');
     document.title = 'Cosmos hub: made-up class';

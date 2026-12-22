@@ -41,9 +41,9 @@ John, 22 Dec 2026 (`docs/decisions.md`, "Lighting a star"; it replaces the marks
 - **Exam date:** a star that would next fade after the exam fades 3 weeks before it instead. Set it in `Config` as `Exam date`, or per student in an `Exam date` column in `Students`. Both are optional.
 - **Home** offers at most 3 fading stars a day and never counts them. The teacher view does.
 
-Every number is in `RULES` at the top of `mockups/lightkeeper/star-rules.js`. After changing it, run `node hub/tools/make-star-list.js`. Two checks a day count for one star, except reviews of a fading star, which always count. Self-marked answers can restore a fading star but never light or raise one. Exam questions count once a star has 3 marks within 7 days.
+Every number is in `RULES` at the top of `mockups/lightkeeper/star-rules.js`. After changing it, run `node hub/tools/make-star-list.js`. Two checks a day count for one star, except reviews of a fading star, which always count; Home stops offering a star once its two are used, and a third check says it's practice. A check on a main-sequence star before it fades is practice too. Self-marked answers can restore a fading star but never light or raise one. Exam questions count once a star has 3 marks within 7 days.
 
-**Guesses John hasn't agreed:** the exam and 3-a-day rules above; 80% to restore; at least 5 questions or marks for the 90%; igniting stars don't fade; a check below the lighting mark makes a main-sequence star fade early; "rated high, scored low" = rated 4 or 5 with results 10 points or more below 70% (at grade 6); "marks their own answers high" = 20 points above the site's marking, with at least 10 marks of each.
+**Guesses John hasn't agreed:** the exam and 3-a-day rules above; 80% to restore; at least 5 questions or marks for the 90%; igniting stars don't fade; "rated high, scored low" = rated 4 or 5 with results 10 points or more below 70% (at grade 6); "marks their own answers high" = 20 points above the site's marking, with at least 10 marks of each.
 
 ## Putting it on the school's Google account
 
