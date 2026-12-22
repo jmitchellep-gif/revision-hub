@@ -10,6 +10,7 @@
   function work() { CLASSES.forEach(function (c) { people[c.id] = raw.filter(function (s) { return s.cls === c.id; }).map(function (s) { return R.student(s, STARS, c.taught, NOW); }); }); }
   var CHEV = '<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M0 0h12L6 8z"/></svg>', GO = '<svg class="go" viewBox="0 0 9 16" aria-hidden="true"><path d="M1.5 1.5 7.5 8l-6 6.5"/></svg>',
     TICK = '<svg class="tick-i" viewBox="0 0 18 14" aria-hidden="true"><path d="M2 7l5 5L16 2"/></svg>',
+    CLOCK = '<svg class="clock" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M8 4.2V8l2.6 1.8"/></svg>',
     LOGO = '<svg class="logo" viewBox="0 0 44 40" aria-hidden="true"><g transform="rotate(-24 22 20)"><ellipse class="o" cx="22" cy="20" rx="20" ry="11"/><ellipse class="o" cx="22" cy="20" rx="11" ry="6"/><circle class="d" cx="22" cy="20" r="4"/><circle class="m" cx="41" cy="17" r="3.4"/></g></svg>';
 
   // Where you are lives in the address, so the browser's Back button works: #11B, #11B/waves, #11B/dina, #11B/dina/waves
@@ -38,10 +39,12 @@
       c = 'early'; txt = '<i class="b' + R.band(b.pct) + '"></i>' + n + (few ? ' idea' : ' answer') + (n === 1 ? '' : 's');
       say = 'early result, ' + b.answers + ' answers on ' + b.ideas + (b.ideas === 1 ? ' key idea' : ' key ideas');
     }
-    else { c = 'b' + R.band(b.pct); txt = b.pct + '%'; say = txt; }
+    else { c = 'b' + R.band(b.pct); txt = b.pct + '%' + (b.old ? CLOCK : ''); say = b.pct + '%' + (b.old ? ', older result, ' + date(b.at) : ''); }
     return '<button class="bx ' + c + '" data-go="' + esc(go) + '" aria-label="' + esc(label + ', ' + say) + '">' + txt + '</button>';
   }
-  function key() { return '<ul class="key"><li><i class="b0"></i>Under 40%</li><li><i class="b1"></i>40–59%</li><li><i class="b2"></i>60–79%</li><li><i class="b3"></i>80% or more</li><li><i class="e"><i></i></i>Early result</li><li><i class="e">–</i>No work</li></ul>'; }
+  /** old = is there an older result on this page? */
+  function key(old) { return '<ul class="key"><li><i class="b0"></i>Under 40%</li><li><i class="b1"></i>40–59%</li><li><i class="b2"></i>60–79%</li><li><i class="b3"></i>80% or more</li><li><i class="e"><i></i></i>Early result</li>' + (old ? '<li>' + CLOCK + 'Older result</li>' : '') + '<li><i class="e">–</i>No work</li></ul>'; }
+  function anyOld(list, topics) { return list.some(function (s) { return topics.some(function (t) { return s.topics[t] && s.topics[t].old; }); }); }
   function seg(name, now, opts) { return '<div class="seg" role="group">' + opts.map(function (o) { return '<button data-set="' + name + '" data-v="' + o[0] + '" aria-pressed="' + (String(now) === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
   function byName(a, b) { return a.name < b.name ? -1 : 1; }
 
@@ -63,14 +66,14 @@
   function classPage(w) {
     var shown = w.cls === 'all' ? CLASSES : [cls(w.cls)], many = shown.length > 1;
     var topics = TOPICS.map(function (_, i) { return i; }).slice(1).filter(function (t) { return shown.some(function (c) { return c.taught.indexOf(t) >= 0; }); });
-    var by = topics.indexOf(view.sort) >= 0 ? view.sort : 0;
+    var by = topics.indexOf(view.sort) >= 0 ? view.sort : 0, sort = by || (view.sort === 'need' ? 'need' : 'name');
     function mark(s) { var b = s.topics[by]; return !b || b.state === 'none' ? null : b.state === 'early' ? 'early' : b.pct; }
     function byTopic(a, b) {      // early results and gaps stay at the bottom either way
       var x = mark(a), y = mark(b), i = x === null ? 2 : x === 'early' ? 1 : 0, j = y === null ? 2 : y === 'early' ? 1 : 0;
       return i - j || (i ? 0 : view.up ? y - x : x - y) || byName(a, b);
     }
-    var h = '<section class="panel two"><div class="left"><div class="bar"><h2>Students</h2>' + seg('sort', view.sort, [['name', 'Name'], ['need', 'Needs help']]) +
-      (many ? '' : '<div class="btn"><button data-menu="taught" aria-expanded="false">Topics taught ' + CHEV + '</button></div>' + (by ? '<button class="open" data-go="' + link(w.cls, slug(by)) + '">Open ' + TOPICS[by] + ' ' + GO + '</button>' : '')) + key() + '</div>';
+    var h = '<section class="panel two"><div class="left"><div class="bar"><h2>Students</h2>' + seg('sort', sort, [['name', 'Name'], ['need', 'Needs help']]) +
+      (many ? '' : '<div class="btn"><button data-menu="taught" aria-expanded="false">Topics taught ' + CHEV + '</button></div>' + (by ? '<button class="open" data-go="' + link(w.cls, slug(by)) + '">Open ' + TOPICS[by] + ' ' + GO + '</button>' : '')) + key(shown.some(function (c) { return anyOld(people[c.id], topics); })) + '</div>';
     h += '<div class="scroll"><div class="grid" style="--n:' + topics.length + '"><div class="row"><div class="hd"></div>' + topics.map(function (t) {
       return '<div class="hd">' + ('<button data-sort="' + t + '" aria-pressed="' + (by === t) + '">' + emblem(t) + '<span>' + TOPICS[t] + '</span>' + ('<svg class="arr" viewBox="0 0 12 8" ' + (by === t ? 'role="img" aria-label="' + (view.up ? 'highest first' : 'lowest first') + '"' : 'aria-hidden="true"') + '><path d="' + (view.up && by === t ? 'M0 0h12L6 8z' : 'M0 8h12L6 0z') + '"/></svg>') + '</button>') + '</div>'; }).join('') + '</div>';
     shown.forEach(function (c) {
@@ -96,7 +99,7 @@
     var rows = list.slice().sort(view.tsort === 'name' ? byName : function (a, b) { return v(a) - v(b) || byName(a, b); });
     var seen = list.filter(function (s) { return s.topics[w.topic].state === 'judged'; }), reds = seen.filter(function (s) { return R.band(s.topics[w.topic].pct) === 0; });
     var h = '<section class="panel one"><div class="bar"><h2>Who needs help</h2>' + seg('tsort', view.tsort, [['need', 'Needs help'], ['name', 'Name']]) +
-      (ideas.length > 6 ? seg('all', view.all, [['false', 'Weakest 6'], ['true', 'All ' + ideas.length + ' key ideas']]) : '') + key() + '</div>';
+      (ideas.length > 6 ? seg('all', view.all, [['false', 'Weakest 6'], ['true', 'All ' + ideas.length + ' key ideas']]) : '') + key(anyOld(list, [w.topic])) + '</div>';
     h += '<div class="scroll' + (cols.length > 8 ? ' wide' : '') + '"><div class="grid" style="--n:' + (cols.length + 1) + '"><div class="row"><div class="hd idea"></div><div class="hd idea"><button data-idea="" aria-pressed="' + !pick + '"><span>All of ' + TOPICS[w.topic] + '</span><span><small>' + reds.length + ' of ' + seen.length + ' under 40%</small><span class="trk"><i style="width:' + 100 * reds.length / (seen.length || 1) + '%"></i></span></span></button></div>' + cols.map(function (i) {
       return '<div class="hd idea"><button data-idea="' + i.star.id + '" aria-pressed="' + (pick === i) + '"><span>' + idea(i.star) + '</span><span><small>' + (i.seen ? i.red + ' of ' + i.seen + ' under 40%' : 'No results yet') + '</small><span class="trk"><i style="width:' + (i.seen ? 100 * i.red / i.seen : 0) + '%"></i></span></span></button></div>'; }).join('') + '</div>';
     rows.forEach(function (s) {
@@ -117,9 +120,11 @@
   /** A box that isn't a button. */
   function still(b) { return box(b, '', '').replace('<button', '<span').replace('</button>', '</span>').replace(/ data-go=""| aria-label="[^"]*"/g, ''); }
 
+  function marks(x) { return x.got + ' of ' + x.of + ' marks'; }
+
   function studentPage(w) {
     var c = cls(w.cls), s = w.student, open = w.topic || (s.weak[0] || {}).t || c.taught[0];
-    var h = '<div class="pair"><section class="panel topics"><div class="bar"><h2>Topics</h2><ul class="key"><li>' + STAR.replace('"st"', '"st on"') + 'Stars lit</li><li><span class="dots"><i style="--f:100%"></i></span>Confidence, out of 5</li></ul></div><div class="cards">' + c.taught.map(function (t) {
+    var h = '<div class="pair"><section class="panel topics"><div class="bar"><h2>Topics</h2><ul class="key"><li>' + STAR.replace('"st"', '"st on"') + 'Stars lit</li><li><span class="dots"><i style="--f:100%"></i></span>Confidence, out of 5</li>' + (anyOld([s], c.taught) ? '<li>' + CLOCK + 'Older result</li>' : '') + '</ul></div><div class="cards">' + c.taught.map(function (t) {
       var b = s.topics[t], sure = R.sure(b.conf, b);
       return '<button class="card" data-go="' + link(c.id, s.name.toLowerCase(), slug(t)) + '" aria-pressed="' + (t === open) + '"><span class="h">' + emblem(t) + '<b>' + TOPICS[t] + '</b>' + still(b) + '</span>' +
         '<span class="f">' + STAR.replace('"st"', '"st on"') + '<span class="gold"><i style="width:' + 100 * b.lit / b.total + '%"></i></span><span>' + b.lit + ' of ' + b.total + '</span></span>' +
@@ -128,21 +133,21 @@
     var o = s.topics[open], ideas = STARS.filter(function (x) { return x.t === open; });
     function v(x) { var b = s.stars[x.id]; return b.state === 'judged' ? b.pct : b.state === 'early' ? 200 + b.pct : 400; }
     ideas.sort(function (a, b) { return v(a) - v(b); });
-    h += '<section class="panel topic" id="open"><h2>' + emblem(open) + TOPICS[open] + '</h2>';
-    if (o.teacher) h += '<div class="then"><div><span>' + esc(o.teacher.name) + '<br>' + date(o.teacher.t) + '</span>' + still({ state: 'judged', pct: o.teacher.pct }) + '</div><svg class="to" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h25M20 1l6 6-6 6"/></svg><div><span>Website<br>since then</span>' + still(o.since) + '</div></div>';
+    h += '<section class="panel topic" id="open"><h2>' + emblem(open) + TOPICS[open] + (o.old && o.from !== 'teacher' ? '<span class="since">Last result ' + date(o.at) + '</span>' : '') + '</h2>';
+    if (o.teacher) h += '<div class="then"><div><span>' + esc(o.teacher.name) + '<br>' + date(o.teacher.t) + '<br>' + marks(o.teacher) + '</span>' + still({ state: 'judged', pct: o.teacher.pct }) + '</div><svg class="to" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h25M20 1l6 6-6 6"/></svg><div><span>Website<br>since then</span>' + still(o.since) + '</div></div>';
     if (R.sure(o.conf, o)) h += '<p class="note">' + WARN + 'Confident, but scoring ' + o.pct + '%</p>';
     // Say so when every score below comes from a teacher-marked paper and none from the website
     var worked = ideas.filter(function (x) { return s.stars[x.id].state !== 'none'; });
     var allTest = worked.length > 0 && worked.every(function (x) { return s.stars[x.id].from !== 'website'; });
     h += '<table><thead><tr><th>Key idea</th><th>' + (allTest ? 'Test score' : 'Score') + '</th><th>Star</th><th>Confidence</th></tr></thead><tbody>' + ideas.map(function (x) {
       var b = s.stars[x.id], lit = b.stage >= 2;
-      return '<tr' + (view.hit === x.id ? ' class="hit"' : '') + '><th scope="row">' + idea(x) + (o.from === 'website' && b.from === 'teacher' ? '<small>' + esc(b.teacher.name) + '</small>' : '') + '</th><td>' + still(b) + '</td><td><span role="img" aria-label="' + (lit ? 'Lit' : 'Not lit') + '">' + (lit ? STAR.replace('"st"', '"st on"') : STAR) + '</span></td><td>' + (b.level ? conf(b.level) + '<b>' + b.level + '</b></span>' : '<span class="conf"><b>–</b></span>') + '</td></tr>';
+      return '<tr' + (view.hit === x.id ? ' class="hit"' : '') + '><th scope="row">' + idea(x) + (o.from === 'website' && b.from === 'teacher' ? '<small>' + esc(b.teacher.name) + ', <span class="eq">' + marks(b.teacher) + '</span>' + '</small>' : '') + '</th><td>' + still(b) + '</td><td><span role="img" aria-label="' + (lit ? 'Lit' : 'Not lit') + '">' + (lit ? STAR.replace('"st"', '"st on"') : STAR) + '</span></td><td>' + (b.level ? conf(b.level) + '<b>' + b.level + '</b></span>' : '<span class="conf"><b>–</b></span>') + '</td></tr>';
     }).join('') + '</tbody></table></section></div>';
     return h;
   }
-  function studentHead(w) {
+  function studentHead(w, all) {
     var s = w.student, f = s.weak.slice(0, 2);
-    return '<span class="last">' + (s.last ? 'Last worked ' + date(s.last) : s.any ? 'Test marks only, no website work yet' : 'No work yet') + '</span>' + (f.length ? '<div class="first"><span>Work on first</span>' + f.map(function (x) {
+    return '<span class="last">' + (all ? s.cls + ' · ' : '') + (s.last ? 'Last worked ' + date(s.last) : s.any ? 'Test marks only, no website work yet' : 'No work yet') + '</span>' + (f.length ? '<div class="first"><span>Work on first</span>' + f.map(function (x) {
       return '<button data-go="' + link(w.cls, s.name.toLowerCase(), slug(x.t)) + '" data-hit="' + x.id + '">' + idea(x) + '</button>'; }).join('') + '</div>' : '');
   }
 
@@ -151,19 +156,42 @@
       : '<button class="pick only" data-menu="' + kind + '" aria-expanded="false">' + esc(text) + ' ' + CHEV + '</button>') + '</span>';
   }
   function draw(keep) {
-    var w = where(), sub = w.student || w.topic, name = w.cls === 'all' ? 'All classes' : w.cls, title = w.student ? w.student.name : w.topic ? TOPICS[w.topic] : 'Class overview';
-    $('trail').innerHTML = LOGO + '<span>Cosmos</span><span class="sep">/</span>' + crumb('class', name, sub && link(w.cls)) + (sub ? '<span class="sep">/</span>' + crumb(w.student ? 'student' : 'topic', title) : '');
+    var w = where(), sub = w.student || w.topic, name = w.cls === 'all' ? 'All classes' : w.cls, all = sub && view.from === 'all', title = w.student ? w.student.name : w.topic ? TOPICS[w.topic] : 'Class overview';
+    $('trail').innerHTML = LOGO + '<span>Cosmos</span><span class="sep">/</span>' + crumb('class', all ? 'All classes' : name, sub && (all ? '#all' : link(w.cls))) + (sub ? '<span class="sep">/</span>' + crumb(w.student ? 'student' : 'topic', title) : '');
     $('title').innerHTML = (w.topic && !w.student ? emblem(w.topic) : '') + esc(title); document.title = 'Cosmos · ' + (sub ? title : name);
     $('main').innerHTML = w.student ? studentPage(w) : w.topic ? topicPage(w) : classPage(w);
-    $('under').innerHTML = w.student ? studentHead(w) : '<span class="last">Physics 4PH1 · Updated ' + date(NOW) + '</span>'; document.body.classList.toggle('stu', !!w.student);
+    $('under').innerHTML = w.student ? studentHead(w, all) : '<span class="last">' + (all ? w.cls + ' · ' : '') + 'Physics 4PH1 · Updated ' + date(NOW) + '</span>'; document.body.classList.toggle('stu', !!w.student);
     if (!keep) scrollTo(0, 0);
+  }
+
+  // The teacher's place: how each page was left (sort, scroll, what was clicked), so going back returns to it.
+  // One place for each step in the browser's history, kept until the tab closes, so a reload doesn't lose it.
+  var VIEW = ['sort', 'up', 'tsort', 'all', 'idea', 'who', 'hit'], left = false, kept = { places: {}, last: {}, n: 0 };
+  try { kept = JSON.parse(sessionStorage.getItem('cosmos-teacher-place')) || kept; } catch (e) { /* storage blocked: places last until a reload */ }
+  function hashOf(w) { return link(w.cls, w.student && w.student.name.toLowerCase(), w.topic && slug(w.topic)); }
+  function step(from) { history.replaceState({ id: ++kept.n, from: from }, ''); }
+  function leave(b) {
+    var p = { y: scrollY, view: {} }, s = document.querySelector('.scroll');
+    VIEW.forEach(function (k) { p.view[k] = view[k]; });
+    if (s) { p.sx = s.scrollLeft; p.sy = s.scrollTop; }
+    if (b && b.closest('main')) p.at = [].indexOf.call($('main').querySelectorAll('button'), b);
+    kept.places[here.id] = p; kept.last[here.hash] = here.id;
+    try { sessionStorage.setItem('cosmos-teacher-place', JSON.stringify(kept)); } catch (e) { /* as above */ }
+  }
+  function back(p) {
+    VIEW.forEach(function (k) { view[k] = p.view[k]; });
+    draw(true);
+    var s = document.querySelector('.scroll'), b = $('main').querySelectorAll('button')[p.at];
+    if (s) { s.scrollLeft = p.sx; s.scrollTop = p.sy; }
+    (b || $('title')).focus({ preventScroll: true });
+    scrollTo(0, p.y);
   }
 
   function shut() { var m = document.querySelector('.menu'); if (!m) return; var b = document.querySelector('[data-menu][aria-expanded=true]'); m.remove(); if (b) { b.setAttribute('aria-expanded', 'false'); return b; } }
   function open(btn) {
     var kind = btn.dataset.menu, w = where(), m = document.createElement('div'), items = [];
     m.className = 'menu' + (btn.getBoundingClientRect().left > innerWidth / 2 ? ' rt' : '');
-    if (kind === 'class') items = CLASSES.map(function (c) { return [c.id, link(c.id), w.cls === c.id]; }).concat([['All classes', '#all', w.cls === 'all']]);
+    if (kind === 'class') items = CLASSES.map(function (c) { return [c.id, link(c.id), w.cls === c.id && view.from !== 'all']; }).concat([['All classes', '#all', w.cls === 'all' || view.from === 'all']]);
     if (kind === 'student') items = people[w.cls].slice().sort(byName).map(function (s) { return [s.name, link(w.cls, s.name.toLowerCase(), w.topic && slug(w.topic)), s === w.student]; });
     if (kind === 'topic') items = cls(w.cls).taught.map(function (t) { return [TOPICS[t], link(w.cls, slug(t)), t === w.topic]; });
     m.innerHTML = kind === 'taught' ? TOPICS.slice(1).map(function (n, i) { return '<label><input type="checkbox" data-taught="' + (i + 1) + '"' + (cls(w.cls).taught.indexOf(i + 1) >= 0 ? ' checked' + (cls(w.cls).taught.length === 1 ? ' disabled' : '') : '') + '>' + n + '</label>'; }).join('')
@@ -184,6 +212,7 @@
     if (x.who != null) { view.who = !view.who; draw(true); document.querySelector('.more').focus({ preventScroll: true }); return; }
     if (x.set) { view[x.set] = x.set === 'all' ? x.v === 'true' : x.v; draw(true); var again = document.querySelector('[data-set="' + x.set + '"][data-v="' + x.v + '"]'); if (again) again.focus(); return; }
     if (x.sort) { var t = +x.sort; view.up = view.sort === t && !view.up; view.sort = t; draw(true); document.querySelector('[data-sort="' + t + '"]').focus(); return; }
+    if (x.go && location.hash !== x.go) { leave(b); left = true; }
     if (x.idea != null) { view.idea = x.idea || null; view.tsort = 'need'; }
     if (x.go) {
       if (x.idea == null) view.idea = null;
@@ -209,8 +238,18 @@
   });
   function find() { var h = document.querySelector('.hit'); if (h) h.scrollIntoView({ block: 'nearest' }); }
   var was = {};
+  var here;
   addEventListener('hashchange', function () {
-    var now = where(), same = was.student && now.student === was.student; was = now;
+    var now = where(), same = was.student && now.student === was.student, top = !now.student && !now.topic, from = view.from;
+    if (!left) leave();                                          // Back, Forward or a typed address
+    left = false;
+    var known = history.state && history.state.id, place = kept.places[known];
+    // Up the trail to the page this one was opened from counts as going back; anywhere else starts at the top
+    if (!known && top && !(was.top && was.cls !== now.cls) && now.cls === (from || was.cls)) place = kept.places[kept.last[hashOf(now)]];
+    if (!known) step(top ? null : was.cls === 'all' ? 'all' : now.cls === was.cls ? from : null);
+    view.from = history.state.from;                              // 'all' = opened from All classes, so the trail leads back there
+    was = now; was.top = top; here = { id: history.state.id, hash: hashOf(now) };
+    if (place) return back(place);
     draw(same);
     if (!same) { $('title').focus({ preventScroll: true }); return; }
     document.querySelector('.card[aria-pressed=true]').focus({ preventScroll: true });
@@ -218,5 +257,10 @@
     find();
   });
 
-  work(); was = where(); draw();
+  addEventListener('pagehide', function () { leave(); });
+  history.scrollRestoration = 'manual';
+  work(); was = where(); was.top = !was.student && !was.topic;
+  if (!history.state || !history.state.id) step(null);
+  view.from = history.state.from; here = { id: history.state.id, hash: hashOf(was) };
+  if (kept.places[here.id]) back(kept.places[here.id]); else draw();
 })();

@@ -5,6 +5,8 @@
 ## Getting around
 Class, then student, then topic. The trail at the top left (11B > Dina > Waves) is the one way back. The class picker is always in the same place. Clicking a topic heading on the class page sorts the class by that topic, lowest first, and shows a button that opens the topic for the whole class (11B > Waves).
 
+Going back, with the trail or the browser, returns to the page as it was left: same class or All classes, same sort, same scroll position.  It survives a page refresh, until the tab is closed.
+
 ## Class page
 | On the page | The decision it helps with |
 |---|---|
@@ -27,6 +29,7 @@ Topics the teacher hasn't ticked as taught aren't shown, so there are no empty c
 | One line: the two key ideas to work on first | What do I tell them, or their parents? |
 | Each taught topic: last teacher mark with its date, exam questions, stars lit, average confidence (John) | Which topic do we talk about? |
 | A topic opened: every key idea by name, weakest first, with the same measures (John) | Which key idea do we go over together? |
+| A test's marks, such as "18 of 50 marks", beside its percentage and date | How much is this score worth? |
 | When they last worked | Is the problem effort or understanding? |
 
 ## Reasons for "Check in with"
@@ -47,6 +50,9 @@ John, 22 Dec: "we build in a threshold", showing "not enough answers yet" instea
 - Teacher-marked work: one piece with 10 or more marks on a topic colours that topic by itself, however many stars it covers. With fewer, its marks and date still show, but the box still looks early.
 
 An answer means a question, or a mark on a longer question. Work the student marked themselves doesn't count. Below the threshold the box keeps its size but is plain white, with small grey words ("4 answers") and a small dot in its usual colour. Coloured outlines were tried, and reviewers read them as alarms. If there are 10 or more answers but on fewer than 3 key ideas, it says "2 ideas" instead, so the box always names what is short. Not "4 of 10", which reads as a score. It fills in solid once there are enough. No answers at all is a dash. "Teach next" and the "stuck", "slipping" and "sure but wrong" reasons use only stars and topics that have passed it.
+
+## Older results
+A topic score is marked with a small clock when the newest work behind it is more than 28 days old (ours; 28 days was ChatGPT's suggestion). It keeps its colour. Opened, the topic gives the date. Only whole topics are marked, so the grids stay calm. The number is `OLD` in `mockups/teacher/rules.js`.
 
 ## Left out
 John said no on 22 Dec to teachers setting work ("too much teacher led", the website is student led), to showing common wrong answers, and to saving each answer a student gives.
