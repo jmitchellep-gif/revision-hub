@@ -65,7 +65,7 @@
 
 ## Galaxy, ship and rewards
 
-Visuals are parked, so use these only to stop an old fault coming back.
+Claude's strands don't work on visuals, so use these to stop an old fault coming back and to check ChatGPT's drafts.
 
 | # | Check | Date |
 | --- | --- | --- |

@@ -59,4 +59,4 @@ Done: all eight artefact close-ups with quote, facts, calculation and sources; b
 3. Quote sets: finish checking sources, then build the sets John agrees.
 4. After the demo: discoveries by sub-topic, destination visits, the 100% finale.
 
-**Parked with visuals:** card frames, backs and packs; photos for "Looking up"; the Curie notebook repaint.
+**With ChatGPT, for John to choose:** card frames, backs and packs; photos for "Looking up"; the Curie notebook repaint.

@@ -1,16 +1,18 @@
 # Strand 2: Visuals
 
-**Parked.** John, 22 Dec 2026: "we are not focusing on visuals at all any more." Make no images, do no visual polish, and don't raise it with him.
+**ChatGPT is drafting; Claude's strands don't work on visuals.** On 22 Dec 2026 John said "we are not focusing on visuals at all any more", then later that day asked for ChatGPT to be given "a list of images we need to create". So ChatGPT drafts from the list and John chooses. Claude's strands make no images and spend no time on visual polish.
 
-**What happens meanwhile.** Every strand lists the images its pages need in `docs/IMAGES-TO-REPLACE.md`: where each appears, what it must show, its size, and any facts it must get right. List only.
+**On hold:** every picture of the student's rocket, until John picks a future Starship design (22 Dec).
+
+**What strands do.** Every strand lists the images its pages need in `docs/IMAGES-TO-REPLACE.md`: where each appears, what it must show, its size, and any facts it must get right.
 
 **Files.** `mockups/lightkeeper/img/**`, `docs/art/`.
 
-## If John restarts it
+## For whoever works with ChatGPT
 
 **First:** read `docs/art/prompts.md`, `docs/art/using-chatgpt.md`, `docs/IMAGES-TO-REPLACE.md` and the project note visuals-strand.
 
-**The method (John, later on 22 Dec, replacing "Gemini creates, ChatGPT upscales"):** ChatGPT makes the images and has creative control. Claude gives it the context, the facts and the space to fill, with a layout mocked up in code where that helps, then checks the physics, size, format and John's rules. Claude never draws final art. John approves every image before it goes on the site. One conversation for each set, so the set matches.
+**The method (John, 22 Dec, replacing "Gemini creates, ChatGPT upscales"):** ChatGPT makes the images and has creative control. Claude gives it the context, the facts and the space to fill, with a layout mocked up in code where that helps, then checks the physics, size, format and John's rules. Claude never draws final art. John approves every image before it goes on the site. One conversation for each set, so the set matches.
 
 **Done standard**
 - [ ] Fits its place on the page and leaves the space the controls need; sharp at its largest size on screen, checked at its real size
@@ -29,4 +31,4 @@
 
 ## Tasks
 
-None while parked. The waiting list is `docs/IMAGES-TO-REPLACE.md`.
+The list is `docs/IMAGES-TO-REPLACE.md`.

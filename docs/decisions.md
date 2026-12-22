@@ -116,7 +116,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 1 | 13 Learn cards (`tools/questions/topics/*/learn_*.json`) | "Learn this equation well enough to write it down" | John, 16 Dec: equations are never recalled, because students get the equation list | Reword the cards |
 | 2 | `HANDOVER.md`, opening lines | "If this file and an older doc disagree, this file wins" | John, 17 Dec: it's a guide and never replaces a rule on its own | Say so in the opening lines |
 | 3 | `HANDOVER.md` section 3, rule 2 | Confidence colours always need a second cue (icon or text) | John, 16 Dec: they're fine without icons, because the colours are distinct | Match it to `CLAUDE.md` |
-| 4 | `HANDOVER.md` sections 1, 3, 5 and 6; `docs/workstreams.md` strands 1 and 2 | Final art is a demo must-have | John, 22 Dec: not focusing on visuals at all | Mark image work as parked, and keep the method for later |
+| 4 | `HANDOVER.md` sections 1, 3, 5 and 6; `docs/workstreams.md` strands 1 and 2 | Final art is a demo must-have | John, 22 Dec: not focusing on visuals at all | Say that ChatGPT makes the images and John chooses, that Claude's strands don't work on visuals, and that rocket art is on hold |
 | 5 | `docs/workstreams.md`, strand 4 | Calculations: right final value gives full marks | John, 21 Dec: only if exactly right, never on "Show that", and ask before self-marked full marks | Update the wording |
 | 6 | `HANDOVER.md`, `docs/rewards-plan.md`, `docs/rewards-schedule.md`, `docs/workstreams.md` strand 8 | 65 stars | John, 21 Dec: 17 Physics-only stars, so 82 on 4PH1 and 65 on 4SD0 | Give both numbers |
 | 7 | `docs/workstreams.md`, strand 7 | Starts Wed 6 Jan; get the other labs from John; don't redesign his labs | John, 22 Dec: build the new labs; there are no others; the Forces Lab is a first draft and not high quality | Update the brief |
@@ -166,7 +166,8 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 17 Dec | The full check: a fresh reviewer, about once a day after a busy day, on John's yes |
 | 17 Dec | `HANDOVER.md` is a guide; rule changes go to John first |
 | 17 Dec | Pop-ups have no ×; anything editable looks subtly clickable |
-| 22 Dec | Visuals parked. Images another AI should make go on a list |
+| 22 Dec | Claude's strands don't work on visuals. ChatGPT makes the images from `docs/IMAGES-TO-REPLACE.md`, with creative control, and John chooses. Replaces "Gemini creates, ChatGPT upscales" |
+| 22 Dec | The student's rocket will change to a predicted future Starship. Its pictures are on hold until John picks the design |
 | 22 Dec | Priorities: all quiz questions, all exam questions, new labs, a better hub |
 | 22 Dec | For every strand: a fresh reviewer checks anything new, and it reaches John only once the fault list is clear; an automatic layout check on every page at every size; one shared list of his corrections (`docs/standards/corrections.md`) |
 | 22 Dec | A full check of everything today, later in the day |
@@ -231,7 +232,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 16 Dec | Before launch Home is Earth at night, with a black and white star chart; after launch it's the ship's deck |
 | 16 Dec | Telescope upgrades at 7 stars or 4 parts, 13 or 8, 20 or 12 |
 | 16 Dec | Shutters open after launch when one topic is fully lit and its topic review is passed |
-| 16 Dec | The rocket is based on the real Starship, with nothing added outside |
+| 16 Dec | The rocket is based on the real Starship, with nothing added outside (the design is changing: see 22 Dec, under "How we work") |
 | 16 Dec | After launch, drives open short visits and never hold up revision |
 | 16 Dec | A finished arm goes to full brightness; all arms finished sets off the core |
 | 16 Dec | The shelf's 8 books; a book at half an arm |

@@ -105,7 +105,7 @@ Then the Quick check at the end of `docs/STYLE-GUIDE.md`, and the strand's own d
 | **Story, quotes, excerpts** | Open every source and compare the words; look for spoilers | Real, exact and sourced; no spoilers; no AI-written story text |
 | **Saving and teacher view** | The tests in `engine.md`, with made-up students only | Nothing lost; real scores never changed; one student can't see another's data |
 
-**Images are parked** (John, 22 Dec). Don't report the quality or polish of artwork. Report an image only if it breaks the layout, teaches false physics, or needs replacing and isn't yet in `docs/IMAGES-TO-REPLACE.md`.
+**ChatGPT is still drafting the images** (John, 22 Dec). Don't report the quality or polish of artwork. Report an image only if it breaks the layout, teaches false physics, or needs replacing and isn't yet in `docs/IMAGES-TO-REPLACE.md`.
 
 ## How to report
 

@@ -11,7 +11,9 @@ Keep one conversation for each set, so that the set matches. How to reach ChatGP
 
 **The quoted prompts below were written for Gemini, before the change.** Take the facts, sizes and John's rules from them. Don't send them as they are: the composition and wording are now ChatGPT's choice.
 
-Status key: **Done** · **To brief** (nothing sent to ChatGPT yet) · **Waiting** (on another set) · **Later** (after the demo). The statuses don't include anything the ChatGPT thread has started since 22 Dec.
+Status key: **Done** · **To brief** (nothing sent to ChatGPT yet) · **Waiting** (on another set) · **On hold** (John is choosing a new rocket) · **Later** (after the demo). ChatGPT is drafting now and John chooses, so a set marked "to brief" may already have drafts.
+
+**The student's rocket is on hold** (John, 22 Dec: "the rocket is going to change. I want to go with a predicted future version of starship"). Sections 3 and 4, and the rocket facts in the ship style line, describe the old design. Don't draft from them until John has picked the new one.
 
 ## Shared rules (every brief)
 
@@ -31,8 +33,8 @@ Status key: **Done** · **To brief** (nothing sent to ChatGPT yet) · **Waiting*
 | --- | --- | --- | --- | --- |
 | 1 | Earth night plate | "Silent Observatory Night" | `home/earth-night-v1.jpg` (1344×756) → `home/earth-night.jpg` | v1 done; wider plinths: **to brief** |
 | 2 | Observation deck interior | "Spacecraft Observation Deck" (gemini.google.com/app/dc7936456d2067e1) | `home/deck-open.jpg`, `home/deck-closed.jpg` | v1 made (window too small, cold, off-centre); v2 **to brief** |
-| 3 | Ship exterior hero (upper stage, window lit) | same chat as 2 | `rocket/ship-exterior.jpg` | Waiting on 2 |
-| 4 | Pad cutaway nose + launch stills on Starship | same chat as 2 | `rocket/r1-*`, `rocket/l2…l7-*.jpg` | Waiting on 3 |
+| 3 | Ship exterior hero (upper stage, window lit) | same chat as 2 | `rocket/ship-exterior.jpg` | **On hold** |
+| 4 | Pad cutaway nose + launch stills on Starship | same chat as 2 | `rocket/r1-*`, `rocket/l2…l7-*.jpg` | **On hold** |
 | 5 | Shutters moment frames (closed, opening, open) | same chat as 2 | `moments/shutters-1..3.jpg` | Waiting on 2 |
 | 6 | Quote card frame, card back, pack art | none | `quotes/card-frame.png`, `quotes/card-back.jpg`, `quotes/pack.png` | To brief |
 | 7 | Plinth artefacts checked against final plates | "Rocket Cutaway Render" / artefact chat | `artefacts/*` | After 1 and 2 |
@@ -51,11 +53,11 @@ The v2 prompt as written for Gemini, for the facts:
 
 **2b. Shutters closed** (same conversation, attach v2): *Exactly the same image, but the blast shutters are closed over the window: two thick riveted steel plates meeting at the centre bar, no glass visible. Everything else unchanged.*
 
-## 3. Ship exterior hero (same conversation as 2)
+## 3. Ship exterior hero: on hold (same conversation as 2)
 
 > Now show the same spacecraft from outside, in deep space, after the booster has separated: only the stainless-steel upper stage, seen side-on from slightly in front, its nose to the right. Through the one tall rounded window near the nose (thick vertical centre bar, riveted frame, blast shutters folded open) we see into the same warm-lit observation deck as the interior image: the pedestals and the warm light. A band of dark solar cells around the hull below the deck; six engines at the base, three small and three large, with nothing below them. No antennae, no dishes, no mirrors, no fins or flaps, no heat tiles. Earth's curved night side small in the lower left, sharp stars, one spike orientation. 16:9. [Ship style line]
 
-## 4. Pad cutaway nose and launch stills (same conversation, after 3)
+## 4. Pad cutaway nose and launch stills: on hold (same conversation, after 3)
 
 Reuse the existing Starship cutaway (`rocket/r1-starship-cutaway-raw.jpg`, attach it) and the exterior from 3. Redo only the nose: the cutaway shows the deck from 2 behind the one window. Stills, 16:9, each "same ship as the attached images, closed, no cutaway, no add-ons":
 - l2 Ready: on the pad pre-dawn, beside the tower and chopsticks, vapour venting, shutters closed.

@@ -66,4 +66,4 @@ Done: demo path drafted; "Under construction" card; stage under the star's name;
 5. Optional: a "How this was built" page, in John's words.
 6. After the demo: the revision planner's 9 decisions, a getting-started route, and folding in the old dashboard pages.
 
-**Parked with visuals:** final Earth Home, rocket, launch and deck art.
+**With ChatGPT, for John to choose:** final Earth Home and deck art. **On hold:** rocket and launch art, until John picks a future Starship design.

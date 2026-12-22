@@ -77,7 +77,7 @@ Where the files are, with links · that it has been through the gate · **What t
 
 The full set of quiz questions, the full set of exam questions, the new simulation labs and a better hub. The staff demo is still Tue 5 Jan 2027.
 
-**Visuals are parked.** Make no images and do no visual polish. Layout faults (spills, overlaps, cut-offs, unclear colours) are still faults. Wherever a page has or needs an image that another AI should make, add it to `docs/IMAGES-TO-REPLACE.md`: where it appears, what it must show, its size, and any facts it must get right.
+**Leave visuals to ChatGPT.** It drafts the images and John chooses. Claude's strands make no images and do no visual polish. Every picture of the student's rocket is on hold until John picks a new design. Layout faults (spills, overlaps, cut-offs, unclear colours) are still faults. Wherever a page has or needs an image that another AI should make, add it to `docs/IMAGES-TO-REPLACE.md`: where it appears, what it must show, its size, and any facts it must get right.
 
 ## Rules that come up everywhere
 
@@ -131,7 +131,7 @@ Paths are inside `mockups/lightkeeper/` unless they start with `docs/`, `data/`,
 | Owner | Files |
 | --- | --- |
 | 1 Home, galaxy and rocket | `home-7.html`, `home-plain.html`, `home*.js`, `home.css`, `map.html`, `chart.html`, `rocket.html`, `moment.html`, `galaxy-layout.js`, `stars.js`, `student.js`, `demo.js`, `planner*`, root `index.html`, `docs/demo-path.md`, `docs/physics-only-stars.md`; shared code `tokens.css`, `palette.js`, `app.css`, `tools.js`, `profile.js` |
-| 2 Visuals (parked) | `img/**`, `docs/art/` |
+| 2 Visuals (images made by ChatGPT) | `img/**`, `docs/art/` |
 | 3 Question bank | `data/questions/**`, `tools/questions/**`, `questions/**`, `topic/*-learn.js`, `topic/*-stars.js` |
 | 4 Exam practice | `data/exam/**`, `tools/topic/gen_exam.py`, `tools/topic/check-exam.js`, `topic/*-exam.js`, `topic/topic-views.js`; since 22 Dec also `topic/*.html`, `topic/topic-page.js` and `topic/topic.css` |
 | 5 Story, rewards and artefacts | `quote-cards.html`, `book-open.html`, `books.js`, `book-pages.js`, `artefact.html`, `artefacts.js`, `docs/story.md`, `docs/rewards-plan.md`, `docs/rewards-schedule.md`, `docs/quote-sets.md`, `docs/welcome-and-why.md` |

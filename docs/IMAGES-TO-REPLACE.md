@@ -16,9 +16,9 @@ template (`img/books/open/`, recoloured per book from `img/books/cloth/` swatche
 The repository is public, so in-copyright extracts are not stored in it. `mockups/lightkeeper/books.js`
 records where each one starts and ends. John pastes the full text into the live hub.
 
-## Story, rewards and artefacts: images for another AI to make (list only, 22 Dec 2026)
+## Story, rewards and artefacts: images for ChatGPT to make (22 Dec 2026)
 
-Parked: John is not working on visuals for now (22 Dec). This list records what each page needs, so it can go to ChatGPT, which makes the images and has creative control (John, later on 22 Dec; how it works: `docs/art/prompts.md`). One style per set; no text or numbers in any image unless listed.
+ChatGPT is drafting images from this list and John chooses (22 Dec). It has creative control; how it works is in `docs/art/prompts.md`. Claude's strands only keep the list right. One style per set; no text or numbers in any image unless listed.
 
 ### Plinth artefacts (`mockups/lightkeeper/img/artefacts/`, shown in `artefact.html` and on the Home plinths)
 
@@ -64,7 +64,10 @@ The 8 covers, spines and open-book images are final (see above). Only the Prelud
 
 ## Home, galaxy, star chart, rocket, launch and opening (strand 1, 22 Dec 2026)
 
-Every image another AI still has to make for these pages (ChatGPT makes them, with creative control: `docs/art/prompts.md`). Nothing is being made yet: this is the list.
+Every image another AI still has to make for these pages (ChatGPT makes them, with creative control: `docs/art/prompts.md`). ChatGPT is drafting from this list and John chooses.
+
+**On hold: every picture of the student's rocket**, marked below. John, 22 Dec: "the rocket is going to change. I want to go with a predicted future version of starship." Don't draft these until John has picked the design. The deck isn't on hold, but its window may need to match the new ship.
+
 Files live in `mockups/lightkeeper/img/`. "Prompt" says whether `docs/art/prompts.md` already has one (by its section number).
 The sizes are the space to fill, not a promise: keep the largest original ChatGPT gives, check its real size, and don't enlarge it just to reach a number.
 
@@ -73,22 +76,22 @@ The sizes are the space to fill, not a promise: keep the largest original ChatGP
 | `home/earth-night.jpg` (replaces `home/earth-night-v1.jpg`) | Home before launch (`home-7.html`), and behind the opening (`moment.html?m=opening`) | Earth at night, simple and low horizon: empty launch pad + tower (the rocket is layered by code), ground telescope, field cabin, 8 plinths on a terrace wall, each wider with a blank brass front plate | 16:9, 3840 × 2160 | Yes, 1 (edit of v1) |
 | `home/deck-open.jpg` (replaces stand-in `observatory-room.png`) | Home after launch (`home-7.html?launched=1`) | Ship observation deck: one big rounded window split by a thick centre bar, shutters folded open, black behind the glass, 8 pedestals, no wood | 16:9, 3840 × 2160 | Yes, 2 (v2 ready) |
 | `home/deck-closed.jpg` | Home after launch, before the shutters open | The same deck with the blast shutters closed | 16:9, 3840 × 2160 | Yes, 2b |
-| `rocket/ship-exterior.jpg` | Rocket page after launch (not wired yet) | Upper stage alone in space, side-on, window lit and looking into the same deck | 16:9, 3840 × 2160 | Yes, 3 |
-| `rocket/r1-starship-cutaway.jpg` nose (and the `r1-cut`, `r1-blueprint`, `r1-sil` cut-outs made from it in code) | Rocket build page (`rocket.html`) | Current Starship cutaway with the nose redone: the deck from 2 seen behind the one window | 756 × 1673 now; larger if possible | Yes, 4 |
-| 15 part images `rocket/parts/*.png` | Rocket page: the pop-up for each part | Each part on black in the Starship style. Now from the old pre-Starship rocket; `gold-mirror` and `solar-dish` show outside add-ons John ruled out (16 Dec) | 448 × 378 cells now; 2× | **No.** Needs a prompt: one part sheet per system, same chat as 2 to 4 |
-| `rocket/l2-ready.jpg` | Launch sequence frame 1 | Starship on the pad pre-dawn beside the tower and chopsticks, venting, shutters closed | 16:9, 3840 × 2160 | Yes, 4 (l2) |
-| `rocket/l3-liftoff.jpg` | Launch frame 2 | Just clear of the tower on a column of flame, steam across the pad | 16:9 | Yes, 4 (l3) |
-| `rocket/l4-staging.jpg` | Launch frame 3 | Upper stage lights its engines as the booster with its hot-staging ring falls away | 16:9 | Yes, 4 (l4) |
-| `rocket/l5-booster-landing.jpg` | Launch frame 4 | Super Heavy booster caught by the tower chopsticks (now the old rocket) | 16:9 | **No.** Needs an l5 line in section 4 |
-| `rocket/l4b-earth-night.jpg` | Launch, after staging (not wired yet) | Earth at night from orbit, city lights, thin airglow, ship small in a corner | 16:9 | Yes, 4 (l4b) |
-| `rocket/l7-to-the-galaxy.jpg` | Launch last frame | Upper stage heading away towards a distant spiral galaxy | 16:9 | Yes, 4 (l7) |
+| **On hold.** `rocket/ship-exterior.jpg` | Rocket page after launch (not wired yet) | Upper stage alone in space, side-on, window lit and looking into the same deck | 16:9, 3840 × 2160 | Yes, 3 |
+| **On hold.** `rocket/r1-starship-cutaway.jpg` nose (and the `r1-cut`, `r1-blueprint`, `r1-sil` cut-outs made from it in code) | Rocket build page (`rocket.html`) | Current Starship cutaway with the nose redone: the deck from 2 seen behind the one window | 756 × 1673 now; larger if possible | Yes, 4 |
+| **On hold.** 15 part images `rocket/parts/*.png` | Rocket page: the pop-up for each part | Each part on black in the Starship style. Now from the old pre-Starship rocket; `gold-mirror` and `solar-dish` show outside add-ons John ruled out (16 Dec) | 448 × 378 cells now; 2× | **No.** Needs a prompt: one part sheet per system, same chat as 2 to 4 |
+| **On hold.** `rocket/l2-ready.jpg` | Launch sequence frame 1 | Starship on the pad pre-dawn beside the tower and chopsticks, venting, shutters closed | 16:9, 3840 × 2160 | Yes, 4 (l2) |
+| **On hold.** `rocket/l3-liftoff.jpg` | Launch frame 2 | Just clear of the tower on a column of flame, steam across the pad | 16:9 | Yes, 4 (l3) |
+| **On hold.** `rocket/l4-staging.jpg` | Launch frame 3 | Upper stage lights its engines as the booster with its hot-staging ring falls away | 16:9 | Yes, 4 (l4) |
+| **On hold.** `rocket/l5-booster-landing.jpg` | Launch frame 4 | Super Heavy booster caught by the tower chopsticks (now the old rocket) | 16:9 | **No.** Needs an l5 line in section 4 |
+| **On hold.** `rocket/l4b-earth-night.jpg` | Launch, after staging (not wired yet) | Earth at night from orbit, city lights, thin airglow, ship small in a corner | 16:9 | Yes, 4 (l4b) |
+| **On hold.** `rocket/l7-to-the-galaxy.jpg` | Launch last frame | Upper stage heading away towards a distant spiral galaxy | 16:9 | Yes, 4 (l7) |
 | `moments/shutters-1..3.jpg` | Shutters moment (`moment.html?m=shutters`), before the Pale Blue Dot | Deck camera: closed, half open with a thin line of starlight, fully open on black | 16:9, 3840 × 2160 | Yes, 5 |
 
 Kept as they are (no new art planned): `moments/pale-blue-dot.jpg` (NASA/JPL Voyager 1 photo); the colour galaxy `plate-lit-4k.jpg` / `plate-dark-4k.jpg` (`map.html`, already 4K); the star chart (`chart.html`), which is drawn in code; the 18 discovery-card images `disc/*.png` and 8 artefacts `artefacts/*.png` on Home (those belong to the story and rewards strand; `curie-notebook.png` repaint done 22 Dec).
 
 ## Forces Lab (`mockups/lightkeeper/sims/forces-lab.html`, strand 7, 22 Dec 2026)
 
-List only: nothing is being made. John's lab already numbers its missing pictures (F44, F45 …); the same numbers are used here. The arrows, graphs, scales and labels stay drawn in code, so **no arrows, numbers or words in any image** unless listed.
+ChatGPT drafts from this list and John chooses (22 Dec). The Starship pictures here show the real rocket for physics, so they aren't part of the hold on the student's rocket. John's lab already numbers its missing pictures (F44, F45 …); the same numbers are used here. The arrows, graphs, scales and labels stay drawn in code, so **no arrows, numbers or words in any image** unless listed.
 
 ### Objects and scenes in the simulations
 

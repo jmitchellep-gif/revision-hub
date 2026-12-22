@@ -8,7 +8,7 @@ Written Tue 22 Dec 2026 from `docs/workstreams.md` (approved by John, 17 Dec 202
 | [review.md](review.md) | The full check: brief, checklist, fault list, severities. Used for the gate and the full check | The fresh reviewer |
 | [corrections.md](corrections.md) | Everything John has had to point out, as rules to check | Every builder and reviewer; every strand adds to it |
 | [home-galaxy-rocket.md](home-galaxy-rocket.md) | Strand 1 | Strand 1 and its reviewer |
-| [visuals.md](visuals.md) | Strand 2, **parked** (John, 22 Dec) | Whoever restarts it |
+| [visuals.md](visuals.md) | Strand 2: ChatGPT drafts, John chooses | Whoever works with ChatGPT |
 | [questions.md](questions.md) | Strand 3 | Strand 3 and its reviewer |
 | [exam-practice.md](exam-practice.md) | Strand 4 | Strand 4 and its reviewer |
 | [story-rewards.md](story-rewards.md) | Strand 5 | Strand 5 and its reviewer |
