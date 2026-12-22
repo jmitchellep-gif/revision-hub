@@ -51,7 +51,7 @@ Made-up students only. About 15 minutes. It replaces the December test build at 
 
 **Load the code (Claude can do this on John's Mac, once John says go ahead)**
 
-1. Copy the eight files in `hub/script/` over the ones in `~/revision-hub-script` on John's Mac, then run `clasp push` there. Nothing changes for anyone yet. (Without the Mac: open the Sheet, **Extensions → Apps Script**, and paste each file over its namesake, adding script files `Stars`, `StarList`, `TestData` and `Timing`, and an HTML file `Timing`.)
+1. Copy the eight files in `hub/script/` over the ones in `~/revision-hub-script` on John's Mac, then run `clasp push` there. Nothing changes for anyone yet. (Without the Mac: open the Sheet, **Extensions → Apps Script**, and paste each file over its namesake, adding script files `Stars`, `StarList`, `TestData` and `Timing`, and an HTML file `TimingPage`.)
 
 **Set up the Sheet (John)**
 
