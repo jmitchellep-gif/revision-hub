@@ -2383,14 +2383,14 @@
      "why": "The number of protons fixes the element. Change it and you have a different element, not an isotope."
     },
     {
-     "t": "Atoms of one element with the same number of protons but different numbers of electrons.",
+     "t": "Atoms of one element with the same number of electrons but different numbers of protons.",
      "ok": false,
-     "why": "Gaining or losing electrons makes an ion. Isotopes differ in the nucleus: the number of neutrons."
+     "why": "Different numbers of protons means different elements. Isotopes differ in their number of neutrons."
     },
     {
-     "t": "Atoms of different elements with the same mass number but different numbers of protons.",
+     "t": "Atoms of one element with the same mass number but different numbers of neutrons.",
      "ok": false,
-     "why": "Different numbers of protons means different elements. Isotopes are always the same element."
+     "why": "Different numbers of neutrons with the same number of protons gives different mass numbers, not the same one."
     }
    ],
    "feedback": "Isotopes have the same number of protons, so they are the same element, but different numbers of neutrons, so their mass numbers differ.",
@@ -10006,47 +10006,6 @@
    "source": "original"
   },
   {
-   "id": "S55-72",
-   "star": "S55",
-   "spec": "P7.11",
-   "type": "order",
-   "level": 2,
-   "kind": "Put in order",
-   "use": [
-    "sample"
-   ],
-   "stem": "Put the statements in order to explain why the activity of a radioactive source falls over time.",
-   "statements": [
-    {
-     "t": "The source contains a very large number of unstable nuclei.",
-     "why": "Start with what is there."
-    },
-    {
-     "t": "Each second, some of the unstable nuclei decay.",
-     "why": "Decay is random, but some always happen."
-    },
-    {
-     "t": "Each decay leaves one fewer unstable nucleus.",
-     "why": "A nucleus that has decayed can't decay again."
-    },
-    {
-     "t": "The number of unstable nuclei left keeps falling.",
-     "why": "Every decay takes one away."
-    },
-    {
-     "t": "Fewer decays happen each second, so the activity falls.",
-     "why": "Fewer unstable nuclei left means fewer decays."
-    }
-   ],
-   "feedback": "Activity is the number of decays each second. Every decay uses up an unstable nucleus, so fewer remain to decay and the activity falls.",
-   "key_terms": [
-    "activity",
-    "unstable nucleus",
-    "random decay"
-   ],
-   "source": "original"
-  },
-  {
    "id": "S55-07",
    "star": "S55",
    "spec": "P7.12",
@@ -10488,38 +10447,41 @@
    "spec": "P7.12",
    "type": "typed",
    "level": 1,
-   "stem": "Complete the definition. The half-life of a radioactive isotope is the time taken for half of the ________ nuclei in a sample to decay.",
-   "answer_hint": "One word",
+   "stem": "Complete the definition. The half-life of a radioactive isotope is the time taken for the ________ of a sample to fall to half its starting value.",
+   "answer_hint": "One or two words",
    "accept": [
-    "unstable",
-    "radioactive",
-    "undecayed",
-    "unstable radioactive"
+    "activity",
+    "count rate",
+    "rate of decay",
+    "decay rate",
+    "number of unstable nuclei",
+    "number of radioactive nuclei",
+    "number of undecayed nuclei"
    ],
    "reject": [
-    "stable",
-    "all",
-    "atoms"
+    "mass",
+    "radioactivity",
+    "energy"
    ],
    "tests": {
     "right": [
-     "unstable",
-     "radioactive"
+     "activity",
+     "count rate"
     ],
     "wrong": [
-     "stable",
-     "atoms"
+     "mass",
+     "energy"
     ]
    },
-   "feedback": "Half-life: the time for half of the unstable nuclei in a sample to decay. Equally, the time for the activity to fall to half.",
+   "feedback": "In one half-life the activity halves. It halves again in the next half-life: a quarter is left after two.",
    "key_terms": [
     "half-life",
-    "unstable nucleus"
+    "activity"
    ],
    "reject_why": {
-    "stable": "Stable nuclei don't decay. Half-life is about the unstable nuclei, the ones that can still decay.",
-    "all": "Half of all the nuclei is close, but the mark needs the ones that can decay: the unstable nuclei.",
-    "atoms": "Atoms is already covered by nuclei. The missing word says which nuclei: the unstable ones."
+    "mass": "The mass hardly changes. A nucleus that decays is still there, as a new nucleus with nearly the same mass.",
+    "radioactivity": "Close, but the measured quantity is the activity: the number of decays each second.",
+    "energy": "Energy isn't what is measured. The activity, the number of decays each second, halves in each half-life."
    },
    "use": [
     "sample"
@@ -13012,7 +12974,7 @@
      {
       "t": "It rises.",
       "ok": false,
-      "why": "Smoke stops alpha particles before they reach the air between the plates, so there are fewer ions to carry charge."
+      "why": "Smoke absorbs alpha particles, so fewer ions form to carry charge."
      },
      {
       "t": "It stays the same.",
@@ -13043,14 +13005,14 @@
       "sup": "It rises."
      },
      {
-      "t": "Smoke particles are charged, so they carry extra current across.",
+      "t": "Smoke particles conduct well, so they carry extra current across.",
       "ok": false,
-      "why": "Smoke particles aren't charged. The current is carried by ions the alpha particles make.",
+      "why": "Smoke doesn't carry the current. Ions made by the alpha particles carry it.",
       "sup": "It rises."
      }
     ]
    },
-   "feedback": "Alpha is strongly ionising, so it makes ions in the air, and they carry a small current. Smoke absorbs the alpha particles, fewer ions form, the current falls and the alarm sounds.",
+   "feedback": "Alpha is used because it ionises strongly but has a very short range, so none of it gets out of the alarm.",
    "key_terms": [
     "ionising",
     "alpha particle",
@@ -13082,27 +13044,27 @@
      "why": ""
     },
     {
-     "t": "The syringes do not become radioactive.",
+     "t": "Gamma rays leave the syringes not radioactive.",
      "ok": true,
      "why": ""
     },
     {
+     "t": "Gamma rays are electromagnetic waves.",
+     "ok": false,
+     "why": "True, but it doesn't say why gamma does this job. The marks are for getting through the packaging, killing bacteria and leaving nothing radioactive."
+    },
+    {
+     "t": "Gamma rays travel at the speed of light.",
+     "ok": false,
+     "why": "True of all electromagnetic waves, but speed plays no part in sterilising."
+    },
+    {
      "t": "Gamma rays are the most strongly ionising.",
      "ok": false,
-     "why": "Gamma is the least ionising of the three. It is used because it passes through the packaging."
-    },
-    {
-     "t": "Gamma rays heat the syringes until bacteria die.",
-     "ok": false,
-     "why": "Gamma kills bacteria by ionising them, not by heating. The syringes stay cool."
-    },
-    {
-     "t": "Gamma rays are stopped by the plastic packs.",
-     "ok": false,
-     "why": "Gamma passes through plastic. Alpha would be stopped, which is why alpha isn't used."
+     "why": "Gamma is the least ionising of the three. It is chosen because it gets through the packaging."
     }
    ],
-   "feedback": "Gamma passes through the packaging and kills the bacteria on the syringes. They are irradiated, not contaminated, so they don't become radioactive.",
+   "feedback": "The syringes are irradiated, not contaminated: the source never touches them. They can be used as soon as they come out.",
    "key_terms": [
     "sterilising",
     "gamma",
@@ -13826,10 +13788,10 @@
    ],
    "stem": "A student explains whether strawberries treated with gamma rays are safe to eat.",
    "lines": [
-    "The strawberries are exposed to gamma rays from a source outside them.",
-    "The gamma rays pass through the strawberries and kill bacteria.",
-    "Some radiation stays in the strawberries, so they become radioactive.",
-    "So they are only safe to eat once that radioactivity has decayed."
+    "The strawberries are put near a gamma source for a short time.",
+    "The gamma rays kill bacteria on and inside the strawberries.",
+    "Some radiation stays in the strawberries, which become radioactive.",
+    "They are only safe to eat once that radioactivity has decayed."
    ],
    "wrong": 2,
    "carried": [
@@ -13839,28 +13801,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "The radiation passes through, so the strawberries don't become radioactive.",
+      "t": "The gamma rays pass straight through; nothing is left in the fruit.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Some radiation stays in them, but gamma is too weak to cause any harm.",
+      "t": "Some radiation stays in them; gamma is too weak to cause harm.",
       "ok": false,
-      "why": "Irradiated food doesn't hold any radiation at all. And gamma can harm cells: that is how it kills bacteria."
+      "why": "Irradiated food holds no radiation at all. And gamma can harm cells: that is how it kills bacteria."
      },
      {
-      "t": "The gamma rays make the bacteria radioactive, but not the strawberries.",
+      "t": "The bacteria become radioactive; the strawberries stay safe.",
       "ok": false,
-      "why": "Irradiation doesn't make anything radioactive, bacteria included. It kills them by ionisation."
+      "why": "Irradiation makes nothing radioactive, bacteria included. It kills them by ionisation."
      },
      {
-      "t": "They become slightly radioactive, but only for a few seconds afterwards.",
+      "t": "They become slightly radioactive; it fades in a few seconds.",
       "ok": false,
-      "why": "They never become radioactive at all. The source stays outside and nothing radioactive gets in."
+      "why": "They never become radioactive, not even for a moment."
      }
     ]
    },
-   "feedback": "This is irradiation, not contamination. The source never touches the food and nothing radioactive gets in, so the strawberries are safe to eat straight away.",
+   "feedback": "This is irradiation, not contamination: the source never touches the food. The strawberries are safe to eat straight away.",
    "key_terms": [
     "irradiation",
     "contamination"
@@ -17561,6 +17523,47 @@
    "key_terms": [
     "chain reaction",
     "neutron"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S58-71",
+   "star": "S58",
+   "spec": "P7.20",
+   "type": "order",
+   "level": 2,
+   "kind": "Put in order",
+   "use": [
+    "sample"
+   ],
+   "stem": "Put the statements in order to describe how a chain reaction keeps going in a nuclear reactor.",
+   "statements": [
+    {
+     "t": "A uranium-235 nucleus absorbs a slow-moving neutron.",
+     "why": "Fission starts when a nucleus takes in a slow neutron."
+    },
+    {
+     "t": "The nucleus becomes unstable and splits into two smaller nuclei.",
+     "why": "This splitting is fission, and it releases energy."
+    },
+    {
+     "t": "Two or three fast-moving neutrons are released.",
+     "why": "These neutrons can go on to cause more fissions."
+    },
+    {
+     "t": "Collisions in the moderator slow the neutrons down.",
+     "why": "Slow neutrons are far more likely to be absorbed."
+    },
+    {
+     "t": "The slow neutrons are absorbed by other uranium-235 nuclei.",
+     "why": "Each of these splits too, and the cycle repeats."
+    }
+   ],
+   "feedback": "Each fission releases neutrons that cause more fissions. The control rods absorb some of them, so on average one neutron from each fission goes on to cause another.",
+   "key_terms": [
+    "chain reaction",
+    "fission",
+    "moderator"
    ],
    "source": "original"
   },
