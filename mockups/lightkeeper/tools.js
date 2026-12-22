@@ -102,7 +102,7 @@ function cDraw(t,p,withCur){let i=0;const cur=()=>withCur&&i===p?'<i class="cur"
    if(k==="fr("){const a=seq(["fr|"]);i++;const b=seq(["fr)"]);h+=`<span class="cf"><span>${SL(a)}</span><span>${SL(b)}</span></span>`;i++}
    else if(k==="rt("){const a=seq(["rt)"]);i++;h+=`<span class="cr">√<span>${SL(a)}</span></span>`}
    else if(k==="pw("){const a=seq(["pw)"]);i++;h+=`<sup>${SL(a)}</sup>`}
-   else if(k==="sq")h+="<sup>2</sup>";else if(k==="inv")h+="<sup>−1</sup>";else if(k==="neg")h+="−";else if(k==="E")h+="×10";
+   else if(k==="sq")h+="<sup>2</sup>";else if(k==="inv")h+="<sup>−1</sup>";else if(k==="neg")h+="−";else if(k==="E"){let e="";while(i<t.length&&(ISNUM(t[i])||(!e&&(t[i]==="neg"||t[i]==="−")))){e+=cur()+(ISNUM(t[i])?t[i]:"−");i++}h+="×10<sup>"+(e||'<i class="fxslot"></i>')+"</sup>"}
    else if(k==="pi")h+="π";else if(k==="e")h+="<i>e</i>";else if(FN[k])h+=FN[k]+"(";else if(k==="Ans")h+="Ans";else if(k===".")h+=".";else h+=esc(k)}
   return h+cur()}
  /* a cursor just inside a closing slot is drawn by the inner seq; keep the outer loop in step */
@@ -128,7 +128,7 @@ function cEval(t){if(!t.length)throw "Syntax";let js;try{js=cJS(t)}catch(e){thro
  if(typeof v!=="number"||!isFinite(v))throw "Math";return v}
 /* exact fraction for answers made only of numbers and + − × ÷ powers (no roots, trig, logs or π) */
 function frac(v){if(Number.isInteger(v))return null;let h1=1,h0=0,k1=0,k0=1,b=v;for(let n=0;n<40;n++){const a=Math.floor(b),h=a*h1+h0,k=a*k1+k0;h0=h1;h1=h;k0=k1;k1=k;
-  if(Math.abs(v-h/k)<1e-12*Math.max(1,Math.abs(v)))return k<=99999?[h,k]:null;b=1/(b-a);if(!isFinite(b))break}return null}
+  if(Math.abs(v-h/k)<1e-12*Math.max(1,Math.abs(v)))return k>1&&k<=99999?[h,k]:null;b=1/(b-a);if(!isFinite(b))break}return null}
 const sig=v=>{if(v===0)return "0";const a=Math.abs(v);if(a>=1e10||a<1e-2||/e/.test(String(+v.toPrecision(10)))){const n=Math.floor(Math.log10(a));let m=+(v/10**n).toPrecision(10);return [m,n]}return String(+v.toPrecision(10))};
 function cResult(){if(C.err)return `<span class="cerr">${C.err} ERROR</span>`;if(C.res==null)return "";const v=C.res;
  if(C.eng!=null){let n=Math.floor(Math.log10(Math.abs(v))/3)*3+C.eng*3;if(v===0)n=0;return `${esc(String(+(v/10**n).toPrecision(10)))}×10<sup>${n<0?"−"+(-n):n}</sup>`}

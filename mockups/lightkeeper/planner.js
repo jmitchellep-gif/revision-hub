@@ -87,7 +87,7 @@ const POOL=[
   if(!x.star)return !isNew;if(!st)return false;
   if(x.id==="l")return st.stage===0;if(x.id==="p")return true;if(x.k==="stretch")return st.stage===3;return st.stage>=1&&!st.fading});
  const fad=S.filter(x=>x.fading).slice(0,5).map((x,i)=>({id:"rv"+i,r:2,t:x.t,star:x.id,k:"review",act:"Fading check",n:x.n,m:5,why:"Due for review.",res:"Reviewed",book:1}));
- let fresh=[];if(isNew){const T=(HK.TOPICS||[]);
+ let fresh=[];if(isNew){/* Radioactivity first, as Home suggests */const T=(HK.TOPICS||[]).slice().sort((a,b)=>(b.i===7)-(a.i===7));
   fresh=T.map(t=>({id:"nr"+t.i,r:5,t:t.i,k:"rate",act:"Rate",n:`${t.short}: ${S.filter(x=>x.t===t.i).length} key ideas`,m:2,why:"Not rated yet.",res:"Rated"}))
    .concat(T.map(t=>S.find(x=>x.t===t.i)).filter(Boolean).map((x,i)=>({id:"fc"+i,r:6,t:x.t,star:x.id,k:"check",first:1,act:"First Star check",n:x.n,m:4,why:"A first try.",res:"Tried"})))}
  const sk=(HK.SK||[]).slice().sort((a,b)=>a.v-b.v)[0],h=keep.find(x=>x.id==="h");if(h&&sk){h.n=sk.n;h.why=`${sk.n} is your weakest core skill at ${sk.v}%.`;h.res="Builder step done"}
@@ -142,7 +142,8 @@ function chain(){const out={};let used=new Set(),carry=null;
 
 /* ---------------- week helpers ---------------- */
 let WK=0;
-const weekBlocks=()=>ST.blocks.filter(b=>b.rep||b.wk===WK||(b.wk==null&&WK===0));
+const NEWST=window.LK_STUDENT&&LK_STUDENT.id==="new";
+const weekBlocks=()=>ST.blocks.filter(b=>b.rep||b.wk===WK||(b.wk==null&&WK===0)).filter(b=>!(NEWST&&(WK<0||WK===0&&b.d<NOWD)));
 const isPast=b=>WK<0||(WK===0&&(b.d<NOWD||(b.d===NOWD&&b.s+b.len<=NOWM)));
 const statusOf=b=>WK===0?ST.status[b.id]:null;
 const nextPhys=()=>weekBlocks().filter(b=>b.sj==="phys"&&!isPast(b)).sort((a,b)=>a.d-b.d||a.s-b.s);
@@ -169,7 +170,7 @@ const CHOICES=[15,30,45,60,90];
 function startAt(len){const np=nextPhys()[0],slot=np&&np.d===NOWD?np:null;return slot&&len===slot.len?slot.s:Math.ceil(NOWM/5)*5}
 /* what the student sees: quick checks next to each other become one row */
 function rows(seq){const out=[];seq.forEach(s=>{const L=out[out.length-1];
- if(CHECKY(s.k)&&L&&L.checks)L.items.push(s),L.m+=s.m;else out.push(CHECKY(s.k)?{checks:1,items:[s],at:s.at,m:s.m}:Object.assign({},s))});return out}
+ if(CHECKY(s.k)&&L&&L.checks&&L.items[0].k===s.k&&L.items[0].act===s.act)L.items.push(s),L.m+=s.m;else out.push(CHECKY(s.k)?{checks:1,items:[s],at:s.at,m:s.m}:Object.assign({},s))});return out}
 function sessionView(){
  const np=nextPhys()[0],slot=np&&np.d===NOWD?np:null;
  const len=LEN||(slot?slot.len:30);
