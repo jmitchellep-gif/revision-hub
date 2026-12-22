@@ -45,7 +45,7 @@ function rich(t){
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
   // a number never parts from its unit at a line end; "m / s" printed as "m/s"
-  t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) ?x ?(?=\d)/g, "$1 × ").replace(/\b(mm|cm|km|m|s)([23])\b/g, "$1<sup>$2</sup>").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\S) ([×÷/]) (?=[\w(.])/g, "$1&nbsp;$2&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
+  t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) ?x ?(?=\d)/g, "$1 × ").replace(/\b(mm|cm|km|m|s)([23])\b/g, "$1<sup>$2</sup>").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\S) ([×÷]) (?=[\w(.])/g, "$1&nbsp;$2&nbsp;").replace(/([\d)]) \/ (?=[\d(])/g, "$1&nbsp;/&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
   return t.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
     return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="nst"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>'; });
 }
@@ -311,21 +311,36 @@ function renderPart(s, pid){
   $("#main").innerHTML = h;
   fitSplit();
   [".qside", ".aside"].forEach(function(k, j){ var e = $(k); if (e) e.scrollTop = keep[j]; });
-  // on moving to marking, the question and answer (now on the left) are brought into view
-  if (stage && !kept){ var qs = $(".qside"), q = $(".qside [data-check=question]"); if (qs && q && window.innerWidth >= 1000) qs.scrollTop = Math.max(0, q.getBoundingClientRect().top - qs.getBoundingClientRect().top - 24); }
-  var qs = $(".qside"), aq = $(".fitbox:not(.open)>.qtext");
-  if (qs && aq && window.innerWidth >= 1000 && aq.scrollHeight > aq.clientHeight + 2 && qs.scrollHeight + aq.scrollHeight + 16 <= parseFloat(getComputedStyle(qs).maxHeight)){ aq.classList.add("moved"); qs.appendChild(aq); }
-  // a question still cut short: the answer box gives up its extra height for long answers first
-  aq = $(".fitbox>.qtext"); var lt = $(".fitbox>textarea[data-long]");
-  if (aq && lt && aq.scrollHeight > aq.clientHeight + 2) lt.removeAttribute("data-long");
   if (st.sure && window.innerWidth < 1000){ var su = $(".mfoot .sure"); if (su) su.scrollIntoView({block: "center"}); }
-  requestAnimationFrame(function(){ fitSplit(); moreCue(); }); if (document.fonts) document.fonts.ready.then(function(){ fitSplit(); moreCue(); });
-  moreCue(); document.querySelectorAll(".qside img,.fitbox img").forEach(function(im){ if (!im.complete) im.addEventListener("load", moreCue); });
+  // sizes are only known once the pictures and fonts have loaded (or after 1.2 s: lazy pictures out of view never do)
+  document.querySelectorAll(".qsplit img").forEach(function(im){ im.loading = "eager"; });
+  var wait = [].slice.call(document.querySelectorAll(".qsplit img")).filter(function(im){ return !im.complete; }).map(function(im){
+    return new Promise(function(ok){ im.addEventListener("load", ok); im.addEventListener("error", ok); }); });
+  if (document.fonts) wait.push(document.fonts.ready);
+  var at = ++RENDERS;
+  Promise.race([Promise.all(wait), new Promise(function(ok){ setTimeout(ok, 1200); })]).then(function(){ if ($(".qsplit") && RENDERS === at) arrange(stage && !kept, true); });
+  arrange(false);
   var ta = $("[data-ans]"); if (ta) ta.addEventListener("input", function(){ st.ans = ta.value; });
   var fi = $("[data-fin]"); if (fi) fi.addEventListener("input", function(){ st.fin = fi.value; });
   var fx = $("[data-fix]"); if (fx) fx.addEventListener("input", function(){ st.fix = fx.value; st.fixSaved = false; });
 }
-var PART_KEY = "";
+var PART_KEY = "", RENDERS = 0;
+// laptops: a long question moves left when the set-up leaves room; a long answer box gives up height if the question is cut;
+// on moving to marking, the left column shows the question and, above all, the student's own answer; wide tables tighten
+function arrange(toMark, ready){
+  fitSplit();
+  if (window.innerWidth >= 1000){
+    document.querySelectorAll(".qsplit .qtab").forEach(function(t){ if (t.scrollWidth > t.parentElement.clientWidth + 1) t.classList.add("tight"); });
+    var qs = $(".qside"), aq = $(".fitbox>.qtext:not(.moved)");
+    if (ready && qs && aq && aq.scrollHeight > aq.clientHeight + 2 && qs.scrollHeight + aq.scrollHeight + 16 <= parseFloat(getComputedStyle(qs).maxHeight)){ aq.classList.add("moved"); qs.appendChild(aq); }
+    aq = $(".fitbox>.qtext"); var lt = $(".fitbox>textarea[data-long]");
+    if (ready && aq && lt && aq.scrollHeight > aq.clientHeight + 2) lt.removeAttribute("data-long");
+    var q = $(".qside [data-check=question]"), mine = $(".qside .mine");
+    if (toMark && qs && q){ var top0 = qs.getBoundingClientRect().top - qs.scrollTop, t = q.getBoundingClientRect().top - top0 - 24;
+      if (mine) t = Math.max(t, mine.getBoundingClientRect().bottom - top0 + 24 - qs.clientHeight); qs.scrollTop = Math.max(0, t); }
+  }
+  moreCue();
+}
 // the two columns fill the window below the title, so nothing on the page itself needs scrolling
 function fitSplit(){ var q = $(".qsplit"), w = $(".wrap"); if (w) w.classList.toggle("fit", !!q); if (q) q.style.setProperty("--qtop", Math.max(0, q.getBoundingClientRect().top + window.scrollY) + "px"); }
 // a column or question box with more below fades at its foot until scrolled to the end, so cut-off text never looks finished
