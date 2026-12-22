@@ -3,7 +3,7 @@
 const EC = {I:C.orange, V:C.sky, R:C.yellow, wire:'#cfe0e6'};
 /* a number with a real minus sign */
 const eN = (v, d = 0) => fmt(v, d).replace('-', '−');
-{ const st = document.createElement('style'); st.textContent = '.ovbox .tiles.sm2{display:grid;grid-template-columns:1fr 1fr}.ecbtn{display:grid;gap:8px}.ecbtn.two{grid-template-columns:1fr 1fr}.ecbtn.two>:last-child{grid-column:1/-1}'; document.head.appendChild(st); }
+{ const st = document.createElement('style'); st.textContent = '.ovbox .tiles.one3{display:grid;grid-template-columns:1fr;gap:5px}.ovbox .tiles.one3 .tile{min-height:30px;padding:3px 6px}.ovbox .tiles.sm2{display:grid;grid-template-columns:1fr 1fr}.ecbtn{display:grid;gap:8px}.ecbtn.two{grid-template-columns:1fr 1fr}.ecbtn.two>:last-child{grid-column:1/-1}'; document.head.appendChild(st); }
 I.iv = '<path d="M3 3v14h14"/><path d="M4 16C8 7 11 6 17 5"/>';
 
 function eLine(...p){ ctx.strokeStyle = EC.wire; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); p.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); }
@@ -17,6 +17,7 @@ function eSym(kind, x, y, o = {}){
   if(kind === 'diode'){ const f = o.flip ? -1 : 1; box(12); eLine([x - 13, y], [x + 13, y]); ctx.beginPath(); ctx.moveTo(x - 11*f, y - 13); ctx.lineTo(x - 11*f, y + 13); ctx.lineTo(x + 11*f, y); ctx.closePath(); ctx.fillStyle = bg; ctx.fill(); st(); ctx.beginPath(); ctx.moveTo(x + 11*f, y - 13); ctx.lineTo(x + 11*f, y + 13); st(); ctx.restore(); return 13; }
   if(kind === 'A' || kind === 'V'){ ctx.beginPath(); ctx.arc(x, y, 18, 0, 7); ctx.fillStyle = bg; ctx.fill(); st(); if(!o.blank) txt(kind, x, y + 1, {size:19, w:800, align:'center', color:kind === 'A' ? EC.I : EC.V}); ctx.restore(); return 18; }
   if(kind === 'battery'){ const f = o.flip ? -1 : 1; box(22); for(const [dx, h, w] of [[-20, 17, 2.4], [-11, 8, 5], [11, 17, 2.4], [20, 8, 5]]){ ctx.strokeStyle = EC.wire; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x + dx*f, y - h); ctx.lineTo(x + dx*f, y + h); ctx.stroke(); } ctx.setLineDash([4, 4]); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x - 9*f, y); ctx.lineTo(x + 9*f, y); ctx.stroke(); ctx.restore(); return 21; }
+  if(kind === 'ac'){ box(24); for(const dx of [-24, 24]){ ctx.beginPath(); ctx.arc(x + dx, y, 5.5, 0, 7); ctx.fillStyle = bg; ctx.fill(); st(); } ctx.beginPath(); for(let k = 0; k <= 24; k++) ctx.lineTo(x - 11 + k*22/24, y - 6*Math.sin(k*Math.PI/12)); st(); ctx.restore(); return 24; }
   if(kind === 'supply'){ box(24); for(const [dx, s] of [[-24, o.flip ? '−' : '+'], [24, o.flip ? '+' : '−']]){ ctx.beginPath(); ctx.arc(x + dx, y, 5.5, 0, 7); ctx.fillStyle = bg; ctx.fill(); st(); txt(s, x + dx, y - 19, {size:17, w:800, align:'center'}); } ctx.restore(); return 24; }
   ctx.restore(); return 0; }
 
@@ -52,6 +53,19 @@ const eNbS = s => /<(svg|span class="ework)/.test(s) ? s : s.replace(/(\d) (?=(?
 function eNb(x){ if(typeof x === 'string') return eNbS(x); if(!x || typeof x !== 'object' || x.nodeType) return typeof x === 'function' && !x.length && !x.nb ? Object.assign(() => { const r = x(); return r && typeof r === 'object' && r.kind ? eNb(r) : r; }, {nb:1}) : x;
   for(const k of Object.keys(x)) if(!['setup', 'test', 'fig', 'prog', 'wrong', 'gate', 'check', 'ans', 'id', 'mode', 'type', 'allow', 'glow'].includes(k)) x[k] = eNb(x[k]); return x; }
 
+/* the plotting view: the table on the left with its buttons, the graph on the right */
+const ePlotW = () => Math.round((W - 36)*.34);
+/* a message cut into lines that fit */
+const wrapT = (s, w, z) => { const out = []; let l = ''; for(const x of s.split(' ')){ const t = l ? l + ' ' + x : x; if(l && tw(t, z, 700) > w){ out.push(l); l = x; } else l = t; } out.push(l); return out; };
+function ePlotButtons(s){ const P = s.plot, chk = app.mode === 'check', b = [P.done || chk ? '' : '<button class="btn go" data-act="marks">Check points</button>', s.given || (chk && P.done) ? '' : '<button class="btn" data-act="more">Back to the circuit</button>'].join(''); return {boxes:b ? [{id:'plt', x:24, y:H - 24 - (b.split('<button').length - 1)*52, w:ePlotW() - 24, cls:'', html:`<div class="ecbtn">${b}</div>`}] : []}; }
+function ePlotStage(s, title){ const P = s.plot, w1 = ePlotW(), h = H - 24, live = app.mode !== 'check', say = P.msg && live; drawLab(H - 26, {deco:[], lamps:[W*.25, W*.75]}); panelBox(12, 12, w1, h, 'READINGS'); panelBox(24 + w1, 12, W - 36 - w1, h, say ? '' : title);
+  P.draw({x:24, y:44, w:w1 - 24, h:h - 152}, {x:24 + w1, y:52, w:W - 36 - w1, h:h - 44});
+  if(say) wrapT(P.msg, W - 64 - w1, 15).slice(0, 2).forEach((t, i) => txt(t, 38 + w1, 28 + i*18, {size:15, w:700, color:C.yellow})); else if(P.done && live) txt('All plotted correctly', W - 26, 29, {size:15, w:700, align:'right', color:C.sky}); }
+/* a Check answer that marks a plotted graph. Pressing Submit before every point is on the paper costs nothing.
+   ready(s): the right readings have been recorded; need: what to say if not */
+const ePlotA = (ready, need) => ({type:'goal', submit:true, test:(s, dt, c) => { s.first0 = c.first; return !!s.plot && (!ready || ready(s)) && (s.plot.done || s.plot.check()); }, prog:s => !s.plot ? `Readings: ${s.pts.length}` : s.plot.pickOdd != null ? (s.plot.odd == null ? 'No reading chosen' : `Reading ${s.plot.odd + 1}`) : `Plotted: ${s.plot.rows.length - s.plot.left()} of ${s.plot.rows.length}`,
+  wrong:s => { if(s.plot && s.plot.tries) s.marked = true; if(!s.marked) chk().first = s.first0; return ready && !ready(s) ? need : !s.plot ? 'Press Plot graph.' : s.plot.msg; }});
+
 /* ----- one section of the lab, with the parts every section shares -----
    o: {id, name, icon, base: settings at the start of every step and question, cards: [[title, equation, text, try, control boxes to pick out]],
        fresh(), overlay(), draw(), learnSteps(), checks() -> [[level, star, question], ...], units: {setting: value => text}, onSet(k), acts: {name() {}} } */
@@ -72,6 +86,18 @@ function eSec(o){ const s = Object.assign({
   info(){ const n = this.cardNow(), c = o.cards[n - 1]; return infoCardsHTML(this.CARDS, n, (c[1] ? [].concat(c[1]) : []).map(e => `<div class="eqd" style="font-size:1.05rem">${e}</div>`).join(''), c[2], c[3]); },
   drawFocus(){ const f = this.focusOn && this.card && app.mode === 'explore' ? o.cards[this.card - 1][4] : null; focusBoxes(!!f, f || []); },
   checkGen(){ const T = eNb(this.checks()), M = {}; T.forEach((t, i) => (M['S' + t[1]] = M['S' + t[1]] || []).push(i + 1)); LAB.starsOf[this.id] = M; const l = T.map(t => t[2]); l.lv = T.map(t => t[0]).join(''); return makeSet(l, 10, 3); }}, o);
+  /* sections with o.paper also record readings in a table and plot them: o.read() -> [x, y], o.paper(rows) -> {x, y, title, line} for core/plot.js */
+  if(o.paper){ Object.assign(s, {
+    max:12, take(quiet){ const p = this.read(), k = this.pts.findIndex(q => q[0] === p[0]); if(k >= 0) this.pts.splice(k, 1); else if(this.pts.length >= this.max) return; this.pts.push(p); if(!quiet) blip(520, .06, .05); },
+    startPlot(rows, x = {}){ this.given = !!rows; const R = rows || this.pts.map(p => p.slice()), old = this.was; this.plot = labPlot(Object.assign({rows:R}, this.paper(R), x)); if(old) R.forEach((q, i) => { const k = old.rows.findIndex(w => w[0] === q[0] && w[1] === q[1]); if(k >= 0 && old.at[k]) this.plot.at[i] = old.at[k].slice(); }); this.plot.cur = Math.max(0, this.plot.at.findIndex(a => !a)); this.was = null; renderControls(); renderTools(); renderPlay(); },
+    readBox(){ const n = this.pts.length; return `<div class="oh">Readings <span>${n}</span></div><div class="ecbtn two"><button class="btn go" data-act="take" ${n >= this.max ? 'disabled' : ''}>Record</button><button class="btn go" data-act="clear" ${n ? '' : 'disabled'}>Clear</button><button class="btn go" data-act="plot" ${n > 1 ? '' : 'disabled'}>Plot graph</button></div>`; },
+    drawTable(b){ panelBox(b.x, b.y, b.w, b.h, 'READINGS'); const p = this.paper(this.pts.length ? this.pts : [[1, 1]]); labTable({x:b.x + 12, y:b.y + 30, w:b.w - 24, h:b.h - 40}, {x:p.x, y:p.y, rows:this.pts, min:Math.max(8, this.pts.length), colX:p.colX, colY:p.colY}); }});
+    const act = s.act, ov = s.overlay, dr = s.draw, cf = s.cfg;
+    s.cfg = function(x, quiet){ const take = x && x.take, y = x && Object.assign({}, x); if(y) delete y.take; this.pts = []; this.was = null; this.given = this.marked = false; cf.call(this, y, quiet); this.kept = x; for(const t of take || []){ Object.assign(this, t); this.take(true); } if(take) for(const k in this.base) if(k in take[0]) this[k] = (y && k in y ? y : this.base)[k]; };
+    s.act = function(a){ if(a === 'take') return this.take(); if(a === 'clear'){ this.pts = []; return; } if(a === 'plot') return this.startPlot(); if(a === 'more'){ this.was = this.plot; this.plot = null; renderTools(); return; } if(a === 'marks'){ this.plot.check(); blip(this.plot.done ? 760 : 260, .12, .05); return; } act.call(this, a); };
+    s.overlay = function(){ return this.plot ? ePlotButtons(this) : ov.call(this); };
+    s.draw = function(){ if(this.plot) ePlotStage(this, this.plot.title); else dr.call(this); }; 
+    s.reset = function(){ const P = this.plot; if(P){ P.at = P.at.map(a => P.pickOdd != null ? a : null); P.bad = []; P.odd = null; P.cur = 0; P.done = false; P.msg = ''; return; } this.cfg(this.kept || null); this.card = null; this.autoCard = null; }; }
   LAB.starsOf[o.id] = {}; SIMS.push(s); return s; }
 /* the stage in two parts: a picture above the controls. Returns the picture's box. */
 function eStage(title, ctl = 164){ drawLab(H - ctl, {deco:[], lamps:[W*.25, W*.75]}); const b = {x:12, y:12, w:W - 24, h:H - ctl - 24}; panelBox(b.x, b.y, b.w, b.h, title); return b; }

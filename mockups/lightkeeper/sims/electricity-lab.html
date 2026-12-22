@@ -54,13 +54,14 @@
 /* A new demo student starts clean, and the route picked on the website sets Physics or Double Award */
 if(window.COSMOS_LAB){ COSMOS_LAB.fresh('physlabs.electricity.'); COSMOS_LAB.fresh('physlabs.results'); }
 try{ const r = localStorage.getItem('lk-route'); if(r) localStorage.setItem('physlabs.shared.dbl', JSON.stringify(r === '4SD0')); }catch(e){}
-window.LAB_DEF = {id:'electricity', title:'Electricity Lab', version:1, topic:'electricity', letters:{iv:'I', sp:'P'}, starsOf:{}, physicsOnly:['S70', 'S71', 'S72']};
+window.LAB_DEF = {id:'electricity', title:'Electricity Lab', version:1, topic:'electricity', letters:{iv:'I', sp:'P', ce:'C'}, starsOf:{}, physicsOnly:['S70', 'S71', 'S72']};
 </script>
 <script src="core/labs.js"></script>
 <script src="core/plot.js"></script>
 <script src="electricity/circuits.js"></script>
 <script src="electricity/current-voltage.js"></script>
 <script src="electricity/series-parallel.js"></script>
-<script>labStart(['iv', 'sp']);</script>
+<script src="electricity/charge-energy.js"></script>
+<script>labStart(['iv', 'sp', 'ce']);</script>
 </body>
 </html>
