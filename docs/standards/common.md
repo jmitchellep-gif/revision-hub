@@ -60,7 +60,13 @@ It opens a page at 1470×956, 1280×700, 1180×700 and 390×844, and fails on:
 - cut-off or spilling text, and sideways scroll
 - = signs in worked calculations that don't line up within 1.5 px
 
-**Being built (22 Dec).** Until it's on `main`, measure these by hand in the browser on every changed page. The limits are the core skills strand's suggestions. A pass from the script never replaces looking: it can't tell whether a figure is clear, a wrong answer is believable or there is too much text.
+**On `main` since 22 Dec.** Also:
+
+- `--steps file.js` walks a page through its states (pop-ups open, answered right and wrong, results), with a screenshot of each: `module.exports = async (page, shot) => { await shot('start'); ... }`. The core-skills walker `tools/skills/check-layout.js` is the example.
+- `--out dir` says where the screenshots go (default `/tmp/check-page`). Look at every one: a pass never replaces looking, since the script can't tell whether a figure is clear, a wrong answer is believable or there is too much text.
+- `--self-test` runs it on `tools/check-page-selftest.html`, a page broken on purpose, and fails unless every kind of fault is caught. Run it after any change to the script.
+- It measures what pages mark: questions `.q` (or `data-check="question"`), working `.work` with the = in `.weq` (or `data-check="working"`), graphs `svg.gfig` with `.g-ax`, `.g-mark`, `.g-let`, `.g-title`, `.g-num`. A page that uses other names should add these classes so it gets checked.
+- It looks inside `main` (or `#main`). Every text on top of other text is a failure, so a fixed tab over the content shows up as one.
 
 ## Handover for every build
 

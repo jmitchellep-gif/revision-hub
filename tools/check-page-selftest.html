@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- Deliberately broken page for `node tools/check-page.js --self-test`. Every block below breaks one check on purpose. -->
+<html lang="en"><head><meta charset="utf-8"><title>Layout check self-test</title>
+<style>body{margin:0;font:18px sans-serif;background:#fff;color:#000} main{display:block;padding:20px} .box{width:900px;border:1px solid #999;margin:10px 0;padding:10px}
+.work{display:grid;grid-template-columns:max-content max-content max-content} .wl{display:contents}
+.q{font-size:18px} .tiny{font-size:12px} .clip{width:80px;overflow:hidden;white-space:nowrap} .wide{width:1600px;height:10px}
+.over{position:relative;height:30px} .over span{position:absolute;left:0;top:0}</style></head>
+<body><main>
+  <div class="box"><p class="q">Question text at 18 px (size: under 20)</p><p class="tiny">Body text at 12 px (size)</p></div>
+  <div class="box"><svg class="gfig" viewBox="0 0 400 140" width="400" height="140">
+    <line class="g-ax" x1="20" y1="60" x2="380" y2="60" stroke="#000"/>
+    <path class="g-mark" d="M100 100 l-7 -14 h14 z"/><line class="g-arrow" x1="100" y1="10" x2="100" y2="80" stroke="#00f"/>
+    <text class="g-let" x="100" y="130" font-size="18">P</text>
+    <text class="g-num" x="20" y="80" font-size="8">0</text>
+    <text class="g-title" x="300" y="110" font-size="18" text-anchor="middle">Height (cm)</text></svg>
+    <!-- marker 40 px below the axis, letter below the axis, title off centre, 8 px number, figure 44% of the panel -->
+  </div>
+  <div class="box"><div class="work">
+    <div class="wl"><span class="wlhs">one big square</span><span class="weq">=</span><span class="wr">20</span></div>
+    <div class="wl"><span class="wlhs" style="padding-left:30px"></span><span class="weq" style="padding-left:12px">=</span><span class="wr">4</span></div>
+  </div></div>
+  <div class="box"><div class="clip">A line of text that is far too long for its box</div></div>
+  <div class="box"><div class="over"><span>Text one here</span><span>Text two here</span></div></div>
+  <div class="wide"></div>
+</main></body></html>
