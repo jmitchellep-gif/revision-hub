@@ -144,14 +144,14 @@ function fit(){const r=document.querySelector(".room"),W=r.clientWidth,H=r.clien
  const ui=document.getElementById("ui");ui.style.setProperty("--lw",lw+"px");
  /* the strip sits on the floor between the left column and the lectern */
  const sx=Math.max(0,X+262*S-lw-30),ex=X+1050*S-lw-30;ui.style.setProperty("--sx",sx+"px");ui.style.setProperty("--sw",Math.max(420,ex-sx)+"px")}
-function plinths(){document.getElementById("plinths").innerHTML=HK.TOPICS.map((t,i)=>{const f=t.total?t.lit/t.total:0,full=t.lit===t.total&&t.total>0,fd=t.stars.filter(s=>s.fading).length;
+function plinths(){document.getElementById("plinths").innerHTML=HK.TOPICS.map((t,i)=>{const f=t.total?t.lit/t.total:0,full=LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact),fd=t.stars.filter(s=>s.fading).length;
  return `<button class="hot pl" data-door="topic" data-t="${t.i}" style="left:${GEO[i][0]-42}px;top:${GEO[i][1]-10}px;height:${GEO[i][4]-GEO[i][1]+10}px;--s:${GEO[i][5]};--cap:${GEO[i][2]-GEO[i][1]+10}px;--mid:${GEO[i][3]-GEO[i][1]+10}px" aria-label="${esc(t.n)}: ${t.lit} of ${t.total} lit">
   ${full?`<img class="obj" src="img/artefacts/${ART[i]}.png" alt="">`:""}
   ${(()=>{const b=t.total?t.bright/t.total:0;return b?`<span class="glow" style="background:radial-gradient(circle closest-side,var(--plinth-light) 0%,transparent 100%);opacity:${(.3+.7*b).toFixed(2)};transform:translate(-50%,-50%) scale(${(.7+.8*b).toFixed(2)})"></span>`:""})()}
   <span class="ticks">${t.stars.map(s=>`<i style="${s.stage>=2?`background:${s.fading?"var(--fade)":t.hue}`:""}"></i>`).join("").replace(/(<i[^>]*><\/i>){7}/,m=>m+"</span><span class=\"ticks t2\">")}</span>
   <span class="plq">${esc(t.short==="Radioactivity"?"Radioactivity":t.short)}<small>${t.fog?"—":t.lit+"/"+t.total}${fd?`<span class="fd"> ⚠${fd}</span>`:""}</small></span>
   ${gems(LABS[i])}
-  <span class="hl">${esc(t.n)} · ${t.fog?"not started":t.lit+" of "+t.total+" lit"}${full?" · artefact earned":""}${t.bright?" · "+t.bright+" main-sequence":""} · ${gemT(LABS[i])}</span></button>`}).join("")}
+  <span class="hl">${esc(t.n)} · ${t.fog?"not started":t.lit+" of "+t.total+" lit"}${full?" · artefact found":""}${t.bright?" · "+t.bright+" main-sequence":""} · ${gemT(LABS[i])}</span></button>`}).join("")}
 let TAB="progress";try{TAB=localStorage.getItem("lk-home7-tab")||TAB}catch(e){}
 function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p.h||[]).forEach(h=>{(c[h[1]]=c[h[1]]||new Set()).add(h[0]);if(h[0]>=72)(wk[h[1]]=wk[h[1]]||new Set()).add(h[0])}));
  const n=k=>c[k]?c[k].size:0,w=k=>wk[k]?wk[k].size:0,sims=window.LK.sims,lab=sims.filter(x=>x.best!=null).length,ex=P.reduce((a,p)=>a+(p.h||[]).filter(h=>h[1]==="exam"||h[1]==="past paper").length,0);
@@ -171,11 +171,12 @@ function render(){const st=HK.story;if(!st){location.href="home-plain.html";retu
 /* same shelf order as books.js: the i-th book earned is book-open.html?b=i */
 const BOOKS=[["hitchhikers-guide","The Hitchhiker's Guide to the Galaxy"],["all-systems-red","All Systems Red"],["the-martian","The Martian"],["we-are-legion","We Are Legion (We Are Bob)"],["enders-game","Ender's Game"],["hpmor","Harry Potter and the Methods of Rationality"],["foundation","Prelude to Foundation"],["northern-lights","Northern Lights"]];
 const CARDS=["star-cluster","binary-star","comet","ringed-planet","sun-like-star","pulsar","earth-aurora","cratered-moon","red-giant","white-dwarf","magnetar","quasar"];
-function coll(){const HA=window.LK_ARMS&&LK_ARMS("half"),nb=HA?HA.length:3,nc=9,arts=HK.TOPICS.map((t,i)=>({t,f:ART[i],got:t.lit===t.total&&t.total>0}));
+function coll(){/* artefact found with an arm's first lit star, book earned when every star is lit (LK_RULES in artefacts.js) */
+ const HA=window.LK_ARMS&&LK_ARMS(LK_RULES.book),nb=HA?HA.length:HK.TOPICS.filter(t=>LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.book)).length,nc=9,arts=HK.TOPICS.map((t,i)=>({t,f:ART[i],got:LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact)}));
  return `<button class="btn back" data-door="close">${ic("back",18)}Back to the room</button><h2>Collection and tools</h2><span class="cnt">${nb} of 8 books · ${arts.filter(a=>a.got).length} of 8 artefacts · 38 of 86 cards</span>
  <div class="shelf7" style="flex:.8"><h3>Tools</h3><div class="row">${[["calc","Calculator","Also on screen in every question"],["paper","Equations","Pearson's list, words and symbols"],["book","Specification","Every point, with your ratings"]].map(([i,n,d],k)=>`<button class="it tool" data-tool-open="${k}">${ic(i,26)}${n}<span>${d}</span></button>`).join("")}</div></div>
- <div class="shelf7"><h3>Books</h3><div class="row">${BOOKS.map(([f,t],i)=>i<nb?`<button class="it" data-go="book-open.html?b=${i}" title="${esc(t)}"><img src="img/books/${f}.png" alt="${esc(t)}"></button>`:`<span class="it lock">${i===nb?"Next: light half an arm":"?"}</span>`).join("")}</div></div>
- <div class="shelf7"><h3>Artefacts</h3><div class="row">${arts.map(a=>a.got?`<button class="it art" data-go="artefact.html?a=${a.f}" title="${esc(a.t.short)}"><img src="img/artefacts/${a.f}.png" alt="${esc(a.t.short)} artefact"></button>`:`<span class="it lock">${esc(a.t.short)}<br>light every star</span>`).join("")}</div></div>
+ <div class="shelf7"><h3>Books</h3><div class="row">${BOOKS.map(([f,t],i)=>i<nb?`<button class="it" data-go="book-open.html?b=${i}" title="${esc(t)}"><img src="img/books/${f}.png" alt="${esc(t)}"></button>`:`<span class="it lock">${i===nb?"Next: light every star on an arm":"?"}</span>`).join("")}</div></div>
+ <div class="shelf7"><h3>Artefacts</h3><div class="row">${arts.map(a=>a.got?`<button class="it art" data-go="artefact.html?a=${a.f}" title="${esc(a.t.short)}"><img src="img/artefacts/${a.f}.png" alt="${esc(a.t.short)} artefact"></button>`:`<span class="it lock">${esc(LK_RULE_WORDS(LK_RULES.artefact,a.t.short))}</span>`).join("")}</div></div>
  <div class="shelf7"><h3>Cards</h3><div class="row">${CARDS.map((f,i)=>i<nc?`<button class="it card${i===2?" rare":i===5?" gold":""}" data-item="${f.replace(/-/g," ")}"><img src="img/disc/${f}.png" alt="${f.replace(/-/g," ")}"></button>`:`<span class="it lock">?</span>`).join("")}</div></div>`}
 let VIEW=null;
 function show(v,t){VIEW=v;const g=document.getElementById("gview"),c=document.getElementById("cview");

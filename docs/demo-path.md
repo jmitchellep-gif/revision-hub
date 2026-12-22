@@ -23,10 +23,10 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 | 8 | Priya | Rocket (`rocket.html`) | Task list builds parts, tower plaques, fuel gauge | Demo: Fuelled, then Launch | Works, **but** no way back to Home (this build), old launch stills (tasks 7, 8) |
 | 9 | Priya | Launch | Lift-off to orbit, skippable | Done | Works with old art (task 8) |
 | 10 | Leo (launched) | Shutters (`moment.html?m=shutters`) | Pale Blue Dot with Sagan's reading, then the sharp colour galaxy | Continue | Works; Sagan reading not added yet (task 9) |
-| 11 | Leo | Deck Home (`home-7.html?launched=1`) | On board: big window on his own galaxy, Radioactivity plinth with its artefact | Window | **Stand-in art** (wooden observatory room; task 10, Visuals) |
+| 11 | Leo | Deck Home (`home-7.html?launched=1`) | On board: big window on his own galaxy, 7 plinths with their artefacts (an artefact is found with an arm's first lit star) | Window | **Stand-in art** (wooden observatory room; task 10, Visuals) |
 | 12 | Leo | Colour galaxy (`map.html`) | Radioactivity arm at full brightness; click an arm to focus it | Back | Works |
-| 13 | Maya (exam-ready) | Colour galaxy | Five arms finished, core bright from her core skills | Demo: Finish a topic | Works (build 4); moment ends on the artefact reveal |
-| 14 | Maya | Collection (field cabin / Collection) | Books, artefacts, quote cards earned | A book | Shelf works; book opening and card packs owned by strand 5 |
+| 13 | Maya (exam-ready) | Colour galaxy | Five arms finished, core bright from her core skills | Demo: Finish a topic | Works; moment ends on the book that arm earns (a book comes when every star on an arm is lit) |
+| 14 | Maya | Collection (field cabin / Collection) | 7 books, 8 artefacts, quote cards earned | A book | Shelf works; book opening and card packs owned by strand 5 |
 | 15 | Maya | Story mode off (`home-plain.html`) | Same student as a plain revision tool, no game | Story mode on | Works |
 
 ## 2. Everything else, within 2 clicks of Home

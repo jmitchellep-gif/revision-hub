@@ -90,7 +90,7 @@ const RATINGS=[{n:"I-V graphs",said:4,ev:36,k:"over",star:"S16"},{n:"Parallel ci
 const LV={1:"r",2:"r",3:"a",4:"g",5:"g"};
 const lit=S.filter(s=>s.stage>=2).length,bright=S.filter(s=>s.stage===3).length,fadingN=S.filter(s=>s.fading).length;
 const NEAR=[
- {n:"Marie Curie's notebook",kind:"Plinth artefact",img:"img/artefacts/curie-notebook.png",what:"1 more main-sequence star in Radioactivity",v:8,of:9,fin:"gold"},
+ {n:"The Hitchhiker's Guide to the Galaxy",kind:"Reward book",img:"img/books/hitchhikers-guide.png",what:"1 more lit star in Radioactivity",v:8,of:9,fin:"gold"},
  {n:"White dwarf",kind:"Discovery card",img:"img/disc/white-dwarf.png",what:"1 more lit in Mains electricity",v:2,of:3,fin:"silver"},
  {n:"Pillars of Creation",kind:"Rare card · 25%",img:"img/orion-nebula.jpg",what:`${Math.max(0,49-lit)} more ${"stars"} lit`,v:lit,of:49,fin:"rare"}];
 const SIMS=LK.sims.slice(0,7).map(s=>({n:s.n,best:s.best}));

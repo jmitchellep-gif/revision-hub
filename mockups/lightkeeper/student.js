@@ -69,9 +69,14 @@ const API={students:STUDENTS,order:ORDER,id:ID,student:S,moment,mod:MOD};
 API.core=S?{mk:S.mk.slice(),level:S.mk.reduce((a,b)=>a+b,0)/12}:null;
 if(S){
  API.launched=!!(S.launched||MOD.launched);API.shutters=!!(S.shutters||MOD.shutters);API.drive=S.drive||0;
- if(moment==="light"&&TOP){const p=pick(x=>x.st<2);if(p){const [t,j]=p;API.was=stageTJ(t,j).st;(MOD.lit=MOD.lit||[]).push(key(t,j));saveMod();API.focus={t,j}}}
+ if(moment==="light"&&TOP){const p=pick(x=>x.st<2);if(p){const [t,j]=p;API.was=stageTJ(t,j).st;
+  /* the first lit star on an arm finds that arm's plinth artefact (LK_RULES.artefact): its reveal follows the flare */
+  let n=0;for(let k=0;k<S.stars[t-1].length;k++)if(!HID.has(key(t,k))&&stageTJ(t,k).st>=2)n++;if(!n)API.find=["hammer-feather","tesla-coil","galileo-telescope","heat-shield","depth-gauge","lodestone-compass","curie-notebook","golden-record"][t-1];
+  (MOD.lit=MOD.lit||[]).push(key(t,j));saveMod();API.focus={t,j}}}
  if(moment==="fade"&&TOP){let p=pick(x=>x.st>=2&&!x.fd);if(!p){p=pick(x=>x.st<2);if(p)(MOD.lit=MOD.lit||[]).push(key(p[0],p[1]))}if(p){(MOD.fade=MOD.fade||[]).push(key(p[0],p[1]));saveMod();API.focus={t:p[0],j:p[1]}}}
  /* rescue: a Star check on a fading star brings it back (it flares on the map); with nothing fading, a star lights instead */
+ /* finishing an arm: every star on it counts as lit, so its book is earned (LK_RULES.book) */
+ if(moment==="arm"){const t=+((Q.match(/[?&]arm=(\d)/)||[])[1]||0);if(t&&S.stars[t-1]){const L=(MOD.lit=MOD.lit||[]);for(let j=0;j<S.stars[t-1].length;j++)if(!L.includes(key(t,j)))L.push(key(t,j));saveMod()}}
  if(moment==="rescue"&&TOP){let p=pick(x=>x.fd);if(p){const [t,j]=p;API.was=Math.max(0,stageTJ(t,j).st-1);(MOD.rescue=MOD.rescue||[]).push(key(t,j));saveMod();API.focus={t,j}}
   else{p=pick(x=>x.st<2);if(p){const [t,j]=p;API.was=stageTJ(t,j).st;(MOD.lit=MOD.lit||[]).push(key(t,j));saveMod();API.focus={t,j}}}}
  const c=counts();API.counts=c;
@@ -130,6 +135,8 @@ if(S&&window.LK&&STARS){
 window.LK_STUDENT=API;
 
 /* ---- page hooks ---- */
+/* lighting an arm's first star: after the flare on the chart or map, the artefact it found is revealed */
+if(API.find&&/^(chart|map)\.html$/.test(location.pathname.split("/").pop())){const u=new URL("artefact.html?a="+API.find+"&reveal=1",location.href).href;setTimeout(()=>{try{top.location.href=u}catch(e){location.href=u}},2600)}
 /* the front page lists the students without the Demo button: set window.LK_DEMO_NOBAR before loading */
 const page=location.pathname.split("/").pop()||"index.html";
 if(S&&TOP){
@@ -162,7 +169,7 @@ const MOMENTS=[...(NEXT?[["jump","Jump ahead",`${STUDENTS[NEXT].name}, ${STUDENT
  ["part","Build a rocket part","A setup task fits a part",()=>"rocket.html?moment=part"],
  ["launch","Launch","Lift-off to orbit",()=>"rocket.html?moment=launch"],
  ["shutters","The shutters open","Pale Blue Dot, then the colour galaxy",()=>"moment.html?m=shutters"],
- ["arm","Finish a topic","Every star on the main sequence: the arm lights fully",()=>{const t=unfinished();const art=["hammer-feather","tesla-coil","galileo-telescope","heat-shield","depth-gauge","lodestone-compass","curie-notebook","golden-record"][t-1];return `map.html?bright=${t}&celebrate=waveflare&arm=${t}&then=${encodeURIComponent("artefact.html?a="+art+"&reveal=1")}#topic-${t}`}],
+ ["arm","Finish a topic","Every star lit: the arm lights fully and earns its book",()=>{const t=unfinished();return `map.html?moment=arm&bright=${t}&celebrate=waveflare&arm=${t}&then=${encodeURIComponent("book-open.html?arm="+t+"&open=1")}#topic-${t}`}],
  ["core","Every star lit","The galaxy core ignites",()=>"map.html?const=all&celebrate=core"],
  ["book","Open a reward book","A book earned along the way",()=>"book-open.html"]];
 
