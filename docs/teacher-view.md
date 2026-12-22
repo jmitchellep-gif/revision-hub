@@ -10,7 +10,7 @@ Class, then student, then topic. The trail at the top left (11B > Dina > Waves) 
 |---|---|
 | Class picker, and All classes grouped by class (John) | Which class am I planning for? |
 | **Teach next:** the three key ideas most students are stuck on, with how many | What is my next starter or reteach? |
-| **Check in with:** at most five students, one reason each | Who do I speak to this lesson? |
+| **Check in with:** five students, one reason each, one of each kind first, with the rest behind "Show all" | Who do I speak to this lesson? |
 | One row per student, one solid box per taught topic (John liked this) | Who goes in which group? |
 | Sort by name, by who needs help, or by a topic | Who is weakest at this? |
 
@@ -31,10 +31,11 @@ Topics the teacher hasn't ticked as taught aren't shown, so there are no empty c
 
 ## Reasons for "Check in with"
 One reason per student, the first that fits:
-1. Never signed in, or no work for 14 days
-2. Stuck: three or more tries on a key idea and still under 40%
-3. Slipping: at least 10 points below their last teacher mark
-4. Sure but wrong: confidence 4 or 5, results under 60%
+1. No website work yet, or none for 14 days
+2. Under 40% in at least half their topics
+3. Stuck: three or more tries on a key idea and still under 40%
+4. Slipping: at least 10 points below their last teacher mark
+5. Sure but wrong: confidence 4 or 5, results under 50%
 
 ## What a box's colour means
 Red under 40%, dark blue from 40%, light blue from 60%, green from 80%. It uses the latest teacher mark until there is enough newer work on that topic to judge it, then the newer work. Work the student marked themselves doesn't count towards the colour. Work not done is a dash, never a coloured 0%. The cut-offs are guesses to test with real results.
@@ -45,7 +46,7 @@ John, 22 Dec: "we build in a threshold", showing "not enough answers yet" instea
 - A topic: 10 answers across at least 3 stars.
 - Teacher-marked work: one piece with 10 or more marks on a topic colours that topic by itself, however many stars it covers. With fewer, its marks and date still show, but the box still looks early.
 
-An answer means a question, or a mark on a longer question. Work the student marked themselves doesn't count. Below the threshold the box keeps its size but is pale, with a thin outline in its usual colour and no percentage. Inside, where the percentage would be, it says "4 answers". Not "4 of 10", which reads as a score. Opened, it says "4 of 10 answers". It fills in solid once there are enough. No answers at all is a dash. "Teach next" and the "stuck", "slipping" and "sure but wrong" reasons use only stars and topics that have passed it.
+An answer means a question, or a mark on a longer question. Work the student marked themselves doesn't count. Below the threshold the box keeps its size but is plain white, with small grey words ("4 answers") and a small dot in its usual colour. Coloured outlines were tried, and reviewers read them as alarms. Not "4 of 10", which reads as a score. It fills in solid once there are enough. No answers at all is a dash. "Teach next" and the "stuck", "slipping" and "sure but wrong" reasons use only stars and topics that have passed it.
 
 ## Left out
 John said no on 22 Dec to teachers setting work ("too much teacher led", the website is student led), to showing common wrong answers, and to saving each answer a student gives.

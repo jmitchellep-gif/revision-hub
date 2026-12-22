@@ -33,8 +33,7 @@
   function box(b, label, go) {
     var c, txt, say;
     if (!b || b.state === 'none') { c = 'none'; txt = '–'; say = 'no work yet'; }
-    else if (b.state === 'early') { var few = b.answers >= b.need;      // plenty of answers, but on too few key ideas
-      c = 'early'; txt = '<i class="b' + R.band(b.pct) + '"></i>' + (few ? b.ideas + (b.ideas === 1 ? ' idea' : ' ideas') : b.answers + (b.answers === 1 ? ' answer' : ' answers')); say = 'early result, ' + b.answers + ' answers on ' + b.ideas + ' key ideas';  }
+    else if (b.state === 'early') { c = 'early'; txt = '<i class="b' + R.band(b.pct) + '"></i>' + b.answers + (b.answers === 1 ? ' answer' : ' answers'); say = 'early result, ' + b.answers + ' answers on ' + b.ideas + ' key ideas';  }
     else { c = 'b' + R.band(b.pct); txt = b.pct + '%'; say = txt; }
     return '<button class="bx ' + c + '" data-go="' + esc(go) + '" aria-label="' + esc(label + ', ' + say) + '">' + txt + '</button>';
   }
@@ -43,7 +42,7 @@
   function byName(a, b) { return a.name < b.name ? -1 : 1; }
 
   function why(r) {
-    if (r.kind === 'never') return 'No work on the website yet';
+    if (r.kind === 'never') return r.any ? 'Test marks only, no website work yet' : 'No work yet';
     if (r.kind === 'quiet') return 'No work since ' + date(r.t);
     if (r.kind === 'stuck') return 'Stuck after ' + r.tries + ' tries: ' + idea(r.star);
     if (r.kind === 'slip') return TOPICS[r.topic] + ' down from ' + r.from + '% to ' + r.to + '%';
@@ -52,7 +51,7 @@
   }
   function teach(c, n) {
     var stars = STARS.filter(function (x) { return c.taught.indexOf(x.t) >= 0; });
-    return '<ul class="next">' + R.ideas(people[c.id], stars).filter(function (i) { return i.red; }).slice(0, n).map(function (i) {
+    return '<ul class="next">' + R.ideas(people[c.id], stars).filter(function (i) { return i.red && i.common; }).slice(0, n).map(function (i) {
       return '<li><button data-go="' + link(c.id, slug(i.star.t)) + '" data-idea="' + i.star.id + '"><b>' + idea(i.star) + '</b><span class="l"><span class="trk"><i style="width:' + (100 * i.red / i.seen) + '%"></i></span><span>' + i.red + ' of ' + i.seen + ' under 40%</span></span></button></li>';
     }).join('') + '</ul>';
   }
@@ -69,7 +68,7 @@
     var h = '<section class="panel two"><div class="left"><div class="bar"><h2>Students</h2>' + seg('sort', view.sort, [['name', 'Name'], ['need', 'Needs help']]) +
       (many ? '' : '<div class="btn"><button data-menu="taught" aria-expanded="false">Topics taught ' + CHEV + '</button></div>' + (by ? '<button class="open" data-go="' + link(w.cls, slug(by)) + '">Open ' + TOPICS[by] + ' ' + GO + '</button>' : '')) + key() + '</div>';
     h += '<div class="scroll"><div class="grid" style="--n:' + topics.length + '"><div class="row"><div class="hd"></div>' + topics.map(function (t) {
-      return '<div class="hd">' + ('<button data-sort="' + t + '" aria-pressed="' + (by === t) + '">' + emblem(t) + '<span>' + TOPICS[t] + '</span>' + (by === t ? '<svg class="arr" viewBox="0 0 12 8" aria-label="' + (view.up ? 'highest first' : 'lowest first') + '"><path d="' + (view.up ? 'M0 0h12L6 8z' : 'M0 8h12L6 0z') + '"/></svg>' : '') + '</button>') + '</div>'; }).join('') + '</div>';
+      return '<div class="hd">' + ('<button data-sort="' + t + '" aria-pressed="' + (by === t) + '">' + emblem(t) + '<span>' + TOPICS[t] + '</span>' + ('<svg class="arr" viewBox="0 0 12 8" ' + (by === t ? 'role="img" aria-label="' + (view.up ? 'highest first' : 'lowest first') + '"' : 'aria-hidden="true"') + '><path d="' + (view.up && by === t ? 'M0 0h12L6 8z' : 'M0 8h12L6 0z') + '"/></svg>') + '</button>') + '</div>'; }).join('') + '</div>';
     shown.forEach(function (c) {
       if (many) h += '<div class="grp">' + c.id + '</div>';
       people[c.id].slice().sort(by ? byTopic : view.sort !== 'need' ? byName : function (a, b) { return R.need(a, c.taught) - R.need(b, c.taught) || byName(a, b); }).forEach(function (s) {
@@ -81,7 +80,7 @@
     var who = R.checkIn([].concat.apply([], shown.map(function (c) { return people[c.id]; }))), total = who.length;
     if (!view.who) who = who.slice(0, 5);
     if (who.length) h += '<hr><h2>Check in with</h2><ul class="who">' + who.map(function (s) {
-      var t = s.reason.topic; return '<li><button data-go="' + link(s.cls, s.name.toLowerCase(), t && slug(t)) + '"><span><b>' + esc(s.name) + (many ? ' · ' + s.cls : '') + '</b><span>' + why(s.reason) + '</span></span>' + GO + '</button></li>'; }).join('') + '</ul>' + (total > 5 ? '<button class="more" data-who>' + (view.who ? 'Show 5' : 'Show all ' + total) + '</button>' : '');
+      var t = s.reason.topic; return '<li><button data-go="' + link(s.cls, s.name.toLowerCase(), t && slug(t)) + '"><span><b>' + esc(s.name) + (many ? ' · ' + s.cls : '') + '</b><span>' + why(s.reason) + '</span></span>' + GO + '</button></li>'; }).join('') + '</ul>' + (total > 5 ? '<button class="more" data-who>' + (view.who ? 'Show fewer' : 'Show all ' + total) + '</button>' : '');
     return h + '</div></aside></section>';
   }
 
@@ -116,7 +115,7 @@
 
   function studentPage(w) {
     var c = cls(w.cls), s = w.student, open = w.topic || (s.weak[0] || {}).t || c.taught[0];
-    var h = '<div class="pair"><section class="panel topics"><h2>Topics</h2><div class="cards">' + c.taught.map(function (t) {
+    var h = '<div class="pair"><section class="panel topics"><div class="bar"><h2>Topics</h2><ul class="key"><li>' + STAR.replace('"st"', '"st on"') + 'Stars lit</li><li><span class="dots"><i style="--f:100%"></i></span>Confidence, out of 5</li></ul></div><div class="cards">' + c.taught.map(function (t) {
       var b = s.topics[t], sure = R.sure(b.conf, b);
       return '<button class="card" data-go="' + link(c.id, s.name.toLowerCase(), slug(t)) + '" aria-pressed="' + (t === open) + '"><span class="h">' + emblem(t) + '<b>' + TOPICS[t] + '</b>' + still(b) + '</span>' +
         '<span class="f">' + STAR.replace('"st"', '"st on"') + '<span class="gold"><i style="width:' + 100 * b.lit / b.total + '%"></i></span><span>' + b.lit + ' of ' + b.total + '</span></span>' +
@@ -130,13 +129,13 @@
     if (R.sure(o.conf, o)) h += '<p class="note">' + WARN + 'Confident, but scoring ' + o.pct + '%</p>';
     h += '<table><thead><tr><th>Key idea</th><th>Score</th><th>Star</th><th>Confidence</th></tr></thead><tbody>' + ideas.map(function (x) {
       var b = s.stars[x.id], lit = b.stage >= 2;
-      return '<tr' + (view.hit === x.id ? ' class="hit"' : '') + '><th scope="row">' + idea(x) + '</th><td>' + still(b) + '</td><td><span role="img" aria-label="' + (lit ? 'Lit' : 'Not lit') + '">' + (lit ? STAR.replace('"st"', '"st on"') : STAR) + '</span></td><td>' + (b.level ? conf(b.level) + '<b>' + b.level + '</b></span>' : '<span class="conf"><b>–</b></span>') + '</td></tr>';
+      return '<tr' + (view.hit === x.id ? ' class="hit"' : '') + '><th scope="row">' + idea(x) + (o.from === 'website' && b.from === 'teacher' ? '<small>' + esc(b.teacher.name) + '</small>' : '') + '</th><td>' + still(b) + '</td><td><span role="img" aria-label="' + (lit ? 'Lit' : 'Not lit') + '">' + (lit ? STAR.replace('"st"', '"st on"') : STAR) + '</span></td><td>' + (b.level ? conf(b.level) + '<b>' + b.level + '</b></span>' : '<span class="conf"><b>–</b></span>') + '</td></tr>';
     }).join('') + '</tbody></table></section></div>';
     return h;
   }
   function studentHead(w) {
     var s = w.student, f = s.weak.slice(0, 2);
-    return '<span class="last">' + (s.last ? 'Last worked ' + date(s.last) : 'No work on the website yet') + '</span>' + (f.length ? '<div class="first"><span>Work on first</span>' + f.map(function (x) {
+    return '<span class="last">' + (s.last ? 'Last worked ' + date(s.last) : s.any ? 'Test marks only, no website work yet' : 'No work yet') + '</span>' + (f.length ? '<div class="first"><span>Work on first</span>' + f.map(function (x) {
       return '<button data-go="' + link(w.cls, s.name.toLowerCase(), slug(x.t)) + '" data-hit="' + x.id + '">' + idea(x) + '</button>'; }).join('') + '</div>' : '');
   }
 
@@ -164,6 +163,7 @@
       : items.map(function (i) { return '<button data-go="' + i[1] + '" aria-current="' + i[2] + '">' + esc(i[0]) + (i[2] ? TICK : '') + '</button>'; }).join('');
     btn.setAttribute('aria-expanded', 'true'); btn.parentNode.appendChild(m);
     (m.querySelector('[aria-current=true]') || m.querySelector('button,input')).focus();
+    m.scrollIntoView({ block: 'nearest' });
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button'), inMenu = e.target.closest('.menu');
@@ -207,7 +207,7 @@
     draw(same);
     if (!same) { $('title').focus({ preventScroll: true }); return; }
     document.querySelector('.card[aria-pressed=true]').focus({ preventScroll: true });
-    if (innerWidth <= 1000) $('open').scrollIntoView();
+    if (innerWidth <= 1100) $('open').scrollIntoView();
     find();
   });
 

@@ -5,7 +5,7 @@ var TeacherRules = (function () {
   'use strict';
   var DAY = 86400000, J = CosmosStars.RULES.judge;
   var BANDS = [40, 60, 80];              // red under 40, dark blue, light blue, green from 80 (starting guesses)
-  var QUIET = 14, TRIES = 3, SLIP = 10, SURE = 4, SURE_UNDER = 60;
+  var QUIET = 14, TRIES = 3, SLIP = 10, SURE = 4, SURE_UNDER = 50;
 
   function sum(list) { var g = 0, o = 0; list.forEach(function (r) { g += r.got; o += r.of; }); return { got: g, of: o, pct: o ? Math.round(100 * g / o) : null }; }
   function band(pct) { return pct == null ? -1 : BANDS.filter(function (b) { return pct >= b; }).length; }
@@ -43,7 +43,7 @@ var TeacherRules = (function () {
 
   /** Everything the pages need about one student. */
   function student(s, stars, taught, now) {
-    var by = {}, out = { id: s.id, name: s.name, cls: s.cls, topics: {}, stars: {}, last: null };
+    var by = {}, out = { id: s.id, name: s.name, cls: s.cls, topics: {}, stars: {}, last: null, any: s.results.length > 0 };
     s.results.forEach(function (r) { (by[r.star] = by[r.star] || []).push(r); if (r.kind !== 'Teacher exam' && (!out.last || r.t > out.last)) out.last = r.t; });
     var life = CosmosStars.all(stars, s.results, s.ratings, s.target, now, null);
     stars.forEach(function (st) {
@@ -68,11 +68,11 @@ var TeacherRules = (function () {
 
   /** The one reason to check in with a student: the first that fits, worst first within it. */
   function reason(o, stars, taught, now) {
-    if (!o.last) return { rank: 0, size: 999, kind: 'never' };
+    if (!o.last) return { rank: 0, size: 999, kind: 'never', any: o.any };
     var days = Math.floor((now - o.last) / DAY);
     if (days >= QUIET) return { rank: 0, size: days, kind: 'quiet', t: o.last };
     var judged = taught.filter(function (t) { return o.topics[t].state === 'judged'; }), red = judged.filter(function (t) { return o.topics[t].pct < BANDS[0]; });
-    if (red.length > 1 && red.length * 2 >= judged.length) return { rank: 1, size: red.length, kind: 'red', n: red.length, of: judged.length };
+    if (red.length > 1 && red.length * 2 >= judged.length) return { rank: 1, size: red.length / judged.length, kind: 'red', n: red.length, of: judged.length };
     var stuck = stars.filter(function (x) { var b = o.stars[x.id]; return taught.indexOf(x.t) >= 0 && b.state === 'judged' && b.tries >= TRIES && b.pct < BANDS[0]; })
       .sort(function (a, b) { return o.stars[b.id].tries - o.stars[a.id].tries; })[0];
     if (stuck) return { rank: 2, size: o.stars[stuck.id].tries, kind: 'stuck', star: stuck, tries: o.stars[stuck.id].tries, topic: stuck.t };
@@ -94,11 +94,12 @@ var TeacherRules = (function () {
       .sort(function (a, b) { return a.turn - b.turn; }).map(function (x) { return x.s; });
   }
 
-  /** How many students are in the red on each key idea, out of those with enough answers. Worst first. */
+  /** How many students are in the red on each key idea, out of those with enough answers. Worst first.
+      common = at least half the class has enough answers, so it's fair to say what the class needs. */
   function ideas(list, stars) {
     return stars.map(function (x) {
       var seen = list.filter(function (s) { return s.stars[x.id].state === 'judged'; });
-      return { star: x, red: seen.filter(function (s) { return s.stars[x.id].pct < BANDS[0]; }).length, seen: seen.length, avg: seen.length ? seen.reduce(function (a, s) { return a + s.stars[x.id].pct; }, 0) / seen.length : null };
+      return { star: x, red: seen.filter(function (s) { return s.stars[x.id].pct < BANDS[0]; }).length, seen: seen.length, common: seen.length * 2 >= list.length, avg: seen.length ? seen.reduce(function (a, s) { return a + s.stars[x.id].pct; }, 0) / seen.length : null };
     }).sort(function (a, b) { return b.red - a.red || (a.avg == null ? 999 : a.avg) - (b.avg == null ? 999 : b.avg); });
   }
 
@@ -108,7 +109,7 @@ var TeacherRules = (function () {
     if (!b.length) return -1000;
     return b.reduce(function (a, x) { return a + x.pct; }, 0) / b.length - 100 * b.filter(function (x) { return x.pct < BANDS[0]; }).length;
   }
-  /** Rated 4 or 5, scoring under 60%. */
+  /** Rated 4 or 5, scoring under 50%. */
   function sure(level, b) { return level >= SURE && b.state === 'judged' && b.pct < SURE_UNDER; }
   return { BANDS: BANDS, sure: sure, band: band, box: box, student: student, checkIn: checkIn, ideas: ideas, need: need };
 })();
