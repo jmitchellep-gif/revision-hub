@@ -12,11 +12,13 @@ g.setupCosmos();
 
 test('star rules: pass lights, a pass when due strengthens, an early repeat changes nothing', () => {
   assert.equal(at([], 0).stage, 0);
-  assert.equal(at([R(0, 6, 10)], 1).stage, 1);
+  assert.equal(at([R(0, 3, 10)], 1).stage, 1); assert.equal(at([R(0, 4, 10)], 1).stage, 2);
   const a = at([R(0, 7, 10)], 1); assert.equal(a.stage, 2); assert.equal(a.fading, false); assert.equal(Math.round((a.due - T0) / D), 7);
   assert.equal(at([R(0, 7, 10)], 8).fading, true);
   assert.equal(at([R(0, 7, 10), R(1, 5, 5), R(2, 5, 5)], 3).stage, 2);
-  assert.equal(at([R(0, 7, 10), R(7, 4, 5)], 8).stage, 3);
+  assert.equal(at([R(0, 4, 10), R(7, 4, 5)], 8).stage, 3);
+  const w = at([R(0, 9, 10), R(7, 3, 5)], 8); assert.equal(w.stage, 2); assert.equal(w.fading, false); assert.equal(Math.round((w.due - T0) / D), 14);
+  assert.equal(at([R(0, 4, 10), R(7, 5, 5), R(22, 2, 5)], 23).stage, 3);
 });
 test('star rules: a missed spec point or an early stop is not a pass', () => {
   assert.equal(at([R(0, 8, 10, { miss: ['P1.13'] })], 1).stage, 1);
@@ -35,7 +37,7 @@ test('star rules: self-marked work never lights a star; auto-marked needs 3 mark
   assert.equal(at([x(0, 2, 2, true, 'a'), x(1, 2, 2, true, 'a')], 2).stage, 1);
   assert.equal(at([R(0, 9, 10), x(7, 4, 4, false, 'a')], 8).stage, 3);
 });
-test('star rules: pass mark follows the target grade', () => { assert.equal(g.CosmosStars.passMark(9), 85); assert.equal(g.CosmosStars.passMark(4), 60); assert.equal(at([R(0, 7, 10)], 1, 8).stage, 1); });
+test('star rules: both marks follow the target grade', () => { const S = g.CosmosStars; assert.deepEqual([S.lightMark(6), S.strongMark(6), S.lightMark(9), S.strongMark(9), S.lightMark(3)], [40, 70, 55, 85, 25]); assert.equal(at([R(0, 4, 10)], 1, 8).stage, 1); });
 
 const A = 'aisha.test@example.test', B = 'ben.test@example.test';
 test('a student only ever gets their own work, and cannot open another student or the class', () => {

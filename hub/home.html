@@ -42,6 +42,7 @@
 /* set by the teacher in the Sheet, so not changed here */
 #lkpName{pointer-events:none;background:none;border-color:transparent;padding-left:0}
 .lkp-seg button{pointer-events:none}.lkp-seg button[aria-checked=false]{display:none}
+/* its wording still says the rule is not agreed; show it once the profile strand updates that */
 .lkp-draft{display:none}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.pg{padding:8px 14px 24px}.tp{grid-template-columns:minmax(0,1fr) auto}.tp .st{grid-column:1/3;grid-row:2;padding-bottom:8px}.tl{display:none}}
 </style>
@@ -68,7 +69,7 @@
   function step(x, d) {
     var s = d.stars.filter(function (y) { return y.id === x.star; })[0], v = d.state[s.id], story = HK.story, word = story ? 'Star check' : 'Check';
     var o = {
-      review: ['Review ' + s.n, x.why === 'missed' ? 'Your last result was below the pass mark.' : story ? 'This star is fading. Last checked ' + date(v.last) + '.' : 'Due for review. Last checked ' + date(v.last) + '.', 'Start ' + word, check(s)],
+      review: ['Review ' + s.n, x.why === 'missed' ? 'Your last result was too low to keep it ' + (story ? 'lit.' : 'secure.') : story ? 'This star is fading. Last checked ' + date(v.last) + '.' : 'Due for review. Last checked ' + date(v.last) + '.', 'Start ' + word, check(s)],
       confirm: ['Check ' + s.n, x.why === 'over' ? 'You rated it ' + v.level + ', but your recent results are ' + v.pct + '%.' : 'You rated it ' + v.level + ' and haven\'t tried a question yet.', 'Start ' + word, check(s)],
       learn: ['Go over ' + s.n, 'Your recent results are ' + v.pct + '%.', 'Open it', page(s)],
       check: [(x.why === 'new' ? 'Try ' : story ? 'Light ' : 'Secure ') + s.n, x.why === 'new' ? HK.TOPICS[s.t - 1].n : 'Started. Your recent results are ' + v.pct + '%.', 'Start ' + word, check(s)],

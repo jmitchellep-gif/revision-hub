@@ -30,9 +30,9 @@ To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to
 
 ## Star rules used
 
-From `docs/revision-activities-plan.md`. A pass lights a star; the next check comes after 7, 14, 30, 60, then 90 days. Passing again when due makes it a main-sequence star. A failed review makes it fade; a pass the same day gives one day's grace. Two Star checks a day count. Self-marked answers keep a star lit but never light one. Exam questions count once a star has 3 marks within 7 days.
+From `docs/revision-activities-plan.md`. **40% lights a star** at target grade 6 (John, 22 Dec), with every spec point right at least once in a Star check. The next check comes after 7, 14, 30, 60, then 90 days. When it's due, **70% or more** makes it a main-sequence star and lengthens the gap; between the two marks it stays lit with the same gap. Both marks move 5% per target grade (25% to 55%, and 55% to 85%). A failed review makes it fade; a pass the same day gives one day's grace. Two Star checks a day count. Self-marked answers keep a star lit but never light one. Exam questions count once a star has 3 marks within 7 days.
 
-**Guesses John hasn't agreed:** the pass mark (70% at target grade 6, 5% either side per grade, between 55% and 85%); main sequence = a second pass on a later day; "rated high, scored low" = rated 4 or 5 with results 10 points or more below the pass mark; "marks their own answers high" = 20 points above the site's marking, with at least 10 marks of each. The profile pop-up's draft line (light at 40%, main sequence at 70%) disagrees with the Star check page (light at 70%), so the hub hides that line.
+**Guesses John hasn't agreed:** the main sequence needs its 70% on a later check, not the first one; "rated high, scored low" = rated 4 or 5 with results 10 points or more below the main-sequence mark; "marks their own answers high" = 20 points above the site's marking, with at least 10 marks of each.
 
 ## Putting it on the school's Google account
 

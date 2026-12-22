@@ -1,6 +1,6 @@
 /* Cosmos star rules. One copy, used in two places: the Apps Script project (teacher view) and the student pages.
    Works out each star's stage from a student's saved results. Rules come from docs/revision-activities-plan.md
-   ("Review timing" and "Evidence rules"); the target-grade pass mark is still a draft (John has not agreed it).
+   ("Review timing" and "Evidence rules"). John, 22 Dec 2026: 40% lights a star (target grade 6), 70% is needed for the main sequence.
 
    A result: {id, t (ms), star:"S51", kind:"Star check"|"Exam question"|"Topic review"|"Lab check"|"Teacher exam",
               part, got, of, auto (true = marked for the student), miss:[spec points with no right answer], stop} */
@@ -14,24 +14,27 @@ var CosmosStars = (function () {
   var PLAIN = ['Not started', 'Started', 'Secure', 'Strong'];
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  /** Pass mark (%) for a target grade: 70% at grade 6, 5% either side per grade. DRAFT. */
-  function passMark(target) { return clamp(70 + 5 * ((target || 6) - 6), 55, 85); }
+  /** Marks (%) for a target grade: 5% either side of grade 6 per grade. */
+  function lightMark(target) { return clamp(40 + 5 * ((target || 6) - 6), 25, 55); }
+  function strongMark(target) { return clamp(70 + 5 * ((target || 6) - 6), 55, 85); }
   function dayOf(t) { return Math.floor((t + 8 * 3600000) / DAY); }   // school days run on Malaysian time
 
   /** One star's history (any order) -> where it stands at time `now`. */
   function star(results, target, now) {
-    var P = passMark(target) / 100;
-    var s = { step: -1, lit: false, due: null, tries: 0, last: null, failedAt: null, everLit: null };
+    var P = lightMark(target) / 100, STRONG = strongMark(target) / 100;
+    var s = { step: -1, lit: false, main: false, due: null, tries: 0, last: null, failedAt: null, everLit: null };
     var window = [], seenPart = {}, checksOn = {};
     var list = (results || []).filter(function (r) { return r.of > 0; }).sort(function (a, b) { return a.t - b.t; });
 
-    function pass(t, full) {
+    function pass(t, frac) {
+      var strong = frac >= STRONG;
       if (!s.lit) { s.lit = true; s.everLit = t; s.step = s.failedAt != null && dayOf(s.failedAt) === dayOf(t) ? 0 : 1; }
       else if (s.failedAt != null) { s.step = dayOf(s.failedAt) === dayOf(t) ? 0 : 1; }
       else {
         var gap = GAPS[s.step] * DAY;
         if (t < s.due - 0.15 * gap) return;      // not due yet: practice, nothing changes
-        s.step = Math.min(GAPS.length - 1, s.step + (full && t > s.due && s.step > 0 ? 2 : 1));
+        if (strong) { s.main = true; s.step = Math.min(GAPS.length - 1, s.step + (frac === 1 && t > s.due && s.step > 0 ? 2 : 1)); }
+        else s.step = Math.max(1, s.step);       // lit but not strong: the same gap again
       }
       s.failedAt = null;
       s.due = t + GAPS[s.step] * DAY;
@@ -51,11 +54,11 @@ var CosmosStars = (function () {
         window.push(r);
         var g = 0, o = 0;
         window.forEach(function (x) { g += x.got; o += x.of; });
-        if (o >= EXAM_MARKS && g / o >= P) { pass(r.t, false); window = []; }
+        if (o >= EXAM_MARKS && g / o >= P) { pass(r.t, g / o); window = []; }
         return;
       }
       if (r.kind === 'Teacher exam') {
-        if (r.of >= EXAM_MARKS) { if (frac >= P) pass(r.t, false); else fail(r.t); }
+        if (r.of >= EXAM_MARKS) { if (frac >= P) pass(r.t, frac); else fail(r.t); }
         return;
       }
       // Star check or lab check: two a day count, the rest are practice
@@ -63,13 +66,13 @@ var CosmosStars = (function () {
       checksOn[d] = (checksOn[d] || 0) + 1;
       if (checksOn[d] > 2) return;
       var whole = !(r.miss && r.miss.length) && !r.stop;
-      if (frac >= P && whole) pass(r.t, frac === 1); else fail(r.t);
+      if (frac >= P && whole) pass(r.t, frac); else fail(r.t);
     });
 
     var recent = list.slice(-3), g3 = 0, o3 = 0;
     recent.forEach(function (r) { g3 += r.got; o3 += r.of; });
     return {
-      stage: !s.tries ? 0 : !s.lit ? 1 : s.step >= 2 ? 3 : 2,
+      stage: !s.tries ? 0 : !s.lit ? 1 : s.main ? 3 : 2,
       fading: s.lit && (s.failedAt != null || now >= s.due),
       due: s.lit ? s.due : null, step: s.step, tries: s.tries, last: s.last,
       failed: s.failedAt != null,
@@ -83,11 +86,11 @@ var CosmosStars = (function () {
     return v.length ? Math.min.apply(null, v) : null;
   }
 
-  /** 'over': rated 4 or 5 but results 10 points or more below the pass mark. 'under': rated 1 or 2 but passing. */
+  /** 'over': rated 4 or 5 but results 10 points or more below the main-sequence mark. 'under': rated 1 or 2 but at or above it. */
   function flag(level, state, target) {
     if (level == null || state.pct == null) return '';
-    if (level >= 4 && state.pct <= passMark(target) - 10) return 'over';
-    if (level <= 2 && state.stage >= 2 && !state.failed) return 'under';
+    if (level >= 4 && state.pct <= strongMark(target) - 10) return 'over';
+    if (level <= 2 && state.stage >= 2 && !state.failed && state.pct >= strongMark(target)) return 'under';
     return '';
   }
 
@@ -125,6 +128,6 @@ var CosmosStars = (function () {
     return steps;
   }
 
-  return { DAY: DAY, STAGES: STAGES, PLAIN: PLAIN, passMark: passMark, dayOf: dayOf, star: star, rating: rating, flag: flag, all: all, nextSteps: nextSteps };
+  return { DAY: DAY, STAGES: STAGES, PLAIN: PLAIN, lightMark: lightMark, strongMark: strongMark, dayOf: dayOf, star: star, rating: rating, flag: flag, all: all, nextSteps: nextSteps };
 })();
 if (typeof module !== 'undefined') module.exports = CosmosStars;
