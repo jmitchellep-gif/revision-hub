@@ -101,7 +101,17 @@ The most famous space photos mixed with the newest (John, 22 Dec), none repeated
 
 ## Big moments (separate achievements, John 22 Dec)
 
-The story's big moments are achievements in their own right, and some cards are linked to them (John: "cards can be linked to them though"): your launch earns rocketry card 4, the core igniting rocketry card 8, the shutters opening space image 4, and every star lit space image 8. The moments are: the rocket built, the launch (with the Pale Blue Dot), the shutters opening, the core igniting and every star lit. They show in the collection as their own row, each saying what it needs (for example "Build all 15 rocket parts"). How many there are and how they're shown get settled with the Home, galaxy and rocket strand, which builds those moments.
+The story's big moments are achievements in their own right, with their own row in the collection. Cards can be linked to them too (John: "cards can be linked to them though"). The list and rules are from the Home, galaxy and rocket strand, which builds the moments (22 Dec):
+
+| Moment | Slot says | Linked card |
+| --- | --- | --- |
+| Rocket built | Build all 15 rocket parts | none |
+| Launch (with the Pale Blue Dot) | Fill the fuel tanks and launch | Rocketry 4, Gagarin and Tereshkova |
+| Shutters open | Light every star in one topic and pass its review | Space image 4, Pluto's heart |
+| Core ignites | Every core skill at Mk III (guess, not yet confirmed by John) | Rocketry 8, Artemis II |
+| Every star lit | Light every star in the galaxy | Space image 8, Webb's First Deep Field |
+
+The Collection page is the Collection view in `home-7.html` (strand 1). Strand 5 supplies the 40 slots and their wording.
 
 ## Where they're kept (John, 22 Dec)
 
