@@ -104,11 +104,18 @@ function lineGraph(g, small){
   // line labels sit just past each line's end; where two ends are too close (or on the axis), above each line's highest point instead
   var ends = (g.lines || []).map(function(ln){ var e = ln.pts[ln.pts.length - 1]; return [X(+e[0]), Y(+e[1])]; });
   var crowd = ends.some(function(a, i){ return a[1] > Tp + ph - fs || ends.some(function(b, j){ return j > i && Math.abs(a[1] - b[1]) < fs * 1.4 && Math.abs(a[0] - b[0]) < fs * 2; }); });
+  // lines that share their highest point too: label each where they are furthest apart, the upper one above and the lower one below
+  var tops = (g.lines || []).map(function(ln){ var t = ln.pts.reduce(function(m, p){ return +p[1] > +m[1] ? p : m; }); return [X(+t[0]), Y(+t[1])]; }), apart = null;
+  if (crowd && tops.length === 2 && Math.abs(tops[0][0] - tops[1][0]) < fs && Math.abs(tops[0][1] - tops[1][1]) < fs){
+    var at = function(ln, x){ for (var j = 1; j < ln.pts.length; j++){ var a = ln.pts[j - 1], b = ln.pts[j]; if (x >= +a[0] && x <= +b[0] && +b[0] > +a[0]) return +a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return null; };
+    for (i = 1; i < 40; i++){ var gx = xm * i / 40, y0 = at(g.lines[0], gx), y1 = at(g.lines[1], gx); if (y0 != null && y1 != null && (!apart || Math.abs(y0 - y1) > apart.d)) apart = {d: Math.abs(y0 - y1), x: gx, y: [y0, y1]}; }
+  }
   (g.lines || []).forEach(function(ln, k){
     var d = ln.pts.map(function(p, j){ return (j ? 'L' : 'M') + X(+p[0]).toFixed(1) + ' ' + Y(+p[1]).toFixed(1); }).join('');
     s += '<path d="' + d + '" fill="none" stroke="var(--ink)" stroke-width="2.2"' + (k ? ' stroke-dasharray="7 5"' : '') + '/>';
     if (!ln.label) return;
-    if (crowd){ var top = ln.pts.reduce(function(m, p){ return +p[1] > +m[1] ? p : m; }); s += '<text x="' + X(+top[0]) + '" y="' + (Y(+top[1]) - 12) + '" text-anchor="middle" font-weight="700">' + esc(ln.label) + '</text>'; }
+    if (apart){ var up = apart.y[k] >= apart.y[1 - k]; s += '<text x="' + (X(apart.x) + (up ? 6 : -6)) + '" y="' + (Y(apart.y[k]) + (up ? -10 : fs + 4)) + '" text-anchor="' + (up ? 'start' : 'end') + '" font-weight="700">' + esc(ln.label) + '</text>'; }
+    else if (crowd){ var top = ln.pts.reduce(function(m, p){ return +p[1] > +m[1] ? p : m; }); s += '<text x="' + X(+top[0]) + '" y="' + (Y(+top[1]) - 12) + '" text-anchor="middle" font-weight="700">' + esc(ln.label) + '</text>'; }
     else { var e = ln.pts[ln.pts.length - 1]; s += '<text x="' + (X(+e[0]) + 6) + '" y="' + (Y(+e[1]) + fs * 0.35) + '" font-weight="700">' + esc(ln.label) + '</text>'; }
   });
   xl.forEach(function(t, k){ s += '<text x="' + (L + pw / 2) + '" y="' + (H - 10 - (xl.length - 1 - k) * fs * 1.45) + '" text-anchor="middle">' + esc(t) + '</text>'; });

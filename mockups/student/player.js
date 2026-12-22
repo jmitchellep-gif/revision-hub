@@ -9,7 +9,7 @@ window.Run = (function () {
   function eq(s, v) {
     return String(s).split(/(?<=[.:;,?])\s+/).map(function (c) {
       if (/ = /.test(c) && c.length <= 40) return '<span class="eqn">' + T.rich(c, v) + '</span>';
-      return T.rich(/ = /.test(c) ? c.replace(/ ([=÷×−+]) /g, '\u00a0$1\u00a0') : c, v);
+      return T.rich(/ = /.test(c) ? c.replace(/ ([=÷×−+]) /g, (innerWidth > 760 ? '\u00a0' : ' ') + '$1\u00a0') : c, v);
     }).join(' ');
   }
   /** Worked steps, one to a line, lined up on =. */
@@ -88,7 +88,7 @@ window.Run = (function () {
   function unitOf(it, v) { return M.fill((it.unit && it.unit.show) || v.u || (it.unit && it.unit.accept && it.unit.accept[0]) || '', v); }
   /** Why, in a sentence or two: what was wrong with this choice, then the physics. */
   function reason(it, v, res, r) {
-    var why = [].concat(res.why || []).filter(Boolean), fb = it.feedback || '', say = [];
+    var why = [].concat(res.why || []).filter(Boolean).map(function (w) { return M.fill(w, v); }).filter(function (w, k, l) { return l.indexOf(w) === k; }).slice(0, it.type === 'multi' ? 2 : 9), fb = it.feedback || '', say = [];
     if (it.type === 'numeric' && !res.ok) {
       if (res.numberOk && !res.unitOk) say.push('The number is right, but the unit is missing or wrong.');
       else if (res.numberOk && !res.sfOk) say.push('The number is right, but not to ' + it.sf + ' significant figures.');
@@ -104,7 +104,7 @@ window.Run = (function () {
   function reasons(it, v) {
     var out = [reason(it, v, { ok: true }, {})], opts = function (l) { return (l || []).filter(function (o) { return !o.ok && o.why; }).map(function (o) { return M.fill(o.why, v); }); }, longest = function (l) { return l.sort(function (a, b) { return b.length - a.length; })[0]; };
     if (it.type === 'mcq') opts(it.options).forEach(function (w) { out.push(reason(it, v, { ok: false, why: [w] }, {})); });
-    var sets = it.type === 'multi' ? [opts(it.options), opts(it.options), it.pick === 'all' ? opts(it.options) : []] : it.type === 'twotier' ? [opts(it.tier1.options), opts(it.tier2.options)] : it.type === 'columns' ? it.columns.map(function (c) { return opts(c.options); }) : it.type === 'spot' ? [opts(it.fix.options)] : [];
+    var sets = it.type === 'multi' ? [opts(it.options), opts(it.options)] : it.type === 'twotier' ? [opts(it.tier1.options), opts(it.tier2.options)] : it.type === 'columns' ? it.columns.map(function (c) { return opts(c.options); }) : it.type === 'spot' ? [opts(it.fix.options)] : [];
     var mix = [[]]; sets.forEach(function (l) { mix = [].concat.apply([], mix.map(function (m) { return [m].concat(l.filter(function (w) { return m.indexOf(w) < 0; }).map(function (w) { return m.concat(w); })); })); });
     mix.slice(1).forEach(function (m) { out.push(reason(it, v, { ok: false, lineOk: true, why: m }, {})); });
     if (it.type === 'spot') (it.carried || []).forEach(function (n) { mix.forEach(function (m) { out.push(reason(it, v, { ok: false, lineOk: false, why: m }, { line: n })); }); });
@@ -161,7 +161,7 @@ window.Run = (function () {
     if (it.type === 'columns') return beside(fig, stem) + '<div class="cols n' + it.columns.length + '">' + it.columns.map(function (c, k) { return '<div><h3>' + eq(c.q, v) + '</h3>' + choices(i, c.options, 'c' + k, r && r[k], res, v) + '</div>'; }).join('') + '</div>' + (fig ? '</div>' : '');
     if (it.type === 'twotier') {
       var two = p === 2 || res;
-      return beside(fig, stem) + '<div class="cols n2"><div><h3>' + eq(it.tier1.q, v) + '</h3>' + choices(i, it.tier1.options, 't1', r && r[0], res, v, false, two) + '</div><div>' + (two ? '<h3>' + eq(it.tier2.q, v) + '</h3>' + choices(i, it.tier2.options, 't2', r && r[1], res, v) : '') + '</div></div>' + (fig ? '</div>' : '');
+      return beside(fig, stem) + '<div class="cols n2"><div><h3>' + eq(it.tier1.q, v) + '</h3>' + choices(i, it.tier1.options, 't1', r && r[0], res, v, false, two) + '</div><div' + (two ? '' : ' class="later" inert') + '><h3>' + eq(it.tier2.q, v) + '</h3>' + choices(i, it.tier2.options, 't2', r && r[1], res, v, false, !two) + '</div></div>' + (fig ? '</div>' : '');
     }
     if (it.type === 'spot') {
       var lock = p === 2 || res;
@@ -206,7 +206,7 @@ window.Run = (function () {
   function fit() {
     var c = document.querySelector('.card'); if (!c || !run) return;
     var s = run.steps[run.pos], bd = c.querySelector('.bd'), ft = c.querySelector('.ft'); if (!s) return;
-    c.classList.remove('f0', 'f1', 'f2', 'f3', 'f4'); ft.style.minHeight = ''; if (innerWidth <= 760) return;
+    c.classList.remove('f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6'); ft.style.minHeight = ''; if (innerWidth <= 760) return;
     function measure() {
       if (s.k !== 'q' || find(s).type === 'spot') return;
       var it = find(s), say = ft.querySelector('.say'), was = say.innerHTML, cls = say.className, act = ft.querySelector('.act'), acts = act.innerHTML, top = 0; say.className = 'say on'; ft.style.minHeight = '';
@@ -222,9 +222,9 @@ window.Run = (function () {
       if (it.type === 'spot') { var v = M.variantOf(it, s.v), cut = states[1].lastIndexOf('<div class="say on"'); reasons(it, v).forEach(function (h) { states.push(states[1].slice(0, cut) + '<div class="say on">' + h + '</div></div></div>'); }); }
       delete run.done[i]; run.part[i] = part; run.resp[i] = resp;
     }
-    function over() { return states.some(function (h) { if (states.length > 1) bd.innerHTML = h; return bd.scrollHeight > bd.clientHeight + 1; }); }
+    function over() { return states.some(function (h) { if (states.length > 1) bd.innerHTML = h; return bd.scrollHeight > bd.clientHeight + 1 || c.classList.contains('f4') && !c.classList.contains('f6') && [].some.call(bd.querySelectorAll('.say .fbw'), function (w) { return w.getClientRects()[0].width > (w.closest('.say').clientWidth - 52) / 2; }); }); }
     c.classList.add('f0'); measure(); if (over()) { c.classList.remove('f0'); measure(); }
-    for (var k = 1; k <= 4 && over(); k++) { c.classList.add('f' + k); measure(); }
+    for (var k = 1; k <= 6 && over(); k++) { c.classList.add('f' + k); measure(); }
     if (states.length > 1) bd.innerHTML = was;
   }
 

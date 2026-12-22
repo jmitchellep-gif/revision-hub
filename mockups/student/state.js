@@ -106,7 +106,7 @@ window.Stu = (function () {
     }
     mine.weak.slice(0, 1).forEach(function (w) { out.push(improve(w)); });
     var steps = CosmosStars.nextSteps(STARS, L, Date.now()), rev = steps.filter(function (x) { return x.kind === 'review'; });
-    if (rev.length === 3) out.push({ kind: 'mixed', title: 'Mixed review', why: rev.map(function (x) { return name(x.star); }).join(', '), len: questions(15), btn: 'Start the review', run: { type: 'mixed', stars: rev.map(function (x) { return x.star; }) }, or: 'Or do a mixed review' });
+    if (rev.length === 3) out.push({ kind: 'mixed', title: 'Mixed review', why: rev.map(function (x) { return name(x.star); }).join(', '), len: questions(15), pass: '4/5 on each ' + (story ? 'star restores it' : 'keeps it strong'), btn: 'Start the review', run: { type: 'mixed', stars: rev.map(function (x) { return x.star; }) }, or: 'Or do a mixed review' });
     steps.forEach(function (x) { if (!(rev.length === 3 && x.kind === 'review')) out.push(task(x.kind !== 'review' && x.kind !== 'exam' && L[x.star].level && L[x.star].level <= 2 && !L[x.star].tries && !mine.learned[x.star] ? 'learn' : x.kind, x.star, x.why)); });
     var seen = {};
     return out.filter(function (x) { var k = x.star || x.kind; if (seen[k]) return false; seen[k] = 1; return true; });
