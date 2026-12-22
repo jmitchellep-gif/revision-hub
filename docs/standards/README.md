@@ -1,0 +1,33 @@
+# Cosmos standards: which file is which
+
+Written Tue 22 Dec 2026 from `docs/workstreams.md` (approved by John, 17 Dec 2026). These files hold the working checklists. They add no new rules to John's: where a rule looked out of date, it is listed for John in `docs/decisions.md`, section 4.
+
+| File | What it's for | Who reads it |
+| --- | --- | --- |
+| [common.md](common.md) | The brief and rules every strand shares, and who owns which files | Every strand, before any work |
+| [review.md](review.md) | The full check: brief, checklist, fault list, severities, John's past corrections | The fresh reviewer |
+| [home-galaxy-rocket.md](home-galaxy-rocket.md) | Strand 1 | Strand 1 and its reviewer |
+| [visuals.md](visuals.md) | Strand 2, **parked** (John, 22 Dec) | Whoever restarts it |
+| [questions.md](questions.md) | Strand 3 | Strand 3 and its reviewer |
+| [exam-practice.md](exam-practice.md) | Strand 4 | Strand 4 and its reviewer |
+| [story-rewards.md](story-rewards.md) | Strand 5 | Strand 5 and its reviewer |
+| [core-skills.md](core-skills.md) | Strand 6, not started | Strand 6 and its reviewer |
+| [sims.md](sims.md) | Strand 7 | Strand 7 and its reviewer |
+| [engine.md](engine.md) | Strand 8 | Strand 8 and its reviewer |
+| [../decisions.md](../decisions.md) | Every open and settled decision | Everyone, before asking John anything |
+
+## Which rule wins
+
+1. What John asks now
+2. Cosmos's own decisions: `CLAUDE.md`, `docs/decisions.md`, `HANDOVER.md`
+3. The 12 core rules in `docs/BUILD-STANDARDS.md` and `docs/STYLE-GUIDE.md`
+4. The defaults in those two guides
+
+A default never changes how Cosmos already works. `HANDOVER.md` is a guide and never replaces a rule on its own. When two Cosmos decisions disagree, the later one of John's wins.
+
+## Keeping these files right
+
+- `docs/BUILD-STANDARDS.md` and `docs/STYLE-GUIDE.md` are John's masters. **Never edit them.** Send suggestions to John.
+- The coordinator looks after this folder. Each strand updates the **Tasks** list at the end of its own file.
+- A change to a rule goes on the list in `docs/decisions.md`, section 4, and waits for John.
+- Every strand file has the same parts: purpose, files, done standard, self-check, review, what's needed from John, links, then Tasks. Tasks come last so a reviewer can stop reading before the builder's progress.

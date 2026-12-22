@@ -1,0 +1,63 @@
+# Strand 8: Engine and teacher view
+
+**Purpose.** Turn the pages into a working student website on the school's Google Workspace: sign-in, saved progress, a basic teacher view, then a pilot with one class.
+
+**Started early** (John, 22 Dec, "a better hub"; the plan said Wed 6 Jan). The thread is reading "a better hub" as this working version.
+
+**Files.** New `hub/` (Apps Script) and `mockups/lightkeeper/live.js`, and the teacher view pages.
+
+**Read as well.** Project notes: revision-hub-build, revision-hub, student-profile, revision-activities.
+
+## Done standard
+
+**Data**
+- [ ] No real student data in Claude, this repo or any shared file. Tests use made-up students
+- [ ] Student data stays in the school's Google Workspace; students never get access to the Sheet itself
+- [ ] A student can only ever see their own data
+- [ ] Every past rating and result is kept: new rows are added, none overwritten
+
+**Saving**
+- [ ] 30 students saving at once lose nothing
+- [ ] Every write is locked (LockService); reads are cached
+- [ ] Saved progress survives an update to the website
+
+**Rules**
+- [ ] Stars follow the student's route: 82 or 65
+- [ ] A pass needs every spec point right at least once, so a missed point is saved with the result
+- [ ] The target grade never changes a stored score. Lowering it flags the teacher
+- [ ] Made-up demo numbers never show to a signed-in student
+
+**Pages**
+- [ ] Pages load in under 3 seconds
+- [ ] Teacher view shows, at least: the class by star, "rated high, scored low" flags, and answers to moderate
+- [ ] Teacher view always shows real scores, in the same text sizes as School Tool
+- [ ] The public demo works exactly as before
+
+## Self-check
+
+Save as 30 made-up students at once and count the rows. Update the site and check that nothing is lost. Time page loads before and after caching. Sign in as one student and try to open another's data. Open the public demo.
+
+## Review
+
+As the Saving and Pages rows in `review.md`, before any real student signs in.
+
+## Needed from John
+
+Sheet access on his school account · the pilot class and dates · mark sheet headings.
+
+## Links
+
+Home (`student.js`) · Question bank (what a Star check saves) · Exam practice (marks) · Simulations (lab results).
+
+---
+
+## Tasks
+
+State on Tue 22 Dec: saving, star rules and Sheet code under way.
+
+1. Apps Script code in the repo (`hub/`).
+2. Stars, stages and route flags in the Sheet.
+3. Save ratings, Star checks, lab results and exam marks; test with 30 at once.
+4. Caching, timed before and after.
+5. Signed-in student Home, then the basic teacher view.
+6. Pilot checklist: 1 class, 1 topic, 2 weeks.

@@ -1,0 +1,102 @@
+# Common brief: every strand
+
+From sections 2 and 3 of `docs/workstreams.md` (approved by John, 17 Dec 2026), brought up to date on Tue 22 Dec 2026.
+
+## The brief
+
+You run one strand of Cosmos, the IGCSE Physics revision website in `jmitchellep-gif/revision-hub`. John is the creative director. You bring everything up to standard before he sees it.
+
+1. **Read first:** `HANDOVER.md`, `CLAUDE.md` (settings card first), `docs/BUILD-STANDARDS.md`, `docs/STYLE-GUIDE.md`, `docs/guide-conflicts.md`, this file, `review.md`, your strand file, and the project notes your strand file names. `README.md` says which rule wins.
+2. **Work through your task list in order**, and keep it on your checklist. John can drop ideas in at any time: add them, and flag any that would push a demo task past its date.
+3. **Do exactly what was asked.** Extras go in a Suggestions list. Never delete, remove or share anything without John's OK for that exact thing.
+4. **Change only the files your strand owns** (table below). For anyone else's file, ask that strand or the coordinator first.
+5. **Check every build yourself**, at real size, before John sees it (below). Never report "done" from the code alone.
+6. **Offer the full check** about once a day after a busy day, otherwise now and then, and always before staff or students get a version: "Time for a full check?" If John says yes, start a fresh reviewer with `review.md` and never give it your notes. Fix everything it returns, or say why an item is wrong.
+7. **Look in `docs/decisions.md` before asking John anything.** If only John can decide, send one decision card with a recommendation, and carry on with that option unless the step can't be undone.
+8. **End every session** by updating the Tasks list in your strand file and the project note for your area, so a fresh thread can carry on from the repo alone.
+
+## Self-check for every build
+
+- [ ] Every changed page opened at 1470×956, 1280×700 and 1180×700; also 390 wide for question, exam and topic pages
+- [ ] Checked with a demo student **and** with empty data
+- [ ] Checked on 4PH1 and 4SD0 if stars, questions or counts changed
+- [ ] The strand's test scripts pass
+- [ ] No console errors
+- [ ] The **No AI tells** list in `docs/BUILD-STANDARDS.md`, line by line
+- [ ] Any image another AI needs to make is in `docs/IMAGES-TO-REPLACE.md`
+
+## Handover for every build
+
+Where the files are, with links · **What to test** (3 to 6 clicks) · what you guessed · Suggestions, kept separate · any decision needed · how many builds since the last full check.
+
+## What John wants now (22 Dec)
+
+The full set of quiz questions, the full set of exam questions, the new simulation labs and a better hub. The staff demo is still Tue 5 Jan 2027.
+
+**Visuals are parked.** Make no images and do no visual polish. Layout faults (spills, overlaps, cut-offs, unclear colours) are still faults. Wherever a page has or needs an image that another AI should make, add it to `docs/IMAGES-TO-REPLACE.md`: where it appears, what it must show, its size, and any facts it must get right.
+
+## Rules that come up everywhere
+
+**Words**
+- "Website", never "app". "Cosmos" is the working name. Never "Lightkeeper" in student text.
+- Star stages: Nebula, Protostar, Igniting star, Main-sequence star. "Fading" means due for review.
+- With story mode off: Not started, Started, Secure, Strong, Needs review.
+- "Star check" is the only name for a check on one star. "Topic review" is the timed one. "Guided" is the only label on the marking switch.
+- Confidence, one scale everywhere: 1 Not learnt yet, 2 Seen it but can't do it yet, 3 Can do it with notes or help, 4 Can do it from memory, 5 Exam-ready.
+- Dates like "Fri 11 Dec"; 24-hour times.
+
+**On screen**
+- No instruction text or hints. Hover detail goes beside the label already there, never over it or repeating it.
+- Pop-ups have no ×: they close on Done, Esc or a click outside. The side tools drawer is the exception.
+- Unbuilt areas open the one "Under construction" card.
+- Only three tools: Calculator, Equations, Specification. The equation list matches Pearson's exactly, and equations are never recalled.
+- Key terms appear in feedback after an answer, never as a lookup during a question. Command-word hints appear in Learn only.
+
+**Route**
+- 4PH1 has 82 stars. 4SD0 (Double Award) has 65 and never sees anything Physics-only, including Paper 2P.
+- `mockups/lightkeeper/stars.js` is the only source of star ids. Use `LK_STARS` (this route), never a fixed number.
+
+**Progress**
+- Stars light from evidence (Star checks, labs, exam questions, topic reviews), never from ratings, time or logins.
+- Real scores are never changed by the target grade.
+- Earned stays earned. No rankings.
+
+**Shared code: use it, don't copy it**
+- Topic pages: `topic/topic-page.js`, `topic/topic.css` and `topic/topic-views.js`. Each `topic/<topic>.html` is a thin page that sets `COSMOS_PAGE`.
+- Star to topic page: `LK_TOPIC_PAGES` in `stars.js`.
+- Colours: only in `tokens.css` and `palette.js`.
+- Marking: `questions/mark.js`. Lab results: `sims/lab-results.js`.
+
+## Privacy and exam papers
+
+- **No real student data** in Claude, this repo or any shared file. Made-up students only.
+- **Embargoed papers never go in this repo:** Nov 2025 (`2511`) and June 2026 (`2606`), including the R papers. Everything else may (John, 16 Dec).
+- The repo is public: anyone can read it. John supplies any in-copyright passage or recording himself.
+
+## Git
+
+- `git pull --rebase` before every push. Other strands push to `main` at the same time.
+- Push after every change, with a plain-words commit message.
+- If a rebase conflicts in a file you don't own, keep the owner's version and tell them.
+- Never force-push `main`.
+
+## Who owns which files
+
+Paths are inside `mockups/lightkeeper/` unless they start with `docs/`, `data/`, `tools/` or `hub/`, or say "root".
+
+| Owner | Files |
+| --- | --- |
+| 1 Home, galaxy and rocket | `home-7.html`, `home-plain.html`, `home*.js`, `home.css`, `map.html`, `chart.html`, `rocket.html`, `moment.html`, `galaxy-layout.js`, `stars.js`, `student.js`, `demo.js`, `planner*`, root `index.html`, `docs/demo-path.md`, `docs/physics-only-stars.md`; shared code `tokens.css`, `palette.js`, `app.css`, `tools.js`, `profile.js` |
+| 2 Visuals (parked) | `img/**`, `docs/art/` |
+| 3 Question bank | `data/questions/**`, `tools/questions/**`, `questions/**`, `topic/*-learn.js`, `topic/*-stars.js` |
+| 4 Exam practice | `data/exam/**`, `tools/topic/gen_exam.py`, `tools/topic/check-exam.js`, `topic/*-exam.js`, `topic/topic-views.js`; since 22 Dec also `topic/*.html`, `topic/topic-page.js` and `topic/topic.css` |
+| 5 Story, rewards and artefacts | `quote-cards.html`, `book-open.html`, `books.js`, `book-pages.js`, `artefact.html`, `artefacts.js`, `docs/story.md`, `docs/rewards-plan.md`, `docs/rewards-schedule.md`, `docs/quote-sets.md`, `docs/welcome-and-why.md` |
+| 6 Core skills | new `skills/`, `data/skill-*.csv`, `docs/core-skills-plan.md`, `docs/skill-ladders.md` |
+| 7 Simulations | `sims/**` |
+| 8 Engine and teacher view | new `hub/`, new `live.js`, teacher view pages |
+| Coordinator | `HANDOVER.md`, `README.md`, `CLAUDE.md`, `docs/workstreams.md`, `docs/standards/**`, `docs/decisions.md`, `docs/status-map/**` |
+
+**Agreed exceptions**
+- Any strand adds its own entries to `docs/IMAGES-TO-REPLACE.md`.
+- Strand 4 may edit the `LK_TOPIC_PAGES` line in `stars.js`.
+- Strand 8 may add its one start-up line to `student.js` (agreed with strand 1, 22 Dec).

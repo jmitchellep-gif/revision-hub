@@ -1,0 +1,259 @@
+# Cosmos decisions log
+
+Every open and settled decision in one place. Started Tue 22 Dec 2026 from the project notes, `HANDOVER.md`, the plans in `docs/`, the design doc's "Decisions to make" tab, and the strand threads. The coordinator keeps it up to date.
+
+- **Before asking John anything, look here.** An open item already has a recommendation: carry on with it unless the step can't be undone.
+- A decision counts as John's only when he has said it. Working choices made for him are marked **guess** or **building on it**.
+- When two decisions disagree, John's later one wins.
+
+**Contents:** 1 Open, needed for the demo · 2 Open, needed before students use it · 3 Open, can wait · 4 Rules that look out of date · 5 Waiting on John for something other than a decision · 6 Settled · 7 Dropped or replaced
+
+The split between sections 1, 2 and 3 is Claude's suggestion.
+
+---
+
+## 1. Open: needed for the staff demo (Tue 5 Jan 2027)
+
+| Strand | Question | Recommendation | Now |
+| --- | --- | --- | --- |
+| 1 | Is the demo path right (`docs/demo-path.md`)? | Yes: four students, one per chapter | Built this way |
+| 1 | Is the story-off Home (v4) right? | Review it on the live site | Built; not reviewed |
+| All | After today's full check, run one after every busy day without asking each time? | Yes | John's "Yes" on 22 Dec may cover this. Until he confirms, each one still needs his yes |
+
+## 2. Open: needed before students use it (mid January)
+
+**Questions and Star checks**
+
+| Ref | Question | Recommendation | Now |
+| --- | --- | --- | --- |
+| Learn cards | Should Learn cards tell students to learn equations so they can write them down? | No, to match "equations are never recalled". Say "choose it from the sheet" instead | 13 cards on the newer topics say to learn the equation. See section 4, row 1 |
+| Activities 3 | Star check pass mark | By target grade: 60% (1–4), 70% (5–6), 80% (7–9), with every spec point right at least once | Page uses 70% for everyone |
+| Activities 14 | How star stages scale with target grade | 5 percentage points a grade from target 6: Igniting star 40%, Main-sequence star 70% | Not built |
+| Activities 15 | When the target changes, re-judge stars at once? | Yes, with a one-line note; rewards already earned are kept | Not built |
+| Activities 17 | Gaps between reviews | 1 day after a rescue, then 7, 14, 30, 60, 90 days | Not built |
+| Activities 19 | Exam phases | Learning until 10 weeks before the first physics paper, run-in from 10 to 4 weeks, then exam weeks | Not built |
+| Unit points | Where do the "use these units" spec points go? | The Calculations core skill, not a star | 7 exam parts have no star |
+
+**Activities and Home**
+
+| Ref | Question | Recommendation |
+| --- | --- | --- |
+| Activities 4 | Learning activities never light stars; they pay off through rescues? | Yes |
+| Activities 5 | Add the new set (Key idea card, Worked then faded, Spot the error, Which is right?, Explain it, Plan the practical, Blank page, Draw it)? | Yes, Spot the error and worked examples first |
+| Activities 6 | Labs as repair with their own lab stars, not routine review? | Yes. Since 22 Dec a finished lab Check also counts as evidence on a star, so this needs re-reading |
+| Activities 7 | Weekly expedition: optional, once per arm, counts as a review? | Yes |
+| Activities 8 | Students predict their score before each check? | Yes |
+| Activities 10 | Home leads with one next step? | Yes, with two "Or" options and a one-line reason. Built this way |
+| Activities 11 | Weekly target counts due reviews? | Yes, 3 a week |
+| Activities 12 | Fold the expedition cards into the "Or" options? | Yes |
+| Activities 21 | Self-marked exam answers count as reviews? | Yes, for stars already lit; never lights a dark star; paused if the honesty check flags |
+
+**Exam practice**
+
+| Ref | Question | Recommendation | Now |
+| --- | --- | --- | --- |
+| Exam 2 | Commit an answer before the scheme opens? | Yes, or "I've drawn it on paper" | Built |
+| Exam 5 | Repeats | First try counts in full; a repeat counts only after 7 days or more | Not built |
+| Exam 7 | The Fix it step | One rewrite; never changes the score | Built, optional |
+| Exam 8 | Teacher moderation | About 1 in 10 self-marked written answers, plus honesty flags | Not built |
+| Exam 13 | Does Guided start on or off? | On | Built, starts on |
+| Exam 14 | Key words for each mark-scheme point | Claude drafts, John checks a sample | Electricity sample of 20 waiting for John |
+| Topic review | Radioactivity's comes out at about 50 minutes, but 40 was agreed | Trim to 40, or accept 50 for the bigger topics | Built at about 50 |
+
+**Core skills**
+
+| Ref | Question | Recommendation |
+| --- | --- | --- |
+| Mk I rungs | Move 8 common exam skills into Mk I (42 rungs become 50)? | Yes, all 8 |
+| Core skills 1 | Four graph topics inside S2? | Yes |
+| Core skills 2 | Five steps on every rung (Rule, How to, Recognise, Spot the error, Do it)? | Yes |
+| Core skills 3 | A thorough Test (7 out of 8) lets a student skip Learn? | Yes |
+| Core skills 6 | Interpreting graphs opens after "Read the scale"? | Yes |
+| Core skills 7 | First build: Drawing graphs as a clickable mock-up? | Yes |
+| Skill ladders | Read the drafted ladders | Flag anything wrong |
+| Long answers | When is a long-answer rung done? | Marks three examples within 1 mark on 2 of 3, and own rewrite scores 4 out of 6 or more |
+
+**Labs and website**
+
+| Strand | Question | Recommendation |
+| --- | --- | --- |
+| 7 | Do labs stay in this repo, or move to the labs project which John said was "probably fine" on 17 Dec? | Keep them here for now, because all the new ones are being built here and scores save directly |
+| 1, 5 | Are the 25%, 50% and 75% milestone cards counted on the student's own route? | Yes: out of 82 on 4PH1 and 65 on 4SD0 |
+
+## 3. Open: can wait until after the pilot
+
+| Ref | Question | Recommendation |
+| --- | --- | --- |
+| Fuel | Launch needs 15 stars lit across at least 4 topics, with no more than 2 fading? | Yes. Built this way; `HANDOVER.md` lists it as decided, but the project notes say John hasn't confirmed it |
+| Rewards C | What counts as 100%? | Every star at Main-sequence, every lab 10/10, every core skill Mk III |
+| Rewards 1 | Discovery swaps for Mains and Electromagnetism | Two versions drafted; agree one when images restart |
+| Rewards 2 | Reward for full marks in a lab | A cabinet instrument, such as a cloud chamber. John has turned down free mode |
+| Rewards 3 | Draft lists: achievements, facts, patches, blueprints, sounds | Send them as one short list to tick |
+| Rewards 4 | Surprise odds | 1 in 5 for postcards, 1 in 12 for secret finds, only on real progress |
+| Quote cards | When does a card arrive? | Every 3rd star lit, plus each first topic review (**guess**) |
+| Lab gems | Show each lab's result as a gem on the plinth? | Yes; mocked up, not confirmed |
+| Finished arms | Does a fading star still count towards a bright arm? | Yes, earned stays earned (**guess**) |
+| Books 1 | Tom Robbins | Quote card only |
+| Books 2 | Dawkins | Quote card, not a reserve book |
+| Books 3 | The Martian | Classroom Edition |
+| Exam 10 | AI marking of written answers | Not now; a trial after the pilot, with school approval |
+| Planner 1 | Where the planner lives | Its own page, opened from Home |
+| Planner 2 | Breaks | 5 minutes after about 25; none under 35 |
+| Planner 3 | Quick checks in a row | Up to three, then a learning step |
+| Planner 4 | Spare time | About 5% |
+| Planner 5 | Other subjects | Plain blocks for now |
+| Planner 6 | Phase lengths | Same as Activities 19 |
+| Planner 7 | Who sets weekly targets? | The student |
+| Planner 8 | Missed blocks | Just marked; nothing to make students feel guilty |
+| Planner 9 | Teacher view of plans | Later |
+| Guides | The open items in `docs/guide-conflicts.md` (B1 to B8, B10, B11) | Keep ours for all. For B4 ("Weakest"), Claude leans towards "Needs most work" |
+
+---
+
+## 4. Rules that look out of date: for John to review
+
+Nothing here has been changed. Each stays as it is until John says so.
+
+| # | Where | What it says | What looks wrong | Suggested fix |
+| --- | --- | --- | --- | --- |
+| 1 | 13 Learn cards (`tools/questions/topics/*/learn_*.json`) | "Learn this equation well enough to write it down" | John, 16 Dec: equations are never recalled, because students get the equation list | Reword the cards |
+| 2 | `HANDOVER.md`, opening lines | "If this file and an older doc disagree, this file wins" | John, 17 Dec: it's a guide and never replaces a rule on its own | Say so in the opening lines |
+| 3 | `HANDOVER.md` section 3, rule 2 | Confidence colours always need a second cue (icon or text) | John, 16 Dec: they're fine without icons, because the colours are distinct | Match it to `CLAUDE.md` |
+| 4 | `HANDOVER.md` sections 1, 3, 5 and 6; `docs/workstreams.md` strands 1 and 2 | Final art is a demo must-have | John, 22 Dec: not focusing on visuals at all | Mark image work as parked, and keep the method for later |
+| 5 | `docs/workstreams.md`, strand 4 | Calculations: right final value gives full marks | John, 21 Dec: only if exactly right, never on "Show that", and ask before self-marked full marks | Update the wording |
+| 6 | `HANDOVER.md`, `docs/rewards-plan.md`, `docs/rewards-schedule.md`, `docs/workstreams.md` strand 8 | 65 stars | John, 21 Dec: 17 Physics-only stars, so 82 on 4PH1 and 65 on 4SD0 | Give both numbers |
+| 7 | `docs/workstreams.md`, strand 7 | Starts Wed 6 Jan; get the other labs from John; don't redesign his labs | John, 22 Dec: build the new labs; there are no others; the Forces Lab is a first draft and not high quality | Update the brief |
+| 8 | `docs/workstreams.md`, strand 8 | Starts Wed 6 Jan | John, 22 Dec: "a better hub" is a priority now | Update the start |
+| 9 | `docs/rocket-plan.md`, decisions 3 and 4 | Rocket parts come only from core skills; launch depends on skills due for review | John, 16 Dec (later the same day): skills light the core; parts come from setup and first tries | Remove the old decisions |
+| 10 | `docs/rewards-plan.md` | Book when an arm is complete; artefact when it's fully bright; the dome opens at 25%; Pale Blue Dot for every star lit | John, 16 Dec: book at half an arm; artefact when all are lit; no dome; Pale Blue Dot belongs to the shutters | Bring it in line with `docs/rewards-schedule.md` |
+| 11 | `docs/rewards-schedule.md`; `HANDOVER.md` open questions | The shutters trigger is still proposed or open | John, 16 Dec: one topic fully lit, and its topic review passed | Mark it decided |
+| 12 | Design doc, "Decisions to make" tab | Constellation lines, Mk I needed for launch, and skills building the rocket are shown as decided | John dropped all three later on 16 Dec | Point the tab to this log |
+| 13 | `docs/guide-conflicts.md`, A3 | No full check has been run yet | Still true for the pages as far as the records show, so today's will be the first. Question pools have had their own blind reviews | Remove A3 once it's done |
+
+**Added while writing the checklists, for John's OK:** what counts as a Blocker, Must fix or Polish (`review.md`; the plan named the three but didn't define them), and the check that one signed-in student can't see another's data (`engine.md`).
+
+---
+
+## 5. Waiting on John for something other than a decision
+
+| What | For |
+| --- | --- |
+| The exam figures file (`05_prototype_figures.zip`) | Every exam part that needs a diagram |
+| A check of the 20-keyword Electricity sample (`data/exam/keywords/electricity-sample-for-John.md`) | Key words for the other topics |
+| The Hitchhiker's whale passage, pasted again | The demo reward book |
+| The recording of Sagan's Pale Blue Dot | The shutters moment |
+| Edits to the Welcome and "Why it's built this way" cards | Building that page |
+| A check of the three draft quote sets (`docs/quote-sets.md`) | Building the sets |
+| Page numbers for excerpts marked Check or Located | Reward books |
+| Sheet access, pilot class and dates, mark sheet headings | The working website |
+| A glance at whether changes of state and specific heat capacity really are outside Double Award | Stars S76 and S77 |
+
+---
+
+## 6. Settled by John
+
+**How we work**
+
+| Date | Decision |
+| --- | --- |
+| 7 Dec | Physics first; Edexcel International GCSE, both routes. Apps Script is approved for use |
+| 15 Dec | The GitHub repo always holds the latest version; push after every change |
+| 15 Dec | Big idea rounds aren't held to the style guide; the chosen idea is |
+| 16 Dec | Staff demo fixed for Tue 5 Jan 2027. It needn't be complete or on school systems |
+| 16 Dec | Keep working in bursts across areas |
+| 16 Dec | Everything can go in the public repo, including in-copyright media John supplies. Embargoed papers never |
+| 16 Dec | Old versions are deleted, not archived |
+| 16 Dec | Working name "Cosmos"; "website", not "app"; no "Lightkeeper" in student text |
+| 17 Dec | The 8-strand plan. No limit on builds a day; no scheduled summary |
+| 17 Dec | The full check: a fresh reviewer, about once a day after a busy day, on John's yes |
+| 17 Dec | `HANDOVER.md` is a guide; rule changes go to John first |
+| 17 Dec | Pop-ups have no ×; anything editable looks subtly clickable |
+| 22 Dec | Visuals parked. Images another AI should make go on a list |
+| 22 Dec | Priorities: all quiz questions, all exam questions, new labs, a better hub |
+| 22 Dec | A full check of everything today, later in the day |
+
+**Course, stars and ratings**
+
+| Date | Decision |
+| --- | --- |
+| 7 Dec | Master spec list from Pearson's current specifications, with official and student wording |
+| 14 Dec | Spec points are grouped into stars, the main unit everywhere |
+| 16 Dec | One 5-level confidence scale; red, amber and green bands stay |
+| 16 Dec | Rate by star; level 3 or "Not sure" opens the spec points |
+| 16 Dec | One target grade the student can edit. It never changes real scores, and the site never suggests one |
+| 16 Dec | Physics-only content shows only on 4PH1 |
+| 16 Dec | Stages: Nebula, Protostar, Igniting star, Main-sequence star; Fading for review |
+| 16 Dec | Three tools only. The equation list matches Pearson's exactly. Equations are never recalled |
+| 21 Dec | 17 Physics-only stars (S66–S82) on their own arms |
+
+**Checks, reviews and questions**
+
+| Date | Decision |
+| --- | --- |
+| 16 Dec | Star checks use that star's questions only: about 10 the first time, 4 to 6 for a review; stop early once a pass is impossible |
+| 16 Dec | A pass relights at once, then a next-day check makes it stick; always worded kindly |
+| 16 Dec | Home suggests 2 checks a day (1 in exam weeks); students can always keep going |
+| 16 Dec | Topic review: always available, much harder, can light stars; one own question per spec point plus about twice as many exam marks; no hints; about 40 minutes |
+| 16 Dec | One timer: compulsory in topic reviews, optional elsewhere; about 1 minute a mark; unanswered parts score zero |
+| 16 Dec | Students tick "I get extra time" themselves (25%) |
+| 16 Dec | At least 50 versions per star; not guessable; parts don't answer each other; equations never break across lines |
+| 16 Dec | Spelling: slips allowed, "Did you mean…?" for sound-alikes, never for another physics word |
+| 16 Dec | Radioactivity is the first complete topic |
+
+**Exam practice**
+
+| Date | Decision |
+| --- | --- |
+| 16 Dec | Marking teaches, but guidance is never forced. One switch, "Guided" |
+| 16 Dec | Drawing questions are done on paper, then marked against the points |
+| 16 Dec | Skill-tagging of exam questions belongs to another project |
+| 21 Dec | Calculations: full marks only if exactly right, never on "Show that"; otherwise show the scheme and self-mark, and ask before full marks |
+| 21 Dec | Show how candidates did, in the examiners' words |
+
+**Core skills**
+
+| Date | Decision |
+| --- | --- |
+| 16 Dec | Four skills, with the earlier 15 as topics inside |
+| 16 Dec | Skills brighten the galaxy core from day one |
+| 16 Dec | A starting check that only suggests; tests keep their integrity |
+| 16 Dec | Command words are taught as lessons; hints in Learn only |
+| 16 Dec | Long answers: answer, scheme, mark three examples, rewrite |
+| 16 Dec | GCSE only; prefixes from nano to giga |
+
+**Story, Home, rocket and rewards**
+
+| Date | Decision |
+| --- | --- |
+| 14 Dec | Rewards need evidence; story off shows none but still tracks |
+| 15 Dec | No spoilers; pick passages for how good they are, not how famous |
+| 16 Dec | Opening quote: Sarah Williams, "The Old Astronomer", also the first card |
+| 16 Dec | Real quotes only; John writes any words of his own |
+| 16 Dec | Before launch Home is Earth at night, with a black and white star chart; after launch it's the ship's deck |
+| 16 Dec | Telescope upgrades at 7 stars or 4 parts, 13 or 8, 20 or 12 |
+| 16 Dec | Shutters open after launch when one topic is fully lit and its topic review is passed |
+| 16 Dec | The rocket is based on the real Starship, with nothing added outside |
+| 16 Dec | After launch, drives open short visits and never hold up revision |
+| 16 Dec | A finished arm goes to full brightness; all arms finished sets off the core |
+| 16 Dec | The shelf's 8 books; a book at half an arm |
+| 16 Dec | The 8 plinth artefacts, each when its arm is fully lit |
+| 16 Dec | Mission patches, blueprints and sounds of space are in |
+| 16 Dec | Three running quote sets of about 8: Looking up, Discoverers, Leaving Earth |
+| 21 Dec | In a focused arm's list, the stage sits under the star's name |
+
+## 7. Dropped or replaced: don't bring these back
+
+| Dropped | Replaced by |
+| --- | --- |
+| Three confidence labels (Not yet, Not sure, Got it) | The 5-level scale |
+| Skills build the rocket, restore the observatory, or are needed for launch | Skills brighten the core |
+| Uncrewed telescope mission; the observatory dome; "dome opens at 25%" | The student on board, and the deck window |
+| Constellation lines, star halos, lighthouse beam | Full-brightness arms |
+| "Young star", "Glimmer" and "Bright" as stage names | The four stage names |
+| An easier or harder switch; the site suggesting a grade | One target grade |
+| Lab results colouring the plinth light | Plinth light shows bright stars only |
+| Trunk as a tool chest; key terms and command words as tools | Three tools in one drawer |
+| Free mode as a reward for lab full marks | Still open (Rewards 2) |
+| Meteorites, "firsts" photos, naming stars, map cosmetics | Nothing |
+| Quote sets tied to one topic | Three running sets |
+| Electricity as the first complete topic | Radioactivity, then all eight |
