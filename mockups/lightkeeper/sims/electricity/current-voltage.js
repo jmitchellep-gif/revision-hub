@@ -15,7 +15,7 @@ const ivPts = (k, lo, hi, R = 20) => { const p = [], n = k === 'diode' ? 800 : 1
 /* graph paper that fits a set of readings: whole big squares, and small squares worth 1, 2 or 5 of something */
 const ivPaper = rows => { const v = rows.map(p => p[0]), i = rows.map(p => p[1]), mv = Math.max(...v.map(Math.abs)), mi = Math.max(...i.map(Math.abs), .01), neg = Math.min(...v) < 0;
   const b = [.02, .05, .1, .2, .5].find(b => mi/b <= (neg ? 3 : 6) + 1e-9) || 1, hi = Math.max(1, Math.ceil(mi/b - 1e-9))*b, small = !neg && mv <= 1;
-  return {x:{name:'Voltage', unit:'V', dp:2, lo:neg ? -6 : 0, hi:small ? .8 : 6, big:small ? .2 : neg ? 2 : 1, n:small || neg ? 4 : 5}, y:{name:'Current', unit:'A', dp:2, lo:neg ? -hi : 0, hi, big:b, n:b === .02 || b === .2 ? 4 : 5}}; };
+  return {x:{name:'Voltage', unit:'V', dp:2, lo:neg ? -6 : 0, hi:small ? (mv > .8 ? 1 : .8) : 6, big:small ? .2 : neg ? 2 : 1, n:small || neg ? 4 : 5}, y:{name:'Current', unit:'A', dp:2, lo:neg ? -hi : 0, hi, big:b, n:b === .02 || b === .2 ? 4 : 5}}; };
 const IV_MAX = 13;
 
 LAB.starsOf.iv = {};

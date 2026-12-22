@@ -43,3 +43,10 @@ table.rtab2.srct th,table.rtab2.srct td{padding:2px 3px}
 .pc-note,table.rtab2 th,table.rtab2.nar th,table.rtab2.nar td,.jpair i{font-size:15px !important;letter-spacing:0;text-transform:none}
 .pchart{border-spacing:2px}.pchart th,.pchart td{letter-spacing:-.01em}
 @media (min-width:761px) and (max-height:820px){#lqpop .lb-dg:has(.jwide){display:none}}
+@media (min-width:761px){#lqpop .ddtick:has(>.ddt:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+#lqpop .lb-tag{font-size:max(1rem,16px)}
+.dkbox .dkrow select.sel{padding:0 28px 0 8px;background-position:right 8px center}
+/* a nuclide in a question is the same size as the words round it */
+.learnbar .lb-q span[style],.learnbar .lb-q span[style] span{font-size:inherit !important}.learnbar .lb-q span[style*="flex-direction"]{font-size:.7em !important}
+@media (min-width:761px) and (max-height:820px){#lqpop .dg.jwide{display:none}}
+@media (max-width:760px){.bars{grid-template-columns:minmax(0,1fr) 48px;font-size:1rem}.bars>div{display:none}}

@@ -22,7 +22,9 @@
     const dd = $('#ddov'), q = curQ(); if(isBoard() && dd && !dd.classList.contains('hidden')){ if(q !== grownFor){ grownFor = q; grow = 0; } const more = dd.scrollHeight - dd.clientHeight; if(more > 1 && grow < 900){ grow += more + 4; resize(); } } };
   const fit = () => { if([width(), tall(), crop(tall()), isBoard() ? 0 : strip, bare()].join() !== last) resize(); };
   renderOv = function(){ if(!isPhone()) return ov(); fit(); ov(); if(isBoard()) seg.classList.add('hidden');
-    const s = app.sim, o = s && s.overlay ? s.overlay() : null; if(o && o.boxes) [...$('#ovctl').children].forEach((el, i) => { const b = o.boxes[i]; if(b) el.classList.toggle('onstage', !!b.keep || b.y <= H*.5); }); };
+    const s = app.sim, o = s && s.overlay ? s.overlay() : null; if(o && o.boxes) [...$('#ovctl').children].forEach((el, i) => { const b = o.boxes[i]; if(!b) return; const up = !!b.keep || b.y <= H*.5; el.classList.toggle('onstage', up); /* the picture starts below the strip */ if(up) el.style.top = Math.round(b.y + (isBoard() ? 0 : strip)) + 'px'; }); };
+  /* a board also grows when a card moves on it */
+  const rd = renderDDov; let busy = false; renderDDov = function(){ const r = rd.apply(this, arguments), dd = $('#ddov'); if(!busy && isPhone() && isBoard() && dd && !dd.classList.contains('hidden') && dd.scrollHeight - dd.clientHeight > 1){ busy = true; try{ resize(); } finally { busy = false; } } return r; };
   stagePt = function(e){ const p = pt(e); return isPhone() && !isBoard() ? [p[0], p[1] - strip] : p; };
 
   /* a section whose graphs already fit side by side keeps its own layout */

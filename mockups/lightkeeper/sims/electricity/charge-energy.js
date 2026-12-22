@@ -31,7 +31,7 @@ eSec({
   Q(){ return this.I*(this.view === 'energy' ? this.T : this.t); }, P(){ return this.I*this.V; }, E(){ return this.P()*this.T; },
   tallOn(){ return this.view === "charge" ? 780 : this.view === 'energy' ? 740 : 620; },
   read(){ return [this.t, this.I*this.t]; },
-  paper(R){ const m = Math.max(...R.map(r => r[1]), 1), big = m <= 15 ? 5 : 10; return {title:'CHARGE–TIME GRAPH', x:{name:'Time', unit:'s', dp:0, lo:0, hi:20, big:4, n:4}, y:{name:'Charge', unit:'C', dp:0, lo:0, hi:Math.max(15, Math.ceil(m/big)*big), big, n:5}, colX:'#eef4f6', colY:C.pink || '#cc79a7', line:() => [[0, 0], [20, 20*R[R.length - 1][1]/R[R.length - 1][0]]]}; },
+  paper(R){ const m = Math.max(...R.map(r => r[1]), 1), big = m <= 15 ? 5 : 10; return {title:'CHARGE–TIME GRAPH', x:{name:'Time', unit:'s', dp:0, lo:0, hi:20, big:4, n:4}, y:{name:'Charge', unit:'C', dp:0, lo:0, hi:Math.max(15, Math.ceil(m/big)*big), big, n:5}, colX:'#eef4f6', colY:C.pink || '#cc79a7', line:() => { const r = R.reduce((a, b) => b[0] > a[0] ? b : a); return [[0, 0], [20, r[0] ? 20*r[1]/r[0] : 0]]; }}; },
   overlay(){ const vw = ['vw', .3, eHead('Show', eTiles('view', [['charge', 'Charge'], ['acdc', 'a.c. and d.c.'], ['energy', 'Energy']], this.view, 'one3'))], I = sliderHTML('I', 'Current', .5, 3, .5, this.I, fmt(this.I, 1) + ' A', EC.I);
     return eBoxes(this.view === 'charge' ? [vw, ['set', .4, `<div>${I}${sliderHTML('t', 'Time', 0, 20, 2, this.t, this.t + ' s', C.sky)}</div>`], ['rd', .34, this.readBox()]]
       : this.view === 'acdc' ? [vw, ['set', .7, eHead('Supply', eTiles('ac', [['dc', 'Battery (d.c.)'], ['ac', 'Mains (a.c.)']], this.ac ? 'ac' : 'dc'))]]

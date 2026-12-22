@@ -839,9 +839,13 @@ function numOk(v, target, tol){ if(Math.abs(v - target) <= Math.max(tol + 1e-9, 
   return [2, 3, 4, 5, 6].some(n => Math.abs(v - +target.toPrecision(n)) <= 1e-9*Math.abs(target)); }
 /* v20: a typed answer can have a lower and an upper bound (lo, hi) or a short list of right numbers (any) */
 function ansOk(v, a){ return a.lo != null ? v >= a.lo - 1e-9 && v <= a.hi + 1e-9 : a.any ? a.any.some(x => Math.abs(v - x) < 1e-9) : numOk(v, a.v, a.tol || 0); }
-/* typed numbers: spaces, commas, any minus sign, fractions (10/3) and standard form (5.4 × 10^6, 5.4x10⁶) all count */
-function parseNum(s){ let t = String(s).replace(/[,\s]+/g, '').replace(/[−–]/g, '-').replace(/[⁰¹²³⁴-⁹⁻]+/g, x => '^' + [...x].map(c => c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/[×x*]10\^?(-?\d+)/i, 'e$1');
-  const f = t.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/); if(f) return +f[2] ? f[1]/f[2] : NaN; const m = t.match(/^(\d+(?:\.\d+)?)([+-])$/); if(m) t = m[2] + m[1]; return parseFloat(t); }
+/* typed numbers: thousands commas or spaces, any minus sign, fractions (10/3), standard form (5.4 × 10^6, 5.4x10⁶) and a unit after the number all count.
+   Anything else that is not one number (1,5 or 20+2) gives NaN, so the student is asked again and nothing is marked */
+function parseNum(s){ let t = String(s).trim().replace(/[−–]/g, '-').replace(/[⁰¹²³⁴-⁹⁻]+/g, x => '^' + [...x].map(c => c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/(^|[^\d.,])([1-9]\d{0,2}(?:[,\s]\d{3})+)(?![\d,])/g, (_, a, n) => a + n.replace(/\D/g, ''));
+  if(/\d\s+[\d.]/.test(t)) return NaN; t = t.replace(/\s+/g, '').replace(/[×x*]10\^?(-?\d+)/i, 'e$1');
+  const f = t.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/); if(f) return +f[2] ? f[1]/f[2] : NaN; const m = t.match(/^(\d+(?:\.\d+)?)([+-])$/); if(m) t = m[2] + m[1];
+  const n = t.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)(?:[a-wyzΩμµ°%][^,+=×÷]*)?$/i); return n ? +n[1] : NaN; }
+const numAsk = (...ids) => ids.some(i => { const el = $('#' + i); return !el || !el.value.trim(); }) ? (ids.length > 1 ? 'Fill in every box first.' : 'Type a number first.') : ids.some(i => /\d\s*,\s*\d/.test($('#' + i).value)) ? 'Use a point for decimals, such as 2.5.' : 'Type one number, such as 2.5.';
 function readNum(id){ const el = $('#' + id); return el ? parseNum(el.value) : NaN; }
 function checkAct(a, el){
   const c = CHK[app.sim.id], q = curQ();
@@ -858,7 +862,7 @@ function checkAct(a, el){
   if(a === 'submit'){ if(q.a.test(app.sim, 0, c) === true){ solveQ(); } else { c.first = false; c.fb = q.a.wrong ? q.a.wrong(app.sim) : (q.hint || 'Not yet. Check your answer and try again.'); c.card = 'no'; blip(260,.15,.05,'triangle'); renderCheck(); } return; }
   if((a === 'mc' || a === 'num' || a === 'nums') && q.a.gate && !q.a.gate(app.sim)){ c.hint = (typeof q.a.gateMsg === 'function' ? q.a.gateMsg(app.sim) : q.a.gateMsg) || 'Use the simulation first.'; renderCheck(); return; }
   if(a === 'mc'){ const i = +el.dataset.i; ok = i === q.a.c; if(!ok){ c.wrong.push(i); if(q.a.w && q.a.w[i]) msg = q.a.w[i]; } }
-  if(a === 'num'){ const v = readNum('cbIn'); if(isNaN(v)){ c.hint = 'Type a number first.'; renderCheck(); return; }
+  if(a === 'num'){ const v = readNum('cbIn'); if(isNaN(v)){ c.hint = numAsk('cbIn'); renderCheck(); return; }
     if(q.a.type === 'own'){ const r = q.a.check(v, app.sim); /* v26 (item 361, review R3): a step not done yet is not a wrong answer: a calm "First:" line */ if(r && typeof r === 'object' && r.first){ c.hint = r.first; renderCheck(); return; } ok = r === true; if(typeof r === 'string') msg = r; } else ok = ansOk(v, q.a);
     /* v24 (item 345): feedback for a typed answer that shows a known mistake */
     if(!ok && q.a.wv){ const k = Object.keys(q.a.wv).find(x => Math.abs(+x - v) < 1e-9); if(k != null) msg = q.a.wv[k]; }
@@ -866,7 +870,7 @@ function checkAct(a, el){
     if(ok && q.a.type === 'num' && q.a.v != null && Math.abs(v - q.a.v) > 1e-9 && ((q.a.tol || 0) > .06 || q.a.lo != null)) c.close = v;
     /* v15 (item 156): very close to a calculated answer: say so, give the exact answer, count it as a retry */
     if(!ok && q.a.near && Math.abs(v - q.a.v) <= Math.abs(q.a.v)*.1 + 1e-9){ c.first = false; c.near = v; solveQ(); return; } }
-  if(a === 'nums'){ const vals = q.a.f.map((f,i) => readNum('cbIn'+i)); if(vals.some(isNaN)){ c.hint = 'Fill in every box first.'; renderCheck(); return; } ok = q.a.ratio ? vals[1] > 0 && Math.abs(vals[0]*q.a.f[1].v - vals[1]*q.a.f[0].v) < 1e-9 : q.a.f.every((f,i) => numOk(vals[i], f.v, f.tol||0)); }
+  if(a === 'nums'){ const vals = q.a.f.map((f,i) => readNum('cbIn'+i)); if(vals.some(isNaN)){ c.hint = numAsk(...vals.map((_, i) => 'cbIn' + i)); renderCheck(); return; } ok = q.a.ratio ? vals[1] > 0 && Math.abs(vals[0]*q.a.f[1].v - vals[1]*q.a.f[0].v) < 1e-9 : q.a.f.every((f,i) => numOk(vals[i], f.v, f.tol||0)); }
   c.hint = null; if(ok) solveQ(); else { c.first = false; c.fb = msg; c.card = 'no'; blip(260,.15,.05,'triangle'); renderCheck(); }
 }
 /* ---- working: one step per line, every = in one column. 'a = b = c|next line'; a rearranged formula (a = F ÷ m) first shows the formula as given, then the numbers in it ---- */
@@ -1237,7 +1241,7 @@ function lbClick(e){ const b = e.target.closest('[data-lact]'); if(!b || b.disab
     showNote('', 'Not quite', `${w ? lstr(w, app.sim, L) + '<br>' : ''}${st.hint ? `<b>Hint:</b> ${lstr(st.hint, app.sim, L)}<br>` : ''}<b>Have another go.</b>`, 'no'); renderLearn(); return; }
   if(a === 'pick' && st && L.ph === 'ans'){ L.pick = +b.dataset.i; finishStep(); }
   else if(a === 'pick' && st && L.ph === 'pred'){ L.pick = +b.dataset.i; L.ph = 'do'; blip(700,.06,.04); if(!st.do && !st.test && !st.num) finishStep(); }
-  if(a === 'num' && st && st.num){ const v = parseNum($('#lbIn').value); if(isNaN(v)){ L.msg = 'Type a number first.'; }
+  if(a === 'num' && st && st.num){ const v = parseNum($('#lbIn').value); if(isNaN(v)){ L.msg = numAsk('lbIn'); }
     else { L.lastTyped = v; const r = st.num.check(v, app.sim, L); if(r === true){ L.msg = null; finishStep(); }
       /* v15 (item 156): within 10% of a calculated answer is very close: show the exact answer */
       else if(st.num.near && st.num.v != null && Math.abs(v - st.num.v) <= Math.abs(st.num.v)*.1 + 1e-9){ L.msg = null; L.near = true; L.nearV = v; finishStep(); }

@@ -7,7 +7,7 @@ Marks are the released exam marks tagged to each topic's stars in `data/exam/par
 
 | Order | Lab | Marks | State | Why here |
 |---|---|---|---|---|
-| done | Radioactivity | 407 | Complete, results reach the star pages | |
+| done | Radioactivity | 407 | Complete, results reach the star pages. The website uses John's version 39 (December 2026), with the website's own layout, marking and wording fixes added. His own copy is untouched | |
 | done | Forces | 743 | John's first draft, corrected and linked to its 16 stars and two Astrophysics stars | |
 | 1 | Electricity | 598 | Three sections built: Current and voltage (S15, S16), Series and parallel (S18, S19), Charge and energy (S13, S14, S20) | One circuit model serves seven stars |
 | 2 | Waves | 641 | Not started | Most marks left, but needs several separate models |

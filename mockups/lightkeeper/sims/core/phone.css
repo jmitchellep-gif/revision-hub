@@ -71,3 +71,5 @@ body:has(#ddov:not(.hidden) .ddgo) #checkbar [data-cact="dd"]{display:none}
 }
 @media (min-width:761px){#ddov .ddgo{display:none}}
 @media (max-width:760px){.ddw.m-order{grid-template-columns:minmax(0,1fr)}.m-order .ddpool{min-height:0}}
+/* working lined up on =: words on the left wrap, so every = stays in one column on the screen */
+@media (max-width:760px){.ework,.cc .ework{grid-template-columns:minmax(0,max-content) max-content minmax(0,1fr) !important;white-space:normal;column-gap:6px;font-size:1.13rem !important;line-height:1.4}.ework>span{overflow-wrap:break-word}}

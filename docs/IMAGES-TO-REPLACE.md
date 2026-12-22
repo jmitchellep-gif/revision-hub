@@ -277,3 +277,23 @@ Proposal only (`docs/reward-paths.md`, draft 3). John (22 Dec): photos from his 
 | Rocketry 8: Artemis II, 2026 | Not in the slides | NASA's Artemis II launch or crew photo | To choose |
 | Rocketry slides' flags | Russian flags on the Soviet missions | Don't reuse: the missions were Soviet, not Russian, and flags are graphics | Dropped |
 | Space images 1 to 8 | Not taken from the slides | Blue Marble, Earthrise, Earthset (Artemis II), Pluto's heart (New Horizons), Pillars of Creation (Hubble 1995), Milky Way heart (Roman, Dec 2026), M87* (EHT), Webb's First Deep Field: the agencies' own full-size copies, each with its credit line checked | To download |
+
+## Radioactivity Lab (`mockups/lightkeeper/sims/radioactivity-lab.html`, version 39, 22 Dec 2026)
+
+John's lab numbers its own pictures; the same numbers are used here. These 13 are the ones not drawn yet: the stories show a numbered box in their place. They must match the comic style of the 108 already in the lab. The apparatus, nuclei, graphs and scales are drawn by the lab and stay.
+
+| Number | Story | What it must show |
+|---|---|---|
+| 109 | The poisoned teapot | Hotel bar at night: Litvinenko, two men in shadow, a teapot |
+| 110 | The poisoned teapot | Doctor holds a Geiger counter to an arm: zero |
+| 111 | The poisoned teapot | Inside the body: short alpha tracks among cells |
+| 112 | The poisoned teapot | A scientist at night, a graph with one tiny spike |
+| 113 | The poisoned teapot | Investigators in white suits sweep a hotel room |
+| 114 | The poisoned teapot | Night map of London with a plane |
+| 115 | The poisoned teapot | The 2016 inquiry room: judge from behind, files |
+| 116 | The poisoned teapot | A white china teapot |
+| 117 | Added to the other stories | Children walk to school, the plant on the horizon |
+| 118 | Added to the other stories | A worker’s shoes set off an alarm, Sweden |
+| 119 | Added to the other stories | Lines of buses leave the town |
+| 120 | Added to the other stories | Doctors find her bones are radioactive |
+| 121 | Added to the other stories | Steel helmet: many holes, thin beams meeting |
