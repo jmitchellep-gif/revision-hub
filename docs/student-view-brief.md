@@ -50,7 +50,8 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 ### 3. Star, one step at a time (*ours*)
 
 - Four steps: **Learn, Practise, Check, Exam questions.** The suggested one is open. Any step can be opened in any order.
-- Practise holds Spot the error and the lab.
+- Practise is a few bold tiles, each with a picture, a short name and one line. Spot the error and the lab exist now. Physics puzzles are planned (John said yes): Rank, Sort, Match, Order and Diagram, though the list isn't final. A star shows only the tiles it has, usually two to four, so the design must work with any number.
+- No points, ranks, streaks or leaderboards (*ours*, from the visual guide's "never introduce leaderboards").
 - Past results and the forgetting curve sit behind "Your results".
 - Rating confidence stays at the top: numbers 1 to 5 only, with a key.
 
@@ -147,6 +148,8 @@ After the games, from our review of 51 revision sites. Borrow the idea, not the 
 - `prepwise-physics-signed-in.jpg`: their page for one subject, also from John. The points are ours.
   - **Do:** one "Start here" in the list; activities in a row, each with a picture and a word.
   - **Don't:** progress shown several ways at once; a wall of zeros for a new student; a main card that never names the topic; a menu that covers the content.
+
+- `prepwise-arcade.jpg`: also from John, who called it "a similar concept". Take the bold tiles, each with its own picture and name. Leave the rank, points, streak and leaderboard.
 
 ## What we need from ChatGPT
 
