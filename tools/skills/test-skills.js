@@ -37,7 +37,10 @@ function check(id, it, where) {
 const ranks = [0, 0, 0], spotLines = {};
 for (const id in R) for (let s = 1; s <= 400; s++) {
   const r = rng(s), L = R[id];
-  [].concat(L.recognise(r), L.spot(r), L.doit(r), L.test(r)).forEach((it, i) => check(id, it, id + ' seed ' + s + ' item ' + i));
+  const rec = L.recognise(r), tst = L.test(r);
+  if (new Set(rec.map((it) => it.steps[2][1].split(' = ').pop().split(' ')[0])).size < rec.length) bad.push(id + ' seed ' + s + ' Recognise repeats an answer');
+  if (new Set(tst.map((it) => it.stem + it.answer)).size < tst.length) bad.push(id + ' seed ' + s + ' Test repeats a question');
+  [].concat(rec, L.spot(r), L.doit(r), tst).forEach((it, i) => check(id, it, id + ' seed ' + s + ' item ' + i));
 }
 if ([1, 2, 3, 4].some((k) => !spotLines[k])) bad.push('Spot the error: the first error is never in some line ' + JSON.stringify(spotLines));
 const rt = ranks[0] + ranks[1] + ranks[2];

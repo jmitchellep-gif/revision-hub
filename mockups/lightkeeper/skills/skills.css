@@ -85,6 +85,7 @@ ol.lines{list-style:none;margin:0;padding:0;display:grid;row-gap:6px}
 .work.al{grid-template-columns:28px 10em 26px max-content;gap:4px 0;padding:0 13px}
 .work.al .wlhs{grid-column:2}.work.al .weq{grid-column:3;text-align:center}.work.al .wr{grid-column:4}
 .work .wr{color:var(--ink)}
+.work .wf{white-space:normal;min-width:0}   /* a formula in words may wrap on a narrow screen */
 /* results */
 .result h2{display:flex;align-items:center;gap:10px;margin:0;font:800 26px var(--font-head)}
 .result .small{margin:6px 0 0}
@@ -103,7 +104,7 @@ details.ritem[open] summary .rq{white-space:normal}
 .tbox .stats{max-width:420px}
 .btn svg{width:20px;height:20px}
 @media (max-width:760px){
-.work{grid-template-columns:minmax(max-content,1fr) max-content max-content;font-size:18px}
+.work{grid-template-columns:max-content max-content minmax(0,1fr);font-size:18px}
 
   .headrow .seg{align-self:flex-start}
   .copts{grid-template-columns:minmax(0,1fr)}
@@ -116,6 +117,8 @@ details.ritem[open] summary .rq{white-space:normal}
   details.ritem summary{grid-template-columns:24px 22px minmax(0,1fr) 24px}
   details.ritem .more{grid-column:4;grid-row:1}
   details.ritem .ry{grid-column:3;flex-wrap:wrap}
-  details.ritem .rb{padding-left:14px}
+  details.ritem .rb{padding:4px 6px 16px}
+  .work.al .eq{white-space:normal}
+  .work .wfl{padding-top:6px}
   .rule{font-size:21px}
 }

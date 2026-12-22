@@ -34,7 +34,8 @@
   }
 
   /* ---- fresh numbers each time ---- */
-  function rng() { let s = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function newSeed() { return (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0; }
+  function rng(seed) { let s = (seed == null ? newSeed() : seed) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
   /* ---- marking ---- */
   /* An answer is a number, with or without its unit after it. The unit is printed beside the box, so a bare number is
@@ -44,8 +45,8 @@
     s = String(s || '').trim().replace(/−/g, '-');
     s = s.replace(/^(-?\d{1,3})((?:[ ,]\d{3})+)(?!\d)/, (all, a, b) => a + b.replace(/[ ,]/g, ''));   // 4,400 and 4 400 are thousands
     const m = /^(-?(?:\d+\.?\d*|\.\d+))\s*(.*)$/.exec(s); if (!m) return null;
-    const typed = m[2].replace(/\s+/g, ''), low = x => x.toLowerCase(), same = (UNIT_SAME[unit] || [unit]).map(low);
-    return { v: Number(m[1]), typed, unitOk: !typed || same.indexOf(low(typed)) >= 0 };
+    const typed = m[2].replace(/[.,;:!?]+$/, '').trim(), bare = typed.replace(/\s+/g, ''), low = x => x.toLowerCase(), same = (UNIT_SAME[unit] || [unit]).map(low);
+    return { v: Number(m[1]), typed, unitOk: !bare || same.indexOf(low(bare)) >= 0 };
   }
   function right(it, a) {
     if (it.type === 'num') { const r = readAns(a, it.unit); return !!r && r.unitOk && Math.abs(r.v - it.answer) <= 1e-9 * Math.max(1, Math.abs(it.answer)); }   // every key is an exact count of squares
@@ -64,11 +65,18 @@
     back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6L8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
-  /* Working set out one step per line, every = in one column: "a = b = c" becomes "a = b" then "  = c". */
+  /* Working set out one step per line, every = in one column: "a = b = c" becomes "a = b" then "  = c".
+     A formula in words comes first. On a phone it is too long for the column, so it gets a full line of its own
+     above the numbers ("one small square = one big square ÷ small squares"), and the numbers keep the = column. */
   function work(lines, al) {
-    return '<div class="work' + (al ? ' al' : '') + '">' + lines.map(l => Array.isArray(l)
-      ? String(l[1]).split(' = ').map((part, i) => '<div class="wl"><span class="wlhs">' + (i ? '' : esc(l[0])) + '</span><span class="weq">=</span><span class="wr eq">' + esc(part) + '</span></div>').join('')
-      : '<div class="wl"><span class="wr wtxt">' + esc(l) + '</span></div>').join('') + '</div>';
+    const narrow = window.COSMOS_GRAPH && window.COSMOS_GRAPH.narrow(), isF = p => /[a-z]{3,}/.test(p);
+    const row = (lhs, part) => '<div class="wl"><span class="wlhs">' + esc(lhs) + '</span><span class="weq">=</span><span class="wr ' + (isF(part) ? 'wf' : 'eq') + '">' + esc(part) + '</span></div>';
+    return '<div class="work' + (al ? ' al' : '') + '">' + lines.map(l => {
+      if (!Array.isArray(l)) return '<div class="wl"><span class="wr wtxt">' + esc(l) + '</span></div>';
+      let parts = String(l[1]).split(' = '), pre = '';
+      if (narrow && parts.length > 1 && isF(parts[0])) { pre = '<div class="wl"><span class="wr wtxt wfl">' + esc(l[0] + ' = ' + parts[0]) + '</span></div>'; parts = parts.slice(1); }
+      return pre + parts.map((part, i) => row(i ? '' : l[0], part)).join('');
+    }).join('') + '</div>';
   }
   function figure(it) { return it.fig ? '<div class="figw">' + it.fig + '</div>' : ''; }
 
@@ -131,13 +139,13 @@
       const vb = svg.viewBox.baseVal, k = w / vb.width, top = svg.getBoundingClientRect().top;
       const nums = [...svg.querySelectorAll('.g-num')].filter(n => n.getAttribute('text-anchor') === 'middle');
       const below = Math.max(...nums.map(n => vb.y + (n.getBoundingClientRect().bottom - top) / k));
-      t.setAttribute('y', (below + 6).toFixed(1));
+      t.setAttribute('y', (below + 6 / k).toFixed(1));   // 6 px on screen, however much the figure shrank
       // a y-axis title goes just left of its numbers
       const yt = svg.querySelector('.g-title[transform]'), left = svg.getBoundingClientRect().left;
       if (yt) {
         const yn = [...svg.querySelectorAll('.g-num[text-anchor="end"]')];
         const nl = Math.min(...yn.map(n => vb.x + (n.getBoundingClientRect().left - left) / k));
-        const tw = yt.getBoundingClientRect().width / k, x = (nl - 8 - tw / 2).toFixed(1), y = yt.getAttribute('y');
+        const tw = yt.getBoundingClientRect().width / k, x = (nl - 8 / k - tw / 2).toFixed(1), y = yt.getAttribute('y');
         yt.setAttribute('x', x); yt.setAttribute('transform', 'rotate(-90 ' + x + ' ' + y + ')');
       }
       // grow the drawing area to take in any text that would be cut off at its edges
@@ -283,15 +291,20 @@
       }
       render();
     } else if (act === 'again') startStep(4);
-    else if (act === 'start') { S.items = S.rung.test(rng()); S.ans = {}; S.done = {}; S.i = 0; render(); }
+    else if (act === 'start') {
+      // the Test in progress is kept, so leaving part-way and coming back today carries on with the same questions
+      const seed = newSeed(); S.items = S.rung.test(rng(seed)); S.ans = {}; S.done = {}; S.i = 0;
+      setProg(S.rung.id, p => { p.open = { d: today(), seed, ans: {}, i: 0 }; return p; }); render();
+    }
     else if (act === 'tnext') {
       if (S.items[S.i].type === 'num') grab();
       if (S.items[S.i].type === 'num' ? !readAns(S.ans[S.i], S.items[S.i].unit) : !S.ans[S.i]) return;
       S.done[S.i] = true; S.i++;
+      setProg(S.rung.id, p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; });
       if (S.i >= S.items.length) {
         const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
         record(S.rung, 'Skill test', got, S.items.length);
-        setProg(S.rung.id, p => { p.tests = (p.tests || []).concat([{ d: today(), got, of: S.items.length }]); if (got >= PASS_TEST && !p.pass) { p.pass = today(); p.via = 'test'; } return p; });
+        setProg(S.rung.id, p => { delete p.open; p.tests = (p.tests || []).concat([{ d: today(), got, of: S.items.length }]); if (got >= PASS_TEST && !p.pass) { p.pass = today(); p.via = 'test'; } return p; });
         nav(S.rung.id);
       }
       render(); window.scrollTo(0, 0);
@@ -312,7 +325,10 @@
   function route() {
     const h = decodeURIComponent(location.hash.slice(1)) || '8.3', m = /^(\d+\.\d+)(\/test)?$/.exec(h);
     const id = m && RUNGS[m[1]] ? m[1] : '8.3', mode = m && m[2] ? 'test' : 'learn';
-    if (!S || S.rung.id !== id || S.mode !== mode) { S = { rung: RUNGS[id], mode, step: 0, reached: 0, items: null, i: 0, ans: {}, done: {} }; if (mode === 'learn') S.reached = prog(id).pass ? 4 : 0; }
+    if (!S || S.rung.id !== id || S.mode !== mode) { S = { rung: RUNGS[id], mode, step: 0, reached: 0, items: null, i: 0, ans: {}, done: {} }; if (mode === 'learn') S.reached = prog(id).pass ? 4 : 0;
+      const o = prog(id).open;   // a Test left part-way today carries on where it stopped
+      if (mode === 'test' && o && o.d === today()) { S.items = RUNGS[id].test(rng(o.seed)); S.ans = o.ans || {}; S.i = o.i || 0; for (let j = 0; j < S.i; j++) S.done[j] = true; }
+    }
     nav(id); render(); window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
