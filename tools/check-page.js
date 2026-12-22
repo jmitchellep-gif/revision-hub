@@ -20,10 +20,30 @@
 //   title    (also) an axis title within 16 px of its numbers, x and y
 //   page     the address that opened is the one asked for (a redirect fails)
 //   figure   a lone graph (svg.gfig) uses at least 45% of its panel on laptops and 85% on phones
+//   fit      (also) on a laptop a question page needs no scrolling: question, figure, answer, feedback and button all in the first screen
 // Pages mark their own parts with these classes, or with data-check attributes, so the check knows what to measure.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const SIZES = [[1470, 956], [1280, 700], [1180, 700], [390, 844]];
+// laptop heights are what a real browser leaves once its own bars and the Dock are taken off (correction P15)
+const SIZES = [[1470, 720], [1280, 700], [1180, 640], [390, 844]];
+
+/* A question page must work without scrolling on a laptop (correction P15): with the page at the top, the question,
+   its figure, the answer (box or choices), any feedback and the main button all end inside the screen. */
+function noScroll() {
+  if (innerWidth <= 760) return [];
+  const qs = [...document.querySelectorAll('[data-check=question]')].filter(e => e.getBoundingClientRect().height > 0);
+  if (qs.length !== 1) return [];
+  scrollTo(0, 0);
+  const box = qs[0].closest('.qitem, section, main') || document.body, bad = [];
+  const parts = [['question', qs[0]], ['figure', box.querySelector('svg.gfig, .qfig')], ['answer', box.querySelector('input, .copts')],
+    ['feedback', [...box.querySelectorAll('.fb, .say')].pop()], ['button', [...document.querySelectorAll('#main .after .btn, main .after .btn')].pop()]];
+  for (const [name, el] of parts) {
+    if (!el) continue;
+    const r = el.getBoundingClientRect();
+    if (r.height && r.bottom > innerHeight + 1) bad.push('fit: needs scrolling: the ' + name + ' ends at ' + Math.round(r.bottom) + 'px on a ' + innerHeight + 'px screen');
+  }
+  return bad;
+}
 
 async function audit() {
   const bad = [], notes = [], main = document.querySelector('#main, main') || document.body;
@@ -64,7 +84,7 @@ async function audit() {
   }
   // svg figures
   for (const svg of main.querySelectorAll('svg')) {
-    if (!svg.viewBox || !svg.viewBox.baseVal || !svg.viewBox.baseVal.width || !svg.querySelector('text')) continue;
+    if (!svg.viewBox || !svg.viewBox.baseVal || !svg.viewBox.baseVal.width || !svg.querySelector('text, line.g-s, line.sc-t')) continue;   // a figure with no words (an oscilloscope) still has squares to count
     if (!vis(svg)) continue;
     const sr = svg.getBoundingClientRect(), scale = sr.width / svg.viewBox.baseVal.width;
     const texts = [...svg.querySelectorAll('text')].filter(t => getComputedStyle(t).display !== 'none');
@@ -168,6 +188,8 @@ async function checkPage(url, opts = {}) {
     p.on('pageerror', e => found.push(w + ' console: ' + e.message));
     const shot = async name => {
       await p.waitForTimeout(150);
+      (await p.evaluate(noScroll)).forEach(x => found.push(w + ' ' + name + ': ' + x));
+      await p.screenshot({ path: path.join(out, w + '-' + name + '-screen.png') });   // what a student sees first, no scrolling
       await p.screenshot({ path: path.join(out, w + '-' + name + '.png'), fullPage: true });
       const res = await p.evaluate(audit);
       res.bad.forEach(x => found.push(w + ' ' + name + ': ' + x));
@@ -192,7 +214,7 @@ if (require.main === module) (async () => {
   if (a[0] === '--self-test') {
     const page = 'file://' + path.join(__dirname, 'check-page-selftest.html');
     const found = await checkPage(page, { sizes: [[1180, 700]], out: '/tmp/check-page-selftest' });
-    const kinds = ['size:', 'marker:', 'title:', 'equals:', 'fit: page scrolls', 'fit: clipped', 'fit: text', 'figure: graph is', 'figure: small squares', 'cut off at the edge', 'label wraps', 'below its numbers'];
+    const kinds = ['size:', 'marker:', 'title:', 'equals:', 'fit: page scrolls', 'fit: clipped', 'fit: text', 'figure: graph is', 'figure: small squares', 'cut off at the edge', 'label wraps', 'below its numbers', 'needs scrolling'];
     const missed = kinds.filter(k => !found.some(f => f.includes(k)));
     if (found.some(f => /Back of a flip card|Hidden hover name|Hidden text drawn/.test(f))) missed.push('(false alarm on something that cannot be seen)');
     found.forEach(f => console.log('  caught  ' + f));
