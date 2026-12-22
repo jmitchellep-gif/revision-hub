@@ -179,7 +179,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 /* links are relative to this script's folder, so pages in subfolders (topic/...) still work */
 const HERE=(SRC||location.pathname).replace(/[^/]*$/,"");
 const firstOpen=()=>{if(!S)return 1;const p=pick(x=>x.st<2);return p?p[0]:7};
-const unfinished=()=>{if(!S)return 7;for(const t of PRI){if(S.stars[t-1].split("").some(c=>c!=="3"&&c!=="F"))return t}return 3};
+const unfinished=()=>{if(!S)return 7;for(const t of PRI){if(S.stars[t-1].split("").some(c=>c<"2"))return t}return 3};
 /* before launch the galaxy is the star chart; after launch, the colour map */
 const mapURL=(extra,t)=>`${S&&API.launched?"map":"chart"}.html?${extra}#topic-${t}`;
 /* the next made-up student, a few weeks further on (same page) */

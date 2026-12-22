@@ -230,6 +230,8 @@ document.addEventListener("click",e=>{const d=e.target.closest("[data-door]");if
  const it=e.target.closest("[data-item]");if(it)HK.uc(it.dataset.item.replace(/^./,c=>c.toUpperCase()))});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW)show(null)});
 HK.openTopic=t=>show("galaxy",t);HK.on(render);addEventListener("resize",render);
+/* the book reader links back here with #collection */
+if(location.hash==="#collection")setTimeout(()=>{history.replaceState(null,"",location.pathname+location.search);show("shelf")},0);
 }
 </script>
 <script>

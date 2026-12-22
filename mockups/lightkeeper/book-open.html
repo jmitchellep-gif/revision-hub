@@ -131,9 +131,10 @@ function show(){const bk=LIST[cur],[l,r]=slots(sp,bk),B=document.getElementById(
  const g=geom();return Promise.all([paint(document.getElementById("cl2"),"L",l,hl,g),paint(document.getElementById("cr"),"R",r,hr,g)])}
 function turn(d){const k=sp+d;if(k<0||k>=N)return;const cs=document.querySelectorAll(".ob-cv");cs.forEach(c=>c.style.opacity=0);
  setTimeout(()=>{sp=k;show().then(()=>cs.forEach(c=>c.style.opacity=1));ctrl()},180)}
+const BACK=window.LK_STUDENT&&LK_STUDENT.id?'<a class="btn" href="home-7.html#collection">Back to Collection</a><a class="btn" href="home-7.html">Home</a>':"";
 function ctrl(){const bk=LIST[cur],C=document.getElementById("ctrl");
- if(!open){C.innerHTML='<button class="main" id="op">Open the book</button>';document.getElementById("op").onclick=()=>setOpen(true);return}
- C.innerHTML='<button id="cl">Close the book</button><span class="nav"><button class="quiet" id="pv" '+(sp?'':'disabled')+' aria-label="Previous pages">←</button><span class="pg">Page '+(sp+1)+' of '+N+'</span><button class="quiet" id="nx" '+(sp<N-1?'':'disabled')+' aria-label="Next pages">→</button></span><button class="quiet" id="rd">'+(bk.url?"Read it free":"Borrow it")+'</button>';
+ if(!open){C.innerHTML=BACK+'<button class="main" id="op">Open the book</button>';document.getElementById("op").onclick=()=>setOpen(true);return}
+ C.innerHTML=BACK+'<button id="cl">Close the book</button><span class="nav"><button class="quiet" id="pv" '+(sp?'':'disabled')+' aria-label="Previous pages">←</button><span class="pg">Page '+(sp+1)+' of '+N+'</span><button class="quiet" id="nx" '+(sp<N-1?'':'disabled')+' aria-label="Next pages">→</button></span><button class="quiet" id="rd">'+(bk.url?"Read it free":"Borrow it")+'</button>';
  document.getElementById("cl").onclick=()=>setOpen(false);document.getElementById("pv").onclick=()=>turn(-1);document.getElementById("nx").onclick=()=>turn(1);
  document.getElementById("rd").onclick=()=>{if(bk.url)window.open(bk.url,"_blank","noopener")}}
 function setOpen(o){open=o;if(!o){sp=0;show()}document.getElementById("book").classList.toggle("ob-open",o);ctrl()}
