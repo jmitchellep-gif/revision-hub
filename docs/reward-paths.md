@@ -83,11 +83,15 @@ The most famous space photos mixed with the newest (John, 22 Dec), none repeated
 | 2 | A star kept lit through its 1-week review | Earthrise: Earth from the Moon (Apollo 8, 1968) | NASA |
 | 3 | A star kept lit through its 1-month review | Earthset: Earth setting behind the Moon, taken by Christina Koch (Artemis II, 6 Apr 2026) | NASA (licence to confirm on NASA's image library) |
 | 4 | The shutters open | Pale Blue Dot: Earth from 6 billion km (Voyager 1, 1990) | NASA |
-| 5 | A star kept lit through its 3-month review | Pillars of Creation (Hubble, 1995) | NASA/ESA |
+| 5 | 10 stars kept lit through their 1-month review | Pillars of Creation (Hubble, 1995) | NASA/ESA |
 | 6 | 25 fading stars brought back | The heart of the Milky Way: 300 million stars in one mosaic (Roman Space Telescope, released 7 Dec 2026, [NASA](https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/)) | NASA, STScI, Caltech/IPAC |
-| 7 | An arm still fully lit a month after its book | M87*, the first photo of a black hole (Event Horizon Telescope, 2019) | EHT, CC BY 4.0 (to check) |
+| 7 | 50 fading stars brought back | M87*, the first photo of a black hole (Event Horizon Telescope, 2019) | EHT, CC BY 4.0 (to check) |
 | 8 | Every star lit on the same day | Webb's First Deep Field (2022) | NASA/ESA/CSA, CC BY 4.0 |
 
+- **Timing check (22 Dec).** The real exams are Paper 1P on Tue 25 May 2027 and Paper 2P (4PH1 only) on Fri 18 June 2027 ([Pearson timetable, summer 2027 final](https://qualifications.pearson.com/content/dam/pdf/Support/Examination-timetables-for-Edexcel-International-GCSE/int-gcse-summer-2027-final.pdf)). With John's gaps, a star's reviews come 11 days (1 week), 41 days (1 month) and 131 days (3 months) after its first pass.
+  - A student who starts in mid-February could pass the 1-month review by late March, so card 3 is fine.
+  - The 3-month review would land after both papers, even for a mid-January start. The exam rule pulls late reviews forward to 21 days before the exam, so it would no longer be a 3-month review. Replaced by "10 stars kept lit through their 1-month review", which is reachable for stars first passed by mid-April.
+  - "An arm still fully lit a month after its book" was replaced too. Fading stars still count as lit, so it only measured time, not memory. The new card is "50 fading stars brought back".
 - The Pale Blue Dot is already the photo in the story's shutters moment, so this reward is that same photo, kept in the collection.
 - The Artemis II rocketry card uses a launch or crew photo, so it doesn't repeat Earthset.
 - Spares: the Hubble Deep Field (1995), Pluto's heart (New Horizons, 2015), and Rubin Observatory's first look at the Trifid and Lagoon nebulae (2025).
@@ -108,6 +112,5 @@ All 40 rewards live in one collection that students can open at any time and loo
 
 - Which milestone unlocks which card.
 - "A quarter" and "half" of stars at main sequence.
-- 25 stars brought back.
-- The one-month arm check.
+- 25 and 50 stars brought back, and 10 stars through the 1-month review.
 - The choice of 8 events and 8 quotes.
