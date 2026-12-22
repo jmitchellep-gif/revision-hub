@@ -149,7 +149,7 @@ let LAST="",SCROLL=true,FOCUS=false;
 const ALIAS={codex:"observatory",tech:"observatory",replay:"observatory",home:"bridge"};
 function route(){const h=(location.hash||"#bridge").slice(1),m=h.match(/^([a-z]+)(?:-(.+))?$/)||["","bridge"];let v=ALIAS[m[1]]||m[1],arg=m[2];
  if(v==="chart"&&arg==="list")CHART="list";if(!V[v])v="bridge";if(!GAME&&v==="observatory"){location.replace("#bridge");return}
- if(v==="star"&&/^S5[1-9]$/.test(arg||"")){location.replace("topic/radioactivity.html#"+arg);return}
+ if(v==="star"&&window.LK_TOPIC_PAGE&&LK_TOPIC_PAGE(arg||"")){location.replace(LK_TOPIC_PAGE(arg));return}
  if(v==="star"&&!st(arg))arg=S[0].id;if(v==="quest"&&LAST!=="quest")Q={step:-1,ans:[],picked:null,ids:null};
  $("#view").innerHTML=V[v](arg);LAST=v;
  chrome({realm:"chart",star:"chart",quiz:"chart",quest:"bridge",paper:"missions",drill:"skills",lab:"sims"}[v]||v);bind();

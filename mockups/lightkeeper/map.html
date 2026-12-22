@@ -36,7 +36,7 @@ let GAME=true;try{GAME=localStorage.getItem("lk-game")!=="off"}catch(e){}
 const LOOK=((location.search.match(/[?&]look=(\w+)/)||[])[1])||"twinkle";
 const STN=GAME?["Nebula","Protostar","Igniting star","Main-sequence star"]:["Not started","Started","Secure","Exam-ready"];
 /* set the dashboard's hash from inside its own realm: the artifact viewer blocks a child frame from navigating its parent */
-const nav=h=>{const rs=String(h).match(/^#star-(S5[1-9])$/);if(rs){const u=new URL("topic/radioactivity.html#"+rs[1],location.href).href;try{top.location.href=u}catch(e){location.href=u}return}try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
+const nav=h=>{const rs=String(h).match(/^#star-(S\d+)$/),tp=rs&&LK_TOPIC_PAGE(rs[1]);if(tp){const u=new URL(tp,location.href).href;try{top.location.href=u}catch(e){location.href=u}return}try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
 
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),tip=document.getElementById("tip");
 /* core skills level 0..1 (sum of the 4 skills' Mk, out of 12); no demo student = the sample student's Mk I, I, 0, I */

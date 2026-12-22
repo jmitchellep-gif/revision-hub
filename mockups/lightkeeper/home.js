@@ -134,11 +134,11 @@ document.addEventListener("click",e=>{const sw=e.target.closest(".hk-story");if(
  if(k==="start")finish();else if(k==="or")pick(+a.dataset.i);else if(k==="tools")(window.LKT?window.LKT.open():tools());else if(k==="tclose")dr&&dr.classList.remove("open");
  else if(k==="tcalc"||k==="tunits")toast("In the real hub this is the same tool chest as the dashboard.");
  else if(k==="need"){const r=+a.dataset.or+1,i=Q.findIndex(q=>STEPS[q].rule===r);if(i>=0)pick(i)}
- else if(k==="go")go(a.dataset.d);else if(k==="star"&&/^S5[1-9]$/.test(a.dataset.s))location.href="topic/radioactivity.html#"+a.dataset.s;else if(k==="star")uc((S.find(s=>s.id===a.dataset.s)||{}).n||W("star"));
+ else if(k==="go")go(a.dataset.d);else if(k==="star"&&LK_TOPIC_PAGE(a.dataset.s))location.href=LK_TOPIC_PAGE(a.dataset.s);else if(k==="star")uc((S.find(s=>s.id===a.dataset.s)||{}).n||W("star"));
  else if(k==="topic"){if(HK.openTopic)HK.openTopic(+a.dataset.t);else uc(TOPICS[+a.dataset.t-1].n)}
  else if(k==="more")uc(a.dataset.uc||"This area")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("#hkDrawer");d&&d.classList.remove("open");const u=$("#hkUC");u&&u.classList.remove("open")}});
-addEventListener("message",e=>{if(e.data&&e.data.lkNav){const m=String(e.data.lkNav).match(/star-(S\d+)/);if(m&&/^S5[1-9]$/.test(m[1])){location.href="topic/radioactivity.html#"+m[1];return}const tp=String(e.data.lkNav).match(/topic-(\d)/);uc(m?((S.find(s=>s.id===m[1])||{}).n||W("star")):tp&&TOPICS[+tp[1]-1]?TOPICS[+tp[1]-1].n:"This area")}});
+addEventListener("message",e=>{if(e.data&&e.data.lkNav){const m=String(e.data.lkNav).match(/star-(S\d+)/);if(m&&LK_TOPIC_PAGE(m[1])){location.href=LK_TOPIC_PAGE(m[1]);return}const tp=String(e.data.lkNav).match(/topic-(\d)/);uc(m?((S.find(s=>s.id===m[1])||{}).n||W("star")):tp&&TOPICS[+tp[1]-1]?TOPICS[+tp[1]-1].n:"This area")}});
 document.body.classList.toggle("plain",!STORY);
 
 /* ---- small shared renderers ---- */
