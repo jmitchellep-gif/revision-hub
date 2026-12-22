@@ -419,3 +419,19 @@ input,select,textarea,button{font:inherit}
  .qsplit{grid-template-columns:minmax(0,1.25fr) minmax(290px,1fr)}
  .qsplit .qtab:has(td:nth-child(6)){font-size:13px}
 }
+/* the tick or cross on a checked option sits in space kept for it, so the text never re-wraps */
+.opt{position:relative;padding-right:44px}
+.opt svg{position:absolute;right:14px;top:50%;margin-top:-11px}
+.opt b svg{position:static;margin:0}
+.marking .mfoot{padding:0}
+.mfoot.asking .score{display:none}
+@media (min-width:1000px){
+ .aside .marking .mfoot{padding:12px 22px 16px}
+ .aside .mhead{flex-wrap:wrap;row-gap:8px}
+}
+@media (min-width:1300px){ .qsplit .qtab:has(td:nth-child(6)){font-size:inherit} }
+.opt{padding-right:36px} .opt svg{right:10px}
+@media (min-width:1000px){
+ .qsplit{grid-template-columns:minmax(0,1.2fr) minmax(310px,1fr)}
+ .aside .mhead h2{flex:1 1 200px}
+}

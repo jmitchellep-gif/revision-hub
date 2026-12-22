@@ -250,7 +250,7 @@ function markingHTML(p, st, after){
   }).join("") + '</ol>';
   if (g && (p.accepted.length || p.rejected.length)) h += '<div class="acc">' + (p.accepted.length ? '<p><b>Also accepted:</b> ' + p.accepted.map(rich).join("; ") + '</p>' : '') + (p.rejected.length ? '<p><b>Not accepted:</b> ' + p.rejected.map(rich).join("; ") + '</p>' : '') + '</div>';
   if (g && p.er.errors.length) h += '<div class="didyou"><div class="k">Did you…?</div><ul>' + p.er.errors.map(function(e){ return '<li>' + rich(e) + '</li>'; }).join("") + '</ul><p class="small">Common slips from the examiners\' report.</p></div>';
-  h += '<div class="mfoot"><span class="score"><b>' + got + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + (p.ms.filter(function(m, i){ return isPoint(p, i); }).reduce(function(t, m){ return t + weight(m); }, 0) > p.marks ? ' (up to ' + p.marks + ')' : '') + '</span>' +
+  h += '<div class="mfoot' + (st.sure && !st.done ? ' asking' : '') + '"><span class="score"><b>' + got + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + (p.ms.filter(function(m, i){ return isPoint(p, i); }).reduce(function(t, m){ return t + weight(m); }, 0) > p.marks ? ' (up to ' + p.marks + ')' : '') + '</span>' +
     (st.done ? (after || '') : st.sure ? '' : '<button class="btn done" data-done>Done</button>') +
     // Full marks claimed on a calculation whose final answer didn't match: ask once (John, 21 Dec), inside the pinned bar so it's in view
     (st.sure && !st.done ? '<div class="sure"><p>Give yourself full marks anyway?</p>' +
@@ -305,7 +305,7 @@ function renderPart(s, pid){
   }
   h += '<div class="qsplit' + (left ? '' : ' solo') + '">' + (left ? '<section class="box qbox qside">' + left + '</section>' : '') + '<div class="aside">' + right + '</div></div>';
   // keep each column where the student had scrolled it (ticking and Done re-draw the page), so Next question lands where Done was
-  var stage = st.committed ? ":mark" : "";
+  var stage = st.committed ? (fin ? ":fin" : ":mark") : "";
   var kept = PART_KEY === pid + stage, keep = kept ? [".qside", ".aside"].map(function(k){ var e = $(k); return e ? e.scrollTop : 0; }) : [0, 0];
   PART_KEY = pid + stage;
   $("#main").innerHTML = h;
@@ -318,6 +318,8 @@ function renderPart(s, pid){
   // a question still cut short: the answer box gives up its extra height for long answers first
   aq = $(".fitbox>.qtext"); var lt = $(".fitbox>textarea[data-long]");
   if (aq && lt && aq.scrollHeight > aq.clientHeight + 2) lt.removeAttribute("data-long");
+  if (st.sure && window.innerWidth < 1000){ var su = $(".mfoot .sure"); if (su) su.scrollIntoView({block: "center"}); }
+  requestAnimationFrame(function(){ fitSplit(); moreCue(); }); if (document.fonts) document.fonts.ready.then(function(){ fitSplit(); moreCue(); });
   moreCue(); document.querySelectorAll(".qside img,.fitbox img").forEach(function(im){ if (!im.complete) im.addEventListener("load", moreCue); });
   var ta = $("[data-ans]"); if (ta) ta.addEventListener("input", function(){ st.ans = ta.value; });
   var fi = $("[data-fin]"); if (fi) fi.addEventListener("input", function(){ st.fin = fi.value; });
