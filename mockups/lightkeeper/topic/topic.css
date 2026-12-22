@@ -466,3 +466,6 @@ input,select,textarea,button{font:inherit}
 .pickfigs.n4{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
 .pickfigs.n4 .qfig{margin:0}
 .pickfigs.n4 .qfig img{width:100% !important;max-width:calc(100% - 16px)}
+
+/* a word equation on its own line keeps to one line on a phone */
+@media (max-width:480px){.eq.weq{font-size:min(1em,4vw)}}

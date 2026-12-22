@@ -44,6 +44,8 @@ function rich(t){
   var NUC = "\\[\\[[^\\]]+\\]\\]", TERM = "(?:\\d+ )?(?:" + NUC + "|\\?)";
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  // a word or symbol equation standing as a line on its own stays on one line
+  if (t.length <= 60 && /^[A-Za-zΔ][^=.?<]{0,40} = [^=.?<]*[×÷\/][^=.?<]*$/.test(t)) t = '<span class="eq weq">' + t + '</span>';
   // a number never parts from its unit at a line end; "m / s" printed as "m/s"
   t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) ?x ?(?=\d)/g, "$1 × ").replace(/\b(mm|cm|km|m|s)([23])\b/g, "$1<sup>$2</sup>").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\S) ([×÷]) (?=\S)/g, "$1&nbsp;$2&nbsp;").replace(/([\d)²³⁰-⁹]) \/ (?=\S)/g, "$1&nbsp;/&nbsp;").replace(/(\d) (?=\d{3}\b)/g, "$1&nbsp;").replace(/(\S) (?=\([a-zA-Zµ]{1,3}\))/g, "$1&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
   return t.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
@@ -127,7 +129,7 @@ function kwFor(p, i){ return p.kw ? (p.kw[i] || []) : []; }
 // an equation form ("V = IR", "R = V / I", "power = current × voltage") counts only when the answer has that same
 // equation: the same quantities joined by the same operation, either way round (V = RI, IR = V). Other forms count
 // when all their words are in the answer. Hints only: they never award a mark.
-function eqNorm(t){ return " " + delatex(String(t || "")).replace(/[\u0001-\u0004]/g, "").toLowerCase().replace(/potential difference|p\.d\./g, "voltage").replace(/\s+(times|multiplied by)\s+/g, " × ").replace(/\s+divided by\s+/g, " / ")
+function eqNorm(t){ return " " + delatex(String(t || "")).replace(/[\u0001-\u0004]/g, "").toLowerCase().replace(/potential difference|p\.d\./g, "voltage").replace(/\b(energy|charge) (transferred|flow(ed)?|moved)\b/g, "$1").replace(/\belectrical power\b/g, "power").replace(/\s+(times|multiplied by)\s+/g, " × ").replace(/\s+divided by\s+/g, " / ")
     .replace(/\b([a-z])\s*[x.]\s*([a-z])\b/g, "$1×$2").replace(/\b([a-z]) (?=[a-z]\b)/g, "$1×").replace(/\s+[x×*·]\s+|[×*·]/g, "*").replace(/÷/g, "/").replace(/\s*([=*\/])\s*/g, "$1").replace(/\s+/g, " ") + " "; }
 function eqVariants(f){
   var n = eqNorm(f).trim(), m = /^([a-z]+)=(.+)$/.exec(n); if (!m) return [];
@@ -199,7 +201,13 @@ function exState(pid){ return EX[pid] || (EX[pid] = {ans: "", pick: null, commit
 // a typed final answer as a number. A comma counts only as a thousands separator ("12,500"); anything else with a
 // comma ("1,5") is not read, so the student is asked for a decimal point rather than marked on a guess.
 // a unit typed after the number ("0.91 C", "8.3 m/s^2") is dropped; "× 10" is not a unit
-function stripUnit(t){ return String(t || "").trim().replace(/\s+(?![xX×]\s*10)[A-Za-zΩμ°%][A-Za-zΩμ°%\/\s\^²³·\-]*\d?$/, ""); }
+var UNITRE = /([\d.)⁰¹²³⁴⁵⁶⁷⁸⁹])\s*((?![xX×]\s*10)(?![eE][-+]?\d)[A-Za-zΩμµ°%][A-Za-zΩμµ°%\/\s\^²³·\-]*\d?)$/;
+function stripUnit(t){ return String(t || "").trim().replace(UNITRE, "$1"); }
+function unitTyped(t){ var m = UNITRE.exec(String(t || "").trim()); return m ? m[2].trim() : ""; }
+// a unit the student typed must be the scheme's own (8750 Bq is not marked by the website; they self-mark)
+function unitOk(p, t){ var u = unitTyped(t); return !u || u.replace(/\s/g, "") === String(p.ans.u || "").replace(/\s/g, ""); }
+// the student's answer as they wrote it, with the unit they typed or else the scheme's
+function finWithUnit(p, t, nice){ var u = unitTyped(t) || p.ans.u || ""; return (nice ? finalNice(t) : esc(stripUnit(t))) + (u ? " " + esc(u) : ""); }
 var SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 function numText(t){
   t = stripUnit(t).replace(/[−–]/g, "-").replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function(x){ return "^" + x.replace(/⁻/g, "-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function(c){ return SUP.indexOf(c); }); });
@@ -223,7 +231,7 @@ function same(a, b){ return Math.abs(a - b) <= Math.abs(b) * 1e-9; }
 // right: exactly a listed value; or inside a stated range; or the same as a listed value of 3+ figures at whatever
 // precision the student wrote (0.91111 for 0.911; 0.91 is listed already), never below 2 figures
 function finalRight(p, t){
-  var v = parseNum(t); if (v == null || !p.ans) return false;
+  var v = parseNum(t); if (v == null || !p.ans || !unitOk(p, t)) return false;
   if (p.ans.r && v >= parseFloat(p.ans.r[0]) - 1e-12 && v <= parseFloat(p.ans.r[1]) + 1e-12) return true;
   var sv = sigFigs(numText(t));
   return p.ans.v.some(function(a){ var av = parseFloat(a), sa = sigFigs(a);
@@ -232,10 +240,10 @@ function finalRight(p, t){
     return sv > sa ? same(roundSf(v, sa), av) : same(roundSf(av, sv), v); });
 }
 function finalLabel(p){ var m = /([^\n]*?)\s*=\s*_{2,}[^\n]*$/.exec(p.text.trim()); return m && m[1] && m[1].length < 40 ? delatex(m[1]).replace(/[\u0001-\u0004]/g, "") : "Final answer"; }
-function finalNice(t){ var v = parseNum(t); t = stripUnit(t); return v == null ? esc(t) : rich(String(t).replace(/\s*[x×*]\s*10\s*\^?\s*\(?([-−]?\d+)\)?/i, " × 10^{$1}").replace(/e([-+]?\d+)$/i, " × 10^{$1}")); }
+function finalNice(t){ var v = parseNum(t); t = stripUnit(t); return v == null ? esc(t) : rich(String(t).replace(/\s*[x×*]\s*10\s*\^?\s*\(?([-−]?\d+)\)?/i, " × 10^{$1}").replace(/e([-+]?\d+)$/i, " × 10^{$1}").replace(/\^\{−/, "^{-")); }
 function finalHTML(p, st, lock){
   if (!p.ans) return "";
-  var u = p.ans.u ? '<span class="unit">' + esc(p.ans.u) + '</span>' : '';
+  var uu = lock && unitTyped(st.fin) || p.ans.u, u = uu ? '<span class="unit">' + esc(uu) + '</span>' : '';
   return '<div class="inrow fin"><label for="fin">' + esc(finalLabel(p)) + ' =</label>' +
     (lock ? '<b>' + (String(st.fin || "").trim() ? finalNice(st.fin) : '<span class="none">no final answer</span>') + '</b>' + u
           : '<input class="tx num" id="fin" data-fin inputmode="decimal" autocomplete="off" value="' + esc(st.fin || "") + '">' + u) + '</div>';
@@ -285,8 +293,8 @@ function markingHTML(p, st, after){
   var g = getGuided(), got = marksFor(p, st.ticks);
   var h = '<div class="mhead"><h2>Mark it with the mark scheme</h2>' +
     '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button></div>';
-  if (p.ans && !st.auto && commaSlip(p, st.fin)) h += '<p class="hint">' + esc(stripUnit(st.fin)) + (p.ans.u ? " " + esc(p.ans.u) : "") + ' uses a comma. Write decimals with a decimal point, then tick the marks you earned.</p>';
-  else if (p.ans && !st.auto && String(st.fin || "").trim()) h += '<p class="hint">' + finalNice(st.fin) + (p.ans.u ? " " + esc(p.ans.u) : "") + ' isn\'t a final answer the scheme accepts, so tick the method marks you earned.</p>';
+  if (p.ans && !st.auto && commaSlip(p, st.fin)) h += '<p class="hint">' + finWithUnit(p, st.fin) + ' uses a comma. Write decimals with a decimal point, then tick the marks you earned.</p>';
+  else if (p.ans && !st.auto && String(st.fin || "").trim()) h += '<p class="hint">' + finWithUnit(p, st.fin, true) + ' isn\'t a final answer the scheme accepts, so tick the method marks you earned.</p>';
   if (g && p.kw && !onPaper(p) && p.kw.some(function(k){ return k.some(function(forms){ return kwUsed(st.ans, forms); }); })) h += '<p class="hint">Underlined: key words your answer uses. A word on its own doesn\'t earn the mark; tick a point only if your answer says the whole idea correctly.</p>';
   h += '<ol class="ms">' + p.ms.map(function(m, i){
     if (!isPoint(p, i)) return '<li class="note"><span class="pt">' + rich(m) + '</span></li>';
