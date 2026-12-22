@@ -1,0 +1,79 @@
+# More Star check families for S73 (Sound and hearing: P3.24 range of human hearing, P3.25 practical: speed of sound
+# in air), so the first Star check and both reviews never repeat a family. Exec'd by build_topic.py with the qlib helpers.
+# Original questions; misconceptions from the examiner reports (4PH1 Paper 2P). Rules: data/questions/README.md.
+
+
+def r6(x):
+    """Round away float noise so every answer is exact."""
+    return float("%.12g" % x)
+
+
+# =====================================================================
+# S73 Sound and hearing
+# =====================================================================
+
+# ---------------- P3.24 range of human hearing ----------------
+v = []
+for f0, f1 in [(8, 28), (2, 26), (14, 30), (4, 24), (5, 29), (16, 26)]:
+    v.append({"f0": f0, "f1": f1, "T": 40, "answer": r6((20 - f0) * 40 / (f1 - f0))})
+numeric("S73-24", "P3.24", 2, "A loudspeaker plays a note from a signal generator. The frequency is turned up steadily, as the graph shows. For how many seconds from the start can a teenager with healthy hearing hear the note?", "s", v,
+        "The highest frequency a healthy young person can hear is 20 000 Hz = 20 kHz. Read the time where the line reaches 20 kHz: after that the note is too high to hear, even though the loudspeaker is still making it.",
+        ["range of hearing", "frequency", "kilohertz"], wrong_from=["T-answer", "0"],
+        graph=dict(kind="line", xlabel="time in s", ylabel="frequency in kHz", xmax=40, xstep=5, ymax=30, ystep=5,
+                   lines=[dict(pts=[[0, "{f0}"], [40, "{f1}"]])]),
+        tol=dict(abs=1))
+
+# ---------------- P3.25 practical: speed of sound in air ----------------
+cols("S73-25", "P3.25", 3, "Two students measure the speed of sound across a field. Each time, the student timing starts the stopwatch at the right moment, but reacts slowly to the bang and stops it a little late. Choose one answer in each column.",
+     [("Her measured times are", [
+         o("Too long", True),
+         o("Too short", why="Stopping late adds extra time at the end, so each reading is longer than the true time."),
+         o("Correct", why="Stopping late adds extra time at the end, so each reading is longer than the true time.")]),
+      ("The speed she calculates is", [
+          o("Too low", True),
+          o("Too high", why="Speed = distance ÷ time. Dividing by a time that is too long gives a speed that is too low."),
+          o("Correct", why="Speed = distance ÷ time. Dividing by a time that is too long gives a speed that is too low.")])],
+     "Stopping late makes every time too long. Speed = distance ÷ time, so a time that is too long gives a speed that is too low. A larger distance makes this delay a smaller part of the time.",
+     ["reaction time", "speed of sound", "accuracy"])
+
+twotier("S73-26", "P3.25", 3, "Two students, A and B, measure the speed of sound across a field. A steady wind blows from A towards B. Student A makes the bang and student B times it.",
+        "Compared with the speed of sound in still air, the speed they measure is",
+        [o("Higher", True),
+         o("Lower", why="The wind blows from A to B, the same way as the sound, so it helps the sound along."),
+         o("The same", why="Sound travels through the air, and here the air itself is moving towards B, so the sound covers the ground faster.")],
+        "Why?",
+        [o("The moving air carries the sound along towards B.", True, sup="Higher"),
+         o("The wind makes the bang louder, so it travels faster.", why="Loudness doesn't change the speed of sound. The air the sound travels through is moving towards B.", sup="Higher"),
+         o("The wind blows against the sound and holds it back.", why="The wind blows from A to B, the same way as the sound, so it carries the sound along.", sup="Lower"),
+         o("Sound has a fixed speed, whatever the air is doing.", why="Sound has a fixed speed through the air, but here the air is itself moving towards B.", sup="The same")],
+        "Sound travels through the air, so air moving from A to B carries the sound to B sooner and the measured speed is too high. Choose a calm day, or time the sound both ways and take the mean.",
+        ["speed of sound", "control variable", "wind"])
+
+v = []
+for f, cm in [(1500, 22.4), (1200, 28.8), (2000, 16.6), (800, 41.5), (2500, 13.4), (1000, 34.6)]:
+    v.append({"f": f, "cm": cm, "answer": r6(f * cm / 100)})
+numeric("S73-27", "P3.25", 3, "A loudspeaker plays a steady {f} Hz note. Two microphones in line with it are connected to an oscilloscope, which shows a trace from each. Microphone 2 starts beside microphone 1 and is moved slowly away from it, until the two traces are back in step for the first time. It has moved {cm} cm. Calculate the speed of sound.", "m/s", v,
+        "When the traces are back in step for the first time, the microphones are one wavelength apart. Change cm to m (÷ 100), then wave speed = frequency × wavelength.",
+        ["speed of sound", "wavelength", "oscilloscope"], wrong_from=["f*cm", "f/(cm/100)", "f*cm/200", "f*cm/50"])
+
+v = []
+for sp, off in [(330, 0.1), (330, 0.2), (350, 0.1), (350, 0.2), (320, 0.1), (320, 0.2)]:
+    t2 = r6(off + 2.0)
+    d2 = r6(sp * 2.0)
+    v.append({"off": off, "t2": t2, "d2": d2, "single": r6(d2 / t2), "answer": sp})
+numeric("S73-28", "P3.25", 3, "Students time a bang over several different distances across a field and plot distance against time. Use the gradient of their line to find the speed of sound.", "m/s", v,
+        "Speed = gradient = change in distance ÷ change in time, using two points on the line far apart. The line doesn't pass through the origin, because every time includes the same small extra delay, so distance ÷ time at one point gives the wrong answer.",
+        ["speed of sound", "gradient", "distance-time graph"], wrong_from=["single", "1/answer", "t2/d2"],
+        graph=dict(kind="line", xlabel="time in s", ylabel="distance in m", xmax=2.5, xstep=0.5, ymax=800, ystep=100,
+                   lines=[dict(pts=[["{off}", 0], ["{t2}", "{d2}"]])]),
+        tol=dict(abs=5))
+
+multi("S73-29", "P3.25", 2, "A student measures the speed of sound by clapping in time with the echoes from a tall wall, and timing the claps with a stopwatch. Which of these must she measure or count? Choose all that apply.",
+      [o("Her distance from the wall", True),
+       o("The total time on the stopwatch", True),
+       o("The number of intervals she timed", True),
+       o("The height of the wall", why="The sound travels to the wall and back, so it is her distance from the wall that counts, not its height."),
+       o("The frequency of each clap", why="All sounds travel at the same speed through the same air, whatever their frequency."),
+       o("The loudness of each echo", why="A louder or quieter echo travels at the same speed, so loudness isn't needed.")],
+      "Speed = 2 × distance to the wall ÷ time for one interval. She needs her distance from the wall, the total time, and the number of intervals to find the time for one.",
+      ["echo", "speed of sound", "measurement"])

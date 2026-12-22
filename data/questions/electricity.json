@@ -2944,6 +2944,71 @@
    "source": "original"
   },
   {
+   "id": "S14-22",
+   "star": "S14",
+   "spec": "P2.20",
+   "type": "columns",
+   "level": 2,
+   "stem": "An AA cell and a much larger D cell are both labelled 1.5 V. Each is used to light an identical lamp. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Energy given to each coulomb of charge",
+     "options": [
+      {
+       "t": "The same for both",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "More from the D cell",
+       "ok": false,
+       "why": "Both cells are 1.5 V, so each coulomb gets the same energy from either: 1.5 J. A bigger cell does not mean a bigger voltage."
+      },
+      {
+       "t": "More from the AA cell",
+       "ok": false,
+       "why": "Both cells are 1.5 V, so each coulomb gets the same energy from either: 1.5 J."
+      }
+     ]
+    },
+    {
+     "q": "Total energy before the cell goes flat",
+     "options": [
+      {
+       "t": "More from the D cell",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "The same for both",
+       "ok": false,
+       "why": "The voltage is the same, but the D cell holds far more chemicals, so it can move many more coulombs before it goes flat."
+      },
+      {
+       "t": "More from the AA cell",
+       "ok": false,
+       "why": "The smaller cell holds less, so it moves fewer coulombs before it goes flat and supplies less energy in total."
+      }
+     ]
+    }
+   ],
+   "feedback": "The voltage tells you the energy given to each coulomb, so two 1.5 V cells give each coulomb the same 1.5 J. The larger cell can move more coulombs before it goes flat, so it supplies more energy in total.",
+   "key_terms": [
+    "voltage",
+    "energy",
+    "charge"
+   ],
+   "not_with": [
+    "S14-03",
+    "S14-04"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S14-62",
    "star": "S14",
    "spec": "P2.20",
@@ -4166,6 +4231,468 @@
     }
    ],
    "feedback": "Energy transferred = charge × voltage. Multiply: 5 × 12, 20 × 3 and 0.5 × 120 all give 60 J.",
+   "key_terms": [
+    "energy",
+    "charge",
+    "voltage"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S14-23",
+   "star": "S14",
+   "spec": "P2.21",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A {Vb} V battery, a lamp and a motor are connected in series. The voltage across the lamp is {Vl} V. {Q} C of charge flows round the circuit. How much energy is transferred in the motor?",
+   "unit": {
+    "show": "J"
+   },
+   "variants": [
+    {
+     "Vb": 12,
+     "Vl": 4,
+     "Q": 20,
+     "answer": 160
+    },
+    {
+     "Vb": 9,
+     "Vl": 3,
+     "Q": 15,
+     "answer": 90
+    },
+    {
+     "Vb": 6,
+     "Vl": 2.5,
+     "Q": 40,
+     "answer": 140
+    },
+    {
+     "Vb": 12,
+     "Vl": 7.5,
+     "Q": 30,
+     "answer": 135
+    },
+    {
+     "Vb": 24,
+     "Vl": 9,
+     "Q": 10,
+     "answer": 150
+    },
+    {
+     "Vb": 6,
+     "Vl": 1.5,
+     "Q": 50,
+     "answer": 225
+    }
+   ],
+   "feedback": "In series the battery's voltage is shared, so the voltage across the motor is the battery voltage minus the lamp's. Then energy transferred = charge × voltage.",
+   "key_terms": [
+    "energy",
+    "charge",
+    "voltage",
+    "series"
+   ],
+   "tests": {
+    "wrong_from": [
+     "Q*Vb",
+     "Q*Vl",
+     "Q*(Vb+Vl)",
+     "(Vb-Vl)/Q"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S14-24",
+   "star": "S14",
+   "spec": "P2.21",
+   "type": "numeric",
+   "level": 3,
+   "stem": "The graph shows the energy transferred in two components, X and Y, against the charge that passes through each. What is the voltage across component {c}?",
+   "unit": {
+    "show": "V"
+   },
+   "variants": [
+    {
+     "c": "X",
+     "ex": 60.0,
+     "ey": 20.0,
+     "oth": 2,
+     "answer": 6
+    },
+    {
+     "c": "Y",
+     "ex": 60.0,
+     "ey": 20.0,
+     "oth": 6,
+     "answer": 2
+    },
+    {
+     "c": "X",
+     "ex": 50.0,
+     "ey": 30.0,
+     "oth": 3,
+     "answer": 5
+    },
+    {
+     "c": "Y",
+     "ex": 50.0,
+     "ey": 30.0,
+     "oth": 5,
+     "answer": 3
+    },
+    {
+     "c": "X",
+     "ex": 48.0,
+     "ey": 12.0,
+     "oth": 1.2,
+     "answer": 4.8
+    },
+    {
+     "c": "Y",
+     "ex": 48.0,
+     "ey": 12.0,
+     "oth": 4.8,
+     "answer": 1.2
+    },
+    {
+     "c": "X",
+     "ex": 56.0,
+     "ey": 24.0,
+     "oth": 2.4,
+     "answer": 5.6
+    },
+    {
+     "c": "Y",
+     "ex": 56.0,
+     "ey": 24.0,
+     "oth": 5.6,
+     "answer": 2.4
+    }
+   ],
+   "feedback": "Voltage = energy ÷ charge. Read any point on the line: for example, the energy at 10 C divided by 10 C. The steeper line has the bigger voltage.",
+   "key_terms": [
+    "voltage",
+    "energy",
+    "charge"
+   ],
+   "tests": {
+    "wrong_from": [
+     "oth",
+     "1/answer",
+     "answer*10"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "charge in C",
+    "ylabel": "energy transferred in J",
+    "xmax": 10,
+    "xstep": 1,
+    "ymax": 60,
+    "ystep": 10,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        "{ex}"
+       ]
+      ],
+      "label": "X"
+     },
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        "{ey}"
+       ]
+      ],
+      "label": "Y"
+     }
+    ]
+   },
+   "tol": {
+    "abs": 0.2
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S14-25",
+   "star": "S14",
+   "spec": "P2.21",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A smoke alarm's 9 V battery transfers 72 mJ of energy during a test beep. A student works out the charge that flows.",
+   "lines": [
+    "72 mJ = 72 000 J",
+    "Q = E ÷ V",
+    "= 72 000 ÷ 9",
+    "= 8000 C"
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "72 mJ = 0.072 J",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "72 mJ = 0.72 J",
+      "ok": false,
+      "why": "Milli means one thousandth, so divide by 1000, not 100."
+     },
+     {
+      "t": "72 mJ = 72 000 000 J",
+      "ok": false,
+      "why": "That treats mJ as MJ (megajoules). Milli means one thousandth: divide by 1000."
+     },
+     {
+      "t": "72 mJ = 0.000 072 J",
+      "ok": false,
+      "why": "That divides by 1 000 000, which is micro. Milli means one thousandth: divide by 1000."
+     }
+    ]
+   },
+   "feedback": "Milli means one thousandth: 72 mJ = 0.072 J. Then Q = 0.072 ÷ 9 = 0.008 C. 8000 C for one short beep should look far too big.",
+   "key_terms": [
+    "energy",
+    "charge",
+    "millijoule"
+   ],
+   "carried": [
+    2,
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S14-26",
+   "star": "S14",
+   "spec": "P2.21",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Four lamps are each switched on for a short time. Which lamp transfers the most energy?",
+   "options": [
+    {
+     "t": "5 C of charge passes through it at 5 V",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "2 C of charge passes through it at 12 V",
+     "ok": false,
+     "why": "This lamp has the biggest voltage, but energy = charge × voltage = 2 × 12 = 24 J, less than 5 × 5 = 25 J."
+    },
+    {
+     "t": "15 C of charge passes through it at 1.5 V",
+     "ok": false,
+     "why": "This lamp has the most charge, but energy = charge × voltage = 15 × 1.5 = 22.5 J, less than 5 × 5 = 25 J."
+    },
+    {
+     "t": "3 C of charge passes through it at 8 V",
+     "ok": false,
+     "why": "Energy = charge × voltage = 3 × 8 = 24 J, less than 5 × 5 = 25 J."
+    }
+   ],
+   "feedback": "Energy transferred = charge × voltage, so work out each one: 24 J, 22.5 J, 25 J and 24 J. Neither the biggest voltage nor the most charge on its own decides it.",
+   "key_terms": [
+    "energy",
+    "charge",
+    "voltage"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S14-27",
+   "star": "S14",
+   "spec": "P2.21",
+   "type": "multi",
+   "pick": "all",
+   "level": 3,
+   "stem": "A charge passes through a heater at a steady voltage. Which of these changes would double the energy transferred? Choose all that apply.",
+   "options": [
+    {
+     "t": "Twice the charge and the same voltage",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The same charge and twice the voltage",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Half the charge and four times the voltage",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Twice the charge and twice the voltage",
+     "ok": false,
+     "why": "Energy = charge × voltage, so doubling both makes it 2 × 2 = 4 times as much."
+    },
+    {
+     "t": "Twice the charge and half the voltage",
+     "ok": false,
+     "why": "Energy = charge × voltage: 2 × ½ = 1, so the energy stays the same."
+    },
+    {
+     "t": "Half the charge and twice the voltage",
+     "ok": false,
+     "why": "Energy = charge × voltage: ½ × 2 = 1, so the energy stays the same."
+    }
+   ],
+   "feedback": "Energy transferred = charge × voltage. Multiply the two factors: 2 × 1, 1 × 2 and ½ × 4 all give 2, so the energy doubles.",
+   "key_terms": [
+    "energy",
+    "charge",
+    "voltage"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S14-28",
+   "star": "S14",
+   "spec": "P2.21",
+   "type": "spot",
+   "level": 3,
+   "stem": "Spot the error. The voltage between a thundercloud and the ground is 2.0 × 10⁸ V. One lightning flash transfers 3.0 × 10⁹ J. A student works out the charge that flows.",
+   "lines": [
+    "Q = E ÷ V",
+    "= (3.0 × 10⁹) ÷ (2.0 × 10⁸)",
+    "= 1.5 × 10¹⁷ C"
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "= 15 C",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "= 0.15 C",
+      "ok": false,
+      "why": "10⁹ ÷ 10⁸ = 10¹ (subtract the powers: 9 − 8 = 1), not 10⁻¹. So 1.5 × 10 = 15 C."
+     },
+     {
+      "t": "= 6.7 C",
+      "ok": false,
+      "why": "3.0 ÷ 2.0 = 1.5, not 0.67: the energy goes on top. 1.5 × 10¹ = 15 C."
+     },
+     {
+      "t": "= 0.067 C",
+      "ok": false,
+      "why": "That is V ÷ E. Q = E ÷ V = (3.0 × 10⁹) ÷ (2.0 × 10⁸) = 15 C."
+     }
+    ]
+   },
+   "feedback": "When dividing in standard form, divide the numbers and subtract the powers: 3.0 ÷ 2.0 = 1.5 and 10⁹ ÷ 10⁸ = 10¹, so Q = 15 C. Adding the powers is for multiplying.",
+   "key_terms": [
+    "charge",
+    "energy",
+    "standard form"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S14-29",
+   "star": "S14",
+   "spec": "P2.21",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A student says: 'A 9 V battery always transfers more energy than a 1.5 V cell.'",
+   "tier1": {
+    "q": "Is the student right?",
+    "options": [
+     {
+      "t": "No, not always",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes, always",
+      "ok": false,
+      "why": "A 9 V battery gives each coulomb more energy, but if far more charge flows from the 1.5 V cell, the cell can transfer more energy in total."
+     },
+     {
+      "t": "No, the cell always transfers more",
+      "ok": false,
+      "why": "Each coulomb gets 9 J from the battery but only 1.5 J from the cell. The cell transfers more only if much more charge flows from it."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The energy also depends on how much charge flows.",
+      "ok": true,
+      "why": "",
+      "sup": "No, not always"
+     },
+     {
+      "t": "A bigger voltage always drives more charge round.",
+      "ok": false,
+      "why": "How much charge flows depends on the circuit and how long it runs, not only on the voltage.",
+      "sup": "Yes, always"
+     },
+     {
+      "t": "The energy depends only on the voltage, not the charge.",
+      "ok": false,
+      "why": "Energy = charge × voltage, so the charge matters just as much as the voltage.",
+      "sup": "Yes, always"
+     },
+     {
+      "t": "A smaller voltage gives each coulomb more energy.",
+      "ok": false,
+      "why": "It is the other way round: 1.5 V gives each coulomb 1.5 J, and 9 V gives each coulomb 9 J.",
+      "sup": "No, the cell always transfers more"
+     }
+    ]
+   },
+   "feedback": "Energy = charge × voltage. If 10 C flows from the 1.5 V cell (15 J) but only 1 C from the 9 V battery (9 J), the cell transfers more.",
    "key_terms": [
     "energy",
     "charge",
@@ -15189,6 +15716,87 @@
    "source": "original"
   },
   {
+   "id": "S20-26",
+   "star": "S20",
+   "spec": "P2.3",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A kettle's heating element gets very hot, but the copper wires in its cable stay cool. The same current passes through both. Why?",
+   "options": [
+    {
+     "t": "The element's wire has much more resistance than the copper.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The element's wire carries a bigger current than the copper.",
+     "ok": false,
+     "why": "The same current passes through both, because they are in series. What differs is the resistance: the element's is far higher."
+    },
+    {
+     "t": "The cable's insulation stops energy being transferred in the copper.",
+     "ok": false,
+     "why": "Insulation stops charge leaking out, and it would keep heat in, not out. The copper stays cool because its resistance is very low."
+    },
+    {
+     "t": "The copper wires pass their heat along the cable to the element.",
+     "ok": false,
+     "why": "Heat isn't carried along the cable into the element. Energy is transferred where the resistance is: in the element itself."
+    }
+   ],
+   "feedback": "Energy is transferred wherever a current passes through a resistance. The element has a high resistance, so it gets hot. The copper wires have a very low resistance, so very little energy is transferred in them.",
+   "key_terms": [
+    "resistance",
+    "heating effect"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S20-27",
+   "star": "S20",
+   "spec": "P2.3",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A current passes through the heating element of an electric heater. Which store of energy increases?",
+   "options": [
+    {
+     "t": "The thermal store of the element",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The kinetic store of the electrons",
+     "ok": false,
+     "why": "The current stays steady, so the electrons don't keep speeding up. They pass energy on to the element, and its temperature rises."
+    },
+    {
+     "t": "The kinetic store of the element",
+     "ok": false,
+     "why": "The element as a whole doesn't move. Its temperature rises, so it is its thermal store that increases."
+    },
+    {
+     "t": "The thermal store of the electrons",
+     "ok": false,
+     "why": "The electrons pass energy on as they flow. It is the element whose temperature rises, so its thermal store increases."
+    }
+   ],
+   "feedback": "Energy is transferred electrically to the element, so its thermal store increases and its temperature rises. The hot element then heats the room.",
+   "key_terms": [
+    "heating effect",
+    "thermal store",
+    "temperature"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S20-63",
    "star": "S20",
    "spec": "P2.3",
@@ -15943,6 +16551,159 @@
    "source": "original"
   },
   {
+   "id": "S20-28",
+   "star": "S20",
+   "spec": "P2.4",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A {a} kW kettle and a {b} kW toaster are both plugged into one extension lead on the 230 V mains and switched on. What is the total current in the extension lead's cable?",
+   "unit": {
+    "show": "A"
+   },
+   "variants": [
+    {
+     "a": 2.3,
+     "b": 0.92,
+     "answer": 14
+    },
+    {
+     "a": 2.07,
+     "b": 0.69,
+     "answer": 12
+    },
+    {
+     "a": 1.15,
+     "b": 0.69,
+     "answer": 8
+    },
+    {
+     "a": 2.3,
+     "b": 1.15,
+     "answer": 15
+    },
+    {
+     "a": 1.84,
+     "b": 0.46,
+     "answer": 10
+    },
+    {
+     "a": 1.38,
+     "b": 1.38,
+     "answer": 12
+    }
+   ],
+   "feedback": "Both appliances take current through the lead, so add their powers (or their currents). Current = power ÷ voltage, with the power in watts: 1 kW = 1000 W.",
+   "key_terms": [
+    "power",
+    "current",
+    "kilowatt"
+   ],
+   "tests": {
+    "wrong_from": [
+     "(a+b)/230",
+     "a*1000/230",
+     "b*1000/230",
+     "(a+b)*230"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S20-29",
+   "star": "S20",
+   "spec": "P2.4",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Which of these has the greatest power?",
+   "options": [
+    {
+     "t": "A laptop taking 3.0 A from 20 V",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A mains lamp taking 0.2 A from 230 V",
+     "ok": false,
+     "why": "It has the biggest voltage, but power = current × voltage = 0.2 × 230 = 46 W, less than 3.0 × 20 = 60 W."
+    },
+    {
+     "t": "A car headlamp taking 4.5 A from 12 V",
+     "ok": false,
+     "why": "It has the biggest current, but power = current × voltage = 4.5 × 12 = 54 W, less than 3.0 × 20 = 60 W."
+    },
+    {
+     "t": "A drill taking 2.5 A from 18 V",
+     "ok": false,
+     "why": "Power = current × voltage = 2.5 × 18 = 45 W, less than 3.0 × 20 = 60 W."
+    }
+   ],
+   "feedback": "Power = current × voltage: 46 W, 54 W, 60 W and 45 W. Neither the biggest voltage nor the biggest current on its own decides it.",
+   "key_terms": [
+    "power",
+    "current",
+    "voltage"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S20-30",
+   "star": "S20",
+   "spec": "P2.4",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A hair dryer takes a current of 7 A from the 230 V mains. A student works out its power in kilowatts.",
+   "lines": [
+    "P = I × V",
+    "= 7 × 230",
+    "= 1610 W",
+    "= 16.1 kW"
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "= 1.61 kW",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "= 161 kW",
+      "ok": false,
+      "why": "That divides by 10. Kilo means 1000, so 1610 W ÷ 1000 = 1.61 kW."
+     },
+     {
+      "t": "= 0.161 kW",
+      "ok": false,
+      "why": "That divides by 10 000. 1 kW = 1000 W, so 1610 W = 1.61 kW."
+     },
+     {
+      "t": "= 1 610 000 kW",
+      "ok": false,
+      "why": "To change W to kW, divide by 1000; don't multiply. 1610 W = 1.61 kW."
+     }
+    ]
+   },
+   "feedback": "1 kW = 1000 W, so 1610 W ÷ 1000 = 1.61 kW. A hair dryer of about 1–2 kW is sensible; 16 kW is not.",
+   "key_terms": [
+    "power",
+    "kilowatt"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S20-61",
    "star": "S20",
    "spec": "P2.4",
@@ -16562,6 +17323,225 @@
     "energy",
     "current",
     "time"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S20-31",
+   "star": "S20",
+   "spec": "P2.5",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A torch has {n} cells in series, each of {cv} V. Its lamp takes a current of {I} A. How much energy is transferred in the lamp in {m} minutes?",
+   "unit": {
+    "show": "J"
+   },
+   "variants": [
+    {
+     "n": 3,
+     "cv": 1.5,
+     "I": 0.3,
+     "m": 10,
+     "answer": 810
+    },
+    {
+     "n": 2,
+     "cv": 1.5,
+     "I": 0.5,
+     "m": 5,
+     "answer": 450
+    },
+    {
+     "n": 4,
+     "cv": 1.5,
+     "I": 0.25,
+     "m": 8,
+     "answer": 720
+    },
+    {
+     "n": 3,
+     "cv": 1.5,
+     "I": 0.4,
+     "m": 5,
+     "answer": 540
+    },
+    {
+     "n": 4,
+     "cv": 1.2,
+     "I": 0.5,
+     "m": 6,
+     "answer": 864
+    },
+    {
+     "n": 2,
+     "cv": 1.5,
+     "I": 0.2,
+     "m": 15,
+     "answer": 540
+    }
+   ],
+   "feedback": "Cells in series add up, so the voltage is the number of cells × the voltage of each. Then energy transferred = current × voltage × time, with the time in seconds (minutes × 60).",
+   "key_terms": [
+    "energy",
+    "current",
+    "voltage",
+    "time"
+   ],
+   "tests": {
+    "wrong_from": [
+     "cv*I*m*60",
+     "n*cv*I*m",
+     "n*cv*I*m*3600",
+     "cv*I*m"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S20-32",
+   "star": "S20",
+   "spec": "P2.5",
+   "type": "numeric",
+   "level": 3,
+   "stem": "The graph shows the energy transferred by a {dev} against time. It works on a {V} V supply. What current does it take?",
+   "unit": {
+    "show": "A"
+   },
+   "variants": [
+    {
+     "V": 12,
+     "dev": "car seat heater",
+     "E": 36.0,
+     "answer": 5
+    },
+    {
+     "V": 12,
+     "dev": "car seat heater",
+     "E": 18.0,
+     "answer": 2.5
+    },
+    {
+     "V": 6,
+     "dev": "heated jacket",
+     "E": 18.0,
+     "answer": 5
+    },
+    {
+     "V": 24,
+     "dev": "lorry seat heater",
+     "E": 36.0,
+     "answer": 2.5
+    },
+    {
+     "V": 6,
+     "dev": "plate warmer",
+     "E": 36.0,
+     "answer": 10
+    }
+   ],
+   "feedback": "Read a point on the line, then current = energy ÷ (voltage × time), with the energy in joules (1 kJ = 1000 J) and the time in seconds (minutes × 60).",
+   "key_terms": [
+    "energy",
+    "current",
+    "time",
+    "kilojoule"
+   ],
+   "tests": {
+    "wrong_from": [
+     "E*1000/(V*10)",
+     "E/(V*600)",
+     "E*1000/600",
+     "E/(V*10)"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in minutes",
+    "ylabel": "energy transferred in kJ",
+    "xmax": 10,
+    "xstep": 1,
+    "ymax": 40,
+    "ystep": 5,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        "{E}"
+       ]
+      ]
+     }
+    ]
+   },
+   "tol": {
+    "abs": 0.1
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S20-33",
+   "star": "S20",
+   "spec": "P2.5",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A neon sign takes a current of 0.03 A at 2 kV. It is switched on for 10 minutes. A student works out the energy transferred.",
+   "lines": [
+    "E = I × V × t",
+    "2 kV = 200 V",
+    "E = 0.03 × 200 × 600",
+    "= 3600 J"
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "2 kV = 2000 V",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "2 kV = 0.002 V",
+      "ok": false,
+      "why": "To change kV to V, multiply by 1000; don't divide."
+     },
+     {
+      "t": "2 kV = 2 000 000 V",
+      "ok": false,
+      "why": "That is 2 MV (megavolts). Kilo means 1000: 2 kV = 2000 V."
+     },
+     {
+      "t": "2 kV = 20 000 V",
+      "ok": false,
+      "why": "Kilo means 1000, not 10 000: 2 kV = 2000 V."
+     }
+    ]
+   },
+   "feedback": "Kilo means 1000, so 2 kV = 2000 V. Then E = 0.03 × 2000 × 600 = 36 000 J.",
+   "key_terms": [
+    "energy",
+    "voltage",
+    "kilovolt"
+   ],
+   "carried": [
+    2,
+    3
    ],
    "use": [
     "check",

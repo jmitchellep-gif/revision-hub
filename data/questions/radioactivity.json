@@ -5414,6 +5414,235 @@
    "source": "original"
   },
   {
+   "id": "S53-28",
+   "star": "S53",
+   "spec": "P7.7",
+   "type": "columns",
+   "level": 2,
+   "stem": "A hydrogen-3 nucleus, [[3|1|X]], emits a beta particle. How many protons and neutrons does the new nucleus have? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Protons",
+     "options": [
+      {
+       "t": "2",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "1",
+       "ok": false,
+       "why": "A neutron changes into a proton in beta decay, so there is one more proton: 2."
+      },
+      {
+       "t": "0",
+       "ok": false,
+       "why": "It is a neutron that changes into a proton, not the other way round. One more proton: 2."
+      }
+     ]
+    },
+    {
+     "q": "Neutrons",
+     "options": [
+      {
+       "t": "1",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "2",
+       "ok": false,
+       "why": "One of the 2 neutrons changes into a proton, so 1 is left."
+      },
+      {
+       "t": "3",
+       "ok": false,
+       "why": "It is a neutron that changes into a proton, so there is one fewer neutron: 1."
+      }
+     ]
+    }
+   ],
+   "feedback": "In beta decay a neutron changes into a proton. Hydrogen-3 (1 proton, 2 neutrons) becomes a nucleus with 2 protons and 1 neutron: helium-3. The mass number stays 3.",
+   "key_terms": [
+    "beta decay",
+    "proton",
+    "neutron"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S53-06"
+   ]
+  },
+  {
+   "id": "S53-29",
+   "star": "S53",
+   "spec": "P7.7",
+   "type": "numeric",
+   "level": 2,
+   "stem": "[[{A}|{Z}|{X}]] emits an alpha particle. How many neutrons are in the new nucleus?",
+   "unit": {
+    "show": "neutrons"
+   },
+   "variants": [
+    {
+     "A": 224,
+     "Z": 88,
+     "X": "Ra",
+     "answer": 134
+    },
+    {
+     "A": 244,
+     "Z": 96,
+     "X": "Cm",
+     "answer": 146
+    },
+    {
+     "A": 243,
+     "Z": 95,
+     "X": "Am",
+     "answer": 146
+    },
+    {
+     "A": 234,
+     "Z": 92,
+     "X": "U",
+     "answer": 140
+    },
+    {
+     "A": 232,
+     "Z": 90,
+     "X": "Th",
+     "answer": 140
+    },
+    {
+     "A": 220,
+     "Z": 86,
+     "X": "Rn",
+     "answer": 132
+    }
+   ],
+   "feedback": "The new nucleus has mass number {A} − 4 and atomic number {Z} − 2. Neutrons = mass number − atomic number: 2 fewer than the {X} nucleus had.",
+   "key_terms": [
+    "alpha decay",
+    "neutron"
+   ],
+   "tests": {
+    "wrong_from": [
+     "A-Z",
+     "A-Z-4",
+     "A-4",
+     "Z-2",
+     "A-Z+2"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S53-30",
+   "star": "S53",
+   "spec": "P7.7",
+   "type": "multi",
+   "pick": "all",
+   "level": 1,
+   "stem": "Which emissions turn a nucleus into a nucleus of a different element? Choose all that apply.",
+   "options": [
+    {
+     "t": "Alpha emission",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Beta emission",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Gamma emission",
+     "ok": false,
+     "why": "Gamma changes neither number, so the nucleus stays the same element (and the same isotope)."
+    },
+    {
+     "t": "Neutron emission",
+     "ok": false,
+     "why": "Only the mass number falls. The number of protons is the same, so it is a different isotope of the same element."
+    }
+   ],
+   "feedback": "The element depends on the atomic number. Alpha lowers it by 2 and beta raises it by 1. Gamma and neutron emission leave it unchanged.",
+   "key_terms": [
+    "alpha decay",
+    "beta decay",
+    "atomic number"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S53-19"
+   ]
+  },
+  {
+   "id": "S53-31",
+   "star": "S53",
+   "spec": "P7.7",
+   "type": "multi",
+   "pick": "all",
+   "level": 3,
+   "stem": "A nucleus emits radiation several times. The final nucleus has the same atomic number as the starting nucleus, and a mass number 4 less. Which of these could it have emitted? Choose all that apply.",
+   "options": [
+    {
+     "t": "One alpha particle and two beta particles",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Four neutrons",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "One alpha particle and one beta particle",
+     "ok": false,
+     "why": "Atomic number: −2 + 1 = −1, so it would be a different element."
+    },
+    {
+     "t": "Two alpha particles and four beta particles",
+     "ok": false,
+     "why": "The atomic numbers cancel (−4 + 4), but two alphas lower the mass number by 8, not 4."
+    },
+    {
+     "t": "One alpha particle and two gamma rays",
+     "ok": false,
+     "why": "Gamma changes neither number, so the atomic number is still 2 less."
+    },
+    {
+     "t": "Four beta particles",
+     "ok": false,
+     "why": "Beta leaves the mass number the same, and four of them raise the atomic number by 4."
+    }
+   ],
+   "feedback": "Alpha: mass − 4, atomic − 2. Beta: atomic + 1. Neutron: mass − 1. One alpha and two betas, or four neutrons, give mass − 4 with the atomic number back where it started.",
+   "key_terms": [
+    "alpha decay",
+    "beta decay",
+    "neutron"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S53-62",
    "star": "S53",
    "spec": "P7.7",
@@ -6502,6 +6731,628 @@
      "A-4"
     ]
    },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S53-21",
+   "star": "S53",
+   "spec": "P7.8",
+   "type": "numeric",
+   "level": 3,
+   "stem": "[[{A}|{Z}|{X}]] decays to [[{B}|{W}|{Y}]] through a series of alpha and beta decays. How many beta particles are emitted?",
+   "unit": {
+    "show": "beta particles"
+   },
+   "variants": [
+    {
+     "A": 238,
+     "Z": 92,
+     "X": "U",
+     "B": 222,
+     "W": 86,
+     "Y": "Rn",
+     "answer": 2
+    },
+    {
+     "A": 238,
+     "Z": 92,
+     "X": "U",
+     "B": 206,
+     "W": 82,
+     "Y": "Pb",
+     "answer": 6
+    },
+    {
+     "A": 235,
+     "Z": 92,
+     "X": "U",
+     "B": 207,
+     "W": 82,
+     "Y": "Pb",
+     "answer": 4
+    },
+    {
+     "A": 237,
+     "Z": 93,
+     "X": "Np",
+     "B": 209,
+     "W": 83,
+     "Y": "Bi",
+     "answer": 4
+    },
+    {
+     "A": 226,
+     "Z": 88,
+     "X": "Ra",
+     "B": 210,
+     "W": 82,
+     "Y": "Pb",
+     "answer": 2
+    }
+   ],
+   "feedback": "Only the alphas change the mass number: ({A} − {B}) ÷ 4 alpha particles. Each takes 2 off the atomic number. Each beta adds 1, so the number of betas is {W} minus the atomic number left after the alphas.",
+   "key_terms": [
+    "nuclear equation",
+    "alpha decay",
+    "beta decay"
+   ],
+   "tests": {
+    "wrong_from": [
+     "(A-B)/4",
+     "Z-W",
+     "(Z-W)/2"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S53-22",
+   "star": "S53",
+   "spec": "P7.8",
+   "type": "nuclide",
+   "level": 2,
+   "stem": "A nucleus decays by {how} emission. The new nucleus is [[{B}|{W}|{Y}]]. Complete the symbol for the nucleus that decayed.",
+   "symbol": "{X}",
+   "variants": [
+    {
+     "how": "alpha",
+     "B": 218,
+     "W": 84,
+     "Y": "Po",
+     "X": "Rn",
+     "answer": {
+      "A": 222,
+      "Z": 86
+     },
+     "common": [
+      {
+       "A": 214,
+       "Z": 82,
+       "why": "That works forwards from the new nucleus. The nucleus that decayed had MORE: the alpha's 4 and 2 must be added back."
+      },
+      {
+       "A": 222,
+       "Z": 84,
+       "why": "The alpha particle also carried away 2 protons, so the atomic number was 2 more as well."
+      },
+      {
+       "A": 220,
+       "Z": 88,
+       "why": "The alpha particle's mass number is 4 and its atomic number is 2: add 4 to the mass number and 2 to the atomic number."
+      }
+     ]
+    },
+    {
+     "how": "alpha",
+     "B": 224,
+     "W": 88,
+     "Y": "Ra",
+     "X": "Th",
+     "answer": {
+      "A": 228,
+      "Z": 90
+     },
+     "common": [
+      {
+       "A": 220,
+       "Z": 86,
+       "why": "That works forwards from the new nucleus. The nucleus that decayed had MORE: the alpha's 4 and 2 must be added back."
+      },
+      {
+       "A": 228,
+       "Z": 88,
+       "why": "The alpha particle also carried away 2 protons, so the atomic number was 2 more as well."
+      },
+      {
+       "A": 226,
+       "Z": 92,
+       "why": "The alpha particle's mass number is 4 and its atomic number is 2: add 4 to the mass number and 2 to the atomic number."
+      }
+     ]
+    },
+    {
+     "how": "alpha",
+     "B": 208,
+     "W": 81,
+     "Y": "Tl",
+     "X": "Bi",
+     "answer": {
+      "A": 212,
+      "Z": 83
+     },
+     "common": [
+      {
+       "A": 204,
+       "Z": 79,
+       "why": "That works forwards from the new nucleus. The nucleus that decayed had MORE: the alpha's 4 and 2 must be added back."
+      },
+      {
+       "A": 212,
+       "Z": 81,
+       "why": "The alpha particle also carried away 2 protons, so the atomic number was 2 more as well."
+      },
+      {
+       "A": 210,
+       "Z": 85,
+       "why": "The alpha particle's mass number is 4 and its atomic number is 2: add 4 to the mass number and 2 to the atomic number."
+      }
+     ]
+    },
+    {
+     "how": "beta",
+     "B": 24,
+     "W": 12,
+     "Y": "Mg",
+     "X": "Na",
+     "answer": {
+      "A": 24,
+      "Z": 11
+     },
+     "common": [
+      {
+       "A": 24,
+       "Z": 13,
+       "why": "Beta decay raised the atomic number by 1, so the nucleus that decayed had 1 FEWER: subtract 1."
+      },
+      {
+       "A": 25,
+       "Z": 11,
+       "why": "A beta particle has mass number 0, so the mass number didn't change."
+      }
+     ]
+    },
+    {
+     "how": "beta",
+     "B": 214,
+     "W": 83,
+     "Y": "Bi",
+     "X": "Pb",
+     "answer": {
+      "A": 214,
+      "Z": 82
+     },
+     "common": [
+      {
+       "A": 214,
+       "Z": 84,
+       "why": "Beta decay raised the atomic number by 1, so the nucleus that decayed had 1 FEWER: subtract 1."
+      },
+      {
+       "A": 215,
+       "Z": 82,
+       "why": "A beta particle has mass number 0, so the mass number didn't change."
+      }
+     ]
+    },
+    {
+     "how": "beta",
+     "B": 90,
+     "W": 40,
+     "Y": "Zr",
+     "X": "Y",
+     "answer": {
+      "A": 90,
+      "Z": 39
+     },
+     "common": [
+      {
+       "A": 90,
+       "Z": 41,
+       "why": "Beta decay raised the atomic number by 1, so the nucleus that decayed had 1 FEWER: subtract 1."
+      },
+      {
+       "A": 91,
+       "Z": 39,
+       "why": "A beta particle has mass number 0, so the mass number didn't change."
+      }
+     ]
+    }
+   ],
+   "feedback": "Work backwards: the nucleus that decayed = the new nucleus + the particle. Alpha: add 4 to the mass number and 2 to the atomic number. Beta: the mass number is the same and the atomic number is 1 less.",
+   "key_terms": [
+    "nuclear equation",
+    "alpha decay",
+    "beta decay"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S53-23",
+   "star": "S53",
+   "spec": "P7.8",
+   "type": "nuclide",
+   "level": 2,
+   "stem": "[[{A1}|{Z1}|{X1}]] + [[{A2}|{Z2}|{X2}]] → [[{A3}|{Z3}|{X3}]] + X. Complete the symbol for particle X.",
+   "symbol": "X",
+   "variants": [
+    {
+     "A1": 2,
+     "Z1": 1,
+     "X1": "H",
+     "A2": 3,
+     "Z2": 1,
+     "X2": "H",
+     "A3": 4,
+     "Z3": 2,
+     "X3": "He",
+     "answer": {
+      "A": 1,
+      "Z": 0
+     },
+     "common": [
+      {
+       "A": 0,
+       "Z": 1,
+       "why": "Mass number on top, atomic number below. Balance the top row, then the bottom row."
+      },
+      {
+       "A": 1,
+       "Z": 1,
+       "why": "That is a proton. The atomic numbers already balance without X, so X has atomic number 0: a neutron."
+      }
+     ]
+    },
+    {
+     "A1": 2,
+     "Z1": 1,
+     "X1": "H",
+     "A2": 2,
+     "Z2": 1,
+     "X2": "H",
+     "A3": 3,
+     "Z3": 2,
+     "X3": "He",
+     "answer": {
+      "A": 1,
+      "Z": 0
+     },
+     "common": [
+      {
+       "A": 0,
+       "Z": 1,
+       "why": "Mass number on top, atomic number below. Balance the top row, then the bottom row."
+      },
+      {
+       "A": 1,
+       "Z": 1,
+       "why": "That is a proton. The atomic numbers already balance without X, so X has atomic number 0: a neutron."
+      }
+     ]
+    },
+    {
+     "A1": 2,
+     "Z1": 1,
+     "X1": "H",
+     "A2": 2,
+     "Z2": 1,
+     "X2": "H",
+     "A3": 3,
+     "Z3": 1,
+     "X3": "H",
+     "answer": {
+      "A": 1,
+      "Z": 1
+     },
+     "common": [
+      {
+       "A": 1,
+       "Z": 0,
+       "why": "That is a neutron. The atomic numbers are 1 short on the right, so X has atomic number 1: a proton."
+      }
+     ]
+    },
+    {
+     "A1": 9,
+     "Z1": 4,
+     "X1": "Be",
+     "A2": 4,
+     "Z2": 2,
+     "X2": "He",
+     "A3": 12,
+     "Z3": 6,
+     "X3": "C",
+     "answer": {
+      "A": 1,
+      "Z": 0
+     },
+     "common": [
+      {
+       "A": 0,
+       "Z": 1,
+       "why": "Mass number on top, atomic number below. Balance the top row, then the bottom row."
+      },
+      {
+       "A": 1,
+       "Z": 1,
+       "why": "That is a proton. The atomic numbers already balance without X, so X has atomic number 0: a neutron."
+      }
+     ]
+    },
+    {
+     "A1": 14,
+     "Z1": 7,
+     "X1": "N",
+     "A2": 4,
+     "Z2": 2,
+     "X2": "He",
+     "A3": 17,
+     "Z3": 8,
+     "X3": "O",
+     "answer": {
+      "A": 1,
+      "Z": 1
+     },
+     "common": [
+      {
+       "A": 1,
+       "Z": 0,
+       "why": "That is a neutron. The atomic numbers are 1 short on the right, so X has atomic number 1: a proton."
+      }
+     ]
+    },
+    {
+     "A1": 7,
+     "Z1": 3,
+     "X1": "Li",
+     "A2": 1,
+     "Z2": 1,
+     "X2": "H",
+     "A3": 4,
+     "Z3": 2,
+     "X3": "He",
+     "answer": {
+      "A": 4,
+      "Z": 2
+     },
+     "common": [
+      {
+       "A": 2,
+       "Z": 4,
+       "why": "Mass number on top, atomic number below. Balance the top row, then the bottom row."
+      }
+     ]
+    }
+   ],
+   "feedback": "Mass numbers: the left total minus the right-hand nucleus gives X's mass number. Atomic numbers: do the same on the bottom row.",
+   "key_terms": [
+    "nuclear equation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S53-14"
+   ]
+  },
+  {
+   "id": "S53-24",
+   "star": "S53",
+   "spec": "P7.8",
+   "type": "mcq",
+   "level": 2,
+   "stem": "[[222|86|X]] decays by alpha emission to a nucleus Y. Which equation is correct?",
+   "options": [
+    {
+     "t": "[[222|86|X]] → [[218|84|Y]] + [[4|2|α]]",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "[[222|86|X]] → [[218|82|Y]] + [[4|2|α]]",
+     "ok": false,
+     "why": "4 has been taken off the atomic number too. Check: 82 + 2 = 84, not 86. Alpha lowers the atomic number by 2."
+    },
+    {
+     "t": "[[222|86|X]] → [[218|86|Y]] + [[4|2|α]]",
+     "ok": false,
+     "why": "The atomic numbers don't balance: 86 + 2 = 88. The alpha particle takes 2 protons, so Y has 84."
+    },
+    {
+     "t": "[[222|86|X]] → [[220|82|Y]] + [[2|4|α]]",
+     "ok": false,
+     "why": "This balances, but the alpha particle is upside down. It is [[4|2|α]]: mass number 4 on top, atomic number 2 below."
+    }
+   ],
+   "feedback": "An alpha particle is [[4|2|α]]. Top row: 222 = 218 + 4. Bottom row: 86 = 84 + 2. Both rows must balance, with the right numbers for the particle.",
+   "key_terms": [
+    "nuclear equation",
+    "alpha decay"
+   ],
+   "not_with": [
+    "S53-12",
+    "S53-14"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S53-25",
+   "star": "S53",
+   "spec": "P7.8",
+   "type": "spot",
+   "level": 3,
+   "stem": "Spot the error. A student works out how many alpha and beta particles are emitted as [[238|92|U]] decays to [[226|88|Ra]].",
+   "lines": [
+    "Mass number falls by 238 − 226 = 12",
+    "Number of alpha particles = 12 ÷ 4 = 3",
+    "Atomic number after the alphas = 92 − 3 × 4 = 80",
+    "Radium is 88, and 88 − 80 = 8, so 8 beta particles"
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Atomic number after the alphas = 92 − 3 × 2",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Atomic number after the alphas = 92 + 3 × 2",
+      "ok": false,
+      "why": "Each alpha particle carries 2 protons away, so the atomic number goes down, not up."
+     },
+     {
+      "t": "Atomic number after the alphas = 92 − 2",
+      "ok": false,
+      "why": "That allows for only one alpha particle. There are 3, each taking 2 off: 92 − 3 × 2."
+     },
+     {
+      "t": "Atomic number after the alphas = 92 + 2",
+      "ok": false,
+      "why": "There are 3 alpha particles, and each lowers the atomic number by 2: 92 − 3 × 2 = 86."
+     }
+    ]
+   },
+   "feedback": "Each alpha lowers the atomic number by 2 (its 4 is the mass number). 92 − 6 = 86, and radium is 88, so there are 2 beta particles, each adding 1.",
+   "key_terms": [
+    "nuclear equation",
+    "alpha decay",
+    "beta decay"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S53-21"
+   ]
+  },
+  {
+   "id": "S53-26",
+   "star": "S53",
+   "spec": "P7.8",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student finds how many neutrons are released when uranium-235 absorbs a neutron and splits into caesium-140 and rubidium-93.",
+   "lines": [
+    "Uranium-235 + 1 neutron → caesium-140 + rubidium-93 + x neutrons",
+    "Atomic numbers: 92 + 0 = 55 + 37, so they balance",
+    "Mass numbers: 235 = 140 + 93 + x",
+    "So x = 2"
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Mass numbers: 235 + 1 = 140 + 93 + x",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Mass numbers: 235 + 1 = 140 + 93 + x + 1",
+      "ok": false,
+      "why": "x already counts every neutron released. Adding another 1 on the right counts one twice."
+     },
+     {
+      "t": "Mass numbers: 235 = 140 + 93 + x + 1",
+      "ok": false,
+      "why": "The extra 1 belongs on the left: the neutron that is absorbed. x already counts the neutrons released."
+     },
+     {
+      "t": "Mass numbers: 235 − 1 = 140 + 93 + x",
+      "ok": false,
+      "why": "The neutron is absorbed, so it adds 1 to the left-hand side: 235 + 1 = 236."
+     }
+    ]
+   },
+   "feedback": "Don't forget the neutron on the left: 235 + 1 = 236. Then 236 − 140 − 93 = 3 neutrons released.",
+   "key_terms": [
+    "nuclear equation",
+    "fission"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S53-09",
+    "S53-16"
+   ]
+  },
+  {
+   "id": "S53-27",
+   "star": "S53",
+   "spec": "P7.8",
+   "type": "mcq",
+   "level": 2,
+   "stem": "In every balanced nuclear equation, the atomic numbers on the two sides add up to the same total. What does this show stays the same?",
+   "options": [
+    {
+     "t": "The total electric charge",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The total number of protons",
+     "ok": false,
+     "why": "In beta decay a neutron becomes a proton, so there is one more proton afterwards. The beta particle's −1 keeps the total charge the same."
+    },
+    {
+     "t": "The total number of neutrons",
+     "ok": false,
+     "why": "Alpha and beta decay both change the number of neutrons. The atomic numbers track charge."
+    },
+    {
+     "t": "The total number of nucleons",
+     "ok": false,
+     "why": "That is what the mass numbers show. The atomic numbers show charge."
+    }
+   ],
+   "feedback": "Mass numbers balance because nucleons are not lost. Atomic numbers balance because charge is not lost: a beta particle counts as −1.",
+   "key_terms": [
+    "nuclear equation",
+    "charge"
+   ],
+   "not_with": [
+    "S53-17"
+   ],
    "use": [
     "check",
     "fix"

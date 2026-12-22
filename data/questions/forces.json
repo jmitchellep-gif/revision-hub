@@ -8124,6 +8124,927 @@
    "source": "original"
   },
   {
+   "id": "S3-27",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A student's distances go from 0 m up to {top} m. The distance axis on her graph paper is 10 large squares long. Which scale should she use for the distance axis?",
+   "options": [
+    {
+     "t": "1 large square = {k} m",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "1 large square = {big} m",
+     "ok": false,
+     "why": "It is easy to read, but the axis would go up to {bt} m, so the points would use less than half of it. Choose a scale that spreads the points over more than half the axis."
+    },
+    {
+     "t": "1 large square = {short} m",
+     "ok": false,
+     "why": "10 squares would only reach {st} m, so the points up to {top} m would not fit on the graph."
+    },
+    {
+     "t": "1 large square = {odd} m",
+     "ok": false,
+     "why": "It fits, but {odd} m per square is an awkward scale: points between the lines are hard to plot and read. Use steps such as 10, 20 or 50."
+    }
+   ],
+   "feedback": "Choose a scale that is easy to read (steps such as 1, 2, 5 or 10 times a power of ten) and spreads the points over more than half of each axis.",
+   "key_terms": [
+    "distance-time graph",
+    "scale"
+   ],
+   "variants": [
+    {
+     "top": 340,
+     "k": 50,
+     "big": 100,
+     "short": 30,
+     "odd": 35,
+     "kt": 500,
+     "bt": 1000,
+     "st": 300,
+     "ot": 350
+    },
+    {
+     "top": 170,
+     "k": 20,
+     "big": 50,
+     "short": 15,
+     "odd": 17,
+     "kt": 200,
+     "bt": 500,
+     "st": 150,
+     "ot": 170
+    },
+    {
+     "top": 680,
+     "k": 100,
+     "big": 200,
+     "short": 60,
+     "odd": 70,
+     "kt": 1000,
+     "bt": 2000,
+     "st": 600,
+     "ot": 700
+    },
+    {
+     "top": 85,
+     "k": 10,
+     "big": 20,
+     "short": 8,
+     "odd": 9,
+     "kt": 100,
+     "bt": 200,
+     "st": 80,
+     "ot": 90
+    }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-28",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "mcq",
+   "level": 2,
+   "stem": "The graph shows a walker's distance from her home. What is she doing between 60 s and 100 s?",
+   "options": [
+    {
+     "t": "Walking back towards home at a steady speed",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Walking back towards home and slowing down",
+     "ok": false,
+     "why": "The line is straight, so its gradient, the speed, doesn't change. Slowing down would show as a curve getting less steep."
+    },
+    {
+     "t": "Walking away from home and slowing down",
+     "ok": false,
+     "why": "Her distance from home is falling, so she is coming back. A line sloping down doesn't mean slowing down."
+    },
+    {
+     "t": "Walking away from home at a steady speed",
+     "ok": false,
+     "why": "Her distance from home falls to 0 m, so she is walking back towards home, not away from it."
+    }
+   ],
+   "feedback": "A line sloping down means the distance from the start is falling: she is heading back. A straight line means a steady speed (here 200 m in 40 s = 5 m/s).",
+   "key_terms": [
+    "distance-time graph",
+    "gradient",
+    "speed"
+   ],
+   "not_with": [
+    "S3-23"
+   ],
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in s",
+    "ylabel": "distance from home in m",
+    "xmax": 100,
+    "xstep": 10,
+    "ymax": 250,
+    "ystep": 50,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        40,
+        200
+       ],
+       [
+        60,
+        200
+       ],
+       [
+        100,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-29",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "multi",
+   "pick": "all",
+   "level": 3,
+   "stem": "A trolley is pulled back against a spring and let go from rest. It moves back and forth along a straight track. The graph shows its distance from where it was let go. At which times is its speed zero? Choose all that apply.",
+   "options": [
+    {
+     "t": "0 s",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "1 s",
+     "ok": false,
+     "why": "At 1 s the line is at its steepest, so the trolley is moving fastest here, not stopped."
+    },
+    {
+     "t": "2 s",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "3 s",
+     "ok": false,
+     "why": "At 3 s the line is steep (sloping down), so the trolley is moving quickly back towards where it started."
+    },
+    {
+     "t": "4 s",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "feedback": "Speed is the gradient. It is zero wherever the line is flat for an instant: at the start (it was let go from rest), at the turning point at 2 s and when it gets back at 4 s.",
+   "key_terms": [
+    "gradient",
+    "speed",
+    "distance-time graph",
+    "stationary"
+   ],
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in s",
+    "ylabel": "distance in cm",
+    "xmax": 4,
+    "xstep": 1,
+    "ymax": 25,
+    "ystep": 5,
+    "lines": [
+     {
+      "pts": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.25,
+        0.76
+       ],
+       [
+        0.5,
+        2.93
+       ],
+       [
+        0.75,
+        6.17
+       ],
+       [
+        1.0,
+        10.0
+       ],
+       [
+        1.25,
+        13.83
+       ],
+       [
+        1.5,
+        17.07
+       ],
+       [
+        1.75,
+        19.24
+       ],
+       [
+        2.0,
+        20.0
+       ],
+       [
+        2.25,
+        19.24
+       ],
+       [
+        2.5,
+        17.07
+       ],
+       [
+        2.75,
+        13.83
+       ],
+       [
+        3.0,
+        10.0
+       ],
+       [
+        3.25,
+        6.17
+       ],
+       [
+        3.5,
+        2.93
+       ],
+       [
+        3.75,
+        0.76
+       ],
+       [
+        4.0,
+        0.0
+       ]
+      ]
+     }
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-30",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "mcq",
+   "level": 2,
+   "stem": "{what} A student records the distance it has travelled every second. Times: 0 s, 1 s, 2 s, 3 s, 4 s. Distances: {d}. What shape will her distance-time graph have?",
+   "options": [
+    {
+     "t": "{k}",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "{a}",
+     "ok": false,
+     "why": "{aw}"
+    },
+    {
+     "t": "{b}",
+     "ok": false,
+     "why": "{bw}"
+    }
+   ],
+   "feedback": "Look at the distance gained each second. The same each time: a straight line (constant speed). Growing: a curve getting steeper (speeding up). Shrinking: a curve getting less steep (slowing down).",
+   "key_terms": [
+    "distance-time graph",
+    "gradient",
+    "speed"
+   ],
+   "variants": [
+    {
+     "what": "A ball rolls down a slope from rest.",
+     "d": "0 m, 1 m, 4 m, 9 m, 16 m",
+     "k": "A curve that gets steeper",
+     "a": "A straight line sloping upwards",
+     "b": "A curve that gets less steep",
+     "aw": "A straight line needs the same distance every second. Here the distance gained each second goes 1, 3, 5 then 7 m.",
+     "bw": "A curve that gets less steep needs the distance gained each second to shrink. Here it goes 1, 3, 5 then 7 m."
+    },
+    {
+     "what": "A sledge slides across flat snow.",
+     "d": "0 m, 7 m, 12 m, 15 m, 16 m",
+     "k": "A curve that gets less steep",
+     "a": "A straight line sloping upwards",
+     "b": "A curve that gets steeper",
+     "aw": "A straight line needs the same distance every second. Here the distance gained each second goes 7, 5, 3 then 1 m.",
+     "bw": "A curve that gets steeper needs the distance gained each second to grow. Here it goes 7, 5, 3 then 1 m."
+    },
+    {
+     "what": "A toy train runs along a track.",
+     "d": "0 m, 3 m, 6 m, 9 m, 12 m",
+     "k": "A straight line sloping upwards",
+     "a": "A curve that gets steeper",
+     "b": "A curve that gets less steep",
+     "aw": "A curve that gets steeper needs the distance gained each second to grow. Here it is the same, 3 m.",
+     "bw": "A curve that gets less steep needs the distance gained each second to shrink. Here it is the same, 3 m."
+    },
+    {
+     "what": "A car pulls away from a junction.",
+     "d": "0 m, 2 m, 8 m, 18 m, 32 m",
+     "k": "A curve that gets steeper",
+     "a": "A straight line sloping upwards",
+     "b": "A curve that gets less steep",
+     "aw": "A straight line needs the same distance every second. Here the distance gained each second goes 2, 6, 10 then 14 m.",
+     "bw": "A curve that gets less steep needs the distance gained each second to shrink. Here it goes 2, 6, 10 then 14 m."
+    },
+    {
+     "what": "A puck slides across ice.",
+     "d": "0 m, 9 m, 16 m, 21 m, 24 m",
+     "k": "A curve that gets less steep",
+     "a": "A straight line sloping upwards",
+     "b": "A curve that gets steeper",
+     "aw": "A straight line needs the same distance every second. Here the distance gained each second goes 9, 7, 5 then 3 m.",
+     "bw": "A curve that gets steeper needs the distance gained each second to grow. Here it goes 9, 7, 5 then 3 m."
+    },
+    {
+     "what": "A cyclist rides along a flat road.",
+     "d": "0 m, 6 m, 12 m, 18 m, 24 m",
+     "k": "A straight line sloping upwards",
+     "a": "A curve that gets steeper",
+     "b": "A curve that gets less steep",
+     "aw": "A curve that gets steeper needs the distance gained each second to grow. Here it is the same, 6 m.",
+     "bw": "A curve that gets less steep needs the distance gained each second to shrink. Here it is the same, 6 m."
+    }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-31",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A student looks at the distance-time graph of a lorry. The line is straight and slopes upwards. She says: 'The distance keeps going up, so the lorry is speeding up.'",
+   "tier1": {
+    "q": "What is the lorry's speed actually doing?",
+    "options": [
+     {
+      "t": "It is constant",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It is increasing",
+      "ok": false,
+      "why": "The line is straight, so its gradient, the speed, stays the same. Speeding up would show as a line getting steeper."
+     },
+     {
+      "t": "It is decreasing",
+      "ok": false,
+      "why": "Slowing down would show as a line getting less steep. This line is straight, so the speed is constant."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The gradient of the line does not change.",
+      "ok": true,
+      "why": "",
+      "sup": "It is constant"
+     },
+     {
+      "t": "The distance from the start keeps increasing.",
+      "ok": false,
+      "why": "The distance increases at any speed, even a constant one. It is the gradient that shows the speed.",
+      "sup": "It is increasing"
+     },
+     {
+      "t": "Each second it covers more distance than the second before.",
+      "ok": false,
+      "why": "Not on a straight line: it covers the same distance every second.",
+      "sup": "It is increasing"
+     },
+     {
+      "t": "Each second it covers less distance than the second before.",
+      "ok": false,
+      "why": "Not on a straight line: it covers the same distance every second.",
+      "sup": "It is decreasing"
+     }
+    ]
+   },
+   "feedback": "Speed is the gradient of a distance-time graph. A straight line has the same gradient all the way, so the speed is constant, even though the distance keeps rising.",
+   "key_terms": [
+    "gradient",
+    "speed",
+    "distance-time graph"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-32",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "numeric",
+   "level": 2,
+   "stem": "Two cars, A and B, leave the same junction at the same time and drive along the same straight road. The graph shows their journeys. How far apart are the cars after {T} s?",
+   "unit": {
+    "show": "m"
+   },
+   "variants": [
+    {
+     "A": 8,
+     "B": 5,
+     "T": 20,
+     "yA": 320,
+     "yB": 200,
+     "dA": 160,
+     "dB": 100,
+     "answer": 60
+    },
+    {
+     "A": 8,
+     "B": 5,
+     "T": 30,
+     "yA": 320,
+     "yB": 200,
+     "dA": 240,
+     "dB": 150,
+     "answer": 90
+    },
+    {
+     "A": 10,
+     "B": 6,
+     "T": 20,
+     "yA": 400,
+     "yB": 240,
+     "dA": 200,
+     "dB": 120,
+     "answer": 80
+    },
+    {
+     "A": 10,
+     "B": 6,
+     "T": 30,
+     "yA": 400,
+     "yB": 240,
+     "dA": 300,
+     "dB": 180,
+     "answer": 120
+    },
+    {
+     "A": 9,
+     "B": 4,
+     "T": 20,
+     "yA": 360,
+     "yB": 160,
+     "dA": 180,
+     "dB": 80,
+     "answer": 100
+    },
+    {
+     "A": 7,
+     "B": 3,
+     "T": 30,
+     "yA": 280,
+     "yB": 120,
+     "dA": 210,
+     "dB": 90,
+     "answer": 120
+    }
+   ],
+   "feedback": "Read each car's distance at that time and subtract: the vertical gap between the lines is how far apart the cars are.",
+   "key_terms": [
+    "distance-time graph",
+    "distance"
+   ],
+   "tests": {
+    "wrong_from": [
+     "dA",
+     "dB",
+     "dA+dB"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in s",
+    "ylabel": "distance in m",
+    "xmax": 40,
+    "xstep": 10,
+    "ymax": 400,
+    "ystep": 50,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        40,
+        "{yA}"
+       ]
+      ],
+      "label": "A"
+     },
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        40,
+        "{yB}"
+       ]
+      ],
+      "label": "B"
+     }
+    ]
+   },
+   "tol": {
+    "abs": 10
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-33",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student measures how far a trolley has rolled down a ramp at different times. She describes how she will plot her results.",
+   "lines": [
+    "I put time on the horizontal axis and distance on the vertical axis.",
+    "I label each axis with the quantity and its unit.",
+    "I mark each point with a small, neat cross.",
+    "I join each point to the next one with a ruler."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "I draw one line of best fit, straight or curved as the points show.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "I draw one line of best fit, always straight, with a ruler.",
+      "ok": false,
+      "why": "If the points lie on a curve, a straight line won't fit them. Draw a smooth curve of best fit when the points curve."
+     },
+     {
+      "t": "I draw a smooth curve that passes through every single point.",
+      "ok": false,
+      "why": "Measured results scatter a little, so the line needn't pass through every point. Draw one line of best fit."
+     },
+     {
+      "t": "I draw a straight line from the first point to the last point.",
+      "ok": false,
+      "why": "That ignores all the points in between. Draw one line of best fit through the pattern of all the points."
+     }
+    ]
+   },
+   "feedback": "Plotted results need one line of best fit, straight or a smooth curve, following the pattern of the points. Joining point to point with straight pieces is not a line of best fit.",
+   "key_terms": [
+    "line of best fit",
+    "distance-time graph"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-34",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "twotier",
+   "level": 2,
+   "stem": "The graph shows two trains, A and B, on parallel tracks. Both distances are measured from the same signal post.",
+   "tier1": {
+    "q": "Which train is moving faster?",
+    "options": [
+     {
+      "t": "Neither is faster",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Train A is faster",
+      "ok": false,
+      "why": "A is further from the signal post, but it is not moving faster: both lines rise 200 m in 40 s, so both speeds are 5 m/s."
+     },
+     {
+      "t": "Train B is faster",
+      "ok": false,
+      "why": "B never catches up: the gap stays 50 m all the way. Both lines rise 200 m in 40 s, so both speeds are 5 m/s."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "How does the graph show this?",
+    "options": [
+     {
+      "t": "Their lines have the same gradient.",
+      "ok": true,
+      "why": "",
+      "sup": "Neither is faster"
+     },
+     {
+      "t": "A's line is higher up the graph.",
+      "ok": false,
+      "why": "Higher up means further from the signal post, not faster. Speed is the gradient, and the gradients are the same.",
+      "sup": "Train A is faster"
+     },
+     {
+      "t": "A's line reaches a greater distance.",
+      "ok": false,
+      "why": "A started further along. Both lines rise by the same 200 m in 40 s: the same gradient, the same speed.",
+      "sup": "Train A is faster"
+     },
+     {
+      "t": "B's line starts lower, so B must go faster to keep up.",
+      "ok": false,
+      "why": "B doesn't keep up any better: the gap stays 50 m. Both have the same gradient, so the same speed.",
+      "sup": "Train B is faster"
+     }
+    ]
+   },
+   "feedback": "Speed is the gradient of a distance-time graph, not how high the line is. Parallel lines have the same gradient: the same speed.",
+   "key_terms": [
+    "gradient",
+    "speed",
+    "distance-time graph"
+   ],
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in s",
+    "ylabel": "distance from the signal post in m",
+    "xmax": 40,
+    "xstep": 10,
+    "ymax": 300,
+    "ystep": 50,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        50
+       ],
+       [
+        40,
+        250
+       ]
+      ],
+      "label": "A"
+     },
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        40,
+        200
+       ]
+      ],
+      "label": "B"
+     }
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-35",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "mcq",
+   "level": 2,
+   "stem": "The graph shows a car speeding up from rest. At 10 s the line is at 120 m. What does this reading tell you?",
+   "options": [
+    {
+     "t": "The car is 120 m from its start after 10 s.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The car's speed at 10 s is exactly 12 m/s.",
+     "ok": false,
+     "why": "120 ÷ 10 = 12 m/s is the average speed over the first 10 s. The car is speeding up, so at 10 s it is going faster than that."
+    },
+    {
+     "t": "The car travels 120 m in every 10 s.",
+     "ok": false,
+     "why": "That would only be true at a constant speed. The car is speeding up, so it covers more distance in each 10 s than in the 10 s before."
+    },
+    {
+     "t": "The car's speed at 10 s is 120 m/s.",
+     "ok": false,
+     "why": "120 m is a distance, read off the vertical axis. Speed is the gradient of the line, not a reading."
+    }
+   ],
+   "feedback": "A point on a distance-time graph tells you how far the object is from its start at that time. The speed is the gradient.",
+   "key_terms": [
+    "distance-time graph",
+    "speed",
+    "gradient"
+   ],
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in s",
+    "ylabel": "distance in m",
+    "xmax": 10,
+    "xstep": 2,
+    "ymax": 140,
+    "ystep": 20,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        0.0
+       ],
+       [
+        1,
+        1.2
+       ],
+       [
+        2,
+        4.8
+       ],
+       [
+        3,
+        10.8
+       ],
+       [
+        4,
+        19.2
+       ],
+       [
+        5,
+        30.0
+       ],
+       [
+        6,
+        43.2
+       ],
+       [
+        7,
+        58.8
+       ],
+       [
+        8,
+        76.8
+       ],
+       [
+        9,
+        97.2
+       ],
+       [
+        10,
+        120.0
+       ]
+      ]
+     }
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-36",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "numeric",
+   "level": 2,
+   "stem": "The graph shows the first 40 s of a train's journey. The train carries on at the same speed. How far from the start will it be after {T} s?",
+   "unit": {
+    "show": "m"
+   },
+   "variants": [
+    {
+     "y40": 200,
+     "T": 60,
+     "answer": 300
+    },
+    {
+     "y40": 320,
+     "T": 70,
+     "answer": 560
+    },
+    {
+     "y40": 240,
+     "T": 90,
+     "answer": 540
+    },
+    {
+     "y40": 280,
+     "T": 50,
+     "answer": 350
+    },
+    {
+     "y40": 360,
+     "T": 60,
+     "answer": 540
+    },
+    {
+     "y40": 160,
+     "T": 100,
+     "answer": 400
+    }
+   ],
+   "feedback": "Find the speed from the gradient (distance ÷ time for the straight line), then distance = speed × time for the whole time from the start.",
+   "key_terms": [
+    "gradient",
+    "speed",
+    "distance-time graph"
+   ],
+   "tests": {
+    "wrong_from": [
+     "y40",
+     "y40/40*(T-40)",
+     "y40+T"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in s",
+    "ylabel": "distance in m",
+    "xmax": 40,
+    "xstep": 10,
+    "ymax": 400,
+    "ystep": 50,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        40,
+        "{y40}"
+       ]
+      ]
+     }
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S3-61",
    "star": "S3",
    "spec": "P1.3",
@@ -18825,6 +19746,688 @@
    "source": "original"
   },
   {
+   "id": "S7-22",
+   "star": "S7",
+   "spec": "P1.15",
+   "type": "columns",
+   "level": 2,
+   "stem": "Two forces act on a crate along a straight line: 30 N to the right and 50 N to the left. A student adds a third force along the same line so that the three forces balance. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Size of the third force",
+     "options": [
+      {
+       "t": "20 N",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "80 N",
+       "ok": false,
+       "why": "That adds the two forces. They act in opposite directions, so the resultant is 50 − 30 = 20 N, and the third force must cancel just that."
+      },
+      {
+       "t": "50 N",
+       "ok": false,
+       "why": "That matches the larger force, but the 30 N already cancels part of it. Only 50 − 30 = 20 N is left over to cancel."
+      }
+     ]
+    },
+    {
+     "q": "Direction of the third force",
+     "options": [
+      {
+       "t": "To the right",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "To the left",
+       "ok": false,
+       "why": "The two forces already leave 20 N to the left. Another force to the left would make it bigger, not cancel it."
+      },
+      {
+       "t": "Either way, if the size is right",
+       "ok": false,
+       "why": "Direction matters: forces are vectors. To cancel 20 N to the left, the third force must act to the right."
+      }
+     ]
+    }
+   ],
+   "feedback": "The first two forces give 50 − 30 = 20 N to the left. To balance, the third force must be 20 N to the right, so the resultant is zero.",
+   "key_terms": [
+    "resultant force",
+    "balanced forces",
+    "direction"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S7-23",
+   "star": "S7",
+   "spec": "P1.15",
+   "type": "columns",
+   "level": 2,
+   "stem": "A skydiver is falling. Her weight is 700 N. When she opens her parachute, the air resistance on her suddenly rises to 1500 N. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Resultant force just after the parachute opens",
+     "options": [
+      {
+       "t": "800 N upwards",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "800 N downwards",
+       "ok": false,
+       "why": "Air resistance (up) is now bigger than her weight (down), so the resultant acts upwards."
+      },
+      {
+       "t": "2200 N downwards",
+       "ok": false,
+       "why": "That adds the two forces, and the larger one acts upwards. They act in opposite directions, so subtract: 1500 − 700 = 800 N upwards."
+      },
+      {
+       "t": "0 N",
+       "ok": false,
+       "why": "1500 N and 700 N aren't equal, so they don't balance: 800 N is left over, upwards."
+      }
+     ]
+    },
+    {
+     "q": "What she does next",
+     "options": [
+      {
+       "t": "Keeps falling, but slows down",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Starts to move upwards",
+       "ok": false,
+       "why": "An upward resultant force slows her fall. It doesn't send her upwards while she is still falling."
+      },
+      {
+       "t": "Keeps falling at the same speed",
+       "ok": false,
+       "why": "A resultant force changes the speed. Here it acts against her motion, so she slows down."
+      },
+      {
+       "t": "Keeps falling, and speeds up",
+       "ok": false,
+       "why": "Speeding up downwards needs a downward resultant force. This one acts upwards."
+      }
+     ]
+    }
+   ],
+   "feedback": "Resultant = 1500 − 700 = 800 N upwards, against her motion. She keeps falling, but slows down, until the air resistance falls back to 700 N and the forces balance.",
+   "key_terms": [
+    "resultant force",
+    "weight",
+    "air resistance"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S7-24",
+   "star": "S7",
+   "spec": "P1.15",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A hot-air balloon rises at a constant speed. The upthrust on it is {Us} N and its weight is {Ws} N. The only other force on it is air resistance. What is the size of the air resistance?",
+   "unit": {
+    "show": "N"
+   },
+   "variants": [
+    {
+     "U": 5200,
+     "W": 4800,
+     "Us": "5200",
+     "Ws": "4800",
+     "answer": 400
+    },
+    {
+     "U": 8600,
+     "W": 8100,
+     "Us": "8600",
+     "Ws": "8100",
+     "answer": 500
+    },
+    {
+     "U": 12500,
+     "W": 11800,
+     "Us": "12 500",
+     "Ws": "11 800",
+     "answer": 700
+    },
+    {
+     "U": 3900,
+     "W": 3650,
+     "Us": "3900",
+     "Ws": "3650",
+     "answer": 250
+    },
+    {
+     "U": 7000,
+     "W": 6200,
+     "Us": "7000",
+     "Ws": "6200",
+     "answer": 800
+    },
+    {
+     "U": 10400,
+     "W": 9950,
+     "Us": "10 400",
+     "Ws": "9950",
+     "answer": 450
+    }
+   ],
+   "feedback": "Constant speed means the resultant force is zero. The balloon is rising, so air resistance acts downwards with the weight: upthrust = weight + air resistance.",
+   "key_terms": [
+    "resultant force",
+    "balanced forces",
+    "upthrust"
+   ],
+   "tests": {
+    "wrong_from": [
+     "U+W",
+     "U",
+     "W"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S7-25",
+   "star": "S7",
+   "spec": "P1.15",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "In which of these is the resultant force on the object zero? Choose all that apply.",
+   "options": [
+    {
+     "t": "A book lying still on a table",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A plane cruising level, in a straight line, at 250 m/s",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A skydiver falling at a steady speed",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A ball at the very top of its flight, after being thrown straight up",
+     "ok": false,
+     "why": "It is still for an instant, but its weight still acts and nothing balances it. The resultant force is its weight, downwards."
+    },
+    {
+     "t": "A car braking at a red light",
+     "ok": false,
+     "why": "The car is slowing down, so there is a resultant force, acting backwards."
+    },
+    {
+     "t": "A bus pulling away from a bus stop",
+     "ok": false,
+     "why": "The bus is speeding up, so there is a resultant force, acting forwards."
+    }
+   ],
+   "feedback": "The resultant force is zero when an object stays at rest or keeps moving at a constant speed in a straight line. Speeding up, slowing down, or being acted on by only one force means there is a resultant.",
+   "key_terms": [
+    "resultant force",
+    "balanced forces"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S7-26",
+   "star": "S7",
+   "spec": "P1.15",
+   "type": "typed",
+   "level": 2,
+   "stem": "A car is moving forwards. The driver brakes and the car slows down. In which direction is the resultant force on the car while it slows down?",
+   "answer_hint": "A word or a short phrase",
+   "accept": [
+    "backwards",
+    "backward",
+    "back",
+    "to the back",
+    "towards the back",
+    "rearwards",
+    "to the rear",
+    "towards the rear",
+    "behind",
+    "opposite to its motion",
+    "opposite to the motion",
+    "opposite to the direction of motion",
+    "in the opposite direction to its motion",
+    "the opposite direction to its motion",
+    "opposite direction to motion",
+    "against its motion",
+    "against the motion",
+    "against the direction of motion",
+    "against the direction it is moving",
+    "opposite to the way it is moving",
+    "the opposite way to its motion",
+    "backwards, against the motion",
+    "backwards (opposite to the motion)",
+    "backwards opposite to motion"
+   ],
+   "reject": [
+    "forwards",
+    "forward",
+    "in the direction of motion",
+    "the same direction as its motion",
+    "in the direction it is moving",
+    "downwards",
+    "down",
+    "upwards",
+    "none",
+    "zero",
+    "no direction",
+    "there is no resultant force"
+   ],
+   "tests": {
+    "right": [
+     "Backwards",
+     "backwords",
+     "backwrds",
+     "back",
+     "towards the back of the car",
+     "opposite to the direction it is moving",
+     "against its motion",
+     "the opposite way to how it is moving",
+     "backwards, opposite to its motion",
+     "it acts backwards",
+     "against the direction of travel",
+     "opposite to the direction of travel",
+     "to the rear",
+     "backward"
+    ],
+    "wrong": [
+     "forwards",
+     "forward",
+     "the same way it is moving",
+     "in the direction of travel",
+     "downwards",
+     "none",
+     "0 N",
+     "zero",
+     "it is not backwards",
+     "not against the motion",
+     "forwards and backwards",
+     "in the same direction as the motion"
+    ]
+   },
+   "feedback": "A resultant force against the motion slows an object down. The car slows while moving forwards, so the resultant force acts backwards.",
+   "key_terms": [
+    "resultant force",
+    "direction"
+   ],
+   "reject_why": {
+    "forwards": "A forward resultant force would speed the car up. It is slowing down, so the resultant acts backwards.",
+    "forward": "A forward resultant force would speed the car up. It is slowing down, so the resultant acts backwards.",
+    "in the direction of motion": "A resultant in the direction of motion speeds an object up. Slowing down needs it backwards.",
+    "the same direction as its motion": "A resultant in the direction of motion speeds an object up. Slowing down needs it backwards.",
+    "in the direction it is moving": "A resultant in the direction of motion speeds an object up. Slowing down needs it backwards.",
+    "downwards": "The weight and the road's push cancel. The resultant force that slows the car acts backwards.",
+    "down": "The weight and the road's push cancel. The resultant force that slows the car acts backwards.",
+    "upwards": "The up and down forces cancel. The resultant force that slows the car acts backwards.",
+    "none": "The car is slowing down, so there is a resultant force. It acts backwards.",
+    "zero": "The car is slowing down, so there is a resultant force. It acts backwards.",
+    "no direction": "The car is slowing down, so there is a resultant force. It acts backwards.",
+    "there is no resultant force": "The car is slowing down, so there is a resultant force. It acts backwards."
+   },
+   "accept_if": [
+    [
+     "backwards"
+    ],
+    [
+     "backward"
+    ],
+    [
+     "back"
+    ],
+    [
+     "rear"
+    ],
+    [
+     "rearwards"
+    ],
+    [
+     "behind"
+    ],
+    [
+     "opposite",
+     "motion"
+    ],
+    [
+     "opposite",
+     "moving"
+    ],
+    [
+     "opposite",
+     "travel"
+    ],
+    [
+     "opposite",
+     "way"
+    ],
+    [
+     "against",
+     "motion"
+    ],
+    [
+     "against",
+     "moving"
+    ],
+    [
+     "against",
+     "travel"
+    ]
+   ],
+   "reject_words": [
+    "forward",
+    "forwards",
+    "not",
+    "same",
+    "down",
+    "downwards",
+    "upwards",
+    "isnt",
+    "and"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S7-27",
+   "star": "S7",
+   "spec": "P1.15",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Two forces act on an object along the same straight line: one of 6 N and one of 4 N. Which of these could be the size of the resultant force? Choose all that apply.",
+   "options": [
+    {
+     "t": "2 N",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "10 N",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "0 N",
+     "ok": false,
+     "why": "Only equal forces in opposite directions cancel. 6 N and 4 N in opposite directions leave 6 − 4 = 2 N."
+    },
+    {
+     "t": "6 N",
+     "ok": false,
+     "why": "The larger force doesn't simply win on its own: the 4 N adds to it (10 N) or takes away from it (2 N)."
+    }
+   ],
+   "feedback": "Along a line, forces in the same direction add (6 + 4 = 10 N) and forces in opposite directions subtract (6 − 4 = 2 N).",
+   "key_terms": [
+    "resultant force",
+    "direction"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S7-28",
+   "star": "S7",
+   "spec": "P1.15",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A student pushes a heavy wardrobe with a force of 200 N, but it does not move. What is the friction force from the floor on the wardrobe?",
+   "options": [
+    {
+     "t": "200 N, so the resultant force is zero",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "More than 200 N, so the push can't win",
+     "ok": false,
+     "why": "If friction were bigger than the push, there would be a resultant force towards her and the wardrobe would slide towards her. Friction only matches the push."
+    },
+    {
+     "t": "0 N, as friction only acts on moving things",
+     "ok": false,
+     "why": "With no friction, the 200 N push would be a resultant force and the wardrobe would move. Friction acts as soon as something tries to slide."
+    },
+    {
+     "t": "It depends on its weight, not on the push",
+     "ok": false,
+     "why": "Weight sets the largest friction the floor can give. Below that, friction just matches the push, so here it is 200 N."
+    }
+   ],
+   "feedback": "The wardrobe stays at rest, so the resultant force is zero: friction is equal and opposite to the push, 200 N.",
+   "key_terms": [
+    "friction",
+    "resultant force",
+    "balanced forces"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S7-29",
+   "star": "S7",
+   "spec": "P1.15",
+   "type": "columns",
+   "level": 2,
+   "stem": "A crane lifts a crate upwards at a constant speed. A student draws a force diagram of the crate. The tension in the cable is an upward arrow 4 cm long. She adds one arrow for the only other force on the crate. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Label for the new arrow",
+     "options": [
+      {
+       "t": "Weight",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Gravity",
+       "ok": false,
+       "why": "Gravity is the cause, not the name of the force. Examiners want weight (or gravitational force)."
+      },
+      {
+       "t": "Mass",
+       "ok": false,
+       "why": "Mass, in kg, is not a force. The downward force is the weight, in N."
+      }
+     ]
+    },
+    {
+     "q": "The new arrow",
+     "options": [
+      {
+       "t": "Downwards, 4 cm long",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Downwards, shorter than 4 cm",
+       "ok": false,
+       "why": "The crate is rising, but at a constant speed, so the forces balance. The weight arrow must be the same length as the tension arrow."
+      },
+      {
+       "t": "Downwards, longer than 4 cm",
+       "ok": false,
+       "why": "A bigger weight would give a resultant force downwards and the crate would slow down. At a constant speed the arrows are equal."
+      }
+     ]
+    }
+   ],
+   "feedback": "Constant speed means balanced forces: the weight arrow points down and is the same length as the tension arrow. Label it weight, not gravity.",
+   "key_terms": [
+    "weight",
+    "tension",
+    "balanced forces"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S7-30",
+   "star": "S7",
+   "spec": "P1.15",
+   "type": "twotier",
+   "level": 3,
+   "stem": "A lift is moving downwards and speeding up.",
+   "tier1": {
+    "q": "How does the tension in the lift's cable compare with the lift's weight?",
+    "options": [
+     {
+      "t": "Less than the weight",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "More than the weight",
+      "ok": false,
+      "why": "That gives an upward resultant force, which would slow a lift moving down. This lift is speeding up downwards."
+     },
+     {
+      "t": "Equal to the weight",
+      "ok": false,
+      "why": "Equal forces give zero resultant force and a constant speed. This lift is speeding up."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The resultant force must act downwards.",
+      "ok": true,
+      "why": "",
+      "sup": "Less than the weight"
+     },
+     {
+      "t": "The cable has to hold up the lift as well as move it.",
+      "ok": false,
+      "why": "Holding the lift up at a steady speed needs tension equal to the weight. Speeding up downwards needs less.",
+      "sup": "More than the weight"
+     },
+     {
+      "t": "It moves down, so the cable pulls harder to control it.",
+      "ok": false,
+      "why": "Pulling harder than the weight would give an upward resultant and slow the lift. It is speeding up, so the tension is less.",
+      "sup": "More than the weight"
+     },
+     {
+      "t": "The lift is moving, so the forces on it must balance.",
+      "ok": false,
+      "why": "Balanced forces give a constant speed. Speeding up needs a resultant force.",
+      "sup": "Equal to the weight"
+     }
+    ]
+   },
+   "feedback": "Speeding up downwards needs a downward resultant force, so the weight (down) must be bigger than the tension (up).",
+   "key_terms": [
+    "resultant force",
+    "tension",
+    "weight"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S7-31",
+   "star": "S7",
+   "spec": "P1.15",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A boat's engine gives a forward thrust of 900 N. Water drag of 600 N acts backwards. Which single change would make the resultant force on the boat zero? Choose all that apply.",
+   "options": [
+    {
+     "t": "Reduce the thrust by 300 N",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Increase the drag by 300 N",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Increase the thrust by 300 N",
+     "ok": false,
+     "why": "That gives 1200 N forwards against 600 N backwards: a 600 N resultant forwards."
+    },
+    {
+     "t": "Reduce the drag by 300 N",
+     "ok": false,
+     "why": "That gives 900 N forwards against 300 N backwards: a 600 N resultant forwards."
+    },
+    {
+     "t": "Reduce the thrust by 600 N",
+     "ok": false,
+     "why": "That gives 300 N forwards against 600 N backwards: a 300 N resultant backwards."
+    },
+    {
+     "t": "Increase the drag by 600 N",
+     "ok": false,
+     "why": "That gives 900 N forwards against 1200 N backwards: a 300 N resultant backwards."
+    }
+   ],
+   "feedback": "The resultant now is 900 − 600 = 300 N forwards. To make it zero, the forward and backward forces must be equal: 600 N and 600 N, or 900 N and 900 N.",
+   "key_terms": [
+    "resultant force",
+    "balanced forces"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S7-61",
    "star": "S7",
    "spec": "P1.15",
@@ -21683,6 +23286,629 @@
    "source": "original"
   },
   {
+   "id": "S8-21",
+   "star": "S8",
+   "spec": "P1.17",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A van carries a load. With the load, a resultant force of {Fs} N gives the van an acceleration of {a} m/s². The empty van has a mass of {mv} kg. What is the mass of the load?",
+   "unit": {
+    "show": "kg"
+   },
+   "variants": [
+    {
+     "F": 6000,
+     "Fs": "6000",
+     "a": 2.5,
+     "mv": 1800,
+     "answer": 600
+    },
+    {
+     "F": 9000,
+     "Fs": "9000",
+     "a": 2,
+     "mv": 3800,
+     "answer": 700
+    },
+    {
+     "F": 3600,
+     "Fs": "3600",
+     "a": 1.2,
+     "mv": 2500,
+     "answer": 500
+    },
+    {
+     "F": 7200,
+     "Fs": "7200",
+     "a": 3,
+     "mv": 2000,
+     "answer": 400
+    },
+    {
+     "F": 5600,
+     "Fs": "5600",
+     "a": 2,
+     "mv": 2300,
+     "answer": 500
+    },
+    {
+     "F": 10000,
+     "Fs": "10 000",
+     "a": 2.5,
+     "mv": 3200,
+     "answer": 800
+    }
+   ],
+   "feedback": "First the total mass: m = F ÷ a. Then take away the mass of the empty van to leave the load.",
+   "key_terms": [
+    "mass",
+    "resultant force",
+    "acceleration"
+   ],
+   "tests": {
+    "wrong_from": [
+     "F/a",
+     "F/a+mv",
+     "F*a-mv"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S8-22",
+   "star": "S8",
+   "spec": "P1.17",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A resultant force gives a trolley of mass {m1} kg an acceleration of {a1} m/s². The same resultant force then acts on a trolley of mass {m2} kg. What is its acceleration?",
+   "unit": {
+    "show": "m/s²"
+   },
+   "variants": [
+    {
+     "m1": 2,
+     "a1": 3,
+     "m2": 6,
+     "answer": 1
+    },
+    {
+     "m1": 4,
+     "a1": 1.5,
+     "m2": 3,
+     "answer": 2
+    },
+    {
+     "m1": 0.5,
+     "a1": 6,
+     "m2": 1.5,
+     "answer": 2
+    },
+    {
+     "m1": 1.2,
+     "a1": 2,
+     "m2": 0.8,
+     "answer": 3
+    },
+    {
+     "m1": 3,
+     "a1": 2,
+     "m2": 5,
+     "answer": 1.2
+    },
+    {
+     "m1": 2.5,
+     "a1": 4,
+     "m2": 4,
+     "answer": 2.5
+    }
+   ],
+   "feedback": "Find the force first: F = m × a for the first trolley. Then a = F ÷ m for the second trolley.",
+   "key_terms": [
+    "acceleration",
+    "resultant force",
+    "mass"
+   ],
+   "tests": {
+    "wrong_from": [
+     "a1*m2/m1",
+     "a1",
+     "m1*a1"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S8-23",
+   "star": "S8",
+   "spec": "P1.17",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Force = mass × acceleration. Which of these units is the same as one newton?",
+   "options": [
+    {
+     "t": "kg m/s²",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "kg m/s",
+     "ok": false,
+     "why": "Acceleration is in m/s², not m/s, so kg × m/s² gives kg m/s²."
+    },
+    {
+     "t": "kg m²/s²",
+     "ok": false,
+     "why": "That is the unit of energy (the joule). Force = mass × acceleration: kg × m/s² = kg m/s²."
+    },
+    {
+     "t": "m/s² per kg",
+     "ok": false,
+     "why": "That would be acceleration ÷ mass. Force is mass × acceleration: kg × m/s² = kg m/s²."
+    }
+   ],
+   "feedback": "Units follow the equation: force (N) = mass (kg) × acceleration (m/s²), so 1 N = 1 kg m/s².",
+   "key_terms": [
+    "newton",
+    "acceleration",
+    "mass"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S8-24",
+   "star": "S8",
+   "spec": "P1.17",
+   "type": "columns",
+   "level": 2,
+   "stem": "A cyclist and bike have a total mass of 80 kg. They are moving forwards and slowing down at 2 m/s². Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Size of the resultant force",
+     "options": [
+      {
+       "t": "160 N",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "40 N",
+       "ok": false,
+       "why": "That is mass ÷ acceleration. F = m × a = 80 × 2 = 160 N."
+      },
+      {
+       "t": "800 N",
+       "ok": false,
+       "why": "That is the weight (80 × 10). The force that changes the speed is F = m × a = 80 × 2 = 160 N."
+      }
+     ]
+    },
+    {
+     "q": "Direction of the resultant force",
+     "options": [
+      {
+       "t": "Backwards",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Forwards",
+       "ok": false,
+       "why": "A forward resultant would speed them up. Slowing down needs a resultant force against the motion."
+      },
+      {
+       "t": "None: they are still moving",
+       "ok": false,
+       "why": "Slowing down is a change of speed, so there must be a resultant force: backwards."
+      }
+     ]
+    }
+   ],
+   "feedback": "F = m × a = 80 × 2 = 160 N. They are slowing down, so the resultant force acts against the motion: backwards.",
+   "key_terms": [
+    "resultant force",
+    "acceleration",
+    "deceleration"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S8-25",
+   "star": "S8",
+   "spec": "P1.17",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A student pulls a trolley with different resultant forces and measures its acceleration each time. The graph shows her results. What is the mass of the trolley?",
+   "unit": {
+    "show": "kg"
+   },
+   "variants": [
+    {
+     "Fe": 4,
+     "ae": 8,
+     "ym": 10,
+     "ys": 2,
+     "answer": 0.5
+    },
+    {
+     "Fe": 3,
+     "ae": 2,
+     "ym": 5,
+     "ys": 1,
+     "answer": 1.5
+    },
+    {
+     "Fe": 5,
+     "ae": 4,
+     "ym": 5,
+     "ys": 1,
+     "answer": 1.25
+    },
+    {
+     "Fe": 6,
+     "ae": 3,
+     "ym": 5,
+     "ys": 1,
+     "answer": 2
+    },
+    {
+     "Fe": 5,
+     "ae": 2,
+     "ym": 5,
+     "ys": 1,
+     "answer": 2.5
+    },
+    {
+     "Fe": 4,
+     "ae": 10,
+     "ym": 10,
+     "ys": 2,
+     "answer": 0.4
+    }
+   ],
+   "feedback": "Read a point on the line, such as its end, then m = F ÷ a.",
+   "key_terms": [
+    "mass",
+    "resultant force",
+    "acceleration"
+   ],
+   "tests": {
+    "wrong_from": [
+     "ae/Fe",
+     "Fe*ae"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "resultant force in N",
+    "ylabel": "acceleration in m/s²",
+    "xmax": 6,
+    "xstep": 1,
+    "ymax": "{ym}",
+    "ystep": "{ys}",
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        "{Fe}",
+        "{ae}"
+       ]
+      ]
+     }
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S8-26",
+   "star": "S8",
+   "spec": "P1.17",
+   "type": "numeric",
+   "level": 3,
+   "stem": "Far from any planet, a space probe of mass {m} kg switches on a small engine that gives a thrust of {F} N. No other forces act on it. By how much does the probe's speed increase in {h} hours?",
+   "unit": {
+    "show": "m/s"
+   },
+   "variants": [
+    {
+     "m": 500,
+     "F": 0.25,
+     "h": 10,
+     "answer": 18
+    },
+    {
+     "m": 1000,
+     "F": 0.5,
+     "h": 5,
+     "answer": 9
+    },
+    {
+     "m": 400,
+     "F": 0.1,
+     "h": 8,
+     "answer": 7.2
+    },
+    {
+     "m": 1200,
+     "F": 0.3,
+     "h": 12,
+     "answer": 10.8
+    },
+    {
+     "m": 600,
+     "F": 0.09,
+     "h": 24,
+     "answer": 12.96
+    },
+    {
+     "m": 250,
+     "F": 0.1,
+     "h": 15,
+     "answer": 21.6
+    }
+   ],
+   "feedback": "a = F ÷ m is tiny, but it acts for a long time: change in speed = a × t, with t in seconds (hours × 3600). Even a small force changes the velocity a lot over a long time.",
+   "key_terms": [
+    "acceleration",
+    "resultant force",
+    "change in velocity"
+   ],
+   "tests": {
+    "wrong_from": [
+     "F/m*h",
+     "F/m*h*60",
+     "F/m",
+     "F*m*h*3600"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S8-27",
+   "star": "S8",
+   "spec": "P1.17",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A winch lifts a climber of mass {m} kg (with her kit) straight up. She accelerates upwards at {a} m/s². Take g = 10 N/kg. What tension in the rope is needed?",
+   "unit": {
+    "show": "N"
+   },
+   "variants": [
+    {
+     "m": 80,
+     "a": 0.5,
+     "answer": 840
+    },
+    {
+     "m": 90,
+     "a": 1,
+     "answer": 990
+    },
+    {
+     "m": 75,
+     "a": 0.4,
+     "answer": 780
+    },
+    {
+     "m": 60,
+     "a": 1.5,
+     "answer": 690
+    },
+    {
+     "m": 85,
+     "a": 0.2,
+     "answer": 867
+    },
+    {
+     "m": 100,
+     "a": 0.8,
+     "answer": 1080
+    }
+   ],
+   "feedback": "The rope must hold up her weight (m × g) and give a resultant force of m × a upwards: tension = weight + m × a.",
+   "key_terms": [
+    "resultant force",
+    "tension",
+    "weight"
+   ],
+   "tests": {
+    "wrong_from": [
+     "m*a",
+     "m*10",
+     "m*10-m*a",
+     "m*a+m"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S8-28",
+   "star": "S8",
+   "spec": "P1.17",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A go-kart's engine gives the same driving force each time. Which of these changes would give the go-kart a greater acceleration? Choose all that apply.",
+   "options": [
+    {
+     "t": "A lighter driver",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Smoother wheel bearings, so there is less friction",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A heavier engine that gives the same driving force",
+     "ok": false,
+     "why": "More mass with the same force gives less acceleration: a = F ÷ m."
+    },
+    {
+     "t": "A bigger fuel tank, filled right up",
+     "ok": false,
+     "why": "The extra fuel adds mass, so the same force gives less acceleration."
+    },
+    {
+     "t": "Starting from a higher speed",
+     "ok": false,
+     "why": "Speed isn't in F = m × a. If anything, more air resistance at a higher speed makes the resultant force, and so the acceleration, smaller."
+    }
+   ],
+   "feedback": "a = resultant force ÷ mass. Less mass, or a bigger resultant force (less friction taken away from the driving force), gives a bigger acceleration.",
+   "key_terms": [
+    "acceleration",
+    "resultant force",
+    "mass"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S8-29",
+   "star": "S8",
+   "spec": "P1.17",
+   "type": "twotier",
+   "level": 3,
+   "stem": "A ball is dropped from a tall building. As it falls faster, the air resistance on it increases. Its mass stays the same.",
+   "tier1": {
+    "q": "What happens to the ball's acceleration as it falls?",
+    "options": [
+     {
+      "t": "It decreases",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It increases",
+      "ok": false,
+      "why": "The ball speeds up, but its acceleration is set by the resultant force, which gets smaller as air resistance grows."
+     },
+     {
+      "t": "It stays the same",
+      "ok": false,
+      "why": "That would be true with no air resistance. Here the air resistance grows, so the resultant force falls."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The resultant force on it gets smaller.",
+      "ok": true,
+      "why": "",
+      "sup": "It decreases"
+     },
+     {
+      "t": "Its speed increases, so its acceleration increases.",
+      "ok": false,
+      "why": "Speed and acceleration are different things. The acceleration depends on the resultant force, which is falling.",
+      "sup": "It increases"
+     },
+     {
+      "t": "Air resistance adds to its weight as it speeds up.",
+      "ok": false,
+      "why": "Air resistance acts upwards, against the motion, so it takes away from the weight.",
+      "sup": "It increases"
+     },
+     {
+      "t": "Its weight doesn't change, so neither does its acceleration.",
+      "ok": false,
+      "why": "The acceleration depends on the resultant force: weight − air resistance. That gets smaller.",
+      "sup": "It stays the same"
+     }
+    ]
+   },
+   "feedback": "Resultant force = weight − air resistance. The air resistance grows, so the resultant force falls, and with the same mass, a = F ÷ m falls too.",
+   "key_terms": [
+    "resultant force",
+    "acceleration",
+    "air resistance"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S8-30",
+   "star": "S8",
+   "spec": "P1.17",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A student investigates how the mass of a trolley affects its acceleration. She adds masses to the trolley and measures its acceleration each time. Which quantity must she keep the same?",
+   "options": [
+    {
+     "t": "The resultant force on the trolley",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The acceleration of the trolley",
+     "ok": false,
+     "why": "The acceleration is what she measures: it is meant to change as the mass changes."
+    },
+    {
+     "t": "The mass of the trolley",
+     "ok": false,
+     "why": "The mass is what she changes on purpose. She must keep the resultant force the same."
+    },
+    {
+     "t": "The trolley's speed at the end of the runway",
+     "ok": false,
+     "why": "That changes as a result of the acceleration, so she can't keep it the same. Keep the resultant force the same."
+    }
+   ],
+   "feedback": "a depends on both F and m. To see the effect of the mass alone, keep the resultant force the same.",
+   "key_terms": [
+    "resultant force",
+    "mass",
+    "acceleration"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S8-61",
    "star": "S8",
    "spec": "P1.17",
@@ -23588,6 +25814,611 @@
    "key_terms": [
     "weight",
     "upthrust"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-21",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A flask stands on a top-pan balance while a gas escapes from it. The reading falls from {s1} g to {s2} g. Take g = 10 N/kg. By how much has the weight of the flask and its contents fallen? Give your answer in mN.",
+   "unit": {
+    "show": "mN"
+   },
+   "variants": [
+    {
+     "m1": 250.0,
+     "m2": 248.6,
+     "s1": "250.0",
+     "s2": "248.6",
+     "answer": 14
+    },
+    {
+     "m1": 182.5,
+     "m2": 180.3,
+     "s1": "182.5",
+     "s2": "180.3",
+     "answer": 22
+    },
+    {
+     "m1": 304.2,
+     "m2": 303.5,
+     "s1": "304.2",
+     "s2": "303.5",
+     "answer": 7
+    },
+    {
+     "m1": 126.8,
+     "m2": 124.2,
+     "s1": "126.8",
+     "s2": "124.2",
+     "answer": 26
+    },
+    {
+     "m1": 215.0,
+     "m2": 213.8,
+     "s1": "215.0",
+     "s2": "213.8",
+     "answer": 12
+    },
+    {
+     "m1": 98.4,
+     "m2": 95.9,
+     "s1": "98.4",
+     "s2": "95.9",
+     "answer": 25
+    }
+   ],
+   "feedback": "Change in mass in kg (g ÷ 1000), then W = m × g gives the change in weight in N. × 1000 for mN.",
+   "key_terms": [
+    "weight",
+    "mass",
+    "gravitational field strength"
+   ],
+   "tests": {
+    "wrong_from": [
+     "(m1-m2)/100",
+     "(m1-m2)*100",
+     "(m1-m2)*10000",
+     "(m1-m2)"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-22",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "columns",
+   "level": 1,
+   "stem": "What does each instrument measure? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Newton meter",
+     "options": [
+      {
+       "t": "Weight",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Mass",
+       "ok": false,
+       "why": "A newton meter is a spring that measures a force, in newtons. Hanging an object from it measures its weight."
+      },
+      {
+       "t": "Gravitational field strength",
+       "ok": false,
+       "why": "It reads a force in N, so it gives the weight. Divide by the mass to get g."
+      }
+     ]
+    },
+    {
+     "q": "Top-pan balance",
+     "options": [
+      {
+       "t": "Mass",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Weight",
+       "ok": false,
+       "why": "A top-pan balance reads in grams or kilograms, the units of mass."
+      },
+      {
+       "t": "Gravitational field strength",
+       "ok": false,
+       "why": "It reads in grams or kilograms, the units of mass."
+      }
+     ]
+    }
+   ],
+   "feedback": "A newton meter measures weight, a force in N. A balance gives mass, in g or kg.",
+   "key_terms": [
+    "weight",
+    "mass",
+    "newton meter"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-23",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "numeric",
+   "level": 3,
+   "stem": "On Earth, where g = 10 N/kg, the heaviest crate an astronaut can lift has a mass of {mE} kg. On {place}, where g = {g} N/kg, she can pull upwards with the same largest force. What is the mass of the heaviest crate she can lift there?",
+   "unit": {
+    "show": "kg"
+   },
+   "variants": [
+    {
+     "mE": 60,
+     "place": "the Moon",
+     "g": 1.6,
+     "answer": 375
+    },
+    {
+     "mE": 40,
+     "place": "the Moon",
+     "g": 1.6,
+     "answer": 250
+    },
+    {
+     "mE": 48,
+     "place": "the Moon",
+     "g": 1.6,
+     "answer": 300
+    },
+    {
+     "mE": 37,
+     "place": "Mars",
+     "g": 3.7,
+     "answer": 100
+    },
+    {
+     "mE": 74,
+     "place": "Mars",
+     "g": 3.7,
+     "answer": 200
+    },
+    {
+     "mE": 55.5,
+     "place": "Mars",
+     "g": 3.7,
+     "answer": 150
+    }
+   ],
+   "feedback": "Her largest force is the weight of the heaviest crate on Earth: W = m × g. On the new world, m = W ÷ g there, so a bigger mass weighs that much.",
+   "key_terms": [
+    "weight",
+    "mass",
+    "gravitational field strength"
+   ],
+   "tests": {
+    "wrong_from": [
+     "mE",
+     "mE*g/10",
+     "mE*10",
+     "mE*10*g"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-24",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "twotier",
+   "level": 2,
+   "stem": "The graph shows how the weight of an object depends on its mass on two planets, A and B.",
+   "tier1": {
+    "q": "Which planet has the greater gravitational field strength?",
+    "options": [
+     {
+      "t": "Planet A",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Planet B",
+      "ok": false,
+      "why": "B's line reaches a greater weight only because it goes on to a greater mass. For each kilogram, A gives 8 N and B only 4 N."
+     },
+     {
+      "t": "Both the same",
+      "ok": false,
+      "why": "The lines have different gradients. A: 64 ÷ 8 = 8 N/kg. B: 80 ÷ 20 = 4 N/kg."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "How does the graph show this?",
+    "options": [
+     {
+      "t": "Its line is steeper: more newtons on each kilogram.",
+      "ok": true,
+      "why": "",
+      "sup": "Planet A"
+     },
+     {
+      "t": "Its line reaches a greater weight.",
+      "ok": false,
+      "why": "That depends on how far the line goes. Compare the weight for each kilogram: the gradient.",
+      "sup": "Planet B"
+     },
+     {
+      "t": "Its line goes on to a greater mass.",
+      "ok": false,
+      "why": "The range of masses tested doesn't set g. The gradient (weight ÷ mass) does.",
+      "sup": "Planet B"
+     },
+     {
+      "t": "Both lines are straight and start at the origin.",
+      "ok": false,
+      "why": "That shows weight is proportional to mass on each planet, not that g is the same. The gradients differ.",
+      "sup": "Both the same"
+     }
+    ]
+   },
+   "feedback": "g = W ÷ m, the gradient of a weight-mass graph. A: 64 ÷ 8 = 8 N/kg. B: 80 ÷ 20 = 4 N/kg.",
+   "key_terms": [
+    "gravitational field strength",
+    "gradient",
+    "weight"
+   ],
+   "graph": {
+    "kind": "line",
+    "xlabel": "mass in kg",
+    "ylabel": "weight in N",
+    "xmax": 20,
+    "xstep": 2,
+    "ymax": 80,
+    "ystep": 10,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        8,
+        64
+       ]
+      ],
+      "label": "A"
+     },
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        20,
+        80
+       ]
+      ],
+      "label": "B"
+     }
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-25",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A car has a mass of 1200 kg. On Earth, g = 10 N/kg. A student calculates its weight in kN.",
+   "lines": [
+    "W = m × g",
+    "= 1200 × 10",
+    "= 12 000 N",
+    "= 120 kN"
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "= 12 kN",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "= 1.2 kN",
+      "ok": false,
+      "why": "1 kN = 1000 N, so divide by 1000: 12 000 ÷ 1000 = 12 kN, not 1.2."
+     },
+     {
+      "t": "= 1200 kN",
+      "ok": false,
+      "why": "That divides by 10. 1 kN = 1000 N, so 12 000 N = 12 kN."
+     },
+     {
+      "t": "= 0.012 kN",
+      "ok": false,
+      "why": "That divides by 1000 twice. 12 000 N ÷ 1000 = 12 kN."
+     }
+    ]
+   },
+   "feedback": "W = 1200 × 10 = 12 000 N. 1 kN = 1000 N, so the weight is 12 kN.",
+   "key_terms": [
+    "weight",
+    "kilonewton"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-26",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A sign in a lift says: maximum load {Ls} N. Take g = 10 N/kg. Each passenger has a mass of about {mp} kg. What is the largest number of passengers the lift can carry?",
+   "unit": {
+    "show": "passengers"
+   },
+   "variants": [
+    {
+     "L": 8000,
+     "Ls": "8000",
+     "mp": 80,
+     "answer": 10
+    },
+    {
+     "L": 6400,
+     "Ls": "6400",
+     "mp": 80,
+     "answer": 8
+    },
+    {
+     "L": 9000,
+     "Ls": "9000",
+     "mp": 75,
+     "answer": 12
+    },
+    {
+     "L": 5600,
+     "Ls": "5600",
+     "mp": 70,
+     "answer": 8
+    },
+    {
+     "L": 12000,
+     "Ls": "12 000",
+     "mp": 80,
+     "answer": 15
+    },
+    {
+     "L": 7200,
+     "Ls": "7200",
+     "mp": 90,
+     "answer": 8
+    }
+   ],
+   "feedback": "The load is a weight, in N. Each passenger weighs m × g = mass × 10 N. Number = maximum load ÷ weight of one passenger.",
+   "key_terms": [
+    "weight",
+    "mass"
+   ],
+   "tests": {
+    "wrong_from": [
+     "L/mp",
+     "L*10/mp"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-27",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A rock of mass 10 kg is on a planet where g = 4 N/kg. A second rock is on a planet where g = 8 N/kg. The two rocks have the same weight. What is the mass of the second rock?",
+   "options": [
+    {
+     "t": "5 kg",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "20 kg",
+     "ok": false,
+     "why": "A bigger g means each kilogram weighs more, so a smaller mass gives the same weight: 40 ÷ 8 = 5 kg."
+    },
+    {
+     "t": "10 kg",
+     "ok": false,
+     "why": "The same weight doesn't mean the same mass when g is different. W = 10 × 4 = 40 N, so m = 40 ÷ 8 = 5 kg."
+    },
+    {
+     "t": "40 kg",
+     "ok": false,
+     "why": "40 N is the weight of each rock. The mass of the second rock is 40 ÷ 8 = 5 kg."
+    }
+   ],
+   "feedback": "First rock: W = 10 × 4 = 40 N. Second rock: m = W ÷ g = 40 ÷ 8 = 5 kg. Twice the g, half the mass for the same weight.",
+   "key_terms": [
+    "weight",
+    "mass",
+    "gravitational field strength"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-28",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A student knows the weight, W, of an object and its mass, m. Which of these gives the gravitational field strength, g?",
+   "options": [
+    {
+     "t": "g = W ÷ m",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "g = m ÷ W",
+     "ok": false,
+     "why": "That is upside down. Dividing both sides of W = m × g by m gives g = W ÷ m."
+    },
+    {
+     "t": "g = W − m",
+     "ok": false,
+     "why": "W = m × g is a multiplication, so undo it by dividing, not subtracting: g = W ÷ m."
+    },
+    {
+     "t": "g = W × m",
+     "ok": false,
+     "why": "To get g on its own, divide W by m: g = W ÷ m."
+    }
+   ],
+   "feedback": "W = m × g. Divide both sides by m: g = W ÷ m. g is in N/kg: newtons for each kilogram.",
+   "key_terms": [
+    "gravitational field strength",
+    "rearranging"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-29",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "numeric",
+   "level": 2,
+   "stem": "An empty bucket weighs {Wb} N. It is filled with {mw} kg of water. Take g = 10 N/kg. What is the total weight of the bucket and water?",
+   "unit": {
+    "show": "N"
+   },
+   "variants": [
+    {
+     "Wb": 12,
+     "mw": 2.5,
+     "answer": 37
+    },
+    {
+     "Wb": 8,
+     "mw": 4,
+     "answer": 48
+    },
+    {
+     "Wb": 15,
+     "mw": 6.5,
+     "answer": 80
+    },
+    {
+     "Wb": 6,
+     "mw": 3.2,
+     "answer": 38
+    },
+    {
+     "Wb": 20,
+     "mw": 9,
+     "answer": 110
+    },
+    {
+     "Wb": 9.5,
+     "mw": 5,
+     "answer": 59.5
+    }
+   ],
+   "feedback": "Change the water's mass into a weight first: W = m × g = mass × 10. Only then add it to the bucket's weight: N + N.",
+   "key_terms": [
+    "weight",
+    "mass"
+   ],
+   "tests": {
+    "wrong_from": [
+     "Wb+mw",
+     "(Wb+mw)*10",
+     "Wb*10+mw"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-30",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Which of these rocks has the greatest weight?",
+   "options": [
+    {
+     "t": "A 9 kg rock on Earth, where g = 10 N/kg",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A 50 kg rock on the Moon, where g = 1.6 N/kg",
+     "ok": false,
+     "why": "It has the most mass, but the Moon's g is small: 50 × 1.6 = 80 N, less than 9 × 10 = 90 N."
+    },
+    {
+     "t": "A 3 kg rock on Jupiter, where g = 25 N/kg",
+     "ok": false,
+     "why": "Jupiter has the biggest g, but this rock has little mass: 3 × 25 = 75 N, less than 90 N."
+    },
+    {
+     "t": "A 20 kg rock on Mars, where g = 3.7 N/kg",
+     "ok": false,
+     "why": "20 × 3.7 = 74 N, less than 9 × 10 = 90 N."
+    }
+   ],
+   "feedback": "Weight depends on both mass and g: W = m × g. Earth 90 N, Moon 80 N, Jupiter 75 N, Mars 74 N.",
+   "key_terms": [
+    "weight",
+    "mass",
+    "gravitational field strength"
    ],
    "use": [
     "check",
@@ -26803,6 +29634,439 @@
    "source": "original"
   },
   {
+   "id": "S11-24",
+   "star": "S11",
+   "spec": "P1.19",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A car travels at {v} m/s. Its stopping distance is {s} m and its braking distance is {b} m. What is the driver's reaction time?",
+   "unit": {
+    "show": "s"
+   },
+   "variants": [
+    {
+     "v": 20,
+     "s": "44",
+     "sn": 44.0,
+     "b": 30,
+     "answer": 0.7
+    },
+    {
+     "v": 15,
+     "s": "27",
+     "sn": 27.0,
+     "b": 18,
+     "answer": 0.6
+    },
+    {
+     "v": 25,
+     "s": "60",
+     "sn": 60.0,
+     "b": 40,
+     "answer": 0.8
+    },
+    {
+     "v": 30,
+     "s": "69",
+     "sn": 69.0,
+     "b": 54,
+     "answer": 0.5
+    },
+    {
+     "v": 12,
+     "s": "19",
+     "sn": 19.0,
+     "b": 10,
+     "answer": 0.75
+    },
+    {
+     "v": 18,
+     "s": "40.2",
+     "sn": 40.2,
+     "b": 24,
+     "answer": 0.9
+    },
+    {
+     "v": 24,
+     "s": "51.6",
+     "sn": 51.6,
+     "b": 36,
+     "answer": 0.65
+    }
+   ],
+   "feedback": "Thinking distance = stopping distance − braking distance. Then reaction time = thinking distance ÷ speed.",
+   "key_terms": [
+    "stopping distance",
+    "thinking distance",
+    "reaction time"
+   ],
+   "tests": {
+    "wrong_from": [
+     "sn/v",
+     "b/v",
+     "(sn+b)/v",
+     "v/(sn-b)",
+     "(sn-b)*v",
+     "sn-b"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S11-25",
+   "star": "S11",
+   "spec": "P1.19",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A car travels at a steady speed. The driver sees a hazard, brakes, and the car stops. Which describes the car's velocity-time graph, from the moment the driver sees the hazard until the car stops?",
+   "options": [
+    {
+     "t": "Horizontal during the reaction time, then sloping down to zero",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Sloping down during the reaction time, then more steeply down to zero",
+     "ok": false,
+     "why": "The brakes aren't on yet during the reaction time, so the car doesn't slow down: the line stays horizontal until the brakes come on."
+    },
+    {
+     "t": "Sloping down to zero during both the reaction time and the braking time",
+     "ok": false,
+     "why": "The car only slows once the brakes come on. Before that, during the reaction time, it keeps its speed: the line is horizontal."
+    },
+    {
+     "t": "Horizontal during the braking time, then sloping down to zero",
+     "ok": false,
+     "why": "Braking is what slows the car, so the sloping part is the braking time. The horizontal part comes first: the reaction time."
+    }
+   ],
+   "feedback": "During the reaction time the car travels the thinking distance at a steady speed (horizontal line). Then the brakes slow it to rest over the braking distance (line sloping down to zero).",
+   "key_terms": [
+    "thinking distance",
+    "braking distance",
+    "reaction time"
+   ],
+   "not_with": [
+    "S11-09",
+    "S11-10"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S11-26",
+   "star": "S11",
+   "spec": "P1.19",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A driver sees a hazard at time 0. The car keeps a steady speed until the brakes come on at {tr} s, then slows down and stops. The graph shows the distance the car has travelled. What is the braking distance?",
+   "unit": {
+    "show": "m"
+   },
+   "variants": [
+    {
+     "tr": 1.0,
+     "th": 20.0,
+     "tot": 60.0,
+     "v": 20,
+     "tb": 4,
+     "answer": 40,
+     "x0": 1.0,
+     "y0": 20.0,
+     "x1": 1.5,
+     "y1": 29.375,
+     "x2": 2.0,
+     "y2": 37.5,
+     "x3": 2.5,
+     "y3": 44.375,
+     "x4": 3.0,
+     "y4": 50.0,
+     "x5": 3.5,
+     "y5": 54.375,
+     "x6": 4.0,
+     "y6": 57.5,
+     "x7": 4.5,
+     "y7": 59.375,
+     "x8": 5.0,
+     "y8": 60.0
+    },
+    {
+     "tr": 1.0,
+     "th": 15.0,
+     "tot": 45.0,
+     "v": 15,
+     "tb": 4,
+     "answer": 30,
+     "x0": 1.0,
+     "y0": 15.0,
+     "x1": 1.5,
+     "y1": 22.03125,
+     "x2": 2.0,
+     "y2": 28.125,
+     "x3": 2.5,
+     "y3": 33.28125,
+     "x4": 3.0,
+     "y4": 37.5,
+     "x5": 3.5,
+     "y5": 40.78125,
+     "x6": 4.0,
+     "y6": 43.125,
+     "x7": 4.5,
+     "y7": 44.53125,
+     "x8": 5.0,
+     "y8": 45.0
+    },
+    {
+     "tr": 1.5,
+     "th": 15.0,
+     "tot": 35.0,
+     "v": 10,
+     "tb": 4,
+     "answer": 20,
+     "x0": 1.5,
+     "y0": 15.0,
+     "x1": 2.0,
+     "y1": 19.6875,
+     "x2": 2.5,
+     "y2": 23.75,
+     "x3": 3.0,
+     "y3": 27.1875,
+     "x4": 3.5,
+     "y4": 30.0,
+     "x5": 4.0,
+     "y5": 32.1875,
+     "x6": 4.5,
+     "y6": 33.75,
+     "x7": 5.0,
+     "y7": 34.6875,
+     "x8": 5.5,
+     "y8": 35.0
+    },
+    {
+     "tr": 0.5,
+     "th": 10.0,
+     "tot": 40.0,
+     "v": 20,
+     "tb": 3,
+     "answer": 30,
+     "x0": 0.5,
+     "y0": 10.0,
+     "x1": 0.875,
+     "y1": 17.03125,
+     "x2": 1.25,
+     "y2": 23.125,
+     "x3": 1.625,
+     "y3": 28.28125,
+     "x4": 2.0,
+     "y4": 32.5,
+     "x5": 2.375,
+     "y5": 35.78125,
+     "x6": 2.75,
+     "y6": 38.125,
+     "x7": 3.125,
+     "y7": 39.53125,
+     "x8": 3.5,
+     "y8": 40.0
+    },
+    {
+     "tr": 1.0,
+     "th": 16.0,
+     "tot": 56.0,
+     "v": 16,
+     "tb": 5,
+     "answer": 40,
+     "x0": 1.0,
+     "y0": 16.0,
+     "x1": 1.625,
+     "y1": 25.375,
+     "x2": 2.25,
+     "y2": 33.5,
+     "x3": 2.875,
+     "y3": 40.375,
+     "x4": 3.5,
+     "y4": 46.0,
+     "x5": 4.125,
+     "y5": 50.375,
+     "x6": 4.75,
+     "y6": 53.5,
+     "x7": 5.375,
+     "y7": 55.375,
+     "x8": 6.0,
+     "y8": 56.0
+    },
+    {
+     "tr": 1.5,
+     "th": 18.0,
+     "tot": 48.0,
+     "v": 12,
+     "tb": 5,
+     "answer": 30,
+     "x0": 1.5,
+     "y0": 18.0,
+     "x1": 2.125,
+     "y1": 25.03125,
+     "x2": 2.75,
+     "y2": 31.125,
+     "x3": 3.375,
+     "y3": 36.28125,
+     "x4": 4.0,
+     "y4": 40.5,
+     "x5": 4.625,
+     "y5": 43.78125,
+     "x6": 5.25,
+     "y6": 46.125,
+     "x7": 5.875,
+     "y7": 47.53125,
+     "x8": 6.5,
+     "y8": 48.0
+    }
+   ],
+   "feedback": "Read the distance when the brakes come on (the thinking distance) and the distance where the line goes flat (the stopping distance). Braking distance = stopping distance − thinking distance.",
+   "key_terms": [
+    "braking distance",
+    "thinking distance",
+    "stopping distance"
+   ],
+   "tests": {
+    "wrong_from": [
+     "tot",
+     "th",
+     "tot+th",
+     "v*tb"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in s",
+    "ylabel": "distance in m",
+    "xmax": 7,
+    "ymax": 70,
+    "xstep": 1,
+    "ystep": 10,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        "{x0}",
+        "{y0}"
+       ],
+       [
+        "{x1}",
+        "{y1}"
+       ],
+       [
+        "{x2}",
+        "{y2}"
+       ],
+       [
+        "{x3}",
+        "{y3}"
+       ],
+       [
+        "{x4}",
+        "{y4}"
+       ],
+       [
+        "{x5}",
+        "{y5}"
+       ],
+       [
+        "{x6}",
+        "{y6}"
+       ],
+       [
+        "{x7}",
+        "{y7}"
+       ],
+       [
+        "{x8}",
+        "{y8}"
+       ],
+       [
+        7,
+        "{tot}"
+       ]
+      ]
+     }
+    ]
+   },
+   "tol": {
+    "abs": 2
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S11-31",
+   "star": "S11",
+   "spec": "P1.19",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A car travels at 25 m/s. The driver's reaction time is 0.6 s and the stopping distance is 55 m. A student calculates the braking distance.",
+   "lines": [
+    "Thinking distance = speed × reaction time",
+    "= 25 × 0.6",
+    "= 15 m",
+    "Braking distance = 55 + 15",
+    "= 70 m"
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Braking distance = 55 − 15",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Braking distance = 55 − 0.6",
+      "ok": false,
+      "why": "Take away the thinking distance (15 m), not the reaction time: a time in seconds can't be taken from a distance in metres."
+     },
+     {
+      "t": "Braking distance = 55 ÷ 15",
+      "ok": false,
+      "why": "Stopping distance = thinking distance + braking distance, so the braking distance is what is left when you subtract: 55 − 15."
+     },
+     {
+      "t": "Braking distance = 55 ÷ 0.6",
+      "ok": false,
+      "why": "Stopping distance = thinking distance + braking distance, so subtract the thinking distance (15 m): 55 − 15."
+     }
+    ]
+   },
+   "feedback": "The stopping distance already includes the thinking distance. Braking distance = 55 − 15 = 40 m. Sense check: the braking distance must be less than the stopping distance.",
+   "key_terms": [
+    "stopping distance",
+    "thinking distance",
+    "braking distance"
+   ],
+   "carried": [
+    4
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S11-61",
    "star": "S11",
    "spec": "P1.19",
@@ -28466,6 +31730,526 @@
     "S11-14",
     "S11-16"
    ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S11-27",
+   "star": "S11",
+   "spec": "P1.20",
+   "type": "columns",
+   "level": 2,
+   "stem": "How does each change affect a car's braking distance? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "The car tows a loaded trailer",
+     "options": [
+      {
+       "t": "Longer",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Shorter",
+       "ok": false,
+       "why": "The trailer adds mass. With the same braking force, more mass slows down less quickly, so the car needs a longer distance to stop."
+      },
+      {
+       "t": "No change",
+       "ok": false,
+       "why": "The trailer adds mass, and more mass takes a longer distance to stop with the same braking force."
+      }
+     ]
+    },
+    {
+     "q": "The road is dry instead of wet",
+     "options": [
+      {
+       "t": "Shorter",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Longer",
+       "ok": false,
+       "why": "A dry road gives the tyres more grip (friction) than a wet one, so the car can stop in a shorter distance."
+      },
+      {
+       "t": "No change",
+       "ok": false,
+       "why": "The road surface changes the grip (friction) between the tyres and the road. A dry road grips better, so braking takes less distance."
+      }
+     ]
+    },
+    {
+     "q": "The driver is on a hands-free phone call",
+     "options": [
+      {
+       "t": "No change",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Longer",
+       "ok": false,
+       "why": "The call distracts the driver, so the thinking distance is longer. Once the brakes are on, the car slows just the same."
+      },
+      {
+       "t": "Shorter",
+       "ok": false,
+       "why": "Distraction never helps, and it doesn't affect the brakes or the road at all: the braking distance is unchanged."
+      }
+     ]
+    }
+   ],
+   "feedback": "Braking distance depends on the car and the road: speed, mass, brakes, tyres and road surface. Things about the driver change only the thinking distance.",
+   "key_terms": [
+    "braking distance",
+    "thinking distance"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S11-28",
+   "star": "S11",
+   "spec": "P1.20",
+   "type": "columns",
+   "level": 2,
+   "stem": "How does each change affect a car's thinking distance? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "The car is going more slowly",
+     "options": [
+      {
+       "t": "Shorter",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Longer",
+       "ok": false,
+       "why": "Thinking distance = speed × reaction time. A lower speed covers less ground in the same reaction time."
+      },
+      {
+       "t": "No change",
+       "ok": false,
+       "why": "The reaction time is the same, but at a lower speed the car covers less ground in that time: thinking distance = speed × reaction time."
+      }
+     ]
+    },
+    {
+     "q": "The brakes are worn",
+     "options": [
+      {
+       "t": "No change",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Longer",
+       "ok": false,
+       "why": "Worn brakes make the braking distance longer. The thinking distance is covered before the brakes come on, so it doesn't change."
+      },
+      {
+       "t": "Shorter",
+       "ok": false,
+       "why": "The brakes play no part until the driver presses the pedal, so the thinking distance doesn't change."
+      }
+     ]
+    },
+    {
+     "q": "The driver has taken a medicine that makes her drowsy",
+     "options": [
+      {
+       "t": "Longer",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Shorter",
+       "ok": false,
+       "why": "Drowsiness slows her reactions. A longer reaction time means a longer thinking distance."
+      },
+      {
+       "t": "No change",
+       "ok": false,
+       "why": "Drowsiness slows her reactions, so the car travels further before she brakes."
+      }
+     ]
+    }
+   ],
+   "feedback": "Thinking distance = speed × reaction time. It changes with the speed and with anything that changes the driver's reaction time (tiredness, alcohol, drugs, distractions). The car and the road don't affect it.",
+   "key_terms": [
+    "thinking distance",
+    "reaction time"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S11-29",
+   "star": "S11",
+   "spec": "P1.20",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Two drivers drive the same car at the same speed on the same road. Driver A has a longer reaction time than driver B.",
+   "tier1": {
+    "q": "How does driver A's braking distance compare with driver B's?",
+    "options": [
+     {
+      "t": "The same",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Longer",
+      "ok": false,
+      "why": "A's longer reaction time adds thinking distance. Once the brakes come on, the car starts from the same speed, so braking takes the same distance."
+     },
+     {
+      "t": "Shorter",
+      "ok": false,
+      "why": "The car doesn't have a fixed distance to stop in. A travels further before braking, then brakes over the same distance as B."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Each driver starts braking at the same speed, in the same car on the same road.",
+      "ok": true,
+      "why": "",
+      "sup": "The same"
+     },
+     {
+      "t": "Driver A brakes later, so the car is going faster when the brakes come on.",
+      "ok": false,
+      "why": "During the reaction time the car keeps a steady speed, so it is going at the same speed when the brakes come on.",
+      "sup": "Longer"
+     },
+     {
+      "t": "Driver A has a longer thinking distance, so the braking distance is longer too.",
+      "ok": false,
+      "why": "The two distances don't depend on each other. A longer reaction time adds thinking distance only.",
+      "sup": "Longer"
+     },
+     {
+      "t": "Driver A travels further before braking, so there is less distance left to brake in.",
+      "ok": false,
+      "why": "The stopping distance isn't fixed: A's is longer overall. The braking part is the same for both.",
+      "sup": "Shorter"
+     }
+    ]
+   },
+   "feedback": "A longer reaction time makes only the thinking distance longer. The braking distance depends on the speed, the mass, the brakes, the tyres and the road, so it is the same for both drivers.",
+   "key_terms": [
+    "thinking distance",
+    "braking distance",
+    "reaction time"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S11-30",
+   "star": "S11",
+   "spec": "P1.20",
+   "type": "numeric",
+   "level": 3,
+   "stem": "The graph shows a car's stopping distance at different speeds on a dry road (line D) and on a wet road (line W). The driver's reaction time is the same on both roads. How much longer is the braking distance on the wet road at {s} m/s?",
+   "unit": {
+    "show": "m"
+   },
+   "variants": [
+    {
+     "s": 20,
+     "th": 12.0,
+     "dd": 28.0,
+     "w": 44.0,
+     "answer": 16,
+     "D0": 0.0,
+     "W0": 0.0,
+     "D1": 4.0,
+     "W1": 5.0,
+     "D2": 10.0,
+     "W2": 14.0,
+     "D3": 18.0,
+     "W3": 27.0,
+     "D4": 28.0,
+     "W4": 44.0,
+     "D5": 40.0,
+     "W5": 65.0,
+     "D6": 54.0,
+     "W6": 90.0
+    },
+    {
+     "s": 25,
+     "th": 15.0,
+     "dd": 40.0,
+     "w": 65.0,
+     "answer": 25,
+     "D0": 0.0,
+     "W0": 0.0,
+     "D1": 4.0,
+     "W1": 5.0,
+     "D2": 10.0,
+     "W2": 14.0,
+     "D3": 18.0,
+     "W3": 27.0,
+     "D4": 28.0,
+     "W4": 44.0,
+     "D5": 40.0,
+     "W5": 65.0,
+     "D6": 54.0,
+     "W6": 90.0
+    },
+    {
+     "s": 30,
+     "th": 18.0,
+     "dd": 54.0,
+     "w": 90.0,
+     "answer": 36,
+     "D0": 0.0,
+     "W0": 0.0,
+     "D1": 4.0,
+     "W1": 5.0,
+     "D2": 10.0,
+     "W2": 14.0,
+     "D3": 18.0,
+     "W3": 27.0,
+     "D4": 28.0,
+     "W4": 44.0,
+     "D5": 40.0,
+     "W5": 65.0,
+     "D6": 54.0,
+     "W6": 90.0
+    },
+    {
+     "s": 20,
+     "th": 16.0,
+     "dd": 40.0,
+     "w": 64.0,
+     "answer": 24,
+     "D0": 0.0,
+     "W0": 0.0,
+     "D1": 5.5,
+     "W1": 7.0,
+     "D2": 14.0,
+     "W2": 20.0,
+     "D3": 25.5,
+     "W3": 39.0,
+     "D4": 40.0,
+     "W4": 64.0,
+     "D5": 57.5,
+     "W5": 95.0,
+     "D6": 78.0,
+     "W6": 132.0
+    },
+    {
+     "s": 30,
+     "th": 24.0,
+     "dd": 78.0,
+     "w": 132.0,
+     "answer": 54,
+     "D0": 0.0,
+     "W0": 0.0,
+     "D1": 5.5,
+     "W1": 7.0,
+     "D2": 14.0,
+     "W2": 20.0,
+     "D3": 25.5,
+     "W3": 39.0,
+     "D4": 40.0,
+     "W4": 64.0,
+     "D5": 57.5,
+     "W5": 95.0,
+     "D6": 78.0,
+     "W6": 132.0
+    }
+   ],
+   "feedback": "The thinking distance doesn't depend on the road, so it is the same on both. The whole difference between the two stopping distances is extra braking distance: read both lines at that speed and subtract.",
+   "key_terms": [
+    "braking distance",
+    "thinking distance",
+    "stopping distance"
+   ],
+   "tests": {
+    "wrong_from": [
+     "w",
+     "dd",
+     "w-th",
+     "w+dd"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "speed in m/s",
+    "ylabel": "stopping distance in m",
+    "xmax": 30,
+    "ymax": 140,
+    "xstep": 5,
+    "ystep": 10,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        "{D0}"
+       ],
+       [
+        5,
+        "{D1}"
+       ],
+       [
+        10,
+        "{D2}"
+       ],
+       [
+        15,
+        "{D3}"
+       ],
+       [
+        20,
+        "{D4}"
+       ],
+       [
+        25,
+        "{D5}"
+       ],
+       [
+        30,
+        "{D6}"
+       ]
+      ],
+      "label": "D"
+     },
+     {
+      "pts": [
+       [
+        0,
+        "{W0}"
+       ],
+       [
+        5,
+        "{W1}"
+       ],
+       [
+        10,
+        "{W2}"
+       ],
+       [
+        15,
+        "{W3}"
+       ],
+       [
+        20,
+        "{W4}"
+       ],
+       [
+        25,
+        "{W5}"
+       ],
+       [
+        30,
+        "{W6}"
+       ]
+      ],
+      "label": "W"
+     }
+    ]
+   },
+   "tol": {
+    "abs": 2
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S11-32",
+   "star": "S11",
+   "spec": "P1.20",
+   "type": "numeric",
+   "level": 2,
+   "stem": "At {v1} m/s, a driver's thinking distance is {d1} m. Her reaction time stays the same. What is her thinking distance at {v2} m/s?",
+   "unit": {
+    "show": "m"
+   },
+   "variants": [
+    {
+     "v1": 12,
+     "d1": 9,
+     "v2": 20,
+     "answer": 15
+    },
+    {
+     "v1": 15,
+     "d1": 12,
+     "v2": 25,
+     "answer": 20
+    },
+    {
+     "v1": 20,
+     "d1": 14,
+     "v2": 30,
+     "answer": 21
+    },
+    {
+     "v1": 10,
+     "d1": 6,
+     "v2": 25,
+     "answer": 15
+    },
+    {
+     "v1": 16,
+     "d1": 12,
+     "v2": 28,
+     "answer": 21
+    },
+    {
+     "v1": 18,
+     "d1": 9,
+     "v2": 30,
+     "answer": 15
+    },
+    {
+     "v1": 14,
+     "d1": 10.5,
+     "v2": 22,
+     "answer": 16.5
+    }
+   ],
+   "feedback": "Thinking distance = speed × reaction time, so with the same reaction time it is proportional to speed. Find the reaction time ({d1} ÷ {v1}), then multiply by the new speed.",
+   "key_terms": [
+    "thinking distance",
+    "reaction time",
+    "speed"
+   ],
+   "tests": {
+    "wrong_from": [
+     "d1*v1/v2",
+     "d1+v2-v1",
+     "d1*(v2/v1)**2",
+     "d1*v2",
+     "d1"
+    ]
+   },
    "use": [
     "check",
     "fix"
@@ -35014,6 +38798,189 @@
    "route": "4PH1"
   },
   {
+   "id": "S67-28",
+   "star": "S67",
+   "spec": "P1.26",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A rock climber falls and is stopped by her rope. Climbing ropes are made to stretch. Why does this make a fall safer?",
+   "options": [
+    {
+     "t": "It makes her stop over a longer time, so her momentum changes at a lower rate.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It makes her stop over a longer time, so her total change in momentum is smaller.",
+     "ok": false,
+     "why": "She still goes from the same speed to rest, so her change in momentum is the same. It is the rate of change that is lower."
+    },
+    {
+     "t": "It absorbs some of the force, so her momentum changes at a lower rate.",
+     "ok": false,
+     "why": "A force isn't something a rope can absorb. The stretch makes the stop take longer, and that is why the rate of change of momentum is lower."
+    },
+    {
+     "t": "It absorbs some of the force, so her total change in momentum is smaller.",
+     "ok": false,
+     "why": "Two slips: a force can't be absorbed, and her change in momentum is the same (same speed to rest). The stop takes longer, so the rate is lower."
+    }
+   ],
+   "feedback": "Her change in momentum is fixed. Stretching makes the stop take longer, so the rate of change of momentum, and the force on her, are smaller: F = change in momentum ÷ time.",
+   "key_terms": [
+    "rate of change of momentum",
+    "change in momentum",
+    "force"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S67-29",
+   "star": "S67",
+   "spec": "P1.26",
+   "type": "numeric",
+   "level": 2,
+   "stem": "{desc} It hits at the same speed either way. How many times smaller is the average force on {it} when it takes longer to stop?",
+   "unit": {
+    "show": ""
+   },
+   "variants": [
+    {
+     "desc": "A high jumper lands on a thick crash mat and takes 200 ms to stop. On hard ground she would take 25 ms.",
+     "it": "the high jumper",
+     "t1": 25,
+     "t2": 200,
+     "answer": 8
+    },
+    {
+     "desc": "A jumper bends her knees as she lands and takes 100 ms to stop. With straight legs she would take 20 ms.",
+     "it": "the jumper",
+     "t1": 20,
+     "t2": 100,
+     "answer": 5
+    },
+    {
+     "desc": "A dropped phone in a rubber case takes 5 ms to stop on the floor. Without the case it would take 2 ms.",
+     "it": "the phone",
+     "t1": 2,
+     "t2": 5,
+     "answer": 2.5
+    },
+    {
+     "desc": "A dropped parcel packed in bubble wrap takes 24 ms to stop. Without the bubble wrap it would take 4 ms.",
+     "it": "the parcel",
+     "t1": 4,
+     "t2": 24,
+     "answer": 6
+    },
+    {
+     "desc": "A long jumper lands in a sand pit and takes 240 ms to stop. On hard ground she would take 30 ms.",
+     "it": "the long jumper",
+     "t1": 30,
+     "t2": 240,
+     "answer": 8
+    },
+    {
+     "desc": "A dropped egg lands on a cushion and takes 9 ms to stop. On a hard floor it would take 1.5 ms.",
+     "it": "the egg",
+     "t1": 1.5,
+     "t2": 9,
+     "answer": 6
+    }
+   ],
+   "feedback": "The change in momentum is the same both ways (same speed to rest). Force = change in momentum ÷ time, so a time that is n times longer gives a force n times smaller: longer time ÷ shorter time.",
+   "key_terms": [
+    "rate of change of momentum",
+    "force"
+   ],
+   "tests": {
+    "wrong_from": [
+     "t1/t2",
+     "t2-t1"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S67-30",
+   "star": "S67",
+   "spec": "P1.26",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A cricketer catches a fast ball. She can hold her hands still, or move them backwards as the ball arrives.",
+   "tier1": {
+    "q": "Which way of catching gives a smaller average force on her hands?",
+    "options": [
+     {
+      "t": "Moving her hands backwards",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Holding her hands still",
+      "ok": false,
+      "why": "Still hands stop the ball in a very short time. The same change in momentum in less time means a larger force."
+     },
+     {
+      "t": "Both give the same force",
+      "ok": false,
+      "why": "The change in momentum is the same, but moving her hands back makes it take longer, so the force is smaller."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The ball takes longer to stop, so its momentum changes at a lower rate.",
+      "ok": true,
+      "why": "",
+      "sup": "Moving her hands backwards"
+     },
+     {
+      "t": "The ball's change in momentum is smaller when her hands move back.",
+      "ok": false,
+      "why": "The ball still goes from the same speed to rest, so its change in momentum is the same. Only the time changes.",
+      "sup": "Moving her hands backwards"
+     },
+     {
+      "t": "Still hands stop the ball quickly, so the force has less time to act.",
+      "ok": false,
+      "why": "A shorter time doesn't mean less force. The same change in momentum in a shorter time needs a larger force.",
+      "sup": "Holding her hands still"
+     },
+     {
+      "t": "The ball's change in momentum is the same, so the force is the same.",
+      "ok": false,
+      "why": "Force also depends on the time: F = change in momentum ÷ time. A longer time means a smaller force.",
+      "sup": "Both give the same force"
+     }
+    ]
+   },
+   "feedback": "Moving her hands back makes the catch last longer. The ball's change in momentum is fixed, so a longer time means a lower rate of change of momentum and a smaller force on her hands.",
+   "key_terms": [
+    "rate of change of momentum",
+    "change in momentum",
+    "force"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
    "id": "S67-63",
    "star": "S67",
    "spec": "P1.26",
@@ -36293,6 +40260,628 @@
    ],
    "not_with": [
     "S67-05"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S67-22a",
+   "star": "S67",
+   "spec": "P1.28",
+   "type": "numeric",
+   "level": 1,
+   "stem": "An average resultant force of {Fs} acts on {it} for {ts}. What is the change in its momentum?",
+   "unit": {
+    "show": "kg m/s"
+   },
+   "variants": [
+    {
+     "F": 40,
+     "Fr": 40.0,
+     "Fs": "40 N",
+     "t": 3,
+     "tr": 3.0,
+     "ts": "3 s",
+     "it": "a trolley",
+     "answer": 120
+    },
+    {
+     "F": 250,
+     "Fr": 250.0,
+     "Fs": "250 N",
+     "t": 4,
+     "tr": 4.0,
+     "ts": "4 s",
+     "it": "a rowing boat",
+     "answer": 1000
+    },
+    {
+     "F": 1500,
+     "Fr": 1500.0,
+     "Fs": "1500 N",
+     "t": 6,
+     "tr": 6.0,
+     "ts": "6 s",
+     "it": "a car",
+     "answer": 9000
+    },
+    {
+     "F": 12,
+     "Fr": 12.0,
+     "Fs": "12 N",
+     "t": 2.5,
+     "tr": 2.5,
+     "ts": "2.5 s",
+     "it": "a sledge",
+     "answer": 30
+    },
+    {
+     "F": 600,
+     "Fr": 600.0,
+     "Fs": "600 N",
+     "t": 0.5,
+     "tr": 0.5,
+     "ts": "0.5 s",
+     "it": "a motorbike",
+     "answer": 300
+    },
+    {
+     "F": 90,
+     "Fr": 90.0,
+     "Fs": "90 N",
+     "t": 1.2,
+     "tr": 1.2,
+     "ts": "1.2 s",
+     "it": "a cyclist and bike",
+     "answer": 108
+    }
+   ],
+   "feedback": "Force = change in momentum ÷ time, so change in momentum = force × time.",
+   "key_terms": [
+    "change in momentum",
+    "force",
+    "rearranging"
+   ],
+   "tests": {
+    "wrong_from": [
+     "F/t",
+     "t/F",
+     "F+t"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "force in N",
+   "route": "4PH1"
+  },
+  {
+   "id": "S67-22b",
+   "star": "S67",
+   "spec": "P1.28",
+   "type": "numeric",
+   "level": 2,
+   "stem": "An average resultant force of {Fs} acts on {it} for {ts}. What is the change in its momentum?",
+   "unit": {
+    "show": "kg m/s"
+   },
+   "variants": [
+    {
+     "F": 2500,
+     "Fr": 2.5,
+     "Fs": "2.5 kN",
+     "t": 4,
+     "tr": 4.0,
+     "ts": "4 s",
+     "it": "a car",
+     "answer": 10000
+    },
+    {
+     "F": 12000,
+     "Fr": 12.0,
+     "Fs": "12 kN",
+     "t": 3,
+     "tr": 3.0,
+     "ts": "3 s",
+     "it": "a lorry",
+     "answer": 36000
+    },
+    {
+     "F": 800,
+     "Fr": 0.8,
+     "Fs": "0.8 kN",
+     "t": 5,
+     "tr": 5.0,
+     "ts": "5 s",
+     "it": "a boat",
+     "answer": 4000
+    },
+    {
+     "F": 6000,
+     "Fr": 6.0,
+     "Fs": "6 kN",
+     "t": 2.5,
+     "tr": 2.5,
+     "ts": "2.5 s",
+     "it": "a van",
+     "answer": 15000
+    },
+    {
+     "F": 1500,
+     "Fr": 1.5,
+     "Fs": "1.5 kN",
+     "t": 0.4,
+     "tr": 0.4,
+     "ts": "0.4 s",
+     "it": "a motorbike",
+     "answer": 600
+    }
+   ],
+   "feedback": "Change kN to N first (× 1000). Change in momentum = force × time.",
+   "key_terms": [
+    "change in momentum",
+    "force",
+    "rearranging"
+   ],
+   "tests": {
+    "wrong_from": [
+     "Fr*t",
+     "F/t",
+     "Fr*t*100"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "force in kN",
+   "route": "4PH1"
+  },
+  {
+   "id": "S67-22c",
+   "star": "S67",
+   "spec": "P1.28",
+   "type": "numeric",
+   "level": 2,
+   "stem": "An average resultant force of {Fs} acts on {it} for {ts}. What is the change in its momentum?",
+   "unit": {
+    "show": "kg m/s"
+   },
+   "variants": [
+    {
+     "F": 1500,
+     "Fr": 1500.0,
+     "Fs": "1500 N",
+     "t": 0.02,
+     "tr": 20.0,
+     "ts": "20 ms",
+     "it": "a punch bag",
+     "answer": 30
+    },
+    {
+     "F": 3000,
+     "Fr": 3000.0,
+     "Fs": "3000 N",
+     "t": 0.0015,
+     "tr": 1.5,
+     "ts": "1.5 ms",
+     "it": "a baseball",
+     "answer": 4.5
+    },
+    {
+     "F": 800,
+     "Fr": 800.0,
+     "Fs": "800 N",
+     "t": 0.012,
+     "tr": 12.0,
+     "ts": "12 ms",
+     "it": "a rugby ball",
+     "answer": 9.6
+    },
+    {
+     "F": 50,
+     "Fr": 50.0,
+     "Fs": "50 N",
+     "t": 0.004,
+     "tr": 4.0,
+     "ts": "4 ms",
+     "it": "a badminton shuttlecock",
+     "answer": 0.2
+    },
+    {
+     "F": 20,
+     "Fr": 20.0,
+     "Fs": "20 N",
+     "t": 0.0012,
+     "tr": 1.2,
+     "ts": "1.2 ms",
+     "it": "a table tennis ball",
+     "answer": 0.024
+    }
+   ],
+   "feedback": "Change ms to s first (÷ 1000). Change in momentum = force × time.",
+   "key_terms": [
+    "change in momentum",
+    "force",
+    "rearranging"
+   ],
+   "tests": {
+    "wrong_from": [
+     "F*tr",
+     "F*tr/100",
+     "F/t",
+     "F*tr*1000"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "time in ms",
+   "route": "4PH1"
+  },
+  {
+   "id": "S67-23",
+   "star": "S67",
+   "spec": "P1.28",
+   "type": "spot",
+   "level": 3,
+   "stem": "Spot the error. An average resultant force of 600 N acts on a boat for 4 s. Its velocity increases from 2 m/s to 8 m/s. A student calculates the mass of the boat.",
+   "lines": [
+    "Change in momentum = F × t",
+    "= 600 × 4",
+    "= 2400 kg m/s",
+    "m = 2400 ÷ 8",
+    "= 300 kg"
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "m = 2400 ÷ (8 − 2)",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "m = 2400 ÷ (8 + 2)",
+      "ok": false,
+      "why": "The change in momentum is m × (change in velocity). The velocity changes by 8 − 2 = 6 m/s, not 8 + 2."
+     },
+     {
+      "t": "m = 2400 × (8 − 2)",
+      "ok": false,
+      "why": "Change in momentum = m × change in velocity, so m = change in momentum ÷ change in velocity: divide, don't multiply."
+     },
+     {
+      "t": "m = 2400 × (8 + 2)",
+      "ok": false,
+      "why": "Two slips: divide by the change in velocity, and the change is 8 − 2 = 6 m/s."
+     }
+    ]
+   },
+   "feedback": "Change in momentum = mv − mu = m × (v − u). The boat didn't start from rest, so m = 2400 ÷ (8 − 2) = 400 kg.",
+   "key_terms": [
+    "change in momentum",
+    "mass",
+    "rearranging"
+   ],
+   "carried": [
+    4
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S67-24",
+   "star": "S67",
+   "spec": "P1.28",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A {th}, of total mass {ms} kg, is moving at {u} m/s. A resultant braking force of {Fs} N acts on it for {t} s. What is its speed at the end of this time?",
+   "unit": {
+    "show": "m/s"
+   },
+   "variants": [
+    {
+     "th": "car with its driver",
+     "m": 1500,
+     "ms": "1500",
+     "u": 24,
+     "F": 4500,
+     "Fs": "4500",
+     "t": 3,
+     "answer": 15
+    },
+    {
+     "th": "lorry with its load",
+     "m": 8000,
+     "ms": "8000",
+     "u": 20,
+     "F": 12000,
+     "Fs": "12 000",
+     "t": 4,
+     "answer": 14
+    },
+    {
+     "th": "cyclist and bike",
+     "m": 80,
+     "ms": "80",
+     "u": 9,
+     "F": 120,
+     "Fs": "120",
+     "t": 4,
+     "answer": 3
+    },
+    {
+     "th": "van",
+     "m": 2000,
+     "ms": "2000",
+     "u": 18,
+     "F": 5000,
+     "Fs": "5000",
+     "t": 2,
+     "answer": 13
+    },
+    {
+     "th": "train",
+     "m": 50000,
+     "ms": "50 000",
+     "u": 30,
+     "F": 40000,
+     "Fs": "40 000",
+     "t": 15,
+     "answer": 18
+    },
+    {
+     "th": "motorbike",
+     "m": 250,
+     "ms": "250",
+     "u": 25,
+     "F": 2000,
+     "Fs": "2000",
+     "t": 2.5,
+     "answer": 5
+    }
+   ],
+   "feedback": "Change in momentum = force × time. Divide by the mass to get the change in velocity, then take it away from the starting speed (the force slows it down).",
+   "key_terms": [
+    "change in momentum",
+    "force",
+    "velocity"
+   ],
+   "tests": {
+    "wrong_from": [
+     "F*t/m",
+     "u+F*t/m",
+     "u-F/(m*t)",
+     "u-F*t"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S67-26",
+   "star": "S67",
+   "spec": "P1.28",
+   "type": "numeric",
+   "level": 3,
+   "stem": "The graph shows how the velocity of a {th} of mass {m} kg changes with time. What is the size of the resultant force on it during the first {t1} s?",
+   "unit": {
+    "show": "N"
+   },
+   "variants": [
+    {
+     "th": "trolley",
+     "m": 2,
+     "t1": 4,
+     "v1": 6,
+     "answer": 3
+    },
+    {
+     "th": "toy car",
+     "m": 0.5,
+     "t1": 2,
+     "v1": 8,
+     "answer": 2
+    },
+    {
+     "th": "trolley",
+     "m": 1.5,
+     "t1": 5,
+     "v1": 10,
+     "answer": 3
+    },
+    {
+     "th": "go-kart",
+     "m": 4,
+     "t1": 8,
+     "v1": 12,
+     "answer": 6
+    },
+    {
+     "th": "trolley",
+     "m": 2.5,
+     "t1": 5,
+     "v1": 8,
+     "answer": 4
+    },
+    {
+     "th": "toy car",
+     "m": 0.8,
+     "t1": 4,
+     "v1": 10,
+     "answer": 2
+    }
+   ],
+   "feedback": "Change in momentum = m × change in velocity = {m} × {v1}. Force = change in momentum ÷ time = ({m} × {v1}) ÷ {t1}. After {t1} s the velocity is constant, so the resultant force is zero.",
+   "key_terms": [
+    "force",
+    "change in momentum",
+    "velocity-time graph"
+   ],
+   "tests": {
+    "wrong_from": [
+     "v1/t1",
+     "m*v1",
+     "m*v1*t1",
+     "m*t1/v1"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in s",
+    "ylabel": "velocity in m/s",
+    "xmax": 10,
+    "ymax": 14,
+    "xstep": 1,
+    "ystep": 2,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        "{t1}",
+        "{v1}"
+       ],
+       [
+        10,
+        "{v1}"
+       ]
+      ]
+     }
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S67-27",
+   "star": "S67",
+   "spec": "P1.28",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A tennis ball of mass 0.06 kg and a football of mass 0.45 kg are each kicked from rest to 20 m/s. Each kick lasts 0.01 s.",
+   "tier1": {
+    "q": "How do the average forces on the two balls compare?",
+    "options": [
+     {
+      "t": "Larger on the football",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The same on both",
+      "ok": false,
+      "why": "Both reach the same speed in the same time, but the football has more mass, so its change in momentum is larger. Force = change in momentum ÷ time."
+     },
+     {
+      "t": "Larger on the tennis ball",
+      "ok": false,
+      "why": "The lighter ball has the smaller change in momentum (0.06 × 20 = 1.2 kg m/s against 9 kg m/s), so it needs the smaller force."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The football gains more momentum in the same time.",
+      "ok": true,
+      "why": "",
+      "sup": "Larger on the football"
+     },
+     {
+      "t": "Both change velocity by the same amount in the same time.",
+      "ok": false,
+      "why": "Same change in velocity, but force depends on the change in momentum, which includes the mass.",
+      "sup": "The same on both"
+     },
+     {
+      "t": "Momentum is conserved, so each ball gets the same push.",
+      "ok": false,
+      "why": "Conservation of momentum is about collisions. Here each force = change in momentum ÷ time, and the football's change is bigger.",
+      "sup": "The same on both"
+     },
+     {
+      "t": "The tennis ball is lighter, so its momentum changes faster.",
+      "ok": false,
+      "why": "The tennis ball's momentum changes by less (1.2 kg m/s, not 9 kg m/s) in the same time, so its momentum changes more slowly.",
+      "sup": "Larger on the tennis ball"
+     }
+    ]
+   },
+   "feedback": "Force = change in momentum ÷ time. Football: 0.45 × 20 ÷ 0.01 = 900 N. Tennis ball: 0.06 × 20 ÷ 0.01 = 120 N.",
+   "key_terms": [
+    "force",
+    "change in momentum",
+    "mass"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S67-31",
+   "star": "S67",
+   "spec": "P1.28",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A stunt performer jumps from four different heights and lands on four different surfaces. Which landing gives the smallest average force on her as she stops?",
+   "options": [
+    {
+     "t": "Landing at 5 m/s and stopping in 0.50 s",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Landing at 2 m/s and stopping in 0.10 s",
+     "ok": false,
+     "why": "This is the slowest landing, but the stop is quick: 2 ÷ 0.10 = 20, twice the 5 ÷ 0.50 = 10 of the key. Compare change in velocity ÷ time."
+    },
+    {
+     "t": "Landing at 9 m/s and stopping in 0.60 s",
+     "ok": false,
+     "why": "This stop takes longest, but the speed is high: 9 ÷ 0.60 = 15, more than 5 ÷ 0.50 = 10. Compare change in velocity ÷ time."
+    },
+    {
+     "t": "Landing at 3 m/s and stopping in 0.12 s",
+     "ok": false,
+     "why": "3 ÷ 0.12 = 25, the largest of all. Her mass is the same each time, so compare change in velocity ÷ time: 5 ÷ 0.50 = 10 is smallest."
+    }
+   ],
+   "feedback": "Her mass is the same every time, so the force is proportional to change in velocity ÷ time: 20, 10, 15 and 25. The smallest is 5 m/s stopped in 0.50 s. Neither the slowest landing nor the longest stop alone decides it.",
+   "key_terms": [
+    "force",
+    "change in momentum",
+    "rate of change of momentum"
    ],
    "use": [
     "check",
@@ -38267,6 +42856,653 @@
    ],
    "not_with": [
     "S68-10"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S68-22",
+   "star": "S68",
+   "spec": "P1.29",
+   "type": "typed",
+   "level": 2,
+   "stem": "An alpha particle moves towards a gold nucleus and is repelled. The nucleus pushes the alpha particle to the left. In which direction does the alpha particle push the nucleus?",
+   "answer_hint": "A direction",
+   "accept": [
+    "right",
+    "to the right",
+    "rightwards",
+    "towards the right",
+    "the right",
+    "right hand side",
+    "to the right hand side",
+    "rightward",
+    "away from the alpha particle",
+    "to the right away from the alpha particle",
+    "right, away from the alpha particle"
+   ],
+   "reject": [
+    "left",
+    "to the left",
+    "leftwards",
+    "towards the left",
+    "the same direction",
+    "same direction",
+    "same way",
+    "opposite",
+    "the opposite direction",
+    "opposite direction",
+    "opposite way",
+    "east",
+    "west",
+    "forwards",
+    "backwards",
+    "south",
+    "north",
+    "down",
+    "up",
+    "below",
+    "towards the alpha particle",
+    "towards the nucleus",
+    "away",
+    "none",
+    "it doesnt",
+    "no direction"
+   ],
+   "tests": {
+    "right": [
+     "right",
+     "Right",
+     "to the right",
+     "rigth",
+     "To the right.",
+     "rightwards",
+     "towards the right",
+     "to the right, away from the alpha particle",
+     "right, the opposite way to the nucleus's push",
+     "away from the alpha particle",
+     "to the rihgt"
+    ],
+    "wrong": [
+     "left",
+     "to the left",
+     "same direction",
+     "opposite",
+     "east",
+     "south",
+     "towards the alpha particle",
+     "away",
+     "it doesn't push the nucleus",
+     "not right"
+    ]
+   },
+   "feedback": "Third-law forces are equal in size and opposite in direction. The nucleus pushes the alpha particle to the left, so the alpha particle pushes the nucleus to the right.",
+   "key_terms": [
+    "Newton's third law",
+    "direction"
+   ],
+   "reject_why": {
+    "left": "That is the direction of the nucleus's push on the alpha particle. The partner force is opposite: to the right.",
+    "to the left": "That is the direction of the nucleus's push on the alpha particle. The partner force is opposite: to the right.",
+    "leftwards": "That is the direction of the nucleus's push. The partner force is opposite: to the right.",
+    "towards the left": "That is the direction of the nucleus's push. The partner force is opposite: to the right.",
+    "the same direction": "Third-law partners act in opposite directions: to the right.",
+    "same direction": "Third-law partners act in opposite directions: to the right.",
+    "same way": "Third-law partners act in opposite directions: to the right.",
+    "opposite": "True, but name the direction: to the right.",
+    "the opposite direction": "True, but name the direction: to the right.",
+    "opposite direction": "True, but name the direction: to the right.",
+    "opposite way": "True, but name the direction: to the right.",
+    "east": "Use left, right, up or down: to the right.",
+    "west": "Use left, right, up or down. The partner is opposite to 'left': to the right.",
+    "forwards": "Use left, right, up or down: to the right.",
+    "backwards": "Use left, right, up or down: to the right.",
+    "south": "Use left, right, up or down: to the right.",
+    "north": "Use left, right, up or down: to the right.",
+    "down": "The forces act along the line joining the two particles: left and right. The partner is to the right.",
+    "up": "The forces act along the line joining the two particles: left and right. The partner is to the right.",
+    "below": "Use left, right, up or down. The partner is to the right.",
+    "towards the alpha particle": "The two repel, so the push on the nucleus is away from the alpha particle: to the right.",
+    "towards the nucleus": "That is a push on the nucleus towards itself, which makes no sense. The push on the nucleus is to the right.",
+    "away": "Say which way: to the right.",
+    "none": "By Newton's third law the alpha particle must push back on the nucleus: to the right.",
+    "it doesnt": "By Newton's third law the alpha particle must push back on the nucleus: to the right.",
+    "no direction": "Every force has a direction. The partner force is to the right."
+   },
+   "accept_if": [
+    [
+     "right"
+    ]
+   ],
+   "reject_words": [
+    "left",
+    "not",
+    "same",
+    "doesnt"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S68-23",
+   "star": "S68",
+   "spec": "P1.29",
+   "type": "columns",
+   "level": 2,
+   "stem": "{desc} By Newton's third law, this force has a partner force. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "The body the partner force acts on",
+     "options": [
+      {
+       "t": "{A}",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "{B}",
+       "ok": false,
+       "why": "{B} is the body the first force acts on. The partner acts on the other body in the pair: {Al}."
+      },
+      {
+       "t": "{C}",
+       "ok": false,
+       "why": "{C} isn't part of this interaction. A third-law pair is two bodies acting on each other: {Al} and {Bl}."
+      }
+     ]
+    },
+    {
+     "q": "The direction of the partner force",
+     "options": [
+      {
+       "t": "{d1}",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "{d2}",
+       "ok": false,
+       "why": "{w2}"
+      },
+      {
+       "t": "{d3}",
+       "ok": false,
+       "why": "{w3}"
+      }
+     ]
+    }
+   ],
+   "feedback": "The partner of 'A acts on B' is 'B acts on A': equal in size, opposite in direction, and the same type of force.",
+   "key_terms": [
+    "Newton's third law",
+    "direction"
+   ],
+   "variants": [
+    {
+     "desc": "The Earth pulls the Moon towards the Earth with a gravitational force.",
+     "A": "The Earth",
+     "B": "The Moon",
+     "C": "The Sun",
+     "Al": "the Earth",
+     "Bl": "the Moon",
+     "d1": "Towards the Moon",
+     "d2": "Towards the Earth",
+     "d3": "Towards the Sun",
+     "w2": "That is the direction of the first force. The partner is opposite: the Moon pulls the Earth towards the Moon.",
+     "w3": "The Sun isn't part of this pair. The partner force is the Moon's pull on the Earth, so it points towards the Moon."
+    },
+    {
+     "desc": "A charged balloon attracts a small piece of paper with an electrostatic force.",
+     "A": "The balloon",
+     "B": "The paper",
+     "C": "The student's jumper",
+     "Al": "the balloon",
+     "Bl": "the paper",
+     "d1": "Towards the paper",
+     "d2": "Towards the balloon",
+     "d3": "Downwards",
+     "w2": "That is the direction of the first force. The partner is opposite: the paper pulls the balloon towards the paper.",
+     "w3": "The partner acts along the line between the balloon and the paper, the opposite way to the first force: towards the paper."
+    },
+    {
+     "desc": "A car skids. The road pushes the car's tyres backwards with a friction force.",
+     "A": "The road",
+     "B": "The car's tyres",
+     "C": "The air",
+     "Al": "the road",
+     "Bl": "the tyres",
+     "d1": "Forwards",
+     "d2": "Backwards",
+     "d3": "Downwards",
+     "w2": "That is the direction of the first force. The partner is opposite: the tyres push the road forwards.",
+     "w3": "A friction force acts along the surface. Its partner acts along the same line, the opposite way: forwards."
+    },
+    {
+     "desc": "A tow rope pulls a broken-down car forwards.",
+     "A": "The rope",
+     "B": "The car",
+     "C": "The road",
+     "Al": "the rope",
+     "Bl": "the car",
+     "d1": "Backwards",
+     "d2": "Forwards",
+     "d3": "Downwards",
+     "w2": "That is the direction of the first force. The partner is opposite: the car pulls the rope backwards.",
+     "w3": "The partner acts along the same line as the rope's pull, the opposite way: backwards."
+    }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S68-24",
+   "star": "S68",
+   "spec": "P1.29",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A person tries to walk on very smooth ice, but her feet slide and she can't move forwards. Which explains this?",
+   "options": [
+    {
+     "t": "On smooth ice her feet can only push backwards with a tiny force, so the ice can only push her forwards with a tiny force.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Her feet push the ice backwards with a large force, but the ice pushes her forwards with only a tiny force.",
+     "ok": false,
+     "why": "Third-law forces are always equal in size. If the ice can only push her forwards a little, her feet can only push it back a little."
+    },
+    {
+     "t": "On smooth ice her feet can only push backwards with a tiny force, and the ice pushes her backwards with an equal force.",
+     "ok": false,
+     "why": "The partner of her push on the ice points the opposite way to it: forwards on her, not backwards."
+    },
+    {
+     "t": "Her feet push the ice backwards with a large force, and the ice pushes her forwards with an equal force that cancels it.",
+     "ok": false,
+     "why": "The two forces act on different bodies (her and the ice), so they can't cancel. The problem is that on ice there is too little friction for a large push."
+    }
+   ],
+   "feedback": "To walk, your feet push the ground backwards and the ground pushes you forwards with an equal force. On smooth ice there is very little friction, so both forces are tiny.",
+   "key_terms": [
+    "Newton's third law",
+    "friction"
+   ],
+   "not_with": [
+    "S68-11"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S68-25",
+   "star": "S68",
+   "spec": "P1.29",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A hammer hits a nail, pushing it down into a block of wood with a force of 900 N. A student describes the forces.",
+   "lines": [
+    "The hammer pushes the nail downwards with a force of 900 N.",
+    "By Newton's third law, the nail pushes back on the hammer.",
+    "The nail pushes the hammer downwards with a force of 900 N.",
+    "This force from the nail slows the hammer down."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The nail pushes the hammer upwards with a force of 900 N.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The nail pushes the hammer upwards with a force of less than 900 N.",
+      "ok": false,
+      "why": "Third-law forces are equal in size. The nail moving doesn't make its push smaller: 900 N, upwards."
+     },
+     {
+      "t": "The wood pushes the nail upwards with a force of 900 N.",
+      "ok": false,
+      "why": "That is a force from a different body. Line 2 is about the partner of the hammer's push: the nail pushing the hammer upwards."
+     },
+     {
+      "t": "The wood pushes the nail upwards with a force of less than 900 N.",
+      "ok": false,
+      "why": "That describes a force on the nail, not the partner force. The partner acts on the hammer: the nail pushes it upwards with 900 N."
+     }
+    ]
+   },
+   "feedback": "The hammer pushes the nail down with 900 N, so the nail pushes the hammer up with 900 N. That upward force is what slows the hammer down.",
+   "key_terms": [
+    "Newton's third law",
+    "direction"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S68-26",
+   "star": "S68",
+   "spec": "P1.29",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which of these is an example of Newton's third law?",
+   "options": [
+    {
+     "t": "A rifle moves backwards when it fires a bullet forwards.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A skydiver falls at a steady speed when air resistance equals her weight.",
+     "ok": false,
+     "why": "Those two forces are equal and opposite, but they both act on the skydiver: they are balanced forces, not a third-law pair."
+    },
+    {
+     "t": "A heavy trolley needs a larger force than a light one for the same acceleration.",
+     "ok": false,
+     "why": "That is about force, mass and acceleration on one body (F = m × a). The third law is about two bodies acting on each other."
+    },
+    {
+     "t": "A ball rolling across grass slows down because of friction from the grass.",
+     "ok": false,
+     "why": "That is one force acting on the ball. The third law pairs it with the ball's force on the grass, which this statement doesn't mention."
+    }
+   ],
+   "feedback": "The rifle pushes the bullet forwards, and the bullet pushes the rifle backwards with an equal force: a third-law pair acting on two different bodies.",
+   "key_terms": [
+    "Newton's third law"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S68-27",
+   "star": "S68",
+   "spec": "P1.29",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Trolley A rolls along a smooth track into trolley B, which is at rest. During the collision, A pushes B forwards with a force of 12 N.",
+   "tier1": {
+    "q": "What happens to trolley A during the collision?",
+    "options": [
+     {
+      "t": "It slows down",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It keeps the same speed",
+      "ok": false,
+      "why": "B pushes back on A with 12 N, so there is a resultant force on A, against its motion."
+     },
+     {
+      "t": "It speeds up",
+      "ok": false,
+      "why": "B's push on A is opposite to A's push on B: backwards, so it slows A down."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "B pushes A backwards with a force of 12 N.",
+      "ok": true,
+      "why": "",
+      "sup": "It slows down"
+     },
+     {
+      "t": "A passes 12 N of its force on to B, so A has less force left.",
+      "ok": false,
+      "why": "A force isn't something a body has and hands over. A slows down because B pushes it backwards with 12 N.",
+      "sup": "It slows down"
+     },
+     {
+      "t": "B pushes A backwards, and this cancels A's force of 12 N.",
+      "ok": false,
+      "why": "The two forces act on different trolleys, so they can't cancel. The 12 N backwards is the only force along the track on A, so A slows down.",
+      "sup": "It keeps the same speed"
+     },
+     {
+      "t": "B pushes A forwards with a force of 12 N.",
+      "ok": false,
+      "why": "The partner force is opposite to A's push on B. A pushes B forwards, so B pushes A backwards.",
+      "sup": "It speeds up"
+     }
+    ]
+   },
+   "feedback": "A pushes B forwards with 12 N, so B pushes A backwards with 12 N. That backward force slows A down while B speeds up.",
+   "key_terms": [
+    "Newton's third law",
+    "resultant force"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S68-28",
+   "star": "S68",
+   "spec": "P1.29",
+   "type": "typed",
+   "level": 2,
+   "stem": "A boy on roller skates stands next to a wall. He pushes on the wall with his hands and rolls away from it. Which body exerts the force on him that makes him move away?",
+   "answer_hint": "One or two words",
+   "accept": [
+    "the wall",
+    "wall",
+    "the wall's push",
+    "the wall pushing on him",
+    "the wall pushes him",
+    "force from the wall",
+    "push from the wall",
+    "reaction from the wall",
+    "the wall pushes on his hands",
+    "the wall pushing on his hands",
+    "the wall's reaction force",
+    "the brick wall",
+    "the force of the wall on him",
+    "the wall's force on him",
+    "the wall pushes back on his hands",
+    "the wall pushing back on his hands",
+    "the wall pushes his hands"
+   ],
+   "reject": [
+    "the boy",
+    "boy",
+    "him",
+    "himself",
+    "he does",
+    "his hands",
+    "hands",
+    "his arms",
+    "his push",
+    "the skates",
+    "skates",
+    "roller skates",
+    "the ground",
+    "ground",
+    "the floor",
+    "floor",
+    "friction",
+    "momentum",
+    "his muscles",
+    "gravity",
+    "the earth"
+   ],
+   "tests": {
+    "right": [
+     "the wall",
+     "Wall",
+     "the wal",
+     "teh wall",
+     "The wall.",
+     "the wall pushes him",
+     "the wall pushes on his hands",
+     "a push from the wall",
+     "the force from the wall",
+     "the wall's reaction force",
+     "the wall pushing back on him",
+     "the wall, by Newton's third law"
+    ],
+    "wrong": [
+     "the boy",
+     "himself",
+     "his hands",
+     "his push",
+     "the skates",
+     "the ground",
+     "friction",
+     "momentum",
+     "gravity"
+    ]
+   },
+   "feedback": "He pushes the wall, so the wall pushes him back with an equal and opposite force. That push from the wall acts on him and moves him away.",
+   "key_terms": [
+    "Newton's third law",
+    "force"
+   ],
+   "reject_why": {
+    "the boy": "His push acts on the wall, not on himself. The force on him comes from the wall pushing back.",
+    "boy": "His push acts on the wall, not on himself. The force on him comes from the wall pushing back.",
+    "him": "A body can't push itself along. The force on him comes from the wall pushing back.",
+    "himself": "A body can't push itself along. The force on him comes from the wall pushing back.",
+    "he does": "His push acts on the wall, not on himself. The wall pushes back on him.",
+    "his hands": "His hands push the wall. The force on him is the wall pushing back on his hands.",
+    "hands": "His hands push the wall. The force on him is the wall pushing back.",
+    "his arms": "His arms push the wall. The force on him is the wall pushing back.",
+    "his push": "His push acts on the wall. The force on him is the wall's push back.",
+    "the skates": "The skates let him roll easily, but they don't push him away. The wall does.",
+    "skates": "The skates let him roll easily, but they don't push him away. The wall does.",
+    "roller skates": "The skates let him roll easily, but they don't push him away. The wall does.",
+    "the ground": "The ground doesn't push him sideways here: he rolls on skates. The wall pushes him.",
+    "ground": "The ground doesn't push him sideways here: he rolls on skates. The wall pushes him.",
+    "the floor": "The floor doesn't push him sideways here: he rolls on skates. The wall pushes him.",
+    "floor": "The floor doesn't push him sideways here: he rolls on skates. The wall pushes him.",
+    "friction": "Friction from the floor would slow him down, not push him away. The wall pushes him.",
+    "momentum": "Momentum isn't a force. The force on him is the wall's push.",
+    "his muscles": "His muscles push his hands against the wall. The force on him comes from the wall pushing back.",
+    "gravity": "Gravity pulls him down, not away from the wall. The wall pushes him.",
+    "the earth": "The Earth pulls him down, not away from the wall. The wall pushes him."
+   },
+   "not_with": [
+    "S68-11"
+   ],
+   "accept_if": [
+    [
+     "wall"
+    ]
+   ],
+   "reject_words": [
+    "he",
+    "his",
+    "himself",
+    "not",
+    "friction",
+    "ground",
+    "floor",
+    "boy",
+    "skates"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S68-29",
+   "star": "S68",
+   "spec": "P1.29",
+   "type": "twotier",
+   "level": 3,
+   "stem": "A rocket is far out in space, where there is no air. Its engine fires, pushing hot exhaust gas out of the back.",
+   "tier1": {
+    "q": "Can the rocket speed up?",
+    "options": [
+     {
+      "t": "Yes",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "No",
+      "ok": false,
+      "why": "The rocket doesn't need air. It pushes on the exhaust gas, and the gas pushes back on it."
+     },
+     {
+      "t": "Only if it is near a planet",
+      "ok": false,
+      "why": "Gravity isn't needed. The rocket pushes the gas backwards, so the gas pushes the rocket forwards anywhere."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "As the rocket pushes the gas backwards, the gas pushes the rocket forwards.",
+      "ok": true,
+      "why": "",
+      "sup": "Yes"
+     },
+     {
+      "t": "There is no air behind the rocket for the exhaust gas to push against.",
+      "ok": false,
+      "why": "The rocket pushes on its own exhaust gas, not on the air. The gas pushes back on the rocket, air or no air.",
+      "sup": "No"
+     },
+     {
+      "t": "Without air, the engine's force on the gas has no partner force.",
+      "ok": false,
+      "why": "Every force has a partner. The partner of the rocket's push on the gas is the gas's push on the rocket.",
+      "sup": "No"
+     },
+     {
+      "t": "A planet's gravity is needed to pull the rocket along.",
+      "ok": false,
+      "why": "Gravity isn't what drives a rocket. The gas pushes the rocket forwards as the rocket pushes it backwards.",
+      "sup": "Only if it is near a planet"
+     }
+    ]
+   },
+   "feedback": "The rocket pushes exhaust gas backwards, so by Newton's third law the gas pushes the rocket forwards with an equal force. No air is needed.",
+   "key_terms": [
+    "Newton's third law",
+    "force"
+   ],
+   "not_with": [
+    "S68-11"
    ],
    "use": [
     "check",

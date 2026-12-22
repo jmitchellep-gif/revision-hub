@@ -26158,6 +26158,99 @@
    "route": "4PH1"
   },
   {
+   "id": "S73-24",
+   "star": "S73",
+   "spec": "P3.24",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A loudspeaker plays a note from a signal generator. The frequency is turned up steadily, as the graph shows. For how many seconds from the start can a teenager with healthy hearing hear the note?",
+   "unit": {
+    "show": "s"
+   },
+   "variants": [
+    {
+     "f0": 8,
+     "f1": 28,
+     "T": 40,
+     "answer": 24
+    },
+    {
+     "f0": 2,
+     "f1": 26,
+     "T": 40,
+     "answer": 30
+    },
+    {
+     "f0": 14,
+     "f1": 30,
+     "T": 40,
+     "answer": 15
+    },
+    {
+     "f0": 4,
+     "f1": 24,
+     "T": 40,
+     "answer": 32
+    },
+    {
+     "f0": 5,
+     "f1": 29,
+     "T": 40,
+     "answer": 25
+    },
+    {
+     "f0": 16,
+     "f1": 26,
+     "T": 40,
+     "answer": 16
+    }
+   ],
+   "feedback": "The highest frequency a healthy young person can hear is 20 000 Hz = 20 kHz. Read the time where the line reaches 20 kHz: after that the note is too high to hear, even though the loudspeaker is still making it.",
+   "key_terms": [
+    "range of hearing",
+    "frequency",
+    "kilohertz"
+   ],
+   "tests": {
+    "wrong_from": [
+     "T-answer",
+     "0"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in s",
+    "ylabel": "frequency in kHz",
+    "xmax": 40,
+    "xstep": 5,
+    "ymax": 30,
+    "ystep": 5,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        "{f0}"
+       ],
+       [
+        40,
+        "{f1}"
+       ]
+      ]
+     }
+    ]
+   },
+   "tol": {
+    "abs": 1
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
    "id": "S73-63",
    "star": "S73",
    "spec": "P3.24",
@@ -27693,6 +27786,353 @@
     "median",
     "mode",
     "range"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S73-25",
+   "star": "S73",
+   "spec": "P3.25",
+   "type": "columns",
+   "level": 3,
+   "stem": "Two students measure the speed of sound across a field. Each time, the student timing starts the stopwatch at the right moment, but reacts slowly to the bang and stops it a little late. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Her measured times are",
+     "options": [
+      {
+       "t": "Too long",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Too short",
+       "ok": false,
+       "why": "Stopping late adds extra time at the end, so each reading is longer than the true time."
+      },
+      {
+       "t": "Correct",
+       "ok": false,
+       "why": "Stopping late adds extra time at the end, so each reading is longer than the true time."
+      }
+     ]
+    },
+    {
+     "q": "The speed she calculates is",
+     "options": [
+      {
+       "t": "Too low",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Too high",
+       "ok": false,
+       "why": "Speed = distance ÷ time. Dividing by a time that is too long gives a speed that is too low."
+      },
+      {
+       "t": "Correct",
+       "ok": false,
+       "why": "Speed = distance ÷ time. Dividing by a time that is too long gives a speed that is too low."
+      }
+     ]
+    }
+   ],
+   "feedback": "Stopping late makes every time too long. Speed = distance ÷ time, so a time that is too long gives a speed that is too low. A larger distance makes this delay a smaller part of the time.",
+   "key_terms": [
+    "reaction time",
+    "speed of sound",
+    "accuracy"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S73-26",
+   "star": "S73",
+   "spec": "P3.25",
+   "type": "twotier",
+   "level": 3,
+   "stem": "Two students, A and B, measure the speed of sound across a field. A steady wind blows from A towards B. Student A makes the bang and student B times it.",
+   "tier1": {
+    "q": "Compared with the speed of sound in still air, the speed they measure is",
+    "options": [
+     {
+      "t": "Higher",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Lower",
+      "ok": false,
+      "why": "The wind blows from A to B, the same way as the sound, so it helps the sound along."
+     },
+     {
+      "t": "The same",
+      "ok": false,
+      "why": "Sound travels through the air, and here the air itself is moving towards B, so the sound covers the ground faster."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The moving air carries the sound along towards B.",
+      "ok": true,
+      "why": "",
+      "sup": "Higher"
+     },
+     {
+      "t": "The wind makes the bang louder, so it travels faster.",
+      "ok": false,
+      "why": "Loudness doesn't change the speed of sound. The air the sound travels through is moving towards B.",
+      "sup": "Higher"
+     },
+     {
+      "t": "The wind blows against the sound and holds it back.",
+      "ok": false,
+      "why": "The wind blows from A to B, the same way as the sound, so it carries the sound along.",
+      "sup": "Lower"
+     },
+     {
+      "t": "Sound has a fixed speed, whatever the air is doing.",
+      "ok": false,
+      "why": "Sound has a fixed speed through the air, but here the air is itself moving towards B.",
+      "sup": "The same"
+     }
+    ]
+   },
+   "feedback": "Sound travels through the air, so air moving from A to B carries the sound to B sooner and the measured speed is too high. Choose a calm day, or time the sound both ways and take the mean.",
+   "key_terms": [
+    "speed of sound",
+    "control variable",
+    "wind"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S73-27",
+   "star": "S73",
+   "spec": "P3.25",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A loudspeaker plays a steady {f} Hz note. Two microphones in line with it are connected to an oscilloscope, which shows a trace from each. Microphone 2 starts beside microphone 1 and is moved slowly away from it, until the two traces are back in step for the first time. It has moved {cm} cm. Calculate the speed of sound.",
+   "unit": {
+    "show": "m/s"
+   },
+   "variants": [
+    {
+     "f": 1500,
+     "cm": 22.4,
+     "answer": 336
+    },
+    {
+     "f": 1200,
+     "cm": 28.8,
+     "answer": 345.6
+    },
+    {
+     "f": 2000,
+     "cm": 16.6,
+     "answer": 332
+    },
+    {
+     "f": 800,
+     "cm": 41.5,
+     "answer": 332
+    },
+    {
+     "f": 2500,
+     "cm": 13.4,
+     "answer": 335
+    },
+    {
+     "f": 1000,
+     "cm": 34.6,
+     "answer": 346
+    }
+   ],
+   "feedback": "When the traces are back in step for the first time, the microphones are one wavelength apart. Change cm to m (÷ 100), then wave speed = frequency × wavelength.",
+   "key_terms": [
+    "speed of sound",
+    "wavelength",
+    "oscilloscope"
+   ],
+   "tests": {
+    "wrong_from": [
+     "f*cm",
+     "f/(cm/100)",
+     "f*cm/200",
+     "f*cm/50"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S73-28",
+   "star": "S73",
+   "spec": "P3.25",
+   "type": "numeric",
+   "level": 3,
+   "stem": "Students time a bang over several different distances across a field and plot distance against time. Use the gradient of their line to find the speed of sound.",
+   "unit": {
+    "show": "m/s"
+   },
+   "variants": [
+    {
+     "off": 0.1,
+     "t2": 2.1,
+     "d2": 660.0,
+     "single": 314.285714286,
+     "answer": 330
+    },
+    {
+     "off": 0.2,
+     "t2": 2.2,
+     "d2": 660.0,
+     "single": 300.0,
+     "answer": 330
+    },
+    {
+     "off": 0.1,
+     "t2": 2.1,
+     "d2": 700.0,
+     "single": 333.333333333,
+     "answer": 350
+    },
+    {
+     "off": 0.2,
+     "t2": 2.2,
+     "d2": 700.0,
+     "single": 318.181818182,
+     "answer": 350
+    },
+    {
+     "off": 0.1,
+     "t2": 2.1,
+     "d2": 640.0,
+     "single": 304.761904762,
+     "answer": 320
+    },
+    {
+     "off": 0.2,
+     "t2": 2.2,
+     "d2": 640.0,
+     "single": 290.909090909,
+     "answer": 320
+    }
+   ],
+   "feedback": "Speed = gradient = change in distance ÷ change in time, using two points on the line far apart. The line doesn't pass through the origin, because every time includes the same small extra delay, so distance ÷ time at one point gives the wrong answer.",
+   "key_terms": [
+    "speed of sound",
+    "gradient",
+    "distance-time graph"
+   ],
+   "tests": {
+    "wrong_from": [
+     "single",
+     "1/answer",
+     "t2/d2"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in s",
+    "ylabel": "distance in m",
+    "xmax": 2.5,
+    "xstep": 0.5,
+    "ymax": 800,
+    "ystep": 100,
+    "lines": [
+     {
+      "pts": [
+       [
+        "{off}",
+        0
+       ],
+       [
+        "{t2}",
+        "{d2}"
+       ]
+      ]
+     }
+    ]
+   },
+   "tol": {
+    "abs": 5
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S73-29",
+   "star": "S73",
+   "spec": "P3.25",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student measures the speed of sound by clapping in time with the echoes from a tall wall, and timing the claps with a stopwatch. Which of these must she measure or count? Choose all that apply.",
+   "options": [
+    {
+     "t": "Her distance from the wall",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The total time on the stopwatch",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The number of intervals she timed",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The height of the wall",
+     "ok": false,
+     "why": "The sound travels to the wall and back, so it is her distance from the wall that counts, not its height."
+    },
+    {
+     "t": "The frequency of each clap",
+     "ok": false,
+     "why": "All sounds travel at the same speed through the same air, whatever their frequency."
+    },
+    {
+     "t": "The loudness of each echo",
+     "ok": false,
+     "why": "A louder or quieter echo travels at the same speed, so loudness isn't needed."
+    }
+   ],
+   "feedback": "Speed = 2 × distance to the wall ÷ time for one interval. She needs her distance from the wall, the total time, and the number of intervals to find the time for one.",
+   "key_terms": [
+    "echo",
+    "speed of sound",
+    "measurement"
    ],
    "use": [
     "check",

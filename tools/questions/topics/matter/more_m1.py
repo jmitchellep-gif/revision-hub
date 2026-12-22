@@ -1,0 +1,412 @@
+# More Star check families for S37 Density (P5.3), S38 Measuring density (P5.4), S40 Pressure in liquids and gases (P5.6, P5.7)
+# and S41 Gas molecules and pressure (P5.15), so that a 10-question first check and two 5-question reviews never repeat a family.
+# Original questions. Wrong options come from the examiner reports (/tmp/inputs/t5/misconceptions.md): wrong rearrangement; unit
+# not matching the number; g/kg and cm³/m³ conversions; accuracy and precision confused; 'scale' readings and zeroing; the density
+# bottle method; kPa added to Pa; forgetting atmospheric pressure, or forgetting to take it away; leaving out g; the 'hole lets out
+# air pressure' idea; molecules hitting each other rather than the walls; 'hit the walls less' without 'each second'.
+# Equations are never recalled (students have the equation sheet): items test choosing, rearranging and using them.
+# Exec'd by tools/questions/build_topic.py with the qlib helpers. Rules: data/questions/README.md. On Earth g = 10 N/kg is stated.
+import sys as _sys
+
+_PART = "--only" in _sys.argv   # part build: links to families in other files can't be checked, so leave them out
+
+
+def r6(x):
+    return round(x, 6)
+
+
+def _mine(i):
+    s, n = i.split("-")
+    n = int(n.rstrip("abc"))
+    return (s == "S37" and n >= 22) or (s == "S38" and n >= 24) or (s == "S40" and n >= 23) or (s == "S41" and n >= 25)
+
+
+def NW(*ids):
+    """not_with list; in a part build only the links to this file's own families are kept."""
+    return [i for i in ids if _mine(i) or not _PART]
+
+
+def _split_by(item_id, notes, levels=(1, 2, 3)):
+    split(item_id, lambda v: v["_b"], notes=notes, levels=levels)
+    for it in items:
+        if it["id"].startswith(item_id):
+            for v in it["variants"]:
+                v.pop("_b", None)
+
+
+def _set(item_id, **kw):
+    for it in items:
+        if it["id"] == item_id:
+            it.update(kw)
+
+
+def sp(n):
+    """Number as printed: a space every three digits from 10 000 up."""
+    s = ("%.10f" % n).rstrip("0").rstrip(".")
+    whole, _, dec = s.partition(".")
+    if len(whole) > 4:
+        whole = "{:,}".format(int(whole)).replace(",", " ")
+    return whole + ("." + dec if dec else "")
+
+
+# =====================================================================
+# S37 Density (P5.3)
+# =====================================================================
+
+v = []
+for x, y, ymax, ystep in [(50, 100, 120, 20), (50, 40, 50, 10), (40, 120, 140, 20), (50, 60, 80, 20), (50, 90, 100, 10), (40, 100, 100, 20)]:
+    v.append({"x": x, "y": y, "ymax": ymax, "ystep": ystep, "answer": r6(y / x)})
+numeric("S37-22", "P5.3", 2, "A student measures the mass and the volume of several different-sized pieces of one material. "
+        "The graph shows her results. Calculate the density of the material.", "g/cm³", v,
+        "Density = mass ÷ volume. Read any point on the line exactly, for example where it crosses a grid line, and divide its mass by its volume. "
+        "This is the gradient of the line, and it is the same for every piece of the material.",
+        ["density", "gradient"], wrong_from=["x/y", "y", "x*y", "y/x*1000", "y/x/1000"],
+        graph=dict(kind="line", xlabel="volume in cm³", ylabel="mass in g", xmax=50, xstep=10, ymax="{ymax}", ystep="{ystep}",
+                   lines=[dict(pts=[[0, 0], ["{x}", "{y}"]])]))
+
+cols("S37-23", "P5.3", 2,
+     "A plastic bottle filled to the top with water is put in a freezer. When the water freezes, the ice splits the bottle open because it takes up more space than the water did. "
+     "How do the mass and the density of the ice compare with the water? Choose one answer in each column.",
+     [("Mass of the ice",
+       [o("The same", True),
+        o("Greater", why="Freezing adds no water: the same particles are there, just arranged differently, so the mass is the same."),
+        o("Smaller", why="No water escapes from the bottle as it freezes, so the mass of the ice is the same as the mass of the water.")]),
+      ("Density of the ice",
+       [o("Smaller", True),
+        o("Greater", why="Being solid doesn't make it denser here. The same mass takes up more volume, so mass ÷ volume is smaller."),
+        o("The same", why="The mass is the same but the volume is bigger, so mass ÷ volume is smaller.")])],
+     "Freezing doesn't change the mass. The ice takes up more volume, so its density (mass ÷ volume) is less than the water's. That is why ice floats on water.",
+     ["density", "mass", "volume"])
+
+v = []
+for mat, a, m, b in [("aluminium", 2, "21.6", 4), ("copper", 1, "8.9", 3), ("oak", 5, "87.5", 10), ("iron", 2, "63.2", 6), ("glass", 2, "20", 3), ("wax", 4, "57.6", 2)]:
+    v.append({"mat": mat, "a": a, "m": m, "mn": float(m), "b": b, "answer": r6(float(m) * (b / a) ** 3)})
+numeric("S37-24", "P5.3", 3, "A solid cube of {mat} with sides {a} cm long has a mass of {m} g. A second solid cube of {mat} has sides {b} cm long. Calculate the mass of the second cube.", "g", v,
+        "Both cubes have the same density. Find it from the first cube: mass ÷ (side × side × side). Then mass of the second cube = density × its volume (side × side × side). "
+        "Doubling the side makes the volume, and so the mass, 2 × 2 × 2 = 8 times bigger.",
+        ["density", "volume"], wrong_from=["mn*b/a", "mn*(b/a)**2", "mn", "mn*(a/b)**3", "mn/a**3", "mn*b**3"])
+
+v = []
+for l, w, m in [(30, 20, "3.24"), (40, 30, "4.86"), (25, 20, "2.70"), (60, 30, "7.29"), (20, 15, "2.43"), (50, 20, "4.05")]:
+    v.append({"l": l, "w": w, "m": m, "mn": float(m), "answer": r6(float(m) / 2.7 / (l * w))})
+numeric("S37-25", "P5.3", 3, "A rectangle of aluminium foil measures {l} cm × {w} cm. Its mass is {m} g. The density of aluminium is 2.7 g/cm³. "
+        "Calculate the thickness of the foil in cm.", "cm", v,
+        "First find the volume: volume = mass ÷ density, in cm³. The foil is a very thin box, so volume = length × width × thickness. "
+        "Thickness = volume ÷ (length × width).",
+        ["density", "volume"], wrong_from=["mn/2.7", "mn*2.7/(l*w)", "mn/2.7/(l+w)", "(l*w)/(mn/2.7)", "mn/2.7/(l*w)*10", "mn/(l*w)"])
+
+spot("S37-26", "P5.3", 2, "A steel bar has a volume of 250 cm³. The density of steel is 7.9 g/cm³. A student calculates the mass of the bar in kg.",
+     ["m = ρ × V", "= 7.9 × 250", "= 1975 g", "m = 1975 ÷ 100", "= 19.75 kg"], 3,
+     [o("m = 1975 ÷ 1000", True),
+      o("m = 1975 × 1000", why="Kilograms are bigger than grams, so the number of kg is smaller than the number of g: divide by 1000."),
+      o("m = 1975 ÷ 1 000 000", why="1 000 000 is the number of cm³ in 1 m³. For a mass, 1 kg = 1000 g, so divide by 1000."),
+      o("m = 1975 × 1 000 000", why="Two slips: grams to kilograms makes the number smaller, so divide, and 1 kg = 1000 g.")],
+     "Lines 1 to 3 are right: g/cm³ × cm³ gives grams. Then 1 kg = 1000 g, so 1975 g = 1.975 kg. "
+     "Check: a 250 cm³ bar fits in one hand, so 19.75 kg is far too heavy.",
+     ["density", "unit conversion"], carried=[4])
+
+mcq("S37-27", "P5.3", 3, "Four students each give the density of the same pebble. Three of them are right. Which one is wrong?",
+    [o("2600 g/m³", True),
+     o("2.6 g/cm³", why="This is right: 2600 kg/m³ ÷ 1000 = 2.6 g/cm³."),
+     o("2600 kg/m³", why="This is right: 2.6 g/cm³ × 1000 = 2600 kg/m³."),
+     o("0.0026 kg/cm³", why="This looks odd, but it is right: each cm³ has a mass of 2.6 g, which is 0.0026 kg.")],
+    "2.6 g/cm³ = 2600 kg/m³: each cm³ has a mass of 2.6 g (0.0026 kg). A cubic metre holds 2600 kg, which is 2 600 000 g, so 2600 g/m³ is 1000 times too small.",
+    ["density", "unit conversion"])
+
+v = []
+for m1, d1, v1, m2, d2, v2 in [("aluminium", "2.7", 150, "copper", "8.9", 50), ("aluminium", "2.7", 50, "copper", "8.9", 150),
+                               ("aluminium", "2.7", 200, "copper", "8.9", 50), ("aluminium", "2.7", 350, "copper", "8.9", 150),
+                               ("aluminium", "2.7", 180, "lead", "11.3", 20), ("aluminium", "2.7", 150, "iron", "7.9", 50)]:
+    a, b = float(d1), float(d2)
+    v.append({"m1": m1, "d1": d1, "v1": v1, "m2": m2, "d2": d2, "v2": v2, "a": a, "b": b, "answer": r6((a * v1 + b * v2) / (v1 + v2))})
+numeric("S37-28", "P5.3", 3, "A block is made of {v1} cm³ of {m1} (density {d1} g/cm³) fixed to {v2} cm³ of {m2} (density {d2} g/cm³). Calculate the density of the whole block.", "g/cm³", v,
+        "Find the mass of each part (density × volume) and add them. Then density = total mass ÷ total volume. Averaging the two densities only works when the volumes are equal.",
+        ["density", "mass", "volume"],
+        wrong_from=["(a+b)/2", "a+b", "(a*v1+b*v2)/v1", "(a*v1+b*v2)/v2", "a*v1+b*v2", "(a*v1+b*v2)/(v1*v2)", "(v1+v2)/(a*v1+b*v2)"])
+
+mcq("S37-29", "P5.3", 2, "Which of these blocks has the greatest mass?",
+    [o("100 cm³ of copper (density 8.9 g/cm³)", True),
+     o("60 cm³ of lead (density 11.3 g/cm³)", why="Lead is the densest, but this block is small: 11.3 × 60 = 678 g. The copper block is 8.9 × 100 = 890 g."),
+     o("300 cm³ of aluminium (density 2.7 g/cm³)", why="2.7 × 300 = 810 g. The copper block is 8.9 × 100 = 890 g."),
+     o("1000 cm³ of oak (density 0.70 g/cm³)", why="It is the biggest block, but oak has a low density: 0.70 × 1000 = 700 g. The copper block is 890 g.")],
+    "Mass = density × volume: copper 890 g, lead 678 g, aluminium 810 g, oak 700 g. Neither the densest material nor the biggest block decides it on its own.",
+    ["density", "mass"])
+
+
+# =====================================================================
+# S38 Measuring density (P5.4)
+# =====================================================================
+
+v = []
+for c, r in [(60, 0.8), (80, 1.2), (40, 1.6), (100, 0.6), (60, 1.4), (40, 0.8)]:
+    top = r6(c + 100 * r)
+    v.append({"c": c, "r": r, "top": top, "answer": r})
+numeric("S38-24", "P5.4", 3, "A measuring cylinder stands on a balance. A student pours in a liquid, a little at a time. After each pour she records the volume of liquid "
+        "and the balance reading (cylinder and liquid together). The graph shows her results. Calculate the density of the liquid.", "g/cm³", v,
+        "Where the line meets the axis (no liquid) is the mass of the empty cylinder. The mass of liquid is the reading minus this. "
+        "Density = mass of liquid ÷ volume, which is the gradient of the line: (reading at 100 cm³ − reading at 0) ÷ 100.",
+        ["density", "gradient", "mass"], wrong_from=["top/100", "c/100", "100/top", "100/(top-c)", "(top+c)/100", "top"],
+        graph=dict(kind="line", xlabel="volume of liquid in cm³", ylabel="balance reading in g", xmax=100, xstep=20, ymax=200, ystep=20,
+                   lines=[dict(pts=[[0, "{c}"], [100, "{top}"]])]))
+
+mcq("S38-25", "P5.4", 2, "A student measures the density of a block of pure aluminium five times. Her results, in g/cm³, are 2.92, 2.93, 2.91, 2.92 and 2.93. "
+    "The density of aluminium is 2.70 g/cm³. Which describes her results?",
+    [o("Precise but not accurate", True),
+     o("Accurate but not precise", why="It is the other way round. Results close to each other are precise; results close to the true value are accurate. Hers are all about 0.2 g/cm³ too high."),
+     o("Both precise and accurate", why="They are precise (very close to each other), but all about 0.2 g/cm³ above the true value, so they are not accurate."),
+     o("Neither precise nor accurate", why="They agree with each other to within 0.02 g/cm³, so they are precise. They are not accurate: all are about 0.2 g/cm³ too high.")],
+    "Precise means the repeat results are close to each other. Accurate means close to the true value. Results that are all too high by the same amount point to a systematic error, such as a balance that is not zeroed.",
+    ["precise", "accurate", "systematic error"])
+
+twotier("S38-26", "P5.4", 2, "With nothing on its pan, a student's electronic balance reads 0.4 g. She doesn't notice. She measures the mass of a stone on it, and then measures the stone's volume correctly.",
+        "How does this affect her value for the density of the stone?",
+        [o("It is too high", True),
+         o("It is too low", why="The balance adds 0.4 g to every reading, so her mass is too big. A bigger mass over the same volume gives a density that is too high."),
+         o("It is not affected", why="Her mass reading includes an extra 0.4 g that isn't the stone. The volume is right, so mass ÷ volume comes out too high.")],
+        "Why?",
+        [o("Every mass it shows is 0.4 g more than the true mass.", True, sup="It is too high"),
+         o("The extra 0.4 g is shared over the volume, so it cancels out.", why="Nothing cancels it: the volume is correct, so the extra 0.4 g makes mass ÷ volume too big.", sup="It is not affected"),
+         o("A zero error on the balance makes the volume reading larger.", why="The balance only measures mass. The volume comes from the measuring cylinder and is correct.", sup="It is too low"),
+         o("Any reading that is too big makes mass ÷ volume smaller.", why="Only a volume that is too big does that. Here the mass is too big, so mass ÷ volume comes out too high.", sup="It is too low")],
+        "A balance that doesn't read zero when empty has a zero error: every reading is 0.4 g too high. Zero it before use, or take 0.4 g off each reading.",
+        ["zero error", "density", "balance"])
+
+twotier("S38-27", "P5.4", 2,
+        "To find the density of a liquid, a student can use either a 50 cm³ measuring cylinder marked every 1 cm³, or a density bottle. A density bottle has a stopper "
+        "with a narrow hole through it: when the full bottle is stoppered, any extra liquid comes out through the hole, so the bottle always holds 50.00 cm³.",
+        "Which gives the more accurate volume of liquid?",
+        [o("The density bottle", True),
+         o("The measuring cylinder", why="Reading the cylinder's scale to the nearest 1 cm³ is far less exact than the bottle's fixed 50.00 cm³."),
+         o("They are equally accurate", why="Both hold about 50 cm³, but the bottle's volume is known to 0.01 cm³ while the cylinder can only be read to about 1 cm³.")],
+        "Why?",
+        [o("It holds exactly the same known volume every time it is filled.", True, sup="The density bottle"),
+         o("A cylinder can be read at the bottom of the meniscus, at eye level.", why="Reading the meniscus well still only gives the volume to about 1 cm³ on this scale.", sup="The measuring cylinder"),
+         o("Liquid lost through the hole makes the bottle's volume uncertain.", why="Only the extra liquid comes out of the hole. What stays in is always exactly 50.00 cm³.", sup="The measuring cylinder"),
+         o("Both hold 50 cm³, so neither volume is more certain than the other.", why="The same volume doesn't mean the same certainty: the cylinder can only be read to about 1 cm³.", sup="They are equally accurate")],
+        "A density bottle always holds the same exactly known volume, so there is no scale or meniscus to read. Find the mass of liquid from the full and empty bottle on a balance.",
+        ["density bottle", "accurate", "volume"])
+
+multi("S38-28", "P5.4", 2, "A student uses an electronic balance to find the mass of a small stone. Which of these help her to get an accurate reading? Choose all that apply.",
+      [o("Zero the balance with the pan empty", True),
+       o("Stand the balance on a level, firm bench", True),
+       o("Shield the balance from draughts", True),
+       o("Hold the stone still on the pan with a finger", why="The push of her finger adds to the reading. The stone must rest on the pan on its own."),
+       o("Read the display at eye level to avoid parallax", why="A digital display has no pointer or scale behind it, so parallax doesn't arise. Eye level matters for a measuring cylinder."),
+       o("Pick a balance that reads to the nearest gram", why="A small stone needs a balance with a finer resolution, such as 0.01 g. Reading to the nearest gram makes the mass less accurate.")],
+      "An electronic balance should read zero with nothing on it, stand level and firm, and be kept out of draughts, which push on the pan. Choose one that reads to small enough steps for the mass.",
+      ["balance", "zero error", "resolution"], not_with=NW("S38-26", "S38-18"))
+
+twotier("S38-29", "P5.4", 2, "A student measures the mass of a dry stone. She then ties it to a thick string and lowers it into a measuring cylinder of water. "
+        "A long length of the wet string ends up under the water while she reads the new volume.",
+        "How does this affect her value for the density of the stone?",
+        [o("It is too low", True),
+         o("It is too high", why="The string under water pushes the level up further, so her volume is too big. Mass ÷ a volume that is too big is too low."),
+         o("It is not affected", why="A thick string has a volume of its own. With a long length under water, the rise in the water level includes it.")],
+        "Why?",
+        [o("The rise in the water level includes the string's volume.", True, sup="It is too low"),
+         o("The string holds the stone up, so less water is pushed aside.", why="The stone is fully under the water, so it pushes aside its full volume, held up or not.", sup="It is too high"),
+         o("The wet string makes the stone heavier when she weighs it.", why="She measured the mass of the dry stone before tying the string on, so the mass is right.", sup="It is too high"),
+         o("The string's volume is too small to change the water level.", why="A long length of thick string has a volume large enough to raise the level.", sup="It is not affected")],
+        "Use a thin thread so only the stone's volume raises the water level. Extra volume from a thick string makes her volume too big, so mass ÷ volume comes out too low.",
+        ["density", "volume", "displacement"])
+
+
+# =====================================================================
+# S40 Pressure in liquids and gases (P5.6, P5.7)
+# =====================================================================
+
+v = []
+for x, P in [(5, 40), (5, 60), (4, 50), (4, 30), (4, 36)]:
+    v.append({"x": x, "P": P, "answer": r6(P * 1000 / (x * 10))})
+numeric("S40-23", "P5.7", 3, "The graph shows how the pressure difference from the surface changes with depth in a liquid. Calculate the density of the liquid. Take g = 10 N/kg.", "kg/m³", v,
+        "Read a point on the line, such as its end. Change the pressure difference to Pa (× 1000), then rearrange p = h × ρ × g: ρ = p ÷ (h × g).",
+        ["pressure difference", "density", "rearranging"], wrong_from=["P/(x*10)", "P*1000/x", "P/x", "P*1000*x*10", "x*10/P", "P*100/x"],
+        graph=dict(kind="line", xlabel="depth in m", ylabel="pressure difference in kPa", xmax=5, xstep=1, ymax=80, ystep=10,
+                   lines=[dict(pts=[[0, 0], ["{x}", "{P}"]])]))
+
+v = []
+for pt, rho, liq in [(250, 1000, "lake"), (160, 1000, "lake"), (306, 1030, "sea"), (203, 1030, "sea"), (130, 1000, "lake"), (357.5, 1030, "sea")]:
+    v.append({"pt": pt, "pts": sp(pt), "rho": rho, "rhos": sp(rho), "liq": liq, "water": "water" if liq == "lake" else "sea water",
+              "answer": r6((pt - 100) * 1000 / (rho * 10))})
+numeric("S40-24", "P5.7", 3, "A diver's gauge shows that the total pressure on her is {pts} kPa. Atmospheric pressure at the surface of the {liq} is 100 kPa. "
+        "The density of the {water} is {rhos} kg/m³. How far below the surface is the diver? Take g = 10 N/kg.", "m", v,
+        "The gauge shows atmospheric pressure plus the pressure difference due to the water. Take away the 100 kPa, change to Pa (× 1000), then h = p ÷ (ρ × g).",
+        ["pressure difference", "atmospheric pressure", "rearranging"],
+        wrong_from=["pt*1000/(rho*10)", "(pt+100)*1000/(rho*10)", "(pt-100)/(rho*10)", "(pt-100)*1000/rho", "(pt-100)*1000*rho*10", "pt/(rho*10)"])
+
+v = []
+for h, A in [(2.0, 1.5), (3.0, 2.0), (1.5, 0.80), (4.0, 2.5), (2.5, 1.6), (3.5, 2.0)]:
+    v.append({"h": h, "hs": "%.1f" % h, "A": A, "As": "%.2f" % A if A < 1 else "%.1f" % A, "answer": r6(h * 1000 * 10 * A)})
+numeric("S40-25", "P5.7", 3, "A large aquarium has a glass viewing window of area {As} m². The centre of the window is {hs} m below the surface of the water. "
+        "The density of the water is 1000 kg/m³. Use the pressure difference at the centre of the window to calculate the force of the water on the window. Take g = 10 N/kg.", "N", v,
+        "First the pressure difference: p = h × ρ × g, in Pa. Then force = pressure × area (from p = F ÷ A).",
+        ["pressure difference", "force", "area"],
+        wrong_from=["h*1000*10/A", "h*1000*10", "h*1000*A", "A/(h*1000*10)", "h*1000*10*A/1000", "h*10*A"])
+
+mcq("S40-26", "P5.7", 2, "Four open tanks each hold a different liquid. In which tank is the pressure difference between the surface and the bottom greatest?",
+    [o("Sea water (1030 kg/m³), 3.0 m deep", True),
+     o("Water (1000 kg/m³), 2.8 m deep", why="2.8 × 1000 × 10 = 28 000 Pa. Sea water 3.0 m deep gives 3.0 × 1030 × 10 = 30 900 Pa."),
+     o("Oil (800 kg/m³), 3.6 m deep", why="It is the deepest, but oil has a low density: 3.6 × 800 × 10 = 28 800 Pa. Sea water gives 30 900 Pa."),
+     o("Glycerol (1260 kg/m³), 2.4 m deep", why="It is the densest, but the shallowest: 2.4 × 1260 × 10 = 30 240 Pa, just less than sea water's 30 900 Pa.")],
+    "p = h × ρ × g depends on depth and density together: sea water 30 900 Pa, glycerol 30 240 Pa, oil 28 800 Pa, water 28 000 Pa. Neither the deepest nor the densest wins on its own.",
+    ["pressure difference", "depth", "density"])
+
+v = []
+for place, g, h in [("the Moon", "1.6", 2.0), ("the Moon", "1.6", 1.5), ("Mars", "3.7", 2.0), ("Mars", "3.7", 0.80), ("Mars", "3.7", 1.2), ("the Moon", "1.6", 0.75)]:
+    v.append({"place": place, "g": g, "gn": float(g), "h": h, "hs": "%.2f" % h if h < 1 else "%.1f" % h, "answer": r6(h * 1000 * float(g))})
+numeric("S40-27", "P5.7", 2, "Astronauts on {place} store water in a tank inside their base. The water is {hs} m deep and its density is 1000 kg/m³. "
+        "The gravitational field strength on {place} is {g} N/kg. Calculate the pressure difference between the surface and the bottom of the water.", "Pa", v,
+        "p = h × ρ × g, using the gravitational field strength where the tank is, not the 10 N/kg on Earth.",
+        ["pressure difference", "gravitational field strength"], wrong_from=["h*1000*10", "h*1000", "h*1000/gn", "h*gn", "h*1000*9.8"])
+
+spot("S40-28", "P5.7", 2, "A diver is 7.0 m below the surface of a lake. Density of the water = 1000 kg/m³. g = 10 N/kg. Atmospheric pressure = 100 kPa. "
+     "A student calculates the total pressure on the diver.",
+     ["p = h × ρ × g", "= 7.0 × 1000 × 10", "= 70 000 Pa", "Total = 70 000 + 100", "= 70 100 Pa"], 3,
+     [o("Total = 70 000 + 100 × 1000", True),
+      o("Total = 70 000 + 100 × 100", why="1 kPa = 1000 Pa, not 100 Pa, so 100 kPa = 100 000 Pa."),
+      o("Total = 70 000 + 100 ÷ 1000", why="Pascals are smaller than kilopascals, so the number of Pa is bigger: multiply by 1000."),
+      o("Total = 70 000 + 100 ÷ 100", why="Two slips: Pa is the smaller unit, so multiply, and 1 kPa = 1000 Pa.")],
+     "The 70 000 is in Pa but the 100 is in kPa. Put both in the same unit before adding: 70 000 + 100 000 = 170 000 Pa (170 kPa).",
+     ["atmospheric pressure", "pressure difference", "unit conversion"], carried=[4])
+
+cols("S40-29", "P5.6", 2, "A metal cube is held still under water, with its top face horizontal. Choose one answer in each column.",
+     [("How the water pushes on the bottom face",
+       [o("Upwards", True),
+        o("Downwards", why="Pressure in water acts in all directions. Below the cube, the water pushes up on the bottom face."),
+        o("It does not push on it", why="Water touches the bottom face, and pressure in water acts in all directions, so it pushes up on that face.")]),
+      ("Pressure on the bottom face compared with the top face",
+       [o("Greater", True),
+        o("The same", why="Pressure acts equally in all directions at one point, but the bottom face is deeper than the top, so the pressure there is greater."),
+        o("Less", why="The bottom face is deeper. Pressure increases with depth (p = h × ρ × g), so it is greater on the bottom.")])],
+     "At any point in still water the pressure acts equally in all directions, so the water pushes up on the bottom face. That face is deeper, so the pressure on it is greater than on the top face.",
+     ["pressure", "depth", "all directions"], not_with=NW("S40-01", "S40-07"))
+
+mcq("S40-30", "P5.6", 3, "A plastic bottle full of water has a small hole in its side near the bottom, and its cap is screwed on tightly. A little water dribbles out of the hole, then it stops. "
+    "When the cap is loosened, water squirts out of the hole again. Why?",
+    [o("Air gets in at the top, so the air pressure on the water surface rises again", True),
+     o("Trapped air at high pressure gets out, so it stops holding the water back", why="The trapped air is at low pressure, not high: as water dribbled out, the air above it spread out and its pressure fell. Loosening the cap lets air in, not out."),
+     o("The cap stops squeezing the bottle, so the water can push out of the hole", why="The cap doesn't squeeze the water. With it tight, no air can get in to replace the water that leaves, so the pressure above the water falls."),
+     o("Air outside stops pushing on the hole once the cap is no longer tight", why="Air outside pushes on the hole the whole time. What changes is the pressure above the water inside, which rises again once air can get in.")],
+    "With the cap tight, water leaving makes the air above it spread out, so its pressure falls until the water stops. Loosening the cap lets air in, so atmospheric pressure acts on the water surface again, and the pressure at the hole is greater than outside.",
+    ["pressure", "atmospheric pressure"])
+
+v = []
+for H, t, d in [(25, 5, 300), (30, 2, 500), (18, 3, 200), (22, 4, 400), (40, 10, 800), (28, 6, 350)]:
+    v.append({"H": H, "t": t, "d": d, "answer": r6((H - t) * 1000 * 10)})
+numeric("S40-31", "P5.7", 2, "The water surface in a tank on a tower is {H} m above the ground. A pipe {d} m long carries the water to a tap {t} m above the ground. "
+        "The density of water is 1000 kg/m³. Calculate the pressure difference between the water surface in the tank and the tap. Take g = 10 N/kg.", "Pa", v,
+        "In p = h × ρ × g, h is the vertical height of the water surface above the tap: the surface height minus the tap height. The length of the pipe doesn't matter.",
+        ["pressure difference", "depth"],
+        wrong_from=["H*1000*10", "t*1000*10", "d*1000*10", "(H+t)*1000*10", "(H-t)*1000", "(d-t)*1000*10", "(H-t)*10"])
+
+
+# =====================================================================
+# S41 Gas molecules and pressure (P5.15)
+# =====================================================================
+
+v = []
+for ps, P, As, A, b in [("200 000 Pa", 200000, "0.010 m²", 0.010, 0), ("150 000 Pa", 150000, "0.020 m²", 0.020, 0), ("120 000 Pa", 120000, "0.0050 m²", 0.0050, 0),
+                        ("250 000 Pa", 250000, "0.0040 m²", 0.0040, 0), ("180 000 Pa", 180000, "0.0050 m²", 0.0050, 0), ("300 000 Pa", 300000, "0.0020 m²", 0.0020, 0),
+                        ("120 kPa", 120000, "0.0050 m²", 0.0050, 1), ("250 kPa", 250000, "0.0080 m²", 0.0080, 1), ("150 kPa", 150000, "0.012 m²", 0.012, 1),
+                        ("400 kPa", 400000, "0.0025 m²", 0.0025, 1), ("110 kPa", 110000, "0.020 m²", 0.020, 1), ("320 kPa", 320000, "0.0050 m²", 0.0050, 1),
+                        ("200 kPa", 200000, "50 cm²", 0.0050, 2), ("120 kPa", 120000, "25 cm²", 0.0025, 2), ("300 kPa", 300000, "40 cm²", 0.0040, 2),
+                        ("150 kPa", 150000, "60 cm²", 0.0060, 2), ("250 kPa", 250000, "20 cm²", 0.0020, 2), ("180 kPa", 180000, "30 cm²", 0.0030, 2)]:
+    v.append({"ps": ps, "P": P, "As": As, "A": A, "answer": r6(P * A), "_b": b})
+numeric("S41-25", "P5.15", 2, "A gas is trapped in a cylinder by a piston of area {As}. The gas molecules hitting the piston exert a pressure of {ps} on it. Calculate the force of the gas on the piston.", "N", v,
+        "Pressure = force ÷ area, so force = pressure × area, with the pressure in Pa and the area in m² (1 kPa = 1000 Pa; 1 m² = 10 000 cm²).",
+        ["pressure", "force", "area"], wrong_from=["P/A", "A/P", "P*A/1000", "P*A*1000", "P*A*100", "P*A/100"])
+_split_by("S41-25", notes=("Pa and m²", "kPa and m²", "kPa and cm²"))
+_set("S41-25a", feedback="Pressure = force ÷ area, so force = pressure × area. Pa × m² gives N.")
+
+spot("S41-26", "P5.15", 2, "Gas molecules hitting the lid of a jar exert a total force of 300 N on it. The area of the lid is 30 cm². A student calculates the pressure of the gas on the lid.",
+     ["A = 30 ÷ 100", "= 0.30 m²", "p = F ÷ A", "= 300 ÷ 0.30", "= 1000 Pa"], 0,
+     [o("A = 30 ÷ 10 000", True),
+      o("A = 30 × 10 000", why="A square metre is far bigger than a square centimetre, so the number of m² is smaller: divide."),
+      o("A = 30 ÷ 1000", why="1 m² = 100 cm × 100 cm = 10 000 cm², so divide by 10 000, not 1000."),
+      o("A = 30 × 1000", why="Two slips: m² is the bigger unit, so divide, and 1 m² = 10 000 cm².")],
+     "1 m = 100 cm, but 1 m² = 100 × 100 = 10 000 cm², so 30 cm² = 0.0030 m² and p = 300 ÷ 0.0030 = 100 000 Pa. Check: 1000 Pa is only a hundredth of normal air pressure.",
+     ["pressure", "area", "unit conversion"], carried=[1, 3, 4])
+
+twotier("S41-27", "P5.15", 2, "Most of the air is pumped out of a sealed metal can through a valve. The can is crushed inwards.",
+        "What crushes the can?",
+        [o("The air outside the can", True),
+         o("The pump, pulling on the walls", why="The pump only removes air from inside. Nothing pulls the walls in: the air outside pushes them in."),
+         o("The empty space, pulling on the walls", why="Empty space can't pull. With fewer molecules inside, the push of the air outside is no longer balanced.")],
+        "Why?",
+        [o("Far more air molecules hit the can's outside than its inside.", True, sup="The air outside the can"),
+         o("The pump's suction pulls on the walls as the air is taken out.", why="Suction is not a pull: it removes molecules from inside, so fewer push outwards on the walls.", sup="The pump, pulling on the walls"),
+         o("Empty space pulls inwards on the walls of whatever holds it.", why="A vacuum exerts no force. The force comes from molecules outside hitting the walls.", sup="The empty space, pulling on the walls"),
+         o("Pumping air out makes the molecules outside move faster.", why="The air outside is at the same temperature, so its molecules move just as fast as before. Its push was always there; now the push from inside is much smaller.", sup="The air outside the can")],
+        "Air molecules outside keep hitting the can, exerting a force on each part of it. Before pumping, molecules inside balanced this. With most of them gone, the outward force is far smaller, so the can is pushed in.",
+        ["pressure", "collisions", "force"])
+
+mcq("S41-28", "P5.15", 2, "At one moment, how do the speeds of the molecules in a sealed flask of gas compare?",
+    [o("Different molecules are moving at different speeds", True),
+     o("All of the molecules are moving at the same speed", why="Molecules keep colliding and changing speed, so at any moment some are fast and some slow."),
+     o("Molecules near the base are moving most slowly", why="Gravity has almost no effect on gas molecules in a flask. Fast and slow molecules are spread all through the gas."),
+     o("Molecules are not moving at all between collisions", why="Gas molecules are always moving. Between collisions they travel in straight lines.")],
+    "Gas molecules move randomly: in all directions, and with a range of speeds. Collisions keep changing each molecule's speed and direction.",
+    ["random motion", "molecules"], not_with=NW("S41-17"))
+
+typed("S41-29", "P5.15", 2, "A gas molecule moves about randomly in a container. What shape is its path between one collision and the next?", "One or two words",
+      ["straight line", "straight lines", "straight", "in a straight line", "in straight lines", "straight path", "a straight line path", "linear", "line"],
+      ["curved", "curve", "zigzag", "zig zag", "random", "circle", "circular", "spiral", "wavy", "random path", "irregular"],
+      ["straight line", "Straight lines", "in a straight line", "straigt line", "a straight path", "straight"],
+      ["curved", "zigzag", "zig-zag", "random", "circular", "wavy line"],
+      "Between collisions a gas molecule travels in a straight line. Each collision changes its direction, so its whole path is a random zigzag of straight lines.",
+      ["random motion", "collisions"],
+      rw={"curved": "Nothing pushes on a molecule between collisions, so it doesn't curve: it goes in a straight line.",
+          "curve": "Nothing pushes on a molecule between collisions, so it doesn't curve: it goes in a straight line.",
+          "zigzag": "That is its whole path over many collisions. Between one collision and the next, it is a straight line.",
+          "zig zag": "That is its whole path over many collisions. Between one collision and the next, it is a straight line.",
+          "random": "Its direction after each collision is random, but between collisions it doesn't change: a straight line.",
+          "random path": "Its direction after each collision is random, but between collisions it doesn't change: a straight line.",
+          "irregular": "Its whole path is irregular, but between one collision and the next it is a straight line.",
+          "circle": "Nothing makes a gas molecule go round. Between collisions it goes in a straight line.",
+          "circular": "Nothing makes a gas molecule go round. Between collisions it goes in a straight line.",
+          "spiral": "Nothing makes a gas molecule go round. Between collisions it goes in a straight line.",
+          "wavy": "Nothing pushes it from side to side between collisions, so it goes in a straight line."},
+      not_with=NW("S41-05"))
+
+multi("S41-30", "P5.15", 2, "A steel cylinder holds air. A small hollow rubber ball, sealed with its own air inside, lies in the cylinder. "
+      "On which of these surfaces does the air in the cylinder exert a pressure? Choose all that apply.",
+      [o("The inside surface of the cylinder's top", True),
+       o("The inside surface of the cylinder's base", True),
+       o("The outside surface of the rubber ball", True),
+       o("The outside surface of the steel cylinder", why="The cylinder's air never touches the outside of the cylinder. Only the room's air hits that surface."),
+       o("The inside surface of the rubber ball", why="The ball is sealed, so the cylinder's air can't reach inside it. Only the ball's own air hits that surface.")],
+      "The air molecules move randomly in all directions and hit every surface they can reach, including the top of the cylinder and any object inside it. Each hit exerts a force, so there is a pressure on every one of those surfaces.",
+      ["pressure", "collisions", "random motion"])
+
+cols("S41-31", "P5.15", 3, "Flasks A and B are identical and at the same temperature. Flask A holds twice as many gas molecules as flask B. "
+     "Compare flask A with flask B. Choose one answer in each column.",
+     [("Number of hits on each wall per second",
+       [o("Greater in A", True),
+        o("The same", why="With twice as many molecules moving at the same speeds, twice as many hit each wall every second."),
+        o("Smaller in A", why="More molecules in the same space means more of them hit each wall every second, not fewer.")]),
+      ("Average force of each hit",
+       [o("The same", True),
+        o("Greater in A", why="Each hit depends on how fast a molecule moves, which depends on the temperature. The temperature is the same."),
+        o("Smaller in A", why="Being more crowded doesn't make the molecules slower. At the same temperature, each hit is just as hard.")]),
+      ("Pressure on the walls",
+       [o("Greater in A", True),
+        o("The same", why="Each hit is just as hard, but there are more hits each second, so the total force on each wall, and so the pressure, is greater."),
+        o("Smaller in A", why="More hits each second with the same force each gives a bigger total force on each m² of wall.")])],
+     "At the same temperature each hit gives the same force on average. Twice as many molecules make more hits on each wall per second, so the total force on each m² (the pressure) is greater.",
+     ["pressure", "collisions", "force"], not_with=NW("S41-11", "S41-15"))
+
+mcq("S41-32", "P5.15", 2, "A partly blown-up balloon is tied shut and put inside a sealed glass jar. Air is pumped out of the jar, and the balloon gets bigger. Why?",
+    [o("Fewer air molecules hit the outside of the balloon each second", True),
+     o("Air molecules inside the balloon grow larger as the jar empties", why="Molecules don't change size. With fewer molecules hitting it from outside, the push from inside is no longer balanced."),
+     o("The pump pulls on the rubber of the balloon and stretches it", why="The pump only removes air from the jar. It doesn't touch the balloon or pull on it."),
+     o("Air molecules inside the balloon start to move a lot faster", why="The temperature inside the balloon stays about the same, so its molecules move as fast as before.")],
+    "The air inside the balloon keeps pushing out on the rubber. Pumping air out of the jar means fewer molecules hit the outside of the balloon each second, so the outward push wins and the balloon gets bigger.",
+    ["pressure", "collisions"], not_with=NW("S41-27"))
+
+mcq("S41-33", "P5.15", 2, "A small pressure sensor is fixed in the middle of a sealed box of gas, well away from the walls. How does its reading compare with the pressure of the gas on the walls?",
+    [o("The same, because molecules hit the sensor as they hit the walls", True),
+     o("Zero, because a gas only exerts a pressure on its container", why="Gas molecules hit any surface they reach, not just the container. They hit the sensor and exert a force on it."),
+     o("Lower, because out there molecules hit each other, not a surface", why="Molecules hit each other everywhere in the gas, but they also keep hitting the sensor, just as they hit the walls."),
+     o("Higher, because the molecules crowd into the middle of the box", why="Random motion spreads the molecules evenly through the box, so they don't crowd into the middle.")],
+    "The molecules move randomly and spread evenly through the box. They hit the sensor just as often and as hard as they hit each part of the walls, so it reads the same pressure.",
+    ["pressure", "random motion", "collisions"])

@@ -2223,6 +2223,555 @@
    "source": "original"
   },
   {
+   "id": "S37-22",
+   "star": "S37",
+   "spec": "P5.3",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A student measures the mass and the volume of several different-sized pieces of one material. The graph shows her results. Calculate the density of the material.",
+   "unit": {
+    "show": "g/cm³"
+   },
+   "variants": [
+    {
+     "x": 50,
+     "y": 100,
+     "ymax": 120,
+     "ystep": 20,
+     "answer": 2
+    },
+    {
+     "x": 50,
+     "y": 40,
+     "ymax": 50,
+     "ystep": 10,
+     "answer": 0.8
+    },
+    {
+     "x": 40,
+     "y": 120,
+     "ymax": 140,
+     "ystep": 20,
+     "answer": 3
+    },
+    {
+     "x": 50,
+     "y": 60,
+     "ymax": 80,
+     "ystep": 20,
+     "answer": 1.2
+    },
+    {
+     "x": 50,
+     "y": 90,
+     "ymax": 100,
+     "ystep": 10,
+     "answer": 1.8
+    },
+    {
+     "x": 40,
+     "y": 100,
+     "ymax": 100,
+     "ystep": 20,
+     "answer": 2.5
+    }
+   ],
+   "feedback": "Density = mass ÷ volume. Read any point on the line exactly, for example where it crosses a grid line, and divide its mass by its volume. This is the gradient of the line, and it is the same for every piece of the material.",
+   "key_terms": [
+    "density",
+    "gradient"
+   ],
+   "tests": {
+    "wrong_from": [
+     "x/y",
+     "y",
+     "x*y",
+     "y/x*1000",
+     "y/x/1000"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "volume in cm³",
+    "ylabel": "mass in g",
+    "xmax": 50,
+    "xstep": 10,
+    "ymax": "{ymax}",
+    "ystep": "{ystep}",
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        "{x}",
+        "{y}"
+       ]
+      ]
+     }
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S37-23",
+   "star": "S37",
+   "spec": "P5.3",
+   "type": "columns",
+   "level": 2,
+   "stem": "A plastic bottle filled to the top with water is put in a freezer. When the water freezes, the ice splits the bottle open because it takes up more space than the water did. How do the mass and the density of the ice compare with the water? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Mass of the ice",
+     "options": [
+      {
+       "t": "The same",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Greater",
+       "ok": false,
+       "why": "Freezing adds no water: the same particles are there, just arranged differently, so the mass is the same."
+      },
+      {
+       "t": "Smaller",
+       "ok": false,
+       "why": "No water escapes from the bottle as it freezes, so the mass of the ice is the same as the mass of the water."
+      }
+     ]
+    },
+    {
+     "q": "Density of the ice",
+     "options": [
+      {
+       "t": "Smaller",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Greater",
+       "ok": false,
+       "why": "Being solid doesn't make it denser here. The same mass takes up more volume, so mass ÷ volume is smaller."
+      },
+      {
+       "t": "The same",
+       "ok": false,
+       "why": "The mass is the same but the volume is bigger, so mass ÷ volume is smaller."
+      }
+     ]
+    }
+   ],
+   "feedback": "Freezing doesn't change the mass. The ice takes up more volume, so its density (mass ÷ volume) is less than the water's. That is why ice floats on water.",
+   "key_terms": [
+    "density",
+    "mass",
+    "volume"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S37-24",
+   "star": "S37",
+   "spec": "P5.3",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A solid cube of {mat} with sides {a} cm long has a mass of {m} g. A second solid cube of {mat} has sides {b} cm long. Calculate the mass of the second cube.",
+   "unit": {
+    "show": "g"
+   },
+   "variants": [
+    {
+     "mat": "aluminium",
+     "a": 2,
+     "m": "21.6",
+     "mn": 21.6,
+     "b": 4,
+     "answer": 172.8
+    },
+    {
+     "mat": "copper",
+     "a": 1,
+     "m": "8.9",
+     "mn": 8.9,
+     "b": 3,
+     "answer": 240.3
+    },
+    {
+     "mat": "oak",
+     "a": 5,
+     "m": "87.5",
+     "mn": 87.5,
+     "b": 10,
+     "answer": 700
+    },
+    {
+     "mat": "iron",
+     "a": 2,
+     "m": "63.2",
+     "mn": 63.2,
+     "b": 6,
+     "answer": 1706.4
+    },
+    {
+     "mat": "glass",
+     "a": 2,
+     "m": "20",
+     "mn": 20.0,
+     "b": 3,
+     "answer": 67.5
+    },
+    {
+     "mat": "wax",
+     "a": 4,
+     "m": "57.6",
+     "mn": 57.6,
+     "b": 2,
+     "answer": 7.2
+    }
+   ],
+   "feedback": "Both cubes have the same density. Find it from the first cube: mass ÷ (side × side × side). Then mass of the second cube = density × its volume (side × side × side). Doubling the side makes the volume, and so the mass, 2 × 2 × 2 = 8 times bigger.",
+   "key_terms": [
+    "density",
+    "volume"
+   ],
+   "tests": {
+    "wrong_from": [
+     "mn*b/a",
+     "mn*(b/a)**2",
+     "mn",
+     "mn*(a/b)**3",
+     "mn/a**3",
+     "mn*b**3"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S37-25",
+   "star": "S37",
+   "spec": "P5.3",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A rectangle of aluminium foil measures {l} cm × {w} cm. Its mass is {m} g. The density of aluminium is 2.7 g/cm³. Calculate the thickness of the foil in cm.",
+   "unit": {
+    "show": "cm"
+   },
+   "variants": [
+    {
+     "l": 30,
+     "w": 20,
+     "m": "3.24",
+     "mn": 3.24,
+     "answer": 0.002
+    },
+    {
+     "l": 40,
+     "w": 30,
+     "m": "4.86",
+     "mn": 4.86,
+     "answer": 0.0015
+    },
+    {
+     "l": 25,
+     "w": 20,
+     "m": "2.70",
+     "mn": 2.7,
+     "answer": 0.002
+    },
+    {
+     "l": 60,
+     "w": 30,
+     "m": "7.29",
+     "mn": 7.29,
+     "answer": 0.0015
+    },
+    {
+     "l": 20,
+     "w": 15,
+     "m": "2.43",
+     "mn": 2.43,
+     "answer": 0.003
+    },
+    {
+     "l": 50,
+     "w": 20,
+     "m": "4.05",
+     "mn": 4.05,
+     "answer": 0.0015
+    }
+   ],
+   "feedback": "First find the volume: volume = mass ÷ density, in cm³. The foil is a very thin box, so volume = length × width × thickness. Thickness = volume ÷ (length × width).",
+   "key_terms": [
+    "density",
+    "volume"
+   ],
+   "tests": {
+    "wrong_from": [
+     "mn/2.7",
+     "mn*2.7/(l*w)",
+     "mn/2.7/(l+w)",
+     "(l*w)/(mn/2.7)",
+     "mn/2.7/(l*w)*10",
+     "mn/(l*w)"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S37-26",
+   "star": "S37",
+   "spec": "P5.3",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A steel bar has a volume of 250 cm³. The density of steel is 7.9 g/cm³. A student calculates the mass of the bar in kg.",
+   "lines": [
+    "m = ρ × V",
+    "= 7.9 × 250",
+    "= 1975 g",
+    "m = 1975 ÷ 100",
+    "= 19.75 kg"
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "m = 1975 ÷ 1000",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "m = 1975 × 1000",
+      "ok": false,
+      "why": "Kilograms are bigger than grams, so the number of kg is smaller than the number of g: divide by 1000."
+     },
+     {
+      "t": "m = 1975 ÷ 1 000 000",
+      "ok": false,
+      "why": "1 000 000 is the number of cm³ in 1 m³. For a mass, 1 kg = 1000 g, so divide by 1000."
+     },
+     {
+      "t": "m = 1975 × 1 000 000",
+      "ok": false,
+      "why": "Two slips: grams to kilograms makes the number smaller, so divide, and 1 kg = 1000 g."
+     }
+    ]
+   },
+   "feedback": "Lines 1 to 3 are right: g/cm³ × cm³ gives grams. Then 1 kg = 1000 g, so 1975 g = 1.975 kg. Check: a 250 cm³ bar fits in one hand, so 19.75 kg is far too heavy.",
+   "key_terms": [
+    "density",
+    "unit conversion"
+   ],
+   "carried": [
+    4
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S37-27",
+   "star": "S37",
+   "spec": "P5.3",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Four students each give the density of the same pebble. Three of them are right. Which one is wrong?",
+   "options": [
+    {
+     "t": "2600 g/m³",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "2.6 g/cm³",
+     "ok": false,
+     "why": "This is right: 2600 kg/m³ ÷ 1000 = 2.6 g/cm³."
+    },
+    {
+     "t": "2600 kg/m³",
+     "ok": false,
+     "why": "This is right: 2.6 g/cm³ × 1000 = 2600 kg/m³."
+    },
+    {
+     "t": "0.0026 kg/cm³",
+     "ok": false,
+     "why": "This looks odd, but it is right: each cm³ has a mass of 2.6 g, which is 0.0026 kg."
+    }
+   ],
+   "feedback": "2.6 g/cm³ = 2600 kg/m³: each cm³ has a mass of 2.6 g (0.0026 kg). A cubic metre holds 2600 kg, which is 2 600 000 g, so 2600 g/m³ is 1000 times too small.",
+   "key_terms": [
+    "density",
+    "unit conversion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S37-28",
+   "star": "S37",
+   "spec": "P5.3",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A block is made of {v1} cm³ of {m1} (density {d1} g/cm³) fixed to {v2} cm³ of {m2} (density {d2} g/cm³). Calculate the density of the whole block.",
+   "unit": {
+    "show": "g/cm³"
+   },
+   "variants": [
+    {
+     "m1": "aluminium",
+     "d1": "2.7",
+     "v1": 150,
+     "m2": "copper",
+     "d2": "8.9",
+     "v2": 50,
+     "a": 2.7,
+     "b": 8.9,
+     "answer": 4.25
+    },
+    {
+     "m1": "aluminium",
+     "d1": "2.7",
+     "v1": 50,
+     "m2": "copper",
+     "d2": "8.9",
+     "v2": 150,
+     "a": 2.7,
+     "b": 8.9,
+     "answer": 7.35
+    },
+    {
+     "m1": "aluminium",
+     "d1": "2.7",
+     "v1": 200,
+     "m2": "copper",
+     "d2": "8.9",
+     "v2": 50,
+     "a": 2.7,
+     "b": 8.9,
+     "answer": 3.94
+    },
+    {
+     "m1": "aluminium",
+     "d1": "2.7",
+     "v1": 350,
+     "m2": "copper",
+     "d2": "8.9",
+     "v2": 150,
+     "a": 2.7,
+     "b": 8.9,
+     "answer": 4.56
+    },
+    {
+     "m1": "aluminium",
+     "d1": "2.7",
+     "v1": 180,
+     "m2": "lead",
+     "d2": "11.3",
+     "v2": 20,
+     "a": 2.7,
+     "b": 11.3,
+     "answer": 3.56
+    },
+    {
+     "m1": "aluminium",
+     "d1": "2.7",
+     "v1": 150,
+     "m2": "iron",
+     "d2": "7.9",
+     "v2": 50,
+     "a": 2.7,
+     "b": 7.9,
+     "answer": 4
+    }
+   ],
+   "feedback": "Find the mass of each part (density × volume) and add them. Then density = total mass ÷ total volume. Averaging the two densities only works when the volumes are equal.",
+   "key_terms": [
+    "density",
+    "mass",
+    "volume"
+   ],
+   "tests": {
+    "wrong_from": [
+     "(a+b)/2",
+     "a+b",
+     "(a*v1+b*v2)/v1",
+     "(a*v1+b*v2)/v2",
+     "a*v1+b*v2",
+     "(a*v1+b*v2)/(v1*v2)",
+     "(v1+v2)/(a*v1+b*v2)"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S37-29",
+   "star": "S37",
+   "spec": "P5.3",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Which of these blocks has the greatest mass?",
+   "options": [
+    {
+     "t": "100 cm³ of copper (density 8.9 g/cm³)",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "60 cm³ of lead (density 11.3 g/cm³)",
+     "ok": false,
+     "why": "Lead is the densest, but this block is small: 11.3 × 60 = 678 g. The copper block is 8.9 × 100 = 890 g."
+    },
+    {
+     "t": "300 cm³ of aluminium (density 2.7 g/cm³)",
+     "ok": false,
+     "why": "2.7 × 300 = 810 g. The copper block is 8.9 × 100 = 890 g."
+    },
+    {
+     "t": "1000 cm³ of oak (density 0.70 g/cm³)",
+     "ok": false,
+     "why": "It is the biggest block, but oak has a low density: 0.70 × 1000 = 700 g. The copper block is 890 g."
+    }
+   ],
+   "feedback": "Mass = density × volume: copper 890 g, lead 678 g, aluminium 810 g, oak 700 g. Neither the densest material nor the biggest block decides it on its own.",
+   "key_terms": [
+    "density",
+    "mass"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S37-61",
    "star": "S37",
    "spec": "P5.3",
@@ -4236,6 +4785,400 @@
    "not_with": [
     "S38-09",
     "S38-22"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S38-24",
+   "star": "S38",
+   "spec": "P5.4",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A measuring cylinder stands on a balance. A student pours in a liquid, a little at a time. After each pour she records the volume of liquid and the balance reading (cylinder and liquid together). The graph shows her results. Calculate the density of the liquid.",
+   "unit": {
+    "show": "g/cm³"
+   },
+   "variants": [
+    {
+     "c": 60,
+     "r": 0.8,
+     "top": 140.0,
+     "answer": 0.8
+    },
+    {
+     "c": 80,
+     "r": 1.2,
+     "top": 200.0,
+     "answer": 1.2
+    },
+    {
+     "c": 40,
+     "r": 1.6,
+     "top": 200.0,
+     "answer": 1.6
+    },
+    {
+     "c": 100,
+     "r": 0.6,
+     "top": 160.0,
+     "answer": 0.6
+    },
+    {
+     "c": 60,
+     "r": 1.4,
+     "top": 200.0,
+     "answer": 1.4
+    },
+    {
+     "c": 40,
+     "r": 0.8,
+     "top": 120.0,
+     "answer": 0.8
+    }
+   ],
+   "feedback": "Where the line meets the axis (no liquid) is the mass of the empty cylinder. The mass of liquid is the reading minus this. Density = mass of liquid ÷ volume, which is the gradient of the line: (reading at 100 cm³ − reading at 0) ÷ 100.",
+   "key_terms": [
+    "density",
+    "gradient",
+    "mass"
+   ],
+   "tests": {
+    "wrong_from": [
+     "top/100",
+     "c/100",
+     "100/top",
+     "100/(top-c)",
+     "(top+c)/100",
+     "top"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "volume of liquid in cm³",
+    "ylabel": "balance reading in g",
+    "xmax": 100,
+    "xstep": 20,
+    "ymax": 200,
+    "ystep": 20,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        "{c}"
+       ],
+       [
+        100,
+        "{top}"
+       ]
+      ]
+     }
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S38-25",
+   "star": "S38",
+   "spec": "P5.4",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A student measures the density of a block of pure aluminium five times. Her results, in g/cm³, are 2.92, 2.93, 2.91, 2.92 and 2.93. The density of aluminium is 2.70 g/cm³. Which describes her results?",
+   "options": [
+    {
+     "t": "Precise but not accurate",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Accurate but not precise",
+     "ok": false,
+     "why": "It is the other way round. Results close to each other are precise; results close to the true value are accurate. Hers are all about 0.2 g/cm³ too high."
+    },
+    {
+     "t": "Both precise and accurate",
+     "ok": false,
+     "why": "They are precise (very close to each other), but all about 0.2 g/cm³ above the true value, so they are not accurate."
+    },
+    {
+     "t": "Neither precise nor accurate",
+     "ok": false,
+     "why": "They agree with each other to within 0.02 g/cm³, so they are precise. They are not accurate: all are about 0.2 g/cm³ too high."
+    }
+   ],
+   "feedback": "Precise means the repeat results are close to each other. Accurate means close to the true value. Results that are all too high by the same amount point to a systematic error, such as a balance that is not zeroed.",
+   "key_terms": [
+    "precise",
+    "accurate",
+    "systematic error"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S38-26",
+   "star": "S38",
+   "spec": "P5.4",
+   "type": "twotier",
+   "level": 2,
+   "stem": "With nothing on its pan, a student's electronic balance reads 0.4 g. She doesn't notice. She measures the mass of a stone on it, and then measures the stone's volume correctly.",
+   "tier1": {
+    "q": "How does this affect her value for the density of the stone?",
+    "options": [
+     {
+      "t": "It is too high",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It is too low",
+      "ok": false,
+      "why": "The balance adds 0.4 g to every reading, so her mass is too big. A bigger mass over the same volume gives a density that is too high."
+     },
+     {
+      "t": "It is not affected",
+      "ok": false,
+      "why": "Her mass reading includes an extra 0.4 g that isn't the stone. The volume is right, so mass ÷ volume comes out too high."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Every mass it shows is 0.4 g more than the true mass.",
+      "ok": true,
+      "why": "",
+      "sup": "It is too high"
+     },
+     {
+      "t": "The extra 0.4 g is shared over the volume, so it cancels out.",
+      "ok": false,
+      "why": "Nothing cancels it: the volume is correct, so the extra 0.4 g makes mass ÷ volume too big.",
+      "sup": "It is not affected"
+     },
+     {
+      "t": "A zero error on the balance makes the volume reading larger.",
+      "ok": false,
+      "why": "The balance only measures mass. The volume comes from the measuring cylinder and is correct.",
+      "sup": "It is too low"
+     },
+     {
+      "t": "Any reading that is too big makes mass ÷ volume smaller.",
+      "ok": false,
+      "why": "Only a volume that is too big does that. Here the mass is too big, so mass ÷ volume comes out too high.",
+      "sup": "It is too low"
+     }
+    ]
+   },
+   "feedback": "A balance that doesn't read zero when empty has a zero error: every reading is 0.4 g too high. Zero it before use, or take 0.4 g off each reading.",
+   "key_terms": [
+    "zero error",
+    "density",
+    "balance"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S38-27",
+   "star": "S38",
+   "spec": "P5.4",
+   "type": "twotier",
+   "level": 2,
+   "stem": "To find the density of a liquid, a student can use either a 50 cm³ measuring cylinder marked every 1 cm³, or a density bottle. A density bottle has a stopper with a narrow hole through it: when the full bottle is stoppered, any extra liquid comes out through the hole, so the bottle always holds 50.00 cm³.",
+   "tier1": {
+    "q": "Which gives the more accurate volume of liquid?",
+    "options": [
+     {
+      "t": "The density bottle",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The measuring cylinder",
+      "ok": false,
+      "why": "Reading the cylinder's scale to the nearest 1 cm³ is far less exact than the bottle's fixed 50.00 cm³."
+     },
+     {
+      "t": "They are equally accurate",
+      "ok": false,
+      "why": "Both hold about 50 cm³, but the bottle's volume is known to 0.01 cm³ while the cylinder can only be read to about 1 cm³."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "It holds exactly the same known volume every time it is filled.",
+      "ok": true,
+      "why": "",
+      "sup": "The density bottle"
+     },
+     {
+      "t": "A cylinder can be read at the bottom of the meniscus, at eye level.",
+      "ok": false,
+      "why": "Reading the meniscus well still only gives the volume to about 1 cm³ on this scale.",
+      "sup": "The measuring cylinder"
+     },
+     {
+      "t": "Liquid lost through the hole makes the bottle's volume uncertain.",
+      "ok": false,
+      "why": "Only the extra liquid comes out of the hole. What stays in is always exactly 50.00 cm³.",
+      "sup": "The measuring cylinder"
+     },
+     {
+      "t": "Both hold 50 cm³, so neither volume is more certain than the other.",
+      "ok": false,
+      "why": "The same volume doesn't mean the same certainty: the cylinder can only be read to about 1 cm³.",
+      "sup": "They are equally accurate"
+     }
+    ]
+   },
+   "feedback": "A density bottle always holds the same exactly known volume, so there is no scale or meniscus to read. Find the mass of liquid from the full and empty bottle on a balance.",
+   "key_terms": [
+    "density bottle",
+    "accurate",
+    "volume"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S38-28",
+   "star": "S38",
+   "spec": "P5.4",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student uses an electronic balance to find the mass of a small stone. Which of these help her to get an accurate reading? Choose all that apply.",
+   "options": [
+    {
+     "t": "Zero the balance with the pan empty",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Stand the balance on a level, firm bench",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Shield the balance from draughts",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Hold the stone still on the pan with a finger",
+     "ok": false,
+     "why": "The push of her finger adds to the reading. The stone must rest on the pan on its own."
+    },
+    {
+     "t": "Read the display at eye level to avoid parallax",
+     "ok": false,
+     "why": "A digital display has no pointer or scale behind it, so parallax doesn't arise. Eye level matters for a measuring cylinder."
+    },
+    {
+     "t": "Pick a balance that reads to the nearest gram",
+     "ok": false,
+     "why": "A small stone needs a balance with a finer resolution, such as 0.01 g. Reading to the nearest gram makes the mass less accurate."
+    }
+   ],
+   "feedback": "An electronic balance should read zero with nothing on it, stand level and firm, and be kept out of draughts, which push on the pan. Choose one that reads to small enough steps for the mass.",
+   "key_terms": [
+    "balance",
+    "zero error",
+    "resolution"
+   ],
+   "not_with": [
+    "S38-26",
+    "S38-18"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S38-29",
+   "star": "S38",
+   "spec": "P5.4",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A student measures the mass of a dry stone. She then ties it to a thick string and lowers it into a measuring cylinder of water. A long length of the wet string ends up under the water while she reads the new volume.",
+   "tier1": {
+    "q": "How does this affect her value for the density of the stone?",
+    "options": [
+     {
+      "t": "It is too low",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It is too high",
+      "ok": false,
+      "why": "The string under water pushes the level up further, so her volume is too big. Mass ÷ a volume that is too big is too low."
+     },
+     {
+      "t": "It is not affected",
+      "ok": false,
+      "why": "A thick string has a volume of its own. With a long length under water, the rise in the water level includes it."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The rise in the water level includes the string's volume.",
+      "ok": true,
+      "why": "",
+      "sup": "It is too low"
+     },
+     {
+      "t": "The string holds the stone up, so less water is pushed aside.",
+      "ok": false,
+      "why": "The stone is fully under the water, so it pushes aside its full volume, held up or not.",
+      "sup": "It is too high"
+     },
+     {
+      "t": "The wet string makes the stone heavier when she weighs it.",
+      "ok": false,
+      "why": "She measured the mass of the dry stone before tying the string on, so the mass is right.",
+      "sup": "It is too high"
+     },
+     {
+      "t": "The string's volume is too small to change the water level.",
+      "ok": false,
+      "why": "A long length of thick string has a volume large enough to raise the level.",
+      "sup": "It is not affected"
+     }
+    ]
+   },
+   "feedback": "Use a thin thread so only the stone's volume raises the water level. Extra volume from a thick string makes her volume too big, so mass ÷ volume comes out too low.",
+   "key_terms": [
+    "density",
+    "volume",
+    "displacement"
    ],
    "use": [
     "check",
@@ -7191,6 +8134,111 @@
    "source": "original"
   },
   {
+   "id": "S40-29",
+   "star": "S40",
+   "spec": "P5.6",
+   "type": "columns",
+   "level": 2,
+   "stem": "A metal cube is held still under water, with its top face horizontal. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "How the water pushes on the bottom face",
+     "options": [
+      {
+       "t": "Upwards",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Downwards",
+       "ok": false,
+       "why": "Pressure in water acts in all directions. Below the cube, the water pushes up on the bottom face."
+      },
+      {
+       "t": "It does not push on it",
+       "ok": false,
+       "why": "Water touches the bottom face, and pressure in water acts in all directions, so it pushes up on that face."
+      }
+     ]
+    },
+    {
+     "q": "Pressure on the bottom face compared with the top face",
+     "options": [
+      {
+       "t": "Greater",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "The same",
+       "ok": false,
+       "why": "Pressure acts equally in all directions at one point, but the bottom face is deeper than the top, so the pressure there is greater."
+      },
+      {
+       "t": "Less",
+       "ok": false,
+       "why": "The bottom face is deeper. Pressure increases with depth (p = h × ρ × g), so it is greater on the bottom."
+      }
+     ]
+    }
+   ],
+   "feedback": "At any point in still water the pressure acts equally in all directions, so the water pushes up on the bottom face. That face is deeper, so the pressure on it is greater than on the top face.",
+   "key_terms": [
+    "pressure",
+    "depth",
+    "all directions"
+   ],
+   "not_with": [
+    "S40-01",
+    "S40-07"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S40-30",
+   "star": "S40",
+   "spec": "P5.6",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A plastic bottle full of water has a small hole in its side near the bottom, and its cap is screwed on tightly. A little water dribbles out of the hole, then it stops. When the cap is loosened, water squirts out of the hole again. Why?",
+   "options": [
+    {
+     "t": "Air gets in at the top, so the air pressure on the water surface rises again",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Trapped air at high pressure gets out, so it stops holding the water back",
+     "ok": false,
+     "why": "The trapped air is at low pressure, not high: as water dribbled out, the air above it spread out and its pressure fell. Loosening the cap lets air in, not out."
+    },
+    {
+     "t": "The cap stops squeezing the bottle, so the water can push out of the hole",
+     "ok": false,
+     "why": "The cap doesn't squeeze the water. With it tight, no air can get in to replace the water that leaves, so the pressure above the water falls."
+    },
+    {
+     "t": "Air outside stops pushing on the hole once the cap is no longer tight",
+     "ok": false,
+     "why": "Air outside pushes on the hole the whole time. What changes is the pressure above the water inside, which rises again once air can get in."
+    }
+   ],
+   "feedback": "With the cap tight, water leaving makes the air above it spread out, so its pressure falls until the water stops. Loosening the cap lets air in, so atmospheric pressure acts on the water surface again, and the pressure at the hole is greater than outside.",
+   "key_terms": [
+    "pressure",
+    "atmospheric pressure"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S40-09a",
    "star": "S40",
    "spec": "P5.7",
@@ -8664,6 +9712,498 @@
    "not_with": [
     "S40-11"
    ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S40-23",
+   "star": "S40",
+   "spec": "P5.7",
+   "type": "numeric",
+   "level": 3,
+   "stem": "The graph shows how the pressure difference from the surface changes with depth in a liquid. Calculate the density of the liquid. Take g = 10 N/kg.",
+   "unit": {
+    "show": "kg/m³"
+   },
+   "variants": [
+    {
+     "x": 5,
+     "P": 40,
+     "answer": 800
+    },
+    {
+     "x": 5,
+     "P": 60,
+     "answer": 1200
+    },
+    {
+     "x": 4,
+     "P": 50,
+     "answer": 1250
+    },
+    {
+     "x": 4,
+     "P": 30,
+     "answer": 750
+    },
+    {
+     "x": 4,
+     "P": 36,
+     "answer": 900
+    }
+   ],
+   "feedback": "Read a point on the line, such as its end. Change the pressure difference to Pa (× 1000), then rearrange p = h × ρ × g: ρ = p ÷ (h × g).",
+   "key_terms": [
+    "pressure difference",
+    "density",
+    "rearranging"
+   ],
+   "tests": {
+    "wrong_from": [
+     "P/(x*10)",
+     "P*1000/x",
+     "P/x",
+     "P*1000*x*10",
+     "x*10/P",
+     "P*100/x"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "depth in m",
+    "ylabel": "pressure difference in kPa",
+    "xmax": 5,
+    "xstep": 1,
+    "ymax": 80,
+    "ystep": 10,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        "{x}",
+        "{P}"
+       ]
+      ]
+     }
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S40-24",
+   "star": "S40",
+   "spec": "P5.7",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A diver's gauge shows that the total pressure on her is {pts} kPa. Atmospheric pressure at the surface of the {liq} is 100 kPa. The density of the {water} is {rhos} kg/m³. How far below the surface is the diver? Take g = 10 N/kg.",
+   "unit": {
+    "show": "m"
+   },
+   "variants": [
+    {
+     "pt": 250,
+     "pts": "250",
+     "rho": 1000,
+     "rhos": "1000",
+     "liq": "lake",
+     "water": "water",
+     "answer": 15
+    },
+    {
+     "pt": 160,
+     "pts": "160",
+     "rho": 1000,
+     "rhos": "1000",
+     "liq": "lake",
+     "water": "water",
+     "answer": 6
+    },
+    {
+     "pt": 306,
+     "pts": "306",
+     "rho": 1030,
+     "rhos": "1030",
+     "liq": "sea",
+     "water": "sea water",
+     "answer": 20
+    },
+    {
+     "pt": 203,
+     "pts": "203",
+     "rho": 1030,
+     "rhos": "1030",
+     "liq": "sea",
+     "water": "sea water",
+     "answer": 10
+    },
+    {
+     "pt": 130,
+     "pts": "130",
+     "rho": 1000,
+     "rhos": "1000",
+     "liq": "lake",
+     "water": "water",
+     "answer": 3
+    },
+    {
+     "pt": 357.5,
+     "pts": "357.5",
+     "rho": 1030,
+     "rhos": "1030",
+     "liq": "sea",
+     "water": "sea water",
+     "answer": 25
+    }
+   ],
+   "feedback": "The gauge shows atmospheric pressure plus the pressure difference due to the water. Take away the 100 kPa, change to Pa (× 1000), then h = p ÷ (ρ × g).",
+   "key_terms": [
+    "pressure difference",
+    "atmospheric pressure",
+    "rearranging"
+   ],
+   "tests": {
+    "wrong_from": [
+     "pt*1000/(rho*10)",
+     "(pt+100)*1000/(rho*10)",
+     "(pt-100)/(rho*10)",
+     "(pt-100)*1000/rho",
+     "(pt-100)*1000*rho*10",
+     "pt/(rho*10)"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S40-25",
+   "star": "S40",
+   "spec": "P5.7",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A large aquarium has a glass viewing window of area {As} m². The centre of the window is {hs} m below the surface of the water. The density of the water is 1000 kg/m³. Use the pressure difference at the centre of the window to calculate the force of the water on the window. Take g = 10 N/kg.",
+   "unit": {
+    "show": "N"
+   },
+   "variants": [
+    {
+     "h": 2.0,
+     "hs": "2.0",
+     "A": 1.5,
+     "As": "1.5",
+     "answer": 30000
+    },
+    {
+     "h": 3.0,
+     "hs": "3.0",
+     "A": 2.0,
+     "As": "2.0",
+     "answer": 60000
+    },
+    {
+     "h": 1.5,
+     "hs": "1.5",
+     "A": 0.8,
+     "As": "0.80",
+     "answer": 12000
+    },
+    {
+     "h": 4.0,
+     "hs": "4.0",
+     "A": 2.5,
+     "As": "2.5",
+     "answer": 100000
+    },
+    {
+     "h": 2.5,
+     "hs": "2.5",
+     "A": 1.6,
+     "As": "1.6",
+     "answer": 40000
+    },
+    {
+     "h": 3.5,
+     "hs": "3.5",
+     "A": 2.0,
+     "As": "2.0",
+     "answer": 70000
+    }
+   ],
+   "feedback": "First the pressure difference: p = h × ρ × g, in Pa. Then force = pressure × area (from p = F ÷ A).",
+   "key_terms": [
+    "pressure difference",
+    "force",
+    "area"
+   ],
+   "tests": {
+    "wrong_from": [
+     "h*1000*10/A",
+     "h*1000*10",
+     "h*1000*A",
+     "A/(h*1000*10)",
+     "h*1000*10*A/1000",
+     "h*10*A"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S40-26",
+   "star": "S40",
+   "spec": "P5.7",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Four open tanks each hold a different liquid. In which tank is the pressure difference between the surface and the bottom greatest?",
+   "options": [
+    {
+     "t": "Sea water (1030 kg/m³), 3.0 m deep",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Water (1000 kg/m³), 2.8 m deep",
+     "ok": false,
+     "why": "2.8 × 1000 × 10 = 28 000 Pa. Sea water 3.0 m deep gives 3.0 × 1030 × 10 = 30 900 Pa."
+    },
+    {
+     "t": "Oil (800 kg/m³), 3.6 m deep",
+     "ok": false,
+     "why": "It is the deepest, but oil has a low density: 3.6 × 800 × 10 = 28 800 Pa. Sea water gives 30 900 Pa."
+    },
+    {
+     "t": "Glycerol (1260 kg/m³), 2.4 m deep",
+     "ok": false,
+     "why": "It is the densest, but the shallowest: 2.4 × 1260 × 10 = 30 240 Pa, just less than sea water's 30 900 Pa."
+    }
+   ],
+   "feedback": "p = h × ρ × g depends on depth and density together: sea water 30 900 Pa, glycerol 30 240 Pa, oil 28 800 Pa, water 28 000 Pa. Neither the deepest nor the densest wins on its own.",
+   "key_terms": [
+    "pressure difference",
+    "depth",
+    "density"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S40-27",
+   "star": "S40",
+   "spec": "P5.7",
+   "type": "numeric",
+   "level": 2,
+   "stem": "Astronauts on {place} store water in a tank inside their base. The water is {hs} m deep and its density is 1000 kg/m³. The gravitational field strength on {place} is {g} N/kg. Calculate the pressure difference between the surface and the bottom of the water.",
+   "unit": {
+    "show": "Pa"
+   },
+   "variants": [
+    {
+     "place": "the Moon",
+     "g": "1.6",
+     "gn": 1.6,
+     "h": 2.0,
+     "hs": "2.0",
+     "answer": 3200
+    },
+    {
+     "place": "the Moon",
+     "g": "1.6",
+     "gn": 1.6,
+     "h": 1.5,
+     "hs": "1.5",
+     "answer": 2400
+    },
+    {
+     "place": "Mars",
+     "g": "3.7",
+     "gn": 3.7,
+     "h": 2.0,
+     "hs": "2.0",
+     "answer": 7400
+    },
+    {
+     "place": "Mars",
+     "g": "3.7",
+     "gn": 3.7,
+     "h": 0.8,
+     "hs": "0.80",
+     "answer": 2960
+    },
+    {
+     "place": "Mars",
+     "g": "3.7",
+     "gn": 3.7,
+     "h": 1.2,
+     "hs": "1.2",
+     "answer": 4440
+    },
+    {
+     "place": "the Moon",
+     "g": "1.6",
+     "gn": 1.6,
+     "h": 0.75,
+     "hs": "0.75",
+     "answer": 1200
+    }
+   ],
+   "feedback": "p = h × ρ × g, using the gravitational field strength where the tank is, not the 10 N/kg on Earth.",
+   "key_terms": [
+    "pressure difference",
+    "gravitational field strength"
+   ],
+   "tests": {
+    "wrong_from": [
+     "h*1000*10",
+     "h*1000",
+     "h*1000/gn",
+     "h*gn",
+     "h*1000*9.8"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S40-28",
+   "star": "S40",
+   "spec": "P5.7",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A diver is 7.0 m below the surface of a lake. Density of the water = 1000 kg/m³. g = 10 N/kg. Atmospheric pressure = 100 kPa. A student calculates the total pressure on the diver.",
+   "lines": [
+    "p = h × ρ × g",
+    "= 7.0 × 1000 × 10",
+    "= 70 000 Pa",
+    "Total = 70 000 + 100",
+    "= 70 100 Pa"
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Total = 70 000 + 100 × 1000",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Total = 70 000 + 100 × 100",
+      "ok": false,
+      "why": "1 kPa = 1000 Pa, not 100 Pa, so 100 kPa = 100 000 Pa."
+     },
+     {
+      "t": "Total = 70 000 + 100 ÷ 1000",
+      "ok": false,
+      "why": "Pascals are smaller than kilopascals, so the number of Pa is bigger: multiply by 1000."
+     },
+     {
+      "t": "Total = 70 000 + 100 ÷ 100",
+      "ok": false,
+      "why": "Two slips: Pa is the smaller unit, so multiply, and 1 kPa = 1000 Pa."
+     }
+    ]
+   },
+   "feedback": "The 70 000 is in Pa but the 100 is in kPa. Put both in the same unit before adding: 70 000 + 100 000 = 170 000 Pa (170 kPa).",
+   "key_terms": [
+    "atmospheric pressure",
+    "pressure difference",
+    "unit conversion"
+   ],
+   "carried": [
+    4
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S40-31",
+   "star": "S40",
+   "spec": "P5.7",
+   "type": "numeric",
+   "level": 2,
+   "stem": "The water surface in a tank on a tower is {H} m above the ground. A pipe {d} m long carries the water to a tap {t} m above the ground. The density of water is 1000 kg/m³. Calculate the pressure difference between the water surface in the tank and the tap. Take g = 10 N/kg.",
+   "unit": {
+    "show": "Pa"
+   },
+   "variants": [
+    {
+     "H": 25,
+     "t": 5,
+     "d": 300,
+     "answer": 200000
+    },
+    {
+     "H": 30,
+     "t": 2,
+     "d": 500,
+     "answer": 280000
+    },
+    {
+     "H": 18,
+     "t": 3,
+     "d": 200,
+     "answer": 150000
+    },
+    {
+     "H": 22,
+     "t": 4,
+     "d": 400,
+     "answer": 180000
+    },
+    {
+     "H": 40,
+     "t": 10,
+     "d": 800,
+     "answer": 300000
+    },
+    {
+     "H": 28,
+     "t": 6,
+     "d": 350,
+     "answer": 220000
+    }
+   ],
+   "feedback": "In p = h × ρ × g, h is the vertical height of the water surface above the tap: the surface height minus the tap height. The length of the pipe doesn't matter.",
+   "key_terms": [
+    "pressure difference",
+    "depth"
+   ],
+   "tests": {
+    "wrong_from": [
+     "H*1000*10",
+     "t*1000*10",
+     "d*1000*10",
+     "(H+t)*1000*10",
+     "(H-t)*1000",
+     "(d-t)*1000*10",
+     "(H-t)*10"
+    ]
+   },
    "use": [
     "check",
     "fix"
@@ -10802,6 +12342,698 @@
    "source": "original"
   },
   {
+   "id": "S41-25a",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "numeric",
+   "level": 1,
+   "stem": "A gas is trapped in a cylinder by a piston of area {As}. The gas molecules hitting the piston exert a pressure of {ps} on it. Calculate the force of the gas on the piston.",
+   "unit": {
+    "show": "N"
+   },
+   "variants": [
+    {
+     "ps": "200 000 Pa",
+     "P": 200000,
+     "As": "0.010 m²",
+     "A": 0.01,
+     "answer": 2000
+    },
+    {
+     "ps": "150 000 Pa",
+     "P": 150000,
+     "As": "0.020 m²",
+     "A": 0.02,
+     "answer": 3000
+    },
+    {
+     "ps": "120 000 Pa",
+     "P": 120000,
+     "As": "0.0050 m²",
+     "A": 0.005,
+     "answer": 600
+    },
+    {
+     "ps": "250 000 Pa",
+     "P": 250000,
+     "As": "0.0040 m²",
+     "A": 0.004,
+     "answer": 1000
+    },
+    {
+     "ps": "180 000 Pa",
+     "P": 180000,
+     "As": "0.0050 m²",
+     "A": 0.005,
+     "answer": 900
+    },
+    {
+     "ps": "300 000 Pa",
+     "P": 300000,
+     "As": "0.0020 m²",
+     "A": 0.002,
+     "answer": 600
+    }
+   ],
+   "feedback": "Pressure = force ÷ area, so force = pressure × area. Pa × m² gives N.",
+   "key_terms": [
+    "pressure",
+    "force",
+    "area"
+   ],
+   "tests": {
+    "wrong_from": [
+     "P/A",
+     "A/P",
+     "P*A/1000",
+     "P*A*1000",
+     "P*A*100",
+     "P*A/100"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "Pa and m²"
+  },
+  {
+   "id": "S41-25b",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A gas is trapped in a cylinder by a piston of area {As}. The gas molecules hitting the piston exert a pressure of {ps} on it. Calculate the force of the gas on the piston.",
+   "unit": {
+    "show": "N"
+   },
+   "variants": [
+    {
+     "ps": "120 kPa",
+     "P": 120000,
+     "As": "0.0050 m²",
+     "A": 0.005,
+     "answer": 600
+    },
+    {
+     "ps": "250 kPa",
+     "P": 250000,
+     "As": "0.0080 m²",
+     "A": 0.008,
+     "answer": 2000
+    },
+    {
+     "ps": "150 kPa",
+     "P": 150000,
+     "As": "0.012 m²",
+     "A": 0.012,
+     "answer": 1800
+    },
+    {
+     "ps": "400 kPa",
+     "P": 400000,
+     "As": "0.0025 m²",
+     "A": 0.0025,
+     "answer": 1000
+    },
+    {
+     "ps": "110 kPa",
+     "P": 110000,
+     "As": "0.020 m²",
+     "A": 0.02,
+     "answer": 2200
+    },
+    {
+     "ps": "320 kPa",
+     "P": 320000,
+     "As": "0.0050 m²",
+     "A": 0.005,
+     "answer": 1600
+    }
+   ],
+   "feedback": "Pressure = force ÷ area, so force = pressure × area, with the pressure in Pa and the area in m² (1 kPa = 1000 Pa; 1 m² = 10 000 cm²).",
+   "key_terms": [
+    "pressure",
+    "force",
+    "area"
+   ],
+   "tests": {
+    "wrong_from": [
+     "P/A",
+     "A/P",
+     "P*A/1000",
+     "P*A*1000",
+     "P*A*100",
+     "P*A/100"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "kPa and m²"
+  },
+  {
+   "id": "S41-25c",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A gas is trapped in a cylinder by a piston of area {As}. The gas molecules hitting the piston exert a pressure of {ps} on it. Calculate the force of the gas on the piston.",
+   "unit": {
+    "show": "N"
+   },
+   "variants": [
+    {
+     "ps": "200 kPa",
+     "P": 200000,
+     "As": "50 cm²",
+     "A": 0.005,
+     "answer": 1000
+    },
+    {
+     "ps": "120 kPa",
+     "P": 120000,
+     "As": "25 cm²",
+     "A": 0.0025,
+     "answer": 300
+    },
+    {
+     "ps": "300 kPa",
+     "P": 300000,
+     "As": "40 cm²",
+     "A": 0.004,
+     "answer": 1200
+    },
+    {
+     "ps": "150 kPa",
+     "P": 150000,
+     "As": "60 cm²",
+     "A": 0.006,
+     "answer": 900
+    },
+    {
+     "ps": "250 kPa",
+     "P": 250000,
+     "As": "20 cm²",
+     "A": 0.002,
+     "answer": 500
+    },
+    {
+     "ps": "180 kPa",
+     "P": 180000,
+     "As": "30 cm²",
+     "A": 0.003,
+     "answer": 540
+    }
+   ],
+   "feedback": "Pressure = force ÷ area, so force = pressure × area, with the pressure in Pa and the area in m² (1 kPa = 1000 Pa; 1 m² = 10 000 cm²).",
+   "key_terms": [
+    "pressure",
+    "force",
+    "area"
+   ],
+   "tests": {
+    "wrong_from": [
+     "P/A",
+     "A/P",
+     "P*A/1000",
+     "P*A*1000",
+     "P*A*100",
+     "P*A/100"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "band": "kPa and cm²"
+  },
+  {
+   "id": "S41-26",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. Gas molecules hitting the lid of a jar exert a total force of 300 N on it. The area of the lid is 30 cm². A student calculates the pressure of the gas on the lid.",
+   "lines": [
+    "A = 30 ÷ 100",
+    "= 0.30 m²",
+    "p = F ÷ A",
+    "= 300 ÷ 0.30",
+    "= 1000 Pa"
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "A = 30 ÷ 10 000",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "A = 30 × 10 000",
+      "ok": false,
+      "why": "A square metre is far bigger than a square centimetre, so the number of m² is smaller: divide."
+     },
+     {
+      "t": "A = 30 ÷ 1000",
+      "ok": false,
+      "why": "1 m² = 100 cm × 100 cm = 10 000 cm², so divide by 10 000, not 1000."
+     },
+     {
+      "t": "A = 30 × 1000",
+      "ok": false,
+      "why": "Two slips: m² is the bigger unit, so divide, and 1 m² = 10 000 cm²."
+     }
+    ]
+   },
+   "feedback": "1 m = 100 cm, but 1 m² = 100 × 100 = 10 000 cm², so 30 cm² = 0.0030 m² and p = 300 ÷ 0.0030 = 100 000 Pa. Check: 1000 Pa is only a hundredth of normal air pressure.",
+   "key_terms": [
+    "pressure",
+    "area",
+    "unit conversion"
+   ],
+   "carried": [
+    1,
+    3,
+    4
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S41-27",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Most of the air is pumped out of a sealed metal can through a valve. The can is crushed inwards.",
+   "tier1": {
+    "q": "What crushes the can?",
+    "options": [
+     {
+      "t": "The air outside the can",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The pump, pulling on the walls",
+      "ok": false,
+      "why": "The pump only removes air from inside. Nothing pulls the walls in: the air outside pushes them in."
+     },
+     {
+      "t": "The empty space, pulling on the walls",
+      "ok": false,
+      "why": "Empty space can't pull. With fewer molecules inside, the push of the air outside is no longer balanced."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Far more air molecules hit the can's outside than its inside.",
+      "ok": true,
+      "why": "",
+      "sup": "The air outside the can"
+     },
+     {
+      "t": "The pump's suction pulls on the walls as the air is taken out.",
+      "ok": false,
+      "why": "Suction is not a pull: it removes molecules from inside, so fewer push outwards on the walls.",
+      "sup": "The pump, pulling on the walls"
+     },
+     {
+      "t": "Empty space pulls inwards on the walls of whatever holds it.",
+      "ok": false,
+      "why": "A vacuum exerts no force. The force comes from molecules outside hitting the walls.",
+      "sup": "The empty space, pulling on the walls"
+     },
+     {
+      "t": "Pumping air out makes the molecules outside move faster.",
+      "ok": false,
+      "why": "The air outside is at the same temperature, so its molecules move just as fast as before. Its push was always there; now the push from inside is much smaller.",
+      "sup": "The air outside the can"
+     }
+    ]
+   },
+   "feedback": "Air molecules outside keep hitting the can, exerting a force on each part of it. Before pumping, molecules inside balanced this. With most of them gone, the outward force is far smaller, so the can is pushed in.",
+   "key_terms": [
+    "pressure",
+    "collisions",
+    "force"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S41-28",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "mcq",
+   "level": 2,
+   "stem": "At one moment, how do the speeds of the molecules in a sealed flask of gas compare?",
+   "options": [
+    {
+     "t": "Different molecules are moving at different speeds",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "All of the molecules are moving at the same speed",
+     "ok": false,
+     "why": "Molecules keep colliding and changing speed, so at any moment some are fast and some slow."
+    },
+    {
+     "t": "Molecules near the base are moving most slowly",
+     "ok": false,
+     "why": "Gravity has almost no effect on gas molecules in a flask. Fast and slow molecules are spread all through the gas."
+    },
+    {
+     "t": "Molecules are not moving at all between collisions",
+     "ok": false,
+     "why": "Gas molecules are always moving. Between collisions they travel in straight lines."
+    }
+   ],
+   "feedback": "Gas molecules move randomly: in all directions, and with a range of speeds. Collisions keep changing each molecule's speed and direction.",
+   "key_terms": [
+    "random motion",
+    "molecules"
+   ],
+   "not_with": [
+    "S41-17"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S41-29",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "typed",
+   "level": 2,
+   "stem": "A gas molecule moves about randomly in a container. What shape is its path between one collision and the next?",
+   "answer_hint": "One or two words",
+   "accept": [
+    "straight line",
+    "straight lines",
+    "straight",
+    "in a straight line",
+    "in straight lines",
+    "straight path",
+    "a straight line path",
+    "linear",
+    "line"
+   ],
+   "reject": [
+    "curved",
+    "curve",
+    "zigzag",
+    "zig zag",
+    "random",
+    "circle",
+    "circular",
+    "spiral",
+    "wavy",
+    "random path",
+    "irregular"
+   ],
+   "tests": {
+    "right": [
+     "straight line",
+     "Straight lines",
+     "in a straight line",
+     "straigt line",
+     "a straight path",
+     "straight"
+    ],
+    "wrong": [
+     "curved",
+     "zigzag",
+     "zig-zag",
+     "random",
+     "circular",
+     "wavy line"
+    ]
+   },
+   "feedback": "Between collisions a gas molecule travels in a straight line. Each collision changes its direction, so its whole path is a random zigzag of straight lines.",
+   "key_terms": [
+    "random motion",
+    "collisions"
+   ],
+   "reject_why": {
+    "curved": "Nothing pushes on a molecule between collisions, so it doesn't curve: it goes in a straight line.",
+    "curve": "Nothing pushes on a molecule between collisions, so it doesn't curve: it goes in a straight line.",
+    "zigzag": "That is its whole path over many collisions. Between one collision and the next, it is a straight line.",
+    "zig zag": "That is its whole path over many collisions. Between one collision and the next, it is a straight line.",
+    "random": "Its direction after each collision is random, but between collisions it doesn't change: a straight line.",
+    "random path": "Its direction after each collision is random, but between collisions it doesn't change: a straight line.",
+    "irregular": "Its whole path is irregular, but between one collision and the next it is a straight line.",
+    "circle": "Nothing makes a gas molecule go round. Between collisions it goes in a straight line.",
+    "circular": "Nothing makes a gas molecule go round. Between collisions it goes in a straight line.",
+    "spiral": "Nothing makes a gas molecule go round. Between collisions it goes in a straight line.",
+    "wavy": "Nothing pushes it from side to side between collisions, so it goes in a straight line."
+   },
+   "not_with": [
+    "S41-05"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S41-30",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A steel cylinder holds air. A small hollow rubber ball, sealed with its own air inside, lies in the cylinder. On which of these surfaces does the air in the cylinder exert a pressure? Choose all that apply.",
+   "options": [
+    {
+     "t": "The inside surface of the cylinder's top",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The inside surface of the cylinder's base",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The outside surface of the rubber ball",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The outside surface of the steel cylinder",
+     "ok": false,
+     "why": "The cylinder's air never touches the outside of the cylinder. Only the room's air hits that surface."
+    },
+    {
+     "t": "The inside surface of the rubber ball",
+     "ok": false,
+     "why": "The ball is sealed, so the cylinder's air can't reach inside it. Only the ball's own air hits that surface."
+    }
+   ],
+   "feedback": "The air molecules move randomly in all directions and hit every surface they can reach, including the top of the cylinder and any object inside it. Each hit exerts a force, so there is a pressure on every one of those surfaces.",
+   "key_terms": [
+    "pressure",
+    "collisions",
+    "random motion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S41-31",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "columns",
+   "level": 3,
+   "stem": "Flasks A and B are identical and at the same temperature. Flask A holds twice as many gas molecules as flask B. Compare flask A with flask B. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Number of hits on each wall per second",
+     "options": [
+      {
+       "t": "Greater in A",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "The same",
+       "ok": false,
+       "why": "With twice as many molecules moving at the same speeds, twice as many hit each wall every second."
+      },
+      {
+       "t": "Smaller in A",
+       "ok": false,
+       "why": "More molecules in the same space means more of them hit each wall every second, not fewer."
+      }
+     ]
+    },
+    {
+     "q": "Average force of each hit",
+     "options": [
+      {
+       "t": "The same",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Greater in A",
+       "ok": false,
+       "why": "Each hit depends on how fast a molecule moves, which depends on the temperature. The temperature is the same."
+      },
+      {
+       "t": "Smaller in A",
+       "ok": false,
+       "why": "Being more crowded doesn't make the molecules slower. At the same temperature, each hit is just as hard."
+      }
+     ]
+    },
+    {
+     "q": "Pressure on the walls",
+     "options": [
+      {
+       "t": "Greater in A",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "The same",
+       "ok": false,
+       "why": "Each hit is just as hard, but there are more hits each second, so the total force on each wall, and so the pressure, is greater."
+      },
+      {
+       "t": "Smaller in A",
+       "ok": false,
+       "why": "More hits each second with the same force each gives a bigger total force on each m² of wall."
+      }
+     ]
+    }
+   ],
+   "feedback": "At the same temperature each hit gives the same force on average. Twice as many molecules make more hits on each wall per second, so the total force on each m² (the pressure) is greater.",
+   "key_terms": [
+    "pressure",
+    "collisions",
+    "force"
+   ],
+   "not_with": [
+    "S41-11",
+    "S41-15"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S41-32",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A partly blown-up balloon is tied shut and put inside a sealed glass jar. Air is pumped out of the jar, and the balloon gets bigger. Why?",
+   "options": [
+    {
+     "t": "Fewer air molecules hit the outside of the balloon each second",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Air molecules inside the balloon grow larger as the jar empties",
+     "ok": false,
+     "why": "Molecules don't change size. With fewer molecules hitting it from outside, the push from inside is no longer balanced."
+    },
+    {
+     "t": "The pump pulls on the rubber of the balloon and stretches it",
+     "ok": false,
+     "why": "The pump only removes air from the jar. It doesn't touch the balloon or pull on it."
+    },
+    {
+     "t": "Air molecules inside the balloon start to move a lot faster",
+     "ok": false,
+     "why": "The temperature inside the balloon stays about the same, so its molecules move as fast as before."
+    }
+   ],
+   "feedback": "The air inside the balloon keeps pushing out on the rubber. Pumping air out of the jar means fewer molecules hit the outside of the balloon each second, so the outward push wins and the balloon gets bigger.",
+   "key_terms": [
+    "pressure",
+    "collisions"
+   ],
+   "not_with": [
+    "S41-27"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S41-33",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A small pressure sensor is fixed in the middle of a sealed box of gas, well away from the walls. How does its reading compare with the pressure of the gas on the walls?",
+   "options": [
+    {
+     "t": "The same, because molecules hit the sensor as they hit the walls",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Zero, because a gas only exerts a pressure on its container",
+     "ok": false,
+     "why": "Gas molecules hit any surface they reach, not just the container. They hit the sensor and exert a force on it."
+    },
+    {
+     "t": "Lower, because out there molecules hit each other, not a surface",
+     "ok": false,
+     "why": "Molecules hit each other everywhere in the gas, but they also keep hitting the sensor, just as they hit the walls."
+    },
+    {
+     "t": "Higher, because the molecules crowd into the middle of the box",
+     "ok": false,
+     "why": "Random motion spreads the molecules evenly through the box, so they don't crowd into the middle."
+    }
+   ],
+   "feedback": "The molecules move randomly and spread evenly through the box. They hit the sensor just as often and as hard as they hit each part of the walls, so it reads the same pressure.",
+   "key_terms": [
+    "pressure",
+    "random motion",
+    "collisions"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S41-61",
    "star": "S41",
    "spec": "P5.15",
@@ -11635,6 +13867,122 @@
      "c": "−73 °C",
      "cw": "200 K"
     }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S42-22",
+   "star": "S42",
+   "spec": "P5.16",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A student heats a sealed flask of air and measures its pressure. The volume stays the same. At 0 °C the pressure is {p1} kPa; at 100 °C it is {p2} kPa. Her graph of pressure against temperature in °C is a straight line. Use her results to estimate the temperature, in °C, at which the pressure of the air would fall to zero.",
+   "unit": {
+    "show": "°C"
+   },
+   "variants": [
+    {
+     "p1": 100,
+     "p2": 140,
+     "answer": -250
+    },
+    {
+     "p1": 90,
+     "p2": 120,
+     "answer": -300
+    },
+    {
+     "p1": 112,
+     "p2": 152,
+     "answer": -280
+    },
+    {
+     "p1": 104,
+     "p2": 144,
+     "answer": -260
+    },
+    {
+     "p1": 87,
+     "p2": 117,
+     "answer": -290
+    },
+    {
+     "p1": 114,
+     "p2": 154,
+     "answer": -285
+    }
+   ],
+   "feedback": "The pressure changes by ({p2} − {p1}) ÷ 100 kPa for each degree. Dividing {p1} kPa by this gives how many degrees below 0 °C the pressure reaches zero. The estimate must come from the data: writing −273 °C without using the results earns no marks.",
+   "key_terms": [
+    "absolute zero",
+    "extrapolate",
+    "pressure"
+   ],
+   "tests": {
+    "wrong_from": [
+     "-273",
+     "-p1",
+     "-p2",
+     "-(p2-p1)",
+     "-100*p2/(p2-p1)",
+     "100*p1/(p2-p1)",
+     "-p1*(p2-p1)/100"
+    ]
+   },
+   "not_with": [
+    "S42-04",
+    "S42-05"
+   ],
+   "tol": {
+    "abs": 1
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S42-23",
+   "star": "S42",
+   "spec": "P5.16",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Two sealed flasks of the same volume are filled, one with helium and one with oxygen, at different pressures. Each flask is cooled and its pressure measured at several temperatures. Both graphs of pressure against temperature in °C are straight lines, but the helium line is steeper. Both lines are extended back to zero pressure. Where do they meet the temperature axis?",
+   "options": [
+    {
+     "t": "In the same place for helium and oxygen",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "At a higher temperature for the steeper line",
+     "ok": false,
+     "why": "A steeper line does fall faster, but it starts from a higher pressure. Both lines reach zero pressure at the same temperature, absolute zero."
+    },
+    {
+     "t": "At each gas's own freezing point",
+     "ok": false,
+     "why": "Absolute zero isn't a freezing point: substances freeze at many different temperatures. Every gas's line meets the axis at the same temperature."
+    },
+    {
+     "t": "At 0 °C for both gases",
+     "ok": false,
+     "why": "At 0 °C both gases still have a large pressure. The lines have to be extended much further, to the same temperature far below 0 °C."
+    }
+   ],
+   "feedback": "Extending the pressure-temperature line of any gas back to zero pressure gives the same temperature, about −273 °C. Absolute zero is the same for every substance: it is where particles have the least possible kinetic energy.",
+   "key_terms": [
+    "absolute zero",
+    "extrapolate",
+    "pressure"
+   ],
+   "not_with": [
+    "S42-04"
    ],
    "use": [
     "check",
@@ -12647,6 +14995,450 @@
    "source": "original"
   },
   {
+   "id": "S42-24",
+   "star": "S42",
+   "spec": "P5.17",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A sealed flask of gas is cooled in a bath of liquid nitrogen. A temperature probe records the temperature of the gas. The graph shows its temperature, in kelvin, against time. Use the graph to find the temperature of the gas, in °C, after {t} minutes.",
+   "unit": {
+    "show": "°C"
+   },
+   "variants": [
+    {
+     "t": 0,
+     "T": 360,
+     "as": "87",
+     "answer": 87
+    },
+    {
+     "t": 5,
+     "T": 280,
+     "as": "7",
+     "answer": 7
+    },
+    {
+     "t": 10,
+     "T": 216,
+     "as": "−57",
+     "answer": -57
+    },
+    {
+     "t": 15,
+     "T": 168,
+     "as": "−105",
+     "answer": -105
+    },
+    {
+     "t": 20,
+     "T": 128,
+     "as": "−145",
+     "answer": -145
+    },
+    {
+     "t": 30,
+     "T": 80,
+     "as": "−193",
+     "answer": -193
+    }
+   ],
+   "feedback": "Read the temperature in kelvin from the graph ({T} K), then subtract 273 to change it to °C: {T} − 273 = {as} °C.",
+   "key_terms": [
+    "kelvin",
+    "Celsius"
+   ],
+   "tests": {
+    "wrong_from": [
+     "T",
+     "T+273",
+     "273-T"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in minutes",
+    "ylabel": "temperature in K",
+    "xmax": 30,
+    "ymax": 400,
+    "xstep": 5,
+    "ystep": 40,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        360
+       ],
+       [
+        5,
+        280
+       ],
+       [
+        10,
+        216
+       ],
+       [
+        15,
+        168
+       ],
+       [
+        20,
+        128
+       ],
+       [
+        25,
+        100
+       ],
+       [
+        30,
+        80
+       ]
+      ]
+     }
+    ]
+   },
+   "tol": {
+    "abs": 8
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S42-25",
+   "star": "S42",
+   "spec": "P5.17",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A thermometer and a temperature probe are placed in the same beaker. The thermometer reads {c} °C. The probe reads {k} K. How do the two readings compare?",
+   "options": [
+    {
+     "t": "{key}",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "{w1}",
+     "ok": false,
+     "why": "{c} °C is {c} + 273 = {ck} K. Compare that with the probe's {k} K: the difference is the other way round."
+    },
+    {
+     "t": "{w2}",
+     "ok": false,
+     "why": "That compares {k} with {c} as if they were on the same scale. Change {c} °C to kelvin first: {ck} K."
+    },
+    {
+     "t": "{w3}",
+     "ok": false,
+     "why": "That compares {k} with {c} as if they were on the same scale. Change {c} °C to kelvin first: {ck} K, then compare with {k} K."
+    }
+   ],
+   "feedback": "Put both readings on one scale before comparing: {c} °C = {c} + 273 = {ck} K. The probe reads {k} K, a difference of {d} K.",
+   "key_terms": [
+    "kelvin",
+    "Celsius"
+   ],
+   "not_with": [
+    "S42-21"
+   ],
+   "variants": [
+    {
+     "c": "45",
+     "k": 320,
+     "d": 2,
+     "raw": 275,
+     "ck": 318,
+     "key": "The probe reads 2 K higher than the thermometer",
+     "w1": "The probe reads 2 K lower than the thermometer",
+     "w2": "The probe reads 275 K higher than the thermometer",
+     "w3": "The probe reads 275 K lower than the thermometer"
+    },
+    {
+     "c": "20",
+     "k": 290,
+     "d": 3,
+     "raw": 270,
+     "ck": 293,
+     "key": "The probe reads 3 K lower than the thermometer",
+     "w1": "The probe reads 3 K higher than the thermometer",
+     "w2": "The probe reads 270 K lower than the thermometer",
+     "w3": "The probe reads 270 K higher than the thermometer"
+    },
+    {
+     "c": "−15",
+     "k": 260,
+     "d": 2,
+     "raw": 275,
+     "ck": 258,
+     "key": "The probe reads 2 K higher than the thermometer",
+     "w1": "The probe reads 2 K lower than the thermometer",
+     "w2": "The probe reads 275 K higher than the thermometer",
+     "w3": "The probe reads 275 K lower than the thermometer"
+    },
+    {
+     "c": "80",
+     "k": 350,
+     "d": 3,
+     "raw": 270,
+     "ck": 353,
+     "key": "The probe reads 3 K lower than the thermometer",
+     "w1": "The probe reads 3 K higher than the thermometer",
+     "w2": "The probe reads 270 K lower than the thermometer",
+     "w3": "The probe reads 270 K higher than the thermometer"
+    },
+    {
+     "c": "60",
+     "k": 335,
+     "d": 2,
+     "raw": 275,
+     "ck": 333,
+     "key": "The probe reads 2 K higher than the thermometer",
+     "w1": "The probe reads 2 K lower than the thermometer",
+     "w2": "The probe reads 275 K higher than the thermometer",
+     "w3": "The probe reads 275 K lower than the thermometer"
+    },
+    {
+     "c": "−40",
+     "k": 230,
+     "d": 3,
+     "raw": 270,
+     "ck": 233,
+     "key": "The probe reads 3 K lower than the thermometer",
+     "w1": "The probe reads 3 K higher than the thermometer",
+     "w2": "The probe reads 270 K lower than the thermometer",
+     "w3": "The probe reads 270 K higher than the thermometer"
+    }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S42-26",
+   "star": "S42",
+   "spec": "P5.17",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Overnight, the air temperature falls from 6 °C to −9 °C. A student writes: 'In kelvin, the temperature fell from 279 K to 264 K, a fall of 15 K.'",
+   "tier1": {
+    "q": "Is the student right?",
+    "options": [
+     {
+      "t": "Yes",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "No: the kelvin values are wrong",
+      "ok": false,
+      "why": "6 + 273 = 279 K and −9 + 273 = 264 K, so both values are right."
+     },
+     {
+      "t": "No: the fall is wrong",
+      "ok": false,
+      "why": "279 − 264 = 15, so the fall is 15 K. One kelvin is the same size as one degree Celsius, so a fall of 15 °C is a fall of 15 K."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Add 273 to each, and 1 K is the same size as 1 °C.",
+      "ok": true,
+      "why": "",
+      "sup": "Yes"
+     },
+     {
+      "t": "−9 °C should be 9 + 273, which is 282 K.",
+      "ok": false,
+      "why": "The minus sign belongs to the temperature: −9 + 273 = 264 K.",
+      "sup": "No: the kelvin values are wrong"
+     },
+     {
+      "t": "6 °C should be 273 − 6, which is 267 K.",
+      "ok": false,
+      "why": "To change °C to kelvin, add 273: 6 + 273 = 279 K.",
+      "sup": "No: the kelvin values are wrong"
+     },
+     {
+      "t": "A fall of 15 °C is a fall of 15 + 273, which is 288 K.",
+      "ok": false,
+      "why": "273 is added only when converting a temperature, not a change in temperature. A fall of 15 °C is a fall of 15 K.",
+      "sup": "No: the fall is wrong"
+     }
+    ]
+   },
+   "feedback": "Add 273 to change each temperature to kelvin: 6 °C = 279 K and −9 °C = 264 K. One kelvin is the same size as one degree Celsius, so the fall is 15 K either way.",
+   "key_terms": [
+    "kelvin",
+    "Celsius",
+    "temperature change"
+   ],
+   "not_with": [
+    "S42-11"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S42-27",
+   "star": "S42",
+   "spec": "P5.17",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Which of these is closest to {what}?",
+   "options": [
+    {
+     "t": "{k}",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "{a}",
+     "ok": false,
+     "why": "{wa}"
+    },
+    {
+     "t": "{b}",
+     "ok": false,
+     "why": "{wb}"
+    },
+    {
+     "t": "{c}",
+     "ok": false,
+     "why": "{wc}"
+    }
+   ],
+   "feedback": "{fb} To change °C to kelvin, add 273. A kelvin temperature is never negative.",
+   "key_terms": [
+    "kelvin",
+    "Celsius"
+   ],
+   "not_with": [
+    "S42-10"
+   ],
+   "variants": [
+    {
+     "what": "normal room temperature",
+     "k": "293 K",
+     "a": "20 K",
+     "b": "253 K",
+     "c": "−253 K",
+     "wa": "20 is room temperature in °C. In kelvin add 273: about 293 K.",
+     "wb": "That is 273 − 20. Room temperature is about 20 °C, and 20 + 273 = 293 K.",
+     "wc": "That is 20 − 273. A kelvin temperature can never be negative: add 273 to get 293 K.",
+     "fb": "Room temperature is about 20 °C, which is 20 + 273 = 293 K."
+    },
+    {
+     "what": "the normal temperature of the human body",
+     "k": "310 K",
+     "a": "37 K",
+     "b": "236 K",
+     "c": "−236 K",
+     "wa": "37 is body temperature in °C. In kelvin add 273: 310 K.",
+     "wb": "That is 273 − 37. Body temperature is 37 °C, and 37 + 273 = 310 K.",
+     "wc": "That is 37 − 273. A kelvin temperature can never be negative: add 273 to get 310 K.",
+     "fb": "Body temperature is about 37 °C, which is 37 + 273 = 310 K."
+    },
+    {
+     "what": "the temperature inside a kitchen freezer",
+     "k": "255 K",
+     "a": "−18 K",
+     "b": "291 K",
+     "c": "−291 K",
+     "wa": "−18 is a freezer temperature in °C, and a kelvin temperature can't be negative. Add 273: −18 + 273 = 255 K.",
+     "wb": "That is 18 + 273, which is +18 °C, warmer than a fridge. A freezer is about −18 °C: −18 + 273 = 255 K.",
+     "wc": "That is −18 − 273. A kelvin temperature can never be negative: add 273 to −18 to get 255 K.",
+     "fb": "A freezer is about −18 °C, which is −18 + 273 = 255 K."
+    },
+    {
+     "what": "the temperature of a freshly made cup of tea",
+     "k": "353 K",
+     "a": "80 K",
+     "b": "193 K",
+     "c": "−193 K",
+     "wa": "80 is a hot drink's temperature in °C. In kelvin add 273: about 353 K.",
+     "wb": "That is 273 − 80, which is colder than ice. Tea is about 80 °C: 80 + 273 = 353 K.",
+     "wc": "That is 80 − 273. A kelvin temperature can never be negative: add 273 to get 353 K.",
+     "fb": "Fresh tea is about 80 °C, which is 80 + 273 = 353 K."
+    }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S42-28",
+   "star": "S42",
+   "spec": "P5.17",
+   "type": "spot",
+   "level": 3,
+   "stem": "Spot the error. A gas at 47 °C is cooled by 100 K. A student works out its new temperature in kelvin.",
+   "lines": [
+    "Starting temperature = 47 + 273",
+    "= 320 K",
+    "Fall in temperature = 100 + 273",
+    "= 373 K",
+    "New temperature = 320 − 373",
+    "= −53 K"
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Fall in temperature = 100 K",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Fall in temperature = 100 − 273",
+      "ok": false,
+      "why": "The fall is already in kelvin, so nothing is added or taken away: it is 100 K. 273 is used only to convert a temperature."
+     },
+     {
+      "t": "Fall in temperature = 100 × 273",
+      "ok": false,
+      "why": "One kelvin is the same size as one degree Celsius, so a change is never multiplied by 273. The fall is simply 100 K."
+     },
+     {
+      "t": "Fall in temperature = 273 − 100",
+      "ok": false,
+      "why": "That treats the change as if it were a temperature. A fall of 100 K is just 100 K, so the new temperature is 320 − 100 = 220 K."
+     }
+    ]
+   },
+   "feedback": "Only a temperature is converted by adding 273. A change in temperature is the same number of kelvin as degrees Celsius, so the fall is 100 K and the new temperature is 320 − 100 = 220 K. A negative kelvin answer should look wrong.",
+   "key_terms": [
+    "kelvin",
+    "temperature change"
+   ],
+   "carried": [
+    3,
+    4,
+    5
+   ],
+   "not_with": [
+    "S42-11",
+    "S42-26"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S42-61",
    "star": "S42",
    "spec": "P5.17",
@@ -13559,6 +16351,580 @@
     "S43-01",
     "S43-04",
     "S43-15"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S43-21",
+   "star": "S43",
+   "spec": "P5.18",
+   "type": "mcq",
+   "level": 3,
+   "stem": "The table gives the average speed of nitrogen molecules at four temperatures. 200 K: 390 m/s. 300 K: 480 m/s. 400 K: 550 m/s. 500 K: 610 m/s. Which statement describes the pattern?",
+   "options": [
+    {
+     "t": "Doubling the temperature raises the speed by less than double.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The speed rises in proportion to the kelvin temperature.",
+     "ok": false,
+     "why": "From 200 K to 400 K the temperature doubles, but the speed only goes from 390 m/s to 550 m/s. It is the average kinetic energy that is proportional to the kelvin temperature."
+    },
+    {
+     "t": "The speed rises by the same amount for every 100 K.",
+     "ok": false,
+     "why": "The rises are 90, 70 and 60 m/s: each 100 K adds less than the one before."
+    },
+    {
+     "t": "The speed rises faster and faster as it gets hotter.",
+     "ok": false,
+     "why": "The rises get smaller (90, then 70, then 60 m/s), not bigger."
+    }
+   ],
+   "feedback": "Hotter gas molecules move faster on average, but the speed is not proportional to the kelvin temperature: doubling the temperature from 200 K to 400 K takes the speed from 390 m/s to only 550 m/s. It is the average kinetic energy that doubles.",
+   "key_terms": [
+    "average speed",
+    "kelvin",
+    "kinetic energy"
+   ],
+   "not_with": [
+    "S43-08"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S43-22",
+   "star": "S43",
+   "spec": "P5.18",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A sealed glass bottle of air cools overnight. A student explains why the pressure of the air falls.",
+   "lines": [
+    "The air in the bottle cools.",
+    "The molecules lose kinetic energy and move more slowly.",
+    "So they collide with each other less often.",
+    "So the pressure of the air falls."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "So they hit the walls less often and less hard.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "So they hit the walls more often but less hard.",
+      "ok": false,
+      "why": "Slower molecules take longer to cross the bottle, so they hit the walls less often, as well as less hard."
+     },
+     {
+      "t": "So they hit each other less often and less hard.",
+      "ok": false,
+      "why": "Collisions between the molecules don't make the pressure. The pressure comes from the molecules hitting the walls."
+     },
+     {
+      "t": "So they hit each other more often but less hard.",
+      "ok": false,
+      "why": "The pressure comes from molecules hitting the walls, not each other. Slower molecules hit the walls less often and less hard."
+     }
+    ]
+   },
+   "feedback": "Pressure comes from molecules hitting the walls of the container. Slower molecules hit the walls less often and with less force, so the pressure falls. Collisions between the molecules themselves are not what causes pressure.",
+   "key_terms": [
+    "kinetic energy",
+    "average speed",
+    "pressure"
+   ],
+   "not_with": [
+    "S43-02",
+    "S43-07"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S43-23",
+   "star": "S43",
+   "spec": "P5.18",
+   "type": "twotier",
+   "level": 3,
+   "stem": "The graph shows how many molecules of a gas have each speed. Lines A and B are for the same sample of gas at two different temperatures.",
+   "tier1": {
+    "q": "Which line is for the higher temperature?",
+    "options": [
+     {
+      "t": "B",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "A",
+      "ok": false,
+      "why": "A has the higher peak, but that only means more molecules share speeds close to its most common speed. B's peak is at a higher speed."
+     },
+     {
+      "t": "Neither: the temperatures are the same",
+      "ok": false,
+      "why": "The lines are different shapes, so the speeds are different. B's peak is at a higher speed, so B is hotter."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Its peak is at a higher speed, so its molecules are faster on average.",
+      "ok": true,
+      "why": "",
+      "sup": "B"
+     },
+     {
+      "t": "Its peak is higher, so more of its molecules are moving.",
+      "ok": false,
+      "why": "Every molecule in both gases is moving. A higher peak only means more molecules have speeds close to the most common one.",
+      "sup": "A"
+     },
+     {
+      "t": "Its line reaches higher speeds, so every one of its molecules is faster.",
+      "ok": false,
+      "why": "Not every molecule: B still has some slow molecules. It is the average speed that is higher.",
+      "sup": "B"
+     },
+     {
+      "t": "Both lines cover the same area, so the average speeds are the same.",
+      "ok": false,
+      "why": "The same area means the same number of molecules. The average speeds differ: B's peak is at a higher speed.",
+      "sup": "Neither: the temperatures are the same"
+     }
+    ]
+   },
+   "feedback": "At a higher temperature the molecules have more kinetic energy on average, so the whole spread of speeds shifts to higher speeds. B's peak is at a higher speed, so B is hotter. Some molecules are still slow, so it is the average speed that rises.",
+   "key_terms": [
+    "average speed",
+    "temperature",
+    "kinetic energy"
+   ],
+   "not_with": [
+    "S43-05"
+   ],
+   "graph": {
+    "kind": "line",
+    "xlabel": "speed in m/s",
+    "ylabel": "number of molecules",
+    "xmax": 1600,
+    "ymax": 12,
+    "xstep": 200,
+    "ystep": 2,
+    "lines": [
+     {
+      "label": "A",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        50,
+        0.37
+       ],
+       [
+        100,
+        1.42
+       ],
+       [
+        150,
+        2.98
+       ],
+       [
+        200,
+        4.8
+       ],
+       [
+        250,
+        6.61
+       ],
+       [
+        300,
+        8.15
+       ],
+       [
+        350,
+        9.25
+       ],
+       [
+        400,
+        9.78
+       ],
+       [
+        450,
+        9.75
+       ],
+       [
+        500,
+        9.22
+       ],
+       [
+        550,
+        8.31
+       ],
+       [
+        600,
+        7.16
+       ],
+       [
+        650,
+        5.91
+       ],
+       [
+        700,
+        4.7
+       ],
+       [
+        750,
+        3.59
+       ],
+       [
+        800,
+        2.64
+       ],
+       [
+        850,
+        1.88
+       ],
+       [
+        900,
+        1.29
+       ],
+       [
+        950,
+        0.85
+       ],
+       [
+        1000,
+        0.55
+       ],
+       [
+        1100,
+        0.2
+       ],
+       [
+        1200,
+        0.07
+       ],
+       [
+        1300,
+        0.02
+       ],
+       [
+        1400,
+        0
+       ],
+       [
+        1600,
+        0
+       ]
+      ]
+     },
+     {
+      "label": "B",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        50,
+        0.13
+       ],
+       [
+        100,
+        0.52
+       ],
+       [
+        150,
+        1.12
+       ],
+       [
+        200,
+        1.9
+       ],
+       [
+        250,
+        2.78
+       ],
+       [
+        300,
+        3.71
+       ],
+       [
+        350,
+        4.61
+       ],
+       [
+        400,
+        5.42
+       ],
+       [
+        450,
+        6.09
+       ],
+       [
+        500,
+        6.58
+       ],
+       [
+        550,
+        6.87
+       ],
+       [
+        600,
+        6.96
+       ],
+       [
+        650,
+        6.85
+       ],
+       [
+        700,
+        6.57
+       ],
+       [
+        750,
+        6.15
+       ],
+       [
+        800,
+        5.63
+       ],
+       [
+        850,
+        5.04
+       ],
+       [
+        900,
+        4.42
+       ],
+       [
+        950,
+        3.8
+       ],
+       [
+        1000,
+        3.2
+       ],
+       [
+        1050,
+        2.65
+       ],
+       [
+        1100,
+        2.15
+       ],
+       [
+        1150,
+        1.71
+       ],
+       [
+        1200,
+        1.34
+       ],
+       [
+        1250,
+        1.03
+       ],
+       [
+        1300,
+        0.78
+       ],
+       [
+        1350,
+        0.58
+       ],
+       [
+        1400,
+        0.42
+       ],
+       [
+        1450,
+        0.3
+       ],
+       [
+        1500,
+        0.22
+       ],
+       [
+        1550,
+        0.15
+       ],
+       [
+        1600,
+        0.1
+       ]
+      ]
+     }
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S43-24",
+   "star": "S43",
+   "spec": "P5.18",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which of these would make the air molecules in a closed room move faster on average?",
+   "options": [
+    {
+     "t": "Turning up the heating",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Switching on a fan",
+     "ok": false,
+     "why": "A fan makes the air flow, but it doesn't make the room any warmer. The average speed of the molecules depends on the temperature."
+    },
+    {
+     "t": "Pumping more air into the room",
+     "ok": false,
+     "why": "That adds more molecules, but at the same temperature they move at the same average speed."
+    },
+    {
+     "t": "Closing all the doors and windows",
+     "ok": false,
+     "why": "Closing the room keeps the air in, but doesn't warm it. The average speed only rises if the temperature rises."
+    }
+   ],
+   "feedback": "The average speed of air molecules depends on the temperature. Heating gives the molecules more kinetic energy, so they move faster on average. Making the air flow or adding more air doesn't change the temperature.",
+   "key_terms": [
+    "average speed",
+    "temperature",
+    "kinetic energy"
+   ],
+   "not_with": [
+    "S43-09"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S43-25",
+   "star": "S43",
+   "spec": "P5.18",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Two sealed flasks hold the same gas. Flask A is at {ta}. Flask B is at {tb}. In which flask do the molecules move faster on average?",
+   "options": [
+    {
+     "t": "{k}",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "{d1}",
+     "ok": false,
+     "why": "{w1}"
+    },
+    {
+     "t": "{d2}",
+     "ok": false,
+     "why": "{w2}"
+    },
+    {
+     "t": "You can't tell, as the scales differ",
+     "ok": false,
+     "why": "Change one temperature to the other scale: {tb} is {tbk}. Then compare."
+    }
+   ],
+   "feedback": "Put both temperatures on one scale: {tb} = {tbk}. The hotter gas has the higher average kinetic energy, so its molecules move faster on average.",
+   "key_terms": [
+    "average speed",
+    "kelvin",
+    "temperature"
+   ],
+   "variants": [
+    {
+     "ta": "290 K",
+     "tb": "20 °C",
+     "k": "Flask B",
+     "d1": "Flask A",
+     "d2": "The same in both",
+     "tbk": "293 K",
+     "w1": "290 is the bigger number, but 20 °C is 293 K, which is hotter than 290 K.",
+     "w2": "20 °C is 293 K, not 290 K, so the flasks are at different temperatures."
+    },
+    {
+     "ta": "250 K",
+     "tb": "−20 °C",
+     "k": "Flask B",
+     "d1": "Flask A",
+     "d2": "The same in both",
+     "tbk": "253 K",
+     "w1": "−20 °C is 253 K, which is hotter than 250 K.",
+     "w2": "−20 °C is 253 K, not 250 K, so the flasks are at different temperatures."
+    },
+    {
+     "ta": "350 K",
+     "tb": "80 °C",
+     "k": "Flask B",
+     "d1": "Flask A",
+     "d2": "The same in both",
+     "tbk": "353 K",
+     "w1": "350 is the bigger number, but 80 °C is 353 K, which is hotter than 350 K.",
+     "w2": "80 °C is 353 K, not 350 K, so the flasks are at different temperatures."
+    },
+    {
+     "ta": "300 K",
+     "tb": "27 °C",
+     "k": "The same in both",
+     "d1": "Flask A",
+     "d2": "Flask B",
+     "tbk": "300 K",
+     "w1": "27 °C is 27 + 273 = 300 K, the same temperature as flask A.",
+     "w2": "27 °C is 27 + 273 = 300 K, the same temperature as flask A."
+    },
+    {
+     "ta": "310 K",
+     "tb": "30 °C",
+     "k": "Flask A",
+     "d1": "Flask B",
+     "d2": "The same in both",
+     "tbk": "303 K",
+     "w1": "30 °C is 303 K, which is colder than 310 K.",
+     "w2": "30 °C is 303 K, not 310 K, so the flasks are at different temperatures."
+    },
+    {
+     "ta": "373 K",
+     "tb": "100 °C",
+     "k": "The same in both",
+     "d1": "Flask A",
+     "d2": "Flask B",
+     "tbk": "373 K",
+     "w1": "100 °C is 100 + 273 = 373 K, the same temperature as flask A.",
+     "w2": "100 °C is 100 + 273 = 373 K, the same temperature as flask A."
+    }
    ],
    "use": [
     "check",
@@ -14905,6 +18271,206 @@
    ],
    "not_with": [
     "S43-13"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S43-26",
+   "star": "S43",
+   "spec": "P5.19",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Air is a mixture of nitrogen and oxygen at the same temperature. An oxygen molecule has slightly more mass than a nitrogen molecule. How does the average kinetic energy of the oxygen molecules compare with that of the nitrogen molecules?",
+   "options": [
+    {
+     "t": "The same, as both gases are at the same temperature",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Greater, as each oxygen molecule has more mass",
+     "ok": false,
+     "why": "Oxygen molecules do have more mass, but they move a little more slowly, so their average kinetic energy is the same. It depends only on the kelvin temperature."
+    },
+    {
+     "t": "Less, as oxygen molecules move more slowly on average",
+     "ok": false,
+     "why": "They do move a little more slowly, but each has more mass. The average kinetic energy depends only on the kelvin temperature, so it is the same."
+    },
+    {
+     "t": "The same, as there are equal numbers of each molecule",
+     "ok": false,
+     "why": "Air has about four times as many nitrogen molecules as oxygen molecules. The average kinetic energy is the same because the temperature is the same."
+    }
+   ],
+   "feedback": "The average kinetic energy of the molecules depends only on the kelvin temperature, not on the type of gas. In a mixture at one temperature, heavier molecules move more slowly but have the same average kinetic energy.",
+   "key_terms": [
+    "kinetic energy",
+    "kelvin",
+    "temperature"
+   ],
+   "not_with": [
+    "S43-16"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S43-27",
+   "star": "S43",
+   "spec": "P5.19",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A pan of water boils at 100 °C for five minutes. The cooker transfers energy to the water the whole time. What happens to the average kinetic energy of the water molecules in the pan during the five minutes?",
+   "options": [
+    {
+     "t": "It stays the same, as the temperature stays the same.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It increases, as energy is still being supplied.",
+     "ok": false,
+     "why": "The energy supplied separates the molecules into steam. The temperature stays at 100 °C, so the average kinetic energy can't change."
+    },
+    {
+     "t": "It stays the same, as no energy reaches the molecules.",
+     "ok": false,
+     "why": "Energy does reach the molecules: it separates them into steam. The average kinetic energy stays the same because the temperature does."
+    },
+    {
+     "t": "It increases, as the molecules break free of each other.",
+     "ok": false,
+     "why": "Breaking free separates the molecules, but it doesn't speed them up. The temperature stays at 100 °C, so the average kinetic energy stays the same."
+    }
+   ],
+   "feedback": "The kelvin temperature is proportional to the average kinetic energy of the molecules. While the water boils its temperature stays at 100 °C, so their average kinetic energy can't change: the energy supplied separates the molecules instead.",
+   "key_terms": [
+    "kinetic energy",
+    "temperature",
+    "boiling"
+   ],
+   "not_with": [
+    "S43-15"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S43-28",
+   "star": "S43",
+   "spec": "P5.19",
+   "type": "columns",
+   "level": 2,
+   "stem": "A student plots two graphs of the average kinetic energy of the molecules of a gas against its temperature: one using kelvin and one using °C. What shape is each graph? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Temperature in kelvin",
+     "options": [
+      {
+       "t": "A straight line through the origin",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "A straight line meeting the temperature axis at −273",
+       "ok": false,
+       "why": "Kelvin temperatures are never negative. The energy is proportional to the kelvin temperature, so the line goes through the origin."
+      },
+      {
+       "t": "A straight line meeting the temperature axis at 273",
+       "ok": false,
+       "why": "273 K is 0 °C, and molecules at 0 °C still have plenty of kinetic energy. The energy is proportional to the kelvin temperature, so the line goes through the origin."
+      }
+     ]
+    },
+    {
+     "q": "Temperature in °C",
+     "options": [
+      {
+       "t": "A straight line meeting the temperature axis at −273",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "A straight line through the origin",
+       "ok": false,
+       "why": "At 0 °C the molecules still have plenty of kinetic energy, so the line can't pass through the origin. It meets the axis at −273 °C, absolute zero."
+      },
+      {
+       "t": "A straight line meeting the temperature axis at 273",
+       "ok": false,
+       "why": "At 273 °C the molecules have twice their kinetic energy at 0 °C, not zero. The line meets the axis at −273 °C, absolute zero."
+      }
+     ]
+    }
+   ],
+   "feedback": "The average kinetic energy is proportional to the kelvin temperature: a straight line through the origin. On the Celsius scale the same line meets the temperature axis at −273 °C, because 0 K = −273 °C.",
+   "key_terms": [
+    "kinetic energy",
+    "kelvin",
+    "proportional"
+   ],
+   "not_with": [
+    "S43-13",
+    "S43-19"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S43-29",
+   "star": "S43",
+   "spec": "P5.19",
+   "type": "multi",
+   "pick": "all",
+   "level": 3,
+   "stem": "A fixed amount of gas in a sealed container is heated from 200 K to 400 K. Which of these must be true? Choose all that apply.",
+   "options": [
+    {
+     "t": "The average kinetic energy of its molecules doubles.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The total kinetic energy of its molecules doubles.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Every one of its molecules has twice the kinetic energy.",
+     "ok": false,
+     "why": "Only the average doubles. The molecules always have a range of energies, and some are still slow."
+    },
+    {
+     "t": "Its temperature in °C doubles.",
+     "ok": false,
+     "why": "200 K is −73 °C and 400 K is 127 °C. That is not a doubling."
+    },
+    {
+     "t": "The number of molecules doubles.",
+     "ok": false,
+     "why": "The container is sealed, so the amount of gas stays the same. Heating doesn't make new molecules."
+    }
+   ],
+   "feedback": "The average kinetic energy is proportional to the kelvin temperature, so doubling the kelvin temperature doubles it. With the same number of molecules, the total kinetic energy doubles too. Individual molecules still have a range of energies.",
+   "key_terms": [
+    "kinetic energy",
+    "kelvin",
+    "proportional"
    ],
    "use": [
     "check",
@@ -17876,6 +21442,79 @@
    "route": "4PH1"
   },
   {
+   "id": "S76-28",
+   "star": "S76",
+   "spec": "P5.8",
+   "type": "twotier",
+   "level": 3,
+   "stem": "Beaker A holds 1 kg of ice at 0 °C. Beaker B holds 1 kg of water at 0 °C.",
+   "tier1": {
+    "q": "Which stores more energy?",
+    "options": [
+     {
+      "t": "The water",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The ice",
+      "ok": false,
+      "why": "The ice has to be given energy to melt into water at 0 °C. So the water stores more energy, even at the same temperature."
+     },
+     {
+      "t": "Neither: they store the same",
+      "ok": false,
+      "why": "They are at the same temperature, but the water stores more energy: energy had to be supplied to melt the ice."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Energy had to be supplied to melt the ice into water.",
+      "ok": true,
+      "why": "",
+      "sup": "The water"
+     },
+     {
+      "t": "The water's particles move faster than the ice's particles.",
+      "ok": false,
+      "why": "Both are at 0 °C, so their particles have the same average kinetic energy. The water stores more energy because energy was needed to melt the ice.",
+      "sup": "The water"
+     },
+     {
+      "t": "They are at the same temperature, so they store the same energy.",
+      "ok": false,
+      "why": "Temperature and stored energy are not the same thing. Melting adds energy without raising the temperature.",
+      "sup": "Neither: they store the same"
+     },
+     {
+      "t": "The ice's particles are held tightly in fixed positions.",
+      "ok": false,
+      "why": "Holding particles in fixed positions doesn't store extra energy. Energy has to be supplied to break them free, so the water stores more.",
+      "sup": "The ice"
+     }
+    ]
+   },
+   "feedback": "Heating ice at 0 °C melts it without raising its temperature, but the energy stored increases. So 1 kg of water at 0 °C stores more energy than 1 kg of ice at 0 °C. Temperature and stored energy are not the same thing.",
+   "key_terms": [
+    "thermal energy store",
+    "melting",
+    "temperature"
+   ],
+   "not_with": [
+    "S76-17",
+    "S76-19"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
    "id": "S76-63",
    "star": "S76",
    "spec": "P5.8",
@@ -19242,6 +22881,52 @@
    "route": "4PH1"
   },
   {
+   "id": "S76-29",
+   "star": "S76",
+   "spec": "P5.10",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Water can be poured from a jug, but an ice cube keeps its shape. Which explains this in terms of particles?",
+   "options": [
+    {
+     "t": "Water particles slide past each other; ice particles vibrate in fixed positions.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Water particles slide past each other; ice particles do not move at all.",
+     "ok": false,
+     "why": "Ice particles are never still: they vibrate about fixed positions. Their positions are fixed, which is why ice keeps its shape."
+    },
+    {
+     "t": "Water particles are far apart; ice particles vibrate in fixed positions.",
+     "ok": false,
+     "why": "Water particles are close together, most of them touching. Water can be poured because they slide past each other."
+    },
+    {
+     "t": "Water particles are far apart; ice particles do not move at all.",
+     "ok": false,
+     "why": "Water particles are close together, most touching, and slide past each other. Ice particles vibrate about fixed positions; they are never still."
+    }
+   ],
+   "feedback": "In a liquid the particles are close together but can slide past each other, so it flows. In a solid the particles vibrate about fixed positions, so it keeps its shape.",
+   "key_terms": [
+    "solid",
+    "liquid",
+    "particles"
+   ],
+   "not_with": [
+    "S76-02",
+    "S76-04"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
    "id": "S76-62",
    "star": "S76",
    "spec": "P5.10",
@@ -20407,6 +24092,48 @@
    ],
    "not_with": [
     "S76-24"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S76-30",
+   "star": "S76",
+   "spec": "P5.11",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A student heats crushed ice in a beaker and reads the thermometer every 2 minutes. Only one of her readings falls on the flat part of the graph at 0 °C, so she can't tell how long the ice took to melt. Which change would help most?",
+   "options": [
+    {
+     "t": "Read the thermometer every 30 seconds",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Repeat the whole experiment once more",
+     "ok": false,
+     "why": "A repeat with readings still 2 minutes apart would again miss most of the flat part. Readings need to be closer together in time."
+    },
+    {
+     "t": "Use a more powerful heater to save time",
+     "ok": false,
+     "why": "A more powerful heater melts the ice faster, so the flat part gets even shorter and fewer readings land on it."
+    },
+    {
+     "t": "Use a thermometer that reads to 0.1 °C",
+     "ok": false,
+     "why": "A finer scale makes each reading more precise, but she still takes too few readings. She needs to read the thermometer more often."
+    }
+   ],
+   "feedback": "To show the flat part of a heating graph clearly, take readings often (every 30 s) so that many of them fall on the change of state. Repeating with the same gaps doesn't help, and a more precise thermometer doesn't add readings.",
+   "key_terms": [
+    "heating curve",
+    "practical",
+    "change of state"
    ],
    "use": [
     "check",

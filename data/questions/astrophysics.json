@@ -2230,6 +2230,238 @@
    "source": "original"
   },
   {
+   "id": "S60-31",
+   "star": "S60",
+   "spec": "P8.2",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which of these contains the most stars?",
+   "options": [
+    {
+     "t": "The universe",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The Milky Way",
+     "ok": false,
+     "why": "The Milky Way has billions of stars, but it is only one of billions of galaxies in the universe."
+    },
+    {
+     "t": "A nebula",
+     "ok": false,
+     "why": "A nebula is a cloud of dust and gas inside a galaxy, where new stars form. The universe contains billions of galaxies, each with billions of stars."
+    },
+    {
+     "t": "Our solar system",
+     "ok": false,
+     "why": "Our solar system has only one star, the Sun. The universe contains billions of galaxies, each with billions of stars."
+    }
+   ],
+   "feedback": "Our solar system has one star. A galaxy, such as the Milky Way, has billions. The universe has billions of galaxies, so it holds by far the most stars.",
+   "key_terms": [
+    "universe",
+    "galaxy",
+    "star"
+   ],
+   "not_with": [
+    "S60-05",
+    "S60-10",
+    "S60-29"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S60-32",
+   "star": "S60",
+   "spec": "P8.2",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Voyager 1 is a space probe launched in 1977. It is now further from the Sun than any of the planets.",
+   "tier1": {
+    "q": "Which galaxy is Voyager 1 in now?",
+    "options": [
+     {
+      "t": "The Milky Way",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "None: it is in the space between galaxies",
+      "ok": false,
+      "why": "Getting past the planets is a tiny step compared with the size of the Milky Way. Voyager 1 is still among the Milky Way's billions of stars."
+     },
+     {
+      "t": "The Andromeda galaxy",
+      "ok": false,
+      "why": "Andromeda is a separate galaxy, far outside the Milky Way. Voyager 1 hasn't even reached the nearest star to the Sun."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "It has gone only a tiny way compared with the size of the Milky Way.",
+      "ok": true,
+      "why": "",
+      "sup": "The Milky Way"
+     },
+     {
+      "t": "Leaving the planets behind means it has left our galaxy as well.",
+      "ok": false,
+      "why": "Our solar system is a tiny part of the Milky Way. The galaxy's billions of other stars lie far beyond the planets.",
+      "sup": "None: it is in the space between galaxies"
+     },
+     {
+      "t": "Beyond the planets there is only empty space until the next galaxy.",
+      "ok": false,
+      "why": "Beyond the planets are the billions of other stars of the Milky Way. Voyager 1 hasn't reached even the nearest one.",
+      "sup": "None: it is in the space between galaxies"
+     },
+     {
+      "t": "Andromeda is the next galaxy along, so that is where it goes next.",
+      "ok": false,
+      "why": "Andromeda is millions of times further away than Voyager 1 has travelled. The probe is still well inside the Milky Way.",
+      "sup": "The Andromeda galaxy"
+     }
+    ]
+   },
+   "feedback": "Our solar system is in the Milky Way, a galaxy of billions of stars. Voyager 1 has left the planets behind, but it is still close to the Sun compared with the size of the galaxy, so it is in the Milky Way.",
+   "key_terms": [
+    "Milky Way",
+    "solar system",
+    "galaxy"
+   ],
+   "not_with": [
+    "S60-03",
+    "S60-08"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S60-33",
+   "star": "S60",
+   "spec": "P8.2",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Imagine an astronomer in the Andromeda galaxy looking back at the Milky Way through a telescope. What would they see?",
+   "options": [
+    {
+     "t": "One galaxy of billions of stars",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "One star with its eight planets",
+     "ok": false,
+     "why": "That is our solar system, a tiny part of the Milky Way. From another galaxy the whole Milky Way would look like one galaxy of billions of stars."
+    },
+    {
+     "t": "Billions of separate galaxies",
+     "ok": false,
+     "why": "The Milky Way is one galaxy. It is the universe that contains billions of galaxies."
+    },
+    {
+     "t": "A cloud of dust and gas only",
+     "ok": false,
+     "why": "The Milky Way does contain dust, but it is made of billions of stars, including the Sun."
+    }
+   ],
+   "feedback": "The Milky Way is a galaxy: a large collection of billions of stars, one of which is the Sun. Seen from far away, it looks like other galaxies do to us.",
+   "key_terms": [
+    "Milky Way",
+    "galaxy",
+    "star"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S60-34",
+   "star": "S60",
+   "spec": "P8.2",
+   "type": "mcq",
+   "level": 1,
+   "stem": "The Sun is a star. Which of these is also a star?",
+   "options": [
+    {
+     "t": "{k}",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "{a}",
+     "ok": false,
+     "why": "{wa}"
+    },
+    {
+     "t": "{b}",
+     "ok": false,
+     "why": "{wb}"
+    },
+    {
+     "t": "{c}",
+     "ok": false,
+     "why": "{wc}"
+    }
+   ],
+   "feedback": "{k} is a star, like the Sun: one of the billions of stars in the Milky Way. Planets and moons orbit stars, and a galaxy is made of billions of stars.",
+   "key_terms": [
+    "star",
+    "galaxy",
+    "solar system"
+   ],
+   "not_with": [
+    "S60-09"
+   ],
+   "variants": [
+    {
+     "k": "Sirius",
+     "a": "Jupiter",
+     "b": "The Moon",
+     "c": "Andromeda",
+     "wa": "Jupiter is a planet: it orbits the Sun and gives out no light of its own.",
+     "wb": "The Moon is a moon: it orbits the Earth and shines only by reflecting sunlight.",
+     "wc": "Andromeda is a galaxy: a collection of billions of stars, not one star."
+    },
+    {
+     "k": "Betelgeuse",
+     "a": "Mars",
+     "b": "Titan",
+     "c": "Triangulum",
+     "wa": "Mars is a planet: it orbits the Sun and shines only by reflecting sunlight.",
+     "wb": "Titan is a moon of Saturn, in our solar system.",
+     "wc": "Triangulum is a galaxy: a collection of billions of stars, not one star."
+    },
+    {
+     "k": "Rigel",
+     "a": "Venus",
+     "b": "Europa",
+     "c": "The Milky Way",
+     "wa": "Venus is a planet: it orbits the Sun and shines only by reflecting sunlight.",
+     "wb": "Europa is a moon of Jupiter, in our solar system.",
+     "wc": "The Milky Way is our galaxy: a collection of billions of stars, not one star."
+    }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S60-61",
    "star": "S60",
    "spec": "P8.2",
@@ -5003,6 +5235,556 @@
    "source": "original"
   },
   {
+   "id": "S61-24",
+   "star": "S61",
+   "spec": "P8.3",
+   "type": "columns",
+   "level": 2,
+   "stem": "An astronaut has a mass of {m} kg. On the Earth, where g = 10 N/kg, her weight is {we} N. She lands on the Moon, where g = 1.6 N/kg. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Her mass on the Moon",
+     "options": [
+      {
+       "t": "{m} kg",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "{w} kg",
+       "ok": false,
+       "why": "That is her weight on the Moon in newtons ({m} × 1.6). Her mass, the amount of matter in her, doesn't change."
+      },
+      {
+       "t": "{ws} kg",
+       "ok": false,
+       "why": "Mass doesn't shrink when g is smaller. It is still {m} kg: only her weight changes."
+      }
+     ]
+    },
+    {
+     "q": "Her weight on the Moon",
+     "options": [
+      {
+       "t": "{w} N",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "{we} N",
+       "ok": false,
+       "why": "That is her weight on the Earth. On the Moon, weight = mass × g = {m} × 1.6 = {w} N."
+      },
+      {
+       "t": "{m} N",
+       "ok": false,
+       "why": "That is her mass, in kg. Weight is a force: mass × g = {m} × 1.6 = {w} N."
+      }
+     ]
+    }
+   ],
+   "feedback": "Mass stays the same everywhere: {m} kg. Weight = mass × g, so on the Moon it is {m} × 1.6 = {w} N, far less than {we} N on the Earth.",
+   "key_terms": [
+    "mass",
+    "weight",
+    "gravitational field strength"
+   ],
+   "variants": [
+    {
+     "m": 50,
+     "w": "80",
+     "ws": "8",
+     "we": "500"
+    },
+    {
+     "m": 60,
+     "w": "96",
+     "ws": "9.6",
+     "we": "600"
+    },
+    {
+     "m": 75,
+     "w": "120",
+     "ws": "12",
+     "we": "750"
+    },
+    {
+     "m": 85,
+     "w": "136",
+     "ws": "13.6",
+     "we": "850"
+    }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S61-25",
+   "star": "S61",
+   "spec": "P8.3",
+   "type": "numeric",
+   "level": 2,
+   "stem": "The graph shows how the weight of an object depends on its mass on two planets, A and B. Use the graph to find the gravitational field strength on planet {P}.",
+   "unit": {
+    "show": "N/kg"
+   },
+   "variants": [
+    {
+     "P": "B",
+     "answer": 8,
+     "other": 20,
+     "inv": 0.125,
+     "xa": 50,
+     "ya": 1000,
+     "xb": 50,
+     "yb": 400,
+     "x": 40,
+     "y": 320
+    },
+    {
+     "P": "B",
+     "answer": 4,
+     "other": 16,
+     "inv": 0.25,
+     "xa": 50,
+     "ya": 800,
+     "xb": 50,
+     "yb": 200,
+     "x": 40,
+     "y": 160
+    },
+    {
+     "P": "B",
+     "answer": 6,
+     "other": 24,
+     "inv": 0.1667,
+     "xa": 41.667,
+     "ya": 1000.0,
+     "xb": 50,
+     "yb": 300,
+     "x": 40,
+     "y": 240
+    },
+    {
+     "P": "A",
+     "answer": 15,
+     "other": 6,
+     "inv": 0.0667,
+     "xa": 50,
+     "ya": 750,
+     "xb": 50,
+     "yb": 300,
+     "x": 40,
+     "y": 600
+    },
+    {
+     "P": "A",
+     "answer": 12,
+     "other": 5,
+     "inv": 0.0833,
+     "xa": 50,
+     "ya": 600,
+     "xb": 50,
+     "yb": 250,
+     "x": 40,
+     "y": 480
+    },
+    {
+     "P": "B",
+     "answer": 10,
+     "other": 20,
+     "inv": 0.1,
+     "xa": 50,
+     "ya": 1000,
+     "xb": 50,
+     "yb": 500,
+     "x": 40,
+     "y": 400
+    }
+   ],
+   "feedback": "g is the weight of each kilogram: weight ÷ mass. On line {P}, 40 kg weighs {y} N, so g = {y} ÷ 40 = {answer} N/kg. The planet with the steeper line has the larger g.",
+   "key_terms": [
+    "gravitational field strength",
+    "weight",
+    "mass"
+   ],
+   "tests": {
+    "wrong_from": [
+     "other",
+     "inv",
+     "answer*10"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "mass in kg",
+    "ylabel": "weight in N",
+    "xmax": 50,
+    "ymax": 1000,
+    "xstep": 10,
+    "ystep": 200,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        "{xa}",
+        "{ya}"
+       ]
+      ],
+      "label": "A"
+     },
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        "{xb}",
+        "{yb}"
+       ]
+      ],
+      "label": "B"
+     }
+    ]
+   },
+   "tol": {
+    "abs": 0.5
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S61-26",
+   "star": "S61",
+   "spec": "P8.3",
+   "type": "twotier",
+   "level": 2,
+   "stem": "In 1971 an astronaut on the Moon dropped a heavy hammer and a light feather from the same height at the same time. There is no air on the Moon, and g there is 1.6 N/kg.",
+   "tier1": {
+    "q": "Which reached the ground first?",
+    "options": [
+     {
+      "t": "Both together",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The hammer first",
+      "ok": false,
+      "why": "With no air resistance, both speed up at 1.6 m/s²: each kilogram is pulled by 1.6 N, whatever the object's mass."
+     },
+     {
+      "t": "The feather first",
+      "ok": false,
+      "why": "The pull on the feather is smaller, but so is its mass, so it speeds up at the same rate as the hammer."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Without air, everything there speeds up at the same rate.",
+      "ok": true,
+      "why": "",
+      "sup": "Both together"
+     },
+     {
+      "t": "The hammer's greater weight makes it speed up at a greater rate.",
+      "ok": false,
+      "why": "Its weight is greater, but so is its mass. Each kilogram has the same 1.6 N pull, so the rate of speeding up is the same.",
+      "sup": "The hammer first"
+     },
+     {
+      "t": "The feather's smaller mass is easier for gravity to speed up.",
+      "ok": false,
+      "why": "The pull on the feather is smaller in the same proportion as its mass, so it speeds up at the same rate.",
+      "sup": "The feather first"
+     },
+     {
+      "t": "There is no gravity on the Moon, so they both just drift down.",
+      "ok": false,
+      "why": "There is gravity on the Moon: g = 1.6 N/kg. It pulled both down, speeding them up all the way.",
+      "sup": "Both together"
+     }
+    ]
+   },
+   "feedback": "g is the force on each kilogram. With no air resistance, every object near the Moon's surface speeds up at the same rate, 1.6 m/s², so the hammer and the feather land together.",
+   "key_terms": [
+    "gravitational field strength",
+    "weight",
+    "mass"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S61-27",
+   "star": "S61",
+   "spec": "P8.3",
+   "type": "mcq",
+   "level": 2,
+   "stem": "An astronaut can jump much higher on the Moon than on the Earth. Why?",
+   "options": [
+    {
+     "t": "Her weight is smaller, because g is smaller there.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Her mass is smaller, because g is smaller there.",
+     "ok": false,
+     "why": "Her mass, the amount of matter in her, is the same everywhere. A smaller g makes her weight smaller."
+    },
+    {
+     "t": "Her weight is smaller, because there is no air there.",
+     "ok": false,
+     "why": "Air doesn't cause gravity. Her weight is smaller because the Moon's g (1.6 N/kg) is smaller than the Earth's (10 N/kg)."
+    },
+    {
+     "t": "Her mass is smaller, because there is no air there.",
+     "ok": false,
+     "why": "Two slips: her mass doesn't change, and air doesn't cause gravity. Her weight is smaller because g on the Moon is smaller."
+    }
+   ],
+   "feedback": "Her mass is the same on the Moon, but g there is about 1.6 N/kg instead of 10 N/kg, so her weight is much smaller and the same push sends her much higher.",
+   "key_terms": [
+    "weight",
+    "mass",
+    "gravitational field strength"
+   ],
+   "not_with": [
+    "S61-24"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S61-28",
+   "star": "S61",
+   "spec": "P8.3",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A lander weighs 1110 N on Mars, where g = 3.7 N/kg. A student calculates what it would weigh on the Moon, where g = 1.6 N/kg.",
+   "lines": [
+    "Mass = weight ÷ g",
+    "= 1110 ÷ 10",
+    "= 111 kg",
+    "Weight on the Moon = mass × g",
+    "= 111 × 1.6",
+    "= 178 N"
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "= 1110 ÷ 3.7",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "= 1110 × 3.7",
+      "ok": false,
+      "why": "Mass = weight ÷ g, so divide by Mars's g: 1110 ÷ 3.7 = 300 kg."
+     },
+     {
+      "t": "= 1110 ÷ 1.6",
+      "ok": false,
+      "why": "The 1110 N was measured on Mars, so use Mars's g, 3.7 N/kg. The Moon's g is used later, in line 5."
+     },
+     {
+      "t": "= 1110 × 1.6",
+      "ok": false,
+      "why": "Two slips: divide, don't multiply, and use Mars's g (3.7 N/kg), where the 1110 N was measured."
+     }
+    ]
+   },
+   "feedback": "The weight was measured on Mars, so mass = 1110 ÷ 3.7 = 300 kg. On the Moon: 300 × 1.6 = 480 N. Lines 3, 5 and 6 are wrong only because of line 2.",
+   "key_terms": [
+    "weight",
+    "mass",
+    "gravitational field strength"
+   ],
+   "carried": [
+    2,
+    4,
+    5
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S61-29",
+   "star": "S61",
+   "spec": "P8.3",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A rock sample weighs {Ws} N on {b1}, where g = {g} N/kg. What would it weigh on the Earth, where g = 10 N/kg?",
+   "unit": {
+    "show": "N"
+   },
+   "variants": [
+    {
+     "b1": "the Moon",
+     "b": "the Moon",
+     "g": "1.6",
+     "gv": 1.6,
+     "Ws": "4.8",
+     "W": 4.8,
+     "m": "3",
+     "answer": 30
+    },
+    {
+     "b1": "the Moon",
+     "b": "the Moon",
+     "g": "1.6",
+     "gv": 1.6,
+     "Ws": "12",
+     "W": 12.0,
+     "m": "7.5",
+     "answer": 75
+    },
+    {
+     "b1": "Mars",
+     "b": "Mars",
+     "g": "3.7",
+     "gv": 3.7,
+     "Ws": "18.5",
+     "W": 18.5,
+     "m": "5",
+     "answer": 50
+    },
+    {
+     "b1": "Mars",
+     "b": "Mars",
+     "g": "3.7",
+     "gv": 3.7,
+     "Ws": "5.55",
+     "W": 5.55,
+     "m": "1.5",
+     "answer": 15
+    },
+    {
+     "b1": "Io (a moon of Jupiter)",
+     "b": "Io",
+     "g": "1.8",
+     "gv": 1.8,
+     "Ws": "2.7",
+     "W": 2.7,
+     "m": "1.5",
+     "answer": 15
+    },
+    {
+     "b1": "Titan (a moon of Saturn)",
+     "b": "Titan",
+     "g": "1.4",
+     "gv": 1.4,
+     "Ws": "9.8",
+     "W": 9.8,
+     "m": "7",
+     "answer": 70
+    },
+    {
+     "b1": "Europa (a moon of Jupiter)",
+     "b": "Europa",
+     "g": "1.3",
+     "gv": 1.3,
+     "Ws": "6.5",
+     "W": 6.5,
+     "m": "5",
+     "answer": 50
+    }
+   ],
+   "feedback": "Its mass is the same on both worlds: mass = weight ÷ g = {Ws} ÷ {g} = {m} kg. On the Earth, weight = {m} × 10 = {answer} N.",
+   "key_terms": [
+    "weight",
+    "mass",
+    "gravitational field strength"
+   ],
+   "tests": {
+    "wrong_from": [
+     "W*gv/10",
+     "W*10",
+     "W/gv",
+     "W*gv",
+     "W/10",
+     "W+10-gv"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S61-30",
+   "star": "S61",
+   "spec": "P8.3",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Jupiter's radius is about 11 times the Earth's, yet g at its cloud tops is about 25 N/kg, compared with 10 N/kg on the Earth. What is the best explanation?",
+   "options": [
+    {
+     "t": "Its mass is over 300 times the Earth's.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It is about 5 times further from the Sun.",
+     "ok": false,
+     "why": "Distance from the Sun doesn't set g at a planet's surface. Jupiter's huge mass does: over 300 times the Earth's."
+    },
+    {
+     "t": "It spins round once in about 10 hours.",
+     "ok": false,
+     "why": "Spinning doesn't cause gravity. g is large because Jupiter's mass is over 300 times the Earth's."
+    },
+    {
+     "t": "Its gas is denser than the Earth's rock.",
+     "ok": false,
+     "why": "It isn't: Jupiter's average density is only about a quarter of the Earth's. Its mass is still over 300 times greater."
+    }
+   ],
+   "feedback": "g at a surface depends on the planet's mass and its radius. Jupiter's larger radius on its own would make g smaller, but its mass is so much greater (over 300 times the Earth's) that g is still about 2.5 times the Earth's value.",
+   "key_terms": [
+    "gravitational field strength",
+    "mass",
+    "radius"
+   ],
+   "not_with": [
+    "S61-02",
+    "S61-09",
+    "S61-10"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S61-61",
    "star": "S61",
    "spec": "P8.3",
@@ -6234,6 +7016,108 @@
    "source": "original"
   },
   {
+   "id": "S62-31",
+   "star": "S62",
+   "spec": "P8.4",
+   "type": "mcq",
+   "level": 2,
+   "stem": "The Earth's gravitational force pulls on the Moon all the time. Why doesn't the Moon fall down onto the Earth?",
+   "options": [
+    {
+     "t": "Its sideways motion means the pull only changes its direction.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It is too far away for the Earth's gravity to reach it.",
+     "ok": false,
+     "why": "The pull does reach it: without that pull the Moon would fly off in a straight line."
+    },
+    {
+     "t": "The Sun's gravitational pull balances the Earth's pull.",
+     "ok": false,
+     "why": "If the forces on the Moon were balanced, it would move in a straight line. The Earth's pull keeps changing its direction."
+    },
+    {
+     "t": "Its speed creates an outward force that balances the pull.",
+     "ok": false,
+     "why": "There is no outward force. The only force is the Earth's pull, which keeps turning the Moon's path into a circle."
+    }
+   ],
+   "feedback": "The Moon is moving sideways, at right angles to the pull. The Earth's gravitational force keeps changing its direction, bending its path into an almost circular orbit, so it keeps going round instead of falling in.",
+   "key_terms": [
+    "gravitational force",
+    "orbit",
+    "moon"
+   ],
+   "not_with": [
+    "S62-08",
+    "S62-10"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S62-32",
+   "star": "S62",
+   "spec": "P8.4",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. Triton is a moon of Neptune. A student explains Triton's orbit.",
+   "lines": [
+    "Triton orbits Neptune, and Neptune orbits the Sun.",
+    "The Sun's gravitational pull keeps Triton in its orbit.",
+    "The Sun's gravitational pull keeps Neptune in its orbit.",
+    "Both of these orbits are almost circular."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Neptune's gravitational pull keeps Triton in its orbit.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Neptune's gravitational field strength keeps Triton in its orbit.",
+      "ok": false,
+      "why": "Field strength is the force on each kilogram, not the force itself. Name the force: Neptune's gravitational pull."
+     },
+     {
+      "t": "Neptune's magnetic pull keeps Triton in its orbit.",
+      "ok": false,
+      "why": "Magnetism doesn't hold moons in orbit. Neptune's gravitational pull does."
+     },
+     {
+      "t": "The Sun's gravitational field strength keeps Triton in its orbit.",
+      "ok": false,
+      "why": "Two slips: a moon is held in orbit by its planet, and field strength is not a force. Neptune's gravitational pull keeps Triton in orbit."
+     }
+    ]
+   },
+   "feedback": "Moons orbit planets: Neptune's gravitational pull on Triton keeps it in its orbit. The Sun's pull keeps Neptune (with Triton) going round the Sun.",
+   "key_terms": [
+    "gravitational force",
+    "moon",
+    "orbit"
+   ],
+   "not_with": [
+    "S62-01",
+    "S62-03",
+    "S62-06",
+    "S62-26"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S62-61",
    "star": "S62",
    "spec": "P8.4",
@@ -7347,6 +8231,1962 @@
     "S62-03",
     "S62-17"
    ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S62-29",
+   "star": "S62",
+   "spec": "P8.5",
+   "type": "twotier",
+   "level": 2,
+   "stem": "The graph shows how the distances of two objects, A and B, from the Sun change over 80 years.",
+   "tier1": {
+    "q": "Which of them is a comet?",
+    "options": [
+     {
+      "t": "B only",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "A only",
+      "ok": false,
+      "why": "A's distance from the Sun hardly changes, so its orbit is almost circular: that is a planet's orbit."
+     },
+     {
+      "t": "Neither of them",
+      "ok": false,
+      "why": "B comes close to the Sun and then goes far away, again and again: that is a comet on a very elliptical orbit."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Its distance from the Sun changes a lot during each orbit.",
+      "ok": true,
+      "why": "",
+      "sup": "B only"
+     },
+     {
+      "t": "A comet's orbit is almost circular, so its distance hardly changes.",
+      "ok": false,
+      "why": "Planets have almost circular orbits. A comet's orbit is very elliptical, so its distance changes a lot.",
+      "sup": "A only"
+     },
+     {
+      "t": "Comets always stay further from the Sun than planets do.",
+      "ok": false,
+      "why": "Comets come very close to the Sun, then travel far out. B dips close to the Sun once in each orbit.",
+      "sup": "A only"
+     },
+     {
+      "t": "Both lines repeat, and only planets have orbits that repeat.",
+      "ok": false,
+      "why": "Comets orbit the Sun too, so their motion repeats: each low point on line B is one closest approach.",
+      "sup": "Neither of them"
+     }
+    ]
+   },
+   "feedback": "A comet's very elliptical orbit takes it close to the Sun and then far away, so its distance changes a lot (B). A planet's almost circular orbit keeps its distance nearly the same (A).",
+   "key_terms": [
+    "comet",
+    "planet",
+    "orbit",
+    "elliptical"
+   ],
+   "not_with": [
+    "S62-15"
+   ],
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in years",
+    "ylabel": "distance from the Sun in billion km",
+    "xmax": 80,
+    "ymax": 3,
+    "xstep": 10,
+    "ystep": 0.5,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        "{yA}"
+       ],
+       [
+        80,
+        "{yA}"
+       ]
+      ],
+      "label": "A"
+     },
+     {
+      "pts": [
+       [
+        0,
+        "{y0}"
+       ],
+       [
+        1,
+        "{y1}"
+       ],
+       [
+        2,
+        "{y2}"
+       ],
+       [
+        3,
+        "{y3}"
+       ],
+       [
+        4,
+        "{y4}"
+       ],
+       [
+        5,
+        "{y5}"
+       ],
+       [
+        6,
+        "{y6}"
+       ],
+       [
+        7,
+        "{y7}"
+       ],
+       [
+        8,
+        "{y8}"
+       ],
+       [
+        9,
+        "{y9}"
+       ],
+       [
+        10,
+        "{y10}"
+       ],
+       [
+        11,
+        "{y11}"
+       ],
+       [
+        12,
+        "{y12}"
+       ],
+       [
+        13,
+        "{y13}"
+       ],
+       [
+        14,
+        "{y14}"
+       ],
+       [
+        15,
+        "{y15}"
+       ],
+       [
+        16,
+        "{y16}"
+       ],
+       [
+        17,
+        "{y17}"
+       ],
+       [
+        18,
+        "{y18}"
+       ],
+       [
+        19,
+        "{y19}"
+       ],
+       [
+        20,
+        "{y20}"
+       ],
+       [
+        21,
+        "{y21}"
+       ],
+       [
+        22,
+        "{y22}"
+       ],
+       [
+        23,
+        "{y23}"
+       ],
+       [
+        24,
+        "{y24}"
+       ],
+       [
+        25,
+        "{y25}"
+       ],
+       [
+        26,
+        "{y26}"
+       ],
+       [
+        27,
+        "{y27}"
+       ],
+       [
+        28,
+        "{y28}"
+       ],
+       [
+        29,
+        "{y29}"
+       ],
+       [
+        30,
+        "{y30}"
+       ],
+       [
+        31,
+        "{y31}"
+       ],
+       [
+        32,
+        "{y32}"
+       ],
+       [
+        33,
+        "{y33}"
+       ],
+       [
+        34,
+        "{y34}"
+       ],
+       [
+        35,
+        "{y35}"
+       ],
+       [
+        36,
+        "{y36}"
+       ],
+       [
+        37,
+        "{y37}"
+       ],
+       [
+        38,
+        "{y38}"
+       ],
+       [
+        39,
+        "{y39}"
+       ],
+       [
+        40,
+        "{y40}"
+       ],
+       [
+        41,
+        "{y41}"
+       ],
+       [
+        42,
+        "{y42}"
+       ],
+       [
+        43,
+        "{y43}"
+       ],
+       [
+        44,
+        "{y44}"
+       ],
+       [
+        45,
+        "{y45}"
+       ],
+       [
+        46,
+        "{y46}"
+       ],
+       [
+        47,
+        "{y47}"
+       ],
+       [
+        48,
+        "{y48}"
+       ],
+       [
+        49,
+        "{y49}"
+       ],
+       [
+        50,
+        "{y50}"
+       ],
+       [
+        51,
+        "{y51}"
+       ],
+       [
+        52,
+        "{y52}"
+       ],
+       [
+        53,
+        "{y53}"
+       ],
+       [
+        54,
+        "{y54}"
+       ],
+       [
+        55,
+        "{y55}"
+       ],
+       [
+        56,
+        "{y56}"
+       ],
+       [
+        57,
+        "{y57}"
+       ],
+       [
+        58,
+        "{y58}"
+       ],
+       [
+        59,
+        "{y59}"
+       ],
+       [
+        60,
+        "{y60}"
+       ],
+       [
+        61,
+        "{y61}"
+       ],
+       [
+        62,
+        "{y62}"
+       ],
+       [
+        63,
+        "{y63}"
+       ],
+       [
+        64,
+        "{y64}"
+       ],
+       [
+        65,
+        "{y65}"
+       ],
+       [
+        66,
+        "{y66}"
+       ],
+       [
+        67,
+        "{y67}"
+       ],
+       [
+        68,
+        "{y68}"
+       ],
+       [
+        69,
+        "{y69}"
+       ],
+       [
+        70,
+        "{y70}"
+       ],
+       [
+        71,
+        "{y71}"
+       ],
+       [
+        72,
+        "{y72}"
+       ],
+       [
+        73,
+        "{y73}"
+       ],
+       [
+        74,
+        "{y74}"
+       ],
+       [
+        75,
+        "{y75}"
+       ],
+       [
+        76,
+        "{y76}"
+       ],
+       [
+        77,
+        "{y77}"
+       ],
+       [
+        78,
+        "{y78}"
+       ],
+       [
+        79,
+        "{y79}"
+       ],
+       [
+        80,
+        "{y80}"
+       ]
+      ],
+      "label": "B"
+     }
+    ]
+   },
+   "variants": [
+    {
+     "yA": 2.85,
+     "y0": 1.63,
+     "y1": 1.46,
+     "y2": 1.244,
+     "y3": 0.969,
+     "y4": 0.609,
+     "y5": 0.22,
+     "y6": 0.609,
+     "y7": 0.969,
+     "y8": 1.244,
+     "y9": 1.46,
+     "y10": 1.63,
+     "y11": 1.762,
+     "y12": 1.861,
+     "y13": 1.93,
+     "y14": 1.971,
+     "y15": 1.984,
+     "y16": 1.971,
+     "y17": 1.93,
+     "y18": 1.861,
+     "y19": 1.762,
+     "y20": 1.63,
+     "y21": 1.46,
+     "y22": 1.244,
+     "y23": 0.969,
+     "y24": 0.609,
+     "y25": 0.22,
+     "y26": 0.609,
+     "y27": 0.969,
+     "y28": 1.244,
+     "y29": 1.46,
+     "y30": 1.63,
+     "y31": 1.762,
+     "y32": 1.861,
+     "y33": 1.93,
+     "y34": 1.971,
+     "y35": 1.984,
+     "y36": 1.971,
+     "y37": 1.93,
+     "y38": 1.861,
+     "y39": 1.762,
+     "y40": 1.63,
+     "y41": 1.46,
+     "y42": 1.244,
+     "y43": 0.969,
+     "y44": 0.609,
+     "y45": 0.22,
+     "y46": 0.609,
+     "y47": 0.969,
+     "y48": 1.244,
+     "y49": 1.46,
+     "y50": 1.63,
+     "y51": 1.762,
+     "y52": 1.861,
+     "y53": 1.93,
+     "y54": 1.971,
+     "y55": 1.984,
+     "y56": 1.971,
+     "y57": 1.93,
+     "y58": 1.861,
+     "y59": 1.762,
+     "y60": 1.63,
+     "y61": 1.46,
+     "y62": 1.244,
+     "y63": 0.969,
+     "y64": 0.609,
+     "y65": 0.22,
+     "y66": 0.609,
+     "y67": 0.969,
+     "y68": 1.244,
+     "y69": 1.46,
+     "y70": 1.63,
+     "y71": 1.762,
+     "y72": 1.861,
+     "y73": 1.93,
+     "y74": 1.971,
+     "y75": 1.984,
+     "y76": 1.971,
+     "y77": 1.93,
+     "y78": 1.861,
+     "y79": 1.762,
+     "y80": 1.63
+    },
+    {
+     "yA": 2.75,
+     "y0": 2.239,
+     "y1": 2.178,
+     "y2": 2.095,
+     "y3": 1.988,
+     "y4": 1.855,
+     "y5": 1.694,
+     "y6": 1.498,
+     "y7": 1.262,
+     "y8": 0.972,
+     "y9": 0.608,
+     "y10": 0.256,
+     "y11": 0.608,
+     "y12": 0.972,
+     "y13": 1.262,
+     "y14": 1.498,
+     "y15": 1.694,
+     "y16": 1.855,
+     "y17": 1.988,
+     "y18": 2.095,
+     "y19": 2.178,
+     "y20": 2.239,
+     "y21": 2.28,
+     "y22": 2.3,
+     "y23": 2.3,
+     "y24": 2.28,
+     "y25": 2.239,
+     "y26": 2.178,
+     "y27": 2.095,
+     "y28": 1.988,
+     "y29": 1.855,
+     "y30": 1.694,
+     "y31": 1.498,
+     "y32": 1.262,
+     "y33": 0.972,
+     "y34": 0.608,
+     "y35": 0.256,
+     "y36": 0.608,
+     "y37": 0.972,
+     "y38": 1.262,
+     "y39": 1.498,
+     "y40": 1.694,
+     "y41": 1.855,
+     "y42": 1.988,
+     "y43": 2.095,
+     "y44": 2.178,
+     "y45": 2.239,
+     "y46": 2.28,
+     "y47": 2.3,
+     "y48": 2.3,
+     "y49": 2.28,
+     "y50": 2.239,
+     "y51": 2.178,
+     "y52": 2.095,
+     "y53": 1.988,
+     "y54": 1.855,
+     "y55": 1.694,
+     "y56": 1.498,
+     "y57": 1.262,
+     "y58": 0.972,
+     "y59": 0.608,
+     "y60": 0.256,
+     "y61": 0.608,
+     "y62": 0.972,
+     "y63": 1.262,
+     "y64": 1.498,
+     "y65": 1.694,
+     "y66": 1.855,
+     "y67": 1.988,
+     "y68": 2.095,
+     "y69": 2.178,
+     "y70": 2.239,
+     "y71": 2.28,
+     "y72": 2.3,
+     "y73": 2.3,
+     "y74": 2.28,
+     "y75": 2.239,
+     "y76": 2.178,
+     "y77": 2.095,
+     "y78": 1.988,
+     "y79": 1.855,
+     "y80": 1.694
+    }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S62-30",
+   "star": "S62",
+   "spec": "P8.5",
+   "type": "numeric",
+   "level": 2,
+   "stem": "The graph shows how the speed of a comet changes over 40 years. At what time on the graph is the comet at its closest point to the Sun for the first time?",
+   "unit": {
+    "show": "years"
+   },
+   "variants": [
+    {
+     "P": 15,
+     "half": 13.5,
+     "answer": 6,
+     "s0": 6.47,
+     "s1": 6.63,
+     "s2": 6.82,
+     "s3": 7.02,
+     "s4": 7.26,
+     "s5": 7.52,
+     "s6": 7.81,
+     "s7": 8.13,
+     "s8": 8.49,
+     "s9": 8.88,
+     "s10": 9.31,
+     "s11": 9.78,
+     "s12": 10.31,
+     "s13": 10.89,
+     "s14": 11.55,
+     "s15": 12.28,
+     "s16": 13.12,
+     "s17": 14.09,
+     "s18": 15.2,
+     "s19": 16.51,
+     "s20": 18.04,
+     "s21": 19.82,
+     "s22": 21.74,
+     "s23": 23.43,
+     "s24": 24.15,
+     "s25": 23.43,
+     "s26": 21.74,
+     "s27": 19.82,
+     "s28": 18.04,
+     "s29": 16.51,
+     "s30": 15.2,
+     "s31": 14.09,
+     "s32": 13.12,
+     "s33": 12.28,
+     "s34": 11.55,
+     "s35": 10.89,
+     "s36": 10.31,
+     "s37": 9.78,
+     "s38": 9.31,
+     "s39": 8.88,
+     "s40": 8.49,
+     "s41": 8.13,
+     "s42": 7.81,
+     "s43": 7.52,
+     "s44": 7.26,
+     "s45": 7.02,
+     "s46": 6.82,
+     "s47": 6.63,
+     "s48": 6.47,
+     "s49": 6.34,
+     "s50": 6.23,
+     "s51": 6.15,
+     "s52": 6.09,
+     "s53": 6.05,
+     "s54": 6.04,
+     "s55": 6.05,
+     "s56": 6.09,
+     "s57": 6.15,
+     "s58": 6.23,
+     "s59": 6.34,
+     "s60": 6.47,
+     "s61": 6.63,
+     "s62": 6.82,
+     "s63": 7.02,
+     "s64": 7.26,
+     "s65": 7.52,
+     "s66": 7.81,
+     "s67": 8.13,
+     "s68": 8.49,
+     "s69": 8.88,
+     "s70": 9.31,
+     "s71": 9.78,
+     "s72": 10.31,
+     "s73": 10.89,
+     "s74": 11.55,
+     "s75": 12.28,
+     "s76": 13.12,
+     "s77": 14.09,
+     "s78": 15.2,
+     "s79": 16.51,
+     "s80": 18.04,
+     "s81": 19.82,
+     "s82": 21.74,
+     "s83": 23.43,
+     "s84": 24.15,
+     "s85": 23.43,
+     "s86": 21.74,
+     "s87": 19.82,
+     "s88": 18.04,
+     "s89": 16.51,
+     "s90": 15.2,
+     "s91": 14.09,
+     "s92": 13.12,
+     "s93": 12.28,
+     "s94": 11.55,
+     "s95": 10.89,
+     "s96": 10.31,
+     "s97": 9.78,
+     "s98": 9.31,
+     "s99": 8.88,
+     "s100": 8.49,
+     "s101": 8.13,
+     "s102": 7.81,
+     "s103": 7.52,
+     "s104": 7.26,
+     "s105": 7.02,
+     "s106": 6.82,
+     "s107": 6.63,
+     "s108": 6.47,
+     "s109": 6.34,
+     "s110": 6.23,
+     "s111": 6.15,
+     "s112": 6.09,
+     "s113": 6.05,
+     "s114": 6.04,
+     "s115": 6.05,
+     "s116": 6.09,
+     "s117": 6.15,
+     "s118": 6.23,
+     "s119": 6.34,
+     "s120": 6.47,
+     "s121": 6.63,
+     "s122": 6.82,
+     "s123": 7.02,
+     "s124": 7.26,
+     "s125": 7.52,
+     "s126": 7.81,
+     "s127": 8.13,
+     "s128": 8.49,
+     "s129": 8.88,
+     "s130": 9.31,
+     "s131": 9.78,
+     "s132": 10.31,
+     "s133": 10.89,
+     "s134": 11.55,
+     "s135": 12.28,
+     "s136": 13.12,
+     "s137": 14.09,
+     "s138": 15.2,
+     "s139": 16.51,
+     "s140": 18.04,
+     "s141": 19.82,
+     "s142": 21.74,
+     "s143": 23.43,
+     "s144": 24.15,
+     "s145": 23.43,
+     "s146": 21.74,
+     "s147": 19.82,
+     "s148": 18.04,
+     "s149": 16.51,
+     "s150": 15.2,
+     "s151": 14.09,
+     "s152": 13.12,
+     "s153": 12.28,
+     "s154": 11.55,
+     "s155": 10.89,
+     "s156": 10.31,
+     "s157": 9.78,
+     "s158": 9.31,
+     "s159": 8.88,
+     "s160": 8.49
+    },
+    {
+     "P": 12,
+     "half": 10.0,
+     "answer": 4,
+     "s0": 7.82,
+     "s1": 8.18,
+     "s2": 8.58,
+     "s3": 9.04,
+     "s4": 9.56,
+     "s5": 10.15,
+     "s6": 10.81,
+     "s7": 11.57,
+     "s8": 12.44,
+     "s9": 13.45,
+     "s10": 14.64,
+     "s11": 16.06,
+     "s12": 17.78,
+     "s13": 19.89,
+     "s14": 22.37,
+     "s15": 24.84,
+     "s16": 26.02,
+     "s17": 24.84,
+     "s18": 22.37,
+     "s19": 19.89,
+     "s20": 17.78,
+     "s21": 16.06,
+     "s22": 14.64,
+     "s23": 13.45,
+     "s24": 12.44,
+     "s25": 11.57,
+     "s26": 10.81,
+     "s27": 10.15,
+     "s28": 9.56,
+     "s29": 9.04,
+     "s30": 8.58,
+     "s31": 8.18,
+     "s32": 7.82,
+     "s33": 7.51,
+     "s34": 7.24,
+     "s35": 7.01,
+     "s36": 6.83,
+     "s37": 6.69,
+     "s38": 6.59,
+     "s39": 6.52,
+     "s40": 6.5,
+     "s41": 6.52,
+     "s42": 6.59,
+     "s43": 6.69,
+     "s44": 6.83,
+     "s45": 7.01,
+     "s46": 7.24,
+     "s47": 7.51,
+     "s48": 7.82,
+     "s49": 8.18,
+     "s50": 8.58,
+     "s51": 9.04,
+     "s52": 9.56,
+     "s53": 10.15,
+     "s54": 10.81,
+     "s55": 11.57,
+     "s56": 12.44,
+     "s57": 13.45,
+     "s58": 14.64,
+     "s59": 16.06,
+     "s60": 17.78,
+     "s61": 19.89,
+     "s62": 22.37,
+     "s63": 24.84,
+     "s64": 26.02,
+     "s65": 24.84,
+     "s66": 22.37,
+     "s67": 19.89,
+     "s68": 17.78,
+     "s69": 16.06,
+     "s70": 14.64,
+     "s71": 13.45,
+     "s72": 12.44,
+     "s73": 11.57,
+     "s74": 10.81,
+     "s75": 10.15,
+     "s76": 9.56,
+     "s77": 9.04,
+     "s78": 8.58,
+     "s79": 8.18,
+     "s80": 7.82,
+     "s81": 7.51,
+     "s82": 7.24,
+     "s83": 7.01,
+     "s84": 6.83,
+     "s85": 6.69,
+     "s86": 6.59,
+     "s87": 6.52,
+     "s88": 6.5,
+     "s89": 6.52,
+     "s90": 6.59,
+     "s91": 6.69,
+     "s92": 6.83,
+     "s93": 7.01,
+     "s94": 7.24,
+     "s95": 7.51,
+     "s96": 7.82,
+     "s97": 8.18,
+     "s98": 8.58,
+     "s99": 9.04,
+     "s100": 9.56,
+     "s101": 10.15,
+     "s102": 10.81,
+     "s103": 11.57,
+     "s104": 12.44,
+     "s105": 13.45,
+     "s106": 14.64,
+     "s107": 16.06,
+     "s108": 17.78,
+     "s109": 19.89,
+     "s110": 22.37,
+     "s111": 24.84,
+     "s112": 26.02,
+     "s113": 24.84,
+     "s114": 22.37,
+     "s115": 19.89,
+     "s116": 17.78,
+     "s117": 16.06,
+     "s118": 14.64,
+     "s119": 13.45,
+     "s120": 12.44,
+     "s121": 11.57,
+     "s122": 10.81,
+     "s123": 10.15,
+     "s124": 9.56,
+     "s125": 9.04,
+     "s126": 8.58,
+     "s127": 8.18,
+     "s128": 7.82,
+     "s129": 7.51,
+     "s130": 7.24,
+     "s131": 7.01,
+     "s132": 6.83,
+     "s133": 6.69,
+     "s134": 6.59,
+     "s135": 6.52,
+     "s136": 6.5,
+     "s137": 6.52,
+     "s138": 6.59,
+     "s139": 6.69,
+     "s140": 6.83,
+     "s141": 7.01,
+     "s142": 7.24,
+     "s143": 7.51,
+     "s144": 7.82,
+     "s145": 8.18,
+     "s146": 8.58,
+     "s147": 9.04,
+     "s148": 9.56,
+     "s149": 10.15,
+     "s150": 10.81,
+     "s151": 11.57,
+     "s152": 12.44,
+     "s153": 13.45,
+     "s154": 14.64,
+     "s155": 16.06,
+     "s156": 17.78,
+     "s157": 19.89,
+     "s158": 22.37,
+     "s159": 24.84,
+     "s160": 26.02
+    },
+    {
+     "P": 18,
+     "half": 17.0,
+     "answer": 8,
+     "s0": 5.81,
+     "s1": 5.88,
+     "s2": 5.97,
+     "s3": 6.07,
+     "s4": 6.19,
+     "s5": 6.32,
+     "s6": 6.48,
+     "s7": 6.64,
+     "s8": 6.83,
+     "s9": 7.03,
+     "s10": 7.26,
+     "s11": 7.5,
+     "s12": 7.76,
+     "s13": 8.04,
+     "s14": 8.35,
+     "s15": 8.69,
+     "s16": 9.05,
+     "s17": 9.44,
+     "s18": 9.88,
+     "s19": 10.35,
+     "s20": 10.87,
+     "s21": 11.44,
+     "s22": 12.07,
+     "s23": 12.79,
+     "s24": 13.59,
+     "s25": 14.5,
+     "s26": 15.54,
+     "s27": 16.72,
+     "s28": 18.07,
+     "s29": 19.55,
+     "s30": 21.04,
+     "s31": 22.24,
+     "s32": 22.73,
+     "s33": 22.24,
+     "s34": 21.04,
+     "s35": 19.55,
+     "s36": 18.07,
+     "s37": 16.72,
+     "s38": 15.54,
+     "s39": 14.5,
+     "s40": 13.59,
+     "s41": 12.79,
+     "s42": 12.07,
+     "s43": 11.44,
+     "s44": 10.87,
+     "s45": 10.35,
+     "s46": 9.88,
+     "s47": 9.44,
+     "s48": 9.05,
+     "s49": 8.69,
+     "s50": 8.35,
+     "s51": 8.04,
+     "s52": 7.76,
+     "s53": 7.5,
+     "s54": 7.26,
+     "s55": 7.03,
+     "s56": 6.83,
+     "s57": 6.64,
+     "s58": 6.48,
+     "s59": 6.32,
+     "s60": 6.19,
+     "s61": 6.07,
+     "s62": 5.97,
+     "s63": 5.88,
+     "s64": 5.81,
+     "s65": 5.75,
+     "s66": 5.71,
+     "s67": 5.69,
+     "s68": 5.68,
+     "s69": 5.69,
+     "s70": 5.71,
+     "s71": 5.75,
+     "s72": 5.81,
+     "s73": 5.88,
+     "s74": 5.97,
+     "s75": 6.07,
+     "s76": 6.19,
+     "s77": 6.32,
+     "s78": 6.48,
+     "s79": 6.64,
+     "s80": 6.83,
+     "s81": 7.03,
+     "s82": 7.26,
+     "s83": 7.5,
+     "s84": 7.76,
+     "s85": 8.04,
+     "s86": 8.35,
+     "s87": 8.69,
+     "s88": 9.05,
+     "s89": 9.44,
+     "s90": 9.88,
+     "s91": 10.35,
+     "s92": 10.87,
+     "s93": 11.44,
+     "s94": 12.07,
+     "s95": 12.79,
+     "s96": 13.59,
+     "s97": 14.5,
+     "s98": 15.54,
+     "s99": 16.72,
+     "s100": 18.07,
+     "s101": 19.55,
+     "s102": 21.04,
+     "s103": 22.24,
+     "s104": 22.73,
+     "s105": 22.24,
+     "s106": 21.04,
+     "s107": 19.55,
+     "s108": 18.07,
+     "s109": 16.72,
+     "s110": 15.54,
+     "s111": 14.5,
+     "s112": 13.59,
+     "s113": 12.79,
+     "s114": 12.07,
+     "s115": 11.44,
+     "s116": 10.87,
+     "s117": 10.35,
+     "s118": 9.88,
+     "s119": 9.44,
+     "s120": 9.05,
+     "s121": 8.69,
+     "s122": 8.35,
+     "s123": 8.04,
+     "s124": 7.76,
+     "s125": 7.5,
+     "s126": 7.26,
+     "s127": 7.03,
+     "s128": 6.83,
+     "s129": 6.64,
+     "s130": 6.48,
+     "s131": 6.32,
+     "s132": 6.19,
+     "s133": 6.07,
+     "s134": 5.97,
+     "s135": 5.88,
+     "s136": 5.81,
+     "s137": 5.75,
+     "s138": 5.71,
+     "s139": 5.69,
+     "s140": 5.68,
+     "s141": 5.69,
+     "s142": 5.71,
+     "s143": 5.75,
+     "s144": 5.81,
+     "s145": 5.88,
+     "s146": 5.97,
+     "s147": 6.07,
+     "s148": 6.19,
+     "s149": 6.32,
+     "s150": 6.48,
+     "s151": 6.64,
+     "s152": 6.83,
+     "s153": 7.03,
+     "s154": 7.26,
+     "s155": 7.5,
+     "s156": 7.76,
+     "s157": 8.04,
+     "s158": 8.35,
+     "s159": 8.69,
+     "s160": 9.05
+    },
+    {
+     "P": 14,
+     "half": 17.0,
+     "answer": 10,
+     "s0": 8.27,
+     "s1": 7.93,
+     "s2": 7.62,
+     "s3": 7.34,
+     "s4": 7.09,
+     "s5": 6.88,
+     "s6": 6.69,
+     "s7": 6.53,
+     "s8": 6.41,
+     "s9": 6.31,
+     "s10": 6.24,
+     "s11": 6.19,
+     "s12": 6.18,
+     "s13": 6.19,
+     "s14": 6.24,
+     "s15": 6.31,
+     "s16": 6.41,
+     "s17": 6.53,
+     "s18": 6.69,
+     "s19": 6.88,
+     "s20": 7.09,
+     "s21": 7.34,
+     "s22": 7.62,
+     "s23": 7.93,
+     "s24": 8.27,
+     "s25": 8.66,
+     "s26": 9.08,
+     "s27": 9.56,
+     "s28": 10.08,
+     "s29": 10.67,
+     "s30": 11.33,
+     "s31": 12.07,
+     "s32": 12.92,
+     "s33": 13.9,
+     "s34": 15.05,
+     "s35": 16.39,
+     "s36": 17.99,
+     "s37": 19.87,
+     "s38": 21.96,
+     "s39": 23.87,
+     "s40": 24.71,
+     "s41": 23.87,
+     "s42": 21.96,
+     "s43": 19.87,
+     "s44": 17.99,
+     "s45": 16.39,
+     "s46": 15.05,
+     "s47": 13.9,
+     "s48": 12.92,
+     "s49": 12.07,
+     "s50": 11.33,
+     "s51": 10.67,
+     "s52": 10.08,
+     "s53": 9.56,
+     "s54": 9.08,
+     "s55": 8.66,
+     "s56": 8.27,
+     "s57": 7.93,
+     "s58": 7.62,
+     "s59": 7.34,
+     "s60": 7.09,
+     "s61": 6.88,
+     "s62": 6.69,
+     "s63": 6.53,
+     "s64": 6.41,
+     "s65": 6.31,
+     "s66": 6.24,
+     "s67": 6.19,
+     "s68": 6.18,
+     "s69": 6.19,
+     "s70": 6.24,
+     "s71": 6.31,
+     "s72": 6.41,
+     "s73": 6.53,
+     "s74": 6.69,
+     "s75": 6.88,
+     "s76": 7.09,
+     "s77": 7.34,
+     "s78": 7.62,
+     "s79": 7.93,
+     "s80": 8.27,
+     "s81": 8.66,
+     "s82": 9.08,
+     "s83": 9.56,
+     "s84": 10.08,
+     "s85": 10.67,
+     "s86": 11.33,
+     "s87": 12.07,
+     "s88": 12.92,
+     "s89": 13.9,
+     "s90": 15.05,
+     "s91": 16.39,
+     "s92": 17.99,
+     "s93": 19.87,
+     "s94": 21.96,
+     "s95": 23.87,
+     "s96": 24.71,
+     "s97": 23.87,
+     "s98": 21.96,
+     "s99": 19.87,
+     "s100": 17.99,
+     "s101": 16.39,
+     "s102": 15.05,
+     "s103": 13.9,
+     "s104": 12.92,
+     "s105": 12.07,
+     "s106": 11.33,
+     "s107": 10.67,
+     "s108": 10.08,
+     "s109": 9.56,
+     "s110": 9.08,
+     "s111": 8.66,
+     "s112": 8.27,
+     "s113": 7.93,
+     "s114": 7.62,
+     "s115": 7.34,
+     "s116": 7.09,
+     "s117": 6.88,
+     "s118": 6.69,
+     "s119": 6.53,
+     "s120": 6.41,
+     "s121": 6.31,
+     "s122": 6.24,
+     "s123": 6.19,
+     "s124": 6.18,
+     "s125": 6.19,
+     "s126": 6.24,
+     "s127": 6.31,
+     "s128": 6.41,
+     "s129": 6.53,
+     "s130": 6.69,
+     "s131": 6.88,
+     "s132": 7.09,
+     "s133": 7.34,
+     "s134": 7.62,
+     "s135": 7.93,
+     "s136": 8.27,
+     "s137": 8.66,
+     "s138": 9.08,
+     "s139": 9.56,
+     "s140": 10.08,
+     "s141": 10.67,
+     "s142": 11.33,
+     "s143": 12.07,
+     "s144": 12.92,
+     "s145": 13.9,
+     "s146": 15.05,
+     "s147": 16.39,
+     "s148": 17.99,
+     "s149": 19.87,
+     "s150": 21.96,
+     "s151": 23.87,
+     "s152": 24.71,
+     "s153": 23.87,
+     "s154": 21.96,
+     "s155": 19.87,
+     "s156": 17.99,
+     "s157": 16.39,
+     "s158": 15.05,
+     "s159": 13.9,
+     "s160": 12.92
+    }
+   ],
+   "feedback": "A comet moves fastest when it is closest to the Sun, so its closest points are the peaks of the graph. The first peak is at {answer} years. It is furthest from the Sun at the lowest points, where it moves slowest.",
+   "key_terms": [
+    "comet",
+    "speed",
+    "orbit"
+   ],
+   "tests": {
+    "wrong_from": [
+     "P",
+     "half",
+     "0"
+    ]
+   },
+   "not_with": [
+    "S62-13",
+    "S62-14"
+   ],
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in years",
+    "ylabel": "speed in km/s",
+    "xmax": 40,
+    "ymax": 30,
+    "xstep": 5,
+    "ystep": 5,
+    "lines": [
+     {
+      "pts": [
+       [
+        0.0,
+        "{s0}"
+       ],
+       [
+        0.25,
+        "{s1}"
+       ],
+       [
+        0.5,
+        "{s2}"
+       ],
+       [
+        0.75,
+        "{s3}"
+       ],
+       [
+        1.0,
+        "{s4}"
+       ],
+       [
+        1.25,
+        "{s5}"
+       ],
+       [
+        1.5,
+        "{s6}"
+       ],
+       [
+        1.75,
+        "{s7}"
+       ],
+       [
+        2.0,
+        "{s8}"
+       ],
+       [
+        2.25,
+        "{s9}"
+       ],
+       [
+        2.5,
+        "{s10}"
+       ],
+       [
+        2.75,
+        "{s11}"
+       ],
+       [
+        3.0,
+        "{s12}"
+       ],
+       [
+        3.25,
+        "{s13}"
+       ],
+       [
+        3.5,
+        "{s14}"
+       ],
+       [
+        3.75,
+        "{s15}"
+       ],
+       [
+        4.0,
+        "{s16}"
+       ],
+       [
+        4.25,
+        "{s17}"
+       ],
+       [
+        4.5,
+        "{s18}"
+       ],
+       [
+        4.75,
+        "{s19}"
+       ],
+       [
+        5.0,
+        "{s20}"
+       ],
+       [
+        5.25,
+        "{s21}"
+       ],
+       [
+        5.5,
+        "{s22}"
+       ],
+       [
+        5.75,
+        "{s23}"
+       ],
+       [
+        6.0,
+        "{s24}"
+       ],
+       [
+        6.25,
+        "{s25}"
+       ],
+       [
+        6.5,
+        "{s26}"
+       ],
+       [
+        6.75,
+        "{s27}"
+       ],
+       [
+        7.0,
+        "{s28}"
+       ],
+       [
+        7.25,
+        "{s29}"
+       ],
+       [
+        7.5,
+        "{s30}"
+       ],
+       [
+        7.75,
+        "{s31}"
+       ],
+       [
+        8.0,
+        "{s32}"
+       ],
+       [
+        8.25,
+        "{s33}"
+       ],
+       [
+        8.5,
+        "{s34}"
+       ],
+       [
+        8.75,
+        "{s35}"
+       ],
+       [
+        9.0,
+        "{s36}"
+       ],
+       [
+        9.25,
+        "{s37}"
+       ],
+       [
+        9.5,
+        "{s38}"
+       ],
+       [
+        9.75,
+        "{s39}"
+       ],
+       [
+        10.0,
+        "{s40}"
+       ],
+       [
+        10.25,
+        "{s41}"
+       ],
+       [
+        10.5,
+        "{s42}"
+       ],
+       [
+        10.75,
+        "{s43}"
+       ],
+       [
+        11.0,
+        "{s44}"
+       ],
+       [
+        11.25,
+        "{s45}"
+       ],
+       [
+        11.5,
+        "{s46}"
+       ],
+       [
+        11.75,
+        "{s47}"
+       ],
+       [
+        12.0,
+        "{s48}"
+       ],
+       [
+        12.25,
+        "{s49}"
+       ],
+       [
+        12.5,
+        "{s50}"
+       ],
+       [
+        12.75,
+        "{s51}"
+       ],
+       [
+        13.0,
+        "{s52}"
+       ],
+       [
+        13.25,
+        "{s53}"
+       ],
+       [
+        13.5,
+        "{s54}"
+       ],
+       [
+        13.75,
+        "{s55}"
+       ],
+       [
+        14.0,
+        "{s56}"
+       ],
+       [
+        14.25,
+        "{s57}"
+       ],
+       [
+        14.5,
+        "{s58}"
+       ],
+       [
+        14.75,
+        "{s59}"
+       ],
+       [
+        15.0,
+        "{s60}"
+       ],
+       [
+        15.25,
+        "{s61}"
+       ],
+       [
+        15.5,
+        "{s62}"
+       ],
+       [
+        15.75,
+        "{s63}"
+       ],
+       [
+        16.0,
+        "{s64}"
+       ],
+       [
+        16.25,
+        "{s65}"
+       ],
+       [
+        16.5,
+        "{s66}"
+       ],
+       [
+        16.75,
+        "{s67}"
+       ],
+       [
+        17.0,
+        "{s68}"
+       ],
+       [
+        17.25,
+        "{s69}"
+       ],
+       [
+        17.5,
+        "{s70}"
+       ],
+       [
+        17.75,
+        "{s71}"
+       ],
+       [
+        18.0,
+        "{s72}"
+       ],
+       [
+        18.25,
+        "{s73}"
+       ],
+       [
+        18.5,
+        "{s74}"
+       ],
+       [
+        18.75,
+        "{s75}"
+       ],
+       [
+        19.0,
+        "{s76}"
+       ],
+       [
+        19.25,
+        "{s77}"
+       ],
+       [
+        19.5,
+        "{s78}"
+       ],
+       [
+        19.75,
+        "{s79}"
+       ],
+       [
+        20.0,
+        "{s80}"
+       ],
+       [
+        20.25,
+        "{s81}"
+       ],
+       [
+        20.5,
+        "{s82}"
+       ],
+       [
+        20.75,
+        "{s83}"
+       ],
+       [
+        21.0,
+        "{s84}"
+       ],
+       [
+        21.25,
+        "{s85}"
+       ],
+       [
+        21.5,
+        "{s86}"
+       ],
+       [
+        21.75,
+        "{s87}"
+       ],
+       [
+        22.0,
+        "{s88}"
+       ],
+       [
+        22.25,
+        "{s89}"
+       ],
+       [
+        22.5,
+        "{s90}"
+       ],
+       [
+        22.75,
+        "{s91}"
+       ],
+       [
+        23.0,
+        "{s92}"
+       ],
+       [
+        23.25,
+        "{s93}"
+       ],
+       [
+        23.5,
+        "{s94}"
+       ],
+       [
+        23.75,
+        "{s95}"
+       ],
+       [
+        24.0,
+        "{s96}"
+       ],
+       [
+        24.25,
+        "{s97}"
+       ],
+       [
+        24.5,
+        "{s98}"
+       ],
+       [
+        24.75,
+        "{s99}"
+       ],
+       [
+        25.0,
+        "{s100}"
+       ],
+       [
+        25.25,
+        "{s101}"
+       ],
+       [
+        25.5,
+        "{s102}"
+       ],
+       [
+        25.75,
+        "{s103}"
+       ],
+       [
+        26.0,
+        "{s104}"
+       ],
+       [
+        26.25,
+        "{s105}"
+       ],
+       [
+        26.5,
+        "{s106}"
+       ],
+       [
+        26.75,
+        "{s107}"
+       ],
+       [
+        27.0,
+        "{s108}"
+       ],
+       [
+        27.25,
+        "{s109}"
+       ],
+       [
+        27.5,
+        "{s110}"
+       ],
+       [
+        27.75,
+        "{s111}"
+       ],
+       [
+        28.0,
+        "{s112}"
+       ],
+       [
+        28.25,
+        "{s113}"
+       ],
+       [
+        28.5,
+        "{s114}"
+       ],
+       [
+        28.75,
+        "{s115}"
+       ],
+       [
+        29.0,
+        "{s116}"
+       ],
+       [
+        29.25,
+        "{s117}"
+       ],
+       [
+        29.5,
+        "{s118}"
+       ],
+       [
+        29.75,
+        "{s119}"
+       ],
+       [
+        30.0,
+        "{s120}"
+       ],
+       [
+        30.25,
+        "{s121}"
+       ],
+       [
+        30.5,
+        "{s122}"
+       ],
+       [
+        30.75,
+        "{s123}"
+       ],
+       [
+        31.0,
+        "{s124}"
+       ],
+       [
+        31.25,
+        "{s125}"
+       ],
+       [
+        31.5,
+        "{s126}"
+       ],
+       [
+        31.75,
+        "{s127}"
+       ],
+       [
+        32.0,
+        "{s128}"
+       ],
+       [
+        32.25,
+        "{s129}"
+       ],
+       [
+        32.5,
+        "{s130}"
+       ],
+       [
+        32.75,
+        "{s131}"
+       ],
+       [
+        33.0,
+        "{s132}"
+       ],
+       [
+        33.25,
+        "{s133}"
+       ],
+       [
+        33.5,
+        "{s134}"
+       ],
+       [
+        33.75,
+        "{s135}"
+       ],
+       [
+        34.0,
+        "{s136}"
+       ],
+       [
+        34.25,
+        "{s137}"
+       ],
+       [
+        34.5,
+        "{s138}"
+       ],
+       [
+        34.75,
+        "{s139}"
+       ],
+       [
+        35.0,
+        "{s140}"
+       ],
+       [
+        35.25,
+        "{s141}"
+       ],
+       [
+        35.5,
+        "{s142}"
+       ],
+       [
+        35.75,
+        "{s143}"
+       ],
+       [
+        36.0,
+        "{s144}"
+       ],
+       [
+        36.25,
+        "{s145}"
+       ],
+       [
+        36.5,
+        "{s146}"
+       ],
+       [
+        36.75,
+        "{s147}"
+       ],
+       [
+        37.0,
+        "{s148}"
+       ],
+       [
+        37.25,
+        "{s149}"
+       ],
+       [
+        37.5,
+        "{s150}"
+       ],
+       [
+        37.75,
+        "{s151}"
+       ],
+       [
+        38.0,
+        "{s152}"
+       ],
+       [
+        38.25,
+        "{s153}"
+       ],
+       [
+        38.5,
+        "{s154}"
+       ],
+       [
+        38.75,
+        "{s155}"
+       ],
+       [
+        39.0,
+        "{s156}"
+       ],
+       [
+        39.25,
+        "{s157}"
+       ],
+       [
+        39.5,
+        "{s158}"
+       ],
+       [
+        39.75,
+        "{s159}"
+       ],
+       [
+        40.0,
+        "{s160}"
+       ]
+      ]
+     }
+    ]
+   },
+   "tol": {
+    "abs": 1
+   },
    "use": [
     "check",
     "fix"
@@ -10057,6 +12897,858 @@
    "source": "original"
   },
   {
+   "id": "S63-21",
+   "star": "S63",
+   "spec": "P8.6",
+   "type": "numeric",
+   "level": 3,
+   "stem": "The Sun orbits the centre of the Milky Way. Its orbital radius is about 26 000 light years and its time period is about 230 million years. 1 light year = 9.46 × 10¹⁵ m and 1 year = 3.15 × 10⁷ s. Calculate the Sun's orbital speed. Give your answer to 3 significant figures.",
+   "unit": {
+    "show": "m/s"
+   },
+   "variants": [
+    {
+     "R": 2.4596e+20,
+     "T": 7245000000000000.0,
+     "L": 26000,
+     "Y": 230000000.0,
+     "answer": 213300
+    }
+   ],
+   "feedback": "Change both to SI units first: r = 26 000 × 9.46 × 10¹⁵ = 2.46 × 10²⁰ m and T = 2.30 × 10⁸ × 3.15 × 10⁷ = 7.25 × 10¹⁵ s. Then v = 2πr ÷ T = 2.13 × 10⁵ m/s (about 213 km/s).",
+   "key_terms": [
+    "orbital speed",
+    "orbital radius",
+    "time period"
+   ],
+   "tests": {
+    "wrong_from": [
+     "3.141592653589793*R/T",
+     "R/T",
+     "2*3.141592653589793*R/Y",
+     "2*3.141592653589793*L/T",
+     "2*3.141592653589793*R/T/1000",
+     "2*3.141592653589793*L/Y",
+     "2*3.141592653589793*T/R"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S63-22",
+   "star": "S63",
+   "spec": "P8.6",
+   "type": "numeric",
+   "level": 3,
+   "stem": "Pluto, a dwarf planet, makes 2 orbits of the Sun in the time that Neptune makes 3. Neptune's time period is 165 years. Pluto's average orbital radius is 5.91 × 10¹² m. Take 1 year = 3.15 × 10⁷ s. Calculate Pluto's average orbital speed. Give your answer to 3 significant figures.",
+   "unit": {
+    "show": "m/s"
+   },
+   "variants": [
+    {
+     "R": 5910000000000.0,
+     "N": 165,
+     "Y": 31500000.0,
+     "answer": 4763
+    }
+   ],
+   "feedback": "Pluto is slower round, so its time period is longer: 165 × 3 ÷ 2 = 247.5 years = 247.5 × 3.15 × 10⁷ = 7.80 × 10⁹ s. Then v = 2πr ÷ T = 2π × 5.91 × 10¹² ÷ (7.80 × 10⁹) = 4760 m/s.",
+   "key_terms": [
+    "orbital speed",
+    "time period"
+   ],
+   "tests": {
+    "wrong_from": [
+     "2*3.141592653589793*R/(N*2/3*Y)",
+     "2*3.141592653589793*R/(N*Y)",
+     "2*3.141592653589793*R/(N*3*Y)",
+     "2*3.141592653589793*R/(N*2*Y)",
+     "2*3.141592653589793*R/(N*1.5)",
+     "3.141592653589793*R/(N*1.5*Y)"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S63-23",
+   "star": "S63",
+   "spec": "P8.6",
+   "type": "mcq",
+   "level": 2,
+   "stem": "{who} has an orbital radius of {rkm} km and a time period of {T} days. Which calculation gives its orbital speed in m/s?",
+   "options": [
+    {
+     "t": "2 × π × {rm} ÷ ({T} × 86 400)",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "2 × π × {rk} ÷ ({T} × 86 400)",
+     "ok": false,
+     "why": "{rk} is the radius in km. For m/s it must be in metres: {rkm} km = {rm} m."
+    },
+    {
+     "t": "2 × π × {rm} ÷ ({T} × 3600)",
+     "ok": false,
+     "why": "Multiplying by 3600 treats each day as an hour. One day is 24 × 3600 = 86 400 s."
+    },
+    {
+     "t": "2 × π × {rk} ÷ ({T} × 3600)",
+     "ok": false,
+     "why": "Two slips: the radius must be in metres ({rm} m), and one day is 86 400 s, not 3600 s."
+    }
+   ],
+   "feedback": "For v in m/s, r must be in m (km × 1000) and T in s (days × 86 400): v = 2π × {rm} ÷ ({T} × 86 400) = {vv} m/s.",
+   "key_terms": [
+    "orbital speed",
+    "orbital radius",
+    "time period"
+   ],
+   "variants": [
+    {
+     "who": "Enceladus, a moon of Saturn,",
+     "rkm": "238 000",
+     "T": 1.37,
+     "rm": "2.38 × 10⁸",
+     "rk": "2.38 × 10⁵",
+     "vv": "12 600"
+    },
+    {
+     "who": "Dione, a moon of Saturn,",
+     "rkm": "377 000",
+     "T": 2.74,
+     "rm": "3.77 × 10⁸",
+     "rk": "3.77 × 10⁵",
+     "vv": "10 000"
+    },
+    {
+     "who": "Rhea, a moon of Saturn,",
+     "rkm": "527 000",
+     "T": 4.52,
+     "rm": "5.27 × 10⁸",
+     "rk": "5.27 × 10⁵",
+     "vv": "8480"
+    },
+    {
+     "who": "Titania, a moon of Uranus,",
+     "rkm": "436 000",
+     "T": 8.71,
+     "rm": "4.36 × 10⁸",
+     "rk": "4.36 × 10⁵",
+     "vv": "3640"
+    },
+    {
+     "who": "Oberon, a moon of Uranus,",
+     "rkm": "584 000",
+     "T": 13.5,
+     "rm": "5.84 × 10⁸",
+     "rk": "5.84 × 10⁵",
+     "vv": "3150"
+    },
+    {
+     "who": "Ariel, a moon of Uranus,",
+     "rkm": "191 000",
+     "T": 2.52,
+     "rm": "1.91 × 10⁸",
+     "rk": "1.91 × 10⁵",
+     "vv": "5510"
+    }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S63-24",
+   "star": "S63",
+   "spec": "P8.6",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A spacecraft orbits {body} {h} km above its surface, at a speed of {vs} m/s. The radius of {body} is {Rs} km. Calculate the spacecraft's time period in minutes. Give your answer to 3 significant figures.",
+   "unit": {
+    "show": "minutes"
+   },
+   "variants": [
+    {
+     "body": "the Moon",
+     "Body": "The Moon",
+     "R": 1740,
+     "Rs": "1740",
+     "h": 20,
+     "vs": "1670",
+     "v": 1670.0,
+     "answer": 110.4
+    },
+    {
+     "body": "the Moon",
+     "Body": "The Moon",
+     "R": 1740,
+     "Rs": "1740",
+     "h": 50,
+     "vs": "1660",
+     "v": 1660.0,
+     "answer": 112.9
+    },
+    {
+     "body": "the Moon",
+     "Body": "The Moon",
+     "R": 1740,
+     "Rs": "1740",
+     "h": 100,
+     "vs": "1630",
+     "v": 1630.0,
+     "answer": 118.2
+    },
+    {
+     "body": "Mars",
+     "Body": "Mars",
+     "R": 3390,
+     "Rs": "3390",
+     "h": 250,
+     "vs": "3430",
+     "v": 3430.0,
+     "answer": 111.1
+    },
+    {
+     "body": "Mars",
+     "Body": "Mars",
+     "R": 3390,
+     "Rs": "3390",
+     "h": 300,
+     "vs": "3410",
+     "v": 3410.0,
+     "answer": 113.3
+    }
+   ],
+   "feedback": "The orbital radius is measured from the centre: r = {Rs} km + {h} km, then × 1000 for metres. T = 2πr ÷ v gives seconds; divide by 60 for minutes.",
+   "key_terms": [
+    "time period",
+    "orbital radius",
+    "orbital speed"
+   ],
+   "tests": {
+    "wrong_from": [
+     "2*3.141592653589793*h*1000/v/60",
+     "2*3.141592653589793*R*1000/v/60",
+     "2*3.141592653589793*(R+h)*1000/v",
+     "2*3.141592653589793*(R+h)/v/60",
+     "2*3.141592653589793*(R-h)*1000/v/60",
+     "3.141592653589793*(R+h)*1000/v/60",
+     "2*3.141592653589793*(R+h)*1000/v/3600",
+     "2*3.141592653589793*(R+h)*1000*v/60"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S63-25",
+   "star": "S63",
+   "spec": "P8.6",
+   "type": "numeric",
+   "level": 2,
+   "stem": "{who} moves at an orbital speed of {vs} m/s and takes {Ts} to complete one orbit. How far does it travel in one complete orbit? Give your answer to 3 significant figures.",
+   "unit": {
+    "show": "m"
+   },
+   "variants": [
+    {
+     "who": "Iapetus, a moon of Saturn,",
+     "vs": "3260",
+     "v": 3260,
+     "Ts": "79.3 days",
+     "Tg": 79.3,
+     "T": 6851520.0,
+     "Tsec": "6 851 520",
+     "ans": "2.23 × 10¹⁰",
+     "answer": 22340000000
+    },
+    {
+     "who": "Umbriel, a moon of Uranus,",
+     "vs": "4670",
+     "v": 4670,
+     "Ts": "4.14 days",
+     "Tg": 4.14,
+     "T": 357696.0,
+     "Tsec": "357 696",
+     "ans": "1.67 × 10⁹",
+     "answer": 1670000000
+    },
+    {
+     "who": "Tethys, a moon of Saturn,",
+     "vs": "11 300",
+     "v": 11300,
+     "Ts": "1.89 days",
+     "Tg": 1.89,
+     "T": 163296.0,
+     "Tsec": "163 296",
+     "ans": "1.85 × 10⁹",
+     "answer": 1845000000
+    },
+    {
+     "who": "Miranda, a moon of Uranus,",
+     "vs": "6660",
+     "v": 6660,
+     "Ts": "1.41 days",
+     "Tg": 1.41,
+     "T": 121824.0,
+     "Tsec": "121 824",
+     "ans": "8.11 × 10⁸",
+     "answer": 811300000
+    },
+    {
+     "who": "Mimas, a moon of Saturn,",
+     "vs": "14 300",
+     "v": 14300,
+     "Ts": "22.6 hours",
+     "Tg": 22.6,
+     "T": 81360.0,
+     "Tsec": "81 360",
+     "ans": "1.16 × 10⁹",
+     "answer": 1163000000
+    },
+    {
+     "who": "Amalthea, a moon of Jupiter,",
+     "vs": "26 500",
+     "v": 26500,
+     "Ts": "12.0 hours",
+     "Tg": 12.0,
+     "T": 43200.0,
+     "Tsec": "43 200",
+     "ans": "1.14 × 10⁹",
+     "answer": 1145000000
+    }
+   ],
+   "feedback": "In one orbit it goes once round the circle in one time period. Distance = speed × time, with the time in seconds: {vs} × {Tsec} = {ans} m. That distance is 2πr.",
+   "key_terms": [
+    "orbital speed",
+    "time period",
+    "orbit"
+   ],
+   "tests": {
+    "wrong_from": [
+     "v*Tg",
+     "v*T*2*3.141592653589793",
+     "v*T/(2*3.141592653589793)",
+     "v*Tg*60",
+     "v*Tg*24",
+     "v/T"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S63-26",
+   "star": "S63",
+   "spec": "P8.6",
+   "type": "columns",
+   "level": 3,
+   "stem": "A student uses v = 2πr ÷ T to find a satellite's orbital speed in m/s. How does each mistake change the student's answer? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "T left in hours, not changed to seconds",
+     "options": [
+      {
+       "t": "1000 times too big",
+       "ok": false,
+       "why": "There are 3600 s in an hour, not 1000."
+      },
+      {
+       "t": "1000 times too small",
+       "ok": false,
+       "why": "Two slips: an hour is 3600 s, and dividing by a smaller number gives a bigger answer, not a smaller one."
+      },
+      {
+       "t": "3600 times too big",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "3600 times too small",
+       "ok": false,
+       "why": "T in hours is a number 3600 times smaller than T in seconds. Dividing by a smaller number gives a bigger answer."
+      }
+     ]
+    },
+    {
+     "q": "r left in km, not changed to metres",
+     "options": [
+      {
+       "t": "1000 times too big",
+       "ok": false,
+       "why": "r in km is a number 1000 times smaller than r in metres. r is on the top of the equation, so v comes out smaller, not bigger."
+      },
+      {
+       "t": "1000 times too small",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "3600 times too big",
+       "ok": false,
+       "why": "Two slips: km to m is × 1000 (3600 is for hours to seconds), and a smaller r gives a smaller answer."
+      },
+      {
+       "t": "3600 times too small",
+       "ok": false,
+       "why": "km to m is × 1000; 3600 is for hours to seconds."
+      }
+     ]
+    }
+   ],
+   "feedback": "With T in hours, you divide by a number 3600 times too small, so v is 3600 times too big. With r in km, the top is 1000 times too small, so v is 1000 times too small.",
+   "key_terms": [
+    "orbital speed",
+    "time period",
+    "unit conversion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S63-27",
+   "star": "S63",
+   "spec": "P8.6",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A satellite orbits the Earth with an orbital radius of {r}. The graph shows the distance it travels along its orbit. Use the graph to find its orbital speed, then calculate its time period. Give your answer to 3 significant figures.",
+   "unit": {
+    "show": "s"
+   },
+   "variants": [
+    {
+     "D": 18,
+     "v": 7500.0,
+     "vs": "7500",
+     "r": "7.09 × 10⁶",
+     "R": 7090000.0,
+     "answer": 5940
+    },
+    {
+     "D": 16.8,
+     "v": 7000.0,
+     "vs": "7000",
+     "r": "8.13 × 10⁶",
+     "R": 8130000.0,
+     "answer": 7297
+    },
+    {
+     "D": 15,
+     "v": 6250.0,
+     "vs": "6250",
+     "r": "1.02 × 10⁷",
+     "R": 10200000.0,
+     "answer": 10250
+    },
+    {
+     "D": 13.2,
+     "v": 5500.0,
+     "vs": "5500",
+     "r": "1.32 × 10⁷",
+     "R": 13200000.0,
+     "answer": 15080
+    },
+    {
+     "D": 12,
+     "v": 5000.0,
+     "vs": "5000",
+     "r": "1.59 × 10⁷",
+     "R": 15900000.0,
+     "answer": 19980
+    }
+   ],
+   "feedback": "Orbital speed = distance ÷ time from the graph: {D} thousand km in 40 minutes = {D} × 10⁶ m ÷ 2400 s = {vs} m/s. Then T = 2πr ÷ v = {answer} s.",
+   "key_terms": [
+    "time period",
+    "orbital speed",
+    "orbital radius"
+   ],
+   "tests": {
+    "wrong_from": [
+     "2*3.141592653589793*R/v/60",
+     "2*3.141592653589793*R/(v*60)",
+     "R/v",
+     "3.141592653589793*R/v",
+     "2*3.141592653589793*R/(v/60)",
+     "2*3.141592653589793*R/(v/1000)"
+    ]
+   },
+   "graph": {
+    "kind": "line",
+    "xlabel": "time in minutes",
+    "ylabel": "distance travelled in thousand km",
+    "xmax": 40,
+    "ymax": 20,
+    "xstep": 5,
+    "ystep": 2,
+    "lines": [
+     {
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        40,
+        "{D}"
+       ]
+      ]
+     }
+    ]
+   },
+   "tol": {
+    "rel": 0.01
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S63-28",
+   "star": "S63",
+   "spec": "P8.6",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. Saturn's orbital radius is 1.43 × 10¹² m and its time period is 29.5 years. Take 1 year = 365 days. A student calculates Saturn's orbital speed.",
+   "lines": [
+    "T = 29.5 × 365 × 3600",
+    "= 3.88 × 10⁷ s",
+    "v = 2 × π × 1.43 × 10¹² ÷ (3.88 × 10⁷)",
+    "= 2.32 × 10⁵ m/s"
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "T = 29.5 × 365 × 86 400",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "T = 29.5 × 365 × 24 × 60",
+      "ok": false,
+      "why": "24 × 60 = 1440 is the number of minutes in a day. One day is 24 × 3600 = 86 400 s."
+     },
+     {
+      "t": "T = 29.5 × 86 400",
+      "ok": false,
+      "why": "That treats 29.5 years as 29.5 days. Multiply by 365 to get days first."
+     },
+     {
+      "t": "T = 29.5 × 24 × 60",
+      "ok": false,
+      "why": "Two slips: multiply by 365 to get days, and one day is 24 × 3600 = 86 400 s (24 × 60 gives minutes)."
+     }
+    ]
+   },
+   "feedback": "Multiplying by 3600 treats each day as an hour. T = 29.5 × 365 × 86 400 = 9.30 × 10⁸ s, so v = 2 × π × 1.43 × 10¹² ÷ (9.30 × 10⁸) = 9660 m/s (about 9.7 km/s).",
+   "key_terms": [
+    "orbital speed",
+    "time period",
+    "unit conversion"
+   ],
+   "carried": [
+    1,
+    2,
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S63-29",
+   "star": "S63",
+   "spec": "P8.6",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A spacecraft orbits Mars 400 km above its surface, with a time period of 118 minutes (7080 s). The radius of Mars is 3390 km. A student calculates the spacecraft's orbital speed.",
+   "lines": [
+    "r = 3390 + 400",
+    "= 3790 km",
+    "= 3.79 × 10⁵ m",
+    "v = 2 × π × 3.79 × 10⁵ ÷ 7080",
+    "= 336 m/s"
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "= 3.79 × 10⁶ m",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "= 3.79 × 10⁴ m",
+      "ok": false,
+      "why": "3790 km × 1000 = 3 790 000 m. Count the places after the first digit: 6, so 3.79 × 10⁶ m."
+     },
+     {
+      "t": "= 3.79 × 10⁷ m",
+      "ok": false,
+      "why": "3790 km × 1000 = 3 790 000 m, which has 6 places after the first digit: 3.79 × 10⁶ m."
+     },
+     {
+      "t": "= 3.79 × 10⁹ m",
+      "ok": false,
+      "why": "1 km is 1000 m (10³ m), not 10⁶ m. 3790 km = 3 790 000 m = 3.79 × 10⁶ m."
+     }
+    ]
+   },
+   "feedback": "Adding the height to the radius of Mars was right. 3790 km = 3 790 000 m = 3.79 × 10⁶ m, so v = 2 × π × 3.79 × 10⁶ ÷ 7080 = 3360 m/s. Lines 4 and 5 are wrong only because of line 3.",
+   "key_terms": [
+    "orbital speed",
+    "orbital radius",
+    "unit conversion"
+   ],
+   "carried": [
+    3,
+    4
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S63-30",
+   "star": "S63",
+   "spec": "P8.6",
+   "type": "multi",
+   "pick": "all",
+   "level": 1,
+   "stem": "A student wants to use v = 2πr ÷ T to find orbital speeds in m/s. Which of these values must be changed to different units first? Choose all that apply.",
+   "options": [
+    {
+     "t": "An orbital radius of 9380 km",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A time period of 7.65 hours",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A time period of 92.8 minutes",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "An orbital radius of 4.22 × 10⁷ m",
+     "ok": false,
+     "why": "This is already in metres, so it can go straight into the equation."
+    },
+    {
+     "t": "A time period of 5570 s",
+     "ok": false,
+     "why": "This is already in seconds, so it can go straight into the equation."
+    },
+    {
+     "t": "An orbital radius of 671 000 000 m",
+     "ok": false,
+     "why": "This is already in metres. It is a large number, but the unit is right."
+    }
+   ],
+   "feedback": "For v in m/s, r must be in m and T in s: km × 1000, minutes × 60, hours × 3600. Values already in m or s can be used as they are.",
+   "key_terms": [
+    "orbital radius",
+    "time period",
+    "unit conversion"
+   ],
+   "not_with": [
+    "S63-11"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S63-31",
+   "star": "S63",
+   "spec": "P8.6",
+   "type": "twotier",
+   "level": 3,
+   "stem": "Two satellites orbit the Earth. Satellite B's orbital radius is 4 times satellite A's, and B's time period is 8 times A's.",
+   "tier1": {
+    "q": "How does B's orbital speed compare with A's?",
+    "options": [
+     {
+      "t": "Half of A's",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Twice A's",
+      "ok": false,
+      "why": "B goes 4 times as far round, but takes 8 times as long: 4 ÷ 8 = ½."
+     },
+     {
+      "t": "4 times A's",
+      "ok": false,
+      "why": "That would be true if the time periods were the same. B also takes 8 times as long, which makes it slower."
+     },
+     {
+      "t": "32 times A's",
+      "ok": false,
+      "why": "Speed = distance ÷ time, so divide the factors (4 ÷ 8); don't multiply them."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "B travels 4 times as far but takes 8 times as long.",
+      "ok": true,
+      "why": "",
+      "sup": "Half of A's"
+     },
+     {
+      "t": "A larger orbital radius always means a greater orbital speed.",
+      "ok": false,
+      "why": "Speed depends on the time period too: B's orbit takes 8 times as long.",
+      "sup": "4 times A's"
+     },
+     {
+      "t": "A longer time period means it covers more distance each second.",
+      "ok": false,
+      "why": "A longer time for each orbit means fewer metres each second, not more.",
+      "sup": "Twice A's"
+     },
+     {
+      "t": "Speed goes up with radius and with time period, so multiply 4 by 8.",
+      "ok": false,
+      "why": "v = 2πr ÷ T: T is on the bottom, so a longer time period makes v smaller.",
+      "sup": "32 times A's"
+     }
+    ]
+   },
+   "feedback": "v = 2πr ÷ T. Radius × 4 makes v 4 times bigger; time period × 8 makes it 8 times smaller. Overall 4 ÷ 8 = ½: satellites further out move more slowly.",
+   "key_terms": [
+    "orbital speed",
+    "orbital radius",
+    "time period"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S63-32",
+   "star": "S63",
+   "spec": "P8.6",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A satellite completes exactly {n} orbits of the Earth every day (24 hours). Its orbital radius is {rs}. Calculate its orbital speed. Give your answer to 3 significant figures.",
+   "unit": {
+    "show": "m/s"
+   },
+   "variants": [
+    {
+     "n": 16,
+     "rs": "6.65 × 10⁶ m",
+     "R": 6650000.0,
+     "T": 5400.0,
+     "Ts": "5400",
+     "answer": 7738
+    },
+    {
+     "n": 15,
+     "rs": "6.95 × 10⁶ m",
+     "R": 6950000.0,
+     "T": 5760.0,
+     "Ts": "5760",
+     "answer": 7581
+    },
+    {
+     "n": 12,
+     "rs": "8.06 × 10⁶ m",
+     "R": 8060000.0,
+     "T": 7200.0,
+     "Ts": "7200",
+     "answer": 7034
+    },
+    {
+     "n": 10,
+     "rs": "9.10 × 10⁶ m",
+     "R": 9100000.0,
+     "T": 8640.0,
+     "Ts": "8640",
+     "answer": 6618
+    },
+    {
+     "n": 8,
+     "rs": "1.06 × 10⁷ m",
+     "R": 10600000.0,
+     "T": 10800.0,
+     "Ts": "10 800",
+     "answer": 6167
+    },
+    {
+     "n": 6,
+     "rs": "1.28 × 10⁷ m",
+     "R": 12800000.0,
+     "T": 14400.0,
+     "Ts": "14 400",
+     "answer": 5585
+    }
+   ],
+   "feedback": "First find the time period: 86 400 s ÷ {n} = {Ts} s for each orbit. Then v = 2πr ÷ T = {answer} m/s.",
+   "key_terms": [
+    "orbital speed",
+    "time period",
+    "orbital radius"
+   ],
+   "tests": {
+    "wrong_from": [
+     "2*3.141592653589793*R/(24/n)",
+     "2*3.141592653589793*R/(1440/n)",
+     "2*3.141592653589793*R/86400",
+     "2*3.141592653589793*R/n",
+     "3.141592653589793*R*n/86400",
+     "R*n/86400",
+     "2*3.141592653589793*R*86400/n"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S63-61",
    "star": "S63",
    "spec": "P8.6",
@@ -10896,6 +14588,151 @@
     "S64-19",
     "S64-20",
     "S64-22"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S64-29",
+   "star": "S64",
+   "spec": "P8.7",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Astronomers classify stars by their colour. Why is a star's colour a useful way to group it with other stars?",
+   "options": [
+    {
+     "t": "Its colour depends on its surface temperature, not on its distance.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Its colour depends on its mass, not on its surface temperature.",
+     "ok": false,
+     "why": "Stars of very different masses can share a colour. Colour depends on surface temperature."
+    },
+    {
+     "t": "Its colour shows how far away it is, so nearby stars group together.",
+     "ok": false,
+     "why": "A star's colour stays the same however far away it is; only how bright it looks changes with distance."
+    },
+    {
+     "t": "Its colour shows how much light it gives out, so bright stars group together.",
+     "ok": false,
+     "why": "A red supergiant is red but very bright; a white dwarf is white but dim. Colour shows surface temperature."
+    }
+   ],
+   "feedback": "A star's colour depends on its surface temperature, so each colour class groups stars with similar surface temperatures. Distance changes how bright a star looks, not its colour.",
+   "key_terms": [
+    "colour class",
+    "surface temperature"
+   ],
+   "not_with": [
+    "S64-05",
+    "S64-11",
+    "S64-12"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S64-31",
+   "star": "S64",
+   "spec": "P8.7",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A student copies a table of four stars, their surface temperatures and their colour classes. Pollux: about 4600 K, orange. Sirius: about 9900 K, white. Aldebaran: about 3900 K, white. Arcturus: about 4300 K, orange. One row has a mistake in its colour class. Which row?",
+   "options": [
+    {
+     "t": "Aldebaran",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Sirius",
+     "ok": false,
+     "why": "White stars are hotter than orange ones, so the hottest star in the table being white fits. Aldebaran is cooler than both orange stars, so it can't be white."
+    },
+    {
+     "t": "Pollux",
+     "ok": false,
+     "why": "Pollux fits: it is a little hotter than Arcturus, and both are orange. Aldebaran is cooler than both orange stars, so it can't be white."
+    },
+    {
+     "t": "Arcturus",
+     "ok": false,
+     "why": "Arcturus fits: it is a little cooler than Pollux, and both are orange. Aldebaran is cooler than both orange stars, so it can't be white."
+    }
+   ],
+   "feedback": "White stars are hotter than orange ones. Aldebaran, at about 3900 K, is cooler than the two orange stars, so it can't be white: it is in fact an orange star too. Sirius, the hottest, is the white one.",
+   "key_terms": [
+    "colour class",
+    "surface temperature",
+    "kelvin"
+   ],
+   "not_with": [
+    "S64-25",
+    "S64-35"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S64-35",
+   "star": "S64",
+   "spec": "P8.7",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student uses surface temperatures to classify star X.",
+   "lines": [
+    "The Sun is a yellow star with a surface temperature of about 5800 K.",
+    "Star X has a surface temperature of about 4300 K.",
+    "So star X has a cooler surface than the Sun.",
+    "So star X is most likely a white star."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "So star X is most likely an orange star.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "So star X is most likely a blue star.",
+      "ok": false,
+      "why": "On a tap blue means cold, but for stars blue is the hottest colour. A star cooler than the Sun is nearer the red end."
+     },
+     {
+      "t": "So star X is most likely a yellow star, like the Sun.",
+      "ok": false,
+      "why": "About 4300 K is well below the Sun's 5800 K, so star X is in a cooler class than yellow."
+     },
+     {
+      "t": "So star X is most likely a blue-white star.",
+      "ok": false,
+      "why": "Blue-white stars are among the hottest of all. A star cooler than the Sun is nearer the red end."
+     }
+    ]
+   },
+   "feedback": "Lines 1 to 3 are right. White stars are hotter than yellow ones, so a star cooler than the Sun can't be white. The class just cooler than yellow is orange.",
+   "key_terms": [
+    "colour class",
+    "surface temperature",
+    "kelvin"
+   ],
+   "not_with": [
+    "S64-26",
+    "S64-31"
    ],
    "use": [
     "check",
@@ -12369,6 +16206,417 @@
    "source": "original"
   },
   {
+   "id": "S64-27",
+   "star": "S64",
+   "spec": "P8.8",
+   "type": "twotier",
+   "level": 3,
+   "stem": "Through a small telescope, the star Albireo is seen as two stars close together in the sky: a bright orange star and a fainter blue star.",
+   "tier1": {
+    "q": "Which of the two has the hotter surface?",
+    "options": [
+     {
+      "t": "The blue star",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The orange star",
+      "ok": false,
+      "why": "It looks brighter, but how bright a star looks doesn't show its surface temperature. Its orange colour shows a cooler surface than the blue star's."
+     },
+     {
+      "t": "You can't tell",
+      "ok": false,
+      "why": "You can: colour shows surface temperature, whatever the brightness. Blue is hotter than orange."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Blue is nearer the hot end of the colour scale than orange is.",
+      "ok": true,
+      "why": "",
+      "sup": "The blue star"
+     },
+     {
+      "t": "The brighter star must have the hotter surface.",
+      "ok": false,
+      "why": "Brightness depends on size and distance too. A star's colour shows its surface temperature: the blue star is hotter.",
+      "sup": "The orange star"
+     },
+     {
+      "t": "Orange is a warm colour and blue is a cold colour.",
+      "ok": false,
+      "why": "That is true for paint and taps, not stars. For stars, blue means the hottest surfaces.",
+      "sup": "The orange star"
+     },
+     {
+      "t": "Brightness and colour disagree, so neither shows temperature.",
+      "ok": false,
+      "why": "Colour shows surface temperature whatever the brightness: blue is hotter than orange.",
+      "sup": "You can't tell"
+     },
+     {
+      "t": "The fainter star is further away, so it must be hotter.",
+      "ok": false,
+      "why": "Distance doesn't change surface temperature. The blue colour is what shows the hotter surface.",
+      "sup": "The blue star"
+     }
+    ]
+   },
+   "feedback": "A star's colour shows its surface temperature, whatever its brightness. From coolest to hottest: red, orange, yellow, white, blue. Albireo's blue star is far hotter than its orange one, even though the orange one looks brighter.",
+   "key_terms": [
+    "surface temperature",
+    "colour"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S64-28",
+   "star": "S64",
+   "spec": "P8.8",
+   "type": "mcq",
+   "level": 2,
+   "stem": "In about 5 billion years the Sun will become a red giant, and its colour will change from yellow to red. What does this change of colour show?",
+   "options": [
+    {
+     "t": "Its surface temperature will fall.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Its total light output will fall.",
+     "ok": false,
+     "why": "Colour doesn't show how much light a star gives out. A red giant is so large that it gives out far more light than the Sun does now."
+    },
+    {
+     "t": "Its total mass will rise.",
+     "ok": false,
+     "why": "Colour doesn't show mass, and the Sun gains no mass as a red giant. The change from yellow to red shows its surface cooling."
+    },
+    {
+     "t": "Its distance from the Earth will rise.",
+     "ok": false,
+     "why": "Redder light here is not a sign of moving away: the Sun stays where it is. The change from yellow to red shows its surface cooling."
+    }
+   ],
+   "feedback": "Colour shows surface temperature. As the Sun swells into a red giant its outer layers cool, so its colour moves from yellow towards red, the coolest colour.",
+   "key_terms": [
+    "surface temperature",
+    "colour",
+    "red giant"
+   ],
+   "not_with": [
+    "S64-22"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S64-30",
+   "star": "S64",
+   "spec": "P8.8",
+   "type": "columns",
+   "level": 2,
+   "stem": "{b} is a blue star. {r} is a red star. Which is the most likely surface temperature of each? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "{b}",
+     "options": [
+      {
+       "t": "About 3500 K",
+       "ok": false,
+       "why": "About 3500 K is far cooler than the Sun. That is the temperature of a red star; blue stars are the hottest."
+      },
+      {
+       "t": "About 5800 K",
+       "ok": false,
+       "why": "About 5800 K is the Sun's surface temperature, and the Sun is yellow. Blue stars are much hotter."
+      },
+      {
+       "t": "About 20 000 K",
+       "ok": true,
+       "why": ""
+      }
+     ]
+    },
+    {
+     "q": "{r}",
+     "options": [
+      {
+       "t": "About 3500 K",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "About 5800 K",
+       "ok": false,
+       "why": "About 5800 K is the Sun's surface temperature, and the Sun is yellow. Red stars are cooler than the Sun."
+      },
+      {
+       "t": "About 20 000 K",
+       "ok": false,
+       "why": "On a tap red means hot, but for stars red is the coolest colour. About 20 000 K is the temperature of a blue star."
+      }
+     ]
+    }
+   ],
+   "feedback": "Blue stars are the hottest, at about 10 000 K to over 20 000 K; red stars are the coolest, below about 4000 K. The yellow Sun is in between at about 5800 K.",
+   "key_terms": [
+    "surface temperature",
+    "colour",
+    "kelvin"
+   ],
+   "not_with": [
+    "S64-06"
+   ],
+   "variants": [
+    {
+     "b": "Spica",
+     "r": "Betelgeuse"
+    },
+    {
+     "b": "Bellatrix",
+     "r": "Antares"
+    },
+    {
+     "b": "Spica",
+     "r": "Antares"
+    },
+    {
+     "b": "Bellatrix",
+     "r": "Betelgeuse"
+    }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S64-32",
+   "star": "S64",
+   "spec": "P8.8",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "The Sun is a yellow star. Which of these stars have a cooler surface than the Sun? Choose all that apply.",
+   "options": [
+    {
+     "t": "{o1}, an orange star",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "{r}, a red star",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "{o2}, an orange star",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "{w1}, a white star",
+     "ok": false,
+     "why": "White stars are hotter than yellow ones, so this star's surface is hotter than the Sun's."
+    },
+    {
+     "t": "{b}, a blue star",
+     "ok": false,
+     "why": "On a tap blue means cold, but for stars blue is the hottest colour. This star is much hotter than the Sun."
+    },
+    {
+     "t": "{w2}, a white star",
+     "ok": false,
+     "why": "White stars are hotter than yellow ones, so this star's surface is hotter than the Sun's."
+    }
+   ],
+   "feedback": "From coolest to hottest: red, orange, yellow, white, blue. Red and orange stars are cooler than the yellow Sun; white and blue stars are hotter.",
+   "key_terms": [
+    "surface temperature",
+    "colour"
+   ],
+   "not_with": [
+    "S64-26",
+    "S64-17"
+   ],
+   "variants": [
+    {
+     "o1": "Arcturus",
+     "o2": "Aldebaran",
+     "r": "Betelgeuse",
+     "w1": "Sirius",
+     "w2": "Vega",
+     "b": "Rigel"
+    },
+    {
+     "o1": "Pollux",
+     "o2": "Arcturus",
+     "r": "Antares",
+     "w1": "Altair",
+     "w2": "Sirius",
+     "b": "Spica"
+    },
+    {
+     "o1": "Aldebaran",
+     "o2": "Pollux",
+     "r": "Proxima Centauri",
+     "w1": "Vega",
+     "w2": "Altair",
+     "b": "Bellatrix"
+    }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S64-33",
+   "star": "S64",
+   "spec": "P8.8",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Star P is a white star. Star Q is a yellow star.",
+   "tier1": {
+    "q": "Which has the hotter surface?",
+    "options": [
+     {
+      "t": "Star P",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Star Q",
+      "ok": false,
+      "why": "Yellow stars, like the Sun, are in the middle of the range. White stars are hotter."
+     },
+     {
+      "t": "Both the same",
+      "ok": false,
+      "why": "Different colours mean different surface temperatures, even for two pale colours."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "White is nearer the hot end of the scale than yellow.",
+      "ok": true,
+      "why": "",
+      "sup": "Star P"
+     },
+     {
+      "t": "Yellow is a warm colour, but white is cold, like snow.",
+      "ok": false,
+      "why": "Warm and cold colours are an idea from art. For stars, white is hotter than yellow.",
+      "sup": "Star Q"
+     },
+     {
+      "t": "Yellow stars like the Sun are the hottest stars.",
+      "ok": false,
+      "why": "The Sun is in the middle of the range. White and blue stars are hotter.",
+      "sup": "Star Q"
+     },
+     {
+      "t": "Both are pale colours, so both are in one colour class.",
+      "ok": false,
+      "why": "White and yellow are different colour classes, with different surface temperatures.",
+      "sup": "Both the same"
+     },
+     {
+      "t": "White stars are always bigger, so their surfaces are hotter.",
+      "ok": false,
+      "why": "Size doesn't decide surface temperature, and white dwarfs are tiny. Colour shows the temperature.",
+      "sup": "Star P"
+     }
+    ]
+   },
+   "feedback": "From coolest to hottest: red, orange, yellow, white, blue. A white star is hotter than a yellow one like the Sun. Hot metal shows the same order: it glows yellow before it glows white.",
+   "key_terms": [
+    "surface temperature",
+    "colour"
+   ],
+   "not_with": [
+    "S64-07"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S64-34",
+   "star": "S64",
+   "spec": "P8.8",
+   "type": "multi",
+   "pick": "all",
+   "level": 3,
+   "stem": "Which of these is true of every red star? Choose all that apply.",
+   "options": [
+    {
+     "t": "Its surface is cooler than the Sun's.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Any blue star has a hotter surface.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It is larger than the Sun.",
+     "ok": false,
+     "why": "Some red stars, such as red supergiants, are huge, but many, such as Proxima Centauri, are much smaller than the Sun."
+    },
+    {
+     "t": "It is near the end of its life.",
+     "ok": false,
+     "why": "Red giants and red supergiants are late stages, but small red stars such as Proxima Centauri are main sequence stars with very long lives ahead."
+    },
+    {
+     "t": "It gives out less light than the Sun.",
+     "ok": false,
+     "why": "Small red stars are dim, but a red supergiant such as Betelgeuse gives out many thousands of times more light than the Sun."
+    },
+    {
+     "t": "It has less mass than the Sun.",
+     "ok": false,
+     "why": "Small red stars have less mass than the Sun, but red supergiants such as Betelgeuse have many times the Sun's mass."
+    }
+   ],
+   "feedback": "Red tells you only that the surface is cool: cooler than the yellow Sun and than any blue star. Red stars range from small, dim stars to huge, bright supergiants, so colour says nothing certain about size, mass, brightness or stage.",
+   "key_terms": [
+    "surface temperature",
+    "colour"
+   ],
+   "not_with": [
+    "S64-08",
+    "S64-10"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S64-61",
    "star": "S64",
    "spec": "P8.8",
@@ -13580,6 +17828,332 @@
    "source": "original"
   },
   {
+   "id": "S65-29",
+   "star": "S65",
+   "spec": "P8.9",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A protostar forms as gravity pulls the gas in a nebula together. What must happen for it to become a main sequence star?",
+   "options": [
+    {
+     "t": "Hydrogen nuclei in its core must start to fuse.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Hydrogen in its core must start to burn.",
+     "ok": false,
+     "why": "Stars don't burn fuel in a chemical reaction. Hydrogen nuclei fuse: a nuclear reaction."
+    },
+    {
+     "t": "Helium nuclei in its core must start to fuse.",
+     "ok": false,
+     "why": "A main sequence star fuses hydrogen into helium. Helium fuses only later, after the hydrogen in the core runs out."
+    },
+    {
+     "t": "Helium in its core must start to burn.",
+     "ok": false,
+     "why": "Stars don't burn fuel in a chemical reaction, and the main sequence starts when hydrogen nuclei fuse, not helium."
+    }
+   ],
+   "feedback": "As gravity squeezes the protostar, its core heats up. When it is hot and dense enough, hydrogen nuclei fuse to make helium, and it becomes a main sequence star.",
+   "key_terms": [
+    "protostar",
+    "fusion",
+    "main sequence"
+   ],
+   "not_with": [
+    "S65-08",
+    "S65-14",
+    "S65-30"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S65-30",
+   "star": "S65",
+   "spec": "P8.9",
+   "type": "typed",
+   "level": 1,
+   "stem": "Gravity pulls the gas and dust in a nebula together. The gas heats up and starts to glow, but nuclear fusion has not yet started. What is this young star called?",
+   "answer_hint": "One word",
+   "accept": [
+    "protostar",
+    "a protostar",
+    "proto star",
+    "proto-star",
+    "protostars",
+    "a proto star",
+    "protostar stage",
+    "the protostar stage",
+    "a protostar star"
+   ],
+   "reject": [
+    "main sequence",
+    "main sequence star",
+    "nebula",
+    "red giant",
+    "white dwarf",
+    "star",
+    "young star",
+    "baby star",
+    "red dwarf",
+    "neutron star",
+    "supernova",
+    "new star",
+    "dwarf star",
+    "brown dwarf"
+   ],
+   "tests": {
+    "right": [
+     "Protostar",
+     "protostar",
+     "a protostar",
+     "proto star",
+     "proto-star",
+     "protstar",
+     "protosar",
+     "protostars",
+     "the protostar stage"
+    ],
+    "wrong": [
+     "main sequence",
+     "main sequence star",
+     "nebula",
+     "red giant",
+     "white dwarf",
+     "star",
+     "young star",
+     "baby star",
+     "red dwarf",
+     "neutron star",
+     "new star",
+     "brown dwarf"
+    ]
+   },
+   "feedback": "Between the nebula and the main sequence comes the protostar: gas pulled together by gravity, hot and glowing, but not yet fusing hydrogen. Leaving out the protostar is the most common gap in exam answers on star life cycles.",
+   "key_terms": [
+    "protostar",
+    "nebula"
+   ],
+   "reject_why": {
+    "main sequence": "A main sequence star is fusing hydrogen. Before fusion starts, the young star is a protostar.",
+    "main sequence star": "A main sequence star is fusing hydrogen. Before fusion starts, the young star is a protostar.",
+    "nebula": "The nebula is the cloud the gas came from. Once it has pulled together and started to glow, it is a protostar.",
+    "red giant": "A red giant comes near the end of a star's life. This young star is a protostar.",
+    "white dwarf": "A white dwarf is the core left at the end of a star's life. This young star is a protostar.",
+    "star": "Give the name of this stage: protostar.",
+    "young star": "Give the name of this stage: protostar.",
+    "baby star": "Give the name of this stage: protostar.",
+    "new star": "Give the name of this stage: protostar.",
+    "red dwarf": "A red dwarf is a small main sequence star, which is already fusing hydrogen. Before fusion starts, it is a protostar.",
+    "neutron star": "A neutron star is left after a supernova, at the end of a massive star's life. This young star is a protostar.",
+    "supernova": "A supernova is the explosion at the end of a massive star's life. This young star is a protostar.",
+    "dwarf star": "Give the name of this stage: protostar.",
+    "brown dwarf": "A brown dwarf never gets hot enough to fuse hydrogen at all. The stage before a star joins the main sequence is called a protostar."
+   },
+   "not_with": [
+    "S65-06",
+    "S65-29"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S65-31",
+   "star": "S65",
+   "spec": "P8.9",
+   "type": "mcq",
+   "level": 2,
+   "stem": "At the end of its red giant stage, a star like the Sun loses its outer layers. What happens to them?",
+   "options": [
+    {
+     "t": "They drift away into space as a cloud of gas.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "They are blown apart in a supernova explosion.",
+     "ok": false,
+     "why": "Only stars much more massive than the Sun explode as supernovae. A star like the Sun sheds its outer layers gently."
+    },
+    {
+     "t": "They fall back onto the core to make a white dwarf.",
+     "ok": false,
+     "why": "The white dwarf is the hot core left behind. The outer layers don't fall back; they drift away."
+    },
+    {
+     "t": "They are pulled into the core and fused into heavier elements.",
+     "ok": false,
+     "why": "Fusion happens in the core, not in layers that are leaving. The outer layers drift away into space."
+    }
+   ],
+   "feedback": "A red giant's outer layers drift away into space as a cloud of gas, leaving the hot core behind as a white dwarf. A star like the Sun never explodes.",
+   "key_terms": [
+    "red giant",
+    "white dwarf"
+   ],
+   "not_with": [
+    "S65-03",
+    "S65-15"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S65-32",
+   "star": "S65",
+   "spec": "P8.9",
+   "type": "columns",
+   "level": 2,
+   "stem": "One day the Sun will end its life as a white dwarf. When the white dwarf first forms, how will it compare with the Sun today? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Size",
+     "options": [
+      {
+       "t": "Much smaller",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "About the same",
+       "ok": false,
+       "why": "A white dwarf is only the core left behind: about the size of the Earth, far smaller than the Sun is now."
+      },
+      {
+       "t": "Much larger",
+       "ok": false,
+       "why": "The red giant stage is much larger. The white dwarf left after it is only the core: about the size of the Earth."
+      }
+     ]
+    },
+    {
+     "q": "Surface temperature",
+     "options": [
+      {
+       "t": "Hotter",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "About the same",
+       "ok": false,
+       "why": "The Sun is yellow now. A new white dwarf is white, the colour of a hotter surface."
+      },
+      {
+       "t": "Cooler",
+       "ok": false,
+       "why": "A white dwarf has no fusion, but it is the very hot core of the old star. It starts much hotter than the Sun's surface is now, which is why it looks white."
+      }
+     ]
+    }
+   ],
+   "feedback": "A white dwarf is the hot core left behind: about the size of the Earth, with a surface far hotter than the Sun's today. It has no fusion, so it slowly cools over billions of years.",
+   "key_terms": [
+    "white dwarf"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S65-33",
+   "star": "S65",
+   "spec": "P8.9",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A white dwarf glows for billions of years. Where does the energy it gives out come from?",
+   "options": [
+    {
+     "t": "Energy in the thermal store of the hot core left behind",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Hydrogen nuclei still fusing in the core",
+     "ok": false,
+     "why": "The hydrogen in the core ran out long before. A white dwarf has no fusion: it is a hot core slowly cooling."
+    },
+    {
+     "t": "Helium nuclei still fusing in the core",
+     "ok": false,
+     "why": "A white dwarf has no fusion at all. It glows because it is a very hot core, slowly cooling."
+    },
+    {
+     "t": "Light from nearby stars reflected off its surface",
+     "ok": false,
+     "why": "Planets and moons shine by reflected light, but a white dwarf gives out its own light, because it is so hot."
+    }
+   ],
+   "feedback": "A white dwarf has no fusion. It is the hot core left behind by a star like the Sun, and it glows as energy in its thermal store is radiated away, so it slowly cools and fades.",
+   "key_terms": [
+    "white dwarf",
+    "fusion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S65-36",
+   "star": "S65",
+   "spec": "P8.9",
+   "type": "mcq",
+   "level": 2,
+   "stem": "When the Sun becomes a red giant, it will look red instead of yellow. Why?",
+   "options": [
+    {
+     "t": "Its outer layers expand and cool, so its surface is cooler.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Its outer layers shrink and heat up, so its surface is hotter.",
+     "ok": false,
+     "why": "The outer layers swell, and for stars red means a cooler surface, not a hotter one."
+    },
+    {
+     "t": "Its core runs out of hydrogen, so the core cools and glows red.",
+     "ok": false,
+     "why": "We see the surface, not the core. The core in fact contracts and heats up; it is the swollen outer layers that cool."
+    },
+    {
+     "t": "It moves away from the Earth, so its light is red-shifted.",
+     "ok": false,
+     "why": "The Sun isn't moving away from us. Its colour changes because its swollen outer layers cool."
+    }
+   ],
+   "feedback": "When the hydrogen in its core runs out, the core contracts and the outer layers expand and cool. A cooler surface looks redder, so the Sun becomes a red giant.",
+   "key_terms": [
+    "red giant",
+    "surface temperature"
+   ],
+   "not_with": [
+    "S65-09",
+    "S65-11"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S65-61",
    "star": "S65",
    "spec": "P8.9",
@@ -14560,6 +19134,211 @@
     "S65-23",
     "S65-18",
     "S65-25"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S65-34",
+   "star": "S65",
+   "spec": "P8.10",
+   "type": "multi",
+   "pick": "all",
+   "level": 3,
+   "stem": "Which of these happen in the life of a star much more massive than the Sun, but not in the life of the Sun? Choose all that apply.",
+   "options": [
+    {
+     "t": "It becomes a red supergiant.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It explodes as a supernova.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It leaves a neutron star or a black hole.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It forms in a nebula.",
+     "ok": false,
+     "why": "Every star forms in a nebula, the Sun included."
+    },
+    {
+     "t": "Hydrogen nuclei fuse in its core.",
+     "ok": false,
+     "why": "Every main sequence star fuses hydrogen in its core, the Sun included."
+    },
+    {
+     "t": "Its outer layers swell and cool.",
+     "ok": false,
+     "why": "Both swell and cool when the hydrogen in the core runs out: the Sun into a red giant, a massive star into a red supergiant."
+    },
+    {
+     "t": "It leaves a white dwarf.",
+     "ok": false,
+     "why": "A white dwarf is the end of a star like the Sun. A much more massive star leaves a neutron star or a black hole."
+    }
+   ],
+   "feedback": "Both kinds of star form in a nebula, fuse hydrogen on the main sequence, and swell and cool when the hydrogen in the core runs out. Only the massive star becomes a red supergiant, explodes as a supernova and leaves a neutron star or a black hole; the Sun becomes a red giant and leaves a white dwarf.",
+   "key_terms": [
+    "red supergiant",
+    "supernova",
+    "neutron star",
+    "black hole"
+   ],
+   "not_with": [
+    "S65-22"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S65-35",
+   "star": "S65",
+   "spec": "P8.10",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A star is on the main sequence. Which one piece of information would let you predict how its life will end?",
+   "options": [
+    {
+     "t": "Its mass compared with the Sun's",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Its size compared with the Sun's",
+     "ok": false,
+     "why": "Size isn't what decides it: the Sun will be enormous as a red giant but will never explode. Mass decides how a star ends."
+    },
+    {
+     "t": "Its colour compared with the Sun's",
+     "ok": false,
+     "why": "Colour shows surface temperature now. How a star ends depends on its mass."
+    },
+    {
+     "t": "How bright it looks from the Earth",
+     "ok": false,
+     "why": "How bright a star looks depends on its distance as well. How a star ends depends on its mass."
+    }
+   ],
+   "feedback": "Mass decides how a star ends: a star with about the Sun's mass ends as a white dwarf; a star with much more mass than the Sun ends in a supernova, leaving a neutron star or a black hole. Say mass, not size, and compare it with the Sun.",
+   "key_terms": [
+    "mass"
+   ],
+   "not_with": [
+    "S65-19",
+    "S65-20"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S65-37",
+   "star": "S65",
+   "spec": "P8.10",
+   "type": "mcq",
+   "level": 2,
+   "stem": "{m} is a red supergiant, many times the mass of the Sun. The hydrogen in its core has run out. What is happening in its core now?",
+   "options": [
+    {
+     "t": "Heavier elements are being made by nuclear fusion.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Hydrogen nuclei are still fusing to make helium.",
+     "ok": false,
+     "why": "The hydrogen in the core has run out; that is why the star left the main sequence. Now heavier elements are made by fusion."
+    },
+    {
+     "t": "No nuclear reactions happen, so the core cools.",
+     "ok": false,
+     "why": "Fusion goes on in a red supergiant's core, making heavier elements. Fusion stops only near the end, when the core collapses."
+    },
+    {
+     "t": "Heavy nuclei split into lighter ones by fission.",
+     "ok": false,
+     "why": "Stars release energy by fusion, joining nuclei. A red supergiant's core makes heavier elements by fusion."
+    }
+   ],
+   "feedback": "In a red supergiant, fusion carries on in the core, making heavier and heavier elements. When fusion can no longer release energy, the core collapses and the star explodes as a supernova.",
+   "key_terms": [
+    "red supergiant",
+    "fusion"
+   ],
+   "not_with": [
+    "S65-23",
+    "S65-25",
+    "S65-26"
+   ],
+   "variants": [
+    {
+     "m": "Betelgeuse"
+    },
+    {
+     "m": "Antares"
+    },
+    {
+     "m": "Mu Cephei"
+    }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S65-38",
+   "star": "S65",
+   "spec": "P8.10",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Near the end of a red supergiant's life, fusion in its core stops releasing energy, and the core collapses. Why does the core collapse?",
+   "options": [
+    {
+     "t": "The outward pressure from fusion is lost, so gravity is no longer balanced.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Gravity gets stronger as the core runs out of fuel, so it pulls harder.",
+     "ok": false,
+     "why": "The core's mass doesn't increase, so its gravity doesn't suddenly get stronger. What changes is that the outward pressure from fusion is lost."
+    },
+    {
+     "t": "Fusion starts in the outer layers and pushes the core inwards.",
+     "ok": false,
+     "why": "The collapse isn't pushed from outside. Fusion in the core stops, so nothing balances the inward pull of gravity."
+    },
+    {
+     "t": "Magnetism inside the core pulls it inwards once fusion stops.",
+     "ok": false,
+     "why": "Magnetism isn't what holds a star together. Gravity pulls inwards, and without outward pressure from fusion nothing balances it."
+    }
+   ],
+   "feedback": "For most of a star's life, gravity pulling inwards is balanced by outward pressure from the energy released by fusion. When fusion in a red supergiant's core stops releasing energy, gravity wins: the core collapses and the star explodes as a supernova.",
+   "key_terms": [
+    "red supergiant",
+    "supernova",
+    "gravity"
+   ],
+   "not_with": [
+    "S65-07",
+    "S65-27"
    ],
    "use": [
     "check",
