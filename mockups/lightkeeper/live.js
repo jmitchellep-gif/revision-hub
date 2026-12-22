@@ -280,6 +280,27 @@
     });
   }
 
+  /* ---- quick page changes: GitHub lets the browser keep a file for 10 minutes only. Once a page is showing, fetch what the next
+     pages need (the ones Home suggests, and any link pointed at), and again every 8 minutes, so opening them doesn't wait for the network ---- */
+  var warmed = {};
+  function warm(url) {
+    var u = url.split('#')[0];
+    if (u.indexOf(location.origin) !== 0 || !/\.html(\?|$)/.test(u) || Date.now() - (warmed[u] || 0) < 480000) return;
+    warmed[u] = Date.now();
+    fetch(u).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      var topic = (u.match(/questions\/index\.html\?topic=(\w+)/) || [])[1], list = topic ? [topic + '-data.js'] : [];
+      t.replace(/<(?:script src|link rel="stylesheet" href)="([^":?]+\.(?:js|css))"/g, function (_, f) { list.push(f); });
+      list.forEach(function (f) { var a = new URL(f, u).href; if (Date.now() - (warmed[a] || 0) < 480000) return; warmed[a] = Date.now(); fetch(a).catch(function () {}); });
+    }).catch(function () {});
+  }
+  function warmNext() {
+    if (document.hidden || (navigator.connection || {}).saveData) return;
+    var links = [ROOT + 'home.html', location.href].concat([].map.call(document.querySelectorAll('.main1 a[href], .steps a[href], .next a[href]'), function (a) { return a.href; }));
+    links.filter(function (u) { return !/\/sims\//.test(u); }).slice(0, 6).forEach(warm);
+  }
+  window.addEventListener('load', function () { setTimeout(warmNext, 600); setInterval(warmNext, 60000); });
+  ['pointerover', 'focusin'].forEach(function (n) { document.addEventListener(n, function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (a) warm(a.href); }); });
+
   // a lab in its own tab would be outside the hub and could not save, so its "new tab" button stays hidden
   document.addEventListener('DOMContentLoaded', function () { var b = document.getElementById('newTabBtn'); if (b) b.style.display = 'none'; });
 

@@ -15,6 +15,7 @@
   var Q = new URLSearchParams(location.search), KEY = 'cosmos-hub-demo-1';
   if (Q.has('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} Q.delete('reset'); history.replaceState(null, '', location.pathname + (Q.toString() ? '?' + Q : '')); }
   var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  window.COSMOS_SITE = new URL('start.html', location.href).href;
   FakeGoogle.install(window, { teacher: 'teacher@example.test', me: Q.get('as') || 'teacher@example.test', sheet: saved ? FakeGoogle.unpack(saved) : FakeGoogle.sampleSheet(new URL('start.html', location.href).href) });
   if (!saved) { FakeGoogle.as('teacher@example.test'); setupCosmos(); addTestData(); FakeGoogle.as(Q.get('as') || 'teacher@example.test'); }
   var keep = function () { try { localStorage.setItem(KEY, FakeGoogle.pack()); } catch (e) {} };

@@ -84,24 +84,31 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
   function stageKey(l) { return l.map(function (x, i) { return '<span><i class="s' + i + '"></i>' + x[0] + (x[1] ? ' <b>' + x[1] + '</b>' : '') + '</span>'; }).join(''); }
 
   /* ---------------- student: the website in a frame ---------------- */
-  function openSite(d) {
-    START = d; SENT = false;
-    ORIGIN = new URL(d.site).origin;
-    var st = d.student;
-    app.innerHTML = (AS ? '<div class="strip"><span><b>' + esc(st.name) + '</b> · ' + esc(st.cls) + (st.readOnly ? ' · looking only, nothing is saved' : ' · made-up student, saves as them') + '</span><button data-act="back">Back to the teacher view</button></div>' : '');
+  /* The website starts loading while Google is still looking up the student's work; whichever is ready first waits for the other. */
+  var SITE = window.COSMOS_SITE || 'https://jmitchellep-gif.github.io/revision-hub/hub/start.html', READY = false;
+  function frame(who) {
+    READY = false; SENT = false; START = null; ORIGIN = new URL(SITE).origin;
+    app.innerHTML = who ? '<div class="strip"><span><b>' + esc(who.name) + '</b> · ' + esc(who.cls) + (who.readOnly ? ' · looking only, nothing is saved' : ' · made-up student, saves as them') + '</span><button data-act="back">Back to the teacher view</button></div>' : '';
     var f = document.createElement('iframe');
-    f.id = 'site'; f.name = 'cosmos-frame'; f.title = 'Cosmos'; f.src = d.site;
+    f.id = 'site'; f.name = 'cosmos-frame'; f.title = 'Cosmos'; f.src = SITE;
     app.appendChild(f);
   }
+  function openSite(d, who) {
+    if (d.site !== SITE) { SITE = d.site; frame(who); }
+    START = d;
+    if (READY) begin();
+  }
+  function begin() { SENT = true; tell({ type: 'start', data: { student: START.student, ratings: START.ratings, rated: START.rated, set: START.set, results: START.results, skills: START.skills, exams: START.exams, now: START.now } }); }
   function tell(msg) { var f = document.getElementById('site'); if (f) { msg.cosmos = 1; msg.who = START.student.key; f.contentWindow.postMessage(msg, ORIGIN); } }
   window.addEventListener('message', function (e) {
     var f = document.getElementById('site');
-    if (!f || !START || e.source !== f.contentWindow || e.origin !== ORIGIN || !e.data || e.data.cosmos !== 1) return;
+    if (!f || e.source !== f.contentWindow || e.origin !== ORIGIN || !e.data || e.data.cosmos !== 1) return;
     if (e.data.type === 'ready') {
-      if (!SENT) { SENT = true; start(); }
-      else call('api_start', [AS], function (d) { START = d; start(); }, function () {});     // the website started again: fetch what has been saved since
+      if (!START) READY = true;
+      else if (!SENT) begin();
+      else call('api_start', [AS], function (d) { START = d; begin(); }, function () {});     // the website started again: fetch what has been saved since
     }
-    function start() { tell({ type: 'start', data: { student: START.student, ratings: START.ratings, rated: START.rated, set: START.set, results: START.results, skills: START.skills, exams: START.exams, now: START.now } }); }
+    if (!START) return;
     if (e.data.type === 'save' && e.data.who === START.student.key) {
       call('api_save', [e.data.events || [], AS, START.student.key], function (r) { tell({ type: 'saved', saved: r.saved, refused: r.refused }); }, function (x) {
         var why = String(x && x.message || x);
@@ -204,7 +211,11 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     else if (d.act === 'all') { ALL = !ALL; teacher(); }
     else if (d.act === 'refresh') loadClass();
     else if (d.act === 'class') { if (C) { S = null; teacher(PLACE); var f = document.querySelector('td [data-student="' + OPENED + '"]'); if (f) f.focus({ preventScroll: true }); } else loadClass(); }
-    else if (d.act === 'as') { var stop = here(); AS = S.email; busy('Opening their website…'); call('api_start', [AS], openSite, function (e) { AS = null; stop(e); }); }
+    else if (d.act === 'as') {
+      var stop = here(), who = { name: S.name, cls: S.cls, readOnly: !S.test };
+      AS = S.email; frame(who);
+      call('api_start', [AS], function (d) { if (AS === d.email) openSite(d, who); }, function (e) { if (AS) { AS = null; stop(e); } });
+    }
     else if (d.act === 'back') {
       b.disabled = true;
       call('api_student', [AS], function (r) { AS = null; START = null; C = null; S = r; student(); }, function () { b.disabled = false; b.textContent = 'No connection. Try again'; });
@@ -215,7 +226,8 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     if (e.target.id === 'topic') { TOPIC = Number(e.target.value); teacher(); }
   });
 
-  call('api_start', [null], function (d) { if (d.student) openSite(d); else loadClass(); });
+  frame();
+  call('api_start', [null], function (d) { if (d.student) openSite(d); else { SITE = d.site; START = null; C = d.first; teacher(); } });
 })();
 </script>
 </body>

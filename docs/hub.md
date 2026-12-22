@@ -75,8 +75,18 @@ If you change or delete rows in `CosmosLog` by hand, run **forgetCopies** (in **
 
 It no longer asks for Drive access, because the labs now come from the website.
 
+## Speed
+
+- Page changes: `live.js` fetches what the next pages need while the student reads, so a suggested page opens in about 0.2 s instead of 0.75 s (150 ms connection). The star chart's glow is blurred once at quarter size: 1.4 s instead of 11.9 s on a machine with no graphics card.
+- Opening the link: the website starts loading while Google looks the student up, and a teacher's first page comes with the first answer, not a second one.
+- Google's own time is in the Apps Script tab, under **Executions**.
+
+## Tried on Google
+
+Tue 22 Dec 2026, by John with made-up students: set-up, teacher view, opening a student's website, and saving (Test Student 04 went from 16 rated to 17, and last worked moved to that day).
+
 ## Not done yet
 
-- Not yet run on Google: real sign-in, 30 students saving at once and loading times can only be measured there.
+- Real student sign-in and 30 students saving at once still have to be tried on Google.
 - The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the hub's Home.
 - Teachers can't yet read or change marks on students' written answers.

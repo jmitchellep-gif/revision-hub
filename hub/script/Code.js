@@ -238,8 +238,9 @@ function link_() { try { return ScriptApp.getService().getUrl() || ''; } catch (
 function api_start(viewAs) {
   var w = who_(viewAs);
   var out = { teacher: w.teacher, site: w.cfg.site, now: Date.now(), url: link_() };
-  if (!w.student) return out;
+  if (!w.student) { out.first = classView_(w, ''); return out; }      // a teacher's first page, without a second call
   var u = studentLog_(w.student.email);
+  if (w.teacher) out.email = w.student.email;      // so a slow answer never opens under another student
   out.student = {
     key: key_(w.student.email),
     name: firstName_(w.student.name),
@@ -363,7 +364,11 @@ function stages_(target) {
 function api_class(cls) {
   var w = who_(null);
   if (!w.teacher) throw new Error('This page is for teachers.');
-  var now = Date.now(), log = readLog_(), exams = examResults_(), everyone = students_();
+  return classView_(w, cls);
+}
+
+function classView_(w, cls) {
+  var now = Date.now(), log = readLog_(), exams = examResults_(), everyone = students_(w.cfg);
   var studs = everyone.filter(function (s) { return !cls || s.cls === cls; });
   var perStar = {};
   COSMOS_STARS.forEach(function (s) { perStar[s.id] = { id: s.id, stages: [0, 0, 0, 0], fading: 0, over: 0, rated: 0, levels: 0, students: 0, pct: [], names: {} }; });
@@ -429,7 +434,7 @@ function marks_(res) {
 function api_student(email) {
   var w = who_(email);
   if (!w.teacher || !w.student) throw new Error('This page is for teachers.');
-  var s = w.student, u = readLog_(s.email)[s.email] || empty_();
+  var s = w.student, u = studentLog_(s.email);
   var res = u.results.concat(examResults_()[s.email] || []), now = Date.now();
   var stars = COSMOS_STARS.filter(function (x) { return !x.route || x.route === s.route; });
   return { email: s.email, name: s.name, cls: s.cls, route: s.route, target: u.profile.target || null, targets: u.targets, stages: stages_(u.profile.target), now: now, last: u.last || null,
