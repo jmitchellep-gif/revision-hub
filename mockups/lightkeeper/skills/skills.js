@@ -105,8 +105,26 @@
   function render() {
     const m = document.getElementById('main'), rung = S.rung;
     m.innerHTML = head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
+    fitFigs();
     const f = m.querySelector('input.tx'); if (f && !f.disabled) f.focus();
   }
+  /* A figure shrunk to fit a narrow screen keeps its text readable: --gs is how much it was shrunk, and the CSS sizes its text to make up for it. */
+  function fitFigs() {
+    document.querySelectorAll('#main svg.gfig').forEach(svg => {
+      const w = svg.getBoundingClientRect().width; if (!w) return;
+      svg.style.setProperty('--gs', Math.min(1, w / svg.viewBox.baseVal.width).toFixed(3));
+      // the axis title goes just under the numbers, however big they had to be made
+      const t = svg.querySelector('.g-title:not([transform])'); if (!t) return;
+      const vb = svg.viewBox.baseVal, k = w / vb.width, top = svg.getBoundingClientRect().top;
+      const nums = [...svg.querySelectorAll('.g-num')].filter(n => n.getAttribute('text-anchor') === 'middle');
+      const below = Math.max(...nums.map(n => (n.getBoundingClientRect().bottom - top) / k));
+      t.setAttribute('y', (below + 6).toFixed(1));
+      const h = (t.getBoundingClientRect().bottom - top) / k + 8;
+      svg.setAttribute('viewBox', '0 0 ' + vb.width + ' ' + h.toFixed(1)); svg.setAttribute('height', h.toFixed(1));
+    });
+  }
+  window.addEventListener('resize', fitFigs);
+  document.addEventListener('toggle', fitFigs, true);
 
   /* ---- Learn ---- */
   function stepbar() {

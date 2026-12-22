@@ -21,7 +21,7 @@ ol.steps{list-style:none;display:flex;gap:8px;margin:0 0 16px;padding:0;flex-wra
 .step.on .sn{border-color:var(--sel-edge)}
 .step[disabled]{cursor:default;opacity:.6}
 .lbox,.tbox{gap:16px}
-.rule{margin:0;font:700 24px/1.4 var(--font-head);color:var(--ink);max-width:40ch}
+.rule{margin:0;font:700 24px/1.4 var(--font-head);color:var(--ink);max-width:60ch}
 .hook{margin:0;font-size:22px;color:var(--ink)}
 .box p.q,.q{margin:0;font-size:22px;font-weight:700;color:var(--ink)}
 .qitem{display:flex;flex-direction:column;gap:12px}
@@ -33,11 +33,11 @@ ol.steps{list-style:none;display:flex;gap:8px;margin:0 0 16px;padding:0;flex-wra
 .gfig .g-s{stroke:var(--edge2);stroke-width:.8}
 .gfig .g-b{stroke:var(--mut);stroke-width:1.3}
 .gfig .g-ax{stroke:var(--ink);stroke-width:2}
-.gfig .g-num{fill:var(--ink);font:600 18px var(--font-body)}
-.gfig .g-title{fill:var(--ink);font:600 19px var(--font-body)}
+.gfig .g-num{fill:var(--ink);font-weight:600;font-family:var(--font-body);font-size:calc(max(16px, 18px * var(--gs, 1)) / var(--gs, 1))}
+.gfig .g-title{fill:var(--ink);font-weight:600;font-family:var(--font-body);font-size:calc(max(16px, 19px * var(--gs, 1)) / var(--gs, 1))}
 .gfig .g-mark{fill:var(--info)}
 .gfig .g-arrow{stroke:var(--info);stroke-width:2.5}
-.gfig .g-let{fill:var(--info);font:800 18px var(--font-head)}
+.gfig .g-let{fill:var(--info);paint-order:stroke;stroke:var(--panel-solid);stroke-width:5px;stroke-linejoin:round;font-weight:800;font-family:var(--font-head);font-size:calc(max(17px, 18px * var(--gs, 1)) / var(--gs, 1))}
 .gfig .g-pt{stroke:var(--info);stroke-width:2.6;stroke-linecap:round}
 .gfig .sc-bg{fill:var(--panel-solid);stroke:var(--edge2);stroke-width:2}
 .gfig .sc-g{stroke:var(--edge2);stroke-width:1}
@@ -51,16 +51,16 @@ input.tx[disabled]{opacity:.85;border-style:dashed}
 .copt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 12px;background:var(--panel2);border:1px solid var(--edge2);border-radius:12px;text-align:left;min-width:0}
 .copt:hover:not([disabled]){border-color:var(--sel-edge)}
 .copt b{font:800 18px var(--font-head)}
-.copt .gfig{width:100%;max-width:290px}
+.copt .gfig{max-width:100%}
 .copt .why{font-size:var(--fs-small);color:var(--mut)}
 .copt.on{background:var(--sel);border-color:var(--sel-edge)}
 .copt.right{border-color:var(--done);box-shadow:inset 0 0 0 1px var(--done)}
 .copt.wrong{border-color:var(--notyet);border-style:dashed}
 .copt[disabled]{cursor:default}
 /* Spot the error: working set out as a student writes it, aligned on = */
-ol.lines{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:28px max-content 22px max-content minmax(0,1fr);row-gap:6px}
-ol.lines li{display:contents}
-.lbtn{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:var(--tap);padding:6px 12px;text-align:left;background:var(--panel2);border:1px solid var(--edge);border-radius:10px}
+/* Each line is its own grid with fixed columns, so the = signs line up exactly whatever the line holds. */
+ol.lines{list-style:none;margin:0;padding:0;display:grid;row-gap:6px}
+.lbtn{width:100%;display:grid;grid-template-columns:28px 10em 26px max-content minmax(0,1fr);align-items:center;min-height:var(--tap);padding:6px 12px;text-align:left;background:var(--panel2);border:1px solid var(--edge);border-radius:10px}
 .lbtn:hover:not([disabled]){border-color:var(--sel-edge)}
 .lbtn .ln{font:700 var(--fs-cap) var(--font-head);color:var(--dim)}
 .lbtn .lhs{text-align:right;color:var(--mut)}
@@ -95,7 +95,8 @@ details.ritem[open] summary .rq{white-space:normal}
 
   .headrow .seg{align-self:flex-start}
   .copts{grid-template-columns:minmax(0,1fr)}
-  ol.lines{grid-template-columns:24px minmax(0,1fr) 18px max-content}
+  .lbtn{grid-template-columns:18px 5.2em 16px minmax(0,1fr);padding:6px 8px;font-size:16px}
+  .lbtn .lhs{line-height:1.2}
   .lbtn .tag{grid-column:2/-1;justify-self:start;padding-left:0}
   details.ritem summary{grid-template-columns:24px 22px minmax(0,1fr)}
   details.ritem .ry{grid-column:3}

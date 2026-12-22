@@ -14,8 +14,10 @@ function check(id, it, where) {
   if (it.type === 'num' && !(typeof it.answer === 'number' && isFinite(it.answer))) bad.push(where + ' answer ' + it.answer);
   if (it.type === 'num' && Math.abs(it.answer * 1e6 - Math.round(it.answer * 1e6)) > 1e-3) bad.push(where + ' float noise ' + it.answer);
   if (it.type === 'choice') {
-    const right = it.options ? it.options.filter((o) => o.right).length : 0;
-    if (it.options && right !== 1) bad.push(where + ' choice has ' + right + ' right');
+    const ks = it.opts.map((o) => o.k), whys = it.opts.map((o) => o.why);
+    if (ks.indexOf(it.answer) < 0) bad.push(where + ' answer not an option');
+    if (new Set(whys).size !== whys.length) bad.push(where + ' two options are the same');
+    if (new Set(whys.map((w) => w.split('= ').pop())).size !== whys.length) bad.push(where + ' two options give the same value');
   }
   if (it.type === 'spot' && !(it.bad >= 1 && it.bad <= it.lines.length)) bad.push(where + ' spot line ' + it.bad);
 }

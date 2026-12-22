@@ -39,15 +39,15 @@
   function strip(o) {
     const hasM = o.marks && o.marks.length;
     const px = o.px || (o.n === 5 ? 110 : 130), L = 34, T = hasM ? 34 : 8, H = o.h || 2, W = o.nBig;
-    const w = L * 2 + W * px, h = T + H * px + (o.title === false ? 44 : 74);
+    const w = L * 2 + W * px, h = T + H * px + (o.title === false ? 48 : 92);
     let s = paper(L, T, W, H, o.n, px);
     s += el('line', { x1: L, y1: T + H * px, x2: L + W * px, y2: T + H * px, class: 'g-ax' });
     for (let i = 0; i <= W; i++) {
       const x = L + i * px, y = T + H * px;
       s += el('line', { x1: x, y1: y, x2: x, y2: y + 6, class: 'g-ax' });
-      s += el('text', { x: x, y: y + 24, class: 'g-num', 'text-anchor': 'middle' }, lab(o.start + i * o.big, o.big));
+      s += el('text', { x: x, y: y + 10, class: 'g-num', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, lab(o.start + i * o.big, o.big));
     }
-    if (o.title !== false) s += el('text', { x: L + W * px / 2, y: T + H * px + 58, class: 'g-title', 'text-anchor': 'middle' }, esc(o.label));
+    if (o.title !== false) s += el('text', { x: L + W * px / 2, y: T + H * px + 50, class: 'g-title', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, esc(o.label));
     (o.marks || []).forEach(m => { s += arrowDown(L + m.k * px / o.n, T - 2, T + H * px, m.letter); });
     return { svg: el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': esc(o.label + ' scale') }, s), label: o.label };
   }
@@ -55,28 +55,28 @@
   /** A graph with both axes and one plotted point.
       o: {x:{big,n,nBig,label}, y:{...}, p:{kx, ky, letter}} (both axes start at 0; k = small squares) */
   function graph(o) {
-    const px = 80, L = 78, T = 14, W = o.x.nBig, H = o.y.nBig, ax = o.x, ay = o.y;
+    const px = 80, L = 110, T = 14, W = o.x.nBig, H = o.y.nBig, ax = o.x, ay = o.y;
     const nx = ax.n, ny = ay.n;
     // one paper, small squares sized for each axis separately (both are drawn with the same big square)
     let s = '';
     for (let i = 0; i <= W * nx; i++) { const x = L + i * px / nx; s += el('line', { x1: x, y1: T, x2: x, y2: T + H * px, class: i % nx ? 'g-s' : 'g-b' }); }
     for (let j = 0; j <= H * ny; j++) { const y = T + j * px / ny; s += el('line', { x1: L, y1: y, x2: L + W * px, y2: y, class: j % ny ? 'g-s' : 'g-b' }); }
     s += el('line', { x1: L, y1: T, x2: L, y2: T + H * px, class: 'g-ax' }) + el('line', { x1: L, y1: T + H * px, x2: L + W * px, y2: T + H * px, class: 'g-ax' });
-    for (let i = 0; i <= W; i++) s += el('text', { x: L + i * px, y: T + H * px + 24, class: 'g-num', 'text-anchor': 'middle' }, lab(i * ax.big, ax.big));
-    for (let j = 0; j <= H; j++) s += el('text', { x: L - 10, y: T + (H - j) * px + 6, class: 'g-num', 'text-anchor': 'end' }, lab(j * ay.big, ay.big));
-    s += el('text', { x: L + W * px / 2, y: T + H * px + 56, class: 'g-title', 'text-anchor': 'middle' }, esc(ax.label));
-    s += el('text', { x: 18, y: T + H * px / 2, class: 'g-title', 'text-anchor': 'middle', transform: `rotate(-90 18 ${T + H * px / 2})` }, esc(ay.label));
+    for (let i = 0; i <= W; i++) s += el('text', { x: L + i * px, y: T + H * px + 10, class: 'g-num', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, lab(i * ax.big, ax.big));
+    for (let j = 1; j <= H; j++) s += el('text', { x: L - 12, y: T + (H - j) * px, class: 'g-num', 'text-anchor': 'end', 'dominant-baseline': 'central' }, lab(j * ay.big, ay.big));
+    s += el('text', { x: L + W * px / 2, y: T + H * px + 50, class: 'g-title', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, esc(ax.label));
+    s += el('text', { x: 24, y: T + H * px / 2, class: 'g-title', 'text-anchor': 'middle', transform: `rotate(-90 24 ${T + H * px / 2})` }, esc(ay.label));
     const cx = L + o.p.kx * px / nx, cy = T + H * px - o.p.ky * px / ny, d = 7;
     s += el('path', { d: `M${cx - d} ${cy - d}L${cx + d} ${cy + d}M${cx - d} ${cy + d}L${cx + d} ${cy - d}`, class: 'g-pt' });
     s += el('text', { x: cx + 10, y: cy - 10, class: 'g-let' }, esc(o.p.letter));
-    const w = L + W * px + 24, h = T + H * px + 70;
+    const w = L + W * px + 30, h = T + H * px + 92;
     return el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': esc(ay.label + ' against ' + ax.label) }, s);
   }
 
   /** Oscilloscope screen, 10 x 8 divisions, 5 minor ticks per division on the centre lines.
       o: {periodTicks} the time for one wave in minor ticks (0.2 division each). */
   function scope(o) {
-    const d = 44, W = 10, H = 8, L = 10, T = 10, w = L * 2 + W * d, h = T * 2 + H * d;
+    const d = 52, W = 10, H = 8, L = 10, T = 10, w = L * 2 + W * d, h = T * 2 + H * d;
     let s = el('rect', { x: L, y: T, width: W * d, height: H * d, rx: 10, class: 'sc-bg' });
     for (let i = 0; i <= W; i++) s += el('line', { x1: L + i * d, y1: T, x2: L + i * d, y2: T + H * d, class: 'sc-g' });
     for (let j = 0; j <= H; j++) s += el('line', { x1: L, y1: T + j * d, x2: L + W * d, y2: T + j * d, class: 'sc-g' });

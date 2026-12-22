@@ -52,7 +52,9 @@
       const sx = scaleOf(r, kx0), sy = scaleOf(r, ky0), qx = quantOf(r, kx0);
       let qy; do { qy = quantOf(r, ky0); } while (qy[0] === qx[0]);
       const ax = { big: sx[0], n: sx[1], nBig: 6, label: lab(qx) }, ay = { big: sy[0], n: sy[1], nBig: 5, label: lab(qy) };
-      const kx = kOff(r, sx[1], 6), ky = kOff(r, sy[1], 5);
+      let kx, ky;   // keep P clear of the edges so it and its letter sit inside the grid
+      do { kx = kOff(r, sx[1], 6); } while (kx < sx[1] / 2 || kx > 5.5 * sx[1]);
+      do { ky = kOff(r, sy[1], 5); } while (ky < sy[1] / 2 || ky > 4.5 * sy[1]);
       const a = which === 'x' ? [sx, kx, qx] : [sy, ky, qy];
       return { type: 'num', stem: 'What is the ' + a[2][0] + ' at P?',
         fig: G.graph({ x: ax, y: ay, p: { kx, ky, letter: 'P' } }),
@@ -65,8 +67,8 @@
       return { type: 'num', stem: 'One square across = ' + num(t) + ' ms. How long is one wave?',
         fig: G.scope({ periodTicks: p }), answer: Number((p * tick).toPrecision(10)), unit: 'ms',
         steps: [['one small division', num(t) + ' ÷ 5 = ' + num(tick) + ' ms'],
-          'one complete wave is ' + Math.floor(p / 5) + ' squares and ' + (p % 5) + ' small division' + (p % 5 === 1 ? '' : 's') + ', so ' + p + ' small divisions',
-          ['time', p + ' × ' + num(tick) + ' = ' + num(p * tick) + ' ms']] };
+          ['small divisions in one wave', Math.floor(p / 5) + ' × 5 + ' + (p % 5) + ' = ' + p],
+          ['time for one wave', p + ' × ' + num(tick) + ' = ' + num(Number((p * tick).toPrecision(10))) + ' ms']] };
     },
     /* Spot the error: a student's reading with one mistake. Later lines wrong only because of it are marked as carried. */
     spot(r) {
@@ -100,7 +102,10 @@
       // Near misses: the same big square cut into the other number of small squares, and a big square half or twice as big.
       const pool = WHOLE.concat(DEC), want = pick(r, pool), sw = small(want), big = want[0], n = want[1];
       const fix = x => Number(x.toPrecision(10));
-      const opts = [want, [big, n === 5 ? 10 : 5], n === 10 ? [fix(big / 2), n] : [fix(big * 2), n]];
+      const nice = v => /^(1|2|5)0*$|^0\.0*(1|2|5)$/.test(num(v));   // labels that real exam graphs use
+      const other = [big, n === 5 ? 10 : 5], used = [sw, small(other)].map(fix);
+      const third = [big / 2, big * 2, big / 5, big * 5].map(b => [fix(b), n]).find(o => nice(o[0]) && used.indexOf(fix(small(o))) < 0);
+      const opts = [want, other, third];
       for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
       const key = 'ABC'[opts.indexOf(want)];
       return { type: 'choice', stem: 'Which scale has one small square = ' + num(sw) + '?',
@@ -117,7 +122,7 @@
     hook: 'Count the gaps, not the lines.',
     how: {
       q: 'What is the current at P?',
-      fig: () => G.strip({ big: 0.5, n: 10, nBig: 3, start: 0, label: 'Current (A)', marks: [{ k: 16, letter: 'P' }] }).svg,
+      fig: () => G.strip({ big: 0.5, n: 10, nBig: 4, start: 0, label: 'Current (A)', marks: [{ k: 16, letter: 'P' }] }).svg,
       steps: [['one big square', '1.0 − 0.5 = 0.5 A'],
         ['small squares', '10'],
         ['one small square', '0.5 ÷ 10 = 0.05 A'],
