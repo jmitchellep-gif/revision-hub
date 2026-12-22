@@ -109,9 +109,9 @@ function ucLink(name){ return '<button class="linkbtn bs todo" data-uc="' + esc(
 function renderMap(){
   var rows = S.map(function(s){
     var d = DEMO[s.id], n = nextStep(s);
-    var when = d.state === "fading" ? '<span class="due">' + ic("warn") + (STORY ? "Review due now" : "Needs review now") + '</span>' : d.due ? esc(d.due) : '<span class="none">–</span>';
+    var when = '<span class="ml">Next review </span>' + (d.state === "fading" ? '<span class="due">' + ic("warn") + "Due now" + '</span>' : d.due ? esc(d.due) : '<span class="none">–</span>');
     return '<tr><td><a class="sn" href="#' + s.id + '">' + esc(s.name) + '</a><span class="s">' + s.pts.map(function(p){ return p.id; }).join(" · ") + '</span></td>' +
-      '<td>' + stateTag(s.id) + '</td><td>' + when + '</td>' +
+      '<td>' + stateTag(s.id) + '</td><td' + (d.due || d.state === "fading" ? '' : ' class="nodate"') + '>' + when + '</td>' +
       '<td><a class="btn sm" href="' + act(s, n.btn) + '">' + esc(n.btn) + '</a></td></tr>';
   }).join("");
   document.getElementById("main").innerHTML =
@@ -149,16 +149,21 @@ function nextStep(s){
     if (n.btn === "Fix it in the lab"){ n.btn = "Read the key idea card"; n.note = "Then a Star check."; }
     n.or = n.or.map(function(o){ return o === "Open the lab" ? "Spot the error" : o; }).filter(function(o, i, a){ return a.indexOf(o) === i && o !== n.btn; });
   }
+  if (!VIEWS.parts(s.id).length){
+    if (n.btn === "Try an exam question"){ n.btn = "Spot the error"; n.note = ""; }
+    n.or = n.or.filter(function(o){ return o !== "Try an exam question" && o !== n.btn; });
+  }
   return n;
 }
+function checkLen(d){ return d.state === "dark" ? "10 questions" : "4 to 6 questions"; }   // the Star check: 10 the first time, 4 to 6 after
 function nextStep0(s){
-  var d = DEMO[s.id];
+  var d = DEMO[s.id], xn = VIEWS.parts(s.id).length;
   if (d.state === "rescue") return {why: "Last Star check: 5 of 10. Most slips were on " + d.miss + ".", btn: "Fix it in the lab", note: hasLab(s) ? "Opens " + s.lab[0].name + " in Learn mode, then a Star check." : "", or: ["Read the key idea card", "Spot the error"]};
-  if (d.state === "fading") return {why: STORY ? "This star is fading. A short Star check keeps it bright." : "Needs review. A short Star check keeps it strong.", btn: "Start Star check", note: "5 questions", or: ["Learn first", "Try an exam question"]};
-  if (d.state === "lit" && !d.due) return {why: (STORY ? "Lit." : "Secure.") + " A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : "strong") + ".", btn: "Start Star check", note: "4 to 6 questions", or: ["Try an exam question", "Learn first"]};
-  if (d.state === "lit") return {why: (d.due ? "Next review " + d.due + "." : (STORY ? "Lit." : "Secure.") + " A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : "strong") + ".") + " Push it further with a real exam question.", btn: "Try an exam question", note: s.exam.parts + " to choose from", or: ["Spot the error", "Open the lab"]};
-  if (d.state === "tried") return {why: "Started. A Star check at " + CosmosStars.lightMark(targetOf()) + "% " + (STORY ? "lights it." : "makes it secure."), btn: "Start Star check", note: "10 questions", or: ["Learn first", "Open the lab"]};
-  return {why: (STORY ? "Not lit yet." : "Not started.") + " A first Star check shows where you are.", btn: "Start Star check", note: "10 questions", or: ["Learn first", "Open the lab"]};
+  if (d.state === "fading") return {why: STORY ? "This star is fading. A short Star check keeps it bright." : "Needs review. A short Star check keeps it strong.", btn: "Start Star check", note: checkLen(d), or: ["Learn first", "Try an exam question"]};
+  if (d.state === "lit" && !d.due) return {why: (STORY ? "Lit." : "Secure.") + " A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : "strong") + ".", btn: "Start Star check", note: checkLen(d), or: ["Try an exam question", "Learn first"]};
+  if (d.state === "lit") return {why: (d.due ? "Next review " + d.due + "." : (STORY ? "Lit." : "Secure.") + " A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : "strong") + ".") + " Push it further with a real exam question.", btn: "Try an exam question", note: xn + " to choose from", or: ["Spot the error", "Open the lab"]};
+  if (d.state === "tried") return {why: "Started. A Star check at " + CosmosStars.lightMark(targetOf()) + "% " + (STORY ? "lights it." : "makes it secure."), btn: "Start Star check", note: checkLen(d), or: ["Learn first", "Open the lab"]};
+  return {why: (STORY ? "Not lit yet." : "Not started.") + " A first Star check shows where you are.", btn: "Start Star check", note: checkLen(d), or: ["Learn first", "Open the lab"]};
 }
 
 function labUrl(l, mode, id){ return PAGE.lab && l ? '../sims/' + PAGE.lab.file + '#sim=' + l.sim + '&mode=' + mode + '&from=' + id : '#' + id + '/lab'; }
@@ -245,9 +250,9 @@ function renderStar(id){
     return '<li><a href="#' + id + '/exam/' + encodeURIComponent(p.id) + '"><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(p.cmd || p.type) + (p.opts.length ? ' · marked for you' : '') + '</span><span class="txt">' + esc(p.text.split("\n")[0].replace(/\*\*/g, "")) + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span></a></li>'; }).join("");
   var target = targetOf();
   var LIGHT = CosmosStars.lightMark(target);   // the mark that lights a star, set in ../star-rules.js
-  var mine = (window.COSMOS_RESULTS ? window.COSMOS_RESULTS() : []).filter(function(r){ return r.star === id && !r.t; })   // older rows saved without a time.map(function(r){ return [r.date, r.kind, r.got, r.of, 100 * r.got / r.of >= LIGHT]; });
-  var hall = d.hist.concat(mine);
-  var hist = hall.length ? hall.map(function(h){ return '<span class="h"><span class="' + (h[4] ? "ok" : "no") + '">' + ic(h[4] ? "tick" : "cross") + '</span>' + esc(h[0]) + ' · ' + esc(h[1]) + ' ' + h[2] + '/' + h[3] + '</span>'; }).join("") : '<p>Nothing yet.</p>';
+  var mine = (window.COSMOS_RESULTS ? window.COSMOS_RESULTS() : []).filter(function(r){ return r.star === id && !r.t; }).map(function(r){ return [r.date, r.kind, r.got, r.of, 100 * r.got / r.of >= LIGHT]; });
+  var hall = d.hist.concat(mine);   // rows saved without a time (labs, older checks) are listed but can't count yet
+  var hist = hall.length ? hall.map(function(h){ return '<span class="h">' + esc(h[0]) + ' · ' + esc(h[1]) + ' ' + h[2] + '/' + h[3] + '</span>'; }).join("") : '<p>Nothing yet.</p>';
   document.getElementById("main").innerHTML =
     '<div class="headrow"><div class="grow"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px"><span class="chip">' + s.id + ' · ' + esc(s.sub) + '</span>' + stateTag(id) + '</div>' +
       '<h1 class="title">' + esc(s.name) + '</h1><div class="pts">' + s.pts.map(function(p){ return p.id; }).join(" · ") + '</div></div>' +
@@ -262,17 +267,17 @@ function renderStar(id){
           '<div class="modes">' + [["explore", "Explore"], ["learn", "Learn"], ["check", "Check"]].map(function(m){ return '<a class="chip go" href="' + labUrl(l, m[0], s.id) + '">' + m[1] + '</a>'; }).join("") + '</div></div>'; }).join("") +
         '</section>') +
       '<section class="box"><h2>' + ic("check") + 'Star check</h2>' +
-        '<p>' + (d.state === "dark" ? '10 questions' : '4 to 6 questions') + '. ' + (STORY ? 'Lights' : 'Secure') + ' at ' + LIGHT + '%.</p>' +
+        '<p>' + checkLen(d) + '.' + (d.stage < 2 ? ' ' + (STORY ? 'Lights' : 'Secure') + ' at ' + LIGHT + '%.' : '') + '</p>' +
         '<div class="acts">' + (s.check.questions ? '<a class="btn" href="' + checkUrl(s.id, "check") + '">Start Star check</a>' : ucBtn("Start Star check", "Star check: " + s.name)) + '</div></section>' +
       '<section class="box wide"><h2>' + ic("spot") + 'Spot the error</h2><p>' + s.practice + ' worked answers, each with one mistake to find and fix.</p>' +
         '<div class="acts">' + (s.practice ? '<a class="btn" href="' + checkUrl(s.id, "spot") + '">Spot the error</a>' : ucBtn("Spot the error", "Spot the error: " + s.name)) + '</div></section>' +
       '<section class="box wide"><h2>' + ic("paper") + 'Exam questions</h2>' +
         (xp.length ? '<p>' + xp.length + ' questions from past papers, ' + xm + ' marks.</p>' : '') +
         '<ul class="ex">' + ex + '</ul>' +
-        '<div class="acts">' + (xp.length ? '<a class="btn" href="#' + s.id + '/exam">All ' + xp.length + ' exam questions</a>' : bs("part", "All " + s.exam.parts + " released parts need diagrams")) + '</div></section>' +
+        '<div class="acts">' + (xp.length ? '<a class="btn" href="#' + s.id + '/exam">All ' + xp.length + ' exam questions</a>' : bs("todo", "Under construction")) + '</div></section>' +
       '<section class="box wide fcbox"><h2>Forgetting curve</h2><div id="fc"></div></section>' +
       '<div class="split' + (STORY ? '' : ' one') + '"><section class="box"><h2>Your evidence</h2><div class="hist">' + hist + '</div></section>' +
-      (STORY ? '<section class="box"><h2>When it lights' + bs("todo", "Cards being designed") + '</h2><div class="reward"><div class="card">Quote card</div><p>Lighting a star can earn a quote card: a real photo with a quote on it.</p></div></section>' : '') + '</div>' +
+      (STORY ? '<section class="box"><h2>When it lights' + bs("todo", "Under construction") + '</h2><div class="reward"><div class="card">Quote card</div><p>Lighting a star can earn a quote card: a real photo with a quote on it.</p></div></section>' : '') + '</div>' +
     '</div>';
 }
 

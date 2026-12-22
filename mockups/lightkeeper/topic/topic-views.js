@@ -126,7 +126,7 @@ function renderExamList(s){
       (l ? '<span class="done">' + ic("tick") + l.got + '/' + l.of + '</span>' : '') + '</a>';
   }).join("");
   $("#main").innerHTML = head(s, "Exam questions: " + s.name) +
-    '<p class="lead">' + ps.length + ' real exam question parts from released papers, without diagrams. Answer first, then mark it with the examiners\' mark scheme.</p>' +
+    '<p class="lead">' + ps.length + ' questions from past papers.</p>' +
     '<div class="plist">' + rows + '</div>';
 }
 
@@ -168,7 +168,7 @@ function questionHTML(p, st, lock){
       return '<button class="opt' + cls + '" data-pick="' + o[0] + '"' + (lock ? ' disabled' : '') + '><b>' + o[0] + '</b><span>' + rich(o[1]) + '</span>' + mark + '</button>'; }).join("") + '</div>';
   } else {
     h += onPaper(p) ? (lock ? '<div class="ans locked"><span class="none">Drawn on paper.</span></div>' : '')
-       : lock ? '<div class="ans locked">' + highlight(st.ans, p) + '</div>'
+       : lock ? '<div class="ans locked">' + (getGuided() ? highlight(st.ans, p) : (String(st.ans).trim() ? esc(st.ans).replace(/\n/g, "<br>") : '<span class="none">No answer written.</span>')) + '</div>'
               : '<textarea class="ans" data-ans rows="' + Math.min(10, 2 + p.marks * 2) + '" aria-label="' + (p.ans ? "Your working" : "Your answer") + '" spellcheck="true">' + esc(st.ans) + '</textarea>';
     h += finalHTML(p, st, lock);
   }

@@ -305,3 +305,5 @@ input,select,textarea,button{font:inherit}
   .smap tr{padding:12px 14px;border-bottom:1px solid var(--edge)}
   .smap td{border:0;padding:4px 0}
 }
+.smap .ml{display:none}
+@media (max-width:760px){ .smap .ml{display:inline;color:var(--mut)} .smap td.nodate{display:none} }
