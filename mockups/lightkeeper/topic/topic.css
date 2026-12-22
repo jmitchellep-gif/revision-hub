@@ -248,3 +248,9 @@ table.map td:last-child{padding-bottom:14px}
 .mfoot{display:flex;gap:10px;justify-content:space-between;padding:0 24px 20px}
 .uc-k{display:block;margin-bottom:8px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .modal h2{margin:0;font:800 1.5rem/1.25 var(--font-head)}
+/* phones: long button labels wrap; the review results bar shrinks so the table fits */
+@media (max-width:600px){
+  .after .btn{white-space:normal;text-align:center;min-height:var(--tap);height:auto;padding-top:8px;padding-bottom:8px}
+  .rtab .bar{width:48px;margin-right:6px}
+  .rtab th,.rtab td{padding:8px 6px}
+}

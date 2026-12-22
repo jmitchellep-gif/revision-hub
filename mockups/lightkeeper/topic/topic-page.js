@@ -187,7 +187,7 @@ function renderStar(id){
     '<div class="grid">' +
       '<section class="box learn"><h2>' + ic("book") + 'Learn</h2><p>One card per spec point: the key idea, a worked example and the common mistake.</p>' + ki +
         '<div class="acts">' + (hasLearn(s) ? '<a class="btn" href="#' + s.id + '/learn">Open Learn</a>' : ucBtn("Open Learn", "Learn: " + s.name)) + '</div></section>' +
-      (!hasLab(s) ? '<section class="box"><h2>' + ic("flask") + esc(PAGE.lab ? PAGE.lab.name : PAGE.name + " lab") + bs("todo", "Under construction") + '</h2><div class="acts">' + ucBtn("Open the lab", PAGE.name + " lab") + '</div></section>' :
+      (!hasLab(s) ? '<section class="box"><h2>' + ic("flask") + esc(PAGE.lab ? PAGE.lab.name : "Lab") + bs("todo", "Under construction") + '</h2><div class="acts">' + ucBtn("Open the lab", PAGE.name + " lab") + '</div></section>' :
       '<section class="box"><h2>' + ic("flask") + esc(PAGE.lab.name) + '</h2>' + s.lab.map(function(l){ return '<div class="labsec"><p><b style="color:var(--ink)">' + esc(l.name) + '.</b> ' + esc(l.does) + (l.also ? ' <span class="also">' + esc(l.also) + '</span>' : '') + '</p>' +
           '<div class="modes">' + [["explore", "Explore"], ["learn", "Learn"], ["check", "Check"]].map(function(m){ return '<a class="chip go" href="' + labUrl(l, m[0], s.id) + '">' + m[1] + '</a>'; }).join("") + '</div></div>'; }).join("") +
         '<p>The lab\'s own Check questions count as evidence for this star.</p></section>') +

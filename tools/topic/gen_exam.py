@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 P = lambda *a: os.path.join(ROOT, *a)
 MON = {"01": "Jan", "06": "Jun", "11": "Nov", "05": "May", "10": "Oct"}
 EMBARGO = re.compile(r"-(2511|2606)(-R)?$")
-TOPICS = {1: "forces", 2: "electricity", 3: "waves", 4: "energy", 5: "solids-liquids-gases",
+TOPICS = {1: "forces", 2: "electricity", 3: "waves", 4: "energy", 5: "matter",
           6: "magnetism", 7: "radioactivity", 8: "astrophysics"}
 SLUG2T = {v: k for k, v in TOPICS.items()}
 

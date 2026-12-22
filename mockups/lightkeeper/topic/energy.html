@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmos · Energy resources and energy transfers, star by star</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="topic.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" id="homeLink" href="../home-plain.html" title="Home">Cosmos</a>
+  <span class="crumb"><a id="homeCrumb" href="../home-plain.html">Home</a> › Energy resources and energy transfers</span>
+  <div class="who" id="who"><span>Demo student</span><span>Target 6</span></div>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<script>
+(function(){ // back to whichever Home (story or plain) or dashboard the student came from
+  var r = document.referrer, k = "cosmos-home", h;
+  try { if (r && new URL(r).origin === location.origin && !/\/(topic|questions|sims)\//.test(new URL(r).pathname)) sessionStorage.setItem(k, r.split("#")[0]); h = sessionStorage.getItem(k); } catch (e) {}
+  if (h) { document.getElementById("homeLink").href = h; document.getElementById("homeCrumb").href = h; }
+})();
+/* This topic. Everything else is shared: topic.css, topic-page.js (map and star pages), topic-views.js (Learn, exam questions, topic review). */
+window.COSMOS_PAGE = {slug: "energy", name: "Energy resources and energy transfers", t: 4, lab: null,
+  /* made-up progress for the page's own sample student; a demo student chosen from the Demo tab replaces it */
+  demo: null};
+</script>
+<script src="../data.js"></script><script src="../stars.js"></script><script src="../student.js"></script>
+<!-- energy-stars.js and energy-learn.js go here once the question bank strand writes them -->
+<script src="energy-exam.js"></script>
+<script src="../questions/mark.js"></script><script src="../questions/energy-data.js"></script>
+<script src="topic-page.js"></script>
+<script src="topic-views.js"></script>
+<script>route();</script>
+</body>
+</html>
