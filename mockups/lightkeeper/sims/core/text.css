@@ -13,5 +13,7 @@
 .panel .checkbar .cb-num{flex-wrap:nowrap}
 .panel .checkbar .cb-num:has(>.btn){flex-wrap:wrap}
 .panel .checkbar .cb-num input{width:104px}
+#panel{overflow-y:auto}
+.ddlab .spot .ddz.nm .zl,.lb-miss .btn,.lb-acts .btn,.lb-msg,.lb-sub{font-size:1rem}
 /* the pop-up already says how to get it, so the panel does not repeat it */
 .app:has(#cpop:not(.hidden)) #checkbar .cb-fb{display:none}

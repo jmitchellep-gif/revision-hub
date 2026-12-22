@@ -1486,12 +1486,13 @@ function fitKey(bar){ const s = app.sim; if(!s) return ''; if(bar.id === 'checkb
   const L = LRN[s.id]; return L ? ['l', s.id, L.i, L.ph, L.view, L.pick, W > 1150].join('|') : ''; }
 function fitBar(bar){ if(!bar || bar.classList.contains('hidden') || !bar.closest('.panel')) return;
   const k = fitKey(bar); let z = parseFloat(bar.style.getPropertyValue('--fz')) || 1;
-  if(k !== bar.dataset.fitk){ bar.dataset.fitk = k; z = 1; bar.style.setProperty('--fz', 1); if(fitOver(bar)){ /* v29 (item 416): too tall at normal size, so shrink a little (down to 80%) */ while(z > .8 + 1e-9 && fitOver(bar)){ z -= FIT.step; bar.style.setProperty('--fz', z.toFixed(2)); } return; }
+  if(k !== bar.dataset.fitk){ bar.dataset.fitk = k; z = 1; bar.style.setProperty('--fz', 1); if(fitOver(bar)){ /* v29 (item 416): too tall at normal size, so shrink a little (down to 80%) */ while(z > 1 + 1e-9 && fitOver(bar)){ z -= FIT.step; bar.style.setProperty('--fz', z.toFixed(2)); } return; }
     while(z + FIT.step <= FIT.max + 1e-9){ bar.style.setProperty('--fz', (z + FIT.step).toFixed(2)); if(fitOver(bar)){ bar.style.setProperty('--fz', z.toFixed(2)); break; } z += FIT.step; } return; }
-  while(z > .8 + 1e-9 && fitOver(bar)){ z -= FIT.step; bar.style.setProperty('--fz', z.toFixed(2)); } }
+  while(z > 1 + 1e-9 && fitOver(bar)){ z -= FIT.step; bar.style.setProperty('--fz', z.toFixed(2)); } }
 { const rl = renderLearn, rc = renderCheck;
   renderLearn = function(){ rl(); fitBar($('#learnbar')); };
   renderCheck = function(){ rc(); fitBar($('#checkbar')); };
+  document.fonts.ready.then(() => dispatchEvent(new Event('resize')));
   addEventListener('resize', () => { for(const b of [$('#learnbar'), $('#checkbar')]) if(b){ delete b.dataset.fitk; fitBar(b); } }); }
 { const st = document.createElement('style'); st.textContent = `.panel .checkbar:not(.learnbar) > :not(.cb-top), .panel .learnbar > :not(.cb-top):not(.lb-foot){zoom:var(--fz,1)}`; document.head.appendChild(st); }
 /* v26 (item 352): the same for the pop-ups in the middle (Learn questions, explanations, Check result cards) */

@@ -22,14 +22,14 @@ function eSym(kind, x, y, o = {}){
 
 /* axes that can go negative. o: {vmax, imax, vstep, istep, idp, neg, vl, il, title}. Returns {X, Y, L, T, Wd, Ht}. */
 function ivAxes(r, o){
-  const lo = o.neg ? -1 : 0, L = r.x + (o.neg ? 54 : 62), T = r.y + 14, Wd = r.x + r.w - 16 - L, Ht = r.h - (o.neg ? 50 : 62), X = v => L + (v - lo*o.vmax)/(o.vmax*(1 - lo))*Wd, Y = i => T + Ht - (i - lo*o.imax)/(o.imax*(1 - lo))*Ht;
+  const lo = o.neg ? -1 : 0, L = r.x + (o.neg ? 54 : 74), T = r.y + 14, Wd = r.x + r.w - 16 - L, Ht = r.h - (o.neg ? 50 : 62), X = v => L + (v - lo*o.vmax)/(o.vmax*(1 - lo))*Wd, Y = i => T + Ht - (i - lo*o.imax)/(o.imax*(1 - lo))*Ht;
   ctx.save(); ctx.strokeStyle = 'rgba(159,195,208,.16)'; ctx.lineWidth = 1; ctx.beginPath();
   const vs = [], is = []; for(let v = lo*o.vmax; v <= o.vmax + 1e-9; v += o.vstep) vs.push(+v.toFixed(6)); for(let i = lo*o.imax; i <= o.imax + 1e-9; i += o.istep) is.push(+i.toFixed(6));
   if(!o.sketch){ for(const v of vs){ ctx.moveTo(X(v) + .5, T); ctx.lineTo(X(v) + .5, T + Ht); } for(const i of is){ ctx.moveTo(L, Y(i) + .5); ctx.lineTo(L + Wd, Y(i) + .5); } ctx.stroke(); }
   ctx.strokeStyle = '#cfe0e6'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(L, Y(0)); ctx.lineTo(L + Wd, Y(0)); ctx.moveTo(X(0), T); ctx.lineTo(X(0), T + Ht); ctx.stroke(); ctx.restore();
   const z = o.size || 15;
   if(!o.sketch){ for(const v of vs) if(v || !o.neg) txt(eN(v), X(v), Y(0) + 12, {size:z, color:'#cfe0e6', align:'center'}); for(const i of is) if(i) txt(eN(i, o.idp == null ? 1 : o.idp), X(0) - 7, Y(i), {size:z, color:'#cfe0e6', align:'right'}); }
-  txt('Voltage (V)', L + Wd/2, T + Ht + (o.neg ? 20 : 34), {size:15, w:700, align:'center', color:EC.V}); ctx.save(); ctx.translate(L - (o.neg ? 33 : 46), T + Ht/2); ctx.rotate(-Math.PI/2); txt('Current (A)', 0, 0, {size:15, w:700, align:'center', color:EC.I}); ctx.restore();
+  txt('Voltage (V)', L + Wd/2, T + Ht + (o.neg ? 20 : 34), {size:15, w:700, align:'center', color:EC.V}); ctx.save(); ctx.translate(L - (o.neg ? 33 : 58), T + Ht/2); ctx.rotate(-Math.PI/2); txt('Current (A)', 0, 0, {size:15, w:700, align:'center', color:EC.I}); ctx.restore();
   return {X, Y, L, T, Wd, Ht}; }
 function ivCurve(g, pts, col, o = {}){ ctx.save(); ctx.beginPath(); ctx.rect(g.L - 1, g.T - 1, g.Wd + 2, g.Ht + 2); ctx.clip(); ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.lineJoin = 'round'; if(o.dash) ctx.setLineDash([7, 6]); ctx.beginPath(); pts.forEach(([v, i], k) => k ? ctx.lineTo(g.X(v), g.Y(i)) : ctx.moveTo(g.X(v), g.Y(i))); ctx.stroke(); ctx.restore(); }
 
@@ -41,11 +41,16 @@ function figCircuit(r, o = {}){
   eSym(o.supply || 'battery', o.variable ? cx - w*.22 : cx, y0); if(o.variable) eSym('variable', cx + w*.22, y0);
   if(!o.noA){ const ay = (y0 + y1)/2; eSym('A', x1, ay, {blank:/A/.test(o.blank || '')}); if(o.I) pill(o.I, x1 + 28, ay, {size:15, w:800, bar:EC.I}); }
   eSym(o.comp || 'resistor', cx, y1); if(o.R) pill(o.R, cx, y1 - 30, {align:'center', size:15, w:800, bar:EC.R});
-  if(!o.noV){ eSym('V', cx, yv, {blank:/V/.test(o.blank || '')}); if(o.V) pill(o.V, cx + 28, yv + 12, {size:15, w:800, bar:EC.V}); }
+  if(!o.noV){ eSym('V', cx, yv, {blank:/V/.test(o.blank || '')}); if(o.V) pill(o.V, cx + 66, yv, {size:15, w:800, bar:EC.V}); }
   if(o.Vs) pill(o.Vs, cx, y0 - 32, {align:'center', size:15, w:800, bar:EC.V}); }
 const circuitFig = (title, o) => () => figCircuit(boardBg(title), o);
 /* an empty board, for questions with cards to drag or tick */
 function boardB0(title){ boardBg(title); }
+
+/* numbers stay with their units and equations stay whole at line ends. Goes through a step, a question, or a list of either */
+const eNbS = s => /<(svg|span class="ework)/.test(s) ? s : s.replace(/(\d) (?=(?:A|V|Ω|mA|mV|kV|C|mC|J|kJ|MJ|W|kW|s|ms|min|minutes|hours|lux|kΩ|°C)(?![a-z]))/g, '$1\u00a0').replace(/ ([=×÷]) /g, '\u00a0$1\u00a0');
+function eNb(x){ if(typeof x === 'string') return eNbS(x); if(!x || typeof x !== 'object' || x.nodeType) return typeof x === 'function' && !x.length && !x.nb ? Object.assign(() => { const r = x(); return r && typeof r === 'object' && r.kind ? eNb(r) : r; }, {nb:1}) : x;
+  for(const k of Object.keys(x)) if(!['setup', 'test', 'fig', 'prog', 'wrong', 'gate', 'check', 'ans', 'id', 'mode', 'type', 'allow', 'glow'].includes(k)) x[k] = eNb(x[k]); return x; }
 
 /* ----- one section of the lab, with the parts every section shares -----
    o: {id, name, icon, base: settings at the start of every step and question, cards: [[title, equation, text, try, control boxes to pick out]],
@@ -66,7 +71,7 @@ function eSec(o){ const s = Object.assign({
   cardNow(){ return this.card || this.autoCard || 1; },
   info(){ const n = this.cardNow(), c = o.cards[n - 1]; return infoCardsHTML(this.CARDS, n, (c[1] ? [].concat(c[1]) : []).map(e => `<div class="eqd" style="font-size:1.05rem">${e}</div>`).join(''), c[2], c[3]); },
   drawFocus(){ const f = this.focusOn && this.card && app.mode === 'explore' ? o.cards[this.card - 1][4] : null; focusBoxes(!!f, f || []); },
-  checkGen(){ const T = this.checks(), M = {}; T.forEach((t, i) => (M['S' + t[1]] = M['S' + t[1]] || []).push(i + 1)); LAB.starsOf[this.id] = M; const l = T.map(t => t[2]); l.lv = T.map(t => t[0]).join(''); return makeSet(l, 10, 3); }}, o);
+  checkGen(){ const T = eNb(this.checks()), M = {}; T.forEach((t, i) => (M['S' + t[1]] = M['S' + t[1]] || []).push(i + 1)); LAB.starsOf[this.id] = M; const l = T.map(t => t[2]); l.lv = T.map(t => t[0]).join(''); return makeSet(l, 10, 3); }}, o);
   LAB.starsOf[o.id] = {}; SIMS.push(s); return s; }
 /* the stage in two parts: a picture above the controls. Returns the picture's box. */
 function eStage(title, ctl = 164){ drawLab(H - ctl, {deco:[], lamps:[W*.25, W*.75]}); const b = {x:12, y:12, w:W - 24, h:H - ctl - 24}; panelBox(b.x, b.y, b.w, b.h, title); return b; }
