@@ -273,4 +273,4 @@ Proposal only (`docs/reward-paths.md`, draft 3). John (22 Dec): photos from his 
 | Rocketry 7: Falcon 9 reflight, 2017 | Night photo of a Falcon 9 landing on land | **Doesn't show the card's event.** The 2017 reflight landed on a ship at sea. Find a SpaceX photo of the SES-10 booster (check its licence) | To find |
 | Rocketry 8: Artemis II, 2026 | Not in the slides | NASA's Artemis II launch or crew photo | To choose |
 | Rocketry slides' flags | Russian flags on the Soviet missions | Don't reuse: the missions were Soviet, not Russian, and flags are graphics | Dropped |
-| Space images 1 to 8 | Not taken from the slides | Blue Marble, Earthrise, The Day the Earth Smiled, Pale Blue Dot, Pillars of Creation (Webb), M87* (EHT), Hubble Deep Field, Webb's First Deep Field: the agencies' own full-size copies, each with its credit line checked | To download |
+| Space images 1 to 8 | Not taken from the slides | Blue Marble, Earthrise, Pluto's heart (New Horizons), Pale Blue Dot, Pillars of Creation (Hubble 1995), M87* (EHT), Hubble Deep Field, Webb's First Deep Field: the agencies' own full-size copies, each with its credit line checked | To download |

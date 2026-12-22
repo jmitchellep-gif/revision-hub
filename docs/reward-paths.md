@@ -75,20 +75,20 @@ The V-2 is kept because John's own timeline includes it. Its card back must say 
 
 ## Space images (8): what you keep
 
-Real photos only, in order, each one taken further from home, so remembering what you've learnt carries you outward.
+The most famous space photos (John, 22 Dec), none repeated from the rocketry cards. They come in order, each taken further from home, so remembering what you've learnt carries you outward.
 
 | # | Unlocked by | Photo | Licence |
 | --- | --- | --- | --- |
 | 1 | Your first fading star brought back | The Blue Marble: the whole Earth (Apollo 17, 1972) | NASA |
 | 2 | A star kept lit through its 1-week review | Earthrise: Earth from the Moon (Apollo 8, 1968) | NASA |
-| 3 | A star kept lit through its 1-month review | The Day the Earth Smiled: Earth from Saturn (Cassini, 2013) | NASA |
+| 3 | A star kept lit through its 1-month review | Pluto's heart (New Horizons, 2015) | NASA |
 | 4 | The shutters open | Pale Blue Dot: Earth from 6 billion km (Voyager 1, 1990) | NASA |
-| 5 | A star kept lit through its 3-month review | Pillars of Creation, in our own galaxy (Webb, 2022) | NASA/ESA/CSA, CC BY 4.0 |
-| 6 | 25 fading stars brought back | M87*, a black hole in another galaxy (Event Horizon Telescope, 2019) | EHT, CC BY 4.0 (to check) |
+| 5 | A star kept lit through its 3-month review | Pillars of Creation (Hubble, 1995) | NASA/ESA |
+| 6 | 25 fading stars brought back | M87*, the first photo of a black hole (Event Horizon Telescope, 2019) | EHT, CC BY 4.0 (to check) |
 | 7 | An arm still fully lit a month after its book | The Hubble Deep Field (1995) | NASA/ESA |
 | 8 | Every star lit on the same day | Webb's First Deep Field (2022) | NASA/ESA/CSA, CC BY 4.0 |
 
-Each photo's own credit line is checked when it's added, because NASA marks a few images as owned by others.
+The Pale Blue Dot is already the photo in the story's shutters moment, so here the reward is that same photo, kept in the collection. Each photo's own credit line is checked when it's added, because NASA marks a few images as owned by others.
 
 ## What this replaces
 
