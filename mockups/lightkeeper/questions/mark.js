@@ -18,6 +18,8 @@
   function normText(s) {
     s = String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");   // Müller -> muller
     s = s.replace(/²/g, "2").replace(/³/g, "3");   // m² reads like m^2 and m2
+    s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(d[0]) >= 0 ? d.split("").map(function (c) { return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).join("") : d; });   // ¹⁴C reads like 14C
+    s = s.replace(/(beta|β)\s*\+/g, "$1 plus").replace(/(beta|β)\s*[-−–]/g, "$1");   // beta+ is a positron, never plain beta; beta− is plain beta
     s = s.replace(/[‐-―\-_/]/g, " ");          // hyphens and slashes count as spaces
     s = s.replace(/[^a-z0-9\u03b1-\u03c9 ]/g, "");         // drop punctuation (keep Greek letters: α, β, γ)
     s = s.replace(/\s+/g, " ").trim();
@@ -82,7 +84,7 @@
     "irradiation", "contamination", "moderator", "control rod", "shielding", "shell", "shells", "orbit", "orbits", "energy level",
     "energy levels", "background", "geiger", "film", "atomic mass", "nucleus", "element", "elements", "electrons", "neutrons", "protons"];
   // Real words that are one letter from an answer but never a slip for it (off-course words, so not used to block "Did you mean?").
-  var NOT_A_SLIP = CONFUSABLE.concat(["light", "night", "fight", "sight", "tight", "might", "bright", "ball", "hall", "walk", "well", "wail", "neutrino", "neutrinos", "moment", "moments", "momentum", "internal", "external", "isotone", "isotones", "positron", "positrons", "photons", "nucleons", "modulator", "modulators",
+  var NOT_A_SLIP = CONFUSABLE.concat(["inactivity", "light", "night", "fight", "sight", "tight", "might", "bright", "ball", "hall", "walk", "well", "wail", "neutrino", "neutrinos", "moment", "moments", "momentum", "internal", "external", "isotone", "isotones", "positron", "positrons", "photons", "nucleons", "modulator", "modulators",
     "increase", "increases", "increased", "decrease", "decreases", "decreased",
     "bolt", "bolts", "race", "rat", "rats", "rage", "snaps", "late", "rare", "alternative", "iron", "irons", "elastic", "increasing", "decreasing", "accelerating", "decelerating", "stretched", "unstretched", "loaded", "unloaded", "balanced", "unbalanced", "thrust", "upthrust", "acceleration", "round", "around", "height", "deceleration", "reflection", "reflections", "refraction", "refractions", "reflected", "refracted", "reflect", "refract", "violent", "conduction", "convection", "conductor", "conductors", "convector", "conducted", "convected", "emitter", "emitters", "absorber", "absorbers", "plastic", "water"]);
   function soundSuggest(item, answer) {
