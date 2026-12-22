@@ -58,7 +58,7 @@
  },
  "P5.21": {
   "key": [
-   "For a fixed mass of gas at constant volume: p₁ ÷ T₁ = p₂ ÷ T₂. It is on the equation sheet.",
+   "For a fixed mass of gas at constant volume: p₁ ÷ T₁ = p₂ ÷ T₂.",
    "T must be in kelvin (°C + 273). If the answer is wanted in °C, subtract 273 at the end.",
    "Pressures can be in Pa or kPa, as long as both are in the same unit.",
    "Use it when the volume is fixed (a rigid can or tank). If the temperature is fixed and the volume changes, use p₁V₁ = p₂V₂ instead."
@@ -80,7 +80,7 @@
  },
  "P5.22": {
   "key": [
-   "For a fixed mass of gas at constant temperature: p₁V₁ = p₂V₂. It is on the equation sheet.",
+   "For a fixed mass of gas at constant temperature: p₁V₁ = p₂V₂.",
    "A smaller volume gives a larger pressure: halve the volume and the pressure doubles.",
    "Both pressures must be in the same unit (1 kPa = 1000 Pa), and both volumes in the same unit. Check the power of ten and the size of your answer."
   ],

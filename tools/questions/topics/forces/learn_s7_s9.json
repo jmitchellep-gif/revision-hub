@@ -19,7 +19,7 @@
  },
  "P1.17": {
   "key": [
-   "F = m × a: F is the resultant force in N, m is the mass in kg and a is the acceleration in m/s². Learn this equation well enough to write it down and use it: papers can ask you to state it.",
+   "F = m × a: F is the resultant force in N, m is the mass in kg and a is the acceleration in m/s². Know when to use it, how to rearrange it and which units go in.",
    "Use the resultant force: forces one way minus forces the other way. Include the weight when the forces act up and down (rockets, lifts, falling objects), and any resistive forces.",
    "Convert first: kN × 1000 gives N; grams ÷ 1000 gives kg. Rearrange: a = F ÷ m and m = F ÷ a.",
    "A bigger resultant force gives a bigger acceleration; a bigger mass gives a smaller one."
@@ -42,7 +42,7 @@
  },
  "P1.18": {
   "key": [
-   "W = m × g: weight W in newtons (N), mass m in kilograms (kg), gravitational field strength g in N/kg. On Earth, g = 10 N/kg. Learn this equation well enough to write it down and use it: papers can ask you to state it.",
+   "W = m × g: weight W in newtons (N), mass m in kilograms (kg), gravitational field strength g in N/kg. On Earth, g = 10 N/kg. Know when to use it, how to rearrange it and which units go in.",
    "Weight is a force, so it is measured in N. Mass is the amount of matter, in kg, and is the same everywhere.",
    "g is smaller on the Moon (about 1.6 N/kg), so an object weighs less there, but its mass doesn't change.",
    "Convert grams to kilograms first (÷ 1000). Rearrange: m = W ÷ g."

@@ -74,7 +74,7 @@
  },
  "P8.6": {
   "key": [
-   "orbital speed = (2 × π × orbital radius) ÷ time period, v = 2πr ÷ T. It is on the equation sheet.",
+   "orbital speed = (2 × π × orbital radius) ÷ time period, v = 2πr ÷ T.",
    "2πr is the distance round one orbit. Use v in m/s, r in m, T in s.",
    "Convert first: km × 1000; minutes × 60; hours × 3600; days × 86 400. Rearrange: T = 2πr ÷ v, r = vT ÷ 2π.",
    "r is measured from the centre of the body being orbited: height above the surface = r − the body's radius."

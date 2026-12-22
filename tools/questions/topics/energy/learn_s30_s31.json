@@ -38,7 +38,7 @@
    "Efficiency = (useful energy output ÷ total energy output) × 100%. The total energy output equals the total energy supplied, because energy is conserved.",
    "Give efficiency as a decimal (0.35) or a percentage (35%), never with a unit such as J. It can never be more than 100%.",
    "Rearrange: useful output = efficiency × energy supplied; energy supplied = useful output ÷ efficiency (efficiency as a decimal). Put both energies in the same unit first.",
-   "Learn this equation well enough to write it down and use it: papers can ask you to state it."
+   "Know when to use it, how to rearrange it and which units go in."
   ],
   "ex": {
    "q": "A lamp is supplied with 2.5 kJ and transfers 400 J usefully. Find its efficiency.",

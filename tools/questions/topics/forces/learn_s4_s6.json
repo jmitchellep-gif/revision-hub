@@ -1,7 +1,7 @@
 {
  "P1.6": {
   "key": [
-   "Acceleration = change in velocity ÷ time taken: a = (v − u) ÷ t, in m/s². u is the starting velocity, v the final velocity. Learn this equation well enough to write it down and use it: papers can ask you to state it.",
+   "Acceleration = change in velocity ÷ time taken: a = (v − u) ÷ t, in m/s². u is the starting velocity, v the final velocity. Know when to use it, how to rearrange it and which units go in.",
    "Write 'change in velocity', not just 'velocity'. Slowing down gives a negative acceleration (a deceleration).",
    "Rearrange as needed: v − u = a × t, or t = (v − u) ÷ a. Velocities in m/s and time in s (minutes × 60; km/h ÷ 3.6)."
   ],

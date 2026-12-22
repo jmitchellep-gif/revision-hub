@@ -57,7 +57,7 @@
  },
  "P3.5": {
   "key": [
-   "Wave speed = frequency × wavelength (v = f × λ), with v in m/s, f in Hz and λ in m. Learn this equation well enough to write it down and use it: papers can ask you to state it.",
+   "Wave speed = frequency × wavelength (v = f × λ), with v in m/s, f in Hz and λ in m. Know when to use it, how to rearrange it and which units go in.",
    "Rearranged: λ = v ÷ f and f = v ÷ λ. If rearranging is hard, substitute the numbers first, then solve.",
    "Change units before you substitute: kHz × 1000, MHz × 1 000 000, GHz × 1 000 000 000 for Hz; cm ÷ 100 and mm ÷ 1000 for m.",
    "At a fixed speed, a higher frequency means a shorter wavelength. When a wave enters a new material its frequency stays the same, so if it slows down its wavelength gets shorter."

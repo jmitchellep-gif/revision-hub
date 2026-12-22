@@ -90,7 +90,7 @@
  },
  "P5.13": {
   "key": [
-   "Change in thermal energy = mass × specific heat capacity × change in temperature: ΔQ = m × c × ΔT. It is on the equation sheet.",
+   "Change in thermal energy = mass × specific heat capacity × change in temperature: ΔQ = m × c × ΔT.",
    "m in kg (g ÷ 1000), ΔQ in J (kJ × 1000), ΔT in °C.",
    "ΔT is the change: final temperature − starting temperature. No kelvin needed.",
    "Rearrange for the unknown: ΔT = ΔQ ÷ (m × c), c = ΔQ ÷ (m × ΔT), m = ΔQ ÷ (c × ΔT)."
