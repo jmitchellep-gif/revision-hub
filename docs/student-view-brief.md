@@ -1,6 +1,6 @@
 # Student view: brief
 
-**Ready for ChatGPT, Tue 22 Dec 2026.** ChatGPT designs the look. Claude builds it as one clickable route: Home, topic, star, questions, result, next task. Nothing here is built yet.
+**Ready for ChatGPT, Tue 22 Dec 2026.** ChatGPT designs the look. Claude builds it as one clickable route: Home, topic, star, questions, result, improving page, next task. Nothing here is built yet.
 
 **John, 22 Dec:** "It needs to be somewhere inviting (not black), clear visuals, easy to navigate. Info should be useful, or not exist." He asked us to take the initiative, so choices marked *ours* are working choices he can change.
 
@@ -67,11 +67,25 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 - A question that comes back has changed numbers (John).
 - Always say why, in a sentence or two. A cross appears only on a choice the student got wrong.
 
-### 5. Result, then the next task (*ours*)
+### 5. Result
 
-- The score, what changed ("Now a main-sequence star"), and what to look at again, if anything.
+- The score, what changed ("Now a main-sequence star"), and the points missed, by name.
 - After a mixed review, one line for each star: its result, and whether it's restored.
-- One gold button for the next task, by name. "Finish" beside it goes to Home.
+- **Something missed:** the gold button opens the improving page, such as "Fix 2 points".
+- **Nothing missed:** the gold button is the next task, by name.
+- "Finish" is always beside it and goes to Home.
+
+### 6. Improving page
+
+**John, 22 Dec:** after a quiz "we now know what their actual weaknesses are, so could directly take them to an improving page?" The details are ours.
+
+- Made only from what the student just missed: three points at most, those that lost most marks first.
+- One point on screen at a time, "1 of 2". Each has the short Learn card, why their answer was wrong, then one similar question with changed numbers.
+- Marked like any other question. Practice here never lights a star, and the page doesn't pretend it does.
+- At the end, one gold button for the next task, with the reason in marks: "You lost 3 marks on stopping distances."
+- Any point left unfixed can come back as a later suggestion on Home.
+
+"Why their answer was wrong" is only there straight after the quiz, because the answers themselves aren't saved (John). Opened later, the page shows the Learn card and the question.
 
 ## Each topic's measures
 
@@ -129,7 +143,7 @@ After the games, from our review of 51 revision sites. Borrow the idea, not the 
 
 ## What we need from ChatGPT
 
-1. One recommended look, not a choice of several, for five screens: Home, topic, star, a question, and a result.
+1. One recommended look, not a choice of several, for six screens: Home, topic, star, a marked question, a result with two points missed, and the improving page. The improving page reuses the question's parts, so draw it last, and leave it out if the allowance runs short.
 2. Home with story on and with story off.
 3. Colours for light pages, with text contrast of at least 4.5 to 1.
 4. Real words and numbers from this brief. No made-up features.
