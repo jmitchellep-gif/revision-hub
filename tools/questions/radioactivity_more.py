@@ -292,7 +292,7 @@ multi("S56-39", "P7.15", 2, "Which of these reduce the risk of contamination whe
       "Gloves, tongs and washing hands stop radioactive material getting on or into you.", ["contamination"])
 
 mcq("S56-40", "P7.15", 3, "Radon gas is breathed in and decays inside the lungs. Why is this especially dangerous?",
-    [o("Its alpha particles ionise lung cells.", True), o("Its gamma rays are the most ionising.", why="Gamma is the least ionising. Radon emits alpha, which strongly ionises the cells around it."),
+    [o("Its alpha particles ionise lung cells.", True), o("Its gamma rays are the most ionising.", why="Gamma is the least ionising of the three."),
      o("Its beta particles penetrate the body.", why="Radon emits alpha. Inside the lungs, alpha doesn't need to penetrate: it ionises the cells right next to it."), o("It makes the whole body radioactive.", why="Radiation doesn't make cells radioactive. The danger is alpha ionising nearby cells.")],
     "Radon emits alpha. Inside the body (contamination) alpha ionises nearby cells strongly.", ["radon", "contamination", "alpha"])
 

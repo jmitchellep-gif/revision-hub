@@ -171,7 +171,7 @@ nav .star .nm{white-space:nowrap}
 .seg{margin-left:0;display:grid;grid-template-columns:1fr 1fr}
 .seg button{min-width:0;padding:0 6px;border-bottom:1px solid var(--change-edge)}
 .card{padding:14px 14px}
-.lines{grid-template-columns:22px max-content 18px minmax(0,1fr) max-content;overflow-x:auto}
+.lines{grid-template-columns:22px fit-content(45%) 18px minmax(0,1fr)}
 table.vars{display:block;overflow-x:auto}
 .cols,.cols.n3,.cols.n4{grid-template-columns:minmax(0,1fr);gap:8px}
 .cols > div{grid-row:auto;display:block}
@@ -426,7 +426,8 @@ function tryCard(it, key, opts){
   var vi = state.vi[key] || 0, v = M.variantOf(it, vi), r = state.resp[key], res = state.done[key];
   var h = '<div class="card" data-key="' + key + '" data-id="' + it.id + '">';
   if (!opts.bare && !STUDENT) h += '<div class="meta"><b>' + it.id + '</b><span class="kind">' + KIND[it.type] + '</span>' + lvl(it.level) + (it.band ? '<span>' + esc(it.band) + '</span>' : '') + '<span>' + it.spec + '</span></div>';
-  h += '<p class="stem" data-check="question">' + rich(it.stem, v) + '</p>';
+  var stem = state.mode === "spot" ? String(it.stem).replace(/^Spot the error\.\s*/, '') : it.stem;   // the page heading already says it
+  h += '<p class="stem" data-check="question">' + rich(stem, v) + '</p>';
   if (it.graph) h += graph(it, v);
   function pickOf(field, ck){ return r == null ? null : field === "multi" ? null : ck >= 0 ? r[ck] : field === "t1" ? r[0] : field === "t2" ? r[1] : field === "fix" ? r.fix : r; }
   function choices(list, k, multi, field){
@@ -582,7 +583,7 @@ function renderCheck(){
         all.push({star: state.star, kind: "Star check", got: right, of: n, miss: missed, stop: stop, t: d.getTime(), date: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]});
         localStorage.setItem(SAVE, JSON.stringify(all)); } catch (e) {} }
     if (!c.head) c.head = resultHead(was, hub(), right, n, stop);
-    h += '<p class="big">' + c.head + '</p><p>' + (stop ? right + ' of ' + c.results.length + ' right. A pass was out of reach, so the check stopped there.' : right + ' of ' + n + ' right.') + '</p>';
+    h += '<p class="big">' + c.head + '</p><p>' + (stop ? 'Stopped after ' + c.results.length + ' of ' + n + ' questions, as a pass was out of reach. ' + right + ' right.' : right + ' of ' + n + ' right.') + '</p>';
     if (missed.length) h += '<p>Still to get right:</p><ul class="miss-list">' + missed.map(function(s){ return '<li>' + rich(D.spec[s].key_idea.replace(/\.\s*$/, '')) + '</li>'; }).join('') + '</ul>';
     h += '<div class="acts"><button class="btn main" id="again">New Star check</button>' + (PAGE ? '<a class="btn" href="' + PAGE + '#' + state.star + '">Back to the star page</a>' : '') + '</div>';
   }

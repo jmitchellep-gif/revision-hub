@@ -109,7 +109,7 @@ CARDS = {
   key=["Activity is the number of unstable nuclei that decay each second.",
        "It is measured in becquerels (Bq): 1 Bq = 1 decay per second.",
        "A detector measures count rate (counts per second or per minute). This is usually lower than the activity, because not all the radiation reaches the detector or is detected.",
-       "Activity falls over time because fewer unstable nuclei are left to decay. In equal times it always falls by the same fraction. To show this, read values off the graph and work out the fraction for two intervals."],
+       "Activity falls over time because fewer unstable nuclei are left to decay. In equal times it always falls by the same fraction. To show this from a graph or a table, work out the fraction left after two equal intervals: it is the same each time."],
   ex=dict(q="A source has 1200 decays in one minute. What is its activity?",
           steps=["time = 1 min", " = 60 s",
                  "activity = number of decays ÷ time",

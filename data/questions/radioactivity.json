@@ -13490,7 +13490,7 @@
     {
      "t": "Its gamma rays are the most ionising.",
      "ok": false,
-     "why": "Gamma is the least ionising. Radon emits alpha, which strongly ionises the cells around it."
+     "why": "Gamma is the least ionising of the three."
     },
     {
      "t": "Its beta particles penetrate the body.",
