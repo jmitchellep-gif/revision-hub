@@ -75,20 +75,23 @@ The V-2 is kept because John's own timeline includes it. Its card back must say 
 
 ## Space images (8): what you keep
 
-The most famous space photos (John, 22 Dec), none repeated from the rocketry cards. They come in order, each taken further from home, so remembering what you've learnt carries you outward.
+The most famous space photos mixed with the newest (John, 22 Dec), none repeated from the rocketry cards. They come in order, each taken further from home, so remembering what you've learnt carries you outward.
 
-| # | Unlocked by | Photo | Licence |
+| # | Unlocked by | Photo | Credit / licence |
 | --- | --- | --- | --- |
 | 1 | Your first fading star brought back | The Blue Marble: the whole Earth (Apollo 17, 1972) | NASA |
 | 2 | A star kept lit through its 1-week review | Earthrise: Earth from the Moon (Apollo 8, 1968) | NASA |
-| 3 | A star kept lit through its 1-month review | Pluto's heart (New Horizons, 2015) | NASA |
+| 3 | A star kept lit through its 1-month review | Earthset: Earth setting behind the Moon, taken by Christina Koch (Artemis II, 6 Apr 2026) | NASA (licence to confirm on NASA's image library) |
 | 4 | The shutters open | Pale Blue Dot: Earth from 6 billion km (Voyager 1, 1990) | NASA |
 | 5 | A star kept lit through its 3-month review | Pillars of Creation (Hubble, 1995) | NASA/ESA |
-| 6 | 25 fading stars brought back | M87*, the first photo of a black hole (Event Horizon Telescope, 2019) | EHT, CC BY 4.0 (to check) |
-| 7 | An arm still fully lit a month after its book | The Hubble Deep Field (1995) | NASA/ESA |
+| 6 | 25 fading stars brought back | The heart of the Milky Way: 300 million stars in one mosaic (Roman Space Telescope, released 7 Dec 2026, [NASA](https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/)) | NASA, STScI, Caltech/IPAC |
+| 7 | An arm still fully lit a month after its book | M87*, the first photo of a black hole (Event Horizon Telescope, 2019) | EHT, CC BY 4.0 (to check) |
 | 8 | Every star lit on the same day | Webb's First Deep Field (2022) | NASA/ESA/CSA, CC BY 4.0 |
 
-The Pale Blue Dot is already the photo in the story's shutters moment, so here the reward is that same photo, kept in the collection. Each photo's own credit line is checked when it's added, because NASA marks a few images as owned by others.
+- The Pale Blue Dot is already the photo in the story's shutters moment, so this reward is that same photo, kept in the collection.
+- The Artemis II rocketry card uses a launch or crew photo, so it doesn't repeat Earthset.
+- Spares: the Hubble Deep Field (1995), Pluto's heart (New Horizons, 2015), and Rubin Observatory's first look at the Trifid and Lagoon nebulae (2025).
+- Each photo's own credit line is checked when it's added, because NASA marks a few images as owned by others.
 
 ## What this replaces
 
