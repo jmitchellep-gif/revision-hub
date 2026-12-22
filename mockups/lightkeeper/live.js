@@ -59,7 +59,7 @@
         if (r.id && had[r.id]) return;
         r.id = r.id || uid(); r.t = r.t > 0 ? Math.min(t, r.t + skew) : t;
         if (!onRoute(r.star)) return;
-        ev.push({ id: r.id, t: r.t, type: 'result', star: r.star, kind: r.kind, part: r.part || '', got: r.got, of: r.of, auto: r.auto, miss: r.miss, stop: r.stop, pass: r.pass });
+        ev.push({ id: r.id, t: r.t, type: 'result', star: r.star, kind: r.kind, part: r.part || '', got: r.got, of: r.of, auto: r.auto, miss: r.miss, stop: r.stop, pass: r.pass, asked: r.asked });
       });
       v = JSON.stringify(list);
     } else if (k === 'lk-profile') {
@@ -157,6 +157,7 @@
       var o = { id: txt(r.id), t: Number(r.t), star: txt(r.star), kind: txt(r.kind), got: Number(r.got), of: Number(r.of), auto: r.auto === true };
       if (r.part) o.part = txt(r.part); if (r.name) o.name = txt(r.name); if (r.stop === true) o.stop = true; if (typeof r.pass === 'boolean') o.pass = r.pass;
       if (Array.isArray(r.miss)) o.miss = r.miss.map(txt);
+      if (Array.isArray(r.asked)) o.asked = r.asked.filter(Array.isArray).map(function (a) { return [txt(a[0]), a[1] ? 1 : 0]; });
       return o;
     }, rows = function (l) { return (Array.isArray(l) ? l : []).map(row).filter(function (r) { return /^S[0-9.]+$/.test(r.star) && r.t > 0 && r.of > 0 && r.got >= 0; }); };
     Object.keys(d.ratings || {}).forEach(function (p) { var l = Number(d.ratings[p]); if (/^P\d+\.\d+$/.test(p) && l >= 1 && l <= 5) rate[p] = l; });
@@ -174,6 +175,7 @@
     if (other) del0.call(LS, 'physlabs.shared.who');           // the initials the last student typed into a lab
     var skew = d.now > 0 ? d.now - Date.now() : 0;             // a laptop whose clock is wrong still saves the right time
     raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin, skew: Math.abs(skew) > 120000 ? skew : 0 }));
+    list('queue').forEach(function (e) { e.tab = tab(); keep('queue', e); });      // left by a tab that closed: this one sends it now (twice does no harm)
     list('refused').forEach(function (e) { e.tab = tab(); if (keep('queue', e)) drop('refused', e.id); });
     var rate = d.ratings, res = d.results.slice(), skills = (d.skills || []).slice(), st = d.student, have = {};
     res.concat(skills).forEach(function (r) { have[r.id] = 1; });

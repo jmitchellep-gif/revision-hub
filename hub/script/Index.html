@@ -64,7 +64,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
 (function () {
   'use strict';
   var app = document.getElementById('app'), START = null, AS = null, C = null, S = null, CLS = '', TAB = 'class', TOPIC = 0, ALL = false, GROUP = true, ORD = { grid: ['name', 1], stars: ['spec', 1], one: ['spec', 1] };     // ORD: the column each table is sorted by, and which way
-  var ORIGIN = '*', SENT = false;
+  var ORIGIN = '*', SENT = false, SAVING = 0, AGAIN = null;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function call(name, args, ok, bad) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(bad || oops); r[name].apply(r, args); }
   /** A teacher's page stays as it is when Google can't be reached; one line says so. */
@@ -75,7 +75,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     };
   }
   function here() { var old = app.querySelector('.strip.bad'), t = document.querySelector('.t'); if (old) old.remove(); return stay(app.innerHTML, t ? t.scrollTop : 0); }
-  function oops(e) { app.innerHTML = '<div class="mid"><h1>Cosmos</h1><p>' + esc(e && e.message || e) + '</p></div>'; }
+  function oops(e) { app.innerHTML = '<div class="mid"><h1>Cosmos</h1><p>' + esc(e && e.message || e) + '</p><p><button data-act="again">Try again</button></p></div>'; }
   function busy(t) { app.innerHTML = '<div class="mid"><h1>Cosmos</h1><p>' + esc(t) + '</p></div>'; }
   var D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function date(t) { var d = new Date(t); return D[d.getDay()] + '\u00a0' + d.getDate() + '\u00a0' + M[d.getMonth()]; }
@@ -107,11 +107,16 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     if (e.data.type === 'ready') {
       if (!START) READY = true;
       else if (!SENT) begin();
-      else call('api_start', [AS], function (d) { START = d; begin(); }, function () {});     // the website started again: fetch what has been saved since
+      else {     // the website started again: fetch what has been saved since, unless another student has been opened meanwhile
+        var as = AS;
+        call('api_start', [as], function (d) { if (AS === as && document.getElementById('site') === f) { START = d; begin(); } }, function () {});
+      }
     }
     if (!START) return;
     if (e.data.type === 'save' && e.data.who === START.student.key) {
-      call('api_save', [e.data.events || [], AS, START.student.key], function (r) { tell({ type: 'saved', saved: r.saved, refused: r.refused }); }, function (x) {
+      SAVING++;
+      call('api_save', [e.data.events || [], AS, START.student.key], function (r) { SAVING--; if (document.getElementById('site') === f) tell({ type: 'saved', saved: r.saved, refused: r.refused }); }, function (x) {
+        SAVING--; if (document.getElementById('site') !== f) return;
         var why = String(x && x.message || x);
         if (/different person/.test(why)) return changed();
         tell({ type: 'failed', message: why });
@@ -125,7 +130,17 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
   }
 
   /* ---------------- teacher ---------------- */
-  function loadClass() { var back = here(), was = C ? C.cls : ''; busy('Reading the class…'); S = null; call('api_class', [CLS], function (r) { C = r; teacher(); }, C ? function (e) { CLS = was; back(e); var s = document.getElementById('cls'); if (s) s.value = CLS; } : oops); }
+  function loadClass() {
+    var back = here(), was = C ? C.cls : '', a = document.activeElement, on = a && a.id === 'cls' ? '#cls' : a && a.dataset && a.dataset.act === 'refresh' ? '[data-act=refresh]' : '';
+    function focus() { var x = on && document.querySelector(on); if (x) x.focus({ preventScroll: true }); }
+    function failed(e) { AGAIN = loadClass; if (!C) return oops(e); CLS = was; back(e); var s = document.getElementById('cls'); if (s) s.value = CLS; focus(); }
+    function got(r) {
+      if (CLS && r.classes.indexOf(CLS) < 0) { CLS = ''; call('api_class', [''], got, failed); return; }     // that class was renamed or emptied in the Sheet
+      C = r; teacher(); focus();
+    }
+    busy('Reading the class…'); S = null;
+    call('api_class', [CLS], got, failed);
+  }
   function starName(id) { var s = C.stars.filter(function (x) { return x.id === id; })[0]; return s ? s.n : id; }
 
   /** Draw again without losing the reader's place or the keyboard's. */
@@ -175,7 +190,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
   }
 
   function grid() {
-    if (!C.students.length) return '<section class="box">No students in this class.</section>';
+    if (!C.students.length) return '<section class="box">No students yet.</section>';
     var many = !CLS && C.classes.length > 1, L = sorted(C.students, 'grid', { name: function (s) { return s.name; }, lit: function (s) { return s.lit / s.total; }, due: function (s) { return s.fading; }, rated: function (s) { return s.rated / s.total; }, target: function (s) { return s.target; }, last: function (s) { return s.last; } });
     function row(s) {
       return '<tr><td><button class="link" data-student="' + esc(s.email) + '">' + esc(s.name) + '</button><div class="cap">' + esc(s.cls) + (s.route === '4SD0' ? ' · Double Award' : ' · Physics') + '</div></td>' +
@@ -209,7 +224,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
         ([v.fading ? 'Due for review' : '', v.flag === 'over' ? '<span class="fl">Rated high, scored low</span>' : v.flag === 'under' ? 'Better than they think' : ''].filter(String).join('<br>') || (v.due ? 'Next check ' + date(v.due) : '')) + '</td></tr>';
     }
     // in course order under topic headings; sorted by any other column, one list
-    var of = function (k) { return function (s) { return S.state[s.id][k]; }; }, L = sorted(S.stars, 'one', { stage: of('stage'), level: of('level'), pct: of('pct'), due: of('due') });
+    var of = function (k) { return function (s) { return S.state[s.id][k]; }; }, L = sorted(S.stars, 'one', { stage: of('stage'), level: of('level'), pct: of('pct'), due: function (s) { var v = S.state[s.id]; return v.fading ? v.flag === 'over' ? 0 : 1 : v.flag === 'over' ? 2 : v.flag === 'under' ? 3 : v.due || null; } });     // in the order of what the column says
     var rows = ORD.one[0] !== 'spec' ? L.map(row).join('') : S.topics.map(function (t, i) {
       var l = L.filter(function (s) { return s.t === i + 1; });
       return l.length ? '<tr><th class="tp" colspan="5" scope="rowgroup">' + SHORT[i] + '</th></tr>' + l.map(row).join('') : '';
@@ -233,6 +248,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     else if (d.act === 'group') { GROUP = !GROUP; teacher(); }
     else if (d.act === 'all') { ALL = !ALL; teacher(); }
     else if (d.act === 'refresh') loadClass();
+    else if (d.act === 'again') { if (AGAIN) AGAIN(); }
     else if (d.act === 'class') { if (C) { S = null; teacher(PLACE); var f = document.querySelector('td [data-student="' + OPENED + '"]'); if (f) f.focus({ preventScroll: true }); } else loadClass(); }
     else if (d.act === 'as') {
       var stop = here(), who = { name: S.name, cls: S.cls, readOnly: !S.test };
@@ -241,7 +257,11 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     }
     else if (d.act === 'back') {
       b.disabled = true;
-      call('api_student', [AS], function (r) { AS = null; START = null; C = null; S = r; student(0); }, function () { b.disabled = false; b.textContent = 'No connection. Try again'; });
+      var until = Date.now() + 10000, from = AS;
+      (function read() {      // work on its way to the Sheet lands first, so the page that opens includes it
+        if (SAVING > 0 && Date.now() < until) return setTimeout(read, 200);
+        call('api_student', [from], function (r) { AS = null; START = null; C = null; S = r; student(0); }, function () { b.disabled = false; b.textContent = 'No connection. Try again'; });
+      })();
     }
   });
   document.addEventListener('change', function (e) {
@@ -249,8 +269,11 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     if (e.target.id === 'topic') { TOPIC = Number(e.target.value); teacher(); }
   });
 
-  frame();
-  call('api_start', [null], function (d) { if (d.student) openSite(d); else { SITE = d.site; START = null; C = d.first; teacher(); } });
+  function start() {
+    AGAIN = start; app.innerHTML = ''; frame();
+    call('api_start', [null], function (d) { if (d.student) openSite(d); else { SITE = d.site; START = null; C = d.first; teacher(); } });
+  }
+  start();
 })();
 </script>
 </body>

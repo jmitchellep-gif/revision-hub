@@ -63,7 +63,7 @@ Made-up students only. About 15 minutes. It replaces the December test build at 
 
 5. **Deploy → Manage deployments → pencil → Version: New version → Deploy.** Check it says "Execute as: Me" and that only your school can open it. The link stays the same.
 6. Open the link. You should see the teacher view with the made-up class. Click a student, then **Open their website**.
-7. First time only, it says "Cosmos isn't set up for this link" and gives an address ending `script.googleusercontent.com`. Send that address to Claude, who puts it in `SCHOOL` in `hub/start.html`. Only that address can then start the website. Wait two minutes, reload and try again.
+7. If it says "Cosmos isn't set up for this link", it gives an address ending `script.googleusercontent.com`. Send that address to Claude, who puts it in `SCHOOL` in `hub/start.html`. Only that address can then start the website. (Done for John's link on 22 Dec.)
 
 **Check it works**
 
@@ -74,6 +74,10 @@ Made-up students only. About 15 minutes. It replaces the December test build at 
 If you change or delete rows in `CosmosLog` by hand, run **forgetCopies** (in **Code**) afterwards. Otherwise students keep seeing the old rows for up to 6 hours.
 
 It no longer asks for Drive access, because the labs now come from the website.
+
+## Bringing back missed questions
+
+A result may carry `asked`: a list of `[question id, 1 or 0 for right]`, with `#n` after the id for the version of the numbers used (`S1-03#2`). It goes in Details and comes back in `lk-<topic>-results` when the student signs in, so the question bank can offer the same question with new numbers. Exam questions already save their own id and mark. What a student answered is not saved (John, 23 Dec 2026).
 
 ## Speed
 

@@ -129,6 +129,7 @@ function apply_(u, r) {
     if (r[7]) res.part = String(r[7]);
     if (extra.miss) res.miss = extra.miss;
     if (extra.stop) res.stop = true;
+    if (extra.asked) res.asked = extra.asked;
     u.results.push(res);
   }
 }
@@ -303,6 +304,12 @@ function plainText_(sh) {
   sh.getRange(1, 6, sh.getMaxRows(), 3).setNumberFormat('@');
 }
 
+/** Which questions a result was made of: [question id, 1 or 0 for right], so a missed one can come back with new numbers. What the student answered is not kept (John, 23 Dec). */
+function asked_(l) {
+  return (Array.isArray(l) ? l : []).slice(0, 40).filter(function (a) { return Array.isArray(a) && /^[A-Za-z0-9][A-Za-z0-9 ._()#-]{0,39}$/.test(String(a[0])); })
+    .map(function (a) { return [String(a[0]), a[1] ? 1 : 0]; });
+}
+
 /** Check one event and turn it into a log row, or null if it isn't something the website could have sent. */
 function row_(e, student, now) {
   if (!e || !/^[A-Za-z0-9][A-Za-z0-9-]{7,39}$/.test(String(e.id))) return null;
@@ -344,6 +351,8 @@ function row_(e, student, now) {
     var more = {}, miss = (Array.isArray(e.miss) ? e.miss : []).filter(function (x) { return star.pts.indexOf(x) >= 0; });
     if (miss.length) more.miss = miss;
     if (e.stop === true) more.stop = true;
+    var asked = asked_(e.asked);
+    if (asked.length) more.asked = asked;
     row[4] = e.kind; row[5] = star.id; row[7] = part; row[8] = got; row[9] = of;
     row[10] = e.auto === false || e.kind === 'Topic review' && e.auto !== true ? 'student' : 'site';
     row[12] = Object.keys(more).length ? JSON.stringify(more) : '';

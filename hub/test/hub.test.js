@@ -168,6 +168,12 @@ test('real Sheets: ways of saying inactive, surname first, marks that are not nu
   ex[1][2] = ''; assert.ok(!J(g.api_student(A)).results.some(r => r.kind === 'Teacher exam')); ex[1][2] = d;
   const h = F.sheet('ExamMarks').rows[0], w = h[3]; h[3] = 'Marks'; assert.throws(() => g.setupCosmos(), /ExamMarks: Mark/); h[3] = w;
 });
+test('a Star check keeps which questions were right or wrong, and nothing the student wrote', () => {
+  const x = { id: id(), t: Date.now(), type: 'result', star: 'S1', kind: 'Star check', got: 1, of: 5, auto: true, asked: [['S1-01', 1, 'their own words'], ['S1-03#2', 0], ['<b>', 1], 'x', null] };
+  F.as(A); assert.deepEqual(J(save([x], null)).refused, []);
+  assert.deepEqual(J(g.api_start(null)).results.find(r => r.id === x.id).asked, [['S1-01', 1], ['S1-03#2', 0]]);
+  assert.ok(!JSON.stringify(F.sheet('CosmosLog').rows).includes('own words'));
+});
 test('the website and the Sheet agree on the star list', () => {
   const w = { location: { search: '' }, localStorage: { getItem: () => null } }; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../mockups/lightkeeper/stars.js'), 'utf8'), w);
   assert.deepEqual(J(g.COSMOS_STARS).map(s => [s.id, s.pts, s.route || '']), J(w.LK_STARS_ALL).map(s => [s.id, s.pts, s.route || '']));
