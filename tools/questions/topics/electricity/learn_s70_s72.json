@@ -23,7 +23,7 @@
    "Variables: change one thing (such as the type of cloth), measure one thing (such as how far a hanging ball moves), keep the rest the same (number of rubs, distance). A categoric variable such as cloth type needs a bar chart."
   ],
   "ex": {
-   "q": "A rubbed rod pushes a hanging ball 2.8 cm, 2.9 cm, 5.2 cm and 2.7 cm in four tests. Find the mean distance.",
+   "q": "A rubbed rod pushes a hanging ball 2.8 cm, 2.9 cm, 5.2 cm and 2.7 cm in four tests. Identify any anomalous result, then find the mean distance.",
    "steps": [
     "5.2 cm doesn't fit the pattern, so it is anomalous: leave it out.",
     "Mean = (2.8 + 2.9 + 2.7) ÷ 3",

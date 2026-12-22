@@ -20390,7 +20390,7 @@
    "stem": "Which of these statements about absolute magnitude are true? Choose all that apply.",
    "options": [
     {
-     "t": "A star of absolute magnitude −2 is brighter than one of +3.",
+     "t": "At the same distance, a star of absolute magnitude −2 looks brighter than one of +3.",
      "ok": true,
      "why": ""
     },
@@ -20405,12 +20405,12 @@
      "why": "Absolute magnitude uses a standard distance, so the Earth's movement doesn't change it."
     },
     {
-     "t": "A star of absolute magnitude +10 is brighter than one of +1.",
+     "t": "At the same distance, a star of absolute magnitude +10 looks brighter than one of +1.",
      "ok": false,
      "why": "The magnitude scale runs backwards: +1 is brighter than +10."
     },
     {
-     "t": "A star of absolute magnitude −5 is brighter than one of −1.",
+     "t": "At the same distance, a star of absolute magnitude −5 looks brighter than one of −1.",
      "ok": true,
      "why": ""
     },
@@ -21242,27 +21242,27 @@
    "stem": "Why can {b} not be plotted on an HR diagram?",
    "options": [
     {
-     "t": "It gives out no light of its own.",
+     "t": "It is not a star and only reflects sunlight.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It is too close to the Earth.",
+     "t": "It is too close to the Earth for its distance to be measured.",
      "ok": false,
-     "why": "Absolute magnitude imagines every object at the same distance, so being close isn't the problem. {B} only reflects sunlight."
+     "why": "Absolute magnitude imagines every object at the same distance, so being close isn't the problem. {B} is not a star: it only reflects sunlight."
     },
     {
-     "t": "It is too small to be seen.",
+     "t": "It is too small to be seen without a telescope.",
      "ok": false,
      "why": "We can see {b} easily in the night sky. The problem is that it only reflects sunlight; it isn't a star."
     },
     {
-     "t": "It has a cool, dark surface.",
+     "t": "It has a surface too cool to give out any radiation.",
      "ok": false,
-     "why": "Cool stars are plotted on the right. {B} can't be plotted at all because it gives out no light of its own."
+     "why": "Cool stars are plotted on the right, and every object gives out some radiation. {B} can't be plotted because it is not a star: the light we see from it is reflected sunlight."
     }
    ],
-   "feedback": "An HR diagram plots stars by the light they give out. {B} only reflects light from the Sun, so it has no place on the diagram.",
+   "feedback": "An HR diagram plots stars by the light they give out. {B} is not a star: the light we see from it is reflected from the Sun, so it has no place on the diagram.",
    "key_terms": [
     "HR diagram"
    ],
@@ -26830,7 +26830,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "From any galaxy, the others would be seen moving away.",
+      "t": "From any galaxy, nearly all others look to be moving away.",
       "ok": true,
       "why": "",
       "sup": "No"
@@ -26838,7 +26838,7 @@
      {
       "t": "Only the Milky Way sees every galaxy moving away.",
       "ok": false,
-      "why": "An observer in any galaxy would see the same thing: all the others moving away.",
+      "why": "An observer in any galaxy would see the same thing: almost all distant galaxies moving away.",
       "sup": "Yes"
      },
      {
@@ -26855,7 +26855,7 @@
      }
     ]
    },
-   "feedback": "Galaxies are moving away from each other, not just from us. An observer in any galaxy would see the others moving away, the more distant ones faster, so the Milky Way isn't at the centre.",
+   "feedback": "Galaxies are moving away from each other, not just from us. An observer in any galaxy would see almost all distant galaxies moving away, the more distant ones faster, so the Milky Way isn't at the centre.",
    "key_terms": [
     "red-shift",
     "expanding"
@@ -27177,7 +27177,7 @@
    "lines": [
     "Light from distant galaxies is red-shifted, so they are moving away.",
     "More distant galaxies have larger red-shifts, so they move away faster.",
-    "So the galaxies are all moving away from the Earth, which is the centre.",
+    "So distant galaxies are all moving away from the Earth, which is the centre.",
     "So long ago, everything started from a single point."
    ],
    "wrong": 2,
@@ -27185,28 +27185,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So the galaxies are all moving away from each other: the universe is expanding.",
+      "t": "So almost all distant galaxies are moving away from each other: the universe is expanding.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So the galaxies are all moving away from each other: the Milky Way is the centre.",
+      "t": "So almost all distant galaxies are moving away from each other: the Milky Way is the centre.",
       "ok": false,
       "why": "If every galaxy is moving away from every other, no galaxy is the centre, not even ours. An observer in any galaxy sees the same."
      },
      {
-      "t": "So the galaxies are all moving away from one point: the universe is expanding.",
+      "t": "So almost all distant galaxies are moving away from the Sun: the universe is expanding.",
       "ok": false,
-      "why": "Galaxies aren't flying out from one point in space today. From any galaxy the others are seen moving away, so they are moving away from each other."
+      "why": "The Sun is not a centre either. Galaxies are moving away from each other, as seen from any galaxy."
      },
      {
-      "t": "So the galaxies are all moving away from the Milky Way: it is the centre.",
+      "t": "So almost all distant galaxies are moving away from the Milky Way: it is the centre.",
       "ok": false,
       "why": "No galaxy is the centre: an observer in any galaxy would see the others moving away."
      }
     ]
    },
-   "feedback": "Galaxies are moving away from each other, not from a centre at the Earth. That means the universe is expanding, so long ago everything was at a single point.",
+   "feedback": "Almost all distant galaxies are moving away from each other, not from a centre at the Earth. That means the universe is expanding, so long ago everything was at a single point.",
    "key_terms": [
     "red-shift",
     "expanding",
@@ -27720,7 +27720,7 @@
    "stem": "Spot the error. A student explains what red-shift tells us.",
    "lines": [
     "Light from distant galaxies is red-shifted.",
-    "So the galaxies are further away than nearby galaxies.",
+    "So the galaxies are moving towards us.",
     "Galaxies further away have larger red-shifts.",
     "So galaxies are moving apart: the universe is expanding."
    ],
@@ -27734,9 +27734,9 @@
       "why": ""
      },
      {
-      "t": "So the galaxies are moving towards us.",
+      "t": "So the galaxies are not moving.",
       "ok": false,
-      "why": "Red-shift means moving away. Moving towards us gives blue-shift."
+      "why": "Light from a galaxy that isn't moving isn't shifted. Red-shift means moving away."
      },
      {
       "t": "So the galaxies are cooler than nearby galaxies.",
@@ -27750,7 +27750,7 @@
      }
     ]
    },
-   "feedback": "Red-shift is caused by movement away from us, not by distance. Larger red-shifts further away then show the universe is expanding.",
+   "feedback": "Red-shift is caused by movement away from us. Moving towards us would give blue-shift. Larger red-shifts further away then show the universe is expanding.",
    "key_terms": [
     "red-shift",
     "expanding"

@@ -4529,6 +4529,67 @@
    "source": "original"
   },
   {
+   "id": "S46-51",
+   "star": "S46",
+   "spec": "P6.6",
+   "type": "columns",
+   "level": 2,
+   "stem": "A student uses a plotting compass to map the field in a short gap between two bar magnets, first with like poles facing, then with unlike poles facing. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "North pole facing north pole",
+     "options": [
+      {
+       "t": "Lines run straight across the gap",
+       "ok": false,
+       "why": "Lines run from north to south. With two north poles facing, they push away from each other and curve aside."
+      },
+      {
+       "t": "Lines curve away, leaving a point with no field",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Lines go into both poles from the gap",
+       "ok": false,
+       "why": "Field lines leave a north pole. With two north poles facing, the lines leave both and curve away from each other."
+      }
+     ]
+    },
+    {
+     "q": "North pole facing south pole",
+     "options": [
+      {
+       "t": "Lines run straight across the gap",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Lines curve away, leaving a point with no field",
+       "ok": false,
+       "why": "That pattern is for like poles. Unlike poles attract, and the lines run straight across from north to south."
+      },
+      {
+       "t": "Lines go into both poles from the gap",
+       "ok": false,
+       "why": "Field lines leave the north pole and go into the south pole, running straight across the gap."
+      }
+     ]
+    }
+   ],
+   "feedback": "Field lines run from north to south. Between unlike poles they run straight across the gap. Between two north poles they curve away from each other, leaving a point midway with no field.",
+   "key_terms": [
+    "magnetic field",
+    "field lines",
+    "neutral point"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S46-63",
    "star": "S46",
    "spec": "P6.6",

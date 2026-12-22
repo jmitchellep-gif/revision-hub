@@ -1041,6 +1041,73 @@
    "source": "original"
   },
   {
+   "id": "S22-51",
+   "star": "S22",
+   "spec": "P3.2",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A cork floats on a pond. Ripples pass under it, travelling east. The cork bobs up and down, but it does not move east.",
+   "tier1": {
+    "q": "What type of wave are the ripples?",
+    "options": [
+     {
+      "t": "Transverse",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Longitudinal",
+      "ok": false,
+      "why": "In a longitudinal wave the vibrations are along the direction the wave travels. The cork moves up and down, at right angles to it."
+     },
+     {
+      "t": "Neither: the wave carries the water",
+      "ok": false,
+      "why": "The cork stays in the same place, so the water isn't carried east. Waves transfer energy, not the water."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The water moves at right angles to the direction the wave travels.",
+      "ok": true,
+      "why": "",
+      "sup": "Transverse"
+     },
+     {
+      "t": "The water moves back and forth along the direction the wave travels.",
+      "ok": false,
+      "why": "The cork shows the water moving up and down, not east and west.",
+      "sup": "Longitudinal"
+     },
+     {
+      "t": "The water is squashed together and spread apart along the wave.",
+      "ok": false,
+      "why": "That describes compressions and rarefactions in a longitudinal wave. The cork moves up and down.",
+      "sup": "Longitudinal"
+     },
+     {
+      "t": "The water and the cork are carried east along with the wave.",
+      "ok": false,
+      "why": "The cork doesn't move east, so the water isn't carried along.",
+      "sup": "Neither: the wave carries the water"
+     }
+    ]
+   },
+   "feedback": "In a transverse wave the vibrations are at right angles to the direction the wave travels. The cork bobs up and down while the ripples travel east, so the ripples are transverse.",
+   "key_terms": [
+    "transverse",
+    "vibration"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S22-62",
    "star": "S22",
    "spec": "P3.2",
@@ -14992,6 +15059,73 @@
    "source": "original"
   },
   {
+   "id": "S26-51",
+   "star": "S26",
+   "spec": "P3.12",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A camera takes a colour photograph of a flower in daylight.",
+   "tier1": {
+    "q": "Which part of the electromagnetic spectrum forms the image?",
+    "options": [
+     {
+      "t": "Visible light",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Infrared waves",
+      "ok": false,
+      "why": "Infrared is used by night-vision cameras to see warm objects in the dark. A colour photograph in daylight uses visible light."
+     },
+     {
+      "t": "Ultraviolet waves",
+      "ok": false,
+      "why": "Ultraviolet is used in fluorescent lamps. A colour photograph uses visible light."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "How does the light from the flower reach the camera?",
+    "options": [
+     {
+      "t": "Light from the Sun reflects off the flower into the camera's lens.",
+      "ok": true,
+      "why": "",
+      "sup": "Visible light"
+     },
+     {
+      "t": "The warm flower gives out its own rays towards the lens.",
+      "ok": false,
+      "why": "A flower isn't warm enough to stand out. In daylight the camera records reflected visible light.",
+      "sup": "Infrared waves"
+     },
+     {
+      "t": "The flower glows when sunlight shines on it.",
+      "ok": false,
+      "why": "A flower doesn't glow. It reflects daylight, and the camera records that visible light.",
+      "sup": "Ultraviolet waves"
+     },
+     {
+      "t": "The camera sends out rays that bounce back off the flower.",
+      "ok": false,
+      "why": "A camera in daylight doesn't need to send anything out. Daylight reflected off the flower enters the lens.",
+      "sup": "Infrared waves"
+     }
+    ]
+   },
+   "feedback": "Visible light is used in photography. Daylight reflects off the flower into the camera's lens, and the camera records the image.",
+   "key_terms": [
+    "visible light",
+    "photography"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S26-61",
    "star": "S26",
    "spec": "P3.12",
@@ -17427,6 +17561,66 @@
     }
    ],
    "feedback": "Reflection: light bounces off a surface, as in a mirror. Refraction: light changes direction as it passes from one material into another, so a straw in water looks bent.",
+   "key_terms": [
+    "reflection",
+    "refraction"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S27-51",
+   "star": "S27",
+   "spec": "P3.14",
+   "type": "columns",
+   "level": 2,
+   "stem": "A narrow beam of light hits a glass window at an angle. Some of the light goes back into the room and some goes into the glass, changing direction as it enters. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Light that goes back into the room",
+     "options": [
+      {
+       "t": "Reflection",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Refraction",
+       "ok": false,
+       "why": "Light bouncing back off a surface is reflected. Refraction is the change of direction as light enters the glass."
+      },
+      {
+       "t": "Absorption",
+       "ok": false,
+       "why": "Absorbed light is taken in by the glass and does not come back. Light bouncing back off a surface is reflected."
+      }
+     ]
+    },
+    {
+     "q": "Light that goes into the glass",
+     "options": [
+      {
+       "t": "Reflection",
+       "ok": false,
+       "why": "This light doesn't bounce back. It changes direction as it crosses into the glass: refraction."
+      },
+      {
+       "t": "Refraction",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Absorption",
+       "ok": false,
+       "why": "Absorbed light would stop in the glass. This light carries on in a new direction: refraction."
+      }
+     ]
+    }
+   ],
+   "feedback": "Light is a transverse wave that can be reflected and refracted. At the window some is reflected back into the room, and some is refracted as it enters the glass.",
    "key_terms": [
     "reflection",
     "refraction"

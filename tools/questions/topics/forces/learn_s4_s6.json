@@ -74,7 +74,7 @@
  "P1.9": {
   "key": [
    "Distance travelled = area between the velocity-time line and the time axis.",
-   "Split the area into rectangles (base × height) and triangles (½ × base × height), then add them.",
+   "Split the area into rectangles (base × height) and triangles (½ × base × height), then add them. A sloping part that starts above zero is a rectangle with a triangle on top.",
    "For a curve, count squares: distance = number of squares × the distance for one square (its height in m/s × its width in s)."
   ],
   "ex": {
@@ -87,7 +87,7 @@
    ]
   },
   "wrong": "Multiplying a velocity by a time when the speed is changing, or finding only part of the area.",
-  "right": "Find the whole area under the line, using ½ × base × height for each sloping part."
+  "right": "Find the whole area under the line: split it into rectangles and triangles, and add every part."
  },
  "P1.11": {
   "key": [

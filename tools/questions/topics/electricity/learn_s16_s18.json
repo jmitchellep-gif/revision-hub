@@ -41,7 +41,7 @@
    "In a series circuit there is one path, so the current is the same at every point. Components transfer energy; they do not use up current.",
    "A bigger supply voltage gives a bigger current.",
    "Adding components in series adds resistance, so the current everywhere decreases (lamps get dimmer).",
-   "The type of component matters too: a diode turned the wrong way stops the current in the whole circuit."
+   "The type of component matters too: a diode turned the wrong way lets almost no current through its own branch, so in a series circuit it stops the current everywhere."
   ],
   "ex": {
    "q": "Two lamps are in series with a battery. A third lamp is added in series. What happens to the current?",

@@ -15369,6 +15369,46 @@
    "source": "original"
   },
   {
+   "id": "S6-51",
+   "star": "S6",
+   "spec": "P1.11",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A ball flies across the pitch, parallel to the goal line. A footballer heads it, and it leaves her head towards the goal at the same speed as before. What has the force from her head changed?",
+   "options": [
+    {
+     "t": "Only the ball's direction",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The ball's speed and direction",
+     "ok": false,
+     "why": "The ball leaves at the same speed as before, so only its direction has changed."
+    },
+    {
+     "t": "Only the ball's speed",
+     "ok": false,
+     "why": "Its speed is the same as before. It is now moving towards the goal, so its direction has changed."
+    },
+    {
+     "t": "Nothing, as its speed is the same",
+     "ok": false,
+     "why": "A force can change direction without changing speed. The ball now moves towards the goal."
+    }
+   ],
+   "feedback": "A force can change an object's speed, its direction or its shape. Here the speed stays the same and the ball heads off in a new direction, so the force has changed its direction.",
+   "key_terms": [
+    "direction",
+    "force"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S6-61",
    "star": "S6",
    "spec": "P1.11",
@@ -34054,6 +34094,57 @@
    "source": "original"
   },
   {
+   "id": "S12-51",
+   "star": "S12",
+   "spec": "P1.22",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student investigates how a long copper wire and a rubber band stretch as loads are added. Which steps are part of a good method? Choose all that apply.",
+   "options": [
+    {
+     "t": "Measure the length of each before adding any load.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Add the loads in equal steps, measuring the length each time.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Wear eye protection in case the wire snaps.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Use a short wire so that its extension is bigger.",
+     "ok": false,
+     "why": "A short wire stretches less. A long wire gives an extension big enough to measure."
+    },
+    {
+     "t": "Measure the length only once, with the largest load.",
+     "ok": false,
+     "why": "One reading can't show how extension changes with force. Measure after each load."
+    },
+    {
+     "t": "Find the extension as the new length plus the old length.",
+     "ok": false,
+     "why": "Extension = stretched length − original length."
+    }
+   ],
+   "feedback": "Measure the original length first, then add equal loads and measure the length after each one; extension = stretched length − original length. A long wire gives a measurable extension, and eye protection guards against a snapping wire.",
+   "key_terms": [
+    "extension",
+    "original length"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S12-61",
    "star": "S12",
    "spec": "P1.22",
@@ -36298,11 +36389,11 @@
      "kilogram metre/second",
      "kg metre/second",
      "kg metres/second",
-     "n s",
-     "ns",
-     "n·s",
-     "n.s",
-     "n*s",
+     "N s",
+     "Ns",
+     "N·s",
+     "N.s",
+     "N*s",
      "newton seconds",
      "newton second",
      "newton-seconds",

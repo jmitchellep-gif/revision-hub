@@ -3062,6 +3062,72 @@
    "source": "original"
   },
   {
+   "id": "S14-51",
+   "star": "S14",
+   "spec": "P2.20",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A {V} V battery passes {Q} C of charge through a {dev}. How much energy does each coulomb transfer to the {dev}?",
+   "unit": {
+    "show": "J"
+   },
+   "variants": [
+    {
+     "V": 12,
+     "Q": 5,
+     "dev": "motor",
+     "answer": 12
+    },
+    {
+     "V": 6,
+     "Q": 20,
+     "dev": "lamp",
+     "answer": 6
+    },
+    {
+     "V": 9,
+     "Q": 4,
+     "dev": "buzzer",
+     "answer": 9
+    },
+    {
+     "V": 3,
+     "Q": 15,
+     "dev": "lamp",
+     "answer": 3
+    },
+    {
+     "V": 1.5,
+     "Q": 30,
+     "dev": "small motor",
+     "answer": 1.5
+    },
+    {
+     "V": 24,
+     "Q": 8,
+     "dev": "heater",
+     "answer": 24
+    }
+   ],
+   "feedback": "Voltage is the energy transferred per unit charge, and 1 V is 1 J per coulomb. So each coulomb transfers {V} J, however much charge flows. The {Q} C only tells you the total: {Q} × {V} J.",
+   "key_terms": [
+    "voltage",
+    "joule per coulomb"
+   ],
+   "tests": {
+    "wrong_from": [
+     "V*Q",
+     "V/Q",
+     "Q/V"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S14-62",
    "star": "S14",
    "spec": "P2.20",
@@ -20824,6 +20890,72 @@
     "insulator",
     "coated",
     "covered"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S70-51",
+   "star": "S70",
+   "spec": "P2.22",
+   "type": "columns",
+   "level": 2,
+   "stem": "A student connects each material in turn into a circuit with a cell and a lamp. Does the lamp light? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Aluminium foil",
+     "options": [
+      {
+       "t": "It lights",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "It stays off",
+       "ok": false,
+       "why": "Aluminium is a metal, and metals are good electrical conductors, so the lamp lights."
+      }
+     ]
+    },
+    {
+     "q": "Plastic straw",
+     "options": [
+      {
+       "t": "It lights",
+       "ok": false,
+       "why": "Plastic is an electrical insulator: almost no charge can flow through it, so the lamp stays off."
+      },
+      {
+       "t": "It stays off",
+       "ok": true,
+       "why": ""
+      }
+     ]
+    },
+    {
+     "q": "Glass rod",
+     "options": [
+      {
+       "t": "It lights",
+       "ok": false,
+       "why": "Glass is an electrical insulator, so the lamp stays off."
+      },
+      {
+       "t": "It stays off",
+       "ok": true,
+       "why": ""
+      }
+     ]
+    }
+   ],
+   "feedback": "Metals such as aluminium are electrical conductors, so the lamp lights. Plastic and glass are insulators, so almost no current flows and the lamp stays off.",
+   "key_terms": [
+    "conductor",
+    "insulator"
    ],
    "use": [
     "check",

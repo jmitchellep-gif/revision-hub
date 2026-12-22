@@ -234,11 +234,11 @@ spot("S80-11", "P8.11", 2, "Star A has an absolute magnitude of −3. Star B has
      ["absolute magnitude", "brightness"], carried=[2], not_with=["S80-05", "S80-12"])
 
 multi("S80-12", "P8.11", 2, "Which of these statements about absolute magnitude are true? Choose all that apply.",
-      [o("A star of absolute magnitude −2 is brighter than one of +3.", True),
+      [o("At the same distance, a star of absolute magnitude −2 looks brighter than one of +3.", True),
        o("It compares stars as if they were all the same distance away.", True),
        o("A star's absolute magnitude changes as the Earth moves around the Sun.", why="Absolute magnitude uses a standard distance, so the Earth's movement doesn't change it."),
-       o("A star of absolute magnitude +10 is brighter than one of +1.", why="The magnitude scale runs backwards: +1 is brighter than +10."),
-       o("A star of absolute magnitude −5 is brighter than one of −1.", True),
+       o("At the same distance, a star of absolute magnitude +10 looks brighter than one of +1.", why="The magnitude scale runs backwards: +1 is brighter than +10."),
+       o("At the same distance, a star of absolute magnitude −5 looks brighter than one of −1.", True),
        o("It is the brightness of a star seen from the Earth.", why="That depends on distance too. Absolute magnitude is the brightness at a standard distance.")],
       "Absolute magnitude is the brightness a star would have at a standard distance. The lower (more negative) the number, the brighter the star.",
       ["absolute magnitude", "standard distance"], not_with=["S80-03", "S80-05", "S80-11"])
@@ -355,11 +355,11 @@ multi("S80-20", "P8.12", 2, "Which of these can be plotted on an HR diagram? Cho
       ["HR diagram", "main sequence", "red giant", "white dwarf"], not_with=["S80-21"])
 
 mcq("S80-21", "P8.12", 2, "Why can {b} not be plotted on an HR diagram?",
-    [o("It gives out no light of its own.", True),
-     o("It is too close to the Earth.", why="Absolute magnitude imagines every object at the same distance, so being close isn't the problem. {B} only reflects sunlight."),
-     o("It is too small to be seen.", why="We can see {b} easily in the night sky. The problem is that it only reflects sunlight; it isn't a star."),
-     o("It has a cool, dark surface.", why="Cool stars are plotted on the right. {B} can't be plotted at all because it gives out no light of its own.")],
-    "An HR diagram plots stars by the light they give out. {B} only reflects light from the Sun, so it has no place on the diagram.",
+    [o("It is not a star and only reflects sunlight.", True),
+     o("It is too close to the Earth for its distance to be measured.", why="Absolute magnitude imagines every object at the same distance, so being close isn't the problem. {B} is not a star: it only reflects sunlight."),
+     o("It is too small to be seen without a telescope.", why="We can see {b} easily in the night sky. The problem is that it only reflects sunlight; it isn't a star."),
+     o("It has a surface too cool to give out any radiation.", why="Cool stars are plotted on the right, and every object gives out some radiation. {B} can't be plotted because it is not a star: the light we see from it is reflected sunlight.")],
+    "An HR diagram plots stars by the light they give out. {B} is not a star: the light we see from it is reflected from the Sun, so it has no place on the diagram.",
     ["HR diagram"], not_with=["S80-20"],
     variants=[{"b": "the Moon", "B": "The Moon"}, {"b": "Jupiter", "B": "Jupiter"}, {"b": "Mars", "B": "Mars"}])
 
@@ -1236,11 +1236,11 @@ twotier("S82-19", "P8.18", 3, "{st}",
          o("Yes", why="Galaxies moving away from us doesn't put us at the centre: they are moving away from each other too."),
          o("Only if the red-shifts are all equal", why="Equal or not, the galaxies are moving away from each other, so there is no centre.")],
         "Why?",
-        [o("From any galaxy, the others would be seen moving away.", True, sup="No"),
-         o("Only the Milky Way sees every galaxy moving away.", why="An observer in any galaxy would see the same thing: all the others moving away.", sup="Yes"),
+        [o("From any galaxy, nearly all others look to be moving away.", True, sup="No"),
+         o("Only the Milky Way sees every galaxy moving away.", why="An observer in any galaxy would see the same thing: almost all distant galaxies moving away.", sup="Yes"),
          o("Galaxies near the Milky Way move away fastest.", why="It is the most distant galaxies that move away fastest, and any galaxy would see the same pattern.", sup="Yes"),
          o("Galaxies moving away at equal speeds would mark a centre.", why="Galaxies move away faster the further they are, as seen from any galaxy, so there is no centre.", sup="Only if the red-shifts are all equal")],
-        "Galaxies are moving away from each other, not just from us. An observer in any galaxy would see the others moving away, the more distant ones faster, so the Milky Way isn't at the centre.",
+        "Galaxies are moving away from each other, not just from us. An observer in any galaxy would see almost all distant galaxies moving away, the more distant ones faster, so the Milky Way isn't at the centre.",
         ["red-shift", "expanding"], not_with=["S82-20", "S82-23"],
     variants=[{"st": "A student says: 'Almost all distant galaxies are moving away from us. So the Milky Way must be at the centre of the universe.'"}, {"st": "A student says: 'Distant galaxies in every direction are red-shifted. So the Milky Way must be at the centre of the universe.'"}, {"st": "A student says: 'Every distant galaxy we measure is moving away from us. So the Milky Way must be at the centre of the universe.'"}])
 
@@ -1301,13 +1301,13 @@ mcq("S82-22", "P8.18", 3, "{set} From any one of the {dots}, all the others move
 spot("S82-23", "P8.18", 3, "A student explains why red-shift is evidence for the Big Bang.",
      ["Light from distant galaxies is red-shifted, so they are moving away.",
       "More distant galaxies have larger red-shifts, so they move away faster.",
-      "So the galaxies are all moving away from the Earth, which is the centre.",
+      "So distant galaxies are all moving away from the Earth, which is the centre.",
       "So long ago, everything started from a single point."], 2,
-     [o("So the galaxies are all moving away from each other: the universe is expanding.", True),
-      o("So the galaxies are all moving away from each other: the Milky Way is the centre.", why="If every galaxy is moving away from every other, no galaxy is the centre, not even ours. An observer in any galaxy sees the same."),
-      o("So the galaxies are all moving away from one point: the universe is expanding.", why="Galaxies aren't flying out from one point in space today. From any galaxy the others are seen moving away, so they are moving away from each other."),
-      o("So the galaxies are all moving away from the Milky Way: it is the centre.", why="No galaxy is the centre: an observer in any galaxy would see the others moving away.")],
-     "Galaxies are moving away from each other, not from a centre at the Earth. That means the universe is expanding, so long ago everything was at a single point.",
+     [o("So almost all distant galaxies are moving away from each other: the universe is expanding.", True),
+      o("So almost all distant galaxies are moving away from each other: the Milky Way is the centre.", why="If every galaxy is moving away from every other, no galaxy is the centre, not even ours. An observer in any galaxy sees the same."),
+      o("So almost all distant galaxies are moving away from the Sun: the universe is expanding.", why="The Sun is not a centre either. Galaxies are moving away from each other, as seen from any galaxy."),
+      o("So almost all distant galaxies are moving away from the Milky Way: it is the centre.", why="No galaxy is the centre: an observer in any galaxy would see the others moving away.")],
+     "Almost all distant galaxies are moving away from each other, not from a centre at the Earth. That means the universe is expanding, so long ago everything was at a single point.",
      ["red-shift", "expanding", "Big Bang"], not_with=["S82-19", "S82-20", "S82-21", "S82-25"])
 
 multi("S82-24", "P8.18", 3, "A student explains how red-shift shows the universe is expanding. Which steps belong in a correct explanation? Choose all that apply.",
@@ -1509,13 +1509,13 @@ spot("S82-63", "P8.14", 2, "A student explains how CMB radiation supports the Bi
      ["cosmic microwave background radiation", "expanding", "wavelength"], practice=True)
 
 spot("S82-64", "P8.18", 3, "A student explains what red-shift tells us.",
-     ["Light from distant galaxies is red-shifted.", "So the galaxies are further away than nearby galaxies.",
+     ["Light from distant galaxies is red-shifted.", "So the galaxies are moving towards us.",
       "Galaxies further away have larger red-shifts.", "So galaxies are moving apart: the universe is expanding."], 1,
      [o("So the galaxies are moving away from us.", True),
-      o("So the galaxies are moving towards us.", why="Red-shift means moving away. Moving towards us gives blue-shift."),
+      o("So the galaxies are not moving.", why="Light from a galaxy that isn't moving isn't shifted. Red-shift means moving away."),
       o("So the galaxies are cooler than nearby galaxies.", why="Red-shift is about movement, not temperature."),
       o("So the galaxies are older than nearby galaxies.", why="Red-shift is about movement, not age.")],
-     "Red-shift is caused by movement away from us, not by distance. Larger red-shifts further away then show the universe is expanding.",
+     "Red-shift is caused by movement away from us. Moving towards us would give blue-shift. Larger red-shifts further away then show the universe is expanding.",
      ["red-shift", "expanding"], practice=True)
 
 

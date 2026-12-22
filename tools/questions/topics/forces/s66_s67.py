@@ -46,7 +46,7 @@ _MOM = ["kg m/s", "kgm/s", "kg m / s", "kg m /s", "kg m/ s", "kg·m/s", "kg⋅m/
         "kg m per s", "kg m per second", "kg metres per second", "kg meters per second", "kilogram metres per second",
         "kilogram meters per second", "kilogram metre per second", "kilogram meter per second", "kilograms metres per second",
         "kilogram metres/second", "kilogram metre/second", "kg metre/second", "kg metres/second",
-        "n s", "ns", "n·s", "n.s", "n*s", "newton seconds", "newton second", "newton-seconds", "newton-second"]
+        "N s", "Ns", "N·s", "N.s", "N*s", "newton seconds", "newton second", "newton-seconds", "newton-second"]
 
 
 # =====================================================================

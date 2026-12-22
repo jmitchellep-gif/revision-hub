@@ -15909,6 +15909,73 @@
    "source": "original"
   },
   {
+   "id": "S36-51",
+   "star": "S36",
+   "spec": "P4.16",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Motor A transfers twice as much energy as motor B, but takes three times as long to do it.",
+   "tier1": {
+    "q": "Which motor is more powerful?",
+    "options": [
+     {
+      "t": "Motor B",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Motor A",
+      "ok": false,
+      "why": "A transfers more energy in total, but over three times as long, so it transfers less energy each second."
+     },
+     {
+      "t": "Both the same",
+      "ok": false,
+      "why": "Twice the energy in three times the time is a smaller rate, so the powers are not the same."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Its rate of energy transfer is higher.",
+      "ok": true,
+      "why": "",
+      "sup": "Motor B"
+     },
+     {
+      "t": "It transfers more energy in total.",
+      "ok": false,
+      "why": "Power is about how fast energy is transferred, not the total. A transfers 2 units in 3 times the time: less each second.",
+      "sup": "Motor A"
+     },
+     {
+      "t": "It runs for longer, so it does more work.",
+      "ok": false,
+      "why": "Running longer doesn't mean more powerful. Power is the energy transferred each second.",
+      "sup": "Motor A"
+     },
+     {
+      "t": "Both transfer energy, so their powers match.",
+      "ok": false,
+      "why": "Both transfer energy, but at different rates, and power is the rate.",
+      "sup": "Both the same"
+     }
+    ]
+   },
+   "feedback": "Power is the rate of transfer of energy. A transfers 2 units of energy in 3 units of time, about 0.67 units of energy per unit of time. B transfers 1 unit of energy in 1 unit of time. B is more powerful.",
+   "key_terms": [
+    "power",
+    "rate of transfer of energy"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S36-08",
    "star": "S36",
    "spec": "P4.17",
@@ -19234,6 +19301,48 @@
     {
      "f": "Oil"
     }
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-51",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A solar power station uses mirrors to focus sunlight onto a tower. Which describes how it generates electricity?",
+   "options": [
+    {
+     "t": "Sunlight heats a fluid, steam turns a turbine, the turbine turns a generator.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Sunlight hits solar cells, which spin a turbine and then a generator.",
+     "ok": false,
+     "why": "Solar cells make electricity directly and don't turn anything. In this station the focused sunlight heats a fluid to make steam."
+    },
+    {
+     "t": "Sunlight makes steam, which spins a generator that then drives a turbine.",
+     "ok": false,
+     "why": "The order is the wrong way round: the steam turns the turbine, and the turbine turns the generator."
+    },
+    {
+     "t": "Sunlight warms a liquid that flows out to the grid, carrying the current.",
+     "ok": false,
+     "why": "A hot fluid doesn't carry an electric current. Its steam turns a turbine, and the turbine turns a generator."
+    }
+   ],
+   "feedback": "The mirrors focus sunlight onto the tower, heating a fluid. That makes steam, which turns a turbine (kinetic energy), and the turbine drives a generator that transfers the energy electrically to the grid.",
+   "key_terms": [
+    "solar heating",
+    "turbine",
+    "generator"
    ],
    "use": [
     "check",

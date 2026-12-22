@@ -21619,6 +21619,77 @@
    "route": "4PH1"
   },
   {
+   "id": "S76-51",
+   "star": "S76",
+   "spec": "P5.8",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A sample of solid candle wax is heated at a steady rate. Its temperature rises, stays at 55 °C for 4 minutes while the heater is still on, then rises again.",
+   "tier1": {
+    "q": "During those 4 minutes, what happens to the energy stored in the wax?",
+    "options": [
+     {
+      "t": "It increases",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It stays the same",
+      "ok": false,
+      "why": "The heater is still supplying energy, and it is stored in the wax even though the temperature isn't rising."
+     },
+     {
+      "t": "It decreases",
+      "ok": false,
+      "why": "The heater is supplying energy to the wax, so the energy stored can't fall."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "It overcomes the forces between particles as the wax melts.",
+      "ok": true,
+      "why": "",
+      "sup": "It increases"
+     },
+     {
+      "t": "The temperature isn't rising, so no energy is being stored.",
+      "ok": false,
+      "why": "Temperature only shows the particles' kinetic energy. While the wax melts, the energy is used to overcome the forces between the particles.",
+      "sup": "It stays the same"
+     },
+     {
+      "t": "Energy leaves the wax as fast as the heater supplies it.",
+      "ok": false,
+      "why": "If that were so, the temperature would not rise again afterwards. It stays at 55 °C because the wax is melting.",
+      "sup": "It stays the same"
+     },
+     {
+      "t": "The wax gives out energy as it turns into a liquid.",
+      "ok": false,
+      "why": "Melting takes in energy. The wax would give energy out when it freezes.",
+      "sup": "It decreases"
+     }
+    ]
+   },
+   "feedback": "Heating increases the energy stored in a system. While the wax melts at 55 °C, the energy is used to overcome the forces between its particles, so the temperature stays the same until all of it has melted.",
+   "key_terms": [
+    "change of state",
+    "melting"
+   ],
+   "not_with": [
+    "S76-18"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
    "id": "S76-63",
    "star": "S76",
    "spec": "P5.8",
@@ -24553,6 +24624,113 @@
    ],
    "not_with": [
     "S77-10"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S77-51",
+   "star": "S77",
+   "spec": "P5.12",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Blocks A and B have the same mass. Each is given the same amount of energy. Block A warms by 5 °C and block B warms by 10 °C.",
+   "tier1": {
+    "q": "Which block is made of the material with the greater specific heat capacity?",
+    "options": [
+     {
+      "t": "Block A",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Block B",
+      "ok": false,
+      "why": "B warmed more, so each °C took less energy. The material needing more energy for each °C, A, has the greater specific heat capacity."
+     },
+     {
+      "t": "Both the same",
+      "ok": false,
+      "why": "Equal masses given equal energy warmed by different amounts, so the materials differ."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Each kilogram needed more energy for each °C rise.",
+      "ok": true,
+      "why": "",
+      "sup": "Block A"
+     },
+     {
+      "t": "Its temperature rose more for the same energy.",
+      "ok": false,
+      "why": "A bigger rise for the same energy means each °C took less energy: a smaller specific heat capacity.",
+      "sup": "Block B"
+     },
+     {
+      "t": "Its particles hold more energy at a higher temperature.",
+      "ok": false,
+      "why": "Both blocks received the same energy. What matters is how much energy each °C rise takes.",
+      "sup": "Block B"
+     },
+     {
+      "t": "Equal masses given equal energy store it equally.",
+      "ok": false,
+      "why": "They store the same energy, but their temperatures rose by different amounts, so the materials differ.",
+      "sup": "Both the same"
+     }
+    ]
+   },
+   "feedback": "Specific heat capacity is the energy needed to raise 1 kg by 1 °C. Block A rose by only 5 °C for the same energy and mass, so each °C took twice as much energy: A's material has the greater specific heat capacity.",
+   "key_terms": [
+    "specific heat capacity"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S77-52",
+   "star": "S77",
+   "spec": "P5.12",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A student says that a 2 kg block of copper has a greater specific heat capacity than a 1 kg block of copper. Why is the student wrong?",
+   "options": [
+    {
+     "t": "It is a property of copper, so every piece of copper has the same value.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The 1 kg block has the greater value, as it warms up faster when heated.",
+     "ok": false,
+     "why": "A smaller block does warm faster, but specific heat capacity is per kilogram, so both blocks of copper have the same value."
+    },
+    {
+     "t": "It depends only on the temperature of the copper, not on its mass.",
+     "ok": false,
+     "why": "Specific heat capacity is a property of the material, the same for any piece of copper, whatever its temperature."
+    },
+    {
+     "t": "The 2 kg block needs less energy, as its energy spreads out further.",
+     "ok": false,
+     "why": "The 2 kg block needs twice as much energy for each °C, because it has twice the mass. The value per kilogram is the same."
+    }
+   ],
+   "feedback": "Specific heat capacity is the energy needed to raise the temperature of 1 kg by 1 °C. It belongs to the material, so a bigger block of copper needs more energy in total but has the same specific heat capacity.",
+   "key_terms": [
+    "specific heat capacity"
    ],
    "use": [
     "check",

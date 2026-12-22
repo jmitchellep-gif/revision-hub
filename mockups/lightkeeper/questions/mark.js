@@ -176,6 +176,8 @@
     if (a === u) return true;
     if (a.toLowerCase() !== u.toLowerCase()) return false;
     for (var i = 0; i < a.length; i++) if (a[i] !== u[i] && "mMpP".indexOf(a[i]) >= 0) return false;
+    // "ns" and "nm" are nanoseconds and nanometres, so N s and N m need the capital N
+    if (/^[nN][ ·⋅.*]?[sm]$/.test(a) && a[0] !== u[0]) return false;
     return true;
   }
   function markNumeric(item, vi, resp) {
