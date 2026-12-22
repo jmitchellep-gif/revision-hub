@@ -26,6 +26,7 @@
   /** A key idea's name, with an equation in it kept on one line. */
   function idea(x) { return esc(x.n).replace(/\(?[A-Z] = \w+\)?/, '<span class="eq">$&</span>'); }
   function link() { return '#' + [].slice.call(arguments).filter(Boolean).map(function (x) { return String(x); }).join('/'); }
+  function emblem(t) { return '<img class="em" src="art/' + slug(t) + '.webp" alt="">'; }
   function slug(t) { return TOPICS[t].toLowerCase(); }
 
   /** One box. label = what a screen reader says it is about. */
@@ -68,7 +69,7 @@
     var h = '<section class="panel two"><div class="left"><div class="bar"><h2>Students</h2>' + seg('sort', view.sort, [['name', 'Name'], ['need', 'Needs help']]) +
       (many ? '' : '<div class="btn"><button data-menu="taught" aria-expanded="false">Topics taught ' + CHEV + '</button></div>' + (by ? '<button class="open" data-go="' + link(w.cls, slug(by)) + '">Open ' + TOPICS[by] + ' ' + GO + '</button>' : '')) + key() + '</div>';
     h += '<div class="scroll"><div class="grid" style="--n:' + topics.length + '"><div class="row"><div class="hd"></div>' + topics.map(function (t) {
-      return '<div class="hd">' + ('<button data-sort="' + t + '" aria-pressed="' + (by === t) + '">' + TOPICS[t] + (by === t ? '<svg class="arr" viewBox="0 0 12 8" aria-label="' + (view.up ? 'highest first' : 'lowest first') + '"><path d="' + (view.up ? 'M0 0h12L6 8z' : 'M0 8h12L6 0z') + '"/></svg>' : '') + '</button>') + '</div>'; }).join('') + '</div>';
+      return '<div class="hd">' + ('<button data-sort="' + t + '" aria-pressed="' + (by === t) + '">' + emblem(t) + '<span>' + TOPICS[t] + '</span>' + (by === t ? '<svg class="arr" viewBox="0 0 12 8" aria-label="' + (view.up ? 'highest first' : 'lowest first') + '"><path d="' + (view.up ? 'M0 0h12L6 8z' : 'M0 8h12L6 0z') + '"/></svg>' : '') + '</button>') + '</div>'; }).join('') + '</div>';
     shown.forEach(function (c) {
       if (many) h += '<div class="grp">' + c.id + '</div>';
       people[c.id].slice().sort(by ? byTopic : view.sort !== 'need' ? byName : function (a, b) { return R.need(a, c.taught) - R.need(b, c.taught) || byName(a, b); }).forEach(function (s) {
@@ -117,14 +118,14 @@
     var c = cls(w.cls), s = w.student, open = w.topic || (s.weak[0] || {}).t || c.taught[0];
     var h = '<div class="pair"><section class="panel topics"><h2>Topics</h2><div class="cards">' + c.taught.map(function (t) {
       var b = s.topics[t], sure = R.sure(b.conf, b);
-      return '<button class="card" data-go="' + link(c.id, s.name.toLowerCase(), slug(t)) + '" aria-pressed="' + (t === open) + '"><span class="h"><b>' + TOPICS[t] + '</b>' + still(b) + '</span>' +
+      return '<button class="card" data-go="' + link(c.id, s.name.toLowerCase(), slug(t)) + '" aria-pressed="' + (t === open) + '"><span class="h">' + emblem(t) + '<b>' + TOPICS[t] + '</b>' + still(b) + '</span>' +
         '<span class="f">' + STAR.replace('"st"', '"st on"') + '<span class="gold"><i style="width:' + 100 * b.lit / b.total + '%"></i></span><span>' + b.lit + ' of ' + b.total + '</span></span>' +
         '<span class="f"><span>Confidence</span>' + (b.conf ? conf(b.conf, sure) + '<b>' + b.conf.toFixed(1) + '</b></span>' : '<span>–</span>') + '</span></button>';
     }).join('') + '</div></section>';
     var o = s.topics[open], ideas = STARS.filter(function (x) { return x.t === open; });
     function v(x) { var b = s.stars[x.id]; return b.state === 'judged' ? b.pct : b.state === 'early' ? 200 + b.pct : 400; }
     ideas.sort(function (a, b) { return v(a) - v(b); });
-    h += '<section class="panel topic" id="open"><h2>' + TOPICS[open] + '</h2>';
+    h += '<section class="panel topic" id="open"><h2>' + emblem(open) + TOPICS[open] + '</h2>';
     if (o.teacher) h += '<div class="then"><div><span>' + esc(o.teacher.name) + '<br>' + date(o.teacher.t) + '</span>' + still({ state: 'judged', pct: o.teacher.pct }) + '</div><svg class="to" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h25M20 1l6 6-6 6"/></svg><div><span>Website<br>since then</span>' + still(o.since) + '</div></div>';
     if (R.sure(o.conf, o)) h += '<p class="note">' + WARN + 'Confident, but scoring ' + o.pct + '%</p>';
     h += '<table><thead><tr><th>Key idea</th><th>Score</th><th>Star</th><th>Confidence</th></tr></thead><tbody>' + ideas.map(function (x) {
@@ -146,7 +147,7 @@
   function draw(keep) {
     var w = where(), sub = w.student || w.topic, name = w.cls === 'all' ? 'All classes' : w.cls, title = w.student ? w.student.name : w.topic ? TOPICS[w.topic] : 'Class overview';
     $('trail').innerHTML = LOGO + '<span>Cosmos</span><span class="sep">/</span>' + crumb('class', name, sub && link(w.cls)) + (sub ? '<span class="sep">/</span>' + crumb(w.student ? 'student' : 'topic', title) : '');
-    $('title').textContent = title; document.title = 'Cosmos · ' + (sub ? title : name);
+    $('title').innerHTML = (w.topic && !w.student ? emblem(w.topic) : '') + esc(title); document.title = 'Cosmos · ' + (sub ? title : name);
     $('main').innerHTML = w.student ? studentPage(w) : w.topic ? topicPage(w) : classPage(w);
     $('under').innerHTML = w.student ? studentHead(w) : '<span class="last">Physics 4PH1 · Updated ' + date(NOW) + '</span>'; document.body.classList.toggle('stu', !!w.student);
     if (!keep) scrollTo(0, 0);
