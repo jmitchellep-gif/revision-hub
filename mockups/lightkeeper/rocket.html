@@ -247,7 +247,10 @@ document.addEventListener("mouseover",e=>{const t=e.target.closest("[data-t]");i
 document.addEventListener("mouseout",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,false)});
 document.addEventListener("focusin",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,true)});
 document.addEventListener("focusout",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,false)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#modal").classList.contains("open"))closeModal();else if($("#seq").classList.contains("open"))finish()}});
+document.addEventListener("keydown",e=>{const sq=$("#seq").classList.contains("open"),fin=$("#fin").classList.contains("on");
+ if(e.key==="Escape"){if($("#modal").classList.contains("open"))closeModal();else if(sq&&fin)$("#finDone").click();else if(sq)finish()}
+ /* the launch fills the screen: keep the keyboard inside it */
+ else if(e.key==="Tab"&&sq&&!document.querySelector(".pbd-ov")){e.preventDefault();(fin?$("#finDone"):$("#skip")).focus()}});
 addEventListener("resize",layout);
 document.body.insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="wl"><stop offset="0" stop-color="var(--worklight)" stop-opacity=".95"/><stop offset=".4" stop-color="var(--scaf)" stop-opacity=".5"/><stop offset="1" stop-color="var(--scaf)" stop-opacity="0"/></radialGradient></defs></svg>');
 draw();

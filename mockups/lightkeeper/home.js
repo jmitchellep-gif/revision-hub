@@ -151,10 +151,11 @@ const confNum=k=>`<b class="conf-${LV[k]}">${k}</b>`;
 
 /* stars grouped by topic: name, each star's stage, count and what needs attention */
 const CLASS_T=4;
-const tNote=t=>{const f=t.stars.filter(x=>x.fading).length;if(f)return `<span class="due">⚠ ${f} ${STORY?"fading":"to review"}</span>`;if(t.fog)return `<span class="cap">${STORY?"In the nebula":"Not started"}</span>`;if(t.i===CLASS_T)return `<span class="cap" style="color:var(--info)">▶ In class now</span>`;if(t.lit===t.total)return `<span class="cap">${ic("check",14)} All ${W("lit")}</span>`;return `<span class="cap">${t.total-t.lit} to go</span>`};
-const topicRows=(sz=13,cur,one)=>`<div class="hk-rows ${one?"one":""}">${TOPICS.map(t=>`<a href="#" data-hk="topic" data-t="${t.i}" class="hk-row ${t.i===cur?"cur":""}" title="${esc(t.n)}" style="--c:${t.hue}"><span class="nm">${t.short}</span><span class="ic">${t.stars.map(x=>stIcon(x.stage,sz,x.fading)).join("")}</span><b class="ct">${one&&t.stars.some(x=>x.fading)?'<span class="due">⚠</span> ':""}${t.fog?"–":t.lit+"/"+t.total}</b><span class="nt">${tNote(t)}</span></a>`).join("")}</div>`;
+const WARN=`<svg class="wi" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" style="vertical-align:-.12em"><path d="M12 3.5 2.5 20.5h19z"/><path d="M12 10v4.5M12 17.6v.1"/></svg>`;
+const tNote=t=>{const f=t.stars.filter(x=>x.fading).length;if(f)return `<span class="due">${WARN} ${f} ${STORY?"fading":"to review"}</span>`;if(t.fog)return `<span class="cap">${STORY?"In the nebula":"Not started"}</span>`;if(t.i===CLASS_T)return `<span class="cap" style="color:var(--info)">▶ In class now</span>`;if(t.lit===t.total)return `<span class="cap">${ic("check",14)} All ${W("lit")}</span>`;return `<span class="cap">${t.total-t.lit} to go</span>`};
+const topicRows=(sz=13,cur,one)=>`<div class="hk-rows ${one?"one":""}">${TOPICS.map(t=>`<a href="#" data-hk="topic" data-t="${t.i}" class="hk-row ${t.i===cur?"cur":""}" title="${esc(t.n)}" style="--c:${t.hue}"><span class="nm">${t.short}</span><span class="ic">${t.stars.map(x=>stIcon(x.stage,sz,x.fading)).join("")}</span><b class="ct">${one&&t.stars.some(x=>x.fading)?'<span class="due">'+WARN+'</span> ':""}${t.fog?"–":t.lit+"/"+t.total}</b><span class="nt">${tNote(t)}</span></a>`).join("")}</div>`;
 
-window.HK={uc,topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
+window.HK={warn:WARN,uc,topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
  W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,setStory,toast,thresholds:{young:YT,bright:BT,target:TGT},on:f=>{subs.push(f);f()},fire,
  weekNow:()=>WEEK[5][1],get done(){return HK._d||0},set done(v){HK._d=v}};
 })();

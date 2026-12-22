@@ -192,7 +192,7 @@ function armsFromImage(g){g.setTransform(1,0,0,1,0,0);const W2=INK.width,H2=INK.
 /* --- camera (as map.html) --- */
 let W=0,H=0,cam={x:IW/2,y:IH/2,s:1},goal={...cam},userMoved=false,dirty=1;
 /* FIT < 1 shrinks the home view (and slides it left) just enough that the key never sits on a topic label on wide, short screens */
-let FIT=1;const homeS=()=>Math.min(W/SW,H/SH)*1.02*FIT;
+let FIT=1;const homeS=()=>(W<=600?Math.min(W/SW*1.9,H/SH):Math.min(W/SW,H/SH)*1.02)*FIT; /* phones: zoom in and pan sideways, so labels have room */
 function home(){goal=clampCam({x:SX+SW/2,y:SY+SH/2,s:homeS()})}
 function resize(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);if(!userMoved){FIT=1;home();cam={...goal}}dirty=1}
 new ResizeObserver(resize).observe(cv);

@@ -28,13 +28,13 @@ const STUDENTS={
   blurb:"Opening quote, welcome, choose a target grade. Empty star chart, bare launch pad.",
   stars:["0000000000000000","000000000000","0000000000","00000000","0000000000","00000000","000000000","000000000"],parts:[],days:[0,0],rated:false,mk:[0,0,0,0]},
  discovering:{name:"Priya",cls:"10B",target:6,label:"Discovering",when:"3 weeks in",
-  blurb:"A few stars lit and one fading. Rocket over half built. Still on Earth.",
+  blurb:"A few stars lit and two fading. Rocket over half built. Still on Earth.",
   stars:["2211000000000000","2f1000000000","1000000000","00000000","0000000000","00000000","332f21000","000000000"],parts:["1","2","3","4","5","6","7","9","11"],days:[60,80],rated:true,mk:[1,0,0,0]},
  halfway:{name:"Leo",cls:"10B",target:7,label:"Halfway",when:"Launched",
   blurb:"On board the ship. Radioactivity finished, so the shutters have opened on the colour galaxy.",
   stars:["3333222211001000","332f22100000","2221100000","32210000","2100000000","21000000","333333333","000000000"],parts:ALLPARTS,launched:true,shutters:true,drive:0,days:[20,80],rated:true,mk:[2,1,1,1]},
  ready:{name:"Maya",cls:"10B",target:8,label:"Exam-ready",when:"Spring term",
-  blurb:"Nearly every star main-sequence, five arms finished, drives taking the ship deeper.",
+  blurb:"Nearly every star main-sequence, seven topics finished, drives taking the ship deeper.",
   stars:["3333333333333333","333333333333","33333F3232","33333333","3333322f22","33333333","333333333","333221100"],parts:ALLPARTS,launched:true,shutters:true,drive:3,days:[3,80],rated:true,mk:[3,3,2,3]}};
 const ORDER=["new","discovering","halfway","ready"];
 
@@ -185,7 +185,7 @@ const MOMENTS=[...(NEXT?[["jump","Jump ahead",`${STUDENTS[NEXT].name}, ${STUDENT
  ["rescue","Rescue a fading star","A Star check brings it back",()=>{const p=S&&pick(x=>x.fd);return mapURL("moment=rescue",p?p[0]:firstOpen())}],
  ["part","Build a rocket part","A setup task fits a part",()=>"rocket.html?moment=part"],
  ["launch","Launch","Lift-off to orbit",()=>"rocket.html?moment=launch"],
- ["shutters","The shutters open","Pale Blue Dot, then the colour galaxy",()=>"moment.html?m=shutters"],
+ ["shutters","The shutters open","The colour galaxy, for the first time",()=>"moment.html?m=shutters"],
  ["arm","Finish a topic","Every star lit: the arm lights fully and earns its book",()=>{const t=unfinished();return `map.html?moment=arm&bright=${t}&celebrate=waveflare&arm=${t}&then=${encodeURIComponent("book-open.html?arm="+t+"&open=1")}#topic-${t}`}],
  ["core","Every star lit","The galaxy core ignites",()=>"map.html?const=all&celebrate=core"],
  ["book","Open a reward book","A book earned along the way",()=>"book-open.html"]];

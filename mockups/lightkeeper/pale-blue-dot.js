@@ -17,7 +17,7 @@ const css=`.pbd-ov{position:fixed;inset:0;z-index:200;background:#000;opacity:0;
 .pbd-ov .txt p{margin:0 0 .5em}.pbd-ov .txt cite{display:block;margin-top:14px;font-style:italic;color:var(--mut)}
 .pbd-ov .cap{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);width:min(600px,90vw);text-align:center;background:var(--panel);border:1px solid var(--edge2);border-radius:16px;padding:20px 24px 18px;box-shadow:0 12px 40px rgba(0,0,0,.55);opacity:0;transition:opacity 1.6s ease 2.4s}
 .pbd-ov.in .cap{opacity:1}
-.pbd-ov .cap b{display:block;font:800 clamp(22px,2vw,28px)/1.25 var(--font-head);margin-bottom:6px}
+.pbd-ov .cap b{display:block;color:var(--ink);font:800 clamp(22px,2vw,28px)/1.25 var(--font-head);margin-bottom:6px}
 .pbd-ov .cap span{display:block;color:var(--mut);font-size:16px}
 .pbd-ov .cap .row{margin-top:18px;display:flex;justify-content:center}
 @media (max-width:820px){.pbd-ov .txt{left:5vw;right:5vw;top:8vh;transform:none;max-width:none;font-size:17px}}
@@ -28,7 +28,7 @@ function show(opts){
  opts=opts||{};
  if(!document.getElementById("pbdCss")){const s=document.createElement("style");s.id="pbdCss";s.textContent=css;document.head.appendChild(s)}
  const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
- const o=document.createElement("div");o.className="pbd-ov";o.setAttribute("role","dialog");o.setAttribute("aria-label","The Pale Blue Dot");
+ const o=document.createElement("div");o.className="pbd-ov";o.tabIndex=-1;o.setAttribute("role","dialog");o.setAttribute("aria-label","The Pale Blue Dot");
  o.innerHTML=`<div class="pic" role="img" aria-label="Voyager 1's photo of Earth as a tiny dot in a band of scattered sunlight"></div>`
   +(LINES.length?`<blockquote class="txt">${LINES.map(l=>`<p>${esc(l)}</p>`).join("")}<cite>${esc(BY)}</cite></blockquote>`:"")
   +`<div class="cap"><b>That dot is Earth.</b><span>${esc(CREDIT)}</span><div class="row"><button class="main" type="button">Continue</button></div></div>`;

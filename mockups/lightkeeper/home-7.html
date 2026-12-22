@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home idea 7: The observatory</title>
+<title>Cosmos · Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css">
 <style>
@@ -94,7 +94,7 @@ body{background:#07060a}
 .it.lock:hover{transform:none}
 .it.tool{aspect-ratio:auto;width:230px;height:auto;min-height:56px;align-self:center;border-radius:12px;background:linear-gradient(180deg,#24314f,#141b30);border:1px solid #4a5a85;display:grid;grid-template-columns:30px 1fr;gap:0 10px;align-items:center;padding:8px 12px;text-align:left;font-family:var(--font-head);font-weight:800;font-size:15px}
 .it.tool svg{grid-row:1/3}.it.tool span{font-family:inherit;font-weight:600;font-size:12px;color:var(--mut);line-height:1.2}
-@media (max-width:1300px){.st7.wk{display:none}}
+@media (max-width:1300px){.st7.wk7{display:none}}
 .plain .strip7{width:auto;margin-left:0;justify-self:stretch;max-width:860px}
 @media (max-height:720px){.lcol .nx{padding:12px 16px}.lcol .nx-t{font-size:1.5rem}.lcol .nx-why,.guide .bub{font-size:13.5px}.guide .bub{padding:5px 10px}.lcol .nx-a{margin-top:8px}.lcol .nx-a .btn.big{min-height:48px}.lcol .nx-a .or-btn{min-height:44px}.chip7{min-height:42px;padding:4px 12px}.lcol .chip7 .cap2{display:none}}
 /* readable sizes (layout check, 22 Dec): student text 16 px, captions and labels 14 px (--fs-cap) */
@@ -112,6 +112,9 @@ body{background:#07060a}
 .lcol:not(.more) .nx-a .or-btn{display:none}
 .or-more{display:block;width:max-content;text-align:left;margin:6px 0 4px 4px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--info);font:700 var(--fs-small) var(--font-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .lcol.more .or-more{display:none}
+.lcol .gsw{white-space:nowrap;flex:none}
+@media (max-width:1300px) and (min-width:601px){.lcol .nx-k .nxw{display:none}}
+.st7 i{white-space:nowrap}
 /* phones (22 Dec): one scrolling column; the room scene steps back to a soft backdrop and the plinths become the plain topic list */
 @media (max-width:600px){
  body{overflow:auto}
@@ -146,6 +149,8 @@ const LAUNCHED=/[?&]launched=1/.test(location.search),EARTH=!LAUNCHED&&!/[?&]sce
 const GEO=EARTH?[[441,497,552,587,685,1.12],[515,495,546,581,670,1.04],[589,492,541,574,660,.98],[663,491,536,568,650,.94],[739,490,533,564,642,.92],[816,489,531,561,637,.9],[892,489,530,560,635,.9],[970,488,529,560,635,.9]]
  :[[314,428,505,562,638,1.18],[409,428,497,553,618,1.09],[513,428,492,546,604,1.03],[618,428,490,543,597,1],[726,428,490,543,597,1],[832,428,492,546,604,1.03],[936,428,497,553,618,1.09],[1030,428,505,562,638,1.18]];
 const PX=GEO.map(g=>g[0]);
+/* launched but the shutters are still closed: no view through the window yet */
+if(LAUNCHED&&window.LK_STUDENT&&LK_STUDENT.student&&!LK_STUDENT.shutters){const k=document.getElementById("sky");if(k)k.style.visibility="hidden"}
 if(EARTH){const R=document.querySelector(".rm");R.src="img/home/earth-night-v1.jpg";const k=document.getElementById("sky");if(k)k.remove();
  const st=document.getElementById("stage");st.querySelector('[data-door="plan"]').remove();
  const w=st.querySelector('[data-door="galaxy"]');w.classList.remove("win");Object.assign(w.style,{left:"360px",top:"60px",width:"420px",height:"260px"});w.setAttribute("aria-label","Your galaxy, seen from Earth: open the map");w.querySelector(".hl").textContent="Your galaxy · seen from Earth";
@@ -179,7 +184,7 @@ function plinths(){document.getElementById("plinths").innerHTML=HK.TOPICS.map((t
   ${full?`<img class="obj" src="img/artefacts/${ART[i]}.png" alt="">`:""}
   ${(()=>{const b=t.total?t.bright/t.total:0;return b?`<span class="glow" style="background:radial-gradient(circle closest-side,var(--plinth-light) 0%,transparent 100%);opacity:${(.3+.7*b).toFixed(2)};transform:translate(-50%,-50%) scale(${(.7+.8*b).toFixed(2)})"></span>`:""})()}
   <span class="ticks">${t.stars.map(s=>`<i style="${s.stage>=2?`background:${s.fading?"var(--fade)":t.hue}`:""}"></i>`).join("").replace(/(<i[^>]*><\/i>){7}/,m=>m+"</span><span class=\"ticks t2\">")}</span>
-  <span class="plq">${esc(t.short==="Radioactivity"?"Radioactivity":t.short)}<small>${t.fog?"—":t.lit+"/"+t.total}${fd?`<span class="fd"> ⚠${fd}</span>`:""}</small></span>
+  <span class="plq">${esc(t.short==="Radioactivity"?"Radioactivity":t.short)}<small>${t.lit+"/"+t.total}${fd?`<span class="fd" title="${fd} ${fd>1?"stars":"star"} fading"> ${HK.warn}${fd}</span>`:""}</small></span>
   ${gems(LABS[i])}
   <span class="hl">${esc(t.n)} · ${t.fog?"not started":t.lit+" of "+t.total+" lit"}${full?" · artefact found":""}${t.bright?" · "+t.bright+" main-sequence":""} · ${gemT(LABS[i])}</span></button>`}).join("")}
 let TAB="progress";try{TAB=localStorage.getItem("lk-home7-tab")||TAB}catch(e){}
@@ -188,9 +193,9 @@ function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p
  const tabs=`<div class="tabs7" role="tablist">${[["progress","Progress"],["practice","Practice"],["skills","Skills"]].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${TAB===k}">${l}</button>`).join("")}</div>`;
  let row;
  if(TAB==="progress"){const T=HK.TOPICS.map(t=>({t,s:HKP.topicStats(t)})).filter(x=>x.s.n>=5).sort((a,b)=>b.s.avg-a.s.avg),cf=(l,x)=>`<a href="#" data-hk="topic" data-t="${x.t.i}" title="${x.s.g} green, ${x.s.a} amber, ${x.s.r} red · results ${x.s.res}%"><span class="lab">${l}</span><i class="dot" style="background:${st?x.t.hue:"var(--info)"}"></i><b>${esc(x.t.short)}</b>${HKP.confBar(x.s,1)}<span class="n">${x.s.g}·${x.s.a}·${x.s.r}</span></a>`;
-  row=`<div class="st7"><b>${n("quiz")}</b><span>Quizzes</span><i>+${w("quiz")} this week</i></div><div class="st7"><b>${lab}<small>/${sims.length}</small></b><span>Labs tried</span><i>${sims.reduce((a,x)=>a+(x.tries||0),0)} runs</i></div><div class="st7"><b>${ex}</b><span>Exam Qs</span><i>${n("past paper")} papers</i></div><div class="st7 wk"><b>${HK.weekNow()}<small>/3</small></b><span>This week</span><i>reviews done</i></div><span class="sep"></span><div class="cf">${T.length?cf("Most sure",T[0])+cf("Least sure",T[T.length-1]):`<span class="n">No ratings yet</span>`}<span class="n" style="font-size:var(--fs-cap);white-space:nowrap">counts: green · amber · red ratings</span></div>`}
+  row=`<div class="st7"><b>${n("quiz")}</b><span>Quizzes</span><i>+${w("quiz")} this week</i></div><div class="st7"><b>${lab}<small>/${sims.length}</small></b><span>Labs tried</span><i>${(r=>r+(r===1?" run":" runs"))(sims.reduce((a,x)=>a+(x.tries||0),0))}</i></div><div class="st7"><b>${ex}</b><span>Exam Qs</span><i>${n("past paper")} papers</i></div><div class="st7 wk7"><b>${HK.weekNow()}<small>/3</small></b><span>Reviews</span><i>this week</i></div><span class="sep"></span><div class="cf">${T.length?cf("Most sure",T[0])+cf("Least sure",T[T.length-1]):`<span class="n">No ratings yet</span>`}<span class="n" style="font-size:var(--fs-cap);white-space:nowrap">counts: green · amber · red ratings</span></div>`}
  else if(TAB==="practice")row=`<div class="dials">${HKC.simGrid().match(/<div title[\s\S]*?<\/div>/g).join("")}</div><span class="sep"></span><div class="st7"><b>73%</b><span>Last paper</span><i>up from 48%</i></div><div class="spk" data-draw="exam"></div>`;
- else row=`<div class="skb">${HK.SK.map(k=>`<div><b>${k.v<50?"⚠ ":""}${k.v}%</b>${esc(k.n)}${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</div>`).join("")}</div>`;
+ else row=`<div class="skb">${HK.SK.map(k=>`<div><b>${k.v<50?HK.warn+" ":""}${k.v}%</b>${esc(k.n)}${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</div>`).join("")}</div>`;
  return tabs+`<div class="srow">${row}</div>`}
 function render(){const st=HK.story;if(!st){location.href="home-plain.html";return}
  document.getElementById("top").innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`${st?`<button class="pill" data-door="galaxy">${ic("map")}Galaxy</button><button class="pill" data-door="shelf">${ic("book")}Collection</button>`:`<button class="pill" data-hk="go" data-d="map">${ic("map")}${esc(HK.W("map"))}</button>`}<button class="pill" data-hkp-open>${ic("clock")}Plan</button><button class="pill" data-hk="tools">`);

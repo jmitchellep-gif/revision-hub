@@ -85,11 +85,11 @@ const G=()=>{const st=HK.story,w=weak(1)[0],s=strong(1)[0],sims=window.LK.sims;r
  {k:"sims",ic:"sim",n:"Simulations",v:`${sims.filter(x=>x.best!=null).length} of ${sims.length} started`,d:`${sims.filter(x=>x.best>=10).length} at 10 of 10`,mini:miniDots(sims.map(x=>x.best)),
   full:()=>`<div class="fc-sims">${simGrid()}</div>`},
  {k:"exam",ic:"paper",n:"Exam practice",v:`${EXV[EXV.length-1]}% last paper`,d:`up from ${EXV[0]}%`,mini:miniSpark(EXV),
-  full:()=>`<div class="viz" data-draw="exam"></div><div class="exs">${HK.EX.map(k=>`<span>${k.n}<b>${k.v<50?"⚠ ":""}${k.v}%</b>${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</span>`).join("")}</div>`},
+  full:()=>`<div class="viz" data-draw="exam"></div><div class="exs">${HK.EX.map(k=>`<span>${k.n}<b>${k.v<50?HK.warn+" ":""}${k.v}%</b>${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</span>`).join("")}</div>`},
  {k:"core",ic:"skills",n:"Core skills",v:"Data and graphs 41%",d:"weakest of 4",mini:miniBars(HK.SK.map(k=>k.v/100),HK.SK.map(k=>k.v<50?"var(--notyet)":"var(--info)")),
   full:()=>`<div class="fc-radar">${radar()}</div>`},
  {k:"ratings",ic:"conf",n:"Ratings check",v:"2 too high",d:"1 underrated",mini:miniDots([4,4,null,null,null,10]).replace(/var\(--done\)/g,"var(--info)").replace("var(--info)","var(--fade)").replace("var(--info)","var(--fade)"),
-  full:()=>legend([["var(--fade)","⚠ Rated too high"],["var(--info)","Better than you think"]])+`<div class="viz" data-draw="ratings"></div>`}]};
+  full:()=>legend([["var(--fade)",HK.warn+" Rated too high"],["var(--info)","Better than you think"]])+`<div class="viz" data-draw="ratings"></div>`}]};
 function drawIn(root){root.querySelectorAll("[data-draw]").forEach(el=>{const k=el.dataset.draw;if(k==="timeline")reviewTimeline(el);else if(k==="exam")examSpark(el);else if(k==="ratings")ratingScatter(el)})}
 /* what's missing: at most three, each with its own action */
 const NEEDS=()=>{const st=HK.story,LKH=window.LK_STUDENT&&LK_STUDENT.home;if(LKH)return LKH.needs;return [
@@ -104,7 +104,7 @@ const guideBtn=()=>HK.story?`<button class="gsw" data-guide aria-pressed="${GUID
 /* a full chart view, the same wherever it opens */
 const chartView=k=>{const g=G().find(x=>x.k===k);return `<div class="cview"><div class="chead">${ic(g.ic,22)}<h2>${esc(g.n)}</h2><span class="mut">${esc(g.v)} · ${esc(g.d)}</span><button class="btn quiet" data-hkc="back" title="Back (Esc)">Close</button></div><div class="cbody">${g.full()}</div></div>`};
 /* the next step block: title, Vega or the reason, the amber button and the two Ors */
-const nextHTML=(o={})=>{const s=HK.step(0),or=HK.ors(),st=HK.story;return `<div class="nx"><div class="nx-k"><span class="tag" style="color:${s.rule===2?"var(--fade)":"var(--main)"}">Next step · ${esc(s.kind)} · ${s.mins} min</span>${o.noguideBtn?"":guideBtn()}</div>
+const nextHTML=(o={})=>{const s=HK.step(0),or=HK.ors(),st=HK.story;return `<div class="nx"><div class="nx-k"><span class="tag" style="color:${s.rule===2?"var(--fade)":"var(--main)"}"><span class="nxw">Next step · </span><span style="white-space:nowrap">${esc(s.kind)} · ${s.mins} min</span></span>${o.noguideBtn?"":guideBtn()}</div>
  <h1 class="nx-t">${esc(s.title)}</h1>${GUIDE&&st&&!o.noguide?guideHTML(s):`<p class="nx-why">${esc(s.why)}</p>`}
  <div class="nx-a"><a class="btn main big" href="#" data-hk="start">${esc(s.btn)}</a>${or.map((x,i)=>`<a class="or-btn" href="#" data-hk="or" data-i="${i+1}"><span class="o">Or</span><span class="grow" style="min-width:0"><b class="ell" style="display:block">${esc(x.title)}</b><span class="cap2">${esc(x.kind)} · ${x.mins} min</span></span></a>`).join("")}</div></div>`};
 const PART={map:"img/disc/star-cluster.png",conf:"img/disc/binary-star.png",sims:"img/disc/ringed-planet.png",papers:"img/disc/comet.png",core:"img/disc/sun-like-star.png",exam:"img/disc/supernova-remnant.png",obs:"img/observatory.jpg"};
