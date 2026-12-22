@@ -127,7 +127,8 @@ function kwFor(p, i){ return p.kw ? (p.kw[i] || []) : []; }
 // an equation form ("V = IR", "R = V / I", "power = current × voltage") counts only when the answer has that same
 // equation: the same quantities joined by the same operation, either way round (V = RI, IR = V). Other forms count
 // when all their words are in the answer. Hints only: they never award a mark.
-function eqNorm(t){ return " " + delatex(String(t || "")).replace(/[\u0001-\u0004]/g, "").toLowerCase().replace(/\s+[x×*·]\s+|[×*·]/g, "*").replace(/÷/g, "/").replace(/\s*([=*\/])\s*/g, "$1").replace(/\s+/g, " ") + " "; }
+function eqNorm(t){ return " " + delatex(String(t || "")).replace(/[\u0001-\u0004]/g, "").toLowerCase().replace(/potential difference|p\.d\./g, "voltage").replace(/\s+(times|multiplied by)\s+/g, " × ").replace(/\s+divided by\s+/g, " / ")
+    .replace(/\b([a-z])\s*[x.]\s*([a-z])\b/g, "$1×$2").replace(/\b([a-z]) (?=[a-z]\b)/g, "$1×").replace(/\s+[x×*·]\s+|[×*·]/g, "*").replace(/÷/g, "/").replace(/\s*([=*\/])\s*/g, "$1").replace(/\s+/g, " ") + " "; }
 function eqVariants(f){
   var n = eqNorm(f).trim(), m = /^([a-z]+)=(.+)$/.exec(n); if (!m) return [];
   var L = m[1], R = m[2], rhs = [];
@@ -135,7 +136,9 @@ function eqVariants(f){
   else { var fs = /\*/.test(R) ? R.split("*") : /^[a-z]{2}$/.test(R) ? R.split("") : [R];
     if (fs.length === 2){ rhs = [fs[0] + "*" + fs[1], fs[1] + "*" + fs[0]]; if (fs[0].length === 1 && fs[1].length === 1) rhs.push(fs[0] + fs[1], fs[1] + fs[0]); }
     else rhs = [R]; }
-  var out = []; rhs.forEach(function(r){ out.push(L + "=" + r, r + "=" + L); }); return out;
+  var out = []; rhs.forEach(function(r){ out.push(L + "=" + r, r + "=" + L); });
+  if (fs && fs.length === 2) [[fs[0], fs[1]], [fs[1], fs[0]]].forEach(function(ab){ out.push(ab[0] + "=" + L + "/" + ab[1], L + "/" + ab[1] + "=" + ab[0]); });
+  return out;
 }
 function kwUsed(ans, forms){
   var A = toks(ans), E = eqNorm(ans);
@@ -195,9 +198,13 @@ function exState(pid){ return EX[pid] || (EX[pid] = {ans: "", pick: null, commit
 // Anything else: the student sees the scheme and marks their method.
 // a typed final answer as a number. A comma counts only as a thousands separator ("12,500"); anything else with a
 // comma ("1,5") is not read, so the student is asked for a decimal point rather than marked on a guess.
+// a unit typed after the number ("0.91 C", "8.3 m/s^2") is dropped; "× 10" is not a unit
+function stripUnit(t){ return String(t || "").trim().replace(/\s+(?![xX×]\s*10)[A-Za-zΩμ°%][A-Za-zΩμ°%\/\s\^²³·\-]*\d?$/, ""); }
+var SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 function numText(t){
-  t = String(t || "").trim().replace(/[−–]/g, "-");
-  if (/,/.test(t)){ if (!/^\(?-?\)?\d{1,3}(,\d{3})+(\.\d+)?(\s*[x×*X]\s*10|\s*e|$)/i.test(t)) return null; t = t.replace(/,/g, ""); }
+  t = stripUnit(t).replace(/[−–]/g, "-").replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function(x){ return "^" + x.replace(/⁻/g, "-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function(c){ return SUP.indexOf(c); }); });
+  // "0,911" is a decimal comma, never a thousands group
+  if (/,/.test(t)){ if (/^\(?-?\)?0,/.test(t) || !/^\(?-?\)?\d{1,3}(,\d{3})+(\.\d+)?(\s*[x×*X]\s*10|\s*e|$)/i.test(t)) return null; t = t.replace(/,/g, ""); }
   // minus signs are ignored, as the mark schemes do (John, 21 Dec)
   return t.replace(/\s/g, "").replace(/[×*X]/g, "x").replace(/^\(?-?\)?/, "");
 }
@@ -206,7 +213,8 @@ function parseNum(t){
   var m = /^(\d*\.?\d+)(?:x10\^?\(?([-+]?\d+)\)?|e([-+]?\d+))?$/i.exec(t);
   return m ? parseFloat(m[1]) * Math.pow(10, +(m[2] || m[3] || 0)) : null;
 }
-function commaSlip(t){ return /,/.test(String(t || "")) && numText(t) == null; }
+// a comma in an answer that isn't right: the student most likely meant a decimal point ("860,465", "0,91")
+function commaSlip(p, t){ return /,/.test(String(t || "")) && !finalRight(p, t); }
 // significant figures written: "0.91111" has 5, "8.3e-7" has 2, "24000" has 2
 function sigFigs(t){ var m = /^(\d*\.?\d+)/.exec(String(t)); if (!m) return 0; var d = m[1];
   return /\./.test(d) ? d.replace(".", "").replace(/^0+/, "").length : d.replace(/^0+/, "").replace(/0+$/, "").length || 1; }
@@ -221,12 +229,10 @@ function finalRight(p, t){
   return p.ans.v.some(function(a){ var av = parseFloat(a), sa = sigFigs(a);
     if (same(v, av)) return true;
     if (sa < 3 || sv < 2) return false;
-    if (sv > sa) return same(roundSf(v, sa), av);
-    var unit = Math.pow(10, Math.floor(Math.log10(Math.abs(v))) - sv + 1);   // half a unit in the last figure written
-    return Math.abs(v - av) <= unit / 2 * (1 + 1e-9); });
+    return sv > sa ? same(roundSf(v, sa), av) : same(roundSf(av, sv), v); });
 }
 function finalLabel(p){ var m = /([^\n]*?)\s*=\s*_{2,}[^\n]*$/.exec(p.text.trim()); return m && m[1] && m[1].length < 40 ? delatex(m[1]).replace(/[\u0001-\u0004]/g, "") : "Final answer"; }
-function finalNice(t){ var v = parseNum(t); return v == null ? esc(t) : rich(String(t).replace(/\s*[x×*]\s*10\s*\^?\s*\(?([-−]?\d+)\)?/i, " × 10^{$1}").replace(/e([-+]?\d+)$/i, " × 10^{$1}")); }
+function finalNice(t){ var v = parseNum(t); t = stripUnit(t); return v == null ? esc(t) : rich(String(t).replace(/\s*[x×*]\s*10\s*\^?\s*\(?([-−]?\d+)\)?/i, " × 10^{$1}").replace(/e([-+]?\d+)$/i, " × 10^{$1}")); }
 function finalHTML(p, st, lock){
   if (!p.ans) return "";
   var u = p.ans.u ? '<span class="unit">' + esc(p.ans.u) + '</span>' : '';
@@ -269,7 +275,7 @@ function answerHTML(p, st, lock){
 // mark the student's own words that match a scheme point (underline, never a tick: a matching word is not a right idea)
 function highlight(ans, p){
   if (!String(ans).trim()) return '<span class="none">No answer written.</span>';
-  var keys = []; p.ms.forEach(function(m, i){ if (isPoint(p, i)) kwFor(p, i).forEach(function(forms){ forms.forEach(function(f){ keys = keys.concat(toks(f)); }); }); });
+  var keys = []; p.ms.forEach(function(m, i){ if (isPoint(p, i)) kwFor(p, i).forEach(function(forms){ forms.forEach(function(f){ if (!/=/.test(f) || kwUsed(ans, [f])) keys = keys.concat(toks(f)); }); }); });
   return esc(ans).split(/(\s+)/).map(function(tok){ var w = tok.toLowerCase().replace(/[^a-z0-9\-−]/g, ""); return w.length > 2 && keys.indexOf(stem(w)) >= 0 ? '<mark>' + tok + '</mark>' : tok; }).join("").replace(/\n/g, "<br>");
 }
 // one follow-up button where Check or Done was: Next question, or back to the star after the last one (the back link above stays)
@@ -279,7 +285,7 @@ function markingHTML(p, st, after){
   var g = getGuided(), got = marksFor(p, st.ticks);
   var h = '<div class="mhead"><h2>Mark it with the mark scheme</h2>' +
     '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button></div>';
-  if (p.ans && !st.auto && commaSlip(st.fin)) h += '<p class="hint">' + esc(st.fin) + (p.ans.u ? " " + esc(p.ans.u) : "") + ' uses a comma. Write decimals with a decimal point, then tick the marks you earned.</p>';
+  if (p.ans && !st.auto && commaSlip(p, st.fin)) h += '<p class="hint">' + esc(stripUnit(st.fin)) + (p.ans.u ? " " + esc(p.ans.u) : "") + ' uses a comma. Write decimals with a decimal point, then tick the marks you earned.</p>';
   else if (p.ans && !st.auto && String(st.fin || "").trim()) h += '<p class="hint">' + finalNice(st.fin) + (p.ans.u ? " " + esc(p.ans.u) : "") + ' isn\'t a final answer the scheme accepts, so tick the method marks you earned.</p>';
   if (g && p.kw && !onPaper(p) && p.kw.some(function(k){ return k.some(function(forms){ return kwUsed(st.ans, forms); }); })) h += '<p class="hint">Underlined: key words your answer uses. A word on its own doesn\'t earn the mark; tick a point only if your answer says the whole idea correctly.</p>';
   h += '<ol class="ms">' + p.ms.map(function(m, i){
