@@ -54,6 +54,11 @@
 | Q8 | GCSE only: exam axes are usually printed, and graph titles aren't tested | 16 Dec |
 | Q9 | A harder rung or version is visibly harder | 16 Dec |
 | Q10 | Marking never looks like a mistake when the student was right: a tick only where they were right, a cross only on a choice they got wrong. In Spot the error, the line they found correctly shows "✓ The error was made here"; if they picked another line, that line gets the cross and the true line is shown without one. After a fully right answer, offer the next question, not "Try again" | 22 Dec |
+| Q11 | A student can see at a glance what they are expected to do: numbered steps, with their own step standing out most ("good Q, but not laid out clearly enough for students to know what they are expected to do") | 22 Dec |
+| Q12 | One way to answer each question. Predict asked students to type numbers or place points on a graph ("they have two things to do, either type, or place on graph?") | 22 Dec |
+| Q13 | Every step practises something 4PH1 really asks. Check it against the question bank before John sees it ("is this aligned with the exam?") | 22 Dec |
+| Q14 | The front of a flashcard is a question, not one word ("even if Q is what does x mean?") | 22 Dec |
+| Q15 | A time for writing from memory is a limit, never a wait: "up to 3 minutes", with a button to finish sooner | 22 Dec |
 
 ## Pages and controls
 
@@ -74,6 +79,8 @@
 | P13 | Colours that show how well someone is doing are obviously different at a glance. Not shades of one colour. On the teacher view: red bad, two blues middling, green good | 22 Dec | |
 | P14 | Teacher pages are light and inviting, not black, with clear visuals and easy navigation. Info is useful, or it isn't there | 22 Dec | |
 | P15 | A question page fits a laptop with no scrolling: graph, question, answer box and button in view together, also after feedback, at 1470, 1280 and 1180 wide with the height a real browser leaves (about 700 px, less at 1180). Put the graph beside the question rather than shrink text ("need to scroll to do the scale Q") | 22 Dec | Yes |
+| P16 | Nothing moves when something is revealed or marked. Keep the space for hidden text, feedback and buttons from the start ("text moves when revealed") | 22 Dec | |
+| P17 | A box inside a sentence has clear space on every side, including when it is selected and its outline shows ("box covers text") | 22 Dec | |
 
 ## Galaxy, ship and rewards
 
