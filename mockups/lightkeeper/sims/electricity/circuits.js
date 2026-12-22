@@ -3,7 +3,7 @@
 const EC = {I:C.orange, V:C.sky, R:C.yellow, wire:'#cfe0e6'};
 /* a number with a real minus sign */
 const eN = (v, d = 0) => fmt(v, d).replace('-', '−');
-{ const st = document.createElement('style'); st.textContent = '.ovbox .tiles.sm2{display:grid;grid-template-columns:1fr 1fr}.ecbtn{display:grid;gap:8px}'; document.head.appendChild(st); }
+{ const st = document.createElement('style'); st.textContent = '.ovbox .tiles.sm2{display:grid;grid-template-columns:1fr 1fr}.ecbtn{display:grid;gap:8px}.ecbtn.two{grid-template-columns:1fr 1fr}.ecbtn.two>:last-child{grid-column:1/-1}'; document.head.appendChild(st); }
 I.iv = '<path d="M3 3v14h14"/><path d="M4 16C8 7 11 6 17 5"/>';
 
 function eLine(...p){ ctx.strokeStyle = EC.wire; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); p.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); }
