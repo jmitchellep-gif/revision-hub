@@ -57,5 +57,6 @@ Kept from the style-guide v4 block this project has worked to since 14 Dec, minu
 - Student apps: discovery over scores, earned stays earned, no public ranking, plain list view available.
 - Demos use made-up students. Bring a recommendation; one change applied everywhere; end each build with a short "What to test" list.
 - Theme: Cosmos night-sky galaxy. Exam board: Edexcel IGCSE 4PH1/4SD0, not AQA.
+- Before John sees anything new, it goes through the gate in `docs/standards/common.md` ("The gate") and is checked against his past corrections in `docs/standards/corrections.md` (John, 22 Dec).
 - Push to `main` after every change, with a plain-words commit message.
 - "Website", never "app", and never "Lightkeeper", in anything students read (the name survives only in folder and code names).
