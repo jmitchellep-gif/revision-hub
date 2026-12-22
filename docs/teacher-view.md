@@ -46,7 +46,7 @@ John, 22 Dec: "we build in a threshold", showing "not enough answers yet" instea
 - A topic: 10 answers across at least 3 stars.
 - Teacher-marked work: one piece with 10 or more marks on a topic colours that topic by itself, however many stars it covers. With fewer, its marks and date still show, but the box still looks early.
 
-An answer means a question, or a mark on a longer question. Work the student marked themselves doesn't count. Below the threshold the box keeps its size but is plain white, with small grey words ("4 answers") and a small dot in its usual colour. Coloured outlines were tried, and reviewers read them as alarms. Not "4 of 10", which reads as a score. It fills in solid once there are enough. No answers at all is a dash. "Teach next" and the "stuck", "slipping" and "sure but wrong" reasons use only stars and topics that have passed it.
+An answer means a question, or a mark on a longer question. Work the student marked themselves doesn't count. Below the threshold the box keeps its size but is plain white, with small grey words ("4 answers") and a small dot in its usual colour. Coloured outlines were tried, and reviewers read them as alarms. If there are 10 or more answers but on fewer than 3 key ideas, it says "2 ideas" instead, so the box always names what is short. Not "4 of 10", which reads as a score. It fills in solid once there are enough. No answers at all is a dash. "Teach next" and the "stuck", "slipping" and "sure but wrong" reasons use only stars and topics that have passed it.
 
 ## Left out
 John said no on 22 Dec to teachers setting work ("too much teacher led", the website is student led), to showing common wrong answers, and to saving each answer a student gives.

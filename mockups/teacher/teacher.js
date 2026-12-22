@@ -33,7 +33,11 @@
   function box(b, label, go) {
     var c, txt, say;
     if (!b || b.state === 'none') { c = 'none'; txt = '–'; say = 'no work yet'; }
-    else if (b.state === 'early') { c = 'early'; txt = '<i class="b' + R.band(b.pct) + '"></i>' + b.answers + (b.answers === 1 ? ' answer' : ' answers'); say = 'early result, ' + b.answers + ' answers on ' + b.ideas + ' key ideas';  }
+    else if (b.state === 'early') {   // the box names what is short: answers, or key ideas when there are answers enough
+      var few = b.answers >= b.need, n = few ? b.ideas : b.answers;
+      c = 'early'; txt = '<i class="b' + R.band(b.pct) + '"></i>' + n + (few ? ' idea' : ' answer') + (n === 1 ? '' : 's');
+      say = 'early result, ' + b.answers + ' answers on ' + b.ideas + (b.ideas === 1 ? ' key idea' : ' key ideas');
+    }
     else { c = 'b' + R.band(b.pct); txt = b.pct + '%'; say = txt; }
     return '<button class="bx ' + c + '" data-go="' + esc(go) + '" aria-label="' + esc(label + ', ' + say) + '">' + txt + '</button>';
   }
