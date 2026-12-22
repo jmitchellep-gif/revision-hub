@@ -86,12 +86,12 @@ const $=s=>document.querySelector(s),M=(location.search.match(/[?&]m=(\w+)/)||[]
 const T=[];const at=(ms,f)=>T.push(setTimeout(f,ms));const home=()=>{location.href="home-7.html"};
 if(M==="shutters"){
  $("#sh").classList.add("on");document.title="Cosmos: the shutters open";
- at(900,()=>{$("#sh").classList.add("open");$("#sh").classList.add("gal-on")});at(4600,()=>{$("#shC2").classList.add("in");$("#shDone").focus()});
+ at(900,()=>{$("#sh").classList.add("open");$("#sh").classList.add("gal-on")});at(4600,()=>{$("#shC2").classList.add("in");$("#skip").style.display="none";$("#shDone").focus()});
  const fin=()=>{if(ST.setShutters)ST.setShutters();home()};$("#shDone").onclick=fin;$("#skip").onclick=fin;
 }else if(M==="closing"){
  /* staff demo ending: a finished galaxy, then the Pale Blue Dot, then the name */
  $("#cl").classList.add("on");document.title="Cosmos";
- at(300,()=>$("#cl").classList.add("gal-on"));at(3600,()=>{$("#clC").classList.add("in");$("#clNext").focus()});
+ at(300,()=>$("#cl").classList.add("gal-on"));at(3600,()=>{$("#clC").classList.add("in");$("#skip").style.display="none";$("#clNext").focus()});
  const end=()=>{T.forEach(clearTimeout);$("#clC").style.display="none";$("#skip").style.display="none";$("#clEnd").style.display="";requestAnimationFrame(()=>requestAnimationFrame(()=>$("#clEnd").classList.add("in")));setTimeout(()=>$("#clBack").focus(),300)};
  $("#clNext").onclick=()=>{T.forEach(clearTimeout);$("#clC").classList.remove("in");if(window.LK_PBD)LK_PBD.show({onDone:end});else end()};
  $("#skip").onclick=end;
@@ -102,7 +102,7 @@ if(M==="shutters"){
  $("#opNext").onclick=welcome;$("#skip").onclick=welcome;
  $("#opStart").onclick=()=>{if(ST.student){ST.mod.opened=true;try{localStorage.setItem("lk-student-mod",JSON.stringify(ST.mod))}catch(e){}}home()};
 }
-addEventListener("keydown",e=>{if(e.key==="Escape")$("#skip").style.display!=="none"&&$("#skip").click()});
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("#skip").style.display!=="none")$("#skip").click();else if(M==="shutters")$("#shDone").click();else if(M==="closing"&&$("#clEnd").style.display==="none")$("#skip").onclick()});
 }
 </script>
 </body></html>

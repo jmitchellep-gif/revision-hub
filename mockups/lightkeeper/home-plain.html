@@ -146,7 +146,7 @@ function cell(s,sz=13){const r=3,f="var(--info)";let g="";
  if(s.fading)g=`<rect x="0.5" y="0.5" width="${sz-1}" height="${sz-1}" rx="${r}" style="fill:${f}"/><rect x="1" y="1" width="${sz-2}" height="${sz-2}" rx="${r}" fill="none" style="stroke:var(--fade)" stroke-width="2"/>`;
  return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><title>${esc(s.n)}</title>${g}</svg>`}
 /* made-up demo data the hub doesn't hold yet: exam practice by week, and the 15 core skills */
-const EP={weeks:["W5","W6","W7","W8","W9","W10","W11","W12"],parts:[0,6,0,12,8,0,14,9],pct:[null,48,null,55,61,null,66,73],last:"Sat 12 Dec",lastAgo:4,marked:41,fixes:9,
+const EP={weeks:["W5","W6","W7","W8","W9","W10","W11","W12"],parts:[0,6,0,12,8,0,14,9],pct:[null,48,null,55,61,null,66,73],lastAgo:4,marked:41,fixes:9,
  recent:[["Sat 12 Dec","Electricity · 9 parts",73],["Thu 3 Dec","Mixed paper 1P section",66],["Sun 22 Nov","Radioactivity · 8 parts",61],["Wed 18 Nov","Forces · 6 parts",55],["Sun 8 Nov","Waves · 12 parts",52]],
  errors:[["Units missing or wrong",7],["Answer not to the question asked",5],["Vague wording (\"it\", \"energy\")",4]]};
 const SK15=[["S1 Calculations",[["Equation symbols and units",82],["Substituting and calculating",79],["Rearranging",68],["Prefixes and conversions",74],["Standard form",66],["Significant figures",71]]],
@@ -180,7 +180,7 @@ function pVerified(){const row=t=>{const sec=t.lit/t.total,ver=t.stars.filter(s=
  <span class="hl">${VER}<small> of ${HK.S.length} key ideas</small></span><span class="hs"><b>${UNT.length}</b> secure but not yet tested</span>
  <div class="vrows">${HK.TOPICS.map(row).join("")}</div><div class="vkey"><span><i style="background:rgba(86,180,233,.45)"></i>Secure</span><span><i style="background:var(--info)"></i>Proved in exams</span></div></section>`}
 function pPractice(){return `<section class="pn ep" data-open="practice" tabindex="0" aria-label="Exam practice"><div class="ph">${ic("paper",20)}<h2>Exam practice</h2>${door("exam","Exam questions",1)}</div>
- <span class="hl">${EP.lastAgo}<small> days since your last</small></span><span class="hs">${EP.last} · <b>${EP.pct[EP.pct.length-1]}%</b>, up from 48%</span>
+ <span class="hl">${EP.lastAgo}<small> days since your last</small></span><span class="hs">${(d=>d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}).replace(",",""))(new Date(Date.now()-EP.lastAgo*864e5))} · <b>${EP.pct[EP.pct.length-1]}%</b>, up from 48%</span>
  <div class="viz" id="epviz"></div><div class="epn"><span><b>${EP.parts.reduce((a,b)=>a+b,0)}</b>parts in 8 weeks</span><span><b>${EP.marked}</b>self-marked · ${EP.fixes} fixed</span></div></section>`}
 function pSims(){const S=window.LK.sims,st=S.filter(x=>x.best!=null).length,dn=S.filter(x=>x.best>=10).length;return `<section class="pn" data-open="sims" tabindex="0" aria-label="Simulations"><div class="ph">${ic("sim",20)}<h2>Simulations</h2>${door("sims","Simulations",1)}</div>
  <span class="hl">${st}<small> of ${S.length} started</small></span><span class="hs"><b>${dn}</b> completed at 10 out of 10</span>
