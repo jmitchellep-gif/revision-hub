@@ -20,17 +20,13 @@ Topics the teacher hasn't ticked as taught aren't shown, so there are no empty c
 | On the page | The decision it helps with |
 |---|---|
 | Students against the key ideas in that topic, weakest key idea first | Who needs this bit retaught? |
-| For a weak key idea: the question, the right answer and the commonest wrong answers, with no names so it can go on the board | What exactly do I correct? |
-
-## One action, planned
-"Set for 9 students" on a "Teach next" item and on an opened topic, giving the work only to those who need it. Seneca does this. It needs building, so the page never shows it as working until it does.
 
 ## Student page
 | On the page | The decision it helps with |
 |---|---|
 | One line: the two key ideas to work on first | What do I tell them, or their parents? |
 | Each taught topic: last teacher mark with its date, exam questions, stars lit, average confidence (John) | Which topic do we talk about? |
-| A topic opened: every key idea by name, weakest first, with the same measures (John) | Which piece of work do I set? |
+| A topic opened: every key idea by name, weakest first, with the same measures (John) | Which key idea do we go over together? |
 | When they last worked | Is the problem effort or understanding? |
 
 ## Reasons for "Check in with"
@@ -44,16 +40,16 @@ One reason per student, the first that fits:
 Red under 40%, dark blue from 40%, light blue from 60%, green from 80%. It uses the latest teacher mark until there are at least 5 marks of newer work on that topic, then the newer work. Work the student marked themselves doesn't count towards the colour. Work not done is a dash, never a coloured 0%. The cut-offs and the 5 marks are guesses to test with real results.
 
 ## Left out
+John said no on 22 Dec to teachers setting work ("too much teacher led", the website is student led), to showing common wrong answers, and to saving each answer a student gives.
+
 Overall averages, total stars, share automarked, questions done each week, core skills and lab scores (too little yet), league tables, time logged in, rewards, predicted grades.
 
 ## Needs building before it is real
-- Save the option picked and the number typed, not sentences. Common wrong answers only count from then.
 - A tick for each topic taught, per class.
-- Setting work for chosen students, and showing it on their Home page.
 - A star that is already lit stays lit after a bad teacher mark, so stars never set a box's colour.
 
 ## Tasks for the reviewer, with no guidance
-1. Who needs help in Waves? 2. What should I teach 11B next, and what mistake do I correct? 3. Who should I speak to today, and why? 4. A parent asks how Dina is doing in Electricity. 5. Has Beth improved since the mock? 6. Get back to the class. 7. Switch to 10A.
+1. Who needs help in Waves? 2. What should I teach 11B next, and who needs it most? 3. Who should I speak to today, and why? 4. A parent asks how Dina is doing in Electricity. 5. Has Beth improved since the mock? 6. Get back to the class. 7. Switch to 10A.
 
 ## The visual test, before John sees it
 John, 22 Dec: our interfaces "always start with something so visually weak". So the page is built only from ChatGPT's finished design and its parts, never from a sketch of ours. A fresh reviewer then sees our page at real size beside that design two or three of the best real dashboards, and two or three well-designed game interfaces (John: "game aesthetics tend to be the best"), and says whether ours looks weaker and why. If it does, it is fixed first.
