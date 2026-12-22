@@ -39,13 +39,13 @@ One reason per student, the first that fits:
 ## What a box's colour means
 Red under 40%, dark blue from 40%, light blue from 60%, green from 80%. It uses the latest teacher mark until there is enough newer work on that topic to judge it, then the newer work. Work the student marked themselves doesn't count towards the colour. Work not done is a dash, never a coloured 0%. The cut-offs are guesses to test with real results.
 
-## Not enough answers yet
-John, 22 Dec: "we build in a threshold", showing "not enough answers yet" instead of an early judgement. The numbers are ours, the same in the student view, and live only in `RULES.judge` in `mockups/lightkeeper/star-rules.js`.
+## Too few answers: an early result
+John, 22 Dec: "we build in a threshold", showing "not enough answers yet" instead of an early judgement, "or at least show it differently (eg. smaller/fainter?)". The numbers are ours, the same in the student view, and live only in `RULES.judge` in `mockups/lightkeeper/star-rules.js`.
 - A key idea (star): 5 answers.
 - A topic: 10 answers across at least 3 stars.
-- Teacher-marked work: one piece with 10 or more marks on a topic colours that topic by itself, however many stars it covers. With fewer, its marks and date still show, but the box stays grey.
+- Teacher-marked work: one piece with 10 or more marks on a topic colours that topic by itself, however many stars it covers. With fewer, its marks and date still show, but the box still looks early.
 
-An answer means a question, or a mark on a longer question. Work the student marked themselves doesn't count. Below the threshold the box is grey with no percentage. "Teach next" and the "stuck", "slipping" and "sure but wrong" reasons use only stars and topics that have passed it.
+An answer means a question, or a mark on a longer question. Work the student marked themselves doesn't count. Below the threshold the box keeps its size but is pale, with a thin outline in its usual colour and no percentage. It says how far along it is, such as "4 of 10 answers", on hover and when opened. It fills in solid once there are enough. No answers at all is a dash. "Teach next" and the "stuck", "slipping" and "sure but wrong" reasons use only stars and topics that have passed it.
 
 ## Left out
 John said no on 22 Dec to teachers setting work ("too much teacher led", the website is student led), to showing common wrong answers, and to saving each answer a student gives.

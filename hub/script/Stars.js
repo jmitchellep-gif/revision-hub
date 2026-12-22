@@ -20,7 +20,7 @@ var CosmosStars = (function () {
     examLead: 21,                        // a star that would next fade after the exam fades this many days before it instead
     reviewsADay: 3,                      // most fading stars Home offers in a day
     checksADay: 2,                       // Star or lab checks that count for one star in a day; reviews of a fading star always count
-    judge: { star: 5, topic: 10, topicStars: 3, teacher: 10 },   // "Not enough answers yet" until there are this many answers (questions or marks) on a star,
+    judge: { star: 5, topic: 10, topicStars: 3, teacher: 10 },   // Shown as an early result until there are this many answers (questions or marks) on a star,
                                          // or on a topic across at least topicStars stars. One teacher-marked piece with this many marks on a topic judges it by itself
     good: { at6: 70, min: 55, max: 85, perGrade: 5 }     // only for comparing confidence with results, never for a stage
   };
