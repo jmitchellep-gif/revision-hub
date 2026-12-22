@@ -71,7 +71,7 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 
 - The score and what changed ("Now a main-sequence star").
 - After a mixed review, one line for each star: its result, and whether it's restored.
-- **Marks lost:** names the one point that lost the most, "You lost 3 of your 4 marks on half-life graphs", with one gold button, "Improve this now". Other weak points are listed below it and can be chosen instead.
+- **Marks lost:** names the one point that lost the most, "You lost 3 of your 4 marks on half-life graphs", with one gold button, "Improve this now". Up to two more weak points are listed below it, worst first, and can be chosen instead.
 - **No marks lost:** the gold button is the next task, by name.
 - "Finish" is always there and goes to Home.
 
