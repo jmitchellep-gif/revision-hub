@@ -93,7 +93,7 @@
   "key": [
    "Change in wavelength ÷ reference wavelength = velocity of galaxy ÷ speed of light: Δλ ÷ λ₀ = v ÷ c.",
    "λ₀ is the reference wavelength, measured in a laboratory from a source that isn't moving. Δλ = observed wavelength − λ₀.",
-   "Rearranged: v = Δλ × c ÷ λ₀ and Δλ = λ₀ × v ÷ c. Both wavelengths in the same unit (both in nm, or both in m); v and c in m/s (km/s × 1000).",
+   "To find v or Δλ, put the numbers into Δλ ÷ λ₀ = v ÷ c first, then rearrange. Both wavelengths in the same unit (both in nm, or both in m); v and c in m/s (km/s × 1000).",
    "For a galaxy moving away, the new wavelength is λ₀ + Δλ."
   ],
   "ex": {
@@ -101,9 +101,10 @@
    "steps": [
     "Δλ = 415.74 − 410",
     " = 5.74 nm",
-    "v = Δλ × c ÷ λ₀",
-    " = 5.74 × 3.0 × 10⁸ ÷ 410",
-    " = 4.2 × 10⁶ m/s"
+    "Δλ ÷ λ₀ = v ÷ c",
+    "5.74 ÷ 410 = v ÷ (3.0 × 10⁸)",
+    "v = 5.74 × 3.0 × 10⁸ ÷ 410",
+    "v = 4.2 × 10⁶ m/s"
    ]
   },
   "wrong": "Using the observed wavelength instead of the laboratory wavelength as λ₀, or giving the change in wavelength as the new wavelength.",

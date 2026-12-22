@@ -180,12 +180,12 @@ for ls, L in WL:
     fs = num(f)
     if not ls.endswith(" m"):   # common slip: not changing cm or mm to m
         Lr = float(ls.split()[0])
-        wf, wnote = r6(340 / Lr), "The wavelength must be in metres: %s = %s m. Then f = 340 ÷ %s = %s Hz." % (ls, dec(L), dec(L), fs)
+        wf, wnote = r6(340 / Lr), "The wavelength must be in metres: %s = %s m. Then 340 = f × %s, so f = %s Hz." % (ls, dec(L), dec(L), fs)
     else:                # common slip: f = v × λ
-        wf, wnote = r6(340 * L), "That is v × λ. From v = f × λ, f = v ÷ λ = 340 ÷ %s = %s Hz." % (num(L), fs)
+        wf, wnote = r6(340 * L), "That is v × λ. From v = f × λ, 340 = f × %s, so f = %s Hz." % (num(L), fs)
     rows.append({"ls": ls, "opts": grid4(f, wf, wnote)})
 tmcq("S73-06", "P3.24", 3, "A sound in air has a wavelength of {ls}. The speed of sound in air is 340 m/s. What is its frequency, and can a healthy young person hear it?",
-     rows, "f = v ÷ λ, with λ in metres. Then compare with the range of human hearing, 20 Hz to 20 000 Hz.",
+     rows, "v = f × λ, with λ in metres: substitute, then divide 340 by the wavelength. Then compare with the range of human hearing, 20 Hz to 20 000 Hz.",
      ["range of hearing", "frequency", "wavelength"], not_with=["S73-01", "S73-02"])
 
 spot("S73-07", "P3.24", 1, "A student decides whether a teenager with healthy hearing can hear a whistle.",
@@ -644,14 +644,14 @@ v = []
 for F, tb in [(500, 0.5), (250, 1), (1000, 0.2), (2000, 0.1), (200, 2), (400, 0.5)]:
     v.append({"F": F, "tb": tb, "Fs": num(F), "tbs": num(tb), "answer": r6(1000 / (F * tb))})
 numeric("S74-17", "P3.27", 3, "A tuning fork gives a note of {Fs} Hz. A microphone picks it up and an oscilloscope displays the trace, with the time base at {tbs} ms per square. How many squares across the screen does one complete wave span?", "squares", v,
-        "T = 1 ÷ f gives the period in seconds; change it to ms (× 1000). Squares for one wave = period ÷ time base. For 500 Hz: T = 0.002 s = 2 ms, and 2 ms ÷ 0.5 ms per square = 4 squares.",
+        "f = 1 ÷ T gives the period in seconds; change it to ms (× 1000). Squares for one wave = period ÷ time base. For 500 Hz: T = 0.002 s = 2 ms, and 2 ms ÷ 0.5 ms per square = 4 squares.",
         ["time period", "time base", "frequency"], wrong_from=["F*tb/1000", "1/(F*tb)", "F*tb", "1000*tb/F", "10/(F*tb)", "2000/(F*tb)"])
 
 v = []
 for F, tb in [(500, 1), (1000, 0.5), (250, 2), (400, 0.5), (2000, 0.2), (200, 5)]:
     v.append({"F": F, "tb": tb, "Fs": num(F), "tbs": num(tb), "answer": r6(F * 10 * tb / 1000)})
 numeric("S74-18", "P3.27", 3, "A steady note of {Fs} Hz is displayed on an oscilloscope screen that is 10 squares across. The time base is {tbs} ms per square. How many complete waves are shown across the screen?", "waves", v,
-        "The whole screen shows 10 × time base of time. Each wave lasts T = 1 ÷ f. Waves on screen = screen time ÷ T. For 500 Hz at 1 ms per square: 10 ms ÷ 2 ms = 5 waves.",
+        "The whole screen shows 10 × time base of time. Each wave lasts T, from f = 1 ÷ T. Waves on screen = screen time ÷ T. For 500 Hz at 1 ms per square: 10 ms ÷ 2 ms = 5 waves.",
         ["time period", "time base", "frequency"], wrong_from=["F*tb/1000", "F*tb", "1000/(F*tb)", "10000/(F*tb)", "F*10*tb", "F*tb/100"],
         not_with=["S74-17"])
 

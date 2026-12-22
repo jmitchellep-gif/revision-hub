@@ -27,9 +27,10 @@
   "ex": {
    "q": "An astronaut weighs 750 N on Earth, where g = 10 N/kg. Calculate her weight on the Moon, where g = 1.6 N/kg.",
    "steps": [
-    "m = W ÷ g",
-    " = 750 ÷ 10",
-    " = 75 kg",
+    "W = m × g",
+    "750 = m × 10",
+    "m = 750 ÷ 10",
+    "m = 75 kg",
     "W on the Moon = m × g",
     " = 75 × 1.6",
     " = 120 N"
@@ -76,7 +77,7 @@
   "key": [
    "Orbital speed = (2 × π × orbital radius) ÷ time period: v = 2πr ÷ T.",
    "2πr is the distance round one orbit. Use v in m/s, r in m, T in s.",
-   "Convert first: km × 1000; minutes × 60; hours × 3600; days × 86 400. Rearrange: T = 2πr ÷ v, r = vT ÷ 2π.",
+   "Convert first: km × 1000; minutes × 60; hours × 3600; days × 86 400. To find T or r, put the numbers into v = 2πr ÷ T first, then rearrange.",
    "r is measured from the centre of the body being orbited: height above the surface = r − the body's radius."
   ],
   "ex": {

@@ -208,19 +208,19 @@ for liq, rho, p, pu, P, b in [("water", 1000, "30 000", "Pa", 30000, 0), ("sea w
     v.append({"liq": liq, "rho": rho, "rhos": _n(rho), "ps": p, "pu": pu, "p": float(p.replace(" ", "")), "P": P, "k": k,
               "inx": ", in centimetres" if b == 2 else "", "u": "cm" if b == 2 else "m", "answer": r6(P / (rho * 10) / k), "_b": b})
 numeric("S40-11", "P5.7", 2, "A pressure sensor is lowered into {liq} of density {rhos} kg/m³. It measures a pressure difference of {ps} {pu} between the surface and the sensor. How far below the surface is the sensor{inx}? Take g = 10 N/kg.", "{u}", v,
-        "Rearrange p = h × ρ × g to get h = p ÷ (ρ × g), with the pressure in pascals (1 kPa = 1000 Pa). The answer is in metres; × 100 for centimetres.",
+        "Put the numbers into p = h × ρ × g, with the pressure in pascals (1 kPa = 1000 Pa), then rearrange: divide the pressure by ρ × g to find h. The answer is in metres; × 100 for centimetres.",
         ["pressure difference", "depth"],
         wrong_from=["P*rho*10", "P/rho", "p/(rho*10)", "P*10/rho", "rho*10/P", "P/(rho*10)", "P/(rho*10)*1000", "P/(rho*10)/k/10"])
 _split_by("S40-11", notes=("pressure in Pa", "pressure in kPa", "answer in cm"), levels=(2, 2, 3))
-_set("S40-11a", feedback="Rearrange p = h × ρ × g to get h = p ÷ (ρ × g).")
-_set("S40-11b", feedback="Change kPa to Pa first (× 1000), then rearrange p = h × ρ × g: h = p ÷ (ρ × g). Not converting kPa to Pa is a common exam mistake.")
-_set("S40-11c", feedback="h = p ÷ (ρ × g) gives the depth in metres. There are 100 cm in 1 m, so multiply by 100 to give it in centimetres.")
+_set("S40-11a", feedback="Put the numbers into p = h × ρ × g, then rearrange: divide the pressure by ρ × g to find h.")
+_set("S40-11b", feedback="Change kPa to Pa first (× 1000). Then put the numbers into p = h × ρ × g and divide the pressure by ρ × g to find h. Not converting kPa to Pa is a common exam mistake.")
+_set("S40-11c", feedback="Put the numbers into p = h × ρ × g, then divide the pressure by ρ × g: that gives the depth in metres. There are 100 cm in 1 m, so multiply by 100 to give it in centimetres.")
 
 v = []
 for h, hu, hm, p in [(2.0, "m", 2.0, 16), (1.5, "m", 1.5, 18.9), (0.40, "m", 0.40, 54.4), (3.0, "m", 3.0, 30.9), (50, "cm", 0.50, 4.5), (25, "cm", 0.25, 2.0)]:
     v.append({"h": h, "hs": ("%.2f" % h) if h < 1 else ("%.1f" % h if hu == "m" else "%d" % h), "hu": hu, "hm": hm, "p": p, "P": p * 1000, "answer": r6(p * 1000 / (hm * 10))})
 numeric("S40-12", "P5.7", 3, "A tank is filled with a liquid. A sensor {hs} {hu} below the surface measures a pressure difference of {p} kPa between the surface and the sensor. Calculate the density of the liquid. Take g = 10 N/kg.", "kg/m³", v,
-        "Rearrange p = h × ρ × g to get ρ = p ÷ (h × g), with the pressure in pascals (1 kPa = 1000 Pa) and the depth in metres (100 cm = 1 m).",
+        "Put the numbers into p = h × ρ × g, with the pressure in pascals (1 kPa = 1000 Pa) and the depth in metres (100 cm = 1 m), then rearrange: divide the pressure by h × g to find ρ.",
         ["pressure difference", "density"],
         wrong_from=["p/(hm*10)", "P/hm", "P/(h*10)", "P*hm*10", "P*10/hm", "hm*10/P", "P/(hm*10)/1000"])
 
@@ -354,13 +354,13 @@ spot("S40-21", "P5.7", 2, "A student calculates the pressure difference between 
      ["pressure difference", "unit conversion"], carried=[2], not_with=["S40-09"])
 
 spot("S40-22", "P5.7", 3, "A sensor in sea water measures a pressure difference of 61.8 kPa from the surface. Density of sea water = 1030 kg/m³. g = 10 N/kg. A student calculates how deep the sensor is.",
-     ["p = 61.8 kPa", "h = p ÷ (ρ × g)", "= 61.8 ÷ (1030 × 10)", "= 0.0060 m"], 2,
-     [o("= 61 800 ÷ (1030 × 10)", True),
-      o("= 6180 ÷ (1030 × 10)", why="That multiplies by 100. There are 1000 Pa in 1 kPa, so 61.8 kPa = 61 800 Pa."),
-      o("= (1030 × 10) ÷ 61 800", why="The pressure is now in Pa, but h = p ÷ (ρ × g): the pressure goes on top."),
-      o("= (1030 × 10) ÷ 6180", why="Two slips: 61.8 kPa is 61 800 Pa, and h = p ÷ (ρ × g), so the pressure goes on top.")],
-     "Change kPa to Pa before you substitute: 61.8 kPa = 61 800 Pa. h = 61 800 ÷ 10 300 = 6.0 m. A depth of 6 mm for a reading of 61.8 kPa should look wrong.",
-     ["pressure difference", "unit conversion"], carried=[3], not_with=["S40-11"])
+     ["p = 61.8 kPa", "p = h × ρ × g", "61.8 = h × 1030 × 10", "h = 61.8 ÷ (1030 × 10)", "h = 0.0060 m"], 2,
+     [o("61 800 = h × 1030 × 10", True),
+      o("6180 = h × 1030 × 10", why="That multiplies by 100. There are 1000 Pa in 1 kPa, so 61.8 kPa = 61 800 Pa."),
+      o("61 800 = h ÷ (1030 × 10)", why="The pressure is now in Pa, but p = h × ρ × g: h is multiplied by ρ and g, not divided."),
+      o("6180 = h ÷ (1030 × 10)", why="Two slips: 61.8 kPa is 61 800 Pa, and p = h × ρ × g multiplies h by ρ and g.")],
+     "Change kPa to Pa before you substitute: 61.8 kPa = 61 800 Pa. So 61 800 = h × 1030 × 10 and h = 61 800 ÷ 10 300 = 6.0 m. A depth of 6 mm for a reading of 61.8 kPa should look wrong.",
+     ["pressure difference", "unit conversion"], carried=[3, 4], not_with=["S40-11"])
 
 # ---- S40 Spot the error practice ----
 spot("S40-61", "P5.7", 2, "A tank holds oil 3.0 m deep. Density of oil = 800 kg/m³. g = 10 N/kg. A student calculates the pressure difference between the surface and the bottom.",
@@ -382,13 +382,13 @@ spot("S40-62", "P5.7", 3, "A diver is 15 m below the surface of the sea. Density
      ["pressure difference", "atmospheric pressure", "unit conversion"], carried=[4], practice=True)
 
 spot("S40-63", "P5.7", 2, "A sensor in water measures a pressure difference of 25 000 Pa from the surface. Density of water = 1000 kg/m³. g = 10 N/kg. A student calculates how deep the sensor is.",
-     ["p = h × ρ × g", "h = (ρ × g) ÷ p", "= (1000 × 10) ÷ 25 000", "= 0.40 m"], 1,
-     [o("h = p ÷ (ρ × g)", True),
-      o("h = p × ρ × g", why="To get h on its own, divide both sides by ρ × g: h = p ÷ (ρ × g)."),
-      o("h = (p × g) ÷ ρ", why="Both ρ and g multiply h, so divide p by both: h = p ÷ (ρ × g)."),
-      o("h = (p × ρ) ÷ g", why="Both ρ and g multiply h, so divide p by both: h = p ÷ (ρ × g).")],
-     "p = h × ρ × g, so h = p ÷ (ρ × g) = 25 000 ÷ 10 000 = 2.5 m. Check a rearrangement by putting the numbers back in.",
-     ["pressure difference", "depth"], carried=[2, 3], practice=True)
+     ["p = h × ρ × g", "25 000 = h × 1000 × 10", "h = (1000 × 10) ÷ 25 000", "h = 0.40 m"], 2,
+     [o("h = 25 000 ÷ (1000 × 10)", True),
+      o("h = 25 000 × 1000 × 10", why="To get h on its own, divide both sides by 1000 × 10, don't multiply."),
+      o("h = (25 000 × 10) ÷ 1000", why="Both 1000 and 10 multiply h, so divide 25 000 by both of them."),
+      o("h = (25 000 × 1000) ÷ 10", why="h is multiplied by 1000 as well as by 10, so divide 25 000 by 1000 × 10.")],
+     "Lines 1 and 2 are right. Divide both sides of 25 000 = h × 1000 × 10 by 1000 × 10: h = 25 000 ÷ 10 000 = 2.5 m. Check a rearrangement by putting the numbers back in.",
+     ["pressure difference", "depth"], carried=[3], practice=True)
 
 spot("S40-64", "P5.7", 2, "In a lake, point A is 1.4 m below the surface and point B is 3.6 m below the surface. Density of water = 1000 kg/m³. g = 10 N/kg. A student calculates the pressure difference between A and B.",
      ["h = 3.6 + 1.4", "= 5.0 m", "p = h × ρ × g", "= 5.0 × 1000 × 10", "= 50 000 Pa"], 0,

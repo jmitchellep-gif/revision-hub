@@ -39,7 +39,7 @@
  "P1.4": {
   "key": [
    "Average speed = distance moved ÷ time taken. Know when to use it, how to rearrange it and which units go in.",
-   "Rearrange it to distance = average speed × time, or time = distance ÷ average speed.",
+   "To find the distance or the time, put the numbers into average speed = distance moved ÷ time taken first, then rearrange.",
    "For m/s, the distance must be in metres (km × 1000) and the time in seconds (minutes × 60, hours × 3600). To change km/h to m/s, divide by 3.6.",
    "For a journey in parts, average speed = total distance ÷ total time, including time spent stopped. Don't just take the mean of the speeds."
   ],

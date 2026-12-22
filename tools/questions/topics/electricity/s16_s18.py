@@ -190,10 +190,10 @@ mcq("S16-14", "P2.9", 2,
 
 mcq("S16-15", "P2.9", 2, "How should a student use an I-V graph to find the resistance of a filament lamp at 4.0 V?",
     [o("Divide 4.0 V by the current read at 4.0 V", True),
-     o("Divide 4.0 V by the gradient of the curve at 4.0 V", why="The gradient isn't used to find resistance here. Read the current at 4.0 V, then R = V ÷ I."),
+     o("Divide 4.0 V by the gradient of the curve at 4.0 V", why="The gradient isn't used to find resistance here. Read the current at 4.0 V, then use V = I × R."),
      o("Multiply 4.0 V by the current read at 4.0 V", why="Voltage × current gives the power, not the resistance."),
-     o("Find the gradient of the curve at 4.0 V", why="For a curve the gradient isn't the resistance. Use one point: R = V ÷ I.")],
-    "Read the current at 4.0 V and calculate R = V ÷ I. The gradient of the I-V curve at that point does not give this resistance.",
+     o("Find the gradient of the curve at 4.0 V", why="For a curve the gradient isn't the resistance. Use one point and V = I × R.")],
+    "Read the current at 4.0 V, put both values into V = I × R, then divide 4.0 by the current. The gradient of the I-V curve at that point does not give this resistance.",
     ["resistance", "filament lamp"], not_with=["S16-61"])
 
 mcq("S16-16", "P2.9", 1,
@@ -415,7 +415,7 @@ S16L = [("1.0", "0.50", "6.0", "1.5"), ("2.0", "0.40", "12.0", "1.2"), ("0.5", "
 numeric("S16-32", "P2.9", 3,
         "A filament lamp carries a current of {I1} A when the voltage across it is {V1} V, and {I2} A when the voltage is {V2} V. By how much does its resistance increase between these two voltages?", "Ω",
         [{"V1": v1, "I1": i1, "V2": v2, "I2": i2, "answer": _r(f(v2) / f(i2) - f(v1) / f(i1))} for v1, i1, v2, i2 in S16L],
-        "Work out R = V ÷ I at each point, then subtract. Don't use the change in voltage ÷ the change in current: for a curve that isn't the resistance.",
+        "Work out the resistance at each point using V = I × R, then subtract. Don't use the change in voltage ÷ the change in current: for a curve that isn't the resistance.",
         ["resistance", "filament lamp"], wrong_from=["(V2-V1)/(I2-I1)", "V2/I2", "(I2-I1)/(V2-V1)", "V1/I1+V2/I2"])
 
 # ---- S16 Spot the error practice ----
@@ -425,10 +425,10 @@ spot("S16-61", "P2.9", 2, "A filament lamp carries 0.20 A at 2.0 V and 0.30 A at
       "= 4.0 ÷ 0.10",
       "= 40 Ω"], 0,
      [o("Resistance = voltage ÷ current at 6.0 V", True),
-      o("Resistance = current ÷ voltage at 6.0 V", why="That is current ÷ voltage, upside down. R = V ÷ I."),
+      o("Resistance = current ÷ voltage at 6.0 V", why="That is current ÷ voltage, upside down. V = I × R, so divide the voltage by the current."),
       o("Resistance = voltage ÷ current at 2.0 V", why="That is the resistance at 2.0 V. A lamp's resistance changes as it heats up, so use the readings at 6.0 V."),
-      o("Resistance = current ÷ voltage at 2.0 V", why="That uses the readings at 2.0 V, and upside down. At 6.0 V, R = V ÷ I.")],
-     "Resistance at a point = V ÷ I at that point: 6.0 ÷ 0.30 = 20 Ω. The change in V ÷ the change in I doesn't give the resistance of a curve, so the method in line 1 is the error; lines 2 to 4 are wrong only because of it.",
+      o("Resistance = current ÷ voltage at 2.0 V", why="That uses the readings at 2.0 V, and upside down. Use V = I × R with the readings at 6.0 V.")],
+     "Use V = I × R with the readings at that point: 6.0 = 0.30 × R, so R = 6.0 ÷ 0.30 = 20 Ω. The change in V ÷ the change in I doesn't give the resistance of a curve, so the method in line 1 is the error; lines 2 to 4 are wrong only because of it.",
      ["resistance", "filament lamp"], carried=[1, 2, 3], practice=True, not_with=["S16-15"])
 
 spot("S16-62", "P2.9", 1, "A student describes a diode.",
@@ -814,7 +814,7 @@ S17L = [("6.0", 3000, 600), ("6.0", 2000, 500), ("9.0", 4500, 900), (12, 6000, 1
 numeric("S17-31", "P2.11", 3,
         "An LDR is connected in series with an ammeter and a {V} V battery. In dim light its resistance is {R1} Ω. In bright light it is {R2} Ω. By how much does the current increase when the light gets brighter?", "mA",
         [{"V": v, "R1": r1, "R2": r2, "answer": _r(1000 * (f(v) / r2 - f(v) / r1))} for v, r1, r2 in S17L],
-        "Work out each current (I = V ÷ R), then subtract. Don't divide the voltage by the change in resistance.",
+        "Work out each current using V = I × R, then subtract. Don't divide the voltage by the change in resistance.",
         ["LDR", "current", "milliamp"], wrong_from=["1000*V/(R1-R2)", "1000*V/R2", "V/R2-V/R1", "1000*V/R1"], not_with=["S17-01", "S17-19"])
 
 S17D = [(10, 400), (20, 500), ("5.0", 250), (50, 1000), (12, 300), ("8.0", 200), (30, 600), ("4.5", 150)]
@@ -893,7 +893,7 @@ twotier("S18-02", "P2.8", 2, "A lamp and a resistor are connected in series with
         "Why?",
         [o("The total resistance of the circuit increases.", True, sup="It decreases"),
          o("Each resistor now takes its own share of the current.", why="Current is only shared between branches in parallel. In series all of it passes through every component.", sup="It decreases"),
-         o("The battery's voltage hasn't changed, so the current can't change.", why="The voltage is the same, but the total resistance has gone up, so the current falls (I = V ÷ R).", sup="It stays the same"),
+         o("The battery's voltage hasn't changed, so the current can't change.", why="The voltage is the same, but the total resistance has gone up, so the current falls (V = I × R).", sup="It stays the same"),
          o("The new resistor gives the current another path.", why="Series means one path. Adding a component in series doesn't add a path.", sup="It increases")],
         "Adding a resistor in series increases the total resistance. With the same supply voltage, the current decreases everywhere in the circuit.",
         ["series", "resistance", "current"], not_with=["S18-08", "S18-01"])
@@ -1023,7 +1023,7 @@ spot("S18-27", "P2.19", 2, "A 6.0 V battery is connected in series with a 4.0 Ω
      [o("Current = 6.0 ÷ 12", True),
       o("Current = 6.0 × 12", why="Multiplying 6.0 by 12 gives 72, but voltage × resistance doesn't give a current. Divide the voltage by the total resistance."),
       o("Current = 6.0 ÷ 8.0", why="The full 6.0 V is across both resistors together, so divide by the total resistance, 12 Ω."),
-      o("Current = 6.0 × 8.0", why="That uses one resistor only, and multiplies. I = V ÷ R, with the total resistance: 6.0 ÷ 12.")],
+      o("Current = 6.0 × 8.0", why="That uses one resistor only, and multiplies. V = I × R with the total resistance gives 6.0 = I × 12, so divide: 6.0 ÷ 12.")],
      "The battery's voltage is shared between the two resistors, so use the total resistance: I = 6.0 ÷ 12 = 0.50 A. Applying the full voltage to one resistor is a common exam error.",
      ["series", "total resistance", "current"], carried=[3])
 
@@ -1089,7 +1089,7 @@ numeric("S18-22", "P2.19", 2,
         "A {V} V supply is connected in series with resistor A ({r1}) and resistor B ({r2}). What is the voltage across resistor A?", "V",
         [{"V": v, "r1": _ohm(a), "r2": _ohm(b),
           "R1": a, "R2": b, "answer": _r(f(v) * a / (a + b)), "_b": k} for v, a, b, k in S18V],
-        "Find the current (I = V ÷ total R), then the voltage across A = I × R_A. Check: the two voltages add up to the supply.",
+        "Find the current from V = I × R with the total resistance, then the voltage across A from V = I × R with A's resistance. Check: the two voltages add up to the supply.",
         ["series", "voltage", "total resistance"], wrong_from=["V", "V/2", "V*R2/(R1+R2)", "V/(R1+R2)", "V*R1/R2"])
 _split_by("S18-22", levels=(2, 2, 3))
 

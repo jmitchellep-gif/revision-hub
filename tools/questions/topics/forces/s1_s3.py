@@ -521,13 +521,13 @@ spot("S2-09", "P1.4", 2, "A cyclist rides 3 km in 10 minutes. A student works ou
      ["average speed", "units"], carried=[2])
 
 spot("S2-10", "P1.4", 2, "A train travels 4800 m at an average speed of 40 m/s. A student works out the time taken.",
-     ["Speed = distance ÷ time", "Time = distance × speed", "= 4800 × 40", "= 192 000 s"], 1,
-     [o("Time = distance ÷ speed", True),
-      o("Time = speed ÷ distance", why="Speed ÷ distance gives units of 1/s, not seconds. To get a time, divide distance by speed."),
-      o("Time = distance − speed", why="Distance and speed have different units, so one can't be taken away from the other. Time = distance ÷ speed."),
-      o("Time = speed − distance", why="Speed and distance have different units, so one can't be taken away from the other. Time = distance ÷ speed.")],
-     "Speed = distance ÷ time, so time = distance ÷ speed = 4800 ÷ 40 = 120 s. If unsure, put the numbers in first: 40 = 4800 ÷ t.",
-     ["average speed", "rearranging"], carried=[2, 3])
+     ["Speed = distance ÷ time", "40 = 4800 ÷ time", "Time = 4800 × 40", "Time = 192 000 s"], 2,
+     [o("Time = 4800 ÷ 40", True),
+      o("Time = 40 ÷ 4800", why="40 m/s ÷ 4800 m gives units of 1/s, not seconds. To get a time, divide the distance by the speed."),
+      o("Time = 4800 − 40", why="4800 m and 40 m/s have different units, so one can't be taken away from the other. Divide: 4800 ÷ 40."),
+      o("Time = 40 − 4800", why="40 m/s and 4800 m have different units, so one can't be taken away from the other. Divide: 4800 ÷ 40.")],
+     "Speed = distance ÷ time, so 40 = 4800 ÷ time. Multiply both sides by the time, then divide by 40: time = 4800 ÷ 40 = 120 s.",
+     ["average speed", "rearranging"], carried=[3])
 
 twotier("S2-12", "P1.4", 2, "Runner A runs 200 m in 25 s. Runner B runs 300 m in 40 s.",
         "Which runner has the greater average speed?",
@@ -1044,13 +1044,13 @@ spot("S2-61", "P1.4", 2, "A car travels at 54 km/h. A student converts this spee
      ["speed", "units"], carried=[2, 3], practice=True)
 
 spot("S2-62", "P1.4", 2, "A runner runs at an average speed of 4 m/s for 3 minutes. A student works out the distance.",
-     ["Time = 3 × 60 = 180 s", "Distance = speed ÷ time", "= 4 ÷ 180", "= 0.022 m"], 1,
-     [o("Distance = speed × time", True),
-      o("Distance = time ÷ speed", why="That gives 180 ÷ 4 = 45, which has no meaning here. Speed = distance ÷ time, so distance = speed × time."),
-      o("Distance = speed × time × 60", why="The first line has already changed 3 minutes to 180 s. Multiplying by 60 again converts the time twice."),
-      o("Distance = time ÷ speed × 60", why="Time ÷ speed isn't a distance, and the first line has already changed the minutes to seconds, so don't multiply by 60 again.")],
-     "Distance = speed × time = 4 × 180 = 720 m. A runner going 0.022 m in 3 minutes should look wrong.",
-     ["average speed", "rearranging"], carried=[2, 3], practice=True)
+     ["Time = 3 × 60 = 180 s", "Speed = distance ÷ time", "4 = distance ÷ 180", "Distance = 4 ÷ 180", "Distance = 0.022 m"], 3,
+     [o("Distance = 4 × 180", True),
+      o("Distance = 180 ÷ 4", why="That gives 45, which has no meaning here. 4 = distance ÷ 180, so multiply both sides by 180."),
+      o("Distance = 4 × 180 × 60", why="The first line has already changed 3 minutes to 180 s. Multiplying by 60 again converts the time twice."),
+      o("Distance = 180 ÷ 4 × 60", why="180 ÷ 4 isn't a distance, and the first line has already changed the minutes to seconds, so don't multiply by 60 again.")],
+     "Speed = distance ÷ time, so 4 = distance ÷ 180 and distance = 4 × 180 = 720 m. A runner going 0.022 m in 3 minutes should look wrong.",
+     ["average speed", "rearranging"], carried=[4], practice=True)
 
 spot("S2-63", "P1.5", 1, "A student plans an investigation into how the height of a ramp affects the speed of a toy car at the bottom.",
      ["I will change the height of the ramp.", "This is the dependent variable.", "I will measure the speed at the bottom with a light gate.", "I will use the same car each time."], 1,

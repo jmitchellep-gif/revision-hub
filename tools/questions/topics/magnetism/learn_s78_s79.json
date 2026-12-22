@@ -78,9 +78,14 @@
   "ex": {
    "q": "33 MW is sent along cables at 275 kV. What is the current?",
    "steps": [
-    "I = P ÷ V",
-    " = 33 000 000 ÷ 275 000",
-    " = 120 A"
+    "P = 33 MW",
+    " = 33 000 000 W",
+    "V = 275 kV",
+    " = 275 000 V",
+    "P = I × V",
+    "33 000 000 = I × 275 000",
+    "I = 33 000 000 ÷ 275 000",
+    "I = 120 A"
    ]
   },
   "wrong": "Saying the heating is less, or that less energy is lost, without linking it to the smaller current in the cables.",
@@ -89,20 +94,21 @@
  "P6.19": {
   "key": [
    "Input (primary) voltage ÷ output (secondary) voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns.",
-   "Rearrange for what you need: Vs = Vp × Ns ÷ Np, or Ns = Np × Vs ÷ Vp.",
+   "Substitute the three values you know, then rearrange for the one you need.",
    "Put both voltages in the same unit (kV × 1000 = V). Check: the coil with more turns has the higher voltage.",
    "Know when to use it, how to rearrange it and which units go in."
   ],
   "ex": {
    "q": "A transformer steps 240 V down to 9.0 V. The primary coil has 800 turns. How many turns are on the secondary coil?",
    "steps": [
-    "Ns = Np × Vs ÷ Vp",
-    " = 800 × 9.0 ÷ 240",
-    " = 30 turns"
+    "Vp ÷ Vs = Np ÷ Ns",
+    "240 ÷ 9.0 = 800 ÷ Ns",
+    "Ns = 800 × 9.0 ÷ 240",
+    "Ns = 30 turns"
    ]
   },
-  "wrong": "Turning the ratio upside down (Ns = Np × Vp ÷ Vs, which gives over 21 000 turns here), or writing 'turns ratio' instead of the equation.",
-  "right": "Write the equation in full, Vp ÷ Vs = Np ÷ Ns, then rearrange: Ns = Np × Vs ÷ Vp."
+  "wrong": "Turning the ratio upside down (800 × 240 ÷ 9.0, which gives over 21 000 turns here), or writing 'turns ratio' instead of the equation.",
+  "right": "Write the equation in full, Vp ÷ Vs = Np ÷ Ns, substitute, then rearrange: Ns = 800 × 9.0 ÷ 240."
  },
  "P6.20": {
   "key": [
@@ -114,12 +120,13 @@
   "ex": {
    "q": "A 100% efficient transformer has an input of 230 V and 0.15 A. The output voltage is 5.0 V. What is the output current?",
    "steps": [
-    "Is = Vp × Ip ÷ Vs",
-    " = 230 × 0.15 ÷ 5.0",
-    " = 6.9 A"
+    "Vp × Ip = Vs × Is",
+    "230 × 0.15 = 5.0 × Is",
+    "Is = 230 × 0.15 ÷ 5.0",
+    "Is = 6.9 A"
    ]
   },
   "wrong": "Choosing the turns equation when currents are involved, or rearranging Vp × Ip = Vs × Is wrongly.",
-  "right": "Use input power = output power: Vp × Ip = Vs × Is, then divide both sides by Vs to get Is."
+  "right": "Use input power = output power: Vp × Ip = Vs × Is. Substitute, then divide both sides by Vs to get Is."
  }
 }

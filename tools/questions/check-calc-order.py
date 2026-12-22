@@ -19,7 +19,7 @@ FORMULAS = [
     ("E", "I V t"), ("Q", "I t"), ("E", "Q V"), ("v", "f λ"), ("f", "T"), ("ρ", "m V"), ("p", "F A"),
     ("p", "ρ g h"), ("P", "W t"), ("P", "E t"), ("W", "F d"), ("M", "F d"), ("moment", "F d"),
     ("v", "r T"), ("ΔQ", "m c ΔT"), ("Q", "m c ΔT"), ("E", "m c ΔT"), ("GPE", "m g h"), ("KE", "m v"),
-    ("n", "i r"), ("z", "λ λ0"), ("Vp", "Vs np ns"), ("Ip", "Vs Is Vp"),
+    ("n", "i r"), ("z", "λ λ0"), ("Vp", "Vs np ns"), ("Vp", "Vs Np Ns"), ("p1", "V1 p2 V2"), ("p₁", "V₁ p₂ V₂"), ("p1", "T1 p2 T2"), ("p₁", "T₁ p₂ T₂"), ("Ip", "Vs Is Vp"),
 ]
 SYM = r"(?:Δ?[A-Za-zλρ][a-z0-9₀-₉]?|GPE|KE|moment)"
 LINE = re.compile(r"(?<![\w.])(" + SYM + r")\s*=\s*([^=.;:,]*?)(?=$|[.;,]\s|\s=|\))")

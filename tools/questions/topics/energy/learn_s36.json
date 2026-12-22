@@ -21,7 +21,7 @@
  "P4.17": {
   "key": [
    "power = work done ÷ time taken, P = W ÷ t: W in J and t in s give P in W.",
-   "Rearrange as needed: W = P × t, or t = W ÷ P.",
+   "To find W or t, put the numbers into P = W ÷ t first, then rearrange.",
    "Convert first: kW and kJ × 1000, MJ × 1 000 000, minutes × 60, hours × 3600, one day = 86 400 s.",
    "Know when to use it, how to rearrange it and which units go in."
   ],
@@ -31,9 +31,10 @@
     "P = 2000 W",
     "t = 4.0 × 60",
     " = 240 s",
-    "W = P × t",
-    " = 2000 × 240",
-    " = 480 000 J"
+    "P = W ÷ t",
+    "2000 = W ÷ 240",
+    "W = 2000 × 240",
+    "W = 480 000 J"
    ]
   },
   "wrong": "Leaving the time in minutes or hours (or missing a factor of 60 when changing hours to seconds), or not changing kJ and kW to J and W.",

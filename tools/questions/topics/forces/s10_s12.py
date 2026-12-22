@@ -205,7 +205,7 @@ v = []
 for m, D in [(80, 400), (60, 420), (75, 600), (50, 200), (90, 540), (70, 210), (100, 250), (64, 320)]:
     v.append({"m": m, "D": D, "answer": r6((m * 10 - D) / m)})
 numeric("S10-11", "P1.21", 3, "A skydiver of mass {m} kg is falling. At one moment the air resistance on her is {D} N. g = 10 N/kg. What is the size of her downward acceleration at this moment?", "m/s²", v,
-        "Weight = mass × g. Resultant force = weight − air resistance. Acceleration = resultant force ÷ mass. Using the weight alone (a = 10 m/s²) ignores the air resistance.",
+        "Weight = mass × g. Resultant force = weight − air resistance. Then resultant force = mass × acceleration: put the numbers in and divide the force by the mass. Using the weight alone (a = 10 m/s²) ignores the air resistance.",
         ["acceleration", "resultant force", "weight"], wrong_from=["D/m", "(m*10+D)/m", "m*10/m", "m*10-D", "(m-D)/m"])
 
 # ---------- reading the terminal velocity from a velocity-time graph ----------
@@ -552,7 +552,7 @@ twotier("S11-17", "P1.20", 3, "A driver with the same reaction time drives first
          o("It is half as big", why="A faster car covers more distance in the same reaction time, not less.")],
         "Why?",
         [o("In the same reaction time, the car covers twice the distance.", True, sup="It is twice as big"),
-         o("The reaction time is the same, so the distance must be the same.", why="Distance = speed × time. Same time but double the speed gives double the distance.", sup="It is the same"),
+         o("The reaction time is the same, so the distance must be the same.", why="Speed = distance ÷ time. Same time but double the speed gives double the distance.", sup="It is the same"),
          o("The thinking distance depends on the square of the speed.", why="Thinking distance = speed × reaction time, which is proportional to speed, not speed squared.", sup="It is four times as big"),
          o("At a higher speed the driver reacts in half the time.", why="Reaction time depends on the driver, not the speed.", sup="It is half as big")],
         "Thinking distance = speed × reaction time. With the same reaction time, double the speed gives double the thinking distance.",

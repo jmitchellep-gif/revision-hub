@@ -171,7 +171,7 @@ twotier("S68-09", "P1.29", 3,
          o("The fly is far too light to push back on a lorry.", why="However light it is, the fly pushes back with a force equal to the lorry's push on it. Its small mass gives it a much larger acceleration.", sup="The fly exerts no force on the lorry"),
          o("The fly is squashed, so the larger force acts on it.", why="Damage depends on how strong the body is and on its tiny mass, not on a larger force.", sup="The force on the fly is larger"),
          o("The fly slows the lorry, so the fly pushes harder.", why="The two forces are equal. The fly hardly changes the lorry's motion because the lorry's mass is so large.", sup="The force on the lorry is larger")],
-        "The forces are equal and opposite (third law). Their effects differ because a = F ÷ m: the same force gives the tiny fly a huge acceleration and the lorry a tiny one.",
+        "The forces are equal and opposite (third law). Their effects differ because F = m × a: the same force gives the tiny fly a huge acceleration and the lorry a tiny one.",
         ["Newton's third law", "equal and opposite"])
 
 # ---- S68-10 third law + F = ma: the acceleration of the body that did the pushing ----
@@ -185,7 +185,7 @@ for desc, F, mA, mB, who in [
         ("A student of mass 60 kg stands on a skateboard of negligible mass and pushes a 15 kg crate (also on wheels) with a force of 75 N.", 75, 60, 15, "the student")]:
     v.append({"desc": desc, "F": F, "mA": mA, "mB": mB, "who": who, "answer": _r(F / mA)})
 numeric("S68-10", "P1.29", 3, "{desc} Ignore friction. What is the size of the acceleration of {who}?", "m/s²", v,
-        "By Newton's third law, the body that was pushed pushes back on the pusher with an equal force. Then a = F ÷ m, using the pusher's own mass.",
+        "By Newton's third law, the body that was pushed pushes back on the pusher with an equal force. Then F = m × a, using the pusher's own mass: put the numbers in, then divide the force by the mass.",
         ["Newton's third law", "acceleration"], wrong_from=["F/mB", "F/(mA+mB)", "0", "2*F/mA"])
 
 # ---- S68-11 what moves a swimmer, rocket, walker: the force ON it (2 x 2 grid: who pushes whom x direction) ----
@@ -321,7 +321,7 @@ mcq("S68-17", "P1.29", 3,
      o("The apple's pull is much smaller than the apple's weight.", why="The apple's pull on the Earth and its weight are a third-law pair, so they are equal in size."),
      o("The two forces cancel, so the Earth has no resultant force.", why="The two forces act on different bodies (one on the apple, one on the Earth), so they can't cancel."),
      o("The Sun's gravity holds the Earth in place, so it can't move.", why="The Sun's pull keeps the Earth in orbit; it doesn't stop other forces accelerating the Earth. The apple's pull does accelerate it, by a tiny amount.")],
-    "The apple pulls the Earth with a force equal to its weight. a = F ÷ m, and the Earth's mass is so huge that this force gives it a far too small acceleration to notice.",
+    "The apple pulls the Earth with a force equal to its weight. F = m × a, and the Earth's mass is so huge that this force gives it a far too small acceleration to notice.",
     ["Newton's third law", "acceleration"], not_with=["S68-03"])
 
 typed("S68-18", "P1.29", 1,
@@ -392,20 +392,20 @@ cols("S68-20", "P1.29", 3,
                                             o("To the right", why="That is the direction of the force on Y. The force on X is opposite: the magnets push each other apart."),
                                             o("Upwards", why="The two forces act along the line joining the magnets, in opposite directions.")]),
       ("Magnet with the larger acceleration", [o("Y", True),
-                                               o("X", why="Equal forces, but a = F ÷ m: X has more mass, so it has the smaller acceleration."),
-                                               o("Neither: they are equal", why="The forces are equal, but the masses aren't. a = F ÷ m, so the lighter magnet, Y, accelerates more.")])],
-     "The forces are a third-law pair: equal in size, opposite in direction. a = F ÷ m, so the magnet with less mass (Y) has the larger acceleration.",
+                                               o("X", why="Equal forces, but F = m × a: X has more mass, so it has the smaller acceleration."),
+                                               o("Neither: they are equal", why="The forces are equal, but the masses aren't. F = m × a, so the lighter magnet, Y, accelerates more.")])],
+     "The forces are a third-law pair: equal in size, opposite in direction. F = m × a, so the magnet with less mass (Y) has the larger acceleration.",
      ["Newton's third law", "acceleration"], variants=v, not_with=["S68-09"])
 
 spot("S68-21", "P1.29", 3,
      "Skater P, of mass 40 kg, pushes skater Q, of mass 80 kg, with a force of 120 N. Ignore friction. A student calculates P's acceleration.",
-     ["By Newton's third law, Q pushes P with a force of 120 N.", "a = F ÷ m", "= 120 ÷ 80", "= 1.5 m/s²"], 2,
-     [o("= 120 ÷ 40", True),
-      o("= 120 ÷ 120", why="That uses the two skaters' total mass. The force of 120 N acts on P alone, so use P's mass, 40 kg."),
-      o("= 240 ÷ 40", why="Only one force, 120 N, acts on P. The other force of the pair acts on Q."),
-      o("= 240 ÷ 120", why="Only one force, 120 N, acts on P, and it accelerates P alone: use P's mass, 40 kg.")],
-     "The force on P is 120 N (third law). Use P's own mass: a = 120 ÷ 40 = 3.0 m/s².",
-     ["Newton's third law", "acceleration"], carried=[3], not_with=["S68-10"])
+     ["By Newton's third law, Q pushes P with a force of 120 N.", "F = m × a", "120 = 80 × a", "a = 120 ÷ 80", "a = 1.5 m/s²"], 2,
+     [o("120 = 40 × a", True),
+      o("120 = 120 × a", why="That uses the two skaters' total mass. The force of 120 N acts on P alone, so use P's mass, 40 kg."),
+      o("240 = 40 × a", why="Only one force, 120 N, acts on P. The other force of the pair acts on Q."),
+      o("240 = 120 × a", why="Only one force, 120 N, acts on P, and it accelerates P alone: use P's mass, 40 kg.")],
+     "The force on P is 120 N (third law). Use P's own mass: 120 = 40 × a, so a = 120 ÷ 40 = 3.0 m/s².",
+     ["Newton's third law", "acceleration"], carried=[3, 4], not_with=["S68-10"])
 
 # ---- S68 Spot the error practice set ----
 spot("S68-61", "P1.29", 2, "A crate of weight 300 N rests on the floor. A student explains the forces between the crate and the floor.",
@@ -430,13 +430,13 @@ spot("S68-62", "P1.29", 1, "A ball hits a wall. A student describes the force of
 
 spot("S68-63", "P1.29", 3,
      "In space, an astronaut of mass 75 kg pushes a satellite of mass 300 kg. While she pushes, the satellite accelerates at 0.20 m/s². A student calculates the astronaut's acceleration.",
-     ["Force on the astronaut = 75 × 0.20", "= 15 N", "a = F ÷ m", "= 15 ÷ 75", "= 0.20 m/s²"], 0,
+     ["Force on the astronaut = 75 × 0.20", "= 15 N", "F = m × a", "15 = 75 × a", "a = 15 ÷ 75", "a = 0.20 m/s²"], 0,
      [o("Force on the astronaut = 300 × 0.20", True),
       o("Force on the astronaut = 375 × 0.20", why="375 kg is both masses together, but only the satellite accelerates at 0.20 m/s². The force on it is 300 × 0.20 = 60 N, and by Newton's third law the astronaut feels the same 60 N."),
       o("Force on the astronaut = 300 ÷ 0.20", why="Force = mass × acceleration, not mass ÷ acceleration. The force on the satellite is 300 × 0.20 = 60 N, and the astronaut feels the same."),
       o("Force on the astronaut = 375 ÷ 0.20", why="Two slips: force = mass × acceleration, and use only the satellite's mass. The force on the satellite is 300 × 0.20 = 60 N, and the astronaut feels the same.")],
-     "The two bodies don't have the same acceleration. The force on the satellite is 300 × 0.20 = 60 N, so by Newton's third law the satellite pushes the astronaut with 60 N too. a = 60 ÷ 75 = 0.80 m/s².",
-     ["Newton's third law", "acceleration"], carried=[1, 3, 4], practice=True, not_with=["S68-10", "S68-21"])
+     "The two bodies don't have the same acceleration. The force on the satellite is 300 × 0.20 = 60 N, so by Newton's third law the satellite pushes the astronaut with 60 N too. 60 = 75 × a, so a = 60 ÷ 75 = 0.80 m/s².",
+     ["Newton's third law", "acceleration"], carried=[1, 3, 4, 5], practice=True, not_with=["S68-10", "S68-21"])
 
 spot("S68-64", "P1.29", 2, "A girl of mass 50 kg is falling towards the Earth. Ignore air resistance. On Earth, g = 10 N/kg. A student describes the gravitational forces.",
      ["The Earth pulls the girl downwards with a force of 500 N.", "By Newton's third law, she pulls the Earth upwards with a force of 50 N.",
@@ -507,13 +507,13 @@ for b, M, x, ans in [(0, 12, 0.30, 40), (0, 45, 0.50, 90), (0, 60, 0.25, 240), (
                   q="How far from the pivot does the force act? Give your answer in cm.", u="cm")
     v.append(d_)
 numeric("S69-02", "P1.30", 2, "{desc} {q}", "{u}", v,
-        "Rearrange moment = force × distance: force = moment ÷ distance (distance in m).", ["moment", "rearranging"])
+        "Moment = force × distance. Put the numbers in (distance in m), then divide the moment by the distance.", ["moment", "rearranging"])
 _split_by("S69-02", notes=("find the force, distance in m", "find the force, distance in cm", "find the distance in cm"), levels=(2, 3, 3))
 _item("S69-02a")["tests"]["wrong_from"] = ["M*x", "x/M"]
 _item("S69-02b")["tests"]["wrong_from"] = ["M/x", "M*x/100", "x/M"]
 _item("S69-02c")["tests"]["wrong_from"] = ["M/x", "M*x", "x/M*100", "M/x*10"]
-_item("S69-02b")["feedback"] = "Change cm to m first (÷ 100). Then force = moment ÷ distance."
-_item("S69-02c")["feedback"] = "distance = moment ÷ force gives the distance in m, because moment is in N m. Then × 100 for cm."
+_item("S69-02b")["feedback"] = "Change cm to m first (÷ 100). Then put the numbers into moment = force × distance, and divide the moment by the distance."
+_item("S69-02c")["feedback"] = "Put the numbers into moment = force × distance, then divide the moment by the force. That gives the distance in m, because moment is in N m. Then × 100 for cm."
 
 mcq("S69-03", "P1.30", 1, "Which is the unit of the moment of a force?",
     [o("N m", True),

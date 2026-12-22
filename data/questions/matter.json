@@ -706,7 +706,7 @@
      "answer": 81
     }
    ],
-   "feedback": "Rearrange density = mass ÷ volume: mass = density × volume. Density in kg/m³ × volume in m³ gives the mass in kg.",
+   "feedback": "Put the numbers into ρ = m ÷ V, then rearrange: multiply the density by the volume to find the mass. Density in kg/m³ with volume in m³ gives the mass in kg.",
    "key_terms": [
     "density",
     "mass",
@@ -791,7 +791,7 @@
      "answer": 1.78
     }
    ],
-   "feedback": "Rearrange density = mass ÷ volume: mass = density × volume. Density in g/cm³ × volume in cm³ gives grams (÷ 1000 for kg). Density in kg/m³ needs the volume in m³ (1 cm³ = 0.000 001 m³).",
+   "feedback": "Put the numbers into ρ = m ÷ V, then rearrange: multiply the density by the volume to find the mass. Density in g/cm³ with volume in cm³ gives grams (÷ 1000 for kg). Density in kg/m³ needs the volume in m³ (1 cm³ = 0.000 001 m³).",
    "key_terms": [
     "density",
     "mass",
@@ -876,7 +876,7 @@
      "answer": 0.81
     }
    ],
-   "feedback": "Rearrange density = mass ÷ volume: mass = density × volume. Density in g/cm³ × volume in cm³ gives grams (÷ 1000 for kg). Density in kg/m³ needs the volume in m³ (1 cm³ = 0.000 001 m³).",
+   "feedback": "Put the numbers into ρ = m ÷ V, then rearrange: multiply the density by the volume to find the mass. Density in g/cm³ with volume in cm³ gives grams (÷ 1000 for kg). Density in kg/m³ needs the volume in m³ (1 cm³ = 0.000 001 m³).",
    "key_terms": [
     "density",
     "mass",
@@ -973,7 +973,7 @@
      "answer": 0.03
     }
    ],
-   "feedback": "Rearrange density = mass ÷ volume: volume = mass ÷ density. Mass in kg ÷ density in kg/m³ gives the volume in m³.",
+   "feedback": "Put the numbers into ρ = m ÷ V, then rearrange: divide the mass by the density to find the volume. Mass in kg with density in kg/m³ gives the volume in m³.",
    "key_terms": [
     "density",
     "volume",
@@ -1349,7 +1349,7 @@
     {
      "t": "0.1 m³ of the metal has a mass of 27 000 kg.",
      "ok": false,
-     "why": "That divides the density by the volume. Mass = density × volume = 2700 × 0.1 = 270 kg."
+     "why": "That divides the density by the volume. ρ = m ÷ V, so 2700 = m ÷ 0.1 and m = 2700 × 0.1 = 270 kg."
     },
     {
      "t": "200 cm³ of the metal has a mass of 540 kg.",
@@ -1362,7 +1362,7 @@
      "why": "That uses 2700 as grams per cm³. 2700 kg/m³ = 2.7 g/cm³, so 2 cm³ has a mass of 5.4 g."
     }
    ],
-   "feedback": "2700 kg/m³ means each cubic metre has a mass of 2700 kg. Mass = density × volume, and 2700 kg/m³ = 2.7 g/cm³ (1 m³ = 1 000 000 cm³).",
+   "feedback": "2700 kg/m³ means each cubic metre has a mass of 2700 kg, so the mass is 2700 × the volume in m³. 2700 kg/m³ = 2.7 g/cm³ (1 m³ = 1 000 000 cm³).",
    "key_terms": [
     "density",
     "mass",
@@ -1749,7 +1749,7 @@
      "what": "water"
     }
    ],
-   "feedback": "Volume of a box shape = length × width × height. Then mass = density × volume, with matching units: kg/m³ needs m³ (1 m³ = 1 000 000 cm³); g/cm³ × cm³ gives grams (÷ 1000 for kg).",
+   "feedback": "Volume of a box shape = length × width × height. Then put the numbers into ρ = m ÷ V and multiply the density by the volume to find the mass, with matching units: kg/m³ needs m³ (1 m³ = 1 000 000 cm³); g/cm³ × cm³ gives grams (÷ 1000 for kg).",
    "key_terms": [
     "density",
     "mass",
@@ -1840,7 +1840,7 @@
      "what": "olive oil"
     }
    ],
-   "feedback": "Volume of a box shape = length × width × height. Then mass = density × volume, with matching units: kg/m³ needs m³ (1 m³ = 1 000 000 cm³); g/cm³ × cm³ gives grams (÷ 1000 for kg).",
+   "feedback": "Volume of a box shape = length × width × height. Then put the numbers into ρ = m ÷ V and multiply the density by the volume to find the mass, with matching units: kg/m³ needs m³ (1 m³ = 1 000 000 cm³); g/cm³ × cm³ gives grams (÷ 1000 for kg).",
    "key_terms": [
     "density",
     "mass",
@@ -2783,37 +2783,38 @@
    "level": 2,
    "stem": "Spot the error. A tank holds 2.0 m³ of seawater of density 1.03 g/cm³. A student calculates the mass of the seawater in kg.",
    "lines": [
-    "m = ρ × V",
-    "= 1.03 × 2.0",
-    "= 2.06 kg"
+    "ρ = m ÷ V",
+    "1.03 = m ÷ 2.0",
+    "m = 1.03 × 2.0",
+    "m = 2.06 kg"
    ],
    "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 1030 × 2.0",
+      "t": "1030 = m ÷ 2.0",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 1030 ÷ 2.0",
+      "t": "1030 = m × 2.0",
       "ok": false,
-      "why": "1030 kg/m³ is right, but mass = density × volume: multiply."
+      "why": "1030 kg/m³ is right, but ρ = m ÷ V: the mass is divided by the volume."
      },
      {
-      "t": "= 103 × 2.0",
+      "t": "103 = m ÷ 2.0",
       "ok": false,
       "why": "1 g/cm³ = 1000 kg/m³, so 1.03 g/cm³ = 1030 kg/m³, not 103."
      },
      {
-      "t": "= 103 ÷ 2.0",
+      "t": "103 = m × 2.0",
       "ok": false,
-      "why": "Two slips: 1.03 g/cm³ = 1030 kg/m³, and mass = density × volume needs a multiply."
+      "why": "Two slips: 1.03 g/cm³ = 1030 kg/m³, and ρ = m ÷ V divides the mass by the volume."
      }
     ]
    },
-   "feedback": "With the volume in m³, the density must be in kg/m³: 1.03 g/cm³ = 1030 kg/m³. m = 1030 × 2.0 = 2060 kg. Check: 2 m³ of seawater can't have a mass of only 2 kg.",
+   "feedback": "With the volume in m³, the density must be in kg/m³: 1.03 g/cm³ = 1030 kg/m³. So 1030 = m ÷ 2.0 and m = 1030 × 2.0 = 2060 kg. Check: 2 m³ of seawater can't have a mass of only 2 kg.",
    "key_terms": [
     "density",
     "unit conversion"
@@ -2822,7 +2823,8 @@
     "practice"
    ],
    "carried": [
-    2
+    2,
+    3
    ],
    "source": "original"
   },
@@ -2835,37 +2837,37 @@
    "stem": "Spot the error. An iron weight has a mass of 79 g. Iron has a density of 7.9 g/cm³. A student calculates the volume of the weight.",
    "lines": [
     "ρ = m ÷ V",
-    "V = m ÷ ρ",
-    "= 7.9 ÷ 79",
-    "= 0.10 cm³"
+    "7.9 = 79 ÷ V",
+    "V = 7.9 ÷ 79",
+    "V = 0.10 cm³"
    ],
    "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 79 ÷ 7.9",
+      "t": "V = 79 ÷ 7.9",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 79 × 7.9",
+      "t": "V = 79 × 7.9",
       "ok": false,
-      "why": "Line 2 is right: V = m ÷ ρ, so divide the mass by the density."
+      "why": "Line 2 is right: 7.9 = 79 ÷ V. Multiply both sides by V, then divide by 7.9: the mass is divided by the density."
      },
      {
-      "t": "= 0.079 ÷ 7.9",
+      "t": "V = 0.079 ÷ 7.9",
       "ok": false,
       "why": "The density is in g/cm³, so keep the mass in grams: 79 g."
      },
      {
-      "t": "= 0.079 × 7.9",
+      "t": "V = 0.079 × 7.9",
       "ok": false,
-      "why": "Two slips: keep the mass in grams to match g/cm³, and V = m ÷ ρ needs a divide."
+      "why": "Two slips: keep the mass in grams to match g/cm³, and from 7.9 = 79 ÷ V the mass is divided by the density."
      }
     ]
    },
-   "feedback": "Line 2 is right, but the numbers went in the wrong way round: V = 79 ÷ 7.9 = 10 cm³. Grams ÷ g/cm³ gives cm³, so no conversion is needed.",
+   "feedback": "Lines 1 and 2 are right, but the rearranging went the wrong way round: 7.9 = 79 ÷ V gives V = 79 ÷ 7.9 = 10 cm³. Grams ÷ g/cm³ gives cm³, so no conversion is needed.",
    "key_terms": [
     "density",
     "rearranging"
@@ -2888,9 +2890,10 @@
    "lines": [
     "V = 5.0 + 4.0 + 2.5",
     "= 11.5 m³",
-    "m = ρ × V",
-    "= 1.2 × 11.5",
-    "= 13.8 kg"
+    "ρ = m ÷ V",
+    "1.2 = m ÷ 11.5",
+    "m = 1.2 × 11.5",
+    "m = 13.8 kg"
    ],
    "wrong": 0,
    "fix": {
@@ -2918,7 +2921,7 @@
      }
     ]
    },
-   "feedback": "Volume of a box shape = length × width × height = 5.0 × 4.0 × 2.5 = 50 m³. Then m = 1.2 × 50 = 60 kg.",
+   "feedback": "Volume of a box shape = length × width × height = 5.0 × 4.0 × 2.5 = 50 m³. Then ρ = m ÷ V, so 1.2 = m ÷ 50 and m = 1.2 × 50 = 60 kg.",
    "key_terms": [
     "density",
     "volume"
@@ -2929,7 +2932,8 @@
    "carried": [
     1,
     3,
-    4
+    4,
+    5
    ],
    "source": "original"
   },
@@ -2942,11 +2946,11 @@
    "stem": "Spot the error. A gold bar has a volume of 50 cm³. Gold has a density of 19.3 g/cm³. A student calculates the mass of the bar in kg.",
    "lines": [
     "ρ = m ÷ V",
-    "m = ρ × V",
-    "= 19.3 × 50",
-    "= 965 g",
+    "19.3 = m ÷ 50",
+    "m = 19.3 × 50",
+    "m = 965 g",
     "m = 965 ÷ 100",
-    "= 9.65 kg"
+    "m = 9.65 kg"
    ],
    "wrong": 4,
    "fix": {
@@ -6014,7 +6018,7 @@
      "answer": 200
     }
    ],
-   "feedback": "Rearrange pressure = force ÷ area: force = pressure × area. Pa × m² gives N.",
+   "feedback": "Put the numbers into p = F ÷ A, then rearrange: multiply the pressure by the area to find the force. Pa × m² gives N.",
    "key_terms": [
     "pressure",
     "force",
@@ -6095,7 +6099,7 @@
      "answer": 4800
     }
    ],
-   "feedback": "Rearrange pressure = force ÷ area: force = pressure × area, with the pressure in Pa (1 kPa = 1000 Pa) and the area in m² (1 cm² = 0.0001 m²).",
+   "feedback": "Put the numbers into p = F ÷ A, with the pressure in Pa (1 kPa = 1000 Pa) and the area in m² (1 cm² = 0.0001 m²), then rearrange: multiply the pressure by the area to find the force.",
    "key_terms": [
     "pressure",
     "force",
@@ -6176,7 +6180,7 @@
      "answer": 200
     }
    ],
-   "feedback": "Rearrange pressure = force ÷ area: force = pressure × area, with the pressure in Pa (1 kPa = 1000 Pa) and the area in m² (1 cm² = 0.0001 m²).",
+   "feedback": "Put the numbers into p = F ÷ A, with the pressure in Pa (1 kPa = 1000 Pa) and the area in m² (1 cm² = 0.0001 m²), then rearrange: multiply the pressure by the area to find the force.",
    "key_terms": [
     "pressure",
     "force",
@@ -6257,7 +6261,7 @@
      "answer": 0.002
     }
    ],
-   "feedback": "Rearrange pressure = force ÷ area: area = force ÷ pressure, with the force in N and the pressure in Pa (1 kPa = 1000 Pa).",
+   "feedback": "Put the numbers into p = F ÷ A, with the force in N and the pressure in Pa (1 kPa = 1000 Pa), then rearrange: divide the force by the pressure to find the area.",
    "key_terms": [
     "pressure",
     "area",
@@ -6337,7 +6341,7 @@
      "answer": 0.02
     }
    ],
-   "feedback": "Rearrange pressure = force ÷ area: area = force ÷ pressure, with the force in N and the pressure in Pa (1 kPa = 1000 Pa).",
+   "feedback": "Put the numbers into p = F ÷ A, with the force in N and the pressure in Pa (1 kPa = 1000 Pa), then rearrange: divide the force by the pressure to find the area.",
    "key_terms": [
     "pressure",
     "area",
@@ -7275,11 +7279,11 @@
    "level": 3,
    "stem": "Spot the error. A pressure of 25 kPa acts on an area of 0.040 m². A student calculates the force.",
    "lines": [
-    "p = F ÷ A",
-    "F = p × A",
     "p = 25 000 Pa",
+    "p = F ÷ A",
+    "25 000 = F ÷ 0.040",
     "F = 25 000 ÷ 0.040",
-    "= 625 000 N"
+    "F = 625 000 N"
    ],
    "wrong": 3,
    "fix": {
@@ -7298,16 +7302,16 @@
      {
       "t": "F = 25 ÷ 0.040",
       "ok": false,
-      "why": "Two slips: F = p × A needs a multiply, and 25 kPa = 25 000 Pa."
+      "why": "Two slips: 25 000 = F ÷ 0.040 needs a multiply, and 25 kPa = 25 000 Pa."
      },
      {
       "t": "F = 0.040 ÷ 25 000",
       "ok": false,
-      "why": "Line 2 says F = p × A: multiply the pressure by the area."
+      "why": "Line 3 says 25 000 = F ÷ 0.040: multiply both sides by 0.040."
      }
     ]
    },
-   "feedback": "Lines 1 to 3 are right. Substituting into F = p × A gives 25 000 × 0.040 = 1000 N. The student divided instead.",
+   "feedback": "Lines 1 to 3 are right. From 25 000 = F ÷ 0.040, multiply both sides by 0.040: F = 25 000 × 0.040 = 1000 N. The student divided instead.",
    "key_terms": [
     "pressure",
     "rearranging"
@@ -7329,13 +7333,14 @@
    "level": 2,
    "stem": "Spot the error. A force of 50 N produces a pressure of 20 kPa. A student calculates the area, in cm².",
    "lines": [
-    "A = F ÷ p",
     "p = 20 000 Pa",
+    "p = F ÷ A",
+    "20 000 = 50 ÷ A",
     "A = 20 000 ÷ 50",
-    "= 400 m²",
-    "= 4 000 000 cm²"
+    "A = 400 m²",
+    "A = 4 000 000 cm²"
    ],
-   "wrong": 2,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -7352,16 +7357,16 @@
      {
       "t": "A = 20 ÷ 50",
       "ok": false,
-      "why": "Two slips: A = F ÷ p puts the force on top, and 20 kPa = 20 000 Pa."
+      "why": "Two slips: from 20 000 = 50 ÷ A the force goes on top, and 20 kPa = 20 000 Pa."
      },
      {
       "t": "A = 50 × 20 000",
       "ok": false,
-      "why": "A = F ÷ p: divide the force by the pressure."
+      "why": "From 20 000 = 50 ÷ A, multiply both sides by A, then divide both sides by 20 000."
      }
     ]
    },
-   "feedback": "A = 50 ÷ 20 000 = 0.0025 m² = 25 cm². The student swapped the numbers: check that a 50 N force can't need 400 m².",
+   "feedback": "Lines 1 to 3 are right. 20 000 = 50 ÷ A gives A = 50 ÷ 20 000 = 0.0025 m² = 25 cm². The student swapped the numbers: check that a 50 N force can't need 400 m².",
    "key_terms": [
     "pressure",
     "rearranging"
@@ -7370,8 +7375,8 @@
     "practice"
    ],
    "carried": [
-    3,
-    4
+    4,
+    5
    ],
    "source": "original"
   },
@@ -7435,37 +7440,38 @@
    "level": 2,
    "stem": "Spot the error. A pressure of 40 kPa acts on an area of 0.050 m². A student calculates the force.",
    "lines": [
-    "F = p × A",
-    "= 40 × 0.050",
-    "= 2.0 N"
+    "p = F ÷ A",
+    "40 = F ÷ 0.050",
+    "F = 40 × 0.050",
+    "F = 2.0 N"
    ],
    "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 40 000 × 0.050",
+      "t": "40 000 = F ÷ 0.050",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 40 000 ÷ 0.050",
+      "t": "40 000 = F × 0.050",
       "ok": false,
-      "why": "40 000 Pa is right, but F = p × A: multiply."
+      "why": "40 000 Pa is right, but p = F ÷ A: the force is divided by the area."
      },
      {
-      "t": "= 4000 × 0.050",
+      "t": "4000 = F ÷ 0.050",
       "ok": false,
       "why": "1 kPa = 1000 Pa, so 40 kPa = 40 000 Pa."
      },
      {
-      "t": "= 4000 ÷ 0.050",
+      "t": "4000 = F × 0.050",
       "ok": false,
-      "why": "Two slips: 40 kPa = 40 000 Pa, and F = p × A needs a multiply."
+      "why": "Two slips: 40 kPa = 40 000 Pa, and p = F ÷ A divides the force by the area."
      }
     ]
    },
-   "feedback": "The pressure must be in Pa: 40 kPa = 40 000 Pa. F = 40 000 × 0.050 = 2000 N.",
+   "feedback": "The pressure must be in Pa: 40 kPa = 40 000 Pa. So 40 000 = F ÷ 0.050 and F = 40 000 × 0.050 = 2000 N.",
    "key_terms": [
     "pressure",
     "unit conversion"
@@ -7474,7 +7480,8 @@
     "practice"
    ],
    "carried": [
-    2
+    2,
+    3
    ],
    "source": "original"
   },
@@ -8686,7 +8693,7 @@
      "answer": 3
     }
    ],
-   "feedback": "Rearrange p = h × ρ × g to get h = p ÷ (ρ × g).",
+   "feedback": "Put the numbers into p = h × ρ × g, then rearrange: divide the pressure by ρ × g to find h.",
    "key_terms": [
     "pressure difference",
     "depth"
@@ -8800,7 +8807,7 @@
      "answer": 2
     }
    ],
-   "feedback": "Change kPa to Pa first (× 1000), then rearrange p = h × ρ × g: h = p ÷ (ρ × g). Not converting kPa to Pa is a common exam mistake.",
+   "feedback": "Change kPa to Pa first (× 1000). Then put the numbers into p = h × ρ × g and divide the pressure by ρ × g to find h. Not converting kPa to Pa is a common exam mistake.",
    "key_terms": [
     "pressure difference",
     "depth"
@@ -8914,7 +8921,7 @@
      "answer": 9
     }
    ],
-   "feedback": "h = p ÷ (ρ × g) gives the depth in metres. There are 100 cm in 1 m, so multiply by 100 to give it in centimetres.",
+   "feedback": "Put the numbers into p = h × ρ × g, then divide the pressure by ρ × g: that gives the depth in metres. There are 100 cm in 1 m, so multiply by 100 to give it in centimetres.",
    "key_terms": [
     "pressure difference",
     "depth"
@@ -9004,7 +9011,7 @@
      "answer": 800
     }
    ],
-   "feedback": "Rearrange p = h × ρ × g to get ρ = p ÷ (h × g), with the pressure in pascals (1 kPa = 1000 Pa) and the depth in metres (100 cm = 1 m).",
+   "feedback": "Put the numbers into p = h × ρ × g, with the pressure in pascals (1 kPa = 1000 Pa) and the depth in metres (100 cm = 1 m), then rearrange: divide the pressure by h × g to find ρ.",
    "key_terms": [
     "pressure difference",
     "density"
@@ -9675,43 +9682,45 @@
    "stem": "Spot the error. A sensor in sea water measures a pressure difference of 61.8 kPa from the surface. Density of sea water = 1030 kg/m³. g = 10 N/kg. A student calculates how deep the sensor is.",
    "lines": [
     "p = 61.8 kPa",
-    "h = p ÷ (ρ × g)",
-    "= 61.8 ÷ (1030 × 10)",
-    "= 0.0060 m"
+    "p = h × ρ × g",
+    "61.8 = h × 1030 × 10",
+    "h = 61.8 ÷ (1030 × 10)",
+    "h = 0.0060 m"
    ],
    "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 61 800 ÷ (1030 × 10)",
+      "t": "61 800 = h × 1030 × 10",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 6180 ÷ (1030 × 10)",
+      "t": "6180 = h × 1030 × 10",
       "ok": false,
       "why": "That multiplies by 100. There are 1000 Pa in 1 kPa, so 61.8 kPa = 61 800 Pa."
      },
      {
-      "t": "= (1030 × 10) ÷ 61 800",
+      "t": "61 800 = h ÷ (1030 × 10)",
       "ok": false,
-      "why": "The pressure is now in Pa, but h = p ÷ (ρ × g): the pressure goes on top."
+      "why": "The pressure is now in Pa, but p = h × ρ × g: h is multiplied by ρ and g, not divided."
      },
      {
-      "t": "= (1030 × 10) ÷ 6180",
+      "t": "6180 = h ÷ (1030 × 10)",
       "ok": false,
-      "why": "Two slips: 61.8 kPa is 61 800 Pa, and h = p ÷ (ρ × g), so the pressure goes on top."
+      "why": "Two slips: 61.8 kPa is 61 800 Pa, and p = h × ρ × g multiplies h by ρ and g."
      }
     ]
    },
-   "feedback": "Change kPa to Pa before you substitute: 61.8 kPa = 61 800 Pa. h = 61 800 ÷ 10 300 = 6.0 m. A depth of 6 mm for a reading of 61.8 kPa should look wrong.",
+   "feedback": "Change kPa to Pa before you substitute: 61.8 kPa = 61 800 Pa. So 61 800 = h × 1030 × 10 and h = 61 800 ÷ 10 300 = 6.0 m. A depth of 6 mm for a reading of 61.8 kPa should look wrong.",
    "key_terms": [
     "pressure difference",
     "unit conversion"
    ],
    "carried": [
-    3
+    3,
+    4
    ],
    "not_with": [
     "S40-11"
@@ -9759,7 +9768,7 @@
      "answer": 900
     }
    ],
-   "feedback": "Read a point on the line, such as its end. Change the pressure difference to Pa (× 1000), then rearrange p = h × ρ × g: ρ = p ÷ (h × g).",
+   "feedback": "Read a point on the line, such as its end. Change the pressure difference to Pa (× 1000). Then put the numbers into p = h × ρ × g and divide the pressure by h × g to find ρ.",
    "key_terms": [
     "pressure difference",
     "density",
@@ -9870,7 +9879,7 @@
      "answer": 25
     }
    ],
-   "feedback": "The gauge shows atmospheric pressure plus the pressure difference due to the water. Take away the 100 kPa, change to Pa (× 1000), then h = p ÷ (ρ × g).",
+   "feedback": "The gauge shows atmospheric pressure plus the pressure difference due to the water. Take away the 100 kPa and change to Pa (× 1000). Then put the numbers into p = h × ρ × g and divide the pressure by ρ × g to find h.",
    "key_terms": [
     "pressure difference",
     "atmospheric pressure",
@@ -9946,7 +9955,7 @@
      "answer": 70000
     }
    ],
-   "feedback": "First the pressure difference: p = h × ρ × g, in Pa. Then force = pressure × area (from p = F ÷ A).",
+   "feedback": "First the pressure difference: p = h × ρ × g, in Pa. Then put the pressure and area into p = F ÷ A and multiply the pressure by the area to find F.",
    "key_terms": [
     "pressure difference",
     "force",
@@ -10099,9 +10108,10 @@
    "lines": [
     "p = 130 × 1000",
     "= 130 000 Pa",
-    "h = p ÷ (ρ × g)",
-    "= 130 000 ÷ (1000 × 10)",
-    "= 13 m"
+    "p = h × ρ × g",
+    "130 000 = h × 1000 × 10",
+    "h = 130 000 ÷ (1000 × 10)",
+    "h = 13 m"
    ],
    "wrong": 0,
    "fix": {
@@ -10129,7 +10139,7 @@
      }
     ]
    },
-   "feedback": "The sensor reads atmospheric pressure plus the pressure due to the water. Only the water's part, 130 − 100 = 30 kPa = 30 000 Pa, goes into p = h × ρ × g: h = 30 000 ÷ (1000 × 10) = 3.0 m. Check: a 13 m deep end is far deeper than any swimming pool.",
+   "feedback": "The sensor reads atmospheric pressure plus the pressure due to the water. Only the water's part, 130 − 100 = 30 kPa = 30 000 Pa, goes into p = h × ρ × g: 30 000 = h × 1000 × 10, so h = 30 000 ÷ (1000 × 10) = 3.0 m. Check: a 13 m deep end is far deeper than any swimming pool.",
    "key_terms": [
     "atmospheric pressure",
     "pressure difference",
@@ -10138,7 +10148,8 @@
    "carried": [
     1,
     3,
-    4
+    4,
+    5
    ],
    "not_with": [
     "S40-24"
@@ -10334,37 +10345,37 @@
    "stem": "Spot the error. A sensor in water measures a pressure difference of 25 000 Pa from the surface. Density of water = 1000 kg/m³. g = 10 N/kg. A student calculates how deep the sensor is.",
    "lines": [
     "p = h × ρ × g",
-    "h = (ρ × g) ÷ p",
-    "= (1000 × 10) ÷ 25 000",
-    "= 0.40 m"
+    "25 000 = h × 1000 × 10",
+    "h = (1000 × 10) ÷ 25 000",
+    "h = 0.40 m"
    ],
-   "wrong": 1,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "h = p ÷ (ρ × g)",
+      "t": "h = 25 000 ÷ (1000 × 10)",
       "ok": true,
       "why": ""
      },
      {
-      "t": "h = p × ρ × g",
+      "t": "h = 25 000 × 1000 × 10",
       "ok": false,
-      "why": "To get h on its own, divide both sides by ρ × g: h = p ÷ (ρ × g)."
+      "why": "To get h on its own, divide both sides by 1000 × 10, don't multiply."
      },
      {
-      "t": "h = (p × g) ÷ ρ",
+      "t": "h = (25 000 × 10) ÷ 1000",
       "ok": false,
-      "why": "Both ρ and g multiply h, so divide p by both: h = p ÷ (ρ × g)."
+      "why": "Both 1000 and 10 multiply h, so divide 25 000 by both of them."
      },
      {
-      "t": "h = (p × ρ) ÷ g",
+      "t": "h = (25 000 × 1000) ÷ 10",
       "ok": false,
-      "why": "Both ρ and g multiply h, so divide p by both: h = p ÷ (ρ × g)."
+      "why": "h is multiplied by 1000 as well as by 10, so divide 25 000 by 1000 × 10."
      }
     ]
    },
-   "feedback": "p = h × ρ × g, so h = p ÷ (ρ × g) = 25 000 ÷ 10 000 = 2.5 m. Check a rearrangement by putting the numbers back in.",
+   "feedback": "Lines 1 and 2 are right. Divide both sides of 25 000 = h × 1000 × 10 by 1000 × 10: h = 25 000 ÷ 10 000 = 2.5 m. Check a rearrangement by putting the numbers back in.",
    "key_terms": [
     "pressure difference",
     "depth"
@@ -10373,7 +10384,6 @@
     "practice"
    ],
    "carried": [
-    2,
     3
    ],
    "source": "original"
@@ -12663,7 +12673,7 @@
      {
       "t": "Force on large side = 150 000 ÷ 0.060",
       "ok": false,
-      "why": "Rearrange p = F ÷ A: F = p × A, so multiply the pressure by the area."
+      "why": "p = F ÷ A gives 150 000 = F ÷ 0.060, so multiply the pressure by the area."
      },
      {
       "t": "Force on large side = 3000 × 0.060",
@@ -17490,7 +17500,7 @@
      "answer": 8.28e-21
     }
    ],
-   "feedback": "The average kinetic energy is proportional to the kelvin temperature: new energy = old energy × T₂ ÷ T₁.",
+   "feedback": "The average kinetic energy is proportional to the kelvin temperature: put the numbers into E₂ ÷ E₁ = T₂ ÷ T₁, then multiply both sides by E₁ to find the new energy.",
    "key_terms": [
     "kinetic energy",
     "kelvin",
@@ -17592,7 +17602,7 @@
      "answer": 3e-21
     }
    ],
-   "feedback": "Change both temperatures to kelvin (+ 273) first. Then new energy = old energy × T₂ ÷ T₁. Using the Celsius values gives the wrong answer.",
+   "feedback": "Change both temperatures to kelvin (+ 273) first. Then put the numbers into E₂ ÷ E₁ = T₂ ÷ T₁ and multiply both sides by E₁ to find the new energy. Using the Celsius values gives the wrong answer.",
    "key_terms": [
     "kinetic energy",
     "kelvin",
@@ -17694,7 +17704,7 @@
      "answer": 127
     }
    ],
-   "feedback": "Change the starting temperature to kelvin (+ 273). The kelvin temperature changes by the same factor as the energy: T₂ = T₁ × E₂ ÷ E₁. Then subtract 273 to give the answer in °C.",
+   "feedback": "Change the starting temperature to kelvin (+ 273). The kelvin temperature changes by the same factor as the energy: put the numbers into E₂ ÷ E₁ = T₂ ÷ T₁ and multiply both sides by T₁ to find T₂. Then subtract 273 to give the answer in °C.",
    "key_terms": [
     "kinetic energy",
     "kelvin",
@@ -19553,7 +19563,7 @@
      "answer": 100
     }
    ],
-   "feedback": "Use p₁ ÷ T₁ = p₂ ÷ T₂, rearranged to p₂ = p₁ × T₂ ÷ T₁. A hotter gas has a higher pressure, a cooler one a lower pressure.",
+   "feedback": "Put the numbers into p₁ ÷ T₁ = p₂ ÷ T₂, then multiply both sides by T₂ to find p₂. A hotter gas has a higher pressure, a cooler one a lower pressure.",
    "key_terms": [
     "pressure",
     "kelvin"
@@ -19654,7 +19664,7 @@
      "answer": 150
     }
    ],
-   "feedback": "Change both temperatures to kelvin first (°C + 273), then p₂ = p₁ × T₂ ÷ T₁. Not converting to kelvin is the most common way marks are lost on this calculation.",
+   "feedback": "Change both temperatures to kelvin first (°C + 273). Then put the numbers into p₁ ÷ T₁ = p₂ ÷ T₂ and multiply both sides by T₂ to find p₂. Not converting to kelvin is the most common way marks are lost on this calculation.",
    "key_terms": [
     "pressure",
     "kelvin"
@@ -19755,7 +19765,7 @@
      "answer": 7
     }
    ],
-   "feedback": "Change the starting temperature to kelvin (°C + 273). Rearrange p₁ ÷ T₁ = p₂ ÷ T₂ to T₂ = T₁ × p₂ ÷ p₁, then subtract 273 to give the answer in °C.",
+   "feedback": "Change the starting temperature to kelvin (°C + 273). Put the numbers into p₁ ÷ T₁ = p₂ ÷ T₂ and rearrange to find T₂, then subtract 273 to give the answer in °C.",
    "key_terms": [
     "pressure",
     "kelvin"
@@ -20097,43 +20107,42 @@
     "T₁ = 17 + 273",
     "= 290 K",
     "p₁ ÷ T₁ = p₂ ÷ T₂",
-    "T₂ = p₁ × T₁ ÷ p₂",
-    "= 100 × 290 ÷ 150",
-    "= 193 K"
+    "100 ÷ 290 = 150 ÷ T₂",
+    "T₂ = 100 × 290 ÷ 150",
+    "T₂ = 193 K"
    ],
-   "wrong": 3,
+   "wrong": 4,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "T₂ = p₂ × T₁ ÷ p₁",
+      "t": "T₂ = 150 × 290 ÷ 100",
       "ok": true,
       "why": ""
      },
      {
-      "t": "T₂ = p₁ × p₂ ÷ T₁",
+      "t": "T₂ = 100 × 150 ÷ 290",
       "ok": false,
-      "why": "Check by substituting: 100 × 150 ÷ 290 is not a temperature. Rearranged, T₂ = p₂ × T₁ ÷ p₁."
+      "why": "Check the units: kPa × kPa ÷ K is not a temperature. From 100 ÷ 290 = 150 ÷ T₂, T₂ = 150 × 290 ÷ 100."
      },
      {
-      "t": "T₂ = T₁ ÷ (p₁ × p₂)",
+      "t": "T₂ = 290 ÷ (100 × 150)",
       "ok": false,
-      "why": "Rearranging p₁ ÷ T₁ = p₂ ÷ T₂ gives T₂ = p₂ × T₁ ÷ p₁."
+      "why": "Multiply both sides of 100 ÷ 290 = 150 ÷ T₂ by T₂ and by 290, then divide by 100."
      },
      {
-      "t": "T₂ = p₂ ÷ (p₁ × T₁)",
+      "t": "T₂ = 150 ÷ (100 × 290)",
       "ok": false,
-      "why": "Rearranging p₁ ÷ T₁ = p₂ ÷ T₂ gives T₂ = p₂ × T₁ ÷ p₁."
+      "why": "That divides 150 by both numbers. The 290 K starts underneath, so it ends up multiplying."
      }
     ]
    },
-   "feedback": "p₁ ÷ T₁ = p₂ ÷ T₂ rearranges to T₂ = p₂ × T₁ ÷ p₁ = 150 × 290 ÷ 100 = 435 K. A higher pressure needs a higher temperature, so 193 K should have looked wrong.",
+   "feedback": "Lines 1 to 4 are right. Rearranging 100 ÷ 290 = 150 ÷ T₂ gives T₂ = 150 × 290 ÷ 100 = 435 K. A higher pressure needs a higher temperature, so 193 K should have looked wrong.",
    "key_terms": [
     "pressure",
     "kelvin"
    ],
    "carried": [
-    4,
     5
    ],
    "not_with": [
@@ -20245,37 +20254,38 @@
    "level": 2,
    "stem": "Spot the error. A sealed, rigid can holds gas at 150 kPa and 27 °C. A student calculates the pressure when the gas is heated to 87 °C.",
    "lines": [
-    "p₂ = p₁ × T₂ ÷ T₁",
-    "= 150 × 87 ÷ 27",
-    "= 483 kPa"
+    "p₁ ÷ T₁ = p₂ ÷ T₂",
+    "150 ÷ 27 = p₂ ÷ 87",
+    "p₂ = 150 × 87 ÷ 27",
+    "p₂ = 483 kPa"
    ],
    "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 150 × 360 ÷ 300",
+      "t": "150 ÷ 300 = p₂ ÷ 360",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 150 × 300 ÷ 360",
+      "t": "150 ÷ 360 = p₂ ÷ 300",
       "ok": false,
-      "why": "The temperatures are now in kelvin, but T₂ goes on top: p₂ = p₁ × T₂ ÷ T₁."
+      "why": "The temperatures are now in kelvin, but the starting pressure, 150 kPa, goes with the starting temperature, 300 K."
      },
      {
-      "t": "= 150 × 360 ÷ 27",
+      "t": "150 ÷ 27 = p₂ ÷ 360",
       "ok": false,
       "why": "Both temperatures must be in kelvin: 27 °C is 300 K."
      },
      {
-      "t": "= 150 × 27 ÷ 360",
+      "t": "150 ÷ 360 = p₂ ÷ 27",
       "ok": false,
-      "why": "Both temperatures must be in kelvin (27 °C is 300 K), and T₂ goes on top: p₂ = p₁ × T₂ ÷ T₁."
+      "why": "Both temperatures must be in kelvin (27 °C is 300 K), and 150 kPa goes with the starting temperature."
      }
     ]
    },
-   "feedback": "Change both temperatures to kelvin: 300 K and 360 K. p₂ = 150 × 360 ÷ 300 = 180 kPa. Using °C is the most common way marks are lost on this calculation.",
+   "feedback": "Change both temperatures to kelvin: 300 K and 360 K. So 150 ÷ 300 = p₂ ÷ 360 and p₂ = 150 × 360 ÷ 300 = 180 kPa. Using °C is the most common way marks are lost on this calculation.",
    "key_terms": [
     "pressure",
     "kelvin"
@@ -20284,7 +20294,8 @@
     "practice"
    ],
    "carried": [
-    2
+    2,
+    3
    ],
    "source": "original"
   },
@@ -20354,7 +20365,7 @@
      "answer": 100
     }
    ],
-   "feedback": "Use p₁V₁ = p₂V₂, rearranged to p₂ = p₁V₁ ÷ V₂. A smaller volume gives a larger pressure.",
+   "feedback": "Put the numbers into p₁V₁ = p₂V₂, then divide both sides by V₂ to find p₂. A smaller volume gives a larger pressure.",
    "key_terms": [
     "pressure",
     "volume"
@@ -20442,7 +20453,7 @@
      "answer": 0.036
     }
    ],
-   "feedback": "Rearrange p₁V₁ = p₂V₂ to V₂ = p₁V₁ ÷ p₂. A larger pressure gives a smaller volume; check your answer does that.",
+   "feedback": "Put the numbers into p₁V₁ = p₂V₂, then divide both sides by p₂ to find V₂. A larger pressure gives a smaller volume; check your answer does that.",
    "key_terms": [
     "pressure",
     "volume"
@@ -20530,7 +20541,7 @@
      "answer": 0.00025
     }
    ],
-   "feedback": "Put both pressures in the same unit first (1 kPa = 1000 Pa), then V₂ = p₁V₁ ÷ p₂. Mixing Pa and kPa gives an answer 1000 times too big.",
+   "feedback": "Put both pressures in the same unit first (1 kPa = 1000 Pa). Then put the numbers into p₁V₁ = p₂V₂ and divide both sides by p₂ to find V₂. Mixing Pa and kPa gives an answer 1000 times too big.",
    "key_terms": [
     "pressure",
     "volume"
@@ -20606,7 +20617,7 @@
      "answer": 80
     }
    ],
-   "feedback": "The tube is the same width all along, so the volume of air is proportional to the length of the column. So p₁ × L₁ = p₂ × L₂, and p₂ = p₁ × L₁ ÷ L₂.",
+   "feedback": "The tube is the same width all along, so the volume of air is proportional to the length of the column. So p₁ × L₁ = p₂ × L₂: put the numbers in, then divide both sides by the new length to find p₂.",
    "key_terms": [
     "pressure",
     "volume"
@@ -20685,7 +20696,7 @@
      "answer": 2.5
     }
    ],
-   "feedback": "First find the total pressure on the bubble at the depth: 100 kPa + h × ρ × g. At the surface the pressure is 100 kPa. Then V₂ = p₁V₁ ÷ p₂.",
+   "feedback": "First find the total pressure on the bubble at the depth: 100 kPa + h × ρ × g. At the surface the pressure is 100 kPa. Then put the numbers into p₁V₁ = p₂V₂ and divide both sides by 100 kPa to find V₂.",
    "key_terms": [
     "pressure",
     "volume",
@@ -20748,7 +20759,7 @@
      "answer": 200
     }
    ],
-   "feedback": "Read any pair of values from the graph, for example 200 kPa at 30 cm³. p × V is the same for every point (6000 here). Then V₂ = p₁V₁ ÷ p₂.",
+   "feedback": "Read any pair of values from the graph, for example 200 kPa at 30 cm³. p × V is the same for every point (6000 here). Then put the numbers into p₁V₁ = p₂V₂ and divide both sides by the new pressure to find V₂.",
    "key_terms": [
     "pressure",
     "volume"
@@ -21094,43 +21105,44 @@
    "stem": "Spot the error. Gas in a cylinder has a volume of 300 cm³ at a pressure of 2.0 × 10⁵ Pa. A student calculates its volume when the pressure is changed to 150 kPa at constant temperature.",
    "lines": [
     "p₁V₁ = p₂V₂",
-    "V₂ = p₁V₁ ÷ p₂",
-    "= 200 000 × 300 ÷ 150",
-    "= 400 000 cm³"
+    "200 000 × 300 = 150 × V₂",
+    "V₂ = 200 000 × 300 ÷ 150",
+    "V₂ = 400 000 cm³"
    ],
-   "wrong": 2,
+   "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 200 000 × 300 ÷ 150 000",
+      "t": "200 000 × 300 = 150 000 × V₂",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 150 000 × 300 ÷ 200 000",
+      "t": "150 000 × 300 = 200 000 × V₂",
       "ok": false,
-      "why": "The units now match, but V₂ = p₁V₁ ÷ p₂, so 200 000 goes on top."
+      "why": "The units now match, but 200 000 Pa is the starting pressure, so it goes with the starting volume, 300 cm³."
      },
      {
-      "t": "= 200 × 300 ÷ 150 000",
+      "t": "200 × 300 = 150 000 × V₂",
       "ok": false,
       "why": "Both pressures must be in the same unit: 200 kPa with 150 kPa, or 200 000 Pa with 150 000 Pa."
      },
      {
-      "t": "= 150 × 300 ÷ 200",
+      "t": "150 × 300 = 200 × V₂",
       "ok": false,
-      "why": "Both pressures are in kPa now, but V₂ = p₁V₁ ÷ p₂, so the starting pressure goes on top."
+      "why": "Both pressures are in kPa now, but the starting pressure, 200 kPa, goes with the starting volume."
      }
     ]
    },
-   "feedback": "Both pressures must be in the same unit: 150 kPa = 150 000 Pa. V₂ = 200 000 × 300 ÷ 150 000 = 400 cm³. A volume 1000 times bigger should have looked wrong.",
+   "feedback": "Both pressures must be in the same unit: 150 kPa = 150 000 Pa. So 200 000 × 300 = 150 000 × V₂ and V₂ = 200 000 × 300 ÷ 150 000 = 400 cm³. A volume 1000 times bigger should have looked wrong.",
    "key_terms": [
     "pressure",
     "volume",
     "unit conversion"
    ],
    "carried": [
+    2,
     3
    ],
    "not_with": [
@@ -21152,31 +21164,32 @@
    "lines": [
     "p₁ = 100 kPa",
     "= 100 000 Pa",
-    "p₂ = p₁V₁ ÷ V₂",
-    "= 100 000 × 6.0 × 10⁻⁵ ÷ (2.0 × 10⁻⁵)",
-    "= 3.0 × 10³ Pa"
+    "p₁V₁ = p₂V₂",
+    "100 000 × 6.0 × 10⁻⁵ = p₂ × 2.0 × 10⁻⁵",
+    "p₂ = 100 000 × 6.0 × 10⁻⁵ ÷ (2.0 × 10⁻⁵)",
+    "p₂ = 3.0 × 10³ Pa"
    ],
-   "wrong": 4,
+   "wrong": 5,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 3.0 × 10⁵ Pa",
+      "t": "p₂ = 3.0 × 10⁵ Pa",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 3.0 × 10⁻⁵ Pa",
+      "t": "p₂ = 3.0 × 10⁻⁵ Pa",
       "ok": false,
       "why": "Check the size: squeezing the air to a third of its volume should triple 100 000 Pa, giving 300 000 Pa."
      },
      {
-      "t": "= 3.3 × 10⁴ Pa",
+      "t": "p₂ = 3.3 × 10⁴ Pa",
       "ok": false,
       "why": "That divides by 3. Squeezing the air makes the pressure go up: 3.0 × 10⁵ Pa."
      },
      {
-      "t": "= 3.0 × 10² Pa",
+      "t": "p₂ = 3.0 × 10² Pa",
       "ok": false,
       "why": "That is the answer in kPa labelled as Pa. In pascals it is 3.0 × 10⁵ Pa."
      }
@@ -21201,9 +21214,9 @@
    "stem": "Spot the error. A gas has a volume of 40 cm³ at 100 kPa. A student calculates its volume when the pressure is increased to 250 kPa at constant temperature.",
    "lines": [
     "p₁ ÷ V₁ = p₂ ÷ V₂",
-    "V₂ = p₂ × V₁ ÷ p₁",
-    "= 250 × 40 ÷ 100",
-    "= 100 cm³"
+    "100 ÷ 40 = 250 ÷ V₂",
+    "V₂ = 250 × 40 ÷ 100",
+    "V₂ = 100 cm³"
    ],
    "wrong": 0,
    "fix": {
@@ -21231,7 +21244,7 @@
      }
     ]
    },
-   "feedback": "At constant temperature p × V stays the same: V₂ = 100 × 40 ÷ 250 = 16 cm³. Raising the pressure must make the volume smaller, so 100 cm³ should have looked wrong.",
+   "feedback": "At constant temperature p × V stays the same: 100 × 40 = 250 × V₂, so V₂ = 100 × 40 ÷ 250 = 16 cm³. Raising the pressure must make the volume smaller, so 100 cm³ should have looked wrong.",
    "key_terms": [
     "pressure",
     "volume"
@@ -24913,7 +24926,7 @@
      "answer": 50
     }
    ],
-   "feedback": "ΔQ = m × c × ΔT, so ΔT = ΔQ ÷ (m × c), with the energy in J.",
+   "feedback": "Put the numbers into ΔQ = m × c × ΔT, with the energy in J, then rearrange: divide the energy by m × c to find ΔT.",
    "key_terms": [
     "specific heat capacity",
     "temperature change",
@@ -25007,7 +25020,7 @@
      "answer": 40
     }
    ],
-   "feedback": "ΔT = ΔQ ÷ (m × c), with the energy in J: kJ × 1000.",
+   "feedback": "Change the energy to J first (kJ × 1000). Then put the numbers into ΔQ = m × c × ΔT and divide the energy by m × c to find ΔT.",
    "key_terms": [
     "specific heat capacity",
     "temperature change",
@@ -25101,7 +25114,7 @@
      "answer": 66
     }
    ],
-   "feedback": "ΔT = ΔQ ÷ (m × c), with the energy in J (kJ × 1000). That is the rise: add it to the starting temperature to get the final temperature.",
+   "feedback": "Change the energy to J (kJ × 1000), put the numbers into ΔQ = m × c × ΔT, then divide the energy by m × c to find ΔT. That is the rise: add it to the starting temperature to get the final temperature.",
    "key_terms": [
     "specific heat capacity",
     "temperature change",
@@ -25208,7 +25221,7 @@
      "answer": 2100
     }
    ],
-   "feedback": "ΔQ = m × c × ΔT, so c = ΔQ ÷ (m × ΔT).",
+   "feedback": "Put the numbers into ΔQ = m × c × ΔT, then rearrange: divide the energy by m × ΔT to find c.",
    "key_terms": [
     "specific heat capacity",
     "rearranging"
@@ -25313,7 +25326,7 @@
      "answer": 1300
     }
    ],
-   "feedback": "c = ΔQ ÷ (m × ΔT), with energy in J (kJ × 1000) and mass in kg (g ÷ 1000).",
+   "feedback": "Change the energy to J (kJ × 1000) and the mass to kg (g ÷ 1000) first. Then put the numbers into ΔQ = m × c × ΔT and divide the energy by m × ΔT to find c.",
    "key_terms": [
     "specific heat capacity",
     "rearranging"
@@ -25418,7 +25431,7 @@
      "answer": 840
     }
    ],
-   "feedback": "Energy supplied = power × time, with the time in seconds (minutes × 60). Temperature rise = final − start. Then c = ΔQ ÷ (m × ΔT).",
+   "feedback": "Energy supplied: P = W ÷ t with the time in seconds (minutes × 60), so multiply the power by the time. Temperature rise = final − start. Then put the numbers into ΔQ = m × c × ΔT and divide the energy by m × ΔT to find c.",
    "key_terms": [
     "specific heat capacity",
     "rearranging"
@@ -25494,7 +25507,7 @@
      "answer": 1.5
     }
    ],
-   "feedback": "ΔQ = m × c × ΔT, so m = ΔQ ÷ (c × ΔT).",
+   "feedback": "Put the numbers into ΔQ = m × c × ΔT, then rearrange: divide the energy by c × ΔT to find m.",
    "key_terms": [
     "specific heat capacity",
     "mass",
@@ -25630,7 +25643,7 @@
      "why": "{wd}"
     }
    ],
-   "feedback": "ΔT = ΔQ ÷ (m × c). With the same energy and mass, the lower the specific heat capacity, the larger the temperature rise.",
+   "feedback": "ΔQ = m × c × ΔT. With the same energy and mass, the lower the specific heat capacity, the larger the temperature rise.",
    "key_terms": [
     "specific heat capacity",
     "temperature change"
@@ -25772,43 +25785,45 @@
    "level": 2,
    "stem": "Spot the error. A kettle gives 189 kJ of energy to 1.5 kg of water. Specific heat capacity of water = 4200 J/kg °C. A student calculates the temperature rise.",
    "lines": [
-    "ΔT = ΔQ ÷ (m × c)",
-    "= 189 ÷ (1.5 × 4200)",
-    "= 0.03 °C"
+    "ΔQ = m × c × ΔT",
+    "189 = 1.5 × 4200 × ΔT",
+    "ΔT = 189 ÷ (1.5 × 4200)",
+    "ΔT = 0.03 °C"
    ],
    "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 189 000 ÷ (1.5 × 4200)",
+      "t": "189 000 = 1.5 × 4200 × ΔT",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 189 000 ÷ (1500 × 4200)",
+      "t": "189 000 = 1500 × 4200 × ΔT",
       "ok": false,
       "why": "The kJ is now in J, but 1.5 kg is already in kg: don't change it to grams."
      },
      {
-      "t": "= 18 900 ÷ (1.5 × 4200)",
+      "t": "18 900 = 1.5 × 4200 × ΔT",
       "ok": false,
       "why": "1 kJ = 1000 J, so 189 kJ = 189 000 J, not 18 900 J."
      },
      {
-      "t": "= 18 900 ÷ (1500 × 4200)",
+      "t": "18 900 = 1500 × 4200 × ΔT",
       "ok": false,
       "why": "Two slips: 189 kJ = 189 000 J, and 1.5 kg is already in kg."
      }
     ]
    },
-   "feedback": "Energy must be in J: 189 kJ = 189 000 J. ΔT = 189 000 ÷ (1.5 × 4200) = 30 °C. A rise of 0.03 °C from a kettle should look wrong. Not converting kJ to J is a common exam slip.",
+   "feedback": "Energy must be in J: 189 kJ = 189 000 J. So 189 000 = 1.5 × 4200 × ΔT and ΔT = 189 000 ÷ (1.5 × 4200) = 30 °C. A rise of 0.03 °C from a kettle should look wrong. Not converting kJ to J is a common exam slip.",
    "key_terms": [
     "specific heat capacity",
     "unit conversion"
    ],
    "carried": [
-    2
+    2,
+    3
    ],
    "not_with": [
     "S77-06"
@@ -26043,7 +26058,7 @@
      "answer": 2000
     }
    ],
-   "feedback": "c = ΔQ ÷ (m × ΔT). The unit follows from the calculation: J ÷ (kg × °C) = J/kg °C.",
+   "feedback": "Put the numbers into ΔQ = m × c × ΔT, then rearrange: divide the energy by m × ΔT to find c. The unit follows from the calculation: J ÷ (kg × °C) = J/kg °C.",
    "key_terms": [
     "specific heat capacity",
     "J/kg °C"
@@ -26118,13 +26133,15 @@
    "level": 2,
    "stem": "Spot the error. A 2.0 kg aluminium block is given 54 kJ of energy. Specific heat capacity of aluminium = 900 J/kg °C. Its starting temperature is 20 °C. A student calculates its final temperature.",
    "lines": [
-    "ΔT = ΔQ ÷ (m × c)",
-    "= 54 000 ÷ (2.0 × 900)",
-    "= 30 °C",
+    "ΔQ = 54 000 J",
+    "ΔQ = m × c × ΔT",
+    "54 000 = 2.0 × 900 × ΔT",
+    "ΔT = 54 000 ÷ (2.0 × 900)",
+    "ΔT = 30 °C",
     "Final temperature = 30 − 20",
     "= 10 °C"
    ],
-   "wrong": 3,
+   "wrong": 5,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -26159,7 +26176,7 @@
     "practice"
    ],
    "carried": [
-    4
+    6
    ],
    "source": "original",
    "route": "4PH1"
@@ -26308,7 +26325,7 @@
      "why": "Resistance isn't in ΔQ = m × c × ΔT. You need the energy supplied: read a joulemeter, or use power × time."
     }
    ],
-   "feedback": "c = ΔQ ÷ (m × ΔT): measure the mass (balance), the energy supplied (joulemeter, or power × time) and the start and end temperatures (thermometer).",
+   "feedback": "To find c from ΔQ = m × c × ΔT, measure the mass (balance), the energy supplied (joulemeter, or power × time) and the start and end temperatures (thermometer).",
    "key_terms": [
     "specific heat capacity",
     "practical"
@@ -26380,7 +26397,7 @@
      }
     ]
    },
-   "feedback": "c = ΔQ ÷ (m × ΔT). Energy lost to the surroundings is counted in ΔQ but doesn't warm the block, so ΔT is smaller than it would be with no losses and the calculated c is too big. Insulating the block reduces this.",
+   "feedback": "In ΔQ = m × c × ΔT, energy lost to the surroundings is counted in ΔQ but doesn't warm the block, so ΔT is smaller than it would be with no losses and the calculated c is too big. Insulating the block reduces this.",
    "key_terms": [
     "specific heat capacity",
     "practical",
@@ -26607,7 +26624,7 @@
      "tmax": 47.4
     }
    ],
-   "feedback": "Energy supplied = power × time = {P} × {t} J. Temperature rise from the graph = {T2} − {T1} °C. c = ΔQ ÷ (m × ΔT).",
+   "feedback": "Energy supplied: {P} W for {t} s gives {P} × {t} J. Temperature rise from the graph = {T2} − {T1} °C. Put these and the mass into ΔQ = m × c × ΔT, then divide the energy by m × ΔT to find c.",
    "key_terms": [
     "specific heat capacity",
     "practical",
@@ -26668,9 +26685,10 @@
     "ΔT = 50 − 20",
     "= 30 °C",
     "ΔQ = 40 J",
-    "c = ΔQ ÷ (m × ΔT)",
-    "= 40 ÷ (1.0 × 30)",
-    "= 1.3 J/kg °C"
+    "ΔQ = m × c × ΔT",
+    "40 = 1.0 × c × 30",
+    "c = 40 ÷ (1.0 × 30)",
+    "c = 1.3 J/kg °C"
    ],
    "wrong": 2,
    "fix": {
@@ -26684,21 +26702,21 @@
      {
       "t": "ΔQ = 40 × 5",
       "ok": false,
-      "why": "Energy = power × time, but the time must be in seconds: 5 minutes = 300 s."
+      "why": "Multiplying the power by the time is right, but the time must be in seconds: 5 minutes = 300 s."
      },
      {
       "t": "ΔQ = 40 ÷ 300",
       "ok": false,
-      "why": "Energy = power × time, not power ÷ time."
+      "why": "P = W ÷ t gives 40 = W ÷ 300, so multiply the power by the time, don't divide."
      },
      {
       "t": "ΔQ = 40 ÷ 5",
       "ok": false,
-      "why": "Two slips: energy = power × time (not ÷), and the time must be in seconds, 300 s."
+      "why": "Two slips: from P = W ÷ t, multiply the power by the time (not ÷), and the time must be in seconds, 300 s."
      }
     ]
    },
-   "feedback": "A 40 W heater supplies 40 J every second. In 5 minutes (300 s) it supplies 40 × 300 = 12 000 J. c = 12 000 ÷ (1.0 × 30) = 400 J/kg °C. Using the power without the time is a common exam slip.",
+   "feedback": "A 40 W heater supplies 40 J every second. In 5 minutes (300 s) it supplies 40 × 300 = 12 000 J. Then 12 000 = 1.0 × c × 30, so c = 12 000 ÷ (1.0 × 30) = 400 J/kg °C. Using the power without the time is a common exam slip.",
    "key_terms": [
     "specific heat capacity",
     "practical",
@@ -26706,7 +26724,8 @@
    ],
    "carried": [
     4,
-    5
+    5,
+    6
    ],
    "not_with": [
     "S77-17",

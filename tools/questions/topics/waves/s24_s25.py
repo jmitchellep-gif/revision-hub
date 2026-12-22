@@ -144,7 +144,7 @@ multi("S24-11", "P3.8", 2, "A {src} moves steadily away from Leo. Compared with 
        o("The wave speed", why="The wave speed is set by the air. It doesn't change when the source moves."),
        o("The pitch", why="Pitch goes with frequency, and the frequency is lower, so the pitch is lower."),
        o("The number of waves arriving each second", why="That is the frequency, and it is lower: the waves are stretched further apart.")],
-      "Moving away stretches the waves: longer wavelength. The wave speed is unchanged, so the frequency is lower, and the time period (T = 1/f) is longer.",
+      "Moving away stretches the waves: longer wavelength. The wave speed is unchanged, so the frequency is lower, and the time period is longer (f = 1 ÷ T).",
       ["Doppler effect", "wavelength", "time period"],
       not_with=["S24-02"],
       variants=[{"src": "buzzer"}, {"src": "car sounding its horn"}, {"src": "siren"}])
@@ -414,7 +414,7 @@ for a, f1, l1, b, f2 in [("visible light", (6.0, 14), (5.0, -7), "radio waves", 
               "answer": float("%.6g" % (F1 * L1 / F2))})
 numeric("S25-02", "P3.10", 2, "In a vacuum, the wavelength of {a} of frequency {fs1} Hz is {ls1} m. What is the wavelength in a vacuum of {b} of frequency {fs2} Hz?", "m",
         v,
-        "All electromagnetic waves travel at the same speed in a vacuum. Find it from the first wave: v = f × λ = 3.0 × 10⁸ m/s. Then for the second wave λ = v ÷ f.",
+        "All electromagnetic waves travel at the same speed in a vacuum. Find it from the first wave: v = f × λ = 3.0 × 10⁸ m/s. Then for the second wave, substitute v and f into v = f × λ and divide v by f.",
         ["electromagnetic spectrum", "speed", "wavelength"], wrong_from=["L1", "L1*F2/F1", "F2/(F1*L1)", "F1*L1*F2"],
         not_with=["S25-01", "S25-03", "S25-04", "S25-05", "S25-10", "S25-14"])
 
@@ -719,10 +719,10 @@ spot("S25-35", "P3.11", 2, "A student compares gamma rays and x-rays.",
       "Wave speed = frequency × wavelength.",
       "So gamma rays have a longer wavelength and a shorter time period than x-rays."], 3,
      [o("So gamma rays have a shorter wavelength and a shorter time period than x-rays.", True),
-      o("So gamma rays have a shorter wavelength and a longer time period than x-rays.", why="The wavelength part is right, but time period = 1 ÷ frequency, so a higher frequency gives a shorter time period."),
-      o("So gamma rays have a longer wavelength and a longer time period than x-rays.", why="At the same speed, a higher frequency means a shorter wavelength (v = f × λ) and a shorter time period (T = 1 ÷ f)."),
+      o("So gamma rays have a shorter wavelength and a longer time period than x-rays.", why="The wavelength part is right, but frequency = 1 ÷ time period, so a higher frequency gives a shorter time period."),
+      o("So gamma rays have a longer wavelength and a longer time period than x-rays.", why="At the same speed, a higher frequency means a shorter wavelength (v = f × λ) and a shorter time period (f = 1 ÷ T)."),
       o("So gamma rays have the same wavelength and a shorter time period than x-rays.", why="The time period part is right, but the same speed with a higher frequency needs a shorter wavelength, by v = f × λ.")],
-     "At the same speed, a higher frequency means a shorter wavelength (v = f × λ), and a shorter time period (T = 1 ÷ f). Gamma rays have a higher frequency, a shorter wavelength and a shorter time period than x-rays.",
+     "At the same speed, a higher frequency means a shorter wavelength (v = f × λ), and a shorter time period (f = 1 ÷ T). Gamma rays have a higher frequency, a shorter wavelength and a shorter time period than x-rays.",
      ["electromagnetic spectrum", "wavelength", "frequency"], not_with=["S25-28", "S25-31"])
 
 mcq("S25-36", "P3.11", 1, "Which colour of visible light lies between {a} and {b} in the spectrum?",

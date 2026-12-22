@@ -193,5 +193,8 @@ for (const f of files) {
 (function(){ const it = {kind: "numeric", unit: {ask: true, accept: ["mW", "Hz", "J", "kg"]}, variants: [{answer: 5}]};
   const ok = u => M.markNumeric(it, 0, {value: "5", unit: u}).ok;
   ok("mW") && !ok("MW") && !ok("Mw") && ok("hz") && ok("j") && ok("Kg") && ok("KG") ? pass++ : bad("unit capitals", ""); })();
+// calculation order (John, 22 Dec): formula, substitute, rearrange, answer; never a rearranged symbolic formula
+(function(){ const r = require("child_process").spawnSync("python3", [require("path").join(__dirname, "check-calc-order.py")], {encoding: "utf8"});
+  r.status === 0 ? pass++ : bad("calculation order", (r.stdout || r.stderr).split("\n").slice(0, 5).join("; ")); })();
 console.log(`${pass} checks passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

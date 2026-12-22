@@ -643,7 +643,7 @@ cols("S79-06a", "P6.17", 2,
      "From the primary side to the secondary side, what happens to each quantity? Choose one answer in each column.",
      [("Voltage",
        [o(_UPD[0], True),
-        o(_UPD[1], why="The secondary coil has more turns than the primary, so the voltage goes up: Vs = Vp × 800 ÷ 200."),
+        o(_UPD[1], why="The secondary coil has more turns than the primary, so the voltage goes up by the turns ratio, 800 ÷ 200 = 4."),
         o(_UPD[2], why="The voltage stays the same only when both coils have the same number of turns.")]),
       ("Current",
        [o(_UPD[1], True),
@@ -656,7 +656,7 @@ cols("S79-06b", "P6.17", 2,
      "From the primary side to the secondary side, what happens to each quantity? Choose one answer in each column.",
      [("Voltage",
        [o(_UPD[1], True),
-        o(_UPD[0], why="The secondary coil has fewer turns than the primary, so the voltage goes down: Vs = Vp × 300 ÷ 1500."),
+        o(_UPD[0], why="The secondary coil has fewer turns than the primary, so the voltage goes down by the turns ratio, 1500 ÷ 300 = 5."),
         o(_UPD[2], why="The voltage stays the same only when both coils have the same number of turns.")]),
       ("Current",
        [o(_UPD[0], True),
@@ -668,10 +668,10 @@ cols("S79-06b", "P6.17", 2,
 mcq("S79-07", "P6.17", 2,
     "The input voltage to a transformer stays the same. How could the primary coil be changed to give a larger output voltage?",
     [o("Use fewer turns on the primary coil.", True),
-     o("Space the same turns closer together.", why="Moving the same turns closer together doesn't change the number of turns, so the output voltage is the same: Vs = Vp × Ns ÷ Np."),
+     o("Space the same turns closer together.", why="Moving the same turns closer together doesn't change the number of turns, so the output voltage is the same: Vp ÷ Vs = Np ÷ Ns."),
      o("Wind it from thicker copper wire.", why="Thicker wire doesn't change the number of turns. For a 100% efficient transformer the output voltage depends only on the input voltage and the numbers of turns."),
-     o("Pass a larger current through it.", why="That changes the circuit, not the coil, and with the same input voltage the output voltage is still set by the turns: Vs = Vp × Ns ÷ Np.")],
-    "Vs = Vp × Ns ÷ Np. With the same input voltage, fewer turns on the primary coil (or more on the secondary) gives a larger output voltage.",
+     o("Pass a larger current through it.", why="That changes the circuit, not the coil, and with the same input voltage the output voltage is still set by the turns: Vp ÷ Vs = Np ÷ Ns.")],
+    "Vp ÷ Vs = Np ÷ Ns. With the same input voltage, fewer turns on the primary coil (or more on the secondary) gives a larger output voltage.",
     ["primary coil", "turns", "output voltage"])
 
 mcq("S79-08", "P6.17", 2, "Why is the core of a transformer made of iron?",
@@ -897,13 +897,13 @@ for b, find, Vp, up, Np, Ns in [
     assert abs(ans - Vk * Nu / Nk) < 1e-9
     v.append({"_b": b, "txt": txt, "Vk": _r(Vk), "Vkg": _r(Vkg), "Nk": Nk, "Nu": Nu, "answer": _r(ans)})
 numeric("S79-20", "P6.19", 2, "{txt}", "V", v,
-        "Input voltage ÷ output voltage = primary turns ÷ secondary turns, so Vs = Vp × Ns ÷ Np and Vp = Vs × Np ÷ Ns. Voltages in V (kV × 1000).",
+        "Input voltage ÷ output voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns. Put in the three values you know, with voltages in V (kV × 1000), then rearrange to find the unknown voltage.",
         ["turns", "primary coil", "secondary coil", "rearranging"],
         wrong_from=["Vk*Nk/Nu", "Vkg*Nu/Nk", "Nu*Nk/Vk", "Vk*Nu*Nk", "Vk*Nu/Nk/1000", "Nk/Nu/Vk", "Vkg*Nk/Nu"])
 _split_by("S79-20", notes=("find the output voltage", "find the input voltage", "kV to convert"), levels=(1, 2, 3))
-_item("S79-20a").update(feedback="Input voltage ÷ output voltage = primary turns ÷ secondary turns. Rearranged: Vs = Vp × Ns ÷ Np.")
-_item("S79-20b").update(feedback="Input voltage ÷ output voltage = primary turns ÷ secondary turns. Rearranged for the input voltage: Vp = Vs × Np ÷ Ns.")
-_item("S79-20c").update(feedback="Change kV to V first (× 1000). Then Vs = Vp × Ns ÷ Np. Check the size: fewer secondary turns must give a smaller voltage.")
+_item("S79-20a").update(feedback="Input voltage ÷ output voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns. Put in the three values you know, then rearrange to find Vs.")
+_item("S79-20b").update(feedback="Input voltage ÷ output voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns. Put in the three values you know, then rearrange to find Vp.")
+_item("S79-20c").update(feedback="Change kV to V first (× 1000). Then put the values into Vp ÷ Vs = Np ÷ Ns and rearrange to find Vs. Check the size: fewer secondary turns must give a smaller voltage.")
 
 # ---- S79-21 find a number of turns: Ns (easier), Np (medium), kV with V to convert (harder) ----
 v = []
@@ -927,20 +927,20 @@ for b, find, Vp, up, Vs, us, Nknown in [
     assert abs(ans - round(ans)) < 1e-9, (txt, ans)
     v.append({"_b": b, "txt": txt, "Nk": Nknown, "Vk": _r(Vk), "Vu": _r(Vu), "Vkg": _r(Vkg), "Vug": _r(Vug), "answer": _r(ans)})
 numeric("S79-21", "P6.19", 2, "{txt}", "turns", v,
-        "Input voltage ÷ output voltage = primary turns ÷ secondary turns, so Ns = Np × Vs ÷ Vp and Np = Ns × Vp ÷ Vs. Both voltages must be in the same unit (kV × 1000 = V).",
+        "Input voltage ÷ output voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns. Both voltages must be in the same unit (kV × 1000 = V). Put in the three values you know, then rearrange to find the unknown number of turns.",
         ["turns", "primary coil", "secondary coil", "rearranging"],
         wrong_from=["Nk*Vk/Vu", "Nk*Vug/Vkg", "Nk*Vkg/Vug", "Vk*Vu/Nk", "Nk*Vu*Vk", "Vu/Vk/Nk"])
 _split_by("S79-21", notes=("find the secondary turns", "find the primary turns", "kV and V to convert"), levels=(2, 2, 3))
-_item("S79-21a").update(level=1, feedback="Input voltage ÷ output voltage = primary turns ÷ secondary turns. Rearranged: Ns = Np × Vs ÷ Vp.")
-_item("S79-21b").update(feedback="Input voltage ÷ output voltage = primary turns ÷ secondary turns. Rearranged for the primary turns: Np = Ns × Vp ÷ Vs.")
-_item("S79-21c").update(feedback="Put both voltages in the same unit first (kV × 1000 = V). Then use Vp ÷ Vs = Np ÷ Ns, rearranged for the turns you need. Check: the coil with more turns has the higher voltage.")
+_item("S79-21a").update(level=1, feedback="Input voltage ÷ output voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns. Put in the three values you know, then rearrange to find Ns.")
+_item("S79-21b").update(feedback="Input voltage ÷ output voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns. Put in the three values you know, then rearrange to find Np.")
+_item("S79-21c").update(feedback="Put both voltages in the same unit first (kV × 1000 = V). Then put the values into Vp ÷ Vs = Np ÷ Ns and rearrange to find the turns you need. Check: the coil with more turns has the higher voltage.")
 
-mcq("S79-23", "P6.19", 2, "Which equation gives the number of turns on the secondary coil of a transformer, Ns?",
-    [o("Ns = Np × Vs ÷ Vp", True),
-     o("Ns = Np × Vp ÷ Vs", why="That is upside down: it gives more turns to the coil with the lower voltage. The coil with the higher voltage must have more turns."),
-     o("Ns = Vs ÷ (Np × Vp)", why="Np should multiply, not divide: more primary turns means more secondary turns for the same voltages. Only Vp goes on the bottom."),
-     o("Ns = Vp ÷ (Np × Vs)", why="Two slips: the voltages are upside down, and Np should multiply, not divide. Ns = Np × Vs ÷ Vp.")],
-    "Vp ÷ Vs = Np ÷ Ns. Rearranged: Ns = Np × Vs ÷ Vp. Check with numbers: 200 V down to 50 V needs a quarter of the turns.",
+mcq("S79-23", "P6.19", 2, "A transformer steps 200 V down to 50 V. Its primary coil has 800 turns. A student works out the number of turns on the secondary coil. She writes Vp ÷ Vs = Np ÷ Ns, then 200 ÷ 50 = 800 ÷ Ns. What should the next line be?",
+    [o("Ns = 800 × 50 ÷ 200", True),
+     o("Ns = 800 × 200 ÷ 50", why="That is upside down: it gives more turns to the coil with the lower voltage. The coil with the higher voltage must have more turns."),
+     o("Ns = 50 ÷ (800 × 200)", why="800 should multiply, not divide: more primary turns means more secondary turns for the same voltages. Only 200 goes on the bottom."),
+     o("Ns = 200 ÷ (800 × 50)", why="Two slips: the voltages are upside down, and 800 should multiply, not divide. Ns = 800 × 50 ÷ 200.")],
+    "Vp ÷ Vs = Np ÷ Ns, so 200 ÷ 50 = 800 ÷ Ns. Rearranged: Ns = 800 × 50 ÷ 200 = 200 turns. Check: 200 V down to 50 V needs a quarter of the turns.",
     ["turns", "rearranging"], not_with=["S79-36"])
 
 v = []
@@ -949,19 +949,19 @@ for Vp, ye in [(12, 60), (12, 40), (24, 60), (20, 50), (9, 30), (16, 40)]:
 numeric("S79-26", "P6.19", 3,
         "A student keeps the primary coil and the input voltage of {Vp} V the same. She changes the number of turns on the secondary coil and measures the output voltage. "
         "The graph shows her results. Use the graph to find the number of turns on the primary coil.", "turns", v,
-        "Read any point on the line, e.g. the end: 500 turns gives the output voltage shown. Then Np = Ns × Vp ÷ Vs, using the input voltage given.",
+        "Read any point on the line, e.g. the end: 500 turns gives the output voltage shown. Then put the values into Vp ÷ Vs = Np ÷ Ns, using the input voltage given, and rearrange to find Np.",
         ["turns", "primary coil", "graph"], wrong_from=["Vp*ye/500", "ye*500/Vp", "500/ye", "ye/Vp", "500"],
         graph=dict(kind="line", xlabel="number of turns on secondary coil", ylabel="output voltage in V", xmax=500, ymax=60, xstep=100, ystep=10,
                    lines=[dict(pts=[[0, 0], [500, "{ye}"]])]), tol=dict(abs=20))
 
 spot("S79-36", "P6.19", 2, "A transformer steps 400 V down to 20 V. Its primary coil has 1000 turns. A student calculates the number of turns on the secondary coil.",
-     ["Vp ÷ Vs = Np ÷ Ns", "Ns = Np × Vp ÷ Vs", "= 1000 × 400 ÷ 20", "= 20 000 turns"], 1,
-     [o("Ns = Np × Vs ÷ Vp", True),
-      o("Ns = Vs × Vp ÷ Np", why="That swaps Np and Vs. The turns must stay on top: Ns = Np × Vs ÷ Vp, so more primary turns means more secondary turns."),
-      o("Ns = Vs ÷ (Np × Vp)", why="Vs on top is right, but Np should multiply, not divide: Ns = Np × Vs ÷ Vp."),
-      o("Ns = Vp ÷ (Np × Vs)", why="Two slips: the voltages are still upside down, and Np should multiply, not divide. Ns = Np × Vs ÷ Vp.")],
-     "Ns = Np × Vs ÷ Vp = 1000 × 20 ÷ 400 = 50 turns. Check: a step-down transformer must have fewer turns on the secondary, so 20 000 can't be right. Turning the ratio upside down is a common exam mistake.",
-     ["turns", "rearranging", "step-down transformer"], carried=[2, 3], not_with=["S79-23"])
+     ["Vp ÷ Vs = Np ÷ Ns", "400 ÷ 20 = 1000 ÷ Ns", "Ns = 1000 × 400 ÷ 20", "Ns = 20 000 turns"], 2,
+     [o("Ns = 1000 × 20 ÷ 400", True),
+      o("Ns = 20 × 400 ÷ 1000", why="That swaps 1000 and 20. The primary turns must stay on top: Ns = 1000 × 20 ÷ 400, so more primary turns means more secondary turns."),
+      o("Ns = 20 ÷ (1000 × 400)", why="20 on top is right, but 1000 should multiply, not divide: Ns = 1000 × 20 ÷ 400."),
+      o("Ns = 400 ÷ (1000 × 20)", why="Two slips: the voltages are still upside down, and 1000 should multiply, not divide. Ns = 1000 × 20 ÷ 400.")],
+     "400 ÷ 20 = 1000 ÷ Ns, so Ns = 1000 × 20 ÷ 400 = 50 turns. Check: a step-down transformer must have fewer turns on the secondary, so 20 000 can't be right. Turning the ratio upside down is a common exam mistake.",
+     ["turns", "rearranging", "step-down transformer"], carried=[3], not_with=["S79-23"])
 
 # =====================================================================
 # P6.20 input power = output power, Vp × Ip = Vs × Is, for 100% efficiency
@@ -988,13 +988,13 @@ for b, find, Vp, up, Vs, us, I in [
         Vk, Vu, Vkg, Vug = Vs, Vp, gs, gp
     v.append({"_b": b, "txt": txt, "Vk": _r(Vk), "Vu": _r(Vu), "Vkg": _r(Vkg), "Vug": _r(Vug), "Ik": I, "answer": _r(Vk * I / Vu)})
 numeric("S79-30", "P6.20", 2, "{txt}", "A", v,
-        "Input power = output power: Vp × Ip = Vs × Is. So Is = Vp × Ip ÷ Vs and Ip = Vs × Is ÷ Vp, with voltages in V (kV × 1000).",
+        "Input power = output power: Vp × Ip = Vs × Is. Put in the three values you know, with voltages in V (kV × 1000), then divide both sides by the voltage next to the unknown current.",
         ["input power", "output power", "current", "rearranging"],
         wrong_from=["Vu*Ik/Vk", "Vkg*Ik/Vug", "Vk*Vu/Ik", "Vk*Ik*Vu", "Ik", "Vk/Ik/Vu", "Vug*Ik/Vkg"])
 _split_by("S79-30", notes=("find the output current", "find the input current", "kV to convert"), levels=(1, 2, 3))
-_item("S79-30a").update(feedback="Input power = output power: Vp × Ip = Vs × Is. Rearranged: Is = Vp × Ip ÷ Vs.")
-_item("S79-30b").update(feedback="Input power = output power: Vp × Ip = Vs × Is. Rearranged for the input current: Ip = Vs × Is ÷ Vp.")
-_item("S79-30c").update(feedback="Change kV to V first (× 1000). Then Vp × Ip = Vs × Is, so Is = Vp × Ip ÷ Vs. Check: stepping the voltage down makes the current bigger.")
+_item("S79-30a").update(feedback="Input power = output power: Vp × Ip = Vs × Is. Put in the three values you know, then divide both sides by Vs to find Is.")
+_item("S79-30b").update(feedback="Input power = output power: Vp × Ip = Vs × Is. Put in the three values you know, then divide both sides by Vp to find Ip.")
+_item("S79-30c").update(feedback="Change kV to V first (× 1000). Then put the values into Vp × Ip = Vs × Is and divide both sides by Vs to find Is. Check: stepping the voltage down makes the current bigger.")
 
 v = []
 for Vp, Ip, Is in [(230, "0.20", "4.0"), (240, "0.15", "3.0"), (12, "4.0", "0.40"), (230, "0.50", "25"), (120, "2.5", "50"), (6, "10", "0.25")]:
@@ -1002,7 +1002,7 @@ for Vp, Ip, Is in [(230, "0.20", "4.0"), (240, "0.15", "3.0"), (12, "4.0", "0.40
     v.append({"Vp": Vp, "Ip": Ip, "Is": Is, "ip": ip, "is_": is_, "answer": _r(Vp * ip / is_)})
 numeric("S79-31", "P6.20", 2,
         "A 100% efficient transformer has an input voltage of {Vp} V and an input current of {Ip} A. The output current is {Is} A. Calculate the output voltage.", "V", v,
-        "Input power = output power: Vp × Ip = Vs × Is. Rearranged: Vs = Vp × Ip ÷ Is. The turns aren't given, so use the power equation.",
+        "Input power = output power: Vp × Ip = Vs × Is. Put in the three values you know, then divide both sides by Is to find Vs. The turns aren't given, so use the power equation.",
         ["input power", "output power", "rearranging"], wrong_from=["Vp*is_/ip", "ip*is_/Vp", "Vp*ip*is_", "Vp*ip", "Vp/ip/is_"])
 
 v = []
@@ -1014,7 +1014,7 @@ for Np, Ns, Vp, Ip in [(1000, 50, 230, "0.40"), (600, 30, 240, "0.25"), (200, 10
 numeric("S79-33", "P6.20", 3,
         "A 100% efficient transformer has {Np} turns on its primary coil and {Ns} turns on its secondary coil. The input voltage is {Vp} V and the input current is {Ip} A. "
         "Calculate the output current.", "A", v,
-        "Two steps. First Vs = Vp × Ns ÷ Np. Then input power = output power: Is = Vp × Ip ÷ Vs. (The current changes by the turns ratio the other way: Is = Ip × Np ÷ Ns.)",
+        "Two steps. First use Vp ÷ Vs = Np ÷ Ns to find the output voltage, Vs. Then input power = output power: put the values into Vp × Ip = Vs × Is and divide both sides by Vs to find Is. (The current changes by the turns ratio, the other way round from the voltage.)",
         ["turns", "input power", "output power", "current"],
         wrong_from=["ip*ns_/np_", "ip", "Vp*ip", "Vs*ip/Vp", "Vp*ip/(Vp*np_/ns_)", "Vp*ip*ns_/np_"])
 
@@ -1055,41 +1055,41 @@ twotier("S79-35", "P6.20", 3,
 
 spot("S79-37", "P6.20", 2, "A substation transformer has an input voltage of 11 kV and an input current of 30 A. Its output voltage is 400 V. "
      "It is 100% efficient. A student calculates the output current.",
-     ["Vp × Ip = Vs × Is", "Is = Vp × Ip ÷ Vs", "= 11 × 30 ÷ 400", "= 0.825 A"], 2,
-     [o("= 11 000 × 30 ÷ 400", True),
-      o("= 11 000 × 400 ÷ 30", why="11 000 V is right, but Is = Vp × Ip ÷ Vs: the 400 V goes on the bottom."),
-      o("= 1100 × 30 ÷ 400", why="1 kV = 1000 V, so 11 kV = 11 000 V, not 1100 V."),
-      o("= 1100 × 400 ÷ 30", why="Two slips: 11 kV = 11 000 V, and the 400 V goes on the bottom.")],
-     "11 kV = 11 000 V. Is = 11 000 × 30 ÷ 400 = 825 A. Check: stepping the voltage down makes the current bigger, so 0.825 A can't be right.",
-     ["input power", "output power", "unit conversion"], carried=[3], not_with=["S79-30"])
+     ["Vp × Ip = Vs × Is", "11 × 30 = 400 × Is", "Is = 11 × 30 ÷ 400", "Is = 0.825 A"], 1,
+     [o("11 000 × 30 = 400 × Is", True),
+      o("11 000 × 400 = 30 × Is", why="11 000 V is right, but 400 V is the output voltage, so it goes with Is on the right-hand side."),
+      o("1100 × 30 = 400 × Is", why="1 kV = 1000 V, so 11 kV = 11 000 V, not 1100 V."),
+      o("1100 × 400 = 30 × Is", why="Two slips: 11 kV = 11 000 V, and the 400 V output voltage goes with Is on the right-hand side.")],
+     "11 kV = 11 000 V. 11 000 × 30 = 400 × Is, so Is = 11 000 × 30 ÷ 400 = 825 A. Check: stepping the voltage down makes the current bigger, so 0.825 A can't be right.",
+     ["input power", "output power", "unit conversion"], carried=[2, 3], not_with=["S79-30"])
 
 # ---- S79 Spot the error practice set ----
 spot("S79-61", "P6.19", 2, "A transformer has 2000 turns on its primary coil and 100 turns on its secondary coil. The input voltage is 240 V. A student calculates the output voltage.",
-     ["Vp ÷ Vs = Ns ÷ Np", "Vs = Vp × Np ÷ Ns", "= 240 × 2000 ÷ 100", "= 4800 V"], 0,
+     ["Vp ÷ Vs = Ns ÷ Np", "240 ÷ Vs = 100 ÷ 2000", "Vs = 240 × 2000 ÷ 100", "Vs = 4800 V"], 0,
      [o("Vp ÷ Vs = Np ÷ Ns", True),
       o("Vp × Vs = Np × Ns", why="The equation is a ratio: input voltage ÷ output voltage = primary turns ÷ secondary turns."),
       o("Vs ÷ Vp = Np ÷ Ns", why="Both sides must be the same way up: input over output for the voltages and for the turns."),
       o("Vp × Np = Vs × Ns", why="That is the same mistake rearranged: it says the coil with more turns has the lower voltage. Keep it as a ratio: Vp ÷ Vs = Np ÷ Ns.")],
-     "Vp ÷ Vs = Np ÷ Ns, so Vs = 240 × 100 ÷ 2000 = 12 V. Check: fewer secondary turns must give a lower voltage, so 4800 V can't be right.",
+     "Vp ÷ Vs = Np ÷ Ns, so 240 ÷ Vs = 2000 ÷ 100 and Vs = 240 × 100 ÷ 2000 = 12 V. Check: fewer secondary turns must give a lower voltage, so 4800 V can't be right.",
      ["turns", "primary coil", "secondary coil"], carried=[1, 2, 3], practice=True)
 
 spot("S79-62", "P6.20", 2, "A 100% efficient transformer steps 240 V down to 12 V. The output current is 2.5 A. A student calculates the input current.",
-     ["Vp × Ip = Vs × Is", "Ip = Vs × Is ÷ Vp", "= 12 × 2.5 ÷ 240", "= 0.125 mA"], 3,
-     [o("= 0.125 A", True),
-      o("= 125 A", why="12 × 2.5 ÷ 240 = 0.125, already in amps. No conversion is needed."),
-      o("= 0.125 kA", why="0.125 kA is 125 A. With volts and amps in, the answer comes out in amps: 0.125 A."),
-      o("= 125 kA", why="12 × 2.5 ÷ 240 = 0.125, with volts and amps in, so the answer is 0.125 A.")],
+     ["Vp × Ip = Vs × Is", "240 × Ip = 12 × 2.5", "Ip = 12 × 2.5 ÷ 240", "Ip = 0.125 mA"], 3,
+     [o("Ip = 0.125 A", True),
+      o("Ip = 125 A", why="12 × 2.5 ÷ 240 = 0.125, already in amps. No conversion is needed."),
+      o("Ip = 0.125 kA", why="0.125 kA is 125 A. With volts and amps in, the answer comes out in amps: 0.125 A."),
+      o("Ip = 125 kA", why="12 × 2.5 ÷ 240 = 0.125, with volts and amps in, so the answer is 0.125 A.")],
      "With voltages in V and current in A, the answer is in A: 0.125 A (125 mA). Check: power in = 240 × 0.125 = 30 W = 12 × 2.5 W out.",
      ["input power", "output power", "current"], practice=True)
 
 spot("S79-63", "P6.19", 3, "A step-up transformer at a power station raises 25 kV to 400 kV. Its primary coil has 500 turns. A student calculates the number of turns on the secondary coil.",
-     ["Ns = Np × Vs ÷ Vp", "= 500 × 400 000 ÷ 25", "= 8 000 000 turns"], 1,
-     [o("= 500 × 400 000 ÷ 25 000", True),
-      o("= 500 × 400 000 ÷ 2500", why="1 kV = 1000 V, so 25 kV = 25 000 V, not 2500 V."),
-      o("= 500 × 400 ÷ 25 000", why="Now 25 kV is in V but 400 kV is still in kV. Use the same unit for both."),
-      o("= 500 × 400 ÷ 2500", why="Two slips: 400 kV is still in kV, and 25 kV is 25 000 V, not 2500 V.")],
-     "Both voltages must be in the same unit: 25 kV = 25 000 V and 400 kV = 400 000 V. Ns = 500 × 400 000 ÷ 25 000 = 8000 turns.",
-     ["turns", "unit conversion", "step-up transformer"], carried=[2], practice=True)
+     ["Vp ÷ Vs = Np ÷ Ns", "25 ÷ 400 000 = 500 ÷ Ns", "Ns = 500 × 400 000 ÷ 25", "Ns = 8 000 000 turns"], 1,
+     [o("25 000 ÷ 400 000 = 500 ÷ Ns", True),
+      o("2500 ÷ 400 000 = 500 ÷ Ns", why="1 kV = 1000 V, so 25 kV = 25 000 V, not 2500 V."),
+      o("25 000 ÷ 400 = 500 ÷ Ns", why="Now 25 kV is in V but 400 kV is still in kV. Use the same unit for both."),
+      o("2500 ÷ 400 = 500 ÷ Ns", why="Two slips: 400 kV is still in kV, and 25 kV is 25 000 V, not 2500 V.")],
+     "Both voltages must be in the same unit: 25 kV = 25 000 V and 400 kV = 400 000 V. Then 25 000 ÷ 400 000 = 500 ÷ Ns, so Ns = 500 × 400 000 ÷ 25 000 = 8000 turns.",
+     ["turns", "unit conversion", "step-up transformer"], carried=[2, 3], practice=True)
 
 spot("S79-64", "P6.18", 2, "A student explains why electricity is transmitted at a high voltage.",
      ["A step-up transformer at the power station raises the voltage.",

@@ -47,13 +47,13 @@ numeric("S14-24", "P2.21", 3, "The graph shows the energy transferred in two com
         tol=dict(abs=0.2))
 
 spot("S14-25", "P2.21", 2, "A smoke alarm's 9 V battery transfers 72 mJ of energy during a test beep. A student works out the charge that flows.",
-     ["72 mJ = 72 000 J", "Q = E ÷ V", "= 72 000 ÷ 9", "= 8000 C"], 0,
+     ["72 mJ = 72 000 J", "E = Q × V", "72 000 = Q × 9", "Q = 72 000 ÷ 9", "Q = 8000 C"], 0,
      [o("72 mJ = 0.072 J", True),
       o("72 mJ = 0.72 J", why="Milli means one thousandth, so divide by 1000, not 100."),
       o("72 mJ = 72 000 000 J", why="That treats mJ as MJ (megajoules). Milli means one thousandth: divide by 1000."),
       o("72 mJ = 0.000 072 J", why="That divides by 1 000 000, which is micro. Milli means one thousandth: divide by 1000.")],
-     "Milli means one thousandth: 72 mJ = 0.072 J. Then Q = 0.072 ÷ 9 = 0.008 C. 8000 C for one short beep should look far too big.",
-     ["energy", "charge", "millijoule"], carried=[2, 3], not_with=["S14-61", "S14-19"])
+     "Milli means one thousandth: 72 mJ = 0.072 J. Then 0.072 = Q × 9, so Q = 0.072 ÷ 9 = 0.008 C. 8000 C for one short beep should look far too big.",
+     ["energy", "charge", "millijoule"], carried=[2, 3, 4], not_with=["S14-61", "S14-19"])
 
 mcq("S14-26", "P2.21", 2, "Four lamps are each switched on for a short time. Which lamp transfers the most energy?",
     [o("4 C of charge passes through it at 6.5 V", True),
@@ -74,11 +74,11 @@ multi("S14-27", "P2.21", 3, "Some charge passes through a heater and energy is t
       ["energy", "charge", "voltage"])
 
 spot("S14-28", "P2.21", 3, "In a simple model of a lightning flash, the voltage between a thundercloud and the ground stays at 2.0 × 10⁸ V. One flash transfers 3.0 × 10⁹ J. A student works out the charge that flows.",
-     ["Q = E ÷ V", "= (3.0 × 10⁹) ÷ (2.0 × 10⁸)", "= 1.5 × 10¹⁷ C"], 2,
-     [o("= 15 C", True),
-      o("= 0.15 C", why="10⁹ ÷ 10⁸ = 10¹ (subtract the powers: 9 − 8 = 1), not 10⁻¹. So 1.5 × 10 = 15 C."),
-      o("= 1.5 C", why="10⁹ ÷ 10⁸ = 10¹, not 1: subtract the powers, 9 − 8 = 1. So 1.5 × 10 = 15 C."),
-      o("= 0.067 C", why="That is V ÷ E. Q = E ÷ V = (3.0 × 10⁹) ÷ (2.0 × 10⁸) = 15 C.")],
+     ["E = Q × V", "3.0 × 10⁹ = Q × (2.0 × 10⁸)", "Q = (3.0 × 10⁹) ÷ (2.0 × 10⁸)", "Q = 1.5 × 10¹⁷ C"], 3,
+     [o("Q = 15 C", True),
+      o("Q = 0.15 C", why="10⁹ ÷ 10⁸ = 10¹ (subtract the powers: 9 − 8 = 1), not 10⁻¹. So 1.5 × 10 = 15 C."),
+      o("Q = 1.5 C", why="10⁹ ÷ 10⁸ = 10¹, not 1: subtract the powers, 9 − 8 = 1. So 1.5 × 10 = 15 C."),
+      o("Q = 0.067 C", why="That is the voltage ÷ the energy, upside down. The line above gives Q = (3.0 × 10⁹) ÷ (2.0 × 10⁸) = 15 C.")],
      "When dividing in standard form, divide the numbers and subtract the powers: 3.0 ÷ 2.0 = 1.5 and 10⁹ ÷ 10⁸ = 10¹, so Q = 15 C. Adding the powers is for multiplying.",
      ["charge", "energy", "standard form"], not_with=["S14-19"])
 

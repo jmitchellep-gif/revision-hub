@@ -28,9 +28,10 @@
    "q": "A 6.0 V battery is connected across a 4 Ω resistor and a 12 Ω resistor in parallel. What is the current in the 12 Ω resistor?",
    "steps": [
     "voltage across the 12 Ω resistor = 6.0 V (parallel, straight across the battery)",
-    "I = V ÷ R",
-    " = 6.0 ÷ 12",
-    " = 0.50 A"
+    "V = I × R",
+    "6.0 = I × 12",
+    "I = 6.0 ÷ 12",
+    "I = 0.50 A"
    ]
   },
   "wrong": "Sharing the battery voltage between the parallel branches (for example 3.0 V each from a 6.0 V battery).",
@@ -75,7 +76,7 @@
   "key": [
    "power = current × voltage (P = I × V): P in watts (W), I in amperes (A), V in volts (V). Write P for power, never W.",
    "Change the units first: kW × 1000 gives W; mA ÷ 1000 gives A.",
-   "To find I or V, rearrange: I = P ÷ V and V = P ÷ I.",
+   "To find I or V, substitute the numbers into P = I × V first, then rearrange.",
    "To choose a fuse, work out the normal current, then pick the smallest rating above it (plug fuses: 3 A, 5 A, 13 A). A much higher rating might not melt when there is a fault."
   ],
   "ex": {
@@ -83,20 +84,21 @@
    "steps": [
     "P = 2.8 kW",
     " = 2800 W",
-    "I = P ÷ V",
-    " = 2800 ÷ 230",
-    " = 12.2 A",
+    "P = I × V",
+    "2800 = I × 230",
+    "I = 2800 ÷ 230",
+    "I = 12.2 A",
     "choose the 13 A fuse: the smallest rating above 12.2 A"
    ]
   },
   "wrong": "Using the power in kW (2.8 ÷ 230 = 0.012 A) instead of changing it to watts first.",
-  "right": "Change kW to W before you substitute: 2.8 kW = 2800 W, so the current is 2800 ÷ 230 = 12.2 A. Then choose the smallest fuse rating above the normal current: 13 A."
+  "right": "Change kW to W before you substitute: 2.8 kW = 2800 W, so 2800 = I × 230 and the current is 2800 ÷ 230 = 12.2 A. Then choose the smallest fuse rating above the normal current: 13 A."
  },
  "P2.5": {
   "key": [
    "energy transferred = current × voltage × time (E = I × V × t): E in joules (J), I in amperes (A), V in volts (V), t in seconds (s).",
    "Change the units first: minutes × 60 gives s; hours × 3600 gives s; kV × 1000 gives V.",
-   "To find I, V or t, rearrange: I = E ÷ (V × t), V = E ÷ (I × t) and t = E ÷ (I × V).",
+   "To find I, V or t, substitute the numbers into E = I × V × t first, then rearrange.",
    "For several identical lamps in parallel, multiply one lamp's current (or energy) by the number of lamps."
   ],
   "ex": {

@@ -3,20 +3,21 @@
   "key": [
    "Work done = force × distance moved in the direction of the force: W = F × d. W in joules (J), F in newtons (N), d in metres (m).",
    "Use only the distance moved in the direction of the force. If the object doesn't move, no work is done on it.",
-   "Rearrange as needed: F = W ÷ d, or d = W ÷ F. Convert first: cm ÷ 100, mm ÷ 1000, kN × 1000, kJ × 1000.",
+   "To find F or d, put the numbers into W = F × d first, then rearrange. Convert first: cm ÷ 100, mm ÷ 1000, kN × 1000, kJ × 1000.",
    "Know when to use it, how to rearrange it and which units go in."
   ],
   "ex": {
    "q": "A winch does 3.6 kJ of work pulling a boat 24 m. Calculate the force on the boat.",
    "steps": [
     "3.6 kJ = 3600 J",
-    "F = W ÷ d",
-    " = 3600 ÷ 24",
-    " = 150 N"
+    "W = F × d",
+    "3600 = F × 24",
+    "F = 3600 ÷ 24",
+    "F = 150 N"
    ]
   },
   "wrong": "Not converting the units before substituting: kJ left as 3.6 instead of 3600 J, or a distance in cm or mm left unconverted.",
-  "right": "Change every value to J, N and m first, then substitute into W = F × d (or its rearrangement)."
+  "right": "Change every value to J, N and m first, then substitute into W = F × d, then rearrange if needed."
  },
  "P4.12": {
   "key": [
@@ -28,9 +29,10 @@
    "q": "A trolley moving on a level floor has 750 J in its kinetic store. A steady friction force stops it in 25 m. Calculate the friction force.",
    "steps": [
     "Work done by friction = 750 J",
-    "F = W ÷ d",
-    " = 750 ÷ 25",
-    " = 30 N"
+    "W = F × d",
+    "750 = F × 25",
+    "F = 750 ÷ 25",
+    "F = 30 N"
    ]
   },
   "wrong": "Not seeing that the work done equals the energy transferred, for example that the work done by friction equals the drop in kinetic energy.",
@@ -40,7 +42,7 @@
   "key": [
    "GPE = m × g × h. GPE in J, m in kg, g = 10 N/kg on Earth (gravitational field strength), h in m.",
    "Convert first: grams ÷ 1000 to get kg, cm ÷ 100 to get m. Always use the value of g given.",
-   "Rearrange as needed: h = GPE ÷ (m × g), m = GPE ÷ (g × h). Moving on the level doesn't change GPE.",
+   "To find h or m, put the numbers into GPE = m × g × h first, then rearrange. Moving on the level doesn't change GPE.",
    "Know when to use it, how to rearrange it and which units go in."
   ],
   "ex": {

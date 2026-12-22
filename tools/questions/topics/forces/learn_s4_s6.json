@@ -3,7 +3,7 @@
   "key": [
    "Acceleration = change in velocity ÷ time taken: a = (v − u) ÷ t, in m/s². u is the starting velocity, v the final velocity. Know when to use it, how to rearrange it and which units go in.",
    "Write 'change in velocity', not just 'velocity'. Slowing down gives a negative acceleration (a deceleration).",
-   "Rearrange as needed: v − u = a × t, or t = (v − u) ÷ a. Velocities in m/s and time in s (minutes × 60; km/h ÷ 3.6)."
+   "To find v, u or t, put the numbers into a = (v − u) ÷ t first, then rearrange. Velocities in m/s and time in s (minutes × 60; km/h ÷ 3.6)."
   ],
   "ex": {
    "q": "A train speeds up from 15 m/s to 35 m/s in 25 s. Calculate its acceleration.",
@@ -86,7 +86,7 @@
     " = 200 m"
    ]
   },
-  "wrong": "Multiplying a velocity by a time (distance = speed × time) when the speed is changing, or finding only part of the area.",
+  "wrong": "Multiplying a velocity by a time when the speed is changing, or finding only part of the area.",
   "right": "Find the whole area under the line, using ½ × base × height for each sloping part."
  },
  "P1.11": {

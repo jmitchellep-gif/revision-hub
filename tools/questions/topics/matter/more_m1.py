@@ -219,7 +219,7 @@ v = []
 for x, P in [(5, 40), (5, 60), (4, 50), (4, 30), (4, 36)]:
     v.append({"x": x, "P": P, "answer": r6(P * 1000 / (x * 10))})
 numeric("S40-23", "P5.7", 3, "The graph shows how the pressure difference from the surface changes with depth in a liquid. Calculate the density of the liquid. Take g = 10 N/kg.", "kg/m³", v,
-        "Read a point on the line, such as its end. Change the pressure difference to Pa (× 1000), then rearrange p = h × ρ × g: ρ = p ÷ (h × g).",
+        "Read a point on the line, such as its end. Change the pressure difference to Pa (× 1000). Then put the numbers into p = h × ρ × g and divide the pressure by h × g to find ρ.",
         ["pressure difference", "density", "rearranging"], wrong_from=["P/(x*10)", "P*1000/x", "P/x", "P*1000*x*10", "x*10/P", "P*100/x"],
         graph=dict(kind="line", xlabel="depth in m", ylabel="pressure difference in kPa", xmax=5, xstep=1, ymax=80, ystep=10,
                    lines=[dict(pts=[[0, 0], ["{x}", "{P}"]])]))
@@ -230,7 +230,7 @@ for pt, rho, liq in [(250, 1000, "lake"), (160, 1000, "lake"), (306, 1030, "sea"
               "answer": r6((pt - 100) * 1000 / (rho * 10))})
 numeric("S40-24", "P5.7", 3, "A diver's gauge shows that the total pressure on her is {pts} kPa. Atmospheric pressure at the surface of the {liq} is 100 kPa. "
         "The density of the {water} is {rhos} kg/m³. How far below the surface is the diver? Take g = 10 N/kg.", "m", v,
-        "The gauge shows atmospheric pressure plus the pressure difference due to the water. Take away the 100 kPa, change to Pa (× 1000), then h = p ÷ (ρ × g).",
+        "The gauge shows atmospheric pressure plus the pressure difference due to the water. Take away the 100 kPa and change to Pa (× 1000). Then put the numbers into p = h × ρ × g and divide the pressure by ρ × g to find h.",
         ["pressure difference", "atmospheric pressure", "rearranging"],
         wrong_from=["pt*1000/(rho*10)", "(pt+100)*1000/(rho*10)", "(pt-100)/(rho*10)", "(pt-100)*1000/rho", "(pt-100)*1000*rho*10", "pt/(rho*10)"])
 
@@ -239,7 +239,7 @@ for h, A in [(2.0, 1.5), (3.0, 2.0), (1.5, 0.80), (4.0, 2.5), (2.5, 1.6), (3.5, 
     v.append({"h": h, "hs": "%.1f" % h, "A": A, "As": "%.2f" % A if A < 1 else "%.1f" % A, "answer": r6(h * 1000 * 10 * A)})
 numeric("S40-25", "P5.7", 3, "A large aquarium has a glass viewing window of area {As} m². The centre of the window is {hs} m below the surface of the water. "
         "The density of the water is 1000 kg/m³. Use the pressure difference at the centre of the window to calculate the force of the water on the window. Take g = 10 N/kg.", "N", v,
-        "First the pressure difference: p = h × ρ × g, in Pa. Then force = pressure × area (from p = F ÷ A).",
+        "First the pressure difference: p = h × ρ × g, in Pa. Then put the pressure and area into p = F ÷ A and multiply the pressure by the area to find F.",
         ["pressure difference", "force", "area"],
         wrong_from=["h*1000*10/A", "h*1000*10", "h*1000*A", "A/(h*1000*10)", "h*1000*10*A/1000", "h*10*A"])
 
@@ -261,14 +261,14 @@ numeric("S40-27", "P5.7", 2, "Astronauts on {place} store water in a tank inside
 
 spot("S40-28", "P5.7", 2, "A pressure sensor on the floor of the deep end of a swimming pool reads 130 kPa. Atmospheric pressure = 100 kPa. "
      "Density of the water = 1000 kg/m³. g = 10 N/kg. A student calculates the depth of the water.",
-     ["p = 130 × 1000", "= 130 000 Pa", "h = p ÷ (ρ × g)", "= 130 000 ÷ (1000 × 10)", "= 13 m"], 0,
+     ["p = 130 × 1000", "= 130 000 Pa", "p = h × ρ × g", "130 000 = h × 1000 × 10", "h = 130 000 ÷ (1000 × 10)", "h = 13 m"], 0,
      [o("p = (130 − 100) × 1000", True),
       o("p = (130 + 100) × 1000", why="The sensor's 130 kPa already includes the air pressing on the water. Take the 100 kPa away to leave the pressure due to the water."),
       o("p = (130 − 100) × 100", why="Taking away the 100 kPa is right, but 1 kPa = 1000 Pa, not 100 Pa."),
       o("p = (130 + 100) × 100", why="Two slips: the 130 kPa already includes the air's 100 kPa, so take it away, and 1 kPa = 1000 Pa.")],
      "The sensor reads atmospheric pressure plus the pressure due to the water. Only the water's part, 130 − 100 = 30 kPa = 30 000 Pa, goes into p = h × ρ × g: "
-     "h = 30 000 ÷ (1000 × 10) = 3.0 m. Check: a 13 m deep end is far deeper than any swimming pool.",
-     ["atmospheric pressure", "pressure difference", "rearranging"], carried=[1, 3, 4], not_with=NW("S40-24"))
+     "30 000 = h × 1000 × 10, so h = 30 000 ÷ (1000 × 10) = 3.0 m. Check: a 13 m deep end is far deeper than any swimming pool.",
+     ["atmospheric pressure", "pressure difference", "rearranging"], carried=[1, 3, 4, 5], not_with=NW("S40-24"))
 
 cols("S40-29", "P5.6", 2, "A metal cube is held still under water, with its top face horizontal. Choose one answer in each column.",
      [("How the water pushes on the bottom face",
@@ -340,7 +340,7 @@ spot("S41-26", "P5.15", 3, "A sealed box of gas has a small end of area 0.020 m�
      "A student calculates the force of the gas on the large side.",
      ["p = F ÷ A", "= 3000 ÷ 0.020", "= 150 000 Pa", "Force on large side = 3000 N"], 3,
      [o("Force on large side = 150 000 × 0.060", True),
-      o("Force on large side = 150 000 ÷ 0.060", why="Rearrange p = F ÷ A: F = p × A, so multiply the pressure by the area."),
+      o("Force on large side = 150 000 ÷ 0.060", why="p = F ÷ A gives 150 000 = F ÷ 0.060, so multiply the pressure by the area."),
       o("Force on large side = 3000 × 0.060", why="3000 N is the force, not the pressure. Multiply the pressure, 150 000 Pa, by the area."),
       o("Force on large side = 3000 ÷ 0.060", why="That works out a pressure, not a force, and it uses the small end's force. Multiply the pressure, 150 000 Pa, by the area.")],
      "Lines 1 to 3 are right. The molecules move randomly, so they hit every part of every wall equally often and equally hard: the pressure is the same, 150 000 Pa, on every face. "

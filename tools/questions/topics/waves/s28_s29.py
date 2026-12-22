@@ -251,13 +251,13 @@ spot("S28-18", "P3.18", 2, "A ray of light passes from air into a glass block. T
      ["refractive index"], carried=[2], not_with=["S28-14", "S28-12"])
 
 spot("S28-19", "P3.18", 3, "A ray of light passes from air into a glass block with a refractive index of 1.50. The angle of incidence is 40°. A student calculates the angle of refraction.",
-     ["sin r = n × sin i", "= 1.50 × sin 40°", "= 0.964", "r = 74.6°"], 0,
-     [o("sin r = sin i ÷ n", True),
-      o("sin r = n ÷ sin i", why="That gives 1.50 ÷ 0.643 = 2.33, and no sine can be more than 1. Rearrange n = sin i ÷ sin r: sin r = sin i ÷ n."),
-      o("r = sin i ÷ n", why="sin i ÷ n gives sin r, not r. You then need sin⁻¹ to find the angle."),
-      o("r = n ÷ sin i", why="Two slips: this is upside down, and it gives sin r, not r.")],
-     "n = sin i ÷ sin r, so sin r = sin i ÷ n = 0.643 ÷ 1.50 = 0.429, and r = sin⁻¹ 0.429 = 25.4°. An angle of refraction bigger than the angle of incidence should look wrong for light entering glass.",
-     ["refractive index", "angle of refraction", "rearranging"], carried=[1, 2, 3], not_with=["S28-13"])
+     ["n = sin i ÷ sin r", "1.50 = sin 40° ÷ sin r", "sin r = 1.50 × sin 40°", "sin r = 0.964", "r = 74.6°"], 2,
+     [o("sin r = sin 40° ÷ 1.50", True),
+      o("sin r = 1.50 ÷ sin 40°", why="That gives 1.50 ÷ 0.643 = 2.33, and no sine can be more than 1. Rearrange 1.50 = sin 40° ÷ sin r: sin r = sin 40° ÷ 1.50."),
+      o("r = sin 40° ÷ 1.50", why="sin 40° ÷ 1.50 gives sin r, not r. You then need sin⁻¹ to find the angle."),
+      o("r = 1.50 ÷ sin 40°", why="Two slips: this is upside down, and it gives sin r, not r.")],
+     "n = sin i ÷ sin r, so 1.50 = sin 40° ÷ sin r and sin r = sin 40° ÷ 1.50 = 0.643 ÷ 1.50 = 0.429, and r = sin⁻¹ 0.429 = 25.4°. An angle of refraction bigger than the angle of incidence should look wrong for light entering glass.",
+     ["refractive index", "angle of refraction", "rearranging"], carried=[3, 4], not_with=["S28-13"])
 
 # ---------------- P3.19 practical: refractive index of glass ----------------
 GR = lambda x, y: dict(kind="line", xlabel="sin r", ylabel="sin i", xmax=0.8, xstep=0.1, ymax=1.0, ystep=0.1, lines=[dict(pts=[[0, 0], ["{hx}", "{hy}"], ["{x}", "{y}"]])])
@@ -603,7 +603,7 @@ for i, r in [(50, 29), (44, 28), (60, 33), (33, 21), (50, 34)]:
     v.append(_far({"band": 2, "q": "A ray of light passes from air into a block of a clear material. The angle of incidence is {}° and the angle of refraction is {}°. Calculate the critical angle for the material. Give your answer to 3 significant figures.".format(i, r),
                    "u": "°", "answer": r6(c), "w1": _asin(r / i), "w2": 90 - c, "w3": 1 / n}, ["w1", "w2", "w3"]))
 numeric("S29-20", "P3.22", 1, "{q}", "{u}", v,
-        "sin c = 1 ÷ n. To find c, work out 1 ÷ n, then use sin⁻¹ (shift sin). To find n, rearrange: n = 1 ÷ sin c. A refractive index is always more than 1.",
+        "sin c = 1 ÷ n. To find c, work out 1 ÷ n, then use sin⁻¹ (shift sin). To find n, substitute sin c first, then rearrange. A refractive index is always more than 1.",
         ["critical angle", "refractive index"], wrong_from=["w1", "w2", "w3"])
 split("S29-20", lambda x: x["band"], notes=("critical angle from n", "n from the critical angle", "n from i and r first"))
 
@@ -662,13 +662,13 @@ spot("S29-25", "P3.22", 2, "The refractive index of a glass is 1.52. A student c
      ["critical angle", "refractive index"], not_with=["S29-24"])
 
 spot("S29-26", "P3.22", 2, "A student finds that the critical angle for a glass block is 40°. She calculates the refractive index of the glass.",
-     ["sin c = 1 ÷ n", "n = sin c", "= sin 40°", "= 0.643"], 1,
-     [o("n = 1 ÷ sin c", True),
-      o("n = 1 ÷ c", why="Keep the sine: n = 1 ÷ sin c. 1 ÷ 40 = 0.025 can't be a refractive index."),
-      o("n = sin⁻¹ (1 ÷ c)", why="sin⁻¹ turns a sine into an angle, but n is not an angle. Swap sin c and n in sin c = 1 ÷ n: n = 1 ÷ sin c."),
-      o("n = sin⁻¹ c", why="sin⁻¹ turns a sine into an angle, but c is already an angle and n is not one. sin⁻¹ 40 doesn't even exist. n = 1 ÷ sin c.")],
-     "sin c = 1 ÷ n, so n = 1 ÷ sin c = 1 ÷ sin 40° = 1 ÷ 0.643 = 1.56. A refractive index of 0.643 (less than 1) should look wrong.",
-     ["refractive index", "critical angle", "rearranging"], carried=[2, 3])
+     ["sin c = 1 ÷ n", "sin 40° = 1 ÷ n", "n = sin 40°", "n = 0.643"], 2,
+     [o("n = 1 ÷ sin 40°", True),
+      o("n = 1 ÷ 40", why="Keep the sine: n = 1 ÷ sin 40°. 1 ÷ 40 = 0.025 can't be a refractive index."),
+      o("n = sin⁻¹ (1 ÷ 40)", why="sin⁻¹ turns a sine into an angle, but n is not an angle. Swap sin 40° and n in sin 40° = 1 ÷ n: n = 1 ÷ sin 40°."),
+      o("n = sin⁻¹ 40", why="sin⁻¹ turns a sine into an angle, but 40° is already an angle and n is not one. sin⁻¹ 40 doesn't even exist. n = 1 ÷ sin 40°.")],
+     "sin c = 1 ÷ n, so sin 40° = 1 ÷ n and n = 1 ÷ sin 40° = 1 ÷ 0.643 = 1.56. A refractive index of 0.643 (less than 1) should look wrong.",
+     ["refractive index", "critical angle", "rearranging"], carried=[3])
 
 # =====================================================================
 # Spot the error practice (never in a Star check)
@@ -731,13 +731,13 @@ spot("S29-62", "P3.21", 1, "A student explains what the critical angle is.",
      ["critical angle", "angle of refraction"], practice=True)
 
 spot("S29-63", "P3.22", 2, "A student finds the critical angle of a glass block. When the ray leaving the flat side just travels along it, the ray inside makes an angle of 48° with the flat side. She calculates the refractive index.",
-     ["sin c = 1 ÷ n", "n = 1 ÷ sin c", "= 1 ÷ sin 48°", "= 1.35"], 2,
-     [o("= 1 ÷ sin 42°", True),
-      o("= 1 ÷ sin 132°", why="The normal is at 90° to the flat side, so c = 90° − 48° = 42°, not 180° − 48°. sin 132° = sin 48°, so this still gives 1.35."),
-      o("= sin 42°", why="The angle is right, but n = 1 ÷ sin c: sin 42° = 0.669 is sin c, not n. A refractive index less than 1 should look wrong."),
-      o("= sin 132°", why="Two slips: c = 90° − 48° = 42°, not 180° − 48°, and n = 1 ÷ sin c, not sin c.")],
-     "The critical angle is measured from the normal: c = 90° − 48° = 42°. n = 1 ÷ sin 42° = 1.49.",
-     ["critical angle", "refractive index", "normal"], carried=[3], practice=True, not_with=["S29-18"])
+     ["sin c = 1 ÷ n", "sin 48° = 1 ÷ n", "n = 1 ÷ sin 48°", "n = 1.35"], 1,
+     [o("sin 42° = 1 ÷ n", True),
+      o("sin 132° = 1 ÷ n", why="The normal is at 90° to the flat side, so c = 90° − 48° = 42°, not 180° − 48°. sin 132° = sin 48°, so this still gives 1.35."),
+      o("sin 42° = n", why="The angle is right, but sin c = 1 ÷ n: sin 42° = 0.669 is 1 ÷ n, not n. A refractive index less than 1 should look wrong."),
+      o("sin 132° = n", why="Two slips: c = 90° − 48° = 42°, not 180° − 48°, and sin c = 1 ÷ n, not n.")],
+     "The critical angle is measured from the normal: c = 90° − 48° = 42°. Then sin 42° = 1 ÷ n, so n = 1 ÷ sin 42° = 1.49.",
+     ["critical angle", "refractive index", "normal"], carried=[2, 3], practice=True, not_with=["S29-18"])
 
 spot("S29-64", "P3.20", 2, "A student explains how a right-angled glass prism in a periscope reflects light. The critical angle of the glass is 42°.",
      ["Light enters the prism along the normal, so it bends towards the normal.", "It meets the long face at an angle of incidence of 45°.",

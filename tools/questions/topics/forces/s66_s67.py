@@ -90,19 +90,19 @@ for th, W, p in [("car", 12000, 30000), ("motorbike", 2500, 5000), ("pony", 3000
     v.append({"_b": 2, "lead": "On Earth, where g = 10 N/kg, a %s weighs %s N. It has a momentum of %s kg m/s." % (th, _nf(W), _nf(p)),
               "pos": "their" if th in _PEOPLE else "its", "m": _r(W / 10), "p": p, "W": W, "answer": _r(p / (W / 10))})
 numeric("S66-02", "P1.25", 1, "{lead} What is {pos} speed?", "m/s", v,
-        "Momentum = mass × velocity, so velocity = momentum ÷ mass, with the mass in kg.",
+        "Momentum = mass × velocity, with the mass in kg. Put the numbers in, then divide the momentum by the mass.",
         ["momentum", "velocity", "rearranging"], wrong_from=["p*m", "m/p"])
 _split_by("S66-02", notes=("mass in kg", "mass in g", "weight given: find the mass first"), levels=(1, 2, 3))
-_item("S66-02b").update(feedback="Velocity = momentum ÷ mass, with the mass in kg: g ÷ 1000.")
+_item("S66-02b").update(feedback="Momentum = mass × velocity, with the mass in kg: g ÷ 1000. Put the numbers in, then divide the momentum by the mass.")
 _item("S66-02b")["tests"]["wrong_from"] = ["p*m", "m/p", "p/m", "p*m/1000"]
-_item("S66-02c").update(feedback="Find the mass first: m = W ÷ g = weight ÷ 10. Then velocity = momentum ÷ mass.")
+_item("S66-02c").update(feedback="Find the mass first: weight = mass × g, so divide the weight by 10. Then momentum = mass × velocity: put the numbers in, then divide the momentum by the mass.")
 _item("S66-02c")["tests"]["wrong_from"] = ["p*m", "m/p", "p/W", "W/p"]
 
 v = []
 for th, s, p in [("runner", 6, 390), ("lorry", 20, 240000), ("horse", 8, 4400), ("boat", 2.5, 1500), ("bowling ball", 7.5, 54), ("motorbike", 30, 9000)]:
     v.append({"thing": th, "s": s, "p": p, "ps": _nf(p), "answer": _r(p / s)})
 numeric("S66-03", "P1.25", 2, "A {thing} moving at {s} m/s has a momentum of {ps} kg m/s. What is the mass of the {thing}?", "kg", v,
-        "Momentum = mass × velocity, so mass = momentum ÷ velocity: {ps} ÷ {s} = {answer} kg.",
+        "Momentum = mass × velocity, so {ps} = mass × {s} and mass = {ps} ÷ {s} = {answer} kg.",
         ["momentum", "mass", "rearranging"], wrong_from=["p*s", "s/p"])
 
 numeric("S66-04", "P1.25", 2, "A {thing} of mass {m} kg moves at {s} m/s. Calculate the momentum of the {thing}. Give the unit.",
@@ -295,10 +295,10 @@ numeric("S66-14", "P1.27", 2, "{desc} What is their velocity just after the coll
         "Total momentum before = total momentum after. Before: mass × velocity of the moving trolley. After: (total mass) × velocity.",
         ["conservation of momentum", "momentum"], wrong_from=["mA*uA/mB", "uA"])
 _split_by("S66-14", notes=("one object at rest", "both moving the same way", "moving towards each other"), levels=(2, 3, 3))
-_item("S66-14a").update(feedback="Momentum before = mass × velocity of the moving object (the other has none). After, the total mass moves together: v = momentum before ÷ total mass.")
-_item("S66-14b").update(feedback="Both objects have momentum before: add them, as they move the same way. After, v = total momentum ÷ total mass.")
+_item("S66-14a").update(feedback="Momentum before = mass × velocity of the moving object (the other has none). After, the total mass moves together with that momentum: momentum = mass × velocity, so divide it by the total mass.")
+_item("S66-14b").update(feedback="Both objects have momentum before: add them, as they move the same way. After, momentum = mass × velocity with the total mass, so divide the total momentum by the total mass.")
 _item("S66-14b")["tests"]["wrong_from"] = ["mA*uA/(mA+mB)", "(mA*uA-mB*uB)/(mA+mB)", "(mA*uA+mB*uB)/mA", "(uA+uB)/2"]
-_item("S66-14c").update(feedback="Let the speeds be positive numbers and take right as positive. Total momentum before = (mass of A × speed of A) − (mass of B × speed of B). After: velocity = total momentum ÷ total mass. A negative answer means they move to the left.")
+_item("S66-14c").update(feedback="Let the speeds be positive numbers and take right as positive. Total momentum before = (mass of A × speed of A) − (mass of B × speed of B). After: momentum = mass × velocity with the total mass, so divide the total momentum by the total mass. A negative answer means they move to the left.")
 _item("S66-14c")["tests"]["wrong_from"] = ["(mA*uA+mB*uB)/(mA+mB)", "(mB*uB-mA*uA)/(mA+mB)", "mA*uA/(mA+mB)"]
 
 # ---- S66-15 explosions from rest: find a speed (kg) / find a speed (mass in g) / find a mass ----
@@ -376,8 +376,8 @@ numeric("S66-16", "P1.27", 2, "{desc} {q}", "m/s", v,
         ["conservation of momentum", "momentum"], wrong_from=["mA*uA/mB", "(mA*uA+mA*vA)/mB"])
 _split_by("S66-16", notes=("find B: A carries on", "find A after the collision", "find B: A bounces back"), levels=(2, 3, 3))
 _item("S66-16a")["tests"]["wrong_from"] = ["mA*uA/mB", "(mA*uA+mA*vA)/mB", "uA", "vA", "mA*(uA+vA)/mB"]
-_item("S66-16a").update(feedback="Momentum before = mass of A × velocity of A. After, A still has some, so momentum of B = momentum before − momentum of A after. Then velocity of B = its momentum ÷ its mass.")
-_item("S66-16b").update(feedback="Momentum before = mass of A × velocity of A. After, B has mass of B × velocity of B, so A keeps momentum before − momentum of B. Velocity of A = the momentum it keeps ÷ its mass.")
+_item("S66-16a").update(feedback="Momentum before = mass of A × velocity of A. After, A still has some, so momentum of B = momentum before − momentum of A after. Then momentum = mass × velocity for B: divide its momentum by its mass.")
+_item("S66-16b").update(feedback="Momentum before = mass of A × velocity of A. After, B has mass of B × velocity of B, so A keeps momentum before − momentum of B. Then momentum = mass × velocity for A: divide the momentum it keeps by its mass.")
 _item("S66-16b")["tests"]["wrong_from"] = ["mB*vB/mA", "uA-vB", "(mA*uA+mB*vB)/mA", "(mA*uA-mB*vB)/mB", "vB", "uA"]
 _item("S66-16c").update(feedback="Take right as positive and use speeds as positive numbers. A moves left after, so its momentum is − mass of A × speed of A. Momentum before = mass of A × speed of A. After, the momentum of B minus the size of A's momentum must equal this, so B gains more momentum than A had.")
 _item("S66-16c")["tests"]["wrong_from"] = ["(mA*uA-mA*vA)/mB", "mA*uA/mB", "mA*uA/(mA+mB)", "vA", "uA"]
@@ -437,7 +437,7 @@ spot("S66-21", "P1.27", 2,
      "A car of mass 1500 kg moves at 12 m/s and hits a stationary car of mass 1000 kg. They lock together. A student calculates their velocity just after the collision.",
      ["Momentum before = 1500 × 12", "= 18 000 kg m/s", "Momentum after = 18 000 kg m/s", "Velocity after = 18 000 ÷ 1000", "= 18 m/s"], 3,
      [o("Velocity after = 18 000 ÷ 2500", True),
-      o("Velocity after = 18 000 × 2500", why="Momentum = mass × velocity, so velocity = momentum ÷ mass, not ×."),
+      o("Velocity after = 18 000 × 2500", why="Momentum = mass × velocity, so 18 000 = 2500 × velocity: divide by the mass, don't multiply."),
       o("Velocity after = 18 000 ÷ 1500", why="That uses only the first car's mass. The cars move together, so use their total mass: 2500 kg."),
       o("Velocity after = 18 000 × 1500", why="Two slips: divide momentum by mass, and use the total mass of both cars, 2500 kg.")],
      "Locked together, both cars move: total mass = 1500 + 1000 = 2500 kg. Velocity = 18 000 ÷ 2500 = 7.2 m/s. A sense check: they can't move faster than the first car did.",
@@ -519,12 +519,12 @@ for b, desc, m, dv, F, Fr, u in [
     v.append({"_b": b, "desc": desc, "m": m, "dv": dv, "F": F, "Fr": Fr, "u": u, "ts": _r(t), "answer": _r(t * 1000 if u == "ms" else t),
               "gw": " Give your answer in ms." if u == "ms" else ""})
 numeric("S67-02", "P1.28", 2, "{desc} For how long does the force act?{gw}", "{u}", v,
-        "Force = change in momentum ÷ time, so time = change in momentum ÷ force.",
+        "Force = change in momentum ÷ time. Put the numbers in, then rearrange to find the time.",
         ["force", "change in momentum", "rearranging"], wrong_from=["F/(m*dv)", "m*dv*F", "dv/F"])
 _split_by("S67-02", notes=("force in N", "force in kN", "answer in ms"), levels=(2, 2, 3))
-_item("S67-02b").update(feedback="Change kN to N first (× 1000). Time = change in momentum ÷ force = (m × u) ÷ F.")
+_item("S67-02b").update(feedback="Change kN to N first (× 1000). Then put the numbers into force = change in momentum ÷ time, and rearrange to find the time.")
 _item("S67-02b")["tests"]["wrong_from"] = ["m*dv/Fr", "F/(m*dv)", "dv/F", "m*dv/(Fr*100)"]
-_item("S67-02c").update(feedback="Use the force in N (kN × 1000). Time = change in momentum ÷ force gives seconds; × 1000 for ms.")
+_item("S67-02c").update(feedback="Use the force in N (kN × 1000). Put the numbers into force = change in momentum ÷ time, and rearrange to find the time in seconds; × 1000 for ms.")
 _item("S67-02c")["tests"]["wrong_from"] = ["ts", "m*dv/Fr", "F/(m*dv)", "dv/F*1000"]
 
 v = []
@@ -545,7 +545,7 @@ for th, mg, F, tms in [("golf ball", 45, 4500, 0.5), ("tennis ball", 60, 300, 8)
 numeric("S67-04", "P1.28", 3,
         "A {thing} of mass {mg} g is at rest. It is hit with an average force of {F} N for {tms} ms. What is its speed just after it is hit?",
         "m/s", v,
-        "Change in momentum = force × time = {F} × {t}. The ball started at rest, so this is its momentum after. Speed = momentum ÷ mass in kg ({m} kg).",
+        "Force = change in momentum ÷ time, so {F} = change in momentum ÷ {t} and change in momentum = {F} × {t}. The ball started at rest, so this is its momentum after. Then momentum = mass × velocity, with the mass in kg ({m} kg): divide the momentum by the mass.",
         ["force", "change in momentum", "rearranging"], wrong_from=["Fn*t", "Fn*t/mg", "Fn*tms/m", "Fn*t*m", "m/(Fn*t)"], not_with=["S67-64"])
 
 mcq("S67-05", "P1.28", 1, "Which equation links force, F, with mass, m, starting velocity, u, final velocity, v, and time taken, t?",
@@ -763,21 +763,21 @@ mcq("S67-20", "P1.26", 2,
 # =====================================================================
 # S66
 spot("S66-61", "P1.25", 2, "A ball of mass 400 g has a momentum of 6 kg m/s. A student calculates its velocity.",
-     ["p = m × v", "v = p ÷ m", "= 6 ÷ 400", "= 0.015 m/s"], 2,
-     [o("= 6 ÷ 0.4", True),
-      o("= 6 ÷ 4", why="400 g ÷ 1000 = 0.4 kg, not 4 kg."),
-      o("= 0.4 ÷ 6", why="That is mass ÷ momentum, upside down. v = p ÷ m. The mass in kg is right."),
-      o("= 4 ÷ 6", why="Two slips: v = p ÷ m, and 400 g = 0.4 kg.")],
-     "Mass in kg: 400 g = 0.4 kg. v = 6 ÷ 0.4 = 15 m/s.", ["momentum", "velocity", "mass"], carried=[3], practice=True)
+     ["p = m × v", "6 = 400 × v", "v = 6 ÷ 400", "v = 0.015 m/s"], 1,
+     [o("6 = 0.4 × v", True),
+      o("6 = 4 × v", why="400 g ÷ 1000 = 0.4 kg, not 4 kg."),
+      o("0.4 = 6 × v", why="That swaps the momentum and the mass. In p = m × v the momentum, 6 kg m/s, is on its own. The mass in kg is right."),
+      o("4 = 6 × v", why="Two slips: the momentum goes on its own, as in p = m × v, and 400 g = 0.4 kg.")],
+     "Mass in kg: 400 g = 0.4 kg. p = m × v, so 6 = 0.4 × v and v = 6 ÷ 0.4 = 15 m/s.", ["momentum", "velocity", "mass"], carried=[2, 3], practice=True)
 
 spot("S66-62", "P1.25", 2, "A cyclist and bike moving at 8 m/s have a momentum of 720 kg m/s. A student calculates their total mass.",
-     ["p = m × v", "m = p × v", "= 720 × 8", "= 5760 kg"], 1,
-     [o("m = p ÷ v", True),
-      o("m = v ÷ p", why="That is upside down: it gives 8 ÷ 720. Divide both sides of p = m × v by v: m = p ÷ v."),
-      o("m = p − v", why="p = m × v is a multiplication, so undo it by dividing, not subtracting: m = p ÷ v."),
-      o("m = v − p", why="Two slips: undo a multiplication by dividing, and the momentum goes on top: m = p ÷ v.")],
-     "p = m × v, so m = p ÷ v = 720 ÷ 8 = 90 kg. A sense check: 5760 kg is far too heavy for a cyclist and bike.", ["momentum", "mass", "rearranging"],
-     carried=[2, 3], practice=True, not_with=["S66-03"])
+     ["p = m × v", "720 = m × 8", "m = 720 × 8", "m = 5760 kg"], 2,
+     [o("m = 720 ÷ 8", True),
+      o("m = 8 ÷ 720", why="That is upside down. Divide both sides of 720 = m × 8 by 8, so the 720 goes on top."),
+      o("m = 720 − 8", why="m is multiplied by 8, so undo it by dividing by 8, not subtracting."),
+      o("m = 8 − 720", why="Two slips: undo a multiplication by dividing, and the momentum, 720 kg m/s, goes on top.")],
+     "p = m × v, so 720 = m × 8. Divide both sides by 8: m = 720 ÷ 8 = 90 kg. A sense check: 5760 kg is far too heavy for a cyclist and bike.", ["momentum", "mass", "rearranging"],
+     carried=[3], practice=True, not_with=["S66-03"])
 
 spot("S66-63", "P1.27", 3,
      "Trolley A (mass 2 kg) moving at 5 m/s catches up with trolley B (mass 3 kg) moving at 2.5 m/s in the same direction. They stick together. A student calculates their velocity after the collision.",
@@ -795,7 +795,7 @@ spot("S66-64", "P1.27", 2,
      ["Momentum before = 0", "Momentum of A = 60 × 2", "= 120 kg m/s", "Momentum of B = 120 kg m/s (opposite direction)",
       "Speed of B = 120 ÷ 140", "= 0.857 m/s"], 4,
      [o("Speed of B = 120 ÷ 80", True),
-      o("Speed of B = 80 ÷ 120", why="That is mass ÷ momentum, upside down. Speed = momentum ÷ mass."),
+      o("Speed of B = 80 ÷ 120", why="That is mass ÷ momentum, upside down. Momentum = mass × velocity, so divide the momentum by the mass."),
       o("Speed of B = 120 ÷ 60", why="60 kg is A's mass. Divide by the mass of the skater whose speed you want: B, 80 kg."),
       o("Speed of B = 60 ÷ 120", why="Two slips: divide momentum by mass, and use B's mass, 80 kg.")],
      "The skaters move apart separately, so don't add their masses. B's momentum is 120 kg m/s (equal and opposite to A's), so B's speed = 120 ÷ 80 = 1.5 m/s.",
@@ -814,13 +814,13 @@ spot("S67-61", "P1.28", 2,
 
 spot("S67-62", "P1.28", 2,
      "A braking force of 2.5 kN brings a car of mass 1000 kg moving at 5 m/s to rest. A student calculates how long it takes.",
-     ["Size of the change in momentum = 1000 × 5", "= 5000 kg m/s", "t = 5000 ÷ 2.5", "= 2000 s"], 2,
-     [o("t = 5000 ÷ 2500", True),
-      o("t = 2500 ÷ 5000", why="That is force ÷ change in momentum, upside down. t = change in momentum ÷ F."),
-      o("t = 5000 ÷ 250", why="2.5 kN = 2.5 × 1000 = 2500 N, not 250 N."),
-      o("t = 250 ÷ 5000", why="Two slips: t = change in momentum ÷ F, and 2.5 kN = 2500 N.")],
-     "Force in N: 2.5 kN = 2500 N. t = 5000 ÷ 2500 = 2 s. A sense check: 2000 s is over half an hour.",
-     ["change in momentum", "force", "kilonewton"], carried=[3], practice=True)
+     ["Size of the change in momentum = 1000 × 5", "= 5000 kg m/s", "Force = change in momentum ÷ time", "2.5 = 5000 ÷ time", "Time = 5000 ÷ 2.5", "Time = 2000 s"], 3,
+     [o("2500 = 5000 ÷ time", True),
+      o("5000 = 2500 ÷ time", why="That swaps the force and the change in momentum. The force, 2500 N, is on its own, as in line 3."),
+      o("250 = 5000 ÷ time", why="2.5 kN = 2.5 × 1000 = 2500 N, not 250 N."),
+      o("5000 = 250 ÷ time", why="Two slips: the force goes on its own, as in line 3, and 2.5 kN = 2500 N.")],
+     "Force in N: 2.5 kN = 2500 N. 2500 = 5000 ÷ time, so time = 5000 ÷ 2500 = 2 s. A sense check: 2000 s is over half an hour.",
+     ["change in momentum", "force", "kilonewton"], carried=[4, 5], practice=True)
 
 spot("S67-63", "P1.26", 2, "A student explains how a crumple zone protects the passengers in a crash.",
      ["The crumple zone crushes during the crash.", "This increases the time taken for the car to stop.",
@@ -834,10 +834,10 @@ spot("S67-63", "P1.26", 2, "A student explains how a crumple zone protects the p
 
 spot("S67-64", "P1.28", 3,
      "A squash ball of mass 24 g is at rest. A racket hits it with an average force of 600 N for 2 ms. A student calculates the ball's speed just after it is hit.",
-     ["Change in momentum = F × t", "= 600 × 0.002", "= 1.2 kg m/s", "v = 1.2 × 0.024", "= 0.0288 m/s"], 3,
+     ["F = (mv − mu) ÷ t", "600 = (mv − mu) ÷ 0.002", "mv − mu = 600 × 0.002", "mv − mu = 1.2 kg m/s", "p = m × v", "1.2 = 0.024 × v", "v = 1.2 × 0.024", "v = 0.0288 m/s"], 6,
      [o("v = 1.2 ÷ 0.024", True),
-      o("v = 0.024 ÷ 1.2", why="That is mass ÷ momentum, upside down. v = momentum ÷ mass."),
-      o("v = 1.2 ÷ 24", why="24 g = 0.024 kg. Use the mass in kg."),
-      o("v = 24 ÷ 1.2", why="Two slips: v = momentum ÷ mass, and 24 g = 0.024 kg.")],
-     "The ball starts at rest, so its momentum after is 1.2 kg m/s. v = 1.2 ÷ 0.024 = 50 m/s.",
-     ["change in momentum", "velocity"], carried=[4], practice=True, not_with=["S67-04"])
+      o("v = 0.024 ÷ 1.2", why="That is mass ÷ momentum, upside down. Divide both sides of 1.2 = 0.024 × v by 0.024."),
+      o("v = 1.2 ÷ 24", why="24 g = 0.024 kg, as in line 6. Use the mass in kg."),
+      o("v = 24 ÷ 1.2", why="Two slips: divide the momentum by the mass, and 24 g = 0.024 kg.")],
+     "The ball starts at rest, so its momentum after is 1.2 kg m/s. 1.2 = 0.024 × v, so v = 1.2 ÷ 0.024 = 50 m/s.",
+     ["change in momentum", "velocity"], carried=[7], practice=True, not_with=["S67-04"])

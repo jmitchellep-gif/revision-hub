@@ -632,14 +632,14 @@ for b, desc, E, eff, ask in [
         d["wd"] = _r(E + use)
     v.append(d)
 numeric("S31-03", "P4.4", 1, "{desc}", "J", v,
-        "Useful energy output = efficiency × total energy supplied, with the efficiency as a decimal (40% = 0.40). Wasted energy = energy supplied − useful energy.",
+        "Efficiency = useful energy output ÷ total energy supplied, with the efficiency as a decimal (40% = 0.40). Put the numbers in, then multiply both sides by the energy supplied. Wasted energy = energy supplied − useful energy.",
         ["efficiency", "useful energy", "wasted energy"], wrong_from=["wa", "wb", "wc", "wd"])
 _split_by("S31-03", notes=("efficiency as a decimal", "efficiency as a percentage", "find the wasted energy"), levels=(1, 2, 3))
 _item("S31-03a")["tests"]["wrong_from"] = ["wa", "wc"]
 _item("S31-03b")["tests"]["wrong_from"] = ["wa", "wb", "wc"]
-_item("S31-03a")["feedback"] = "Useful energy output = efficiency × total energy supplied. The useful energy must be less than the energy supplied."
-_item("S31-03b")["feedback"] = "Change the percentage to a decimal first (40% = 0.40). Useful energy output = efficiency × total energy supplied."
-_item("S31-03c")["feedback"] = "First the useful energy: efficiency (as a decimal) × energy supplied. Then wasted energy = energy supplied − useful energy. Don't stop at the useful energy."
+_item("S31-03a")["feedback"] = "Efficiency = useful energy output ÷ total energy supplied. Put the numbers in, then multiply both sides by the energy supplied. The useful energy must be less than the energy supplied."
+_item("S31-03b")["feedback"] = "Change the percentage to a decimal first (40% = 0.40). Then efficiency = useful energy output ÷ total energy supplied: put the numbers in, then multiply both sides by the energy supplied."
+_item("S31-03c")["feedback"] = "First the useful energy: put the numbers into efficiency = useful energy output ÷ total energy supplied (efficiency as a decimal), then rearrange. Then wasted energy = energy supplied − useful energy. Don't stop at the useful energy."
 
 v = []
 for dev, p, U, form in [("A lamp", 20, 36, "by light"), ("An electric motor", 75, 1200, "to the kinetic store of its load"),
@@ -649,7 +649,7 @@ for dev, p, U, form in [("A lamp", 20, 36, "by light"), ("An electric motor", 75
     v.append({"dev": dev, "p": p, "U": _nf(U), "form": form, "u": U, "answer": _r(U / (p / 100))})
 numeric("S31-04", "P4.4", 3,
         "{dev} is {p}% efficient. It transfers {U} J of energy usefully {form}. How much energy must be supplied to it?", "J", v,
-        "Rearrange: total energy supplied = useful energy output ÷ efficiency (as a decimal). The energy supplied must be more than the useful output.",
+        "Efficiency = useful energy output ÷ total energy supplied, with the efficiency as a decimal. Put the numbers in, then rearrange to find the energy supplied. The energy supplied must be more than the useful output.",
         ["efficiency", "useful energy"], wrong_from=["u*p/100", "u*p", "u/p", "u*(100-p)/100"])
 
 v = []
@@ -776,7 +776,7 @@ twotier("S31-23", "P4.5", 2,
          o("Both give the same light, so both must be supplied with the same energy.", why="The light is only the useful part. The energy supplied also has to cover the wasted part, which is bigger for the filament lamp.", sup="Both need the same"),
          o("The filament lamp's heating helps it make light, so it needs less.", why="Heating is wasted energy for a lamp. The more a lamp wastes, the more energy must be supplied for the same light.", sup="The filament lamp"),
          o("The LED's efficiency is higher, so it needs more energy for the same light.", why="Higher efficiency means a bigger fraction of the energy supplied is useful, so less is needed for the same light.", sup="The filament lamp")],
-        "Energy supplied = useful output ÷ efficiency. Both lamps give the same useful output (10 J of light), and a larger fraction of the LED's supply becomes light, so it needs less energy supplied. The filament lamp wastes more by heating.",
+        "Efficiency = useful output ÷ energy supplied. Both lamps give the same useful output (10 J of light), and a larger fraction of the LED's supply becomes light, so it needs less energy supplied. The filament lamp wastes more by heating.",
         ["efficiency", "useful energy", "wasted energy"])
 
 typed("S31-24", "P4.5", 1,

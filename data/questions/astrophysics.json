@@ -3244,7 +3244,7 @@
      "answer": 0.26
     }
    ],
-   "feedback": "Her largest force is the same in both places: {mE} × 10 = {mE}0 N. On {b} that force lifts {mX} kg, so g = force ÷ mass = {mE}0 ÷ {mX} = {answer} N/kg.",
+   "feedback": "Her largest force is the same in both places: {mE} × 10 = {mE}0 N. On {b} that force lifts {mX} kg. Weight = mass × g, so {mE}0 = {mX} × g and g = {mE}0 ÷ {mX} = {answer} N/kg.",
    "key_terms": [
     "gravitational field strength",
     "weight",
@@ -3400,7 +3400,7 @@
      "answer": 0.23
     }
    ],
-   "feedback": "The mass is the same in both places. Mass = weight on Earth ÷ 10. Then g on the other body = its weight there ÷ mass.",
+   "feedback": "The mass is the same in both places. Put the Earth values into weight = mass × g and rearrange to find the mass. Then put that mass and the weight on {body} into weight = mass × g, and rearrange to find g.",
    "key_terms": [
     "gravitational field strength",
     "weight",
@@ -4771,7 +4771,7 @@
      "answer": 0.11
     }
    ],
-   "feedback": "Its mass stays the same. Weight on Earth = {m} × 10. Weight on {b} = {m} × 10 − {dW}. Then g on {b} = weight there ÷ {m} = {answer} N/kg.",
+   "feedback": "Its mass stays the same. Weight on Earth = {m} × 10. Weight on {b} = {m} × 10 − {dW}. Then weight = mass × g on {b}: put in the weight there and {m} kg, then divide the weight by {m} to give g = {answer} N/kg.",
    "key_terms": [
     "gravitational field strength",
     "weight",
@@ -5586,8 +5586,9 @@
    "level": 2,
    "stem": "Spot the error. A lander weighs 1110 N on Mars, where g = 3.7 N/kg. A student calculates what it would weigh on the Moon, where g = 1.6 N/kg.",
    "lines": [
-    "Mass = weight ÷ g",
-    "= 1110 ÷ 10",
+    "Weight = mass × g",
+    "1110 = mass × 10",
+    "Mass = 1110 ÷ 10",
     "= 111 kg",
     "Weight on the Moon = mass × g",
     "= 111 × 1.6",
@@ -5598,28 +5599,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 1110 ÷ 3.7",
+      "t": "1110 = mass × 3.7",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 1110 × 3.7",
+      "t": "1110 = mass ÷ 3.7",
       "ok": false,
-      "why": "Mass = weight ÷ g, so divide by Mars's g: 1110 ÷ 3.7 = 300 kg."
+      "why": "Weight = mass × g, so the mass is multiplied by Mars's g, 3.7 N/kg."
      },
      {
-      "t": "= 1110 ÷ 1.6",
+      "t": "1110 = mass × 1.6",
       "ok": false,
-      "why": "The 1110 N was measured on Mars, so use Mars's g, 3.7 N/kg. The Moon's g is used later, in line 5."
+      "why": "The 1110 N was measured on Mars, so use Mars's g, 3.7 N/kg. The Moon's g is used later, in line 6."
      },
      {
-      "t": "= 1110 × 1.6",
+      "t": "1110 = mass ÷ 1.6",
       "ok": false,
-      "why": "Two slips: divide, don't multiply, and use Mars's g (3.7 N/kg), where the 1110 N was measured."
+      "why": "Two slips: weight = mass × g, so multiply, and use Mars's g (3.7 N/kg), where the 1110 N was measured."
      }
     ]
    },
-   "feedback": "The weight was measured on Mars, so mass = 1110 ÷ 3.7 = 300 kg. On the Moon: 300 × 1.6 = 480 N. Lines 3, 5 and 6 are wrong only because of line 2.",
+   "feedback": "The weight was measured on Mars, so 1110 = mass × 3.7 and mass = 1110 ÷ 3.7 = 300 kg. On the Moon: 300 × 1.6 = 480 N. Lines 3, 4, 6 and 7 are wrong only because of line 2.",
    "key_terms": [
     "weight",
     "mass",
@@ -5627,8 +5628,9 @@
    ],
    "carried": [
     2,
-    4,
-    5
+    3,
+    5,
+    6
    ],
    "not_with": [
     "S61-29",
@@ -5722,7 +5724,7 @@
      "answer": 50
     }
    ],
-   "feedback": "Its mass is the same on both worlds: mass = weight ÷ g = {Ws} ÷ {g} = {m} kg. On the Earth, weight = {m} × 10 = {answer} N.",
+   "feedback": "Its mass is the same on both worlds. Weight = mass × g, so {Ws} = mass × {g} and mass = {Ws} ÷ {g} = {m} kg. On the Earth, weight = {m} × 10 = {answer} N.",
    "key_terms": [
     "weight",
     "mass",
@@ -10679,7 +10681,7 @@
      "answer": 153300
     }
    ],
-   "feedback": "Rearrange v = 2πr ÷ T to get T = 2πr ÷ v, with r in m and v in m/s: then T is in seconds.",
+   "feedback": "v = 2πr ÷ T, with r in m and v in m/s. Put the numbers in, then rearrange to find T, in seconds.",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -10781,7 +10783,7 @@
      "answer": 5570
     }
    ],
-   "feedback": "Rearrange v = 2πr ÷ T to get T = 2πr ÷ v, with r in m and v in m/s: then T is in seconds.",
+   "feedback": "v = 2πr ÷ T, with r in m and v in m/s. Put the numbers in, then rearrange to find T, in seconds.",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -10885,7 +10887,7 @@
      "answer": 1.774
     }
    ],
-   "feedback": "T = 2πr ÷ v gives the time period in seconds (r in m, v in m/s). One day is 24 × 3600 = 86 400 s, so divide by 86 400 for days.",
+   "feedback": "Put the numbers into v = 2πr ÷ T (r in m, v in m/s), then rearrange to find T in seconds. One day is 24 × 3600 = 86 400 s, so divide by 86 400 for days.",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -10958,7 +10960,7 @@
      "answer": 42220000
     }
    ],
-   "feedback": "Rearrange v = 2πr ÷ T to get r = v × T ÷ 2π, with v in m/s and T in s: then r is in metres.",
+   "feedback": "v = 2πr ÷ T, with v in m/s and T in s. Put the numbers in, then rearrange to find r, in metres.",
    "key_terms": [
     "orbital radius",
     "orbital speed",
@@ -11030,7 +11032,7 @@
      "answer": 9380000
     }
    ],
-   "feedback": "Rearrange v = 2πr ÷ T to get r = v × T ÷ 2π, with v in m/s and T in s: then r is in metres.",
+   "feedback": "v = 2πr ÷ T, with v in m/s and T in s. Put the numbers in, then rearrange to find r, in metres.",
    "key_terms": [
     "orbital radius",
     "orbital speed",
@@ -11103,7 +11105,7 @@
      "answer": 1218000000
     }
    ],
-   "feedback": "Rearrange v = 2πr ÷ T to get r = v × T ÷ 2π, with v in m/s and T in s: then r is in metres.",
+   "feedback": "v = 2πr ÷ T, with v in m/s and T in s. Put the numbers in, then rearrange to find r, in metres.",
    "key_terms": [
     "orbital radius",
     "orbital speed",
@@ -11416,7 +11418,7 @@
      "answer": 8069
     }
    ],
-   "feedback": "r = v × T ÷ 2π gives the orbital radius, measured from the Earth's centre (with v in m/s and T in s, r is in m). The height above the surface is r − the Earth's radius.",
+   "feedback": "Put the numbers into v = 2πr ÷ T (v in m/s, T in s), then rearrange to find r, in m. This is the orbital radius, measured from the Earth's centre. The height above the surface is r − the Earth's radius.",
    "key_terms": [
     "orbital radius",
     "orbital speed",
@@ -11595,7 +11597,7 @@
      "answer": 2.001
     }
    ],
-   "feedback": "First find the time period: T = 2πr ÷ v, in seconds. One day is 86 400 s, so the number of orbits = 86 400 ÷ T.",
+   "feedback": "First find the time period: put the numbers into v = 2πr ÷ T, then rearrange to find T, in seconds. One day is 86 400 s, so the number of orbits = 86 400 ÷ T.",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -11763,60 +11765,60 @@
    "spec": "P8.6",
    "type": "columns",
    "level": 2,
-   "stem": "v = 2πr ÷ T. Choose the correct rearrangement in each column.",
+   "stem": "v = 2πr ÷ T. Choose the next line of working in each column.",
    "columns": [
     {
-     "q": "T =",
+     "q": "7600 = 2π × 6.8 × 10⁶ ÷ T",
      "options": [
       {
-       "t": "2πr ÷ v",
+       "t": "T = 2π × 6.8 × 10⁶ ÷ 7600",
        "ok": true,
        "why": ""
       },
       {
-       "t": "v ÷ 2πr",
+       "t": "T = 7600 ÷ (2π × 6.8 × 10⁶)",
        "ok": false,
-       "why": "That is upside down. Multiply both sides by T, then divide by v: T = 2πr ÷ v."
+       "why": "That is upside down. Multiply both sides by T, then divide by 7600."
       },
       {
-       "t": "2πr × v",
+       "t": "T = 2π × 6.8 × 10⁶ × 7600",
        "ok": false,
-       "why": "v = 2πr ÷ T, so T = 2πr ÷ v: divide by v, don't multiply."
+       "why": "Multiply both sides by T, then divide by 7600, don't multiply."
       },
       {
-       "t": "v × r ÷ 2π",
+       "t": "T = 7600 × 6.8 × 10⁶ ÷ 2π",
        "ok": false,
-       "why": "Multiply both sides by T, then divide by v: T = 2πr ÷ v."
+       "why": "Multiply both sides by T, then divide by 7600: T = 2π × 6.8 × 10⁶ ÷ 7600."
       }
      ]
     },
     {
-     "q": "r =",
+     "q": "3000 = 2π × r ÷ 86 400",
      "options": [
       {
-       "t": "v × T ÷ 2π",
+       "t": "r = 3000 × 86 400 ÷ 2π",
        "ok": true,
        "why": ""
       },
       {
-       "t": "2π ÷ (v × T)",
+       "t": "r = 2π ÷ (3000 × 86 400)",
        "ok": false,
-       "why": "That is upside down. Multiply both sides by T, then divide by 2π: r = vT ÷ 2π."
+       "why": "That is upside down. Multiply both sides by 86 400, then divide by 2π."
       },
       {
-       "t": "2π × v × T",
+       "t": "r = 2π × 3000 × 86 400",
        "ok": false,
-       "why": "Divide by 2π, don't multiply: r = vT ÷ 2π."
+       "why": "Divide by 2π, don't multiply: r = 3000 × 86 400 ÷ 2π."
       },
       {
-       "t": "v ÷ (2π × T)",
+       "t": "r = 3000 ÷ (2π × 86 400)",
        "ok": false,
-       "why": "Multiply both sides by T first: vT = 2πr, so r = vT ÷ 2π."
+       "why": "Multiply both sides by 86 400 first: 3000 × 86 400 = 2π × r."
       }
      ]
     }
    ],
-   "feedback": "From v = 2πr ÷ T: multiply both sides by T to get vT = 2πr. Then T = 2πr ÷ v, or r = vT ÷ 2π.",
+   "feedback": "Multiply both sides by T, then divide by 7600: T = 2π × 6.8 × 10⁶ ÷ 7600. Multiply both sides by 86 400, then divide by 2π: r = 3000 × 86 400 ÷ 2π.",
    "key_terms": [
     "rearranging",
     "orbital speed"
@@ -12761,14 +12763,15 @@
    "level": 3,
    "stem": "Spot the error. A BeiDou navigation satellite moves at 3780 m/s and takes 12.9 hours (46 440 s) to orbit the Earth once. The Earth's radius, R, is 6370 km. A student calculates the satellite's orbital radius, r, and its height above the Earth's surface, h.",
    "lines": [
-    "r = v × T ÷ (2 × π)",
-    "= 3780 × 46 440 ÷ (2 × π)",
-    "= 2.79 × 10⁷ m",
+    "v = 2 × π × r ÷ T",
+    "3780 = 2 × π × r ÷ 46 440",
+    "r = 3780 × 46 440 ÷ (2 × π)",
+    "r = 2.79 × 10⁷ m",
     "h = r + R",
     "= 2.79 × 10⁷ + 6.37 × 10⁶",
     "= 3.43 × 10⁷ m"
    ],
-   "wrong": 3,
+   "wrong": 4,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -12800,8 +12803,8 @@
     "rearranging"
    ],
    "carried": [
-    4,
-    5
+    5,
+    6
    ],
    "use": [
     "check",
@@ -13162,7 +13165,7 @@
      "answer": 113.3
     }
    ],
-   "feedback": "The orbital radius is measured from the centre: r = {Rs} km + {h} km = {rk} km = {rm} m. T = 2πr ÷ v = 2π × {rm} ÷ {vs} = {Tsec} s. Divide by 60 for minutes: {ans3} minutes.",
+   "feedback": "The orbital radius is measured from the centre: r = {Rs} km + {h} km = {rk} km = {rm} m. v = 2πr ÷ T, so {vs} = 2π × {rm} ÷ T and T = 2π × {rm} ÷ {vs} = {Tsec} s. Divide by 60 for minutes: {ans3} minutes.",
    "key_terms": [
     "time period",
     "orbital radius",
@@ -13264,7 +13267,7 @@
      "answer": 58940000
     }
    ],
-   "feedback": "In one orbit it goes once round the circle in one time period. Distance = speed × time, with the time in seconds: {vs} × {Tsec} = {ans} m. That distance is 2πr.",
+   "feedback": "In one orbit it goes once round the circle in one time period. Speed = distance ÷ time, with the time in seconds, so {vs} = distance ÷ {Tsec} and distance = {vs} × {Tsec} = {ans} m. That distance is 2πr.",
    "key_terms": [
     "orbital speed",
     "time period",
@@ -13424,7 +13427,7 @@
      "answer": 16490
     }
    ],
-   "feedback": "Orbital speed = distance ÷ time from the graph: {Ds} thousand km in 40 minutes = {Ds} × 10⁶ m ÷ 2400 s = {vs} m/s. Then T = 2πr ÷ v = 2π × {r} ÷ {vs} = {ans3} s.",
+   "feedback": "Orbital speed = distance ÷ time from the graph: {Ds} thousand km in 40 minutes = {Ds} × 10⁶ m ÷ 2400 s = {vs} m/s. Then v = 2πr ÷ T, so {vs} = 2π × {r} ÷ T and T = 2π × {r} ÷ {vs} = {ans3} s.",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -13923,9 +13926,9 @@
    "stem": "Spot the error. The Earth's orbital radius is 1.50 × 10¹¹ m and its orbital speed is 29 800 m/s. A student calculates its time period in days.",
    "lines": [
     "v = 2 × π × r ÷ T",
-    "So T = 2 × π × r ÷ v",
-    "= 2 × π × 1.50 × 10¹¹ ÷ 29 800",
-    "= 3.16 × 10⁷ s",
+    "29 800 = 2 × π × 1.50 × 10¹¹ ÷ T",
+    "T = 2 × π × 1.50 × 10¹¹ ÷ 29 800",
+    "T = 3.16 × 10⁷ s",
     "In days, T = 3.16 × 10⁷ ÷ 3600",
     "= 8780 days"
    ],
@@ -13977,37 +13980,37 @@
    "stem": "Spot the error. The Hubble Space Telescope has an orbital speed of 7590 m/s and a time period of 5730 s. A student calculates its orbital radius.",
    "lines": [
     "v = 2 × π × r ÷ T",
-    "So r = 2 × π ÷ (v × T)",
-    "= 2 × π ÷ (7590 × 5730)",
-    "= 1.44 × 10⁻⁷ m"
+    "7590 = 2 × π × r ÷ 5730",
+    "r = 2 × π ÷ (7590 × 5730)",
+    "r = 1.44 × 10⁻⁷ m"
    ],
-   "wrong": 1,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So r = v × T ÷ (2 × π)",
+      "t": "r = 7590 × 5730 ÷ (2 × π)",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So r = 2 × π × v ÷ T",
+      "t": "r = 2 × π × 7590 ÷ 5730",
       "ok": false,
-      "why": "Multiply both sides by T first: v × T = 2 × π × r. Then divide by 2 × π."
+      "why": "Multiply both sides by 5730 first: 7590 × 5730 = 2 × π × r. Then divide by 2 × π."
      },
      {
-      "t": "So r = v ÷ (2 × π × T)",
+      "t": "r = 7590 ÷ (2 × π × 5730)",
       "ok": false,
-      "why": "T should multiply v, not divide it: v × T = 2 × π × r."
+      "why": "5730 should multiply 7590, not divide it: 7590 × 5730 = 2 × π × r."
      },
      {
-      "t": "So r = 2 × π × T ÷ v",
+      "t": "r = 2 × π × 5730 ÷ 7590",
       "ok": false,
-      "why": "That is upside down. v × T = 2 × π × r, so r = v × T ÷ (2 × π)."
+      "why": "That is upside down. 7590 × 5730 = 2 × π × r, so r = 7590 × 5730 ÷ (2 × π)."
      }
     ]
    },
-   "feedback": "v × T = 2 × π × r, so r = v × T ÷ (2 × π) = 7590 × 5730 ÷ (2 × π) = 6.92 × 10⁶ m. A radius of 10⁻⁷ m is clearly not sensible for an orbit.",
+   "feedback": "Multiply both sides of line 2 by 5730: 7590 × 5730 = 2 × π × r. Then divide by 2 × π: r = 7590 × 5730 ÷ (2 × π) = 6.92 × 10⁶ m. A radius of 10⁻⁷ m is clearly not sensible for an orbit.",
    "key_terms": [
     "orbital radius",
     "rearranging"
@@ -14016,7 +14019,6 @@
     "practice"
    ],
    "carried": [
-    2,
     3
    ],
    "source": "original"
@@ -22876,7 +22878,7 @@
      "answer": 4500000
     }
    ],
-   "feedback": "Use change in wavelength ÷ reference wavelength = velocity ÷ speed of light. The reference wavelength is the laboratory value. Rearranged: v = Δλ ÷ λ₀ × c.",
+   "feedback": "Use change in wavelength ÷ reference wavelength = velocity ÷ speed of light. The reference wavelength is the laboratory value. Put the numbers in, then multiply both sides by c to find v.",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -22966,7 +22968,7 @@
      "answer": 12000000
     }
    ],
-   "feedback": "Use change in wavelength ÷ reference wavelength = velocity ÷ speed of light. The reference wavelength is the laboratory value. Rearranged: v = Δλ ÷ λ₀ × c.",
+   "feedback": "Use change in wavelength ÷ reference wavelength = velocity ÷ speed of light. The reference wavelength is the laboratory value. Put the numbers in, then multiply both sides by c to find v.",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -23056,7 +23058,7 @@
      "answer": 9000
     }
    ],
-   "feedback": "Use change in wavelength ÷ reference wavelength = velocity ÷ speed of light. The reference wavelength is the laboratory value. Rearranged: v = Δλ ÷ λ₀ × c.",
+   "feedback": "Use change in wavelength ÷ reference wavelength = velocity ÷ speed of light. The reference wavelength is the laboratory value. Put the numbers in, then multiply both sides by c to find v.",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -23157,7 +23159,7 @@
      "answer": 7.77
     }
    ],
-   "feedback": "Rearrange Δλ ÷ λ₀ = v ÷ c to get Δλ = λ₀ × v ÷ c. A galaxy moving away has red-shift, so the wavelength we detect is λ₀ + Δλ. Use v in m/s: km/s × 1000.",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c, with v in m/s (km/s × 1000). Put the numbers in, then multiply both sides by λ₀ to find Δλ. A galaxy moving away has red-shift, so the wavelength we detect is λ₀ + Δλ.",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -23259,7 +23261,7 @@
      "answer": 554.26
     }
    ],
-   "feedback": "Rearrange Δλ ÷ λ₀ = v ÷ c to get Δλ = λ₀ × v ÷ c. A galaxy moving away has red-shift, so the wavelength we detect is λ₀ + Δλ. Use v in m/s: km/s × 1000.",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c, with v in m/s (km/s × 1000). Put the numbers in, then multiply both sides by λ₀ to find Δλ. A galaxy moving away has red-shift, so the wavelength we detect is λ₀ + Δλ.",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -23365,7 +23367,7 @@
      "answer": 5.18
     }
    ],
-   "feedback": "Rearrange Δλ ÷ λ₀ = v ÷ c to get Δλ = λ₀ × v ÷ c. A galaxy moving away has red-shift, so the wavelength we detect is λ₀ + Δλ. Use v in m/s: km/s × 1000.",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c, with v in m/s (km/s × 1000). Put the numbers in, then multiply both sides by λ₀ to find Δλ. A galaxy moving away has red-shift, so the wavelength we detect is λ₀ + Δλ.",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -23536,7 +23538,7 @@
      "answer": 518
     }
    ],
-   "feedback": "Rearrange Δλ ÷ λ₀ = v ÷ c to get λ₀ = Δλ × c ÷ v.",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c. Put the numbers in and work out v ÷ c. Then rearrange to find λ₀: divide the change in wavelength by that value.",
    "key_terms": [
     "reference wavelength",
     "red-shift",
@@ -23597,7 +23599,7 @@
      "C": 300000000.0
     }
    ],
-   "feedback": "Read the change in wavelength at {d} million light years: {D} nm. Then v = Δλ ÷ λ₀ × c = {D} ÷ 500 × 3.0 × 10⁸.",
+   "feedback": "Read the change in wavelength at {d} million light years: {D} nm. Then Δλ ÷ λ₀ = v ÷ c, so {D} ÷ 500 = v ÷ (3.0 × 10⁸) and v = {D} ÷ 500 × 3.0 × 10⁸.",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -23654,30 +23656,30 @@
    "spec": "P8.16",
    "type": "mcq",
    "level": 2,
-   "stem": "Which equation gives the velocity, v, of a galaxy from the change in wavelength Δλ, the reference wavelength λ₀ and the speed of light c?",
+   "stem": "A spectral line with a reference wavelength of 500 nm is red-shifted by 10 nm. Take the speed of light as 3.0 × 10⁸ m/s. A student writes Δλ ÷ λ₀ = v ÷ c, then 10 ÷ 500 = v ÷ (3.0 × 10⁸). What should the next line be?",
    "options": [
     {
-     "t": "v = Δλ × c ÷ λ₀",
+     "t": "v = 10 × 3.0 × 10⁸ ÷ 500",
      "ok": true,
      "why": ""
     },
     {
-     "t": "v = λ₀ × c ÷ Δλ",
+     "t": "v = 500 × 3.0 × 10⁸ ÷ 10",
      "ok": false,
-     "why": "That is upside down. Start from Δλ ÷ λ₀ = v ÷ c and multiply both sides by c."
+     "why": "That is upside down. Multiply both sides of 10 ÷ 500 = v ÷ (3.0 × 10⁸) by 3.0 × 10⁸."
     },
     {
-     "t": "v = Δλ × λ₀ ÷ c",
+     "t": "v = 10 × 500 ÷ (3.0 × 10⁸)",
      "ok": false,
-     "why": "Multiply both sides of Δλ ÷ λ₀ = v ÷ c by c: v = Δλ × c ÷ λ₀."
+     "why": "Multiply both sides by 3.0 × 10⁸, don't divide: v = 10 × 3.0 × 10⁸ ÷ 500."
     },
     {
-     "t": "v = c ÷ (Δλ × λ₀)",
+     "t": "v = 3.0 × 10⁸ ÷ (10 × 500)",
      "ok": false,
-     "why": "Multiply both sides of Δλ ÷ λ₀ = v ÷ c by c: v = Δλ × c ÷ λ₀."
+     "why": "The 500 divides the 10, so it stays underneath: v = 10 × 3.0 × 10⁸ ÷ 500."
     }
    ],
-   "feedback": "Δλ ÷ λ₀ = v ÷ c. Multiply both sides by c: v = Δλ × c ÷ λ₀.",
+   "feedback": "10 ÷ 500 = v ÷ (3.0 × 10⁸). Multiply both sides by 3.0 × 10⁸: v = 10 × 3.0 × 10⁸ ÷ 500 = 6.0 × 10⁶ m/s.",
    "key_terms": [
     "rearranging",
     "red-shift"
@@ -23828,43 +23830,45 @@
    "lines": [
     "Δλ = 682.24 − 656",
     "= 26.24 nm",
-    "v = Δλ ÷ λ₀ × c",
-    "= 26.24 ÷ 682.24 × 3.0 × 10⁸",
-    "= 1.15 × 10⁷ m/s"
+    "Δλ ÷ λ₀ = v ÷ c",
+    "26.24 ÷ 682.24 = v ÷ (3.0 × 10⁸)",
+    "v = 26.24 ÷ 682.24 × 3.0 × 10⁸",
+    "v = 1.15 × 10⁷ m/s"
    ],
    "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 26.24 ÷ 656 × 3.0 × 10⁸",
+      "t": "26.24 ÷ 656 = v ÷ (3.0 × 10⁸)",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 682.24 ÷ 656 × 3.0 × 10⁸",
+      "t": "682.24 ÷ 656 = v ÷ (3.0 × 10⁸)",
       "ok": false,
       "why": "Use the change in wavelength, 26.24 nm, on top, not the observed wavelength. This gives a speed faster than light."
      },
      {
-      "t": "= 656 ÷ 26.24 × 3.0 × 10⁸",
+      "t": "656 ÷ 26.24 = v ÷ (3.0 × 10⁸)",
       "ok": false,
       "why": "That is upside down: Δλ goes on top, λ₀ underneath. This gives a speed faster than light."
      },
      {
-      "t": "= 26.24 ÷ 682.24 ÷ (3.0 × 10⁸)",
+      "t": "26.24 ÷ 682.24 = v × (3.0 × 10⁸)",
       "ok": false,
-      "why": "Multiplying by c was right. The mistake is underneath: λ₀ is the reference wavelength, 656 nm, not the observed 682.24 nm."
+      "why": "Two slips: λ₀ is the reference wavelength, 656 nm, not the observed 682.24 nm, and the right-hand side is v ÷ c."
      }
     ]
    },
-   "feedback": "λ₀ is the reference (laboratory) wavelength, 656 nm, not the observed 682.24 nm. v = 26.24 ÷ 656 × 3.0 × 10⁸ = 1.2 × 10⁷ m/s.",
+   "feedback": "λ₀ is the reference (laboratory) wavelength, 656 nm, not the observed 682.24 nm. 26.24 ÷ 656 = v ÷ (3.0 × 10⁸), so v = 26.24 ÷ 656 × 3.0 × 10⁸ = 1.2 × 10⁷ m/s.",
    "key_terms": [
     "reference wavelength",
     "red-shift"
    ],
    "carried": [
-    4
+    4,
+    5
    ],
    "not_with": [
     "S81-11",
@@ -23888,13 +23892,14 @@
    "lines": [
     "v = 3000 × 1000",
     "= 3.0 × 10⁶ m/s",
-    "Δλ = λ₀ × v ÷ c",
-    "= 393 × 3.0 × 10⁶ ÷ (3.0 × 10⁸)",
-    "= 3.93 nm",
+    "Δλ ÷ λ₀ = v ÷ c",
+    "Δλ ÷ 393 = 3.0 × 10⁶ ÷ (3.0 × 10⁸)",
+    "Δλ = 393 × 3.0 × 10⁶ ÷ (3.0 × 10⁸)",
+    "Δλ = 3.93 nm",
     "λ = 393 − 3.93",
     "= 389.07 nm"
    ],
-   "wrong": 5,
+   "wrong": 6,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -23920,13 +23925,13 @@
      }
     ]
    },
-   "feedback": "Lines 1 to 5 are right. The galaxy is moving away, so its light is red-shifted to a longer wavelength: add the change. λ = 393 + 3.93 = 396.93 nm.",
+   "feedback": "Lines 1 to 6 are right. The galaxy is moving away, so its light is red-shifted to a longer wavelength: add the change. λ = 393 + 3.93 = 396.93 nm.",
    "key_terms": [
     "red-shift",
     "reference wavelength"
    ],
    "carried": [
-    6
+    7
    ],
    "not_with": [
     "S81-12"
@@ -23947,8 +23952,9 @@
    "stem": "Spot the error. In a laboratory, a sodium line has a wavelength of 589 nm. In light from a galaxy it is red-shifted by 14.725 nm. Take the speed of light as 3.0 × 10⁸ m/s. A student calculates the galaxy's velocity.",
    "lines": [
     "v ÷ c = λ₀ ÷ Δλ",
+    "v ÷ (3.0 × 10⁸) = 589 ÷ 14.725",
     "v = 589 ÷ 14.725 × 3.0 × 10⁸",
-    "= 1.2 × 10¹⁰ m/s"
+    "v = 1.2 × 10¹⁰ m/s"
    ],
    "wrong": 0,
    "fix": {
@@ -23976,7 +23982,7 @@
      }
     ]
    },
-   "feedback": "Δλ ÷ λ₀ = v ÷ c, so v = 14.725 ÷ 589 × 3.0 × 10⁸ = 7.5 × 10⁶ m/s. The student's answer is faster than light, a sign the equation was upside down.",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c, so 14.725 ÷ 589 = v ÷ (3.0 × 10⁸) and v = 14.725 ÷ 589 × 3.0 × 10⁸ = 7.5 × 10⁶ m/s. The student's answer is faster than light, a sign the equation was upside down.",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -23987,7 +23993,8 @@
    ],
    "carried": [
     1,
-    2
+    2,
+    3
    ],
    "source": "original",
    "route": "4PH1"
@@ -24002,10 +24009,12 @@
    "lines": [
     "Δλ = 490.86 − 486",
     "= 4.86 nm",
+    "Δλ ÷ λ₀ = v ÷ c",
+    "4.86 ÷ 486 = v ÷ (3.0 × 10⁸)",
     "v = 4.86 ÷ 486 × 3.0 × 10⁸",
     "= 3.0 × 10⁶ km/s"
    ],
-   "wrong": 3,
+   "wrong": 5,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -24027,11 +24036,11 @@
      {
       "t": "= 3.0 × 10³ m/s",
       "ok": false,
-      "why": "The answer from line 3 is 3.0 × 10⁶ m/s. In km/s it is 3000 km/s."
+      "why": "The answer from line 5 is 3.0 × 10⁶ m/s. In km/s it is 3000 km/s."
      }
     ]
    },
-   "feedback": "Line 3 gives the velocity in m/s, because c was in m/s: 3.0 × 10⁶ m/s. In km/s, divide by 1000: 3000 km/s.",
+   "feedback": "Line 5 gives the velocity in m/s, because c was in m/s: 3.0 × 10⁶ m/s. In km/s, divide by 1000: 3000 km/s.",
    "key_terms": [
     "red-shift",
     "speed of light"
@@ -24050,13 +24059,14 @@
    "level": 2,
    "stem": "Spot the error. In a laboratory, a magnesium line has a wavelength of 518 nm. A galaxy is moving away at 4.5 × 10⁶ m/s. Take the speed of light as 3.0 × 10⁸ m/s. A student calculates the line's wavelength in light from the galaxy.",
    "lines": [
-    "Δλ = λ₀ × v ÷ c",
-    "= 518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸)",
+    "Δλ ÷ λ₀ = v ÷ c",
+    "Δλ ÷ 518 = 4.5 × 10⁶ ÷ (3.0 × 10⁸)",
+    "Δλ = 518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸)",
     "= 0.777 nm",
     "λ = 518 + 0.777",
     "= 518.8 nm"
    ],
-   "wrong": 2,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -24082,7 +24092,7 @@
      }
     ]
    },
-   "feedback": "518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 518 × 0.015 = 7.77 nm (a power-of-ten slip in line 3). The new wavelength is 518 + 7.77 = 525.8 nm.",
+   "feedback": "518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 518 × 0.015 = 7.77 nm (a power-of-ten slip in line 4). The new wavelength is 518 + 7.77 = 525.8 nm.",
    "key_terms": [
     "red-shift",
     "reference wavelength"
@@ -24091,8 +24101,8 @@
     "practice"
    ],
    "carried": [
-    3,
-    4
+    4,
+    5
    ],
    "source": "original",
    "route": "4PH1"

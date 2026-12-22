@@ -247,9 +247,9 @@ numeric("S43-11", "P5.19", 2, "{txt}", "{u}", v,
         ["kinetic energy", "kelvin", "proportional"],
         wrong_from=["E1*t2/t1", "E1*T1/T2", "E1*(T2-T1)/T1", "T2", "t1*E2/E1", "T1*E1/E2-273", "E1*T2/T1/1000"])
 _split_by("S43-11", notes=("kelvin", "Celsius", "find the temperature"), levels=(2, 2, 3))
-_set("S43-11a", feedback="The average kinetic energy is proportional to the kelvin temperature: new energy = old energy × T₂ ÷ T₁.")
-_set("S43-11b", feedback="Change both temperatures to kelvin (+ 273) first. Then new energy = old energy × T₂ ÷ T₁. Using the Celsius values gives the wrong answer.")
-_set("S43-11c", feedback="Change the starting temperature to kelvin (+ 273). The kelvin temperature changes by the same factor as the energy: T₂ = T₁ × E₂ ÷ E₁. Then subtract 273 to give the answer in °C.")
+_set("S43-11a", feedback="The average kinetic energy is proportional to the kelvin temperature: put the numbers into E₂ ÷ E₁ = T₂ ÷ T₁, then multiply both sides by E₁ to find the new energy.")
+_set("S43-11b", feedback="Change both temperatures to kelvin (+ 273) first. Then put the numbers into E₂ ÷ E₁ = T₂ ÷ T₁ and multiply both sides by E₁ to find the new energy. Using the Celsius values gives the wrong answer.")
+_set("S43-11c", feedback="Change the starting temperature to kelvin (+ 273). The kelvin temperature changes by the same factor as the energy: put the numbers into E₂ ÷ E₁ = T₂ ÷ T₁ and multiply both sides by T₁ to find T₂. Then subtract 273 to give the answer in °C.")
 
 typed("S43-12", "P5.19", 1, "Complete the sentence. The kelvin temperature of a gas is ______ to the average kinetic energy of its molecules.", "One or two words",
       ["proportional", "in direct proportion", "proportionate", "linked proportionally"],
@@ -576,13 +576,13 @@ for i, (b, t1, t2, p1, p2) in enumerate([
         ans, unit, P2 = T2 - 273, "°C", p2
     v.append({"txt": txt, "u": unit, "p1": p1, "P2": P2, "T1": T1, "T2": T2, "t1": T1 - 273, "t2": T2 - 273, "answer": r6(ans), "_b": b})
 numeric("S44-11", "P5.21", 1, "{txt}", "{u}", v,
-        "Use p₁ ÷ T₁ = p₂ ÷ T₂ with the temperatures in kelvin (°C + 273). Rearranged: p₂ = p₁ × T₂ ÷ T₁, or T₂ = T₁ × p₂ ÷ p₁.",
+        "Put the numbers into p₁ ÷ T₁ = p₂ ÷ T₂, with the temperatures in kelvin (°C + 273), then rearrange to find the unknown.",
         ["pressure", "kelvin"],
         wrong_from=["p1*t2/t1", "p1*T1/T2", "T2", "t1*P2/p1", "T1*p1/P2-273", "p1*(T2-T1)", "p1+T2-T1"])
 _split_by("S44-11", notes=("kelvin", "Celsius", "find the temperature"))
-_set("S44-11a", feedback="Use p₁ ÷ T₁ = p₂ ÷ T₂, rearranged to p₂ = p₁ × T₂ ÷ T₁. A hotter gas has a higher pressure, a cooler one a lower pressure.")
-_set("S44-11b", feedback="Change both temperatures to kelvin first (°C + 273), then p₂ = p₁ × T₂ ÷ T₁. Not converting to kelvin is the most common way marks are lost on this calculation.")
-_set("S44-11c", feedback="Change the starting temperature to kelvin (°C + 273). Rearrange p₁ ÷ T₁ = p₂ ÷ T₂ to T₂ = T₁ × p₂ ÷ p₁, then subtract 273 to give the answer in °C.")
+_set("S44-11a", feedback="Put the numbers into p₁ ÷ T₁ = p₂ ÷ T₂, then multiply both sides by T₂ to find p₂. A hotter gas has a higher pressure, a cooler one a lower pressure.")
+_set("S44-11b", feedback="Change both temperatures to kelvin first (°C + 273). Then put the numbers into p₁ ÷ T₁ = p₂ ÷ T₂ and multiply both sides by T₂ to find p₂. Not converting to kelvin is the most common way marks are lost on this calculation.")
+_set("S44-11c", feedback="Change the starting temperature to kelvin (°C + 273). Put the numbers into p₁ ÷ T₁ = p₂ ÷ T₂ and rearrange to find T₂, then subtract 273 to give the answer in °C.")
 
 cols("S44-12", "P5.21", 1, "Which equation should be used for each situation? Choose one answer in each column.",
      [("A sealed, rigid can of gas is heated",
@@ -646,13 +646,13 @@ multi("S44-15", "P5.21", 2, "Which of these must be true for p₁ ÷ T₁ = p₂
       ["pressure", "kelvin", "volume"], not_with=["S44-12", "S44-13", "S44-23"])
 
 spot("S44-16", "P5.21", 3, "A sealed, rigid can holds gas at 100 kPa and 17 °C. A student calculates the temperature at which its pressure would be 150 kPa.",
-     ["T₁ = 17 + 273", "= 290 K", "p₁ ÷ T₁ = p₂ ÷ T₂", "T₂ = p₁ × T₁ ÷ p₂", "= 100 × 290 ÷ 150", "= 193 K"], 3,
-     [o("T₂ = p₂ × T₁ ÷ p₁", True),
-      o("T₂ = p₁ × p₂ ÷ T₁", why="Check by substituting: 100 × 150 ÷ 290 is not a temperature. Rearranged, T₂ = p₂ × T₁ ÷ p₁."),
-      o("T₂ = T₁ ÷ (p₁ × p₂)", why="Rearranging p₁ ÷ T₁ = p₂ ÷ T₂ gives T₂ = p₂ × T₁ ÷ p₁."),
-      o("T₂ = p₂ ÷ (p₁ × T₁)", why="Rearranging p₁ ÷ T₁ = p₂ ÷ T₂ gives T₂ = p₂ × T₁ ÷ p₁.")],
-     "p₁ ÷ T₁ = p₂ ÷ T₂ rearranges to T₂ = p₂ × T₁ ÷ p₁ = 150 × 290 ÷ 100 = 435 K. A higher pressure needs a higher temperature, so 193 K should have looked wrong.",
-     ["pressure", "kelvin"], carried=[4, 5], not_with=["S44-13", "S44-14"])
+     ["T₁ = 17 + 273", "= 290 K", "p₁ ÷ T₁ = p₂ ÷ T₂", "100 ÷ 290 = 150 ÷ T₂", "T₂ = 100 × 290 ÷ 150", "T₂ = 193 K"], 4,
+     [o("T₂ = 150 × 290 ÷ 100", True),
+      o("T₂ = 100 × 150 ÷ 290", why="Check the units: kPa × kPa ÷ K is not a temperature. From 100 ÷ 290 = 150 ÷ T₂, T₂ = 150 × 290 ÷ 100."),
+      o("T₂ = 290 ÷ (100 × 150)", why="Multiply both sides of 100 ÷ 290 = 150 ÷ T₂ by T₂ and by 290, then divide by 100."),
+      o("T₂ = 150 ÷ (100 × 290)", why="That divides 150 by both numbers. The 290 K starts underneath, so it ends up multiplying.")],
+     "Lines 1 to 4 are right. Rearranging 100 ÷ 290 = 150 ÷ T₂ gives T₂ = 150 × 290 ÷ 100 = 435 K. A higher pressure needs a higher temperature, so 193 K should have looked wrong.",
+     ["pressure", "kelvin"], carried=[5], not_with=["S44-13", "S44-14"])
 
 v = []
 for t in [27, -73, 77, -23, 7, 107]:
@@ -690,19 +690,19 @@ for b, gas, p1, V1, p2, V2, vu in [
         p1, unit, P2, VV2 = P1, "m³", p2, ans
     v.append({"txt": txt, "u": unit, "p1": p1, "V1": VV1, "p2": P2, "V2": VV2, "answer": r6(ans), "_b": b})
 numeric("S44-18", "P5.22", 1, "{txt}", "{u}", v,
-        "Use p₁V₁ = p₂V₂. Rearranged: p₂ = p₁V₁ ÷ V₂, or V₂ = p₁V₁ ÷ p₂. Both pressures must be in the same unit, and both volumes in the same unit.",
+        "Put the numbers into p₁V₁ = p₂V₂, then divide both sides to find the unknown. Both pressures must be in the same unit, and both volumes in the same unit.",
         ["pressure", "volume"],
         wrong_from=["p1*V2/V1", "p2*V1/p1", "p1*V1/p2", "V1*V2/p1", "p1*V1*p2", "p1*V1/(p2*1000000)"])
 _split_by("S44-18", notes=("find the pressure", "find the volume", "standard form, Pa and kPa"))
-_set("S44-18a", feedback="Use p₁V₁ = p₂V₂, rearranged to p₂ = p₁V₁ ÷ V₂. A smaller volume gives a larger pressure.")
-_set("S44-18b", feedback="Rearrange p₁V₁ = p₂V₂ to V₂ = p₁V₁ ÷ p₂. A larger pressure gives a smaller volume; check your answer does that.")
-_set("S44-18c", feedback="Put both pressures in the same unit first (1 kPa = 1000 Pa), then V₂ = p₁V₁ ÷ p₂. Mixing Pa and kPa gives an answer 1000 times too big.")
+_set("S44-18a", feedback="Put the numbers into p₁V₁ = p₂V₂, then divide both sides by V₂ to find p₂. A smaller volume gives a larger pressure.")
+_set("S44-18b", feedback="Put the numbers into p₁V₁ = p₂V₂, then divide both sides by p₂ to find V₂. A larger pressure gives a smaller volume; check your answer does that.")
+_set("S44-18c", feedback="Put both pressures in the same unit first (1 kPa = 1000 Pa). Then put the numbers into p₁V₁ = p₂V₂ and divide both sides by p₂ to find V₂. Mixing Pa and kPa gives an answer 1000 times too big.")
 
 v = []
 for L1, p1, L2 in [(20, 100, 8), (24, 100, 16), (15, 120, 9), (40, 90, 30), (30, 110, 22), (28, 100, 35)]:
     v.append({"L1": L1, "p1": p1, "L2": L2, "act": "squeezed" if L2 < L1 else "allowed to expand", "answer": r6(p1 * L1 / L2)})
 numeric("S44-19", "P5.22", 3, "A narrow glass tube of the same width all the way along is sealed at one end. A column of air {L1} cm long is trapped in it at a pressure of {p1} kPa. The air is {act} at constant temperature until the column is {L2} cm long. Calculate the new pressure of the air.", "kPa", v,
-        "The tube is the same width all along, so the volume of air is proportional to the length of the column. So p₁ × L₁ = p₂ × L₂, and p₂ = p₁ × L₁ ÷ L₂.",
+        "The tube is the same width all along, so the volume of air is proportional to the length of the column. So p₁ × L₁ = p₂ × L₂: put the numbers in, then divide both sides by the new length to find p₂.",
         ["pressure", "volume"], wrong_from=["p1*L2/L1", "p1*(L1/L2)**3", "p1*(L1/L2)**2", "p1*(L1-L2)"])
 
 v = []
@@ -710,14 +710,14 @@ for h, V1 in [(10, 2.0), (20, 1.5), (30, 0.80), (15, 4.0), (5.0, 6.0), (40, 0.50
     p1 = 100 + h * 1000 * 10 / 1000
     v.append({"h": h, "hs": "%d" % h if h >= 10 else "%.1f" % h, "V1": V1, "V1s": "%.2f" % V1 if V1 < 1 else "%.1f" % V1, "p1": p1, "answer": r6(V1 * p1 / 100)})
 numeric("S44-20", "P5.22", 3, "A diver {hs} m below the surface of a lake breathes out a bubble of air with a volume of {V1s} cm³. Atmospheric pressure is 100 kPa, the density of the water is 1000 kg/m³ and g = 10 N/kg. The water is at the same temperature at every depth. Calculate the volume of the bubble as it reaches the surface.", "cm³", v,
-        "First find the total pressure on the bubble at the depth: 100 kPa + h × ρ × g. At the surface the pressure is 100 kPa. Then V₂ = p₁V₁ ÷ p₂.",
+        "First find the total pressure on the bubble at the depth: 100 kPa + h × ρ × g. At the surface the pressure is 100 kPa. Then put the numbers into p₁V₁ = p₂V₂ and divide both sides by 100 kPa to find V₂.",
         ["pressure", "volume", "atmospheric pressure"], wrong_from=["V1*h*10/100", "V1*100/p1", "V1*h*10000/100", "V1*p1", "V1*h*10"])
 
 v = []
 for p, act in [(400, "squeezed"), (500, "squeezed"), (600, "squeezed"), (750, "squeezed"), (40, "allowed to expand"), (30, "allowed to expand")]:
     v.append({"p": p, "act": act, "answer": r6(6000 / p)})
 numeric("S44-21", "P5.22", 3, "The graph shows how the pressure of a fixed mass of gas changes with its volume at constant temperature. The gas is then {act} at the same temperature until its pressure is {p} kPa. Use the graph to calculate its new volume.", "cm³", v,
-        "Read any pair of values from the graph, for example 200 kPa at 30 cm³. p × V is the same for every point (6000 here). Then V₂ = p₁V₁ ÷ p₂.",
+        "Read any pair of values from the graph, for example 200 kPa at 30 cm³. p × V is the same for every point (6000 here). Then put the numbers into p₁V₁ = p₂V₂ and divide both sides by the new pressure to find V₂.",
         ["pressure", "volume"], wrong_from=["p*20/300", "p*30/200", "p/6000", "300*120/p", "6000*p/1000"],
         graph=dict(kind="line", xlabel="volume in cm³", ylabel="pressure in kPa", xmax=120, ymax=300, xstep=20, ystep=50,
                    lines=[dict(pts=[[20, 300], [24, 250], [30, 200], [40, 150], [50, 120], [60, 100], [75, 80], [100, 60], [120, 50]])]))
@@ -778,30 +778,30 @@ typed("S44-24", "P5.22", 1, "A fixed mass of gas obeys p₁V₁ = p₂V₂ only 
       not_with=["S44-12", "S44-15"])
 
 spot("S44-25", "P5.22", 2, "Gas in a cylinder has a volume of 300 cm³ at a pressure of 2.0 × 10⁵ Pa. A student calculates its volume when the pressure is changed to 150 kPa at constant temperature.",
-     ["p₁V₁ = p₂V₂", "V₂ = p₁V₁ ÷ p₂", "= 200 000 × 300 ÷ 150", "= 400 000 cm³"], 2,
-     [o("= 200 000 × 300 ÷ 150 000", True),
-      o("= 150 000 × 300 ÷ 200 000", why="The units now match, but V₂ = p₁V₁ ÷ p₂, so 200 000 goes on top."),
-      o("= 200 × 300 ÷ 150 000", why="Both pressures must be in the same unit: 200 kPa with 150 kPa, or 200 000 Pa with 150 000 Pa."),
-      o("= 150 × 300 ÷ 200", why="Both pressures are in kPa now, but V₂ = p₁V₁ ÷ p₂, so the starting pressure goes on top.")],
-     "Both pressures must be in the same unit: 150 kPa = 150 000 Pa. V₂ = 200 000 × 300 ÷ 150 000 = 400 cm³. A volume 1000 times bigger should have looked wrong.",
-     ["pressure", "volume", "unit conversion"], carried=[3], not_with=["S44-18"])
+     ["p₁V₁ = p₂V₂", "200 000 × 300 = 150 × V₂", "V₂ = 200 000 × 300 ÷ 150", "V₂ = 400 000 cm³"], 1,
+     [o("200 000 × 300 = 150 000 × V₂", True),
+      o("150 000 × 300 = 200 000 × V₂", why="The units now match, but 200 000 Pa is the starting pressure, so it goes with the starting volume, 300 cm³."),
+      o("200 × 300 = 150 000 × V₂", why="Both pressures must be in the same unit: 200 kPa with 150 kPa, or 200 000 Pa with 150 000 Pa."),
+      o("150 × 300 = 200 × V₂", why="Both pressures are in kPa now, but the starting pressure, 200 kPa, goes with the starting volume.")],
+     "Both pressures must be in the same unit: 150 kPa = 150 000 Pa. So 200 000 × 300 = 150 000 × V₂ and V₂ = 200 000 × 300 ÷ 150 000 = 400 cm³. A volume 1000 times bigger should have looked wrong.",
+     ["pressure", "volume", "unit conversion"], carried=[2, 3], not_with=["S44-18"])
 
 # ---- S44 Spot the error practice ----
 spot("S44-61", "P5.21", 2, "A sealed, rigid can holds gas at 150 kPa and 27 °C. A student calculates the pressure when the gas is heated to 87 °C.",
-     ["p₂ = p₁ × T₂ ÷ T₁", "= 150 × 87 ÷ 27", "= 483 kPa"], 1,
-     [o("= 150 × 360 ÷ 300", True),
-      o("= 150 × 300 ÷ 360", why="The temperatures are now in kelvin, but T₂ goes on top: p₂ = p₁ × T₂ ÷ T₁."),
-      o("= 150 × 360 ÷ 27", why="Both temperatures must be in kelvin: 27 °C is 300 K."),
-      o("= 150 × 27 ÷ 360", why="Both temperatures must be in kelvin (27 °C is 300 K), and T₂ goes on top: p₂ = p₁ × T₂ ÷ T₁.")],
-     "Change both temperatures to kelvin: 300 K and 360 K. p₂ = 150 × 360 ÷ 300 = 180 kPa. Using °C is the most common way marks are lost on this calculation.",
-     ["pressure", "kelvin"], carried=[2], practice=True)
+     ["p₁ ÷ T₁ = p₂ ÷ T₂", "150 ÷ 27 = p₂ ÷ 87", "p₂ = 150 × 87 ÷ 27", "p₂ = 483 kPa"], 1,
+     [o("150 ÷ 300 = p₂ ÷ 360", True),
+      o("150 ÷ 360 = p₂ ÷ 300", why="The temperatures are now in kelvin, but the starting pressure, 150 kPa, goes with the starting temperature, 300 K."),
+      o("150 ÷ 27 = p₂ ÷ 360", why="Both temperatures must be in kelvin: 27 °C is 300 K."),
+      o("150 ÷ 360 = p₂ ÷ 27", why="Both temperatures must be in kelvin (27 °C is 300 K), and 150 kPa goes with the starting temperature.")],
+     "Change both temperatures to kelvin: 300 K and 360 K. So 150 ÷ 300 = p₂ ÷ 360 and p₂ = 150 × 360 ÷ 300 = 180 kPa. Using °C is the most common way marks are lost on this calculation.",
+     ["pressure", "kelvin"], carried=[2, 3], practice=True)
 
 spot("S44-62", "P5.22", 2, "Air in a syringe has a volume of 6.0 × 10⁻⁵ m³ at 100 kPa. A student calculates its pressure, in Pa, when it is squeezed to 2.0 × 10⁻⁵ m³ at constant temperature.",
-     ["p₁ = 100 kPa", "= 100 000 Pa", "p₂ = p₁V₁ ÷ V₂", "= 100 000 × 6.0 × 10⁻⁵ ÷ (2.0 × 10⁻⁵)", "= 3.0 × 10³ Pa"], 4,
-     [o("= 3.0 × 10⁵ Pa", True),
-      o("= 3.0 × 10⁻⁵ Pa", why="Check the size: squeezing the air to a third of its volume should triple 100 000 Pa, giving 300 000 Pa."),
-      o("= 3.3 × 10⁴ Pa", why="That divides by 3. Squeezing the air makes the pressure go up: 3.0 × 10⁵ Pa."),
-      o("= 3.0 × 10² Pa", why="That is the answer in kPa labelled as Pa. In pascals it is 3.0 × 10⁵ Pa.")],
+     ["p₁ = 100 kPa", "= 100 000 Pa", "p₁V₁ = p₂V₂", "100 000 × 6.0 × 10⁻⁵ = p₂ × 2.0 × 10⁻⁵", "p₂ = 100 000 × 6.0 × 10⁻⁵ ÷ (2.0 × 10⁻⁵)", "p₂ = 3.0 × 10³ Pa"], 5,
+     [o("p₂ = 3.0 × 10⁵ Pa", True),
+      o("p₂ = 3.0 × 10⁻⁵ Pa", why="Check the size: squeezing the air to a third of its volume should triple 100 000 Pa, giving 300 000 Pa."),
+      o("p₂ = 3.3 × 10⁴ Pa", why="That divides by 3. Squeezing the air makes the pressure go up: 3.0 × 10⁵ Pa."),
+      o("p₂ = 3.0 × 10² Pa", why="That is the answer in kPa labelled as Pa. In pascals it is 3.0 × 10⁵ Pa.")],
      "The volume falls to a third, so the pressure triples: 3 × 100 000 = 300 000 Pa = 3.0 × 10⁵ Pa. Powers of ten are an easy place to lose the mark; check the size of your answer.",
      ["pressure", "volume"], practice=True)
 
@@ -816,10 +816,10 @@ spot("S44-63", "P5.20", 2, "A student explains why the pressure of a gas falls w
      ["pressure", "collisions", "volume"], practice=True)
 
 spot("S44-64", "P5.22", 2, "A gas has a volume of 40 cm³ at 100 kPa. A student calculates its volume when the pressure is increased to 250 kPa at constant temperature.",
-     ["p₁ ÷ V₁ = p₂ ÷ V₂", "V₂ = p₂ × V₁ ÷ p₁", "= 250 × 40 ÷ 100", "= 100 cm³"], 0,
+     ["p₁ ÷ V₁ = p₂ ÷ V₂", "100 ÷ 40 = 250 ÷ V₂", "V₂ = 250 × 40 ÷ 100", "V₂ = 100 cm³"], 0,
      [o("p₁V₁ = p₂V₂", True),
       o("p₁ ÷ T₁ = p₂ ÷ T₂", why="That is for a change in temperature at constant volume. Here the temperature is constant and the volume changes."),
       o("p₁V₂ = p₂V₁", why="That rearranges to p₁ ÷ V₁ = p₂ ÷ V₂, the same mistake: it says the volume rises with the pressure. Use p₁V₁ = p₂V₂."),
       o("p₁ + V₁ = p₂ + V₂", why="Pressure and volume are multiplied, not added: at constant temperature p × V stays the same, so p₁V₁ = p₂V₂.")],
-     "At constant temperature p × V stays the same: V₂ = 100 × 40 ÷ 250 = 16 cm³. Raising the pressure must make the volume smaller, so 100 cm³ should have looked wrong.",
+     "At constant temperature p × V stays the same: 100 × 40 = 250 × V₂, so V₂ = 100 × 40 ÷ 250 = 16 cm³. Raising the pressure must make the volume smaller, so 100 cm³ should have looked wrong.",
      ["pressure", "volume"], carried=[1, 2, 3], practice=True)

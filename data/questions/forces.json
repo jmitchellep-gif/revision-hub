@@ -4244,43 +4244,42 @@
    "stem": "Spot the error. A train travels 4800 m at an average speed of 40 m/s. A student works out the time taken.",
    "lines": [
     "Speed = distance ÷ time",
-    "Time = distance × speed",
-    "= 4800 × 40",
-    "= 192 000 s"
+    "40 = 4800 ÷ time",
+    "Time = 4800 × 40",
+    "Time = 192 000 s"
    ],
-   "wrong": 1,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Time = distance ÷ speed",
+      "t": "Time = 4800 ÷ 40",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Time = speed ÷ distance",
+      "t": "Time = 40 ÷ 4800",
       "ok": false,
-      "why": "Speed ÷ distance gives units of 1/s, not seconds. To get a time, divide distance by speed."
+      "why": "40 m/s ÷ 4800 m gives units of 1/s, not seconds. To get a time, divide the distance by the speed."
      },
      {
-      "t": "Time = distance − speed",
+      "t": "Time = 4800 − 40",
       "ok": false,
-      "why": "Distance and speed have different units, so one can't be taken away from the other. Time = distance ÷ speed."
+      "why": "4800 m and 40 m/s have different units, so one can't be taken away from the other. Divide: 4800 ÷ 40."
      },
      {
-      "t": "Time = speed − distance",
+      "t": "Time = 40 − 4800",
       "ok": false,
-      "why": "Speed and distance have different units, so one can't be taken away from the other. Time = distance ÷ speed."
+      "why": "40 m/s and 4800 m have different units, so one can't be taken away from the other. Divide: 4800 ÷ 40."
      }
     ]
    },
-   "feedback": "Speed = distance ÷ time, so time = distance ÷ speed = 4800 ÷ 40 = 120 s. If unsure, put the numbers in first: 40 = 4800 ÷ t.",
+   "feedback": "Speed = distance ÷ time, so 40 = 4800 ÷ time. Multiply both sides by the time, then divide by 40: time = 4800 ÷ 40 = 120 s.",
    "key_terms": [
     "average speed",
     "rearranging"
    ],
    "carried": [
-    2,
     3
    ],
    "use": [
@@ -4508,37 +4507,38 @@
    "stem": "Spot the error. A runner runs at an average speed of 4 m/s for 3 minutes. A student works out the distance.",
    "lines": [
     "Time = 3 × 60 = 180 s",
-    "Distance = speed ÷ time",
-    "= 4 ÷ 180",
-    "= 0.022 m"
+    "Speed = distance ÷ time",
+    "4 = distance ÷ 180",
+    "Distance = 4 ÷ 180",
+    "Distance = 0.022 m"
    ],
-   "wrong": 1,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Distance = speed × time",
+      "t": "Distance = 4 × 180",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Distance = time ÷ speed",
+      "t": "Distance = 180 ÷ 4",
       "ok": false,
-      "why": "That gives 180 ÷ 4 = 45, which has no meaning here. Speed = distance ÷ time, so distance = speed × time."
+      "why": "That gives 45, which has no meaning here. 4 = distance ÷ 180, so multiply both sides by 180."
      },
      {
-      "t": "Distance = speed × time × 60",
+      "t": "Distance = 4 × 180 × 60",
       "ok": false,
       "why": "The first line has already changed 3 minutes to 180 s. Multiplying by 60 again converts the time twice."
      },
      {
-      "t": "Distance = time ÷ speed × 60",
+      "t": "Distance = 180 ÷ 4 × 60",
       "ok": false,
-      "why": "Time ÷ speed isn't a distance, and the first line has already changed the minutes to seconds, so don't multiply by 60 again."
+      "why": "180 ÷ 4 isn't a distance, and the first line has already changed the minutes to seconds, so don't multiply by 60 again."
      }
     ]
    },
-   "feedback": "Distance = speed × time = 4 × 180 = 720 m. A runner going 0.022 m in 3 minutes should look wrong.",
+   "feedback": "Speed = distance ÷ time, so 4 = distance ÷ 180 and distance = 4 × 180 = 720 m. A runner going 0.022 m in 3 minutes should look wrong.",
    "key_terms": [
     "average speed",
     "rearranging"
@@ -4547,8 +4547,7 @@
     "practice"
    ],
    "carried": [
-    2,
-    3
+    4
    ],
    "source": "original"
   },
@@ -9249,7 +9248,7 @@
      "answer": 400
     }
    ],
-   "feedback": "The line passes through the origin, so speed = distance at 40 s ÷ 40 s. Then distance = speed × time for the whole time from the start.",
+   "feedback": "The line passes through the origin, so speed = distance at 40 s ÷ 40 s. Then put that speed and the whole time from the start into speed = distance ÷ time, and rearrange to find the distance.",
    "key_terms": [
     "gradient",
     "speed",
@@ -10365,7 +10364,7 @@
      "answer": 15
     }
    ],
-   "feedback": "Rearrange a = (v − u) ÷ t to get t = (v − u) ÷ a.",
+   "feedback": "a = (v − u) ÷ t. Put the numbers in, then rearrange to find t.",
    "key_terms": [
     "acceleration",
     "time"
@@ -10438,7 +10437,7 @@
      "answer": 4
     }
    ],
-   "feedback": "Rearrange a = (v − u) ÷ t to get t = (v − u) ÷ a.",
+   "feedback": "a = (v − u) ÷ t. Put the numbers in, then rearrange to find t.",
    "key_terms": [
     "acceleration",
     "time"
@@ -10511,7 +10510,7 @@
      "answer": 25
     }
    ],
-   "feedback": "Rearrange a = (v − u) ÷ t to get t = (v − u) ÷ a, with the velocities in m/s (km/h ÷ 3.6).",
+   "feedback": "a = (v − u) ÷ t, with the velocities in m/s (km/h ÷ 3.6). Put the numbers in, then rearrange to find t.",
    "key_terms": [
     "acceleration",
     "time"
@@ -10586,7 +10585,7 @@
      "answer": 15
     }
    ],
-   "feedback": "The change in velocity is a × t. Take it away from the final velocity: u = v − a × t.",
+   "feedback": "a = (v − u) ÷ t. Put the numbers in, then rearrange to find u: the change in velocity is taken away from the final velocity.",
    "key_terms": [
     "acceleration",
     "change in velocity"
@@ -11095,37 +11094,37 @@
    "stem": "Spot the error. A cyclist accelerates from 2.0 m/s to 8.0 m/s at 1.5 m/s². A student works out how long this takes.",
    "lines": [
     "a = (v − u) ÷ t",
-    "t = (v − u) × a",
-    "= (8.0 − 2.0) × 1.5",
-    "= 9.0 s"
+    "1.5 = (8.0 − 2.0) ÷ t",
+    "t = (8.0 − 2.0) × 1.5",
+    "t = 9.0 s"
    ],
-   "wrong": 1,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "t = (v − u) ÷ a",
+      "t": "t = (8.0 − 2.0) ÷ 1.5",
       "ok": true,
       "why": ""
      },
      {
-      "t": "t = a ÷ (v − u)",
+      "t": "t = 1.5 ÷ (8.0 − 2.0)",
       "ok": false,
-      "why": "That is upside down. Multiply both sides by t, then divide by a: t = (v − u) ÷ a."
+      "why": "That is upside down. Multiply both sides by t, then divide by 1.5: t = (8.0 − 2.0) ÷ 1.5."
      },
      {
-      "t": "t = (v + u) ÷ a",
+      "t": "t = (8.0 + 2.0) ÷ 1.5",
       "ok": false,
-      "why": "Dividing by a is right, but the change in velocity is v − u."
+      "why": "Dividing by 1.5 is right, but the change in velocity is 8.0 − 2.0, as in line 2."
      },
      {
-      "t": "t = a ÷ (v + u)",
+      "t": "t = 1.5 ÷ (8.0 + 2.0)",
       "ok": false,
-      "why": "Two slips: the change in velocity is v − u, and it goes on top: t = (v − u) ÷ a."
+      "why": "Two slips: the change in velocity is 8.0 − 2.0, and it goes on top: t = (8.0 − 2.0) ÷ 1.5."
      }
     ]
    },
-   "feedback": "Rearranging a = (v − u) ÷ t gives t = (v − u) ÷ a = 6.0 ÷ 1.5 = 4.0 s.",
+   "feedback": "a = (v − u) ÷ t, so 1.5 = (8.0 − 2.0) ÷ t. Multiply both sides by t, then divide by 1.5: t = 6.0 ÷ 1.5 = 4.0 s.",
    "key_terms": [
     "acceleration",
     "rearranging"
@@ -11134,7 +11133,6 @@
     "practice"
    ],
    "carried": [
-    2,
     3
    ],
    "not_with": [
@@ -11151,38 +11149,38 @@
    "stem": "Spot the error. A car moving at 6.0 m/s accelerates at 1.5 m/s² for 8.0 s. A student calculates its final velocity.",
    "lines": [
     "a = (v − u) ÷ t",
-    "v − u = a × t",
-    "v = a × t",
-    "= 1.5 × 8.0",
-    "= 12 m/s"
+    "1.5 = (v − 6.0) ÷ 8.0",
+    "v − 6.0 = 1.5 × 8.0",
+    "v = 1.5 × 8.0",
+    "v = 12 m/s"
    ],
-   "wrong": 2,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "v = u + a × t",
+      "t": "v = 6.0 + 1.5 × 8.0",
       "ok": true,
       "why": ""
      },
      {
-      "t": "v = u − a × t",
+      "t": "v = 6.0 − 1.5 × 8.0",
       "ok": false,
-      "why": "Moving u to the other side changes − u into + u: v = u + a × t."
+      "why": "Moving − 6.0 to the other side changes it into + 6.0: v = 6.0 + 1.5 × 8.0."
      },
      {
-      "t": "v = u + a ÷ t",
+      "t": "v = 6.0 + 1.5 ÷ 8.0",
       "ok": false,
-      "why": "Adding u is right, but the change in velocity is a × t, not a ÷ t."
+      "why": "Adding 6.0 is right, but line 3 has 1.5 × 8.0, not 1.5 ÷ 8.0."
      },
      {
-      "t": "v = u − a ÷ t",
+      "t": "v = 6.0 − 1.5 ÷ 8.0",
       "ok": false,
-      "why": "Two slips: u is added (v = u + ...), and the change in velocity is a × t."
+      "why": "Two slips: the 6.0 is added (v = 6.0 + ...), and line 3 has 1.5 × 8.0."
      }
     ]
    },
-   "feedback": "a × t is only the change in velocity (12 m/s). Add the starting velocity: v = 6.0 + 12 = 18 m/s.",
+   "feedback": "1.5 × 8.0 is only the change in velocity (12 m/s). Add the starting velocity: v = 6.0 + 12 = 18 m/s.",
    "key_terms": [
     "acceleration",
     "change in velocity"
@@ -11191,7 +11189,6 @@
     "practice"
    ],
    "carried": [
-    3,
     4
    ],
    "source": "original"
@@ -11751,7 +11748,7 @@
      "answer": 1.75
     }
    ],
-   "feedback": "Rearrange v² = u² + 2as: a = (v² − u²) ÷ 2s. Square each speed before you subtract.",
+   "feedback": "v² = u² + 2as. Put the numbers in, then rearrange to find a. Square each speed before you subtract.",
    "key_terms": [
     "v² = u² + 2as",
     "acceleration"
@@ -11823,7 +11820,7 @@
      "answer": 1
     }
    ],
-   "feedback": "Rearrange v² = u² + 2as with v = 0: a = (0 − u²) ÷ 2s, which is negative because the car slows down. The deceleration is the size of that: u² ÷ 2s. Square the speed before you divide.",
+   "feedback": "Put the numbers into v² = u² + 2as with v = 0, then rearrange to find a. It is negative because the car slows down. The deceleration is the size of that answer. Square the speed before you divide.",
    "key_terms": [
     "v² = u² + 2as",
     "acceleration"
@@ -11903,7 +11900,7 @@
      "answer": 5
     }
    ],
-   "feedback": "Rearrange v² = u² + 2as: a = (v² − u²) ÷ 2s. Square each speed before you subtract.",
+   "feedback": "v² = u² + 2as. Put the numbers in, then rearrange to find a. Square each speed before you subtract.",
    "key_terms": [
     "v² = u² + 2as",
     "acceleration"
@@ -21390,7 +21387,7 @@
      "answer": 24
     }
    ],
-   "feedback": "Find the mass first: m = W ÷ g = weight ÷ 10. Then resultant force = mass × acceleration.",
+   "feedback": "Find the mass first: weight = mass × g, so put in the weight and g = 10 N/kg, then divide the weight by 10. Then resultant force = mass × acceleration.",
    "key_terms": [
     "resultant force",
     "mass",
@@ -21531,7 +21528,7 @@
      "answer": 1.7
     }
    ],
-   "feedback": "Acceleration = resultant force ÷ mass.",
+   "feedback": "Resultant force = mass × acceleration. Put the numbers in, then divide the force by the mass.",
    "key_terms": [
     "acceleration",
     "resultant force",
@@ -21619,7 +21616,7 @@
      "answer": 1.5
     }
    ],
-   "feedback": "Acceleration = resultant force ÷ mass, with the force in N (kN × 1000, mN ÷ 1000) and the mass in kg (g ÷ 1000).",
+   "feedback": "Resultant force = mass × acceleration, with the force in N (kN × 1000, mN ÷ 1000) and the mass in kg (g ÷ 1000). Put the numbers in, then divide the force by the mass.",
    "key_terms": [
     "acceleration",
     "resultant force",
@@ -21708,7 +21705,7 @@
      "answer": 0.8
     }
    ],
-   "feedback": "Find the mass first: m = W ÷ g = weight ÷ 10. Then acceleration = resultant force ÷ mass.",
+   "feedback": "Find the mass first: weight = mass × g, so divide the weight by 10. Then resultant force = mass × acceleration: put the numbers in, then divide the force by the mass.",
    "key_terms": [
     "acceleration",
     "resultant force",
@@ -21840,7 +21837,7 @@
      "answer": 70
     }
    ],
-   "feedback": "Mass = resultant force ÷ acceleration.",
+   "feedback": "Resultant force = mass × acceleration. Put the numbers in, then divide the force by the acceleration.",
    "key_terms": [
     "mass",
     "resultant force",
@@ -21919,7 +21916,7 @@
      "answer": 250
     }
    ],
-   "feedback": "Mass = resultant force ÷ acceleration, with the force in N (1 kN = 1000 N). The answer is in kg; × 1000 for g.",
+   "feedback": "Resultant force = mass × acceleration, with the force in N (1 kN = 1000 N). Put the numbers in, then divide the force by the acceleration. The answer is in kg; × 1000 for g.",
    "key_terms": [
     "mass",
     "resultant force",
@@ -21999,7 +21996,7 @@
      "answer": 9000
     }
    ],
-   "feedback": "Find the resultant force first: forward force − resistive forces. Then mass = resultant force ÷ acceleration.",
+   "feedback": "Find the resultant force first: forward force − resistive forces. Then resultant force = mass × acceleration: put the numbers in, then divide the force by the acceleration.",
    "key_terms": [
     "mass",
     "resultant force",
@@ -22080,7 +22077,7 @@
      "pos": "its"
     }
    ],
-   "feedback": "Find the resultant force first: take away the forces acting the other way (resistive forces, or the weight, W = m × g, when the motion is upwards). Then a = F ÷ m, with F in N.",
+   "feedback": "Find the resultant force first: take away the forces acting the other way (resistive forces, or the weight, W = m × g, when the motion is upwards). Then F = m × a, with F in N: put the numbers in, then divide the force by the mass.",
    "key_terms": [
     "resultant force",
     "acceleration",
@@ -22162,7 +22159,7 @@
      "pos": "its"
     }
    ],
-   "feedback": "Find the resultant force first: take away the forces acting the other way (resistive forces, or the weight, W = m × g, when the motion is upwards). Then a = F ÷ m, with F in N.",
+   "feedback": "Find the resultant force first: take away the forces acting the other way (resistive forces, or the weight, W = m × g, when the motion is upwards). Then F = m × a, with F in N: put the numbers in, then divide the force by the mass.",
    "key_terms": [
     "resultant force",
     "acceleration",
@@ -22245,7 +22242,7 @@
      "pos": "its"
     }
    ],
-   "feedback": "Find the resultant force first: take away the forces acting the other way (resistive forces, or the weight, W = m × g, when the motion is upwards). Then a = F ÷ m, with F in N.",
+   "feedback": "Find the resultant force first: take away the forces acting the other way (resistive forces, or the weight, W = m × g, when the motion is upwards). Then F = m × a, with F in N: put the numbers in, then divide the force by the mass.",
    "key_terms": [
     "resultant force",
     "acceleration",
@@ -22861,12 +22858,12 @@
       {
        "t": "It halves",
        "ok": false,
-       "why": "A bigger resultant force gives a bigger acceleration: a = F ÷ m, so doubling F doubles a."
+       "why": "A bigger resultant force gives a bigger acceleration: F = m × a, so with the same mass, doubling F doubles a."
       },
       {
        "t": "It stays the same",
        "ok": false,
-       "why": "a = F ÷ m. With the same mass, doubling F doubles a."
+       "why": "F = m × a. With the same mass, doubling F doubles a."
       }
      ]
     },
@@ -22881,17 +22878,17 @@
       {
        "t": "It doubles",
        "ok": false,
-       "why": "More mass is harder to speed up: a = F ÷ m, so doubling m halves a."
+       "why": "More mass is harder to speed up: F = m × a, so with the same force, doubling m halves a."
       },
       {
        "t": "It stays the same",
        "ok": false,
-       "why": "a = F ÷ m. With the same force, doubling m halves a."
+       "why": "F = m × a. With the same force, doubling m halves a."
       }
      ]
     }
    ],
-   "feedback": "a = F ÷ m. Acceleration is proportional to the resultant force, and gets smaller when the mass gets bigger.",
+   "feedback": "F = m × a. Acceleration is proportional to the resultant force, and gets smaller when the mass gets bigger.",
    "key_terms": [
     "acceleration",
     "resultant force",
@@ -22925,12 +22922,12 @@
      {
       "t": "Trolley B",
       "ok": false,
-      "why": "B has more mass, so the same force gives it less acceleration: a = F ÷ m."
+      "why": "B has more mass, so the same force gives it less acceleration: F = m × a."
      },
      {
       "t": "Both the same",
       "ok": false,
-      "why": "The force is the same but the masses aren't. a = F ÷ m, so the lighter trolley accelerates more."
+      "why": "The force is the same but the masses aren't. F = m × a, so the lighter trolley accelerates more."
      }
     ]
    },
@@ -22958,12 +22955,12 @@
      {
       "t": "The force is the same, so the acceleration is the same.",
       "ok": false,
-      "why": "The acceleration depends on the mass too: a = F ÷ m.",
+      "why": "The acceleration depends on the mass too: F = m × a.",
       "sup": "Both the same"
      }
     ]
    },
-   "feedback": "a = F ÷ m: for the same force, halving the mass doubles the acceleration. Trolley A accelerates twice as fast as B.",
+   "feedback": "F = m × a: for the same force, halving the mass doubles the acceleration. Trolley A accelerates twice as fast as B.",
    "key_terms": [
     "acceleration",
     "mass"
@@ -22983,30 +22980,30 @@
    "spec": "P1.17",
    "type": "mcq",
    "level": 1,
-   "stem": "A student knows the resultant force, F, on an object and its acceleration, a. Which equation gives its mass, m?",
+   "stem": "A resultant force of 1200 N gives a car an acceleration of 4 m/s². A student writes F = m × a, then 1200 = m × 4. What should the next line be?",
    "options": [
     {
-     "t": "m = F ÷ a",
+     "t": "m = 1200 ÷ 4",
      "ok": true,
      "why": ""
     },
     {
-     "t": "m = a ÷ F",
+     "t": "m = 4 ÷ 1200",
      "ok": false,
-     "why": "That is upside down. Dividing both sides of F = m × a by a gives m = F ÷ a."
+     "why": "That is upside down. Dividing both sides of 1200 = m × 4 by 4 gives m = 1200 ÷ 4."
     },
     {
-     "t": "m = F − a",
+     "t": "m = 1200 − 4",
      "ok": false,
-     "why": "F = m × a is a multiplication, so undo it by dividing, not subtracting: m = F ÷ a."
+     "why": "m is multiplied by 4, so undo it by dividing, not subtracting: m = 1200 ÷ 4."
     },
     {
-     "t": "m = a − F",
+     "t": "m = 4 − 1200",
      "ok": false,
-     "why": "Two slips: undo a multiplication by dividing, and the force goes on top: m = F ÷ a."
+     "why": "Two slips: undo a multiplication by dividing, and the force goes on top: m = 1200 ÷ 4."
     }
    ],
-   "feedback": "F = m × a. Divide both sides by a: m = F ÷ a.",
+   "feedback": "F = m × a, so 1200 = m × 4. Divide both sides by 4: m = 1200 ÷ 4 = 300 kg.",
    "key_terms": [
     "mass",
     "rearranging"
@@ -23041,7 +23038,7 @@
     {
      "t": "The resultant force and the speed",
      "ok": false,
-     "why": "Speed isn't in F = m × a. You need the resultant force and the mass: a = F ÷ m."
+     "why": "Speed isn't in F = m × a. You need the resultant force and the mass."
     },
     {
      "t": "The driving force and the mass",
@@ -23049,7 +23046,7 @@
      "why": "The driving force is only one of the forces. Use the resultant force, after taking away the backward forces."
     }
    ],
-   "feedback": "a = F ÷ m, where F is the resultant force (not just the driving force) and m is the mass in kg.",
+   "feedback": "In F = m × a, F is the resultant force (not just the driving force) and m is the mass in kg.",
    "key_terms": [
     "resultant force",
     "mass"
@@ -23083,7 +23080,7 @@
      {
       "t": "It stays the same",
       "ok": false,
-      "why": "Both the resultant force and the mass change, so a = F ÷ m changes too."
+      "why": "Both the resultant force and the mass change, so the acceleration changes too: F = m × a."
      }
     ]
    },
@@ -23099,7 +23096,7 @@
      {
       "t": "The thrust is constant, so the acceleration is constant.",
       "ok": false,
-      "why": "a = resultant force ÷ mass. The weight falls, so the resultant force rises, and the mass falls.",
+      "why": "Resultant force = mass × acceleration. The weight falls, so the resultant force rises, and the mass falls.",
       "sup": "It stays the same"
      },
      {
@@ -23111,12 +23108,12 @@
      {
       "t": "Its speed rises, so it needs more force to keep accelerating.",
       "ok": false,
-      "why": "With air resistance ignored, speed doesn't change the forces. a = resultant force ÷ mass.",
+      "why": "With air resistance ignored, speed doesn't change the forces. The acceleration depends only on the resultant force and the mass.",
       "sup": "It decreases"
      }
     ]
    },
-   "feedback": "Resultant force = thrust − weight. As fuel burns, the weight falls, so the resultant force rises; the mass falls too. Both make a = F ÷ m bigger.",
+   "feedback": "Resultant force = thrust − weight. As fuel burns, the weight falls, so the resultant force rises; the mass falls too. F = m × a, so both make the acceleration bigger.",
    "key_terms": [
     "resultant force",
     "acceleration",
@@ -23245,7 +23242,7 @@
      "answer": 0.8
     }
    ],
-   "feedback": "a = F ÷ m. Acceleration is measured in m/s² (metres per second squared).",
+   "feedback": "F = m × a: put the numbers in, then divide the force by the mass. Acceleration is measured in m/s² (metres per second squared).",
    "key_terms": [
     "acceleration",
     "m/s²"
@@ -23273,43 +23270,45 @@
    "level": 2,
    "stem": "Spot the error. A car of mass 1200 kg has a resultant force of 3.6 kN on it. A student calculates its acceleration.",
    "lines": [
-    "a = F ÷ m",
-    "= 3.6 ÷ 1200",
-    "= 0.003 m/s²"
+    "F = m × a",
+    "3.6 = 1200 × a",
+    "a = 3.6 ÷ 1200",
+    "a = 0.003 m/s²"
    ],
    "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 3600 ÷ 1200",
+      "t": "3600 = 1200 × a",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 360 ÷ 1200",
+      "t": "360 = 1200 × a",
       "ok": false,
       "why": "1 kN = 1000 N, so 3.6 kN = 3600 N, not 360 N."
      },
      {
-      "t": "= 1200 ÷ 3600",
+      "t": "1200 = 3600 × a",
       "ok": false,
-      "why": "That is mass ÷ force, upside down. a = F ÷ m. The force in N is right."
+      "why": "That swaps the force and the mass. In F = m × a the force, 3600 N, is on its own. The force in N is right."
      },
      {
-      "t": "= 1200 ÷ 360",
+      "t": "1200 = 360 × a",
       "ok": false,
-      "why": "Two slips: a = F ÷ m, not m ÷ F, and 3.6 kN = 3600 N."
+      "why": "Two slips: the force goes on its own, as in F = m × a, and 3.6 kN = 3600 N."
      }
     ]
    },
-   "feedback": "Change kN to N first: 3.6 kN = 3600 N. a = 3600 ÷ 1200 = 3 m/s².",
+   "feedback": "Change kN to N first: 3.6 kN = 3600 N. F = m × a, so 3600 = 1200 × a and a = 3600 ÷ 1200 = 3 m/s².",
    "key_terms": [
     "acceleration",
     "kilonewton"
    ],
    "carried": [
-    2
+    2,
+    3
    ],
    "use": [
     "check",
@@ -23325,43 +23324,45 @@
    "level": 3,
    "stem": "Spot the error. A lift of mass 600 kg is pulled upwards by its cable with a force of 7200 N. Take g = 10 N/kg. A student calculates its acceleration.",
    "lines": [
-    "a = F ÷ m",
-    "= 7200 ÷ 600",
-    "= 12 m/s²"
+    "F = m × a",
+    "7200 = 600 × a",
+    "a = 7200 ÷ 600",
+    "a = 12 m/s²"
    ],
    "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= (7200 − 6000) ÷ 600",
+      "t": "7200 − 6000 = 600 × a",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= (7200 + 6000) ÷ 600",
+      "t": "7200 + 6000 = 600 × a",
       "ok": false,
       "why": "The weight acts downwards, against the cable's pull, so subtract it."
      },
      {
-      "t": "= (7200 − 600) ÷ 600",
+      "t": "7200 − 600 = 600 × a",
       "ok": false,
       "why": "600 kg is the mass. Subtract the weight in newtons: W = 600 × 10 = 6000 N."
      },
      {
-      "t": "= (7200 + 600) ÷ 600",
+      "t": "7200 + 600 = 600 × a",
       "ok": false,
       "why": "Two slips: subtract the weight, as it acts downwards, and use the weight in N (6000 N), not the mass."
      }
     ]
    },
-   "feedback": "F must be the resultant force. The weight (600 × 10 = 6000 N) acts down, so F = 7200 − 6000 = 1200 N and a = 1200 ÷ 600 = 2 m/s².",
+   "feedback": "F must be the resultant force. The weight (600 × 10 = 6000 N) acts down, so F = 7200 − 6000 = 1200 N. 1200 = 600 × a, so a = 1200 ÷ 600 = 2 m/s².",
    "key_terms": [
     "resultant force",
     "weight"
    ],
    "carried": [
-    2
+    2,
+    3
    ],
    "not_with": [
     "S8-04"
@@ -23401,7 +23402,7 @@
      "why": "3000 − 1500 = 1500, not 0.5. 1500 ÷ 3000 = 0.5: they divided the wrong way round."
     }
    ],
-   "feedback": "a = F ÷ m = 3000 ÷ 1500 = 2 m/s². A sense check: a force twice as big (in N) as the mass (in kg) gives 2 m/s².",
+   "feedback": "F = m × a, so 3000 = 1500 × a and a = 3000 ÷ 1500 = 2 m/s². A sense check: a force twice as big (in N) as the mass (in kg) gives 2 m/s².",
    "key_terms": [
     "acceleration",
     "rearranging"
@@ -23507,7 +23508,7 @@
      "it increases by 3"
     ]
    },
-   "feedback": "a = F ÷ m. With the same mass, the acceleration is proportional to the resultant force: three times the force gives three times the acceleration.",
+   "feedback": "F = m × a. With the same mass, the acceleration is proportional to the resultant force: three times the force gives three times the acceleration.",
    "key_terms": [
     "acceleration",
     "resultant force"
@@ -23518,9 +23519,9 @@
     "a third": "That would happen if the mass were tripled. Tripling the force triples the acceleration.",
     "one third": "That would happen if the mass were tripled. Tripling the force triples the acceleration.",
     "it is a third": "That would happen if the mass were tripled. Tripling the force triples the acceleration.",
-    "it stays the same": "a = F ÷ m, so a bigger F gives a bigger a.",
-    "stays the same": "a = F ÷ m, so a bigger F gives a bigger a.",
-    "same": "a = F ÷ m, so a bigger F gives a bigger a.",
+    "it stays the same": "F = m × a, so with the same mass a bigger F gives a bigger a.",
+    "stays the same": "F = m × a, so with the same mass a bigger F gives a bigger a.",
+    "same": "F = m × a, so with the same mass a bigger F gives a bigger a.",
     "it doubles": "The force is three times as big, so the acceleration is three times as big, not two.",
     "doubles": "The force is three times as big, so the acceleration is three times as big, not two.",
     "it halves": "A bigger resultant force gives a bigger acceleration. It triples.",
@@ -23627,7 +23628,7 @@
      {
       "t": "Car Q",
       "ok": false,
-      "why": "Q has the larger force, but also more mass. a = F ÷ m: P gets 2 m/s², Q gets 1.6 m/s²."
+      "why": "Q has the larger force, but also more mass. F = m × a: P gets 2 m/s², Q gets 1.6 m/s²."
      },
      {
       "t": "Both the same",
@@ -23648,7 +23649,7 @@
      {
       "t": "It has the larger resultant force acting on it.",
       "ok": false,
-      "why": "The force alone doesn't decide it. Q's mass is larger too, so a = F ÷ m is smaller.",
+      "why": "The force alone doesn't decide it. Q's mass is larger too, so its acceleration is smaller.",
       "sup": "Car Q"
      },
      {
@@ -23665,7 +23666,7 @@
      }
     ]
    },
-   "feedback": "a = F ÷ m. P: 2000 ÷ 1000 = 2 m/s². Q: 2400 ÷ 1500 = 1.6 m/s². P has more newtons of resultant force for each kilogram.",
+   "feedback": "F = m × a, so divide each force by the mass. P: 2000 ÷ 1000 = 2 m/s². Q: 2400 ÷ 1500 = 1.6 m/s². P has more newtons of resultant force for each kilogram.",
    "key_terms": [
     "acceleration",
     "resultant force",
@@ -23704,20 +23705,20 @@
     {
      "t": "It travels 0.5 m every second.",
      "ok": false,
-     "why": "That is a speed, and 0.5 is mass ÷ force, upside down. a = F ÷ m = 2 m/s²: the velocity changes by 2 m/s each second."
+     "why": "That is a speed, and 0.5 is mass ÷ force, upside down. 600 = 300 × a gives a = 2 m/s²: the velocity changes by 2 m/s each second."
     },
     {
      "t": "Its acceleration is 0.5 m/s².",
      "ok": false,
-     "why": "That is mass ÷ force, upside down. a = F ÷ m = 600 ÷ 300 = 2 m/s²."
+     "why": "That is mass ÷ force, upside down. 600 = 300 × a, so a = 600 ÷ 300 = 2 m/s²."
     },
     {
      "t": "Its velocity changes by 0.5 m/s every second.",
      "ok": false,
-     "why": "0.5 is mass ÷ force, upside down. a = F ÷ m = 600 ÷ 300 = 2 m/s², so the velocity changes by 2 m/s each second."
+     "why": "0.5 is mass ÷ force, upside down. 600 = 300 × a gives a = 600 ÷ 300 = 2 m/s², so the velocity changes by 2 m/s each second."
     }
    ],
-   "feedback": "a = F ÷ m = 600 ÷ 300 = 2 m/s²: the velocity changes by 2 m/s every second.",
+   "feedback": "F = m × a, so 600 = 300 × a and a = 600 ÷ 300 = 2 m/s²: the velocity changes by 2 m/s every second.",
    "key_terms": [
     "acceleration",
     "velocity"
@@ -23782,7 +23783,7 @@
      "answer": 800
     }
    ],
-   "feedback": "First the total mass: m = F ÷ a. Then take away the mass of the empty van to leave the load.",
+   "feedback": "First the total mass: put the numbers into F = m × a, then divide the force by the acceleration. Then take away the mass of the empty van to leave the load.",
    "key_terms": [
     "mass",
     "resultant force",
@@ -23849,7 +23850,7 @@
      "answer": 2.5
     }
    ],
-   "feedback": "Find the force first: F = m × a for the first trolley. Then a = F ÷ m for the second trolley.",
+   "feedback": "Find the force first: F = m × a for the first trolley. Then put that force and the second trolley's mass into F = m × a, and divide the force by the mass.",
    "key_terms": [
     "acceleration",
     "resultant force",
@@ -24024,7 +24025,7 @@
      "answer": 0.4
     }
    ],
-   "feedback": "Read a point on the line, such as its end, then m = F ÷ a.",
+   "feedback": "Read a point on the line, such as its end. Put the force and the acceleration into F = m × a, then divide the force by the acceleration.",
    "key_terms": [
     "mass",
     "resultant force",
@@ -24113,7 +24114,7 @@
      "answer": 27
     }
    ],
-   "feedback": "a = F ÷ m is tiny, but it acts for a long time: change in speed = a × t, with t in seconds (hours × 3600). Even a small force changes the velocity a lot over a long time.",
+   "feedback": "F = m × a gives a tiny acceleration, but it acts for a long time. Put it into a = (v − u) ÷ t, with t in seconds (hours × 3600), and rearrange to find v − u, the change in speed. Even a small force changes the velocity a lot over a long time.",
    "key_terms": [
     "acceleration",
     "resultant force",
@@ -24217,7 +24218,7 @@
     {
      "t": "A heavier engine that gives the same driving force",
      "ok": false,
-     "why": "More mass with the same force gives less acceleration: a = F ÷ m."
+     "why": "More mass with the same force gives less acceleration: F = m × a."
     },
     {
      "t": "A bigger fuel tank, filled right up",
@@ -24230,7 +24231,7 @@
      "why": "Speed isn't in F = m × a. If anything, more air resistance at a higher speed makes the resultant force, and so the acceleration, smaller."
     }
    ],
-   "feedback": "a = resultant force ÷ mass. Less mass, or a bigger resultant force (less friction taken away from the driving force), gives a bigger acceleration.",
+   "feedback": "Resultant force = mass × acceleration. Less mass, or a bigger resultant force (less friction taken away from the driving force), gives a bigger acceleration.",
    "key_terms": [
     "acceleration",
     "resultant force",
@@ -24298,7 +24299,7 @@
      }
     ]
    },
-   "feedback": "Resultant force = weight − air resistance. The air resistance grows, so the resultant force falls, and with the same mass, a = F ÷ m falls too.",
+   "feedback": "Resultant force = weight − air resistance. The air resistance grows, so the resultant force falls, and with the same mass, F = m × a means the acceleration falls too.",
    "key_terms": [
     "resultant force",
     "acceleration",
@@ -24359,37 +24360,38 @@
    "level": 2,
    "stem": "Spot the error. A toy car of mass 250 g has a resultant force of 0.75 N on it. A student calculates its acceleration.",
    "lines": [
-    "a = F ÷ m",
-    "= 0.75 ÷ 250",
-    "= 0.003 m/s²"
+    "F = m × a",
+    "0.75 = 250 × a",
+    "a = 0.75 ÷ 250",
+    "a = 0.003 m/s²"
    ],
    "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 0.75 ÷ 0.25",
+      "t": "0.75 = 0.25 × a",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 0.75 ÷ 2.5",
+      "t": "0.75 = 2.5 × a",
       "ok": false,
       "why": "250 g ÷ 1000 = 0.25 kg, not 2.5 kg."
      },
      {
-      "t": "= 0.25 ÷ 0.75",
+      "t": "0.25 = 0.75 × a",
       "ok": false,
-      "why": "That is mass ÷ force, upside down. a = F ÷ m. The mass in kg is right."
+      "why": "That swaps the force and the mass. In F = m × a the force, 0.75 N, is on its own. The mass in kg is right."
      },
      {
-      "t": "= 2.5 ÷ 0.75",
+      "t": "2.5 = 0.75 × a",
       "ok": false,
-      "why": "Two slips: a = F ÷ m, and 250 g = 0.25 kg."
+      "why": "Two slips: the force goes on its own, as in F = m × a, and 250 g = 0.25 kg."
      }
     ]
    },
-   "feedback": "Mass in kg: 250 g = 0.25 kg. a = 0.75 ÷ 0.25 = 3 m/s².",
+   "feedback": "Mass in kg: 250 g = 0.25 kg. F = m × a, so 0.75 = 0.25 × a and a = 0.75 ÷ 0.25 = 3 m/s².",
    "key_terms": [
     "acceleration",
     "mass"
@@ -24398,7 +24400,8 @@
     "practice"
    ],
    "carried": [
-    2
+    2,
+    3
    ],
    "source": "original"
   },
@@ -24411,37 +24414,37 @@
    "stem": "Spot the error. A resultant force of 1500 N gives a motorbike an acceleration of 6 m/s². A student calculates its mass.",
    "lines": [
     "F = m × a",
-    "m = F × a",
-    "= 1500 × 6",
-    "= 9000 kg"
+    "1500 = m × 6",
+    "m = 1500 × 6",
+    "m = 9000 kg"
    ],
-   "wrong": 1,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "m = F ÷ a",
+      "t": "m = 1500 ÷ 6",
       "ok": true,
       "why": ""
      },
      {
-      "t": "m = a ÷ F",
+      "t": "m = 6 ÷ 1500",
       "ok": false,
-      "why": "That is upside down: it gives 6 ÷ 1500. Divide both sides of F = m × a by a: m = F ÷ a."
+      "why": "That is upside down. Divide both sides of 1500 = m × 6 by 6, so the 1500 goes on top."
      },
      {
-      "t": "m = F − a",
+      "t": "m = 1500 − 6",
       "ok": false,
-      "why": "F = m × a is a multiplication, so undo it by dividing, not subtracting: m = F ÷ a."
+      "why": "m is multiplied by 6, so undo it by dividing by 6, not subtracting."
      },
      {
-      "t": "m = a − F",
+      "t": "m = 6 − 1500",
       "ok": false,
-      "why": "Two slips: undo a multiplication by dividing, and the force goes on top: m = F ÷ a."
+      "why": "Two slips: undo a multiplication by dividing, and the force, 1500 N, goes on top."
      }
     ]
    },
-   "feedback": "F = m × a, so m = F ÷ a = 1500 ÷ 6 = 250 kg.",
+   "feedback": "F = m × a, so 1500 = m × 6. Divide both sides by 6: m = 1500 ÷ 6 = 250 kg.",
    "key_terms": [
     "mass",
     "rearranging"
@@ -24450,7 +24453,6 @@
     "practice"
    ],
    "carried": [
-    2,
     3
    ],
    "source": "original"
@@ -24463,31 +24465,32 @@
    "level": 1,
    "stem": "Spot the error. A resultant force of 12 N acts on a trolley of mass 4 kg. A student calculates its acceleration.",
    "lines": [
-    "a = F ÷ m",
-    "= 12 ÷ 4",
-    "= 3 N"
+    "F = m × a",
+    "12 = 4 × a",
+    "a = 12 ÷ 4",
+    "a = 3 N"
    ],
-   "wrong": 2,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 3 m/s²",
+      "t": "a = 3 m/s²",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 3 m/s",
+      "t": "a = 3 m/s",
       "ok": false,
       "why": "m/s is the unit of speed or velocity. Acceleration is the change in velocity each second, in m/s²."
      },
      {
-      "t": "= 0.33 m/s²",
+      "t": "a = 0.33 m/s²",
       "ok": false,
       "why": "That is 4 ÷ 12, mass ÷ force. The division 12 ÷ 4 = 3 was right: only the unit was wrong."
      },
      {
-      "t": "= 0.33 m/s",
+      "t": "a = 0.33 m/s",
       "ok": false,
       "why": "Two slips: 12 ÷ 4 = 3, not 0.33, and acceleration is in m/s², not m/s."
      }
@@ -24511,37 +24514,38 @@
    "level": 2,
    "stem": "Spot the error. A car of mass 1000 kg has a driving force of 2000 N. Resistive forces of 500 N act on it. A student calculates its acceleration.",
    "lines": [
-    "a = F ÷ m",
-    "= 2000 ÷ 1000",
-    "= 2 m/s²"
+    "F = m × a",
+    "2000 = 1000 × a",
+    "a = 2000 ÷ 1000",
+    "a = 2 m/s²"
    ],
    "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= (2000 − 500) ÷ 1000",
+      "t": "2000 − 500 = 1000 × a",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= (2000 + 500) ÷ 1000",
+      "t": "2000 + 500 = 1000 × a",
       "ok": false,
       "why": "The resistive forces act backwards, against the driving force, so subtract them."
      },
      {
-      "t": "= 2000 ÷ (1000 − 500)",
+      "t": "2000 = (1000 − 500) × a",
       "ok": false,
       "why": "The 500 N is a force, so it comes off the driving force, not the mass."
      },
      {
-      "t": "= 2000 ÷ (1000 + 500)",
+      "t": "2000 = (1000 + 500) × a",
       "ok": false,
       "why": "The 500 N is a force, not a mass. Subtract it from the driving force."
      }
     ]
    },
-   "feedback": "F in a = F ÷ m is the resultant force: 2000 − 500 = 1500 N. a = 1500 ÷ 1000 = 1.5 m/s².",
+   "feedback": "F in F = m × a is the resultant force: 2000 − 500 = 1500 N. 1500 = 1000 × a, so a = 1500 ÷ 1000 = 1.5 m/s².",
    "key_terms": [
     "resultant force",
     "acceleration"
@@ -24550,7 +24554,8 @@
     "practice"
    ],
    "carried": [
-    2
+    2,
+    3
    ],
    "source": "original"
   },
@@ -24842,7 +24847,7 @@
      "answer": 500
     }
    ],
-   "feedback": "W = m × g, so mass = weight ÷ gravitational field strength. Use the g where the object was weighed. The answer is in kg; × 1000 for g.",
+   "feedback": "W = m × g. Put in the weight and the g where the object was weighed, then divide the weight by g. The answer is in kg; × 1000 for g.",
    "key_terms": [
     "mass",
     "weight",
@@ -24923,7 +24928,7 @@
      "answer": 20
     }
    ],
-   "feedback": "W = m × g, so mass = weight ÷ gravitational field strength. Use the g where the object was weighed. The answer is in kg; × 1000 for g.",
+   "feedback": "W = m × g. Put in the weight and the g where the object was weighed, then divide the weight by g. The answer is in kg; × 1000 for g.",
    "key_terms": [
     "mass",
     "weight",
@@ -25004,7 +25009,7 @@
      "answer": 6
     }
    ],
-   "feedback": "W = m × g, so mass = weight ÷ gravitational field strength. Use the g where the object was weighed. The answer is in kg; × 1000 for g.",
+   "feedback": "W = m × g. Put in the weight and the g where the object was weighed, then divide the weight by g. The answer is in kg; × 1000 for g.",
    "key_terms": [
     "mass",
     "weight",
@@ -25073,7 +25078,7 @@
      "answer": 1.8
     }
    ],
-   "feedback": "g = W ÷ m: the weight in N on each kilogram of mass.",
+   "feedback": "W = m × g. Put the numbers in, then divide the weight by the mass: g is the weight in N on each kilogram of mass.",
    "key_terms": [
     "gravitational field strength",
     "weight",
@@ -25155,7 +25160,7 @@
      "answer": 1.4
     }
    ],
-   "feedback": "g = W ÷ m. Read a point on the line, such as its end, and divide the weight by the mass. This is the gradient of the line.",
+   "feedback": "W = m × g. Read a point on the line, such as its end, put the numbers in and divide the weight by the mass. This is the gradient of the line.",
    "key_terms": [
     "gravitational field strength",
     "gradient"
@@ -25221,7 +25226,7 @@
       {
        "t": "800 kg",
        "ok": false,
-       "why": "800 N is her weight, a force. Her mass is m = W ÷ g = 800 ÷ 10 = 80 kg, and it is the same on the Moon."
+       "why": "800 N is her weight, a force. 800 = m × 10, so her mass is 800 ÷ 10 = 80 kg, and it is the same on the Moon."
       },
       {
        "t": "500 kg",
@@ -25519,9 +25524,9 @@
       "sup": "It gets smaller"
      },
      {
-      "t": "m = W ÷ g, and dividing by a smaller g gives a larger mass.",
+      "t": "W = m × g, so with a smaller g her mass must be larger.",
       "ok": false,
-      "why": "Her weight falls by the same factor as g, so W ÷ g, her mass, is unchanged.",
+      "why": "Her weight falls by the same factor as g, so her mass is unchanged.",
       "sup": "It gets larger"
      }
     ]
@@ -25603,43 +25608,42 @@
    "stem": "Spot the error. A rock weighs 74 N on Mars, where g = 3.7 N/kg. A student calculates its mass.",
    "lines": [
     "W = m × g",
-    "m = W × g",
-    "= 74 × 3.7",
-    "= 273.8 kg"
+    "74 = m × 3.7",
+    "m = 74 × 3.7",
+    "m = 273.8 kg"
    ],
-   "wrong": 1,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "m = W ÷ g",
+      "t": "m = 74 ÷ 3.7",
       "ok": true,
       "why": ""
      },
      {
-      "t": "m = g ÷ W",
+      "t": "m = 3.7 ÷ 74",
       "ok": false,
-      "why": "That is upside down: it gives 3.7 ÷ 74. Divide both sides of W = m × g by g: m = W ÷ g."
+      "why": "That is upside down. Divide both sides of 74 = m × 3.7 by 3.7, so the 74 goes on top."
      },
      {
-      "t": "m = W − g",
+      "t": "m = 74 − 3.7",
       "ok": false,
-      "why": "W = m × g is a multiplication, so undo it by dividing, not subtracting: m = W ÷ g."
+      "why": "m is multiplied by 3.7, so undo it by dividing by 3.7, not subtracting."
      },
      {
-      "t": "m = g − W",
+      "t": "m = 3.7 − 74",
       "ok": false,
-      "why": "Two slips: undo a multiplication by dividing, and the weight goes on top: m = W ÷ g."
+      "why": "Two slips: undo a multiplication by dividing, and the weight, 74 N, goes on top."
      }
     ]
    },
-   "feedback": "W = m × g, so m = W ÷ g = 74 ÷ 3.7 = 20 kg.",
+   "feedback": "W = m × g, so 74 = m × 3.7. Divide both sides by 3.7: m = 74 ÷ 3.7 = 20 kg.",
    "key_terms": [
     "mass",
     "rearranging"
    ],
    "carried": [
-    2,
     3
    ],
    "use": [
@@ -25972,7 +25976,7 @@
      "answer": 2.4
     }
    ],
-   "feedback": "Find the mass first: m = W ÷ g = weight on Earth ÷ 10. Then weight there = m × g there.",
+   "feedback": "Find the mass first: put the weight on Earth into W = m × g, with g = 10 N/kg, and divide the weight by 10. Then weight there = m × g there.",
    "key_terms": [
     "weight",
     "mass",
@@ -26114,7 +26118,7 @@
      "answer": 3000
     }
    ],
-   "feedback": "At a constant speed the forces balance, so the weight equals the tension. Then m = W ÷ g.",
+   "feedback": "At a constant speed the forces balance, so the weight equals the tension. Then W = m × g: put the numbers in and divide the weight by 10.",
    "key_terms": [
     "weight",
     "mass",
@@ -26450,7 +26454,7 @@
      "answer": 150
     }
    ],
-   "feedback": "Her largest force is the weight of the heaviest crate on Earth: W = m × g. On the new world, m = W ÷ g there, so a bigger mass weighs that much.",
+   "feedback": "Her largest force is the weight of the heaviest crate on Earth: W = m × g. On the new world, put that weight and the g there into W = m × g, then divide the weight by g: a bigger mass weighs that much.",
    "key_terms": [
     "weight",
     "mass",
@@ -26526,7 +26530,7 @@
      }
     ]
    },
-   "feedback": "g = W ÷ m, the gradient of a weight-mass graph. A: 64 ÷ 8 = 8 N/kg. B: 80 ÷ 20 = 4 N/kg.",
+   "feedback": "W = m × g, so g is the weight on each kilogram: the gradient of a weight-mass graph. A: 64 ÷ 8 = 8 N/kg. B: 80 ÷ 20 = 4 N/kg.",
    "key_terms": [
     "gravitational field strength",
     "gradient",
@@ -26719,7 +26723,7 @@
      "why": "40 N is the weight of each rock. The mass of the second rock is 40 ÷ 8 = 5 kg."
     }
    ],
-   "feedback": "First rock: W = 10 × 4 = 40 N. Second rock: m = W ÷ g = 40 ÷ 8 = 5 kg. Twice the g, half the mass for the same weight.",
+   "feedback": "First rock: W = 10 × 4 = 40 N. Second rock: 40 = m × 8, so m = 40 ÷ 8 = 5 kg. Twice the g, half the mass for the same weight.",
    "key_terms": [
     "weight",
     "mass",
@@ -26737,25 +26741,25 @@
    "spec": "P1.18",
    "type": "mcq",
    "level": 1,
-   "stem": "W = m × g. A student knows the weight, W, of an object and its mass, m. Which rearrangement gives the gravitational field strength, g?",
+   "stem": "A 5.0 kg mass weighs 8.0 N on the Moon. A student writes W = m × g, then 8.0 = 5.0 × g. What should the next line be?",
    "options": [
     {
-     "t": "g = W ÷ m",
+     "t": "g = 8.0 ÷ 5.0",
      "ok": true,
      "why": ""
     },
     {
-     "t": "g = m ÷ W",
+     "t": "g = 5.0 ÷ 8.0",
      "ok": false,
-     "why": "That is upside down. Dividing both sides of W = m × g by m gives g = W ÷ m."
+     "why": "That is upside down. Dividing both sides of 8.0 = 5.0 × g by 5.0 gives g = 8.0 ÷ 5.0."
     },
     {
-     "t": "g = W × m",
+     "t": "g = 8.0 × 5.0",
      "ok": false,
-     "why": "m is multiplied by g, so undo it by dividing by m, not by multiplying again. W × m would be in N kg, not N/kg."
+     "why": "g is multiplied by 5.0, so undo it by dividing by 5.0, not by multiplying again. 8.0 N × 5.0 kg would be in N kg, not N/kg."
     }
    ],
-   "feedback": "W = m × g. Divide both sides by m: g = W ÷ m. g is in N/kg: newtons for each kilogram.",
+   "feedback": "W = m × g, so 8.0 = 5.0 × g. Divide both sides by 5.0: g = 8.0 ÷ 5.0 = 1.6 N/kg. g is in N/kg: newtons for each kilogram.",
    "key_terms": [
     "gravitational field strength",
     "rearranging"
@@ -28237,7 +28241,7 @@
      "answer": 5
     }
    ],
-   "feedback": "Weight = mass × g. Resultant force = weight − air resistance. Acceleration = resultant force ÷ mass. Using the weight alone (a = 10 m/s²) ignores the air resistance.",
+   "feedback": "Weight = mass × g. Resultant force = weight − air resistance. Then resultant force = mass × acceleration: put the numbers in and divide the force by the mass. Using the weight alone (a = 10 m/s²) ignores the air resistance.",
    "key_terms": [
     "acceleration",
     "resultant force",
@@ -31905,7 +31909,7 @@
      {
       "t": "The reaction time is the same, so the distance must be the same.",
       "ok": false,
-      "why": "Distance = speed × time. Same time but double the speed gives double the distance.",
+      "why": "Speed = distance ÷ time. Same time but double the speed gives double the distance.",
       "sup": "It is the same"
      },
      {
@@ -35974,7 +35978,7 @@
      "answer": 4.5
     }
    ],
-   "feedback": "Momentum = mass × velocity, so velocity = momentum ÷ mass, with the mass in kg.",
+   "feedback": "Momentum = mass × velocity, with the mass in kg. Put the numbers in, then divide the momentum by the mass.",
    "key_terms": [
     "momentum",
     "velocity",
@@ -36054,7 +36058,7 @@
      "answer": 65
     }
    ],
-   "feedback": "Velocity = momentum ÷ mass, with the mass in kg: g ÷ 1000.",
+   "feedback": "Momentum = mass × velocity, with the mass in kg: g ÷ 1000. Put the numbers in, then divide the momentum by the mass.",
    "key_terms": [
     "momentum",
     "velocity",
@@ -36136,7 +36140,7 @@
      "answer": 7
     }
    ],
-   "feedback": "Find the mass first: m = W ÷ g = weight ÷ 10. Then velocity = momentum ÷ mass.",
+   "feedback": "Find the mass first: weight = mass × g, so divide the weight by 10. Then momentum = mass × velocity: put the numbers in, then divide the momentum by the mass.",
    "key_terms": [
     "momentum",
     "velocity",
@@ -36212,7 +36216,7 @@
      "answer": 300
     }
    ],
-   "feedback": "Momentum = mass × velocity, so mass = momentum ÷ velocity: {ps} ÷ {s} = {answer} kg.",
+   "feedback": "Momentum = mass × velocity, so {ps} = mass × {s} and mass = {ps} ÷ {s} = {answer} kg.",
    "key_terms": [
     "momentum",
     "mass",
@@ -37049,37 +37053,37 @@
    "stem": "Spot the error. A ball of mass 400 g has a momentum of 6 kg m/s. A student calculates its velocity.",
    "lines": [
     "p = m × v",
-    "v = p ÷ m",
-    "= 6 ÷ 400",
-    "= 0.015 m/s"
+    "6 = 400 × v",
+    "v = 6 ÷ 400",
+    "v = 0.015 m/s"
    ],
-   "wrong": 2,
+   "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 6 ÷ 0.4",
+      "t": "6 = 0.4 × v",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 6 ÷ 4",
+      "t": "6 = 4 × v",
       "ok": false,
       "why": "400 g ÷ 1000 = 0.4 kg, not 4 kg."
      },
      {
-      "t": "= 0.4 ÷ 6",
+      "t": "0.4 = 6 × v",
       "ok": false,
-      "why": "That is mass ÷ momentum, upside down. v = p ÷ m. The mass in kg is right."
+      "why": "That swaps the momentum and the mass. In p = m × v the momentum, 6 kg m/s, is on its own. The mass in kg is right."
      },
      {
-      "t": "= 4 ÷ 6",
+      "t": "4 = 6 × v",
       "ok": false,
-      "why": "Two slips: v = p ÷ m, and 400 g = 0.4 kg."
+      "why": "Two slips: the momentum goes on its own, as in p = m × v, and 400 g = 0.4 kg."
      }
     ]
    },
-   "feedback": "Mass in kg: 400 g = 0.4 kg. v = 6 ÷ 0.4 = 15 m/s.",
+   "feedback": "Mass in kg: 400 g = 0.4 kg. p = m × v, so 6 = 0.4 × v and v = 6 ÷ 0.4 = 15 m/s.",
    "key_terms": [
     "momentum",
     "velocity",
@@ -37089,6 +37093,7 @@
     "practice"
    ],
    "carried": [
+    2,
     3
    ],
    "source": "original",
@@ -37103,37 +37108,37 @@
    "stem": "Spot the error. A cyclist and bike moving at 8 m/s have a momentum of 720 kg m/s. A student calculates their total mass.",
    "lines": [
     "p = m × v",
-    "m = p × v",
-    "= 720 × 8",
-    "= 5760 kg"
+    "720 = m × 8",
+    "m = 720 × 8",
+    "m = 5760 kg"
    ],
-   "wrong": 1,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "m = p ÷ v",
+      "t": "m = 720 ÷ 8",
       "ok": true,
       "why": ""
      },
      {
-      "t": "m = v ÷ p",
+      "t": "m = 8 ÷ 720",
       "ok": false,
-      "why": "That is upside down: it gives 8 ÷ 720. Divide both sides of p = m × v by v: m = p ÷ v."
+      "why": "That is upside down. Divide both sides of 720 = m × 8 by 8, so the 720 goes on top."
      },
      {
-      "t": "m = p − v",
+      "t": "m = 720 − 8",
       "ok": false,
-      "why": "p = m × v is a multiplication, so undo it by dividing, not subtracting: m = p ÷ v."
+      "why": "m is multiplied by 8, so undo it by dividing by 8, not subtracting."
      },
      {
-      "t": "m = v − p",
+      "t": "m = 8 − 720",
       "ok": false,
-      "why": "Two slips: undo a multiplication by dividing, and the momentum goes on top: m = p ÷ v."
+      "why": "Two slips: undo a multiplication by dividing, and the momentum, 720 kg m/s, goes on top."
      }
     ]
    },
-   "feedback": "p = m × v, so m = p ÷ v = 720 ÷ 8 = 90 kg. A sense check: 5760 kg is far too heavy for a cyclist and bike.",
+   "feedback": "p = m × v, so 720 = m × 8. Divide both sides by 8: m = 720 ÷ 8 = 90 kg. A sense check: 5760 kg is far too heavy for a cyclist and bike.",
    "key_terms": [
     "momentum",
     "mass",
@@ -37143,7 +37148,6 @@
     "practice"
    ],
    "carried": [
-    2,
     3
    ],
    "not_with": [
@@ -37301,7 +37305,7 @@
      "answer": 4.5
     }
    ],
-   "feedback": "Momentum before = mass × velocity of the moving object (the other has none). After, the total mass moves together: v = momentum before ÷ total mass.",
+   "feedback": "Momentum before = mass × velocity of the moving object (the other has none). After, the total mass moves together with that momentum: momentum = mass × velocity, so divide it by the total mass.",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -37380,7 +37384,7 @@
      "answer": 0.6
     }
    ],
-   "feedback": "Both objects have momentum before: add them, as they move the same way. After, v = total momentum ÷ total mass.",
+   "feedback": "Both objects have momentum before: add them, as they move the same way. After, momentum = mass × velocity with the total mass, so divide the total momentum by the total mass.",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -37461,7 +37465,7 @@
      "answer": -2
     }
    ],
-   "feedback": "Let the speeds be positive numbers and take right as positive. Total momentum before = (mass of A × speed of A) − (mass of B × speed of B). After: velocity = total momentum ÷ total mass. A negative answer means they move to the left.",
+   "feedback": "Let the speeds be positive numbers and take right as positive. Total momentum before = (mass of A × speed of A) − (mass of B × speed of B). After: momentum = mass × velocity with the total mass, so divide the total momentum by the total mass. A negative answer means they move to the left.",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -37849,7 +37853,7 @@
      "answer": 6
     }
    ],
-   "feedback": "Momentum before = mass of A × velocity of A. After, A still has some, so momentum of B = momentum before − momentum of A after. Then velocity of B = its momentum ÷ its mass.",
+   "feedback": "Momentum before = mass of A × velocity of A. After, A still has some, so momentum of B = momentum before − momentum of A after. Then momentum = mass × velocity for B: divide its momentum by its mass.",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -37943,7 +37947,7 @@
      "answer": 1
     }
    ],
-   "feedback": "Momentum before = mass of A × velocity of A. After, B has mass of B × velocity of B, so A keeps momentum before − momentum of B. Velocity of A = the momentum it keeps ÷ its mass.",
+   "feedback": "Momentum before = mass of A × velocity of A. After, B has mass of B × velocity of B, so A keeps momentum before − momentum of B. Then momentum = mass × velocity for A: divide the momentum it keeps by its mass.",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -38398,7 +38402,7 @@
      {
       "t": "Velocity after = 18 000 × 2500",
       "ok": false,
-      "why": "Momentum = mass × velocity, so velocity = momentum ÷ mass, not ×."
+      "why": "Momentum = mass × velocity, so 18 000 = 2500 × velocity: divide by the mass, don't multiply."
      },
      {
       "t": "Velocity after = 18 000 ÷ 1500",
@@ -38597,7 +38601,7 @@
      {
       "t": "Speed of B = 80 ÷ 120",
       "ok": false,
-      "why": "That is mass ÷ momentum, upside down. Speed = momentum ÷ mass."
+      "why": "That is mass ÷ momentum, upside down. Momentum = mass × velocity, so divide the momentum by the mass."
      },
      {
       "t": "Speed of B = 120 ÷ 60",
@@ -39998,7 +40002,7 @@
      "gw": ""
     }
    ],
-   "feedback": "Force = change in momentum ÷ time, so time = change in momentum ÷ force.",
+   "feedback": "Force = change in momentum ÷ time. Put the numbers in, then rearrange to find the time.",
    "key_terms": [
     "force",
     "change in momentum",
@@ -40097,7 +40101,7 @@
      "gw": ""
     }
    ],
-   "feedback": "Change kN to N first (× 1000). Time = change in momentum ÷ force = (m × u) ÷ F.",
+   "feedback": "Change kN to N first (× 1000). Then put the numbers into force = change in momentum ÷ time, and rearrange to find the time.",
    "key_terms": [
     "force",
     "change in momentum",
@@ -40197,7 +40201,7 @@
      "gw": " Give your answer in ms."
     }
    ],
-   "feedback": "Use the force in N (kN × 1000). Time = change in momentum ÷ force gives seconds; × 1000 for ms.",
+   "feedback": "Use the force in N (kN × 1000). Put the numbers into force = change in momentum ÷ time, and rearrange to find the time in seconds; × 1000 for ms.",
    "key_terms": [
     "force",
     "change in momentum",
@@ -40379,7 +40383,7 @@
      "answer": 30
     }
    ],
-   "feedback": "Change in momentum = force × time = {F} × {t}. The ball started at rest, so this is its momentum after. Speed = momentum ÷ mass in kg ({m} kg).",
+   "feedback": "Force = change in momentum ÷ time, so {F} = change in momentum ÷ {t} and change in momentum = {F} × {t}. The ball started at rest, so this is its momentum after. Then momentum = mass × velocity, with the mass in kg ({m} kg): divide the momentum by the mass.",
    "key_terms": [
     "force",
     "change in momentum",
@@ -40942,7 +40946,7 @@
      "answer": 108
     }
    ],
-   "feedback": "Force = change in momentum ÷ time, so change in momentum = force × time.",
+   "feedback": "Force = change in momentum ÷ time. Put the numbers in, then multiply both sides by the time.",
    "key_terms": [
     "change in momentum",
     "force",
@@ -41025,7 +41029,7 @@
      "answer": 600
     }
    ],
-   "feedback": "Change kN to N first (× 1000). Change in momentum = force × time.",
+   "feedback": "Change kN to N first (× 1000). Then force = change in momentum ÷ time: put the numbers in and multiply both sides by the time.",
    "key_terms": [
     "change in momentum",
     "force",
@@ -41108,7 +41112,7 @@
      "answer": 0.024
     }
    ],
-   "feedback": "Change ms to s first (÷ 1000). Change in momentum = force × time.",
+   "feedback": "Change ms to s first (÷ 1000). Then force = change in momentum ÷ time: put the numbers in and multiply both sides by the time.",
    "key_terms": [
     "change in momentum",
     "force",
@@ -41138,13 +41142,14 @@
    "level": 3,
    "stem": "Spot the error. An average resultant force of 600 N acts on a boat for 4 s. Its velocity increases from 2 m/s to 8 m/s. A student calculates the mass of the boat.",
    "lines": [
-    "Change in momentum = F × t",
-    "= 600 × 4",
-    "= 2400 kg m/s",
+    "F = (mv − mu) ÷ t",
+    "600 = (mv − mu) ÷ 4",
+    "mv − mu = 600 × 4",
+    "mv − mu = 2400 kg m/s",
     "m = 2400 ÷ 8",
-    "= 300 kg"
+    "m = 300 kg"
    ],
-   "wrong": 3,
+   "wrong": 4,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -41161,7 +41166,7 @@
      {
       "t": "m = 2400 × (8 − 2)",
       "ok": false,
-      "why": "Change in momentum = m × change in velocity, so m = change in momentum ÷ change in velocity: divide, don't multiply."
+      "why": "mv − mu = m × (8 − 2), so 2400 = m × (8 − 2): divide by the change in velocity, don't multiply."
      },
      {
       "t": "m = 2400 × (8 + 2)",
@@ -41170,14 +41175,14 @@
      }
     ]
    },
-   "feedback": "Change in momentum = mv − mu = m × (v − u). The boat didn't start from rest, so m = 2400 ÷ (8 − 2) = 400 kg.",
+   "feedback": "Change in momentum = mv − mu = m × (v − u). The boat didn't start from rest, so 2400 = m × (8 − 2) and m = 2400 ÷ (8 − 2) = 400 kg.",
    "key_terms": [
     "change in momentum",
     "mass",
     "rearranging"
    ],
    "carried": [
-    4
+    5
    ],
    "use": [
     "check",
@@ -41258,7 +41263,7 @@
      "answer": 5
     }
    ],
-   "feedback": "Change in momentum = force × time. Divide by the mass to get the change in velocity, then take it away from the starting speed (the force slows it down).",
+   "feedback": "Force = change in momentum ÷ time: put the numbers in and multiply both sides by the time. Divide the change in momentum by the mass to get the change in velocity, then take it away from the starting speed (the force slows it down).",
    "key_terms": [
     "change in momentum",
     "force",
@@ -41575,36 +41580,38 @@
    "lines": [
     "Size of the change in momentum = 1000 × 5",
     "= 5000 kg m/s",
-    "t = 5000 ÷ 2.5",
-    "= 2000 s"
+    "Force = change in momentum ÷ time",
+    "2.5 = 5000 ÷ time",
+    "Time = 5000 ÷ 2.5",
+    "Time = 2000 s"
    ],
-   "wrong": 2,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "t = 5000 ÷ 2500",
+      "t": "2500 = 5000 ÷ time",
       "ok": true,
       "why": ""
      },
      {
-      "t": "t = 2500 ÷ 5000",
+      "t": "5000 = 2500 ÷ time",
       "ok": false,
-      "why": "That is force ÷ change in momentum, upside down. t = change in momentum ÷ F."
+      "why": "That swaps the force and the change in momentum. The force, 2500 N, is on its own, as in line 3."
      },
      {
-      "t": "t = 5000 ÷ 250",
+      "t": "250 = 5000 ÷ time",
       "ok": false,
       "why": "2.5 kN = 2.5 × 1000 = 2500 N, not 250 N."
      },
      {
-      "t": "t = 250 ÷ 5000",
+      "t": "5000 = 250 ÷ time",
       "ok": false,
-      "why": "Two slips: t = change in momentum ÷ F, and 2.5 kN = 2500 N."
+      "why": "Two slips: the force goes on its own, as in line 3, and 2.5 kN = 2500 N."
      }
     ]
    },
-   "feedback": "Force in N: 2.5 kN = 2500 N. t = 5000 ÷ 2500 = 2 s. A sense check: 2000 s is over half an hour.",
+   "feedback": "Force in N: 2.5 kN = 2500 N. 2500 = 5000 ÷ time, so time = 5000 ÷ 2500 = 2 s. A sense check: 2000 s is over half an hour.",
    "key_terms": [
     "change in momentum",
     "force",
@@ -41614,7 +41621,8 @@
     "practice"
    ],
    "carried": [
-    3
+    4,
+    5
    ],
    "source": "original",
    "route": "4PH1"
@@ -41627,13 +41635,16 @@
    "level": 3,
    "stem": "Spot the error. A squash ball of mass 24 g is at rest. A racket hits it with an average force of 600 N for 2 ms. A student calculates the ball's speed just after it is hit.",
    "lines": [
-    "Change in momentum = F × t",
-    "= 600 × 0.002",
-    "= 1.2 kg m/s",
+    "F = (mv − mu) ÷ t",
+    "600 = (mv − mu) ÷ 0.002",
+    "mv − mu = 600 × 0.002",
+    "mv − mu = 1.2 kg m/s",
+    "p = m × v",
+    "1.2 = 0.024 × v",
     "v = 1.2 × 0.024",
-    "= 0.0288 m/s"
+    "v = 0.0288 m/s"
    ],
-   "wrong": 3,
+   "wrong": 6,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -41645,21 +41656,21 @@
      {
       "t": "v = 0.024 ÷ 1.2",
       "ok": false,
-      "why": "That is mass ÷ momentum, upside down. v = momentum ÷ mass."
+      "why": "That is mass ÷ momentum, upside down. Divide both sides of 1.2 = 0.024 × v by 0.024."
      },
      {
       "t": "v = 1.2 ÷ 24",
       "ok": false,
-      "why": "24 g = 0.024 kg. Use the mass in kg."
+      "why": "24 g = 0.024 kg, as in line 6. Use the mass in kg."
      },
      {
       "t": "v = 24 ÷ 1.2",
       "ok": false,
-      "why": "Two slips: v = momentum ÷ mass, and 24 g = 0.024 kg."
+      "why": "Two slips: divide the momentum by the mass, and 24 g = 0.024 kg."
      }
     ]
    },
-   "feedback": "The ball starts at rest, so its momentum after is 1.2 kg m/s. v = 1.2 ÷ 0.024 = 50 m/s.",
+   "feedback": "The ball starts at rest, so its momentum after is 1.2 kg m/s. 1.2 = 0.024 × v, so v = 1.2 ÷ 0.024 = 50 m/s.",
    "key_terms": [
     "change in momentum",
     "velocity"
@@ -41668,7 +41679,7 @@
     "practice"
    ],
    "carried": [
-    4
+    7
    ],
    "not_with": [
     "S67-04"
@@ -42414,7 +42425,7 @@
      }
     ]
    },
-   "feedback": "The forces are equal and opposite (third law). Their effects differ because a = F ÷ m: the same force gives the tiny fly a huge acceleration and the lorry a tiny one.",
+   "feedback": "The forces are equal and opposite (third law). Their effects differ because F = m × a: the same force gives the tiny fly a huge acceleration and the lorry a tiny one.",
    "key_terms": [
     "Newton's third law",
     "equal and opposite"
@@ -42486,7 +42497,7 @@
      "answer": 1.25
     }
    ],
-   "feedback": "By Newton's third law, the body that was pushed pushes back on the pusher with an equal force. Then a = F ÷ m, using the pusher's own mass.",
+   "feedback": "By Newton's third law, the body that was pushed pushes back on the pusher with an equal force. Then F = m × a, using the pusher's own mass: put the numbers in, then divide the force by the mass.",
    "key_terms": [
     "Newton's third law",
     "acceleration"
@@ -43054,7 +43065,7 @@
      "why": "The Sun's pull keeps the Earth in orbit; it doesn't stop other forces accelerating the Earth. The apple's pull does accelerate it, by a tiny amount."
     }
    ],
-   "feedback": "The apple pulls the Earth with a force equal to its weight. a = F ÷ m, and the Earth's mass is so huge that this force gives it a far too small acceleration to notice.",
+   "feedback": "The apple pulls the Earth with a force equal to its weight. F = m × a, and the Earth's mass is so huge that this force gives it a far too small acceleration to notice.",
    "key_terms": [
     "Newton's third law",
     "acceleration"
@@ -43386,17 +43397,17 @@
       {
        "t": "X",
        "ok": false,
-       "why": "Equal forces, but a = F ÷ m: X has more mass, so it has the smaller acceleration."
+       "why": "Equal forces, but F = m × a: X has more mass, so it has the smaller acceleration."
       },
       {
        "t": "Neither: they are equal",
        "ok": false,
-       "why": "The forces are equal, but the masses aren't. a = F ÷ m, so the lighter magnet, Y, accelerates more."
+       "why": "The forces are equal, but the masses aren't. F = m × a, so the lighter magnet, Y, accelerates more."
       }
      ]
     }
    ],
-   "feedback": "The forces are a third-law pair: equal in size, opposite in direction. a = F ÷ m, so the magnet with less mass (Y) has the larger acceleration.",
+   "feedback": "The forces are a third-law pair: equal in size, opposite in direction. F = m × a, so the magnet with less mass (Y) has the larger acceleration.",
    "key_terms": [
     "Newton's third law",
     "acceleration"
@@ -43450,43 +43461,45 @@
    "stem": "Spot the error. Skater P, of mass 40 kg, pushes skater Q, of mass 80 kg, with a force of 120 N. Ignore friction. A student calculates P's acceleration.",
    "lines": [
     "By Newton's third law, Q pushes P with a force of 120 N.",
-    "a = F ÷ m",
-    "= 120 ÷ 80",
-    "= 1.5 m/s²"
+    "F = m × a",
+    "120 = 80 × a",
+    "a = 120 ÷ 80",
+    "a = 1.5 m/s²"
    ],
    "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 120 ÷ 40",
+      "t": "120 = 40 × a",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 120 ÷ 120",
+      "t": "120 = 120 × a",
       "ok": false,
       "why": "That uses the two skaters' total mass. The force of 120 N acts on P alone, so use P's mass, 40 kg."
      },
      {
-      "t": "= 240 ÷ 40",
+      "t": "240 = 40 × a",
       "ok": false,
       "why": "Only one force, 120 N, acts on P. The other force of the pair acts on Q."
      },
      {
-      "t": "= 240 ÷ 120",
+      "t": "240 = 120 × a",
       "ok": false,
       "why": "Only one force, 120 N, acts on P, and it accelerates P alone: use P's mass, 40 kg."
      }
     ]
    },
-   "feedback": "The force on P is 120 N (third law). Use P's own mass: a = 120 ÷ 40 = 3.0 m/s².",
+   "feedback": "The force on P is 120 N (third law). Use P's own mass: 120 = 40 × a, so a = 120 ÷ 40 = 3.0 m/s².",
    "key_terms": [
     "Newton's third law",
     "acceleration"
    ],
    "carried": [
-    3
+    3,
+    4
    ],
    "not_with": [
     "S68-10"
@@ -44377,9 +44390,10 @@
    "lines": [
     "Force on the astronaut = 75 × 0.20",
     "= 15 N",
-    "a = F ÷ m",
-    "= 15 ÷ 75",
-    "= 0.20 m/s²"
+    "F = m × a",
+    "15 = 75 × a",
+    "a = 15 ÷ 75",
+    "a = 0.20 m/s²"
    ],
    "wrong": 0,
    "fix": {
@@ -44407,7 +44421,7 @@
      }
     ]
    },
-   "feedback": "The two bodies don't have the same acceleration. The force on the satellite is 300 × 0.20 = 60 N, so by Newton's third law the satellite pushes the astronaut with 60 N too. a = 60 ÷ 75 = 0.80 m/s².",
+   "feedback": "The two bodies don't have the same acceleration. The force on the satellite is 300 × 0.20 = 60 N, so by Newton's third law the satellite pushes the astronaut with 60 N too. 60 = 75 × a, so a = 60 ÷ 75 = 0.80 m/s².",
    "key_terms": [
     "Newton's third law",
     "acceleration"
@@ -44418,7 +44432,8 @@
    "carried": [
     1,
     3,
-    4
+    4,
+    5
    ],
    "not_with": [
     "S68-10",
@@ -44797,7 +44812,7 @@
      "u": "N"
     }
    ],
-   "feedback": "Rearrange moment = force × distance: force = moment ÷ distance (distance in m).",
+   "feedback": "Moment = force × distance. Put the numbers in (distance in m), then divide the moment by the distance.",
    "key_terms": [
     "moment",
     "rearranging"
@@ -44876,7 +44891,7 @@
      "u": "N"
     }
    ],
-   "feedback": "Change cm to m first (÷ 100). Then force = moment ÷ distance.",
+   "feedback": "Change cm to m first (÷ 100). Then put the numbers into moment = force × distance, and divide the moment by the distance.",
    "key_terms": [
     "moment",
     "rearranging"
@@ -44956,7 +44971,7 @@
      "u": "cm"
     }
    ],
-   "feedback": "distance = moment ÷ force gives the distance in m, because moment is in N m. Then × 100 for cm.",
+   "feedback": "Put the numbers into moment = force × distance, then divide the moment by the force. That gives the distance in m, because moment is in N m. Then × 100 for cm.",
    "key_terms": [
     "moment",
     "rearranging"

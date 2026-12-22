@@ -3,7 +3,7 @@
   "key": [
    "Newton's third law: if body A exerts a force on body B, then B exerts a force on A that is equal in size and opposite in direction.",
    "The two forces are the same type (both gravitational, both contact, both magnetic) and act on two different bodies, so they never cancel each other.",
-   "The law applies whether the bodies are moving or at rest. Equal forces can have very different effects: a = F ÷ m, so the body with less mass has the larger acceleration."
+   "The law applies whether the bodies are moving or at rest. Equal forces can have very different effects: F = m × a, so the body with less mass has the larger acceleration."
   ],
   "ex": {
    "q": "A climber of weight 650 N hangs at rest from a rope. Give the third-law partner of her weight and of the rope's pull on her.",

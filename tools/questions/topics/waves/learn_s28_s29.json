@@ -22,14 +22,14 @@
   "key": [
    "n = sin i ÷ sin r, where i is the angle in air and r is the angle in the material, both measured from the normal. Know when to use it, how to rearrange it and which units go in.",
    "n has no unit and is always more than 1: about 1.5 for glass and 1.33 for water.",
-   "To find an angle, rearrange first: sin r = sin i ÷ n, then use sin⁻¹ to get r."
+   "To find an angle, substitute into n = sin i ÷ sin r first, then rearrange for sin r and use sin⁻¹ to get r."
   ],
   "ex": {
    "q": "Light passes from air into glass (n = 1.50) with an angle of incidence of 40°. Calculate the angle of refraction.",
    "steps": [
     "n = sin i ÷ sin r",
-    "sin r = sin i ÷ n",
-    " = sin 40° ÷ 1.50",
+    "1.50 = sin 40° ÷ sin r",
+    "sin r = sin 40° ÷ 1.50",
     " = 0.643 ÷ 1.50",
     " = 0.429",
     "r = sin⁻¹ 0.429",
@@ -93,7 +93,7 @@
  "P3.22": {
   "key": [
    "sin c = 1 ÷ n. Know when to use it, how to rearrange it and which units go in.",
-   "To find c: work out 1 ÷ n, then use sin⁻¹. To find n: n = 1 ÷ sin c.",
+   "To find c: work out 1 ÷ n, then use sin⁻¹. To find n: substitute sin c first, then rearrange.",
    "A larger refractive index gives a smaller critical angle: diamond 24°, glass 42°, water 49°."
   ],
   "ex": {

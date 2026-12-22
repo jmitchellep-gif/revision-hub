@@ -25,20 +25,21 @@
   "key": [
    "charge = current × time (Q = I × t): Q in coulombs (C), I in amperes (A), t in seconds (s). Write Q for charge and I for current, never C.",
    "Change the units first: minutes × 60 gives s; hours × 3600 gives s; ms ÷ 1000 gives s ('ms' is milliseconds, never minutes); mA ÷ 1000 gives A.",
-   "To find I or t, rearrange: I = Q ÷ t and t = Q ÷ I."
+   "To find I or t, substitute the numbers into Q = I × t first, then rearrange."
   ],
   "ex": {
    "q": "A camera flash lets 0.030 C of charge flow in 2.0 ms. What is the current?",
    "steps": [
     "t = 2.0 ms",
     " = 0.0020 s",
-    "I = Q ÷ t",
-    " = 0.030 ÷ 0.0020",
-    " = 15 A"
+    "Q = I × t",
+    "0.030 = I × 0.0020",
+    "I = 0.030 ÷ 0.0020",
+    "I = 15 A"
    ]
   },
-  "wrong": "Rearranging Q = I × t wrongly (for example I = t ÷ Q), or not converting ms or minutes to seconds, so the answer is out by a factor of 1000 or 60.",
-  "right": "Rearrange before you substitute: I = Q ÷ t and t = Q ÷ I. Convert to A and s first, and give the unit of your answer (C, A or s)."
+  "wrong": "Rearranging Q = I × t wrongly (for example dividing the time by the charge), or not converting ms or minutes to seconds, so the answer is out by a factor of 1000 or 60.",
+  "right": "Substitute into Q = I × t before you rearrange. Convert to A and s first, and give the unit of your answer (C, A or s)."
  },
  "P2.16": {
   "key": [
@@ -94,20 +95,21 @@
   "key": [
    "energy transferred = charge × voltage (E = Q × V): E in joules (J), Q in coulombs (C), V in volts (V).",
    "Change the units first: kV × 1000 gives V; kJ × 1000 gives J; mJ ÷ 1000 gives J.",
-   "To find Q or V, rearrange: Q = E ÷ V and V = E ÷ Q."
+   "To find Q or V, substitute the numbers into E = Q × V first, then rearrange."
   ],
   "ex": {
    "q": "Each pulse from an electric fence transfers 4.0 J of energy at 8.0 kV. How much charge flows in each pulse?",
    "steps": [
     "V = 8.0 kV",
     " = 8000 V",
-    "Q = E ÷ V",
-    " = 4.0 ÷ 8000",
-    " = 0.00050 C"
+    "E = Q × V",
+    "4.0 = Q × 8000",
+    "Q = 4.0 ÷ 8000",
+    "Q = 0.00050 C"
    ]
   },
   "wrong": "Not converting kV to V, so the answer is 1000 times too big or too small, or rearranging E = Q × V wrongly.",
-  "right": "Convert kV to V first. To find Q, use Q = E ÷ V; to find V, use V = E ÷ Q."
+  "right": "Convert kV to V first. Then substitute into E = Q × V and rearrange to find Q or V."
  },
  "P2.10": {
   "key": [
@@ -131,16 +133,17 @@
   "key": [
    "voltage = current × resistance (V = I × R): V in volts (V), I in amperes (A), R in ohms (Ω).",
    "Change the units first: mA ÷ 1000 gives A; kΩ × 1000 gives Ω.",
-   "To find I or R, rearrange: I = V ÷ R and R = V ÷ I."
+   "To find I or R, substitute the numbers into V = I × R first, then rearrange."
   ],
   "ex": {
    "q": "The current through a resistor is 40 mA when the voltage across it is 6.0 V. What is its resistance?",
    "steps": [
     "I = 40 mA",
     " = 0.040 A",
-    "R = V ÷ I",
-    " = 6.0 ÷ 0.040",
-    " = 150 Ω"
+    "V = I × R",
+    "6.0 = 0.040 × R",
+    "R = 6.0 ÷ 0.040",
+    "R = 150 Ω"
    ]
   },
   "wrong": "Not converting mA to A, which makes the answer 1000 times too big or too small.",

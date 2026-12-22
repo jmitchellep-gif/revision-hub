@@ -165,23 +165,23 @@ for b, F, Fs, t, ts, it in [
     tr = float(ts.split()[0])
     v.append({"_b": b, "F": F, "Fr": float(Fs.split()[0]), "Fs": Fs, "t": t, "tr": tr, "ts": ts, "it": it, "answer": _r(F * t)})
 numeric("S67-22", "P1.28", 1, "An average resultant force of {Fs} acts on {it} for {ts}. What is the change in its momentum?", "kg m/s", v,
-        "Force = change in momentum ÷ time, so change in momentum = force × time.",
+        "Force = change in momentum ÷ time. Put the numbers in, then multiply both sides by the time.",
         ["change in momentum", "force", "rearranging"], wrong_from=["F/t", "t/F", "F+t"])
 _split_by("S67-22", notes=("force in N", "force in kN", "time in ms"), levels=(1, 2, 2))
-_item("S67-22b").update(feedback="Change kN to N first (× 1000). Change in momentum = force × time.")
+_item("S67-22b").update(feedback="Change kN to N first (× 1000). Then force = change in momentum ÷ time: put the numbers in and multiply both sides by the time.")
 _item("S67-22b")["tests"]["wrong_from"] = ["Fr*t", "F/t", "Fr*t*100"]
-_item("S67-22c").update(feedback="Change ms to s first (÷ 1000). Change in momentum = force × time.")
+_item("S67-22c").update(feedback="Change ms to s first (÷ 1000). Then force = change in momentum ÷ time: put the numbers in and multiply both sides by the time.")
 _item("S67-22c")["tests"]["wrong_from"] = ["F*tr", "F*tr/100", "F/t", "F*tr*1000"]
 
 spot("S67-23", "P1.28", 3,
      "An average resultant force of 600 N acts on a boat for 4 s. Its velocity increases from 2 m/s to 8 m/s. A student calculates the mass of the boat.",
-     ["Change in momentum = F × t", "= 600 × 4", "= 2400 kg m/s", "m = 2400 ÷ 8", "= 300 kg"], 3,
+     ["F = (mv − mu) ÷ t", "600 = (mv − mu) ÷ 4", "mv − mu = 600 × 4", "mv − mu = 2400 kg m/s", "m = 2400 ÷ 8", "m = 300 kg"], 4,
      [o("m = 2400 ÷ (8 − 2)", True),
       o("m = 2400 ÷ (8 + 2)", why="The change in momentum is m × (change in velocity). The velocity changes by 8 − 2 = 6 m/s, not 8 + 2."),
-      o("m = 2400 × (8 − 2)", why="Change in momentum = m × change in velocity, so m = change in momentum ÷ change in velocity: divide, don't multiply."),
+      o("m = 2400 × (8 − 2)", why="mv − mu = m × (8 − 2), so 2400 = m × (8 − 2): divide by the change in velocity, don't multiply."),
       o("m = 2400 × (8 + 2)", why="Two slips: divide by the change in velocity, and the change is 8 − 2 = 6 m/s.")],
-     "Change in momentum = mv − mu = m × (v − u). The boat didn't start from rest, so m = 2400 ÷ (8 − 2) = 400 kg.",
-     ["change in momentum", "mass", "rearranging"], carried=[4])
+     "Change in momentum = mv − mu = m × (v − u). The boat didn't start from rest, so 2400 = m × (8 − 2) and m = 2400 ÷ (8 − 2) = 400 kg.",
+     ["change in momentum", "mass", "rearranging"], carried=[5])
 
 v = []
 for th, m, u, F, t in [("car with its driver", 1500, 24, 4500, 3), ("lorry with its load", 8000, 20, 12000, 4), ("cyclist with her bike", 80, 9, 120, 4),
@@ -190,7 +190,7 @@ for th, m, u, F, t in [("car with its driver", 1500, 24, 4500, 3), ("lorry with 
 numeric("S67-24", "P1.28", 3,
         "A {th}, of total mass {ms} kg, is moving at {u} m/s. A resultant braking force of {Fs} N acts on it for {t} s. What is its speed at the end of this time?",
         "m/s", v,
-        "Change in momentum = force × time. Divide by the mass to get the change in velocity, then take it away from the starting speed (the force slows it down).",
+        "Force = change in momentum ÷ time: put the numbers in and multiply both sides by the time. Divide the change in momentum by the mass to get the change in velocity, then take it away from the starting speed (the force slows it down).",
         ["change in momentum", "force", "velocity"], wrong_from=["F*t/m", "u+F*t/m", "u-F/(m*t)", "u-F*t"])
 
 v = []

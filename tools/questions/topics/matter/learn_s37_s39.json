@@ -3,7 +3,7 @@
   "key": [
    "Density is the mass per unit volume: density = mass ÷ volume, ρ = m ÷ V. Know when to use it, how to rearrange it and which units go in.",
    "Units: kg/m³ (mass in kg, volume in m³) or g/cm³ (mass in g, volume in cm³). 1 g/cm³ = 1000 kg/m³.",
-   "Rearrange as needed: m = ρ × V, or V = m ÷ ρ. 1 m³ = 1 000 000 cm³.",
+   "To find m or V, substitute the numbers into ρ = m ÷ V first, then rearrange. 1 m³ = 1 000 000 cm³.",
    "Density belongs to the material: cutting a block in half halves its mass and its volume, so the density stays the same."
   ],
   "ex": {

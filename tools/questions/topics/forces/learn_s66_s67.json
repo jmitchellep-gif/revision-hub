@@ -2,7 +2,7 @@
  "P1.25": {
   "key": [
    "Momentum = mass × velocity: p = m × v, in kg m/s, with m in kg and v in m/s. Know when to use it, how to rearrange it and which units go in. Use p for momentum, because m stands for mass.",
-   "Convert first: g ÷ 1000 gives kg; cm/s ÷ 100 gives m/s. Rearrange: v = p ÷ m and m = p ÷ v.",
+   "Convert first: g ÷ 1000 gives kg; cm/s ÷ 100 gives m/s. To find v or m, put the numbers into p = m × v first, then rearrange.",
    "Momentum is a vector: it has a direction. Choose one direction as positive; a velocity the other way is negative, so its momentum is negative too.",
    "When something bounces back, its momentum changes direction, so the change in momentum is m × (speed before + speed after)."
   ],
@@ -60,7 +60,7 @@
   "key": [
    "Force = change in momentum ÷ time taken: F = (mv − mu) ÷ t. Force is the rate of change of momentum.",
    "Multiply each velocity by the mass: mv − mu, not just v − u. Time in s (ms ÷ 1000); force in N (kN × 1000).",
-   "Rearrange: change in momentum = F × t, and t = change in momentum ÷ F.",
+   "To find the change in momentum or the time, put the numbers into F = (mv − mu) ÷ t first, then rearrange.",
    "The force acts in the direction of the change in momentum. For a bounce, the change in momentum is m × (speed before + speed after)."
   ],
   "ex": {

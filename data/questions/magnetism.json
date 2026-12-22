@@ -18955,7 +18955,7 @@
       {
        "t": "It decreases",
        "ok": false,
-       "why": "The secondary coil has more turns than the primary, so the voltage goes up: Vs = Vp × 800 ÷ 200."
+       "why": "The secondary coil has more turns than the primary, so the voltage goes up by the turns ratio, 800 ÷ 200 = 4."
       },
       {
        "t": "It stays the same",
@@ -19022,7 +19022,7 @@
       {
        "t": "It increases",
        "ok": false,
-       "why": "The secondary coil has fewer turns than the primary, so the voltage goes down: Vs = Vp × 300 ÷ 1500."
+       "why": "The secondary coil has fewer turns than the primary, so the voltage goes down by the turns ratio, 1500 ÷ 300 = 5."
       },
       {
        "t": "It stays the same",
@@ -19086,7 +19086,7 @@
     {
      "t": "Space the same turns closer together.",
      "ok": false,
-     "why": "Moving the same turns closer together doesn't change the number of turns, so the output voltage is the same: Vs = Vp × Ns ÷ Np."
+     "why": "Moving the same turns closer together doesn't change the number of turns, so the output voltage is the same: Vp ÷ Vs = Np ÷ Ns."
     },
     {
      "t": "Wind it from thicker copper wire.",
@@ -19096,10 +19096,10 @@
     {
      "t": "Pass a larger current through it.",
      "ok": false,
-     "why": "That changes the circuit, not the coil, and with the same input voltage the output voltage is still set by the turns: Vs = Vp × Ns ÷ Np."
+     "why": "That changes the circuit, not the coil, and with the same input voltage the output voltage is still set by the turns: Vp ÷ Vs = Np ÷ Ns."
     }
    ],
-   "feedback": "Vs = Vp × Ns ÷ Np. With the same input voltage, fewer turns on the primary coil (or more on the secondary) gives a larger output voltage.",
+   "feedback": "Vp ÷ Vs = Np ÷ Ns. With the same input voltage, fewer turns on the primary coil (or more on the secondary) gives a larger output voltage.",
    "key_terms": [
     "primary coil",
     "turns",
@@ -20447,7 +20447,7 @@
      "answer": 2000
     }
    ],
-   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns. Rearranged: Vs = Vp × Ns ÷ Np.",
+   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns. Put in the three values you know, then rearrange to find Vs.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20533,7 +20533,7 @@
      "answer": 20
     }
    ],
-   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns. Rearranged for the input voltage: Vp = Vs × Np ÷ Ns.",
+   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns. Put in the three values you know, then rearrange to find Vp.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20619,7 +20619,7 @@
      "answer": 132000
     }
    ],
-   "feedback": "Change kV to V first (× 1000). Then Vs = Vp × Ns ÷ Np. Check the size: fewer secondary turns must give a smaller voltage.",
+   "feedback": "Change kV to V first (× 1000). Then put the values into Vp ÷ Vs = Np ÷ Ns and rearrange to find Vs. Check the size: fewer secondary turns must give a smaller voltage.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20711,7 +20711,7 @@
      "answer": 60
     }
    ],
-   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns. Rearranged: Ns = Np × Vs ÷ Vp.",
+   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns. Put in the three values you know, then rearrange to find Ns.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20802,7 +20802,7 @@
      "answer": 600
     }
    ],
-   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns. Rearranged for the primary turns: Np = Ns × Vp ÷ Vs.",
+   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns. Put in the three values you know, then rearrange to find Np.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20893,7 +20893,7 @@
      "answer": 50
     }
    ],
-   "feedback": "Put both voltages in the same unit first (kV × 1000 = V). Then use Vp ÷ Vs = Np ÷ Ns, rearranged for the turns you need. Check: the coil with more turns has the higher voltage.",
+   "feedback": "Put both voltages in the same unit first (kV × 1000 = V). Then put the values into Vp ÷ Vs = Np ÷ Ns and rearrange to find the turns you need. Check: the coil with more turns has the higher voltage.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20924,30 +20924,30 @@
    "spec": "P6.19",
    "type": "mcq",
    "level": 2,
-   "stem": "Which equation gives the number of turns on the secondary coil of a transformer, Ns?",
+   "stem": "A transformer steps 200 V down to 50 V. Its primary coil has 800 turns. A student works out the number of turns on the secondary coil. She writes Vp ÷ Vs = Np ÷ Ns, then 200 ÷ 50 = 800 ÷ Ns. What should the next line be?",
    "options": [
     {
-     "t": "Ns = Np × Vs ÷ Vp",
+     "t": "Ns = 800 × 50 ÷ 200",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Ns = Np × Vp ÷ Vs",
+     "t": "Ns = 800 × 200 ÷ 50",
      "ok": false,
      "why": "That is upside down: it gives more turns to the coil with the lower voltage. The coil with the higher voltage must have more turns."
     },
     {
-     "t": "Ns = Vs ÷ (Np × Vp)",
+     "t": "Ns = 50 ÷ (800 × 200)",
      "ok": false,
-     "why": "Np should multiply, not divide: more primary turns means more secondary turns for the same voltages. Only Vp goes on the bottom."
+     "why": "800 should multiply, not divide: more primary turns means more secondary turns for the same voltages. Only 200 goes on the bottom."
     },
     {
-     "t": "Ns = Vp ÷ (Np × Vs)",
+     "t": "Ns = 200 ÷ (800 × 50)",
      "ok": false,
-     "why": "Two slips: the voltages are upside down, and Np should multiply, not divide. Ns = Np × Vs ÷ Vp."
+     "why": "Two slips: the voltages are upside down, and 800 should multiply, not divide. Ns = 800 × 50 ÷ 200."
     }
    ],
-   "feedback": "Vp ÷ Vs = Np ÷ Ns. Rearranged: Ns = Np × Vs ÷ Vp. Check with numbers: 200 V down to 50 V needs a quarter of the turns.",
+   "feedback": "Vp ÷ Vs = Np ÷ Ns, so 200 ÷ 50 = 800 ÷ Ns. Rearranged: Ns = 800 × 50 ÷ 200 = 200 turns. Check: 200 V down to 50 V needs a quarter of the turns.",
    "key_terms": [
     "turns",
     "rearranging"
@@ -21004,7 +21004,7 @@
      "answer": 200
     }
    ],
-   "feedback": "Read any point on the line, e.g. the end: 500 turns gives the output voltage shown. Then Np = Ns × Vp ÷ Vs, using the input voltage given.",
+   "feedback": "Read any point on the line, e.g. the end: 500 turns gives the output voltage shown. Then put the values into Vp ÷ Vs = Np ÷ Ns, using the input voltage given, and rearrange to find Np.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -21061,44 +21061,43 @@
    "stem": "Spot the error. A transformer steps 400 V down to 20 V. Its primary coil has 1000 turns. A student calculates the number of turns on the secondary coil.",
    "lines": [
     "Vp ÷ Vs = Np ÷ Ns",
-    "Ns = Np × Vp ÷ Vs",
-    "= 1000 × 400 ÷ 20",
-    "= 20 000 turns"
+    "400 ÷ 20 = 1000 ÷ Ns",
+    "Ns = 1000 × 400 ÷ 20",
+    "Ns = 20 000 turns"
    ],
-   "wrong": 1,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Ns = Np × Vs ÷ Vp",
+      "t": "Ns = 1000 × 20 ÷ 400",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Ns = Vs × Vp ÷ Np",
+      "t": "Ns = 20 × 400 ÷ 1000",
       "ok": false,
-      "why": "That swaps Np and Vs. The turns must stay on top: Ns = Np × Vs ÷ Vp, so more primary turns means more secondary turns."
+      "why": "That swaps 1000 and 20. The primary turns must stay on top: Ns = 1000 × 20 ÷ 400, so more primary turns means more secondary turns."
      },
      {
-      "t": "Ns = Vs ÷ (Np × Vp)",
+      "t": "Ns = 20 ÷ (1000 × 400)",
       "ok": false,
-      "why": "Vs on top is right, but Np should multiply, not divide: Ns = Np × Vs ÷ Vp."
+      "why": "20 on top is right, but 1000 should multiply, not divide: Ns = 1000 × 20 ÷ 400."
      },
      {
-      "t": "Ns = Vp ÷ (Np × Vs)",
+      "t": "Ns = 400 ÷ (1000 × 20)",
       "ok": false,
-      "why": "Two slips: the voltages are still upside down, and Np should multiply, not divide. Ns = Np × Vs ÷ Vp."
+      "why": "Two slips: the voltages are still upside down, and 1000 should multiply, not divide. Ns = 1000 × 20 ÷ 400."
      }
     ]
    },
-   "feedback": "Ns = Np × Vs ÷ Vp = 1000 × 20 ÷ 400 = 50 turns. Check: a step-down transformer must have fewer turns on the secondary, so 20 000 can't be right. Turning the ratio upside down is a common exam mistake.",
+   "feedback": "400 ÷ 20 = 1000 ÷ Ns, so Ns = 1000 × 20 ÷ 400 = 50 turns. Check: a step-down transformer must have fewer turns on the secondary, so 20 000 can't be right. Turning the ratio upside down is a common exam mistake.",
    "key_terms": [
     "turns",
     "rearranging",
     "step-down transformer"
    ],
    "carried": [
-    2,
     3
    ],
    "not_with": [
@@ -21120,9 +21119,9 @@
    "stem": "Spot the error. A transformer has 2000 turns on its primary coil and 100 turns on its secondary coil. The input voltage is 240 V. A student calculates the output voltage.",
    "lines": [
     "Vp ÷ Vs = Ns ÷ Np",
-    "Vs = Vp × Np ÷ Ns",
-    "= 240 × 2000 ÷ 100",
-    "= 4800 V"
+    "240 ÷ Vs = 100 ÷ 2000",
+    "Vs = 240 × 2000 ÷ 100",
+    "Vs = 4800 V"
    ],
    "wrong": 0,
    "fix": {
@@ -21150,7 +21149,7 @@
      }
     ]
    },
-   "feedback": "Vp ÷ Vs = Np ÷ Ns, so Vs = 240 × 100 ÷ 2000 = 12 V. Check: fewer secondary turns must give a lower voltage, so 4800 V can't be right.",
+   "feedback": "Vp ÷ Vs = Np ÷ Ns, so 240 ÷ Vs = 2000 ÷ 100 and Vs = 240 × 100 ÷ 2000 = 12 V. Check: fewer secondary turns must give a lower voltage, so 4800 V can't be right.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -21175,37 +21174,38 @@
    "level": 3,
    "stem": "Spot the error. A step-up transformer at a power station raises 25 kV to 400 kV. Its primary coil has 500 turns. A student calculates the number of turns on the secondary coil.",
    "lines": [
-    "Ns = Np × Vs ÷ Vp",
-    "= 500 × 400 000 ÷ 25",
-    "= 8 000 000 turns"
+    "Vp ÷ Vs = Np ÷ Ns",
+    "25 ÷ 400 000 = 500 ÷ Ns",
+    "Ns = 500 × 400 000 ÷ 25",
+    "Ns = 8 000 000 turns"
    ],
    "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 500 × 400 000 ÷ 25 000",
+      "t": "25 000 ÷ 400 000 = 500 ÷ Ns",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 500 × 400 000 ÷ 2500",
+      "t": "2500 ÷ 400 000 = 500 ÷ Ns",
       "ok": false,
       "why": "1 kV = 1000 V, so 25 kV = 25 000 V, not 2500 V."
      },
      {
-      "t": "= 500 × 400 ÷ 25 000",
+      "t": "25 000 ÷ 400 = 500 ÷ Ns",
       "ok": false,
       "why": "Now 25 kV is in V but 400 kV is still in kV. Use the same unit for both."
      },
      {
-      "t": "= 500 × 400 ÷ 2500",
+      "t": "2500 ÷ 400 = 500 ÷ Ns",
       "ok": false,
       "why": "Two slips: 400 kV is still in kV, and 25 kV is 25 000 V, not 2500 V."
      }
     ]
    },
-   "feedback": "Both voltages must be in the same unit: 25 kV = 25 000 V and 400 kV = 400 000 V. Ns = 500 × 400 000 ÷ 25 000 = 8000 turns.",
+   "feedback": "Both voltages must be in the same unit: 25 kV = 25 000 V and 400 kV = 400 000 V. Then 25 000 ÷ 400 000 = 500 ÷ Ns, so Ns = 500 × 400 000 ÷ 25 000 = 8000 turns.",
    "key_terms": [
     "turns",
     "unit conversion",
@@ -21215,7 +21215,8 @@
     "practice"
    ],
    "carried": [
-    2
+    2,
+    3
    ],
    "source": "original",
    "route": "4PH1"
@@ -21286,7 +21287,7 @@
      "answer": 30
     }
    ],
-   "feedback": "Input power = output power: Vp × Ip = Vs × Is. Rearranged: Is = Vp × Ip ÷ Vs.",
+   "feedback": "Input power = output power: Vp × Ip = Vs × Is. Put in the three values you know, then divide both sides by Vs to find Is.",
    "key_terms": [
     "input power",
     "output power",
@@ -21378,7 +21379,7 @@
      "answer": 20
     }
    ],
-   "feedback": "Input power = output power: Vp × Ip = Vs × Is. Rearranged for the input current: Ip = Vs × Is ÷ Vp.",
+   "feedback": "Input power = output power: Vp × Ip = Vs × Is. Put in the three values you know, then divide both sides by Vp to find Ip.",
    "key_terms": [
     "input power",
     "output power",
@@ -21470,7 +21471,7 @@
      "answer": 5
     }
    ],
-   "feedback": "Change kV to V first (× 1000). Then Vp × Ip = Vs × Is, so Is = Vp × Ip ÷ Vs. Check: stepping the voltage down makes the current bigger.",
+   "feedback": "Change kV to V first (× 1000). Then put the values into Vp × Ip = Vs × Is and divide both sides by Vs to find Is. Check: stepping the voltage down makes the current bigger.",
    "key_terms": [
     "input power",
     "output power",
@@ -21556,7 +21557,7 @@
      "answer": 240
     }
    ],
-   "feedback": "Input power = output power: Vp × Ip = Vs × Is. Rearranged: Vs = Vp × Ip ÷ Is. The turns aren't given, so use the power equation.",
+   "feedback": "Input power = output power: Vp × Ip = Vs × Is. Put in the three values you know, then divide both sides by Is to find Vs. The turns aren't given, so use the power equation.",
    "key_terms": [
     "input power",
     "output power",
@@ -21656,7 +21657,7 @@
      "answer": 4
     }
    ],
-   "feedback": "Two steps. First Vs = Vp × Ns ÷ Np. Then input power = output power: Is = Vp × Ip ÷ Vs. (The current changes by the turns ratio the other way: Is = Ip × Np ÷ Ns.)",
+   "feedback": "Two steps. First use Vp ÷ Vs = Np ÷ Ns to find the output voltage, Vs. Then input power = output power: put the values into Vp × Ip = Vs × Is and divide both sides by Vs to find Is. (The current changes by the turns ratio, the other way round from the voltage.)",
    "key_terms": [
     "turns",
     "input power",
@@ -21895,43 +21896,44 @@
    "stem": "Spot the error. A substation transformer has an input voltage of 11 kV and an input current of 30 A. Its output voltage is 400 V. It is 100% efficient. A student calculates the output current.",
    "lines": [
     "Vp × Ip = Vs × Is",
-    "Is = Vp × Ip ÷ Vs",
-    "= 11 × 30 ÷ 400",
-    "= 0.825 A"
+    "11 × 30 = 400 × Is",
+    "Is = 11 × 30 ÷ 400",
+    "Is = 0.825 A"
    ],
-   "wrong": 2,
+   "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 11 000 × 30 ÷ 400",
+      "t": "11 000 × 30 = 400 × Is",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 11 000 × 400 ÷ 30",
+      "t": "11 000 × 400 = 30 × Is",
       "ok": false,
-      "why": "11 000 V is right, but Is = Vp × Ip ÷ Vs: the 400 V goes on the bottom."
+      "why": "11 000 V is right, but 400 V is the output voltage, so it goes with Is on the right-hand side."
      },
      {
-      "t": "= 1100 × 30 ÷ 400",
+      "t": "1100 × 30 = 400 × Is",
       "ok": false,
       "why": "1 kV = 1000 V, so 11 kV = 11 000 V, not 1100 V."
      },
      {
-      "t": "= 1100 × 400 ÷ 30",
+      "t": "1100 × 400 = 30 × Is",
       "ok": false,
-      "why": "Two slips: 11 kV = 11 000 V, and the 400 V goes on the bottom."
+      "why": "Two slips: 11 kV = 11 000 V, and the 400 V output voltage goes with Is on the right-hand side."
      }
     ]
    },
-   "feedback": "11 kV = 11 000 V. Is = 11 000 × 30 ÷ 400 = 825 A. Check: stepping the voltage down makes the current bigger, so 0.825 A can't be right.",
+   "feedback": "11 kV = 11 000 V. 11 000 × 30 = 400 × Is, so Is = 11 000 × 30 ÷ 400 = 825 A. Check: stepping the voltage down makes the current bigger, so 0.825 A can't be right.",
    "key_terms": [
     "input power",
     "output power",
     "unit conversion"
    ],
    "carried": [
+    2,
     3
    ],
    "not_with": [
@@ -21953,31 +21955,31 @@
    "stem": "Spot the error. A 100% efficient transformer steps 240 V down to 12 V. The output current is 2.5 A. A student calculates the input current.",
    "lines": [
     "Vp × Ip = Vs × Is",
-    "Ip = Vs × Is ÷ Vp",
-    "= 12 × 2.5 ÷ 240",
-    "= 0.125 mA"
+    "240 × Ip = 12 × 2.5",
+    "Ip = 12 × 2.5 ÷ 240",
+    "Ip = 0.125 mA"
    ],
    "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 0.125 A",
+      "t": "Ip = 0.125 A",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 125 A",
+      "t": "Ip = 125 A",
       "ok": false,
       "why": "12 × 2.5 ÷ 240 = 0.125, already in amps. No conversion is needed."
      },
      {
-      "t": "= 0.125 kA",
+      "t": "Ip = 0.125 kA",
       "ok": false,
       "why": "0.125 kA is 125 A. With volts and amps in, the answer comes out in amps: 0.125 A."
      },
      {
-      "t": "= 125 kA",
+      "t": "Ip = 125 kA",
       "ok": false,
       "why": "12 × 2.5 ÷ 240 = 0.125, with volts and amps in, so the answer is 0.125 A."
      }

@@ -91,7 +91,7 @@
    "Change in thermal energy = mass × specific heat capacity × change in temperature: ΔQ = m × c × ΔT.",
    "m in kg (g ÷ 1000), ΔQ in J (kJ × 1000), ΔT in °C.",
    "ΔT is the change: final temperature − starting temperature. No kelvin needed.",
-   "Rearrange for the unknown: ΔT = ΔQ ÷ (m × c), c = ΔQ ÷ (m × ΔT), m = ΔQ ÷ (c × ΔT)."
+   "To find ΔT, c or m, substitute the numbers into ΔQ = m × c × ΔT first, then rearrange."
   ],
   "ex": {
    "q": "300 g of water is heated from 16 °C to 41 °C. Specific heat capacity of water = 4200 J/kg °C. Calculate the energy transferred.",
@@ -111,8 +111,8 @@
  "P5.14": {
   "key": [
    "Measure the mass of the block (or water) on a balance and its starting temperature with a thermometer.",
-   "Heat it with an electric heater. Read the energy supplied on a joulemeter, or use energy = power × time (time in s).",
-   "Switch off and record the highest temperature reached. Then c = ΔQ ÷ (m × ΔT).",
+   "Heat it with an electric heater. Read the energy supplied on a joulemeter, or work it out from P = W ÷ t (time in s).",
+   "Switch off and record the highest temperature reached. Then substitute into ΔQ = m × c × ΔT and rearrange for c.",
    "Energy lost to the surroundings makes ΔT too small, so c comes out too high. Insulate the block and use a lid on a beaker."
   ],
   "ex": {
@@ -120,17 +120,19 @@
    "steps": [
     "t = 6 × 60",
     " = 360 s",
-    "ΔQ = P × t",
-    " = 32 × 360",
-    " = 11 520 J",
+    "P = W ÷ t",
+    "32 = W ÷ 360",
+    "W = 32 × 360",
+    "W = 11 520 J",
     "ΔT = 57 − 21",
     " = 36 °C",
-    "c = ΔQ ÷ (m × ΔT)",
-    " = 11 520 ÷ (0.80 × 36)",
-    " = 400 J/kg °C"
+    "ΔQ = m × c × ΔT",
+    "11 520 = 0.80 × c × 36",
+    "c = 11 520 ÷ (0.80 × 36)",
+    "c = 400 J/kg °C"
    ]
   },
   "wrong": "Using the heater's power as the energy, without multiplying by the time in seconds.",
-  "right": "Energy supplied = power × time, with the time in seconds (or read it from a joulemeter), then c = ΔQ ÷ (m × ΔT)."
+  "right": "Find the energy supplied from P = W ÷ t, with the time in seconds (or read it from a joulemeter). Then substitute into ΔQ = m × c × ΔT and rearrange for c."
  }
 }

@@ -97,18 +97,18 @@ for th, u, vv, a, b in [("car", 0, 20, 4, 0), ("cyclist", 0, 12, 1.5, 0), ("trai
     verb = ("from rest to %s %s" % (vv, su)) if u == 0 else ("from %s %s to %s %s" % (u, su, vv, su))
     v.append({"th": th, "verb": verb, "u": u, "v": vv, "a": a, "answer": r6((vs - us) / a), "_b": b})
 numeric("S4-06", "P1.6", 2, "A {th} accelerates steadily at {a} m/s² {verb}. How long does this take?", "s", v,
-        "Rearrange a = (v − u) ÷ t to get t = (v − u) ÷ a, with the velocities in m/s (km/h ÷ 3.6).",
+        "a = (v − u) ÷ t, with the velocities in m/s (km/h ÷ 3.6). Put the numbers in, then rearrange to find t.",
         ["acceleration", "time"], wrong_from=["(v-u)*a", "a/(v-u)", "v/a", "(v-u)/a", "(v+u)/a"])
 _split_by("S4-06", notes=("from rest", "from a moving start", "speeds in km/h"), levels=(1, 2, 3))
 for _it in items:
     if _it["id"] in ("S4-06a", "S4-06b"):
-        _it["feedback"] = "Rearrange a = (v − u) ÷ t to get t = (v − u) ÷ a."
+        _it["feedback"] = "a = (v − u) ÷ t. Put the numbers in, then rearrange to find t."
 
 v = []
 for th, vv, a, t in [("car", 25, 2, 5), ("motorbike", 30, 1.5, 8), ("cyclist", 16, 0.5, 12), ("train", 20, 0.8, 15), ("bus", 12, 0.4, 20), ("van", 27, 3, 4)]:
     v.append({"th": th, "v": vv, "a": a, "t": t, "answer": r6(vv - a * t)})
 numeric("S4-07", "P1.6", 3, "A {th} accelerates steadily at {a} m/s² for {t} s. At the end of this time its velocity is {v} m/s. What was its velocity at the start?", "m/s", v,
-        "The change in velocity is a × t. Take it away from the final velocity: u = v − a × t.",
+        "a = (v − u) ÷ t. Put the numbers in, then rearrange to find u: the change in velocity is taken away from the final velocity.",
         ["acceleration", "change in velocity"], wrong_from=["v+a*t", "a*t", "v-a/t", "v/(a*t)", "v-a"])
 
 twotier("S4-08", "P1.6", 2,
@@ -228,7 +228,7 @@ for th, u, vv, s in [("car", 10, 20, 50), ("cyclist", 5, 15, 40), ("van", 8, 12,
     v.append({"txt": "A %s speeds up steadily from %s m/s to %s m/s over a distance of %s m. Calculate the acceleration." % (th, u, vv, s), "u": u, "v": vv, "s": s,
               "answer": r6((vv * vv - u * u) / (2 * s)), "_b": 2})
 numeric("S4-15", "P1.10", 2, "{txt}", "m/s²", v,
-        "Rearrange v² = u² + 2as: a = (v² − u²) ÷ 2s. Square each speed before you subtract.",
+        "v² = u² + 2as. Put the numbers in, then rearrange to find a. Square each speed before you subtract.",
         ["v² = u² + 2as", "acceleration"],
         wrong_from=["(v-u)**2/(2*s)", "(v**2-u**2)/s", "(v-u)/(2*s)", "(v**2+u**2)/(2*s)", "(v-u)/s", "v/s", "u/s", "u**2/s", "v**2/s"])
 _split_by("S4-15", notes=("from rest", "stops: deceleration", "between two speeds"), levels=(2, 2, 3))
@@ -237,8 +237,8 @@ for _it in items:
         # Edexcel allows a negative answer from v² = u² + 2as when a deceleration is asked for. Needs engine support
         # (mark.js) to accept −answer as well; until then the feedback explains the sign.
         _it["either_sign"] = True
-        _it["feedback"] = ("Rearrange v² = u² + 2as with v = 0: a = (0 − u²) ÷ 2s, which is negative because the car slows down. "
-                           "The deceleration is the size of that: u² ÷ 2s. Square the speed before you divide.")
+        _it["feedback"] = ("Put the numbers into v² = u² + 2as with v = 0, then rearrange to find a. It is negative because the car slows down. "
+                           "The deceleration is the size of that answer. Square the speed before you divide.")
 
 v = [{"s": s, "answer": r6((20 * s) ** 0.5)} for s in (7.2, 1.8, 3.2, 0.8, 11.25, 2.45)]
 numeric("S4-16", "P1.10", 3, "A ball is thrown straight up. It rises {s} m before it stops for an instant. Air resistance can be ignored. Take g = 10 N/kg. At what speed was the ball thrown?", "m/s", v,
@@ -329,20 +329,20 @@ spot("S4-62", "P1.10", 2, "A cyclist moving at 10 m/s accelerates at 2.0 m/s² o
      "10² means 10 × 10 = 100, not 10 × 2. v² = 100 + 96 = 196, so v = 14 m/s.", ["v² = u² + 2as"], carried=[3, 4], practice=True)
 
 spot("S4-63", "P1.6", 2, "A cyclist accelerates from 2.0 m/s to 8.0 m/s at 1.5 m/s². A student works out how long this takes.",
-     ["a = (v − u) ÷ t", "t = (v − u) × a", "= (8.0 − 2.0) × 1.5", "= 9.0 s"], 1,
-     [o("t = (v − u) ÷ a", True),
-      o("t = a ÷ (v − u)", why="That is upside down. Multiply both sides by t, then divide by a: t = (v − u) ÷ a."),
-      o("t = (v + u) ÷ a", why="Dividing by a is right, but the change in velocity is v − u."),
-      o("t = a ÷ (v + u)", why="Two slips: the change in velocity is v − u, and it goes on top: t = (v − u) ÷ a.")],
-     "Rearranging a = (v − u) ÷ t gives t = (v − u) ÷ a = 6.0 ÷ 1.5 = 4.0 s.", ["acceleration", "rearranging"], carried=[2, 3], practice=True, not_with=["S4-06"])
+     ["a = (v − u) ÷ t", "1.5 = (8.0 − 2.0) ÷ t", "t = (8.0 − 2.0) × 1.5", "t = 9.0 s"], 2,
+     [o("t = (8.0 − 2.0) ÷ 1.5", True),
+      o("t = 1.5 ÷ (8.0 − 2.0)", why="That is upside down. Multiply both sides by t, then divide by 1.5: t = (8.0 − 2.0) ÷ 1.5."),
+      o("t = (8.0 + 2.0) ÷ 1.5", why="Dividing by 1.5 is right, but the change in velocity is 8.0 − 2.0, as in line 2."),
+      o("t = 1.5 ÷ (8.0 + 2.0)", why="Two slips: the change in velocity is 8.0 − 2.0, and it goes on top: t = (8.0 − 2.0) ÷ 1.5.")],
+     "a = (v − u) ÷ t, so 1.5 = (8.0 − 2.0) ÷ t. Multiply both sides by t, then divide by 1.5: t = 6.0 ÷ 1.5 = 4.0 s.", ["acceleration", "rearranging"], carried=[3], practice=True, not_with=["S4-06"])
 
 spot("S4-64", "P1.6", 3, "A car moving at 6.0 m/s accelerates at 1.5 m/s² for 8.0 s. A student calculates its final velocity.",
-     ["a = (v − u) ÷ t", "v − u = a × t", "v = a × t", "= 1.5 × 8.0", "= 12 m/s"], 2,
-     [o("v = u + a × t", True),
-      o("v = u − a × t", why="Moving u to the other side changes − u into + u: v = u + a × t."),
-      o("v = u + a ÷ t", why="Adding u is right, but the change in velocity is a × t, not a ÷ t."),
-      o("v = u − a ÷ t", why="Two slips: u is added (v = u + ...), and the change in velocity is a × t.")],
-     "a × t is only the change in velocity (12 m/s). Add the starting velocity: v = 6.0 + 12 = 18 m/s.", ["acceleration", "change in velocity"], carried=[3, 4], practice=True)
+     ["a = (v − u) ÷ t", "1.5 = (v − 6.0) ÷ 8.0", "v − 6.0 = 1.5 × 8.0", "v = 1.5 × 8.0", "v = 12 m/s"], 3,
+     [o("v = 6.0 + 1.5 × 8.0", True),
+      o("v = 6.0 − 1.5 × 8.0", why="Moving − 6.0 to the other side changes it into + 6.0: v = 6.0 + 1.5 × 8.0."),
+      o("v = 6.0 + 1.5 ÷ 8.0", why="Adding 6.0 is right, but line 3 has 1.5 × 8.0, not 1.5 ÷ 8.0."),
+      o("v = 6.0 − 1.5 ÷ 8.0", why="Two slips: the 6.0 is added (v = 6.0 + ...), and line 3 has 1.5 × 8.0.")],
+     "1.5 × 8.0 is only the change in velocity (12 m/s). Add the starting velocity: v = 6.0 + 12 = 18 m/s.", ["acceleration", "change in velocity"], carried=[4], practice=True)
 
 # =====================================================================
 # S5 Velocity-time graphs

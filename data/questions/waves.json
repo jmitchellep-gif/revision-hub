@@ -5155,7 +5155,7 @@
      "answer": 25
     }
    ],
-   "feedback": "Rearrange v = f × λ to λ = v ÷ f. With v in m/s and f in Hz (kHz × 1000), the wavelength comes out in metres; multiply by 100 for cm.",
+   "feedback": "Change kHz to Hz first (× 1000). Then substitute into v = f × λ and divide the speed by the frequency. With v in m/s and f in Hz, the wavelength comes out in metres; multiply by 100 for cm.",
    "key_terms": [
     "wavelength",
     "wave speed",
@@ -5269,7 +5269,7 @@
      "answer": 3.2
     }
    ],
-   "feedback": "Rearrange v = f × λ to λ = v ÷ f. With v in m/s and f in Hz (kHz × 1000), the wavelength comes out in metres; multiply by 100 for cm.",
+   "feedback": "Change kHz to Hz first (× 1000). Then substitute into v = f × λ and divide the speed by the frequency. With v in m/s and f in Hz, the wavelength comes out in metres; multiply by 100 for cm.",
    "key_terms": [
     "wavelength",
     "wave speed",
@@ -5383,7 +5383,7 @@
      "answer": 0.4
     }
    ],
-   "feedback": "Rearrange v = f × λ to λ = v ÷ f. With v in m/s and f in Hz (kHz × 1000), the wavelength comes out in metres; multiply by 100 for cm.",
+   "feedback": "Change kHz to Hz first (× 1000). Then substitute into v = f × λ and divide the speed by the frequency. With v in m/s and f in Hz, the wavelength comes out in metres; multiply by 100 for cm.",
    "key_terms": [
     "wavelength",
     "wave speed",
@@ -5497,7 +5497,7 @@
      "answer": 1.6
     }
    ],
-   "feedback": "Rearrange v = f × λ to f = v ÷ λ. With v in m/s and λ in metres (cm ÷ 100), the frequency comes out in Hz; divide by 1000 for kHz.",
+   "feedback": "Change cm to m first (÷ 100). Then substitute into v = f × λ and divide the speed by the wavelength. With v in m/s and λ in metres, the frequency comes out in Hz; divide by 1000 for kHz.",
    "key_terms": [
     "frequency",
     "wave speed",
@@ -5611,7 +5611,7 @@
      "answer": 9
     }
    ],
-   "feedback": "Rearrange v = f × λ to f = v ÷ λ. With v in m/s and λ in metres (cm ÷ 100), the frequency comes out in Hz; divide by 1000 for kHz.",
+   "feedback": "Change cm to m first (÷ 100). Then substitute into v = f × λ and divide the speed by the wavelength. With v in m/s and λ in metres, the frequency comes out in Hz; divide by 1000 for kHz.",
    "key_terms": [
     "frequency",
     "wave speed",
@@ -5725,7 +5725,7 @@
      "answer": 1.8
     }
    ],
-   "feedback": "Rearrange v = f × λ to f = v ÷ λ. With v in m/s and λ in metres (cm ÷ 100), the frequency comes out in Hz; divide by 1000 for kHz.",
+   "feedback": "Change cm to m first (÷ 100). Then substitute into v = f × λ and divide the speed by the wavelength. With v in m/s and λ in metres, the frequency comes out in Hz; divide by 1000 for kHz.",
    "key_terms": [
     "frequency",
     "wave speed",
@@ -5850,12 +5850,12 @@
      {
       "t": "It increases",
       "ok": false,
-      "why": "λ = v ÷ f. The speed falls and the frequency stays the same, so the wavelength falls."
+      "why": "v = f × λ. The speed falls and the frequency stays the same, so the wavelength falls."
      },
      {
       "t": "It stays the same",
       "ok": false,
-      "why": "λ = v ÷ f. The speed changes and the frequency doesn't, so the wavelength must change."
+      "why": "v = f × λ. The speed changes and the frequency doesn't, so the wavelength must change."
      }
     ]
    },
@@ -5863,7 +5863,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "λ = v ÷ f, and v falls while f stays the same.",
+      "t": "v = f × λ, and v falls while f stays the same.",
       "ok": true,
       "why": "",
       "sup": "It decreases"
@@ -5871,19 +5871,19 @@
      {
       "t": "Glass is denser, so the light waves are squashed.",
       "ok": false,
-      "why": "'Denser' on its own doesn't explain it, and examiners report answers like this scoring nothing. The reason is λ = v ÷ f: the speed falls and f stays the same, so λ falls.",
+      "why": "'Denser' on its own doesn't explain it, and examiners report answers like this scoring nothing. The reason is v = f × λ: the speed falls and f stays the same, so λ falls.",
       "sup": "It decreases"
      },
      {
       "t": "The frequency is set by the source, so λ cannot change.",
       "ok": false,
-      "why": "The frequency is set by the source, but the speed isn't: it falls in glass. λ = v ÷ f, so λ falls too.",
+      "why": "The frequency is set by the source, but the speed isn't: it falls in glass. v = f × λ, so λ falls too.",
       "sup": "It stays the same"
      },
      {
-      "t": "λ = f ÷ v, so a slower wave has a longer λ.",
+      "t": "v = f × λ, so a slower wave has a longer λ.",
       "ok": false,
-      "why": "That turns λ = v ÷ f upside down. From v = f × λ, λ = v ÷ f: a slower wave with the same f has a shorter λ.",
+      "why": "In v = f × λ, if v gets smaller and f stays the same, λ must get smaller too: a slower wave with the same f has a shorter λ.",
       "sup": "It increases"
      }
     ]
@@ -5966,44 +5966,44 @@
    "level": 2,
    "stem": "Spot the error. A water wave travels at 1.8 m/s with a frequency of 0.6 Hz. A student works out the wavelength.",
    "lines": [
-    "λ = f ÷ v",
-    "= 0.6 ÷ 1.8",
-    "= 0.33 m"
+    "v = f × λ",
+    "1.8 = 0.6 × λ",
+    "λ = 0.6 ÷ 1.8",
+    "λ = 0.33 m"
    ],
-   "wrong": 0,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "λ = v ÷ f",
+      "t": "λ = 1.8 ÷ 0.6",
       "ok": true,
       "why": ""
      },
      {
-      "t": "λ = v ÷ T",
+      "t": "λ = 0.6 × 1.8",
       "ok": false,
-      "why": "T is the time period, not the frequency, and the question gives f. From v = f × λ, divide both sides by f: λ = v ÷ f."
+      "why": "λ is multiplied by 0.6, so divide both sides of 1.8 = 0.6 × λ by 0.6: λ = 1.8 ÷ 0.6."
      },
      {
-      "t": "λ = T ÷ v",
+      "t": "λ = 1.8 − 0.6",
       "ok": false,
-      "why": "Two slips: that is upside down, and it uses the time period T in place of the frequency. From v = f × λ, divide both sides by f: λ = v ÷ f."
+      "why": "0.6 × λ is a multiplication, so undo it by dividing, not subtracting: λ = 1.8 ÷ 0.6."
      },
      {
-      "t": "λ = 1 ÷ f",
+      "t": "λ = 1 ÷ 0.6",
       "ok": false,
-      "why": "That mixes up the wavelength with the time period, T = 1 ÷ f. From v = f × λ, divide both sides by f: λ = v ÷ f. If unsure, substitute first: 1.8 = 0.6 × λ."
+      "why": "1 ÷ 0.6 gives the time period in seconds, not the wavelength. Divide both sides of 1.8 = 0.6 × λ by 0.6: λ = 1.8 ÷ 0.6."
      }
     ]
    },
-   "feedback": "Rearranging v = f × λ gives λ = v ÷ f = 1.8 ÷ 0.6 = 3.0 m. Examiners advise substituting before rearranging if you find rearranging hard.",
+   "feedback": "v = f × λ, so 1.8 = 0.6 × λ and λ = 1.8 ÷ 0.6 = 3.0 m. Examiners advise substituting before rearranging.",
    "key_terms": [
     "wavelength",
     "rearranging"
    ],
    "carried": [
-    1,
-    2
+    3
    ],
    "use": [
     "check",
@@ -6088,7 +6088,7 @@
      {
       "t": "So its wavelength decreases and its time period decreases.",
       "ok": false,
-      "why": "The wavelength part is right. But T = 1 ÷ f and the frequency stays the same, so the time period stays the same too."
+      "why": "The wavelength part is right. But f = 1 ÷ T and the frequency stays the same, so the time period stays the same too."
      },
      {
       "t": "So its wavelength stays the same and its time period stays the same.",
@@ -6098,11 +6098,11 @@
      {
       "t": "So its wavelength stays the same and its time period decreases.",
       "ok": false,
-      "why": "Both parts are wrong: λ = v ÷ f falls as v falls, and T = 1 ÷ f stays the same because f does."
+      "why": "Both parts are wrong: in v = f × λ, λ falls as v falls with f fixed, and f = 1 ÷ T, so T stays the same because f does."
      }
     ]
    },
-   "feedback": "v = f × λ. The frequency stays the same, so when the speed falls the wavelength falls in proportion. T = 1 ÷ f, so the time period stays the same as well.",
+   "feedback": "v = f × λ. The frequency stays the same, so when the speed falls the wavelength falls in proportion. f = 1 ÷ T, so the time period stays the same as well.",
    "key_terms": [
     "wavelength",
     "wave speed",
@@ -6429,7 +6429,7 @@
      "answer": 2.5
     }
    ],
-   "feedback": "Rearrange f = 1 ÷ T to T = 1 ÷ f. With f in Hz (kHz × 1000), T comes out in seconds; multiply by 1000 for ms.",
+   "feedback": "Change kHz to Hz first (× 1000). Then put the frequency into f = 1 ÷ T and rearrange to find T, in seconds; multiply by 1000 for ms.",
    "key_terms": [
     "time period",
     "frequency",
@@ -6524,7 +6524,7 @@
      "answer": 1
     }
    ],
-   "feedback": "Rearrange f = 1 ÷ T to T = 1 ÷ f. With f in Hz (kHz × 1000), T comes out in seconds; multiply by 1000 for ms.",
+   "feedback": "Change kHz to Hz first (× 1000). Then put the frequency into f = 1 ÷ T and rearrange to find T, in seconds; multiply by 1000 for ms.",
    "key_terms": [
     "time period",
     "frequency",
@@ -6619,7 +6619,7 @@
      "answer": 0.0008
     }
    ],
-   "feedback": "Rearrange f = 1 ÷ T to T = 1 ÷ f. With f in Hz (kHz × 1000), T comes out in seconds; multiply by 1000 for ms.",
+   "feedback": "Change kHz to Hz first (× 1000). Then put the frequency into f = 1 ÷ T and rearrange to find T, in seconds; multiply by 1000 for ms.",
    "key_terms": [
     "time period",
     "frequency",
@@ -6684,7 +6684,7 @@
      "answer": 0.8
     }
    ],
-   "feedback": "Each bob is one complete wave, so the time period is the total time ÷ the number of waves. Number of waves ÷ time gives the frequency instead; T = 1 ÷ f.",
+   "feedback": "Each bob is one complete wave, so the time period is the total time ÷ the number of waves. Number of waves ÷ time gives the frequency instead; f = 1 ÷ T.",
    "key_terms": [
     "time period",
     "frequency"
@@ -7630,12 +7630,12 @@
      {
       "t": "Wave B",
       "ok": false,
-      "why": "T = 1 ÷ f. B: 1 ÷ 10 = 0.1 s. A: 1 ÷ 5 = 0.2 s, which is longer."
+      "why": "f = 1 ÷ T. B: 10 = 1 ÷ T, so T = 1 ÷ 10 = 0.1 s. A: T = 1 ÷ 5 = 0.2 s, which is longer."
      },
      {
       "t": "They have the same time period",
       "ok": false,
-      "why": "T = 1 ÷ f, and the frequencies are different, so the periods are different: A 0.2 s, B 0.1 s."
+      "why": "f = 1 ÷ T, and the frequencies are different, so the periods are different: A 0.2 s, B 0.1 s."
      }
     ]
    },
@@ -7663,12 +7663,12 @@
      {
       "t": "Wave B has the higher frequency, so it travels more slowly.",
       "ok": false,
-      "why": "A higher frequency doesn't make a wave slower, and the period depends only on the frequency: T = 1 ÷ f gives 0.1 s for B, the shorter one.",
+      "why": "A higher frequency doesn't make a wave slower, and the period depends only on the frequency: f = 1 ÷ T gives 0.1 s for B, the shorter one.",
       "sup": "Wave B"
      }
     ]
    },
-   "feedback": "T = 1 ÷ f. A: 1 ÷ 5 = 0.2 s. B: 1 ÷ 10 = 0.1 s. The lower the frequency, the longer each wave takes.",
+   "feedback": "f = 1 ÷ T. A: 5 = 1 ÷ T, so T = 1 ÷ 5 = 0.2 s. B: T = 1 ÷ 10 = 0.1 s. The lower the frequency, the longer each wave takes.",
    "key_terms": [
     "time period",
     "frequency"
@@ -7744,10 +7744,11 @@
    "stem": "Spot the error. A float bobs up and down 15 times in 6 s as waves pass. A student works out the frequency and time period.",
    "lines": [
     "f = 6 ÷ 15",
-    "= 0.4 Hz",
-    "T = 1 ÷ f",
-    "= 1 ÷ 0.4",
-    "= 2.5 s"
+    "f = 0.4 Hz",
+    "f = 1 ÷ T",
+    "0.4 = 1 ÷ T",
+    "T = 1 ÷ 0.4",
+    "T = 2.5 s"
    ],
    "wrong": 0,
    "fix": {
@@ -7771,11 +7772,11 @@
      {
       "t": "T = 15 × 6",
       "ok": false,
-      "why": "15 × 6 = 90 has no meaning here. f = 15 ÷ 6 = 2.5 Hz, then T = 1 ÷ f = 0.4 s."
+      "why": "15 × 6 = 90 has no meaning here. f = 15 ÷ 6 = 2.5 Hz, then 2.5 = 1 ÷ T gives T = 0.4 s."
      }
     ]
    },
-   "feedback": "Frequency = number of waves ÷ time = 15 ÷ 6 = 2.5 Hz. Then T = 1 ÷ f = 0.4 s: each bob takes 0.4 s.",
+   "feedback": "Frequency = number of waves ÷ time = 15 ÷ 6 = 2.5 Hz. Then f = 1 ÷ T, so 2.5 = 1 ÷ T and T = 1 ÷ 2.5 = 0.4 s: each bob takes 0.4 s.",
    "key_terms": [
     "frequency",
     "time period"
@@ -7783,7 +7784,8 @@
    "carried": [
     1,
     3,
-    4
+    4,
+    5
    ],
    "not_with": [
     "S23-11"
@@ -7922,7 +7924,7 @@
      "answer": 1200
     }
    ],
-   "feedback": "λ = v ÷ f, with v = 3.0 × 10⁸ m/s for every electromagnetic wave. The frequency must be in Hz: 1 MHz = 1 000 000 Hz and 1 GHz = 1 000 000 000 Hz. The answer is in metres; multiply by 100 for cm.",
+   "feedback": "Change the frequency to Hz first: 1 MHz = 1 000 000 Hz and 1 GHz = 1 000 000 000 Hz. Then substitute into v = f × λ, with v = 3.0 × 10⁸ m/s for every electromagnetic wave, and divide 3.0 × 10⁸ by the frequency. The answer is in metres; multiply by 100 for cm.",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -8024,7 +8026,7 @@
      "answer": 6
     }
    ],
-   "feedback": "λ = v ÷ f, with v = 3.0 × 10⁸ m/s for every electromagnetic wave. The frequency must be in Hz: 1 MHz = 1 000 000 Hz and 1 GHz = 1 000 000 000 Hz. The answer is in metres; multiply by 100 for cm.",
+   "feedback": "Change the frequency to Hz first: 1 MHz = 1 000 000 Hz and 1 GHz = 1 000 000 000 Hz. Then substitute into v = f × λ, with v = 3.0 × 10⁸ m/s for every electromagnetic wave, and divide 3.0 × 10⁸ by the frequency. The answer is in metres; multiply by 100 for cm.",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -8126,7 +8128,7 @@
      "answer": 6
     }
    ],
-   "feedback": "λ = v ÷ f, with v = 3.0 × 10⁸ m/s for every electromagnetic wave. The frequency must be in Hz: 1 MHz = 1 000 000 Hz and 1 GHz = 1 000 000 000 Hz. The answer is in metres; multiply by 100 for cm.",
+   "feedback": "Change the frequency to Hz first: 1 MHz = 1 000 000 Hz and 1 GHz = 1 000 000 000 Hz. Then substitute into v = f × λ, with v = 3.0 × 10⁸ m/s for every electromagnetic wave, and divide 3.0 × 10⁸ by the frequency. The answer is in metres; multiply by 100 for cm.",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -8171,7 +8173,7 @@
      "answer": 600000000000000,
      "q": "Green light has a wavelength of 5.0 × 10⁻⁷ m. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "f = v ÷ λ = (3.0 × 10⁸) ÷ λ, with λ in metres. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
+     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ, with λ in metres. Divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
     },
     {
      "band": 0,
@@ -8183,7 +8185,7 @@
      "answer": 3000000000000000000,
      "q": "X-rays have a wavelength of 1.0 × 10⁻¹⁰ m. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "f = v ÷ λ = (3.0 × 10⁸) ÷ λ, with λ in metres. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
+     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ, with λ in metres. Divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
     },
     {
      "band": 0,
@@ -8195,7 +8197,7 @@
      "answer": 2000000000000000,
      "q": "Ultraviolet radiation has a wavelength of 1.5 × 10⁻⁷ m. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "f = v ÷ λ = (3.0 × 10⁸) ÷ λ, with λ in metres. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
+     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ, with λ in metres. Divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
     },
     {
      "band": 0,
@@ -8207,7 +8209,7 @@
      "answer": 400000000000000,
      "q": "Red light has a wavelength of 7.5 × 10⁻⁷ m. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "f = v ÷ λ = (3.0 × 10⁸) ÷ λ, with λ in metres. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
+     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ, with λ in metres. Divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
     },
     {
      "band": 0,
@@ -8219,7 +8221,7 @@
      "answer": 25000000000000,
      "q": "Infrared radiation has a wavelength of 1.2 × 10⁻⁵ m. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "f = v ÷ λ = (3.0 × 10⁸) ÷ λ, with λ in metres. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
+     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ, with λ in metres. Divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
     },
     {
      "band": 0,
@@ -8231,7 +8233,7 @@
      "answer": 100000000000000000000,
      "q": "Gamma rays have a wavelength of 3.0 × 10⁻¹² m. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "f = v ÷ λ = (3.0 × 10⁸) ÷ λ, with λ in metres. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
+     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ, with λ in metres. Divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
     }
    ],
    "feedback": "{fb}",
@@ -8281,7 +8283,7 @@
      "answer": 500000000000000,
      "q": "Orange light has a wavelength of 600 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then f = v ÷ λ = (3.0 × 10⁸) ÷ λ. Check the power of ten: visible light is about 10¹⁴ Hz."
+     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz."
     },
     {
      "band": 1,
@@ -8293,7 +8295,7 @@
      "answer": 750000000000000,
      "q": "Violet light has a wavelength of 400 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then f = v ÷ λ = (3.0 × 10⁸) ÷ λ. Check the power of ten: visible light is about 10¹⁴ Hz."
+     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz."
     },
     {
      "band": 1,
@@ -8305,7 +8307,7 @@
      "answer": 600000000000000,
      "q": "Green light has a wavelength of 500 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then f = v ÷ λ = (3.0 × 10⁸) ÷ λ. Check the power of ten: visible light is about 10¹⁴ Hz."
+     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz."
     },
     {
      "band": 1,
@@ -8317,7 +8319,7 @@
      "answer": 400000000000000,
      "q": "Red light has a wavelength of 750 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then f = v ÷ λ = (3.0 × 10⁸) ÷ λ. Check the power of ten: visible light is about 10¹⁴ Hz."
+     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz."
     },
     {
      "band": 1,
@@ -8329,7 +8331,7 @@
      "answer": 1000000000000000,
      "q": "Ultraviolet radiation has a wavelength of 300 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then f = v ÷ λ = (3.0 × 10⁸) ÷ λ. Check the power of ten: visible light is about 10¹⁴ Hz."
+     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz."
     },
     {
      "band": 1,
@@ -8341,7 +8343,7 @@
      "answer": 1200000000000000,
      "q": "Ultraviolet radiation has a wavelength of 250 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then f = v ÷ λ = (3.0 × 10⁸) ÷ λ. Check the power of ten: visible light is about 10¹⁴ Hz."
+     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz."
     }
    ],
    "feedback": "{fb}",
@@ -8391,7 +8393,7 @@
      "answer": 600,
      "q": "Orange light has a frequency of 5.0 × 10¹⁴ Hz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength in nm (1 nm = 10⁻⁹ m).",
      "u": "nm",
-     "fb": "λ = v ÷ f = (3.0 × 10⁸) ÷ f gives the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
+     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the frequency to get the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
     },
     {
      "band": 2,
@@ -8403,7 +8405,7 @@
      "answer": 400,
      "q": "Violet light has a frequency of 7.5 × 10¹⁴ Hz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength in nm (1 nm = 10⁻⁹ m).",
      "u": "nm",
-     "fb": "λ = v ÷ f = (3.0 × 10⁸) ÷ f gives the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
+     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the frequency to get the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
     },
     {
      "band": 2,
@@ -8415,7 +8417,7 @@
      "answer": 500,
      "q": "Green light has a frequency of 6.0 × 10¹⁴ Hz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength in nm (1 nm = 10⁻⁹ m).",
      "u": "nm",
-     "fb": "λ = v ÷ f = (3.0 × 10⁸) ÷ f gives the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
+     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the frequency to get the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
     },
     {
      "band": 2,
@@ -8427,7 +8429,7 @@
      "answer": 750,
      "q": "Red light has a frequency of 4.0 × 10¹⁴ Hz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength in nm (1 nm = 10⁻⁹ m).",
      "u": "nm",
-     "fb": "λ = v ÷ f = (3.0 × 10⁸) ÷ f gives the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
+     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the frequency to get the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
     },
     {
      "band": 2,
@@ -8439,7 +8441,7 @@
      "answer": 300,
      "q": "Ultraviolet radiation has a frequency of 1.0 × 10¹⁵ Hz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength in nm (1 nm = 10⁻⁹ m).",
      "u": "nm",
-     "fb": "λ = v ÷ f = (3.0 × 10⁸) ÷ f gives the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
+     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the frequency to get the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
     },
     {
      "band": 2,
@@ -8451,7 +8453,7 @@
      "answer": 250,
      "q": "Ultraviolet radiation has a frequency of 1.2 × 10¹⁵ Hz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength in nm (1 nm = 10⁻⁹ m).",
      "u": "nm",
-     "fb": "λ = v ÷ f = (3.0 × 10⁸) ÷ f gives the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
+     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the frequency to get the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
     }
    ],
    "feedback": "{fb}",
@@ -8558,7 +8560,7 @@
      "answer": 0.68
     }
    ],
-   "feedback": "λ = v ÷ f. Change kHz to Hz first (× 1000); the answer is then in metres (× 100 for cm).",
+   "feedback": "Change kHz to Hz first (× 1000). Then substitute into v = f × λ and divide the speed by the frequency. The answer is in metres (× 100 for cm).",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -8660,7 +8662,7 @@
      "answer": 0.15
     }
    ],
-   "feedback": "λ = v ÷ f. Change kHz to Hz first (× 1000); the answer is then in metres (× 100 for cm).",
+   "feedback": "Change kHz to Hz first (× 1000). Then substitute into v = f × λ and divide the speed by the frequency. The answer is in metres (× 100 for cm).",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -8762,7 +8764,7 @@
      "answer": 12
     }
    ],
-   "feedback": "λ = v ÷ f. Change kHz to Hz first (× 1000); the answer is then in metres (× 100 for cm).",
+   "feedback": "Change kHz to Hz first (× 1000). Then substitute into v = f × λ and divide the speed by the frequency. The answer is in metres (× 100 for cm).",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -9208,7 +9210,7 @@
      "answer": 8e-07
     }
    ],
-   "feedback": "T = 1 ÷ f, with f in Hz: 1 kHz = 1000 Hz and 1 MHz = 1 000 000 Hz. For 200 kHz, T = 1 ÷ 200 000 = 5 × 10⁻⁶ s. A tiny time is right for radio waves.",
+   "feedback": "Change the frequency to Hz first: 1 kHz = 1000 Hz and 1 MHz = 1 000 000 Hz. Then f = 1 ÷ T: for 200 kHz, 200 000 = 1 ÷ T, so T = 1 ÷ 200 000 = 5 × 10⁻⁶ s. A tiny time is right for radio waves.",
    "key_terms": [
     "time period",
     "frequency",
@@ -9249,12 +9251,12 @@
      {
       "t": "It decreases",
       "ok": false,
-      "why": "λ = v ÷ f. The speed rises and the frequency stays the same, so the wavelength rises."
+      "why": "v = f × λ. The speed rises and the frequency stays the same, so the wavelength rises."
      },
      {
       "t": "It stays the same",
       "ok": false,
-      "why": "λ = v ÷ f. The speed changes and the frequency doesn't, so the wavelength must change."
+      "why": "v = f × λ. The speed changes and the frequency doesn't, so the wavelength must change."
      }
     ]
    },
@@ -9262,7 +9264,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "λ = v ÷ f: v gets bigger while f is unchanged.",
+      "t": "v = f × λ: v gets bigger while f is unchanged.",
       "ok": true,
       "why": "",
       "sup": "It increases"
@@ -9270,24 +9272,24 @@
      {
       "t": "The frequency is set by the source, so λ cannot change.",
       "ok": false,
-      "why": "The frequency is set by the source, but the speed isn't: it rises in water. λ = v ÷ f, so λ rises too.",
+      "why": "The frequency is set by the source, but the speed isn't: it rises in water. v = f × λ, so λ rises too.",
       "sup": "It stays the same"
      },
      {
       "t": "Water is denser, so the waves are squashed together.",
       "ok": false,
-      "why": "Sound travels faster in water than in air. With f fixed, λ = v ÷ f gets bigger.",
+      "why": "Sound travels faster in water than in air. With f fixed, v = f × λ means λ gets bigger.",
       "sup": "It decreases"
      },
      {
-      "t": "λ = f ÷ v, so a faster wave has a shorter λ.",
+      "t": "v = f × λ, so a faster wave has a shorter λ.",
       "ok": false,
-      "why": "That turns λ = v ÷ f upside down. From v = f × λ, λ = v ÷ f: a faster wave with the same f has a longer λ.",
+      "why": "In v = f × λ, if v gets bigger and f stays the same, λ must get bigger too: a faster wave with the same f has a longer λ.",
       "sup": "It decreases"
      }
     ]
    },
-   "feedback": "When a wave crosses into a new material its frequency stays the same. λ = v ÷ f, so a faster wave has a longer wavelength: in water, 1500 ÷ 340 ≈ 4.4 times longer.",
+   "feedback": "When a wave crosses into a new material its frequency stays the same. v = f × λ, so with f fixed a faster wave has a longer wavelength: in water, 1500 ÷ 340 ≈ 4.4 times longer.",
    "key_terms": [
     "wavelength",
     "wave speed",
@@ -9319,7 +9321,7 @@
     {
      "t": "{F} ÷ {v}",
      "ok": false,
-     "why": "That is f ÷ v, upside down. v = f × λ, so λ = v ÷ f."
+     "why": "That is upside down. v = f × λ gives {v} = {F} × λ, so λ = {v} ÷ {F}."
     },
     {
      "t": "{v} ÷ {Fk}",
@@ -9329,10 +9331,10 @@
     {
      "t": "{Fk} ÷ {v}",
      "ok": false,
-     "why": "Two slips: that is f ÷ v, upside down, and the frequency must be in Hz: {fk} kHz = {F} Hz."
+     "why": "Two slips: that is upside down, and the frequency must be in Hz: {fk} kHz = {F} Hz."
     }
    ],
-   "feedback": "λ = v ÷ f, with the frequency in Hz (kHz × 1000) and the speed in m/s, giving the wavelength in metres.",
+   "feedback": "Change the frequency to Hz: {fk} kHz = {F} Hz. Then v = f × λ gives {v} = {F} × λ, so λ = {v} ÷ {F}, in metres.",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -9378,10 +9380,11 @@
    "stem": "Spot the error. A radio station broadcasts at 100 MHz. A student works out the wavelength. Electromagnetic waves travel at 3.0 × 10⁸ m/s.",
    "lines": [
     "f = 100 × 10³",
-    "= 100 000 Hz",
-    "λ = v ÷ f",
-    "= (3.0 × 10⁸) ÷ 100 000",
-    "= 3000 m"
+    "f = 100 000 Hz",
+    "v = f × λ",
+    "3.0 × 10⁸ = 100 000 × λ",
+    "λ = (3.0 × 10⁸) ÷ 100 000",
+    "λ = 3000 m"
    ],
    "wrong": 0,
    "fix": {
@@ -9409,7 +9412,7 @@
      }
     ]
    },
-   "feedback": "1 MHz = 10⁶ Hz, so 100 MHz = 1.0 × 10⁸ Hz and λ = (3.0 × 10⁸) ÷ (1.0 × 10⁸) = 3.0 m. Examiners report MHz conversion as the most common lost mark.",
+   "feedback": "1 MHz = 10⁶ Hz, so 100 MHz = 1.0 × 10⁸ Hz. Then 3.0 × 10⁸ = (1.0 × 10⁸) × λ, so λ = (3.0 × 10⁸) ÷ (1.0 × 10⁸) = 3.0 m. Examiners report MHz conversion as the most common lost mark.",
    "key_terms": [
     "wavelength",
     "megahertz",
@@ -9418,7 +9421,8 @@
    "carried": [
     1,
     3,
-    4
+    4,
+    5
    ],
    "use": [
     "check",
@@ -9488,33 +9492,34 @@
    "level": 3,
    "stem": "Spot the error. Light has a wavelength of 6.0 × 10⁻⁷ m. Its speed is 3.0 × 10⁸ m/s. A student works out its frequency.",
    "lines": [
-    "f = v ÷ λ",
-    "= (3.0 × 10⁸) ÷ (6.0 × 10⁻⁷)",
-    "= 5.0 Hz"
+    "v = f × λ",
+    "3.0 × 10⁸ = f × (6.0 × 10⁻⁷)",
+    "f = (3.0 × 10⁸) ÷ (6.0 × 10⁻⁷)",
+    "f = 5.0 Hz"
    ],
-   "wrong": 2,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 5.0 × 10¹⁴ Hz",
+      "t": "f = 5.0 × 10¹⁴ Hz",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 5.0 × 10⁻¹⁵ Hz",
+      "t": "f = 5.0 × 10⁻¹⁵ Hz",
       "ok": false,
       "why": "Dividing by 10⁻⁷ is the same as multiplying by 10⁷, so the power goes up: 3.0 ÷ 6.0 = 0.5, and 0.5 × 10¹⁵ = 5.0 × 10¹⁴."
      },
      {
-      "t": "= 2.0 × 10¹⁴ Hz",
+      "t": "f = 2.0 × 10¹⁴ Hz",
       "ok": false,
       "why": "6.0 ÷ 3.0 = 2.0 is upside down. The line above divides 3.0 by 6.0, which gives 0.5."
      },
      {
-      "t": "= 2.0 × 10⁻¹⁵ Hz",
+      "t": "f = 2.0 × 10⁻¹⁵ Hz",
       "ok": false,
-      "why": "That is λ ÷ v, upside down. f = v ÷ λ = 5.0 × 10¹⁴ Hz."
+      "why": "That is the wavelength ÷ the speed, upside down. The line above gives 5.0 × 10¹⁴ Hz."
      }
     ]
    },
@@ -9541,37 +9546,38 @@
    "level": 2,
    "stem": "Spot the error. A sound in air has a frequency of 1.7 kHz. The speed of sound in air is 340 m/s. A student works out its wavelength.",
    "lines": [
-    "λ = v ÷ f",
-    "= 340 ÷ 1.7",
-    "= 200 m"
+    "v = f × λ",
+    "340 = 1.7 × λ",
+    "λ = 340 ÷ 1.7",
+    "λ = 200 m"
    ],
    "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 340 ÷ 1700",
+      "t": "340 = 1700 × λ",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 1700 ÷ 340",
+      "t": "1700 = 340 × λ",
       "ok": false,
-      "why": "That is f ÷ v, upside down. λ = v ÷ f = 340 ÷ 1700."
+      "why": "That swaps the speed and the frequency. In v = f × λ the speed, 340, goes on its own."
      },
      {
-      "t": "= 340 ÷ 17 000",
+      "t": "340 = 17 000 × λ",
       "ok": false,
       "why": "1 kHz = 1000 Hz, so 1.7 kHz = 1700 Hz, not 17 000 Hz."
      },
      {
-      "t": "= 17 000 ÷ 340",
+      "t": "17 000 = 340 × λ",
       "ok": false,
-      "why": "Two slips: 1.7 kHz = 1700 Hz, and λ = v ÷ f, not f ÷ v."
+      "why": "Two slips: 1.7 kHz = 1700 Hz, and the speed, 340, goes on its own in v = f × λ."
      }
     ]
    },
-   "feedback": "1.7 kHz = 1700 Hz, so λ = 340 ÷ 1700 = 0.20 m. A sound wavelength of 200 m should look wrong.",
+   "feedback": "1.7 kHz = 1700 Hz, so 340 = 1700 × λ and λ = 340 ÷ 1700 = 0.20 m. A sound wavelength of 200 m should look wrong.",
    "key_terms": [
     "wavelength",
     "kilohertz",
@@ -9581,7 +9587,8 @@
     "practice"
    ],
    "carried": [
-    2
+    2,
+    3
    ],
    "not_with": [
     "S23-18",
@@ -10291,7 +10298,7 @@
      "why": "That is the frequency, and it is lower: the waves are stretched further apart."
     }
    ],
-   "feedback": "Moving away stretches the waves: longer wavelength. The wave speed is unchanged, so the frequency is lower, and the time period (T = 1/f) is longer.",
+   "feedback": "Moving away stretches the waves: longer wavelength. The wave speed is unchanged, so the frequency is lower, and the time period is longer (f = 1 ÷ T).",
    "key_terms": [
     "Doppler effect",
     "wavelength",
@@ -11904,7 +11911,7 @@
      "answer": 2.5e-07
     }
    ],
-   "feedback": "All electromagnetic waves travel at the same speed in a vacuum. Find it from the first wave: v = f × λ = 3.0 × 10⁸ m/s. Then for the second wave λ = v ÷ f.",
+   "feedback": "All electromagnetic waves travel at the same speed in a vacuum. Find it from the first wave: v = f × λ = 3.0 × 10⁸ m/s. Then for the second wave, substitute v and f into v = f × λ and divide v by f.",
    "key_terms": [
     "electromagnetic spectrum",
     "speed",
@@ -13645,12 +13652,12 @@
      {
       "t": "So gamma rays have a shorter wavelength and a longer time period than x-rays.",
       "ok": false,
-      "why": "The wavelength part is right, but time period = 1 ÷ frequency, so a higher frequency gives a shorter time period."
+      "why": "The wavelength part is right, but frequency = 1 ÷ time period, so a higher frequency gives a shorter time period."
      },
      {
       "t": "So gamma rays have a longer wavelength and a longer time period than x-rays.",
       "ok": false,
-      "why": "At the same speed, a higher frequency means a shorter wavelength (v = f × λ) and a shorter time period (T = 1 ÷ f)."
+      "why": "At the same speed, a higher frequency means a shorter wavelength (v = f × λ) and a shorter time period (f = 1 ÷ T)."
      },
      {
       "t": "So gamma rays have the same wavelength and a shorter time period than x-rays.",
@@ -13659,7 +13666,7 @@
      }
     ]
    },
-   "feedback": "At the same speed, a higher frequency means a shorter wavelength (v = f × λ), and a shorter time period (T = 1 ÷ f). Gamma rays have a higher frequency, a shorter wavelength and a shorter time period than x-rays.",
+   "feedback": "At the same speed, a higher frequency means a shorter wavelength (v = f × λ), and a shorter time period (f = 1 ÷ T). Gamma rays have a higher frequency, a shorter wavelength and a shorter time period than x-rays.",
    "key_terms": [
     "electromagnetic spectrum",
     "wavelength",
@@ -21202,47 +21209,47 @@
    "level": 3,
    "stem": "Spot the error. A ray of light passes from air into a glass block with a refractive index of 1.50. The angle of incidence is 40°. A student calculates the angle of refraction.",
    "lines": [
-    "sin r = n × sin i",
-    "= 1.50 × sin 40°",
-    "= 0.964",
+    "n = sin i ÷ sin r",
+    "1.50 = sin 40° ÷ sin r",
+    "sin r = 1.50 × sin 40°",
+    "sin r = 0.964",
     "r = 74.6°"
    ],
-   "wrong": 0,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "sin r = sin i ÷ n",
+      "t": "sin r = sin 40° ÷ 1.50",
       "ok": true,
       "why": ""
      },
      {
-      "t": "sin r = n ÷ sin i",
+      "t": "sin r = 1.50 ÷ sin 40°",
       "ok": false,
-      "why": "That gives 1.50 ÷ 0.643 = 2.33, and no sine can be more than 1. Rearrange n = sin i ÷ sin r: sin r = sin i ÷ n."
+      "why": "That gives 1.50 ÷ 0.643 = 2.33, and no sine can be more than 1. Rearrange 1.50 = sin 40° ÷ sin r: sin r = sin 40° ÷ 1.50."
      },
      {
-      "t": "r = sin i ÷ n",
+      "t": "r = sin 40° ÷ 1.50",
       "ok": false,
-      "why": "sin i ÷ n gives sin r, not r. You then need sin⁻¹ to find the angle."
+      "why": "sin 40° ÷ 1.50 gives sin r, not r. You then need sin⁻¹ to find the angle."
      },
      {
-      "t": "r = n ÷ sin i",
+      "t": "r = 1.50 ÷ sin 40°",
       "ok": false,
       "why": "Two slips: this is upside down, and it gives sin r, not r."
      }
     ]
    },
-   "feedback": "n = sin i ÷ sin r, so sin r = sin i ÷ n = 0.643 ÷ 1.50 = 0.429, and r = sin⁻¹ 0.429 = 25.4°. An angle of refraction bigger than the angle of incidence should look wrong for light entering glass.",
+   "feedback": "n = sin i ÷ sin r, so 1.50 = sin 40° ÷ sin r and sin r = sin 40° ÷ 1.50 = 0.643 ÷ 1.50 = 0.429, and r = sin⁻¹ 0.429 = 25.4°. An angle of refraction bigger than the angle of incidence should look wrong for light entering glass.",
    "key_terms": [
     "refractive index",
     "angle of refraction",
     "rearranging"
    ],
    "carried": [
-    1,
-    2,
-    3
+    3,
+    4
    ],
    "not_with": [
     "S28-13"
@@ -23605,7 +23612,7 @@
      "w3": 1.46
     }
    ],
-   "feedback": "sin c = 1 ÷ n. To find c, work out 1 ÷ n, then use sin⁻¹ (shift sin). To find n, rearrange: n = 1 ÷ sin c. A refractive index is always more than 1.",
+   "feedback": "sin c = 1 ÷ n. To find c, work out 1 ÷ n, then use sin⁻¹ (shift sin). To find n, substitute sin c first, then rearrange. A refractive index is always more than 1.",
    "key_terms": [
     "critical angle",
     "refractive index"
@@ -23690,7 +23697,7 @@
      "w3": 1.3673274610985953
     }
    ],
-   "feedback": "sin c = 1 ÷ n. To find c, work out 1 ÷ n, then use sin⁻¹ (shift sin). To find n, rearrange: n = 1 ÷ sin c. A refractive index is always more than 1.",
+   "feedback": "sin c = 1 ÷ n. To find c, work out 1 ÷ n, then use sin⁻¹ (shift sin). To find n, substitute sin c first, then rearrange. A refractive index is always more than 1.",
    "key_terms": [
     "critical angle",
     "refractive index"
@@ -23766,7 +23773,7 @@
      "w3": 0.7299744923335942
     }
    ],
-   "feedback": "sin c = 1 ÷ n. To find c, work out 1 ÷ n, then use sin⁻¹ (shift sin). To find n, rearrange: n = 1 ÷ sin c. A refractive index is always more than 1.",
+   "feedback": "sin c = 1 ÷ n. To find c, work out 1 ÷ n, then use sin⁻¹ (shift sin). To find n, substitute sin c first, then rearrange. A refractive index is always more than 1.",
    "key_terms": [
     "critical angle",
     "refractive index"
@@ -24134,44 +24141,43 @@
    "stem": "Spot the error. A student finds that the critical angle for a glass block is 40°. She calculates the refractive index of the glass.",
    "lines": [
     "sin c = 1 ÷ n",
-    "n = sin c",
-    "= sin 40°",
-    "= 0.643"
+    "sin 40° = 1 ÷ n",
+    "n = sin 40°",
+    "n = 0.643"
    ],
-   "wrong": 1,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "n = 1 ÷ sin c",
+      "t": "n = 1 ÷ sin 40°",
       "ok": true,
       "why": ""
      },
      {
-      "t": "n = 1 ÷ c",
+      "t": "n = 1 ÷ 40",
       "ok": false,
-      "why": "Keep the sine: n = 1 ÷ sin c. 1 ÷ 40 = 0.025 can't be a refractive index."
+      "why": "Keep the sine: n = 1 ÷ sin 40°. 1 ÷ 40 = 0.025 can't be a refractive index."
      },
      {
-      "t": "n = sin⁻¹ (1 ÷ c)",
+      "t": "n = sin⁻¹ (1 ÷ 40)",
       "ok": false,
-      "why": "sin⁻¹ turns a sine into an angle, but n is not an angle. Swap sin c and n in sin c = 1 ÷ n: n = 1 ÷ sin c."
+      "why": "sin⁻¹ turns a sine into an angle, but n is not an angle. Swap sin 40° and n in sin 40° = 1 ÷ n: n = 1 ÷ sin 40°."
      },
      {
-      "t": "n = sin⁻¹ c",
+      "t": "n = sin⁻¹ 40",
       "ok": false,
-      "why": "sin⁻¹ turns a sine into an angle, but c is already an angle and n is not one. sin⁻¹ 40 doesn't even exist. n = 1 ÷ sin c."
+      "why": "sin⁻¹ turns a sine into an angle, but 40° is already an angle and n is not one. sin⁻¹ 40 doesn't even exist. n = 1 ÷ sin 40°."
      }
     ]
    },
-   "feedback": "sin c = 1 ÷ n, so n = 1 ÷ sin c = 1 ÷ sin 40° = 1 ÷ 0.643 = 1.56. A refractive index of 0.643 (less than 1) should look wrong.",
+   "feedback": "sin c = 1 ÷ n, so sin 40° = 1 ÷ n and n = 1 ÷ sin 40° = 1 ÷ 0.643 = 1.56. A refractive index of 0.643 (less than 1) should look wrong.",
    "key_terms": [
     "refractive index",
     "critical angle",
     "rearranging"
    ],
    "carried": [
-    2,
     3
    ],
    "use": [
@@ -24189,37 +24195,37 @@
    "stem": "Spot the error. A student finds the critical angle of a glass block. When the ray leaving the flat side just travels along it, the ray inside makes an angle of 48° with the flat side. She calculates the refractive index.",
    "lines": [
     "sin c = 1 ÷ n",
-    "n = 1 ÷ sin c",
-    "= 1 ÷ sin 48°",
-    "= 1.35"
+    "sin 48° = 1 ÷ n",
+    "n = 1 ÷ sin 48°",
+    "n = 1.35"
    ],
-   "wrong": 2,
+   "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 1 ÷ sin 42°",
+      "t": "sin 42° = 1 ÷ n",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 1 ÷ sin 132°",
+      "t": "sin 132° = 1 ÷ n",
       "ok": false,
       "why": "The normal is at 90° to the flat side, so c = 90° − 48° = 42°, not 180° − 48°. sin 132° = sin 48°, so this still gives 1.35."
      },
      {
-      "t": "= sin 42°",
+      "t": "sin 42° = n",
       "ok": false,
-      "why": "The angle is right, but n = 1 ÷ sin c: sin 42° = 0.669 is sin c, not n. A refractive index less than 1 should look wrong."
+      "why": "The angle is right, but sin c = 1 ÷ n: sin 42° = 0.669 is 1 ÷ n, not n. A refractive index less than 1 should look wrong."
      },
      {
-      "t": "= sin 132°",
+      "t": "sin 132° = n",
       "ok": false,
-      "why": "Two slips: c = 90° − 48° = 42°, not 180° − 48°, and n = 1 ÷ sin c, not sin c."
+      "why": "Two slips: c = 90° − 48° = 42°, not 180° − 48°, and sin c = 1 ÷ n, not n."
      }
     ]
    },
-   "feedback": "The critical angle is measured from the normal: c = 90° − 48° = 42°. n = 1 ÷ sin 42° = 1.49.",
+   "feedback": "The critical angle is measured from the normal: c = 90° − 48° = 42°. Then sin 42° = 1 ÷ n, so n = 1 ÷ sin 42° = 1.49.",
    "key_terms": [
     "critical angle",
     "refractive index",
@@ -24229,6 +24235,7 @@
     "practice"
    ],
    "carried": [
+    2,
     3
    ],
    "not_with": [
@@ -24643,7 +24650,7 @@
      "why": "{w3}"
     }
    ],
-   "feedback": "f = v ÷ λ, with λ in metres. Then compare with the range of human hearing, 20 Hz to 20 000 Hz.",
+   "feedback": "v = f × λ, with λ in metres: substitute, then divide 340 by the wavelength. Then compare with the range of human hearing, 20 Hz to 20 000 Hz.",
    "key_terms": [
     "range of hearing",
     "frequency",
@@ -24661,9 +24668,9 @@
      "o1": "42 500 Hz, so it is within the range of hearing",
      "w1": "The frequency is right, but 42 500 Hz is above 20 000 Hz, so it is too high to hear.",
      "o2": "42.5 Hz, so it is within the range of hearing",
-     "w2": "The wavelength must be in metres: 8.0 mm = 0.008 m. Then f = 340 ÷ 0.008 = 42 500 Hz. 42 500 Hz is above 20 000 Hz, so it is too high to hear.",
+     "w2": "The wavelength must be in metres: 8.0 mm = 0.008 m. Then 340 = f × 0.008, so f = 42 500 Hz. 42 500 Hz is above 20 000 Hz, so it is too high to hear.",
      "o3": "42.5 Hz, so it is below the range of hearing",
-     "w3": "The wavelength must be in metres: 8.0 mm = 0.008 m. Then f = 340 ÷ 0.008 = 42 500 Hz. 42 500 Hz is above 20 000 Hz, so it is too high to hear."
+     "w3": "The wavelength must be in metres: 8.0 mm = 0.008 m. Then 340 = f × 0.008, so f = 42 500 Hz. 42 500 Hz is above 20 000 Hz, so it is too high to hear."
     },
     {
      "ls": "34 m",
@@ -24672,9 +24679,9 @@
      "o1": "10 Hz, so it is within the range of hearing",
      "w1": "The frequency is right, but 10 Hz is below 20 Hz, so it is too low to hear.",
      "o2": "11 560 Hz, so it is within the range of hearing",
-     "w2": "That is v × λ. From v = f × λ, f = v ÷ λ = 340 ÷ 34 = 10 Hz. 10 Hz is below 20 Hz, so it is too low to hear.",
+     "w2": "That is v × λ. From v = f × λ, 340 = f × 34, so f = 10 Hz. 10 Hz is below 20 Hz, so it is too low to hear.",
      "o3": "11 560 Hz, so it is above the range of hearing",
-     "w3": "That is v × λ. From v = f × λ, f = v ÷ λ = 340 ÷ 34 = 10 Hz. 10 Hz is below 20 Hz, so it is too low to hear."
+     "w3": "That is v × λ. From v = f × λ, 340 = f × 34, so f = 10 Hz. 10 Hz is below 20 Hz, so it is too low to hear."
     },
     {
      "ls": "8.5 cm",
@@ -24683,9 +24690,9 @@
      "o1": "4000 Hz, so it is above the range of hearing",
      "w1": "The frequency is right, but 4000 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing.",
      "o2": "40 Hz, so it is within the range of hearing",
-     "w2": "The wavelength must be in metres: 8.5 cm = 0.085 m. Then f = 340 ÷ 0.085 = 4000 Hz. 4000 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing.",
+     "w2": "The wavelength must be in metres: 8.5 cm = 0.085 m. Then 340 = f × 0.085, so f = 4000 Hz. 4000 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing.",
      "o3": "40 Hz, so it is below the range of hearing",
-     "w3": "The wavelength must be in metres: 8.5 cm = 0.085 m. Then f = 340 ÷ 0.085 = 4000 Hz. 4000 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing."
+     "w3": "The wavelength must be in metres: 8.5 cm = 0.085 m. Then 340 = f × 0.085, so f = 4000 Hz. 4000 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing."
     },
     {
      "ls": "20 m",
@@ -24694,9 +24701,9 @@
      "o1": "17 Hz, so it is within the range of hearing",
      "w1": "The frequency is right, but 17 Hz is below 20 Hz, so it is too low to hear.",
      "o2": "6800 Hz, so it is within the range of hearing",
-     "w2": "That is v × λ. From v = f × λ, f = v ÷ λ = 340 ÷ 20 = 17 Hz. 17 Hz is below 20 Hz, so it is too low to hear.",
+     "w2": "That is v × λ. From v = f × λ, 340 = f × 20, so f = 17 Hz. 17 Hz is below 20 Hz, so it is too low to hear.",
      "o3": "6800 Hz, so it is above the range of hearing",
-     "w3": "That is v × λ. From v = f × λ, f = v ÷ λ = 340 ÷ 20 = 17 Hz. 17 Hz is below 20 Hz, so it is too low to hear."
+     "w3": "That is v × λ. From v = f × λ, 340 = f × 20, so f = 17 Hz. 17 Hz is below 20 Hz, so it is too low to hear."
     },
     {
      "ls": "5.0 cm",
@@ -24705,9 +24712,9 @@
      "o1": "6800 Hz, so it is above the range of hearing",
      "w1": "The frequency is right, but 6800 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing.",
      "o2": "68 Hz, so it is within the range of hearing",
-     "w2": "The wavelength must be in metres: 5.0 cm = 0.05 m. Then f = 340 ÷ 0.05 = 6800 Hz. 6800 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing.",
+     "w2": "The wavelength must be in metres: 5.0 cm = 0.05 m. Then 340 = f × 0.05, so f = 6800 Hz. 6800 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing.",
      "o3": "68 Hz, so it is below the range of hearing",
-     "w3": "The wavelength must be in metres: 5.0 cm = 0.05 m. Then f = 340 ÷ 0.05 = 6800 Hz. 6800 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing."
+     "w3": "The wavelength must be in metres: 5.0 cm = 0.05 m. Then 340 = f × 0.05, so f = 6800 Hz. 6800 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing."
     },
     {
      "ls": "6.8 mm",
@@ -24716,9 +24723,9 @@
      "o1": "50 000 Hz, so it is within the range of hearing",
      "w1": "The frequency is right, but 50 000 Hz is above 20 000 Hz, so it is too high to hear.",
      "o2": "50 Hz, so it is within the range of hearing",
-     "w2": "The wavelength must be in metres: 6.8 mm = 0.0068 m. Then f = 340 ÷ 0.0068 = 50 000 Hz. 50 000 Hz is above 20 000 Hz, so it is too high to hear.",
+     "w2": "The wavelength must be in metres: 6.8 mm = 0.0068 m. Then 340 = f × 0.0068, so f = 50 000 Hz. 50 000 Hz is above 20 000 Hz, so it is too high to hear.",
      "o3": "50 Hz, so it is below the range of hearing",
-     "w3": "The wavelength must be in metres: 6.8 mm = 0.0068 m. Then f = 340 ÷ 0.0068 = 50 000 Hz. 50 000 Hz is above 20 000 Hz, so it is too high to hear."
+     "w3": "The wavelength must be in metres: 6.8 mm = 0.0068 m. Then 340 = f × 0.0068, so f = 50 000 Hz. 50 000 Hz is above 20 000 Hz, so it is too high to hear."
     }
    ],
    "use": [
@@ -31009,7 +31016,7 @@
      "answer": 5
     }
    ],
-   "feedback": "T = 1 ÷ f gives the period in seconds; change it to ms (× 1000). Squares for one wave = period ÷ time base. For 500 Hz: T = 0.002 s = 2 ms, and 2 ms ÷ 0.5 ms per square = 4 squares.",
+   "feedback": "f = 1 ÷ T gives the period in seconds; change it to ms (× 1000). Squares for one wave = period ÷ time base. For 500 Hz: T = 0.002 s = 2 ms, and 2 ms ÷ 0.5 ms per square = 4 squares.",
    "key_terms": [
     "time period",
     "time base",
@@ -31086,7 +31093,7 @@
      "answer": 10
     }
    ],
-   "feedback": "The whole screen shows 10 × time base of time. Each wave lasts T = 1 ÷ f. Waves on screen = screen time ÷ T. For 500 Hz at 1 ms per square: 10 ms ÷ 2 ms = 5 waves.",
+   "feedback": "The whole screen shows 10 × time base of time. Each wave lasts T, from f = 1 ÷ T. Waves on screen = screen time ÷ T. For 500 Hz at 1 ms per square: 10 ms ÷ 2 ms = 5 waves.",
    "key_terms": [
     "time period",
     "time base",

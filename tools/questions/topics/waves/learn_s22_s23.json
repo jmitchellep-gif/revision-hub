@@ -58,7 +58,7 @@
  "P3.5": {
   "key": [
    "Wave speed = frequency × wavelength (v = f × λ), with v in m/s, f in Hz and λ in m. Know when to use it, how to rearrange it and which units go in.",
-   "Rearranged: λ = v ÷ f and f = v ÷ λ. If rearranging is hard, substitute the numbers first, then solve.",
+   "To find λ or f, substitute the numbers into v = f × λ first, then rearrange.",
    "Change units before you substitute: kHz × 1000, MHz × 1 000 000, GHz × 1 000 000 000 for Hz; cm ÷ 100 and mm ÷ 1000 for m.",
    "At a fixed speed, a higher frequency means a shorter wavelength. When a wave enters a new material its frequency stays the same, so if it slows down its wavelength gets shorter."
   ],
@@ -79,7 +79,7 @@
  },
  "P3.6": {
   "key": [
-   "Frequency = 1 ÷ time period (f = 1 / T), with f in Hz and T in s. Rearranged: T = 1 ÷ f.",
+   "Frequency = 1 ÷ time period (f = 1 / T), with f in Hz and T in s. To find T, substitute the frequency first, then rearrange.",
    "Change ms to s (÷ 1000) and µs to s (÷ 1 000 000) before you substitute.",
    "On a graph against time, the time period is crest to next crest. Measure across several waves and divide for a better value.",
    "If a float bobs 15 times in 6 s, the frequency is 15 ÷ 6 = 2.5 Hz and the time period is 6 ÷ 15 = 0.40 s."
@@ -109,9 +109,10 @@
    "steps": [
     "f = 100 × 10⁶",
     " = 1.0 × 10⁸ Hz",
-    "λ = v ÷ f",
-    " = (3.0 × 10⁸) ÷ (1.0 × 10⁸)",
-    " = 3.0 m"
+    "v = f × λ",
+    "3.0 × 10⁸ = (1.0 × 10⁸) × λ",
+    "λ = (3.0 × 10⁸) ÷ (1.0 × 10⁸)",
+    "λ = 3.0 m"
    ]
   },
   "wrong": "Not converting MHz to Hz, or making a power-of-ten error when dividing numbers in standard form.",
