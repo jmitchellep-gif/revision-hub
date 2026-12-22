@@ -143,7 +143,7 @@ cols("S66-06", "P1.25", 2, "How does the momentum of a trolley change in each ca
 typed("S66-07", "P1.25", 2,
       "Two cars of the same mass travel along a straight road at 20 m/s, one going north and one going south. Their momenta are not the same. Why not?",
       "A short phrase",
-      ["they move in opposite directions", "opposite directions", "different directions", "they go in different directions", "momentum is a vector",
+      ["their speeds are equal but their directions are opposite", "the speeds are equal but the directions are opposite", "they move in opposite directions", "opposite directions", "different directions", "they go in different directions", "momentum is a vector",
        "momentum has direction", "momentum depends on direction", "they are going opposite ways", "the direction is different", "their directions are opposite",
        "momentum is a vector quantity", "different direction", "opposite direction", "because momentum is a vector and they move in opposite directions",
        "different ways", "they are going different ways", "they go different ways", "opposite ways", "they are going opposite ways",
@@ -169,7 +169,7 @@ typed("S66-07", "P1.25", 2,
        "momentum is not a scalar", "they are going in opposite directions", "the directions are different", "they move different ways",
        "momentum depends on the direction", "because momentum has a direction", "velocity is a vector and the directions are opposite",
        "one velocity is negative", "a vector", "its a vector quantity", "the same speed but opposite directions", "they don't travel in the same direction"],
-      ["momentum is a scalar", "different speeds", "one is heavier", "friction", "momentum is not a vector", "same direction", "speed", "mass",
+      ["both have negative momentum", "momentum is a scalar", "different speeds", "one is heavier", "friction", "momentum is not a vector", "same direction", "speed", "mass",
        "momentum is a scaler", "momentum isn't a vector", "they have the same direction", "the directions are the same",
        "they are not opposite directions", "not opposite", "momentum is a scalar so direction matters", "speed is a vector",
        "they have opposite speeds", "they are not in opposite directions", "momentum has no direction", "they go in the same direction at different speeds",
@@ -206,7 +206,7 @@ typed("S66-07", "P1.25", 2,
       accept_if=[["opposite"], ["different", "direction"], ["different", "way"], ["direction", "matters"], ["depends", "direction"],
                  ["has", "direction"], ["momentum", "vector"], ["velocity", "vector"], ["velocities", "vector"], ["it", "vector"], ["its", "vector"],
                  ["velocity", "different"], ["velocities", "different"], ["negative"]],
-      reject_words=["not", "isnt", "arent", "dont", "doesnt", "no", "scalar", "scalars", "speeds", "masses", "faster", "slower", "heavier", "lighter"])
+      reject_words=["both", "not", "isnt", "arent", "dont", "doesnt", "no", "scalar", "scalars", "speeds", "masses", "faster", "slower", "heavier", "lighter"])
 
 mcq("S66-08", "P1.25", 1, "In equations, p stands for momentum, m for mass, v for velocity and a for acceleration. Which equation is correct?",
     [o("p = m × v", True),
@@ -224,7 +224,7 @@ for th, m, mu, a, b in [("tennis ball", 60, "g", 20, 15), ("football", 0.45, "kg
 numeric("S66-09", "P1.25", 3,
         "A {thing} of mass {ms} {mu} hits a wall at {u} m/s and bounces straight back at {v} m/s. What is the size of the change in its momentum?",
         "kg m/s", v,
-        "Momentum is a vector. Taking the first direction as positive, the momentum goes from +{kg} × {u} to −{kg} × {v}, so the change is {kg} × ({u} + {v}) = {answer} kg m/s. The speeds add because the direction reverses.",
+        "Momentum is a vector. Taking the first direction as positive, the momentum goes from +{kg} × {u} to −{kg} × {v}, so the change is −{kg} × ({u} + {v}) kg m/s. Its size is {kg} × ({u} + {v}) = {answer} kg m/s. The speeds add because the direction reverses.",
         ["momentum", "change in momentum", "vector"], wrong_from=["kg*(u-v)", "kg*u", "mr*(u+v)", "kg*v"], either_sign=True)
 
 v = []
@@ -298,7 +298,7 @@ _split_by("S66-14", notes=("one object at rest", "both moving the same way", "mo
 _item("S66-14a").update(feedback="Momentum before = mass × velocity of the moving object (the other has none). After, the total mass moves together: v = momentum before ÷ total mass.")
 _item("S66-14b").update(feedback="Both objects have momentum before: add them, as they move the same way. After, v = total momentum ÷ total mass.")
 _item("S66-14b")["tests"]["wrong_from"] = ["mA*uA/(mA+mB)", "(mA*uA-mB*uB)/(mA+mB)", "(mA*uA+mB*uB)/mA", "(uA+uB)/2"]
-_item("S66-14c").update(feedback="Momentum is a vector: a velocity to the left is negative. Total momentum before = (mass of A × velocity of A) − (mass of B × velocity of B). After: velocity = total momentum ÷ total mass. A negative answer means they move to the left.")
+_item("S66-14c").update(feedback="Let the speeds be positive numbers and take right as positive. Total momentum before = (mass of A × speed of A) − (mass of B × speed of B). After: velocity = total momentum ÷ total mass. A negative answer means they move to the left.")
 _item("S66-14c")["tests"]["wrong_from"] = ["(mA*uA+mB*uB)/(mA+mB)", "(mB*uB-mA*uA)/(mA+mB)", "mA*uA/(mA+mB)"]
 
 # ---- S66-15 explosions from rest: find a speed (kg) / find a speed (mass in g) / find a mass ----
@@ -306,10 +306,10 @@ v = []
 for desc, mA, vA, mB in [
         ("Two trolleys are held together at rest with a squashed spring between them. When released, trolley A (mass 1 kg) moves off at 3 m/s. Trolley B has a mass of 2 kg.", 1, 3, 2),
         ("Two ice skaters stand still, facing each other, and push apart. The skater of mass 40 kg moves off at 1.5 m/s. The other skater has a mass of 60 kg.", 40, 1.5, 60),
-        ("An astronaut of mass 80 kg floats at rest in space and throws a tool of mass 4 kg away at 6 m/s.", 4, 6, 80),
+        ("An astronaut of mass 80 kg floats at rest in space and throws a tool of mass 4 kg away at 6 m/s. All speeds are measured relative to the astronaut's starting position.", 4, 6, 80),
         ("A cannon of mass 800 kg is at rest. It fires a shell of mass 8 kg at 150 m/s.", 8, 150, 800),
-        ("A boy of mass 50 kg jumps off the back of a stationary boat of mass 100 kg. He moves off at 2 m/s.", 50, 2, 100),
-        ("A person of mass 75 kg stands at rest on ice and throws a ball of mass 5 kg forwards at 9 m/s.", 5, 9, 75)]:
+        ("A boy of mass 50 kg jumps off the back of a stationary boat of mass 100 kg. He moves off at 2 m/s. All speeds are measured relative to the ground.", 50, 2, 100),
+        ("A person of mass 75 kg stands at rest on ice and throws a ball of mass 5 kg forwards at 9 m/s. All speeds are measured relative to the ground.", 5, 9, 75)]:
     q = {2: "What is the speed of trolley B?", 60: "What is the speed of the other skater?", 80: "What is the astronaut's speed just after the throw?",
          800: "What is the recoil speed of the cannon?", 100: "What is the speed of the boat?", 75: "What is the person's speed just after the throw?"}
     v.append({"_b": 0, "desc": desc, "q": q[mB], "u": "m/s", "mA": mA, "vA": vA, "mB": mB, "mAr": mA,
@@ -322,9 +322,9 @@ for desc, q, mA, vA, vB in [
         ("Two trolleys are held together at rest with a squashed spring between them. When released, trolley A (mass 1.5 kg) moves off at 0.8 m/s and trolley B moves off the other way at 0.6 m/s.", "What is the mass of trolley B?", 1.5, 0.8, 0.6),
         ("Two ice skaters stand still and push apart. The skater of mass 50 kg moves off at 3 m/s. The other skater moves off the other way at 2.5 m/s.", "What is the mass of the other skater?", 50, 3, 2.5),
         ("A cannon at rest fires a ball of mass 5 kg at 120 m/s. The cannon recoils at 0.75 m/s.", "What is the mass of the cannon?", 5, 120, 0.75),
-        ("An astronaut floating at rest in space throws a tool of mass 2 kg away at 4.5 m/s. The astronaut moves off the other way at 0.12 m/s.", "What is the mass of the astronaut?", 2, 4.5, 0.12),
-        ("A diver of mass 60 kg jumps off the back of a stationary boat at 3 m/s. The boat moves off the other way at 1.2 m/s.", "What is the mass of the boat?", 60, 3, 1.2),
-        ("A person standing at rest on ice throws a ball of mass 4 kg forwards at 7.5 m/s. The person slides backwards at 0.5 m/s.", "What is the mass of the person?", 4, 7.5, 0.5)]:
+        ("An astronaut floating at rest in space throws a tool of mass 2 kg away at 4.5 m/s. The astronaut moves off the other way at 0.12 m/s. Both speeds are measured relative to the astronaut's starting position.", "What is the mass of the astronaut?", 2, 4.5, 0.12),
+        ("A diver of mass 60 kg jumps off the back of a stationary boat at 3 m/s. The boat moves off the other way at 1.2 m/s. Both speeds are measured relative to the water.", "What is the mass of the boat?", 60, 3, 1.2),
+        ("A person standing at rest on ice throws a ball of mass 4 kg forwards at 7.5 m/s. The person slides backwards at 0.5 m/s. Both speeds are measured relative to the ground.", "What is the mass of the person?", 4, 7.5, 0.5)]:
     v.append({"_b": 2, "desc": desc, "q": q, "u": "kg", "mA": mA, "vA": vA, "mB": 0, "vB": vB, "mAr": mA, "answer": _r(mA * vA / vB)})
 for x in v:
     x.setdefault("vB", 0)
@@ -379,7 +379,7 @@ _item("S66-16a")["tests"]["wrong_from"] = ["mA*uA/mB", "(mA*uA+mA*vA)/mB", "uA",
 _item("S66-16a").update(feedback="Momentum before = mass of A × velocity of A. After, A still has some, so momentum of B = momentum before − momentum of A after. Then velocity of B = its momentum ÷ its mass.")
 _item("S66-16b").update(feedback="Momentum before = mass of A × velocity of A. After, B has mass of B × velocity of B, so A keeps momentum before − momentum of B. Velocity of A = the momentum it keeps ÷ its mass.")
 _item("S66-16b")["tests"]["wrong_from"] = ["mB*vB/mA", "uA-vB", "(mA*uA+mB*vB)/mA", "(mA*uA-mB*vB)/mB", "vB", "uA"]
-_item("S66-16c").update(feedback="Right is positive, so A's velocity after is negative. Momentum before = mass of A × velocity of A. After, the momentum of B minus the momentum of A must equal this, so B gains more momentum than A had.")
+_item("S66-16c").update(feedback="Take right as positive and use speeds as positive numbers. A moves left after, so its momentum is − mass of A × speed of A. Momentum before = mass of A × speed of A. After, the momentum of B minus the size of A's momentum must equal this, so B gains more momentum than A had.")
 _item("S66-16c")["tests"]["wrong_from"] = ["(mA*uA-mA*vA)/mB", "mA*uA/mB", "mA*uA/(mA+mB)", "vA", "uA"]
 
 twotier("S66-17", "P1.27", 2,
@@ -415,8 +415,8 @@ cols("S66-19", "P1.27", 2,
      "Two trolleys are held together at rest with a squashed spring between them. Trolley P has a mass of 1 kg and trolley Q has a mass of 3 kg. They are released and move apart. Choose one answer in each column.",
      [("Which trolley moves off faster?", [o("Trolley P", True),
                                            o("Trolley Q", why="Their momenta are equal in size, so the trolley with less mass must move faster: P, 3 times as fast as Q."),
-                                           o("Neither: the same", why="Equal momenta with different masses means different speeds: the lighter trolley, P, moves faster.")]),
-      ("Which trolley has more momentum?", [o("Neither: the same", True),
+                                           o("Neither: the same", why="Equal momentum magnitudes with different masses mean different speeds: the lighter trolley, P, moves faster.")]),
+      ("Which trolley has the greater magnitude of momentum?", [o("Neither: the same", True),
                                             o("Trolley P", why="P moves faster, but it has less mass. Total momentum stays zero, so the two momenta are equal in size."),
                                             o("Trolley Q", why="Q has more mass, but it moves more slowly. Total momentum stays zero, so the two momenta are equal in size.")])],
      "Momentum before = 0, so the momenta after are equal and opposite: 1 kg × 3v = 3 kg × v. The lighter trolley moves 3 times as fast.",
@@ -580,13 +580,13 @@ spot("S67-08", "P1.28", 2,
      ["force", "change in momentum", "millisecond"], carried=[3])
 
 spot("S67-09", "P1.28", 3,
-     "A ball of mass 0.2 kg hits a wall at 15 m/s and bounces straight back at 10 m/s. It is in contact with the wall for 0.05 s. A student calculates the average force on the ball.",
+     "A ball of mass 0.2 kg hits a wall at 15 m/s and bounces straight back at 10 m/s. It is in contact with the wall for 0.05 s. Take the direction away from the wall as positive. A student calculates the average force on the ball.",
      ["Change in velocity = 15 − 10", "= 5 m/s", "Change in momentum = 0.2 × 5", "= 1 kg m/s", "F = 1 ÷ 0.05", "= 20 N"], 0,
-     [o("Change in velocity = 15 + 10", True),
-      o("Change in velocity = 10 − 15", why="That still treats both velocities as the same direction. The ball reverses, so one velocity is negative: 10 − (−15) = 25 m/s."),
-      o("Change in velocity = (15 + 10) ÷ 2", why="That is an average, not a change. The velocity goes from +15 to −10 m/s: a change of 25 m/s."),
-      o("Change in velocity = (15 − 10) ÷ 2", why="That is neither a change nor right for a bounce. The velocity goes from +15 to −10 m/s: a change of 25 m/s.")],
-     "Velocity is a vector. Bouncing back, it goes from +15 m/s to −10 m/s, a change of 25 m/s. Change in momentum = 0.2 × 25 = 5 kg m/s, and F = 5 ÷ 0.05 = 100 N.",
+     [o("Change in velocity = 10 − (−15)", True),
+      o("Change in velocity = −15 − 10", why="Change = final velocity − initial velocity. The final velocity is +10 m/s and the initial is −15 m/s: 10 − (−15) = +25 m/s."),
+      o("Change in velocity = (15 + 10) ÷ 2", why="That is an average, not a change. The velocity goes from −15 m/s to +10 m/s: a change of +25 m/s."),
+      o("Change in velocity = (15 − 10) ÷ 2", why="That is neither a change nor right for a bounce. The velocity goes from −15 m/s to +10 m/s: a change of +25 m/s.")],
+     "Away from the wall is positive, so the velocity changes from −15 m/s to +10 m/s: a change of 10 − (−15) = +25 m/s. Change in momentum = 0.2 × 25 = +5 kg m/s, and F = 5 ÷ 0.05 = +100 N, away from the wall.",
      ["force", "change in momentum", "vector"], carried=[1, 2, 3, 4, 5], not_with=["S67-03"])
 
 v = []
@@ -612,7 +612,7 @@ cols("S67-11", "P1.28", 2,
                                                               o("Downwards", why="The force is in the direction of the change in momentum. The floor pushes the ball up."),
                                                               o("None: a floor can't push", why="A floor squashes very slightly and pushes back. That force acts in the direction of the change in momentum: upwards.")])],
      "Force = change in momentum ÷ time, so the force acts in the direction of the change in momentum. The ball's momentum goes from down to up, so the floor pushes it upwards.",
-     ["force", "change in momentum", "vector"])
+     ["force", "change in momentum", "vector"], not_with=["S67-03", "S67-09"])
 
 mcq("S67-21", "P1.28", 1, "The resultant force on an object is equal to the rate of change of which quantity?",
     [o("Its momentum", True),
@@ -624,7 +624,7 @@ mcq("S67-21", "P1.28", 1, "The resultant force on an object is equal to the rate
 
 # ---- P1.26 safety features ----
 twotier("S67-12", "P1.26", 2,
-        "Modern cars have a crumple zone at the front, which crushes in a crash. Two cars, one with a crumple zone and one without, hit a wall at the same speed.",
+        "Modern cars have a crumple zone at the front, which crushes in a crash. Two otherwise identical cars, one with a crumple zone and one without, hit a wall at the same speed and stop. Each carries a passenger of the same mass wearing a seat belt.",
         "Compared with the car without one, what is the average force on the passengers in the car with a crumple zone?",
         [o("Smaller", True),
          o("Larger", why="The crumple zone makes the crash last longer. The same change in momentum over a longer time needs a smaller force."),
@@ -638,7 +638,7 @@ twotier("S67-12", "P1.26", 2,
         ["crumple zone", "rate of change of momentum", "force"], not_with=["S67-13", "S67-20"])
 
 cols("S67-13", "P1.26", 2,
-     "A car stops suddenly in a crash. Passenger A wears a seat belt. Passenger B does not, and hits the dashboard. How does each of these for passenger A compare with passenger B? Choose one answer in each column.",
+     "Two passengers of equal mass are in a car that crashes. Passenger A is stopped by a stretching seat belt. Passenger B is stopped by hitting the hard dashboard. Both come to rest. How does each of these for passenger A compare with passenger B? Choose one answer in each column.",
      [("The passenger's change in momentum", [o("The same", True),
                                              o("Larger", why="Both passengers go from the car's speed to rest, so their change in momentum is the same."),
                                              o("Smaller", why="Both passengers go from the car's speed to rest. A seat belt can't change that, only the time it takes.")]),
@@ -665,7 +665,7 @@ multi("S67-14", "P1.26", 1,
 typed("S67-15", "P1.26", 1,
       "In a crash, an airbag makes the driver's head take longer to stop. What happens to the average force on the head?",
       "One or two words",
-      ["it decreases", "decreases", "decreased", "it is reduced", "reduced", "reduces", "smaller", "it gets smaller", "it is smaller", "less", "it is less",
+      ["diminishes", "it diminishes", "declines", "decreasing", "it decreases", "decreases", "decreased", "it is reduced", "reduced", "reduces", "smaller", "it gets smaller", "it is smaller", "less", "it is less",
        "lower", "it goes down", "goes down", "it falls", "it drops", "becomes smaller", "decrease", "smaller force", "less force", "a smaller force",
        "the force decreases", "the force is smaller", "the force is reduced", "lowered", "it reduces", "it is lower", "it lessens",
        "it is not as big", "not as big", "not as large", "it is not as large", "not as much", "it is not as much", "it's not as big", "not as strong"],
@@ -676,7 +676,7 @@ typed("S67-15", "P1.26", 1,
        "decreases as the time increases", "it is reduced, because F = change in momentum / time", "lower force",
        "it gets smaller because the change in momentum is the same but the time is longer", "weaker", "it gets less", "it is not as big", "not as large",
        "it's not as big", "not as much"],
-      ["it increases", "bigger", "stays the same", "same", "no change", "zero", "absorbed", "it is absorbed", "it does not decrease", "it doesn't change", "it remains the same",
+      ["decreases to zero", "decreases by half", "it increases", "bigger", "stays the same", "same", "no change", "zero", "absorbed", "it is absorbed", "it does not decrease", "it doesn't change", "it remains the same",
        "larger", "greater", "increase"],
       "F = change in momentum ÷ time. The change in momentum is the same, so a longer time means a smaller force on the head.",
       ["airbag", "force", "rate of change of momentum"],
@@ -703,7 +703,7 @@ typed("S67-15", "P1.26", 1,
           "halves": "No numbers are given, so you can't say by how much. The force is smaller."},
       accept_if=[["decrease"], ["decreases"], ["decreased"], ["smaller"], ["less"], ["reduce"], ["reduces"], ["reduced"], ["lower"], ["lowered"],
                  ["goes", "down"], ["falls"], ["drops"], ["lessens"], ["weaker"]],
-      reject_words=["not", "doesnt", "unchanged", "isnt", "dont"],
+      reject_words=["zero", "half", "halves", "not", "doesnt", "unchanged", "isnt", "dont"],
       not_with=["S67-13", "S67-16", "S67-19", "S67-20"])
 
 multi("S67-16", "P1.26", 2,
@@ -713,7 +713,7 @@ multi("S67-16", "P1.26", 2,
        o("It makes the deceleration of the head smaller.", True),
        o("It absorbs the force of the impact on the head.", why="A force isn't something that can be absorbed. The airbag makes the head take longer to stop, so the force is smaller."),
        o("It makes the change in the head's momentum smaller.", why="The head still goes from the same speed to rest, so its change in momentum is the same. The time is longer, so the rate of change is smaller."),
-       o("It cushions the head, so the impact on it is smaller.", why="'Cushions' and 'impact' don't explain anything. Say that the time to stop is longer, so the rate of change of momentum and the force are smaller.")],
+       o("It cushions the head, so the head stops in a shorter time.", why="Cushioning makes the head take longer to stop, not a shorter time. A longer time means a smaller rate of change of momentum and a smaller force.")],
       "The change in momentum of the head is fixed. A longer stopping time means a smaller rate of change of momentum (a smaller deceleration), so a smaller force.",
       ["airbag", "rate of change of momentum", "deceleration"], not_with=["S67-20"])
 
@@ -741,7 +741,7 @@ numeric("S67-18", "P1.26", 3,
         "The change in momentum is the same both times: {ms} × {u}. Divide it by each time to find each force, then subtract. Change N to kN by dividing by 1000.",
         ["crumple zone", "force", "change in momentum"], wrong_from=["F1-F2", "F2/1000", "F1/1000", "m*u/(t2-t1)/1000"])
 
-mcq("S67-19", "P1.26", 2, "A gymnast lands on a thick, soft mat instead of a hard floor. Why is she less likely to be injured?",
+mcq("S67-19", "P1.26", 2, "A gymnast lands on a thick, soft mat instead of a hard floor. She reaches either surface at the same speed and comes to rest. Why is she less likely to be injured?",
     [o("The landing takes longer, so the force on her is smaller.", True),
      o("The landing takes longer, so her momentum is conserved.", why="The longer time is right, but momentum being conserved doesn't explain the injury. A longer time means a smaller rate of change of momentum, so a smaller force."),
      o("Her change in momentum is smaller, so the force on her is smaller.", why="She lands at the same speed and stops either way, so her change in momentum is the same. It is the time that is longer."),
@@ -814,7 +814,7 @@ spot("S67-61", "P1.28", 2,
 
 spot("S67-62", "P1.28", 2,
      "A braking force of 2.5 kN brings a car of mass 1000 kg moving at 5 m/s to rest. A student calculates how long it takes.",
-     ["Change in momentum = 1000 × 5", "= 5000 kg m/s", "t = 5000 ÷ 2.5", "= 2000 s"], 2,
+     ["Size of the change in momentum = 1000 × 5", "= 5000 kg m/s", "t = 5000 ÷ 2.5", "= 2000 s"], 2,
      [o("t = 5000 ÷ 2500", True),
       o("t = 2500 ÷ 5000", why="That is force ÷ change in momentum, upside down. t = change in momentum ÷ F."),
       o("t = 5000 ÷ 250", why="2.5 kN = 2.5 × 1000 = 2500 N, not 250 N."),

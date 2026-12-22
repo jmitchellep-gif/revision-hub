@@ -34,7 +34,8 @@ typed("S70-02", "P2.22", 1, "What name is given to a material that does not let 
       ["Insulator", "an insulator", "insulater", "insolator", "insulators", "electrical insulator", "non-conductor", "a non-conductor",
        "insulating material", "a poor conductor", "a good insulator", "not a conductor", "poor conductor of electricity", "not conductive",
        "non-conductive", "a good electrical insulator"],
-      ["conductor", "resistor", "plastic", "metal", "semiconductor", "resistance", "good conductor", "a good conductor", "not an insulator", "it is not an insulator"],
+      ["conductor", "resistor", "plastic", "metal", "semiconductor", "resistance", "good conductor", "a good conductor", "not an insulator", "it is not an insulator",
+       "a conductor and an insulator", "not a poor conductor", "not a bad conductor"],
       "An insulator does not let charge flow through it easily. Plastics, glass and rubber are insulators; metals are conductors.",
       ["insulator", "conductor"],
       rw={"conductor": "A conductor lets charge flow easily: metals are conductors. The answer is insulator.",
@@ -52,8 +53,8 @@ typed("S70-02", "P2.22", 1, "What name is given to a material that does not let 
           "it is not an insulator": "It is an insulator: it doesn't let charge flow easily.", "its not an insulator": "It is an insulator: it doesn't let charge flow easily.",
           "conductor not insulator": "It is the other way round: a material that doesn't let charge flow is an insulator."},
       accept_if=[["insulator"], ["insulating"], ["insulation"], ["nonconductor"], ["poor", "conductor"], ["bad", "conductor"], ["non", "conductor"],
-                 ["not", "conductor"], ["not", "conductive"], ["non", "conductive"]], reject_words=["semiconductor", "superconductor"],
-      not_with=["S70-01", "S70-04", "S70-62"])
+                 ["non", "conductive"]], reject_words=["semiconductor", "superconductor", "not", "and"],
+      not_with=["S70-01", "S70-04", "S70-62", "S70-03"])
 
 mcq("S70-03", "P2.22", 2, "{m} is an electrical insulator. Why can't charge flow through it easily?",
     [o("Its electrons are held in place in the atoms.", True),
@@ -61,12 +62,12 @@ mcq("S70-03", "P2.22", 2, "{m} is an electrical insulator. Why can't charge flow
      o("It is already charged, so no more can flow.", why="An insulator is usually uncharged. Charge can't flow because its electrons are held in place."),
      o("Its atoms are too far apart for charge to pass.", why="The atoms in a solid are close together. It insulates because its electrons are held in place, not free to move.")],
     "In an insulator such as {ml}, the electrons are held in place: there are no free electrons, so charge can't flow. In a metal, some electrons are free to move.",
-    ["insulator", "electron"], not_with=["S70-23"],
+    ["insulator", "electron"], not_with=["S70-23", "S70-02"],
     variants=[{"m": "Plastic", "ml": "plastic"}, {"m": "Rubber", "ml": "rubber"}, {"m": "Polythene", "ml": "polythene"}])
 
-mcq("S70-04", "P2.22", 1, "Which materials should be used for the {p} of a {thing}?",
+mcq("S70-04", "P2.22", 1, "The outer part of a {thing} must itself insulate. Which materials should be used for its {p}?",
     [o("{A}", True), o("{B}", why="{wb}"), o("{C}", why="{wc}"), o("{D}", why="{wd}")],
-    "The parts that carry the current must conduct, so they are made of a metal such as {c}. The parts you touch must be insulators, such as {i}, so charge can't reach you.",
+    "The parts that carry the current must conduct, so they are made of a metal such as {c}. The outer part in this design must be an electrical insulator, such as {i}.",
     ["conductor", "insulator"], not_with=["S70-01"],
     variants=[{"p": "pins and the case", "thing": "plug", "c": "brass", "i": "plastic",
                "A": "Brass pins and a plastic case", "B": "Plastic pins and a brass case", "C": "Brass pins and a brass case", "D": "Plastic pins and a plastic case",
@@ -81,25 +82,25 @@ mcq("S70-04", "P2.22", 1, "Which materials should be used for the {p} of a {thin
               {"p": "contacts and the cover", "thing": "light switch", "c": "brass", "i": "plastic",
                "A": "Brass contacts and a plastic cover", "B": "Plastic contacts and a brass cover", "C": "Brass contacts and a brass cover", "D": "Plastic contacts and a plastic cover",
                "wb": "That's the wrong way round. Plastic contacts couldn't carry the current, and a brass cover could give a shock.",
-               "wc": "A brass cover conducts, so it could pass charge to anyone who touches it. The cover must be an insulator.",
+               "wc": "Brass conducts electricity, so it can't provide the insulating cover.",
                "wd": "Plastic is an insulator, so plastic contacts couldn't carry the current. The contacts must be a metal."}])
 
-mcq("S70-05", "P2.22", 3, "A student holds a metal rod in her hand and rubs it with a dry cloth. The rod does not stay charged. Why not?",
+mcq("S70-05", "P2.22", 3, "A student standing on a conducting floor holds a metal rod in her bare hand and rubs it with a dry woollen cloth. The rod does not stay charged. Why not?",
     [o("Charge flows between the rod and the ground through her body.", True),
      o("Metals have no free electrons, so none can be moved.", why="Metals do have free electrons: that is why they conduct. Charge moved by rubbing flows away through the metal and her body."),
      o("Her hand rubs the charge off as fast as the cloth adds it.", why="Her hand only holds the rod; it doesn't rub it. The charge flows away because the metal and her body conduct it to or from the ground."),
-     o("Charge flows back into the cloth as soon as rubbing stops.", why="The dry cloth is an insulator, so charge doesn't flow back into it. The charge flows through the metal rod and her body.")],
-    "Metals are conductors. Any charge moved onto or off the metal rod flows through it and her body, to or from the ground, so it can't build up. That's why the practical uses insulating rods.",
+     o("Charge flows back into the cloth as soon as rubbing stops.", why="Dry wool is an insulator, so charge doesn't flow back into it. The charge flows through the metal rod and her body.")],
+    "The metal rod and her body give a conducting path to earth, so charge can't build up on the rod. That's why the practical uses insulating rods.",
     ["conductor", "insulator", "earth"])
 
 typed("S70-06", "P2.22", 1, "Name one material that is a good electrical conductor.", "One or two words",
       ["metal", "a metal", "any metal", "metals", "copper", "aluminium", "aluminum", "iron", "steel", "gold", "silver", "brass", "tin", "lead", "zinc",
        "nickel", "graphite", "mercury", "stainless steel", "copper wire", "titanium", "platinum", "bronze", "magnesium", "chromium", "carbon graphite",
-       "carbon", "carbon (graphite)", "salt water", "sea water", "seawater"],
-      ["plastic", "rubber", "glass", "wood", "polythene", "nylon", "wool", "paper", "air", "insulator", "conductor", "pvc", "perspex", "cotton", "silk", "water"],
+       "carbon (graphite)", "salt water", "sea water", "seawater"],
+      ["plastic", "rubber", "glass", "wood", "polythene", "nylon", "wool", "paper", "air", "insulator", "conductor", "pvc", "perspex", "cotton", "silk", "water", "carbon"],
       ["Copper", "copper", "coper", "aluminium", "aluminum", "alumininum", "steel", "iron", "gold", "silver", "metal", "any metal", "Brass", "graphite",
-       "carbon", "carbon (graphite)"],
-      ["plastic", "rubber", "glass", "wood", "nylon", "insulator", "air", "conductor"],
+       "carbon (graphite)"],
+      ["plastic", "rubber", "glass", "wood", "nylon", "insulator", "air", "conductor", "carbon", "carbon diamond"],
       "Metals such as copper, aluminium, iron and gold are good electrical conductors. Graphite is a non-metal that conducts too.",
       ["conductor"],
       rw={"plastic": "Plastic is an insulator. Name a metal, such as copper.", "rubber": "Rubber is an insulator. Name a metal, such as copper.",
@@ -109,9 +110,9 @@ typed("S70-06", "P2.22", 1, "Name one material that is a good electrical conduct
           "air": "Air is an insulator. Name a metal, such as copper.", "insulator": "An insulator doesn't let charge flow. Name a conductor, such as copper.",
           "conductor": "Name a material that is a conductor, such as copper.", "pvc": "PVC is an insulator. Name a metal, such as copper.",
           "perspex": "Perspex is an insulator. Name a metal, such as copper.", "cotton": "Cotton is an insulator. Name a metal, such as copper.",
-          "silk": "Silk is an insulator. Name a metal, such as copper.", "water": "Pure water conducts very poorly. Name a metal, such as copper."},
+          "silk": "Silk is an insulator. Name a metal, such as copper.", "carbon": "Which form of carbon? Graphite conducts electricity, but diamond is an insulator.", "water": "Pure water conducts very poorly. Name a metal, such as copper."},
       accept_if=[[m] for m in ["metal", "copper", "aluminium", "aluminum", "iron", "steel", "gold", "silver", "brass", "zinc", "nickel", "graphite", "mercury",
-                               "titanium", "platinum", "bronze", "magnesium", "tungsten", "carbon"]],
+                               "titanium", "platinum", "bronze", "magnesium", "tungsten"]],
       reject_words=["not", "non", "plastic", "rubber", "glass", "wood", "insulator", "coated", "covered"],
       not_with=["S70-01", "S70-03", "S70-04"])
 
@@ -131,15 +132,15 @@ multi("S70-08", "P2.23", 2, "A student rubs {rod} rod with a cloth. Which observ
        o("A hanging rod rubbed the same way swings away from it.", True),
        o("It attracts iron filings but not paper.", why="That would be magnetism. A rubbed rod isn't a magnet: when charged, it attracts small pieces of paper."),
        o("It feels warm just after being rubbed.", why="Rubbing warms it, but warmth isn't a sign of charge. Look for a force: attraction of paper or water, or repulsion of a like-charged rod."),
-       o("A lamp lights when it touches the rod.", why="The charge on a rubbed rod is tiny and can't flow through an insulator, so no lamp could light.")],
+       o("A filament torch bulb stays lit while touching the rod.", why="A charged rod can't supply the steady current needed to keep a filament bulb lit.")],
       "A charged rod picks up small pieces of paper and bends a thin stream of water towards it. A rod charged the same way is repelled. These forces show the rod is charged.",
       ["friction", "attract", "repel"],
-      variants=[{"rod": "a polythene"}, {"rod": "an acetate"}])
+      variants=[{"rod": "a polythene"}, {"rod": "an acetate"}], not_with=["S70-18", "S70-62"])
 
 mcq("S70-09", "P2.23", 2, "In a practical, a charged rod is hung from a thread in a paper stirrup, and a second charged rod is brought near it. Why is the first rod hung up?",
     [o("So it can turn freely when a small force acts.", True),
      o("So its charge can flow away up the thread.", why="The thread is an insulator, so the charge stays on the rod. Hanging it lets a small force turn it."),
-     o("So it is kept well away from the second rod.", why="The second rod is brought close to it. Hanging it up lets even a small force turn it."),
+     o("So the first rod can't lose charge as the second rod approaches.", why="Bringing the rods close without touching doesn't normally discharge them. Hanging it up lets a small force make it move visibly."),
      o("So the force between the rods gets much bigger.", why="Hanging it doesn't change the force. It lets a small force show up as movement.")],
     "The forces between charged rods are small. Hanging one rod so it can turn freely means even a small force makes it move, so you can see attraction or repulsion.",
     ["repel", "attract"])
@@ -195,18 +196,18 @@ numeric("S70-13c", "P2.23", 3, "A student measures how far a charged rod pushes 
         wrong_from=["(r1+r2+r3+r4)/40", "(r1+r2+r3+r4)/4", "mm", "(r1+r2+r3+r4)/30"], band="anomaly and mm to cm")
 
 mcq("S70-14", "P2.23", 2, "A student repeats a measurement four times. One reading is much bigger than the other three. What should she do with it?",
-    [o("Leave it out of the mean, and repeat that test.", True),
-     o("Keep it in the mean, so that all the data is used.", why="An anomalous reading would pull the mean away from the true value, so leave it out of the mean."),
+    [o("Repeat that test and check the reading before leaving it out.", True),
+     o("Keep it in the mean, so that all the data is used.", why="If it is anomalous it would pull the mean away. Check it by repeating the test first."),
      o("Leave it out of the mean, but still divide by four.", why="With one reading left out, only three remain: add them and divide by 3, not 4."),
      o("Keep it in the mean, but give the mean to fewer figures.", why="Rounding doesn't remove the anomaly's effect: it still pulls the mean away from the true value. Leave it out.")],
-    "An anomalous result doesn't fit the pattern of the others. Leave it out of the mean, and repeat that test if you can.",
+    "An unusual reading may be anomalous. Check the method and repeat the measurement. Leave the reading out of the mean if there is good reason to think it is unreliable.",
     ["anomalous result", "mean"], not_with=["S70-13", "S70-63"])
 
 mcq("S70-17", "P2.23", 3, "A student has two charged rods. She wants to find out whether they have the same type of charge. Which test shows this?",
     [o("Hang one rod up and see if the other rod pushes it away.", True),
      o("Hold each rod near small pieces of paper and see if it picks them up.", why="A charged rod picks up paper whatever its charge, so this can't tell the two types apart."),
      o("Hold each rod near a thin stream of water and see if the stream bends.", why="Water bends towards a charged rod whatever its charge, so this can't tell the two types apart."),
-     o("Touch each rod on a gold-leaf electroscope and see if the leaf rises.", why="The leaf rises for either type of charge, so this test can't tell the two types apart.")],
+     o("Bring each rod near an uncharged metal ball and see if it attracts it.", why="Either type of charge attracts an uncharged metal ball, so this doesn't show whether the rods have like charges.")],
     "Only repulsion proves two charges are alike. Attraction happens between unlike charges, but also between a charged object and an uncharged one.",
     ["repel", "attract"], not_with=["S70-08", "S70-09", "S70-18"])
 
@@ -214,20 +215,20 @@ spot("S70-18", "P2.23", 2, "A student describes what she saw in the practical.",
      ["She hung a polythene rod from a thread in a paper stirrup.", "She rubbed the hanging rod with a woollen cloth.",
       "She rubbed a second polythene rod with the same cloth.", "When she brought it near, the hanging rod swung towards it."], 3,
      [o("The hanging rod swung away from it, as the rods had like charges.", True),
-      o("The hanging rod swung away from it, as the rods had unlike charges.", why="Unlike charges attract, so the rods would pull together. Rods rubbed with the same cloth get like charges."),
+      o("The hanging rod swung away from it, as the rods had unlike charges.", why="Both rods are polythene and are rubbed with the same material, so they get the same type of charge and repel."),
       o("The hanging rod swung towards it, as the rods had like charges.", why="Like charges repel, so the hanging rod swings away, not towards."),
-      o("The hanging rod swung towards it, as the rods had unlike charges.", why="Both rods were rubbed with the same cloth, so they have like charges, not unlike charges. They repel.")],
+      o("The hanging rod swung towards it, as the rods had unlike charges.", why="Both rods are polythene and are rubbed with the same material, so they get the same type of charge and repel.")],
      "Two polythene rods rubbed with the same cloth get the same type of charge. Like charges repel, so the hanging rod swings away.",
-     ["repel", "friction"])
+     ["repel", "friction"], not_with=["S70-08"])
 
 # ---------- P2.24 charging by gaining or losing electrons ----------
-NO_P = "Protons can't move: they are held in the nuclei of the atoms. Only electrons are transferred by rubbing."
+NO_P = "The protons stay bound in the nuclei of the atoms. Only electrons are transferred by rubbing."
 mcq("S70-20", "P2.24", 2, "{A} is rubbed with {B} and becomes {sign} charged. What happened?",
     [o("The {r} {k1} electrons {k1p} the {c}.", True),
      o("The {r} {k2} electrons {k2p} the {c}.", why="{w2}"),
      o("The {r} gained protons from the {c}.", why=NO_P),
      o("The {r} lost protons to the {c}.", why=NO_P)],
-    "When insulators are rubbed together, electrons move from one to the other. Gaining electrons makes an object negative; losing electrons makes it positive. Protons never move.",
+    "When insulators are rubbed together, electrons move from one to the other. Gaining electrons makes an object negative; losing electrons makes it positive. The protons stay bound in their nuclei.",
     ["electron", "friction"], not_with=["S70-22", "S70-24", "S70-27", "S70-30"],
     variants=[{"A": "A polythene rod", "B": "a woollen cloth", "sign": "negatively", "r": "rod", "c": "cloth", "k1": "gained", "k1p": "from", "k2": "lost", "k2p": "to",
                "w2": "Losing electrons would leave the rod positive, not negative."},
@@ -244,7 +245,7 @@ mcq("S70-20", "P2.24", 2, "{A} is rubbed with {B} and becomes {sign} charged. Wh
               {"A": "Dry hair", "B": "a plastic comb", "sign": "positively", "r": "hair", "c": "comb", "k1": "lost", "k1p": "to", "k2": "gained", "k2p": "from",
                "w2": "Gaining electrons would make the hair negative, not positive."}])
 
-cols("S70-22", "P2.24", 2, "{A} rod is rubbed with {B}. During rubbing, electrons move from the {f} to the {t}. Choose one answer in each column.",
+cols("S70-22", "P2.24", 2, "{A} rod and {B} are both uncharged to begin with. During rubbing, electrons move from the {f} to the {t}. Choose one answer in each column.",
      [("Charge on the rod", [o("{rs}", True), o("{cs}", why="{wr}"), o("Uncharged", why="The rod has {rv} electrons, so it is no longer neutral.")]),
       ("Charge on the cloth", [o("{cs}", True), o("{rs}", why="{wc}"), o("Uncharged", why="The cloth has {cv} electrons, so it is no longer neutral.")])],
      "Electrons are negative. The object that gains electrons becomes negative; the one that loses them is left positive. They end up with equal and opposite charges.",
@@ -264,27 +265,27 @@ typed("S70-23", "P2.24", 1, "An insulating rod is charged by rubbing it with a c
       ["protons", "proton", "positive charge", "positive charges", "ions", "neutrons", "atoms", "charge", "charges", "protons and electrons",
        "electrons and protons", "positive electrons", "nuclei", "negative charge", "positive ions", "static"],
       ["Electrons", "electrons", "electons", "elektrons", "the electrons", "electron", "negative electrons", "electrons move from one to the other",
-       "electrons are transferred", "only the electrons"],
-      ["protons", "positive charge", "electrons and protons", "ions", "charge", "neutrons", "positive electrons", "protons move", "atoms"],
+       "electrons are transferred", "only the electrons", "electrons not protons", "only electrons not protons"],
+      ["protons", "positive charge", "electrons and protons", "ions", "charge", "neutrons", "positive electrons", "protons move", "atoms", "electrons do not move", "not electrons"],
       "Only electrons move when insulators are charged by friction. Protons stay in the nuclei of the atoms.",
       ["electron", "friction"],
-      rw={"protons": "Protons are held in the nuclei and can't move. Only electrons move.", "proton": "Protons are held in the nuclei and can't move. Only electrons move.",
-          "positive charge": "Positive charge never moves when objects are charged by friction. Only electrons (negative) move.",
-          "positive charges": "Positive charge never moves when objects are charged by friction. Only electrons (negative) move.",
-          "ions": "Ions don't move in a solid. Only electrons move.", "neutrons": "Neutrons have no charge and stay in the nuclei. Only electrons move.",
+      rw={"protons": "The protons stay bound in the nuclei. Only electrons move.", "proton": "The protons stay bound in the nuclei. Only electrons move.",
+          "positive charge": "When objects are charged by rubbing, electrons transfer and the protons stay bound in their nuclei. Only electrons (negative) move.",
+          "positive charges": "When objects are charged by rubbing, electrons transfer and the protons stay bound in their nuclei. Only electrons (negative) move.",
+          "ions": "The ions stay in place in the solid. Only electrons move.", "neutrons": "Neutrons have no charge and stay in the nuclei. Only electrons move.",
           "atoms": "The atoms stay in place. Only electrons move.", "charge": "Name the particle: electrons.", "charges": "Name the particle: electrons.",
-          "protons and electrons": "Protons never move. Only electrons move.", "electrons and protons": "Protons never move. Only electrons move.",
+          "protons and electrons": "The protons stay bound in their nuclei. Only electrons move.", "electrons and protons": "The protons stay bound in their nuclei. Only electrons move.",
           "positive electrons": "Electrons are negative, never positive.", "nuclei": "The nuclei stay in place. Only electrons move.",
-          "negative charge": "Name the particle that carries it: electrons.", "positive ions": "Ions don't move in a solid. Only electrons move.",
+          "negative charge": "Name the particle that carries it: electrons.", "positive ions": "The ions stay in place in the solid. Only electrons move.",
           "static": "Name the particle: electrons."},
       accept_if=[["electron"]], reject_words=["proton", "protons", "positive", "ion", "ions", "neutron", "neutrons", "nucleus", "nuclei", "atom", "atoms", "not"],
       not_with=["S70-03", "S70-20", "S70-22", "S70-24", "S70-25", "S70-26", "S70-27", "S70-28", "S70-29", "S70-30"])
 
-multi("S70-24", "P2.24", 2, "A polythene rod is rubbed with a woollen cloth and becomes negatively charged. Which statements are true? Choose all that apply.",
+multi("S70-24", "P2.24", 2, "An uncharged polythene rod is rubbed with an uncharged woollen cloth. The rod becomes negatively charged. Which statements are true? Choose all that apply.",
       [o("The cloth is left positively charged.", True),
        o("The rod now has more electrons than protons.", True),
        o("The cloth lost as many electrons as the rod gained.", True),
-       o("Positive charge moved from the rod to the cloth.", why="Positive charge never moves when objects are charged by friction. Electrons moved from the cloth to the rod."),
+       o("Positive charge moved from the rod to the cloth.", why="When objects are charged by rubbing, electrons transfer and the protons stay bound in their nuclei. Electrons moved from the cloth to the rod."),
        o("The rod now has fewer protons than before.", why="The protons are held in the nuclei and don't move. The rod has the same protons and extra electrons."),
        o("Rubbing made new negative charge on the rod.", why="Charge isn't made by rubbing: electrons are moved from the cloth to the rod.")],
       "Electrons moved from the cloth to the rod. The rod now has more electrons than protons (negative), and the cloth has the same number fewer (positive). No charge is made or destroyed.",
@@ -300,13 +301,13 @@ numeric("S70-25", "P2.24", 2, "A rod and a cloth are both uncharged. When the ro
 twotier("S70-26", "P2.24", 2, "{A} rod is rubbed with {B} and becomes {sign} charged.",
         "What happens to the number of protons in the rod?",
         [o("It stays the same", True),
-         o("It gets bigger", why="Protons can't move: they are held in the nuclei. Only the number of electrons changes."),
-         o("It gets smaller", why="Protons can't move: they are held in the nuclei. Only the number of electrons changes.")],
+         o("It gets bigger", why="The protons stay bound in the nuclei. Only the number of electrons changes."),
+         o("It gets smaller", why="The protons stay bound in the nuclei. Only the number of electrons changes.")],
         "Why?",
         [o("Protons are held in the nuclei of atoms and can't move.", True, sup="It stays the same"),
          o("Rubbing can move protons in metals, but not in insulators.", why="Protons don't move in metals either. In solids, only electrons are transferred.", sup="It stays the same"),
-         o("Rubbing moves protons onto the rod from the cloth.", why="Protons never move when objects are rubbed. Only electrons move.", sup="It gets bigger"),
-         o("Rubbing moves protons off the rod onto the cloth.", why="Protons never move when objects are rubbed. Only electrons move.", sup="It gets smaller")],
+         o("Rubbing moves protons onto the rod from the cloth.", why="When these materials are rubbed together, the protons stay bound in their nuclei. Only electrons move.", sup="It gets bigger"),
+         o("Rubbing moves protons off the rod onto the cloth.", why="When these materials are rubbed together, the protons stay bound in their nuclei. Only electrons move.", sup="It gets smaller")],
         "Only electrons move when insulators are charged by friction. The rod became {sign} charged because it {did} electrons; its protons stayed where they were.",
         ["proton", "electron"], not_with=["S70-23", "S70-24"],
         variants=[{"A": "A polythene", "B": "a woollen cloth", "sign": "negatively", "did": "gained"},
@@ -319,9 +320,9 @@ spot("S70-27", "P2.24", 2, "A student explains why an acetate rod becomes positi
       "So the rod has more positive charge than negative charge.", "So the rod is positively charged."], 1,
      [o("Rubbing moves electrons from the rod onto the cloth.", True),
       o("Rubbing moves electrons from the cloth onto the rod.", why="Gaining electrons would make the rod negative. To become positive, the rod must lose electrons to the cloth."),
-      o("Rubbing moves protons from the cloth onto the rod.", why="Protons can't move: they are held in the nuclei. Only electrons move."),
-      o("Rubbing moves protons from the rod onto the cloth.", why="Protons can't move, and losing protons would make the rod negative anyway. The rod loses electrons.")],
-     "Only electrons move. The rod loses electrons to the cloth, so it has more protons than electrons and is positive. In exams, saying positive charge moved loses the marks.",
+      o("Rubbing moves protons from the cloth onto the rod.", why="The protons stay bound in the nuclei. Only electrons move."),
+      o("Rubbing moves protons from the rod onto the cloth.", why="The protons stay bound in their nuclei, and losing protons would make the rod negative anyway. The rod loses electrons.")],
+     "Only electrons move. The rod loses electrons to the cloth, so it has more protons than electrons and is positive. Explain the positive charge by saying that the rod lost electrons.",
      ["electron", "friction"], not_with=["S70-20", "S70-23", "S70-61", "S70-64"])
 
 mcq("S70-28", "P2.24", 1, "Which statement about the particles that are moved when insulators are rubbed is correct?",
@@ -336,14 +337,16 @@ typed("S70-29", "P2.24", 2, "A glass rod is rubbed with a silk cloth and becomes
       ["lost", "lose", "loses", "it lost", "it loses", "lost electrons", "it lost electrons", "lose electrons", "it loses electrons", "lost them", "it lost them",
        "lost some electrons", "lost electrons to the silk", "the rod lost electrons", "loss", "lost electrons to the cloth", "it lost some", "losing",
        "lost some", "it lost them to the silk", "lost negative charge", "it lost negative charge", "lost negative electrons",
-       "lost not gained", "lost electrons not gained", "it lost electrons not gained them"],
+       "lost not gained", "lost electrons not gained", "it lost electrons not gained them",
+       "it lost some of its electrons to the silk", "it lost electrons so it is positive", "lost some electrons to the silk"],
       ["gained", "gain", "gained electrons", "gain electrons", "gained protons", "lost protons", "gain protons", "neither", "both", "gains", "it gained electrons",
        "lost positive charge"],
       ["Lost", "lose", "lost electrons", "it lost electrons", "lost them", "it loses electrons", "lsot", "lost some electrons to the silk", "losing electrons",
        "it lost them to the silk", "lost some", "lost negative charge", "It lost some of its electrons to the silk.", "lost, not gained",
        "it lost electrons, so it is positive"],
       ["gained", "gained electrons", "gained protons", "lost protons", "neither", "both", "it gained electrons", "it didn't lose them",
-       "it lost protons to the silk", "lost positive charge", "it gained some"],
+       "it lost protons to the silk", "lost positive charge", "it gained some",
+       "lost neutrons", "lost positive electrons", "the silk lost electrons", "the cloth lost electrons", "did not lose electrons", "gained not lost"],
       "Electrons are negative. A positively charged object has lost electrons, so it has more protons than electrons.",
       ["electron", "friction"],
       rw={"gained": "Gaining negative electrons would make the rod negative. It lost electrons.", "gain": "Gaining negative electrons would make the rod negative. It lost electrons.",
@@ -351,12 +354,12 @@ typed("S70-29", "P2.24", 2, "A glass rod is rubbed with a silk cloth and becomes
           "gained electrons": "Gaining negative electrons would make the rod negative. It lost electrons.",
           "gain electrons": "Gaining negative electrons would make the rod negative. It lost electrons.",
           "it gained electrons": "Gaining negative electrons would make the rod negative. It lost electrons.",
-          "gained protons": "Protons can't move. The rod lost electrons.", "gain protons": "Protons can't move. The rod lost electrons.",
-          "lost protons": "Protons can't move. The rod lost electrons.", "neither": "Its charge changed, so electrons moved: it lost them.",
+          "gained protons": "The protons stay bound in their nuclei. The rod lost electrons.", "gain protons": "The protons stay bound in their nuclei. The rod lost electrons.",
+          "lost protons": "The protons stay bound in their nuclei. The rod lost electrons.", "neither": "Its charge changed, so electrons moved: it lost them.",
           "both": "Only electrons move, and the rod lost them.",
-          "lost positive charge": "Positive charge never moves. The rod lost electrons, which are negative."},
+          "lost positive charge": "The protons stay bound in their nuclei. The rod lost electrons, which are negative."},
       accept_if=[["lost"], ["lose"], ["loses"], ["loss"], ["losing"]],
-      reject_words=["gain", "gained", "gains", "gaining", "proton", "protons", "not", "didnt", "neither", "both"],
+      reject_words=["gain", "gained", "gains", "gaining", "proton", "protons", "not", "didnt", "neither", "both", "neutron", "neutrons", "positive", "silk", "cloth"],
       not_with=["S70-20", "S70-22", "S70-23", "S70-24", "S70-27"])
 
 typed("S70-30", "P2.24", 1, "After it has been rubbed, a balloon has more electrons than protons. What type of charge does it have?", "One word",
@@ -381,11 +384,11 @@ spot("S70-61", "P2.24", 1, "A student explains what happens when a balloon is ru
      ["Rubbing moves electrons from the hair onto the balloon.", "So the balloon has more electrons than protons.",
       "So the balloon is negatively charged.", "The hair is left negatively charged."], 3,
      [o("The hair is left positively charged, as it lost electrons.", True),
-      o("The hair is left positively charged, as it lost protons.", why="Protons can't move: they are held in the nuclei. And losing protons would leave the hair negative, not positive."),
+      o("The hair is left positively charged, as it lost protons.", why="The protons stay bound in the nuclei. And losing protons would leave the hair negative, not positive."),
       o("The hair is left negatively charged, as it lost electrons.", why="Electrons are negative, so losing them leaves the hair with more protons than electrons: positive."),
-      o("The hair is left negatively charged, as it lost protons.", why="Protons can't move: they are held in the nuclei. The hair lost electrons, so it is positive.")],
+      o("The hair is left negatively charged, as it lost protons.", why="The protons stay bound in the nuclei. The hair lost electrons, so it is positive.")],
      "The balloon gained electrons from the hair. The hair lost electrons, so it has more protons than electrons and is left positive.",
-     ["electron", "friction"], practice=True, not_with=["S70-27", "S70-64"])
+     ["electron", "friction"], practice=True, not_with=["S70-27", "S70-64", "S70-20", "S70-22", "S70-23", "S70-24", "S70-30"])
 
 spot("S70-62", "P2.23", 2, "A student plans how to show that a rubbed rod is charged.",
      ["Rub an acetate rod with a dry cloth.", "Hold the rod just above some small pieces of paper.",
@@ -395,9 +398,9 @@ spot("S70-62", "P2.23", 2, "A student plans how to show that a rubbed rod is cha
       o("The paper will be pushed away only by a positive rod.", why="The paper is uncharged, so even a positive rod pulls it up rather than pushing it away."),
       o("The paper will be pushed away only by a negative rod.", why="The paper is uncharged, so even a negative rod pulls it up rather than pushing it away.")],
      "A charged rod attracts small pieces of uncharged paper, whatever the sign of its charge, so the paper jumps up to it.",
-     ["attract", "friction"], practice=True)
+     ["attract", "friction"], practice=True, not_with=["S70-08"])
 
-spot("S70-63", "P2.23", 2, "A student measures how far a charged rod pushes a hanging ball four times: 3.4 cm, 3.6 cm, 6.1 cm and 3.5 cm. She works out the mean.",
+spot("S70-63", "P2.23", 2, "A student measures how far a charged rod pushes a hanging ball four times: 3.4 cm, 3.6 cm, 6.1 cm and 3.5 cm. A repeat test shows that 6.1 cm was anomalous. She works out the mean of the valid readings.",
      ["Readings: 3.4 cm, 3.6 cm, 6.1 cm, 3.5 cm", "Mean = (3.4 + 3.6 + 6.1 + 3.5) ÷ 4", "= 16.6 ÷ 4", "= 4.15 cm"], 1,
      [o("Mean = (3.4 + 3.6 + 3.5) ÷ 3", True),
       o("Mean = (3.4 + 3.6 + 3.5) ÷ 4", why="She left out the anomaly, so only three readings remain: divide by 3."),
@@ -411,10 +414,10 @@ spot("S70-64", "P2.24", 2, "A student explains why a glass rod becomes positivel
       "So the silk is now negatively charged.", "So the rod gains positive charge from the silk."], 3,
      [o("So the rod is left with more protons than electrons.", True),
       o("So the rod is left with none of its electrons.", why="The rod lost some of its electrons, not all of them. It now has more protons than electrons."),
-      o("So the rod gains protons from the silk cloth.", why="Protons can't move. The rod is positive because it lost electrons."),
-      o("So the rod gains electrons from the silk cloth.", why="Line 2 says the rod lost electrons to the silk. Gaining electrons would make it negative.")],
-     "The rod lost electrons, so it has more protons than electrons and is positive. Positive charge never moves.",
-     ["electron", "proton"], practice=True, not_with=["S70-27", "S70-61"])
+      o("So the rod gains protons from the silk cloth.", why="The protons stay bound in their nuclei. The rod is positive because it lost electrons."),
+      o("So the rod gains electrons from the silk cloth.", why="The earlier line says the rod lost electrons to the silk. Gaining electrons would make it negative.")],
+     "The rod lost electrons, so it has more protons than electrons and is positive. The protons stay bound in their nuclei.",
+     ["electron", "proton"], practice=True, not_with=["S70-27", "S70-61", "S70-20", "S70-22", "S70-23", "S70-29"])
 
 
 # =====================================================================
@@ -429,17 +432,19 @@ cols("S71-01", "P2.25", 1, "Two small charged balls hang near each other on thre
                          o("No force", why="Both balls are charged, so there is a force: like charges repel.")]),
       ("One positive, one negative", [o("They attract", True), o("They repel", why="Unlike (opposite) charges attract each other."),
                                       o("No force", why="Both balls are charged, so there is a force: unlike charges attract.")])],
-     "Like charges repel; unlike charges attract. It is the type of charge that matters, not whether it is positive or negative.",
-     ["like charges", "unlike charges", "repel", "attract"], not_with=["S71-02", "S71-03"])
+     "What matters is whether the two charges have the same sign or opposite signs. Like charges repel and unlike charges attract.",
+     ["like charges", "unlike charges", "repel", "attract"], not_with=["S71-02", "S71-03", "S71-04", "S71-12", "S71-14"])
 
 typed("S71-02", "P2.25", 1, "Two balloons both carry negative charge. They hang near each other on threads. What do they do to each other?", "One or two words",
       ["repel", "they repel", "repel each other", "they repel each other", "repels", "repulsion", "push apart", "they push apart", "push each other away",
        "they push each other away", "push away", "move apart", "they move apart", "move away from each other", "they move away from each other",
-       "repulse", "repulse each other", "spread apart", "swing apart", "they swing apart", "push each other apart", "repelling", "they are repelled"],
-      ["attract", "attract each other", "they attract", "pull together", "stick together", "nothing", "cancel out", "neutralise", "attraction", "they attract each other"],
+       "repulse", "repulse each other", "spread apart", "swing apart", "they swing apart", "push each other apart", "repelling", "they are repelled",
+       "spread out", "swing away from each other", "push one another apart", "repel not attract", "they repel not attract"],
+      ["attract", "attract each other", "they attract", "pull together", "stick together", "nothing", "cancel out", "neutralise", "attraction", "they attract each other",
+       "never repel", "opposite charges repel"],
       ["Repel", "they repel", "repell", "repel eachother", "they push each other away", "push apart", "they swing apart", "they move away from each other",
-       "repulsion", "they repel because like charges repel", "they repel each other"],
-      ["attract", "they attract", "pull together", "stick together", "nothing", "they attract each other", "they don't repel"],
+       "repulsion", "they repel because like charges repel", "they repel each other", "they repel, not attract", "spread out"],
+      ["attract", "they attract", "pull together", "stick together", "nothing", "they attract each other", "they don't repel", "never repel", "spread the charge", "repel because opposite charges repel"],
       "Like charges repel. Two negative balloons push each other apart, so they swing away from each other.",
       ["like charges", "repel"],
       rw={"attract": "Two negative charges are like charges, and like charges repel.", "attract each other": "Two negative charges are like charges, and like charges repel.",
@@ -449,22 +454,22 @@ typed("S71-02", "P2.25", 1, "Two balloons both carry negative charge. They hang 
           "nothing": "Both are charged, so there is a force between them: like charges repel.",
           "cancel out": "The charges don't cancel: they are the same type, so they repel.", "neutralise": "The charges don't cancel: they are the same type, so they repel."},
       accept_if=[["repel"], ["repels"], ["repelled"], ["repelling"], ["repulsion"], ["repulse"], ["push", "apart"], ["push", "away"], ["pushes", "away"],
-                 ["move", "apart"], ["move", "away"], ["swing", "apart"], ["swing", "away"], ["spread"]],
-      reject_words=["attract", "attracts", "attraction", "together", "not", "dont", "don't", "pull", "towards", "closer"],
+                 ["move", "apart"], ["move", "away"], ["swing", "apart"], ["swing", "away"]],
+      reject_words=["attract", "attracts", "attraction", "together", "not", "dont", "don't", "pull", "towards", "closer", "never", "opposite"],
       not_with=["S71-01", "S71-04", "S71-12", "S71-14", "S71-09"])
 
 typed("S71-03", "P2.25", 1, "A positively charged rod is held near a negatively charged ball hanging on a thread. Is the force between them an attraction or a repulsion?", "One word",
       ["attraction", "attract", "attractive", "attractive force", "an attractive force", "they attract", "attract each other", "they attract each other",
        "force of attraction", "a force of attraction", "electrostatic attraction", "pull", "a pull", "pulling force", "pull together", "attracting",
        "attracts", "a pulling force", "attractive electrostatic force", "attraction not repulsion", "an attraction not a repulsion", "not repulsion",
-       "not a repulsion", "attraction not a repulsion", "it is an attraction not a repulsion", "not repel", "they dont repel"],
+       "not a repulsion", "attraction not a repulsion", "it is an attraction not a repulsion", "not repel", "they dont repel", "they are attracted"],
       ["repulsion", "repel", "repulsive", "push", "magnetic", "magnetism", "no force", "gravity", "friction", "repulsive force", "magnetic force", "they repel",
-       "electrostatic", "electrostatic force", "electric force", "neither", "both"],
+       "electrostatic", "electrostatic force", "electric force", "neither", "both", "never attract", "gravitational attraction", "like charges attract"],
       ["Attraction", "attract", "atraction", "attractive force", "they attract each other", "a pull", "force of attraction", "electrostatic attraction",
        "an attractive electrostatic force", "they pull towards each other", "an attraction", "attraction, as unlike charges attract",
        "attraction not repulsion", "attraction, not repulsion", "an attraction, not a repulsion", "not repulsion", "not a repulsion"],
       ["repulsion", "repel", "push", "magnetic", "no force", "gravity", "repulsive force", "magnetic attraction", "they repel each other", "a repulsion",
-       "electrostatic", "neither", "repulsion not attraction", "not attraction"],
+       "electrostatic", "neither", "repulsion not attraction", "not attraction", "never attract", "gravitational attraction", "attraction because like charges attract"],
       "Unlike (opposite) charges attract. A positive rod and a negative ball pull towards each other.",
       ["unlike charges", "attract"],
       rw={"repulsion": "Positive and negative are unlike charges, and unlike charges attract.", "repel": "Positive and negative are unlike charges, and unlike charges attract.",
@@ -478,8 +483,8 @@ typed("S71-03", "P2.25", 1, "A positively charged rod is held near a negatively 
           "electrostatic force": "Yes, it is electrostatic, but which: attraction or repulsion? Unlike charges attract.",
           "electric force": "Yes, it is electric, but which: attraction or repulsion? Unlike charges attract.",
           "neither": "Both are charged, so there is a force: unlike charges attract.", "both": "Pick one: unlike charges attract."},
-      accept_if=[["attract"], ["attracts"], ["attraction"], ["attractive"], ["attracting"], ["attracted"], ["pull"], ["pulls"], ["pulling"], ["towards"]],
-      reject_words=["not", "repel", "repels", "repulsion", "repulsive", "push", "away", "magnetic", "magnetism", "apart"],
+      accept_if=[["attract"], ["attracts"], ["attraction"], ["attractive"], ["attracting"], ["attracted"], ["pull"], ["pulls"], ["pulling"]],
+      reject_words=["not", "repel", "repels", "repulsion", "repulsive", "push", "away", "magnetic", "magnetism", "apart", "never", "gravitational", "like"],
       not_with=["S71-01", "S71-04", "S71-12", "S71-18", "S71-14"])
 
 mcq("S71-04", "P2.25", 1, "Two balloons, X and Y, hang side by side on threads. {desc} What happens?",
@@ -487,7 +492,7 @@ mcq("S71-04", "P2.25", 1, "Two balloons, X and Y, hang side by side on threads. 
      o("They both hang straight down.", why="Both balloons are charged, so there is a force between them."),
      o("Only balloon X moves; Y stays still.", why="Each balloon pushes or pulls on the other, so both move.")],
     "Like charges repel; unlike charges attract. The force acts on both objects, so both balloons move.",
-    ["like charges", "unlike charges"], not_with=["S71-02", "S71-03"],
+    ["like charges", "unlike charges"], not_with=["S71-02", "S71-03", "S71-01", "S71-12", "S71-14"],
     variants=[{"desc": "Both are negatively charged.", "right": "They swing apart.", "wrong": "They swing towards each other.", "ww": "Both are negative: like charges repel, so they push apart."},
               {"desc": "Both are positively charged.", "right": "They swing apart.", "wrong": "They swing towards each other.", "ww": "Both are positive: like charges repel, so they push apart."},
               {"desc": "X is negatively charged and Y is positively charged.", "right": "They swing towards each other.", "wrong": "They swing apart.", "ww": "One is negative and one positive: unlike charges attract."},
@@ -543,7 +548,7 @@ mcq("S71-09", "P2.25", 2, "{ctx} Why do they spread apart?",
      o("They have opposite charges, so they repel each other.", why="Opposite charges attract, they don't repel. They all got the same charge from the same source."),
      o("They have opposite charges, so they attract each other.", why="They all got the same charge, and attraction would pull them together, not spread them apart.")],
     "Each one gets the same type of charge, and like charges repel, so they push each other apart. Say both parts: the same charge, and so they repel.",
-    ["like charges", "repel"], not_with=["S71-02"],
+    ["like charges", "repel"], not_with=["S71-02", "S71-64"],
     variants=[{"ctx": "A girl touches the charged dome of a Van de Graaff generator. Her hairs stand up and spread apart.", "E": "Each hair"},
               {"ctx": "Several thin plastic strips are rubbed with the same cloth and held together at the top. The strips spread apart.", "E": "Each strip"}])
 
@@ -559,30 +564,30 @@ mcq("S71-10", "P2.25", 2, "Extra electrons are put onto {obj}. They spread out o
 multi("S71-12", "P2.25", 2, "Which of these statements about charged objects are true? Choose all that apply.",
       [o("{t1}", True), o("{t2}", True), o("{t3}", True), o("{f1}", why="{y1}"), o("{f2}", why="{y2}"), o("{f3}", why="{y3}")],
       "Like charges repel and unlike charges attract. The force acts without touching, and a charged object also attracts small uncharged objects.",
-      ["like charges", "unlike charges"], not_with=["S71-02", "S71-03", "S71-06", "S71-07", "S71-11", "S71-24"],
+      ["like charges", "unlike charges"], not_with=["S71-02", "S71-03", "S71-06", "S71-07", "S71-11", "S71-24", "S71-01", "S71-04", "S71-14"],
       variants=[{"t1": "Two negatively charged objects repel each other.", "t2": "A positive and a negative charge attract each other.",
                  "t3": "A charged rod attracts small bits of uncharged paper.",
                  "f1": "Two positively charged objects attract each other.", "y1": "Two positive charges are like charges, so they repel.",
                  "f2": "Charges must touch to exert a force on each other.", "y2": "Charged objects exert forces on each other without touching.",
-                 "f3": "Rubbing an object creates new charge on it.", "y3": "Rubbing doesn't create charge: it moves electrons from one object to the other."},
+                 "f3": "Rubbing creates new electrons that were not there before.", "y3": "Rubbing moves existing electrons from one object to the other. No charge is created."},
                 {"t1": "Two positive charges repel each other.", "t2": "Charged objects can push or pull without touching.",
                  "t3": "A charged balloon can stick to an uncharged wall.",
                  "f1": "Two negative charges attract each other.", "y1": "Two negative charges are like charges, so they repel.",
                  "f2": "Positive and negative charges repel each other.", "y2": "Positive and negative are unlike charges, so they attract.",
                  "f3": "Only metal objects can be charged by rubbing.", "y3": "Insulators such as plastic are charged by rubbing. A metal held in the hand loses its charge through the person."}])
 
-typed("S71-13", "P2.25", 1, "Charged objects attract or repel each other. What name is given to the force between charges?", "One or two words",
+typed("S71-13", "P2.25", 1, "Charged objects attract or repel each other. What is the name for the electric force between charges at rest?", "One or two words",
       ["electrostatic", "electrostatic force", "electrostatic forces", "an electrostatic force", "electric force", "electrical force", "electrostatic attraction",
-       "electrostatic repulsion", "static force", "electric", "electrical",
-       "static electric force", "electrostatics", "electric field force", "electrostatic attraction or repulsion", "coulomb force",
+       "electrostatic repulsion", "electric", "electrical",
+       "static electric force", "electric field force", "electrostatic attraction or repulsion", "coulomb force",
        "non contact electrostatic force"],
       ["magnetic", "magnetic force", "magnetism", "gravity", "gravitational", "gravitational force", "friction", "contact force", "nuclear", "strong force",
        "tension", "upthrust", "non contact", "non contact force", "reaction force", "electromagnetic", "electromagnetic force", "electromagnetism",
-       "static", "static electricity"],
-      ["Electrostatic", "electrostatic force", "electrostatik", "electro static", "electric force", "static force", "electrostatic forces", "electrical force",
+       "static", "static electricity", "static force"],
+      ["Electrostatic", "electrostatic force", "electrostatik", "electro static", "electric force", "electrostatic forces", "electrical force",
        "a non-contact electrostatic force"],
       ["magnetic", "gravity", "friction", "contact force", "magnetic force", "tension", "non-contact", "electromagnetic", "electromagnetic force",
-       "static", "static electricity"],
+       "static", "static electricity", "static force", "electric current", "electric field", "static friction"],
       "The force between charged objects is the electrostatic force. It is a non-contact force: like charges repel and unlike charges attract.",
       ["electrostatic force"],
       rw={"magnetic": "Magnetic forces act between magnets and magnetic materials. Between charges it is the electrostatic force.",
@@ -603,16 +608,16 @@ typed("S71-13", "P2.25", 1, "Charged objects attract or repel each other. What n
           "reaction force": "Between charged objects the force is the electrostatic force.",
           "static": "That's the charge. Name the force: the electrostatic force.",
           "static electricity": "That's the charge. Name the force: the electrostatic force."},
-      accept_if=[["electrostatic"], ["electric"], ["electrical"], ["static"]], reject_words=["magnetic", "magnetism", "electromagnetic", "gravity", "gravitational", "not"])
+      accept_if=[["electrostatic"], ["electric"], ["electrical"]], reject_words=["magnetic", "magnetism", "electromagnetic", "gravity", "gravitational", "not", "current", "field", "friction"])
 
 spot("S71-14", "P2.25", 2, "Two polythene rods are rubbed with the same woollen cloth. One rod hangs from a thread, and the other is brought near it. A student explains what happens.",
-     ["Both rods gain electrons from the cloth.", "So both rods are negatively charged.", "Like poles repel each other.", "So the hanging rod swings away."], 2,
+     ["Both rods gain electrons from the cloth.", "So both rods are negatively charged.", "The rods have like magnetic poles, so they repel each other.", "So the hanging rod swings away."], 2,
      [o("Like charges repel each other.", True),
       o("Like charges attract each other.", why="Like charges repel, which is why the hanging rod swings away."),
       o("Unlike poles repel each other.", why="Charges aren't poles: poles belong to magnets. And unlike poles attract. Like charges repel."),
       o("Unlike charges repel each other.", why="Unlike charges attract. Both rods are negative, so they have like charges, which repel.")],
      "Talk about charges, not poles: poles are for magnets. Both rods are negative, and like charges repel, so the hanging rod swings away.",
-     ["like charges", "repel"], not_with=["S71-02", "S71-03"])
+     ["like charges", "repel"], not_with=["S71-02", "S71-03", "S71-01", "S71-04", "S71-12"])
 
 mcq("S71-15", "P2.25", 1, "Which pair of particles {verb} each other?",
     [o("{k}", True), o("{w1}", why="{y1}"), o("{w2}", why="{y2}"), o("{w3}", why="{y3}")],
@@ -628,7 +633,7 @@ mcq("S71-15", "P2.25", 1, "Which pair of particles {verb} each other?",
                "w2": "Two electrons", "y2": "Two electrons have like charges, so they repel.",
                "w3": "A proton and a neutron", "y3": "A neutron has no charge, so there is no electrostatic force on it."}])
 
-mcq("S71-18", "P2.25", 2, "A {s} charged dust particle is between two metal plates. The left plate is positive and the right plate is negative. Which way does the particle move?",
+mcq("S71-18", "P2.25", 2, "A {s} charged dust particle is between two metal plates. The left plate is positive and the right plate is negative. In which direction is the electrostatic force on the particle?",
     [o("{k}", True), o("{w1}", why="{y1}"),
      o("Towards the positive plate, because like charges attract.", why="Like charges repel; they never attract."),
      o("Towards the negative plate, because like charges attract.", why="Like charges repel; they never attract.")],
@@ -656,59 +661,59 @@ twotier("S71-11", "P2.26", 2, "A {s} charged rod is held near a thin, steady str
 
 mcq("S71-20", "P2.26", 2, "{ctx} and feels a small electric shock. What causes the shock?",
     [o("Electrons flow suddenly between the person and the metal.", True),
-     o("Protons flow suddenly between the person and the metal.", why="Protons can't move: they are held in the nuclei. The shock is electrons flowing."),
+     o("Protons flow suddenly between the person and the metal.", why="The protons stay bound in the nuclei. The shock is electrons flowing."),
      o("Electrons are made by friction and stored in the metal.", why="Friction doesn't make electrons; it moves them. The person became charged, and electrons flow when they touch the metal."),
      o("Protons are made by friction and stored in the metal.", why="Friction doesn't make charge, and protons can't move. The shock is electrons flowing between the person and the metal.")],
     "Friction moved electrons onto or off the person, so they became charged. Touching the metal lets electrons flow suddenly between them, which is the shock.",
-    ["electron", "friction"], not_with=["S71-30"],
+    ["electron", "friction"], not_with=["S71-30", "S71-63"],
     variants=[{"ctx": "A person walks across a nylon carpet in rubber-soled shoes, then touches a metal door handle"},
               {"ctx": "A passenger slides across a car seat as she gets out, then touches the metal car door"},
               {"ctx": "A child bounces on a trampoline for a while, then touches its metal frame"}])
 
 mcq("S71-21", "P2.26", 2, "A {s} charged metal sphere stands on an insulating base. It is touched with a wire connected to earth, and it becomes uncharged. What happened?",
     [o("{k}", True), o("{w1}", why="{y1}"),
-     o("Protons flowed from the sphere to earth.", why="Protons can't move: they are held in the nuclei. Only electrons flow."),
-     o("Protons flowed from earth to the sphere.", why="Protons can't move: they are held in the nuclei. Only electrons flow.")],
+     o("Protons flowed from the sphere to earth.", why="The protons stay bound in the nuclei. Only electrons flow."),
+     o("Protons flowed from earth to the sphere.", why="The protons stay bound in the nuclei. Only electrons flow.")],
     "Only electrons flow. A negative object is earthed by electrons flowing off it to earth; a positive object by electrons flowing onto it from earth. Then it is neutral.",
-    ["electron", "earth"], not_with=["S71-22"],
+    ["electron", "earth"], not_with=["S71-22", "S71-62"],
     variants=[{"s": "negatively", "k": "Electrons flowed from the sphere to earth.", "w1": "Electrons flowed from earth to the sphere.",
                "y1": "That would add even more negative charge. A negative sphere loses its extra electrons to earth."},
               {"s": "positively", "k": "Electrons flowed from earth to the sphere.", "w1": "Electrons flowed from the sphere to earth.",
                "y1": "Losing electrons would make it even more positive. Electrons flow onto it from earth to make it neutral."}])
 
 mcq("S71-22", "P2.26", 3, "A charged {obj} is connected to earth through a sensitive ammeter. The ammeter shows a current for a moment, then reads zero. Why does the current stop?",
-    [o("The {obj} is now uncharged, so electrons stop flowing.", True),
-     o("The {obj} is still charged, but electrons stop flowing.", why="If it were still charged, electrons would keep flowing until it was neutral."),
+    [o("There is no longer a potential difference to drive electrons.", True),
+     o("The {obj} is still charged, but electrons can't reach it.", why="If it were still charged, electrons would keep flowing until it was neutral."),
      o("The ammeter has used up the electrons that flowed.", why="An ammeter doesn't use up charge. The flow stops because the {obj} is now neutral."),
      o("The wire's resistance has stopped the electrons.", why="Resistance only limits a current. The flow stops because the {obj} is now neutral.")],
-    "Electrons flow to or from earth only while the {obj} is charged. Once it is neutral there is nothing to drive them, so the current falls to zero.",
+    "Electrons flow to or from earth only while there is a potential difference. Once it is zero, there is no net flow of charge and the ammeter reads zero.",
     ["electron", "earth", "current"], not_with=["S71-21"],
     variants=[{"obj": "metal sphere"}, {"obj": "metal dome"}])
 
 mcq("S71-23", "P2.26", 2, "{ctx} Why?",
     [o("Electrons moved between them, so they have opposite charges, which attract.", True),
      o("Electrons moved between them, so they have like charges, which attract.", why="Like charges repel. Electrons moved from one to the other, leaving them with opposite charges."),
-     o("Protons moved between them, so they have opposite charges, which attract.", why="Protons can't move: they are held in the nuclei. Only electrons moved."),
-     o("Protons moved between them, so they have like charges, which attract.", why="Protons can't move, and like charges repel. Electrons moved, leaving opposite charges.")],
+     o("Protons moved between them, so they have opposite charges, which attract.", why="The protons stay bound in the nuclei. Only electrons moved."),
+     o("Protons moved between them, so they have like charges, which attract.", why="The protons stay bound in their nuclei, and like charges repel. Electrons moved, leaving opposite charges.")],
     "Rubbing moved electrons from one to the other. One gained electrons (negative) and one lost them (positive). Opposite charges attract, so they cling together.",
     ["electron", "friction", "unlike charges"],
     variants=[{"ctx": "A wool sock and a nylon shirt rub together in a tumble dryer. Afterwards they cling together."},
-              {"ctx": "A balloon is rubbed on a woollen jumper. Afterwards the balloon clings to that jumper."}])
+              {"ctx": "A balloon is rubbed on a woollen jumper. Afterwards the balloon clings to that jumper."}], not_with=["S71-27"])
 
 mcq("S71-24", "P2.26", 3, "{ctx} Which statement explains this?",
     [o("{k}", True), o("{w1}", why="{y1}"), o("{w2}", why="{y2}"), o("{w3}", why="{y3}")],
-    "A charged object makes electrons in a nearby uncharged object move a little, so the near side gets the opposite charge. Opposite charges attract.",
+    "The charges in the uncharged object shift slightly, so the nearer side has the opposite charge, while the object stays uncharged overall. Opposite charges attract.",
     ["electron", "attract"], not_with=["S71-06", "S71-11"],
     variants=[{"ctx": "A negatively charged balloon is held against an uncharged wall, and it sticks.",
                "k": "Electrons in the wall are pushed back, leaving its surface positive.",
-               "w1": "Protons in the wall are pulled forward, making its surface positive.", "y1": "Protons can't move: they are held in the nuclei. Electrons move.",
+               "w1": "Protons in the wall are pulled forward, making its surface positive.", "y1": "The protons stay bound in the nuclei. Electrons move.",
                "w2": "Electrons jump from the balloon, making the wall's surface positive.", "y2": "Gaining electrons would make the wall negative, and like charges repel.",
-               "w3": "The wall's surface is always positive, so it attracts the balloon.", "y3": "The wall is uncharged until the balloon comes near."},
+               "w3": "The wall's surface is always positive, so it attracts the balloon.", "y3": "The wall stays uncharged overall. The balloon makes its nearby surface slightly positive."},
               {"ctx": "A positively charged rod is held just above some small pieces of uncharged paper, and they jump up to it.",
                "k": "Electrons in the paper are pulled nearer, making its top negative.",
-               "w1": "Protons in the paper are pushed away, making its top negative.", "y1": "Protons can't move: they are held in the nuclei. Electrons move.",
+               "w1": "Protons in the paper are pushed away, making its top negative.", "y1": "The protons stay bound in the nuclei. Electrons move.",
                "w2": "Electrons jump from the rod, making the paper's top negative.", "y2": "The paper jumps up before it touches the rod. Electrons in the paper move towards the rod.",
-               "w3": "The paper's top is always negative, so it is attracted to the rod.", "y3": "The paper is uncharged until the rod comes near."}])
+               "w3": "The paper's top is always negative, so it is attracted to the rod.", "y3": "The paper stays uncharged overall. The rod makes its top surface slightly negative."}])
 
 multi("S71-26", "P2.26", 2, "Which of these happen because electrons move from one object to another? Choose all that apply.",
       [o("{t1}", True), o("{t2}", True), o("{t3}", True), o("{f1}", why="{y1}"), o("{f2}", why="{y2}"), o("{f3}", why="{y3}")],
@@ -717,25 +722,25 @@ multi("S71-26", "P2.26", 2, "Which of these happen because electrons move from o
       variants=[{"t1": "A plastic ruler becomes charged when rubbed on a jumper.", "t2": "Someone gets a shock touching a door handle after walking on a carpet.",
                  "t3": "A charged metal sphere loses its charge when touched by an earthed wire.",
                  "f1": "Two negatively charged balloons push each other apart.", "y1": "That is the force between like charges. It acts across the gap: no electrons move from one balloon to the other.",
-                 "f2": "A charged balloon stays charged for hours in dry air.", "y2": "Staying charged means no electrons are moving onto or off the balloon.",
+                 "f2": "A charged balloon stays charged for hours in dry air.", "y2": "Dry air is a good insulator, so the balloon loses its charge very slowly. This isn't charge moving from one object to another.",
                  "f3": "A charged ink drop curves as it passes between charged plates.", "y3": "The plates attract or repel the drop across the gap. No electrons move between the drop and the plates."},
                 {"t1": "Clothes become charged as they rub together in a tumble dryer.", "t2": "A spark jumps from a charged dome to an earthed sphere.",
                  "t3": "A plastic comb becomes charged when it is pulled through dry hair.",
                  "f1": "A positively charged rod repels a positively charged ball.", "y1": "That is the force between like charges. It acts across the gap: no electrons move between the rod and the ball.",
-                 "f2": "A rubbed polythene rod keeps its charge on a dry day.", "y2": "Keeping its charge means no electrons are moving onto or off the rod.",
+                 "f2": "A rubbed polythene rod keeps its charge on a dry day.", "y2": "Very little charge leaks away in dry air, so the rod keeps its charge. This isn't charge moving from one object to another.",
                  "f3": "A charged dust particle moves towards a charged plate.", "y3": "The plate pulls the particle across the gap. No electrons move between them while it moves."}])
 
-spot("S71-27", "P2.26", 2, "A cotton sock and a polyester shirt cling together after a tumble dryer. A student explains why.",
+spot("S71-27", "P2.26", 2, "A cotton sock and a polyester shirt rub together in a tumble dryer. Electrons are transferred from the sock to the shirt. A student explains why they cling together.",
      ["The sock and the shirt rub together as the dryer turns.", "Electrons move from the sock to the shirt.",
       "So the shirt becomes positively charged.", "Opposite charges attract, so the sock and shirt cling together."], 2,
      [o("So the shirt gains electrons and becomes negative.", True),
-      o("So the shirt loses electrons and becomes positive.", why="Line 2 says electrons moved onto the shirt, so it gained them and is negative."),
-      o("So the shirt gains protons and becomes positive.", why="Protons can't move: they are held in the nuclei. The shirt gained electrons, so it is negative."),
-      o("So the shirt loses protons and becomes negative.", why="Protons can't move: they are held in the nuclei. The shirt is negative because it gained electrons from the sock.")],
+      o("So the shirt loses electrons and becomes positive.", why="Electrons moved onto the shirt, so it gained electrons and became negative."),
+      o("So the shirt gains protons and becomes positive.", why="The protons stay bound in the nuclei. The shirt gained electrons, so it is negative."),
+      o("So the shirt loses protons and becomes negative.", why="The protons stay bound in the nuclei. The shirt is negative because it gained electrons from the sock.")],
      "The shirt gained electrons, which are negative, so it becomes negative. The sock is left positive. Opposite charges attract.",
-     ["electron", "unlike charges"])
+     ["electron", "unlike charges"], not_with=["S71-23"])
 
-mcq("S71-28", "P2.26", 2, "A {s} charged rod touches the metal cap of an electroscope. The thin metal leaf rises away from the metal stem it hangs on. Why?",
+mcq("S71-28", "P2.26", 2, "A {s} charged rod touches the metal cap of an initially uncharged electroscope. The thin metal leaf rises away from the metal stem it hangs on. Why?",
     [o("{k}", True), o("{w1}", why="{y1}"),
      o("Protons moved onto the leaf and stem, so both are positive and repel.", why="Protons can't move, even in metals. Only electrons move."),
      o("Protons moved off the leaf and stem, so both are negative and repel.", why="Protons can't move, even in metals. Only electrons move.")],
@@ -760,11 +765,11 @@ mcq("S71-29", "P2.26", 3, "A small uncharged metal-coated ball hangs on a thread
                "w3": "Electrons moved from the rod onto the ball, so they now have unlike charges.", "y3": "Unlike charges attract, so the ball would stay. It lost electrons, giving like charges."}])
 
 mcq("S71-30", "P2.26", 2, "{ctx} What is the {what}?",
-    [o("A sudden flow of electrons through the air", True),
-     o("Protons jumping suddenly across the gap", why="Protons can't move: they are held in the nuclei. A spark is electrons flowing."),
+    [o("A sudden electrical discharge through the air", True),
+     o("Protons jumping suddenly across the gap", why="The protons stay bound in the nuclei. A spark is electrons flowing."),
      o("New charge made by the air rubbing past it", why="Rubbing never makes new charge, it only moves electrons. The spark is electrons flowing suddenly through the air."),
-     o("A burst of heat from friction in the air", why="Friction charged the objects earlier, but it doesn't make the spark. The spark is electrons flowing through the air.")],
-    "When enough charge builds up, electrons flow suddenly through the air between the charged object and the other object. That flow is the spark.",
+     o("A burst of heat from friction in the air", why="The flash is caused by charge flowing suddenly through the air, not by friction.")],
+    "A big enough voltage makes the air conduct. Charge flows suddenly through the air, producing a flash of light.",
     ["electron", "spark"], not_with=["S71-20", "S71-26"],
     variants=[{"ctx": "A spark jumps between the charged dome of a Van de Graaff generator and a nearby metal sphere connected to earth.", "what": "spark"},
               {"ctx": "In a thunderstorm, lightning strikes between a charged cloud and the ground.", "what": "lightning"}])
@@ -775,7 +780,7 @@ spot("S71-61", "P2.25", 1, "Two balloons are rubbed on the same woollen jumper a
       "So both balloons become negatively charged.", "Like charges repel, so the balloons push apart."], 1,
      [o("Both balloons gain electrons from the jumper.", True),
       o("Both balloons lose electrons to the jumper.", why="Losing electrons would leave the balloons positive, but they are negative. They gained electrons."),
-      o("Both balloons lose protons to the jumper.", why="Protons can't move: they are held in the nuclei. Only electrons move."),
+      o("Both balloons lose protons to the jumper.", why="The protons stay bound in the nuclei. Only electrons move."),
       o("Both balloons gain new electrons made by rubbing.", why="Rubbing doesn't make electrons. It moves electrons that are already there, from the jumper to the balloons.")],
      "Only electrons move when things are rubbed. Each balloon gains electrons from the jumper, so both are negative. Like charges repel, so they push apart.",
      ["electron", "like charges"], practice=True, not_with=["S71-01", "S71-02", "S71-04", "S71-14"])
@@ -785,10 +790,10 @@ spot("S71-62", "P2.26", 2, "A negatively charged metal sphere is touched with a 
       "Protons flow up the wire from earth onto the sphere.", "So the sphere becomes uncharged."], 2,
      [o("Electrons flow down the wire from the sphere to earth.", True),
       o("Electrons flow up the wire from earth onto the sphere.", why="That would make the sphere more negative. Its extra electrons flow away to earth."),
-      o("Protons flow down the wire from the sphere to earth.", why="Protons can't move: they are held in the nuclei. Only electrons flow."),
+      o("Protons flow down the wire from the sphere to earth.", why="The protons stay bound in the nuclei. Only electrons flow."),
       o("Neutrons flow up the wire from earth onto the sphere.", why="Neutrons have no charge and stay in the nuclei, so they can't change the sphere's charge. Electrons flow.")],
      "Only electrons move. The sphere has extra electrons, and they flow down the wire to earth until it is neutral.",
-     ["electron", "earth"], practice=True)
+     ["electron", "earth"], practice=True, not_with=["S71-21"])
 
 spot("S71-63", "P2.26", 2, "A driver gets a small shock when she touches the car door after sliding across the seat. A student explains why.",
      ["The driver slides across the car seat.", "Friction moves protons between the driver and the seat.",
@@ -798,17 +803,17 @@ spot("S71-63", "P2.26", 2, "A driver gets a small shock when she touches the car
       o("Friction makes new electrons on the driver and the seat.", why="Friction doesn't make charge. It moves electrons that are already there between the driver and the seat."),
       o("Friction makes new positive charge on the driver and the seat.", why="Friction doesn't make charge, and positive charge never moves. Electrons move between the driver and the seat.")],
      "Rubbing moves electrons, never protons. The driver becomes charged, and electrons flow between her and the car door when she touches it.",
-     ["electron", "friction"], practice=True)
+     ["electron", "friction"], practice=True, not_with=["S71-20"])
 
 spot("S71-64", "P2.26", 2, "A girl touches the positively charged dome of a Van de Graaff generator, and her hair stands on end. A student explains why.",
-     ["Positive charge flows from the dome onto her hair.", "Each hair is left with the same type of charge.",
+     ["Protons flow from the dome onto her hair.", "Each hair is left with the same type of charge.",
       "Like charges repel.", "So the hairs push away from each other."], 0,
      [o("Electrons flow from her hair onto the dome.", True),
       o("Electrons flow from the dome onto her hair.", why="That would make her hair negative. A positive dome takes electrons from her, so her hair becomes positive."),
-      o("Protons flow from the dome onto her hair.", why="Protons can't move: they are held in the nuclei. Only electrons flow."),
-      o("Protons flow from her hair onto the dome.", why="Protons can't move: they are held in the nuclei. Only electrons flow.")],
-     "Positive charge never moves. The positive dome pulls electrons from the girl, so each hair is left positive. Like charges repel, so the hairs spread out.",
-     ["electron", "like charges"], practice=True)
+      o("Neutrons flow from the dome onto her hair.", why="Neutrons are uncharged and stay in the nuclei. Electrons flow from her hair to the dome."),
+      o("Protons flow from her hair onto the dome.", why="The protons stay bound in the nuclei. Only electrons flow.")],
+     "Electrons move from the girl to the positive dome. Each hair is left positively charged, so the hairs repel each other.",
+     ["electron", "like charges"], practice=True, not_with=["S71-09"])
 
 
 # =====================================================================
@@ -819,7 +824,7 @@ spot("S71-64", "P2.26", 2, "A girl touches the positively charged dome of a Van 
 mcq("S72-01", "P2.27", 2, "What is the main danger from static charge when {ctx}?",
     [o("Charge builds up and a spark could ignite the fuel vapour.", True),
      o("Charge builds up and could give a worker an electric shock.", why="A small shock is possible, but the far bigger danger is a spark igniting the fuel vapour, causing a fire or explosion."),
-     o("Charge builds up and could damage the electronic equipment.", why="The charge builds up on the outside of the vehicle and the hose, away from the electronics. The danger is a spark igniting the fuel vapour."),
+     o("Charge builds up and could damage the electronic equipment.", why="Static discharge can damage electronic equipment, but the main danger during refuelling is a spark igniting the fuel vapour."),
      o("Charge builds up and heats the hose enough to start a fire.", why="Built-up charge doesn't heat the hose enough to start a fire. The danger is a spark from the charge igniting the fuel vapour.")],
     "Fuel rubbing on the hose moves electrons, so charge builds up. If it builds up enough, a spark could jump and ignite the fuel vapour, causing an explosion or fire.",
     ["spark", "friction"], not_with=["S72-10", "S72-11", "S72-61"],
@@ -827,7 +832,7 @@ mcq("S72-01", "P2.27", 2, "What is the main danger from static charge when {ctx}
 
 mcq("S72-02", "P2.27", 2, "{ctx} How does it become charged?",
     [o("Friction moves electrons between {a} and {b}.", True),
-     o("Friction moves protons between {a} and {b}.", why="Protons can't move: they are held in the nuclei. Friction moves electrons."),
+     o("Friction moves protons between {a} and {b}.", why="The protons stay bound in the nuclei. Friction moves electrons."),
      o("Friction creates new electrons in {a}.", why="Friction doesn't create charge. It moves electrons from one material to the other."),
      o("Friction creates new protons in {a}.", why="Friction doesn't create charge, and protons can't move. Electrons are moved.")],
     "Whenever two materials rub, electrons can move from one to the other. That is how {a} becomes charged.",
@@ -839,14 +844,19 @@ mcq("S72-02", "P2.27", 2, "{ctx} How does it become charged?",
 
 typed("S72-03", "P2.27", 1, "Before a tanker lorry unloads fuel, it is connected to the ground by a metal wire, so that charge flows away instead of building up. What is this called?", "One word",
       ["earthing", "earthed", "earth", "earthing it", "earth it", "earthing the lorry", "earthing the tanker", "grounding", "grounded", "ground it",
-       "earth wire", "an earth wire", "earth connection", "earthing wire", "earth lead", "connecting to earth", "earth strap", "earthing strap", "bonding",
+       "earth connection", "connecting to earth",
        "being earthed", "it is earthed", "making it earthed"],
-      ["insulating", "insulation", "fuse", "discharging", "neutralising", "insulated", "circuit breaker", "conducting", "static"],
-      ["Earthing", "earthing", "erthing", "earthed", "earth wire", "grounding", "earthing it", "it is earthed", "earth"],
-      ["insulating", "insulation", "fuse", "discharging", "neutralising", "conducting"],
+      ["insulating", "insulation", "fuse", "discharging", "neutralising", "insulated", "circuit breaker", "conducting", "static",
+       "bonding", "earth wire", "an earth wire", "earthing wire", "earth lead", "earth strap", "earthing strap"],
+      ["Earthing", "earthing", "erthing", "earthed", "grounding", "earthing it", "it is earthed", "earth"],
+      ["insulating", "insulation", "fuse", "discharging", "neutralising", "conducting", "bonding", "earth wire", "earthing strap"],
       "Connecting an object to the ground with a conductor is called earthing. Charge flows to or from the earth, so it can't build up and make a spark.",
       ["earthing", "spark"],
       rw={"insulating": "Insulating would stop the charge flowing away. Connecting to the ground is earthing.",
+          "bonding": "Bonding joins conductors to each other. Connecting to the ground is called earthing.",
+          "earth wire": "That is the equipment. Name the process: earthing.", "an earth wire": "That is the equipment. Name the process: earthing.",
+          "earthing wire": "That is the equipment. Name the process: earthing.", "earth lead": "That is the equipment. Name the process: earthing.",
+          "earth strap": "That is the equipment. Name the process: earthing.", "earthing strap": "That is the equipment. Name the process: earthing.",
           "insulation": "Insulating would stop the charge flowing away. Connecting to the ground is earthing.",
           "insulated": "Insulating would stop the charge flowing away. Connecting to the ground is earthing.",
           "fuse": "A fuse protects against too much current in a circuit. Connecting to the ground is earthing.",
@@ -855,7 +865,7 @@ typed("S72-03", "P2.27", 1, "Before a tanker lorry unloads fuel, it is connected
           "neutralising": "That's what it does. The name for connecting it to the ground is earthing.",
           "conducting": "The wire conducts, but the name for connecting the lorry to the ground is earthing.",
           "static": "Static is the charge itself. Connecting the lorry to the ground is earthing."},
-      accept_if=[["earth"], ["earthed"], ["earthing"], ["ground"], ["grounded"], ["grounding"]], reject_words=["not", "insulate", "insulating", "insulated", "insulation"],
+      accept_if=[["earth"], ["earthed"], ["earthing"], ["ground"], ["grounded"], ["grounding"]], reject_words=["not", "insulate", "insulating", "insulated", "insulation", "wire", "lead", "strap", "bonding"],
       not_with=["S72-04", "S72-05", "S72-07", "S72-09", "S72-10", "S72-43", "S72-44", "S72-61"])
 
 twotier("S72-04", "P2.27", 2, "Before refuelling starts, a metal wire is connected from the {v} to the ground.",
@@ -865,44 +875,44 @@ twotier("S72-04", "P2.27", 2, "Before refuelling starts, a metal wire is connect
          o("Stops the fuel rubbing on the hose", why="The fuel still rubs on the hose. The wire lets the charge flow away to the ground.")],
         "Why does this make refuelling safer?",
         [o("Charge flows away before a spark can ignite the fuel.", True, sup="Lets charge flow to or from the ground"),
-         o("The wire cools the fuel, so the fuel cannot catch fire.", why="The wire carries charge, not heat. With no charge building up, there is no spark.", sup="Lets charge flow to or from the ground"),
+         o("The wire cools the fuel, so the fuel cannot catch fire.", why="The wire reduces the build-up of static charge. Cooling the fuel is not its purpose.", sup="Lets charge flow to or from the ground"),
          o("The charge is kept on the outside, so no spark can reach the fuel.", why="The wire lets the charge flow away. Charge kept on the {v} could still make a spark.", sup="Stops any charge reaching the ground"),
          o("No rubbing happens, so no charge can build up at all.", why="The fuel still rubs on the hose. The wire lets the charge flow away before it can build up.", sup="Stops the fuel rubbing on the hose")],
-        "Earthing lets electrons flow to or from the ground, so charge can't build up. With no build-up, there can be no spark to ignite the fuel vapour.",
-        ["earthing", "spark"], not_with=["S72-03", "S72-07", "S72-10"],
+        "Earthing lets electrons flow to or from the ground, reducing the chance of a spark igniting fuel vapour.",
+        ["earthing", "spark"], not_with=["S72-03", "S72-07", "S72-10", "S72-05", "S72-43", "S72-44"],
         variants=[{"v": "aircraft"}, {"v": "tanker lorry"}, {"v": "fuel tanker ship"}])
 
 multi("S72-05", "P2.27", 2, "Which of these make refuelling an aircraft safer from static charge? Choose all that apply.",
       [o("Connecting the aircraft to earth with a wire", True),
-       o("Using a fuel hose that conducts electricity", True),
+       o("Using a conducting fuel hose connected to earth", True),
        o("Wearing rubber gloves to hold the nozzle", why="Insulating the worker doesn't stop charge building up on the aircraft and the fuel. The charge needs a path to earth."),
        o("Pumping the fuel through faster", why="Faster flow means more rubbing, so charge builds up more quickly."),
        o("Keeping the aircraft's tyres well insulated", why="Insulating the aircraft from the ground would stop the charge flowing away, so it would build up.")],
-      "Anything that lets charge flow away to earth (an earth wire, a conducting hose) stops it building up, so no spark can ignite the fuel.",
-      ["earthing", "conductor", "spark"], not_with=["S72-03", "S72-10", "S72-44"])
+      "A conducting connection to earth (an earth wire, an earthed conducting hose) lets charge flow to or from earth, reducing charge build-up and the risk of a spark.",
+      ["earthing", "conductor", "spark"], not_with=["S72-03", "S72-10", "S72-44", "S72-04"])
 
 spot("S72-07", "P2.27", 2, "A student explains how earthing makes it safe for a tanker lorry to unload petrol.",
      ["Petrol flows through the hose into the tank.", "Friction moves electrons between the petrol and the hose.",
-      "Charge builds up, and a spark could ignite the petrol.", "The earth wire stops electrons moving, so there is no spark."], 3,
-     [o("The earth wire lets electrons flow to or from the ground, so there is no spark.", True),
-      o("The earth wire lets protons flow to or from the ground, so there is no spark.", why="Protons can't move: they are held in the nuclei. Electrons flow through the earth wire."),
-      o("The earth wire stores the electrons safely, so there is no spark.", why="The wire doesn't store charge. It lets electrons flow to or from the ground so charge can't build up."),
-      o("The earth wire stores the protons safely, so there is no spark.", why="Protons can't move, and the wire doesn't store charge. Electrons flow through it to or from the ground.")],
-     "An earth wire is a conductor: it lets electrons flow to or from the ground, so charge can't build up enough to make a spark.",
-     ["earthing", "electron", "spark"], not_with=["S72-03", "S72-04", "S72-11"])
+      "Without earthing, charge could build up and a spark could ignite the petrol vapour.", "The earth wire stops electrons moving, which reduces the risk of a spark."], 3,
+     [o("The earth wire lets electrons flow to or from the ground, which reduces the risk of a spark.", True),
+      o("The earth wire lets protons flow to or from the ground, which reduces the risk of a spark.", why="The protons stay bound in the nuclei. Electrons flow through the earth wire."),
+      o("The earth wire stores the electrons safely, which reduces the risk of a spark.", why="The wire doesn't store charge. It lets electrons flow to or from the ground so charge can't build up."),
+      o("The earth wire stores the protons safely, which reduces the risk of a spark.", why="The protons stay bound in their nuclei, and the wire doesn't store charge. Electrons flow through it to or from the ground.")],
+     "An earth wire is a conductor: it lets electrons flow to or from the ground, so charge doesn't build up enough to make a spark.",
+     ["earthing", "electron", "spark"], not_with=["S72-03", "S72-04", "S72-11", "S72-44"])
 
-mcq("S72-08", "P2.27", 2, "In a {place}, fine {dust} is blown through metal pipes, and charge builds up as it rubs against them. Why is this dangerous?",
+mcq("S72-08", "P2.27", 2, "In a {place}, fine {dust} is blown through metal pipes, and charge builds up as it rubs against them. What is the main danger from a static discharge?",
     [o("A spark could ignite the {dust} in the air and cause an explosion.", True),
      o("The charge could heat the {dust} until it catches fire on its own.", why="The charge doesn't heat the dust. The danger is a spark igniting the fine dust in the air."),
-     o("The charge could stop the machines' electronics from working.", why="That isn't the danger here. A spark could ignite the fine dust in the air, causing an explosion."),
-     o("A spark could give out radiation that harms the workers.", why="A spark doesn't give out harmful radiation. The danger is that it ignites the fine dust in the air.")],
+     o("The charge could stop the machines' electronics from working.", why="Static discharge can damage electronics, but the main danger here is a spark igniting the dust, causing an explosion."),
+     o("A spark could remove the oxygen and stop the dust burning.", why="The spark can start combustion in the dust and air mixture. The danger is an explosion.")],
     "Fine dust in the air burns very easily. If charge builds up, a spark could ignite it and cause an explosion, so the pipes and machines are earthed.",
     ["spark", "friction"],
     variants=[{"place": "flour mill", "dust": "flour"}, {"place": "grain store", "dust": "grain dust"}, {"place": "sawmill", "dust": "sawdust"}])
 
 mcq("S72-09", "P2.27", 2, "{ctx} How does this protect it from lightning?",
     [o("Charge flows through the strip down into the ground.", True),
-     o("Charge flows through the strip slowly, so it does no harm.", why="Copper is a very good conductor, so charge flows through it easily and quickly. The strip gives it an easy path down into the ground."),
+     o("Charge flows through the strip slowly, so it does no harm.", why="Copper has a low resistance, so the lightning current can pass through the strip with less heating than through a high-resistance path."),
      o("The strip stores the charge until the storm passes.", why="The strip is a conductor connected to the ground: it carries the charge away, it doesn't store it."),
      o("The strip insulates it, so the charge can't get in.", why="Copper is a conductor, not an insulator. It gives the charge an easy path to the ground.")],
     "A thick copper strip connected to the ground gives charge an easy, low-resistance path to earth, so it doesn't pass through the building or structure.",
@@ -914,7 +924,7 @@ mcq("S72-09", "P2.27", 2, "{ctx} How does this protect it from lightning?",
 cols("S72-10", "P2.27", 2, "An aircraft is about to be refuelled. Choose one answer in each column.",
      [("Main danger from static", [o("A spark ignites the fuel vapour", True),
                                    o("The pilot gets an electric shock", why="A small shock is possible, but the far bigger danger is a spark igniting the fuel vapour, causing a fire or explosion."),
-                                   o("Friction makes the fuel boil", why="Rubbing doesn't heat the fuel that much. The danger is a spark igniting the fuel vapour.")]),
+                                   o("Static discharge damages the electronics", why="Static discharge can damage electronics, but the main danger during refuelling is a spark igniting the fuel vapour.")]),
       ("How it is made safer", [o("Connect the aircraft to earth", True),
                                 o("Use an insulating fuel hose", why="An insulating hose lets charge build up. The hose should conduct, and the aircraft should be earthed."),
                                 o("Pump the fuel in faster", why="Faster flow means more rubbing and more charge.")])],
@@ -923,8 +933,10 @@ cols("S72-10", "P2.27", 2, "An aircraft is about to be refuelled. Choose one ans
 
 typed("S72-11", "P2.27", 2, "While an aircraft is being refuelled, charge builds up and a spark jumps. What could the spark set alight?", "One or two words",
       ["fuel", "the fuel", "fuel vapour", "the fuel vapour", "fuel vapor", "vapour", "fuel fumes", "fumes", "petrol", "petrol vapour", "kerosene", "paraffin",
-       "jet fuel", "aviation fuel", "the fuel vapour in the air", "fuel and air", "the fuel fumes", "vapour from the fuel", "fuel gas"],
-      ["the pilot", "pilot", "electronics", "the hose", "hose", "air", "the air", "oxygen", "the wire", "the engine", "the tyres", "nothing"],
+       "jet fuel", "aviation fuel", "the fuel vapour in the air", "fuel and air", "the fuel fumes", "vapour from the fuel", "fuel gas",
+       "fuel vapours", "aviation fuel vapour", "jet fuel vapour", "kerosene vapour", "fuel vapour and air mixture"],
+      ["the pilot", "pilot", "electronics", "the hose", "hose", "air", "the air", "oxygen", "the wire", "the engine", "the tyres", "nothing",
+       "water vapour", "fuel hose", "fuel tank"],
       ["Fuel", "fuel vapour", "the fuel", "fule", "fuel vapor", "fumes", "the fuel fumes", "jet fuel", "the fuel vapour in the air", "kerosine"],
       ["the pilot", "electronics", "the hose", "air", "oxygen", "the wire", "nothing"],
       "A spark could ignite the fuel vapour, causing an explosion or fire. That is why aircraft are earthed before refuelling.",
@@ -936,30 +948,29 @@ typed("S72-11", "P2.27", 2, "While an aircraft is being refuelled, charge builds
           "oxygen": "Oxygen helps things burn, but what the spark would ignite is the fuel vapour.",
           "the wire": "The danger is a spark igniting the fuel vapour.", "the engine": "The danger is a spark igniting the fuel vapour.",
           "the tyres": "The danger is a spark igniting the fuel vapour.", "nothing": "A spark near fuel vapour could ignite it."},
-      accept_if=[["fuel"], ["vapour"], ["vapor"], ["fumes"], ["petrol"], ["kerosene"], ["paraffin"]], reject_words=["not", "nothing", "pilot"],
       not_with=["S72-01", "S72-07", "S72-10", "S72-04", "S72-61"])
 
 mcq("S72-43", "P2.27", 2, "Why is the earth wire connected to an aircraft before any fuel starts to flow, not afterwards?",
     [o("Charge starts building up as soon as fuel flows.", True),
      o("Charge builds up only once the tanks are full.", why="Charge builds up from the moment fuel starts to rub on the hose, not just at the end. So the wire must already be connected."),
      o("Charge can flow away only while the fuel is still.", why="A metal earth wire lets charge flow away whether or not the fuel is moving. It goes on first because charge builds up as soon as fuel flows."),
-     o("The flowing fuel carries the charge away itself.", why="Fuel is a poor conductor, so it doesn't carry the charge away: fuel rubbing on the hose is what builds the charge up. Earth the aircraft first.")],
+     o("The flowing fuel stops any charge building up on the aircraft.", why="Fuel can carry static charge as it flows, but it doesn't give a reliable conducting path from the aircraft to earth.")],
     "Charge builds up as soon as fuel rubs on the hose, so the aircraft must already be earthed when the fuel starts to flow.",
-    ["earthing", "friction"], not_with=["S72-03", "S72-61"])
+    ["earthing", "friction"], not_with=["S72-03", "S72-61", "S72-04"])
 
-mcq("S72-44", "P2.27", 2, "The hoses used to {job} are made to conduct electricity. Why?",
-    [o("So any charge flows along it to earth and cannot build up.", True),
+mcq("S72-44", "P2.27", 2, "The hoses used to {job} conduct electricity and are connected to earth. Why?",
+    [o("So charge can flow along it to earth, reducing build-up.", True),
      o("So the fuel flows along the hose more quickly than usual.", why="Conducting electricity doesn't change how fast fuel flows. It lets charge flow away to earth."),
      o("So the charge warms the fuel in the hose before it goes in.", why="Conducting electricity isn't about heating. It lets charge flow away to earth."),
      o("So charge builds up on the hose instead of on the {v}.", why="Charge building up anywhere could make a spark. A conducting hose lets the charge flow away to earth.")],
-    "A conducting hose lets charge flow away to earth as fast as it is made, so it can't build up and make a spark near the fuel.",
-    ["conductor", "earthing"], not_with=["S72-03", "S72-05"],
+    "The conducting connection lets charge flow to or from earth, reducing charge build-up and the risk of a spark near the fuel.",
+    ["conductor", "earthing"], not_with=["S72-03", "S72-05", "S72-04", "S72-07"],
     variants=[{"job": "refuel aircraft", "v": "aircraft"}, {"job": "unload petrol from tanker lorries", "v": "lorry"}])
 
 # ---------- P2.28 uses of static charge ----------
 mcq("S72-20", "P2.28", 2, "In a photocopier, the drum is given a {d} charge, then light falls on parts of it. The toner powder is {t} charged. Where does the toner stick?",
     [o("To the parts still charged, because unlike charges attract.", True),
-     o("To the parts light fell on, because unlike charges attract.", why="Where light fell, the drum lost its charge, so there is nothing there to attract the toner."),
+     o("To the parts light fell on, because unlike charges attract.", why="The areas light fell on lose their charge. The oppositely charged toner is attracted much more strongly to the areas that stay charged."),
      o("To the parts still charged, because like charges attract.", why="Like charges repel, they don't attract. The toner and drum have unlike charges."),
      o("To the parts light fell on, because like charges attract.", why="Like charges repel. And where light fell, the drum lost its charge.")],
     "Light removes the charge from parts of the drum. The toner has the opposite charge to the drum, so it is attracted only to the parts that are still charged.",
@@ -992,12 +1003,12 @@ mcq("S72-24", "P2.28", 2, "In a photocopier, the paper is given a strong charge,
     "Unlike charges attract. The paper's strong charge, opposite to the toner's, pulls the toner off the drum onto the paper. Heat then fixes it in place.",
     ["unlike charges", "photocopier"])
 
-mcq("S72-26", "P2.28", 1, "How does an inkjet printer steer each drop of ink to the right place on the paper?",
+mcq("S72-26", "P2.28", 1, "How does a continuous inkjet printer use electrostatic forces to steer its ink drops?",
     [o("Each drop is given a charge and deflected by charged plates.", True),
      o("Each drop is given a charge and steered by a strong magnet.", why="Magnets don't steer charged ink drops here. Charged plates attract or repel the charged drops."),
      o("Each drop is left uncharged and deflected by charged plates.", why="An uncharged drop would not be pushed up or down by the plates in a controlled way. Each drop is given a charge."),
      o("Each drop is left uncharged and steered by a strong magnet.", why="The drops are given a charge, and charged plates steer them.")],
-    "Each ink drop is given a charge. It passes between charged plates, which attract or repel it, and changing the charge on the plates steers each drop to the right place.",
+    "The printer gives different charges to successive ink drops. The drops pass between oppositely charged plates. A drop with more charge is deflected more.",
     ["inkjet printer", "attract", "repel"], not_with=["S72-63", "S72-45"])
 
 mcq("S72-27", "P2.28", 2, "In an inkjet printer, a {s} charged ink drop passes between two plates. The top plate is {tp} and the bottom plate is {bp}. Which way is the drop deflected?",
@@ -1009,11 +1020,11 @@ mcq("S72-27", "P2.28", 2, "In an inkjet printer, a {s} charged ink drop passes b
               {"s": "positively", "tp": "positive", "bp": "negative", "k": "Downwards", "w": "Upwards", "ww": "The positive drop is repelled by the positive top plate and attracted to the negative bottom plate, so it goes down."},
               {"s": "positively", "tp": "negative", "bp": "positive", "k": "Upwards", "w": "Downwards", "ww": "The positive drop is repelled by the positive bottom plate and attracted to the negative top plate, so it goes up."}])
 
-mcq("S72-28", "P2.28", 3, "In an inkjet printer, a {s} charged ink drop moves horizontally into the gap between two charged plates. The top plate is positive and the bottom plate is negative. What path does the drop follow between the plates?",
+mcq("S72-28", "P2.28", 3, "In an inkjet printer, a {s} charged ink drop moves horizontally into the gap between two charged plates. The top plate is positive and the bottom plate is negative. Ignore gravity and air resistance. What path does the drop follow between the plates?",
     [o("{k}", True), o("{w1}", why="{y1}"),
      o("A straight line sloping upwards", why="The force acts all the time the drop is between the plates, so its direction keeps changing: the path is a curve."),
      o("A straight line sloping downwards", why="The force acts all the time the drop is between the plates, so its direction keeps changing: the path is a curve.")],
-    "Between the plates there is a steady force on the drop, towards the oppositely charged plate. Its sideways speed keeps increasing, so it follows a curved path.",
+    "The horizontal speed stays constant. The electric force increases the drop's vertical speed towards the oppositely charged plate, so its path curves.",
     ["inkjet printer", "attract"], not_with=["S72-27"],
     variants=[{"s": "negatively", "k": "A curve bending upwards", "w1": "A curve bending downwards", "y1": "A negative drop is attracted to the positive top plate, so it curves upwards."},
               {"s": "positively", "k": "A curve bending downwards", "w1": "A curve bending upwards", "y1": "A positive drop is attracted to the negative bottom plate, so it curves downwards."}])
@@ -1024,7 +1035,7 @@ multi("S72-29", "P2.28", 3, "In an inkjet printer, charged ink drops are deflect
        o("Giving each drop less mass but the same charge", True),
        o("Giving the drop no charge at all", why="An uncharged drop isn't steered by the plates."),
        o("Making the drop travel through faster", why="A faster drop spends less time between the plates, so it is deflected less."),
-       o("Earthing both of the plates", why="Earthed plates are uncharged, so they don't deflect the drop at all.")],
+       o("Earthing both of the plates", why="Connecting both plates to earth makes the voltage between them zero, so there is nothing to steer the drop.")],
       "A bigger charge on the drop or a bigger voltage on the plates gives a bigger force. A smaller mass with the same charge is accelerated more by the same force. Each gives more deflection.",
       ["inkjet printer"], not_with=["S72-30"])
 
@@ -1034,9 +1045,9 @@ twotier("S72-30", "P2.28", 2, "Two ink drops with the same mass and speed pass b
          o("Both the same", why="The force depends on the drop's charge too, so the drop with more charge is deflected more.")],
         "Why?",
         [o("A bigger charge feels a bigger force from the plates.", True, sup="Drop A"),
-         o("A bigger charge makes a drop heavier, so it moves less.", why="Charge doesn't make a drop noticeably heavier. A bigger charge means a bigger force.", sup="Drop B"),
+         o("A bigger charge makes the plates repel the drop less strongly.", why="For the same plates, a bigger charge feels a bigger electric force.", sup="Drop B"),
          o("The force depends only on the plates, not on the drop.", why="The force depends on the drop's charge as well as on the plates.", sup="Both the same"),
-         o("A drop with less charge is held more firmly by the nozzle.", why="The nozzle doesn't hold drops. A bigger charge means a bigger force from the plates.", sup="Drop B")],
+         o("The plates pull harder on a drop that carries less charge.", why="For the same plates, a bigger charge feels a bigger electric force.", sup="Drop B")],
         "The force on a charged drop between the plates gets bigger when its charge is bigger. With the same mass and speed, the drop with more charge is deflected more.",
         ["inkjet printer"], not_with=["S72-29"])
 
@@ -1052,11 +1063,11 @@ mcq("S72-31", "P2.28", 2, "{ctx} Why does giving every drop the same charge help
               {"ctx": "A bicycle frame is spray painted with a gun that gives every paint drop a negative charge."}])
 
 mcq("S72-32", "P2.28", 2, "In electrostatic spray painting, the {obj} is given the opposite charge to the paint drops. Why?",
-    [o("The drops are attracted to it, so even hidden parts get painted.", True),
-     o("The drops are attracted to it, so only the front gets painted.", why="The attraction pulls drops round onto the back and hidden parts too, not just the front."),
-     o("The drops are repelled by it, so even hidden parts get painted.", why="Opposite charges attract. Repelled drops would not land on it at all."),
-     o("The drops are repelled by it, so only the front gets painted.", why="Opposite charges attract, so the drops are pulled onto every part of it.")],
-    "Unlike charges attract, so the paint drops are pulled onto the {obj}, even round the back and into hidden parts. Less paint is wasted and the coat is even.",
+    [o("The drops are attracted to it, so they reach round edges and hidden parts.", True),
+     o("The drops are attracted to it, so only the front gets painted.", why="The attraction helps drops reach round edges and onto surfaces facing away from the gun, not just the front."),
+     o("The drops are repelled by it, so they reach round edges and hidden parts.", why="Opposite charges attract. Repelled drops would not land on it at all."),
+     o("The drops are repelled by it, so only the front gets painted.", why="Opposite charges attract, so the drops are pulled onto it, round edges as well as the front.")],
+    "Electrostatic attraction helps the paint drops reach around edges and coat surfaces facing away from the spray gun. This improves coverage and reduces waste.",
     ["unlike charges", "attract"], not_with=["S72-37", "S72-38", "S72-64"],
     variants=[{"obj": "car door"}, {"obj": "bicycle frame"}])
 
@@ -1086,38 +1097,38 @@ typed("S72-34", "P2.28", 1, "In a photocopier, what is the name of the fine powd
       accept_if=[["toner"]], reject_words=["not"],
       not_with=["S72-20", "S72-21", "S72-23", "S72-24", "S72-62"])
 
-multi("S72-35", "P2.28", 1, "Which of these use static (electrostatic) charge to work? Choose all that apply.",
+multi("S72-35", "P2.28", 1, "Which of these normally use static (electrostatic) charge to work? Choose all that apply.",
       [o("A photocopier", True), o("An inkjet printer", True), o("{k3}", True),
        o("{w1}", why="{y1}"), o("{w2}", why="{y2}"), o("{w3}", why="{y3}"), o("{w4}", why="{y4}")],
       "These all use static charge. In a photocopier, charged toner sticks to charged parts of a drum. In an inkjet printer, charged ink drops are steered by charged plates. {k3how}",
       ["photocopier", "inkjet printer"],
       variants=[{"k3": "A car-body paint sprayer", "k3how": "In a car-body paint sprayer, charged paint drops are attracted to the car body.",
                  "w1": "A phone charger", "y1": "A phone charger drives a current through the battery. It doesn't use static charge.",
-                 "w2": "A loudspeaker", "y2": "A loudspeaker uses a magnet and a current, not static charge.",
+                 "w2": "A doorbell", "y2": "A doorbell uses an electromagnet and a current, not static charge.",
                  "w3": "An electric kettle", "y3": "A kettle uses the heating effect of a current, not static charge.",
                  "w4": "A microwave oven", "y4": "A microwave oven heats food with microwaves, not static charge."},
                 {"k3": "A bicycle-frame paint sprayer", "k3how": "In a bicycle-frame paint sprayer, charged paint drops are attracted to the frame.",
                  "w1": "A rechargeable battery", "y1": "A battery stores energy in chemicals and gives a current. It doesn't use static charge.",
-                 "w2": "An electric motor", "y2": "A motor uses the force on a current in a magnetic field, not static charge.",
+                 "w2": "A torch", "y2": "A torch uses a current from its battery to light a bulb, not static charge.",
                  "w3": "A transformer", "y3": "A transformer uses electromagnetic induction, not static charge.",
-                 "w4": "A hair dryer", "y4": "A hair dryer uses the heating effect of a current and a motor, not static charge."}])
+                 "w4": "A hair dryer", "y4": "A hair dryer uses the heating effect of a current and a motor, not static charge."}], not_with=["S72-26", "S72-31", "S72-32", "S72-37"])
 
 cols("S72-37", "P2.28", 2, "A metal panel is being painted with an electrostatic spray gun. Choose one answer in each column.",
      [("The paint drops are", [o("All given the same charge", True),
                                o("Given a mix of charges", why="A mix of charges would make drops attract each other and clump. All the drops get the same charge, so they spread out."),
-                               o("Left uncharged", why="Uncharged drops wouldn't spread out or be attracted to the panel.")]),
+                               o("Left uncharged", why="Uncharged drops don't get the same electrostatic spreading and attraction to the panel.")]),
       ("The metal panel is", [o("Given the opposite charge", True),
                               o("Given the same charge as the paint", why="Like charges repel, so the panel would push the paint away."),
                               o("Insulated from everything", why="An insulated panel would soon charge up like the paint and repel it. It is given the opposite charge.")])],
-     "The drops all get the same charge, so they repel each other and spread out. The panel gets the opposite charge, so it attracts the paint, even into hidden parts.",
+     "The drops all get the same charge, so they repel each other and spread out. The panel gets the opposite charge, so it attracts the paint, helping it reach edges and hidden parts.",
      ["like charges", "unlike charges"], not_with=["S72-31", "S72-32", "S72-33", "S72-46", "S72-64"])
 
 mcq("S72-38", "P2.28", 3, "A crop sprayer gives every pesticide drop the same charge. The drops coat the undersides of the leaves as well as the tops. Why?",
     [o("The drops are attracted to the plants, so they curve round onto the undersides.", True),
      o("The drops repel each other, so some of them are pushed round onto the undersides.", why="Repulsion spreads the drops out, but it doesn't steer them onto the plants. Attraction to the plants pulls them round underneath."),
      o("The drops attract each other, so they join up and drip down onto the undersides.", why="Drops with the same charge repel each other, so they don't join up. And dripping drops fall onto the tops of leaves, not the undersides."),
-     o("The drops lose their charge in the air, so they drift round onto the undersides.", why="Uncharged drops just fall onto the tops of the leaves. It is their charge that pulls them round onto the undersides.")],
-    "The charged drops are attracted to the plants, so they are pulled round onto every surface, including the undersides of leaves. Less pesticide is wasted.",
+     o("The drops lose their charge in the air, so they drift round onto the undersides.", why="Uncharged drops don't get the same electrostatic attraction, so far fewer reach the undersides.")],
+    "Attraction to the plants helps the charged drops reach the undersides of leaves as well as the tops. Less pesticide is wasted.",
     ["attract"], not_with=["S72-32", "S72-31"])
 
 spot("S72-45", "P2.28", 2, "A student explains how an inkjet printer places its ink.",
@@ -1135,7 +1146,7 @@ spot("S72-46", "P2.28", 2, "A student explains how a car is spray painted using 
       "The car body is given the opposite charge to the paint.", "So the drops are attracted to all parts of the car."], 0,
      [o("The spray gun gives every paint drop the same charge.", True),
       o("The spray gun gives every paint drop the opposite charge to the last.", why="Neighbouring drops with opposite charges would attract and clump together. They need the same charge to repel."),
-      o("The spray gun charges the paint to match the car body.", why="Line 3 is right: the car body has the opposite charge to the paint. Paint charged like the car would be repelled by it."),
+      o("The spray gun charges the paint to match the car body.", why="The car body has the opposite charge to the paint. Paint with the same charge as the car would be repelled."),
       o("The spray gun makes sure every paint drop is uncharged.", why="Uncharged drops wouldn't repel each other and spread out, or be pulled onto the car.")],
      "Only drops with the same charge repel each other and spread out. A mix of charges would make them attract and clump.",
      ["like charges", "repel"], not_with=["S72-31", "S72-37"])
@@ -1143,12 +1154,12 @@ spot("S72-46", "P2.28", 2, "A student explains how a car is spray painted using 
 # ---------- S72 Spot the error practice ----------
 spot("S72-61", "P2.27", 2, "A student explains why an aircraft is earthed before it is refuelled.",
      ["Fuel flowing through the hose rubs against it.", "Electrons are transferred, so charge builds up.",
-      "The charge could give the pilot an electric shock.", "So an earth wire is connected before refuelling."], 2,
-     [o("The charge could make a spark that ignites the fuel.", True),
-      o("The charge could make the fuel hot enough to burn.", why="The charge doesn't heat the fuel. The danger is a spark igniting the fuel vapour."),
-      o("The charge could damage the aircraft's electronics.", why="The charge builds up on the outside of the aircraft and the hose, away from the electronics. The danger is a spark igniting the fuel vapour."),
-      o("The charge could make the fuel flow back out.", why="Charge doesn't push the fuel back. The danger is a spark igniting the fuel vapour.")],
-     "The main danger is a spark igniting the fuel vapour, causing an explosion or fire. Earthing lets the charge flow away so no spark can form.",
+      "The main danger is an electric shock to the pilot.", "So an earth wire is connected before refuelling."], 2,
+     [o("The main danger is a spark igniting the fuel vapour.", True),
+      o("The main danger is the charge heating the fuel until it burns.", why="The charge doesn't heat the fuel. The danger is a spark igniting the fuel vapour."),
+      o("The main danger is damage to the aircraft's electronics.", why="Static discharge can damage electronic equipment, but the main danger during refuelling is a spark igniting fuel vapour."),
+      o("The main danger is the charge pushing the fuel back out.", why="Charge doesn't push the fuel back. The danger is a spark igniting the fuel vapour.")],
+     "The main danger is a spark igniting the fuel vapour, causing an explosion or fire. Earthing lets the charge flow away, which greatly reduces the risk of a spark.",
      ["spark", "earthing"], practice=True, not_with=["S72-01", "S72-03", "S72-04", "S72-10", "S72-11"])
 
 spot("S72-62", "P2.28", 2, "A student explains how a photocopier puts toner in the right places.",
@@ -1156,7 +1167,7 @@ spot("S72-62", "P2.28", 2, "A student explains how a photocopier puts toner in t
       "Where light falls, the drum loses its charge.", "Toner is attracted to the parts of the drum that light has hit."], 3,
      [o("Toner is attracted to the parts of the drum that are still charged.", True),
       o("Toner is repelled by the parts of the drum that are still charged.", why="The toner has the opposite charge to the drum, so it is attracted, not repelled."),
-      o("Toner is repelled by the parts of the drum that light has hit.", why="Those parts have no charge left, so they don't push or pull the toner."),
+      o("Toner is repelled by the parts of the drum that light has hit.", why="The areas light hit lose their charge. The oppositely charged toner is attracted much more strongly to the areas that stay charged."),
       o("Toner is attracted to the parts of the drum that light has charged.", why="Light doesn't charge the drum: it removes the charge where it falls. Toner sticks to the parts still charged.")],
      "Light removes charge from the parts matching the white areas. Toner, charged opposite to the drum, sticks only to the parts still charged: the dark areas.",
      ["photocopier", "attract"], practice=True, not_with=["S72-20", "S72-21", "S72-23"])
@@ -1171,12 +1182,12 @@ spot("S72-63", "P2.28", 1, "A student explains how an inkjet printer steers its 
      "The charged plates attract or repel each charged drop without touching it: an electrostatic force, not a magnetic one. This steers each drop to the right place.",
      ["inkjet printer", "electrostatic force"], practice=True, not_with=["S72-26", "S72-45"])
 
-spot("S72-64", "P2.28", 2, "A student explains how a bicycle frame is painted with an electrostatic spray gun.",
+spot("S72-64", "P2.28", 2, "A student explains how a bicycle frame is painted with an electrostatic spray gun. The frame is deliberately charged rather than earthed.",
      ["Each paint drop is given a negative charge.", "The bicycle frame is given a negative charge too.",
-      "So the paint drops are attracted to the frame.", "So the frame gets an even coat, even in hidden parts."], 1,
+      "So the paint drops are attracted to the frame.", "So the frame gets a more even coat, even in less exposed parts."], 1,
      [o("The bicycle frame is given a positive charge.", True),
       o("The bicycle frame is given a mix of charges.", why="Parts with a negative charge would repel the negative paint. The whole frame needs the opposite charge: positive."),
       o("The bicycle frame is given a weaker negative charge.", why="A negative frame repels negative paint, however weak its charge. The frame needs the opposite charge: positive."),
       o("The bicycle frame is insulated from the ground.", why="An insulated frame would soon charge up negative from the paint landing on it, then repel it. It needs a positive charge.")],
-     "The frame must have the opposite charge to the paint, because unlike charges attract. A negative frame would repel negative paint.",
+     "In this arrangement the negatively charged paint is attracted to the positively charged frame. A negative frame would repel it. (An earthed frame can also attract charged paint.)",
      ["unlike charges", "attract"], practice=True, not_with=["S72-32", "S72-33", "S72-37"])

@@ -53,14 +53,14 @@ mcq("S3-27", "P1.3", 2,
 
 # ---- a line sloping down: moving back towards the start ----
 mcq("S3-28", "P1.3", 2,
-    "The graph shows a walker's distance from her home. What is she doing between 60 s and 100 s?",
+    "A woman walks along a straight road away from her home and back. The graph shows her distance from home. What is she doing between 60 s and 100 s?",
     [o("Walking back towards home at a steady speed", True),
-     o("Walking back towards home and slowing down", why="The line is straight, so its gradient, the speed, doesn't change. Slowing down would show as a curve getting less steep."),
+     o("Walking back towards home and slowing down", why="The line is straight, so the size of its gradient, the speed, doesn't change. Slowing down would show as a curve getting less steep."),
      o("Walking away from home and slowing down", why="Her distance from home is falling, so she is coming back. A line sloping down doesn't mean slowing down."),
      o("Walking away from home at a steady speed", why="Her distance from home falls to 0 m, so she is walking back towards home, not away from it.")],
-    "A line sloping down means the distance from the start is falling: she is heading back. A straight line means a steady speed (here 200 m in 40 s = 5 m/s).",
+    "A line sloping down means her distance from home is falling: she is heading back. A straight line means a steady speed (here 60 m in 40 s = 1.5 m/s).",
     ["distance-time graph", "gradient", "speed"], not_with=_nw("S3-23"),
-    graph=_G([[0, 0], [40, 200], [60, 200], [100, 0]], 100, 10, 250, 50, yl="distance from home in m"))
+    graph=_G([[0, 0], [40, 60], [60, 60], [100, 0]], 100, 10, 80, 10, yl="distance from home in m"))
 
 # ---- zero speed where the gradient is zero, including the start (examiners: the start was most often missed) ----
 _pts = [[t / 10, round(10 * (1 - _math.cos(_math.pi * t / 15)), 2)] for t in range(51)]
@@ -72,9 +72,9 @@ multi("S3-29", "P1.3", 3,
        o("3 s", True),
        o("4 s", why="At 4 s the line is steep, sloping up again, so the trolley is moving quickly."),
        o("5 s", why="The graph stops at 5 s, but the trolley doesn't: the line is still steep there. Zero speed needs the line to be flat.")],
-      "Speed is the gradient. It is zero wherever the line is flat for an instant: at the start, when it is let go, at the turning point at 1.5 s and when it gets back to the start at 3 s.",
+      "Speed is the size of the gradient. It is zero wherever the line is flat for an instant: at the start, when it is let go, at the turning point at 1.5 s and when it gets back to the start at 3 s.",
       ["gradient", "speed", "distance-time graph", "stationary"],
-      graph=_G(_pts, 5, 1, 25, 5, yl="distance in cm"))
+      graph=_G(_pts, 5, 1, 25, 5, yl="distance from release point in cm"))
 
 # ---- from a table of results to the shape of the graph ----
 _SH = {"st": "A straight line sloping upwards", "up": "A curve that gets more steep", "dn": "A curve that gets less steep",
@@ -99,7 +99,7 @@ mcq("S3-30", "P1.3", 2,
     "{what} A student records the distance it has travelled every second. Her results are {d}. What shape will her distance-time graph have?",
     [o("{k}", True), o("{a}", why="{aw}"), o("{b}", why="{bw}"), o("{c}", why="{cw}")],
     "Look at the distance gained each second. The same each time: a straight line (constant speed). Growing: a curve getting steeper (speeding up). Shrinking: a curve getting less steep (slowing down).",
-    ["distance-time graph", "gradient", "speed"], variants=v)
+    ["distance-time graph", "gradient", "speed"], variants=v, not_with=["S3-02", "S3-09", "S3-13", "S3-18"])
 
 # ---- explain: a straight line is a constant speed, even though the distance keeps rising ----
 twotier("S3-31", "P1.3", 2,
@@ -114,7 +114,7 @@ twotier("S3-31", "P1.3", 2,
          o("Each second it covers more distance than the second before.", why="Not on a straight line: it covers the same distance every second.", sup="It is increasing"),
          o("The line shows the lorry climbing a hill.", why="A distance-time graph is not a picture of the road. The line slopes up because the distance increases; its gradient is the speed.", sup="It is decreasing")],
         "Speed is the gradient of a distance-time graph. A straight line has the same gradient all the way, so the speed is constant, even though the distance keeps rising.",
-        ["gradient", "speed", "distance-time graph"], not_with=_nw("S3-62", "S3-02", "S3-23"))
+        ["gradient", "speed", "distance-time graph"], not_with=_nw("S3-62", "S3-02", "S3-23", "S3-10"))
 
 # ---- two lines: the gap between them is the distance apart ----
 v = []
@@ -159,12 +159,12 @@ twotier("S3-34", "P1.3", 2,
 
 # ---- what one reading means (a point is a distance, not a speed) ----
 mcq("S3-35", "P1.3", 2,
-    "The graph shows a car speeding up from rest. Which statement about the car at 10 s is correct?",
-    [o("It is 120 m from where it started.", True),
+    "The graph shows a car speeding up from rest. What does the point at 10 s tell you?",
+    [o("It has travelled 120 m in the first 10 s.", True),
      o("Its speed at that moment is 12 m/s.", why="120 ÷ 10 = 12 m/s is the average speed over the first 10 s. The car is speeding up, so at 10 s it is going faster than that."),
      o("Its speed at that moment is 120 m/s.", why="120 m is a distance, read off the vertical axis. Speed is the gradient of the line, not a reading."),
-     o("It is 60 m from its starting point.", why="The line is at 60 m at about 7 s. Read straight up from 10 s to the line, then across: 120 m.")],
-    "A point on a distance-time graph tells you how far the object is from where it started at that time: at 10 s, 120 m. The speed is the gradient.",
+     o("It has gone 60 m from the start.", why="The line is at 60 m at about 7 s. Read straight up from 10 s to the line, then across: 120 m.")],
+    "A point on a distance-time graph gives the distance travelled by that time: 120 m in the first 10 s. The speed is the gradient.",
     ["distance-time graph", "speed", "gradient"],
     graph=_G([[t, round(1.2 * t * t, 2)] for t in range(11)], 10, 2, 140, 20))
 
@@ -173,13 +173,13 @@ v = []
 for y40, T in [(200, 60), (320, 70), (240, 90), (280, 50), (360, 60), (160, 100)]:
     v.append({"y40": y40, "T": T, "answer": _r(y40 / 40 * T)})
 numeric("S3-36", "P1.3", 2,
-        "The graph shows the first 40 s of a train's journey. The train carries on at the same speed. How far from the start will it be after {T} s?",
+        "The graph shows the first 40 s of a train's journey. The train carries on at the same speed. What total distance will it have travelled after {T} s?",
         "m", v,
-        "Find the speed from the gradient (distance ÷ time for the straight line), then distance = speed × time for the whole {T} s.",
+        "The line passes through the origin, so speed = distance at 40 s ÷ 40 s. Then distance = speed × time for the whole {T} s.",
         ["gradient", "speed", "distance-time graph"], wrong_from=["y40", "y40/40*(T-40)", "y40+T"],
         graph=_G([[0, 0], [40, "{y40}"]], 40, 10, 400, 50))
 _it = items[-1]
-_it["feedback"] = "Find the speed from the gradient (distance ÷ time for the straight line), then distance = speed × time for the whole time from the start."
+_it["feedback"] = "The line passes through the origin, so speed = distance at 40 s ÷ 40 s. Then distance = speed × time for the whole time from the start."
 
 
 # =====================================================================
@@ -195,7 +195,7 @@ cols("S7-22", "P1.15", 2,
                                         o("To the left", why="The two forces already leave 20 N to the left. Another force to the left would make it bigger, not cancel it."),
                                         o("Either direction", why="Direction matters: forces are vectors. To cancel 20 N to the left, the third force must act to the right.")])],
      "The first two forces give 50 − 30 = 20 N to the left. To balance, the third force must be 20 N to the right, so the resultant is zero.",
-     ["resultant force", "balanced forces", "direction"])
+     ["resultant force", "balanced forces", "direction"], not_with=["S7-15"])
 
 cols("S7-23", "P1.15", 2,
      "A lift is moving upwards. Its weight is 7500 N. As it nears the top floor, the tension in its cable drops to 6000 N. Ignore any other forces. Choose one answer in each column.",
@@ -223,9 +223,9 @@ multi("S7-25", "P1.15", 2,
       "In which of these is the resultant force on the object zero? Choose all that apply.",
       [o("A book lying still on a table", True),
        o("A plane cruising level, in a straight line, at 250 m/s", True),
-       o("A skydiver falling at a steady speed", True),
+       o("A skydiver falling vertically at a steady speed", True),
        o("A ball at the very top of its flight, after being thrown straight up", why="It is still for an instant, but its weight still acts and nothing balances it. The resultant force is its weight, downwards."),
-       o("A car braking at a red light", why="The car is slowing down, so there is a resultant force, acting backwards."),
+       o("A car slowing down as it approaches a red light", why="The car is slowing down, so there is a resultant force, acting backwards."),
        o("A bus pulling away from a bus stop", why="The bus is speeding up, so there is a resultant force, acting forwards.")],
       "The resultant force is zero when an object stays at rest or keeps moving at a constant speed in a straight line. Speeding up, slowing down, or being acted on by only one force means there is a resultant.",
       ["resultant force", "balanced forces"], not_with=_nw("S7-04"))
@@ -259,7 +259,7 @@ _S726_RW = {"forwards": _FWD, "forward": _FWD, "it acts forwards": _FWD, "in the
             "opposite way": _OPP, "the opposite way": _OPP,
             "back to front": "That describes the car turned round, not a direction. Say backwards, or opposite to its motion."}
 typed("S7-26", "P1.15", 2,
-      "A car is moving forwards. The driver brakes and the car slows down. In which direction is the resultant force on the car while it slows down?",
+      "A car is travelling forwards along a straight, level road. The driver brakes and the car slows down without changing direction. In which direction is the resultant force on the car while it slows down?",
       "A word or a short phrase",
       _BACK,
       list(_S726_RW),
@@ -281,7 +281,7 @@ typed("S7-26", "P1.15", 2,
                  ["opposite", "travel"], ["opposite", "travelling"], ["opposite", "velocity"], ["opposite", "going"], ["opposite", "forwards"],
                  ["opposite", "forward"], ["opposite", "car"], ["against", "motion"], ["against", "moving"], ["against", "travel"],
                  ["against", "travelling"], ["against", "velocity"], ["against", "going"], ["against", "moves"], ["opposite", "moves"]],
-      reject_words=["not", "same", "downwards", "upwards", "isnt"],
+      reject_words=["front", "not", "same", "downwards", "upwards", "isnt"],
       not_with=_nw("S7-63", "S7-12"))
 
 multi("S7-27", "P1.15", 2,
@@ -293,23 +293,23 @@ multi("S7-27", "P1.15", 2,
       ["resultant force", "direction"])
 
 mcq("S7-28", "P1.15", 2,
-    "A student pushes a heavy wardrobe with a force of 200 N, but it does not move. What is the friction force from the floor on the wardrobe?",
+    "A student pushes horizontally on a heavy wardrobe with a force of 200 N, but it does not move. What is the friction force from the floor on the wardrobe?",
     [o("200 N, so the resultant force is zero", True),
      o("More than 200 N, so the push can't win", why="If friction were bigger than the push, there would be a resultant force towards her and the wardrobe would slide towards her. Friction only matches the push."),
      o("0 N, as friction only acts on moving things", why="With no friction, the 200 N push would be a resultant force and the wardrobe would move. Friction acts as soon as something tries to slide."),
-     o("It depends on its weight, not on the push", why="Weight sets the largest friction the floor can give. Below that, friction just matches the push, so here it is 200 N.")],
+     o("It depends on its weight, not on the push", why="The maximum friction depends on the surfaces and how hard they press together. Below that, friction just matches the push, so here it is 200 N.")],
     "The wardrobe stays at rest, so the resultant force is zero: friction is equal and opposite to the push, 200 N.",
     ["friction", "resultant force", "balanced forces"])
 
 cols("S7-29", "P1.15", 2,
-     "A crane lifts a crate upwards at a constant speed. A student draws a force diagram of the crate. The tension in the cable is an upward arrow 4 cm long. She adds one arrow for the only other force on the crate. Choose one answer in each column.",
+     "A crane lifts a crate vertically upwards at a constant speed. A student draws a force diagram of the crate. The tension in the cable is an upward arrow 4 cm long. She adds one arrow for the only other force on the crate. Choose one answer in each column.",
      [("Label for the new arrow", [o("Weight", True),
-                                   o("Gravity", why="Gravity is the cause, not the name of the force. Examiners want weight (or gravitational force)."),
+                                   o("Upthrust", why="Upthrust acts upwards. The downward force on the crate is its weight."),
                                    o("Mass", why="Mass, in kg, is not a force. The downward force is the weight, in N.")]),
       ("The new arrow", [o("Downwards, 4 cm long", True),
                          o("Downwards, shorter than 4 cm", why="The crate is rising, but at a constant speed, so the forces balance. The weight arrow must be the same length as the tension arrow."),
                          o("Downwards, longer than 4 cm", why="A bigger weight would give a resultant force downwards and the crate would slow down. At a constant speed the arrows are equal.")])],
-     "Constant speed means balanced forces: the weight arrow points down and is the same length as the tension arrow. Label it weight, not gravity.",
+     "Constant speed means balanced forces: the weight arrow points down and is the same length as the tension arrow.",
      ["weight", "tension", "balanced forces"])
 
 twotier("S7-30", "P1.15", 3,

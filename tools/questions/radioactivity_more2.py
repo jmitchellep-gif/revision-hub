@@ -87,7 +87,7 @@ _nw("S53-09", "S53-16")   # same method as S53-09; its line 1 and fix show the n
 mcq("S53-27", "P7.8", 2, "In every balanced nuclear equation, the atomic numbers on the two sides add up to the same total. What does this show stays the same?",
     [o("The total electric charge", True),
      o("The total number of protons", why="In beta decay a neutron becomes a proton, so there is one more proton afterwards. The beta particle's −1 keeps the total charge the same."),
-     o("The total number of neutrons", why="Alpha and beta decay both change the number of neutrons. The atomic numbers track charge."),
+     o("The total number of neutrons", why="In beta decay a neutron becomes a proton, so the total number of neutrons falls by one. The atomic numbers track charge."),
      o("The total number of nucleons", why="That is what the mass numbers show. The atomic numbers show charge.")],
     "Mass numbers balance because nucleons are not lost. Atomic numbers balance because charge is not lost: a beta particle counts as −1.",
     ["nuclear equation", "charge"], not_with=["S53-17"])
@@ -95,7 +95,7 @@ mcq("S53-27", "P7.8", 2, "In every balanced nuclear equation, the atomic numbers
 # ---------------------------------------------------------------------
 # P7.7 effect of each emission on the nucleus
 # ---------------------------------------------------------------------
-cols("S53-28", "P7.7", 2, "A hydrogen-3 nucleus, [[3|1|X]], emits a beta particle. How many protons and neutrons does the new nucleus have? Choose one answer in each column.",
+cols("S53-28", "P7.7", 2, "A hydrogen-3 nucleus, [[3|1|H]], emits a beta particle. How many protons and neutrons does the new nucleus have? Choose one answer in each column.",
      [("Protons", [o("2", True), o("1", why="A neutron changes into a proton in beta decay, so there is one more proton: 2."),
                    o("0", why="It is a neutron that changes into a proton, not the other way round. One more proton: 2.")]),
       ("Neutrons", [o("1", True), o("2", why="One of the 2 neutrons changes into a proton, so 1 is left."),
@@ -125,5 +125,5 @@ multi("S53-31", "P7.7", 3, "A nucleus emits radiation several times. The final n
        o("Two alpha particles and four beta particles", why="The atomic numbers cancel (−4 + 4), but two alphas lower the mass number by 8, not 4."),
        o("One alpha particle and two gamma rays", why="Gamma changes neither number, so the atomic number is still 2 less."),
        o("Four beta particles", why="Beta leaves the mass number the same, and four of them raise the atomic number by 4.")],
-      "Alpha: mass − 4, atomic − 2. Beta: atomic + 1. Neutron: mass − 1. One alpha and two betas, or four neutrons, give mass − 4 with the atomic number back where it started.",
+      "Alpha: mass number − 4, atomic number − 2. Beta: atomic number + 1. Neutron: mass number − 1. One alpha and two betas, or four neutrons, give mass number − 4 with the atomic number back where it started.",
       ["alpha decay", "beta decay", "neutron"])

@@ -28,7 +28,7 @@ typed("S13-02", "P2.14", 2, "Complete the definition. Current is the ________ of
       ["amount", "speed", "direction", "quantity", "size", "total", "flow", "number", "volume", "race", "rat"],
       ["rate", "Rate", "the rate", "rate of flow", "RATE."],
       ["amount", "speed", "flow", "volume", "total", "quantity", "race", "rat"],
-      "Current is the rate of flow of charge: how much charge passes a point each second. Without 'rate' the definition doesn't earn the mark.",
+      "Current is the rate of flow of charge. This means the amount of charge passing a point each second.",
       ["current", "rate of flow of charge"],
       rw={"amount": "An amount of charge is measured in coulombs. Current is how much flows each second: the rate of flow.",
           "speed": "Speed is how fast the charges move. Current is how much charge passes each second: the rate of flow.",
@@ -67,7 +67,7 @@ twotier("S13-05", "P2.14", 2, "In wire A, 6 C of charge passes a point in 3 s. I
         [o("More charge passes a point each second.", True, sup="Wire A"),
          o("A bigger total of charge flows through it.", why="The total doesn't decide the current. Current is charge per second, and that is bigger in wire A.", sup="Wire B"),
          o("Its charge keeps flowing for a longer time.", why="Flowing for longer doesn't make a current bigger. Current is how much charge passes each second.", sup="Wire B"),
-         o("Current depends only on the battery, not on the charge.", why="Current is the rate of flow of charge, so the charge and the time decide it.", sup="They have the same current")],
+         o("Both wires carry charge the whole time, so the currents match.", why="Current is how much charge passes each second: wire A carries 2 A and wire B carries 1 A.", sup="They have the same current")],
         "Current is the rate of flow of charge. Wire A: 6 C ÷ 3 s = 2 A. Wire B: 10 C ÷ 10 s = 1 A.",
         ["current", "rate of flow of charge"])
 
@@ -113,18 +113,18 @@ numeric("S13-08", "P2.15", 2, "A current of {I} {Iu} flows through {thing}. How 
 split("S13-08", lambda v: 2 if v["u"] == "minutes" else 1 if v["Iu"] == "mA" else 0,
       notes=("amperes", "milliamperes", "answer in minutes"), levels=(2, 2, 3))
 
-numeric("S13-09", "P2.15", 2, "A car's starter motor takes a current of {I} A for {t} s while the engine starts. Calculate the charge that flows through it. Give the unit.",
+numeric("S13-09", "P2.15", 2, "A car's starter motor takes a current of {I} A for {t} s while the engine starts. Calculate the charge that flows through it. Give your answer in coulombs, with the unit.",
         {"ask": True, "accept": ["C", "coulomb", "coulombs"]},
         [{"I": I, "t": t, "answer": r6(I * t)} for I, t in [(150, 2), (120, 1.5), (200, 3), (180, 2.5), (160, 4), (250, 1.2)]],
         "Charge = current × time. Charge is measured in coulombs (C), not amperes.",
         ["charge", "coulomb"], wrong_from=["I/t", "t/I"])
 
 spot("S13-10", "P2.15", 2, "A current of 0.4 A flows through a lamp for 5 minutes. A student calculates the charge that flows.",
-     ["Q = I × t", "= 0.4 × 5", "= 2 C"], 1,
-     [o("= 0.4 × 300", True),
-      o("= 0.4 × 18 000", why="That treats 5 as hours (5 × 3600). Five minutes is 5 × 60 = 300 s."),
-      o("= 0.4 ÷ 300", why="Charge = current × time, so multiply. The time in seconds is right."),
-      o("= 0.4 ÷ 18 000", why="Two slips: charge = current × time, so multiply, and five minutes is 5 × 60 = 300 s, not 5 × 3600.")],
+     ["Q = I × t", "= 0.4 A × 5 s", "= 2 C"], 1,
+     [o("= 0.4 A × 300 s", True),
+      o("= 0.4 A × 18 000 s", why="That treats 5 as hours (5 × 3600). Five minutes is 5 × 60 = 300 s."),
+      o("= 0.4 A ÷ 300 s", why="Charge = current × time, so multiply. The time in seconds is right."),
+      o("= 0.4 A ÷ 18 000 s", why="Two slips: charge = current × time, so multiply, and five minutes is 5 × 60 = 300 s, not 5 × 3600.")],
      "Time must be in seconds: 5 minutes = 300 s. Q = 0.4 × 300 = 120 C.", ["charge", "time"], carried=[2])
 
 spot("S13-11", "P2.15", 2, "A charge of 30 C flows through a lamp. The current is 0.5 A. A student works out how long this takes.",
@@ -132,7 +132,7 @@ spot("S13-11", "P2.15", 2, "A charge of 30 C flows through a lamp. The current i
      [o("t = Q ÷ I", True),
       o("t = I ÷ Q", why="That is upside down: it gives 0.5 ÷ 30. Divide both sides of Q = I × t by I: t = Q ÷ I."),
       o("t = Q − I", why="Q = I × t is a multiplication, so undo it by dividing, not subtracting: t = Q ÷ I."),
-      o("t = I − Q", why="Two slips: undo a multiplication by dividing, not subtracting, and the charge goes on top: t = Q ÷ I.")],
+      o("t = 1 ÷ (Q × I)", why="Divide both sides of Q = I × t by I, the quantity multiplying t: t = Q ÷ I.")],
      "Q = I × t, so t = Q ÷ I = 30 ÷ 0.5 = 60 s. A sense check: a small current takes a long time to move a lot of charge.",
      ["charge", "current", "rearranging"], carried=[2, 3])
 
@@ -150,7 +150,7 @@ twotier("S13-12", "P2.15", 2, "Two chargers are used in turn to put the same amo
 # ---------------- P2.16 current in metals is a flow of electrons ----------------
 typed("S13-13", "P2.16", 1, "Current in a metal wire is a flow of charged particles. What are these particles called?", "One or two words",
       ["electrons", "electron", "free electrons", "free electron", "delocalised electrons", "delocalized electrons", "negative electrons",
-       "negatively charged electrons", "electrons free to move", "moving electrons", "conduction electrons"],
+       "negatively charged electrons", "electrons free to move", "moving electrons", "conduction electrons", "conduction electron", "delocalised electron", "delocalized electron", "mobile electrons", "mobile electron"],
       ["protons", "proton", "ions", "positive ions", "metal ions", "neutrons", "atoms", "positive charges", "charge", "current", "electricity", "positive electrons", "nuclei"],
       ["Electrons", "electron", "free electrons", "elecrtons", "electons", "negative electrons", "delocalised electrons", "Electrons."],
       ["protons", "ions", "positive ions", "neutrons", "atoms", "charge", "positive electrons"],
@@ -177,7 +177,7 @@ cols("S13-14", "P2.16", 1, "Describe the particles that move to make a current i
                          o("Neutrons", why="Neutrons have no charge and are held in the nuclei.")]),
       ("Their charge", [o("Negative", True), o("Positive", why="Electrons carry negative charge. Examiners reject any answer where positive charge moves in a metal."),
                         o("No charge", why="Uncharged particles couldn't make a current. Electrons are negative.")])],
-     "Current in a metal is a flow of negatively charged electrons.", ["electron", "current"])
+     "Current in a metal is a flow of negatively charged electrons.", ["electron", "current"], not_with=["S13-15", "S13-16"])
 
 twotier("S13-15", "P2.16", 2, "A wire connects the two terminals of a battery through a lamp.",
         "Which terminal do the electrons in the wire move towards?",
@@ -199,7 +199,7 @@ multi("S13-16", "P2.16", 2, "Which statements about the current in a copper wire
        o("The battery creates the electrons that move.", why="The electrons are already in the wire. The battery pushes them round; it doesn't make them."),
        o("Protons move away from the positive terminal.", why="Protons are held in the nuclei. No positive charge moves in a metal wire.")],
       "In a metal, free electrons (negative) drift between fixed positive ions. The electrons are already in the wire; the battery just makes them flow.",
-      ["electron", "current"])
+      ["electron", "current"], not_with=["S13-17"])
 
 mcq("S13-17", "P2.16", 2, "Why can a copper wire carry an electric current?",
     [o("It has electrons that are free to move.", True),
@@ -212,9 +212,9 @@ mcq("S13-17", "P2.16", 2, "Why can a copper wire carry an electric current?",
 # ---------------- P2.6 a.c. and d.c. ----------------
 cols("S13-18", "P2.6", 1, "Describe the current from each supply. Choose one answer in each column.",
      [("A torch battery", [o("Flows in one direction only", True), o("Keeps changing direction", why="A battery gives direct current (d.c.): it flows one way only."),
-                           o("Changes direction once, when switched on", why="Direct current from a battery doesn't change direction at all.")]),
+                           o("Keeps stopping and starting, always one way", why="A battery gives a steady direct current (d.c.): it flows one way, without stopping and starting.")]),
       ("The mains socket", [o("Keeps changing direction", True), o("Flows in one direction only", why="Mains is alternating current (a.c.): it keeps changing direction."),
-                            o("Changes direction once, when switched on", why="Alternating current changes direction over and over, many times a second.")])],
+                            o("Keeps stopping and starting, always one way", why="A current that always flows one way is d.c. Mains is a.c.: it keeps changing direction.")])],
      "Cells and batteries give direct current (d.c.), which flows one way only. Mains is alternating current (a.c.), which keeps changing direction.",
      ["a.c.", "d.c.", "alternating current", "direct current"])
 
@@ -232,8 +232,8 @@ typed("S13-19", "P2.6", 1, "What type of current does the mains supply in a hous
           "d.c.": "d.c. comes from cells and batteries. Mains is a.c. (alternating current).",
           "dc": "d.c. comes from cells and batteries. Mains is a.c. (alternating current).",
           "direct current (d.c.)": "Direct current (d.c.) comes from cells and batteries. Mains is alternating current (a.c.).",
-          "static": "Static is charge that stays on an insulator. Mains is alternating current (a.c.).",
-          "static electricity": "Static is charge that stays on an insulator. Mains is alternating current (a.c.).",
+          "static": "Static electricity is a build-up of electric charge. The mains supplies alternating current (a.c.).",
+          "static electricity": "Static electricity is a build-up of electric charge. The mains supplies alternating current (a.c.).",
           "mains": "The question asks what type of current the mains gives: alternating current (a.c.).",
           "live": "Live is one of the wires. The type of current is alternating current (a.c.).",
           "electricity": "Name the type of current: alternating current (a.c.)."},
@@ -241,10 +241,10 @@ typed("S13-19", "P2.6", 1, "What type of current does the mains supply in a hous
 
 multi("S13-20", "P2.6", 1, "Which of these supply direct current (d.c.)? Choose all that apply.",
       [o("A single 1.5 V cell", True), o("A solar cell", True), o("A phone power bank", True),
-       o("A wall socket in a classroom", why="Wall sockets are connected to the mains, which is alternating current (a.c.)."),
+       o("The mains socket in a classroom wall", why="Mains sockets are connected to the mains, which is alternating current (a.c.)."),
        o("A power station generator", why="Power station generators produce alternating current (a.c.): that is what reaches the mains."),
        o("The mains supply to a kettle", why="Mains is alternating current (a.c.), whatever it powers.")],
-      "Cells and batteries, including solar cells and the battery inside a power bank, supply d.c. Wall sockets, and the power station generators that feed the mains, supply a.c.", ["d.c.", "direct current", "a.c."], not_with=["S13-18", "S13-64"])
+      "Cells and batteries, including solar cells and the battery inside a power bank, supply d.c. Mains sockets, and the power station generators that feed the mains, supply a.c.", ["d.c.", "direct current", "a.c."], not_with=["S13-18", "S13-64"])
 
 twotier("S13-21", "P2.6", 2, "A student records how the current from two supplies changes with time. For supply P the graph is a horizontal straight line above the time axis. For supply Q it is a smooth wave that goes above and below the time axis and repeats.",
         "Which supply gives alternating current?",
@@ -254,11 +254,11 @@ twotier("S13-21", "P2.6", 2, "A student records how the current from two supplie
         [o("Its current changes sign, so its direction keeps reversing.", True, sup="Supply Q"),
          o("Its current keeps changing size, so it must be changing direction.", why="A current can change size and still flow one way. The evidence for a.c. is the current changing sign: it reverses.", sup="Supply Q"),
          o("Its current never falls to zero, so it flows all the time.", why="A steady current flowing one way is direct current. Look for a current that changes sign.", sup="Supply P"),
-         o("Both currents come from a supply, so both keep changing.", why="Only Q's current goes below the axis. P's stays on one side: it never reverses.", sup="Both supplies")],
+         o("Both currents are above zero at some point, so both are a.c.", why="A positive current alone doesn't show a.c. The current must keep changing sign, and only Q's does.", sup="Both supplies")],
         "On a graph of current against time, a.c. goes above and below the axis (positive then negative): it keeps reversing direction. d.c. stays on one side.",
         ["a.c.", "d.c.", "alternating current"])
 
-mcq("S13-22", "P2.6", 3, "A kettle is plugged into the mains. What happens to the free electrons in its wires?",
+mcq("S13-22", "P2.6", 3, "A kettle is switched on and heating water using the mains supply. What happens to the free electrons in its wires?",
     [o("They move back and forth, changing direction many times a second.", True),
      o("They move steadily in one direction, many times faster than in a torch.", why="Flowing one way is direct current. Mains is a.c., so the electrons keep reversing direction."),
      o("They move in one direction, in short bursts many times a second.", why="Mains current changes direction, not just size. The electrons move back and forth."),
@@ -287,7 +287,7 @@ mcq("S14-01", "P2.20", 1, "Which of these is the definition of voltage?",
      o("Charge passed per unit time", why="Charge per second is current. Voltage is energy transferred per unit charge."),
      o("Charge passed per unit energy", why="That is upside down. Voltage is energy transferred per unit charge: joules per coulomb.")],
     "Voltage is the energy transferred per unit charge passed. Its unit, the volt, is a joule per coulomb.",
-    ["voltage", "energy transferred per unit charge"])
+    ["voltage", "energy transferred per unit charge"], not_with=["S14-02", "S14-03", "S14-05", "S14-09", "S14-62"])
 
 typed("S14-02", "P2.20", 1, "Complete the sentence. One volt is one ________ per coulomb.", "One word",
       ["joule", "joules", "J", "joule of energy", "joules of energy", "J of energy"],
@@ -307,7 +307,7 @@ typed("S14-02", "P2.20", 1, "Complete the sentence. One volt is one ________ per
           "volt": "The question asks what a volt is made from: a joule per coulomb.",
           "energy": "Give the unit of energy: one volt is one joule per coulomb.",
           "second": "Per second would be about time. A volt is a joule per coulomb."},
-      not_with=["S14-05"])
+      not_with=["S14-05", "S14-01", "S14-03", "S14-09", "S14-62"])
 
 typed("S14-03", "P2.20", 2, "Complete the definition. Voltage is the energy transferred per unit ________ passed.", "One word",
       ["charge", "charges", "electric charge", "coulomb", "coulombs", "coulomb of charge", "charge passed", "unit of charge", "quantity of charge",
@@ -329,7 +329,7 @@ typed("S14-03", "P2.20", 2, "Complete the definition. Voltage is the energy tran
           "energy": "Energy is already in the sentence. Voltage is energy per unit charge.",
           "amp": "Voltage is per unit of charge (per coulomb), not per amp.",
           "ampere": "Voltage is per unit of charge (per coulomb), not per ampere."},
-      not_with=["S14-01", "S14-62"])
+      not_with=["S14-01", "S14-62", "S14-02", "S14-05", "S14-09"])
 
 mcq("S14-04", "P2.20", 2, "A battery is labelled 12 V. What does this tell you?",
     [o("12 J of energy is given to each coulomb.", True),
@@ -338,14 +338,14 @@ mcq("S14-04", "P2.20", 2, "A battery is labelled 12 V. What does this tell you?"
      o("12 J of energy is given to each electron.", why="An electron carries a tiny charge, much less than a coulomb. 12 V means 12 J for each coulomb."),
      o("12 J of energy is given to each amp.", why="Voltage is energy per coulomb of charge, not per amp of current.")],
     "Voltage is energy transferred per unit charge, so 12 V means 12 J for every coulomb that passes.",
-    ["voltage", "joule", "coulomb"], not_with=["S14-01", "S14-02", "S14-03", "S14-05", "S14-09"])
+    ["voltage", "joule", "coulomb"], not_with=["S14-01", "S14-02", "S14-03", "S14-05", "S14-09", "S14-06", "S14-07"])
 
 mcq("S14-05", "P2.20", 1, "Which of these is the same as 1 volt?",
     [o("1 joule per coulomb", True),
      o("1 coulomb per joule", why="That is upside down. Voltage is energy per charge: joules per coulomb."),
      o("1 joule per second", why="A joule per second is a watt (power)."),
      o("1 coulomb per second", why="A coulomb per second is an ampere (current).")],
-    "1 V = 1 J/C. Compare 1 A = 1 C/s and 1 W = 1 J/s.", ["volt", "joule", "coulomb"])
+    "1 V = 1 J/C. Compare 1 A = 1 C/s and 1 W = 1 J/s.", ["volt", "joule", "coulomb"], not_with=["S14-01", "S14-02", "S14-03", "S14-09", "S14-62"])
 
 twotier("S14-06", "P2.20", 2, "Lamp A and lamp B are in series with a battery, so the same current passes through each. The voltage across lamp A is 2 V. The voltage across lamp B is 4 V.",
         "Which lamp transfers more energy for each coulomb of charge that passes through it?",
@@ -354,10 +354,10 @@ twotier("S14-06", "P2.20", 2, "Lamp A and lamp B are in series with a battery, s
         "Why?",
         [o("Its voltage is bigger, and a volt is a joule per coulomb.", True, sup="Lamp B"),
          o("Its larger voltage pushes more coulombs through it each second.", why="The lamps are in series, so the same charge passes through each every second.", sup="Lamp B"),
-         o("Each coulomb reaches it first, while it still has all its energy.", why="The order doesn't matter. The voltage tells you the energy per coulomb: 2 J in A, 4 J in B.", sup="Lamp A"),
+         o("Its voltage is smaller, so each coulomb transfers more there.", why="A smaller voltage means less energy per coulomb. Lamp A transfers 2 J per coulomb, lamp B 4 J.", sup="Lamp A"),
          o("The current is the same, so the energy per coulomb is the same.", why="The same current means the same charge each second, but the energy per coulomb is the voltage.", sup="Both transfer the same")],
         "Voltage = energy per coulomb, so each coulomb transfers 4 J in lamp B and 2 J in lamp A.",
-        ["voltage", "energy transferred per unit charge"], not_with=["S14-01", "S14-02", "S14-03", "S14-05", "S14-09", "S14-62"])
+        ["voltage", "energy transferred per unit charge"], not_with=["S14-01", "S14-02", "S14-03", "S14-05", "S14-09", "S14-62", "S14-04", "S14-07"])
 
 spot("S14-07", "P2.20", 2, "A student explains what the voltage across a lamp means.",
      ["The lamp is connected to a battery.", "The voltage across the lamp is 6 V.",
@@ -367,7 +367,7 @@ spot("S14-07", "P2.20", 2, "A student explains what the voltage across a lamp me
       o("This means 6 J of energy is transferred in the lamp by each electron.", why="Voltage is per coulomb, not per electron. One electron carries far less than a coulomb."),
       o("This means 6 J of energy is transferred in the lamp by each amp.", why="Voltage is per coulomb of charge, not per amp of current.")],
      "Voltage is energy transferred per unit charge: 6 V means 6 J for each coulomb. Energy per second is power.",
-     ["voltage", "energy transferred per unit charge"], not_with=["S14-01", "S14-02", "S14-03", "S14-05", "S14-09"])
+     ["voltage", "energy transferred per unit charge"], not_with=["S14-01", "S14-02", "S14-03", "S14-05", "S14-09", "S14-04", "S14-06"])
 
 mcq("S14-08", "P2.20", 3, "In a working series circuit, a voltmeter is connected across one of the copper connecting wires. It reads almost 0 V. What does this show?",
     [o("Each coulomb transfers very little energy in the wire.", True),
@@ -390,13 +390,13 @@ typed("S14-09", "P2.20", 1, "What is the name of the unit equal to one joule per
           "voltage": "Voltage is the quantity. The question asks for its unit: the volt.",
           "potential difference": "That is another name for the quantity. Its unit is the volt.",
           "bolt": "Check the spelling: the unit is the volt (V).", "bolts": "Check the spelling: the unit is the volt (V)."},
-      not_with=["S14-02", "S14-05", "S14-01"])
+      not_with=["S14-02", "S14-05", "S14-01", "S14-03", "S14-62"])
 
 cols("S14-10", "P2.20", 2, "Charge flows through a lamp and the lamp lights. Choose one answer in each column.",
      [("The charge", [o("Flows on round the circuit", True), o("Is used up as it passes through the lamp", why="Charge is never used up: the same charge flows on round the circuit."),
                       o("Builds up and is stored in the lamp", why="Charge doesn't build up in the lamp: it flows on round the circuit.")]),
       ("The energy it carries", [o("Is transferred to the surroundings by the lamp", True),
-                                 o("Is stored in the lamp until it is switched off", why="The lamp doesn't store energy. It transfers it to the surroundings as light and heat while it is on."),
+                                 o("Is stored in the lamp until it is switched off", why="The lamp transfers energy to the surroundings while it is on. Only a little goes into warming the lamp itself."),
                                  o("Is used up along with the charge", why="Neither is used up. The charge flows on round the circuit; the energy is transferred to the surroundings as light and heat.")])],
      "Charge flows all the way round and isn't used up. Each coulomb transfers energy in the lamp, which passes it to the surroundings as light and heat: the voltage across the lamp tells you how much per coulomb.",
      ["voltage", "charge", "energy"])
@@ -447,18 +447,18 @@ numeric("S14-13", "P2.21", 2, "When {Q} C of charge passes through {thing}, {E} 
 split("S14-13", lambda v: 2 if v["Eu"] != "J" else 0 if float(v["E"]).is_integer() and float(v["Q"]).is_integer() else 1,
       notes=("whole numbers", "decimals", "kJ or mJ"))
 
-numeric("S14-14", "P2.21", 2, "A {V} V battery moves {Q} C of charge round a circuit. Calculate the energy it transfers. Give the unit.",
+numeric("S14-14", "P2.21", 2, "A {V} V battery moves {Q} C of charge round a circuit. Calculate the energy it transfers. Give your answer in joules, with the unit.",
         {"ask": True, "accept": ["J", "joule", "joules"]},
         [{"V": V, "Q": Q, "answer": r6(V * Q)} for V, Q in [(9, 30), (12, 45), (6, 150), (1.5, 20), (3.7, 100), (4.5, 8)]],
         "Energy transferred = charge × voltage. Energy is measured in joules (J).",
         ["energy", "joule"], wrong_from=["Q/V", "V/Q"])
 
 spot("S14-15", "P2.21", 2, "Each pulse from an electric fence moves 0.0005 C of charge at a voltage of 8 kV. A student calculates the energy in each pulse.",
-     ["E = Q × V", "= 0.0005 × 8", "= 0.004 J"], 1,
-     [o("= 0.0005 × 8000", True),
-      o("= 0.0005 × 800", why="1 kV = 1000 V, so 8 kV = 8000 V, not 800 V."),
-      o("= 0.0005 ÷ 8000", why="Energy = charge × voltage, so multiply. The voltage in volts is right."),
-      o("= 0.0005 ÷ 800", why="Two slips: energy = charge × voltage, so multiply, and 8 kV = 8000 V, not 800 V.")],
+     ["E = Q × V", "= 0.0005 C × 8 V", "= 0.004 J"], 1,
+     [o("= 0.0005 C × 8000 V", True),
+      o("= 0.0005 C × 800 V", why="1 kV = 1000 V, so 8 kV = 8000 V, not 800 V."),
+      o("= 0.0005 C ÷ 8000 V", why="Energy = charge × voltage, so multiply. The voltage in volts is right."),
+      o("= 0.0005 C ÷ 800 V", why="Two slips: energy = charge × voltage, so multiply, and 8 kV = 8000 V, not 800 V.")],
      "Convert kV to V first: 8 kV = 8000 V. E = 0.0005 × 8000 = 4 J.", ["energy", "voltage"], carried=[2])
 
 spot("S14-16", "P2.21", 2, "A motor transfers 360 J of energy when 30 C of charge passes through it. A student works out the voltage across it.",
@@ -466,13 +466,13 @@ spot("S14-16", "P2.21", 2, "A motor transfers 360 J of energy when 30 C of charg
      [o("V = E ÷ Q", True),
       o("V = Q × E", why="Dividing both sides of E = Q × V by Q gives V = E ÷ Q, not Q × E."),
       o("V = E − Q", why="E = Q × V is a multiplication, so undo it by dividing, not subtracting: V = E ÷ Q."),
-      o("V = Q − E", why="Two slips: undo a multiplication by dividing, not subtracting, and the energy goes on top: V = E ÷ Q.")],
+      o("V = 1 ÷ (E × Q)", why="Divide both sides of E = Q × V by Q, the quantity multiplying V: V = E ÷ Q.")],
      "E = Q × V, so V = E ÷ Q = 360 ÷ 30 = 12 V. Check: each coulomb transfers 12 J.", ["voltage", "rearranging"], carried=[2, 3])
 
 v = []
 for V, I, m in [(12, 2, 5), (6, 0.5, 4), (9, 0.3, 10), (3, 1.5, 2), (4.5, 0.4, 3), (12, 0.25, 8)]:
     v.append({"V": V, "I": I, "m": m, "answer": r6(I * m * 60 * V)})
-numeric("S14-17", "P2.21", 3, "A {V} V battery drives a current of {I} A through a motor for {m} minutes. First find the charge that flows, then calculate the energy transferred.", "J", v,
+numeric("S14-17", "P2.21", 3, "A {V} V battery drives a current of {I} A through a motor for {m} minutes. Calculate the energy transferred. You can find the charge that flows first.", "J", v,
         "Charge = current × time (in seconds). Then energy = charge × voltage.",
         ["energy", "charge"], wrong_from=["V*I*m", "I*m*60", "V*I", "I*m*60/V"])
 
@@ -488,7 +488,7 @@ mcq("S14-19", "P2.21", 1, "A student knows the energy transferred, E, and the vo
      o("Q = E × V", why="Start from E = Q × V and divide both sides by V: Q = E ÷ V."),
      o("Q = V ÷ E", why="That is upside down. Dividing E = Q × V by V gives Q = E ÷ V."),
      o("Q = E − V", why="E = Q × V is a multiplication, so undo it by dividing: Q = E ÷ V.")],
-    "E = Q × V. Divide both sides by V: Q = E ÷ V.", ["charge", "rearranging"])
+    "E = Q × V. Divide both sides by V: Q = E ÷ V.", ["charge", "rearranging"], not_with=["S14-25", "S14-28", "S14-61"])
 
 twotier("S14-20", "P2.21", 3, "A 6 V battery and a 12 V battery each transfer 360 J of energy to the components in their circuits.",
         "Which battery moves more charge round its circuit?",
@@ -525,27 +525,27 @@ twotier("S15-01", "P2.10", 1, "A circuit has a battery and a resistor in series.
         [o("The same voltage drives more charge each second through a smaller resistance.", True, sup="It increases"),
          o("A smaller resistance uses up less of the current, so more is left.", why="Current is never used up. It is bigger because the whole circuit has less resistance.", sup="It increases"),
          o("The current is the same everywhere in a series circuit, so it can't change.", why="It is the same at every point, but its size depends on the total resistance. Less resistance, bigger current everywhere.", sup="It stays the same"),
-         o("The battery gives out the same current whatever is connected to it.", why="A battery gives a voltage. The current depends on the resistance of the circuit.", sup="It stays the same")],
+         o("Current is directly proportional to resistance, so it gets smaller.", why="At a fixed voltage, current is inversely proportional to resistance: less resistance, more current.", sup="It decreases")],
         "For the same voltage, less resistance means more current. More resistance means less current.",
         ["resistance", "current"])
 
-mcq("S15-02", "P2.10", 2, "A student swaps a phone's short charging cable for a much longer one, which has a higher resistance. The charger is the same. The phone now charges more slowly. Why?",
-    [o("The current is smaller, so less charge reaches the phone each second.", True),
+mcq("S15-02", "P2.10", 2, "A fixed resistor is connected to a constant-voltage supply with short leads. The leads are swapped for longer ones with a higher resistance. Why does less charge now pass through the resistor each second?",
+    [o("The total resistance is higher, so the current is smaller.", True),
      o("The electrons have further to go, so they take longer to arrive.", why="Examiners reject this. The charge is already all round the circuit; the higher resistance makes the current smaller."),
-     o("The longer cable uses up more of the current before the phone.", why="Current is never used up. The higher resistance makes the current smaller everywhere in the circuit."),
-     o("The current is the same, but each coulomb now flows more slowly.", why="A higher resistance with the same charger means a smaller current, so less charge flows each second.")],
-    "More resistance in the circuit, with the same voltage, means a smaller current: less charge flows into the phone each second, so charging is slower.",
+     o("The longer leads use up more of the current before the resistor.", why="Current is never used up. The higher resistance makes the current smaller everywhere in the circuit."),
+     o("The resistor's own resistance has gone up.", why="The resistor hasn't changed. The longer leads add resistance, so the total resistance is higher.")],
+    "At a constant supply voltage, increasing the total resistance reduces the current everywhere in the series circuit.",
     ["resistance", "current"])
 
-typed("S15-03", "P2.10", 1, "A student wants to change the current in a circuit by turning a knob or moving a slider. Which component, connected in series, lets them change the resistance of the circuit like this?", "One or two words",
+typed("S15-03", "P2.10", 1, "A student uses a battery and wants to change a lamp's brightness smoothly by turning a knob. Which component should be connected in series with the lamp?", "One or two words",
       ["variable resistor", "variable resistors", "rheostat", "potentiometer", "variable resistance", "a variable resistor", "adjustable resistor"],
       ["resistor", "fixed resistor", "thermistor", "ldr", "light dependent resistor", "ammeter", "voltmeter", "switch", "fuse", "diode", "battery", "cell", "lamp"],
       ["variable resistor", "Variable resistor", "rheostat", "varible resistor", "variable resister", "potentiometer", "adjustable resistor"],
       ["resistor", "fixed resistor", "thermistor", "LDR", "ammeter", "switch"],
       "A variable resistor (rheostat) lets you change the resistance of a circuit, and so change the current.",
       ["variable resistor", "resistance", "current"],
-      rw={"resistor": "A fixed resistor always has the same resistance. You need a variable resistor.",
-          "fixed resistor": "A fixed resistor always has the same resistance. You need a variable resistor.",
+      rw={"resistor": "A fixed resistor has no knob or slider for adjusting its resistance. A variable resistor does.",
+          "fixed resistor": "A fixed resistor has no knob or slider for adjusting its resistance. A variable resistor does.",
           "thermistor": "A thermistor's resistance changes with temperature, not with a knob or slider. You need a variable resistor.",
           "ldr": "An LDR's resistance changes with light, not with a knob or slider. You need a variable resistor.",
           "light dependent resistor": "An LDR's resistance changes with light, not with a knob or slider. You need a variable resistor.",
@@ -554,8 +554,8 @@ typed("S15-03", "P2.10", 1, "A student wants to change the current in a circuit 
           "switch": "A switch only turns the current on or off. A variable resistor changes its size.",
           "fuse": "A fuse melts if the current is too big. It doesn't let you set the current.",
           "diode": "A diode lets current flow one way only. A variable resistor changes its size.",
-          "battery": "The question asks for a component that changes the resistance: a variable resistor.",
-          "cell": "The question asks for a component that changes the resistance: a variable resistor.",
+          "battery": "The battery is already there. A variable resistor in series lets you adjust the current.",
+          "cell": "The battery is already there. A variable resistor in series lets you adjust the current.",
           "lamp": "A lamp shows a current is flowing. A variable resistor lets you change its size."})
 
 cols("S15-04", "P2.10", 1, "A 6 V battery is connected to each of these resistors in turn: 3 Ω, 12 Ω, 30 Ω and 60 Ω. Choose one answer in each column.",
@@ -594,20 +594,20 @@ spot("S15-07", "P2.10", 2, "A circuit has a battery and a lamp in series. A stud
       o("So the current is smaller in the resistor than in the lamp.", why="Components in series carry the same current. The resistor makes the current smaller everywhere, in the lamp too."),
       o("So the current is smaller for a moment, then goes back up.", why="The battery gives the same voltage, not the same current. With more resistance the current stays smaller.")],
      "The current is the same at every point in a series circuit, but its size depends on the total resistance. Add a resistor and the current falls everywhere, so the lamp is dimmer.",
-     ["resistance", "current", "series"], carried=[3])
+     ["resistance", "current", "series"], carried=[3], not_with=["S15-08", "S15-63"])
 
 cols("S15-08", "P2.10", 1, "A lamp, a variable resistor and a battery are connected in series. The resistance of the variable resistor is increased. Choose one answer in each column.",
      [("The current", [o("Decreases", True), o("Increases", why="More resistance with the same voltage gives a smaller current."),
                        o("Stays the same", why="The current depends on the total resistance, which has gone up.")]),
       ("The lamp", [o("Gets dimmer", True), o("Gets brighter", why="A smaller current through the lamp makes it dimmer."),
                     o("Stays as bright", why="The current through the lamp is smaller, so it is dimmer.")])],
-     "More resistance, same voltage: smaller current, so the lamp is dimmer.", ["resistance", "current", "variable resistor"])
+     "More resistance, same voltage: smaller current, so the lamp is dimmer.", ["resistance", "current", "variable resistor"], not_with=["S15-07", "S15-63"])
 
 mcq("S15-09", "P2.10", 2, "A resistor is connected in series with an LED. What is the resistor for?",
     [o("To keep the current small enough not to damage the LED", True),
-     o("To make the voltage across the LED bigger than the battery's", why="A series resistor takes some of the voltage, so the LED gets less than the battery's voltage, never more."),
+     o("To keep the LED current constant if the battery voltage changes", why="A resistor limits the current, but the current can still change with the supply voltage."),
      o("To make the current flow through the LED in one direction only", why="That is what a diode does. The resistor limits the size of the current."),
-     o("To store some of the charge so that the LED doesn't flicker", why="A resistor doesn't store charge. It adds resistance, so the current is smaller.")],
+     o("To make the current leaving the LED smaller than the current entering", why="The same current enters and leaves the LED. The resistor makes that current smaller.")],
     "Adding resistance makes the current smaller. A series resistor keeps the current through an LED low enough not to damage it.",
     ["resistance", "current"])
 
@@ -620,7 +620,7 @@ twotier("S15-20", "P2.10", 3, "Two identical lamps are connected in series with 
          o("It no longer has to share the current with the other lamp.", why="In series the current isn't shared: it all went through both lamps. It is bigger now because the total resistance is smaller.", sup="It gets brighter"),
          o("The wire has less resistance, so it takes most of the current.", why="The wire and the lamp are in series, so they carry the same current. Nothing is taken away from the lamp.", sup="It gets dimmer"),
          o("The current is the same everywhere in a series circuit.", why="It is the same at every point, but its size depends on the total resistance, which has fallen.", sup="It stays the same")],
-        "Removing a component from a series circuit lowers the total resistance, so the same voltage drives a bigger current through everything left.",
+        "Replacing one lamp with a short connecting wire reduces the total resistance. The battery drives a bigger current through the remaining lamp, so it gets brighter.",
         ["resistance", "current", "series"])
 
 # ---------------- P2.13 voltage = current × resistance ----------------
@@ -671,16 +671,16 @@ for _it in items:   # unit reminders only where the version uses those units
 numeric("S15-13", "P2.13", 2, "The current through {thing} is {I} A when the voltage across it is {V} V. Calculate its resistance. Give the unit.",
         {"ask": True, "accept": ["Ω", "ohm", "ohms", "ohm (Ω)"]},
         [{"thing": th, "I": I, "V": V, "answer": r6(V / I)} for th, I, V in [("a filament lamp", 0.4, 6), ("a heater", 2, 230), ("a car headlamp", 0.25, 12),
-                                                                            ("a torch lamp", 0.15, 4.5), ("a kettle element", 10, 230), ("a motor", 0.8, 12)]],
+                                                                            ("a torch lamp", 0.15, 4.5), ("a kettle element", 10, 230), ("a heating element", 0.8, 12)]],
         "Resistance = voltage ÷ current. Resistance is measured in ohms (Ω).",
         ["resistance", "ohm"], wrong_from=["I/V", "V*I"])
 
 spot("S15-14", "P2.13", 2, "The current through a resistor is 40 mA when the voltage across it is 6 V. A student calculates its resistance.",
-     ["R = V ÷ I", "= 6 ÷ 40", "= 0.15 Ω"], 1,
-     [o("= 6 ÷ 0.04", True),
-      o("= 6 ÷ 0.4", why="40 mA = 40 ÷ 1000 = 0.04 A, not 0.4 A."),
-      o("= 0.04 ÷ 6", why="That is current ÷ voltage, upside down. R = V ÷ I. The current in amperes is right."),
-      o("= 0.4 ÷ 6", why="Two slips: R = V ÷ I, not I ÷ V, and 40 mA = 0.04 A, not 0.4 A.")],
+     ["R = V ÷ I", "= 6 V ÷ 40 A", "= 0.15 Ω"], 1,
+     [o("= 6 V ÷ 0.04 A", True),
+      o("= 6 V ÷ 0.4 A", why="40 mA = 40 ÷ 1000 = 0.04 A, not 0.4 A."),
+      o("= 0.04 A ÷ 6 V", why="That is current ÷ voltage, upside down. R = V ÷ I. The current in amperes is right."),
+      o("= 0.4 A ÷ 6 V", why="Two slips: R = V ÷ I, not I ÷ V, and 40 mA = 0.04 A, not 0.4 A.")],
      "Change mA to A first: 40 mA = 0.04 A. R = 6 ÷ 0.04 = 150 Ω.", ["resistance", "current"], carried=[2])
 
 spot("S15-15", "P2.13", 2, "A filament lamp has a current of 0.25 A through it when the voltage across it is 12 V. A student calculates its resistance.",
@@ -688,7 +688,7 @@ spot("S15-15", "P2.13", 2, "A filament lamp has a current of 0.25 A through it w
      [o("R = V ÷ I", True),
       o("R = I × V", why="Dividing both sides of V = I × R by I gives R = V ÷ I, not I × V."),
       o("R = V − I", why="V = I × R is a multiplication, so undo it by dividing, not subtracting: R = V ÷ I."),
-      o("R = I − V", why="Two slips: undo a multiplication by dividing, not subtracting, and the voltage goes on top: R = V ÷ I.")],
+      o("R = 1 ÷ (V × I)", why="Divide both sides of V = I × R by I to get R = V ÷ I.")],
      "V = I × R, so R = V ÷ I = 12 ÷ 0.25 = 48 Ω.", ["resistance", "rearranging"], carried=[2, 3])
 
 v = []
@@ -710,13 +710,13 @@ for T, R, V in [(50, 80, 9.6), (20, 150, 6), (30, 120, 3), (60, 40, 2), (80, 25,
     v.append({"T": T, "R": R, "V": V, "answer": r6(V / R)})
 numeric("S15-18", "P2.13", 2, "At {T} °C, a thermistor has a resistance of {R} Ω. The voltage across it is {V} V. What is the current through it?", "A", v,
         "Current = voltage ÷ resistance. The temperature tells you which resistance to use; it doesn't go into the equation.",
-        ["current", "resistance"], wrong_from=["V/T", "V*R", "R/V", "T/V"])
+        ["current", "resistance"], wrong_from=["V/T", "V*R", "R/V", "T/V"], not_with=["S15-62"])
 
-mcq("S15-19", "P2.13", 2, "A student measures a voltage of 3.0 V and a current of 0.15 A for a resistor. They write: resistance = 0.05 Ω. What mistake did they make?",
-    [o("They worked out current ÷ voltage instead of voltage ÷ current.", True),
-     o("They worked out voltage × current instead of voltage ÷ current.", why="3.0 × 0.15 = 0.45, not 0.05. 0.15 ÷ 3.0 = 0.05: they divided the wrong way round."),
-     o("They used the current in mA instead of the current in A.", why="0.15 A is 150 mA, and 3.0 ÷ 150 = 0.02, not 0.05. 0.15 ÷ 3.0 = 0.05: they divided the wrong way round."),
-     o("They worked out voltage − current instead of voltage ÷ current.", why="3.0 − 0.15 = 2.85, not 0.05. 0.15 ÷ 3.0 = 0.05: they divided the wrong way round.")],
+mcq("S15-19", "P2.13", 2, "A student measures a voltage of 3.0 V and a current of 0.15 A for a resistor. Which calculation gives its resistance?",
+    [o("3.0 ÷ 0.15 = 20 Ω", True),
+     o("0.15 ÷ 3.0 = 0.05 Ω", why="That is current ÷ voltage, upside down. R = V ÷ I."),
+     o("3.0 × 0.15 = 0.45 Ω", why="Voltage × current gives the power, not the resistance. R = V ÷ I."),
+     o("3.0 ÷ 150 = 0.020 Ω", why="That uses the current in mA. Keep it in amperes: R = 3.0 ÷ 0.15.")],
     "R = V ÷ I = 3.0 ÷ 0.15 = 20 Ω. Check your answer is sensible: a resistor with 3 V across it and only 0.15 A through it can't have a tiny resistance.",
     ["resistance", "rearranging"])
 
@@ -725,11 +725,11 @@ mcq("S15-19", "P2.13", 2, "A student measures a voltage of 3.0 V and a current o
 # =====================================================================
 # S13
 spot("S13-61", "P2.15", 2, "A current of 250 mA flows through a torch lamp for 2 minutes. A student calculates the charge.",
-     ["Q = I × t", "= 250 × 120", "= 30 000 C"], 1,
-     [o("= 0.25 × 120", True),
-      o("= 0.25 × 2", why="The current is right now, but the time must be in seconds: 2 minutes = 120 s."),
-      o("= 2.5 × 2", why="Two slips: 250 mA ÷ 1000 = 0.25 A, not 2.5 A, and 2 minutes = 120 s."),
-      o("= 2.5 × 120", why="250 mA ÷ 1000 = 0.25 A, not 2.5 A.")],
+     ["Q = I × t", "= 250 A × 120 s", "= 30 000 C"], 1,
+     [o("= 0.25 A × 120 s", True),
+      o("= 0.25 A × 2 s", why="The current is right now, but the time must be in seconds: 2 minutes = 120 s."),
+      o("= 2.5 A × 2 s", why="Two slips: 250 mA ÷ 1000 = 0.25 A, not 2.5 A, and 2 minutes = 120 s."),
+      o("= 2.5 A × 120 s", why="250 mA ÷ 1000 = 0.25 A, not 2.5 A.")],
      "Current in A and time in s: 250 mA = 0.25 A, 2 minutes = 120 s. Q = 0.25 × 120 = 30 C.", ["charge", "current"], carried=[2], practice=True)
 
 spot("S13-62", "P2.14", 1, "A student explains what a current of 3 A means.",
@@ -739,7 +739,7 @@ spot("S13-62", "P2.14", 1, "A student explains what a current of 3 A means.",
       o("So 3 A means that 3 J of energy passes a point in the circuit each second.", why="Current is about charge, not energy: 3 coulombs each second."),
       o("So 3 A means that 3 C of charge is used up in the circuit each second.", why="Charge is never used up, as the last line says. 3 C passes a point each second."),
       o("So 3 A means that 3 J of energy is used up in the circuit each second.", why="Current is about charge, not energy, and energy is never used up. 3 A means 3 C passes a point each second.")],
-     "Current is a rate: 3 A means 3 C of charge passes a point every second.", ["current", "rate of flow of charge"], practice=True)
+     "Current is a rate: 3 A means 3 C of charge passes a point every second.", ["current", "rate of flow of charge"], practice=True, not_with=["S13-01", "S13-02", "S13-03", "S13-04"])
 
 spot("S13-63", "P2.16", 1, "A student describes the current in a copper wire.",
      ["The current is a flow of charge.", "In a copper wire, the moving charges are electrons.",
@@ -748,7 +748,7 @@ spot("S13-63", "P2.16", 1, "A student describes the current in a copper wire.",
       o("Each ion carries a negative charge.", why="Copper ions are positive, and they don't move along the wire. The moving electrons are negative."),
       o("Each electron carries no charge.", why="Uncharged particles couldn't make a current. Electrons are negative."),
       o("Each ion carries no charge.", why="Copper ions are positive (atoms that have lost electrons), and they stay in place. The moving electrons are negative.")],
-     "Current in a metal is a flow of negatively charged electrons. Examiners reject any answer with positive electrons.", ["electron", "current"], practice=True)
+     "Current in a metal is a flow of negatively charged electrons. Examiners reject any answer with positive electrons.", ["electron", "current"], practice=True, not_with=["S13-13", "S13-14", "S13-15", "S13-16", "S13-17"])
 
 spot("S13-64", "P2.6", 1, "A student compares a car battery with the mains.",
      ["A car battery supplies d.c.", "So the current from it flows in one direction only.",
@@ -762,12 +762,12 @@ spot("S13-64", "P2.6", 1, "A student compares a car battery with the mains.",
 
 # S14
 spot("S14-61", "P2.21", 2, "A spark transfers 6 mJ of energy at a voltage of 3000 V. A student works out the charge that flows.",
-     ["E = Q × V", "Q = E ÷ V", "= 6 ÷ 3000", "= 0.002 C"], 2,
-     [o("= 0.006 ÷ 3000", True),
-      o("= 0.006 × 3000", why="Q = E ÷ V, so divide. The energy in joules is right."),
-      o("= 6000 ÷ 3000", why="That multiplies by 1000 instead of dividing. The m (milli) means ÷ 1000: 6 mJ = 0.006 J."),
-      o("= 6000 × 3000", why="Two slips: Q = E ÷ V, so divide, and 6 mJ = 6 ÷ 1000 = 0.006 J, not 6000 J.")],
-     "Convert first: 6 mJ = 0.006 J. Q = 0.006 ÷ 3000 = 0.000 002 C (2 × 10⁻⁶ C).", ["charge", "energy"], carried=[3], practice=True)
+     ["E = Q × V", "Q = E ÷ V", "= 6 J ÷ 3000 V", "= 0.002 C"], 2,
+     [o("= 0.006 J ÷ 3000 V", True),
+      o("= 0.006 J × 3000 V", why="Q = E ÷ V, so divide. The energy in joules is right."),
+      o("= 6000 J ÷ 3000 V", why="That multiplies by 1000 instead of dividing. The m (milli) means ÷ 1000: 6 mJ = 0.006 J."),
+      o("= 6000 J × 3000 V", why="Two slips: Q = E ÷ V, so divide, and 6 mJ = 6 ÷ 1000 = 0.006 J, not 6000 J.")],
+     "Convert first: 6 mJ = 0.006 J. Q = 0.006 ÷ 3000 = 0.000 002 C (2 × 10⁻⁶ C).", ["charge", "energy"], carried=[3], practice=True, not_with=["S14-19", "S14-25"])
 
 spot("S14-62", "P2.20", 1, "A student writes about voltage.",
      ["A voltmeter measures the voltage across a component.", "The unit of voltage is the volt.",
@@ -799,8 +799,8 @@ spot("S14-64", "P2.21", 1, "A 1.5 V cell moves 15 C of charge round a circuit. A
 spot("S15-61", "P2.13", 2, "The voltage across a resistor is 6 V and the current is 2 mA. A student gives the resistance in kΩ.",
      ["R = V ÷ I", "= 6 ÷ 0.002", "= 3000 Ω", "= 3000 kΩ"], 3,
      [o("= 3 kΩ", True),
-      o("= 3 MΩ", why="1 MΩ is a million ohms. 1 kΩ = 1000 Ω, so 3000 Ω = 3 kΩ."),
-      o("= 0.3 MΩ", why="0.3 MΩ is 300 000 Ω. 1 kΩ = 1000 Ω, so 3000 Ω = 3 kΩ."),
+      o("= 0.3 kΩ", why="0.3 kΩ is 300 Ω. 1 kΩ = 1000 Ω, so 3000 Ω = 3 kΩ."),
+      o("= 0.003 kΩ", why="0.003 kΩ is 3 Ω. 1 kΩ = 1000 Ω, so 3000 Ω = 3 kΩ."),
       o("= 30 kΩ", why="3000 ÷ 1000 = 3, not 30.")],
      "1 kΩ = 1000 Ω, so 3000 Ω = 3 kΩ.", ["resistance", "kilohm"], practice=True)
 
@@ -810,7 +810,7 @@ spot("S15-62", "P2.13", 2, "At 40 °C a thermistor has a resistance of 60 Ω. Th
       o("= 4.8 × 60", why="I = V ÷ R, so divide. The resistance is right."),
       o("= 40 ÷ 4.8", why="40 is the temperature, and it's upside down too. Use the resistance: 4.8 ÷ 60."),
       o("= 40 × 4.8", why="40 is the temperature, not the resistance, and I = V ÷ R, so divide: 4.8 ÷ 60.")],
-     "The temperature (40 °C) only tells you the resistance. I = 4.8 ÷ 60 = 0.08 A.", ["current", "resistance"], carried=[2], practice=True)
+     "The temperature (40 °C) only tells you the resistance. I = 4.8 ÷ 60 = 0.08 A.", ["current", "resistance"], carried=[2], practice=True, not_with=["S15-18"])
 
 spot("S15-63", "P2.10", 1, "A lamp, a variable resistor and a battery are in series. A student explains what happens when the variable resistor's resistance is increased.",
      ["The total resistance of the circuit is larger.", "The battery voltage is the same, so the current is larger.", "So the lamp is brighter."], 1,
@@ -818,12 +818,12 @@ spot("S15-63", "P2.10", 1, "A lamp, a variable resistor and a battery are in ser
       o("The battery voltage is smaller, so the current is smaller.", why="The battery hasn't changed, so its voltage is the same. The current is smaller because the resistance is larger."),
       o("The battery voltage is smaller, so the current is the same.", why="The battery hasn't changed, so its voltage is the same. With more resistance, the current is smaller."),
       o("The battery voltage is the same, so the current is the same.", why="In a series circuit the current is the same everywhere, but its size falls when the resistance rises.")],
-     "More resistance with the same voltage means less current, so the lamp gets dimmer.", ["resistance", "current"], carried=[2], practice=True)
+     "More resistance with the same voltage means less current, so the lamp gets dimmer.", ["resistance", "current"], carried=[2], practice=True, not_with=["S15-07", "S15-08"])
 
 spot("S15-64", "P2.13", 2, "There is a voltage of 9 V across a 4.7 kΩ resistor. A student calculates the current.",
-     ["I = V ÷ R", "= 9 ÷ 4.7", "= 1.9 A"], 1,
-     [o("= 9 ÷ 4700", True),
-      o("= 9 ÷ 470", why="1 kΩ = 1000 Ω, so 4.7 kΩ = 4700 Ω, not 470 Ω."),
-      o("= 9 × 4700", why="I = V ÷ R, so divide. The resistance in ohms is right."),
-      o("= 9 × 470", why="Two slips: I = V ÷ R, so divide, and 4.7 kΩ = 4700 Ω, not 470 Ω.")],
+     ["I = V ÷ R", "= 9 V ÷ 4.7 Ω", "= 1.9 A"], 1,
+     [o("= 9 V ÷ 4700 Ω", True),
+      o("= 9 V ÷ 470 Ω", why="1 kΩ = 1000 Ω, so 4.7 kΩ = 4700 Ω, not 470 Ω."),
+      o("= 9 V × 4700 Ω", why="I = V ÷ R, so divide. The resistance in ohms is right."),
+      o("= 9 V × 470 Ω", why="Two slips: I = V ÷ R, so divide, and 4.7 kΩ = 4700 Ω, not 470 Ω.")],
      "Convert kΩ to Ω: 4.7 kΩ = 4700 Ω. I = 9 ÷ 4700 = 0.0019 A (1.9 mA).", ["current", "resistance"], carried=[2], practice=True)

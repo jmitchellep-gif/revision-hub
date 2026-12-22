@@ -89,9 +89,9 @@ twotier("S7-03", "P1.15", 2,
          o("More than 120 N", why="Then there would be a resultant force backwards and she would slow down. Her speed is constant, so the forces balance.")],
         "Why?",
         [o("She is not accelerating, so the resultant force is zero.", True, sup="Equal to 120 N"),
-         o("A resultant forward force is needed to keep her moving.", why="A resultant force changes the speed. Moving at a steady speed needs no resultant force at all.", sup="Less than 120 N"),
+         o("A resultant forward force is needed to keep her moving.", why="A resultant force changes velocity. At constant speed in a straight line, the resultant force is zero.", sup="Less than 120 N"),
          o("She moves forwards, so the forward force must be larger.", why="The direction she moves doesn't decide which force is larger. A larger forward force would make her speed up.", sup="Less than 120 N"),
-         o("Air resistance grows with speed until it is the larger force.", why="Air resistance grows until it equals the forward force, not beyond. If it were larger she would slow down.", sup="More than 120 N")],
+         o("Air resistance grows with speed until it is the larger force.", why="The total backward force, including air resistance and friction, equals 120 N. If it were larger, she would slow down.", sup="More than 120 N")],
         "Constant speed in a straight line means the resultant force is zero: the forces are balanced, so the backward forces total 120 N.",
         ["resultant force", "balanced forces", "constant speed"], not_with=["S7-17", "S7-19", "S7-21"])
 
@@ -103,7 +103,7 @@ multi("S7-04", "P1.15", 2,
        o("It slows down at a steady rate.", why="Slowing down needs a resultant force acting against the motion."),
        o("It goes round a bend at a constant speed.", why="Changing direction needs a resultant force too, even if the speed stays the same.")],
       "Zero resultant force: an object at rest stays at rest, and a moving object keeps the same speed in the same direction. Any change of speed or direction needs a resultant force.",
-      ["resultant force", "balanced forces"], not_with=["S7-17"])
+      ["resultant force", "balanced forces"], not_with=["S7-17", "S7-25"])
 
 cols("S7-05", "P1.15", 1,
      "A lamp hangs at rest from a cable. The weight of the lamp is 30 N. Choose one answer in each column.",
@@ -162,7 +162,7 @@ typed("S7-10", "P1.15", 1,
       ["total force", "unbalanced force", "balanced force", "weight", "friction", "reaction force", "driving force", "force", "equilibrium", "thrust"],
       ["Resultant force", "resultent force", "resultant", "the resultant force", "net force", "Net Force", "overall force", "resultant forse",
        "resultant force (net force)", "the net force"],
-      ["total force", "balanced force", "weight", "driving force", "thrust", "gravity"],
+      ["resultant moment", "resultant velocity", "total force", "balanced force", "weight", "driving force", "thrust", "gravity"],
       "The resultant force is the one force that would have the same effect as all the forces on the object together.",
       ["resultant force"],
       rw={"total force": "'Total' sounds like adding all the sizes, which is wrong when forces act in opposite directions. Say resultant force.",
@@ -175,7 +175,7 @@ typed("S7-10", "P1.15", 1,
           "thrust": "Thrust is just one of the forces. The single force that replaces them all is the resultant force.",
           "force": "Which force? It has a special name: the resultant force.",
           "equilibrium": "Equilibrium describes balanced forces. The single force that replaces them all is the resultant force."},
-      accept_if=[["resultant"], ["net", "force"], ["overall", "force"]], reject_words=["not", "total"])
+      accept_if=[["resultant"], ["net", "force"], ["overall", "force"]], reject_words=["moment", "velocity", "not", "total"])
 
 cols("S7-11", "P1.15", 1,
      "A boat floats at rest on a lake. Its weight is 5000 N. Choose one answer in each column.",
@@ -200,7 +200,7 @@ twotier("S7-12", "P1.15", 2,
          o("There is still a driving force, so it keeps its speed.", why="A forward force alone doesn't keep the speed steady. That needs balanced forces, and here the backward forces are larger.", sup="It stays the same"),
          o("The driving force has fallen, so the resultant force is zero.", why="Zero needs equal forces. 2600 − 2000 = 600 N backwards.", sup="It stays the same")],
         "Resultant force = 2600 − 2000 = 600 N backwards. A resultant force against the motion slows the car down.",
-        ["resultant force", "driving force"])
+        ["resultant force", "driving force"], not_with=["S7-26", "S7-63"])
 
 mcq("S7-13", "P1.15", 2,
     "Four forces act on a car on a flat road: a driving force of 2400 N forwards, air resistance of 1600 N backwards, its weight of 8000 N downwards and an upward force of 8000 N from the road. What is the resultant force on the car?",
@@ -228,7 +228,7 @@ mcq("S7-15", "P1.15", 2, "Which pair of forces, acting along the same line, has 
      o("50 N to the right and 30 N to the right", why="Both act to the right, so they add: 80 N to the right."),
      o("30 N to the left and 50 N to the left", why="Both act to the left, so they add: 80 N to the left.")],
     "Opposite directions: subtract, and the resultant acts in the direction of the larger force. Same direction: add.",
-    ["resultant force", "direction"])
+    ["resultant force", "direction"], not_with=["S7-22"])
 
 mcq("S7-16", "P1.15", 1, "A ball rests on the ground. Which describes the forces acting on it?",
     [o("Its weight and the normal reaction, equal in size.", True),
@@ -250,7 +250,7 @@ _S717_NOT = [p + c + r for p in ["0", "0 N", "zero", "zero N", "it is zero", "it
 
 typed("S7-17", "P1.15", 1,
       "A car travels at a constant speed along a straight, flat road. What is the resultant force on the car?", "A number, a word or a short phrase",
-      ["0", "0 N", "zero", "0 newtons", "zero newtons", "zero N", "none", "no resultant force", "there is no resultant force", "it is zero",
+      ["the forward and backward forces balance", "the forward and backward forces are balanced", "0", "0 N", "zero", "0 newtons", "zero newtons", "zero N", "none", "no resultant force", "there is no resultant force", "it is zero",
        "nothing", "no force", "it is 0 N", "the resultant force is zero", "resultant force is zero", "0 because the forces are balanced",
        "zero because the forces are balanced", "zero, the forces balance", "nil", "no net force", "net force is zero", "zero net force"] + _S717_NOT,
       ["forwards", "forward", "driving force", "the driving force", "friction", "weight", "air resistance",
@@ -264,7 +264,7 @@ typed("S7-17", "P1.15", 1,
        "zero because it is not accelerating", "0 N as it is not accelerating", "zero, it isn't accelerating", "no net force", "net force is zero",
        "0 because its speed is not changing", "zero, as it does not accelerate", "equal and opposite forces",
        "0 because the car isn't accelerating", "zero since its velocity doesn't change", "zero because there is no acceleration"],
-      ["forwards", "driving force", "unbalanced", "the forces are unbalanced", "not zero", "it is not balanced", "1 N", "10 N", "air resistance",
+      ["greater than zero", "almost zero", "zero because no forces act on it", "forwards", "driving force", "unbalanced", "the forces are unbalanced", "not zero", "it is not balanced", "1 N", "10 N", "air resistance",
        "it isn't zero", "the forces are not balanced", "the resultant force is not zero", "they don't cancel",
        "the resultant force is not zero because it is moving", "not zero, because the car is moving",
        "the forces arent balanced", "they dont cancel out", "it is not 0 N", "the forces are not equal", "it is never zero", "it doesnt balance",
@@ -288,7 +288,7 @@ typed("S7-17", "P1.15", 1,
               "the resultant force is not zero because it is moving", "not zero because it is moving", "it is not zero because it is moving", "not zero because the car is moving", "it isnt zero because it is moving", "the forces are not balanced because it is moving"]}},
       accept_if=[["zero"], ["0"], ["balanced"], ["balance"], ["no", "resultant"], ["no", "net"], ["none"], ["nothing"], ["cancel"],
                  ["equal", "opposite"]],
-      reject_words=["unbalanced", "forwards", "forward", "backwards", "not", "arent", "dont", "isnt", "doesnt", "never", "cant", "wont"],
+      reject_words=["greater", "almost", "nearly", "act", "acts", "unbalanced", "forwards", "forward", "backwards", "not", "arent", "dont", "isnt", "doesnt", "never", "cant", "wont"],
       not_with=["S7-03", "S7-19", "S7-04"])
 
 twotier("S7-18", "P1.15", 2,
@@ -306,23 +306,23 @@ twotier("S7-18", "P1.15", 2,
         ["resultant force", "velocity"])
 
 spot("S7-19", "P1.15", 2, "A student explains the forces on a lorry.",
-     ["The lorry moves forwards at a constant speed.",
+     ["The lorry travels along a straight, level road at a constant speed.",
       "So the driving force is bigger than the resistive forces.",
       "So the resultant force on the lorry is forwards."], 1,
      [o("So the driving force is equal to the resistive forces.", True),
       o("So the driving force is smaller than the resistive forces.", why="Then the resultant would be backwards and the lorry would slow down."),
       o("So the driving force is equal to the weight of the lorry.", why="The weight acts downwards, at right angles to the driving force. Compare forces along the same line: forwards and backwards."),
       o("So the driving force is smaller than the weight of the lorry.", why="The weight acts downwards, so it isn't compared with the driving force. At a constant speed, the driving force equals the resistive forces.")],
-     "Constant speed means the forces are balanced. The driving force equals the resistive forces and the resultant force is zero.",
+     "Constant velocity means the resultant force is zero. On this level road, the driving force equals the resistive forces.",
      ["resultant force", "balanced forces"], carried=[2], not_with=["S7-03", "S7-17", "S7-21"])
 
 cols("S7-20", "P1.15", 2,
-     "A cyclist is riding at a constant speed. She then pedals harder, so her forward force increases. At first the backward forces stay the same. Choose one answer in each column.",
+     "A cyclist is riding along a straight, level road at a constant speed. She then pedals harder, so her forward force increases. At first the backward forces stay the same. Choose one answer in each column.",
      [("Resultant force on her now", [o("Forwards", True),
                                       o("Zero", why="The forward force has grown but the backward forces haven't, so they no longer balance."),
                                       o("Backwards", why="The forward force is now the larger, so the resultant acts forwards.")]),
       ("What her speed does", [o("Increases", True),
-                               o("Stays the same", why="A resultant force changes the speed. With a forward resultant she speeds up."),
+                               o("Stays the same", why="The resultant force acts in the direction of motion, so her speed increases."),
                                o("Decreases", why="A resultant force forwards, in the direction she moves, makes her speed up, not slow down.")])],
      "Before: balanced forces, steady speed. After: the forward force is larger, so the resultant is forwards and she speeds up.",
      ["resultant force", "balanced forces"])
@@ -969,7 +969,7 @@ spot("S7-63", "P1.15", 2, "A car is moving forwards. A student works out the res
       o("So the resultant force is 1050 N forwards.", why="The forces act in opposite directions, so subtract them: 650 − 400 = 250 N. The car moving forwards doesn't make the resultant forwards."),
       o("So the resultant force is 650 N backwards.", why="The larger force sets the direction, but the other force still counts: 650 − 400 = 250 N.")],
      "The forces act in opposite directions, so subtract: 650 − 400 = 250 N. The larger force is backwards, so the resultant is 250 N backwards, against the motion: the car slows down.",
-     ["resultant force", "direction"], practice=True)
+     ["resultant force", "direction"], practice=True, not_with=["S7-12", "S7-26"])
 
 spot("S7-64", "P1.15", 1, "A lamp of mass 2 kg hangs at rest from a cable. On Earth, g = 10 N/kg. A student describes the forces on the lamp.",
      ["The lamp is at rest.", "So the resultant force on the lamp is zero.", "Its weight pulls the lamp downwards with a force of 2 N.",

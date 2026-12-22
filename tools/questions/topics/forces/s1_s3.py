@@ -35,10 +35,10 @@ SC = {
 }
 VE = {
     "velocity": "Velocity is speed in a given direction, so it has a size and a direction: a vector.",
-    "acceleration": "Acceleration has a direction (speeding up one way, or slowing down), so it is a vector.",
+    "acceleration": "Acceleration is the rate of change of velocity. It has a size and a direction, so it is a vector.",
     "force": "Every force acts in a direction, so force is a vector.",
     "weight": "Weight is a force: it acts downwards. A force has a size and a direction, so weight is a vector.",
-    "friction": "Friction is a force: it acts against the motion. Every force is a vector.",
+    "friction": "Friction is a force that opposes sliding, or the tendency to slide, between surfaces. It is a vector.",
     "tension": "Tension is a force: it pulls along the rope or string. Every force is a vector.",
     "upthrust": "Upthrust is a force: it pushes upwards. Every force is a vector.",
     "thrust": "Thrust is a force: it pushes forwards. Every force is a vector.",
@@ -86,7 +86,7 @@ cols("S1-01", "P1.13", 1, "Complete the descriptions of vector and scalar quanti
      ["vector", "scalar", "magnitude", "direction"], not_with=["S1-02", "S1-14", "S1-13", "S1-21"])
 
 typed("S1-02", "P1.13", 1, "Both scalar and vector quantities have a size. What does a vector quantity have that a scalar quantity does not?", "One word or a short phrase",
-      ["direction", "a direction", "its direction", "size and direction", "magnitude and direction", "a size and a direction", "a direction as well", "direction too",
+      ["only a vector has direction", "only vectors have direction", "direction", "a direction", "its direction", "size and direction", "magnitude and direction", "a size and a direction", "a direction as well", "direction too",
        "it has a direction", "it has direction", "direction it acts in", "the direction it acts in", "direction of travel", "a direction of travel", "a direction it acts in", "a direction it points in",
        "which way it acts", "which way it points", "which way it goes", "which way it moves", "which way"],
       ["size", "magnitude", "speed", "velocity", "force", "angle", "unit", "units", "a unit", "acceleration", "value", "a value", "an amount", "amount", "number", "no direction", "mass"],
@@ -113,7 +113,7 @@ typed("S1-02", "P1.13", 1, "Both scalar and vector quantities have a size. What 
           "number": "A number is a size, and scalars have that too. A vector also has a direction.",
           "no direction": "That's backwards: a scalar has no direction. A vector has a direction.",
           "mass": "Mass is a scalar quantity. What a vector has extra is a direction."},
-      accept_if=[["direction"], ["directions"], ["which", "way"], ["way", "points"], ["way", "acts"], ["way", "goes"], ["way", "moves"], ["heading"]], reject_words=["no", "not", "without", "doesnt", "dont", "only"],
+      accept_if=[["direction"], ["directions"], ["which", "way"], ["way", "points"], ["way", "acts"], ["way", "goes"], ["way", "moves"], ["heading"]], reject_words=["no", "not", "without", "doesnt", "dont", "only", "irrelevant", "mass", "speed", "unit"],
       not_with=["S1-01", "S1-14", "S1-19", "S1-13", "S1-21", "S1-28"])
 
 multi("S1-05", "P1.13", 2, "A skydiver jumps from a plane. Which of these quantities about her fall are vectors? Choose all that apply.",
@@ -132,7 +132,7 @@ cols("S1-06", "P1.13", 2, "Is each quantity a scalar or a vector? Choose one ans
      ["scalar", "vector", "weight", "mass"], not_with=["S1-03", "S1-04", "S1-05", "S1-18", "S1-20", "S1-24"])
 
 cols("S1-07", "P1.13", 2, "Is each quantity a scalar or a vector? Choose one answer in each column.",
-     [("Acceleration", [o("Vector", True), o("Scalar", why="Acceleration has a direction: a car can speed up forwards or slow down. It is a vector.")]),
+     [("Acceleration", [o("Vector", True), o("Scalar", why="Acceleration is a vector. For example, a car moving forwards has a backwards acceleration when it brakes in a straight line.")]),
       ("Distance", [o("Scalar", True), o("Vector", why="Distance has a size only: it doesn't say which way.")]),
       ("Velocity", [o("Vector", True), o("Scalar", why="Velocity is speed in a given direction, so it is a vector. Speed is the scalar.")])],
      "Velocity and acceleration are vectors: each has a size and a direction. Distance (like speed) is a scalar.",
@@ -147,7 +147,7 @@ typed("S1-08", "P1.13", 1, "Speed is a scalar quantity. What is the name of the 
       ["velocity", "speed", "vector"],
       rw={"speed": "Speed is the scalar in the question. Speed in a given direction has its own name: velocity.",
           "acceleration": "Acceleration is how fast the velocity changes. Speed in a given direction is velocity.",
-          "displacement": "Displacement is distance in a given direction. Speed in a given direction is velocity.",
+          "displacement": "Displacement is the change in position from the start point to the end point, including direction. Speed in a given direction is velocity.",
           "momentum": "Momentum is mass × velocity. Speed in a given direction is velocity.",
           "force": "A force is a push or a pull. Speed in a given direction is velocity.",
           "distance": "Distance is a scalar, like speed. Speed in a given direction is velocity.",
@@ -158,7 +158,7 @@ typed("S1-08", "P1.13", 1, "Speed is a scalar quantity. What is the name of the 
       not_with=["S1-17", "S1-13"])
 
 typed("S1-09", "P1.13", 2, "Force is a vector quantity. Name a vector quantity that is not a force.", "One word or a short phrase",
-      ["velocity", "acceleration", "displacement", "momentum", "deceleration", "the velocity", "an acceleration", "gravitational field strength",
+      ["electric field", "gravitational field", "magnetic field", "change in velocity", "change in momentum", "velocity", "acceleration", "displacement", "momentum", "deceleration", "the velocity", "an acceleration", "gravitational field strength",
        "field strength", "magnetic field strength", "electric field strength", "velocity of a car", "the acceleration of a car"],
       ["force", "weight", "friction", "drag", "tension", "thrust", "upthrust", "air resistance", "normal reaction", "reaction force", "gravity", "gravitational force",
        "speed", "mass", "distance", "energy", "time", "temperature", "power", "charge", "pressure", "direction", "magnetic force", "electrostatic force", "lift"],
@@ -176,11 +176,11 @@ typed("S1-09", "P1.13", 2, "Force is a vector quantity. Name a vector quantity t
              ["speed", "mass", "distance", "energy", "time", "temperature", "power", "charge", "pressure"]},
           "direction": "Direction is what a vector has, not a quantity. Name a vector that is not a force: velocity or acceleration."},
       accept_if=[["velocity"], ["velocities"], ["acceleration"], ["deceleration"], ["displacement"], ["momentum"], ["field", "strength"]],
-      reject_words=["force", "forces", "weight", "friction", "drag", "tension", "thrust", "upthrust", "resistance", "not"],
+      reject_words=["force", "forces", "weight", "friction", "drag", "tension", "thrust", "upthrust", "resistance", "not", "magnitude", "size", "speed", "scalar"],
       not_with=["S1-26"])
 
 typed("S1-10", "P1.13", 2, "Mass is a scalar quantity. Name one other scalar quantity.", "One word or a short phrase",
-      ["speed", "distance", "time", "energy", "temperature", "power", "length", "volume", "density", "charge", "area", "work done", "work", "pressure",
+      ["capacitance", "specific latent heat", "spring constant", "refractive index", "air pressure", "mass density", "magnitude of velocity", "magnitude of acceleration", "period", "distance travelled", "speed of sound", "speed", "distance", "time", "energy", "temperature", "power", "length", "volume", "density", "charge", "area", "work done", "work", "pressure",
        "frequency", "resistance", "voltage", "kinetic energy", "the speed", "average speed", "current", "potential difference", "wavelength", "efficiency",
        "gravitational potential energy", "thermal energy", "heat", "half life", "activity", "specific heat capacity", "count rate", "speed of a car",
        "time taken", "electrical resistance", "pd", "p.d.", "electric charge", "electrical charge"],
@@ -199,7 +199,7 @@ typed("S1-10", "P1.13", 2, "Mass is a scalar quantity. Name one other scalar qua
           "deceleration": "Deceleration has a direction (against the motion), so it is a vector.",
           "force": "Every force has a direction, so force is a vector.",
           "weight": "Weight is a force, acting downwards, so it is a vector. Mass is the scalar.",
-          "displacement": "Displacement is distance in a given direction, so it is a vector. Distance is the scalar.",
+          "displacement": "Displacement is the change in position from the start point to the end point, including direction, so it is a vector. Distance is the scalar.",
           "momentum": "Momentum has a direction, so it is a vector.",
           "friction": "Friction is a force, so it is a vector.", "drag": "Drag is a force, so it is a vector.",
           "tension": "Tension is a force, so it is a vector.", "thrust": "Thrust is a force, so it is a vector.",
@@ -258,7 +258,7 @@ cols("S1-16", "P1.13", 2, "A ball hits a wall at 8 m/s and bounces straight back
      "Speed is 8 m/s before and after. Velocity includes direction, and the direction reversed, so the velocity changed.",
      ["speed", "velocity", "vector"], not_with=["S1-11", "S1-12"])
 
-multi("S1-15", "P1.13", 3, "A lift moves up at a steady 2 m/s. Later it moves down at a steady 2 m/s. Which of these are the same while it moves up as while it moves down? Choose all that apply.",
+multi("S1-15", "P1.13", 3, "A lift carrying the same passengers moves up at a steady 2 m/s. Later it moves down at a steady 2 m/s. Which of these are the same while it moves up as while it moves down? Choose all that apply.",
       [o("Its speed", True), o("Its mass", True), o("Its weight", True),
        o("Its velocity", why="The lift moves up one time and down the other. Velocity includes direction, so the velocities are different."),
        o("Its direction of motion", why="The lift moves up one time and down the other.")],
@@ -269,7 +269,7 @@ mcq("S1-17", "P1.13", 1, "Which of these describes velocity?",
     [o("Speed in a given direction", True),
      o("Speed in a given time", why="Speed already means distance in a given time. Velocity adds a direction: speed in a given direction."),
      o("Distance in a given direction", why="That is displacement. Velocity is speed in a given direction."),
-     o("Distance in a given time", why="Distance in a given time is speed, a scalar. Velocity adds a direction.")],
+     o("Distance in a given time", why="Average speed is distance travelled divided by time taken. Velocity also includes direction.")],
     "Velocity is speed in a given direction, so it is a vector. Speed (distance moved each second) is a scalar.",
     ["velocity", "speed", "vector"], not_with=["S1-08", "S1-13"])
 
@@ -312,7 +312,7 @@ mcq("S1-21", "P1.14", 1, "Why is force a vector quantity?",
     "A force always acts in a direction and has a size (in newtons). Size and direction: a vector.",
     ["force", "vector"], not_with=["S1-28", "S1-01", "S1-02", "S1-14", "S1-13"])
 
-mcq("S1-22", "P1.14", 2, "Two students push the same trolley at the same time, each with a force of 40 N. What else must you know to work out the resultant force on the trolley?",
+mcq("S1-22", "P1.14", 2, "Two students push the same trolley at the same time, each with a force of 40 N. What else must you know to work out the resultant of the two pushes?",
     [o("Which way each student pushes", True),
      o("How long each student pushes for", why="The time doesn't decide how the forces combine. Force is a vector, so you need their directions."),
      o("How heavy the trolley is", why="The trolley's mass or weight affects how it responds, not how the two pushes combine. Force is a vector, so you need their directions."),
@@ -321,17 +321,17 @@ mcq("S1-22", "P1.14", 2, "Two students push the same trolley at the same time, e
     ["force", "vector", "resultant force"], not_with=["S1-28", "S1-29"])
 
 typed("S1-23", "P1.14", 1, "In which direction does the weight of a ball act?", "A word or a short phrase",
-      ["down", "downwards", "downward", "vertically down", "vertically downwards", "straight down", "towards the earth", "towards the ground", "towards the centre of the earth",
+      ["downwards not up", "down not up", "down", "downwards", "downward", "vertically down", "vertically downwards", "straight down", "towards the earth", "towards the ground", "towards the centre of the earth",
        "to the centre of the earth", "towards earth", "down towards the ground", "down towards the earth", "downwards towards the ground", "downwards towards the earth",
        "towards the floor", "down to the ground", "towards the center of the earth", "downwards to the centre of the earth", "to the ground",
        "towards the earths centre", "towards the earths core", "in the direction of gravity", "down not up", "downwards not upwards"],
       ["up", "upwards", "upward", "sideways", "forwards", "backwards", "towards the sky", "in all directions", "no direction", "outwards", "it doesnt have a direction",
        "the way it is moving", "towards the ball", "not down", "not downwards", "up and down", "up or down", "upwards and downwards", "both ways",
        "away from the earth", "away from the ground", "upwards away from the ground", "up not down", "upwards not down", "upwards not downwards"],
-      ["down", "Downwards", "downwords", "vertically downwards", "towards the centre of the Earth", "Towards the ground.", "straight down", "to the ground",
+      ["down, not up", "down", "Downwards", "downwords", "vertically downwards", "towards the centre of the Earth", "Towards the ground.", "straight down", "to the ground",
        "towards Earth's centre", "towards the Earth's core", "in the direction of gravity", "down, not up", "downwards, not up", "down to the floor",
        "the way gravity pulls"],
-      ["up", "upwards", "sideways", "no direction", "in all directions", "the way it is moving", "not down", "up and down", "away from the earth",
+      ["parallel to the ground", "up from the floor", "up", "upwards", "sideways", "no direction", "in all directions", "the way it is moving", "not down", "up and down", "away from the earth",
        "horizontally"],
       "Weight is the force of gravity on the ball. It always acts downwards, towards the centre of the Earth, whichever way the ball is moving.",
       ["weight", "force", "vector", "direction"],
@@ -349,9 +349,9 @@ typed("S1-23", "P1.14", 1, "In which direction does the weight of a ball act?", 
           "away from the earth": "Weight pulls the ball towards the Earth: downwards.", "away from the ground": "Weight pulls the ball towards the ground: downwards.",
           "upwards away from the ground": "Weight pulls the ball towards the ground: downwards.",
           **{w: "It's the other way round: weight always acts downwards." for w in ["up not down", "upwards not down", "upwards not downwards"]}},
-      accept_if=[["down"], ["downwards"], ["downward"], ["ground"], ["floor"], ["earth"], ["centre", "earth"], ["center", "earth"],
+      accept_if=[["down"], ["downwards"], ["downward"], ["towards", "earth"], ["towards", "ground"], ["towards", "floor"], ["to", "ground"], ["to", "floor"], ["centre", "earth"], ["center", "earth"],
                  ["direction", "gravity"], ["gravity", "pulls"]],
-      reject_words=["sideways", "away", "outwards", "horizontally", "both", "either", "all", "sky", "or", "round", "around"], not_with=["S1-20"])
+      reject_words=["sideways", "away", "outwards", "horizontally", "both", "either", "all", "sky", "or", "round", "around", "parallel", "up", "upwards", "upward"], not_with=["S1-20", "S1-24"])
 
 twotier("S1-24", "P1.14", 2, "A bag of shopping has a mass of 5 kg and a weight of 50 N.",
         "Which of these two quantities is a vector?",
@@ -363,7 +363,7 @@ twotier("S1-24", "P1.14", 2, "A bag of shopping has a mass of 5 kg and a weight 
          o("They both depend on gravity, which pulls downwards.", why="Mass doesn't depend on gravity: the bag's mass is 5 kg anywhere. Only the weight is a force.", sup="Both of them"),
          o("Each one is just a number with a unit.", why="Weight acts downwards, so it is more than a size: it has a direction.", sup="Neither of them")],
         "Weight is a force, so it has a size and a direction (downwards): a vector. Mass has a size only: a scalar.",
-        ["weight", "mass", "force", "vector"], not_with=["S1-06", "S1-20"])
+        ["weight", "mass", "force", "vector"], not_with=["S1-06", "S1-20", "S1-23"])
 
 spot("S1-25", "P1.14", 2, "A box is pushed to the right with a force of 50 N. A friction force of 20 N acts on it to the left. A student works out the resultant force.",
      ["Push = 50 N to the right", "Friction = 20 N to the left", "Force is a scalar, so only the sizes matter.", "Resultant force = 50 + 20", "= 70 N to the right"], 2,
@@ -482,11 +482,11 @@ for desc, d1, t1, d2, t2, ts in [("A student walks 300 m in 200 s, then runs 600
                                  ("A train travels 9 km in 300 s, waits at a station for 120 s, then travels 6 km in 180 s.", 9000, 300, 6000, 180, 120)]:
     v.append({"desc": desc, "d1": d1, "t1": t1, "d2": d2, "t2": t2, "ts": ts, "answer": r6((d1 + d2) / (t1 + t2 + ts))})
 numeric("S2-05", "P1.4", 3, "{desc} Calculate the average speed for the whole journey.", "m/s", v,
-        "Average speed = total distance ÷ total time, including any time spent stopped. Don't take the mean of the two speeds: the slower part usually lasts longer.",
+        "Average speed = total distance ÷ total time, including any time spent stopped. A simple mean of two speeds gives the average speed only if the two stages take equal times and there are no stops.",
         ["average speed", "distance", "time"],
         wrong_from=["(d1/t1+d2/t2)/2", "(d1+d2)/(t1+t2)", "d1/t1", "d2/t2", "(d1+d2)/1000/(t1+t2+ts)"])
 
-numeric("S2-06", "P1.4", 2, "An athlete runs {d} m in {t} s. Calculate her average speed and give the unit.",
+numeric("S2-06", "P1.4", 2, "An athlete runs {d} m in {t} s. Calculate her average speed. Give your answer in SI units and include the unit.",
         {"ask": True, "accept": ["m/s", "m / s", "m/ s", "m /s", "m s-1", "ms-1", "m s^-1", "ms^-1", "m s⁻¹", "ms⁻¹", "m.s-1", "m.s^-1", "m.s⁻¹", "m/sec", "m / sec",
                                  "metres per second", "meters per second", "metre per second", "meter per second", "metres per sec", "meters per sec", "metre per sec",
                                  "m per s", "m per sec", "m per second", "metres per s", "meters per s", "metres/second", "meters/second", "metre/second", "meter/second",
@@ -523,9 +523,9 @@ spot("S2-09", "P1.4", 2, "A cyclist rides 3 km in 10 minutes. A student works ou
 spot("S2-10", "P1.4", 2, "A train travels 4800 m at an average speed of 40 m/s. A student works out the time taken.",
      ["Speed = distance ÷ time", "Time = distance × speed", "= 4800 × 40", "= 192 000 s"], 1,
      [o("Time = distance ÷ speed", True),
-      o("Time = speed ÷ distance", why="That is upside down: it gives 40 ÷ 4800, a tiny fraction of a second. Time = distance ÷ speed."),
-      o("Time = distance − speed", why="Speed = distance ÷ time is a divide, so rearranging it means dividing, not taking away. You can't take m/s away from m: time = distance ÷ speed."),
-      o("Time = speed − distance", why="Rearranging a divide equation needs a divide, not a subtraction, and this gives a negative time. Time = distance ÷ speed.")],
+      o("Time = speed ÷ distance", why="Speed ÷ distance gives units of 1/s, not seconds. To get a time, divide distance by speed."),
+      o("Time = distance − speed", why="Distance and speed have different units, so one can't be taken away from the other. Time = distance ÷ speed."),
+      o("Time = speed − distance", why="Speed and distance have different units, so one can't be taken away from the other. Time = distance ÷ speed.")],
      "Speed = distance ÷ time, so time = distance ÷ speed = 4800 ÷ 40 = 120 s. If unsure, put the numbers in first: 40 = 4800 ÷ t.",
      ["average speed", "rearranging"], carried=[2, 3])
 
@@ -534,11 +534,11 @@ twotier("S2-12", "P1.4", 2, "Runner A runs 200 m in 25 s. Runner B runs 300 m in
         [o("Runner A", True), o("Runner B", why="B runs further, but takes longer. A: 200 ÷ 25 = 8 m/s. B: 300 ÷ 40 = 7.5 m/s."),
          o("They have the same average speed", why="Work out each one: A: 200 ÷ 25 = 8 m/s. B: 300 ÷ 40 = 7.5 m/s.")],
         "Why?",
-        [o("A covers more distance each second.", True, sup="Runner A"),
-         o("B covers more distance in total.", why="Total distance isn't speed: B also takes longer. A covers 8 m each second, B 7.5 m.", sup="Runner B"),
+        [o("A covers more metres per second on average.", True, sup="Runner A"),
+         o("B covers more distance in total, over the whole run.", why="Total distance isn't speed: B also takes longer. On average A covers 8 m each second, B 7.5 m.", sup="Runner B"),
          o("B keeps running for longer.", why="Running for longer doesn't make a runner faster. Speed is the distance covered each second.", sup="Runner B"),
          o("Both run for less than a minute.", why="The times are different (25 s and 40 s), and so are the distances. Work out distance ÷ time for each.", sup="They have the same average speed")],
-        "Average speed = distance ÷ time. A: 200 ÷ 25 = 8 m/s. B: 300 ÷ 40 = 7.5 m/s. A covers more distance each second.",
+        "Average speed = distance ÷ time. A: 200 ÷ 25 = 8 m/s. B: 300 ÷ 40 = 7.5 m/s. On average, A covers more distance per second.",
         ["average speed"])
 
 v = []
@@ -578,13 +578,13 @@ mcq("S2-22", "P1.5", 2, "A student times a trolley between two marks with a stop
      o("They make the trolley roll at a steady speed.", why="Light gates don't change how the trolley moves. They time it without a person's reaction time."),
      o("They measure the distance as well as the time.", why="Light gates only time the trolley. You still measure the distance between them with a ruler."),
      o("They let the trolley start without being pushed.", why="Light gates don't start the trolley. They time it without a person's reaction time.")],
-    "A person starting and stopping a stopwatch adds their reaction time (about 0.2 s) at each end. Light gates connected to a timer start and stop automatically.",
+    "A person may start and stop a stopwatch late, and the two delays can differ, making the measured time too long or too short. Light gates connected to a timer start and stop automatically.",
     ["light gate", "reaction time", "practical"], not_with=["S2-21"])
 
 cols("S2-23", "P1.5", 2, "A student wants to find out whether a toy car is faster at the bottom of a ramp when the ramp is higher. Choose one answer in each column.",
      [("Independent variable", [o("The height of the ramp", True), o("The speed at the bottom", why="The speed is what she measures, so it is the dependent variable."),
                                 o("The mass of the car", why="The mass of the car should be kept the same: a control variable."),
-                                o("The time taken to roll down", why="The time changes when she changes the height. She measures it; she doesn't choose it.")]),
+                                o("The time taken to roll down", why="The total time to roll down may change with ramp height, but it is not the quantity she deliberately changes.")]),
       ("Dependent variable", [o("The speed at the bottom", True), o("The height of the ramp", why="The height is what she changes, so it is the independent variable."),
                               o("The mass of the car", why="The mass of the car should be kept the same: a control variable."),
                               o("The length of the ramp", why="The length of the ramp should be kept the same: a control variable. She measures the speed at the bottom.")]),
@@ -599,7 +599,7 @@ mcq("S2-24", "P1.5", 1, "A student times a toy car rolling down a ramp. How can 
      o("Use a heavier car so that it rolls more steadily.", why="Changing the car adds another variable. Repeat each run and take a mean."),
      o("Time just one run very carefully at each height.", why="One run can't show up an odd result. Repeat each run and take a mean."),
      o("Change the ramp height for each repeat.", why="Repeats must be at the same height, or they aren't repeats. Repeat each run and take a mean.")],
-    "Repeat each measurement, leave out any anomalous result, and calculate the mean. Repeats for each setting, not more settings, make the results reliable.",
+    "Repeat each measurement. Check any anomalous result and repeat it if possible; leave it out if it is unreliable, then calculate the mean. Repeats for each setting, not more settings, make the results reliable.",
     ["mean", "reliable", "practical"])
 
 v = []
@@ -608,7 +608,7 @@ for th, d, ts in [("a toy car", "1.20", (2.2, 2.5, 2.5)), ("a toy car", "0.90", 
     t1, t2, t3 = ts
     f = "%.1f" if all(round(x, 1) == x for x in ts) else "%.2f"
     v.append({"th": th, "d": d, "t1": f % t1, "t2": f % t2, "t3": f % t3, "answer": r6(float(d) / ((t1 + t2 + t3) / 3))})
-numeric("S2-25", "P1.5", 2, "A student times {th} as it rolls {d} m along a flat floor. She repeats the run three times. Her times are {t1} s, {t2} s and {t3} s. Calculate the average speed, using the mean time.", "m/s", v,
+numeric("S2-25", "P1.5", 2, "A student times {th} as it rolls {d} m along a flat floor. She carries out three runs in total. Her times are {t1} s, {t2} s and {t3} s. Calculate the average speed, using the mean time.", "m/s", v,
         "Mean time = (t₁ + t₂ + t₃) ÷ 3. Then average speed = distance ÷ mean time.",
         ["average speed", "mean", "practical"], wrong_from=["d/t1", "d/t3", "d/(t1+t2+t3)", "(t1+t2+t3)/3/d"], not_with=["S2-20"])
 
@@ -639,7 +639,7 @@ mcq("S2-28", "P1.5", 3, "A student lets a ball roll from rest down a ramp. She m
      o("The ramp is sloping, so the distance is too long.", why="The ramp's length is the distance the ball travels, so it is the right distance. The ball speeds up, so this is an average."),
      o("Speed at the bottom needs the mass of the ball.", why="Speed doesn't depend on mass in this calculation. The ball speeds up, so distance ÷ time gives the average."),
      o("Distance ÷ time gives the acceleration, not speed.", why="Distance ÷ time gives a speed. Acceleration is change in velocity ÷ time. Here it is the average speed.")],
-    "The ball speeds up as it rolls, so distance ÷ time gives its average speed. To find the speed at the bottom, time it over a short distance just after the bottom, for example with a light gate.",
+    "The ball speeds up as it rolls, so distance ÷ time gives its average speed. To estimate the speed at the bottom, time it over a very short known distance at the bottom, for example with a light gate.",
     ["average speed", "practical"], not_with=["S2-20"])
 
 mcq("S2-29", "P1.5", 2, "A trolley rolls down a ramp. A card fixed to the trolley passes through one light gate, which measures how long the card blocks the beam. What else must be measured to find the trolley's speed as it passes the gate?",
@@ -647,7 +647,7 @@ mcq("S2-29", "P1.5", 2, "A trolley rolls down a ramp. A card fixed to the trolle
      o("The height of the card", why="While the beam is blocked, the trolley moves forward by the card's length (along the direction of motion), not its height."),
      o("The length of the ramp", why="The time is for the card passing the gate, so the distance must be the card's length, not the ramp's."),
      o("The height of the ramp", why="The height may change the speed, but it isn't needed to calculate it. Speed = length of card ÷ time the beam is blocked.")],
-    "In the time the beam is blocked, the trolley moves the length of the card. So speed = length of card ÷ time.",
+    "In the time the beam is blocked, the trolley moves the length of the card. Length of card ÷ blocking time gives the average speed over that short interval.",
     ["light gate", "speed", "practical"], not_with=["S2-30"])
 
 v = []
@@ -670,23 +670,23 @@ def G(pts, xm, xs, ym, ys, xl="time in s", yl="distance in m", label=None, pts2=
 
 mcq("S3-01", "P1.3", 1, "What does the gradient of a distance-time graph show?",
     [o("Speed", True),
-     o("Acceleration", why="The gradient of a velocity-time graph gives acceleration. On a distance-time graph the gradient is distance ÷ time: speed."),
-     o("Distance travelled", why="Distance is read straight off the vertical axis. The gradient (distance ÷ time) gives speed."),
-     o("Time taken", why="Time is read off the horizontal axis. The gradient (distance ÷ time) gives speed.")],
+     o("Acceleration", why="The gradient of a velocity-time graph gives acceleration. On a distance-time graph the gradient is change in distance ÷ change in time: speed."),
+     o("Distance travelled", why="Distance is read straight off the vertical axis. The gradient (change in distance ÷ change in time) gives speed."),
+     o("Time taken", why="Time is read off the horizontal axis. The gradient (change in distance ÷ change in time) gives speed.")],
     "Gradient = change in distance ÷ change in time = speed. Steeper line, greater speed.",
     ["gradient", "speed", "distance-time graph"], not_with=["S3-23"])
 
 cols("S3-02", "P1.3", 1, "What does each shape of line on a distance-time graph show? Choose one answer in each column.",
-     [("A horizontal line", [o("Stationary", True), o("Constant speed", why="A horizontal line means the distance isn't changing, so the object isn't moving. (On a velocity-time graph a horizontal line means constant speed.)"),
+     [("A horizontal line", [o("Stationary", True), o("Moving at a steady speed", why="A horizontal line has zero gradient, so the object is stationary. A steady speed that isn't zero gives a straight sloping line."),
                              o("Speeding up", why="The distance isn't changing at all, so the object is stationary."), o("Slowing down", why="The distance isn't changing at all, so the object is stationary.")]),
-      ("A straight line sloping up", [o("Constant speed", True), o("Stationary", why="The distance is increasing, so the object is moving."),
+      ("A straight line sloping up", [o("Moving at a steady speed", True), o("Stationary", why="The distance is increasing, so the object is moving."),
                                       o("Speeding up", why="A straight line has a constant gradient, so the speed is constant. A line that gets steeper shows speeding up."),
                                       o("Slowing down", why="A straight line has a constant gradient, so the speed is constant.")]),
       ("A curve that gets steeper", [o("Speeding up", True), o("Stationary", why="The distance is increasing, so the object is moving."),
-                                     o("Constant speed", why="Constant speed gives a straight line. A gradient that keeps increasing means the speed is increasing."),
+                                     o("Moving at a steady speed", why="A steady speed gives a straight line. A gradient that keeps increasing means the speed is increasing."),
                                      o("Slowing down", why="A curve that gets less steep shows slowing down. Steeper and steeper means faster and faster.")])],
      "On a distance-time graph, gradient = speed. Horizontal: stationary. Straight sloping line: constant speed. Getting steeper: speeding up. Getting less steep: slowing down.",
-     ["distance-time graph", "gradient", "stationary"], not_with=["S3-12", "S3-13", "S3-18", "S3-23"])
+     ["distance-time graph", "gradient", "stationary"], not_with=["S3-12", "S3-13", "S3-18", "S3-23", "S3-09"])
 
 # Gradient = speed: a) straight line from the origin, b) a later section (change in distance ÷ change in time), c) km and minutes to m/s.
 v = []
@@ -768,7 +768,7 @@ for who, xm, xs, ym, ys, pts in [("a cyclist", 50, 10, 200, 50, [[0, 0], [10, 50
     for i, (x, y) in enumerate(pts):
         d["x%d" % i], d["y%d" % i] = x, y
     v.append(d)
-numeric("S3-08", "P1.3", 2, "The graph shows the whole journey of {who}. Calculate the average speed for the whole journey.", "m/s", v,
+numeric("S3-08", "P1.3", 2, "The graph shows the motion of {who}. Calculate the average speed over the whole time shown, including any time stationary.", "m/s", v,
         "Average speed = total distance ÷ total time, and the total time includes the time spent stationary.",
         ["average speed", "distance-time graph"], wrong_from=["D/Tm", "T/D"],
         graph=G([["{x%d}" % i, "{y%d}" % i] for i in range(5)], "{xm}", "{xs}", "{ym}", "{ys}"))
@@ -813,7 +813,7 @@ typed("S3-12", "P1.3", 1, "Part of a distance-time graph is a horizontal line. W
        "it stays in the same place", "distance is not changing", "not moving it has stopped", "it is staying still", "it stays still", "it is keeping still",
        "0 metres per second", "speed is 0 metres per second", "no movement", "no motion", "the distance stays the same", "the distance is the same",
        "the distance is constant", "the distance is not changing", "distance stays constant"],
-      ["constant speed", "moving at a constant speed", "steady speed", "constant velocity", "moving", "speeding up", "accelerating", "slowing down", "decelerating",
+      ["its speed is not zero", "speed is not zero", "its speed isnt zero", "constant speed", "moving at a constant speed", "steady speed", "constant velocity", "moving", "speeding up", "accelerating", "slowing down", "decelerating",
        "still moving", "same speed", "it is moving at a constant speed", "constant", "no acceleration", "zero acceleration", "travelling at constant speed",
        "it is moving", "it is still moving", "not stationary", "it is not stationary", "not at rest", "it is not at rest", "not stopped", "it has not stopped",
        "hasnt stopped", "it hasnt stopped", "moving slowly", "it is moving slowly"],
@@ -823,7 +823,7 @@ typed("S3-12", "P1.3", 1, "Part of a distance-time graph is a horizontal line. W
        "it stays in one place", "its position doesn't change", "the object is at rest", "it is not moving at all", "the speed is 0 m/s",
        "stationary for a few seconds", "it stopped for 20 seconds", "it has stopped moving each time", "it stayed still", "it stood still",
        "the speed is zero metres per second", "it is stationary for 10 seconds"],
-      ["constant speed", "steady speed", "constant velocity", "still moving", "no acceleration", "moving", "it is moving at a steady speed",
+      ["never stationary", "its speed is not zero", "constant speed", "steady speed", "constant velocity", "still moving", "no acceleration", "moving", "it is moving at a steady speed",
        "it travels the same distance every second", "it moves the same distance each second", "it is still moving", "not stationary", "moving slowly",
        "it is slowing down to a stop", "constant speed then stops", "it travels the same distance every second", "it covers the same distance per second",
        "the distance it moves each second is the same", "same distance each second", "the distance is the same every second"],
@@ -855,22 +855,22 @@ typed("S3-12", "P1.3", 1, "Part of a distance-time graph is a horizontal line. W
                  ["distance", "stays", "same"], ["distance", "remains", "same"], ["distance", "stays", "constant"], ["distance", "remains", "constant"],
                  ["distance", "unchanged"], ["standing", "still"], ["stays", "still"], ["staying", "still"], ["stayed", "still"], ["stood", "still"], ["stands", "still"],
                  ["keeps", "still"], ["keeping", "still"], ["remains", "still"], ["not", "going", "anywhere"], ["isnt", "going", "anywhere"]],
-      reject_words=["speeding", "slowing", "slowly", "accelerating", "accelerates", "decelerating", "decelerates", "faster", "slower", "quickly",
+      reject_words=["never", "speeding", "slowing", "slowly", "accelerating", "accelerates", "decelerating", "decelerates", "faster", "slower", "quickly",
                     "then"],
       not_with=["S3-02", "S3-23"])
 
 typed("S3-13", "P1.3", 2, "The line on a distance-time graph gets steeper and steeper. What is happening to the object's speed?", "A few words",
-      ["speeding up", "it is speeding up", "getting faster", "it is getting faster", "going faster", "increases",
+      ["it goes up", "it is going up", "going up", "goes up", "getting greater", "it is getting greater", "speeding up", "it is speeding up", "getting faster", "it is getting faster", "going faster", "increases",
        "it increases", "speed increases", "the speed increases", "rising", "getting bigger", "faster", "speed is going up", "the speed goes up", "it speeds up",
        "speed up", "it gets quicker", "speed rises", "getting quicker"],
       ["slowing down", "getting slower", "constant", "it is constant", "staying the same", "stays the same", "zero",
        "stationary", "constant speed", "it is slowing down", "decreases", "acceleration is increasing", "its acceleration is increasing", "increasing acceleration",
        "acceleration increases", "its acceleration increases", "acceleration increasing", "it has increasing acceleration", "acceleration is getting bigger",
        "its acceleration is getting bigger", "acceleration is greater", "the acceleration is going up"],
-      ["increasing", "Increasing", "incresing", "speeding up", "It's getting faster.", "accelerating", "the speed increases", "it is increasing", "the speed is increasing", "it's accelerating",
+      ["it goes up", "going up", "increasing", "Increasing", "incresing", "speeding up", "It's getting faster.", "accelerating", "the speed increases", "it is increasing", "the speed is increasing", "it's accelerating",
        "speed is going up", "the speed goes up", "it speeds up", "speed up", "it gets quicker", "speed rises", "the speed is getting higher", "it goes faster and faster"],
-      ["decreasing", "slowing down", "constant", "stays the same", "decelerating", "stationary", "decreases", "it is decreasing", "the speed is decreasing", "decresing",
-       "its acceleration is increasing", "acceleration is increasing", "increasing acceleration", "the acceleration increases", "it goes up", "terminal acceleration",
+      ["the distance is increasing", "decreasing", "slowing down", "constant", "stays the same", "decelerating", "stationary", "decreases", "it is decreasing", "the speed is decreasing", "decresing",
+       "its acceleration is increasing", "acceleration is increasing", "increasing acceleration", "the acceleration increases", "terminal acceleration",
        "the acceleration is getting greater"],
       "Gradient = speed. A line that gets steeper has an increasing gradient, so the speed is increasing.",
       ["gradient", "speed", "distance-time graph"],
@@ -888,7 +888,7 @@ typed("S3-13", "P1.3", 2, "The line on a distance-time graph gets steeper and st
               "acceleration is greater", "the acceleration is going up"]}},
       accept_if=[["increasing"], ["increases"], ["increase"], ["faster"], ["speeding", "up"], ["speed", "up"], ["speeds", "up"], ["accelerating"], ["accelerates"],
                  ["bigger"], ["greater"], ["higher"], ["rising"], ["rises"], ["quicker"]],
-      reject_words=["not", "decreasing", "decreases", "decrease", "slower", "slowing", "down", "constant", "same", "steady", "less", "smaller", "lower", "decelerating",
+      reject_words=["not", "distance", "decreasing", "decreases", "decrease", "slower", "slowing", "down", "constant", "same", "steady", "less", "smaller", "lower", "decelerating",
                     "acceleration", "terminal"],
       not_with=["S3-02", "S3-09", "S3-23", "S3-18"])
 
@@ -924,14 +924,14 @@ mcq("S3-17", "P1.3", 2, "A student records how far a toy car has rolled along a 
 cols("S3-18", "P1.3", 3, "A car slows down as it comes to a red traffic light, waits there, then pulls away and speeds up. What shape does each part of its distance-time graph have? Choose one answer in each column.",
      [("Slowing down", [o("Curve getting less steep", True), o("Curve getting steeper", why="Getting steeper means speeding up. Slowing down: the gradient gets smaller."),
                         o("Horizontal line", why="A horizontal line means stationary. While slowing down the car is still moving, so the line still slopes up, less and less steeply."),
-                        o("Line sloping down", why="On a distance-time graph the distance can't fall just because the car slows. Slowing down: the line gets less steep. (A line sloping down belongs on a velocity-time graph.)")]),
+                        o("Line sloping down", why="On a distance-time graph the distance can't fall just because the car slows. Slowing down: the line gets less steep. A line sloping down would mean it was heading back towards where it started.")]),
       ("Waiting", [o("Horizontal line", True), o("Curve getting steeper", why="While waiting the car doesn't move, so the distance stays the same: a horizontal line."),
                    o("Curve getting less steep", why="While waiting the car doesn't move, so the distance stays the same: a horizontal line."),
                    o("Line sloping down", why="A stationary car's distance stays the same: a horizontal line. It doesn't go back down.")]),
       ("Pulling away", [o("Curve getting steeper", True), o("Curve getting less steep", why="Getting less steep means slowing down. Speeding up: the gradient gets bigger."),
                         o("Horizontal line", why="A horizontal line means stationary. Pulling away, the car moves faster and faster: the line gets steeper."),
                         o("Line sloping down", why="The distance keeps increasing as the car moves away: the line curves upwards, getting steeper.")])],
-     "Gradient = speed. Slowing down: curve getting less steep. Stationary: horizontal. Speeding up: curve getting steeper. The distance never goes down when a car slows; that shape belongs to a velocity-time graph.",
+     "Gradient = speed. Slowing down: curve getting less steep. Stationary: horizontal. Speeding up: curve getting steeper. A line sloping down would mean the car was heading back, not slowing down.",
      ["distance-time graph", "gradient", "stationary"], not_with=["S3-02", "S3-10", "S3-13", "S3-09"])
 
 v = []
@@ -1000,10 +1000,10 @@ spot("S1-61", "P1.13", 1, "A student writes a definition.",
      ["A scalar quantity has a size only.", "Mass and speed are examples of scalars.", "A vector quantity has a direction only.", "Velocity and force are examples of vectors."], 2,
      [o("A vector quantity has a size and a direction.", True),
       o("A vector quantity has a size only.", why="That is a scalar. A vector has a direction as well."),
-      o("A vector quantity has a direction and a unit.", why="Scalars have units too. A vector has a size and a direction."),
+      o("A vector quantity has a direction but no magnitude.", why="A vector must have both magnitude and direction."),
       o("A vector quantity has a size and a unit.", why="Scalars have a size and a unit too. A vector also has a direction.")],
      "A vector has a size and a direction. Examiners often see answers that give only the direction.",
-     ["vector", "scalar", "magnitude"], practice=True)
+     ["vector", "scalar", "magnitude"], practice=True, not_with=["S1-01", "S1-02", "S1-14", "S1-13", "S1-21"])
 
 spot("S1-62", "P1.13", 2, "A student describes a runner going round a circular track at a steady 6 m/s.",
      ["The runner's speed is 6 m/s all the way round.", "Speed is a scalar, so it has a size only.", "The runner's velocity stays the same all the way round.", "Velocity is a vector, so it includes direction."], 2,
@@ -1012,13 +1012,13 @@ spot("S1-62", "P1.13", 2, "A student describes a runner going round a circular t
       o("The runner's speed keeps changing all the way round.", why="The speed is a steady 6 m/s, as the first line says. It is the velocity that changes, because the direction changes."),
       o("The runner's speed keeps increasing all the way round.", why="The speed is a steady 6 m/s, as the first line says. It is the velocity that changes, because the direction changes.")],
      "Going round a bend at a steady speed, the direction changes, so the velocity changes even though the speed doesn't.",
-     ["velocity", "speed", "vector"], practice=True)
+     ["velocity", "speed", "vector"], practice=True, not_with=["S1-11", "S1-12", "S1-15", "S1-16"])
 
 spot("S1-63", "P1.14", 1, "A student explains why force is a vector.",
      ["Force is measured in newtons.", "A force always acts in a particular direction.", "So force has a size only.", "This means that force is a vector."], 2,
-     [o("So force has a size and a direction.", True),
+     [o("So force has both size and direction.", True),
       o("So force has a direction instead of a size.", why="A force has a size too, measured in newtons, as the first line says. A vector has a size and a direction."),
-      o("So force has a direction and a unit.", why="Scalars such as mass have a unit too, so a unit doesn't make force a vector. Force has a size and a direction."),
+      o("So force has a unit as well as a size.", why="Line 1 says it acts in a direction. A vector must have both magnitude and direction."),
       o("So force has a size and a speed.", why="A force needn't move anything: a book resting on a table has forces on it but no speed. Force is a vector because it has a size and a direction.")],
      "A force has a size (in newtons) and acts in a direction, so it is a vector.",
      ["force", "vector"], practice=True)
@@ -1055,9 +1055,9 @@ spot("S2-62", "P1.4", 2, "A runner runs at an average speed of 4 m/s for 3 minut
 spot("S2-63", "P1.5", 1, "A student plans an investigation into how the height of a ramp affects the speed of a toy car at the bottom.",
      ["I will change the height of the ramp.", "This is the dependent variable.", "I will measure the speed at the bottom with a light gate.", "I will use the same car each time."], 1,
      [o("This is the independent variable.", True),
-      o("This is the control variable.", why="A control variable is kept the same, like the car. The height is changed on purpose: the independent variable."),
+      o("This is the outcome I record.", why="The outcome recorded is the speed at the bottom. The height is changed on purpose: the independent variable."),
       o("This is a categoric variable.", why="Height can take any value, so it is continuous. It is the variable being changed: the independent variable."),
-      o("This is the measured variable.", why="The speed is what is measured. The height is what is changed: the independent variable.")],
+      o("This is a variable I must keep constant.", why="The student deliberately changes the height. That makes it the independent variable.")],
      "Independent variable: the one you change (height). Dependent variable: the one you measure (speed). Control variables: the ones you keep the same (the car).",
      ["independent variable", "dependent variable"], practice=True)
 
@@ -1091,7 +1091,7 @@ spot("S3-62", "P1.3", 1, "The graph shows a cyclist's journey. A student describ
      ["gradient", "speed", "distance-time graph"], practice=True,
      graph=G([[0, 0], [60, 300]], 60, 10, 300, 50))
 
-spot("S3-63", "P1.3", 2, "The graph shows two runners, A and B. A student compares them.",
+spot("S3-63", "P1.3", 2, "Two runners, A and B, set off together from the same starting line on a straight track. The graph shows their distance-time graphs. A student compares them.",
      ["Both runners start from the same place at the same time.", "Line A is steeper than line B.", "So runner A has a smaller speed than runner B.", "Runner A's speed is 200 ÷ 40 = 5 m/s."], 2,
      [o("So runner A has a greater speed than runner B.", True),
       o("So runner A has the same speed as runner B.", why="The lines have different gradients, so the speeds are different. Both runners reach 200 m, but A gets there sooner: A is faster."),
