@@ -107,7 +107,7 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 - The 1 to 5 rating buttons keep their agreed red, amber and green.
 - Nothing yet is a dash, never 0%.
 - **Not enough answers yet** (John, 22 Dec): build in a threshold, or show an early result differently, "eg. smaller/fainter". The numbers are *ours*: 5 answers for a star; 10 answers across at least 3 stars for a topic; one teacher-marked piece with 10 or more marks on a topic counts by itself. Self-marked answers don't count towards it. The build reads these from `RULES.judge` in `star-rules.js`.
-- An early result keeps its box, pale with a thin outline in its usual colour, and shows "4 of 10" in place of the percentage. It turns solid once there are enough. Same style as the teacher view; ChatGPT may improve it for both.
+- An early result keeps its box, pale with a thin outline in its usual colour, and shows "4 answers" in place of the percentage. The full "4 of 10 answers" shows once the topic is opened. It turns solid once there are enough. Same style as the teacher view; ChatGPT may improve it for both.
 - Marks lost are a fact, so the improving page can follow a single quiz.
 - The teacher view is still changing. Whatever it settles on, this follows.
 
