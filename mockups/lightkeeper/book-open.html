@@ -10,7 +10,7 @@ h1{font:800 1.6rem var(--font-head);margin:0}
 .ob-shelf button{padding:0;min-height:0;background:none;border:2px solid transparent;border-radius:6px;width:54px;height:69px;overflow:hidden}
 .ob-shelf button img{width:100%;height:100%;object-fit:cover;display:block}
 .ob-shelf button[aria-pressed=true]{border-color:var(--acc-gold)}
-.ob-stage{--W:min(34vw,380px,calc((100vh - 290px) / 1.2725));--H:calc(var(--W)*1.2725);width:calc(var(--W)*2);height:var(--H);perspective:2400px;display:flex;justify-content:center}
+.ob-stage{--W:min(max(34vw,min(46vw,190px)),380px,calc((100vh - 290px) / 1.2725));--H:calc(var(--W)*1.2725);width:calc(var(--W)*2);height:var(--H);perspective:2400px;display:flex;justify-content:center}
 .ob-book{position:relative;width:var(--W);height:var(--H);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
 .ob-book.ob-open{transform:translateX(calc(var(--W)/2))}
 .ob-page{position:absolute;inset:0;background:var(--rbg) 100% 0/200% 100% no-repeat;color:var(--paper-ink);box-shadow:0 18px 40px rgba(0,0,0,.6)}
@@ -23,7 +23,7 @@ h1{font:800 1.6rem var(--font-head);margin:0}
 /* text windows on each page */
 .ob-win{position:absolute;overflow:hidden;color:transparent}
 .ob-win *{color:transparent!important}
-.ob-head{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ob-head{position:absolute;left:0;width:100%;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
 .ob-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .18s}
 .ob-strip{position:absolute;top:0;left:0;height:100%;width:var(--pw);column-width:var(--pw);column-gap:var(--gap);column-fill:auto;font:16px/1.55 Georgia,"Times New Roman",serif;hyphens:auto;text-align:justify}
 .ob-strip p{margin:0;text-indent:1.4em}
@@ -36,7 +36,8 @@ h1{font:800 1.6rem var(--font-head);margin:0}
 .ob-plate .k{font:italic .78rem Georgia,serif;color:var(--paper-mut);letter-spacing:.06em}
 .ob-plate .t{font-size:1.25rem;line-height:1.25;margin:.5em 0 .3em}
 .ob-plate .w{font:italic .82rem Georgia,serif;color:var(--paper-mut);margin-top:.8em}
-.ob-ctrl{display:flex;gap:12px;align-items:center;min-height:var(--tap)}
+.ob-ctrl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-items:center;min-height:var(--tap);max-width:100%}
+.ob-ctrl .nav{display:flex;gap:12px;align-items:center}
 .ob-ctrl .pg{min-width:7em;text-align:center;color:var(--dim)}
 .hide{visibility:hidden}
 .ob-lock{width:54px;height:69px;border-radius:6px;border:2px dashed var(--edge2);box-sizing:border-box}
@@ -58,7 +59,7 @@ const SAMPLE={t:"The War of the Worlds",a:"H.G. Wells",cover:"war-of-the-worlds.
 /* demo students have no history, so books are taken in the demo's topic order (Radioactivity first, as in student.js) */
 const PRI=[7,1,2,3,4,6,5,8],DONE=window.LK_ARMS&&LK_ARMS(LK_RULES.book)?LK_ARMS(LK_RULES.book).sort((x,y)=>PRI.indexOf(x)-PRI.indexOf(y)):null,Q=location.search;
 const LIST=DONE?BOOKS.slice(0,DONE.length):[...BOOKS,SAMPLE];
-const ARMS=["Forces","Electricity","Waves","Energy","Solids, liquids and gases","Magnetism","Radioactivity","Astrophysics"];
+const ARMS=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"];
 const qArm=+((Q.match(/[?&]arm=(\d)/)||[])[1]||0);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let cur=Math.min(LIST.length-1,+((Q.match(/[?&]b=(\d)/)||[])[1]||LIST.length)-0),open=false,sp=0,N=1;if(!(cur>=0))cur=LIST.length-1;if(DONE&&qArm&&!/[?&]b=/.test(Q)&&DONE.includes(qArm))cur=DONE.indexOf(qArm);
@@ -101,7 +102,8 @@ function layout(){const g=geom();
 let CSSV=null;
 function cssv(){if(CSSV)return CSSV;const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();CSSV={ink:v("--paper-ink"),mut:v("--paper-mut")};return CSSV}
 function svgFor(g,idx,head){const c=cssv(),strip=document.querySelector("#wr .ob-strip").innerHTML,W=g.pw,H=HH+g.th;
- const css=`*{box-sizing:border-box}.h{height:${HH}px;font:italic 12.5px Georgia,serif;letter-spacing:.06em;color:${c.mut};text-align:center;white-space:nowrap;overflow:hidden}
+ const hm=document.createElement("canvas").getContext("2d");hm.font="italic 12.5px Georgia,serif";const hw=hm.measureText(head).width+head.length*.75,HF=Math.max(10.5,Math.min(12.5,12.5*W*.96/hw));
+ const css=`*{box-sizing:border-box}.h{height:${HH}px;font:italic ${HF}px Georgia,serif;letter-spacing:.06em;color:${c.mut};text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .clip{position:relative;width:${W}px;height:${g.th}px;overflow:hidden}
  .s{position:absolute;top:0;left:0;height:100%;width:${W}px;column-width:${W}px;column-gap:${GAP}px;column-fill:auto;font:16px/1.55 Georgia,"Times New Roman",serif;hyphens:auto;-webkit-hyphens:auto;text-align:justify;color:${c.ink};transform:translateX(${-idx*(W+GAP)}px)}
  .s p{margin:0;text-indent:1.4em}.s p.first{text-indent:0}.s p.first::first-letter{float:left;font-size:3.05em;line-height:.85;padding:.05em .08em 0 0}
@@ -131,7 +133,7 @@ function turn(d){const k=sp+d;if(k<0||k>=N)return;const cs=document.querySelecto
  setTimeout(()=>{sp=k;show().then(()=>cs.forEach(c=>c.style.opacity=1));ctrl()},180)}
 function ctrl(){const bk=LIST[cur],C=document.getElementById("ctrl");
  if(!open){C.innerHTML='<button class="main" id="op">Open the book</button>';document.getElementById("op").onclick=()=>setOpen(true);return}
- C.innerHTML='<button id="cl">Close the book</button><button class="quiet" id="pv" '+(sp?'':'disabled')+' aria-label="Previous pages">←</button><span class="pg">Pages '+(sp+1)+' of '+N+'</span><button class="quiet" id="nx" '+(sp<N-1?'':'disabled')+' aria-label="Next pages">→</button><button class="quiet" id="rd">'+(bk.url?"Read it free":"Borrow it")+'</button>';
+ C.innerHTML='<button id="cl">Close the book</button><span class="nav"><button class="quiet" id="pv" '+(sp?'':'disabled')+' aria-label="Previous pages">←</button><span class="pg">Page '+(sp+1)+' of '+N+'</span><button class="quiet" id="nx" '+(sp<N-1?'':'disabled')+' aria-label="Next pages">→</button></span><button class="quiet" id="rd">'+(bk.url?"Read it free":"Borrow it")+'</button>';
  document.getElementById("cl").onclick=()=>setOpen(false);document.getElementById("pv").onclick=()=>turn(-1);document.getElementById("nx").onclick=()=>turn(1);
  document.getElementById("rd").onclick=()=>{if(bk.url)window.open(bk.url,"_blank","noopener")}}
 function setOpen(o){open=o;if(!o){sp=0;show()}document.getElementById("book").classList.toggle("ob-open",o);ctrl()}

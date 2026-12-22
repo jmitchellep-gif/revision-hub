@@ -39,7 +39,7 @@ h1{font:800 30px/1.15 var(--font-head);margin:14px 0 4px}
 .art{font:600 var(--fs-cap) var(--font-body);color:var(--dim);margin:4px 0 0}
 .line{margin:16px 0 0;font:500 var(--fs)/1.5 var(--font-body)}
 .earn{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--panel2);font:700 var(--fs-small)/1.4 var(--font-body);color:var(--mut)}
-.earn b{color:var(--acc-gold)}
+.earn b{color:var(--arm)}
 blockquote{margin:22px 0 0;padding:0 0 0 16px;border-left:3px solid var(--acc-gold);font:italic 400 18px/1.55 var(--font-quote);color:var(--ink)}
 blockquote cite{display:block;margin-top:8px;font:600 var(--fs-cap)/1.4 var(--font-body);font-style:normal;color:var(--mut)}
 blockquote cite b{color:var(--ink)}
@@ -96,7 +96,7 @@ const A=window.LK_ARTEFACTS,Q=location.search,esc=s=>String(s).replace(/[&<>"]/g
 const id=(Q.match(/[?&]a=([\w-]+)/)||[])[1]||"curie-notebook";
 const a=A.find(x=>x.id===id)||A[6];
 const TOPIC=["Forces and motion","Electricity","Waves","Energy resources and energy transfers","Solids, liquids and gases","Magnetism and electromagnetism","Radioactivity and particles","Astrophysics"];
-const SHORT=["Forces","Electricity","Waves","Energy","Solids, liquids and gases","Magnetism","Radioactivity","Astrophysics"];
+const SHORT=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"];
 document.documentElement.style.setProperty("--arm",`var(--arm${a.t})`);
 
 /* found? LK_RULES.artefact in artefacts.js (John 22 Dec: the arm's first star lit) */

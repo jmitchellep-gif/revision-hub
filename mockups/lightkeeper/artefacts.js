@@ -24,18 +24,18 @@ window.LK_ARTEFACTS=[
    ["NASA Moon fact sheet: surface gravity 1.62 m/s²","https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"]]},
  {id:"tesla-coil",t:2,name:"Tesla coil",
   made:"Nikola Tesla's high-frequency coil, 1890s",
-  line:"Tesla's coil made voltages of hundreds of thousands of volts that reversed direction about a million times a second.",
+  line:"Tesla's coil made voltages of hundreds of thousands of volts that alternated at about a million cycles a second.",
   quote:{text:"I can make these streams of light visible to all, by touching with the metallic object one of the terminals as before, and approaching my free hand to the brass sphere, which is connected to the second terminal of the coil… you see streams of light now break forth from my finger tips and from the whole hand.",
    who:"Nikola Tesla",where:"\"On Light and Other High Frequency Phenomena\", lecture, Franklin Institute, Philadelphia, February 1893"},
   facts:[
    ["Tesla's own numbers","He told the audience the streams of light came from \"a potential of about 200,000 volts, alternating in rather irregular intervals, sometimes like a million times a second.\""],
-   ["Alternating current","Mains electricity is alternating current too, but much slower: in the UK it reverses direction 50 times a second."]],
+   ["Alternating current","Mains electricity is alternating current too, but much slower. In the UK it completes 50 cycles a second (50 Hz)."]],
   calc:{title:"How much faster than the mains?",rows:[
    ["Tesla's frequency","about 1,000,000 Hz"],
    ["UK mains frequency","50 Hz"],
    ["ratio","1,000,000 ÷ 50"],
    ["","20,000"]],
-   end:"Tesla's current changed direction about 20,000 times faster than the mains."},
+   end:"Tesla's current completed about 20,000 times as many cycles each second as the mains."},
   src:[
    ["T. C. Martin, The Inventions, Researches and Writings of Nikola Tesla (1894), ch. XXVIII: Project Gutenberg eBook 39272","https://www.gutenberg.org/ebooks/39272"]]},
  {id:"galileo-telescope",t:3,name:"Galileo's telescope",
