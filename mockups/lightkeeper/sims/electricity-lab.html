@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Electricity Lab</title>
 <link rel="stylesheet" href="core/labs.css">
+<link rel="stylesheet" href="core/text.css">
 </head>
 <body>
 <div class="app">
@@ -53,12 +54,13 @@
 /* A new demo student starts clean, and the route picked on the website sets Physics or Double Award */
 if(window.COSMOS_LAB){ COSMOS_LAB.fresh('physlabs.electricity.'); COSMOS_LAB.fresh('physlabs.results'); }
 try{ const r = localStorage.getItem('lk-route'); if(r) localStorage.setItem('physlabs.shared.dbl', JSON.stringify(r === '4SD0')); }catch(e){}
-window.LAB_DEF = {id:'electricity', title:'Electricity Lab', version:1, topic:'electricity', letters:{iv:'I'}, starsOf:{}, physicsOnly:['S70', 'S71', 'S72']};
+window.LAB_DEF = {id:'electricity', title:'Electricity Lab', version:1, topic:'electricity', letters:{iv:'I', sp:'P'}, starsOf:{}, physicsOnly:['S70', 'S71', 'S72']};
 </script>
 <script src="core/labs.js"></script>
 <script src="core/plot.js"></script>
 <script src="electricity/circuits.js"></script>
 <script src="electricity/current-voltage.js"></script>
-<script>labStart(['iv']);</script>
+<script src="electricity/series-parallel.js"></script>
+<script>labStart(['iv', 'sp']);</script>
 </body>
 </html>

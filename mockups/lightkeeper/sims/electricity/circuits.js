@@ -22,15 +22,14 @@ function eSym(kind, x, y, o = {}){
 
 /* axes that can go negative. o: {vmax, imax, vstep, istep, idp, neg, vl, il, title}. Returns {X, Y, L, T, Wd, Ht}. */
 function ivAxes(r, o){
-  const lo = o.neg ? -1 : 0, L = r.x + (o.neg ? 16 : 62), T = r.y + 14, Wd = r.x + r.w - 16 - L, Ht = r.h - (o.neg ? 28 : 62), X = v => L + (v - lo*o.vmax)/(o.vmax*(1 - lo))*Wd, Y = i => T + Ht - (i - lo*o.imax)/(o.imax*(1 - lo))*Ht;
+  const lo = o.neg ? -1 : 0, L = r.x + (o.neg ? 54 : 62), T = r.y + 14, Wd = r.x + r.w - 16 - L, Ht = r.h - (o.neg ? 50 : 62), X = v => L + (v - lo*o.vmax)/(o.vmax*(1 - lo))*Wd, Y = i => T + Ht - (i - lo*o.imax)/(o.imax*(1 - lo))*Ht;
   ctx.save(); ctx.strokeStyle = 'rgba(159,195,208,.16)'; ctx.lineWidth = 1; ctx.beginPath();
   const vs = [], is = []; for(let v = lo*o.vmax; v <= o.vmax + 1e-9; v += o.vstep) vs.push(+v.toFixed(6)); for(let i = lo*o.imax; i <= o.imax + 1e-9; i += o.istep) is.push(+i.toFixed(6));
   if(!o.sketch){ for(const v of vs){ ctx.moveTo(X(v) + .5, T); ctx.lineTo(X(v) + .5, T + Ht); } for(const i of is){ ctx.moveTo(L, Y(i) + .5); ctx.lineTo(L + Wd, Y(i) + .5); } ctx.stroke(); }
   ctx.strokeStyle = '#cfe0e6'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(L, Y(0)); ctx.lineTo(L + Wd, Y(0)); ctx.moveTo(X(0), T); ctx.lineTo(X(0), T + Ht); ctx.stroke(); ctx.restore();
-  const z = o.size || 11.5;
+  const z = o.size || 15;
   if(!o.sketch){ for(const v of vs) if(v || !o.neg) txt(eN(v), X(v), Y(0) + 12, {size:z, color:'#cfe0e6', align:'center'}); for(const i of is) if(i) txt(eN(i, o.idp == null ? 1 : o.idp), X(0) - 7, Y(i), {size:z, color:'#cfe0e6', align:'right'}); }
-  if(o.neg){ txt('Voltage (V)', L + Wd, Y(0) - 13, {size:12.5, w:700, align:'right', color:EC.V}); txt('Current (A)', X(0) - (o.sketch ? 10 : 40), T + 4, {size:12.5, w:700, align:'right', color:EC.I}); }
-  else { txt('Voltage (V)', L + Wd/2, Y(0) + 32, {size:14, w:700, align:'center', color:EC.V}); ctx.save(); ctx.translate(L - 46, T + Ht/2); ctx.rotate(-Math.PI/2); txt('Current (A)', 0, 0, {size:14, w:700, align:'center', color:EC.I}); ctx.restore(); }
+  txt('Voltage (V)', L + Wd/2, T + Ht + (o.neg ? 20 : 34), {size:15, w:700, align:'center', color:EC.V}); ctx.save(); ctx.translate(L - (o.neg ? 33 : 46), T + Ht/2); ctx.rotate(-Math.PI/2); txt('Current (A)', 0, 0, {size:15, w:700, align:'center', color:EC.I}); ctx.restore();
   return {X, Y, L, T, Wd, Ht}; }
 function ivCurve(g, pts, col, o = {}){ ctx.save(); ctx.beginPath(); ctx.rect(g.L - 1, g.T - 1, g.Wd + 2, g.Ht + 2); ctx.clip(); ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.lineJoin = 'round'; if(o.dash) ctx.setLineDash([7, 6]); ctx.beginPath(); pts.forEach(([v, i], k) => k ? ctx.lineTo(g.X(v), g.Y(i)) : ctx.moveTo(g.X(v), g.Y(i))); ctx.stroke(); ctx.restore(); }
 
@@ -47,3 +46,39 @@ function figCircuit(r, o = {}){
 const circuitFig = (title, o) => () => figCircuit(boardBg(title), o);
 /* an empty board, for questions with cards to drag or tick */
 function boardB0(title){ boardBg(title); }
+
+/* ----- one section of the lab, with the parts every section shares -----
+   o: {id, name, icon, base: settings at the start of every step and question, cards: [[title, equation, text, try, control boxes to pick out]],
+       fresh(), overlay(), draw(), learnSteps(), checks() -> [[level, star, question], ...], units: {setting: value => text}, onSet(k), acts: {name() {}} } */
+function eSec(o){ const s = Object.assign({
+  grp:'Circuits', noPlay:true, CARDS:o.cards.map(c => c[0]),
+  init(){ this.cfg(null, true); }, fresh(){},
+  reset(){ this.plot = null; this.cfg(this.kept || null); this.card = null; this.autoCard = null; },
+  /* settings a question or step starts with; Reset goes back to them */
+  cfg(x, quiet){ this.kept = x; this.plot = null; Object.assign(this, JSON.parse(JSON.stringify(this.base)), x || {}); this.fresh(); app.playing = false; if(quiet) return; renderControls(); renderTools(); renderPlay(); if(app.mode !== 'explore') ovCache = ''; },
+  learnSetup(){ this.cfg(); }, modeChanged(){ this.cfg(); },
+  play(){ app.playing = !app.playing; }, playBtn(){ return app.playing ? {label:'Pause', icon:'pause'} : {label:this.t > 0 ? 'Carry on' : 'Start', icon:'play'}; },
+  set(k, v){ const n = this.units[k]; if(n){ this[k] = +v; if(this.onSet) this.onSet(k); return n(+v); } this[k] = v; if(this.onSet) this.onSet(k); renderTools(); renderPlay(); }, units:{},
+  act(a){ if(cardAct(this, a)) return; if(this.acts && this.acts[a]) this.acts[a].call(this); },
+  tools(){ return []; }, tool(id){ this[id] = !this[id]; }, controls(){ return ''; }, readouts(){ return []; },
+  pointer(k, x, y){ return this.plot ? this.plot.pointer(k, x, y) : false; },
+  auto(n){ if(app.mode === 'explore') autoCard(this, n); },
+  cardNow(){ return this.card || this.autoCard || 1; },
+  info(){ const n = this.cardNow(), c = o.cards[n - 1]; return infoCardsHTML(this.CARDS, n, (c[1] ? [].concat(c[1]) : []).map(e => `<div class="eqd" style="font-size:1.05rem">${e}</div>`).join(''), c[2], c[3]); },
+  drawFocus(){ const f = this.focusOn && this.card && app.mode === 'explore' ? o.cards[this.card - 1][4] : null; focusBoxes(!!f, f || []); },
+  checkGen(){ const T = this.checks(), M = {}; T.forEach((t, i) => (M['S' + t[1]] = M['S' + t[1]] || []).push(i + 1)); LAB.starsOf[this.id] = M; const l = T.map(t => t[2]); l.lv = T.map(t => t[0]).join(''); return makeSet(l, 10, 3); }}, o);
+  LAB.starsOf[o.id] = {}; SIMS.push(s); return s; }
+/* the stage in two parts: a picture above the controls. Returns the picture's box. */
+function eStage(title, ctl = 164){ drawLab(H - ctl, {deco:[], lamps:[W*.25, W*.75]}); const b = {x:12, y:12, w:W - 24, h:H - ctl - 24}; panelBox(b.x, b.y, b.w, b.h, title); return b; }
+/* a row of control boxes along the bottom: [[id, share of the width, html], ...] */
+function eBoxes(list, h = 142){ const w = W - 40 - 12*(list.length - 1), t = list.reduce((a, b) => a + b[1], 0); let x = 20; return {boxes:list.map(([id, f, html]) => { const bw = Math.round(w*f/t), b = {id, x, y:H - h, w:bw, cls:'pnl', html}; x += bw + 12; return b; })}; }
+const eHead = (t, html) => `<div class="oh">${t}</div>${html}`;
+const eTiles = (k, list, cur, cls = 'sm2') => tilesHTML(k, list.map(([v, label]) => ({v, label})), cur, cls);
+/* a meter with its reading beside it */
+function eMeter(kind, x, y, text, side = 'r'){ eSym(kind, x, y); const o = {size:15, w:800, bar:kind === 'A' ? EC.I : EC.V}; if(side === 'r') pill(text, x + 25, y, o); else if(side === 'l') pill(text, x - 25, y, Object.assign(o, {align:'right'})); else pill(text, x, y + (side === 'b' ? 34 : -34), Object.assign(o, {align:'center'})); }
+/* a voltmeter across the part of a wire from xa to xb, d below it */
+function eVolt(xa, xb, y, d, text, o = {}){ eLine([xa, y], [xa, y + d], [xb, y + d], [xb, y]); dot(xa, y, 4, EC.wire); dot(xb, y, 4, EC.wire); if(text == null) eSym('V', (xa + xb)/2, y + d, o); else { eSym('V', (xa + xb)/2, y + d); pill(text, xb + 8, y + d, {size:15, w:800, bar:EC.V}); } }
+
+/* working with every = in one column: eW('V = I × R = 0.30 × 20 = 6 V'), with | between separate lines of working */
+const eW = t => `<span class="ework">${t.split('|').map(l => l.trim().split(' = ').map((p, i, a) => i ? `<span>${i === 1 ? a[0] : ''}</span><span>=</span><span>${p}</span>` : '').join('')).join('')}</span>`;
+document.head.insertAdjacentHTML('beforeend', '<style>.ework{display:grid;grid-template-columns:max-content max-content 1fr;column-gap:8px;justify-content:start;margin:6px 0;line-height:1.5;font-weight:650;white-space:nowrap}.ework>span{text-align:left}.ework>span:nth-child(3n+1){text-align:right}.cc .ework{justify-content:center;grid-template-columns:max-content max-content max-content;font-size:1.15rem}</style>');

@@ -151,10 +151,10 @@ function resize(){ if(!app.sim) return;
 }
 function rr(x,y,w,h,r){ r = Math.max(0, Math.min(r, w/2, h/2)); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 function txt(s, x, y, o={}){
-  ctx.save(); ctx.font = `${o.w||600} ${o.size||14}px ${FONT}`; ctx.fillStyle = o.color||C.text; ctx.textAlign = o.align||'left'; ctx.textBaseline = o.base||'middle';
+  ctx.save(); ctx.font = `${o.w||600} ${Math.max(15, o.size||14)}px ${FONT}`; ctx.fillStyle = o.color||C.text; ctx.textAlign = o.align||'left'; ctx.textBaseline = o.base||'middle';
   if(o.alpha!=null) ctx.globalAlpha = o.alpha; ctx.fillText(s, x, y); const w = ctx.measureText(s).width; ctx.restore(); return w;
 }
-function tw(s, size=14, w=600){ ctx.save(); ctx.font = `${w} ${size}px ${FONT}`; const m = ctx.measureText(s).width; ctx.restore(); return m; }
+function tw(s, size=14, w=600){ ctx.save(); ctx.font = `${w} ${Math.max(15, size)}px ${FONT}`; const m = ctx.measureText(s).width; ctx.restore(); return m; }
 function pill(s, x, y, o={}){
   const size = Math.round((o.size||13)*1.12), pad = o.pad||9, // v18 (item 180): stage labels a little bigger
    w = tw(s, size, o.w||650) + pad*2, h = size + 12;
@@ -1747,7 +1747,7 @@ function arrowTools(s, keys){ const dd = keys.filter(k => k !== 'num'), out = [{
 function arrowSet(s, k, v){ if(k !== 'arrows') return false; s.show[v] = !s.show[v]; return true; }
 const AR = {forces:'Forces', res:'Resultant', vel:'Velocity', acc:'Acceleration', num:'Numbers', vert:'Up and down', graph:'Graph', pairs:'Force pairs', mom:'Momentum'};
 /* a dark board panel for figures drawn on the stage */
-function panelBox(x, y, w, h, title){ rr(x, y, w, h, 12); ctx.fillStyle = 'rgba(8,18,23,.92)'; ctx.fill(); ctx.strokeStyle = 'rgba(159,195,208,.25)'; ctx.lineWidth = 1.5; ctx.stroke(); if(title) txt(title, x + 12, y + 14, {size:11.5, w:800, color:C.muted}); }
+function panelBox(x, y, w, h, title){ rr(x, y, w, h, 12); ctx.fillStyle = 'rgba(8,18,23,.92)'; ctx.fill(); ctx.strokeStyle = 'rgba(159,195,208,.25)'; ctx.lineWidth = 1.5; ctx.stroke(); if(title) txt(title, x + 12, y + 17, {size:15, w:800, color:C.muted}); }
 /* Check figure: a crate with labelled force arrows (dir: r, l, u, d). Used by many board questions. */
 function figForces(r, forces, o = {}){ const cx = r.x + r.w/2, cy = r.y + r.h/2 + (o.dy || 0), side = o.side || 110; if(o.floor !== false){ ctx.fillStyle = '#3a2b1e'; ctx.fillRect(r.x + 20, cy + side/2, r.w - 40, 10); }
   if(o.draw) o.draw(cx, cy, side); else crate(cx - side/2, cy - side/2, side, o.label);

@@ -28,7 +28,9 @@ window.COSMOS_LAB_MAP = (function(){
     }},
     electricity: {file: "electricity-lab.html", name: "Electricity Lab", stars: {
       S15: [s("iv", "Change the voltage and the resistance and see what happens to the current.")],
-      S16: [s("iv", "Take readings for a resistor, a wire, a lamp and a diode and plot each graph.")]
+      S16: [s("iv", "Take readings for a resistor, a wire, a lamp and a diode and plot each graph.")],
+      S18: [s("sp", "Share a voltage between two resistors and find the total resistance.")],
+      S19: [s("sp", "Add a branch, open a switch and see where the current goes.")]
     }},
     astrophysics: {file: "forces-lab.html", name: "Forces Lab", stars: {
       S62: [s("orbit", "See how gravity keeps a spacecraft in orbit, and switch it off.")],

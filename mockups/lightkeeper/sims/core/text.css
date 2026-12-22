@@ -1,0 +1,17 @@
+/* Reading size for every new lab (John's corrections, T1): nothing students read is under 16 px. Load after labs.css. */
+:root,:root.big{font-size:16px}
+.main{grid-template-columns:112px minmax(0,1fr) 316px}
+.lb-back,.lb-stepn,.lb-you,.lb-you b,.sugl,.rail .tile span,
+.brand .awcur,.awmenu button,.lvnote,.rail .grp,.rail .tile,.rail .tag,.label,.ctl-row .name,.ctl-row .val,.note,.tiles .tile,.tiles.four .tile,.tiles.grid2 .tile,.tile small,.ro .k,.ro .v,
+.why .def,.why p,.why .tagline,.why.info .ikb,.why.info .xb,.why.info .try,.fb,.task .foot span,.ovctl .tile,.ovctl .sel,.ovbox .oh,.lrow .oh,.pop .tagline,.pop .row span,.pop .steps,.pop p,
+.checkbar .cb-top,.checkbar .cb-top *,.checkbar .cb-q small,.checkbar .cb-fb,.checkbar .btn,.progress .sub,.found span,.tool,.btn,table.res,table.res th,table.fvtab th,table.fvtab td,.ends,.hist,.donow{font-size:1rem}
+.label,.ovbox .oh,.lrow .oh,.rail .grp{letter-spacing:.02em}
+.rail .tile span,.rail .tile{text-transform:none}
+.checkbar .cb-q{font-size:1.25rem}
+.lb-stepn,.lb-you,.lb-you b,.sugl,.rail .tile span,.why.info .ikb,.why.info .xb,.lb-back{font-size:1rem !important}
+.checkbar .btn.stuck,.cc .cs,.cc .cx .mk,.ddpool .zempty,.lb-try,.lb-tag,.learnbar .lb-tag,#lqpop .lb-tag,.panel .learnbar .lb-q .lb-tag,.learnbar span{font-size:1rem !important;letter-spacing:.02em}
+.panel .checkbar .cb-num{flex-wrap:nowrap}
+.panel .checkbar .cb-num:has(>.btn){flex-wrap:wrap}
+.panel .checkbar .cb-num input{width:104px}
+/* the pop-up already says how to get it, so the panel does not repeat it */
+.app:has(#cpop:not(.hidden)) #checkbar .cb-fb{display:none}

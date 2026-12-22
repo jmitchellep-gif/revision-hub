@@ -37,6 +37,10 @@ js = re.sub(r"const ph = \['S66'.*?a\.filter\(astro\)\); \}",
             "  COSMOS_LAB.save(LAB.topic, c.set.map((q, i) => ({star:starOf(app.sim.id, q), ok:!!(c.res && c.res[i])})).filter(x => x.star && !(app.dbl && only.includes(x.star)))); }",
             js, count=1, flags=re.S)
 js = re.sub(r"const TEACH = \{.*?\n\};", "const TEACH = {}; /* {section: {step number: text}}, filled in by each section */", js, count=1, flags=re.S)
+# text on the stage is never smaller than 15 px in the new labs (John's corrections, T1)
+js = swap(js, "${o.size||14}px ${FONT}", "${Math.max(15, o.size||14)}px ${FONT}")
+js = swap(js, "ctx.font = `${w} ${size}px ${FONT}`; const m", "ctx.font = `${w} ${Math.max(15, size)}px ${FONT}`; const m")
+js = swap(js, "txt(title, x + 12, y + 14, {size:11.5,", "txt(title, x + 12, y + 17, {size:15,")
 for gone in ("'forces', a", "motion:{S2", "Speed</b> is"):
     assert gone not in js, gone
 js = js.replace("Forces Lab v11: Learn teaches first", "Learn teaches first").replace("Forces Lab: shared drawing", "Shared drawing")

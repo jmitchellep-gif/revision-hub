@@ -9,7 +9,7 @@ Marks are the released exam marks tagged to each topic's stars in `data/exam/par
 |---|---|---|---|---|
 | done | Radioactivity | 407 | Complete, results reach the star pages | |
 | done | Forces | 743 | John's first draft, corrected and linked to its 16 stars and two Astrophysics stars | |
-| 1 | Electricity | 598 | First section built: Current and voltage (S15, S16) | One circuit model serves seven stars |
+| 1 | Electricity | 598 | Two sections built: Current and voltage (S15, S16), Series and parallel (S18, S19) | One circuit model serves seven stars |
 | 2 | Waves | 641 | Not started | Most marks left, but needs several separate models |
 | 3 | Energy resources and energy transfers | 555 | Not started | |
 | 4 | Solids, liquids and gases | 545 | Not started | |
@@ -18,7 +18,7 @@ Marks are the released exam marks tagged to each topic's stars in `data/exam/par
 
 ## Proposed sections
 
-- **Electricity:** Current and voltage (S15, S16, built); Series and parallel circuits (S18, S19); Charge, energy and power (S13, S14, S20); LDRs and thermistors (S17); Static electricity (S70 to S72, Physics only); Mains safety (S21).
+- **Electricity:** Current and voltage (S15, S16, built); Series and parallel circuits (S18, S19, built); Charge, energy and power (S13, S14, S20); LDRs and thermistors (S17); Static electricity (S70 to S72, Physics only); Mains safety (S21).
 - **Waves:** Waves on a string and in a ripple tank (S22 to S24); Refraction and total internal reflection (S28, S29); Reflection and ray diagrams (S27); The electromagnetic spectrum (S25, S26); Sound and the oscilloscope (S73, S74).
 - **Energy:** Energy stores and efficiency (S30, S31); Conduction, convection and radiation (S32, S33); Work, GPE, KE and power (S34 to S36); Power stations (S75).
 - **Solids, liquids and gases:** Density (S37, S38); Pressure (S39, S40); Heating and changes of state (S76, S77); Gas laws (S41 to S44).

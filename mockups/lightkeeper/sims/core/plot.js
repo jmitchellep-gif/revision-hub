@@ -61,19 +61,18 @@ function labPlot(o){
   /* the results table: one row for each reading, the next one to plot picked out */
   P.table = b => labTable(b, {x:P.x, y:P.y, rows:P.rows, colX:P.colX, colY:P.colY, cur:P.done || P.pickOdd != null ? -1 : P.cur, state:i => P.pickOdd != null ? (P.odd === i ? 'ring' : '') : P.bad[i] ? 'bad' : P.at[i] ? 'on' : '', into:P});
   P.graph = b => { const {x:ax, y:ay} = P, zx = Math.max(ax.lo, 0), zy = Math.max(ay.lo, 0), negX = ax.lo < 0, negY = ay.lo < 0;
-    const L = b.x + (negX ? 20 : 64), Wd = b.x + b.w - 20 - L, T = b.y + 16, Ht = b.y + b.h - (negY ? 16 : 56) - T, px = Wd/(ax.hi - ax.lo), py = Ht/(ay.hi - ay.lo);
+    const L = b.x + (negX ? 50 : 64), Wd = b.x + b.w - 20 - L, T = b.y + 16, Ht = b.y + b.h - (negY ? 38 : 56) - T, px = Wd/(ax.hi - ax.lo), py = Ht/(ay.hi - ay.lo);
     const G = P.g = {L, T, Wd, Ht, px, py, X:v => L + (v - ax.lo)*px, Y:v => T + Ht - (v - ay.lo)*py, vx:x => ax.lo + (x - L)/px, vy:y => ay.lo + (T + Ht - y)/py};
     const nx = Math.round((ax.hi - ax.lo)/ax.big*ax.n), ny = Math.round((ay.hi - ay.lo)/ay.big*ay.n);
     ctx.save(); for(const big of [0, 1]){ ctx.strokeStyle = big ? 'rgba(159,195,208,.46)' : 'rgba(159,195,208,.17)'; ctx.lineWidth = 1; ctx.beginPath();
       for(let i = 0; i <= nx; i++) if((i % ax.n === 0) === !!big){ const X = Math.round(L + i*Wd/nx) + .5; ctx.moveTo(X, T); ctx.lineTo(X, T + Ht); }
       for(let j = 0; j <= ny; j++) if((j % ay.n === 0) === !!big){ const Y = Math.round(T + Ht - j*Ht/ny) + .5; ctx.moveTo(L, Y); ctx.lineTo(L + Wd, Y); } ctx.stroke(); }
     ctx.strokeStyle = '#eef4f6'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(L, G.Y(zy)); ctx.lineTo(L + Wd, G.Y(zy)); ctx.moveTo(G.X(zx), T); ctx.lineTo(G.X(zx), T + Ht); ctx.stroke(); ctx.restore();
-    const lab = (t, x, y, al) => { const w = tw(t, 13, 650), x0 = al === 'right' ? x - w : x - w/2; ctx.fillStyle = 'rgba(8,18,23,.85)'; ctx.fillRect(x0 - 2, y - 8, w + 4, 16); txt(t, x, y, {size:13, w:650, align:al, color:'#dbe7ec'}); };
+    const lab = (t, x, y, al) => { const w = tw(t, 15, 650), x0 = al === 'right' ? x - w : x - w/2; ctx.fillStyle = 'rgba(8,18,23,.85)'; ctx.fillRect(x0 - 2, y - 8, w + 4, 16); txt(t, x, y, {size:15, w:650, align:al, color:'#dbe7ec'}); };
     for(let v = ax.lo; v <= ax.hi + 1e-9; v += ax.big) if(!(negX && negY && Math.abs(v) < 1e-9)) lab(plotNum(v, dpOf(ax.big)), G.X(v), G.Y(zy) + 14, 'center');
     for(let v = ay.lo; v <= ay.hi + 1e-9; v += ay.big) if(!(negX && Math.abs(v) < 1e-9)) lab(plotNum(v, dpOf(ay.big)), G.X(zx) - 7, G.Y(v), 'right');
     const xt = `${ax.name} (${ax.unit})`, yt = `${ay.name} (${ay.unit})`;
-    if(negY){ const w = tw(xt, 14, 700); ctx.fillStyle = 'rgba(8,18,23,.85)'; ctx.fillRect(L + Wd - w - 4, G.Y(zy) - 24, w + 6, 18); txt(xt, L + Wd, G.Y(zy) - 15, {size:14, w:700, align:'right', color:P.colX}); } else txt(xt, L + Wd/2, G.Y(zy) + 38, {size:14, w:700, align:'center', color:P.colX});
-    if(negX){ const w = tw(yt, 14, 700); ctx.fillStyle = 'rgba(8,18,23,.85)'; ctx.fillRect(G.X(zx) - 48 - w, T - 2, w + 6, 18); txt(yt, G.X(zx) - 45, T + 7, {size:14, w:700, align:'right', color:P.colY}); } else { ctx.save(); ctx.translate(b.x + 14, T + Ht/2); ctx.rotate(-Math.PI/2); txt(yt, 0, 0, {size:14, w:700, align:'center', color:P.colY}); ctx.restore(); }
+    txt(xt, L + Wd/2, T + Ht + (negY ? 22 : 40), {size:15, w:700, align:'center', color:P.colX}); ctx.save(); ctx.translate(b.x + 16, T + Ht/2); ctx.rotate(-Math.PI/2); txt(yt, 0, 0, {size:15, w:700, align:'center', color:P.colY}); ctx.restore();
     if(P.done && P.line && P.pickOdd == null){ const p = P.line(P.rows); if(p){ ctx.save(); ctx.beginPath(); ctx.rect(L, T, Wd, Ht); ctx.clip(); ctx.strokeStyle = C.orange; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.beginPath(); p.forEach(([x, y], i) => i ? ctx.lineTo(G.X(x), G.Y(y)) : ctx.moveTo(G.X(x), G.Y(y))); ctx.stroke(); ctx.restore(); } }
     /* guide lines from the cross to both axes, with no numbers: reading the scale is the student's job */
     const aim = P.done || P.pickOdd != null ? null : P.kb ? [G.X(P.kb[0]), G.Y(P.kb[1])] : P.hov && inG(...P.hov) ? [G.X(val(...P.hov)[0]), G.Y(val(...P.hov)[1])] : null;
@@ -84,11 +83,11 @@ function labPlot(o){
 
 /* the table on its own: also used while readings are being recorded */
 function labTable(b, o){ const n = Math.max(o.rows.length, o.min || 0), num = Math.min(34, b.w*.16), cw = (b.w - num)/2, head = 40, rh = Math.min(28, Math.floor((b.h - head)/Math.max(n, 1))), y0 = b.y + head, dp = a => a.dp == null ? 2 : a.dp;
-  [[o.x, o.colX], [o.y, o.colY]].forEach(([a, c], k) => { const x = b.x + num + cw*(k + .5); txt(a.name, x, b.y + 10, {size:13.5, w:750, align:'center', color:c}); txt(`(${a.unit})`, x, b.y + 27, {size:12.5, w:650, align:'center', color:c}); });
+  [[o.x, o.colX], [o.y, o.colY]].forEach(([a, c], k) => { const x = b.x + num + cw*(k + .5); txt(a.name, x, b.y + 10, {size:15, w:750, align:'center', color:c}); txt(`(${a.unit})`, x, b.y + 27, {size:15, w:650, align:'center', color:c}); });
   for(let i = 0; i < n; i++){ const y = y0 + i*rh, r = o.rows[i], st = o.state && r ? o.state(i) : ''; if(i === o.cur){ rr(b.x, y + 1, b.w, rh - 2, 5); ctx.fillStyle = 'rgba(86,180,233,.24)'; ctx.fill(); ctx.strokeStyle = C.sky; ctx.lineWidth = 1.6; ctx.stroke(); }
     ctx.strokeStyle = 'rgba(159,195,208,.25)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(b.x, y + .5); ctx.lineTo(b.x + b.w, y + .5); if(i === n - 1){ ctx.moveTo(b.x, y + rh + .5); ctx.lineTo(b.x + b.w, y + rh + .5); } ctx.stroke();
     if(!r) continue; const m = y + rh/2 + 1;
-    if(st === 'on') xMark(b.x + num/2, m, 4.5, C.sky, 2.2); else if(st === 'bad' || st === 'ring'){ ctx.strokeStyle = C.yellow; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(b.x + num/2, m, 7.5, 0, 7); ctx.stroke(); if(st === 'bad') xMark(b.x + num/2, m, 3.5, C.yellow, 2); } else txt(String(i + 1), b.x + num/2, m, {size:12, w:600, align:'center', color:C.muted});
+    if(st === 'on') xMark(b.x + num/2, m, 4.5, C.sky, 2.2); else if(st === 'bad' || st === 'ring'){ ctx.strokeStyle = C.yellow; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(b.x + num/2, m, 7.5, 0, 7); ctx.stroke(); if(st === 'bad') xMark(b.x + num/2, m, 3.5, C.yellow, 2); } else txt(String(i + 1), b.x + num/2, m, {size:15, w:600, align:'center', color:C.muted});
     txt(plotNum(r[0], dp(o.x)), b.x + num + cw*.5, m, {size:Math.min(15, rh - 6), w:700, align:'center'}); txt(plotNum(r[1], dp(o.y)), b.x + num + cw*1.5, m, {size:Math.min(15, rh - 6), w:700, align:'center'}); }
   if(o.into) o.into.t = {x:b.x, w:b.w, y0, rh}; }
 
