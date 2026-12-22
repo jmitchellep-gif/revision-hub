@@ -354,6 +354,12 @@ function row_(e, student, now) {
 /* ------------------------------------------------------------------ teacher */
 
 /** The whole class (or every class): one row per student and one per star. */
+/** The star stages by the names students see, with the marks that reach them: [name, percentage and when]. The first one moves with the target grade. */
+function stages_(target) {
+  var S = CosmosStars;
+  return S.STAGES.map(function (n, i) { return [n, i === 2 ? S.lightMark(target || 6) + '%' + (target ? '' : ' at grade 6') : i === 3 ? S.RULES.strong + '%' : '']; });
+}
+
 function api_class(cls) {
   var w = who_(null);
   if (!w.teacher) throw new Error('This page is for teachers.');
@@ -390,7 +396,7 @@ function api_class(cls) {
   var classes = {};
   everyone.forEach(function (s) { if (s.cls) classes[s.cls] = 1; });
   return {
-    now: now, cls: cls || '', classes: Object.keys(classes).sort(), topics: COSMOS_TOPICS, inactiveDays: w.cfg.inactiveDays,
+    now: now, stages: stages_(), cls: cls || '', classes: Object.keys(classes).sort(), topics: COSMOS_TOPICS, inactiveDays: w.cfg.inactiveDays,
     students: rows.sort(function (a, b) { return a.name < b.name ? -1 : 1; }),
     stars: COSMOS_STARS.map(function (s) {
       var a = perStar[s.id];
@@ -417,7 +423,7 @@ function api_student(email) {
   var s = w.student, u = readLog_(s.email)[s.email] || empty_();
   var res = u.results.concat(examResults_()[s.email] || []), now = Date.now();
   var stars = COSMOS_STARS.filter(function (x) { return !x.route || x.route === s.route; });
-  return { email: s.email, name: s.name, cls: s.cls, route: s.route, target: u.profile.target || null, targets: u.targets, now: now, last: u.last || null,
+  return { email: s.email, name: s.name, cls: s.cls, route: s.route, target: u.profile.target || null, targets: u.targets, stages: stages_(u.profile.target), now: now, last: u.last || null,
     test: !w.readOnly, topics: COSMOS_TOPICS, state: CosmosStars.all(stars, res, u.ratings, u.profile.target, now, s.exam),
     stars: stars.map(function (x) { return { id: x.id, t: x.t, n: x.n, pts: x.pts }; }),
     results: res.sort(function (a, b) { return b.t - a.t; }).slice(0, 40) };

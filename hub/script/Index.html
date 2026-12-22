@@ -81,7 +81,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
   function nm(s) { return esc(s).replace(/ = /g, '\u00a0=\u00a0'); }     // an equation in a name stays on one line
   function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
   var SHORT = ['Forces', 'Electricity', 'Waves', 'Energy', 'Matter', 'Magnetism', 'Radioactivity', 'Astrophysics'];     // the topic names the website uses, and the only ones shown here
-  var STAGES = ['Not started', 'Started', 'Secure', 'Strong'];
+  function stageKey(l) { return l.map(function (x, i) { return '<span><i class="s' + i + '"></i>' + x[0] + (x[1] ? ' <b>' + x[1] + '</b>' : '') + '</span>'; }).join(''); }
 
   /* ---------------- student: the website in a frame ---------------- */
   function openSite(d) {
@@ -154,7 +154,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
 
   function grid() {
     if (!C.students.length) return '<section class="box">No students in this class.</section>';
-    return '<section class="box wide"><h2>Key ideas secure, by topic</h2><table class="grid"><thead><tr><th>Student</th>' + C.topics.map(function (t, i) { return '<th class="tpc" title="' + SHORT[i] + '" aria-label="' + SHORT[i] + '">' + (i + 1) + '. ' + SHORT[i].slice(0, 3) + '</th>'; }).join('') + '<th class="num">Secure</th><th class="num">Due for review</th><th class="num">Rated</th><th class="num">Target</th><th class="seen">Last worked</th></tr></thead><tbody>' +
+    return '<section class="box wide"><h2>Key ideas lit, by topic</h2><table class="grid"><thead><tr><th>Student</th>' + C.topics.map(function (t, i) { return '<th class="tpc" title="' + SHORT[i] + '" aria-label="' + SHORT[i] + '">' + (i + 1) + '. ' + SHORT[i].slice(0, 3) + '</th>'; }).join('') + '<th class="num">Lit</th><th class="num">Due for review</th><th class="num">Rated</th><th class="num">Target</th><th class="seen">Last worked</th></tr></thead><tbody>' +
       C.students.map(function (s) {
         return '<tr><td><button class="link" data-student="' + esc(s.email) + '">' + esc(s.name) + '</button><div class="cap">' + esc(s.cls) + (s.route === '4SD0' ? ' · Double Award' : ' · Physics') + '</div></td>' +
           s.topics.map(function (t) { return '<td class="cell">' + (t.tried ? '<b>' + t.lit + '</b> / ' + t.total + '<div class="bar"><i style="width:' + 100 * t.lit / t.total + '%"></i></div>' : '<span class="none">–</span>') + '</td>'; }).join('') +
@@ -168,10 +168,10 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     if (SORT === 'over') L = L.filter(function (s) { return s.over; }).sort(function (a, b) { return b.over - a.over; });
     return '<section class="box wide"><div class="head"><select id="topic" aria-label="Topic"><option value="0">All topics</option>' + C.topics.map(function (t, i) { return '<option value="' + (i + 1) + '"' + (TOPIC === i + 1 ? ' selected' : '') + '>' + SHORT[i] + '</option>'; }).join('') + '</select>' +
       '<span class="seg">' + [['spec', 'Course order'], ['low', 'Lowest results first'], ['over', 'Rated high, scored low']].map(function (x) { return '<button data-sort="' + x[0] + '" aria-pressed="' + (SORT === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</span></div>' +
-      '<div class="key">' + STAGES.map(function (n, i) { return '<span><i class="s' + i + '"></i>' + n + '</span>'; }).join('') + '</div>' +
+      '<div class="key">' + stageKey(C.stages) + '</div>' +
       (L.length ? '<table><thead><tr><th>Key idea</th><th>Students at each stage</th><th class="num">Due for review</th><th class="num">Average rating</th><th class="num">Average result</th><th class="num">Rated high, scored low</th></tr></thead><tbody>' +
       L.map(function (s) {
-        return '<tr><td><b>' + nm(s.n) + '</b><div class="cap">' + SHORT[s.t - 1] + ' · ' + s.pts.join(', ') + (s.route ? ' · Physics only' : '') + '</div></td><td><div class="stack" role="img" aria-label="' + s.stages.map(function (n, i) { return n + ' ' + STAGES[i].toLowerCase(); }).join(', ') + '">' +
+        return '<tr><td><b>' + nm(s.n) + '</b><div class="cap">' + SHORT[s.t - 1] + ' · ' + s.pts.join(', ') + (s.route ? ' · Physics only' : '') + '</div></td><td><div class="stack" role="img" aria-label="' + s.stages.map(function (n, i) { return n + ' ' + C.stages[i][0].toLowerCase(); }).join(', ') + '">' +
           s.stages.map(function (n, i) { return n ? '<i class="s' + i + '" style="flex:' + n + '">' + n + '</i>' : ''; }).join('') + '</div></td><td class="num">' + s.fading + '</td><td class="num">' + (s.level == null ? '<span class="none">–</span>' : s.level.toFixed(1)) + '</td><td class="num">' + (s.pct == null ? '<span class="none">–</span>' : s.pct + '%') + '</td><td class="num">' + (s.over ? '<span class="fl">' + s.over + '</span>' : '0') + '</td></tr>';
       }).join('') + '</tbody></table>' : '<p class="cap">None.</p>') + '</section>';
   }
@@ -185,7 +185,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
       if (!L.length) return;
       rows += '<tr><th class="tp" colspan="5" scope="rowgroup">' + SHORT[i] + '</th></tr>' + L.map(function (s) {
         var v = S.state[s.id];
-        return '<tr><td>' + nm(s.n) + '</td><td class="stage">' + (v.stage ? STAGES[v.stage] : '<span class="none">Not started</span>') + '</td><td class="num">' + (v.level == null ? '<span class="none">–</span>' : v.level) + '</td><td class="num">' + (v.pct == null ? '<span class="none">–</span>' : v.pct + '%') + '</td><td>' +
+        return '<tr><td>' + nm(s.n) + '</td><td class="stage">' + (v.stage ? S.stages[v.stage][0] : '<span class="none">' + S.stages[0][0] + '</span>') + '</td><td class="num">' + (v.level == null ? '<span class="none">–</span>' : v.level) + '</td><td class="num">' + (v.pct == null ? '<span class="none">–</span>' : v.pct + '%') + '</td><td>' +
           ([v.fading ? 'Due for review' : '', v.flag === 'over' ? '<span class="fl">Rated high, scored low</span>' : v.flag === 'under' ? 'Better than they think' : ''].filter(String).join('<br>') || (v.due ? 'Next check ' + date(v.due) : '')) + '</td></tr>';
       }).join('');
     });

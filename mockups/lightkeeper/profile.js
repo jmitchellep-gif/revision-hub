@@ -21,10 +21,10 @@ const log=(from,to)=>{try{const L=JSON.parse(localStorage.getItem("lk-target-log
 /* top-bar pill: name, then course and board on a second line, because students forget which they're on */
 const pill=()=>{const r=ROUTES[route()];return `<button class="pill lkp-pill ed-hl" data-lkp-open title="Your profile">${ic("user",18)}<span><b>${esc(P.name)}</b><small>${r[3]}</small></span></button>`};
 
-const uses=st=>[st?`How much evidence lights a ${HK.W("star")}.`:"How much evidence marks a topic as secure.",
+const uses=st=>[st?`How much evidence lights a ${HK.W("star")}.`:"How much evidence moves a key idea up to Getting there.",
  "Where your questions and skill ladders start. They then adapt to how you actually do.",
  "Which next steps come first."];
-const markText=(g,st)=>{const R=window.CosmosStars,L=R.lightMark(g),M=R.RULES.strong;return st?`At grade ${g}, a ${HK.W("star")} lights at ${L}%. For every target, ${M}% makes it a main-sequence star.`:`At grade ${g}, a key idea is secure at ${L}%. For every target, ${M}% makes it strong.`};
+const markText=(g,st)=>{const R=window.CosmosStars,L=R.lightMark(g),M=R.RULES.strong;return st?`At grade ${g}, a ${HK.W("star")} lights at ${L}%. For every target, ${M}% makes it a main-sequence star.`:`At grade ${g}, a key idea is Getting there at ${L}%. For every target, ${M}% makes it Strong.`};
 function gradeHTML(){const st=HK.story,cur=P.target,first=cur==null,dir=G==null||cur==null?0:Math.sign(G-cur);
  return `<div class="lkp-ex"><p class="lkp-lead">Your target grade is the grade you're <b>aiming for</b>. It is not a prediction, and it makes no difference to what you get in the exam. You can change it at any time.</p>
  <div class="lkp-q">What we use it for</div><ul class="lkp-uses">${uses(st).map(u=>`<li>${ic("check",18)}<span>${esc(u)}</span></li>`).join("")}</ul>
@@ -32,8 +32,8 @@ function gradeHTML(){const st=HK.story,cur=P.target,first=cur==null,dir=G==null|
  <div class="lkp-q">What it never changes</div><p class="lkp-never">Your scores. If you get 60%, you see 60%, whatever your target. Your teacher always sees your real results, your target and any changes to it.</p></div>
  <div class="lkp-q">${first?"Choose your target grade":"Your target grade"}</div>
  <div class="lkp-grades" role="radiogroup" aria-label="Target grade">${[1,2,3,4,5,6,7,8,9].map(n=>`<button role="radio" data-lkp-g="${n}" aria-checked="${G===n}">${n}${n===cur?`<small>now</small>`:""}</button>`).join("")}</div>
- ${CONFIRM&&dir<0?`<div class="lkp-warn" role="alert">${ic("warn",20)}<span><b>Lower your target from ${cur} to ${G}?</b> ${st?`${HK.W("Stars")} will light`:"Key ideas will count as secure"} with less evidence, but you won't be any better prepared for the exam. Your teacher will see that you lowered it.</span></div>`
-  :CONFIRM&&dir>0?`<div class="lkp-note">${ic("swap",20)}<span><b>Raise your target from ${cur} to ${G}?</b> ${st?`${HK.W("Stars")} will need`:"Topics will need"} more evidence, and questions will start a little harder. You can change it back.</span></div>`:""}`}
+ ${CONFIRM&&dir<0?`<div class="lkp-warn" role="alert">${ic("warn",20)}<span><b>Lower your target from ${cur} to ${G}?</b> ${st?`${HK.W("Stars")} will light`:"Key ideas will reach Getting there"} with less evidence, but you won't be any better prepared for the exam. Your teacher will see that you lowered it.</span></div>`
+  :CONFIRM&&dir>0?`<div class="lkp-note">${ic("swap",20)}<span><b>Raise your target from ${cur} to ${G}?</b> ${st?`${HK.W("Stars")} will need`:"Key ideas will need"} more evidence, and questions will start a little harder. You can change it back.</span></div>`:""}`}
 
 function mainHTML(){const r=D.route,st=HK.story;
  return `<label class="lkp-row"><span class="lkp-k">Name</span><input class="lkp-in" id="lkpName" value="${esc(D.name)}" maxlength="24" autocomplete="off"${window.COSMOS_HUB?" readonly tabindex=\"-1\"":""}></label>

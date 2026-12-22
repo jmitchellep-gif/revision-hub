@@ -24,7 +24,7 @@ var CosmosStars = (function () {
   var EXAM_MARKS = 3;                  // exam-question marks needed on a star before they count
   var EXAM_WINDOW = 7 * DAY, FRESH = 14 * DAY;
   var STAGES = ['Nebula', 'Protostar', 'Igniting star', 'Main-sequence star'];
-  var PLAIN = ['Not started', 'Started', 'Secure', 'Strong'];
+  var PLAIN = ['Not started', 'Started', 'Getting there', 'Strong'];
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function mark(m, target) { return clamp(m.at6 + m.perGrade * ((target || 6) - 6), m.min, m.max); }
