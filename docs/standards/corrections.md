@@ -47,6 +47,7 @@
 | Q7 | Calculations get full marks only if exactly right, and never on "Show that". Claiming full marks yourself asks first | 21 Dec |
 | Q8 | GCSE only: exam axes are usually printed, and graph titles aren't tested | 16 Dec |
 | Q9 | A harder rung or version is visibly harder | 16 Dec |
+| Q10 | Marking never looks like a mistake when the student was right: a tick only where they were right, a cross only on a choice they got wrong. In Spot the error, the line they found correctly shows "✓ The error was made here"; if they picked another line, that line gets the cross and the true line is shown without one. After a fully right answer, offer the next question, not "Try again" | 22 Dec |
 
 ## Pages and controls
 

@@ -68,10 +68,17 @@ table.vars th{color:var(--dim);font-weight:700}
 .lines .txt{grid-column:2/5}
 .lines li::after{grid-column:5;padding-left:12px}
 .lines .rhs{overflow-wrap:normal}
-.lines li.bad{border-color:var(--notyet);box-shadow:inset 3px 0 0 var(--notyet)}
+.lines li.found{border-color:var(--done);box-shadow:inset 3px 0 0 var(--done)}
+.lines li.found::after{content:"✓ The error was made here";font-size:var(--fs-small);font-weight:800;color:var(--ink)}
+.lines li.truth{border-style:dashed;border-color:var(--done)}
+.lines li.truth::after{content:"The error was made here";font-size:var(--fs-small);font-weight:800;color:var(--ink)}
+.lines li.nope{border-color:var(--notyet);box-shadow:inset 3px 0 0 var(--notyet)}
+.lines li.nope::after{content:"✗ Not this line";font-size:var(--fs-small);font-weight:800;color:var(--ink)}
+.lines li.nope.carry::after{content:"✗ Wrong only because of an earlier line"}
+.fbw{display:grid;grid-template-columns:max-content 1.4em max-content;column-gap:2px;row-gap:2px;margin:6px 0 8px}
+.fbw .lhs{text-align:right}.fbw .weq{text-align:center}
 .lines li.carry{border-style:dashed}
 .lines li.carry::after{content:"Wrong because of the error above";font-size:var(--fs-small);color:var(--mut)}
-.lines li.bad::after{content:"✗ Error made here";font-size:var(--fs-small);font-weight:800;color:var(--notyet)}
 .fb{margin-top:12px;padding:10px 14px;border-left:3px solid var(--info);background:color-mix(in srgb,var(--info) 8%,transparent);border-radius:0 10px 10px 0;font-size:var(--fs-small)}
 .fb .kt{display:block;color:var(--mut);margin-top:4px}
 .mk{color:var(--dim);font-size:var(--fs-cap);margin-top:6px}
@@ -245,6 +252,20 @@ function rich(s, v){
   });
 }
 // Working lines: equals signs line up down the page, the way students should set out a calculation.
+/** Feedback text, with any chain like "a = 0.75 ÷ 0.25 = 3 m/s²" set out as working lined up on = (John's rule T3). */
+function fbRich(t, v){
+  return String(t).split(/(?<=\.)\s+/).map(function(sen){
+    var parts = sen.split(/\s=\s/);
+    if (parts.length < 3) return rich(sen, v);
+    var lhs = parts[0], pre = '', m = lhs.match(/^(.*(?::|,| so| then))\s+(\S.{0,30})$/);
+    if (m) { pre = m[1]; lhs = m[2]; }
+    var last = parts.length - 1, end = parts[last].match(/\.$/) ? '' : '';
+    parts[last] = parts[last].replace(/\.$/, '');
+    var rows = '<span class="lhs">' + rich(lhs, v) + '</span><span class="weq">=</span><span class="rhs">' + rich(parts[1], v) + '</span>';
+    for (var k = 2; k <= last; k++) rows += '<span class="lhs"></span><span class="weq">=</span><span class="rhs">' + rich(parts[k], v) + '</span>';
+    return (pre ? rich(pre, v) + ' ' : '') + '<span class="work fbw">' + rows + '</span>' + end;
+  }).join(' ');
+}
 function workLine(l, v){
   var i = l.indexOf("= ");
   if (i < 0) return '<span class="txt">' + rich(l, v) + '</span>';
@@ -444,7 +465,11 @@ function tryCard(it, key, opts){
     var sr = r || {};
     var locked = state.part[key] === 2 || res;
     h += '<p class="ask" data-check="question">In which line was the error made?</p><ol class="lines work' + (locked ? '' : ' pick') + '">' + it.lines.map(function(l, i){
-      var cls = sr.line === i ? 'on' : ''; if (res && i === it.wrong) cls = 'bad'; else if (res && (it.carried || []).indexOf(i) >= 0) cls = 'carry';
+      var cls = sr.line === i ? 'on' : '', carried = (it.carried || []).indexOf(i) >= 0;
+      if (res){   // a tick only where the student was right; a cross only on a line they picked that was wrong (John, 22 Dec)
+        if (i === it.wrong) cls = sr.line === i ? 'found' : 'truth';
+        else cls = (sr.line === i ? 'nope' : '') + (carried ? ' carry' : '');
+      }
       return '<li class="' + cls + '" data-f="line" data-i="' + i + '">' + workLine(l, v) + '</li>';
     }).join('') + '</ol>';
     // The correction options would show which line is wrong, so they appear only once the line is locked.
@@ -469,8 +494,8 @@ function tryCard(it, key, opts){
     if (it.type === "typed" && !res.ok) why.push("Accepted: " + it.accept.slice(0, 3).join(", "));
     if (it.type === "spot" && !res.ok && !res.lineOk) why.unshift("The error was made in line " + (it.wrong + 1) + "." + ((it.carried || []).indexOf(state.resp[key].line) >= 0 ? " Line " + (state.resp[key].line + 1) + " is wrong too, but only because of that error." : ""));
     h += '<div class="res ' + (res.ok ? 'ok' : 'no') + '"><span class="rt">' + (res.ok ? '✓ Correct' : '✗ Not yet') + '</span>' + (why.length ? why.map(function(w){ return '<div class="why">' + rich(String(w), v) + '</div>'; }).join('') : '') + '</div>';
-    h += '<div class="fb">' + rich(it.feedback || '', v) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
-    if (!opts.bare) h += '<div class="acts"><button class="btn" data-act="again">' + (it.type === "numeric" && it.variants ? 'Try new numbers' : 'Try again') + '</button></div>';
+    h += '<div class="fb">' + fbRich(it.feedback || '', v) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
+    if (!opts.bare) h += '<div class="acts">' + (res.ok ? '<button class="btn main" data-act="nextcard">Next question</button>' : '') + '<button class="btn" data-act="again">' + (it.type === "numeric" && it.variants ? 'Try new numbers' : 'Try again') + '</button></div>';
     else h += '<div class="acts"><button class="btn main" data-act="next">' + (opts.last ? 'See result' : 'Next') + '</button></div>';
   }
   return h + '</div>';
@@ -497,6 +522,7 @@ document.addEventListener("click", function(e){
     state.done[key] = yes ? {ok: true, matched: sg, why: ["Marked right. It's spelled " + sg + "."]} : {ok: false};
     if (state.check) state.check.results.push(yes);
   }
+  if (el.dataset.act === "nextcard"){ var nx = card.nextElementSibling; while (nx && !nx.dataset.id) nx = nx.nextElementSibling; if (nx) nx.scrollIntoView({block: "start"}); return; }
   if (el.dataset.act === "again"){ delete state.done[key]; delete state.resp[key]; Object.keys(order).forEach(function(k){ if (k.indexOf(key) === 0 && /^(one|multi|fix|t\d|c\d)$/.test(k.slice(key.length))) delete order[k]; }); delete state.part[key]; state.vi[key] = (state.vi[key] || 0) + 1; }
   if (el.dataset.act === "next"){ state.check.pos++; state.check.jump = true; }
   paint(card, key, it);
