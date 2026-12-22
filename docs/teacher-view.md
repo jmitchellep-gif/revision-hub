@@ -19,8 +19,11 @@ Topics the teacher hasn't ticked as taught aren't shown, so there are no empty c
 ## Topic page, for the class
 | On the page | The decision it helps with |
 |---|---|
-| Students against the key ideas in that topic | Who needs this bit retaught? |
-| The commonest wrong answer for each weak key idea | What exactly do I correct? |
+| Students against the key ideas in that topic, weakest key idea first | Who needs this bit retaught? |
+| For a weak key idea: the question, the right answer and the commonest wrong answers, with no names so it can go on the board | What exactly do I correct? |
+
+## One action, planned
+"Set for 9 students" on a "Teach next" item and on an opened topic, giving the work only to those who need it. Seneca does this. It needs building, so the page never shows it as working until it does.
 
 ## Student page
 | On the page | The decision it helps with |
@@ -38,7 +41,7 @@ One reason per student, the first that fits:
 4. Sure but wrong: confidence 4 or 5, results under 60%
 
 ## What a box's colour means
-Red under 40%, dark blue from 40%, light blue from 60%, green from 80%. It uses the latest teacher mark until there are at least 5 marks of newer work on that topic, then the newer work. Work the student marked themselves doesn't count towards the colour. The cut-offs and the 5 marks are guesses to test with real results.
+Red under 40%, dark blue from 40%, light blue from 60%, green from 80%. It uses the latest teacher mark until there are at least 5 marks of newer work on that topic, then the newer work. Work the student marked themselves doesn't count towards the colour. Work not done is a dash, never a coloured 0%. The cut-offs and the 5 marks are guesses to test with real results.
 
 ## Left out
 Overall averages, total stars, share automarked, questions done each week, core skills and lab scores (too little yet), league tables, time logged in, rewards, predicted grades.
@@ -46,6 +49,7 @@ Overall averages, total stars, share automarked, questions done each week, core 
 ## Needs building before it is real
 - Save the option picked and the number typed, not sentences. Common wrong answers only count from then.
 - A tick for each topic taught, per class.
+- Setting work for chosen students, and showing it on their Home page.
 - A star that is already lit stays lit after a bad teacher mark, so stars never set a box's colour.
 
 ## Tasks for the reviewer, with no guidance
