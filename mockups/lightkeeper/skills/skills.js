@@ -1,0 +1,271 @@
+/* Cosmos core skills: the page shell, Learn (five steps) and Test for one rung.
+   Rung content comes from skills/rung-<id>.js (window.COSMOS_RUNG). Progress is kept in this browser:
+     lk-skills          {"8.3": {pass: "2026-12-22", via: "learn"|"test", tests: [{d, got, of}]}}   (read by Home for core brightness)
+     lk-skills-results  [{star: "S2.6", kind: "Skill test"|"Skill learn", part: "8.3", got, of, auto: true, date}]
+   Inside the school hub, live.js queues every new lk-skills-results row for the Sheet (see docs/hub.md). */
+(function () {
+  'use strict';
+  const G = window.COSMOS_GRAPH, num = G.num, esc = G.esc, RUNGS = window.COSMOS_RUNG || {};
+  const PASS_DOIT = 4, PASS_TEST = 7;
+
+  /* ---- the ladder: S2 Data and graphs, topic 8 (the levels agreed in the plan's Mk structure) ---- */
+  const LADDER = [
+    { id: '8.1', name: 'Variables in a table', mk: 'I' }, { id: '8.2', name: 'Label the axes', mk: 'I' },
+    { id: '8.3', name: 'Read the scale', mk: 'I' }, { id: '8.4', name: 'Plot points', mk: 'I' },
+    { id: '8.5', name: 'Straight line of best fit', mk: 'I' }, { id: '8.6', name: 'Smooth curve of best fit', mk: 'II' },
+    { id: '8.7', name: 'Finish an exam graph', mk: 'II' }, { id: '8.8', name: 'Choose a scale', mk: 'II' },
+    { id: '8.9', name: 'Awkward scales', mk: 'III' }];
+  const OTHER = [['S2', 'Reading data'], ['S2', 'Describing and explaining graphs'], ['S2', 'Gradient and area'],
+    ['S1', 'Calculations'], ['S3', 'Practical skills'], ['S4', 'Exam technique']];
+
+  /* ---- storage ---- */
+  function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function fmtDay(iso) { const d = new Date(iso + 'T12:00:00'); return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()]; }
+  function tomorrow() { const d = new Date(); d.setDate(d.getDate() + 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function prog(id) { return load('lk-skills', {})[id] || {}; }
+  function setProg(id, f) { const all = load('lk-skills', {}); all[id] = f(all[id] || {}); save('lk-skills', all); }
+  function record(rung, kind, got, of) {
+    const list = load('lk-skills-results', []);
+    list.push({ star: rung.point, kind, part: rung.id, got, of, auto: true, date: today() });
+    save('lk-skills-results', list);
+  }
+
+  /* ---- fresh numbers each time ---- */
+  function rng() { let s = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  /* ---- marking ---- */
+  function readNum(s) {
+    s = String(s || '').trim().replace(/−/g, '-').replace(/\s+/g, '');
+    s = s.replace(/[a-zA-ZΩ°/%]+$/, '');                  // a unit typed after the number is fine
+    if (/^-?\d*,\d+$/.test(s)) s = s.replace(',', '.');
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+    return Number(s);
+  }
+  function right(it, a) {
+    if (it.type === 'num') { const v = readNum(a); return v != null && Math.abs(v - it.answer) <= Math.max(1e-9, Math.abs(it.answer) * 0.005); }
+    return String(a) === String(it.answer);
+  }
+
+  /* ---- icons (stroke only, coloured by CSS) ---- */
+  const I = {
+    ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    no: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5v5.5M12 16.2v.3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6L8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+
+  function work(lines) {
+    return '<div class="work">' + lines.map(l => Array.isArray(l)
+      ? '<div class="wl"><span class="wlhs">' + esc(l[0]) + '</span><span class="weq">=</span><span class="wr eq">' + esc(l[1]) + '</span></div>'
+      : '<div class="wl"><span class="wr wtxt">' + esc(l) + '</span></div>').join('') + '</div>';
+  }
+  function figure(it) { return it.fig ? '<div class="figw">' + it.fig + '</div>' : ''; }
+
+  /* ---- the "Under construction" card (same as the topic pages: no ×, closes on Done, Esc or a click outside) ---- */
+  function uc(name) {
+    let m = document.getElementById('ucCard');
+    if (!m) {
+      m = document.createElement('div'); m.id = 'ucCard'; m.className = 'modal';
+      m.innerHTML = '<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="ucT"><div class="mbody"><span class="uc-k">Under construction</span><h2 id="ucT"></h2></div><div class="mfoot"><span></span><button class="btn done" data-uc-done>Done</button></div></div>';
+      document.body.appendChild(m);
+      m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-uc-done]')) m.classList.remove('open'); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') m.classList.remove('open'); });
+    }
+    m.querySelector('#ucT').textContent = name; m.classList.add('open'); m.querySelector('[data-uc-done]').focus();
+  }
+
+  /* ---- nav ---- */
+  function nav(cur) {
+    const n = document.getElementById('nav');
+    n.innerHTML = '<h2>S2 Data and graphs</h2><div class="sub">8 Drawing graphs</div>' + LADDER.map(r => {
+      const built = !!RUNGS[r.id], p = prog(r.id);
+      return '<a class="item' + (r.id === cur ? ' on' : '') + '" href="#' + r.id + '"' + (built ? '' : ' data-uc="' + esc(r.id + ' ' + r.name) + '"') + '>' +
+        '<span class="id">' + r.id + '</span><span class="nm">' + esc(r.name) + '</span>' +
+        (p.pass ? '<span class="pz ok" title="Passed ' + esc(fmtDay(p.pass)) + '">' + I.ok + '</span>' : '<span class="mk">Mk ' + r.mk + '</span>') + '</a>';
+    }).join('') + '<h2 class="other">Other skills</h2>' + OTHER.map(o =>
+      '<a class="item" href="#" data-uc="' + esc(o[1]) + '"><span class="id">' + o[0] + '</span><span class="nm">' + esc(o[1]) + '</span></a>').join('');
+  }
+
+  /* ---- page state ---- */
+  const STEPS = ['Rule', 'How to', 'Recognise', 'Spot the error', 'Do it'];
+  let S = null;   // {rung, mode, step, items, i, ans, done, r}
+
+  function head(rung) {
+    const p = prog(rung.id);
+    return '<div class="headrow"><div class="grow"><h1 class="title"><span class="rid">' + rung.id + '</span>' + esc(rung.name) + '</h1>' +
+      '<div class="pts">Mk ' + rung.mk + ' · ' + esc(rung.point) + ' Read scales and plot points accurately</div></div>' +
+      (p.pass ? '<span class="chip passed">' + I.ok + 'Passed ' + esc(fmtDay(p.pass)) + '</span>' : '') +
+      '<div class="seg" role="tablist"><a role="tab" href="#' + rung.id + '" class="' + (S.mode === 'learn' ? 'on' : '') + '">Learn</a>' +
+      '<a role="tab" href="#' + rung.id + '/test" class="' + (S.mode === 'test' ? 'on' : '') + '">Test</a></div></div>';
+  }
+
+  function render() {
+    const m = document.getElementById('main'), rung = S.rung;
+    m.innerHTML = head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
+    const f = m.querySelector('input.tx'); if (f && !f.disabled) f.focus();
+  }
+
+  /* ---- Learn ---- */
+  function stepbar() {
+    return '<ol class="steps">' + STEPS.map((s, i) => '<li><button class="step' + (i === S.step ? ' on' : '') + (i < S.reached ? ' seen' : '') + '" data-step="' + i + '"' + (i > S.reached ? ' disabled' : '') + '>' +
+      '<span class="sn">' + (i + 1) + '</span>' + s + '</button></li>').join('') + '</ol>';
+  }
+  function nextBtn(word) { return '<div class="after"><button class="btn main" data-act="next">' + (word || 'Next') + '</button></div>'; }
+
+  function learn(rung) {
+    let b = '';
+    if (S.step === 0) b = '<p class="rule">' + esc(rung.rule) + '</p><p class="hook">' + esc(rung.hook) + '</p>' + nextBtn();
+    else if (S.step === 1) b = '<p class="q">' + esc(rung.how.q) + '</p><div class="figw">' + rung.how.fig() + '</div>' + work(rung.how.steps) + nextBtn();
+    else if (S.step === 2) b = S.items.map((it, j) => choiceItem(it, j, true)).join('') + (S.items.every((_, j) => S.done[j]) ? nextBtn() : '');
+    else if (S.step === 3) b = spotItem(S.items[0], 0, true) + (S.done[0] ? nextBtn() : '');
+    else b = doit();
+    return stepbar() + '<section class="box lbox">' + b + '</section>';
+  }
+
+  function choiceItem(it, j, feedback) {
+    const a = S.ans[j], done = S.done[j];
+    return '<div class="qitem"><p class="q">' + esc(it.stem) + '</p><div class="copts">' + it.opts.map(o => {
+      const cls = done ? (o.k === it.answer ? ' right' : o.k === a ? ' wrong' : '') : (o.k === a ? ' on' : '');
+      return '<button class="copt' + cls + '" data-pick="' + j + ':' + o.k + '"' + (done ? ' disabled' : '') + '><b>' + o.k + '</b>' + o.fig +
+        (done && feedback && (o.k === a || o.k === it.answer) ? '<span class="why">' + esc(o.why) + '</span>' : '') + '</button>';
+    }).join('') + '</div>' + (done && feedback ? fb(right(it, a), right(it, a) ? 'Right' : 'Not this one') : '') + '</div>';
+  }
+
+  function spotItem(it, j, feedback) {
+    const a = S.ans[j], done = S.done[j] && feedback;
+    return '<div class="qitem"><p class="q">' + esc(it.stem) + '</p>' + figure(it) +
+      '<ol class="lines">' + it.lines.map((l, i) => {
+        const n = i + 1, cls = done ? (n === it.bad ? ' bad' : it.carried[i] ? ' carry' : '') : (String(n) === String(a) ? ' on' : '');
+        return '<li><button class="lbtn' + cls + '" data-pick="' + j + ':' + n + '"' + (S.done[j] ? ' disabled' : '') + '><span class="ln">' + n + '</span>' +
+          '<span class="lhs">' + esc(l[0]) + '</span><span class="eqs">=</span><span class="rhs eq">' + esc(l[1]) + '</span>' +
+          (done && n === it.bad ? '<span class="tag">Error made here</span>' : done && it.carried[i] ? '<span class="tag dim">Wrong because of the error above</span>' : '') + '</button></li>';
+      }).join('') + '</ol>' +
+      (feedback && !S.done[j] ? '<div class="after"><button class="btn main" data-act="check" data-j="' + j + '"' + (a ? '' : ' disabled') + '>Check</button></div>' : '') +
+      (done ? fb(right(it, a), right(it, a) ? 'Right: line ' + it.bad : 'Not line ' + a + '. The error is in line ' + it.bad) + '<p class="whyline">' + esc(it.why) + '</p>' + work(it.steps) : '') + '</div>';
+  }
+
+  function fb(ok, word) { return '<p class="fb ' + (ok ? 'ok' : 'no') + '">' + (ok ? I.ok : I.no) + '<span>' + esc(word) + '</span></p>'; }
+
+  function numItem(it, j, showWorking) {
+    const a = S.ans[j], done = S.done[j];
+    return '<div class="qitem"><p class="q">' + esc(it.stem) + '</p>' + figure(it) +
+      '<div class="ansrow"><input class="tx num" inputmode="decimal" autocomplete="off" aria-label="Answer" value="' + esc(a || '') + '"' + (done ? ' disabled' : '') + '><span class="unit">' + esc(it.unit) + '</span></div>' +
+      (done && showWorking ? fb(right(it, a), right(it, a) ? 'Right' : 'Not yet: ' + num(it.answer) + ' ' + it.unit) + work(it.steps) : '') + '</div>';
+  }
+
+  function doit() {
+    if (S.i >= S.items.length) {
+      const got = S.items.filter((it, j) => right(it, S.ans[j])).length, ok = got >= PASS_DOIT;
+      return '<div class="result ' + (ok ? 'ok' : 'no') + '"><h2>' + (ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': rung passed' : '') + '</h2></div>' +
+        '<div class="after">' + (ok ? '<a class="btn main" href="#' + S.rung.id + '/test">Test</a>' : '<button class="btn main" data-act="again">Try Do it again</button>') + '</div>';
+    }
+    const it = S.items[S.i], j = S.i, done = S.done[j];
+    return '<div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' + numItem(it, j, true) +
+      '<div class="after">' + (done ? '<button class="btn main" data-act="nextq">' + (j + 1 < S.items.length ? 'Next' : 'See your score') + '</button>'
+        : '<button class="btn main" data-act="check" data-j="' + j + '">Check</button>') + '</div>';
+  }
+
+  /* ---- Test ---- */
+  function test(rung) {
+    const p = prog(rung.id), lastFail = (p.tests || []).filter(t => t.got < PASS_TEST).map(t => t.d).pop();
+    const locked = !S.items && lastFail === today() && !(p.tests || []).some(t => t.d === today() && t.got >= PASS_TEST);
+    if (!S.items) {
+      const prev = (p.tests || []).slice(-3).reverse();
+      return '<section class="box tbox"><div class="stats"><div class="stat"><b>8</b><span>questions</span></div><div class="stat"><b>' + PASS_TEST + '</b><span>out of 8 to pass</span></div></div>' +
+        (prev.length ? '<div class="hist">' + prev.map(t => '<span class="h">' + (t.got >= PASS_TEST ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') + esc(fmtDay(t.d)) + ' · ' + t.got + ' out of ' + t.of + '</span>').join('') + '</div>' : '') +
+        '<div class="after">' + (locked ? '<button class="btn main" disabled>' + I.lock + 'Next try ' + esc(fmtDay(tomorrow())) + '</button>'
+          : '<button class="btn main" data-act="start">Start the Test</button>') + '</div></section>';
+    }
+    if (S.i >= S.items.length) return testResult(rung);
+    const it = S.items[S.i], j = S.i;
+    const body = it.type === 'spot' ? spotItem(it, j, false) : numItem(it, j, false);
+    return '<section class="box tbox"><div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' + body +
+      '<div class="after"><button class="btn ' + (j + 1 < S.items.length ? 'main' : 'done') + '" data-act="tnext">' + (j + 1 < S.items.length ? 'Next' : 'Finish') + '</button></div></section>';
+  }
+
+  function testResult(rung) {
+    const got = S.items.filter((it, j) => right(it, S.ans[j])).length, ok = got >= PASS_TEST;
+    return '<section class="box tbox"><div class="result ' + (ok ? 'ok' : 'no') + '"><h2>' + (ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': rung passed' : '') + '</h2>' +
+      (ok ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
+      S.items.map((it, j) => {
+        const a = S.ans[j], g = right(it, a);
+        const yours = 'You: ' + (it.type === 'spot' ? (a ? 'line ' + a : 'no answer') : (a ? a + ' ' + it.unit : 'no answer'));
+        const key = it.type === 'spot' ? 'line ' + it.bad : num(it.answer) + ' ' + it.unit;
+        return '<details class="ritem"><summary><span class="rn">' + (j + 1) + '</span>' + (g ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') +
+          '<span class="rq">' + esc(it.stem) + '</span><span class="ry">' + esc(yours) + (g ? '' : ' · Answer: ' + esc(key)) + '</span></summary>' +
+          '<div class="rb">' + figure(it) + (it.type === 'spot' ? '<p class="whyline">' + esc(it.why) + '</p>' : '') + work(it.steps) + '</div></details>';
+      }).join('') +
+      '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>';
+  }
+
+  /* ---- actions ---- */
+  function startStep(k) {
+    const r = rng(), rung = S.rung;
+    S.step = k; S.reached = Math.max(S.reached, k); S.ans = {}; S.done = {}; S.i = 0;
+    S.items = k === 2 ? rung.recognise(r) : k === 3 ? rung.spot(r) : k === 4 ? rung.doit(r) : null;
+    render(); window.scrollTo(0, 0);
+  }
+  function grab() { const f = document.querySelector('#main input.tx:not([disabled])'); if (f) S.ans[S.i] = f.value; }
+
+  document.addEventListener('click', e => {
+    const u = e.target.closest('[data-uc]'); if (u) { e.preventDefault(); uc(u.dataset.uc); return; }
+    if (!S) return;
+    const st = e.target.closest('[data-step]'); if (st && !st.disabled) { startStep(+st.dataset.step); return; }
+    const pk = e.target.closest('[data-pick]');
+    if (pk && !pk.disabled) {
+      const [j, k] = pk.dataset.pick.split(':'), it = S.items[+j];
+      S.ans[+j] = k;
+      if (S.mode === 'learn' && it.type === 'choice') S.done[+j] = true;   // Recognise: instant feedback
+      render(); return;
+    }
+    const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+    const act = b.dataset.act;
+    if (act === 'next') startStep(Math.min(S.step + 1, 4));
+    else if (act === 'check') {
+      const j = +b.dataset.j; if (S.items[j].type === 'num') grab();
+      if (S.ans[j] == null || S.ans[j] === '') return;
+      S.done[j] = true; render();
+    } else if (act === 'nextq') {
+      S.i++;
+      if (S.i >= S.items.length) {
+        const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
+        record(S.rung, 'Skill learn', got, S.items.length);
+        if (got >= PASS_DOIT) setProg(S.rung.id, p => (p.pass ? p : Object.assign(p, { pass: today(), via: 'learn' })));
+        nav(S.rung.id);
+      }
+      render();
+    } else if (act === 'again') startStep(4);
+    else if (act === 'start') { S.items = S.rung.test(rng()); S.ans = {}; S.done = {}; S.i = 0; render(); }
+    else if (act === 'tnext') {
+      if (S.items[S.i].type === 'num') grab();
+      S.done[S.i] = true; S.i++;
+      if (S.i >= S.items.length) {
+        const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
+        record(S.rung, 'Skill test', got, S.items.length);
+        setProg(S.rung.id, p => { p.tests = (p.tests || []).concat([{ d: today(), got, of: S.items.length }]); if (got >= PASS_TEST && !p.pass) { p.pass = today(); p.via = 'test'; } return p; });
+        nav(S.rung.id);
+      }
+      render(); window.scrollTo(0, 0);
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !S || !e.target.matches('input.tx')) return;
+    e.preventDefault();
+    const b = document.querySelector('#main [data-act="check"], #main [data-act="tnext"], #main [data-act="nextq"]'); if (b) b.click();
+  });
+
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1)) || '8.3', m = /^(\d+\.\d+)(\/test)?$/.exec(h);
+    const id = m && RUNGS[m[1]] ? m[1] : '8.3', mode = m && m[2] ? 'test' : 'learn';
+    if (!S || S.rung.id !== id || S.mode !== mode) { S = { rung: RUNGS[id], mode, step: 0, reached: 0, items: null, i: 0, ans: {}, done: {} }; if (mode === 'learn') S.reached = prog(id).pass ? 4 : 0; }
+    nav(id); render(); window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+
+  const who = document.getElementById('who'), LS = window.LK_STUDENT;
+  if (who && LS && LS.student) who.innerHTML = '<span>' + esc(LS.student.name) + '</span>' + (LS.student.target ? '<span>Target ' + LS.student.target + '</span>' : '');
+  route();
+})();

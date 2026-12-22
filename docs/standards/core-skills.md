@@ -2,7 +2,7 @@
 
 **Purpose.** Four core skills (S1 Calculations, S2 Data and graphs, S3 Practical skills, S4 Exam technique) as ladders of short rungs, with Mk I, II and III levels that brighten the galaxy core.
 
-**Not started.** Planned for Wed 6 Jan.
+**Started 22 Dec.** First working rung: 8.3 Read the scale (Learn in 5 steps + 8-question Test), `mockups/lightkeeper/skills/index.html#8.3`. Saves to `lk-skills` and `lk-skills-results` through live.js. Self-check: `node tools/skills/test-skills.js`.
 
 **Files.** New `mockups/lightkeeper/skills/`, `data/skill-*.csv`, `docs/core-skills-plan.md`, `docs/skill-ladders.md`.
 
@@ -42,7 +42,7 @@ Home (core brightness) · Question bank (same standard) · Exam practice (long a
 ## Tasks
 
 1. John's open decisions, as one batch.
-2. Drawing graphs: a clickable mock-up of every rung.
+2. Drawing graphs: a clickable mock-up of every rung. (8.3 done 22 Dec; the rest after John has seen it.)
 3. Questions for that ladder.
 4. The other S2 ladders, then S1, S4 and S3.
 5. The starting check, in 3 short sittings.

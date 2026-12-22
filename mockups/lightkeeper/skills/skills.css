@@ -1,0 +1,100 @@
+/* Core skills pages (skills/index.html). Builds on topic/topic.css; colours only from tokens.css. */
+.headrow .title .rid{font:700 22px var(--font-head);color:var(--dim);margin-right:12px}
+.headrow .chip.passed{align-self:center;color:var(--ink);border-color:var(--done)}
+.chip svg{width:16px;height:16px;color:var(--done)}
+.seg{display:inline-flex;align-self:center;border:1px solid var(--change-edge);border-radius:12px;overflow:hidden;flex:none}
+.seg a{display:flex;align-items:center;justify-content:center;min-width:110px;min-height:var(--tap);padding:0 16px;background:var(--change);color:var(--ink);text-decoration:none;font-weight:700;border-right:1px solid var(--change-edge)}
+.seg a:last-child{border-right:0}
+.seg a.on{background:var(--sel);box-shadow:inset 0 0 0 2px var(--sel-edge);font-weight:800}
+nav a.item .mk{font-size:var(--fs-cap);color:var(--dim);white-space:nowrap}
+nav a.item .pz svg{width:20px;height:20px;display:block;color:var(--done)}
+nav h2.other{margin-top:26px}
+/* the five steps */
+ol.steps{list-style:none;display:flex;gap:8px;margin:0 0 16px;padding:0;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:0 16px 0 8px;border-radius:12px;background:transparent;border:1px solid var(--edge);color:var(--mut);font-weight:700}
+.step .sn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--edge2);font:800 var(--fs-cap) var(--font-head)}
+.step.seen{color:var(--ink);border-color:var(--edge2)}
+.step.on{background:var(--sel);border-color:var(--sel-edge);color:var(--ink)}
+.step.on .sn{border-color:var(--sel-edge)}
+.step[disabled]{cursor:default;opacity:.6}
+.lbox,.tbox{gap:16px}
+.rule{margin:0;font:700 24px/1.4 var(--font-head);color:var(--ink);max-width:40ch}
+.hook{margin:0;font-size:20px;color:var(--ink)}
+.box p.q,.q{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
+.qitem{display:flex;flex-direction:column;gap:12px}
+.qitem+.qitem{padding-top:18px;border-top:1px solid var(--edge)}
+.count{font:700 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.figw{max-width:100%;overflow-x:auto}
+.figw .axl,.axl{margin:-4px 0 0;color:var(--mut)!important;font-size:var(--fs-small)}
+.gfig{display:block;max-width:100%;height:auto}
+.gfig .g-s{stroke:var(--edge2);stroke-width:.8}
+.gfig .g-b{stroke:var(--mut);stroke-width:1.3}
+.gfig .g-ax{stroke:var(--ink);stroke-width:2}
+.gfig .g-num{fill:var(--ink);font:600 16px var(--font-body)}
+.gfig .g-title{fill:var(--mut);font:600 16px var(--font-body)}
+.gfig .g-mark{fill:var(--info)}
+.gfig .g-let{fill:var(--info);font:800 18px var(--font-head)}
+.gfig .g-pt{stroke:var(--info);stroke-width:2.6;stroke-linecap:round}
+.gfig .sc-bg{fill:var(--panel-solid);stroke:var(--edge2);stroke-width:2}
+.gfig .sc-g{stroke:var(--edge2);stroke-width:1}
+.gfig .sc-t{stroke:var(--mut);stroke-width:1.2}
+.gfig .sc-tr{fill:none;stroke:var(--info);stroke-width:2.6}
+.ansrow{display:flex;align-items:center;gap:10px}
+.ansrow .unit{font-weight:700;color:var(--ink)}
+input.tx[disabled]{opacity:.85;border-style:dashed}
+/* Recognise: scales to pick from */
+.copts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.copt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 12px;background:var(--panel2);border:1px solid var(--edge2);border-radius:12px;text-align:left;min-width:0}
+.copt:hover:not([disabled]){border-color:var(--sel-edge)}
+.copt b{font:800 18px var(--font-head)}
+.copt .gfig{width:100%;max-width:260px}
+.copt .why{font-size:var(--fs-small);color:var(--mut)}
+.copt.on{background:var(--sel);border-color:var(--sel-edge)}
+.copt.right{border-color:var(--done);box-shadow:inset 0 0 0 1px var(--done)}
+.copt.wrong{border-color:var(--notyet);border-style:dashed}
+.copt[disabled]{cursor:default}
+/* Spot the error: working set out as a student writes it, aligned on = */
+ol.lines{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:28px max-content 22px max-content minmax(0,1fr);row-gap:6px}
+ol.lines li{display:contents}
+.lbtn{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:var(--tap);padding:6px 12px;text-align:left;background:var(--panel2);border:1px solid var(--edge);border-radius:10px}
+.lbtn:hover:not([disabled]){border-color:var(--sel-edge)}
+.lbtn .ln{font:700 var(--fs-cap) var(--font-head);color:var(--dim)}
+.lbtn .lhs{text-align:right;color:var(--mut)}
+.lbtn .eqs{text-align:center;color:var(--mut)}
+.lbtn .rhs{color:var(--ink)}
+.lbtn .tag{justify-self:end;padding-left:14px;font-size:var(--fs-cap);font-weight:800;color:var(--notyet)}
+.lbtn .tag.dim{font-weight:600;color:var(--mut)}
+.lbtn.on{background:var(--sel);border-color:var(--sel-edge)}
+.lbtn.bad{border-color:var(--notyet);box-shadow:inset 3px 0 0 var(--notyet)}
+.lbtn.carry{border-style:dashed}
+.lbtn[disabled]{cursor:default}
+.whyline{margin:0;color:var(--ink)!important}
+.work .wtxt{color:var(--mut)}
+.work .wr{color:var(--ink)}
+/* results */
+.result h2{display:flex;align-items:center;gap:10px;margin:0;font:800 26px var(--font-head)}
+.result .small{margin:6px 0 0}
+details.ritem{display:block;padding:0;border:1px solid var(--edge);border-radius:12px;margin:0}
+details.ritem summary{display:grid;grid-template-columns:28px 24px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:var(--tap);padding:8px 14px;cursor:pointer;list-style:none}
+details.ritem summary::-webkit-details-marker{display:none}
+details.ritem .rn{font:800 16px var(--font-head);color:var(--dim);width:auto}
+details.ritem .ok svg,details.ritem .no svg,.hist .h svg{width:20px;height:20px;display:block}
+details.ritem .ok{color:var(--done)} details.ritem .no{color:var(--notyet)}
+details.ritem .rq{min-width:0}
+details.ritem .ry{color:var(--mut);font-size:var(--fs-small);white-space:nowrap}
+details.ritem .rb{display:flex;flex-direction:column;gap:12px;padding:4px 14px 16px 52px}
+details.ritem[open] summary .rq{white-space:normal}
+.tbox .stats{max-width:420px}
+.btn svg{width:20px;height:20px}
+@media (max-width:760px){
+.work{grid-template-columns:minmax(0,1fr) max-content max-content}
+
+  .headrow .seg{align-self:flex-start}
+  .copts{grid-template-columns:minmax(0,1fr)}
+  ol.lines{grid-template-columns:24px minmax(0,1fr) 18px max-content}
+  .lbtn .tag{grid-column:2/-1;justify-self:start;padding-left:0}
+  details.ritem summary{grid-template-columns:24px 22px minmax(0,1fr)}
+  details.ritem .ry{grid-column:3}
+  details.ritem .rb{padding-left:14px}
+  .rule{font-size:21px}
+}
