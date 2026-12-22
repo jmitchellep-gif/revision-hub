@@ -17,13 +17,16 @@ var STAR = {}; S.forEach(function(s){ STAR[s.id] = s; });
 // [[A|Z|X]] -> stacked nuclide; a chain of symbols with + or → never breaks across lines (John, 16 Dec)
 // The exam bank stores maths as LaTeX ($...$). Turn the bits it uses into plain text: nuclides become [[A|Z|X]]
 // (drawn stacked below), powers become superscripts, symbols become their characters.
-var SUP0 = "\u0001", SUP1 = "\u0002";
+var SUP0 = "\u0001", SUP1 = "\u0002", SUB0 = "\u0003", SUB1 = "\u0004";
 function delatex(t){
   t = String(t == null ? "" : t);
   t = t.replace(/\\ce\{((?:[^{}]|\{[^{}]*\})*)\}/g, "$1").replace(/\$/g, "").replace(/->/g, "→");
   var SYM = {times: "×", rightarrow: "→", longrightarrow: "→", Omega: "Ω", alpha: "α", beta: "β", gamma: "γ", ldots: "…", cdot: "·", approx: "≈",
-    degree: "°", circ: "°", mu: "μ", lambda: "λ", Delta: "Δ", pm: "±", quad: " ", qquad: "  ", square: "□"};
+    degree: "°", circ: "°", mu: "μ", lambda: "λ", Delta: "Δ", pm: "±", quad: " ", qquad: "  ", square: "□", checkmark: "✓", pi: "π", div: "÷",
+    sin: "sin ", cos: "cos ", rho: "ρ", theta: "θ"};
+  t = t.replace(/\^\{?\\circ\}?/g, "°").replace(/\^°/g, "°");
   t = t.replace(/\\boxed\{\\phantom\{[^}]*\}\}/g, "□").replace(/\\(?:mathrm|text)\{([^}]*)\}/g, "$1").replace(/\\(?:mathrm|text)(?=[A-Z])/g, "");
+  t = t.replace(/\\d?frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g, function(_, a, b){ return (/\s/.test(a) ? "(" + a + ")" : a) + " / " + (/\s/.test(b) ? "(" + b + ")" : b); });
   t = t.replace(/\\([A-Za-z]+)/g, function(m, w){ return SYM[w] || m; });
   t = t.replace(/\\[,;: ]/g, " ").replace(/\{\}/g, "");
   // nuclide: ^{A}_{Z}X, also ^{A}_Z X, blanks to fill (……, □) and a symbol written just after
@@ -31,17 +34,33 @@ function delatex(t){
   t = t.replace(/\^([^\s{}]+?)_([^\s{}]+?)(?=[A-Za-zαβγ])([A-Z][a-z]?|[αβγnepX])/g, function(_, a, z, x){ return "[[" + a + "|" + z + "|" + x + "]]"; });
   t = t.replace(/\^([…□]+)/g, "$1");
   t = t.replace(/\^\{(-?[\d.]+)\}|\^(-?\d+|[a-z]\b)/g, function(_, a, b){ return SUP0 + (a || b).replace("-", "−") + SUP1; });
+  // subscripts after a symbol (V_p, N_s, v_{max}); blanks to fill (____) are left alone
+  t = t.replace(/([A-Za-zλρθ])_(?:\{([^{}_]+)\}|([A-Za-z0-9])(?![A-Za-z0-9_]))/g, function(_, x, a, b){ return x + SUB0 + (a || b) + SUB1; });
   return t.replace(/\{([^{}]*)\}/g, "$1");
 }
 function rich(t){
-  t = esc(delatex(t)).replace(/\u0001([^\u0002]*)\u0002/g, "<sup>$1</sup>");
+  t = esc(delatex(t)).replace(/\u0001([^\u0002]*)\u0002/g, "<sup>$1</sup>").replace(/\u0003([^\u0004]*)\u0004/g, "<sub>$1</sub>");
   var NUC = "\\[\\[[^\\]]+\\]\\]", TERM = "(?:\\d+ )?(?:" + NUC + "|\\?)";
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
   return t.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
     return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="nst"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>'; });
 }
-function para(t){ return String(t || "").split(/\n{2,}/).map(function(p){ return '<p>' + rich(p).replace(/\n/g, "<br>") + '</p>'; }).join(""); }
+function para(t){ return String(t || "").split(/\n{2,}/).map(function(p){ return isTable(p) ? tableHTML(p) : '<p>' + rich(p).replace(/\n/g, "<br>") + '</p>'; }).join(""); }
+// tables typed out in the exam bank as Markdown ("| a | b |", then "|---|---|")
+function isTable(p){ var L = p.trim().split("\n"); return L.length > 1 && L.every(function(l){ return /^\s*\|.*\|\s*$/.test(l); }); }
+function tableHTML(p){
+  var L = p.trim().split("\n").map(function(l){ return l.trim().replace(/^\||\|$/g, "").split("|").map(function(c){ return c.trim(); }); });
+  var sep = L.length > 1 && L[1].every(function(c){ return /^:?-{3,}:?$/.test(c); }), head = sep ? L[0] : null, body = sep ? L.slice(2) : L;
+  var cell = function(tag, c){ return '<' + tag + (c ? '' : ' class="blank"') + '>' + rich(c) + '</' + tag + '>'; };
+  return '<div class="qtabw"><table class="qtab">' + (head ? '<thead><tr>' + head.map(function(c){ return cell("th", c); }).join("") + '</tr></thead>' : '') +
+    '<tbody>' + body.map(function(r){ return '<tr>' + r.map(function(c){ return cell("td", c); }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
+}
+// the stem, then any earlier part this one uses: its question and the mark scheme's answer to it
+function contextHTML(p){
+  return (p.stem ? '<div class="stem">' + para(p.stem) + '</div>' : '') + (p.prev || []).map(function(q){
+    return '<div class="prev"><div class="plab">Part ' + esc(q.label) + '</div>' + para(q.text) + (q.ans ? '<p class="pans"><b>Answer</b> ' + rich(q.ans) + '</p>' : '') + '</div>'; }).join("");
+}
 function today(){ var d = new Date(); return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]; }
 function results(){ try { return JSON.parse(localStorage.getItem(RKEY)) || []; } catch (e) { return []; } }
 function saveResult(r){ var a = results(); a.push(r); try { localStorage.setItem(RKEY, JSON.stringify(a)); } catch (e) {} }
@@ -59,7 +78,7 @@ var STOP = ("a an the of to in is it its and or but for on at by with as are be 
   "idea e.g eg ie i.e allow accept ignore reject owtte mp1 mp2 mp3 mp4 mp5 mp6 mp7 mp8 mp9 mp10 plus marks mark max use used using will can " +
   "which who what when how there their they them more less very also only some evidence evaluation however presented means correct answer " +
   "calculation substitution rearrangement value statement reference mention suitable owtte ecf dop condone award given shown seen").split(" ");
-function words(t){ return delatex(t).replace(/[\u0001\u0002]/g, "").toLowerCase().replace(/\(\d\)/g, " ").replace(/[^a-z0-9\-−]+/g, " ").split(" ").filter(function(w){ return w.length > 2 && STOP.indexOf(w) < 0; }); }
+function words(t){ return delatex(t).replace(/[\u0001-\u0004]/g, "").toLowerCase().replace(/\(\d\)/g, " ").replace(/[^a-z0-9\-−]+/g, " ").split(" ").filter(function(w){ return w.length > 2 && STOP.indexOf(w) < 0; }); }
 function stem(w){ return w.replace(/(ing|ed|es|s)$/, ""); }
 function keyWords(point){ var seen = {}, out = []; words(point).forEach(function(w){ var k = stem(w); if (!seen[k]){ seen[k] = 1; out.push(w); } }); return out.slice(0, 6); }
 function hasWord(answer, w){ var A = words(answer).map(stem); return A.indexOf(stem(w)) >= 0; }
@@ -129,7 +148,7 @@ function finalRight(p, t){
   if (p.ans.r && v >= parseFloat(p.ans.r[0]) - 1e-12 && v <= parseFloat(p.ans.r[1]) + 1e-12) return true;
   return p.ans.v.some(function(a){ return same(v, parseFloat(a)); });
 }
-function finalLabel(p){ var m = /([^\n]*?)\s*=\s*_{2,}[^\n]*$/.exec(p.text.trim()); return m && m[1] && m[1].length < 40 ? delatex(m[1]).replace(/[\u0001\u0002]/g, "") : "Final answer"; }
+function finalLabel(p){ var m = /([^\n]*?)\s*=\s*_{2,}[^\n]*$/.exec(p.text.trim()); return m && m[1] && m[1].length < 40 ? delatex(m[1]).replace(/[\u0001-\u0004]/g, "") : "Final answer"; }
 function finalNice(t){ var v = parseNum(t); return v == null ? esc(t) : rich(String(t).replace(/\s*[x×*]\s*10\s*\^?\s*\(?([-−]?\d+)\)?/i, " × 10^{$1}").replace(/e([-+]?\d+)$/i, " × 10^{$1}")); }
 function finalHTML(p, st, lock){
   if (!p.ans) return "";
@@ -140,7 +159,7 @@ function finalHTML(p, st, lock){
 }
 
 function questionHTML(p, st, lock){
-  var h = (p.stem ? '<div class="stem">' + para(p.stem) + '</div>' : '') + '<div class="qtext">' + para(p.ans ? p.text.replace(/\n+[^\n]*=\s*_{2,}[^\n]*$/, "") : p.text) + '</div>';
+  var h = contextHTML(p) + '<div class="qtext">' + para(p.ans ? p.text.replace(/\n+[^\n]*=\s*_{2,}[^\n]*$/, "") : p.text) + '</div>';
   if (p.opts.length){
     h += '<div class="opts">' + p.opts.map(function(o){
       var cls = st.pick === o[0] ? " on" : "", mark = "";
@@ -302,7 +321,7 @@ function aItemHTML(a, k, lock){
 function bItemHTML(b, k, lock){
   var p = b.part;
   var h = '<div class="ritem" data-b="' + k + '"><div class="rn">' + (RV.A.length + k + 1) + '</div><div class="rb"><div class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div>' +
-    (p.stem ? '<div class="stem">' + para(p.stem) + '</div>' : '') + '<div class="qtext">' + para(p.text) + '</div>';
+    contextHTML(p) + '<div class="qtext">' + para(p.text) + '</div>';
   if (p.opts.length){
     h += '<div class="opts">' + p.opts.map(function(o){ var on = b.pick === o[0], cls = on ? " on" : "", mk = "";
       if (lock){ if (o[0] === p.key){ cls += " right"; mk = ic("tick"); } else if (on){ cls += " wrong"; mk = ic("cross"); } }

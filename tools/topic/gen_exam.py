@@ -5,7 +5,9 @@ Maps every student-bank part in data/exam (released papers only) to its star thr
   * writes data/exam/parts-per-star.csv: how many parts each star has, and how many can be served now
   * writes mockups/lightkeeper/topic/<slug>-exam.js for each topic named on the command line
 
-Served now = no figure in the part or its stem, and no answer needed from an earlier part.
+Served now = no picture in the part, its stem or an earlier part it uses (tables typed out in the text are fine),
+and any earlier answer it uses is written in data/exam/earlier-answers.json (shown with that earlier question).
+Also writes data/exam/figures-needed.csv: every picture still missing, and the parts waiting for it.
 Embargoed series (Nov 2025, June 2026) must never be in the repo: the script stops if it finds one.
 
 Run:  python3 tools/topic/gen_exam.py                      (report only)
@@ -56,12 +58,37 @@ def load():
     return rows, blocks, parts
 
 
-def why_not(p, blocks):
+EARLIER = {k: v for k, v in json.load(open(P("data/exam/earlier-answers.json"), encoding="utf-8")).items() if not k.startswith("_")}
+
+
+def earlier(p, parts):
+    """The earlier parts whose answers this part uses (a part listed as needing itself is a bank slip: ignored)."""
+    return [parts[n["part"]] for n in p["needs"] if "part" in n and n["part"] != p["id"] and n["part"] in parts]
+
+
+def typed_table(fig, owner):
+    """A table the bank has typed out as text straight after its [[fig:]] marker: no picture needed."""
+    return fig["as_text"] == "yes" and re.search(r"\[\[fig:" + re.escape(fig["id"]) + r"\]\]\s*\n\s*\|", owner["text"]) is not None
+
+
+def pictures(p, blocks, parts, seen=None):
+    """Every (owner id, figure) the part needs a picture of: its own, its stems', and those of earlier parts it uses."""
+    seen = seen if seen is not None else set()
+    if p["id"] in seen:
+        return []
+    seen.add(p["id"])
+    owners = [p] + [blocks[n["block"]] for n in p["needs"] if n.get("block") in blocks]
+    out = [(o["id"], f) for o in owners for f in o["figures"] if not typed_table(f, o)]
+    for q in earlier(p, parts):
+        out += pictures(q, blocks, parts, seen)
+    return out
+
+
+def why_not(p, blocks, parts):
     """None if the part can be served now, else the reason it can't."""
-    need_blocks = [blocks[n["block"]] for n in p["needs"] if n.get("block") in blocks]
-    if p["figures"] or any(b["figures"] for b in need_blocks):
+    if pictures(p, blocks, parts):
         return "figure"
-    if any("block" not in n for n in p["needs"]):
+    if earlier(p, parts) and not all(q["id"] in EARLIER.get(p["id"], {}) for q in earlier(p, parts)):
         return "uses an earlier answer"
     return None
 
@@ -78,8 +105,14 @@ def answers(slug):
     return json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
 
 
-def part_record(p, r, blocks, star, kw=None, ans=None):
-    need_blocks = [blocks[n["block"]] for n in p["needs"] if n.get("block") in blocks]
+def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
+    prev = earlier(p, parts or {})
+    need_blocks = []
+    for q in prev + [p]:   # the earlier parts' stems first, then this part's own (each stem once)
+        for n in q["needs"]:
+            b = blocks.get(n.get("block"))
+            if b and b not in need_blocks:
+                need_blocks.append(b)
     opts, text = [], p["text"]
     if p["mcq_key"]:
         lines = text.rstrip().split("\n")
@@ -102,6 +135,9 @@ def part_record(p, r, blocks, star, kw=None, ans=None):
         "cmd": p["tags"].get("command_word", ""), "type": p["tags"].get("question_type", ""),
         "stem": "\n\n".join(clean(b["text"]) for b in need_blocks if clean(b["text"])),
         "text": clean(text), "opts": opts, "key": p["mcq_key"],
+        # earlier parts this one uses: their question (answer line dropped when the answer is shown) and the scheme's answer
+        "prev": [{"label": q["label"], "text": re.sub(r"\n[^\n]*_{2,}[^\n]*\s*$", "", clean(q["text"])) if EARLIER[p["id"]][q["id"]] else clean(q["text"]),
+                  "ans": EARLIER[p["id"]][q["id"]]} for q in prev],
         "ms": p["ms"], "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
         "po": bool(STAR_BY_ID[star].get("route")),   # Physics-only star: 4PH1 route only
         "kw": None if kw is None or (p["id"] not in kw and p["tags"].get("question_type") != "calculation") else ([[] for _ in p["ms"]] if p["tags"].get("question_type") == "calculation"
@@ -132,7 +168,7 @@ def main(topics):
         c["marks"] += int(p["marks"])
         if r["unsure"] == "True":
             c["tag unsure"] += 1
-        reason = why_not(p, blocks)
+        reason = why_not(p, blocks, parts)
         if reason:
             c[reason] += 1
             continue
@@ -141,7 +177,7 @@ def main(topics):
             c["multiple choice"] += 1
         if p["tags"].get("question_type") == "calculation":
             c["calculation"] += 1
-        rec = part_record(p, r, blocks, s["id"], KW.get(s["t"]), ANS[s["t"]])
+        rec = part_record(p, r, blocks, s["id"], KW.get(s["t"]), ANS[s["t"]], parts)
         if rec is None:
             c["ready now"] -= 1; c["figure"] += 1
             if p["mcq_key"]: c["multiple choice"] -= 1
@@ -155,6 +191,8 @@ def main(topics):
         w.writerow(["topic", "star", "star name"] + cols)
         for s in STARS:
             w.writerow([TOPICS[s["t"]], s["id"], s["n"]] + [per[s["id"]][k] for k in cols])
+
+    write_figures(rows, blocks, parts)
 
     for t, lst in out.items():
         order = {s["id"]: i for i, s in enumerate(STARS)}
@@ -187,6 +225,35 @@ def main(topics):
     print("stars with no part ready now:", ", ".join(empty) or "none")
     if unmapped:
         print("parts whose spec point is in no star:", dict(unmapped))
+
+
+def write_figures(rows, blocks, parts):
+    """data/exam/figures-needed.csv: one row per missing picture, with every part waiting for it.
+    "unlocks" = parts that become servable once this picture alone arrives (no other picture missing)."""
+    need = collections.defaultdict(list)   # (paper, figure id) -> [part ids]
+    figs = {}
+    for pid, p in parts.items():
+        for owner, f in pictures(p, blocks, parts):
+            k = (p["paper_id"], f["id"])
+            figs[k] = (owner, f)
+            if pid not in need[k]:
+                need[k].append(pid)
+    alone = collections.Counter()
+    for pid, p in parts.items():
+        ks = {(p["paper_id"], f["id"]) for _, f in pictures(p, blocks, parts)}
+        if len(ks) == 1:
+            alone[ks.pop()] += 1
+    with open(P("data/exam/figures-needed.csv"), "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["paper", "figure", "page", "box (x0 y0 x1 y1, PDF points)", "kind", "what it shows", "in", "topics", "stars",
+                    "parts waiting", "unlocks on its own", "part ids"])
+        for (paper, fid), (owner, f) in sorted(figs.items()):
+            ids = need[(paper, fid)]
+            st = sorted({SPEC2STAR[rows[i]["spec_primary"]]["id"] for i in ids if rows[i]["spec_primary"] in SPEC2STAR}, key=lambda x: int(x[1:]))
+            tp = sorted({TOPICS[STAR_BY_ID[x]["t"]] for x in st})
+            w.writerow([paper, fid, f["page"], " ".join(str(round(v)) for v in f["box"]), f["kind"], f["label"],
+                        owner.replace(paper + "-", ""), " ".join(tp), " ".join(st), len(ids), alone[(paper, fid)], " ".join(ids)])
+    print(f"figures-needed.csv: {len(figs)} pictures, {len({i for v in need.values() for i in v})} parts waiting")
 
 
 if __name__ == "__main__":

@@ -254,3 +254,15 @@ table.map td:last-child{padding-bottom:14px}
   .rtab .bar{width:48px;margin-right:6px}
   .rtab th,.rtab td{padding:8px 6px}
 }
+
+/* exam tables typed out in the bank, and the earlier part a question uses */
+.qtabw{overflow-x:auto;margin:0 0 12px;max-width:100%}
+.qtab{border-collapse:collapse;font-size:var(--fs-small);color:var(--ink)}
+.qtab th,.qtab td{border:1px solid var(--edge2);padding:6px 10px;text-align:center;vertical-align:middle}
+.qtab th{font-weight:700;background:var(--panel2)}
+.qtab td.blank{min-width:64px}
+.prev{border-left:3px solid var(--edge2);padding:2px 0 2px 14px;margin:0 0 14px}
+.prev .plab{font-size:var(--fs-cap);font-weight:700;color:var(--mut);margin:0 0 4px}
+.prev p{color:var(--mut)!important}
+.prev .pans{color:var(--ink)!important}
+.prev .pans b{margin-right:6px}
