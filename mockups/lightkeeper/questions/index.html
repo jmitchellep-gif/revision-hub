@@ -88,6 +88,19 @@ table.vars th{color:var(--dim);font-weight:700}
 /* stacked numbers: at least 16 px (students' minimum), spaced so the two never touch */
 .nuc .st{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:max(var(--fs-small),.68em);line-height:1.25;margin-right:2px}
 /* try mode */
+.ordl{counter-reset:ord;list-style:none;margin:6px 0 10px;padding:0}
+.ordl .slot{counter-increment:ord;display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;min-height:var(--tap);margin:6px 0}
+.ordl .slot::before{content:counter(ord);font:700 var(--fs-cap) var(--font-head);color:var(--dim)}
+.ordl .slot:not(.full)::after{content:"";grid-column:2;height:var(--tap);border:1px dashed var(--edge2);border-radius:12px}
+.ostmt{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--tap);padding:8px 14px;text-align:left;background:var(--panel2);border:1px solid var(--edge2);border-radius:12px;color:var(--ink);font:inherit;cursor:pointer}
+.ordl .ostmt{grid-column:2}
+.ordl .slot.right .ostmt{border-color:var(--right)}
+.ordl .slot.wrong .ostmt{border-color:var(--notyet)}
+.ordl.done .ostmt{cursor:default}
+.sk{color:var(--mut);font-size:var(--fs-small);font-weight:700;margin:22px 0 6px}
+.owhy{display:block;color:var(--mut);font-size:var(--fs-small);margin-top:2px}
+.opool{border-top:1px solid var(--edge);padding-top:6px}
+.ostmt .mkr{margin-left:auto}
 .choice{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--tap);padding:8px 14px;margin:6px 0;text-align:left;background:var(--panel2);border:1px solid var(--edge2);border-radius:12px}
 .choice:hover{border-color:var(--sel-edge)}
 .choice.on{background:var(--sel);border-color:var(--sel-edge);box-shadow:inset 0 0 0 1px var(--sel-edge)}
@@ -237,10 +250,10 @@ function onRoute(id){ return !ROUTE_IDS || ROUTE_IDS.indexOf(id) >= 0; }
 var STARS = Object.keys(D.stars).filter(onRoute);
 var ITEMS = D.items, state = {star: STARS[0], mode: "review", vi: {}, resp: {}, done: {}, part: {}};
 // Students arrive from a topic page at #<star>/check or #<star>/spot: they get that one star only, with no builder tools.
-var HM = location.hash.slice(1).split('/'), STUDENT = HM[1] === "check" || HM[1] === "spot";
+var HM = location.hash.slice(1).split('/'), STUDENT = HM[1] === "check" || HM[1] === "spot" || HM[0] === "samples";
 if (STUDENT) document.body.classList.add("stu");
 document.title = STUDENT ? "Cosmos" : "Star check questions: " + D.topic;
-var KIND = {mcq: "Multiple choice", multi: "Choose several", twotier: "Two-part", columns: "Columns", nuclide: "Complete the symbol", typed: "Typed answer", numeric: "Calculation", spot: "Spot the error"};
+var KIND = {mcq: "Multiple choice", multi: "Choose several", twotier: "Two-part", columns: "Columns", nuclide: "Complete the symbol", typed: "Typed answer", numeric: "Calculation", spot: "Spot the error", order: "Put in order"};
 var LEVEL = {1: "Recall", 2: "Apply", 3: "Stretch"};
 var $ = function(s, r){ return (r || document).querySelector(s); };
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -502,7 +515,7 @@ function tryCard(it, key, opts){
   if (it.type === "spot"){
     var sr = r || {};
     var locked = state.part[key] === 2 || res;
-    h += '<p class="ask" data-check="question">In which line was the error made?</p><ol class="lines work' + (locked ? '' : ' pick') + '">' + it.lines.map(function(l, i){
+    h += '<p class="ask" data-check="question">' + (it.kind === "Spot the misconception" ? 'Which line shows the misconception?' : 'In which line was the error made?') + '</p><ol class="lines work' + (locked ? '' : ' pick') + '">' + it.lines.map(function(l, i){
       var cls = sr.line === i ? 'on' : '', carried = (it.carried || []).indexOf(i) >= 0;
       if (res){   // a tick only where the student was right; a cross only on a line they picked that was wrong (John, 22 Dec)
         if (i === it.wrong) cls = sr.line === i ? 'found' : 'truth';
@@ -513,7 +526,9 @@ function tryCard(it, key, opts){
     // The correction options would show which line is wrong, so they appear only once the line is locked.
     if (locked) h += '<div class="tier"><b>' + rich(it.fix.q, v) + '</b>' + choices(it.fix.options, key, false, "fix") + '</div>';
   }
-  if (!res && it.type === "spot" && state.part[key] !== 2) h += '<div class="acts"><button class="btn main" data-act="part2"' + (r && r.line != null ? '' : ' disabled') + '>Next part</button></div>';
+  if (it.type === "order") h += orderBlock(it, key, v, r, res);
+  if (!res && it.type === "order") h += '<div class="acts"><button class="btn main" data-act="check"' + (r && r.length === it.statements.length ? '' : ' disabled') + '>Check</button></div>';
+  else if (!res && it.type === "spot" && state.part[key] !== 2) h += '<div class="acts"><button class="btn main" data-act="part2"' + (r && r.line != null ? '' : ' disabled') + '>Next part</button></div>';
   else if (!res && it.type === "twotier" && !p2) h += '<div class="acts"><button class="btn main" data-act="part2"' + (r && r[0] != null ? '' : ' disabled') + '>Next part</button></div>';
   else if (!res) h += '<div class="acts"><button class="btn main" data-act="check">Check</button></div>';
   else if (res.suggest) {
@@ -550,6 +565,8 @@ document.addEventListener("click", function(e){
   if (f === "multi"){ r = (r || []).slice(); var p = r.indexOf(i); if (p >= 0) r.splice(p, 1); else if (it.pick === "all" || r.length < it.pick) r.push(i); state.resp[key] = r; }
   if (f === "t1" || f === "t2"){ r = (r || [null, null]).slice(); r[f === "t1" ? 0 : 1] = i; state.resp[key] = r; }
   if (/^c\d$/.test(f)){ r = (r || it.columns.map(function(){ return null; })).slice(); r[+f[1]] = i; state.resp[key] = r; }
+  if (f === "opick"){ r = (r || []).slice(); if (r.indexOf(i) < 0) r.push(i); state.resp[key] = r; }
+  if (f === "oback"){ r = (r || []).slice(); r.splice(r.indexOf(i), 1); state.resp[key] = r; }
   if (f === "line" && state.part[key] === 2) return;
   if (f === "line"){ state.resp[key] = {line: i, fix: (r || {}).fix}; }
   if (f === "fix"){ state.resp[key] = {line: (r || {}).line, fix: i}; }
@@ -569,6 +586,41 @@ document.addEventListener("click", function(e){
 });
 document.addEventListener("keydown", function(e){
   if (e.key === "Enter" && e.target.matches("input.tx")){ var b = e.target.closest(".card").querySelector('[data-act="check"]'); if (b) b.click(); }
+});
+// Put in order: tap (or Enter) a statement to place it next; tap a placed one to send it back; drag works too; arrow keys move a placed one.
+function orderBlock(it, key, v, r, res){
+  r = r || [];
+  var h = '<ol class="ordl" data-key="' + key + '">';
+  for (var k = 0; k < it.statements.length; k++){
+    var i = r[k], has = i != null;
+    var mk = res ? (res.places[k] ? '<span class="mkr"><i role="img" aria-label="Right">✓</i></span>' : '<span class="mkr no"><i role="img" aria-label="Not right">✗</i></span>') : '';
+    h += '<li class="slot' + (has ? ' full' : '') + (res ? (res.places[k] ? ' right' : ' wrong') : '') + '" data-slot="' + k + '">' +
+      (has ? '<button class="ostmt" data-f="oback" data-i="' + i + '" draggable="' + (res ? 'false' : 'true') + '"' + (res ? ' disabled' : '') + '><span class="t">' + rich(it.statements[i].t, v) + '</span>' + mk + '</button>' : '') + '</li>';
+  }
+  h += '</ol>';
+  if (!res){
+    var pool = shuffled(key + "ord", it.statements.length).filter(function(i){ return r.indexOf(i) < 0; });
+    if (pool.length) h += '<div class="opool">' + pool.map(function(i){ return '<button class="choice ostmt" data-f="opick" data-i="' + i + '" draggable="true"><span class="t">' + rich(it.statements[i].t, v) + '</span></button>'; }).join('') + '</div>';
+  } else if (!res.ok){
+    h += '<p class="qn">The right order</p><ol class="ordl done">' + res.order.map(function(i){ var s2 = it.statements[i]; return '<li class="slot full"><span class="ostmt"><span class="t">' + rich(s2.t, v) + (s2.why ? '<span class="owhy">' + rich(s2.why, v) + '</span>' : '') + '</span></span></li>'; }).join('') + '</ol>';
+  }
+  return h;
+}
+// drag a statement onto a place; arrow keys move a placed statement up or down
+var dragO = null;
+document.addEventListener("dragstart", function(e){ var b = e.target.closest && e.target.closest(".ostmt[draggable=true]"); if (!b) return; dragO = {key: b.closest(".card").dataset.key, i: +b.dataset.i}; e.dataTransfer.setData("text/plain", b.dataset.i); });
+document.addEventListener("dragover", function(e){ if (dragO && e.target.closest && e.target.closest(".ordl .slot")) e.preventDefault(); });
+document.addEventListener("drop", function(e){
+  var slot = dragO && e.target.closest && e.target.closest(".ordl .slot"); if (!slot) return; e.preventDefault();
+  var card = slot.closest(".card"), key = card.dataset.key; if (key !== dragO.key || state.done[key]) return;
+  var r = (state.resp[key] || []).slice(), from = r.indexOf(dragO.i); if (from >= 0) r.splice(from, 1);
+  r.splice(Math.min(+slot.dataset.slot, r.length), 0, dragO.i); state.resp[key] = r; dragO = null; paint(card, key, itemOf(card));
+});
+document.addEventListener("keydown", function(e){
+  var b = e.target.closest && e.target.closest('.ordl .ostmt[data-f="oback"]'); if (!b || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+  var card = b.closest(".card"), key = card.dataset.key, r = (state.resp[key] || []).slice(), i = +b.dataset.i, p = r.indexOf(i), q = p + (e.key === "ArrowUp" ? -1 : 1);
+  if (q < 0 || q >= r.length) return; e.preventDefault(); r[p] = r[q]; r[q] = i; state.resp[key] = r; paint(card, key, itemOf(card));
+  var nb = document.querySelector('.card[data-key="' + key + '"] .ordl .ostmt[data-i="' + i + '"]'); if (nb) nb.focus();
 });
 function readInputs(card, key, it){
   if (it.type === "typed") state.resp[key] = card.querySelector('[data-f="text"]').value;
@@ -664,7 +716,16 @@ function render(){
   $("#body").innerHTML = b;
 }
 // The student's view: one star, a back link, its name and one main action. No counts, ids, levels or answer keys.
+// One example of each website-marked kind, for John to look at before more are written (use "sample", never in a Star check)
+function renderSamples(){
+  var ORDER = ["S51-71", "S55-71", "S56-71", "S56-72", "S55-72", "S56-73"];
+  var its = ITEMS.filter(function(i){ return i.use.indexOf("sample") >= 0; }).sort(function(a, b){ return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
+  document.title = "Question kinds: " + D.topic;
+  $("#main").innerHTML = '<div class="head"><a class="back" href="' + PAGE + '">Back to ' + esc(D.topic) + '</a><p class="kick">' + esc(D.topic) + '</p><h2>Question kinds</h2></div><div id="body"></div>';
+  $("#body").innerHTML = its.map(function(it){ return '<p class="kick sk">' + esc(it.kind || KIND[it.type]) + ' · ' + esc(D.stars[it.star].name) + '</p>' + tryCard(it, "smp-" + it.id); }).join('');
+}
 function renderStudent(){
+  if (HM[0] === "samples"){ renderSamples(); return; }
   var star = D.stars[state.star], spot = state.mode === "spot", ok = star && onRoute(state.star);
   var back = '<a class="back" href="' + PAGE + (ok ? '#' + state.star + '">Back to the star page' : '">Back to ' + esc(D.topic)) + '</a>';
   if (!ok){ $("#main").innerHTML = '<div class="head">' + back + '</div>' + OFF_ROUTE; return; }

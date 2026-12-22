@@ -84,7 +84,7 @@
     "irradiation", "contamination", "moderator", "control rod", "shielding", "shell", "shells", "orbit", "orbits", "energy level",
     "energy levels", "background", "geiger", "film", "atomic mass", "nucleus", "element", "elements", "electrons", "neutrons", "protons"];
   // Real words that are one letter from an answer but never a slip for it (off-course words, so not used to block "Did you mean?").
-  var NOT_A_SLIP = CONFUSABLE.concat(["inactivity", "light", "night", "fight", "sight", "tight", "might", "bright", "ball", "hall", "walk", "well", "wail", "neutrino", "neutrinos", "moment", "moments", "momentum", "internal", "external", "isotone", "isotones", "positron", "positrons", "photons", "nucleons", "modulator", "modulators",
+  var NOT_A_SLIP = CONFUSABLE.concat(["inactivity", "stable", "light", "night", "fight", "sight", "tight", "might", "bright", "ball", "hall", "walk", "well", "wail", "neutrino", "neutrinos", "moment", "moments", "momentum", "internal", "external", "isotone", "isotones", "positron", "positrons", "photons", "nucleons", "modulator", "modulators",
     "increase", "increases", "increased", "decrease", "decreases", "decreased",
     "bolt", "bolts", "race", "rat", "rats", "rage", "snaps", "late", "rare", "alternative", "iron", "irons", "elastic", "increasing", "decreasing", "accelerating", "decelerating", "stretched", "unstretched", "loaded", "unloaded", "balanced", "unbalanced", "thrust", "upthrust", "acceleration", "round", "around", "height", "deceleration", "reflection", "reflections", "refraction", "refractions", "reflected", "refracted", "reflect", "refract", "violent", "conduction", "convection", "conductor", "conductors", "convector", "conducted", "convected", "emitter", "emitters", "absorber", "absorbers", "plastic", "water"]);
   function soundSuggest(item, answer) {
@@ -237,6 +237,16 @@
     }
     return res;
   }
+  // Put in order: resp lists statement indices in the order placed. item.statements are stored in the right order;
+  // item.accept may list other orders physics also allows (each an array of indices). Right only if every place is right.
+  function markOrder(item, resp) {
+    var n = item.statements.length, ways = item.accept && item.accept.length ? item.accept : [item.statements.map(function (_, i) { return i; })];
+    resp = resp || [];
+    var best = ways[0], bestHits = -1;
+    ways.forEach(function (w) { var h = w.filter(function (x, i) { return resp[i] === x; }).length; if (h > bestHits) { bestHits = h; best = w; } });
+    var places = best.map(function (x, i) { return resp[i] === x; });
+    return { ok: resp.length === n && bestHits === n, places: places, order: best, why: [] };
+  }
   function markSpot(item, resp) {
     resp = resp || {};
     var lineOk = resp.line === item.wrong;
@@ -254,6 +264,7 @@
       case "spot": return markSpot(item, resp);
       case "columns": return markColumns(item, resp);
       case "nuclide": return markNuclide(item, vi, resp);
+      case "order": return markOrder(item, resp);
     }
     throw new Error("Unknown item type " + item.type);
   }
@@ -306,7 +317,7 @@
   }
 
   var api = { soundKey: soundKey, phraseKey: phraseKey, soundSuggest: soundSuggest, CONFUSABLE: CONFUSABLE, NOT_A_SLIP: NOT_A_SLIP, fill: fill, variantOf: variantOf, normText: normText, lev: lev, markTyped: markTyped,
-              parseNumber: parseNumber, sigFigs: sigFigs, markNumeric: markNumeric, markItem: markItem,
+              parseNumber: parseNumber, sigFigs: sigFigs, markNumeric: markNumeric, markItem: markItem, markOrder: markOrder,
               buildCheck: buildCheck, shuffle: shuffle, shouldStop: shouldStop };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LKMark = api;
 })(this);

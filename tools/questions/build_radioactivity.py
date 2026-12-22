@@ -615,6 +615,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivit
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivity_more.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivity_more2.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivity_spot.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivity_samples.py"), encoding="utf-8").read())
 
 # Items whose text shows another's answer (outside review, 22 Dec): never in one check. Both directions are checked by the engine.
 EXTRA_NOT_WITH = {

@@ -196,5 +196,9 @@ for (const f of files) {
 // calculation order (John, 22 Dec): formula, substitute, rearrange, answer; never a rearranged symbolic formula
 (function(){ const r = require("child_process").spawnSync("python3", [require("path").join(__dirname, "check-calc-order.py")], {encoding: "utf8"});
   r.status === 0 ? pass++ : bad("calculation order", (r.stdout || r.stderr).split("\n").slice(0, 5).join("; ")); })();
+// put in order: right only when every place is right; other orders physics allows can be listed in accept
+(function(){ const it = {type: "order", statements: [{t: "a"}, {t: "b"}, {t: "c"}]}, it2 = Object.assign({}, it, {accept: [[0, 1, 2], [1, 0, 2]]});
+  const ok = (x, r) => M.markItem(x, 0, r).ok;
+  ok(it, [0, 1, 2]) && !ok(it, [1, 0, 2]) && !ok(it, [0, 1]) && ok(it2, [1, 0, 2]) && !ok(it2, [2, 1, 0]) && M.markItem(it, 0, [0, 2, 1]).places.join() === "true,false,false" ? pass++ : bad("order marking", ""); })();
 console.log(`${pass} checks passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
