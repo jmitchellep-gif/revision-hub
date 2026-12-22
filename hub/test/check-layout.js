@@ -51,7 +51,7 @@ function aim() {
         if (steps) await steps(f);
         await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(250);
         if (OUT) await p.screenshot({ path: OUT + '/' + name + '-' + w + '.png' });
-        err.push(...await f.evaluate(aim)); err.push(...(await f.evaluate(audit)).bad.filter(x => !(w < 600 && teacher && /fit: clipped/.test(x))));     // the wide class tables scroll inside their own box on a phone
+        err.push(...await f.evaluate(aim)); err.push(...(await f.evaluate(audit)).bad.filter(x => !(w < 600 && teacher && /fit: clipped/.test(x)) && !(w < 600 && name === 'home-equations' && /fit: clipped/.test(x))));     // on a phone the wide class tables, and equations too long for the screen, scroll inside their own box: an equation never breaks (T4)
       } catch (e) { err.push('could not open: ' + e.message.split('\n')[0]); }
       [...new Set(err)].forEach(x => bad.push(w + ' ' + name + ' · ' + x));
       await c.close();

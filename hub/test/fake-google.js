@@ -17,13 +17,14 @@
     };
   }
   function Sheet(s) {
-    return { getName: function () { return s.name; }, getLastRow: function () { return s.rows.length; }, setFrozenRows: function () {}, getMaxRows: function () { return s.max || 1000; }, insertRowsAfter: function (at, n) { s.max = (s.max || 1000) + n; },
+    return { getName: function () { return s.name; }, getLastRow: function () { return s.rows.length; }, setFrozenRows: function () {}, getMaxRows: function () { return s.max || 1000; }, getMaxColumns: function () { return s.cols || 26; }, deleteColumns: function (at, n) { s.cols = (s.cols || 26) - n; }, insertRowsAfter: function (at, n) { s.max = (s.max || 1000) + n; },
       getDataRange: function () { return Range(s, 1, 1, Math.max(1, s.rows.length), Math.max.apply(null, [1].concat(s.rows.map(function (r) { return r.length; })))); },
       getRange: function (r, c, nr, nc) { return Range(s, r, c, nr || 1, nc || 1); } };
   }
   F.install = function (g, o) {
     book = o.sheet; me = o.me; owner = o.teacher;
     var cache = {};
+    F.cacheSize = function () { return Object.keys(cache).length; };
     F.dropCache = function () { cache = {}; };
     F.as = function (email) { me = email; };
     F.reload = function (sheet) { book = sheet; };     // another tab may have changed the pretend Sheet
@@ -40,6 +41,7 @@
       base64EncodeWebSafe: function (s) { return s; } };
     // the real one is only in Google; the pretend one gives the same student the same code every time
     g.PropertiesService = { getScriptProperties: function () { return { getProperty: function () { return 'made-up secret'; }, setProperty: function () {} }; } };
+    g.ScriptApp = { getService: function () { return { getUrl: function () { return g.location ? g.location.href : ''; } }; } };
     g.Logger = { log: function (m) { F.logged = m; } };
     g.HtmlService = {};
     // google.script.run: values are copied through JSON, as Google does

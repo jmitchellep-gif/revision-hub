@@ -27,7 +27,7 @@
     if (!mine(this, k)) return set0.call(this, k, v);
     var old = raw.get('hub:' + k);
     v = String(v);
-    try { v = notice(k, old, v); } catch (e) { console.error('hub: could not queue ' + k, e); try { raw.set('hub:full', '1'); } catch (x) {} show(); }
+    try { v = notice(k, old, v); } catch (e) { console.error('hub: could not queue ' + k, e); }
     return raw.set('hub:' + k, v);
   };
 
@@ -73,56 +73,75 @@
       return (meta() || { student: { route: v } }).student.route;     // the course comes from the Sheet
     }
     var m = meta();
-    if (ev.length && m && !m.student.readOnly) { box(box().concat(ev)); top_.postMessage({ cosmos: 1, type: 'queued' }, location.origin); }
+    if (ev.length && m && !m.student.readOnly) { ev.forEach(put); show(); top_.postMessage({ cosmos: 1, type: 'queued' }, location.origin); }
     return v;
   }
 
-  /* ---- the queue ---- */
-  function boxKey() { return 'hub-queue:' + ((meta() || { student: { key: 'none' } }).student.key); }
-  function box(v) { if (v === undefined) return parse(get0.call(LS, boxKey()), []); if (v.length) set0.call(LS, boxKey(), JSON.stringify(v)); else del0.call(LS, boxKey()); show(); }
-  var problem = '', wait = 0, timer = 0, watchers = [];
-  /** What the Sheet refused (say, a new kind of result it doesn't know yet). Kept, shown as not saved, and tried again at the next sign-in. */
-  function no(v) { var k = boxKey().replace('queue', 'refused'); if (v === undefined) return parse(get0.call(LS, k), []); if (v.length) set0.call(LS, k, JSON.stringify(v)); else del0.call(LS, k); }
-  function status() { var n = box().length; return { waiting: n, problem: n ? problem : '', refused: no().length, full: !!raw.get('hub:full'), readOnly: !!(meta() || { student: {} }).student.readOnly }; }
+  /* ---- the queue: each unsent event has its own key, so two tabs of one student never overwrite each other's ---- */
+  var problem = '', wait = 0, timer = 0, watchers = [], flying = null, mem = [];
+  function pre(kind) { return 'hub-' + kind + ':' + ((meta() || { student: { key: 'none' } }).student.key) + ':'; }
+  function list(kind) {
+    var p = pre(kind), out = [], had = {};
+    [LS, SS].forEach(function (s) { for (var i = 0; i < s.length; i++) { var k = s.key(i), e = k.indexOf(p) === 0 && parse(get0.call(s, k), null); if (e && !had[e.id]) { had[e.id] = 1; out.push(e); } } });
+    if (kind === 'queue') mem.forEach(function (e) { if (!had[e.id]) out.push(e); });
+    return out.sort(function (a, b) { return a.t - b.t; });
+  }
+  /** Kept in the browser until the Sheet has it. If the browser is full, this tab's own storage, and if that is full too, the open page. */
+  function keep(kind, e) {
+    var k = pre(kind) + e.id, s = JSON.stringify(e);
+    try { set0.call(LS, k, s); } catch (x) { try { set0.call(SS, k, s); } catch (y) { return false; } }
+    return true;
+  }
+  function drop(kind, id) { del0.call(LS, pre(kind) + id); del0.call(SS, pre(kind) + id); if (kind === 'queue') mem = mem.filter(function (e) { return e.id !== id; }); }
+  function put(e) {
+    e.tab = tab();
+    if (keep('queue', e)) return;
+    if (window === top_) mem.push(e); else top_.postMessage({ cosmos: 1, type: 'queued', event: e }, location.origin);
+  }
+  function tab() { var t = raw.get('hub:tab'); if (!t) { t = uid(); try { raw.set('hub:tab', t); } catch (e) {} } return t; }
+
+  /** refused = what the Sheet turned down (say, a new kind of result it doesn't know yet). Kept, shown as not saved, and tried again at the next sign-in. */
+  function status() { var n = list('queue').length; return { waiting: n, problem: n ? problem : '', refused: list('refused').length, readOnly: !!(meta() || { student: {} }).student.readOnly }; }
   function show() { var s = status(); watchers.forEach(function (f) { f(s); }); }
 
+  /** One save at a time: whatever is added meanwhile goes together in the next. Another tab's work is left to that tab unless it's been waiting a minute. */
   function send() {
     if (window !== top_) return;
-    clearTimeout(timer);
-    var q = box(), now = Date.now(), m = meta();
-    if (!q.length || !m) return;
-    var due = q.filter(function (e) { return !e.sent || now - e.sent > 40000; }).slice(0, 50);
+    var now = Date.now(), m = meta();
+    if (flying && now - flying < 40000) return;
+    clearTimeout(timer); flying = null;
+    if (!m) return;
+    var all = list('queue'), due = all.filter(function (e) { return e.tab === tab() || now + (m.skew || 0) - e.t > 60000; }).slice(0, 50);
     if (due.length) {
-      due.forEach(function (e) { e.sent = now; });
-      box(q);
-      window.parent.postMessage({ cosmos: 1, type: 'save', who: m.student.key, events: due.map(function (e) { var o = {}; for (var k in e) if (k !== 'sent') o[k] = e[k]; return o; }) }, m.origin);
+      flying = now;
+      window.parent.postMessage({ cosmos: 1, type: 'save', who: m.student.key, events: due.map(function (e) { var o = {}; for (var k in e) if (k !== 'tab') o[k] = e[k]; return o; }) }, m.origin);
     }
-    timer = setTimeout(send, 41000);      // no answer by then: try again
+    if (all.length) timer = setTimeout(send, 41000);      // no answer by then: try again
   }
   if (window === top_) {
     window.addEventListener('message', function (e) {
       if (!e.data || e.data.cosmos !== 1) return;
-      if (e.data.type === 'queued' && e.origin === location.origin) return send();
+      if (e.data.type === 'queued' && e.origin === location.origin) { if (e.data.event) mem.push(e.data.event); if (!problem) send(); return; }
       var m = meta();
       if (e.source !== window.parent || !m || e.origin !== m.origin || e.data.who !== m.student.key) return;
       if (e.data.type === 'saved') {
-        var gone = {}, bad = {}, q = box(); (e.data.saved || []).forEach(function (id) { gone[id] = 1; }); (e.data.refused || []).forEach(function (id) { bad[id] = 1; });
-        problem = ''; wait = 0;
-        var refused = q.filter(function (x) { return bad[x.id] && !gone[x.id]; });
-        if (refused.length) no(no().concat(refused));
-        box(q.filter(function (x) { return !gone[x.id] && !bad[x.id]; }));
-        send();
+        var q = {}; list('queue').forEach(function (x) { q[x.id] = x; });
+        problem = ''; wait = 0; flying = null;
+        (e.data.saved || []).forEach(function (id) { drop('queue', id); delete q[id]; });
+        (e.data.refused || []).forEach(function (id) { if (q[id] && keep('refused', q[id])) drop('queue', id); });
+        show(); send();
       } else if (e.data.type === 'failed') {
-        problem = e.data.message || 'No connection';
-        var ids = e.data.ids || [];
-        box(box().map(function (x) { if (ids.indexOf(x.id) >= 0) delete x.sent; return x; }));
+        problem = e.data.message || 'No connection'; flying = null;
         wait = Math.min(60000, (wait || 2500) * 2);
         clearTimeout(timer); timer = setTimeout(send, wait * (0.7 + 0.6 * Math.random()));
+        show();
       }
     });
     window.addEventListener('online', function () { problem = ''; send(); });
     window.addEventListener('load', send);
+    window.addEventListener('beforeunload', function (e) { if (mem.length) e.preventDefault(); });      // only when the browser had no room to keep it
   }
+  window.addEventListener('storage', function (e) { if (!e.key || /^hub-(queue|refused):/.test(e.key)) show(); });
 
   /* ---- start: hub/start.html passes on what the Sheet sent ---- */
   function slugOf(star) {
@@ -139,7 +158,8 @@
       return o;
     }, rows = function (l) { return (Array.isArray(l) ? l : []).map(row).filter(function (r) { return /^S[0-9.]+$/.test(r.star) && r.t > 0 && r.of > 0 && r.got >= 0; }); };
     Object.keys(d.ratings || {}).forEach(function (p) { var l = Number(d.ratings[p]); if (/^P\d+\.\d+$/.test(p) && l >= 1 && l <= 5) rate[p] = l; });
-    return { now: Number(d.now), ratings: rate, results: rows(d.results), skills: rows(d.skills), exams: rows(d.exams),
+    var times = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { r[txt(k)] = Number(o[k]) || 0; }); return r; };
+    return { now: Number(d.now), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), exams: rows(d.exams),
       student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, story: s.story !== false } };
   }
 
@@ -152,13 +172,13 @@
     if (other) del0.call(LS, 'physlabs.shared.who');           // the initials the last student typed into a lab
     var skew = d.now > 0 ? d.now - Date.now() : 0;             // a laptop whose clock is wrong still saves the right time
     raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin, skew: Math.abs(skew) > 120000 ? skew : 0 }));
-    var again = no(); if (again.length) { again.forEach(function (e) { delete e.sent; }); box(box().concat(again)); no([]); }
+    list('refused').forEach(function (e) { e.tab = tab(); if (keep('queue', e)) drop('refused', e.id); });
     var rate = d.ratings, res = d.results.slice(), skills = (d.skills || []).slice(), st = d.student, have = {};
     res.concat(skills).forEach(function (r) { have[r.id] = 1; });
-    box().forEach(function (e) {           // work not yet in the Sheet still counts on this screen
-      if (e.type === 'rating') e.pts.forEach(function (p) { if (e.level) rate[p] = e.level; else delete rate[p]; });
+    list('queue').forEach(function (e) {           // work not yet in the Sheet still counts on this screen, unless the Sheet has newer
+      if (e.type === 'rating') e.pts.forEach(function (p) { if (d.rated[p] > e.t) return; if (e.level) rate[p] = e.level; else delete rate[p]; });
       else if (e.type === 'result' && !have[e.id]) (/^Skill /.test(e.kind) ? skills : res).push(e);
-      else if (e.type === 'profile') ['target', 'extra', 'story'].forEach(function (k) { if (e[k] !== undefined) st[k] = e[k]; });
+      else if (e.type === 'profile') ['target', 'extra', 'story'].forEach(function (k) { if (e[k] !== undefined && !(d.set[k] > e.t)) st[k] = e[k]; });
     });
     var by = {}, D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     res.sort(function (a, b) { return a.t - b.t; }).forEach(function (r) {

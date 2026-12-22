@@ -70,8 +70,8 @@ function config_() {
   };
 }
 
-function students_() {
-  var exam = config_().exam;
+function students_(cfg) {
+  var exam = (cfg || config_()).exam;
   return readTab_('Students').filter(function (s) { return low_(s['Student email']) && !/^(n|no|false|0|left)$/.test(low_(s.Active)); }).map(function (s) {
     var name = String(s.Name).trim();
     return { email: low_(s['Student email']), name: name, cls: String(s.Class).trim(),
@@ -133,12 +133,13 @@ function apply_(u, r) {
   }
 }
 
-/** The log, turned into email -> what is known about that student. With `only`, just that student's rows. */
-function readLog_(only) {
+/** The log, turned into email -> what is known about that student. With `only`, just that student's rows; with `upTo`, no further than that row. */
+function readLog_(only, upTo) {
   var sh = ss_().getSheetByName(LOG), out = {};
-  if (!sh || sh.getLastRow() < 2) return out;
+  var last = upTo || (sh ? sh.getLastRow() : 0);
+  if (!sh || last < 2) return out;
   var seen = {};
-  sh.getRange(2, 1, sh.getLastRow() - 1, LOG_HEAD.length).getValues().forEach(function (r) {
+  sh.getRange(2, 1, last - 1, LOG_HEAD.length).getValues().forEach(function (r) {
     var email = low_(r[2]), k = email + ' ' + r[1];
     if (!email || (only && email !== only) || seen[k]) return;
     seen[k] = 1;
@@ -156,7 +157,7 @@ function who_(viewAs) {
   if (viewAs && !teacher) throw new Error('Only teachers can open another student.');
   var want = viewAs ? low_(viewAs) : teacher ? null : email, student = null;
   if (want) {
-    student = students_().filter(function (s) { return s.email === want; })[0];
+    student = students_(cfg).filter(function (s) { return s.email === want; })[0];
     if (!student) throw new Error(teacher ? 'That student is not in the Students tab.' : 'You are not on the Cosmos list yet. Ask your teacher to add ' + email + '.');
   }
   // A teacher can look at a real student's pages but never save as them. Made-up students can be tried out in full.
@@ -166,44 +167,48 @@ function who_(viewAs) {
 
 /* ------------------------------------------------------------------ student */
 
-/* One student's log is kept in Google's cache under a version that changes with every save. A page that was reading while a save
-   went through stores its older copy under the old version, where nobody looks. If Google drops the version, a new one is made. */
-var CACHE_TIME = 21600, CHUNK = 90000;
+/* A copy of each student's work is kept in Google's cache with the number of log rows it covers. The log only ever grows, so signing in
+   needs just the rows added since: a copy can be old but never wrong. One small set of keys per student, so the cache doesn't fill up. */
+var CACHE_TIME = 21600, CHUNK = 30000;     // characters; Google counts bytes, up to 100 KB each
 
-function cacheKey_(email, fresh) {
-  var c = CacheService.getScriptCache(), v = fresh ? null : c.get('ver:' + email);
-  if (!v) { v = Utilities.getUuid(); c.put('ver:' + email, v, CACHE_TIME); }
-  return 'log:' + email + ':' + v;
+function cacheGet_(email) {
+  try {
+    var c = CacheService.getScriptCache(), head = String(c.get('log:' + email) || '').split(' '), n = Number(head[1]), s = '';
+    if (!n) return null;
+    for (var i = 0; i < n; i++) {
+      var part = c.get('log:' + email + ':' + i);
+      if (part == null || part.indexOf(head[0] + ' ') !== 0) return null;      // dropped, or from another copy written at the same moment
+      s += part.slice(head[0].length + 1);
+    }
+    return JSON.parse(s);
+  } catch (e) { return null; }
 }
 
-function cacheGet_(key) {
-  var c = CacheService.getScriptCache(), n = Number(c.get(key)), s = '';
-  if (!n) return null;
-  for (var i = 0; i < n; i++) { var part = c.get(key + ':' + i); if (part == null) return null; s += part; }
-  try { return JSON.parse(s); } catch (e) { return null; }
-}
-
-function cachePut_(key, u) {
-  var c = CacheService.getScriptCache(), s = JSON.stringify(u), n = Math.ceil(s.length / CHUNK);
-  if (n > 10) return;
-  for (var i = 0; i < n; i++) c.put(key + ':' + i, s.slice(i * CHUNK, (i + 1) * CHUNK), CACHE_TIME);
-  c.put(key, String(n), CACHE_TIME);
+function cachePut_(email, kept) {
+  try {
+    var c = CacheService.getScriptCache(), s = JSON.stringify(kept), n = Math.ceil(s.length / CHUNK), id = Utilities.getUuid();
+    if (n > 20) return;
+    for (var i = 0; i < n; i++) c.put('log:' + email + ':' + i, id + ' ' + s.slice(i * CHUNK, (i + 1) * CHUNK), CACHE_TIME);
+    c.put('log:' + email, id + ' ' + n, CACHE_TIME);
+  } catch (e) { Logger.log('No copy kept: ' + e); }      // slower next time, nothing lost
 }
 
 function studentLog_(email) {
-  var key = cacheKey_(email), u = cacheGet_(key);
-  if (u) return u;
-  u = readLog_(email)[email] || empty_();
-  cachePut_(key, u);
+  var sh = ss_().getSheetByName(LOG), last = sh ? sh.getLastRow() : 1, kept = cacheGet_(email), u, had = {};
+  if (kept && kept.rows === last) return kept.u;
+  if (kept && kept.rows < last) {
+    u = kept.u;
+    u.results.concat(u.skills).forEach(function (r) { had[r.id] = 1; });
+    sh.getRange(kept.rows + 1, 1, last - kept.rows, LOG_HEAD.length).getValues().forEach(function (r) {
+      if (low_(r[2]) !== email || had[r[1]]) return;
+      had[r[1]] = 1;
+      apply_(u, r);
+    });
+  } else {
+    u = readLog_(email, last)[email] || empty_();
+  }
+  cachePut_(email, { rows: last, u: u });
   return u;
-}
-
-/** After a save (still inside the lock): add the new rows to the kept copy, so signing in needn't read the whole log again. */
-function remember_(email, rows) {
-  var u = cacheGet_(cacheKey_(email)), key = cacheKey_(email, true);
-  if (!u) return;
-  rows.forEach(function (r) { apply_(u, r); });
-  cachePut_(key, u);
 }
 
 /** A code for each student that nobody can work out from their address: it keeps one student's saved work apart from another's. */
@@ -217,10 +222,13 @@ function key_(email) {
   return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(email, s)).slice(0, 24);
 }
 
+/** This web app's own link, for the button that opens it again. */
+function link_() { try { return ScriptApp.getService().getUrl() || ''; } catch (e) { return ''; } }
+
 /** Everything the page needs when it opens. */
 function api_start(viewAs) {
   var w = who_(viewAs);
-  var out = { teacher: w.teacher, site: w.cfg.site, now: Date.now() };
+  var out = { teacher: w.teacher, site: w.cfg.site, now: Date.now(), url: link_() };
   if (!w.student) return out;
   var u = studentLog_(w.student.email);
   out.student = {
@@ -230,6 +238,8 @@ function api_start(viewAs) {
     target: u.profile.target || null, extra: !!u.profile.extra, story: u.profile.story !== false
   };
   out.ratings = u.ratings;
+  out.rated = u.rated;      // when: a laptop with older unsent work must not show it over newer work
+  out.set = u.set;
   out.results = u.results;
   out.skills = u.skills || [];
   out.exams = examResults_()[w.student.email] || [];
@@ -263,7 +273,6 @@ function api_save(events, viewAs, key) {
         room_(sh, last + add.length);
         sh.getRange(last + 1, 1, add.length, LOG_HEAD.length).setValues(add);
         SpreadsheetApp.flush();
-        remember_(w.student.email, add);
       }
     } finally {
       lock.releaseLock();
@@ -422,6 +431,7 @@ function setupCosmos() {
     sh = ss.insertSheet(LOG);
     sh.getRange(1, 1, 1, LOG_HEAD.length).setValues([LOG_HEAD]);
     sh.setFrozenRows(1);
+    if (sh.getMaxColumns() > LOG_HEAD.length) sh.deleteColumns(LOG_HEAD.length + 1, sh.getMaxColumns() - LOG_HEAD.length);     // empty columns count towards the Sheet's size limit
   }
   plainText_(sh);
   var cfg = ss.getSheetByName('Config');

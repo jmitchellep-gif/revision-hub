@@ -5,7 +5,7 @@ const { chromium } = require('playwright'), assert = require('assert');
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 700 } })).newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message));
   const S = 'http://localhost:8123/', L = S + 'mockups/lightkeeper/', f = () => p.frame({ name: 'cosmos-frame' }), W = t => p.waitForTimeout(t);
-  const rows = () => p.evaluate(() => FakeGoogle.sheet('CosmosLog').rows.slice(1).filter(r => r[2].startsWith('isla')).map(r => ({ id: r[1], done: +new Date(r[3]), what: r[4], star: r[5] || r[6], got: r[8], of: r[9], miss: r[12] })));
+  const rows = () => p.evaluate(() => (FakeGoogle.beforeCall(), FakeGoogle).sheet('CosmosLog').rows.slice(1).filter(r => r[2].startsWith('isla')).map(r => ({ id: r[1], done: +new Date(r[3]), what: r[4], star: r[5] || r[6], got: r[8], of: r[9], miss: r[12] })));
   const step = async (name, go) => { const n = (await rows()).length; await go(); await W(1200); const r = (await rows()).slice(n); console.log('     ' + name + ': ' + JSON.stringify(r.map(x => [x.what, x.star, x.got, x.of]))); return r; };
   const ok = n => console.log('ok   ' + n), saved = () => f().evaluate(() => COSMOS_HUB.status());
   await p.goto(S + 'hub/demo.html?reset=1&as=isla.test@example.test'); await W(2500);
@@ -40,10 +40,33 @@ const { chromium } = require('playwright'), assert = require('assert');
   await f().goto(S + 'hub/start.html'); await W(2500);
   assert.ok(await f().evaluate(() => COSMOS_HUB && JSON.stringify(Object.keys(sessionStorage).map(k => sessionStorage[k])).includes('S53'))); ok('starting again brings back work saved since');
 
+  // two tabs, both offline, one student
+  const p2 = await p.context().newPage(); p2.on('pageerror', e => errs.push(e.message)); await p2.goto(S + 'hub/demo.html?as=isla.test@example.test'); await p2.waitForTimeout(2500);
+  const f2 = () => p2.frame({ name: 'cosmos-frame' }), put = (fr, star) => fr.evaluate(x => { const k = 'lk-rad-results', a = JSON.parse(localStorage.getItem(k) || '[]'); a.push({ star: x, kind: 'Star check', got: 3, of: 4, auto: true }); localStorage.setItem(k, JSON.stringify(a)); }, star);
+  await f().goto(S + 'hub/home.html'); await W(800); for (const t of [p, p2]) await t.evaluate(() => { FakeGoogle.offline = true; });
+  for (let i = 0; i < 8; i++) { await Promise.all([put(f(), 'S54'), put(f2(), 'S56')]); }
+  assert.equal((await saved()).waiting, 16); await p.evaluate(() => { FakeGoogle.offline = false; }); await W(20000); await p2.evaluate(() => { FakeGoogle.offline = false; }); await W(30000);
+  r = await rows(); assert.deepEqual([r.filter(x => x.star === 'S54').length, r.filter(x => x.star === 'S56').length, (await saved()).waiting], [8, 8, 0]); await p2.close(); ok('two tabs offline: all 16 results saved, none lost or doubled');
+
+  // no room left in the browser
+  const calls = await p.evaluate(() => { window.N = 0; const s = window.api_save; window.api_save = function () { window.N++; return s.apply(this, arguments); }; return 0; });
+  await f().evaluate(() => { for (const s of [localStorage, sessionStorage]) for (let n = 1 << 21; n > 0; n = n >> 1) { try { for (let i = 0; i < 9; i++) s.setItem('fill' + n + '-' + i, 'x'.repeat(n)); } catch (e) {} } });
+  await put(f(), 'S57').catch(() => {}); await W(1500); // (the pretend Sheet itself lives in localStorage, so look at it before it is read back)
+  assert.equal(await p.evaluate(() => FakeGoogle.sheet('CosmosLog').rows.filter(r => r[5] === 'S57' && r[2].startsWith('isla')).length), 1); assert.equal((await saved()).waiting, 0);
+  await f().evaluate(() => { for (const s of [localStorage, sessionStorage]) Object.keys(s).filter(k => /^fill/.test(k)).forEach(k => s.removeItem(k)); }); ok('a full browser still saves, and the warning does not stick');
+
+  // many quick changes go together
+  await p.evaluate(() => { window.N = 0; }); await f().evaluate(() => { const R = JSON.parse(localStorage.getItem('lk-rate5') || '{}'); for (let i = 1; i < 25; i++) { R['P1.' + i] = 1 + i % 5; localStorage.setItem('lk-rate5', JSON.stringify(R)); } }); await W(2500);
+  assert.equal((await saved()).waiting, 0); assert.ok(await p.evaluate(() => window.N) <= 3); ok('24 quick ratings take at most 3 saves');
+
+  // someone else signs in to Google
+  await p.evaluate(() => { FakeGoogle.as('sofia.test@example.test'); }); await put(f(), 'S58'); await W(1200);
+  assert.match(await p.innerText('body'), /different person is signed in/); assert.equal(await p.locator('#site').count(), 0); await p.screenshot({ path: '/tmp/changed.png' }); ok('a change of Google account closes the website and says so');
+
   // only the school's own page may start the website
   const q = await b.newPage(); await q.route('https://site.test/**', async x => x.fulfill({ response: await q.request.get(x.request().url().replace('https://site.test/', S)) })); await q.route('https://evil-script.googleusercontent.com/', x => x.fulfill({ contentType: 'text/html', body: '<iframe name="cosmos-frame" src="https://site.test/hub/start.html"></iframe><script>onmessage=e=>e.source.postMessage({cosmos:1,type:"start",data:{student:{key:"x",name:"x"},ratings:{},results:[],exams:[]}},"*")</script>' }));
   await q.goto('https://evil-script.googleusercontent.com/'); await q.waitForTimeout(2000);
   const fr = q.frames()[1]; assert.match(fr.url(), /start\.html/); assert.match(await fr.innerText('#m'), /set up for this link/); ok('another Google script page cannot start the website');
-  await f().goto(L + 'sims/forces-lab.html'); await W(2500); assert.equal(await f().isVisible('#newTabBtn'), false); ok('labs do not offer a new tab inside the hub');
+  await p.reload(); await W(2500); await f().goto(L + 'sims/forces-lab.html'); await W(2500); assert.equal(await f().isVisible('#newTabBtn'), false); ok('labs do not offer a new tab inside the hub');
   assert.deepEqual(errs, []); ok('no page errors'); await b.close();
 })().catch(e => { console.log('FAIL ' + e.message); process.exit(1); });

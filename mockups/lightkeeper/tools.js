@@ -72,7 +72,7 @@ function press(k){const fn={"sin":"sin(","sin⁻¹":"sin⁻¹(","√":"√(","x�
  const s=$("#ltScr");if(s)s.textContent=CALC||"0";const a=$("#ltAns");if(a)a.textContent=CANS!==""?"Ans = "+CANS:""}
 
 function specHTML(){const T=HK.TOPICS,stars=HK.S.filter(s=>s.t===TOPIC),seg=(k,l)=>`<button data-sv="${k}" aria-pressed="${VIEW===k}">${l}</button>`;
- const head=`<div class="ltseg">${seg("grouped",HK.story?"Grouped into stars":"Grouped")}${seg("simple","Simplified")}${seg("edexcel","Edexcel wording")}</div>
+ const head=`<div class="ltseg">${seg("grouped",HK.story?"By star":"By key idea")}${seg("simple","Simplified")}${seg("edexcel","Edexcel wording")}</div>
   <div class="lttopics">${T.map(t=>`<button data-tp="${t.i}" aria-pressed="${TOPIC===t.i}"><i style="background:${HK.story?t.hue:"var(--info)"}"></i>${esc(t.short)}</button>`).join("")}</div>
   <div class="ltundo"><span class="grow"></span><button class="btn quiet" data-lt="undo" ${UNDO.length?"":"disabled"} title="Undo (Ctrl+Z)">${ic("swap",16)}Undo</button></div>`;
  let body;

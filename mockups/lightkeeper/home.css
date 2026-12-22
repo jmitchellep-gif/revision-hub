@@ -154,7 +154,7 @@ svg text{font-family:var(--font-body)}
 .places.rich .pi{position:relative;right:auto;top:auto;height:48px;display:grid;place-items:center}
 .places.rich a:hover{transform:translateY(-2px);border-color:var(--edge2)}}
 /* shared tools drawer (tools.js) */
-.drawer.lt{width:min(560px,100%);z-index:70;top:var(--nav)}
+.drawer.lt{width:min(700px,100%);z-index:70;top:var(--nav)}
 .ltbody{padding:14px 18px;display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}
 .ltseg{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--edge)}
 .ltseg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:var(--mut);font:800 16px var(--font-head);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -190,16 +190,16 @@ svg text{font-family:var(--font-body)}
 .toolrail{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:65}
 .toolrail button{display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;min-height:64px;padding:0 4px;border-radius:14px;border:1px solid var(--edge2);background:var(--panel-solid);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer}
 .toolrail button:hover{background:var(--panel2)}
-body.lt-open .toolrail{right:min(574px,100%)}
+body.lt-open .toolrail{right:min(714px,100%)}
 body.lt-open .toolrail button[aria-current]{background:var(--sel)}
 /* exam equation booklet: copies Pearson's printed layout (white sheet, grey heading rows, sans words, serif italic symbols) */
 .pbook{background:#fff;color:#111;border:2px solid #a6a6a6;border-radius:10px;padding:14px 10px 10px;font-family:"Myriad Pro","Myriad","Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.3}
 .pbook p{margin:0 0 12px}.pbook hr{border:0;border-top:2px dashed #c8c8c8;margin:16px -12px}
 .pbook table.pbk{width:100%;border-collapse:collapse;margin:0 0 12px;border-left:1px solid #a6a6a6;border-right:1px solid #a6a6a6}
 .pbk th{background:#d3d3d3;text-align:left;font-weight:700;padding:9px 8px;border-top:1px solid #a6a6a6;border-bottom:1px solid #a6a6a6}
-.pbk td{padding:9px 6px;border-bottom:1px solid #a6a6a6;vertical-align:middle;white-space:nowrap}.pbk td:first-child{white-space:normal}.pbk td:first-child{width:52%}
-.pbk tr.wide td{white-space:normal}.pbk .pws{padding:8px 0 0 52%;white-space:nowrap}
-.pbk td[colspan]{white-space:normal}.pbk tr.t3 .pws{padding-left:0;text-align:right}
+.pbk td{padding:9px 6px;border-bottom:1px solid #a6a6a6;vertical-align:middle;white-space:nowrap}
+.pbk .pws{padding:8px 6px 0 0;text-align:right;white-space:nowrap}
+.pbk tr.t3 .pws{padding-left:0;text-align:right}
 .pf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px}.pf>span{padding:0 3px;line-height:1.25}.pf>span:first-child{border-bottom:1px solid #111}
 .ps{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:15.5px}.ps .pu,.pu{font-style:normal}
 .ps .pf>span:first-child{border-color:#111}.pbook sup,.pbook sub{font-size:.68em;line-height:0}
@@ -254,10 +254,10 @@ body.lt-open .toolrail button[aria-current]{background:var(--sel)}
 .pbook{font-size:16px}.ps{font-size:17.5px}.pn{font-size:16px}
 @media (max-width:600px){
  .drawer.lt{top:0;width:100%}
- .pbk td{white-space:normal}.pbk tr:not(.wide) td{display:block;width:auto!important;border-bottom:0;padding:6px 6px 2px}.pbk tr:not(.wide) td+td{padding:0 6px 9px;border-bottom:1px solid #a6a6a6}
- .pbk .pws{padding-left:0;white-space:normal}
+ .pbk tr:not(.wide) td{display:block;width:auto!important;border-bottom:0;padding:6px 6px 2px}.pbk tr:not(.wide) td+td{padding:0 6px 9px;border-bottom:1px solid #a6a6a6}
+ .pbk .pws{text-align:left}.pbook table.pbk,.pbk tbody,.pbk tr{display:block}#ltDrawer .ltseg.main svg{display:none}.pbk th,.pbk tr.wide td,.pbk td[colspan]{display:block;overflow-x:auto}.pbk tr:not(.wide) td{overflow-x:auto;overflow-y:hidden}.pbook{padding:12px 4px 8px}.pbk td{letter-spacing:-.01em}
  #ltDrawer .ltpts li{grid-template-columns:minmax(0,1fr);gap:4px}#ltDrawer .ltpts li .pid{grid-column:1}#ltDrawer .ltpts .pid .pr{display:inline;margin-left:8px}.rp2{align-items:flex-start}
- .lth{flex-wrap:wrap}.rpick button{min-width:44px}
+ .lth{flex-wrap:wrap}.ltname{flex:1 0 100%}#ltDrawer .ltseg button{flex:1 1 auto;padding:0 6px}.rpick button{min-width:44px}
  .units td.sym{white-space:normal}
 }
 /* the Demo tab steps aside while the tools drawer is open, so it never covers the drawer */

@@ -136,6 +136,16 @@ test('the kept copy of a student and the full log always agree', () => {
   F.as(A); g.api_start(null); save([{ id: id(), t: Date.now(), type: 'result', star: 'S1', kind: 'Star check', got: 7, of: 10, auto: true, miss: ['P1.3'] }, { id: id(), t: Date.now(), type: 'rating', pts: ['P1.3'], level: 2 }], null);
   const pick = d => { d = J(d); delete d.now; return d; }, kept = pick(g.api_start(null)); F.dropCache(); assert.deepEqual(kept, pick(g.api_start(null)));
 });
+test('an old event sent again after many rows is not doubled, and a cache that fails loses nothing', () => {
+  F.as(A); const x = { id: id(), t: Date.now(), type: 'result', star: 'S1', kind: 'Star check', got: 6, of: 10, auto: true }, n = () => J(g.api_start(null)).results.filter(r => r.id === x.id).length;
+  save([x], null); assert.equal(n(), 1); g.LOOK_BACK = 0; save([x], null); g.LOOK_BACK = 3000; assert.equal(n(), 1); F.dropCache(); assert.equal(n(), 1);
+  const real = g.CacheService, y = { ...x, id: id() }; g.CacheService = { getScriptCache() { throw new Error('Service error'); } };
+  assert.equal(save([y], null).saved.length, 1); g.CacheService = real; assert.ok(J(g.api_start(null)).results.some(r => r.id === y.id));
+});
+test('saving does not fill the cache', () => {
+  F.as(A); g.api_start(null); const n = F.cacheSize(); for (let i = 0; i < 20; i++) { save([{ id: id(), t: Date.now(), type: 'rating', pts: ['P1.13'], level: 1 + i % 5 }], null); }
+  assert.equal(F.cacheSize(), n);
+});
 test('a repeat is spotted per student, not across students', () => {
   const x = { id: id(), t: Date.now(), type: 'rating', pts: ['P1.13'], level: 3 };
   F.as(A); save([x], null); F.as(B); save([x], null); F.dropCache(); assert.equal(J(g.api_start(null)).ratings['P1.13'], 3);

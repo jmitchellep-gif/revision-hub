@@ -65,6 +65,5 @@ function addTestData() {
   try {
     if (rows.length) { room_(sh, sh.getLastRow() + rows.length); sh.getRange(sh.getLastRow() + 1, 1, rows.length, LOG_HEAD.length).setValues(rows); }
   } finally { lock.releaseLock(); }
-  students_().forEach(function (s) { cacheKey_(s.email, true); });
   Logger.log('Added ' + rows.length + ' made-up rows.');
 }

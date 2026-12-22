@@ -32,13 +32,13 @@ function gradeHTML(){const st=HK.story,cur=P.target,first=cur==null,dir=G==null|
  <div class="lkp-q">What it never changes</div><p class="lkp-never">Your scores. If you get 60%, you see 60%, whatever your target. Your teacher always sees your real results, your target and any changes to it.</p></div>
  <div class="lkp-q">${first?"Choose your target grade":"Your target grade"}</div>
  <div class="lkp-grades" role="radiogroup" aria-label="Target grade">${[1,2,3,4,5,6,7,8,9].map(n=>`<button role="radio" data-lkp-g="${n}" aria-checked="${G===n}">${n}${n===cur?`<small>now</small>`:""}</button>`).join("")}</div>
- ${CONFIRM&&dir<0?`<div class="lkp-warn" role="alert">${ic("warn",20)}<span><b>Lower your target from ${cur} to ${G}?</b> ${st?`${HK.W("Stars")} will light`:"Topics will count as secure"} with less evidence, but you won't be any better prepared for the exam. Your teacher will see that you lowered it.</span></div>`
+ ${CONFIRM&&dir<0?`<div class="lkp-warn" role="alert">${ic("warn",20)}<span><b>Lower your target from ${cur} to ${G}?</b> ${st?`${HK.W("Stars")} will light`:"Key ideas will count as secure"} with less evidence, but you won't be any better prepared for the exam. Your teacher will see that you lowered it.</span></div>`
   :CONFIRM&&dir>0?`<div class="lkp-note">${ic("swap",20)}<span><b>Raise your target from ${cur} to ${G}?</b> ${st?`${HK.W("Stars")} will need`:"Topics will need"} more evidence, and questions will start a little harder. You can change it back.</span></div>`:""}`}
 
 function mainHTML(){const r=D.route,st=HK.story;
- return `<label class="lkp-row"><span class="lkp-k">Name</span><input class="lkp-in" id="lkpName" value="${esc(D.name)}" maxlength="24" autocomplete="off"></label>
+ return `<label class="lkp-row"><span class="lkp-k">Name</span><input class="lkp-in" id="lkpName" value="${esc(D.name)}" maxlength="24" autocomplete="off"${window.COSMOS_HUB?" readonly tabindex=\"-1\"":""}></label>
  <div class="lkp-row"><span class="lkp-k">Class</span><span class="lkp-v">${esc(D.cls)} <span class="mut">· set by your teacher</span></span></div>
- <div class="lkp-row"><span class="lkp-k">Course</span><span class="grow"><span class="ltseg lkp-seg" role="radiogroup" aria-label="Course">${Object.entries(ROUTES).map(([k,v])=>`<button role="radio" data-lkp-r="${k}" aria-checked="${r===k}" aria-pressed="${r===k}">${v[0]} <small>${v[1]}</small></button>`).join("")}</span><span class="cap lkp-cap">${ROUTES[r][2]}</span></span></div>
+ <div class="lkp-row"><span class="lkp-k">Course</span><span class="grow">${window.COSMOS_HUB?`<span class="lkp-v">${ROUTES[r][0]} <span class="mut">· ${ROUTES[r][1]}</span></span>`:`<span class="ltseg lkp-seg" role="radiogroup" aria-label="Course">${Object.entries(ROUTES).map(([k,v])=>`<button role="radio" data-lkp-r="${k}" aria-checked="${r===k}" aria-pressed="${r===k}">${v[0]} <small>${v[1]}</small></button>`).join("")}</span>`}<span class="cap lkp-cap">${ROUTES[r][2]}</span></span></div>
  <div class="lkp-row"><span class="lkp-k">Exam board</span><span class="lkp-v">${BOARDS[D.board]}</span></div>
  <div class="lkp-row"><span class="lkp-k">Target grade</span><button class="grow lkp-tg ed" data-lkp="grade" title="Change your target grade"><b class="lkp-big">${D.target??"–"}</b><span class="cap lkp-cap">The grade you're aiming for. It sets the challenge, never your scores.</span></button></div>
  <div class="lkp-row"><span class="lkp-k">Extra time</span><span class="grow"><button class="switch lkp-story" role="switch" aria-checked="${!!D.extra}" data-lkp="extra"><span class="tr"></span><span>${D.extra?"Yes: timed reviews give me 25% more time":"No"}</span></button></span></div>
@@ -53,10 +53,10 @@ function html(){const g=VIEW==="grade",cur=P.target,dir=G==null||cur==null?0:Mat
 
 function render(){let el=document.getElementById("lkProfile");if(!OPEN){if(el)el.remove();return}
  if(!el){el=document.createElement("div");el.id="lkProfile";document.body.appendChild(el)}const fk=document.activeElement&&el.contains(document.activeElement)?(document.activeElement.dataset.lkpG?"[data-lkp-g='"+document.activeElement.dataset.lkpG+"']":document.activeElement.dataset.lkp?"[data-lkp='"+document.activeElement.dataset.lkp+"']":null):null;
- el.innerHTML=html();{const f=(fk&&el.querySelector(fk+":not([disabled])"))||(!el.contains(document.activeElement)&&el.querySelector("[data-lkp-g][aria-checked=true],[data-lkp=done]:not([disabled]),button"));if(f&&f!==document.activeElement)f.focus()}const w=el.querySelector(".lkp-warn,.lkp-note");if(w)w.scrollIntoView({block:"nearest"})}
+ el.innerHTML=html();{const f=(fk&&el.querySelector(fk+":not([disabled])"))||(!el.contains(document.activeElement)&&(el.querySelector("[data-lkp-g][aria-checked=true]")||el.querySelector("[data-lkp=done]:not([disabled])")||el.querySelector("button")));if(f&&f!==document.activeElement)f.focus()}const w=el.querySelector(".lkp-warn,.lkp-note");if(w)w.scrollIntoView({block:"nearest"})}
 /* open(): the profile. open("grade"): straight to the target grade (first visit, or the spec list's target link). */
 function open(v){D={...P,route:route(),story:HK.story};CONFIRM=false;G=P.target;VIEW=v==="grade"?"grade":"main";OPEN=v==="grade"?"grade":true;render();
- BACK=document.activeElement;const f=$(".lkp [data-lkp=done]:not([disabled])")||$(".lkp [data-lkp-g][aria-checked=true]")||$(".lkp [data-lkp-g]")||$(".lkp button");if(f)f.focus()}
+ BACK=document.activeElement;const f=$(".lkp [data-lkp-g][aria-checked=true]")||$(".lkp [data-lkp=done]:not([disabled])")||$(".lkp [data-lkp-g]")||$(".lkp button");if(f)f.focus()}
 let BACK=null;
 function close(){OPEN=false;render();if(BACK&&BACK.focus&&document.contains(BACK))BACK.focus();BACK=null}
 function commitGrade(){const from=P.target,to=G;if(to==null)return false;
@@ -85,7 +85,8 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{if(!OPEN)return;if(e.key==="Escape"){e.preventDefault();cancel()}
  else if(e.key==="Tab"){const f=[...document.querySelectorAll(".lkp button:not([disabled]),.lkp input")];if(!f.length)return;const i=f.indexOf(document.activeElement);
   if(i<0||(!e.shiftKey&&i===f.length-1)||(e.shiftKey&&i===0)){e.preventDefault();f[i<0||!e.shiftKey?0:f.length-1].focus()}}
- else if(e.key==="Enter"&&!e.target.closest("button")){e.preventDefault();done()}},true);
+ else if(/^Arrow/.test(e.key)&&e.target.closest("[data-lkp-g]")){e.preventDefault();const n=+e.target.dataset.lkpG+(/Right|Down/.test(e.key)?1:-1),b=n>0&&n<10&&$(`.lkp [data-lkp-g="${n}"]`);if(b){b.focus();b.click()}}
+ else if(e.key==="Enter"&&(!e.target.closest("button")||e.target.matches("[data-lkp-g][aria-checked=true]"))){const d=$(".lkp .lkp-foot .done:not([disabled]),.lkp [data-lkp=done]:not([disabled])");if(d){e.preventDefault();d.click()}}},true);
 /* first visit with no target: ask once, with the full explanation */
 let asked=false;try{asked=!!localStorage.getItem("lk-target-asked")}catch(e){}
 if(P.target==null&&!asked)setTimeout(()=>{try{localStorage.setItem("lk-target-asked","1")}catch(e){}open("grade")},600);

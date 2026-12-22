@@ -57,10 +57,10 @@ Home (`student.js`) · Question bank (what a Star check saves) · Exam practice 
 
 ## Tasks
 
-State on Tue 22 Dec, evening: exam answers save again, refused results are kept and shown, and the first code review's list is fixed. Nothing is on Google yet.
+State on Tue 22 Dec, evening: both reviews' Must fixes are in, except what only a real Google account can show. Nothing is on Google yet.
 
-1. Fix the second code review's Must fixes (project files: `revision-hub/reviews/hub-second-review-22-dec.md`). No Blockers; ready for the test Sheet, not for real students.
-2. Gate, round 2 done: 12 Must fixes on Home and the teacher view, same file. 4 belong to the Home strand (profile and tools drawers). Then round 3.
+1. Last check of Home, the teacher view and the saving code by a fresh reviewer (round 3), when the coordinator says there's usage for it.
+2. The four faults in the profile and tools drawers were fixed here (`profile.js`, `tools.js`, `home.css`); tell the Home strand. The tools drawer is now 700 px wide on laptops, so every exam equation fits on one line. On a phone the long ones scroll sideways.
 3. `questions/index.html` belongs to the question bank strand again, which is making a student-only Star check view. Then point Home's links at the address they give.
 4. On John's go-ahead: test Sheet, 30 at once, load times before and after caching.
 5. Moderation: save written answers, then show them in the teacher view.
