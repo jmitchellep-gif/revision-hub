@@ -140,6 +140,6 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --lt-shadow:0 8px 24px rgba(20,36,61,.07); --lt-shadow-menu:0 12px 32px rgba(20,36,61,.16); --lt-bevel:inset 0 1px 0 rgba(255,255,255,.4);
  --lt-engrave:#7F9CC9; --lt-planet1:#9CC8F5; --lt-planet2:#2C62B0; --lt-sun1:#FFF0B8; --lt-sun2:#F7B733; --lt-sun3:#E08A12; --lt-glow:rgba(255,214,120,.55); --lt-cloud:rgba(255,255,255,.75);
  /* results: red bad, two blues middling, green good (John). White numbers on the two low ones, dark on the two high ones */
- --res-0:#D8433D; --res-1:#3B82D0; --res-2:#9CD2F8; --res-3:#4FC78A;
+ --res-0:#D33C36; --res-1:#3176C2; --res-2:#9CD2F8; --res-3:#4FC78A;
  --res-0-pale:#FDF1F0; --res-1-pale:#EFF6FD; --res-2-pale:#F4FAFF; --res-3-pale:#EFFAF4; --res-2-edge:#5AA9DC; --res-3-edge:#2FA468;
 }
