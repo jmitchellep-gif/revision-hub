@@ -109,6 +109,15 @@ The student adds a test's date and topic in Plan (*ours*; needs new saving).
 2. Home with story on and with story off.
 3. Colours for light pages, with text contrast of at least 4.5 to 1.
 4. Real words and numbers from this brief. No made-up features.
+5. A set of reusable parts, shared with the teacher view: top bar, buttons, panels, topic row, measure box, steps, question and answer states, result.
+
+**The look comes first.** John, 22 Dec: "we have built several interfaces now and yet we always start with something so visually weak." Nothing is built until the design is finished, and it is built only from these parts.
+
+## Before John sees the build
+
+1. A fresh reviewer uses the route as a student, with no guidance.
+2. A fresh reviewer compares it at real size with ChatGPT's design and with two or three of the best real learning websites, and says whether ours looks weaker and why.
+3. Everything they find is fixed.
 
 ## Faults found on the walk-through (22 Dec), to fix in the build
 
