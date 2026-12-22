@@ -8,8 +8,8 @@
    The recording only plays when the student presses Play, or once they have pressed Play before (lk-sound). */
 (function(){
 const PARAS=["From this distant vantage point, the Earth might not seem of particular interest. But for us, it's different. Consider again that dot. That's here, that's home, that's us. On it everyone you love, everyone you know, everyone you ever heard of, every human being who ever was, lived out their lives. The aggregate of our joy and suffering, thousands of confident religions, ideologies, and economic doctrines, every hunter and forager, every hero and coward, every creator and destroyer of civilization, every king and peasant, every young couple in love, every mother and father, hopeful child, inventor and explorer, every teacher of morals, every corrupt politician, every \"superstar,\" every \"supreme leader,\" every saint and sinner in the history of our species lived there – on a mote of dust suspended in a sunbeam."];
-const AUDIO="";   /* John's new recording (no music) goes here as "media/pale-blue-dot-reading.mp3" */
-const START=0, END=78;   /* John 22 Dec: the first paragraph, from the start to 1:18; check against the new file */
+const AUDIO="media/pale-blue-dot-reading.mp3";   /* John's recording with no music, 3 min 32 s; silent until 4.6 s */
+const START=4.3, END=77.3;   /* John 22 Dec: first paragraph, start to 1:18. 1:18.0 is where sound starts again after a pause (76.7-78.0 s), so it ends in that pause */
 const TIMES=[];
 const BY="Carl Sagan, Pale Blue Dot (1994)";
 const IMG="img/moments/pale-blue-dot.jpg";
