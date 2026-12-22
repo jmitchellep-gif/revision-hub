@@ -1,4 +1,4 @@
-"""Exam figure pictures: unpacks John's 05_prototype_figures.zip (one JSON per released paper, each figure
+"""Exam figure pictures: unpacks John's 05_prototype_figures_v2.zip (recut at 216 dpi; one JSON per released paper, each figure
 stored as a webp data address) into mockups/lightkeeper/topic/fig/<paper>/<figure id>.webp, one small file per
 picture so a page only loads the pictures it shows. Also writes fig/sizes.json (width, height in pixels).
 

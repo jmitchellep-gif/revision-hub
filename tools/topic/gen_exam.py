@@ -57,7 +57,7 @@ def crop_state(paper, fid):
 
 def clean(t, owner=None):
     """Text without figure markers, except a picture we have: its own paragraph [[fig:<paper>/<id>|<width>|<alt>]]
-    (width in CSS px = the paper's printed size, roughly)."""
+    (width in CSS px = the paper's printed size, roughly: crops are 216 dpi)."""
     figs = {f["id"]: f for f in (owner or {}).get("figures", [])}
 
     def fig(m):
@@ -66,7 +66,7 @@ def clean(t, owner=None):
             return ""
         k = paper_of(owner["id"]) + "/" + f["id"]
         alt = re.sub(r"[|\]\[]", " ", f["label"]).strip()
-        return "\n\n[[fig:%s|%d|%s]]\n\n" % (k, round(SIZES[k][0] / 1.6), alt)
+        return "\n\n[[fig:%s|%d|%s]]\n\n" % (k, round(SIZES[k][0] / 2.25), alt)
     t = re.sub(r"\[\[fig:([^\]]*)\]\]", fig, t or "")
     return re.sub(r"\n{3,}", "\n\n", re.sub(r"[ \t]+\n", "\n", t)).strip()
 
