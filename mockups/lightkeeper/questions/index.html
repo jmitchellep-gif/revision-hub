@@ -79,7 +79,7 @@ table.vars th{color:var(--dim);font-weight:700}
 .fbw{display:grid;grid-template-columns:max-content 1.4em minmax(0,1fr);max-width:100%;column-gap:2px;row-gap:2px;margin:6px 0 8px}
 .fbw .lhs{text-align:right}.fbw .weq{text-align:center}
 .lines li.carry{border-style:dashed}
-.lines li.carry::after{content:"Wrong because of the error above";font-size:var(--fs-small);color:var(--mut)}
+.lines li.carry::after{content:"Wrong only because of an earlier line";font-size:var(--fs-small);color:var(--mut)}
 .fb{margin-top:12px;padding:10px 14px;border-left:3px solid var(--info);background:color-mix(in srgb,var(--info) 8%,transparent);border-radius:0 10px 10px 0;font-size:var(--fs-small)}
 .fb .kt{display:block;color:var(--mut);margin-top:4px}
 .mk{color:var(--dim);font-size:var(--fs-cap);margin-top:6px}
@@ -138,7 +138,8 @@ a.btn{display:inline-flex;align-items:center;color:var(--ink);text-decoration:no
 .res.no .rt{color:color-mix(in srgb,var(--notyet) 45%,var(--ink))}
 .res .why{color:var(--mut);font-size:var(--fs-small);margin-top:4px}
 /* star check */
-.chk{max-width:780px}
+.chk{max-width:780px;container-type:inline-size}
+body.stu .chk:has(.has-fig){max-width:none}
 .prog{display:flex;gap:6px;margin:0 0 10px;padding:0;list-style:none}
 .prog li{flex:1;display:grid;place-items:center;height:24px;border-radius:6px;background:var(--panel2);border:1px solid var(--edge);color:var(--done-ink);font-weight:800;font-size:var(--fs-small);line-height:1}
 .prog li.ok{background:var(--right);border-color:var(--right);color:var(--right-ink)}
@@ -154,8 +155,9 @@ svg.gr text{fill:var(--mut);font:600 16px var(--font-body)}
 body.stu .top,body.stu nav:not(.toolrail){display:none}
 body.stu .wrap{grid-template-columns:minmax(0,1fr);max-width:1000px;padding-top:12px}
 /* laptops: a picture sits beside the answers, so the question, picture, answers and button fit in one screen */
-@media (min-width:1100px){
-body.stu .wrap{max-width:1120px}
+@media (min-width:1100px){ body.stu .wrap{max-width:1120px} }
+/* a picture sits beside the answers only where the card is wide enough for both (not with the tools drawer open) */
+@container (min-width:900px){
 body.stu .card.has-fig{display:grid;grid-template-columns:max-content minmax(300px,1fr);column-gap:24px;align-items:start}
 body.stu .card.has-fig > .stem{grid-column:1/-1}
 body.stu .card.has-fig .anscol .cols{grid-template-columns:minmax(0,1fr)}
@@ -277,8 +279,10 @@ function fbRich(t, v){
     var parts = sen.split(/\s=\s/);
     if (parts.length < 3) return rich(sen, v);
     // only a pure chain of working is set out on =; a sentence with words in the middle stays prose, or it shows false sums
-    var mathy = function(x){ return x.length <= 28 && !/\b(?:and|so|then|is|in|of|the|gives|by)\b|[,;:]/.test(x) && !/[A-Za-z]{5,}/.test(x); };
+    var mathy = function(x){ return x.length <= 28 && /\d/.test(x) && !/\b(?:and|so|then|is|in|out|of|the|gives|by|for|on)\b|[,;:…]/.test(x) && !/[A-Za-z]{5,}/.test(x); };
     if (!parts.slice(1).every(function(x){ return mathy(x.replace(/\.$/, '')); })) return rich(sen, v);
+    var lhs0 = parts[0].match(/^(.*(?::|,| so| then))\s+(\S.{0,30})$/), lhsTxt = lhs0 ? lhs0[2] : parts[0];
+    if (lhsTxt.length > 24 || /\b(?:is|the|for|example|on|after)\b/i.test(lhsTxt)) return rich(sen, v);
     var lhs = parts[0], pre = '', m = lhs.match(/^(.*(?::|,| so| then))\s+(\S.{0,30})$/);
     if (m) { pre = m[1]; lhs = m[2]; }
     var last = parts.length - 1, end = parts[last].match(/\.$/) ? '' : '';
@@ -446,7 +450,7 @@ function shuffled(key, n){ if (!order[key]) order[key] = M.shuffle(Array.from({l
 function tryCard(it, key, opts){
   opts = opts || {};
   var vi = state.vi[key] || 0, v = M.variantOf(it, vi), r = state.resp[key], res = state.done[key];
-  var h = '<div class="card' + (it.graph ? ' has-fig' : '') + '" data-key="' + key + '" data-id="' + it.id + '">';
+  var h = '<div class="card' + (it.graph && it.type !== "spot" ? ' has-fig' : '') + '" data-key="' + key + '" data-id="' + it.id + '">';
   if (!opts.bare && !STUDENT) h += '<div class="meta"><b>' + it.id + '</b><span class="kind">' + KIND[it.type] + '</span>' + lvl(it.level) + (it.band ? '<span>' + esc(it.band) + '</span>' : '') + '<span>' + it.spec + '</span></div>';
   var stem = state.mode === "spot" ? String(it.stem).replace(/^Spot the error\.\s*/, '') : it.stem;   // the page heading already says it
   h += '<p class="stem" data-check="question">' + rich(stem, v) + '</p>';
@@ -549,6 +553,8 @@ document.addEventListener("click", function(e){
   if (el.dataset.act === "again"){ delete state.done[key]; delete state.resp[key]; Object.keys(order).forEach(function(k){ if (k.indexOf(key) === 0 && /^(one|multi|fix|t\d|c\d)$/.test(k.slice(key.length))) delete order[k]; }); delete state.part[key]; state.vi[key] = (state.vi[key] || 0) + 1; }
   if (el.dataset.act === "next"){ state.check.pos++; state.check.jump = true; }
   paint(card, key, it);
+  // a new part or the marking appears below: bring its button into view, so the student needn't hunt for it
+  if (el.dataset.act === "part2" || el.dataset.act === "check"){ var nc = document.querySelector('.card[data-key="' + key + '"]'), a = nc && nc.querySelectorAll(".acts"); if (a && a.length) a[a.length - 1].scrollIntoView({block: "nearest"}); }
 });
 document.addEventListener("keydown", function(e){
   if (e.key === "Enter" && e.target.matches("input.tx")){ var b = e.target.closest(".card").querySelector('[data-act="check"]'); if (b) b.click(); }
