@@ -34,7 +34,7 @@ async function steps(p, shot) {
     }
     for (const s of await p.$$('details.ritem summary')) await s.click();
     await shot('9-test-result');
-    await p.goto(base + '/test'); await p.waitForTimeout(300);
+    await p.goto(base + '/test'); await p.reload(); await p.waitForTimeout(300);   // same address, so reload to reach the locked start screen
     await shot('10-test-locked');
 }
 

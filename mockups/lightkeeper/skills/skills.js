@@ -39,15 +39,16 @@
   /* ---- marking ---- */
   /* An answer is a number, with or without its unit after it. The unit is printed beside the box, so a bare number is
      fine; a unit typed in must be the right one, or the answer does not score. */
-  const UNIT_SAME = { 'Ω': ['ohm', 'ohms', 'Ω'], '°C': ['°C', 'oC', 'degC', 'C'], 'm/s': ['m/s', 'ms-1', 'ms^-1', 'ms−1'] };
+  const UNIT_SAME = { 'Ω': ['ohm', 'ohms', 'Ω'], '°C': ['°C', 'oC', 'degC', 'C', 'degrees'], 'm/s': ['m/s', 'ms-1', 'ms^-1'] };
   function readAns(s, unit) {
     s = String(s || '').trim().replace(/−/g, '-');
-    const m = /^(-?(?:\d+[.,]?\d*|[.,]\d+))\s*(.*)$/.exec(s); if (!m) return null;
-    const typed = m[2].replace(/\s+/g, ''), same = UNIT_SAME[unit] || [unit];
-    return { v: Number(m[1].replace(',', '.')), typed, unitOk: !typed || same.indexOf(typed) >= 0 };
+    s = s.replace(/^(-?\d{1,3})((?:[ ,]\d{3})+)(?!\d)/, (all, a, b) => a + b.replace(/[ ,]/g, ''));   // 4,400 and 4 400 are thousands
+    const m = /^(-?(?:\d+\.?\d*|\.\d+))\s*(.*)$/.exec(s); if (!m) return null;
+    const typed = m[2].replace(/\s+/g, ''), low = x => x.toLowerCase(), same = (UNIT_SAME[unit] || [unit]).map(low);
+    return { v: Number(m[1]), typed, unitOk: !typed || same.indexOf(low(typed)) >= 0 };
   }
   function right(it, a) {
-    if (it.type === 'num') { const r = readAns(a, it.unit); return !!r && r.unitOk && Math.abs(r.v - it.answer) <= Math.max(1e-9, Math.abs(it.answer) * 0.005); }
+    if (it.type === 'num') { const r = readAns(a, it.unit); return !!r && r.unitOk && Math.abs(r.v - it.answer) <= 1e-9 * Math.max(1, Math.abs(it.answer)); }   // every key is an exact count of squares
     return String(a) === String(it.answer);
   }
   /** the student's answer as shown back to them, with the unit once */
@@ -64,8 +65,8 @@
   };
 
   /* Working set out one step per line, every = in one column: "a = b = c" becomes "a = b" then "  = c". */
-  function work(lines) {
-    return '<div class="work">' + lines.map(l => Array.isArray(l)
+  function work(lines, al) {
+    return '<div class="work' + (al ? ' al' : '') + '">' + lines.map(l => Array.isArray(l)
       ? String(l[1]).split(' = ').map((part, i) => '<div class="wl"><span class="wlhs">' + (i ? '' : esc(l[0])) + '</span><span class="weq">=</span><span class="wr eq">' + esc(part) + '</span></div>').join('')
       : '<div class="wl"><span class="wr wtxt">' + esc(l) + '</span></div>').join('') + '</div>';
   }
@@ -209,7 +210,7 @@
     const it = S.items[S.i], j = S.i, done = S.done[j];
     return '<div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' + numItem(it, j, true) +
       '<div class="after">' + (done ? '<button class="btn main" data-act="nextq">' + (j + 1 < S.items.length ? 'Next' : 'See your score') + '</button>'
-        : '<button class="btn main" data-act="check" data-j="' + j + '"' + (S.ans[j] ? '' : ' disabled') + '>Check</button>') + '</div>';
+        : '<button class="btn main" data-act="check" data-j="' + j + '"' + (readAns(S.ans[j], it.unit) ? '' : ' disabled') + '>Check</button>') + '</div>';
   }
 
   /* ---- Test ---- */
@@ -227,7 +228,7 @@
     const it = S.items[S.i], j = S.i;
     const body = it.type === 'spot' ? spotItem(it, j, false) : numItem(it, j, false);
     return '<section class="box tbox"><div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' + body +
-      '<div class="after"><button class="btn ' + (j + 1 < S.items.length ? 'main' : 'done') + '" data-act="tnext"' + (S.ans[j] ? '' : ' disabled') + '>' + (j + 1 < S.items.length ? 'Next' : 'Finish') + '</button></div></section>';
+      '<div class="after"><button class="btn ' + (j + 1 < S.items.length ? 'main' : 'done') + '" data-act="tnext"' + ((it.type === 'num' ? readAns(S.ans[j], it.unit) : S.ans[j]) ? '' : ' disabled') + '>' + (j + 1 < S.items.length ? 'Next' : 'Finish') + '</button></div></section>';
   }
 
   function testResult(rung) {
@@ -240,7 +241,7 @@
         const key = it.type === 'spot' ? 'line ' + it.bad : num(it.answer) + ' ' + it.unit;
         return '<details class="ritem"><summary><span class="rn">' + (j + 1) + '</span>' + (g ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') +
           '<span class="rq">' + esc(it.stem) + '</span><span class="ry"><span>' + esc(yours) + '</span>' + (g ? '' : '<span>Answer: ' + esc(key) + '</span>') + '</span>' + I.more + '</summary>' +
-          '<div class="rb">' + (it.type === 'spot' ? spotItem(it, j, true).replace(/^<div class="qitem"><p[^>]*>.*?<\/p>/, '<div class="qitem">') : figure(it)) + work(it.steps) + '</div></details>';
+          '<div class="rb">' + (it.type === 'spot' ? spotItem(it, j, true).replace(/^<div class="qitem"><p[^>]*>.*?<\/p>/, '<div class="qitem">') : figure(it)) + work(it.steps, it.type === 'spot') + '</div></details>';
       }).join('') +
       '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>';
   }
@@ -270,7 +271,7 @@
     if (act === 'next') startStep(Math.min(S.step + 1, 4));
     else if (act === 'check') {
       const j = +b.dataset.j; if (S.items[j].type === 'num') grab();
-      if (!String(S.ans[j] || '').trim()) return;
+      if (S.items[j].type === 'num' ? !readAns(S.ans[j], S.items[j].unit) : !S.ans[j]) return;
       S.done[j] = true; render();
     } else if (act === 'nextq') {
       S.i++;
@@ -285,7 +286,7 @@
     else if (act === 'start') { S.items = S.rung.test(rng()); S.ans = {}; S.done = {}; S.i = 0; render(); }
     else if (act === 'tnext') {
       if (S.items[S.i].type === 'num') grab();
-      if (!String(S.ans[S.i] || '').trim()) return;
+      if (S.items[S.i].type === 'num' ? !readAns(S.ans[S.i], S.items[S.i].unit) : !S.ans[S.i]) return;
       S.done[S.i] = true; S.i++;
       if (S.i >= S.items.length) {
         const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
@@ -300,7 +301,7 @@
   document.addEventListener('input', e => {
     if (!S || !e.target.matches('#main input.tx')) return;
     S.ans[S.i] = e.target.value;
-    const b = document.querySelector('#main [data-act="check"], #main [data-act="tnext"]'); if (b) b.disabled = !e.target.value.trim();
+    const b = document.querySelector('#main [data-act="check"], #main [data-act="tnext"]'); if (b) b.disabled = !readAns(e.target.value, S.items[S.i].unit);
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || !S || !e.target.matches('input.tx')) return;

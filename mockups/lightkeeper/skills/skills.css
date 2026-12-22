@@ -38,7 +38,7 @@ ol.steps{list-style:none;display:flex;gap:8px;margin:0 0 16px;padding:0;flex-wra
 .gfig .g-mark{fill:var(--info);transform-box:fill-box;transform-origin:50% 100%;transform:scale(min(1.8,calc(1/var(--gs,1))))}   /* the tip keeps its size on a shrunk figure */
 .gfig .g-arrow{stroke:var(--info);stroke-width:2.5}
 .gfig .g-let{fill:var(--info);paint-order:stroke;stroke:var(--panel-solid);stroke-width:5px;stroke-linejoin:round;font-weight:800;font-family:var(--font-head);font-size:calc(max(17px, 18px * var(--gs, 1)) / var(--gs, 1))}
-.gfig .g-pt{stroke:var(--info);stroke-width:2.6;stroke-linecap:round}
+.gfig .g-pt{stroke:var(--info);stroke-width:2.6;stroke-linecap:round;transform-box:fill-box;transform-origin:center;transform:scale(min(1.8,calc(1/var(--gs,1))))}
 .gfig .sc-bg{fill:var(--panel-solid);stroke:var(--edge2);stroke-width:2}
 .gfig .sc-g{stroke:var(--edge2);stroke-width:1}
 .gfig .sc-t{stroke:var(--mut);stroke-width:1.2}
@@ -69,16 +69,21 @@ ol.lines{list-style:none;margin:0;padding:0;display:grid;row-gap:6px}
 .lbtn .tag{justify-self:end;padding-left:14px;font-size:var(--fs-cap);font-weight:800;color:var(--notyet)}
 .lbtn .tag.dim{font-weight:600;color:var(--mut)}
 .lbtn.on{background:var(--sel);border-color:var(--sel-edge)}
+.lbtn.on .tag,.lbtn.on .tag.dim{color:var(--ink)}   /* orange on the selected blue is too faint */
 .lbtn.bad{border-color:var(--notyet);box-shadow:inset 3px 0 0 var(--notyet)}
 .lbtn .tag{grid-column:5;grid-row:1}
 .lbtn .ln{grid-column:1}.lbtn .lhs{grid-column:2}.lbtn .eqs{grid-column:3}.lbtn .rhs{grid-column:4}
 .copts.vals{grid-template-columns:repeat(3,minmax(0,200px))}
-.copts.vals .copt{flex-direction:row;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap}
+.copts.vals .copt{flex-direction:row;align-items:flex-start;align-content:flex-start;gap:14px;padding:12px 16px;flex-wrap:wrap}
 .cval{font-size:20px;font-weight:700;color:var(--ink)}
 .copts.vals .copt .why{flex-basis:100%}
 .lbtn[disabled]{cursor:default}
 .whyline{margin:0;color:var(--ink)!important}
 .work .wtxt{color:var(--mut)}
+/* working under a Spot the error card: same columns as its lines, so the = signs line up */
+.lbtn,.work.al{font-size:var(--fs)}
+.work.al{grid-template-columns:28px 10em 26px max-content;gap:4px 0;padding:0 13px}
+.work.al .wlhs{grid-column:2}.work.al .weq{grid-column:3;text-align:center}.work.al .wr{grid-column:4}
 .work .wr{color:var(--ink)}
 /* results */
 .result h2{display:flex;align-items:center;gap:10px;margin:0;font:800 26px var(--font-head)}
@@ -88,7 +93,7 @@ details.ritem summary{display:grid;grid-template-columns:28px 24px minmax(0,1fr)
 details.ritem summary::-webkit-details-marker{display:none}
 details.ritem .rn{font:800 16px var(--font-head);color:var(--dim);width:auto}
 details.ritem .ok svg,details.ritem .no svg,.hist .h svg{width:20px;height:20px;display:block}
-details.ritem .ok{color:var(--done)} details.ritem .no{color:var(--notyet)}
+details.ritem summary .ok{color:var(--done)} details.ritem summary .no{color:var(--notyet)}
 details.ritem .rq{min-width:0}
 details.ritem .ry{display:flex;gap:4px 14px;color:var(--mut);font-size:var(--fs-small);white-space:nowrap}
 details.ritem .more{width:24px;height:24px;color:var(--mut);transition:transform .15s}
@@ -104,6 +109,7 @@ details.ritem[open] summary .rq{white-space:normal}
   .copts{grid-template-columns:minmax(0,1fr)}
   .lbtn{grid-template-columns:18px 8.4em 16px minmax(0,1fr);padding:6px 8px;font-size:16px}
   .lbtn .lhs,.work .wlhs{white-space:nowrap}
+  .work.al{grid-template-columns:18px 8.4em 16px minmax(0,1fr);padding:0 9px;font-size:16px}
   .lbtn .lhs{line-height:1.2}
   .lbtn .tag{grid-column:2/-1;grid-row:auto;justify-self:start;padding-left:0;order:9}
   .copts.vals{grid-template-columns:minmax(0,1fr)}

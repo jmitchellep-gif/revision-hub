@@ -38,7 +38,7 @@
       o: {big, n, nBig, start, label, marks:[{k, letter}]}  (k = small squares from the start) */
   function strip(o) {
     const hasM = o.marks && o.marks.length;
-    const px = o.px || (o.n === 5 ? 170 : 200), L = 34, T = hasM ? 34 : 8, H = o.h || 1, W = o.nBig;
+    const px = o.px || (o.n === 5 ? 220 : 240), L = 34, T = hasM ? 34 : 8, H = o.h || 1, W = o.nBig;
     const w = L * 2 + W * px, h = T + H * px + (o.title === false ? 48 : 92);
     let s = paper(L, T, W, H, o.n, px);
     s += el('line', { x1: L, y1: T + H * px, x2: L + W * px, y2: T + H * px, class: 'g-ax' });

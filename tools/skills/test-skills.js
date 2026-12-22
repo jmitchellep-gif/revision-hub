@@ -22,19 +22,24 @@ function check(id, it, where) {
   }
   if (it.type === 'spot') {
     if (!(it.bad >= 1 && it.bad <= it.lines.length)) bad.push(where + ' spot line ' + it.bad);
+    spotLines[it.bad] = (spotLines[it.bad] || 0) + 1;
     if (Math.abs(it.got - it.right) <= Math.abs(it.right) * 0.005) bad.push(where + ' the slip gives the right answer');
     // every sum written on the page is true (to the 3 s.f. shown), so the only error is the one planted
     it.lines.forEach((l) => {
-      const t = l[1].replace(/−/g, '-').replace(/ [^ ]+$/, ''), m = /^([\d.]+) \+ (\d+) × ([\d.]+) = ([\d.]+)$/.exec(t);
-      if (m) { const v = +m[1] + +m[2] * +m[3]; if (Math.abs(v - +m[4]) > Math.abs(v) * 0.005 + 1e-9) bad.push(where + ' false sum ' + l[1]); }
+      const t = l[1].replace(/ [^ ]+$/, '').replace(/−/g, '-');
+      let m = /^(?:([\d.]+) \+ )?(\d+) × ([\d.]+) = ([\d.]+)$/.exec(t);
+      if (m) { const v = +(m[1] || 0) + +m[2] * +m[3]; if (Math.abs(v - +m[4]) > 1e-9 * Math.max(1, v)) bad.push(where + ' false sum ' + l[1]); }
+      m = /^([\d.]+) ÷ ([\d.]+) = ([\d.]+)$/.exec(t);
+      if (m && Math.abs(+m[1] / +m[2] - +m[3]) > Math.abs(+m[3]) * 0.005) bad.push(where + ' false division ' + l[1]);
     });
   }
 }
-const ranks = [0, 0, 0];
+const ranks = [0, 0, 0], spotLines = {};
 for (const id in R) for (let s = 1; s <= 400; s++) {
   const r = rng(s), L = R[id];
   [].concat(L.recognise(r), L.spot(r), L.doit(r), L.test(r)).forEach((it, i) => check(id, it, id + ' seed ' + s + ' item ' + i));
 }
+if ([1, 2, 3, 4].some((k) => !spotLines[k])) bad.push('Spot the error: the first error is never in some line ' + JSON.stringify(spotLines));
 const rt = ranks[0] + ranks[1] + ranks[2];
 if (rt && ranks.some((c) => c / rt < 0.25)) bad.push('Recognise: the right answer is not spread over smallest/middle/largest ' + ranks.join('/'));
 console.log(n + ' items checked, ' + bad.length + ' problems (Recognise right answer smallest/middle/largest: ' + ranks.join('/') + ')');
