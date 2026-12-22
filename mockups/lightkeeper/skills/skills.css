@@ -1,3 +1,6 @@
+/* Skill pages read at a larger size than the rest of the site (John, 22 Dec: text too small). */
+body{--fs:19px;--fs-small:18px;--fs-cap:16px;font-size:var(--fs)}
+.work{font-size:20px}
 /* Core skills pages (skills/index.html). Builds on topic/topic.css; colours only from tokens.css. */
 .headrow .title .rid{font:700 22px var(--font-head);color:var(--dim);margin-right:12px}
 .headrow .chip.passed{align-self:center;color:var(--ink);border-color:var(--done)}
@@ -19,8 +22,8 @@ ol.steps{list-style:none;display:flex;gap:8px;margin:0 0 16px;padding:0;flex-wra
 .step[disabled]{cursor:default;opacity:.6}
 .lbox,.tbox{gap:16px}
 .rule{margin:0;font:700 24px/1.4 var(--font-head);color:var(--ink);max-width:40ch}
-.hook{margin:0;font-size:20px;color:var(--ink)}
-.box p.q,.q{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
+.hook{margin:0;font-size:22px;color:var(--ink)}
+.box p.q,.q{margin:0;font-size:22px;font-weight:700;color:var(--ink)}
 .qitem{display:flex;flex-direction:column;gap:12px}
 .qitem+.qitem{padding-top:18px;border-top:1px solid var(--edge)}
 .count{font:700 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
@@ -30,8 +33,8 @@ ol.steps{list-style:none;display:flex;gap:8px;margin:0 0 16px;padding:0;flex-wra
 .gfig .g-s{stroke:var(--edge2);stroke-width:.8}
 .gfig .g-b{stroke:var(--mut);stroke-width:1.3}
 .gfig .g-ax{stroke:var(--ink);stroke-width:2}
-.gfig .g-num{fill:var(--ink);font:600 16px var(--font-body)}
-.gfig .g-title{fill:var(--mut);font:600 16px var(--font-body)}
+.gfig .g-num{fill:var(--ink);font:600 18px var(--font-body)}
+.gfig .g-title{fill:var(--ink);font:600 19px var(--font-body)}
 .gfig .g-mark{fill:var(--info)}
 .gfig .g-arrow{stroke:var(--info);stroke-width:2.5}
 .gfig .g-let{fill:var(--info);font:800 18px var(--font-head)}

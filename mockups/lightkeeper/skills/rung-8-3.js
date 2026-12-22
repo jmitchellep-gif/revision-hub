@@ -14,7 +14,7 @@
 
   function pick(r, a) { return a[Math.floor(r() * a.length)]; }
   function rint(r, lo, hi) { return lo + Math.floor(r() * (hi - lo + 1)); }
-  function lab(q) { return q[0][0].toUpperCase() + q[0].slice(1) + ' in ' + q[1]; }
+  function lab(q) { return q[0][0].toUpperCase() + q[0].slice(1) + ' (' + q[1] + ')'; }
   function small(sc) { return Number((sc[0] / sc[1]).toPrecision(10)); }
   /** k small squares beyond the start, never on a big line */
   function kOff(r, n, nBig) { let k; do { k = rint(r, 1, nBig * n - 1); } while (k % n === 0); return k; }
@@ -38,13 +38,13 @@
     small(r, kind) {
       const sc = scaleOf(r, kind), q = quantOf(r, kind);
       return { type: 'num', stem: 'What is one small square worth?',
-        fig: G.strip({ big: sc[0], n: sc[1], nBig: 4, start: 0, label: lab(q) }).svg + '<p class="axl">' + esc(lab(q)) + '</p>',
+        fig: G.strip({ big: sc[0], n: sc[1], nBig: 4, start: 0, label: lab(q) }).svg,
         answer: small(sc), unit: q[1], steps: stepsSmall(sc, q[1]) };
     },
     axis(r, kind) {
       const sc = scaleOf(r, kind), q = quantOf(r, kind), k = kOff(r, sc[1], 4);
       return { type: 'num', stem: 'What is the value at P?',
-        fig: G.strip({ big: sc[0], n: sc[1], nBig: 4, start: 0, label: lab(q), marks: [{ k, letter: 'P' }] }).svg + '<p class="axl">' + esc(lab(q)) + '</p>',
+        fig: G.strip({ big: sc[0], n: sc[1], nBig: 4, start: 0, label: lab(q), marks: [{ k, letter: 'P' }] }).svg,
         answer: Number((k * small(sc)).toPrecision(10)), unit: q[1], steps: stepsRead(sc, k, q[1], 'P') };
     },
     point(r, which, kind) {
@@ -92,7 +92,7 @@
         bad = 1; carry = [3, 4]; why = 'One big square = ' + num(b) + ' − ' + num(a) + ' = ' + num(big) + ' ' + u + '.';
       }
       return { type: 'spot', stem: 'Which line has the error?',
-        fig: G.strip({ big, n, nBig: 4, start: 0, label: lab(q), marks: [{ k, letter: 'P' }] }).svg + '<p class="axl">' + esc(lab(q)) + '</p>',
+        fig: G.strip({ big, n, nBig: 4, start: 0, label: lab(q), marks: [{ k, letter: 'P' }] }).svg,
         lines: L, bad, carried: L.map((_, i) => carry.indexOf(i + 1) >= 0), why, answer: bad, steps: stepsRead(sc, k, u, 'P'), right, unit: u };
     },
     /* Recognise: which of three scales has a given small square? */
@@ -104,7 +104,7 @@
       for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
       const key = 'ABC'[opts.indexOf(want)];
       return { type: 'choice', stem: 'Which scale has one small square = ' + num(sw) + '?',
-        opts: opts.map((o, i) => ({ k: 'ABC'[i], fig: G.strip({ big: o[0], n: o[1], nBig: 2, h: 1, start: 0, label: 'Scale ' + 'ABC'[i] }).svg,
+        opts: opts.map((o, i) => ({ k: 'ABC'[i], fig: G.strip({ big: o[0], n: o[1], nBig: 2, h: 1, start: 0, title: false, label: 'Scale ' + 'ABC'[i] }).svg,
           why: num(o[0]) + ' ÷ ' + o[1] + ' = ' + num(small(o)) })),
         answer: key, steps: stepsSmall(want, '').map(l => Array.isArray(l) ? [l[0], l[1].replace(/ $/, '')] : l) };
     }
@@ -117,7 +117,7 @@
     hook: 'Count the gaps, not the lines.',
     how: {
       q: 'What is the current at P?',
-      fig: () => G.strip({ big: 0.5, n: 10, nBig: 3, start: 0, label: 'Current in A', marks: [{ k: 16, letter: 'P' }] }).svg + '<p class="axl">Current in A</p>',
+      fig: () => G.strip({ big: 0.5, n: 10, nBig: 3, start: 0, label: 'Current (A)', marks: [{ k: 16, letter: 'P' }] }).svg,
       steps: [['one big square', '1.0 − 0.5 = 0.5 A'],
         ['small squares', '10'],
         ['one small square', '0.5 ÷ 10 = 0.05 A'],

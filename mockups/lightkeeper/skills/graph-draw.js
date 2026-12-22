@@ -39,7 +39,7 @@
   function strip(o) {
     const hasM = o.marks && o.marks.length;
     const px = o.px || (o.n === 5 ? 80 : 90), L = 30, T = hasM ? 34 : 8, H = o.h || 2, W = o.nBig;
-    const w = L * 2 + W * px, h = T + H * px + 44;
+    const w = L * 2 + W * px, h = T + H * px + (o.title === false ? 44 : 74);
     let s = paper(L, T, W, H, o.n, px);
     s += el('line', { x1: L, y1: T + H * px, x2: L + W * px, y2: T + H * px, class: 'g-ax' });
     for (let i = 0; i <= W; i++) {
@@ -47,6 +47,7 @@
       s += el('line', { x1: x, y1: y, x2: x, y2: y + 6, class: 'g-ax' });
       s += el('text', { x: x, y: y + 24, class: 'g-num', 'text-anchor': 'middle' }, lab(o.start + i * o.big, o.big));
     }
+    if (o.title !== false) s += el('text', { x: L + W * px / 2, y: T + H * px + 58, class: 'g-title', 'text-anchor': 'middle' }, esc(o.label));
     (o.marks || []).forEach(m => { s += arrowDown(L + m.k * px / o.n, T - 2, T + H * px, m.letter); });
     return { svg: el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': esc(o.label + ' scale') }, s), label: o.label };
   }
