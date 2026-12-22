@@ -41,8 +41,8 @@
   /* An answer is a number, with or without its unit after it. The unit is printed beside the box, so a bare number is
      fine; a unit typed in must be the right one, or the answer does not score. */
   // the unit, its name and common ways of typing it; case does not matter
-  const UNIT_SAME = { 'Ω': ['Ω', 'ohm', 'ohms'], '°C': ['°C', 'oC', 'degC', 'C', 'degrees', 'degreesC', 'degreesCelsius', 'celsius'],
-    'm/s': ['m/s', 'ms-1', 'ms^-1', 'metrespersecond', 'meterspersecond'], N: ['N', 'newton', 'newtons'], g: ['g', 'gram', 'grams', 'gm'],
+  const UNIT_SAME = { 'Ω': ['Ω', 'ohm', 'ohms'], '°C': ['°C', 'ºC', '°', 'º', 'oC', 'degC', 'deg', 'C', 'degrees', 'degreesC', 'degreesCelsius', 'celsius', 'centigrade'],
+    'm/s': ['m/s', 'ms-1', 'ms^-1', 'metrespersecond', 'meterspersecond'], N: ['N', 'newton', 'newtons'], g: ['g', 'gram', 'grams', 'gramme', 'grammes', 'gm'],
     m: ['m', 'metre', 'metres', 'meter', 'meters'], J: ['J', 'joule', 'joules'], cm: ['cm', 'centimetre', 'centimetres', 'centimeter', 'centimeters'],
     kPa: ['kPa', 'kilopascal', 'kilopascals'], Hz: ['Hz', 'hertz'], A: ['A', 'amp', 'amps', 'ampere', 'amperes'], V: ['V', 'volt', 'volts'],
     s: ['s', 'sec', 'secs', 'second', 'seconds'], ms: ['ms', 'millisecond', 'milliseconds'], kg: ['kg', 'kilogram', 'kilograms'] };

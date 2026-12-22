@@ -91,7 +91,7 @@
     return el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': 'Oscilloscope trace' }, s);
   }
 
-  /** Phones get 5 small squares to a big square, so each can still be counted when the figure shrinks. */
+  /** True on a phone-width screen: the oscilloscope then draws fewer divisions so its ticks stay countable. */
   function narrow() { return typeof matchMedia === 'function' && matchMedia('(max-width: 760px)').matches; }
 
   window.COSMOS_GRAPH = { narrow, num, lab, strip, graph, scope, esc };

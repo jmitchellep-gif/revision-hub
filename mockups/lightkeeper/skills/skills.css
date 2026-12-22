@@ -126,6 +126,6 @@ details.ritem[open] summary .rq{white-space:normal}
   details.ritem .ry{grid-column:3;flex-wrap:wrap}
   details.ritem .rb{padding:4px 6px 16px}
   .work.al .eq{white-space:normal}
-  .work .wfl{padding-top:6px}
+  .work .wfl{padding-top:6px;color:var(--mut)}
   .rule{font-size:21px}
 }

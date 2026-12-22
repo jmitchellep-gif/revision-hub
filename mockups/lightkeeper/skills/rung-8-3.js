@@ -110,8 +110,8 @@
         [fix(2 * big / n), 'One big square is ' + num(big) + ' ' + u + ', not ' + num(2 * big) + ' ' + u],
         [fix(big / on), 'There are ' + n + ' small squares in one big square, not ' + on],
         [fix(big / (2 * n)), 'There are ' + n + ' small squares between labels next to each other, not ' + 2 * n],
-        [fix(sw / 10), num(big) + ' ÷ ' + n + ' = ' + num(sw) + ', not ' + num(fix(sw / 10))],
-        [fix(sw * 10), num(big) + ' ÷ ' + n + ' = ' + num(sw) + ', not ' + num(fix(sw * 10))]]
+        [fix(sw / 10), num(big) + ' ÷ ' + n + ' = ' + num(sw) + ' ' + u + ', not ' + num(fix(sw / 10)) + ' ' + u],
+        [fix(sw * 10), num(big) + ' ÷ ' + n + ' = ' + num(sw) + ' ' + u + ', not ' + num(fix(sw * 10)) + ' ' + u]]
         .filter((v, i, a) => v[0] !== sw && a.findIndex(w => w[0] === v[0]) === i);
       const lo = shuffle(r, slips.filter(v => v[0] < sw)), hi = shuffle(r, slips.filter(v => v[0] > sw));
       const rank = pick(r, [0, 1, 2].filter(k => lo.length >= k && hi.length >= 2 - k));
@@ -143,11 +143,11 @@
     let exact = true;
     const sum = (a, s1) => { const t = fix(a + m * s1), v = r3(t); if (v !== t) exact = false;
       return [(a ? B(a) + ' + ' : '') + m + ' × ' + num(s1) + ' = ' + num(v) + ' ' + u, v]; };
-    const first = [['one big square', B(big) + ' − ' + B(0) + ' = ' + num(big) + ' ' + u], ['small squares', String(n)]];
+    const first = [['one big square', B(big) + ' − ' + B(0) + ' = ' + B(big) + ' ' + u], ['small squares', String(n)]];
     let L, bad, why, carry = [], got, p;
     if (err === 'label') {
       const b = fix(base + big), s2 = r3(b / n); p = sum(base, s2); got = p[1];
-      L = [['one big square', B(b) + ' − ' + B(0) + ' = ' + num(b) + ' ' + u], ['small squares', String(n)],
+      L = [['one big square', B(b) + ' − ' + B(0) + ' = ' + B(b) + ' ' + u], ['small squares', String(n)],
         ['one small square', num(b) + ' ÷ ' + n + ' = ' + num(s2) + ' ' + u], ['P', p[0]]];
       bad = 1; carry = [3, 4]; why = 'Use two labels next to each other: ' + B(b) + ' − ' + B(base) + ' = ' + num(big) + ' ' + u + '.';
     } else if (err === 'lines') {
