@@ -32,6 +32,8 @@
  --info:#56B4E9;           /* information, links */
  --warn:#E69F00;           /* warning */
  --notyet:#D55E00;         /* "not yet" */
+ --right:#45C79A;           /* green: a right answer on question pages (John, 22 Dec: "green check"); lighter than --notyet so the two differ in brightness too */
+ --right-ink:#06281c;
  --fade:#ffb347;           /* a star due for review (always with the warning icon) */
 
  /* confidence bands: John's deliberate red / amber / green (always with the level number) */
