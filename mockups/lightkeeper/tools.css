@@ -129,7 +129,7 @@ body.lt-open .toolrail button[aria-current]{background:var(--sel)}
 #ltDrawer .fx-k.s button{min-height:36px;border-radius:10px 10px 12px 12px;background:var(--fx-key-s);color:var(--fx-key-s-ink);font:700 15px var(--font-body)}
 #ltDrawer .fx-k.s button sup{font-size:.8em;vertical-align:.45em;line-height:0}
 #ltDrawer .fx-k.s .cf.sm{font-size:12px;line-height:1}#ltDrawer .cf.sm .bx{width:10px;height:8px;margin:1px 0;display:block}#ltDrawer .cf.sm>span{padding:0 4px}#ltDrawer .fx-k.s .cf.sm>span:first-child{border-bottom-width:1px}
-#ltDrawer .fx-small .fx-k:nth-child(13){grid-column:4}
+#ltDrawer .fx-small .fx-k:nth-child(11){grid-column:span 2}#ltDrawer .fx-s:empty{display:none}
 #ltDrawer .fx-big button{min-height:50px;border-radius:12px 12px 16px 16px;font:700 22px var(--font-body)}
 #ltDrawer .fx-k.n button{background:var(--fx-key-n);color:var(--fx-key-n-ink)}
 #ltDrawer .fx-k.o button{background:var(--fx-key-o);color:var(--fx-key-n-ink)}
@@ -139,12 +139,22 @@ body.lt-open .toolrail button[aria-current]{background:var(--sel)}
 /* fits the drawer on a 700-pixel-tall laptop; roomier on taller screens */
 @media (max-height:899px){#ltDrawer .fx{gap:6px;padding:10px 14px 14px;border-radius:24px 24px 32px 32px}#ltDrawer .fx-scr{min-height:96px;padding:16px 12px 4px;font-size:20px;gap:0}#ltDrawer .cin{min-height:52px}#ltDrawer .cout{min-height:26px}#ltDrawer .cout{font-size:22px}
  #ltDrawer .fx-pad{width:124px;height:72px}#ltDrawer .fx-pad button{width:36px;height:28px;font-size:14px}#ltDrawer .fx-pad [data-fxm=up]{top:3px;left:44px}#ltDrawer .fx-pad [data-fxm=down]{bottom:3px;left:44px}#ltDrawer .fx-pad [data-fxm=left]{top:22px;left:6px}#ltDrawer .fx-pad [data-fxm=right]{top:22px;right:6px}
- #ltDrawer .fx-shift{min-height:34px}#ltDrawer .fx-small{gap:0 8px}#ltDrawer .fx-k.s button{min-height:30px}#ltDrawer .fx-big{gap:6px 10px;margin-top:2px}#ltDrawer .fx-big button{min-height:37px;font-size:20px}}
+ #ltDrawer .fx-shift{min-height:34px}#ltDrawer .fx-small{gap:8px}#ltDrawer .fx-k.s button{min-height:30px}#ltDrawer .fx-big{gap:6px 10px;margin-top:2px}#ltDrawer .fx-big button{min-height:37px;font-size:20px}}
 /* pages that add the rail with LKT.rail() get body.has-toolrail: room on the right for the rail on laptops (clear of the Demo tab),
    a bar along the bottom on phones. The drawer has its own tabs, so the rail hides while it is open. */
-body.has-toolrail{padding-right:156px}body.has-toolrail .toolrail{right:46px}body.lt-open.has-toolrail .toolrail{display:none}
+body.has-toolrail{padding-right:156px}
+/* laptops: the drawer opens beside the question, which moves left to stay readable; word equations wrap at their operators */
+@media (min-width:601px){body.has-toolrail #ltDrawer.drawer.lt,body.has-toolrail #ltDrawer.drawer.lt:has(.pbk){width:min(520px,45vw)}
+ body.lt-open.has-toolrail{padding-right:min(520px,45vw)}
+ /* the narrower drawer stacks each equation: words, then symbols, as on phones */
+ body.has-toolrail .pbk tr:not(.wide) td{display:block;width:auto!important;border-bottom:0;padding:6px 6px 2px} body.has-toolrail .pbk tr:not(.wide) td+td{padding:0 6px 9px;border-bottom:1px solid #a6a6a6} body.has-toolrail .pbk .pws{text-align:left} body.has-toolrail .pbook table.pbk,body.has-toolrail .pbk tbody,body.has-toolrail .pbk tr{display:block} body.has-toolrail .pbk th,body.has-toolrail .pbk tr.wide td,body.has-toolrail .pbk td[colspan]{display:block;overflow-x:auto} body.has-toolrail .pbk tr:not(.wide) td{overflow-x:auto;overflow-y:hidden} body.has-toolrail .pbk td.pw{white-space:normal}}
+body.lt-open .lkd-pill{display:none}body.has-toolrail .toolrail{right:46px}body.lt-open.has-toolrail .toolrail{display:none}
 @media (max-width:600px){body.has-toolrail{padding-right:0;padding-bottom:72px}
  body.has-toolrail .toolrail{top:auto;bottom:0;left:0;right:0!important;transform:none;flex-direction:row;gap:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--panel-solid);border-top:1px solid var(--edge2)}
  body.has-toolrail .toolrail button{flex:1;width:auto;min-height:52px;border:0;flex-direction:row;gap:6px}
  body.lt-open.has-toolrail .toolrail{display:none}}
 
+
+/* the pad has only ◀ ▶ now: centre them vertically */
+#ltDrawer .fx-pad [data-fxm=left],#ltDrawer .fx-pad [data-fxm=right]{top:50%!important;transform:translateY(-50%)}
+#ltDrawer .fx-pad{height:64px!important}

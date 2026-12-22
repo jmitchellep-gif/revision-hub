@@ -79,21 +79,21 @@ const picker=(key,cur)=>`<span class="rpick" role="radiogroup" aria-label="Your 
    Only keys a 4PH1/4SD0 student needs; every key shown works. Input is a list of tokens with a cursor, drawn as on paper
    (fractions stacked, roots with a bar, powers raised). Degrees, as in the exam. Result shows as a fraction when it is exact;
    S⇔D swaps fraction and decimal, ENG steps the power of ten in threes. ---- */
-const C={t:[],p:0,res:null,sd:false,eng:null,shift:false,err:"",hist:[],hi:-1,ans:0,done:false};
-/* tokens: digits ".", ops "+","−","×","÷", "neg", "(" ")", "fr(","fr|","fr)", "rt(","rt)", "pw(","pw)", "sq","inv", "E" (×10), fn( (sin( cos( tan( asin( acos( atan( log( ln( ), "pi", "Ans" */
+const C={t:[],p:0,res:null,sd:false,err:"",ans:0,done:false};
+/* tokens: digits ".", ops "+","−","×","÷", "neg", "(" ")", "fr(","fr|","fr)", "rt(","rt)", "pw(","pw)", "sq", "E" (×10), sin( asin(, "pi", "Ans" */
 const OPENER={"fr(":"fr)","rt(":"rt)","pw(":"pw)"},CLOSER={"fr)":1,"rt)":1,"pw)":1},
- FN={"sin(":"sin","cos(":"cos","tan(":"tan","asin(":"sin⁻¹","acos(":"cos⁻¹","atan(":"tan⁻¹","log(":"log","ln(":"ln"};
-const KEYS={/* [main label, token(s) to insert or action, shift label, shift tokens/action] */
+ FN={"sin(":"sin","asin(":"sin⁻¹"};
+/* only what 4PH1 Physics needs (John, 22 Dec: "added functionality we don't want") */
+const KEYS={/* [label, token(s) to insert or action] */
  frac:["▭⁄▭",["fr(","fr|","fr)"],"",null],root:["√▭",["rt(","rt)"],"",null],sq:["x²",["sq"],"",null],pow:["x▭",["pw(","pw)"],"",null],
- log:["log",["log("],"10▭",["1","0","pw(","pw)"]],ln:["ln",["ln("],"e▭",["e","pw(","pw)"]],
- neg:["(−)",["neg"],"",null],inv:["x⁻¹",["inv"],"",null],eng:["ENG","eng","",null],
- sin:["sin",["sin("],"sin⁻¹",["asin("]],cos:["cos",["cos("],"cos⁻¹",["acos("]],tan:["tan",["tan("],"tan⁻¹",["atan("]],
+ neg:["(−)",["neg"],"",null],pi:["π",["pi"],"",null],
+ sin:["sin",["sin("],"",null],asin:["sin⁻¹",["asin("],"",null],
  lp:["(",["("],"",null],rp:[")",[")"],"",null],sd:["S⇔D","sd","",null],
  d7:["7",["7"]],d8:["8",["8"]],d9:["9",["9"]],del:["DEL","del"],ac:["AC","ac"],
  d4:["4",["4"]],d5:["5",["5"]],d6:["6",["6"]],mul:["×",["×"]],div:["÷",["÷"]],
  d1:["1",["1"]],d2:["2",["2"]],d3:["3",["3"]],add:["+",["+"]],sub:["−",["−"]],
- d0:["0",["0"]],dot:["•",["."]],exp:["×10ˣ",["E"],"π",["pi"]],ans:["Ans",["Ans"]],eq:["=","eq"]};
-const ROWS_S=[["frac","root","sq","pow","log","ln"],["neg","inv","eng","sin","cos","tan"],["lp","rp","sd"]],
+ d0:["0",["0"]],dot:["•",["."]],exp:["×10ˣ",["E"]],ans:["Ans",["Ans"]],eq:["=","eq"]};
+const ROWS_S=[["frac","root","sq","pow","sin","asin"],["neg","pi","lp","rp","sd"]],
  ROWS_B=[["d7","d8","d9","del","ac"],["d4","d5","d6","mul","div"],["d1","d2","d3","add","sub"],["d0","dot","exp","ans","eq"]];
 /* drawing the tokens as written on paper; the cursor is a thin bar; an empty slot shows a dashed box */
 const SL=x=>x.replace('<i class="cur"></i>','')?x:x+'<i class="fxslot"></i>';
@@ -121,8 +121,7 @@ function cJS(t){let s="",open=0,eSt=null;const pst=[];const wrap=(st,tail)=>{s=s
   else if(k==="E"){if(i&&ENDS(pr))eSt=opStart(s);else{eSt=s.length;s+="1"}s+="*10**"}else if(k==="pi")s+="Math.PI";else if(k==="e")s+="Math.E";else if(k==="Ans")s+="("+C.ans+")";
   else if(FN[k])s+="F."+k.slice(0,-1)+"(",open++;else throw "Syntax"}
  if(eSt!=null)wrap(eSt,"");while(open-->0)s+=")";return s}
-const RAD=Math.PI/180,Z=v=>Math.abs(v)<1e-12?0:v,F={sin:d=>Z(Math.sin(d*RAD)),cos:d=>Z(Math.cos(d*RAD)),tan:d=>{if(Math.abs(((d%180)+180)%180-90)<1e-12)throw "Math";return Z(Math.tan(d*RAD))},
- asin:x=>Math.asin(x)/RAD,acos:x=>Math.acos(x)/RAD,atan:x=>Math.atan(x)/RAD,log:x=>Math.log10(x),ln:x=>Math.log(x)};
+const RAD=Math.PI/180,Z=v=>Math.abs(v)<1e-12?0:v,F={sin:d=>Z(Math.sin(d*RAD)),asin:x=>Math.asin(x)/RAD};
 function cEval(t){if(!t.length)throw "Syntax";let js;try{js=cJS(t)}catch(e){throw "Syntax"}
  if(/\*\*\*|^\*|\*$|[+\-*/]$|\(\)/.test(js))throw "Syntax";let v;try{v=Function("F","Math","return ("+js+")")(F,Math)}catch(e){throw e==="Math"?"Math":"Syntax"}
  if(typeof v!=="number"||!isFinite(v))throw "Math";return v}
@@ -131,19 +130,17 @@ function frac(v){if(Number.isInteger(v))return null;let h1=1,h0=0,k1=0,k0=1,b=v;
   if(Math.abs(v-h/k)<1e-12*Math.max(1,Math.abs(v)))return k>1&&k<=99999?[h,k]:null;b=1/(b-a);if(!isFinite(b))break}return null}
 const sig=v=>{if(v===0)return "0";const a=Math.abs(v);if(a>=1e10||a<1e-2||/e/.test(String(+v.toPrecision(10)))){const n=Math.floor(Math.log10(a));let m=+(v/10**n).toPrecision(10);return [m,n]}return String(+v.toPrecision(10))};
 function cResult(){if(C.err)return `<span class="cerr">${C.err} ERROR</span>`;if(C.res==null)return "";const v=C.res;
- if(C.eng!=null){let n=Math.floor(Math.log10(Math.abs(v))/3)*3+C.eng*3;if(v===0)n=0;return `${esc(String(+(v/10**n).toPrecision(10)))}×10<sup>${n<0?"−"+(-n):n}</sup>`}
  const f=!C.sd&&C.exact?frac(v):null;if(f){const neg=f[0]<0;return `${neg?"−":""}<span class="cf"><span>${Math.abs(f[0])}</span><span>${f[1]}</span></span>`}
  const s=sig(v);return Array.isArray(s)?`${String(s[0]).replace("-","−")}×10<sup>${s[1]<0?"−"+(-s[1]):s[1]}</sup>`:esc(s.replace("-","−"))}
-function cKey(id){if(id==="shift"){C.shift=!C.shift;return cShow()}const K=KEYS[id];if(!K)return;const act=C.shift&&K[3]?K[3]:K[1];C.shift=false;
- if(act==="ac"){C.t=[];C.p=0;C.res=null;C.err="";C.eng=null;C.done=false;return cShow()}
+function cKey(id){const K=KEYS[id];if(!K)return;const act=K[1];
+ if(act==="ac"){C.t=[];C.p=0;C.res=null;C.err="";C.done=false;return cShow()}
  if(act==="del"){if(C.done){C.done=false;C.res=null;C.err="";return cShow()}if(C.p>0){const k=C.t[C.p-1];
    if(CLOSER[k]||k==="fr|"){C.p--;return cShow()}/* step back over a slot edge, as on the real thing */
    if(OPENER[k]){let d=0,j=C.p;for(;j<C.t.length;j++){if(C.t[j]===k)d++;if(C.t[j]===OPENER[k]){if(!d)break;d--}}const inner=C.t.slice(C.p,j).filter(x=>x!=="fr|");C.t.splice(C.p-1,j-C.p+2,...inner);C.p--;return cShow()}
    C.t.splice(C.p-1,1);C.p--}return cShow()}
- if(act==="eq"){if(!C.t.length)return;try{C.res=cEval(C.t);C.err="";C.exact=!C.t.some(k=>k==="rt("||k==="pi"||k==="e"||!!FN[k]||k==="E");C.ans=C.res;C.hist.push(C.t.slice());C.hi=C.hist.length}catch(e){C.err=e==="Math"?"Math":"Syntax";C.res=null}
-  C.sd=false;C.eng=null;C.done=true;return cShow()}
- if(act==="sd"){if(C.res!=null)C.sd=!C.sd,C.eng=null;return cShow()}
- if(act==="eng"){if(C.res!=null&&C.res!==0)C.eng=C.eng==null?0:C.eng<=-2?0:C.eng-1;return cShow()}
+ if(act==="eq"){if(!C.t.length)return;try{C.res=cEval(C.t);C.err="";C.exact=!C.t.some(k=>k==="rt("||k==="pi"||k==="e"||!!FN[k]||k==="E");C.ans=C.res}catch(e){C.err=e==="Math"?"Math":"Syntax";C.res=null}
+  C.sd=false;C.done=true;return cShow()}
+ if(act==="sd"){if(C.res!=null)C.sd=!C.sd;return cShow()}
  if(C.done){C.done=false;C.err="";/* after =, an operator carries on from Ans; anything else starts afresh */
   if(["+","−","×","÷"].includes(act[0])||["sq","inv","pw("].includes(act[0])){C.t=["Ans"];C.p=1}else{C.t=[];C.p=0}C.res=null}
  const at=C.p,oi=act.findIndex(k=>OPENER[k]);C.t.splice(at,0,...act);C.p=at+(oi>=0?oi+1:act.length);
@@ -151,20 +148,18 @@ function cKey(id){if(id==="shift"){C.shift=!C.shift;return cShow()}const K=KEYS[
 function cKeep(){const s=$("#ltScr"),cin=s&&s.querySelector(".cin"),c=cin&&cin.querySelector(".cur");if(!c)return;const a=cin.getBoundingClientRect(),b=c.getBoundingClientRect();
  if(b.right>a.right-4)cin.scrollLeft+=b.right-a.right+16;else if(b.left<a.left+4)cin.scrollLeft-=a.left-b.left+16}
 function cMove(d){if(C.done&&d){C.done=false;C.res=null;C.err=""}C.p=Math.max(0,Math.min(C.t.length,C.p+d));cShow()}
-function cHist(d){if(!C.hist.length)return;C.hi=Math.max(0,Math.min(C.hist.length-1,(C.hi<0?C.hist.length:C.hi)+d));C.t=C.hist[C.hi].slice();C.p=C.t.length;C.done=false;C.res=null;C.err="";cShow()}
 function cShow(){const s=$("#ltScr");if(!s)return;s.querySelector(".cin").innerHTML="<span>"+(cDraw(C.t,C.p,!C.done)||'<i class="cur"></i>')+"</span>";s.querySelector(".cout").innerHTML=C.done?"<span>"+cResult()+"</span>":"";
- s.querySelector(".cS").classList.toggle("on",C.shift);const sh=$("#ltDrawer .fx-shift");if(sh)sh.setAttribute("aria-pressed",C.shift);cKeep()}
+ cKeep()}
 const kLab=id=>{const K=KEYS[id];return K[0].replace("▭⁄▭",'<span class="cf sm"><span><i class="bx"></i></span><span><i class="bx"></i></span></span>').replace("√▭",'√<i class="bx"></i>').replace("x▭",'x<sup><i class="bx"></i></sup>').replace("×10ˣ","×10<sup>x</sup>")};
 const sLab=id=>{const K=KEYS[id];return K[2]?K[2].replace("10▭",'10<sup><i class="bx"></i></sup>').replace("e▭",'e<sup><i class="bx"></i></sup>'):""};
-const KNAME={frac:"Fraction",root:"Square root",sq:"Squared",pow:"Power",log:"Log (base 10)",ln:"Natural log",neg:"Negative",inv:"Reciprocal",eng:"Engineering notation",
- sin:"sin",cos:"cos",tan:"tan",lp:"Open bracket",rp:"Close bracket",sd:"Fraction or decimal",del:"Delete",ac:"Clear all",mul:"Times",div:"Divide",add:"Plus",sub:"Minus",dot:"Decimal point",exp:"Times ten to the power",ans:"Last answer",eq:"Equals"};
+const KNAME={frac:"Fraction",root:"Square root",sq:"Squared",pow:"Power",neg:"Negative",pi:"Pi",
+ sin:"sin",asin:"Inverse sin",lp:"Open bracket",rp:"Close bracket",sd:"Fraction or decimal",del:"Delete",ac:"Clear all",mul:"Times",div:"Divide",add:"Plus",sub:"Minus",dot:"Decimal point",exp:"Times ten to the power",ans:"Last answer",eq:"Equals"};
 function calcHTML(){const key=(id,cls)=>`<div class="fx-k ${cls}">${sLab(id)?`<span class="fx-s">${sLab(id)}</span>`:'<span class="fx-s"></span>'}<button data-fx="${id}" aria-label="${KNAME[id]||KEYS[id][0]}"${KNAME[id]?` title="${KNAME[id]}${KEYS[id][2]?" · Shift: "+KEYS[id][2].replace("▭","x"):""}"`:""}><span>${kLab(id)}</span></button></div>`;
- return `<div class="fx" aria-label="Calculator"><div class="fx-scr" id="ltScr" role="status" aria-live="polite"><div class="fx-ind"><span class="cS">S</span><span>D</span><span>Math</span></div><div class="cin"></div><div class="cout"></div></div>
- <div class="fx-top"><button class="fx-shift" data-fx="shift" aria-pressed="false" title="Shift: the yellow labels">SHIFT</button>
-  <div class="fx-pad" role="group" aria-label="Cursor"><button data-fxm="up" title="Previous calculation" aria-label="Previous calculation">▲</button><button data-fxm="left" title="Move left" aria-label="Move left">◀</button><button data-fxm="right" title="Move right" aria-label="Move right">▶</button><button data-fxm="down" title="Next calculation" aria-label="Next calculation">▼</button></div><span></span></div>
+ return `<div class="fx" aria-label="Calculator"><div class="fx-scr" id="ltScr" role="status" aria-live="polite"><div class="fx-ind"><span>D</span><span>Math</span></div><div class="cin"></div><div class="cout"></div></div>
+ <div class="fx-top"><span></span><div class="fx-pad" role="group" aria-label="Cursor"><button data-fxm="left" title="Move left" aria-label="Move left">◀</button><button data-fxm="right" title="Move right" aria-label="Move right">▶</button></div><span></span></div>
  <div class="fx-small">${ROWS_S.map(r=>r.map(id=>key(id,"s")).join("")).join("")}</div>
  <div class="fx-big">${ROWS_B.map(r=>r.map(id=>key(id,id==="del"||id==="ac"?"g":/^d\d$|dot/.test(id)?"n":"o")).join("")).join("")}</div></div>`}
-const CKB={"/":"div","*":"mul","x":"mul","-":"sub","+":"add","(":"lp",")":"rp",".":"dot",",":"dot","Enter":"eq","=":"eq","Backspace":"del","Delete":"ac","a":"ans","e":"exp","^":"pow","r":"root","s":"sin","c":"cos","t":"tan","l":"log"};
+const CKB={"/":"div","*":"mul","x":"mul","-":"sub","+":"add","(":"lp",")":"rp",".":"dot",",":"dot","Enter":"eq","=":"eq","Backspace":"del","Delete":"ac","a":"ans","e":"exp","^":"pow","r":"root","s":"sin","p":"pi"};
 
 function specHTML(){const T=HK.TOPICS,stars=HK.S.filter(s=>s.t===TOPIC),seg=(k,l)=>`<button data-sv="${k}" aria-pressed="${VIEW===k}">${l}</button>`;
  const head=`<div class="ltseg">${seg("grouped",HK.story?"By star":"By key idea")}${seg("simple","Simplified")}${seg("edexcel","Edexcel wording")}</div>
@@ -190,12 +185,13 @@ let BACK=null;
 function close(){const d=$("#ltDrawer");if(d)d.classList.remove("open");document.body.classList.remove("lt-open");if(BACK&&BACK.focus&&document.contains(BACK))BACK.focus();BACK=null}
 document.addEventListener("click",e=>{const o=e.target.closest("[data-lt-open]");if(o){e.preventDefault();e.stopPropagation();const i=+o.dataset.ltOpen;const d=$("#ltDrawer");if(d&&d.classList.contains("open")&&TOOL===i)close();else open(i);return}
  const d=$("#ltDrawer");if(!d||!d.classList.contains("open"))return;
- if(!e.target.closest("#ltDrawer")){if(!e.target.closest(".toolrail,.toast"))close();return}
+ /* on pages with the tool rail the drawer sits beside the page on laptops, so reading or clicking the question keeps it open */
+ if(!e.target.closest("#ltDrawer")){if(!e.target.closest(".toolrail,.toast")&&!(document.body.classList.contains("has-toolrail")&&innerWidth>600))close();return}
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.lt==="close")return close();if(b.dataset.lt==="undo")return undo();
  if(b.dataset.tool){TOOL=+b.dataset.tool;save();return render()}
  if(b.dataset.fx)return cKey(b.dataset.fx);
- if(b.dataset.fxm){const m=b.dataset.fxm;return m==="left"?cMove(-1):m==="right"?cMove(1):cHist(m==="up"?-1:1)}
+ if(b.dataset.fxm){const m=b.dataset.fxm;return cMove(m==="left"?-1:1)}
  if(b.dataset.eqv){EQV=b.dataset.eqv;return render()}
  if(b.dataset.sv){VIEW=b.dataset.sv;save();return render()}
  if(b.dataset.tp){TOPIC=+b.dataset.tp;save();return render()}
@@ -207,9 +203,9 @@ document.addEventListener("keydown",e=>{const d=$("#ltDrawer");if(!d||!d.classLi
   if(i<0||(!e.shiftKey&&i===f.length-1)||(e.shiftKey&&i===0)){e.preventDefault();f[i<0||!e.shiftKey?0:f.length-1].focus()}return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&TOOL===2){e.preventDefault();undo();return}
  if(TOOL!==0||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
- const mv={ArrowLeft:-1,ArrowRight:1}[e.key];if(mv){e.preventDefault();return cMove(mv)}if(e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();return cHist(e.key==="ArrowUp"?-1:1)}
+ const mv={ArrowLeft:-1,ArrowRight:1}[e.key];if(mv){e.preventDefault();return cMove(mv)}
  if(e.key==="Enter"&&e.target.closest("button")&&!e.target.closest("[data-tool]"))return;
- if(e.key==="p"){e.preventDefault();C.shift=true;cKey("exp");return}
+ 
  const k=/^[0-9]$/.test(e.key)?"d"+e.key:CKB[e.key];if(!k)return;e.preventDefault();cKey(k);const b=document.querySelector(`#ltDrawer [data-fx="${k}"]`);if(b){b.classList.add("press");setTimeout(()=>b.classList.remove("press"),120)}});
 /* the tool rail for task pages: always on screen, opens the same drawer */
 /* rail(topic): the Specification opens on that topic (1-8) */

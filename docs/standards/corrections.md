@@ -34,6 +34,7 @@
 | T8 | A name must be safe if a student writes it in an exam. "Young star" wasn't | 16 Dec | |
 | T9 | Don't add a second label for one switch: "Guided" is on or off, with no "Quick" | 16 Dec | |
 | T10 | Equation sheet: every symbol equation starts at one left edge, in every section, with the = signs lined up. Word equations stay on one line (T4): on laptops the drawer widens to fit them beside the symbols. Only on phones may a long word equation wrap, and only at an operator | 22 Dec | |
+| T11 | Calculator: only what 4PH1 Physics needs: numbers, + − × ÷, brackets, (−), fraction, x², power, √, ×10ˣ, π, sin, sin⁻¹, Ans, S⇔D, DEL, AC, ◀ ▶. No log, ln, ENG, cos, tan, Shift or history | 22 Dec | |
 
 ## Questions
 
@@ -97,3 +98,4 @@ Claude's strands don't work on visuals, so use these to stop an old fault coming
 | W1 | Faults like F1 to F4, T1 and T3 are found before John sees the page, not by him | 22 Dec |
 | W2 | Dead versions are deleted, not kept beside the new one | 16 Dec |
 | W3 | Rule changes go to John first; `HANDOVER.md` never replaces a rule | 17 Dec |
+| W4 | When John asks for a look, change the look only. Don't add features (the calculator copied his picture's design but gained log, ln, ENG, cos, tan, Shift and history; he said "added functionality we don't want") | 22 Dec |
