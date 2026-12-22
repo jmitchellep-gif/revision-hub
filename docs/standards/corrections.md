@@ -102,3 +102,4 @@ Claude's strands don't work on visuals, so use these to stop an old fault coming
 | W2 | Dead versions are deleted, not kept beside the new one | 16 Dec |
 | W3 | Rule changes go to John first; `HANDOVER.md` never replaces a rule | 17 Dec |
 | W4 | When John asks for a look, change the look only. Don't add features (the calculator copied his picture's design but gained log, ln, ENG, cos, tan, Shift and history; he said "added functionality we don't want") | 22 Dec |
+| W5 | On test pages John opens, the countdown and results sit in the middle of the page: a bar at the top of his screen covers the first lines | 22 Dec |
