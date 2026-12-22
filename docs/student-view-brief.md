@@ -96,14 +96,14 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 | Exam questions | Marks gained out of marks tried, as a % | Includes answers they marked themselves; the topic page shows the share automarked |
 | Teacher marks | Latest teacher-marked work on that topic, as a % | The topic page gives its date |
 
-| Band | Marks | Confidence | Teacher sketch colour |
+| Band | Marks | Confidence | Colour on light pages |
 | --- | --- | --- | --- |
-| Red | Under 40% | Under 2.5 | `#C62828` |
-| Dark blue | 40% to 59% | 2.5 to 3.4 | `#0072B2` |
-| Light blue | 60% to 79% | None | `#6CC4F5` |
-| Green | 80% and over | 3.5 and over | `#5BD75B` |
+| Red | Under 40% | Under 2.5 | `#D8433D` (`--res-0`) |
+| Dark blue | 40% to 59% | 2.5 to 3.4 | `#3B82D0` (`--res-1`) |
+| Light blue | 60% to 79% | None | `#9CD2F8` (`--res-2`) |
+| Green | 80% and over | 3.5 and over | `#4FC78A` (`--res-3`) |
 
-- Red, two blues and green are John's choice. The cut-offs and exact shades are ours, and must be easy to tell apart on a light page.
+- Red, two blues and green are John's choice. The cut-offs and exact shades are ours. The shades are in `tokens.css`, shared with the teacher view, with `-pale` and `-edge` versions for early results. White numbers on red and dark blue, dark numbers on light blue and green.
 - The number is always there, so nobody has to tell red from green.
 - The 1 to 5 rating buttons keep their agreed red, amber and green.
 - Nothing yet is a dash, never 0%.
