@@ -1012,7 +1012,7 @@ body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscal
 .learnbar .lb-tmr{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden;max-width:220px}
 .learnbar .lb-tmr i{display:block;height:100%;width:0;background:var(--next);animation:lbtmr 8s linear forwards}
 @keyframes lbtmr{to{width:100%}}
-#lqpop .qbox{position:relative}#lqpop .lb-again2{position:absolute;top:12px;right:14px;margin:0}#lqpop .lb-again2 .btn{padding:6px 12px;font-size:.9rem}
+#lqpop .qbox{position:relative}#lqpop .lb-again2{position:absolute;top:12px;right:14px;margin:0}#lqpop .lb-again2 .btn{padding:6px 12px;font-size:1rem}
 #lqpop .ddsub{display:flex;gap:10px;justify-content:flex-end}
 /* v28 (item 408): the + and − buttons stay inside their box */
 .ovbox.pnc .pn-row{grid-template-columns:minmax(0,1fr) 36px 42px 36px;gap:5px}.ovbox.pnc .pn-name{white-space:nowrap;overflow:hidden;font-size:.9rem}

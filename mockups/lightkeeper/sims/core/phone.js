@@ -47,4 +47,6 @@
     const both = had.g && had.n; seg.classList.toggle('hidden', !both); const again = seen.g !== had.g || seen.n !== had.n; seen = had; if(want !== strip || again){ strip = want; resize(); } }; }
   /* the chosen section is always in view in the row of sections */
   const rail = renderRail; renderRail = function(){ const r = $('#rail'), x = r.scrollLeft; rail(); if(!isPhone()) return; r.scrollLeft = x; const t = r.querySelector('[aria-pressed="true"]'); if(t) r.scrollLeft = t.offsetLeft - r.offsetLeft - (r.clientWidth - t.offsetWidth)/2; };
+  /* each new question starts at the top of the screen, with its picture under it */
+  const sq = startQ; startQ = function(){ const r = sq.apply(this, arguments); if(isPhone() && chk() && chk().i > 0) requestAnimationFrame(() => $('#checkbar').scrollIntoView({block:'start'})); return r; };
   addEventListener('resize', () => resize()); addEventListener('load', () => resize()); setTimeout(() => resize(), 300); }

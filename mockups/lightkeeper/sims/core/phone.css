@@ -59,3 +59,15 @@ body{overflow:auto}
 .ddlab .spot .ddc{white-space:normal;max-width:112px;padding:4px 8px !important;text-align:center;line-height:1.15}
 }
 @media (max-width:760px){.why .dg text{font-size:16px}}
+/* sorting, ordering and labelling on a phone: groups under each other, nothing wider than the screen */
+@media (max-width:760px){
+.ddsort.n3{grid-template-columns:minmax(0,1fr) !important}.ddsort.n2{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+#ddov .ddsort.n3 .ddz.grp,#lqpop .ddsort.n3 .ddz.grp{min-height:84px}
+.ddw{min-width:0;max-width:100%}.ddw .ddc,.ddw .ddz,.ddw .zc{min-width:0;max-width:100%}.ddw .ddc{white-space:normal;overflow-wrap:break-word}
+.ddlab .spot .nmo{font-size:1rem;font-weight:700;color:var(--text);background:rgba(6,14,22,.82);border-radius:6px;padding:2px 6px;white-space:nowrap}
+#ddov .ddmatch .ml{font-size:1rem}
+#ddov{flex-direction:column}#ddov>.ddw{width:100%}#ddov .ddgo{display:block;width:100%;flex:none;margin-top:12px;min-height:48px}#ddov div.ddgo{min-height:0;padding:8px 12px;border-radius:10px;color:var(--text)}
+body:has(#ddov:not(.hidden) .ddgo) #checkbar [data-cact="dd"]{display:none}
+}
+@media (min-width:761px){#ddov .ddgo{display:none}}
+@media (max-width:760px){.ddw.m-order{grid-template-columns:minmax(0,1fr)}.m-order .ddpool{min-height:0}}

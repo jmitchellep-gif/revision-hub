@@ -40,3 +40,6 @@ table.rtab2.srct th,table.rtab2.srct td{padding:2px 3px}
 .ionnote,.ionnote *{font-size:1rem !important;line-height:1.35}
 #zoom .tile,[data-act="zoom"].wide{justify-content:center}
 @media (max-width:760px){.ddsent .ddnw{white-space:normal}.ddsent .ddz.gap{max-width:min(100%,200px);min-width:min(var(--gw,150px),200px)}}
+.pc-note,table.rtab2 th,table.rtab2.nar th,table.rtab2.nar td,.jpair i{font-size:15px !important;letter-spacing:0;text-transform:none}
+.pchart{border-spacing:2px}.pchart th,.pchart td{letter-spacing:-.01em}
+@media (min-width:761px) and (max-height:820px){#lqpop .lb-dg:has(.jwide){display:none}}

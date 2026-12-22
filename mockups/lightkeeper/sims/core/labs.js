@@ -410,7 +410,7 @@ function renderOv(){ const s = app.sim, q = curQ(), el = $('#ovctl'); const o = 
   if(o.boxes){ el.classList.add('multi'); el.classList.remove('off'); el.style.left = '0px'; el.style.top = '0px'; el.style.width = '0px';
     el.innerHTML = o.boxes.map(b => `<div class="ovbox${b.cls ? ' ' + b.cls : ''}${b.off ? ' off' : ''}" data-box="${b.id||''}" style="left:${Math.round(b.x)}px;top:${Math.round(b.y)}px;width:${Math.round(b.w)}px">${b.html}</div>`).join(''); }
   /* a box taller than its lab allows for is lifted so that it never runs off the bottom of the stage */
-  if(o.boxes){ const top = Math.min(...[...el.children].map(b => H - 8 - b.offsetHeight)); for(const b of el.children) if(b.offsetTop > top && b.offsetTop + 60 > H*.6) b.style.top = Math.round(top) + 'px'; }
+  if(o.boxes){ const at = [...el.children].map(b => [b, b.offsetTop, H - 8 - b.offsetHeight]); /* boxes in one row are lifted together */ for(const [b, y] of at){ const top = Math.min(...at.filter(v => Math.abs(v[1] - y) < 12).map(v => v[2])); if(y > top && y + 60 > H*.6) b.style.top = Math.round(top) + 'px'; } }
   else { el.classList.remove('multi'); el.classList.toggle('off', !!o.off); el.style.left = o.x + 'px'; el.style.top = o.y + 'px'; el.style.width = o.w + 'px'; el.innerHTML = o.html; }
   el.querySelectorAll('input[type=range]').forEach(r => r.style.setProperty('--p', (r.value - r.min)/(r.max - r.min)*100 + '%'));
   if(typeof applyLock === 'function') applyLock(); if(fk){ const r = el.querySelector(`[data-k="${fk}"]`); if(r) r.focus({preventScroll:true}); } }
@@ -1181,7 +1181,7 @@ function fitQPop(el){ const q = el.querySelector('.qbox'); if(!q) return; q.clas
 window.addEventListener('resize', () => { const el = $('#lqpop'); if(el && !el.classList.contains('hidden')) fitQPop(el); });
 
 /* v13 (item 138): advice at the end of Learn, by how many predictions and answers were right first time */
-function stepName(st, i){ const t = st.title ? (typeof st.title === 'function' ? '' : st.title) : ''; if(t) return t; const q = st.pred ? st.pred.q : st.do; let x = String(typeof q === 'function' ? (q(app.sim, lrn()) || '') : q || '').replace(/<[^>]+>/g, '');
+function stepName(st, i){ const t = st.title ? (typeof st.title === 'function' ? '' : st.title) : ''; if(t) return t; const q = st.pred ? st.pred.q : st.do || st.q; let x = String(typeof q === 'function' ? (q(app.sim, lrn()) || '') : q || '').replace(/<[^>]+>/g, '');
   const ws = x.trim().split(/\s+/), w = ws.slice(0, 7).join(' ').replace(/[.,:;?]+$/, ''); return `Step ${i+1}: ${w}${ws.length > 7 ? '…' : ''}`; }
 function learnSummary(L){ const idx = L.steps.map((_, k) => k).filter(k => L.sc[k]), tot = idx.length, got = idx.filter(k => L.res[k] === 'y').length;
   const miss = idx.filter(k => L.res[k] !== 'y'), pc = tot ? got/tot : 1;
@@ -1281,8 +1281,8 @@ function ddWord(parts, bank){ const gaps = parts.filter(p => typeof p !== 'strin
   return {type:'dd', mode:'word', parts, typed:!bank, cards:shuffle(cards), zones}; }
 
 /* spelling: a close spelling counts, unless it is a word we must not accept or is closer to one of those */
-function lev(a, b){ const m = a.length, n = b.length; if(!m) return n; if(!n) return m; let p = Array.from({length:n + 1}, (_, j) => j);
-  for(let i = 1; i <= m; i++){ const c = [i]; for(let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j-1] + 1, p[j-1] + (a[i-1] === b[j-1] ? 0 : 1)); p = c; } return p[n]; }
+function lev(a, b){ const m = a.length, n = b.length; if(!m) return n; if(!n) return m; let p = Array.from({length:n + 1}, (_, j) => j), pp = p;
+  for(let i = 1; i <= m; i++){ const c = [i]; for(let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j-1] + 1, p[j-1] + (a[i-1] === b[j-1] ? 0 : 1), i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1] ? pp[j-2] + 1 : 99); pp = p; p = c; } return p[n]; } // two swapped letters count as one slip
 const wnorm = s => String(s || '').toLowerCase().replace(/[^a-z0-9\-\s]/g, '').replace(/\s+/g, ' ').trim();
 function wordGrade(v, g){ const t = wnorm(v); if(!t) return 'empty'; const ans = g.ans.map(wnorm), rej = (g.rej || []).map(wnorm);
   if(ans.includes(t)) return 'ok'; if(rej.includes(t)) return 'no';
@@ -1326,6 +1326,7 @@ function ddHTML(ctx, a){ const s = ddState(ctx, a), lock = s.done, inZ = id => a
   if(a.mode === 'order') body = `<div class="ordr"><div class="ddord">${a.zones.filter(z => z.id !== 'x').map(z => zone(z, 'slot', z.name)).join('')}</div>${a.zones.find(z => z.id === 'x') ? zone(a.zones.find(z => z.id === 'x'), 'bin', 'Not needed') : ''}</div>`;
   else if(a.mode === 'sort') body = `<div class="ddsort n${a.zones.length}">${a.zones.map(z => zone(z, 'grp', z.name)).join('')}</div>`;
   else if(a.mode === 'match') body = `<div class="ddmatch">${a.head ? `<div class="mh"><span>${a.head[0]}</span><span>${a.head[1]}</span></div>` : ''}${a.zones.map(z => `<div class="mrow"><span class="ml">${z.name}</span>${zone(z, 'slot')}</div>`).join('')}</div>`;
+  else if(a.mode === 'label' && innerWidth <= 760 && a.zones.every(z => z.name)) body = `<div class="ddlab" style="aspect-ratio:${a.w}/${a.h}"><img src="${ddPic(ctx, a)}" alt="">${a.zones.map(z => `<div class="spot${z.al ? ' ' + z.al : ''}" style="left:${(z.x*100).toFixed(1)}%;top:${(z.y*100).toFixed(1)}%"><span class="nmo">${z.name}</span></div>`).join('')}</div><div class="ddmatch">${a.zones.map(z => `<div class="mrow"><span class="ml">${z.name}</span>${zone(z, 'slot')}</div>`).join('')}</div>`;
   else if(a.mode === 'label') body = `<div class="ddlab" style="aspect-ratio:${a.w}/${a.h}"><img src="${ddPic(ctx, a)}" alt="">${a.zones.map(z => `<div class="spot${z.al ? ' ' + z.al : ''}" style="left:${(z.x*100).toFixed(1)}%;top:${(z.y*100).toFixed(1)}%">${zone(z, 'slot' + (z.name ? ' nm' : ''), z.name || null)}</div>`).join('')}</div>`;
   else if(a.mode === 'tick') body = `<div class="ddtick">${a.cards.map(c => { const m = s.marks && c.id in s.marks ? s.marks[c.id] : null; return `<button class="ddt${s.tk[c.id] ? ' on' : ''}${m === true ? ' ok' : m === false ? ' no' : ''}" data-ddt="${c.id}"${lock ? ' disabled' : ''}><i class="bx">${s.tk[c.id] ? '✓' : ''}</i><span>${c.t}</span>${m === false ? '<i class="mk">✗</i>' : ''}</button>`; }).join('')}</div>`;
   /* v30 (item 480): the sentence is left-aligned; a gap never sits apart from the word before it or the full stop after it; every gap is the same width */
@@ -1374,11 +1375,11 @@ document.addEventListener('input', e => { const i = e.target.closest && e.target
 function ddFill(root, ctx){ const s = DDS[ctx]; if(!s || !root) return; root.querySelectorAll('[data-ddw]').forEach(i => { i.value = s.ty[+i.dataset.ddw] || ''; }); }
 
 /* ---- Check: the task fills the big display ---- */
-function renderDDov(){ let el = $('#ddov'); if(!el){ el = document.createElement('div'); el.id = 'ddov'; $('#wrap').appendChild(el); }
+function renderDDov(){ let el = $('#ddov'); if(!el){ el = document.createElement('div'); el.id = 'ddov'; $('#wrap').appendChild(el); /* on a phone Submit sits under the cards */ el.addEventListener('click', e => { if(e.target.closest('.ddgo')){ audio(); checkAct('dd', e.target); renderDDov(); } }); }
   const q = curQ(), c = chk(); if(!q || !c || !q.a || q.a.type !== 'dd' || q.kind !== 'board' || q.a.side || !BOARDR){ el.classList.add('hidden'); el.innerHTML = ''; el.dataset.h = ''; return; }
   const s = ddState('chk', q.a); s.done = !!c.solved; const R = BOARDR;
   el.classList.remove('hidden'); Object.assign(el.style, {left:R.x + 'px', top:(R.y - 4) + 'px', width:R.w + 'px', height:(R.h + 8) + 'px'});
-  const h = ddHTML('chk', q.a); if(el.dataset.h !== h){ const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.ddw : null; el.innerHTML = h; el.dataset.h = h; ddFill(el, 'chk'); if(f != null){ const i = el.querySelector(`[data-ddw="${f}"]`); if(i) i.focus({preventScroll:true}); } fitDDov(el); } }
+  const h = ddHTML('chk', q.a) + (c.solved ? '' : `${c.hint ? `<div class="ddgo cb-fb hint">${c.hint}</div>` : ''}<button class="btn primary ddgo">Submit</button>`); if(el.dataset.h !== h){ const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.ddw : null; el.innerHTML = h; el.dataset.h = h; ddFill(el, 'chk'); if(f != null){ const i = el.querySelector(`[data-ddw="${f}"]`); if(i) i.focus({preventScroll:true}); } fitDDov(el); } }
 /* v29 (item 416): a big drag task on the board shrinks its diagram, then itself, so the cards are never pushed off the bottom */
 function fitDDov(el){ const w = el.firstElementChild; if(!w) return; const lb = [...el.querySelectorAll('.ddlab')]; lb.forEach(v => v.style.width = ''); w.style.zoom = ''; const over = () => el.scrollHeight > el.clientHeight + 1;
   if(!over()) return; for(const px of [560, 500, 440, 390]){ if(!lb.length) break; lb.forEach(v => v.style.width = `min(100%,${px}px)`); if(!over()) return; }
@@ -1517,7 +1518,7 @@ function fitBar(bar){ if(!bar || bar.classList.contains('hidden') || !bar.closes
 /* v26 (item 352): the same for the pop-ups in the middle (Learn questions, explanations, Check result cards) */
 function fitPopBox(el){ const wrap = $('#wrap'); if(!wrap || !el.isConnected || el.offsetParent === null) return; const k = el.innerHTML.length + ':' + W + ':' + H; if(el.dataset.fitk === k) return; el.dataset.fitk = k;
   const over = () => { const w = wrap.getBoundingClientRect(), r = el.getBoundingClientRect(); return r.top < w.top + 6 || r.bottom > w.bottom - 6 || r.left < w.left + 6 || r.right > w.right - 6 || el.scrollHeight > el.clientHeight + 1; };
-  let z = 1; el.style.zoom = 1; if(over()){ /* v29 (item 416) */ while(z > .8 + 1e-9 && over()){ z -= FIT.step; el.style.zoom = z.toFixed(2); } return; }
+  let z = 1; el.style.zoom = 1; el.style.width = ''; if(over() && innerWidth > 760) el.style.width = 'min(880px, 100%)'; /* wider first */ if(over()){ /* v29 (item 416) */ while(z > .8 + 1e-9 && over()){ z -= FIT.step; el.style.zoom = z.toFixed(2); } return; }
   while(z + FIT.step <= FIT.max + 1e-9){ el.style.zoom = (z + FIT.step).toFixed(2); if(over()){ el.style.zoom = z.toFixed(2); break; } z += FIT.step; } }
 let fitPopQ = false;
 function fitPops(){ fitPopQ = false; for(const el of document.querySelectorAll('#cpop .cc, #pop .pbox, #lqpop .qbox')) fitPopBox(el); }
