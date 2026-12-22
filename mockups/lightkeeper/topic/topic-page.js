@@ -109,7 +109,7 @@ function ucLink(name){ return '<button class="linkbtn bs todo" data-uc="' + esc(
 function renderMap(){
   var rows = S.map(function(s){
     var d = DEMO[s.id], n = nextStep(s);
-    var when = '<span class="ml">Next review </span>' + (d.state === "fading" ? '<span class="due">' + ic("warn") + "Due now" + '</span>' : d.due ? esc(d.due) : '<span class="none">–</span>');
+    var when = '<span class="ml">Next review </span>' + (d.state === "fading" ? '<span class="due">' + ic("warn") + "Review due now" + '</span>' : d.due ? esc(d.due) : '<span class="none">–</span>');
     return '<tr><td><a class="sn" href="#' + s.id + '">' + esc(s.name) + '</a><span class="s">' + s.pts.map(function(p){ return p.id; }).join(" · ") + '</span></td>' +
       '<td>' + stateTag(s.id) + '</td><td' + (d.due || d.state === "fading" ? '' : ' class="nodate"') + '>' + when + '</td>' +
       '<td><a class="btn sm" href="' + act(s, n.btn) + '">' + esc(n.btn) + '</a></td></tr>';
