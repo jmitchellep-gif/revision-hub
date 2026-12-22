@@ -3,7 +3,7 @@
 22 Dec 2026. For us, not for the page. Anything that doesn't help a teacher decide something is left out. Choices here are Claude's unless marked John.
 
 ## Getting around
-Class, then student, then topic. The trail at the top left (11B > Dina > Waves) is the one way back. The class picker is always in the same place. Clicking a topic heading on the class page opens that topic for the whole class (11B > Waves).
+Class, then student, then topic. The trail at the top left (11B > Dina > Waves) is the one way back. The class picker is always in the same place. Clicking a topic heading on the class page sorts the class by that topic, lowest first, and shows a button that opens the topic for the whole class (11B > Waves).
 
 ## Class page
 | On the page | The decision it helps with |

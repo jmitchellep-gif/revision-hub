@@ -58,13 +58,19 @@
   function classPage(w) {
     var shown = w.cls === 'all' ? CLASSES : [cls(w.cls)], many = shown.length > 1;
     var topics = TOPICS.map(function (_, i) { return i; }).slice(1).filter(function (t) { return shown.some(function (c) { return c.taught.indexOf(t) >= 0; }); });
+    var by = topics.indexOf(view.sort) >= 0 ? view.sort : 0;
+    function mark(s) { var b = s.topics[by]; return !b || b.state === 'none' ? null : b.state === 'early' ? 'early' : b.pct; }
+    function byTopic(a, b) {      // early results and gaps stay at the bottom either way
+      var x = mark(a), y = mark(b), i = x === null ? 2 : x === 'early' ? 1 : 0, j = y === null ? 2 : y === 'early' ? 1 : 0;
+      return i - j || (i ? 0 : view.up ? y - x : x - y) || byName(a, b);
+    }
     var h = '<section class="panel two"><div class="left"><div class="bar"><h2>Students</h2>' + seg('sort', view.sort, [['name', 'Name'], ['need', 'Needs help']]) +
-      (many ? '' : '<div class="btn"><button data-menu="taught" aria-expanded="false">Topics taught ' + CHEV + '</button></div>') + key() + '</div>';
+      (many ? '' : '<div class="btn"><button data-menu="taught" aria-expanded="false">Topics taught ' + CHEV + '</button></div>' + (by ? '<button class="open" data-go="' + link(w.cls, slug(by)) + '">Open ' + TOPICS[by] + ' ' + GO + '</button>' : '')) + key() + '</div>';
     h += '<div class="scroll"><div class="grid" style="--n:' + topics.length + '"><div class="row"><div class="hd"></div>' + topics.map(function (t) {
-      return '<div class="hd">' + (many ? '<button disabled>' + TOPICS[t] + '</button>' : '<button data-go="' + link(w.cls, slug(t)) + '">' + TOPICS[t] + '</button>') + '</div>'; }).join('') + '</div>';
+      return '<div class="hd">' + ('<button data-sort="' + t + '" aria-pressed="' + (by === t) + '">' + TOPICS[t] + (by === t ? '<svg class="arr" viewBox="0 0 12 8" aria-label="' + (view.up ? 'highest first' : 'lowest first') + '"><path d="' + (view.up ? 'M0 0h12L6 8z' : 'M0 8h12L6 0z') + '"/></svg>' : '') + '</button>') + '</div>'; }).join('') + '</div>';
     shown.forEach(function (c) {
       if (many) h += '<div class="grp">' + c.id + '</div>';
-      people[c.id].slice().sort(view.sort === 'name' ? byName : function (a, b) { return R.need(a, c.taught) - R.need(b, c.taught) || byName(a, b); }).forEach(function (s) {
+      people[c.id].slice().sort(by ? byTopic : view.sort !== 'need' ? byName : function (a, b) { return R.need(a, c.taught) - R.need(b, c.taught) || byName(a, b); }).forEach(function (s) {
         h += '<div class="row"><div class="nmc"><button class="nm" data-go="' + link(c.id, s.name.toLowerCase()) + '">' + esc(s.name) + '</button></div>' + topics.map(function (t) {
           return c.taught.indexOf(t) < 0 ? '<div></div>' : '<div>' + box(s.topics[t], s.name + ', ' + TOPICS[t], link(c.id, s.name.toLowerCase(), slug(t))) + '</div>'; }).join('') + '</div>';
       });
@@ -135,6 +141,7 @@
     var x = b.dataset;
     if (x.menu) return open(b);
     if (x.set) { view[x.set] = x.set === 'all' ? x.v === 'true' : x.v; draw(true); var again = document.querySelector('[data-set="' + x.set + '"][data-v="' + x.v + '"]'); if (again) again.focus(); return; }
+    if (x.sort) { var t = +x.sort; view.up = view.sort === t && !view.up; view.sort = t; draw(true); document.querySelector('[data-sort="' + t + '"]').focus(); return; }
     if (x.idea != null) { view.idea = x.idea || null; view.tsort = 'need'; }
     if (x.go) { if (x.idea == null) view.idea = null; if (location.hash === x.go) draw(); else location.hash = x.go; }
     else if (x.idea != null) { draw(true); document.querySelector('.hd [data-idea="' + x.idea + '"]').focus(); }

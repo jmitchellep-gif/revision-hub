@@ -68,7 +68,7 @@
 | P9 | Guidance never blocks: a student can ignore it and carry on | 16 Dec | |
 | P10 | Tools are to hand inside every task, never somewhere to go and find | 16 Dec | |
 | P11 | Confidence buttons show the number only, with the meanings in a key | 11 Dec | |
-| P12 | Columns that hold the same kind of thing are the same width, so headings are the same length: topics as "1. For", "2. Ele", "3. Wav", with the full name on hover | 22 Dec | |
+| P12 | Columns that hold the same kind of thing are the same width. Topic headings are the whole short names (Forces, Electricity, Waves...), never three letters: "1. For" was tried and "these headings aren't great". All eight fit without wrapping, with the sort arrow showing and clear of the heading's outline | 22 Dec, changed the same day | |
 | P13 | Colours that show how well someone is doing are obviously different at a glance. Not shades of one colour. On the teacher view: red bad, two blues middling, green good | 22 Dec | |
 | P14 | Teacher pages are light and inviting, not black, with clear visuals and easy navigation. Info is useful, or it isn't there | 22 Dec | |
 | P15 | A question page fits a laptop with no scrolling: graph, question, answer box and button in view together, also after feedback, at 1470, 1280 and 1180 wide with the height a real browser leaves (about 700 px, less at 1180). Put the graph beside the question rather than shrink text ("need to scroll to do the scale Q") | 22 Dec | Yes |
