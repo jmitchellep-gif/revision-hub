@@ -257,3 +257,20 @@ One comic style for the whole set (the pages already use comic lettering). 124 p
 ## Electricity Lab (`mockups/lightkeeper/sims/electricity-lab.html`)
 
 Current and voltage: no images planned. Circuits use the standard exam symbols and graphs are drawn by the page.
+
+## Reward paths: rocketry and space images (strand 5, 22 Dec 2026)
+
+Proposal only (`docs/reward-paths.md`, draft 3). John (22 Dec): photos from his KS3 Space slides may be reused. Where the original can be found, use the agency's copy instead (sharper, and it can be credited). Drawings and renders go to ChatGPT. The slide file stays off the public repo.
+
+| Card | In John's slides | Use | Status |
+| --- | --- | --- | --- |
+| Rocketry 1: Goddard, 1926 | Photo of Goddard beside the rocket in its launch frame | NASA's copy ([NASA](https://www.nasa.gov/image-article/robert-h-goddard-his-rockets)); Clark University also holds it ([Clark](https://commons.clarku.edu/goddardlaunch/23)) | Traced; check the caption's date |
+| Rocketry 2: V-2, 1944 | A 3D render, not a photo | Find a real archive photo of a V-2 (Bundesarchiv or US Army, then check its licence). Don't generate one: this is a real weapon | To find |
+| Rocketry 3: Sputnik 1, 1957 | Photo of a Sputnik replica (National Air and Space Museum) | The NASA/NSSDC copy; say "replica" in the credit | Traced |
+| Rocketry 4: Gagarin and Tereshkova, 1961/63 | Two colourised portraits | Original photographer and licence unknown | **Couldn't trace** |
+| Rocketry 5: Apollo 11, 1969 | Buzz Aldrin on the Moon, AS11-40-5903 | NASA ([NSSDC](https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/a11_h_40_5903.html)). The photo shows Aldrin, taken by Armstrong | Traced |
+| Rocketry 6: Voyager 1 | NASA artist's painting of Voyager | NASA/JPL copy; credit it as an artist's impression | Traced (it's a painting, not a photo) |
+| Rocketry 7: Falcon 9 reflight, 2017 | Night photo of a Falcon 9 landing on land | **Doesn't show the card's event.** The 2017 reflight landed on a ship at sea. Find a SpaceX photo of the SES-10 booster (check its licence) | To find |
+| Rocketry 8: Artemis II, 2026 | Not in the slides | NASA's Artemis II launch or crew photo | To choose |
+| Rocketry slides' flags | Russian flags on the Soviet missions | Don't reuse: the missions were Soviet, not Russian, and flags are graphics | Dropped |
+| Space images 1 to 8 | Not taken from the slides | Blue Marble, Earthrise, The Day the Earth Smiled, Pale Blue Dot, Pillars of Creation (Webb), M87* (EHT), Hubble Deep Field, Webb's First Deep Field: the agencies' own full-size copies, each with its credit line checked | To download |
