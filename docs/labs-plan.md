@@ -34,6 +34,8 @@ Marks are the released exam marks tagged to each topic's stars in `data/exam/par
 - `../live.js` is the first script in every lab page.
 - Pictures are never made here. They go on `docs/IMAGES-TO-REPLACE.md`.
 
-## Known gap
+## Phones
 
-No lab has a phone layout. On a 390 px wide phone the frame is about 712 px wide, so it runs off the screen.
+- `sims/core/phone.css` and `phone.js` give every lab one column at 760 px wide or less: question or step, picture, controls, notes. Load `phone.js` last, before `labStart`.
+- The numbers box (`roBox`) and the live graph (`miniGraph`) move to a strip above the picture. When a section has both, a switch picks one.
+- A section that needs a taller picture on a phone gives `phoneH()` (or `tallOn()` in an Electricity section). Two panels side by side come from `eSplit`, which stacks them on a phone.

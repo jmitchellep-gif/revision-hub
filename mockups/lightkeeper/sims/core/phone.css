@@ -1,0 +1,50 @@
+/* Every lab on a phone (760 px wide or less): one column that scrolls. Load last. core/phone.js sizes the stage and puts the controls under it. */
+@media (max-width:760px){
+:root,:root.big{font-size:16px}
+html,body{height:auto}
+body{overflow:auto}
+.app{display:block;height:auto;min-height:100vh}
+.top{flex-wrap:wrap;gap:8px 10px;padding:8px 10px}
+.brand{min-width:0}
+#modeSeg{order:9;width:100%;display:flex}
+#modeSeg button{flex:1 1 0;min-width:0;justify-content:center;padding:9px 4px;font-size:1rem}
+.main{display:flex;flex-direction:column;gap:10px;padding:8px}
+.main>*{min-width:0;width:100%}
+.rail{flex-direction:row;overflow-x:auto;gap:6px;padding:6px}
+.rail .grp,.rail .spacer{display:none}
+.rail .tile{flex:0 0 108px;min-height:62px;font-size:1rem}
+.rail .tile span{font-size:1rem;text-transform:none;letter-spacing:0}
+.panel{display:contents}
+.rail{order:-3}
+#learnbar,#checkbar{order:-2}
+.stage{overflow:visible}
+.stage.nofig{display:none}
+.stage-bar{flex-wrap:wrap}
+.stage-bar .sb-l{flex:1 1 auto;min-width:0;flex-wrap:wrap}
+.stage-bar .sb-sp{display:none}
+.toggles{flex-wrap:wrap}
+#playBtn{flex:1 1 100px;order:2}
+#resetBtn{order:3}
+.canvas-wrap{flex:none;height:auto;padding-top:var(--crop,400px)}
+#stage{height:var(--sh,520px);bottom:auto;border-radius:0;clip-path:inset(0 0 calc(var(--sh,520px) - var(--crop,400px)) 0)}
+.ovbox .ovrow3{grid-template-columns:1fr 1fr}
+.ovbox .ovrow3>div:has(>.tiles){grid-column:1/-1}
+.ovbox .ctl-row .val{white-space:nowrap}
+.phseg{display:flex;gap:6px;padding:8px 10px 0;background:var(--card)}
+.phseg.hidden{display:none}
+.phseg button{flex:1 1 0;min-height:44px;font-size:1rem;justify-content:center}
+.top{position:relative}
+#beyBtn{order:10;width:100%;position:static;transform:none;max-width:none}
+.ovctl.multi{position:static;display:flex;flex-direction:column;gap:8px;width:100% !important;height:auto;padding:8px}
+.ovctl.multi .ovbox:not(.onstage){position:static;width:100% !important}
+.ovbox,.ovbox.pnl{font-size:1rem}
+.ovbox .tile,.ovbox .btn,.ovbox .oh,.ovbox .ctl-row .name,.ovbox .ctl-row .val,.toggles .tool,#resetBtn{font-size:1rem !important}
+.ovbox .tile,.ovbox .btn{min-height:44px}
+.pop,.pop.note{position:fixed;left:10px;right:10px;bottom:10px;top:auto;width:auto;max-height:calc(100dvh - 20px);overflow:auto;z-index:60;transform:none}
+.cpop,#lqpop{position:fixed;inset:0;z-index:60;padding:10px}
+#lqpop .qbox,.cpop .cc{max-height:calc(100dvh - 20px);overflow:auto;zoom:1 !important;padding:16px}
+.panel .checkbar>*,.panel .learnbar>*{zoom:1 !important}
+.modal .box{width:calc(100vw - 20px);max-width:none;max-height:calc(100dvh - 20px);overflow:auto}
+}
+@media (min-width:761px){.phseg{display:none}}
+@media (max-width:760px){.checkbar .cb-top{flex-wrap:wrap;gap:6px}}

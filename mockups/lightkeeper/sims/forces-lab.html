@@ -1020,6 +1020,7 @@ body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscal
 .bigsym{font-size:1.5em;line-height:1}
 .ddsent .ddnw{white-space:nowrap}.ddsent .ddz.gap{width:var(--gw,auto);min-width:var(--gw,150px);justify-content:center;white-space:normal}
 </style>
+<link rel="stylesheet" href="core/phone.css">
 </head>
 <body>
 <div class="app">
@@ -3535,6 +3536,9 @@ function figEffects(r){ const y = r.y + r.h*.5, xs = [r.x + r.w*.18, r.x + r.w*.
   ball(xs[0], y, 26, C.orange); fArrow(xs[0] - 80, y, xs[0] - 32, y, C.yellow, {lw:5}); fLab('Kick', xs[0], y + 52, {size:15});
   ball(xs[1], y, 26, C.sky); fArrow(xs[1], y + 70, xs[1], y + 32, C.yellow, {lw:5}); fArrow(xs[1] - 90, y, xs[1] - 32, y, '#8fabb6', {lw:3, dash:[6, 5]}); fLab('Hit from the side', xs[1], y - 52, {size:15});
   ctx.fillStyle = '#9aa5ab'; rr(xs[2] - 30, y - 20, 60, 40, 8); ctx.fill(); fArrow(xs[2] - 80, y, xs[2] - 34, y, C.yellow, {lw:5}); fArrow(xs[2] + 80, y, xs[2] + 34, y, C.yellow, {lw:5}); fLab('Squeeze', xs[2], y + 52, {size:15}); }
+/* n slotted masses on a hook, each marked 100 g */
+function figSlotted(r, n){ const cx = r.x + r.w*.5, h = Math.min(34, (r.h - 90)/n), y0 = r.y + (r.h - n*h)/2 + 20; ctx.strokeStyle = '#c9d3e6'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx, y0 + n*h); ctx.lineTo(cx, y0 - 26); ctx.arc(cx + 8, y0 - 26, 8, Math.PI, Math.PI*2.4); ctx.stroke();
+  for(let i = 0; i < n; i++){ rr(cx - 62, y0 + i*h, 124, h - 4, 5); ctx.fillStyle = i % 2 ? '#8f9aa0' : '#b0b9be'; ctx.fill(); txt('100 g', cx, y0 + i*h + h/2 - 1, {size:16, w:700, color:'#10191e', align:'center'}); } }
 function figBend(r){ const cx = r.x + r.w*.5, cy = r.y + r.h*.92, R = r.h*.7; ctx.strokeStyle = '#4b5a60'; ctx.lineWidth = 36; ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI*1.05, Math.PI*1.95); ctx.stroke(); ctx.setLineDash([12, 10]); ctx.strokeStyle = '#e8e0c8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI*1.05, Math.PI*1.95); ctx.stroke(); ctx.setLineDash([]);
   for(const [a, lab] of [[1.25, 'Here'], [1.75, 'Later']]){ const x = cx + Math.cos(Math.PI*a)*R, y = cy + Math.sin(Math.PI*a)*R, tx = -Math.sin(Math.PI*a), ty = Math.cos(Math.PI*a); dot(x, y, 12, '#0072B2', '#fff', 2); fLabArrow(x, y, -tx*80, -ty*80, FC.vel, '15 m/s', {hollow:true}); fLab(lab, x, y + 30, {size:14}); } }
 /* ===================== Tab: Air resistance — how it changes with speed, air density and area (spec 1.13, 1.14, 1.21 background) ===================== */
@@ -4164,7 +4168,7 @@ SIMS.push({
       if(this.show.acc && this.grav) labArrow(sx - uy*0 + ix*4, sy + iy*4, ix*34 - ux*18, iy*34 - uy*18, FC.acc, n ? `Acceleration ${fmt(this.g(), 1)} m/s²` : 'Acceleration', true); }
     /* numbers */
     const al = this.alt(), bw = 232; if(n) roBox(14, 14, [['Speed', fmt(Math.round(v*1000)) + ' m/s', FC.vel], ['Height', fmt(Math.round(al)) + ' km'], ['Gravity here', this.grav ? fmt(this.g(), 1) + ' N/kg' : 'off', FC.weight], ['Resultant force', this.grav ? fmt(Math.round(this.g()*ORB.m/1000)) + ' kN, to Earth' : '0 kN', FC.res], ['Time', fmt(Math.floor(this.t/60)) + ' min']], bw);
-    txt('Heights are stretched so you can see the orbit', 16, n ? 14 + 14 + 5*24 + 12 : 24, {size:10.5, w:600, color:'#9fb8c2'});
+    txt('Heights are stretched so you can see the orbit', 16, W < 600 ? H - 122 : n ? 14 + 14 + 5*24 + 12 : 24, {size:10.5, w:600, color:'#9fb8c2'});
     const mx = (bw + 28 + W)/2, msg = this.end === 're' ? 'Re-entry: Dragon has reached the air, 100 km up' : this.end === 'far' ? 'It has left the picture' : !this.grav ? 'Gravity off: no resultant force, so a straight line at a steady speed' : this.burns < 0 ? 'After the burn: gravity pulls it into a lower path, speeding it up as it falls' : this.burns > 0 ? 'Faster: it swings out to a higher path' : 'Steady speed, but the direction keeps changing';
     pill(msg, Math.min(mx, W - 20 - tw(msg, 14, 650)/2 - 10), 22, {align:'center', size:12.5, bar:FC.res, bg:'rgba(8,16,22,.9)'});
     this.drawFocus(); },
@@ -4301,7 +4305,7 @@ SIMS.push({
     const stage = {ready:'Press Drive. A ball will roll into the road 50 m ahead.', drive:this.drv === 'you' ? 'Get ready to press BRAKE…' : 'Driving at a steady speed', think:'Hazard! The driver is reacting: still at full speed (thinking distance)', brake:'Braking (braking distance)', stopped:this.stopD() > HAZ ? `Stopped ${fmt(this.stopD() - HAZ, 0)} m past the ball: too late` : `Stopped ${fmt(HAZ - this.stopD(), 0)} m before the ball`}[this.ph];
     pill(stage, W/2, 22, {align:'center', size:13, bar:this.ph === 'stopped' && this.stopD() > HAZ ? C.verm : FC.res, bg:'rgba(8,16,22,.9)'});
     /* the distance bar */
-    const bx0 = 14, bw = W - 300, by = 50; panelBox(bx0, by, bw, 74, 'STOPPING DISTANCE'); const th = this.think(), br = this.braking(), live = this.xHaz != null;
+    const bx0 = 14, bw = W < 600 ? W - 28 : W - 300, by = 50; panelBox(bx0, by, bw, 74, 'STOPPING DISTANCE'); const th = this.think(), br = this.braking(), live = this.xHaz != null;
     const thN = th != null ? th : live ? this.x - this.xHaz : 0, brN = br != null ? br : this.xBr != null ? this.x - this.xBr : 0, scale = (bw - 30)/Math.max(60, niceCeil(thN + brN + 5), HAZ + 10);
     const yb = by + 30; ctx.fillStyle = C.yellow; ctx.fillRect(bx0 + 14, yb, thN*scale, 18); ctx.fillStyle = C.sky; ctx.fillRect(bx0 + 14 + thN*scale, yb, brN*scale, 18);
     const hzx = bx0 + 14 + HAZ*scale; ctx.fillStyle = C.orange; ctx.fillRect(hzx - 1, yb - 6, 3, 30); txt('ball', hzx, yb + 34, {size:10.5, color:'#cfe0e6', align:'center'});
@@ -4456,7 +4460,7 @@ SIMS.push({
     const gx = Math.round(rx + 46 + 172), gw = W - gx - 12, gh = H - 112 - 30 - 46, emax = wire ? 8 : this.mat === 'band' ? 30 : 60;
     const g = miniGraph({x:gx, y:46, w:gw, h:gh, tmax:emax, vmax:10, ystep:2, title:'FORCE–EXTENSION GRAPH', xl:`extension (${M.unit})`, yl:'force (N)', pts:[]});
     for(const p of this.pts){ const px = g.X(p.e), py = g.Y(p.F); if(p.up) xMark(px, py, 5, C.orange, 2.4); else dot(px, py, 5, null, C.sky, 2.2); }
-    if(this.pts.some(p => !p.up)){ pill('× loading', gx + gw - 110, 46 + 36, {size:11, bar:C.orange}); pill('○ unloading', gx + gw - 110, 46 + 60, {size:11, bar:C.sky}); }
+    if(this.pts.some(p => !p.up)){ pill('× loading', g.L + g.Wd - 96, g.T + 12, {size:11, bar:C.orange}); pill('○ unloading', g.L + g.Wd - 96, g.T + 36, {size:11, bar:C.sky}); }
     this.drawFocus(); },
   CARDS:['Extension', 'Limit of proportionality', 'Elastic behaviour', 'Beyond the elastic limit', 'Rubber band', 'Metal wire'],
   cardNow(){ return this.card || this.autoCard || 1; },
@@ -4517,7 +4521,7 @@ SIMS.push({
       [1, () => ({kind:'board', q:'Tick everything that helps make the spring results accurate.', a:ddTick([['Read the ruler at eye level', 1], ['Use a pointer on the spring', 1], ['Wait for the spring to stop bouncing', 1], ['Use a different spring for each load', 0]]), fig:() => boardB0('Accurate readings'), why:'Eye level avoids parallax; a pointer marks the end clearly; a still spring gives a steady reading. Changing spring changes the experiment.', hint:'Only one spring should be tested.'})],
       [2, () => ({kind:'board', q:'Type the missing word.', a:ddWord(['Extension = stretched length − ', {ans:['original length', 'original', 'unstretched length', 'natural length'], rej:['extension', 'force'], show:'original length'}, '.']), fig:() => boardB0('Extension'), why:'Extension = stretched length − original length.', hint:'The length before any load.'})],
       [3, () => ({kind:'board', q:'A spring is loaded to 10 N and then unloaded. It ends up 3 cm longer than it started. What has happened?', a:mcqW([['It went past its elastic limit', ''], ['It is still within its limit of proportionality', 'Then it would have returned to its original length.'], ['It obeyed Hooke’s law all the way', 'A spring that stays longer has gone past its elastic limit.'], ['The ruler was read wrongly', 'A permanent stretch is a real result when a spring is overloaded.']]), fig:() => { const r = boardBg('After unloading'); figSpringPair(r, 10, 13, '0 N again'); }, why:'Permanently longer means it is no longer elastic: it passed its elastic limit.', hint:'Did it recover its original shape?'})],
-      [1, () => { const n = pick([2, 3, 5, 6]); return {kind:'board', q:`Each slotted mass is 100 g. What is the total weight of ${n} masses? (g = 10 N/kg)`, a:{type:'num', v:n, unit:'N', label:'Weight', wv:{[n*100]:'That is the mass in grams. Change to kg first: 100 g = 0.1 kg.', [n*1000]:'100 g = 0.1 kg, so each weighs 0.1 × 10 = 1 N.'}}, fig:() => boardB0('Slotted masses'), why:`Each is 0.1 kg × 10 N/kg = 1 N, so ${n} N.`, hint:'Change grams to kilograms.'}; }],
+      [1, () => { const n = pick([2, 3, 5, 6]); return {kind:'board', q:`Each slotted mass is 100 g. What is the total weight of ${n} masses? (g = 10 N/kg)`, a:{type:'num', v:n, unit:'N', label:'Weight', wv:{[n*100]:'That is the mass in grams. Change to kg first: 100 g = 0.1 kg.', [n*1000]:'100 g = 0.1 kg, so each weighs 0.1 × 10 = 1 N.'}}, fig:() => figSlotted(boardBg('Slotted masses'), n), why:`Each is 0.1 kg × 10 N/kg = 1 N, so ${n} N.`, hint:'Change grams to kilograms.'}; }],
       [2, () => { const k = pick([2, 3, 5]); const rows = [0, 1, 2, 3, 4, 5].map(F => [F, F*k]); const bad = ri(2, 4); rows[bad] = [bad, bad*k + pick([2, 3])]; return {kind:'board', q:'One extension in the table is anomalous. What force was it measured at?', a:{type:'num', v:bad, unit:'N', label:'Force'}, fig:() => { const r = boardBg('Results'); figTable(r, ['Force (N)', 'Extension (cm)'], rows.map(x => x.map(String))); }, why:`Every other value increases by ${k} cm per newton. The one at ${bad} N does not fit.`, hint:'Look for the extension that does not increase in equal steps.'}; }],
       /* using the lab */
       [1, () => { const F = pick([3, 4, 5]); return {kind:'sim', q:`Find the spring’s extension with a ${F} N load.`, setup:s => { s.cfg({mat:'spring'}); s.num = false; }, a:{type:'num', v:4*F, tol:.6, unit:'cm', label:'Extension', gate:s => s.F === F && s.mat === 'spring', gateMsg:`Load the spring to ${F} N first.`}, why:`It stretches 4 cm per newton: ${4*F} cm. Measure from the original-length line to the pointer.`, hint:'Count the cm on the ruler from the dashed line.'}; }],
@@ -4815,7 +4819,7 @@ SIMS.push({
     const L = hang(-this.dL, this.WL, '#0072B2'), R = hang(this.dR, this.WR, '#E69F00');
     if(this.show.forces){ const Rv = this.WL + this.WR; fLabArrow(cx, py - 8, 0, -(20 + Rv*5), FC.normal, n ? `Pivot pushes up ${Rv} N` : 'Pivot force', {lx:14}); }
     if(this.show.mom){ const arc = (x, y, cw, col, lab) => { ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.beginPath(); const r = 46; if(cw) ctx.arc(cx, py, r + (x > cx ? 30 : 0), -Math.PI*.85, -Math.PI*.55); else ctx.arc(cx, py, r + 30, -Math.PI*.45, -Math.PI*.15, false); ctx.stroke(); };
-      const ml = this.mL(), mr = this.mR(); turnArrow(cx - 150, py - 96, false, C.sky, n ? `Anticlockwise: ${fmt(this.WL, 0)} × ${fmt(this.dL, 1)} = ${fxn(+ml.toFixed(2))} N m` : 'Anticlockwise moment'); turnArrow(cx + 150, py - 96, true, C.orange, n ? `Clockwise: ${fmt(this.WR, 0)} × ${fmt(this.dR, 1)} = ${fxn(+mr.toFixed(2))} N m` : 'Clockwise moment'); }
+      const ml = this.mL(), mr = this.mR(); turnArrow(cx - 150, py - 96, false, C.sky, n ? `Anticlockwise: ${fmt(this.WL, 0)} × ${fmt(this.dL, 1)} = ${fxn(+ml.toFixed(2))} N m` : 'Anticlockwise moment'); turnArrow(cx + 150, py - (W < 600 ? 64 : 96), true, C.orange, n ? `Clockwise: ${fmt(this.WR, 0)} × ${fmt(this.dR, 1)} = ${fxn(+mr.toFixed(2))} N m` : 'Clockwise moment'); }
     const st = this.balanced() ? 'Balanced: clockwise moment = anticlockwise moment' : this.mR() > this.mL() ? 'Clockwise moment is bigger: it turns clockwise' : 'Anticlockwise moment is bigger: it turns anticlockwise';
     pill(st, W/2, 22, {align:'center', size:13, bar:this.balanced() ? C.green : FC.res, bg:'rgba(8,16,22,.9)'}); },
   drawBri(){ const n = this.show.num, x0 = 110, x1 = W - 110, by = Math.round(H*.45), pxm = (x1 - x0)/BR_L;
@@ -5802,7 +5806,7 @@ function jPreload(){ return Promise.resolve(); }
 function boot(){
   const snd = store('sound'); app.sound = snd == null ? true : !!snd; app.dbl = !!store('dbl'); renderTop();
   const id = store('sim'), list = visibleSims();
-  new ResizeObserver(resize).observe($('#wrap'));
+  new ResizeObserver(() => resize()).observe($('#wrap'));
   selectSim(list.find(s => s.id === id) || list[0]);
   requestAnimationFrame(frame);
 }
@@ -5816,5 +5820,6 @@ function cosmosLinks(){
     if(st){ bk.href = '../topic/' + (st.t === 8 ? 'astrophysics' : 'forces') + '.html#' + from; bk.title = 'Back to ' + st.n; bk.querySelector('span').textContent = st.n; bk.classList.remove('hidden'); } };
   go(); addEventListener('hashchange', go); }
 </script>
+<script src="core/phone.js"></script>
 </body>
 </html>

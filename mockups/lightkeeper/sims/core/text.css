@@ -17,3 +17,11 @@
 .ddlab .spot .ddz.nm .zl,.lb-miss .btn,.lb-acts .btn,.lb-msg,.lb-sub{font-size:1rem}
 /* the pop-up already says how to get it, so the panel does not repeat it */
 .app:has(#cpop:not(.hidden)) #checkbar .cb-fb{display:none}
+/* the two buttons a Record step needs stay bright: only one of them can carry the glow */
+body.quiet #ovctl .ecbtn button:not(:disabled):not(.lk){opacity:1 !important;filter:none !important}
+.modal .box.x9 .mk i,.modal .box.x9 .ent,.modal .box.x9 ol.en li,.modal .box.x9 ol.en li b.L,.modal .box.x9 .mk,.modal .box.x9 p,.modal .box.x9 td,.modal .box.x9 th{font-size:1rem}
+.modal .box.x9 .mk i{letter-spacing:.02em;text-transform:none}
+.lb-miss .btn{white-space:normal;text-align:left;justify-content:flex-start}
+#lqpop .btn,#lqpop .lb-foot *{font-size:1.0625rem}
+/* pop-ups close on a click outside, Esc or Done */
+.modal .x{display:none}

@@ -40,7 +40,7 @@ function figCircuit(r, o = {}){
   const cx = r.x + r.w/2, w = Math.min(330, r.w*.6), x0 = cx - w/2, x1 = cx + w/2, y0 = r.y + r.h*.2, y1 = r.y + r.h*(o.noV ? .74 : .58), yv = y1 + Math.min(62, r.h*.24);
   eLine([x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]); if(!o.noV){ const d = 58; eLine([cx - d, y1], [cx - d, yv], [cx + d, yv], [cx + d, y1]); dot(cx - d, y1, 4, EC.wire); dot(cx + d, y1, 4, EC.wire); }
   eSym(o.supply || 'battery', o.variable ? cx - w*.22 : cx, y0); if(o.variable) eSym('variable', cx + w*.22, y0);
-  if(!o.noA){ const ay = (y0 + y1)/2; eSym('A', x1, ay, {blank:/A/.test(o.blank || '')}); if(o.I) pill(o.I, x1 + 28, ay, {size:15, w:800, bar:EC.I}); }
+  if(!o.noA){ const ay = (y0 + y1)/2; eSym('A', x1, ay, {blank:/A/.test(o.blank || '')}); if(o.I){ const b = eSide(o.I, x1, 'r', 26) === 'b'; pill(o.I, b ? x1 : x1 + 28, b ? ay + 36 : ay, {align:b ? 'center' : 'left', size:15, w:800, bar:EC.I}); } }
   eSym(o.comp || 'resistor', cx, y1); if(o.R) pill(o.R, cx, y1 - 30, {align:'center', size:15, w:800, bar:EC.R});
   if(!o.noV){ eSym('V', cx, yv, {blank:/V/.test(o.blank || '')}); if(o.V) pill(o.V, cx + 66, yv, {size:15, w:800, bar:EC.V}); }
   if(o.Vs) pill(o.Vs, cx, y0 - 32, {align:'center', size:15, w:800, bar:EC.V}); }
@@ -55,10 +55,17 @@ function eNb(x){ if(typeof x === 'string') return eNbS(x); if(!x || typeof x !==
 
 /* the plotting view: the table on the left with its buttons, the graph on the right */
 const ePlotW = () => Math.round((W - 36)*.34);
+/* a phone has one column: two panels go one above the other, and the stage is drawn taller (core/phone.js asks phoneH) */
+const ePhone = () => W < 600;
+/* the space above the controls as two panels. f = the first one's share of the width; fh = its share of the height on a phone */
+function eSplit(f, fh = .48, ctl = 164){ const h = H - ctl - 24; if(ePhone()){ const a = Math.round((h - 12)*fh); return [{x:12, y:12, w:W - 24, h:a}, {x:12, y:24 + a, w:W - 24, h:h - 12 - a}]; } const w1 = Math.round((W - 36)*f); return [{x:12, y:12, w:w1, h}, {x:24 + w1, y:12, w:W - 36 - w1, h}]; }
+const ePlotRows = P => 84 + Math.max(P.rows.length, 5)*28;
 /* a message cut into lines that fit */
 const wrapT = (s, w, z) => { const out = []; let l = ''; for(const x of s.split(' ')){ const t = l ? l + ' ' + x : x; if(l && tw(t, z, 700) > w){ out.push(l); l = x; } else l = t; } out.push(l); return out; };
-function ePlotButtons(s){ const P = s.plot, chk = app.mode === 'check', b = [P.done || chk ? '' : '<button class="btn go" data-act="marks">Check points</button>', s.given || (chk && P.done) ? '' : '<button class="btn" data-act="more">Back to the circuit</button>'].join(''); return {boxes:b ? [{id:'plt', x:24, y:H - 24 - (b.split('<button').length - 1)*52, w:ePlotW() - 24, cls:'', html:`<div class="ecbtn">${b}</div>`}] : []}; }
-function ePlotStage(s, title){ const P = s.plot, w1 = ePlotW(), h = H - 24, live = app.mode !== 'check', say = P.msg && live; drawLab(H - 26, {deco:[], lamps:[W*.25, W*.75]}); panelBox(12, 12, w1, h, 'READINGS'); panelBox(24 + w1, 12, W - 36 - w1, h, say ? '' : title);
+function ePlotButtons(s){ const P = s.plot, chk = app.mode === 'check', ph = ePhone(), b = [P.done || chk ? '' : '<button class="btn go" data-act="marks">Check points</button>', s.given || (chk && P.done) ? '' : '<button class="btn" data-act="more">Back to the circuit</button>'].join(''); return b ? {boxes:[{id:'plt', x:ph ? 12 : 24, y:ph ? H - 120 : H - 24 - (b.split('<button').length - 1)*52, w:ph ? W - 24 : ePlotW() - 24, cls:'', html:`<div class="ecbtn">${b}</div>`}]} : null; }
+function ePlotStage(s, title){ if(ePhone()){ const P = s.plot, a = ePlotRows(P), y = 24 + a, z = ePlotButtons(s) ? 120 : 14, h = H - z - 12 - y, live = app.mode !== 'check', say = P.msg && live ? wrapT(P.msg, W - 52, 16).slice(0, 2) : null; drawLab(H - z, {deco:[], lamps:[W*.5]}); panelBox(12, 12, W - 24, a, 'READINGS'); panelBox(12, y, W - 24, h, say ? '' : P.done && live ? 'All plotted correctly' : title);
+    P.draw({x:24, y:44, w:W - 48, h:a - 40}, {x:14, y:y + 44, w:W - 30, h:h - 50}); if(say) say.forEach((t, i) => txt(t, 26, y + 17 + i*19, {size:16, w:700, color:C.yellow})); return; }
+  const P = s.plot, w1 = ePlotW(), h = H - 24, live = app.mode !== 'check', say = P.msg && live; drawLab(H - 26, {deco:[], lamps:[W*.25, W*.75]}); panelBox(12, 12, w1, h, 'READINGS'); panelBox(24 + w1, 12, W - 36 - w1, h, say ? '' : title);
   P.draw({x:24, y:44, w:w1 - 24, h:h - 152}, {x:24 + w1, y:52, w:W - 36 - w1, h:h - 44});
   if(say) wrapT(P.msg, W - 64 - w1, 15).slice(0, 2).forEach((t, i) => txt(t, 38 + w1, 28 + i*18, {size:15, w:700, color:C.yellow})); else if(P.done && live) txt('All plotted correctly', W - 26, 29, {size:15, w:700, align:'right', color:C.sky}); }
 /* a Check answer that marks a plotted graph. Pressing Submit before every point is on the paper costs nothing.
@@ -70,11 +77,11 @@ const ePlotA = (ready, need) => ({type:'goal', submit:true, test:(s, dt, c) => {
    o: {id, name, icon, base: settings at the start of every step and question, cards: [[title, equation, text, try, control boxes to pick out]],
        fresh(), overlay(), draw(), learnSteps(), checks() -> [[level, star, question], ...], units: {setting: value => text}, onSet(k), acts: {name() {}} } */
 function eSec(o){ const s = Object.assign({
-  grp:'Circuits', noPlay:true, CARDS:o.cards.map(c => c[0]),
+  grp:'Circuits', noPlay:true, CARDS:o.cards.map(c => c[0]), phoneH(){ return this.plot ? ePlotRows(this.plot) + (ePlotButtons(this) ? 520 : 414) : (this.tallOn ? this.tallOn() : 0) || 540; },
   init(){ this.cfg(null, true); }, fresh(){},
   reset(){ this.plot = null; this.cfg(this.kept || null); this.card = null; this.autoCard = null; },
   /* settings a question or step starts with; Reset goes back to them */
-  cfg(x, quiet){ this.kept = x; this.plot = null; Object.assign(this, JSON.parse(JSON.stringify(this.base)), x || {}); this.fresh(); app.playing = false; if(quiet) return; renderControls(); renderTools(); renderPlay(); if(app.mode !== 'explore') ovCache = ''; },
+  cfg(x, quiet){ this.kept = x; this.plot = null; Object.assign(this, JSON.parse(JSON.stringify(this.base)), x || {}); this.fresh(); app.playing = false; if(quiet) return; renderControls(); renderTools(); renderPlay(); if(app.mode !== 'explore') ovCache = '?'; },
   learnSetup(){ this.cfg(); }, modeChanged(){ this.cfg(); },
   play(){ app.playing = !app.playing; }, playBtn(){ return app.playing ? {label:'Pause', icon:'pause'} : {label:this.t > 0 ? 'Carry on' : 'Start', icon:'play'}; },
   set(k, v){ const n = this.units[k]; if(n){ this[k] = +v; if(this.onSet) this.onSet(k); return n(+v); } this[k] = v; if(this.onSet) this.onSet(k); renderTools(); renderPlay(); }, units:{},
@@ -106,7 +113,9 @@ function eBoxes(list, h = 142){ const w = W - 40 - 12*(list.length - 1), t = lis
 const eHead = (t, html) => `<div class="oh">${t}</div>${html}`;
 const eTiles = (k, list, cur, cls = 'sm2') => tilesHTML(k, list.map(([v, label]) => ({v, label})), cur, cls);
 /* a meter with its reading beside it */
-function eMeter(kind, x, y, text, side = 'r'){ eSym(kind, x, y); const o = {size:15, w:800, bar:kind === 'A' ? EC.I : EC.V}; if(side === 'r') pill(text, x + 25, y, o); else if(side === 'l') pill(text, x - 25, y, Object.assign(o, {align:'right'})); else pill(text, x, y + (side === 'b' ? 34 : -34), Object.assign(o, {align:'center'})); }
+/* beside a meter there may be no room on a phone: then its reading goes below it */
+const eSide = (text, x, side, m = 14) => { const w = tw(text, 17, 800) + 24; return side === 'r' && x + 25 + w > W - m || side === 'l' && x - 25 - w < m ? 'b' : side; };
+function eMeter(kind, x, y, text, side = 'r'){ side = eSide(text, x, side); eSym(kind, x, y); const o = {size:15, w:800, bar:kind === 'A' ? EC.I : EC.V}; if(side === 'r') pill(text, x + 25, y, o); else if(side === 'l') pill(text, x - 25, y, Object.assign(o, {align:'right'})); else pill(text, x, y + (side === 'b' ? 34 : -34), Object.assign(o, {align:'center'})); }
 /* a voltmeter across the part of a wire from xa to xb, d below it */
 function eVolt(xa, xb, y, d, text, o = {}){ eLine([xa, y], [xa, y + d], [xb, y + d], [xb, y]); dot(xa, y, 4, EC.wire); dot(xb, y, 4, EC.wire); if(text == null) eSym('V', (xa + xb)/2, y + d, o); else { eSym('V', (xa + xb)/2, y + d); pill(text, xb + 8, y + d, {size:15, w:800, bar:EC.V}); } }
 
