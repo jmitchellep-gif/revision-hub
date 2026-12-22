@@ -45,14 +45,14 @@
   /* worked method lines: [left, right] aligned on = (a single string is a full-width line).
      Each calculation is set out as John teaches it: the formula in words, the numbers put in, then the answer with its unit. */
   function stepsSmall(sc, u) {
-    return [['one big square', G.lab(sc[0], sc[0]) + ' − ' + G.lab(0, sc[0]) + ' = ' + num(sc[0]) + ' ' + u],
+    return [['one big square', 'label − label before it = ' + G.lab(sc[0], sc[0]) + ' − ' + G.lab(0, sc[0]) + ' = ' + num(sc[0]) + ' ' + u],
       ['small squares', String(sc[1])],
       ['one small square', 'one big square ÷ small squares = ' + num(sc[0]) + ' ÷ ' + sc[1] + ' = ' + num(small(sc)) + ' ' + u]];
   }
   function stepsRead(sc, k, u, what) {
     const s = small(sc), base = Math.floor(k / sc[1]) * sc[0], m = k % sc[1];
     return stepsSmall(sc, u).concat([
-      [what, (base ? 'label + small squares × one small square = ' + G.lab(base, sc[0]) + ' + ' : 'small squares × one small square = ') +
+      [what, (base ? 'label before ' + what + ' + squares after it × one small square = ' + G.lab(base, sc[0]) + ' + ' : 'squares from 0 × one small square = ') +
         m + ' × ' + num(s) + ' = ' + num(Number((base + m * s).toPrecision(10))) + ' ' + u]]);
   }
 
@@ -92,7 +92,7 @@
       return { type: 'num', stem: 'One division across is ' + num(t) + ' ms. What is the time for one wave?',
         fig: G.scope({ periodTicks: p }), answer: Number((p * tick).toPrecision(10)), unit: 'ms',
         steps: [['one small division', 'one division ÷ 5 = ' + num(t) + ' ÷ 5 = ' + num(tick) + ' ms'],
-          ['small divisions', Math.floor(p / 5) + ' × 5 + ' + (p % 5) + ' = ' + p],
+          ['small divisions', String(p)],
           ['time for one wave', 'small divisions × one small division = ' + p + ' × ' + num(tick) + ' = ' + num(Number((p * tick).toPrecision(10))) + ' ms']] };
     },
     /* Spot the error: a student's reading with one mistake. Later lines wrong only because of it are marked as carried.
@@ -179,7 +179,7 @@
       fig: () => G.strip({ big: 0.5, n: 10, nBig: 3, start: 0, label: 'Current (A)', marks: [{ k: 16, letter: 'P' }] }).svg,
       steps: stepsRead([0.5, 10], 16, 'A', 'P')
     },
-    recognise: r => distinct(r, [T.which, T.which, T.which], it => ['scale ' + it.steps[0][1].split(' ')[0] + '/' + it.steps[1][1], 'value ' + it.steps[2][1].split(' = ').pop().split(' ')[0]]),
+    recognise: r => distinct(r, [T.which, T.which, T.which], it => ['scale ' + it.steps[0][1].split(' = ').pop().split(' ')[0] + '/' + it.steps[1][1], 'value ' + it.steps[2][1].split(' = ').pop().split(' ')[0]]),
     spot: r => [T.spot(r)],
     doit: r => [T.small(r, 'whole'), T.small(r, 'dec'), T.axis(r, 'dec'), T.point(r, 'y', 'whole'), T.scope(r)],
     test: r => distinct(r, [r => T.small(r, 'whole'), r => T.small(r, 'dec'), r => T.axis(r, 'whole'), r => T.axis(r, 'dec'),

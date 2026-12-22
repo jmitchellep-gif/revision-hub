@@ -40,11 +40,16 @@
   /* ---- marking ---- */
   /* An answer is a number, with or without its unit after it. The unit is printed beside the box, so a bare number is
      fine; a unit typed in must be the right one, or the answer does not score. */
-  const UNIT_SAME = { 'Ω': ['ohm', 'ohms', 'Ω'], '°C': ['°C', 'oC', 'degC', 'C', 'degrees'], 'm/s': ['m/s', 'ms-1', 'ms^-1'] };
+  // the unit, its name and common ways of typing it; case does not matter
+  const UNIT_SAME = { 'Ω': ['Ω', 'ohm', 'ohms'], '°C': ['°C', 'oC', 'degC', 'C', 'degrees', 'degreesC', 'degreesCelsius', 'celsius'],
+    'm/s': ['m/s', 'ms-1', 'ms^-1', 'metrespersecond', 'meterspersecond'], N: ['N', 'newton', 'newtons'], g: ['g', 'gram', 'grams', 'gm'],
+    m: ['m', 'metre', 'metres', 'meter', 'meters'], J: ['J', 'joule', 'joules'], cm: ['cm', 'centimetre', 'centimetres', 'centimeter', 'centimeters'],
+    kPa: ['kPa', 'kilopascal', 'kilopascals'], Hz: ['Hz', 'hertz'], A: ['A', 'amp', 'amps', 'ampere', 'amperes'], V: ['V', 'volt', 'volts'],
+    s: ['s', 'sec', 'secs', 'second', 'seconds'], ms: ['ms', 'millisecond', 'milliseconds'], kg: ['kg', 'kilogram', 'kilograms'] };
   function readAns(s, unit) {
     s = String(s || '').trim().replace(/−/g, '-');
     s = s.replace(/^(-?\d{1,3})((?:[ ,]\d{3})+)(?!\d)/, (all, a, b) => a + b.replace(/[ ,]/g, ''));   // 4,400 and 4 400 are thousands
-    const m = /^(-?(?:\d+\.?\d*|\.\d+))\s*(.*)$/.exec(s); if (!m) return null;
+    const m = /^(-?(?:\d+\.?\d*|\.\d+))\s*(.*)$/.exec(s); if (!m || /^[\d.,\/×x*^-]/.test(m[2])) return null;   // 0,05 or 1/2 is not a number here
     const typed = m[2].replace(/[.,;:!?]+$/, '').trim(), bare = typed.replace(/\s+/g, ''), low = x => x.toLowerCase(), same = (UNIT_SAME[unit] || [unit]).map(low);
     return { v: Number(m[1]), typed, unitOk: !bare || same.indexOf(low(bare)) >= 0 };
   }
@@ -58,6 +63,7 @@
 
   /* ---- icons (stroke only, coloured by CSS) ---- */
   const I = {
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
     more: '<svg class="more" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     no: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5v5.5M12 16.2v.3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
@@ -73,9 +79,13 @@
     const row = (lhs, part) => '<div class="wl"><span class="wlhs">' + esc(lhs) + '</span><span class="weq">=</span><span class="wr ' + (isF(part) ? 'wf' : 'eq') + '">' + esc(part) + '</span></div>';
     return '<div class="work' + (al ? ' al' : '') + '">' + lines.map(l => {
       if (!Array.isArray(l)) return '<div class="wl"><span class="wr wtxt">' + esc(l) + '</span></div>';
-      let parts = String(l[1]).split(' = '), pre = '';
-      if (narrow && parts.length > 1 && isF(parts[0])) { pre = '<div class="wl"><span class="wr wtxt wfl">' + esc(l[0] + ' = ' + parts[0]) + '</span></div>'; parts = parts.slice(1); }
-      return pre + parts.map((part, i) => row(i ? '' : l[0], part)).join('');
+      let parts = String(l[1]).split(' = '), pre;
+      if (narrow && parts.length > 1 && isF(parts[0])) {
+        const terms = (l[0] + ' = ' + parts[0]).split(/ (?=[=+−×÷] )/);
+        pre = '<div class="wl"><span class="wr wtxt wfl">' + terms.map(t => '<span class="ft">' + esc(t) + '</span>').join(' ') + '</span></div>'; parts = parts.slice(1);
+        return pre + parts.map(part => row('', part)).join('');
+      }
+      return parts.map((part, i) => row(i ? '' : l[0], part)).join('');
     }).join('') + '</div>';
   }
   function figure(it) { return it.fig ? '<div class="figw">' + it.fig + '</div>' : ''; }
@@ -189,9 +199,13 @@
     const a = S.ans[j], done = S.done[j] && feedback;
     return '<div class="qitem"><p class="q" data-check="question">' + esc(it.stem) + '</p>' + figure(it) +
       '<ol class="lines">' + it.lines.map((l, i) => {
-        const n = i + 1, cls = (String(n) === String(a) ? ' on' : '') + (done && n === it.bad ? ' bad' : '');
+        // marking (correction Q10): the line the student rightly found gets a tick; a wrong pick gets a cross, and the true line is named without one
+        const n = i + 1, mine = String(n) === String(a), key = n === it.bad, ok = String(a) === String(it.bad);
+        const cls = (mine ? ' on' : '') + (done && key ? (ok ? ' good' : ' key') : '');
+        const cross = done && mine && !key ? '<span class="xm" aria-label="Wrong line">' + I.x + '</span>' : '';
         return '<li><button class="lbtn' + cls + '" data-pick="' + j + ':' + n + '"' + (S.done[j] ? ' disabled' : '') + '><span class="ln">' + n + '</span>' +
-          (done && n === it.bad ? '<span class="tag">Error made here</span>' : done && it.carried[i] ? '<span class="tag dim">Follows from line ' + it.bad + '</span>' : '') +
+          (done && key ? '<span class="tag' + (ok ? ' tk' : '') + '">' + (ok ? I.ok : '') + 'The error was made here</span>'
+            : done && it.carried[i] ? '<span class="tag dim">' + cross + 'Follows from line ' + it.bad + '</span>' : cross ? '<span class="tag">' + cross + '</span>' : '') +
           String(l[1]).split(' = ').map((part, k) => (k ? '' : '<span class="lhs">' + esc(l[0]) + '</span>') +
             '<span class="eqs">=</span><span class="rhs eq">' + esc(part) + '</span>').join('') + '</button></li>';
       }).join('') + '</ol>' +

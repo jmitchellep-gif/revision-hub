@@ -69,7 +69,7 @@
     const cx = L + o.p.kx * px / nx, cy = T + H * px - o.p.ky * px / ny, d = 7;
     s += el('path', { d: `M${cx - d} ${cy - d}L${cx + d} ${cy + d}M${cx - d} ${cy + d}L${cx + d} ${cy - d}`, class: 'g-pt' });
     s += el('text', { x: cx + 10, y: cy - 10, class: 'g-let' }, esc(o.p.letter));
-    const w = L + W * px + 30, h = T + H * px + 92;
+    const w = L + W * px + 44, h = T + H * px + 92;
     return el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': esc(ay.label + ' against ' + ax.label) }, s);
   }
 

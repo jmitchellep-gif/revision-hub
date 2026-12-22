@@ -69,8 +69,14 @@ ol.lines{list-style:none;margin:0;padding:0;display:grid;row-gap:6px}
 .lbtn .tag{justify-self:end;padding-left:14px;font-size:var(--fs-cap);font-weight:800;color:var(--notyet)}
 .lbtn .tag.dim{font-weight:600;color:var(--mut)}
 .lbtn.on{background:var(--sel);border-color:var(--sel-edge)}
-.lbtn.on .tag,.lbtn.on .tag.dim{color:var(--ink)}   /* orange on the selected blue is too faint */
-.lbtn.bad{border-color:var(--notyet);box-shadow:inset 3px 0 0 var(--notyet)}
+.lbtn.on .tag,.lbtn.on .tag.dim{color:var(--ink)}
+.lbtn.good{border-color:var(--done);box-shadow:inset 3px 0 0 var(--done)}
+.lbtn.key{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
+.lbtn .tag{display:inline-flex;align-items:center;gap:6px}
+.lbtn .tag svg{width:20px;height:20px;flex:none}
+.lbtn .tag.tk svg{color:var(--done)} .lbtn.on .tag.tk svg{color:var(--ink)}
+.lbtn .xm{display:inline-flex;color:var(--notyet)} .lbtn.on .xm{color:var(--ink)}
+.lbtn.key .tag{color:var(--ink)}   /* orange on the selected blue is too faint */
 .lbtn .tag{grid-column:5;grid-row:1}
 .lbtn .ln{grid-column:1}.lbtn .lhs{grid-column:2}.lbtn .eqs{grid-column:3}.lbtn .rhs{grid-column:4}
 .copts.vals{grid-template-columns:repeat(3,minmax(0,200px))}
@@ -85,7 +91,8 @@ ol.lines{list-style:none;margin:0;padding:0;display:grid;row-gap:6px}
 .work.al{grid-template-columns:28px 10em 26px max-content;gap:4px 0;padding:0 13px}
 .work.al .wlhs{grid-column:2}.work.al .weq{grid-column:3;text-align:center}.work.al .wr{grid-column:4}
 .work .wr{color:var(--ink)}
-.work .wf{white-space:normal;min-width:0}   /* a formula in words may wrap on a narrow screen */
+.work .wf{white-space:nowrap}
+.work .wfl .ft{white-space:nowrap}   /* on a phone a formula breaks only before an operator (T10) */
 /* results */
 .result h2{display:flex;align-items:center;gap:10px;margin:0;font:800 26px var(--font-head)}
 .result .small{margin:6px 0 0}
