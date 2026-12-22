@@ -41,18 +41,18 @@ The three working sets (16 Dec) become one set of 8 that tells a story: looking 
 
 ## Rocketry (8): how you work
 
-Built from John's own timeline (the "History of Space Exploration" cards at the end of his KS3 Space lesson), checked and brought up to date. Each card is told his way: **what happened, in plain words · the year · who or what.** Each card belongs to one milestone, so the timeline can fill with gaps, and the pairs are chosen to echo each other (your launch gets the first people in space).
+Built from John's own timeline (the "History of Space Exploration" cards at the end of his KS3 Space lesson), checked and brought up to date. Each card is told his way: **what happened, in plain words · the year · who or what.** Each card belongs to one milestone, so the timeline can fill with gaps.
 
 | # | Unlocked by | What happened · year · who or what | Source |
 | --- | --- | --- | --- |
 | 1 | Your first Star check | The first liquid-fuelled rocket flies · 1926 · Robert Goddard | Standard date (16 Mar), to link |
 | 2 | Your first sim lab finished | A rocket reaches space for the first time · 1944 · the V-2 | [Astronomy](https://www.astronomy.com/space-exploration/devils-bargain-remembering-mw-18014-80-years-later/) (20 Jun 1944, about 175 km) |
 | 3 | Your rocket's setup tasks all done | The first satellite orbits Earth · 1957 · Sputnik 1 | Standard date (4 Oct), to link |
-| 4 | Your launch | People go into space · 1961 and 1963 · Yuri Gagarin and Valentina Tereshkova | Standard dates, to link |
+| 4 | Your first marked exam question | People go into space · 1961 and 1963 · Yuri Gagarin and Valentina Tereshkova | Standard dates, to link |
 | 5 | Full marks on a 6-mark exam question | People walk on the Moon · 1969 · Armstrong and Aldrin, with Collins | Standard date (20 Jul), to link |
 | 6 | Your first full past paper | A probe reaches interstellar space · launched 1977, crossed over 2012 · Voyager 1 | [NASA/JPL](https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space) |
 | 7 | Beating your own mark on a past paper | A used rocket flies again · 2017 · Falcon 9 | [Guinness World Records](https://www.guinnessworldrecords.com/world-records/468195-first-re-use-of-an-orbital-class-rocket-stage) (30 Mar 2017) |
-| 8 | Every core skill at Mk III (the core ignites) | People fly around the Moon again, the first time in over 50 years · 2026 · Artemis II | [NASA](https://www.nasa.gov/mission/artemis-ii/) (1 Apr 2026) |
+| 8 | Every core skill at Mk II | People fly around the Moon again, the first time in over 50 years · 2026 · Artemis II | [NASA](https://www.nasa.gov/mission/artemis-ii/) (1 Apr 2026) |
 
 The V-2 is kept because John's own timeline includes it. Its card back must say honestly that it was a weapon, and that thousands of prisoners died building it: [Astronomy](https://www.astronomy.com/space-exploration/devils-bargain-remembering-mw-18014-80-years-later/) gives about 20,000.
 
@@ -82,11 +82,11 @@ The most famous space photos mixed with the newest (John, 22 Dec), none repeated
 | 1 | Your first fading star brought back | The Blue Marble: the whole Earth (Apollo 17, 1972) | NASA |
 | 2 | A star kept lit through its 1-week review | Earthrise: Earth from the Moon (Apollo 8, 1968) | NASA |
 | 3 | A star kept lit through its 1-month review | Earthset: Earth setting behind the Moon, taken by Christina Koch (Artemis II, 6 Apr 2026) | NASA (licence to confirm on NASA's image library) |
-| 4 | The shutters open | Pluto's heart (New Horizons, 2015) | NASA |
+| 4 | 10 fading stars brought back | Pluto's heart (New Horizons, 2015) | NASA |
 | 5 | 10 stars kept lit through their 1-month review | Pillars of Creation (Hubble, 1995) | NASA/ESA |
 | 6 | 25 fading stars brought back | The heart of the Milky Way: 300 million stars in one mosaic (Roman Space Telescope, released 7 Dec 2026, [NASA](https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/)) | NASA, STScI, Caltech/IPAC |
 | 7 | 50 fading stars brought back | M87*, the first photo of a black hole (Event Horizon Telescope, 2019) | EHT, CC BY 4.0 (to check) |
-| 8 | Every star lit on the same day | Webb's First Deep Field (2022) | NASA/ESA/CSA, CC BY 4.0 |
+| 8 | 25 stars kept lit through their 1-month review | Webb's First Deep Field (2022) | NASA/ESA/CSA, CC BY 4.0 |
 
 - **Timing check (22 Dec).** The real exams are Paper 1P on Tue 25 May 2027 and Paper 2P (4PH1 only) on Fri 18 June 2027 ([Pearson timetable, summer 2027 final](https://qualifications.pearson.com/content/dam/pdf/Support/Examination-timetables-for-Edexcel-International-GCSE/int-gcse-summer-2027-final.pdf)). With John's gaps, a star's reviews come 11 days (1 week), 41 days (1 month) and 131 days (3 months) after its first pass.
   - A student who starts in mid-February could pass the 1-month review by late March, so card 3 is fine.
@@ -96,6 +96,10 @@ The most famous space photos mixed with the newest (John, 22 Dec), none repeated
 - The Artemis II rocketry card uses a launch or crew photo, so it doesn't repeat Earthset.
 - Spares: the Hubble Deep Field (1995) and Rubin Observatory's first look at the Trifid and Lagoon nebulae (2025).
 - Each photo's own credit line is checked when it's added, because NASA marks a few images as owned by others.
+
+## Big moments (separate achievements, John 22 Dec)
+
+The story's big moments are achievements in their own right, so no reward card is tied to them: the rocket built, the launch (with the Pale Blue Dot), the shutters opening, the core igniting and every star lit. They show in the collection as their own row, each saying what it needs (for example "Build all 15 rocket parts"). How many there are and how they're shown get settled with the Home, galaxy and rocket strand, which builds those moments.
 
 ## Where they're kept (John, 22 Dec)
 
