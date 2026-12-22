@@ -24,9 +24,9 @@ _BLUE = ["Rigel", "Spica", "Bellatrix", "Spica"]
 
 mcq("S64-01", "P8.7", 1, "Stars are classified by colour. Which list gives the colour classes in order, from the coolest stars to the hottest?",
     [o("red, orange, yellow, white, blue", True),
-     o("red, yellow, orange, blue, white", why="Two pairs are swapped. Orange stars are cooler than yellow ones, and blue stars are hotter than white ones."),
-     o("orange, red, yellow, white, blue", why="Red stars are the coolest of all, so red comes first, before orange."),
-     o("red, orange, white, yellow, blue", why="Yellow stars, like the Sun, are cooler than white stars, so yellow comes before white.")],
+     o("blue, white, yellow, orange, red", why="This makes blue the coolest and red the hottest, as on a tap. For stars it is the other way round: red stars are the coolest and blue stars the hottest."),
+     o("red, orange, yellow, blue, white", why="Blue stars are hotter than white ones, so blue comes last, not white."),
+     o("white, blue, yellow, orange, red", why="This makes red the hottest, as on a tap, and puts white below blue. For stars red is the coolest colour, and blue the hottest.")],
     "From coolest to hottest the colour classes are red, orange, yellow, white, blue. Blue stars have the hottest surfaces and red stars the coolest.",
     ["colour class", "surface temperature"], not_with=["S64-02", "S64-03", "S64-04", "S64-09"])
 
@@ -43,10 +43,12 @@ cols("S64-02", "P8.7", 1, "Stars are classified by colour. What colour are the h
      ["colour class", "surface temperature"], not_with=["S64-01", "S64-03", "S64-04", "S64-09", "S64-13", "S64-14"])
 
 typed("S64-03", "P8.7", 1, "Stars are classified by colour. What colour are the hottest stars?", "One colour",
-      ["blue", "blue stars", "blue star", "blue white", "bluish white", "bluish", "blue colour", "they are blue", "light blue"],
-      ["red", "orange", "yellow", "white", "red stars", "white stars", "yellow stars", "black", "green", "purple", "violet", "white hot", "red hot"],
-      ["Blue", "blue stars", "blu", "bleu", "blue-white", "Blue white", "bluish", "bluish-white", "They are blue", "blue colour"],
-      ["red", "orange", "yellow", "white", "black", "green", "purple", "white hot", "red hot", "white stars", "not blue"],
+      ["blue", "blue stars", "blue star", "bluish", "blue colour", "they are blue", "light blue", "blue coloured", "they are blue stars"],
+      ["red", "orange", "yellow", "white", "red stars", "white stars", "yellow stars", "black", "green", "purple", "violet", "white hot", "red hot",
+       "blue white", "bluish white", "blueish white", "blue and white", "blue or white", "white or blue", "white and blue", "blue white stars", "white blue"],
+      ["Blue", "blue stars", "blu", "bleu", "bluish", "They are blue", "blue colour", "they are blue stars", "light blue", "blue and very hot", "they are blue in colour"],
+      ["red", "orange", "yellow", "white", "black", "green", "purple", "white hot", "red hot", "white stars", "not blue",
+       "blue-white", "Blue white", "bluish-white", "blue and white", "blue or white", "white or blue", "blue-white stars", "blueish white"],
       "Blue stars have the hottest surfaces. From coolest to hottest the colour classes are red, orange, yellow, white, blue.",
       ["colour class", "surface temperature"],
       rw={"red": "Red stars are the coolest. For stars, red means a cooler surface, not a hotter one.",
@@ -61,15 +63,24 @@ typed("S64-03", "P8.7", 1, "Stars are classified by colour. What colour are the 
           "black": "A black object gives out no visible light. The hottest stars look blue.",
           "green": "Stars aren't classified as green. The hottest stars are blue.",
           "purple": "Stars aren't classified as purple. The hottest stars are blue.",
-          "violet": "Stars aren't classified as violet. The hottest stars are blue."},
-      accept_if=[["blue"], ["bluish"]], reject_words=["not", "red", "orange", "yellow", "green", "cool", "coolest", "cooler"],
+          "violet": "Stars aren't classified as violet. The hottest stars are blue.",
+          "blue white": "Blue-white stars are very hot, but blue stars are hotter still. The hottest class is blue.",
+          "bluish white": "Blue-white stars are very hot, but blue stars are hotter still. The hottest class is blue.",
+          "blueish white": "Blue-white stars are very hot, but blue stars are hotter still. The hottest class is blue.",
+          "blue white stars": "Blue-white stars are very hot, but blue stars are hotter still. The hottest class is blue.",
+          "white blue": "Blue-white stars are very hot, but blue stars are hotter still. The hottest class is blue.",
+          "blue and white": "Choose one colour. White stars are hot, but the hottest stars are blue.",
+          "blue or white": "Choose one colour. White stars are hot, but the hottest stars are blue.",
+          "white or blue": "Choose one colour. White stars are hot, but the hottest stars are blue.",
+          "white and blue": "Choose one colour. White stars are hot, but the hottest stars are blue."},
+      accept_if=[["blue"], ["bluish"]], reject_words=["not", "red", "orange", "yellow", "green", "cool", "coolest", "cooler", "white"],
       not_with=["S64-01", "S64-02", "S64-04", "S64-09"])
 
 mcq("S64-04", "P8.7", 2, "Star P is a yellow star. Star Q is a blue star. Star R has a surface temperature between those of P and Q. Which colour class is star R most likely to be in?",
     [o("White", True),
      o("Orange", why="Orange stars are cooler than yellow ones, so R would be cooler than P, not between P and Q."),
      o("Red", why="Red stars are the coolest of all, cooler than yellow star P."),
-     o("Green", why="Stars aren't classified as green: no star looks green. Between yellow and blue comes white.")],
+     o("Blue", why="Q is the blue star, and R is cooler than Q, so R is in a cooler class than blue. Between yellow and blue comes white.")],
     "In order from coolest to hottest: red, orange, yellow, white, blue. Between yellow and blue comes white.",
     ["colour class", "surface temperature"], not_with=["S64-01", "S64-02", "S64-03"])
 
@@ -81,18 +92,18 @@ mcq("S64-05", "P8.7", 2, "Astronomers put two stars in the same colour class. Wh
     "Each colour class covers a range of surface temperature. Two stars in the same class have similar surface temperatures, even if their mass, size and distance are very different.",
     ["colour class", "surface temperature"], not_with=["S64-10", "S64-11"])
 
-cols("S64-06", "P8.7", 2, "Three stars have these surface temperatures. Star P: about 3500 K. Star Q: about 5800 K. Star R: about 22 000 K. "
-     "Which colour class is each star in? Choose one answer in each column.",
-     [("Star P", [o("Red", True), o("Yellow", why="About 3500 K is much cooler than the Sun (about 5800 K), so P is red, not yellow."),
-                  o("White", why="White stars are much hotter than the Sun. At about 3500 K, P is one of the coolest stars: red."),
-                  o("Blue", why="Blue stars are the hottest. About 3500 K is the coolest of the three: red.")]),
-      ("Star Q", [o("Red", why="About 5800 K is the Sun's surface temperature, and the Sun is a yellow star."), o("Yellow", True),
-                  o("White", why="White stars are hotter than the Sun. About 5800 K is the Sun's temperature: yellow."),
-                  o("Blue", why="Blue stars are far hotter than the Sun. About 5800 K is the Sun's temperature: yellow.")]),
-      ("Star R", [o("Red", why="Red stars are the coolest. About 22 000 K is very hot: blue."),
-                  o("Yellow", why="About 22 000 K is nearly four times the Sun's surface temperature, so R is far hotter than a yellow star."),
-                  o("White", why="White stars are hot, but about 22 000 K is hotter still: blue."), o("Blue", True)])],
-     "The hotter the surface, the further the colour moves from red towards blue. About 3500 K: red. About 5800 K (like the Sun): yellow. About 22 000 K: blue.",
+cols("S64-06", "P8.7", 2, "Stars P, Q and R are a red star, a yellow star and a blue star, in some order. Their surface temperatures are: "
+     "star P about 22 000 K, star Q about 3500 K, star R about 5800 K. Which colour is each star? Choose one answer in each column.",
+     [("Star P", [o("Red", why="Red stars are the coolest. P, at about 22 000 K, is the hottest of the three, so it is blue."),
+                  o("Yellow", why="P is the hottest of the three, so it has the colour of the hottest stars: blue."),
+                  o("Blue", True)]),
+      ("Star Q", [o("Red", True),
+                  o("Yellow", why="Q, at about 3500 K, is the coolest of the three, and red is the colour of the coolest stars."),
+                  o("Blue", why="Blue stars are the hottest. Q, at about 3500 K, is the coolest of the three: red.")]),
+      ("Star R", [o("Red", why="R is in the middle of the three, and red is the coolest colour. Yellow comes between red and blue."),
+                  o("Yellow", True),
+                  o("Blue", why="R is in the middle of the three, not the hottest. Yellow comes between red and blue.")])],
+     "From coolest to hottest the colours run red, orange, yellow, white, blue. Q (about 3500 K) is the coolest, so it is red; R (about 5800 K) is in the middle, so it is yellow, like the Sun; P (about 22 000 K) is the hottest, so it is blue.",
      ["colour class", "surface temperature", "kelvin"])
 
 typed("S64-09", "P8.7", 2, "A star is in the orange colour class. Which colour class is the next one hotter than orange?", "One colour",
@@ -116,10 +127,10 @@ typed("S64-09", "P8.7", 2, "A star is in the orange colour class. Which colour c
       not_with=["S64-01", "S64-02", "S64-03", "S64-26"])
 
 mcq("S64-10", "P8.7", 3, "Betelgeuse and Proxima Centauri are both classified as red stars. Betelgeuse is hundreds of times wider than the Sun; Proxima Centauri is much smaller than the Sun. What does their colour class tell you?",
-    [o("Both have cool surfaces, whatever their size.", True),
-     o("Both have hot surfaces, because they are both red.", why="Red is the colour of the coolest stars. For stars, red means a cooler surface, not a hotter one."),
+    [o("Both have cool surfaces, because both are red.", True),
+     o("Both are at the same stage of life, because both are red.", why="Colour shows surface temperature, not stage of life. Betelgeuse is a red supergiant near the end of its life; Proxima Centauri is a small main sequence star."),
      o("Proxima Centauri has the hotter surface, because it is smaller.", why="Size doesn't decide colour or surface temperature. Both are red, so both have cool surfaces."),
-     o("Both have small masses, because they are both red.", why="Colour tells you about surface temperature, not mass. Betelgeuse has many times the Sun's mass.")],
+     o("Both have small masses, because both are red.", why="Colour tells you about surface temperature, not mass. Betelgeuse has many times the Sun's mass.")],
     "A colour class groups stars by surface temperature only. A huge red supergiant and a small red star are both red because both have cool surfaces.",
     ["colour class", "surface temperature"], not_with=["S64-05"])
 
@@ -127,9 +138,9 @@ spot("S64-21", "P8.7", 2, "Star A is red, star B is yellow and star C is blue. A
      ["A star's colour depends on its surface temperature.", "From coolest to hottest, the classes are blue, white, yellow, orange, red.",
       "So from coolest to hottest the stars are C, B, A."], 1,
      [o("From coolest to hottest, the classes are red, orange, yellow, white, blue.", True),
-      o("From coolest to hottest, the classes are red, yellow, orange, white, blue.", why="Orange stars are cooler than yellow ones, so orange comes before yellow."),
+      o("From coolest to hottest, the classes are white, yellow, orange, red, blue.", why="Blue is rightly the hottest, but the rest are still backwards: red is the coolest, then orange, yellow and white."),
       o("From coolest to hottest, the classes are red, orange, yellow, blue, white.", why="Blue stars are hotter than white ones, so blue comes last."),
-      o("From coolest to hottest, the classes are orange, red, yellow, white, blue.", why="Red stars are the coolest of all, so red comes first.")],
+      o("From coolest to hottest, the classes are yellow, orange, red, blue, white.", why="This puts red in the middle, as if red meant hot, and white above blue. Red stars are the coolest of all, and blue stars are hotter than white ones.")],
      "Line 2 has the order backwards: blue is the hottest class and red the coolest. With the right order, the stars from coolest to hottest are A, B, C.",
      ["colour class", "surface temperature"], carried=[2], not_with=["S64-01", "S64-02", "S64-03"])
 
@@ -181,29 +192,28 @@ typed("S64-12", "P8.8", 1, "A star's colour depends on one property of its surfa
 
 v = [{"tool": "a steel bar in a furnace"}, {"tool": "an iron poker in a fire"}, {"tool": "the thin wire inside an old-style filament lamp as the current is turned up"}]
 mcq("S64-07", "P8.8", 2, "As {tool} gets hotter, its glow changes from dull red to orange, then yellow, then white. Stars follow the same pattern. "
-    "Three stars are red, yellow and white. Which has the hottest surface?",
-    [o("The white star", True),
-     o("The red star", why="Metal glows red when it is only just hot enough to glow. Red means the coolest of the three."),
-     o("The yellow star", why="Metal glows yellow before it glows white, so yellow is cooler than white."),
+    "Three stars are yellow, white and blue. Which has the hottest surface?",
+    [o("The blue star", True),
+     o("The white star", why="White-hot metal is very hot, but stars can be hotter still. The hottest stars glow blue, so blue is hotter than white."),
+     o("The yellow star", why="Metal glows yellow before it glows white, so yellow is the coolest of these three. Blue is the hottest."),
      o("All three are equally hot", why="The metal's colour changes as its temperature changes, so different colours mean different temperatures.")],
-    "Hot objects glow red first, then orange, yellow and white as their temperature rises. Stars are the same: the hotter the surface, the further the colour moves from red towards white and blue.",
+    "Hot objects glow red first, then orange, yellow and white as their temperature rises. Stars go one step further: the hottest stars of all are blue. From coolest to hottest: red, orange, yellow, white, blue.",
     ["surface temperature", "colour"], variants=v)
 
 multi("S64-08", "P8.8", 2, "Star P is red. Star Q is blue. What can you tell from their colours alone? Choose all that apply.",
       [o("Q has a hotter surface than P.", True),
-       o("P and Q are in different colour classes.", True),
+       o("P's surface is cooler than the Sun's.", True),
        o("Q is closer to the Earth than P.", why="Colour doesn't depend on distance, so it tells you nothing about how far away each star is."),
        o("Q has more mass than P.", why="Colour tells you about surface temperature, not mass."),
        o("Q gives out more light than P.", why="Colour alone doesn't show brightness: some red stars, such as red supergiants, give out far more light than many blue stars."),
        o("P is smaller than Q.", why="Colour doesn't show size. Some red stars are hundreds of times wider than the Sun.")],
-      "Colour tells you surface temperature: blue stars are hotter, red stars cooler. It doesn't tell you mass, size, brightness or distance.",
+      "Colour tells you surface temperature: blue stars are the hottest, red stars the coolest, and yellow stars like the Sun are in between. It doesn't tell you mass, size, brightness or distance.",
       ["surface temperature", "colour"], not_with=["S64-11", "S64-13", "S64-26"])
 
-v = [{"r": a, "b": b} for a, b in zip(_RED, _BLUE)]
-v[3] = {"r": "Antares", "b": "Bellatrix"}
+v = [{"r": "Betelgeuse", "b": "Rigel"}, {"r": "Antares", "b": "Spica"}, {"r": "Mu Cephei", "b": "Bellatrix"}, {"r": "Antares", "b": "Bellatrix"}]
 mcq("S64-13", "P8.8", 1, "{r} is a red star. {b} is a blue star. Which statement about them is right?",
     [o("{b} has the hotter surface.", True),
-     o("{r} has the hotter surface.", why="That is the red star. Red stars are the coolest stars, not the hottest."),
+     o("{r} is the smaller star.", why="Colour doesn't show size, and this red star is in fact far larger. Colour shows surface temperature: the blue star is hotter."),
      o("Both have the same surface temperature.", why="Different colours mean different surface temperatures. Blue stars are much hotter than red ones."),
      o("Colour tells you nothing about temperature.", why="A star's colour is related to its surface temperature: blue stars are hotter than red ones.")],
     "For stars, blue means the hottest surface and red the coolest: the opposite of a hot and cold tap.",
@@ -213,7 +223,7 @@ v = [{"b": "Rigel", "w": "Sirius", "y": "The Sun", "o": "Arcturus"}, {"b": "Spic
      {"b": "Bellatrix", "w": "Altair", "y": "Capella", "o": "Pollux"}, {"b": "Spica", "w": "Sirius", "y": "Alpha Centauri A", "o": "Pollux"}]
 mcq("S64-14", "P8.8", 2, "Which of these stars has the hottest surface?",
     [o("{b}, a blue star", True),
-     o("{w}, a white star", why="White stars are hot, but blue stars are hotter still. Mixing up white and blue is a common exam slip."),
+     o("{w}, a white star", why="White stars are hot, but blue stars are hotter still. Mixing up the order of the hottest colours is a common exam slip."),
      o("{y}, a yellow star", why="Yellow stars, like the Sun, are in the middle of the range. White and blue stars are hotter."),
      o("{o}, an orange star", why="Orange stars are cooler than the Sun. Only red stars are cooler.")],
     "From coolest to hottest: red, orange, yellow, white, blue. The blue star has the hottest surface.",
@@ -225,7 +235,7 @@ mcq("S64-15", "P8.8", 2, "Which of these stars has the coolest surface?",
     [o("{r}, a red star", True),
      o("{o}, an orange star", why="Orange stars are cool, but red stars are cooler still."),
      o("{y}, a yellow star", why="Yellow stars, like the Sun, are in the middle of the range. Orange and red stars are cooler."),
-     o("{w}, a white star", why="White stars are among the hottest. A red tap may mean hot, but for stars white and blue are hot.")],
+     o("{w}, a white star", why="White stars are among the hottest. Only blue stars are hotter. The coolest stars are red.")],
     "From coolest to hottest: red, orange, yellow, white, blue. The red star has the coolest surface.",
     ["surface temperature", "colour"], variants=v, not_with=["S64-02"])
 
@@ -248,10 +258,10 @@ twotier("S64-17", "P8.8", 2, "The Sun is a yellow star. {r} is a red star.",
          o("The red star", why="Red stars are the coolest stars, cooler than yellow stars like the Sun."),
          o("Both the same", why="Different colours mean different surface temperatures.")],
         "Why?",
-        [o("Yellow stars have hotter surfaces than red stars.", True, sup="The Sun"),
+        [o("Yellow is nearer the hot end of the colour scale than red.", True, sup="The Sun"),
          o("Red is the colour of the hottest stars.", why="On a tap red means hot, but for stars red is the coolest colour.", sup="The red star"),
-         o("The red star is far bigger than the Sun.", why="Size doesn't decide colour or surface temperature. Colour shows surface temperature.", sup="The red star"),
-         o("Every star has the same surface temperature.", why="Stars differ a lot. Their different colours show different surface temperatures.", sup="Both the same")],
+         o("Bigger stars have hotter surfaces.", why="Size doesn't decide surface temperature. Colour does, and red is the coolest colour.", sup="The red star"),
+         o("Stars look different colours only because of their distance.", why="Distance doesn't change a star's colour. Different colours show different surface temperatures.", sup="Both the same")],
         "A star's colour shows its surface temperature. From coolest to hottest: red, orange, yellow, white, blue. So the yellow Sun is hotter than any red star.",
         ["surface temperature", "colour"], variants=v)
 
@@ -261,7 +271,8 @@ twotier("S64-18", "P8.8", 3, "A red giant is huge and gives out far more light t
          o("The red giant", why="Being large and bright doesn't mean a hot surface. Its red colour shows a cool surface."),
          o("You can't tell", why="You can: colour shows surface temperature, and white is hotter than red.")],
         "Why?",
-        [o("Its colour is further from red, so its surface is hotter.", True, sup="The white dwarf"),
+        [o("It is white, and white stars are hotter than red ones.", True, sup="The white dwarf"),
+         o("It is red, the colour of the hottest stars.", why="On a tap red means hot, but for stars red is the coolest colour. White is hotter than red.", sup="The red giant"),
          o("It gives out more light, so its surface must be hotter.", why="A red giant is bright because it is so large, not because its surface is hot. Its red colour shows a cool surface.", sup="The red giant"),
          o("It is much bigger, so its surface must be hotter.", why="Size doesn't decide surface temperature. Colour does: red is the coolest.", sup="The red giant"),
          o("Size and brightness disagree, so colour tells us nothing.", why="Colour shows surface temperature whatever the size or brightness: white is hotter than red.", sup="You can't tell")],
@@ -271,9 +282,9 @@ twotier("S64-18", "P8.8", 3, "A red giant is huge and gives out far more light t
 v = [{"b": "Rigel"}, {"b": "Spica"}, {"b": "Bellatrix"}]
 typed("S64-19", "P8.8", 1, "{b} is a blue star. Is its surface hotter or cooler than the surface of the Sun, a yellow star?", "One word",
       ["hotter", "it is hotter", "hotter than the sun", "its hotter", "much hotter", "hotter surface", "warmer", "higher temperature", "it is hotter than the sun",
-       "a lot hotter", "far hotter", "much hotter than the sun", "hot"],
+       "a lot hotter", "far hotter", "much hotter than the sun", "hot", "more hot", "it is more hot", "much more hot"],
       ["cooler", "colder", "the same", "same", "lower temperature", "cooler than the sun", "not hotter", "less hot", "equal", "lower", "cold", "cool"],
-      ["Hotter", "hoter", "hotter.", "it is hotter", "much hotter", "hotter than the Sun", "warmer", "higher temperature", "far hotter", "its hotter"],
+      ["Hotter", "hoter", "hotter.", "it is hotter", "much hotter", "hotter than the Sun", "warmer", "higher temperature", "far hotter", "its hotter", "more hot", "it is more hot", "it's more hot than the Sun"],
       ["cooler", "colder", "the same", "lower temperature", "not hotter", "less hot", "cool", "cold"],
       "Blue stars are the hottest stars. Yellow stars, like the Sun, are in the middle of the range, so a blue star's surface is much hotter than the Sun's.",
       ["surface temperature", "colour"],
@@ -289,7 +300,7 @@ typed("S64-19", "P8.8", 1, "{b} is a blue star. Is its surface hotter or cooler 
           "same": "Different colours mean different surface temperatures. Blue is hotter than yellow.",
           "equal": "Different colours mean different surface temperatures. Blue is hotter than yellow.",
           "not hotter": "Blue stars are the hottest stars, so this one is hotter than the yellow Sun."},
-      accept_if=[["hotter"], ["warmer"], ["higher", "temperature"], ["hottest"]], reject_words=["not", "cooler", "colder", "less", "lower", "same"],
+      accept_if=[["hotter"], ["warmer"], ["higher", "temperature"], ["hottest"], ["more", "hot"]], reject_words=["not", "cooler", "colder", "less", "lower", "same"],
       variants=v, not_with=["S64-02", "S64-03", "S64-14"])
 
 v = [{"r": "Betelgeuse"}, {"r": "Antares"}, {"r": "Proxima Centauri"}, {"r": "Mu Cephei"}]
@@ -297,12 +308,16 @@ typed("S64-20", "P8.8", 2, "{r} is a red star. What does its colour tell you abo
       ["it is cool", "cool", "cooler", "relatively cool", "it has a cool surface", "low temperature", "low surface temperature", "it is cooler",
        "it is one of the coolest stars", "its surface is cool", "cooler than other stars", "lower temperature", "coolest", "colder",
        "it is relatively cool", "it is cooler than the sun", "not very hot", "cool surface", "the surface is cool", "the surface is not very hot", "its surface is not very hot", "it is not as hot as other stars", "not as hot as other stars",
-       "not as hot", "less hot", "it is less hot", "it is not very hot", "less hot than other stars"],
+       "not as hot", "less hot", "it is less hot", "it is not very hot", "less hot than other stars",
+       "not hot", "it is not hot", "its not hot", "it isnt hot", "it isnt very hot", "its not very hot", "the surface is not hot", "its surface is not hot",
+       "not that hot", "it is not that hot", "not as hot as yellow stars", "it is not as hot as yellow stars", "not as hot as the sun", "it is not as hot as the sun", "its not as hot as the sun", "its not as hot", "it isnt as hot", "not hot at all", "it is not hot at all",
+       "it is cool not hot", "cool not hot", "it is cooler not hotter"],
       ["hot", "it is hot", "very hot", "hottest", "it is very hot", "hotter", "it is the hottest", "high temperature", "it is big", "it is large",
        "it is old", "it is far away", "it is dim", "it is massive", "it is close", "not cool", "it is bright", "it is a giant"],
       ["it is cool", "Cool", "coolest", "cooler", "it's cooler than the Sun", "it has a low surface temperature", "low temperature", "its surface is quite cool",
        "it is cold compared with other stars", "colder than most stars", "relatively low temperature", "the surface is not very hot",
-       "it is one of the coolest", "cool surface temperature", "lower temp than a blue star", "cooler than a yellow star"],
+       "it is one of the coolest", "cool surface temperature", "lower temp than a blue star", "cooler than a yellow star",
+       "its not hot", "it isn't very hot", "not hot", "it is not as hot as yellow stars", "it is cool, not hot", "it is not as hot as the Sun", "it's not as hot as the Sun", "not that hot"],
       ["hot", "it is hot", "very hot", "hottest", "hotter", "high temperature", "it is big", "it is old", "it is far away", "it is massive",
        "not cool", "it is bright", "it is hotter than the Sun", "it is a giant", "it is very hot so it glows red"],
       "Red is the colour of the coolest stars, so a red star has a cool surface compared with other stars. Blue stars are the hottest.",
@@ -330,10 +345,10 @@ typed("S64-20", "P8.8", 2, "{r} is a red star. What does its colour tell you abo
       reject_words=["hot", "hotter", "hottest", "high", "higher", "big", "bright"],
       variants=v, not_with=["S64-02", "S64-13", "S64-26"])
 
-mcq("S64-22", "P8.8", 2, "The surface of a star cools from about 6000 K to about 3500 K. How does its colour change?",
+mcq("S64-22", "P8.8", 2, "The Sun, a yellow star, has a surface temperature of about 5800 K. The surface of another star cools from about 6000 K to about 3500 K. How does its colour change?",
     [o("From yellow to red", True),
      o("From yellow to white", why="White stars are hotter than yellow ones. A cooling star moves towards red, not white."),
-     o("From blue to red", why="About 6000 K is close to the Sun's surface temperature, and the Sun is yellow, not blue."),
+     o("From blue to red", why="About 6000 K is close to the Sun's surface temperature, and the Sun is yellow, not blue. Blue stars are far hotter."),
      o("From blue to white", why="About 6000 K is close to the Sun's temperature (yellow), and cooling moves a star's colour towards red, not white.")],
     "About 6000 K is close to the Sun's surface temperature, so the star starts yellow. As its surface cools, its colour moves towards red.",
     ["surface temperature", "colour", "kelvin"], not_with=["S64-06"])
@@ -364,9 +379,9 @@ spot("S64-24", "P8.8", 2, "Star P is red and star Q is blue. A student compares 
      ["A star's colour depends on its surface temperature.", "Star P is red and star Q is blue.", "Red is the colour of the hottest stars.",
       "So star P has the hotter surface."], 2,
      [o("Red is the colour of the coolest stars.", True),
-      o("Red is the colour of the smallest stars.", why="Colour doesn't depend on size; huge red supergiants exist. The error is about temperature: red is the coolest colour."),
-      o("Blue is the colour of the coolest stars.", why="Blue is the colour of the hottest stars. Red is the colour of the coolest."),
-      o("Blue is the colour of the smallest stars.", why="Colour doesn't depend on size. The error is about temperature: red is the coolest colour, blue the hottest.")],
+      o("Red is the colour of stars like the Sun.", why="The Sun is a yellow star, in the middle of the range. Red is the colour of the coolest stars, cooler than the Sun."),
+      o("Orange is the colour of the coolest stars.", why="Orange stars are cool, but red stars are cooler still: red is the coolest colour of all."),
+      o("Orange is the colour of stars like the Sun.", why="The Sun is yellow. Orange stars are cooler than the Sun, and red stars are the coolest of all.")],
      "Line 3 mixes stars up with taps: for stars, red is the coolest colour and blue the hottest. So star Q has the hotter surface, not star P.",
      ["surface temperature", "colour"], carried=[3], not_with=["S64-02", "S64-13", "S64-03"])
 
@@ -384,10 +399,10 @@ spot("S64-25", "P8.8", 3, "Star X is white and star Y is orange. A student write
 spot("S64-61", "P8.8", 2, "Star P is blue and star Q is orange. A student compares the two stars.",
      ["A star's colour depends on its mass.", "Star P is blue and star Q is orange.", "Blue stars have hotter surfaces than orange stars.",
       "So star P has the hotter surface."], 0,
-     [o("A star's colour depends on its surface temperature.", True),
+     [o("A star's colour depends on how hot its surface is.", True),
       o("A star's colour depends on its distance from the Earth.", why="Distance doesn't change a star's colour. Colour depends on surface temperature."),
       o("A star's colour depends on its size.", why="Huge and tiny stars can share a colour. Colour depends on surface temperature."),
-      o("A star's colour depends on its age.", why="Colour depends on the surface temperature at the time, not directly on age.")],
+      o("A star's colour depends on its brightness.", why="A red supergiant is red but very bright; a white dwarf is white but dim. Colour depends on surface temperature.")],
      "Colour is related to surface temperature, not mass. The rest of the reasoning uses temperature, and P (blue) has the hotter surface.",
      ["surface temperature", "colour"], practice=True)
 
@@ -395,31 +410,31 @@ spot("S64-62", "P8.8", 2, "The Sun is a yellow star and Arcturus is an orange st
      ["The Sun is a yellow star.", "Arcturus is an orange star.", "Orange stars are hotter than yellow stars.",
       "So Arcturus has a hotter surface than the Sun."], 2,
      [o("Orange stars are cooler than yellow stars.", True),
-      o("Orange stars are the coolest stars of all.", why="Red stars are the coolest of all, so orange stars are hotter than red ones."),
-      o("Red stars are hotter than yellow stars.", why="Red stars are the coolest of all. The mistake in the line is about orange and yellow stars."),
-      o("Orange stars are hotter than blue stars.", why="Blue stars are the hottest of all, far hotter than orange stars.")],
+      o("Orange stars are the coolest stars of all.", why="Red stars are the coolest of all, so orange stars are hotter than red ones. They are cooler than yellow ones."),
+      o("Orange stars are as hot as white stars.", why="White stars are hotter than yellow ones, and orange stars are cooler than yellow ones, so orange stars are much cooler than white ones."),
+      o("Orange stars are hotter than white stars.", why="White stars are hotter than both yellow and orange stars. Orange stars are cooler than yellow ones.")],
      "From coolest to hottest: red, orange, yellow, white, blue. Orange stars are cooler than yellow ones, so Arcturus has a cooler surface than the Sun.",
      ["surface temperature", "colour"], carried=[3], practice=True)
 
-spot("S64-63", "P8.7", 2, "A student classifies two stars by their surface temperatures.",
+spot("S64-63", "P8.7", 2, "The Sun, a yellow star, has a surface temperature of about 5800 K. White stars have surface temperatures of about 10 000 K. A student classifies two stars by their surface temperatures.",
      ["Star X has a surface temperature of about 25 000 K.", "This is very hot, so star X is a white star.",
       "Star Y has a surface temperature of about 3000 K.", "This is cool, so star Y is a red star."], 1,
      [o("This is very hot, so star X is a blue star.", True),
       o("This is very hot, so star X is a yellow star.", why="The Sun is yellow at about 5800 K. About 25 000 K is far hotter: blue."),
       o("This is very hot, so star X is a red star.", why="Red is the colour of the coolest stars, like star Y."),
       o("This is very hot, so star X is an orange star.", why="Orange stars are cooler than the Sun. About 25 000 K is very hot: blue.")],
-     "The hottest stars are blue. White stars are hot, but at about 25 000 K star X is in the blue class. Line 4 is right: about 3000 K is a cool, red star.",
+     "The hottest stars are blue. White stars are about 10 000 K, so at about 25 000 K star X is hotter than a white star: it is in the blue class. Line 4 is right: about 3000 K is much cooler than the Sun, so star Y is a cool, red star.",
      ["colour class", "surface temperature", "kelvin"], practice=True)
 
 spot("S64-64", "P8.8", 3, "A student compares a red giant with the Sun.",
      ["A red giant is very large.", "It gives out much more light than the Sun.", "Its surface is red.",
       "So its surface is hotter than the Sun's."], 3,
      [o("So its surface is cooler than the Sun's.", True),
-      o("So it is younger than the Sun.", why="Colour tells you about surface temperature, not age."),
-      o("So it has less mass than the Sun.", why="Colour tells you about surface temperature, not mass."),
-      o("So it is further away than the Sun.", why="Colour tells you about surface temperature, not distance.")],
+      o("So its surface is hotter than a blue star's.", why="Blue stars are the hottest of all. Being large and bright doesn't mean a hot surface: red means cool."),
+      o("So its surface is hotter than a white star's.", why="White stars are hotter than red ones. Being large and bright doesn't mean a hot surface: red means cool."),
+      o("So its surface temperature can't be found from this.", why="Its colour shows its surface temperature, whatever its size or brightness: red means cooler than the yellow Sun.")],
      "A red giant is bright because it is so large, not because it is hot. Its red colour shows its surface is cooler than the yellow Sun's.",
-     ["surface temperature", "red giant"], practice=True)
+     ["surface temperature", "red giant"], practice=True, not_with=["S64-18"])
 
 
 # =====================================================================
@@ -434,7 +449,7 @@ mcq("S65-01", "P8.9", 1, "Which shows the main stages in the life of {s}, in ord
     [o("nebula → main sequence star → red giant → white dwarf", True),
      o("nebula → red giant → main sequence star → white dwarf", why="The star spends most of its life on the main sequence first. It only swells into a red giant when the hydrogen in its core runs out."),
      o("nebula → main sequence star → white dwarf → red giant", why="The white dwarf is the last stage: the hot core left behind after the red giant's outer layers drift away."),
-     o("main sequence star → nebula → red giant → white dwarf", why="A nebula, a cloud of dust and gas, comes first: the star forms from it.")],
+     o("nebula → white dwarf → main sequence star → red giant", why="Stars don't start small and grow. The white dwarf is the last stage: the hot core left after the red giant's outer layers drift away.")],
     "A star like the Sun forms from a nebula, spends most of its life as a main sequence star, swells into a red giant, then leaves a white dwarf.",
     ["nebula", "main sequence", "red giant", "white dwarf"], variants=_SUNLIKE,
     not_with=["S65-02", "S65-03", "S65-12", "S65-13", "S65-22", "S65-28"])
@@ -467,10 +482,10 @@ typed("S65-02", "P8.9", 1, "{s} is now a main sequence star. What will it become
       variants=_SUNLIKE_CAP, not_with=["S65-01", "S65-13", "S65-11", "S65-10", "S65-15", "S65-28"])
 
 typed("S65-03", "P8.9", 1, "{s} will one day be a red giant. Its outer layers will drift away into space. What will the core left behind be called?", "Two words",
-      ["white dwarf", "a white dwarf", "white dwarf star", "a white dwarf star"],
+      ["white dwarf", "a white dwarf", "white dwarf star", "a white dwarf star", "white drawf", "white dwarve", "white dwarfs"],
       ["black dwarf", "neutron star", "black hole", "red giant", "supernova", "planetary nebula", "nebula", "red dwarf", "brown dwarf", "dwarf", "white giant",
        "dwarf star", "red supergiant", "white star"],
-      ["White dwarf", "white dwarfs", "white dwarff", "whit dwarf", "white dwarf star", "a white dwarf", "white-dwarf", "white dwrf"],
+      ["White dwarf", "white dwarfs", "white dwarff", "whit dwarf", "white dwarf star", "a white dwarf", "white-dwarf", "white dwrf", "white drawf", "white dwarve"],
       ["black dwarf", "neutron star", "black hole", "red giant", "supernova", "planetary nebula", "nebula", "red dwarf", "brown dwarf", "dwarf", "white star"],
       "The core left behind by a star like the Sun is a white dwarf: small, very dense and hot. Neutron stars and black holes come only from stars much more massive than the Sun.",
       ["white dwarf", "red giant"],
@@ -537,7 +552,7 @@ mcq("S65-08", "P8.9", 2, "What happens in the core of a main sequence star?",
 
 mcq("S65-09", "P8.9", 2, "A star like the Sun runs out of hydrogen in its core. What happens next?",
     [o("The core contracts, and the outer layers expand and cool.", True),
-     o("The core expands, and the outer layers expand and cool.", why="The core contracts (gets smaller and hotter). Thinking the core expands is the most common exam mistake here."),
+     o("The core expands, and the outer layers expand and cool.", why="The core contracts (gets smaller and hotter). Thinking the core expands is a common exam mistake."),
      o("The core contracts, and the outer layers shrink and heat up.", why="The outer layers swell out and cool, so the star becomes a large red giant."),
      o("The core expands, and the outer layers shrink and heat up.", why="It is the other way round for both: the core contracts, and the outer layers swell out and cool.")],
     "When the hydrogen in the core runs out, the core contracts and heats up, while the outer layers expand and cool. The star becomes a red giant.",
@@ -637,8 +652,8 @@ mcq("S65-28", "P8.9", 2, "A student lists the stages in the life of the Sun: neb
 # P8.10 evolution of stars with a mass larger than the Sun
 # =====================================================================
 
-_BIG = [{"m": "a star much more massive than the Sun, such as Rigel"}, {"m": "a star much more massive than the Sun, such as Spica"},
-        {"m": "a star much more massive than the Sun, such as Deneb"}]
+_BIG = [{"m": "a star about 15 times the mass of the Sun"}, {"m": "a star about 20 times the mass of the Sun"},
+        {"m": "a star about 25 times the mass of the Sun"}]
 mcq("S65-16", "P8.10", 1, "Which shows the stages in the life of {m}, from the main sequence onwards, in order?",
     [o("main sequence star → red supergiant → supernova → neutron star or black hole", True),
      o("main sequence star → supernova → red supergiant → neutron star or black hole", why="The star swells into a red supergiant first. The supernova is the explosion when its core finally collapses."),
@@ -683,11 +698,12 @@ typed("S65-19", "P8.10", 2, "Some stars end as white dwarfs. Others end in a sup
       "One word",
       ["mass", "its mass", "the mass of the star", "mass of the star", "how much mass it has", "mass compared with the sun", "mass compared to the sun",
        "how massive it is", "its mass compared with the sun", "the star's mass", "its starting mass", "initial mass", "mass of star",
-       "how much matter it has", "amount of matter", "the amount of matter in it"],
+       "how much matter it has", "amount of matter", "the amount of matter in it",
+       "mass not size", "its mass not its size", "mass not its size", "the mass not the size", "mass not weight", "its mass not size"],
       ["size", "weight", "volume", "diameter", "radius", "colour", "temperature", "surface temperature", "brightness", "age", "density", "how big it is",
        "gravity", "its size", "luminosity", "distance", "its weight", "fuel", "hydrogen", "energy"],
       ["Mass", "its mass", "mass of the star", "the star's mass", "how much mass it has", "mass compared with the Sun", "how massive it is",
-       "mas", "the mass compared to the Sun", "its mass relative to the sun", "mass, compared with the Sun"],
+       "mas", "the mass compared to the Sun", "its mass relative to the sun", "mass, compared with the Sun", "mass not size", "mass, not size", "its mass, not its size"],
       ["size", "weight", "volume", "colour", "temperature", "brightness", "age", "how big it is", "its size", "luminosity", "density", "not mass",
        "its weight", "hydrogen", "fuel"],
       "Mass decides how a star ends. A star with about the Sun's mass ends as a white dwarf; a star with a much larger mass than the Sun ends in a supernova. Giving 'size' instead of mass is the most common exam mistake.",
@@ -757,10 +773,10 @@ mcq("S65-23", "P8.10", 3, "These events happen near the end of the life of a sta
     "P: the star explodes as a supernova. Q: hydrogen in the core runs out. R: the core collapses. S: heavier elements are made by fusion in a red supergiant. "
     "Which is the right order?",
     [o("Q, S, R, P", True),
-     o("S, Q, R, P", why="The star becomes a red supergiant only after the hydrogen in its core runs out, so Q comes before S."),
-     o("Q, S, P, R", why="The core collapses first, and that collapse sets off the supernova explosion, so R comes before P."),
-     o("Q, R, S, P", why="The red supergiant stage, where heavier elements are made, comes before the core finally collapses.")],
-    "Hydrogen in the core runs out (Q), the star swells into a red supergiant where heavier elements are made (S), the core collapses (R), and the star explodes as a supernova (P). Swapping the red supergiant and the hydrogen running out is a common exam mistake.",
+     o("S, Q, P, R", why="The star becomes a red supergiant only after the hydrogen in its core runs out, so Q comes before S. The core collapse (R) sets off the supernova (P), so R comes before P."),
+     o("Q, R, P, S", why="The red supergiant stage, where heavier elements are made, comes before the core collapses. The supernova is the last of these events."),
+     o("R, Q, S, P", why="The core collapses near the very end, just before the supernova. First the hydrogen runs out (Q) and the star becomes a red supergiant (S).")],
+    "Hydrogen in the core runs out (Q), the star swells into a red supergiant where heavier elements are made (S), the core collapses (R), and the star explodes as a supernova (P). Muddling the order of these events is a common exam mistake.",
     ["red supergiant", "supernova"], not_with=["S65-17", "S65-21", "S65-26", "S65-27"])
 
 mcq("S65-24", "P8.10", 2, "After a supernova, what is left by the most massive stars of all?",
@@ -849,6 +865,6 @@ spot("S65-64", "P8.10", 3, "A student explains which stars end in a supernova.",
      [o("A star much greater in mass than the Sun will end in a supernova.", True),
       o("A star much hotter than the Sun will end in a supernova.", why="Temperature doesn't decide how a star ends. Its mass does."),
       o("A star much brighter than the Sun will end in a supernova.", why="Brightness doesn't decide how a star ends. Its mass does."),
-      o("A star much older than the Sun will end in a supernova.", why="Age doesn't decide how a star ends. Its mass does.")],
+      o("A star much smaller in mass than the Sun will end in a supernova.", why="Stars with small masses end gently as white dwarfs. Only stars much greater in mass than the Sun explode.")],
      "Mass, not size, decides how a star ends: a star much more massive than the Sun ends in a supernova. Giving size instead of mass is a common exam mistake; the Sun itself will be far larger as a red giant, but it won't explode.",
      ["mass", "supernova"], practice=True)

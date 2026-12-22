@@ -406,8 +406,7 @@
    "answer_hint": "One word",
    "accept": [
     "stars",
-    "star",
-    "suns"
+    "star"
    ],
    "reject": [
     "planets",
@@ -420,7 +419,9 @@
     "nebulae",
     "atoms",
     "particles",
-    "systems"
+    "systems",
+    "sun",
+    "the sun"
    ],
    "tests": {
     "right": [
@@ -438,7 +439,9 @@
      "moons",
      "solar systems",
      "universes",
-     "asteroids"
+     "asteroids",
+     "Sun",
+     "the Sun"
     ]
    },
    "feedback": "A galaxy is a large collection of billions of stars. The Sun is one of the billions of stars in the Milky Way.",
@@ -457,7 +460,9 @@
     "nebulae": "A nebula is a cloud of gas and dust. The Sun is a star: a galaxy is a collection of billions of stars.",
     "atoms": "Everything is made of atoms. The Sun is a star: a galaxy is a collection of billions of stars.",
     "particles": "The Sun is a star: a galaxy is a collection of billions of stars.",
-    "systems": "The Sun is a star: a galaxy is a collection of billions of stars."
+    "systems": "The Sun is a star: a galaxy is a collection of billions of stars.",
+    "sun": "The Sun is one example. The word for all of them is stars.",
+    "the sun": "The Sun is one example. The word for all of them is stars."
    },
    "not_with": [
     "S60-01",
@@ -498,7 +503,9 @@
    "accept": [
     "galaxies",
     "galaxy",
-    "galaxys"
+    "galaxys",
+    "galaxies like the milky way",
+    "galaxies of stars"
    ],
    "reject": [
     "stars",
@@ -518,7 +525,10 @@
      "galaxys",
      "galaxy",
      "galaxeis",
-     "galixies"
+     "galixies",
+     "galaxies like the milky way",
+     "galaxies, such as ours",
+     "galaxies of stars"
     ],
     "wrong": [
      "stars",
@@ -546,6 +556,22 @@
    },
    "not_with": [
     "S60-19"
+   ],
+   "accept_if": [
+    [
+     "galaxies"
+    ],
+    [
+     "galaxy"
+    ]
+   ],
+   "reject_words": [
+    "not",
+    "solar",
+    "planets",
+    "universes",
+    "nebulae",
+    "constellations"
    ],
    "use": [
     "check",
@@ -826,19 +852,19 @@
      "why": ""
     },
     {
-     "t": "The Sun",
+     "t": "{d1}",
      "ok": false,
-     "why": "The Sun is a star: one of the billions of stars in the Milky Way galaxy."
+     "why": "{w1}"
     },
     {
-     "t": "The solar system",
+     "t": "{d2}",
      "ok": false,
-     "why": "The solar system is the Sun and the objects that orbit it. It is inside a galaxy, the Milky Way."
+     "why": "{w2}"
     },
     {
-     "t": "The Moon",
+     "t": "{d3}",
      "ok": false,
-     "why": "The Moon orbits the Earth. It is part of our solar system, inside the Milky Way galaxy."
+     "why": "{w3}"
     }
    ],
    "feedback": "A galaxy is a large collection of billions of stars. The Milky Way, Andromeda and Triangulum are galaxies.",
@@ -852,13 +878,31 @@
    ],
    "variants": [
     {
-     "g": "Andromeda"
+     "g": "Andromeda",
+     "d1": "Betelgeuse",
+     "d2": "Jupiter",
+     "d3": "Ganymede",
+     "w1": "Betelgeuse is a star: one of the billions of stars in the Milky Way galaxy.",
+     "w2": "Jupiter is a planet in our solar system, inside the Milky Way galaxy.",
+     "w3": "Ganymede is a moon of Jupiter, in our solar system, inside the Milky Way galaxy."
     },
     {
-     "g": "The Milky Way"
+     "g": "The Milky Way",
+     "d1": "The Sun",
+     "d2": "The solar system",
+     "d3": "The Moon",
+     "w1": "The Sun is a star: one of the billions of stars in the Milky Way galaxy.",
+     "w2": "The solar system is the Sun and the objects that orbit it. It is inside a galaxy, the Milky Way.",
+     "w3": "The Moon orbits the Earth. It is part of our solar system, inside the Milky Way galaxy."
     },
     {
-     "g": "Triangulum"
+     "g": "Triangulum",
+     "d1": "Betelgeuse",
+     "d2": "Jupiter",
+     "d3": "Ganymede",
+     "w1": "Betelgeuse is a star: one of the billions of stars in the Milky Way galaxy.",
+     "w2": "Jupiter is a planet in our solar system, inside the Milky Way galaxy.",
+     "w3": "Ganymede is a moon of Jupiter, in our solar system, inside the Milky Way galaxy."
     }
    ],
    "use": [
@@ -892,14 +936,14 @@
      "why": ""
     },
     {
-     "t": "The Milky Way is one of billions of stars in the universe.",
+     "t": "Andromeda is one of billions of galaxies in the Milky Way.",
      "ok": false,
-     "why": "The Milky Way isn't a star: it is a galaxy containing billions of stars."
+     "why": "Andromeda is a separate galaxy, outside the Milky Way. The Milky Way contains billions of stars, not galaxies."
     },
     {
-     "t": "Our solar system contains billions of stars.",
+     "t": "Our solar system contains all the stars we see at night.",
      "ok": false,
-     "why": "Our solar system has one star, the Sun. Billions of stars make up a galaxy."
+     "why": "The only star in our solar system is the Sun. The stars we see at night are other stars in the Milky Way."
     },
     {
      "t": "The universe is one of billions of galaxies.",
@@ -937,32 +981,32 @@
      "why": ""
     },
     {
-     "t": "The Earth",
-     "ok": true,
-     "why": ""
-    },
-    {
      "t": "{st}, a star in the night sky",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The Andromeda galaxy",
-     "ok": false,
-     "why": "Andromeda is a separate galaxy, outside the Milky Way."
+     "t": "Billions of other stars",
+     "ok": true,
+     "why": ""
     },
     {
-     "t": "Most of the galaxies in the universe",
+     "t": "A star in the Andromeda galaxy",
      "ok": false,
-     "why": "The Milky Way is one galaxy. The other galaxies in the universe are outside it."
+     "why": "Andromeda is a separate galaxy, outside the Milky Way, so its stars are outside it too."
     },
     {
-     "t": "The whole universe",
+     "t": "Every star in the universe",
      "ok": false,
-     "why": "The universe contains the Milky Way and billions of other galaxies, so it can't be inside the Milky Way."
+     "why": "The Milky Way is one galaxy of billions of stars. The universe holds billions of other galaxies, each with billions of stars of its own."
+    },
+    {
+     "t": "Triangulum, a nearby galaxy",
+     "ok": false,
+     "why": "Triangulum is a separate galaxy, outside the Milky Way."
     }
    ],
-   "feedback": "The Earth, the Sun and the stars we see at night are all in the Milky Way. Other galaxies, such as Andromeda, are outside it.",
+   "feedback": "The Sun, the stars we see at night and billions of other stars are in the Milky Way. Other galaxies, such as Andromeda and Triangulum, and their stars are outside it.",
    "key_terms": [
     "Milky Way",
     "galaxy"
@@ -970,7 +1014,9 @@
    "not_with": [
     "S60-03",
     "S60-08",
-    "S60-30"
+    "S60-30",
+    "S60-13",
+    "S60-23"
    ],
    "variants": [
     {
@@ -1038,9 +1084,9 @@
       "sup": "It is the whole of the universe"
      },
      {
-      "t": "The Milky Way is so big that no other galaxy could fit outside it.",
+      "t": "Everything we can see in the night sky is part of the Milky Way.",
       "ok": false,
-      "why": "Billions of other galaxies are outside the Milky Way, all in the universe.",
+      "why": "On a dark night the Andromeda galaxy can be seen as a faint smudge, and telescopes show billions more galaxies outside the Milky Way.",
       "sup": "It is the whole of the universe"
      }
     ]
@@ -1392,7 +1438,22 @@
     "Bode's galaxy",
     "M81",
     "M82",
-    "Tadpole galaxy"
+    "Tadpole galaxy",
+    "Pinwheel",
+    "Messier 81",
+    "Messier 82",
+    "Messier 33",
+    "Canis Major Dwarf",
+    "Canis Major Dwarf galaxy",
+    "Sagittarius Dwarf",
+    "Sagittarius Dwarf galaxy",
+    "Sagittarius Dwarf Elliptical galaxy",
+    "Cartwheel",
+    "Black Eye",
+    "Cigar",
+    "Sculptor",
+    "Tadpole",
+    "Bode's"
    ],
    "reject": [
     "milky way",
@@ -1412,7 +1473,11 @@
     "nebula",
     "black hole",
     "local group",
-    "galaxy"
+    "galaxy",
+    "sagittarius",
+    "canis major",
+    "messier 42",
+    "m42"
    ],
    "tests": {
     "right": [
@@ -1426,7 +1491,13 @@
      "the Whirlpool Galaxy",
      "sombrero galaxy",
      "Andromeda galaxy (M31)",
-     "the Andromeda galaxy, our neighbour"
+     "the Andromeda galaxy, our neighbour",
+     "Pinwheel",
+     "Pinwheel galaxy",
+     "Messier 81",
+     "Canis Major Dwarf",
+     "Sagittarius Dwarf",
+     "Sagittarius Dwarf galaxy"
     ],
     "wrong": [
      "Milky Way",
@@ -1436,7 +1507,10 @@
      "Sirius",
      "solar system",
      "the Sun",
-     "galaxy"
+     "galaxy",
+     "Messier 42",
+     "Sagittarius",
+     "Canis Major"
     ]
    },
    "feedback": "The universe contains billions of galaxies. Andromeda is the nearest large galaxy to the Milky Way. Triangulum and the Magellanic Clouds are other nearby galaxies.",
@@ -1462,7 +1536,11 @@
     "nebula": "A nebula is a cloud of gas and dust. Name a galaxy, such as Andromeda.",
     "black hole": "A black hole is not a galaxy. Name one, such as Andromeda.",
     "local group": "The Local Group is a group of galaxies. Name one of them, such as Andromeda.",
-    "galaxy": "Give the name of a galaxy, such as Andromeda."
+    "galaxy": "Give the name of a galaxy, such as Andromeda.",
+    "messier 42": "Messier 42 is the Orion Nebula, a cloud of gas and dust in the Milky Way. Name a galaxy, such as Andromeda (Messier 31).",
+    "sagittarius": "Sagittarius is a pattern of stars in our own sky. The galaxy is the Sagittarius Dwarf galaxy: give its full name, or name another galaxy, such as Andromeda.",
+    "m42": "M42 is the Orion Nebula, a cloud of gas and dust in the Milky Way. Name a galaxy, such as Andromeda (M31).",
+    "canis major": "Canis Major is a pattern of stars in our own sky. The galaxy is the Canis Major Dwarf galaxy: give its full name, or name another galaxy, such as Andromeda."
    },
    "not_with": [
     "S60-09",
@@ -1491,6 +1569,23 @@
     ],
     [
      "m33"
+    ],
+    [
+     "pinwheel"
+    ],
+    [
+     "m81"
+    ],
+    [
+     "m82"
+    ],
+    [
+     "canis",
+     "dwarf"
+    ],
+    [
+     "sagittarius",
+     "dwarf"
     ]
    ],
    "reject_words": [
@@ -1532,9 +1627,9 @@
       "why": "A galaxy has billions of stars. Our solar system has one star, and it is inside the Milky Way galaxy."
      },
      {
-      "t": "Our solar system contains the Andromeda galaxy.",
+      "t": "Our solar system is in the Triangulum galaxy.",
       "ok": false,
-      "why": "A galaxy is far bigger than a solar system. Andromeda is a separate galaxy: our solar system is in the Milky Way."
+      "why": "Triangulum is another galaxy, like Andromeda. Our solar system is in the Milky Way."
      },
      {
       "t": "Our solar system is in the universe, outside any galaxy.",
@@ -1583,19 +1678,19 @@
       "why": ""
      },
      {
+      "t": "A galaxy is a large collection of billions of planets.",
+      "ok": false,
+      "why": "Planets orbit stars. A galaxy is a large collection of billions of stars, many of them with planets."
+     },
+     {
+      "t": "A galaxy is a large collection of billions of galaxies.",
+      "ok": false,
+      "why": "That describes the universe. A galaxy, such as the Milky Way, is a large collection of billions of stars."
+     },
+     {
       "t": "A galaxy is one star with a few planets orbiting it.",
       "ok": false,
       "why": "That is a solar system, like ours. A galaxy contains billions of stars."
-     },
-     {
-      "t": "A galaxy is a cloud of gas and dust between the stars.",
-      "ok": false,
-      "why": "That describes a nebula. A galaxy is a large collection of billions of stars."
-     },
-     {
-      "t": "A galaxy is one planet with billions of moons orbiting it.",
-      "ok": false,
-      "why": "A galaxy is made of stars: billions of them."
      }
     ]
    },
@@ -1667,7 +1762,7 @@
    "spec": "P8.2",
    "type": "twotier",
    "level": 2,
-   "stem": "Two students compare a galaxy with a solar system.",
+   "stem": "Compare a galaxy with a solar system.",
    "tier1": {
     "q": "Which is bigger?",
     "options": [
@@ -1698,9 +1793,9 @@
       "sup": "A galaxy"
      },
      {
-      "t": "A solar system contains billions of galaxies.",
+      "t": "A solar system includes all the stars you can see at night.",
       "ok": false,
-      "why": "It is the universe that contains billions of galaxies. A solar system is one star and its planets.",
+      "why": "The stars you see at night are in the Milky Way galaxy. A solar system has just one star.",
       "sup": "A solar system"
      },
      {
@@ -1710,9 +1805,9 @@
       "sup": "A solar system"
      },
      {
-      "t": "Each one contains a single star.",
+      "t": "Both are a star with planets around it.",
       "ok": false,
-      "why": "Only a solar system has a single star. A galaxy has billions.",
+      "why": "That describes a solar system only. A galaxy has billions of stars.",
       "sup": "They are about the same size"
      }
     ]
@@ -1726,7 +1821,9 @@
     "S60-04",
     "S60-07",
     "S60-14",
-    "S60-06"
+    "S60-06",
+    "S60-02",
+    "S60-01"
    ],
    "use": [
     "check",
@@ -1947,24 +2044,24 @@
    "stem": "A telescope photographs a tiny patch of sky, much smaller than the full Moon looks. The photo shows thousands of galaxies. Which conclusion fits best?",
    "options": [
     {
-     "t": "The whole sky holds billions of galaxies.",
+     "t": "Billions of galaxies lie across the sky.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "All the galaxies are in that one patch of sky.",
+     "t": "Thousands of galaxies lie inside the Milky Way.",
+     "ok": false,
+     "why": "The Milky Way is one galaxy, a collection of stars. The galaxies in the photo are separate from it, far beyond its stars."
+    },
+    {
+     "t": "Most galaxies lie in that one patch of sky.",
      "ok": false,
      "why": "Photos of other patches show thousands of galaxies too. Galaxies are found in every direction."
     },
     {
-     "t": "Those galaxies are all inside the Milky Way.",
+     "t": "Thousands of stars lie in that one patch of sky.",
      "ok": false,
-     "why": "The Milky Way is one galaxy. Other galaxies are separate from it, far beyond its stars."
-    },
-    {
-     "t": "Each of those galaxies is a single star.",
-     "ok": false,
-     "why": "Each galaxy is a large collection of billions of stars. It looks small only because it is so far away."
+     "why": "Each speck in the photo is a galaxy of billions of stars, not a single star. It looks small only because it is so far away."
     }
    ],
    "feedback": "If one tiny patch of sky holds thousands of galaxies, the whole sky holds billions. The universe is a large collection of billions of galaxies.",
@@ -1984,30 +2081,30 @@
    "spec": "P8.2",
    "type": "mcq",
    "level": 3,
-   "stem": "Ali says the universe contains billions of stars. Beth says the universe contains billions of galaxies. Who is right?",
+   "stem": "Ali says the universe contains billions of galaxies. Beth says the Milky Way contains billions of galaxies. Who is right?",
    "options": [
     {
-     "t": "Both of them",
+     "t": "Only Ali",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Only Ali",
+     "t": "Both of them",
      "ok": false,
-     "why": "Beth is right too: the universe is a large collection of billions of galaxies."
+     "why": "Beth is wrong: the Milky Way is a galaxy, a collection of billions of stars. It is the universe that contains billions of galaxies."
     },
     {
      "t": "Only Beth",
      "ok": false,
-     "why": "Ali is right too: each of those billions of galaxies contains billions of stars, so the universe contains far more than billions of stars."
+     "why": "It is the other way round: the universe contains billions of galaxies, and the Milky Way is one of them."
     },
     {
      "t": "Neither of them",
      "ok": false,
-     "why": "Both are right. The universe contains billions of galaxies, each with billions of stars."
+     "why": "Ali is right: the universe is a large collection of billions of galaxies. Only Beth is wrong."
     }
    ],
-   "feedback": "The universe is a large collection of billions of galaxies, and each galaxy is a large collection of billions of stars. So the universe contains billions of galaxies and many billions of stars.",
+   "feedback": "The universe is a large collection of billions of galaxies. The Milky Way is one of those galaxies: it contains billions of stars, not galaxies.",
    "key_terms": [
     "universe",
     "galaxy",
@@ -2146,19 +2243,19 @@
       "why": ""
      },
      {
-      "t": "Our solar system contains billions of galaxies.",
-      "ok": false,
-      "why": "It is the universe that contains billions of galaxies. Our solar system has one star."
-     },
-     {
-      "t": "Our solar system contains a few hundred stars.",
+      "t": "Our solar system contains a few nearby stars.",
       "ok": false,
       "why": "Our solar system has just one star, the Sun. The other stars are elsewhere in the Milky Way."
      },
      {
-      "t": "Our solar system contains no stars at all.",
+      "t": "Our solar system contains the Milky Way galaxy.",
       "ok": false,
-      "why": "The Sun is a star, at the centre of our solar system."
+      "why": "It is the other way round: the Milky Way galaxy contains our solar system, which has one star, the Sun."
+     },
+     {
+      "t": "Our solar system contains every star in the night sky.",
+      "ok": false,
+      "why": "The stars in the night sky are other stars in the Milky Way. Our solar system has one star, the Sun."
      }
     ]
    },
@@ -2200,14 +2297,14 @@
       "why": "The universe has billions of galaxies like the Milky Way, so it has billions of times as many stars."
      },
      {
-      "t": "So the universe contains only one star in each galaxy.",
+      "t": "So the universe contains about twice as many stars as the Milky Way.",
       "ok": false,
-      "why": "Line 2 says each galaxy has billions of stars."
+      "why": "The universe has billions of galaxies, not two. Each has billions of stars, so the universe has billions of times as many stars as the Milky Way."
      },
      {
-      "t": "So the universe contains no stars outside the Milky Way.",
+      "t": "So the universe contains about a billion more stars than the Milky Way.",
       "ok": false,
-      "why": "Every one of the billions of galaxies contains billions of stars."
+      "why": "Each of the billions of galaxies has billions of stars, so the universe has billions of times as many stars as the Milky Way, not just a billion more."
      }
     ]
    },
@@ -2305,7 +2402,7 @@
     "mass"
    ],
    "not_with": [
-    "S61-02"
+    "S61-63"
    ],
    "use": [
     "check",
@@ -2318,9 +2415,9 @@
    "star": "S61",
    "spec": "P8.3",
    "type": "typed",
-   "level": 2,
-   "stem": "Planets A and B are exactly the same size. The gravitational field strength at the surface of A is greater than at the surface of B. What must planet A have more of?",
-   "answer_hint": "One word",
+   "level": 3,
+   "stem": "{X1} has a larger radius than {Y}: {rX} km compared with {rY} km. Yet g at the surface of {X} is greater: {gX} N/kg compared with {gY} N/kg. What must {X} have more of than {Y}?",
+   "answer_hint": "One or two words",
    "accept": [
     "mass",
     "more mass",
@@ -2329,7 +2426,6 @@
     "bigger mass",
     "higher mass",
     "its mass",
-    "mass of the planet",
     "density",
     "greater density",
     "higher density",
@@ -2364,7 +2460,12 @@
     "water",
     "weight of the planet",
     "pull",
-    "heavier"
+    "heavier",
+    "larger radius",
+    "bigger radius",
+    "bigger",
+    "larger",
+    "it is bigger"
    ],
    "tests": {
     "right": [
@@ -2377,14 +2478,14 @@
      "it is denser",
      "more dense",
      "greater density",
-     "the mass of planet A",
      "masss",
      "mas",
      "mass (it is denser)",
      "more matter",
-     "higher mass than B",
      "it is more massive",
-     "more massive"
+     "more massive",
+     "a bigger mass",
+     "more mass despite its larger radius"
     ],
     "wrong": [
      "size",
@@ -2399,39 +2500,51 @@
      "gravitational field strength",
      "mass number",
      "atomic mass",
-     "weight of the planet"
+     "weight of the planet",
+     "a larger radius",
+     "bigger"
     ]
    },
-   "feedback": "Two planets of the same size: the one with more mass (so it is also denser) has the stronger gravitational field at its surface.",
+   "feedback": "On its own, a larger radius makes g smaller, because the surface is further from the centre. g at the surface of {X} is greater, so {X} must have more mass ({X} is also denser).",
    "key_terms": [
     "gravitational field strength",
-    "mass"
+    "mass",
+    "radius"
    ],
    "reject_why": {
-    "size": "The question says they are the same size. The difference must come from mass.",
+    "size": "A larger size on its own would make g smaller, because the surface is further from the centre. g is greater, so the body must have more mass.",
+    "volume": "A larger size on its own would make g smaller, because the surface is further from the centre. g is greater, so the body must have more mass.",
+    "radius": "A larger size on its own would make g smaller, because the surface is further from the centre. g is greater, so the body must have more mass.",
+    "diameter": "A larger size on its own would make g smaller, because the surface is further from the centre. g is greater, so the body must have more mass.",
+    "surface area": "A larger size on its own would make g smaller, because the surface is further from the centre. g is greater, so the body must have more mass.",
+    "area": "A larger size on its own would make g smaller, because the surface is further from the centre. g is greater, so the body must have more mass.",
+    "larger radius": "A larger size on its own would make g smaller, because the surface is further from the centre. g is greater, so the body must have more mass.",
+    "bigger radius": "A larger size on its own would make g smaller, because the surface is further from the centre. g is greater, so the body must have more mass.",
+    "bigger": "A larger size on its own would make g smaller, because the surface is further from the centre. g is greater, so the body must have more mass.",
+    "larger": "A larger size on its own would make g smaller, because the surface is further from the centre. g is greater, so the body must have more mass.",
+    "it is bigger": "A larger size on its own would make g smaller, because the surface is further from the centre. g is greater, so the body must have more mass.",
     "weight": "A planet's weight isn't what sets g. It is the planet's mass.",
     "weight of the planet": "A planet's weight isn't what sets g. It is the planet's mass.",
     "gravity": "Stronger gravity is what the question describes. What causes it? More mass.",
-    "volume": "Same size means the same volume. The difference must come from mass.",
-    "radius": "Same size means the same radius. The difference must come from mass.",
-    "diameter": "Same size means the same diameter. The difference must come from mass.",
     "atmosphere": "An atmosphere doesn't cause gravity. The difference comes from mass.",
     "air": "Air doesn't cause gravity. The difference comes from mass.",
-    "distance from the sun": "Distance from the Sun doesn't set g at a planet's surface. The planet's own mass does.",
-    "surface area": "Same size means the same surface area. The difference must come from mass.",
-    "area": "Same size means the same surface area. The difference must come from mass.",
+    "distance from the sun": "Distance from the Sun doesn't set g at a planet's surface. The body's own mass does.",
     "gravitational field strength": "That is what the question says is greater. What causes it? More mass.",
     "gravitational pull": "That is the effect. What causes it? More mass.",
     "force": "The stronger pull is the effect. What causes it? More mass.",
     "moons": "Moons don't change g at a planet's surface. Its own mass does.",
-    "speed": "How fast a planet moves doesn't set g at its surface. Its mass does.",
-    "heat": "Temperature doesn't set g. The planet's mass does.",
-    "energy": "g at the surface is set by the planet's mass.",
-    "gas": "g at the surface is set by the planet's mass.",
-    "water": "g at the surface is set by the planet's mass.",
+    "speed": "How fast a body moves doesn't set g at its surface. Its mass does.",
+    "heat": "Temperature doesn't set g. The body's mass does.",
+    "energy": "g at the surface is set by the body's mass and radius. Here it must have more mass.",
+    "gas": "g at the surface is set by the body's mass and radius. Here it must have more mass.",
+    "water": "g at the surface is set by the body's mass and radius. Here it must have more mass.",
     "pull": "That is the effect. What causes it? More mass.",
-    "heavier": "'Heavier' suggests weight. Say what the planet has more of: mass."
+    "heavier": "'Heavier' suggests weight. Say what the body has more of: mass."
    },
+   "not_with": [
+    "S61-23",
+    "S61-22"
+   ],
    "accept_if": [
     [
      "mass"
@@ -2459,8 +2572,63 @@
     "not",
     "number",
     "atomic",
-    "weight",
-    "size"
+    "weight"
+   ],
+   "variants": [
+    {
+     "X": "Io",
+     "Y": "the Moon",
+     "X1": "Io",
+     "rX": "1820",
+     "rY": "1740",
+     "gX": "1.8",
+     "gY": "1.6"
+    },
+    {
+     "X": "the Earth",
+     "Y": "Venus",
+     "X1": "The Earth",
+     "rX": "6370",
+     "rY": "6050",
+     "gX": "10",
+     "gY": "8.9"
+    },
+    {
+     "X": "Venus",
+     "Y": "Mars",
+     "X1": "Venus",
+     "rX": "6050",
+     "rY": "3390",
+     "gX": "8.9",
+     "gY": "3.7"
+    },
+    {
+     "X": "Mars",
+     "Y": "the Moon",
+     "X1": "Mars",
+     "rX": "3390",
+     "rY": "1740",
+     "gX": "3.7",
+     "gY": "1.6"
+    },
+    {
+     "X": "Mercury",
+     "Y": "Io",
+     "X1": "Mercury",
+     "rX": "2440",
+     "rY": "1820",
+     "gX": "3.7",
+     "gY": "1.8"
+    },
+    {
+     "X": "the Earth",
+     "Y": "Mercury",
+     "X1": "The Earth",
+     "rX": "6370",
+     "rY": "2440",
+     "gX": "10",
+     "gY": "3.7"
+    }
    ],
    "use": [
     "check",
@@ -2474,85 +2642,78 @@
    "spec": "P8.3",
    "type": "numeric",
    "level": 1,
-   "stem": "{q}",
+   "stem": "g at the Earth's surface is 10 N/kg. g at the surface of {b1} is {g} N/kg. An object's weight on {b} is what percentage of its weight on the Earth?",
    "unit": {
-    "show": "N"
+    "show": "%"
    },
    "variants": [
     {
-     "q": "A 80 kg astronaut is on the Moon, where g = 1.6 N/kg. Calculate the astronaut's weight there.",
-     "m": 80,
-     "G": 80,
-     "We": 0,
-     "g": 1.6,
-     "answer": 128
+     "b1": "the Moon",
+     "b": "the Moon",
+     "g": "1.6",
+     "gv": 1.6,
+     "answer": 16
     },
     {
-     "q": "A 900 kg rover is on Mars, where g = 3.7 N/kg. Calculate the rover's weight there.",
-     "m": 900,
-     "G": 900,
-     "We": 0,
-     "g": 3.7,
-     "answer": 3330
+     "b1": "Mars",
+     "b": "Mars",
+     "g": "3.7",
+     "gv": 3.7,
+     "answer": 37
     },
     {
-     "q": "A 600 kg lander is on the Moon, where g = 1.6 N/kg. Calculate the lander's weight there.",
-     "m": 600,
-     "G": 600,
-     "We": 0,
-     "g": 1.6,
-     "answer": 960
+     "b1": "Venus",
+     "b": "Venus",
+     "g": "8.9",
+     "gv": 8.9,
+     "answer": 89
     },
     {
-     "q": "A 350 kg probe is on Mars, where g = 3.7 N/kg. Calculate the probe's weight there.",
-     "m": 350,
-     "G": 350,
-     "We": 0,
-     "g": 3.7,
-     "answer": 1295
+     "b1": "Titan (a moon of Saturn)",
+     "b": "Titan",
+     "g": "1.4",
+     "gv": 1.4,
+     "answer": 14
     },
     {
-     "q": "A 45 kg robot is on Titan (a moon of Saturn), where g = 1.4 N/kg. Calculate the robot's weight there.",
-     "m": 45,
-     "G": 45,
-     "We": 0,
-     "g": 1.4,
-     "answer": 63
+     "b1": "Io (a moon of Jupiter)",
+     "b": "Io",
+     "g": "1.8",
+     "gv": 1.8,
+     "answer": 18
     },
     {
-     "q": "A 250 kg probe is on Venus, where g = 8.9 N/kg. Calculate the probe's weight there.",
-     "m": 250,
-     "G": 250,
-     "We": 0,
-     "g": 8.9,
-     "answer": 2225
+     "b1": "Pluto",
+     "b": "Pluto",
+     "g": "0.62",
+     "gv": 0.62,
+     "answer": 6.2
     }
    ],
-   "feedback": "Weight = mass × gravitational field strength (W = m × g), with mass in kg. Use the value of g for the place the object is: the mass is the same everywhere.",
+   "feedback": "The object's mass is the same in both places, so its weight changes in the same proportion as g. {g} ÷ 10 × 100 = {answer}%.",
    "key_terms": [
     "weight",
-    "mass",
     "gravitational field strength"
    ],
    "tests": {
     "wrong_from": [
-     "m/g",
-     "g/m",
-     "m*10",
-     "G*g",
-     "G/g",
-     "We*g",
-     "We/g",
-     "m*(10-g)",
-     "m*g*10"
+     "10/gv*100",
+     "(10-gv)*10",
+     "gv",
+     "10/gv",
+     "gv/10"
     ]
    },
+   "not_with": [
+    "S61-04",
+    "S61-14"
+   ],
+   "band": "weight as a percentage of Earth weight",
    "use": [
     "check",
     "fix"
    ],
-   "source": "original",
-   "band": "mass in kg"
+   "source": "original"
   },
   {
    "id": "S61-03b",
@@ -2560,85 +2721,91 @@
    "spec": "P8.3",
    "type": "numeric",
    "level": 2,
-   "stem": "{q}",
+   "stem": "g at the surface of {A} is {gA} N/kg. g at the surface of {B} is {gB} N/kg. The same probe is weighed on {A} and on {B}. Its weight on {A} is how many times its weight on {B}?",
    "unit": {
-    "show": "N"
+    "show": "times"
    },
    "variants": [
     {
-     "q": "A rock sample has a mass of 400 g. Calculate its weight on the Moon, where g = 1.6 N/kg.",
-     "m": 0.4,
-     "G": 400,
-     "We": 0,
-     "g": 1.6,
-     "answer": 0.64
+     "A": "the Earth",
+     "B": "the Moon",
+     "gA": "10",
+     "gB": "1.6",
+     "a": 10.0,
+     "bb": 1.6,
+     "answer": 6.25
     },
     {
-     "q": "A rock sample has a mass of 250 g. Calculate its weight on Mars, where g = 3.7 N/kg.",
-     "m": 0.25,
-     "G": 250,
-     "We": 0,
-     "g": 3.7,
-     "answer": 0.925
+     "A": "Io",
+     "B": "Callisto",
+     "gA": "1.8",
+     "gB": "1.2",
+     "a": 1.8,
+     "bb": 1.2,
+     "answer": 1.5
     },
     {
-     "q": "A soil sample has a mass of 750 g. Calculate its weight on Mercury, where g = 3.7 N/kg.",
-     "m": 0.75,
-     "G": 750,
-     "We": 0,
-     "g": 3.7,
-     "answer": 2.775
+     "A": "Mars",
+     "B": "the Moon",
+     "gA": "3.7",
+     "gB": "1.6",
+     "a": 3.7,
+     "bb": 1.6,
+     "answer": 2.312
     },
     {
-     "q": "An ice sample has a mass of 800 g. Calculate its weight on Europa (a moon of Jupiter), where g = 1.3 N/kg.",
-     "m": 0.8,
-     "G": 800,
-     "We": 0,
-     "g": 1.3,
-     "answer": 1.04
+     "A": "Venus",
+     "B": "Mars",
+     "gA": "8.9",
+     "gB": "3.7",
+     "a": 8.9,
+     "bb": 3.7,
+     "answer": 2.405
     },
     {
-     "q": "A camera has a mass of 600 g. Calculate its weight on Io (a moon of Jupiter), where g = 1.8 N/kg.",
-     "m": 0.6,
-     "G": 600,
-     "We": 0,
-     "g": 1.8,
-     "answer": 1.08
+     "A": "Mercury",
+     "B": "Callisto",
+     "gA": "3.7",
+     "gB": "1.2",
+     "a": 3.7,
+     "bb": 1.2,
+     "answer": 3.083
     },
     {
-     "q": "A rock sample has a mass of 150 g. Calculate its weight on Titan (a moon of Saturn), where g = 1.4 N/kg.",
-     "m": 0.15,
-     "G": 150,
-     "We": 0,
-     "g": 1.4,
-     "answer": 0.21
+     "A": "the Earth",
+     "B": "Titan",
+     "gA": "10",
+     "gB": "1.4",
+     "a": 10.0,
+     "bb": 1.4,
+     "answer": 7.143
     }
    ],
-   "feedback": "Weight = mass × gravitational field strength (W = m × g), with mass in kg. Use the value of g for the place the object is: the mass is the same everywhere.",
+   "feedback": "The probe's mass is the same in both places, so the ratio of its weights is the ratio of the g values: {gA} ÷ {gB} = {answer}.",
    "key_terms": [
     "weight",
-    "mass",
     "gravitational field strength"
    ],
    "tests": {
     "wrong_from": [
-     "m/g",
-     "g/m",
-     "m*10",
-     "G*g",
-     "G/g",
-     "We*g",
-     "We/g",
-     "m*(10-g)",
-     "m*g*10"
+     "bb/a",
+     "a-bb",
+     "a*bb",
+     "a+bb"
     ]
+   },
+   "not_with": [
+    "S61-14"
+   ],
+   "band": "ratio of weights on two worlds",
+   "tol": {
+    "rel": 0.01
    },
    "use": [
     "check",
     "fix"
    ],
-   "source": "original",
-   "band": "mass in g to convert"
+   "source": "original"
   },
   {
    "id": "S61-03c",
@@ -2646,61 +2813,61 @@
    "spec": "P8.3",
    "type": "numeric",
    "level": 3,
-   "stem": "{q}",
+   "stem": "On the Earth, where g = 10 N/kg, a robot arm can lift a mass of up to {mE} kg. The largest upward force the arm can exert is the same on {b1}, where g = {g} N/kg. What is the largest mass the arm can lift on {b}?",
    "unit": {
-    "show": "N"
+    "show": "kg"
    },
    "variants": [
     {
-     "q": "An astronaut weighs 750 N on Earth, where g = 10 N/kg. Calculate the astronaut's weight on the Moon, where g = 1.6 N/kg.",
-     "m": 75,
-     "G": 750,
-     "We": 750,
-     "g": 1.6,
-     "answer": 120
+     "b1": "the Moon",
+     "b": "the Moon",
+     "g": "1.6",
+     "gv": 1.6,
+     "mE": 40,
+     "answer": 250
     },
     {
-     "q": "A rover weighs 9000 N on Earth, where g = 10 N/kg. Calculate the rover's weight on Mars, where g = 3.7 N/kg.",
-     "m": 900,
-     "G": 9000,
-     "We": 9000,
-     "g": 3.7,
-     "answer": 3330
+     "b1": "Mars",
+     "b": "Mars",
+     "g": "3.7",
+     "gv": 3.7,
+     "mE": 37,
+     "answer": 100
     },
     {
-     "q": "A probe weighs 4500 N on Earth, where g = 10 N/kg. Calculate the probe's weight on Titan (a moon of Saturn), where g = 1.4 N/kg.",
-     "m": 450,
-     "G": 4500,
-     "We": 4500,
-     "g": 1.4,
-     "answer": 630
+     "b1": "Mercury",
+     "b": "Mercury",
+     "g": "3.7",
+     "gv": 3.7,
+     "mE": 74,
+     "answer": 200
     },
     {
-     "q": "A robot weighs 600 N on Earth, where g = 10 N/kg. Calculate the robot's weight on Mercury, where g = 3.7 N/kg.",
-     "m": 60,
-     "G": 600,
-     "We": 600,
-     "g": 3.7,
-     "answer": 222
+     "b1": "Titan (a moon of Saturn)",
+     "b": "Titan",
+     "g": "1.4",
+     "gv": 1.4,
+     "mE": 21,
+     "answer": 150
     },
     {
-     "q": "A lander weighs 12 000 N on Earth, where g = 10 N/kg. Calculate the lander's weight on the Moon, where g = 1.6 N/kg.",
-     "m": 1200,
-     "G": 12000,
-     "We": 12000,
-     "g": 1.6,
-     "answer": 1920
+     "b1": "Europa (a moon of Jupiter)",
+     "b": "Europa",
+     "g": "1.3",
+     "gv": 1.3,
+     "mE": 26,
+     "answer": 200
     },
     {
-     "q": "An instrument weighs 250 N on Earth, where g = 10 N/kg. Calculate its weight on Pluto, where g = 0.62 N/kg.",
-     "m": 25,
-     "G": 250,
-     "We": 250,
-     "g": 0.62,
-     "answer": 15.5
+     "b1": "Pluto",
+     "b": "Pluto",
+     "g": "0.62",
+     "gv": 0.62,
+     "mE": 31,
+     "answer": 500
     }
    ],
-   "feedback": "Weight = mass × gravitational field strength (W = m × g), with mass in kg. Use the value of g for the place the object is: the mass is the same everywhere.",
+   "feedback": "The largest force is the same: the weight of {mE} kg on Earth, {mE} × 10 N. On {b} each kilogram weighs only {g} N, so the arm can lift that force ÷ {g}. A smaller g means a larger mass can be lifted.",
    "key_terms": [
     "weight",
     "mass",
@@ -2708,107 +2875,95 @@
    ],
    "tests": {
     "wrong_from": [
-     "m/g",
-     "g/m",
-     "m*10",
-     "G*g",
-     "G/g",
-     "We*g",
-     "We/g",
-     "m*(10-g)",
-     "m*g*10"
+     "mE*gv/10",
+     "mE",
+     "mE/gv",
+     "mE*gv",
+     "mE*10"
     ]
    },
+   "not_with": [
+    "S61-04"
+   ],
+   "band": "largest mass that can be lifted",
    "use": [
     "check",
     "fix"
    ],
-   "source": "original",
-   "band": "mass from the weight on Earth first"
+   "source": "original"
   },
   {
    "id": "S61-04",
    "star": "S61",
    "spec": "P8.3",
    "type": "numeric",
-   "level": 2,
-   "stem": "{th} weighs {Ws} N on the surface of {body}, where g = {g} N/kg. Calculate its mass.",
+   "level": 3,
+   "stem": "An astronaut can lift a box of mass up to {mE} kg on the Earth, where g = 10 N/kg. On {b1} she can lift a box of mass up to {mX} kg. The largest upward force she can exert is the same in both places. Calculate g on {b}.",
    "unit": {
-    "show": "kg"
+    "show": "N/kg"
    },
    "variants": [
     {
-     "th": "A rock",
-     "W": 24,
-     "Ws": "24",
-     "g": 1.6,
-     "body": "the Moon",
-     "answer": 15
+     "b1": "the Moon",
+     "b": "the Moon",
+     "mE": 24,
+     "mX": 150,
+     "answer": 1.6
     },
     {
-     "th": "A rover",
-     "W": 666,
-     "Ws": "666",
-     "g": 3.7,
-     "body": "Mars",
-     "answer": 180
+     "b1": "Mars",
+     "b": "Mars",
+     "mE": 74,
+     "mX": 200,
+     "answer": 3.7
     },
     {
-     "th": "A lander",
-     "W": 1120,
-     "Ws": "1120",
-     "g": 1.6,
-     "body": "the Moon",
-     "answer": 700
+     "b1": "Titan (a moon of Saturn)",
+     "b": "Titan",
+     "mE": 35,
+     "mX": 250,
+     "answer": 1.4
     },
     {
-     "th": "A probe",
-     "W": 518,
-     "Ws": "518",
-     "g": 3.7,
-     "body": "Mercury",
-     "answer": 140
+     "b1": "Europa (a moon of Jupiter)",
+     "b": "Europa",
+     "mE": 39,
+     "mX": 300,
+     "answer": 1.3
     },
     {
-     "th": "A robot",
-     "W": 126,
-     "Ws": "126",
-     "g": 1.4,
-     "body": "Titan",
-     "answer": 90
+     "b1": "Io (a moon of Jupiter)",
+     "b": "Io",
+     "mE": 36,
+     "mX": 200,
+     "answer": 1.8
     },
     {
-     "th": "A drill",
-     "W": 54,
-     "Ws": "54",
-     "g": 1.8,
-     "body": "Io",
-     "answer": 30
-    },
-    {
-     "th": "A camera",
-     "W": 7.4,
-     "Ws": "7.4",
-     "g": 3.7,
-     "body": "Mars",
-     "answer": 2
+     "b1": "Callisto (a moon of Jupiter)",
+     "b": "Callisto",
+     "mE": 30,
+     "mX": 250,
+     "answer": 1.2
     }
    ],
-   "feedback": "Rearrange weight = mass × g to get mass = weight ÷ g. The mass would be the same on Earth.",
+   "feedback": "Her largest force is the same in both places: {mE} × 10 = {mE}0 N. On {b} that force lifts {mX} kg, so g = force ÷ mass = {mE}0 ÷ {mX} = {answer} N/kg.",
    "key_terms": [
+    "gravitational field strength",
     "weight",
-    "mass",
-    "gravitational field strength"
+    "mass"
    ],
    "tests": {
     "wrong_from": [
-     "W*g",
-     "g/W",
-     "W/10",
-     "W*10",
-     "W/g/10"
+     "10*mX/mE",
+     "mE/mX",
+     "mX/mE",
+     "mE*10",
+     "mX/10"
     ]
    },
+   "not_with": [
+    "S61-03"
+   ],
    "use": [
     "check",
     "fix"
@@ -2820,82 +2975,61 @@
    "star": "S61",
    "spec": "P8.3",
    "type": "numeric",
-   "level": 2,
-   "stem": "A {ms} kg {th} weighs {Ws} N on the surface of {body}. Calculate the gravitational field strength there.",
+   "level": 3,
+   "stem": "Above the Earth's surface, g × (distance from the Earth's centre)² has the same value at every distance. At the Earth's surface, 6400 km from its centre, g = 10 N/kg. Calculate g at {ds} km from the Earth's centre.",
    "unit": {
     "show": "N/kg"
    },
    "variants": [
     {
-     "th": "lander",
-     "m": 50,
-     "W": 185,
-     "ms": "50",
-     "Ws": "185",
-     "body": "Mars",
-     "answer": 3.7
+     "ds": "8000",
+     "d": 8000,
+     "answer": 6.4
     },
     {
-     "th": "rover",
-     "m": 200,
-     "W": 320,
-     "ms": "200",
-     "Ws": "320",
-     "body": "the Moon",
+     "ds": "12 800",
+     "d": 12800,
+     "answer": 2.5
+    },
+    {
+     "ds": "16 000",
+     "d": 16000,
      "answer": 1.6
     },
     {
-     "th": "probe",
-     "m": 150,
-     "W": 1335,
-     "ms": "150",
-     "Ws": "1335",
-     "body": "Venus",
-     "answer": 8.9
+     "ds": "32 000",
+     "d": 32000,
+     "answer": 0.4
     },
     {
-     "th": "robot",
-     "m": 40,
-     "W": 56,
-     "ms": "40",
-     "Ws": "56",
-     "body": "Titan",
-     "answer": 1.4
+     "ds": "64 000",
+     "d": 64000,
+     "answer": 0.1
     },
     {
-     "th": "sample box",
-     "m": 5.0,
-     "W": 9.0,
-     "ms": "5.0",
-     "Ws": "9.0",
-     "body": "Io",
-     "answer": 1.8
-    },
-    {
-     "th": "instrument",
-     "m": 12,
-     "W": 44.4,
-     "ms": "12",
-     "Ws": "44.4",
-     "body": "Mercury",
-     "answer": 3.7
+     "ds": "128 000",
+     "d": 128000,
+     "answer": 0.025
     }
    ],
-   "feedback": "Rearrange weight = mass × g to get g = weight ÷ mass. The unit is N/kg: newtons of weight for each kilogram of mass.",
+   "feedback": "g × distance² is the same everywhere: 10 × 6400² = g × {ds}². So g = 10 × 6400² ÷ {ds}² = {answer} N/kg. g falls quickly with distance from the centre, but never reaches zero.",
    "key_terms": [
-    "gravitational field strength",
-    "weight",
-    "mass"
+    "gravitational field strength"
    ],
    "tests": {
     "wrong_from": [
-     "m/W",
-     "W*m",
-     "W/m/10",
-     "W-m",
-     "W/(m*10)"
+     "64000/d",
+     "10*d/6400",
+     "10*d*d/40960000",
+     "10-d/6400",
+     "10*6400/(d*d)"
     ]
    },
+   "not_with": [
+    "S61-13",
+    "S61-17",
+    "S61-12"
+   ],
    "use": [
     "check",
     "fix"
@@ -2979,6 +3113,10 @@
      "(We-Wx)/(We/10)"
     ]
    },
+   "not_with": [
+    "S61-20",
+    "S61-03"
+   ],
    "use": [
     "check",
     "fix"
@@ -2990,65 +3128,99 @@
    "star": "S61",
    "spec": "P8.3",
    "type": "columns",
-   "level": 1,
-   "stem": "An astronaut travels from the Earth to {body}, where g is smaller. What happens to her mass and her weight? Choose one answer in each column.",
+   "level": 2,
+   "stem": "Each column describes a planet Q compared with a planet P. How does g at the surface of Q compare with g at the surface of P? Choose one answer in each column.",
    "columns": [
     {
-     "q": "Her mass",
+     "q": "Q: {c1}",
      "options": [
       {
-       "t": "Stays the same",
+       "t": "Bigger",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Gets smaller",
+       "t": "Smaller",
        "ok": false,
-       "why": "Mass is the amount of matter in her. It doesn't change from place to place: only her weight does."
+       "why": "More mass makes g bigger, and so does a smaller radius (the surface is closer to the centre). Neither makes it smaller."
       },
       {
-       "t": "Gets bigger",
+       "t": "The same",
        "ok": false,
-       "why": "Mass is the amount of matter in her. It doesn't change from place to place."
+       "why": "g depends on the planet's mass and radius, and one of them has changed in a way that makes g bigger."
       }
      ]
     },
     {
-     "q": "Her weight",
+     "q": "Q: {c2}",
      "options": [
       {
-       "t": "Stays the same",
+       "t": "Bigger",
        "ok": false,
-       "why": "Weight = mass × g. Her mass stays the same, but g is smaller, so her weight is smaller."
+       "why": "Less mass makes g smaller, and so does a larger radius (the surface is further from the centre). Neither makes it bigger."
       },
       {
-       "t": "Gets smaller",
+       "t": "Smaller",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Gets bigger",
+       "t": "The same",
        "ok": false,
-       "why": "Weight = mass × g, and g is smaller on {body}, so her weight is smaller."
+       "why": "g depends on the planet's mass and radius, and one of them has changed in a way that makes g smaller."
+      }
+     ]
+    },
+    {
+     "q": "Q: {c3}",
+     "options": [
+      {
+       "t": "Bigger",
+       "ok": false,
+       "why": "{c3w} With the same mass and radius, g is the same."
+      },
+      {
+       "t": "Smaller",
+       "ok": false,
+       "why": "{c3w} With the same mass and radius, g is the same."
+      },
+      {
+       "t": "The same",
+       "ok": true,
+       "why": ""
       }
      ]
     }
    ],
-   "feedback": "Mass stays the same everywhere. Weight = mass × g, so where g is smaller her weight is smaller.",
+   "feedback": "g at a planet's surface depends on the planet's mass and on how far the surface is from its centre (its radius). More mass or a smaller radius makes g bigger. Distance from the Sun and the number of moons make no difference.",
    "key_terms": [
+    "gravitational field strength",
     "mass",
-    "weight",
-    "gravitational field strength"
+    "radius"
+   ],
+   "not_with": [
+    "S61-10",
+    "S61-18",
+    "S61-21"
    ],
    "variants": [
     {
-     "body": "the Moon"
+     "c1": "more mass, same radius",
+     "c2": "same mass, larger radius",
+     "c3": "same mass and radius, further from the Sun",
+     "c3w": "Distance from the Sun doesn't set g at a planet's surface."
     },
     {
-     "body": "Mars"
+     "c1": "same mass, smaller radius",
+     "c2": "less mass, same radius",
+     "c3": "same mass and radius, closer to the Sun",
+     "c3w": "Distance from the Sun doesn't set g at a planet's surface."
     },
     {
-     "body": "Mercury"
+     "c1": "more mass, smaller radius",
+     "c2": "less mass, larger radius",
+     "c3": "same mass and radius, more moons",
+     "c3w": "The number of moons doesn't set g at a planet's surface."
     }
    ],
    "use": [
@@ -3093,7 +3265,8 @@
     "radius"
    ],
    "not_with": [
-    "S61-10"
+    "S61-10",
+    "S61-03"
    ],
    "use": [
     "check",
@@ -3125,9 +3298,9 @@
      "why": "The rings have very little mass. Saturn's huge radius keeps g down: its cloud tops are far from its centre."
     },
     {
-     "t": "Its gas is too spread out to pull on objects.",
+     "t": "Its gas has no gravitational pull on objects.",
      "ok": false,
-     "why": "All mass pulls, gas included. g isn't huge because Saturn's cloud tops are far from its centre."
+     "why": "All mass pulls on other objects, gas included. g isn't huge because Saturn's cloud tops are far from its centre."
     }
    ],
    "feedback": "g depends on mass and on distance from the centre. Saturn has a huge mass, but its radius is about 9 times the Earth's, so at its cloud tops g is only about the same as on Earth.",
@@ -3195,7 +3368,8 @@
     "S61-02",
     "S61-08",
     "S61-09",
-    "S61-18"
+    "S61-18",
+    "S61-07"
    ],
    "use": [
     "check",
@@ -3368,6 +3542,10 @@
     "gravitational field strength",
     "orbit"
    ],
+   "not_with": [
+    "S61-05",
+    "S61-17"
+   ],
    "use": [
     "check",
     "fix"
@@ -3405,25 +3583,25 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Doubling the distance makes g a quarter, not a half.",
+      "t": "Doubling the distance from 6400 km to 12 800 km divides g by 4.",
       "ok": true,
       "why": "",
       "sup": "No"
      },
      {
-      "t": "g falls as the distance rises, and that is what inversely proportional means.",
+      "t": "g falls as the distance rises, which is what inversely proportional means.",
       "ok": false,
       "why": "Inversely proportional means more than 'one goes down as the other goes up': doubling one must halve the other.",
       "sup": "Yes"
      },
      {
-      "t": "g × distance is the same at every distance.",
+      "t": "10 × 6400 and 2.5 × 12 800 give the same value, so g × distance is constant.",
       "ok": false,
       "why": "Check it: 10 × 6400 = 64 000 but 2.5 × 12 800 = 32 000. The products are not the same.",
       "sup": "Yes"
      },
      {
-      "t": "Four readings are too few to show any pattern.",
+      "t": "Four readings are too few to show any pattern in the data.",
       "ok": false,
       "why": "Two pairs of readings are enough to test the idea, and the first two already fail it.",
       "sup": "There is not enough data to tell"
@@ -3433,6 +3611,10 @@
    "feedback": "If g were inversely proportional to distance, g × distance would be constant. 10 × 6400 = 64 000 and 2.5 × 12 800 = 32 000, so it is not. g falls faster: doubling the distance makes it a quarter.",
    "key_terms": [
     "gravitational field strength"
+   ],
+   "not_with": [
+    "S61-05",
+    "S61-17"
    ],
    "use": [
     "check",
@@ -3446,7 +3628,7 @@
    "spec": "P8.3",
    "type": "mcq",
    "level": 1,
-   "stem": "The gravitational field strength at the surface (or cloud tops) of four bodies is: {list}. Where would a 1 kg mass have the {which} weight?",
+   "stem": "The gravitational field strength at the {where} of four bodies is: {list}. Where would a 1 kg mass have the {which} weight?",
    "options": [
     {
      "t": "{k}",
@@ -3474,9 +3656,13 @@
     "weight",
     "gravitational field strength"
    ],
+   "not_with": [
+    "S61-03"
+   ],
    "variants": [
     {
      "which": "smallest",
+     "where": "surface",
      "list": "the Earth 10 N/kg, Venus 8.9 N/kg, Mars 3.7 N/kg, the Moon 1.6 N/kg",
      "k": "The Moon",
      "a": "The Earth",
@@ -3489,6 +3675,7 @@
     },
     {
      "which": "greatest",
+     "where": "surface (or cloud tops)",
      "list": "Jupiter 25 N/kg, Saturn 10.4 N/kg, the Earth 10 N/kg, Uranus 8.7 N/kg",
      "k": "Jupiter",
      "a": "Saturn",
@@ -3501,6 +3688,7 @@
     },
     {
      "which": "smallest",
+     "where": "surface",
      "list": "Mercury 3.7 N/kg, Io 1.8 N/kg, the Moon 1.6 N/kg, Titan 1.4 N/kg",
      "k": "Titan",
      "a": "Mercury",
@@ -3513,6 +3701,7 @@
     },
     {
      "which": "greatest",
+     "where": "surface (or cloud tops)",
      "list": "Neptune 11 N/kg, the Earth 10 N/kg, Venus 8.9 N/kg, Uranus 8.7 N/kg",
      "k": "Neptune",
      "a": "The Earth",
@@ -3539,7 +3728,7 @@
    "stem": "In order of distance from the Sun, g at the surface of four planets is: Mercury 3.7 N/kg, Venus 8.9 N/kg, the Earth 10 N/kg, Mars 3.7 N/kg. What does this data show?",
    "options": [
     {
-     "t": "g does not depend on a planet's distance from the Sun.",
+     "t": "g shows no pattern with distance from the Sun.",
      "ok": true,
      "why": ""
     },
@@ -3559,12 +3748,12 @@
      "why": "The values range from 3.7 N/kg to 10 N/kg, so they are not the same."
     }
    ],
-   "feedback": "g goes up and then down with distance from the Sun, so it doesn't depend on that distance. It depends on each planet's own mass and radius.",
+   "feedback": "g rises and then falls as distance from the Sun increases, so there is no pattern. g at a surface depends on the planet's own mass and radius.",
    "key_terms": [
     "gravitational field strength"
    ],
    "not_with": [
-    "S61-01"
+    "S61-64"
    ],
    "use": [
     "check",
@@ -3578,7 +3767,7 @@
    "spec": "P8.3",
    "type": "typed",
    "level": 1,
-   "stem": "What is the unit of gravitational field strength? Give it in newtons and kilograms.",
+   "stem": "What is the unit of gravitational field strength?",
    "answer_hint": "A unit",
    "accept": [
     "N/kg",
@@ -3592,7 +3781,16 @@
     "N/kilogram",
     "N per kilogram",
     "N/kg.",
-    "newtons for each kilogram"
+    "newtons for each kilogram",
+    "newton/kilogram",
+    "newtons/kilogram",
+    "newton/kg",
+    "newtons/kg",
+    "m/s^2",
+    "m/s2",
+    "m/s²",
+    "m s^-2",
+    "metres per second squared"
    ],
    "reject": [
     "N",
@@ -3622,7 +3820,11 @@
      "N per kilogram",
      "Nkg-1",
      "N kg^-1",
-     "newton per kilogramme"
+     "newton per kilogramme",
+     "newton/kilogram",
+     "newtons/kg",
+     "m/s²",
+     "m/s^2"
     ],
     "wrong": [
      "N",
@@ -3635,7 +3837,7 @@
      "N/s"
     ]
    },
-   "feedback": "Gravitational field strength is the force on each kilogram, so its unit is N/kg. On Earth g = 10 N/kg: each kilogram has a weight of 10 N.",
+   "feedback": "Gravitational field strength is the force on each kilogram, so its unit is N/kg. On Earth g = 10 N/kg: each kilogram has a weight of 10 N. (N/kg is the same as m/s².)",
    "key_terms": [
     "gravitational field strength"
    ],
@@ -3650,7 +3852,7 @@
     "joule": "The joule is the unit of energy. g is in N/kg.",
     "kg/N": "Upside down: g is newtons per kilogram, N/kg.",
     "N/m": "N/m is the unit of a spring constant. g is in N/kg.",
-    "m/s": "m/s is the unit of speed. Give g in newtons and kilograms: N/kg.",
+    "m/s": "m/s is the unit of speed. g is the force on each kilogram: N/kg.",
     "J/kg": "g is a force on each kilogram, in N/kg.",
     "N/g": "Per kilogram, not per gram: N/kg.",
     "kg/m3": "kg/m³ is the unit of density. g is in N/kg.",
@@ -3672,67 +3874,415 @@
    "spec": "P8.3",
    "type": "numeric",
    "level": 2,
-   "stem": "The graph shows how the weight of an object depends on its mass on the surface of {body}. Use the graph to find the gravitational field strength on {body}.",
+   "stem": "The graph shows how g changes with distance from the Earth's centre, starting at the Earth's surface, 6400 km from the centre. Use the graph to find g at {ds} km from the Earth's centre.",
    "unit": {
     "show": "N/kg"
    },
    "variants": [
     {
-     "body": "the Moon",
-     "W": 16,
+     "ds": "8000",
+     "x": 8,
+     "answer": 6.4
+    },
+    {
+     "ds": "9000",
+     "x": 9,
+     "answer": 5.057
+    },
+    {
+     "ds": "10 000",
+     "x": 10,
+     "answer": 4.096
+    },
+    {
+     "ds": "12 000",
+     "x": 12,
+     "answer": 2.844
+    },
+    {
+     "ds": "14 000",
+     "x": 14,
+     "answer": 2.09
+    },
+    {
+     "ds": "16 000",
+     "x": 16,
      "answer": 1.6
-    },
-    {
-     "body": "Titan",
-     "W": 14,
-     "answer": 1.4
-    },
-    {
-     "body": "Io",
-     "W": 18,
-     "answer": 1.8
-    },
-    {
-     "body": "Callisto",
-     "W": 12,
-     "answer": 1.2
     }
    ],
-   "feedback": "g = weight ÷ mass. Read any point on the line, for example the end: weight ÷ mass. This is the gradient of the line.",
+   "feedback": "Find {x} on the distance axis (in thousands of km), go up to the line, then across to the g axis. g gets smaller as the distance from the Earth's centre increases.",
    "key_terms": [
-    "gravitational field strength",
-    "weight",
-    "mass"
+    "gravitational field strength"
    ],
    "tests": {
     "wrong_from": [
-     "10/W",
-     "W",
-     "W*10"
+     "64/x",
+     "x",
+     "10*x/6.4"
     ]
    },
+   "not_with": [
+    "S61-05",
+    "S61-13",
+    "S61-12"
+   ],
    "graph": {
     "kind": "line",
-    "xlabel": "mass in kg",
-    "ylabel": "weight in N",
-    "xmax": 10,
-    "ymax": 20,
-    "xstep": 1,
+    "xlabel": "distance from the Earth's centre in thousand km",
+    "ylabel": "g in N/kg",
+    "xmax": 40,
+    "ymax": 10,
+    "xstep": 5,
     "ystep": 2,
     "lines": [
      {
       "pts": [
        [
-        0,
-        0
+        6.4,
+        10.0
        ],
        [
-        10,
-        "{W}"
+        6.8,
+        8.858
+       ],
+       [
+        7.2,
+        7.901
+       ],
+       [
+        7.6,
+        7.091
+       ],
+       [
+        8.0,
+        6.4
+       ],
+       [
+        8.4,
+        5.805
+       ],
+       [
+        8.8,
+        5.289
+       ],
+       [
+        9.2,
+        4.839
+       ],
+       [
+        9.6,
+        4.444
+       ],
+       [
+        10.0,
+        4.096
+       ],
+       [
+        10.4,
+        3.787
+       ],
+       [
+        10.8,
+        3.512
+       ],
+       [
+        11.2,
+        3.265
+       ],
+       [
+        11.6,
+        3.044
+       ],
+       [
+        12.0,
+        2.844
+       ],
+       [
+        12.4,
+        2.664
+       ],
+       [
+        12.8,
+        2.5
+       ],
+       [
+        13.2,
+        2.351
+       ],
+       [
+        13.6,
+        2.215
+       ],
+       [
+        14.0,
+        2.09
+       ],
+       [
+        14.4,
+        1.975
+       ],
+       [
+        14.8,
+        1.87
+       ],
+       [
+        15.2,
+        1.773
+       ],
+       [
+        15.6,
+        1.683
+       ],
+       [
+        16.0,
+        1.6
+       ],
+       [
+        16.4,
+        1.523
+       ],
+       [
+        16.8,
+        1.451
+       ],
+       [
+        17.2,
+        1.385
+       ],
+       [
+        17.6,
+        1.322
+       ],
+       [
+        18.0,
+        1.264
+       ],
+       [
+        18.4,
+        1.21
+       ],
+       [
+        18.8,
+        1.159
+       ],
+       [
+        19.2,
+        1.111
+       ],
+       [
+        19.6,
+        1.066
+       ],
+       [
+        20.0,
+        1.024
+       ],
+       [
+        20.4,
+        0.984
+       ],
+       [
+        20.8,
+        0.947
+       ],
+       [
+        21.2,
+        0.911
+       ],
+       [
+        21.6,
+        0.878
+       ],
+       [
+        22.0,
+        0.846
+       ],
+       [
+        22.4,
+        0.816
+       ],
+       [
+        22.8,
+        0.788
+       ],
+       [
+        23.2,
+        0.761
+       ],
+       [
+        23.6,
+        0.735
+       ],
+       [
+        24.0,
+        0.711
+       ],
+       [
+        24.4,
+        0.688
+       ],
+       [
+        24.8,
+        0.666
+       ],
+       [
+        25.2,
+        0.645
+       ],
+       [
+        25.6,
+        0.625
+       ],
+       [
+        26.0,
+        0.606
+       ],
+       [
+        26.4,
+        0.588
+       ],
+       [
+        26.8,
+        0.57
+       ],
+       [
+        27.2,
+        0.554
+       ],
+       [
+        27.6,
+        0.538
+       ],
+       [
+        28.0,
+        0.522
+       ],
+       [
+        28.4,
+        0.508
+       ],
+       [
+        28.8,
+        0.494
+       ],
+       [
+        29.2,
+        0.48
+       ],
+       [
+        29.6,
+        0.467
+       ],
+       [
+        30.0,
+        0.455
+       ],
+       [
+        30.4,
+        0.443
+       ],
+       [
+        30.8,
+        0.432
+       ],
+       [
+        31.2,
+        0.421
+       ],
+       [
+        31.6,
+        0.41
+       ],
+       [
+        32.0,
+        0.4
+       ],
+       [
+        32.4,
+        0.39
+       ],
+       [
+        32.8,
+        0.381
+       ],
+       [
+        33.2,
+        0.372
+       ],
+       [
+        33.6,
+        0.363
+       ],
+       [
+        34.0,
+        0.354
+       ],
+       [
+        34.4,
+        0.346
+       ],
+       [
+        34.8,
+        0.338
+       ],
+       [
+        35.2,
+        0.331
+       ],
+       [
+        35.6,
+        0.323
+       ],
+       [
+        36.0,
+        0.316
+       ],
+       [
+        36.4,
+        0.309
+       ],
+       [
+        36.8,
+        0.302
+       ],
+       [
+        37.2,
+        0.296
+       ],
+       [
+        37.6,
+        0.29
+       ],
+       [
+        38.0,
+        0.284
+       ],
+       [
+        38.4,
+        0.278
+       ],
+       [
+        38.8,
+        0.272
+       ],
+       [
+        39.2,
+        0.267
+       ],
+       [
+        39.6,
+        0.261
+       ],
+       [
+        40.0,
+        0.256
        ]
       ]
      }
     ]
+   },
+   "tol": {
+    "abs": 0.4
    },
    "use": [
     "check",
@@ -3803,7 +4353,9 @@
     "radius"
    ],
    "not_with": [
-    "S61-10"
+    "S61-10",
+    "S61-07",
+    "S61-21"
    ],
    "use": [
     "check",
@@ -3845,6 +4397,10 @@
     "gravitational field strength",
     "mass"
    ],
+   "not_with": [
+    "S61-22",
+    "S61-23"
+   ],
    "use": [
     "check",
     "fix"
@@ -3856,65 +4412,73 @@
    "star": "S61",
    "spec": "P8.3",
    "type": "numeric",
-   "level": 2,
-   "stem": "A {m} kg robot is taken from the Earth, where g = 10 N/kg, to {body}, where g = {g} N/kg. By how much does its weight decrease?",
+   "level": 3,
+   "stem": "A {m} kg robot is taken from the Earth, where g = 10 N/kg, to {b1}. Its weight there is {dW} N less than its weight on the Earth. Calculate g on {b}.",
    "unit": {
-    "show": "N"
+    "show": "N/kg"
    },
    "variants": [
     {
+     "b1": "the Moon",
+     "b": "the Moon",
      "m": 50,
-     "g": 1.6,
-     "body": "the Moon",
-     "answer": 420
+     "dW": 420,
+     "answer": 1.6
     },
     {
-     "m": 80,
-     "g": 3.7,
-     "body": "Mars",
-     "answer": 504
+     "b1": "Mars",
+     "b": "Mars",
+     "m": 40,
+     "dW": 252,
+     "answer": 3.7
     },
     {
-     "m": 120,
-     "g": 3.7,
-     "body": "Mercury",
-     "answer": 756
+     "b1": "Titan (a moon of Saturn)",
+     "b": "Titan",
+     "m": 25,
+     "dW": 215,
+     "answer": 1.4
     },
     {
+     "b1": "Europa (a moon of Jupiter)",
+     "b": "Europa",
+     "m": 20,
+     "dW": 174,
+     "answer": 1.3
+    },
+    {
+     "b1": "Pluto",
+     "b": "Pluto",
+     "m": 50,
+     "dW": 469,
+     "answer": 0.62
+    },
+    {
+     "b1": "Venus",
+     "b": "Venus",
      "m": 200,
-     "g": 1.4,
-     "body": "Titan",
-     "answer": 1720
-    },
-    {
-     "m": 30,
-     "g": 0.62,
-     "body": "Pluto",
-     "answer": 281.4
-    },
-    {
-     "m": 60,
-     "g": 8.9,
-     "body": "Venus",
-     "answer": 66
+     "dW": 220,
+     "answer": 8.9
     }
    ],
-   "feedback": "Its mass stays the same. Weight on Earth = m × 10. Weight on {body} = m × {g}. The decrease is the difference: m × (10 − {g}).",
+   "feedback": "Its mass stays the same. Weight on Earth = {m} × 10. Weight on {b} = {m} × 10 − {dW}. Then g on {b} = weight there ÷ {m} = {answer} N/kg.",
    "key_terms": [
+    "gravitational field strength",
     "weight",
-    "mass",
-    "gravitational field strength"
+    "mass"
    ],
    "tests": {
     "wrong_from": [
-     "m*g",
-     "m*10",
-     "m*(10+g)",
-     "10-g",
-     "m/(10-g)",
-     "m*10/g"
+     "dW/m",
+     "10-m/dW",
+     "10*m-dW",
+     "10*m/dW",
+     "dW/(10*m)"
     ]
    },
+   "not_with": [
+    "S61-06"
+   ],
    "use": [
     "check",
     "fix"
@@ -3927,45 +4491,52 @@
    "spec": "P8.3",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A rover has a mass of 60 kg. On Mars, g = 3.7 N/kg. A student calculates its weight on Mars.",
+   "stem": "Spot the error. A student explains why g at the Moon's surface is smaller than at the Earth's.",
    "lines": [
-    "W = m × g",
-    "= 60 × 10",
-    "= 600 N"
+    "The Moon has a much smaller mass than the Earth.",
+    "The Moon also has a smaller radius than the Earth.",
+    "A smaller radius makes g at the surface smaller.",
+    "So both of these make g on the Moon smaller than on Earth."
    ],
-   "wrong": 1,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 60 × 3.7",
+      "t": "A smaller radius makes g at the surface bigger.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 60 ÷ 3.7",
+      "t": "A smaller radius makes no difference to g at the surface.",
       "ok": false,
-      "why": "Weight = mass × g: multiply by Mars's g, don't divide."
+      "why": "g depends on how far the surface is from the centre as well as on the mass. A smaller radius puts the surface closer to the centre, which makes g bigger."
      },
      {
-      "t": "= 60 × 6.3",
+      "t": "A larger radius makes g at the surface bigger.",
       "ok": false,
-      "why": "6.3 is 10 − 3.7. Use g on Mars itself: 3.7 N/kg."
+      "why": "It is the other way round: a larger radius puts the surface further from the centre, which makes g smaller. And line 2 is about a smaller radius."
      },
      {
-      "t": "= 60 ÷ 6.3",
+      "t": "A larger radius makes no difference to g at the surface.",
       "ok": false,
-      "why": "Two slips: use Mars's own g (3.7 N/kg), and multiply."
+      "why": "Radius does matter, and line 2 is about a smaller radius: that makes g bigger, because the surface is closer to the centre."
      }
     ]
    },
-   "feedback": "On Mars, use g on Mars: W = 60 × 3.7 = 222 N. The student used the Earth's value of g.",
+   "feedback": "A smaller radius puts the surface closer to the centre, which on its own makes g bigger. g on the Moon is smaller because its much smaller mass has the bigger effect. Line 4 is wrong only because of line 3.",
    "key_terms": [
-    "weight",
-    "gravitational field strength"
+    "gravitational field strength",
+    "mass",
+    "radius"
    ],
    "carried": [
-    2
+    3
+   ],
+   "not_with": [
+    "S61-07",
+    "S61-18",
+    "S61-63"
    ],
    "use": [
     "check",
@@ -3979,48 +4550,269 @@
    "spec": "P8.3",
    "type": "spot",
    "level": 3,
-   "stem": "Spot the error. An astronaut weighs 450 N on Earth, where g = 10 N/kg. On Mars, g = 3.7 N/kg. A student calculates her weight on Mars.",
+   "stem": "Spot the error. Io and Callisto are moons of Jupiter. Callisto has slightly more mass than Io, but g at its surface is smaller: 1.2 N/kg compared with 1.8 N/kg. A student explains why.",
    "lines": [
-    "m = W ÷ g",
-    "= 450 ÷ 10",
-    "= 45 kg",
-    "W on Mars = 45 ÷ 3.7",
-    "= 12.2 N"
+    "More mass on its own would make g bigger on Callisto.",
+    "So something else must make g smaller there.",
+    "Callisto is further from Jupiter, and this makes g at its surface smaller.",
+    "This effect is bigger than the effect of its extra mass."
    ],
-   "wrong": 3,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "W on Mars = 45 × 3.7",
+      "t": "Callisto's radius is much larger, and this makes g at its surface smaller.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "W on Mars = 450 × 3.7",
+      "t": "Callisto is further from the Sun, and this makes g at its surface smaller.",
       "ok": false,
-      "why": "450 N is her weight on Earth, not her mass. Use her mass, 45 kg: W = 45 × 3.7."
+      "why": "Both moons are about the same distance from the Sun, and distance from the Sun doesn't set g at a moon's surface."
      },
      {
-      "t": "W on Mars = 450 ÷ 3.7",
+      "t": "Callisto has a thinner atmosphere, and this makes g at its surface smaller.",
       "ok": false,
-      "why": "Use her mass, 45 kg, and multiply: W = m × g."
+      "why": "An atmosphere doesn't cause gravity. g depends on the moon's own mass and radius."
      },
      {
-      "t": "W on Mars = 45 × 10",
+      "t": "Callisto orbits Jupiter more slowly, and this makes g at its surface smaller.",
       "ok": false,
-      "why": "That is her weight on Earth again. On Mars use g = 3.7 N/kg."
+      "why": "How fast a moon orbits doesn't set g at its surface. g depends on the moon's own mass and radius."
      }
     ]
    },
-   "feedback": "Her mass, 45 kg, is the same on Mars. W = m × g = 45 × 3.7 = 166.5 N. Dividing by g gives a mass, not a weight.",
+   "feedback": "g at a moon's surface depends on its own mass and radius, not on its distance from Jupiter. Callisto's radius (2410 km) is much larger than Io's (1820 km), so its surface is further from its centre. Linking g to orbital distance is a common exam mistake.",
    "key_terms": [
-    "weight",
+    "gravitational field strength",
     "mass",
-    "gravitational field strength"
+    "radius"
    ],
-   "carried": [
-    4
+   "not_with": [
+    "S61-19",
+    "S61-23",
+    "S61-02"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S61-23",
+   "star": "S61",
+   "spec": "P8.3",
+   "type": "typed",
+   "level": 3,
+   "stem": "{X} and {Y} are both moons. {X} has more mass than {Y}, but g at its surface is smaller: {gX} N/kg compared with {gY} N/kg. Suggest why.",
+   "answer_hint": "A few words",
+   "accept": [
+    "larger radius",
+    "bigger radius",
+    "greater radius",
+    "it is larger",
+    "it is bigger",
+    "larger",
+    "bigger",
+    "it has a larger radius",
+    "lower density",
+    "less dense",
+    "smaller density",
+    "less density",
+    "it is less dense",
+    "it has a lower density",
+    "its surface is further from its centre",
+    "surface further from the centre",
+    "larger volume",
+    "bigger volume",
+    "larger size",
+    "bigger size",
+    "it is much bigger",
+    "much larger radius",
+    "its mass is more spread out",
+    "mass more spread out",
+    "its mass is spread out more",
+    "not as dense",
+    "it is not as dense",
+    "it is larger and less dense",
+    "its mass is spread over a larger volume"
+   ],
+   "reject": [
+    "further from jupiter",
+    "further from the sun",
+    "further from saturn",
+    "further from its planet",
+    "further away",
+    "smaller radius",
+    "smaller",
+    "less mass",
+    "smaller mass",
+    "thinner atmosphere",
+    "atmosphere",
+    "more mass",
+    "bigger mass",
+    "larger mass",
+    "greater mass",
+    "higher density",
+    "denser",
+    "more dense",
+    "size",
+    "colder",
+    "it orbits further out",
+    "weight"
+   ],
+   "tests": {
+    "right": [
+     "larger radius",
+     "it has a bigger radius",
+     "it is bigger",
+     "less dense",
+     "it has a lower density",
+     "its surface is further from its centre",
+     "larger",
+     "bigger in size",
+     "much larger radius",
+     "lower density so it is bigger",
+     "it has a greater radius",
+     "it is larger and less dense",
+     "its mass is spread out more",
+     "not as dense",
+     "Callisto is larger"
+    ],
+    "wrong": [
+     "further from Jupiter",
+     "further from the Sun",
+     "smaller radius",
+     "less mass",
+     "thinner atmosphere",
+     "more mass",
+     "denser",
+     "further away",
+     "size",
+     "it is further from its planet",
+     "it is smaller"
+    ]
+   },
+   "feedback": "g at a surface depends on the body's own mass and on how far the surface is from its centre. {X} has more mass, but a much larger radius (it is less dense), so its surface is further from its centre and g there is smaller.",
+   "key_terms": [
+    "gravitational field strength",
+    "mass",
+    "radius"
+   ],
+   "reject_why": {
+    "further from jupiter": "That doesn't set g at a moon's surface. Its own mass and radius do.",
+    "further from the sun": "That doesn't set g at a moon's surface. Its own mass and radius do.",
+    "further from saturn": "That doesn't set g at a moon's surface. Its own mass and radius do.",
+    "further from its planet": "That doesn't set g at a moon's surface. Its own mass and radius do.",
+    "it orbits further out": "That doesn't set g at a moon's surface. Its own mass and radius do.",
+    "further away": "Further from what? g at a moon's surface depends on its own radius: how far its surface is from its centre.",
+    "smaller radius": "It is the other way round: a smaller radius would make g bigger. It must have a larger radius.",
+    "smaller": "It is the other way round: a smaller moon of greater mass would have a bigger g. It must have a larger radius.",
+    "less mass": "The question says it has more mass. The difference must come from a larger radius.",
+    "smaller mass": "The question says it has more mass. The difference must come from a larger radius.",
+    "more mass": "More mass on its own would make g bigger. The smaller g must come from a larger radius.",
+    "bigger mass": "More mass on its own would make g bigger. The smaller g must come from a larger radius.",
+    "larger mass": "More mass on its own would make g bigger. The smaller g must come from a larger radius.",
+    "greater mass": "More mass on its own would make g bigger. The smaller g must come from a larger radius.",
+    "higher density": "It is the other way round: it must be less dense, with its mass spread through a larger radius.",
+    "denser": "It is the other way round: it must be less dense, with its mass spread through a larger radius.",
+    "more dense": "It is the other way round: it must be less dense, with its mass spread through a larger radius.",
+    "thinner atmosphere": "An atmosphere doesn't cause gravity. The difference comes from a larger radius.",
+    "atmosphere": "An atmosphere doesn't cause gravity. The difference comes from a larger radius.",
+    "size": "Say how its size differs: it has a larger radius.",
+    "colder": "Temperature doesn't set g. The difference comes from a larger radius.",
+    "weight": "A moon's weight isn't what sets g. Its mass and radius do: here it must have a larger radius."
+   },
+   "not_with": [
+    "S61-02",
+    "S61-19",
+    "S61-22"
+   ],
+   "accept_if": [
+    [
+     "larger"
+    ],
+    [
+     "bigger"
+    ],
+    [
+     "greater",
+     "radius"
+    ],
+    [
+     "radius"
+    ],
+    [
+     "volume"
+    ],
+    [
+     "further",
+     "centre"
+    ],
+    [
+     "farther",
+     "centre"
+    ],
+    [
+     "spread"
+    ]
+   ],
+   "reject_words": [
+    "not",
+    "sun",
+    "jupiter",
+    "saturn",
+    "planet",
+    "orbit",
+    "orbits",
+    "atmosphere",
+    "air",
+    "smaller",
+    "higher",
+    "denser",
+    "mass",
+    "weight",
+    "heavier"
+   ],
+   "variants": [
+    {
+     "X": "Callisto",
+     "Y": "Io",
+     "gX": "1.2",
+     "gY": "1.8"
+    },
+    {
+     "X": "Titan",
+     "Y": "the Moon",
+     "gX": "1.4",
+     "gY": "1.6"
+    },
+    {
+     "X": "Ganymede",
+     "Y": "the Moon",
+     "gX": "1.4",
+     "gY": "1.6"
+    },
+    {
+     "X": "Ganymede",
+     "Y": "Io",
+     "gX": "1.4",
+     "gY": "1.8"
+    },
+    {
+     "X": "Callisto",
+     "Y": "the Moon",
+     "gX": "1.2",
+     "gY": "1.6"
+    },
+    {
+     "X": "Titan",
+     "Y": "Io",
+     "gX": "1.4",
+     "gY": "1.8"
+    }
    ],
    "use": [
     "check",
@@ -4034,45 +4826,50 @@
    "spec": "P8.3",
    "type": "spot",
    "level": 1,
-   "stem": "Spot the error. A 20 kg box is on the Moon, where g = 1.6 N/kg. A student calculates its weight.",
+   "stem": "Spot the error. g at the Earth's surface is 10 N/kg and at the Moon's surface 1.6 N/kg. A student compares an astronaut's weight in the two places.",
    "lines": [
-    "W = m × g",
-    "= 20 × 1.6",
-    "= 32 kg"
+    "Her mass is the same in both places.",
+    "Weight on Earth ÷ weight on Moon = 1.6 ÷ 10",
+    "= 0.16",
+    "So she weighs 0.16 times as much on Earth as on the Moon."
    ],
-   "wrong": 2,
+   "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 32 N",
+      "t": "Weight on Earth ÷ weight on Moon = 10 ÷ 1.6",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 32 N/kg",
+      "t": "Weight on Moon ÷ weight on Earth = 10 ÷ 1.6",
       "ok": false,
-      "why": "N/kg is the unit of g. Weight is a force, in newtons."
+      "why": "Weight on the Moon is the smaller one, so this ratio must be less than 1. Weight on Earth ÷ weight on Moon = 10 ÷ 1.6."
      },
      {
-      "t": "= 3.2 N",
+      "t": "Weight on Earth ÷ weight on Moon = 10 − 1.6",
       "ok": false,
-      "why": "20 × 1.6 = 32, not 3.2."
+      "why": "Taking away gives the difference in g, not how many times bigger. Divide: 10 ÷ 1.6."
      },
      {
-      "t": "= 3.2 N/kg",
+      "t": "Weight on Moon ÷ weight on Earth = 10 − 1.6",
       "ok": false,
-      "why": "Two slips: 20 × 1.6 = 32, and weight is a force, in newtons (N/kg is the unit of g)."
+      "why": "Two slips: the ratio is weight on Earth ÷ weight on Moon, and 'how many times' needs a division, 10 ÷ 1.6."
      }
     ]
    },
-   "feedback": "Lines 1 and 2 are right: 20 × 1.6 = 32. Weight is a force, so its unit is the newton: 32 N. kg is the unit of mass.",
+   "feedback": "With the same mass, weight is proportional to g. Weight on Earth ÷ weight on Moon = 10 ÷ 1.6 = 6.25: she weighs 6.25 times as much on Earth. Lines 3 and 4 are wrong only because of line 2.",
    "key_terms": [
     "weight",
-    "mass"
+    "gravitational field strength"
    ],
    "use": [
     "practice"
+   ],
+   "carried": [
+    2,
+    3
    ],
    "source": "original"
   },
@@ -4082,50 +4879,49 @@
    "spec": "P8.3",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A 12 kg instrument weighs 44.4 N on Mercury. A student calculates g on Mercury.",
+   "stem": "Spot the error. Above the Earth's surface, g × (distance from the Earth's centre)² stays the same. At the surface, 6400 km from the centre, g = 10 N/kg. A student calculates g at 12 800 km from the Earth's centre.",
    "lines": [
-    "g = m ÷ W",
-    "= 12 ÷ 44.4",
-    "= 0.27 N/kg"
+    "12 800 km is twice 6400 km.",
+    "So g is divided by 2.",
+    "g = 10 ÷ 2",
+    "= 5 N/kg"
    ],
-   "wrong": 0,
+   "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "g = W ÷ m",
+      "t": "So g is divided by 4.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "g = W × m",
+      "t": "So g is multiplied by 4.",
       "ok": false,
-      "why": "W = m × g, so g = W ÷ m: divide the weight by the mass."
+      "why": "Further from the centre, g gets smaller. Doubling the distance makes distance² four times bigger, so g is divided by 4."
      },
      {
-      "t": "g = W − m",
+      "t": "So g is multiplied by 2.",
       "ok": false,
-      "why": "W = m × g, so g = W ÷ m: divide, don't subtract."
+      "why": "Further from the centre, g gets smaller, not bigger. And with distance² in the rule, doubling the distance divides g by 4."
      },
      {
-      "t": "g = W ÷ (m × 10)",
+      "t": "So g stays the same.",
       "ok": false,
-      "why": "The 10 N/kg is the Earth's g and has no place here. g = W ÷ m."
+      "why": "It is g × distance² that stays the same, not g. Doubling the distance divides g by 4."
      }
     ]
    },
-   "feedback": "W = m × g, so g = W ÷ m = 44.4 ÷ 12 = 3.7 N/kg. The student divided the wrong way round.",
+   "feedback": "Doubling the distance makes distance² four times bigger, so g must be divided by 4: g = 10 ÷ 4 = 2.5 N/kg. Lines 3 and 4 are wrong only because of line 2.",
    "key_terms": [
-    "gravitational field strength",
-    "weight",
-    "mass"
+    "gravitational field strength"
    ],
    "use": [
     "practice"
    ],
    "carried": [
-    1,
-    2
+    2,
+    3
    ],
    "source": "original"
   },
@@ -4135,43 +4931,44 @@
    "spec": "P8.3",
    "type": "spot",
    "level": 1,
-   "stem": "Spot the error. A student explains what happens to an astronaut on the Moon.",
+   "stem": "Spot the error. A student explains why g at the Moon's surface is smaller than at the Earth's.",
    "lines": [
-    "The Moon's mass is much smaller than the Earth's.",
-    "So g at the Moon's surface is smaller.",
-    "So the astronaut's weight is smaller on the Moon.",
-    "Her mass is smaller on the Moon too."
+    "g at a surface depends on the body's weight and its radius.",
+    "The Moon's radius is about a quarter of the Earth's.",
+    "On its own, that would make g bigger on the Moon.",
+    "But the Moon's much smaller mass has the bigger effect."
    ],
-   "wrong": 3,
+   "wrong": 0,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Her mass is the same on the Moon.",
+      "t": "g at a surface depends on the body's mass and its radius.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Her mass is larger on the Moon.",
+      "t": "g at a surface depends on the body's mass and its atmosphere.",
       "ok": false,
-      "why": "Mass is the amount of matter in her. It doesn't change from place to place."
+      "why": "Mass is right, but air doesn't cause gravity. The other factor is the radius: how far the surface is from the centre."
      },
      {
-      "t": "Her mass is zero on the Moon.",
+      "t": "g at a surface depends on the body's weight and its atmosphere.",
       "ok": false,
-      "why": "She still has the same amount of matter in her. Her mass is the same as on Earth."
+      "why": "Two slips: it is the body's mass, not its weight, and the other factor is its radius, not its atmosphere."
      },
      {
-      "t": "Her mass is smaller, but her weight is the same.",
+      "t": "g at a surface depends on the body's distance from the Sun and its radius.",
       "ok": false,
-      "why": "It is the other way round: her mass stays the same and her weight is smaller."
+      "why": "Radius is right, but distance from the Sun doesn't set g at a surface. The other factor is the body's mass."
      }
     ]
    },
-   "feedback": "Mass is the amount of matter in an object, so it is the same everywhere. Only weight changes, because weight = mass × g.",
+   "feedback": "g at a surface depends on the body's mass and on how far the surface is from its centre (its radius). Writing the weight of the planet instead of its mass is a common exam mistake.",
    "key_terms": [
+    "gravitational field strength",
     "mass",
-    "weight"
+    "radius"
    ],
    "use": [
     "practice"
@@ -4670,24 +5467,24 @@
    "stem": "What keeps {pre}?",
    "options": [
     {
-     "t": "The gravitational force of {big} on {s}",
+     "t": "Gravitational force from {big}",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The gravitational field strength of {s}",
+     "t": "Gravitational field strength of {big}",
      "ok": false,
-     "why": "Field strength (g) is the force on each kilogram, not the force itself. The orbit is caused by the gravitational force of {big} on {s}."
+     "why": "Field strength (g) is the force on each kilogram, not the force itself. The orbit is caused by the gravitational force from {big} on {s}."
     },
     {
-     "t": "The gravitational potential energy of {s}",
+     "t": "Magnetic force from {big}",
      "ok": false,
-     "why": "That is an energy store, not a force. The gravitational force of {big} on {s} keeps it in orbit."
+     "why": "Magnetism doesn't hold objects in orbit. The gravitational force from {big} on {s} does."
     },
     {
-     "t": "The magnetic field strength of {big}",
+     "t": "Magnetic field strength of {big}",
      "ok": false,
-     "why": "Magnetism doesn't hold objects in orbit. The gravitational force of {big} on {s} does."
+     "why": "Magnetism doesn't hold objects in orbit, and field strength is not a force. The gravitational force from {big} on {s} keeps it in orbit."
     }
    ],
    "feedback": "Gravitational force keeps moons, planets, comets and artificial satellites in orbit. Name the force: gravitational force (gravity), not field strength or potential energy.",
@@ -4925,7 +5722,11 @@
     "natural satellite",
     "geostationary satellite",
     "TV satellite",
-    "spy satellite"
+    "spy satellite",
+    "rocket stage",
+    "spent rocket stage",
+    "rocket body",
+    "used rocket stage"
    ],
    "reject": [
     "comet",
@@ -4959,7 +5760,11 @@
      "the moon (a natural satellite)",
      "an artificial satellite",
      "sattelite",
-     "a communications satellite"
+     "a communications satellite",
+     "a spent rocket stage",
+     "rocket stage",
+     "rocket debris",
+     "an old rocket body"
     ],
     "wrong": [
      "comet",
@@ -4992,7 +5797,7 @@
     "star": "Stars don't orbit the Earth. Name something that does, such as the Moon or a satellite.",
     "meteor": "A meteor is a streak of light from a rock burning up in the air. It doesn't orbit the Earth.",
     "meteorite": "A meteorite is a rock that has reached the ground. It doesn't orbit the Earth.",
-    "rocket": "A rocket launches objects into orbit. Name something that stays in orbit, such as a satellite.",
+    "rocket": "A rocket launches satellites. Say what stays in orbit: a satellite, or a spent rocket stage.",
     "galaxy": "The Earth is inside a galaxy, the Milky Way. Name something that orbits the Earth, such as the Moon.",
     "moons of jupiter": "Those moons orbit Jupiter. The Earth's moon is the Moon.",
     "titan": "Titan is a moon of Saturn. The Earth's moon is the Moon."
@@ -5020,6 +5825,14 @@
     ],
     [
      "hubble"
+    ],
+    [
+     "rocket",
+     "stage"
+    ],
+    [
+     "rocket",
+     "body"
     ]
    ],
    "reject_words": [
@@ -5046,22 +5859,22 @@
    "stem": "{pre} moves in an almost circular orbit around {big}. Which statement about the gravitational force on it is correct?",
    "options": [
     {
-     "t": "It acts towards {big} and keeps changing the direction of {s}.",
+     "t": "It acts towards {big} and keeps changing its direction.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It acts towards {big} and keeps slowing {s} down.",
+     "t": "It acts towards {big} and keeps slowing it down.",
      "ok": false,
      "why": "In an almost circular orbit the force is at right angles to the motion, so it changes the direction, not the speed."
     },
     {
-     "t": "It acts along the orbit and keeps changing the direction of {s}.",
+     "t": "It acts along the orbit and keeps changing its direction.",
      "ok": false,
      "why": "The force acts towards {big}, not along the path. That is why it bends the path into an orbit."
     },
     {
-     "t": "It acts along the orbit and keeps slowing {s} down.",
+     "t": "It acts along the orbit and keeps slowing it down.",
      "ok": false,
      "why": "The force acts towards {big}, and in an almost circular orbit it changes the direction, not the speed."
     }
@@ -5126,9 +5939,9 @@
       "why": "Comets orbit the Sun, not the Moon."
      },
      {
-      "t": "Comets are kept in orbit around the Earth by its magnetism.",
+      "t": "Comets are kept in orbit around the Moon by its magnetism.",
       "ok": false,
-      "why": "Comets don't orbit the Earth, and magnetism doesn't cause orbits. The Sun's gravity keeps comets in orbit."
+      "why": "Comets orbit the Sun, not the Moon, and magnetism doesn't cause orbits. The Sun's gravity keeps comets in orbit."
      },
      {
       "t": "Comets are kept in orbit around the Sun by its magnetism.",
@@ -5174,14 +5987,14 @@
      "why": "That force acts on {big}, not on {s}. The force that keeps {s} in orbit is {big}'s pull on it, towards {big}."
     },
     {
-     "t": "The Sun's gravitational pull on {s}",
-     "ok": false,
-     "why": "The Sun keeps {big} and its moons going around the Sun. {s1} orbits {big} because of {big}'s pull on it."
-    },
-    {
      "t": "{B} magnetic pull on {s}",
      "ok": false,
-     "why": "Magnetism doesn't hold moons in orbit. It is {big}'s gravitational pull."
+     "why": "Magnetism doesn't hold moons in orbit. It is {big}'s gravitational pull on {s}."
+    },
+    {
+     "t": "{S} magnetic pull on {big}",
+     "ok": false,
+     "why": "Two slips: magnetism doesn't hold moons in orbit, and a force on {big} can't keep {s} in orbit. It is {big}'s gravitational pull on {s}."
     }
    ],
    "feedback": "Moons orbit planets because of the planet's gravitational pull on the moon, towards the planet.",
@@ -5192,7 +6005,8 @@
    ],
    "not_with": [
     "S62-01",
-    "S62-06"
+    "S62-06",
+    "S62-02"
    ],
    "variants": [
     {
@@ -5236,7 +6050,7 @@
    "spec": "P8.4",
    "type": "spot",
    "level": 1,
-   "stem": "Spot the error. A student explains how the ISS stays in orbit.",
+   "stem": "Spot the error. A student explains how the International Space Station (ISS) stays in orbit.",
    "lines": [
     "The ISS orbits the Earth.",
     "The force keeping it in orbit is the Earth's gravitational field strength.",
@@ -5287,38 +6101,38 @@
    "level": 1,
    "stem": "Spot the error. A student explains a comet's orbit.",
    "lines": [
-    "A comet is kept in orbit by the gravitational pull of the Earth.",
-    "This pull is strongest when the comet is closest.",
-    "So the comet moves fastest there.",
-    "Far away the pull is weaker and the comet moves slowly."
+    "A comet orbits the Sun in a very elliptical orbit.",
+    "The Sun's gravitational pull keeps it in this orbit.",
+    "This force on the comet always acts along its path.",
+    "The pull is strongest when the comet is closest to the Sun."
    ],
-   "wrong": 0,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "A comet is kept in orbit by the gravitational pull of the Sun.",
+      "t": "This force on the comet always acts towards the Sun.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "A comet is kept in orbit by the gravitational pull of the Moon.",
+      "t": "This force on the comet always acts away from the Sun.",
       "ok": false,
-      "why": "Comets orbit the Sun, not the Moon."
+      "why": "Gravity is a pull: the force on the comet acts towards the Sun."
      },
      {
-      "t": "A comet is kept in orbit by the magnetic pull of the Sun.",
+      "t": "This force on the comet always acts towards the Earth.",
       "ok": false,
-      "why": "Comets do orbit the Sun, but the force is gravitational, not magnetic."
+      "why": "Comets orbit the Sun, not the Earth. The force that keeps a comet in orbit is the Sun's pull, towards the Sun."
      },
      {
-      "t": "A comet is kept in orbit by the magnetic pull of the Moon.",
+      "t": "This force on the comet always acts away from the Earth.",
       "ok": false,
-      "why": "Two slips: comets orbit the Sun, and the force is gravitational."
+      "why": "Two slips: the force that keeps a comet in orbit is the Sun's pull, and a pull acts towards the Sun."
      }
     ]
    },
-   "feedback": "Comets orbit the Sun, held by the Sun's gravitational pull. Saying comets orbit the Earth is a common exam mistake.",
+   "feedback": "The Sun's gravitational pull on a comet always acts towards the Sun, all the way round the orbit. Drawing the force along the path, or away from the Sun, is a common exam mistake.",
    "key_terms": [
     "comet",
     "gravitational force"
@@ -5575,34 +6389,34 @@
    "stem": "Compared with a planet's orbit, what is different about a comet's orbit? Choose all that apply.",
    "options": [
     {
-     "t": "It is much more elliptical.",
+     "t": "Its shape is very elliptical.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Its speed changes much more.",
+     "t": "Its speed changes a lot.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Its distance changes much more.",
+     "t": "Its distance from the Sun varies a lot.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It goes around a planet, not the Sun.",
+     "t": "Its time period changes a lot.",
      "ok": false,
-     "why": "Comets orbit the Sun, just like planets. It is moons that orbit planets."
+     "why": "Each trip round takes about the same time as the last. It is the speed and the distance from the Sun that change a lot within one orbit."
     },
     {
-     "t": "The Sun is at the centre of its orbit.",
+     "t": "The Sun is at its centre.",
      "ok": false,
      "why": "The Sun is near one end of a comet's orbit, not at the centre."
     },
     {
-     "t": "No gravitational force acts on it far from the Sun.",
+     "t": "It goes around a planet instead.",
      "ok": false,
-     "why": "The Sun's pull is weaker far away, but it never stops. It is what brings the comet back."
+     "why": "Comets orbit the Sun, just like planets. It is moons that orbit planets."
     }
    ],
    "feedback": "A planet's orbit is almost circular, so its distance and speed hardly change. A comet's orbit is very elliptical: its distance from the Sun and its speed change a lot.",
@@ -5650,7 +6464,15 @@
     "oval shaped",
     "egg shaped",
     "elliptical orbit",
-    "squashed circle"
+    "squashed circle",
+    "elipticle",
+    "eliptical",
+    "ellipticle",
+    "eliptic",
+    "elipse",
+    "stretched circle",
+    "egg",
+    "egg shape"
    ],
    "reject": [
     "circular",
@@ -5683,7 +6505,12 @@
      "it is elliptical",
      "highly elliptical (oval)",
      "an elongated ellipse",
-     "eccentric"
+     "eccentric",
+     "elipticle",
+     "ellipticle",
+     "stretched circle",
+     "egg",
+     "egg shaped"
     ],
     "wrong": [
      "circular",
@@ -5943,9 +6770,9 @@
       "sup": "Far from the Sun"
      },
      {
-      "t": "It moves slowly when it is close to the Sun.",
+      "t": "Its path is much longer close to the Sun than far away.",
       "ok": false,
-      "why": "It is the other way round: it moves fastest close to the Sun.",
+      "why": "Most of its long path is far from the Sun, where it moves slowly. The part close to the Sun is short and quick.",
       "sup": "Close to the Sun"
      },
      {
@@ -6090,9 +6917,9 @@
       "why": ""
      },
      {
-      "t": "The Sun is outside the orbit, near one end.",
+      "t": "The comet is at the centre of the orbit.",
       "ok": false,
-      "why": "The comet goes around the Sun, so the Sun is inside the orbit."
+      "why": "The comet moves around the orbit. The Sun stays inside the orbit, near one end."
      },
      {
       "t": "The Sun moves along the orbit with the comet.",
@@ -6560,12 +7387,12 @@
      "answer": 2140
     },
     {
-     "q": "The International Space Station orbits the Earth. Its orbital radius is 6.79 × 10⁶ m and its time period is 92.7 minutes.",
+     "q": "The International Space Station orbits the Earth. Its orbital radius is 6.79 × 10⁶ m and its time period is 92.8 minutes.",
      "R": 6790000.0,
      "Rg": 6790000.0,
-     "T": 5562.0,
-     "Tg": 92.7,
-     "answer": 7670
+     "T": 5568.0,
+     "Tg": 92.8,
+     "answer": 7662
     }
    ],
    "feedback": "Orbital speed = (2 × π × orbital radius) ÷ time period, with r in m and T in s: km × 1000, minutes × 60, hours × 3600, days × 86 400.",
@@ -6592,7 +7419,11 @@
     "fix"
    ],
    "source": "original",
-   "band": "time to change to seconds"
+   "band": "time to change to seconds",
+   "not_with": [
+    "S63-16",
+    "S63-17"
+   ]
   },
   {
    "id": "S63-01c",
@@ -7060,11 +7891,11 @@
     {
      "who": "The International Space Station",
      "vs": "7660",
-     "Ts": "92.7 minutes",
+     "Ts": "92.8 minutes",
      "v": 7660,
-     "T": 5562.0,
-     "Tg": 92.7,
-     "answer": 6781000
+     "T": 5568.0,
+     "Tg": 92.8,
+     "answer": 6788000
     },
     {
      "who": "Phobos, a moon of Mars,",
@@ -7239,69 +8070,67 @@
    "spec": "P8.6",
    "type": "numeric",
    "level": 2,
-   "stem": "A ball on a string is whirled in a horizontal circle of diameter {d}. It goes round once every {Ts} s. Calculate the speed of the ball. Give your answer to 3 significant figures.",
+   "stem": "{who} moves in a circular orbit of diameter {d}. Its time period is {Ts} s. Calculate its orbital speed in m/s. Give your answer to 3 significant figures.",
    "unit": {
     "show": "m/s"
    },
    "variants": [
     {
-     "d": "120 cm",
-     "Ts": "0.80",
-     "dm": 1.2,
-     "dg": 120,
-     "T": 0.8,
-     "answer": 4.712
+     "who": "Phobos, a moon of Mars,",
+     "d": "18 760 km",
+     "dk": 18760,
+     "dm": 18760000,
+     "Ts": "27 500",
+     "T": 27500,
+     "answer": 2143
     },
     {
-     "d": "80.0 cm",
-     "Ts": "0.50",
-     "dm": 0.8,
-     "dg": 80,
-     "T": 0.5,
-     "answer": 5.027
+     "who": "Deimos, a moon of Mars,",
+     "d": "46 900 km",
+     "dk": 46900,
+     "dm": 46900000,
+     "Ts": "109 000",
+     "T": 109000,
+     "answer": 1352
     },
     {
-     "d": "150 cm",
-     "Ts": "1.20",
-     "dm": 1.5,
-     "dg": 150,
-     "T": 1.2,
-     "answer": 3.927
+     "who": "Europa, a moon of Jupiter,",
+     "d": "1.34 × 10⁶ km",
+     "dk": 1340000.0,
+     "dm": 1340000000.0,
+     "Ts": "307 000",
+     "T": 307000,
+     "answer": 13710
     },
     {
-     "d": "60.0 cm",
-     "Ts": "0.40",
-     "dm": 0.6,
-     "dg": 60,
-     "T": 0.4,
-     "answer": 4.712
+     "who": "Ganymede, a moon of Jupiter,",
+     "d": "2.14 × 10⁶ km",
+     "dk": 2140000.0,
+     "dm": 2140000000.0,
+     "Ts": "618 000",
+     "T": 618000,
+     "answer": 10880
     },
     {
-     "d": "90.0 cm",
-     "Ts": "0.75",
-     "dm": 0.9,
-     "dg": 90,
-     "T": 0.75,
-     "answer": 3.77
+     "who": "Callisto, a moon of Jupiter,",
+     "d": "3.77 × 10⁶ km",
+     "dk": 3770000.0,
+     "dm": 3770000000.0,
+     "Ts": "1.44 × 10⁶",
+     "T": 1440000.0,
+     "answer": 8225
     },
     {
-     "d": "100 cm",
-     "Ts": "0.60",
-     "dm": 1.0,
-     "dg": 100,
-     "T": 0.6,
-     "answer": 5.236
-    },
-    {
-     "d": "50.0 cm",
-     "Ts": "0.25",
-     "dm": 0.5,
-     "dg": 50,
-     "T": 0.25,
-     "answer": 6.283
+     "who": "Triton, a moon of Neptune,",
+     "d": "7.10 × 10⁵ km",
+     "dk": 710000.0,
+     "dm": 710000000.0,
+     "Ts": "508 000",
+     "T": 508000,
+     "answer": 4391
     }
    ],
-   "feedback": "The radius is half the diameter. Speed = 2 × π × r ÷ T, with r in metres (cm ÷ 100).",
+   "feedback": "The orbital radius is half the diameter, in metres (km × 1000). Then v = 2 × π × r ÷ T.",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -7310,8 +8139,8 @@
    "tests": {
     "wrong_from": [
      "2*3.141592653589793*dm/T",
-     "3.141592653589793*dg/T",
-     "2*3.141592653589793*dg/T",
+     "3.141592653589793*dk/T",
+     "2*3.141592653589793*dk/T",
      "dm/T",
      "3.141592653589793*dm*T",
      "3.141592653589793*dm/T/2"
@@ -7345,9 +8174,9 @@
      "answer": 43200
     },
     {
-     "q": "The International Space Station's time period is 92.7 minutes.",
-     "Tg": 92.7,
-     "answer": 5562
+     "q": "The International Space Station's time period is 92.8 minutes.",
+     "Tg": 92.8,
+     "answer": 5568
     },
     {
      "q": "Io's time period is 1.77 days.",
@@ -7881,13 +8710,13 @@
     "q": "Why?",
     "options": [
      {
-      "t": "It travels twice as far in the same time.",
+      "t": "It travels twice as far as B in the same time period.",
       "ok": true,
       "why": "",
       "sup": "Twice B's"
      },
      {
-      "t": "Equal time periods mean equal speeds.",
+      "t": "Equal time periods always mean equal orbital speeds.",
       "ok": false,
       "why": "Speed is distance ÷ time. With the same time, the moon going further is faster.",
       "sup": "The same as B's"
@@ -7927,7 +8756,7 @@
    "stem": "Data for four planets: Mercury, orbital radius 5.79 × 10¹⁰ m, orbital speed 47.4 km/s. Venus, 1.08 × 10¹¹ m, 35.0 km/s. The Earth, 1.50 × 10¹¹ m, 29.8 km/s. Mars, 2.28 × 10¹¹ m, 24.1 km/s. What does this data show?",
    "options": [
     {
-     "t": "The further a planet is from the Sun, the slower it moves.",
+     "t": "Orbital speed decreases as orbital radius increases.",
      "ok": true,
      "why": ""
     },
@@ -7937,12 +8766,12 @@
      "why": "Directly proportional means speed goes up as radius goes up. Here the speed goes down."
     },
     {
-     "t": "Doubling the orbital radius halves the orbital speed.",
+     "t": "Orbital speed is inversely proportional to orbital radius.",
      "ok": false,
      "why": "Check: Mars's radius is about 4 times Mercury's, but its speed is about half, not a quarter. Speed falls, but not in inverse proportion."
     },
     {
-     "t": "The planet with the largest orbit has the shortest time period.",
+     "t": "The planet furthest from the Sun has the shortest time period.",
      "ok": false,
      "why": "Mars has the largest orbit and the lowest speed, so it takes longest to go round: the longest time period."
     }
@@ -8801,14 +9630,14 @@
       "why": "r is measured from the Earth's centre. To get the height above the surface, take away the Earth's radius."
      },
      {
-      "t": "h = R − r",
+      "t": "h = r − 6370",
       "ok": false,
-      "why": "That would be negative: r is bigger than R. h = r − R."
+      "why": "The Earth's radius is 6.37 × 10⁶ m, not 6370 m. r is in metres, so take away R in metres: h = r − R."
      },
      {
-      "t": "h = r − 2R",
+      "t": "h = r ÷ R",
       "ok": false,
-      "why": "Take away the radius, not the diameter: the surface is one radius from the centre."
+      "why": "Dividing tells you how many Earth radii the orbit is, not a height. Height above the surface = r − R."
      }
     ]
    },
@@ -8878,7 +9707,7 @@
    "type": "multi",
    "pick": "all",
    "level": 2,
-   "stem": "A moon's orbit is changed. Which of these changes would give it a greater orbital speed? Choose all that apply.",
+   "stem": "Satellite X orbits one planet. Satellite Y orbits a different planet. Compared with X's orbit, which of these orbits would give Y a greater orbital speed? Choose all that apply.",
    "options": [
     {
      "t": "Larger radius, same time period",
@@ -9043,7 +9872,7 @@
     "= 2 × π × 1.50 × 10¹¹ ÷ 29 800",
     "= 3.16 × 10⁷ s",
     "In days, T = 3.16 × 10⁷ ÷ 3600",
-    "= 8790 days"
+    "= 8780 days"
    ],
    "wrong": 4,
    "fix": {
@@ -9151,19 +9980,19 @@
      "why": ""
     },
     {
-     "t": "red, yellow, orange, blue, white",
+     "t": "blue, white, yellow, orange, red",
      "ok": false,
-     "why": "Two pairs are swapped. Orange stars are cooler than yellow ones, and blue stars are hotter than white ones."
+     "why": "This makes blue the coolest and red the hottest, as on a tap. For stars it is the other way round: red stars are the coolest and blue stars the hottest."
     },
     {
-     "t": "orange, red, yellow, white, blue",
+     "t": "red, orange, yellow, blue, white",
      "ok": false,
-     "why": "Red stars are the coolest of all, so red comes first, before orange."
+     "why": "Blue stars are hotter than white ones, so blue comes last, not white."
     },
     {
-     "t": "red, orange, white, yellow, blue",
+     "t": "white, blue, yellow, orange, red",
      "ok": false,
-     "why": "Yellow stars, like the Sun, are cooler than white stars, so yellow comes before white."
+     "why": "This makes red the hottest, as on a tap, and puts white below blue. For stars red is the coolest colour, and blue the hottest."
     }
    ],
    "feedback": "From coolest to hottest the colour classes are red, orange, yellow, white, blue. Blue stars have the hottest surfaces and red stars the coolest.",
@@ -9273,12 +10102,12 @@
     "blue",
     "blue stars",
     "blue star",
-    "blue white",
-    "bluish white",
     "bluish",
     "blue colour",
     "they are blue",
-    "light blue"
+    "light blue",
+    "blue coloured",
+    "they are blue stars"
    ],
    "reject": [
     "red",
@@ -9293,7 +10122,16 @@
     "purple",
     "violet",
     "white hot",
-    "red hot"
+    "red hot",
+    "blue white",
+    "bluish white",
+    "blueish white",
+    "blue and white",
+    "blue or white",
+    "white or blue",
+    "white and blue",
+    "blue white stars",
+    "white blue"
    ],
    "tests": {
     "right": [
@@ -9301,12 +10139,13 @@
      "blue stars",
      "blu",
      "bleu",
-     "blue-white",
-     "Blue white",
      "bluish",
-     "bluish-white",
      "They are blue",
-     "blue colour"
+     "blue colour",
+     "they are blue stars",
+     "light blue",
+     "blue and very hot",
+     "they are blue in colour"
     ],
     "wrong": [
      "red",
@@ -9319,7 +10158,15 @@
      "white hot",
      "red hot",
      "white stars",
-     "not blue"
+     "not blue",
+     "blue-white",
+     "Blue white",
+     "bluish-white",
+     "blue and white",
+     "blue or white",
+     "white or blue",
+     "blue-white stars",
+     "blueish white"
     ]
    },
    "feedback": "Blue stars have the hottest surfaces. From coolest to hottest the colour classes are red, orange, yellow, white, blue.",
@@ -9340,7 +10187,16 @@
     "black": "A black object gives out no visible light. The hottest stars look blue.",
     "green": "Stars aren't classified as green. The hottest stars are blue.",
     "purple": "Stars aren't classified as purple. The hottest stars are blue.",
-    "violet": "Stars aren't classified as violet. The hottest stars are blue."
+    "violet": "Stars aren't classified as violet. The hottest stars are blue.",
+    "blue white": "Blue-white stars are very hot, but blue stars are hotter still. The hottest class is blue.",
+    "bluish white": "Blue-white stars are very hot, but blue stars are hotter still. The hottest class is blue.",
+    "blueish white": "Blue-white stars are very hot, but blue stars are hotter still. The hottest class is blue.",
+    "blue white stars": "Blue-white stars are very hot, but blue stars are hotter still. The hottest class is blue.",
+    "white blue": "Blue-white stars are very hot, but blue stars are hotter still. The hottest class is blue.",
+    "blue and white": "Choose one colour. White stars are hot, but the hottest stars are blue.",
+    "blue or white": "Choose one colour. White stars are hot, but the hottest stars are blue.",
+    "white or blue": "Choose one colour. White stars are hot, but the hottest stars are blue.",
+    "white and blue": "Choose one colour. White stars are hot, but the hottest stars are blue."
    },
    "not_with": [
     "S64-01",
@@ -9364,7 +10220,8 @@
     "green",
     "cool",
     "coolest",
-    "cooler"
+    "cooler",
+    "white"
    ],
    "use": [
     "check",
@@ -9396,9 +10253,9 @@
      "why": "Red stars are the coolest of all, cooler than yellow star P."
     },
     {
-     "t": "Green",
+     "t": "Blue",
      "ok": false,
-     "why": "Stars aren't classified as green: no star looks green. Between yellow and blue comes white."
+     "why": "Q is the blue star, and R is cooler than Q, so R is in a cooler class than blue. Between yellow and blue comes white."
     }
    ],
    "feedback": "In order from coolest to hottest: red, orange, yellow, white, blue. Between yellow and blue comes white.",
@@ -9467,30 +10324,25 @@
    "spec": "P8.7",
    "type": "columns",
    "level": 2,
-   "stem": "Three stars have these surface temperatures. Star P: about 3500 K. Star Q: about 5800 K. Star R: about 22 000 K. Which colour class is each star in? Choose one answer in each column.",
+   "stem": "Stars P, Q and R are a red star, a yellow star and a blue star, in some order. Their surface temperatures are: star P about 22 000 K, star Q about 3500 K, star R about 5800 K. Which colour is each star? Choose one answer in each column.",
    "columns": [
     {
      "q": "Star P",
      "options": [
       {
        "t": "Red",
-       "ok": true,
-       "why": ""
+       "ok": false,
+       "why": "Red stars are the coolest. P, at about 22 000 K, is the hottest of the three, so it is blue."
       },
       {
        "t": "Yellow",
        "ok": false,
-       "why": "About 3500 K is much cooler than the Sun (about 5800 K), so P is red, not yellow."
-      },
-      {
-       "t": "White",
-       "ok": false,
-       "why": "White stars are much hotter than the Sun. At about 3500 K, P is one of the coolest stars: red."
+       "why": "P is the hottest of the three, so it has the colour of the hottest stars: blue."
       },
       {
        "t": "Blue",
-       "ok": false,
-       "why": "Blue stars are the hottest. About 3500 K is the coolest of the three: red."
+       "ok": true,
+       "why": ""
       }
      ]
     },
@@ -9499,23 +10351,18 @@
      "options": [
       {
        "t": "Red",
-       "ok": false,
-       "why": "About 5800 K is the Sun's surface temperature, and the Sun is a yellow star."
-      },
-      {
-       "t": "Yellow",
        "ok": true,
        "why": ""
       },
       {
-       "t": "White",
+       "t": "Yellow",
        "ok": false,
-       "why": "White stars are hotter than the Sun. About 5800 K is the Sun's temperature: yellow."
+       "why": "Q, at about 3500 K, is the coolest of the three, and red is the colour of the coolest stars."
       },
       {
        "t": "Blue",
        "ok": false,
-       "why": "Blue stars are far hotter than the Sun. About 5800 K is the Sun's temperature: yellow."
+       "why": "Blue stars are the hottest. Q, at about 3500 K, is the coolest of the three: red."
       }
      ]
     },
@@ -9525,27 +10372,22 @@
       {
        "t": "Red",
        "ok": false,
-       "why": "Red stars are the coolest. About 22 000 K is very hot: blue."
+       "why": "R is in the middle of the three, and red is the coolest colour. Yellow comes between red and blue."
       },
       {
        "t": "Yellow",
-       "ok": false,
-       "why": "About 22 000 K is nearly four times the Sun's surface temperature, so R is far hotter than a yellow star."
-      },
-      {
-       "t": "White",
-       "ok": false,
-       "why": "White stars are hot, but about 22 000 K is hotter still: blue."
+       "ok": true,
+       "why": ""
       },
       {
        "t": "Blue",
-       "ok": true,
-       "why": ""
+       "ok": false,
+       "why": "R is in the middle of the three, not the hottest. Yellow comes between red and blue."
       }
      ]
     }
    ],
-   "feedback": "The hotter the surface, the further the colour moves from red towards blue. About 3500 K: red. About 5800 K (like the Sun): yellow. About 22 000 K: blue.",
+   "feedback": "From coolest to hottest the colours run red, orange, yellow, white, blue. Q (about 3500 K) is the coolest, so it is red; R (about 5800 K) is in the middle, so it is yellow, like the Sun; P (about 22 000 K) is the hottest, so it is blue.",
    "key_terms": [
     "colour class",
     "surface temperature",
@@ -9657,14 +10499,14 @@
    "stem": "Betelgeuse and Proxima Centauri are both classified as red stars. Betelgeuse is hundreds of times wider than the Sun; Proxima Centauri is much smaller than the Sun. What does their colour class tell you?",
    "options": [
     {
-     "t": "Both have cool surfaces, whatever their size.",
+     "t": "Both have cool surfaces, because both are red.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Both have hot surfaces, because they are both red.",
+     "t": "Both are at the same stage of life, because both are red.",
      "ok": false,
-     "why": "Red is the colour of the coolest stars. For stars, red means a cooler surface, not a hotter one."
+     "why": "Colour shows surface temperature, not stage of life. Betelgeuse is a red supergiant near the end of its life; Proxima Centauri is a small main sequence star."
     },
     {
      "t": "Proxima Centauri has the hotter surface, because it is smaller.",
@@ -9672,7 +10514,7 @@
      "why": "Size doesn't decide colour or surface temperature. Both are red, so both have cool surfaces."
     },
     {
-     "t": "Both have small masses, because they are both red.",
+     "t": "Both have small masses, because both are red.",
      "ok": false,
      "why": "Colour tells you about surface temperature, not mass. Betelgeuse has many times the Sun's mass."
     }
@@ -9713,9 +10555,9 @@
       "why": ""
      },
      {
-      "t": "From coolest to hottest, the classes are red, yellow, orange, white, blue.",
+      "t": "From coolest to hottest, the classes are white, yellow, orange, red, blue.",
       "ok": false,
-      "why": "Orange stars are cooler than yellow ones, so orange comes before yellow."
+      "why": "Blue is rightly the hottest, but the rest are still backwards: red is the coolest, then orange, yellow and white."
      },
      {
       "t": "From coolest to hottest, the classes are red, orange, yellow, blue, white.",
@@ -9723,9 +10565,9 @@
       "why": "Blue stars are hotter than white ones, so blue comes last."
      },
      {
-      "t": "From coolest to hottest, the classes are orange, red, yellow, white, blue.",
+      "t": "From coolest to hottest, the classes are yellow, orange, red, blue, white.",
       "ok": false,
-      "why": "Red stars are the coolest of all, so red comes first."
+      "why": "This puts red in the middle, as if red meant hot, and white above blue. Red stars are the coolest of all, and blue stars are hotter than white ones."
      }
     ]
    },
@@ -9754,7 +10596,7 @@
    "spec": "P8.7",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A student classifies two stars by their surface temperatures.",
+   "stem": "Spot the error. The Sun, a yellow star, has a surface temperature of about 5800 K. White stars have surface temperatures of about 10 000 K. A student classifies two stars by their surface temperatures.",
    "lines": [
     "Star X has a surface temperature of about 25 000 K.",
     "This is very hot, so star X is a white star.",
@@ -9787,7 +10629,7 @@
      }
     ]
    },
-   "feedback": "The hottest stars are blue. White stars are hot, but at about 25 000 K star X is in the blue class. Line 4 is right: about 3000 K is a cool, red star.",
+   "feedback": "The hottest stars are blue. White stars are about 10 000 K, so at about 25 000 K star X is hotter than a white star: it is in the blue class. Line 4 is right: about 3000 K is much cooler than the Sun, so star Y is a cool, red star.",
    "key_terms": [
     "colour class",
     "surface temperature",
@@ -9804,22 +10646,22 @@
    "spec": "P8.8",
    "type": "mcq",
    "level": 2,
-   "stem": "As {tool} gets hotter, its glow changes from dull red to orange, then yellow, then white. Stars follow the same pattern. Three stars are red, yellow and white. Which has the hottest surface?",
+   "stem": "As {tool} gets hotter, its glow changes from dull red to orange, then yellow, then white. Stars follow the same pattern. Three stars are yellow, white and blue. Which has the hottest surface?",
    "options": [
     {
-     "t": "The white star",
+     "t": "The blue star",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The red star",
+     "t": "The white star",
      "ok": false,
-     "why": "Metal glows red when it is only just hot enough to glow. Red means the coolest of the three."
+     "why": "White-hot metal is very hot, but stars can be hotter still. The hottest stars glow blue, so blue is hotter than white."
     },
     {
      "t": "The yellow star",
      "ok": false,
-     "why": "Metal glows yellow before it glows white, so yellow is cooler than white."
+     "why": "Metal glows yellow before it glows white, so yellow is the coolest of these three. Blue is the hottest."
     },
     {
      "t": "All three are equally hot",
@@ -9827,7 +10669,7 @@
      "why": "The metal's colour changes as its temperature changes, so different colours mean different temperatures."
     }
    ],
-   "feedback": "Hot objects glow red first, then orange, yellow and white as their temperature rises. Stars are the same: the hotter the surface, the further the colour moves from red towards white and blue.",
+   "feedback": "Hot objects glow red first, then orange, yellow and white as their temperature rises. Stars go one step further: the hottest stars of all are blue. From coolest to hottest: red, orange, yellow, white, blue.",
    "key_terms": [
     "surface temperature",
     "colour"
@@ -9864,7 +10706,7 @@
      "why": ""
     },
     {
-     "t": "P and Q are in different colour classes.",
+     "t": "P's surface is cooler than the Sun's.",
      "ok": true,
      "why": ""
     },
@@ -9889,7 +10731,7 @@
      "why": "Colour doesn't show size. Some red stars are hundreds of times wider than the Sun."
     }
    ],
-   "feedback": "Colour tells you surface temperature: blue stars are hotter, red stars cooler. It doesn't tell you mass, size, brightness or distance.",
+   "feedback": "Colour tells you surface temperature: blue stars are the hottest, red stars the coolest, and yellow stars like the Sun are in between. It doesn't tell you mass, size, brightness or distance.",
    "key_terms": [
     "surface temperature",
     "colour"
@@ -10095,9 +10937,9 @@
      "why": ""
     },
     {
-     "t": "{r} has the hotter surface.",
+     "t": "{r} is the smaller star.",
      "ok": false,
-     "why": "That is the red star. Red stars are the coolest stars, not the hottest."
+     "why": "Colour doesn't show size, and this red star is in fact far larger. Colour shows surface temperature: the blue star is hotter."
     },
     {
      "t": "Both have the same surface temperature.",
@@ -10130,7 +10972,7 @@
      "b": "Spica"
     },
     {
-     "r": "Proxima Centauri",
+     "r": "Mu Cephei",
      "b": "Bellatrix"
     },
     {
@@ -10160,7 +11002,7 @@
     {
      "t": "{w}, a white star",
      "ok": false,
-     "why": "White stars are hot, but blue stars are hotter still. Mixing up white and blue is a common exam slip."
+     "why": "White stars are hot, but blue stars are hotter still. Mixing up the order of the hottest colours is a common exam slip."
     },
     {
      "t": "{y}, a yellow star",
@@ -10239,7 +11081,7 @@
     {
      "t": "{w}, a white star",
      "ok": false,
-     "why": "White stars are among the hottest. A red tap may mean hot, but for stars white and blue are hot."
+     "why": "White stars are among the hottest. Only blue stars are hotter. The coolest stars are red."
     }
    ],
    "feedback": "From coolest to hottest: red, orange, yellow, white, blue. The red star has the coolest surface.",
@@ -10400,7 +11242,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Yellow stars have hotter surfaces than red stars.",
+      "t": "Yellow is nearer the hot end of the colour scale than red.",
       "ok": true,
       "why": "",
       "sup": "The Sun"
@@ -10412,15 +11254,15 @@
       "sup": "The red star"
      },
      {
-      "t": "The red star is far bigger than the Sun.",
+      "t": "Bigger stars have hotter surfaces.",
       "ok": false,
-      "why": "Size doesn't decide colour or surface temperature. Colour shows surface temperature.",
+      "why": "Size doesn't decide surface temperature. Colour does, and red is the coolest colour.",
       "sup": "The red star"
      },
      {
-      "t": "Every star has the same surface temperature.",
+      "t": "Stars look different colours only because of their distance.",
       "ok": false,
-      "why": "Stars differ a lot. Their different colours show different surface temperatures.",
+      "why": "Distance doesn't change a star's colour. Different colours show different surface temperatures.",
       "sup": "Both the same"
      }
     ]
@@ -10481,10 +11323,16 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Its colour is further from red, so its surface is hotter.",
+      "t": "It is white, and white stars are hotter than red ones.",
       "ok": true,
       "why": "",
       "sup": "The white dwarf"
+     },
+     {
+      "t": "It is red, the colour of the hottest stars.",
+      "ok": false,
+      "why": "On a tap red means hot, but for stars red is the coolest colour. White is hotter than red.",
+      "sup": "The red giant"
      },
      {
       "t": "It gives out more light, so its surface must be hotter.",
@@ -10539,7 +11387,10 @@
     "a lot hotter",
     "far hotter",
     "much hotter than the sun",
-    "hot"
+    "hot",
+    "more hot",
+    "it is more hot",
+    "much more hot"
    ],
    "reject": [
     "cooler",
@@ -10566,7 +11417,10 @@
      "warmer",
      "higher temperature",
      "far hotter",
-     "its hotter"
+     "its hotter",
+     "more hot",
+     "it is more hot",
+     "it's more hot than the Sun"
     ],
     "wrong": [
      "cooler",
@@ -10616,6 +11470,10 @@
     ],
     [
      "hottest"
+    ],
+    [
+     "more",
+     "hot"
     ]
    ],
    "reject_words": [
@@ -10679,7 +11537,29 @@
     "less hot",
     "it is less hot",
     "it is not very hot",
-    "less hot than other stars"
+    "less hot than other stars",
+    "not hot",
+    "it is not hot",
+    "its not hot",
+    "it isnt hot",
+    "it isnt very hot",
+    "its not very hot",
+    "the surface is not hot",
+    "its surface is not hot",
+    "not that hot",
+    "it is not that hot",
+    "not as hot as yellow stars",
+    "it is not as hot as yellow stars",
+    "not as hot as the sun",
+    "it is not as hot as the sun",
+    "its not as hot as the sun",
+    "its not as hot",
+    "it isnt as hot",
+    "not hot at all",
+    "it is not hot at all",
+    "it is cool not hot",
+    "cool not hot",
+    "it is cooler not hotter"
    ],
    "reject": [
     "hot",
@@ -10718,7 +11598,15 @@
      "it is one of the coolest",
      "cool surface temperature",
      "lower temp than a blue star",
-     "cooler than a yellow star"
+     "cooler than a yellow star",
+     "its not hot",
+     "it isn't very hot",
+     "not hot",
+     "it is not as hot as yellow stars",
+     "it is cool, not hot",
+     "it is not as hot as the Sun",
+     "it's not as hot as the Sun",
+     "not that hot"
     ],
     "wrong": [
      "hot",
@@ -10841,7 +11729,7 @@
    "spec": "P8.8",
    "type": "mcq",
    "level": 2,
-   "stem": "The surface of a star cools from about 6000 K to about 3500 K. How does its colour change?",
+   "stem": "The Sun, a yellow star, has a surface temperature of about 5800 K. The surface of another star cools from about 6000 K to about 3500 K. How does its colour change?",
    "options": [
     {
      "t": "From yellow to red",
@@ -10856,7 +11744,7 @@
     {
      "t": "From blue to red",
      "ok": false,
-     "why": "About 6000 K is close to the Sun's surface temperature, and the Sun is yellow, not blue."
+     "why": "About 6000 K is close to the Sun's surface temperature, and the Sun is yellow, not blue. Blue stars are far hotter."
     },
     {
      "t": "From blue to white",
@@ -10973,19 +11861,19 @@
       "why": ""
      },
      {
-      "t": "Red is the colour of the smallest stars.",
+      "t": "Red is the colour of stars like the Sun.",
       "ok": false,
-      "why": "Colour doesn't depend on size; huge red supergiants exist. The error is about temperature: red is the coolest colour."
+      "why": "The Sun is a yellow star, in the middle of the range. Red is the colour of the coolest stars, cooler than the Sun."
      },
      {
-      "t": "Blue is the colour of the coolest stars.",
+      "t": "Orange is the colour of the coolest stars.",
       "ok": false,
-      "why": "Blue is the colour of the hottest stars. Red is the colour of the coolest."
+      "why": "Orange stars are cool, but red stars are cooler still: red is the coolest colour of all."
      },
      {
-      "t": "Blue is the colour of the smallest stars.",
+      "t": "Orange is the colour of stars like the Sun.",
       "ok": false,
-      "why": "Colour doesn't depend on size. The error is about temperature: red is the coolest colour, blue the hottest."
+      "why": "The Sun is yellow. Orange stars are cooler than the Sun, and red stars are the coolest of all."
      }
     ]
    },
@@ -11133,7 +12021,7 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "A star's colour depends on its surface temperature.",
+      "t": "A star's colour depends on how hot its surface is.",
       "ok": true,
       "why": ""
      },
@@ -11148,9 +12036,9 @@
       "why": "Huge and tiny stars can share a colour. Colour depends on surface temperature."
      },
      {
-      "t": "A star's colour depends on its age.",
+      "t": "A star's colour depends on its brightness.",
       "ok": false,
-      "why": "Colour depends on the surface temperature at the time, not directly on age."
+      "why": "A red supergiant is red but very bright; a white dwarf is white but dim. Colour depends on surface temperature."
      }
     ]
    },
@@ -11189,17 +12077,17 @@
      {
       "t": "Orange stars are the coolest stars of all.",
       "ok": false,
-      "why": "Red stars are the coolest of all, so orange stars are hotter than red ones."
+      "why": "Red stars are the coolest of all, so orange stars are hotter than red ones. They are cooler than yellow ones."
      },
      {
-      "t": "Red stars are hotter than yellow stars.",
+      "t": "Orange stars are as hot as white stars.",
       "ok": false,
-      "why": "Red stars are the coolest of all. The mistake in the line is about orange and yellow stars."
+      "why": "White stars are hotter than yellow ones, and orange stars are cooler than yellow ones, so orange stars are much cooler than white ones."
      },
      {
-      "t": "Orange stars are hotter than blue stars.",
+      "t": "Orange stars are hotter than white stars.",
       "ok": false,
-      "why": "Blue stars are the hottest of all, far hotter than orange stars."
+      "why": "White stars are hotter than both yellow and orange stars. Orange stars are cooler than yellow ones."
      }
     ]
    },
@@ -11239,19 +12127,19 @@
       "why": ""
      },
      {
-      "t": "So it is younger than the Sun.",
+      "t": "So its surface is hotter than a blue star's.",
       "ok": false,
-      "why": "Colour tells you about surface temperature, not age."
+      "why": "Blue stars are the hottest of all. Being large and bright doesn't mean a hot surface: red means cool."
      },
      {
-      "t": "So it has less mass than the Sun.",
+      "t": "So its surface is hotter than a white star's.",
       "ok": false,
-      "why": "Colour tells you about surface temperature, not mass."
+      "why": "White stars are hotter than red ones. Being large and bright doesn't mean a hot surface: red means cool."
      },
      {
-      "t": "So it is further away than the Sun.",
+      "t": "So its surface temperature can't be found from this.",
       "ok": false,
-      "why": "Colour tells you about surface temperature, not distance."
+      "why": "Its colour shows its surface temperature, whatever its size or brightness: red means cooler than the yellow Sun."
      }
     ]
    },
@@ -11262,6 +12150,9 @@
    ],
    "use": [
     "practice"
+   ],
+   "not_with": [
+    "S64-18"
    ],
    "source": "original"
   },
@@ -11289,9 +12180,9 @@
      "why": "The white dwarf is the last stage: the hot core left behind after the red giant's outer layers drift away."
     },
     {
-     "t": "main sequence star → nebula → red giant → white dwarf",
+     "t": "nebula → white dwarf → main sequence star → red giant",
      "ok": false,
-     "why": "A nebula, a cloud of dust and gas, comes first: the star forms from it."
+     "why": "Stars don't start small and grow. The white dwarf is the last stage: the hot core left after the red giant's outer layers drift away."
     }
    ],
    "feedback": "A star like the Sun forms from a nebula, spends most of its life as a main sequence star, swells into a red giant, then leaves a white dwarf.",
@@ -11448,7 +12339,10 @@
     "white dwarf",
     "a white dwarf",
     "white dwarf star",
-    "a white dwarf star"
+    "a white dwarf star",
+    "white drawf",
+    "white dwarve",
+    "white dwarfs"
    ],
    "reject": [
     "black dwarf",
@@ -11475,7 +12369,9 @@
      "white dwarf star",
      "a white dwarf",
      "white-dwarf",
-     "white dwrf"
+     "white dwrf",
+     "white drawf",
+     "white dwarve"
     ],
     "wrong": [
      "black dwarf",
@@ -11821,7 +12717,7 @@
     {
      "t": "The core expands, and the outer layers expand and cool.",
      "ok": false,
-     "why": "The core contracts (gets smaller and hotter). Thinking the core expands is the most common exam mistake here."
+     "why": "The core contracts (gets smaller and hotter). Thinking the core expands is a common exam mistake."
     },
     {
      "t": "The core contracts, and the outer layers shrink and heat up.",
@@ -12460,13 +13356,13 @@
    ],
    "variants": [
     {
-     "m": "a star much more massive than the Sun, such as Rigel"
+     "m": "a star about 15 times the mass of the Sun"
     },
     {
-     "m": "a star much more massive than the Sun, such as Spica"
+     "m": "a star about 20 times the mass of the Sun"
     },
     {
-     "m": "a star much more massive than the Sun, such as Deneb"
+     "m": "a star about 25 times the mass of the Sun"
     }
    ],
    "use": [
@@ -12662,7 +13558,13 @@
     "mass of star",
     "how much matter it has",
     "amount of matter",
-    "the amount of matter in it"
+    "the amount of matter in it",
+    "mass not size",
+    "its mass not its size",
+    "mass not its size",
+    "the mass not the size",
+    "mass not weight",
+    "its mass not size"
    ],
    "reject": [
     "size",
@@ -12698,7 +13600,10 @@
      "mas",
      "the mass compared to the Sun",
      "its mass relative to the sun",
-     "mass, compared with the Sun"
+     "mass, compared with the Sun",
+     "mass not size",
+     "mass, not size",
+     "its mass, not its size"
     ],
     "wrong": [
      "size",
@@ -13022,22 +13927,22 @@
      "why": ""
     },
     {
-     "t": "S, Q, R, P",
+     "t": "S, Q, P, R",
      "ok": false,
-     "why": "The star becomes a red supergiant only after the hydrogen in its core runs out, so Q comes before S."
+     "why": "The star becomes a red supergiant only after the hydrogen in its core runs out, so Q comes before S. The core collapse (R) sets off the supernova (P), so R comes before P."
     },
     {
-     "t": "Q, S, P, R",
+     "t": "Q, R, P, S",
      "ok": false,
-     "why": "The core collapses first, and that collapse sets off the supernova explosion, so R comes before P."
+     "why": "The red supergiant stage, where heavier elements are made, comes before the core collapses. The supernova is the last of these events."
     },
     {
-     "t": "Q, R, S, P",
+     "t": "R, Q, S, P",
      "ok": false,
-     "why": "The red supergiant stage, where heavier elements are made, comes before the core finally collapses."
+     "why": "The core collapses near the very end, just before the supernova. First the hydrogen runs out (Q) and the star becomes a red supergiant (S)."
     }
    ],
-   "feedback": "Hydrogen in the core runs out (Q), the star swells into a red supergiant where heavier elements are made (S), the core collapses (R), and the star explodes as a supernova (P). Swapping the red supergiant and the hydrogen running out is a common exam mistake.",
+   "feedback": "Hydrogen in the core runs out (Q), the star swells into a red supergiant where heavier elements are made (S), the core collapses (R), and the star explodes as a supernova (P). Muddling the order of these events is a common exam mistake.",
    "key_terms": [
     "red supergiant",
     "supernova"
@@ -13380,9 +14285,9 @@
       "why": "Brightness doesn't decide how a star ends. Its mass does."
      },
      {
-      "t": "A star much older than the Sun will end in a supernova.",
+      "t": "A star much smaller in mass than the Sun will end in a supernova.",
       "ok": false,
-      "why": "Age doesn't decide how a star ends. Its mass does."
+      "why": "Stars with small masses end gently as white dwarfs. Only stars much greater in mass than the Sun explode."
      }
     ]
    },
@@ -13476,7 +14381,11 @@
     "uniform",
     "set distance",
     "given",
-    "chosen"
+    "chosen",
+    "certain",
+    "certain distance",
+    "equal",
+    "equal distance"
    ],
    "reject": [
     "close",
@@ -13514,7 +14423,10 @@
      "ten parsecs",
      "32.6 light years",
      "standard distance",
-     "agreed"
+     "agreed",
+     "certain",
+     "a certain distance",
+     "equal"
     ],
     "wrong": [
      "close",
@@ -13594,6 +14506,12 @@
     ],
     [
      "particular"
+    ],
+    [
+     "certain"
+    ],
+    [
+     "equal"
     ]
    ],
    "reject_words": [
@@ -13614,7 +14532,7 @@
    "spec": "P8.11",
    "type": "mcq",
    "level": 2,
-   "stem": "The absolute magnitudes of four stars are given. Which star gives out the most light?",
+   "stem": "Four stars have these approximate absolute magnitudes. Which star gives out the most light?",
    "options": [
     {
      "t": "{k}: {km}",
@@ -13650,8 +14568,8 @@
     {
      "k": "Rigel",
      "km": "−7.8",
-     "d1": "Sirius A",
-     "m1": "+1.4",
+     "d1": "Aldebaran",
+     "m1": "−0.6",
      "d2": "The Sun",
      "m2": "+4.8",
      "d3": "Proxima Centauri",
@@ -13811,21 +14729,21 @@
       "sup": "{s}"
      },
      {
-      "t": "Negative absolute magnitudes mean dimmer stars.",
+      "t": "Smaller numbers on a scale mean less light.",
       "ok": false,
       "why": "That is the student's mistake. The magnitude scale runs backwards: lower, more negative values mean brighter stars.",
       "sup": "The Sun"
      },
      {
-      "t": "A negative value shows the star is moving away from us.",
+      "t": "Negative values mean a star is moving away.",
       "ok": false,
       "why": "Absolute magnitude is about brightness, not movement. Lower means brighter.",
       "sup": "The Sun"
      },
      {
-      "t": "Absolute magnitude depends only on a star's colour.",
+      "t": "Stars at the same distance look equally bright.",
       "ok": false,
-      "why": "Absolute magnitude measures brightness at a standard distance, not colour.",
+      "why": "Only if they give out the same light. Different absolute magnitudes mean they would look different at the same distance.",
       "sup": "Both the same"
      }
     ]
@@ -13870,27 +14788,27 @@
    "spec": "P8.11",
    "type": "mcq",
    "level": 2,
-   "stem": "Why do astronomers compare stars using absolute magnitude, not how bright the stars look from the Earth?",
+   "stem": "Astronomers compare stars using absolute magnitude, not how bright the stars look from the Earth. What does this take out of the comparison?",
    "options": [
     {
-     "t": "How bright a star looks also depends on its distance from us.",
+     "t": "Differences in the stars' distances",
      "ok": true,
      "why": ""
     },
     {
-     "t": "How bright a star looks also depends on its surface temperature.",
+     "t": "Differences in the stars' temperatures",
      "ok": false,
-     "why": "Absolute magnitude depends on the light the star gives out, which does depend on temperature. Absolute magnitude removes the effect of distance."
+     "why": "A hotter star gives out more light, so temperature still affects absolute magnitude. What absolute magnitude takes out is distance."
     },
     {
-     "t": "How bright a star looks also depends on the size of the telescope.",
+     "t": "Differences in the stars' sizes",
      "ok": false,
-     "why": "A bigger telescope collects more light from every star alike. The problem absolute magnitude solves is that stars are at different distances."
+     "why": "A larger star gives out more light, so size still affects absolute magnitude. What absolute magnitude takes out is distance."
     },
     {
-     "t": "How bright a star looks also depends on the star's age.",
+     "t": "Differences in the stars' ages",
      "ok": false,
-     "why": "Age can change the light a star gives out, and absolute magnitude still shows that. What it removes is the effect of distance."
+     "why": "A star's age can change the light it gives out, and absolute magnitude still shows that. What it takes out is distance."
     }
    ],
    "feedback": "A nearby dim star can look brighter than a distant bright one. Absolute magnitude imagines every star at the same standard distance, so the comparison shows only the light each star gives out.",
@@ -14062,27 +14980,27 @@
    "spec": "P8.11",
    "type": "mcq",
    "level": 3,
-   "stem": "Star X has an absolute magnitude of {m}. Suppose star X were moved to twice its present distance from the Earth. What would its absolute magnitude be?",
+   "stem": "Star X has an absolute magnitude of {m}. Suppose star X were moved to twice its present distance from the Earth. What would happen to its absolute magnitude?",
    "options": [
     {
-     "t": "{m}",
+     "t": "It would be the same number",
      "ok": true,
      "why": ""
     },
     {
-     "t": "{m2}",
+     "t": "It would be a larger number",
      "ok": false,
-     "why": "Moving the star changes how bright it looks from the Earth, but absolute magnitude always uses the same standard distance, so it stays {m}."
+     "why": "The star would look dimmer from the Earth, but absolute magnitude always uses the same standard distance, so it stays {m}."
     },
     {
-     "t": "{m3}",
+     "t": "It would be a smaller number",
      "ok": false,
      "why": "Absolute magnitude doesn't depend on the star's real distance: it is the brightness at a standard distance, so it stays {m}."
     },
     {
-     "t": "{m4}",
+     "t": "It would be twice the number",
      "ok": false,
-     "why": "Absolute magnitude doesn't depend on the star's real distance: it is the brightness at a standard distance, so it stays {m}."
+     "why": "Doubling the distance doesn't double anything here: absolute magnitude is the brightness at a standard distance, so it stays {m}."
     }
    ],
    "feedback": "Absolute magnitude imagines the star at a standard distance, so moving it doesn't change it: still {m}. Only how bright it looks from the Earth would change.",
@@ -14095,22 +15013,13 @@
    ],
    "variants": [
     {
-     "m": "−1",
-     "m2": "−2",
-     "m3": "+1",
-     "m4": "0"
+     "m": "−1"
     },
     {
-     "m": "+3",
-     "m2": "+6",
-     "m3": "+1.5",
-     "m4": "+4"
+     "m": "+3"
     },
     {
-     "m": "−4",
-     "m2": "−8",
-     "m3": "−2",
-     "m4": "−5"
+     "m": "−4"
     }
    ],
    "use": [
@@ -14183,14 +15092,9 @@
       "why": ""
      },
      {
-      "t": "The lower the absolute magnitude, the closer the star.",
+      "t": "The lower the absolute magnitude, the dimmer the star.",
       "ok": false,
-      "why": "Absolute magnitude imagines every star at the same distance, so it doesn't show how close a star is."
-     },
-     {
-      "t": "The lower the absolute magnitude, the hotter the star.",
-      "ok": false,
-      "why": "Absolute magnitude is about brightness, not temperature: a very bright red giant is cool."
+      "why": "That says the same as the student's line, the other way round. On the magnitude scale, lower (more negative) means brighter."
      },
      {
       "t": "The larger the absolute magnitude, the closer the star.",
@@ -14253,14 +15157,14 @@
      "why": "The magnitude scale runs backwards: +1 is brighter than +10."
     },
     {
+     "t": "A star of absolute magnitude −5 is brighter than one of −1.",
+     "ok": true,
+     "why": ""
+    },
+    {
      "t": "It is the brightness of a star seen from the Earth.",
      "ok": false,
      "why": "That depends on distance too. Absolute magnitude is the brightness at a standard distance."
-    },
-    {
-     "t": "A negative absolute magnitude means the star is moving away.",
-     "ok": false,
-     "why": "Absolute magnitude is about brightness, not movement. Negative values are very bright stars."
     }
    ],
    "feedback": "Absolute magnitude is the brightness a star would have at a standard distance. The lower (more negative) the number, the brighter the star.",
@@ -14286,7 +15190,7 @@
    "spec": "P8.11",
    "type": "mcq",
    "level": 3,
-   "stem": "From the Earth, {n} looks brighter than {f}. Yet {f} has a much lower absolute magnitude ({fm}) than {n} ({nm}). What explains this?",
+   "stem": "From the Earth, {n} looks brighter than {f}. Yet {f} has a much lower absolute magnitude (about {fm}) than {n} (about {nm}). What explains this?",
    "options": [
     {
      "t": "{n} is much closer to the Earth than {f}.",
@@ -14400,46 +15304,49 @@
    "spec": "P8.11",
    "type": "spot",
    "level": 3,
-   "stem": "Spot the error. Stars P and Q have the same absolute magnitude. Star P looks brighter from the Earth than star Q. A student compares them.",
+   "stem": "Spot the error. Star P has an absolute magnitude of −3. Star Q has an absolute magnitude of +2. From the Earth, they look equally bright. A student compares them.",
    "lines": [
     "Absolute magnitude is the brightness at a standard distance.",
-    "P and Q have the same absolute magnitude.",
-    "So P and Q give out the same amount of light.",
-    "So P must be further away than Q."
+    "P has the lower absolute magnitude, so P gives out less light than Q.",
+    "P and Q look equally bright from the Earth.",
+    "So P must be closer than Q."
    ],
-   "wrong": 3,
+   "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So P must be closer than Q.",
+      "t": "P has the lower absolute magnitude, so P gives out more light than Q.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So P must be hotter than Q.",
+      "t": "P has the higher absolute magnitude, so P gives out less light than Q.",
       "ok": false,
-      "why": "Absolute magnitude and how bright a star looks don't show temperature. The difference comes from distance."
+      "why": "−3 is lower than +2, so P has the lower absolute magnitude. Lower means brighter: P gives out more light."
      },
      {
-      "t": "So P must be the same distance away as Q.",
+      "t": "P has the lower absolute magnitude, so P gives out the same light as Q.",
       "ok": false,
-      "why": "At the same distance, equal stars would look equally bright. P looks brighter, so it is closer."
+      "why": "Different absolute magnitudes mean different amounts of light given out. Looking equally bright comes from their different distances."
      },
      {
-      "t": "So P must be larger than Q.",
+      "t": "P has the higher absolute magnitude, so P is closer than Q.",
       "ok": false,
-      "why": "They give out the same light, so the difference in how bright they look comes from distance, not size."
+      "why": "−3 is lower than +2. And absolute magnitude imagines every star at the same standard distance, so it says nothing about how close a star really is."
      }
     ]
    },
-   "feedback": "Lines 1 to 3 are right. Two stars giving out the same light look different only because of distance: the brighter-looking star, P, is closer.",
+   "feedback": "The magnitude scale runs backwards: P's lower value (−3) means it gives out more light than Q. To look only as bright as Q, P must be further away, so line 4 is wrong because of line 2.",
    "key_terms": [
     "absolute magnitude",
     "standard distance"
    ],
    "use": [
     "practice"
+   ],
+   "carried": [
+    3
    ],
    "source": "original",
    "route": "4PH1"
@@ -14526,7 +15433,7 @@
    "type": "typed",
    "level": 1,
    "stem": "On an HR diagram, on which side are the stars with the hottest surfaces?",
-   "answer_hint": "Left or right",
+   "answer_hint": "A short phrase",
    "accept": [
     "left",
     "left hand side",
@@ -14592,8 +15499,8 @@
     "right hand side": "Temperature decreases to the right, so the coolest stars are on the right. The hottest are on the left.",
     "top right": "Top right is where cool, bright red giants are. The hottest stars are on the left.",
     "bottom right": "Bottom right is where cool, dim red stars are. The hottest stars are on the left.",
-    "top left": "Hot stars run down the whole left-hand side, including the white dwarfs at the bottom. Give the side: the left.",
-    "upper left": "Hot stars run down the whole left-hand side, including the white dwarfs at the bottom. Give the side: the left.",
+    "top left": "In the exam, 'top left' lost this mark: hot stars run down the whole left-hand side, including the white dwarfs at the bottom. Give the side: the left.",
+    "upper left": "In the exam, 'top left' lost this mark: hot stars run down the whole left-hand side, including the white dwarfs at the bottom. Give the side: the left.",
     "bottom left": "Hot stars run down the whole left-hand side, from the top down to the white dwarfs. Give the side: the left.",
     "lower left": "Hot stars run down the whole left-hand side, from the top down to the white dwarfs. Give the side: the left.",
     "top": "The top is where the brightest stars are, which can be hot or cool. Temperature runs across: the hottest are on the left.",
@@ -15358,17 +16265,17 @@
       "why": ""
      },
      {
-      "t": "Surface temperature decreases from top to bottom.",
+      "t": "Surface temperature decreases from right to left.",
+      "ok": false,
+      "why": "That says the same as the student's line: hottest on the right. Temperature decreases from left to right, with the hottest stars on the left."
+     },
+     {
+      "t": "Surface temperature increases from bottom to top.",
       "ok": false,
       "why": "Temperature runs across the diagram, not up it: it decreases from left to right."
      },
      {
-      "t": "Absolute magnitude increases from left to right.",
-      "ok": false,
-      "why": "Absolute magnitude is on the vertical axis. Temperature runs across, decreasing to the right."
-     },
-     {
-      "t": "Absolute magnitude decreases from left to right.",
+      "t": "Absolute magnitude increases from right to left.",
       "ok": false,
       "why": "Absolute magnitude is on the vertical axis. Temperature runs across, decreasing to the right."
      }
@@ -15491,7 +16398,9 @@
     "white dwarf stars",
     "white dwarf star",
     "whitedwarf",
-    "white dwarves"
+    "white dwarves",
+    "white drawf",
+    "white drawfs"
    ],
    "reject": [
     "red giant",
@@ -15518,7 +16427,9 @@
      "white dwarf stars",
      "whit dwarf",
      "white dwarff",
-     "a white dwarf"
+     "a white dwarf",
+     "white drawf",
+     "white drawfs"
     ],
     "wrong": [
      "red giant",
@@ -15574,6 +16485,10 @@
     [
      "white",
      "dwarves"
+    ],
+    [
+     "white",
+     "drawf"
     ]
    ],
    "reject_words": [
@@ -15868,7 +16783,7 @@
    "stem": "Spot the error. A student describes where three types of star are on an HR diagram.",
    "lines": [
     "The main sequence runs from the top left to the bottom right.",
-    "White dwarfs are in the top right, because they are hot and dim.",
+    "White dwarfs are in the bottom right, because they are hot and dim.",
     "Red giants are in the top right, because they are cool and bright."
    ],
    "wrong": 1,
@@ -15881,19 +16796,19 @@
       "why": ""
      },
      {
-      "t": "White dwarfs are in the bottom right, because they are hot and dim.",
+      "t": "White dwarfs are in the bottom right, because they are cool and dim.",
       "ok": false,
-      "why": "Right is the cool side. Hot stars are on the left."
+      "why": "White dwarfs are hot, not cool. Hot stars are on the left: right is the cool side."
+     },
+     {
+      "t": "White dwarfs are in the top left, because they are hot and dim.",
+      "ok": false,
+      "why": "The top is where the brightest stars are. Dim stars are at the bottom."
      },
      {
       "t": "White dwarfs are in the bottom left, because they are cool and dim.",
       "ok": false,
       "why": "Bottom left is the right place, but white dwarfs are hot: that is why they are on the left."
-     },
-     {
-      "t": "White dwarfs are in the bottom right, because they are cool and dim.",
-      "ok": false,
-      "why": "White dwarfs are hot, not cool, so they are on the left: right is the cool side."
      }
     ]
    },
@@ -16347,9 +17262,9 @@
      "why": ""
     },
     {
-     "t": "Where its motion is directly towards the Earth",
+     "t": "Where its motion is across our line of sight",
      "ok": false,
-     "why": "Moving towards the Earth gives a blue-shift: shorter wavelengths."
+     "why": "Moving sideways, across our line of sight, the star is neither moving away nor towards us, so there is no shift."
     },
     {
      "t": "Where its distance to the Earth is greatest",
@@ -16390,9 +17305,9 @@
      "why": ""
     },
     {
-     "t": "Lower than given out as it comes closer, then higher as it moves away",
+     "t": "Lower than given out as it comes closer, then the same as it moves away",
      "ok": false,
-     "why": "It is the other way round. Waves from a source moving towards you are squashed: higher frequency. Moving away: lower."
+     "why": "Waves from a source moving towards you are squashed: higher frequency. Moving away stretches them: lower frequency."
     },
     {
      "t": "Higher than given out as it comes closer, then the same as it moves away",
@@ -16420,8 +17335,8 @@
      "sound": "siren"
     },
     {
-     "veh": "racing car",
-     "sound": "engine"
+     "veh": "ambulance",
+     "sound": "siren"
     }
    ],
    "use": [
@@ -16451,9 +17366,9 @@
      "why": ""
     },
     {
-     "t": "Lines in its spectrum are at shorter wavelengths than in a laboratory.",
+     "t": "Lines in its spectrum are brighter than in a laboratory.",
      "ok": false,
-     "why": "Shorter wavelengths (blue-shift) show a galaxy moving towards us."
+     "why": "How bright the lines are depends on how much light reaches us, not on movement. Moving away shifts the lines to longer wavelengths."
     },
     {
      "t": "The galaxy looks dimmer than galaxies near it in the sky.",
@@ -16461,9 +17376,9 @@
      "why": "Looking dim could mean it is far away or gives out less light. It says nothing about movement."
     },
     {
-     "t": "The galaxy looks smaller than galaxies near it in the sky.",
+     "t": "Lines in its spectrum are wider than in a laboratory.",
      "ok": false,
-     "why": "Looking small could mean it is far away or just small. It says nothing about movement."
+     "why": "Moving away shifts every line to a longer wavelength; it doesn't make the lines wider."
     },
     {
      "t": "The galaxy's light reaches us more slowly than light from the Sun.",
@@ -16509,9 +17424,9 @@
       "why": ""
      },
      {
-      "t": "Red-shift happens when a galaxy is moving towards the Earth.",
+      "t": "Red-shift happens when a galaxy's light passes through dust.",
       "ok": false,
-      "why": "A galaxy moving towards us gives blue-shift: shorter wavelengths."
+      "why": "Dust can dim light, but it doesn't shift every line to a longer wavelength. Red-shift is caused by the galaxy moving away."
      },
      {
       "t": "Red-shift happens when a galaxy contains mostly red stars.",
@@ -16688,20 +17603,20 @@
    },
    "variants": [
     {
-     "q": "In a laboratory, a hydrogen line has a wavelength of 656 nm. In the light from a distant galaxy, this line is red-shifted by 3.28 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
+     "q": "In a laboratory, a hydrogen line has a wavelength of 656 nm. In the light from a distant galaxy, this line is red-shifted by 29.52 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
      "L0": 656,
-     "D": 3.28,
-     "L": 659.28,
+     "D": 29.52,
+     "L": 685.52,
      "C": 300000000.0,
-     "answer": 1500000
+     "answer": 13500000
     },
     {
-     "q": "In a laboratory, a hydrogen line has a wavelength of 486 nm. In the light from a distant galaxy, this line is red-shifted by 4.86 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
+     "q": "In a laboratory, a hydrogen line has a wavelength of 486 nm. In the light from a distant galaxy, this line is red-shifted by 7.29 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
      "L0": 486,
-     "D": 4.86,
-     "L": 490.86,
+     "D": 7.29,
+     "L": 493.29,
      "C": 300000000.0,
-     "answer": 3000000
+     "answer": 4500000
     },
     {
      "q": "In a laboratory, a sodium line has a wavelength of 589 nm. In the light from a distant galaxy, this line is red-shifted by 11.78 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
@@ -16720,12 +17635,12 @@
      "answer": 12000000
     },
     {
-     "q": "In a laboratory, a hydrogen line has a wavelength of 434 nm. In the light from a distant galaxy, this line is red-shifted by 1.302 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
+     "q": "In a laboratory, a hydrogen line has a wavelength of 434 nm. In the light from a distant galaxy, this line is red-shifted by 8.68 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
      "L0": 434,
-     "D": 1.302,
-     "L": 435.302,
+     "D": 8.68,
+     "L": 442.68,
      "C": 300000000.0,
-     "answer": 900000
+     "answer": 6000000
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 656 nm. In the light from a distant galaxy, this line is red-shifted by 9.84 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
@@ -16747,6 +17662,7 @@
      "D*C",
      "L0/D*C",
      "D/L0",
+     "D/(L0+D)*C",
      "L/L0*C",
      "D*1e-9/L0*C",
      "D/L0*C/1000",
@@ -17160,14 +18076,14 @@
    },
    "variants": [
     {
-     "q": "In a laboratory, a hydrogen line has a wavelength of 656 nm. A galaxy is moving away from the Earth at 3000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
+     "q": "In a laboratory, a hydrogen line has a wavelength of 656 nm. A galaxy is moving away from the Earth at 9000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
      "L0": 656,
-     "D": 6.56,
-     "L": 662.56,
-     "V": 3000000.0,
-     "VK": 3000.0,
+     "D": 19.68,
+     "L": 675.68,
+     "V": 9000000.0,
+     "VK": 9000.0,
      "C": 300000000.0,
-     "answer": 662.56
+     "answer": 675.68
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 486 nm. A galaxy is moving away from the Earth at 12 000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
@@ -17190,14 +18106,14 @@
      "answer": 597.835
     },
     {
-     "q": "In a laboratory, a calcium line has a wavelength of 393 nm. A galaxy is moving away from the Earth at 9000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
+     "q": "In a laboratory, a calcium line has a wavelength of 393 nm. A galaxy is moving away from the Earth at 6000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
      "L0": 393,
-     "D": 11.79,
-     "L": 404.79,
-     "V": 9000000.0,
-     "VK": 9000.0,
+     "D": 7.86,
+     "L": 400.86,
+     "V": 6000000.0,
+     "VK": 6000.0,
      "C": 300000000.0,
-     "answer": 404.79
+     "answer": 400.86
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 434 nm. A galaxy is moving away from the Earth at 7500 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
@@ -17429,27 +18345,27 @@
    },
    "variants": [
     {
-     "d": 250,
-     "D": 9,
-     "answer": 5400000,
+     "d": 200,
+     "D": 8,
+     "answer": 4800000,
      "C": 300000000.0
     },
     {
-     "d": 500,
-     "D": 18,
-     "answer": 10800000,
+     "d": 400,
+     "D": 16,
+     "answer": 9600000,
      "C": 300000000.0
     },
     {
-     "d": 750,
-     "D": 27,
-     "answer": 16200000,
+     "d": 600,
+     "D": 24,
+     "answer": 14400000,
      "C": 300000000.0
     },
     {
-     "d": 1000,
-     "D": 36,
-     "answer": 21600000,
+     "d": 800,
+     "D": 32,
+     "answer": 19200000,
      "C": 300000000.0
     }
    ],
@@ -17488,7 +18404,7 @@
        ],
        [
         1000,
-        36
+        40
        ]
       ]
      }
@@ -17680,41 +18596,41 @@
    "spec": "P8.16",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. In a laboratory, a hydrogen line has a wavelength of 656 nm. In light from a galaxy, the line is at 669.12 nm. Take the speed of light as 3.0 × 10⁸ m/s. A student calculates the galaxy's velocity.",
+   "stem": "Spot the error. In a laboratory, a hydrogen line has a wavelength of 656 nm. In light from a galaxy, the line is at 682.24 nm. Take the speed of light as 3.0 × 10⁸ m/s. A student calculates the galaxy's velocity.",
    "lines": [
-    "Δλ = 669.12 − 656",
-    "= 13.12 nm",
+    "Δλ = 682.24 − 656",
+    "= 26.24 nm",
     "v = Δλ ÷ λ₀ × c",
-    "= 13.12 ÷ 669.12 × 3.0 × 10⁸",
-    "= 5.88 × 10⁶ m/s"
+    "= 26.24 ÷ 682.24 × 3.0 × 10⁸",
+    "= 1.15 × 10⁷ m/s"
    ],
    "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 13.12 ÷ 656 × 3.0 × 10⁸",
+      "t": "= 26.24 ÷ 656 × 3.0 × 10⁸",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 669.12 ÷ 656 × 3.0 × 10⁸",
+      "t": "= 682.24 ÷ 656 × 3.0 × 10⁸",
       "ok": false,
-      "why": "Use the change in wavelength, 13.12 nm, not the observed wavelength."
+      "why": "Use the change in wavelength, 26.24 nm, on top, not the observed wavelength. This gives a speed faster than light."
      },
      {
-      "t": "= 656 ÷ 13.12 × 3.0 × 10⁸",
+      "t": "= 656 ÷ 26.24 × 3.0 × 10⁸",
       "ok": false,
-      "why": "That is upside down: Δλ goes on top, λ₀ underneath."
+      "why": "That is upside down: Δλ goes on top, λ₀ underneath. This gives a speed faster than light."
      },
      {
-      "t": "= 13.12 × 669.12 ÷ 3.0 × 10⁸",
+      "t": "= 26.24 ÷ 682.24 ÷ (3.0 × 10⁸)",
       "ok": false,
-      "why": "Divide by the reference wavelength, 656 nm, and multiply by c."
+      "why": "Multiplying by c was right. The mistake is underneath: λ₀ is the reference wavelength, 656 nm, not the observed 682.24 nm."
      }
     ]
    },
-   "feedback": "λ₀ is the reference (laboratory) wavelength, 656 nm, not the observed 669.12 nm. v = 13.12 ÷ 656 × 3.0 × 10⁸ = 6.0 × 10⁶ m/s.",
+   "feedback": "λ₀ is the reference (laboratory) wavelength, 656 nm, not the observed 682.24 nm. v = 26.24 ÷ 656 × 3.0 × 10⁸ = 1.2 × 10⁷ m/s.",
    "key_terms": [
     "reference wavelength",
     "red-shift"
@@ -17740,43 +18656,43 @@
    "spec": "P8.16",
    "type": "spot",
    "level": 3,
-   "stem": "Spot the error. In a laboratory, a calcium line has a wavelength of 393 nm. A galaxy is moving away from the Earth at 9000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. A student calculates the wavelength of the line in light from the galaxy.",
+   "stem": "Spot the error. In a laboratory, a calcium line has a wavelength of 393 nm. A galaxy is moving away from the Earth at 3000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. A student calculates the wavelength of the line in light from the galaxy.",
    "lines": [
-    "v = 9000 × 1000",
-    "= 9.0 × 10⁶ m/s",
+    "v = 3000 × 1000",
+    "= 3.0 × 10⁶ m/s",
     "Δλ = λ₀ × v ÷ c",
-    "= 393 × 9.0 × 10⁶ ÷ 3.0 × 10⁸",
-    "= 11.79 nm",
-    "λ = 393 − 11.79",
-    "= 381.21 nm"
+    "= 393 × 3.0 × 10⁶ ÷ (3.0 × 10⁸)",
+    "= 3.93 nm",
+    "λ = 393 − 3.93",
+    "= 389.07 nm"
    ],
    "wrong": 5,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "λ = 393 + 11.79",
+      "t": "λ = 393 + 3.93",
       "ok": true,
       "why": ""
      },
      {
-      "t": "λ = 393 + 0.03",
+      "t": "λ = 393 + 0.01",
       "ok": false,
-      "why": "0.03 is v ÷ c, which has no unit. Add the change in wavelength, 11.79 nm."
+      "why": "0.01 is v ÷ c, which has no unit. Add the change in wavelength, 3.93 nm."
      },
      {
-      "t": "λ = 393 − 0.03",
+      "t": "λ = 3.93",
       "ok": false,
-      "why": "0.03 is v ÷ c, and the galaxy is moving away, so the wavelength gets longer: add 11.79 nm."
+      "why": "3.93 nm is the change in wavelength, not the new wavelength. Add it to the reference wavelength: 393 + 3.93."
      },
      {
-      "t": "λ = 393 ÷ 1.03",
+      "t": "λ = 393 − 0.01",
       "ok": false,
-      "why": "Dividing makes the wavelength shorter. Moving away gives a longer wavelength: 393 × 1.03, or 393 + 11.79."
+      "why": "0.01 is v ÷ c, which has no unit, and the galaxy is moving away, so the wavelength gets longer: add 3.93 nm."
      }
     ]
    },
-   "feedback": "Lines 1 to 5 are right. The galaxy is moving away, so its light is red-shifted to a longer wavelength: add the change. λ = 393 + 11.79 = 404.79 nm.",
+   "feedback": "Lines 1 to 5 are right. The galaxy is moving away, so its light is red-shifted to a longer wavelength: add the change. λ = 393 + 3.93 = 396.93 nm.",
    "key_terms": [
     "red-shift",
     "reference wavelength"
@@ -17823,12 +18739,12 @@
      {
       "t": "v × c = λ₀ ÷ Δλ",
       "ok": false,
-      "why": "Both sides are the wrong way round. Δλ ÷ λ₀ = v ÷ c."
+      "why": "The left side should be v ÷ c, and the right side is still upside down: Δλ ÷ λ₀ = v ÷ c."
      },
      {
-      "t": "c ÷ v = Δλ ÷ λ₀",
+      "t": "v ÷ c = λ₀ × Δλ",
       "ok": false,
-      "why": "The two sides must match: Δλ ÷ λ₀ = v ÷ c, small change over big wavelength, small speed over the speed of light."
+      "why": "Both sides are ratios: change in wavelength ÷ reference wavelength = velocity ÷ speed of light."
      }
     ]
    },
@@ -17907,9 +18823,9 @@
    "stem": "Spot the error. In a laboratory, a magnesium line has a wavelength of 518 nm. A galaxy is moving away at 4.5 × 10⁶ m/s. Take the speed of light as 3.0 × 10⁸ m/s. A student calculates the line's wavelength in light from the galaxy.",
    "lines": [
     "Δλ = λ₀ × v ÷ c",
-    "= 518 × 4.5 × 10⁶ ÷ 3.0 × 10⁸",
+    "= 518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸)",
     "= 0.777 nm",
-    "Wavelength = 518 + 0.777",
+    "λ = 518 + 0.777",
     "= 518.777 nm"
    ],
    "wrong": 2,
@@ -18416,7 +19332,12 @@
     "greater velocity",
     "higher velocity",
     "quicker",
-    "more quickly"
+    "more quickly",
+    "it moves away at twice the speed",
+    "twice the speed",
+    "double the speed",
+    "moving away at double the speed",
+    "twice the velocity"
    ],
    "reject": [
     "slower",
@@ -18446,7 +19367,11 @@
      "moving away more quickly",
      "twice as fast",
      "faster away from us",
-     "it is receding faster"
+     "it is receding faster",
+     "it moves away at twice the speed",
+     "double the speed",
+     "moving away at twice the velocity",
+     "it is going away at double speed"
     ],
     "wrong": [
      "slower",
@@ -18516,6 +19441,26 @@
     [
      "twice",
      "fast"
+    ],
+    [
+     "twice",
+     "speed"
+    ],
+    [
+     "twice",
+     "velocity"
+    ],
+    [
+     "double",
+     "speed"
+    ],
+    [
+     "double",
+     "velocity"
+    ],
+    [
+     "double",
+     "fast"
     ]
    ],
    "reject_words": [
@@ -18556,14 +19501,14 @@
       "why": ""
      },
      {
-      "t": "Distant galaxies have smaller wavelengths than nearer ones.",
+      "t": "Distant galaxies have larger blue-shifts than nearer ones.",
       "ok": false,
-      "why": "Light from distant galaxies is shifted to longer wavelengths, and by more than from nearer ones."
+      "why": "Line 1 is right: light from most galaxies is red-shifted, not blue-shifted. Distant galaxies have the larger red-shifts."
      },
      {
-      "t": "Nearer galaxies have larger wavelengths than distant ones.",
+      "t": "Nearer galaxies have larger blue-shifts than distant ones.",
       "ok": false,
-      "why": "It is the size of the red-shift that matters, and it is larger for distant galaxies."
+      "why": "Nearer galaxies are red-shifted too, just by less. Only a few very close galaxies, such as Andromeda, show blue-shift."
      },
      {
       "t": "Nearer galaxies have the same red-shifts as distant ones.",
@@ -18747,7 +19692,20 @@
     "it is lower",
     "reduced",
     "it decreased",
-    "it cooled"
+    "it cooled",
+    "less hot",
+    "it is less hot",
+    "it has got less hot",
+    "not as hot",
+    "it is not as hot",
+    "it is not as hot now",
+    "not as hot as it was",
+    "it is not as hot as it was",
+    "its not as hot",
+    "its not as hot now",
+    "it isnt as hot",
+    "isnt as hot",
+    "not as hot now"
    ],
    "reject": [
     "increased",
@@ -18779,7 +19737,12 @@
      "gone down",
      "it has cooled as it expanded",
      "it decreased because it expanded",
-     "much colder"
+     "much colder",
+     "less hot",
+     "it is not as hot",
+     "it's not as hot now",
+     "it isn't as hot",
+     "not as hot as it was"
     ],
     "wrong": [
      "increased",
@@ -18862,6 +19825,10 @@
     ],
     [
      "reduced"
+    ],
+    [
+     "less",
+     "hot"
     ]
    ],
    "reject_words": [
@@ -19002,9 +19969,9 @@
       "why": ""
      },
      {
-      "t": "Since then it has been shrinking and cooling.",
+      "t": "Since then it has been expanding and keeping its temperature.",
       "ok": false,
-      "why": "The universe has been expanding, not shrinking: galaxies are moving apart."
+      "why": "As the universe expanded, its energy spread out through more space, so it cooled."
      },
      {
       "t": "Since then it has been expanding and getting denser.",
@@ -19012,9 +19979,9 @@
       "why": "Expanding spreads the same matter through more space, so the universe gets less dense. It also cools."
      },
      {
-      "t": "Since then it has been shrinking and getting denser.",
+      "t": "Since then it has been expanding and gaining mass.",
       "ok": false,
-      "why": "The universe has been expanding and cooling, so it is getting less dense, not denser."
+      "why": "Expanding spreads the same matter through more space; it doesn't add mass. The mistake is about temperature: it has cooled."
      }
     ]
    },
@@ -19098,16 +20065,16 @@
     "small region",
     "dot",
     "spot",
-    "place",
-    "location",
     "speck",
     "point in space",
     "one point",
-    "very small point",
-    "area",
-    "tiny area"
+    "very small point"
    ],
    "reject": [
+    "area",
+    "tiny area",
+    "place",
+    "location",
     "explosion",
     "star",
     "galaxy",
@@ -19149,7 +20116,10 @@
      "black hole",
      "gas",
      "supernova",
-     "not a point"
+     "not a point",
+     "area",
+     "place",
+     "location"
     ]
    },
    "feedback": "The Big Bang theory says the universe began from a single point, extremely hot and dense, and has been expanding and cooling ever since.",
@@ -19157,6 +20127,10 @@
     "Big Bang"
    ],
    "reject_why": {
+    "area": "Too vague: use the word point. The universe began from a single point.",
+    "tiny area": "Too vague: use the word point. The universe began from a single point.",
+    "place": "Too vague: use the word point. The universe began from a single point.",
+    "location": "Too vague: use the word point. The universe began from a single point.",
     "explosion": "The Big Bang is often called an explosion, but the question asks what the universe started from: a single point.",
     "bang": "The question asks what the universe started from: a single point.",
     "big bang": "The question asks what the universe started from: a single point.",
@@ -19191,9 +20165,6 @@
     ],
     [
      "region"
-    ],
-    [
-     "area"
     ],
     [
      "dot"
@@ -19489,19 +20460,19 @@
       "why": ""
      },
      {
-      "t": "As it expanded, it got hotter.",
+      "t": "As it expanded, its mass got less.",
       "ok": false,
-      "why": "As it expanded, it cooled."
+      "why": "Expanding doesn't remove matter. The same mass spread through more space means it got less dense."
      },
      {
-      "t": "As it expanded, it got smaller.",
+      "t": "As it cooled, it got denser.",
       "ok": false,
-      "why": "Expanding means getting bigger, not smaller."
+      "why": "The universe cooled because it expanded, and expanding spreads the same matter out: it got less dense."
      },
      {
-      "t": "As it expanded, it got heavier.",
+      "t": "As it expanded, its density stayed the same.",
       "ok": false,
-      "why": "Expanding spreads the same matter out: it gets less dense."
+      "why": "The same matter spread through a bigger space means a lower density: it got less dense."
      }
     ]
    },
@@ -20181,19 +21152,19 @@
      "why": ""
     },
     {
-     "t": "The radiation has slowed down as it crossed space.",
+     "t": "The expansion of the universe has slowed the radiation down.",
+     "ok": false,
+     "why": "Radiation crosses space at the speed of light. The expansion has stretched its wavelength."
+    },
+    {
+     "t": "Dust in space has stretched its wavelength.",
+     "ok": false,
+     "why": "Dust can absorb some radiation, but it doesn't stretch the wavelength. The expansion of the universe did that."
+    },
+    {
+     "t": "Dust in space has slowed the radiation down.",
      "ok": false,
      "why": "Radiation crosses space at the speed of light. Its wavelength has been stretched by the expansion of the universe."
-    },
-    {
-     "t": "Dust in space has absorbed the shorter wavelengths.",
-     "ok": false,
-     "why": "CMB is detected evenly from every direction because space itself has expanded, stretching the wavelength."
-    },
-    {
-     "t": "The Earth's atmosphere has stretched its wavelength.",
-     "ok": false,
-     "why": "CMB is measured by satellites above the atmosphere too. The expansion of the universe stretched its wavelength."
     }
    ],
    "feedback": "As the universe expanded, the radiation's wavelength was stretched, from short wavelengths to microwaves. This fits the Big Bang theory.",
@@ -20443,19 +21414,19 @@
       "why": ""
      },
      {
-      "t": "As the universe expanded, the speed of the radiation got lower.",
+      "t": "As the universe expanded, the frequency of the radiation got higher.",
       "ok": false,
-      "why": "The radiation still travels at the speed of light. Its wavelength has been stretched."
+      "why": "Stretched waves have a longer wavelength and a lower frequency, not a higher one."
      },
      {
-      "t": "As the universe contracted, the wavelength of the radiation got longer.",
+      "t": "As the universe cooled, the wavelength of the radiation got shorter.",
       "ok": false,
-      "why": "The universe has expanded, not contracted."
+      "why": "Shorter waves couldn't become microwaves, which have longer wavelengths. Expansion stretched the radiation to longer wavelengths."
      },
      {
-      "t": "As the universe contracted, the speed of the radiation got lower.",
+      "t": "As the universe cooled, the speed of the radiation got lower.",
       "ok": false,
-      "why": "The universe has expanded, and the radiation still travels at the speed of light."
+      "why": "The radiation still travels at the speed of light. The expansion of the universe has stretched its wavelength."
      }
     ]
    },
@@ -20636,7 +21607,9 @@
     "the distance between them is increasing",
     "spreading apart",
     "moving apart from each other",
-    "receding from each other"
+    "receding from each other",
+    "diverging",
+    "they are diverging"
    ],
    "reject": [
     "moving away from us",
@@ -20667,7 +21640,8 @@
      "seperating",
      "moveing apart",
      "they are getting further apart from each other",
-     "all moving away from each other"
+     "all moving away from each other",
+     "diverging"
     ],
     "wrong": [
      "moving away from us",
@@ -20893,19 +21867,19 @@
       "why": ""
      },
      {
-      "t": "So the galaxies are all moving towards each other: the universe is contracting.",
+      "t": "So the galaxies are all moving towards the Earth: the universe is contracting.",
       "ok": false,
-      "why": "Red-shift shows galaxies moving away, not towards each other."
+      "why": "Red-shift shows galaxies moving away, not towards us."
      },
      {
-      "t": "So the galaxies are all moving away from the Sun, which is the centre.",
+      "t": "So the galaxies are all moving away from the Milky Way, the centre of the universe.",
       "ok": false,
-      "why": "No place is the centre: every galaxy sees the others moving away."
+      "why": "No galaxy is the centre: an observer in any galaxy would see the others moving away."
      },
      {
-      "t": "So the galaxies are all moving towards the Sun, which is the centre.",
+      "t": "So the galaxies are all moving away from one point, the centre of space.",
       "ok": false,
-      "why": "Red-shift shows galaxies moving away, and there is no centre."
+      "why": "The Big Bang wasn't an explosion at one place in space. Galaxies are moving apart from each other everywhere, so there is no centre."
      }
     ]
    },
@@ -21150,7 +22124,14 @@
     "getting further apart",
     "galaxies are getting further apart",
     "the distances are increasing",
-    "increase"
+    "increase",
+    "increased",
+    "they have increased",
+    "the galaxies are moving apart",
+    "moving apart",
+    "the universe is expanding",
+    "expanding",
+    "they are expanding"
    ],
    "reject": [
     "decreasing",
@@ -21177,7 +22158,10 @@
      "the distances are getting larger",
      "they are getting further apart",
      "increasing as the universe expands",
-     "the distances increase"
+     "the distances increase",
+     "increased",
+     "the galaxies are moving apart",
+     "the universe is expanding"
     ],
     "wrong": [
      "decreasing",
@@ -21227,6 +22211,9 @@
      "increases"
     ],
     [
+     "increased"
+    ],
+    [
      "bigger"
     ],
     [
@@ -21241,6 +22228,15 @@
     ],
     [
      "longer"
+    ],
+    [
+     "apart"
+    ],
+    [
+     "expanding"
+    ],
+    [
+     "expands"
     ]
    ],
    "reject_words": [
@@ -21281,19 +22277,19 @@
      "why": ""
     },
     {
-     "t": "Light from distant galaxies is red-shifted.",
+     "t": "Light from distant galaxies is not shifted.",
      "ok": false,
-     "why": "Red-shift shows galaxies moving away from each other: that is expansion, which is what we actually observe."
+     "why": "No shift would mean galaxies neither moving apart nor closer. Contraction would show as blue-shift: galaxies moving closer."
+    },
+    {
+     "t": "Light from distant galaxies is less red-shifted.",
+     "ok": false,
+     "why": "Any red-shift, however small, means moving away. Contraction would show as blue-shift: galaxies moving closer."
     },
     {
      "t": "Light from distant galaxies is dimmer.",
      "ok": false,
      "why": "Dimmer light could just mean further away. Contraction would show as blue-shift: galaxies moving closer."
-    },
-    {
-     "t": "Light from distant galaxies is redder.",
-     "ok": false,
-     "why": "Colour alone isn't the test. Contraction would show as blue-shift: galaxies moving closer."
     }
    ],
    "feedback": "If the universe were contracting, galaxies would be moving closer together and their light would be blue-shifted. We observe red-shift, so it is expanding.",

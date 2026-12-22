@@ -68,7 +68,7 @@ WIRE = {"x": "A straight wire lies across the page from left to right.",
         "z": "A straight wire passes through the page at right angles to it."}
 AXIS = {"right": "x", "left": "x", "top": "y", "bottom": "y", "out": "z", "into": "z"}
 SIDE = {"left": "on its left", "right": "on its right", "top": "on the side towards the top of the page",
-        "bottom": "on the side towards the bottom of the page", "out": "in front of the page (nearer to you)", "into": "behind the page"}
+        "bottom": "on the side towards the bottom of the page", "out": "in front of the page (nearer to you)", "into": "behind the page (further from you)"}
 ENDS = {"left": "its left-hand end", "right": "its right-hand end", "top": "its end nearer the top of the page",
         "bottom": "its end nearer the bottom of the page", "out": "its end in front of the page", "into": "its end behind the page"}
 
@@ -130,8 +130,8 @@ mcq("S48-02", "P6.12", 2, "A wire carrying a current lies between the poles of a
     [o("The magnetic field of the current interacts with the field of the magnet.", True),
      o("The wire cuts the field lines of the magnet, and this induces a force on it.",
        why="Cutting field lines is how a voltage is induced, not how this force arises. The current makes its own field, which interacts with the magnet's field."),
-     o("The magnet attracts the copper wire, as copper is a magnetic material.",
-       why="Copper is not a magnetic material. The force comes from the current: its field interacts with the magnet's field."),
+     o("The current makes the wire a magnet, which is attracted to the nearer pole.",
+       why="The current does make a field round the wire, but the wire isn't pulled towards a pole: the force is at right angles to the field. It comes from the two fields interacting."),
      o("The poles of the magnet are charged, and they attract the electrons.",
        why="Magnetic poles are not electric charges. The current in the wire makes a magnetic field, and this interacts with the magnet's field.")],
     "A current makes a magnetic field around the wire. This field interacts with the magnet's field, so there is a force on the wire: the motor effect.",
@@ -144,7 +144,7 @@ twotier("S48-03", "P6.12", 2,
          o("They act in the same direction", why="The current goes along one side and comes back along the other, so the forces are in opposite directions."),
          o("Only one side has a force on it", why="The same current flows all the way round the coil, so both long sides have a force on them.")],
         "Why?",
-        [o("The current flows in opposite directions in the two sides.", True, sup="They act in opposite directions"),
+        [o("The current flows along one side and back along the other.", True, sup="They act in opposite directions"),
          o("One side is nearer the north pole, the other nearer the south pole.",
            why="The field between the poles points the same way at both sides. What differs is the direction of the current.", sup="They act in opposite directions"),
          o("The current flows in the same direction in both sides.",
@@ -152,19 +152,19 @@ twotier("S48-03", "P6.12", 2,
          o("The current flows through only one side at a time.",
            why="The current flows all the way round the coil, through both sides at once.", sup="Only one side has a force on it")],
         "The current goes along one side of the coil and back along the other. By Fleming's left-hand rule the forces are opposite: one side is pushed up and the other down, so the coil turns.",
-        ["motor effect", "coil", "Fleming's left-hand rule"])
+        ["motor effect", "coil", "Fleming's left-hand rule"], not_with=["S48-11"])
 
-_CB = ["Reverses the current in the coil every half turn", "Presses on the turning ring to carry current to the coil",
-       "Keeps the coil turning at a steady speed", "Cleans dust off the coil as it turns"]
+_CB = ["To reverse the current in the coil every half turn", "To press on the turning ring and carry current to the coil",
+       "To keep the coil turning at a steady speed", "To hold the coil in place as it turns"]
 cols("S48-04", "P6.12", 1, "A simple d.c. motor has a split-ring commutator and two brushes. What is the job of each part? Choose one answer in each column.",
      [("Split-ring commutator", [o(_CB[0], True),
                                  o(_CB[1], why="That is the brushes' job. The split ring swaps the coil's connections every half turn, which reverses the current in the coil."),
                                  o(_CB[2], why="Neither part controls the speed. The split ring reverses the current every half turn so the coil keeps turning the same way."),
-                                 o(_CB[3], why="Nothing in the motor is there to clean it. The split ring reverses the current in the coil every half turn.")]),
+                                 o(_CB[3], why="The axle holds the coil. The split ring reverses the current in the coil every half turn.")]),
       ("Brushes", [o(_CB[0], why="That is the split ring's job. The brushes press on the split ring to carry current to and from the coil."),
                    o(_CB[1], True),
                    o(_CB[2], why="Neither part controls the speed. The brushes press on the split ring to carry current to and from the coil."),
-                   o(_CB[3], why="The brushes are not for cleaning. They are sliding contacts that carry current to and from the coil.")])],
+                   o(_CB[3], why="The axle holds the coil, not the brushes. They are sliding contacts that carry current to and from the coil.")])],
      "The brushes press on the split ring and carry current to and from the turning coil. Every half turn the split ring swaps contacts, reversing the current in the coil, so the coil keeps turning the same way.",
      ["split-ring commutator", "brushes", "d.c. motor"])
 
@@ -201,32 +201,32 @@ twotier("S48-06", "P6.12", 3,
         "A student builds a d.c. motor, but joins each end of the coil to its own complete metal ring instead of a split-ring commutator. "
         "The brushes press on the rings. The coil starts flat, in line with the field, and the supply is switched on.",
         "What does the coil do?",
-        [o("It turns until upright, rocks back and forth, then stops", True),
+        [o("It turns as far as upright, rocks, then stops there", True),
          o("It keeps turning in the same direction, but more slowly",
            why="It cannot keep turning: once past upright, the forces push it back, because the current in each side never reverses."),
-         o("It does not move at all",
+         o("It stays flat, in line with the field, and does not move",
            why="At the start the forces on the two sides are opposite, so they do turn the coil, as far as upright.")],
         "Why?",
         [o("The current in each side never reverses, so the forces push it back.", True,
-           sup="It turns until upright, rocks back and forth, then stops"),
-         o("The forces on the two sides act in the same direction, so they cancel out.",
-           why="The forces on the two sides act in opposite directions, so at first they turn the coil.", sup="It does not move at all"),
+           sup="It turns as far as upright, rocks, then stops there"),
+         o("The forces on the two sides are equal and opposite, so they cancel out.",
+           why="They are equal and opposite, but they act on opposite sides of the coil, so at first they turn it.", sup="It stays flat, in line with the field, and does not move"),
          o("Without a split ring, no current can reach the coil through the brushes.",
-           why="The brushes still touch the rings, so current flows. It just never reverses.", sup="It does not move at all"),
+           why="The brushes still touch the rings, so current flows. It just never reverses.", sup="It stays flat, in line with the field, and does not move"),
          o("The rings still reverse the current, but less smoothly than a split ring.",
            why="Whole rings never swap the connections, so the current in each side always flows the same way.", sup="It keeps turning in the same direction, but more slowly")],
         "Without a split ring the current in each side never reverses. The coil turns to upright, overshoots, and the forces then push it back, so it rocks and stops upright. The split ring reverses the current every half turn so the turning continues.",
         ["split-ring commutator", "d.c. motor", "coil"])
 
 twotier("S48-07", "P6.12", 2, "A loudspeaker has a coil fixed to a paper cone. The coil sits in the field of a permanent magnet.",
-        "Which type of current must flow in the coil to make a sound?",
+        "Which type of current must flow in the coil to make a steady note?",
         [o("Alternating current (a.c.)", True),
-         o("Direct current (d.c.)", why="A current in one direction gives a force in one direction: the cone moves once and stays there, so there is no sound."),
+         o("Direct current (d.c.)", why="A current in one direction gives a force in one direction: the cone moves once and stays there, so no note is made."),
          o("Either type works equally well", why="Only a current that keeps reversing makes the force keep reversing, so the cone vibrates.")],
         "Why?",
-        [o("It keeps reversing, so the push on the coil keeps reversing.", True, sup="Alternating current (a.c.)"),
-         o("It turns the coil into a permanent magnet that pulls the cone.",
-           why="The coil is a magnet only while current flows. The force comes from the motor effect, and it reverses as the current reverses.", sup="Alternating current (a.c.)"),
+        [o("Each time it reverses, the force on the coil reverses too.", True, sup="Alternating current (a.c.)"),
+         o("It keeps reversing, so the magnet's poles keep swapping over.",
+           why="The permanent magnet's poles never swap. The current in the coil reverses, so the force on the coil reverses.", sup="Alternating current (a.c.)"),
          o("Its direction never changes, so the force pushes the cone steadily.",
            why="A steady force pushes the cone out once and holds it. Sound needs the cone to vibrate back and forth.", sup="Direct current (d.c.)"),
          o("Any current makes a force on the coil, and a force is all that is needed.",
@@ -272,7 +272,7 @@ spot("S48-11", "P6.12", 2, "A student explains how a simple d.c. motor turns.",
       o("The forces on the two long sides act in the same direction, as they are next to opposite poles.",
         why="Forces in the same direction cannot turn the coil. The currents in the two sides are opposite, so the forces are opposite.")],
      "The current goes along one long side and back along the other, so the forces on them are opposite: one side is pushed up and the other down. That turns the coil. Forces in the same direction would not turn it.",
-     ["d.c. motor", "motor effect", "coil"])
+     ["d.c. motor", "motor effect", "coil"], not_with=["S48-03"])
 
 spot("S48-12", "P6.12", 2, "A student explains how a loudspeaker makes sound.",
      ["An alternating current flows in the coil.",
@@ -282,8 +282,8 @@ spot("S48-12", "P6.12", 2, "A student explains how a loudspeaker makes sound.",
      [o("The coil's magnetic field interacts with the magnet's field, so there is a force on the coil.", True),
       o("The coil's magnetic field interacts with the magnet's field, so a voltage is induced across it.",
         why="Interacting fields give a force (the motor effect). A voltage induced across the coil is not what drives the cone."),
-      o("The coil moves through the magnet's field lines, so a voltage is induced across it.",
-        why="That is electromagnetic induction. A loudspeaker uses the motor effect: a current in a field has a force on it."),
+      o("The magnet attracts the copper coil, so a voltage is induced across it.",
+        why="Copper isn't attracted by a magnet, and an induced voltage isn't what drives the cone. The coil's field interacts with the magnet's field, giving a force."),
       o("The coil moves through the magnet's field lines, so there is a force on the coil.",
         why="Moving through field lines describes induction. The force comes from the current's field interacting with the magnet's field.")],
      "A loudspeaker uses the motor effect, not induction: the field of the current in the coil interacts with the magnet's field, giving a force on the coil. As the a.c. reverses, the force reverses and the cone vibrates.",
@@ -335,7 +335,7 @@ for I, B, F0 in [("left", "into", None), ("out", "right", None), ("bottom", "out
 vmcq("S48-14", "P6.13", 2, "{txt} Which way does the current flow in the wire?", rows, "{fb}", ["Fleming's left-hand rule", "current"])
 
 SIDEANS = {"left": "To the left of the wire", "right": "To the right of the wire", "top": "Towards the top of the page",
-           "bottom": "Towards the bottom of the page", "out": "In front of the page", "into": "Behind the page"}
+           "bottom": "Towards the bottom of the page", "out": "In front of the page (nearer to you)", "into": "Behind the page (further from you)"}
 rows = []
 for I, F in [("right", "top"), ("into", "left"), ("top", "out"), ("left", "into")]:
     B = cross(F, I)
@@ -430,7 +430,7 @@ twotier("S48-20", "P6.14", 2,
          o("Towards the bottom of the page", why="Reversing the current reverses the force, but swapping the poles reverses it again."),
          o("There is no force now", why="The current still flows at right angles to a field, so there is still a force. The two changes reverse its direction twice.")],
         "Why?",
-        [o("Each change reverses the force, so together they cancel out.", True, sup="Towards the top of the page"),
+        [o("Each change reverses the force, so the second undoes the first.", True, sup="Towards the top of the page"),
          o("Only the current decides the direction, so reversing it reverses the force.",
            why="The field direction matters too. Swapping the poles reverses the field, which reverses the force back.", sup="Towards the bottom of the page"),
          o("Only the field decides the direction, so swapping the poles reverses the force.",
@@ -441,13 +441,13 @@ twotier("S48-20", "P6.14", 2,
         ["motor effect", "Fleming's left-hand rule"], not_with=["S48-19"])
 
 multi("S48-21", "P6.14", 2, "Which changes would make a simple d.c. motor turn faster? Choose all that apply.",
-      [o("Use a bigger current in the coil", True),
+      [o("Use a higher-voltage supply", True),
        o("Use a stronger magnet", True),
        o("Use a coil with more turns of wire", True),
-       o("Use a lower-voltage supply", why="A lower voltage drives a smaller current, so the forces on the coil are smaller and it turns more slowly."),
+       o("Use a bigger cell of the same voltage", why="The voltage is the same, so the current and the forces on the coil are the same. A bigger cell just lasts longer."),
        o("Reverse the connections to the cell", why="Reversing the current reverses the forces, so the motor turns the other way at the same speed."),
        o("Swap the positions of the magnet's poles", why="Reversing the field reverses the forces, so the motor turns the other way at the same speed.")],
-      "A bigger force turns the coil faster. The force is bigger with a bigger current, a stronger magnetic field, or more turns on the coil (each turn adds its own force). Reversing the current or the field only reverses the direction.",
+      "A bigger force turns the coil faster. The force is bigger with a bigger current (from a higher voltage), a stronger magnetic field, or more turns on the coil (each turn adds its own force). Reversing the current or the field only reverses the direction.",
       ["d.c. motor", "motor effect", "current"], not_with=["S48-22", "S48-62"])
 
 typed("S48-22", "P6.14", 2,
@@ -460,9 +460,11 @@ typed("S48-22", "P6.14", 2,
        "smaller current", "lower voltage", "bigger cone", "increase the number of coils", "use ac", "use dc", "reverse the current", "longer wire", "make the coil bigger", "bigger coil"],
       ["more turns", "Use more turns on the coil.", "increase the current", "a bigger current", "higher voltage", "Increase the voltage across the coil",
        "more turns of wire on the coil", "increase the number of turns on the coil", "use a larger current", "put a bigger current through it",
-       "increase current", "more tirns", "incrase the current", "a greater current in the coil", "more current through the coil"],
+       "increase current", "more tirns", "incrase the current", "a greater current in the coil", "more current through the coil",
+       "increase the potential difference", "use a bigger p.d.", "more windings", "increase the number of windings", "use a stronger current",
+       "a higher p.d. across the coil", "more windings on the coil"],
       ["more coils", "iron core", "bigger magnet", "stronger magnet", "fewer turns", "less current", "reverse the current", "bigger coil", "use a magnet",
-       "not more turns", "decrease the current", "lower the voltage"],
+       "not more turns", "decrease the current", "lower the voltage", "lower p.d.", "fewer windings", "reduce the potential difference"],
       "The force on the coil is bigger with a bigger current (from a bigger voltage) or more turns on the coil, as each turn has its own force. A stronger magnet would also work, but the magnet here must stay the same.",
       ["motor effect", "loudspeaker", "current"],
       rw={"more coils": "Say more turns on the coil. 'More coils' could mean extra separate coils.",
@@ -487,7 +489,11 @@ typed("S48-22", "P6.14", 2,
       accept_if=[["more", "turns"], ["increase", "turns"], ["extra", "turns"], ["number", "turns"], ["more", "current"], ["bigger", "current"],
                  ["larger", "current"], ["higher", "current"], ["greater", "current"], ["increase", "current"], ["increasing", "current"],
                  ["more", "voltage"], ["bigger", "voltage"], ["larger", "voltage"], ["higher", "voltage"], ["greater", "voltage"],
-                 ["increase", "voltage"], ["increasing", "voltage"], ["more", "coils", "wire"]],
+                 ["increase", "voltage"], ["increasing", "voltage"], ["more", "coils", "wire"],
+                 ["increase", "potential"], ["increasing", "potential"], ["bigger", "potential"], ["larger", "potential"], ["higher", "potential"],
+                 ["greater", "potential"], ["more", "potential"], ["increase", "pd"], ["increasing", "pd"], ["bigger", "pd"], ["larger", "pd"],
+                 ["higher", "pd"], ["greater", "pd"], ["more", "pd"], ["more", "windings"], ["number", "windings"], ["increase", "windings"],
+                 ["extra", "windings"], ["stronger", "current"]],
       reject_words=["fewer", "less", "smaller", "lower", "decrease", "reduce", "magnet", "core", "iron", "not", "reverse"],
       not_with=["S48-21", "S48-62"])
 
@@ -532,7 +538,7 @@ rows = [{"opts": ["Reversing the connections to the cell",
                   ("Adding more turns to the coil", "More turns make the forces bigger, so the motor turns faster the same way.")]}]
 vmcq("S48-26", "P6.14", 2, "Which change would make a simple d.c. motor turn the opposite way?", rows,
      "Reversing either the current or the field reverses the forces on the coil, so the motor turns the other way. Reversing both leaves it turning the same way.",
-     ["d.c. motor", "motor effect"], not_with=["S48-62"])
+     ["d.c. motor", "motor effect"], not_with=["S48-62", "S48-19", "S48-20"])
 
 # ---- Spot the error practice set ----
 spot("S48-61", "P6.13", 2, "A straight wire passes through the page at right angles to it, with the current flowing into the page. The north pole of a magnet is to the left of the wire and the south pole to the right. A student finds the force on the wire.",
@@ -554,8 +560,8 @@ spot("S48-62", "P6.14", 2, "A student plans how to make a simple d.c. motor turn
       "I could use more turns of wire on the coil."], 1,
      [o("I could increase the current in the coil.", True),
       o("I could swap the poles of the magnet round.", why="Reversing the field reverses the forces: the motor turns the other way at the same speed."),
-      o("I could use a lower-voltage supply.", why="A lower voltage gives a smaller current and a smaller force, so the motor turns more slowly."),
-      o("I could use a coil with fewer turns of wire.", why="Fewer turns means a smaller total force, so the motor turns more slowly.")],
+      o("I could use a bigger cell of the same voltage.", why="The voltage is the same, so the current and the forces are the same. A bigger cell just lasts longer."),
+      o("I could add a resistor to the circuit.", why="A resistor makes the current smaller, so the forces are smaller and the coil turns more slowly.")],
      "Reversing the cell reverses the current, which only reverses the direction the motor turns. A bigger current gives bigger forces, so the coil turns faster.",
      ["d.c. motor", "motor effect"], practice=True)
 
@@ -564,10 +570,10 @@ spot("S48-63", "P6.12", 2, "A student explains what the split-ring commutator an
       "Every half turn, the brushes swap to the other half of the split ring.",
       "This reverses the current in the coil.",
       "So the forces keep turning the coil the same way."], 0,
-     [o("The split ring turns with the coil, but the brushes don't.", True),
-      o("The brushes are fixed to the coil and turn with it.", why="If the brushes turned with the coil they would never swap halves, so the current would never reverse."),
-      o("The split ring is fixed in place while the coil turns.", why="The split ring is fixed to the coil's axle, so it turns with the coil. Only the brushes stay still."),
-      o("The coil, split ring and brushes all turn together.", why="Then the brushes would never swap halves of the ring. The brushes must stay still while the ring turns.")],
+     [o("The split ring turns with the coil, and the brushes stay still.", True),
+      o("The split ring turns with the coil, and the brushes turn with it.", why="If the brushes turned with the ring they would never swap halves, so the current would never reverse."),
+      o("The split ring stays still, and the brushes stay still too.", why="The split ring is fixed to the coil's axle, so it must turn with the coil. Only the brushes stay still."),
+      o("The split ring stays still, and the brushes turn the other way.", why="The split ring is fixed to the axle, so it turns with the coil. The brushes are fixed to the motor's frame and do not turn at all.")],
      "The split ring is fixed to the axle and turns with the coil. The brushes stay still and press on it, so every half turn they swap halves, reversing the current in the coil.",
      ["split-ring commutator", "brushes", "d.c. motor"], practice=True)
 
@@ -576,11 +582,11 @@ spot("S48-64", "P6.13", 3, "A motor's coil sits between the poles of a magnet, w
       "Left side: the force is towards the bottom of the page.",
       "Right side: the force is towards the top of the page.",
       "So the coil turns clockwise."], 3,
-     [o("So the coil turns anticlockwise.", True),
+     [o("So the coil turns anticlockwise, and keeps turning that way.", True),
       o("So the coil does not turn, as the forces are equal and opposite.", why="The forces act at opposite ends of the coil, so together they turn it."),
-      o("So the coil moves towards the top of the page.", why="Only the right side is pushed up. The left side is pushed down, so the coil turns."),
+      o("So the coil turns anticlockwise, then stops when upright.", why="Anticlockwise is right, but a motor's split ring reverses the current every half turn, so the coil keeps turning past upright."),
       o("So the coil turns clockwise, then stops when upright.", why="Left end going down and right end going up is anticlockwise. A split ring keeps it turning past upright.")],
-     "Lines 1 to 3 are right. The left end of the line moves down and the right end moves up: that is anticlockwise.",
+     "Lines 1 to 3 are right. The left end of the line moves down and the right end moves up: that is anticlockwise. The split ring reverses the current every half turn, so it keeps turning that way.",
      ["Fleming's left-hand rule", "coil"], practice=True)
 
 # =====================================================================
@@ -589,15 +595,16 @@ spot("S48-64", "P6.13", 3, "A motor's coil sits between the poles of a magnet, w
 
 typed("S49-01", "P6.15", 1, "A wire is moved through a magnetic field, and a voltmeter connected to the wire gives a reading. What is this process called?",
       "Two words",
-      ["electromagnetic induction", "induction", "electro magnetic induction", "electro-magnetic induction", "magnetic induction",
+      ["electromagnetic induction", "induction", "electro magnetic induction", "electro-magnetic induction",
        "the generator effect", "generator effect", "em induction", "electromagnetic induction effect"],
       ["motor effect", "the motor effect", "magnetism", "electromagnetism", "induced magnetism", "conduction", "static electricity",
        "electrostatic induction", "left hand rule", "flemings left hand rule", "electrolysis", "induced current", "induced voltage",
-       "magnetic effect", "dynamo", "magnetic field", "current", "voltage", "electromagnetic inductance", "inducing a voltage", "induced emf"],
+       "magnetic effect", "dynamo", "magnetic field", "current", "voltage", "electromagnetic inductance", "inducing a voltage", "induced emf",
+       "magnetic induction"],
       ["electromagnetic induction", "Electromagnetic Induction.", "induction", "electromagnetic inducton", "elecromagnetic induction",
        "electro-magnetic induction", "induction (electromagnetic)", "it is electromagnetic induction", "generator effect", "the induction"],
       ["motor effect", "magnetism", "electromagnetism", "induced magnetism", "conduction", "induced voltage", "not induction",
-       "electrostatic induction", "static"],
+       "electrostatic induction", "static", "magnetic induction"],
       "Moving a wire through a magnetic field, or changing the field through a coil, induces a voltage. This is electromagnetic induction.",
       ["electromagnetic induction", "induced voltage"],
       rw={"motor effect": "The motor effect is a force on a current in a field. Here movement makes a voltage: electromagnetic induction.",
@@ -620,45 +627,52 @@ typed("S49-01", "P6.15", 1, "A wire is moved through a magnetic field, and a vol
           "voltage": "Name the process that makes the voltage: electromagnetic induction.",
           "electromagnetic inductance": "Inductance is a different quantity. The process is electromagnetic induction.",
           "inducing a voltage": "That is what happens. Name the process: electromagnetic induction.",
-          "induced emf": "That is what is produced. Name the process: electromagnetic induction."},
+          "induced emf": "That is what is produced. Name the process: electromagnetic induction.",
+          "magnetic induction": "Say electromagnetic induction: magnetic induction could mean induced magnetism."},
       accept_if=[["induction"], ["generator", "effect"]],
       reject_words=["motor", "not", "electrostatic", "static", "magnetism"])
 
 _W = "the wire"
 rows = [
-    {"where": "a wire", "fb": "A voltage is induced across a wire only while it cuts field lines: it must move across the field, not along it.",
-     "opts": ["Moving the wire across the field lines between two poles",
-              ("Holding the wire still between two poles", "Nothing is moving, so no field lines are cut and no voltage is induced."),
-              ("Sliding the wire from one pole towards the other", "That is along the field lines, the wire cuts none of them, so no voltage is induced."),
-              ("Passing a steady current along the wire between two poles", "That gives a force on the wire (the motor effect), not an induced voltage.")]},
-    {"where": "a coil", "fb": "A voltage is induced when the magnetic field through a coil changes, for example as a magnet moves in or out.",
+    {"pre": "The north and south poles of a magnet face each other across a gap, one on the left and one on the right. A straight wire runs into the page, in the gap. ",
+     "where": "the wire", "fb": "A voltage is induced across a wire only while it cuts field lines: it must move across the field, not along it. Here the field runs across the gap from one pole to the other, so lifting the wire up cuts it.",
+     "opts": ["Lifting the wire straight up and out of the gap",
+              ("Holding the wire still in the gap", "Nothing is moving, so no field lines are cut and no voltage is induced."),
+              ("Moving the wire from one pole to the other", "That is along the field lines. The wire cuts none of them, so no voltage is induced."),
+              ("Passing a steady current along the wire in the gap", "That gives a force on the wire (the motor effect), not an induced voltage.")]},
+    {"pre": "", "where": "a coil", "fb": "A voltage is induced when the magnetic field through a coil changes, for example as a magnet moves in or out.",
      "opts": ["Pushing a bar magnet into the coil",
               ("Resting a bar magnet still inside the coil", "The field through the coil is not changing, so no voltage is induced."),
               ("Moving the coil and a magnet along together at the same speed", "They don't move relative to each other, so the field through the coil doesn't change."),
               ("Passing a steady current through the coil from a cell", "A steady current makes a steady field. Nothing changes, so no voltage is induced.")]},
-    {"where": "a coil", "fb": "A changing magnetic field through a coil induces a voltage. Switching an electromagnet on makes its field grow through the coil.",
+    {"pre": "", "where": "a coil", "fb": "A changing magnetic field through a coil induces a voltage. Switching an electromagnet on makes its field grow through the coil.",
      "opts": ["Switching on an electromagnet placed beside the coil",
               ("Leaving an electromagnet switched on beside the coil", "Once its current is steady, the field through the coil doesn't change, so no voltage is induced."),
               ("Resting a bar magnet still beside the coil", "A still magnet's field through the coil doesn't change, so no voltage is induced."),
               ("Holding the coil still, far from any magnet", "There is no changing field through the coil, so no voltage is induced.")]},
-    {"where": "a coil", "fb": "Any relative movement between a magnet and a coil changes the field through the coil and induces a voltage, moving in or out.",
+    {"pre": "", "where": "a coil", "fb": "Any relative movement between a magnet and a coil changes the field through the coil and induces a voltage, moving in or out.",
      "opts": ["Pulling a bar magnet out of the coil",
               ("Holding a bar magnet still inside the coil", "The field through the coil is not changing, so no voltage is induced."),
               ("Holding a bar magnet still just outside the coil", "The field through the coil is not changing, so no voltage is induced."),
               ("Passing a steady current through the coil from a cell", "A steady current makes a steady field. Nothing changes, so no voltage is induced.")]}]
-vmcq("S49-02", "P6.15", 1, "Which of these induces a voltage across {where}?", rows, "{fb}", ["induced voltage", "electromagnetic induction"])
+vmcq("S49-02", "P6.15", 1, "{pre}Which of these induces a voltage across {where}?", rows, "{fb}", ["induced voltage", "electromagnetic induction"])
 
 typed("S49-03", "P6.15", 1, "A coil is connected to a voltmeter, and a bar magnet sits near it. What must happen to the magnet or the coil for a voltage to be induced in the coil?",
       "A short phrase",
       ["one must move", "move", "relative movement", "relative motion", "the magnet must move", "the coil must move", "move the magnet", "move the coil",
        "they must move relative to each other", "movement", "one moves relative to the other", "the magnet moves into the coil",
-       "the magnet moves in or out of the coil", "push the magnet into the coil", "one of them must move"],
+       "the magnet moves in or out of the coil", "push the magnet into the coil", "one of them must move",
+       "push them together", "push the magnet and coil together", "bring them together", "bring the magnet and coil together",
+       "the magnet must move so that a current is induced", "the magnet must move so a current is induced", "move the magnet to induce a current",
+       "the magnet must be moved into the coil, not left still", "the magnet must be moved, not left still", "it must move, not stay still",
+       "the magnet must move, not stay still", "one of them must move, not stay still"],
       ["stay still", "stationary", "pass a current through the coil", "connect a battery", "touch", "heat it", "magnetise the coil", "nothing",
        "it must be magnetic", "the coil must be magnetic", "stronger magnet", "bigger magnet", "move them together"],
       ["the magnet must move", "One of them must move", "Move the magnet into or out of the coil", "relative motion", "They must move relative to each other",
        "push the magnet in or pull it out", "the coil moves towards the magnet", "the magnet has to be moving", "movment",
        "move the magnet in and out of the coil", "there must be relative movement between them", "the magnet moves through the coil",
-       "spin the magnet near the coil"],
+       "spin the magnet near the coil", "push them together", "the magnet must move so that a current is induced",
+       "the magnet must be moved into the coil, not left still", "move them towards each other", "put the magnet into the coil"],
       ["stay still", "the magnet must stay still", "connect a battery", "pass a current through it", "nothing", "they must not move",
        "move them together at the same speed", "the coil must be magnetic", "a stronger magnet"],
       "A voltage is induced only while the magnet and the coil move relative to each other, so that the field through the coil changes (its wires cut field lines). Held still, nothing is induced.",
@@ -677,7 +691,7 @@ typed("S49-03", "P6.15", 1, "A coil is connected to a voltmeter, and a bar magne
           "bigger magnet": "Even a big magnet induces nothing if it stays still. One of them must move.",
           "move them together": "If they move together, neither moves relative to the other, so nothing is induced."},
       accept_if=[["move"], ["moves"], ["moving"], ["moved"], ["movement"], ["motion"], ["relative"], ["push"], ["pull"], ["pushed"], ["pulled"],
-                 ["spin"], ["rotate"], ["shake"], ["changing", "field"], ["change", "field"]],
+                 ["spin"], ["rotate"], ["shake"], ["changing", "field"], ["change", "field"], ["towards"], ["into", "coil"]],
       reject_words=["still", "stationary", "not", "dont", "doesnt", "current", "cell", "battery", "together", "nothing"],
       not_with=["S49-21"])
 
@@ -692,12 +706,16 @@ mcq("S49-04", "P6.15", 2, "A wire is moved down through a magnetic field, cuttin
 typed("S49-05", "P6.15", 2, "A wire is moved through a magnetic field, and a voltage is induced across it. Its ends are then joined to a lamp. Why does a current now flow?",
       "A short phrase",
       ["there is a complete circuit", "closed circuit", "the circuit is closed", "it makes a complete circuit",
-       "a complete circuit is made", "the lamp completes the circuit", "the voltage drives charge round a complete circuit", "it is now a closed circuit"],
+       "a complete circuit is made", "the lamp completes the circuit", "the voltage drives charge round a complete circuit", "it is now a closed circuit",
+       "there is no longer a gap in the circuit", "the circuit is no longer broken", "there is no gap in the circuit", "there is no gap in the circuit now",
+       "the circuit is not broken any more", "the circuit is not broken now", "there is no break in the circuit", "there is no longer a break in the circuit",
+       "the circuit isnt broken any more", "there is no longer a gap"],
       ["the lamp", "because of the voltage", "the wire moves", "the magnet", "electrons", "induction", "it cuts field lines", "the voltage is induced",
        "a battery", "the lamp makes the current", "magnetic field", "the motor effect"],
       ["there is a complete circuit", "The circuit is now complete.", "complete circuit", "closed circuit", "the lamp completes the circuit",
        "a complete circuit for the current to flow round", "the circuit is closed now", "the circut is complete", "it is a complete curcuit",
-       "the induced voltage pushes charge round the complete circuit", "completed circuit"],
+       "the induced voltage pushes charge round the complete circuit", "completed circuit", "there is no longer a gap in the circuit",
+       "the circuit is no longer broken", "there is no break in the circuit"],
       ["the lamp", "because of the voltage", "the wire moves", "the magnet", "it cuts the field lines", "the circuit is not complete", "an open circuit",
        "incomplete circuit", "the motor effect"],
       "The induced voltage can only drive a current when there is a complete circuit. Joining the lamp completes the circuit.",
@@ -725,30 +743,30 @@ twotier("S49-06", "P6.15", 2, "A bar magnet is pushed into a coil connected to a
          o("Its largest reading", why="A strong field through the coil induces nothing unless the field is changing. Held still, nothing changes."),
          o("A steady reading, smaller than when it moved", why="A voltage is induced only while something changes. Once the magnet stops, the reading falls to zero.")],
         "Why?",
-        [o("Nothing moves, so no field lines are cut.", True, sup="Zero"),
+        [o("The field through the coil isn't changing.", True, sup="Zero"),
          o("The magnet has stopped, so its field has disappeared.", why="The magnet's field is still there. It just isn't changing through the coil.", sup="Zero"),
          o("The magnet's field is strongest inside the coil.", why="A strong field induces nothing on its own. It must be changing, or cutting the wires.", sup="Its largest reading"),
          o("The magnet's field still passes through the coil.", why="A field that passes through the coil without changing induces no voltage.", sup="A steady reading, smaller than when it moved")],
-        "A voltage is induced only while the field through the coil changes. With the magnet held still, no field lines are cut, so the reading is zero, even though the field is still there.",
+        "A voltage is induced only while the field through the coil changes. With the magnet held still, the field doesn't change and no field lines are cut, so the reading is zero, even though the field is still there.",
         ["induced voltage", "relative movement"], not_with=["S49-61"])
 
-multi("S49-07", "P6.15", 2, "A student moves a straight wire down through the field between the poles of a magnet, and a small voltage is induced. "
-      "Which changes would make the induced voltage bigger? Choose all that apply.",
-      [o("Moving the wire down faster", True),
+multi("S49-07", "P6.15", 2, "A student holds a flat coil of wire and moves one side of it down through the field between the poles of a magnet. "
+      "The other side stays outside the field. A small voltage is induced. Which changes would make the induced voltage bigger? Choose all that apply.",
+      [o("Moving the coil down faster", True),
        o("Using a stronger magnet", True),
-       o("Winding the wire into a coil of several turns", True),
-       o("Using thicker wire", why="The induced voltage doesn't depend on the thickness of the wire. Thicker wire only lets a bigger current flow in a circuit."),
-       o("Passing a current through the wire as it moves", why="A current in the wire gives a force on it (the motor effect). It doesn't increase the induced voltage."),
-       o("Moving the wire along the field lines instead", why="Moving along the field lines cuts no field lines, so no voltage is induced at all.")],
+       o("Using a coil with more turns", True),
+       o("Using thicker wire for the coil", why="The induced voltage doesn't depend on the thickness of the wire. Thicker wire only lets a bigger current flow in a circuit."),
+       o("Passing a current through the coil as it moves", why="A current in the coil gives a force on it (the motor effect). It doesn't increase the induced voltage."),
+       o("Moving the coil along the field lines instead", why="Moving along the field lines cuts no field lines, so no voltage is induced at all.")],
       "The induced voltage is bigger when field lines are cut faster: moving faster, a stronger field, or more turns (a voltage in each turn, adding up).",
       ["induced voltage", "electromagnetic induction"], not_with=["S49-08", "S49-09", "S49-23", "S49-62"])
 
-_K = {"fast": "Pushing the magnet in faster", "strong": "Using a stronger magnet", "turns": "Using a coil with more turns"}
+_K = {"fast": "Pushing the same magnet in faster", "strong": "Using a stronger magnet", "turns": "Using a coil with more turns of wire"}
 _WR = {"slow": ("Pushing the magnet in more slowly", "Moving more slowly cuts field lines more slowly, so the voltage is smaller."),
        "dir": ("Pulling the magnet out at the same speed", "Pulling it out reverses the direction of the voltage, but at the same speed it is the same size."),
        "flip": ("Turning the magnet round, south pole first", "That reverses the direction of the voltage. Its size is unchanged."),
        "still": ("Holding the magnet still inside the coil", "With no movement, no field lines are cut, so the voltage falls to zero."),
-       "fewer": ("Using a coil with fewer turns", "Each turn adds its own voltage, so fewer turns give a smaller total."),
+       "fewer": ("Using a coil with fewer turns of wire", "Each turn adds its own voltage, so fewer turns give a smaller total."),
        "weak": ("Using a weaker magnet", "A weaker field means fewer field lines are cut each second, so the voltage is smaller.")}
 rows = [{"opts": [_K[k]] + [_WR[w] for w in ws]} for k, ws in
         [("fast", ["dir", "flip", "fewer"]), ("fast", ["still", "weak", "flip"]), ("strong", ["slow", "dir", "still"]),
@@ -799,27 +817,30 @@ def _rd(size, d):
 
 
 rows = []
-for ch, big, rev, why in [
-        ("pulls the magnet back out at the same speed", 0, 1, "Pulling out instead of pushing in reverses the voltage. The speed is the same, so the size is the same."),
-        ("turns the magnet round and pushes its south pole in at the same speed", 0, 1, "The south pole reverses the voltage. The speed and magnet are the same, so the size is the same."),
-        ("pushes the magnet in, north pole first, faster", 1, 0, "Moving faster cuts field lines faster, so the voltage is bigger. The same pole goes in the same way, so the direction is the same."),
-        ("pulls the magnet out faster than it went in", 1, 1, "Pulling out reverses the voltage, and moving faster makes it bigger."),
-        ("holds the magnet still and moves the coil, the same way round, onto its north pole at the same speed", 0, 0, "Only the relative movement matters: the coil moving onto the north pole is the same as the north pole moving into the coil."),
-        ("pushes a stronger magnet in, north pole first, at the same speed", 1, 0, "A stronger magnet gives a bigger voltage. The same pole goes in the same way, so the direction is the same.")]:
+for ch, big, rev, sz, dr in [
+        ("pulls the magnet back out at the same speed", 0, 1, "At the same speed, the voltage is the same size.",
+         "Pulling out instead of pushing in reverses the voltage."),
+        ("turns the magnet round and pushes its south pole in at the same speed", 0, 1, "The same magnet at the same speed gives the same size of voltage.",
+         "A south pole instead of a north pole reverses the voltage."),
+        ("pushes the magnet in, north pole first, faster", 1, 0, "Moving faster cuts field lines faster, so the voltage is bigger.",
+         "The same pole goes in the same way, so the direction is the same."),
+        ("pulls the magnet out faster than it went in", 1, 1, "Moving faster cuts field lines faster, so the voltage is bigger.",
+         "Pulling out instead of pushing in reverses the voltage."),
+        ("holds the magnet still and moves the coil, the same way round, onto its north pole at the same speed", 0, 0,
+         "The relative speed is the same, so the voltage is the same size.",
+         "The coil moving onto the north pole is the same as the north pole moving into the coil, so the direction is the same."),
+        ("pushes a stronger magnet in, north pole first, at the same speed", 1, 0, "A stronger magnet gives a bigger voltage.",
+         "The same pole goes in the same way, so the direction is the same.")]:
     key = _rd(big, rev)
     opts = [key]
-    for s in (0, 1):
+    for s_ in (0, 1):
         for d in (0, 1):
-            t = _rd(s, d)
+            t = _rd(s_, d)
             if t == key:
                 continue
-            bits = []
-            if s != big:
-                bits.append("The size is %s." % ("bigger" if big else "the same"))
-            if d != rev:
-                bits.append("The direction is %s." % ("reversed" if rev else "the same"))
-            opts.append((t, " ".join(bits) + " " + why))
-    rows.append({"ch": ch, "fb": why, "opts": opts})
+            bits = ([dr] if d != rev else []) + ([sz] if s_ != big else [])
+            opts.append((t, " ".join(bits)))
+    rows.append({"ch": ch, "fb": dr + " " + sz, "opts": opts})
 vmcq("S49-10", "P6.15", 2, "A bar magnet is pushed, north pole first, into a coil at a steady speed. The needle of the centre-zero voltmeter moves to the right. "
      "The student then {ch}. Compared with before, what is the induced voltage now?", rows, "{fb}",
      ["induced voltage", "direction of induced voltage"], not_with=["S49-11", "S49-22", "S49-61"])
@@ -846,10 +867,10 @@ _split_by("S49-11", notes=("magnet pulled out", "magnet turned round", "turned r
 
 mcq("S49-12", "P6.15", 3, "A coil connected to a sensitive voltmeter sits beside an electromagnet. The electromagnet is connected to a cell through a switch. "
     "Nothing moves. When is a voltage induced in the coil?",
-    [o("Only at the moments the switch is closed and opened", True),
-     o("The whole time that the switch is kept closed", why="A steady current makes a steady field. A field that isn't changing induces no voltage."),
+    [o("Only at the moments the current starts or stops", True),
+     o("The whole time that the current flows", why="A steady current makes a steady field. A field that isn't changing induces no voltage."),
      o("Never, as neither the coil nor the magnet moves", why="Movement is one way to change the field through the coil. Switching the electromagnet on or off changes it too."),
-     o("Only during the time that the switch is open", why="With the switch open there is no current, so no field at all, and nothing changes.")],
+     o("Only while no current flows in the electromagnet", why="With no current there is no field at all, and nothing changes.")],
     "A voltage is induced only while the field through the coil changes: as the field grows when the switch is closed, and as it dies away when the switch is opened (in the opposite direction). A steady field induces nothing.",
     ["induced voltage", "changing magnetic field"], not_with=["S49-64"])
 
@@ -869,10 +890,10 @@ rows = [{"dev": "A small generator is fixed to a car's suspension. A magnet insi
         {"dev": "A buoy at sea has a magnet that bobs up and down through a fixed coil as the waves pass.",
          "when": "in rough, choppy water than in calm water"}]
 for r in rows:
-    r["opts"] = ["The magnet moves faster relative to the coil",
-                 ("The magnet moves further, at the same speed", "Moving further at the same speed doesn't cut field lines any faster. What matters is how fast it moves."),
+    r["opts"] = ["The magnet moves through the coil more quickly",
+                 ("The magnet travels a longer distance each time", "Moving further at the same speed doesn't cut field lines any faster. What matters is how fast it moves."),
                  ("The coil's own magnetic field becomes stronger", "The coil doesn't need a field of its own. The voltage depends on how fast the magnet moves through it."),
-                 ("The magnet's field interacts more with the coil's field", "Interacting fields is the motor effect. Here the magnet cuts the coil's wires faster, inducing a bigger voltage.")]
+                 ("The magnet's field interacts more with the coil's field", "Interacting fields is the motor effect. Here the coil's wires cut the magnet's field lines faster, which induces a bigger voltage.")]
 vmcq("S49-14", "P6.15", 2, "{dev} Why is the induced voltage bigger {when}?", rows,
      "The faster the magnet moves relative to the coil, the faster field lines are cut, so the bigger the induced voltage.",
      ["induced voltage", "relative movement"])
@@ -890,7 +911,7 @@ vmulti("S49-15", "P6.15", 3, "A straight wire passes through the page at right a
        ["induced voltage", "cutting field lines"], not_with=["S49-63"])
 
 mcq("S49-16", "P6.15", 2, "The same magnet is moved in the same way into a single loop of wire, then into a coil with many turns. Why is the induced voltage bigger with the coil?",
-    [o("A voltage is induced in every turn, and these add up.", True),
+    [o("More turns give more induced voltages, which add up.", True),
      o("More turns make the magnet's own field stronger.", why="The coil doesn't change the magnet. Each turn has a voltage induced in it, and these add up."),
      o("More turns make the coil a stronger electromagnet.", why="The coil doesn't need a field of its own. Each turn has a voltage induced in it, and these add up."),
      o("More turns let a bigger current flow round them.", why="More turns of wire add resistance. The voltage is bigger because each turn adds its own induced voltage.")],
@@ -903,9 +924,9 @@ spot("S49-17", "P6.15", 2, "A student explains why a voltmeter connected to a co
       "This produces a force on the coil (the motor effect).",
       "So the voltmeter gives a reading."], 2,
      [o("This induces a voltage across the coil.", True),
-      o("This makes the coil's own field repel the magnet.", why="The reading isn't caused by the coil's own field. Cutting field lines induces a voltage across the coil."),
-      o("This turns the coil into a permanent magnet.", why="Copper can't become a permanent magnet. Cutting field lines induces a voltage across the coil."),
-      o("This lets charge flow from the magnet into the coil.", why="No charge comes from the magnet. Cutting field lines induces a voltage across the coil.")],
+      o("This induces a current, which the voltmeter measures.", why="A voltmeter measures voltage, not current. Cutting field lines induces a voltage across the coil, and that is what it reads."),
+      o("This magnetises the coil's wires, which the voltmeter detects.", why="Copper isn't a magnetic material, and a voltmeter detects a voltage, not magnetism. Cutting field lines induces a voltage across the coil."),
+      o("This makes the coil's field interact with the magnet's field.", why="Interacting fields describe the motor effect, and the coil has no field until a current flows. Cutting field lines induces a voltage across the coil.")],
      "The motor effect is a force on a current in a field. Here movement comes first: the wires cut field lines, which induces a voltage (electromagnetic induction), and the voltmeter reads it.",
      ["electromagnetic induction", "induced voltage"], not_with=["S49-20"])
 
@@ -915,9 +936,9 @@ spot("S49-18", "P6.15", 2, "A student explains why a voltage is induced across a
       "So a voltage is induced across the wire.",
       "The faster the wire moves, the bigger the voltage."], 1,
      [o("The wire cuts through the magnet's field lines.", True),
-      o("The wire is attracted towards the north pole.", why="Copper wire isn't attracted by a magnet. The voltage comes from the wire cutting field lines."),
-      o("The wire becomes magnetised by the magnet.", why="Copper isn't a magnetic material. The voltage comes from the wire cutting field lines."),
-      o("The wire's electrons are pulled to the poles.", why="Magnetic poles don't pull on electrons like charges do. The voltage comes from the wire cutting field lines.")],
+      o("The wire moves along the magnet's field lines.", why="Moving along the field lines cuts none of them, so no voltage would be induced. The wire must cut across them."),
+      o("The wire is magnetised by the magnet's field.", why="Copper isn't a magnetic material. The voltage comes from the wire cutting field lines."),
+      o("The wire is attracted by the magnet's poles.", why="Copper wire isn't attracted by a magnet. The voltage comes from the wire cutting field lines.")],
      "A voltage is induced because the wire cuts the magnet's field lines. 'Fields interacting' describes the motor effect, not induction, and gets no credit here.",
      ["electromagnetic induction", "cutting field lines"], not_with=["S49-20"])
 
@@ -927,7 +948,7 @@ twotier("S49-19", "P6.15", 3, "A coil connected to a voltmeter sits beside an el
          o("A steady voltage, always in one direction", why="The a.c. keeps reversing, so the field it makes through the coil keeps reversing, and so does the induced voltage."),
          o("No voltage at all", why="Nothing moves, but the field through the coil keeps changing, and a changing field induces a voltage.")],
         "Why?",
-        [o("The field through the coil keeps changing size and direction.", True, sup="A voltage that keeps reversing direction"),
+        [o("The changing current makes a changing field in the coil.", True, sup="A voltage that keeps reversing direction"),
          o("The a.c. flows straight across into the coil beside it.", why="The two coils are not connected, so no current passes between them. Only the changing field links them.", sup="A voltage that keeps reversing direction"),
          o("The field through the coil is always there, so it induces a steady voltage.", why="A field induces a voltage only while it changes, and this one changes all the time.", sup="A steady voltage, always in one direction"),
          o("Nothing moves, so no field lines can be cut.", why="The field itself is changing through the coil, and that induces a voltage without any movement.", sup="No voltage at all")],
@@ -935,7 +956,7 @@ twotier("S49-19", "P6.15", 3, "A coil connected to a voltmeter sits beside an el
         ["induced voltage", "changing magnetic field", "alternating current"])
 
 mcq("S49-20", "P6.15", 2, "A magnet is pushed into a coil, and the voltmeter connected to the coil gives a reading. Which statement explains the reading?",
-    [o("Its wires cut through field lines, inducing a voltage across the coil.", True),
+    [o("The magnet's field lines are cut by the coil's wires, which induces a voltage.", True),
      o("The magnet's field interacts with the coil's field, which pushes charge round.", why="The coil has no field of its own until a current flows. The reading comes from the coil cutting field lines."),
      o("The magnet passes charge into the coil, which builds up a voltage across it.", why="No charge comes from the magnet. The reading comes from the coil cutting field lines, which induces a voltage."),
      o("The magnet induces magnetism in the coil, which makes a current flow in it.", why="Copper is not a magnetic material. The coil cutting field lines induces a voltage across it.")],
@@ -948,7 +969,7 @@ twotier("S49-21", "P6.15", 2, "A bar magnet is clamped so it can't move. A coil 
          o("No", why="It doesn't matter which one moves. The coil moving towards the magnet cuts field lines just as the magnet moving would."),
          o("Only if a cell is in the circuit", why="No cell is needed. The voltage is induced by the relative movement.")],
         "Why?",
-        [o("They move relative to each other, so field lines are cut.", True, sup="Yes"),
+        [o("The coil's wires cut the field lines as the coil moves.", True, sup="Yes"),
          o("Only a moving magnet can induce a voltage in a coil.", why="Any relative movement works. The coil moving onto the magnet does the same as the magnet moving into the coil.", sup="No"),
          o("The magnet is still, so its field lines can't be cut.", why="The field lines are still there. The moving coil cuts them.", sup="No"),
          o("A cell is needed to push a current round first.", why="Induction needs no cell: the movement itself induces the voltage.", sup="Only if a cell is in the circuit")],
@@ -967,7 +988,7 @@ vmcq("S49-22", "P6.15", 1, "A wire is moved {d1} through a magnetic field. The n
      "Reversing the direction of movement reverses the induced voltage. At the same speed the size is the same.",
      ["induced voltage", "direction of induced voltage"], not_with=["S49-10", "S49-11", "S49-61"])
 
-mcq("S49-23", "P6.15", 2, "The same magnet is pushed into each of these coils. Which gives the biggest induced voltage?",
+mcq("S49-23", "P6.15", 1, "The same magnet is pushed into each of these coils. Which gives the biggest induced voltage?",
     [o("A coil of 200 turns, with the magnet pushed in quickly", True),
      o("A coil of 200 turns, with the magnet pushed in slowly", why="More turns help, but moving slowly cuts field lines slowly. Fast and many turns gives the biggest voltage."),
      o("A coil of 50 turns, with the magnet pushed in quickly", why="Moving quickly helps, but fewer turns give a smaller total voltage."),
@@ -982,9 +1003,9 @@ spot("S49-61", "P6.15", 3, "Pushing a magnet's north pole into a coil gives a re
       "Pulling out instead of pushing in has no effect: −3.0 mV.",
       "So the reading is −3.0 mV."], 2,
      [o("Pulling out instead of pushing in reverses it again: +3.0 mV.", True),
-      o("Pulling out instead of pushing in reverses it again: −6.0 mV.", why="A reversal changes the sign, not the size. Reversing −3.0 mV gives +3.0 mV."),
-      o("Pulling out instead of pushing in doubles it: −6.0 mV.", why="At the same speed the size stays 3.0 mV. Pulling out reverses the direction."),
-      o("Pulling out instead of pushing in halves it: −1.5 mV.", why="At the same speed the size stays 3.0 mV. Pulling out reverses the direction.")],
+      o("Pulling out instead of pushing in reverses it again: −3.0 mV.", why="Reversing again means reversing the −3.0 mV from line 2, which gives +3.0 mV."),
+      o("Pulling out instead of pushing in doubles it: +6.0 mV.", why="At the same speed the size stays 3.0 mV. Pulling out reverses the direction; it doesn't double the size."),
+      o("Pulling out instead of pushing in doubles it: −6.0 mV.", why="At the same speed the size stays 3.0 mV. Pulling out reverses the voltage, which changes its sign.")],
      "Each change reverses the voltage: south pole instead of north, and out instead of in. Two reversals bring it back to +3.0 mV.",
      ["direction of induced voltage"], carried=[3], practice=True)
 
@@ -1029,19 +1050,19 @@ spot("S49-64", "P6.15", 3, "A coil connected to a voltmeter sits beside an elect
 # =====================================================================
 
 rows = []
-for gen, part, cause in [("a hand-turned generator", "coil", "A person turning the handle"),
-                         ("a wind turbine's generator", "turning part", "The wind pushing the blades round"),
-                         ("a power station's generator", "magnet", "A turbine pushed round by steam"),
-                         ("a bicycle dynamo", "magnet", "The bicycle's wheel turning it"),
-                         ("a water wheel's generator", "coil", "Flowing water turning the wheel")]:
-    rows.append({"gen": gen, "part": part, "opts": [
-        cause,
+for gen, part, cause in [("a hand-turned generator", "coil", "the person turning the handle"),
+                         ("a wind turbine's generator", "turning part", "the wind pushing the blades round"),
+                         ("a power station's generator", "magnet", "the turbine, pushed round by steam"),
+                         ("a bicycle dynamo", "magnet", "the bicycle's wheel"),
+                         ("a water wheel's generator", "coil", "the flowing water turning the wheel")]:
+    rows.append({"gen": gen, "part": part, "fb": "Here the turning comes from %s." % cause, "opts": [
+        "A turning force from outside the generator",
         ("The motor effect on the current in the coil", "The motor effect is how a motor turns. A generator has to be turned by something outside it."),
-        ("The current that the generator itself makes", "The current comes from the turning, so it can't be what does the turning."),
+        ("The circuit pulling current out of the coil", "The circuit can't pull the coil round. The current only flows because the turning induces a voltage, so something outside must do the turning."),
         ("The magnet attracting and repelling the coil", "The coil is copper, which a magnet doesn't attract or repel. Something outside must turn the generator.")]})
 vmcq("S50-01", "P6.16", 1, "In {gen}, what makes the {part} turn?", rows,
-     "A generator must be turned by something outside it. The turning induces the voltage. The motor effect is the reverse: a current making something turn.",
-     ["generator", "induced voltage"])
+     "A generator must be turned by something outside it. {fb} The turning induces the voltage. The motor effect is the reverse: a current making something turn.",
+     ["generator", "induced voltage"], not_with=["S50-15"])
 
 twotier("S50-02", "P6.16", 2, "A coil is turned steadily between the poles of a magnet. Its ends are connected to a lamp, and the lamp lights.",
         "What makes the lamp light?",
@@ -1056,27 +1077,27 @@ twotier("S50-02", "P6.16", 2, "A coil is turned steadily between the poles of a 
         "As the coil turns, its sides cut the magnet's field lines, which induces a voltage across it. The lamp completes the circuit, so a current flows.",
         ["generator", "induced voltage", "cutting field lines"], not_with=["S50-15"])
 
-rows = [{"stem": "A coil turns steadily between the poles of a magnet.",
-         "opts": ["Each side moves up, then down, through the field every turn.",
+rows = [{"stem": "A coil turns steadily on an axle between the poles of a magnet. The poles are on the left and right, and the axle points into the page.",
+         "opts": ["Each side moves up, then down, through the field, so the voltage reverses.",
                   ("The magnet's poles swap over every half turn, so the voltage reverses.", "A permanent magnet's poles never swap. It is each side of the coil that changes direction through the field."),
-                  ("A split-ring commutator reverses the voltage every half turn.", "A split ring belongs to a d.c. motor. The voltage reverses because each side changes direction through the field."),
+                  ("A split-ring commutator swaps the connections, so the voltage reverses.", "A split ring belongs to a d.c. motor. The voltage reverses because each side changes direction through the field."),
                   ("The coil speeds up and slows down, so the voltage reverses.", "The coil turns steadily. Changing speed would change the size, not the direction.")]},
         {"stem": "A magnet spins steadily inside a fixed coil.",
-         "opts": ["Its north and south poles take turns to face each side of the coil.",
-                  ("The magnet's field reverses inside the magnet every half turn.", "The magnet's field doesn't change. It is the pole passing each part of the coil that swaps, so the voltage reverses."),
-                  ("A split-ring commutator reverses the voltage every half turn.", "A split ring belongs to a d.c. motor. The voltage reverses because the poles take turns to pass the coil."),
+         "opts": ["Its north and south poles take turns to pass the coil, so the voltage reverses.",
+                  ("The field inside the magnet reverses every half turn, so the voltage reverses.", "The magnet's field doesn't change. It is the pole passing each part of the coil that swaps, so the voltage reverses."),
+                  ("A split-ring commutator swaps the connections, so the voltage reverses.", "A split ring belongs to a d.c. motor. The voltage reverses because the poles take turns to pass the coil."),
                   ("The magnet speeds up and slows down, so the voltage reverses.", "The magnet spins steadily. Changing speed would change the size, not the direction.")]}]
 vmcq("S50-03", "P6.16", 2, "{stem} Why does the induced voltage keep reversing?", rows,
      "As the coil (or magnet) turns, the field lines are cut first one way, then the other way, every half turn. So the induced voltage reverses every half turn: it is alternating.",
      ["generator", "alternating current"], not_with=["S50-13", "S50-16"])
 
-_GK = {"fast": "Turning it faster", "strong": "Using a stronger magnet", "turns": "Using a coil with more turns", "area": "Using a coil with a larger area"}
+_GK = {"fast": "Turning it faster, in the same direction", "strong": "Using a stronger magnet", "turns": "Using a coil with more turns", "area": "Using a coil with a larger area"}
 _GW = {"slow": ("Turning it more slowly", "Turning more slowly cuts field lines more slowly, so the voltage is smaller."),
        "rev": ("Turning it the other way, at the same speed", "Turning the other way at the same speed gives the same size of voltage."),
        "fewer": ("Using a coil with fewer turns", "Each turn adds its own voltage, so fewer turns give less."),
        "weak": ("Using a weaker magnet", "A weaker field means fewer field lines cut each second, so the voltage is smaller."),
        "thick": ("Using thicker wire, with the same number of turns", "The induced voltage doesn't depend on the thickness of the wire."),
-       "small": ("Using a coil with a smaller area", "A smaller coil cuts fewer field lines each turn, so the voltage is smaller.")}
+       "small": ("Using a coil with a smaller area", "A smaller coil cuts fewer field lines each rotation, so the voltage is smaller.")}
 rows = [{"ctx": c, "opts": [_GK[k]] + [_GW[w] for w in ws]} for c, k, ws in [
     ("A hand-turned generator lights a lamp.", "fast", ["rev", "fewer", "thick"]),
     ("A school generator has a coil that turns between two magnets.", "strong", ["slow", "rev", "small"]),
@@ -1092,10 +1113,10 @@ _IN = ["Increases", "Stays the same", "Decreases"]
 cols("S50-05", "P6.16", 2, "A simple generator's coil is turned faster than before. What happens to each feature of its output? Choose one answer in each column.",
      [("Peak voltage", [o(_IN[0], True), o(_IN[1], why="Faster turning cuts field lines faster, so the peak voltage increases."),
                         o(_IN[2], why="Faster turning cuts field lines faster, so the peak voltage increases.")]),
-      ("Frequency", [o(_IN[0], True), o(_IN[1], why="The voltage reverses twice every turn. More turns each second means more cycles each second."),
-                     o(_IN[2], why="More turns each second means more cycles each second: the frequency increases.")]),
-      ("Time for one cycle", [o(_IN[0], why="Each turn takes less time when it turns faster, so each cycle is shorter."),
-                              o(_IN[1], why="One cycle takes one turn, and each turn is quicker now."), o(_IN[2], True)])],
+      ("Frequency", [o(_IN[0], True), o(_IN[1], why="The voltage reverses twice every rotation. More rotations each second means more cycles each second."),
+                     o(_IN[2], why="More rotations each second means more cycles each second: the frequency increases.")]),
+      ("Time for one cycle", [o(_IN[0], why="Each rotation takes less time when the coil turns faster, so each cycle is shorter."),
+                              o(_IN[1], why="One cycle takes one rotation, and each rotation is quicker now."), o(_IN[2], True)])],
      "Turning faster makes field lines be cut faster (bigger peak voltage) and makes the voltage reverse more often (higher frequency, shorter cycle).",
      ["generator", "frequency", "alternating current"], not_with=["S50-07", "S50-21", "S50-63"])
 
@@ -1104,7 +1125,7 @@ rows = [{"dev": "A bicycle dynamo is connected to a lamp. The bicycle stops at t
         {"dev": "A small wind turbine's generator is connected to a lamp. The wind drops and the blades stop."},
         {"dev": "A water wheel's generator is connected to a lamp. The stream dries up and the wheel stops."}]
 for r in rows:
-    r["opts"] = ["Nothing is moving, so no voltage is induced",
+    r["opts"] = ["No field lines are cut, so no voltage is induced",
                  ("The magnet loses its magnetism when it stops", "A permanent magnet keeps its magnetism. With no movement, no field lines are cut."),
                  ("The lamp has broken from too much current", "The lamp was fine while it lit. It goes out because, with no movement, no voltage is induced."),
                  ("The current is stored in the coil until it moves", "A coil can't store current. With no movement, no voltage is induced.")]
@@ -1112,14 +1133,14 @@ vmcq("S50-06", "P6.16", 2, "{dev} Why does the lamp go out?", rows,
      "A voltage is induced only while the coil and magnet move relative to each other. When the turning stops, no field lines are cut, so there is no voltage and no current.",
      ["generator", "relative movement"], not_with=["S50-64"])
 
-twotier("S50-07", "P6.16", 2, "A bicycle dynamo has a magnet that spins inside a fixed coil, turned by the wheel. The cyclist rides faster, and the dynamo's lamp gets brighter.",
+twotier("S50-07", "P6.16", 2, "A bicycle dynamo has a magnet that spins inside a fixed coil, turned by the wheel. The cyclist rides faster.",
         "What happens to the voltage induced in the coil?",
         [o("It increases", True),
          o("It stays the same", why="The magnet spins faster, so field lines are cut faster and the induced voltage increases."),
          o("It decreases", why="Faster spinning cuts field lines faster, so the voltage increases, not decreases.")],
         "Why?",
         [o("The magnet spins faster, so field lines are cut faster.", True, sup="It increases"),
-         o("The magnet spins faster, so the magnet gets stronger.", why="Spinning doesn't make a magnet stronger. Its field lines are cut faster.", sup="It increases"),
+         o("The faster wheel pushes more current into the coil.", why="The wheel turns the magnet; it doesn't put current into the coil. The magnet spins faster, so its field lines are cut faster.", sup="It increases"),
          o("The voltage is fixed; the lamp's resistance falls instead.", why="The induced voltage depends on how fast field lines are cut, so it rises with speed.", sup="It stays the same"),
          o("The coil heats up with speed, so the voltage across it falls.", why="Faster spinning cuts field lines faster, which gives a bigger voltage.", sup="It decreases")],
         "Faster riding spins the magnet faster, so field lines are cut faster and a bigger voltage is induced. The bigger voltage drives a bigger current through the lamp, so it is brighter.",
@@ -1133,7 +1154,8 @@ typed("S50-08", "P6.16", 2, "A hand-turned generator lights a lamp too brightly.
        "stronger magnet", "more turns", "smaller magnet", "turn it the other way", "thicker wire", "use a smaller lamp", "decrease the current", "fewer coils", "use fewer coils"],
       ["turn it more slowly", "Turn the handle slower.", "use a weaker magnet", "fewer turns on the coil", "a coil with fewer turns",
        "turn it at a lower speed", "reduce the speed", "weaker magnet", "slowly", "turn the handle less quickly", "use a weeker magnet",
-       "decrease the number of turns", "less turns on the coil", "spin the coil more slowly"],
+       "decrease the number of turns", "less turns on the coil", "spin the coil more slowly", "reduce the strength of the magnet",
+       "use a coil with fewer loops", "weaken the magnet", "fewer windings on the coil", "less loops"],
       ["use a transformer", "reduce the current", "add a resistor", "turn it faster", "stronger magnet", "more turns", "smaller magnet",
        "turn it the other way", "thicker wire", "not slower"],
       "A generator induces a smaller voltage if it turns more slowly, has a weaker magnet, or has fewer turns (or a smaller area) on its coil.",
@@ -1155,7 +1177,9 @@ typed("S50-08", "P6.16", 2, "A hand-turned generator lights a lamp too brightly.
           "use fewer coils": "Say fewer turns on the coil. 'Fewer coils' could mean removing separate coils.",
           "use a smaller lamp": "That changes the lamp, not the generator. Turn it more slowly, or use a weaker magnet or fewer turns."},
       accept_if=[["slower"], ["slowly"], ["slow", "down"], ["less", "quickly"], ["less", "fast"], ["smaller", "coil"], ["reduce", "speed"], ["decrease", "speed"], ["lower", "speed"],
-                 ["weaker"], ["fewer", "turns"], ["less", "turns"], ["reduce", "turns"], ["decrease", "turns"], ["smaller", "area"]],
+                 ["weaker"], ["fewer", "turns"], ["less", "turns"], ["reduce", "turns"], ["decrease", "turns"], ["smaller", "area"],
+                 ["reduce", "strength"], ["decrease", "strength"], ["lower", "strength"], ["less", "strength"], ["weaken"], ["weakens"],
+                 ["fewer", "loops"], ["less", "loops"], ["fewer", "windings"], ["less", "windings"], ["reduce", "windings"], ["reduce", "loops"]],
       reject_words=["faster", "quicker", "stronger", "transformer", "not", "dont"],
       not_with=["S50-04", "S50-19"])
 
@@ -1168,15 +1192,15 @@ for how, key, a, b in [
         ("at an angle of about 45° to", "Part way between", ("Zero at that moment", "At 45° the sides still cut some field lines, so the voltage isn't zero."),
          ("Its largest value", "The sides cut field lines fastest when they move at right angles to them. At 45° they cut them more slowly."))]:
     rows.append({"how": how, "opts": [key, a, b]})
-vmcq("S50-09", "P6.16", 3, "A coil turns steadily between the poles of a magnet. At one moment, its long sides are moving {how} the field lines. How big is the induced voltage at that moment, compared with zero and its largest value?",
+vmcq("S50-09", "P6.16", 3, "A coil turns steadily between the poles of a magnet. At one moment, its long sides are moving {how} the field lines. At that moment, is the induced voltage zero, at its largest, or part way between?",
      rows, "The voltage is largest when the sides move at right angles to the field lines (cutting them fastest) and zero when they move along the field lines (cutting none).",
      ["generator", "cutting field lines"])
 
 mcq("S50-10", "P6.16", 1, "In most power station generators, the coils are fixed in place. What turns inside them?",
     [o("A magnet, turned by the turbine", True),
-     o("A coil, turned by the motor effect", why="The generator is turned by the turbine, not by the motor effect. What turns inside the fixed coils is a magnet."),
-     o("The steam, flowing through the coils", why="Steam turns the turbine, which is outside the generator. The turbine turns a magnet inside the coils."),
-     o("Charge, flowing in from the grid", why="The generator supplies the grid. A magnet turned by the turbine induces the voltage in the fixed coils.")],
+     o("A coil, turned by the turbine", why="The coils are fixed in place, so no coil turns. The turbine turns a magnet inside them."),
+     o("A magnet, turned by the motor effect", why="The generator is turned by the turbine, not by the motor effect. The motor effect is how a motor turns."),
+     o("A coil, turned by the motor effect", why="The coils are fixed, and a generator isn't turned by the motor effect. The turbine turns a magnet inside the coils.")],
     "A generator can turn a coil in a magnetic field, or turn a magnet inside a coil. Power stations turn a magnet (an electromagnet) inside fixed coils, driven by the turbine.",
     ["generator", "magnet"])
 
@@ -1184,27 +1208,27 @@ rows = []
 for Vend, V in [(20, 8), (16, 12), (12, 9), (18, 9), (20, 13), (16, 4)]:
     s = Vend / 10
     rows.append({"Vend": Vend, "V": V, "s": s, "answer": r6(V / s)})
-numeric("S50-11", "P6.16", 2, "The graph shows the peak voltage from a generator against the number of turns its coil makes each second. "
-        "Use the graph to find how many turns each second give a peak voltage of {V} V.", "turns per second", rows,
-        "Go across from {V} V on the voltage axis to the line, then down to the rotation rate: {answer} turns per second. The straight line through the origin shows the peak voltage is proportional to how fast the coil turns.",
+numeric("S50-11", "P6.16", 2, "The graph shows the peak voltage from a generator against the number of rotations its coil makes each second. "
+        "Use the graph to find how many rotations each second give a peak voltage of {V} V.", "rotations per second", rows,
+        "Go across from {V} V on the voltage axis to the line, then down to the rotation rate: {answer} rotations per second. The straight line through the origin shows the peak voltage is proportional to how fast the coil turns.",
         ["generator", "induced voltage", "proportional"], wrong_from=["V", "V*s", "10-V/s"], tol=dict(abs=0.2),
-        graph=dict(kind="line", xlabel="turns per second", ylabel="peak voltage in V", xmax=10, ymax=20, xstep=1, ystep=2,
+        graph=dict(kind="line", xlabel="rotations per second", ylabel="peak voltage in V", xmax=10, ymax=20, xstep=1, ystep=2,
                    lines=[dict(pts=[[0, 0], [10, "{Vend}"]])]))
 
 rows = []
 for b, n, ans, u, q in [(0, 5, 5, "Hz", 0), (0, 8, 8, "Hz", 0), (0, 12, 12, "Hz", 0), (0, 25, 25, "Hz", 0),
                         (1, 600, 10, "Hz", 1), (1, 1200, 20, "Hz", 1), (1, 1500, 25, "Hz", 1), (1, 3000, 50, "Hz", 1),
                         (2, 5, 10, "times each second", 2), (2, 12, 24, "times each second", 2), (2, 25, 50, "times each second", 2), (2, 40, 80, "times each second", 2)]:
-    txt = ["The coil of a simple generator turns {n} times each second. What is the frequency of the voltage it induces?",
-           "The coil of a simple generator turns {n} times each minute. What is the frequency of the voltage it induces?",
-           "The coil of a simple generator turns {n} times each second. How many times each second does the induced voltage reverse direction?"][q]
+    txt = ["The coil of a simple generator makes {n} rotations each second. What is the frequency of the voltage it induces?",
+           "The coil of a simple generator makes {n} rotations each minute. What is the frequency of the voltage it induces?",
+           "The coil of a simple generator makes {n} rotations each second. How many times each second does the induced voltage reverse direction?"][q]
     rows.append({"q": txt.replace("{n}", str(n)), "n": n, "u": u, "answer": ans, "_b": b})
 numeric("S50-12", "P6.16", 2, "{q}", "{u}", rows,
-        "One turn of the coil gives one complete cycle of voltage: one way for half a turn, the other way for the next half. So the frequency equals the turns per second, and the voltage reverses twice in each turn.",
+        "One rotation of the coil gives one complete cycle of voltage: one way for half a rotation, the other way for the next half. So the frequency equals the rotations each second, and the voltage reverses twice in each rotation.",
         ["generator", "frequency", "alternating current"], wrong_from=["2*n", "n/2", "n*60", "n/60", "n/120", "n"],
         not_with=["S50-62"])
-_split_by("S50-12", notes=("turns each second", "turns each minute", "reversals each second"), levels=(2, 2, 3))
-_set("S50-12b", feedback="One turn gives one complete cycle, so the frequency is the number of turns each second. Divide the turns each minute by 60.")
+_split_by("S50-12", notes=("rotations each second", "rotations each minute", "reversals each second"), levels=(2, 2, 3))
+_set("S50-12b", feedback="One rotation gives one complete cycle, so the frequency is the number of rotations each second. Divide the rotations each minute by 60.")
 
 typed("S50-13", "P6.16", 1, "A coil is turned steadily between the poles of a magnet, and its ends are connected to a lamp. What type of current flows in the lamp?",
       "Two words",
@@ -1244,12 +1268,12 @@ spot("S50-15", "P6.16", 2, "A student explains how a hand-turned generator light
       "As the coil turns, its sides cut the magnet's field lines.",
       "This induces a voltage across the coil.",
       "The lamp completes the circuit, so a current flows and the lamp lights."], 0,
-     [o("Turning the handle makes the coil turn between the magnet's poles.", True),
-      o("The motor effect makes the coil turn between the magnet's poles.", why="A generator isn't turned by the motor effect. Something outside (here the handle) must turn it."),
-      o("The magnet attracts the coil, so it turns between the magnet's poles.", why="The coil is copper, which isn't attracted by a magnet. Turning the handle turns it."),
+     [o("A force from outside makes the coil turn between the magnet's poles.", True),
+      o("The motor effect makes the coil turn between the magnet's poles.", why="A generator isn't turned by the motor effect. Something outside (here the person at the handle) must turn it."),
+      o("The magnet's own field makes the coil turn between its poles.", why="A magnet's field can't turn a coil that has no current in it yet. Something outside (here the person at the handle) must turn it."),
       o("The lamp's current makes the coil turn between the magnet's poles.", why="The lamp's current comes from the turning, so it can't be what does the turning.")],
      "A generator is turned from outside: turning the handle turns the coil. Then its sides cut the field lines, a voltage is induced, and the complete circuit lets a current flow.",
-     ["generator", "induced voltage"], not_with=["S50-02"])
+     ["generator", "induced voltage"], not_with=["S50-02", "S50-01"])
 
 spot("S50-16", "P6.16", 3, "A student explains why a simple generator's voltage alternates.",
      ["The coil turns steadily between the poles of a magnet.",
@@ -1259,7 +1283,7 @@ spot("S50-16", "P6.16", 3, "A student explains why a simple generator's voltage 
      [o("For the next half turn, the first side moves down and the other side moves up.", True),
       o("For the next half turn, both sides move down through the field.", why="The two sides always move in opposite directions, because they are on opposite sides of the axle."),
       o("For the next half turn, the sides move along the field and cut no lines.", why="The sides keep cutting field lines all the way round, except for a moment at the top and bottom."),
-      o("For the next half turn, the magnet's poles swap over between the sides.", why="A permanent magnet's poles don't swap. It is each side that changes direction through the field.")],
+      o("For the next half turn, one side stops while the other carries on.", why="Both sides keep moving all the way round. Once past the top or bottom of its circle, each side moves the other way through the field.")],
      "The two sides are on opposite sides of the axle, so they always move in opposite directions. After half a turn each side moves the other way through the field, so the voltage reverses.",
      ["generator", "alternating current"], not_with=["S50-03", "S50-13"])
 
@@ -1268,7 +1292,7 @@ multi("S50-17", "P6.16", 2, "Which of these would induce a voltage in a coil? Ch
        o("A coil spinning between fixed magnets", True),
        o("A bar magnet resting in the middle of a coil", why="Nothing moves, so the field through the coil doesn't change and no voltage is induced."),
        o("A coil and a magnet glued together and spun as one", why="They spin together, so neither moves relative to the other. The field through the coil doesn't change."),
-       o("A coil carrying a steady current, between two magnets", why="That is the motor effect: a current in a field gives a force. No voltage is induced by a steady current.")],
+       o("A coil held still between fixed magnets, carrying a steady current", why="That is the motor effect: a current in a field gives a force. Nothing moves and the current is steady, so no voltage is induced.")],
       "Generators work either way: a coil turning in a magnetic field, or a magnet turning inside a coil. What matters is relative movement between the coil and the field.",
       ["generator", "relative movement"])
 
@@ -1292,48 +1316,48 @@ mcq("S50-19", "P6.16", 2, "Which change would NOT change the peak voltage of a s
     ["generator", "induced voltage"], not_with=["S50-04", "S50-08", "S50-21"])
 
 mcq("S50-20", "P6.16", 1, "For a generator to induce a voltage, what must happen?",
-    [o("The coil and the magnetic field must move relative to each other", True),
+    [o("The coil or the magnet must keep moving, one past the other", True),
      o("A current must first flow through the coil from a battery", why="A generator needs no cell. Movement between the coil and the field induces the voltage."),
-     o("The coil must be made of a magnetic metal such as iron", why="Generator coils are copper, which isn't magnetic. What matters is relative movement."),
+     o("The magnetic field must be very strong, even if nothing moves", why="Even a very strong field induces nothing unless the coil and the field move relative to each other."),
      o("The magnet must be touching the wires of the coil", why="The magnet acts through its field, without touching. What matters is relative movement.")],
     "A voltage is induced when a coil and a magnetic field move relative to each other: either the coil turns or the magnet turns.",
     ["generator", "relative movement"])
 
 _CMP = ["Generator A", "Generator B", "They are the same"]
-cols("S50-21", "P6.16", 3, "Generators A and B are identical, except that A's coil has 100 turns and B's coil has 200 turns. Both coils turn 5 times each second. "
+cols("S50-21", "P6.16", 3, "Generators A and B are identical, except that A's coil has 100 turns and B's coil has 200 turns. Both coils make 5 rotations each second. "
      "Compare their outputs. Choose one answer in each column.",
      [("Which has the bigger peak voltage?", [o(_CMP[0], why="A has fewer turns. Each turn adds its own voltage, so B's peak voltage is bigger."), o(_CMP[1], True),
                                               o(_CMP[2], why="B has twice as many turns, and each turn adds its own voltage, so B's peak voltage is bigger.")]),
-      ("Which has the higher frequency?", [o(_CMP[0], why="The frequency depends only on how many turns of the coil each second. Both turn 5 times each second."),
-                                           o(_CMP[1], why="More turns of wire make the voltage bigger, not more frequent. Both turn 5 times each second."),
+      ("Which has the higher frequency?", [o(_CMP[0], why="The frequency depends only on how many rotations the coil makes each second. Both make 5 rotations each second."),
+                                           o(_CMP[1], why="More turns of wire make the voltage bigger, not more frequent. Both make 5 rotations each second."),
                                            o(_CMP[2], True)])],
-     "More turns of wire give a bigger voltage. The frequency depends only on how fast the coil turns: 5 turns each second gives 5 Hz for both.",
+     "More turns of wire give a bigger voltage. The frequency depends only on how fast the coil rotates: 5 rotations each second gives 5 Hz for both.",
      ["generator", "frequency", "induced voltage"], not_with=["S50-04", "S50-05", "S50-19"])
 
 # ---- Spot the error practice set ----
-spot("S50-61", "P6.16", 2, "A generator's coil turns 1800 times each minute. A student calculates the frequency of its output.",
-     ["Turns each second = 1800 × 60",
+spot("S50-61", "P6.16", 2, "A generator's coil makes 1800 rotations each minute. A student calculates the frequency of its output.",
+     ["Rotations each second = 1800 × 60",
       "= 108 000",
-      "One turn gives one cycle, so frequency = turns each second",
+      "One rotation gives one cycle, so frequency = rotations each second",
       "f = 108 000 Hz"], 0,
-     [o("Turns each second = 1800 ÷ 60", True),
-      o("Turns each second = 1800 ÷ 3600", why="There are 60 seconds in a minute, not 3600. Divide by 60."),
-      o("Turns each second = 1800 × 3600", why="To go from each minute to each second, divide by 60: a second is shorter, so fewer turns happen in it."),
-      o("Turns each second = 1800 × 2 ÷ 60", why="One turn gives one complete cycle, so there is no factor of 2 for the frequency.")],
-     "A second is a sixtieth of a minute, so turns each second = 1800 ÷ 60 = 30. The frequency is 30 Hz. 108 000 Hz is far too high for a generator.",
+     [o("Rotations each second = 1800 ÷ 60", True),
+      o("Rotations each second = 1800 ÷ 3600", why="There are 60 seconds in a minute, not 3600. Divide by 60."),
+      o("Rotations each second = 1800 × 3600", why="To go from each minute to each second, divide by 60: a second is shorter, so fewer rotations happen in it."),
+      o("Rotations each second = 60 ÷ 1800", why="60 ÷ 1800 is the time for one rotation, in seconds. Rotations each second = rotations ÷ seconds = 1800 ÷ 60.")],
+     "A second is a sixtieth of a minute, so rotations each second = 1800 ÷ 60 = 30. The frequency is 30 Hz. 108 000 Hz is far too high for a generator.",
      ["frequency", "generator"], carried=[1, 3], practice=True)
 
-spot("S50-62", "P6.16", 3, "A generator's coil turns 25 times each second. A student calculates how many times each second the induced voltage reverses direction.",
-     ["The coil turns 25 times each second.",
-      "In each turn, each side moves up, then down, through the field.",
-      "So the voltage reverses once in each turn.",
+spot("S50-62", "P6.16", 3, "A generator's coil makes 25 rotations each second. A student calculates how many times each second the induced voltage reverses direction.",
+     ["The coil makes 25 rotations each second.",
+      "In each rotation, each side moves up, then down, through the field.",
+      "So the voltage reverses once in each rotation.",
       "Reversals each second = 25 × 1",
       "= 25"], 2,
-     [o("So the voltage reverses twice in each turn.", True),
-      o("So the voltage reverses four times in each turn.", why="It reverses as each side changes from moving up to moving down, and back: twice per turn, not four times."),
-      o("So the voltage reverses once in every two turns.", why="Each side changes direction twice in every turn, so the voltage reverses twice per turn."),
+     [o("So the voltage reverses twice in each rotation.", True),
+      o("So the voltage reverses four times in each rotation.", why="It reverses as each side changes from moving up to moving down, and back: twice per rotation, not four times."),
+      o("So the voltage reverses once in every two rotations.", why="Each side changes direction twice in every rotation, so the voltage reverses twice per rotation."),
       o("So the voltage never reverses, as the coil turns one way.", why="The coil turns one way, but each side moves up then down through the field, so the voltage reverses.")],
-     "Each side changes from moving up to moving down, and back again, in every turn: two reversals per turn. 25 × 2 = 50 reversals each second.",
+     "Each side changes from moving up to moving down, and back again, in every rotation: two reversals per rotation. 25 × 2 = 50 reversals each second.",
      ["alternating current", "generator"], carried=[3, 4], practice=True)
 
 spot("S50-63", "P6.16", 2, "A student explains what happens when a generator's coil is turned faster.",
@@ -1341,10 +1365,10 @@ spot("S50-63", "P6.16", 2, "A student explains what happens when a generator's c
       "So the peak voltage stays the same.",
       "Each side also moves up and down through the field more often.",
       "So the frequency of the output gets higher."], 1,
-     [o("So the peak voltage increases.", True),
-      o("So less voltage is induced.", why="Cutting field lines faster induces a bigger voltage, not a smaller one."),
-      o("So the voltage stops reversing.", why="The voltage still reverses every half turn. It just does so more often."),
-      o("So the magnet gets stronger.", why="The magnet doesn't change. The voltage is bigger because field lines are cut faster.")],
+     [o("So a bigger peak voltage is induced.", True),
+      o("So the induced current increases, but the voltage does not.", why="A current needs a voltage to drive it. Cutting field lines faster induces a bigger voltage."),
+      o("So the peak voltage increases, but the frequency stays the same.", why="Line 4 is right: turning faster makes the voltage reverse more often, so the frequency rises too."),
+      o("So the magnet's field gets stronger as well.", why="The magnet doesn't change. The voltage is bigger because field lines are cut faster.")],
      "Cutting field lines faster induces a bigger voltage, so turning faster raises both the peak voltage and the frequency.",
      ["generator", "induced voltage"], practice=True)
 
@@ -1354,8 +1378,8 @@ spot("S50-64", "P6.16", 2, "A student explains how a bicycle dynamo lights a lam
       "The faster the cyclist goes, the bigger the voltage and the brighter the lamp.",
       "When the bicycle stops, the coil keeps its voltage, so the lamp stays lit."], 3,
      [o("When the bicycle stops, no field lines are cut, so the lamp goes out.", True),
-      o("When the bicycle stops, the magnet loses its magnetism, so the lamp goes out.", why="A permanent magnet keeps its magnetism. The lamp goes out because no field lines are being cut."),
-      o("When the bicycle stops, the lamp breaks from too much current, so it goes out.", why="The current falls when the wheel stops. With no movement, no voltage is induced."),
-      o("When the bicycle stops, the coil stores the current, so the lamp goes out.", why="A coil can't store current. With no movement, no voltage is induced.")],
+      o("When the bicycle stops, the coil's resistance rises, so the lamp goes out.", why="Stopping doesn't change the coil's resistance. With no movement, no field lines are cut and no voltage is induced."),
+      o("When the bicycle stops, the coil's current slowly runs out, so the lamp dims.", why="A coil doesn't store current like a battery. With no movement no voltage is induced, so the current stops at once."),
+      o("When the bicycle stops, the magnet's field switches off until it moves again.", why="A permanent magnet's field is always there. It just isn't moving, so no field lines are cut.")],
      "A voltage is induced only while the magnet turns. When the bicycle stops, no field lines are cut, so there is no voltage and the lamp goes out.",
      ["generator", "relative movement"], practice=True)

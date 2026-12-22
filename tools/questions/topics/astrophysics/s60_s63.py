@@ -104,10 +104,10 @@ typed("S60-03", "P8.2", 1, "What is the name of the galaxy that our solar system
       accept_if=[["milky", "way"]], reject_words=["not", "andromeda"], not_with=['S60-08', 'S60-18', 'S60-24', 'S60-11'])
 
 typed("S60-04", "P8.2", 1, "Complete the sentence. A galaxy is a large collection of billions of ________, such as the Sun.", "One word",
-      ["stars", "star", "suns"],
-      ["planets", "galaxies", "moons", "solar systems", "comets", "asteroids", "universes", "nebulae", "atoms", "particles", "systems"],
+      ["stars", "star"],
+      ["planets", "galaxies", "moons", "solar systems", "comets", "asteroids", "universes", "nebulae", "atoms", "particles", "systems", "sun", "the sun"],
       ["stars", "Stars.", "star", "strs", "starrs", "stars like the Sun", "stars, like the sun"],
-      ["planets", "galaxies", "moons", "solar systems", "universes", "asteroids"],
+      ["planets", "galaxies", "moons", "solar systems", "universes", "asteroids", "Sun", "the Sun"],
       "A galaxy is a large collection of billions of stars. The Sun is one of the billions of stars in the Milky Way.",
       ["galaxy", "star"],
       rw={"planets": "Planets orbit stars, and the Sun is a star, not a planet. A galaxy is a collection of billions of stars.",
@@ -120,14 +120,16 @@ typed("S60-04", "P8.2", 1, "Complete the sentence. A galaxy is a large collectio
           "nebulae": "A nebula is a cloud of gas and dust. The Sun is a star: a galaxy is a collection of billions of stars.",
           "atoms": "Everything is made of atoms. The Sun is a star: a galaxy is a collection of billions of stars.",
           "particles": "The Sun is a star: a galaxy is a collection of billions of stars.",
-          "systems": "The Sun is a star: a galaxy is a collection of billions of stars."},
+          "systems": "The Sun is a star: a galaxy is a collection of billions of stars.",
+          "sun": "The Sun is one example. The word for all of them is stars.",
+          "the sun": "The Sun is one example. The word for all of them is stars."},
       accept_if=[["stars"], ["star"]], reject_words=["not", "planets", "galaxies", "moons", "systems", "solar"],
       not_with=['S60-01', 'S60-22', 'S60-19', 'S60-24'])
 
 typed("S60-05", "P8.2", 1, "Complete the sentence. The universe is a large collection of billions of ________, such as the Milky Way.", "One word",
-      ["galaxies", "galaxy", "galaxys"],
+      ["galaxies", "galaxy", "galaxys", "galaxies like the milky way", "galaxies of stars"],
       ["stars", "solar systems", "planets", "universes", "milky ways", "nebulae", "star systems", "constellations", "systems"],
-      ["galaxies", "Galaxies.", "galaxys", "galaxy", "galaxeis", "galixies"],
+      ["galaxies", "Galaxies.", "galaxys", "galaxy", "galaxeis", "galixies", "galaxies like the milky way", "galaxies, such as ours", "galaxies of stars"],
       ["stars", "solar systems", "planets", "universes", "constellations"],
       "The universe is a large collection of billions of galaxies. The Milky Way, which contains our solar system, is one of them.",
       ["universe", "galaxy"],
@@ -139,7 +141,8 @@ typed("S60-05", "P8.2", 1, "Complete the sentence. The universe is a large colle
           "nebulae": "A nebula is a cloud of gas and dust. The Milky Way is a galaxy: the universe is a collection of billions of galaxies.",
           "star systems": "The Milky Way is a galaxy: the universe is a collection of billions of galaxies.",
           "constellations": "A constellation is a pattern of stars in the night sky. The Milky Way is a galaxy.",
-          "systems": "The Milky Way is a galaxy: the universe is a collection of billions of galaxies."}, not_with=['S60-19'])
+          "systems": "The Milky Way is a galaxy: the universe is a collection of billions of galaxies."},
+      accept_if=[["galaxies"], ["galaxy"]], reject_words=["not", "solar", "planets", "universes", "nebulae", "constellations"], not_with=['S60-19'])
 
 typed("S60-06", "P8.2", 1, "What is the name for the Sun together with all the planets, moons and other objects that orbit it?", "Two words",
       ["solar system", "the solar system", "our solar system", "planetary system", "sun's solar system"],
@@ -188,12 +191,19 @@ mcq("S60-08", "P8.2", 1, "Where is {obj}?",
     "Our solar system, with the Sun, the Earth and the other planets, is in the Milky Way galaxy.",
     ["Milky Way", "solar system", "galaxy"], variants=v, not_with=['S60-03', 'S60-18', 'S60-11', 'S60-24', 'S60-30'])
 
-v = [{"g": "Andromeda"}, {"g": "The Milky Way"}, {"g": "Triangulum"}]
+_W9 = {"The Sun": "The Sun is a star: one of the billions of stars in the Milky Way galaxy.",
+       "The solar system": "The solar system is the Sun and the objects that orbit it. It is inside a galaxy, the Milky Way.",
+       "The Moon": "The Moon orbits the Earth. It is part of our solar system, inside the Milky Way galaxy.",
+       "Betelgeuse": "Betelgeuse is a star: one of the billions of stars in the Milky Way galaxy.",
+       "Jupiter": "Jupiter is a planet in our solar system, inside the Milky Way galaxy.",
+       "Ganymede": "Ganymede is a moon of Jupiter, in our solar system, inside the Milky Way galaxy."}
+v = [{"g": "Andromeda", "d1": "Betelgeuse", "d2": "Jupiter", "d3": "Ganymede"},
+     {"g": "The Milky Way", "d1": "The Sun", "d2": "The solar system", "d3": "The Moon"},
+     {"g": "Triangulum", "d1": "Betelgeuse", "d2": "Jupiter", "d3": "Ganymede"}]
+for x in v:
+    x.update(w1=_W9[x["d1"]], w2=_W9[x["d2"]], w3=_W9[x["d3"]])
 mcq("S60-09", "P8.2", 1, "Which of these is a galaxy?",
-    [o("{g}", True),
-     o("The Sun", why="The Sun is a star: one of the billions of stars in the Milky Way galaxy."),
-     o("The solar system", why="The solar system is the Sun and the objects that orbit it. It is inside a galaxy, the Milky Way."),
-     o("The Moon", why="The Moon orbits the Earth. It is part of our solar system, inside the Milky Way galaxy.")],
+    [o("{g}", True), o("{d1}", why="{w1}"), o("{d2}", why="{w2}"), o("{d3}", why="{w3}")],
     "A galaxy is a large collection of billions of stars. The Milky Way, Andromeda and Triangulum are galaxies.",
     ["galaxy"], variants=v, not_with=['S60-16', 'S60-17', 'S60-30'])
 
@@ -201,20 +211,20 @@ multi("S60-10", "P8.2", 2, "Which of these statements are true? Choose all that 
       [o("The Sun is one of billions of stars in the Milky Way.", True),
        o("The Milky Way is one of billions of galaxies in the universe.", True),
        o("Our solar system contains only one star.", True),
-       o("The Milky Way is one of billions of stars in the universe.", why="The Milky Way isn't a star: it is a galaxy containing billions of stars."),
-       o("Our solar system contains billions of stars.", why="Our solar system has one star, the Sun. Billions of stars make up a galaxy."),
+       o("Andromeda is one of billions of galaxies in the Milky Way.", why="Andromeda is a separate galaxy, outside the Milky Way. The Milky Way contains billions of stars, not galaxies."),
+       o("Our solar system contains all the stars we see at night.", why="The only star in our solar system is the Sun. The stars we see at night are other stars in the Milky Way."),
        o("The universe is one of billions of galaxies.", why="It is the other way round: the universe contains billions of galaxies.")],
       "Solar system: one star (the Sun) and the objects that orbit it. The Sun is one of billions of stars in the Milky Way galaxy, and the Milky Way is one of billions of galaxies in the universe.",
       ["solar system", "galaxy", "universe"], not_with=['S60-15'])
 
 v = [{"st": "Sirius"}, {"st": "Polaris"}, {"st": "Betelgeuse"}]
 multi("S60-11", "P8.2", 2, "Which of these are in the Milky Way galaxy? Choose all that apply.",
-      [o("The Sun", True), o("The Earth", True), o("{st}, a star in the night sky", True),
-       o("The Andromeda galaxy", why="Andromeda is a separate galaxy, outside the Milky Way."),
-       o("Most of the galaxies in the universe", why="The Milky Way is one galaxy. The other galaxies in the universe are outside it."),
-       o("The whole universe", why="The universe contains the Milky Way and billions of other galaxies, so it can't be inside the Milky Way.")],
-      "The Earth, the Sun and the stars we see at night are all in the Milky Way. Other galaxies, such as Andromeda, are outside it.",
-      ["Milky Way", "galaxy"], variants=v, not_with=['S60-03', 'S60-08', 'S60-30'])
+      [o("The Sun", True), o("{st}, a star in the night sky", True), o("Billions of other stars", True),
+       o("A star in the Andromeda galaxy", why="Andromeda is a separate galaxy, outside the Milky Way, so its stars are outside it too."),
+       o("Every star in the universe", why="The Milky Way is one galaxy of billions of stars. The universe holds billions of other galaxies, each with billions of stars of its own."),
+       o("Triangulum, a nearby galaxy", why="Triangulum is a separate galaxy, outside the Milky Way.")],
+      "The Sun, the stars we see at night and billions of other stars are in the Milky Way. Other galaxies, such as Andromeda and Triangulum, and their stars are outside it.",
+      ["Milky Way", "galaxy"], variants=v, not_with=['S60-03', 'S60-08', 'S60-30', 'S60-13', 'S60-23'])
 
 twotier("S60-12", "P8.2", 2, "A student says: 'The Milky Way and the universe are the same thing.'",
         "How does the Milky Way compare with the universe?",
@@ -225,7 +235,7 @@ twotier("S60-12", "P8.2", 2, "A student says: 'The Milky Way and the universe ar
         [o("The universe contains billions of galaxies, and the Milky Way is one of them.", True, sup="It is a small part of the universe"),
          o("The Milky Way contains every galaxy, so the universe is just a part of it.", why="The Milky Way is a galaxy: it contains billions of stars, not galaxies. The universe contains billions of galaxies.", sup="It contains the whole universe"),
          o("Every star that exists is in the Milky Way, so there is nothing beyond it.", why="Other galaxies, such as Andromeda, also contain billions of stars. The Milky Way is only one galaxy.", sup="It is the whole of the universe"),
-         o("The Milky Way is so big that no other galaxy could fit outside it.", why="Billions of other galaxies are outside the Milky Way, all in the universe.", sup="It is the whole of the universe")],
+         o("Everything we can see in the night sky is part of the Milky Way.", why="On a dark night the Andromeda galaxy can be seen as a faint smudge, and telescopes show billions more galaxies outside the Milky Way.", sup="It is the whole of the universe")],
         "The universe is a large collection of billions of galaxies. The Milky Way, which contains our solar system, is just one of them.",
         ["Milky Way", "universe", "galaxy"], not_with=['S60-05', 'S60-19'])
 
@@ -282,11 +292,14 @@ mcq("S60-16", "P8.2", 2, "{g} is {d}. Which statement about it is correct?",
 typed("S60-17", "P8.2", 2, "Name one galaxy other than the Milky Way.", "One or two words",
       ["Andromeda", "Andromeda galaxy", "M31", "Messier 31", "Triangulum", "Triangulum galaxy", "M33", "Large Magellanic Cloud", "Small Magellanic Cloud",
        "Magellanic Cloud", "LMC", "SMC", "Whirlpool", "Whirlpool galaxy", "Sombrero", "Sombrero galaxy", "Pinwheel galaxy", "Cartwheel galaxy",
-       "Centaurus A", "Messier 87", "M87", "Black Eye galaxy", "Cigar galaxy", "Sculptor galaxy", "Bode's galaxy", "M81", "M82", "Tadpole galaxy"],
+       "Centaurus A", "Messier 87", "M87", "Black Eye galaxy", "Cigar galaxy", "Sculptor galaxy", "Bode's galaxy", "M81", "M82", "Tadpole galaxy",
+       "Pinwheel", "Messier 81", "Messier 82", "Messier 33", "Canis Major Dwarf", "Canis Major Dwarf galaxy", "Sagittarius Dwarf",
+       "Sagittarius Dwarf galaxy", "Sagittarius Dwarf Elliptical galaxy", "Cartwheel", "Black Eye", "Cigar", "Sculptor", "Tadpole", "Bode's"],
       ["milky way", "universe", "solar system", "sun", "orion", "alpha centauri", "proxima centauri", "sirius", "polaris", "betelgeuse",
-       "the plough", "big dipper", "jupiter", "earth", "nebula", "black hole", "local group", "galaxy"],
-      ["Andromeda", "the Andromeda Galaxy", "andromida", "andromeda galaxy", "M31", "triangulum", "large magellanic cloud", "the Whirlpool Galaxy", "sombrero galaxy", "Andromeda galaxy (M31)", "the Andromeda galaxy, our neighbour"],
-      ["Milky Way", "the universe", "Orion", "Alpha Centauri", "Sirius", "solar system", "the Sun", "galaxy"],
+       "the plough", "big dipper", "jupiter", "earth", "nebula", "black hole", "local group", "galaxy", "sagittarius", "canis major", "messier 42", "m42"],
+      ["Andromeda", "the Andromeda Galaxy", "andromida", "andromeda galaxy", "M31", "triangulum", "large magellanic cloud", "the Whirlpool Galaxy", "sombrero galaxy", "Andromeda galaxy (M31)", "the Andromeda galaxy, our neighbour",
+       "Pinwheel", "Pinwheel galaxy", "Messier 81", "Canis Major Dwarf", "Sagittarius Dwarf", "Sagittarius Dwarf galaxy"],
+      ["Milky Way", "the universe", "Orion", "Alpha Centauri", "Sirius", "solar system", "the Sun", "galaxy", "Messier 42", "Sagittarius", "Canis Major"],
       "The universe contains billions of galaxies. Andromeda is the nearest large galaxy to the Milky Way. Triangulum and the Magellanic Clouds are other nearby galaxies.",
       ["galaxy", "universe"],
       rw={"milky way": "That is our own galaxy. Name a different one, such as Andromeda.",
@@ -306,8 +319,13 @@ typed("S60-17", "P8.2", 2, "Name one galaxy other than the Milky Way.", "One or 
           "nebula": "A nebula is a cloud of gas and dust. Name a galaxy, such as Andromeda.",
           "black hole": "A black hole is not a galaxy. Name one, such as Andromeda.",
           "local group": "The Local Group is a group of galaxies. Name one of them, such as Andromeda.",
-          "galaxy": "Give the name of a galaxy, such as Andromeda."},
-      accept_if=[["andromeda"], ["triangulum"], ["magellanic"], ["whirlpool"], ["sombrero"], ["m31"], ["m33"]], reject_words=["milky", "not", "constellation"],
+          "galaxy": "Give the name of a galaxy, such as Andromeda.",
+          "messier 42": "Messier 42 is the Orion Nebula, a cloud of gas and dust in the Milky Way. Name a galaxy, such as Andromeda (Messier 31).",
+          "sagittarius": "Sagittarius is a pattern of stars in our own sky. The galaxy is the Sagittarius Dwarf galaxy: give its full name, or name another galaxy, such as Andromeda.",
+          "m42": "M42 is the Orion Nebula, a cloud of gas and dust in the Milky Way. Name a galaxy, such as Andromeda (M31).",
+          "canis major": "Canis Major is a pattern of stars in our own sky. The galaxy is the Canis Major Dwarf galaxy: give its full name, or name another galaxy, such as Andromeda."},
+      accept_if=[["andromeda"], ["triangulum"], ["magellanic"], ["whirlpool"], ["sombrero"], ["m31"], ["m33"], ["pinwheel"], ["m81"], ["m82"],
+                 ["canis", "dwarf"], ["sagittarius", "dwarf"]], reject_words=["milky", "not", "constellation"],
       not_with=['S60-09', 'S60-16', 'S60-23', 'S60-30'])
 
 spot("S60-18", "P8.2", 2, "A student describes where the Earth is.",
@@ -315,7 +333,7 @@ spot("S60-18", "P8.2", 2, "A student describes where the Earth is.",
       "Our solar system is in the Andromeda galaxy.", "That galaxy is one of billions in the universe."], 2,
      [o("Our solar system is in the Milky Way galaxy.", True),
       o("Our solar system is a galaxy of its own.", why="A galaxy has billions of stars. Our solar system has one star, and it is inside the Milky Way galaxy."),
-      o("Our solar system contains the Andromeda galaxy.", why="A galaxy is far bigger than a solar system. Andromeda is a separate galaxy: our solar system is in the Milky Way."),
+      o("Our solar system is in the Triangulum galaxy.", why="Triangulum is another galaxy, like Andromeda. Our solar system is in the Milky Way."),
       o("Our solar system is in the universe, outside any galaxy.", why="Our solar system is inside a galaxy: the Milky Way.")],
      "Our solar system is in the Milky Way galaxy. Andromeda is a different galaxy, one of the billions in the universe.",
      ["Milky Way", "solar system", "galaxy"], not_with=['S60-03', 'S60-08', 'S60-06'])
@@ -324,9 +342,9 @@ spot("S60-19", "P8.2", 2, "A student explains three words.",
      ["A galaxy is one star with billions of planets orbiting it.", "The Sun is one of the stars in a galaxy.",
       "The universe is a large collection of billions of galaxies.", "So a galaxy is only a small part of the universe."], 0,
      [o("A galaxy is a large collection of billions of stars.", True),
-      o("A galaxy is one star with a few planets orbiting it.", why="That is a solar system, like ours. A galaxy contains billions of stars."),
-      o("A galaxy is a cloud of gas and dust between the stars.", why="That describes a nebula. A galaxy is a large collection of billions of stars."),
-      o("A galaxy is one planet with billions of moons orbiting it.", why="A galaxy is made of stars: billions of them.")],
+      o("A galaxy is a large collection of billions of planets.", why="Planets orbit stars. A galaxy is a large collection of billions of stars, many of them with planets."),
+      o("A galaxy is a large collection of billions of galaxies.", why="That describes the universe. A galaxy, such as the Milky Way, is a large collection of billions of stars."),
+      o("A galaxy is one star with a few planets orbiting it.", why="That is a solar system, like ours. A galaxy contains billions of stars.")],
      "A galaxy is a large collection of billions of stars, and the universe is a large collection of billions of galaxies. One star with its planets is a solar system.",
      ["galaxy", "universe", "solar system"], not_with=['S60-01', 'S60-04', 'S60-05', 'S60-12'])
 
@@ -338,18 +356,18 @@ mcq("S60-20", "P8.2", 2, "Nearly every star you can see in the night sky without
     "The stars we see one by one at night are some of the billions of stars in our own galaxy, the Milky Way.",
     ["Milky Way", "galaxy", "star"], not_with=['S60-13'])
 
-twotier("S60-22", "P8.2", 2, "Two students compare a galaxy with a solar system.",
+twotier("S60-22", "P8.2", 2, "Compare a galaxy with a solar system.",
         "Which is bigger?",
         [o("A galaxy", True),
          o("A solar system", why="A solar system has one star. A galaxy has billions of stars, so it is far bigger."),
          o("They are about the same size", why="A galaxy contains billions of stars, and a solar system has just one.")],
         "Why?",
         [o("A galaxy has billions of stars, and a solar system has one.", True, sup="A galaxy"),
-         o("A solar system contains billions of galaxies.", why="It is the universe that contains billions of galaxies. A solar system is one star and its planets.", sup="A solar system"),
+         o("A solar system includes all the stars you can see at night.", why="The stars you see at night are in the Milky Way galaxy. A solar system has just one star.", sup="A solar system"),
          o("A galaxy is one star, and a solar system is many stars.", why="It is the other way round: a solar system has one star, and a galaxy has billions.", sup="A solar system"),
-         o("Each one contains a single star.", why="Only a solar system has a single star. A galaxy has billions.", sup="They are about the same size")],
+         o("Both are a star with planets around it.", why="That describes a solar system only. A galaxy has billions of stars.", sup="They are about the same size")],
         "A solar system is one star and the objects that orbit it. A galaxy is a large collection of billions of stars, so it is far bigger.",
-        ["galaxy", "solar system"], not_with=['S60-04', 'S60-07', 'S60-14', 'S60-06'])
+        ["galaxy", "solar system"], not_with=['S60-04', 'S60-07', 'S60-14', 'S60-06', 'S60-02', 'S60-01'])
 
 v = [{"g": "Andromeda"}, {"g": "Triangulum"}, {"g": "The Whirlpool galaxy"}]
 multi("S60-23", "P8.2", 1, "Which of these contain billions of stars? Choose all that apply.",
@@ -387,19 +405,19 @@ mcq("S60-25", "P8.2", 2, "Which list contains only objects in our solar system?"
     ["solar system", "galaxy", "star"], variants=v, not_with=['S60-06'])
 
 mcq("S60-26", "P8.2", 3, "A telescope photographs a tiny patch of sky, much smaller than the full Moon looks. The photo shows thousands of galaxies. Which conclusion fits best?",
-    [o("The whole sky holds billions of galaxies.", True),
-     o("All the galaxies are in that one patch of sky.", why="Photos of other patches show thousands of galaxies too. Galaxies are found in every direction."),
-     o("Those galaxies are all inside the Milky Way.", why="The Milky Way is one galaxy. Other galaxies are separate from it, far beyond its stars."),
-     o("Each of those galaxies is a single star.", why="Each galaxy is a large collection of billions of stars. It looks small only because it is so far away.")],
+    [o("Billions of galaxies lie across the sky.", True),
+     o("Thousands of galaxies lie inside the Milky Way.", why="The Milky Way is one galaxy, a collection of stars. The galaxies in the photo are separate from it, far beyond its stars."),
+     o("Most galaxies lie in that one patch of sky.", why="Photos of other patches show thousands of galaxies too. Galaxies are found in every direction."),
+     o("Thousands of stars lie in that one patch of sky.", why="Each speck in the photo is a galaxy of billions of stars, not a single star. It looks small only because it is so far away.")],
     "If one tiny patch of sky holds thousands of galaxies, the whole sky holds billions. The universe is a large collection of billions of galaxies.",
     ["universe", "galaxy"])
 
-mcq("S60-29", "P8.2", 3, "Ali says the universe contains billions of stars. Beth says the universe contains billions of galaxies. Who is right?",
-    [o("Both of them", True),
-     o("Only Ali", why="Beth is right too: the universe is a large collection of billions of galaxies."),
-     o("Only Beth", why="Ali is right too: each of those billions of galaxies contains billions of stars, so the universe contains far more than billions of stars."),
-     o("Neither of them", why="Both are right. The universe contains billions of galaxies, each with billions of stars.")],
-    "The universe is a large collection of billions of galaxies, and each galaxy is a large collection of billions of stars. So the universe contains billions of galaxies and many billions of stars.",
+mcq("S60-29", "P8.2", 3, "Ali says the universe contains billions of galaxies. Beth says the Milky Way contains billions of galaxies. Who is right?",
+    [o("Only Ali", True),
+     o("Both of them", why="Beth is wrong: the Milky Way is a galaxy, a collection of billions of stars. It is the universe that contains billions of galaxies."),
+     o("Only Beth", why="It is the other way round: the universe contains billions of galaxies, and the Milky Way is one of them."),
+     o("Neither of them", why="Ali is right: the universe is a large collection of billions of galaxies. Only Beth is wrong.")],
+    "The universe is a large collection of billions of galaxies. The Milky Way is one of those galaxies: it contains billions of stars, not galaxies.",
     ["universe", "galaxy", "star"])
 
 v = [{"g": "Andromeda"}, {"g": "Triangulum"}]
@@ -426,9 +444,9 @@ spot("S60-62", "P8.2", 1, "A student describes our solar system.",
      ["The Sun is a star.", "Our solar system contains billions of stars.", "Our solar system is in the Milky Way galaxy.",
       "The Milky Way contains billions of stars."], 1,
      [o("Our solar system contains one star, the Sun.", True),
-      o("Our solar system contains billions of galaxies.", why="It is the universe that contains billions of galaxies. Our solar system has one star."),
-      o("Our solar system contains a few hundred stars.", why="Our solar system has just one star, the Sun. The other stars are elsewhere in the Milky Way."),
-      o("Our solar system contains no stars at all.", why="The Sun is a star, at the centre of our solar system.")],
+      o("Our solar system contains a few nearby stars.", why="Our solar system has just one star, the Sun. The other stars are elsewhere in the Milky Way."),
+      o("Our solar system contains the Milky Way galaxy.", why="It is the other way round: the Milky Way galaxy contains our solar system, which has one star, the Sun."),
+      o("Our solar system contains every star in the night sky.", why="The stars in the night sky are other stars in the Milky Way. Our solar system has one star, the Sun.")],
      "Our solar system is the Sun (its one star) and the objects that orbit it. Billions of stars make up a galaxy such as the Milky Way.",
      ["solar system", "star"], practice=True)
 
@@ -437,8 +455,8 @@ spot("S60-63", "P8.2", 2, "A student compares the universe and a galaxy.",
       "So the universe contains fewer stars than the Milky Way.", "The Sun is one of the stars in the Milky Way."], 2,
      [o("So the universe contains far more stars than the Milky Way.", True),
       o("So the universe contains about as many stars as the Milky Way.", why="The universe has billions of galaxies like the Milky Way, so it has billions of times as many stars."),
-      o("So the universe contains only one star in each galaxy.", why="Line 2 says each galaxy has billions of stars."),
-      o("So the universe contains no stars outside the Milky Way.", why="Every one of the billions of galaxies contains billions of stars.")],
+      o("So the universe contains about twice as many stars as the Milky Way.", why="The universe has billions of galaxies, not two. Each has billions of stars, so the universe has billions of times as many stars as the Milky Way."),
+      o("So the universe contains about a billion more stars than the Milky Way.", why="Each of the billions of galaxies has billions of stars, so the universe has billions of times as many stars as the Milky Way, not just a billion more.")],
      "The universe holds billions of galaxies, each with billions of stars, so it contains far more stars than any one galaxy.",
      ["universe", "galaxy"], practice=True)
 
@@ -454,9 +472,14 @@ spot("S60-64", "P8.2", 2, "A student describes Andromeda.",
 
 
 # =====================================================================
-# S61 Gravity on other worlds (P8.3: why g varies; g is different on other planets and the Moon; weight = m × g)
+# S61 Gravity on other worlds (P8.3: understand why g varies; know that g is different on other planets and the Moon)
+# The star tests why g differs from place to place (the body's own mass, and the distance from its centre: its radius,
+# or height above it; not distance from the Sun, atmosphere or temperature) and comparing and using given g values.
+# Plain weight = m × g practice lives in Forces star S9, so it is not repeated here.
 # Values used (N/kg, rounded): Mercury 3.7, Venus 8.9, Earth 10 (9.8), Moon 1.6, Mars 3.7, Jupiter 25 (cloud tops),
 # Saturn 10.4, Uranus 8.7, Neptune 11, Io 1.8, Europa 1.3, Ganymede 1.4, Callisto 1.2, Titan 1.4, Pluto 0.62.
+# Radii (km, 3 s.f.): Earth 6370, Venus 6050, Mars 3390, Mercury 2440, Moon 1740, Io 1820, Europa 1560, Ganymede 2630,
+# Callisto 2410, Titan 2570. Masses (kg): Moon 7.35e22, Io 8.93e22, Callisto 1.08e23, Titan 1.35e23, Ganymede 1.48e23.
 # =====================================================================
 
 mcq("S61-01", "P8.3", 1, "Why is the gravitational field strength at the surface of the Moon smaller than at the surface of the Earth?",
@@ -465,96 +488,94 @@ mcq("S61-01", "P8.3", 1, "Why is the gravitational field strength at the surface
      o("The Moon has almost no atmosphere.", why="Air doesn't cause gravity. g on the Moon is smaller because the Moon has much less mass than the Earth."),
      o("The Moon orbits the Earth, not the Sun.", why="What a body orbits doesn't set g at its surface. g depends on the body's own mass: the Moon's is much smaller.")],
     "g at the surface of a planet or moon depends on its mass (and its radius). The Moon's mass is much smaller than the Earth's, so g is only about 1.6 N/kg there, compared with about 10 N/kg on Earth.",
-    ["gravitational field strength", "mass"], not_with=["S61-02"])
+    ["gravitational field strength", "mass"], not_with=["S61-63"])
 
-typed("S61-02", "P8.3", 2, "Planets A and B are exactly the same size. The gravitational field strength at the surface of A is greater than at the surface of B. What must planet A have more of?", "One word",
-      ["mass", "more mass", "greater mass", "larger mass", "bigger mass", "higher mass", "its mass", "mass of the planet", "density", "greater density",
+# ---- larger radius AND greater g: the body must have more mass (each X here is also denser than its Y) ----
+v = []
+for X, Y, rX, rY, gX, gY in [("Io", "the Moon", 1820, 1740, "1.8", "1.6"), ("the Earth", "Venus", 6370, 6050, "10", "8.9"),
+                             ("Venus", "Mars", 6050, 3390, "8.9", "3.7"), ("Mars", "the Moon", 3390, 1740, "3.7", "1.6"),
+                             ("Mercury", "Io", 2440, 1820, "3.7", "1.8"), ("the Earth", "Mercury", 6370, 2440, "10", "3.7")]:
+    v.append({"X": X, "Y": Y, "X1": X[0].upper() + X[1:], "rX": _n(rX), "rY": _n(rY), "gX": gX, "gY": gY})
+_RW2 = "A larger size on its own would make g smaller, because the surface is further from the centre. g is greater, so the body must have more mass."
+typed("S61-02", "P8.3", 3, "{X1} has a larger radius than {Y}: {rX} km compared with {rY} km. Yet g at the surface of {X} is greater: {gX} N/kg compared with {gY} N/kg. What must {X} have more of than {Y}?", "One or two words",
+      ["mass", "more mass", "greater mass", "larger mass", "bigger mass", "higher mass", "its mass", "density", "greater density",
        "higher density", "more density", "matter", "more matter", "mass and density", "density and mass", "a greater mass", "the planet's mass"],
       ["size", "weight", "gravity", "volume", "radius", "diameter", "atmosphere", "air", "distance from the sun", "surface area", "area",
-       "gravitational field strength", "gravitational pull", "force", "moons", "speed", "heat", "energy", "gas", "water", "weight of the planet", "pull", "heavier"],
-      ["mass", "Mass.", "more mass", "a greater mass", "it has more mass", "density", "it is denser", "more dense", "greater density", "the mass of planet A", "masss", "mas",
-       "mass (it is denser)", "more matter", "higher mass than B", "it is more massive", "more massive"],
+       "gravitational field strength", "gravitational pull", "force", "moons", "speed", "heat", "energy", "gas", "water", "weight of the planet", "pull", "heavier",
+       "larger radius", "bigger radius", "bigger", "larger", "it is bigger"],
+      ["mass", "Mass.", "more mass", "a greater mass", "it has more mass", "density", "it is denser", "more dense", "greater density", "masss", "mas",
+       "mass (it is denser)", "more matter", "it is more massive", "more massive", "a bigger mass", "more mass despite its larger radius"],
       ["size", "weight", "gravity", "volume", "radius", "atmosphere", "distance from the Sun", "less mass", "smaller mass", "gravitational field strength",
-       "mass number", "atomic mass", "weight of the planet"],
-      "Two planets of the same size: the one with more mass (so it is also denser) has the stronger gravitational field at its surface.",
-      ["gravitational field strength", "mass"],
-      rw={"size": "The question says they are the same size. The difference must come from mass.",
+       "mass number", "atomic mass", "weight of the planet", "a larger radius", "bigger"],
+      "On its own, a larger radius makes g smaller, because the surface is further from the centre. g at the surface of {X} is greater, so {X} must have more mass ({X} is also denser).",
+      ["gravitational field strength", "mass", "radius"],
+      rw={"size": _RW2, "volume": _RW2, "radius": _RW2, "diameter": _RW2, "surface area": _RW2, "area": _RW2,
+          "larger radius": _RW2, "bigger radius": _RW2, "bigger": _RW2, "larger": _RW2, "it is bigger": _RW2,
           "weight": "A planet's weight isn't what sets g. It is the planet's mass.",
           "weight of the planet": "A planet's weight isn't what sets g. It is the planet's mass.",
           "gravity": "Stronger gravity is what the question describes. What causes it? More mass.",
-          "volume": "Same size means the same volume. The difference must come from mass.",
-          "radius": "Same size means the same radius. The difference must come from mass.",
-          "diameter": "Same size means the same diameter. The difference must come from mass.",
           "atmosphere": "An atmosphere doesn't cause gravity. The difference comes from mass.",
           "air": "Air doesn't cause gravity. The difference comes from mass.",
-          "distance from the sun": "Distance from the Sun doesn't set g at a planet's surface. The planet's own mass does.",
-          "surface area": "Same size means the same surface area. The difference must come from mass.",
-          "area": "Same size means the same surface area. The difference must come from mass.",
+          "distance from the sun": "Distance from the Sun doesn't set g at a planet's surface. The body's own mass does.",
           "gravitational field strength": "That is what the question says is greater. What causes it? More mass.",
           "gravitational pull": "That is the effect. What causes it? More mass.",
           "force": "The stronger pull is the effect. What causes it? More mass.",
           "moons": "Moons don't change g at a planet's surface. Its own mass does.",
-          "speed": "How fast a planet moves doesn't set g at its surface. Its mass does.",
-          "heat": "Temperature doesn't set g. The planet's mass does.",
-          "energy": "g at the surface is set by the planet's mass.",
-          "gas": "g at the surface is set by the planet's mass.",
-          "water": "g at the surface is set by the planet's mass.",
+          "speed": "How fast a body moves doesn't set g at its surface. Its mass does.",
+          "heat": "Temperature doesn't set g. The body's mass does.",
+          "energy": "g at the surface is set by the body's mass and radius. Here it must have more mass.",
+          "gas": "g at the surface is set by the body's mass and radius. Here it must have more mass.",
+          "water": "g at the surface is set by the body's mass and radius. Here it must have more mass.",
           "pull": "That is the effect. What causes it? More mass.",
-          "heavier": "'Heavier' suggests weight. Say what the planet has more of: mass."},
+          "heavier": "'Heavier' suggests weight. Say what the body has more of: mass."},
       accept_if=[["mass"], ["massive"], ["density"], ["dense"], ["denser"], ["matter"]],
-      reject_words=["less", "smaller", "lower", "not", "number", "atomic", "weight", "size"])
+      reject_words=["less", "smaller", "lower", "not", "number", "atomic", "weight"],
+      variants=v, not_with=["S61-23", "S61-22"])
+
+# ---- S61-03: comparing weights on two worlds from their g values ----
+v = []
+for b1, b, g in [("the Moon", "the Moon", "1.6"), ("Mars", "Mars", "3.7"), ("Venus", "Venus", "8.9"), ("Titan (a moon of Saturn)", "Titan", "1.4"),
+                 ("Io (a moon of Jupiter)", "Io", "1.8"), ("Pluto", "Pluto", "0.62")]:
+    v.append({"b1": b1, "b": b, "g": g, "gv": float(g), "answer": _r(float(g) * 10)})
+numeric("S61-03a", "P8.3", 1, "g at the Earth's surface is 10 N/kg. g at the surface of {b1} is {g} N/kg. An object's weight on {b} is what percentage of its weight on the Earth?", "%", v,
+        "The object's mass is the same in both places, so its weight changes in the same proportion as g. {g} ÷ 10 × 100 = {answer}%.",
+        ["weight", "gravitational field strength"], wrong_from=["10/gv*100", "(10-gv)*10", "gv", "10/gv", "gv/10"],
+        band="weight as a percentage of Earth weight", not_with=["S61-04", "S61-14"])
 
 v = []
-for q, m, G, We, g, b in [
-        ("A {G} kg astronaut is on {body}, where g = {g} N/kg. Calculate the astronaut's weight there.", 80, 80, 0, 1.6, 0),
-        ("A {G} kg rover is on {body}, where g = {g} N/kg. Calculate the rover's weight there.", 900, 900, 0, 3.7, 0),
-        ("A {G} kg lander is on {body}, where g = {g} N/kg. Calculate the lander's weight there.", 600, 600, 0, 1.6, 0),
-        ("A {G} kg probe is on {body}, where g = {g} N/kg. Calculate the probe's weight there.", 350, 350, 0, 3.7, 0),
-        ("A {G} kg robot is on {body}, where g = {g} N/kg. Calculate the robot's weight there.", 45, 45, 0, 1.4, 0),
-        ("A {G} kg probe is on {body}, where g = {g} N/kg. Calculate the probe's weight there.", 250, 250, 0, 8.9, 0),
-        ("A rock sample has a mass of {G} g. Calculate its weight on {body}, where g = {g} N/kg.", 0.4, 400, 0, 1.6, 1),
-        ("A rock sample has a mass of {G} g. Calculate its weight on {body}, where g = {g} N/kg.", 0.25, 250, 0, 3.7, 1),
-        ("A soil sample has a mass of {G} g. Calculate its weight on {body}, where g = {g} N/kg.", 0.75, 750, 0, 3.7, 1),
-        ("An ice sample has a mass of {G} g. Calculate its weight on {body}, where g = {g} N/kg.", 0.8, 800, 0, 1.3, 1),
-        ("A camera has a mass of {G} g. Calculate its weight on {body}, where g = {g} N/kg.", 0.6, 600, 0, 1.8, 1),
-        ("A rock sample has a mass of {G} g. Calculate its weight on {body}, where g = {g} N/kg.", 0.15, 150, 0, 1.4, 1),
-        ("An astronaut weighs {We} N on Earth, where g = 10 N/kg. Calculate the astronaut's weight on {body}, where g = {g} N/kg.", 75, 750, 750, 1.6, 2),
-        ("A rover weighs {We} N on Earth, where g = 10 N/kg. Calculate the rover's weight on {body}, where g = {g} N/kg.", 900, 9000, 9000, 3.7, 2),
-        ("A probe weighs {We} N on Earth, where g = 10 N/kg. Calculate the probe's weight on {body}, where g = {g} N/kg.", 450, 4500, 4500, 1.4, 2),
-        ("A robot weighs {We} N on Earth, where g = 10 N/kg. Calculate the robot's weight on {body}, where g = {g} N/kg.", 60, 600, 600, 3.7, 2),
-        ("A lander weighs {We} N on Earth, where g = 10 N/kg. Calculate the lander's weight on {body}, where g = {g} N/kg.", 1200, 12000, 12000, 1.6, 2),
-        ("An instrument weighs {We} N on Earth, where g = 10 N/kg. Calculate its weight on {body}, where g = {g} N/kg.", 25, 250, 250, 0.62, 2)]:
-    body = {1.6: "the Moon", 3.7: "Mars", 1.4: "Titan (a moon of Saturn)", 8.9: "Venus", 1.3: "Europa (a moon of Jupiter)", 1.8: "Io (a moon of Jupiter)", 0.62: "Pluto"}[g]
-    if b == 1 and g == 3.7 and G == 750:
-        body = "Mercury"
-    if b == 2 and g == 3.7 and G == 600:
-        body = "Mercury"
-    v.append({"q": q.replace("{body}", body).replace("{g}", str(g)).replace("{G}", _n(G)).replace("{We}", _n(We)),
-              "m": m, "G": G, "We": We, "g": g, "answer": _r(m * g), "_b": b})
-numeric("S61-03", "P8.3", 1, "{q}", "N", v,
-        "Weight = mass × gravitational field strength (W = m × g), with mass in kg. Use the value of g for the place the object is: the mass is the same everywhere.",
-        ["weight", "mass", "gravitational field strength"],
-        wrong_from=["m/g", "g/m", "m*10", "G*g", "G/g", "We*g", "We/g", "m*(10-g)", "m*g*10"])
-_split_by("S61-03", notes=("mass in kg", "mass in g to convert", "mass from the weight on Earth first"), levels=(1, 2, 3))
+for A, gA, B, gB in [("the Earth", "10", "the Moon", "1.6"), ("Io", "1.8", "Callisto", "1.2"), ("Mars", "3.7", "the Moon", "1.6"),
+                     ("Venus", "8.9", "Mars", "3.7"), ("Mercury", "3.7", "Callisto", "1.2"), ("the Earth", "10", "Titan", "1.4")]:
+    v.append({"A": A, "B": B, "gA": gA, "gB": gB, "a": float(gA), "bb": float(gB), "answer": float("%.4g" % (float(gA) / float(gB)))})
+numeric("S61-03b", "P8.3", 2, "g at the surface of {A} is {gA} N/kg. g at the surface of {B} is {gB} N/kg. The same probe is weighed on {A} and on {B}. Its weight on {A} is how many times its weight on {B}?", "times", v,
+        "The probe's mass is the same in both places, so the ratio of its weights is the ratio of the g values: {gA} ÷ {gB} = {answer}.",
+        ["weight", "gravitational field strength"], wrong_from=["bb/a", "a-bb", "a*bb", "a+bb"], tol={"rel": 0.01},
+        band="ratio of weights on two worlds", not_with=["S61-14"])
 
 v = []
-for th, W, g, m in [("A rock", 24, 1.6, 15), ("A rover", 666, 3.7, 180), ("A lander", 1120, 1.6, 700), ("A probe", 518, 3.7, 140),
-                    ("A robot", 126, 1.4, 90), ("A drill", 54, 1.8, 30), ("A camera", 7.4, 3.7, 2)]:
-    body = {1.6: "the Moon", 3.7: "Mars", 1.4: "Titan", 1.8: "Io"}[g]
-    if th == "A probe":
-        body = "Mercury"
-    v.append({"th": th, "W": W, "Ws": _n(W), "g": g, "body": body, "answer": m})
-numeric("S61-04", "P8.3", 2, "{th} weighs {Ws} N on the surface of {body}, where g = {g} N/kg. Calculate its mass.", "kg", v,
-        "Rearrange weight = mass × g to get mass = weight ÷ g. The mass would be the same on Earth.",
-        ["weight", "mass", "gravitational field strength"], wrong_from=["W*g", "g/W", "W/10", "W*10", "W/g/10"])
+for b1, b, g, mE in [("the Moon", "the Moon", "1.6", 40), ("Mars", "Mars", "3.7", 37), ("Mercury", "Mercury", "3.7", 74),
+                     ("Titan (a moon of Saturn)", "Titan", "1.4", 21), ("Europa (a moon of Jupiter)", "Europa", "1.3", 26), ("Pluto", "Pluto", "0.62", 31)]:
+    v.append({"b1": b1, "b": b, "g": g, "gv": float(g), "mE": mE, "answer": _r(mE * 10 / float(g))})
+numeric("S61-03c", "P8.3", 3, "On the Earth, where g = 10 N/kg, a robot arm can lift a mass of up to {mE} kg. The largest upward force the arm can exert is the same on {b1}, where g = {g} N/kg. What is the largest mass the arm can lift on {b}?", "kg", v,
+        "The largest force is the same: the weight of {mE} kg on Earth, {mE} × 10 N. On {b} each kilogram weighs only {g} N, so the arm can lift that force ÷ {g}. A smaller g means a larger mass can be lifted.",
+        ["weight", "mass", "gravitational field strength"], wrong_from=["mE*gv/10", "mE", "mE/gv", "mE*gv", "mE*10"],
+        band="largest mass that can be lifted", not_with=["S61-04"])
 
 v = []
-for th, m, W, body, g in [("lander", 50, 185, "Mars", 3.7), ("rover", 200, 320, "the Moon", 1.6), ("probe", 150, 1335, "Venus", 8.9),
-                          ("robot", 40, 56, "Titan", 1.4), ("sample box", 5.0, 9.0, "Io", 1.8), ("instrument", 12, 44.4, "Mercury", 3.7)]:
-    v.append({"th": th, "m": m, "W": W, "ms": _n(m) if m != 5.0 else "5.0", "Ws": _n(W) if W != 9.0 else "9.0", "body": body, "answer": g})
-numeric("S61-05", "P8.3", 2, "A {ms} kg {th} weighs {Ws} N on the surface of {body}. Calculate the gravitational field strength there.", "N/kg", v,
-        "Rearrange weight = mass × g to get g = weight ÷ mass. The unit is N/kg: newtons of weight for each kilogram of mass.",
-        ["gravitational field strength", "weight", "mass"], wrong_from=["m/W", "W*m", "W/m/10", "W-m", "W/(m*10)"])
+for b1, b, mE, mX in [("the Moon", "the Moon", 24, 150), ("Mars", "Mars", 74, 200), ("Titan (a moon of Saturn)", "Titan", 35, 250),
+                      ("Europa (a moon of Jupiter)", "Europa", 39, 300), ("Io (a moon of Jupiter)", "Io", 36, 200), ("Callisto (a moon of Jupiter)", "Callisto", 30, 250)]:
+    v.append({"b1": b1, "b": b, "mE": mE, "mX": mX, "answer": _r(10 * mE / mX)})
+numeric("S61-04", "P8.3", 3, "An astronaut can lift a box of mass up to {mE} kg on the Earth, where g = 10 N/kg. On {b1} she can lift a box of mass up to {mX} kg. The largest upward force she can exert is the same in both places. Calculate g on {b}.", "N/kg", v,
+        "Her largest force is the same in both places: {mE} × 10 = {mE}0 N. On {b} that force lifts {mX} kg, so g = force ÷ mass = {mE}0 ÷ {mX} = {answer} N/kg.",
+        ["gravitational field strength", "weight", "mass"], wrong_from=["10*mX/mE", "mE/mX", "mX/mE", "mE*10", "mX/10"],
+        not_with=["S61-03"])
+
+v = []
+for d in (8000, 12800, 16000, 32000, 64000, 128000):
+    v.append({"ds": _n(d), "d": d, "answer": _r(10 * (6400 / d) ** 2)})
+numeric("S61-05", "P8.3", 3, "Above the Earth's surface, g × (distance from the Earth's centre)² has the same value at every distance. At the Earth's surface, 6400 km from its centre, g = 10 N/kg. Calculate g at {ds} km from the Earth's centre.", "N/kg", v,
+        "g × distance² is the same everywhere: 10 × 6400² = g × {ds}². So g = 10 × 6400² ÷ {ds}² = {answer} N/kg. g falls quickly with distance from the centre, but never reaches zero.",
+        ["gravitational field strength"], wrong_from=["64000/d", "10*d/6400", "10*d*d/40960000", "10-d/6400", "10*6400/(d*d)"],
+        not_with=["S61-13", "S61-17", "S61-12"])
 
 v = []
 for We, Wx, body, g in [(500, 185, "Mars", 3.7), (800, 128, "the Moon", 1.6), (650, 578.5, "Venus", 8.9), (300, 42, "Titan", 1.4),
@@ -563,17 +584,27 @@ for We, Wx, body, g in [(500, 185, "Mars", 3.7), (800, 128, "the Moon", 1.6), (6
 numeric("S61-06", "P8.3", 3, "An object weighs {Wes} N on Earth, where g = 10 N/kg. On {body} the same object weighs {Wxs} N. Calculate the gravitational field strength on {body}.", "N/kg", v,
         "The mass is the same in both places. Mass = weight on Earth ÷ 10. Then g on the other body = its weight there ÷ mass.",
         ["gravitational field strength", "weight", "mass"],
-        wrong_from=["Wx/We", "We/Wx", "We/Wx*10", "Wx/(We*10)", "Wx/10", "We/10", "(We-Wx)/(We/10)"])
+        wrong_from=["Wx/We", "We/Wx", "We/Wx*10", "Wx/(We*10)", "Wx/10", "We/10", "(We-Wx)/(We/10)"], not_with=["S61-20", "S61-03"])
 
-_C = ["Stays the same", "Gets smaller", "Gets bigger"]
-v = [{"body": "the Moon"}, {"body": "Mars"}, {"body": "Mercury"}]
-cols("S61-07", "P8.3", 1, "An astronaut travels from the Earth to {body}, where g is smaller. What happens to her mass and her weight? Choose one answer in each column.",
-     [("Her mass", [o(_C[0], True), o(_C[1], why="Mass is the amount of matter in her. It doesn't change from place to place: only her weight does."),
-                    o(_C[2], why="Mass is the amount of matter in her. It doesn't change from place to place.")]),
-      ("Her weight", [o(_C[0], why="Weight = mass × g. Her mass stays the same, but g is smaller, so her weight is smaller."), o(_C[1], True),
-                      o(_C[2], why="Weight = mass × g, and g is smaller on {body}, so her weight is smaller.")])],
-     "Mass stays the same everywhere. Weight = mass × g, so where g is smaller her weight is smaller.",
-     ["mass", "weight", "gravitational field strength"], variants=v)
+# ---- what changes g at a surface: each column is one change from planet P to planet Q ----
+v = [{"c1": "more mass, same radius", "c2": "same mass, larger radius", "c3": "same mass and radius, further from the Sun",
+      "c3w": "Distance from the Sun doesn't set g at a planet's surface."},
+     {"c1": "same mass, smaller radius", "c2": "less mass, same radius", "c3": "same mass and radius, closer to the Sun",
+      "c3w": "Distance from the Sun doesn't set g at a planet's surface."},
+     {"c1": "more mass, smaller radius", "c2": "less mass, larger radius", "c3": "same mass and radius, more moons",
+      "c3w": "The number of moons doesn't set g at a planet's surface."}]
+cols("S61-07", "P8.3", 2, "Each column describes a planet Q compared with a planet P. How does g at the surface of Q compare with g at the surface of P? Choose one answer in each column.",
+     [("Q: {c1}", [o("Bigger", True),
+                    o("Smaller", why="More mass makes g bigger, and so does a smaller radius (the surface is closer to the centre). Neither makes it smaller."),
+                    o("The same", why="g depends on the planet's mass and radius, and one of them has changed in a way that makes g bigger.")]),
+      ("Q: {c2}", [o("Bigger", why="Less mass makes g smaller, and so does a larger radius (the surface is further from the centre). Neither makes it bigger."),
+                    o("Smaller", True),
+                    o("The same", why="g depends on the planet's mass and radius, and one of them has changed in a way that makes g smaller.")]),
+      ("Q: {c3}", [o("Bigger", why="{c3w} With the same mass and radius, g is the same."),
+                    o("Smaller", why="{c3w} With the same mass and radius, g is the same."),
+                    o("The same", True)])],
+     "g at a planet's surface depends on the planet's mass and on how far the surface is from its centre (its radius). More mass or a smaller radius makes g bigger. Distance from the Sun and the number of moons make no difference.",
+     ["gravitational field strength", "mass", "radius"], variants=v, not_with=["S61-10", "S61-18", "S61-21"])
 
 mcq("S61-08", "P8.3", 3, "Mars has about twice the mass of Mercury, yet g at the surface of each planet is about 3.7 N/kg. What is the best explanation?",
     [o("The surface of Mars is further from its centre.", True),
@@ -581,13 +612,13 @@ mcq("S61-08", "P8.3", 3, "Mars has about twice the mass of Mercury, yet g at the
      o("Mars has two moons and Mercury has none.", why="Moons don't change g at a planet's surface. Mars has a larger radius, so its surface is further from its centre."),
      o("Mars has a thin atmosphere and Mercury has none.", why="An atmosphere doesn't cause gravity. Mars has a larger radius, which balances its greater mass.")],
     "g at a surface depends on the planet's mass and on how far the surface is from its centre. Mars has more mass, but a larger radius, so the two effects cancel and g is about the same.",
-    ["gravitational field strength", "mass", "radius"], not_with=["S61-10"])
+    ["gravitational field strength", "mass", "radius"], not_with=["S61-10", "S61-03"])
 
 mcq("S61-09", "P8.3", 3, "Saturn has about 95 times the mass of the Earth, but g at its cloud tops is about 10.4 N/kg, close to the Earth's value. Why isn't g much bigger on Saturn?",
     [o("Its cloud tops are much further from its centre.", True),
      o("It is much further from the Sun than the Earth.", why="Distance from the Sun doesn't set g at a planet's surface. Saturn's radius is about 9 times the Earth's, so its cloud tops are much further from its centre."),
      o("Its rings pull objects away from the planet.", why="The rings have very little mass. Saturn's huge radius keeps g down: its cloud tops are far from its centre."),
-     o("Its gas is too spread out to pull on objects.", why="All mass pulls, gas included. g isn't huge because Saturn's cloud tops are far from its centre.")],
+     o("Its gas has no gravitational pull on objects.", why="All mass pulls on other objects, gas included. g isn't huge because Saturn's cloud tops are far from its centre.")],
     "g depends on mass and on distance from the centre. Saturn has a huge mass, but its radius is about 9 times the Earth's, so at its cloud tops g is only about the same as on Earth.",
     ["gravitational field strength", "mass", "radius"], not_with=["S61-10"])
 
@@ -599,7 +630,7 @@ multi("S61-10", "P8.3", 2, "Which of these affect the gravitational field streng
        o("Whether the planet has an atmosphere", why="Air doesn't cause gravity. g depends on the planet's mass and radius."),
        o("How hot the planet's surface is", why="Temperature doesn't change g. g depends on the planet's mass and radius.")],
       "A planet with more mass has a stronger field. The further the surface is from the planet's centre (a larger radius), the weaker the field there.",
-      ["gravitational field strength", "mass", "radius"], not_with=["S61-02", "S61-08", "S61-09", "S61-18"])
+      ["gravitational field strength", "mass", "radius"], not_with=["S61-02", "S61-08", "S61-09", "S61-18", "S61-07"])
 
 _U = ["N", "kg", "N/kg", "J"]
 cols("S61-11", "P8.3", 1, "What is the unit of each quantity? Choose one answer in each column.",
@@ -626,7 +657,7 @@ twotier("S61-12", "P8.3", 3, "The International Space Station orbits about 400 k
          o("Gravity only acts on objects touching the ground.", why="Gravity acts at a distance: it keeps the Moon and satellites in orbit.", sup="Zero"),
          o("The Earth's mass is the same wherever you are.", why="The Earth's mass doesn't change, but g also depends on distance from the Earth's centre.", sup="Exactly the same")],
         "g depends on distance from the Earth's centre. 400 km up is only a little further than 6400 km, so g is a little smaller (about 9 N/kg). It is far from zero: gravity keeps the station in orbit.",
-        ["gravitational field strength", "orbit"])
+        ["gravitational field strength", "orbit"], not_with=["S61-05", "S61-17"])
 
 twotier("S61-13", "P8.3", 3,
         "Data for the Earth: at 6400 km from the Earth's centre (its surface), g = 10 N/kg. At 12 800 km, g = 2.5 N/kg. At 19 200 km, g = 1.1 N/kg. At 25 600 km, g = 0.63 N/kg. "
@@ -636,44 +667,46 @@ twotier("S61-13", "P8.3", 3,
          o("Yes", why="Inversely proportional means doubling the distance halves g. Here doubling the distance (6400 km to 12 800 km) makes g a quarter."),
          o("There is not enough data to tell", why="Two readings are enough to test the idea: 6400 km to 12 800 km doubles the distance, but g falls to a quarter, not a half.")],
         "Why?",
-        [o("Doubling the distance makes g a quarter, not a half.", True, sup="No"),
-         o("g falls as the distance rises, and that is what inversely proportional means.", why="Inversely proportional means more than 'one goes down as the other goes up': doubling one must halve the other.", sup="Yes"),
-         o("g × distance is the same at every distance.", why="Check it: 10 × 6400 = 64 000 but 2.5 × 12 800 = 32 000. The products are not the same.", sup="Yes"),
-         o("Four readings are too few to show any pattern.", why="Two pairs of readings are enough to test the idea, and the first two already fail it.", sup="There is not enough data to tell")],
+        [o("Doubling the distance from 6400 km to 12 800 km divides g by 4.", True, sup="No"),
+         o("g falls as the distance rises, which is what inversely proportional means.", why="Inversely proportional means more than 'one goes down as the other goes up': doubling one must halve the other.", sup="Yes"),
+         o("10 × 6400 and 2.5 × 12 800 give the same value, so g × distance is constant.", why="Check it: 10 × 6400 = 64 000 but 2.5 × 12 800 = 32 000. The products are not the same.", sup="Yes"),
+         o("Four readings are too few to show any pattern in the data.", why="Two pairs of readings are enough to test the idea, and the first two already fail it.", sup="There is not enough data to tell")],
         "If g were inversely proportional to distance, g × distance would be constant. 10 × 6400 = 64 000 and 2.5 × 12 800 = 32 000, so it is not. g falls faster: doubling the distance makes it a quarter.",
-        ["gravitational field strength"])
+        ["gravitational field strength"], not_with=["S61-05", "S61-17"])
 
-v = [{"which": "smallest", "list": "the Earth 10 N/kg, Venus 8.9 N/kg, Mars 3.7 N/kg, the Moon 1.6 N/kg",
+v = [{"which": "smallest", "where": "surface", "list": "the Earth 10 N/kg, Venus 8.9 N/kg, Mars 3.7 N/kg, the Moon 1.6 N/kg",
       "k": "The Moon", "a": "The Earth", "b": "Venus", "c": "Mars", "ga": "10", "gb": "8.9", "gc": "3.7", "gk": "1.6"},
-     {"which": "greatest", "list": "Jupiter 25 N/kg, Saturn 10.4 N/kg, the Earth 10 N/kg, Uranus 8.7 N/kg",
+     {"which": "greatest", "where": "surface (or cloud tops)", "list": "Jupiter 25 N/kg, Saturn 10.4 N/kg, the Earth 10 N/kg, Uranus 8.7 N/kg",
       "k": "Jupiter", "a": "Saturn", "b": "The Earth", "c": "Uranus", "ga": "10.4", "gb": "10", "gc": "8.7", "gk": "25"},
-     {"which": "smallest", "list": "Mercury 3.7 N/kg, Io 1.8 N/kg, the Moon 1.6 N/kg, Titan 1.4 N/kg",
+     {"which": "smallest", "where": "surface", "list": "Mercury 3.7 N/kg, Io 1.8 N/kg, the Moon 1.6 N/kg, Titan 1.4 N/kg",
       "k": "Titan", "a": "Mercury", "b": "Io", "c": "The Moon", "ga": "3.7", "gb": "1.8", "gc": "1.6", "gk": "1.4"},
-     {"which": "greatest", "list": "Neptune 11 N/kg, the Earth 10 N/kg, Venus 8.9 N/kg, Uranus 8.7 N/kg",
+     {"which": "greatest", "where": "surface (or cloud tops)", "list": "Neptune 11 N/kg, the Earth 10 N/kg, Venus 8.9 N/kg, Uranus 8.7 N/kg",
       "k": "Neptune", "a": "The Earth", "b": "Venus", "c": "Uranus", "ga": "10", "gb": "8.9", "gc": "8.7", "gk": "11"}]
-mcq("S61-14", "P8.3", 1, "The gravitational field strength at the surface (or cloud tops) of four bodies is: {list}. Where would a 1 kg mass have the {which} weight?",
+mcq("S61-14", "P8.3", 1, "The gravitational field strength at the {where} of four bodies is: {list}. Where would a 1 kg mass have the {which} weight?",
     [o("{k}", True),
      o("{a}", why="There a 1 kg mass weighs {ga} N. At {k}, g = {gk} N/kg, so 1 kg weighs {gk} N: the {which} weight."),
      o("{b}", why="There a 1 kg mass weighs {gb} N. At {k}, g = {gk} N/kg, so 1 kg weighs {gk} N: the {which} weight."),
      o("{c}", why="There a 1 kg mass weighs {gc} N. At {k}, g = {gk} N/kg, so 1 kg weighs {gk} N: the {which} weight.")],
     "Weight = mass × g, so a 1 kg mass weighs g newtons. The {which} g gives the {which} weight.",
-    ["weight", "gravitational field strength"], variants=v)
+    ["weight", "gravitational field strength"], variants=v, not_with=["S61-03"])
 
 mcq("S61-15", "P8.3", 2, "In order of distance from the Sun, g at the surface of four planets is: Mercury 3.7 N/kg, Venus 8.9 N/kg, the Earth 10 N/kg, Mars 3.7 N/kg. What does this data show?",
-    [o("g does not depend on a planet's distance from the Sun.", True),
+    [o("g shows no pattern with distance from the Sun.", True),
      o("g gets smaller the further a planet is from the Sun.", why="Mercury is closest to the Sun but has one of the smallest values. Distance from the Sun is not the pattern."),
      o("g is largest for the planet closest to the Sun.", why="Mercury is closest, but its g (3.7 N/kg) is the joint smallest of the four."),
      o("g is the same for all four rocky planets.", why="The values range from 3.7 N/kg to 10 N/kg, so they are not the same.")],
-    "g goes up and then down with distance from the Sun, so it doesn't depend on that distance. It depends on each planet's own mass and radius.",
-    ["gravitational field strength"], not_with=["S61-01"])
+    "g rises and then falls as distance from the Sun increases, so there is no pattern. g at a surface depends on the planet's own mass and radius.",
+    ["gravitational field strength"], not_with=["S61-64"])
 
-typed("S61-16", "P8.3", 1, "What is the unit of gravitational field strength? Give it in newtons and kilograms.", "A unit",
+typed("S61-16", "P8.3", 1, "What is the unit of gravitational field strength?", "A unit",
       ["N/kg", "newtons per kilogram", "newton per kilogram", "N per kg", "newtons per kg", "N kg^-1", "Nkg-1", "N kg-1", "N/kilogram",
-       "N per kilogram", "N/kg.", "newtons for each kilogram"],
+       "N per kilogram", "N/kg.", "newtons for each kilogram", "newton/kilogram", "newtons/kilogram", "newton/kg", "newtons/kg",
+       "m/s^2", "m/s2", "m/s²", "m s^-2", "metres per second squared"],
       ["N", "newton", "newtons", "kg", "kilogram", "kilograms", "J", "joule", "kg/N", "N/m", "m/s", "J/kg", "N/g", "kg/m3", "g", "N/s"],
-      ["N/kg", "n/kg", "N / kg", "newtons per kilogram", "Newtons per kg", "N per kilogram", "Nkg-1", "N kg^-1", "newton per kilogramme"],
+      ["N/kg", "n/kg", "N / kg", "newtons per kilogram", "Newtons per kg", "N per kilogram", "Nkg-1", "N kg^-1", "newton per kilogramme",
+       "newton/kilogram", "newtons/kg", "m/s²", "m/s^2"],
       ["N", "newtons", "kg", "J", "kg/N", "N/m", "m/s", "N/s"],
-      "Gravitational field strength is the force on each kilogram, so its unit is N/kg. On Earth g = 10 N/kg: each kilogram has a weight of 10 N.",
+      "Gravitational field strength is the force on each kilogram, so its unit is N/kg. On Earth g = 10 N/kg: each kilogram has a weight of 10 N. (N/kg is the same as m/s².)",
       ["gravitational field strength"],
       rw={"N": "The newton is the unit of force (such as weight). g is the force on each kilogram: N/kg.",
           "newton": "The newton is the unit of force (such as weight). g is the force on each kilogram: N/kg.",
@@ -685,7 +718,7 @@ typed("S61-16", "P8.3", 1, "What is the unit of gravitational field strength? Gi
           "joule": "The joule is the unit of energy. g is in N/kg.",
           "kg/N": "Upside down: g is newtons per kilogram, N/kg.",
           "N/m": "N/m is the unit of a spring constant. g is in N/kg.",
-          "m/s": "m/s is the unit of speed. Give g in newtons and kilograms: N/kg.",
+          "m/s": "m/s is the unit of speed. g is the force on each kilogram: N/kg.",
           "J/kg": "g is a force on each kilogram, in N/kg.",
           "N/g": "Per kilogram, not per gram: N/kg.",
           "kg/m3": "kg/m³ is the unit of density. g is in N/kg.",
@@ -693,14 +726,17 @@ typed("S61-16", "P8.3", 1, "What is the unit of gravitational field strength? Gi
           "N/s": "Per kilogram, not per second: N/kg."},
       not_with=["S61-11"])
 
-v = [{"body": "the Moon", "W": 16}, {"body": "Titan", "W": 14}, {"body": "Io", "W": 18}, {"body": "Callisto", "W": 12}]
-for x in v:
-    x["answer"] = _r(x["W"] / 10)
-numeric("S61-17", "P8.3", 2, "The graph shows how the weight of an object depends on its mass on the surface of {body}. Use the graph to find the gravitational field strength on {body}.", "N/kg", v,
-        "g = weight ÷ mass. Read any point on the line, for example the end: weight ÷ mass. This is the gradient of the line.",
-        ["gravitational field strength", "weight", "mass"], wrong_from=["10/W", "W", "W*10"],
-        graph=dict(kind="line", xlabel="mass in kg", ylabel="weight in N", xmax=10, ymax=20, xstep=1, ystep=2,
-                   lines=[dict(pts=[[0, 0], [10, "{W}"]])]))
+# ---- graph: g against distance from the Earth's centre (g × distance² constant), read g at a distance ----
+_GX = [6.4 + 0.4 * i for i in range(85)]
+v = []
+for x in (8, 9, 10, 12, 14, 16):
+    v.append({"ds": _n(x * 1000), "x": x, "answer": round(10 * (6.4 / x) ** 2, 3)})
+numeric("S61-17", "P8.3", 2, "The graph shows how g changes with distance from the Earth's centre, starting at the Earth's surface, 6400 km from the centre. Use the graph to find g at {ds} km from the Earth's centre.", "N/kg", v,
+        "Find {x} on the distance axis (in thousands of km), go up to the line, then across to the g axis. g gets smaller as the distance from the Earth's centre increases.",
+        ["gravitational field strength"], wrong_from=["64/x", "x", "10*x/6.4"], tol={"abs": 0.4},
+        graph=dict(kind="line", xlabel="distance from the Earth's centre in thousand km", ylabel="g in N/kg", xmax=40, ymax=10, xstep=5, ystep=2,
+                   lines=[dict(pts=[[round(x, 1), round(10 * (6.4 / x) ** 2, 3)] for x in _GX])]),
+        not_with=["S61-05", "S61-13", "S61-12"])
 
 twotier("S61-18", "P8.3", 3, "Two moons, X and Y, have the same mass. Moon X has a larger radius than moon Y.",
         "At which moon's surface is g larger?",
@@ -713,7 +749,7 @@ twotier("S61-18", "P8.3", 3, "Two moons, X and Y, have the same mass. Moon X has
          o("Its larger surface pulls on more of an object.", why="Gravity depends on the moon's mass and how far you are from its centre, not on its surface area.", sup="Moon X"),
          o("Equal masses always give equal g at the surface.", why="g also depends on the distance from the centre to the surface.", sup="It is the same at both")],
         "g at a surface depends on the body's mass and on the distance from its centre. With equal masses, the smaller moon's surface is closer to its centre, so g there is larger.",
-        ["gravitational field strength", "mass", "radius"], not_with=["S61-10"])
+        ["gravitational field strength", "mass", "radius"], not_with=["S61-10", "S61-07", "S61-21"])
 
 mcq("S61-19", "P8.3", 2, "Ganymede and Callisto are moons of Jupiter. Ganymede orbits closer to Jupiter. g at the surface of Ganymede is 1.4 N/kg and at the surface of Callisto 1.2 N/kg. What is the most likely reason for the difference?",
     [o("Ganymede has a greater mass than Callisto.", True),
@@ -721,63 +757,112 @@ mcq("S61-19", "P8.3", 2, "Ganymede and Callisto are moons of Jupiter. Ganymede o
      o("Ganymede is closer to the Sun than Callisto.", why="Both moons are about the same distance from the Sun, and distance from the Sun doesn't set g at a moon's surface."),
      o("Ganymede has a thicker atmosphere than Callisto.", why="An atmosphere doesn't cause gravity. g at a surface depends on the moon's own mass and radius.")],
     "g at the surface of a moon depends on its own mass (and radius), not on how far it is from its planet or the Sun. Ganymede has more mass than Callisto.",
-    ["gravitational field strength", "mass"])
+    ["gravitational field strength", "mass"], not_with=["S61-22", "S61-23"])
 
 v = []
-for m, g, body in [(50, 1.6, "the Moon"), (80, 3.7, "Mars"), (120, 3.7, "Mercury"), (200, 1.4, "Titan"), (30, 0.62, "Pluto"), (60, 8.9, "Venus")]:
-    v.append({"m": m, "g": g, "body": body, "answer": _r(m * (10 - g))})
-numeric("S61-20", "P8.3", 2, "A {m} kg robot is taken from the Earth, where g = 10 N/kg, to {body}, where g = {g} N/kg. By how much does its weight decrease?", "N", v,
-        "Its mass stays the same. Weight on Earth = m × 10. Weight on {body} = m × {g}. The decrease is the difference: m × (10 − {g}).",
-        ["weight", "mass", "gravitational field strength"],
-        wrong_from=["m*g", "m*10", "m*(10+g)", "10-g", "m/(10-g)", "m*10/g"])
+for b1, b, m, dW, g in [("the Moon", "the Moon", 50, 420, 1.6), ("Mars", "Mars", 40, 252, 3.7), ("Titan (a moon of Saturn)", "Titan", 25, 215, 1.4),
+                        ("Europa (a moon of Jupiter)", "Europa", 20, 174, 1.3), ("Pluto", "Pluto", 50, 469, 0.62), ("Venus", "Venus", 200, 220, 8.9)]:
+    v.append({"b1": b1, "b": b, "m": m, "dW": dW, "answer": g})
+numeric("S61-20", "P8.3", 3, "A {m} kg robot is taken from the Earth, where g = 10 N/kg, to {b1}. Its weight there is {dW} N less than its weight on the Earth. Calculate g on {b}.", "N/kg", v,
+        "Its mass stays the same. Weight on Earth = {m} × 10. Weight on {b} = {m} × 10 − {dW}. Then g on {b} = weight there ÷ {m} = {answer} N/kg.",
+        ["gravitational field strength", "weight", "mass"],
+        wrong_from=["dW/m", "10-m/dW", "10*m-dW", "10*m/dW", "dW/(10*m)"], not_with=["S61-06"])
 
 # ---- Spot the error (Star check) ----
-spot("S61-21", "P8.3", 2, "A rover has a mass of 60 kg. On Mars, g = 3.7 N/kg. A student calculates its weight on Mars.",
-     ["W = m × g", "= 60 × 10", "= 600 N"], 1,
-     [o("= 60 × 3.7", True),
-      o("= 60 ÷ 3.7", why="Weight = mass × g: multiply by Mars's g, don't divide."),
-      o("= 60 × 6.3", why="6.3 is 10 − 3.7. Use g on Mars itself: 3.7 N/kg."),
-      o("= 60 ÷ 6.3", why="Two slips: use Mars's own g (3.7 N/kg), and multiply.")],
-     "On Mars, use g on Mars: W = 60 × 3.7 = 222 N. The student used the Earth's value of g.",
-     ["weight", "gravitational field strength"], carried=[2])
+spot("S61-21", "P8.3", 2, "A student explains why g at the Moon's surface is smaller than at the Earth's.",
+     ["The Moon has a much smaller mass than the Earth.", "The Moon also has a smaller radius than the Earth.",
+      "A smaller radius makes g at the surface smaller.", "So both of these make g on the Moon smaller than on Earth."], 2,
+     [o("A smaller radius makes g at the surface bigger.", True),
+      o("A smaller radius makes no difference to g at the surface.", why="g depends on how far the surface is from the centre as well as on the mass. A smaller radius puts the surface closer to the centre, which makes g bigger."),
+      o("A larger radius makes g at the surface bigger.", why="It is the other way round: a larger radius puts the surface further from the centre, which makes g smaller. And line 2 is about a smaller radius."),
+      o("A larger radius makes no difference to g at the surface.", why="Radius does matter, and line 2 is about a smaller radius: that makes g bigger, because the surface is closer to the centre.")],
+     "A smaller radius puts the surface closer to the centre, which on its own makes g bigger. g on the Moon is smaller because its much smaller mass has the bigger effect. Line 4 is wrong only because of line 3.",
+     ["gravitational field strength", "mass", "radius"], carried=[3], not_with=["S61-07", "S61-18", "S61-63"])
 
-spot("S61-22", "P8.3", 3, "An astronaut weighs 450 N on Earth, where g = 10 N/kg. On Mars, g = 3.7 N/kg. A student calculates her weight on Mars.",
-     ["m = W ÷ g", "= 450 ÷ 10", "= 45 kg", "W on Mars = 45 ÷ 3.7", "= 12.2 N"], 3,
-     [o("W on Mars = 45 × 3.7", True),
-      o("W on Mars = 450 × 3.7", why="450 N is her weight on Earth, not her mass. Use her mass, 45 kg: W = 45 × 3.7."),
-      o("W on Mars = 450 ÷ 3.7", why="Use her mass, 45 kg, and multiply: W = m × g."),
-      o("W on Mars = 45 × 10", why="That is her weight on Earth again. On Mars use g = 3.7 N/kg.")],
-     "Her mass, 45 kg, is the same on Mars. W = m × g = 45 × 3.7 = 166.5 N. Dividing by g gives a mass, not a weight.",
-     ["weight", "mass", "gravitational field strength"], carried=[4])
+spot("S61-22", "P8.3", 3, "Io and Callisto are moons of Jupiter. Callisto has slightly more mass than Io, but g at its surface is smaller: 1.2 N/kg compared with 1.8 N/kg. A student explains why.",
+     ["More mass on its own would make g bigger on Callisto.", "So something else must make g smaller there.",
+      "Callisto is further from Jupiter, and this makes g at its surface smaller.", "This effect is bigger than the effect of its extra mass."], 2,
+     [o("Callisto's radius is much larger, and this makes g at its surface smaller.", True),
+      o("Callisto is further from the Sun, and this makes g at its surface smaller.", why="Both moons are about the same distance from the Sun, and distance from the Sun doesn't set g at a moon's surface."),
+      o("Callisto has a thinner atmosphere, and this makes g at its surface smaller.", why="An atmosphere doesn't cause gravity. g depends on the moon's own mass and radius."),
+      o("Callisto orbits Jupiter more slowly, and this makes g at its surface smaller.", why="How fast a moon orbits doesn't set g at its surface. g depends on the moon's own mass and radius.")],
+     "g at a moon's surface depends on its own mass and radius, not on its distance from Jupiter. Callisto's radius (2410 km) is much larger than Io's (1820 km), so its surface is further from its centre. Linking g to orbital distance is a common exam mistake.",
+     ["gravitational field strength", "mass", "radius"], not_with=["S61-19", "S61-23", "S61-02"])
+
+# ---- more mass but smaller g: the larger radius (lower density) explains it ----
+v = []
+for X, Y, gX, gY in [("Callisto", "Io", "1.2", "1.8"), ("Titan", "the Moon", "1.4", "1.6"), ("Ganymede", "the Moon", "1.4", "1.6"),
+                     ("Ganymede", "Io", "1.4", "1.8"), ("Callisto", "the Moon", "1.2", "1.6"), ("Titan", "Io", "1.4", "1.8")]:
+    v.append({"X": X, "Y": Y, "gX": gX, "gY": gY})
+_RJ23 = "That doesn't set g at a moon's surface. Its own mass and radius do."
+typed("S61-23", "P8.3", 3, "{X} and {Y} are both moons. {X} has more mass than {Y}, but g at its surface is smaller: {gX} N/kg compared with {gY} N/kg. Suggest why.", "A few words",
+      ["larger radius", "bigger radius", "greater radius", "it is larger", "it is bigger", "larger", "bigger", "it has a larger radius",
+       "lower density", "less dense", "smaller density", "less density", "it is less dense", "it has a lower density",
+       "its surface is further from its centre", "surface further from the centre", "larger volume", "bigger volume", "larger size", "bigger size",
+       "it is much bigger", "much larger radius", "its mass is more spread out", "mass more spread out", "its mass is spread out more",
+       "not as dense", "it is not as dense", "it is larger and less dense", "its mass is spread over a larger volume"],
+      ["further from jupiter", "further from the sun", "further from saturn", "further from its planet", "further away", "smaller radius", "smaller",
+       "less mass", "smaller mass", "thinner atmosphere", "atmosphere", "more mass", "bigger mass", "larger mass", "greater mass", "higher density",
+       "denser", "more dense", "size", "colder", "it orbits further out", "weight"],
+      ["larger radius", "it has a bigger radius", "it is bigger", "less dense", "it has a lower density", "its surface is further from its centre",
+       "larger", "bigger in size", "much larger radius", "lower density so it is bigger", "it has a greater radius", "it is larger and less dense",
+       "its mass is spread out more", "not as dense", "Callisto is larger"],
+      ["further from Jupiter", "further from the Sun", "smaller radius", "less mass", "thinner atmosphere", "more mass", "denser", "further away", "size",
+       "it is further from its planet", "it is smaller"],
+      "g at a surface depends on the body's own mass and on how far the surface is from its centre. {X} has more mass, but a much larger radius (it is less dense), so its surface is further from its centre and g there is smaller.",
+      ["gravitational field strength", "mass", "radius"],
+      rw={"further from jupiter": _RJ23, "further from the sun": _RJ23, "further from saturn": _RJ23, "further from its planet": _RJ23,
+          "it orbits further out": _RJ23,
+          "further away": "Further from what? g at a moon's surface depends on its own radius: how far its surface is from its centre.",
+          "smaller radius": "It is the other way round: a smaller radius would make g bigger. It must have a larger radius.",
+          "smaller": "It is the other way round: a smaller moon of greater mass would have a bigger g. It must have a larger radius.",
+          "less mass": "The question says it has more mass. The difference must come from a larger radius.",
+          "smaller mass": "The question says it has more mass. The difference must come from a larger radius.",
+          "more mass": "More mass on its own would make g bigger. The smaller g must come from a larger radius.",
+          "bigger mass": "More mass on its own would make g bigger. The smaller g must come from a larger radius.",
+          "larger mass": "More mass on its own would make g bigger. The smaller g must come from a larger radius.",
+          "greater mass": "More mass on its own would make g bigger. The smaller g must come from a larger radius.",
+          "higher density": "It is the other way round: it must be less dense, with its mass spread through a larger radius.",
+          "denser": "It is the other way round: it must be less dense, with its mass spread through a larger radius.",
+          "more dense": "It is the other way round: it must be less dense, with its mass spread through a larger radius.",
+          "thinner atmosphere": "An atmosphere doesn't cause gravity. The difference comes from a larger radius.",
+          "atmosphere": "An atmosphere doesn't cause gravity. The difference comes from a larger radius.",
+          "size": "Say how its size differs: it has a larger radius.",
+          "colder": "Temperature doesn't set g. The difference comes from a larger radius.",
+          "weight": "A moon's weight isn't what sets g. Its mass and radius do: here it must have a larger radius."},
+      accept_if=[["larger"], ["bigger"], ["greater", "radius"], ["radius"], ["volume"], ["further", "centre"], ["farther", "centre"], ["spread"]],
+      reject_words=["not", "sun", "jupiter", "saturn", "planet", "orbit", "orbits", "atmosphere", "air", "smaller", "higher", "denser", "mass", "weight", "heavier"],
+      variants=v, not_with=["S61-02", "S61-19", "S61-22"])
 
 # ---- S61 Spot the error practice set ----
-spot("S61-61", "P8.3", 1, "A 20 kg box is on the Moon, where g = 1.6 N/kg. A student calculates its weight.",
-     ["W = m × g", "= 20 × 1.6", "= 32 kg"], 2,
-     [o("= 32 N", True),
-      o("= 32 N/kg", why="N/kg is the unit of g. Weight is a force, in newtons."),
-      o("= 3.2 N", why="20 × 1.6 = 32, not 3.2."),
-      o("= 3.2 N/kg", why="Two slips: 20 × 1.6 = 32, and weight is a force, in newtons (N/kg is the unit of g).")],
-     "Lines 1 and 2 are right: 20 × 1.6 = 32. Weight is a force, so its unit is the newton: 32 N. kg is the unit of mass.",
-     ["weight", "mass"], practice=True)
+spot("S61-61", "P8.3", 1, "g at the Earth's surface is 10 N/kg and at the Moon's surface 1.6 N/kg. A student compares an astronaut's weight in the two places.",
+     ["Her mass is the same in both places.", "Weight on Earth ÷ weight on Moon = 1.6 ÷ 10", "= 0.16",
+      "So she weighs 0.16 times as much on Earth as on the Moon."], 1,
+     [o("Weight on Earth ÷ weight on Moon = 10 ÷ 1.6", True),
+      o("Weight on Moon ÷ weight on Earth = 10 ÷ 1.6", why="Weight on the Moon is the smaller one, so this ratio must be less than 1. Weight on Earth ÷ weight on Moon = 10 ÷ 1.6."),
+      o("Weight on Earth ÷ weight on Moon = 10 − 1.6", why="Taking away gives the difference in g, not how many times bigger. Divide: 10 ÷ 1.6."),
+      o("Weight on Moon ÷ weight on Earth = 10 − 1.6", why="Two slips: the ratio is weight on Earth ÷ weight on Moon, and 'how many times' needs a division, 10 ÷ 1.6.")],
+     "With the same mass, weight is proportional to g. Weight on Earth ÷ weight on Moon = 10 ÷ 1.6 = 6.25: she weighs 6.25 times as much on Earth. Lines 3 and 4 are wrong only because of line 2.",
+     ["weight", "gravitational field strength"], carried=[2, 3], practice=True)
 
-spot("S61-62", "P8.3", 2, "A 12 kg instrument weighs 44.4 N on Mercury. A student calculates g on Mercury.",
-     ["g = m ÷ W", "= 12 ÷ 44.4", "= 0.27 N/kg"], 0,
-     [o("g = W ÷ m", True),
-      o("g = W × m", why="W = m × g, so g = W ÷ m: divide the weight by the mass."),
-      o("g = W − m", why="W = m × g, so g = W ÷ m: divide, don't subtract."),
-      o("g = W ÷ (m × 10)", why="The 10 N/kg is the Earth's g and has no place here. g = W ÷ m.")],
-     "W = m × g, so g = W ÷ m = 44.4 ÷ 12 = 3.7 N/kg. The student divided the wrong way round.",
-     ["gravitational field strength", "weight", "mass"], carried=[1, 2], practice=True)
+spot("S61-62", "P8.3", 2, "Above the Earth's surface, g × (distance from the Earth's centre)² stays the same. At the surface, 6400 km from the centre, g = 10 N/kg. A student calculates g at 12 800 km from the Earth's centre.",
+     ["12 800 km is twice 6400 km.", "So g is divided by 2.", "g = 10 ÷ 2", "= 5 N/kg"], 1,
+     [o("So g is divided by 4.", True),
+      o("So g is multiplied by 4.", why="Further from the centre, g gets smaller. Doubling the distance makes distance² four times bigger, so g is divided by 4."),
+      o("So g is multiplied by 2.", why="Further from the centre, g gets smaller, not bigger. And with distance² in the rule, doubling the distance divides g by 4."),
+      o("So g stays the same.", why="It is g × distance² that stays the same, not g. Doubling the distance divides g by 4.")],
+     "Doubling the distance makes distance² four times bigger, so g must be divided by 4: g = 10 ÷ 4 = 2.5 N/kg. Lines 3 and 4 are wrong only because of line 2.",
+     ["gravitational field strength"], carried=[2, 3], practice=True)
 
-spot("S61-63", "P8.3", 1, "A student explains what happens to an astronaut on the Moon.",
-     ["The Moon's mass is much smaller than the Earth's.", "So g at the Moon's surface is smaller.",
-      "So the astronaut's weight is smaller on the Moon.", "Her mass is smaller on the Moon too."], 3,
-     [o("Her mass is the same on the Moon.", True),
-      o("Her mass is larger on the Moon.", why="Mass is the amount of matter in her. It doesn't change from place to place."),
-      o("Her mass is zero on the Moon.", why="She still has the same amount of matter in her. Her mass is the same as on Earth."),
-      o("Her mass is smaller, but her weight is the same.", why="It is the other way round: her mass stays the same and her weight is smaller.")],
-     "Mass is the amount of matter in an object, so it is the same everywhere. Only weight changes, because weight = mass × g.",
-     ["mass", "weight"], practice=True)
+spot("S61-63", "P8.3", 1, "A student explains why g at the Moon's surface is smaller than at the Earth's.",
+     ["g at a surface depends on the body's weight and its radius.", "The Moon's radius is about a quarter of the Earth's.",
+      "On its own, that would make g bigger on the Moon.", "But the Moon's much smaller mass has the bigger effect."], 0,
+     [o("g at a surface depends on the body's mass and its radius.", True),
+      o("g at a surface depends on the body's mass and its atmosphere.", why="Mass is right, but air doesn't cause gravity. The other factor is the radius: how far the surface is from the centre."),
+      o("g at a surface depends on the body's weight and its atmosphere.", why="Two slips: it is the body's mass, not its weight, and the other factor is its radius, not its atmosphere."),
+      o("g at a surface depends on the body's distance from the Sun and its radius.", why="Radius is right, but distance from the Sun doesn't set g at a surface. The other factor is the body's mass.")],
+     "g at a surface depends on the body's mass and on how far the surface is from its centre (its radius). Writing the weight of the planet instead of its mass is a common exam mistake.",
+     ["gravitational field strength", "mass", "radius"], practice=True)
 
 spot("S61-64", "P8.3", 2, "A student explains why a rover weighs less on Mars.",
      ["On Mars g = 3.7 N/kg, and on Earth g = 10 N/kg.", "This is because Mars is further from the Sun than the Earth.",
@@ -880,10 +965,10 @@ v = [{"big": "the Sun", "s": "the Earth", "pre": "the Earth in its orbit around 
      {"big": "the Earth", "s": "the satellite", "pre": "an artificial satellite in its orbit around the Earth"},
      {"big": "the Sun", "s": "the comet", "pre": "a comet in its orbit around the Sun"}]
 mcq("S62-06", "P8.4", 1, "What keeps {pre}?",
-    [o("The gravitational force of {big} on {s}", True),
-     o("The gravitational field strength of {s}", why="Field strength (g) is the force on each kilogram, not the force itself. The orbit is caused by the gravitational force of {big} on {s}."),
-     o("The gravitational potential energy of {s}", why="That is an energy store, not a force. The gravitational force of {big} on {s} keeps it in orbit."),
-     o("The magnetic field strength of {big}", why="Magnetism doesn't hold objects in orbit. The gravitational force of {big} on {s} does.")],
+    [o("Gravitational force from {big}", True),
+     o("Gravitational field strength of {big}", why="Field strength (g) is the force on each kilogram, not the force itself. The orbit is caused by the gravitational force from {big} on {s}."),
+     o("Magnetic force from {big}", why="Magnetism doesn't hold objects in orbit. The gravitational force from {big} on {s} does."),
+     o("Magnetic field strength of {big}", why="Magnetism doesn't hold objects in orbit, and field strength is not a force. The gravitational force from {big} on {s} keeps it in orbit.")],
     "Gravitational force keeps moons, planets, comets and artificial satellites in orbit. Name the force: gravitational force (gravity), not field strength or potential energy.",
     ["gravitational force", "orbit"], variants=v, not_with=["S62-01", "S62-26"])
 
@@ -919,10 +1004,12 @@ twotier("S62-08", "P8.4", 3, "{sat} moves around the Earth in a circular orbit a
 typed("S62-09", "P8.4", 1, "Name one object, natural or made by people, that orbits the Earth.", "One to four words",
       ["Moon", "the Moon", "satellite", "artificial satellite", "a satellite", "ISS", "International Space Station", "space station",
        "Hubble", "Hubble Space Telescope", "GPS satellite", "weather satellite", "communications satellite", "space debris", "space junk",
-       "rocket debris", "Tiangong", "Starlink satellite", "GPS", "Starlink", "natural satellite", "geostationary satellite", "TV satellite", "spy satellite"],
+       "rocket debris", "Tiangong", "Starlink satellite", "GPS", "Starlink", "natural satellite", "geostationary satellite", "TV satellite", "spy satellite",
+       "rocket stage", "spent rocket stage", "rocket body", "used rocket stage"],
       ["comet", "asteroid", "sun", "mars", "venus", "jupiter", "planet", "star", "meteor", "meteorite", "halleys comet", "rocket", "galaxy", "moons of jupiter", "titan"],
       ["the Moon", "Moon", "a satellite", "satelite", "ISS", "the international space station", "Hubble telescope", "a GPS satellite", "weather satellites",
-       "space junk", "the moon (a natural satellite)", "an artificial satellite", "sattelite", "a communications satellite"],
+       "space junk", "the moon (a natural satellite)", "an artificial satellite", "sattelite", "a communications satellite", "a spent rocket stage",
+       "rocket stage", "rocket debris", "an old rocket body"],
       ["comet", "an asteroid", "the Sun", "Mars", "a planet", "a star", "meteor", "Halley's comet", "rocket", "Titan"],
       "The Moon (a natural satellite) and artificial satellites such as the ISS orbit the Earth. Comets and planets orbit the Sun.",
       ["orbit", "artificial satellite", "moon"],
@@ -937,11 +1024,11 @@ typed("S62-09", "P8.4", 1, "Name one object, natural or made by people, that orb
           "star": "Stars don't orbit the Earth. Name something that does, such as the Moon or a satellite.",
           "meteor": "A meteor is a streak of light from a rock burning up in the air. It doesn't orbit the Earth.",
           "meteorite": "A meteorite is a rock that has reached the ground. It doesn't orbit the Earth.",
-          "rocket": "A rocket launches objects into orbit. Name something that stays in orbit, such as a satellite.",
+          "rocket": "A rocket launches satellites. Say what stays in orbit: a satellite, or a spent rocket stage.",
           "galaxy": "The Earth is inside a galaxy, the Milky Way. Name something that orbits the Earth, such as the Moon.",
           "moons of jupiter": "Those moons orbit Jupiter. The Earth's moon is the Moon.",
           "titan": "Titan is a moon of Saturn. The Earth's moon is the Moon."},
-      accept_if=[["satellite"], ["moon"], ["space", "station"], ["debris"], ["junk"], ["hubble"]],
+      accept_if=[["satellite"], ["moon"], ["space", "station"], ["debris"], ["junk"], ["hubble"], ["rocket", "stage"], ["rocket", "body"]],
       reject_words=["not", "jupiter", "saturn", "mars", "comet", "asteroid", "sun"],
       not_with=["S62-04", "S62-05"])
 
@@ -949,10 +1036,10 @@ v = [{"s": "the International Space Station", "big": "the Earth", "pre": "The In
      {"s": "the Moon", "big": "the Earth", "pre": "The Moon"},
      {"s": "the satellite", "big": "the Earth", "pre": "A weather satellite"}]
 mcq("S62-10", "P8.4", 2, "{pre} moves in an almost circular orbit around {big}. Which statement about the gravitational force on it is correct?",
-    [o("It acts towards {big} and keeps changing the direction of {s}.", True),
-     o("It acts towards {big} and keeps slowing {s} down.", why="In an almost circular orbit the force is at right angles to the motion, so it changes the direction, not the speed."),
-     o("It acts along the orbit and keeps changing the direction of {s}.", why="The force acts towards {big}, not along the path. That is why it bends the path into an orbit."),
-     o("It acts along the orbit and keeps slowing {s} down.", why="The force acts towards {big}, and in an almost circular orbit it changes the direction, not the speed.")],
+    [o("It acts towards {big} and keeps changing its direction.", True),
+     o("It acts towards {big} and keeps slowing it down.", why="In an almost circular orbit the force is at right angles to the motion, so it changes the direction, not the speed."),
+     o("It acts along the orbit and keeps changing its direction.", why="The force acts towards {big}, not along the path. That is why it bends the path into an orbit."),
+     o("It acts along the orbit and keeps slowing it down.", why="The force acts towards {big}, and in an almost circular orbit it changes the direction, not the speed.")],
     "Gravitational force pulls an orbiting object towards the body it orbits. In an almost circular orbit this changes its direction all the time but not its speed.",
     ["gravitational force", "orbit"], variants=v, not_with=["S62-02", "S62-08"])
 
@@ -998,22 +1085,23 @@ twotier("S62-14", "P8.5", 2, "{c} is at the point in its orbit furthest from the
         ["comet", "speed", "gravitational force"], variants=v, not_with=["S62-13", "S62-20", "S62-21"])
 
 multi("S62-15", "P8.5", 2, "Compared with a planet's orbit, what is different about a comet's orbit? Choose all that apply.",
-      [o("It is much more elliptical.", True),
-       o("Its speed changes much more.", True),
-       o("Its distance changes much more.", True),
-       o("It goes around a planet, not the Sun.", why="Comets orbit the Sun, just like planets. It is moons that orbit planets."),
-       o("The Sun is at the centre of its orbit.", why="The Sun is near one end of a comet's orbit, not at the centre."),
-       o("No gravitational force acts on it far from the Sun.", why="The Sun's pull is weaker far away, but it never stops. It is what brings the comet back.")],
+      [o("Its shape is very elliptical.", True),
+       o("Its speed changes a lot.", True),
+       o("Its distance from the Sun varies a lot.", True),
+       o("Its time period changes a lot.", why="Each trip round takes about the same time as the last. It is the speed and the distance from the Sun that change a lot within one orbit."),
+       o("The Sun is at its centre.", why="The Sun is near one end of a comet's orbit, not at the centre."),
+       o("It goes around a planet instead.", why="Comets orbit the Sun, just like planets. It is moons that orbit planets.")],
       "A planet's orbit is almost circular, so its distance and speed hardly change. A comet's orbit is very elliptical: its distance from the Sun and its speed change a lot.",
       ["comet", "planet", "elliptical", "orbit"], not_with=["S62-12", "S62-16", "S62-21", "S62-22"])
 
 typed("S62-16", "P8.5", 1, "Planets have almost circular orbits. What word describes the shape of a comet's orbit?", "One or two words",
       ["elliptical", "ellipse", "very elliptical", "highly elliptical", "oval", "eccentric", "highly eccentric", "elliptic", "an ellipse",
-       "elongated ellipse", "stretched oval", "long oval", "elongated", "very eccentric", "oval shaped", "egg shaped", "elliptical orbit", "squashed circle"],
+       "elongated ellipse", "stretched oval", "long oval", "elongated", "very eccentric", "oval shaped", "egg shaped", "elliptical orbit", "squashed circle",
+       "elipticle", "eliptical", "ellipticle", "eliptic", "elipse", "stretched circle", "egg", "egg shape"],
       ["circular", "circle", "round", "spiral", "straight", "straight line", "parabolic", "hyperbolic", "square", "irregular", "figure of eight", "curved",
        "almost circular", "triangle", "rectangle", "zigzag"],
       ["elliptical", "Elliptical.", "eliptical", "elliptcal", "ellipse", "an ellipse", "very elliptical", "oval", "it is elliptical", "highly elliptical (oval)",
-       "an elongated ellipse", "eccentric"],
+       "an elongated ellipse", "eccentric", "elipticle", "ellipticle", "stretched circle", "egg", "egg shaped"],
       ["circular", "a circle", "round", "spiral", "straight line", "almost circular", "curved"],
       "A comet's orbit is very elliptical: a long, stretched oval (an ellipse) with the Sun near one end. Planets' orbits are almost circular.",
       ["elliptical", "comet", "orbit"],
@@ -1065,7 +1153,7 @@ twotier("S62-20", "P8.5", 3, "{c} has a very elliptical orbit around the Sun.",
          o("Equally at every distance", why="Its speed changes around the orbit, so it doesn't spend equal time at every distance.")],
         "Why?",
         [o("It moves slowly when it is far from the Sun.", True, sup="Far from the Sun"),
-         o("It moves slowly when it is close to the Sun.", why="It is the other way round: it moves fastest close to the Sun.", sup="Close to the Sun"),
+         o("Its path is much longer close to the Sun than far away.", why="Most of its long path is far from the Sun, where it moves slowly. The part close to the Sun is short and quick.", sup="Close to the Sun"),
          o("The Sun's strong pull holds it close for longest.", why="The strong pull close to the Sun goes with high speed there, so the comet passes quickly.", sup="Close to the Sun"),
          o("Its speed is the same all the way round.", why="A comet's speed changes a lot: fastest closest to the Sun, slowest furthest away.", sup="Equally at every distance")],
         "A comet moves fastest close to the Sun and slowest far away, so it spends most of each orbit far from the Sun.",
@@ -1085,7 +1173,7 @@ spot("S62-22", "P8.5", 2, "A student describes a comet's orbit.",
      ["A comet orbits the Sun.", "Its orbit is very elliptical.", "The Sun is at the centre of the orbit.",
       "The comet moves fastest when it is closest to the Sun."], 2,
      [o("The Sun is near one end of the orbit.", True),
-      o("The Sun is outside the orbit, near one end.", why="The comet goes around the Sun, so the Sun is inside the orbit."),
+      o("The comet is at the centre of the orbit.", why="The comet moves around the orbit. The Sun stays inside the orbit, near one end."),
       o("The Sun moves along the orbit with the comet.", why="The comet orbits the Sun: the Sun stays inside the orbit, near one end."),
       o("The Sun is at the centre, so the orbit is circular.", why="Line 2 is right: a comet's orbit is very elliptical, with the Sun near one end.")],
      "The Sun is near one end of a comet's very elliptical orbit, not at its centre. Putting the Sun at the centre of the ellipse is a common exam mistake.",
@@ -1096,7 +1184,7 @@ spot("S62-23", "P8.4", 2, "A student explains how gravity causes orbits.",
       "Planets are kept in orbit around the Sun in the same way.", "Comets are kept in orbit around the Earth by its gravity."], 3,
      [o("Comets are kept in orbit around the Sun by its gravity.", True),
       o("Comets are kept in orbit around the Moon by its gravity.", why="Comets orbit the Sun, not the Moon."),
-      o("Comets are kept in orbit around the Earth by its magnetism.", why="Comets don't orbit the Earth, and magnetism doesn't cause orbits. The Sun's gravity keeps comets in orbit."),
+      o("Comets are kept in orbit around the Moon by its magnetism.", why="Comets orbit the Sun, not the Moon, and magnetism doesn't cause orbits. The Sun's gravity keeps comets in orbit."),
       o("Comets are kept in orbit around the Sun by its magnetism.", why="Comets do orbit the Sun, but it is the Sun's gravitational force that keeps them in orbit.")],
      "Gravitational force causes every orbit: moons around planets, planets and comets around the Sun, artificial satellites around the Earth. Saying comets orbit the Earth is a common exam mistake.",
      ["orbit", "comet", "gravitational force"], not_with=["S62-01", "S62-03", "S62-16", "S62-17"])
@@ -1126,10 +1214,10 @@ for x in v:
 mcq("S62-26", "P8.4", 2, "{s1} is a moon that orbits {big}. Which force keeps {s} in its orbit?",
     [o("{B} gravitational pull on {s}", True),
      o("{S} gravitational pull on {big}", why="That force acts on {big}, not on {s}. The force that keeps {s} in orbit is {big}'s pull on it, towards {big}."),
-     o("The Sun's gravitational pull on {s}", why="The Sun keeps {big} and its moons going around the Sun. {s1} orbits {big} because of {big}'s pull on it."),
-     o("{B} magnetic pull on {s}", why="Magnetism doesn't hold moons in orbit. It is {big}'s gravitational pull.")],
+     o("{B} magnetic pull on {s}", why="Magnetism doesn't hold moons in orbit. It is {big}'s gravitational pull on {s}."),
+     o("{S} magnetic pull on {big}", why="Two slips: magnetism doesn't hold moons in orbit, and a force on {big} can't keep {s} in orbit. It is {big}'s gravitational pull on {s}.")],
     "Moons orbit planets because of the planet's gravitational pull on the moon, towards the planet.",
-    ["gravitational force", "moon", "orbit"], variants=v, not_with=["S62-01", "S62-06"])
+    ["gravitational force", "moon", "orbit"], variants=v, not_with=["S62-01", "S62-06", "S62-02"])
 
 mcq("S62-27", "P8.5", 2, "Halley's Comet takes about 76 years to orbit the Sun once. The Earth takes 1 year. What is the main reason the comet's time period is so much longer?",
     [o("Its orbit takes it much further from the Sun.", True),
@@ -1150,7 +1238,7 @@ cols("S62-28", "P8.5", 2, "Compare the orbit of the Moon with the orbit of the E
      ["orbit", "moon", "planet"], not_with=["S62-03", "S62-17"])
 
 # ---- S62 Spot the error practice set ----
-spot("S62-61", "P8.4", 1, "A student explains how the ISS stays in orbit.",
+spot("S62-61", "P8.4", 1, "A student explains how the International Space Station (ISS) stays in orbit.",
      ["The ISS orbits the Earth.", "The force keeping it in orbit is the Earth's gravitational field strength.",
       "This force acts towards the centre of the Earth.", "It keeps changing the direction the ISS moves in."], 1,
      [o("The force keeping it in orbit is the Earth's gravitational pull on the ISS.", True),
@@ -1171,13 +1259,13 @@ spot("S62-62", "P8.5", 2, "A student compares the orbits of the Earth and a come
      ["comet", "speed", "elliptical"], practice=True)
 
 spot("S62-63", "P8.4", 1, "A student explains a comet's orbit.",
-     ["A comet is kept in orbit by the gravitational pull of the Earth.", "This pull is strongest when the comet is closest.",
-      "So the comet moves fastest there.", "Far away the pull is weaker and the comet moves slowly."], 0,
-     [o("A comet is kept in orbit by the gravitational pull of the Sun.", True),
-      o("A comet is kept in orbit by the gravitational pull of the Moon.", why="Comets orbit the Sun, not the Moon."),
-      o("A comet is kept in orbit by the magnetic pull of the Sun.", why="Comets do orbit the Sun, but the force is gravitational, not magnetic."),
-      o("A comet is kept in orbit by the magnetic pull of the Moon.", why="Two slips: comets orbit the Sun, and the force is gravitational.")],
-     "Comets orbit the Sun, held by the Sun's gravitational pull. Saying comets orbit the Earth is a common exam mistake.",
+     ["A comet orbits the Sun in a very elliptical orbit.", "The Sun's gravitational pull keeps it in this orbit.",
+      "This force on the comet always acts along its path.", "The pull is strongest when the comet is closest to the Sun."], 2,
+     [o("This force on the comet always acts towards the Sun.", True),
+      o("This force on the comet always acts away from the Sun.", why="Gravity is a pull: the force on the comet acts towards the Sun."),
+      o("This force on the comet always acts towards the Earth.", why="Comets orbit the Sun, not the Earth. The force that keeps a comet in orbit is the Sun's pull, towards the Sun."),
+      o("This force on the comet always acts away from the Earth.", why="Two slips: the force that keeps a comet in orbit is the Sun's pull, and a pull acts towards the Sun.")],
+     "The Sun's gravitational pull on a comet always acts towards the Sun, all the way round the orbit. Drawing the force along the path, or away from the Sun, is a common exam mistake.",
      ["comet", "gravitational force"], practice=True)
 
 spot("S62-64", "P8.5", 2, "A student describes a comet moving in towards the Sun from far away.",
@@ -1243,7 +1331,7 @@ for who, rtxt, R, Rg, tg, tu, b in [
         ("Io, a moon of Jupiter, orbits Jupiter.", "4.22 × 10⁸ m", 4.22e8, 4.22e8, 1.77, "days", 1),
         ("Titan, a moon of Saturn, orbits Saturn.", "1.22 × 10⁹ m", 1.22e9, 1.22e9, 15.9, "days", 1),
         ("Phobos, a moon of Mars, orbits Mars.", "9.38 × 10⁶ m", 9.38e6, 9.38e6, 7.65, "hours", 1),
-        ("The International Space Station orbits the Earth.", "6.79 × 10⁶ m", 6.79e6, 6.79e6, 92.7, "minutes", 1),
+        ("The International Space Station orbits the Earth.", "6.79 × 10⁶ m", 6.79e6, 6.79e6, 92.8, "minutes", 1),
         ("Mars orbits the Sun.", "2.28 × 10⁸ km", 2.28e11, 2.28e8, 687, "days", 2),
         ("Europa, a moon of Jupiter, orbits Jupiter.", "671 000 km", 6.71e8, 671000, 3.55, "days", 2),
         ("Venus orbits the Sun.", "1.08 × 10⁸ km", 1.08e11, 1.08e8, 225, "days", 2),
@@ -1262,6 +1350,9 @@ numeric("S63-01", "P8.6", 1, "{q} Calculate its orbital speed. Give your answer 
                     "2*3.141592653589793*T/R", "2*3.141592653589793*R*T", "2*3.141592653589793*R/(Tg*3600)", "2*3.141592653589793*R/(Tg*60)",
                     "2*3.141592653589793*R/T/1000", "2*3.141592653589793*R/(Tg*24)"])
 _split_by("S63-01", notes=("r in m and T in s", "time to change to seconds", "km and days or years to convert"), levels=(1, 2, 3))
+for _it in items:
+    if _it["id"] == "S63-01b":
+        _it["not_with"] = ["S63-16", "S63-17"]
 _prune("S63-01")
 
 # ---- S63-02 T = 2πr / v: m and m/s / km and km/s / answer in days ----
@@ -1304,7 +1395,7 @@ _set("S63-02c", unit={"show": "days"},
 v = []
 for who, vv, tg, tu, b in [("The Hubble Space Telescope", 7590, 5730, "s", 0), ("Io, a moon of Jupiter,", 17300, 153000, "s", 0),
                            ("A geostationary satellite", 3070, 86400, "s", 0),
-                           ("A GPS satellite", 3870, "12.0", "hours", 1), ("The International Space Station", 7660, 92.7, "minutes", 1),
+                           ("A GPS satellite", 3870, "12.0", "hours", 1), ("The International Space Station", 7660, 92.8, "minutes", 1),
                            ("Phobos, a moon of Mars,", 2140, 7.65, "hours", 1),
                            ("The Moon", 1020, 27.3, "days", 2), ("The Earth", 29800, 365, "days", 2), ("Titan, a moon of Saturn,", 5570, 15.9, "days", 2)]:
     Tg = float(tg)
@@ -1328,17 +1419,18 @@ numeric("S63-04", "P8.6", 1, "{who} has a circular orbit with an orbital radius 
         wrong_from=["2*R", "3.141592653589793*R", "3.141592653589793*R*R", "2*3.141592653589793*R*R", "R"])
 
 v = []
-for dtxt, dm, dg, T in [("120 cm", 1.20, 120, "0.80"), ("80.0 cm", 0.80, 80, "0.50"), ("150 cm", 1.50, 150, "1.20"), ("60.0 cm", 0.60, 60, "0.40"),
-                        ("90.0 cm", 0.90, 90, "0.75"), ("100 cm", 1.00, 100, "0.60"), ("50.0 cm", 0.50, 50, "0.25")]:
-    v.append({"d": dtxt, "Ts": T, "dm": dm, "dg": dg, "T": float(T), "answer": _r4(PI * dm / float(T))})
-numeric("S63-05", "P8.6", 2, "A ball on a string is whirled in a horizontal circle of diameter {d}. It goes round once every {Ts} s. Calculate the speed of the ball. Give your answer to 3 significant figures.", "m/s", v,
-        "The radius is half the diameter. Speed = 2 × π × r ÷ T, with r in metres (cm ÷ 100).",
+for who, dtxt, dk, Ts, T in [("Phobos, a moon of Mars,", "18 760 km", 18760, "27 500", 27500), ("Deimos, a moon of Mars,", "46 900 km", 46900, "109 000", 109000),
+                             ("Europa, a moon of Jupiter,", "1.34 × 10⁶ km", 1.34e6, "307 000", 307000), ("Ganymede, a moon of Jupiter,", "2.14 × 10⁶ km", 2.14e6, "618 000", 618000),
+                             ("Callisto, a moon of Jupiter,", "3.77 × 10⁶ km", 3.77e6, "1.44 × 10⁶", 1.44e6), ("Triton, a moon of Neptune,", "7.10 × 10⁵ km", 7.10e5, "508 000", 508000)]:
+    v.append({"who": who, "d": dtxt, "dk": dk, "dm": dk * 1000, "Ts": Ts, "T": T, "answer": _r4(PI * dk * 1000 / T)})
+numeric("S63-05", "P8.6", 2, "{who} moves in a circular orbit of diameter {d}. Its time period is {Ts} s. Calculate its orbital speed in m/s. Give your answer to 3 significant figures.", "m/s", v,
+        "The orbital radius is half the diameter, in metres (km × 1000). Then v = 2 × π × r ÷ T.",
         ["orbital speed", "orbital radius", "time period"],
-        wrong_from=["2*3.141592653589793*dm/T", "3.141592653589793*dg/T", "2*3.141592653589793*dg/T", "dm/T", "3.141592653589793*dm*T", "3.141592653589793*dm/T/2"])
+        wrong_from=["2*3.141592653589793*dm/T", "3.141592653589793*dk/T", "2*3.141592653589793*dk/T", "dm/T", "3.141592653589793*dm*T", "3.141592653589793*dm/T/2"])
 
 v = []
 for q, tg, tu in [("The Moon's time period is {t}.", 27.3, "days"), ("A GPS satellite's time period is {t}.", "12.0", "hours"),
-                  ("The International Space Station's time period is {t}.", 92.7, "minutes"), ("Io's time period is {t}.", 1.77, "days"),
+                  ("The International Space Station's time period is {t}.", 92.8, "minutes"), ("Io's time period is {t}.", 1.77, "days"),
                   ("Jupiter's time period is {t}. Take 1 year = 365 days.", 11.9, "years"), ("Phobos's time period is {t}.", 7.65, "hours")]:
     Tg = float(tg)
     v.append({"q": q.replace("{t}", _tt(tg, tu)), "Tg": Tg, "answer": _r(Tg * _TS[tu])})
@@ -1418,8 +1510,8 @@ twotier("S63-13", "P8.6", 2, "Two moons orbit different planets. Each moon takes
          o("The same as B's", why="Equal time periods don't mean equal speeds. A covers twice the distance in the same time."),
          o("Four times B's", why="v = 2πr ÷ T has r, not r², so doubling r with the same T doubles v.")],
         "Why?",
-        [o("It travels twice as far in the same time.", True, sup="Twice B's"),
-         o("Equal time periods mean equal speeds.", why="Speed is distance ÷ time. With the same time, the moon going further is faster.", sup="The same as B's"),
+        [o("It travels twice as far as B in the same time period.", True, sup="Twice B's"),
+         o("Equal time periods always mean equal orbital speeds.", why="Speed is distance ÷ time. With the same time, the moon going further is faster.", sup="The same as B's"),
          o("A bigger radius means a weaker pull, so it moves more slowly.", why="Here the time periods are equal, so the speed just depends on the distance round the orbit.", sup="Half B's"),
          o("The distance round an orbit depends on r², so it is four times as far.", why="The distance round is 2πr, which doubles when r doubles. (π r² is the area.)", sup="Four times B's")],
         "v = 2πr ÷ T. With the same T, v is proportional to r: twice the radius means twice the distance in the same time, so twice the speed.",
@@ -1427,10 +1519,10 @@ twotier("S63-13", "P8.6", 2, "Two moons orbit different planets. Each moon takes
 
 mcq("S63-14", "P8.6", 3, "Data for four planets: Mercury, orbital radius 5.79 × 10¹⁰ m, orbital speed 47.4 km/s. Venus, 1.08 × 10¹¹ m, 35.0 km/s. "
     "The Earth, 1.50 × 10¹¹ m, 29.8 km/s. Mars, 2.28 × 10¹¹ m, 24.1 km/s. What does this data show?",
-    [o("The further a planet is from the Sun, the slower it moves.", True),
+    [o("Orbital speed decreases as orbital radius increases.", True),
      o("Orbital speed is directly proportional to orbital radius.", why="Directly proportional means speed goes up as radius goes up. Here the speed goes down."),
-     o("Doubling the orbital radius halves the orbital speed.", why="Check: Mars's radius is about 4 times Mercury's, but its speed is about half, not a quarter. Speed falls, but not in inverse proportion."),
-     o("The planet with the largest orbit has the shortest time period.", why="Mars has the largest orbit and the lowest speed, so it takes longest to go round: the longest time period.")],
+     o("Orbital speed is inversely proportional to orbital radius.", why="Check: Mars's radius is about 4 times Mercury's, but its speed is about half, not a quarter. Speed falls, but not in inverse proportion."),
+     o("The planet furthest from the Sun has the shortest time period.", why="Mars has the largest orbit and the lowest speed, so it takes longest to go round: the longest time period.")],
     "Speed falls as orbital radius rises, but not in proportion. The further planets also have further to go, so their time periods are much longer.",
     ["orbital speed", "orbital radius"])
 
@@ -1476,8 +1568,8 @@ spot("S63-18", "P8.6", 3, "A GPS satellite moves at 3870 m/s and takes 12.0 hour
      ["r = v × T ÷ (2 × π)", "= 3870 × 43 200 ÷ (2 × π)", "= 2.66 × 10⁷ m", "h = r + R", "= 2.66 × 10⁷ + 6.37 × 10⁶", "= 3.30 × 10⁷ m"], 3,
      [o("h = r − R", True),
       o("h = r", why="r is measured from the Earth's centre. To get the height above the surface, take away the Earth's radius."),
-      o("h = R − r", why="That would be negative: r is bigger than R. h = r − R."),
-      o("h = r − 2R", why="Take away the radius, not the diameter: the surface is one radius from the centre.")],
+      o("h = r − 6370", why="The Earth's radius is 6.37 × 10⁶ m, not 6370 m. r is in metres, so take away R in metres: h = r − R."),
+      o("h = r ÷ R", why="Dividing tells you how many Earth radii the orbit is, not a height. Height above the surface = r − R.")],
      "The orbital radius is measured from the Earth's centre. Height above the surface = r − R = 2.66 × 10⁷ − 6.37 × 10⁶ = 2.02 × 10⁷ m (about 20 200 km).",
      ["orbital radius", "rearranging"], carried=[4, 5])
 
@@ -1490,7 +1582,7 @@ mcq("S63-19", "P8.6", 2, "Satellite A: orbital radius 7.00 × 10⁶ m, time peri
     "Work out v = 2πr ÷ T for each, with T in seconds: A 7540 m/s, B 3870 m/s, C 3070 m/s, the Moon 1020 m/s. The biggest orbit isn't the fastest.",
     ["orbital speed", "time period"], not_with=["S63-16", "S63-17"])
 
-multi("S63-20", "P8.6", 2, "A moon's orbit is changed. Which of these changes would give it a greater orbital speed? Choose all that apply.",
+multi("S63-20", "P8.6", 2, "Satellite X orbits one planet. Satellite Y orbits a different planet. Compared with X's orbit, which of these orbits would give Y a greater orbital speed? Choose all that apply.",
       [o("Larger radius, same time period", True),
        o("Same radius, shorter time period", True),
        o("Larger radius, shorter time period", True),
@@ -1520,7 +1612,7 @@ spot("S63-62", "P8.6", 2, "Phobos, a moon of Mars, has an orbital radius of 9380
      ["orbital speed", "unit conversion"], carried=[3], practice=True)
 
 spot("S63-63", "P8.6", 2, "The Earth's orbital radius is 1.50 × 10¹¹ m and its orbital speed is 29 800 m/s. A student calculates its time period in days.",
-     ["v = 2 × π × r ÷ T", "So T = 2 × π × r ÷ v", "= 2 × π × 1.50 × 10¹¹ ÷ 29 800", "= 3.16 × 10⁷ s", "In days, T = 3.16 × 10⁷ ÷ 3600", "= 8790 days"], 4,
+     ["v = 2 × π × r ÷ T", "So T = 2 × π × r ÷ v", "= 2 × π × 1.50 × 10¹¹ ÷ 29 800", "= 3.16 × 10⁷ s", "In days, T = 3.16 × 10⁷ ÷ 3600", "= 8780 days"], 4,
      [o("In days, T = 3.16 × 10⁷ ÷ 86 400", True),
       o("In days, T = 3.16 × 10⁷ × 86 400", why="Seconds to days means dividing: there are 86 400 s in a day."),
       o("In days, T = 3.16 × 10⁷ ÷ 1440", why="1440 is the number of minutes in a day. There are 86 400 seconds in a day."),

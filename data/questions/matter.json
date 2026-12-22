@@ -12652,24 +12652,24 @@
    "stem": "A sealed {c} of air is {act}. What happens to the average speed of the air molecules inside?",
    "options": [
     {
-     "t": "It increases",
+     "t": "It increases, as the molecules gain kinetic energy",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It decreases",
+     "t": "It decreases, as the molecules spread further apart",
      "ok": false,
-     "why": "Warming the air gives its molecules more kinetic energy, so on average they move faster, not slower."
+     "why": "Warming the air gives its molecules more kinetic energy, so on average they move faster. Spreading out wouldn't slow them down."
     },
     {
-     "t": "It stays the same",
+     "t": "It stays the same, as the {c} is sealed",
      "ok": false,
-     "why": "The air is warmer, so its molecules have more kinetic energy on average. Their mass hasn't changed, so they must be moving faster."
+     "why": "Sealing keeps the molecules in, but energy still gets in. The warmer molecules have more kinetic energy, so on average they move faster."
     },
     {
-     "t": "It stays the same, but each molecule gets bigger",
+     "t": "It stays the same, as only the pressure rises",
      "ok": false,
-     "why": "Molecules don't grow when they are heated. They gain kinetic energy, so on average they move faster."
+     "why": "The pressure rises because the molecules move faster: they gain kinetic energy, so they hit the walls more often and harder."
     }
    ],
    "feedback": "Warming a gas transfers energy to the kinetic energy stores of its molecules. The mass of each molecule doesn't change, so they move faster on average.",
@@ -12745,9 +12745,19 @@
     "they move more slowly on average",
     "they slow down and have less kinetic energy",
     "slower on average",
-    "they move at a lower speed"
+    "they move at a lower speed",
+    "they no longer move as fast",
+    "no longer as fast",
+    "they move slowly",
+    "not as fast as before",
+    "they are not moving as fast",
+    "not moving as fast"
    ],
    "reject": [
+    "they move more slowly and vibrate less",
+    "they vibrate less",
+    "vibrate less",
+    "they vibrate more slowly",
     "motion decreases",
     "the motion decreases",
     "they move less",
@@ -12803,9 +12813,16 @@
      "slower speed",
      "the average speed of the molecules decreases",
      "less KE",
-     "KE decreases"
+     "KE decreases",
+     "they move slowly",
+     "they no longer move as fast",
+     "not as fast as before",
+     "they are not moving as fast",
+     "they move slower and slower"
     ],
     "wrong": [
+     "they move more slowly and vibrate less",
+     "they vibrate less",
      "motion decreases",
      "they move less",
      "less movement",
@@ -12828,6 +12845,10 @@
     "average speed"
    ],
    "reject_why": {
+    "they move more slowly and vibrate less": "Moving more slowly is right, but gas molecules don't vibrate about fixed positions: they move freely, just more slowly.",
+    "they vibrate less": "Gas molecules don't vibrate about fixed positions: they move freely. Cooling makes them move more slowly.",
+    "vibrate less": "Gas molecules don't vibrate about fixed positions: they move freely. Cooling makes them move more slowly.",
+    "they vibrate more slowly": "Gas molecules don't vibrate about fixed positions: they move freely. Cooling makes them move more slowly.",
     "motion decreases": "Too vague: say how the motion changes. The molecules move more slowly (their average speed falls).",
     "the motion decreases": "Too vague: say how the motion changes. The molecules move more slowly (their average speed falls).",
     "they move less": "Too vague: say how. The molecules move more slowly (their average speed falls).",
@@ -12971,53 +12992,53 @@
    "spec": "P5.18",
    "type": "twotier",
    "level": 2,
-   "stem": "A heater warms the gas in a sealed flask. The molecules of the gas move faster on average.",
+   "stem": "A heater gently warms the gas inside a sealed flask.",
    "tier1": {
-    "q": "Where does most of the energy from the heater go?",
+    "q": "Which energy stores of the gas molecules does most of the energy go into?",
     "options": [
      {
-      "t": "Into the molecules' kinetic energy stores",
+      "t": "Their kinetic energy stores",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Into making each molecule grow bigger",
+      "t": "Their potential energy stores",
       "ok": false,
-      "why": "Heating doesn't make molecules bigger. The energy goes into their kinetic energy stores."
+      "why": "Gas molecules are far apart and hardly pull on each other, so warming a gas doesn't fill their potential energy stores. The energy goes into their kinetic energy stores."
      },
      {
-      "t": "Into splitting the molecules into atoms",
+      "t": "Their chemical energy stores",
       "ok": false,
-      "why": "Gentle heating doesn't break molecules apart. The energy goes into their kinetic energy stores."
+      "why": "Gently warming a gas doesn't change its molecules chemically. The energy goes into their kinetic energy stores."
      }
     ]
    },
    "tier2": {
-    "q": "Why does this make the molecules move faster?",
+    "q": "Why do the molecules move faster when the gas is warmed?",
     "options": [
      {
-      "t": "Kinetic energy depends on speed, and the mass of each molecule stays the same.",
+      "t": "Their kinetic energy goes up, while their mass stays the same.",
       "ok": true,
       "why": "",
-      "sup": "Into the molecules' kinetic energy stores"
+      "sup": "Their kinetic energy stores"
      },
      {
-      "t": "Bigger molecules get pushed harder each time they collide with each other.",
+      "t": "Their potential energy rises, so they move apart faster.",
       "ok": false,
-      "why": "Molecules don't grow when heated, and collisions between them don't speed the gas up overall.",
-      "sup": "Into making each molecule grow bigger"
+      "why": "Warming a gas doesn't fill the potential energy stores of its molecules. Their kinetic energy rises, and with the same mass that means a higher speed.",
+      "sup": "Their potential energy stores"
      },
      {
-      "t": "The pieces are lighter than the whole molecule, so each one moves more freely.",
+      "t": "Energy stored in their bonds is released as they move about.",
       "ok": false,
-      "why": "Gentle heating doesn't split molecules. They speed up because they gain kinetic energy.",
-      "sup": "Into splitting the molecules into atoms"
+      "why": "Warming a gas doesn't store energy in its molecules' bonds or release it. The energy goes into their kinetic energy stores.",
+      "sup": "Their chemical energy stores"
      },
      {
-      "t": "Heated molecules gain mass, so each one carries more kinetic energy.",
+      "t": "Each molecule becomes heavier, so it carries more kinetic energy.",
       "ok": false,
       "why": "Heating doesn't change the mass of a molecule. With the same mass, more kinetic energy means more speed.",
-      "sup": "Into the molecules' kinetic energy stores"
+      "sup": "Their kinetic energy stores"
      }
     ]
    },
@@ -13130,24 +13151,24 @@
    "stem": "A gas is heated from 20 °C to 60 °C. Which statement about the speeds of its molecules is true?",
    "options": [
     {
-     "t": "The average speed is higher, but the speeds still vary.",
+     "t": "The average speed is higher, and the molecules have a range of speeds.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Every molecule now moves at exactly the same speed.",
+     "t": "The average speed is higher, and every molecule has the same speed.",
      "ok": false,
-     "why": "Molecules keep colliding and swapping energy, so at any temperature they have a range of speeds."
+     "why": "The average speed is higher, but molecules keep colliding and swapping energy, so at any temperature they have a range of speeds."
     },
     {
-     "t": "Every molecule speeds up by exactly the same amount.",
+     "t": "The average speed is unchanged, and the molecules have a range of speeds.",
      "ok": false,
-     "why": "The molecules keep colliding and changing speed. It is the average speed that rises, while the speeds still vary."
+     "why": "They do have a range of speeds, but the hotter gas has more kinetic energy per molecule on average, so the average speed is higher."
     },
     {
-     "t": "Only the slowest molecules speed up; the rest stay the same.",
+     "t": "The average speed is unchanged, and every molecule has the same speed.",
      "ok": false,
-     "why": "The whole range of speeds shifts upwards. The average speed rises, and the speeds still vary."
+     "why": "The hotter gas has more kinetic energy per molecule, so the average speed is higher. And the molecules keep colliding, so they always have a range of speeds."
     }
    ],
    "feedback": "At any temperature the molecules have a range of speeds, because they keep colliding. Heating raises the average speed, but some molecules are still slower than others.",
@@ -13171,7 +13192,7 @@
    "spec": "P5.18",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A student explains why the molecules of a gas move faster when the gas is heated.",
+   "stem": "Spot the error. A student explains why the molecules of a gas in a sealed, rigid can move faster when the gas is heated.",
    "lines": [
     "The gas is heated.",
     "Energy is transferred to the gas molecules.",
@@ -13188,19 +13209,19 @@
       "why": ""
      },
      {
-      "t": "Their potential energy stores fill up.",
+      "t": "Their average potential energy increases.",
       "ok": false,
-      "why": "In a gas the energy goes into the molecules' kinetic energy stores. More kinetic energy is what means more speed."
+      "why": "Gas molecules are far apart and hardly pull on each other, so the energy goes into their kinetic energy stores. More kinetic energy is what means more speed."
      },
      {
-      "t": "Each molecule becomes heavier.",
+      "t": "Their average mass increases.",
       "ok": false,
       "why": "Heating doesn't change the mass of a molecule. Their kinetic energy increases, so they move faster."
      },
      {
-      "t": "They spread further apart from each other.",
+      "t": "Their average temperature increases.",
       "ok": false,
-      "why": "That doesn't explain the speed. Their kinetic energy increases, and with the same mass that means a higher speed."
+      "why": "A single molecule doesn't have a temperature: the gas does. Heating raises the average kinetic energy of the molecules, and that is what makes them faster."
      }
     ]
    },
@@ -13243,9 +13264,9 @@
      "why": "Their motion is still random, in every direction. What changes is their speed: they move more slowly."
     },
     {
-     "t": "The molecules move further apart.",
+     "t": "The molecules move closer together.",
      "ok": false,
-     "why": "Cooling doesn't push the molecules apart. The change in their motion is that they move more slowly."
+     "why": "The gas still fills its whole container. The change in their motion is that they move more slowly."
     }
    ],
    "feedback": "Be specific: cooling a gas lowers the average kinetic energy of its molecules, so they move more slowly. 'The motion decreases' doesn't say what has changed.",
@@ -13270,22 +13291,22 @@
    "level": 3,
    "stem": "A sealed tank of gas is heated from 300 K to 600 K.",
    "tier1": {
-    "q": "What happens to the average speed of the molecules?",
+    "q": "On average, how fast do the molecules move now, compared with before?",
     "options": [
      {
-      "t": "It rises, but by less than double",
+      "t": "Less than twice as fast",
       "ok": true,
       "why": ""
      },
      {
-      "t": "It doubles, in step with the temperature",
+      "t": "Exactly twice as fast",
       "ok": false,
       "why": "The average kinetic energy doubles, but kinetic energy depends on speed squared, so the speed rises by less than double."
      },
      {
-      "t": "It goes up to four times its first value",
+      "t": "Four times as fast",
       "ok": false,
-      "why": "That would need four times the kinetic energy. Doubling the kelvin temperature only doubles the average kinetic energy."
+      "why": "That would need sixteen times the kinetic energy. Doubling the kelvin temperature only doubles the average kinetic energy, so the speed rises by less than double."
      }
     ]
    },
@@ -13296,25 +13317,25 @@
       "t": "The average kinetic energy doubles, and kinetic energy depends on speed squared.",
       "ok": true,
       "why": "",
-      "sup": "It rises, but by less than double"
+      "sup": "Less than twice as fast"
      },
      {
       "t": "The average speed is directly proportional to the kelvin temperature.",
       "ok": false,
       "why": "It is the average kinetic energy that is proportional to the kelvin temperature, not the speed.",
-      "sup": "It doubles, in step with the temperature"
+      "sup": "Exactly twice as fast"
      },
      {
-      "t": "The average kinetic energy doubles, and kinetic energy is proportional to speed.",
+      "t": "The molecules collide with each other more often, so they slow each other down.",
       "ok": false,
-      "why": "Kinetic energy = ½ × mass × speed², so it depends on the speed squared, not the speed.",
-      "sup": "It doubles, in step with the temperature"
+      "why": "Collisions between gas molecules don't lose kinetic energy overall, so they don't slow the gas down. The speed rises by less than double because kinetic energy depends on speed squared.",
+      "sup": "Less than twice as fast"
      },
      {
       "t": "Speed squared is proportional to temperature, so doubling it quadruples the speed.",
       "ok": false,
-      "why": "If speed² doubles, the speed goes up by less than double (about 1.4 times), not four times.",
-      "sup": "It goes up to four times its first value"
+      "why": "It works the other way: if speed² doubles, the speed goes up by less than double (about 1.4 times), not four times.",
+      "sup": "Four times as fast"
      }
     ]
    },
@@ -13344,27 +13365,27 @@
    "stem": "A sealed container of gas stands on a bench. Which change would make the average speed of its molecules decrease?",
    "options": [
     {
-     "t": "Cooling the gas",
+     "t": "Cooling it, keeping its volume the same",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Letting half the gas out at the same temperature",
-     "ok": false,
-     "why": "The molecules left behind are at the same temperature, so their average kinetic energy and speed are the same."
-    },
-    {
-     "t": "Squeezing it into a smaller volume at the same temperature",
+     "t": "Squeezing it, keeping its temperature the same",
      "ok": false,
      "why": "At the same temperature the average kinetic energy is the same, so the average speed doesn't change."
     },
     {
-     "t": "Lifting it onto a higher shelf at the same temperature",
+     "t": "Leaving it for a week, keeping its temperature the same",
+     "ok": false,
+     "why": "Collisions don't wear the molecules down: no kinetic energy is lost overall. At the same temperature their average speed stays the same."
+    },
+    {
+     "t": "Lifting it higher, keeping its volume the same",
      "ok": false,
      "why": "Moving the container doesn't change the temperature of the gas, so the average speed of the molecules stays the same."
     }
    ],
-   "feedback": "The average speed of the molecules depends on the temperature of the gas. Cooling lowers their average kinetic energy, so they move more slowly. Squeezing, moving or letting out some of the gas at the same temperature doesn't change it.",
+   "feedback": "The average speed of the molecules depends on the temperature of the gas. Cooling lowers their average kinetic energy, so they move more slowly. Squeezing, moving or leaving the gas at the same temperature doesn't change it.",
    "key_terms": [
     "average speed",
     "temperature"
@@ -13389,37 +13410,37 @@
    "stem": "Spot the error. A student explains why heating a gas makes its molecules move faster.",
    "lines": [
     "The gas is heated.",
-    "Energy is transferred to the kinetic energy stores of its molecules.",
-    "The mass of each molecule increases.",
+    "Energy is transferred to the potential energy stores of its molecules.",
+    "The mass of each molecule doesn't change.",
     "So the molecules move faster on average."
    ],
-   "wrong": 2,
+   "wrong": 1,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "The mass of each molecule stays the same.",
+      "t": "Energy is transferred to the kinetic energy stores of its molecules.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "The mass of each molecule decreases.",
+      "t": "Energy is transferred from the kinetic energy stores of its molecules.",
       "ok": false,
-      "why": "Heating doesn't change the mass of a molecule at all, up or down."
+      "why": "Heating transfers energy to the gas, not away from it. It goes into the kinetic energy stores of the molecules, so they move faster."
      },
      {
-      "t": "The size of each molecule increases.",
+      "t": "Energy is transferred from the potential energy stores of its molecules.",
       "ok": false,
-      "why": "Molecules don't grow when heated. The point is that their mass stays the same, so more kinetic energy means more speed."
+      "why": "The energy comes from the heater, not from the molecules. It goes into their kinetic energy stores, so they move faster."
      },
      {
-      "t": "The number of molecules increases.",
+      "t": "Energy is transferred to the chemical energy stores of its molecules.",
       "ok": false,
-      "why": "Heating doesn't make new molecules. The point is that each one's mass stays the same, so more kinetic energy means more speed."
+      "why": "Heating a gas doesn't change its molecules chemically. The energy goes into their kinetic energy stores, so they move faster."
      }
     ]
    },
-   "feedback": "Heating doesn't change the mass of a molecule. With the same mass, more kinetic energy means a higher speed, so the molecules move faster on average.",
+   "feedback": "Heating a gas transfers energy to the kinetic energy stores of its molecules. Their mass doesn't change, so more kinetic energy means a higher average speed.",
    "key_terms": [
     "kinetic energy",
     "average speed"
@@ -13435,39 +13456,40 @@
    "spec": "P5.18",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A student explains what happens to the gas in a sealed can when it is put in a freezer.",
+   "stem": "Spot the error. A student explains what happens to the air in a sealed can when it is put in a freezer.",
    "lines": [
-    "The gas in the can is cooled.",
-    "So the motion of its molecules decreases.",
-    "This is because they have less kinetic energy."
+    "The air in the can is cooled.",
+    "Energy is transferred away from the kinetic energy stores of its molecules.",
+    "So they stop moving.",
+    "So the pressure of the air in the can falls."
    ],
-   "wrong": 1,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So its molecules move more slowly on average.",
+      "t": "So they move more slowly on average.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So its molecules stop moving altogether.",
+      "t": "So they vibrate about fixed points.",
       "ok": false,
-      "why": "A freezer is far above absolute zero. The molecules keep moving, just more slowly."
+      "why": "Air stays a gas at freezer temperatures. Its molecules still move freely about the can, just more slowly."
      },
      {
-      "t": "So its molecules move closer together on average.",
+      "t": "So they gradually slow down, then stop.",
       "ok": false,
-      "why": "That doesn't describe their motion. With less kinetic energy, they move more slowly."
+      "why": "A freezer is far above absolute zero. The molecules slow down as the air cools, but they keep moving."
      },
      {
-      "t": "So its molecules move about less on average.",
+      "t": "So they shrink and move closer together.",
       "ok": false,
-      "why": "Still too vague. Say what changes: the molecules move more slowly."
+      "why": "Molecules don't shrink when cooled, and the air still fills the can. With less kinetic energy, they move more slowly."
      }
     ]
    },
-   "feedback": "'The motion decreases' is too vague. Say the molecules move more slowly: their average speed falls because they have less kinetic energy.",
+   "feedback": "Cooling takes energy from the kinetic energy stores of the molecules, so they move more slowly. They don't stop: that would need absolute zero, −273 °C. Slower molecules hit the walls less often and less hard, so the pressure falls.",
    "key_terms": [
     "average speed",
     "kinetic energy"
@@ -13793,69 +13815,69 @@
    "variants": [
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.0 × 10⁻²¹ J at 290 K. The gas is heated to 435 K. Calculate the new average kinetic energy of the molecules.",
-     "u": "× 10⁻²¹ J",
-     "E1": 6.0,
-     "E2": 9.0,
+     "u": "J",
+     "E1": 5.999999999999999e-21,
+     "E2": 8.999999999999998e-21,
      "T1": 290,
      "T2": 435,
      "t1": 17,
      "t2": 162,
-     "answer": 9
+     "answer": 9e-21
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 8.28 × 10⁻²¹ J at 400 K. The gas is cooled to 200 K. Calculate the new average kinetic energy of the molecules.",
-     "u": "× 10⁻²¹ J",
-     "E1": 8.28,
-     "E2": 4.14,
+     "u": "J",
+     "E1": 8.279999999999999e-21,
+     "E2": 4.1399999999999995e-21,
      "T1": 400,
      "T2": 200,
      "t1": 127,
      "t2": -73,
-     "answer": 4.14
+     "answer": 4.14e-21
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.0 × 10⁻²¹ J at 290 K. The gas is cooled to 145 K. Calculate the new average kinetic energy of the molecules.",
-     "u": "× 10⁻²¹ J",
-     "E1": 6.0,
-     "E2": 3.0,
+     "u": "J",
+     "E1": 5.999999999999999e-21,
+     "E2": 2.999999999999999e-21,
      "T1": 290,
      "T2": 145,
      "t1": 17,
      "t2": -128,
-     "answer": 3
+     "answer": 3e-21
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.2 × 10⁻²¹ J at 300 K. The gas is heated to 450 K. Calculate the new average kinetic energy of the molecules.",
-     "u": "× 10⁻²¹ J",
-     "E1": 6.2,
-     "E2": 9.3,
+     "u": "J",
+     "E1": 6.2e-21,
+     "E2": 9.299999999999999e-21,
      "T1": 300,
      "T2": 450,
      "t1": 27,
      "t2": 177,
-     "answer": 9.3
+     "answer": 9.3e-21
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 9.3 × 10⁻²¹ J at 450 K. The gas is cooled to 150 K. Calculate the new average kinetic energy of the molecules.",
-     "u": "× 10⁻²¹ J",
-     "E1": 9.3,
-     "E2": 3.1,
+     "u": "J",
+     "E1": 9.3e-21,
+     "E2": 3.1000000000000002e-21,
      "T1": 450,
      "T2": 150,
      "t1": 177,
      "t2": -123,
-     "answer": 3.1
+     "answer": 3.1e-21
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 4.14 × 10⁻²¹ J at 200 K. The gas is heated to 400 K. Calculate the new average kinetic energy of the molecules.",
-     "u": "× 10⁻²¹ J",
-     "E1": 4.14,
-     "E2": 8.28,
+     "u": "J",
+     "E1": 4.1399999999999995e-21,
+     "E2": 8.279999999999999e-21,
      "T1": 200,
      "T2": 400,
      "t1": -73,
      "t2": 127,
-     "answer": 8.28
+     "answer": 8.28e-21
     }
    ],
    "feedback": "The average kinetic energy is proportional to the kelvin temperature: new energy = old energy × T₂ ÷ T₁.",
@@ -13894,70 +13916,70 @@
    },
    "variants": [
     {
-     "txt": "The average kinetic energy of the molecules in a gas is 6.0 × 10⁻²¹ J at 17 °C. The gas is heated to 162 °C. Calculate the new average kinetic energy of the molecules.",
-     "u": "× 10⁻²¹ J",
-     "E1": 6.0,
-     "E2": 9.0,
-     "T1": 290,
-     "T2": 435,
-     "t1": 17,
-     "t2": 162,
-     "answer": 9
+     "txt": "The average kinetic energy of the molecules in a gas is 5.8 × 10⁻²¹ J at 7 °C. The gas is heated to 147 °C. Calculate the new average kinetic energy of the molecules.",
+     "u": "J",
+     "E1": 5.799999999999999e-21,
+     "E2": 8.699999999999998e-21,
+     "T1": 280,
+     "T2": 420,
+     "t1": 7,
+     "t2": 147,
+     "answer": 8.7e-21
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.2 × 10⁻²¹ J at 27 °C. The gas is heated to 177 °C. Calculate the new average kinetic energy of the molecules.",
-     "u": "× 10⁻²¹ J",
-     "E1": 6.2,
-     "E2": 9.3,
+     "u": "J",
+     "E1": 6.2e-21,
+     "E2": 9.299999999999999e-21,
      "T1": 300,
      "T2": 450,
      "t1": 27,
      "t2": 177,
-     "answer": 9.3
+     "answer": 9.3e-21
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 8.28 × 10⁻²¹ J at 127 °C. The gas is cooled to −73 °C. Calculate the new average kinetic energy of the molecules.",
-     "u": "× 10⁻²¹ J",
-     "E1": 8.28,
-     "E2": 4.14,
+     "u": "J",
+     "E1": 8.279999999999999e-21,
+     "E2": 4.1399999999999995e-21,
      "T1": 400,
      "T2": 200,
      "t1": 127,
      "t2": -73,
-     "answer": 4.14
+     "answer": 4.14e-21
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 3.0 × 10⁻²¹ J at −128 °C. The gas is heated to 162 °C. Calculate the new average kinetic energy of the molecules.",
-     "u": "× 10⁻²¹ J",
-     "E1": 3.0,
-     "E2": 9.0,
+     "u": "J",
+     "E1": 2.9999999999999995e-21,
+     "E2": 8.999999999999998e-21,
      "T1": 145,
      "T2": 435,
      "t1": -128,
      "t2": 162,
-     "answer": 9
+     "answer": 9e-21
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.2 × 10⁻²¹ J at 27 °C. The gas is cooled to −123 °C. Calculate the new average kinetic energy of the molecules.",
-     "u": "× 10⁻²¹ J",
-     "E1": 6.2,
-     "E2": 3.1,
+     "u": "J",
+     "E1": 6.2e-21,
+     "E2": 3.0999999999999995e-21,
      "T1": 300,
      "T2": 150,
      "t1": 27,
      "t2": -123,
-     "answer": 3.1
+     "answer": 3.1e-21
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 9.0 × 10⁻²¹ J at 162 °C. The gas is cooled to −128 °C. Calculate the new average kinetic energy of the molecules.",
-     "u": "× 10⁻²¹ J",
-     "E1": 9.0,
-     "E2": 3.0,
+     "u": "J",
+     "E1": 9e-21,
+     "E2": 3e-21,
      "T1": 435,
      "T2": 145,
      "t1": 162,
      "t2": -128,
-     "answer": 3
+     "answer": 3e-21
     }
    ],
    "feedback": "Change both temperatures to kelvin (+ 273) first. Then new energy = old energy × T₂ ÷ T₁. Using the Celsius values gives the wrong answer.",
@@ -13996,21 +14018,21 @@
    },
    "variants": [
     {
-     "txt": "The average kinetic energy of the molecules in a gas is 6.0 × 10⁻²¹ J at 17 °C. The gas is heated until the average kinetic energy is 9.0 × 10⁻²¹ J. Calculate the new temperature of the gas in °C.",
+     "txt": "The average kinetic energy of the molecules in a gas is 8.28 × 10⁻²¹ J at 127 °C. The gas is cooled until the average kinetic energy is 6.21 × 10⁻²¹ J. Calculate the new temperature of the gas in °C.",
      "u": "°C",
-     "E1": 6.0,
-     "E2": 9.0,
-     "T1": 290,
-     "T2": 435.0,
-     "t1": 17,
-     "t2": 162.0,
-     "answer": 162
+     "E1": 8.279999999999999e-21,
+     "E2": 6.2099999999999996e-21,
+     "T1": 400,
+     "T2": 300.0,
+     "t1": 127,
+     "t2": 27.0,
+     "answer": 27
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.2 × 10⁻²¹ J at 27 °C. The gas is cooled until the average kinetic energy is 3.1 × 10⁻²¹ J. Calculate the new temperature of the gas in °C.",
      "u": "°C",
-     "E1": 6.2,
-     "E2": 3.1,
+     "E1": 6.2e-21,
+     "E2": 3.1e-21,
      "T1": 300,
      "T2": 150.0,
      "t1": 27,
@@ -14020,19 +14042,19 @@
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.2 × 10⁻²¹ J at 27 °C. The gas is heated until the average kinetic energy is 9.3 × 10⁻²¹ J. Calculate the new temperature of the gas in °C.",
      "u": "°C",
-     "E1": 6.2,
-     "E2": 9.3,
+     "E1": 6.2e-21,
+     "E2": 9.3e-21,
      "T1": 300,
-     "T2": 450.0,
+     "T2": 450.00000000000006,
      "t1": 27,
-     "t2": 177.0,
+     "t2": 177.00000000000006,
      "answer": 177
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.0 × 10⁻²¹ J at 17 °C. The gas is cooled until the average kinetic energy is 3.0 × 10⁻²¹ J. Calculate the new temperature of the gas in °C.",
      "u": "°C",
-     "E1": 6.0,
-     "E2": 3.0,
+     "E1": 5.999999999999999e-21,
+     "E2": 2.9999999999999995e-21,
      "T1": 290,
      "T2": 145.0,
      "t1": 17,
@@ -14042,8 +14064,8 @@
     {
      "txt": "The average kinetic energy of the molecules in a gas is 9.0 × 10⁻²¹ J at 162 °C. The gas is cooled until the average kinetic energy is 6.0 × 10⁻²¹ J. Calculate the new temperature of the gas in °C.",
      "u": "°C",
-     "E1": 9.0,
-     "E2": 6.0,
+     "E1": 9e-21,
+     "E2": 5.999999999999999e-21,
      "T1": 435,
      "T2": 290.0,
      "t1": 162,
@@ -14053,8 +14075,8 @@
     {
      "txt": "The average kinetic energy of the molecules in a gas is 4.14 × 10⁻²¹ J at −73 °C. The gas is heated until the average kinetic energy is 8.28 × 10⁻²¹ J. Calculate the new temperature of the gas in °C.",
      "u": "°C",
-     "E1": 4.14,
-     "E2": 8.28,
+     "E1": 4.1399999999999995e-21,
+     "E2": 8.279999999999999e-21,
      "T1": 200,
      "T2": 400.0,
      "t1": -73,
@@ -14214,14 +14236,14 @@
      "why": "At 0 °C the molecules still have plenty of kinetic energy (0 °C is 273 K). It is the kelvin temperature that is proportional to it."
     },
     {
-     "t": "Its volume",
+     "t": "The average speed of its molecules",
      "ok": false,
-     "why": "At the same temperature the molecules have the same average kinetic energy, whatever the volume."
+     "why": "The average speed rises when the energy rises, but not in proportion: kinetic energy depends on speed squared. It is the kelvin temperature that is proportional to it."
     },
     {
-     "t": "Its density",
+     "t": "The average spacing of its molecules",
      "ok": false,
-     "why": "Squeezing a gas at the same temperature raises its density but not the average kinetic energy of its molecules."
+     "why": "Squeezing a gas at the same temperature brings its molecules closer together, but their average kinetic energy stays the same."
     }
    ],
    "feedback": "The kelvin temperature of a gas is proportional to the average kinetic energy of its molecules. The Celsius temperature isn't: 0 °C is 273 K, not zero energy.",
@@ -14233,7 +14255,9 @@
    "not_with": [
     "S43-12",
     "S43-17",
-    "S43-20"
+    "S43-20",
+    "S43-08",
+    "S43-14"
    ],
    "use": [
     "check",
@@ -14247,24 +14271,24 @@
    "spec": "P5.19",
    "type": "twotier",
    "level": 3,
-   "stem": "A gas is heated from 50 °C to 100 °C. Its Celsius temperature has doubled.",
+   "stem": "A gas is at 17 °C. It is heated until the average kinetic energy of its molecules has doubled.",
    "tier1": {
-    "q": "Has the average kinetic energy of its molecules doubled?",
+    "q": "What is the temperature of the gas now?",
     "options": [
      {
-      "t": "No",
+      "t": "307 °C",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Yes",
+      "t": "34 °C",
       "ok": false,
-      "why": "The kinetic energy is proportional to the kelvin temperature. 50 °C is 323 K and 100 °C is 373 K, which is nowhere near double."
+      "why": "Doubling the Celsius temperature doesn't double the energy. 17 °C is 290 K; double that is 580 K, which is 580 − 273 = 307 °C."
      },
      {
-      "t": "It has more than doubled",
+      "t": "580 °C",
       "ok": false,
-      "why": "50 °C is 323 K and 100 °C is 373 K, so the kelvin temperature, and the kinetic energy, go up by only about 15%."
+      "why": "580 is the new kelvin temperature: 580 K. Change it back to °C by taking off 273: 307 °C."
      }
     ]
    },
@@ -14272,32 +14296,32 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The kelvin temperature only rises from 323 K to 373 K.",
+      "t": "The kelvin temperature doubles, then 273 is taken off to give °C.",
       "ok": true,
       "why": "",
-      "sup": "No"
+      "sup": "307 °C"
      },
      {
-      "t": "The kinetic energy is proportional to the temperature in °C.",
+      "t": "The Celsius temperature doubles, because 0 °C means zero energy.",
       "ok": false,
-      "why": "It is proportional to the kelvin temperature. At 0 °C the molecules still have plenty of kinetic energy.",
-      "sup": "Yes"
+      "why": "At 0 °C (273 K) the molecules still move fast. Their energy is zero only at absolute zero, 0 K, so it is the kelvin temperature that doubles.",
+      "sup": "34 °C"
      },
      {
-      "t": "Each 50 °C rise adds the same energy as the starting temperature.",
+      "t": "The kelvin temperature doubles, and that is the new reading in °C.",
       "ok": false,
-      "why": "The molecules already have the energy of 323 K at 50 °C, so a 50 K rise adds only about 15%.",
-      "sup": "Yes"
+      "why": "The two scales start at different zeros: 580 K is 580 − 273 = 307 °C, not 580 °C.",
+      "sup": "580 °C"
      },
      {
-      "t": "Each degree Celsius is worth 273 K, so the rise is huge.",
+      "t": "Energy is proportional to temperature, so any temperature scale works.",
       "ok": false,
-      "why": "One degree Celsius is the same size as one kelvin. A rise of 50 °C is a rise of 50 K.",
-      "sup": "It has more than doubled"
+      "why": "Only a scale that starts at absolute zero works. The energy is proportional to the kelvin temperature, not the Celsius temperature.",
+      "sup": "34 °C"
      }
     ]
    },
-   "feedback": "The average kinetic energy is proportional to the kelvin temperature. 50 °C = 323 K and 100 °C = 373 K, so the energy rises by a factor of 373 ÷ 323 = 1.15, far less than double.",
+   "feedback": "The average kinetic energy is proportional to the kelvin temperature, so the kelvin temperature must double: 17 °C = 290 K, and 2 × 290 = 580 K. Change back to °C: 580 − 273 = 307 °C.",
    "key_terms": [
     "kelvin",
     "kinetic energy",
@@ -14305,9 +14329,11 @@
    ],
    "not_with": [
     "S43-12",
+    "S43-13",
     "S43-17",
     "S43-18",
-    "S43-10"
+    "S43-10",
+    "S43-20"
    ],
    "use": [
     "check",
@@ -14346,7 +14372,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The kelvin temperature is the same, so the average kinetic energy is too.",
+      "t": "The temperature is the same, so the average kinetic energy is too.",
       "ok": true,
       "why": "",
       "sup": "It stays the same"
@@ -14358,15 +14384,15 @@
       "sup": "It doubles, like the pressure"
      },
      {
-      "t": "Squeezed closer together, the molecules have less room to move.",
+      "t": "The temperature is the same, but the molecules have half the room to move.",
       "ok": false,
-      "why": "Gas molecules are still far apart. At the same temperature they move just as fast on average.",
+      "why": "Less room doesn't slow the molecules down: gas molecules are still far apart. At the same temperature they move just as fast on average.",
       "sup": "It halves, like the volume"
      },
      {
-      "t": "The molecules hit the walls twice as often, so they gain energy.",
+      "t": "The temperature is the same, but squeezing gives each molecule more energy.",
       "ok": false,
-      "why": "Bouncing off a still wall doesn't give a molecule energy. At the same temperature the average kinetic energy is the same.",
+      "why": "If the molecules had gained kinetic energy, the temperature would have risen. It stayed at 20 °C, so their average kinetic energy is the same.",
       "sup": "It doubles, like the pressure"
      }
     ]
@@ -14391,29 +14417,49 @@
    "id": "S43-16",
    "star": "S43",
    "spec": "P5.19",
-   "type": "mcq",
+   "type": "columns",
    "level": 2,
-   "stem": "Cylinder A holds {g} at {t} and {pa} kPa. Cylinder B holds the same gas at {t} and {pb} kPa. How does the average kinetic energy of the molecules in A compare with B?",
-   "options": [
+   "stem": "Cylinder A holds {g} at {t} and {pa} kPa. Cylinder B holds the same gas at {t} and {pb} kPa. Choose one answer in each column.",
+   "columns": [
     {
-     "t": "The same in both",
-     "ok": true,
-     "why": ""
+     "q": "Average kinetic energy of the molecules",
+     "options": [
+      {
+       "t": "The same in both",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Greater in A",
+       "ok": false,
+       "why": "A has the higher pressure because more molecules hit each square metre of its walls each second. At the same temperature the molecules have the same average kinetic energy."
+      },
+      {
+       "t": "Greater in B",
+       "ok": false,
+       "why": "The pressure doesn't set the energy of each molecule. Both gases are at the same temperature, so the average kinetic energy is the same."
+      }
+     ]
     },
     {
-     "t": "Twice as large in A",
-     "ok": false,
-     "why": "A has the higher pressure because more molecules hit each square metre of its walls each second. At the same temperature they have the same average kinetic energy."
-    },
-    {
-     "t": "Twice as large in B",
-     "ok": false,
-     "why": "The pressure doesn't set the energy of each molecule. Both are at the same temperature, so the average kinetic energy is the same."
-    },
-    {
-     "t": "Four times as large in A",
-     "ok": false,
-     "why": "Both gases are at the same temperature, so their molecules have the same average kinetic energy, whatever the pressure."
+     "q": "Molecules hitting each square metre of wall each second",
+     "options": [
+      {
+       "t": "Greater in A",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "The same in both",
+       "ok": false,
+       "why": "The molecules move just as fast in both, so the higher pressure in A must come from more of them hitting each square metre of wall each second."
+      },
+      {
+       "t": "Greater in B",
+       "ok": false,
+       "why": "A has the higher pressure. At the same temperature each hit is just as hard, so more molecules must hit each square metre of A's walls each second."
+      }
+     ]
     }
    ],
    "feedback": "The average kinetic energy of the molecules depends only on the kelvin temperature. Both cylinders are at the same temperature, so it is the same in both. A has a higher pressure because it has more molecules hitting each square metre of wall each second.",
@@ -14515,7 +14561,7 @@
    "level": 2,
    "stem": "Spot the error. A gas is heated from 27 °C to 87 °C. A student works out how many times greater the average kinetic energy of its molecules becomes.",
    "lines": [
-    "Average kinetic energy is proportional to the kelvin temperature",
+    "Average kinetic energy is proportional to the kelvin temperature.",
     "Ratio = 87 ÷ 27",
     "= 3.2"
    ],
@@ -14709,7 +14755,7 @@
    "level": 2,
    "stem": "Spot the error. A gas is heated from 27 °C to 227 °C. A student works out how many times greater the average kinetic energy of its molecules becomes.",
    "lines": [
-    "Average kinetic energy is proportional to the temperature in °C",
+    "Average kinetic energy is proportional to the temperature in °C.",
     "Ratio = 227 ÷ 27",
     "= 8.4"
    ],
@@ -14718,22 +14764,22 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Average kinetic energy is proportional to the temperature in K",
+      "t": "Average kinetic energy is proportional to the temperature in K.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Average kinetic energy is proportional to the square of the temperature in °C",
+      "t": "Average kinetic energy is proportional to the square of the temperature in °C.",
       "ok": false,
       "why": "It is directly proportional to the kelvin temperature: 500 ÷ 300 = 1.67."
      },
      {
-      "t": "Average speed is proportional to the temperature in °C",
+      "t": "Average speed is proportional to the temperature in °C.",
       "ok": false,
       "why": "The rule links the average kinetic energy (not the speed) to the kelvin temperature (not °C)."
      },
      {
-      "t": "Average speed is proportional to the temperature in K",
+      "t": "Average speed is proportional to the temperature in K.",
       "ok": false,
       "why": "It is the average kinetic energy, not the average speed, that is proportional to the kelvin temperature."
      }
@@ -15098,7 +15144,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "They reach each square metre of wall more often.",
+      "t": "The molecules hit each square metre of wall more often, but no harder.",
       "ok": true,
       "why": "",
       "sup": "It increases"
@@ -15110,13 +15156,13 @@
       "sup": "It increases"
      },
      {
-      "t": "The molecules are squashed smaller, so each of them moves about less.",
+      "t": "The molecules are squashed smaller, so they move about more slowly.",
       "ok": false,
-      "why": "Molecules don't get squashed. They are closer together, so they hit each square metre of wall more often.",
+      "why": "Molecules don't get squashed, and at the same temperature they move just as fast. Being closer together, they hit each square metre of wall more often.",
       "sup": "It decreases"
      },
      {
-      "t": "The temperature is the same, so the molecules hit the walls as before.",
+      "t": "The temperature is the same, so the molecules move as before and hit as often.",
       "ok": false,
       "why": "They move as fast as before, but in a smaller space they reach each square metre of wall more often.",
       "sup": "It stays the same"
@@ -15279,37 +15325,37 @@
    "stem": "Spot the error. A student explains why the pressure of a gas in a sealed, rigid can increases when the gas is heated.",
    "lines": [
     "The gas is heated, so its molecules move faster.",
-    "They collide with each other more often.",
-    "Each collision with a wall exerts a larger force.",
+    "They hit the walls of the can more often.",
+    "Each collision with the walls is just as hard as before.",
     "So the pressure of the gas increases."
    ],
-   "wrong": 1,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "They collide with the walls more often.",
+      "t": "Each collision with the walls is harder than before.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "They collide with the walls more gently.",
+      "t": "Each collision with the walls is gentler than before.",
       "ok": false,
-      "why": "Faster molecules hit the walls harder, not more gently, and they reach the walls more often."
+      "why": "Faster molecules hit the walls harder, not more gently. More frequent and harder hits both raise the pressure."
      },
      {
-      "t": "They collide with each other more gently.",
+      "t": "Each collision between molecules is harder than before.",
       "ok": false,
-      "why": "Collisions between molecules don't push on the walls. The pressure rises because they hit the walls more often."
+      "why": "That may be so, but collisions between molecules don't push on the walls. The line must say how the hits on the walls change: they are harder."
      },
      {
-      "t": "They bounce off each other more often.",
+      "t": "Each collision between molecules is gentler than before.",
       "ok": false,
-      "why": "Collisions between molecules don't push on the walls. The pressure rises because they hit the walls more often."
+      "why": "Collisions between molecules don't push on the walls, and faster molecules hit harder, not more gently."
      }
     ]
    },
-   "feedback": "Gas pressure comes from molecules hitting the walls of the container. Faster molecules hit the walls more often and harder. Writing about collisions between molecules is the most common exam mistake here.",
+   "feedback": "Faster molecules hit the walls more often and harder, so the force on each square metre of wall, the pressure, increases. Forgetting that each hit is harder, or writing about collisions between molecules, are common exam mistakes.",
    "key_terms": [
     "pressure",
     "collisions",
@@ -15319,6 +15365,7 @@
     "S44-01",
     "S44-02",
     "S44-05",
+    "S44-07",
     "S44-10"
    ],
    "use": [
@@ -15337,7 +15384,7 @@
    "lines": [
     "The volume of the gas decreases at constant temperature.",
     "So the molecules hit each square metre of wall more often.",
-    "They also move faster, so each hit on the wall is harder.",
+    "They move faster, and each hit on the wall is harder.",
     "So the pressure of the gas increases."
    ],
    "wrong": 2,
@@ -15345,24 +15392,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Their speed is unchanged, so each hit is just as hard.",
+      "t": "They move at the same speed, and each hit is just as hard.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "They have less room, so each hit is softer.",
+      "t": "They move at the same speed, but each hit is gentler.",
       "ok": false,
-      "why": "The temperature is the same, so the molecules move just as fast and hit just as hard."
+      "why": "With the same speed, each molecule hits the wall just as hard. The pressure rises only because the hits are more frequent."
      },
      {
-      "t": "They also move more slowly, so each hit is gentler.",
+      "t": "They move more slowly, and each hit is gentler.",
       "ok": false,
-      "why": "The temperature is the same, so the average speed of the molecules is the same."
+      "why": "The temperature is constant, so the average speed of the molecules doesn't change, and nor does the force of each hit."
      },
      {
-      "t": "They also collide with each other more often.",
+      "t": "They move more slowly, but each hit is just as hard.",
       "ok": false,
-      "why": "Collisions between molecules don't push on the walls, so they don't explain the pressure."
+      "why": "At constant temperature the average speed doesn't change. A slower molecule would hit the wall more gently, not just as hard."
      }
     ]
    },
@@ -15374,7 +15421,8 @@
    ],
    "not_with": [
     "S44-03",
-    "S44-04"
+    "S44-04",
+    "S44-06"
    ],
    "use": [
     "check",
@@ -15524,9 +15572,9 @@
      "why": ""
     },
     {
-     "t": "It halves",
+     "t": "It rises, but by less than double",
      "ok": false,
-     "why": "A hotter gas has faster molecules that hit the walls more often and harder, so the pressure goes up, not down."
+     "why": "That is true of the average speed of the molecules. But faster molecules hit the walls both more often and harder, and the pressure is proportional to the kelvin temperature, so it doubles."
     },
     {
      "t": "It stays the same",
@@ -15534,7 +15582,7 @@
      "why": "The volume is fixed, but the molecules move faster and hit the walls more often and harder, so the pressure goes up."
     },
     {
-     "t": "It goes up four times",
+     "t": "It becomes four times as large",
      "ok": false,
      "why": "At constant volume the pressure is proportional to the kelvin temperature, so doubling the temperature doubles the pressure."
     }
@@ -16007,7 +16055,9 @@
     "kelvin not degrees celsius",
     "absolute temperature",
     "K (kelvin)",
-    "in K"
+    "in K",
+    "absolute scale",
+    "the absolute temperature scale"
    ],
    "reject": [
     "celsius",
@@ -16024,7 +16074,8 @@
     "centigrade",
     "degrees centigrade",
     "metres",
-    "kg"
+    "kg",
+    "absolute"
    ],
    "tests": {
     "right": [
@@ -16034,12 +16085,15 @@
      "kelvins",
      "kelvn",
      "kelvim",
+     "the absolute temperature scale",
      "the Kelvin scale",
      "in kelvin",
      "kelvin (K)",
      "kelvin, not celsius",
      "degrees kelvin",
-     "kelivn"
+     "kelivn",
+     "absolute scale",
+     "absolute temperature"
     ],
     "wrong": [
      "celsius",
@@ -16051,7 +16105,8 @@
      "joules",
      "pascals",
      "kPa",
-     "centigrade"
+     "centigrade",
+     "absolute"
     ]
    },
    "feedback": "Temperatures in p₁ ÷ T₁ = p₂ ÷ T₂ must be in kelvin (°C + 273), because pressure is proportional to the kelvin temperature. Using °C is the most common way marks are lost.",
@@ -16073,6 +16128,7 @@
     "Pa": "Pascals are for pressure. The temperatures must be in kelvin.",
     "kPa": "kPa is for pressure. The temperatures must be in kelvin.",
     "metres": "The temperatures must be in kelvin.",
+    "absolute": "Name the unit: kelvin (K), the absolute temperature scale.",
     "kg": "The temperatures must be in kelvin."
    },
    "not_with": [
@@ -17337,14 +17393,14 @@
       "why": "That is for a change in temperature at constant volume. Here the temperature is constant and the volume changes."
      },
      {
-      "t": "p₁T₁ = p₂T₂",
+      "t": "p₁V₂ = p₂V₁",
       "ok": false,
-      "why": "Here the temperature is constant and the volume changes, so use p₁V₁ = p₂V₂."
+      "why": "That rearranges to p₁ ÷ V₁ = p₂ ÷ V₂, the same mistake: it says the volume rises with the pressure. Use p₁V₁ = p₂V₂."
      },
      {
       "t": "V₁ ÷ p₁ = V₂ ÷ p₂",
       "ok": false,
-      "why": "That says the volume rises with pressure. A larger pressure squeezes the gas smaller: p₁V₁ = p₂V₂."
+      "why": "That is the same mistake turned upside down: it says the volume rises with pressure. A larger pressure squeezes the gas smaller: p₁V₁ = p₂V₂."
      }
     ]
    },
