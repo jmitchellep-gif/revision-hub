@@ -417,6 +417,15 @@ function selfMark_(results) {
 }
 
 /** One student, star by star, with their latest results. */
+/** One percentage for each kind of work, by marks. Exam questions are one mark, with the share of it that the website marked (John, 22 Dec). */
+function marks_(res) {
+  return [['Star checks', 'Star check'], ['Exam questions', 'Exam question']].map(function (k) {
+    var got = 0, of = 0, auto = 0;
+    res.forEach(function (r) { if (r.kind === k[1]) { got += r.got; of += r.of; if (r.auto) auto += r.of; } });
+    return { name: k[0], pct: of ? Math.round(100 * got / of) : null, auto: of && k[1] === 'Exam question' ? Math.round(100 * auto / of) : null };
+  });
+}
+
 function api_student(email) {
   var w = who_(email);
   if (!w.teacher || !w.student) throw new Error('This page is for teachers.');
@@ -426,7 +435,7 @@ function api_student(email) {
   return { email: s.email, name: s.name, cls: s.cls, route: s.route, target: u.profile.target || null, targets: u.targets, stages: stages_(u.profile.target), now: now, last: u.last || null,
     test: !w.readOnly, topics: COSMOS_TOPICS, state: CosmosStars.all(stars, res, u.ratings, u.profile.target, now, s.exam),
     stars: stars.map(function (x) { return { id: x.id, t: x.t, n: x.n, pts: x.pts }; }),
-    results: res.sort(function (a, b) { return b.t - a.t; }).slice(0, 40) };
+    marks: marks_(res), results: res.sort(function (a, b) { return b.t - a.t; }).slice(0, 40) };
 }
 
 /* ------------------------------------------------------------------ setting up (run from the script editor) */

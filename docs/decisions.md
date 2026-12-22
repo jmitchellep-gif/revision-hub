@@ -262,6 +262,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | Suggested by Claude, John told | Failing a review takes it back one gap. Home offers at most 3 fading stars a day, longest faded first, and never shows a count. If the next fade would fall after the exam, it comes 3 weeks before it, where an exam date is set |
 | Also suggested by Claude, not confirmed | Restoring a fading star takes 80% (4 out of 5). 90% is the same for every target grade. The limit of two checks a day doesn't apply to reviews of a fading star. A 90% pass needs at least 5 questions or marks, marked by the website or the teacher. Only main-sequence stars fade; an igniting star waits for its 90% |
 | What the stages are called (John) | Teachers see the star names, with the percentage and no other explanation: Nebula, Protostar, Igniting star 40%, Main-sequence star 90%. Students with the story off see Not started, Started, Getting there (40%), Strong (90%). "Secure" is gone: it sounded too generous for 40% |
+| How exam results are shown (John) | Exam questions are one mark, kept apart from Star checks, with a smaller line under it such as "40% automarked" (the share, by marks, that the website marked) |
 | Kept | Fading never takes back a stage, artefact or book |
 | Where the numbers live | `RULES` in `mockups/lightkeeper/star-rules.js`, and nowhere else |
 | Arm complete (earns the book) | Every star on the arm lit, so Igniting or better |

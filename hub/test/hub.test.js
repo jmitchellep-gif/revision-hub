@@ -147,6 +147,10 @@ test('rows changed by hand in the log reach the student', () => {
   save([x], null); assert.deepEqual(got(x), [6]); const L = F.sheet('CosmosLog').rows; L.pop(); save([y], null); assert.deepEqual([got(x), got(y)], [[], [6]]);
   L[L.length - 1][8] = 9; F.as('teacher@example.test'); g.forgetCopies(); F.as(A); assert.deepEqual(got(y), [9]); assert.throws(() => g.forgetCopies(), /owner/);
 });
+test('exam questions are one mark, with the share the website marked', () => {
+  const x = (kind, got, of, auto) => ({ kind, got, of, auto }), m = J(g.marks_([x('Star check', 8, 10, true), x('Exam question', 2, 4, true), x('Exam question', 6, 6, false)]));
+  assert.deepEqual(m.map(r => [r.pct, r.auto]), [[80, null], [80, 40]]);
+});
 test('saving does not fill the cache', () => {
   F.as(A); g.api_start(null); const n = F.cacheSize(); for (let i = 0; i < 20; i++) { save([{ id: id(), t: Date.now(), type: 'rating', pts: ['P1.13'], level: 1 + i % 5 }], null); }
   assert.equal(F.cacheSize(), n);
