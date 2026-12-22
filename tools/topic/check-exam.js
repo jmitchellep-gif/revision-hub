@@ -29,7 +29,7 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
   const browser = await chromium.launch();
   const data = await (async () => {
     const p = await browser.newPage(); await p.goto(BASE + "#map");
-    const d = await p.evaluate(() => ({ exam: window.COSMOS_EXAM, stars: window.COSMOS_TOPIC.stars.map(s => s.id) }));
+    const d = await p.evaluate(() => ({ exam: window.COSMOS_EXAM, stars: S.map(s => s.id) }));
     await p.close(); return d;
   })();
   const star = data.stars.find(s => data.exam.some(p => p.star === s && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw"));

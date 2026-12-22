@@ -7,7 +7,7 @@
 (function(){
 "use strict";
 var LEARN = window.COSMOS_LEARN || {}, EXAM = window.COSMOS_EXAM || [], M = window.LKMark;
-var TOPIC = (window.COSMOS_TOPIC || {}).topic || "Radioactivity", SLUG = TOPIC.toLowerCase().replace(/[^a-z]+/g, "-");
+var PG = window.COSMOS_PAGE || {}, TOPIC = PG.name || (window.COSMOS_TOPIC || {}).topic || "Radioactivity", SLUG = PG.slug || TOPIC.toLowerCase().replace(/[^a-z]+/g, "-");
 var Q = (window.LK_QUESTIONS || {})[SLUG] || {items: []};
 var RKEY = SLUG === "radioactivity" ? "lk-rad-results" : "lk-" + SLUG + "-results";
 var $ = function(s){ return document.querySelector(s); };
@@ -88,7 +88,7 @@ function renderLearn(s){
       '<div class="mistake"><div class="k">' + ic("warn") + 'Common mistake</div><p>' + rich(c.wrong) + '</p><p class="right">' + ic("tick") + rich(c.right) + '</p></div></section>';
   }).join("");
   $("#main").innerHTML = head(s, "Learn: " + s.name) + '<div class="lgrid">' + cards + '</div>' +
-    '<div class="after"><a class="btn main" href="../questions/index.html#' + s.id + '/check">Start Star check</a><a class="btn" href="' + labUrl(s.lab[0], "learn", s.id) + '">Learn it in the lab</a></div>';
+    '<div class="after"><a class="btn main" href="' + checkUrl(s.id, "check") + '">Start Star check</a>' + (hasLab(s) ? '<a class="btn" href="' + labUrl(s.lab[0], "learn", s.id) + '">Learn it in the lab</a>' : '') + '</div>';
 }
 
 /* ---------- Exam questions: list ---------- */
@@ -308,9 +308,11 @@ function bItemHTML(b, k, lock){
       if (lock){ if (o[0] === p.key){ cls += " right"; mk = ic("tick"); } else if (on){ cls += " wrong"; mk = ic("cross"); } }
       return '<button class="opt' + cls + '" data-bopt="' + o[0] + '"' + (lock ? " disabled" : "") + '><b>' + o[0] + '</b><span>' + rich(o[1]) + '</span>' + mk + '</button>'; }).join("") + '</div>';
   } else if (!lock){
-    h += '<textarea class="ans" data-bans rows="' + Math.min(8, 2 + p.marks * 2) + '" aria-label="Your answer">' + esc(b.ans) + '</textarea>';
+    h += '<textarea class="ans" data-bans rows="' + Math.min(8, 2 + p.marks * 2) + '" aria-label="' + (p.ans ? "Your working" : "Your answer") + '">' + esc(b.ans) + '</textarea>' + finalHTML(p, b, false).replace("data-fin", "data-bfin").replace('id="fin"', 'id="fin' + k + '"').replace('for="fin"', 'for="fin' + k + '"');
   } else {
-    h += '<div class="ans locked">' + highlight(b.ans, p) + '</div><div class="marking">' + markingHTML(p, b).replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-guided/g, "data-guided-r") + '</div>';
+    h += '<div class="ans locked">' + highlight(b.ans, p) + '</div>' + finalHTML(p, b, true) +
+      (b.auto ? '<p class="fb ok">' + ic("tick") + 'Right: full marks</p>' : '') +
+      '<div class="marking">' + markingHTML(p, b).replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-recheck/g, 'data-brecheck="' + k + '"').replace(/data-guided/g, "data-guided-r") + '</div>';
   }
   return h + '</div></div>';
 }
@@ -332,11 +334,12 @@ function readReview(){
   document.querySelectorAll("[data-a]").forEach(function(el){ var a = RV.A[+el.dataset.a], t;
     if ((t = el.querySelector("[data-atext]"))) a.resp = t.value;
     if ((t = el.querySelector("[data-anum]"))) a.resp = {value: t.value}; });
-  document.querySelectorAll("[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b], t = el.querySelector("[data-bans]"); if (t) b.ans = t.value; });
+  document.querySelectorAll("[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b], t = el.querySelector("[data-bans]"), f = el.querySelector("[data-bfin]"); if (t) b.ans = t.value; if (f) b.fin = f.value; });
 }
 function submitReview(){
   readReview(); clearTimeout(RV.timer); RV.submitted = true; RV.took = Math.round((Date.now() - RV.started) / 1000);
   RV.A.forEach(function(a){ a.res = a.resp == null || a.resp === "" ? {ok: false, why: ""} : M.markItem(a.item, a.vi, a.resp); });
+  RV.B.forEach(function(b){ var p = b.part; if (p.ans && finalRight(p, b.fin)){ b.auto = b.done = true; p.ms.forEach(function(m, i){ if (isPoint(p, i)) b.ticks[i] = true; }); } });
   renderReviewResults(); window.scrollTo(0, 0);
 }
 function reviewScore(){
@@ -373,8 +376,11 @@ function reviewClick(e){
     if ((t = e.target.closest("[data-bopt]"))){ var b = RV.B[+t.closest("[data-b]").dataset.b]; b.pick = t.dataset.bopt; t.closest(".opts").querySelectorAll(".opt").forEach(function(x){ x.classList.toggle("on", x === t); }); return; }
     return;
   }
-  if ((t = e.target.closest("[data-btick]"))){ var kv = t.dataset.btick.split(":"), bb = RV.B[+kv[0]]; bb.ticks[kv[1]] = !bb.ticks[kv[1]]; keepScroll(renderReviewResults); return; }
-  if ((t = e.target.closest("[data-bdone]"))){ RV.B[+t.dataset.bdone].done = true; keepScroll(renderReviewResults); return; }
+  if ((t = e.target.closest("[data-btick]"))){ var kv = t.dataset.btick.split(":"), bb = RV.B[+kv[0]]; bb.ticks[kv[1]] = !bb.ticks[kv[1]]; bb.sure = false; keepScroll(renderReviewResults); return; }
+  if ((t = e.target.closest("[data-brecheck]"))){ RV.B[+t.dataset.brecheck].sure = false; keepScroll(renderReviewResults); return; }
+  if ((t = e.target.closest("[data-bdone]"))){ var bd = RV.B[+t.dataset.bdone];
+    if (!t.hasAttribute("data-sure") && bd.part.ans && marksFor(bd.part, bd.ticks) === bd.part.marks){ bd.sure = true; keepScroll(renderReviewResults); return; }
+    bd.done = true; keepScroll(renderReviewResults); return; }
   if (e.target.closest("[data-guided-r]")){ setGuided(!getGuided()); keepScroll(renderReviewResults); return; }
   if (e.target.closest("[data-rsave]") && !RV.saved){
     var by = reviewScore(); S.forEach(function(s){ if (by[s.id].of) saveResult({star: s.id, kind: "Topic review", got: by[s.id].got, of: by[s.id].of, date: today()}); });
@@ -391,7 +397,7 @@ window.COSMOS_VIEWS = {
     if (h === "review"){ renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted) renderReviewResults(); else renderReviewIntro(); return true; }
     if (!m || !STAR[m[1]]) return false;
     var s = STAR[m[1]];
-    if (m[2] === "spot"){ location.replace("../questions/index.html#" + s.id + "/spot"); return true; }
+    if (m[2] === "spot"){ location.replace(checkUrl(s.id, "spot")); return true; }
     renderNav(s.id);
     if (m[2] === "learn") renderLearn(s);
     else if (m[3]) renderPart(s, decodeURIComponent(m[3]));
