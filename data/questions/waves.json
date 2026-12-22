@@ -17940,10 +17940,10 @@
    "level": 3,
    "stem": "Spot the error. The angle between the incident ray and the reflected ray at a flat mirror is 70°. A student works out the angle between the reflected ray and the mirror.",
    "lines": [
-    "Angle of incidence + angle of reflection = 70°",
+    "Incidence + reflection = 70°",
     "Angle of reflection = 70° ÷ 2",
     "= 35°",
-    "Angle between reflected ray and mirror = 180° − 35°",
+    "Angle to mirror = 180° − 35°",
     "= 145°"
    ],
    "wrong": 3,
@@ -17951,22 +17951,22 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Angle between reflected ray and mirror = 90° − 35°",
+      "t": "Angle to mirror = 90° − 35°",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Angle between reflected ray and mirror = 90° + 35°",
+      "t": "Angle to mirror = 90° + 35°",
       "ok": false,
       "why": "The reflected ray lies between the normal and the mirror, so its angle to the mirror is 90° minus the angle of reflection. 125° would be past the mirror."
      },
      {
-      "t": "Angle between reflected ray and mirror = 70° − 35°",
+      "t": "Angle to mirror = 70° − 35°",
       "ok": false,
       "why": "70° is the angle between the two rays, not between the normal and the mirror. The mirror is at 90° to the normal: 90° − 35°."
      },
      {
-      "t": "Angle between reflected ray and mirror = 70° + 35°",
+      "t": "Angle to mirror = 70° + 35°",
       "ok": false,
       "why": "70° is the angle between the two rays, and adding takes you past the mirror. The mirror is at 90° to the normal: 90° − 35°."
      }

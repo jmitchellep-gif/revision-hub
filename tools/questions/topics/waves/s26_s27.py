@@ -816,11 +816,11 @@ spot("S27-49", "P3.23", 2, "A student explains how sound travels from a loudspea
 
 # Spot the error practice set (never in a Star check)
 spot("S27-61", "P3.15", 3, "The angle between the incident ray and the reflected ray at a flat mirror is 70°. A student works out the angle between the reflected ray and the mirror.",
-     ["Angle of incidence + angle of reflection = 70°", "Angle of reflection = 70° ÷ 2", "= 35°", "Angle between reflected ray and mirror = 180° − 35°", "= 145°"], 3,
-     [o("Angle between reflected ray and mirror = 90° − 35°", True),
-      o("Angle between reflected ray and mirror = 90° + 35°", why="The reflected ray lies between the normal and the mirror, so its angle to the mirror is 90° minus the angle of reflection. 125° would be past the mirror."),
-      o("Angle between reflected ray and mirror = 70° − 35°", why="70° is the angle between the two rays, not between the normal and the mirror. The mirror is at 90° to the normal: 90° − 35°."),
-      o("Angle between reflected ray and mirror = 70° + 35°", why="70° is the angle between the two rays, and adding takes you past the mirror. The mirror is at 90° to the normal: 90° − 35°.")],
+     ["Incidence + reflection = 70°", "Angle of reflection = 70° ÷ 2", "= 35°", "Angle to mirror = 180° − 35°", "= 145°"], 3,
+     [o("Angle to mirror = 90° − 35°", True),
+      o("Angle to mirror = 90° + 35°", why="The reflected ray lies between the normal and the mirror, so its angle to the mirror is 90° minus the angle of reflection. 125° would be past the mirror."),
+      o("Angle to mirror = 70° − 35°", why="70° is the angle between the two rays, not between the normal and the mirror. The mirror is at 90° to the normal: 90° − 35°."),
+      o("Angle to mirror = 70° + 35°", why="70° is the angle between the two rays, and adding takes you past the mirror. The mirror is at 90° to the normal: 90° − 35°.")],
      "The angle of reflection (35°) is measured from the normal. The mirror is at 90° to the normal, so the reflected ray makes 90° − 35° = 55° with the mirror.",
      ["law of reflection", "normal"], carried=[4], practice=True)
 spot("S27-62", "P3.16", 3, "A student describes how to draw the normal where a ray meets the curved side of a semicircular glass block.",

@@ -190,7 +190,7 @@ CARDS = {
 "P7.19": dict(
   key=["Fission of U-235 gives two daughter nuclei (such as barium and krypton) and 2 or 3 neutrons. Uranium is the fuel, not a product.",
        "The daughter nuclei are radioactive: this is why used fuel is radioactive waste."],
-  ex=dict(q="[[235|92|U]] + [[1|0|n]] → [[141|56|Ba]] + [[92|36|Kr]] + some neutrons. How many neutrons are released?",
+  ex=dict(q="[[235|92|U]] + [[1|0|n]] → [[141|56|Ba]] + [[92|36|Kr]] + x [[1|0|n]]. How many neutrons are released?",
           steps=["mass numbers before = 235 + 1", " = 236",
                  "mass numbers after = 141 + 92", " = 233",
                  "neutrons released = 236 − 233", " = 3",

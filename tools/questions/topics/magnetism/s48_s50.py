@@ -1345,7 +1345,7 @@ cols("S50-21", "P6.16", 3, "Generators P and Q are identical, except that P's co
 spot("S50-61", "P6.16", 2, "A generator's coil makes 1800 rotations each minute. A student calculates the frequency of its output.",
      ["Rotations each second = 1800 × 60",
       "= 108 000",
-      "One rotation gives one cycle, so frequency = rotations each second",
+      "Frequency = rotations each second",
       "f = 108 000 Hz"], 0,
      [o("Rotations each second = 1800 ÷ 60", True),
       o("Rotations each second = 1800 ÷ 3600", why="There are 60 seconds in a minute, not 3600. Divide by 60."),

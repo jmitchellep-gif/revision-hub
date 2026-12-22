@@ -15884,7 +15884,7 @@
    "lines": [
     "Rotations each second = 1800 × 60",
     "= 108 000",
-    "One rotation gives one cycle, so frequency = rotations each second",
+    "Frequency = rotations each second",
     "f = 108 000 Hz"
    ],
    "wrong": 0,
