@@ -1,0 +1,52 @@
+# Teacher view: what is on it, and why
+
+22 Dec 2026. For us, not for the page. Anything that doesn't help a teacher decide something is left out. Choices here are Claude's unless marked John.
+
+## Getting around
+Class, then student, then topic. The trail at the top left (11B > Dina > Waves) is the one way back. The class picker is always in the same place. Clicking a topic heading on the class page opens that topic for the whole class (11B > Waves).
+
+## Class page
+| On the page | The decision it helps with |
+|---|---|
+| Class picker, and All classes grouped by class (John) | Which class am I planning for? |
+| **Teach next:** the three key ideas most students are stuck on, with how many | What is my next starter or reteach? |
+| **Check in with:** at most five students, one reason each | Who do I speak to this lesson? |
+| One row per student, one solid box per taught topic (John liked this) | Who goes in which group? |
+| Sort by name, by who needs help, or by a topic | Who is weakest at this? |
+
+Topics the teacher hasn't ticked as taught aren't shown, so there are no empty columns.
+
+## Topic page, for the class
+| On the page | The decision it helps with |
+|---|---|
+| Students against the key ideas in that topic | Who needs this bit retaught? |
+| The commonest wrong answer for each weak key idea | What exactly do I correct? |
+
+## Student page
+| On the page | The decision it helps with |
+|---|---|
+| One line: the two key ideas to work on first | What do I tell them, or their parents? |
+| Each taught topic: last teacher mark with its date, exam questions, stars lit, average confidence (John) | Which topic do we talk about? |
+| A topic opened: every key idea by name, weakest first, with the same measures (John) | Which piece of work do I set? |
+| When they last worked | Is the problem effort or understanding? |
+
+## Reasons for "Check in with"
+One reason per student, the first that fits:
+1. Never signed in, or no work for 14 days
+2. Stuck: three or more tries on a key idea and still under 40%
+3. Slipping: at least 10 points below their last teacher mark
+4. Sure but wrong: confidence 4 or 5, results under 60%
+
+## What a box's colour means
+Red under 40%, dark blue from 40%, light blue from 60%, green from 80%. It uses the latest teacher mark until there are at least 5 marks of newer work on that topic, then the newer work. Work the student marked themselves doesn't count towards the colour. The cut-offs and the 5 marks are guesses to test with real results.
+
+## Left out
+Overall averages, total stars, share automarked, questions done each week, core skills and lab scores (too little yet), league tables, time logged in, rewards, predicted grades.
+
+## Needs building before it is real
+- Save the option picked and the number typed, not sentences. Common wrong answers only count from then.
+- A tick for each topic taught, per class.
+- A star that is already lit stays lit after a bad teacher mark, so stars never set a box's colour.
+
+## Tasks for the reviewer, with no guidance
+1. Who needs help in Waves? 2. What should I teach 11B next, and what mistake do I correct? 3. Who should I speak to today, and why? 4. A parent asks how Dina is doing in Electricity. 5. Has Beth improved since the mock? 6. Get back to the class. 7. Switch to 10A.

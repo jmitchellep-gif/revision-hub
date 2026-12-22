@@ -67,6 +67,7 @@
 | P11 | Confidence buttons show the number only, with the meanings in a key | 11 Dec | |
 | P12 | Columns that hold the same kind of thing are the same width, so headings are the same length: topics as "1. For", "2. Ele", "3. Wav", with the full name on hover | 22 Dec | |
 | P13 | Colours that show how well someone is doing are obviously different at a glance. Not shades of one colour. On the teacher view: red bad, two blues middling, green good | 22 Dec | |
+| P14 | Teacher pages are light and inviting, not black, with clear visuals and easy navigation. Info is useful, or it isn't there | 22 Dec | |
 
 ## Galaxy, ship and rewards
 
