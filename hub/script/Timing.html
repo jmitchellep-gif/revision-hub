@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<style>body{margin:0;padding:32px;background:#03040c;color:#eef0ff;font:18px/1.5 system-ui,sans-serif}h1{font-size:28px;margin:0 0 12px}table{border-collapse:collapse;margin:16px 0}td,th{padding:8px 24px 8px 0;text-align:left;border-bottom:1px solid #2a3050}p{margin:8px 0}</style>
+</head>
+<body>
+<h1>30 at once</h1>
+<p id="s"></p>
+<div id="o"></div>
+<script>
+(function () {
+  var tab = Math.random().toString(36).slice(2, 8), calls = [], run = Math.ceil((Date.now() + 25000) / 60000) * 60000, who = [], off = Math.floor(Math.random() * 97);
+  function say(t) { document.getElementById('s').textContent = t; }
+  function sec(x) { return (x / 1000).toFixed(1) + ' s'; }
+  function fire(kind) {
+    for (var i = 0; i < 10; i++) (function (i) {
+      var t = Date.now(), c = { kind: kind };
+      google.script.run.withSuccessHandler(function (r) { c.ms = Date.now() - t; c.from = r.from; c.to = r.to; done(c); }).withFailureHandler(function (e) { c.ms = Date.now() - t; c.bad = String(e && e.message || e).slice(0, 120); done(c); }).api_time(kind, who[(off + i) % who.length]);
+    })(i);
+  }
+  function done(c) { calls.push(c); if (calls.length === 20) share(calls); }
+  function share(mine) { google.script.run.withSuccessHandler(function (all) { show(all); if (!all || Object.keys(all).length < 3) setTimeout(function () { share(null); }, 4000); }).withFailureHandler(function (e) { say(e.message); }).api_timed(run, tab, mine); }
+  function show(all) {
+    var l = [], h = ''; Object.keys(all).forEach(function (k) { l = l.concat(all[k]); });
+    [['open', 'Opening Cosmos'], ['save', 'Saving']].forEach(function (k) {
+      var x = l.filter(function (c) { return c.kind === k[0]; }), ok = x.filter(function (c) { return !c.bad; }), ms = ok.map(function (c) { return c.ms; }).sort(function (a, b) { return a - b; }), srv = ok.map(function (c) { return c.to - c.from; }).sort(function (a, b) { return a - b; });
+      var most = 0; ok.forEach(function (c) { most = Math.max(most, ok.filter(function (d) { return d.from <= c.from && d.to > c.from; }).length); });
+      var why = {}; x.forEach(function (c) { if (c.bad) why[c.bad] = (why[c.bad] || 0) + 1; });
+      h += '<tr><th>' + k[1] + '</th><td>' + ok.length + ' of ' + x.length + '</td><td>' + (ms.length ? [ms[0], ms[ms.length >> 1], ms[ms.length - 1]].map(sec).join(' / ') : '') + '</td><td>' + (srv.length ? [srv[0], srv[srv.length >> 1], srv[srv.length - 1]].map(sec).join(' / ') : '') + '</td><td>' + most + '</td><td></td></tr>';
+      var o = Object.keys(why).map(function (w) { return why[w] + ' × ' + w; }).join('; '); if (o) h = h.replace(/<td><\/td><\/tr>$/, '<td data-w="' + k[0] + '"></td></tr>');
+      show.why = show.why || {}; show.why[k[0]] = o;
+    });
+    document.getElementById('o').innerHTML = '<table><tr><th></th><th>Worked</th><th>Whole wait: least / middle / most</th><th>Google\'s share</th><th>Most at once</th><th>Errors</th></tr>' + h + '</table>';
+    [].forEach.call(document.querySelectorAll('[data-w]'), function (d) { d.textContent = show.why[d.dataset.w]; });
+    say('Tabs finished: ' + Object.keys(all).length + ' of 3');
+  }
+  google.script.run.withSuccessHandler(function (l) { who = l; if (!l.length) say('No made-up students have done any work yet.'); }).withFailureHandler(function (e) { clearInterval(t); say(e.message); }).api_timeWho();
+  var t = setInterval(function () { var n = Math.ceil((run - Date.now()) / 1000); if (n > 0) say('Starts in ' + n + ' s'); else { clearInterval(t); if (!who.length) return say('Google was too slow to start. Reload all three tabs.'); say('Opening…'); fire('open'); setTimeout(function () { say('Saving…'); fire('save'); }, 45000); } }, 100);
+})();
+</script>
+</body>
+</html>

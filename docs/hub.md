@@ -51,7 +51,7 @@ Made-up students only. About 15 minutes. It replaces the December test build at 
 
 **Load the code (Claude can do this on John's Mac, once John says go ahead)**
 
-1. Copy the six files in `hub/script/` over the ones in `~/revision-hub-script` on John's Mac, then run `clasp push` there. Nothing changes for anyone yet. (Without the Mac: open the Sheet, **Extensions → Apps Script**, and paste each file over its namesake, adding script files `Stars`, `StarList` and `TestData`.)
+1. Copy the eight files in `hub/script/` over the ones in `~/revision-hub-script` on John's Mac, then run `clasp push` there. Nothing changes for anyone yet. (Without the Mac: open the Sheet, **Extensions → Apps Script**, and paste each file over its namesake, adding script files `Stars`, `StarList`, `TestData` and `Timing`, and an HTML file `Timing`.)
 
 **Set up the Sheet (John)**
 
@@ -69,7 +69,7 @@ Made-up students only. About 15 minutes. It replaces the December test build at 
 
 8. As a made-up student, rate one star and answer one question. Look for the new rows at the bottom of the `CosmosLog` tab, then go back to the teacher view.
 9. Real sign-in can't be tested with made-up addresses. Add a second staff account to the Students tab and ask them to open the link. If they also get "isn't set up for this link", send Claude the address they see.
-10. Claude then times 30 made-up students saving at once.
+10. Time 30 made-up students at once: open the script's test link (Deploy → Test deployments) with `?time=1` on the end in three tabs, within 20 seconds, as the Sheet's owner. After about a minute and a half each tab shows the waits (`hub/script/Timing.js`). It needs no new deployment.
 
 If you change or delete rows in `CosmosLog` by hand, run **forgetCopies** (in **Code**) afterwards. Otherwise students keep seeing the old rows for up to 6 hours.
 

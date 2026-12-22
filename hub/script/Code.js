@@ -9,6 +9,7 @@
  *   Stars.js     the star rules, shared with the website
  *   StarList.js  the 82 stars
  *   TestData.js  made-up students and results, for testing only
+ *   Timing.js    times 30 made-up students at once (with Timing.html), for the Sheet's owner only
  *
  * Every save is one or more rows added to the CosmosLog tab. Rows are never changed or removed.
  */
@@ -22,7 +23,8 @@ var MAX_EVENTS = 100;
 var LOOK_BACK = 3000;     // rows checked for an event sent twice
 var TEST_DOMAIN = '@example.test';
 
-function doGet() {
+function doGet(e) {
+  if (timing_(e)) return HtmlService.createHtmlOutputFromFile('Timing').setTitle('30 at once');     // Timing.js: does nothing except for the Sheet's owner
   return HtmlService.createHtmlOutputFromFile('Index').setTitle('Cosmos')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }

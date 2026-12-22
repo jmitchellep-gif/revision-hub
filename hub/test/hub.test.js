@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), assert = r
 const F = require('./fake-google.js'), dir = path.join(__dirname, '../script/');
 const g = { console, Math, Date, JSON }; vm.createContext(g);
 F.install(g, { teacher: 'teacher@example.test', me: 'teacher@example.test', sheet: F.sampleSheet('https://example.test/start.html') });
-['Stars.js', 'StarList.js', 'Code.js', 'TestData.js'].forEach(f => vm.runInContext(fs.readFileSync(dir + f, 'utf8'), g, { filename: f }));
+['Stars.js', 'StarList.js', 'Code.js', 'TestData.js', 'Timing.js'].forEach(f => vm.runInContext(fs.readFileSync(dir + f, 'utf8'), g, { filename: f }));
 let n = 0; const test = (name, f) => { f(); n++; console.log('ok   ' + name); };
 const J = x => JSON.parse(JSON.stringify(x)), D = 86400000, id = () => 'ev-' + Math.random().toString(36).slice(2, 14);
 const T0 = Date.UTC(2026, 11, 1, 2), R = (day, got, of, o) => Object.assign({ id: id(), t: T0 + day * D, star: 'S1', kind: 'Star check', got, of, auto: true }, o);
@@ -179,4 +179,9 @@ test('the website and the Sheet agree on the star list', () => {
   assert.deepEqual(J(g.COSMOS_STARS).map(s => [s.id, s.pts, s.route || '']), J(w.LK_STARS_ALL).map(s => [s.id, s.pts, s.route || '']));
 });
 test('the website and the Sheet use the same star rules', () => { assert.ok(fs.readFileSync(dir + 'Stars.js', 'utf8').endsWith(fs.readFileSync(path.join(__dirname, '../../mockups/lightkeeper/star-rules.js'), 'utf8'))); });
+test('timing 30 at once: owner only, and nothing about a student changes', () => {
+  F.as(A); assert.throws(() => g.api_time('save', A), /owner/); assert.throws(() => g.api_timeWho(), /owner/); assert.throws(() => g.api_timed(1, 'x', []), /owner/);
+  F.as('teacher@example.test'); const pick = () => { const r = J(g.api_class('')); delete r.now; return r; }, was = pick(); const l = J(g.api_timeWho()); assert.ok(l.length > 5); for (let i = 0; i < 30; i++) { g.api_time('open', l[i % l.length]); g.api_time('save', l[i % l.length]); } assert.deepEqual(pick(), was);
+  g.api_timed(60000, 'a', [{ kind: 'save' }]); assert.deepEqual(Object.keys(J(g.api_timed(60000, 'b', []))), ['a', 'b']);
+});
 console.log(n + ' passed');
