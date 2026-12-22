@@ -59,8 +59,8 @@ Home (`student.js`) · Question bank (what a Star check saves) · Exam practice 
 
 State on Tue 22 Dec, evening: exam answers save again, refused results are kept and shown, and the first code review's list is fixed. Nothing is on Google yet.
 
-1. Second code review of sign-in and saving, then fix what it finds.
-2. Gate, round 2, for Home and the teacher view (round 1: 1 Blocker, 22 Must fixes). All fixed or passed on, except answers to moderate (task 5).
+1. Fix the second code review's Must fixes (project files: `revision-hub/reviews/hub-second-review-22-dec.md`). No Blockers; ready for the test Sheet, not for real students.
+2. Gate, round 2 done: 12 Must fixes on Home and the teacher view, same file. 4 belong to the Home strand (profile and tools drawers). Then round 3.
 3. `questions/index.html` belongs to the question bank strand again, which is making a student-only Star check view. Then point Home's links at the address they give.
 4. On John's go-ahead: test Sheet, 30 at once, load times before and after caching.
 5. Moderation: save written answers, then show them in the teacher view.
