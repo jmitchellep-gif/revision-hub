@@ -20,7 +20,7 @@
   if (!window.COSMOS_HUB) { say('Cosmos can\'t save here', 'This browser is blocking storage for the website. Allow third-party cookies for this site, then reload.'); return; }
   // Only the school's own Apps Script page may start the website: anyone can make one of those, so the exact address goes here after
   // the first deployment (while this is empty, the page shows the address it turned away). This site's own try-it page may too.
-  var SCHOOL = '', started = false;
+  var SCHOOL = 'https://n-wonudpisrpccfz6ypjeszt3fzwar4jcph42ogeq-0lu-script.googleusercontent.com', started = false;
   addEventListener('message', function (e) {
     if (e.source !== window.parent || !e.data || e.data.cosmos !== 1 || e.data.type !== 'start') return;
     started = true;
