@@ -2011,7 +2011,7 @@ function figGraph(r, o){
   if(!o.sketch){ const ev = Math.ceil((tw(fmt(o.xmax, o.xdp||0), 13) + 8)/(o.xstep/o.xmax*Wd)); for(let v=0; v<=o.xmax+1e-9; v+=o.xstep*ev) txt(fmt(v, o.xdp||0), X(v), T+Ht+14, {size:13, color:'#cfe0e6', align:'center'});
     for(let v=0; v<=o.ymax+1e-9; v+=o.ystep) txt(fmt(v, o.ydp||0), L-8, Y(v), {size:13, color:'#cfe0e6', align:'right'}); }
   txt(o.xlabel, L + Wd/2, T+Ht+34, {size:14, w:700, color:'#e6f0f3', align:'center'});
-  ctx.save(); ctx.translate(L-54, T+Ht/2); ctx.rotate(-Math.PI/2); txt(o.ylabel, 0, 0, {size:14, w:700, color:'#e6f0f3', align:'center'}); ctx.restore();
+  ctx.save(); ctx.translate(L-60, T+Ht/2); ctx.rotate(-Math.PI/2); txt(o.ylabel, 0, 0, {size:14, w:700, color:'#e6f0f3', align:'center'}); ctx.restore();
   for(const cu of o.curves){ ctx.strokeStyle = cu.c || C.orange; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.beginPath();
     if(cu.f){ for(let i=0;i<=200;i++){ const v = i/200*o.xmax; i ? ctx.lineTo(X(v), Y(cu.f(v))) : ctx.moveTo(X(v), Y(cu.f(v))); } }
     else cu.pts.forEach(([a,b],i) => i ? ctx.lineTo(X(a),Y(b)) : ctx.moveTo(X(a),Y(b)));
@@ -2691,15 +2691,15 @@ function figSmokeAlarm(r){ const cx = r.x + r.w/2, cy = r.y + r.h/2 - 10, R = Ma
   dot(cx - R*.8, cy, 10, C.alpha, '#3b2a00', 2); fLab('Alpha source', cx, cy + R*.66, {size:14, color:'#2b353b'});
   for(let i = 0; i < 9; i++){ const px = cx - R*.55 + i*R*.15, py = cy + Math.sin(i*2.1)*R*.18; txt(i % 2 ? '−' : '+', px, py, {size:16, w:800, color:i % 2 ? C.sky : C.orange, align:'center'}); }
   fLab('Air between two metal plates', cx, cy + R + 26, {size:15}); }
-function figTracer(r, detector){ const JP = bImg('j56'), bw = Math.min(r.w - 60, JP ? Math.min(420, (r.h - 70)*1.55) : 420), bx = r.x + (r.w - bw)/2, bt = r.y + r.h - (JP ? 40 + bw*.16 : 86), kx = bx + bw*(JP ? .405 : .5), ky = bt - (JP ? bw*.037 : 24);
+function figTracer(r, detector){ const JP = bImg('j56'), bw = Math.min(r.w - 60, JP ? Math.min(420, (r.h - 70)*1.55, (r.w - 16)/1.19) : 420), bx = r.x + (r.w - (JP ? bw*1.19 : bw))/2 + (JP ? bw*.155 : 0), bt = r.y + r.h - (JP ? 40 + bw*.16 : 86), kx = bx + bw*(JP ? .405 : .5), ky = bt - (JP ? bw*.037 : 24);
   const P = uPatient(bx, bt, bw, kx, ky, 1, bt + 46, C.gamma); fLab('Tracer in the body', bx + bw/2, r.y + r.h - 24 + (JP ? 0 : 62 - 86 + 24), {size:14});
   if(detector && P.j){ fLab('Detector', P.j.x0 + .5*P.j.w, P.j.y0 + .36*P.j.h, {size:13, color:'#681858'}); for(const dx of [-14, 0, 14]) fArrow(kx - 4 + dx*.4, ky - .06*P.j.h, kx - 4 + dx, P.j.y0 + .51*P.j.h, C.gamma, {wave:true, lw:2.5}); }
   else if(detector){ const dy = Math.max(r.y + 26, bt - 190); ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 10; rr(kx - 100, dy, 200, 40, 10); ctx.fillStyle = '#66737b'; ctx.fill(); ctx.restore(); rr(kx - 92, dy + 34, 184, 8, 3); ctx.fillStyle = '#c9d3e6'; ctx.fill(); fLab('Detector', kx, dy + 18, {size:14, color:'#eef4f6'});
     for(const dx of [-22, 0, 22]) fArrow(kx - 6 + dx*.4, ky - 26, kx - 6 + dx, dy + 48, C.gamma, {wave:true, lw:2.5}); } }
-function figIrradiate(r){ const y = r.y + r.h*.6, x1 = r.x + r.w*.27, x2 = r.x + r.w*.73;
+function figIrradiate(r){ const y = r.y + r.h*.6, x1 = r.x + r.w*.23, x2 = r.x + r.w*.65;
   fApple(x1, y, 36); fSource(x1, y - 120, C.gamma, ''); fLab('Gamma source above', x1, y - 160, {size:14, color:C.muted}); for(const dx of [-18, 0, 18]) fArrow(x1 + dx, y - 92, x1 + dx, y - 50, C.gamma, {wave:true, lw:2, h:9});
   fLab(narrow() ? '1. Exposed' : '1. Exposed to gamma', x1, y + 70, {size:15});
-  fArrow(r.x + r.w*.43, y, r.x + r.w*.57, y, C.muted, {lw:3}); fApple(x2, y, 36); fTube(x2 + 48, y, 110, ''); fLab('2. Source taken away,', x2 + 30, y + 70, {size:15}); fLab('then counted', x2 + 30, y + 90, {size:15}); }
+  fArrow(r.x + r.w*.37, y, r.x + r.w*.51, y, C.muted, {lw:3}); fApple(x2, y, 36); fTube(x2 + 48, y, 84, ''); fLab('2. Source taken away,', x2 + 30, y + 70, {size:15}); fLab('then counted', x2 + 30, y + 90, {size:15}); }
 function figContam(r){ const y = r.y + r.h*.58, x = r.x + r.w*.38; fApple(x, y, 44); fDrops(x, y - 6, 40); fLab('Radioactive liquid spilt on it', x, y + 78, {size:15}); fTube(x + 80, y, 130, ''); fLab('GM tube', x + 145, y + 34, {size:14, color:C.muted}); }
 function figTwoApples(r){ const y = r.y + r.h*.5, x1 = r.x + r.w*.3, x2 = r.x + r.w*.7; fApple(x1, y, 48); fApple(x2, y, 48); fDrops(x2, y - 6, 44);
   fLab('Irradiated', x1, y + 82, {size:17}); fLab('Contaminated', x2, y + 82, {size:17}); }
@@ -2708,9 +2708,9 @@ function figFilmBadge(r, cmp){ const cy = r.y + r.h/2 - 20;
   const x = r.x + r.w/2 - 110; rr(x, cy - 80, 220, 160, 14); ctx.fillStyle = '#3d4d55'; ctx.fill(); ctx.strokeStyle = '#8fabb6'; ctx.lineWidth = 2; ctx.stroke(); rr(x + 90, cy - 104, 40, 30, 6); ctx.stroke();
   fFilm(x + 40, cy - 50, 140, 100, .3); fLab('Photographic film inside', x + 110, cy + 106, {size:15}); }
 function figCounts(r, a, b, la, lb){ const w = Math.min(230, r.w*.34), y = r.y + r.h/2 - 66; fCounter(r.x + r.w*.27 - w/2, y, w, la, a); fCounter(r.x + r.w*.73 - w/2, y, w, lb, b); }
-function figRange(r, t, marks){ const y = r.y + r.h/2 - 10, x0 = r.x + r.w*.14, x1 = r.x + r.w*.72, cm = (x1 - x0)/10;
+function figRange(r, t, marks){ const y = r.y + r.h/2 - 10, x0 = r.x + r.w*.14, x1 = r.x + r.w*(marks ? .66 : .72), cm = (x1 - x0)/10;
   fSource(x0 - 20, y, RAD[t].c); fLab(RAD[t].name + ' source', x0 - 20, y - 40, {size:14, color:C.muted}); ctx.strokeStyle = '#d8c58a'; ctx.lineWidth = 2; rr(x0 + 10, y + 44, x1 - x0, 26, 4); ctx.fillStyle = '#d8c58a'; ctx.fill();
-  for(let i = 0; i <= 10; i++){ const x = x0 + 10 + i*cm; ctx.strokeStyle = '#3b3020'; ctx.beginPath(); ctx.moveTo(x, y + 44); ctx.lineTo(x, y + 56); ctx.stroke(); txt(String(i), x, y + 64, {size:11, w:700, color:'#3b3020', align:'center'}); }
+  for(let i = 0; i <= 10; i++){ const x = x0 + 10 + i*cm; ctx.strokeStyle = '#3b3020'; ctx.beginPath(); ctx.moveTo(x, y + 44); ctx.lineTo(x, y + 56); ctx.stroke(); if(!narrow() || i % 2 === 0) txt(String(i), x, y + 64, {size:11, w:700, color:'#3b3020', align:'center'}); }
   txt('cm', x1 + 24, y + 57, {size:12, w:700, color:C.muted});
   (marks || [10]).forEach((d, i) => { ctx.save(); if(i) ctx.globalAlpha = .45; fTube(x0 + 10 + d*cm + 6, y, 100, ''); ctx.restore(); fLab(marks ? (narrow() ? d + ' cm' : 'GM tube at ' + d + ' cm') : 'GM tube', x0 + 10 + d*cm + 56, y - 32, {size:14, color:C.muted}); }); }
 function figShield(r){ const cy = r.y + r.h/2 - 10, x0 = r.x + r.w*.2;
@@ -2949,12 +2949,12 @@ function figActivity(r, val, unit){ const cy = r.y + r.h/2 - 14, sx = r.x + r.w*
 /* one fission, shown as far as the question allows */
 function figSplit(r, mode, o={}){ const cy = r.y + r.h/2 - 14, R = Math.min(r.h*.24, 84), ux = r.x + r.w*(mode === 'start' ? .62 : .34), nx = r.x + r.w*(mode === 'start' ? .16 : .07);
   const Ru = fNucFit(ux, cy, 235, 92, R); fLab('Uranium-235', ux, cy + Ru + 22, {size:15, color:C.muted});
-  if(mode === 'start'){ fQBox(nx + 30, cy, 70, 70); fArrow(nx + 74, cy, ux - Ru - 14, cy, C.muted, {lw:3, dash:[8, 6]}); fLab(o.lbl || 'What must it absorb?', nx + 30, cy + 58, {size:15, color:C.muted}); nucleonLegend(r.x + 16, r.y + r.h - 4); return; }
-  ball(nx, cy, 9, C.neutron); fArrow(nx + 14, cy, ux - Ru - 10, cy, C.muted, {lw:2.5, dash:[6, 5]}); fLab('Neutron', nx + 6, cy + 26, {size:13, color:C.muted});
+  if(mode === 'start'){ fQBox(nx + 30, cy, 70, 70); fArrow(nx + 74, cy, ux - Ru - 14, cy, C.muted, {lw:3, dash:[8, 6]}); { const q = o.lbl || 'What must it absorb?', c = narrow() && q.length > 14 ? q.lastIndexOf(' ', q.length*.6) : 0; fLab(c ? q.slice(0, c) : q, nx + 30, cy + 58, {size:15, color:C.muted}); if(c) fLab(q.slice(c + 1), nx + 30, cy + 80, {size:15, color:C.muted}); } nucleonLegend(r.x + 16, r.y + r.h - 4); return; }
+  ball(nx, cy, 9, C.neutron); fArrow(nx + 14, cy, ux - Ru - 10, cy, C.muted, {lw:2.5, dash:[6, 5]}); fLab('Neutron', nx + 6, cy + (narrow() ? 54 : 26), {size:13, color:C.muted});
   const ax = ux + Ru + 14, bx = r.x + r.w*.66; fArrow(ax, cy, ax + 44, cy, '#eaf2f5', {lw:3});
   if(mode === 'products'){ fQBox(bx + 40, cy, Math.min(190, r.w*.3), 130, 'What comes out?'); nucleonLegend(r.x + 16, r.y + r.h - 4); return; }
   const d1 = [bx + 6, cy - R*.72], d2 = [bx + 82, cy + R*.66]; fNucFit(d1[0], d1[1], 141, 56, R*.56); fNucFit(d2[0], d2[1], 92, 36, R*.46);
-  for(const [dx, dy] of [[150, -30], [130, 8], [40, 70]]) ball(bx + dx, cy + dy*.9 - 10, 8, C.neutron);
+  for(const [dx, dy] of [[150, -30], [130, 8], [40, 70]]) ball(bx + (narrow() ? dx*.84 : dx), cy + dy*.9 - 10, 8, C.neutron);
   if(mode === 'fast'){ for(const [p, a] of [[d1, -.75], [d2, .7]]){ for(let k = 1; k <= 3; k++){ ctx.strokeStyle = `rgba(234,242,245,${.5 - k*.12})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(p[0] - Math.cos(a)*k*9, p[1] - Math.sin(a)*k*9, R*.5, a + Math.PI - .7, a + Math.PI + .7); ctx.stroke(); } fArrow(p[0] + Math.cos(a)*R*.62, p[1] + Math.sin(a)*R*.62, p[0] + Math.cos(a)*(R*.62 + 44), p[1] + Math.sin(a)*(R*.62 + 44), C.yellow, {lw:4}); } fLab('Moving very fast', bx + 60, r.y + r.h - 34, {size:16}); }
   if(mode === 'names'){ fLead('?', d1[0] + R*.5, d1[1] - R*.3, d1[0] + R*.5 + 30, d1[1] - R*.3 - 26); fLead('?', d2[0] + R*.4, d2[1] + R*.2, d2[0] + R*.4 + 34, d2[1] + R*.2 + 22); fLab('Two smaller nuclei', bx + 50, r.y + r.h - 34, {size:16}); }
   nucleonLegend(r.x + 16, r.y + r.h - 4); }
@@ -2978,7 +2978,7 @@ function figCore(r, o={}){ const x = r.x + r.w*.12, y = r.y + 62, w = r.w*.76, h
 /* a power station from outside */
 function figPlant(r, lbl){ const gy = r.y + r.h - 56, cx = r.x + r.w/2; ctx.fillStyle = '#33424a'; ctx.fillRect(r.x + 20, gy, r.w - 40, 4);
   const tower = (x, s) => { const g = ctx.createLinearGradient(x - 50*s, 0, x + 50*s, 0); g.addColorStop(0, '#c3ccd1'); g.addColorStop(1, '#7d8a91'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x - 50*s, gy); ctx.quadraticCurveTo(x - 20*s, gy - 80*s, x - 34*s, gy - 150*s); ctx.lineTo(x + 34*s, gy - 150*s); ctx.quadraticCurveTo(x + 20*s, gy - 80*s, x + 50*s, gy); ctx.fill(); for(const [dx, dy, q] of [[0, -166, 22], [14, -188, 17], [-4, -208, 13]]) dot(x + dx*s, gy + dy*s, q*s, 'rgba(234,242,245,.28)'); };
-  if(bImg('j63a') && bImg('j63d')){ const h = Math.min(r.h - 96, 250); bJ('j63a', cx - h*1.02, gy - h, h, h, {pad:0, ay:1}); bJ('j63d', cx + h*.2, gy - h*.92, h*.62, h*.92, {pad:0, ay:1}); } else {
+  if(bImg('j63a') && bImg('j63d')){ const h = Math.min(r.h - 96, 250, (r.w - 36)/1.84); bJ('j63a', cx - h*.92, gy - h, h, h, {pad:0, ay:1}); bJ('j63d', cx + h*.3, gy - h*.92, h*.62, h*.92, {pad:0, ay:1}); } else {
   tower(cx - 130, 1); tower(cx - 40, .8);
   rr(cx + 30, gy - 70, 150, 70, 3); ctx.fillStyle = '#8b979e'; ctx.fill(); ctx.beginPath(); ctx.arc(cx + 105, gy - 70, 46, Math.PI, 0); ctx.fillStyle = '#aab6bd'; ctx.fill(); dot(cx + 105, gy - 78, 15, C.yellow); trefoil(cx + 105, gy - 78, 11, '#1b1b1b');
   ctx.fillStyle = '#33424a'; for(let i = 0; i < 4; i++) ctx.fillRect(cx + 44 + i*34, gy - 40, 18, 22); }
@@ -3005,7 +3005,7 @@ function figSun216(r){ const cx = r.x + r.w/2, cy = r.y + r.h/2 - 14, R = Math.m
   fLab('The Sun, cut open', cx, cy + R*1.2 + 8, {size:15, color:C.muted}); }
 /* three nuclear changes, each with its energy still to decide */
 function figThree216(r){ const pw = (r.w - 40)/3, py = r.y + 36, ph = r.h - 70, br = Math.min(8, r.h*.03);
-  ['Fission', 'Fusion', 'Radioactive decay'].forEach((t, i) => { const x = r.x + 14 + i*(pw + 6), cx = x + pw/2, cy = py + ph*.48; rr(x, py, pw, ph, 12); ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.fill(); ctx.strokeStyle = 'rgba(159,195,208,.3)'; ctx.lineWidth = 1.5; ctx.stroke(); txt(t, cx, py + 20, {size:16, w:800, align:'center'});
+  ['Fission', 'Fusion', 'Radioactive decay'].forEach((t, i) => { const x = r.x + 14 + i*(pw + 6), cx = x + pw/2, cy = py + ph*.48; rr(x, py, pw, ph, 12); ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.fill(); ctx.strokeStyle = 'rgba(159,195,208,.3)'; ctx.lineWidth = 1.5; ctx.stroke(); txt(narrow() && i === 2 ? 'Decay' : t, cx, py + 20, {size:16, w:800, align:'center'});
     if(i === 0){ fNucFit(cx - pw*.2, cy, 235, 92, pw*.25); fArrow(cx + pw*.07, cy, cx + pw*.15, cy, '#eaf2f5', {lw:2.5, h:7}); fNucFit(cx + pw*.3, cy - pw*.2, 141, 56, pw*.16); fNucFit(cx + pw*.31, cy + pw*.22, 92, 36, pw*.13); }
     if(i === 1){ lightNuc(cx - pw*.32, cy, 2, 1, br); lightNuc(cx - pw*.1, cy, 3, 1, br); fArrow(cx + pw*.04, cy, cx + pw*.16, cy, '#eaf2f5', {lw:2.5, h:7}); lightNuc(cx + pw*.31, cy, 4, 2, br); }
     if(i === 2){ fNucFit(cx - pw*.18, cy, 14, 6, pw*.2); fArrow(cx + pw*.04, cy, cx + pw*.28, cy, C.beta, {lw:2.5, h:7, dash:[6, 4]}); dot(cx + pw*.34, cy, 5, C.beta); }
@@ -4899,7 +4899,7 @@ SIMS.push({
         return {kind:'board', q:`Which of these is the symbol for ${{alpha:'an alpha particle', beta:'a beta particle', gamma:'a gamma ray', neutron:'a neutron'}[t]}?`, a:mcq([o[ci], ...o.filter((_,i) => i !== ci)]),
           fig:() => { const r = boardBg('Particle symbols'); figEmit(r, t); }, why:{alpha:'Alpha: mass number 4, atomic number 2.', beta:'Beta: mass number 0, atomic number −1.', gamma:'Gamma: no mass and no charge, so 0 and 0.', neutron:'Neutron: mass number 1, no charge so 0.'}[t], hint:'Think about the mass and the charge of the particle.'}; },
       () => ({kind:'board', q:'An alpha particle leaves a nucleus. How many neutrons does the nucleus lose?', a:{type:'num', v:2, tol:0, label:'Neutrons lost'},
-        fig:() => { const r = boardBg('Thinking question'); decayScene(r.x + r.w*.38, r.y + r.h/2 - 10, r.h*.36, [226,88], 'alpha', 1, {short:true, ex:r.x + r.w*.78, right:r.x + r.w - 10, maxY:r.y + r.h - 14}); }, why:'An alpha particle is 2 protons and 2 neutrons, so the nucleus loses 2 neutrons.', hint:'What is an alpha particle made of?'}),
+        fig:() => { const r = boardBg('Thinking question'); decayScene(r.x + r.w*(narrow() ? .3 : .38), r.y + r.h/2 - 10, r.h*(narrow() ? .24 : .36), [226,88], 'alpha', 1, {short:true, ex:r.x + r.w*.78, right:r.x + r.w - 10, maxY:r.y + r.h - 14}); }, why:'An alpha particle is 2 protons and 2 neutrons, so the nucleus loses 2 neutrons.', hint:'What is an alpha particle made of?'}),
       () => ({kind:'board', q:'What happens inside the nucleus in beta decay?', a:mcq(['A neutron turns into a proton and an electron', 'A proton turns into a neutron and an electron', 'Two protons and two neutrons leave together', 'An electron from the outer shell is thrown out']),
         fig:() => { const r = boardBg('Thinking question'); decayScene(r.x + r.w*.38, r.y + r.h/2 - 10, r.h*.36, [14,6], 'beta', .5, {ex:r.x + r.w*.78, maxY:r.y + r.h - 14}); }, why:'A neutron turns into a proton (which stays) and an electron (which leaves as the beta particle). The beta particle comes from the nucleus, not from the electron shells.', hint:'The atomic number goes up by 1 in beta decay.'}),
       () => { /* v26 (item 368, review R10): only decays that really happen (the uranium-238 and thorium-232 series) */
@@ -4916,8 +4916,8 @@ SIMS.push({
         return {kind:'board', q:`${nname(A,Z)} decays by ${RAD[type].name.toLowerCase()} emission. Which element does it become?`, sub:'Use the atomic numbers on the board.', a:mcq(names),
           fig:() => { const r = boardBg('Which element?'); const zs = [Z-3, Z-2, Z-1, Z, Z+1, Z+2, Z+3].filter(z => ELEM[z] && z > 0), cw = Math.min(110, (r.w - 40)/zs.length), x0 = r.x + (r.w - cw*zs.length)/2, y = r.y + r.h*.32;
             zs.forEach((z,i) => { rr(x0 + i*cw + 3, y, cw - 6, cw, 8); ctx.fillStyle = z === Z ? '#33505c' : '#1d3a47'; ctx.fill(); if(z === Z){ ctx.strokeStyle = C.yellow; ctx.lineWidth = 2; ctx.stroke(); }
-              if(!narrow() || z === Z) txt(String(z), narrow() ? x0 + i*cw + cw/2 - 11 : x0 + i*cw + 12, narrow() ? y - 14 : y + 16, {size:13, w:700, color:C.muted}); txt(ELEM[z][0], x0 + i*cw + cw/2, y + cw/2 + 4, {size:30, w:800, align:'center'}); if(!narrow()) txt(ELEM[z][1], x0 + i*cw + cw/2, y + cw - 14, {size:11.5, w:650, color:C.muted, align:'center'}); });
-            txt(`${nname(A,Z)} has atomic number ${Z}`, r.x + r.w/2, y + cw + 40, {size:18, w:700, align:'center'}); }, why:`The atomic number goes from ${Z} to ${dZ}, which is ${ELEM[dZ][1].toLowerCase()}.`, hint: type === 'alpha' ? 'Alpha: atomic number −2.' : 'Beta: atomic number +1.'}; },
+              if(!narrow() || z === Z) txt(String(z), narrow() ? x0 + i*cw + cw/2 - 11 : x0 + i*cw + 12, narrow() ? y - 14 : y + 16, {size:13, w:700, color:C.muted}); txt(ELEM[z][0], x0 + i*cw + cw/2, y + cw/2 + 4, {size:30, w:800, align:'center'}); if(!narrow()) txt(ELEM[z][1], x0 + i*cw + cw/2, y + cw + (i % 2 ? 34 : 13), {size:15, w:650, color:z === Z ? C.text : C.muted, align:'center'}); });
+            txt(`${nname(A,Z)} has atomic number ${Z}`, r.x + r.w/2, y + cw + (narrow() ? 40 : 72), {size:18, w:700, align:'center'}); }, why:`The atomic number goes from ${Z} to ${dZ}, which is ${ELEM[dZ][1].toLowerCase()}.`, hint: type === 'alpha' ? 'Alpha: atomic number −2.' : 'Beta: atomic number +1.'}; },
       () => ({kind:'board', q:'Why does gamma emission not change the mass number or the atomic number?', a:mcq(['It is a wave with no mass and no charge', 'It comes from the electrons, not the nucleus', 'It carries away a neutron, which has no charge', 'The nucleus loses a proton and gains a neutron']),
         fig:Q('Gamma emission', [nTerm(99,43,'m'), '→', nTerm(99,43), '+', pTerm('gamma')], ['Top: 99 → 99. Bottom: 43 → 43.'] /* v30: the old caption gave the answer away */), why:'A gamma ray is an electromagnetic wave with no mass and no charge: 0 at the top and 0 at the bottom.', hint:'Look at the numbers on the gamma symbol.'}),
       () => { const g = pick([{s:0, to:[226,88]}, {s:0, to:[234,92]}, {s:1, to:[228,88]}, {s:2, to:[214,82]}, {s:3, to:[210,82]}]), from = LAB_START[g.s];
@@ -7267,7 +7267,7 @@ function figRepel(){ const r = boardBg('Two hydrogen nuclei'), cy = r.y + r.h/2 
   lightNuc(x - 170, cy, 2, 1, br); lightNuc(x + 170, cy, 3, 1, br);
   ctx.strokeStyle = C.sky; ctx.lineWidth = 3; for(const sx of [-1, 1]){ ctx.beginPath(); ctx.moveTo(x + sx*130, cy); ctx.lineTo(x + sx*60, cy); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x + sx*72, cy - 9); ctx.lineTo(x + sx*60, cy); ctx.lineTo(x + sx*72, cy + 9); ctx.stroke(); }
   txt('?', x, cy, {size:40, w:800, color:C.muted, align:'center'});
-  txt('Hydrogen-2', x - 170, cy + 58, {size:16, w:700, color:'#cfe0e6', align:'center'}); txt('Hydrogen-3', x + 170, cy + 58, {size:16, w:700, color:'#cfe0e6', align:'center'}); nucleonLegend(r.x + 16, r.y + r.h - 4); }
+  fLab('Hydrogen-2', x - 170, cy + 58, {size:16, w:700, color:'#cfe0e6', align:'center'}); fLab('Hydrogen-3', x + 170, cy + 58, {size:16, w:700, color:'#cfe0e6', align:'center'}); nucleonLegend(r.x + 16, r.y + r.h - 4); }
 function figPress(){ const r = boardBg('Conditions'), cy = r.y + r.h/2 - 10, x = r.x + r.w/2;
   // a thermometer and a pressure gauge, with no values
   const tx = x - 120; rr(tx - 14, cy - 90, 28, 150, 14); ctx.fillStyle = '#e8eef1'; ctx.fill(); ctx.beginPath(); ctx.arc(tx, cy + 70, 24, 0, 7); ctx.fillStyle = C.verm; ctx.fill(); rr(tx - 6, cy - 40, 12, 110, 6); ctx.fillStyle = C.verm; ctx.fill();
