@@ -127,16 +127,16 @@ twotier("S73-04", "P3.24", 2, "An elephant makes a deep rumble with a frequency 
         "Why?",
         [o("14 Hz is below the lowest frequency humans can hear.", True, sup="No"),
          o("A 14 Hz sound dies away before it can travel far through air.", why="Low-frequency sound travels a long way through air: elephants use rumbles like this to call to each other over kilometres. The problem is that 14 Hz is too low to hear.", sup="No"),
-         o("A 14 Hz sound can be heard as long as it is loud enough.", why="Loudness depends on amplitude. A louder 14 Hz sound is still below the range of human hearing.", sup="Yes"),
+         o("14 Hz is in the range of hearing if it is loud enough.", why="Loudness depends on amplitude, not frequency. However loud it is, 14 Hz is below 20 Hz, outside the range of human hearing.", sup="Yes"),
          o("A 14 Hz sound is a deep note, and deep notes are easy to hear.", why="Deep notes are easy to hear only down to 20 Hz. Below that, humans can't hear them at all.", sup="Yes")],
         "Humans hear from 20 Hz to 20 000 Hz. A 14 Hz vibration is below the lowest limit, so it can't be heard however loud it is.",
         ["range of hearing", "frequency"])
 
 mcq("S73-05", "P3.24", 2, "A bat makes calls with a frequency of about 45 000 Hz. A person with healthy hearing stands close to the bat but hears nothing. Why?",
     [o("Its frequency is too high for humans to hear.", True),
-     o("Its frequency is too low for humans to hear.", why="45 000 Hz is above 20 000 Hz, the highest frequency humans can hear, not below the lowest (20 Hz)."),
+     o("Its wavelength is too long for humans to hear.", why="A 45 000 Hz sound has a very short wavelength, not a long one. The problem is that 45 000 Hz is above the 20 000 Hz limit."),
      o("Its amplitude is too low for humans to hear.", why="Close to the bat, the call is loud enough. The problem is its frequency: 45 000 Hz is above the 20 000 Hz limit."),
-     o("Its speed is too high for humans to hear.", why="All sounds travel at the same speed through the same air, high notes and low notes alike. 45 000 Hz is above the 20 000 Hz limit.")],
+     o("Its speed is too fast for humans to hear.", why="All sounds travel at the same speed through the same air, high notes and low notes alike. 45 000 Hz is above the 20 000 Hz limit.")],
     "Humans hear from 20 Hz to 20 000 Hz. 45 000 Hz is above the upper limit, so the call can't be heard however close the person is.",
     ["range of hearing", "frequency"], not_with=["S73-01", "S73-02"])
 
@@ -256,7 +256,7 @@ for d, ti in [(51, 0.30), (66, 0.40), (85, 0.50), (70, 0.40), (48, 0.30), (99, 0
 for d, n, tt in [(51, 20, 6.0), (66, 20, 8.0), (85, 10, 5.0), (70, 20, 8.0), (48, 20, 6.0), (99, 10, 6.0)]:
     v.append({"band": 1, "D": d, "TI": r6(tt / n), "TT": tt, "N": n, "answer": r6(2 * d * n / tt),
               "q": "A student stands %d m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times %d intervals between claps: %s s. Calculate the speed of sound." % (d, n, "%.1f" % tt)})
-for d, a, b, c in [(52, 6.3, 5.8, 6.2), (61, 7.4, 6.9, 7.3), (75, 9.0, 8.5, 8.9), (81, 9.7, 9.2, 9.6), (50, 6.1, 5.6, 6.0)]:   # the mean is none of the readings
+for d, a, b, c in [(52, 6.2, 6.0, 6.1), (61, 7.3, 7.1, 7.2), (75, 8.9, 8.7, 8.8), (81, 9.6, 9.4, 9.5), (50, 6.0, 5.8, 5.9)]:   # close repeats, no anomaly to leave out
     tt = r6((a + b + c) / 3)
     v.append({"band": 2, "D": d, "TI": r6(tt / 20), "TT": tt, "N": 20, "answer": r6(2 * d * 20 / tt),
               "q": "A student stands %d m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: %s s, %s s and %s s. Calculate the speed of sound." % (d, "%.1f" % a, "%.1f" % b, "%.1f" % c)})
@@ -287,13 +287,17 @@ typed("S73-14", "P3.25", 1, "Two students stand about 200 m apart on a playing f
       ["trundle wheel", "a trundle wheel", "trundle wheels", "tape measure", "a tape measure", "measuring tape", "a long tape measure", "long tape measure",
        "100 m tape measure", "a 100 m tape measure", "30 m tape measure", "a 30 m tape measure", "surveyor's tape", "surveyors tape", "measuring wheel", "a measuring wheel",
        "laser rangefinder", "a laser rangefinder", "laser range finder", "laser distance meter", "laser measure", "a laser distance measurer", "click wheel",
+       "rangefinder", "a rangefinder", "range finder", "a range finder",
        "trundle wheel or tape measure", "metre tape", "long measuring tape", "trundle wheel not a ruler", "a trundle wheel, not a ruler", "tape measure not a ruler",
        "long tape measure not a ruler", "a long tape measure, not a ruler", "trundle wheel not a metre ruler", "long tape", "a long tape", "100 m tape", "a 100 m tape", "100m tape", "50 m tape", "a 50 m tape", "50m tape", "30 m tape", "a 30 m tape"],
-      ["ruler", "metre rule", "metre ruler", "a ruler", "30 cm ruler", "stopwatch", "timer", "stop clock", "oscilloscope", "microphone", "speedometer", "metre stick", "tape", "sticky tape"],
+      ["ruler", "metre rule", "metre ruler", "a ruler", "30 cm ruler", "stopwatch", "timer", "stop clock", "oscilloscope", "microphone", "speedometer", "metre stick", "tape", "sticky tape",
+       "laser", "a laser"],
       ["Trundle wheel", "a trundle wheel", "trundel wheel", "trundle weel", "a long tape measure", "tape measure", "measuring tape", "a 100 m tape measure",
        "measuring wheel", "laser rangefinder", "a laser distance meter", "surveyors tape", "a trundle wheel (click wheel)", "use a trundle wheel",
-       "trundle wheel or a long tape measure", "100 m tape", "a 50 m tape", "long tape", "a 30 m tape", "100m tape", "a long tape measure, not a ruler"],
-      ["ruler", "metre ruler", "a 30 cm ruler", "stopwatch", "timer", "oscilloscope", "microphone", "metre stick", "a ruler, many times", "light gate", "sticky tape"],
+       "trundle wheel or a long tape measure", "100 m tape", "a 50 m tape", "long tape", "a 30 m tape", "100m tape", "a long tape measure, not a ruler",
+       "rangefinder", "a range finder", "laser range finder", "a laser distance meter"],
+      ["ruler", "metre ruler", "a 30 cm ruler", "stopwatch", "timer", "oscilloscope", "microphone", "metre stick", "a ruler, many times", "light gate", "sticky tape",
+       "laser", "a laser"],
       "A trundle wheel or a long tape measure can measure hundreds of metres in one go. A ruler or metre rule would need to be moved hundreds of times, adding an error each time.",
       ["trundle wheel", "tape measure", "speed of sound"],
       rw={"ruler": "A ruler is far too short for 200 m: moving it hundreds of times adds errors. Use a trundle wheel or long tape measure.",
@@ -309,16 +313,19 @@ typed("S73-14", "P3.25", 1, "Two students stand about 200 m apart on a playing f
           "microphone": "A microphone picks up sound; it doesn't measure distance. Use a trundle wheel or long tape measure.",
           "speedometer": "A speedometer measures speed, not distance. Use a trundle wheel or long tape measure.",
           "tape": "Say which: a tape measure (or a trundle wheel).",
-          "sticky tape": "Sticky tape doesn't measure anything. Use a long tape measure or a trundle wheel."},
-      accept_if=[["trundle"], ["tape", "measure"], ["measuring", "tape"], ["measuring", "wheel"], ["laser"], ["surveyor"], ["surveyors"], ["m", "tape"], ["long", "tape"]],
+          "sticky tape": "Sticky tape doesn't measure anything. Use a long tape measure or a trundle wheel.",
+          "laser": "Which instrument? Say a laser rangefinder, or use a trundle wheel or long tape measure.",
+          "a laser": "Which instrument? Say a laser rangefinder, or use a trundle wheel or long tape measure."},
+      accept_if=[["trundle"], ["tape", "measure"], ["measuring", "tape"], ["measuring", "wheel"], ["laser", "measure"], ["laser", "meter"], ["laser", "rangefinder"],
+                 ["laser", "distance"], ["laser", "measuring"], ["rangefinder"], ["range", "finder"], ["surveyor"], ["surveyors"], ["m", "tape"], ["long", "tape"]],
       reject_words=["ruler", "rule", "stick", "stopwatch", "timer", "clock", "not", "sticky"])
 
-mcq("S73-15", "P3.25", 2, "Students measure the speed of sound across a playing field on several different days, using the same method each time. Which of these could make their results differ from one day to another?",
+mcq("S73-15", "P3.25", 2, "Students measure the speed of sound across a playing field on several different days. Which of these could change the speed of sound they find from one day to another?",
     [o("The temperature of the air", True),
      o("The loudness of the bang", why="A louder bang has a bigger amplitude, but it travels at the same speed. All sounds travel at the same speed through the same air."),
      o("The pitch of the bang", why="Sounds of every frequency travel at the same speed through the same air, so a higher or lower bang arrives at the same time."),
-     o("The length of the grass", why="Long grass may soak up a little sound, making it quieter, but the sound travels through the air above it. Its speed depends on the air, mainly its temperature.")],
-    "The speed of sound depends on the air it travels through: its temperature, and also the wind. It does not depend on how loud the sound is or its frequency. Keep conditions the same, or take all readings at the same time.",
+     o("The distance between them", why="A bigger distance gives a longer time, but distance ÷ time comes out the same: the speed doesn't depend on how far apart they stand.")],
+    "The speed of sound depends on the air it travels through: its temperature, and also the wind. It does not depend on how loud the sound is, its frequency or the distance it travels. Keep conditions the same, or take all readings at the same time.",
     ["speed of sound", "control variable", "temperature"])
 
 twotier("S73-16", "P3.25", 3, "Two students time a bang across 680 m with a stopwatch. Their readings are 2.01 s, 1.99 s, 1.62 s and 2.00 s.",
@@ -359,16 +366,18 @@ mcq("S73-18", "P3.25", 2, "In a speed of sound experiment, the student with the 
 cols("S73-19", "P3.25", 1, "Two students measure the speed of sound across a playing field. Which instrument should they use for each measurement? Choose one answer in each column.",
      [("Distance between the students", [o("Trundle wheel", True), o("Stopwatch", why="A stopwatch measures time. Measure the distance with a trundle wheel."),
                                          o("Metre ruler", why="A metre ruler is far too short for a field: moving it hundreds of times adds errors. Use a trundle wheel."),
-                                         o("Oscilloscope", why="An oscilloscope displays a signal against time; it can't measure the distance across a field. Use a trundle wheel.")]),
+                                         o("Oscilloscope", why="An oscilloscope displays a signal against time; it can't measure the distance across a field. Use a trundle wheel."),
+                                         o("Light gate", why="A light gate times an object passing through its beam; it can't measure the distance across a field. Use a trundle wheel.")]),
       ("Time for the sound to travel", [o("Stopwatch", True), o("Trundle wheel", why="A trundle wheel measures distance. Time the sound with a stopwatch."),
                                         o("Metre ruler", why="A ruler measures distance. Time the sound with a stopwatch."),
-                                        o("Oscilloscope", why="An oscilloscope needs a microphone wired to it, and the students are hundreds of metres apart. Time the sound with a stopwatch, started on seeing the bang made.")])],
+                                        o("Oscilloscope", why="An oscilloscope needs a microphone wired to it, and the students are hundreds of metres apart. Time the sound with a stopwatch, started on seeing the bang made."),
+                                        o("Light gate", why="A light gate times an object breaking its beam. Sound can't break a light beam, and the students are hundreds of metres apart. Use a stopwatch.")])],
      "Distance with a trundle wheel (or long tape measure); time with a stopwatch, started on seeing the bang made and stopped on hearing it. Then speed = distance ÷ time.",
      ["trundle wheel", "stopwatch", "speed of sound"], not_with=["S73-14"])
 
 mcq("S73-20", "P3.25", 2, "A student improves her speed of sound experiment. She puts two microphones a measured distance apart, in line with a loudspeaker. A timer starts when a click reaches the first microphone and stops when it reaches the second. Why is this better than timing by hand with a stopwatch?",
     [o("The timer starts and stops with no human reaction time.", True),
-     o("A click is sharper than a bang, so it is easier to hear.", why="A click is easy to pick out, but nobody has to hear it here: the microphones start and stop the timer, so there is no reaction time."),
+     o("The timer reads to 0.001 s, so reaction time no longer matters.", why="A finer reading doesn't remove reaction time on its own. Here the microphones start and stop the timer, so no person has to react."),
      o("The microphones can be much further apart than two people.", why="The microphones are usually only a few metres apart. Because the timer has no reaction time, even a short distance can be timed."),
      o("The timer shows the speed of sound without any calculation.", why="The timer measures only the time. The speed still has to be worked out: distance ÷ time.")],
     "Timing by hand adds reaction time at the start and the stop. An electronic timer started and stopped by microphones removes this, so even short distances can be timed accurately.",
@@ -397,11 +406,15 @@ typed("S73-23", "P3.25", 1, "A student times a bang over the same distance five 
        "the mean of the five times", "average of the times", "mean value", "the mean leaving out any anomalous results", "mean without anomalies",
        "mean excluding anomalies", "an average time", "mean average", "the mean average", "the mean, not the median", "mean not median",
        "the mean, not the total", "mean not the total"],
-      ["total", "sum", "range", "median", "mode", "total time", "difference", "speed", "the sum of the times"],
+      ["total", "sum", "range", "median", "mode", "total time", "difference", "speed", "the sum of the times", "mean speed", "average speed", "the average speed",
+       "the mean speed", "the mean speed of the five", "average speed of the five", "mean of the speeds", "average of the speeds",
+       "the mean of the five speeds", "mean speed of the five runs"],
       ["Mean", "the mean", "average", "the mean time", "an average of the times", "mean of the five times", "avarage", "the average time",
        "mean, leaving out any anomalous results", "the mean, ignoring anomalies", "mean average", "add them up and divide by 5",
-       "add the times together and divide by five", "the total divided by 5", "the mean, not the median", "sum of the times divided by 5"],
-      ["total", "the total time", "sum", "range", "median", "mode", "the largest time", "the smallest time", "speed", "difference"],
+       "add the times together and divide by five", "the total divided by 5", "the mean, not the median", "sum of the times divided by 5",
+       "mean time, then speed", "the mean of the times to work out the speed"],
+      ["total", "the total time", "sum", "range", "median", "mode", "the largest time", "the smallest time", "speed", "difference", "the average speed", "mean speed",
+       "the mean speed of the five", "the mean of the speeds"],
       "Repeat the timing and find the mean (leaving out any anomalous reading). The mean reduces the effect of random errors such as reaction time.",
       ["mean", "repeat readings", "anomalous result"],
       rw={"total": "The total of five times is five journeys. Divide by 5 to get the mean.",
@@ -412,19 +425,25 @@ typed("S73-23", "P3.25", 1, "A student times a bang over the same distance five 
           "total time": "The total of five times is five journeys. Divide by 5 to get the mean.",
           "difference": "The speed needs one time for the journey: the mean of the readings.",
           "speed": "Speed comes after. First find the mean time.",
-          "the sum of the times": "The sum of five times is five journeys. Divide by 5 to get the mean."},
+          "the sum of the times": "The sum of five times is five journeys. Divide by 5 to get the mean.",
+          "mean speed": "Work out the mean of the five times first, then speed = distance ÷ mean time.",
+          "the mean speed": "Work out the mean of the five times first, then speed = distance ÷ mean time.",
+          "average speed": "Work out the mean of the five times first, then speed = distance ÷ mean time.",
+          "the average speed": "Work out the mean of the five times first, then speed = distance ÷ mean time.",
+          "the mean speed of the five": "Work out the mean of the five times first, then speed = distance ÷ mean time.", "average speed of the five": "Work out the mean of the five times first, then speed = distance ÷ mean time.", "mean of the speeds": "Work out the mean of the five times first, then speed = distance ÷ mean time.",
+          "average of the speeds": "Work out the mean of the five times first, then speed = distance ÷ mean time.", "the mean of the five speeds": "Work out the mean of the five times first, then speed = distance ÷ mean time.", "mean speed of the five runs": "Work out the mean of the five times first, then speed = distance ÷ mean time."},
       accept_if=[["mean"], ["average"], ["add", "divide"], ["total", "divide"], ["sum", "divide"], ["total", "divided"], ["sum", "divided"]],
       reject_words=["not", "median", "mode", "range"],
       not_with=["S73-13", "S73-17"])
 
 # ---------------- S73 Spot the error practice set ----------------
-spot("S73-61", "P3.25", 2, "Two students stand 400 m apart. A bang takes 1.25 s to travel between them. One works out the speed of sound.",
-     ["Distance = 400 m", "Time = 1.25 s", "Speed = distance ÷ time", "= 1.25 ÷ 400", "= 0.003 m/s"], 3,
-     [o("= 400 ÷ 1.25", True),
-      o("= 400 × 1.25", why="Speed = distance ÷ time, not distance × time."),
-      o("= 2 × 400 ÷ 1.25", why="The bang travels once from one student to the other, so the distance isn't doubled. Only an echo goes there and back."),
-      o("= 2 × 400 × 1.25", why="The distance isn't doubled (only an echo goes there and back), and speed = distance ÷ time, not distance × time.")],
-     "Speed = distance ÷ time = 400 ÷ 1.25 = 320 m/s. 0.003 m/s should look wrong: sound in air travels at about 330–340 m/s.",
+spot("S73-61", "P3.25", 2, "Two students stand 400 m apart. A bang takes 1.20 s to travel between them. One works out the speed of sound.",
+     ["Distance = 400 m", "Time = 1.20 s", "Speed = distance ÷ time", "= 1.20 ÷ 400", "= 0.003 m/s"], 3,
+     [o("= 400 ÷ 1.20", True),
+      o("= 400 × 1.20", why="Speed = distance ÷ time, not distance × time."),
+      o("= 2 × 400 ÷ 1.20", why="The bang travels once from one student to the other, so the distance isn't doubled. Only an echo goes there and back."),
+      o("= 2 × 400 × 1.20", why="The distance isn't doubled (only an echo goes there and back), and speed = distance ÷ time, not distance × time.")],
+     "Speed = distance ÷ time = 400 ÷ 1.20 = 333 m/s. 0.003 m/s should look wrong: sound in air travels at about 330–340 m/s.",
      ["speed of sound"], carried=[4], practice=True)
 spot("S73-62", "P3.25", 2, "A student plans how to measure the speed of sound using echoes.",
      ["Measure the distance to a tall wall with a trundle wheel.", "Stand 10 m from the wall so the echo is loud.",
@@ -443,12 +462,12 @@ spot("S73-63", "P3.24", 1, "A teenager with healthy hearing listens to a loudspe
       o("She starts to hear the note at about 200 000 Hz.", why="The frequency started at 30 000 Hz, so it never reaches 200 000 Hz. The top of the range is about 20 000 Hz."),
       o("She starts to hear the note at about 20 Hz.", why="20 Hz is the bottom of the range. Coming down from 30 000 Hz, she first hears the note at the top: about 20 000 Hz.")],
      "The range of human hearing is 20 Hz to 20 000 Hz. Turning the frequency down from 30 000 Hz, a teenager with healthy hearing first hears the note at about 20 000 Hz.",
-     ["range of hearing", "frequency"], practice=True)
+     ["range of hearing", "frequency"], practice=True, not_with=["S73-09"])
 spot("S73-64", "P3.25", 3, "A student explains an anomalous reading from his speed of sound experiment.",
      ["The stopwatch was started late on one run.", "So the time recorded is longer than the true time.",
       "So the speed worked out from it is too low.", "This reading should be left out of the mean."], 1,
      [o("So the time recorded is shorter than the true time.", True),
-      o("So the time recorded is not affected.", why="Only the start was late; the stop was on time. So the stopwatch missed the first part of the journey, and the time recorded is too short."),
+      o("So the time recorded is shorter, as the sound travelled faster.", why="Shorter is right, but the sound's speed doesn't change: the stopwatch missed the start of the journey."),
       o("So the time recorded is longer by one reaction time.", why="A late start means the stopwatch runs for less time, not more: it misses the first part of the journey, so the time is too short."),
       o("So the sound travelled more slowly on that run.", why="The sound's speed doesn't change from run to run. The error is in the timing: starting late cuts time off the reading.")],
      "Starting the stopwatch late misses part of the journey, so the time is too short and speed = distance ÷ time comes out too high. Leave the anomaly out of the mean.",
@@ -671,16 +690,16 @@ cols("S74-21", "P3.28", 2, "A singer sings a higher note than before, just as lo
      "Higher pitch means higher frequency and a shorter time period. With the same time base, each wave spans fewer squares, so more waves fit across the screen. The height (amplitude) depends on loudness.",
      ["pitch", "frequency", "time period"], not_with=["S74-20"])
 
-twotier("S74-22", "P3.28", 2, "Two notes are displayed on an oscilloscope with the same time base. On trace A, one complete wave spans 4 squares. On trace B, one complete wave spans 2 squares. The waves on both traces are the same height.",
+twotier("S74-22", "P3.28", 2, "Two notes are displayed on an oscilloscope with the same time base. On trace P, one complete wave spans 4 squares. On trace Q, one complete wave spans 2 squares. The waves on both traces are the same height.",
         "Which note has the higher pitch?",
-        [o("B", True), o("A", why="A's waves take more squares, so each lasts longer: A has the longer period and the lower frequency."),
-         o("They have the same pitch", why="The waves are the same height, so the notes are equally loud. But B's waves take fewer squares, so B has the higher frequency.")],
+        [o("Note Q", True), o("Note P", why="P's waves take more squares, so each lasts longer: P has the longer period and the lower frequency."),
+         o("They have the same pitch", why="The waves are the same height, so the notes are equally loud. But Q's waves take fewer squares, so Q has the higher frequency.")],
         "Why?",
-        [o("B's waves last less time, so B has the higher frequency.", True, sup="B"),
-         o("A's waves are wider, so A has the higher frequency.", why="Wider waves on the screen last longer: a longer period, so a lower frequency.", sup="A"),
-         o("Both traces use the same time base, so the pitch is the same.", why="The time base is a setting on the oscilloscope, not a property of the notes. With the same setting, B's waves span fewer squares, so B has the higher frequency.", sup="They have the same pitch"),
+        [o("Q's waves last less time, so Q has the higher frequency.", True, sup="Note Q"),
+         o("P's waves are wider, so P has the higher frequency.", why="Wider waves on the screen last longer: a longer period, so a lower frequency.", sup="Note P"),
+         o("Both traces use the same time base, so the pitch is the same.", why="The time base is a setting on the oscilloscope, not a property of the notes. With the same setting, Q's waves span fewer squares, so Q has the higher frequency.", sup="They have the same pitch"),
          o("The traces are the same height, so the pitch is the same.", why="Height shows amplitude, which sets loudness. Pitch depends on frequency, read across the screen.", sup="They have the same pitch")],
-        "With the same time base, B's period is half of A's, so B's frequency is twice A's: B has the higher pitch. The equal heights mean the two notes are equally loud.",
+        "With the same time base, Q's period is half of P's, so Q's frequency is twice P's: Q has the higher pitch. The equal heights mean the two notes are equally loud.",
         ["pitch", "frequency", "time period"], not_with=["S74-20", "S74-21"])
 
 # two traces on one screen: B (dashed) compared with A (solid)
@@ -740,11 +759,11 @@ spot("S74-25", "P3.28", 2, "A student explains why a short guitar string gives a
      ["pitch", "frequency", "amplitude"], not_with=["S74-20", "S74-24"])
 
 # ---------------- P3.29 loudness and amplitude ----------------
-mcq("S74-26", "P3.29", 1, "A drum is hit harder, so it makes a louder sound of the same pitch. How does its trace on an oscilloscope change, with the same settings?",
-    [o("The waves get taller, and the same number fit across the screen.", True),
-     o("The waves get taller, and more waves fit across the screen.", why="Taller waves are right. But the pitch is the same, so the frequency is the same and so is the number of waves."),
-     o("The waves stay the same height, and more waves fit across the screen.", why="More waves would mean a higher frequency and a higher pitch. A louder sound has a bigger amplitude: taller waves."),
-     o("The waves stay the same height, and fewer waves fit across the screen.", why="Fewer waves would mean a lower pitch. A louder sound has a bigger amplitude: taller waves.")],
+cols("S74-26", "P3.29", 1, "A drum is hit harder, so it makes a louder sound of the same pitch. How does its trace on an oscilloscope change, with the same settings? Choose one answer in each column.",
+     [("Height of the waves", [o("Taller than before", True), o("Same as before", why="A louder sound has a bigger amplitude, so the waves are taller."),
+                               o("Shorter than before", why="Hitting harder makes a louder sound, with a bigger amplitude: taller waves, not shorter.")]),
+      ("Number of waves across the screen", [o("Same as before", True), o("More than before", why="More waves would mean a higher frequency and a higher pitch. The pitch is the same, so the number of waves is the same."),
+                                             o("Fewer than before", why="Fewer waves would mean a lower frequency and a lower pitch. The pitch is the same, so the number of waves is the same.")])],
     "A louder sound has a bigger amplitude, so the waves on the trace are taller. The same pitch means the same frequency, so the waves are the same width.",
     ["loudness", "amplitude", "oscilloscope"])
 
@@ -794,7 +813,7 @@ spot("S74-30", "P3.29", 2, "A student compares the traces of a quiet and a loud 
      ["Both sounds come from the same tuning fork, so they have the same pitch.", "So the loud sound has a higher frequency.",
       "So both traces have the same number of waves across the screen.", "The loud sound's trace has taller waves."], 1,
      [o("So both sounds have the same frequency.", True),
-      o("So both sounds are equally loud.", why="The same fork gives the same frequency, but one sound is louder: it has a bigger amplitude, which is why its trace has taller waves."),
+      o("So both traces have the same height.", why="The same fork gives the same frequency, but one sound is louder: it has a bigger amplitude, which is why its trace has taller waves."),
       o("So the loud sound has a lower frequency.", why="The pitch is the same, so the frequency is the same. Loudness depends on amplitude, not frequency."),
       o("So the loud sound has a shorter time period.", why="A shorter time period would mean a higher frequency and a higher pitch. The pitch is the same, so the frequency and time period are the same.")],
      "The same tuning fork vibrates at the same frequency however hard it is struck, so the pitch and the number of waves across the screen are the same. A louder sound has a bigger amplitude: taller waves.",
@@ -821,7 +840,7 @@ spot("S74-62", "P3.26", 3, "A student explains how to see fewer waves on an osci
 spot("S74-63", "P3.29", 1, "A student describes what happens when a singer sings the same note more loudly.",
      ["The singer's vocal cords vibrate at the same frequency.", "So the pitch stays the same.", "The vocal cords vibrate with a smaller amplitude.", "So the trace on an oscilloscope has taller waves."], 2,
      [o("The vocal cords vibrate with a bigger amplitude.", True),
-      o("The vocal cords vibrate just as far as before.", why="Same frequency means the same pitch, but a louder sound needs a bigger amplitude: the vocal cords vibrate further. That is why the trace has taller waves."),
+      o("The vocal cords vibrate with a bigger amplitude and a lower frequency.", why="A bigger amplitude is right, but line 1 says the frequency stays the same: the same note has the same frequency and pitch."),
       o("The vocal cords vibrate with a higher frequency.", why="The first line says the frequency stays the same, and the pitch does too. A louder sound needs a bigger amplitude."),
       o("The vocal cords vibrate with a higher frequency and amplitude.", why="A bigger amplitude is right, but the first line says the frequency stays the same: the same note has the same frequency and pitch.")],
      "Loudness depends on amplitude: a louder note means a bigger amplitude, so taller waves on the trace. The same note means the same frequency and pitch.",

@@ -468,7 +468,9 @@
     "S60-01",
     "S60-22",
     "S60-19",
-    "S60-24"
+    "S60-24",
+    "S60-10",
+    "S60-11"
    ],
    "accept_if": [
     [
@@ -555,7 +557,10 @@
     "systems": "The Milky Way is a galaxy: the universe is a collection of billions of galaxies."
    },
    "not_with": [
-    "S60-19"
+    "S60-19",
+    "S60-10",
+    "S60-26",
+    "S60-29"
    ],
    "accept_if": [
     [
@@ -1046,17 +1051,17 @@
     "q": "How does the Milky Way compare with the universe?",
     "options": [
      {
-      "t": "It is a small part of the universe",
+      "t": "A small part of it",
       "ok": true,
       "why": ""
      },
      {
-      "t": "It is the whole of the universe",
+      "t": "The same size as it",
       "ok": false,
       "why": "The universe contains billions of galaxies. The Milky Way is only one of them."
      },
      {
-      "t": "It contains the whole universe",
+      "t": "Much bigger than it",
       "ok": false,
       "why": "It is the other way round: the Milky Way is one of billions of galaxies in the universe."
      }
@@ -1066,28 +1071,28 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The universe contains billions of galaxies, and the Milky Way is one of them.",
+      "t": "The Milky Way is just one of the billions of galaxies in the universe.",
       "ok": true,
       "why": "",
-      "sup": "It is a small part of the universe"
+      "sup": "A small part of it"
      },
      {
       "t": "The Milky Way contains every galaxy, so the universe is just a part of it.",
       "ok": false,
       "why": "The Milky Way is a galaxy: it contains billions of stars, not galaxies. The universe contains billions of galaxies.",
-      "sup": "It contains the whole universe"
+      "sup": "Much bigger than it"
      },
      {
       "t": "Every star that exists is in the Milky Way, so there is nothing beyond it.",
       "ok": false,
       "why": "Other galaxies, such as Andromeda, also contain billions of stars. The Milky Way is only one galaxy.",
-      "sup": "It is the whole of the universe"
+      "sup": "The same size as it"
      },
      {
       "t": "Everything we can see in the night sky is part of the Milky Way.",
       "ok": false,
       "why": "On a dark night the Andromeda galaxy can be seen as a faint smudge, and telescopes show billions more galaxies outside the Milky Way.",
-      "sup": "It is the whole of the universe"
+      "sup": "The same size as it"
      }
     ]
    },
@@ -1409,7 +1414,7 @@
    "type": "typed",
    "level": 2,
    "stem": "Name one galaxy other than the Milky Way.",
-   "answer_hint": "One or two words",
+   "answer_hint": "One to three words",
    "accept": [
     "Andromeda",
     "Andromeda galaxy",
@@ -1453,7 +1458,17 @@
     "Cigar",
     "Sculptor",
     "Tadpole",
-    "Bode's"
+    "Bode's",
+    "Leo I",
+    "Leo II",
+    "Leo I dwarf galaxy",
+    "Fornax Dwarf",
+    "Draco Dwarf",
+    "Sculptor Dwarf",
+    "Carina Dwarf",
+    "NGC 1300",
+    "NGC 4565",
+    "NGC 224"
    ],
    "reject": [
     "milky way",
@@ -1477,7 +1492,11 @@
     "sagittarius",
     "canis major",
     "messier 42",
-    "m42"
+    "m42",
+    "leo",
+    "dwarf galaxy",
+    "fornax",
+    "draco"
    ],
    "tests": {
     "right": [
@@ -1497,7 +1516,11 @@
      "Messier 81",
      "Canis Major Dwarf",
      "Sagittarius Dwarf",
-     "Sagittarius Dwarf galaxy"
+     "Sagittarius Dwarf galaxy",
+     "Large Magellanic Cloud galaxy",
+     "Leo I",
+     "the Fornax Dwarf galaxy",
+     "NGC 1300"
     ],
     "wrong": [
      "Milky Way",
@@ -1510,7 +1533,9 @@
      "galaxy",
      "Messier 42",
      "Sagittarius",
-     "Canis Major"
+     "Canis Major",
+     "Leo",
+     "dwarf galaxy"
     ]
    },
    "feedback": "The universe contains billions of galaxies. Andromeda is the nearest large galaxy to the Milky Way. Triangulum and the Magellanic Clouds are other nearby galaxies.",
@@ -1540,13 +1565,20 @@
     "messier 42": "Messier 42 is the Orion Nebula, a cloud of gas and dust in the Milky Way. Name a galaxy, such as Andromeda (Messier 31).",
     "sagittarius": "Sagittarius is a pattern of stars in our own sky. The galaxy is the Sagittarius Dwarf galaxy: give its full name, or name another galaxy, such as Andromeda.",
     "m42": "M42 is the Orion Nebula, a cloud of gas and dust in the Milky Way. Name a galaxy, such as Andromeda (M31).",
-    "canis major": "Canis Major is a pattern of stars in our own sky. The galaxy is the Canis Major Dwarf galaxy: give its full name, or name another galaxy, such as Andromeda."
+    "canis major": "Canis Major is a pattern of stars in our own sky. The galaxy is the Canis Major Dwarf galaxy: give its full name, or name another galaxy, such as Andromeda.",
+    "leo": "Leo is a pattern of stars in our own sky. The galaxy is Leo I: give its full name, or name another galaxy, such as Andromeda.",
+    "fornax": "Fornax is a pattern of stars in our own sky. The galaxy is the Fornax Dwarf galaxy: give its full name, or name another galaxy, such as Andromeda.",
+    "draco": "Draco is a pattern of stars in our own sky. The galaxy is the Draco Dwarf galaxy: give its full name, or name another galaxy, such as Andromeda.",
+    "dwarf galaxy": "That is a type of galaxy. Give the name of one, such as Andromeda."
    },
    "not_with": [
     "S60-09",
     "S60-16",
     "S60-23",
-    "S60-30"
+    "S60-30",
+    "S60-10",
+    "S60-11",
+    "S60-18"
    ],
    "accept_if": [
     [
@@ -1586,6 +1618,25 @@
     [
      "sagittarius",
      "dwarf"
+    ],
+    [
+     "fornax",
+     "dwarf"
+    ],
+    [
+     "draco",
+     "dwarf"
+    ],
+    [
+     "sculptor",
+     "dwarf"
+    ],
+    [
+     "carina",
+     "dwarf"
+    ],
+    [
+     "ngc"
     ]
    ],
    "reject_words": [
@@ -1622,9 +1673,9 @@
       "why": ""
      },
      {
-      "t": "Our solar system is a galaxy of its own.",
+      "t": "Our solar system is in the Whirlpool galaxy.",
       "ok": false,
-      "why": "A galaxy has billions of stars. Our solar system has one star, and it is inside the Milky Way galaxy."
+      "why": "The Whirlpool is another galaxy, far beyond the Milky Way. Our solar system is in the Milky Way."
      },
      {
       "t": "Our solar system is in the Triangulum galaxy.",
@@ -2044,7 +2095,7 @@
    "stem": "A telescope photographs a tiny patch of sky, much smaller than the full Moon looks. The photo shows thousands of galaxies. Which conclusion fits best?",
    "options": [
     {
-     "t": "Billions of galaxies lie across the sky.",
+     "t": "Billions of galaxies are spread across the whole sky.",
      "ok": true,
      "why": ""
     },
@@ -2054,20 +2105,23 @@
      "why": "The Milky Way is one galaxy, a collection of stars. The galaxies in the photo are separate from it, far beyond its stars."
     },
     {
-     "t": "Most galaxies lie in that one patch of sky.",
+     "t": "Billions of galaxies lie in that one patch of sky.",
      "ok": false,
-     "why": "Photos of other patches show thousands of galaxies too. Galaxies are found in every direction."
+     "why": "The photo shows thousands of galaxies in that patch, not billions. Photos of other patches show thousands more, so billions lie across the whole sky."
     },
     {
-     "t": "Thousands of stars lie in that one patch of sky.",
+     "t": "Thousands of galaxies make up the whole universe.",
      "ok": false,
-     "why": "Each speck in the photo is a galaxy of billions of stars, not a single star. It looks small only because it is so far away."
+     "why": "That one tiny patch alone holds thousands. Every other patch holds thousands more, so the universe holds billions of galaxies."
     }
    ],
    "feedback": "If one tiny patch of sky holds thousands of galaxies, the whole sky holds billions. The universe is a large collection of billions of galaxies.",
    "key_terms": [
     "universe",
     "galaxy"
+   ],
+   "not_with": [
+    "S60-29"
    ],
    "use": [
     "check",
@@ -2109,6 +2163,11 @@
     "universe",
     "galaxy",
     "star"
+   ],
+   "not_with": [
+    "S60-10",
+    "S60-12",
+    "S60-05"
    ],
    "use": [
     "check",
@@ -2287,12 +2346,12 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So the universe contains far more stars than the Milky Way.",
+      "t": "So the universe contains billions of times as many stars as the Milky Way.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So the universe contains about as many stars as the Milky Way.",
+      "t": "So the universe contains about the same number of stars as the Milky Way.",
       "ok": false,
       "why": "The universe has billions of galaxies like the Milky Way, so it has billions of times as many stars."
      },
@@ -2302,9 +2361,9 @@
       "why": "The universe has billions of galaxies, not two. Each has billions of stars, so the universe has billions of times as many stars as the Milky Way."
      },
      {
-      "t": "So the universe contains about a billion more stars than the Milky Way.",
+      "t": "So the universe contains only a few more stars than the Milky Way.",
       "ok": false,
-      "why": "Each of the billions of galaxies has billions of stars, so the universe has billions of times as many stars as the Milky Way, not just a billion more."
+      "why": "Each of the billions of galaxies has billions of stars, so the universe has billions of times as many stars as the Milky Way, not just a few more."
      }
     ]
    },
@@ -2402,7 +2461,8 @@
     "mass"
    ],
    "not_with": [
-    "S61-63"
+    "S61-63",
+    "S61-21"
    ],
    "use": [
     "check",
@@ -2543,7 +2603,11 @@
    },
    "not_with": [
     "S61-23",
-    "S61-22"
+    "S61-22",
+    "S61-01",
+    "S61-07",
+    "S61-10",
+    "S61-19"
    ],
    "accept_if": [
     [
@@ -2904,46 +2968,46 @@
    },
    "variants": [
     {
-     "b1": "the Moon",
-     "b": "the Moon",
-     "mE": 24,
-     "mX": 150,
-     "answer": 1.6
+     "b1": "Eris (a dwarf planet)",
+     "b": "Eris",
+     "mE": 41,
+     "mX": 500,
+     "answer": 0.82
     },
     {
-     "b1": "Mars",
-     "b": "Mars",
-     "mE": 74,
-     "mX": 200,
-     "answer": 3.7
-    },
-    {
-     "b1": "Titan (a moon of Saturn)",
-     "b": "Titan",
-     "mE": 35,
-     "mX": 250,
-     "answer": 1.4
-    },
-    {
-     "b1": "Europa (a moon of Jupiter)",
-     "b": "Europa",
+     "b1": "Triton (a moon of Neptune)",
+     "b": "Triton",
      "mE": 39,
-     "mX": 300,
-     "answer": 1.3
+     "mX": 500,
+     "answer": 0.78
     },
     {
-     "b1": "Io (a moon of Jupiter)",
-     "b": "Io",
-     "mE": 36,
-     "mX": 200,
-     "answer": 1.8
+     "b1": "Ceres (a dwarf planet)",
+     "b": "Ceres",
+     "mE": 28,
+     "mX": 1000,
+     "answer": 0.28
     },
     {
-     "b1": "Callisto (a moon of Jupiter)",
-     "b": "Callisto",
-     "mE": 30,
-     "mX": 250,
-     "answer": 1.2
+     "b1": "Charon (a moon of Pluto)",
+     "b": "Charon",
+     "mE": 29,
+     "mX": 1000,
+     "answer": 0.29
+    },
+    {
+     "b1": "Oberon (a moon of Uranus)",
+     "b": "Oberon",
+     "mE": 35,
+     "mX": 1000,
+     "answer": 0.35
+    },
+    {
+     "b1": "Rhea (a moon of Saturn)",
+     "b": "Rhea",
+     "mE": 26,
+     "mX": 1000,
+     "answer": 0.26
     }
    ],
    "feedback": "Her largest force is the same in both places: {mE} × 10 = {mE}0 N. On {b} that force lifts {mX} kg, so g = force ÷ mass = {mE}0 ÷ {mX} = {answer} N/kg.",
@@ -3042,58 +3106,64 @@
    "spec": "P8.3",
    "type": "numeric",
    "level": 3,
-   "stem": "An object weighs {Wes} N on Earth, where g = 10 N/kg. On {body} the same object weighs {Wxs} N. Calculate the gravitational field strength on {body}.",
+   "stem": "An object weighs {Wes} N on Earth, where g = 10 N/kg. On {b1} the same object weighs {Wxs} N. Calculate the gravitational field strength on {body}.",
    "unit": {
     "show": "N/kg"
    },
    "variants": [
     {
      "We": 500,
-     "Wx": 185,
+     "Wx": 39,
      "Wes": "500",
-     "Wxs": "185",
-     "body": "Mars",
-     "answer": 3.7
+     "Wxs": "39",
+     "body": "Triton",
+     "b1": "Triton, a moon of Neptune,",
+     "answer": 0.78
     },
     {
-     "We": 800,
-     "Wx": 128,
-     "Wes": "800",
-     "Wxs": "128",
-     "body": "the Moon",
-     "answer": 1.6
+     "We": 750,
+     "Wx": 21,
+     "Wes": "750",
+     "Wxs": "21",
+     "body": "Ceres",
+     "b1": "Ceres, a dwarf planet,",
+     "answer": 0.28
+    },
+    {
+     "We": 700,
+     "Wx": 15.4,
+     "Wes": "700",
+     "Wxs": "15.4",
+     "body": "Iapetus",
+     "b1": "Iapetus, a moon of Saturn,",
+     "answer": 0.22
+    },
+    {
+     "We": 900,
+     "Wx": 9.9,
+     "Wes": "900",
+     "Wxs": "9.9",
+     "body": "Enceladus",
+     "b1": "Enceladus, a moon of Saturn,",
+     "answer": 0.11
     },
     {
      "We": 650,
-     "Wx": 578.5,
+     "Wx": 53.3,
      "Wes": "650",
-     "Wxs": "578.5",
-     "body": "Venus",
-     "answer": 8.9
+     "Wxs": "53.3",
+     "body": "Eris",
+     "b1": "Eris, a dwarf planet,",
+     "answer": 0.82
     },
     {
-     "We": 300,
-     "Wx": 42,
-     "Wes": "300",
-     "Wxs": "42",
-     "body": "Titan",
-     "answer": 1.4
-    },
-    {
-     "We": 1200,
-     "Wx": 444,
-     "Wes": "1200",
-     "Wxs": "444",
-     "body": "Mercury",
-     "answer": 3.7
-    },
-    {
-     "We": 450,
-     "Wx": 81,
-     "Wes": "450",
-     "Wxs": "81",
-     "body": "Io",
-     "answer": 1.8
+     "We": 400,
+     "Wx": 9.2,
+     "Wes": "400",
+     "Wxs": "9.2",
+     "body": "Dione",
+     "b1": "Dione, a moon of Saturn,",
+     "answer": 0.23
     }
    ],
    "feedback": "The mass is the same in both places. Mass = weight on Earth ÷ 10. Then g on the other body = its weight there ÷ mass.",
@@ -3293,9 +3363,9 @@
      "why": "Distance from the Sun doesn't set g at a planet's surface. Saturn's radius is about 9 times the Earth's, so its cloud tops are much further from its centre."
     },
     {
-     "t": "Its rings pull objects away from the planet.",
+     "t": "Its many moons pull objects away from it.",
      "ok": false,
-     "why": "The rings have very little mass. Saturn's huge radius keeps g down: its cloud tops are far from its centre."
+     "why": "Saturn's moons have tiny masses compared with Saturn, and they are far away. Saturn's huge radius keeps g down: its cloud tops are far from its centre."
     },
     {
      "t": "Its gas has no gravitational pull on objects.",
@@ -3728,7 +3798,7 @@
    "stem": "In order of distance from the Sun, g at the surface of four planets is: Mercury 3.7 N/kg, Venus 8.9 N/kg, the Earth 10 N/kg, Mars 3.7 N/kg. What does this data show?",
    "options": [
     {
-     "t": "g shows no pattern with distance from the Sun.",
+     "t": "g shows no link with distance from the Sun.",
      "ok": true,
      "why": ""
     },
@@ -3748,7 +3818,7 @@
      "why": "The values range from 3.7 N/kg to 10 N/kg, so they are not the same."
     }
    ],
-   "feedback": "g rises and then falls as distance from the Sun increases, so there is no pattern. g at a surface depends on the planet's own mass and radius.",
+   "feedback": "The closest and the furthest of the four planets both have g = 3.7 N/kg, and the two in between have higher values. g doesn't simply rise or fall with distance from the Sun: there is no link. g at a surface depends on the planet's own mass and radius.",
    "key_terms": [
     "gravitational field strength"
    ],
@@ -3790,7 +3860,12 @@
     "m/s2",
     "m/s²",
     "m s^-2",
-    "metres per second squared"
+    "metres per second squared",
+    "m/s/s",
+    "ms^-2",
+    "m s-2",
+    "ms-2",
+    "metres per second per second"
    ],
    "reject": [
     "N",
@@ -3824,7 +3899,9 @@
      "newton/kilogram",
      "newtons/kg",
      "m/s²",
-     "m/s^2"
+     "m/s^2",
+     "m/s/s",
+     "ms-2"
     ],
     "wrong": [
      "N",
@@ -3863,7 +3940,6 @@
     "S61-11"
    ],
    "use": [
-    "check",
     "fix"
    ],
    "source": "original"
@@ -4419,46 +4495,46 @@
    },
    "variants": [
     {
-     "b1": "the Moon",
-     "b": "the Moon",
+     "b1": "Ceres (a dwarf planet)",
+     "b": "Ceres",
      "m": 50,
-     "dW": 420,
-     "answer": 1.6
+     "dW": 486,
+     "answer": 0.28
     },
     {
-     "b1": "Mars",
-     "b": "Mars",
+     "b1": "Charon (a moon of Pluto)",
+     "b": "Charon",
+     "m": 100,
+     "dW": 971,
+     "answer": 0.29
+    },
+    {
+     "b1": "Oberon (a moon of Uranus)",
+     "b": "Oberon",
      "m": 40,
-     "dW": 252,
-     "answer": 3.7
+     "dW": 386,
+     "answer": 0.35
     },
     {
-     "b1": "Titan (a moon of Saturn)",
-     "b": "Titan",
-     "m": 25,
-     "dW": 215,
-     "answer": 1.4
+     "b1": "Dione (a moon of Saturn)",
+     "b": "Dione",
+     "m": 100,
+     "dW": 977,
+     "answer": 0.23
     },
     {
-     "b1": "Europa (a moon of Jupiter)",
-     "b": "Europa",
-     "m": 20,
-     "dW": 174,
-     "answer": 1.3
-    },
-    {
-     "b1": "Pluto",
-     "b": "Pluto",
+     "b1": "Eris (a dwarf planet)",
+     "b": "Eris",
      "m": 50,
-     "dW": 469,
-     "answer": 0.62
+     "dW": 459,
+     "answer": 0.82
     },
     {
-     "b1": "Venus",
-     "b": "Venus",
+     "b1": "Enceladus (a moon of Saturn)",
+     "b": "Enceladus",
      "m": 200,
-     "dW": 220,
-     "answer": 8.9
+     "dW": 1978,
+     "answer": 0.11
     }
    ],
    "feedback": "Its mass stays the same. Weight on Earth = {m} × 10. Weight on {b} = {m} × 10 − {dW}. Then g on {b} = weight there ÷ {m} = {answer} N/kg.",
@@ -4550,7 +4626,7 @@
    "spec": "P8.3",
    "type": "spot",
    "level": 3,
-   "stem": "Spot the error. Io and Callisto are moons of Jupiter. Callisto has slightly more mass than Io, but g at its surface is smaller: 1.2 N/kg compared with 1.8 N/kg. A student explains why.",
+   "stem": "Spot the error. Europa and Callisto are moons of Jupiter. Callisto has more than twice the mass of Europa, but g at its surface is smaller: 1.2 N/kg compared with 1.3 N/kg. A student explains why.",
    "lines": [
     "More mass on its own would make g bigger on Callisto.",
     "So something else must make g smaller there.",
@@ -4583,7 +4659,7 @@
      }
     ]
    },
-   "feedback": "g at a moon's surface depends on its own mass and radius, not on its distance from Jupiter. Callisto's radius (2410 km) is much larger than Io's (1820 km), so its surface is further from its centre. Linking g to orbital distance is a common exam mistake.",
+   "feedback": "g at a moon's surface depends on its own mass and radius, not on its distance from Jupiter. Callisto's radius (2410 km) is much larger than Europa's (1560 km), so its surface is further from its centre.",
    "key_terms": [
     "gravitational field strength",
     "mass",
@@ -4630,6 +4706,9 @@
     "larger size",
     "bigger size",
     "it is much bigger",
+    "it is much larger",
+    "it is a lot bigger",
+    "it is a lot larger",
     "much larger radius",
     "its mass is more spread out",
     "mass more spread out",
@@ -4637,7 +4716,25 @@
     "not as dense",
     "it is not as dense",
     "it is larger and less dense",
-    "its mass is spread over a larger volume"
+    "its mass is spread over a larger volume",
+    "bigger in size",
+    "larger in size",
+    "callisto is larger",
+    "callisto is bigger",
+    "titan is larger",
+    "titan is bigger",
+    "ganymede is larger",
+    "ganymede is bigger",
+    "callisto is much larger",
+    "titan is much larger",
+    "ganymede is much larger",
+    "callisto is much bigger",
+    "titan is much bigger",
+    "ganymede is much bigger",
+    "it is larger so g is smaller",
+    "it is bigger so g is smaller",
+    "larger so g is smaller",
+    "bigger so g is smaller"
    ],
    "reject": [
     "further from jupiter",
@@ -4661,7 +4758,16 @@
     "size",
     "colder",
     "it orbits further out",
-    "weight"
+    "weight",
+    "it is smaller",
+    "it has a smaller radius",
+    "it has less mass",
+    "it has more mass",
+    "its mass is larger",
+    "its mass is bigger",
+    "it is more massive",
+    "it is heavier",
+    "it is denser"
    ],
    "tests": {
     "right": [
@@ -4679,7 +4785,14 @@
      "it is larger and less dense",
      "its mass is spread out more",
      "not as dense",
-     "Callisto is larger"
+     "Callisto is larger",
+     "larger radius so g is smaller",
+     "its surface is further from its centre so g is smaller",
+     "it has a larger radius so its mass is more spread out",
+     "less dense so mass is spread out",
+     "it has a bigger radius, so g is smaller",
+     "it is less dense so its mass is spread out",
+     "its radius is larger"
     ],
     "wrong": [
      "further from Jupiter",
@@ -4692,7 +4805,15 @@
      "further away",
      "size",
      "it is further from its planet",
-     "it is smaller"
+     "it is smaller",
+     "it has a smaller radius",
+     "it has a smaller radius so g is smaller",
+     "its mass is larger",
+     "it is more massive",
+     "it has less mass",
+     "larger mass",
+     "it is denser",
+     "it orbits further from Jupiter so g is smaller"
     ]
    },
    "feedback": "g at a surface depends on the body's own mass and on how far the surface is from its centre. {X} has more mass, but a much larger radius (it is less dense), so its surface is further from its centre and g there is smaller.",
@@ -4723,29 +4844,71 @@
     "atmosphere": "An atmosphere doesn't cause gravity. The difference comes from a larger radius.",
     "size": "Say how its size differs: it has a larger radius.",
     "colder": "Temperature doesn't set g. The difference comes from a larger radius.",
-    "weight": "A moon's weight isn't what sets g. Its mass and radius do: here it must have a larger radius."
+    "weight": "A moon's weight isn't what sets g. Its mass and radius do: here it must have a larger radius.",
+    "it is smaller": "It is the other way round: a smaller moon of greater mass would have a bigger g. It must have a larger radius.",
+    "it has a smaller radius": "It is the other way round: a smaller radius would make g bigger. It must have a larger radius.",
+    "it has less mass": "The question says it has more mass. The difference must come from a larger radius.",
+    "it has more mass": "More mass on its own would make g bigger. The smaller g must come from a larger radius.",
+    "its mass is larger": "More mass on its own would make g bigger. The smaller g must come from a larger radius.",
+    "its mass is bigger": "More mass on its own would make g bigger. The smaller g must come from a larger radius.",
+    "it is more massive": "More mass on its own would make g bigger. The smaller g must come from a larger radius.",
+    "it is heavier": "More mass on its own would make g bigger. The smaller g must come from a larger radius.",
+    "it is denser": "It is the other way round: it must be less dense, with its mass spread through a larger radius."
    },
    "not_with": [
     "S61-02",
     "S61-19",
-    "S61-22"
+    "S61-22",
+    "S61-07",
+    "S61-08",
+    "S61-09",
+    "S61-18",
+    "S61-21"
    ],
    "accept_if": [
     [
-     "larger"
+     "larger",
+     "radius"
     ],
     [
-     "bigger"
+     "bigger",
+     "radius"
     ],
     [
      "greater",
      "radius"
     ],
     [
+     "wider",
      "radius"
     ],
     [
+     "larger",
+     "size"
+    ],
+    [
+     "bigger",
+     "size"
+    ],
+    [
+     "larger",
      "volume"
+    ],
+    [
+     "bigger",
+     "volume"
+    ],
+    [
+     "greater",
+     "volume"
+    ],
+    [
+     "larger",
+     "diameter"
+    ],
+    [
+     "bigger",
+     "diameter"
     ],
     [
      "further",
@@ -4756,7 +4919,27 @@
      "centre"
     ],
     [
+     "further",
+     "center"
+    ],
+    [
      "spread"
+    ],
+    [
+     "less",
+     "dense"
+    ],
+    [
+     "lower",
+     "density"
+    ],
+    [
+     "less",
+     "density"
+    ],
+    [
+     "smaller",
+     "density"
     ]
    ],
    "reject_words": [
@@ -4764,15 +4947,14 @@
     "sun",
     "jupiter",
     "saturn",
+    "neptune",
     "planet",
     "orbit",
     "orbits",
     "atmosphere",
     "air",
-    "smaller",
     "higher",
     "denser",
-    "mass",
     "weight",
     "heavier"
    ],
@@ -5494,7 +5676,10 @@
    ],
    "not_with": [
     "S62-01",
-    "S62-26"
+    "S62-26",
+    "S62-09",
+    "S62-10",
+    "S62-23"
    ],
    "variants": [
     {
@@ -5859,22 +6044,22 @@
    "stem": "{pre} moves in an almost circular orbit around {big}. Which statement about the gravitational force on it is correct?",
    "options": [
     {
-     "t": "It acts towards {big} and keeps changing its direction.",
+     "t": "It acts towards {big} and keeps changing the direction {s} moves in.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It acts towards {big} and keeps slowing it down.",
+     "t": "It acts towards {big} and keeps changing the speed {s} moves at.",
      "ok": false,
      "why": "In an almost circular orbit the force is at right angles to the motion, so it changes the direction, not the speed."
     },
     {
-     "t": "It acts along the orbit and keeps changing its direction.",
+     "t": "It acts along the orbit and keeps changing the direction {s} moves in.",
      "ok": false,
      "why": "The force acts towards {big}, not along the path. That is why it bends the path into an orbit."
     },
     {
-     "t": "It acts along the orbit and keeps slowing it down.",
+     "t": "It acts along the orbit and keeps changing the speed {s} moves at.",
      "ok": false,
      "why": "The force acts towards {big}, and in an almost circular orbit it changes the direction, not the speed."
     }
@@ -5886,7 +6071,9 @@
    ],
    "not_with": [
     "S62-02",
-    "S62-08"
+    "S62-08",
+    "S62-09",
+    "S62-01"
    ],
    "variants": [
     {
@@ -5934,19 +6121,19 @@
       "why": ""
      },
      {
-      "t": "Comets are kept in orbit around the Moon by its gravity.",
+      "t": "Comets are kept in orbit around Jupiter by its gravity.",
       "ok": false,
-      "why": "Comets orbit the Sun, not the Moon."
+      "why": "Comets orbit the Sun, not planets. It is moons that orbit planets. The Sun's gravity keeps a comet in orbit."
      },
      {
-      "t": "Comets are kept in orbit around the Moon by its magnetism.",
+      "t": "Comets are kept in orbit around the Earth by its magnetism.",
       "ok": false,
-      "why": "Comets orbit the Sun, not the Moon, and magnetism doesn't cause orbits. The Sun's gravity keeps comets in orbit."
+      "why": "Comets orbit the Sun, not the Earth, and magnetism doesn't cause orbits. The Sun's gravity keeps comets in orbit."
      },
      {
-      "t": "Comets are kept in orbit around the Sun by its magnetism.",
+      "t": "Comets are kept in orbit around the Earth by the Sun's gravity.",
       "ok": false,
-      "why": "Comets do orbit the Sun, but it is the Sun's gravitational force that keeps them in orbit."
+      "why": "The Sun's gravity does keep comets in orbit, but it pulls them towards the Sun, so they orbit the Sun, not the Earth."
      }
     ]
    },
@@ -6006,7 +6193,9 @@
    "not_with": [
     "S62-01",
     "S62-06",
-    "S62-02"
+    "S62-02",
+    "S62-09",
+    "S62-23"
    ],
    "variants": [
     {
@@ -6409,12 +6598,12 @@
      "why": "Each trip round takes about the same time as the last. It is the speed and the distance from the Sun that change a lot within one orbit."
     },
     {
-     "t": "The Sun is at its centre.",
+     "t": "Its centre is where the Sun is.",
      "ok": false,
      "why": "The Sun is near one end of a comet's orbit, not at the centre."
     },
     {
-     "t": "It goes around a planet instead.",
+     "t": "Its path goes around a planet instead.",
      "ok": false,
      "why": "Comets orbit the Sun, just like planets. It is moons that orbit planets."
     }
@@ -6472,7 +6661,16 @@
     "elipse",
     "stretched circle",
     "egg",
-    "egg shape"
+    "egg shape",
+    "elliptical not circular",
+    "elliptical, not circular",
+    "very elliptical not circular",
+    "an ellipse not a circle",
+    "ellipse not circle",
+    "oval not circular",
+    "oval not a circle",
+    "elliptical and not circular",
+    "elliptical rather than circular"
    ],
    "reject": [
     "circular",
@@ -6490,7 +6688,11 @@
     "almost circular",
     "triangle",
     "rectangle",
-    "zigzag"
+    "zigzag",
+    "slightly elliptical",
+    "nearly circular",
+    "not elliptical",
+    "circular not elliptical"
    ],
    "tests": {
     "right": [
@@ -6510,7 +6712,11 @@
      "ellipticle",
      "stretched circle",
      "egg",
-     "egg shaped"
+     "egg shaped",
+     "elliptical not circular",
+     "an ellipse, not a circle",
+     "elliptical rather than circular",
+     "a very elliptical oval, unlike a circle"
     ],
     "wrong": [
      "circular",
@@ -6519,7 +6725,10 @@
      "spiral",
      "straight line",
      "almost circular",
-     "curved"
+     "curved",
+     "slightly elliptical",
+     "not elliptical",
+     "circular, not elliptical"
     ]
    },
    "feedback": "A comet's orbit is very elliptical: a long, stretched oval (an ellipse) with the Sun near one end. Planets' orbits are almost circular.",
@@ -6544,7 +6753,11 @@
     "almost circular": "That describes a planet's orbit. A comet's is very elliptical.",
     "triangle": "An orbit has no corners. A comet's is very elliptical.",
     "rectangle": "An orbit has no corners. A comet's is very elliptical.",
-    "zigzag": "An orbit is a smooth closed loop. A comet's is very elliptical."
+    "zigzag": "An orbit is a smooth closed loop. A comet's is very elliptical.",
+    "slightly elliptical": "That describes a planet's orbit, which is almost circular. A comet's is very elliptical.",
+    "nearly circular": "That describes a planet's orbit. A comet's is very elliptical.",
+    "not elliptical": "A comet's orbit is very elliptical: a long, stretched oval.",
+    "circular not elliptical": "It is the other way round: a comet's orbit is very elliptical, not circular."
    },
    "not_with": [
     "S62-12",
@@ -6569,8 +6782,10 @@
    ],
    "reject_words": [
     "not",
-    "circular",
-    "circle"
+    "slightly",
+    "almost",
+    "nearly",
+    "barely"
    ],
    "use": [
     "check",
@@ -6739,7 +6954,7 @@
    "spec": "P8.5",
    "type": "twotier",
    "level": 3,
-   "stem": "{c} has a very elliptical orbit around the Sun.",
+   "stem": "{c} orbits the Sun.",
    "tier1": {
     "q": "Where does it spend most of its time?",
     "options": [
@@ -6912,28 +7127,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "The Sun is near one end of the orbit.",
+      "t": "The Sun is inside the orbit, near one end.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "The comet is at the centre of the orbit.",
+      "t": "The Sun is inside the orbit, halfway along one side.",
       "ok": false,
-      "why": "The comet moves around the orbit. The Sun stays inside the orbit, near one end."
+      "why": "The Sun lies on the long axis of the ellipse, near one end. That is why the comet passes very close to the Sun at that end and is far away at the other."
      },
      {
-      "t": "The Sun moves along the orbit with the comet.",
+      "t": "The Sun is on the orbit, near one end.",
       "ok": false,
-      "why": "The comet orbits the Sun: the Sun stays inside the orbit, near one end."
+      "why": "The comet would crash into the Sun. The Sun is inside the orbit, near one end, so the comet swings close past it and goes round it."
      },
      {
-      "t": "The Sun is at the centre, so the orbit is circular.",
+      "t": "The Sun is on the orbit, halfway along one side.",
       "ok": false,
-      "why": "Line 2 is right: a comet's orbit is very elliptical, with the Sun near one end."
+      "why": "Two slips: the comet goes round the Sun, so the Sun is inside the orbit, and it is near one end, not halfway along a side."
      }
     ]
    },
-   "feedback": "The Sun is near one end of a comet's very elliptical orbit, not at its centre. Putting the Sun at the centre of the ellipse is a common exam mistake.",
+   "feedback": "The Sun is inside a comet's very elliptical orbit, near one end, not at its centre. Putting the Sun at the centre of the ellipse is a common exam mistake.",
    "key_terms": [
     "comet",
     "elliptical",
@@ -7325,7 +7540,17 @@
     "fix"
    ],
    "source": "original",
-   "band": "r in m and T in s"
+   "band": "r in m and T in s",
+   "not_with": [
+    "S63-02",
+    "S63-03",
+    "S63-05",
+    "S63-06",
+    "S63-09",
+    "S63-16",
+    "S63-17",
+    "S63-19"
+   ]
   },
   {
    "id": "S63-01b",
@@ -7421,8 +7646,14 @@
    "source": "original",
    "band": "time to change to seconds",
    "not_with": [
+    "S63-02",
+    "S63-03",
+    "S63-05",
+    "S63-06",
+    "S63-09",
     "S63-16",
-    "S63-17"
+    "S63-17",
+    "S63-19"
    ]
   },
   {
@@ -7512,7 +7743,17 @@
     "fix"
    ],
    "source": "original",
-   "band": "km and days or years to convert"
+   "band": "km and days or years to convert",
+   "not_with": [
+    "S63-02",
+    "S63-03",
+    "S63-05",
+    "S63-06",
+    "S63-09",
+    "S63-16",
+    "S63-17",
+    "S63-19"
+   ]
   },
   {
    "id": "S63-02a",
@@ -7607,7 +7848,14 @@
     "fix"
    ],
    "source": "original",
-   "band": "r in m, v in m/s"
+   "band": "r in m, v in m/s",
+   "not_with": [
+    "S63-03",
+    "S63-05",
+    "S63-06",
+    "S63-08",
+    "S63-19"
+   ]
   },
   {
    "id": "S63-02b",
@@ -7704,7 +7952,14 @@
     "fix"
    ],
    "source": "original",
-   "band": "r in km to convert"
+   "band": "r in km to convert",
+   "not_with": [
+    "S63-03",
+    "S63-05",
+    "S63-06",
+    "S63-08",
+    "S63-19"
+   ]
   },
   {
    "id": "S63-02c",
@@ -7803,7 +8058,14 @@
     "fix"
    ],
    "source": "original",
-   "band": "answer in days"
+   "band": "answer in days",
+   "not_with": [
+    "S63-03",
+    "S63-05",
+    "S63-06",
+    "S63-08",
+    "S63-19"
+   ]
   },
   {
    "id": "S63-03a",
@@ -7866,7 +8128,16 @@
     "fix"
    ],
    "source": "original",
-   "band": "time in s"
+   "band": "time in s",
+   "not_with": [
+    "S63-04",
+    "S63-05",
+    "S63-06",
+    "S63-08",
+    "S63-09",
+    "S63-14",
+    "S63-19"
+   ]
   },
   {
    "id": "S63-03b",
@@ -7930,7 +8201,16 @@
     "fix"
    ],
    "source": "original",
-   "band": "hours or minutes to convert"
+   "band": "hours or minutes to convert",
+   "not_with": [
+    "S63-04",
+    "S63-05",
+    "S63-06",
+    "S63-08",
+    "S63-09",
+    "S63-14",
+    "S63-19"
+   ]
   },
   {
    "id": "S63-03c",
@@ -7994,7 +8274,16 @@
     "fix"
    ],
    "source": "original",
-   "band": "days to convert"
+   "band": "days to convert",
+   "not_with": [
+    "S63-04",
+    "S63-05",
+    "S63-06",
+    "S63-08",
+    "S63-09",
+    "S63-14",
+    "S63-19"
+   ]
   },
   {
    "id": "S63-04",
@@ -8080,9 +8369,9 @@
      "d": "18 760 km",
      "dk": 18760,
      "dm": 18760000,
-     "Ts": "27 500",
-     "T": 27500,
-     "answer": 2143
+     "Ts": "27 540",
+     "T": 27540,
+     "answer": 2140
     },
     {
      "who": "Deimos, a moon of Mars,",
@@ -8146,6 +8435,9 @@
      "3.141592653589793*dm/T/2"
     ]
    },
+   "not_with": [
+    "S63-06"
+   ],
    "use": [
     "check",
     "fix"
@@ -8211,6 +8503,9 @@
      "Tg/60"
     ]
    },
+   "not_with": [
+    "S63-17"
+   ],
    "use": [
     "check",
     "fix"
@@ -8285,6 +8580,9 @@
      "rk*1000-6370"
     ]
    },
+   "not_with": [
+    "S63-08"
+   ],
    "tol": {
     "rel": 0.01
    },
@@ -8376,6 +8674,9 @@
      "3.141592653589793*(6370+h)*1000/T"
     ]
    },
+   "not_with": [
+    "S63-09"
+   ],
    "use": [
     "check",
     "fix"
@@ -8761,9 +9062,9 @@
      "why": ""
     },
     {
-     "t": "Orbital speed is directly proportional to orbital radius.",
+     "t": "Orbital speed depends on the planet's mass, not its orbital radius.",
      "ok": false,
-     "why": "Directly proportional means speed goes up as radius goes up. Here the speed goes down."
+     "why": "The data gives no masses, so it can't show that. It does show the speed changing with orbital radius: lower for each planet further out."
     },
     {
      "t": "Orbital speed is inversely proportional to orbital radius.",
@@ -9606,14 +9907,14 @@
    "spec": "P8.6",
    "type": "spot",
    "level": 3,
-   "stem": "Spot the error. A GPS satellite moves at 3870 m/s and takes 12.0 hours (43 200 s) to orbit the Earth once. The Earth's radius is 6.37 × 10⁶ m. A student calculates the satellite's height above the Earth's surface.",
+   "stem": "Spot the error. A BeiDou navigation satellite moves at 3780 m/s and takes 12.9 hours (46 440 s) to orbit the Earth once. The Earth's radius, R, is 6370 km. A student calculates the satellite's orbital radius, r, and its height above the Earth's surface, h.",
    "lines": [
     "r = v × T ÷ (2 × π)",
-    "= 3870 × 43 200 ÷ (2 × π)",
-    "= 2.66 × 10⁷ m",
+    "= 3780 × 46 440 ÷ (2 × π)",
+    "= 2.79 × 10⁷ m",
     "h = r + R",
-    "= 2.66 × 10⁷ + 6.37 × 10⁶",
-    "= 3.30 × 10⁷ m"
+    "= 2.79 × 10⁷ + 6.37 × 10⁶",
+    "= 3.43 × 10⁷ m"
    ],
    "wrong": 3,
    "fix": {
@@ -9625,23 +9926,23 @@
       "why": ""
      },
      {
-      "t": "h = r",
+      "t": "h = R − r",
       "ok": false,
-      "why": "r is measured from the Earth's centre. To get the height above the surface, take away the Earth's radius."
+      "why": "That gives a negative height: the orbit is far outside the Earth, so r is bigger than R. The height above the surface is r − R."
      },
      {
       "t": "h = r − 6370",
       "ok": false,
-      "why": "The Earth's radius is 6.37 × 10⁶ m, not 6370 m. r is in metres, so take away R in metres: h = r − R."
+      "why": "r is in metres, so R must be in metres too: 6370 km = 6.37 × 10⁶ m. The height above the surface is r − R."
      },
      {
-      "t": "h = r ÷ R",
+      "t": "h = 6370 − r",
       "ok": false,
-      "why": "Dividing tells you how many Earth radii the orbit is, not a height. Height above the surface = r − R."
+      "why": "Two slips: r is bigger than R, so take R away from r, and R must be in metres (6.37 × 10⁶ m), like r."
      }
     ]
    },
-   "feedback": "The orbital radius is measured from the Earth's centre. Height above the surface = r − R = 2.66 × 10⁷ − 6.37 × 10⁶ = 2.02 × 10⁷ m (about 20 200 km).",
+   "feedback": "The orbital radius is measured from the Earth's centre, so the height above the surface is r − R = 2.79 × 10⁷ − 6.37 × 10⁶ = 2.15 × 10⁷ m (about 21 500 km).",
    "key_terms": [
     "orbital radius",
     "rearranging"
@@ -9884,9 +10185,9 @@
       "why": ""
      },
      {
-      "t": "In days, T = 3.16 × 10⁷ × 86 400",
+      "t": "In days, T = 3.16 × 10⁷ ÷ 24",
       "ok": false,
-      "why": "Seconds to days means dividing: there are 86 400 s in a day."
+      "why": "There are 24 hours in a day, but T is in seconds, not hours. There are 24 × 3600 = 86 400 seconds in a day."
      },
      {
       "t": "In days, T = 3.16 × 10⁷ ÷ 1440",
@@ -9980,9 +10281,9 @@
      "why": ""
     },
     {
-     "t": "blue, white, yellow, orange, red",
+     "t": "orange, red, yellow, white, blue",
      "ok": false,
-     "why": "This makes blue the coolest and red the hottest, as on a tap. For stars it is the other way round: red stars are the coolest and blue stars the hottest."
+     "why": "Red stars are cooler than orange ones, so red comes first: red is the coolest colour of all."
     },
     {
      "t": "red, orange, yellow, blue, white",
@@ -9990,9 +10291,9 @@
      "why": "Blue stars are hotter than white ones, so blue comes last, not white."
     },
     {
-     "t": "white, blue, yellow, orange, red",
+     "t": "orange, red, yellow, blue, white",
      "ok": false,
-     "why": "This makes red the hottest, as on a tap, and puts white below blue. For stars red is the coolest colour, and blue the hottest."
+     "why": "Two swaps: red stars are cooler than orange ones, so red comes first, and blue stars are hotter than white ones, so blue comes last."
     }
    ],
    "feedback": "From coolest to hottest the colour classes are red, orange, yellow, white, blue. Blue stars have the hottest surfaces and red stars the coolest.",
@@ -10004,7 +10305,11 @@
     "S64-02",
     "S64-03",
     "S64-04",
-    "S64-09"
+    "S64-09",
+    "S64-14",
+    "S64-15",
+    "S64-19",
+    "S64-20"
    ],
    "use": [
     "check",
@@ -10509,9 +10814,9 @@
      "why": "Colour shows surface temperature, not stage of life. Betelgeuse is a red supergiant near the end of its life; Proxima Centauri is a small main sequence star."
     },
     {
-     "t": "Proxima Centauri has the hotter surface, because it is smaller.",
+     "t": "Both are about the same distance away, because both are red.",
      "ok": false,
-     "why": "Size doesn't decide colour or surface temperature. Both are red, so both have cool surfaces."
+     "why": "Colour doesn't show distance. Proxima Centauri is the nearest star to the Sun; Betelgeuse is far more distant. Both are red because both have cool surfaces."
     },
     {
      "t": "Both have small masses, because both are red.",
@@ -10555,9 +10860,9 @@
       "why": ""
      },
      {
-      "t": "From coolest to hottest, the classes are white, yellow, orange, red, blue.",
+      "t": "From coolest to hottest, the classes are orange, red, yellow, white, blue.",
       "ok": false,
-      "why": "Blue is rightly the hottest, but the rest are still backwards: red is the coolest, then orange, yellow and white."
+      "why": "Red stars are cooler than orange ones, so red comes first: it is the coolest colour of all."
      },
      {
       "t": "From coolest to hottest, the classes are red, orange, yellow, blue, white.",
@@ -10565,9 +10870,9 @@
       "why": "Blue stars are hotter than white ones, so blue comes last."
      },
      {
-      "t": "From coolest to hottest, the classes are yellow, orange, red, blue, white.",
+      "t": "From coolest to hottest, the classes are orange, red, yellow, blue, white.",
       "ok": false,
-      "why": "This puts red in the middle, as if red meant hot, and white above blue. Red stars are the coolest of all, and blue stars are hotter than white ones."
+      "why": "Two swaps: red stars are cooler than orange ones, so red comes first, and blue stars are hotter than white ones, so blue comes last."
      }
     ]
    },
@@ -10582,7 +10887,15 @@
    "not_with": [
     "S64-01",
     "S64-02",
-    "S64-03"
+    "S64-03",
+    "S64-04",
+    "S64-09",
+    "S64-14",
+    "S64-15",
+    "S64-16",
+    "S64-19",
+    "S64-20",
+    "S64-22"
    ],
    "use": [
     "check",
@@ -10646,7 +10959,7 @@
    "spec": "P8.8",
    "type": "mcq",
    "level": 2,
-   "stem": "As {tool} gets hotter, its glow changes from dull red to orange, then yellow, then white. Stars follow the same pattern. Three stars are yellow, white and blue. Which has the hottest surface?",
+   "stem": "As {tool} gets hotter, its glow changes from dull red to orange, then yellow, then white. Stars follow the same pattern. Three stars are white, blue and yellow. Which has the hottest surface?",
    "options": [
     {
      "t": "The blue star",
@@ -11021,7 +11334,9 @@
     "colour"
    ],
    "not_with": [
-    "S64-02"
+    "S64-02",
+    "S64-15",
+    "S64-16"
    ],
    "variants": [
     {
@@ -11090,7 +11405,9 @@
     "colour"
    ],
    "not_with": [
-    "S64-02"
+    "S64-02",
+    "S64-14",
+    "S64-16"
    ],
    "variants": [
     {
@@ -11227,7 +11544,7 @@
       "why": ""
      },
      {
-      "t": "The red star",
+      "t": "{r}",
       "ok": false,
       "why": "Red stars are the coolest stars, cooler than yellow stars like the Sun."
      },
@@ -11251,19 +11568,25 @@
       "t": "Red is the colour of the hottest stars.",
       "ok": false,
       "why": "On a tap red means hot, but for stars red is the coolest colour.",
-      "sup": "The red star"
+      "sup": "{r}"
      },
      {
       "t": "Bigger stars have hotter surfaces.",
       "ok": false,
       "why": "Size doesn't decide surface temperature. Colour does, and red is the coolest colour.",
-      "sup": "The red star"
+      "sup": "{r}"
      },
      {
       "t": "Stars look different colours only because of their distance.",
       "ok": false,
       "why": "Distance doesn't change a star's colour. Different colours show different surface temperatures.",
       "sup": "Both the same"
+     },
+     {
+      "t": "The Sun looks brightest to us, so its surface is hottest.",
+      "ok": false,
+      "why": "The Sun looks bright because it is so close to us. Colour shows surface temperature: yellow is hotter than red.",
+      "sup": "The Sun"
      }
     ]
    },
@@ -11351,6 +11674,12 @@
       "ok": false,
       "why": "Colour shows surface temperature whatever the size or brightness: white is hotter than red.",
       "sup": "You can't tell"
+     },
+     {
+      "t": "It is tiny, and smaller stars always have hotter surfaces.",
+      "ok": false,
+      "why": "Size doesn't decide surface temperature: some small stars, such as red dwarfs, are cool. Its white colour shows the hot surface.",
+      "sup": "The white dwarf"
      }
     ]
    },
@@ -11390,7 +11719,14 @@
     "hot",
     "more hot",
     "it is more hot",
-    "much more hot"
+    "much more hot",
+    "higher",
+    "it is higher",
+    "hotter not cooler",
+    "its hotter not cooler",
+    "it is hotter not cooler",
+    "hotter not colder",
+    "higher temp"
    ],
    "reject": [
     "cooler",
@@ -11420,7 +11756,10 @@
      "its hotter",
      "more hot",
      "it is more hot",
-     "it's more hot than the Sun"
+     "it's more hot than the Sun",
+     "higher",
+     "it's hotter, not cooler",
+     "hotter not cooler"
     ],
     "wrong": [
      "cooler",
@@ -11557,6 +11896,25 @@
     "it isnt as hot",
     "not hot at all",
     "it is not hot at all",
+    "not as hot as blue stars",
+    "it is not as hot as blue stars",
+    "its not as hot as blue stars",
+    "not as hot as white stars",
+    "it is not as hot as white stars",
+    "its not as hot as white stars",
+    "it is not as hot as hotter stars",
+    "not so hot",
+    "it is not so hot",
+    "its not so hot",
+    "its surface is not as hot as other stars",
+    "its surface is cooler than hotter stars",
+    "cooler than hotter stars",
+    "it is cooler than hotter stars",
+    "colder than hotter stars",
+    "its surface is not as hot as blue stars",
+    "the surface is not as hot as other stars",
+    "its not as hot as other stars",
+    "it isnt as hot as other stars",
     "it is cool not hot",
     "cool not hot",
     "it is cooler not hotter"
@@ -11606,7 +11964,11 @@
      "it is cool, not hot",
      "it is not as hot as the Sun",
      "it's not as hot as the Sun",
-     "not that hot"
+     "not that hot",
+     "it's not as hot as blue stars",
+     "its surface is cooler than hotter stars",
+     "not as hot as white stars",
+     "it is not so hot"
     ],
     "wrong": [
      "hot",
@@ -11861,9 +12223,9 @@
       "why": ""
      },
      {
-      "t": "Red is the colour of stars like the Sun.",
+      "t": "Blue is the colour of the coolest stars.",
       "ok": false,
-      "why": "The Sun is a yellow star, in the middle of the range. Red is the colour of the coolest stars, cooler than the Sun."
+      "why": "On a tap blue means cold, but for stars blue is the hottest colour. Red is the colour of the coolest stars."
      },
      {
       "t": "Orange is the colour of the coolest stars.",
@@ -11888,7 +12250,10 @@
    "not_with": [
     "S64-02",
     "S64-13",
-    "S64-03"
+    "S64-03",
+    "S64-17",
+    "S64-20",
+    "S64-15"
    ],
    "use": [
     "check",
@@ -12021,7 +12386,7 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "A star's colour depends on how hot its surface is.",
+      "t": "A star's colour depends on its surface temperature.",
       "ok": true,
       "why": ""
      },
@@ -12075,19 +12440,19 @@
       "why": ""
      },
      {
-      "t": "Orange stars are the coolest stars of all.",
+      "t": "Orange stars are cooler than red stars.",
       "ok": false,
       "why": "Red stars are the coolest of all, so orange stars are hotter than red ones. They are cooler than yellow ones."
      },
      {
-      "t": "Orange stars are as hot as white stars.",
+      "t": "Orange stars are as hot as yellow stars.",
       "ok": false,
-      "why": "White stars are hotter than yellow ones, and orange stars are cooler than yellow ones, so orange stars are much cooler than white ones."
+      "why": "Different colours mean different surface temperatures. Orange is nearer the cool, red end, so orange stars are cooler than yellow ones."
      },
      {
-      "t": "Orange stars are hotter than white stars.",
+      "t": "Orange stars are as hot as red stars.",
       "ok": false,
-      "why": "White stars are hotter than both yellow and orange stars. Orange stars are cooler than yellow ones."
+      "why": "Different colours mean different surface temperatures: red stars are the coolest of all, and orange stars are a little hotter. Orange stars are cooler than yellow ones."
      }
     ]
    },
@@ -12127,9 +12492,9 @@
       "why": ""
      },
      {
-      "t": "So its surface is hotter than a blue star's.",
+      "t": "So it gives out less light than the Sun.",
       "ok": false,
-      "why": "Blue stars are the hottest of all. Being large and bright doesn't mean a hot surface: red means cool."
+      "why": "Line 2 is right: it gives out much more light. The error is the last step: red means a surface cooler than the yellow Sun's."
      },
      {
       "t": "So its surface is hotter than a white star's.",
@@ -14270,24 +14635,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "A star much greater in mass than the Sun will end in a supernova.",
+      "t": "A star with a much greater mass than the Sun will end in a supernova.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "A star much hotter than the Sun will end in a supernova.",
+      "t": "A star with a much higher surface temperature than the Sun will end in a supernova.",
       "ok": false,
-      "why": "Temperature doesn't decide how a star ends. Its mass does."
+      "why": "Surface temperature doesn't decide how a star ends. Its mass does."
      },
      {
-      "t": "A star much brighter than the Sun will end in a supernova.",
+      "t": "A star with a much greater brightness than the Sun will end in a supernova.",
       "ok": false,
       "why": "Brightness doesn't decide how a star ends. Its mass does."
      },
      {
-      "t": "A star much smaller in mass than the Sun will end in a supernova.",
+      "t": "A star with a much greater age than the Sun will end in a supernova.",
       "ok": false,
-      "why": "Stars with small masses end gently as white dwarfs. Only stars much greater in mass than the Sun explode."
+      "why": "Age doesn't decide how a star ends. Its mass does."
      }
     ]
    },
@@ -14426,7 +14791,10 @@
      "agreed",
      "certain",
      "a certain distance",
-     "equal"
+     "equal",
+     "standardised",
+     "a standardised",
+     "standardized"
     ],
     "wrong": [
      "close",
@@ -14479,6 +14847,12 @@
    "accept_if": [
     [
      "standard"
+    ],
+    [
+     "standardised"
+    ],
+    [
+     "standardized"
     ],
     [
      "fixed"
@@ -14983,24 +15357,24 @@
    "stem": "Star X has an absolute magnitude of {m}. Suppose star X were moved to twice its present distance from the Earth. What would happen to its absolute magnitude?",
    "options": [
     {
-     "t": "It would be the same number",
+     "t": "It would stay the same, because it uses a standard distance",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It would be a larger number",
+     "t": "It would stay the same, because it would look just as bright",
+     "ok": false,
+     "why": "From twice as far away the star would look dimmer. Its absolute magnitude still stays {m}, because it is the brightness at a standard distance, not at its real distance."
+    },
+    {
+     "t": "It would become larger, because the star would look dimmer",
      "ok": false,
      "why": "The star would look dimmer from the Earth, but absolute magnitude always uses the same standard distance, so it stays {m}."
     },
     {
-     "t": "It would be a smaller number",
+     "t": "It would become smaller, because the star would look dimmer",
      "ok": false,
      "why": "Absolute magnitude doesn't depend on the star's real distance: it is the brightness at a standard distance, so it stays {m}."
-    },
-    {
-     "t": "It would be twice the number",
-     "ok": false,
-     "why": "Doubling the distance doesn't double anything here: absolute magnitude is the brightness at a standard distance, so it stays {m}."
     }
    ],
    "feedback": "Absolute magnitude imagines the star at a standard distance, so moving it doesn't change it: still {m}. Only how bright it looks from the Earth would change.",
@@ -15097,9 +15471,9 @@
       "why": "That says the same as the student's line, the other way round. On the magnitude scale, lower (more negative) means brighter."
      },
      {
-      "t": "The larger the absolute magnitude, the closer the star.",
+      "t": "The lower the absolute magnitude, the closer the star.",
       "ok": false,
-      "why": "Absolute magnitude imagines every star at the same distance, so it doesn't show how close a star is."
+      "why": "Absolute magnitude imagines every star at the same distance, so it doesn't show how close a star is. A lower value means a brighter star."
      },
      {
       "t": "The larger the absolute magnitude, the hotter the star.",
@@ -15331,9 +15705,9 @@
       "why": "Different absolute magnitudes mean different amounts of light given out. Looking equally bright comes from their different distances."
      },
      {
-      "t": "P has the higher absolute magnitude, so P is closer than Q.",
+      "t": "P has the higher absolute magnitude, so P gives out more light than Q.",
       "ok": false,
-      "why": "−3 is lower than +2. And absolute magnitude imagines every star at the same standard distance, so it says nothing about how close a star really is."
+      "why": "−3 is lower than +2, so P has the lower absolute magnitude, not the higher. A lower absolute magnitude is why P gives out more light."
      }
     ]
    },
@@ -16270,9 +16644,9 @@
       "why": "That says the same as the student's line: hottest on the right. Temperature decreases from left to right, with the hottest stars on the left."
      },
      {
-      "t": "Surface temperature increases from bottom to top.",
+      "t": "Surface temperature decreases from top to bottom.",
       "ok": false,
-      "why": "Temperature runs across the diagram, not up it: it decreases from left to right."
+      "why": "Temperature runs across the diagram, not up and down it: it decreases from left to right."
      },
      {
       "t": "Absolute magnitude increases from right to left.",
@@ -16796,9 +17170,9 @@
       "why": ""
      },
      {
-      "t": "White dwarfs are in the bottom right, because they are cool and dim.",
+      "t": "White dwarfs are in the bottom left, because they are hot and bright.",
       "ok": false,
-      "why": "White dwarfs are hot, not cool. Hot stars are on the left: right is the cool side."
+      "why": "White dwarfs are dim, not bright: they are small, so they give out little light. That is why they are at the bottom."
      },
      {
       "t": "White dwarfs are in the top left, because they are hot and dim.",
@@ -16806,9 +17180,9 @@
       "why": "The top is where the brightest stars are. Dim stars are at the bottom."
      },
      {
-      "t": "White dwarfs are in the bottom left, because they are cool and dim.",
+      "t": "White dwarfs are in the top left, because they are hot and bright.",
       "ok": false,
-      "why": "Bottom left is the right place, but white dwarfs are hot: that is why they are on the left."
+      "why": "Hot, bright stars are in the top left, but white dwarfs are dim, so they are at the bottom left."
      }
     ]
    },
@@ -17315,9 +17689,9 @@
      "why": "Moving away also changes the frequency: it stretches the waves, so the frequency is lower."
     },
     {
-     "t": "The same as given out the whole time, because the {sound} doesn't change",
+     "t": "Lower than given out as it comes closer, then higher as it moves away",
      "ok": false,
-     "why": "The {sound} doesn't change, but its movement changes the frequency the person hears."
+     "why": "That is the wrong way round. Coming closer squashes the waves: higher frequency. Moving away stretches them: lower frequency."
     }
    ],
    "feedback": "A source moving towards you squashes its waves (higher frequency); moving away stretches them (lower frequency). Light from galaxies behaves the same way.",
@@ -17946,6 +18320,7 @@
      "V/(C*L0)",
      "L0-D",
      "L0",
+     "L",
      "L0+L0*VK/C",
      "L0*VK/C",
      "L0-L0*VK*1000/C",
@@ -17973,64 +18348,64 @@
    },
    "variants": [
     {
-     "q": "In a laboratory, a hydrogen line has a wavelength of 656 nm. A galaxy is moving away from the Earth at 6.0 × 10⁶ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
+     "q": "In a laboratory, a hydrogen line has a wavelength of 656 nm. A galaxy is moving away from the Earth at 1.8 × 10⁷ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
      "L0": 656,
-     "D": 13.12,
-     "L": 669.12,
-     "V": 6000000.0,
-     "VK": 6000.0,
+     "D": 39.36,
+     "L": 695.36,
+     "V": 18000000.0,
+     "VK": 18000.0,
      "C": 300000000.0,
-     "answer": 669.12
+     "answer": 695.36
     },
     {
-     "q": "In a laboratory, a hydrogen line has a wavelength of 486 nm. A galaxy is moving away from the Earth at 3.0 × 10⁶ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
+     "q": "In a laboratory, a hydrogen line has a wavelength of 486 nm. A galaxy is moving away from the Earth at 2.1 × 10⁷ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
      "L0": 486,
-     "D": 4.86,
-     "L": 490.86,
-     "V": 3000000.0,
-     "VK": 3000.0,
+     "D": 34.02,
+     "L": 520.02,
+     "V": 21000000.0,
+     "VK": 21000.0,
      "C": 300000000.0,
-     "answer": 490.86
+     "answer": 520.02
     },
     {
-     "q": "In a laboratory, a sodium line has a wavelength of 589 nm. A galaxy is moving away from the Earth at 9.0 × 10⁶ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
+     "q": "In a laboratory, a sodium line has a wavelength of 589 nm. A galaxy is moving away from the Earth at 1.5 × 10⁷ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
      "L0": 589,
-     "D": 17.67,
-     "L": 606.67,
-     "V": 9000000.0,
-     "VK": 9000.0,
+     "D": 29.45,
+     "L": 618.45,
+     "V": 15000000.0,
+     "VK": 15000.0,
      "C": 300000000.0,
-     "answer": 606.67
+     "answer": 618.45
     },
     {
-     "q": "In a laboratory, a calcium line has a wavelength of 393 nm. A galaxy is moving away from the Earth at 7.5 × 10⁶ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
+     "q": "In a laboratory, a calcium line has a wavelength of 393 nm. A galaxy is moving away from the Earth at 2.4 × 10⁷ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
      "L0": 393,
-     "D": 9.825,
-     "L": 402.825,
-     "V": 7500000.0,
-     "VK": 7500.0,
+     "D": 31.44,
+     "L": 424.44,
+     "V": 24000000.0,
+     "VK": 24000.0,
      "C": 300000000.0,
-     "answer": 402.825
+     "answer": 424.44
     },
     {
-     "q": "In a laboratory, a hydrogen line has a wavelength of 434 nm. A galaxy is moving away from the Earth at 1.2 × 10⁷ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
+     "q": "In a laboratory, a hydrogen line has a wavelength of 434 nm. A galaxy is moving away from the Earth at 1.8 × 10⁷ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
      "L0": 434,
-     "D": 17.36,
-     "L": 451.36,
-     "V": 12000000.0,
-     "VK": 12000.0,
+     "D": 26.04,
+     "L": 460.04,
+     "V": 18000000.0,
+     "VK": 18000.0,
      "C": 300000000.0,
-     "answer": 451.36
+     "answer": 460.04
     },
     {
-     "q": "In a laboratory, a magnesium line has a wavelength of 518 nm. A galaxy is moving away from the Earth at 4.5 × 10⁶ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
+     "q": "In a laboratory, a magnesium line has a wavelength of 518 nm. A galaxy is moving away from the Earth at 2.1 × 10⁷ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
      "L0": 518,
-     "D": 7.77,
-     "L": 525.77,
-     "V": 4500000.0,
-     "VK": 4500.0,
+     "D": 36.26,
+     "L": 554.26,
+     "V": 21000000.0,
+     "VK": 21000.0,
      "C": 300000000.0,
-     "answer": 525.77
+     "answer": 554.26
     }
    ],
    "feedback": "Rearrange Δλ ÷ λ₀ = v ÷ c to get Δλ = λ₀ × v ÷ c. A galaxy moving away has red-shift, so the wavelength we detect is λ₀ + Δλ. Use v in m/s: km/s × 1000.",
@@ -18062,6 +18437,9 @@
    ],
    "source": "original",
    "band": "add the change to find the new wavelength",
+   "tol": {
+    "abs": 0.5
+   },
    "route": "4PH1"
   },
   {
@@ -18076,64 +18454,64 @@
    },
    "variants": [
     {
-     "q": "In a laboratory, a hydrogen line has a wavelength of 656 nm. A galaxy is moving away from the Earth at 9000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
+     "q": "In a laboratory, a hydrogen line has a wavelength of 656 nm. A galaxy is moving away from the Earth at 15 000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
      "L0": 656,
-     "D": 19.68,
-     "L": 675.68,
-     "V": 9000000.0,
-     "VK": 9000.0,
+     "D": 32.8,
+     "L": 688.8,
+     "V": 15000000.0,
+     "VK": 15000.0,
      "C": 300000000.0,
-     "answer": 675.68
+     "answer": 32.8
     },
     {
-     "q": "In a laboratory, a hydrogen line has a wavelength of 486 nm. A galaxy is moving away from the Earth at 12 000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
+     "q": "In a laboratory, a hydrogen line has a wavelength of 486 nm. A galaxy is moving away from the Earth at 15 000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
      "L0": 486,
-     "D": 19.44,
-     "L": 505.44,
-     "V": 12000000.0,
-     "VK": 12000.0,
+     "D": 24.3,
+     "L": 510.3,
+     "V": 15000000.0,
+     "VK": 15000.0,
      "C": 300000000.0,
-     "answer": 505.44
+     "answer": 24.3
     },
     {
-     "q": "In a laboratory, a sodium line has a wavelength of 589 nm. A galaxy is moving away from the Earth at 4500 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
+     "q": "In a laboratory, a sodium line has a wavelength of 589 nm. A galaxy is moving away from the Earth at 3000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
      "L0": 589,
-     "D": 8.835,
-     "L": 597.835,
-     "V": 4500000.0,
-     "VK": 4500.0,
+     "D": 5.89,
+     "L": 594.89,
+     "V": 3000000.0,
+     "VK": 3000.0,
      "C": 300000000.0,
-     "answer": 597.835
+     "answer": 5.89
     },
     {
-     "q": "In a laboratory, a calcium line has a wavelength of 393 nm. A galaxy is moving away from the Earth at 6000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
+     "q": "In a laboratory, a calcium line has a wavelength of 393 nm. A galaxy is moving away from the Earth at 6000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
      "L0": 393,
      "D": 7.86,
      "L": 400.86,
      "V": 6000000.0,
      "VK": 6000.0,
      "C": 300000000.0,
-     "answer": 400.86
+     "answer": 7.86
     },
     {
-     "q": "In a laboratory, a hydrogen line has a wavelength of 434 nm. A galaxy is moving away from the Earth at 7500 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
+     "q": "In a laboratory, a hydrogen line has a wavelength of 434 nm. A galaxy is moving away from the Earth at 4500 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
      "L0": 434,
-     "D": 10.85,
-     "L": 444.85,
-     "V": 7500000.0,
-     "VK": 7500.0,
+     "D": 6.51,
+     "L": 440.51,
+     "V": 4500000.0,
+     "VK": 4500.0,
      "C": 300000000.0,
-     "answer": 444.85
+     "answer": 6.51
     },
     {
-     "q": "In a laboratory, a magnesium line has a wavelength of 518 nm. A galaxy is moving away from the Earth at 6000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
+     "q": "In a laboratory, a magnesium line has a wavelength of 518 nm. A galaxy is moving away from the Earth at 3000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
      "L0": 518,
-     "D": 10.36,
-     "L": 528.36,
-     "V": 6000000.0,
-     "VK": 6000.0,
+     "D": 5.18,
+     "L": 523.18,
+     "V": 3000000.0,
+     "VK": 3000.0,
      "C": 300000000.0,
-     "answer": 528.36
+     "answer": 5.18
     }
    ],
    "feedback": "Rearrange Δλ ÷ λ₀ = v ÷ c to get Δλ = λ₀ × v ÷ c. A galaxy moving away has red-shift, so the wavelength we detect is λ₀ + Δλ. Use v in m/s: km/s × 1000.",
@@ -18149,11 +18527,10 @@
      "V/C",
      "V/(C*L0)",
      "L0-D",
-     "L0*V/C",
      "L0",
+     "L",
      "L0+L0*VK/C",
      "L0*VK/C",
-     "L0*VK*1000/C",
      "L0-L0*VK*1000/C",
      "L0*C/V",
      "L0+V/C"
@@ -18164,7 +18541,7 @@
     "fix"
    ],
    "source": "original",
-   "band": "velocity in km/s, then find the new wavelength",
+   "band": "velocity in km/s, then find the change in wavelength",
    "route": "4PH1"
   },
   {
@@ -18716,11 +19093,11 @@
    "spec": "P8.16",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. In a laboratory, a sodium line has a wavelength of 589 nm. In light from a galaxy it is red-shifted by 11.78 nm. Take the speed of light as 3.0 × 10⁸ m/s. A student calculates the galaxy's velocity.",
+   "stem": "Spot the error. In a laboratory, a sodium line has a wavelength of 589 nm. In light from a galaxy it is red-shifted by 14.725 nm. Take the speed of light as 3.0 × 10⁸ m/s. A student calculates the galaxy's velocity.",
    "lines": [
     "v ÷ c = λ₀ ÷ Δλ",
-    "v = 589 ÷ 11.78 × 3.0 × 10⁸",
-    "= 1.5 × 10¹⁰ m/s"
+    "v = 589 ÷ 14.725 × 3.0 × 10⁸",
+    "= 1.2 × 10¹⁰ m/s"
    ],
    "wrong": 0,
    "fix": {
@@ -18748,7 +19125,7 @@
      }
     ]
    },
-   "feedback": "Δλ ÷ λ₀ = v ÷ c, so v = 11.78 ÷ 589 × 3.0 × 10⁸ = 6.0 × 10⁶ m/s. The student's answer is faster than light, a sign the equation was upside down.",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c, so v = 14.725 ÷ 589 × 3.0 × 10⁸ = 7.5 × 10⁶ m/s. The student's answer is faster than light, a sign the equation was upside down.",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -18826,7 +19203,7 @@
     "= 518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸)",
     "= 0.777 nm",
     "λ = 518 + 0.777",
-    "= 518.777 nm"
+    "= 518.8 nm"
    ],
    "wrong": 2,
    "fix": {
@@ -18840,21 +19217,21 @@
      {
       "t": "= 77.7 nm",
       "ok": false,
-      "why": "518 × 4.5 × 10⁶ ÷ 3.0 × 10⁸ = 7.77, not 77.7."
+      "why": "That is 10 times too big. 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 0.015, and 518 × 0.015 = 7.77 nm."
      },
      {
-      "t": "= 7.77 m",
+      "t": "= 0.0777 nm",
       "ok": false,
-      "why": "The wavelength was in nm, so the change is in nm too: 7.77 nm."
+      "why": "That is 100 times too small. 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 0.015, and 518 × 0.015 = 7.77 nm."
      },
      {
-      "t": "= 0.777 m",
+      "t": "= 777 nm",
       "ok": false,
-      "why": "Check the power of ten: 518 × 0.015 = 7.77. The unit is nm, like the reference wavelength."
+      "why": "That is 100 times too big: a change larger than the wavelength itself. 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 0.015, and 518 × 0.015 = 7.77 nm."
      }
     ]
    },
-   "feedback": "518 × 4.5 × 10⁶ ÷ 3.0 × 10⁸ = 518 × 0.015 = 7.77 nm (a power-of-ten slip in line 3). The new wavelength is 518 + 7.77 = 525.77 nm.",
+   "feedback": "518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 518 × 0.015 = 7.77 nm (a power-of-ten slip in line 3). The new wavelength is 518 + 7.77 = 525.8 nm.",
    "key_terms": [
     "red-shift",
     "reference wavelength"
@@ -19371,7 +19748,11 @@
      "it moves away at twice the speed",
      "double the speed",
      "moving away at twice the velocity",
-     "it is going away at double speed"
+     "it is going away at double speed",
+     "it is moving away from us more rapidly",
+     "moving away more rapidly",
+     "it is receding more rapidly",
+     "it moves away more rapidly than B"
     ],
     "wrong": [
      "slower",
@@ -19421,6 +19802,15 @@
     ],
     [
      "quickly"
+    ],
+    [
+     "rapidly"
+    ],
+    [
+     "rapid"
+    ],
+    [
+     "speedier"
     ],
     [
      "greater",
@@ -19969,19 +20359,19 @@
       "why": ""
      },
      {
-      "t": "Since then it has been expanding and keeping its temperature.",
-      "ok": false,
-      "why": "As the universe expanded, its energy spread out through more space, so it cooled."
-     },
-     {
       "t": "Since then it has been expanding and getting denser.",
       "ok": false,
       "why": "Expanding spreads the same matter through more space, so the universe gets less dense. It also cools."
      },
      {
-      "t": "Since then it has been expanding and gaining mass.",
+      "t": "Since then it has been contracting and cooling.",
       "ok": false,
-      "why": "Expanding spreads the same matter through more space; it doesn't add mass. The mistake is about temperature: it has cooled."
+      "why": "Cooling is right, but red-shift shows that the universe is expanding, not contracting."
+     },
+     {
+      "t": "Since then it has been contracting and getting denser.",
+      "ok": false,
+      "why": "A shrinking universe would get denser, but red-shift shows the universe is expanding. As it expands it gets less dense, and it cools."
      }
     ]
    },
@@ -20068,13 +20458,20 @@
     "speck",
     "point in space",
     "one point",
-    "very small point"
-   ],
-   "reject": [
+    "very small point",
     "area",
     "tiny area",
+    "small area",
+    "very small area",
     "place",
+    "tiny place",
+    "small place",
     "location",
+    "single location",
+    "small space",
+    "tiny space"
+   ],
+   "reject": [
     "explosion",
     "star",
     "galaxy",
@@ -20104,7 +20501,13 @@
      "dot",
      "spot",
      "single point",
-     "speck"
+     "speck",
+     "area",
+     "tiny area",
+     "small area",
+     "place",
+     "location",
+     "a tiny place"
     ],
     "wrong": [
      "explosion",
@@ -20116,10 +20519,7 @@
      "black hole",
      "gas",
      "supernova",
-     "not a point",
-     "area",
-     "place",
-     "location"
+     "not a point"
     ]
    },
    "feedback": "The Big Bang theory says the universe began from a single point, extremely hot and dense, and has been expanding and cooling ever since.",
@@ -20127,10 +20527,6 @@
     "Big Bang"
    ],
    "reject_why": {
-    "area": "Too vague: use the word point. The universe began from a single point.",
-    "tiny area": "Too vague: use the word point. The universe began from a single point.",
-    "place": "Too vague: use the word point. The universe began from a single point.",
-    "location": "Too vague: use the word point. The universe began from a single point.",
     "explosion": "The Big Bang is often called an explosion, but the question asks what the universe started from: a single point.",
     "bang": "The question asks what the universe started from: a single point.",
     "big bang": "The question asks what the universe started from: a single point.",
@@ -20174,13 +20570,25 @@
     ],
     [
      "speck"
+    ],
+    [
+     "area"
+    ],
+    [
+     "place"
+    ],
+    [
+     "location"
     ]
    ],
    "reject_words": [
     "not",
     "star",
     "galaxy",
-    "explosion"
+    "explosion",
+    "big",
+    "huge",
+    "large"
    ],
    "variants": [
     {
@@ -20448,31 +20856,31 @@
     "The universe started extremely hot and dense.",
     "Since then it has been expanding.",
     "As it expanded, it got denser.",
-    "So today it is much bigger and cooler."
+    "Today it is much bigger and cooler."
    ],
    "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "As it expanded, it got less dense.",
+      "t": "As it expanded, its density decreased.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "As it expanded, its mass got less.",
+      "t": "As it expanded, its mass decreased.",
       "ok": false,
-      "why": "Expanding doesn't remove matter. The same mass spread through more space means it got less dense."
+      "why": "Expanding doesn't remove matter. The same mass spread through more space means its density decreased."
      },
      {
-      "t": "As it cooled, it got denser.",
+      "t": "As it expanded, its mass increased.",
       "ok": false,
-      "why": "The universe cooled because it expanded, and expanding spreads the same matter out: it got less dense."
+      "why": "Expanding doesn't add matter. The same mass spread through more space means its density decreased."
      },
      {
       "t": "As it expanded, its density stayed the same.",
       "ok": false,
-      "why": "The same matter spread through a bigger space means a lower density: it got less dense."
+      "why": "The same matter spread through a bigger space means a lower density: its density decreased."
      }
     ]
    },
@@ -21424,9 +21832,9 @@
       "why": "Shorter waves couldn't become microwaves, which have longer wavelengths. Expansion stretched the radiation to longer wavelengths."
      },
      {
-      "t": "As the universe cooled, the speed of the radiation got lower.",
+      "t": "As the universe contracted, the wavelength of the radiation got shorter.",
       "ok": false,
-      "why": "The radiation still travels at the speed of light. The expansion of the universe has stretched its wavelength."
+      "why": "The universe has been expanding since the Big Bang, not contracting. The expansion stretched the radiation to longer wavelengths."
      }
     ]
    },
@@ -21641,7 +22049,11 @@
      "moveing apart",
      "they are getting further apart from each other",
      "all moving away from each other",
-     "diverging"
+     "diverging",
+     "moving away from all other galaxies",
+     "they are receding from one another",
+     "receding from each other",
+     "each galaxy is moving away from the other galaxies"
     ],
     "wrong": [
      "moving away from us",
@@ -21700,6 +22112,26 @@
      "away",
      "one",
      "another"
+    ],
+    [
+     "away",
+     "all",
+     "other"
+    ],
+    [
+     "away",
+     "other",
+     "galaxies"
+    ],
+    [
+     "receding",
+     "one",
+     "another"
+    ],
+    [
+     "receding",
+     "each",
+     "other"
     ],
     [
      "spreading"
@@ -21867,19 +22299,19 @@
       "why": ""
      },
      {
-      "t": "So the galaxies are all moving towards the Earth: the universe is contracting.",
+      "t": "So the galaxies are all moving away from each other: the Milky Way is the centre.",
       "ok": false,
-      "why": "Red-shift shows galaxies moving away, not towards us."
+      "why": "If every galaxy is moving away from every other, no galaxy is the centre, not even ours. An observer in any galaxy sees the same."
      },
      {
-      "t": "So the galaxies are all moving away from the Milky Way, the centre of the universe.",
+      "t": "So the galaxies are all moving away from one point: the universe is expanding.",
+      "ok": false,
+      "why": "Galaxies aren't flying out from one point in space today. From any galaxy the others are seen moving away, so they are moving away from each other."
+     },
+     {
+      "t": "So the galaxies are all moving away from the Milky Way: it is the centre.",
       "ok": false,
       "why": "No galaxy is the centre: an observer in any galaxy would see the others moving away."
-     },
-     {
-      "t": "So the galaxies are all moving away from one point, the centre of space.",
-      "ok": false,
-      "why": "The Big Bang wasn't an explosion at one place in space. Galaxies are moving apart from each other everywhere, so there is no centre."
      }
     ]
    },
@@ -22106,154 +22538,179 @@
    "stem": "{st}",
    "answer_hint": "A short phrase",
    "accept": [
-    "increasing",
-    "they are increasing",
-    "increases",
-    "they increase",
-    "getting bigger",
-    "they are getting bigger",
-    "getting larger",
-    "they are getting larger",
-    "growing",
-    "they are growing",
-    "getting longer",
-    "becoming larger",
-    "becoming bigger",
-    "increasing in size",
-    "going up",
-    "getting further apart",
-    "galaxies are getting further apart",
-    "the distances are increasing",
-    "increase",
-    "increased",
-    "they have increased",
-    "the galaxies are moving apart",
-    "moving apart",
-    "the universe is expanding",
-    "expanding",
-    "they are expanding"
+    "smaller",
+    "they were smaller",
+    "much smaller",
+    "shorter",
+    "they were shorter",
+    "less",
+    "closer together",
+    "they were closer together",
+    "closer",
+    "galaxies were closer together",
+    "nearer",
+    "nearer together",
+    "the galaxies were closer",
+    "smaller than today",
+    "much shorter",
+    "less far apart",
+    "not as far apart",
+    "they were not as far apart",
+    "not as big",
+    "they were not as big",
+    "not as long",
+    "they were not as long",
+    "very small",
+    "all at one point",
+    "everything was at a single point"
    ],
    "reject": [
-    "decreasing",
-    "decreases",
-    "getting smaller",
-    "getting shorter",
-    "staying the same",
+    "bigger",
+    "larger",
+    "greater",
+    "longer",
+    "further apart",
     "the same",
+    "same",
     "no change",
-    "nothing",
-    "shrinking",
-    "they are decreasing",
-    "constant",
-    "changing",
-    "getting closer"
+    "increasing",
+    "increased",
+    "decreasing",
+    "decreased",
+    "they were moving apart",
+    "moving apart",
+    "expanding",
+    "bigger than today",
+    "further",
+    "more"
    ],
    "tests": {
     "right": [
-     "increasing",
-     "They are increasing",
-     "increasng",
-     "getting bigger",
-     "growing",
-     "the distances are getting larger",
-     "they are getting further apart",
-     "increasing as the universe expands",
-     "the distances increase",
-     "increased",
-     "the galaxies are moving apart",
-     "the universe is expanding"
+     "smaller",
+     "They were smaller",
+     "smallr",
+     "shorter",
+     "closer together",
+     "galaxies were much closer together",
+     "the distances were smaller",
+     "less far apart",
+     "they were not as far apart",
+     "much smaller than today",
+     "nearer each other",
+     "everything was together at one point",
+     "closer"
     ],
     "wrong": [
-     "decreasing",
-     "getting smaller",
-     "staying the same",
+     "bigger",
+     "larger",
+     "further apart",
+     "the same",
      "no change",
-     "shrinking",
-     "not increasing",
-     "getting closer",
-     "constant"
+     "increasing",
+     "decreasing",
+     "expanding",
+     "moving apart",
+     "not smaller",
+     "longer",
+     "more"
     ]
    },
-   "feedback": "Red-shift shows galaxies moving apart, the more distant ones faster, so the distances between galaxies are increasing: the universe is expanding.",
+   "feedback": "Galaxies are moving apart now, so the distances between them are growing. Run time backwards and the distances shrink: long ago galaxies were much closer together, and before that everything was at a single point.",
    "key_terms": [
     "expanding",
-    "red-shift"
+    "red-shift",
+    "Big Bang"
    ],
    "reject_why": {
-    "decreasing": "Red-shift shows galaxies moving apart, so the distances between them are increasing.",
-    "they are decreasing": "Red-shift shows galaxies moving apart, so the distances between them are increasing.",
-    "decreases": "Red-shift shows galaxies moving apart, so the distances between them are increasing.",
-    "getting smaller": "Red-shift shows galaxies moving apart, so the distances between them are increasing.",
-    "getting shorter": "Red-shift shows galaxies moving apart, so the distances between them are increasing.",
-    "shrinking": "Red-shift shows galaxies moving apart, so the distances between them are increasing.",
-    "getting closer": "Red-shift shows galaxies moving apart, not closer: the distances are increasing.",
-    "staying the same": "Galaxies moving apart means the distances between them are increasing.",
-    "the same": "Galaxies moving apart means the distances between them are increasing.",
-    "constant": "Galaxies moving apart means the distances between them are increasing.",
-    "no change": "Galaxies moving apart means the distances between them are increasing.",
-    "nothing": "Galaxies moving apart means the distances between them are increasing.",
-    "changing": "Say how they are changing: increasing."
+    "bigger": "Galaxies are moving apart now, so in the past they were closer together: the distances were smaller.",
+    "larger": "Galaxies are moving apart now, so in the past they were closer together: the distances were smaller.",
+    "greater": "Galaxies are moving apart now, so in the past they were closer together: the distances were smaller.",
+    "longer": "Galaxies are moving apart now, so in the past they were closer together: the distances were smaller.",
+    "further apart": "Galaxies are moving apart now, so in the past they were closer together.",
+    "further": "Galaxies are moving apart now, so in the past they were closer together.",
+    "more": "Galaxies are moving apart now, so in the past the distances were smaller.",
+    "bigger than today": "Galaxies are moving apart now, so in the past the distances were smaller.",
+    "the same": "If galaxies are moving apart, the distances between them were smaller in the past.",
+    "same": "If galaxies are moving apart, the distances between them were smaller in the past.",
+    "no change": "If galaxies are moving apart, the distances between them were smaller in the past.",
+    "increasing": "That is what they are doing now. Compared with today, the distances long ago were smaller.",
+    "increased": "That is what they have done since. Compared with today, the distances long ago were smaller.",
+    "decreasing": "Compare the distances long ago with today's: say they were smaller.",
+    "decreased": "Compare the distances long ago with today's: say they were smaller.",
+    "they were moving apart": "That is true, but say how the distances then compare with today: smaller.",
+    "moving apart": "That is true, but say how the distances then compare with today: smaller.",
+    "expanding": "The universe is expanding, but say how the distances long ago compare with today: smaller."
    },
    "not_with": [
     "S82-20",
     "S82-24",
     "S82-22",
+    "S82-21",
+    "S82-08",
+    "S82-37",
+    "S82-23",
     "S82-02"
    ],
    "accept_if": [
     [
-     "increasing"
+     "smaller"
     ],
     [
-     "increase"
+     "shorter"
     ],
     [
-     "increases"
+     "closer"
     ],
     [
-     "increased"
+     "nearer"
     ],
     [
-     "bigger"
+     "less",
+     "far"
     ],
     [
-     "larger"
+     "one",
+     "point"
     ],
     [
-     "growing"
+     "single",
+     "point"
     ],
     [
-     "further",
+     "less",
      "apart"
     ],
     [
-     "longer"
+     "decreasing",
+     "back"
     ],
     [
-     "apart"
+     "decrease",
+     "back"
     ],
     [
-     "expanding"
-    ],
-    [
-     "expands"
+     "shrink",
+     "back"
     ]
    ],
    "reject_words": [
     "not",
-    "decreasing",
-    "decrease",
-    "smaller",
-    "shorter",
-    "closer",
-    "same"
+    "bigger",
+    "larger",
+    "greater",
+    "longer",
+    "further",
+    "same",
+    "more",
+    "increasing",
+    "increased"
    ],
    "variants": [
     {
-     "st": "Distant galaxies in every direction show red-shift, and the more distant they are, the larger it is. What is happening to the distances between galaxies?"
+     "st": "Distant galaxies in every direction show red-shift, and the more distant they are, the larger it is. Compared with today, what were the distances between galaxies like billions of years ago?"
     },
     {
-     "st": "Red-shift shows that almost every galaxy is moving away from every other galaxy. Over time, what is happening to the distances between them?"
+     "st": "Red-shift shows that galaxies are moving apart today. Compared with today, what were the distances between galaxies like billions of years ago?"
     }
    ],
    "use": [

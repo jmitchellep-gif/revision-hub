@@ -19165,9 +19165,9 @@
      "why": ""
     },
     {
-     "t": "It has no electrons at all in its atoms.",
+     "t": "Its electrons are too heavy to be moved.",
      "ok": false,
-     "why": "Every atom has electrons. In an insulator they are held in place, so there are no free electrons to carry charge."
+     "why": "Electrons are very light. In an insulator they can't move because they are held in place in the atoms: there are no free electrons."
     },
     {
      "t": "It is already charged, so no more can flow.",
@@ -19313,9 +19313,9 @@
      "why": "Metals do have free electrons: that is why they conduct. Charge moved by rubbing flows away through the metal and her body."
     },
     {
-     "t": "The rubbing makes the rod too hot to hold a charge.",
+     "t": "Her hand rubs the charge off as fast as the cloth adds it.",
      "ok": false,
-     "why": "Rubbing warms the rod a little, but that doesn't stop it holding charge. The charge flows away through the metal and her body."
+     "why": "Her hand only holds the rod; it doesn't rub it. The charge flows away because the metal and her body conduct it to or from the ground."
     },
     {
      "t": "Charge flows back into the cloth as soon as rubbing stops.",
@@ -19543,19 +19543,19 @@
      "why": ""
     },
     {
-     "t": "Hold it near a charged rod for a while.",
+     "t": "Rub it firmly with a damp cloth.",
      "ok": false,
-     "why": "Holding it near a charged rod doesn't leave it charged. Rubbing with a dry cloth moves electrons between the cloth and the rod."
+     "why": "Water lets charge flow, so charge moved by rubbing leaks away through the damp cloth and her hand. Use a dry cloth."
     },
     {
-     "t": "Connect it to a battery for a while.",
+     "t": "Wrap it tightly in a dry cloth.",
      "ok": false,
-     "why": "The rod is an insulator, so a battery can't drive charge onto it. Rubbing with a cloth charges it."
+     "why": "Wrapping doesn't rub the rod, so no electrons are moved. Friction is needed: rub it with a dry cloth."
     },
     {
-     "t": "Rub it firmly against a brick wall.",
+     "t": "Wrap it tightly in a damp cloth.",
      "ok": false,
-     "why": "A rough wall scrapes the rod rather than rubbing it evenly, and damp brick can let charge flow away. Rub it with a dry cloth."
+     "why": "Wrapping doesn't rub the rod, so no electrons are moved, and a damp cloth would let any charge leak away. Rub it with a dry cloth."
     }
    ],
    "feedback": "Charge an insulating rod by rubbing it with a dry cloth (for example a woollen or cotton duster). Friction moves electrons between the cloth and the rod.",
@@ -19796,38 +19796,41 @@
      "why": ""
     },
     {
-     "t": "The ruler used to read the distance",
+     "t": "{ivc}",
      "ok": false,
-     "why": "Any accurate ruler gives the same reading, so changing it wouldn't change how far the ball moves."
+     "why": "That is what she changes on purpose: the independent variable. It can't also be kept the same."
     },
     {
-     "t": "The colour of the thread holding the ball",
+     "t": "How far the hanging ball moves each time",
      "ok": false,
-     "why": "The colour of the thread has no effect on the force, so it wouldn't change how far the ball moves."
+     "why": "That is what she measures: the dependent variable. It is her result, so it can't be kept the same."
     },
     {
-     "t": "The person who reads the ruler each time",
+     "t": "Which hand she holds the rod in each time",
      "ok": false,
-     "why": "A different person reading carefully gets the same result, so this wouldn't change how far the ball moves."
+     "why": "Her hand holds the insulating rod at one end and doesn't change its charge, so it wouldn't change how far the ball moves."
     }
    ],
-   "feedback": "A control variable that matters is one that would change the result if it changed, such as {key2}. Trivial things like using the same ruler or thread don't count.",
+   "feedback": "A control variable is one that would change the result if it changed, such as {key2}, so it is kept the same. {ivc} is what she changes (independent variable), and how far the ball moves is what she measures (dependent variable).",
    "key_terms": [
     "control variable"
    ],
    "variants": [
     {
      "iv": "the material of the rod",
+     "ivc": "The material of the rod",
      "key": "The distance from the rod to the ball",
      "key2": "the distance from the rod to the ball"
     },
     {
      "iv": "the distance from the rod to the ball",
+     "ivc": "The distance from the rod to the ball",
      "key": "The number of times the rod is rubbed",
      "key2": "the number of times the rod is rubbed"
     },
     {
      "iv": "the type of cloth used",
+     "ivc": "The type of cloth used",
      "key": "The number of times the rod is rubbed",
      "key2": "the number of times the rod is rubbed"
     }
@@ -20104,14 +20107,14 @@
      "why": "An anomalous reading would pull the mean away from the true value, so leave it out of the mean."
     },
     {
-     "t": "Use it on its own, as it is the largest reading.",
+     "t": "Leave it out of the mean, but still divide by four.",
      "ok": false,
-     "why": "The other three readings agree, so the odd one out is the one most likely to be wrong."
+     "why": "With one reading left out, only three remain: add them and divide by 3, not 4."
     },
     {
-     "t": "Add it to the smallest reading, then halve the total.",
+     "t": "Keep it in the mean, but give the mean to fewer figures.",
      "ok": false,
-     "why": "That still lets the anomaly change the result. Leave it out and take the mean of the others."
+     "why": "Rounding doesn't remove the anomaly's effect: it still pulls the mean away from the true value. Leave it out."
     }
    ],
    "feedback": "An anomalous result doesn't fit the pattern of the others. Leave it out of the mean, and repeat that test if you can.",
@@ -20237,7 +20240,7 @@
    "lines": [
     "Rub an acetate rod with a dry cloth.",
     "Hold the rod just above some small pieces of paper.",
-    "If the paper is pushed away, the rod is charged.",
+    "The paper will be pushed away by the charged rod.",
     "Repeat with other cloths and compare."
    ],
    "wrong": 2,
@@ -20245,24 +20248,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "If the paper is pulled up to it, the rod is charged.",
+      "t": "The paper will be pulled up to the charged rod.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "If the paper is pulled up to it, the rod is negative.",
+      "t": "The paper will be pulled up only by a negative rod.",
       "ok": false,
-      "why": "A rod of either charge pulls the paper up, so this shows only that the rod is charged, not which charge it has."
+      "why": "A rod of either charge pulls the uncharged paper up, not just a negative one."
      },
      {
-      "t": "If the paper is pushed away, the rod is positive.",
+      "t": "The paper will be pushed away only by a positive rod.",
       "ok": false,
-      "why": "The paper is uncharged, so a rod of either charge pulls it up rather than pushing it away."
+      "why": "The paper is uncharged, so even a positive rod pulls it up rather than pushing it away."
      },
      {
-      "t": "If the paper is pushed away, the rod is uncharged.",
+      "t": "The paper will be pushed away only by a negative rod.",
       "ok": false,
-      "why": "An uncharged rod exerts no force on the paper, so it couldn't push it away. A charged rod pulls the paper up."
+      "why": "The paper is uncharged, so even a negative rod pulls it up rather than pushing it away."
      }
     ]
    },
@@ -21353,7 +21356,7 @@
    "lines": [
     "The rod and the silk start uncharged.",
     "Rubbing moves electrons from the rod onto the silk.",
-    "So the silk now has more electrons than protons.",
+    "So the silk is now negatively charged.",
     "So the rod gains positive charge from the silk."
    ],
    "wrong": 3,
@@ -21674,7 +21677,15 @@
     "attracting",
     "attracts",
     "a pulling force",
-    "attractive electrostatic force"
+    "attractive electrostatic force",
+    "attraction not repulsion",
+    "an attraction not a repulsion",
+    "not repulsion",
+    "not a repulsion",
+    "attraction not a repulsion",
+    "it is an attraction not a repulsion",
+    "not repel",
+    "they dont repel"
    ],
    "reject": [
     "repulsion",
@@ -21708,7 +21719,12 @@
      "an attractive electrostatic force",
      "they pull towards each other",
      "an attraction",
-     "attraction, as unlike charges attract"
+     "attraction, as unlike charges attract",
+     "attraction not repulsion",
+     "attraction, not repulsion",
+     "an attraction, not a repulsion",
+     "not repulsion",
+     "not a repulsion"
     ],
     "wrong": [
      "repulsion",
@@ -21722,7 +21738,9 @@
      "they repel each other",
      "a repulsion",
      "electrostatic",
-     "neither"
+     "neither",
+     "repulsion not attraction",
+     "not attraction"
     ]
    },
    "feedback": "Unlike (opposite) charges attract. A positive rod and a negative ball pull towards each other.",
@@ -22365,8 +22383,6 @@
     "electrostatic attraction",
     "electrostatic repulsion",
     "static force",
-    "static",
-    "static electricity",
     "electric",
     "electrical",
     "static electric force",
@@ -22394,7 +22410,9 @@
     "reaction force",
     "electromagnetic",
     "electromagnetic force",
-    "electromagnetism"
+    "electromagnetism",
+    "static",
+    "static electricity"
    ],
    "tests": {
     "right": [
@@ -22403,7 +22421,7 @@
      "electrostatik",
      "electro static",
      "electric force",
-     "static",
+     "static force",
      "electrostatic forces",
      "electrical force",
      "a non-contact electrostatic force"
@@ -22417,7 +22435,9 @@
      "tension",
      "non-contact",
      "electromagnetic",
-     "electromagnetic force"
+     "electromagnetic force",
+     "static",
+     "static electricity"
     ]
    },
    "feedback": "The force between charged objects is the electrostatic force. It is a non-contact force: like charges repel and unlike charges attract.",
@@ -22442,7 +22462,9 @@
     "strong force": "Between charged objects the force is the electrostatic force.",
     "tension": "Between charged objects the force is the electrostatic force.",
     "upthrust": "Between charged objects the force is the electrostatic force.",
-    "reaction force": "Between charged objects the force is the electrostatic force."
+    "reaction force": "Between charged objects the force is the electrostatic force.",
+    "static": "That's the charge. Name the force: the electrostatic force.",
+    "static electricity": "That's the charge. Name the force: the electrostatic force."
    },
    "accept_if": [
     [
@@ -23187,9 +23209,9 @@
       "why": ""
      },
      {
-      "t": "So the shirt gains electrons and becomes positive.",
+      "t": "So the shirt loses electrons and becomes positive.",
       "ok": false,
-      "why": "Electrons are negative, so gaining them makes the shirt negative, not positive."
+      "why": "Line 2 says electrons moved onto the shirt, so it gained them and is negative."
      },
      {
       "t": "So the shirt gains protons and becomes positive.",
@@ -23563,9 +23585,9 @@
      "why": "The charge builds up on the outside of the vehicle and the hose, away from the electronics. The danger is a spark igniting the fuel vapour."
     },
     {
-     "t": "Friction heats the hose until it is hot enough to start a fire.",
+     "t": "Charge builds up and heats the hose enough to start a fire.",
      "ok": false,
-     "why": "The rubbing doesn't make enough heat to start a fire. The danger is a spark from the built-up charge igniting the fuel vapour."
+     "why": "Built-up charge doesn't heat the hose enough to start a fire. The danger is a spark from the charge igniting the fuel vapour."
     }
    ],
    "feedback": "Fuel rubbing on the hose moves electrons, so charge builds up. If it builds up enough, a spark could jump and ignite the fuel vapour, causing an explosion or fire.",
@@ -24046,6 +24068,11 @@
      "why": ""
     },
     {
+     "t": "Charge flows through the strip slowly, so it does no harm.",
+     "ok": false,
+     "why": "Copper is a very good conductor, so charge flows through it easily and quickly. The strip gives it an easy path down into the ground."
+    },
+    {
      "t": "The strip stores the charge until the storm passes.",
      "ok": false,
      "why": "The strip is a conductor connected to the ground: it carries the charge away, it doesn't store it."
@@ -24054,11 +24081,6 @@
      "t": "The strip insulates it, so the charge can't get in.",
      "ok": false,
      "why": "Copper is a conductor, not an insulator. It gives the charge an easy path to the ground."
-    },
-    {
-     "t": "The strip repels lightning, so it strikes elsewhere.",
-     "ok": false,
-     "why": "The strip doesn't push lightning away. It carries the charge down into the ground."
     }
    ],
    "feedback": "A thick copper strip connected to the ground gives charge an easy, low-resistance path to earth, so it doesn't pass through the building or structure.",
@@ -24293,19 +24315,19 @@
      "why": ""
     },
     {
-     "t": "The wire takes several minutes to start working.",
+     "t": "Charge builds up only once the tanks are full.",
      "ok": false,
-     "why": "A metal wire conducts as soon as it is connected. It goes on first because charge builds up from the moment fuel flows."
+     "why": "Charge builds up from the moment fuel starts to rub on the hose, not just at the end. So the wire must already be connected."
     },
     {
-     "t": "The wire stops conducting once fuel vapour is near.",
+     "t": "Charge can flow away only while the fuel is still.",
      "ok": false,
-     "why": "Fuel vapour doesn't stop a metal wire conducting. The wire goes on first because charge builds up from the start."
+     "why": "A metal earth wire lets charge flow away whether or not the fuel is moving. It goes on first because charge builds up as soon as fuel flows."
     },
     {
-     "t": "The aircraft must be empty for the wire to work.",
+     "t": "The flowing fuel carries the charge away itself.",
      "ok": false,
-     "why": "The wire works whatever is in the tanks. It goes on first because charge builds up as soon as fuel flows."
+     "why": "Fuel is a poor conductor, so it doesn't carry the charge away: fuel rubbing on the hose is what builds the charge up. Earth the aircraft first."
     }
    ],
    "feedback": "Charge builds up as soon as fuel rubs on the hose, so the aircraft must already be earthed when the fuel starts to flow.",
@@ -24833,7 +24855,7 @@
      "why": ""
     },
     {
-     "t": "Making each drop smaller, with less mass",
+     "t": "Giving each drop less mass but the same charge",
      "ok": true,
      "why": ""
     },
@@ -24853,7 +24875,7 @@
      "why": "Earthed plates are uncharged, so they don't deflect the drop at all."
     }
    ],
-   "feedback": "A bigger charge on the drop or a bigger voltage on the plates gives a bigger force. A smaller mass is accelerated more by the same force. Both give more deflection.",
+   "feedback": "A bigger charge on the drop or a bigger voltage on the plates gives a bigger force. A smaller mass with the same charge is accelerated more by the same force. Each gives more deflection.",
    "key_terms": [
     "inkjet printer"
    ],
@@ -25058,19 +25080,19 @@
     "q": "What does the earth connection do?",
     "options": [
      {
-      "t": "Lets charge flow away, so the panel stays neutral",
+      "t": "Lets charge flow between the panel and earth",
       "ok": true,
       "why": ""
      },
      {
       "t": "Gives the panel the same charge as the paint",
       "ok": false,
-      "why": "Earthing does the opposite: charge flows to or from the ground so the panel can't build up a charge."
+      "why": "Earthing does the opposite: charge flows to or from the ground, so the panel can't build up a charge like the paint's."
      },
      {
       "t": "Stops any charge reaching the panel at all",
       "ok": false,
-      "why": "Charge arrives with every drop. The earth connection lets it flow away so the panel stays neutral."
+      "why": "Charge arrives with every drop. The earth connection lets it flow to the ground, so it doesn't build up on the panel."
      }
     ]
    },
@@ -25081,13 +25103,13 @@
       "t": "The panel can't build up a charge that would repel the paint.",
       "ok": true,
       "why": "",
-      "sup": "Lets charge flow away, so the panel stays neutral"
+      "sup": "Lets charge flow between the panel and earth"
      },
      {
       "t": "It is mainly there to stop the painter getting an electric shock.",
       "ok": false,
       "why": "Earthing does help safety, but here its job is to stop the panel charging up like the paint and repelling it.",
-      "sup": "Lets charge flow away, so the panel stays neutral"
+      "sup": "Lets charge flow between the panel and earth"
      },
      {
       "t": "A panel charged like the paint pulls more of the paint onto it.",
@@ -25103,7 +25125,7 @@
      }
     ]
    },
-   "feedback": "Earthing lets electrons flow up or down the earth wire, so the panel stays neutral. If the panel charged up like the paint, it would start repelling the drops.",
+   "feedback": "Earthing lets charge flow to or from the ground, so the panel can't build up a charge like the paint's and repel the drops. The charged drops are still attracted to the earthed metal.",
    "key_terms": [
     "earthing",
     "like charges"
@@ -25388,7 +25410,8 @@
     "attract"
    ],
    "not_with": [
-    "S72-32"
+    "S72-32",
+    "S72-31"
    ],
    "use": [
     "check",
@@ -25592,9 +25615,9 @@
       "why": "The electrostatic force acts without touching. The drops are steered as they pass between the plates."
      },
      {
-      "t": "The plates exert a magnetic force only on drops that touch them.",
+      "t": "The plates exert a frictional force only on drops that touch them.",
       "ok": false,
-      "why": "Charged plates and charged drops exert electrostatic forces, not magnetic ones, and these act without touching."
+      "why": "Friction needs rubbing, and the drops don't touch the plates. The charged plates pull or push each drop without touching: an electrostatic force."
      },
      {
       "t": "The plates exert a frictional force on each drop.",

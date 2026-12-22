@@ -94,7 +94,8 @@ typed("S80-02", "P8.11", 1, "Complete the sentence. Absolute magnitude is the br
        "set distance", "given", "chosen", "certain", "certain distance", "equal", "equal distance"],
       ["close", "far", "large", "small", "short", "long", "known", "different", "great", "big", "near", "average", "real", "measured", "light year", "1 light year",
        "infinite", "huge", "closer", "further"],
-      ["standard", "Standard", "standrad", "fixed", "set", "a set", "the same", "same", "10 parsecs", "ten parsecs", "32.6 light years", "standard distance", "agreed", "certain", "a certain distance", "equal"],
+      ["standard", "Standard", "standrad", "fixed", "set", "a set", "the same", "same", "10 parsecs", "ten parsecs", "32.6 light years", "standard distance", "agreed", "certain", "a certain distance", "equal",
+       "standardised", "a standardised", "standardized"],
       ["close", "far", "large", "known", "different", "short", "near", "real", "average", "huge", "not standard", "light year"],
       "Absolute magnitude imagines every star at the same standard distance (10 parsecs, about 32.6 light years). Then differences in brightness come only from the light the stars give out.",
       ["absolute magnitude", "standard distance"],
@@ -118,7 +119,7 @@ typed("S80-02", "P8.11", 1, "Complete the sentence. Absolute magnitude is the br
           "average": "The distance isn't an average of real distances. It is one agreed, standard distance for every star.",
           "light year": "The standard distance is 10 parsecs, about 32.6 light years, not 1 light year. The word needed is standard.",
           "1 light year": "The standard distance is 10 parsecs, about 32.6 light years, not 1 light year. The word needed is standard."},
-      accept_if=[["standard"], ["fixed"], ["same"], ["parsecs"], ["parsec"], ["32.6"], ["constant"], ["uniform"], ["specific"], ["particular"], ["certain"], ["equal"]],
+      accept_if=[["standard"], ["standardised"], ["standardized"], ["fixed"], ["same"], ["parsecs"], ["parsec"], ["32.6"], ["constant"], ["uniform"], ["specific"], ["particular"], ["certain"], ["equal"]],
       reject_words=["not", "different", "real"],
       not_with=["S80-01", "S80-61"])
 
@@ -193,10 +194,10 @@ mcq("S80-08", "P8.11", 3, "Stars {a} and {b} look equally bright from the Earth.
     not_with=["S80-07", "S80-64"])
 
 mcq("S80-09", "P8.11", 3, "Star X has an absolute magnitude of {m}. Suppose star X were moved to twice its present distance from the Earth. What would happen to its absolute magnitude?",
-    [o("It would be the same number", True),
-     o("It would be a larger number", why="The star would look dimmer from the Earth, but absolute magnitude always uses the same standard distance, so it stays {m}."),
-     o("It would be a smaller number", why="Absolute magnitude doesn't depend on the star's real distance: it is the brightness at a standard distance, so it stays {m}."),
-     o("It would be twice the number", why="Doubling the distance doesn't double anything here: absolute magnitude is the brightness at a standard distance, so it stays {m}.")],
+    [o("It would stay the same, because it uses a standard distance", True),
+     o("It would stay the same, because it would look just as bright", why="From twice as far away the star would look dimmer. Its absolute magnitude still stays {m}, because it is the brightness at a standard distance, not at its real distance."),
+     o("It would become larger, because the star would look dimmer", why="The star would look dimmer from the Earth, but absolute magnitude always uses the same standard distance, so it stays {m}."),
+     o("It would become smaller, because the star would look dimmer", why="Absolute magnitude doesn't depend on the star's real distance: it is the brightness at a standard distance, so it stays {m}.")],
     "Absolute magnitude imagines the star at a standard distance, so moving it doesn't change it: still {m}. Only how bright it looks from the Earth would change.",
     ["absolute magnitude", "standard distance"],
     variants=[{"m": "−1"}, {"m": "+3"}, {"m": "−4"}],
@@ -227,7 +228,7 @@ spot("S80-11", "P8.11", 2, "Star A has an absolute magnitude of −3. Star B has
       "So star B gives out more light than star A."], 1,
      [o("The lower the absolute magnitude, the brighter the star.", True),
       o("The lower the absolute magnitude, the dimmer the star.", why="That says the same as the student's line, the other way round. On the magnitude scale, lower (more negative) means brighter."),
-      o("The larger the absolute magnitude, the closer the star.", why="Absolute magnitude imagines every star at the same distance, so it doesn't show how close a star is."),
+      o("The lower the absolute magnitude, the closer the star.", why="Absolute magnitude imagines every star at the same distance, so it doesn't show how close a star is. A lower value means a brighter star."),
       o("The larger the absolute magnitude, the hotter the star.", why="Absolute magnitude is about brightness, not temperature. A lower value means a brighter star.")],
      "Line 2 has the scale backwards: the lower (more negative) the absolute magnitude, the brighter the star. So star A, at −3, gives out more light than star B, at +6.",
      ["absolute magnitude", "brightness"], carried=[2], not_with=["S80-05", "S80-12"])
@@ -403,7 +404,7 @@ spot("S80-25", "P8.12", 2, "A student describes the axes of an HR diagram.",
       "So red giants, which are cool and bright, are in the top left."], 2,
      [o("Surface temperature decreases from left to right.", True),
       o("Surface temperature decreases from right to left.", why="That says the same as the student's line: hottest on the right. Temperature decreases from left to right, with the hottest stars on the left."),
-      o("Surface temperature increases from bottom to top.", why="Temperature runs across the diagram, not up it: it decreases from left to right."),
+      o("Surface temperature decreases from top to bottom.", why="Temperature runs across the diagram, not up and down it: it decreases from left to right."),
       o("Absolute magnitude increases from right to left.", why="Absolute magnitude is on the vertical axis. Temperature runs across, decreasing to the right.")],
      "Line 3 is backwards: surface temperature decreases from left to right, with the hottest stars on the left. So the cool, bright red giants are in the top right.",
      ["HR diagram", "surface temperature", "red giant"], carried=[3], not_with=["S80-14", "S80-15", "S80-26", "S80-62"])
@@ -525,9 +526,9 @@ spot("S80-63", "P8.12", 2, "A student describes where three types of star are on
       "White dwarfs are in the bottom right, because they are hot and dim.",
       "Red giants are in the top right, because they are cool and bright."], 1,
      [o("White dwarfs are in the bottom left, because they are hot and dim.", True),
-      o("White dwarfs are in the bottom right, because they are cool and dim.", why="White dwarfs are hot, not cool. Hot stars are on the left: right is the cool side."),
+      o("White dwarfs are in the bottom left, because they are hot and bright.", why="White dwarfs are dim, not bright: they are small, so they give out little light. That is why they are at the bottom."),
       o("White dwarfs are in the top left, because they are hot and dim.", why="The top is where the brightest stars are. Dim stars are at the bottom."),
-      o("White dwarfs are in the bottom left, because they are cool and dim.", why="Bottom left is the right place, but white dwarfs are hot: that is why they are on the left.")],
+      o("White dwarfs are in the top left, because they are hot and bright.", why="Hot, bright stars are in the top left, but white dwarfs are dim, so they are at the bottom left.")],
      "Hot means left and dim means bottom, so white dwarfs are in the bottom left. The top right is for cool, bright red giants.",
      ["HR diagram", "white dwarf", "red giant"], practice=True)
 
@@ -539,7 +540,7 @@ spot("S80-64", "P8.11", 3, "Star P has an absolute magnitude of −3. Star Q has
      [o("P has the lower absolute magnitude, so P gives out more light than Q.", True),
       o("P has the higher absolute magnitude, so P gives out less light than Q.", why="−3 is lower than +2, so P has the lower absolute magnitude. Lower means brighter: P gives out more light."),
       o("P has the lower absolute magnitude, so P gives out the same light as Q.", why="Different absolute magnitudes mean different amounts of light given out. Looking equally bright comes from their different distances."),
-      o("P has the higher absolute magnitude, so P is closer than Q.", why="−3 is lower than +2. And absolute magnitude imagines every star at the same standard distance, so it says nothing about how close a star really is.")],
+      o("P has the higher absolute magnitude, so P gives out more light than Q.", why="−3 is lower than +2, so P has the lower absolute magnitude, not the higher. A lower absolute magnitude is why P gives out more light.")],
      "The magnitude scale runs backwards: P's lower value (−3) means it gives out more light than Q. To look only as bright as Q, P must be further away, so line 4 is wrong because of line 2.",
      ["absolute magnitude", "standard distance"], carried=[3], practice=True)
 
@@ -637,7 +638,7 @@ mcq("S81-07", "P8.15", 2, "A {veh} sounds its {sound} at a steady frequency as i
     [o("Higher than given out as it comes closer, then lower as it moves away", True),
      o("Lower than given out as it comes closer, then the same as it moves away", why="Waves from a source moving towards you are squashed: higher frequency. Moving away stretches them: lower frequency."),
      o("Higher than given out as it comes closer, then the same as it moves away", why="Moving away also changes the frequency: it stretches the waves, so the frequency is lower."),
-     o("The same as given out the whole time, because the {sound} doesn't change", why="The {sound} doesn't change, but its movement changes the frequency the person hears.")],
+     o("Lower than given out as it comes closer, then higher as it moves away", why="That is the wrong way round. Coming closer squashes the waves: higher frequency. Moving away stretches them: lower frequency.")],
     "A source moving towards you squashes its waves (higher frequency); moving away stretches them (lower frequency). Light from galaxies behaves the same way.",
     ["frequency", "wavelength"],
     variants=[{"veh": "train", "sound": "horn"}, {"veh": "police car", "sound": "siren"}, {"veh": "ambulance", "sound": "siren"}])
@@ -711,25 +712,28 @@ for it in items:
 # ---- S81-12 find the change / the observed wavelength / v given in km/s ----
 v = []
 for L0, z, b in [(656, 0.01, 0), (486, 0.02, 0), (589, 0.005, 0), (393, 0.03, 0), (434, 0.04, 0), (518, 0.015, 0),
-                 (656, 0.02, 1), (486, 0.01, 1), (589, 0.03, 1), (393, 0.025, 1), (434, 0.04, 1), (518, 0.015, 1),
-                 (656, 0.03, 2), (486, 0.04, 2), (589, 0.015, 2), (393, 0.02, 2), (434, 0.025, 2), (518, 0.02, 2)]:
+                 (656, 0.06, 1), (486, 0.07, 1), (589, 0.05, 1), (393, 0.08, 1), (434, 0.06, 1), (518, 0.07, 1),
+                 (656, 0.05, 2), (486, 0.05, 2), (589, 0.01, 2), (393, 0.02, 2), (434, 0.015, 2), (518, 0.01, 2)]:
     D = _r(L0 * z)
     L = _r(L0 + D)
     vv = _r(z * C)
     vk = _r(vv / 1000)
     if b == 2:
-        q = "In a laboratory, %s has a wavelength of %d nm. A galaxy is moving away from the Earth at %s km/s. %s Calculate the wavelength of this line in the light from the galaxy." % (_LINE[L0], L0, _n(vk), _CS)
+        q = "In a laboratory, %s has a wavelength of %d nm. A galaxy is moving away from the Earth at %s km/s. %s Calculate the change in wavelength of this line in the light from the galaxy." % (_LINE[L0], L0, _n(vk), _CS)
     else:
         q = "In a laboratory, %s has a wavelength of %d nm. A galaxy is moving away from the Earth at %s m/s. %s Calculate the %s." % (
             _LINE[L0], L0, _sf(vv, 1), _CS, "change in wavelength of this line in the light from the galaxy" if b == 0 else "wavelength of this line in the light from the galaxy")
-    v.append({"q": q, "L0": L0, "D": D, "L": L, "V": vv, "VK": vk, "C": C, "answer": D if b == 0 else L, "_b": b})
+    v.append({"q": q, "L0": L0, "D": D, "L": L, "V": vv, "VK": vk, "C": C, "answer": L if b == 1 else D, "_b": b})
 numeric("S81-12", "P8.16", 2, "{q}", "nm", v,
         "Rearrange Δλ ÷ λ₀ = v ÷ c to get Δλ = λ₀ × v ÷ c. A galaxy moving away has red-shift, so the wavelength we detect is λ₀ + Δλ. Use v in m/s: km/s × 1000.",
         ["red-shift", "reference wavelength", "speed of light", "rearranging"],
-        wrong_from=["C*L0/V", "V/C", "V/(C*L0)", "L0-D", "L0*V/C", "L0", "L0+L0*VK/C", "L0*VK/C", "L0*VK*1000/C", "L0-L0*VK*1000/C", "L0*C/V", "L0+V/C"])
-_split_by("S81-12", notes=("find the change in wavelength", "add the change to find the new wavelength", "velocity in km/s, then find the new wavelength"), levels=(2, 2, 3))
+        wrong_from=["C*L0/V", "V/C", "V/(C*L0)", "L0-D", "L0*V/C", "L0", "L", "L0+L0*VK/C", "L0*VK/C", "L0*VK*1000/C", "L0-L0*VK*1000/C", "L0*C/V", "L0+V/C"])
+_split_by("S81-12", notes=("find the change in wavelength", "add the change to find the new wavelength", "velocity in km/s, then find the change in wavelength"), levels=(2, 2, 3))
 _prune("S81-12")
 _set("S81-12a", level=1)
+# The new wavelength (420-700 nm) hides a shift of 26-40 nm, so 0.5% of it (2-3.5 nm) would pass wrong shifts.
+# Mark it to 0.5 nm instead: a fair 3 s.f. answer is still right, and the shift itself must be right to about 1-2%.
+_set("S81-12b", tol={"abs": 0.5})
 
 v = []
 for L0, z in [(656, 0.02), (486, 0.025), (589, 0.03), (393, 0.04), (434, 0.035), (518, 0.05)]:
@@ -887,7 +891,8 @@ typed("S81-27", "P8.17", 2, "Galaxy A is twice as far from the Earth as galaxy B
        "moving away slower", "it is further", "red"],
       ["faster", "Moving away faster", "fastr", "it moves away faster", "it's moving away faster than B", "higher speed", "greater speed away from us",
        "moving away more quickly", "twice as fast", "faster away from us", "it is receding faster", "it moves away at twice the speed",
-       "double the speed", "moving away at twice the velocity", "it is going away at double speed"],
+       "double the speed", "moving away at twice the velocity", "it is going away at double speed", "it is moving away from us more rapidly",
+       "moving away more rapidly", "it is receding more rapidly", "it moves away more rapidly than B"],
       ["slower", "same speed", "it is further away", "towards us", "closer", "older", "not faster", "moving away slower", "moving towards us faster"],
       "A larger red-shift means a galaxy is moving away faster. More distant galaxies show larger red-shifts, so they are moving away from us faster.",
       ["red-shift", "distance"],
@@ -905,7 +910,7 @@ typed("S81-27", "P8.17", 2, "Galaxy A is twice as far from the Earth as galaxy B
           "older": "Red-shift tells you about movement: A is moving away faster.",
           "hotter": "Red-shift tells you about movement, not temperature: A is moving away faster.",
           "red": "Say how it is moving: away from us, faster than B."},
-      accept_if=[["faster"], ["quicker"], ["quickly"], ["greater", "speed"], ["higher", "speed"], ["greater", "velocity"], ["higher", "velocity"], ["twice", "fast"], ["twice", "speed"], ["twice", "velocity"],
+      accept_if=[["faster"], ["quicker"], ["quickly"], ["rapidly"], ["rapid"], ["speedier"], ["greater", "speed"], ["higher", "speed"], ["greater", "velocity"], ["higher", "velocity"], ["twice", "fast"], ["twice", "speed"], ["twice", "velocity"],
                  ["double", "speed"], ["double", "velocity"], ["double", "fast"]],
       reject_words=["slower", "not", "towards", "same", "less", "lower"],
       not_with=["S81-21", "S81-22", "S81-23", "S81-28"])
@@ -923,13 +928,13 @@ spot("S81-28", "P8.17", 2, "A student describes what astronomers find when they 
      ["red-shift", "distance"], carried=[3], not_with=["S81-21", "S81-22", "S81-23", "S81-27"])
 
 # ---- S81 Spot the error practice set ----
-spot("S81-61", "P8.16", 2, "In a laboratory, a sodium line has a wavelength of 589 nm. In light from a galaxy it is red-shifted by 11.78 nm. " + _CS + " A student calculates the galaxy's velocity.",
-     ["v ÷ c = λ₀ ÷ Δλ", "v = 589 ÷ 11.78 × 3.0 × 10⁸", "= 1.5 × 10¹⁰ m/s"], 0,
+spot("S81-61", "P8.16", 2, "In a laboratory, a sodium line has a wavelength of 589 nm. In light from a galaxy it is red-shifted by 14.725 nm. " + _CS + " A student calculates the galaxy's velocity.",
+     ["v ÷ c = λ₀ ÷ Δλ", "v = 589 ÷ 14.725 × 3.0 × 10⁸", "= 1.2 × 10¹⁰ m/s"], 0,
      [o("v ÷ c = Δλ ÷ λ₀", True),
       o("v × c = Δλ ÷ λ₀", why="The equation is a ratio: v ÷ c, not v × c."),
       o("v × c = λ₀ ÷ Δλ", why="The left side should be v ÷ c, and the right side is still upside down: Δλ ÷ λ₀ = v ÷ c."),
       o("v ÷ c = λ₀ × Δλ", why="Both sides are ratios: change in wavelength ÷ reference wavelength = velocity ÷ speed of light.")],
-     "Δλ ÷ λ₀ = v ÷ c, so v = 11.78 ÷ 589 × 3.0 × 10⁸ = 6.0 × 10⁶ m/s. The student's answer is faster than light, a sign the equation was upside down.",
+     "Δλ ÷ λ₀ = v ÷ c, so v = 14.725 ÷ 589 × 3.0 × 10⁸ = 7.5 × 10⁶ m/s. The student's answer is faster than light, a sign the equation was upside down.",
      ["red-shift", "reference wavelength", "speed of light"], carried=[1, 2], practice=True)
 
 spot("S81-62", "P8.16", 3, "In a laboratory, a hydrogen line has a wavelength of 486 nm. In light from a galaxy, the line is at 490.86 nm. " + _CS + " A student calculates the velocity in km/s.",
@@ -952,12 +957,12 @@ spot("S81-63", "P8.15", 2, "A student explains what an observer detects from a s
      ["red-shift", "wavelength", "frequency"], practice=True)
 
 spot("S81-64", "P8.16", 2, "In a laboratory, a magnesium line has a wavelength of 518 nm. A galaxy is moving away at 4.5 × 10⁶ m/s. " + _CS + " A student calculates the line's wavelength in light from the galaxy.",
-     ["Δλ = λ₀ × v ÷ c", "= 518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸)", "= 0.777 nm", "λ = 518 + 0.777", "= 518.777 nm"], 2,
+     ["Δλ = λ₀ × v ÷ c", "= 518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸)", "= 0.777 nm", "λ = 518 + 0.777", "= 518.8 nm"], 2,
      [o("= 7.77 nm", True),
-      o("= 77.7 nm", why="518 × 4.5 × 10⁶ ÷ 3.0 × 10⁸ = 7.77, not 77.7."),
-      o("= 7.77 m", why="The wavelength was in nm, so the change is in nm too: 7.77 nm."),
-      o("= 0.777 m", why="Check the power of ten: 518 × 0.015 = 7.77. The unit is nm, like the reference wavelength.")],
-     "518 × 4.5 × 10⁶ ÷ 3.0 × 10⁸ = 518 × 0.015 = 7.77 nm (a power-of-ten slip in line 3). The new wavelength is 518 + 7.77 = 525.77 nm.",
+      o("= 77.7 nm", why="That is 10 times too big. 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 0.015, and 518 × 0.015 = 7.77 nm."),
+      o("= 0.0777 nm", why="That is 100 times too small. 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 0.015, and 518 × 0.015 = 7.77 nm."),
+      o("= 777 nm", why="That is 100 times too big: a change larger than the wavelength itself. 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 0.015, and 518 × 0.015 = 7.77 nm.")],
+     "518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 518 × 0.015 = 7.77 nm (a power-of-ten slip in line 3). The new wavelength is 518 + 7.77 = 525.8 nm.",
      ["red-shift", "reference wavelength"], carried=[3, 4], keep_values=True, practice=True)
 
 
@@ -1038,9 +1043,9 @@ spot("S82-06", "P8.13", 2, "A student describes the history of the universe.",
       "It started from a single tiny point that was extremely hot and dense.",
       "Since then it has been expanding and getting hotter."], 2,
      [o("Since then it has been expanding and cooling.", True),
-      o("Since then it has been expanding and keeping its temperature.", why="As the universe expanded, its energy spread out through more space, so it cooled."),
       o("Since then it has been expanding and getting denser.", why="Expanding spreads the same matter through more space, so the universe gets less dense. It also cools."),
-      o("Since then it has been expanding and gaining mass.", why="Expanding spreads the same matter through more space; it doesn't add mass. The mistake is about temperature: it has cooled.")],
+      o("Since then it has been contracting and cooling.", why="Cooling is right, but red-shift shows that the universe is expanding, not contracting."),
+      o("Since then it has been contracting and getting denser.", why="A shrinking universe would get denser, but red-shift shows the universe is expanding. As it expands it gets less dense, and it cools.")],
      "Lines 1 and 2 are right. As the universe has expanded, it has cooled, not got hotter.",
      ["Big Bang", "expanding", "cooling"], not_with=["S82-01", "S82-02", "S82-05", "S82-08"])
 
@@ -1054,17 +1059,15 @@ mcq("S82-07", "P8.13", 2, "Which list puts these events in the order they happen
 
 typed("S82-08", "P8.13", 1, "{st}", "One word",
       ["point", "tiny point", "single point", "small point", "singularity", "region", "tiny region", "small region", "dot", "spot", "speck",
-       "point in space", "one point", "very small point"],
-      ["area", "tiny area", "place", "location", "explosion", "star", "galaxy", "nebula", "cloud", "atom", "sun", "black hole", "gas", "bang", "planet", "big bang", "supernova", "fireball", "ball", "rock"],
-      ["point", "Point", "piont", "singularity", "a tiny point", "small region", "one point", "dot", "spot", "single point", "speck"],
-      ["explosion", "star", "galaxy", "nebula", "cloud", "atom", "black hole", "gas", "supernova", "not a point", "area", "place", "location"],
+       "point in space", "one point", "very small point", "area", "tiny area", "small area", "very small area", "place", "tiny place", "small place",
+       "location", "single location", "small space", "tiny space"],
+      ["explosion", "star", "galaxy", "nebula", "cloud", "atom", "sun", "black hole", "gas", "bang", "planet", "big bang", "supernova", "fireball", "ball", "rock"],
+      ["point", "Point", "piont", "singularity", "a tiny point", "small region", "one point", "dot", "spot", "single point", "speck",
+       "area", "tiny area", "small area", "place", "location", "a tiny place"],
+      ["explosion", "star", "galaxy", "nebula", "cloud", "atom", "black hole", "gas", "supernova", "not a point"],
       "The Big Bang theory says the universe began from a single point, extremely hot and dense, and has been expanding and cooling ever since.",
       ["Big Bang"],
-      rw={"area": "Too vague: use the word point. The universe began from a single point.",
-          "tiny area": "Too vague: use the word point. The universe began from a single point.",
-          "place": "Too vague: use the word point. The universe began from a single point.",
-          "location": "Too vague: use the word point. The universe began from a single point.",
-          "explosion": "The Big Bang is often called an explosion, but the question asks what the universe started from: a single point.",
+      rw={"explosion": "The Big Bang is often called an explosion, but the question asks what the universe started from: a single point.",
           "bang": "The question asks what the universe started from: a single point.",
           "big bang": "The question asks what the universe started from: a single point.",
           "fireball": "The question asks what the universe started from: a single point.",
@@ -1080,7 +1083,7 @@ typed("S82-08", "P8.13", 1, "{st}", "One word",
           "supernova": "A supernova is an exploding star. The universe started from a single point.",
           "black hole": "A black hole forms from a collapsed massive star. The universe started from a single point.",
           "atom": "Atoms formed later, as the universe cooled. The universe started from a single point."},
-      accept_if=[["point"], ["singularity"], ["region"], ["dot"], ["spot"], ["speck"]], reject_words=["not", "star", "galaxy", "explosion"],
+      accept_if=[["point"], ["singularity"], ["region"], ["dot"], ["spot"], ["speck"], ["area"], ["place"], ["location"]], reject_words=["not", "star", "galaxy", "explosion", "big", "huge", "large"],
       not_with=["S82-01", "S82-06", "S82-61"],
     variants=[{"st": "Complete the sentence. The Big Bang theory says the whole universe started from a single, extremely hot and dense ______."}, {"st": "Complete the sentence. Galaxies are moving apart today. Run backwards in time, everything in the universe would come together at a single ______."}])
 
@@ -1248,7 +1251,8 @@ typed("S82-20", "P8.18", 2, "{st}",
       ["moving away from us", "moving away from earth", "moving away from the earth", "moving towards each other", "moving closer", "getting closer", "colliding",
        "nothing", "staying still", "moving away", "spinning", "orbiting", "orbiting each other", "expanding", "moving together"],
       ["moving apart", "They are moving apart", "moving away from each other", "moving away from one another", "spreading out", "getting further apart",
-       "moving apart from each other", "seperating", "moveing apart", "they are getting further apart from each other", "all moving away from each other", "diverging"],
+       "moving apart from each other", "seperating", "moveing apart", "they are getting further apart from each other", "all moving away from each other", "diverging",
+       "moving away from all other galaxies", "they are receding from one another", "receding from each other", "each galaxy is moving away from the other galaxies"],
       ["moving away from us", "moving away from earth", "moving towards each other", "getting closer", "colliding", "staying still", "moving away", "not moving apart",
        "orbiting each other"],
       "The galaxies are moving apart, away from each other, not just away from us. This shows the universe is expanding.",
@@ -1268,7 +1272,8 @@ typed("S82-20", "P8.18", 2, "{st}",
           "spinning": "Red-shift shows galaxies moving apart.",
           "orbiting": "Red-shift shows galaxies moving apart.",
           "orbiting each other": "Red-shift shows galaxies moving apart."},
-      accept_if=[["apart"], ["away", "each", "other"], ["away", "one", "another"], ["spreading"], ["separating"], ["further", "each", "other"], ["distance", "increasing"]],
+      accept_if=[["apart"], ["away", "each", "other"], ["away", "one", "another"], ["away", "all", "other"], ["away", "other", "galaxies"], ["receding", "one", "another"],
+                 ["receding", "each", "other"], ["spreading"], ["separating"], ["further", "each", "other"], ["distance", "increasing"]],
       reject_words=["not", "towards", "closer", "together", "colliding"],
       not_with=["S82-15", "S82-18", "S82-19", "S82-21", "S82-23", "S82-25"],
     variants=[{"st": "Red-shift shows that distant galaxies are moving away from us, and the further away they are, the faster they move. What does this tell you the galaxies are doing relative to each other?"}, {"st": "An astronomer in any galaxy would see almost all other galaxies red-shifted, the more distant ones more strongly. What does this tell you the galaxies are doing relative to each other?"}])
@@ -1298,9 +1303,9 @@ spot("S82-23", "P8.18", 3, "A student explains why red-shift is evidence for the
       "So the galaxies are all moving away from the Earth, which is the centre.",
       "So long ago, everything started from a single point."], 2,
      [o("So the galaxies are all moving away from each other: the universe is expanding.", True),
-      o("So the galaxies are all moving towards the Earth: the universe is contracting.", why="Red-shift shows galaxies moving away, not towards us."),
-      o("So the galaxies are all moving away from the Milky Way, the centre of the universe.", why="No galaxy is the centre: an observer in any galaxy would see the others moving away."),
-      o("So the galaxies are all moving away from one point, the centre of space.", why="The Big Bang wasn't an explosion at one place in space. Galaxies are moving apart from each other everywhere, so there is no centre.")],
+      o("So the galaxies are all moving away from each other: the Milky Way is the centre.", why="If every galaxy is moving away from every other, no galaxy is the centre, not even ours. An observer in any galaxy sees the same."),
+      o("So the galaxies are all moving away from one point: the universe is expanding.", why="Galaxies aren't flying out from one point in space today. From any galaxy the others are seen moving away, so they are moving away from each other."),
+      o("So the galaxies are all moving away from the Milky Way: it is the centre.", why="No galaxy is the centre: an observer in any galaxy would see the others moving away.")],
      "Galaxies are moving away from each other, not from a centre at the Earth. That means the universe is expanding, so long ago everything was at a single point.",
      ["red-shift", "expanding", "Big Bang"], not_with=["S82-19", "S82-20", "S82-21", "S82-25"])
 
@@ -1417,36 +1422,41 @@ mcq("S82-30", "P8.18", 3, "An astronomer in a very distant galaxy measures light
     ["red-shift", "expanding"], not_with=["S82-19", "S82-23", "S82-25"])
 
 typed("S82-31", "P8.18", 2, "{st}", "A short phrase",
-      ["increasing", "they are increasing", "increases", "they increase", "getting bigger", "they are getting bigger", "getting larger", "they are getting larger",
-       "growing", "they are growing", "getting longer", "becoming larger", "becoming bigger", "increasing in size", "going up", "getting further apart",
-       "galaxies are getting further apart", "the distances are increasing", "increase", "increased", "they have increased",
-       "the galaxies are moving apart", "moving apart", "the universe is expanding", "expanding", "they are expanding"],
-      ["decreasing", "decreases", "getting smaller", "getting shorter", "staying the same", "the same", "no change", "nothing", "shrinking", "they are decreasing",
-       "constant", "changing", "getting closer"],
-      ["increasing", "They are increasing", "increasng", "getting bigger", "growing", "the distances are getting larger", "they are getting further apart",
-       "increasing as the universe expands", "the distances increase", "increased", "the galaxies are moving apart", "the universe is expanding"],
-      ["decreasing", "getting smaller", "staying the same", "no change", "shrinking", "not increasing", "getting closer", "constant"],
-      "Red-shift shows galaxies moving apart, the more distant ones faster, so the distances between galaxies are increasing: the universe is expanding.",
-      ["expanding", "red-shift"],
-      rw={"decreasing": "Red-shift shows galaxies moving apart, so the distances between them are increasing.",
-          "they are decreasing": "Red-shift shows galaxies moving apart, so the distances between them are increasing.",
-          "decreases": "Red-shift shows galaxies moving apart, so the distances between them are increasing.",
-          "getting smaller": "Red-shift shows galaxies moving apart, so the distances between them are increasing.",
-          "getting shorter": "Red-shift shows galaxies moving apart, so the distances between them are increasing.",
-          "shrinking": "Red-shift shows galaxies moving apart, so the distances between them are increasing.",
-          "getting closer": "Red-shift shows galaxies moving apart, not closer: the distances are increasing.",
-          "staying the same": "Galaxies moving apart means the distances between them are increasing.",
-          "the same": "Galaxies moving apart means the distances between them are increasing.",
-          "constant": "Galaxies moving apart means the distances between them are increasing.",
-          "no change": "Galaxies moving apart means the distances between them are increasing.",
-          "nothing": "Galaxies moving apart means the distances between them are increasing.",
-          "changing": "Say how they are changing: increasing."},
-      accept_if=[["increasing"], ["increase"], ["increases"], ["increased"], ["bigger"], ["larger"], ["growing"], ["further", "apart"], ["longer"], ["apart"],
-                 ["expanding"], ["expands"]],
-      reject_words=["not", "decreasing", "decrease", "smaller", "shorter", "closer", "same"],
-      variants=[{"st": "Distant galaxies in every direction show red-shift, and the more distant they are, the larger it is. What is happening to the distances between galaxies?"},
-                {"st": "Red-shift shows that almost every galaxy is moving away from every other galaxy. Over time, what is happening to the distances between them?"}],
-      not_with=["S82-20", "S82-24", "S82-22"])
+      ["smaller", "they were smaller", "much smaller", "shorter", "they were shorter", "less", "closer together", "they were closer together", "closer",
+       "galaxies were closer together", "nearer", "nearer together", "the galaxies were closer", "smaller than today", "much shorter", "less far apart",
+       "not as far apart", "they were not as far apart", "not as big", "they were not as big", "not as long", "they were not as long", "very small", "all at one point",
+       "everything was at a single point"],
+      ["bigger", "larger", "greater", "longer", "further apart", "the same", "same", "no change", "increasing", "increased", "decreasing", "decreased",
+       "they were moving apart", "moving apart", "expanding", "bigger than today", "further", "more"],
+      ["smaller", "They were smaller", "smallr", "shorter", "closer together", "galaxies were much closer together", "the distances were smaller", "less far apart",
+       "they were not as far apart", "much smaller than today", "nearer each other", "everything was together at one point", "closer"],
+      ["bigger", "larger", "further apart", "the same", "no change", "increasing", "decreasing", "expanding", "moving apart", "not smaller", "longer", "more"],
+      "Galaxies are moving apart now, so the distances between them are growing. Run time backwards and the distances shrink: long ago galaxies were much closer together, and before that everything was at a single point.",
+      ["expanding", "red-shift", "Big Bang"],
+      rw={"bigger": "Galaxies are moving apart now, so in the past they were closer together: the distances were smaller.",
+          "larger": "Galaxies are moving apart now, so in the past they were closer together: the distances were smaller.",
+          "greater": "Galaxies are moving apart now, so in the past they were closer together: the distances were smaller.",
+          "longer": "Galaxies are moving apart now, so in the past they were closer together: the distances were smaller.",
+          "further apart": "Galaxies are moving apart now, so in the past they were closer together.",
+          "further": "Galaxies are moving apart now, so in the past they were closer together.",
+          "more": "Galaxies are moving apart now, so in the past the distances were smaller.",
+          "bigger than today": "Galaxies are moving apart now, so in the past the distances were smaller.",
+          "the same": "If galaxies are moving apart, the distances between them were smaller in the past.",
+          "same": "If galaxies are moving apart, the distances between them were smaller in the past.",
+          "no change": "If galaxies are moving apart, the distances between them were smaller in the past.",
+          "increasing": "That is what they are doing now. Compared with today, the distances long ago were smaller.",
+          "increased": "That is what they have done since. Compared with today, the distances long ago were smaller.",
+          "decreasing": "Compare the distances long ago with today's: say they were smaller.",
+          "decreased": "Compare the distances long ago with today's: say they were smaller.",
+          "they were moving apart": "That is true, but say how the distances then compare with today: smaller.",
+          "moving apart": "That is true, but say how the distances then compare with today: smaller.",
+          "expanding": "The universe is expanding, but say how the distances long ago compare with today: smaller."},
+      accept_if=[["smaller"], ["shorter"], ["closer"], ["nearer"], ["less", "far"], ["one", "point"], ["single", "point"], ["less", "apart"],
+                 ["decreasing", "back"], ["decrease", "back"], ["shrink", "back"]],
+      reject_words=["not", "bigger", "larger", "greater", "longer", "further", "same", "more", "increasing", "increased"],
+      variants=[{"st": "Distant galaxies in every direction show red-shift, and the more distant they are, the larger it is. Compared with today, what were the distances between galaxies like billions of years ago?"},
+                {"st": "Red-shift shows that galaxies are moving apart today. Compared with today, what were the distances between galaxies like billions of years ago?"}],
+      not_with=["S82-20", "S82-24", "S82-22", "S82-21", "S82-08", "S82-37", "S82-23"])
 
 mcq("S82-34", "P8.18", 3, "{st}",
     [o("Light from distant galaxies is blue-shifted.", True),
@@ -1479,11 +1489,11 @@ spot("S82-61", "P8.13", 1, "A student describes the start of the universe.",
      ["Big Bang"], practice=True)
 
 spot("S82-62", "P8.13", 2, "A student describes how the universe has changed since the Big Bang.",
-     ["The universe started extremely hot and dense.", "Since then it has been expanding.", "As it expanded, it got denser.", "So today it is much bigger and cooler."], 2,
-     [o("As it expanded, it got less dense.", True),
-      o("As it expanded, its mass got less.", why="Expanding doesn't remove matter. The same mass spread through more space means it got less dense."),
-      o("As it cooled, it got denser.", why="The universe cooled because it expanded, and expanding spreads the same matter out: it got less dense."),
-      o("As it expanded, its density stayed the same.", why="The same matter spread through a bigger space means a lower density: it got less dense.")],
+     ["The universe started extremely hot and dense.", "Since then it has been expanding.", "As it expanded, it got denser.", "Today it is much bigger and cooler."], 2,
+     [o("As it expanded, its density decreased.", True),
+      o("As it expanded, its mass decreased.", why="Expanding doesn't remove matter. The same mass spread through more space means its density decreased."),
+      o("As it expanded, its mass increased.", why="Expanding doesn't add matter. The same mass spread through more space means its density decreased."),
+      o("As it expanded, its density stayed the same.", why="The same matter spread through a bigger space means a lower density: its density decreased.")],
      "Expanding spreads the same matter through a bigger space, so the universe has become less dense as well as cooler.",
      ["Big Bang", "expanding", "cooling"], practice=True)
 
@@ -1493,7 +1503,7 @@ spot("S82-63", "P8.14", 2, "A student explains how CMB radiation supports the Bi
      [o("As the universe expanded, the wavelength of the radiation got longer.", True),
       o("As the universe expanded, the frequency of the radiation got higher.", why="Stretched waves have a longer wavelength and a lower frequency, not a higher one."),
       o("As the universe cooled, the wavelength of the radiation got shorter.", why="Shorter waves couldn't become microwaves, which have longer wavelengths. Expansion stretched the radiation to longer wavelengths."),
-      o("As the universe cooled, the speed of the radiation got lower.", why="The radiation still travels at the speed of light. The expansion of the universe has stretched its wavelength.")],
+      o("As the universe contracted, the wavelength of the radiation got shorter.", why="The universe has been expanding since the Big Bang, not contracting. The expansion stretched the radiation to longer wavelengths.")],
      "Expansion stretches the radiation to longer wavelengths. That is why radiation given out at short wavelengths is now detected as microwaves.",
      ["cosmic microwave background radiation", "expanding", "wavelength"], practice=True)
 

@@ -192,7 +192,7 @@
    "spec": "P5.3",
    "type": "mcq",
    "level": 1,
-   "stem": "Which equation links density, mass and volume?",
+   "stem": "Which equation links mass, volume and density?",
    "options": [
     {
      "t": "density = mass ÷ volume",
@@ -222,7 +222,10 @@
     "volume"
    ],
    "not_with": [
-    "S37-02"
+    "S37-02",
+    "S37-19",
+    "S37-20",
+    "S37-21"
    ],
    "use": [
     "check",
@@ -2039,9 +2042,9 @@
      "why": "cm² is a unit of area. Density divides by a volume: length × width × height in cm gives cm³, so g/cm³."
     },
     {
-     "t": "kg/m²",
+     "t": "g/cm",
      "ok": false,
-     "why": "Two slips: she kept grams and cm, and density divides by a volume (cm³), not an area."
+     "why": "Dividing by one side gives g/cm. Density divides by the volume: length × width × height in cm gives cm³, so g/cm³."
     }
    ],
    "feedback": "The unit follows the calculation: grams ÷ (cm × cm × cm) = g/cm³. There is no need to convert; just give the unit that matches the numbers.",
@@ -2328,9 +2331,9 @@
    "spec": "P5.3",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A room measures 6.0 m × 3.0 m × 2.5 m. The density of air is 1.2 kg/m³. A student calculates the mass of air in the room.",
+   "stem": "Spot the error. A room measures 5.0 m × 4.0 m × 2.5 m. The density of air is 1.2 kg/m³. A student calculates the mass of air in the room.",
    "lines": [
-    "V = 6.0 + 3.0 + 2.5",
+    "V = 5.0 + 4.0 + 2.5",
     "= 11.5 m³",
     "m = ρ × V",
     "= 1.2 × 11.5",
@@ -2341,28 +2344,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "V = 6.0 × 3.0 × 2.5",
+      "t": "V = 5.0 × 4.0 × 2.5",
       "ok": true,
       "why": ""
      },
      {
-      "t": "V = 6.0 × 3.0 + 2.5",
+      "t": "V = 2 × 5.0 × 4.0 × 2.5",
       "ok": false,
-      "why": "6.0 × 3.0 is the floor area in m². Adding the height gives nothing useful: multiply all three lengths, 6.0 × 3.0 × 2.5."
+      "why": "The 2 × comes from surface area, where each face appears twice. The volume of a box is just length × width × height = 5.0 × 4.0 × 2.5."
      },
      {
-      "t": "V = (6.0 + 3.0) × 2.5",
+      "t": "V = 5.0 × 4.0",
       "ok": false,
-      "why": "Adding the length and width first gives a length, not an area. Volume = length × width × height = 6.0 × 3.0 × 2.5."
+      "why": "5.0 × 4.0 is the floor area in m². The volume needs the height too: 5.0 × 4.0 × 2.5."
      },
      {
-      "t": "V = 2 × (6.0 + 3.0) × 2.5",
+      "t": "V = 2 × (5.0 + 4.0) × 2.5",
       "ok": false,
-      "why": "That is the area of the four walls in m². Volume = length × width × height."
+      "why": "That is the area of the four walls in m², not a volume. Volume = length × width × height = 5.0 × 4.0 × 2.5."
      }
     ]
    },
-   "feedback": "Volume of a box shape = length × width × height = 6.0 × 3.0 × 2.5 = 45 m³. Then m = 1.2 × 45 = 54 kg.",
+   "feedback": "Volume of a box shape = length × width × height = 5.0 × 4.0 × 2.5 = 50 m³. Then m = 1.2 × 50 = 60 kg.",
    "key_terms": [
     "density",
     "volume"
@@ -2389,8 +2392,8 @@
     "m = ρ × V",
     "= 19.3 × 50",
     "= 965 g",
-    "m = 965 × 1000",
-    "= 965 000 kg"
+    "m = 965 ÷ 100",
+    "= 9.65 kg"
    ],
    "wrong": 4,
    "fix": {
@@ -2402,14 +2405,14 @@
       "why": ""
      },
      {
-      "t": "m = 965 ÷ 100",
-      "ok": false,
-      "why": "1 kg = 1000 g, not 100 g."
-     },
-     {
       "t": "m = 965 × 100",
       "ok": false,
-      "why": "A kilogram is bigger than a gram, so the number of kg is smaller: divide by 1000."
+      "why": "A kilogram is bigger than a gram, so the number of kg is smaller: divide. And 1 kg = 1000 g, not 100 g."
+     },
+     {
+      "t": "m = 965 ÷ 10 000",
+      "ok": false,
+      "why": "10 000 is the cm² to m² factor. For grams to kilograms, divide by 1000."
      },
      {
       "t": "m = 965 ÷ 1 000 000",
@@ -2418,7 +2421,7 @@
      }
     ]
    },
-   "feedback": "Lines 1 to 4 are right. 1 kg = 1000 g, so 965 g = 965 ÷ 1000 = 0.965 kg. Check: 965 000 kg is about the mass of 20 fully loaded lorries, not a small bar.",
+   "feedback": "Lines 1 to 4 are right. 1 kg = 1000 g, not 100 g, so 965 g = 965 ÷ 1000 = 0.965 kg. Check: 965 g is just under 1 kg, so the mass in kg must be just under 1.",
    "key_terms": [
     "density",
     "unit conversion"
@@ -2453,22 +2456,22 @@
     "electronic scales",
     "digital scales",
     "weighing scales",
-    "weighing scale",
     "top pan scales",
     "electronic weighing scales",
     "digital weighing scales",
     "an electronic balance",
     "a top pan balance",
-    "scales",
-    "scale",
     "set of scales",
     "a set of scales",
-    "electronic scale",
-    "digital scale",
     "lab scales",
     "laboratory scales",
-    "top pan scale",
-    "mass scales"
+    "mass scales",
+    "balance scale",
+    "balance scales",
+    "electronic scale",
+    "digital scale",
+    "weighing scale",
+    "top pan scale"
    ],
    "reject": [
     "newtonmeter",
@@ -2479,7 +2482,9 @@
     "meter",
     "ruler",
     "measuring cylinder",
-    "thermometer"
+    "thermometer",
+    "scale",
+    "scales"
    ],
    "tests": {
     "right": [
@@ -2497,13 +2502,12 @@
      "a top pan balance",
      "an electronic balance",
      "a digital balance",
-     "scales",
-     "Scales",
      "a set of scales",
      "set of scales",
-     "electronic scale",
      "digital scales",
-     "scale"
+     "balance scale",
+     "balance scales",
+     "electronic scale"
     ],
     "wrong": [
      "meter",
@@ -2514,10 +2518,14 @@
      "measuring cylinder",
      "mass",
      "spring balance",
-     "thermometer"
+     "thermometer",
+     "scale",
+     "a scale",
+     "scales",
+     "Scales"
     ]
    },
-   "feedback": "Mass is measured with a balance (top-pan or electronic) or scales. In the exam write 'balance' or 'scales': examiners don't accept 'a scale' (only the markings on an instrument) or 'meter'.",
+   "feedback": "Mass is measured with a balance (top-pan or electronic). In the exam write 'balance': examiners never accept 'a scale' (only the markings on an instrument) or 'meter', and 'scales' on its own is not always credited.",
    "key_terms": [
     "balance",
     "mass"
@@ -2531,10 +2539,18 @@
     "meter": "'Meter' doesn't name an instrument. Mass is measured on a balance.",
     "ruler": "A ruler measures length. Mass is measured on a balance.",
     "measuring cylinder": "A measuring cylinder measures volume. Mass is measured on a balance.",
-    "thermometer": "A thermometer measures temperature. Mass is measured on a balance."
+    "thermometer": "A thermometer measures temperature. Mass is measured on a balance.",
+    "scale": "A scale is only the markings on an instrument. Name the instrument: a balance.",
+    "scales": "'Scales' on its own is not always credited, and 'a scale' never is. Name the instrument: a balance (or electronic scales)."
    },
    "not_with": [
-    "S38-02"
+    "S38-02",
+    "S38-12",
+    "S38-13",
+    "S38-16",
+    "S38-18",
+    "S38-19",
+    "S38-20"
    ],
    "use": [
     "check",
@@ -2647,7 +2663,7 @@
    "spec": "P5.4",
    "type": "numeric",
    "level": 1,
-   "stem": "A student measures a {th} with a ruler: {dims}. Its mass on a balance is {m} g. Calculate its density in g/cm³.",
+   "stem": "A student measures a {th} with a ruler: {dims}. Its mass is {m} g. Calculate its density in g/cm³.",
    "unit": {
     "show": "g/cm³"
    },
@@ -2739,17 +2755,17 @@
    "spec": "P5.4",
    "type": "numeric",
    "level": 2,
-   "stem": "A student measures a {th} with a ruler: {dims}. Its mass on a balance is {m} g. Calculate its density in kg/m³.",
+   "stem": "A student measures a {th} with a ruler: {dims}. Its mass is {m} g. Calculate its density in kg/m³.",
    "unit": {
     "show": "kg/m³"
    },
    "variants": [
     {
      "th": "block of aluminium",
-     "dims": "2.0 cm × 2.0 cm × 5.0 cm",
-     "m": "54",
+     "dims": "2.0 cm × 4.0 cm × 5.0 cm",
+     "m": "108",
      "a1": 2.0,
-     "a2": 2.0,
+     "a2": 4.0,
      "a3": 5.0,
      "answer": 2700
     },
@@ -2791,7 +2807,7 @@
     },
     {
      "th": "block of lead",
-     "dims": "5.00 cm × 2.00 cm × 1.00 cm",
+     "dims": "5.0 cm × 2.0 cm × 1.0 cm",
      "m": "113",
      "a1": 5.0,
      "a2": 2.0,
@@ -2831,18 +2847,18 @@
    "spec": "P5.4",
    "type": "numeric",
    "level": 3,
-   "stem": "A student measures a {th} with a ruler: {dims}. Its mass on a balance is {m} g. Calculate its density in g/cm³.",
+   "stem": "A student measures a {th} with a ruler: {dims}. Its mass is {m} g. Calculate its density in g/cm³.",
    "unit": {
     "show": "g/cm³"
    },
    "variants": [
     {
      "th": "block of copper",
-     "dims": "20 mm × 10 mm × 5 mm",
-     "m": "8.9",
+     "dims": "20 mm × 10 mm × 10 mm",
+     "m": "17.8",
      "a1": 20.0,
      "a2": 10.0,
-     "a3": 5.0,
+     "a3": 10.0,
      "answer": 8.9
     },
     {
@@ -2865,7 +2881,7 @@
     },
     {
      "th": "block of lead",
-     "dims": "25.0 mm × 20.0 mm × 10.0 mm",
+     "dims": "25 mm × 20 mm × 10 mm",
      "m": "56.5",
      "a1": 25.0,
      "a2": 20.0,
@@ -3391,9 +3407,9 @@
      "why": ""
     },
     {
-     "t": "Push the object down into the water with your finger",
+     "t": "Fill the can only up to the bottom of the spout, so none is spilt",
      "ok": false,
-     "why": "Your finger pushes water aside too, so more water overflows than the object's volume. Lower it on a thread, or hold it under with a thin pin."
+     "why": "Then the object must first raise the water up to the spout, so less water overflows than its volume. Fill the can until water runs out of the spout, and wait for the dripping to stop."
     },
     {
      "t": "Collect the overflow in a beaker and read the scale on its side",
@@ -3401,12 +3417,12 @@
      "why": "The marks on a beaker are far apart and only rough. Collect the water in a measuring cylinder and read that."
     },
     {
-     "t": "Collect the overflow in the widest measuring cylinder you have",
+     "t": "Collect the overflow in a large measuring cylinder so none is lost",
      "ok": false,
-     "why": "A wide cylinder has its marks far apart, so a small volume is read less precisely. Use the narrowest cylinder that holds the water."
+     "why": "A large cylinder has big gaps between its marks, so a small volume is read less precisely. Use the smallest cylinder that holds the water."
     }
    ],
-   "feedback": "Fill the can until it overflows and stops dripping, lower the object slowly on a thread so nothing splashes, collect the water in a narrow measuring cylinder and read it at eye level at the bottom of the meniscus.",
+   "feedback": "Fill the can until it overflows and stops dripping, lower the object slowly on a thread so nothing splashes, collect the water in a small measuring cylinder and read it at eye level at the bottom of the meniscus.",
    "key_terms": [
     "displacement can",
     "meniscus"
@@ -3451,7 +3467,7 @@
        "why": "Looking down at an angle makes the reading wrong (a parallax error). Put your eye level with the surface."
       },
       {
-       "t": "Above the cylinder, looking down into it",
+       "t": "Above the top of the cylinder, looking down",
        "ok": false,
        "why": "Looking down into the cylinder you see the surface at a steep angle, a parallax error. Put your eye level with the water surface."
       }
@@ -3466,14 +3482,19 @@
        "why": ""
       },
       {
+       "t": "The top of the meniscus",
+       "ok": false,
+       "why": "Water curves up where it touches the glass, so the top of the meniscus is at the edges. Read the lowest point, in the centre: the bottom of the meniscus."
+      },
+      {
+       "t": "The middle of the meniscus",
+       "ok": false,
+       "why": "There is no fixed middle point to read. Read the lowest point of the curve, in the centre: the bottom of the meniscus."
+      },
+      {
        "t": "The edge, where the water touches the glass",
        "ok": false,
        "why": "Water curves up at the glass. Read the flat centre of the curve: the bottom of the meniscus."
-      },
-      {
-       "t": "Halfway between the edge and the centre",
-       "ok": false,
-       "why": "There is no mark for that. Read the lowest point of the curve: the bottom of the meniscus."
       }
      ]
     }
@@ -3819,7 +3840,7 @@
      "why": "Each reading is still limited by the instrument's divisions. Repeating and taking a mean reduces the effect of random errors."
     }
    ],
-   "feedback": "Repeating only helps if you then check for anomalous results and calculate a mean without them. It reduces random error, not an error that is the same each time.",
+   "feedback": "Repeat, leave out any anomalous results, then calculate a mean. This reduces the effect of random errors, not an error that is the same each time.",
    "key_terms": [
     "mean",
     "anomalous result",
@@ -3843,22 +3864,22 @@
    "stem": "A cork floats on water. How can a student use a measuring cylinder of water to find the cork's volume?",
    "options": [
     {
-     "t": "Tie on a heavy sinker; take away the rise with the sinker alone",
+     "t": "Tie on a sinker; subtract the sinker's own rise from the total rise",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Tie on a heavy sinker; use the whole rise with both under water",
+     "t": "Tie on a sinker; use the total rise with both the cork and the sinker",
      "ok": false,
-     "why": "That rise includes the sinker's volume too. Take away the rise with the sinker alone."
+     "why": "That rise includes the sinker's volume too. Subtract the rise with the sinker alone."
     },
     {
-     "t": "Let it float on the water; use the whole rise in the water level",
+     "t": "Let it float; use the rise in the water level while it floats",
      "ok": false,
      "why": "A floating cork is only partly under the water, so the rise is less than its volume."
     },
     {
-     "t": "Let it float on the water; double the rise in the water level",
+     "t": "Let it float; double the rise in the water level while it floats",
      "ok": false,
      "why": "You can't know that exactly half the cork is under the water. Hold it fully under with a sinker instead."
     }
@@ -4429,7 +4450,7 @@
    "spec": "P5.5",
    "type": "mcq",
    "level": 1,
-   "stem": "Which equation links pressure, force and area?",
+   "stem": "Which equation links area, force and pressure?",
    "options": [
     {
      "t": "pressure = force ÷ area",
@@ -4459,7 +4480,10 @@
     "area"
    ],
    "not_with": [
-    "S39-02"
+    "S39-02",
+    "S39-20",
+    "S39-21",
+    "S39-22"
    ],
    "use": [
     "check",
@@ -4480,8 +4504,6 @@
     "surface area",
     "unit area",
     "areas",
-    "square metre",
-    "metre squared",
     "per unit area",
     "cross-sectional area",
     "cross sectional area",
@@ -4498,7 +4520,17 @@
     "weight",
     "surface",
     "depth",
-    "height"
+    "height",
+    "square metre",
+    "square metres",
+    "metre squared",
+    "metres squared",
+    "m2",
+    "m²",
+    "m^2",
+    "cm2",
+    "cm²",
+    "square meter"
    ],
    "tests": {
     "right": [
@@ -4509,7 +4541,6 @@
      "surface area",
      "aera",
      "areas",
-     "square metre",
      "per unit area",
      "cross-sectional area",
      "contact area"
@@ -4520,7 +4551,11 @@
      "length",
      "time",
      "weight",
-     "distance"
+     "distance",
+     "square metre",
+     "metres squared",
+     "m2",
+     "m²"
     ]
    },
    "feedback": "Pressure is the force per unit area: p = F ÷ A, in N/m² (pascals).",
@@ -4537,7 +4572,17 @@
     "weight": "Weight is itself a force. Pressure is force per unit area.",
     "surface": "Say what is measured: the area the force acts on.",
     "depth": "Pressure in a liquid depends on depth, but pressure is defined as force per unit area.",
-    "height": "Pressure is defined as force per unit area."
+    "height": "Pressure is defined as force per unit area.",
+    "square metre": "That is a unit of area. The word that fits is the quantity: area.",
+    "square metres": "That is a unit of area. The word that fits is the quantity: area.",
+    "metre squared": "That is a unit of area. The word that fits is the quantity: area.",
+    "metres squared": "That is a unit of area. The word that fits is the quantity: area.",
+    "square meter": "That is a unit of area. The word that fits is the quantity: area.",
+    "m2": "That is a unit of area. The word that fits is the quantity: area.",
+    "m²": "That is a unit of area. The word that fits is the quantity: area.",
+    "m^2": "That is a unit of area. The word that fits is the quantity: area.",
+    "cm2": "That is a unit of area. The word that fits is the quantity: area.",
+    "cm²": "That is a unit of area. The word that fits is the quantity: area."
    },
    "not_with": [
     "S39-01"
@@ -5602,15 +5647,15 @@
      "answer": 12
     },
     {
-     "txt": "A student of weight 600 N stands on shoes with a total area of 300 cm².",
-     "Fg": 600,
-     "Ag": 300,
+     "txt": "A student of weight 540 N stands on shoes with a total area of 270 cm².",
+     "Fg": 540,
+     "Ag": 270,
      "answer": 2
     },
     {
-     "txt": "A car of weight 12 000 N rests on four tyres with a total area of 600 cm² in contact with the road.",
-     "Fg": 12000,
-     "Ag": 600,
+     "txt": "A car of weight 14 000 N rests on four tyres with a total area of 700 cm² in contact with the road.",
+     "Fg": 14000,
+     "Ag": 700,
      "answer": 20
     },
     {
@@ -6146,9 +6191,9 @@
      "why": "N/m² (the pascal) needs the area in m². She left the sides in cm, so the area is in cm² and the unit is N/cm²."
     },
     {
-     "t": "N/m³",
+     "t": "N/cm",
      "ok": false,
-     "why": "Two slips: she didn't change cm to m, and pressure divides by an area (cm × cm = cm²), not a volume."
+     "why": "Dividing by one side gives N/cm. Pressure divides by an area: cm × cm = cm², so the unit is N/cm²."
     }
    ],
    "feedback": "The unit follows the numbers: N ÷ (cm × cm) = N/cm². Giving Pa for an answer worked out with cm² is a common exam mistake.",
@@ -6389,42 +6434,40 @@
    "spec": "P5.5",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A student of mass 60 kg stands on both feet, each of area 150 cm². Take g = 10 N/kg. She calculates the pressure on the floor in Pa.",
+   "stem": "Spot the error. A stool of weight 60 N stands on four legs. Each leg has an area of 2.5 cm² touching the floor. A student calculates the pressure on the floor in Pa.",
    "lines": [
-    "F = 60 × 10",
-    "= 600 N",
-    "A = 2 × 150 cm²",
-    "= 300 m²",
-    "p = 600 ÷ 300",
-    "= 2 Pa"
+    "A = 4 × 2.5",
+    "= 10 cm²",
+    "p = 60 ÷ 10",
+    "= 6 Pa"
    ],
-   "wrong": 3,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 0.030 m²",
+      "t": "p = 60 ÷ 0.0010",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 0.30 m²",
+      "t": "p = 60 ÷ 0.10",
       "ok": false,
-      "why": "That divides by 1000. 1 m² = 100 × 100 = 10 000 cm², so 300 cm² = 0.030 m²."
+      "why": "That changes 10 cm² to m² by dividing by 100. 1 m² = 100 × 100 = 10 000 cm², so 10 cm² = 0.0010 m²."
      },
      {
-      "t": "= 3.0 m²",
+      "t": "p = 60 ÷ 0.010",
       "ok": false,
-      "why": "That divides by 100. 1 m = 100 cm, but 1 m² = 10 000 cm², so 300 cm² = 0.030 m²."
+      "why": "That divides by 1000. 1 m² = 100 × 100 = 10 000 cm², so 10 cm² = 0.0010 m²."
      },
      {
-      "t": "= 3 000 000 m²",
+      "t": "p = 60 ÷ 0.00025",
       "ok": false,
-      "why": "A square metre is much bigger than a square centimetre, so there are fewer of them: divide by 10 000, don't multiply."
+      "why": "0.00025 m² is one leg only. The weight is shared by all four legs, so use the total area: 10 cm² = 0.0010 m²."
      }
     ]
    },
-   "feedback": "Lines 1 to 3 are right (both feet: 2 × 150 cm² = 300 cm²), but 300 cm² is not 300 m². 1 m² = 10 000 cm², so A = 0.030 m² and p = 600 ÷ 0.030 = 20 000 Pa. (600 ÷ 300 = 2 N/cm², not 2 Pa.)",
+   "feedback": "Lines 1 and 2 are right: four legs, 4 × 2.5 = 10 cm². For pascals the area must be in m²: 1 m² = 10 000 cm², so 10 cm² = 0.0010 m² and p = 60 ÷ 0.0010 = 60 000 Pa. (60 ÷ 10 = 6 N/cm², not 6 Pa.)",
    "key_terms": [
     "pressure",
     "unit conversion"
@@ -6433,8 +6476,7 @@
     "practice"
    ],
    "carried": [
-    4,
-    5
+    3
    ],
    "source": "original"
   },
@@ -6554,24 +6596,24 @@
    "stem": "At one point in {fluid}, in which directions does the pressure act?",
    "options": [
     {
-     "t": "Equally in every direction",
+     "t": "The same in every direction, upwards too",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Only downwards",
+     "t": "Strongest downwards, but upwards too",
      "ok": false,
-     "why": "Pressure in a fluid at rest pushes in every direction at a point, not just down. That is why water squirts sideways out of a hole in the side of a bottle."
+     "why": "Pressure is greater deeper down, but at any one point it doesn't favour a direction: it pushes upwards and sideways as hard as it pushes down."
     },
     {
-     "t": "Downwards and sideways, but not upwards",
+     "t": "The same downwards and sideways, not upwards",
      "ok": false,
      "why": "It pushes upwards too, and just as hard: at a point in a fluid at rest the pressure is the same in every direction."
     },
     {
-     "t": "Mostly downwards, a little sideways",
+     "t": "Strongest downwards, and not upwards",
      "ok": false,
-     "why": "Pressure is greater deeper down, but at any one point it pushes the same amount in every direction, upwards included."
+     "why": "At a point in a fluid at rest the pressure is the same in every direction. It pushes upwards and sideways as hard as it pushes down."
     }
    ],
    "feedback": "At any point in a liquid or gas at rest, the pressure acts equally in all directions: up, down and sideways.",
@@ -6580,8 +6622,11 @@
     "fluid"
    ],
    "not_with": [
+    "S40-02",
     "S40-03",
     "S40-04",
+    "S40-05",
+    "S40-06",
     "S40-07",
     "S40-08"
    ],
@@ -6608,9 +6653,9 @@
    "spec": "P5.6",
    "type": "twotier",
    "level": 2,
-   "stem": "A tall plastic bottle is full of water. It has three small holes. Holes B and C are both 10 cm above the base, on opposite sides of the bottle. Hole A is directly above hole B, near the top. Water squirts out of all three holes.",
+   "stem": "A tall plastic bottle is full of water. It has three small holes. Holes Q and R are both 10 cm above the base, on opposite sides of the bottle. Hole P is directly above hole Q, near the top. Water squirts out of all three holes.",
    "tier1": {
-    "q": "How do the jets from holes B and C compare?",
+    "q": "How do the jets from holes Q and R compare?",
     "options": [
      {
       "t": "They are the same",
@@ -6618,14 +6663,14 @@
       "why": ""
      },
      {
-      "t": "The jet from C is stronger",
+      "t": "The jet from R is stronger",
       "ok": false,
-      "why": "Hole A doesn't take pressure away from B. B and C are at the same depth, so the pressure pushing water out of each is the same."
+      "why": "Hole P doesn't take pressure away from Q. Q and R are at the same depth, so the pressure pushing water out of each is the same."
      },
      {
-      "t": "The jet from B is stronger",
+      "t": "The jet from Q is stronger",
       "ok": false,
-      "why": "Water from A doesn't add to the push at B. B and C are at the same depth, so the pressure at each is the same."
+      "why": "Hole P doesn't add to the push at Q. Q and R are at the same depth, so the pressure at each is the same."
      }
     ]
    },
@@ -6633,39 +6678,41 @@
     "q": "Why?",
     "options": [
      {
-      "t": "B and C have the same depth of water above them.",
+      "t": "Q and R are at the same depth, and hole P doesn't change that.",
       "ok": true,
       "why": "",
       "sup": "They are the same"
      },
      {
-      "t": "Hole A lets some of the pressure escape before it can reach hole B.",
+      "t": "Hole P lets some of the pressure escape before it can reach Q.",
       "ok": false,
-      "why": "Pressure at a point depends on the depth of water above it, not on other holes. B and C are at the same depth.",
-      "sup": "The jet from C is stronger"
+      "why": "Pressure at a point depends on the depth of water above it, not on other holes. Q and R are at the same depth.",
+      "sup": "The jet from R is stronger"
      },
      {
-      "t": "Water leaving through A pushes down on the water at B, adding to it.",
+      "t": "Water leaving through P pushes down on the water at Q, adding to it.",
       "ok": false,
-      "why": "The pressure at B comes from the depth of water above it, the same as at C. A hole higher up doesn't add to it.",
-      "sup": "The jet from B is stronger"
+      "why": "The pressure at Q comes from the depth of water above it, the same as at R. A hole higher up doesn't add to it.",
+      "sup": "The jet from Q is stronger"
      },
      {
-      "t": "Pressure acts equally in all directions, so A takes some away from B.",
+      "t": "Hole P is right above Q, so Q has a taller column of water over it.",
       "ok": false,
-      "why": "Pressure at a point does act equally in all directions, but hole A doesn't take any of it away from B. The pressure at B depends only on the depth of water above it, the same as at C.",
-      "sup": "The jet from C is stronger"
+      "why": "Depth is measured down from the water surface, which is the same height above Q and R. Hole P doesn't change it, so the pressure at Q and R is the same.",
+      "sup": "The jet from Q is stronger"
      }
     ]
    },
-   "feedback": "B and C are at the same depth, so the pressure is the same at both. Pressure at a point acts equally in all directions, so the water is pushed out sideways equally hard on both sides. Expecting the jets to differ because of the hole above B is a common exam mistake.",
+   "feedback": "Q and R are at the same depth, so the pressure is the same at both. Pressure at a point acts equally in all directions, so the water is pushed out sideways equally hard on both sides. Expecting the jets to differ because of the hole above Q is a common exam mistake.",
    "key_terms": [
     "pressure",
     "depth"
    ],
    "not_with": [
-    "S40-04",
+    "S40-01",
     "S40-03",
+    "S40-04",
+    "S40-06",
     "S40-19"
    ],
    "use": [
@@ -6999,8 +7046,12 @@
     "fluid"
    ],
    "not_with": [
+    "S40-01",
+    "S40-02",
     "S40-04",
-    "S40-01"
+    "S40-05",
+    "S40-07",
+    "S40-08"
    ],
    "use": [
     "check",
@@ -7072,24 +7123,24 @@
    "spec": "P5.6",
    "type": "twotier",
    "level": 2,
-   "stem": "A small sealed glass jar full of air stands on a bench. The air inside is at rest.",
+   "stem": "A small hollow ball has tiny holes all over it. It is fixed to the end of a syringe full of water. The plunger is pushed slowly forwards, towards the ball, and water squirts out of the holes.",
    "tier1": {
-    "q": "Where does the air inside push hardest on each square centimetre of the jar?",
+    "q": "How do the jets compare as they leave the ball?",
     "options": [
      {
-      "t": "Equally hard everywhere",
+      "t": "The same from the holes on every side",
       "ok": true,
       "why": ""
      },
      {
-      "t": "On the base of the jar",
+      "t": "Strongest from the holes facing forwards",
       "ok": false,
-      "why": "The air pushes on each square centimetre of the base no harder than on the lid or the sides. The pressure is the same all through the jar, and acts equally in all directions."
+      "why": "The plunger pushes forwards, but the pressure it gives the water acts equally in all directions. Water squirts out sideways and backwards just as hard as forwards."
      },
      {
-      "t": "On the lid of the jar",
+      "t": "Strongest from the holes nearest the syringe",
       "ok": false,
-      "why": "Warm air rising doesn't make the pressure on the lid bigger. The pressure is the same all through the jar, and acts equally in all directions."
+      "why": "The pressure doesn't fade through the water in the ball. It is the same at every hole and acts equally in all directions, so the far holes squirt as hard as the near ones."
      }
     ]
    },
@@ -7097,39 +7148,41 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Pressure is the same all through the jar, in every direction.",
+      "t": "At any point in the water, the push is equally hard in every direction.",
       "ok": true,
       "why": "",
-      "sup": "Equally hard everywhere"
+      "sup": "The same from the holes on every side"
      },
      {
-      "t": "The weight of the air in the jar rests on the base of the jar.",
+      "t": "The plunger pushes forwards, so the pressure acts mostly that way.",
       "ok": false,
-      "why": "The air in a small jar weighs almost nothing. Its pressure comes from molecules hitting every surface, and it is the same all through the jar.",
-      "sup": "On the base of the jar"
+      "why": "Pushing the plunger raises the pressure in the water, and at any point that pressure acts equally in all directions, not just the way the plunger moves.",
+      "sup": "Strongest from the holes facing forwards"
      },
      {
-      "t": "Warmer air in the jar rises, so it pushes up hardest on the lid.",
+      "t": "The pressure fades as it spreads through the water from the plunger.",
       "ok": false,
-      "why": "The air in a sealed jar is all at the same temperature. The pressure is the same all through the jar, and acts equally in all directions.",
-      "sup": "On the lid of the jar"
+      "why": "The pressure doesn't fade with distance from the plunger. The ball is small, and the pressure is the same at every hole.",
+      "sup": "Strongest from the holes nearest the syringe"
      },
      {
-      "t": "Molecules sink to the bottom, so more of them hit the base.",
+      "t": "Water moving forwards reaches the front of the ball before the sides.",
       "ok": false,
-      "why": "Gas molecules move fast and randomly in all directions; they don't settle at the bottom.",
-      "sup": "On the base of the jar"
+      "why": "The water hardly moves until it leaves the holes. What pushes it out is the pressure, which acts equally in all directions.",
+      "sup": "Strongest from the holes facing forwards"
      }
     ]
    },
-   "feedback": "In a small jar the air weighs so little that the pressure is the same all through it. At each point it acts equally in all directions, so the air pushes equally hard on each square centimetre of the base, the sides and the lid.",
+   "feedback": "Pushing the plunger raises the pressure in the water. At any point the pressure acts equally in all directions, so water squirts out of every hole about equally hard: sideways and backwards as well as forwards.",
    "key_terms": [
     "pressure",
-    "gas"
+    "fluid"
    ],
    "not_with": [
+    "S40-01",
     "S40-04",
-    "S40-01"
+    "S40-06",
+    "S40-07"
    ],
    "use": [
     "check",
@@ -7335,13 +7388,13 @@
    },
    "variants": [
     {
-     "txt": "A submarine is 120 m below the surface of a freshwater lake. The density of the water is 1000 kg/m³. Calculate the pressure difference between the surface and the submarine. Give your answer in kPa.",
+     "txt": "A submarine is 120 m below the surface of the sea. The density of sea water is 1030 kg/m³. Calculate the pressure difference between the surface and the submarine. Give your answer in kPa.",
      "h": 120,
      "hm": 120,
-     "rho": 1000,
+     "rho": 1030,
      "k": 1000,
      "u": "kPa",
-     "answer": 1200
+     "answer": 1236
     },
     {
      "txt": "A diver is 25 m below the surface of a lake. The density of the water is 1000 kg/m³. Calculate the pressure difference between the surface and the diver. Give your answer in kPa.",
@@ -7558,14 +7611,14 @@
      "liq": "glycerol",
      "rho": 1260,
      "rhos": "1260",
-     "ps": "6300",
+     "ps": "3780",
      "pu": "Pa",
-     "p": 6300.0,
-     "P": 6300,
+     "p": 3780.0,
+     "P": 3780,
      "k": 1,
      "inx": "",
      "u": "m",
-     "answer": 0.5
+     "answer": 0.3
     },
     {
      "liq": "oil",
@@ -7659,14 +7712,14 @@
      "liq": "mercury",
      "rho": 13600,
      "rhos": "13 600",
-     "ps": "68",
+     "ps": "102",
      "pu": "kPa",
-     "p": 68.0,
-     "P": 68000,
+     "p": 102.0,
+     "P": 102000,
      "k": 1,
      "inx": "",
      "u": "m",
-     "answer": 0.5
+     "answer": 0.75
     },
     {
      "liq": "water",
@@ -8019,7 +8072,6 @@
    "accept": [
     "gravitational field strength",
     "the gravitational field strength",
-    "field strength",
     "gfs",
     "g.f.s.",
     "gravitational field strength 10 N/kg",
@@ -8032,7 +8084,11 @@
     "earth's gravitational field strength",
     "gravitational acceleration",
     "g.f.s",
-    "gravitational field strength of earth"
+    "gravitational field strength of earth",
+    "gravitational force per kilogram",
+    "gravitational force per kg",
+    "gravitational force on each kilogram",
+    "gravitational force per unit mass"
    ],
    "reject": [
     "gravitational field",
@@ -8055,7 +8111,13 @@
     "g force",
     "height",
     "ground",
-    "10"
+    "10",
+    "field strength",
+    "strength of the field",
+    "magnetic field strength",
+    "electric field strength",
+    "force per kg",
+    "force per kilogram"
    ],
    "tests": {
     "right": [
@@ -8066,12 +8128,13 @@
      "the gravitational field strength (10 N/kg)",
      "g = gravitational field strength",
      "gravitational field strength, 10 N/kg",
-     "field strength",
      "GFS",
      "g.f.s",
      "acceleration due to gravity",
      "acceleration of free fall",
-     "earth's gravitational field strength"
+     "earth's gravitational field strength",
+     "gravitational force per kilogram",
+     "gravitational force per kg"
     ],
     "wrong": [
      "gravity",
@@ -8090,7 +8153,11 @@
      "gravitational field",
      "the gravitational field",
      "Earth's gravitational field",
-     "gravity field"
+     "gravity field",
+     "field strength",
+     "the field strength",
+     "magnetic field strength",
+     "force per kg"
     ]
    },
    "feedback": "g is the gravitational field strength: 10 N/kg on Earth. That is the name Edexcel uses (g.f.s. for short); on Earth it equals the acceleration of free fall. Examiners don't accept 'gravity' on its own for g.",
@@ -8118,7 +8185,13 @@
     "gas": "g is not 'gas'. It is the gravitational field strength.",
     "height": "h is the height (depth). g is the gravitational field strength.",
     "ground": "g is the gravitational field strength.",
-    "10": "That is its value on Earth. Its name is gravitational field strength."
+    "10": "That is its value on Earth. Its name is gravitational field strength.",
+    "field strength": "Which field? Say gravitational field strength.",
+    "strength of the field": "Which field? Say gravitational field strength.",
+    "magnetic field strength": "g is about gravity, not magnetism: gravitational field strength.",
+    "electric field strength": "g is about gravity, not electricity: gravitational field strength.",
+    "force per kg": "Which force? Its name is gravitational field strength: the gravitational force on each kilogram.",
+    "force per kilogram": "Which force? Its name is gravitational field strength: the gravitational force on each kilogram."
    },
    "accept_if": [
     [
@@ -8216,9 +8289,9 @@
      "why": "The tank holds the most water, but the extra water is spread over a bigger base. Pressure difference = h × ρ × g depends only on depth, density and g."
     },
     {
-     "t": "Greatest in the tube",
+     "t": "Equal in the tank and vase, least in the tube",
      "ok": false,
-     "why": "The water isn't 'squeezed' into the tube. Pressure difference = h × ρ × g depends only on depth, density and g, which are the same."
+     "why": "The tube holds the least water, but the amount doesn't matter. Pressure difference = h × ρ × g depends only on depth, density and g, which are the same in all three."
     },
     {
      "t": "Greatest in the vase",
@@ -8300,6 +8373,9 @@
    "key_terms": [
     "pressure difference",
     "depth"
+   ],
+   "not_with": [
+    "S40-07"
    ],
    "use": [
     "check",
@@ -8761,7 +8837,7 @@
    "level": 2,
    "stem": "Spot the error. In a lake, point A is 1.4 m below the surface and point B is 3.6 m below the surface. Density of water = 1000 kg/m³. g = 10 N/kg. A student calculates the pressure difference between A and B.",
    "lines": [
-    "Difference in depth = 3.6 + 1.4",
+    "h = 3.6 + 1.4",
     "= 5.0 m",
     "p = h × ρ × g",
     "= 5.0 × 1000 × 10",
@@ -8772,24 +8848,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Difference in depth = 3.6 − 1.4",
+      "t": "h = 3.6 − 1.4",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Difference in depth = 3.6 × 1.4",
+      "t": "h = 1.4",
       "ok": false,
-      "why": "A difference is found by subtracting: B is 3.6 − 1.4 = 2.2 m deeper than A."
+      "why": "1.4 m is A's depth below the surface. The pressure difference between A and B depends on how much deeper B is than A: 3.6 − 1.4 = 2.2 m."
      },
      {
-      "t": "Difference in depth = 3.6 ÷ 1.4",
+      "t": "h = (3.6 + 1.4) ÷ 2",
       "ok": false,
-      "why": "That compares the depths as a ratio. The difference is 3.6 − 1.4 = 2.2 m."
+      "why": "That is the average depth of A and B. The pressure difference between them depends on how much deeper B is than A: 3.6 − 1.4 = 2.2 m."
      },
      {
-      "t": "Difference in depth = 3.6",
+      "t": "h = 3.6",
       "ok": false,
-      "why": "3.6 m is B's depth below the surface. A is already 1.4 m down, so the difference is 3.6 − 1.4 = 2.2 m."
+      "why": "3.6 m is B's depth below the surface. A is already 1.4 m down, so the difference in depth is 3.6 − 1.4 = 2.2 m."
      }
     ]
    },
@@ -8814,10 +8890,10 @@
    "spec": "P5.15",
    "type": "mcq",
    "level": 1,
-   "stem": "A {c} is full of gas. What causes the pressure that the gas exerts on the {c}?",
+   "stem": "A {c} is full of gas. What causes the pressure that the gas exerts on its walls?",
    "options": [
     {
-     "t": "Molecules colliding with its walls",
+     "t": "Molecules colliding with the walls",
      "ok": true,
      "why": ""
     },
@@ -8832,7 +8908,7 @@
      "why": "Gas molecules are far apart and hardly pull on each other at all. The pressure comes from molecules hitting the walls and bouncing off."
     },
     {
-     "t": "Molecules pulled towards its walls",
+     "t": "Molecules pulled towards the walls",
      "ok": false,
      "why": "Molecules aren't pulled to the walls. They move randomly, hit the walls and bounce off, pushing on them."
     }
@@ -9014,7 +9090,7 @@
     "q": "Which wall do the gas molecules hit most often each second?",
     "options": [
      {
-      "t": "Every wall about equally often",
+      "t": "Every wall equally often",
       "ok": true,
       "why": ""
      },
@@ -9037,12 +9113,12 @@
       "t": "They move randomly, so no direction is more likely than any other.",
       "ok": true,
       "why": "",
-      "sup": "Every wall about equally often"
+      "sup": "Every wall equally often"
      },
      {
-      "t": "They move randomly, but gravity pulls more of them towards the base.",
+      "t": "Gravity pulls on each molecule, so more of them head for the base.",
       "ok": false,
-      "why": "Gravity has almost no effect on fast-moving gas molecules in a small container. Random motion means every direction is equally likely.",
+      "why": "Gravity has almost no effect on fast-moving gas molecules in a small container. Their motion is random, so every direction is equally likely.",
       "sup": "The base, more often than the rest"
      },
      {
@@ -9050,6 +9126,12 @@
       "ok": false,
       "why": "All the gas is at the same temperature, and the molecules move randomly in all directions.",
       "sup": "The top, more often than the rest"
+     },
+     {
+      "t": "Molecules lose energy each time they hit, so they settle at the base.",
+      "ok": false,
+      "why": "On average a molecule bounces off a wall with as much energy as it had, so the molecules never settle. They keep moving randomly in all directions.",
+      "sup": "The base, more often than the rest"
      }
     ]
    },
@@ -9298,7 +9380,7 @@
    "spec": "P5.15",
    "type": "typed",
    "level": 2,
-   "stem": "The molecules in a sealed container of gas collide with each other, and with the walls of the container. Which of these collisions cause the pressure on the walls?",
+   "stem": "The molecules of a gas in a sealed container are always colliding. Which of their collisions cause the pressure of the gas?",
    "answer_hint": "A short phrase",
    "accept": [
     "collisions with the walls",
@@ -9333,7 +9415,29 @@
     "between molecules and the container walls",
     "between gas molecules and the container walls",
     "with the walls, not with one another",
-    "the walls not one another"
+    "the walls not one another",
+    "between molecules and walls",
+    "collisions between molecules and walls",
+    "between the molecules and walls",
+    "collisions between the molecules and walls",
+    "between gas molecules and walls",
+    "collisions between gas molecules and walls",
+    "between molecules and the sides",
+    "between particles and the walls",
+    "between the particles and the walls",
+    "collisions between particles and the walls",
+    "between particles and walls",
+    "molecules and the walls",
+    "molecules and walls",
+    "molecules with the walls",
+    "collisions of molecules with the walls",
+    "between the molecules and the container",
+    "between molecules and container walls",
+    "with all the walls",
+    "hitting all the walls",
+    "molecules hitting all the walls",
+    "collisions with all walls",
+    "with all walls"
    ],
    "reject": [
     "with each other",
@@ -9357,6 +9461,16 @@
     "with one another",
     "molecules colliding with molecules",
     "collisions between molecules in the container",
+    "collisions in the container",
+    "collisions inside the container",
+    "elastic collisions",
+    "random collisions",
+    "the fast ones",
+    "fast collisions",
+    "collisions with each other",
+    "with each other and the walls",
+    "each other and the walls",
+    "collisions with each other and the walls",
     "the ones between molecules near the wall",
     "between the molecules in the container"
    ],
@@ -9379,7 +9493,13 @@
      "colisions with the walls",
      "collisions between the molecules and the walls",
      "between gas molecules and the container walls",
-     "with the walls, not with one another"
+     "with the walls, not with one another",
+     "between molecules and walls",
+     "collisions between molecules and walls",
+     "between the molecules and walls",
+     "collisions between the molecules and walls",
+     "between particles and the walls",
+     "molecules with the walls"
     ],
     "wrong": [
      "with each other",
@@ -9398,7 +9518,11 @@
      "molecules colliding with molecules",
      "between the molecules",
      "collisions between molecules near the walls",
-     "molecules hitting one another in the container"
+     "molecules hitting one another in the container",
+     "collisions in the container",
+     "elastic collisions",
+     "the fast ones",
+     "all collisions in the container"
     ]
    },
    "feedback": "Only collisions with the walls push on the walls. Collisions between molecules don't exert a force on the wall, so they don't cause the pressure. Saying they do is a common exam mistake.",
@@ -9429,19 +9553,32 @@
     "molecules colliding with molecules": "Those don't push on the wall. The pressure comes from collisions with the walls.",
     "collisions between molecules in the container": "Those don't push on the wall, wherever they happen. The pressure comes from molecules hitting the walls.",
     "the ones between molecules near the wall": "Two molecules hitting each other don't push on the wall, even near it. The pressure comes from molecules hitting the walls.",
-    "between the molecules in the container": "Those don't push on the wall, wherever they happen. The pressure comes from molecules hitting the walls."
+    "between the molecules in the container": "Those don't push on the wall, wherever they happen. The pressure comes from molecules hitting the walls.",
+    "collisions in the container": "Which ones? Only collisions with the walls push on the walls.",
+    "collisions inside the container": "Which ones? Only collisions with the walls push on the walls.",
+    "elastic collisions": "Say what the molecules collide with: only collisions with the walls cause the pressure.",
+    "random collisions": "Say what the molecules collide with: only collisions with the walls cause the pressure.",
+    "the fast ones": "Every collision with a wall pushes on it, fast or slow. The pressure comes from collisions with the walls.",
+    "fast collisions": "Every collision with a wall pushes on it, fast or slow. The pressure comes from collisions with the walls.",
+    "collisions with each other": "When molecules hit each other, neither of them pushes on the wall. The pressure comes from collisions with the walls.",
+    "with each other and the walls": "Only the collisions with the walls push on the walls. Collisions between molecules don't add to the pressure.",
+    "each other and the walls": "Only the collisions with the walls push on the walls. Collisions between molecules don't add to the pressure.",
+    "collisions with each other and the walls": "Only the collisions with the walls push on the walls. Collisions between molecules don't add to the pressure."
    },
    "not_with": [
     "S41-01",
+    "S41-02",
     "S41-04",
     "S41-06",
+    "S41-08",
+    "S41-09",
     "S41-10",
+    "S41-11",
     "S41-12",
     "S41-16",
     "S41-19",
     "S41-22",
-    "S41-02",
-    "S41-20"
+    "S41-23"
    ],
    "accept_if": [
     [
@@ -9451,13 +9588,26 @@
      "walls"
     ],
     [
-     "container"
-    ],
-    [
      "sides"
     ],
     [
      "side"
+    ],
+    [
+     "with",
+     "container"
+    ],
+    [
+     "hit",
+     "container"
+    ],
+    [
+     "hitting",
+     "container"
+    ],
+    [
+     "against",
+     "container"
     ]
    ],
    "reject_words": [
@@ -9467,7 +9617,8 @@
     "neither",
     "not",
     "between",
-    "another"
+    "another",
+    "all"
    ],
    "use": [
     "check",
@@ -9489,9 +9640,9 @@
      "why": ""
     },
     {
-     "t": "No direction: it just bounces back",
+     "t": "No push, as it keeps all its energy",
      "ok": false,
-     "why": "Bouncing back is exactly what makes it push. The wall pushes the molecule back inwards, so the molecule pushes the wall outwards."
+     "why": "Keeping its energy doesn't stop it pushing. Bouncing back is a change of direction, which needs a force: the wall pushes the molecule inwards, so the molecule pushes the wall outwards."
     },
     {
      "t": "Along the wall, parallel to it",
@@ -9499,9 +9650,9 @@
      "why": "The molecule is turned back by the wall, so it pushes into the wall: outwards, away from the gas."
     },
     {
-     "t": "Upwards, whichever wall it hits",
+     "t": "Downwards, in the direction of gravity",
      "ok": false,
-     "why": "The direction depends on which wall is hit. Each molecule pushes outwards on the wall it hits, so a gas pushes on every wall."
+     "why": "Gravity has almost no effect on a fast gas molecule. It pushes into whichever wall it hits: outwards, away from the gas, so a gas pushes on every wall."
     }
    ],
    "feedback": "When a molecule bounces back off a wall, the wall pushes the molecule inwards and the molecule pushes the wall outwards. So a gas pushes outwards on every wall of its container.",
@@ -9510,7 +9661,9 @@
     "force"
    ],
    "not_with": [
-    "S41-24"
+    "S41-04",
+    "S41-06",
+    "S41-10"
    ],
    "variants": [
     {
@@ -10017,24 +10170,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "No direction of motion is more likely than any other.",
+      "t": "Moving up is just as likely as moving down or sideways.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Gravity makes the molecules move faster down than up.",
+      "t": "Moving up is as likely as moving down, sideways less so.",
       "ok": false,
-      "why": "Gravity has almost no effect on fast gas molecules in a container. Their motion is random, so every direction is equally likely and every wall is hit equally hard."
+      "why": "Random motion has no favourite direction: moving sideways is just as likely as moving up or down."
      },
      {
-      "t": "Sideways motion is more likely than up or down motion.",
+      "t": "Gravity pulls on them, so moving down is the most likely.",
       "ok": false,
-      "why": "Random motion has no favourite direction. Each direction is equally likely."
+      "why": "Gravity has almost no effect on fast gas molecules in a container. Their motion is random, so no direction is more likely than another."
      },
      {
-      "t": "Gravity makes most of the molecules stay near the base.",
+      "t": "Moving sideways is more likely than moving up or down.",
       "ok": false,
-      "why": "Gas molecules move fast and spread through the whole container. Gravity has almost no effect on them, so every direction is equally likely."
+      "why": "Random motion has no favourite direction. Moving sideways is no more likely than moving up or down."
      }
     ]
    },
@@ -10407,8 +10560,7 @@
    ],
    "not_with": [
     "S41-05",
-    "S41-17",
-    "S41-07"
+    "S41-17"
    ],
    "variants": [
     {
@@ -10601,22 +10753,22 @@
    "stem": "A {c} is filled with gas and sealed. How does the gas pressure on its inside surfaces compare?",
    "options": [
     {
-     "t": "The same on the base, the lid and the sides",
+     "t": "Equal on the base, the lid and the sides",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The same on the sides, but greatest on the base",
+     "t": "Greatest on the base, less on the lid and sides",
      "ok": false,
      "why": "Gas pressure isn't the weight of the gas. The molecules move randomly and hit every surface equally often, so the pressure on the base is no greater."
     },
     {
-     "t": "The same on the sides, but greatest on the lid",
+     "t": "Greatest on the lid, less on the base and sides",
      "ok": false,
      "why": "Warm gas doesn't gather at the top of a sealed container. The molecules move randomly and hit every surface equally often."
     },
     {
-     "t": "The same on the base and lid, but least on the sides",
+     "t": "Least on the sides, more on the base and lid",
      "ok": false,
      "why": "The molecules move randomly in all directions, so they hit the sides as often as the base and the lid."
     }
@@ -10627,8 +10779,6 @@
     "random motion"
    ],
    "not_with": [
-    "S41-21",
-    "S41-08",
     "S41-09",
     "S41-03",
     "S41-16",
@@ -10669,17 +10819,17 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Gas molecules are always moving about randomly.",
+      "t": "Gas molecules are always in random motion.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Gas molecules move about randomly only while heated.",
+      "t": "Gas molecules all move in the same direction.",
       "ok": false,
-      "why": "Gas molecules are always moving, whether or not the gas is being heated. Heating just makes them move faster."
+      "why": "Gas molecules move randomly, in all directions, at any temperature. That is why they hit every wall."
      },
      {
-      "t": "Gas molecules move about randomly until cooled to 0 °C.",
+      "t": "Gas molecules keep moving until cooled to 0 °C.",
       "ok": false,
       "why": "0 °C is only the freezing point of water. Gas molecules keep moving far below it, slowing down all the way to absolute zero."
      },
@@ -10838,7 +10988,7 @@
      }
     ]
    },
-   "feedback": "Gas molecules bounce back off the walls. If they stuck, the gas would soon be used up. Each bounce pushes the wall outwards.",
+   "feedback": "Gas molecules bounce back off the walls. If they stuck, the molecules would build up on the walls and the gas would soon be gone. Each bounce pushes the wall outwards.",
    "key_terms": [
     "gas pressure",
     "collisions"
@@ -10996,6 +11146,9 @@
     "kinetic energy"
    ],
    "not_with": [
+    "S42-01",
+    "S42-06",
+    "S42-07",
     "S42-09"
    ],
    "use": [
@@ -11396,6 +11549,9 @@
     "absolute zero",
     "kinetic energy"
    ],
+   "not_with": [
+    "S42-07"
+   ],
    "use": [
     "check",
     "fix"
@@ -11444,8 +11600,8 @@
      "iw": "below 0 K",
      "a": "−270 °C",
      "aw": "3 K",
-     "b": "5 K",
-     "bw": "−268 °C",
+     "b": "8 K",
+     "bw": "−265 °C",
      "c": "−200 °C",
      "cw": "73 K"
     },
@@ -11472,10 +11628,10 @@
     {
      "imp": "−10 K",
      "iw": "below 0 K",
-     "a": "−263 °C",
-     "aw": "10 K",
-     "b": "263 K",
-     "bw": "−10 °C",
+     "a": "−260 °C",
+     "aw": "13 K",
+     "b": "250 K",
+     "bw": "−23 °C",
      "c": "−73 °C",
      "cw": "200 K"
     }
@@ -11604,6 +11760,7 @@
     ]
    },
    "not_with": [
+    "S42-13",
     "S42-21"
    ],
    "tol": {
@@ -11685,6 +11842,7 @@
     ]
    },
    "not_with": [
+    "S42-13",
     "S42-21"
    ],
    "tol": {
@@ -11766,6 +11924,7 @@
     ]
    },
    "not_with": [
+    "S42-13",
     "S42-21"
    ],
    "tol": {
@@ -12354,9 +12513,9 @@
      "why": "0 K isn't where water freezes; that is 273 K (0 °C). Ice can be much colder than 0 °C."
     },
     {
-     "t": "Its zero is the lowest temperature anyone has reached in a laboratory.",
+     "t": "Its zero is the temperature at which all gases turn to liquid.",
      "ok": false,
-     "why": "0 K isn't a record that might be beaten. It is absolute zero, a limit: nothing can ever be colder, so no kelvin temperature is negative."
+     "why": "Gases turn to liquid at many different temperatures, all above 0 K. 0 K is absolute zero, the lowest temperature possible, so no kelvin temperature is negative."
     },
     {
      "t": "Its degrees are larger than Celsius degrees, so values stay positive.",
@@ -12368,6 +12527,10 @@
    "key_terms": [
     "kelvin",
     "absolute zero"
+   ],
+   "not_with": [
+    "S42-06",
+    "S42-07"
    ],
    "use": [
     "check",
@@ -12458,12 +12621,12 @@
      "why": "−183 °C is 90 K, which is higher than 77 K. So nitrogen boils at the lower temperature."
     },
     {
-     "t": "Nitrogen, by 260 degrees",
+     "t": "Nitrogen, by 260 K",
      "ok": false,
      "why": "Nitrogen is right, but 260 compares numbers on two different scales. −183 °C = 90 K, and 90 − 77 = 13 K."
     },
     {
-     "t": "Oxygen, by 260 degrees",
+     "t": "Oxygen, by 260 K",
      "ok": false,
      "why": "That compares −183 with 77 as if they were on the same scale. −183 °C = 90 K, which is higher than 77 K."
     }
@@ -12553,24 +12716,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "A rise of 1 °C is a rise of 1 K",
+      "t": "A rise of 50 °C is a rise of 50 K",
       "ok": true,
       "why": ""
+     },
+     {
+      "t": "A rise of 50 °C is a rise of 323 K",
+      "ok": false,
+      "why": "That adds 273 to a change in temperature. 273 is added only when converting a temperature. One kelvin is the same size as one degree Celsius, so a rise of 50 °C is a rise of 50 K."
+     },
+     {
+      "t": "A rise of 50 °C is a rise of 338 K",
+      "ok": false,
+      "why": "338 K is the final temperature, 65 °C, not the rise. One kelvin is the same size as one degree Celsius, so a rise of 50 °C is a rise of 50 K."
      },
      {
       "t": "A rise of 1 °C is a rise of 274 K",
       "ok": false,
       "why": "274 K is the temperature 1 °C, not the size of a 1 °C rise. One degree Celsius is the same size as one kelvin."
-     },
-     {
-      "t": "A rise of 1 K is a rise of 273 °C",
-      "ok": false,
-      "why": "One kelvin is the same size as one degree Celsius. 273 is the gap between the two zeros, not the size of a degree."
-     },
-     {
-      "t": "A rise of 1 °C is a rise of −272 K",
-      "ok": false,
-      "why": "That subtracts 273 from 1. A temperature change isn't converted at all: a rise of 1 °C is a rise of 1 K."
      }
     ]
    },
@@ -12657,9 +12820,9 @@
      "why": ""
     },
     {
-     "t": "It decreases, as the molecules spread further apart",
+     "t": "It increases, as each molecule gets heavier",
      "ok": false,
-     "why": "Warming the air gives its molecules more kinetic energy, so on average they move faster. Spreading out wouldn't slow them down."
+     "why": "They do move faster, but not because they are heavier: warming doesn't change the mass of a molecule. They gain kinetic energy."
     },
     {
      "t": "It stays the same, as the {c} is sealed",
@@ -12667,9 +12830,9 @@
      "why": "Sealing keeps the molecules in, but energy still gets in. The warmer molecules have more kinetic energy, so on average they move faster."
     },
     {
-     "t": "It stays the same, as only the pressure rises",
+     "t": "It stays the same, as their kinetic energy is unchanged",
      "ok": false,
-     "why": "The pressure rises because the molecules move faster: they gain kinetic energy, so they hit the walls more often and harder."
+     "why": "Warming the air transfers energy to the kinetic energy stores of its molecules, so their kinetic energy rises and on average they move faster."
     }
    ],
    "feedback": "Warming a gas transfers energy to the kinetic energy stores of its molecules. The mass of each molecule doesn't change, so they move faster on average.",
@@ -12680,6 +12843,7 @@
    ],
    "not_with": [
     "S43-03",
+    "S43-04",
     "S43-05",
     "S43-06",
     "S43-09"
@@ -13178,7 +13342,8 @@
    ],
    "not_with": [
     "S43-01",
-    "S43-03"
+    "S43-03",
+    "S43-04"
    ],
    "use": [
     "check",
@@ -13380,12 +13545,12 @@
      "why": "Collisions don't wear the molecules down: no kinetic energy is lost overall. At the same temperature their average speed stays the same."
     },
     {
-     "t": "Lifting it higher, keeping its volume the same",
+     "t": "Warming it, letting its volume increase",
      "ok": false,
-     "why": "Moving the container doesn't change the temperature of the gas, so the average speed of the molecules stays the same."
+     "why": "The molecules spread out, but warming gives them more kinetic energy, so on average they move faster, not slower."
     }
    ],
-   "feedback": "The average speed of the molecules depends on the temperature of the gas. Cooling lowers their average kinetic energy, so they move more slowly. Squeezing, moving or leaving the gas at the same temperature doesn't change it.",
+   "feedback": "The average speed of the molecules depends on the temperature of the gas. Cooling lowers their average kinetic energy, so they move more slowly. Warming raises it, even if the gas expands. Squeezing or leaving the gas at the same temperature doesn't change it.",
    "key_terms": [
     "average speed",
     "temperature"
@@ -13407,11 +13572,11 @@
    "spec": "P5.18",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A student explains why heating a gas makes its molecules move faster.",
+   "stem": "Spot the error. A student explains why heating the gas in a sealed, rigid can makes its molecules move faster.",
    "lines": [
-    "The gas is heated.",
-    "Energy is transferred to the potential energy stores of its molecules.",
-    "The mass of each molecule doesn't change.",
+    "A heater warms the can.",
+    "Collisions between the molecules transfer energy to their kinetic energy stores.",
+    "Their average kinetic energy increases.",
     "So the molecules move faster on average."
    ],
    "wrong": 1,
@@ -13419,28 +13584,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Energy is transferred to the kinetic energy stores of its molecules.",
+      "t": "The heater transfers energy to their kinetic energy stores.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Energy is transferred from the kinetic energy stores of its molecules.",
+      "t": "The heater transfers energy to their potential energy stores.",
       "ok": false,
-      "why": "Heating transfers energy to the gas, not away from it. It goes into the kinetic energy stores of the molecules, so they move faster."
+      "why": "Gas molecules are far apart and hardly pull on each other, so the energy doesn't go into potential energy stores. It goes into their kinetic energy stores."
      },
      {
-      "t": "Energy is transferred from the potential energy stores of its molecules.",
+      "t": "Collisions between the molecules transfer energy to their potential energy stores.",
       "ok": false,
-      "why": "The energy comes from the heater, not from the molecules. It goes into their kinetic energy stores, so they move faster."
+      "why": "Two slips: the energy comes from the heater, not from collisions between molecules, and it goes into their kinetic energy stores."
      },
      {
-      "t": "Energy is transferred to the chemical energy stores of its molecules.",
+      "t": "Collisions between the molecules transfer energy to their chemical energy stores.",
       "ok": false,
-      "why": "Heating a gas doesn't change its molecules chemically. The energy goes into their kinetic energy stores, so they move faster."
+      "why": "Two slips: collisions between molecules only share energy out, and warming a gas doesn't change its molecules chemically. The heater fills their kinetic energy stores."
      }
     ]
    },
-   "feedback": "Heating a gas transfers energy to the kinetic energy stores of its molecules. Their mass doesn't change, so more kinetic energy means a higher average speed.",
+   "feedback": "Collisions between molecules only share energy out between them: they don't add any overall. The extra kinetic energy comes from the heater, so the molecules move faster on average.",
    "key_terms": [
     "kinetic energy",
     "average speed"
@@ -13473,7 +13638,7 @@
       "why": ""
      },
      {
-      "t": "So they vibrate about fixed points.",
+      "t": "So they vibrate about fixed positions.",
       "ok": false,
       "why": "Air stays a gas at freezer temperatures. Its molecules still move freely about the can, just more slowly."
      },
@@ -14241,9 +14406,9 @@
      "why": "The average speed rises when the energy rises, but not in proportion: kinetic energy depends on speed squared. It is the kelvin temperature that is proportional to it."
     },
     {
-     "t": "The average spacing of its molecules",
+     "t": "The square root of its kelvin temperature",
      "ok": false,
-     "why": "Squeezing a gas at the same temperature brings its molecules closer together, but their average kinetic energy stays the same."
+     "why": "Doubling the kelvin temperature doubles the average kinetic energy, so the energy is proportional to the kelvin temperature itself, not its square root."
     }
    ],
    "feedback": "The kelvin temperature of a gas is proportional to the average kinetic energy of its molecules. The Celsius temperature isn't: 0 °C is 273 K, not zero energy.",
@@ -14308,9 +14473,9 @@
       "sup": "34 °C"
      },
      {
-      "t": "The kelvin temperature doubles, and that is the new reading in °C.",
+      "t": "580 K and 580 °C are the same temperature, because the degrees are the same size.",
       "ok": false,
-      "why": "The two scales start at different zeros: 580 K is 580 − 273 = 307 °C, not 580 °C.",
+      "why": "The degrees are the same size, but the two scales start at different zeros: 580 K is 580 − 273 = 307 °C.",
       "sup": "580 °C"
      },
      {
@@ -14357,14 +14522,14 @@
       "why": ""
      },
      {
-      "t": "It doubles, like the pressure",
+      "t": "It becomes twice as big",
       "ok": false,
-      "why": "The temperature hasn't changed, so the average kinetic energy of the molecules hasn't either."
+      "why": "The pressure doubles, but the temperature hasn't changed, so the average kinetic energy of the molecules hasn't either."
      },
      {
-      "t": "It halves, like the volume",
+      "t": "It becomes half as big",
       "ok": false,
-      "why": "Less room doesn't slow the molecules down. The temperature is the same, so their average kinetic energy is the same."
+      "why": "The volume halves, but less room doesn't slow the molecules down. The temperature is the same, so their average kinetic energy is the same."
      }
     ]
    },
@@ -14381,19 +14546,19 @@
       "t": "The pressure has doubled, so each molecule has twice the energy.",
       "ok": false,
       "why": "The pressure doubles because the molecules hit each square metre of wall twice as often, not because they have more energy.",
-      "sup": "It doubles, like the pressure"
+      "sup": "It becomes twice as big"
      },
      {
       "t": "The temperature is the same, but the molecules have half the room to move.",
       "ok": false,
       "why": "Less room doesn't slow the molecules down: gas molecules are still far apart. At the same temperature they move just as fast on average.",
-      "sup": "It halves, like the volume"
+      "sup": "It becomes half as big"
      },
      {
       "t": "The temperature is the same, but squeezing gives each molecule more energy.",
       "ok": false,
       "why": "If the molecules had gained kinetic energy, the temperature would have risen. It stayed at 20 °C, so their average kinetic energy is the same.",
-      "sup": "It doubles, like the pressure"
+      "sup": "It becomes twice as big"
      }
     ]
    },
@@ -15179,7 +15344,8 @@
     "S44-03",
     "S44-07",
     "S44-09",
-    "S44-14"
+    "S44-14",
+    "S44-22"
    ],
    "use": [
     "check",
@@ -15326,7 +15492,7 @@
    "lines": [
     "The gas is heated, so its molecules move faster.",
     "They hit the walls of the can more often.",
-    "Each collision with the walls is just as hard as before.",
+    "Their collisions with the walls are just as hard as before.",
     "So the pressure of the gas increases."
    ],
    "wrong": 2,
@@ -15334,24 +15500,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Each collision with the walls is harder than before.",
+      "t": "Their collisions with the walls are harder than before.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Each collision with the walls is gentler than before.",
+      "t": "Their collisions with the walls are more frequent than before.",
       "ok": false,
-      "why": "Faster molecules hit the walls harder, not more gently. More frequent and harder hits both raise the pressure."
+      "why": "Line 2 already says that. Line 3 is about how hard each hit is, and faster molecules hit the walls harder, not just as hard."
      },
      {
-      "t": "Each collision between molecules is harder than before.",
+      "t": "Their collisions with each other are harder than before.",
       "ok": false,
       "why": "That may be so, but collisions between molecules don't push on the walls. The line must say how the hits on the walls change: they are harder."
      },
      {
-      "t": "Each collision between molecules is gentler than before.",
+      "t": "Their collisions with each other are more frequent than before.",
       "ok": false,
-      "why": "Collisions between molecules don't push on the walls, and faster molecules hit harder, not more gently."
+      "why": "Collisions between molecules don't push on the walls. Line 3 must say how the hits on the walls change: they are harder."
      }
     ]
    },
@@ -15596,7 +15762,8 @@
    "not_with": [
     "S44-01",
     "S44-06",
-    "S44-14"
+    "S44-14",
+    "S44-17"
    ],
    "use": [
     "check",
@@ -16048,6 +16215,8 @@
     "the kelvin scale",
     "kelvin scale",
     "degrees kelvin",
+    "degrees K",
+    "degree kelvin",
     "kelvin (K)",
     "in kelvin",
     "kelvin not celsius",
@@ -16062,6 +16231,7 @@
    "reject": [
     "celsius",
     "degrees celsius",
+    "degrees C",
     "°C",
     "C",
     "degrees",
@@ -16091,6 +16261,7 @@
      "kelvin (K)",
      "kelvin, not celsius",
      "degrees kelvin",
+     "degrees K",
      "kelivn",
      "absolute scale",
      "absolute temperature"
@@ -16101,6 +16272,7 @@
      "°C",
      "degrees",
      "degrees celsius",
+     "degrees C",
      "fahrenheit",
      "joules",
      "pascals",
@@ -16116,6 +16288,7 @@
    "reject_why": {
     "celsius": "Pressure is proportional to the kelvin temperature, not the Celsius temperature. Convert to kelvin: + 273.",
     "degrees celsius": "Pressure is proportional to the kelvin temperature, not the Celsius temperature. Convert to kelvin: + 273.",
+    "degrees C": "Pressure is proportional to the kelvin temperature, not the Celsius temperature. Convert to kelvin: + 273.",
     "°C": "Pressure is proportional to the kelvin temperature, not the Celsius temperature. Convert to kelvin: + 273.",
     "C": "Pressure is proportional to the kelvin temperature, not the Celsius temperature. Convert to kelvin: + 273.",
     "centigrade": "Centigrade is the old name for Celsius. The temperatures must be in kelvin.",
@@ -17398,9 +17571,9 @@
       "why": "That rearranges to p₁ ÷ V₁ = p₂ ÷ V₂, the same mistake: it says the volume rises with the pressure. Use p₁V₁ = p₂V₂."
      },
      {
-      "t": "V₁ ÷ p₁ = V₂ ÷ p₂",
+      "t": "p₁ + V₁ = p₂ + V₂",
       "ok": false,
-      "why": "That is the same mistake turned upside down: it says the volume rises with pressure. A larger pressure squeezes the gas smaller: p₁V₁ = p₂V₂."
+      "why": "Pressure and volume are multiplied, not added: at constant temperature p × V stays the same, so p₁V₁ = p₂V₂."
      }
     ]
    },
@@ -17433,19 +17606,19 @@
      "why": ""
     },
     {
-     "t": "Raise its temperature but not change its state",
+     "t": "Raise its temperature but never change its state",
      "ok": false,
      "why": "Heating can also change the state: at its melting or boiling point the energy goes into changing the state, not raising the temperature."
     },
     {
-     "t": "Lower its temperature or change its state",
+     "t": "Make its particles bigger or change its state",
      "ok": false,
-     "why": "Heating adds energy, so it can't lower the temperature. Below its melting or boiling point it raises the temperature; at those points it changes the state."
+     "why": "Particles don't get bigger when they are heated. Below its melting or boiling point the energy raises the temperature: the particles move faster on average."
     },
     {
-     "t": "Lower its temperature but not change its state",
+     "t": "Make its particles bigger but never change its state",
      "ok": false,
-     "why": "Heating adds energy, so the temperature doesn't fall. And at its melting or boiling point the energy changes its state."
+     "why": "Particles don't get bigger when they are heated, and heating can change the state: at its melting or boiling point the energy changes the state."
     }
    ],
    "feedback": "Heating a system increases the energy stored in it. This either raises its temperature or, at its melting or boiling point, changes its state.",
@@ -17455,14 +17628,16 @@
     "change of state"
    ],
    "not_with": [
-    "S76-19"
+    "S76-19",
+    "S76-17",
+    "S76-18"
    ],
    "variants": [
     {
      "th": "A block of ice"
     },
     {
-     "th": "A pan of water"
+     "th": "A tube of solid stearic acid"
     },
     {
      "th": "A lump of solid wax"
@@ -17483,7 +17658,7 @@
    "level": 3,
    "stem": "{s} is heated steadily. Its temperature stays at {t} °C until all of it has {ch}.",
    "tier1": {
-    "q": "While the temperature stays the same, what happens to the energy stored in it?",
+    "q": "While the temperature stays the same, what happens to the energy stored in the {sub}?",
     "options": [
      {
       "t": "It increases",
@@ -17506,7 +17681,7 @@
     "q": "Why does the temperature stay the same?",
     "options": [
      {
-      "t": "The energy is separating the particles, not making them faster.",
+      "t": "The energy is breaking the particles free, not making them faster.",
       "ok": true,
       "why": "",
       "sup": "It increases"
@@ -17514,24 +17689,24 @@
      {
       "t": "The thermometer can't respond until the change of state is over.",
       "ok": false,
-      "why": "A thermometer responds within seconds. The temperature really does stay the same, because the energy separates the particles.",
+      "why": "A thermometer responds within seconds. The temperature really does stay the same, because the energy breaks the particles free of their fixed positions.",
       "sup": "It increases"
      },
      {
       "t": "No energy can enter the {sub} until it has all changed state.",
       "ok": false,
-      "why": "Energy enters the whole time: that is why it changes state. The energy separates the particles.",
+      "why": "Energy enters the whole time: that is why it melts. The energy breaks the particles free of their fixed positions.",
       "sup": "It stays the same"
      },
      {
       "t": "The {sub} gives out as much energy as it receives.",
       "ok": false,
-      "why": "If it gave out as much as it received, it couldn't change state. The energy received separates the particles.",
+      "why": "If it gave out as much as it received, it couldn't melt. The energy received breaks the particles free of their fixed positions.",
       "sup": "It stays the same"
      }
     ]
    },
-   "feedback": "During a change of state the energy stored increases, but the temperature doesn't rise: the energy separates the particles (breaking them free of each other) instead of increasing their average kinetic energy.",
+   "feedback": "While a solid melts, the energy stored increases, but the temperature doesn't rise: the energy breaks the particles free of their fixed positions instead of increasing their average kinetic energy.",
    "key_terms": [
     "thermal energy store",
     "change of state",
@@ -17553,10 +17728,10 @@
      "sub": "mixture of ice and water"
     },
     {
-     "s": "A kettle of water at 100 °C",
-     "t": "100",
-     "ch": "boiled away",
-     "sub": "water"
+     "s": "A tube of solid stearic acid at its melting point, 69 °C,",
+     "t": "69",
+     "ch": "melted",
+     "sub": "stearic acid"
     },
     {
      "s": "A tube of solid lauric acid at its melting point, 44 °C,",
@@ -17578,7 +17753,7 @@
    "spec": "P5.8",
    "type": "mcq",
    "level": 2,
-   "stem": "A heater supplies energy to a beaker of water at a steady rate. In which case does the water's temperature stay the same, even though its energy store increases?",
+   "stem": "A heater supplies energy to a beaker of water at a steady rate. In which case does the water's temperature stay the same, even though energy is still being transferred to it?",
    "options": [
     {
      "t": "At 100 °C, while it is boiling",
@@ -17625,10 +17800,35 @@
    "spec": "P5.8",
    "type": "columns",
    "level": 2,
-   "stem": "A heater supplies energy to some water. What happens in each case? Choose one answer in each column.",
+   "stem": "A heater supplies energy to a beaker of crushed ice at 0 °C. The ice melts, then the water warms up. What happens to the contents of the beaker at each stage? Choose one answer in each column.",
    "columns": [
     {
-     "q": "Water warming from 20 °C to 60 °C",
+     "q": "Ice melting at 0 °C",
+     "options": [
+      {
+       "t": "Energy store increases, temperature stays the same",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Energy store increases, temperature rises",
+       "ok": false,
+       "why": "While ice melts its temperature stays at 0 °C. The energy breaks the particles free of their fixed positions."
+      },
+      {
+       "t": "Energy store stays the same, temperature rises",
+       "ok": false,
+       "why": "The other way round: the energy store increases, but the temperature stays at 0 °C while the ice melts."
+      },
+      {
+       "t": "Energy store stays the same, temperature stays the same",
+       "ok": false,
+       "why": "Energy is still going in, so the energy store increases. Only the temperature stays the same."
+      }
+     ]
+    },
+    {
+     "q": "Water warming from 0 °C to 20 °C",
      "options": [
       {
        "t": "Energy store increases, temperature rises",
@@ -17638,7 +17838,7 @@
       {
        "t": "Energy store increases, temperature stays the same",
        "ok": false,
-       "why": "Below its boiling point the water's temperature rises as it is heated."
+       "why": "Once all the ice has melted, the water's temperature rises as it is heated."
       },
       {
        "t": "Energy store stays the same, temperature rises",
@@ -17648,37 +17848,12 @@
       {
        "t": "Energy store stays the same, temperature stays the same",
        "ok": false,
-       "why": "Energy is going in, so the energy store increases, and below the boiling point the temperature rises."
-      }
-     ]
-    },
-    {
-     "q": "Water boiling at 100 °C",
-     "options": [
-      {
-       "t": "Energy store increases, temperature stays the same",
-       "ok": true,
-       "why": ""
-      },
-      {
-       "t": "Energy store increases, temperature rises",
-       "ok": false,
-       "why": "While water boils its temperature stays at 100 °C. The energy separates the particles into steam."
-      },
-      {
-       "t": "Energy store stays the same, temperature rises",
-       "ok": false,
-       "why": "The other way round: the energy store increases, but the temperature stays at 100 °C while it boils."
-      },
-      {
-       "t": "Energy store stays the same, temperature stays the same",
-       "ok": false,
-       "why": "Energy is still going in, so the energy store increases. Only the temperature stays the same."
+       "why": "Energy is going in, so the energy store increases, and once the ice has melted the temperature rises."
       }
      ]
     }
    ],
-   "feedback": "Heating always increases the energy stored. Below the boiling point this raises the temperature. While the water boils the temperature stays the same: the energy changes its state.",
+   "feedback": "Heating always increases the energy stored. While the ice melts, the temperature stays at 0 °C: the energy changes its state. Once it has all melted, the energy raises the water's temperature.",
    "key_terms": [
     "thermal energy store",
     "temperature",
@@ -17688,7 +17863,10 @@
     "S76-16",
     "S76-17",
     "S76-18",
-    "S76-13"
+    "S76-13",
+    "S76-14",
+    "S76-24",
+    "S76-25"
    ],
    "use": [
     "check",
@@ -17706,7 +17884,7 @@
    "stem": "Spot the error. A student explains why the temperature of boiling water stays at 100 °C although the cooker is still on.",
    "lines": [
     "The cooker transfers energy to the water.",
-    "The energy stored in the water increases.",
+    "Bubbles of steam form throughout the water.",
     "The energy makes the particles move faster.",
     "So the particles escape from the liquid as steam."
    ],
@@ -17732,7 +17910,7 @@
      {
       "t": "The energy is all lost from the water to the air.",
       "ok": false,
-      "why": "Then the energy stored in the water wouldn't increase, and the water wouldn't boil away. The energy separates the particles."
+      "why": "If all the energy were lost to the air, none would be left to turn the water into steam. The energy separates the particles."
      }
     ]
    },
@@ -17810,7 +17988,15 @@
     "it evaporates",
     "evaporated",
     "it is evaporating",
-    "the water evaporates"
+    "the water evaporates",
+    "evaporation not boiling",
+    "evaporating not boiling",
+    "it evaporates it doesnt boil",
+    "it evaporates not boils",
+    "evaporation it doesnt boil",
+    "evaporation but not boiling",
+    "it is evaporating not boiling",
+    "evaporates not boils"
    ],
    "reject": [
     "boiling",
@@ -17839,7 +18025,11 @@
      "evaperation",
      "evapouration",
      "it evaporates",
-     "the water is evaporating"
+     "the water is evaporating",
+     "evaporation, not boiling",
+     "evaporating not boiling",
+     "it evaporates, it doesn't boil",
+     "evaporation (not boiling)"
     ],
     "wrong": [
      "boiling",
@@ -18152,7 +18342,22 @@
     "lets them escape as a gas",
     "spreads them far apart",
     "breaks them apart",
-    "turns them into a gas"
+    "turns them into a gas",
+    "makes them evaporate",
+    "makes them break free",
+    "breaks them free",
+    "frees them from the liquid",
+    "separates them not speed them up",
+    "separates them not speeds them up",
+    "not faster but further apart",
+    "it separates them it doesnt speed them up",
+    "it doesnt make them faster it separates them",
+    "it doesnt increase their kinetic energy it separates them",
+    "moves them further apart not faster",
+    "pulls them apart not speeds them up",
+    "it does not speed them up it separates them",
+    "it doesnt speed them up it separates them",
+    "it does not make them faster it separates them"
    ],
    "reject": [
     "speeds them up",
@@ -18191,7 +18396,16 @@
      "gives them enough energy to escape from the liquid",
      "increases their potential energy",
      "they escape from the liquid",
-     "it increases the potential energy of the particles"
+     "it increases the potential energy of the particles",
+     "makes them break free",
+     "frees them from the liquid",
+     "separates them, not speed them up",
+     "not faster but further apart",
+     "makes them evaporate",
+     "it separates them, it doesn't speed them up",
+     "breaks them free of each other",
+     "sets them free from each other",
+     "it does not speed them up, it separates them"
     ],
     "wrong": [
      "speeds them up",
@@ -18308,6 +18522,18 @@
     [
      "potential",
      "energy"
+    ],
+    [
+     "free"
+    ],
+    [
+     "frees"
+    ],
+    [
+     "evaporate"
+    ],
+    [
+     "evaporates"
     ]
    ],
    "reject_words": [
@@ -18318,7 +18544,6 @@
     "kinetic",
     "hotter",
     "temperature",
-    "not",
     "expand",
     "bigger",
     "slower"
@@ -18599,7 +18824,8 @@
    "not_with": [
     "S76-01",
     "S76-08",
-    "S76-62"
+    "S76-62",
+    "S76-09"
    ],
    "use": [
     "check",
@@ -19026,42 +19252,47 @@
     "Solid: the particles are close together in a regular pattern.",
     "Solid: the particles vibrate about fixed positions.",
     "Liquid: the particles are close together, arranged randomly.",
-    "Liquid: the particles vibrate about fixed positions.",
-    "Gas: the particles are far apart and move quickly in all directions."
+    "Liquid: the particles move around, sliding past each other.",
+    "Gas: the particles are far apart and vibrate about fixed positions."
    ],
-   "wrong": 3,
+   "wrong": 4,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Liquid: the particles move around, sliding past each other.",
+      "t": "Gas: the particles are far apart and move quickly in all directions.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Liquid: the particles move around, far apart from each other.",
+      "t": "Gas: the particles are far apart and slide past each other.",
       "ok": false,
-      "why": "Far apart describes a gas. Liquid particles stay close together and slide past each other."
+      "why": "Sliding past each other needs the particles to be touching, as in a liquid. Gas particles are far apart and move freely."
      },
      {
-      "t": "Liquid: the particles vibrate, sliding past each other.",
+      "t": "Gas: the particles are close together and move quickly in all directions.",
       "ok": false,
-      "why": "Vibrating about one place is how solid particles move. Liquid particles aren't held in place: they move around."
+      "why": "Close together describes a solid or a liquid. In a gas there are large gaps between the particles."
      },
      {
-      "t": "Liquid: the particles vibrate, far apart from each other.",
+      "t": "Gas: the particles are close together and slide past each other.",
       "ok": false,
-      "why": "Vibrating about fixed positions is a solid, and far apart is a gas. Liquid particles are close together and move around."
+      "why": "That describes a liquid. Gas particles are far apart and move quickly in all directions."
      }
     ]
    },
-   "feedback": "Liquid particles are not fixed: they move around, sliding past each other. Vibrating about fixed positions is the motion in a solid.",
+   "feedback": "Gas particles are far apart and move quickly and randomly in all directions. Vibrating about fixed positions is the motion in a solid.",
    "key_terms": [
-    "liquid",
+    "gas",
     "particles"
    ],
    "use": [
     "practice"
+   ],
+   "not_with": [
+    "S76-05",
+    "S76-06",
+    "S76-07"
    ],
    "source": "original",
    "route": "4PH1"
@@ -19867,7 +20098,10 @@
      "It is changing state (melting)",
      "it is changing from solid to liquid",
      "the particles are breaking free",
-     "the particles break free of their fixed positions"
+     "the particles break free of their fixed positions",
+     "the bonds are breaking",
+     "energy breaks bonds",
+     "breaking the bonds between particles"
     ],
     "wrong": [
      "boiling",
@@ -19935,7 +20169,9 @@
    },
    "not_with": [
     "S76-22",
-    "S76-24"
+    "S76-24",
+    "S76-21",
+    "S76-26"
    ],
    "accept_if": [
     [
@@ -19983,6 +20219,26 @@
     [
      "breaks",
      "free"
+    ],
+    [
+     "bonds",
+     "breaking"
+    ],
+    [
+     "breaks",
+     "bonds"
+    ],
+    [
+     "breaking",
+     "bonds"
+    ],
+    [
+     "bonds",
+     "break"
+    ],
+    [
+     "bonds",
+     "broken"
     ]
    ],
    "reject_words": [
@@ -20274,7 +20530,12 @@
     "1 kilograms",
     "1000 g",
     "1000 grams",
-    "1 kg of water"
+    "1 kg of water",
+    "1 kilogram of water",
+    "one kilogram of water",
+    "one kilo",
+    "one kg of water",
+    "a kilogram of water"
    ],
    "reject": [
     "1 g",
@@ -20303,7 +20564,10 @@
      "a kg",
      "1000 g",
      "1 kilogramme",
-     "1 kg of water"
+     "1 kg of water",
+     "1 kilogram of water",
+     "one kilo",
+     "one kilogram of water"
     ],
     "wrong": [
      "1 g",
@@ -21907,7 +22171,17 @@
      "j / kg °c",
      "j / kg / °c",
      "j/kg x °c",
-     "j/kg×°c"
+     "j/kg×°c",
+     "j kg-1 c-1",
+     "j kg^-1 c^-1",
+     "j kg⁻¹ c⁻¹",
+     "jkg-1c-1",
+     "j/kg·°c",
+     "j/kg·c",
+     "j/kg.°c",
+     "j/kg.c",
+     "j kg-1 °c-1 ",
+     "j/kg °c-1"
     ]
    },
    "variants": [
@@ -22204,9 +22478,9 @@
      "why": ""
     },
     {
-     "t": "The weight of the block in newtons",
+     "t": "The length of each side of the block",
      "ok": false,
-     "why": "The equation uses mass in kg, measured on a balance. Using weight instead of mass is a common exam slip."
+     "why": "That gives the block's volume, which isn't in ΔQ = m × c × ΔT. Measure its mass on a balance."
     },
     {
      "t": "The volume of the block",
@@ -22214,9 +22488,9 @@
      "why": "The volume isn't in ΔQ = m × c × ΔT. Measure the mass on a balance."
     },
     {
-     "t": "The power of the heater, without the time",
+     "t": "The resistance of the heater",
      "ok": false,
-     "why": "Power on its own isn't energy. Energy = power × time, so the time is needed too, or a joulemeter reading."
+     "why": "Resistance isn't in ΔQ = m × c × ΔT. You need the energy supplied: read a joulemeter, or use power × time."
     }
    ],
    "feedback": "c = ΔQ ÷ (m × ΔT): measure the mass (balance), the energy supplied (joulemeter, or power × time) and the start and end temperatures (thermometer).",
@@ -22532,6 +22806,9 @@
      "P*t*mk*(T2-T1)"
     ]
    },
+   "not_with": [
+    "S77-22"
+   ],
    "graph": {
     "kind": "line",
     "xlabel": "time in s",
@@ -22697,7 +22974,15 @@
     "to keep the energy in the block",
     "so the energy stays in the block",
     "so the heat stays in the block",
-    "keeps the energy in the block"
+    "keeps the energy in the block",
+    "to stop it cooling",
+    "to stop it cooling down",
+    "so it doesnt cool down",
+    "to stop the bench absorbing energy",
+    "to stop heat going into the table",
+    "to reduce heat transfer",
+    "so all the energy goes into the block",
+    "so the heat goes into the block"
    ],
    "reject": [
     "to keep it safe",
@@ -22707,8 +22992,9 @@
     "to keep the temperature constant",
     "to make it accurate",
     "to make it a fair test",
-    "to stop it cooling",
     "to protect the table",
+    "to stop heat going in",
+    "to stop energy going in",
     "to stop the heater breaking",
     "to make it reliable",
     "so it doesnt burn",
@@ -22737,7 +23023,14 @@
      "so less energy is lost and the temperature rise is more accurate",
      "to prevent heat loss so the temperature measured is more accurate",
      "to keep the heat in",
-     "to keep the energy in the block"
+     "to keep the energy in the block",
+     "to stop the bench absorbing energy",
+     "to stop heat going into the table",
+     "reduce heat transfer",
+     "so all the energy goes into the block",
+     "to stop it cooling down",
+     "so the table doesn't take in the heat",
+     "less energy transferred to the bench"
     ],
     "wrong": [
      "to keep it safe",
@@ -22771,7 +23064,8 @@
     "to keep the temperature constant": "The block's temperature is meant to rise. The insulation reduces energy lost to the surroundings.",
     "to make it accurate": "That is the aim, but say how: it reduces energy lost to the surroundings.",
     "to make it a fair test": "Say what the insulation does: it reduces energy lost to the surroundings.",
-    "to stop it cooling": "Say what it reduces: energy lost to the surroundings, so more of the energy supplied warms the block.",
+    "to stop heat going in": "Energy flows out of the hot block, not in. Insulation reduces the energy lost to the surroundings.",
+    "to stop energy going in": "Energy flows out of the hot block, not in. Insulation reduces the energy lost to the surroundings.",
     "to protect the table": "That may also happen, but the physics reason is to reduce energy lost to the surroundings.",
     "to stop the heater breaking": "Say what the insulation does to energy: it reduces losses to the surroundings.",
     "to make it reliable": "Say what the insulation does: it reduces energy lost to the surroundings.",
@@ -22849,6 +23143,66 @@
     [
      "heat",
      "stays"
+    ],
+    [
+     "heat",
+     "transfer"
+    ],
+    [
+     "heat",
+     "transferred"
+    ],
+    [
+     "energy",
+     "into",
+     "block"
+    ],
+    [
+     "heat",
+     "into",
+     "block"
+    ],
+    [
+     "energy",
+     "goes",
+     "block"
+    ],
+    [
+     "heat",
+     "goes",
+     "block"
+    ],
+    [
+     "bench",
+     "energy"
+    ],
+    [
+     "bench",
+     "heat"
+    ],
+    [
+     "table",
+     "energy"
+    ],
+    [
+     "table",
+     "heat"
+    ],
+    [
+     "bench",
+     "absorbing"
+    ],
+    [
+     "table",
+     "absorbing"
+    ],
+    [
+     "stop",
+     "cooling"
+    ],
+    [
+     "take",
+     "heat"
     ]
    ],
    "reject_words": [
@@ -22859,7 +23213,14 @@
     "gained",
     "gaining",
     "absorb",
-    "absorbs"
+    "absorbs",
+    "damage",
+    "damaged",
+    "burn",
+    "burning",
+    "safe",
+    "protect",
+    "protects"
    ],
    "use": [
     "check",
@@ -22896,9 +23257,9 @@
       "why": "A 1 °C rise is too small to measure accurately with a thermometer: a reading error is a big part of it. A rise of about 20 °C is better."
      },
      {
-      "t": "Heat the water to about 20 °C, then switch off.",
+      "t": "Heat the water for about 10 s, then switch off.",
       "ok": false,
-      "why": "Water from the tap is already close to 20 °C, so it would hardly warm at all. Heat it by about 20 °C, a rise you can measure."
+      "why": "In 10 s the water warms by only a tiny amount, too small to measure accurately with a thermometer. Heat it by about 20 °C, a rise you can measure."
      },
      {
       "t": "Heat the water to about 100 °C, then switch off.",

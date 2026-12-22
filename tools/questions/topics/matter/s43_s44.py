@@ -56,14 +56,14 @@ def _sf(m, e):
 # ---------------- P5.18 higher temperature, faster molecules ----------------
 mcq("S43-01", "P5.18", 1, "A sealed {c} of air is {act}. What happens to the average speed of the air molecules inside?",
     [o("It increases, as the molecules gain kinetic energy", True),
-     o("It decreases, as the molecules spread further apart", why="Warming the air gives its molecules more kinetic energy, so on average they move faster. Spreading out wouldn't slow them down."),
+     o("It increases, as each molecule gets heavier", why="They do move faster, but not because they are heavier: warming doesn't change the mass of a molecule. They gain kinetic energy."),
      o("It stays the same, as the {c} is sealed", why="Sealing keeps the molecules in, but energy still gets in. The warmer molecules have more kinetic energy, so on average they move faster."),
-     o("It stays the same, as only the pressure rises", why="The pressure rises because the molecules move faster: they gain kinetic energy, so they hit the walls more often and harder.")],
+     o("It stays the same, as their kinetic energy is unchanged", why="Warming the air transfers energy to the kinetic energy stores of its molecules, so their kinetic energy rises and on average they move faster.")],
     "Warming a gas transfers energy to the kinetic energy stores of its molecules. The mass of each molecule doesn't change, so they move faster on average.",
     ["kinetic energy", "average speed", "temperature"],
     variants=[{"c": "plastic bottle", "act": "left in hot sunshine"}, {"c": "metal can", "act": "warmed on a radiator"},
               {"c": "glass flask", "act": "stood in a bowl of hot water"}, {"c": "jam jar", "act": "carried from a cold shed into a warm kitchen"}],
-    not_with=["S43-03", "S43-05", "S43-06", "S43-09"])
+    not_with=["S43-03", "S43-04", "S43-05", "S43-06", "S43-09"])
 
 typed("S43-02", "P5.18", 2, "A sealed tin of gas is moved from a warm room into a freezer. Describe how the motion of the gas molecules changes.", "A short phrase",
       ["they move more slowly", "more slowly", "slower", "they move slower", "they slow down", "slow down", "they move less quickly", "less quickly",
@@ -159,7 +159,7 @@ mcq("S43-05", "P5.18", 2, "A gas is heated from 20 °C to 60 °C. Which statemen
      o("The average speed is unchanged, and the molecules have a range of speeds.", why="They do have a range of speeds, but the hotter gas has more kinetic energy per molecule on average, so the average speed is higher."),
      o("The average speed is unchanged, and every molecule has the same speed.", why="The hotter gas has more kinetic energy per molecule, so the average speed is higher. And the molecules keep colliding, so they always have a range of speeds.")],
     "At any temperature the molecules have a range of speeds, because they keep colliding. Heating raises the average speed, but some molecules are still slower than others.",
-    ["average speed", "kinetic energy"], not_with=["S43-01", "S43-03"])
+    ["average speed", "kinetic energy"], not_with=["S43-01", "S43-03", "S43-04"])
 
 spot("S43-06", "P5.18", 2, "A student explains why the molecules of a gas in a sealed, rigid can move faster when the gas is heated.",
      ["The gas is heated.", "Energy is transferred to the gas molecules.", "Their average size increases.", "So their average speed increases."], 2,
@@ -195,8 +195,8 @@ mcq("S43-09", "P5.18", 2, "A sealed container of gas stands on a bench. Which ch
     [o("Cooling it, keeping its volume the same", True),
      o("Squeezing it, keeping its temperature the same", why="At the same temperature the average kinetic energy is the same, so the average speed doesn't change."),
      o("Leaving it for a week, keeping its temperature the same", why="Collisions don't wear the molecules down: no kinetic energy is lost overall. At the same temperature their average speed stays the same."),
-     o("Lifting it higher, keeping its volume the same", why="Moving the container doesn't change the temperature of the gas, so the average speed of the molecules stays the same.")],
-    "The average speed of the molecules depends on the temperature of the gas. Cooling lowers their average kinetic energy, so they move more slowly. Squeezing, moving or leaving the gas at the same temperature doesn't change it.",
+     o("Warming it, letting its volume increase", why="The molecules spread out, but warming gives them more kinetic energy, so on average they move faster, not slower.")],
+    "The average speed of the molecules depends on the temperature of the gas. Cooling lowers their average kinetic energy, so they move more slowly. Warming raises it, even if the gas expands. Squeezing or leaving the gas at the same temperature doesn't change it.",
     ["average speed", "temperature"], not_with=["S43-01", "S43-04", "S43-15"])
 
 # ---------------- P5.19 kelvin temperature is proportional to average kinetic energy ----------------
@@ -283,7 +283,7 @@ mcq("S43-13", "P5.19", 1, "Which of these is proportional to the average kinetic
     [o("Its temperature in kelvin", True),
      o("Its temperature in degrees Celsius", why="At 0 °C the molecules still have plenty of kinetic energy (0 °C is 273 K). It is the kelvin temperature that is proportional to it."),
      o("The average speed of its molecules", why="The average speed rises when the energy rises, but not in proportion: kinetic energy depends on speed squared. It is the kelvin temperature that is proportional to it."),
-     o("The average spacing of its molecules", why="Squeezing a gas at the same temperature brings its molecules closer together, but their average kinetic energy stays the same.")],
+     o("The square root of its kelvin temperature", why="Doubling the kelvin temperature doubles the average kinetic energy, so the energy is proportional to the kelvin temperature itself, not its square root.")],
     "The kelvin temperature of a gas is proportional to the average kinetic energy of its molecules. The Celsius temperature isn't: 0 °C is 273 K, not zero energy.",
     ["kelvin", "kinetic energy", "proportional"], not_with=["S43-12", "S43-17", "S43-20", "S43-08", "S43-14"])
 
@@ -295,7 +295,7 @@ twotier("S43-14", "P5.19", 3, "A gas is at 17 °C. It is heated until the averag
         "Why?",
         [o("The kelvin temperature doubles, then 273 is taken off to give °C.", True, sup="307 °C"),
          o("The Celsius temperature doubles, because 0 °C means zero energy.", why="At 0 °C (273 K) the molecules still move fast. Their energy is zero only at absolute zero, 0 K, so it is the kelvin temperature that doubles.", sup="34 °C"),
-         o("The kelvin temperature doubles, and that is the new reading in °C.", why="The two scales start at different zeros: 580 K is 580 − 273 = 307 °C, not 580 °C.", sup="580 °C"),
+         o("580 K and 580 °C are the same temperature, because the degrees are the same size.", why="The degrees are the same size, but the two scales start at different zeros: 580 K is 580 − 273 = 307 °C.", sup="580 °C"),
          o("Energy is proportional to temperature, so any temperature scale works.", why="Only a scale that starts at absolute zero works. The energy is proportional to the kelvin temperature, not the Celsius temperature.", sup="34 °C")],
         "The average kinetic energy is proportional to the kelvin temperature, so the kelvin temperature must double: 17 °C = 290 K, and 2 × 290 = 580 K. Change back to °C: 580 − 273 = 307 °C.",
         ["kelvin", "kinetic energy", "proportional"], not_with=["S43-12", "S43-13", "S43-17", "S43-18", "S43-10", "S43-20"])
@@ -303,13 +303,13 @@ twotier("S43-14", "P5.19", 3, "A gas is at 17 °C. It is heated until the averag
 twotier("S43-15", "P5.19", 2, "Air in a sealed syringe is pushed slowly to half its volume. Its temperature stays at 20 °C the whole time.",
         "What happens to the average kinetic energy of the air molecules?",
         [o("It stays the same", True),
-         o("It doubles, like the pressure", why="The temperature hasn't changed, so the average kinetic energy of the molecules hasn't either."),
-         o("It halves, like the volume", why="Less room doesn't slow the molecules down. The temperature is the same, so their average kinetic energy is the same.")],
+         o("It becomes twice as big", why="The pressure doubles, but the temperature hasn't changed, so the average kinetic energy of the molecules hasn't either."),
+         o("It becomes half as big", why="The volume halves, but less room doesn't slow the molecules down. The temperature is the same, so their average kinetic energy is the same.")],
         "Why?",
         [o("The temperature is the same, so the average kinetic energy is too.", True, sup="It stays the same"),
-         o("The pressure has doubled, so each molecule has twice the energy.", why="The pressure doubles because the molecules hit each square metre of wall twice as often, not because they have more energy.", sup="It doubles, like the pressure"),
-         o("The temperature is the same, but the molecules have half the room to move.", why="Less room doesn't slow the molecules down: gas molecules are still far apart. At the same temperature they move just as fast on average.", sup="It halves, like the volume"),
-         o("The temperature is the same, but squeezing gives each molecule more energy.", why="If the molecules had gained kinetic energy, the temperature would have risen. It stayed at 20 °C, so their average kinetic energy is the same.", sup="It doubles, like the pressure")],
+         o("The pressure has doubled, so each molecule has twice the energy.", why="The pressure doubles because the molecules hit each square metre of wall twice as often, not because they have more energy.", sup="It becomes twice as big"),
+         o("The temperature is the same, but the molecules have half the room to move.", why="Less room doesn't slow the molecules down: gas molecules are still far apart. At the same temperature they move just as fast on average.", sup="It becomes half as big"),
+         o("The temperature is the same, but squeezing gives each molecule more energy.", why="If the molecules had gained kinetic energy, the temperature would have risen. It stayed at 20 °C, so their average kinetic energy is the same.", sup="It becomes twice as big")],
         "The average kinetic energy of the molecules is proportional to the kelvin temperature. If the temperature stays the same, so does the average kinetic energy, whatever happens to the volume or pressure.",
         ["kinetic energy", "kelvin", "temperature"], not_with=["S43-16", "S43-09"])
 
@@ -366,14 +366,14 @@ mcq("S43-20", "P5.19", 3, "Gas A is at 0 °C. Gas B, the same gas, is at 273 °C
     ["kelvin", "kinetic energy", "proportional"], not_with=["S43-13"])
 
 # ---- S43 Spot the error practice ----
-spot("S43-61", "P5.18", 2, "A student explains why heating a gas makes its molecules move faster.",
-     ["The gas is heated.", "Energy is transferred to the potential energy stores of its molecules.", "The mass of each molecule doesn't change.",
+spot("S43-61", "P5.18", 2, "A student explains why heating the gas in a sealed, rigid can makes its molecules move faster.",
+     ["A heater warms the can.", "Collisions between the molecules transfer energy to their kinetic energy stores.", "Their average kinetic energy increases.",
       "So the molecules move faster on average."], 1,
-     [o("Energy is transferred to the kinetic energy stores of its molecules.", True),
-      o("Energy is transferred from the kinetic energy stores of its molecules.", why="Heating transfers energy to the gas, not away from it. It goes into the kinetic energy stores of the molecules, so they move faster."),
-      o("Energy is transferred from the potential energy stores of its molecules.", why="The energy comes from the heater, not from the molecules. It goes into their kinetic energy stores, so they move faster."),
-      o("Energy is transferred to the chemical energy stores of its molecules.", why="Heating a gas doesn't change its molecules chemically. The energy goes into their kinetic energy stores, so they move faster.")],
-     "Heating a gas transfers energy to the kinetic energy stores of its molecules. Their mass doesn't change, so more kinetic energy means a higher average speed.",
+     [o("The heater transfers energy to their kinetic energy stores.", True),
+      o("The heater transfers energy to their potential energy stores.", why="Gas molecules are far apart and hardly pull on each other, so the energy doesn't go into potential energy stores. It goes into their kinetic energy stores."),
+      o("Collisions between the molecules transfer energy to their potential energy stores.", why="Two slips: the energy comes from the heater, not from collisions between molecules, and it goes into their kinetic energy stores."),
+      o("Collisions between the molecules transfer energy to their chemical energy stores.", why="Two slips: collisions between molecules only share energy out, and warming a gas doesn't change its molecules chemically. The heater fills their kinetic energy stores.")],
+     "Collisions between molecules only share energy out between them: they don't add any overall. The extra kinetic energy comes from the heater, so the molecules move faster on average.",
      ["kinetic energy", "average speed"], practice=True)
 
 spot("S43-62", "P5.19", 2, "A gas is heated from 27 °C to 227 °C. A student works out how many times greater the average kinetic energy of its molecules becomes.",
@@ -398,7 +398,7 @@ spot("S43-64", "P5.18", 2, "A student explains what happens to the air in a seal
      ["The air in the can is cooled.", "Energy is transferred away from the kinetic energy stores of its molecules.", "So they stop moving.",
       "So the pressure of the air in the can falls."], 2,
      [o("So they move more slowly on average.", True),
-      o("So they vibrate about fixed points.", why="Air stays a gas at freezer temperatures. Its molecules still move freely about the can, just more slowly."),
+      o("So they vibrate about fixed positions.", why="Air stays a gas at freezer temperatures. Its molecules still move freely about the can, just more slowly."),
       o("So they gradually slow down, then stop.", why="A freezer is far above absolute zero. The molecules slow down as the air cools, but they keep moving."),
       o("So they shrink and move closer together.", why="Molecules don't shrink when cooled, and the air still fills the can. With less kinetic energy, they move more slowly.")],
      "Cooling takes energy from the kinetic energy stores of the molecules, so they move more slowly. They don't stop: that would need absolute zero, −273 °C. Slower molecules hit the walls less often and less hard, so the pressure falls.",
@@ -466,7 +466,7 @@ twotier("S44-04", "P5.20", 2, "Air is trapped in a sealed syringe. The plunger i
          o("The molecules are squashed smaller, so they move about more slowly.", why="Molecules don't get squashed, and at the same temperature they move just as fast. Being closer together, they hit each square metre of wall more often.", sup="It decreases"),
          o("The temperature is the same, so the molecules move as before and hit as often.", why="They move as fast as before, but in a smaller space they reach each square metre of wall more often.", sup="It stays the same")],
         "In a smaller volume the same molecules hit each square metre of wall more often each second. At the same temperature each hit has the same force, so the pressure increases.",
-        ["pressure", "collisions", "volume"], not_with=["S44-03", "S44-07", "S44-09", "S44-14"])
+        ["pressure", "collisions", "volume"], not_with=["S44-03", "S44-07", "S44-09", "S44-14", "S44-22"])
 
 typed("S44-05", "P5.20", 2, "A sealed metal can of gas is cooled. Its volume doesn't change. Complete the sentence. The molecules move more slowly, so they hit the walls less ______ and with less force.", "One word",
       ["often", "frequently", "frequent", "often per second", "often each second", "times per second", "times each second", "often than before",
@@ -501,12 +501,12 @@ typed("S44-05", "P5.20", 2, "A sealed metal can of gas is cooled. Its volume doe
       not_with=["S44-08"])
 
 spot("S44-06", "P5.20", 2, "A student explains why the pressure of a gas in a sealed, rigid can increases when the gas is heated.",
-     ["The gas is heated, so its molecules move faster.", "They hit the walls of the can more often.", "Each collision with the walls is just as hard as before.",
+     ["The gas is heated, so its molecules move faster.", "They hit the walls of the can more often.", "Their collisions with the walls are just as hard as before.",
       "So the pressure of the gas increases."], 2,
-     [o("Each collision with the walls is harder than before.", True),
-      o("Each collision with the walls is gentler than before.", why="Faster molecules hit the walls harder, not more gently. More frequent and harder hits both raise the pressure."),
-      o("Each collision between molecules is harder than before.", why="That may be so, but collisions between molecules don't push on the walls. The line must say how the hits on the walls change: they are harder."),
-      o("Each collision between molecules is gentler than before.", why="Collisions between molecules don't push on the walls, and faster molecules hit harder, not more gently.")],
+     [o("Their collisions with the walls are harder than before.", True),
+      o("Their collisions with the walls are more frequent than before.", why="Line 2 already says that. Line 3 is about how hard each hit is, and faster molecules hit the walls harder, not just as hard."),
+      o("Their collisions with each other are harder than before.", why="That may be so, but collisions between molecules don't push on the walls. The line must say how the hits on the walls change: they are harder."),
+      o("Their collisions with each other are more frequent than before.", why="Collisions between molecules don't push on the walls. Line 3 must say how the hits on the walls change: they are harder.")],
      "Faster molecules hit the walls more often and harder, so the force on each square metre of wall, the pressure, increases. Forgetting that each hit is harder, or writing about collisions between molecules, are common exam mistakes.",
      ["pressure", "collisions", "temperature"], not_with=["S44-01", "S44-02", "S44-05", "S44-07", "S44-10"])
 
@@ -549,7 +549,7 @@ mcq("S44-10", "P5.20", 1, "A fixed mass of gas is kept at constant volume. Its t
      o("It stays the same", why="The volume is fixed, but the molecules move faster and hit the walls more often and harder, so the pressure goes up."),
      o("It becomes four times as large", why="At constant volume the pressure is proportional to the kelvin temperature, so doubling the temperature doubles the pressure.")],
     "For a fixed mass of gas at constant volume, the pressure is proportional to the kelvin temperature: p₁ ÷ T₁ = p₂ ÷ T₂. Double the kelvin temperature and the pressure doubles.",
-    ["pressure", "kelvin", "proportional"], not_with=["S44-01", "S44-06", "S44-14"])
+    ["pressure", "kelvin", "proportional"], not_with=["S44-01", "S44-06", "S44-14", "S44-17"])
 
 # ---------------- P5.21 p1/T1 = p2/T2 ----------------
 CANS = ["A sealed, rigid metal can", "A sealed glass flask", "A gas cylinder", "A sealed steel tank", "A sealed metal box", "A sealed glass jar"]
@@ -599,15 +599,16 @@ cols("S44-12", "P5.21", 1, "Which equation should be used for each situation? Ch
      ["pressure", "volume", "kelvin"], not_with=["S44-15", "S44-17", "S44-22"])
 
 typed("S44-13", "P5.21", 1, "Before you use p₁ ÷ T₁ = p₂ ÷ T₂, which unit must the temperatures be in?", "One word",
-      ["kelvin", "kelvins", "K", "the kelvin scale", "kelvin scale", "degrees kelvin", "kelvin (K)", "in kelvin", "kelvin not celsius", "kelvin, not °C",
+      ["kelvin", "kelvins", "K", "the kelvin scale", "kelvin scale", "degrees kelvin", "degrees K", "degree kelvin", "kelvin (K)", "in kelvin", "kelvin not celsius", "kelvin, not °C",
        "kelvin not degrees celsius", "absolute temperature", "K (kelvin)", "in K", "absolute scale", "the absolute temperature scale"],
-      ["celsius", "degrees celsius", "°C", "C", "degrees", "fahrenheit", "joules", "J", "pascals", "Pa", "kPa", "centigrade", "degrees centigrade", "metres", "kg", "absolute"],
-      ["kelvin", "Kelvin", "K", "kelvins", "kelvn", "kelvim", "the absolute temperature scale", "the Kelvin scale", "in kelvin", "kelvin (K)", "kelvin, not celsius", "degrees kelvin", "kelivn", "absolute scale", "absolute temperature"],
-      ["celsius", "Celsius", "°C", "degrees", "degrees celsius", "fahrenheit", "joules", "pascals", "kPa", "centigrade", "absolute"],
+      ["celsius", "degrees celsius", "degrees C", "°C", "C", "degrees", "fahrenheit", "joules", "J", "pascals", "Pa", "kPa", "centigrade", "degrees centigrade", "metres", "kg", "absolute"],
+      ["kelvin", "Kelvin", "K", "kelvins", "kelvn", "kelvim", "the absolute temperature scale", "the Kelvin scale", "in kelvin", "kelvin (K)", "kelvin, not celsius", "degrees kelvin", "degrees K", "kelivn", "absolute scale", "absolute temperature"],
+      ["celsius", "Celsius", "°C", "degrees", "degrees celsius", "degrees C", "fahrenheit", "joules", "pascals", "kPa", "centigrade", "absolute"],
       "Temperatures in p₁ ÷ T₁ = p₂ ÷ T₂ must be in kelvin (°C + 273), because pressure is proportional to the kelvin temperature. Using °C is the most common way marks are lost.",
       ["kelvin"],
       rw={"celsius": "Pressure is proportional to the kelvin temperature, not the Celsius temperature. Convert to kelvin: + 273.",
           "degrees celsius": "Pressure is proportional to the kelvin temperature, not the Celsius temperature. Convert to kelvin: + 273.",
+          "degrees C": "Pressure is proportional to the kelvin temperature, not the Celsius temperature. Convert to kelvin: + 273.",
           "°C": "Pressure is proportional to the kelvin temperature, not the Celsius temperature. Convert to kelvin: + 273.",
           "C": "Pressure is proportional to the kelvin temperature, not the Celsius temperature. Convert to kelvin: + 273.",
           "centigrade": "Centigrade is the old name for Celsius. The temperatures must be in kelvin.",
@@ -819,6 +820,6 @@ spot("S44-64", "P5.22", 2, "A gas has a volume of 40 cm³ at 100 kPa. A student 
      [o("p₁V₁ = p₂V₂", True),
       o("p₁ ÷ T₁ = p₂ ÷ T₂", why="That is for a change in temperature at constant volume. Here the temperature is constant and the volume changes."),
       o("p₁V₂ = p₂V₁", why="That rearranges to p₁ ÷ V₁ = p₂ ÷ V₂, the same mistake: it says the volume rises with the pressure. Use p₁V₁ = p₂V₂."),
-      o("V₁ ÷ p₁ = V₂ ÷ p₂", why="That is the same mistake turned upside down: it says the volume rises with pressure. A larger pressure squeezes the gas smaller: p₁V₁ = p₂V₂.")],
+      o("p₁ + V₁ = p₂ + V₂", why="Pressure and volume are multiplied, not added: at constant temperature p × V stays the same, so p₁V₁ = p₂V₂.")],
      "At constant temperature p × V stays the same: V₂ = 100 × 40 ÷ 250 = 16 cm³. Raising the pressure must make the volume smaller, so 100 cm³ should have looked wrong.",
      ["pressure", "volume"], carried=[1, 2, 3], practice=True)

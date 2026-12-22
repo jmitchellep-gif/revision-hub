@@ -46,13 +46,13 @@ def sp(n):
 # S37 Density (P5.3: know and use density = mass / volume)
 # =====================================================================
 
-mcq("S37-01", "P5.3", 1, "Which equation links density, mass and volume?",
+mcq("S37-01", "P5.3", 1, "Which equation links mass, volume and density?",
     [o("density = mass ÷ volume", True),
      o("density = volume ÷ mass", why="That is upside down. Density is the mass of each unit of volume, so mass goes on top: density = mass ÷ volume."),
      o("volume = density ÷ mass", why="Rearranging density = mass ÷ volume gives volume = mass ÷ density: mass goes on top."),
      o("mass = volume ÷ density", why="Rearranging density = mass ÷ volume gives mass = density × volume, not a divide.")],
     "density = mass ÷ volume (ρ = m ÷ V). It is the mass of each cubic metre (or cubic centimetre) of a material.",
-    ["density", "mass", "volume"], not_with=["S37-02"])
+    ["density", "mass", "volume"], not_with=["S37-02", "S37-19", "S37-20", "S37-21"])
 
 typed("S37-02", "P5.3", 1, "Complete the sentence. Density is the ________ of a material per unit volume.", "One word",
       ["mass", "its mass", "amount of mass"],
@@ -290,7 +290,7 @@ mcq("S37-18", "P5.3", 1, "A student finds the mass of a block in grams and measu
     [o("g/cm³", True),
      o("kg/m³", why="kg/m³ needs the mass in kg and the volume in m³. She kept grams and cm, so the unit is g/cm³ (the same density is 1000 times bigger in kg/m³)."),
      o("g/cm²", why="cm² is a unit of area. Density divides by a volume: length × width × height in cm gives cm³, so g/cm³."),
-     o("kg/m²", why="Two slips: she kept grams and cm, and density divides by a volume (cm³), not an area.")],
+     o("g/cm", why="Dividing by one side gives g/cm. Density divides by the volume: length × width × height in cm gives cm³, so g/cm³.")],
     "The unit follows the calculation: grams ÷ (cm × cm × cm) = g/cm³. There is no need to convert; just give the unit that matches the numbers.",
     ["density", "g/cm³"])
 
@@ -341,22 +341,22 @@ spot("S37-62", "P5.3", 2, "An iron weight has a mass of 79 g. Iron has a density
      "Line 2 is right, but the numbers went in the wrong way round: V = 79 ÷ 7.9 = 10 cm³. Grams ÷ g/cm³ gives cm³, so no conversion is needed.",
      ["density", "rearranging"], carried=[3], practice=True)
 
-spot("S37-63", "P5.3", 2, "A room measures 6.0 m × 3.0 m × 2.5 m. The density of air is 1.2 kg/m³. A student calculates the mass of air in the room.",
-     ["V = 6.0 + 3.0 + 2.5", "= 11.5 m³", "m = ρ × V", "= 1.2 × 11.5", "= 13.8 kg"], 0,
-     [o("V = 6.0 × 3.0 × 2.5", True),
-      o("V = 6.0 × 3.0 + 2.5", why="6.0 × 3.0 is the floor area in m². Adding the height gives nothing useful: multiply all three lengths, 6.0 × 3.0 × 2.5."),
-      o("V = (6.0 + 3.0) × 2.5", why="Adding the length and width first gives a length, not an area. Volume = length × width × height = 6.0 × 3.0 × 2.5."),
-      o("V = 2 × (6.0 + 3.0) × 2.5", why="That is the area of the four walls in m². Volume = length × width × height.")],
-     "Volume of a box shape = length × width × height = 6.0 × 3.0 × 2.5 = 45 m³. Then m = 1.2 × 45 = 54 kg.",
+spot("S37-63", "P5.3", 2, "A room measures 5.0 m × 4.0 m × 2.5 m. The density of air is 1.2 kg/m³. A student calculates the mass of air in the room.",
+     ["V = 5.0 + 4.0 + 2.5", "= 11.5 m³", "m = ρ × V", "= 1.2 × 11.5", "= 13.8 kg"], 0,
+     [o("V = 5.0 × 4.0 × 2.5", True),
+      o("V = 2 × 5.0 × 4.0 × 2.5", why="The 2 × comes from surface area, where each face appears twice. The volume of a box is just length × width × height = 5.0 × 4.0 × 2.5."),
+      o("V = 5.0 × 4.0", why="5.0 × 4.0 is the floor area in m². The volume needs the height too: 5.0 × 4.0 × 2.5."),
+      o("V = 2 × (5.0 + 4.0) × 2.5", why="That is the area of the four walls in m², not a volume. Volume = length × width × height = 5.0 × 4.0 × 2.5.")],
+     "Volume of a box shape = length × width × height = 5.0 × 4.0 × 2.5 = 50 m³. Then m = 1.2 × 50 = 60 kg.",
      ["density", "volume"], carried=[1, 3, 4], practice=True)
 
 spot("S37-64", "P5.3", 3, "A gold bar has a volume of 50 cm³. Gold has a density of 19.3 g/cm³. A student calculates the mass of the bar in kg.",
-     ["ρ = m ÷ V", "m = ρ × V", "= 19.3 × 50", "= 965 g", "m = 965 × 1000", "= 965 000 kg"], 4,
+     ["ρ = m ÷ V", "m = ρ × V", "= 19.3 × 50", "= 965 g", "m = 965 ÷ 100", "= 9.65 kg"], 4,
      [o("m = 965 ÷ 1000", True),
-      o("m = 965 ÷ 100", why="1 kg = 1000 g, not 100 g."),
-      o("m = 965 × 100", why="A kilogram is bigger than a gram, so the number of kg is smaller: divide by 1000."),
+      o("m = 965 × 100", why="A kilogram is bigger than a gram, so the number of kg is smaller: divide. And 1 kg = 1000 g, not 100 g."),
+      o("m = 965 ÷ 10 000", why="10 000 is the cm² to m² factor. For grams to kilograms, divide by 1000."),
       o("m = 965 ÷ 1 000 000", why="That is the cm³ to m³ factor. For grams to kilograms, divide by 1000.")],
-     "Lines 1 to 4 are right. 1 kg = 1000 g, so 965 g = 965 ÷ 1000 = 0.965 kg. Check: 965 000 kg is about the mass of 20 fully loaded lorries, not a small bar.",
+     "Lines 1 to 4 are right. 1 kg = 1000 g, not 100 g, so 965 g = 965 ÷ 1000 = 0.965 kg. Check: 965 g is just under 1 kg, so the mass in kg must be just under 1.",
      ["density", "unit conversion"], carried=[5], practice=True)
 
 
@@ -366,16 +366,18 @@ spot("S37-64", "P5.3", 3, "A gold bar has a volume of 50 cm³. Gold has a densit
 
 typed("S38-01", "P5.4", 1, "Name the instrument a student uses to measure the mass of a stone in the lab.", "One to three words",
       ["balance", "electronic balance", "top pan balance", "digital balance", "mass balance", "weighing balance", "laboratory balance",
-       "lab balance", "beam balance", "balances", "electronic scales", "digital scales", "weighing scales", "weighing scale", "top pan scales",
+       "lab balance", "beam balance", "balances", "electronic scales", "digital scales", "weighing scales", "top pan scales",
        "electronic weighing scales", "digital weighing scales", "an electronic balance", "a top pan balance",
-       "scales", "scale", "set of scales", "a set of scales", "electronic scale", "digital scale", "lab scales", "laboratory scales",
-       "top pan scale", "mass scales"],
-      ["newtonmeter", "newton meter", "forcemeter", "force meter", "spring balance", "meter", "ruler", "measuring cylinder", "thermometer"],
+       "set of scales", "a set of scales", "lab scales", "laboratory scales", "mass scales", "balance scale", "balance scales",
+       "electronic scale", "digital scale", "weighing scale", "top pan scale"],
+      ["newtonmeter", "newton meter", "forcemeter", "force meter", "spring balance", "meter", "ruler", "measuring cylinder", "thermometer",
+       "scale", "scales"],
       ["balance", "Balance", "a balance", "electronic balance", "top pan balance", "top-pan balance", "digital balance", "ballance", "balence",
        "electronic scales", "weighing scales", "a top pan balance", "an electronic balance", "a digital balance",
-       "scales", "Scales", "a set of scales", "set of scales", "electronic scale", "digital scales", "scale"],
-      ["meter", "ruler", "newtonmeter", "newton meter", "force meter", "measuring cylinder", "mass", "spring balance", "thermometer"],
-      "Mass is measured with a balance (top-pan or electronic) or scales. In the exam write 'balance' or 'scales': examiners don't accept 'a scale' (only the markings on an instrument) or 'meter'.",
+       "a set of scales", "set of scales", "digital scales", "balance scale", "balance scales", "electronic scale"],
+      ["meter", "ruler", "newtonmeter", "newton meter", "force meter", "measuring cylinder", "mass", "spring balance", "thermometer",
+       "scale", "a scale", "scales", "Scales"],
+      "Mass is measured with a balance (top-pan or electronic). In the exam write 'balance': examiners never accept 'a scale' (only the markings on an instrument) or 'meter', and 'scales' on its own is not always credited.",
       ["balance", "mass"],
       rw={"newtonmeter": "A newtonmeter measures a force (weight) in N. Use a balance to measure mass.",
           "newton meter": "A newtonmeter measures a force (weight) in N. Use a balance to measure mass.",
@@ -385,8 +387,10 @@ typed("S38-01", "P5.4", 1, "Name the instrument a student uses to measure the ma
           "meter": "'Meter' doesn't name an instrument. Mass is measured on a balance.",
           "ruler": "A ruler measures length. Mass is measured on a balance.",
           "measuring cylinder": "A measuring cylinder measures volume. Mass is measured on a balance.",
-          "thermometer": "A thermometer measures temperature. Mass is measured on a balance."},
-      not_with=["S38-02"])
+          "thermometer": "A thermometer measures temperature. Mass is measured on a balance.",
+          "scale": "A scale is only the markings on an instrument. Name the instrument: a balance.",
+          "scales": "'Scales' on its own is not always credited, and 'a scale' never is. Name the instrument: a balance (or electronic scales)."},
+      not_with=["S38-02", "S38-12", "S38-13", "S38-16", "S38-18", "S38-19", "S38-20"])
 
 _I = ["Balance", "Measuring cylinder", "Ruler", "Newtonmeter"]
 cols("S38-02", "P5.4", 1, "Which instrument should a student use for each measurement? Choose one answer in each column.",
@@ -407,24 +411,24 @@ v = []
 for th, d, unit, m, b in [("block of aluminium", ("2.0", "3.0", "5.0"), "cm", "81", 0), ("block of copper", ("4.0", "2.5", "2.0"), "cm", "178", 0),
                           ("block of iron", ("5.0", "5.0", "2.0"), "cm", "395", 0), ("block of wax", ("10", "4.0", "2.0"), "cm", "72", 0),
                           ("cube of aluminium", ("3.0", "3.0", "3.0"), "cm", "72.9", 0), ("block of glass", ("6.0", "5.0", "2.0"), "cm", "150", 0),
-                          ("block of aluminium", ("2.0", "2.0", "5.0"), "cm", "54", 1), ("block of copper", ("5.0", "4.0", "2.0"), "cm", "356", 1),
+                          ("block of aluminium", ("2.0", "4.0", "5.0"), "cm", "108", 1), ("block of copper", ("5.0", "4.0", "2.0"), "cm", "356", 1),
                           ("block of iron", ("10", "5.0", "2.0"), "cm", "790", 1), ("cube of glass", ("4.0", "4.0", "4.0"), "cm", "160", 1),
-                          ("block of ice", ("8.0", "5.0", "2.5"), "cm", "92", 1), ("block of lead", ("5.00", "2.00", "1.00"), "cm", "113", 1),
-                          ("block of copper", ("20", "10", "5"), "mm", "8.9", 2), ("block of aluminium", ("30", "20", "10"), "mm", "16.2", 2),
-                          ("block of iron", ("50", "20", "10"), "mm", "79", 2), ("block of lead", ("25.0", "20.0", "10.0"), "mm", "56.5", 2),
+                          ("block of ice", ("8.0", "5.0", "2.5"), "cm", "92", 1), ("block of lead", ("5.0", "2.0", "1.0"), "cm", "113", 1),
+                          ("block of copper", ("20", "10", "10"), "mm", "17.8", 2), ("block of aluminium", ("30", "20", "10"), "mm", "16.2", 2),
+                          ("block of iron", ("50", "20", "10"), "mm", "79", 2), ("block of lead", ("25", "20", "10"), "mm", "56.5", 2),
                           ("block of glass", ("40", "20", "10"), "mm", "20", 2), ("cube of copper", ("20", "20", "20"), "mm", "71.2", 2)]:
     a1, a2, a3 = (num(x) for x in d)
     vol_cm3 = a1 * a2 * a3 / (1000 if unit == "mm" else 1)
     g_cm3 = num(m) / vol_cm3
     v.append({"th": th, "dims": " × ".join("%s %s" % (x, unit) for x in d), "m": m, "a1": a1, "a2": a2, "a3": a3,
               "answer": r6(g_cm3 * 1000 if b == 1 else g_cm3), "_b": b})
-numeric("S38-03", "P5.4", 1, "A student measures a {th} with a ruler: {dims}. Its mass on a balance is {m} g. Calculate its density in g/cm³.", "g/cm³", v,
+numeric("S38-03", "P5.4", 1, "A student measures a {th} with a ruler: {dims}. Its mass is {m} g. Calculate its density in g/cm³.", "g/cm³", v,
         "Volume = length × width × height (in cm³ when the sides are in cm). Then density = mass ÷ volume.",
         ["density", "volume", "regular solid"],
         wrong_from=["(a1*a2*a3)/m", "m*a1*a2*a3", "m/(a1+a2+a3)", "m/(a1*a2)", "m/(a1*a2*a3)", "m/(a1*a2*a3)*1000",
                     "m/(a1*a2*a3)*100", "m/(a1*a2*a3)*1000000", "m/(a1*a2*a3)/1000"])
 _split_by("S38-03", notes=("sides in cm, answer in g/cm³", "sides in cm, answer in kg/m³", "sides in mm, answer in g/cm³"))
-_set("S38-03b", unit={"show": "kg/m³"}, stem="A student measures a {th} with a ruler: {dims}. Its mass on a balance is {m} g. Calculate its density in kg/m³.",
+_set("S38-03b", unit={"show": "kg/m³"}, stem="A student measures a {th} with a ruler: {dims}. Its mass is {m} g. Calculate its density in kg/m³.",
      feedback="Volume = length × width × height = cm³. Density = mass ÷ volume gives g/cm³; multiply by 1000 for kg/m³ (1 g/cm³ = 1000 kg/m³).")
 _set("S38-03c", feedback="Change the sides to cm first (10 mm = 1 cm), then volume = length × width × height in cm³ and density = mass ÷ volume in g/cm³. (1 cm³ = 1000 mm³.)")
 
@@ -494,20 +498,21 @@ multi("S38-09", "P5.4", 2, "A student uses a displacement can and a measuring cy
       [o("Fill the can until it overflows, then wait for the dripping to stop", True),
        o("Lower the object slowly into the can on a thread", True),
        o("Read the cylinder with your eye level with the bottom of the meniscus", True),
-       o("Push the object down into the water with your finger", why="Your finger pushes water aside too, so more water overflows than the object's volume. Lower it on a thread, or hold it under with a thin pin."),
+       o("Fill the can only up to the bottom of the spout, so none is spilt", why="Then the object must first raise the water up to the spout, so less water overflows than its volume. Fill the can until water runs out of the spout, and wait for the dripping to stop."),
        o("Collect the overflow in a beaker and read the scale on its side", why="The marks on a beaker are far apart and only rough. Collect the water in a measuring cylinder and read that."),
-       o("Collect the overflow in the widest measuring cylinder you have", why="A wide cylinder has its marks far apart, so a small volume is read less precisely. Use the narrowest cylinder that holds the water.")],
-      "Fill the can until it overflows and stops dripping, lower the object slowly on a thread so nothing splashes, collect the water in a narrow measuring cylinder and read it at eye level at the bottom of the meniscus.",
+       o("Collect the overflow in a large measuring cylinder so none is lost", why="A large cylinder has big gaps between its marks, so a small volume is read less precisely. Use the smallest cylinder that holds the water.")],
+      "Fill the can until it overflows and stops dripping, lower the object slowly on a thread so nothing splashes, collect the water in a small measuring cylinder and read it at eye level at the bottom of the meniscus.",
       ["displacement can", "meniscus"], not_with=["S38-22", "S38-10", "S38-11", "S38-23", "S38-15"])
 
 cols("S38-10", "P5.4", 1, "How should a student read the volume of water in a measuring cylinder? Choose one answer in each column.",
      [("Where should her eye be?", [o("Level with the water surface", True),
                                     o("Level with the top of the cylinder", why="From there you look down at the water at an angle, which makes the reading wrong (a parallax error). Put your eye level with the water surface."),
                                     o("Above the water surface, looking down", why="Looking down at an angle makes the reading wrong (a parallax error). Put your eye level with the surface."),
-                                    o("Above the cylinder, looking down into it", why="Looking down into the cylinder you see the surface at a steep angle, a parallax error. Put your eye level with the water surface.")]),
+                                    o("Above the top of the cylinder, looking down", why="Looking down into the cylinder you see the surface at a steep angle, a parallax error. Put your eye level with the water surface.")]),
       ("Which part of the surface should she read?", [o("The bottom of the meniscus", True),
-                                                      o("The edge, where the water touches the glass", why="Water curves up at the glass. Read the flat centre of the curve: the bottom of the meniscus."),
-                                                      o("Halfway between the edge and the centre", why="There is no mark for that. Read the lowest point of the curve: the bottom of the meniscus.")])],
+                                                      o("The top of the meniscus", why="Water curves up where it touches the glass, so the top of the meniscus is at the edges. Read the lowest point, in the centre: the bottom of the meniscus."),
+                                                      o("The middle of the meniscus", why="There is no fixed middle point to read. Read the lowest point of the curve, in the centre: the bottom of the meniscus."),
+                                                      o("The edge, where the water touches the glass", why="Water curves up at the glass. Read the flat centre of the curve: the bottom of the meniscus.")])],
      "Eye level with the surface, reading the bottom of the meniscus. Just writing 'avoid parallax' isn't enough: say how.",
      ["meniscus", "parallax"], not_with=["S38-09", "S38-19"])
 
@@ -574,14 +579,14 @@ mcq("S38-16", "P5.4", 2, "A student repeats her density measurement several time
      o("To remove a zero error on the balance", why="A zero error is the same in every reading, so repeating doesn't remove it. Zero the balance before you start."),
      o("To make sure it is a fair test", why="A fair test means changing only one variable and keeping the others the same. Repeating doesn't do that."),
      o("To make each reading more precise", why="Each reading is still limited by the instrument's divisions. Repeating and taking a mean reduces the effect of random errors.")],
-    "Repeating only helps if you then check for anomalous results and calculate a mean without them. It reduces random error, not an error that is the same each time.",
+    "Repeat, leave out any anomalous results, then calculate a mean. This reduces the effect of random errors, not an error that is the same each time.",
     ["mean", "anomalous result", "random error"], not_with=["S38-05"])
 
 mcq("S38-17", "P5.4", 3, "A cork floats on water. How can a student use a measuring cylinder of water to find the cork's volume?",
-    [o("Tie on a heavy sinker; take away the rise with the sinker alone", True),
-     o("Tie on a heavy sinker; use the whole rise with both under water", why="That rise includes the sinker's volume too. Take away the rise with the sinker alone."),
-     o("Let it float on the water; use the whole rise in the water level", why="A floating cork is only partly under the water, so the rise is less than its volume."),
-     o("Let it float on the water; double the rise in the water level", why="You can't know that exactly half the cork is under the water. Hold it fully under with a sinker instead.")],
+    [o("Tie on a sinker; subtract the sinker's own rise from the total rise", True),
+     o("Tie on a sinker; use the total rise with both the cork and the sinker", why="That rise includes the sinker's volume too. Subtract the rise with the sinker alone."),
+     o("Let it float; use the rise in the water level while it floats", why="A floating cork is only partly under the water, so the rise is less than its volume."),
+     o("Let it float; double the rise in the water level while it floats", why="You can't know that exactly half the cork is under the water. Hold it fully under with a sinker instead.")],
     "The sinker holds the cork fully under the water. Rise with cork and sinker − rise with sinker alone = volume of the cork.",
     ["displacement", "volume"])
 
@@ -713,20 +718,21 @@ spot("S38-64", "P5.4", 2, "A stone of mass 52 g is lowered into a measuring cyli
 # S39 Pressure (P5.5: know and use pressure = force / area)
 # =====================================================================
 
-mcq("S39-01", "P5.5", 1, "Which equation links pressure, force and area?",
+mcq("S39-01", "P5.5", 1, "Which equation links area, force and pressure?",
     [o("pressure = force ÷ area", True),
      o("pressure = area ÷ force", why="That is upside down. Pressure is the force on each unit of area: force ÷ area."),
      o("area = pressure ÷ force", why="Rearranging pressure = force ÷ area gives area = force ÷ pressure: force goes on top."),
      o("force = area ÷ pressure", why="Rearranging pressure = force ÷ area gives force = pressure × area, not a divide.")],
     "pressure = force ÷ area (p = F ÷ A): the force acting on each square metre.",
-    ["pressure", "force", "area"], not_with=["S39-02"])
+    ["pressure", "force", "area"], not_with=["S39-02", "S39-20", "S39-21", "S39-22"])
 
 typed("S39-02", "P5.5", 1, "Complete the sentence. Pressure is the force acting per unit ________.", "One word",
-      ["area", "surface area", "unit area", "areas", "square metre", "metre squared", "per unit area", "cross-sectional area",
+      ["area", "surface area", "unit area", "areas", "per unit area", "cross-sectional area",
        "cross sectional area", "contact area", "area of contact", "surface area in contact"],
-      ["volume", "mass", "length", "distance", "time", "weight", "surface", "depth", "height"],
-      ["area", "Area", "the area", "unit area", "surface area", "aera", "areas", "square metre", "per unit area", "cross-sectional area", "contact area"],
-      ["volume", "mass", "length", "time", "weight", "distance"],
+      ["volume", "mass", "length", "distance", "time", "weight", "surface", "depth", "height",
+       "square metre", "square metres", "metre squared", "metres squared", "m2", "m²", "m^2", "cm2", "cm²", "square meter"],
+      ["area", "Area", "the area", "unit area", "surface area", "aera", "areas", "per unit area", "cross-sectional area", "contact area"],
+      ["volume", "mass", "length", "time", "weight", "distance", "square metre", "metres squared", "m2", "m²"],
       "Pressure is the force per unit area: p = F ÷ A, in N/m² (pascals).",
       ["pressure", "area"],
       rw={"volume": "Mass per unit volume is density. Pressure is force per unit area.",
@@ -737,7 +743,17 @@ typed("S39-02", "P5.5", 1, "Complete the sentence. Pressure is the force acting 
           "weight": "Weight is itself a force. Pressure is force per unit area.",
           "surface": "Say what is measured: the area the force acts on.",
           "depth": "Pressure in a liquid depends on depth, but pressure is defined as force per unit area.",
-          "height": "Pressure is defined as force per unit area."},
+          "height": "Pressure is defined as force per unit area.",
+          "square metre": "That is a unit of area. The word that fits is the quantity: area.",
+          "square metres": "That is a unit of area. The word that fits is the quantity: area.",
+          "metre squared": "That is a unit of area. The word that fits is the quantity: area.",
+          "metres squared": "That is a unit of area. The word that fits is the quantity: area.",
+          "square meter": "That is a unit of area. The word that fits is the quantity: area.",
+          "m2": "That is a unit of area. The word that fits is the quantity: area.",
+          "m²": "That is a unit of area. The word that fits is the quantity: area.",
+          "m^2": "That is a unit of area. The word that fits is the quantity: area.",
+          "cm2": "That is a unit of area. The word that fits is the quantity: area.",
+          "cm²": "That is a unit of area. The word that fits is the quantity: area."},
       not_with=["S39-01"])
 
 typed("S39-03", "P5.5", 1, "What is the name of the unit of pressure?", "One word",
@@ -866,8 +882,8 @@ numeric("S39-09", "P5.5", 3, "A student of mass {m} kg stands still on both feet
 v = []
 for th, Fg, Ag in [("An elephant of weight 48 000 N stands on four feet with a total area of 4800 cm².", 48000, 4800),
                    ("A horse of weight 6000 N stands on four hooves with a total area of 500 cm².", 6000, 500),
-                   ("A student of weight 600 N stands on shoes with a total area of 300 cm².", 600, 300),
-                   ("A car of weight 12 000 N rests on four tyres with a total area of 600 cm² in contact with the road.", 12000, 600),
+                   ("A student of weight 540 N stands on shoes with a total area of 270 cm².", 540, 270),
+                   ("A car of weight 14 000 N rests on four tyres with a total area of 700 cm² in contact with the road.", 14000, 700),
                    ("A table of weight 900 N stands on legs with a total area of 450 cm².", 900, 450),
                    ("A camel of weight 6000 N stands on four feet with a total area of 1200 cm².", 6000, 1200)]:
     v.append({"txt": th, "Fg": Fg, "Ag": Ag, "answer": r6(Fg / Ag)})
@@ -965,7 +981,7 @@ mcq("S39-19", "P5.5", 2, "A student measures the weight of a box in newtons and 
     [o("N/cm²", True),
      o("N/cm³", why="cm³ is a unit of volume. Pressure divides by an area: cm × cm = cm², so the unit is N/cm²."),
      o("N/m²", why="N/m² (the pascal) needs the area in m². She left the sides in cm, so the area is in cm² and the unit is N/cm²."),
-     o("N/m³", why="Two slips: she didn't change cm to m, and pressure divides by an area (cm × cm = cm²), not a volume.")],
+     o("N/cm", why="Dividing by one side gives N/cm. Pressure divides by an area: cm × cm = cm², so the unit is N/cm².")],
     "The unit follows the numbers: N ÷ (cm × cm) = N/cm². Giving Pa for an answer worked out with cm² is a common exam mistake.",
     ["pressure", "unit conversion"], not_with=["S39-10"])
 
@@ -1007,14 +1023,14 @@ spot("S39-61", "P5.5", 2, "A force of 50 N produces a pressure of 20 kPa. A stud
      "A = 50 ÷ 20 000 = 0.0025 m² = 25 cm². The student swapped the numbers: check that a 50 N force can't need 400 m².",
      ["pressure", "rearranging"], carried=[3, 4], practice=True)
 
-spot("S39-62", "P5.5", 2, "A student of mass 60 kg stands on both feet, each of area 150 cm². Take g = 10 N/kg. She calculates the pressure on the floor in Pa.",
-     ["F = 60 × 10", "= 600 N", "A = 2 × 150 cm²", "= 300 m²", "p = 600 ÷ 300", "= 2 Pa"], 3,
-     [o("= 0.030 m²", True),
-      o("= 0.30 m²", why="That divides by 1000. 1 m² = 100 × 100 = 10 000 cm², so 300 cm² = 0.030 m²."),
-      o("= 3.0 m²", why="That divides by 100. 1 m = 100 cm, but 1 m² = 10 000 cm², so 300 cm² = 0.030 m²."),
-      o("= 3 000 000 m²", why="A square metre is much bigger than a square centimetre, so there are fewer of them: divide by 10 000, don't multiply.")],
-     "Lines 1 to 3 are right (both feet: 2 × 150 cm² = 300 cm²), but 300 cm² is not 300 m². 1 m² = 10 000 cm², so A = 0.030 m² and p = 600 ÷ 0.030 = 20 000 Pa. (600 ÷ 300 = 2 N/cm², not 2 Pa.)",
-     ["pressure", "unit conversion"], carried=[4, 5], practice=True)
+spot("S39-62", "P5.5", 2, "A stool of weight 60 N stands on four legs. Each leg has an area of 2.5 cm² touching the floor. A student calculates the pressure on the floor in Pa.",
+     ["A = 4 × 2.5", "= 10 cm²", "p = 60 ÷ 10", "= 6 Pa"], 2,
+     [o("p = 60 ÷ 0.0010", True),
+      o("p = 60 ÷ 0.10", why="That changes 10 cm² to m² by dividing by 100. 1 m² = 100 × 100 = 10 000 cm², so 10 cm² = 0.0010 m²."),
+      o("p = 60 ÷ 0.010", why="That divides by 1000. 1 m² = 100 × 100 = 10 000 cm², so 10 cm² = 0.0010 m²."),
+      o("p = 60 ÷ 0.00025", why="0.00025 m² is one leg only. The weight is shared by all four legs, so use the total area: 10 cm² = 0.0010 m².")],
+     "Lines 1 and 2 are right: four legs, 4 × 2.5 = 10 cm². For pascals the area must be in m²: 1 m² = 10 000 cm², so 10 cm² = 0.0010 m² and p = 60 ÷ 0.0010 = 60 000 Pa. (60 ÷ 10 = 6 N/cm², not 6 Pa.)",
+     ["pressure", "unit conversion"], carried=[3], practice=True)
 
 spot("S39-63", "P5.5", 2, "A pressure of 40 kPa acts on an area of 0.050 m². A student calculates the force.",
      ["F = p × A", "= 40 × 0.050", "= 2.0 N"], 1,

@@ -55,7 +55,7 @@ def _volts(val, unit):
 
 cols("S78-01", "P6.9", 1, "An electromagnet is being built. Choose one answer in each column.",
      [("What the core does",
-       [o("It becomes magnetised and strengthens the field", True),
+       [o("It is magnetised, so the field is stronger", True),
         o("It carries the current through the middle", why="The current flows only in the wire of the coil, not in the core. The core is magnetised by the coil's field and makes it much stronger."),
         o("It keeps its magnetism once switched off", why="That describes a permanent magnet. A soft iron core is magnetised only while the current flows, so the electromagnet can be switched off."),
         o("It only holds the turns of wire in shape", why="An iron core does far more than hold the turns: it is magnetised by the coil and makes the field much stronger.")]),
@@ -65,18 +65,18 @@ cols("S78-01", "P6.9", 1, "An electromagnet is being built. Choose one answer in
         o("A single turn of insulated wire", why="One turn makes only a weak field. Winding many turns into a coil adds the fields of all the turns together."),
         o("A single turn of bare wire", why="Two slips: one turn makes only a weak field, and bare wire lets the current take a short cut through the core. Use a coil of many turns of insulated wire.")])],
      "An electromagnet is a coil of insulated wire wound around a soft iron core, connected to a supply. The current makes a magnetic field, and the soft iron core makes it much stronger.",
-     ["electromagnet", "soft iron core", "coil"], not_with=["S78-03", "S78-04", "S78-28"])
+     ["electromagnet", "soft iron core", "coil"], not_with=["S78-03", "S78-04", "S78-08", "S78-28"])
 
 multi("S78-02", "P6.9", 2, "Which of these changes would make an electromagnet stronger? Choose all that apply.",
       [o("Winding more turns of wire on the coil", True),
        o("Increasing the current in the coil", True),
        o("Putting a soft iron core into a coil that has no core", True),
-       o("Reversing the direction of the current", why="Reversing the current swaps the north and south poles over. It doesn't change how strong the electromagnet is."),
+       o("Increasing the resistance of the wire, with the same supply", why="With the same supply, a larger resistance makes the current smaller, so the electromagnet gets weaker, not stronger."),
        o("Using a thinner wire with the same current", why="With the same current and the same number of turns, the field is just as strong. A thinner wire only has a larger resistance."),
-       o("Using wire with thicker plastic insulation", why="The insulation only stops the turns touching. It doesn't change the current or the number of turns."),
+       o("Using wire with thicker plastic insulation", why="The insulation only stops the turns touching. Thicker insulation spaces the turns out a little, which if anything makes the field weaker."),
        o("Using a longer coil with the same number of turns", why="Spreading the same turns over a longer coil puts them further apart, so the field inside is weaker, not stronger.")],
-      "An electromagnet is stronger with more turns on the coil, a larger current, and a soft iron core. Reversing the current only swaps the poles.",
-      ["electromagnet", "turns", "current", "soft iron core"], not_with=["S78-05"])
+      "An electromagnet is stronger with more turns on the coil, a larger current, and a soft iron core.",
+      ["electromagnet", "turns", "current", "soft iron core"], not_with=["S78-04", "S78-05"])
 
 twotier("S78-03", "P6.9", 2,
         "A student winds a coil of insulated wire around an iron nail and connects it to a cell. It picks up 4 paperclips. "
@@ -88,7 +88,7 @@ twotier("S78-03", "P6.9", 2,
         "Why?",
         [o("Copper is not magnetic, so the field is weaker.", True, sup="Fewer"),
          o("Copper is a better conductor, so more current flows in the coil.", why="The current flows in the coil, not the core, so the core's conductivity doesn't matter. Copper isn't magnetic.", sup="More"),
-         o("Copper has a higher resistance, so less current flows in the coil.", why="The current flows in the coil, not the core, and copper has a very low resistance anyway. The field is weaker because copper isn't magnetic.", sup="Fewer"),
+         o("A copper rod is heavier, so the coil can lift less with it inside.", why="The rod sits inside the coil, so its weight doesn't take away from what the electromagnet lifts (and copper is only a little denser than iron). The field is weaker because copper isn't magnetic.", sup="Fewer"),
          o("The core only holds the coil in shape, so its material doesn't matter.", why="An iron core is magnetised by the coil and makes the field much stronger. A copper core does nothing.", sup="The same number")],
         "An iron core is magnetised by the coil's field and makes the electromagnet much stronger. Copper isn't a magnetic material, so with a copper core the electromagnet is weaker and lifts fewer paperclips.",
         ["electromagnet", "core", "magnetic material"], not_with=["S78-01", "S78-04", "S78-28"])
@@ -199,34 +199,34 @@ twotier("S78-11", "P6.10", 2,
         "Why?",
         [o("The field is weaker further from the wire.", True, sup="Further apart"),
          o("The current spreads out further from the wire.", why="The current stays in the wire. The spacing shows the field, which is weaker further away.", sup="Further apart"),
-         o("The circles crowd together as they get bigger.", why="Bigger circles don't crowd together: the lines spread out because the field is weaker further from the wire.", sup="Closer together"),
+         o("Bigger circles crowd together further from the wire.", why="Bigger circles don't crowd together: the lines spread out because the field is weaker further from the wire.", sup="Closer together"),
          o("The current is the same all along the wire.", why="The current is the same, but the field it makes is weaker further from the wire, so the circles spread out.", sup="The same spacing")],
         "Field lines closer together show a stronger field. The field of a straight wire is strongest close to the wire, so the circles get further apart further out.",
         ["magnetic field", "field lines", "field strength"], not_with=["S78-10"])
 
 _RG = ["Clockwise", "Anticlockwise"]
 twotier("S78-12a", "P6.10", 2,
-        "A long wire passes straight up through a hole in a flat horizontal card. The current in the wire flows upwards.",
+        "A long vertical wire passes through a hole in a flat horizontal card. The current in the wire flows upwards.",
         "Seen from above, which way do the magnetic field lines go round the wire?",
         [o(_RG[1], True),
          o(_RG[0], why="Use the right-hand grip rule: right thumb pointing up the wire (the current), and your fingers curl anticlockwise seen from above.")],
-        "How do you know?",
-        [o("With the right thumb pointing up the wire, the fingers curl anticlockwise seen from above.", True, sup=_RG[1]),
-         o("With the right thumb pointing down the wire, the fingers curl clockwise seen from above.", why="The thumb points along the current, which flows up the wire, not down.", sup=_RG[0]),
-         o("With the left thumb pointing up the wire, the fingers curl clockwise seen from above.", why="The grip rule uses the right hand. The left hand gives the opposite direction.", sup=_RG[0]),
-         o("With the left thumb pointing down the wire, the fingers curl anticlockwise seen from above.", why="Two slips that happen to cancel: the grip rule uses the right hand, and the thumb points along the current, which flows up.", sup=_RG[1])],
+        "Which hand, held which way, shows this?",
+        [o("Right hand, thumb pointing up the wire", True, sup=_RG[1]),
+         o("Right hand, thumb pointing down the wire", why="The thumb points along the current, which flows up the wire, not down.", sup=_RG[0]),
+         o("Left hand, thumb pointing up the wire", why="The grip rule uses the right hand. The left hand gives the opposite direction.", sup=_RG[0]),
+         o("Left hand, thumb pointing down the wire", why="Two slips that happen to cancel: the grip rule uses the right hand, and the thumb points along the current, which flows up.", sup=_RG[1])],
         "Right-hand grip rule: point your right thumb along the current; your fingers curl the way the field lines go. Current up through the card gives anticlockwise field lines seen from above.",
         ["right-hand grip rule", "field lines", "current"], not_with=["S78-10", "S78-17"], band="current upwards")
 twotier("S78-12b", "P6.10", 2,
-        "A long wire passes straight down through a hole in a flat horizontal card. The current in the wire flows downwards.",
+        "A long vertical wire passes through a hole in a flat horizontal card. The current in the wire flows downwards.",
         "Seen from above, which way do the magnetic field lines go round the wire?",
         [o(_RG[0], True),
          o(_RG[1], why="Use the right-hand grip rule: right thumb pointing down the wire (the current), and your fingers curl clockwise seen from above.")],
-        "How do you know?",
-        [o("With the right thumb pointing down the wire, the fingers curl clockwise seen from above.", True, sup=_RG[0]),
-         o("With the right thumb pointing up the wire, the fingers curl anticlockwise seen from above.", why="The thumb points along the current, which flows down the wire, not up.", sup=_RG[1]),
-         o("With the left thumb pointing down the wire, the fingers curl anticlockwise seen from above.", why="The grip rule uses the right hand. The left hand gives the opposite direction.", sup=_RG[1]),
-         o("With the left thumb pointing up the wire, the fingers curl clockwise seen from above.", why="Two slips that happen to cancel: the grip rule uses the right hand, and the thumb points along the current, which flows down.", sup=_RG[0])],
+        "Which hand, held which way, shows this?",
+        [o("Right hand, thumb pointing down the wire", True, sup=_RG[0]),
+         o("Right hand, thumb pointing up the wire", why="The thumb points along the current, which flows down the wire, not up.", sup=_RG[1]),
+         o("Left hand, thumb pointing down the wire", why="The grip rule uses the right hand. The left hand gives the opposite direction.", sup=_RG[1]),
+         o("Left hand, thumb pointing up the wire", why="Two slips that happen to cancel: the grip rule uses the right hand, and the thumb points along the current, which flows down.", sup=_RG[0])],
         "Right-hand grip rule: point your right thumb along the current; your fingers curl the way the field lines go. Current down through the card gives clockwise field lines seen from above.",
         ["right-hand grip rule", "field lines", "current"], not_with=["S78-10", "S78-17"], band="current downwards")
 
@@ -307,12 +307,13 @@ typed("S78-16", "P6.10", 1, "What name is given to a long coil of wire with many
 typed("S78-17", "P6.10", 1, "Name the rule used to find {s}.", "A short phrase",
       ["right hand grip rule", "right-hand grip rule", "the right hand grip rule", "right hand grip", "grip rule", "right hand rule",
        "right-hand rule", "right hand thumb rule", "right hand screw rule", "corkscrew rule", "maxwells corkscrew rule", "screw rule",
-       "maxwells right hand grip rule"],
+       "maxwells right hand grip rule", "right hand gripping rule", "maxwells screw rule", "maxwells right hand screw rule"],
       ["left hand rule", "flemings left hand rule", "flemings right hand rule", "fleming's left-hand rule", "fleming's right-hand rule", "fleming's rule",
        "left hand grip rule", "flemings rule", "north to south", "compass", "plotting compass", "iron filings", "motor rule", "dynamo rule",
        "clock rule", "clock face rule"],
       ["right hand grip rule", "Right-hand grip rule", "the right hand grip rule", "right hand grip", "rihgt hand grip rule", "right hand gripp rule",
-       "right-hand rule", "Maxwell's corkscrew rule", "corkscrew rule", "right hand thumb rule", "the grip rule", "right hand screw rule"],
+       "right-hand rule", "Maxwell's corkscrew rule", "corkscrew rule", "right hand thumb rule", "the grip rule", "right hand screw rule",
+       "right hand gripping rule", "Maxwell's screw rule", "the right-hand gripping rule", "Maxwell's rule"],
       ["left hand rule", "Fleming's left hand rule", "Fleming's right hand rule", "left hand grip rule", "flemings rule",
        "compass", "iron filings", "north to south", "Fleming's left-hand rule", "motor rule", "clock rule", "clock face rule"],
       "Right-hand grip rule: grip the wire with your right hand, thumb along the current, and your fingers curl the way the field goes. For a solenoid, fingers follow the current round the turns and the thumb points to the north pole.",
@@ -333,7 +334,7 @@ typed("S78-17", "P6.10", 1, "Name the rule used to find {s}.", "A short phrase",
           "dynamo rule": "Name the rule for the field around a current: the right-hand grip rule.",
           "clock rule": "The clock rule names the poles at the ends of a coil. For the field around a wire, use the right-hand grip rule.",
           "clock face rule": "The clock rule names the poles at the ends of a coil. For the field around a wire, use the right-hand grip rule."},
-      accept_if=[["grip"], ["corkscrew"], ["right", "screw"], ["right", "thumb"]],
+      accept_if=[["grip"], ["gripping"], ["corkscrew"], ["maxwell"], ["maxwells"], ["right", "screw"], ["right", "thumb"]],
       reject_words=["left", "fleming", "flemings", "not"],
       variants=[{"s": "the direction of the magnetic field around a straight wire carrying a current"},
                 {"s": "which way the circular field lines go round a wire that carries a current"}],
@@ -341,8 +342,8 @@ typed("S78-17", "P6.10", 1, "Name the rule used to find {s}.", "A short phrase",
 
 mcq("S78-19", "P6.10", 2, "A long solenoid carries a current. Where is its magnetic field strongest?",
     [o("Inside the solenoid", True),
-     o("Just outside its middle", why="Outside the middle, the lines are spread out, so the field there is weak. The lines are packed most closely inside."),
-     o("Far outside the solenoid", why="Field lines spread out further away, so the field gets weaker. It is strongest inside the solenoid."),
+     o("Next to the middle, outside", why="Outside the middle, the lines are spread far apart, so the field there is weak. The lines are packed most closely inside."),
+     o("Just beyond each end", why="Just beyond the ends the lines start to spread out, so the field is weaker than inside. It is strongest inside the solenoid."),
      o("The same everywhere", why="The lines are packed closely together inside and spread out outside, so the field is strongest inside.")],
     "The fields of all the turns add up inside a solenoid, giving a strong, uniform field there: the field lines are closest together inside.",
     ["solenoid", "field strength"], not_with=["S78-13", "S78-16"])
@@ -425,20 +426,20 @@ twotier("S78-23", "P6.11", 3,
         ["charged particle", "force", "speed"], not_with=["S78-22", "S78-27"])
 
 mcq("S78-24", "P6.11", 2,
-    "A beam of {p}s enters a uniform magnetic field at right angles and follows a curved path. The experiment is repeated with a stronger field and the {p}s at the same speed. How does the path change?",
-    [o("It curves more sharply", True),
-     o("It curves the opposite way", why="Reversing the field would do that. A stronger field in the same direction gives a bigger force, which bends the path more sharply."),
-     o("The {p}s follow the same curve, but faster", why="The force is at right angles to the motion, so it can't change the speed. A bigger force bends the path more."),
-     o("The {p}s travel in a straight line", why="They still move across the field, so there is still a force. A stronger field gives a bigger force, bending the path more.")],
-    "A stronger field gives a bigger force on each moving charge, so the path curves more sharply: a tighter curve. The speed doesn't change.",
+    "A beam of {p}s enters a uniform magnetic field at right angles and follows a curved path. The experiment is repeated with a stronger field and the {p}s entering as fast as before. How does their motion in the field change?",
+    [o("A tighter curve, at the same speed", True),
+     o("A tighter curve, at a higher speed", why="The bigger force does bend the path more, but it is at right angles to the motion, so it can't speed the {p}s up."),
+     o("A wider curve, at the same speed", why="A stronger field gives a bigger force on each {p}, so the path bends more, not less: a tighter curve."),
+     o("A wider curve, at a higher speed", why="Two slips: the force is at right angles to the motion, so the speed can't change, and a bigger force bends the path more, not less.")],
+    "A stronger field gives a bigger force on each moving charge, so the path curves more sharply: a tighter curve. The force is at right angles to the motion, so the speed doesn't change.",
     ["charged particle", "magnetic field", "force"],
-    variants=[{"p": "proton"}, {"p": "electron"}])
+    variants=[{"p": "proton"}, {"p": "electron"}], not_with=["S78-22", "S78-23", "S78-27"])
 
 mcq("S78-25", "P6.11", 2,
     "A charged particle moves through a uniform magnetic field in a straight line at a steady speed. No other forces act on it. Which must be true?",
     [o("It is moving parallel to the field lines.", True),
      o("It has too little charge to feel a force.", why="Any charged particle moving across a field feels a force, however small its charge. With no force, it must be moving parallel to the field."),
-     o("It is moving too slowly to feel a force.", why="Any charged particle moving across a field feels a force, however slowly. With no force, it must be moving parallel to the field."),
+     o("It has a large mass, so its path can't bend.", why="A heavy particle bends less, but it still feels a force and its path still curves. With no force at all, it must be moving parallel to the field."),
      o("It is a positively charged particle.", why="Positive and negative particles both feel a force when they move across a field. With no force, it must be moving parallel to the field.")],
     "A moving charged particle feels a force unless it moves parallel to the field. A straight path at steady speed means there is no force, so it is moving parallel to the field lines.",
     ["charged particle", "parallel", "magnetic field"], not_with=["S78-20"])
@@ -503,7 +504,7 @@ spot("S78-28", "P6.9", 2, "A student describes how to build an electromagnet.",
       o("Wind a coil of insulated wire around a copper core.", why="Copper isn't magnetic, so it wouldn't strengthen the field. The core is soft iron."),
       o("Wind a coil of bare wire around a copper core.", why="Two slips: copper isn't magnetic, and the wire must be insulated. Use insulated wire on a soft iron core.")],
      "Line 1 is the error: the core should be soft iron. A steel core would stay magnetised when the current is switched off, so line 4 would not be true. Leaving out the soft iron core is a common exam mistake.",
-     ["electromagnet", "soft iron core"], not_with=["S78-01", "S78-03", "S78-04"])
+     ["electromagnet", "soft iron core"], not_with=["S78-01", "S78-03", "S78-04", "S78-08"])
 
 # ---- S78 Spot the error practice set ----
 spot("S78-61", "P6.9", 2, "A student lists ways to change an electromagnet.",
@@ -534,12 +535,12 @@ spot("S78-63", "P6.11", 3, "A magnetic field points into the page. An electron m
      ["The field points into the page, so my first finger points into the page.",
       "The electron is negative, so the current is to the left.",
       "So my second finger points to the left.",
-      "My thumb points down the page, so the force is up the page."], 3,
-     [o("My thumb points down the page, so the force is down the page.", True),
-      o("My thumb points up the page, so the force is up the page.", why="With the first finger into the page and the second finger to the left, the left-hand thumb points down the page, not up."),
-      o("My thumb points up the page, so the force is down the page.", why="The thumb points down here, not up. And the thumb gives the force directly: line 2 has already allowed for the negative charge."),
-      o("My thumb points to the left, so the force is to the left.", why="The thumb is at right angles to both the field and the current, so it can't point along the current.")],
-     "Line 2 already turns the electron's motion into a current to the left, so the thumb gives the force directly: down the page. Reversing it again for the negative charge counts the charge twice.",
+      "The electron is negative, so the force is opposite to my thumb: up the page."], 3,
+     [o("So the force is along my thumb: down the page.", True),
+      o("So the force is along my thumb: up the page.", why="The thumb does give the force directly, but with the first finger into the page and the second finger to the left, the left-hand thumb points down the page, not up."),
+      o("So the force is opposite to my thumb: down the page.", why="Two slips that cancel: the thumb points down, not up, and line 2 has already allowed for the negative charge, so don't reverse the thumb again."),
+      o("So the force is opposite to my thumb: to the right.", why="The thumb is at right angles to both the field and the current, so the force can't be along the line of the motion. It points down the page.")],
+     "Line 2 already turns the electron's motion into a current to the left. With the first finger into the page and the second finger to the left, the thumb points down the page, and the thumb gives the force directly: down the page. Reversing it again for the negative charge counts the charge twice.",
      ["left-hand rule", "electron", "current"], practice=True)
 
 spot("S78-64", "P6.10", 2, "Current flows upwards through a vertical wire. A student finds the direction of the field lines, seen from above.",
@@ -560,9 +561,9 @@ spot("S78-64", "P6.10", 2, "Current flows upwards through a vertical wire. A stu
 # P6.17 structure of a transformer; how different numbers of turns change an alternating voltage
 # =====================================================================
 
-cols("S79-01", "P6.17", 1, "Describe the structure of a transformer. Choose one answer in each column.",
+cols("S79-01", "P6.17", 1, "A transformer is being built. Choose one answer in each column.",
      [("Material of the core",
-       [o("Soft iron", True),
+       [o("Iron", True),
         o("Lead", why="Lead isn't magnetic, so it wouldn't carry the magnetic field to the secondary coil."),
         o("Copper", why="Copper isn't magnetic, so it wouldn't carry the magnetic field to the secondary coil."),
         o("Aluminium", why="Aluminium isn't magnetic, so it wouldn't carry the magnetic field to the secondary coil.")]),
@@ -571,7 +572,7 @@ cols("S79-01", "P6.17", 1, "Describe the structure of a transformer. Choose one 
         o("By a wire joining the two coils", why="The coils are not joined by any wire. They are linked only by the changing magnetic field in the core."),
         o("By a current through the core", why="No current flows from one coil to the other through the core. The coils are linked only by the magnetic field.")])],
      "A transformer has two coils of insulated wire, the primary and the secondary, wound on a soft iron core. The coils are not electrically connected: the core links them magnetically.",
-     ["transformer", "soft iron core", "primary coil", "secondary coil"], not_with=["S79-05", "S79-08"])
+     ["transformer", "soft iron core", "primary coil", "secondary coil"], not_with=["S79-05", "S79-08", "S79-09"])
 
 typed("S79-02", "P6.17", 1, "What type of current must be supplied to the primary coil for a transformer to work?", "One or two words",
       ["alternating current", "alternating", "ac", "a.c.", "an alternating current", "a c", "a.c", "alternating current (a.c.)", "changing current",
@@ -600,16 +601,16 @@ typed("S79-02", "P6.17", 1, "What type of current must be supplied to the primar
       reject_words=["not", "direct", "dc", "steady", "constant"],
       not_with=["S79-03", "S79-04", "S79-05", "S79-09"])
 
-mcq("S79-03", "P6.17", 2, "The primary coil of a transformer is connected to an a.c. supply. Which gives the steps in the right order?",
+mcq("S79-03", "P6.17", 2, "Which describes, step by step, how a transformer produces a voltage across its secondary coil?",
     [o("a.c. in the primary coil → changing magnetic field in the core → voltage induced in the secondary coil", True),
      o("a.c. in the primary coil → current flows through the core → voltage induced in the secondary coil",
        why="No current flows through the core into the secondary coil. The core carries a changing magnetic field, and that induces the voltage."),
-     o("a.c. in the secondary coil → current flows through the core → voltage induced in the primary coil",
-       why="The supply is connected to the primary coil, so the current starts there. And no current flows through the core: it carries a changing magnetic field."),
-     o("a.c. in the secondary coil → changing magnetic field in the core → voltage induced in the primary coil",
-       why="The supply is connected to the primary coil, so the current starts there. The voltage is induced in the secondary coil.")],
+     o("d.c. in the primary coil → current flows through the core → voltage induced in the secondary coil",
+       why="Two slips: a steady d.c. makes a steady field, which induces nothing, and no current flows through the core. It needs a.c. and a changing magnetic field."),
+     o("d.c. in the primary coil → changing magnetic field in the core → voltage induced in the secondary coil",
+       why="A steady d.c. makes a steady magnetic field, not a changing one, so no voltage is induced. The primary coil needs a.c.")],
     "The alternating current in the primary coil makes a magnetic field in the iron core that keeps changing. This changing field passes through the secondary coil and induces an alternating voltage in it.",
-    ["primary coil", "secondary coil", "induced voltage"], not_with=["S79-02", "S79-05", "S79-09"])
+    ["primary coil", "secondary coil", "induced voltage"], not_with=["S79-02", "S79-04", "S79-05", "S79-09"])
 
 twotier("S79-04", "P6.17", 2,
         "The primary coil of a transformer is connected to a battery, which gives a steady direct current. A voltmeter is connected across the secondary coil.",
@@ -674,12 +675,12 @@ mcq("S79-07", "P6.17", 2,
     ["primary coil", "turns", "output voltage"])
 
 mcq("S79-08", "P6.17", 2, "Why is the core of a transformer made of iron?",
-    [o("Iron magnetises easily, so it carries the changing field.", True),
+    [o("Iron is easily magnetised and demagnetised by the coil.", True),
      o("Iron conducts well, so current flows between the coils.", why="No current flows through the core. The coils are linked only by the magnetic field in it."),
-     o("Iron stays magnetised, so the field in it stays steady.", why="A steady field induces no voltage. Soft iron is used because it magnetises and demagnetises easily as the field changes."),
+     o("Iron is a permanent magnet, so it adds a field of its own.", why="The core is magnetised only by the current in the primary coil. A permanent magnet's steady field would induce no voltage. Soft iron is used because it magnetises and demagnetises easily."),
      o("Iron is a strong metal, so it holds both coils firmly.", why="Its strength isn't the reason. Iron is magnetic: it carries the changing magnetic field from one coil to the other.")],
     "Soft iron is easily magnetised and demagnetised, so it follows the changing field and carries it from the primary coil through the secondary coil. No current passes through the core.",
-    ["soft iron core", "magnetic field", "transformer"], not_with=["S79-01", "S79-05"])
+    ["soft iron core", "magnetic field", "transformer"], not_with=["S79-01", "S79-05", "S79-09"])
 
 typed("S79-09", "P6.17", 2,
       "In a transformer, the current in the primary coil sets up a magnetic field in the core. What must this field be doing for a voltage to be induced in the secondary coil?",
@@ -687,10 +688,15 @@ typed("S79-09", "P6.17", 2,
       ["changing", "it is changing", "it must be changing", "it must change", "change", "changing direction", "alternating", "reversing",
        "varying", "fluctuating", "constantly changing", "changing all the time", "keep changing", "changing in strength and direction",
        "increasing and decreasing", "growing and collapsing", "not steady", "not constant", "it must not be steady", "it must not be constant",
-       "it must not stay the same", "not stay the same"],
+       "it must not stay the same", "not stay the same", "alternating not steady", "it must be alternating not steady", "changing not constant",
+       "it must be changing not constant", "changing not steady", "it must be changing not steady", "alternating not constant",
+       "switching direction", "switching", "oscillating", "flipping", "flipping direction", "it keeps switching direction", "it keeps flipping",
+       "it must alternate not stay steady", "it must be changing and not constant", "changing and not steady", "alternate"],
       ["steady", "constant", "staying the same", "staying constant", "being strong", "strong", "uniform", "moving", "flowing into the secondary coil",
        "magnetising the secondary coil", "spinning", "rotating", "nothing", "stopping"],
       ["changing", "It must be changing", "changeing", "chaning", "alternating", "alternatting", "it keeps changing direction", "varying",
+       "switching direction", "oscillating", "flipping", "it must be alternating not steady", "changing not constant", "it keeps switching direction",
+       "it oscillates", "it flips direction", "switches direction", "it must alternate, not stay steady", "it must be changing and not constant",
        "reversing direction", "it is constantly changing", "increasing and decreasing", "a changing magnetic field", "fluctuating",
        "changing all the time", "it has to change", "increasing", "decreasing", "getting stronger", "getting weaker", "it is increasing"],
       ["steady", "constant", "staying the same", "strong", "uniform", "moving", "not changing", "flowing into the secondary coil", "spinning",
@@ -713,7 +719,8 @@ typed("S79-09", "P6.17", 2,
           "stopping": "The field must keep changing, not stop."},
       accept_if=[["changing"], ["changes"], ["change"], ["alternating"], ["alternates"], ["varying"], ["varies"], ["reversing"], ["reverses"],
                  ["fluctuating"], ["fluctuates"], ["increasing", "decreasing"], ["increases", "decreases"], ["growing", "collapsing"],
-                 ["increasing"], ["decreasing"], ["getting", "stronger"], ["getting", "weaker"]],
+                 ["increasing"], ["decreasing"], ["getting", "stronger"], ["getting", "weaker"],
+                 ["switching"], ["switches"], ["oscillating"], ["oscillates"], ["flipping"], ["flips"]],
       reject_words=["not", "steady", "constant", "stays", "static", "same", "doesnt", "dont", "never", "stop", "stops", "no"],
       not_with=["S79-02", "S79-03", "S79-04", "S79-05"])
 
@@ -757,14 +764,19 @@ typed("S79-12", "P6.18", 2,
        "for safety and less energy loss", "to increase safety", "high voltages are more dangerous", "a high voltage is more dangerous"],
       ["to reduce energy loss", "to reduce energy losses in the cables", "to reduce the current", "to make the current smaller", "to make it more efficient",
        "to reduce resistance", "to turn it into dc", "to save energy", "to increase the current", "less energy wasted", "to stop heating",
-       "to make it cheaper", "to increase the power"],
+       "to make it cheaper", "to increase the power", "so appliances use less power", "so appliances work", "so appliances use less energy",
+       "so appliances use lower power", "appliances use less power"],
       ["for safety", "to make it safer", "safety", "high voltage is dangerous", "a high voltage would be dangerous in homes", "so people don't get electrocuted",
        "it could kill someone", "to reduce the risk of a shock", "less dangerous", "safer for people", "appliances need a lower voltage",
        "appliances are designed for 230 V", "homes use 230 V", "it is not safe to have a high voltage in a house", "so its safe", "to protect people",
-       "safty", "for safety and less energy loss", "to reduce the risk of fire", "it is dangerous at high voltage", "high voltages are more dangerous"],
+       "safty", "for safety and less energy loss", "to reduce the risk of fire", "it is dangerous at high voltage", "high voltages are more dangerous",
+       "appliances need a lower voltage", "the high voltage would damage appliances", "appliances would break", "appliances can't take such a high voltage",
+       "appliances run on a low voltage", "so appliances don't blow up"],
       ["to reduce energy loss", "to reduce energy losses in the cables", "to reduce the current", "to make it more efficient", "to reduce resistance",
        "to turn it into dc", "to save energy", "less energy wasted", "to increase the power", "to make it cheaper", "to make the current smaller",
-       "to make it more dangerous", "to increase the current for appliances", "to reduce energy loss before it reaches appliances"],
+       "to make it more dangerous", "to increase the current for appliances", "to reduce energy loss before it reaches appliances",
+       "so appliances use less power", "so appliances work", "so appliances use less energy", "appliances", "for the appliances",
+       "so appliances use lower power", "so appliances use less current"],
       "The voltage in the transmission cables is far too high to be safe in homes. A step-down transformer lowers it to a safer voltage (230 V in the UK) that home appliances are made for.",
       ["step-down transformer", "safety"],
       rw={"to reduce energy loss": "Losses are cut by the high voltage in the cables. The voltage is lowered near homes for safety.",
@@ -779,10 +791,18 @@ typed("S79-12", "P6.18", 2,
           "less energy wasted": "Less energy is wasted because of the high voltage in the cables. Near homes the voltage is lowered for safety.",
           "to stop heating": "The heating that matters is in the long transmission cables, which the high voltage reduces. The voltage is lowered for homes for safety.",
           "to make it cheaper": "Give the physics reason: a high voltage is dangerous, so it is lowered for safety.",
-          "to increase the power": "A transformer can't increase the power. The voltage is lowered for safety."},
+          "to increase the power": "A transformer can't increase the power. The voltage is lowered for safety.",
+          "so appliances use less power": "Lowering the voltage doesn't change the power appliances use. It is done for safety.",
+          "so appliances use lower power": "Lowering the voltage doesn't change the power appliances use. It is done for safety.",
+          "appliances use less power": "Lowering the voltage doesn't change the power appliances use. It is done for safety.",
+          "so appliances use less energy": "Lowering the voltage doesn't change the energy appliances use. It is done for safety.",
+          "so appliances work": "Say why: appliances are made for a low voltage (230 V), and a high voltage would be dangerous."},
       accept_if=[["safe"], ["safer"], ["safety"], ["danger"], ["high", "dangerous"], ["less", "dangerous"], ["too", "dangerous"], ["would", "dangerous"],
                  ["be", "dangerous"], ["is", "dangerous"], ["are", "dangerous"],
-                 ["shock"], ["shocks"], ["electrocuted"], ["electrocution"], ["kill"], ["protect"], ["appliances"], ["appliance"], ["230"], ["fire"]],
+                 ["shock"], ["shocks"], ["electrocuted"], ["electrocution"], ["kill"], ["protect"], ["230"], ["fire"],
+                 ["appliances", "lower"], ["appliances", "low"], ["appliances", "designed"], ["appliances", "made"], ["appliances", "need"],
+                 ["appliances", "rated"], ["appliances", "damage"], ["appliances", "damaged"], ["appliances", "break"], ["appliances", "blow"],
+                 ["appliances", "too", "high"], ["appliances", "match"], ["appliances", "cant"], ["appliances", "such", "high"]],
       reject_words=["increase", "increases", "loss", "losses", "lost", "waste", "wasted", "efficient", "efficiency", "current", "cheaper", "resistance", "dc"],
       not_with=["S79-14", "S79-15"])
 
@@ -790,7 +810,7 @@ v = []
 for b, Pg, pu, Vg, vu in [(0, 600000, "W", 20000, "V"), (0, 1000000, "W", 25000, "V"), (0, 6600000, "W", 132000, "V"),
                           (0, 4400000, "W", 11000, "V"), (0, 2000000, "W", 400000, "V"), (0, 900000, "W", 25000, "V"),
                           (1, 60, "MW", 400000, "V"), (1, 2000000, "W", 25, "kV"), (1, 13.2, "MW", 132000, "V"),
-                          (1, 3300000, "W", 11, "kV"), (1, 1.5, "MW", 25000, "V"), (1, 800000, "W", 400, "kV"),
+                          (1, 3300000, "W", 11, "kV"), (1, 1.5, "MW", 25000, "V"), (1, 800, "MW", 400000, "V"),
                           (2, 50, "MW", 400, "kV"), (2, 66, "MW", 132, "kV"), (2, 22, "MW", 11, "kV"),
                           (2, 100, "MW", 400, "kV"), (2, 30, "MW", 25, "kV"), (2, 275, "MW", 275, "kV")]:
     P = Pg * (1e6 if pu == "MW" else 1)
@@ -801,7 +821,7 @@ numeric("S79-13", "P6.18", 2,
         "Electrical power of {Ps} is sent along transmission cables at a voltage of {Vs}. Calculate the current in the cables.", "A", v,
         "Current = power ÷ voltage (from P = I × V), with power in W (MW × 1 000 000) and voltage in V (kV × 1000). The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
         ["transmission", "current", "power"],
-        wrong_from=["P*V", "V/P", "Pg/Vg", "Pg/V", "P/Vg", "P/V/1000", "P/V*1000"])
+        wrong_from=["P*V", "V/P", "Pg/Vg", "Pg/V", "P/Vg", "P/V/1000", "P/V*1000"], not_with=["S79-14"])
 _split_by("S79-13", notes=("watts and volts", "MW or kV to convert", "MW and kV to convert"), levels=(1, 2, 3))
 _item("S79-13a").update(feedback="Current = power ÷ voltage (from P = I × V). The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.")
 
@@ -920,7 +940,7 @@ mcq("S79-23", "P6.19", 2, "Which equation gives the number of turns on the secon
      o("Ns = Np × Vp ÷ Vs", why="That is upside down: it gives more turns to the coil with the lower voltage. The coil with the higher voltage must have more turns."),
      o("Ns = Vs ÷ (Np × Vp)", why="Np should multiply, not divide: more primary turns means more secondary turns for the same voltages. Only Vp goes on the bottom."),
      o("Ns = Vp ÷ (Np × Vs)", why="Two slips: the voltages are upside down, and Np should multiply, not divide. Ns = Np × Vs ÷ Vp.")],
-    "Vp ÷ Vs = Np ÷ Ns. Rearranged: Ns = Np × Vs ÷ Vp. Check with numbers: 230 V down to 23 V needs one tenth of the turns.",
+    "Vp ÷ Vs = Np ÷ Ns. Rearranged: Ns = Np × Vs ÷ Vp. Check with numbers: 200 V down to 50 V needs a quarter of the turns.",
     ["turns", "rearranging"], not_with=["S79-36"])
 
 v = []
@@ -934,13 +954,13 @@ numeric("S79-26", "P6.19", 3,
         graph=dict(kind="line", xlabel="number of turns on secondary coil", ylabel="output voltage in V", xmax=500, ymax=60, xstep=100, ystep=10,
                    lines=[dict(pts=[[0, 0], [500, "{ye}"]])]), tol=dict(abs=20))
 
-spot("S79-36", "P6.19", 2, "A transformer steps 240 V down to 12 V. Its primary coil has 1200 turns. A student calculates the number of turns on the secondary coil.",
-     ["Vp ÷ Vs = Np ÷ Ns", "Ns = Np × Vp ÷ Vs", "= 1200 × 240 ÷ 12", "= 24 000 turns"], 1,
+spot("S79-36", "P6.19", 2, "A transformer steps 400 V down to 20 V. Its primary coil has 1000 turns. A student calculates the number of turns on the secondary coil.",
+     ["Vp ÷ Vs = Np ÷ Ns", "Ns = Np × Vp ÷ Vs", "= 1000 × 400 ÷ 20", "= 20 000 turns"], 1,
      [o("Ns = Np × Vs ÷ Vp", True),
       o("Ns = Vs × Vp ÷ Np", why="That swaps Np and Vs. The turns must stay on top: Ns = Np × Vs ÷ Vp, so more primary turns means more secondary turns."),
       o("Ns = Vs ÷ (Np × Vp)", why="Vs on top is right, but Np should multiply, not divide: Ns = Np × Vs ÷ Vp."),
       o("Ns = Vp ÷ (Np × Vs)", why="Two slips: the voltages are still upside down, and Np should multiply, not divide. Ns = Np × Vs ÷ Vp.")],
-     "Ns = Np × Vs ÷ Vp = 1200 × 12 ÷ 240 = 60 turns. Check: a step-down transformer must have fewer turns on the secondary, so 24 000 can't be right. Turning the ratio upside down is a common exam mistake.",
+     "Ns = Np × Vs ÷ Vp = 1000 × 20 ÷ 400 = 50 turns. Check: a step-down transformer must have fewer turns on the secondary, so 20 000 can't be right. Turning the ratio upside down is a common exam mistake.",
      ["turns", "rearranging", "step-down transformer"], carried=[2, 3], not_with=["S79-23"])
 
 # =====================================================================
@@ -1017,19 +1037,20 @@ mcq("S79-34b", "P6.20", 2,
     "Vp × Ip = Vs × Is. The voltage goes up by a factor of {n}, so the current goes down by a factor of {n}: it is {frac} of the input current.",
     ["input power", "output power", "step-up transformer"], variants=v, not_with=["S79-06"], band="voltage stepped up")
 
-_EF = ["About 99%", "About 5%", "Over 100%"]
+_EF = ["About 94%", "About 5%", "Exactly 100%", "Over 100%"]
 twotier("S79-35", "P6.20", 3,
-        "A student tests a transformer. Input: 230 V and 0.50 A. Output: 12 V and 9.5 A.",
+        "A student tests a transformer. Input: 230 V and 0.50 A. Output: 12 V and 9.0 A.",
         "Roughly how efficient is this transformer?",
         [o(_EF[0], True),
-         o(_EF[1], why="That is the output voltage ÷ the input voltage. Efficiency compares the powers: 114 W out of 115 W in."),
-         o(_EF[2], why="A transformer can't give out more energy than it takes in. Compare the powers: 114 W out of 115 W in.")],
+         o(_EF[1], why="That is the output voltage ÷ the input voltage. Efficiency compares the powers: 108 W out of 115 W in."),
+         o(_EF[2], why="Real transformers waste some energy, mostly by heating. Compare the powers: 108 W out of 115 W in, a little under 100%."),
+         o(_EF[3], why="A transformer can't give out more energy than it takes in. Compare the powers: 108 W out of 115 W in.")],
         "Why?",
-        [o("The input power is 115 W and the output power is 114 W.", True, sup=_EF[0]),
-         o("Transformers are always 100% efficient, so this one is too.", why="Real transformers waste some energy, so you have to check: compare the input and output powers.", sup=_EF[0]),
-         o("The output voltage is 12 V out of an input of 230 V.", why="That is the voltage ratio of a step-down transformer. It says nothing about efficiency: compare the powers.", sup=_EF[1]),
-         o("The output current is 19 times the input current.", why="A step-down transformer always gives a larger current. That doesn't mean extra energy: compare the powers.", sup=_EF[2])],
-        "Compare the powers: input power = Vp × Ip = 230 × 0.50 = 115 W and output power = Vs × Is = 12 × 9.5 = 114 W. They are almost equal, so the transformer is close to 100% efficient (114 ÷ 115 is about 99%).",
+        [o("The power falls from 115 W to 108 W.", True, sup=_EF[0]),
+         o("The voltage falls from 230 V to 12 V.", why="That is the voltage ratio of a step-down transformer. It says nothing about efficiency: compare the powers.", sup=_EF[1]),
+         o("The current rises from 0.50 A to 9.0 A.", why="A step-down transformer always gives a larger current. That doesn't mean extra energy: compare the powers.", sup=_EF[3]),
+         o("Transformers never waste any energy.", why="Real transformers waste some energy, mostly by heating, so you have to check: compare the input and output powers.", sup=_EF[2])],
+        "Compare the powers: input power = Vp × Ip = 230 × 0.50 = 115 W and output power = Vs × Is = 12 × 9.0 = 108 W. 108 ÷ 115 = 0.94, so the transformer is about 94% efficient: some energy is wasted, mostly by heating.",
         ["input power", "output power", "efficiency"])
 
 spot("S79-37", "P6.20", 2, "A substation transformer has an input voltage of 11 kV and an input current of 30 A. Its output voltage is 400 V. "
@@ -1040,7 +1061,7 @@ spot("S79-37", "P6.20", 2, "A substation transformer has an input voltage of 11 
       o("= 1100 × 30 ÷ 400", why="1 kV = 1000 V, so 11 kV = 11 000 V, not 1100 V."),
       o("= 1100 × 400 ÷ 30", why="Two slips: 11 kV = 11 000 V, and the 400 V goes on the bottom.")],
      "11 kV = 11 000 V. Is = 11 000 × 30 ÷ 400 = 825 A. Check: stepping the voltage down makes the current bigger, so 0.825 A can't be right.",
-     ["input power", "output power", "unit conversion"], carried=[3])
+     ["input power", "output power", "unit conversion"], carried=[3], not_with=["S79-30"])
 
 # ---- S79 Spot the error practice set ----
 spot("S79-61", "P6.19", 2, "A transformer has 2000 turns on its primary coil and 100 turns on its secondary coil. The input voltage is 240 V. A student calculates the output voltage.",
@@ -1075,7 +1096,7 @@ spot("S79-64", "P6.18", 2, "A student explains why electricity is transmitted at
       "For the same power, the current in the cables is then smaller.",
       "A smaller current makes the cables' resistance smaller.",
       "So less energy is wasted during transmission."], 2,
-     [o("A smaller current heats the cables less.", True),
+     [o("A smaller current makes the cables heat up less.", True),
       o("A smaller current makes the cables' resistance larger.", why="The resistance of the cables doesn't depend on the current. A smaller current heats the same cables less."),
       o("A smaller current makes the voltage across the cables larger.", why="With a smaller current the voltage across the cables gets smaller, not larger (V = I × R). The point is less heating."),
       o("A smaller current makes the cables carry less power.", why="The power sent stays the same (line 2). What changes is the heating: a smaller current heats the cables less.")],
