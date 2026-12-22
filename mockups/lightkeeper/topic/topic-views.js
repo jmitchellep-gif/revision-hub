@@ -44,8 +44,6 @@ function rich(t){
   var NUC = "\\[\\[[^\\]]+\\]\\]", TERM = "(?:\\d+ )?(?:" + NUC + "|\\?)";
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
-  // a word or symbol equation standing as a line on its own stays on one line
-  if (t.length <= 60 && /^[A-Za-zΔ][^=.?<]{0,40} = [^=.?<]*[×÷\/][^=.?<]*$/.test(t)) t = '<span class="eq weq">' + t + '</span>';
   // a number never parts from its unit at a line end; "m / s" printed as "m/s"
   t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) ?x ?(?=\d)/g, "$1 × ").replace(/\b(mm|cm|km|m|s)([23])\b/g, "$1<sup>$2</sup>").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\S) ([×÷]) (?=\S)/g, "$1&nbsp;$2&nbsp;").replace(/([\d)²³⁰-⁹]) \/ (?=\S)/g, "$1&nbsp;/&nbsp;").replace(/(\d) (?=\d{3}\b)/g, "$1&nbsp;").replace(/(\S) (?=\([a-zA-Zµ]{1,3}\))/g, "$1&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
   return t.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
@@ -56,7 +54,9 @@ var FIGRE = /^\s*\[\[fig:([\w\-]+\/[\w\-]+)\|(\d+)\|([^\]]*)\]\]\s*$/;
 // tapping a picture opens it full size in its own tab, where a phone can zoom in on small labels
 function figHTML(m){ return '<figure class="qfig"><a href="fig/' + m[1] + '.webp" target="_blank" rel="noopener"><img src="fig/' + m[1] + '.webp" alt="' + esc(m[3]) + '" style="width:' + m[2] + 'px" loading="lazy" decoding="async"></a></figure>'; }
 function noFigs(t){ return String(t || "").replace(/\[\[fig:[^\]]*\]\]/g, "").replace(/^\s+/, ""); }
-function para(t){ return String(t || "").split(/\n{2,}/).map(function(p){ var m = FIGRE.exec(p); return m ? figHTML(m) : isTable(p) ? tableHTML(p) : lines(p); }).join(""); }
+function para(t){ return String(t || "").split(/\n{2,}/).map(function(p){ var m = FIGRE.exec(p); return m ? figHTML(m) : isTable(p) ? tableHTML(p) : isEq(p) ? '<p><span class="eq weq">' + rich(p) + '</span></p>' : lines(p); }).join(""); }
+// a word or symbol equation printed as a paragraph of its own ("Use the formula" then the formula) stays on one line
+function isEq(p){ var t = delatex(p).replace(/[\u0001-\u0004]/g, "").trim(); return t.length <= 48 && !/\n/.test(t) && /^[A-Za-zΔ]+(?: [a-z]+){0,2} = [^=.?;:,]*[×÷\/][^=.?;:,]*$/.test(t); }
 // a paragraph's lines; a run of "- " lines (a method, a list of steps) becomes a list
 function lines(p){
   var out = "", txt = [], items = [];
