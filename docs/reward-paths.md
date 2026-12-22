@@ -93,6 +93,10 @@ The most famous space photos mixed with the newest (John, 22 Dec), none repeated
 - Spares: the Hubble Deep Field (1995), Pluto's heart (New Horizons, 2015), and Rubin Observatory's first look at the Trifid and Lagoon nebulae (2025).
 - Each photo's own credit line is checked when it's added, because NASA marks a few images as owned by others.
 
+## Where they're kept (John, 22 Dec)
+
+All 40 rewards live in one collection that students can open at any time and look through again. The five sets are artefacts, books, quotes, rocketry and space images, 8 slots each. An empty slot says in a few plain words what earns it: the "Unlocked by" text in the tables above, for example "Light the first Forces star" or "Pass four topic reviews". So nothing is a surprise unlock, and every requirement must be short enough to fit on its slot. The slots get built once John is happy with the requirements.
+
 ## What this replaces
 
 - **Old card sets merged in:** Launch pad and Mission patches are now Rocketry; Telescope eyes, the % milestones and the probe postcards are now Space images.
