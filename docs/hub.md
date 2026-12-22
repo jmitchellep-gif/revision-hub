@@ -32,9 +32,18 @@ To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to
 
 ## Star rules used
 
-From `docs/revision-activities-plan.md`. **40% lights a star** at target grade 6 (John, 22 Dec). The next check comes after 7, 14, 30, 60, then 90 days. **Two separate passes at 70% or more, at least 7 days apart,** make it a main-sequence star (John, 22 Dec), and the gaps lengthen from there; until then the 7-day gap repeats. A first check at 70% counts as the first of the two. Both marks move 5% per target grade (25% to 55%, and 55% to 85%), and are set in one place: `MARKS` (and `STRONG_GAP` for the 7 days) at the top of `mockups/lightkeeper/star-rules.js`. A failed review makes it fade; a pass the same day gives one day's grace. Two Star checks a day count. Self-marked answers keep a star lit but never light one. Exam questions count once a star has 3 marks within 7 days.
+John, 22 Dec 2026 (`docs/decisions.md`, "Lighting a star"; it replaces the marks and gaps in `docs/revision-activities-plan.md`):
 
-**Guesses John hasn't agreed:** the 7 days between the two passes; every spec point right at least once across them; a failed check in between starts them again; "rated high, scored low" = rated 4 or 5 with results 10 points or more below the main-sequence mark; "marks their own answers high" = 20 points above the site's marking, with at least 10 marks of each.
+- **40% ignites a star** at target grade 6, moving 5% per grade (25% to 55%).
+- **One pass at 90% makes a main-sequence star**, for every target grade.
+- **It fades after 1 day, then 3 days, 1 week, 1 month, 3 months, 6 months and 1 year.** It fades at midnight, so work done on Monday evening is due from Tuesday morning. A review at 80% (4 out of 5) restores it and moves it to the next gap; a failed one takes it back a gap.
+- **Reviewing late changes nothing** (John): the next gap depends on how many reviews the student has passed, not how long they were away.
+- **Exam date:** a star that would next fade after the exam fades 3 weeks before it instead. Set it in `Config` as `Exam date`, or per student in an `Exam date` column in `Students`. Both are optional.
+- **Home** offers at most 3 fading stars a day and never counts them. The teacher view does.
+
+Every number is in `RULES` at the top of `mockups/lightkeeper/star-rules.js`. After changing it, run `node hub/tools/make-star-list.js`. Two checks a day count for one star, except reviews of a fading star, which always count. Self-marked answers can restore a fading star but never light or raise one. Exam questions count once a star has 3 marks within 7 days.
+
+**Guesses John hasn't agreed:** the exam and 3-a-day rules above; 80% to restore; at least 5 questions or marks for the 90%; igniting stars don't fade; a check below the lighting mark makes a main-sequence star fade early; "rated high, scored low" = rated 4 or 5 with results 10 points or more below 70% (at grade 6); "marks their own answers high" = 20 points above the site's marking, with at least 10 marks of each.
 
 ## Putting it on the school's Google account
 

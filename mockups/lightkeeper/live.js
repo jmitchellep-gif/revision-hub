@@ -170,9 +170,8 @@
   function read() {
     var m = meta(), p = raw.json('hub:lk-profile', {}), R = raw.json('hub:lk-rate5', {}), res = results().concat(m.exams || []), now = Date.now();
     var stars = (window.LK_STARS_ALL || []).filter(function (s) { return !s.route || s.route === m.student.route; });
-    var today = CosmosStars.dayOf(now), n = res.filter(function (r) { return r.kind === 'Star check' && CosmosStars.dayOf(r.t) === today; }).length;
-    var state = CosmosStars.all(stars, res, R, p.target, now);
-    return { student: m.student, target: p.target || null, stars: stars, ratings: R, results: res, state: state, checksToday: n, steps: CosmosStars.nextSteps(stars, state, now, n) };
+    var state = CosmosStars.all(stars, res, R, p.target, now, m.student.exam);
+    return { student: m.student, target: p.target || null, stars: stars, ratings: R, results: res, state: state, steps: CosmosStars.nextSteps(stars, state, now) };
   }
   // pages whose numbers are still made up: a signed-in student goes to the hub's own Home instead
   var MADE_UP = /\/(home-7|home-plain|index|planner|rocket|moment|task-demo|map|artefact|book-open|quote-cards|finished-arms)\.html$/;
@@ -191,7 +190,7 @@
         var s = d.state[starOf[p.id]], l = d.ratings[p.id];
         p.r = !l ? null : l <= 2 ? 'r' : l === 3 ? 'a' : 'g';
         p.n = s ? s.stage : 0;
-        p.ev = !s || !s.stage ? null : [0, 30, 55, 85][s.stage];     // only places the star in its stage; real scores come from the results
+        p.ev = !s || !s.stage ? null : [0, 30, 55, 95][s.stage];     // only places the star in its stage; real scores come from the results
         p.next = s && s.due ? (s.fading ? -1 : Math.max(0, Math.ceil((s.due - now) / 86400000))) : null;
         p.gap = null;
         p.h = (meta().exams || []).filter(function (r) { return r.star === starOf[p.id]; }).map(function (r) { return [Math.max(0, Math.round((now - r.t) / 86400000)), 'exam', Math.round(100 * r.got / r.of)]; });

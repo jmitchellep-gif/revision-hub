@@ -27,9 +27,7 @@ The split between sections 1, 2 and 3 is Claude's suggestion.
 | Ref | Question | Recommendation | Now |
 | --- | --- | --- | --- |
 | Learn cards | Should Learn cards tell students to learn equations so they can write them down? | No, to match "equations are never recalled". Say "choose it from the sheet" instead | 13 cards on the newer topics say to learn the equation. See section 4, row 1 |
-| Activities 3 | Star check pass mark | By target grade: 60% (1–4), 70% (5–6), 80% (7–9), with every spec point right at least once | Page uses 70% for everyone |
 | Activities 15 | When the target changes, re-judge stars at once? | Yes, with a one-line note; rewards already earned are kept | Not built |
-| Activities 17 | Gaps between reviews | 1 day after a rescue, then 7, 14, 30, 60, 90 days | Not built |
 | Activities 19 | Exam phases | Learning until 10 weeks before the first physics paper, run-in from 10 to 4 weeks, then exam weeks | Not built |
 | Unit points | Where do the "use these units" spec points go? | The Calculations core skill, not a star | 7 exam parts have no star |
 
@@ -246,10 +244,14 @@ Nothing here has been changed. Each stays as it is until John says so.
 
 | Question | Answer |
 | --- | --- |
-| Which score lights a star? | A low score ignites it (Igniting star); a higher score moves it to the main sequence |
-| The figures, for a grade 6 target | 40% and 70%, moving 5% per target grade. Set in one place: `MARKS` in `mockups/lightkeeper/star-rules.js` |
-| How many passes? | One at the lower mark ignites. The main sequence needs two separate passes at the higher mark, a set time apart; a first check at the higher mark counts as the first of the two |
-| Suggested by Claude, not confirmed by John | The set time is 7 days (`STRONG_GAP`, same file); every spec point right at least once across the two passes; a failed check in between starts the two passes again |
+| Which score lights a star? | A low one: 40% at target grade 6, moving 5% per grade (Igniting star) |
+| What makes a main-sequence star? | One pass at 90%. This replaced "two passes at 70%, a set time apart" the same day |
+| Then what? | It fades after a growing gap: 1 day, 3 days, 1 week, 1 month, 3 months, 6 months, 1 year |
+| Reviewing late (John) | It changes nothing: the next gap depends on how many reviews they've passed. "They have still effectively only learnt it twice" |
+| Suggested by Claude, John told | Failing a review takes it back one gap. Home offers at most 3 fading stars a day, longest faded first, and never shows a count. If the next fade would fall after the exam, it comes 3 weeks before it, where an exam date is set |
+| Also suggested by Claude, not confirmed | Restoring a fading star takes 80% (4 out of 5). 90% is the same for every target grade. The limit of two checks a day doesn't apply to reviews of a fading star. A 90% pass needs at least 5 questions or marks, marked by the website or the teacher. Only main-sequence stars fade; an igniting star waits for its 90% |
+| Kept | Fading never takes back a stage, artefact or book |
+| Where the numbers live | `RULES` in `mockups/lightkeeper/star-rules.js`, and nowhere else |
 | Arm complete (earns the book) | Every star on the arm lit, so Igniting or better |
 
 ## 7. Dropped or replaced: don't bring these back

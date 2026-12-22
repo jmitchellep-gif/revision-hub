@@ -10,40 +10,59 @@ const T0 = Date.UTC(2026, 11, 1, 2), R = (day, got, of, o) => Object.assign({ id
 const at = (l, day, target) => g.CosmosStars.star(l, target || 6, T0 + day * D);
 g.setupCosmos();
 
-test('star rules: pass lights, a pass when due strengthens, an early repeat changes nothing', () => {
-  assert.equal(at([], 0).stage, 0);
-  assert.equal(at([R(0, 3, 10)], 1).stage, 1); assert.equal(at([R(0, 4, 10)], 1).stage, 2);
-  const a = at([R(0, 7, 10)], 1); assert.equal(a.stage, 2); assert.equal(a.fading, false); assert.equal(Math.round((a.due - T0) / D), 7);
-  assert.equal(at([R(0, 7, 10)], 8).fading, true);
-  assert.equal(at([R(0, 7, 10), R(1, 5, 5), R(2, 5, 5)], 3).stage, 2);
-  // the main sequence: two passes at the higher mark, 7 days apart
-  assert.equal(at([R(0, 4, 10), R(7, 4, 5)], 8).stage, 2); assert.equal(at([R(0, 4, 10), R(7, 4, 5), R(14, 4, 5)], 15).stage, 3);
-  assert.equal(at([R(0, 7, 10), R(6, 5, 5)], 7).stage, 2); assert.equal(at([R(0, 7, 10), R(7, 4, 5)], 8).stage, 3);
-  assert.equal(at([R(0, 7, 10), R(6, 5, 5), R(8, 5, 5)], 9).stage, 3);
-  assert.equal(at([R(0, 9, 10), R(5, 1, 5), R(8, 5, 5)], 9).stage, 2); assert.equal(at([R(0, 9, 10), R(5, 1, 5), R(8, 5, 5), R(15, 5, 5)], 16).stage, 3);
-  const w = at([R(0, 9, 10), R(7, 3, 5)], 8); assert.equal(w.stage, 2); assert.equal(w.fading, false); assert.equal(Math.round((w.due - T0) / D), 14);
-  assert.equal(at([R(0, 7, 10), R(7, 5, 5), R(28, 2, 5)], 29).stage, 3);
+// T0 is 10:00 in Malaysia; stars fade at midnight there
+test('star rules: 40% ignites, 90% reaches the main sequence in one pass', () => {
+  assert.equal(at([], 0).stage, 0); assert.equal(at([R(0, 3, 10)], 1).stage, 1); assert.equal(at([R(0, 4, 10)], 1).stage, 2);
+  assert.equal(at([R(0, 8, 10)], 1).stage, 2); assert.equal(at([R(0, 9, 10)], .1).stage, 3); assert.equal(at([R(0, 9, 10, { miss: ['P1.13'] })], .1).stage, 3);
+  assert.equal(at([R(0, 4, 10), R(3, 9, 10)], 3.1).stage, 3); assert.equal(at([R(0, 3, 3)], .1).stage, 2);
 });
-test('star rules: a missed spec point can ignite a star but not reach the main sequence', () => {
-  assert.equal(at([R(0, 4, 10, { miss: ['P1.13'] })], 1).stage, 2);
-  assert.equal(at([R(0, 9, 10, { miss: ['P1.13'] }), R(7, 4, 5, { miss: ['P1.13'] })], 8).stage, 2);
-  assert.equal(at([R(0, 9, 10), R(7, 4, 5, { miss: ['P1.13'] })], 8).stage, 3);   // right in one of the two passes
-  assert.equal(at([R(0, 0, 10, { stop: true, miss: ['P1.13'] })], 1).stage, 1);
+test('star rules: a main-sequence star fades after 1 day, then 3 and 7 days, 1, 3 and 6 months and 1 year', () => {
+  const l = [R(0, 9, 10)]; assert.equal(at(l, .5).fading, false); assert.equal(at(l, .6).fading, true); assert.equal(at(l, 90).stage, 3);
+  let day = 0; for (const g of [1, 3, 7, 30, 90, 180, 365, 365]) { assert.equal(at(l, day + .1).gap, g); assert.equal(at(l, day + g - 1).fading, false); assert.equal(at(l, day + g).fading, true); day += g; l.push(R(day, 4, 5)); }
+  assert.equal(at([R(0, 4, 10)], 300).fading, false);
 });
-test('star rules: a failed review makes the star fade but it stays lit; a same-day pass gives one day', () => {
-  const l = [R(0, 10, 10), R(8, 1, 5)]; let s = at(l, 8.1); assert.equal(s.stage, 2); assert.equal(s.fading, true);
-  s = at(l.concat(R(8.1, 5, 5)), 8.2); assert.equal(s.fading, false); assert.equal(Math.round((s.due - T0) / D * 10), 91);
+test('star rules: a review needs 4 out of 5; a failed one goes back one gap and stays a main-sequence star', () => {
+  const l = [R(0, 9, 10), R(1, 4, 5), R(4, 5, 5)]; assert.equal(at(l, 4.1).gap, 7);
+  let s = at(l.concat(R(11, 3, 5)), 11.1); assert.deepEqual([s.stage, s.fading, s.gap], [3, true, 3]);
+  s = at(l.concat(R(11, 3, 5), R(11.01, 1, 5), R(11.02, 4, 5)), 11.1); assert.deepEqual([s.fading, s.gap], [false, 7]);
+  s = at([R(0, 9, 10), R(1, 0, 5), R(1.01, 4, 5)], 1.1); assert.deepEqual([s.fading, s.gap], [false, 1]);
+  assert.equal(at(l.concat(R(5, 5, 5)), 5.1).gap, 7);                 // before it fades: practice
+  assert.equal(at(l.concat(R(5, 1, 5)), 5.1).fading, true);           // unless it goes badly
 });
-test('star rules: at most two checks a day count', () => { assert.equal(at([R(0, 1, 10), R(.01, 2, 10), R(.02, 10, 10)], 1).stage, 1); });
-test('star rules: self-marked work never lights a star; auto-marked needs 3 marks', () => {
+test('star rules: reviewing late never changes the sequence', () => {
+  const next = (...l) => { const s = at(l, l[l.length - 1].day + .1); return [s.fading, s.gap]; }, r = (day, got) => Object.assign(R(day, got, 5), { day });
+  assert.deepEqual(next(r(0, 5), r(1, 4)), [false, 3]);                     // on time
+  assert.deepEqual(next(r(0, 5), r(8, 4)), [false, 3]);                     // a week late
+  assert.deepEqual(next(r(0, 5), r(31, 4)), [false, 3]);                    // a month late: still 3 days next, then 1 week
+  assert.deepEqual(next(r(0, 5), r(31, 4), r(34, 4)), [false, 7]);
+  assert.deepEqual(next(r(0, 5), r(31, 2)), [true, 1]); assert.deepEqual(next(r(0, 5), r(31, 2), r(32, 4)), [false, 1]);
+  assert.deepEqual(next(r(0, 5), r(1, 4), r(4, 4), r(41, 2), r(41.1, 4)), [false, 7]);   // failed after a month: back one, then on one
+});
+test('star rules: no gap runs past the exam', () => {
+  const l = [R(0, 9, 10), R(1, 5, 5), R(4, 5, 5), R(11, 5, 5)], f = (exam, day) => g.CosmosStars.star(l, 6, T0 + day * D, T0 + exam * D);
+  assert.equal(f(36, 14).fading, false); assert.equal(f(36, 15).fading, true);      // 30 days would be day 41
+  assert.equal(f(50, 40).fading, false); assert.equal(f(50, 41).fading, true);      // the usual gap fits
+  assert.equal(f(20, 15).fading, false);                                            // under 3 weeks to go already
+});
+test('star rules: Home offers three fading stars a day, longest faded first', () => {
+  const S = g.CosmosStars, st = [1, 2, 3, 4, 5].map(i => ({ id: 'S' + i, t: 1, pts: [] })), base = st.map((s, i) => R(9 - i, 9, 10, { star: s.id }));
+  const offer = l => { const now = T0 + 20.2 * D; return J(S.nextSteps(st, S.all(st, l, {}, 6, now), now)).filter(x => x.kind === 'review').map(x => x.star); };
+  assert.deepEqual(offer(base), ['S5', 'S4', 'S3']); assert.deepEqual(offer(base.concat(R(20, 5, 5, { star: 'S5' }))), ['S4', 'S3']);
+});
+test('star rules: two checks a day count, but reviews of a fading star always do', () => {
+  assert.equal(at([R(0, 1, 10), R(.01, 2, 10), R(.02, 10, 10)], .1).stage, 1);
+  assert.equal(at([R(0, 9, 10), R(1, 0, 5), R(1.01, 1, 5), R(1.02, 2, 5), R(1.03, 5, 5)], 1.1).fading, false);
+});
+test('star rules: self-marked work never lights or raises a star, but can restore one; auto-marked needs 3 marks', () => {
   const x = (d, got, of, auto, part) => R(d, got, of, { kind: 'Exam question', auto, part });
-  assert.equal(at([x(0, 6, 6, false, 'a')], 1).stage, 1);
+  assert.equal(at([x(0, 6, 6, false, 'a')], 1).stage, 1); assert.equal(at([R(0, 4, 10), x(0, 6, 6, false, 'a')], 1).stage, 2);
   assert.equal(at([x(0, 2, 2, true, 'a')], 1).stage, 1);
   assert.equal(at([x(0, 2, 2, true, 'a'), x(1, 2, 2, true, 'b')], 2).stage, 2);
+  assert.equal(at([x(0, 2, 2, true, 'a'), x(1, 2, 2, true, 'b'), x(1, 1, 1, true, 'c')], 1.1).stage, 3);
   assert.equal(at([x(0, 2, 2, true, 'a'), x(1, 2, 2, true, 'a')], 2).stage, 1);
-  assert.equal(at([R(0, 9, 10), x(7, 4, 4, false, 'a')], 8).stage, 3);
+  assert.equal(at([R(0, 9, 10), x(1, 4, 4, false, 'a')], 1.1).fading, false); assert.equal(at([R(0, 9, 10), x(.1, 0, 4, false, 'a')], .2).fading, false);
 });
-test('star rules: both marks follow the target grade', () => { const S = g.CosmosStars; assert.deepEqual([S.lightMark(6), S.strongMark(6), S.lightMark(9), S.strongMark(9), S.lightMark(3)], [40, 70, 55, 85, 25]); assert.equal(at([R(0, 4, 10)], 1, 8).stage, 1); });
+test('star rules: the lighting mark follows the target grade; 90% does not', () => { const S = g.CosmosStars; assert.deepEqual([3, 6, 9].map(S.lightMark), [25, 40, 55]); assert.equal(at([R(0, 4, 10)], 1, 8).stage, 1); assert.equal(at([R(0, 9, 10)], .1, 9).stage, 3); assert.equal(at([R(0, 8, 10)], .1, 1).stage, 2); });
 
 const A = 'aisha.test@example.test', B = 'ben.test@example.test';
 test('a student only ever gets their own work, and cannot open another student or the class', () => {

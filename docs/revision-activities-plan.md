@@ -204,7 +204,7 @@ Formula for the build: Young = 40 + 5 × (target − 6), Bright = 70 + 5 × (tar
 What stays steady, and why:
 
 - **The pass mark on a Star check rises only gently: 60% (targets 1-4), 70% (5-6), 80% (7-9), with every spec point right at least once.** A high success rate is what makes retrieval useful (Rosenshine), so the harder items for higher targets do most of the work, not a much higher pass mark.
-- **Review gaps stay the same** (7, 14, 30, 60 days). Forgetting doesn't depend on the target.
+- **Review gaps stay the same** (since 22 Dec: 1, 3 and 7 days, 1, 3 and 6 months, 1 year; see `docs/decisions.md`). Forgetting doesn't depend on the target.
 - **Questions adapt after the start.** The mix in the table is only where a student begins; two strong checks in a row move them one step harder, two weak ones one step easier.
 
 How the target changes the next step:

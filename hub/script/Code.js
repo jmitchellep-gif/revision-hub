@@ -52,15 +52,18 @@ function config_() {
   return {
     teachers: low_(c['Teacher emails']).split(/[,;\s]+/).filter(String),
     site: String(c['Cosmos website'] || 'https://jmitchellep-gif.github.io/revision-hub/hub/start.html').trim(),
+    exam: c['Exam date'] ? ms_(c['Exam date']) || null : null,
     inactiveDays: Number(c['Inactive after (days)']) || 14
   };
 }
 
 function students_() {
+  var exam = config_().exam;
   return readTab_('Students').filter(function (s) { return low_(s['Student email']) && low_(s.Active) !== 'n'; }).map(function (s) {
     var name = String(s.Name).trim();
     return { email: low_(s['Student email']), name: name, cls: String(s.Class).trim(),
-      route: /double|combined|4sd0/i.test(String(s.Course)) ? '4SD0' : '4PH1' };
+      route: /double|combined|4sd0/i.test(String(s.Course)) ? '4SD0' : '4PH1',
+      exam: s['Exam date'] ? ms_(s['Exam date']) || null : exam };
   });
 }
 
@@ -161,7 +164,7 @@ function api_start(viewAs) {
     // a short code, not the email address: it only keeps one student's saved work apart from another's on a shared laptop
     key: Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, w.student.email)).slice(0, 16),
     name: w.student.name.split(/\s+/)[0] === 'Test' ? w.student.name : w.student.name.split(/\s+/)[0],
-    cls: w.student.cls, route: w.student.route, readOnly: w.readOnly,
+    cls: w.student.cls, route: w.student.route, exam: w.student.exam, readOnly: w.readOnly,
     target: u.profile.target || null, extra: !!u.profile.extra, story: u.profile.story !== false
   };
   out.ratings = u.ratings;
@@ -275,7 +278,7 @@ function api_class(cls) {
     var target = u.profile.target || null;
     var stars = COSMOS_STARS.filter(function (x) { return !x.route || x.route === s.route; });
     var res = u.results.concat(exams[s.email] || []);
-    var st = CosmosStars.all(stars, res, u.ratings, target, now);
+    var st = CosmosStars.all(stars, res, u.ratings, target, now, s.exam);
     var row = { email: s.email, name: s.name, cls: s.cls, route: s.route, target: target, last: u.last || null,
       lit: 0, fading: 0, total: stars.length, rated: 0, topics: [], over: [], under: [], test: s.email.slice(-TEST_DOMAIN.length) === TEST_DOMAIN };
     COSMOS_TOPICS.forEach(function (n, i) { row.topics[i] = { lit: 0, fading: 0, tried: 0, total: 0 }; });
@@ -327,7 +330,7 @@ function api_student(email) {
   var res = u.results.concat(examResults_()[s.email] || []), now = Date.now();
   var stars = COSMOS_STARS.filter(function (x) { return !x.route || x.route === s.route; });
   return { email: s.email, name: s.name, cls: s.cls, route: s.route, target: u.profile.target || null, targets: u.targets, now: now, last: u.last || null,
-    test: !w.readOnly, topics: COSMOS_TOPICS, state: CosmosStars.all(stars, res, u.ratings, u.profile.target, now),
+    test: !w.readOnly, topics: COSMOS_TOPICS, state: CosmosStars.all(stars, res, u.ratings, u.profile.target, now, s.exam),
     stars: stars.map(function (x) { return { id: x.id, t: x.t, n: x.n, pts: x.pts }; }),
     results: res.sort(function (a, b) { return b.t - a.t; }).slice(0, 40) };
 }

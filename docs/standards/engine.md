@@ -23,7 +23,7 @@
 
 **Rules**
 - [ ] Stars follow the student's route: 82 or 65
-- [ ] A pass needs every spec point right at least once, so a missed point is saved with the result
+- [ ] Marks and gaps come from `star-rules.js`; a missed spec point is saved with the result
 - [ ] The target grade never changes a stored score. Lowering it flags the teacher
 - [ ] Made-up demo numbers never show to a signed-in student
 

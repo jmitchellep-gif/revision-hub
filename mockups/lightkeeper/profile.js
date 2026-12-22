@@ -21,10 +21,10 @@ const log=(from,to)=>{try{const L=JSON.parse(localStorage.getItem("lk-target-log
 /* top-bar pill: name, then course and board on a second line, because students forget which they're on */
 const pill=()=>{const r=ROUTES[route()];return `<button class="pill lkp-pill ed-hl" data-lkp-open title="Your profile">${ic("user",18)}<span><b>${esc(P.name)}</b><small>${r[3]}</small></span></button>`};
 
-const uses=st=>[st?`How much evidence lights a ${HK.W("star")}, what counts as a main-sequence star, and when your rocket can launch.`:"How much evidence marks a topic as secure, and when the next stage unlocks.",
+const uses=st=>[st?`How much evidence lights a ${HK.W("star")}, and when your rocket can launch.`:"How much evidence marks a topic as secure, and when the next stage unlocks.",
  "Where your questions and skill ladders start. They then adapt to how you actually do.",
  "Which next steps come first. For example, a higher target brings in 6-mark questions sooner."];
-const markText=(g,st)=>{const R=window.CosmosStars,L=R.lightMark(g),M=R.strongMark(g);return st?`At grade ${g}, a ${HK.W("star")} lights at ${L}%. Two passes at ${M}%, at least ${R.STRONG_GAP} days apart, make it a main-sequence star.`:`At grade ${g}, a key idea is secure at ${L}%. Two passes at ${M}%, at least ${R.STRONG_GAP} days apart, make it strong.`};
+const markText=(g,st)=>{const R=window.CosmosStars,L=R.lightMark(g),M=R.RULES.strong;return st?`At grade ${g}, a ${HK.W("star")} lights at ${L}%. For every target, ${M}% makes it a main-sequence star.`:`At grade ${g}, a key idea is secure at ${L}%. For every target, ${M}% makes it strong.`};
 function gradeHTML(){const st=HK.story,cur=P.target,first=cur==null,dir=G==null||cur==null?0:Math.sign(G-cur);
  return `<div class="lkp-ex"><p class="lkp-lead">Your target grade is the grade you're <b>aiming for</b>. It is not a prediction, and it makes no difference to what you get in the exam. You can change it at any time.</p>
  <div class="lkp-q">What we use it for</div><ul class="lkp-uses">${uses(st).map(u=>`<li>${ic("check",18)}<span>${esc(u)}</span></li>`).join("")}</ul>

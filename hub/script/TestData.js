@@ -35,8 +35,8 @@ function testEvents_(student, type, now) {
     var first = Math.max(type.away, 68 - 66 * i / Math.max(1, done.length)), ability = Math.max(0.1, Math.min(1, type.skill + (rnd() - 0.5) * 0.3));
     var score = function (of) { return Math.max(0, Math.min(of, Math.round(of * (ability + (rnd() - 0.5) * 0.16)))); };
     push(first, { type: 'rating', pts: s.pts, level: Math.max(1, Math.min(5, Math.round(ability * 4.4) + type.bias)) });
-    [0, 8, 24, 56].forEach(function (gap, k) {
-      var ago = first - gap - (k ? rnd() * 3 : 0);
+    [0, 1, 4, 11, 41].forEach(function (gap, k) {
+      var ago = first - gap - (k > 2 ? rnd() * 3 : 0);
       if (ago < type.away) return;
       var of = k ? 5 : 10, got = score(of);
       push(ago, { type: 'result', kind: 'Star check', star: s.id, got: got, of: of, miss: got / of < 0.7 && s.pts.length > 1 ? [s.pts[0]] : [] });
