@@ -9,8 +9,8 @@
 # Neptune T 165 years; Jupiter radius about 11 Earth radii, mass about 318 Earth masses, g at cloud tops about 25 N/kg;
 # Moon radius 1740 km; Mars radius 3390 km; moons (orbital radius, time period): Enceladus 238 000 km 1.37 d,
 # Dione 377 000 km 2.74 d, Rhea 527 000 km 4.52 d, Titania 436 000 km 8.71 d, Oberon 584 000 km 13.5 d, Ariel 191 000 km 2.52 d,
-# Iapetus 3.56 × 10⁶ km 79.3 d, Umbriel 266 000 km 4.14 d, Tethys 295 000 km 1.89 d, Miranda 129 000 km 1.41 d,
-# Mimas 186 000 km 22.6 h, Amalthea 181 000 km 12.0 h. Orbiter speeds and satellite radii are worked out from
+# Iapetus 3.56 × 10⁶ km 79.3 d, Umbriel 266 000 km 4.14 d, Europa 671 000 km 3.55 d (13.7 km/s), Miranda 129 000 km 1.41 d,
+# Mimas 186 000 km 22.6 h, Phobos 9380 km 7.65 h (2.14 km/s). Orbiter speeds and satellite radii are worked out from
 # v² = GM ÷ r (GM: Earth 3.986 × 10¹⁴, Moon 4.905 × 10¹², Mars 4.283 × 10¹³ m³/s²), so every set of numbers is a real possible orbit.
 
 PI = 3.141592653589793
@@ -65,48 +65,47 @@ def _prune(item_id):
 mcq("S60-31", "P8.2", 1, "Which of these contains the most stars?",
     [o("The universe", True),
      o("The Milky Way", why="The Milky Way has billions of stars, but it is only one of billions of galaxies in the universe."),
-     o("A nebula", why="A nebula is a cloud of dust and gas inside a galaxy, where new stars form. The universe contains billions of galaxies, each with billions of stars."),
-     o("Our solar system", why="Our solar system has only one star, the Sun. The universe contains billions of galaxies, each with billions of stars.")],
-    "Our solar system has one star. A galaxy, such as the Milky Way, has billions. The universe has billions of galaxies, so it holds by far the most stars.",
+     o("The Andromeda galaxy", why="Andromeda is a galaxy of billions of stars, but it is only one galaxy. The universe contains billions of galaxies, Andromeda among them."),
+     o("The stars we see at night", why="We can see only a few thousand stars with our eyes, all of them a tiny part of the universe, which holds billions of galaxies.")],
+    "A galaxy, such as the Milky Way or Andromeda, has billions of stars. The universe has billions of galaxies, so it holds by far the most stars.",
     ["universe", "galaxy", "star"], not_with=["S60-05", "S60-10", "S60-29"])
 
 twotier("S60-32", "P8.2", 2, "Voyager 1 is a space probe launched in 1977. It is now further from the Sun than any of the planets.",
         "Which galaxy is Voyager 1 in now?",
         [o("The Milky Way", True),
-         o("None: it is in the space between galaxies", why="Getting past the planets is a tiny step compared with the size of the Milky Way. Voyager 1 is still among the Milky Way's billions of stars."),
-         o("The Andromeda galaxy", why="Andromeda is a separate galaxy, far outside the Milky Way. Voyager 1 hasn't even reached the nearest star to the Sun.")],
+         o("No galaxy at all", why="Getting past the planets is a tiny step compared with the size of the Milky Way. Voyager 1 is still among the Milky Way's billions of stars."),
+         o("The galaxy next to ours", why="Even the nearest other galaxies are millions of times further away than Voyager 1 has travelled. It hasn't even reached the nearest star to the Sun.")],
         "Why?",
         [o("It has gone only a tiny way compared with the size of the Milky Way.", True, sup="The Milky Way"),
-         o("Leaving the planets behind means it has left our galaxy as well.", why="Our solar system is a tiny part of the Milky Way. The galaxy's billions of other stars lie far beyond the planets.", sup="None: it is in the space between galaxies"),
-         o("Beyond the planets there is only empty space until the next galaxy.", why="Beyond the planets are the billions of other stars of the Milky Way. Voyager 1 hasn't reached even the nearest one.", sup="None: it is in the space between galaxies"),
-         o("Andromeda is the next galaxy along, so that is where it goes next.", why="Andromeda is millions of times further away than Voyager 1 has travelled. The probe is still well inside the Milky Way.", sup="The Andromeda galaxy")],
+         o("Leaving the planets behind means it has left our galaxy as well.", why="Our solar system is a tiny part of the Milky Way. The galaxy's billions of other stars lie far beyond the planets.", sup="No galaxy at all"),
+         o("Beyond the planets there is only empty space until the next galaxy.", why="Beyond the planets are the billions of other stars of the Milky Way. Voyager 1 hasn't reached even the nearest one.", sup="No galaxy at all"),
+         o("It has flown fast for over 40 years, far enough to reach another galaxy.", why="In over 40 years it has gone only a tiny fraction of a light year. Even the nearest other galaxies are millions of times further away.", sup="The galaxy next to ours")],
         "Our solar system is in the Milky Way, a galaxy of billions of stars. Voyager 1 has left the planets behind, but it is still close to the Sun compared with the size of the galaxy, so it is in the Milky Way.",
         ["Milky Way", "solar system", "galaxy"], not_with=["S60-03", "S60-08"])
 
-mcq("S60-33", "P8.2", 2, "Imagine an astronomer in the Andromeda galaxy looking back at the Milky Way through a telescope. What would they see?",
-    [o("One galaxy of billions of stars", True),
-     o("One star with its eight planets", why="That is our solar system, a tiny part of the Milky Way. From another galaxy the whole Milky Way would look like one galaxy of billions of stars."),
-     o("Billions of separate galaxies", why="The Milky Way is one galaxy. It is the universe that contains billions of galaxies."),
-     o("A cloud of dust and gas only", why="The Milky Way does contain dust, but it is made of billions of stars, including the Sun.")],
+mcq("S60-33", "P8.2", 2, "Imagine an astronomer very far from the Milky Way, looking at the whole of it through a telescope. What would they see?",
+    [o("A galaxy of billions of stars", True),
+     o("A star with eight planets", why="That is our solar system, a tiny part of the Milky Way. Seen from far away, the whole Milky Way is a galaxy of billions of stars."),
+     o("A cloud of dust and gas", why="The Milky Way does contain dust and gas, but it is made of billions of stars, including the Sun."),
+     o("A cluster of a few hundred stars", why="The stars we see at night are only a tiny part of the Milky Way. It holds billions of stars, not hundreds.")],
     "The Milky Way is a galaxy: a large collection of billions of stars, one of which is the Sun. Seen from far away, it looks like other galaxies do to us.",
     ["Milky Way", "galaxy", "star"])
 
-v = [{"k": "Sirius", "a": "Jupiter", "b": "The Moon", "c": "Andromeda"}, {"k": "Betelgeuse", "a": "Mars", "b": "Titan", "c": "Triangulum"},
-     {"k": "Rigel", "a": "Venus", "b": "Europa", "c": "The Milky Way"}]
+v = [{"k": "Sirius", "a": "Jupiter", "b": "The Moon", "c": "The Milky Way"}, {"k": "Betelgeuse", "a": "Mars", "b": "Halley's Comet", "c": "The Milky Way"},
+     {"k": "Rigel", "a": "Venus", "b": "The Moon", "c": "The Milky Way"}]
 _W33 = {"Jupiter": "Jupiter is a planet: it orbits the Sun and gives out no light of its own.",
         "Mars": "Mars is a planet: it orbits the Sun and shines only by reflecting sunlight.",
         "Venus": "Venus is a planet: it orbits the Sun and shines only by reflecting sunlight.",
         "The Moon": "The Moon is a moon: it orbits the Earth and shines only by reflecting sunlight.",
-        "Titan": "Titan is a moon of Saturn, in our solar system.", "Europa": "Europa is a moon of Jupiter, in our solar system.",
-        "Andromeda": "Andromeda is a galaxy: a collection of billions of stars, not one star.",
-        "Triangulum": "Triangulum is a galaxy: a collection of billions of stars, not one star.",
+        "Halley's Comet": "Halley's Comet is a comet: a lump of ice and dust that orbits the Sun. It shines only because sunlight lights it up.",
         "The Milky Way": "The Milky Way is our galaxy: a collection of billions of stars, not one star."}
 for x in v:
     x.update(wa=_W33[x["a"]], wb=_W33[x["b"]], wc=_W33[x["c"]])
 mcq("S60-34", "P8.2", 1, "The Sun is a star. Which of these is also a star?",
     [o("{k}", True), o("{a}", why="{wa}"), o("{b}", why="{wb}"), o("{c}", why="{wc}")],
     "{k} is a star, like the Sun: one of the billions of stars in the Milky Way. Planets and moons orbit stars, and a galaxy is made of billions of stars.",
-    ["star", "galaxy", "solar system"], variants=v, not_with=["S60-09"])
+    ["star", "galaxy", "solar system"], variants=v,
+    not_with=["S60-09", "S60-11", "S60-13"])
 
 # =====================================================================
 # S61 Gravity on other worlds (P8.3)
@@ -120,7 +119,7 @@ for m in (50, 60, 75, 85):
 cols("S61-24", "P8.3", 2, "An astronaut has a mass of {m} kg. On the Earth, where g = 10 N/kg, her weight is {we} N. She lands on the Moon, where g = 1.6 N/kg. Choose one answer in each column.",
      [("Her mass on the Moon", [o("{m} kg", True),
                                  o("{w} kg", why="That is her weight on the Moon in newtons ({m} × 1.6). Her mass, the amount of matter in her, doesn't change."),
-                                 o("{ws} kg", why="Mass doesn't shrink when g is smaller. It is still {m} kg: only her weight changes.")]),
+                                 o("{we} kg", why="That is her weight on the Earth, in newtons, not a mass. Her mass doesn't change: it is still {m} kg.")]),
       ("Her weight on the Moon", [o("{w} N", True),
                                   o("{we} N", why="That is her weight on the Earth. On the Moon, weight = mass × g = {m} × 1.6 = {w} N."),
                                   o("{m} N", why="That is her mass, in kg. Weight is a force: mass × g = {m} × 1.6 = {w} N.")])],
@@ -141,16 +140,16 @@ numeric("S61-25", "P8.3", 2, "The graph shows how the weight of an object depend
         graph=dict(kind="line", xlabel="mass in kg", ylabel="weight in N", xmax=50, ymax=1000, xstep=10, ystep=200,
                    lines=[dict(pts=[[0, 0], ["{xa}", "{ya}"]], label="A"), dict(pts=[[0, 0], ["{xb}", "{yb}"]], label="B")]))
 
-twotier("S61-26", "P8.3", 2, "In 1971 an astronaut on the Moon dropped a heavy hammer and a light feather from the same height at the same time. There is no air on the Moon, and g there is 1.6 N/kg.",
+twotier("S61-26", "P8.3", 2, "In 1971 an astronaut on the Moon dropped a heavy hammer and a light feather from the same height at the same time. There is no air on the Moon.",
         "Which reached the ground first?",
         [o("Both together", True),
          o("The hammer first", why="With no air resistance, both speed up at 1.6 m/s²: each kilogram is pulled by 1.6 N, whatever the object's mass."),
          o("The feather first", why="The pull on the feather is smaller, but so is its mass, so it speeds up at the same rate as the hammer.")],
         "Why?",
-        [o("Without air, everything there speeds up at the same rate.", True, sup="Both together"),
+        [o("Each kilogram feels the same pull, so both speed up equally.", True, sup="Both together"),
          o("The hammer's greater weight makes it speed up at a greater rate.", why="Its weight is greater, but so is its mass. Each kilogram has the same 1.6 N pull, so the rate of speeding up is the same.", sup="The hammer first"),
          o("The feather's smaller mass is easier for gravity to speed up.", why="The pull on the feather is smaller in the same proportion as its mass, so it speeds up at the same rate.", sup="The feather first"),
-         o("There is no gravity on the Moon, so they both just drift down.", why="There is gravity on the Moon: g = 1.6 N/kg. It pulled both down, speeding them up all the way.", sup="Both together")],
+         o("There is no gravity on the Moon, so they both just drift down.", why="There is gravity on the Moon: g there is 1.6 N/kg. It pulled both down, speeding them up all the way.", sup="Both together")],
         "g is the force on each kilogram. With no air resistance, every object near the Moon's surface speeds up at the same rate, 1.6 m/s², so the hammer and the feather land together.",
         ["gravitational field strength", "weight", "mass"])
 
@@ -169,7 +168,7 @@ spot("S61-28", "P8.3", 2, "A lander weighs 1110 N on Mars, where g = 3.7 N/kg. A
       o("= 1110 ÷ 1.6", why="The 1110 N was measured on Mars, so use Mars's g, 3.7 N/kg. The Moon's g is used later, in line 5."),
       o("= 1110 × 1.6", why="Two slips: divide, don't multiply, and use Mars's g (3.7 N/kg), where the 1110 N was measured.")],
      "The weight was measured on Mars, so mass = 1110 ÷ 3.7 = 300 kg. On the Moon: 300 × 1.6 = 480 N. Lines 3, 5 and 6 are wrong only because of line 2.",
-     ["weight", "mass", "gravitational field strength"], carried=[2, 4, 5])
+     ["weight", "mass", "gravitational field strength"], carried=[2, 4, 5], not_with=["S61-29", "S61-06"])
 
 v = []
 for b1, b, g, W in [("the Moon", "the Moon", "1.6", "4.8"), ("the Moon", "the Moon", "1.6", "12"), ("Mars", "Mars", "3.7", "18.5"),
@@ -184,9 +183,9 @@ numeric("S61-29", "P8.3", 2, "A rock sample weighs {Ws} N on {b1}, where g = {g}
 
 mcq("S61-30", "P8.3", 2, "Jupiter's radius is about 11 times the Earth's, yet g at its cloud tops is about 25 N/kg, compared with 10 N/kg on the Earth. What is the best explanation?",
     [o("Its mass is over 300 times the Earth's.", True),
-     o("It is about 5 times further from the Sun.", why="Distance from the Sun doesn't set g at a planet's surface. Jupiter's huge mass does: over 300 times the Earth's."),
-     o("It spins round once in about 10 hours.", why="Spinning doesn't cause gravity. g is large because Jupiter's mass is over 300 times the Earth's."),
-     o("Its gas is denser than the Earth's rock.", why="It isn't: Jupiter's average density is only about a quarter of the Earth's. Its mass is still over 300 times greater.")],
+     o("Its distance from the Sun is about 5 times the Earth's.", why="Distance from the Sun doesn't set g at a planet's surface. Jupiter's huge mass does: over 300 times the Earth's."),
+     o("Its day is less than half as long as the Earth's.", why="It does spin round in about 10 hours, but spinning doesn't cause gravity. g is large because Jupiter's mass is over 300 times the Earth's."),
+     o("Its volume is over 1000 times the Earth's.", why="Its volume is large only because its radius is large, and a larger radius on its own makes g smaller. It is the mass that makes g large.")],
     "g at a surface depends on the planet's mass and its radius. Jupiter's larger radius on its own would make g smaller, but its mass is so much greater (over 300 times the Earth's) that g is still about 2.5 times the Earth's value.",
     ["gravitational field strength", "mass", "radius"], not_with=["S61-02", "S61-09", "S61-10"])
 
@@ -218,12 +217,12 @@ twotier("S62-29", "P8.5", 2, "The graph shows how the distances of two objects, 
          o("A only", why="A's distance from the Sun hardly changes, so its orbit is almost circular: that is a planet's orbit."),
          o("Neither of them", why="B comes close to the Sun and then goes far away, again and again: that is a comet on a very elliptical orbit.")],
         "Why?",
-        [o("Its distance from the Sun changes a lot during each orbit.", True, sup="B only"),
+        [o("B swings from close to the Sun to far away, again and again.", True, sup="B only"),
          o("A comet's orbit is almost circular, so its distance hardly changes.", why="Planets have almost circular orbits. A comet's orbit is very elliptical, so its distance changes a lot.", sup="A only"),
          o("Comets always stay further from the Sun than planets do.", why="Comets come very close to the Sun, then travel far out. B dips close to the Sun once in each orbit.", sup="A only"),
-         o("Both lines repeat, and only planets have orbits that repeat.", why="Comets orbit the Sun too, so their motion repeats: each low point on line B is one closest approach.", sup="Neither of them")],
+         o("A comet passes the Sun once and never comes back, so it can't repeat.", why="Comets orbit the Sun, so they come back again and again: each low point on line B is one closest approach.", sup="Neither of them")],
         "A comet's very elliptical orbit takes it close to the Sun and then far away, so its distance changes a lot (B). A planet's almost circular orbit keeps its distance nearly the same (A).",
-        ["comet", "planet", "orbit", "elliptical"], variants=v, not_with=["S62-15"],
+        ["comet", "planet", "orbit", "elliptical"], variants=v, not_with=["S62-15", "S63-15"],
         graph=dict(kind="line", xlabel="time in years", ylabel="distance from the Sun in billion km", xmax=80, ymax=3, xstep=10, ystep=0.5,
                    lines=[dict(pts=[[0, "{yA}"], [80, "{yA}"]], label="A"), dict(pts=[[t, "{y%d}" % t] for t in range(81)], label="B")]))
 
@@ -245,14 +244,14 @@ numeric("S62-30", "P8.5", 2, "The graph shows how the speed of a comet changes o
         ["comet", "speed", "orbit"], wrong_from=["P", "half", "0"], tol={"abs": 1},
         graph=dict(kind="line", xlabel="time in years", ylabel="speed in km/s", xmax=40, ymax=30, xstep=5, ystep=5,
                    lines=[dict(pts=[[k / 4, "{s%d}" % k] for k in range(161)])]),
-        not_with=["S62-13", "S62-14"])
+        not_with=["S62-13", "S62-14", "S62-20", "S62-21", "S62-22"])
 for it in items:
     if it["id"] == "S62-30":
         for vv in it["variants"]:
             vv["half"] = float(vv["half"])
 
 mcq("S62-31", "P8.4", 2, "The Earth's gravitational force pulls on the Moon all the time. Why doesn't the Moon fall down onto the Earth?",
-    [o("Its sideways motion means the pull only changes its direction.", True),
+    [o("Its sideways motion means the pull just bends its path.", True),
      o("It is too far away for the Earth's gravity to reach it.", why="The pull does reach it: without that pull the Moon would fly off in a straight line."),
      o("The Sun's gravitational pull balances the Earth's pull.", why="If the forces on the Moon were balanced, it would move in a straight line. The Earth's pull keeps changing its direction."),
      o("Its speed creates an outward force that balances the pull.", why="There is no outward force. The only force is the Earth's pull, which keeps turning the Moon's path into a circle.")],
@@ -264,10 +263,10 @@ spot("S62-32", "P8.4", 2, "Triton is a moon of Neptune. A student explains Trito
       "The Sun's gravitational pull keeps Neptune in its orbit.", "Both of these orbits are almost circular."], 1,
      [o("Neptune's gravitational pull keeps Triton in its orbit.", True),
       o("Neptune's gravitational field strength keeps Triton in its orbit.", why="Field strength is the force on each kilogram, not the force itself. Name the force: Neptune's gravitational pull."),
-      o("Neptune's magnetic pull keeps Triton in its orbit.", why="Magnetism doesn't hold moons in orbit. Neptune's gravitational pull does."),
-      o("The Sun's gravitational field strength keeps Triton in its orbit.", why="Two slips: a moon is held in orbit by its planet, and field strength is not a force. Neptune's gravitational pull keeps Triton in orbit.")],
+      o("Triton's gravitational pull keeps it in its orbit.", why="An object's own gravity can't keep it in orbit. The pull must come from the body it orbits: Neptune's gravitational pull on Triton."),
+      o("Triton's gravitational field strength keeps it in its orbit.", why="Two slips: the pull must come from the body Triton orbits, Neptune, and field strength is not a force.")],
      "Moons orbit planets: Neptune's gravitational pull on Triton keeps it in its orbit. The Sun's pull keeps Neptune (with Triton) going round the Sun.",
-     ["gravitational force", "moon", "orbit"], not_with=["S62-01", "S62-03", "S62-06", "S62-26"])
+     ["gravitational force", "moon", "orbit"], not_with=["S62-01", "S62-02", "S62-03", "S62-06", "S62-23", "S62-26"])
 
 # =====================================================================
 # S63 Orbital speed (P8.6)
@@ -275,10 +274,10 @@ spot("S62-32", "P8.4", 2, "Triton is a moon of Neptune. A student explains Trito
 
 _R = 26000 * 9.46e15
 _T = 2.30e8 * 3.15e7
-numeric("S63-21", "P8.6", 3, "The Sun orbits the centre of the Milky Way. Its orbital radius is about 26 000 light years and its time period is about 230 million years. "
+numeric("S63-21", "P8.6", 3, "The Sun orbits the centre of the Milky Way. Its orbital radius is about 2.60 × 10⁴ light years and its time period is about 2.30 × 10⁸ years. "
         "1 light year = 9.46 × 10¹⁵ m and 1 year = 3.15 × 10⁷ s. Calculate the Sun's orbital speed. Give your answer to 3 significant figures.", "m/s",
         [{"R": _R, "T": _T, "L": 26000, "Y": 2.30e8, "answer": _r4(2 * PI * _R / _T)}],
-        "Change both to SI units first: r = 26 000 × 9.46 × 10¹⁵ = 2.46 × 10²⁰ m and T = 2.30 × 10⁸ × 3.15 × 10⁷ = 7.25 × 10¹⁵ s. Then v = 2πr ÷ T = 2.13 × 10⁵ m/s (about 213 km/s).",
+        "Change both to SI units first: r = 2.60 × 10⁴ × 9.46 × 10¹⁵ = 2.46 × 10²⁰ m and T = 2.30 × 10⁸ × 3.15 × 10⁷ = 7.25 × 10¹⁵ s. Then v = 2πr ÷ T = 2.13 × 10⁵ m/s (about 213 km/s).",
         ["orbital speed", "orbital radius", "time period"],
         wrong_from=["3.141592653589793*R/T", "R/T", "2*3.141592653589793*R/Y", "2*3.141592653589793*L/T", "2*3.141592653589793*R/T/1000", "2*3.141592653589793*L/Y",
                     "2*3.141592653589793*T/R"])
@@ -288,7 +287,7 @@ _TP = 165 * 3 / 2 * 3.15e7
 numeric("S63-22", "P8.6", 3, "Pluto, a dwarf planet, makes 2 orbits of the Sun in the time that Neptune makes 3. Neptune's time period is 165 years. "
         "Pluto's average orbital radius is 5.91 × 10¹² m. Take 1 year = 3.15 × 10⁷ s. Calculate Pluto's average orbital speed. Give your answer to 3 significant figures.", "m/s",
         [{"R": _RP, "N": 165, "Y": 3.15e7, "answer": _r4(2 * PI * _RP / _TP)}],
-        "Pluto is slower round, so its time period is longer: 165 × 3 ÷ 2 = 247.5 years = 247.5 × 3.15 × 10⁷ = 7.80 × 10⁹ s. Then v = 2πr ÷ T = 2π × 5.91 × 10¹² ÷ (7.80 × 10⁹) = 4760 m/s.",
+        "Pluto takes longer for each orbit: T = 165 × 3 ÷ 2 = 247.5 years = 247.5 × 3.15 × 10⁷ s = 7.796 × 10⁹ s. Then v = 2πr ÷ T = 2π × 5.91 × 10¹² ÷ (7.796 × 10⁹) = 4760 m/s.",
         ["orbital speed", "time period"],
         wrong_from=["2*3.141592653589793*R/(N*2/3*Y)", "2*3.141592653589793*R/(N*Y)", "2*3.141592653589793*R/(N*3*Y)", "2*3.141592653589793*R/(N*2*Y)",
                     "2*3.141592653589793*R/(N*1.5)", "3.141592653589793*R/(N*1.5*Y)"])
@@ -306,13 +305,14 @@ mcq("S63-23", "P8.6", 2, "{who} has an orbital radius of {rkm} km and a time per
     ["orbital speed", "orbital radius", "time period"], variants=v)
 
 v = []
-for body, R, h in [("the Moon", 1740, 20), ("the Moon", 1740, 50), ("the Moon", 1740, 100), ("Mars", 3390, 250), ("Mars", 3390, 300)]:
+for body, R, h in [("the Moon", 1740, 150), ("the Moon", 1740, 50), ("the Moon", 1740, 100), ("Mars", 3390, 250), ("Mars", 3390, 300)]:
     r = (R + h) * 1000
     sp = _sf3((_GM["Moon" if body == "the Moon" else "Mars"] / r) ** 0.5)
+    T = 2 * PI * r / sp
     v.append({"body": body, "Body": body[0].upper() + body[1:], "R": R, "Rs": _n(R), "h": h, "vs": _n(int(sp)), "v": sp,
-              "answer": _r4(2 * PI * r / sp / 60)})
+              "rk": _n(R + h), "rm": _sf(r), "Tsec": _n(int(_sf3(T))), "ans3": _n(_sf3(T / 60)), "answer": _r4(T / 60)})
 numeric("S63-24", "P8.6", 3, "A spacecraft orbits {body} {h} km above its surface, at a speed of {vs} m/s. The radius of {body} is {Rs} km. Calculate the spacecraft's time period in minutes. Give your answer to 3 significant figures.", "minutes", v,
-        "The orbital radius is measured from the centre: r = {Rs} km + {h} km, then × 1000 for metres. T = 2πr ÷ v gives seconds; divide by 60 for minutes.",
+        "The orbital radius is measured from the centre: r = {Rs} km + {h} km = {rk} km = {rm} m. T = 2πr ÷ v = 2π × {rm} ÷ {vs} = {Tsec} s. Divide by 60 for minutes: {ans3} minutes.",
         ["time period", "orbital radius", "orbital speed"],
         wrong_from=["2*3.141592653589793*h*1000/v/60", "2*3.141592653589793*R*1000/v/60", "2*3.141592653589793*(R+h)*1000/v", "2*3.141592653589793*(R+h)/v/60",
                     "2*3.141592653589793*(R-h)*1000/v/60", "3.141592653589793*(R+h)*1000/v/60", "2*3.141592653589793*(R+h)*1000/v/3600",
@@ -322,8 +322,8 @@ _prune("S63-24")
 _TS = {"days": 86400, "hours": 3600}
 v = []
 for who, sp, tg, tu in [("Iapetus, a moon of Saturn,", 3260, "79.3", "days"), ("Umbriel, a moon of Uranus,", 4670, "4.14", "days"),
-                        ("Tethys, a moon of Saturn,", 11300, "1.89", "days"), ("Miranda, a moon of Uranus,", 6660, "1.41", "days"),
-                        ("Mimas, a moon of Saturn,", 14300, "22.6", "hours"), ("Amalthea, a moon of Jupiter,", 26500, "12.0", "hours")]:
+                        ("Europa, a moon of Jupiter,", 13700, "3.55", "days"), ("Miranda, a moon of Uranus,", 6660, "1.41", "days"),
+                        ("Mimas, a moon of Saturn,", 14300, "22.6", "hours"), ("Phobos, a moon of Mars,", 2140, "7.65", "hours")]:
     Tg = float(tg)
     T = Tg * _TS[tu]
     v.append({"who": who, "vs": _n(sp), "v": sp, "Ts": "%s %s" % (tg, tu), "Tg": Tg, "T": T, "Tsec": _n(int(T)), "ans": _sf(sp * T), "answer": _r4(sp * T)})
@@ -349,67 +349,70 @@ cols("S63-26", "P8.6", 3, "A student uses v = 2πr ÷ T to find a satellite's or
      ["orbital speed", "time period", "unit conversion"])
 
 v = []
-for D in (18, 16.8, 15, 13.2, 12):
+for D in (18.0, 16.4, 15.2, 14.0, 12.8):   # every line ends on a small-square mark (0.4 thousand km)
     sp = D * 1e6 / 2400
     r = _sf3(_GM["Earth"] / sp ** 2)
-    v.append({"D": D, "v": round(sp, 3), "vs": _n(int(round(sp))), "r": _sf(r), "R": r, "answer": _r4(2 * PI * r / sp)})
+    T = 2 * PI * r / sp
+    # tolerance: one small square either way on the reading (tmax holds it; mark.js divides by abs_from_tmax = 1)
+    v.append({"D": D, "Ds": ("%g" % D), "v": round(sp, 3), "vs": _n(int(round(sp))), "r": _sf(r) + " m", "R": r, "ans3": _n(_sf3(T)),
+              "tmax": round(T * 0.4 / (D - 0.4), 1), "answer": _r4(T)})
 numeric("S63-27", "P8.6", 3, "A satellite orbits the Earth with an orbital radius of {r}. The graph shows the distance it travels along its orbit. Use the graph to find its orbital speed, then calculate its time period. Give your answer to 3 significant figures.", "s", v,
-        "Orbital speed = distance ÷ time from the graph: {D} thousand km in 40 minutes = {D} × 10⁶ m ÷ 2400 s = {vs} m/s. Then T = 2πr ÷ v = {answer} s.",
+        "Orbital speed = distance ÷ time from the graph: {Ds} thousand km in 40 minutes = {Ds} × 10⁶ m ÷ 2400 s = {vs} m/s. Then T = 2πr ÷ v = 2π × {r} ÷ {vs} = {ans3} s.",
         ["time period", "orbital speed", "orbital radius"],
         wrong_from=["2*3.141592653589793*R/v/60", "2*3.141592653589793*R/(v*60)", "R/v", "3.141592653589793*R/v", "2*3.141592653589793*R/(v/60)", "2*3.141592653589793*R/(v/1000)"],
-        tol={"rel": 0.01},
+        tol={"abs_from_tmax": 1},
         graph=dict(kind="line", xlabel="time in minutes", ylabel="distance travelled in thousand km", xmax=40, ymax=20, xstep=5, ystep=2,
                    lines=[dict(pts=[[0, 0], [40, "{D}"]])]))
 
 spot("S63-28", "P8.6", 2, "Saturn's orbital radius is 1.43 × 10¹² m and its time period is 29.5 years. Take 1 year = 365 days. A student calculates Saturn's orbital speed.",
      ["T = 29.5 × 365 × 3600", "= 3.88 × 10⁷ s", "v = 2 × π × 1.43 × 10¹² ÷ (3.88 × 10⁷)", "= 2.32 × 10⁵ m/s"], 0,
      [o("T = 29.5 × 365 × 86 400", True),
-      o("T = 29.5 × 365 × 24 × 60", why="24 × 60 = 1440 is the number of minutes in a day. One day is 24 × 3600 = 86 400 s."),
-      o("T = 29.5 × 86 400", why="That treats 29.5 years as 29.5 days. Multiply by 365 to get days first."),
-      o("T = 29.5 × 24 × 60", why="Two slips: multiply by 365 to get days, and one day is 24 × 3600 = 86 400 s (24 × 60 gives minutes).")],
+      o("T = 29.5 × 365 × 24 × 60", why="24 × 60 = 1440 is the number of minutes in a day. One day is 24 × 60 × 60 = 86 400 s."),
+      o("T = 29.5 × 365 × 60 × 60", why="60 × 60 = 3600 is the number of seconds in an hour: the same slip as line 1. One day is 24 hours, so 24 × 60 × 60 = 86 400 s."),
+      o("T = 29.5 × 365 × 24", why="That gives the time period in hours. For seconds, multiply the days by 24 × 60 × 60 = 86 400.")],
      "Multiplying by 3600 treats each day as an hour. T = 29.5 × 365 × 86 400 = 9.30 × 10⁸ s, so v = 2 × π × 1.43 × 10¹² ÷ (9.30 × 10⁸) = 9660 m/s (about 9.7 km/s).",
      ["orbital speed", "time period", "unit conversion"], carried=[1, 2, 3])
 
 spot("S63-29", "P8.6", 2, "A spacecraft orbits Mars 400 km above its surface, with a time period of 118 minutes (7080 s). The radius of Mars is 3390 km. A student calculates the spacecraft's orbital speed.",
      ["r = 3390 + 400", "= 3790 km", "= 3.79 × 10⁵ m", "v = 2 × π × 3.79 × 10⁵ ÷ 7080", "= 336 m/s"], 2,
      [o("= 3.79 × 10⁶ m", True),
-      o("= 3.79 × 10⁴ m", why="3790 km × 1000 = 3 790 000 m. Count the places after the first digit: 6, so 3.79 × 10⁶ m."),
-      o("= 3.79 × 10⁷ m", why="3790 km × 1000 = 3 790 000 m, which has 6 places after the first digit: 3.79 × 10⁶ m."),
-      o("= 3.79 × 10⁹ m", why="1 km is 1000 m (10³ m), not 10⁶ m. 3790 km = 3 790 000 m = 3.79 × 10⁶ m.")],
-     "Adding the height to the radius of Mars was right. 3790 km = 3 790 000 m = 3.79 × 10⁶ m, so v = 2 × π × 3.79 × 10⁶ ÷ 7080 = 3360 m/s. Lines 4 and 5 are wrong only because of line 3.",
-     ["orbital speed", "orbital radius", "unit conversion"], carried=[3, 4])
+      o("= 3.79 × 10³ m", why="3.79 × 10³ is 3790, the number of kilometres, written in standard form. It still needs changing to metres: × 1000 gives 3.79 × 10⁶ m."),
+      o("= 3.79 × 10⁷ m", why="One power of ten too many: 3790 × 1000 = 3 790 000, which has 6 digits after the 3, so 3.79 × 10⁶ m."),
+      o("= 3.79 m", why="Metres are smaller than kilometres, so the number of metres is bigger: multiply by 1000, don't divide. 3790 km = 3.79 × 10⁶ m.")],
+     "Lines 1 and 2 are right. 3790 km = 3 790 000 m = 3.79 × 10⁶ m, so v = 2 × π × 3.79 × 10⁶ ÷ 7080 = 3360 m/s. Lines 4 and 5 are wrong only because of line 3.",
+     ["orbital speed", "orbital radius", "unit conversion"], carried=[3, 4], not_with=["S63-07", "S63-08", "S63-18", "S63-24"])
 
 multi("S63-30", "P8.6", 1, "A student wants to use v = 2πr ÷ T to find orbital speeds in m/s. Which of these values must be changed to different units first? Choose all that apply.",
-      [o("An orbital radius of 9380 km", True),
-       o("A time period of 7.65 hours", True),
+      [o("An orbital radius of 3.84 × 10⁵ km", True),
+       o("A time period of 1.77 days", True),
        o("A time period of 92.8 minutes", True),
-       o("An orbital radius of 4.22 × 10⁷ m", why="This is already in metres, so it can go straight into the equation."),
-       o("A time period of 5570 s", why="This is already in seconds, so it can go straight into the equation."),
+       o("An orbital radius of 4.22 × 10⁷ m", why="This is already in metres, so it can go straight into the equation. Standard form doesn't change the unit."),
+       o("A time period of 8.64 × 10⁴ s", why="This is already in seconds, so it can go straight into the equation. Standard form doesn't change the unit."),
        o("An orbital radius of 671 000 000 m", why="This is already in metres. It is a large number, but the unit is right.")],
-      "For v in m/s, r must be in m and T in s: km × 1000, minutes × 60, hours × 3600. Values already in m or s can be used as they are.",
+      "For v in m/s, r must be in m and T in s: km × 1000, minutes × 60, days × 86 400. Values already in m or s can be used as they are, however large the number or however it is written.",
       ["orbital radius", "time period", "unit conversion"], not_with=["S63-11"])
 
 twotier("S63-31", "P8.6", 3, "Two satellites orbit the Earth. Satellite B's orbital radius is 4 times satellite A's, and B's time period is 8 times A's.",
         "How does B's orbital speed compare with A's?",
         [o("Half of A's", True),
-         o("Twice A's", why="B goes 4 times as far round, but takes 8 times as long: 4 ÷ 8 = ½."),
+         o("One-eighth of A's", why="The 8 times longer time period makes B slower, but B also goes 4 times as far round: 4 ÷ 8 = ½."),
          o("4 times A's", why="That would be true if the time periods were the same. B also takes 8 times as long, which makes it slower."),
          o("32 times A's", why="Speed = distance ÷ time, so divide the factors (4 ÷ 8); don't multiply them.")],
         "Why?",
         [o("B travels 4 times as far but takes 8 times as long.", True, sup="Half of A's"),
          o("A larger orbital radius always means a greater orbital speed.", why="Speed depends on the time period too: B's orbit takes 8 times as long.", sup="4 times A's"),
-         o("A longer time period means it covers more distance each second.", why="A longer time for each orbit means fewer metres each second, not more.", sup="Twice A's"),
+         o("Only the time period matters, and B's is 8 times as long.", why="Speed depends on the distance round the orbit too: B goes 4 times as far, so it is only half as fast, not one-eighth.", sup="One-eighth of A's"),
          o("Speed goes up with radius and with time period, so multiply 4 by 8.", why="v = 2πr ÷ T: T is on the bottom, so a longer time period makes v smaller.", sup="32 times A's")],
         "v = 2πr ÷ T. Radius × 4 makes v 4 times bigger; time period × 8 makes it 8 times smaller. Overall 4 ÷ 8 = ½: satellites further out move more slowly.",
-        ["orbital speed", "orbital radius", "time period"])
+        ["orbital speed", "orbital radius", "time period"], not_with=["S63-13"])
 
 v = []
 for n in (16, 15, 12, 10, 8, 6):
     T = 86400 / n
     r = _sf3((_GM["Earth"] * T * T / (4 * PI * PI)) ** (1 / 3))
-    v.append({"n": n, "rs": _sf(r) + " m", "R": r, "T": T, "Ts": _n(int(T)), "answer": _r4(2 * PI * r / T)})
+    v.append({"n": n, "rs": _sf(r) + " m", "R": r, "T": T, "Ts": _n(int(T)), "ans3": _n(_sf3(2 * PI * r / T)), "answer": _r4(2 * PI * r / T)})
 numeric("S63-32", "P8.6", 3, "A satellite completes exactly {n} orbits of the Earth every day (24 hours). Its orbital radius is {rs}. Calculate its orbital speed. Give your answer to 3 significant figures.", "m/s", v,
-        "First find the time period: 86 400 s ÷ {n} = {Ts} s for each orbit. Then v = 2πr ÷ T = {answer} m/s.",
+        "First find the time period: 86 400 s ÷ {n} = {Ts} s for each orbit. Then v = 2πr ÷ T = {ans3} m/s.",
         ["orbital speed", "time period", "orbital radius"],
         wrong_from=["2*3.141592653589793*R/(24/n)", "2*3.141592653589793*R/(1440/n)", "2*3.141592653589793*R/86400", "2*3.141592653589793*R/n",
                     "3.141592653589793*R*n/86400", "R*n/86400", "2*3.141592653589793*R*86400/n"])

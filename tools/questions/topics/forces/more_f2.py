@@ -46,15 +46,15 @@ mcq("S11-25", "P1.19", 2, "A car travels at a steady speed. The driver sees a ha
     [o("Horizontal during the reaction time, then sloping down to zero", True),
      o("Sloping down during the reaction time, then more steeply down to zero",
        why="The brakes aren't on yet during the reaction time, so the car doesn't slow down: the line stays horizontal until the brakes come on."),
-     o("Sloping down to zero during both the reaction time and the braking time",
-       why="The car only slows once the brakes come on. Before that, during the reaction time, it keeps its speed: the line is horizontal."),
-     o("Horizontal during the braking time, then sloping down to zero",
-       why="Braking is what slows the car, so the sloping part is the braking time. The horizontal part comes first: the reaction time.")],
+     o("Horizontal during the reaction time, then dropping straight down to zero",
+       why="A line dropping straight down would mean the car stops in no time at all. Braking takes time, so the line slopes down to zero over the braking time."),
+     o("Sloping up during the reaction time, then sloping steeply down to zero",
+       why="The car gets closer to the hazard during the reaction time, but its speed doesn't rise. A velocity-time graph shows the speed: the line stays horizontal until the brakes come on.")],
     "During the reaction time the car travels the thinking distance at a steady speed (horizontal line). Then the brakes slow it to rest over the braking distance (line sloping down to zero).",
     ["thinking distance", "braking distance", "reaction time"], not_with=["S11-09", "S11-10"])
 
 v = []
-for vv, tr, tb in [(20, 1.0, 4), (15, 1.0, 4), (10, 1.5, 4), (20, 0.5, 3), (16, 1.0, 5), (12, 1.5, 5)]:
+for vv, tr, tb in [(20, 1.0, 4), (15, 1.0, 4), (10, 0.8, 4), (20, 0.5, 3), (16, 1.0, 5), (12, 0.5, 5)]:
     th, bd = vv * tr, vv * tb / 2
     d = {"tr": tr, "th": _r(th), "tot": _r(th + bd), "v": vv, "tb": tb, "answer": _r(bd)}
     for k in range(9):
@@ -73,22 +73,22 @@ numeric("S11-26", "P1.19", 3,
 
 BD = ["Longer", "Shorter", "No change"]
 cols("S11-27", "P1.20", 2, "How does each change affect a car's braking distance? Choose one answer in each column.",
-     [("The car tows a loaded trailer", [o(BD[0], True),
-                                         o(BD[1], why="The trailer adds mass. With the same braking force, more mass slows down less quickly, so the car needs a longer distance to stop."),
-                                         o(BD[2], why="The trailer adds mass, and more mass takes a longer distance to stop with the same braking force.")]),
+     [("The car carries four extra passengers", [o(BD[0], True),
+                                                 o(BD[1], why="The passengers add mass. With the same braking force, more mass slows down less quickly, so the car needs a longer distance to stop."),
+                                                 o(BD[2], why="The passengers add mass, and more mass takes a longer distance to stop with the same braking force.")]),
       ("The road is dry instead of wet", [o(BD[1], True),
                                           o(BD[0], why="A dry road gives the tyres more grip (friction) than a wet one, so the car can stop in a shorter distance."),
                                           o(BD[2], why="The road surface changes the grip (friction) between the tyres and the road. A dry road grips better, so braking takes less distance.")]),
-      ("The driver is on a hands-free phone call", [o(BD[2], True),
-                                                    o(BD[0], why="The call distracts the driver, so the thinking distance is longer. Once the brakes are on, the car slows just the same."),
-                                                    o(BD[1], why="Distraction never helps, and it doesn't affect the brakes or the road at all: the braking distance is unchanged.")])],
+      ("The tyres are worn", [o(BD[0], True),
+                              o(BD[1], why="Worn tyres grip the road less, so the braking force they can give is smaller and the car needs a longer distance to stop."),
+                              o(BD[2], why="The tyres are part of braking: worn tyres grip the road less, so the car takes a longer distance to stop.")])],
      "Braking distance depends on the car and the road: speed, mass, brakes, tyres and road surface. Things about the driver change only the thinking distance.",
-     ["braking distance", "thinking distance"])
+     ["braking distance", "thinking distance"], not_with=["S11-11", "S11-12", "S11-13", "S11-14", "S11-23", "S11-28"])
 
 cols("S11-28", "P1.20", 2, "How does each change affect a car's thinking distance? Choose one answer in each column.",
-     [("The car is going more slowly", [o(BD[1], True),
-                                        o(BD[0], why="Thinking distance = speed × reaction time. A lower speed covers less ground in the same reaction time."),
-                                        o(BD[2], why="The reaction time is the same, but at a lower speed the car covers less ground in that time: thinking distance = speed × reaction time.")]),
+     [("The driver is on a hands-free phone call", [o(BD[0], True),
+                                                    o(BD[1], why="The call distracts the driver, so she takes longer to react. A longer reaction time means a longer thinking distance."),
+                                                    o(BD[2], why="Hands-free still distracts the driver, so her reaction time is longer, and so is the thinking distance.")]),
       ("The brakes are worn", [o(BD[2], True),
                                o(BD[0], why="Worn brakes make the braking distance longer. The thinking distance is covered before the brakes come on, so it doesn't change."),
                                o(BD[1], why="The brakes play no part until the driver presses the pedal, so the thinking distance doesn't change.")]),
@@ -96,27 +96,27 @@ cols("S11-28", "P1.20", 2, "How does each change affect a car's thinking distanc
                                                                  o(BD[1], why="Drowsiness slows her reactions. A longer reaction time means a longer thinking distance."),
                                                                  o(BD[2], why="Drowsiness slows her reactions, so the car travels further before she brakes.")])],
      "Thinking distance = speed × reaction time. It changes with the speed and with anything that changes the driver's reaction time (tiredness, alcohol, drugs, distractions). The car and the road don't affect it.",
-     ["thinking distance", "reaction time"])
+     ["thinking distance", "reaction time"], not_with=["S11-11", "S11-12", "S11-13", "S11-14", "S11-27"])
 
-twotier("S11-29", "P1.20", 2, "Two drivers drive the same car at the same speed on the same road. Driver A has a longer reaction time than driver B.",
-        "How does driver A's braking distance compare with driver B's?",
+twotier("S11-29", "P1.20", 2, "Ama and Ben take turns to drive one car along a dry road at 20 m/s. Ama has a longer reaction time than Ben.",
+        "How does Ama's braking distance compare with Ben's?",
         [o("The same", True),
-         o("Longer", why="A's longer reaction time adds thinking distance. Once the brakes come on, the car starts from the same speed, so braking takes the same distance."),
-         o("Shorter", why="The car doesn't have a fixed distance to stop in. A travels further before braking, then brakes over the same distance as B.")],
+         o("Longer", why="Ama's longer reaction time adds thinking distance. Once the brakes come on, the car is going at 20 m/s for both drivers, so braking takes the same distance."),
+         o("Shorter", why="The car doesn't have a fixed distance to stop in. Ama travels further before braking, then brakes over the same distance as Ben.")],
         "Why?",
-        [o("Each driver starts braking at the same speed, in the same car on the same road.", True, sup="The same"),
-         o("Driver A brakes later, so the car is going faster when the brakes come on.",
-           why="During the reaction time the car keeps a steady speed, so it is going at the same speed when the brakes come on.", sup="Longer"),
-         o("Driver A has a longer thinking distance, so the braking distance is longer too.",
+        [o("The car is going at 20 m/s when the brakes come on, whoever is driving.", True, sup="The same"),
+         o("Ama brakes later, so the car is going faster than 20 m/s by then.",
+           why="During the reaction time the car keeps a steady speed, so it is going at 20 m/s when the brakes come on.", sup="Longer"),
+         o("Ama has a longer thinking distance, so her braking distance is longer too.",
            why="The two distances don't depend on each other. A longer reaction time adds thinking distance only.", sup="Longer"),
-         o("Driver A travels further before braking, so there is less distance left to brake in.",
-           why="The stopping distance isn't fixed: A's is longer overall. The braking part is the same for both.", sup="Shorter")],
+         o("Ama travels further before braking, so there is less distance left to brake in.",
+           why="The stopping distance isn't fixed: Ama's is longer overall. The braking part is the same for both.", sup="Shorter")],
         "A longer reaction time makes only the thinking distance longer. The braking distance depends on the speed, the mass, the brakes, the tyres and the road, so it is the same for both drivers.",
-        ["thinking distance", "braking distance", "reaction time"])
+        ["thinking distance", "braking distance", "reaction time"], not_with=["S11-16", "S11-23", "S11-63"])
 
 v = []
-for name, tr, kd, kw in [("A", 0.6, 0.04, 0.08), ("B", 0.8, 0.06, 0.12)]:
-    for s in ((20, 25, 30) if name == "A" else (20, 30)):
+for tr, kd, kw, speeds in [(0.8, 0.06, 0.12, (10, 20, 30)), (0.7, 0.07, 0.12, (20,)), (0.6, 0.06, 0.12, (10, 30))]:
+    for s in speeds:
         d = {"s": s, "th": _r(tr * s), "dd": _r(tr * s + kd * s * s), "w": _r(tr * s + kw * s * s), "answer": _r((kw - kd) * s * s)}
         for k in range(7):
             sp = 5 * k
@@ -146,7 +146,7 @@ for v1, d1, v2 in [(12, 9, 20), (15, 12, 25), (20, 14, 30), (10, 6, 25), (16, 12
     v.append({"v1": v1, "d1": d1, "v2": v2, "answer": _r(d1 * v2 / v1)})
 numeric("S11-32", "P1.20", 2, "At {v1} m/s, a driver's thinking distance is {d1} m. Her reaction time stays the same. What is her thinking distance at {v2} m/s?", "m", v,
         "Thinking distance = speed × reaction time, so with the same reaction time it is proportional to speed. Find the reaction time ({d1} ÷ {v1}), then multiply by the new speed.",
-        ["thinking distance", "reaction time", "speed"], wrong_from=["d1*v1/v2", "d1+v2-v1", "d1*(v2/v1)**2", "d1*v2", "d1"])
+        ["thinking distance", "reaction time", "speed"], wrong_from=["d1*v1/v2", "d1+v2-v1", "d1*(v2/v1)**2", "d1*v2", "d1"], not_with=["S11-17"])
 
 
 # =====================================================================
@@ -184,7 +184,7 @@ spot("S67-23", "P1.28", 3,
      ["change in momentum", "mass", "rearranging"], carried=[4])
 
 v = []
-for th, m, u, F, t in [("car with its driver", 1500, 24, 4500, 3), ("lorry with its load", 8000, 20, 12000, 4), ("cyclist and bike", 80, 9, 120, 4),
+for th, m, u, F, t in [("car with its driver", 1500, 24, 4500, 3), ("lorry with its load", 8000, 20, 12000, 4), ("cyclist with her bike", 80, 9, 120, 4),
                        ("van", 2000, 18, 5000, 2), ("train", 50000, 30, 40000, 15), ("motorbike", 250, 25, 2000, 2.5)]:
     v.append({"th": th, "m": m, "ms": _nf(m), "u": u, "F": F, "Fs": _nf(F), "t": t, "answer": _r(u - F * t / m)})
 numeric("S67-24", "P1.28", 3,
@@ -194,31 +194,33 @@ numeric("S67-24", "P1.28", 3,
         ["change in momentum", "force", "velocity"], wrong_from=["F*t/m", "u+F*t/m", "u-F/(m*t)", "u-F*t"])
 
 v = []
-for th, m, t1, v1 in [("trolley", 2, 4, 6), ("toy car", 0.5, 2, 8), ("trolley", 1.5, 5, 10), ("go-kart", 4, 8, 12), ("trolley", 2.5, 5, 8), ("toy car", 0.8, 4, 10)]:
-    v.append({"th": th, "m": m, "t1": t1, "v1": v1, "answer": _r(m * v1 / t1)})
-numeric("S67-26", "P1.28", 3,
-        "The graph shows how the velocity of a {th} of mass {m} kg changes with time. What is the size of the resultant force on it during the first {t1} s?",
-        "N", v,
-        "Change in momentum = m × change in velocity = {m} × {v1}. Force = change in momentum ÷ time = ({m} × {v1}) ÷ {t1}. After {t1} s the velocity is constant, so the resultant force is zero.",
-        ["force", "change in momentum", "velocity-time graph"], wrong_from=["v1/t1", "m*v1", "m*v1*t1", "m*t1/v1"],
+for th, m, t1, v0, v1 in [("trolley", 2, 4, 2, 6), ("toy car", 0.5, 2, 2, 8), ("trolley", 1.5, 5, 4, 10), ("toy truck", 4, 8, 2, 12),
+                          ("trolley", 2.5, 5, 2, 8), ("toy car", 0.8, 4, 4, 10)]:
+    v.append({"th": th, "m": m, "t1": t1, "v0": v0, "v1": v1, "dv": v1 - v0, "answer": _r(m * (v1 - v0))})
+numeric("S67-26", "P1.28", 2,
+        "The graph shows how the velocity of a {th} of mass {m} kg changes with time. What is the change in its momentum during the first {t1} s?",
+        "kg m/s", v,
+        "Read the velocity at the start ({v0} m/s) and at {t1} s ({v1} m/s). Change in momentum = m × change in velocity = {m} × ({v1} − {v0}) = {m} × {dv}.",
+        ["change in momentum", "momentum", "velocity-time graph"], wrong_from=["m*v1", "m*v0", "m*(v1+v0)", "v1-v0", "m*(v1-v0)/t1"],
+        not_with=["S8-07"],
         graph=dict(kind="line", xlabel="time in s", ylabel="velocity in m/s", xmax=10, ymax=14, xstep=1, ystep=2,
-                   lines=[dict(pts=[[0, 0], ["{t1}", "{v1}"], [10, "{v1}"]])]))
+                   lines=[dict(pts=[[0, "{v0}"], ["{t1}", "{v1}"], [10, "{v1}"]])]))
 
 twotier("S67-27", "P1.28", 2,
-        "A tennis ball of mass 0.06 kg and a football of mass 0.45 kg are each kicked from rest to 20 m/s. Each kick lasts 0.01 s.",
+        "A tennis ball of mass 0.06 kg and a basketball of mass 0.60 kg are each thrown from rest to 10 m/s. Each throw lasts 0.2 s.",
         "How do the average forces on the two balls compare?",
-        [o("Larger on the football", True),
-         o("The same on both", why="Both reach the same speed in the same time, but the football has more mass, so its change in momentum is larger. Force = change in momentum ÷ time."),
-         o("Larger on the tennis ball", why="The lighter ball has the smaller change in momentum (0.06 × 20 = 1.2 kg m/s against 9 kg m/s), so it needs the smaller force.")],
+        [o("Larger on the basketball", True),
+         o("The same on both", why="Both reach the same speed in the same time, but the basketball has more mass, so its change in momentum is larger. Force = change in momentum ÷ time."),
+         o("Larger on the tennis ball", why="The lighter ball has the smaller change in momentum (0.06 × 10 = 0.6 kg m/s against 6 kg m/s), so it needs the smaller force.")],
         "Why?",
-        [o("The football gains more momentum in the same time.", True, sup="Larger on the football"),
+        [o("The basketball gains more momentum in the same time.", True, sup="Larger on the basketball"),
          o("Both change velocity by the same amount in the same time.",
            why="Same change in velocity, but force depends on the change in momentum, which includes the mass.", sup="The same on both"),
          o("Momentum is conserved, so each ball gets the same push.",
-           why="Conservation of momentum is about collisions. Here each force = change in momentum ÷ time, and the football's change is bigger.", sup="The same on both"),
+           why="Conservation of momentum is about collisions. Here each force = change in momentum ÷ time, and the basketball's change is bigger.", sup="The same on both"),
          o("The tennis ball is lighter, so its momentum changes faster.",
-           why="The tennis ball's momentum changes by less (1.2 kg m/s, not 9 kg m/s) in the same time, so its momentum changes more slowly.", sup="Larger on the tennis ball")],
-        "Force = change in momentum ÷ time. Football: 0.45 × 20 ÷ 0.01 = 900 N. Tennis ball: 0.06 × 20 ÷ 0.01 = 120 N.",
+           why="The tennis ball's momentum changes by less (0.6 kg m/s, not 6 kg m/s) in the same time, so its momentum changes more slowly.", sup="Larger on the tennis ball")],
+        "Force = change in momentum ÷ time. Basketball: 0.60 × 10 ÷ 0.2 = 30 N. Tennis ball: 0.06 × 10 ÷ 0.2 = 3 N.",
         ["force", "change in momentum", "mass"])
 
 mcq("S67-28", "P1.26", 2,
@@ -231,7 +233,7 @@ mcq("S67-28", "P1.26", 2,
      o("It absorbs some of the force, so her total change in momentum is smaller.",
        why="Two slips: a force can't be absorbed, and her change in momentum is the same (same speed to rest). The stop takes longer, so the rate is lower.")],
     "Her change in momentum is fixed. Stretching makes the stop take longer, so the rate of change of momentum, and the force on her, are smaller: F = change in momentum ÷ time.",
-    ["rate of change of momentum", "change in momentum", "force"])
+    ["rate of change of momentum", "change in momentum", "force"], not_with=["S67-12", "S67-16", "S67-19", "S67-29", "S67-30"])
 
 v = []
 for desc, it, t1, t2 in [
@@ -241,10 +243,12 @@ for desc, it, t1, t2 in [
         ("A dropped parcel packed in bubble wrap takes {t2} ms to stop. Without the bubble wrap it would take {t1} ms.", "the parcel", 4, 24),
         ("A long jumper lands in a sand pit and takes {t2} ms to stop. On hard ground she would take {t1} ms.", "the long jumper", 30, 240),
         ("A dropped egg lands on a cushion and takes {t2} ms to stop. On a hard floor it would take {t1} ms.", "the egg", 1.5, 9)]:
-    v.append({"desc": desc.replace("{t1}", _nf(t1)).replace("{t2}", _nf(t2)), "it": it, "t1": t1, "t2": t2, "answer": _r(t2 / t1)})
-numeric("S67-29", "P1.26", 2, "{desc} It hits at the same speed either way. How many times smaller is the average force on {it} when it takes longer to stop?", "", v,
+    q = ("She lands at the same speed either way. How many times smaller is the average force on her when she takes longer to stop?" if "she" in desc
+         else "It lands at the same speed either way. How many times smaller is the average force on it when it takes longer to stop?")
+    v.append({"desc": desc.replace("{t1}", _nf(t1)).replace("{t2}", _nf(t2)), "q": q, "t1": t1, "t2": t2, "answer": _r(t2 / t1)})
+numeric("S67-29", "P1.26", 2, "{desc} {q}", "", v,
         "The change in momentum is the same both ways (same speed to rest). Force = change in momentum ÷ time, so a time that is n times longer gives a force n times smaller: longer time ÷ shorter time.",
-        ["rate of change of momentum", "force"], wrong_from=["t1/t2", "t2-t1"])
+        ["rate of change of momentum", "force"], wrong_from=["t1/t2", "t2-t1"], not_with=["S67-12", "S67-15", "S67-19", "S67-28", "S67-30"])
 
 twotier("S67-30", "P1.26", 2,
         "A cricketer catches a fast ball. She can hold her hands still, or move them backwards as the ball arrives.",
@@ -261,12 +265,12 @@ twotier("S67-30", "P1.26", 2,
          o("The ball's change in momentum is the same, so the force is the same.",
            why="Force also depends on the time: F = change in momentum ÷ time. A longer time means a smaller force.", sup="Both give the same force")],
         "Moving her hands back makes the catch last longer. The ball's change in momentum is fixed, so a longer time means a lower rate of change of momentum and a smaller force on her hands.",
-        ["rate of change of momentum", "change in momentum", "force"])
+        ["rate of change of momentum", "change in momentum", "force"], not_with=["S67-12", "S67-19", "S67-28", "S67-29"])
 
 mcq("S67-31", "P1.28", 3,
     "A stunt performer jumps from four different heights and lands on four different surfaces. Which landing gives the smallest average force on her as she stops?",
     [o("Landing at 5 m/s and stopping in 0.50 s", True),
-     o("Landing at 2 m/s and stopping in 0.10 s", why="This is the slowest landing, but the stop is quick: 2 ÷ 0.10 = 20, twice the 5 ÷ 0.50 = 10 of the key. Compare change in velocity ÷ time."),
+     o("Landing at 2 m/s and stopping in 0.10 s", why="This is the slowest landing, but the stop is quick: 2 ÷ 0.10 = 20, twice as much as 5 ÷ 0.50 = 10. Compare change in velocity ÷ time."),
      o("Landing at 9 m/s and stopping in 0.60 s", why="This stop takes longest, but the speed is high: 9 ÷ 0.60 = 15, more than 5 ÷ 0.50 = 10. Compare change in velocity ÷ time."),
      o("Landing at 3 m/s and stopping in 0.12 s", why="3 ÷ 0.12 = 25, the largest of all. Her mass is the same each time, so compare change in velocity ÷ time: 5 ÷ 0.50 = 10 is smallest.")],
     "Her mass is the same every time, so the force is proportional to change in velocity ÷ time: 20, 10, 15 and 25. The smallest is 5 m/s stopped in 0.50 s. Neither the slowest landing nor the longest stop alone decides it.",
@@ -281,13 +285,17 @@ typed("S68-22", "P1.29", 2,
       "An alpha particle moves towards a gold nucleus and is repelled. The nucleus pushes the alpha particle to the left. In which direction does the alpha particle push the nucleus?",
       "A direction",
       ["right", "to the right", "rightwards", "towards the right", "the right", "right hand side", "to the right hand side", "rightward",
-       "away from the alpha particle", "to the right away from the alpha particle", "right, away from the alpha particle"],
+       "away from the alpha particle", "to the right away from the alpha particle", "right, away from the alpha particle",
+       "right not left", "right, not left", "to the right, not the left", "to the right not left", "away from alpha", "away from the alpha",
+       "right with the same size force", "to the right, the same size", "to the right with the same size force"],
       ["left", "to the left", "leftwards", "towards the left", "the same direction", "same direction", "same way", "opposite", "the opposite direction",
        "opposite direction", "opposite way", "east", "west", "forwards", "backwards", "south", "north", "down", "up", "below", "towards the alpha particle",
-       "towards the nucleus", "away", "none", "it doesnt", "no direction"],
+       "towards the nucleus", "away", "none", "it doesnt", "no direction", "right angles", "at right angles", "right angle", "at a right angle"],
       ["right", "Right", "to the right", "rigth", "To the right.", "rightwards", "towards the right", "to the right, away from the alpha particle",
-       "right, the opposite way to the nucleus's push", "away from the alpha particle", "to the rihgt"],
-      ["left", "to the left", "same direction", "opposite", "east", "south", "towards the alpha particle", "away", "it doesn't push the nucleus", "not right"],
+       "right, the opposite way to the nucleus's push", "away from the alpha particle", "to the rihgt", "right with the same size force",
+       "to the right, the same size", "right not left", "away from alpha", "away from the alpha", "right, away from alpha"],
+      ["left", "to the left", "same direction", "opposite", "east", "south", "towards the alpha particle", "away", "it doesn't push the nucleus", "not right",
+       "at right angles", "right angle", "upwards at a right angle", "towards alpha"],
       "Third-law forces are equal in size and opposite in direction. The nucleus pushes the alpha particle to the left, so the alpha particle pushes the nucleus to the right.",
       ["Newton's third law", "direction"],
       rw={"left": "That is the direction of the nucleus's push on the alpha particle. The partner force is opposite: to the right.",
@@ -315,69 +323,76 @@ typed("S68-22", "P1.29", 2,
           "away": "Say which way: to the right.",
           "none": "By Newton's third law the alpha particle must push back on the nucleus: to the right.",
           "it doesnt": "By Newton's third law the alpha particle must push back on the nucleus: to the right.",
-          "no direction": "Every force has a direction. The partner force is to the right."},
-      accept_if=[["right"]], reject_words=["left", "not", "same", "doesnt"])
+          "no direction": "Every force has a direction. The partner force is to the right.",
+          "right angles": "The partner force acts along the same line, the opposite way: to the right.",
+          "at right angles": "The partner force acts along the same line, the opposite way: to the right.",
+          "right angle": "The partner force acts along the same line, the opposite way: to the right.",
+          "at a right angle": "The partner force acts along the same line, the opposite way: to the right."},
+      accept_if=[["right"], ["away", "alpha"]],
+      reject_words=["left", "not", "doesnt", "towards", "angle", "angles", "up", "upwards", "down", "downwards",
+                    "light", "night", "fight", "sight", "tight", "might", "bright"],
+      not_with=["S68-02", "S68-12", "S68-62"])
 
+_S68_SZ = "Third-law partners are always equal in size, whatever the sizes, masses or motion of the two bodies."
 cols("S68-23", "P1.29", 2, "{desc} By Newton's third law, this force has a partner force. Choose one answer in each column.",
      [("The body the partner force acts on", [o("{A}", True),
                                               o("{B}", why="{B} is the body the first force acts on. The partner acts on the other body in the pair: {Al}."),
-                                              o("{C}", why="{C} isn't part of this interaction. A third-law pair is two bodies acting on each other: {Al} and {Bl}.")]),
+                                              o("Both {Al} and {Bl}", why="Each force in a third-law pair acts on one body only. The first force acts on {Bl}, so its partner acts on {Al}.")]),
       ("The direction of the partner force", [o("{d1}", True),
-                                              o("{d2}", why="{w2}"),
-                                              o("{d3}", why="{w3}")])],
+                                              o("{d2}", why="{w2}")]),
+      ("The size of the partner force", [o("Equal to the first force", True),
+                                         o("Smaller than the first force", why=_S68_SZ),
+                                         o("Larger than the first force", why=_S68_SZ)])],
      "The partner of 'A acts on B' is 'B acts on A': equal in size, opposite in direction, and the same type of force.",
      ["Newton's third law", "direction"],
      variants=[
-         {"desc": "The Earth pulls the Moon towards the Earth with a gravitational force.", "A": "The Earth", "B": "The Moon", "C": "The Sun",
-          "Al": "the Earth", "Bl": "the Moon", "d1": "Towards the Moon", "d2": "Towards the Earth", "d3": "Towards the Sun",
-          "w2": "That is the direction of the first force. The partner is opposite: the Moon pulls the Earth towards the Moon.",
-          "w3": "The Sun isn't part of this pair. The partner force is the Moon's pull on the Earth, so it points towards the Moon."},
-         {"desc": "A charged balloon attracts a small piece of paper with an electrostatic force.", "A": "The balloon", "B": "The paper", "C": "The student's jumper",
-          "Al": "the balloon", "Bl": "the paper", "d1": "Towards the paper", "d2": "Towards the balloon", "d3": "Downwards",
-          "w2": "That is the direction of the first force. The partner is opposite: the paper pulls the balloon towards the paper.",
-          "w3": "The partner acts along the line between the balloon and the paper, the opposite way to the first force: towards the paper."},
-         {"desc": "A car skids. The road pushes the car's tyres backwards with a friction force.", "A": "The road", "B": "The car's tyres", "C": "The air",
-          "Al": "the road", "Bl": "the tyres", "d1": "Forwards", "d2": "Backwards", "d3": "Downwards",
-          "w2": "That is the direction of the first force. The partner is opposite: the tyres push the road forwards.",
-          "w3": "A friction force acts along the surface. Its partner acts along the same line, the opposite way: forwards."},
-         {"desc": "A tow rope pulls a broken-down car forwards.", "A": "The rope", "B": "The car", "C": "The road",
-          "Al": "the rope", "Bl": "the car", "d1": "Backwards", "d2": "Forwards", "d3": "Downwards",
-          "w2": "That is the direction of the first force. The partner is opposite: the car pulls the rope backwards.",
-          "w3": "The partner acts along the same line as the rope's pull, the opposite way: backwards."}])
+         {"desc": "The Earth pulls the Moon towards the Earth with a gravitational force.", "A": "The Earth", "B": "The Moon",
+          "Al": "the Earth", "Bl": "the Moon", "d1": "Towards the Moon", "d2": "Towards the Earth",
+          "w2": "That is the direction of the first force. The partner is opposite: the Moon pulls the Earth towards the Moon."},
+         {"desc": "A charged balloon attracts a small piece of paper with an electrostatic force.", "A": "The balloon", "B": "The paper",
+          "Al": "the balloon", "Bl": "the paper", "d1": "Towards the paper", "d2": "Towards the balloon",
+          "w2": "That is the direction of the first force. The partner is opposite: the paper pulls the balloon towards the paper."},
+         {"desc": "A car skids. The road pushes the car's tyres backwards with a friction force.", "A": "The road", "B": "The car's tyres",
+          "Al": "the road", "Bl": "the tyres", "d1": "Forwards", "d2": "Backwards",
+          "w2": "That is the direction of the first force. The partner is opposite: the tyres push the road forwards."},
+         {"desc": "A tow rope pulls a broken-down car forwards.", "A": "The rope", "B": "The car",
+          "Al": "the rope", "Bl": "the car", "d1": "Backwards", "d2": "Forwards",
+          "w2": "That is the direction of the first force. The partner is opposite: the car pulls the rope backwards."}])
 
 mcq("S68-24", "P1.29", 3,
     "A person tries to walk on very smooth ice, but her feet slide and she can't move forwards. Which explains this?",
-    [o("On smooth ice her feet can only push backwards with a tiny force, so the ice can only push her forwards with a tiny force.", True),
-     o("Her feet push the ice backwards with a large force, but the ice pushes her forwards with only a tiny force.",
+    [o("Her feet push the ice backwards with only a tiny force, and the ice pushes her forwards with an equal force.", True),
+     o("Her feet push the ice backwards with a large force, but the ice pushes her forwards with a smaller force.",
        why="Third-law forces are always equal in size. If the ice can only push her forwards a little, her feet can only push it back a little."),
-     o("On smooth ice her feet can only push backwards with a tiny force, and the ice pushes her backwards with an equal force.",
-       why="The partner of her push on the ice points the opposite way to it: forwards on her, not backwards."),
-     o("Her feet push the ice backwards with a large force, and the ice pushes her forwards with an equal force that cancels it.",
-       why="The two forces act on different bodies (her and the ice), so they can't cancel. The problem is that on ice there is too little friction for a large push.")],
+     o("Her feet push the ice backwards with only a tiny force, but the ice pushes her forwards with a smaller force.",
+       why="Her push is tiny, but third-law forces are always equal in size: the ice pushes her forwards with the same tiny force."),
+     o("Her feet push the ice backwards with a large force, and the ice pushes her forwards with an equal force.",
+       why="Smooth ice gives too little friction for her feet to push it with a large force. A large forward push from the ice would move her forwards.")],
     "To walk, your feet push the ground backwards and the ground pushes you forwards with an equal force. On smooth ice there is very little friction, so both forces are tiny.",
     ["Newton's third law", "friction"], not_with=["S68-11"])
 
 spot("S68-25", "P1.29", 2, "A hammer hits a nail, pushing it down into a block of wood with a force of 900 N. A student describes the forces.",
-     ["The hammer pushes the nail downwards with a force of 900 N.", "By Newton's third law, the nail pushes back on the hammer.",
-      "The nail pushes the hammer downwards with a force of 900 N.", "This force from the nail slows the hammer down."], 2,
-     [o("The nail pushes the hammer upwards with a force of 900 N.", True),
-      o("The nail pushes the hammer upwards with a force of less than 900 N.",
-        why="Third-law forces are equal in size. The nail moving doesn't make its push smaller: 900 N, upwards."),
-      o("The wood pushes the nail upwards with a force of 900 N.",
-        why="That is a force from a different body. Line 2 is about the partner of the hammer's push: the nail pushing the hammer upwards."),
-      o("The wood pushes the nail upwards with a force of less than 900 N.",
-        why="That describes a force on the nail, not the partner force. The partner acts on the hammer: the nail pushes it upwards with 900 N.")],
-     "The hammer pushes the nail down with 900 N, so the nail pushes the hammer up with 900 N. That upward force is what slows the hammer down.",
-     ["Newton's third law", "direction"])
+     ["The hammer pushes the nail downwards with a force of 900 N.",
+      "By Newton's third law, the nail pushes back on the hammer with less force, as the nail is lighter.",
+      "The nail pushes the hammer upwards with a force of less than 900 N.", "This force from the nail slows the hammer down."], 1,
+     [o("By Newton's third law, the nail pushes back on the hammer with an equal force.", True),
+      o("By Newton's third law, the nail pushes back on the hammer with a larger force.",
+        why="The nail does slow the hammer, but that doesn't make its push bigger. Third-law forces are equal in size: 900 N."),
+      o("By Newton's third law, the wood pushes back on the nail with an equal force.",
+        why="The wood's push on the nail is a different force, on a different body. The partner of the hammer's push on the nail is the nail's push on the hammer."),
+      o("By Newton's third law, the wood pushes back on the nail with a larger force.",
+        why="That is a force from a different body. The partner of the hammer's push on the nail is the nail's push on the hammer, equal in size: 900 N.")],
+     "Third-law forces are equal in size, whatever the masses. The hammer pushes the nail down with 900 N, so the nail pushes the hammer up with 900 N. That upward force is what slows the hammer down.",
+     ["Newton's third law", "direction"], carried=[2], not_with=["S68-62"])
 
 mcq("S68-26", "P1.29", 1, "Which of these is an example of Newton's third law?",
-    [o("A rifle moves backwards when it fires a bullet forwards.", True),
-     o("A skydiver falls at a steady speed when air resistance equals her weight.",
+    [o("When a rifle fires a bullet forwards, the bullet pushes the rifle backwards.", True),
+     o("A skydiver falls at a steady speed: air resistance pushes her up and her weight pulls her down.",
        why="Those two forces are equal and opposite, but they both act on the skydiver: they are balanced forces, not a third-law pair."),
      o("A heavy trolley needs a larger force than a light one for the same acceleration.",
        why="That is about force, mass and acceleration on one body (F = m × a). The third law is about two bodies acting on each other."),
-     o("A ball rolling across grass slows down because of friction from the grass.",
-       why="That is one force acting on the ball. The third law pairs it with the ball's force on the grass, which this statement doesn't mention.")],
+     o("A book stays still on a table: its weight pulls it down and the table pushes it up.",
+       why="Both forces act on the book, so they are balanced forces, not a third-law pair. The partner of the table's push on the book is the book's push on the table.")],
     "The rifle pushes the bullet forwards, and the bullet pushes the rifle backwards with an equal force: a third-law pair acting on two different bodies.",
     ["Newton's third law"])
 
@@ -399,16 +414,23 @@ twotier("S68-27", "P1.29", 2,
         ["Newton's third law", "resultant force"])
 
 typed("S68-28", "P1.29", 2,
-      "A boy on roller skates stands next to a wall. He pushes on the wall with his hands and rolls away from it. Which body exerts the force on him that makes him move away?",
+      "A boy on roller skates stands next to a wall. He pushes on the wall with his hands and rolls away from it. Which object exerts the force on him that makes him move away?",
       "One or two words",
       ["the wall", "wall", "the wall's push", "the wall pushing on him", "the wall pushes him", "force from the wall", "push from the wall",
        "reaction from the wall", "the wall pushes on his hands", "the wall pushing on his hands", "the wall's reaction force", "the brick wall",
-       "the force of the wall on him", "the wall's force on him", "the wall pushes back on his hands", "the wall pushing back on his hands", "the wall pushes his hands"],
+       "the force of the wall on him", "the wall's force on him", "the wall pushes back on his hands", "the wall pushing back on his hands", "the wall pushes his hands",
+       "the wall pushes the boy", "the wall pushes the boy back", "wall pushes boy", "the wall pushing the boy", "the wall pushes back on the boy",
+       "the wall pushes on the boy", "the wall pushes against the boy", "the wall pushes him back", "the wall pushes back on him", "wall pushes him",
+       "the wall he pushed", "the wall that he pushes", "the wall he pushes", "the wall that he pushed", "the wall, which he pushes",
+       "the wall he pushes on", "the wall pushing back on the boy", "the wall pushes the boy away", "the wall pushes him away"],
       ["the boy", "boy", "him", "himself", "he does", "his hands", "hands", "his arms", "his push", "the skates", "skates", "roller skates",
-       "the ground", "ground", "the floor", "floor", "friction", "momentum", "his muscles", "gravity", "the earth"],
+       "the ground", "ground", "the floor", "floor", "friction", "momentum", "his muscles", "gravity", "the earth",
+       "the boy pushes the wall", "he pushes the wall", "his hands on the wall", "his hands push the wall", "his push on the wall"],
       ["the wall", "Wall", "the wal", "teh wall", "The wall.", "the wall pushes him", "the wall pushes on his hands", "a push from the wall",
-       "the force from the wall", "the wall's reaction force", "the wall pushing back on him", "the wall, by Newton's third law"],
-      ["the boy", "himself", "his hands", "his push", "the skates", "the ground", "friction", "momentum", "gravity"],
+       "the force from the wall", "the wall's reaction force", "the wall pushing back on him", "the wall, by Newton's third law",
+       "the wall pushes the boy", "the wall pushes the boy back", "wall pushes boy", "the wall he pushed", "the wall that he pushes"],
+      ["the boy", "himself", "his hands", "his push", "the skates", "the ground", "friction", "momentum", "gravity",
+       "the boy pushes the wall", "he pushes the wall", "his hands on the wall"],
       "He pushes the wall, so the wall pushes him back with an equal and opposite force. That push from the wall acts on him and moves him away.",
       ["Newton's third law", "force"],
       rw={"the boy": "His push acts on the wall, not on himself. The force on him comes from the wall pushing back.",
@@ -431,23 +453,28 @@ typed("S68-28", "P1.29", 2,
           "momentum": "Momentum isn't a force. The force on him is the wall's push.",
           "his muscles": "His muscles push his hands against the wall. The force on him comes from the wall pushing back.",
           "gravity": "Gravity pulls him down, not away from the wall. The wall pushes him.",
-          "the earth": "The Earth pulls him down, not away from the wall. The wall pushes him."},
-      accept_if=[["wall"]], reject_words=["he", "his", "himself", "not", "friction", "ground", "floor", "boy", "skates"],
-      not_with=["S68-11"])
+          "the earth": "The Earth pulls him down, not away from the wall. The wall pushes him.",
+          "the boy pushes the wall": "That force acts on the wall. The force on him is the wall pushing back.",
+          "he pushes the wall": "That force acts on the wall. The force on him is the wall pushing back.",
+          "his hands on the wall": "His hands push the wall. The force on him is the wall pushing back on his hands.",
+          "his hands push the wall": "That force acts on the wall. The force on him is the wall pushing back on his hands.",
+          "his push on the wall": "That force acts on the wall. The force on him is the wall pushing back."},
+      accept_if=[["wall"]], reject_words=["he", "his", "himself", "not", "friction", "ground", "floor", "boy", "skates", "ball", "hall", "walk", "well", "mall"],
+      not_with=["S68-11", "S68-08"])
 
 twotier("S68-29", "P1.29", 3,
         "A rocket is far out in space, where there is no air. Its engine fires, pushing hot exhaust gas out of the back.",
         "Can the rocket speed up?",
         [o("Yes", True),
          o("No", why="The rocket doesn't need air. It pushes on the exhaust gas, and the gas pushes back on it."),
-         o("Only if it is near a planet", why="Gravity isn't needed. The rocket pushes the gas backwards, so the gas pushes the rocket forwards anywhere.")],
+         o("Only very slowly", why="The gas pushes the rocket forwards with a force equal to the rocket's push on the gas, air or no air. With no air resistance, the rocket speeds up at least as well as in air.")],
         "Why?",
         [o("As the rocket pushes the gas backwards, the gas pushes the rocket forwards.", True, sup="Yes"),
          o("There is no air behind the rocket for the exhaust gas to push against.",
            why="The rocket pushes on its own exhaust gas, not on the air. The gas pushes back on the rocket, air or no air.", sup="No"),
-         o("Without air, the engine's force on the gas has no partner force.",
-           why="Every force has a partner. The partner of the rocket's push on the gas is the gas's push on the rocket.", sup="No"),
-         o("A planet's gravity is needed to pull the rocket along.",
-           why="Gravity isn't what drives a rocket. The gas pushes the rocket forwards as the rocket pushes it backwards.", sup="Only if it is near a planet")],
+         o("The rocket pushes the gas backwards, but the gas can't push back without air.",
+           why="Every force has a partner, air or no air. The partner of the rocket's push on the gas is the gas's push on the rocket, forwards.", sup="No"),
+         o("With no air to push against, the engine's push has much less effect.",
+           why="The engine never pushed on the air. It pushes on the gas, and the gas pushes the rocket forwards with an equal force.", sup="Only very slowly")],
         "The rocket pushes exhaust gas backwards, so by Newton's third law the gas pushes the rocket forwards with an equal force. No air is needed.",
         ["Newton's third law", "force"], not_with=["S68-11"])

@@ -40,7 +40,7 @@ def _G(pts, xm, xs, ym, ys, xl="time in s", yl="distance in m", label=None, pts2
 
 # ---- plotting: choosing a scale ----
 v = []
-for top, key, big, short, odd in [(340, 50, 100, 30, 35), (170, 20, 50, 15, 17), (680, 100, 200, 60, 70), (85, 10, 20, 8, 9)]:
+for top, key, big, short, odd in [(340, 50, 100, 25, 35), (170, 20, 50, 10, 17), (680, 100, 200, 50, 70), (85, 10, 20, 5, 9)]:
     v.append({"top": top, "k": key, "big": big, "short": short, "odd": odd, "kt": key * 10, "bt": big * 10, "st": short * 10, "ot": odd * 10})
 mcq("S3-27", "P1.3", 2,
     "A student's distances go from 0 m up to {top} m. The distance axis on her graph paper is 10 large squares long. Which scale should she use for the distance axis?",
@@ -63,18 +63,22 @@ mcq("S3-28", "P1.3", 2,
     graph=_G([[0, 0], [40, 200], [60, 200], [100, 0]], 100, 10, 250, 50, yl="distance from home in m"))
 
 # ---- zero speed where the gradient is zero, including the start (examiners: the start was most often missed) ----
-_pts = [[t / 4, round(10 * (1 - _math.cos(_math.pi * t / 8)), 2)] for t in range(17)]
+_pts = [[t / 10, round(10 * (1 - _math.cos(_math.pi * t / 15)), 2)] for t in range(51)]
 multi("S3-29", "P1.3", 3,
-      "A trolley is pulled back against a spring and let go from rest. It moves back and forth along a straight track. The graph shows its distance from where it was let go. At which times is its speed zero? Choose all that apply.",
-      [o("0 s", True), o("1 s", why="At 1 s the line is at its steepest, so the trolley is moving fastest here, not stopped."),
-       o("2 s", True), o("3 s", why="At 3 s the line is steep (sloping down), so the trolley is moving quickly back towards where it started."),
-       o("4 s", True)],
-      "Speed is the gradient. It is zero wherever the line is flat for an instant: at the start (it was let go from rest), at the turning point at 2 s and when it gets back at 4 s.",
+      "A trolley is pulled back against a spring and let go. It moves back and forth along a straight track. The graph shows its distance from where it was let go. At which times is its speed zero? Choose all that apply.",
+      [o("0 s", True),
+       o("1 s", why="At 1 s the line is steep, sloping up, so the trolley is moving quickly away from where it was let go."),
+       o("1.5 s", True),
+       o("3 s", True),
+       o("4 s", why="At 4 s the line is steep, sloping up again, so the trolley is moving quickly."),
+       o("5 s", why="The graph stops at 5 s, but the trolley doesn't: the line is still steep there. Zero speed needs the line to be flat.")],
+      "Speed is the gradient. It is zero wherever the line is flat for an instant: at the start, when it is let go, at the turning point at 1.5 s and when it gets back to the start at 3 s.",
       ["gradient", "speed", "distance-time graph", "stationary"],
-      graph=_G(_pts, 4, 1, 25, 5, yl="distance in cm"))
+      graph=_G(_pts, 5, 1, 25, 5, yl="distance in cm"))
 
 # ---- from a table of results to the shape of the graph ----
-_SH = {"st": "A straight line sloping upwards", "up": "A curve that gets steeper", "dn": "A curve that gets less steep"}
+_SH = {"st": "A straight line sloping upwards", "up": "A curve that gets more steep", "dn": "A curve that gets less steep",
+       "down": "A straight line sloping downwards"}
 _SW = {"st": "A straight line needs the same distance every second. Here the distance gained each second {pat}.",
        "up": "A curve that gets steeper needs the distance gained each second to grow. Here it {pat}.",
        "dn": "A curve that gets less steep needs the distance gained each second to shrink. Here it {pat}."}
@@ -88,35 +92,36 @@ for what, ds, key in [("A ball rolls down a slope from rest.", [0, 1, 4, 9, 16],
     gains = [b - a for a, b in zip(ds, ds[1:])]
     pat = ("is the same, %d m" % gains[0]) if len(set(gains)) == 1 else ("goes " + ", ".join(str(g) for g in gains[:-1]) + " then %d m" % gains[-1])
     others = [k for k in ("st", "up", "dn") if k != key]
-    v.append({"what": what, "d": ", ".join("%d m" % d for d in ds), "k": _SH[key], "a": _SH[others[0]], "b": _SH[others[1]],
-              "aw": _SW[others[0]].format(pat=pat), "bw": _SW[others[1]].format(pat=pat)})
+    v.append({"what": what, "d": ", ".join("%d s: %d m" % (t, d) for t, d in enumerate(ds)), "k": _SH[key], "a": _SH[others[0]], "b": _SH[others[1]],
+              "aw": _SW[others[0]].format(pat=pat), "bw": _SW[others[1]].format(pat=pat), "c": _SH["down"],
+              "cw": "The distance travelled never falls, so the line can't slope down. " + {"st": "The same distance every second gives a straight line sloping up.", "up": "The distance gained each second grows, so the line is a curve getting steeper.", "dn": "Slowing down shows as a curve that gets less steep, still rising."}[key]})
 mcq("S3-30", "P1.3", 2,
-    "{what} A student records the distance it has travelled every second. Times: 0 s, 1 s, 2 s, 3 s, 4 s. Distances: {d}. What shape will her distance-time graph have?",
-    [o("{k}", True), o("{a}", why="{aw}"), o("{b}", why="{bw}")],
+    "{what} A student records the distance it has travelled every second. Her results are {d}. What shape will her distance-time graph have?",
+    [o("{k}", True), o("{a}", why="{aw}"), o("{b}", why="{bw}"), o("{c}", why="{cw}")],
     "Look at the distance gained each second. The same each time: a straight line (constant speed). Growing: a curve getting steeper (speeding up). Shrinking: a curve getting less steep (slowing down).",
     ["distance-time graph", "gradient", "speed"], variants=v)
 
 # ---- explain: a straight line is a constant speed, even though the distance keeps rising ----
 twotier("S3-31", "P1.3", 2,
-        "A student looks at the distance-time graph of a lorry. The line is straight and slopes upwards. She says: 'The distance keeps going up, so the lorry is speeding up.'",
-        "What is the lorry's speed actually doing?",
+        "A student looks at the distance-time graph of a lorry. The line is straight and slopes upwards.",
+        "What is the lorry's speed doing?",
         [o("It is constant", True),
          o("It is increasing", why="The line is straight, so its gradient, the speed, stays the same. Speeding up would show as a line getting steeper."),
          o("It is decreasing", why="Slowing down would show as a line getting less steep. This line is straight, so the speed is constant.")],
         "Why?",
-        [o("The gradient of the line does not change.", True, sup="It is constant"),
-         o("The distance from the start keeps increasing.", why="The distance increases at any speed, even a constant one. It is the gradient that shows the speed.", sup="It is increasing"),
+        [o("The gradient of the line stays the same.", True, sup="It is constant"),
+         o("A positive gradient shows that it is speeding up.", why="That is how a velocity-time graph works. On a distance-time graph the gradient is the speed, so a steady positive gradient is a steady speed.", sup="It is increasing"),
          o("Each second it covers more distance than the second before.", why="Not on a straight line: it covers the same distance every second.", sup="It is increasing"),
-         o("Each second it covers less distance than the second before.", why="Not on a straight line: it covers the same distance every second.", sup="It is decreasing")],
+         o("The line shows the lorry climbing a hill.", why="A distance-time graph is not a picture of the road. The line slopes up because the distance increases; its gradient is the speed.", sup="It is decreasing")],
         "Speed is the gradient of a distance-time graph. A straight line has the same gradient all the way, so the speed is constant, even though the distance keeps rising.",
-        ["gradient", "speed", "distance-time graph"])
+        ["gradient", "speed", "distance-time graph"], not_with=_nw("S3-62", "S3-02", "S3-23"))
 
 # ---- two lines: the gap between them is the distance apart ----
 v = []
-for A, B, T in [(8, 5, 20), (8, 5, 30), (10, 6, 20), (10, 6, 30), (9, 4, 20), (7, 3, 30)]:
+for A, B, T in [(10, 6, 30), (7, 3, 30), (9, 4, 20), (10, 4, 20), (8, 3, 30), (9, 5, 30)]:
     v.append({"A": A, "B": B, "T": T, "yA": A * 40, "yB": B * 40, "dA": A * T, "dB": B * T, "answer": (A - B) * T})
 numeric("S3-32", "P1.3", 2,
-        "Two cars, A and B, leave the same junction at the same time and drive along the same straight road. The graph shows their journeys. How far apart are the cars after {T} s?",
+        "Two cars, A and B, leave the same junction at the same time and drive in the same direction along a straight road. The graph shows their journeys. How far apart are the cars after {T} s?",
         "m", v,
         "Read each car's distance at that time and subtract: the vertical gap between the lines is how far apart the cars are.",
         ["distance-time graph", "distance"], tol=dict(abs=10), wrong_from=["dA", "dB", "dA+dB"],
@@ -124,16 +129,16 @@ numeric("S3-32", "P1.3", 2,
 
 # ---- plotting experimental results: a line of best fit ----
 spot("S3-33", "P1.3", 2,
-     "A student measures how far a trolley has rolled down a ramp at different times. She describes how she will plot her results.",
+     "A student lets a trolley go from rest at the top of a ramp and measures how far it has rolled at different times. She describes how she will plot her results.",
      ["I put time on the horizontal axis and distance on the vertical axis.",
       "I label each axis with the quantity and its unit.",
       "I mark each point with a small, neat cross.",
       "I join each point to the next one with a ruler."], 3,
-     [o("I draw one line of best fit, straight or curved as the points show.", True),
-      o("I draw one line of best fit, always straight, with a ruler.", why="If the points lie on a curve, a straight line won't fit them. Draw a smooth curve of best fit when the points curve."),
-      o("I draw a smooth curve that passes through every single point.", why="Measured results scatter a little, so the line needn't pass through every point. Draw one line of best fit."),
-      o("I draw a straight line from the first point to the last point.", why="That ignores all the points in between. Draw one line of best fit through the pattern of all the points.")],
-     "Plotted results need one line of best fit, straight or a smooth curve, following the pattern of the points. Joining point to point with straight pieces is not a line of best fit.",
+     [o("I draw one smooth curve of best fit near the points.", True),
+      o("I draw one straight line of best fit near the points.", why="The trolley speeds up down the ramp, so the points lie on a curve that gets steeper. A straight line won't fit them: draw a smooth curve of best fit."),
+      o("I draw one smooth curve passing through every point.", why="Measured results scatter a little, so the line needn't pass through every point. Draw one smooth curve of best fit near the points."),
+      o("I draw one straight line passing through every point.", why="Points that curve can't all lie on one straight line, and measured results scatter a little. Draw one smooth curve of best fit near the points.")],
+     "Plotted results need one line of best fit following the pattern of the points. The trolley speeds up, so the pattern is a curve getting steeper: draw a smooth curve of best fit. Joining point to point with straight pieces is not a line of best fit.",
      ["line of best fit", "distance-time graph"])
 
 # ---- parallel lines: same speed, whatever the gap ----
@@ -147,19 +152,19 @@ twotier("S3-34", "P1.3", 2,
         [o("Their lines have the same gradient.", True, sup="Neither is faster"),
          o("A's line is higher up the graph.", why="Higher up means further from the signal post, not faster. Speed is the gradient, and the gradients are the same.", sup="Train A is faster"),
          o("A's line reaches a greater distance.", why="A started further along. Both lines rise by the same 200 m in 40 s: the same gradient, the same speed.", sup="Train A is faster"),
-         o("B's line starts lower, so B must go faster to keep up.", why="B doesn't keep up any better: the gap stays 50 m. Both have the same gradient, so the same speed.", sup="Train B is faster")],
+         o("B's line starts lower down the graph.", why="Starting lower means B started nearer the signal post, not that it goes faster. The gap stays 50 m: both lines have the same gradient.", sup="Train B is faster")],
         "Speed is the gradient of a distance-time graph, not how high the line is. Parallel lines have the same gradient: the same speed.",
         ["gradient", "speed", "distance-time graph"],
         graph=_G([[0, 50], [40, 250]], 40, 10, 300, 50, yl="distance from the signal post in m", label="A", pts2=[[0, 0], [40, 200]], label2="B"))
 
 # ---- what one reading means (a point is a distance, not a speed) ----
 mcq("S3-35", "P1.3", 2,
-    "The graph shows a car speeding up from rest. At 10 s the line is at 120 m. What does this reading tell you?",
-    [o("The car is 120 m from its start after 10 s.", True),
-     o("The car's speed at 10 s is exactly 12 m/s.", why="120 ÷ 10 = 12 m/s is the average speed over the first 10 s. The car is speeding up, so at 10 s it is going faster than that."),
-     o("The car travels 120 m in every 10 s.", why="That would only be true at a constant speed. The car is speeding up, so it covers more distance in each 10 s than in the 10 s before."),
-     o("The car's speed at 10 s is 120 m/s.", why="120 m is a distance, read off the vertical axis. Speed is the gradient of the line, not a reading.")],
-    "A point on a distance-time graph tells you how far the object is from its start at that time. The speed is the gradient.",
+    "The graph shows a car speeding up from rest. Which statement about the car at 10 s is correct?",
+    [o("It is 120 m from where it started.", True),
+     o("Its speed at that moment is 12 m/s.", why="120 ÷ 10 = 12 m/s is the average speed over the first 10 s. The car is speeding up, so at 10 s it is going faster than that."),
+     o("Its speed at that moment is 120 m/s.", why="120 m is a distance, read off the vertical axis. Speed is the gradient of the line, not a reading."),
+     o("It is 60 m from its starting point.", why="The line is at 60 m at about 7 s. Read straight up from 10 s to the line, then across: 120 m.")],
+    "A point on a distance-time graph tells you how far the object is from where it started at that time: at 10 s, 120 m. The speed is the gradient.",
     ["distance-time graph", "speed", "gradient"],
     graph=_G([[t, round(1.2 * t * t, 2)] for t in range(11)], 10, 2, 140, 20))
 
@@ -188,25 +193,25 @@ cols("S7-22", "P1.15", 2,
                                    o("50 N", why="That matches the larger force, but the 30 N already cancels part of it. Only 50 − 30 = 20 N is left over to cancel.")]),
       ("Direction of the third force", [o("To the right", True),
                                         o("To the left", why="The two forces already leave 20 N to the left. Another force to the left would make it bigger, not cancel it."),
-                                        o("Either way, if the size is right", why="Direction matters: forces are vectors. To cancel 20 N to the left, the third force must act to the right.")])],
+                                        o("Either direction", why="Direction matters: forces are vectors. To cancel 20 N to the left, the third force must act to the right.")])],
      "The first two forces give 50 − 30 = 20 N to the left. To balance, the third force must be 20 N to the right, so the resultant is zero.",
      ["resultant force", "balanced forces", "direction"])
 
 cols("S7-23", "P1.15", 2,
-     "A skydiver is falling. Her weight is 700 N. When she opens her parachute, the air resistance on her suddenly rises to 1500 N. Choose one answer in each column.",
-     [("Resultant force just after the parachute opens", [o("800 N upwards", True),
-                                                          o("800 N downwards", why="Air resistance (up) is now bigger than her weight (down), so the resultant acts upwards."),
-                                                          o("2200 N downwards", why="That adds the two forces, and the larger one acts upwards. They act in opposite directions, so subtract: 1500 − 700 = 800 N upwards."),
-                                                          o("0 N", why="1500 N and 700 N aren't equal, so they don't balance: 800 N is left over, upwards.")]),
-      ("What she does next", [o("Keeps falling, but slows down", True),
-                              o("Starts to move upwards", why="An upward resultant force slows her fall. It doesn't send her upwards while she is still falling."),
-                              o("Keeps falling at the same speed", why="A resultant force changes the speed. Here it acts against her motion, so she slows down."),
-                              o("Keeps falling, and speeds up", why="Speeding up downwards needs a downward resultant force. This one acts upwards.")])],
-     "Resultant = 1500 − 700 = 800 N upwards, against her motion. She keeps falling, but slows down, until the air resistance falls back to 700 N and the forces balance.",
-     ["resultant force", "weight", "air resistance"])
+     "A lift is moving upwards. Its weight is 7500 N. As it nears the top floor, the tension in its cable drops to 6000 N. Ignore any other forces. Choose one answer in each column.",
+     [("Resultant force on the lift", [o("1500 N downwards", True),
+                                       o("1500 N upwards", why="The weight (down) is now bigger than the tension (up), so the resultant acts downwards."),
+                                       o("13 500 N upwards", why="That adds the two forces and gives the direction the lift moves. They act in opposite directions, so subtract: 7500 − 6000 = 1500 N, in the direction of the bigger force, the weight: downwards."),
+                                       o("0 N", why="7500 N and 6000 N aren't equal, so they don't balance: 1500 N is left over, downwards.")]),
+      ("What the lift does next", [o("Keeps moving up, but slows down", True),
+                                   o("Starts to move downwards", why="A downward resultant force slows the lift. It doesn't reverse it at once: the lift keeps moving up, more and more slowly."),
+                                   o("Keeps moving up at the same speed", why="A resultant force changes the speed. Here it acts against the motion, so the lift slows down."),
+                                   o("Keeps moving up, and speeds up", why="Speeding up upwards needs an upward resultant force. This one acts downwards.")])],
+     "Resultant = 7500 − 6000 = 1500 N downwards, against the motion. The lift keeps moving up, but slows down as it nears the top floor.",
+     ["resultant force", "weight", "tension"])
 
 v = []
-for U, W in [(5200, 4800), (8600, 8100), (12500, 11800), (3900, 3650), (7000, 6200), (10400, 9950)]:
+for U, W in [(26000, 25600), (31500, 30800), (24800, 24350), (28000, 27200), (35500, 35000), (22600, 22150)]:
     v.append({"U": U, "W": W, "Us": _nf(U), "Ws": _nf(W), "answer": U - W})
 numeric("S7-24", "P1.15", 2,
         "A hot-air balloon rises at a constant speed. The upthrust on it is {Us} N and its weight is {Ws} N. The only other force on it is air resistance. What is the size of the air resistance?",
@@ -223,41 +228,61 @@ multi("S7-25", "P1.15", 2,
        o("A car braking at a red light", why="The car is slowing down, so there is a resultant force, acting backwards."),
        o("A bus pulling away from a bus stop", why="The bus is speeding up, so there is a resultant force, acting forwards.")],
       "The resultant force is zero when an object stays at rest or keeps moving at a constant speed in a straight line. Speeding up, slowing down, or being acted on by only one force means there is a resultant.",
-      ["resultant force", "balanced forces"])
+      ["resultant force", "balanced forces"], not_with=_nw("S7-04"))
 
 _BACK = ["backwards", "backward", "back", "to the back", "towards the back", "rearwards", "to the rear", "towards the rear", "behind",
          "opposite to its motion", "opposite to the motion", "opposite to the direction of motion", "in the opposite direction to its motion",
          "the opposite direction to its motion", "opposite direction to motion", "against its motion", "against the motion",
          "against the direction of motion", "against the direction it is moving", "opposite to the way it is moving",
-         "the opposite way to its motion", "backwards, against the motion", "backwards (opposite to the motion)", "backwards opposite to motion"]
+         "the opposite way to its motion", "backwards, against the motion", "backwards (opposite to the motion)", "backwards opposite to motion",
+         "backwards, not forwards", "backwards not forwards", "backwards and against the motion", "opposite to the forward motion",
+         "opposite to forwards"]
+_OPP = "Opposite to what? Say opposite to its motion, or backwards."
+_FWD = "A forward resultant force would speed the car up. It is slowing down, so the resultant acts backwards."
+_MOT = "A resultant in the direction of motion speeds an object up. Slowing down needs it backwards."
+_NONE = "The car is slowing down, so there is a resultant force. It acts backwards."
+_UPDN = "The weight and the road's push cancel. The resultant force that slows the car acts backwards."
+_S726_RW = {"forwards": _FWD, "forward": _FWD, "it acts forwards": _FWD, "in the forward direction": _FWD,
+            "forwards and backwards": "It can only act one way. The car is slowing down, so the resultant acts backwards.",
+            "backwards and forwards": "It can only act one way. The car is slowing down, so the resultant acts backwards.",
+            "both ways": "It can only act one way. The car is slowing down, so the resultant acts backwards.",
+            "both directions": "It can only act one way. The car is slowing down, so the resultant acts backwards.",
+            "not backwards": "The car is slowing down, so the resultant force acts backwards, against its motion.",
+            "it is not backwards": "The car is slowing down, so the resultant force acts backwards, against its motion.",
+            "isnt backwards": "The car is slowing down, so the resultant force acts backwards, against its motion.",
+            "not against the motion": "The car is slowing down, so the resultant force acts backwards, against its motion.",
+            "in the direction of motion": _MOT, "the same direction as its motion": _MOT, "in the direction it is moving": _MOT,
+            "in the direction of travel": _MOT, "the same way it is moving": _MOT,
+            "downwards": _UPDN, "down": _UPDN, "upwards": "The up and down forces cancel. The resultant force that slows the car acts backwards.",
+            "none": _NONE, "zero": _NONE, "no direction": _NONE, "there is no resultant force": _NONE,
+            "opposite": _OPP, "opposite direction": _OPP, "the opposite direction": _OPP, "in the opposite direction": _OPP,
+            "opposite way": _OPP, "the opposite way": _OPP,
+            "back to front": "That describes the car turned round, not a direction. Say backwards, or opposite to its motion."}
 typed("S7-26", "P1.15", 2,
       "A car is moving forwards. The driver brakes and the car slows down. In which direction is the resultant force on the car while it slows down?",
       "A word or a short phrase",
       _BACK,
-      ["forwards", "forward", "in the direction of motion", "the same direction as its motion", "in the direction it is moving",
-       "downwards", "down", "upwards", "none", "zero", "no direction", "there is no resultant force"],
+      list(_S726_RW),
       ["Backwards", "backwords", "backwrds", "back", "towards the back of the car", "opposite to the direction it is moving",
        "against its motion", "the opposite way to how it is moving", "backwards, opposite to its motion", "it acts backwards",
-       "against the direction of travel", "opposite to the direction of travel", "to the rear", "backward"],
+       "against the direction of travel", "opposite to the direction of travel", "to the rear", "backward",
+       "opposite to the forward motion", "opposite to forwards", "the opposite direction to forwards", "backwards, not forwards",
+       "backwards and against the motion", "opposite to its velocity", "opposite to the direction the car is travelling",
+       "opposite to where the car is going", "it acts in the opposite direction to the car", "against its velocity",
+       "opposite to the way the car is going", "backwards because it is slowing down", "against the way it moves"],
       ["forwards", "forward", "the same way it is moving", "in the direction of travel", "downwards", "none", "0 N", "zero",
-       "it is not backwards", "not against the motion", "forwards and backwards", "in the same direction as the motion"],
+       "it is not backwards", "not against the motion", "forwards and backwards", "in the same direction as the motion",
+       "opposite", "opposite direction", "the opposite direction", "opposite way", "back to front", "not backwards",
+       "it isn't backwards", "backwards and forwards", "it acts forwards", "forwards, in the direction of motion"],
       "A resultant force against the motion slows an object down. The car slows while moving forwards, so the resultant force acts backwards.",
       ["resultant force", "direction"],
-      rw={"forwards": "A forward resultant force would speed the car up. It is slowing down, so the resultant acts backwards.",
-          "forward": "A forward resultant force would speed the car up. It is slowing down, so the resultant acts backwards.",
-          "in the direction of motion": "A resultant in the direction of motion speeds an object up. Slowing down needs it backwards.",
-          "the same direction as its motion": "A resultant in the direction of motion speeds an object up. Slowing down needs it backwards.",
-          "in the direction it is moving": "A resultant in the direction of motion speeds an object up. Slowing down needs it backwards.",
-          "downwards": "The weight and the road's push cancel. The resultant force that slows the car acts backwards.",
-          "down": "The weight and the road's push cancel. The resultant force that slows the car acts backwards.",
-          "upwards": "The up and down forces cancel. The resultant force that slows the car acts backwards.",
-          "none": "The car is slowing down, so there is a resultant force. It acts backwards.",
-          "zero": "The car is slowing down, so there is a resultant force. It acts backwards.",
-          "no direction": "The car is slowing down, so there is a resultant force. It acts backwards.",
-          "there is no resultant force": "The car is slowing down, so there is a resultant force. It acts backwards."},
+      rw=_S726_RW,
       accept_if=[["backwards"], ["backward"], ["back"], ["rear"], ["rearwards"], ["behind"], ["opposite", "motion"], ["opposite", "moving"],
-                 ["opposite", "travel"], ["opposite", "way"], ["against", "motion"], ["against", "moving"], ["against", "travel"]],
-      reject_words=["forward", "forwards", "not", "same", "down", "downwards", "upwards", "isnt", "and"])
+                 ["opposite", "travel"], ["opposite", "travelling"], ["opposite", "velocity"], ["opposite", "going"], ["opposite", "forwards"],
+                 ["opposite", "forward"], ["opposite", "car"], ["against", "motion"], ["against", "moving"], ["against", "travel"],
+                 ["against", "travelling"], ["against", "velocity"], ["against", "going"], ["against", "moves"], ["opposite", "moves"]],
+      reject_words=["not", "same", "downwards", "upwards", "isnt"],
+      not_with=_nw("S7-63", "S7-12"))
 
 multi("S7-27", "P1.15", 2,
       "Two forces act on an object along the same straight line: one of 6 N and one of 4 N. Which of these could be the size of the resultant force? Choose all that apply.",
@@ -302,14 +327,14 @@ twotier("S7-30", "P1.15", 3,
         ["resultant force", "tension", "weight"])
 
 multi("S7-31", "P1.15", 2,
-      "A boat's engine gives a forward thrust of 900 N. Water drag of 600 N acts backwards. Which single change would make the resultant force on the boat zero? Choose all that apply.",
-      [o("Reduce the thrust by 300 N", True),
-       o("Increase the drag by 300 N", True),
-       o("Increase the thrust by 300 N", why="That gives 1200 N forwards against 600 N backwards: a 600 N resultant forwards."),
-       o("Reduce the drag by 300 N", why="That gives 900 N forwards against 300 N backwards: a 600 N resultant forwards."),
-       o("Reduce the thrust by 600 N", why="That gives 300 N forwards against 600 N backwards: a 300 N resultant backwards."),
-       o("Increase the drag by 600 N", why="That gives 900 N forwards against 1200 N backwards: a 300 N resultant backwards.")],
-      "The resultant now is 900 − 600 = 300 N forwards. To make it zero, the forward and backward forces must be equal: 600 N and 600 N, or 900 N and 900 N.",
+      "A cyclist pedals with a forward force of 250 N. Air resistance and friction add up to 150 N backwards. Which single change would make the resultant force on the cyclist zero? Choose all that apply.",
+      [o("Reduce the forward force by 100 N", True),
+       o("Increase the backward force by 100 N", True),
+       o("Increase the forward force by 100 N", why="That gives 350 N forwards against 150 N backwards: a 200 N resultant forwards."),
+       o("Reduce the backward force by 100 N", why="That gives 250 N forwards against 50 N backwards: a 200 N resultant forwards."),
+       o("Reduce the forward force by 150 N", why="That gives 100 N forwards against 150 N backwards: a 50 N resultant backwards."),
+       o("Increase the backward force by 150 N", why="That gives 250 N forwards against 300 N backwards: a 50 N resultant backwards.")],
+      "The resultant now is 250 − 150 = 100 N forwards. To make it zero, the forward and backward forces must be equal: 150 N and 150 N, or 250 N and 250 N.",
       ["resultant force", "balanced forces"])
 
 
@@ -340,7 +365,7 @@ mcq("S8-23", "P1.17", 3,
     [o("kg m/s²", True),
      o("kg m/s", why="Acceleration is in m/s², not m/s, so kg × m/s² gives kg m/s²."),
      o("kg m²/s²", why="That is the unit of energy (the joule). Force = mass × acceleration: kg × m/s² = kg m/s²."),
-     o("m/s² per kg", why="That would be acceleration ÷ mass. Force is mass × acceleration: kg × m/s² = kg m/s².")],
+     o("kg m²/s", why="That multiplies by an extra metre and divides by only one second. Force is mass × acceleration: kg × m/s² = kg m/s².")],
     "Units follow the equation: force (N) = mass (kg) × acceleration (m/s²), so 1 N = 1 kg m/s².",
     ["newton", "acceleration", "mass"])
 
@@ -351,12 +376,12 @@ cols("S8-24", "P1.17", 2,
                                        o("800 N", why="That is the weight (80 × 10). The force that changes the speed is F = m × a = 80 × 2 = 160 N.")]),
       ("Direction of the resultant force", [o("Backwards", True),
                                             o("Forwards", why="A forward resultant would speed them up. Slowing down needs a resultant force against the motion."),
-                                            o("None: they are still moving", why="Slowing down is a change of speed, so there must be a resultant force: backwards.")])],
+                                            o("Downwards", why="Their weight acts downwards, but the ground's push balances it. The resultant force that slows them acts backwards.")])],
      "F = m × a = 80 × 2 = 160 N. They are slowing down, so the resultant force acts against the motion: backwards.",
      ["resultant force", "acceleration", "deceleration"])
 
 v = []
-for Fe, ae, ym, ys in [(4, 8, 10, 2), (3, 2, 5, 1), (5, 4, 5, 1), (6, 3, 5, 1), (5, 2, 5, 1), (4, 10, 10, 2)]:
+for Fe, ae, ym, ys in [(4, 8, 10, 2), (3, 2, 5, 1), (3, 5, 5, 1), (6, 3, 5, 1), (5, 2, 5, 1), (4, 10, 10, 2)]:
     v.append({"Fe": Fe, "ae": ae, "ym": ym, "ys": ys, "answer": _r(Fe / ae)})
 numeric("S8-25", "P1.17", 3,
         "A student pulls a trolley with different resultant forces and measures its acceleration each time. The graph shows her results. What is the mass of the trolley?",
@@ -367,7 +392,7 @@ numeric("S8-25", "P1.17", 3,
                    lines=[dict(pts=[[0, 0], ["{Fe}", "{ae}"]])]))
 
 v = []
-for m, F, h in [(500, 0.25, 10), (1000, 0.5, 5), (400, 0.1, 8), (1200, 0.3, 12), (600, 0.09, 24), (250, 0.1, 15)]:
+for m, F, h in [(500, 0.25, 10), (1000, 0.5, 5), (600, 0.2, 10), (900, 0.3, 20), (250, 0.1, 25), (800, 0.4, 15)]:
     v.append({"m": m, "F": F, "h": h, "answer": _r(F / m * h * 3600)})
 numeric("S8-26", "P1.17", 3,
         "Far from any planet, a space probe of mass {m} kg switches on a small engine that gives a thrust of {F} N. No other forces act on it. By how much does the probe's speed increase in {h} hours?",
@@ -413,7 +438,7 @@ mcq("S8-30", "P1.17", 2,
     [o("The resultant force on the trolley", True),
      o("The acceleration of the trolley", why="The acceleration is what she measures: it is meant to change as the mass changes."),
      o("The mass of the trolley", why="The mass is what she changes on purpose. She must keep the resultant force the same."),
-     o("The trolley's speed at the end of the runway", why="That changes as a result of the acceleration, so she can't keep it the same. Keep the resultant force the same.")],
+     o("The time it takes to travel along the runway", why="That depends on the acceleration, so it changes as she adds mass: she can't keep it the same. Keep the resultant force the same.")],
     "a depends on both F and m. To see the effect of the mass alone, keep the resultant force the same.",
     ["resultant force", "mass", "acceleration"])
 
@@ -439,7 +464,7 @@ cols("S9-22", "P1.18", 1, "What does each instrument measure? Choose one answer 
                            o("Weight", why="A top-pan balance reads in grams or kilograms, the units of mass."),
                            o("Gravitational field strength", why="It reads in grams or kilograms, the units of mass.")])],
      "A newton meter measures weight, a force in N. A balance gives mass, in g or kg.",
-     ["weight", "mass", "newton meter"])
+     ["weight", "mass", "newton meter"], not_with=_nw("S9-03"))
 
 v = []
 for mE, place, g in [(60, "the Moon", 1.6), (40, "the Moon", 1.6), (48, "the Moon", 1.6), (37, "Mars", 3.7), (74, "Mars", 3.7), (55.5, "Mars", 3.7)]:
@@ -457,7 +482,7 @@ twotier("S9-24", "P1.18", 2,
          o("Planet B", why="B's line reaches a greater weight only because it goes on to a greater mass. For each kilogram, A gives 8 N and B only 4 N."),
          o("Both the same", why="The lines have different gradients. A: 64 ÷ 8 = 8 N/kg. B: 80 ÷ 20 = 4 N/kg.")],
         "How does the graph show this?",
-        [o("Its line is steeper: more newtons on each kilogram.", True, sup="Planet A"),
+        [o("Its line has a greater gradient.", True, sup="Planet A"),
          o("Its line reaches a greater weight.", why="That depends on how far the line goes. Compare the weight for each kilogram: the gradient.", sup="Planet B"),
          o("Its line goes on to a greater mass.", why="The range of masses tested doesn't set g. The gradient (weight ÷ mass) does.", sup="Planet B"),
          o("Both lines are straight and start at the origin.", why="That shows weight is proportional to mass on each planet, not that g is the same. The gradients differ.", sup="Both the same")],
@@ -480,7 +505,7 @@ for L, mp in [(8000, 80), (6400, 80), (9000, 75), (5600, 70), (12000, 80), (7200
     v.append({"L": L, "Ls": _nf(L), "mp": mp, "answer": L // (10 * mp)})
     assert L % (10 * mp) == 0
 numeric("S9-26", "P1.18", 2,
-        "A sign in a lift says: maximum load {Ls} N. Take g = 10 N/kg. Each passenger has a mass of about {mp} kg. What is the largest number of passengers the lift can carry?",
+        "The cable of a small lift can safely carry a load of {Ls} N. Take g = 10 N/kg. Each passenger has a mass of about {mp} kg. What is the largest number of passengers the lift can carry?",
         "passengers", v,
         "The load is a weight, in N. Each passenger weighs m × g = mass × 10 N. Number = maximum load ÷ weight of one passenger.",
         ["weight", "mass"], wrong_from=["L/mp", "L*10/mp"])
@@ -495,16 +520,15 @@ mcq("S9-27", "P1.18", 3,
     ["weight", "mass", "gravitational field strength"])
 
 mcq("S9-28", "P1.18", 1,
-    "A student knows the weight, W, of an object and its mass, m. Which of these gives the gravitational field strength, g?",
+    "W = m × g. A student knows the weight, W, of an object and its mass, m. Which rearrangement gives the gravitational field strength, g?",
     [o("g = W ÷ m", True),
      o("g = m ÷ W", why="That is upside down. Dividing both sides of W = m × g by m gives g = W ÷ m."),
-     o("g = W − m", why="W = m × g is a multiplication, so undo it by dividing, not subtracting: g = W ÷ m."),
-     o("g = W × m", why="To get g on its own, divide W by m: g = W ÷ m.")],
+     o("g = W × m", why="m is multiplied by g, so undo it by dividing by m, not by multiplying again. W × m would be in N kg, not N/kg.")],
     "W = m × g. Divide both sides by m: g = W ÷ m. g is in N/kg: newtons for each kilogram.",
     ["gravitational field strength", "rearranging"])
 
 v = []
-for Wb, mw in [(12, 2.5), (8, 4), (15, 6.5), (6, 3.2), (20, 9), (9.5, 5)]:
+for Wb, mw in [(12, 2.5), (8, 4), (15, 6.5), (6, 3.2), (20, 9), (14, 5.5)]:
     v.append({"Wb": Wb, "mw": mw, "answer": _r(Wb + 10 * mw)})
 numeric("S9-29", "P1.18", 2,
         "An empty bucket weighs {Wb} N. It is filled with {mw} kg of water. Take g = 10 N/kg. What is the total weight of the bucket and water?",
