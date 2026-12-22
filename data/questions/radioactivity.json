@@ -2378,19 +2378,19 @@
      "why": ""
     },
     {
-     "t": "Atoms of one element with the same number of neutrons but different numbers of protons.",
+     "t": "Atoms of one element with the same number of protons but different numbers of electrons.",
      "ok": false,
-     "why": "The number of protons fixes the element. Change it and you have a different element, not an isotope."
+     "why": "Gaining or losing electrons makes an ion. Isotopes differ inside the nucleus: in the number of neutrons."
     },
     {
-     "t": "Atoms of one element with the same number of electrons but different numbers of protons.",
+     "t": "Atoms of different elements that have the same mass number as each other.",
      "ok": false,
-     "why": "Different numbers of protons means different elements. Isotopes differ in their number of neutrons."
+     "why": "Isotopes are always one element. Atoms of different elements can share a mass number without being isotopes."
     },
     {
      "t": "Atoms of one element with the same mass number but different numbers of neutrons.",
      "ok": false,
-     "why": "Different numbers of neutrons with the same number of protons gives different mass numbers, not the same one."
+     "why": "Same protons with different neutrons gives a different mass number, so the mass numbers can't be the same."
     }
    ],
    "feedback": "Isotopes have the same number of protons, so they are the same element, but different numbers of neutrons, so their mass numbers differ.",
@@ -10448,20 +10448,30 @@
    "type": "typed",
    "level": 1,
    "stem": "Complete the definition. The half-life of a radioactive isotope is the time taken for the ________ of a sample to fall to half its starting value.",
-   "answer_hint": "One or two words",
+   "answer_hint": "A few words",
    "accept": [
     "activity",
+    "radioactivity",
     "count rate",
     "rate of decay",
     "decay rate",
+    "counts per second",
+    "decays per second",
+    "number of nuclei",
     "number of unstable nuclei",
     "number of radioactive nuclei",
-    "number of undecayed nuclei"
+    "number of undecayed nuclei",
+    "radioactive nuclei",
+    "unstable nuclei",
+    "number of unstable atoms",
+    "number of radioactive atoms",
+    "number of undecayed atoms"
    ],
    "reject": [
     "mass",
-    "radioactivity",
-    "energy"
+    "energy",
+    "reactivity",
+    "actively"
    ],
    "tests": {
     "right": [
@@ -10480,7 +10490,8 @@
    ],
    "reject_why": {
     "mass": "The mass hardly changes. A nucleus that decays is still there, as a new nucleus with nearly the same mass.",
-    "radioactivity": "Close, but the measured quantity is the activity: the number of decays each second.",
+    "reactivity": "Reactivity is about chemical reactions. Here it is the activity: the number of decays each second.",
+    "actively": "The word needed is the activity: the number of decays each second.",
     "energy": "Energy isn't what is measured. The activity, the number of decays each second, halves in each half-life."
    },
    "use": [
@@ -12974,7 +12985,7 @@
      {
       "t": "It rises.",
       "ok": false,
-      "why": "Smoke absorbs alpha particles, so fewer ions form to carry charge."
+      "why": "The current is carried by ions in the air, and fewer form when smoke is there."
      },
      {
       "t": "It stays the same.",
@@ -13044,27 +13055,27 @@
      "why": ""
     },
     {
-     "t": "Gamma rays leave the syringes not radioactive.",
+     "t": "Gamma rays do not make the syringes radioactive.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Gamma rays are electromagnetic waves.",
+     "t": "Gamma rays reach the syringes at the speed of light.",
      "ok": false,
-     "why": "True, but it doesn't say why gamma does this job. The marks are for getting through the packaging, killing bacteria and leaving nothing radioactive."
+     "why": "True, but speed plays no part in sterilising. The marks are for getting through, killing bacteria and leaving nothing radioactive."
     },
     {
-     "t": "Gamma rays travel at the speed of light.",
+     "t": "Gamma rays heat the syringes enough to kill bacteria.",
      "ok": false,
-     "why": "True of all electromagnetic waves, but speed plays no part in sterilising."
+     "why": "Gamma kills bacteria by ionising them, not by heating. The syringes stay cool."
     },
     {
-     "t": "Gamma rays are the most strongly ionising.",
+     "t": "Gamma rays ionise the packaging more strongly than alpha.",
      "ok": false,
-     "why": "Gamma is the least ionising of the three. It is chosen because it gets through the packaging."
+     "why": "Gamma is the least ionising of the three. It is chosen because it passes through the packaging."
     }
    ],
-   "feedback": "The syringes are irradiated, not contaminated: the source never touches them. They can be used as soon as they come out.",
+   "feedback": "Sterilising with gamma works on equipment already sealed in its packs, so nothing can reach it afterwards.",
    "key_terms": [
     "sterilising",
     "gamma",
@@ -13074,7 +13085,10 @@
     "sample"
    ],
    "source": "original",
-   "kind": "Choose the statements that score"
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S56-73"
+   ]
   },
   {
    "id": "S56-08",
@@ -13797,11 +13811,14 @@
    "carried": [
     3
    ],
+   "not_with": [
+    "S56-72"
+   ],
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "The gamma rays pass straight through; nothing is left in the fruit.",
+      "t": "Irradiated food holds no radiation; none of it is left behind.",
       "ok": true,
       "why": ""
      },
@@ -17536,30 +17553,26 @@
    "use": [
     "sample"
    ],
-   "stem": "Put the statements in order to describe how a chain reaction keeps going in a nuclear reactor.",
+   "stem": "In a nuclear reactor, a uranium-235 nucleus has just absorbed a slow-moving neutron. Put the statements in order to show how this leads to more fissions.",
    "statements": [
     {
-     "t": "A uranium-235 nucleus absorbs a slow-moving neutron.",
-     "why": "Fission starts when a nucleus takes in a slow neutron."
-    },
-    {
-     "t": "The nucleus becomes unstable and splits into two smaller nuclei.",
+     "t": "The uranium nucleus becomes unstable and splits into two smaller nuclei.",
      "why": "This splitting is fission, and it releases energy."
     },
     {
-     "t": "Two or three fast-moving neutrons are released.",
-     "why": "These neutrons can go on to cause more fissions."
+     "t": "Two or three neutrons are released, moving very fast.",
+     "why": "Each fission frees new neutrons."
     },
     {
-     "t": "Collisions in the moderator slow the neutrons down.",
+     "t": "Collisions with moderator atoms slow the neutrons down.",
      "why": "Slow neutrons are far more likely to be absorbed."
     },
     {
-     "t": "The slow neutrons are absorbed by other uranium-235 nuclei.",
-     "why": "Each of these splits too, and the cycle repeats."
+     "t": "Other uranium-235 nuclei absorb the slowed neutrons and split.",
+     "why": "Each of these fissions frees more neutrons: a chain reaction."
     }
    ],
-   "feedback": "Each fission releases neutrons that cause more fissions. The control rods absorb some of them, so on average one neutron from each fission goes on to cause another.",
+   "feedback": "The control rods absorb some of the neutrons, so on average one neutron from each fission goes on to cause another and the reaction stays steady.",
    "key_terms": [
     "chain reaction",
     "fission",

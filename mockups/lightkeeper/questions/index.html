@@ -101,6 +101,7 @@ table.vars th{color:var(--dim);font-weight:700}
 .ordl.done .ostmt{cursor:default}
 .sk{color:var(--mut);font-size:var(--fs-small);font-weight:700;margin:22px 0 6px}
 .ordl .slot.over::before{color:var(--ink)}.ordl .slot.over .ostmt,.ordl .slot.over:not(.full)::after{border-color:var(--sel-edge);background:var(--sel)}
+.ordl.done .ostmt{flex-wrap:wrap}.ordl.done .ostmt .t{flex:1 1 260px}
 .owhy{display:block;color:var(--mut);font-size:var(--fs-small);margin-top:2px}
 .opool{border-top:1px solid var(--edge);padding-top:4px}.opool .choice{margin:4px 0}
 .ostmt .mkr{margin-left:auto}
@@ -179,7 +180,7 @@ body.stu .card.has-fig > .stem{grid-column:1/-1}
 body.stu .card.has-fig .anscol .cols{grid-template-columns:minmax(0,1fr)}
 body.stu .card.has-fig .anscol .cols.n4 > div:nth-child(n+3){margin-top:0}
 }
-body.stu .head{display:block;margin-bottom:12px}body.stu .head h2{margin:0}body.stu .back{padding:6px 0}
+body.stu .head{display:block;margin-bottom:12px}body.stu .head h2{margin:0}body.stu .back{padding:12px 0}
 body.stu .head .kick{color:var(--mut);font-size:var(--fs-small);font-weight:700;margin:4px 0 2px}
 body.stu .lead{color:var(--mut);margin:0 0 16px}
 body.stu .empty{padding:16px 0}
@@ -518,7 +519,7 @@ function tryCard(it, key, opts){
   if (it.type === "spot"){
     var sr = r || {};
     var locked = state.part[key] === 2 || res;
-    h += '<p class="ask" data-check="question">' + (it.kind === "Spot the misconception" ? 'Which line shows the misconception?' : 'In which line was the error made?') + '</p><ol class="lines work' + (it.kind === "Spot the misconception" ? ' mc' : '') + (locked ? '' : ' pick') + '">' + it.lines.map(function(l, i){
+    h += '<p class="ask" data-check="question">' + (it.kind === "Spot the misconception" ? 'In which line does the misconception first appear?' : 'In which line was the error made?') + '</p><ol class="lines work' + (it.kind === "Spot the misconception" ? ' mc' : '') + (locked ? '' : ' pick') + '">' + it.lines.map(function(l, i){
       var cls = sr.line === i ? 'on' : '', carried = (it.carried || []).indexOf(i) >= 0;
       if (res){   // a tick only where the student was right; a cross only on a line they picked that was wrong (John, 22 Dec)
         if (i === it.wrong) cls = sr.line === i ? 'found' : 'truth';
@@ -530,7 +531,7 @@ function tryCard(it, key, opts){
     if (locked) h += '<div class="tier"><b>' + rich(it.fix.q, v) + '</b>' + choices(it.fix.options, key, false, "fix") + '</div>';
   }
   if (it.type === "order") h += orderBlock(it, key, v, r, res);
-  if (!res && it.type === "order") h += '<div class="acts"><button class="btn main" data-act="check"' + (r && r.length === it.statements.length ? '' : ' disabled') + '>Check</button></div>';
+  if (!res && it.type === "order") h += '<div class="acts"><button class="btn main" data-act="check"' + (r && r.filter(function(x){ return x != null; }).length === it.statements.length ? '' : ' disabled') + '>Check</button></div>';
   else if (!res && it.type === "spot" && state.part[key] !== 2) h += '<div class="acts"><button class="btn main" data-act="part2"' + (r && r.line != null ? '' : ' disabled') + '>Next part</button></div>';
   else if (!res && it.type === "twotier" && !p2) h += '<div class="acts"><button class="btn main" data-act="part2"' + (r && r[0] != null ? '' : ' disabled') + '>Next part</button></div>';
   else if (!res) h += '<div class="acts"><button class="btn main" data-act="check"' + (needsPick(it, r) ? ' disabled' : '') + '>Check</button></div>';
@@ -548,6 +549,7 @@ function tryCard(it, key, opts){
     }
     if (it.type === "nuclide" && !res.ok) why.push("Answer: " + res.answer.A + " on top, " + res.answer.Z + " at the bottom.");
     if (it.type === "typed" && !res.ok) why.push("Accepted: " + it.accept.slice(0, 3).join(", "));
+    if (it.type === "typed" && res.ok && res.slip) why.push("It's spelled " + res.matched + ".");
     if (it.type === "spot" && !res.ok && !res.lineOk) why.unshift((it.kind === "Spot the misconception" ? "The misconception is in line " : "The error was made in line ") + (it.wrong + 1) + ".");
     h += '<div class="res ' + (res.ok ? 'ok' : 'no') + '"><span class="rt">' + (res.ok ? '✓ Correct' : '✗ Not yet') + '</span>' + (why.length ? why.map(function(w){ return '<div class="why">' + rich(String(w), v) + '</div>'; }).join('') : '') + '</div>';
     h += '<div class="fb">' + fbRich(it.feedback || '', v) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
@@ -568,8 +570,9 @@ document.addEventListener("click", function(e){
   if (f === "multi"){ r = (r || []).slice(); var p = r.indexOf(i); if (p >= 0) r.splice(p, 1); else if (it.pick === "all" || r.length < it.pick) r.push(i); state.resp[key] = r; }
   if (f === "t1" || f === "t2"){ r = (r || [null, null]).slice(); r[f === "t1" ? 0 : 1] = i; state.resp[key] = r; }
   if (/^c\d$/.test(f)){ r = (r || it.columns.map(function(){ return null; })).slice(); r[+f[1]] = i; state.resp[key] = r; }
-  if (f === "opick"){ r = (r || []).slice(); if (r.indexOf(i) < 0) r.push(i); state.resp[key] = r; }
-  if (f === "oback"){ r = (r || []).slice(); r.splice(r.indexOf(i), 1); state.resp[key] = r; }
+  // a statement goes into the first empty place; taking one back leaves its place empty, so one place can be fixed alone
+  if (f === "opick"){ r = (r || []).slice(); if (r.indexOf(i) < 0){ var gap = r.indexOf(null); if (gap >= 0) r[gap] = i; else r.push(i); } state.resp[key] = r; }
+  if (f === "oback"){ r = (r || []).slice(); r[r.indexOf(i)] = null; while (r.length && r[r.length - 1] == null) r.pop(); state.resp[key] = r; }
   if (f === "line" && state.part[key] === 2) return;
   if (f === "line"){ state.resp[key] = {line: i, fix: (r || {}).fix}; }
   if (f === "fix"){ state.resp[key] = {line: (r || {}).line, fix: i}; }
@@ -621,6 +624,7 @@ function orderBlock(it, key, v, r, res){
   }
   return h;
 }
+function it_len(card){ return itemOf(card).statements.length; }
 // drag a statement onto a place; arrow keys move a placed statement up or down
 var dragO = null;
 document.addEventListener("dragstart", function(e){ var b = e.target.closest && e.target.closest(".ostmt[draggable=true]"); if (!b) return; dragO = {key: b.closest(".card").dataset.key, i: +b.dataset.i}; e.dataTransfer.setData("text/plain", b.dataset.i); });
@@ -628,13 +632,15 @@ document.addEventListener("dragover", function(e){ var sl = dragO && e.target.cl
 document.addEventListener("drop", function(e){
   var slot = dragO && e.target.closest && e.target.closest(".ordl .slot"); if (!slot) return; e.preventDefault();
   var card = slot.closest(".card"), key = card.dataset.key; if (key !== dragO.key || state.done[key]) return;
-  var r = (state.resp[key] || []).slice(), from = r.indexOf(dragO.i); if (from >= 0) r.splice(from, 1);
-  r.splice(Math.min(+slot.dataset.slot, r.length), 0, dragO.i); state.resp[key] = r; dragO = null; paint(card, key, itemOf(card));
+  var r = (state.resp[key] || []).slice(), from = r.indexOf(dragO.i), to = +slot.dataset.slot;
+  while (r.length <= to) r.push(null);
+  var there = r[to]; r[to] = dragO.i; if (from >= 0 && from !== to) r[from] = there == null ? null : there;   // dropping on a full place swaps the two
+  while (r.length && r[r.length - 1] == null) r.pop(); state.resp[key] = r; dragO = null; paint(card, key, itemOf(card));
 });
 document.addEventListener("keydown", function(e){
   var b = e.target.closest && e.target.closest('.ordl .ostmt[data-f="oback"]'); if (!b || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
   var card = b.closest(".card"), key = card.dataset.key, r = (state.resp[key] || []).slice(), i = +b.dataset.i, p = r.indexOf(i), q = p + (e.key === "ArrowUp" ? -1 : 1);
-  if (q < 0 || q >= r.length) return; e.preventDefault(); r[p] = r[q]; r[q] = i; state.resp[key] = r; paint(card, key, itemOf(card));
+  if (q < 0 || q >= it_len(card)) return; e.preventDefault(); while (r.length <= q) r.push(null); r[p] = r[q]; r[q] = i; while (r.length && r[r.length - 1] == null) r.pop(); state.resp[key] = r; paint(card, key, itemOf(card));
   var nb = document.querySelector('.card[data-key="' + key + '"] .ordl .ostmt[data-i="' + i + '"]'); if (nb) nb.focus();
 });
 function readInputs(card, key, it){
