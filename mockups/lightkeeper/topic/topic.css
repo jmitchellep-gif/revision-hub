@@ -314,3 +314,6 @@ input,select,textarea,button{font:inherit}
 @media (max-width:760px){.qfig img{max-width:calc(100% - 16px)}}
 /* phones: exam tables keep their cells narrow so the widest bank table fits */
 @media (max-width:600px){.qtab th,.qtab td{padding:6px 5px}}
+.qlist{margin:0 0 12px;padding-left:1.3em}
+.qlist li{margin:2px 0}
+.qfig a{display:inline-block;max-width:100%}

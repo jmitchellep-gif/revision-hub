@@ -79,9 +79,11 @@ def load():
             continue
         d = json.load(open(P("data/exam/bank", f), encoding="utf-8"))
         assert not EMBARGO.search(d["paper_id"]), "embargoed paper in the repo: " + d["paper_id"]
-        for b in d["blocks"]:
+        for i, b in enumerate(d["blocks"]):
             blocks[b["id"]] = b
-        for p in d["parts"]:
+            ORDER[b["id"]] = i
+        for i, p in enumerate(d["parts"]):
+            ORDER[p["id"]] = i
             r = rows.get(p["id"])
             if r and r["in_student_bank"] == "True":
                 assert not EMBARGO.search(r["paper_id"]), p["id"]
@@ -93,9 +95,24 @@ def load():
 EARLIER = {k: v for k, v in json.load(open(P("data/exam/earlier-answers.json"), encoding="utf-8")).items() if not k.startswith("_")}
 
 
+ORDER = {}   # part or block id -> its place in its paper (the bank lists both in paper order)
+
+
 def earlier(p, parts):
-    """The earlier parts whose answers this part uses (a part listed as needing itself is a bank slip: ignored)."""
-    return [parts[n["part"]] for n in p["needs"] if "part" in n and n["part"] != p["id"] and n["part"] in parts]
+    """The earlier parts whose answers this part uses. A part listed as needing itself, or a part that comes
+    after it in the paper, is a bank slip: ignored."""
+    return [parts[n["part"]] for n in p["needs"] if "part" in n and n["part"] != p["id"] and n["part"] in parts
+            and ORDER.get(n["part"], 0) < ORDER.get(p["id"], 0)]
+
+
+DRAWN = ("draw or sketch", "label a diagram", "complete a table")
+
+
+def needs_own_drawing(p, parts):
+    """True if the part builds on something the student drew, plotted or filled in on an earlier part
+    (a graph, a normal, a table) whose answer isn't shown: without the paper in front of them it can't be done."""
+    return any(q["tags"].get("response_format") in DRAWN and not EARLIER.get(p["id"], {}).get(q["id"])
+               for q in earlier(p, parts))
 
 
 def typed_table(fig, owner):
@@ -122,6 +139,8 @@ def why_not(p, blocks, parts):
         return "figure"
     if earlier(p, parts) and not all(q["id"] in EARLIER.get(p["id"], {}) for q in earlier(p, parts)):
         return "uses an earlier answer"
+    if needs_own_drawing(p, parts):
+        return "uses the student's own drawing"
     return None
 
 
@@ -137,6 +156,19 @@ def answers(slug):
     return json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
 
 
+BLANK = re.compile(r"^[ \t]*(?:_{2,}|=[ \t]*_{2,}|\[answer lines\]|\d[ \t]+_{2,})[ \t]*$", re.M)
+ANSLINE = re.compile(r"^[^\n]{0,80}=[ \t]*_{2,}[^\n]*$", re.M)
+
+
+def unblank(t, answer_lines=False):
+    """Drop the paper's empty answer lines ("____", "= ____", "1 ____", "[answer lines]"); with answer_lines,
+    also lines such as "mean force = ____ N" (for earlier parts, whose answer lines are never filled in here)."""
+    t = BLANK.sub("", t)
+    if answer_lines:
+        t = ANSLINE.sub("", t)
+    return re.sub(r"\n{3,}", "\n\n", t).strip()
+
+
 def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
     prev = earlier(p, parts or {})
     need_blocks = []
@@ -145,13 +177,14 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
             b = blocks.get(n.get("block"))
             if b and b not in need_blocks:
                 need_blocks.append(b)
+    need_blocks.sort(key=lambda b: ORDER[b["id"]])   # in paper order: the question's stem before a sub-part's
     opts, text = [], p["text"]
     if p["mcq_key"]:
         lines = text.rstrip().split("\n")
         while lines:   # the options are the last lines: "A alpha" or "- A alpha"
             m = re.match(r"^(?:-\s*)?(?:\*\*)?([A-D])(?:\*\*)?\s+(.+)$", lines[-1].strip())
             if m:
-                opts.insert(0, [m.group(1), m.group(2)]); lines.pop()
+                opts.insert(0, [m.group(1), "" if m.group(2).strip() == m.group(1) else m.group(2)]); lines.pop()   # "A A": a letter on the diagram
             elif not lines[-1].strip():
                 lines.pop()
             else:
@@ -165,10 +198,10 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
         "paper": paper_name(p["paper_id"]), "pp": re.match(r"IG-PH-(\dP)", p["paper_id"]).group(1),
         "label": p["label"], "marks": int(p["marks"]),
         "cmd": p["tags"].get("command_word", ""), "type": p["tags"].get("question_type", ""),
-        "stem": "\n\n".join(clean(b["text"], b) for b in need_blocks if clean(b["text"], b)),
-        "text": clean(text, p), "opts": opts, "key": p["mcq_key"],
+        "stem": unblank("\n\n".join(clean(b["text"], b) for b in need_blocks if clean(b["text"], b)), True),
+        "text": unblank(clean(text, p)), "opts": opts, "key": p["mcq_key"],
         # earlier parts this one uses: their question (answer line dropped when the answer is shown) and the scheme's answer
-        "prev": [{"label": q["label"], "text": re.sub(r"\n[^\n]*_{2,}[^\n]*\s*$", "", clean(q["text"], q)) if EARLIER[p["id"]][q["id"]] else clean(q["text"], q),
+        "prev": [{"label": q["label"], "text": unblank(clean(q["text"], q), True),
                   "ans": EARLIER[p["id"]][q["id"]]} for q in prev],
         "ms": p["ms"], "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
         "po": bool(STAR_BY_ID[star].get("route")),   # Physics-only star: 4PH1 route only
@@ -217,7 +250,7 @@ def main(topics):
         if TOPICS[s["t"]] in topics:
             out[s["t"]].append(rec)
 
-    cols = ["released", "ready now", "figure", "uses an earlier answer", "paper 1P", "paper 2P", "multiple choice", "calculation", "tag unsure", "marks"]
+    cols = ["released", "ready now", "figure", "uses an earlier answer", "uses the student's own drawing", "paper 1P", "paper 2P", "multiple choice", "calculation", "tag unsure", "marks"]
     with open(P("data/exam/parts-per-star.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["topic", "star", "star name"] + cols)

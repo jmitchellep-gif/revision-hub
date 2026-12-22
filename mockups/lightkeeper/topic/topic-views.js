@@ -48,23 +48,45 @@ function rich(t){
 }
 // a picture cut from the paper: its own paragraph [[fig:<paper>/<id>|<width>|<alt>]], loaded only when it scrolls near
 var FIGRE = /^\s*\[\[fig:([\w\-]+\/[\w\-]+)\|(\d+)\|([^\]]*)\]\]\s*$/;
-function figHTML(m){ return '<figure class="qfig"><img src="fig/' + m[1] + '.webp" alt="' + esc(m[3]) + '" style="width:' + m[2] + 'px" loading="lazy" decoding="async"></figure>'; }
+// tapping a picture opens it full size in its own tab, where a phone can zoom in on small labels
+function figHTML(m){ return '<figure class="qfig"><a href="fig/' + m[1] + '.webp" target="_blank" rel="noopener"><img src="fig/' + m[1] + '.webp" alt="' + esc(m[3]) + '" style="width:' + m[2] + 'px" loading="lazy" decoding="async"></a></figure>'; }
 function noFigs(t){ return String(t || "").replace(/\[\[fig:[^\]]*\]\]/g, "").replace(/^\s+/, ""); }
-function para(t){ return String(t || "").split(/\n{2,}/).map(function(p){ var m = FIGRE.exec(p); return m ? figHTML(m) : isTable(p) ? tableHTML(p) : '<p>' + rich(p).replace(/\n/g, "<br>") + '</p>'; }).join(""); }
+function para(t){ return String(t || "").split(/\n{2,}/).map(function(p){ var m = FIGRE.exec(p); return m ? figHTML(m) : isTable(p) ? tableHTML(p) : lines(p); }).join(""); }
+// a paragraph's lines; a run of "- " lines (a method, a list of steps) becomes a list
+function lines(p){
+  var out = "", txt = [], items = [];
+  var flushT = function(){ if (txt.length) out += '<p>' + txt.map(rich).join("<br>") + '</p>'; txt = []; };
+  var flushL = function(){ if (items.length) out += '<ul class="qlist">' + items.map(function(i){ return '<li>' + rich(i) + '</li>'; }).join("") + '</ul>'; items = []; };
+  p.split("\n").forEach(function(l){ var m = /^\s*[-•]\s+(.*)$/.exec(l); if (m){ flushT(); items.push(m[1]); } else { flushL(); txt.push(l); } });
+  flushT(); flushL(); return out;
+}
 // tables typed out in the exam bank as Markdown ("| a | b |", then "|---|---|")
 function isTable(p){ var L = p.trim().split("\n"); return L.length > 1 && L.every(function(l){ return /^\s*\|.*\|\s*$/.test(l); }); }
 function tableHTML(p){
   var L = p.trim().split("\n").map(function(l){ return l.trim().replace(/^\||\|$/g, "").split("|").map(function(c){ return c.trim(); }); });
   var sep = L.length > 1 && L[1].every(function(c){ return /^:?-{3,}:?$/.test(c); }), head = sep ? L[0] : null, body = sep ? L.slice(2) : L;
   var cell = function(tag, c){ return '<' + tag + (c ? '' : ' class="blank"') + '>' + rich(c) + '</' + tag + '>'; };
-  return '<div class="qtabw"><table class="qtab">' + (head ? '<thead><tr>' + head.map(function(c){ return cell("th", c); }).join("") + '</tr></thead>' : '') +
+  return '<div class="qtabw"><table class="qtab">' + (head ? '<thead>' + headHTML(head, cell) + '</thead>' : '') +
     '<tbody>' + body.map(function(r){ return '<tr>' + r.map(function(c){ return cell("td", c); }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
+}
+// a two-row heading the bank flattened into one ("Current in A: 1 | 2 | 3 | Mean"): the group heading goes
+// over the short headings that follow it, the other headings span both rows
+function headHTML(head, cell){
+  var g = -1, m;
+  head.forEach(function(c, i){ if (g < 0 && (m = /^(.+?):\s*(\S.{0,9})$/.exec(c)) && i + 1 < head.length && head[i + 1].length <= 10) g = i; });
+  if (g < 0) return '<tr>' + head.map(function(c){ return cell("th", c); }).join("") + '</tr>';
+  var parts = /^(.+?):\s*(\S.{0,9})$/.exec(head[g]), end = g + 1;
+  while (end < head.length && head[end].length <= 10) end++;
+  var sub = [parts[2]].concat(head.slice(g + 1, end)), span = function(c){ return '<th rowspan="2">' + rich(c) + '</th>'; };
+  return '<tr>' + head.slice(0, g).map(span).join("") + '<th colspan="' + sub.length + '">' + rich(parts[1]) + '</th>' + head.slice(end).map(span).join("") + '</tr>' +
+    '<tr>' + sub.map(function(c){ return cell("th", c); }).join("") + '</tr>';
 }
 // the stem, then any earlier part this one uses: its question and the mark scheme's answer to it
 function contextHTML(p){
   return (p.stem ? '<div class="stem">' + para(p.stem) + '</div>' : '') + (p.prev || []).map(function(q){
     return '<div class="prev"><div class="plab">Part ' + esc(q.label) + '</div>' + para(q.text) + (q.ans ? '<p class="pans"><b>Answer</b> ' + rich(q.ans) + '</p>' : '') + '</div>'; }).join("");
 }
+function cap(t){ t = String(t || ""); return t.charAt(0).toUpperCase() + t.slice(1); }
 function today(){ var d = new Date(); return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]; }
 function results(){ try { return JSON.parse(localStorage.getItem(RKEY)) || []; } catch (e) { return []; } }
 function saveResult(r){ var a = results(); r.t = r.t || Date.now(); r.id = r.id || r.t + "-" + Math.random().toString(36).slice(2, 7); a.push(r); try { localStorage.setItem(RKEY, JSON.stringify(a)); } catch (e) {} }
@@ -125,7 +147,7 @@ function renderExamList(s){
   var ps = partsOf(s.id);
   var rows = ps.map(function(p){
     var l = lastFor(p.id);
-    return '<a class="prow" href="#' + s.id + '/exam/' + encodeURIComponent(p.id) + '"><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(p.cmd || p.type) + (p.opts.length ? ' · marked for you' : '') + '</span>' +
+    return '<a class="prow" href="#' + s.id + '/exam/' + encodeURIComponent(p.id) + '"><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(cap(p.cmd || p.type)) + (p.opts.length ? ' · marked for you' : '') + '</span>' +
       '<span class="txt">' + rich(noFigs(p.text).split("\n")[0]) + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span>' +
       (l ? '<span class="done">' + ic("tick") + l.got + '/' + l.of + '</span>' : '') + '</a>';
   }).join("");
@@ -221,7 +243,7 @@ function renderPart(s, pid){
   if (!p){ location.replace("#" + s.id + "/exam"); return; }
   var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1];
   var h = '<div class="headrow"><div class="grow">' + '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>' +
-    '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + esc(p.spec) + ' · ' + esc(p.cmd || p.type) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
+    '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + esc(p.spec) + ' · ' + esc(cap(p.cmd || p.type)) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
   h += '<section class="box qbox">' + questionHTML(p, st, st.committed);
   if (!st.committed) h += '<div class="acts"><button class="btn main" data-commit' + (mcq && !st.pick ? " disabled" : "") + '>' + (mcq ? "Check" : onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' + (mcq || onPaper(p) ? '' : '<span class="small">You can\'t change your answer after this.</span>') + '</div>';
   h += '</section>';
