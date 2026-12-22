@@ -1202,7 +1202,7 @@ function lbClick(e){ const b = e.target.closest('[data-lact]'); if(!b || b.disab
   if(a === 'restart' && st){ resetSim(); return; }
   if(a === 'explain'){ explainStep(); return; }
   if(a === 'ddsub' && st && st.dd && L.ph === 'dd'){ const s = ddState('lrn', st.dd);
-    if(!ddReady(st.dd, s)){ L.msg = st.dd.mode === 'tick' ? 'Tick at least one box first.' : st.dd.mode === 'word' && st.dd.typed ? 'Type a word in every gap first.' : 'Place every card first.'; renderLearn(); return; }
+    if(!ddReady(st.dd, s)){ L.msg = st.dd.mode === 'tick' ? 'Tick at least one box.' : st.dd.mode === 'word' && st.dd.typed ? 'Type a word in every gap.' : 'Place every card.'; renderLearn(); return; }
     const g = ddGrade(st.dd, s); s.marks = g.marks; s.spell = g.spell || null; L.msg = null;
     if(g.ok){ s.done = true; finishStep(); }
     else { L.tries++; if(L.tries >= 2){ L.numWrong = true; s.done = true; finishStep(); } else { const msg = ddCount(st.dd, s, g); ddClear(st.dd, s); popWasPlaying = false; showNote('', 'Not quite', `${msg}<br><b>Have another go.</b>`, 'no'); popAfter = () => renderLearn(); } }
@@ -1367,7 +1367,7 @@ function fitDDov(el){ const w = el.firstElementChild; if(!w) return; const lb = 
 addEventListener('resize', () => { const el = $('#ddov'); if(el && !el.classList.contains('hidden')) setTimeout(() => fitDDov(el), 0); });
 function checkDD(c, q){ const s = ddState('chk', q.a);
   if(q.a.gate && !q.a.gate(app.sim)){ c.hint = q.a.gateMsg || 'Use the simulation first.'; renderCheck(); return; }
-  if(!ddReady(q.a, s)){ c.hint = q.a.mode === 'tick' ? 'Tick at least one box first.' : q.a.mode === 'word' && q.a.typed ? 'Type a word in every gap first.' : 'Place every card first.'; renderCheck(); return; }
+  if(!ddReady(q.a, s)){ c.hint = q.a.mode === 'tick' ? 'Tick at least one box.' : q.a.mode === 'word' && q.a.typed ? 'Type a word in every gap.' : 'Place every card.'; renderCheck(); return; }
   const g = ddGrade(q.a, s); s.marks = g.marks; s.spell = g.spell || null; c.hint = null;
   if(g.ok){ s.done = true; solveQ(); }
   else { c.first = false; c.ddTries = (c.ddTries || 0) + 1; blip(260,.15,.05,'triangle');
@@ -1663,6 +1663,7 @@ function fLabArrow(x, y, dx, dy, col, label, o = {}){
   const len = Math.hypot(dx, dy);
   if(len < 3){ if(o.zero) pill(o.zero, x, y + (o.zy || 0), {align:'center', size:12, bar:col}); return; }
   farrow(x, y, dx, dy, col, o); if(!label) return;
+  if(o.up && Math.abs(dx) >= Math.abs(dy)){ pill(label, x + dx/2, y - o.up, {align:'center', size:o.size || 12, bar:col}); return; }
   const ux = dx/len, uy = dy/len, tx = x + dx + ux*10, ty = y + dy + uy*12;
   const sz = o.size || 12; if(Math.abs(dx) >= Math.abs(dy)) pill(label, tx, ty + (o.ly || 0), {align:dx > 0 ? 'left' : 'right', size:sz, bar:col});
   else pill(label, x + (o.lx != null ? o.lx : 12), y + dy + (dy > 0 ? 14 : -14) + (o.ly || 0), {align:o.lx != null && o.lx < 0 ? 'right' : 'left', size:sz, bar:col});
@@ -1750,10 +1751,15 @@ const AR = {forces:'Forces', res:'Resultant', vel:'Velocity', acc:'Acceleration'
 /* a dark board panel for figures drawn on the stage */
 function panelBox(x, y, w, h, title){ rr(x, y, w, h, 12); ctx.fillStyle = 'rgba(8,18,23,.92)'; ctx.fill(); ctx.strokeStyle = 'rgba(159,195,208,.25)'; ctx.lineWidth = 1.5; ctx.stroke(); if(title) txt(title, x + 12, y + 17, {size:15, w:800, color:C.muted}); }
 /* Check figure: a crate with labelled force arrows (dir: r, l, u, d). Used by many board questions. */
-function figForces(r, forces, o = {}){ const cx = r.x + r.w/2, cy = r.y + r.h/2 + (o.dy || 0), side = o.side || 110; if(o.floor !== false){ ctx.fillStyle = '#3a2b1e'; ctx.fillRect(r.x + 20, cy + side/2, r.w - 40, 10); }
+function figForces(r, forces, o = {}){ const cx = r.x + r.w/2, cy = r.y + r.h/2 + (o.dy || 0), side = o.side || (r.w < 480 ? 70 : 110); if(o.floor !== false){ ctx.fillStyle = '#3a2b1e'; ctx.fillRect(r.x + 20, cy + side/2, r.w - 40, 10); }
   if(o.draw) o.draw(cx, cy, side); else crate(cx - side/2, cy - side/2, side, o.label);
-  const sc = o.sc || 1.2; for(const f of forces){ const L = f.len != null ? f.len : Math.max(30, Math.min(170, f.N*sc)), d = {r:[1, 0], l:[-1, 0], u:[0, -1], d:[0, 1]}[f.dir];
-    const sx = cx + d[0]*side/2, sy = cy + d[1]*side/2 + (f.dir === 'r' || f.dir === 'l' ? (f.off || 0) : 0); fLabArrow(sx, sy, d[0]*L, d[1]*L, f.c, f.t, {lx:f.lx, size:o.fs || 15, w:10}); } }
+  const sc = o.sc || 1.2, len0 = f => f.len != null ? f.len : Math.max(30, Math.min(170, f.N*sc)), flat = forces.filter(f => f.dir === 'r' || f.dir === 'l');
+  /* the side arrows shrink together where they must, so each one still has its label. Beside a car the labels go above the arrows */
+  const over = !!o.draw || r.w < 480 && flat.some(f => f.t && f.t.length > 6);
+  const longest = Math.max(0, ...flat.map(f => (f.t || '').length)), k = flat.length ? Math.min(1, Math.max(30, r.w/2 - side/2 - (over ? 16 : Math.max(84, 32 + longest*9)))/Math.max(...flat.map(len0))) : 1;
+  for(const f of forces){ const L = flat.includes(f) ? Math.max(k < 1 ? 20 : 30, len0(f)*k) : len0(f), d = {r:[1, 0], l:[-1, 0], u:[0, -1], d:[0, 1]}[f.dir];
+    const sx = cx + d[0]*side/2, sy = cy + d[1]*side/2 + (f.dir === 'r' || f.dir === 'l' ? (f.off || 0) + (o.draw ? side*.3 : 0) : 0); const top = over && d[0]; fLabArrow(sx, sy, d[0]*L, d[1]*L, f.c, top ? '' : f.t, {lx:f.lx, size:o.fs || 15, w:10});
+    if(top && f.t) pill(f.t, sx + d[0]*6, sy + (o.draw ? -side*.5 : f.off > 0 ? 22 : -22), {align:d[0] > 0 ? 'left' : 'right', size:o.fs || 15, bar:f.c}); } }
 { const st = document.createElement('style'); st.textContent = `
 .ovrow2{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
 .ovrow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 14px}

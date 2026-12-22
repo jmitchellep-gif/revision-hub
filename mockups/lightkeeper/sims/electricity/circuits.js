@@ -57,8 +57,8 @@ function eNb(x){ if(typeof x === 'string') return eNbS(x); if(!x || typeof x !==
 const ePlotW = () => Math.round((W - 36)*.34);
 /* a phone has one column: two panels go one above the other, and the stage is drawn taller (core/phone.js asks phoneH) */
 const ePhone = () => W < 600;
-/* the space above the controls as two panels. f = the first one's share of the width; fh = its share of the height on a phone */
-function eSplit(f, fh = .48, ctl = 164){ const h = H - ctl - 24; if(ePhone()){ const a = Math.round((h - 12)*fh); return [{x:12, y:12, w:W - 24, h:a}, {x:12, y:24 + a, w:W - 24, h:h - 12 - a}]; } const w1 = Math.round((W - 36)*f); return [{x:12, y:12, w:w1, h}, {x:24 + w1, y:12, w:W - 36 - w1, h}]; }
+/* the space above the controls as two panels. f = the first one's share of the width; fh = its share of the height on a phone, where it goes below the other, next to the controls */
+function eSplit(f, fh = .48, ctl = 164){ const h = H - ctl - 24; if(ePhone()){ const a = Math.round((h - 12)*fh); return [{x:12, y:h + 12 - a, w:W - 24, h:a}, {x:12, y:12, w:W - 24, h:h - 12 - a}]; } const w1 = Math.round((W - 36)*f); return [{x:12, y:12, w:w1, h}, {x:24 + w1, y:12, w:W - 36 - w1, h}]; }
 const ePlotRows = P => 84 + Math.max(P.rows.length, 5)*28;
 /* a message cut into lines that fit */
 const wrapT = (s, w, z) => { const out = []; let l = ''; for(const x of s.split(' ')){ const t = l ? l + ' ' + x : x; if(l && tw(t, z, 700) > w){ out.push(l); l = x; } else l = t; } out.push(l); return out; };

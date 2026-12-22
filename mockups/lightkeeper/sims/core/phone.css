@@ -48,3 +48,14 @@ body{overflow:auto}
 }
 @media (min-width:761px){.phseg{display:none}}
 @media (max-width:760px){.checkbar .cb-top{flex-wrap:wrap;gap:6px}}
+@media (max-width:760px){
+.rail .tile .tag,.rail .tag,#beyBtn .bk,#beyBtn b,.awcur,.awcur span,.lb-tag,.cb-top *,.lb-foot *,.lb-btns *,.ikb,.why.info .xb,#task *,#readoutCard *,#fbdCard,#fbdCard *,.fbdh,.fbdh *,.fbd *{font-size:1rem !important;letter-spacing:0}
+.rail .tile{flex-basis:118px}
+.ovbox .tiles.one3 .tile{min-height:44px !important}
+.ovctl.multi .ovbox[data-box="set"],.ovctl.multi .ovbox[data-box="sup"]{order:-1}
+#ddov .ddc,#ddov .ddz,#ddov .ddt{font-size:1rem;min-height:44px}
+#ddov .ddz .zl,#ddov .zl{font-size:1rem !important}
+#beyBtn{height:auto;padding:6px 14px;align-items:flex-start}
+.ddlab .spot .ddz{min-width:92px}
+.ddlab .spot .ddc{white-space:normal;max-width:112px;padding:4px 8px !important;text-align:center;line-height:1.15}
+}
