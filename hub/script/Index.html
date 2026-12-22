@@ -44,6 +44,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
 .bar{height:6px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--info)}
 .fl{color:var(--warn);font-weight:700;white-space:nowrap}
 .none{color:var(--dim)}
+.sort{position:relative;background:none;border:0;border-radius:6px;padding:12px 0 2px;min-height:0;vertical-align:bottom;color:inherit;font-weight:700;text-align:inherit;white-space:inherit}.sort:hover{color:var(--ink);text-decoration:underline}.sort i{position:absolute;margin-left:2px;padding-top:7px;font:700 11px/1 sans-serif;font-style:normal;color:var(--ink)}th[aria-sort]{vertical-align:bottom}th[aria-sort$=ending]{color:var(--ink)}button[aria-pressed=true]{background:var(--sel);border-color:var(--sel-edge)}
 .stack{display:flex;height:26px;border-radius:6px;overflow:hidden;min-width:170px;background:rgba(255,255,255,.06)}
 .stack i{font-style:normal;padding:0 3px;font-size:16px;font-weight:800;display:grid;place-items:center;color:#03050d;min-width:max-content}
 .s0{background:transparent;color:var(--mut)!important}.s1{background:#7f8bb5}.s2{background:#56B4E9}.s3{background:#fff3c4}
@@ -62,7 +63,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
    and the Sheet. A teacher gets the teacher view, which never leaves this page, so names stay inside school Google. */
 (function () {
   'use strict';
-  var app = document.getElementById('app'), START = null, AS = null, C = null, S = null, CLS = '', TAB = 'class', TOPIC = 0, ALL = false, SORT = 'spec';
+  var app = document.getElementById('app'), START = null, AS = null, C = null, S = null, CLS = '', TAB = 'class', TOPIC = 0, ALL = false, GROUP = true, ORD = { grid: ['name', 1], stars: ['spec', 1], one: ['spec', 1] };     // ORD: the column each table is sorted by, and which way
   var ORIGIN = '*', SENT = false;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function call(name, args, ok, bad) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(bad || oops); r[name].apply(r, args); }
@@ -130,7 +131,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
   /** Draw again without losing the reader's place or the keyboard's. */
   function draw(html, top) {
     var a = document.activeElement, id = a && a.id ? '#' + a.id : '', b = document.querySelector('.t');
-    if (a && a.dataset) ['tab', 'sort', 'act', 'student'].forEach(function (k) { if (a.dataset[k]) id = '[data-' + k + '="' + a.dataset[k] + '"]'; });
+    if (a && a.dataset) ['tab', 'act', 'student'].forEach(function (k) { if (a.dataset[k]) id = '[data-' + k + '="' + a.dataset[k] + '"]'; });
     var y = top == null ? b ? b.scrollTop : 0 : top;
     app.innerHTML = html;
     b = document.querySelector('.t'); if (b) b.scrollTop = y;
@@ -159,47 +160,64 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     return g.length ? '<section class="box"><div class="head" style="margin:0"><h2 style="flex:1;margin:0">Worth a look</h2>' + (more ? '<button data-act="all" aria-expanded="' + ALL + '">' + (ALL ? 'Show fewer' : 'Show all') + '</button>' : '') + '</div><div class="need">' + g.join('') + '</div></section>' : '';
   }
 
+  /** A column heading that sorts its table: once for lowest first, again for highest first. */
+  function th(tbl, key, label, cls, full) {
+    var on = ORD[tbl][0] === key, up = ORD[tbl][1] > 0;
+    return '<th' + (cls ? ' class="' + cls + '"' : '') + ' aria-sort="' + (on ? up ? 'ascending' : 'descending' : 'none') + '"><button class="sort" id="by-' + tbl + '-' + key + '" data-by="' + tbl + ' ' + key + '"' + (full ? ' title="' + full + '" aria-label="' + full + '"' : '') + '>' + label + '<i aria-hidden="true">' + (on ? up ? '▲' : '▼' : '') + '</i></button></th>';
+  }
+  /** Sorted copy. Rows with nothing in that column always go last; ties keep the order they had. */
+  function sorted(l, tbl, get) {
+    var key = ORD[tbl][0], dir = ORD[tbl][1], f = get[key] || (/^t\d$/.test(key) ? function (s) { var t = s.topics[key[1]]; return t.tried ? t.lit / t.total : null; } : null);
+    return l.map(function (x, i) { return [f ? f(x) : i, i, x]; }).sort(function (a, b) {
+      if (a[0] == null || b[0] == null) return (a[0] == null) - (b[0] == null) || a[1] - b[1];
+      return (typeof a[0] === 'string' ? a[0].localeCompare(b[0], 'en-GB', { numeric: true }) : a[0] - b[0]) * dir || a[1] - b[1];
+    }).map(function (x) { return x[2]; });
+  }
+
   function grid() {
     if (!C.students.length) return '<section class="box">No students in this class.</section>';
-    return '<section class="box wide"><h2>Key ideas lit, by topic</h2><table class="grid"><thead><tr><th>Student</th>' + C.topics.map(function (t, i) { return '<th class="tpc" title="' + SHORT[i] + '" aria-label="' + SHORT[i] + '">' + (i + 1) + '. ' + SHORT[i].slice(0, 3) + '</th>'; }).join('') + '<th class="num">Lit</th><th class="num">Due for review</th><th class="num">Rated</th><th class="num">Target</th><th class="seen">Last worked</th></tr></thead><tbody>' +
-      C.students.map(function (s) {
-        return '<tr><td><button class="link" data-student="' + esc(s.email) + '">' + esc(s.name) + '</button><div class="cap">' + esc(s.cls) + (s.route === '4SD0' ? ' · Double Award' : ' · Physics') + '</div></td>' +
-          s.topics.map(function (t) { return '<td class="cell">' + (t.tried ? '<b>' + t.lit + '</b> / ' + t.total + '<div class="bar"><i style="width:' + 100 * t.lit / t.total + '%"></i></div>' : '<span class="none">–</span>') + '</td>'; }).join('') +
-          '<td class="num"><b>' + s.lit + '</b> / ' + s.total + '</td><td class="num">' + s.fading + '</td><td class="num">' + s.rated + ' / ' + s.total + '</td><td class="num">' + (s.target || '–') + '</td><td class="seen">' + (s.inactive ? '<span class="fl">' : '<span>') + (s.last ? date(s.last) : 'No work yet') + '</span></td></tr>';
-      }).join('') + '</tbody></table></section>';
+    var many = !CLS && C.classes.length > 1, L = sorted(C.students, 'grid', { name: function (s) { return s.name; }, lit: function (s) { return s.lit / s.total; }, due: function (s) { return s.fading; }, rated: function (s) { return s.rated / s.total; }, target: function (s) { return s.target; }, last: function (s) { return s.last; } });
+    function row(s) {
+      return '<tr><td><button class="link" data-student="' + esc(s.email) + '">' + esc(s.name) + '</button><div class="cap">' + esc(s.cls) + (s.route === '4SD0' ? ' · Double Award' : ' · Physics') + '</div></td>' +
+        s.topics.map(function (t) { return '<td class="cell">' + (t.tried ? '<b>' + t.lit + '</b> / ' + t.total + '<div class="bar"><i style="width:' + 100 * t.lit / t.total + '%"></i></div>' : '<span class="none">–</span>') + '</td>'; }).join('') +
+        '<td class="num"><b>' + s.lit + '</b> / ' + s.total + '</td><td class="num">' + s.fading + '</td><td class="num">' + s.rated + ' / ' + s.total + '</td><td class="num">' + (s.target || '–') + '</td><td class="seen">' + (s.inactive ? '<span class="fl">' : '<span>') + (s.last ? date(s.last) : 'No work yet') + '</span></td></tr>';
+    }
+    var groups = many && GROUP ? C.classes.concat(L.some(function (s) { return !s.cls; }) ? [''] : []) : null;
+    return '<section class="box wide"><div class="head" style="margin:0"><h2 style="flex:1;margin:0">Key ideas lit, by topic</h2>' + (many ? '<button data-act="group" aria-pressed="' + GROUP + '">Group by class</button>' : '') + '</div><table class="grid"><thead><tr>' + th('grid', 'name', 'Student') +
+      C.topics.map(function (t, i) { return th('grid', 't' + i, (i + 1) + '. ' + SHORT[i].slice(0, 3), 'tpc', SHORT[i]); }).join('') + th('grid', 'lit', 'Lit', 'num') + th('grid', 'due', 'Due for review', 'num') + th('grid', 'rated', 'Rated', 'num') + th('grid', 'target', 'Target', 'num') + th('grid', 'last', 'Last worked', 'seen') + '</tr></thead><tbody>' +
+      (groups ? groups.map(function (c) { var l = L.filter(function (s) { return s.cls === c; }); return l.length ? '<tr><th class="tp" colspan="14" scope="rowgroup">' + (esc(c) || 'No class') + ' <span class="cap">' + plural(l.length, 'student') + '</span></th></tr>' + l.map(row).join('') : ''; }).join('') : L.map(row).join('')) + '</tbody></table></section>';
   }
 
   function stars() {
-    var L = C.stars.filter(function (s) { return s.students && (!TOPIC || s.t === TOPIC); });
-    if (SORT === 'low') L = L.filter(function (s) { return s.pct != null; }).sort(function (a, b) { return a.pct - b.pct; });
-    if (SORT === 'over') L = L.filter(function (s) { return s.over; }).sort(function (a, b) { return b.over - a.over; });
+    var L = sorted(C.stars.filter(function (s) { return s.students && (!TOPIC || s.t === TOPIC); }), 'stars', { lit: function (s) { return (s.stages[2] + s.stages[3]) / s.students; }, due: function (s) { return s.fading; }, level: function (s) { return s.level; }, pct: function (s) { return s.pct; }, over: function (s) { return s.over; } });
+    if (ORD.stars[0] === 'spec' && ORD.stars[1] < 0) L.reverse();
     return '<section class="box wide"><div class="head"><select id="topic" aria-label="Topic"><option value="0">All topics</option>' + C.topics.map(function (t, i) { return '<option value="' + (i + 1) + '"' + (TOPIC === i + 1 ? ' selected' : '') + '>' + SHORT[i] + '</option>'; }).join('') + '</select>' +
-      '<span class="seg">' + [['spec', 'Course order'], ['low', 'Lowest results first'], ['over', 'Rated high, scored low']].map(function (x) { return '<button data-sort="' + x[0] + '" aria-pressed="' + (SORT === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</span></div>' +
-      '<div class="key">' + stageKey(C.stages) + '</div>' +
-      (L.length ? '<table><thead><tr><th>Key idea</th><th>Students at each stage</th><th class="num">Due for review</th><th class="num">Average rating</th><th class="num">Average result</th><th class="num">Rated high, scored low</th></tr></thead><tbody>' +
+      '<div class="key" style="margin:0">' + stageKey(C.stages) + '</div></div>' +
+      (L.length ? '<table><thead><tr>' + th('stars', 'spec', 'Key idea') + th('stars', 'lit', 'Students at each stage') + th('stars', 'due', 'Due for review', 'num') + th('stars', 'level', 'Average rating', 'num') + th('stars', 'pct', 'Average result', 'num') + th('stars', 'over', 'Rated high, scored low', 'num') + '</tr></thead><tbody>' +
       L.map(function (s) {
         return '<tr><td><b>' + nm(s.n) + '</b><div class="cap">' + SHORT[s.t - 1] + ' · ' + s.pts.join(', ') + (s.route ? ' · Physics only' : '') + '</div></td><td><div class="stack" role="img" aria-label="' + s.stages.map(function (n, i) { return n + ' ' + C.stages[i][0].toLowerCase(); }).join(', ') + '">' +
           s.stages.map(function (n, i) { return n ? '<i class="s' + i + '" style="flex:' + n + '">' + n + '</i>' : ''; }).join('') + '</div></td><td class="num">' + s.fading + '</td><td class="num">' + (s.level == null ? '<span class="none">–</span>' : s.level.toFixed(1)) + '</td><td class="num">' + (s.pct == null ? '<span class="none">–</span>' : s.pct + '%') + '</td><td class="num">' + (s.over ? '<span class="fl">' + s.over + '</span>' : '0') + '</td></tr>';
       }).join('') + '</tbody></table>' : '<p class="cap">None.</p>') + '</section>';
   }
 
-  function openStudent(email) { var back = here(), was = S; busy('Reading their work…'); call('api_student', [email], function (r) { S = r; student(); }, function (e) { S = was; back(e); }); }
-  function student() {
+  function openStudent(email) { var back = here(), was = S; busy('Reading their work…'); call('api_student', [email], function (r) { S = r; student(0); }, function (e) { S = was; back(e); }); }
+  function student(top) {
     var names = {}; S.stars.forEach(function (s) { names[s.id] = s.n; });
-    var rows = '';
-    S.topics.forEach(function (t, i) {
-      var L = S.stars.filter(function (s) { return s.t === i + 1; });
-      if (!L.length) return;
-      rows += '<tr><th class="tp" colspan="5" scope="rowgroup">' + SHORT[i] + '</th></tr>' + L.map(function (s) {
-        var v = S.state[s.id];
-        return '<tr><td>' + nm(s.n) + '</td><td class="stage">' + (v.stage ? S.stages[v.stage][0] : '<span class="none">' + S.stages[0][0] + '</span>') + '</td><td class="num">' + (v.level == null ? '<span class="none">–</span>' : v.level) + '</td><td class="num">' + (v.pct == null ? '<span class="none">–</span>' : v.pct + '%') + '</td><td>' +
-          ([v.fading ? 'Due for review' : '', v.flag === 'over' ? '<span class="fl">Rated high, scored low</span>' : v.flag === 'under' ? 'Better than they think' : ''].filter(String).join('<br>') || (v.due ? 'Next check ' + date(v.due) : '')) + '</td></tr>';
-      }).join('');
-    });
-    app.innerHTML = '<div class="t"><div class="in"><header class="head"><button data-act="class">Back to the class</button><h1>' + esc(S.name) + '</h1><span class="cap">' + esc(S.cls) + (S.route === '4SD0' ? ' · Double Award' : ' · Physics') + ' · Target ' + (S.target || 'not set') + ' · ' + (S.last ? 'Last worked ' + date(S.last) : 'No work yet') + '</span><button data-act="as">Open their website</button></header>' +
-      '<div class="two"><section class="box wide"><table><thead><tr><th>Key idea</th><th>Stage</th><th class="num">Rating</th><th class="num">Recent results</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table></section>' +
+    function row(s) {
+      var v = S.state[s.id];
+      return '<tr><td>' + nm(s.n) + '</td><td class="stage">' + (v.stage ? S.stages[v.stage][0] : '<span class="none">' + S.stages[0][0] + '</span>') + '</td><td class="num">' + (v.level == null ? '<span class="none">–</span>' : v.level) + '</td><td class="num">' + (v.pct == null ? '<span class="none">–</span>' : v.pct + '%') + '</td><td>' +
+        ([v.fading ? 'Due for review' : '', v.flag === 'over' ? '<span class="fl">Rated high, scored low</span>' : v.flag === 'under' ? 'Better than they think' : ''].filter(String).join('<br>') || (v.due ? 'Next check ' + date(v.due) : '')) + '</td></tr>';
+    }
+    // in course order under topic headings; sorted by any other column, one list
+    var of = function (k) { return function (s) { return S.state[s.id][k]; }; }, L = sorted(S.stars, 'one', { stage: of('stage'), level: of('level'), pct: of('pct'), due: of('due') });
+    var rows = ORD.one[0] !== 'spec' ? L.map(row).join('') : S.topics.map(function (t, i) {
+      var l = L.filter(function (s) { return s.t === i + 1; });
+      return l.length ? '<tr><th class="tp" colspan="5" scope="rowgroup">' + SHORT[i] + '</th></tr>' + l.map(row).join('') : '';
+    }).join('');
+    draw('<div class="t"><div class="in"><header class="head"><button data-act="class">Back to the class</button><h1>' + esc(S.name) + '</h1><span class="cap">' + esc(S.cls) + (S.route === '4SD0' ? ' · Double Award' : ' · Physics') + ' · Target ' + (S.target || 'not set') + ' · ' + (S.last ? 'Last worked ' + date(S.last) : 'No work yet') + '</span><button data-act="as">Open their website</button></header>' +
+      '<div class="two"><section class="box wide"><table><thead><tr>' + th('one', 'spec', 'Key idea') + th('one', 'stage', 'Stage') + th('one', 'level', 'Rating', 'num') + th('one', 'pct', 'Recent results', 'num') + th('one', 'due', 'Status') + '</tr></thead><tbody>' + rows + '</tbody></table></section>' +
       '<div><section class="box"><h2>Results so far</h2><table><tbody>' + S.marks.map(function (m) { return '<tr><td><b>' + m.name + '</b>' + (m.auto == null ? '' : '<div class="cap">' + m.auto + '% automarked</div>') + '</td><td class="num">' + (m.pct == null ? '<span class="none">–</span>' : '<b>' + m.pct + '%</b>') + '</td></tr>'; }).join('') + '</tbody></table></section>' +
-      '<section class="box"><h2>Latest results</h2>' + (S.results.length ? '<table><tbody>' + S.results.map(function (r) { return '<tr><td><b>' + nm(names[r.star] || r.star) + '</b><div class="cap">' + esc(r.kind === 'Teacher exam' ? r.name : r.kind) + (r.auto ? '' : ', self-marked') + ' · ' + date(r.t) + '</div></td><td class="num">' + r.got + ' / ' + r.of + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="cap">None yet.</p>') + '</section></div></div></div></div>';
+      '<section class="box"><h2>Latest results</h2>' + (S.results.length ? '<table><tbody>' + S.results.map(function (r) { return '<tr><td><b>' + nm(names[r.star] || r.star) + '</b><div class="cap">' + esc(r.kind === 'Teacher exam' ? r.name : r.kind) + (r.auto ? '' : ', self-marked') + ' · ' + date(r.t) + '</div></td><td class="num">' + r.got + ' / ' + r.of + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="cap">None yet.</p>') + '</section></div></div></div></div>', top);
   }
 
   document.addEventListener('click', function (e) {
@@ -207,7 +225,12 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     var d = b.dataset;
     if (d.student) { PLACE = document.querySelector('.t').scrollTop; OPENED = d.student; openStudent(d.student); }
     else if (d.tab) { TAB = d.tab; teacher(0); }
-    else if (d.sort) { SORT = d.sort; teacher(); }
+    else if (d.by) {
+      var q = d.by.split(' '), o = ORD[q[0]];
+      ORD[q[0]] = [q[1], o[0] === q[1] ? -o[1] : 1];
+      if (q[0] === 'one') student(); else teacher();
+    }
+    else if (d.act === 'group') { GROUP = !GROUP; teacher(); }
     else if (d.act === 'all') { ALL = !ALL; teacher(); }
     else if (d.act === 'refresh') loadClass();
     else if (d.act === 'class') { if (C) { S = null; teacher(PLACE); var f = document.querySelector('td [data-student="' + OPENED + '"]'); if (f) f.focus({ preventScroll: true }); } else loadClass(); }
@@ -218,7 +241,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     }
     else if (d.act === 'back') {
       b.disabled = true;
-      call('api_student', [AS], function (r) { AS = null; START = null; C = null; S = r; student(); }, function () { b.disabled = false; b.textContent = 'No connection. Try again'; });
+      call('api_student', [AS], function (r) { AS = null; START = null; C = null; S = r; student(0); }, function () { b.disabled = false; b.textContent = 'No connection. Try again'; });
     }
   });
   document.addEventListener('change', function (e) {

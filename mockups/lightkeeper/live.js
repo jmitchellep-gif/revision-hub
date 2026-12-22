@@ -289,7 +289,7 @@
     warmed[u] = Date.now();
     fetch(u).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
       var topic = (u.match(/questions\/index\.html\?topic=(\w+)/) || [])[1], list = topic ? [topic + '-data.js'] : [];
-      t.replace(/<(?:script src|link rel="stylesheet" href)="([^":?]+\.(?:js|css))"/g, function (_, f) { list.push(f); });
+      t.replace(/<(?:script src|link rel="stylesheet" href)="([\w./-]+\.(?:js|css))"/g, function (_, f) { list.push(f); });
       list.forEach(function (f) { var a = new URL(f, u).href; if (Date.now() - (warmed[a] || 0) < 480000) return; warmed[a] = Date.now(); fetch(a).catch(function () {}); });
     }).catch(function () {});
   }

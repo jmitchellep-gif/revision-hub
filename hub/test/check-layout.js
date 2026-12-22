@@ -18,10 +18,11 @@ const STATES = [
   ['home-fading', S('chloe'), async f => { await f.click('[data-fading]'); await f.waitForTimeout(200); }],
   ['home-hover', S('chloe'), async f => { await f.hover('.tp .st a >> nth=9'); }],
   ['teacher-class', '', null, true], ['teacher-one-class', '', async p => { await p.selectOption('#cls', '11B'); await p.waitForTimeout(300); }, true],
+  ['teacher-sorted', '', async p => { await p.click('[data-by="grid lit"]'); await p.click('[data-act=group]'); }, true], ['teacher-student-sorted', '', async p => { await p.click('td [data-student^=kavya]'); await p.waitForTimeout(300); await p.click('[data-by="one pct"]'); }, true],
   ['teacher-all', '', async p => { await p.click('[data-act=all]'); }, true],
   ['teacher-ideas', '', async p => { await p.click('[data-tab=stars]'); }, true],
-  ['teacher-low', '', async p => { await p.click('[data-tab=stars]'); await p.click('[data-sort=low]'); }, true],
-  ['teacher-over', '', async p => { await p.click('[data-tab=stars]'); await p.click('[data-sort=over]'); await p.selectOption('#topic', '1'); }, true],
+  ['teacher-low', '', async p => { await p.click('[data-tab=stars]'); await p.click('[data-by="stars pct"]'); }, true],
+  ['teacher-over', '', async p => { await p.click('[data-tab=stars]'); await p.click('[data-by="stars over"]'); await p.click('[data-by="stars over"]'); await p.selectOption('#topic', '1'); }, true],
   ['teacher-student', '', async p => { await p.click('td [data-student^=kavya]'); await p.waitForTimeout(300); }, true],
   ['teacher-student-empty', '', async p => { await p.click('td [data-student^=isla]'); await p.waitForTimeout(300); }, true],
   ['teacher-their-website', '', async p => { await p.click('td [data-student^=kavya]'); await p.waitForTimeout(300); await p.click('[data-act=as]'); await p.waitForTimeout(1500); }, true]
