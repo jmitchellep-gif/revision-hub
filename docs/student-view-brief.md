@@ -1,71 +1,116 @@
 # Student view: brief
 
-**Draft, Tue 22 Dec 2026.** Rows marked **John's choice** are waiting for his answer and show the recommendation. For ChatGPT (the look), "Polish Home, galaxy and rocket" and "Build a better working hub" (the build). Nothing here is built yet.
+**Ready for ChatGPT, Tue 22 Dec 2026.** ChatGPT designs the look. Claude builds it as one clickable route: Home, topic, star, questions, result, next task. Nothing here is built yet.
+
+**John, 22 Dec:** "It needs to be somewhere inviting (not black), clear visuals, easy to navigate. Info should be useful, or not exist." He asked us to take the initiative, so choices marked *ours* are working choices he can change.
+
+Layout sketch, not the look: `/mnt/project-files/student-view/home-four-moments-sketch.png` in the project files.
+
+## Who it's for
+
+Students aged 14 to 16, usually on a school or home laptop, often tired, often with 20 minutes. Within five seconds of opening any page they should know what to do next.
+
+## The feel
+
+- **Working pages are light and inviting** (*our reading of "not black"*): topic, star, questions, results and tools.
+- **The galaxy, star chart and launch keep their night sky.** They should feel like somewhere special to go.
+- **Home sits between the two.** ChatGPT: please propose what is most inviting here. Story on and story off share one layout; story mode changes the picture, words and rewards, not where things are (John).
+- Same family as the teacher view: same colours, type and controls.
+- Real warmth without childishness: no cartoon characters, no confetti.
 
 ## Every page
 
-- One top bar everywhere: Home, Topics, Exam questions, Labs, Skills, Plan, then Tools and the student's name.
-- Tools open beside the work on every page, Star checks, topic pages, labs and skills included.
-- One gold button per page, and it is always the suggested next step.
-- One set of star symbols (visual guide, section 9) on every page.
+- One top bar: Home, Topics, Exam questions, Labs, Skills, Plan, then Tools and the student's name.
+- Tools (calculator, equations, specification) open beside the work on every page.
+- One gold button, and it is always the suggested next step.
+- **The usefulness test:** if a student wouldn't do anything differently after seeing it, it isn't there.
 
-## Home
+## The route
 
-**Decided (John, 22 Dec):** one layout for story on and story off. The hub's plain Home goes. Story mode changes the picture, the words and the rewards, not where things are.
+### 1. Home
 
-| Part | Shows | Behind a click |
+| Part | Shows | Why a student needs it |
 | --- | --- | --- |
-| Next | One task, its size or reason in a few words, two "Or" choices | All reviews due |
-| Topics | One row per topic, with the four measures below | Everything for that topic, star by star |
-| Results | Exam questions, Labs, Skills: one fact each | Their own pages |
+| Next | One task, why it's suggested, and its length. Two "Or" choices | Starts work at once |
+| Topics | One row per topic, with the four measures below | Shows where to put the time |
+| Three links | Exam questions: marks so far and when last done. Labs: the next one to do. Skills: the one that needs most work | A way in to each, with a reason |
 
-Latest results, the star-by-star rows and the key move to the topic pages and Progress. With the story on, the topics are the eight display cases in the picture.
+Fits a laptop screen without scrolling. On a phone, Next comes first and the rest sits behind buttons.
 
-### Each topic's measures
+### 2. Topic
+
+- Its four measures at the top, then its stars once, by name, lowest results first. Each shows its stage, confidence and latest result.
+- The suggested star is the gold button. The topic review is an ordinary button unless it's the suggestion.
+
+### 3. Star, one step at a time (*ours*)
+
+- Four steps: **Learn, Practise, Check, Exam questions.** The suggested one is open. Any step can be opened in any order.
+- Practise holds Spot the error and the lab.
+- Past results and the forgetting curve sit behind "Your results".
+- Rating confidence stays at the top: numbers 1 to 5 only, with a key.
+
+### 4. Questions
+
+- Start opens question 1, with no second "Start" page (*ours*).
+- One question on screen, large, with progress such as "2 of 5".
+- Right: a tick. Wrong: a cross on the student's own choice, the right answer, and why.
+
+### 5. Result, then the next task (*ours*)
+
+- The score, what changed ("Now a main-sequence star"), and what to look at again, if anything.
+- One gold button for the next task, by name. "Finish" beside it goes to Home.
+
+## Each topic's measures
 
 **John, 22 Dec:** students see their average confidence for each topic beside that topic's other measures, and click to open and see everything.
 
 | Measure | Shown as | Notes |
 | --- | --- | --- |
-| Stars lit | Bar and count, 12 / 16 | Plain bar: a topic not taught yet shouldn't look like a failure (suggested) |
+| Stars lit | Bar and count, 12 / 16 | Plain bar: a topic not taught yet shouldn't look like a failure (*ours*) |
 | Confidence | Average of their ratings, 3.4 | Rated stars only |
-| Exam questions | Marks gained out of marks tried, as a % | Answers they marked themselves count here; the topic page shows the share automarked |
+| Exam questions | Marks gained out of marks tried, as a % | Includes answers they marked themselves; the topic page shows the share automarked |
 | Teacher marks | Latest teacher-marked work on that topic, as a % | The topic page gives its date |
 
-- Colours match the teacher view: red under 40%, dark blue from 40%, light blue from 60%, green from 80%. The number always shows. The cut-offs are a guess from the teacher sketch.
-- Average confidence: red under 2.5, dark blue under 3.5, green from 3.5 (suggested). The 1 to 5 rating buttons keep their agreed red, amber and green.
-- Nothing yet is an empty dashed box, never 0%.
-- The teacher view is still being settled with John. If its measures or colours change, these change too.
-- Clicking a topic opens its page. Each star shows its own confidence and results, lowest first, the same as the teacher view.
-- With the story on, the rows sit on a solid panel over the picture.
+| Band | Marks | Confidence | Teacher sketch colour |
+| --- | --- | --- | --- |
+| Red | Under 40% | Under 2.5 | `#C62828` |
+| Dark blue | 40% to 59% | 2.5 to 3.4 | `#0072B2` |
+| Light blue | 60% to 79% | None | `#6CC4F5` |
+| Green | 80% and over | 3.5 and over | `#5BD75B` |
 
-## Four moments
+- Red, two blues and green are John's choice. The cut-offs and exact shades are ours, and must be easy to tell apart on a light page.
+- The number is always there, so nobody has to tell red from green.
+- The 1 to 5 rating buttons keep their agreed red, amber and green.
+- Nothing yet is an empty box, never 0%.
+- The teacher view is still changing. Whatever it settles on, this follows.
 
-| Moment | Next shows | What changes |
+## Four moments to design for
+
+| Moment | Next shows | What else changes |
 | --- | --- | --- |
-| First visit | Set your target grade, then rate one topic, then a first Star check | Topics are empty; no scores |
+| First visit | Set your target grade, then rate one topic, then a first Star check | Topics are empty and still look inviting |
 | A normal 20 minutes | The top suggestion | Nothing |
-| Back after a week | The longest-faded star, then up to two more | No count of what is overdue, and nothing earned is lost |
-| Night before a test | The test's name; the student's lowest results in that topic, then exam questions on it | Other topics are dimmed but still open |
+| Back after a week | The longest-faded star, then up to two more | No count of what is overdue; nothing earned is lost |
+| Night before a test | The test's name; lowest results in that topic, then exam questions on it | Other topics are quieter but still open |
 
-Suggested, not confirmed by John: the student adds a test (date and topic) in Plan. Teachers setting one for a class comes later. It needs new saving.
+The student adds a test's date and topic in Plan (*ours*; needs new saving).
 
-## A session
+## Rules the design keeps
 
-- Start opens the first question. No second "Start" page.
-- **John's choice:** a finished task shows the result and what changed, then one gold button for the next task, with "Finish" beside it.
-- A student who wants a set length uses Plan.
+- Colour never carries meaning alone. No instruction text. Hover detail goes beside its label.
+- Star names: Nebula, Protostar, Igniting star, Main-sequence star; Fading when due for review. Story off: Not started, Started, Getting there, Strong; "Due for review". One symbol set everywhere (`docs/visual-guide.md`, section 9).
+- "Website", not "app". "Review", not "Rescue".
+- Equations stay on one line, with = signs lined up.
+- Sizes: 1470, 1280 and 1180 wide on laptops; 390 on phones.
 
-## Star page
+## What we need from ChatGPT
 
-**John's choice:** one step at a time: Learn, Practise, Check, Exam questions. The suggested step opens first and any step can be opened. Practise holds Spot the error and the lab. The forgetting curve and evidence sit behind "Your results".
+1. One recommended look, not a choice of several, for five screens: Home, topic, star, a question, and a result.
+2. Home with story on and with story off.
+3. Colours for light pages, with text contrast of at least 4.5 to 1.
+4. Real words and numbers from this brief. No made-up features.
 
-## Topic page
-
-- The list of stars appears once, not in both a side menu and a table.
-- The topic review is gold only when it is the suggested next step.
-
-## Faults found on the walk-through (22 Dec)
+## Faults found on the walk-through (22 Dec), to fix in the build
 
 1. "Start Star check" on Home opens a page with another "Start Star check".
 2. A Star check ends with "New Star check" or "Back to the star page", never the next task.
@@ -74,3 +119,4 @@ Suggested, not confirmed by John: the student adds a test (date and topic) in Pl
 5. A star page is about 1,900 to 2,100 px tall, in panels of equal weight.
 6. Learn repeats each specification point in a second line (corrections T6).
 7. A new student whose only marks are from a test can be greeted with "Your recent results are 0%".
+8. The topic page lists every star twice, in a side menu and in a table.
