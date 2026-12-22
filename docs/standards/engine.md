@@ -57,11 +57,12 @@ Home (`student.js`) · Question bank (what a Star check saves) · Exam practice 
 
 ## Tasks
 
-State on Tue 22 Dec: saving, star rules and Sheet code under way.
+State on Tue 22 Dec, 2:50 PM: paused until the evening. Pushed: saving, sign-in, star rule, signed-in Home, teacher view. Nothing is on Google yet.
 
-1. Apps Script code in the repo (`hub/`).
-2. Stars, stages and route flags in the Sheet.
-3. Save ratings, Star checks, lab results and exam marks; test with 30 at once.
-4. Caching, timed before and after.
-5. Signed-in student Home, then the basic teacher view.
-6. Pilot checklist: 1 class, 1 topic, 2 weeks.
+1. Fix the code review's findings (list in the project files: `revision-hub/reviews/hub-code-review-22-dec.md`). First: exam questions and topic reviews stopped saving when `topic-views.js` began giving results their own ids.
+2. Gate, round 2, for Home and the teacher view (round 1: 1 Blocker, 22 Must fixes). All fixed or passed on, except answers to moderate (task 5). First run `hub/test/check-layout.js` again on the latest drawer and profile.
+3. `questions/index.html` belongs to the question bank strand again, which is making a student-only Star check view. Then point Home's links at the address they give.
+4. On John's go-ahead: test Sheet, 30 at once, load times before and after caching.
+5. Moderation: save written answers, then show them in the teacher view.
+6. Core skills in the teacher view.
+7. Pilot checklist: 1 class, 1 topic, 2 weeks.
