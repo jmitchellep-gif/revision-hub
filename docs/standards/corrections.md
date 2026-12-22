@@ -62,6 +62,7 @@
 | P9 | Guidance never blocks: a student can ignore it and carry on | 16 Dec | |
 | P10 | Tools are to hand inside every task, never somewhere to go and find | 16 Dec | |
 | P11 | Confidence buttons show the number only, with the meanings in a key | 11 Dec | |
+| P12 | Columns that hold the same kind of thing are the same width, so headings are the same length: topics as "1. For", "2. Ele", "3. Wav", with the full name on hover | 22 Dec | |
 
 ## Galaxy, ship and rewards
 

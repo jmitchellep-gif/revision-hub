@@ -40,7 +40,7 @@ td{border-top:1px solid var(--edge);padding:4px 8px;height:44px}
 td .link,.cell,.grid .cap{white-space:nowrap}.grid th{white-space:normal!important}.grid td,.grid th{padding-left:3px;padding-right:3px}
 tbody tr:hover td{background:rgba(255,255,255,.04)}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.grid td.num,.grid th.num{padding-left:11px}.grid .seen{padding-left:12px;white-space:nowrap}.cell{min-width:40px}.cell b{font-variant-numeric:tabular-nums}
+.grid td.num,.grid th.num{padding-left:11px}.grid .seen{padding-left:12px;white-space:nowrap}.grid .tpc{width:74px;min-width:74px;white-space:nowrap!important}.grid .tpc,.grid .cell{padding-right:10px}.cell b{font-variant-numeric:tabular-nums}
 .bar{height:6px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--info)}
 .fl{color:var(--warn);font-weight:700;white-space:nowrap}
 .none{color:var(--dim)}
@@ -154,7 +154,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
 
   function grid() {
     if (!C.students.length) return '<section class="box">No students in this class.</section>';
-    return '<section class="box wide"><h2>Key ideas secure, by topic</h2><table class="grid"><thead><tr><th>Student</th>' + C.topics.map(function (t, i) { return '<th>' + SHORT[i] + '</th>'; }).join('') + '<th class="num">Secure</th><th class="num">Due for review</th><th class="num">Rated</th><th class="num">Target</th><th class="seen">Last worked</th></tr></thead><tbody>' +
+    return '<section class="box wide"><h2>Key ideas secure, by topic</h2><table class="grid"><thead><tr><th>Student</th>' + C.topics.map(function (t, i) { return '<th class="tpc" title="' + SHORT[i] + '" aria-label="' + SHORT[i] + '">' + (i + 1) + '. ' + SHORT[i].slice(0, 3) + '</th>'; }).join('') + '<th class="num">Secure</th><th class="num">Due for review</th><th class="num">Rated</th><th class="num">Target</th><th class="seen">Last worked</th></tr></thead><tbody>' +
       C.students.map(function (s) {
         return '<tr><td><button class="link" data-student="' + esc(s.email) + '">' + esc(s.name) + '</button><div class="cap">' + esc(s.cls) + (s.route === '4SD0' ? ' · Double Award' : ' · Physics') + '</div></td>' +
           s.topics.map(function (t) { return '<td class="cell">' + (t.tried ? '<b>' + t.lit + '</b> / ' + t.total + '<div class="bar"><i style="width:' + 100 * t.lit / t.total + '%"></i></div>' : '<span class="none">–</span>') + '</td>'; }).join('') +
