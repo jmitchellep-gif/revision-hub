@@ -63,7 +63,7 @@ function contextHTML(p){
 }
 function today(){ var d = new Date(); return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]; }
 function results(){ try { return JSON.parse(localStorage.getItem(RKEY)) || []; } catch (e) { return []; } }
-function saveResult(r){ var a = results(); a.push(r); try { localStorage.setItem(RKEY, JSON.stringify(a)); } catch (e) {} }
+function saveResult(r){ var a = results(); r.t = r.t || Date.now(); r.id = r.id || r.t + "-" + Math.random().toString(36).slice(2, 7); a.push(r); try { localStorage.setItem(RKEY, JSON.stringify(a)); } catch (e) {} }
 window.COSMOS_RESULTS = results;
 function getGuided(){ try { return localStorage.getItem("lk-guided") !== "off"; } catch (e) { return true; } }
 function setGuided(v){ try { localStorage.setItem("lk-guided", v ? "on" : "off"); } catch (e) {} }
@@ -159,7 +159,7 @@ function finalHTML(p, st, lock){
 }
 
 function questionHTML(p, st, lock){
-  var h = contextHTML(p) + '<div class="qtext">' + para(p.ans ? p.text.replace(/\n+[^\n]*=\s*_{2,}[^\n]*$/, "") : p.text) + '</div>';
+  var h = contextHTML(p) + '<div class="qtext" data-check="question">' + para(p.ans ? p.text.replace(/\n+[^\n]*=\s*_{2,}[^\n]*$/, "") : p.text) + '</div>';
   if (p.opts.length){
     h += '<div class="opts">' + p.opts.map(function(o){
       var cls = st.pick === o[0] ? " on" : "", mark = "";
@@ -321,7 +321,7 @@ function aItemHTML(a, k, lock){
 function bItemHTML(b, k, lock){
   var p = b.part;
   var h = '<div class="ritem" data-b="' + k + '"><div class="rn">' + (RV.A.length + k + 1) + '</div><div class="rb"><div class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div>' +
-    contextHTML(p) + '<div class="qtext">' + para(p.text) + '</div>';
+    contextHTML(p) + '<div class="qtext" data-check="question">' + para(p.text) + '</div>';
   if (p.opts.length){
     h += '<div class="opts">' + p.opts.map(function(o){ var on = b.pick === o[0], cls = on ? " on" : "", mk = "";
       if (lock){ if (o[0] === p.key){ cls += " right"; mk = ic("tick"); } else if (on){ cls += " wrong"; mk = ic("cross"); } }

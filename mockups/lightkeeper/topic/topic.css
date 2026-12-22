@@ -80,7 +80,7 @@ a.linkbtn{display:inline}
 .ex li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;color:inherit;text-decoration:none}
 .ex li a:hover{border-color:var(--edge2);background:rgba(255,255,255,.02)}
 .ex .src{font-size:var(--fs-cap);color:var(--dim)}
-.ex .txt{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex .txt{color:var(--ink)}
 .ex .mk{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-size:var(--fs-cap);color:var(--mut)}
 .ex .mk b{display:block;font:800 20px/1 var(--font-head);color:var(--ink)}
 .hist{display:flex;gap:10px;flex-wrap:wrap}
@@ -133,7 +133,7 @@ table.map{width:100%;border-collapse:separate;border-spacing:0;background:var(--
 .prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;padding:12px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--panel);color:inherit;text-decoration:none;min-height:var(--tap)}
 .prow:hover{border-color:var(--edge2)}
 .prow .src{font-size:var(--fs-cap);color:var(--dim)}
-.prow .txt{grid-column:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .txt{grid-column:1}
 .prow .mk{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-size:var(--fs-cap);color:var(--mut)}
 .prow .mk b{display:block;font:800 20px/1 var(--font-head);color:var(--ink)}
 .prow .done{grid-row:1/3;grid-column:3;align-self:center;display:flex;gap:4px;align-items:center;font-size:var(--fs-small);color:var(--ink)}
@@ -266,3 +266,22 @@ table.map td:last-child{padding-bottom:14px}
 .prev p{color:var(--mut)!important}
 .prev .pans{color:var(--ink)!important}
 .prev .pans b{margin-right:6px}
+
+/* forgetting curve on the star page */
+.fcw{margin-top:4px}
+svg.fc{display:block;overflow:visible}
+.fc-ax{stroke:var(--mut);stroke-width:1.5}
+.fc-low{stroke:var(--edge2);stroke-width:1.5;stroke-dasharray:5 6}
+.fc-line{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.fc-dot{fill:var(--ink)}
+.fc-now{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:3 4}
+.fc-t{fill:var(--mut);font:600 16px var(--font-body)}
+.fc-title{fill:var(--mut);font-weight:700}
+.fc-next,.fc-note{margin:0;font-size:var(--fs);color:var(--ink)!important;display:flex;align-items:center;gap:8px}
+.fc-next.due{color:var(--fade)!important}
+.fc-next svg{width:20px;height:20px}
+input,select,textarea,button{font:inherit}
+/* the question being asked: 20 px (docs/standards/common.md, layout check); the context above it a step smaller */
+.qtext,.ritem .q,.worked .q{font-size:20px;line-height:1.45}
+.stem,.prev{font-size:18px;line-height:1.5}
+.prev .plab{font-size:var(--fs-cap)}

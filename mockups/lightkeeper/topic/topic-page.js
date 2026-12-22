@@ -56,8 +56,13 @@ var I = {
 };
 function ic(n, cls){ return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : '') + '>' + I[n] + '</svg>'; }
 
-/* Demo student: made-up progress so each kind of star page can be seen (the page's COSMOS_PAGE.demo; any star missing is dark). */
-var DEMO = PAGE.demo || {};
+/* dates on Malaysian time, as the star rules count days (school laptops may be set to another zone) */
+var DAYMS = 86400000, MYT = 8 * 3600000, WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function dateWord(t){ var d = new Date(t + MYT); return WD[d.getUTCDay()] + " " + d.getUTCDate() + " " + MON[d.getUTCMonth()]; }
+function dayNo(t){ return Math.floor((t + MYT) / DAYMS); }
+
+/* Each star's state on this page. With no student chosen every star is dark (empty data). */
+var DEMO = {};
 S.forEach(function(s){ if (!DEMO[s.id]) DEMO[s.id] = {state: "dark", conf: 0, hist: []}; });
 /* A demo student chosen from the Demo tab (student.js) replaces the sample above, so this page agrees with Home and the map.
    student.js has already rewritten the made-up evidence per spec point (LK.points: n tries, ev %, next due day, r rating, h history). */
@@ -80,6 +85,13 @@ var WHO = {name: "Demo student", target: 6};
     var hist = [], seen = {};
     pts.forEach(function(p){ (p.h || []).forEach(function(x){ var k = x[0] + x[1]; if (seen[k]) return; seen[k] = 1; hist.push([x[0], KIND[x[1]] || "Star check", x[2]]); }); });
     hist.sort(function(a, b){ return b[0] - a[0]; });
+    if (LS.results){   // the demo student's results through the star rules (../star-rules.js): the same answer as the curve
+      var rows = LS.results.filter(function(r){ return r.star === s.id; }), st = CosmosStars.star(rows, WHO.target, Date.now()), L = CosmosStars.lightMark(WHO.target);
+      DEMO[s.id] = {state: !st.tries ? "dark" : st.fading ? "fading" : st.stage >= 2 ? "lit" : "tried", stage: st.stage, conf: conf,
+        due: st.due && !st.fading ? dateWord(st.due) : null, miss: null,
+        hist: rows.slice(-8).map(function(r){ return [dateWord(r.t), r.kind, r.got, r.of, 100 * r.got >= L * r.of]; })};
+      return;
+    }
     DEMO[s.id] = {
       state: !tried ? "dark" : fading ? "fading" : n >= 2 ? "lit" : "tried",
       stage: !tried ? 0 : n >= 3 ? 3 : n >= 2 ? 2 : 1, conf: conf,
@@ -148,8 +160,8 @@ function nextStep0(s){
   var d = DEMO[s.id];
   if (d.state === "rescue") return {why: "Last Star check: 5 of 10. Most slips were on " + d.miss + ".", btn: "Fix it in the lab", note: hasLab(s) ? "Opens " + s.lab[0].name + " in Learn mode, then a Star check." : "", or: ["Read the key idea card", "Spot the error"]};
   if (d.state === "fading") return {why: "This star is fading. A short Star check keeps it bright.", btn: "Start Star check", note: "5 questions", or: ["Learn first", "Try an exam question"]};
-  if (d.state === "lit") return {why: "Lit and steady. Next look on " + d.due + ". Push it further with a real exam question.", btn: "Try an exam question", note: s.exam.parts + " to choose from", or: ["Spot the error", "Open the lab"]};
-  if (d.state === "tried") return {why: "Started. Another Star check on a later day lights it.", btn: "Start Star check", note: "10 questions", or: ["Learn first", "Open the lab"]};
+  if (d.state === "lit") return {why: (d.due ? "Next review " + d.due + "." : "Lit. A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : "strong") + ".") + " Push it further with a real exam question.", btn: "Try an exam question", note: s.exam.parts + " to choose from", or: ["Spot the error", "Open the lab"]};
+  if (d.state === "tried") return {why: "Started. A Star check at " + CosmosStars.lightMark(WHO.target) + "% lights it.", btn: "Start Star check", note: "10 questions", or: ["Learn first", "Open the lab"]};
   return {why: "Not lit yet. A first Star check shows where you are.", btn: "Start Star check", note: "10 questions", or: ["Learn first", "Open the lab"]};
 }
 
@@ -165,6 +177,60 @@ function act(s, what){
     "Spot the error": "#" + id + "/spot", "Try an exam question": "#" + id + "/exam"
   }[what] || "#" + id;
 }
+/* ---------- forgetting curve (John, 22 Dec) ----------
+   A typical pattern, not a measurement of this student: memory drops after each pass and is back at the top after each review,
+   each drop flatter than the last. Every date comes from CosmosStars.star() (../star-rules.js): `passes` [{t, days}], `due`, `fading`.
+   Nothing here works a date out. */
+function starResults(id){   // this star's results that carry a time: the demo student's (student.js), then those saved in this browser
+  var demo = window.LK_STUDENT && window.LK_STUDENT.results || [];
+  return demo.concat(window.COSMOS_RESULTS ? window.COSMOS_RESULTS() : []).filter(function(r){ return r.star === id && r.t; });
+}
+function starTimeline(id, target){
+  var hub = window.COSMOS_HUB && window.COSMOS_HUB.read ? window.COSMOS_HUB.read() : null;   // signed in: the hub's own state, exams included
+  var st = hub && hub.state && hub.state[id] ? hub.state[id] : CosmosStars.star(starResults(id), target, Date.now());
+  return st && st.passes ? {passes: st.passes.filter(function(p){ return !p.back; }), due: st.due, fading: st.fading} : {passes: [], due: null, fading: false};
+}
+function untilWord(due, now){
+  var d = dayNo(due) - dayNo(now);
+  return d <= 0 ? "today" : d === 1 ? "tomorrow" : d < 14 ? "in " + d + " days" : d < 60 ? "in " + Math.round(d / 7) + " weeks" : "in " + Math.round(d / 30) + " months";
+}
+function curveHTML(tl, now, W){
+  var P = tl.passes;
+  if (!P.length) return '<p class="fc-note">' + (STORY ? "Starts when this star becomes a main-sequence star." : "Starts when this star is strong.") + '</p>';
+  W = Math.max(280, Math.min(1000, W || 640)); var H = 210, L = 34, R = 70, T = 14, B = 54, t0 = P[0].t;
+  var last = Math.max(now, tl.due || now), t1 = last + Math.max(2 * DAYMS, 0.3 * (last - t0));
+  // time axis: the passes sit on a compressed scale (power 0.6) so the early days stay readable yet longer gaps still look longer; between two passes time runs
+  // evenly, so each drop keeps the true forgetting-curve shape (steep first, then flattening)
+  var keys = [t1].concat(P.map(function(p){ return p.t; }))
+    .filter(function(t){ return t >= t0 && t <= t1; }).sort(function(a, b){ return a - b; });
+  var sq = function(t){ return L + (W - L - R) * Math.pow((t - t0) / (t1 - t0), 0.6); };
+  var X = function(t){ for (var i = 1; i < keys.length; i++) if (t <= keys[i]){ var a = keys[i - 1], b = keys[i]; return b === a ? sq(a) : sq(a) + (sq(b) - sq(a)) * (t - a) / (b - a); } return sq(t1); };
+  var LOW = 0.6, Y = function(m){ return T + (H - T - B) * (1 - (m - 0.15) / 0.85); };              // LOW = where a star fades
+  var pts = [], seg;
+  P.forEach(function(p, i){
+    var end = i + 1 < P.length ? P[i + 1].t : t1;
+    for (var k = 0; k <= 60; k++){ var t = p.t + (end - p.t) * k / 60, m = Math.max(0.22, Math.pow(LOW, (t - p.t) / (p.days * DAYMS)));
+      pts.push((k || i ? "L" : "M") + X(t).toFixed(1) + " " + Y(m).toFixed(1)); }
+  });
+  var dots = P.map(function(p){ return '<circle cx="' + X(p.t).toFixed(1) + '" cy="' + Y(1).toFixed(1) + '" r="5" class="fc-dot"/>'; }).join("");
+  var xn = X(now), base = H - B;
+  var svg = '<svg class="fc" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Forgetting curve: ' + P.length + (P.length > 1 ? ' passes' : ' pass') + '">' +
+    '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + base + '" class="fc-ax"/><line x1="' + L + '" y1="' + base + '" x2="' + (W - R) + '" y2="' + base + '" class="fc-ax"/>' +
+    '<line x1="' + L + '" y1="' + Y(LOW).toFixed(1) + '" x2="' + (W - R) + '" y2="' + Y(LOW).toFixed(1) + '" class="fc-low"/>' +
+    '<path d="' + pts.join("") + '" class="fc-line"/>' + dots +
+    '<text x="' + (W - R + 6) + '" y="' + (Y(LOW) + 5).toFixed(1) + '" class="fc-t">' + (STORY ? "Fades" : "Review") + '</text>' +
+    '<line x1="' + xn.toFixed(1) + '" y1="' + base + '" x2="' + xn.toFixed(1) + '" y2="' + (base + 8) + '" class="fc-ax"/>' +
+    (xn - L > 130 ? '<text x="' + L + '" y="' + (base + 22) + '" class="fc-t">' + dateWord(t0) + '</text>' : '') +
+    '<line x1="' + xn.toFixed(1) + '" y1="' + T + '" x2="' + xn.toFixed(1) + '" y2="' + base + '" class="fc-now"/>' +
+    '<text x="' + xn.toFixed(1) + '" y="' + (base + 22) + '" class="fc-t" text-anchor="middle">Today</text>' +
+    '<text x="' + (L + (W - L - R) / 2) + '" y="' + (H - 6) + '" class="fc-t fc-title" text-anchor="middle">Time</text>' +
+    '<text transform="translate(16 ' + ((T + base) / 2) + ') rotate(-90)" class="fc-t fc-title" text-anchor="middle">Memory</text></svg>';
+  var next = tl.fading ? '<p class="fc-next due">' + ic("warn") + 'Review due now</p>'
+                       : (untilWord(tl.due, now) === "today" ? '<p class="fc-next"><span>Next review <b>today</b></span></p>'
+                         : '<p class="fc-next"><span>Next review <b>' + dateWord(tl.due) + '</b>, ' + untilWord(tl.due, now) + '</span></p>');
+  return '<div class="fcw">' + svg + '</div>' + next;
+}
+
 function renderStar(id){
   var s = S.filter(function(x){ return x.id === id; })[0], d = DEMO[id], n = nextStep(s);
   var scale = [1, 2, 3, 4, 5].map(function(l){ var c = l <= 2 ? "r" : l === 3 ? "a" : "g", sh = l <= 2 ? "▼" : l === 3 ? "■" : "▲";
@@ -181,7 +247,7 @@ function renderStar(id){
   var types = s.check.types, tlist = [["mcq", "multiple choice"], ["columns", "columns"], ["typed", "typed"], ["numeric", "calculations"], ["twotier", "two-part"], ["spot", "Spot the error"], ["nuclide", "symbols"], ["multi", "choose several"]]
     .filter(function(t){ return types[t[0]]; }).map(function(t){ return types[t[0]] + " " + t[1]; }).join(", ");
   document.getElementById("main").innerHTML =
-    '<div class="headrow"><div class="grow"><div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><span class="chip">' + s.id + ' · ' + esc(s.sub) + '</span>' + stateTag(id) + '</div>' +
+    '<div class="headrow"><div class="grow"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px"><span class="chip">' + s.id + ' · ' + esc(s.sub) + '</span>' + stateTag(id) + '</div>' +
       '<h1 class="title">' + esc(s.name) + '</h1><div class="pts">' + s.pts.map(function(p){ return p.id; }).join(" · ") + '</div></div>' +
       '<div class="conf"><span class="lab">How confident are you?</span><div class="scale">' + scale + '</div><span class="word">' + (d.conf ? LEVELS[d.conf - 1] : "Not rated yet") + '</span></div></div>' +
     '<section class="next"><div class="why"><div class="k">Next step</div><p>' + esc(n.why) + '</p><div class="or">Or: ' + n.or.map(function(o){ return '<a class="linkbtn" href="' + act(s, o) + '">' + esc(o) + '</a>'; }).join(" ") + '</div></div>' +
@@ -203,10 +269,19 @@ function renderStar(id){
         '<div class="stats"><div class="stat"><b>' + xp.length + '</b><span>ready to answer</span></div><div class="stat"><b>' + xm + '</b><span>marks</span></div><div class="stat"><b>' + s.exam.papers + '</b><span>papers</span></div><div class="stat"><b>' + xp.filter(function(p){ return p.opts.length; }).length + '</b><span>marked for you</span></div></div>' +
         '<ul class="ex">' + ex + '</ul>' +
         '<div class="acts">' + (xp.length ? '<a class="btn" href="#' + s.id + '/exam">All ' + xp.length + ' exam questions</a>' : bs("part", "All " + s.exam.parts + " released parts need diagrams")) + (xp.length ? '<span style="color:var(--mut);font-size:var(--fs-small)">Written answers: you mark them with the examiners\' mark scheme, with Guided help.</span>' : '') + '</div></section>' +
+      '<section class="box wide fcbox"><h2>Forgetting curve</h2><div id="fc"></div></section>' +
       '<div class="split"><section class="box"><h2>Your evidence</h2><div class="hist">' + hist + '</div></section>' +
       '<section class="box"><h2>When it lights' + bs("todo", "Cards being designed") + '</h2><div class="reward"><div class="card">Quote card</div><p>Lighting a star can earn a quote card: a real photo with a quote on it.</p></div></section></div>' +
     '</div>';
 }
+
+// drawn at its real width so its text stays full size on every screen
+function drawCurve(id){
+  var el = document.getElementById("fc"); if (!el) return;
+  var target = 6; try { target = (JSON.parse(localStorage.getItem("lk-profile")) || {}).target || 6; } catch (e) {}
+  el.innerHTML = curveHTML(starTimeline(id, target), Date.now(), el.clientWidth);
+}
+window.addEventListener("resize", function(){ var m = /^S\d+$/.exec(location.hash.slice(1)); if (m) drawCurve(m[0]); });
 
 function route(){
   var w = document.getElementById("who"); if (w) w.innerHTML = '<span>' + esc(WHO.name) + '</span>' + (WHO.target ? '<span>Target ' + WHO.target + '</span>' : '');
@@ -217,7 +292,7 @@ function route(){
   else if (window.COSMOS_VIEWS && window.COSMOS_VIEWS.route(h)){ window.scrollTo(0, 0); return; }
   if (!S.some(function(s){ return s.id === h; })) h = "map";
   renderNav(h);
-  if (h === "map") renderMap(); else renderStar(h);
+  if (h === "map") renderMap(); else { renderStar(h); drawCurve(h); }
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
