@@ -23,6 +23,8 @@ const S=window.LK_STARS.map(s=>{const ps=s.pts.map(pt),ts=ps.map(ptTier);
  const stage=ts.every(x=>x==null)?0:ts.some(x=>x==null||x===1)?1:ts.every(x=>x===3)?3:2;
  const ev=ps.filter(p=>p.ev!=null),nx=ev.filter(p=>p.next!=null).map(p=>p.next),rs=ps.filter(p=>p.r).map(p=>({r:2,a:3,g:4})[p.r]);
  return Object.assign({},s,{stage,fading:stage>=2&&ps.some(ptDue),ev:ev.length?Math.round(ev.reduce((a,p)=>a+p.ev,0)/ev.length):null,next:nx.length?Math.min(...nx):null,lv:rs.length?Math.round(rs.reduce((a,b)=>a+b,0)/rs.length):null})});
+/* fading comes from the star rule itself when this student has results (star-rules.js), so Home and the topic pages always agree */
+if(window.CosmosStars&&window.LK_STUDENT&&LK_STUDENT.results){const R=LK_STUDENT.results,now=Date.now();S.forEach(s=>{if(s.stage>=2)s.fading=!!CosmosStars.star(R.filter(r=>r.star===s.id),TGT,now).fading})}
 TOPICS.forEach(t=>{const ss=S.filter(s=>s.t===t.i);t.total=ss.length;t.lit=ss.filter(s=>s.stage>=2).length;t.bright=ss.filter(s=>s.stage===3).length;t.stars=ss});
 
 let STORY=true;try{STORY=localStorage.getItem("lk-game")!=="off"}catch(e){}
@@ -78,8 +80,18 @@ const step=i=>{const s=STEPS[Q[i]];const tp=s.t?TOPICS[s.t-1]:null;return Object
  kind:STORY?s.kind:s.kind.replace("Star check","Check"),img:tp?`img/${tp.img}.jpg`:"img/plate-lit.jpg",result:STORY?s.resS:s.resP})};
 const ors=()=>[step(1),step(2)];
 function pick(i){const x=Q.splice(i,1)[0];Q.unshift(x);fire()}
-function finish(){const s=step(0);Q.push(Q.shift());HK.done=(HK.done||0)+1;if(HK.done===1)WEEK[5][1]=3;
- toast(window.HK&&HK.finishMsg?HK.finishMsg(s,step(0)):`<b>${esc(s.result)}</b> · ${esc(s.res)}. Next: ${esc(step(0).title)}`);fire()}
+/* the main button opens the real task (full check, 22 Dec: no made-up results on Home) */
+function taskHref(s){const slug=s.t&&window.LK_TOPIC_PAGES?LK_TOPIC_PAGES[s.t]:null;
+ if(s.kind==="Core skill builder")return "skills/index.html";
+ if(s.kind==="Rocket")return "rocket.html";
+ if(!slug)return null;
+ if(s.kind==="Exam questions"&&s.star)return `topic/${slug}.html#${s.star}/exam`;
+ if(s.star&&(s.kind==="Star check"||s.kind==="Rating check"))return `questions/index.html?topic=${slug}#${s.star}/check`;
+ return `topic/${slug}.html`}
+function openTask(s){if(window.LKT&&s.kind==="Confidence rating"){LKT.open(2);return}
+ if(window.LKT&&s.kind==="Set-up"){LKT.open(1);return}
+ const h=taskHref(s);if(h)location.href=h;else uc(s.title||"This task")}
+function finish(){const s=STEPS[Q[0]];openTask(Object.assign({},s,{title:step(0).title}))}
 
 /* ---- the rest of Home's data ---- */
 /* the 4 core skills (John, 16 Dec): S1 Calculations, S2 Data and graphs, S3 Practical skills, S4 Exam technique (includes precise language) */
@@ -95,18 +107,18 @@ const NEAR=[
  {n:"The Hitchhiker's Guide to the Galaxy",kind:"Reward book",img:"img/books/hitchhikers-guide.png",what:"1 more lit star in Radioactivity",v:8,of:9,fin:"gold"},
  {n:"White dwarf",kind:"Discovery card",img:"img/disc/white-dwarf.png",what:"1 more lit in Mains electricity",v:2,of:3,fin:"silver"},
  {n:"Pillars of Creation",kind:"Rare card · 25%",img:"img/orion-nebula.jpg",what:`${Math.max(0,49-lit)} more ${"stars"} lit`,v:lit,of:49,fin:"rare"}];
-const SIMS=LK.sims.slice(0,7).map(s=>({n:s.n,best:s.best}));
+const SIMS=LK.sims.map(s=>({n:s.n,best:s.best}));
 const PAPERS=LK.missions.slice(0,4).map(m=>({n:m.n,parts:m.parts,got:m.got,of:m.of,t:m.t}));
 
 /* ---- places a student can go ---- */
 const DEST=()=>[
  {k:"map",n:W("map"),ic:"map",d:`${lit} of ${S.length} ${W("lit")}`},
  {k:"conf",n:"My confidence",ic:"conf",d:"2 to check"},
- {k:"sims",n:"Simulations",ic:"sim",d:"7 of 9 started"},
+ {k:"sims",n:"Simulations",ic:"sim",d:`${LK.sims.filter(x=>x.best!=null).length} of ${LK.sims.length} started`},
  {k:"papers",n:"Past papers",ic:"paper",d:"1 new"},
  {k:"core",n:"Core skills",ic:"skills",d:"Graphs 41%"},
  {k:"exam",n:"Exam skills",ic:"exam",d:"6-markers 48%"},
- ...(STORY?[{k:"obs",n:"Observatory",ic:"obs",d:"38 of 86 cards"}]:[])];
+ ...(STORY?[{k:"obs",n:"Observatory",ic:"obs",d:`${Math.floor(lit/3)} cards`}]:[])];
 /* built areas open their page; the rest show the "Under construction" card */
 const BUILT={core:"skills/index.html"};
 function go(k){if(BUILT[k]){location.href=BUILT[k];return}const d=DEST().find(x=>x.k===k);uc(d?d.n:k)}
@@ -114,6 +126,13 @@ function go(k){if(BUILT[k]){location.href=BUILT[k];return}const d=DEST().find(x=
 function uc(name){let m=$("#hkUC");if(!m){m=document.createElement("div");m.id="hkUC";m.className="modal uc";m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="hkUCt"><div class="mbody"><span class="uc-k">Under construction</span><h2 id="hkUCt"></h2></div><div class="mfoot"><span></span><button class="done" data-uc-done>Done</button></div></div>`;document.body.appendChild(m);
   m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-uc-done]"))m.classList.remove("open")})}
  m.querySelector("#hkUCt").textContent=name;m.classList.add("open");m.querySelector("[data-uc-done]").focus()}
+
+/* a short list of places, in the same centred card (built areas only; no ×) */
+function choose(title,items){let m=$("#hkPick");if(!m){m=document.createElement("div");m.id="hkPick";m.className="modal uc pick";m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="hkPickT"><div class="mbody"><h2 id="hkPickT"></h2><ul class="pick-l"></ul></div><div class="mfoot"><span></span><button class="done" data-pick-done>Done</button></div></div>`;document.body.appendChild(m);
+  m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-pick-done]"))m.classList.remove("open")})}
+ m.querySelector("#hkPickT").textContent=title;m.querySelector(".pick-l").innerHTML=items.map(x=>`<li><a href="${esc(x.href)}">${esc(x.n)}</a></li>`).join("");m.classList.add("open");m.querySelector("[data-pick-done]").focus()}
+const topicLinks=(hash="")=>TOPICS.map(t=>({n:t.n,href:`topic/${LK_TOPIC_PAGES[t.i]}.html${hash}`}));
+const LABS=[{n:"Forces Lab",href:"sims/forces-lab.html"},{n:"Electricity Lab",href:"sims/electricity-lab.html"},{n:"Radioactivity Lab",href:"sims/radioactivity-lab.html"}];
 
 /* ---- toast, story switch, tool chest ---- */
 let tT=0;function toast(h){let t=$("#hkToast");if(!t){t=document.createElement("div");t.id="hkToast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
@@ -137,11 +156,11 @@ document.addEventListener("click",e=>{const sw=e.target.closest(".hk-story");if(
  if(!a)return;const k=a.dataset.hk;e.preventDefault();
  if(k==="start")finish();else if(k==="or")pick(+a.dataset.i);else if(k==="tools")(window.LKT?window.LKT.open():tools());else if(k==="tclose")dr&&dr.classList.remove("open");
  else if(k==="tcalc"||k==="tunits")toast("In the real hub this is the same tool chest as the dashboard.");
- else if(k==="need"){const r=+a.dataset.or+1,i=Q.findIndex(q=>STEPS[q].rule===r);if(i>=0)pick(i)}
+ else if(k==="need"){let g=null;try{g=JSON.parse(a.dataset.go||"null")}catch(err){}if(g){openTask(g);return}const r=+a.dataset.or+1,i=Q.findIndex(q=>STEPS[q].rule===r);if(i>=0)pick(i)}
  else if(k==="go")go(a.dataset.d);else if(k==="star"&&LK_TOPIC_PAGE(a.dataset.s))location.href=LK_TOPIC_PAGE(a.dataset.s);else if(k==="star")uc((S.find(s=>s.id===a.dataset.s)||{}).n||W("star"));
  else if(k==="topic"){if(HK.openTopic)HK.openTopic(+a.dataset.t);else uc(TOPICS[+a.dataset.t-1].n)}
  else if(k==="more")uc(a.dataset.uc||"This area")});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("#hkDrawer");d&&d.classList.remove("open");const u=$("#hkUC");u&&u.classList.remove("open")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("#hkDrawer");d&&d.classList.remove("open");const u=$("#hkUC");u&&u.classList.remove("open");const pk=$("#hkPick");pk&&pk.classList.remove("open")}});
 addEventListener("message",e=>{if(e.data&&e.data.lkNav){const m=String(e.data.lkNav).match(/star-(S\d+)/);if(m&&LK_TOPIC_PAGE(m[1])){location.href=LK_TOPIC_PAGE(m[1]);return}const tp=String(e.data.lkNav).match(/topic-(\d)/);uc(m?((S.find(s=>s.id===m[1])||{}).n||W("star")):tp&&TOPICS[+tp[1]-1]?TOPICS[+tp[1]-1].n:"This area")}});
 document.body.classList.toggle("plain",!STORY);
 
@@ -157,7 +176,7 @@ const WARN=`<svg class="wi" width="1em" height="1em" viewBox="0 0 24 24" fill="n
 const tNote=t=>{const f=t.stars.filter(x=>x.fading).length;if(f)return `<span class="due">${WARN} ${f} ${STORY?"fading":"to review"}</span>`;if(t.fog)return `<span class="cap">${STORY?"In the nebula":"Not started"}</span>`;if(t.i===CLASS_T)return `<span class="cap" style="color:var(--info)">▶ In class now</span>`;if(t.lit===t.total)return `<span class="cap">${ic("check",14)} All ${W("lit")}</span>`;return `<span class="cap">${t.total-t.lit} to go</span>`};
 const topicRows=(sz=13,cur,one)=>`<div class="hk-rows ${one?"one":""}">${TOPICS.map(t=>`<a href="#" data-hk="topic" data-t="${t.i}" class="hk-row ${t.i===cur?"cur":""}" title="${esc(t.n)}" style="--c:${t.hue}"><span class="nm">${t.short}</span><span class="ic">${t.stars.map(x=>stIcon(x.stage,sz,x.fading)).join("")}</span><b class="ct">${one&&t.stars.some(x=>x.fading)?'<span class="due">'+WARN+'</span> ':""}${t.lit+"/"+t.total}</b><span class="nt">${tNote(t)}</span></a>`).join("")}</div>`;
 
-window.HK={warn:WARN,MARK,uc,topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
+window.HK={warn:WARN,MARK,uc,openTask,choose,topicLinks,LABS,topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
  W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,setStory,toast,thresholds:{young:YT,bright:BT,target:TGT},on:f=>{subs.push(f);f()},fire,
  weekNow:()=>WEEK[5][1],get done(){return HK._d||0},set done(v){HK._d=v}};
 })();

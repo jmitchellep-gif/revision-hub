@@ -6,7 +6,7 @@ window.LK_UNITS=[{"id": "U1", "n": "Units: Forces", "pts": ["P1.1"]}, {"id": "U2
 window.LK_ROUTE=(()=>{const m=location.search.match(/[?&]route=(4PH1|4SD0)/);if(m)return m[1];try{return localStorage.getItem("lk-route")||"4PH1"}catch(e){return "4PH1"}})();
 window.LK_STARS_ALL=window.LK_STARS;
 window.LK_STARS=window.LK_STARS_ALL.filter(s=>!s.route||s.route===window.LK_ROUTE);
-if(window.LK_ROUTE==="4SD0"&&window.LK&&window.LK.points)window.LK.points=window.LK.points.filter(p=>!p.route);
+if(window.LK&&window.LK.points){window.LK.pointsAll=window.LK.points;if(window.LK_ROUTE==="4SD0")window.LK.points=window.LK.points.filter(p=>!p.route)}
 /* Topic pages that are built, by topic number: a star click opens its own topic page where there is one. Add a topic here when its page goes live. */
 window.LK_TOPIC_PAGES={1:"forces",2:"electricity",3:"waves",4:"energy",5:"matter",6:"magnetism",7:"radioactivity",8:"astrophysics"};
 window.LK_TOPIC_PAGE=id=>{const s=window.LK_STARS_ALL.find(x=>x.id===id),p=s&&window.LK_TOPIC_PAGES[s.t];return p?"topic/"+p+".html#"+id:null};

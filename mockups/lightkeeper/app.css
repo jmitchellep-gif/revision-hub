@@ -321,3 +321,4 @@ body.rm *{transition:none!important;animation:none!important}
 .uc-k{display:block;margin-bottom:8px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .modal.uc h2{margin:0;font-size:1.5rem;line-height:1.25}
 .modal.uc .mfoot{border-top:0;padding:0 24px 20px}
+.pick-l{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}.pick-l a{display:flex;align-items:center;min-height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;color:var(--ink);text-decoration:none;font-size:16px}.pick-l a:hover,.pick-l a:focus-visible{border-color:var(--info);background:var(--free)}

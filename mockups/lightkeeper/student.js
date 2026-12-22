@@ -29,13 +29,13 @@ const STUDENTS={
   stars:["0000000000000000","000000000000","0000000000","00000000","0000000000","00000000","000000000","000000000"],parts:[],days:[0,0],rated:false,mk:[0,0,0,0]},
  discovering:{name:"Priya",cls:"10B",target:6,label:"Discovering",when:"3 weeks in",
   blurb:"A few stars lit and two fading. Rocket over half built. Still on Earth.",
-  stars:["2211000000000000","2f1000000000","1000000000","00000000","0000000000","00000000","332f21000","000000000"],parts:["1","2","3","4","5","6","7","9","11"],days:[60,80],rated:true,mk:[1,0,0,0]},
+  stars:["2211000000000000","2F1000000000","1000000000","00000000","0000000000","00000000","332F21000","000000000"],parts:["1","2","3","4","5","6","7","9","11"],days:[60,80],rated:true,mk:[1,0,0,0]},
  halfway:{name:"Leo",cls:"10B",target:7,label:"Halfway",when:"Launched",
   blurb:"On board the ship. Radioactivity finished, so the shutters have opened on the colour galaxy.",
-  stars:["3333222211001000","332f22100000","2221100000","32210000","2100000000","21000000","333333333","000000000"],parts:ALLPARTS,launched:true,shutters:true,drive:0,days:[20,80],rated:true,mk:[2,1,1,1]},
+  stars:["3333222211001000","332F22100000","2221100000","32210000","2100000000","21000000","333333333","000000000"],parts:ALLPARTS,launched:true,shutters:true,drive:0,days:[20,80],rated:true,mk:[2,1,1,1]},
  ready:{name:"Maya",cls:"10B",target:8,label:"Exam-ready",when:"Spring term",
   blurb:"Nearly every star main-sequence, seven topics finished, drives taking the ship deeper.",
-  stars:["3333333333333333","333333333333","33333F3232","33333333","3333322f22","33333333","333333333","333221100"],parts:ALLPARTS,launched:true,shutters:true,drive:3,days:[3,80],rated:true,mk:[3,3,2,3]}};
+  stars:["3333333333333333","333333333333","33333F3232","33333333","3333322F22","33333333","333333333","333221100"],parts:ALLPARTS,launched:true,shutters:true,drive:3,days:[3,80],rated:true,mk:[3,3,2,3]}};
 const ORDER=["new","discovering","halfway","ready"];
 
 /* ---- which student ---- */
@@ -52,7 +52,7 @@ const moment=(Q.match(/[?&]moment=(\w+)/)||[])[1]||null;
 
 /* ---- star stages for this student (+ anything changed by a moment) ---- */
 /* choosing a student sets route 4PH1: show all 82 stars even if this browser was on Double Award before */
-if(window.LK_STARS_ALL&&window.LK_ROUTE!==(get("lk-route")||"4PH1")&&!/[?&]route=/.test(Q)){window.LK_ROUTE=get("lk-route")||"4PH1";window.LK_STARS=window.LK_STARS_ALL.filter(s=>!s.route||s.route===window.LK_ROUTE)}
+if(window.LK_STARS_ALL&&window.LK_ROUTE!==(get("lk-route")||"4PH1")&&!/[?&]route=/.test(Q)){window.LK_ROUTE=get("lk-route")||"4PH1";window.LK_STARS=window.LK_STARS_ALL.filter(s=>!s.route||s.route===window.LK_ROUTE);if(window.LK&&LK.pointsAll)LK.points=window.LK_ROUTE==="4SD0"?LK.pointsAll.filter(p=>!p.route):LK.pointsAll}
 const STARS=window.LK_STARS||null;
 /* each star's place in its topic's string, counted over every star (LK_STARS_ALL), so the strings work on both routes; HID = positions this route doesn't show */
 const JALL={},HID=new Set();{const c={};(window.LK_STARS_ALL||STARS||[]).forEach(s=>{c[s.t]=c[s.t]||0;const j=c[s.t]++;JALL[s.id]=j;if(STARS&&!STARS.includes(s))HID.add(s.t+":"+j)})}
@@ -116,7 +116,9 @@ if(S&&window.LK&&STARS){
  /* points no star uses */
  P.forEach(p=>{if(!done.has(p.id)&&ID==="new"){p.ev=null;p.n=0;p.h=[];p.r=null;p.next=null}});
  /* simulation labs: none tried by a brand-new student; only Radioactivity so far for Discovering */
- (window.LK.sims||[]).forEach(x=>{if(ID==="new"){x.best=null;x.tries=0;x.last=null}else if(ID==="discovering"){if(x.t===7){x.best=6;x.tries=1;x.last=3}else{x.best=null;x.tries=0;x.last=null}}else if(ID==="ready"){x.best=Math.max(9,x.best||0);x.tries=Math.max(3,x.tries||0)}});
+ /* only three labs exist (full check, 22 Dec): Forces, Electricity and Radioactivity */
+ if(window.LK.sims&&!window.LK.sims.fixed){const by=n=>window.LK.sims.find(x=>x.n===n)||{};const real=[["Forces Lab",1,"Motion Graphs Lab"],["Electricity Lab",2,"Circuit Builder"],["Radioactivity Lab",7,"Radioactivity Lab"]].map(([n,t,o])=>Object.assign({},by(o),{n,t,real:1}));window.LK.sims.length=0;window.LK.sims.push(...real);window.LK.sims.fixed=1}
+ (window.LK.sims||[]).forEach(x=>{if(ID==="new"){x.best=null;x.tries=0;x.last=null}else if(ID==="discovering"){if(x.t===7){x.best=6;x.tries=1;x.last=3}else{x.best=null;x.tries=0;x.last=null}}else if(ID==="ready"){x.best=10;x.tries=Math.max(3,x.tries||0)}});
  if(ID==="new")(window.LK.missions||[]).forEach(m=>{m.got=null});
 
  /* Home's next steps, "Needs you" and core skills for this student (home.js and home-charts.js read LK_STUDENT.home) */
@@ -133,19 +135,24 @@ if(S&&window.LK&&STARS){
   const nx2=PR[1]||NO[1]||NO[0];if(nx2&&nx2!==nx)steps.push(mk(3,{t:nx2.t,star:nx2.id,art:"img/disc/protostar-disc.png",mins:4,story:["Try "+nx2.n,"First look · 3 questions"],plain:["Try "+nx2.n,"First look · 3 questions"],why:"Next along its arm. A first try shows where to start.",res:"2 of 3 correct",resS:nx2.n+" started",resP:nx2.n+" started"}));
   const b=BR[BR.length-1];if(b)steps.push(mk(6,{t:b.t,star:b.id,art:"img/disc/red-giant.png",mins:15,kind:"Exam questions",btn:"Start the questions",story:["Stretch: exam questions on "+b.n,"Real past-paper parts"],plain:["Stretch: exam questions on "+b.n,"Real past-paper parts"],why:b.n+" is a main-sequence star. Exam questions keep it there and practise for marks.",res:"9 of 11 marks",resS:b.n+" stays on the main sequence",resP:b.n+" stays strong"}));
   steps.push(mk(4,{t:0,skill:"graph",art:"img/disc/comet.png",mins:8,kind:"Core skill builder",btn:"Start the builder",story:["Data and graphs: gradients","Worked example, then your turn."],plain:["Data and graphs: gradients","Worked example, then your turn."],why:"Data and graphs is your weakest core skill.",res:"Builder finished",resS:"Data and graphs up",resP:"Data and graphs up"}))}
- const SK={new:[0,0,0,0],discovering:[34,22,15,18],halfway:[64,49,56,60],ready:[86,79,81,84]}[ID];
+ const SK={new:[0,0,0,0],discovering:[34,15,22,18],halfway:[64,49,56,60],ready:[86,79,81,84]}[ID];
  const needs=ID==="new"?[
-  {ic:"conf",col:"var(--info)",t:`${(window.LK_STARS||[]).length} stars not rated yet`,d:"Start with Radioactivity",btn:"Rate",or:1},
-  {ic:"check",col:"var(--info)",t:"No Star checks yet",d:"Your first one lights a star",btn:"Try one",or:2},
-  {ic:"skills",col:"var(--info)",t:"Rocket: 15 parts to build",d:"Each set-up task fits one",btn:"Start",or:3}]
+  {ic:"conf",col:"var(--info)",t:`${(window.LK_STARS||[]).length} stars not rated yet`,d:"Start with Radioactivity",btn:"Rate",or:1,go:{kind:"Confidence rating"}},
+  {ic:"check",col:"var(--info)",t:"No Star checks yet",d:"Your first one lights a star",btn:"Try one",or:2,go:{kind:"Star check",t:7,star:"S51"}},
+  {ic:"skills",col:"var(--info)",t:"Rocket: 15 parts to build",d:"Each set-up task fits one",btn:"Start",or:3,go:{kind:"Rocket"}}]
  :[/* at most 3 fading stars suggested a day, no overdue count (John, 22 Dec); the rest show on the galaxy */
-  F.length?{ic:"warn",col:"var(--fade)",t:(Math.min(3,F.length)===1?"1 star":Math.min(3,F.length)+" stars")+" to review today",d:F.slice(0,3).map(x=>x.n).join(" · "),btn:"Review",or:2}:{ic:"check",col:"var(--info)",t:"Nothing fading",d:"Every lit star is up to date",btn:"Next step",or:1},
-  (PR[0]||NO[0])?{ic:"conf",col:"var(--fade)",t:(PR[0]||NO[0]).n+" rated too high",d:"You said 4, results 36%",btn:"Check it",or:1}:{ic:"conf",col:"var(--info)",t:BR[0].n+": better than you think",d:"You said 3, results 90%",btn:"Re-rate",or:1},
-  {ic:"skills",col:"var(--notyet)",t:"Data and graphs is your weakest skill",d:SK[1]+"%, mostly gradients",btn:"Practise",or:4}];
+  F.length?{ic:"warn",col:"var(--fade)",t:(Math.min(3,F.length)===1?"1 star":Math.min(3,F.length)+" stars")+" to review today",d:F.slice(0,3).map(x=>x.n).join(" · "),btn:"Review",or:2,go:{kind:"Star check",t:F[0].t,star:F[0].id}}:{ic:"check",col:"var(--info)",t:"Nothing fading",d:"Every lit star is up to date",btn:"Next step",or:1},
+  (PR[0]||NO[0])?{ic:"conf",col:"var(--fade)",t:(PR[0]||NO[0]).n+" rated too high",d:"You said 4, results 36%",btn:"Check it",or:1,go:{kind:"Star check",t:(PR[0]||NO[0]).t,star:(PR[0]||NO[0]).id}}:{ic:"conf",col:"var(--info)",t:BR[0].n+": better than you think",d:"You said 3, results 90%",btn:"Re-rate",or:1,go:{kind:"Confidence rating"}},
+  {ic:"skills",col:"var(--notyet)",t:"Data and graphs is your weakest skill",d:SK[1]+"%, mostly gradients",btn:"Practise",or:4,go:{kind:"Core skill builder"}}];
  const fog={new:[5,8],discovering:[5,8],halfway:[8],ready:[]}[ID];
- const labs={new:[[null,null,null],[null,null,null],[null],[],[],[],[null,null,null],[]],discovering:[[null,null,null],[null,null,null],[null],[],[],[],[6,null,null],[]],
-  halfway:[[10,8,null],[7,null,null],[6],[],[],[],[10,10,10],[]],ready:[[10,10,10],[10,9,10],[10],[],[],[],[10,10,10],[]]}[ID];
- API.home={steps,needs,sk:SK,name:S.name,fog,labs};
+ const labs={new:[[null],[null],[],[],[],[],[null],[]],discovering:[[null],[null],[],[],[],[],[6],[]],
+  halfway:[[10],[8],[],[],[],[],[9],[]],ready:[[10],[10],[],[],[],[],[10],[]]}[ID];
+ /* exam practice per student (made-up, but it matches what each one has done: Sam has done none) */
+ const exam={new:{parts:[0,0,0,0,0,0,0,0],pct:[null,null,null,null,null,null,null,null],lastAgo:null,marked:0,fixes:0,recent:[]},
+  discovering:{parts:[0,0,0,0,4,0,6,5],pct:[null,null,null,null,42,null,47,51],lastAgo:5,marked:15,fixes:3,recent:[[5,"Radioactivity · 5 parts",51],[12,"Radioactivity · 6 parts",47],[24,"Forces · 4 parts",42]]},
+  halfway:{parts:[0,6,0,12,8,0,14,9],pct:[null,48,null,55,61,null,66,73],lastAgo:4,marked:41,fixes:9,recent:[[4,"Electricity · 9 parts",73],[13,"Mixed paper 1P section",66],[24,"Radioactivity · 8 parts",61],[30,"Forces · 6 parts",55],[42,"Waves · 12 parts",48]]},
+  ready:{parts:[8,10,12,9,14,11,15,12],pct:[62,66,70,71,74,78,80,83],lastAgo:2,marked:91,fixes:14,recent:[[2,"Paper 1P, full",83],[8,"Astrophysics · 10 parts",80],[15,"Magnetism · 11 parts",78],[21,"Mixed paper 2P section",74],[28,"Waves · 12 parts",71]]}}[ID];
+ API.home={steps,needs,sk:SK,name:S.name,fog,labs,exam};
  /* the map lights a star that went up a stage since it was last looked at: set what it last saw */
  if(TOP){const old=getJ("lk-map-seen",null);if(API.focus&&API.was!=null){const m=old||seen;Object.keys(seen).forEach(k=>{if(m[k]==null)m[k]=seen[k]});m[API.focus.id]=API.was;set("lk-map-seen",JSON.stringify(m))}else if(!old)set("lk-map-seen",JSON.stringify(seen))}
 }

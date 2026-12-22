@@ -277,7 +277,8 @@ function hitTest(x,y){let best=null,bd=22;NODES.forEach(n=>{if(!n.vis)return;let
 const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
 let TAPPED=null;
 function showTip(h,x,y){if(h&&h.star){const n=h.star;tip.innerHTML=`<b>${esc(n.s.n)}</b><small>${STN[n.st]}${n.fd?(GAME?" · fading":" · needs review"):""}</small><ul>${n.s.pts.map(id=>{const p=ptById(id);return`<li><i>${id}</i>${esc(p?p.k:"")}</li>`}).join("")}</ul>`}
- else if(h&&h.topic)tip.innerHTML=`<b>${h.topic.n}</b>`;
+ /* an arm's name is already on the chart: no box that repeats it (John, P1 and T5) */
+ else if(h&&h.topic){tip.style.display="none";return}
  if(h){tip.style.display="block";const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(W-tw-8,x+16))+"px";tip.style.top=Math.max(8,Math.min(H-th-8,y-30))+"px"}else tip.style.display="none"}
 cv.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
  if(drag){ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2&&drag.d0){goal.s=clampS(drag.s0*dist()/drag.d0);userMoved=true;return}

@@ -146,14 +146,18 @@ function cell(s,sz=13){const r=3,f="var(--info)";let g="";
  if(s.fading)g=`<rect x="0.5" y="0.5" width="${sz-1}" height="${sz-1}" rx="${r}" style="fill:${f}"/><rect x="1" y="1" width="${sz-2}" height="${sz-2}" rx="${r}" fill="none" style="stroke:var(--fade)" stroke-width="2"/>`;
  return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><title>${esc(s.n)}</title>${g}</svg>`}
 /* made-up demo data the hub doesn't hold yet: exam practice by week, and the 15 core skills */
-const EP={weeks:["W5","W6","W7","W8","W9","W10","W11","W12"],parts:[0,6,0,12,8,0,14,9],pct:[null,48,null,55,61,null,66,73],lastAgo:4,marked:41,fixes:9,
- recent:[["Sat 12 Dec","Electricity · 9 parts",73],["Thu 3 Dec","Mixed paper 1P section",66],["Sun 22 Nov","Radioactivity · 8 parts",61],["Wed 18 Nov","Forces · 6 parts",55],["Sun 8 Nov","Waves · 12 parts",52]],
- errors:[["Units missing or wrong",7],["Answer not to the question asked",5],["Vague wording (\"it\", \"energy\")",4]]};
+const EP=Object.assign({weeks:["W5","W6","W7","W8","W9","W10","W11","W12"],parts:[0,6,0,12,8,0,14,9],pct:[null,48,null,55,61,null,66,73],lastAgo:4,marked:41,fixes:9,
+ recent:[[4,"Electricity · 9 parts",73],[13,"Mixed paper 1P section",66],[24,"Radioactivity · 8 parts",61],[30,"Forces · 6 parts",55],[42,"Waves · 12 parts",48]]},window.LK_STUDENT&&LK_STUDENT.home&&LK_STUDENT.home.exam||{});
+EP.errors=EP.marked?[["Units missing or wrong",7],["Answer not to the question asked",5],["Vague wording (\"it\", \"energy\")",4]].map(([n,v])=>[n,Math.max(1,Math.round(v*Math.min(1,EP.marked/41)))]):[];
+const epDate=a=>new Date(Date.now()-a*864e5).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}).replace(",","");
+const epFirst=()=>EP.pct.find(v=>v!=null),epLast=()=>[...EP.pct].reverse().find(v=>v!=null);
 const SK15=[["S1 Calculations",[["Equation symbols and units",82],["Substituting and calculating",79],["Rearranging",68],["Prefixes and conversions",74],["Standard form",66],["Significant figures",71]]],
  ["S2 Data and graphs",[["Reading data",72],["Drawing graphs",44],["Describing graphs",55],["Gradient and area",41]]],
  ["S3 Practical skills",[["Variables and planning",58],["Measuring well",63]]],
  ["S4 Exam technique",[["Command words",71],["Explanations and 6-markers",48],["Precise language",52]]]];
 const skAvg=ks=>Math.round(ks.reduce((a,k)=>a+k[1],0)/ks.length);
+/* each group follows this student's core skill score (the same numbers as the story Home's Skills tab) */
+if(window.LK_STUDENT&&LK_STUDENT.home&&LK_STUDENT.home.sk)SK15.forEach(([g,ks],i)=>{const want=LK_STUDENT.home.sk[i],have=skAvg(ks);ks.forEach(k=>{k[1]=want?Math.max(0,Math.min(100,Math.round(k[1]+want-have))):0})});
 /* verified: a key idea with an exam or past-paper part on it marked at 70% or more */
 const P=window.LK.points,pt=id=>P.find(p=>p.id===id);
 HK.S.forEach(s=>{s.ver=s.pts.some(id=>{const p=pt(id);return p&&(p.h||[]).some(h=>(h[1]==="exam"||h[1]==="past paper")&&h[2]>=70)})});
@@ -171,7 +175,7 @@ function epChart(el){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;c
 const door=(k,n,short)=>`<a class="door${short?" sh":""}" href="#" data-page="${k}" title="Open ${n}"><span class="dl">${n}</span>${ic("go",16)}</a>`;
 function pToday(){const s=HK.step(0);return `<section class="pn today" aria-label="Today"><div class="ph">${ic("clock",20)}<h2>Today</h2>${door("guide","Revision guide")}</div>
  <span class="tag">${esc(s.kind)} · ${s.mins} min</span><b class="tt">${esc(s.title)}</b><span class="why">${esc(s.why)}</span>
- <div class="go"><a class="btn main" href="#" data-hk="start">${esc(s.btn)}</a><a class="more" href="#" data-page="guide">${ic("swap",16)}3 more in today's plan</a></div></section>`}
+ <div class="go"><a class="btn main" href="#" data-hk="start">${esc(s.btn)}</a><a class="more" href="#" data-page="plan">${ic("swap",16)}3 more in today's plan</a></div></section>`}
 function pTopics(){const sz=innerWidth<1300||innerHeight<800?76:92;return `<section class="pn topics" aria-label="Topics"><div class="ph">${ic("map",20)}<h2>Your topics</h2>${door("progress","Progress")}</div>
  <div style="display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap"><span class="hl">${HK.lit}<small> of ${HK.S.length} key ideas at ${HK.MARK()}% or more</small></span><span class="hs">${HK.fadingN?`<span class="due">${HK.warn} ${HK.fadingN} to review</span>`:""}</span></div>
  <div class="rings">${HK.TOPICS.map(t=>{const f=t.stars.filter(x=>x.fading).length;return `<button data-open="topic" data-t="${t.i}" style="--c:${t.hue}" title="${esc(t.n)}: ${t.lit} of ${t.total} at ${HK.MARK()}% or more">${ring(t,sz)}<span class="rn">${tIcon(t.i,16)}<span>${esc(t.short)}</span></span><span class="rs ${f?"due":t.i===CLASS_T?"cls":""}">${f?`${HK.warn} ${f} to review`:t.i===CLASS_T?"▶ In class":t.fog?"Not started":t.lit+" of "+t.total}</span></button>`}).join("")}</div></section>`}
@@ -179,16 +183,16 @@ function pVerified(){const row=t=>{const sec=t.lit/t.total,ver=t.stars.filter(s=
  return `<section class="pn" data-open="verified" tabindex="0" aria-label="Verified by exam questions"><div class="ph">${ic("check",20)}<h2>Proved in exams</h2>${door("exam","Exam questions",1)}</div>
  <span class="hl">${VER}<small> of ${HK.S.length} key ideas</small></span><span class="hs"><b>${UNT.length}</b> more at ${HK.MARK()}%, not tested</span>
  <div class="vrows">${HK.TOPICS.map(row).join("")}</div><div class="vkey"><span><i style="background:rgba(86,180,233,.45)"></i>${HK.MARK()}% or more</span><span><i style="background:var(--info)"></i>Proved in exams</span></div></section>`}
-function pPractice(){return `<section class="pn ep" data-open="practice" tabindex="0" aria-label="Exam practice"><div class="ph">${ic("paper",20)}<h2>Exam practice</h2>${door("exam","Exam questions",1)}</div>
- <span class="hl">${EP.lastAgo}<small> days since your last</small></span><span class="hs">${(d=>d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}).replace(",",""))(new Date(Date.now()-EP.lastAgo*864e5))} · <b>${EP.pct[EP.pct.length-1]}%</b>, up from 48%</span>
- <div class="viz" id="epviz"></div><div class="epn"><span><b>${EP.parts.reduce((a,b)=>a+b,0)}</b>parts in 8 weeks</span><span><b>${EP.marked}</b>self-marked · ${EP.fixes} fixed</span></div></section>`}
+function pPractice(){const none=EP.lastAgo==null;return `<section class="pn ep" data-open="practice" tabindex="0" aria-label="Exam practice"><div class="ph">${ic("paper",20)}<h2>Exam practice</h2>${door("exam","Exam questions",1)}</div>
+ ${none?`<span class="hl">0<small> exam questions answered</small></span><span class="hs">Your first ones show here</span><div class="viz" id="epviz"></div>`:`<span class="hl">${EP.lastAgo}<small> ${EP.lastAgo===1?"day":"days"} since your last</small></span><span class="hs">${epDate(EP.lastAgo)} · <b>${epLast()}%</b>${epFirst()!==epLast()?`, up from ${epFirst()}%`:""}</span>
+ <div class="viz" id="epviz"></div><div class="epn"><span><b>${EP.parts.reduce((a,b)=>a+b,0)}</b>parts in 8 weeks</span><span><b>${EP.marked}</b>self-marked · ${EP.fixes} fixed</span></div>`}</section>`}
 function pSims(){const S=window.LK.sims,st=S.filter(x=>x.best!=null).length,dn=S.filter(x=>x.best>=10).length;return `<section class="pn" data-open="sims" tabindex="0" aria-label="Simulations"><div class="ph">${ic("sim",20)}<h2>Simulations</h2>${door("sims","Simulations",1)}</div>
  <span class="hl">${st}<small> of ${S.length} started</small></span><span class="hs"><b>${dn}</b> completed at 10 out of 10</span>
  <div class="simg">${S.map(x=>`<span title="${esc(x.n)}: ${x.best==null?"not started":x.best>=10?"completed":"best "+x.best+" of 10"}">${simIcon(x)}<em>${esc(x.n.replace(/ (Lab|Builder|Explorer|Bench)$/,""))}</em></span>`).join("")}</div>
  <div class="skey"><span>${simIcon({n:"k0",best:null},16)}Not started</span><span>${simIcon({n:"k1",best:5},16)}Started</span><span>${simIcon({n:"k2",best:10},16)}Done</span></div></section>`}
 function pSkills(){const G=SK15.map(([g,ks])=>({g,ks,v:skAvg(ks)})),sec=G.filter(x=>x.v>=70).length,low=[...G].sort((a,b)=>a.v-b.v)[0];return `<section class="pn" data-open="skills" tabindex="0" aria-label="Core skills"><div class="ph">${ic("skills",20)}<h2>Core skills</h2>${door("skills","Skills",1)}</div>
- <span class="hl">${sec}<small> of 4 at 70% or more</small></span><span class="hs">Weakest: <b>${low.g.replace(/^S\d /,"")}</b> ${low.v}%</span>
- <div class="skg">${G.map(x=>`<div class="gp"><span class="sgl" style="display:flex"><span>${x.g}</span><b style="margin-left:auto;color:var(--ink);letter-spacing:0">${x.v<50?HK.warn+" ":""}${x.v}%</b></span><span class="bs">${x.ks.map(([n,v])=>`<i class="${v<50?"low":""}" style="height:${v}%" title="${n}: ${v}%${v<50?" (below 50%)":""}"></i>`).join("")}</span></div>`).join("")}</div></section>`}
+ <span class="hl">${sec}<small> of 4 at 70% or more</small></span><span class="hs">${low.v?`Weakest: <b>${low.g.replace(/^S\d /,"")}</b> ${low.v}%`:"Not started yet"}</span>
+ <div class="skg">${G.map(x=>`<div class="gp"><span class="sgl" style="display:flex"><span>${x.g}</span><b style="margin-left:auto;color:var(--ink);letter-spacing:0">${x.v&&x.v<50?HK.warn+" ":""}${x.v}%</b></span><span class="bs">${x.ks.map(([n,v])=>`<i class="${v<50?"low":""}" style="height:${v}%" title="${n}: ${v}%${v<50?" (below 50%)":""}"></i>`).join("")}</span></div>`).join("")}</div></section>`}
 /* in-place detail views */
 function detail(k,t){let h="",body="",cls="";const T=t?HK.TOPICS[t-1]:null;
  if(k==="topic"){h=`${tIcon(T.i,24)}<h2>${esc(T.n)}</h2><span class="hs">${T.lit} of ${T.total} at ${HK.MARK()}% or more</span>`;cls="c2";
@@ -196,13 +200,13 @@ function detail(k,t){let h="",body="",cls="";const T=t?HK.TOPICS[t-1]:null;
  else if(k==="verified"){h=`${ic("check",22)}<h2>Not yet tested in exams</h2><span class="hs">${UNT.length} key ideas</span>`;cls="c2";
   body=HK.TOPICS.filter(t=>UNT.some(s=>s.t===t.i)).map(t=>`<span class="dgh">${esc(t.short)}</span>`+UNT.filter(s=>s.t===t.i).map(s=>`<div class="dr"><span class="n">${esc(s.n)}</span><a class="btn" href="#" data-hk="more" data-uc="Exam questions: ${esc(s.n)}">Find questions</a></div>`).join("")).join("")}
  else if(k==="practice"){h=`${ic("paper",22)}<h2>Exam practice</h2>`;
-  body=`<span class="dgh">Last 5 sessions</span>`+EP.recent.map(([d,w,p])=>`<div class="dr"><span class="m" style="width:7em">${d}</span><span class="n">${w}</span><b>${p}%</b></div>`).join("")+`<span class="dgh">What examiners would flag most in your answers</span>`+EP.errors.map(([e,n])=>`<div class="dr">${ic("warn",18)}<span class="n">${esc(e)}</span><span class="m">${n} times</span></div>`).join("")}
+  body=!EP.recent.length?`<span class="dgh">No exam questions answered yet</span>`:`<span class="dgh">Last ${EP.recent.length} sessions</span>`+EP.recent.map(([d,w,p])=>`<div class="dr"><span class="m" style="width:7em">${epDate(d)}</span><span class="n">${w}</span><b>${p}%</b></div>`).join("")+`${EP.errors.length?`<span class="dgh">What examiners would flag most in your answers</span>`:""}`+EP.errors.map(([e,n])=>`<div class="dr">${ic("warn",18)}<span class="n">${esc(e)}</span><span class="m">${n} times</span></div>`).join("")}
  else if(k==="sims"){h=`${ic("sim",22)}<h2>Simulations</h2>`;cls="c3";
   body=window.LK.sims.map(x=>`<div class="dr">${simIcon(x,28)}<span class="n">${esc(x.n)}</span><span class="m">${x.best==null?"Not started":x.best>=10?"Done":"Best "+x.best+"/10"}</span></div>`).join("")}
  else if(k==="skills"){h=`${ic("skills",22)}<h2>Core skills</h2>`;cls="c3";
   body=SK15.map(([g,ks])=>`<span class="dgh">${g} · ${skAvg(ks)}%</span>`+ks.map(([n,v])=>`<div class="dr"><span class="n">${esc(n)}</span><span style="width:70px">${HK.bar(v,100,v<50?"var(--notyet)":null)}</span><b style="width:3em;text-align:right">${v<50?HK.warn+" ":""}${v}%</b></div>`).join("")).join("")}
  const page={topic:["progress","Progress"],verified:["exam","Exam questions"],practice:["exam","Exam questions"],sims:["sims","Simulations"],skills:["skills","Skills"]}[k];
- const d=document.getElementById("det");d.innerHTML=`<div class="dh">${h}<span class="sp"></span><a class="btn" href="#" data-page="${page[0]}">${ic("go",18)}Open ${page[1]}</a><button class="btn quiet" data-close title="Close (Esc)">Close</button></div><div class="db ${cls}">${body}</div>`;d.classList.add("open");OPEN=[k,t]}
+ const d=document.getElementById("det");d.innerHTML=`<div class="dh">${h}<span class="sp"></span><a class="btn" href="#" data-page="${page[0]}">${ic("go",18)}Open ${page[1]}</a><button class="btn quiet" data-close >Done</button></div><div class="db ${cls}">${body}</div>`;d.classList.add("open");OPEN=[k,t]}
 let OPEN=null;
 const PAGES=[["home","Home","home"],["guide","Revision guide","book"],["exam","Exam questions","paper"],["sims","Simulations","sim"],["skills","Skills","skills"],["plan","Plan","clock"],["progress","Progress","hist"]];
 const tools=()=>`<div class="toolg" role="group" aria-label="Tools">${[["calc","Calculator","Calculator"],["paper","Equations","Equations and units"],["book","Specification","Specification with your ratings"]].map(([i,n,t],k)=>`<button data-lt-open="${k}" title="${t}">${ic(i,20)}<span class="tl">${n}</span></button>`).join("")}</div>`;
@@ -213,7 +217,7 @@ function render(){
  document.getElementById("dash").innerHTML=pToday()+pTopics()+pVerified()+pPractice()+pSims()+pSkills()+`<div class="det" id="det" role="dialog" aria-label="More detail"></div>`;
  requestAnimationFrame(()=>{epChart(document.getElementById("epviz"));if(OPEN)detail(...OPEN)})}
 document.addEventListener("click",e=>{
- const pg=e.target.closest("[data-page]");if(pg){e.preventDefault();e.stopPropagation();const n=(PAGES.find(p=>p[0]===pg.dataset.page)||[])[1];if(pg.dataset.page==="skills"){location.href="skills/index.html";return}if(pg.dataset.page!=="home")HK.uc(n);return}
+ const pg=e.target.closest("[data-page]");if(pg){e.preventDefault();e.stopPropagation();const n=(PAGES.find(p=>p[0]===pg.dataset.page)||[])[1];const P=pg.dataset.page;if(P==="skills"){location.href="skills/index.html";return}if(P==="plan"){location.href="planner.html";return}if(P==="progress"){location.href="map.html";return}if(P==="guide"){HK.choose("Revision guide",HK.topicLinks());return}if(P==="exam"){HK.choose("Exam questions",HK.topicLinks());return}if(P==="sims"){HK.choose("Simulations",HK.LABS);return}return}
  if(e.target.closest("[data-close]")){document.getElementById("det").classList.remove("open");OPEN=null;return}
  if(e.target.closest("#det")||e.target.closest("[data-hk]"))return;
  const o=e.target.closest("[data-open]");if(o){detail(o.dataset.open,o.dataset.t?+o.dataset.t:null)}});

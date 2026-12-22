@@ -66,7 +66,9 @@ function commitGrade(){const from=P.target,to=G;if(to==null)return false;
 function done(){if(VIEW==="grade"){if(!commitGrade())return;if(OPEN==="grade"){close();return}VIEW="main";CONFIRM=false;render();return}
  const nm=($("#lkpName")||{}).value;D.name=(nm||"").trim()||P.name;
  const ch=[];if(D.name!==P.name)ch.push("name");if(D.route!==route())ch.push("course: "+ROUTES[D.route][0]);if(D.story!==HK.story)ch.push("Story mode "+(D.story?"on":"off"));if(!!D.extra!==!!P.extra)ch.push("extra time "+(D.extra?"on":"off"));
- P.name=D.name;P.route=D.route;P.extra=!!D.extra;save();close();
+ const rch=D.route!==route();P.name=D.name;P.route=D.route;P.extra=!!D.extra;save();close();
+ /* a new course changes which stars exist: load the page again on that course (without ?student=, which would reset it) */
+ if(rch){if(D.story!==HK.story)HK.setStory(D.story);location.href=location.pathname+location.search.replace(/([?&])(student|route)=\w+&?/g,"$1").replace(/[?&]$/,"")+location.hash;return}
  if(D.story!==HK.story)HK.setStory(D.story)
  if(window.LKT&&LKT.refresh)LKT.refresh();HK.fire();
 }

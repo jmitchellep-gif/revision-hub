@@ -29,11 +29,11 @@ function stepFor(s){const h=hist(s),nm=s.n,t=HK.TOPICS[s.t-1].short,ago=h.last==
  return null}
 
 function build(){const topics=MODE==="suggest"?HK.TOPICS.map(t=>t.i):SEL.slice(),budget=MINS;
- const pool=HK.S.filter(s=>topics.includes(s.t)).map(stepFor).filter(Boolean).sort((a,b)=>a.p-b.p||(b.old||0)-(a.old||0));
+ const pool=HK.S.filter(s=>topics.includes(s.t)).map(s=>{const x=stepFor(s);if(x)x.star=s.id;return x}).filter(Boolean).sort((a,b)=>a.p-b.p||(b.old||0)-(a.old||0));
  /* interleave: never the same topic twice running when there's a choice */
  const out=[];let used=0,checks=0,lastT=0,brk=false;
  if(MODE==="suggest"){for(let i=0;i<3;i++){const q=HK.step(i);if(used+q.mins>budget-8)break;const st=q.star&&HK.S.find(x=>x.id===q.star);
-   out.push({k:q.kind,m:q.mins,t:q.title,tp:q.t||0,w:q.why,ck:/check/i.test(q.kind)?1:0});used+=q.mins;lastT=q.t||0;
+   out.push({k:q.kind,m:q.mins,t:q.title,tp:q.t||0,w:q.why,star:q.star,ck:/check/i.test(q.kind)?1:0});used+=q.mins;lastT=q.t||0;
    if(st){const j=pool.findIndex(x=>x.t===st.n);if(j>=0)pool.splice(j,1)}}}
  const sims=window.LK.sims.filter(x=>topics.includes(x.t)&&(x.best==null||x.best<9)).map(x=>({p:6,k:"Simulation",m:10,t:x.n.replace(/ Lab$/,""),tp:x.t,w:x.best==null?"Not tried yet.":`Best score ${x.best} of 10, ${x.tries} ${x.tries===1?"try":"tries"}.`}));
  const exq={p:7,k:"Exam questions",m:8,t:topics.length===1?HK.TOPICS[topics[0]-1].short+" mixed questions":"Mixed questions on today's topics",tp:topics.length===1?topics[0]:0,w:"Ties today together in exam style."};
@@ -54,7 +54,7 @@ function build(){const topics=MODE==="suggest"?HK.TOPICS.map(t=>t.i):SEL.slice()
 function html(){const st=HK.story,{steps,used}=build();let n=0,clock=0;
  const modes=[["suggest","Our suggestion","Whatever's most due, across all topics"],["one","One topic","Go deep on a single topic"],["many","Several topics","Mix two or more topics"]];
  return `<div class="hkp-back" data-hkp="cancel"></div><div class="hkp" role="dialog" aria-modal="true" aria-labelledby="hkpT">
- <header class="hkp-h"><h2 id="hkpT">Plan a revision session</h2><span class="mut">Built from what you've already done</span></header>
+ <header class="hkp-h"><h2 id="hkpT">Plan a revision session</h2></header>
  <div class="hkp-b"><div class="hkp-l">
   <div class="hkp-q">What do you want to cover?</div>
   <div class="hkp-modes">${modes.map(([k,t,d])=>`<button data-hkp-mode="${k}" aria-pressed="${MODE===k}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
@@ -67,7 +67,7 @@ function html(){const st=HK.story,{steps,used}=build();let n=0,clock=0;
  <div class="hkp-r"><div class="hkp-q">Your programme <span class="mut">· ${steps.filter(x=>!x.br).length} steps · ${used} min</span></div>
   <ol class="hkp-steps">${steps.length?steps.map(s=>{const t0=clock;clock+=s.m;return s.br?`<li class="br"><span class="tm">${t0}′</span><span>Break · 5 min</span></li>`:`<li><span class="tm">${t0}′</span><span class="sn">${++n}</span><span class="grow"><b>${esc(s.t)}</b><span class="cap2">${esc(s.k)} · ${s.m} min · ${esc(s.w)}</span></span>${s.tp?`<i class="dot" style="background:${st?HK.TOPICS[s.tp-1].hue:"var(--info)"}" title="${esc(HK.TOPICS[s.tp-1].short)}"></i>`:""}</li>`}).join(""):`<li class="br">Pick at least one topic.</li>`}</ol>
  </div></div>
- <footer class="hkp-f"><button class="btn quiet" data-hkp="cancel">Cancel</button><span class="mut">Changes as you go: a step you pass is skipped next time.</span><button class="btn main" data-hkp="start" ${steps.length?"":"disabled"}>Start · ${used} min</button></footer></div>`}
+ <footer class="hkp-f"><button class="btn quiet" data-hkp="cancel">Cancel</button><span class="mut"></span><button class="btn main" data-hkp="start" ${steps.length?"":"disabled"}>Start · ${used} min</button></footer></div>`}
 
 function render(){let el=document.getElementById("hkPlan");if(!OPEN){if(el)el.remove();return}
  if(!el){el=document.createElement("div");el.id="hkPlan";document.body.appendChild(el)}el.innerHTML=html()}
@@ -79,7 +79,12 @@ document.addEventListener("click",e=>{
  const m=e.target.closest("[data-hkp-mode]");if(m){MODE=m.dataset.hkpMode;if(MODE==="one")SEL=SEL.slice(0,1);if(!SEL.length)SEL=[2];save();render();return}
  const t=e.target.closest("[data-hkp-t]");if(t&&MODE!=="suggest"){const i=+t.dataset.hkpT;if(MODE==="one")SEL=[i];else SEL=SEL.includes(i)?SEL.filter(x=>x!==i):[...SEL,i];save();render();return}
  const l=e.target.closest("[data-hkp-m]");if(l){MINS=+l.dataset.hkpM;save();render();return}
- const a=e.target.closest("[data-hkp]");if(a){if(a.dataset.hkp==="start"){const {steps,used}=build();close();HK.toast(`In the real hub this starts your <b>${used} minute</b> session: ${steps.filter(x=>!x.br).length} steps, beginning with <b>${esc(steps.find(x=>!x.br).t)}</b>`)}else close()}});
+ const a=e.target.closest("[data-hkp]");if(a){if(a.dataset.hkp==="start"){const {steps}=build(),x=steps.find(z=>!z.br);close();if(!x)return;
+   /* the session starts with its first step's real page */
+   if(x.k==="Simulation"){const l=HK.LABS.find(l=>l.n.startsWith(HK.TOPICS[x.tp-1].short));if(l){location.href=l.href;return}}
+   const kind=/^(Star check|Check|Check your rating|Rating check)$/.test(x.k)?"Star check":x.k==="Exam questions"&&x.star?"Exam questions":x.k==="Core skill builder"?"Core skill builder":x.k==="Confidence rating"?"Confidence rating":x.k==="Set-up"?"Set-up":"Topic";
+   if(x.k==="Spot the error"&&x.star&&window.LK_TOPIC_PAGES){location.href=`questions/index.html?topic=${LK_TOPIC_PAGES[x.tp]}#${x.star}/spot`;return}
+   HK.openTask({kind,t:x.tp||SEL[0]||1,star:x.star,title:x.t})}else close()}});
 document.addEventListener("keydown",e=>{if(!OPEN)return;if(e.key==="Escape")close();else if(e.key==="Enter"&&!e.target.closest("button"))document.querySelector(".hkp [data-hkp=start]").click()});
 HK.on(()=>OPEN&&render());
 return {open,close,build,topicStats,confBar,hist,get mode(){return MODE}};
