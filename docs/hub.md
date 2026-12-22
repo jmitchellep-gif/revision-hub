@@ -75,7 +75,7 @@ Made-up students only. About 15 minutes. It replaces the December test build at 
 10. Real sign-in can't be tested with made-up addresses. Add a second staff account to the Students tab and ask them to open the link. If they also get "isn't set up for this link", send Claude the address they see.
 11. Time 30 made-up students at once: open the script's test link (Deploy → Test deployments) with `?time=1` on the end in three tabs, within 20 seconds, as the Sheet's owner. After about a minute and a half each tab shows the waits (`hub/script/Timing.js`). It needs no new deployment.
 
-If you change or delete rows in `CosmosLog` by hand, run **forgetCopies** (in **Code**) afterwards. Otherwise students keep seeing the old rows for up to 6 hours.
+If you change or delete rows in `CosmosLog` by hand, run **forgetCopies** (in **Code**) afterwards. Otherwise students keep seeing the old rows until the next hourly run. When a student leaves, set Active to N rather than deleting their row, then run it.
 
 It no longer asks for Drive access, because the labs now come from the website.
 
@@ -88,7 +88,7 @@ A result may carry `asked`: a list of `[question id, 1 or 0 for right]`, with `#
 - Page changes: `live.js` fetches what the next pages need while the student reads, so a suggested page opens in about 0.2 s instead of 0.75 s (150 ms connection). The star chart's glow is blurred once at quarter size: 1.4 s instead of 11.9 s on a machine with no graphics card.
 - Opening the link: the website starts loading while Google looks the student up, and a teacher's first page comes with the first answer, not a second one.
 - Ready work: reading the Sheet takes about 3 s, so each student's work is kept ready in Google's own cache (never on the laptop) and sent inside the page. `keepReady` makes everyone's copies each hour, and every save updates the student's own. A copy that is missing or may have missed a row isn't used; the Sheet is read instead. The rules are at the top of the cache section in `Code.js`.
-- New students, class changes and exam marks reach students within an hour. To send them at once, run **forgetCopies**. The teacher view always reads the Sheet.
+- New students, class changes and exam marks reach students within an hour. A student taken off the list can still open their own work for that hour. To send changes at once, run **forgetCopies**. The teacher view always reads the Sheet.
 - Google's own time is in the Apps Script tab, under **Executions**.
 
 ## Tried on Google

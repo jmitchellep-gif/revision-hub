@@ -187,6 +187,7 @@ function who_(viewAs) {
      me:<email>     who they are, the settings and their teacher-marked exams, trusted for ME_TIME only.
      last:<email>   the last row saved for them, noted BEFORE the row is written. A copy of the work that doesn't end with it missed something and isn't used.
    The Sheet is always the truth: a missing or doubtful copy means reading it again. keepReady() makes everyone's copies, run by a timer. */
+var FORMAT = '2:';      // put a new number here whenever apply_, empty_ or me_ changes: the hourly timer and the live version can be running different code
 var CACHE_TIME = 21600, ME_TIME = 2 * 3600000, CHUNK = 30000;     // characters; Google counts bytes, up to 100 KB each
 
 function cacheGet_(name) {
@@ -223,41 +224,62 @@ function me_(s, cfg, exams) { return { at: Date.now(), site: cfg.site, student: 
 
 /** The copy of who this is, or null if it is missing or too old. Never for teachers: what they may see is always checked in the Sheet. */
 function meCopy_(email) {
-  var me = email && email !== low_(Session.getEffectiveUser().getEmail()) ? cacheGet_('me:' + email) : null;
+  var me = email && email !== low_(Session.getEffectiveUser().getEmail()) ? cacheGet_(FORMAT + 'me:' + email) : null;
   return me && Date.now() - me.at < ME_TIME ? me : null;
+}
+
+/** The copy of a student's work, or null if there isn't one with everything in it. */
+function workCopy_(email) {
+  var kept = cacheGet_(FORMAT + 'work:' + email), like = empty_();
+  return kept && kept.u && Object.keys(like).every(function (k) { return typeof kept.u[k] === typeof like[k]; }) ? kept : null;
 }
 
 /** Everything a student's page needs, from the copies alone, or null. Reads no part of the Sheet. */
 function ready_(email) {
-  var me = meCopy_(email), kept = me && cacheGet_('work:' + email);
+  var me = meCopy_(email), kept = me && workCopy_(email);
   if (!kept) return null;
-  var last = CacheService.getScriptCache().get('last:' + email);
+  var last = CacheService.getScriptCache().get(FORMAT + 'last:' + email);
   return last && last !== kept.u.end ? null : start_(me.student, kept.u, me.exams, me.site, false);
 }
 
-/** Make every student's copies. A timer runs this each hour, so the first student of the day doesn't wait for the Sheet either. */
+/** Put copies in the cache, leaving out any student with rows after the ones the copies cover. The lock keeps a save from landing in between. */
+function putCopies_(byEmail, rows, wait) {
+  var lock = LockService.getScriptLock(), all = {}, moved = {};
+  if (!lock.tryLock(wait)) return;      // busy: no copies this time
+  try {
+    var sh = ss_().getSheetByName(LOG), last = sh ? sh.getLastRow() : 1;
+    if (last < rows) return;
+    if (last > rows) sh.getRange(rows + 1, 3, last - rows, 1).getValues().forEach(function (r) { moved[low_(r[0])] = 1; });
+    Object.keys(byEmail).forEach(function (e) { if (!moved[e]) byEmail[e].forEach(function (x) { pieces_(x[0], x[1], all); }); });
+    if (Object.keys(all).length) CacheService.getScriptCache().putAll(all, CACHE_TIME);
+  } catch (x) { Logger.log('No copies kept: ' + x); } finally { lock.releaseLock(); }
+}
+
+/** A timer runs this each hour, so the first student of the day doesn't wait for the Sheet either. */
 function keepReady() {
-  var once = CacheService.getScriptCache();
-  if (once.get('ready')) return;      // a timer has no signed-in person to check, so instead: at most once every 5 minutes, and it tells the caller nothing
-  once.put('ready', '1', 300);
+  var who = low_(Session.getActiveUser().getEmail());
+  if (who && who !== low_(Session.getEffectiveUser().getEmail())) return;      // a timer has no signed-in person, or the owner; a student always has their own address
+  copies_();
+}
+
+function copies_() {
   var cfg = config_(), exams = examResults_(), sh = ss_().getSheetByName(LOG), rows = sh ? sh.getLastRow() : 1;
-  var end = rows > 1 ? String(sh.getRange(rows, 2, 1, 1).getValues()[0][0]) : '', log = readLog_(null, rows), all = {}, n = 0, c = CacheService.getScriptCache();
+  var end = rows > 1 ? String(sh.getRange(rows, 2, 1, 1).getValues()[0][0]) : '', log = readLog_(null, rows), some = {}, n = 0;
   students_(cfg).forEach(function (s) {
     if (cfg.teachers.indexOf(s.email) >= 0) return;
-    pieces_('me:' + s.email, me_(s, cfg, exams[s.email]), all);
-    pieces_('work:' + s.email, { rows: rows, end: end, u: log[s.email] || empty_() }, all);      // if they save meanwhile, last: no longer matches and the copy isn't used
-    if (++n % 20 === 0) { c.putAll(all, CACHE_TIME); all = {}; }
+    some[s.email] = [[FORMAT + 'me:' + s.email, me_(s, cfg, exams[s.email])], [FORMAT + 'work:' + s.email, { rows: rows, end: end, u: log[s.email] || empty_() }]];
+    if (++n % 20 === 0) { putCopies_(some, rows, 20000); some = {}; }
   });
-  c.putAll(all, CACHE_TIME);
+  putCopies_(some, rows, 20000);
   Logger.log('Ready: ' + n + ' students.');
 }
 
 function studentLog_(email) {
-  var sh = ss_().getSheetByName(LOG), last = sh ? sh.getLastRow() : 1, kept = cacheGet_('work:' + email), u, had = {};
+  var sh = ss_().getSheetByName(LOG), last = sh ? sh.getLastRow() : 1, kept = workCopy_(email), u, had = {};
   // rows deleted or moved by hand: the last row the copy covers is no longer the same one, so read it all again
   if (kept && (kept.rows > last || kept.rows > 1 && String(sh.getRange(kept.rows, 2, 1, 1).getValues()[0][0]) !== kept.end)) kept = null;
   if (kept && kept.rows === last) return kept.u;
-  if (kept) {
+  if (kept) try {
     u = kept.u;
     u.results.concat(u.skills).forEach(function (r) { had[r.id] = 1; });
     sh.getRange(kept.rows + 1, 1, last - kept.rows, LOG_HEAD.length).getValues().forEach(function (r) {
@@ -267,18 +289,19 @@ function studentLog_(email) {
       had[r[1]] = 1;
       apply_(u, r);
     });
-  } else {
-    u = readLog_(email, last)[email] || empty_();
-  }
-  cachePut_('work:' + email, { rows: last, end: last > 1 ? String(sh.getRange(last, 2, 1, 1).getValues()[0][0]) : '', u: u });
+  } catch (x) { kept = null; }      // a copy that can't be used is no copy
+  if (!kept) u = readLog_(email, last)[email] || empty_();
+  var one = {};
+  one[email] = [[FORMAT + 'work:' + email, { rows: last, end: last > 1 ? String(sh.getRange(last, 2, 1, 1).getValues()[0][0]) : '', u: u }]];
+  putCopies_(one, last, 300);
   return u;
 }
 
-/** Run this after changing CosmosLog by hand, or students keep seeing the old rows for up to 6 hours. */
+/** Run this after changing CosmosLog or taking a student off the list, or the old copies last until the next hourly run. A student whose row was deleted keeps theirs for up to 2 hours: mark them inactive first. */
 function forgetCopies() {
   ownerOnly_();
   var gone = [];
-  students_().forEach(function (s) { gone.push('work:' + s.email, 'me:' + s.email, 'last:' + s.email); });
+  readTab_('Students').forEach(function (s) { var e = low_(s['Student email']); gone.push(FORMAT + 'work:' + e, FORMAT + 'me:' + e, FORMAT + 'last:' + e); });      // those who left too
   CacheService.getScriptCache().removeAll(gone);
   Logger.log('Done. Everyone gets the Sheet\'s rows when they next open Cosmos.');
 }
@@ -305,7 +328,7 @@ function api_start(viewAs) {
   if (!w.student) return { teacher: true, site: w.cfg.site, now: Date.now(), url: link_(), first: classView_(w, '') };      // a teacher's first page, without a second call
   var u = studentLog_(w.student.email), exams = examResults_()[w.student.email] || [], out = start_(w.student, u, exams, w.cfg.site, w.readOnly);
   if (w.teacher) { out.teacher = true; out.email = w.student.email; }      // email: so a slow answer never opens under another student
-  else cachePut_('me:' + w.student.email, me_(w.student, w.cfg, exams));
+  else cachePut_(FORMAT + 'me:' + w.student.email, me_(w.student, w.cfg, exams));
   return out;
 }
 
@@ -335,6 +358,10 @@ function api_save(events, viewAs, key) {
   var w = me ? { student: me.student, readOnly: false } : who_(viewAs);
   if (!w.student) throw new Error('Open a student first.');
   if (key !== key_(w.student.email)) throw new Error('A different person is signed in to Google now. Reload the page.');
+  return save_(events, w);
+}
+
+function save_(events, w) {
   if (w.readOnly) throw new Error('You are looking at a real student, so nothing is saved.');
   if (!Array.isArray(events) || events.length > MAX_EVENTS) throw new Error('Too much to save at once.');
   var now = Date.now(), rows = [], refused = [];
@@ -343,12 +370,15 @@ function api_save(events, viewAs, key) {
     if (row) rows.push(row); else refused.push(String(e && e.id));
   });
   if (rows.length) {
+    // the long read is done before waiting for the lock, so a class saving together waits only for each other's writing
+    var sh = ss_().getSheetByName(LOG), seen = sh.getLastRow(), from = Math.max(2, seen - LOOK_BACK + 1), ids = seen > 1 && from <= seen ? sh.getRange(from, 2, seen - from + 1, 2).getValues() : [], have = {};
     var lock = LockService.getScriptLock();
     lock.waitLock(25000);
     try {
-      var sh = ss_().getSheetByName(LOG), last = sh.getLastRow(), have = {}, from = Math.max(2, last - LOOK_BACK + 1), ids = [];
-      // a repeat older than this is still harmless: reading the log skips it
-      if (last > 1 && from <= last) ids = sh.getRange(from, 2, last - from + 1, 2).getValues();
+      var last = sh.getLastRow();
+      if (last < seen) throw new Error('The log has just been changed. Trying again.');
+      if (last > seen) ids = ids.concat(sh.getRange(seen + 1, 2, last - seen, 2).getValues());
+      // a repeat older than these is still harmless: reading the log skips it
       ids.forEach(function (r) { have[r[1] + ' ' + r[0]] = 1; });
       var add = rows.filter(function (r) { var k = r[2] + ' ' + r[1]; if (have[k]) return false; have[k] = 1; return true; });
       if (add.length) {
@@ -356,7 +386,7 @@ function api_save(events, viewAs, key) {
         noteLast_(w.student.email, add[add.length - 1][1]);      // first, so a copy that misses these rows is never trusted
         sh.getRange(last + 1, 1, add.length, LOG_HEAD.length).setValues(add);
         SpreadsheetApp.flush();
-        addToCopy_(w.student.email, add, last, from, ids);
+        try { addToCopy_(w.student.email, add, last, from, ids); } catch (x) { Logger.log('Copy not updated: ' + x); }      // the rows are in the Sheet: that is what counts
       }
     } finally {
       lock.releaseLock();
@@ -366,18 +396,18 @@ function api_save(events, viewAs, key) {
 }
 
 function noteLast_(email, id) {
-  try { CacheService.getScriptCache().put('last:' + email, id, CACHE_TIME); } catch (e) { Logger.log('Last row not noted: ' + e); }      // saving comes first
+  try { CacheService.getScriptCache().put(FORMAT + 'last:' + email, id, CACHE_TIME); } catch (e) { Logger.log('Last row not noted: ' + e); }      // saving comes first
 }
 
 /** Add the rows just saved to the student's copy, if it is complete. ids: the log's [event id, email] from row `from` to row `last`, before these rows. */
 function addToCopy_(email, add, last, from, ids) {
-  var kept = cacheGet_('work:' + email), had = {};
+  var kept = workCopy_(email), had = {};
   if (!kept || ids.some(function (r, i) { return from + i > kept.rows && low_(r[1]) === email; })) return;      // it missed a row: not used, and made again at the next sign-in
-  if (kept.rows < from - 1 && kept.rows < last) return;      // too old to tell
+  if (kept.rows < from - 1 && kept.rows < last || kept.rows > last || kept.rows >= from && String(ids[kept.rows - from][0]) !== kept.end) return;      // too old to tell, or the log was changed by hand
   kept.u.results.concat(kept.u.skills).forEach(function (r) { had[r.id] = 1; });
   add.forEach(function (r) { if (!had[r[1]]) apply_(kept.u, r); });
   kept.u.end = kept.end = add[add.length - 1][1]; kept.rows = last + add.length;
-  cachePut_('work:' + email, kept);
+  cachePut_(FORMAT + 'work:' + email, kept);
 }
 
 /** A new tab has 1,000 rows: add more before they run out. */

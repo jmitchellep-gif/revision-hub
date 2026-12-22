@@ -65,5 +65,6 @@ function addTestData() {
   try {
     if (rows.length) { room_(sh, sh.getLastRow() + rows.length); sh.getRange(sh.getLastRow() + 1, 1, rows.length, LOG_HEAD.length).setValues(rows); }
   } finally { lock.releaseLock(); }
+  forgetCopies();
   Logger.log('Added ' + rows.length + ' made-up rows.');
 }

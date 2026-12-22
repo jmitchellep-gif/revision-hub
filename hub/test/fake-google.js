@@ -34,7 +34,7 @@
       insertSheet: function (n) { var s = { name: n, rows: [] }; book.push(s); return Sheet(s); } }; } };
     g.Session = { getActiveUser: function () { return { getEmail: function () { return me; } }; }, getEffectiveUser: function () { return { getEmail: function () { return owner; } }; } };
     g.CacheService = { getScriptCache: function () { return { get: function (k) { return k in cache ? cache[k] : null; }, put: function (k, v) { if (String(v).length > 100000) throw new Error('Argument too large: value'); cache[k] = String(v); }, getAll: function (l) { var o = {}; l.forEach(function (k) { if (k in cache) o[k] = cache[k]; }); return o; }, putAll: function (o) { var t = this; Object.keys(o).forEach(function (k) { t.put(k, o[k]); }); }, removeAll: function (a) { a.forEach(function (k) { delete cache[k]; }); } }; } };
-    g.LockService = { getScriptLock: function () { return { waitLock: function () {}, releaseLock: function () {} }; } };
+    g.LockService = { getScriptLock: function () { return { waitLock: function () {}, tryLock: function () { return true; }, releaseLock: function () {} }; } };
     g.Utilities = { getUuid: function () { return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return Math.floor(Math.random() * 16).toString(16); }); }, DigestAlgorithm: { SHA_256: 1 },
       computeDigest: function (a, s) { var h1 = 5381, h2 = 52711, i; for (i = 0; i < s.length; i++) { h1 = h1 * 33 ^ s.charCodeAt(i); h2 = h2 * 31 ^ s.charCodeAt(i); } return (h1 >>> 0).toString(36) + 'x' + (h2 >>> 0).toString(36) + 'xxxxxxxxxxxxxxxx'; },
       computeHmacSha256Signature: function (s, k) { return g.Utilities.computeDigest(1, k + s); },

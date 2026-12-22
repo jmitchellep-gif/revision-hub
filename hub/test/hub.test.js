@@ -160,15 +160,22 @@ test('ready work: right student only, never a teacher, never out of date, and sa
   assert.equal(g.ready_(T), null); assert.equal(g.ready_(''), null); assert.equal(g.ready_('nobody@example.test'), null);
   F.as(T); assert.ok(J(g.api_start(null)).first); F.as('nobody@example.test'); assert.throws(() => g.api_start(null), /not on the Cosmos list/);
   // a copy made from an older look at the log, written after a save: not used
-  F.as(A); const old = J(g.cacheGet_('work:' + A)), x = { id: id(), t: Date.now(), type: 'result', star: 'S1', kind: 'Star check', got: 9, of: 10, auto: true };
-  save([x], null); assert.ok(J(g.ready_(A)).results.some(r => r.id === x.id)); g.cachePut_('work:' + A, old); assert.equal(g.ready_(A), null); assert.ok(J(g.api_start(null)).results.some(r => r.id === x.id));
+  F.as(A); const old = J(g.cacheGet_(g.FORMAT + 'work:' + A)), x = { id: id(), t: Date.now(), type: 'result', star: 'S1', kind: 'Star check', got: 9, of: 10, auto: true };
+  save([x], null); assert.ok(J(g.ready_(A)).results.some(r => r.id === x.id)); g.cachePut_(g.FORMAT + 'work:' + A, old); assert.equal(g.ready_(A), null); assert.ok(J(g.api_start(null)).results.some(r => r.id === x.id));
   // a long history goes in pieces
   const big = { a: 'é'.repeat(70000) }; g.cachePut_('big', big); assert.deepEqual(J(g.cacheGet_('big')), big);
-  F.files = { Index: 'var WORK = /*WORK*/null;' }; const m = J(g.cacheGet_('me:' + A)); m.student.name = '</script><b>x $& \u2028'; g.cachePut_('me:' + A, m);
+  F.files = { Index: 'var WORK = /*WORK*/null;' }; const m = J(g.cacheGet_(g.FORMAT + 'me:' + A)); m.student.name = '</script><b>x $& \u2028'; g.cachePut_(g.FORMAT + 'me:' + A, m);
   const h = g.doGet({ parameter: {} }).html; assert.ok(!h.includes('</script>') && !h.includes('\u2028')); assert.equal(JSON.parse(h.slice(11, -1)).student.name, '</script><b>x');
   F.as(T); assert.equal(g.doGet({ parameter: {} }).html, F.files.Index); g.forgetCopies(); F.as(A); assert.equal(g.doGet({ parameter: {} }).html, F.files.Index);
-  g.keepReady(); assert.equal(g.ready_(A), null);      // at most once every 5 minutes
-  F.dropCache(); g.keepReady(); assert.ok(g.ready_(A));
+g.keepReady(); assert.equal(g.ready_(A), null);      // a student can't set it off
+  F.as(''); g.keepReady(); assert.ok(g.ready_(A));
+  // a save while the copies are being made: that student's older copy is not written, even if Google has dropped the note of their last row
+  const y = { ...x, id: id() }; const readLog = g.readLog_;
+  g.readLog_ = function () { const r = readLog.apply(null, arguments); g.readLog_ = readLog; F.as(A); save([y], null); F.as(''); return r; };
+  F.as(''); g.keepReady(); g.CacheService.getScriptCache().removeAll([g.FORMAT + 'last:' + A]); assert.ok(J(g.ready_(A)).results.some(r => r.id === y.id));
+  // a copy from other code never stops a save or a sign-in
+  g.cachePut_(g.FORMAT + 'work:' + A, { rows: F.sheet('CosmosLog').rows.length, end: y.id, u: { end: y.id } }); const z = { ...x, id: id() };
+  F.as(A); assert.deepEqual(J(save([z], null)).saved, [z.id]); F.dropCache(); assert.ok(J(g.api_start(null)).results.some(r => r.id === z.id));
 });
 test('saving does not fill the cache', () => {
   F.as(A); g.api_start(null); save([{ id: id(), t: Date.now(), type: 'rating', pts: ['P1.13'], level: 1 }], null); const n = F.cacheSize(); for (let i = 0; i < 20; i++) { save([{ id: id(), t: Date.now(), type: 'rating', pts: ['P1.13'], level: 1 + i % 5 }], null); }
