@@ -13,6 +13,8 @@
    No real student data, ever. */
 (function(){
 "use strict";
+/* signed in through the school hub: live.js brings the student's own saved progress, so the demo student stops here */
+try{let w=window;for(;;){if(w.name==="cosmos-frame"){document.write('<script src="'+document.currentScript.src.replace(/student\.js.*$/,"live.js")+'"><\/script>');return}if(w.parent===w)break;w=w.parent;void w.document}}catch(e){}
 const SRC=document.currentScript&&document.currentScript.src.replace(/[?#].*$/,""),Q=location.search,TOP=(()=>{try{return window.top===window}catch(e){return false}})();
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const getJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};

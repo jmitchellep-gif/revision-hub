@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cosmos</title>
+<link rel="stylesheet" href="../mockups/lightkeeper/tokens.css">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:17px/1.5 var(--font-body);text-align:center;padding:24px;box-sizing:border-box}h1{font:800 28px/1.2 var(--font-head);margin:0 0 8px}p{margin:0;color:var(--mut);max-width:34em}a{color:var(--info)}</style>
+</head>
+<body>
+<!-- The first page inside the hub's frame. It asks the school page (hub/script/Index.html) for the student's saved work, stores it, then opens Home. -->
+<main id="m"><h1>Cosmos</h1><p>Opening your work…</p></main>
+<script src="../mockups/lightkeeper/stars.js"></script>
+<script src="../mockups/lightkeeper/live.js"></script>
+<script>
+(function () {
+  function say(h, p) { document.getElementById('m').innerHTML = '<h1>' + h + '</h1><p>' + p + '</p>'; }
+  if (window.parent === window) { say('Cosmos', 'Open Cosmos from your school link. <a href="demo.html">Try it with a made-up class</a>'); return; }
+  if (!window.COSMOS_HUB) { say('Cosmos can\'t save here', 'This browser is blocking storage for the website. Allow third-party cookies for this site, then reload.'); return; }
+  // Only a Google Apps Script page (or this site's own try-it page) may start the website
+  var OK = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
+  addEventListener('message', function (e) {
+    if (e.source !== window.parent || !(OK.test(e.origin) || e.origin === location.origin) || !e.data || e.data.cosmos !== 1 || e.data.type !== 'start') return;
+    COSMOS_HUB.begin(e.data.data, e.origin);
+    location.replace('home.html');
+  });
+  window.parent.postMessage({ cosmos: 1, type: 'ready' }, '*');   // carries no information
+  setTimeout(function () { say('Still opening', 'This is taking longer than usual. Reload the page to try again.'); }, 20000);
+})();
+</script>
+</body>
+</html>

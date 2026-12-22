@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmos hub: try it with a made-up class</title>
+</head>
+<body>
+<!-- Runs the real hub code (hub/script/*) against a pretend Google Sheet kept in this browser. Made-up students only.
+     ?as=<student address> signs in as that student; otherwise you are the teacher. ?reset=1 starts again. -->
+<script src="test/fake-google.js"></script>
+<script src="script/Stars.js"></script><script src="script/StarList.js"></script><script src="script/Code.js"></script><script src="script/TestData.js"></script>
+<script>
+(function () {
+  var Q = new URLSearchParams(location.search), KEY = 'cosmos-hub-demo-1';
+  if (Q.has('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} Q.delete('reset'); history.replaceState(null, '', location.pathname + (Q.toString() ? '?' + Q : '')); }
+  var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  FakeGoogle.install(window, { teacher: 'teacher@example.test', me: Q.get('as') || 'teacher@example.test', sheet: saved ? FakeGoogle.unpack(saved) : FakeGoogle.sampleSheet(new URL('start.html', location.href).href) });
+  if (!saved) { setupCosmos(); addTestData(); }
+  var keep = function () { try { localStorage.setItem(KEY, FakeGoogle.pack()); } catch (e) {} };
+  keep(); FakeGoogle.onWrite = keep;
+  fetch('script/Index.html').then(function (r) { return r.text(); }).then(function (t) {
+    var doc = new DOMParser().parseFromString(t, 'text/html');
+    document.title = 'Cosmos hub: made-up class';
+    [].slice.call(doc.head.querySelectorAll('style,link')).forEach(function (n) { document.head.appendChild(document.importNode(n, true)); });
+    document.body.innerHTML = ''; document.body.className = doc.body.className;
+    [].slice.call(doc.body.childNodes).forEach(function (n) {
+      if (n.nodeName !== 'SCRIPT') { document.body.appendChild(document.importNode(n, true)); return; }
+      var s = document.createElement('script'); s.textContent = n.textContent; document.body.appendChild(s);
+    });
+  });
+})();
+</script>
+</body>
+</html>

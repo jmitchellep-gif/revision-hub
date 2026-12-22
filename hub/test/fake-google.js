@@ -1,0 +1,61 @@
+/* A small stand-in for the parts of Google Apps Script the hub uses, so the real hub/script code can run in a browser
+   (hub/demo.html) and in Node (hub/test/hub.test.js). Holds made-up students only. */
+(function (root) {
+  'use strict';
+  var F = { onWrite: null };
+  var book, me, owner;
+  function Range(sh, r, c, nr, nc) {
+    return {
+      getValues: function () { var o = []; for (var i = 0; i < nr; i++) { var row = sh.rows[r - 1 + i] || [], x = []; for (var j = 0; j < nc; j++) x.push(row[c - 1 + j] === undefined ? '' : row[c - 1 + j]); o.push(x); } return o; },
+      setValues: function (v) {
+        if (v.length !== nr || v.some(function (x) { return x.length !== nc; })) throw new Error('The number of rows or columns in the data does not match the range.');
+        v.forEach(function (x, i) { var row = sh.rows[r - 1 + i] = sh.rows[r - 1 + i] || []; x.forEach(function (y, j) { if (typeof y === 'string' && y[0] === '=') throw new Error('A formula was written from student data'); row[c - 1 + j] = y; }); });
+        if (F.onWrite) F.onWrite();
+      }
+    };
+  }
+  function Sheet(s) {
+    return { getName: function () { return s.name; }, getLastRow: function () { return s.rows.length; }, setFrozenRows: function () {},
+      getDataRange: function () { return Range(s, 1, 1, Math.max(1, s.rows.length), Math.max.apply(null, [1].concat(s.rows.map(function (r) { return r.length; })))); },
+      getRange: function (r, c, nr, nc) { return Range(s, r, c, nr || 1, nc || 1); } };
+  }
+  F.install = function (g, o) {
+    book = o.sheet; me = o.me; owner = o.teacher;
+    var cache = {};
+    F.as = function (email) { me = email; };
+    F.sheet = function (n) { return book.filter(function (s) { return s.name === n; })[0]; };
+    g.SpreadsheetApp = { flush: function () {}, getActiveSpreadsheet: function () { return {
+      getSheetByName: function (n) { var s = F.sheet(n); return s ? Sheet(s) : null; },
+      insertSheet: function (n) { var s = { name: n, rows: [] }; book.push(s); return Sheet(s); } }; } };
+    g.Session = { getActiveUser: function () { return { getEmail: function () { return me; } }; }, getEffectiveUser: function () { return { getEmail: function () { return owner; } }; } };
+    g.CacheService = { getScriptCache: function () { return { get: function (k) { return k in cache ? cache[k] : null; }, put: function (k, v) { cache[k] = String(v); }, removeAll: function (a) { a.forEach(function (k) { delete cache[k]; }); } }; } };
+    g.LockService = { getScriptLock: function () { return { waitLock: function () {}, releaseLock: function () {} }; } };
+    g.Utilities = { getUuid: function () { return 'u' + Math.random().toString(36).slice(2); }, DigestAlgorithm: { SHA_256: 1 },
+      computeDigest: function (a, s) { var h1 = 5381, h2 = 52711, i; for (i = 0; i < s.length; i++) { h1 = h1 * 33 ^ s.charCodeAt(i); h2 = h2 * 31 ^ s.charCodeAt(i); } return (h1 >>> 0).toString(36) + 'x' + (h2 >>> 0).toString(36) + 'xxxxxxxxxxxxxxxx'; },
+      base64EncodeWebSafe: function (s) { return s; } };
+    g.Logger = { log: function (m) { F.logged = m; } };
+    g.HtmlService = {};
+    // google.script.run: values are copied through JSON, as Google does
+    function runner(ok, bad) { return new Proxy({}, { get: function (_, k) {
+      if (k === 'withSuccessHandler') return function (f) { return runner(f, bad); };
+      if (k === 'withFailureHandler') return function (f) { return runner(ok, f); };
+      return function () { var a = JSON.parse(JSON.stringify([].slice.call(arguments))); setTimeout(function () { var r; try { if (F.offline) throw new Error('No connection'); r = g[k].apply(null, a); r = r === undefined ? r : JSON.parse(JSON.stringify(r)); } catch (e) { if (bad) bad(e); return; } if (ok) ok(r); }, F.delay || 60); };
+    } }); }
+    g.google = { script: { run: runner() } };
+  };
+  F.pack = function () { return JSON.stringify(book, function (k, v) { return this[k] instanceof Date ? { $d: this[k].getTime() } : v; }); };
+  F.unpack = function (s) { return JSON.parse(s, function (k, v) { return v && v.$d ? new Date(v.$d) : v; }); };
+  var NAMES = ['Aisha', 'Ben', 'Chloe', 'Daniel', 'Elena', 'Farid', 'Grace', 'Hugo', 'Isla', 'Jun', 'Kavya', 'Liam', 'Mei', 'Noah', 'Olivia', 'Priya', 'Ravi', 'Sofia'];
+  F.sampleSheet = function (site) {
+    var now = Date.now(), st = [['Student email', 'Name', 'Class', 'Course', 'Active']];
+    NAMES.forEach(function (n, i) { st.push([n.toLowerCase() + '.test@example.test', n + ' (made up)', i % 2 ? '11B' : '11A', i % 3 === 1 ? 'Double Award' : 'Separate science', 'Y']); });
+    var q = [['1a', 2, 'P1.4'], ['1b', 3, 'P1.7 P1.8'], ['2', 4, 'P1.17'], ['3a', 3, 'P2.7'], ['3b', 4, 'P2.8']];
+    return [{ name: 'Config', rows: [['Setting', 'Value', 'Notes'], ['Teacher emails', '', ''], ['Cosmos website', site, ''], ['Inactive after (days)', 14, '']] },
+      { name: 'Students', rows: st },
+      { name: 'Exams', rows: [['Exam ID', 'Exam name', 'Date', 'Class'], ['EX1', 'November test (made up)', new Date(now - 30 * 86400000), 'All']] },
+      { name: 'ExamQuestions', rows: [['Exam ID', 'Question part', 'Max mark', 'Hub IDs']].concat(q.map(function (x) { return ['EX1'].concat(x); })) },
+      { name: 'ExamMarks', rows: [['Exam ID', 'Student email', 'Question part', 'Mark']].concat([].concat.apply([], st.slice(1).map(function (s, i) { return q.map(function (x, j) { return ['EX1', s[0], x[0], Math.min(x[1], (i * 7 + j * 3) % (x[1] + 2))]; }); }))) }];
+  };
+  root.FakeGoogle = F;
+  if (typeof module !== 'undefined') module.exports = F;
+})(typeof window !== 'undefined' ? window : globalThis);
