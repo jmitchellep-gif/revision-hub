@@ -223,7 +223,7 @@ function renderPart(s, pid){
   var h = '<div class="headrow"><div class="grow">' + '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>' +
     '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + esc(p.spec) + ' · ' + esc(p.cmd || p.type) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
   h += '<section class="box qbox">' + questionHTML(p, st, st.committed);
-  if (!st.committed) h += '<div class="acts"><button class="btn main" data-commit' + (mcq && !st.pick ? " disabled" : "") + '>' + (mcq ? "Check" : onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' + (mcq || onPaper(p) ? '' : '<span class="small">The mark scheme opens once your answer is in. You can\'t change it after.</span>') + '</div>';
+  if (!st.committed) h += '<div class="acts"><button class="btn main" data-commit' + (mcq && !st.pick ? " disabled" : "") + '>' + (mcq ? "Check" : onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' + (mcq || onPaper(p) ? '' : '<span class="small">You can\'t change your answer after this.</span>') + '</div>';
   h += '</section>';
   if (st.committed && mcq){
     var ok = st.pick === p.key;
@@ -255,7 +255,7 @@ function saveExam(s, st, r){
 function progressHTML(s, st){
   if (!st.now) return "";
   var up = st.was && st.was.word !== st.now.word;
-  return '<p class="prog">' + ic("star") + '<span>' + esc(s.name) + ': ' + (up ? esc(st.was.word) + ' → <b>' + esc(st.now.word) + '</b>' : '<b>' + esc(st.now.word) + '</b>') +
+  return '<p class="prog">' + ic(st.now.icon || "star") + '<span>' + esc(s.name) + ': ' + (up ? esc(st.was.word) + ' → <b>' + esc(st.now.word) + '</b>' : '<b>' + esc(st.now.word) + '</b>') +
     (st.now.due ? ' · next review ' + esc(st.now.due) : '') + '</span></p>';
 }
 function partClick(e, s, pid){

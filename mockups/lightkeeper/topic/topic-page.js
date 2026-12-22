@@ -38,6 +38,7 @@ var VIEWS = {parts: function(id){ return window.COSMOS_VIEWS ? window.COSMOS_VIE
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 var I = {
   star: '<path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3L2.9 9.4l6.4-.7z" fill="currentColor"/>',
+  starH: '<path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3L2.9 9.4l6.4-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 2.8L9.3 8.7l-6.4.7 4.8 4.3L6.3 20 12 16.8z" fill="currentColor"/>',
   starO: '<path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3L2.9 9.4l6.4-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   warn: '<path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
   fix: '<path d="M14.5 5.5a4 4 0 00-5 5L4 16v4h4l5.5-5.5a4 4 0 005-5l-2.5 2.5-3-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
@@ -79,20 +80,22 @@ function buildState(){   // run on every view, so a result saved a moment ago sh
   });
 }
 buildState();
-window.COSMOS_STAR_NOW = function(id){ buildState(); var d = DEMO[id]; return d ? {word: stateWord(id), due: d.due} : null; };
+window.COSMOS_STAR_NOW = function(id){ buildState(); var d = DEMO[id]; return d ? {word: stateWord(id), due: d.due, icon: stateIcon(id)} : null; };
 var STORY = true; try { STORY = localStorage.getItem("lk-game") !== "off"; } catch (e) {}
 /* stage names (John, 17 Dec): Nebula, Protostar, Igniting star, Main-sequence star; plain words when the story is off */
 var STAGE = STORY ? ["Nebula", "Protostar", "Igniting star", "Main-sequence star"] : CosmosStars.PLAIN.slice();
 var STATE = {lit: ["star", "Lit"], fading: ["warn", STORY ? "Fading" : "Needs review"], dark: ["starO", STAGE[0]], tried: ["starO", STAGE[1]], rescue: ["fix", "Fixing"]};
 function stateWord(id){ var d = DEMO[id]; return d.state === "lit" ? STAGE[d.stage || 2] : STATE[d.state][1]; }
-function stateTag(id){ var s = STATE[DEMO[id].state]; return '<span class="st ' + DEMO[id].state + '">' + ic(s[0]) + stateWord(id) + '</span>'; }
+// one icon per stage everywhere: outline (not lit), half-filled (igniting star), filled (main-sequence star), warning (fading)
+function stateIcon(id){ var d = DEMO[id]; return d.state === "lit" ? ((d.stage || 2) >= 3 ? "star" : "starH") : STATE[d.state][0]; }
+function stateTag(id){ return '<span class="st ' + DEMO[id].state + '">' + ic(stateIcon(id)) + stateWord(id) + '</span>'; }
 
 function renderNav(cur){
   var h = '<a class="item' + (cur === "map" ? " on" : "") + '" href="#map">' + ic("map", "") .replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Topic map</span></a>';
   var sub = "";
   S.forEach(function(s){
     if (s.sub !== sub){ sub = s.sub; h += '<div class="sub">' + esc(sub) + '</div>'; }
-    h += '<a class="item' + (cur === s.id ? " on" : "") + '" href="#' + s.id + '"><span class="id">' + s.id + '</span><span class="nm">' + esc(s.name) + '</span>' + '<span class="st ' + DEMO[s.id].state + '" title="' + stateWord(s.id) + '">' + ic(STATE[DEMO[s.id].state][0]) + '</span></a>';
+    h += '<a class="item' + (cur === s.id ? " on" : "") + '" href="#' + s.id + '"><span class="id">' + s.id + '</span><span class="nm">' + esc(s.name) + '</span>' + '<span class="st ' + DEMO[s.id].state + '" title="' + stateWord(s.id) + '">' + ic(stateIcon(s.id)) + '</span></a>';
   });
   h += '<a class="item rv' + (cur === "review" ? " on" : "") + '" href="#review">' + ic("check", "") .replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Topic review</span></a>';
   document.getElementById("nav").innerHTML = '<h2>' + esc(PAGE.name) + '</h2>' + h;
@@ -156,7 +159,7 @@ function nextStep(s){
   }
   return n;
 }
-function checkLen(d){ return d.state === "dark" ? "10 questions" : "4 to 6 questions"; }   // the Star check: 10 the first time, 4 to 6 after
+function checkLen(d){ return d.state === "fading" ? "5 questions" : "10 questions"; }   // as the Star check page sets it: a review of a fading star is 5, every other check 10
 function nextStep0(s){
   var d = DEMO[s.id], xn = VIEWS.parts(s.id).length;
   if (d.state === "rescue") return {why: "Last Star check: 5 of 10. Most slips were on " + d.miss + ".", btn: "Fix it in the lab", note: hasLab(s) ? "Opens " + s.lab[0].name + " in Learn mode, then a Star check." : "", or: ["Read the key idea card", "Spot the error"]};
@@ -241,11 +244,16 @@ function curveHTML(tl, now, W){
   return '<div class="fcw">' + svg + '</div>' + next;
 }
 
+// the second line under a spec point shows only when it says something new: most of its words not already in the first (John's correction T6)
+function adds(p){
+  var w = function(t){ return String(t || "").toLowerCase().match(/[a-z0-9]{4,}/g) || []; }, k = w(p.k), m = w(p.m);
+  return m.length && m.filter(function(x){ return k.indexOf(x) < 0; }).length / m.length >= 0.5;
+}
 function renderStar(id){
   var s = S.filter(function(x){ return x.id === id; })[0], d = DEMO[id], n = nextStep(s);
   var scale = [1, 2, 3, 4, 5].map(function(l){ var c = l <= 2 ? "r" : l === 3 ? "a" : "g", sh = l <= 2 ? "▼" : l === 3 ? "■" : "▲";
     return '<button class="' + (l === d.conf ? "on" : "") + '" title="' + LEVELS[l - 1] + '"><span class="' + c + '">' + l + '</span><small class="' + c + '">' + sh + '</small></button>'; }).join("");
-  var ki = s.pts.map(function(p){ return '<div class="kicard"><b><span class="pid">' + p.id + '</span>' + esc(p.k) + '</b><span>' + esc(p.m) + '</span></div>'; }).join("");
+  var ki = s.pts.map(function(p){ return '<div class="kicard"><b><span class="pid">' + p.id + '</span>' + esc(p.k) + '</b>' + (adds(p) ? '<span>' + esc(p.m) + '</span>' : '') + '</div>'; }).join("");
   var xp = VIEWS.parts(id), xm = xp.reduce(function(a, p){ return a + p.marks; }, 0);
   var ex = xp.slice(0, 4).map(function(p){
     return '<li><a href="#' + id + '/exam/' + encodeURIComponent(p.id) + '"><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(p.cmd || p.type) + (p.opts.length ? ' · marked for you' : '') + '</span><span class="txt">' + esc(p.text.split("\n")[0].replace(/\*\*/g, "")) + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span></a></li>'; }).join("");
@@ -269,7 +277,7 @@ function renderStar(id){
         '</section>') +
       '<section class="box"><h2>' + ic("check") + 'Star check</h2>' +
         '<p>' + checkLen(d) + '.' + (d.stage < 2 ? ' ' + (STORY ? 'Lights' : STAGE[2]) + ' at ' + LIGHT + '%.' : '') + '</p>' +
-        '<div class="acts">' + (s.check.questions ? '<a class="btn" href="' + checkUrl(s.id, "check") + '">Start Star check</a>' : ucBtn("Start Star check", "Star check: " + s.name)) + '</div></section>' +
+        '<div class="acts">' + (n.btn === "Start Star check" ? '' : s.check.questions ? '<a class="btn" href="' + checkUrl(s.id, "check") + '">Start Star check</a>' : ucBtn("Start Star check", "Star check: " + s.name)) + '</div></section>' +
       '<section class="box wide"><h2>' + ic("spot") + 'Spot the error</h2><p>' + s.practice + ' worked answers, each with one mistake to find and fix.</p>' +
         '<div class="acts">' + (s.practice ? '<a class="btn" href="' + checkUrl(s.id, "spot") + '">Spot the error</a>' : ucBtn("Spot the error", "Spot the error: " + s.name)) + '</div></section>' +
       '<section class="box wide"><h2>' + ic("paper") + 'Exam questions</h2>' +
