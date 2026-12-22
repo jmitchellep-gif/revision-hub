@@ -111,15 +111,17 @@ const ISNUM=k=>/^[0-9.]$/.test(k),ENDS=k=>ISNUM(k)||[")","fr)","rt)","pw)","sq",
 /* start of the last operand in s, so powers apply to it left to right, as on a real calculator (2²² = 16) */
 function opStart(s){let j=s.length;if(s[j-1]===")"){let d=0;for(j--;j>=0;j--){if(s[j]===")")d++;else if(s[j]==="("&&!--d)break}}while(j>0&&/[\w.]/.test(s[j-1]))j--;return j}
 const UNARY=k=>k===undefined||["+","−","×","÷","neg","(","fr(","fr|","rt(","pw(","E"].includes(k)||!!FN[k];
-function cJS(t){let s="",open=0;const pst=[];const wrap=(st,tail)=>{s=s.slice(0,st)+"("+s.slice(st)+tail+")"};for(let i=0;i<t.length;i++){const k=t[i],pr=t[i-1];
+function cJS(t){let s="",open=0,eSt=null;const pst=[];const wrap=(st,tail)=>{s=s.slice(0,st)+"("+s.slice(st)+tail+")"};for(let i=0;i<t.length;i++){const k=t[i],pr=t[i-1];
+  /* ×10ˣ binds its number and exponent into one value, so 3×10⁸ squared is 9×10¹⁶ */
+  if(eSt!=null&&!(ISNUM(k)||((k==="neg"||k==="−")&&pr==="E"))){wrap(eSt,"");eSt=null}
   if(i&&ENDS(pr)&&STARTS(k)&&!(ISNUM(pr)&&ISNUM(k)))s+="*";
   if(ISNUM(k))s+=k;else if(k==="+")s+="+";else if((k==="−"||k==="neg")&&pr==="E")s+="-";else if(k==="−"&&!UNARY(pr))s+="-";else if(k==="−"||k==="neg")s+="(-1)*";else if(k==="×")s+="*";else if(k==="÷")s+="/";
   else if(k==="(")s+="(",open++;else if(k===")")s+=")",open--;else if(k==="fr(")s+="((";else if(k==="fr|")s+=")/(";else if(k==="fr)")s+="))";
   else if(k==="rt(")s+="Math.sqrt(";else if(k==="rt)")s+=")";else if(k==="pw("){pst.push(opStart(s));s+="**("}else if(k==="pw)")wrap(pst.pop(),")");else if(k==="sq")wrap(opStart(s),"**2");else if(k==="inv")wrap(opStart(s),"**(-1)");
-  else if(k==="E")s+="*10**";else if(k==="pi")s+="Math.PI";else if(k==="e")s+="Math.E";else if(k==="Ans")s+="("+C.ans+")";
+  else if(k==="E"){if(i&&ENDS(pr))eSt=opStart(s);else{eSt=s.length;s+="1"}s+="*10**"}else if(k==="pi")s+="Math.PI";else if(k==="e")s+="Math.E";else if(k==="Ans")s+="("+C.ans+")";
   else if(FN[k])s+="F."+k.slice(0,-1)+"(",open++;else throw "Syntax"}
- while(open-->0)s+=")";return s}
-const RAD=Math.PI/180,F={sin:d=>Math.sin(d*RAD),cos:d=>Math.cos(d*RAD),tan:d=>{if(Math.abs(((d%180)+180)%180-90)<1e-12)throw "Math";return Math.tan(d*RAD)},
+ if(eSt!=null)wrap(eSt,"");while(open-->0)s+=")";return s}
+const RAD=Math.PI/180,Z=v=>Math.abs(v)<1e-12?0:v,F={sin:d=>Z(Math.sin(d*RAD)),cos:d=>Z(Math.cos(d*RAD)),tan:d=>{if(Math.abs(((d%180)+180)%180-90)<1e-12)throw "Math";return Z(Math.tan(d*RAD))},
  asin:x=>Math.asin(x)/RAD,acos:x=>Math.acos(x)/RAD,atan:x=>Math.atan(x)/RAD,log:x=>Math.log10(x),ln:x=>Math.log(x)};
 function cEval(t){if(!t.length)throw "Syntax";let js;try{js=cJS(t)}catch(e){throw "Syntax"}
  if(/\*\*\*|^\*|\*$|[+\-*/]$|\(\)/.test(js))throw "Syntax";let v;try{v=Function("F","Math","return ("+js+")")(F,Math)}catch(e){throw e==="Math"?"Math":"Syntax"}

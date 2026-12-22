@@ -7,9 +7,9 @@ const $=s=>document.querySelector(s);
 const STORE="lk-planner-1";
 const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-/* the mock-up's "now": Tue 15 Dec, 12:46 */
-const TODAY=new Date(2026,11,15),NOWD=1,NOWM=12*60+46;
-const WEEK0=new Date(2026,11,14);
+/* today's real date (so it agrees with Home); the time of day stays 12:46 so the demo always has an evening session ahead */
+const TODAY=(n=>new Date(n.getFullYear(),n.getMonth(),n.getDate()))(new Date()),NOWD=(TODAY.getDay()+6)%7,NOWM=12*60+46;
+const WEEK0=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()-NOWD);
 const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const fmtD=(d,yr)=>`${DAYS[(d.getDay()+6)%7]} ${d.getDate()} ${MON[d.getMonth()]}${yr&&d.getFullYear()!==2026?" "+d.getFullYear():""}`;
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
@@ -46,7 +46,7 @@ const DEFAULT=()=>({
   {id:10,sj:"phys",d:4,s:960,len:30,rep:1},
   {id:11,sj:"chem",d:5,s:570,len:45,rep:1},{id:12,sj:"eng",d:5,s:630,len:60,rep:1},
   {id:13,sj:"phys",d:6,s:840,len:45,rep:1},{id:14,sj:"bio",d:6,s:900,len:45,rep:1}],
- status:{"1":"done","2":"done","3":"missed"},
+ status:window.LK_STUDENT&&LK_STUDENT.id==="new"?{}:{"1":"done","2":"done","3":"missed"},
  nextId:100});
 let ST;try{ST=JSON.parse(localStorage.getItem(STORE))}catch(e){}
 if(!ST||!ST.blocks)ST=DEFAULT();
@@ -67,7 +67,7 @@ const POOL=[
  {id:"c",r:2,t:7,star:"S52",k:"review",act:"Fading check",n:"Alpha, beta and gamma",m:6,why:"Due since Fri 11 Dec.",res:"5 of 6",book:1},
  {id:"d",r:2,t:1,star:"S9",k:"review",act:"Fading check",n:"Weight and gravitational field strength",m:5,why:"Due since Sun 13 Dec.",res:"4 of 5",book:1},
  {id:"e",r:2,t:3,star:"S23",k:"review",act:"Fading check",n:"Wave equations",m:6,why:"Due today.",res:"6 of 6",book:1},
- {id:"f",r:3,t:2,star:"S16",k:"rate",act:"Rating check",n:"I-V graphs",m:3,why:"You rated it 4 on Mon 30 Nov, but your last quiz was 36%.",res:"2 of 3"},
+ {id:"f",r:3,t:2,star:"S16",k:"rate",act:"Rating check",n:"I-V graphs",m:3,why:"Your rating is ahead of your results.",res:"2 of 3"},
  {id:"g",r:3,t:6,star:"S47",k:"rate",act:"Rating check",n:"Magnetic field of a current",m:3,why:"You rated it 5 and haven't been checked yet.",res:"3 of 3"},
  {id:"h",r:4,t:0,k:"learn",act:"Worked example",n:"Graphs: gradient and area",m:8,why:"Graphs is your weakest core skill at 41%.",res:"41% → 52%"},
  {id:"i",r:4,t:2,star:"S18",k:"learn",act:"Spot the error",n:"Series circuits",m:7,why:"3 of your last 5 misses were here.",res:"Fixed",book:1},
@@ -90,6 +90,7 @@ const POOL=[
  let fresh=[];if(isNew){const T=(HK.TOPICS||[]);
   fresh=T.map(t=>({id:"nr"+t.i,r:5,t:t.i,k:"rate",act:"Rate",n:`${t.short}: ${S.filter(x=>x.t===t.i).length} key ideas`,m:2,why:"Not rated yet.",res:"Rated"}))
    .concat(T.map(t=>S.find(x=>x.t===t.i)).filter(Boolean).map((x,i)=>({id:"fc"+i,r:6,t:x.t,star:x.id,k:"check",first:1,act:"First Star check",n:x.n,m:4,why:"A first try.",res:"Tried"})))}
+ const sk=(HK.SK||[]).slice().sort((a,b)=>a.v-b.v)[0],h=keep.find(x=>x.id==="h");if(h&&sk){h.n=sk.n;h.why=`${sk.n} is your weakest core skill at ${sk.v}%.`;h.res="Builder step done"}
  POOL.splice(0,POOL.length,...keep.filter(x=>!(isNew&&x.id==="l")),...fad,...fresh)})();
 const MIX={id:"mix",r:7,t:-1,k:"check",act:"Mixed recall",n:"4 questions from 4 different topics",m:4,why:"Fills the time with quick questions from older work, all mixed together.",res:"3 of 4"};
 const KIND={check:{ic:"check",n:"Check",c:"var(--k-check)"},review:{ic:"warn",n:"Review",c:"var(--k-review)"},rate:{ic:"conf",n:"Rating",c:"var(--k-rate)"},
