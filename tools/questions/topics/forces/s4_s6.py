@@ -719,7 +719,7 @@ twotier("S6-04", "P1.11", 3, "A car goes round a bend at a constant speed of 15 
         "Why?",
         [o("Its direction of motion is changing.", True, sup="Yes"),
          o("A moving car always has a resultant force on it.", why="A car moving at a steady speed in a straight line has no resultant force. Here the change of direction needs one.", sup="Yes"),
-         o("Its speed is constant, so the forces balance.", why="Balanced forces mean no change in speed AND no change in direction. Here the direction changes.", sup="No"),
+         o("Its speed is constant, so the forces balance.", why="Balanced forces mean no change in speed and no change in direction. Here the direction changes.", sup="No"),
          o("Only a change of speed needs a resultant force.", why="A force can change speed, direction or shape. Turning is a change of direction.", sup="Only as it enters and leaves the bend")],
         "A resultant force can change an object's direction without changing its speed. Going round a bend, the car's direction changes all the time, so a resultant force acts on it all the time.",
         ["force", "direction", "resultant force"])

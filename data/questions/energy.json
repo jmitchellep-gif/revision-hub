@@ -3675,9 +3675,9 @@
      "why": ""
     },
     {
-     "t": "0%",
+     "t": "Less than 100%, because no device is 100% efficient",
      "ok": false,
-     "why": "Heating the room is the useful output here, so none of the energy is wasted."
+     "why": "Heating the room is what a heater is for. If all 2000 J does that, none is wasted, so it is 100%."
     },
     {
      "t": "50%",

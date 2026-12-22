@@ -96,6 +96,7 @@ for (const f of files) {
         if (!it.errors) return;
         const sw = M.markItem(it, vi, { A: String(v.answer.Z), Z: String(v.answer.A) });
         !sw.ok && sw.why.length ? pass++ : bad(it.id, "swap not caught " + vi);
+        if (v.N == null) return;   // decay items explain a swap only; neutron counts belong to "protons and neutrons" items
         const nn = M.markItem(it, vi, { A: String(v.N), Z: String(v.answer.Z) });
         !nn.ok && nn.why.length ? pass++ : bad(it.id, "neutrons on top not caught " + vi);
         !M.markItem(it, vi, { A: "", Z: "" }).ok ? pass++ : bad(it.id, "blank");

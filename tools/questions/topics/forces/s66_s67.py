@@ -298,7 +298,7 @@ _split_by("S66-14", notes=("one object at rest", "both moving the same way", "mo
 _item("S66-14a").update(feedback="Momentum before = mass × velocity of the moving object (the other has none). After, the total mass moves together: v = momentum before ÷ total mass.")
 _item("S66-14b").update(feedback="Both objects have momentum before: add them, as they move the same way. After, v = total momentum ÷ total mass.")
 _item("S66-14b")["tests"]["wrong_from"] = ["mA*uA/(mA+mB)", "(mA*uA-mB*uB)/(mA+mB)", "(mA*uA+mB*uB)/mA", "(uA+uB)/2"]
-_item("S66-14c").update(feedback="Momentum is a vector: a velocity to the left is negative. Total before = mA × uA − mB × uB. After: v = total ÷ (mA + mB). A negative answer means they move to the left.")
+_item("S66-14c").update(feedback="Momentum is a vector: a velocity to the left is negative. Total momentum before = (mass of A × velocity of A) − (mass of B × velocity of B). After: velocity = total momentum ÷ total mass. A negative answer means they move to the left.")
 _item("S66-14c")["tests"]["wrong_from"] = ["(mA*uA+mB*uB)/(mA+mB)", "(mB*uB-mA*uA)/(mA+mB)", "mA*uA/(mA+mB)"]
 
 # ---- S66-15 explosions from rest: find a speed (kg) / find a speed (mass in g) / find a mass ----
@@ -376,10 +376,10 @@ numeric("S66-16", "P1.27", 2, "{desc} {q}", "m/s", v,
         ["conservation of momentum", "momentum"], wrong_from=["mA*uA/mB", "(mA*uA+mA*vA)/mB"])
 _split_by("S66-16", notes=("find B: A carries on", "find A after the collision", "find B: A bounces back"), levels=(2, 3, 3))
 _item("S66-16a")["tests"]["wrong_from"] = ["mA*uA/mB", "(mA*uA+mA*vA)/mB", "uA", "vA", "mA*(uA+vA)/mB"]
-_item("S66-16a").update(feedback="Momentum before = mA × uA. After, A still has some: momentum of B = mA × uA − mA × vA. Then velocity of B = its momentum ÷ its mass.")
-_item("S66-16b").update(feedback="Momentum before = mA × uA. After, B has mB × vB, so A keeps mA × uA − mB × vB. Velocity of A = what it keeps ÷ its mass.")
+_item("S66-16a").update(feedback="Momentum before = mass of A × velocity of A. After, A still has some, so momentum of B = momentum before − momentum of A after. Then velocity of B = its momentum ÷ its mass.")
+_item("S66-16b").update(feedback="Momentum before = mass of A × velocity of A. After, B has mass of B × velocity of B, so A keeps momentum before − momentum of B. Velocity of A = the momentum it keeps ÷ its mass.")
 _item("S66-16b")["tests"]["wrong_from"] = ["mB*vB/mA", "uA-vB", "(mA*uA+mB*vB)/mA", "(mA*uA-mB*vB)/mB", "vB", "uA"]
-_item("S66-16c").update(feedback="Right is positive, so A's velocity after is negative. Before: mA × uA. After: mA × (−vA) + mB × vB. So mB × vB = mA × uA + mA × vA: B gains more momentum than A had.")
+_item("S66-16c").update(feedback="Right is positive, so A's velocity after is negative. Momentum before = mass of A × velocity of A. After, the momentum of B minus the momentum of A must equal this, so B gains more momentum than A had.")
 _item("S66-16c")["tests"]["wrong_from"] = ["(mA*uA-mA*vA)/mB", "mA*uA/mB", "mA*uA/(mA+mB)", "vA", "uA"]
 
 twotier("S66-17", "P1.27", 2,
@@ -454,7 +454,7 @@ for desc, mA, uA, vv in [
     q = "the van" if "van" in desc else "the second skater" if "skater" in desc else "the second wagon" if "wagon" in desc else "trolley B"
     v.append({"desc": desc, "q": q, "mA": mA, "uA": uA, "v": vv, "answer": _r(mA * (uA - vv) / vv)})
 numeric("S66-22", "P1.27", 3, "{desc} What is the mass of {q}?", "kg", v,
-        "Momentum before = mA × uA. After, the total mass moves at v, so total mass = momentum before ÷ v. Then take away A's mass to find the other mass.",
+        "Momentum before = mass × velocity of the moving object. After, both move together, so total mass = momentum before ÷ velocity after. Then take away the first object's mass to find the other mass.",
         ["conservation of momentum", "mass"], wrong_from=["mA*uA/v", "mA*v/uA", "mA*uA*v"], not_with=["S66-14"])
 
 # =====================================================================

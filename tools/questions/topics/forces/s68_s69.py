@@ -529,7 +529,7 @@ mcq("S69-04", "P1.30", 3,
      o("16 N m", why="0.80 m is not the perpendicular distance. Her force points straight at the hinges, so its line passes through the pivot: perpendicular distance 0 m."),
      o("25 N m", why="That is force ÷ distance. And the perpendicular distance here is 0 m, because the force points straight at the hinges."),
      o("0.04 N m", why="That is distance ÷ force (0.80 ÷ 20). A moment is force × perpendicular distance, and the perpendicular distance is 0 m here, because the force points straight at the hinges.")],
-    "Moment = force × PERPENDICULAR distance from the pivot to the line of the force. A force pointing straight at the pivot has zero perpendicular distance, so no turning effect.",
+    "Moment = force × perpendicular distance from the pivot to the line of the force. A force pointing straight at the pivot has zero perpendicular distance, so no turning effect.",
     ["moment", "perpendicular distance"])
 
 multi("S69-05", "P1.30", 2,

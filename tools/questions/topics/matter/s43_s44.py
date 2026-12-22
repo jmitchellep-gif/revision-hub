@@ -529,7 +529,7 @@ twotier("S44-08", "P5.20", 3, "An empty plastic bottle is sealed with its lid in
         [o("The colder molecules inside hit the walls less often and less hard.", True, sup="Lower inside"),
          o("The colder molecules inside shrink and take up less room.", why="Molecules don't shrink when cooled. They move more slowly, so they hit the walls less often and less hard.", sup="Lower inside"),
          o("Cold air is denser, so the air inside presses harder on the walls.", why="The bottle is sealed, so the same molecules are inside. Cooler, slower molecules hit the walls less often and less hard.", sup="Higher inside"),
-         o("The lid stops any air getting in or out, so nothing can change.", why="No air escapes, but the air inside cools. Its slower molecules hit the walls less often and less hard.", sup="The same inside and outside")],
+         o("The same amount of air is sealed inside, so its pressure stays the same.", why="The amount of air stays the same, but it cools. Its slower molecules hit the walls less often and less hard, so the pressure falls.", sup="The same inside and outside")],
         "Cooling slows the air molecules inside, so they hit the walls less often and less hard and the pressure inside falls. The air outside is at a higher pressure, so there is an overall force inwards that pushes the sides in.",
         ["pressure", "collisions", "temperature"], not_with=["S44-05"])
 

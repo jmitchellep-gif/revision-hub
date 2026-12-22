@@ -317,7 +317,7 @@ for b, I, B in [(0, "right", "into"), (0, "left", "top"), (0, "into", "right"), 
         (ANS[OPP[B]], at_right_angles("along the field lines, against the field")),
         (ANS[I], at_right_angles("the direction of the current")),
         (ANS[OPP[I]], at_right_angles("along the wire, against the current"))]})
-vmcq("S48-13", "P6.13", 2, "{txt} Use Fleming's left-hand rule. Which way is the force on the wire?", rows, "{fb}",
+vmcq("S48-13", "P6.13", 2, "{txt} Which way is the force on the wire?", rows, "{fb}",
      ["Fleming's left-hand rule", "motor effect"])
 _split_by("S48-13", notes=("field direction given", "field from the magnet's poles", "current from the cell's terminals"))
 
@@ -1314,7 +1314,7 @@ cols("S50-18", "P6.16", 1, "Which description fits each device? Choose one answe
      "A motor: current in, movement out (the motor effect). A generator: movement in, induced voltage out (electromagnetic induction).",
      ["generator", "electric motor", "motor effect"])
 
-mcq("S50-19", "P6.16", 2, "Which change would NOT change the peak voltage of a simple generator?",
+mcq("S50-19", "P6.16", 2, "Which change would **not** change the peak voltage of a simple generator?",
     [o("Turning the coil the other way, at the same speed", True),
      o("Turning the coil faster, in the same direction", why="Faster turning cuts field lines faster, so the peak voltage increases."),
      o("Using a coil with fewer turns, at the same speed", why="Each turn adds its own voltage, so fewer turns give a smaller peak voltage."),

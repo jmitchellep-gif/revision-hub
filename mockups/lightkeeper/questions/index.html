@@ -41,7 +41,8 @@ nav h2{font:700 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transfo
 .lvl{display:inline-flex;gap:3px;align-items:center}.lvl b{font-weight:400;margin-left:5px}
 .lvl i{width:8px;height:8px;border-radius:50%;border:1px solid var(--mut)}
 .lvl i.f{background:var(--mut)}
-.stem{font-size:18px;font-weight:600;margin:0 0 12px}
+.stem{font-size:20px;font-weight:600;margin:0 0 12px}
+.ask{display:block;font-size:20px;font-weight:600;margin:6px 0 10px}
 .opts{list-style:none;margin:0;padding:0}
 .opts li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:6px 0}
 .opts .why{grid-column:2;color:var(--mut);font-size:var(--fs-small);margin-top:-4px}
@@ -50,14 +51,15 @@ nav h2{font:700 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transfo
 .cross{color:var(--dim)}
 .tier{margin-top:10px}
 .tier b{display:block;margin-bottom:2px}
-.rowl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
-.rowl .lab{color:var(--mut);font-size:var(--fs-small);min-width:120px}
+.rowl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 10px;align-items:start;margin:6px 0}
+.rowl .lab{color:var(--mut);font-size:var(--fs-small);padding-top:2px}
+.rowl .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{padding:2px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--edge2);font-size:var(--fs-small)}
 .chip.no{border-style:dashed;color:var(--mut)}
 table.vars{border-collapse:collapse;font-size:var(--fs-small);margin:8px 0}
 table.vars td,table.vars th{padding:4px 12px;border-bottom:1px solid var(--edge);text-align:left}
 table.vars th{color:var(--dim);font-weight:700}
-.lines{counter-reset:ln;margin:0 0 10px;padding:0;list-style:none;display:grid;grid-template-columns:28px max-content 24px minmax(0,1fr) max-content;row-gap:6px}
+.lines{counter-reset:ln;margin:0 0 10px;padding:0;list-style:none;display:grid;column-gap:6px;grid-template-columns:28px max-content 24px minmax(0,1fr) max-content;row-gap:6px}
 .lines li{counter-increment:ln;display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;padding:8px 12px;border:1px solid var(--edge);border-radius:10px;background:var(--panel2)}
 .lines li::before{content:counter(ln);grid-column:1;font:700 var(--fs-cap) var(--font-head);color:var(--dim)}
 .lines .lhs{grid-column:2;text-align:right}
@@ -65,16 +67,18 @@ table.vars th{color:var(--dim);font-weight:700}
 .lines .rhs{grid-column:4}
 .lines .txt{grid-column:2/5}
 .lines li::after{grid-column:5;padding-left:12px}
+.lines .rhs{overflow-wrap:normal}
 .lines li.bad{border-color:var(--notyet);box-shadow:inset 3px 0 0 var(--notyet)}
 .lines li.carry{border-style:dashed}
-.lines li.carry::after{content:"Wrong because of the error above";font-size:var(--fs-cap);color:var(--mut)}
-.lines li.bad::after{content:"Error made here";font-size:var(--fs-cap);font-weight:800;color:var(--notyet)}
-.fb{margin-top:12px;padding:10px 14px;border-left:3px solid var(--info);background:rgba(86,180,233,.08);border-radius:0 10px 10px 0;font-size:var(--fs-small)}
+.lines li.carry::after{content:"Wrong because of the error above";font-size:var(--fs-small);color:var(--mut)}
+.lines li.bad::after{content:"✗ Error made here";font-size:var(--fs-small);font-weight:800;color:var(--notyet)}
+.fb{margin-top:12px;padding:10px 14px;border-left:3px solid var(--info);background:color-mix(in srgb,var(--info) 8%,transparent);border-radius:0 10px 10px 0;font-size:var(--fs-small)}
 .fb .kt{display:block;color:var(--mut);margin-top:4px}
 .mk{color:var(--dim);font-size:var(--fs-cap);margin-top:6px}
 .eq{display:inline-block;white-space:nowrap;max-width:100%;overflow-x:auto;vertical-align:middle}
 .nuc{display:inline-flex;align-items:center;vertical-align:middle;margin:0 1px}
-.nuc .st{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.68em;line-height:1.05;margin-right:2px}
+/* stacked numbers: at least 16 px (students' minimum), spaced so the two never touch */
+.nuc .st{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:max(var(--fs-small),.68em);line-height:1.25;margin-right:2px}
 /* try mode */
 .choice{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--tap);padding:8px 14px;margin:6px 0;text-align:left;background:var(--panel2);border:1px solid var(--edge2);border-radius:12px}
 .choice:hover{border-color:var(--sel-edge)}
@@ -84,6 +88,11 @@ table.vars th{color:var(--dim);font-weight:700}
 .choice.sq .bx{border-radius:5px}
 .choice.right{border-color:var(--done);box-shadow:inset 4px 0 0 var(--done)}
 .choice.wrong{border-color:var(--notyet);box-shadow:inset 4px 0 0 var(--notyet)}
+.choice.miss{border-color:var(--done);border-style:dashed}
+.choice .t{flex:1;min-width:0}
+.mkr{display:inline-flex;align-items:center;gap:6px;flex:none;font-weight:800;font-size:var(--fs-small)}
+.mkr i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;color:var(--done-ink);background:var(--done)}
+.mkr.no i{background:var(--notyet)}
 .lines.pick li{cursor:pointer}
 .lines.pick li:hover{border-color:var(--sel-edge)}
 .lines.pick li.on{background:var(--sel);border-color:var(--sel-edge)}
@@ -91,15 +100,22 @@ table.vars th{color:var(--dim);font-weight:700}
 input.tx{min-height:var(--tap);padding:0 14px;font:inherit;color:var(--ink);background:var(--panel-solid);border:1px solid var(--edge2);border-radius:12px;width:260px}
 input.tx.num{width:180px}
 input.tx.unit{width:120px}
-input.tx.sm{width:76px;min-height:40px;text-align:right;padding:0 10px}
+input.tx.sm{width:76px;min-height:var(--tap);text-align:right;padding:0 10px}
 .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
 .cols.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cols b{display:block;margin-bottom:2px}
+/* headings in one row line up: each column is a subgrid row pair (heading, options) */
+.cols{grid-auto-rows:auto;row-gap:4px}
+.cols > div{display:grid;grid-template-rows:subgrid;grid-row:span 2;align-content:start}
+.cols.n4 > div:nth-child(n+3){margin-top:16px}
+.cols > div > b{align-self:end}
 .nucin{display:inline-flex;align-items:center;gap:8px;margin:4px 0}
 .nucin .st{display:flex;flex-direction:column;gap:6px}
 .nucin .sym{font:800 56px/1 var(--font-head)}
 input.tx:focus{outline:2px solid var(--focus);outline-offset:1px}
 .hint{color:var(--dim);font-size:var(--fs-cap)}
+.qn{color:var(--mut);font-size:var(--fs-small);margin:0 0 8px}
 .acts{display:flex;gap:10px;margin-top:14px;align-items:center}
 .btn{min-height:var(--tap);padding:0 22px;border-radius:12px;border:1px solid var(--change-edge);background:var(--change);font-weight:700}
 a.btn{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
@@ -107,23 +123,32 @@ a.btn{display:inline-flex;align-items:center;color:var(--ink);text-decoration:no
 .btn.done{background:var(--done);color:var(--done-ink);border-color:var(--done)}
 .btn:disabled{opacity:.45;cursor:default}
 .res{margin-top:12px;padding:12px 16px;border-radius:12px;border:1px solid var(--edge2)}
-.res.ok{border-color:var(--done);background:rgba(0,114,178,.16)}
-.res.no{border-color:var(--notyet);background:rgba(213,94,0,.12)}
+.res.ok{border-color:var(--done);background:color-mix(in srgb,var(--done) 16%,transparent)}
+.res.no{border-color:var(--notyet);background:color-mix(in srgb,var(--notyet) 12%,transparent)}
 .res .rt{font-weight:800}
-.res.ok .rt{color:#8fd0ff}
-.res.no .rt{color:#ffb07a}
+.res.ok .rt{color:color-mix(in srgb,var(--info) 60%,var(--ink))}
+.res.no .rt{color:color-mix(in srgb,var(--notyet) 45%,var(--ink))}
 .res .why{color:var(--mut);font-size:var(--fs-small);margin-top:4px}
 /* star check */
 .chk{max-width:780px}
-.prog{display:flex;gap:6px;margin:0 0 16px}
-.prog i{flex:1;height:8px;border-radius:4px;background:var(--panel2);border:1px solid var(--edge)}
-.prog i.ok{background:var(--done);border-color:var(--done)}
-.prog i.no{background:var(--notyet);border-color:var(--notyet)}
-.prog i.now{border-color:var(--sel-edge)}
+.prog{display:flex;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.prog li{flex:1;display:grid;place-items:center;height:24px;border-radius:6px;background:var(--panel2);border:1px solid var(--edge);color:var(--done-ink);font-weight:800;font-size:var(--fs-small);line-height:1}
+.prog li.ok{background:var(--done);border-color:var(--done)}
+.prog li.no{background:var(--notyet);border-color:var(--notyet)}
+.prog li.now{border-color:var(--sel-edge);box-shadow:inset 0 0 0 1px var(--sel-edge)}
 .big{font:800 26px var(--font-head);margin:0 0 6px}
 .rules{color:var(--mut);font-size:var(--fs-small);margin:0 0 18px}
 .empty{color:var(--mut);padding:40px 0}
-svg.gr text{fill:var(--mut);font:600 13px var(--font-body)}
+svg.gr text{fill:var(--mut);font:600 16px var(--font-body)}
+.miss-list{margin:4px 0 14px;padding-left:22px}
+.back{color:var(--info);font-size:var(--fs-small)}
+/* student view (from a topic page): one star, no builder tools */
+body.stu .top,body.stu nav{display:none}
+body.stu .wrap{grid-template-columns:minmax(0,1fr);max-width:860px}
+body.stu .head{display:block;margin-bottom:22px}
+body.stu .head .kick{color:var(--mut);font-size:var(--fs-small);font-weight:700;margin:14px 0 4px}
+body.stu .lead{color:var(--mut);margin:0 0 16px}
+body.stu .empty{padding:16px 0}
 .top a.back{color:var(--info)}
 /* phones: one column, stars as a scrolling strip, no sideways page scroll */
 @media (max-width:760px){
@@ -136,12 +161,17 @@ nav .star{flex:none;width:auto;margin:0;border-color:var(--edge)}
 nav .star .nm{white-space:nowrap}
 .head{flex-direction:column;align-items:stretch;gap:12px}
 .head h2{font-size:24px}
-.seg{margin-left:0;display:flex}
-.seg button{min-width:0;flex:1;padding:0 6px;font-size:15px}
+.seg{margin-left:0;display:grid;grid-template-columns:1fr 1fr}
+.seg button{min-width:0;padding:0 6px;border-bottom:1px solid var(--change-edge)}
 .card{padding:14px 14px}
 .lines{grid-template-columns:22px max-content 18px minmax(0,1fr) max-content;overflow-x:auto}
 table.vars{display:block;overflow-x:auto}
-.cols,.cols.n3{grid-template-columns:minmax(0,1fr);gap:8px}
+.cols,.cols.n3,.cols.n4{grid-template-columns:minmax(0,1fr);gap:8px}
+.cols > div{grid-row:auto;display:block}
+.lines li::after{grid-column:2/-1;padding-left:0}
+.top{position:static}
+.pill{display:none}
+svg.gr text{font-size:24px}
 .meta{flex-wrap:wrap}
 .choice{min-width:0}
 svg.gr{max-width:100%;height:auto}
@@ -173,17 +203,43 @@ var PAGE = "../topic/" + TOPIC + ".html";
 var TARGET = 6; try { TARGET = (JSON.parse(localStorage.getItem("lk-profile")) || {}).target || 6; } catch (e) {}
 var LIGHT = CosmosStars.lightMark(TARGET), RULES = CosmosStars.RULES;
 var SAVE = TOPIC === "radioactivity" ? "lk-rad-results" : "lk-" + TOPIC + "-results";
-document.title = "Star check questions: " + D.topic;
-var ITEMS = D.items, state = {star: Object.keys(D.stars)[0], mode: "review", vi: {}, resp: {}, done: {}, part: {}};
+// This student's route (stars.js reads ?route= or lk-route): Double Award (4SD0) never sees a Physics-only star.
+var ROUTE_IDS = window.LK_STARS ? window.LK_STARS.map(function(s){ return s.id; }) : null;
+function onRoute(id){ return !ROUTE_IDS || ROUTE_IDS.indexOf(id) >= 0; }
+var STARS = Object.keys(D.stars).filter(onRoute);
+var ITEMS = D.items, state = {star: STARS[0], mode: "review", vi: {}, resp: {}, done: {}, part: {}};
+// Students arrive from a topic page at #<star>/check or #<star>/spot: they get that one star only, with no builder tools.
+var HM = location.hash.slice(1).split('/'), STUDENT = HM[1] === "check" || HM[1] === "spot";
+if (STUDENT) document.body.classList.add("stu");
+document.title = STUDENT ? "Cosmos" : "Star check questions: " + D.topic;
 var KIND = {mcq: "Multiple choice", multi: "Choose several", twotier: "Two-part", columns: "Columns", nuclide: "Complete the symbol", typed: "Typed answer", numeric: "Calculation", spot: "Spot the error"};
 var LEVEL = {1: "Recall", 2: "Apply", 3: "Stretch"};
 var $ = function(s, r){ return (r || document).querySelector(s); };
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+var UNIT_AFTER = new RegExp("(\\d) (?=(?:°C|°|%|kg m/s|kg|N/kg|N m|m/s²|m/s|km/s|km/h|[kMGmµμn]?(?:m|s|g|N|J|W|V|A|Ω|Hz|Pa|Bq|C|T|Wh|eV)|cm³|m³|cm²|m²|mm|cm|km|min|minutes?|hours?|days?|years?|seconds?|metres?|light years|K)(?![A-Za-z0-9²³]))", "g");
+// Model answers: sensible significant figures, standard form for very large or small numbers, digit groups kept together.
+var SUPS = {"0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻"};
+function group(t){ return t.replace(/^(-?\d+)/, function(m){ return m.replace(/-/, "").length < 5 ? m : m.replace(/\B(?=(\d{3})+$)/g, "\u202F"); }); }
+function fmtNum(x, sf){
+  x = +x; if (!isFinite(x)) return String(x);
+  if (!sf && Number.isInteger(x) && Math.abs(x) < 1e6) return group(String(x)).replace(/^-/, "−");
+  var p = sf || 3, a = Math.abs(x);
+  if (a && (a >= 1e6 || a < 1e-3)){
+    var e = Math.floor(Math.log10(a)), m = x / Math.pow(10, e);
+    if (Math.abs(+m.toPrecision(p)) >= 10){ m /= 10; e++; }
+    return (sf ? m.toPrecision(p) : String(+m.toPrecision(p))).replace(/^-/, "−") + " × 10" + String(e).split("").map(function(c){ return SUPS[c]; }).join("");
+  }
+  var t = sf ? x.toPrecision(p) : String(+x.toPrecision(p));
+  return group(/e/.test(t) ? String(+t) : t).replace(/^-/, "−");
+}
 function rich(s, v){
   s = esc(M.fill(s, v));
   // A nuclear equation never breaks across lines (John, 16 Dec): wrap the whole chain of symbols in one unbreakable span.
   var NUC = "\\[\\[[^\\]]+\\]\\]", TERM = "(?:\\d+ )?(?:" + NUC + "|\\?)";
   s = s.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+(?: \\+ [a-z]+(?: [a-z]+)?(?=[.,?]|$))?", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
+  // A number never breaks from its unit, and digit groups (22 000) never split.
+  s = s.replace(/(\d) (?=\d{3}(?![\d.]))/g, "$1\u202F").replace(UNIT_AFTER, "$1\u00A0");
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");   // **not**: the word an exam prints in bold
   return s.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
     return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="st"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>';
   });
@@ -192,16 +248,19 @@ function rich(s, v){
 function workLine(l, v){
   var i = l.indexOf("= ");
   if (i < 0) return '<span class="txt">' + rich(l, v) + '</span>';
-  return '<span class="lhs">' + rich(l.slice(0, i).trim(), v) + '</span><span class="eqs">=</span><span class="rhs">' + rich(l.slice(i + 2), v) + '</span>';
+  return '<span class="lhs">' + rich(l.slice(0, i).trim(), v) + '</span><span class="eqs weq">=</span><span class="rhs">' + rich(l.slice(i + 2), v) + '</span>';
 }
+// two columns side by side, three in a row, four as two pairs
+function colsClass(it){ var n = it.columns.length; return 'cols' + (n === 3 ? ' n3' : n >= 4 ? ' n4' : ''); }
 function count(star){ return ITEMS.filter(function(i){ return i.star === star; }).length; }
 
-$("#status").textContent = D.topic + " · " + ITEMS.length + " questions · " + new Set(ITEMS.map(function (it) { return it.star; })).size + " of " + Object.keys(D.stars).length + " stars";
+var ON_ROUTE = ITEMS.filter(function(it){ return onRoute(it.star); });
+$("#status").textContent = D.topic + " · " + ON_ROUTE.length + " questions · " + new Set(ON_ROUTE.map(function (it) { return it.star; })).size + " of " + STARS.length + " stars";
 
 function nav(){
   var tb = document.getElementById("toStar"); if (tb) { if (PAGE) tb.href = PAGE + "#" + state.star; else tb.hidden = true; }
   var h = '<h2>Stars</h2>';
-  Object.keys(D.stars).forEach(function(id){
+  STARS.forEach(function(id){
     var n = count(id);
     h += '<button class="star' + (id === state.star ? ' on' : '') + (n ? '' : ' empty') + '" data-star="' + id + '"><span class="id">' + id + '</span><span class="nm">' + esc(D.stars[id].name) + '</span><span class="n">' + (n ? n + ' Qs' : 'Not yet') + '</span></button>';
   });
@@ -216,44 +275,59 @@ $("#nav").addEventListener("click", function(e){
 
 function lvl(n){ var h = '<span class="lvl" title="' + LEVEL[n] + '">'; for (var i = 1; i <= 3; i++) h += '<i class="' + (i <= n ? 'f' : '') + '"></i>'; return h + '<b>' + LEVEL[n] + '</b></span>'; }
 
+// Axis titles read "Time (s)", never "time in s" (corrections.md F3).
+function axisTitle(t){
+  t = String(t);
+  var i = t.lastIndexOf(" in ");
+  if (t.indexOf("(") < 0 && i > 0) t = t.slice(0, i) + " (" + t.slice(i + 4) + ")";
+  return /^[a-z]{4,}\b/.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : t;   // not "sin i" or "g"
+}
+// On a phone the figure is drawn larger inside the same viewBox, so its text still shows at 15 px or more when it shrinks to fit.
+var NARROW = window.innerWidth <= 760;
 function lineGraph(g){
   // kind "line": axes from 0, gridlines (major every xstep/ystep, 5 small squares each), straight segments through pts.
-  var W = 520, H = 330, L = 64, B = 50, R = 30, Tp = 14, pw = W - L - R, ph = H - B - Tp;
+  var fs = NARROW ? 25 : 16, W = 520, H = NARROW ? 390 : 340, L = NARROW ? 108 : 76, B = NARROW ? 76 : 56, R = NARROW ? 38 : 30, Tp = 16;
+  var xt = axisTitle(g.xlabel), yt = axisTitle(g.ylabel);
+  // a long axis title goes on two lines rather than running past the end of its axis
+  var two = function(t, room){ if (t.length * fs * 0.56 <= room) return [t]; var w = t.split(" "), best = null;
+    for (var k = 1; k < w.length; k++){ var a = w.slice(0, k).join(" "), b = w.slice(k).join(" "), m = Math.max(a.length, b.length); if (!best || m < best.m) best = {m: m, l: [a, b]}; } return best ? best.l : [t]; };
+  var yl = two(yt, H - B - Tp - 8); if (yl.length > 1){ L += Math.round(fs * 1.45); }
+  var xl = two(xt, W - L - R - 8); if (xl.length > 1){ B += Math.round(fs * 1.45); H += Math.round(fs * 1.45); }
+  var pw = W - L - R, ph = H - B - Tp;
   var xm = +g.xmax, ym = +g.ymax, xs = +g.xstep, ys = +g.ystep, nx = Math.round(xm / xs), ny = Math.round(ym / ys);
   var X = function(x){ return L + pw * x / xm; }, Y = function(y){ return Tp + ph - ph * y / ym; };
-  var s = '<svg class="gr" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="Graph of ' + esc(g.ylabel) + ' against ' + esc(g.xlabel) + '">', i;
+  var s = '<svg class="gr" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="Graph of ' + esc(yt) + ' against ' + esc(xt) + '">', i;
   for (i = 0; i <= nx * 5; i++) s += '<line x1="' + X(xm * i / (nx * 5)) + '" y1="' + Tp + '" x2="' + X(xm * i / (nx * 5)) + '" y2="' + (Tp + ph) + '" stroke="var(--edge' + (i % 5 ? '' : '2') + ')" stroke-width="' + (i % 5 ? .5 : 1) + '"/>';
   for (i = 0; i <= ny * 5; i++) s += '<line x1="' + L + '" y1="' + Y(ym * i / (ny * 5)) + '" x2="' + (L + pw) + '" y2="' + Y(ym * i / (ny * 5)) + '" stroke="var(--edge' + (i % 5 ? '' : '2') + ')" stroke-width="' + (i % 5 ? .5 : 1) + '"/>';
   var num = function(n){ return String(+n.toPrecision(6)); };
-  for (i = 0; i <= nx; i++) s += '<text x="' + X(xs * i) + '" y="' + (Tp + ph + 20) + '" text-anchor="middle">' + num(xs * i) + '</text>';
-  for (i = 0; i <= ny; i++) s += '<text x="' + (L - 8) + '" y="' + (Y(ys * i) + 4) + '" text-anchor="end">' + num(ys * i) + '</text>';
+  // number every major line where they fit; otherwise every second (or third) one
+  var wide = Math.max.apply(null, Array.from({length: nx + 1}, function(_, k){ return num(xs * k).length; }));
+  var sx = 1; while (pw / nx * sx < wide * fs * 0.62 + fs * 0.8) sx++;
+  var sy = 1; while (ph / ny * sy < fs * 1.35) sy++;
+  for (i = 0; i <= nx; i += sx) s += '<text x="' + X(xs * i) + '" y="' + (Tp + ph + fs + 6) + '" text-anchor="middle">' + num(xs * i) + '</text>';
+  for (i = 0; i <= ny; i += sy) s += '<text x="' + (L - 8) + '" y="' + (Y(ys * i) + fs * 0.35) + '" text-anchor="end">' + num(ys * i) + '</text>';
+  // line labels sit just past each line's end; where two ends are too close (or on the axis), above each line's highest point instead
+  var ends = (g.lines || []).map(function(ln){ var e = ln.pts[ln.pts.length - 1]; return [X(+e[0]), Y(+e[1])]; });
+  var crowd = ends.some(function(a, i){ return a[1] > Tp + ph - fs || ends.some(function(b, j){ return j > i && Math.abs(a[1] - b[1]) < fs * 1.4 && Math.abs(a[0] - b[0]) < fs * 2; }); });
   (g.lines || []).forEach(function(ln, k){
     var d = ln.pts.map(function(p, j){ return (j ? 'L' : 'M') + X(+p[0]).toFixed(1) + ' ' + Y(+p[1]).toFixed(1); }).join('');
     s += '<path d="' + d + '" fill="none" stroke="var(--ink)" stroke-width="2.2"' + (k ? ' stroke-dasharray="7 5"' : '') + '/>';
-    if (ln.label){ var e = ln.pts[ln.pts.length - 1]; s += '<text x="' + (X(+e[0]) + 6) + '" y="' + (Y(+e[1]) + 5) + '" font-weight="700">' + esc(ln.label) + '</text>'; }
+    if (!ln.label) return;
+    if (crowd){ var top = ln.pts.reduce(function(m, p){ return +p[1] > +m[1] ? p : m; }); s += '<text x="' + X(+top[0]) + '" y="' + (Y(+top[1]) - 12) + '" text-anchor="middle" font-weight="700">' + esc(ln.label) + '</text>'; }
+    else { var e = ln.pts[ln.pts.length - 1]; s += '<text x="' + (X(+e[0]) + 6) + '" y="' + (Y(+e[1]) + fs * 0.35) + '" font-weight="700">' + esc(ln.label) + '</text>'; }
   });
-  s += '<text x="' + (L + pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(g.xlabel) + '</text>';
-  s += '<text transform="translate(16 ' + (Tp + ph / 2) + ') rotate(-90)" text-anchor="middle">' + esc(g.ylabel) + '</text>';
+  xl.forEach(function(t, k){ s += '<text x="' + (L + pw / 2) + '" y="' + (H - 8 - (xl.length - 1 - k) * fs * 1.45) + '" text-anchor="middle">' + esc(t) + '</text>'; });
+  yl.forEach(function(t, k){ s += '<text transform="translate(' + (fs + k * fs * 1.45) + ' ' + (Tp + ph / 2) + ') rotate(-90)" text-anchor="middle">' + esc(t) + '</text>'; });
   return s + '</svg>';
 }
 
 function graph(it, v){
   if (it.graph.kind === "line") return lineGraph(JSON.parse(M.fill(JSON.stringify(it.graph), v)));
+  // kind "decay": activity against time, drawn as a smooth curve through 200 points
   var g = it.graph, A0 = +M.fill(g.A0, v), T = +M.fill(g.T, v), tmax = +M.fill(g.tmax, v);
-  var W = 520, H = 330, L = 64, B = 50, R = 14, Tp = 14, pw = W - L - R, ph = H - B - Tp;
   var ymax = Math.ceil(A0 / 200) * 200; if (ymax < A0 * 1.05) ymax += 200;
-  var s = '<svg class="gr" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="Graph of activity against time">';
-  for (var i = 0; i <= 50; i++){ var x = L + pw * i / 50; s += '<line x1="' + x + '" y1="' + Tp + '" x2="' + x + '" y2="' + (Tp + ph) + '" stroke="var(--edge' + (i % 5 ? '' : '2') + ')" stroke-width="' + (i % 5 ? .5 : 1) + '"/>'; }
-  var ny = ymax / 200 * 5;
-  for (i = 0; i <= ny; i++){ var y = Tp + ph - ph * i / ny; s += '<line x1="' + L + '" y1="' + y + '" x2="' + (L + pw) + '" y2="' + y + '" stroke="var(--edge' + (i % 5 ? '' : '2') + ')" stroke-width="' + (i % 5 ? .5 : 1) + '"/>'; }
-  for (i = 0; i <= 10; i++) s += '<text x="' + (L + pw * i / 10) + '" y="' + (Tp + ph + 20) + '" text-anchor="middle">' + (tmax * i / 10) + '</text>';
-  for (i = 0; i <= ymax / 200; i++) s += '<text x="' + (L - 8) + '" y="' + (Tp + ph - ph * i * 200 / ymax + 4) + '" text-anchor="end">' + (i * 200) + '</text>';
-  var d = '';
-  for (i = 0; i <= 200; i++){ var t = tmax * i / 200, a = A0 * Math.pow(2, -t / T); d += (i ? 'L' : 'M') + (L + pw * t / tmax).toFixed(1) + ' ' + (Tp + ph - ph * a / ymax).toFixed(1); }
-  s += '<path d="' + d + '" fill="none" stroke="var(--ink)" stroke-width="2.2"/>';
-  s += '<text x="' + (L + pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(M.fill(g.xlabel, v)) + '</text>';
-  s += '<text transform="translate(16 ' + (Tp + ph / 2) + ') rotate(-90)" text-anchor="middle">' + esc(M.fill(g.ylabel, v)) + '</text>';
-  return s + '</svg>';
+  var pts = []; for (var i = 0; i <= 200; i++){ var t = tmax * i / 200; pts.push([t, A0 * Math.pow(2, -t / T)]); }
+  return lineGraph({xlabel: M.fill(g.xlabel, v), ylabel: M.fill(g.ylabel, v), xmax: tmax, xstep: tmax / 10, ymax: ymax, ystep: 200, lines: [{pts: pts}]});
 }
 
 function markingLine(it){
@@ -283,42 +357,42 @@ function reviewCard(it){
   }
   if (it.type === "twotier"){
     [it.tier1, it.tier2].forEach(function(t){
-      h += '<div class="tier"><b>' + esc(M.fill(t.q, v)) + '</b><ul class="opts">' + t.options.map(function(o){
+      h += '<div class="tier"><b>' + rich(t.q, v) + '</b><ul class="opts">' + t.options.map(function(o){
         return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + esc(M.fill(o.why || '', v)) + '</span>') + '</li>';
       }).join('') + '</ul></div>';
     });
   }
   if (it.type === "columns"){
-    h += '<div class="cols' + (it.columns.length > 2 ? ' n3' : '') + '">' + it.columns.map(function(c){
-      return '<div><b>' + esc(M.fill(c.q, v)) + '</b><ul class="opts">' + c.options.map(function(o){
+    h += '<div class="' + colsClass(it) + '">' + it.columns.map(function(c){
+      return '<div><b>' + rich(c.q, v) + '</b><ul class="opts">' + c.options.map(function(o){
         return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + esc(M.fill(o.why || '', v)) + '</span>') + '</li>';
       }).join('') + '</ul></div>';
     }).join('') + '</div>';
   }
   if (it.type === "nuclide"){
-    h += '<div class="rowl"><span class="lab">' + it.variants.length + ' versions</span>' + it.variants.map(function(vv){
+    h += '<div class="rowl"><span class="lab">' + it.variants.length + ' versions</span><span class="chips">' + it.variants.map(function(vv){
       return '<span class="chip">' + esc(vv.name) + ' → <b class="ans">' + rich('[[' + vv.answer.A + '|' + vv.answer.Z + '|' + vv.X + ']]') + '</b></span>';
-    }).join('') + '</div>';
-    h += '<div class="rowl"><span class="lab">Wrong answers it explains</span><span class="hint">' + Object.keys(it.errors).map(function(k){ return esc(it.errors[k]); }).join(' · ') + '</span></div>';
+    }).join('') + '</span></div>';
+    h += '<div class="rowl"><span class="lab">Wrong answers it explains</span><span class="hint">' + Object.keys(it.errors).map(function(k){ return rich(it.errors[k]); }).join(' · ') + '</span></div>';
   }
   if (it.type === "typed"){
-    h += '<div class="rowl"><span class="lab">Accepted</span>' + it.accept.map(function(a){ return '<span class="chip">' + esc(a) + '</span>'; }).join('') + '</div>';
-    if (it.reject && it.reject.length) h += '<div class="rowl"><span class="lab">Not accepted</span>' + it.reject.map(function(a){ var w = (it.reject_why || {})[a]; return '<span class="chip no"' + (w ? ' title="' + esc(w) + '"' : '') + '>' + esc(a) + '</span>'; }).join('') + '</div>' + Object.keys(it.reject_why || {}).map(function(k){ return '<div class="rowl"><span class="lab"></span><span class="hint">“' + esc(k) + '”: ' + esc(it.reject_why[k]) + '</span></div>'; }).join('');
+    h += '<div class="rowl"><span class="lab">Accepted</span><span class="chips">' + it.accept.map(function(a){ return '<span class="chip">' + esc(a) + '</span>'; }).join('') + '</span></div>';
+    if (it.reject && it.reject.length) h += '<div class="rowl"><span class="lab">Not accepted</span><span class="chips">' + it.reject.map(function(a){ var w = (it.reject_why || {})[a]; return '<span class="chip no"' + (w ? ' title="' + esc(w) + '"' : '') + '>' + esc(a) + '</span>'; }).join('') + '</span></div>' + Object.keys(it.reject_why || {}).map(function(k){ return '<div class="rowl"><span class="lab"></span><span class="hint">“' + esc(k) + '”: ' + esc(it.reject_why[k]) + '</span></div>'; }).join('');
     h += '<div class="rowl"><span class="lab">Box hint</span><span class="hint">' + esc(it.answer_hint || '') + '</span></div>';
   }
   if (it.type === "numeric"){
     var keys = Object.keys(it.variants[0]).filter(function(k){ return k !== "answer" && k !== "ukey" && k !== "u" && k !== "frac"; });
-    h += '<div class="rowl"><span class="lab">' + it.variants.length + ' versions</span>' + it.variants.map(function(vv){
+    h += '<div class="rowl"><span class="lab">' + it.variants.length + ' versions</span><span class="chips">' + it.variants.map(function(vv){
       return '<span class="chip">' + keys.map(function(k){ return k + ' ' + vv[k]; }).join(', ') + (vv.frac ? ', ' + vv.frac : '') + ' → <b class="ans">' + vv.answer + (vv.u && !(it.unit && it.unit.show && it.unit.show.indexOf('{u}') < 0) ? ' ' + vv.u : '') + '</b></span>';
-    }).join('') + '</div><div class="hint">Each try picks one version at random.</div>';
+    }).join('') + '</span></div><div class="hint">Each try picks one version at random.</div>';
   }
   if (it.type === "spot"){
-    h += '<div class="hint">In which line was the error made?</div><ol class="lines">' + it.lines.map(function(l, i){ return '<li class="' + (i === it.wrong ? 'bad' : (it.carried || []).indexOf(i) >= 0 ? 'carry' : '') + '">' + workLine(l, v) + '</li>'; }).join('') + '</ol>';
-    h += '<b>' + esc(it.fix.q) + '</b><ul class="opts">' + it.fix.options.map(function(o){
+    h += '<p class="ask">In which line was the error made?</p><ol class="lines work">' + it.lines.map(function(l, i){ return '<li class="' + (i === it.wrong ? 'bad' : (it.carried || []).indexOf(i) >= 0 ? 'carry' : '') + '">' + workLine(l, v) + '</li>'; }).join('') + '</ol>';
+    h += '<b>' + rich(it.fix.q, v) + '</b><ul class="opts">' + it.fix.options.map(function(o){
       return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + esc(M.fill(o.why || '', v)) + '</span>') + '</li>';
     }).join('') + '</ul>';
   }
-  h += '<div class="fb">' + esc(M.fill(it.feedback || '', v)) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
+  h += '<div class="fb">' + rich(it.feedback || '', v) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
   h += '<div class="mk">' + markingLine(it) + '</div>';
   return h + '</div>';
 }
@@ -330,25 +404,30 @@ function tryCard(it, key, opts){
   opts = opts || {};
   var vi = state.vi[key] || 0, v = M.variantOf(it, vi), r = state.resp[key], res = state.done[key];
   var h = '<div class="card" data-key="' + key + '" data-id="' + it.id + '">';
-  if (!opts.bare) h += '<div class="meta"><b>' + it.id + '</b><span class="kind">' + KIND[it.type] + '</span>' + lvl(it.level) + (it.band ? '<span>' + esc(it.band) + '</span>' : '') + '<span>' + it.spec + '</span></div>';
-  h += '<p class="stem">' + rich(it.stem, v) + '</p>';
+  if (!opts.bare && !STUDENT) h += '<div class="meta"><b>' + it.id + '</b><span class="kind">' + KIND[it.type] + '</span>' + lvl(it.level) + (it.band ? '<span>' + esc(it.band) + '</span>' : '') + '<span>' + it.spec + '</span></div>';
+  h += '<p class="stem" data-check="question">' + rich(it.stem, v) + '</p>';
   if (it.graph) h += graph(it, v);
+  function pickOf(field, ck){ return r == null ? null : field === "multi" ? null : ck >= 0 ? r[ck] : field === "t1" ? r[0] : field === "t2" ? r[1] : field === "fix" ? r.fix : r; }
   function choices(list, k, multi, field){
-    var ord = shuffled(key + field, list.length);
+    var ord = shuffled(key + field, list.length), ck = /^c\d$/.test(field) ? +field[1] : -1, pick = pickOf(field, ck);
+    // after Check: a tick or cross on each pick, and any right answer that was missed shown as "Answer" (never colour alone)
+    var missed = res && (multi ? !res.ok : !(list[pick] && list[pick].ok));
     return ord.map(function(i){
-      var o = list[i], ck = /^c\d$/.test(field) ? +field[1] : -1;
-      var on = multi ? (r && r.indexOf(i) >= 0) : ck >= 0 ? (r && r[ck] === i) : (field === "t1" ? r && r[0] === i : field === "t2" ? r && r[1] === i : field === "fix" ? r && r.fix === i : r === i);
-      var cls = 'choice' + (multi ? ' sq' : '') + (on ? ' on' : '');
-      if (res && on) cls += o.ok ? ' right' : ' wrong';
-      return '<button class="' + cls + '" data-f="' + field + '" data-i="' + i + '"' + (res ? ' disabled' : '') + '><span class="bx"></span><span>' + rich(o.t, v) + '</span></button>';
+      var o = list[i];
+      var on = multi ? !!(r && r.indexOf(i) >= 0) : pick === i;
+      var cls = 'choice' + (multi ? ' sq' : '') + (on ? ' on' : ''), mk = '';
+      if (res && on){ cls += o.ok ? ' right' : ' wrong'; mk = o.ok ? '<span class="mkr"><i role="img" aria-label="Right">✓</i></span>' : '<span class="mkr no"><i role="img" aria-label="Not right">✗</i></span>'; }
+      else if (missed && o.ok){ cls += ' miss'; mk = '<span class="mkr"><i aria-hidden="true">✓</i>Answer</span>'; }
+      return '<button class="' + cls + '" data-f="' + field + '" data-i="' + i + '"' + (res ? ' disabled' : '') + '><span class="bx"></span><span class="t">' + rich(o.t, v) + '</span>' + mk + '</button>';
     }).join('');
   }
   if (it.type === "mcq") h += choices(it.options, key, false, "one");
-  if (it.type === "multi") h += '<div class="hint">' + (it.pick === "all" ? 'Choose all that apply.' : 'Choose two.') + '</div>' + choices(it.options, key, true, "multi");
+  // the stem nearly always says "Choose all that apply." already; say it only where it doesn't
+  if (it.type === "multi") h += (/\bchoose\b/i.test(it.stem) ? '' : '<p class="qn">' + (it.pick === "all" ? 'Choose all that apply.' : 'Choose ' + ({2: 'two', 3: 'three'}[it.pick] || it.pick) + '.') + '</p>') + choices(it.options, key, true, "multi");
   // Part 2 appears only once part 1 is locked, so its reasons can't be used to answer part 1.
   var p2 = it.type === "twotier" && (state.part[key] === 2 || res);
-  if (it.type === "twotier") h += '<div class="tier"><b>' + esc(M.fill(it.tier1.q, v)) + '</b>' + (p2 ? choices(it.tier1.options, key, false, "t1").replace(/<button /g, '<button disabled ') : choices(it.tier1.options, key, false, "t1")) + '</div>' + (p2 ? '<div class="tier"><b>' + esc(M.fill(it.tier2.q, v)) + '</b>' + choices(it.tier2.options, key, false, "t2") + '</div>' : '');
-  if (it.type === "columns") h += '<div class="cols' + (it.columns.length > 2 ? ' n3' : '') + '">' + it.columns.map(function(c, k){ return '<div><b>' + esc(M.fill(c.q, v)) + '</b>' + choices(c.options, key, false, "c" + k) + '</div>'; }).join('') + '</div>';
+  if (it.type === "twotier") h += '<div class="tier"><b>' + rich(it.tier1.q, v) + '</b>' + (p2 ? choices(it.tier1.options, key, false, "t1").replace(/<button /g, '<button disabled ') : choices(it.tier1.options, key, false, "t1")) + '</div>' + (p2 ? '<div class="tier"><b>' + rich(it.tier2.q, v) + '</b>' + choices(it.tier2.options, key, false, "t2") + '</div>' : '');
+  if (it.type === "columns") h += '<div class="' + colsClass(it) + '">' + it.columns.map(function(c, k){ return '<div><b>' + rich(c.q, v) + '</b><div>' + choices(c.options, key, false, "c" + k) + '</div></div>'; }).join('') + '</div>';
   if (it.type === "nuclide"){
     var nr = r || {};
     h += '<div class="nucin"><span class="st"><input class="tx sm" data-f="A" inputmode="numeric" aria-label="Top number" value="' + esc(nr.A || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off"><input class="tx sm" data-f="Z" inputmode="numeric" aria-label="Bottom number" value="' + esc(nr.Z || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off"></span><span class="sym">' + esc(M.fill(it.symbol, v)) + '</span></div>';
@@ -364,12 +443,12 @@ function tryCard(it, key, opts){
   if (it.type === "spot"){
     var sr = r || {};
     var locked = state.part[key] === 2 || res;
-    h += '<div class="hint">In which line was the error made?</div><ol class="lines' + (locked ? '' : ' pick') + '">' + it.lines.map(function(l, i){
+    h += '<p class="ask" data-check="question">In which line was the error made?</p><ol class="lines work' + (locked ? '' : ' pick') + '">' + it.lines.map(function(l, i){
       var cls = sr.line === i ? 'on' : ''; if (res && i === it.wrong) cls = 'bad'; else if (res && (it.carried || []).indexOf(i) >= 0) cls = 'carry';
       return '<li class="' + cls + '" data-f="line" data-i="' + i + '">' + workLine(l, v) + '</li>';
     }).join('') + '</ol>';
     // The correction options would show which line is wrong, so they appear only once the line is locked.
-    if (locked) h += '<b>' + esc(it.fix.q) + '</b>' + choices(it.fix.options, key, false, "fix");
+    if (locked) h += '<div class="tier"><b>' + rich(it.fix.q, v) + '</b>' + choices(it.fix.options, key, false, "fix") + '</div>';
   }
   if (!res && it.type === "spot" && state.part[key] !== 2) h += '<div class="acts"><button class="btn main" data-act="part2"' + (r && r.line != null ? '' : ' disabled') + '>Next part</button></div>';
   else if (!res && it.type === "twotier" && !p2) h += '<div class="acts"><button class="btn main" data-act="part2"' + (r && r[0] != null ? '' : ' disabled') + '>Next part</button></div>';
@@ -381,16 +460,17 @@ function tryCard(it, key, opts){
     if (res.why) why = why.concat(res.why);
     if (it.type === "numeric" && !res.ok){
       if (res.numberOk && !res.unitOk) why.push("The number is right, but the unit is missing or wrong.");
-      if (res.unreadable) why.push("That isn't a number the hub can read. Type digits only, e.g. 1600 or 1.6 × 10^3.");
-      why.push("Answer: " + res.answer + " " + M.fill((it.unit && it.unit.show) || (v.u || ''), v));
+      if (res.numberOk && res.unitOk && !res.sfOk) why.push("The number is right, but not to " + it.sf + " significant figures.");
+      if (res.unreadable) why.push("That isn't a number.");
+      var un = M.fill((it.unit && it.unit.show) || (v.u || ''), v);
+      why.push("Answer: " + fmtNum(res.answer, it.sf) + (un ? "\u00A0" + un : ""));
     }
     if (it.type === "nuclide" && !res.ok) why.push("Answer: " + res.answer.A + " on top, " + res.answer.Z + " at the bottom.");
-    if (it.type === "typed" && !res.ok && res.why) why.push(res.why);
     if (it.type === "typed" && !res.ok) why.push("Accepted: " + it.accept.slice(0, 3).join(", "));
     if (it.type === "spot" && !res.ok && !res.lineOk) why.unshift("The error was made in line " + (it.wrong + 1) + "." + ((it.carried || []).indexOf(state.resp[key].line) >= 0 ? " Line " + (state.resp[key].line + 1) + " is wrong too, but only because of that error." : ""));
-    h += '<div class="res ' + (res.ok ? 'ok' : 'no') + '"><span class="rt">' + (res.ok ? '✓ Correct' : '✗ Not yet') + '</span>' + (why.length ? why.map(function(w){ return '<div class="why">' + esc(M.fill(String(w), v)) + '</div>'; }).join('') : '') + '</div>';
-    h += '<div class="fb">' + esc(M.fill(it.feedback || '', v)) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
-    if (!opts.bare) h += '<div class="acts"><button class="btn" data-act="again">' + (it.variants ? 'Try new numbers' : 'Try again') + '</button></div>';
+    h += '<div class="res ' + (res.ok ? 'ok' : 'no') + '"><span class="rt">' + (res.ok ? '✓ Correct' : '✗ Not yet') + '</span>' + (why.length ? why.map(function(w){ return '<div class="why">' + rich(String(w), v) + '</div>'; }).join('') : '') + '</div>';
+    h += '<div class="fb">' + rich(it.feedback || '', v) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
+    if (!opts.bare) h += '<div class="acts"><button class="btn" data-act="again">' + (it.type === "numeric" && it.variants ? 'Try new numbers' : 'Try again') + '</button></div>';
     else h += '<div class="acts"><button class="btn main" data-act="next">' + (opts.last ? 'See result' : 'Next') + '</button></div>';
   }
   return h + '</div>';
@@ -417,8 +497,8 @@ document.addEventListener("click", function(e){
     state.done[key] = yes ? {ok: true, matched: sg, why: ["Marked right. It's spelled " + sg + "."]} : {ok: false};
     if (state.check) state.check.results.push(yes);
   }
-  if (el.dataset.act === "again"){ delete state.done[key]; delete state.resp[key]; delete order[key + "one"]; delete order[key + "multi"]; delete order[key + "fix"]; delete order[key + "c0"]; delete order[key + "c1"]; delete order[key + "t1"]; delete order[key + "t2"]; delete state.part[key]; state.vi[key] = (state.vi[key] || 0) + 1; }
-  if (el.dataset.act === "next"){ state.check.pos++; }
+  if (el.dataset.act === "again"){ delete state.done[key]; delete state.resp[key]; Object.keys(order).forEach(function(k){ if (k.indexOf(key) === 0 && /^(one|multi|fix|t\d|c\d)$/.test(k.slice(key.length))) delete order[k]; }); delete state.part[key]; state.vi[key] = (state.vi[key] || 0) + 1; }
+  if (el.dataset.act === "next"){ state.check.pos++; state.check.jump = true; }
   paint(card, key, it);
 });
 document.addEventListener("keydown", function(e){
@@ -438,7 +518,7 @@ function paint(card, key, it){
 function startCheck(len){
   var star = D.stars[state.star];
   var list = M.buildCheck(ITEMS, state.star, star.spec, {length: len});
-  state.check = {list: list, pos: 0, results: [], run: Date.now()};
+  state.check = {list: list, pos: 0, results: [], run: Date.now(), jump: true};
   list.forEach(function(q, i){ var k = "chk" + state.check.run + "-" + i; state.vi[k] = q.variant; });
   renderCheck();
 }
@@ -457,10 +537,15 @@ function renderCheck(){
   var hubNow = window.COSMOS_HUB ? COSMOS_HUB.read().state[state.star] : null;
   var stop = M.shouldStop(c.results, c.list.length, hubNow && hubNow.fading ? RULES.review : LIGHT);
   var finished = c.pos >= c.list.length || (stop && c.pos >= c.results.length);
-  h += '<div class="prog">' + c.list.map(function(_, i){ return '<i class="' + (i < c.results.length ? (c.results[i] ? 'ok' : 'no') : (i === c.pos ? 'now' : '')) + '"></i>'; }).join('') + '</div>';
+  // progress: a tick or a cross in each answered question, not colour alone
+  var got = c.results.filter(Boolean).length;
+  h += '<ol class="prog" aria-label="' + got + ' right, ' + (c.results.length - got) + ' not yet, of ' + c.list.length + '">' + c.list.map(function(_, i){
+    var done = i < c.results.length;
+    return '<li class="' + (done ? (c.results[i] ? 'ok' : 'no') : (i === c.pos && !finished ? 'now' : '')) + '">' + (done ? (c.results[i] ? '✓' : '✗') : '') + '</li>';
+  }).join('') + '</ol>';
   if (!finished){
     var q = c.list[c.pos], key = "chk" + c.run + "-" + c.pos;
-    h += '<div class="hint">Question ' + (c.pos + 1) + ' of ' + c.list.length + '</div>' + tryCard(q.item, key, {bare: true, last: c.pos === c.list.length - 1 || stop});
+    h += '<p class="qn">Question ' + (c.pos + 1) + ' of ' + c.list.length + '</p>' + tryCard(q.item, key, {bare: true, last: c.pos === c.list.length - 1 || stop});
   } else {
     var right = c.results.filter(Boolean).length, n = c.list.length;
     var pts = {}; c.list.forEach(function(q, i){ if (c.results[i]) pts[q.item.spec] = true; });
@@ -472,16 +557,21 @@ function renderCheck(){
         localStorage.setItem(SAVE, JSON.stringify(all)); } catch (e) {} }
     if (!c.head) c.head = resultHead(was, hub(), right, n, stop);
     h += '<p class="big">' + c.head + '</p><p>' + (stop ? right + ' of ' + c.results.length + ' right. A pass was out of reach, so the check stopped there.' : right + ' of ' + n + ' right.') + '</p>';
-    if (missed.length) h += '<p>Still to get right: ' + missed.map(function(s){ return s + ' (' + esc(D.spec[s].key_idea) + ')'; }).join(', ') + '.</p>';
+    if (missed.length) h += '<p>Still to get right:</p><ul class="miss-list">' + missed.map(function(s){ return '<li>' + rich(D.spec[s].key_idea.replace(/\.\s*$/, '')) + '</li>'; }).join('') + '</ul>';
     h += '<div class="acts"><button class="btn main" id="again">New Star check</button>' + (PAGE ? '<a class="btn" href="' + PAGE + '#' + state.star + '">Back to the star page</a>' : '') + '</div>';
   }
   $("#body").innerHTML = h + '</div>';
   var a = $("#again"); if (a) a.onclick = function(){ startCheck(c.list.length); };
+  // a new question (or the result) opens at its top, not wherever the last one was scrolled to
+  if (c.jump){ c.jump = false; var top = $("#body .chk").getBoundingClientRect().top + window.scrollY - (STUDENT ? 16 : $(".top").offsetHeight + 16); if (window.scrollY > top) window.scrollTo(0, Math.max(0, top)); }
 }
 
 // ---------- page ----------
+var OFF_ROUTE = '<p class="empty">This star is for Physics only. It isn\'t part of Double Award Science.</p>';
 function render(){
+  if (STUDENT){ renderStudent(); return; }
   nav();
+  if (!onRoute(state.star)){ $("#main").innerHTML = OFF_ROUTE; return; }
   var star = D.stars[state.star], items = ITEMS.filter(function(i){ return i.star === state.star; });
   var h = '<div class="head"><div><div class="pts">' + state.star + ' · ' + star.spec.join(', ') + '</div><h2>' + esc(star.name) + '</h2></div>';
   h += '<div class="seg" role="group">' + [["review", "Review"], ["try", "Try each"], ["check", "Star check"], ["spot", "Spot the error"]].map(function(m){ return '<button data-mode="' + m[0] + '" class="' + (state.mode === m[0] ? 'on' : '') + '">' + m[1] + '</button>'; }).join('') + '</div></div><div id="body"></div>';
@@ -489,6 +579,7 @@ function render(){
   $(".seg").onclick = function(e){ var b = e.target.closest("[data-mode]"); if (!b) return; state.mode = b.dataset.mode; state.check = null; state.only = null; render(); };
   if (!items.length){ $("#body").innerHTML = '<p class="empty">Questions for this star are not written yet. They follow once the sample is approved.</p>'; return; }
   if (state.mode === "check"){
+    // the builder's note on how a check is drawn; the marks come from star-rules.js
     $("#body").innerHTML = '<div class="chk"><p class="rules">Questions from this star only, spec points in turn, never two versions of the same question. First check 10 questions; a review check is shorter. Stops once a pass is out of reach. Lights at ' + LIGHT + '% (target grade ' + TARGET + '). ' + RULES.strong + '% makes it a main-sequence star. ' + RULES.review + '% brings back a fading one.</p><div class="acts"><button class="btn main" id="go">First check (10 questions)</button><button class="btn" id="go2">Review check (5 questions)</button></div></div>';
     $("#go").onclick = function(){ startCheck(10); }; $("#go2").onclick = function(){ startCheck(5); }; return;
   }
@@ -506,7 +597,22 @@ function render(){
   });
   $("#body").innerHTML = b;
 }
-var hm = location.hash.slice(1).split('/'); if (D.stars[hm[0]]) state.star = hm[0]; if (hm[1]) state.mode = hm[1]; if (hm[2]) state.only = hm[2];
+// The student's view: one star, a back link, its name and one main action. No counts, ids, levels or answer keys.
+function renderStudent(){
+  var star = D.stars[state.star], spot = state.mode === "spot", ok = star && onRoute(state.star);
+  var back = '<a class="back" href="' + PAGE + (ok ? '#' + state.star + '">Back to the star page' : '">Back to ' + esc(D.topic)) + '</a>';
+  if (!ok){ $("#main").innerHTML = '<div class="head">' + back + '</div>' + OFF_ROUTE; return; }
+  document.title = (spot ? "Spot the error: " : "Star check: ") + star.name;
+  $("#main").innerHTML = '<div class="head">' + back + '<p class="kick">' + (spot ? 'Spot the error' : 'Star check') + '</p><h2>' + esc(star.name) + '</h2></div><div id="body"></div>';
+  var items = ITEMS.filter(function(i){ return i.star === state.star && i.use.indexOf(spot ? "practice" : "check") >= 0; });
+  if (!items.length){ $("#body").innerHTML = '<p class="empty">' + (spot ? 'No worked answers for this star yet.' : 'No questions for this star yet.') + '</p>'; return; }
+  if (spot){ $("#body").innerHTML = items.map(function(it){ return tryCard(it, "spot-" + it.id); }).join(''); return; }
+  // a fading star gets the shorter review check; otherwise the first-check length
+  var hubNow = window.COSMOS_HUB ? COSMOS_HUB.read().state[state.star] : null, len = hubNow && hubNow.fading ? 5 : 10;
+  $("#body").innerHTML = '<div class="chk"><p class="lead">' + len + ' questions</p><div class="acts"><button class="btn main" id="go">Start Star check</button></div></div>';
+  $("#go").onclick = function(){ startCheck(len); };
+}
+if (D.stars[HM[0]]) state.star = HM[0]; if (HM[1]) state.mode = HM[1]; if (HM[2]) state.only = HM[2];
 render();
 
 })();

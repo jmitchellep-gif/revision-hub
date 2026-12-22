@@ -78,7 +78,7 @@ typed("S45-03", "P6.2", 1, "A magnet attracts iron. Name one other material that
 
 mcq("S45-04", "P6.2", 2, "A student says, 'All metals are attracted to a magnet.' Testing which object would show that the student is wrong?",
     [o("A {k} rod", True),
-     o("An iron rod", why="Iron is attracted to a magnet, so it agrees with the student. To show the claim is wrong you need a metal that is NOT attracted."),
+     o("An iron rod", why="Iron is attracted to a magnet, so it agrees with the student. To show the claim is wrong you need a metal that is not attracted."),
      o("A nickel rod", why="Nickel is a magnetic material and is attracted, so it agrees with the student. You need a metal that is not attracted."),
      o("A glass rod", why="Glass is not attracted, but it isn't a metal, so it tells you nothing about the claim that all metals are attracted.")],
     "Only a few metals are magnetic: iron, steel, nickel and cobalt. A metal such as {k} is not attracted, so one test with it shows the claim is wrong.",
@@ -671,7 +671,7 @@ mcq("S46-32", "P6.4", 1, "A plotting compass is placed {where} a bar magnet, on 
     variants=[{"where": "close to the north pole of"}, {"where": "beside the middle of"}, {"where": "close to the south pole of"}])
 
 # ---------- P6.6 practical: plotting field patterns ----------
-mcq("S46-13", "P6.6", 1, "A student sprinkles iron filings on a sheet of {sh} over a bar magnet and taps the {sh}. What can the iron filings NOT show?",
+mcq("S46-13", "P6.6", 1, "A student sprinkles iron filings on a sheet of {sh} over a bar magnet and taps the {sh}. What can the iron filings **not** show?",
     [o("The direction of the field lines", True),
      o("The shape of the field lines", why="The filings line up along the field lines, so they do show the shape. They can't show which way the lines point."),
      o("Where the field is strongest", why="The filings gather most thickly where the field is strongest, near the poles. What they can't show is direction."),
@@ -925,7 +925,7 @@ typed("S46-35", "P6.7", 2, "In a uniform magnetic field, the field lines are str
       reject_words=["not", "unequally", "unevenly", "closer", "further", "random"],
       not_with=["S46-25", "S46-27", "S46-31", "S46-36", "S46-64"])
 
-mcq("S46-36", "P6.7", 2, "A student draws the field between a north pole and a south pole placed close together. Which feature of the drawing shows that the field is NOT uniform?",
+mcq("S46-36", "P6.7", 2, "A student draws the field between a north pole and a south pole placed close together. Which feature of the drawing shows that the field is **not** uniform?",
     [o("The lines are closer together near one pole.", True),
      o("The lines all point from north to south.", why="A uniform field still has a direction: from north to south. That is correct, not a sign of a non-uniform field."),
      o("The lines go straight across the gap.", why="Straight lines across the gap are what a uniform field should have."),

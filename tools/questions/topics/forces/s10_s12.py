@@ -602,7 +602,7 @@ spot("S11-22", "P1.20", 2, "A student writes about how the weather affects stopp
      "A wet road reduces the friction between the tyres and the road, so the braking distance increases. Weather on the road doesn't change the driver's reaction time.",
      ["braking distance", "thinking distance"], not_with=["S11-12", "S11-13"])
 
-mcq("S11-23", "P1.20", 1, "Which change increases a car's thinking distance but does NOT change its braking distance?",
+mcq("S11-23", "P1.20", 1, "Which change increases a car's thinking distance but does **not** change its braking distance?",
     [o("The driver is distracted by her phone.", True),
      o("The driver goes at a higher speed.", why="A higher speed increases both the thinking distance and the braking distance."),
      o("The driver brakes on an icy road.", why="Ice reduces grip, which increases the braking distance."),

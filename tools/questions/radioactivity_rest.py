@@ -135,7 +135,7 @@ spot("S52-13", "P7.5", 2, "A student describes alpha particles.",
       o("Alpha particles are helium ions with one electron.", why="An alpha particle has no electrons at all. It is a helium nucleus, with charge +2."),
       o("Alpha particles are hydrogen nuclei.", why="A hydrogen nucleus is one proton. Alpha has 2 protons and 2 neutrons, like a helium nucleus."),
       o("Alpha particles are pairs of hydrogen nuclei.", why="Two hydrogen nuclei would be just 2 protons. An alpha particle also has 2 neutrons: it is a helium nucleus.")],
-     "Alpha particles are helium NUCLEI: no electrons. 'Helium atom' doesn't get the mark.", ["alpha particle", "helium nucleus"])
+     "Alpha particles are helium nuclei: no electrons. 'Helium atom' doesn't get the mark.", ["alpha particle", "helium nucleus"])
 
 mcq("S52-14", "P7.5", 2, "Alpha particles travel only a few centimetres in air. Why?",
     [o("They ionise strongly, so they lose energy quickly.", True),
@@ -211,7 +211,7 @@ cols("S53-01", "P7.7", 1, "How does alpha decay change a nucleus? Choose one ans
 
 cols("S53-02", "P7.7", 1, "How does beta decay change a nucleus? Choose one answer in each column.",
      [("Mass number", [o("Stays the same", True), o("Goes down by 4", why="That's alpha decay."), o("Goes up by 1", why="The number of nucleons doesn't change in beta decay."), o("Goes down by 1", why="That's neutron emission.")]),
-      ("Atomic number", [o("Goes up by 1", True), o("Goes down by 2", why="That's alpha decay."), o("Stays the same", why="A neutron becomes a proton, so the atomic number goes up."), o("Goes down by 1", why="A neutron changes into a proton: one MORE proton.")])],
+      ("Atomic number", [o("Goes up by 1", True), o("Goes down by 2", why="That's alpha decay."), o("Stays the same", why="A neutron becomes a proton, so the atomic number goes up."), o("Goes down by 1", why="A neutron changes into a proton: one more proton.")])],
      "Beta decay: a neutron becomes a proton. Mass number unchanged, atomic number + 1.", ["beta decay", "atomic number"])
 
 cols("S53-03", "P7.7", 1, "How does gamma emission change a nucleus? Choose one answer in each column.",
@@ -245,20 +245,20 @@ typed("S53-07", "P7.7", 1, "Which type of radiation leaves both the mass number 
 ALPHA = [(238, 92, "U", "Th"), (226, 88, "Ra", "Rn"), (210, 84, "Po", "Pb"), (241, 95, "Am", "Np"), (230, 90, "Th", "Ra"), (239, 94, "Pu", "U")]
 BETA = [(14, 6, "C", "N"), (90, 38, "Sr", "Y"), (131, 53, "I", "Xe"), (137, 55, "Cs", "Ba"), (60, 27, "Co", "Ni"), (40, 19, "K", "Ca")]
 AB = [(238, 92, "U", "Pa"), (232, 90, "Th", "Ac"), (237, 93, "Np", "U"), (235, 92, "U", "Pa")]   # real chains: Th-234, Ra-228, Pa-233, Th-231 are beta emitters
-add(id="S53-08a", star="S53", spec="P7.8", type="nuclide", level=1, band="alpha decay",
+add(id="S53-08a", star="S53", spec="P7.8", type="nuclide", errors={"swap": "The numbers are the wrong way round: the mass number goes on top and the atomic number below."}, level=1, band="alpha decay",
     stem="[[{A}|{Z}|{X}]] → ? + [[4|2|α]]. Complete the symbol for the new nucleus.", symbol="{Y}",
     variants=[{"A": a, "Z": z, "X": x, "Y": y, "answer": {"A": a - 4, "Z": z - 2},
                "common": [{"A": a - 2, "Z": z - 4, "why": "The 4 comes off the mass number and the 2 off the atomic number."},
                           {"A": a - 4, "Z": z, "why": "Alpha takes 2 protons, so the atomic number falls by 2 as well."},
                           {"A": a + 4, "Z": z + 2, "why": "The nucleus loses the alpha particle, so both numbers go down."}]} for a, z, x, y in ALPHA],
     feedback="Mass numbers must add up on both sides, and so must atomic numbers: A − 4 and Z − 2.", key_terms=["nuclear equation", "alpha decay"])
-add(id="S53-08b", star="S53", spec="P7.8", type="nuclide", level=2, band="beta decay",
+add(id="S53-08b", star="S53", spec="P7.8", type="nuclide", errors={"swap": "The numbers are the wrong way round: the mass number goes on top and the atomic number below."}, level=2, band="beta decay",
     stem="[[{A}|{Z}|{X}]] → ? + [[0|−1|β]]. Complete the symbol for the new nucleus.", symbol="{Y}",
     variants=[{"A": a, "Z": z, "X": x, "Y": y, "answer": {"A": a, "Z": z + 1},
-               "common": [{"A": a, "Z": z - 1, "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."},
+               "common": [{"A": a, "Z": z - 1, "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 more. Beta raises the atomic number by 1."},
                           {"A": a - 1, "Z": z + 1, "why": "A beta particle has mass number 0, so the mass number doesn't change."}]} for a, z, x, y in BETA],
     feedback="The beta particle is [[0|−1|β]]. To balance the atomic numbers the new nucleus has one more proton.", key_terms=["nuclear equation", "beta decay"])
-add(id="S53-08c", star="S53", spec="P7.8", type="nuclide", level=3, band="alpha then beta",
+add(id="S53-08c", star="S53", spec="P7.8", type="nuclide", errors={"swap": "The numbers are the wrong way round: the mass number goes on top and the atomic number below."}, level=3, band="alpha then beta",
     stem="[[{A}|{Z}|{X}]] emits an alpha particle, then the new nucleus emits a beta particle. Complete the symbol for the final nucleus.", symbol="{Y}",
     variants=[{"A": a, "Z": z, "X": x, "Y": y, "answer": {"A": a - 4, "Z": z - 1},
                "common": [{"A": a - 4, "Z": z - 2, "why": "That is after the alpha only. The beta then adds 1 to the atomic number."},
@@ -367,7 +367,7 @@ mcq("S54-04", "P7.9", 2, "People who work with radiation wear a film badge. What
 multi("S54-05", "P7.10", 1, "Which of these are sources of background radiation? Choose all that apply.",
       [o("Radon gas from rocks", True), o("Cosmic rays", True), o("Food and drink", True), o("Medical X-rays", True),
        o("Mobile phone signals from masts", why="Radio waves are not ionising radiation."),
-       o("The cosmic microwave background", why="Microwaves aren't ionising. Cosmic RAYS are the space source."),
+       o("The cosmic microwave background", why="Microwaves aren't ionising. Cosmic rays are the space source."),
        o("Visible light from the Sun", why="Visible light is not ionising.")],
       "Background radiation: radon from rocks, cosmic rays, food and drink, buildings and medical uses.", ["background radiation", "radon", "cosmic rays"])
 
@@ -542,8 +542,10 @@ mcq("S56-14", "P7.16", 2, "Why must some radioactive waste be stored safely for 
     "Long half-life means the activity takes a very long time to fall to a safe level.", ["half-life", "radioactive waste"])
 
 mcq("S56-15", "P7.16", 2, "A hospital worker uses a gamma source every day. What reduces their dose the most?",
-    [o("Standing further away and spending less time near it", True), o("Standing further away but spending more time near it", why="More time means more dose."),
-     o("Standing closer but spending less time near it", why="Closer means a higher dose rate."), o("Standing closer and spending more time near it", why="Both increase the dose.")],
+    [o("Handling it with long tongs and spending less time near it", True),
+     o("Wearing a film badge every time they handle it", why="A film badge measures the dose received. It doesn't reduce it."),
+     o("Wearing rubber gloves and a plastic apron while handling it", why="These stop the source getting onto skin or clothes, but gamma passes straight through them."),
+     o("Keeping the source wrapped in paper while it is used", why="Paper stops alpha only. Gamma passes straight through it.")],
     "Less time, more distance (and shielding) all reduce the dose.", ["dose", "safety"])
 
 spot("S56-16", "P7.15", 2, "A student explains food irradiation.",
@@ -589,7 +591,7 @@ cols("S57-03", "P7.18", 1, "How does fission of uranium-235 start? Choose one an
 
 mcq("S57-04", "P7.18", 2, "In what form is most of the energy from a fission released at first?",
     [o("As kinetic energy of the fission products", True), o("As chemical energy of the fission products", why="It's nuclear, not chemical, and it appears as movement (kinetic)."),
-     o("As electrical energy of the fission products", why="Electricity comes later, from turbines and generators."), o("As nuclear energy of the fission products", why="It's released FROM the nuclear store as kinetic energy of the products.")],
+     o("As electrical energy of the fission products", why="Electricity comes later, from turbines and generators."), o("As nuclear energy of the fission products", why="It's released from the nuclear store as kinetic energy of the products.")],
     "The fission products fly apart fast: kinetic energy, which then heats the reactor.", ["fission", "kinetic energy"])
 
 spot("S57-05", "P7.18", 2, "A student describes fission.",
@@ -618,7 +620,7 @@ typed("S57-08", "P7.19", 2, "What name is given to the two smaller nuclei produc
       ["daughter nuclei", "daughter nucleus", "fission products", "fission fragments", "daughter products"], ["daughter cells", "uranium"],
       ["daughter nuclei", "Fission products", "dauhgter nuclei"], ["daughter cells", "uranium", "neutrons", "isotopes"],
       "They are the daughter nuclei (fission products), and they are radioactive.", ["daughter nuclei"],
-      rw={"daughter cells": "Cells are biology! They are daughter NUCLEI.", "uranium": "Uranium is the fuel that splits, not a product."})
+      rw={"daughter cells": "Cells are biology! They are daughter nuclei.", "uranium": "Uranium is the fuel that splits, not a product."})
 
 twotier("S57-09", "P7.19", 2, "A uranium-235 nucleus splits into two daughter nuclei.",
         "Are they radioactive?",

@@ -40,7 +40,7 @@ mcq("S59-26", "P7.23", 2, "Which nuclei are used as fuel for fusion?",
      o("Isotopes of carbon", why="Fusion reactors use the lightest nuclei: hydrogen."), o("Isotopes of iron", why="Fusion uses light nuclei such as hydrogen.")],
     "Fusion joins light nuclei, mainly isotopes of hydrogen. Fission uses heavy nuclei such as uranium-235.", ["fusion"])
 
-multi("S59-27", "P7.23", 2, "Which statements are true for BOTH fission and fusion? Choose all that apply.",
+multi("S59-27", "P7.23", 2, "Which statements are true for **both** fission and fusion? Choose all that apply.",
       [o("Energy is released", True), o("Nuclei change into different nuclei", True),
        o("A large nucleus splits in two", why="Only fission splits a nucleus."), o("Small nuclei join together", why="Only fusion joins nuclei."),
        o("It powers the Sun", why="Only fusion powers the Sun.")],
@@ -160,7 +160,7 @@ multi("S59-45", "P7.26", 2, "Which of these help nuclei to fuse? Choose all that
        o("Swapping the fuel for uranium-235", why="Uranium-235 is fission fuel. Fusion joins light nuclei such as hydrogen.")],
       "High temperature (fast nuclei) and high pressure (nuclei close together) both help fusion.", ["fusion", "temperature", "pressure"])
 
-mcq("S59-46", "P7.23", 2, "Which of these is made by fission, but NOT by the fusion of hydrogen?",
+mcq("S59-46", "P7.23", 2, "Which of these is made by fission, but **not** by the fusion of hydrogen?",
     [o("Radioactive daughter nuclei", True), o("Fast-moving product nuclei", why="Both fission and fusion products fly apart fast, carrying kinetic energy."),
      o("Larger, heavier nuclei", why="Fusion makes larger nuclei. Fission splits a nucleus into smaller ones."), o("Stable helium nuclei", why="Helium is made by fusing hydrogen, not by fission.")],
     "Fission splits a large nucleus into two smaller, radioactive daughter nuclei. Fusion of hydrogen joins small nuclei to make a larger one, helium. Both release energy.", ["fusion", "fission"])
@@ -366,7 +366,7 @@ cols("S57-21", "P7.17", 1, "Name each nuclear process. Choose one answer in each
       ("A nucleus emits an alpha particle", [o("Radioactive decay", True), o("Fission", why="Fission splits a nucleus in two."), o("Fusion", why="Fusion joins nuclei.")])],
      "Fission splits, fusion joins, decay emits radiation. All three release energy from the nucleus.", ["fission", "fusion", "radioactive decay"])
 
-mcq("S57-22", "P7.17", 1, "Which of these does NOT release energy from the nucleus?",
+mcq("S57-22", "P7.17", 1, "Which of these does **not** release energy from the nucleus?",
     [o("Burning of coal", True), o("Fission of uranium", why="Fission releases energy from the nucleus."),
      o("Fusion of hydrogen", why="Fusion releases energy from the nucleus."), o("Alpha decay of radium", why="Radioactive decay releases energy from the nucleus.")],
     "Burning is a chemical reaction. Fission, fusion and radioactive decay are nuclear.", ["fission", "fusion", "radioactive decay"])
@@ -488,7 +488,7 @@ twotier("S58-22", "P7.20", 2, "In an uncontrolled chain reaction, the neutrons f
          o("Neutrons cancel each other out in pairs.", why="Neutrons don't cancel. They cause more fissions.", sup="It halves")],
         "If each fission causes two more, the number of fissions doubles each step: 1, 2, 4, 8, ...", ["chain reaction"])
 
-numeric("S58-23", "P7.20", 3, "A reactor runs at a steady rate with {n} fissions each second. Each fission releases {k} neutrons. Only one neutron from each fission goes on to cause another fission. How many neutrons each second do NOT cause a fission (they are absorbed by control rods or escape)?", "neutrons per second",
+numeric("S58-23", "P7.20", 3, "A reactor runs at a steady rate with {n} fissions each second. Each fission releases {k} neutrons. Only one neutron from each fission goes on to cause another fission. How many neutrons each second do **not** cause a fission (they are absorbed by control rods or escape)?", "neutrons per second",
         [{"n": n, "k": k, "answer": n * (k - 1)} for n, k in [(500, 3), (1200, 3), (4000, 3), (25000, 3), (800, 3)]],
         "Neutrons released = fissions × neutrons each. One per fission keeps the chain going; the rest are absorbed (control rods) or escape.", ["chain reaction", "control rods"],
         wrong_from=["n*k", "n", "n*k+n"])
@@ -783,7 +783,7 @@ twotier("S54-26", "P7.10", 2, "Two students measure background radiation, one in
         [o("Each area's rocks give off different radon.", True, sup="No"),
          o("London gets more cosmic rays than Scotland.", why="Cosmic rays are much the same in both. The difference is the rocks: Aberdeen is built on granite, which gives off radon.", sup="No"),
          o("Cosmic rays reach every place equally.", why="Cosmic rays are only part of it. Rocks (radon) vary a lot.", sup="Yes"),
-         o("Background comes only from the Sun.", why="Most comes from rocks, radon, food and buildings.", sup="Yes")],
+         o("Background is spread evenly through the air everywhere.", why="Most comes from rocks, radon, food and buildings, and these differ from place to place.", sup="Yes")],
         "Background varies from place to place: it is higher where rocks such as granite (as in Aberdeen) give off radon, and higher up.", ["background radiation", "radon"])
 
 spot("S54-27", "P7.10", 1, "A student writes about background radiation.",
@@ -792,7 +792,7 @@ spot("S54-27", "P7.10", 1, "A student writes about background radiation.",
       o("The largest part comes from cosmic rays.", why="Cosmic rays are only part of it. The largest part is radon gas from rocks."), o("The largest part comes from weapons tests.", why="Fallout from old weapons tests adds only a tiny amount. The largest part is radon gas from rocks.")],
      "Most background radiation is natural, and the largest part is radon gas from rocks. Nuclear power adds very little.", ["background radiation"])
 
-typed("S54-28", "P7.10", 1, "Name ONE natural source of background radiation.", "One or two words",
+typed("S54-28", "P7.10", 1, "Name **one** natural source of background radiation.", "One or two words",
       ["radon", "radon gas", "cosmic rays", "cosmic radiation", "rocks", "rock", "soil", "food", "food and drink", "the ground", "granite", "building materials", "buildings",
        "our bodies", "rocks and soil", "drink", "water", "carbon 14", "potassium 40", "radioactive rocks", "radioactive rock", "granite rocks", "granite rock",
        "radon from rocks", "radon from the ground", "radon from soil", "radon gas from rocks", "radon gas from the ground", "radon gas from soil", "uranium", "uranium in rocks", "earth", "the earth", "space", "outer space", "sun", "the sun", "stars"],

@@ -731,7 +731,7 @@ spot("S31-10", "P4.4", 2, "An electric motor is supplied with 2.0 kJ of energy. 
 mcq("S31-11", "P4.5", 2,
     "An electric heater is supplied with 2000 J of energy. All of it is transferred to the thermal store of the room, which is what the heater is for. What is its efficiency?",
     [o("100%", True),
-     o("0%", why="Heating the room is the useful output here, so none of the energy is wasted."),
+     o("Less than 100%, because no device is 100% efficient", why="Heating the room is what a heater is for. If all 2000 J does that, none is wasted, so it is 100%."),
      o("50%", why="There is nothing to split in half: all 2000 J does the job the heater is for."),
      o("It can't be worked out from this", why="It can: useful energy 2000 J ÷ energy supplied 2000 J × 100% = 100%.")],
     "Whether energy is useful depends on what the device is for. For a heater, heating the room is the useful output, so if all the energy does that, the efficiency is 100%.",

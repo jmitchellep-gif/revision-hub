@@ -15047,7 +15047,7 @@
      {
       "t": "Its speed is constant, so the forces balance.",
       "ok": false,
-      "why": "Balanced forces mean no change in speed AND no change in direction. Here the direction changes.",
+      "why": "Balanced forces mean no change in speed and no change in direction. Here the direction changes.",
       "sup": "No"
      },
      {
@@ -31965,7 +31965,7 @@
    "spec": "P1.20",
    "type": "mcq",
    "level": 1,
-   "stem": "Which change increases a car's thinking distance but does NOT change its braking distance?",
+   "stem": "Which change increases a car's thinking distance but does **not** change its braking distance?",
    "options": [
     {
      "t": "The driver is distracted by her phone.",
@@ -37206,7 +37206,7 @@
      "answer": -2
     }
    ],
-   "feedback": "Momentum is a vector: a velocity to the left is negative. Total before = mA × uA − mB × uB. After: v = total ÷ (mA + mB). A negative answer means they move to the left.",
+   "feedback": "Momentum is a vector: a velocity to the left is negative. Total momentum before = (mass of A × velocity of A) − (mass of B × velocity of B). After: velocity = total momentum ÷ total mass. A negative answer means they move to the left.",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -37594,7 +37594,7 @@
      "answer": 6
     }
    ],
-   "feedback": "Momentum before = mA × uA. After, A still has some: momentum of B = mA × uA − mA × vA. Then velocity of B = its momentum ÷ its mass.",
+   "feedback": "Momentum before = mass of A × velocity of A. After, A still has some, so momentum of B = momentum before − momentum of A after. Then velocity of B = its momentum ÷ its mass.",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -37688,7 +37688,7 @@
      "answer": 1
     }
    ],
-   "feedback": "Momentum before = mA × uA. After, B has mB × vB, so A keeps mA × uA − mB × vB. Velocity of A = what it keeps ÷ its mass.",
+   "feedback": "Momentum before = mass of A × velocity of A. After, B has mass of B × velocity of B, so A keeps momentum before − momentum of B. Velocity of A = the momentum it keeps ÷ its mass.",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -37783,7 +37783,7 @@
      "answer": 1.9
     }
    ],
-   "feedback": "Right is positive, so A's velocity after is negative. Before: mA × uA. After: mA × (−vA) + mB × vB. So mB × vB = mA × uA + mA × vA: B gains more momentum than A had.",
+   "feedback": "Right is positive, so A's velocity after is negative. Momentum before = mass of A × velocity of A. After, the momentum of B minus the momentum of A must equal this, so B gains more momentum than A had.",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -38234,7 +38234,7 @@
      "answer": 0.75
     }
    ],
-   "feedback": "Momentum before = mA × uA. After, the total mass moves at v, so total mass = momentum before ÷ v. Then take away A's mass to find the other mass.",
+   "feedback": "Momentum before = mass × velocity of the moving object. After, both move together, so total mass = momentum before ÷ velocity after. Then take away the first object's mass to find the other mass.",
    "key_terms": [
     "conservation of momentum",
     "mass"
@@ -44750,7 +44750,7 @@
      "why": "That is distance ÷ force (0.80 ÷ 20). A moment is force × perpendicular distance, and the perpendicular distance is 0 m here, because the force points straight at the hinges."
     }
    ],
-   "feedback": "Moment = force × PERPENDICULAR distance from the pivot to the line of the force. A force pointing straight at the pivot has zero perpendicular distance, so no turning effect.",
+   "feedback": "Moment = force × perpendicular distance from the pivot to the line of the force. A force pointing straight at the pivot has zero perpendicular distance, so no turning effect.",
    "key_terms": [
     "moment",
     "perpendicular distance"

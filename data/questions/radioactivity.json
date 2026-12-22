@@ -3441,7 +3441,7 @@
      }
     ]
    },
-   "feedback": "Alpha particles are helium NUCLEI: no electrons. 'Helium atom' doesn't get the mark.",
+   "feedback": "Alpha particles are helium nuclei: no electrons. 'Helium atom' doesn't get the mark.",
    "key_terms": [
     "alpha particle",
     "helium nucleus"
@@ -5037,7 +5037,7 @@
       {
        "t": "Goes down by 1",
        "ok": false,
-       "why": "A neutron changes into a proton: one MORE proton."
+       "why": "A neutron changes into a proton: one more proton."
       }
      ]
     }
@@ -5745,6 +5745,9 @@
    "star": "S53",
    "spec": "P7.8",
    "type": "nuclide",
+   "errors": {
+    "swap": "The numbers are the wrong way round: the mass number goes on top and the atomic number below."
+   },
    "level": 1,
    "band": "alpha decay",
    "stem": "[[{A}|{Z}|{X}]] → ? + [[4|2|α]]. Complete the symbol for the new nucleus.",
@@ -5929,6 +5932,9 @@
    "star": "S53",
    "spec": "P7.8",
    "type": "nuclide",
+   "errors": {
+    "swap": "The numbers are the wrong way round: the mass number goes on top and the atomic number below."
+   },
    "level": 2,
    "band": "beta decay",
    "stem": "[[{A}|{Z}|{X}]] → ? + [[0|−1|β]]. Complete the symbol for the new nucleus.",
@@ -5947,7 +5953,7 @@
       {
        "A": 14,
        "Z": 5,
-       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
+       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 more. Beta raises the atomic number by 1."
       },
       {
        "A": 13,
@@ -5969,7 +5975,7 @@
       {
        "A": 90,
        "Z": 37,
-       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
+       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 more. Beta raises the atomic number by 1."
       },
       {
        "A": 89,
@@ -5991,7 +5997,7 @@
       {
        "A": 131,
        "Z": 52,
-       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
+       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 more. Beta raises the atomic number by 1."
       },
       {
        "A": 130,
@@ -6013,7 +6019,7 @@
       {
        "A": 137,
        "Z": 54,
-       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
+       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 more. Beta raises the atomic number by 1."
       },
       {
        "A": 136,
@@ -6035,7 +6041,7 @@
       {
        "A": 60,
        "Z": 26,
-       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
+       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 more. Beta raises the atomic number by 1."
       },
       {
        "A": 59,
@@ -6057,7 +6063,7 @@
       {
        "A": 40,
        "Z": 18,
-       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 MORE. Beta raises the atomic number by 1."
+       "why": "The atomic numbers must balance: old atomic number = new atomic number + (−1), so the new one is 1 more. Beta raises the atomic number by 1."
       },
       {
        "A": 39,
@@ -6083,6 +6089,9 @@
    "star": "S53",
    "spec": "P7.8",
    "type": "nuclide",
+   "errors": {
+    "swap": "The numbers are the wrong way round: the mass number goes on top and the atomic number below."
+   },
    "level": 3,
    "band": "alpha then beta",
    "stem": "[[{A}|{Z}|{X}]] emits an alpha particle, then the new nucleus emits a beta particle. Complete the symbol for the final nucleus.",
@@ -6818,6 +6827,9 @@
    "star": "S53",
    "spec": "P7.8",
    "type": "nuclide",
+   "errors": {
+    "swap": "The numbers are the wrong way round: the mass number goes on top and the atomic number below."
+   },
    "level": 2,
    "stem": "A nucleus decays by {how} emission. The new nucleus is [[{B}|{W}|{Y}]]. Complete the symbol for the nucleus that decayed.",
    "symbol": "{X}",
@@ -6836,7 +6848,7 @@
       {
        "A": 214,
        "Z": 82,
-       "why": "That works forwards from the new nucleus. The nucleus that decayed had MORE: the alpha's 4 and 2 must be added back."
+       "why": "That works forwards from the new nucleus. The nucleus that decayed had more: the alpha's 4 and 2 must be added back."
       },
       {
        "A": 222,
@@ -6864,7 +6876,7 @@
       {
        "A": 220,
        "Z": 86,
-       "why": "That works forwards from the new nucleus. The nucleus that decayed had MORE: the alpha's 4 and 2 must be added back."
+       "why": "That works forwards from the new nucleus. The nucleus that decayed had more: the alpha's 4 and 2 must be added back."
       },
       {
        "A": 228,
@@ -6892,7 +6904,7 @@
       {
        "A": 204,
        "Z": 79,
-       "why": "That works forwards from the new nucleus. The nucleus that decayed had MORE: the alpha's 4 and 2 must be added back."
+       "why": "That works forwards from the new nucleus. The nucleus that decayed had more: the alpha's 4 and 2 must be added back."
       },
       {
        "A": 212,
@@ -6920,7 +6932,7 @@
       {
        "A": 24,
        "Z": 13,
-       "why": "Beta decay raised the atomic number by 1, so the nucleus that decayed had 1 FEWER: subtract 1."
+       "why": "Beta decay raised the atomic number by 1, so the nucleus that decayed had 1 fewer: subtract 1."
       },
       {
        "A": 25,
@@ -6943,7 +6955,7 @@
       {
        "A": 214,
        "Z": 84,
-       "why": "Beta decay raised the atomic number by 1, so the nucleus that decayed had 1 FEWER: subtract 1."
+       "why": "Beta decay raised the atomic number by 1, so the nucleus that decayed had 1 fewer: subtract 1."
       },
       {
        "A": 215,
@@ -6966,7 +6978,7 @@
       {
        "A": 32,
        "Z": 17,
-       "why": "Beta decay raised the atomic number by 1, so the nucleus that decayed had 1 FEWER: subtract 1."
+       "why": "Beta decay raised the atomic number by 1, so the nucleus that decayed had 1 fewer: subtract 1."
       },
       {
        "A": 33,
@@ -8209,7 +8221,7 @@
     {
      "t": "The cosmic microwave background",
      "ok": false,
-     "why": "Microwaves aren't ionising. Cosmic RAYS are the space source."
+     "why": "Microwaves aren't ionising. Cosmic rays are the space source."
     },
     {
      "t": "Visible light from the Sun",
@@ -9047,9 +9059,9 @@
       "sup": "Yes"
      },
      {
-      "t": "Background comes only from the Sun.",
+      "t": "Background is spread evenly through the air everywhere.",
       "ok": false,
-      "why": "Most comes from rocks, radon, food and buildings.",
+      "why": "Most comes from rocks, radon, food and buildings, and these differ from place to place.",
       "sup": "Yes"
      }
     ]
@@ -9119,7 +9131,7 @@
    "spec": "P7.10",
    "type": "typed",
    "level": 1,
-   "stem": "Name ONE natural source of background radiation.",
+   "stem": "Name **one** natural source of background radiation.",
    "answer_hint": "One or two words",
    "accept": [
     "radon",
@@ -11147,8 +11159,8 @@
     "A0": "{A0}",
     "T": "{T}",
     "tmax": "{tmax}",
-    "xlabel": "Time / {u}",
-    "ylabel": "Activity / Bq"
+    "xlabel": "Time ({u})",
+    "ylabel": "Activity (Bq)"
    },
    "unit": {
     "show": "{u}"
@@ -11238,7 +11250,7 @@
      {
       "t": "Activity = 2400 ÷ 8",
       "ok": false,
-      "why": "4 half-lives means halving 4 times: ÷ 2 ÷ 2 ÷ 2 ÷ 2 = ÷ 16. 2 × 4 = 8 is not the same."
+      "why": "4 half-lives means halving 4 times, so 2400 ÷ 2⁴ = 2400 ÷ 16 = 150 Bq. Dividing by 2 × 4 = 8 is not the same."
      },
      {
       "t": "Activity = 2400 ÷ 20",
@@ -11252,7 +11264,7 @@
      }
     ]
    },
-   "feedback": "Halve once for each half-life. 4 half-lives = ÷ 2⁴ = ÷ 16.",
+   "feedback": "Halve once for each half-life. After 4 half-lives the activity is 2400 ÷ 2⁴ = 2400 ÷ 16 = 150 Bq.",
    "key_terms": [
     "half-life"
    ],
@@ -13573,24 +13585,24 @@
    "stem": "A hospital worker uses a gamma source every day. What reduces their dose the most?",
    "options": [
     {
-     "t": "Standing further away and spending less time near it",
+     "t": "Handling it with long tongs and spending less time near it",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Standing further away but spending more time near it",
+     "t": "Wearing a film badge every time they handle it",
      "ok": false,
-     "why": "More time means more dose."
+     "why": "A film badge measures the dose received. It doesn't reduce it."
     },
     {
-     "t": "Standing closer but spending less time near it",
+     "t": "Wearing rubber gloves and a plastic apron while handling it",
      "ok": false,
-     "why": "Closer means a higher dose rate."
+     "why": "These stop the source getting onto skin or clothes, but gamma passes straight through them."
     },
     {
-     "t": "Standing closer and spending more time near it",
+     "t": "Keeping the source wrapped in paper while it is used",
      "ok": false,
-     "why": "Both increase the dose."
+     "why": "Paper stops alpha only. Gamma passes straight through it."
     }
    ],
    "feedback": "Less time, more distance (and shielding) all reduce the dose.",
@@ -14519,7 +14531,7 @@
    "spec": "P7.17",
    "type": "mcq",
    "level": 1,
-   "stem": "Which of these does NOT release energy from the nucleus?",
+   "stem": "Which of these does **not** release energy from the nucleus?",
    "options": [
     {
      "t": "Burning of coal",
@@ -14822,7 +14834,7 @@
     {
      "t": "As nuclear energy of the fission products",
      "ok": false,
-     "why": "It's released FROM the nuclear store as kinetic energy of the products."
+     "why": "It's released from the nuclear store as kinetic energy of the products."
     }
    ],
    "feedback": "The fission products fly apart fast: kinetic energy, which then heats the reactor.",
@@ -15675,7 +15687,7 @@
     "daughter nuclei"
    ],
    "reject_why": {
-    "daughter cells": "Cells are biology! They are daughter NUCLEI.",
+    "daughter cells": "Cells are biology! They are daughter nuclei.",
     "uranium": "Uranium is the fuel that splits, not a product."
    },
    "use": [
@@ -16799,7 +16811,7 @@
    "spec": "P7.20",
    "type": "numeric",
    "level": 3,
-   "stem": "A reactor runs at a steady rate with {n} fissions each second. Each fission releases {k} neutrons. Only one neutron from each fission goes on to cause another fission. How many neutrons each second do NOT cause a fission (they are absorbed by control rods or escape)?",
+   "stem": "A reactor runs at a steady rate with {n} fissions each second. Each fission releases {k} neutrons. Only one neutron from each fission goes on to cause another fission. How many neutrons each second do **not** cause a fission (they are absorbed by control rods or escape)?",
    "unit": {
     "show": "neutrons per second"
    },
@@ -19266,7 +19278,7 @@
    "type": "multi",
    "pick": "all",
    "level": 2,
-   "stem": "Which statements are true for BOTH fission and fusion? Choose all that apply.",
+   "stem": "Which statements are true for **both** fission and fusion? Choose all that apply.",
    "options": [
     {
      "t": "Energy is released",
@@ -19311,7 +19323,7 @@
    "spec": "P7.23",
    "type": "mcq",
    "level": 2,
-   "stem": "Which of these is made by fission, but NOT by the fusion of hydrogen?",
+   "stem": "Which of these is made by fission, but **not** by the fusion of hydrogen?",
    "options": [
     {
      "t": "Radioactive daughter nuclei",

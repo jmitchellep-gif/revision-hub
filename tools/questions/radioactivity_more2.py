@@ -20,12 +20,12 @@ PARENT = [("alpha", 222, 86, "Rn", 218, 84, "Po"), ("alpha", 228, 90, "Th", 224,
           ("beta", 24, 11, "Na", 24, 12, "Mg"), ("beta", 214, 82, "Pb", 214, 83, "Bi"), ("beta", 32, 15, "P", 32, 16, "S")]
 def _pcommon(how, a, z):
     if how == "alpha":
-        return [{"A": a - 8, "Z": z - 4, "why": "That works forwards from the new nucleus. The nucleus that decayed had MORE: the alpha's 4 and 2 must be added back."},
+        return [{"A": a - 8, "Z": z - 4, "why": "That works forwards from the new nucleus. The nucleus that decayed had more: the alpha's 4 and 2 must be added back."},
                 {"A": a, "Z": z - 2, "why": "The alpha particle also carried away 2 protons, so the atomic number was 2 more as well."},
                 {"A": a - 2, "Z": z + 2, "why": "The alpha particle's mass number is 4 and its atomic number is 2: add 4 to the mass number and 2 to the atomic number."}]
-    return [{"A": a, "Z": z + 2, "why": "Beta decay raised the atomic number by 1, so the nucleus that decayed had 1 FEWER: subtract 1."},
+    return [{"A": a, "Z": z + 2, "why": "Beta decay raised the atomic number by 1, so the nucleus that decayed had 1 fewer: subtract 1."},
             {"A": a + 1, "Z": z, "why": "A beta particle has mass number 0, so the mass number didn't change."}]
-add(id="S53-22", star="S53", spec="P7.8", type="nuclide", level=2,
+add(id="S53-22", star="S53", spec="P7.8", type="nuclide", errors={"swap": "The numbers are the wrong way round: the mass number goes on top and the atomic number below."}, level=2,
     stem="A nucleus decays by {how} emission. The new nucleus is [[{B}|{W}|{Y}]]. Complete the symbol for the nucleus that decayed.", symbol="{X}",
     variants=[{"how": how, "B": b, "W": w, "Y": y, "X": x, "answer": {"A": a, "Z": z}, "common": _pcommon(how, a, z)}
               for how, a, z, x, b, w, y in PARENT],

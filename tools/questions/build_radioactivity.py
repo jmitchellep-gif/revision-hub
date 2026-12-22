@@ -533,7 +533,7 @@ for A0, T, u, tmax in [(800, 20, "min", 100), (1200, 6, "h", 30), (600, 15, "s",
     v.append({"A0": A0, "T": T, "u": UNITS[u], "tmax": tmax, "answer": T})
 add(id="S55-19", star=S, spec="P7.13", type="numeric", level=2,
     stem="The graph shows how the activity of a sample changes with time. Use the graph to find the half-life.",
-    graph={"kind": "decay", "A0": "{A0}", "T": "{T}", "tmax": "{tmax}", "xlabel": "Time / {u}", "ylabel": "Activity / Bq"},
+    graph={"kind": "decay", "A0": "{A0}", "T": "{T}", "tmax": "{tmax}", "xlabel": "Time ({u})", "ylabel": "Activity (Bq)"},
     unit={"show": "{u}"}, variants=v,
     tol={"abs_from_tmax": 50},
     feedback="Read the starting activity, halve it, read across to the curve and down to the time axis. Draw your lines on the graph.",
@@ -548,10 +548,10 @@ add(id="S55-20", star=S, spec="P7.13", type="spot", level=2,
     carried=[3],  # later lines that are wrong only because of the first mistake
     fix={"q": "What should that line say?",
          "options": [o("Activity = 2400 ÷ 16 = 150 Bq", True),
-                     o("Activity = 2400 ÷ 8 = 300 Bq", why="4 half-lives means halving 4 times: ÷ 2 ÷ 2 ÷ 2 ÷ 2 = ÷ 16. 2 × 4 = 8 is not the same."),
+                     o("Activity = 2400 ÷ 8 = 300 Bq", why="4 half-lives means halving 4 times, so 2400 ÷ 2⁴ = 2400 ÷ 16 = 150 Bq. Dividing by 2 × 4 = 8 is not the same."),
                      o("Activity = 2400 ÷ 20 = 120 Bq", why="Divide by 2 for each half-life, not by the time."),
                      o("Activity = 2400 ÷ 5 = 480 Bq", why="Divide by 2 for each half-life, not by the half-life itself.")]},
-    feedback="Halve once for each half-life. 4 half-lives = ÷ 2⁴ = ÷ 16.",
+    feedback="Halve once for each half-life. After 4 half-lives the activity is 2400 ÷ 2⁴ = 2400 ÷ 16 = 150 Bq.",
     key_terms=["half-life"])
 
 add(id="S55-21", star=S, spec="P7.13", type="spot", level=2,

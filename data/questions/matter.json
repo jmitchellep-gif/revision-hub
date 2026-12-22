@@ -19299,9 +19299,9 @@
       "sup": "Higher inside"
      },
      {
-      "t": "The lid stops any air getting in or out, so nothing can change.",
+      "t": "The same amount of air is sealed inside, so its pressure stays the same.",
       "ok": false,
-      "why": "No air escapes, but the air inside cools. Its slower molecules hit the walls less often and less hard.",
+      "why": "The amount of air stays the same, but it cools. Its slower molecules hit the walls less often and less hard, so the pressure falls.",
       "sup": "The same inside and outside"
      }
     ]

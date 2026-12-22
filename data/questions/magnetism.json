@@ -503,7 +503,7 @@
     {
      "t": "An iron rod",
      "ok": false,
-     "why": "Iron is attracted to a magnet, so it agrees with the student. To show the claim is wrong you need a metal that is NOT attracted."
+     "why": "Iron is attracted to a magnet, so it agrees with the student. To show the claim is wrong you need a metal that is not attracted."
     },
     {
      "t": "A nickel rod",
@@ -3771,7 +3771,7 @@
    "spec": "P6.6",
    "type": "mcq",
    "level": 1,
-   "stem": "A student sprinkles iron filings on a sheet of {sh} over a bar magnet and taps the {sh}. What can the iron filings NOT show?",
+   "stem": "A student sprinkles iron filings on a sheet of {sh} over a bar magnet and taps the {sh}. What can the iron filings **not** show?",
    "options": [
     {
      "t": "The direction of the field lines",
@@ -5195,7 +5195,7 @@
    "spec": "P6.7",
    "type": "mcq",
    "level": 2,
-   "stem": "A student draws the field between a north pole and a south pole placed close together. Which feature of the drawing shows that the field is NOT uniform?",
+   "stem": "A student draws the field between a north pole and a south pole placed close together. Which feature of the drawing shows that the field is **not** uniform?",
    "options": [
     {
      "t": "The lines are closer together near one pole.",
@@ -8919,7 +8919,7 @@
    "spec": "P6.13",
    "type": "mcq",
    "level": 1,
-   "stem": "{txt} Use Fleming's left-hand rule. Which way is the force on the wire?",
+   "stem": "{txt} Which way is the force on the wire?",
    "options": [
     {
      "t": "{o0}",
@@ -9047,7 +9047,7 @@
    "spec": "P6.13",
    "type": "mcq",
    "level": 2,
-   "stem": "{txt} Use Fleming's left-hand rule. Which way is the force on the wire?",
+   "stem": "{txt} Which way is the force on the wire?",
    "options": [
     {
      "t": "{o0}",
@@ -9175,7 +9175,7 @@
    "spec": "P6.13",
    "type": "mcq",
    "level": 3,
-   "stem": "{txt} Use Fleming's left-hand rule. Which way is the force on the wire?",
+   "stem": "{txt} Which way is the force on the wire?",
    "options": [
     {
      "t": "{o0}",
@@ -15117,7 +15117,7 @@
    "spec": "P6.16",
    "type": "mcq",
    "level": 2,
-   "stem": "Which change would NOT change the peak voltage of a simple generator?",
+   "stem": "Which change would **not** change the peak voltage of a simple generator?",
    "options": [
     {
      "t": "Turning the coil the other way, at the same speed",
