@@ -152,9 +152,17 @@ svg.gr text{fill:var(--mut);font:600 16px var(--font-body)}
 .back{color:var(--info);font-size:var(--fs-small);display:inline-block;padding:13px 0}
 /* student view (from a topic page): one star, no builder tools */
 body.stu .top,body.stu nav:not(.toolrail){display:none}
-body.stu .wrap{grid-template-columns:minmax(0,1fr);max-width:860px}
-body.stu .head{display:block;margin-bottom:22px}
-body.stu .head .kick{color:var(--mut);font-size:var(--fs-small);font-weight:700;margin:14px 0 4px}
+body.stu .wrap{grid-template-columns:minmax(0,1fr);max-width:1000px;padding-top:12px}
+/* laptops: a picture sits beside the answers, so the question, picture, answers and button fit in one screen */
+@media (min-width:1100px){
+body.stu .wrap{max-width:1120px}
+body.stu .card.has-fig{display:grid;grid-template-columns:max-content minmax(300px,1fr);column-gap:24px;align-items:start}
+body.stu .card.has-fig > .stem{grid-column:1/-1}
+body.stu .card.has-fig .anscol .cols{grid-template-columns:minmax(0,1fr)}
+body.stu .card.has-fig .anscol .cols.n4 > div:nth-child(n+3){margin-top:0}
+}
+body.stu .head{display:block;margin-bottom:12px}body.stu .head h2{margin:0}body.stu .back{padding:6px 0}
+body.stu .head .kick{color:var(--mut);font-size:var(--fs-small);font-weight:700;margin:4px 0 2px}
 body.stu .lead{color:var(--mut);margin:0 0 16px}
 body.stu .empty{padding:16px 0}
 .top a.back{color:var(--info)}
@@ -438,11 +446,11 @@ function shuffled(key, n){ if (!order[key]) order[key] = M.shuffle(Array.from({l
 function tryCard(it, key, opts){
   opts = opts || {};
   var vi = state.vi[key] || 0, v = M.variantOf(it, vi), r = state.resp[key], res = state.done[key];
-  var h = '<div class="card" data-key="' + key + '" data-id="' + it.id + '">';
+  var h = '<div class="card' + (it.graph ? ' has-fig' : '') + '" data-key="' + key + '" data-id="' + it.id + '">';
   if (!opts.bare && !STUDENT) h += '<div class="meta"><b>' + it.id + '</b><span class="kind">' + KIND[it.type] + '</span>' + lvl(it.level) + (it.band ? '<span>' + esc(it.band) + '</span>' : '') + '<span>' + it.spec + '</span></div>';
   var stem = state.mode === "spot" ? String(it.stem).replace(/^Spot the error\.\s*/, '') : it.stem;   // the page heading already says it
   h += '<p class="stem" data-check="question">' + rich(stem, v) + '</p>';
-  if (it.graph) h += graph(it, v);
+  if (it.graph) h += '<div class="figcol">' + graph(it, v) + '</div><div class="anscol">';
   function pickOf(field, ck){ return r == null ? null : field === "multi" ? null : ck >= 0 ? r[ck] : field === "t1" ? r[0] : field === "t2" ? r[1] : field === "fix" ? r.fix : r; }
   function choices(list, k, multi, field){
     var ord = shuffled(key + field, list.length), ck = /^c\d$/.test(field) ? +field[1] : -1, pick = pickOf(field, ck);
@@ -513,7 +521,7 @@ function tryCard(it, key, opts){
     if (!opts.bare) h += '<div class="acts">' + (res.ok ? '<button class="btn main" data-act="nextcard">Next question</button>' : '') + (res.ok && !(it.type === "numeric" && it.variants) ? '' : '<button class="btn" data-act="again">' + (it.type === "numeric" && it.variants ? 'Try new numbers' : 'Try again') + '</button>') + '</div>';
     else h += '<div class="acts"><button class="btn main" data-act="next">' + (opts.last ? 'See result' : 'Next') + '</button></div>';
   }
-  return h + '</div>';
+  return h + (it.graph ? '</div>' : '') + '</div>';
 }
 
 function itemOf(card){ return ITEMS.find(function(i){ return i.id === card.dataset.id; }); }
