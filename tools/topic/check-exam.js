@@ -51,7 +51,7 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
     await page.fill("[data-ans]", "A made-up answer about the " + (written.ms[0] || "").split(" ").slice(0, 4).join(" "));
     await page.click("[data-commit]"); await page.waitForTimeout(300); if (!(await page.$("ol.ms"))) { await shot("x-debug"); console.log(await page.evaluate(() => location.hash + " " + document.querySelector("#main").innerText.slice(0, 400))); }
     // Guided on
-    await page.click("[data-tick='0']"); await over("marking, Guided on"); await shot("2-marking-guided");
+    await page.click("[data-tick='" + Math.max(0, written.ms.findIndex(m => /\(\d\)\s*$/.test(m))) + "']"); await over("marking, Guided on"); await shot("2-marking-guided");
     // Guided off: only ticks and Done
     if (await page.$(".tog.on")) await page.click("[data-guided]");
     const off = await page.evaluate(() => ({ kw: document.querySelectorAll(".kw").length, acc: !!document.querySelector(".acc"), did: !!document.querySelector(".didyou"), hint: !!document.querySelector(".hint"), done: !!document.querySelector("[data-done]") }));
