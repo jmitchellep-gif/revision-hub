@@ -83,6 +83,6 @@ The set colour is applied in code (hue shift) so one pack image serves every set
 
 ## Sizes and files
 
-- Check the real size of every image; ChatGPT doesn't always give the size you asked for. The first two came out at about 1182 × 1331 px.
+- Check the real size of every image. The first two came out at about 1182 × 1331 px.
 - Keep the largest original in the project files, and judge it at its largest size on the page. Don't enlarge an image just to reach a set number of pixels.
 - Put a compressed web copy in the repo (JPEG quality about 82, 600 KB at most for a full-screen image).
