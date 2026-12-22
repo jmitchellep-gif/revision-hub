@@ -30,7 +30,8 @@
   "ex": {
    "q": "A camera flash lets 0.030 C of charge flow in 2.0 ms. What is the current?",
    "steps": [
-    "t = 2.0 ms = 0.0020 s",
+    "t = 2.0 ms",
+    " = 0.0020 s",
     "I = Q ÷ t",
     " = 0.030 ÷ 0.0020",
     " = 15 A"
@@ -98,7 +99,8 @@
   "ex": {
    "q": "Each pulse from an electric fence transfers 4.0 J of energy at 8.0 kV. How much charge flows in each pulse?",
    "steps": [
-    "V = 8.0 kV = 8000 V",
+    "V = 8.0 kV",
+    " = 8000 V",
     "Q = E ÷ V",
     " = 4.0 ÷ 8000",
     " = 0.00050 C"
@@ -134,7 +136,8 @@
   "ex": {
    "q": "The current through a resistor is 40 mA when the voltage across it is 6.0 V. What is its resistance?",
    "steps": [
-    "I = 40 mA = 0.040 A",
+    "I = 40 mA",
+    " = 0.040 A",
     "R = V ÷ I",
     " = 6.0 ÷ 0.040",
     " = 150 Ω"

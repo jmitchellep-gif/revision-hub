@@ -12,6 +12,7 @@ function check(file, cards) {
     if (!/^P\d+\.\d+$/.test(p)) bad(file + " " + p + ": id is not a spec point");
     if (!Array.isArray(c.key) || c.key.length < 1 || c.key.length > 5) bad(file + " " + p + ": key needs 1-5 points");
     if (!c.ex || !c.ex.q || !Array.isArray(c.ex.steps) || !c.ex.steps.length) bad(file + " " + p + ": worked example missing");
+    if (c.ex && Array.isArray(c.ex.steps)) for (const s of c.ex.steps) if ((s.match(/=/g) || []).length > 1) bad(file + " " + p + ": two = signs on one line (put the next step on a new line starting \" = \"): " + s);
     if (!c.wrong || !c.right) bad(file + " " + p + ": wrong/right missing");
     const text = JSON.stringify(c);
     for (const r of BANNED) if (r.test(text)) bad(file + " " + p + ": asks students to recall an equation (" + r + ")");

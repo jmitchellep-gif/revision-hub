@@ -81,7 +81,8 @@
   "ex": {
    "q": "A 2.8 kW kettle works on the 230 V mains. Fuses of 3 A, 5 A and 13 A are available. Which fuse should be fitted?",
    "steps": [
-    "P = 2.8 kW = 2800 W",
+    "P = 2.8 kW",
+    " = 2800 W",
     "I = P ÷ V",
     " = 2800 ÷ 230",
     " = 12.2 A",
@@ -101,7 +102,8 @@
   "ex": {
    "q": "A kettle takes 10 A from the 230 V mains for 3 minutes. How much energy does it transfer?",
    "steps": [
-    "t = 3 × 60 = 180 s",
+    "t = 3 × 60",
+    " = 180 s",
     "E = I × V × t",
     " = 10 × 230 × 180",
     " = 414 000 J"
