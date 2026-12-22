@@ -67,6 +67,15 @@ test('saving: nonsense is refused and never reaches the Sheet', () => {
   assert.equal(g.api_save(bad, null).saved.length, 0); assert.equal(F.sheet('CosmosLog').rows.length, before);
   assert.throws(() => g.api_save(Array(101).fill({}), null));
 });
+test('core skills: saved and given back on their own, and never touch a star', () => {
+  F.as(B); const t = Date.now(), sk = { t, type: 'result', kind: 'Skill test', star: 'S2.6', part: '8.3', got: 8, of: 8, auto: true }, x = id();
+  const lit = () => J(g.api_class.call(null, '')).students.find(s => s.email === B).lit;
+  F.as('teacher@example.test'); const before = lit(); F.as(B); const res = J(g.api_start(null)).results.length;
+  assert.equal(g.api_save([{ ...sk, id: x, pass: true }, { ...sk, id: id(), kind: 'Skill learn', part: '8.10' }], null).saved.length, 2);
+  assert.equal(g.api_save([{ ...sk, id: id(), star: 'S26' }, { ...sk, id: id(), star: 'S5.1' }, { ...sk, id: id(), part: 'S26' }, { ...sk, id: id(), got: 9 }, { ...sk, id: id(), kind: 'Star check' }], null).saved.length, 0);
+  const d = J(g.api_start(null)); assert.equal(d.results.length, res); assert.deepEqual(d.skills.map(s => [s.star, s.part, s.pass]), [['S2.6', '8.3', true], ['S2.6', '8.10', undefined]].map(a => J(a.map(v => v === undefined ? null : v)).map(v => v === null ? undefined : v)));
+  assert.equal(F.sheet('CosmosLog').rows.find(r => r[1] === x)[5], ''); F.as('teacher@example.test'); assert.equal(lit(), before);
+});
 test('a teacher can try out made-up students but never saves as a real one', () => {
   F.sheet('Students').rows.push(['real@school.test', 'Real Person', '11A', 'Separate science', 'Y']); F.as('teacher@example.test');
   assert.equal(g.api_start('real@school.test').student.readOnly, true);

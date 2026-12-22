@@ -26,7 +26,9 @@ The December test build's code is in the Git history (`hub/script/`, first commi
 
 One row per event in `CosmosLog`, never changed or deleted: confidence ratings (per spec point), Star checks, exam questions (mark and who marked it), topic reviews, target grade, extra time and Story mode. Written answers are not saved. Teacher-marked exams are read from the `Exams`, `ExamQuestions` and `ExamMarks` tabs.
 
-To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to its topic's results list in localStorage, as the Star check page does. `kind` must be in `KINDS` in `Code.js`; `Lab check` is there ready for the labs.
+To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to its topic's results list in localStorage, as the Star check page does. `kind` must be in `KINDS` in `Code.js`; the labs use `Lab check`, through `sims/lab-results.js`.
+
+**Core skills are kept apart from the stars.** `skills/skills.js` saves `Skill learn` and `Skill test` rows for skill points (S2.6 is a skill point, S26 is a star). In CosmosLog the Star column stays empty and the skill point goes under Spec points. They come back as a separate list, `skills`, so they never count towards a star. The teacher view doesn't show them yet.
 
 ## Star rules used
 
@@ -48,6 +50,5 @@ It no longer asks for Drive access, because the labs now come from the website.
 ## Not done yet
 
 - Not yet run on Google: real sign-in, 30 students saving at once and loading times can only be measured there.
-- Star checks save once `questions/index.html` loads `live.js`, and lab results once each lab page does (asked for on 22 Dec).
 - The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the hub's Home.
 - Teachers can't yet read or change marks on students' written answers.

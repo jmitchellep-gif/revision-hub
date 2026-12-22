@@ -173,7 +173,9 @@ function renderStar(id){
   var xp = VIEWS.parts(id), xm = xp.reduce(function(a, p){ return a + p.marks; }, 0);
   var ex = xp.slice(0, 4).map(function(p){
     return '<li><a href="#' + id + '/exam/' + encodeURIComponent(p.id) + '"><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(p.cmd || p.type) + (p.opts.length ? ' · marked for you' : ' · you mark it with the scheme') + '</span><span class="txt">' + esc(p.text.split("\n")[0].replace(/\*\*/g, "")) + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span></a></li>'; }).join("");
-  var mine = (window.COSMOS_RESULTS ? window.COSMOS_RESULTS() : []).filter(function(r){ return r.star === id; }).map(function(r){ return [r.date, r.kind, r.got, r.of, r.got / r.of >= 0.7]; });
+  var target = 6; try { target = (JSON.parse(localStorage.getItem("lk-profile")) || {}).target || 6; } catch (e) {}
+  var LIGHT = CosmosStars.lightMark(target);   // the mark that lights a star, set in ../star-rules.js
+  var mine = (window.COSMOS_RESULTS ? window.COSMOS_RESULTS() : []).filter(function(r){ return r.star === id; }).map(function(r){ return [r.date, r.kind, r.got, r.of, 100 * r.got / r.of >= LIGHT]; });
   var hall = d.hist.concat(mine);
   var hist = hall.length ? hall.map(function(h){ return '<span class="h"><span class="' + (h[4] ? "ok" : "no") + '">' + ic(h[4] ? "tick" : "cross") + '</span>' + esc(h[0]) + ' · ' + esc(h[1]) + ' ' + h[2] + '/' + h[3] + '</span>'; }).join("") : '<p>Nothing yet.</p>';
   var types = s.check.types, tlist = [["mcq", "multiple choice"], ["columns", "columns"], ["typed", "typed"], ["numeric", "calculations"], ["twotier", "two-part"], ["spot", "Spot the error"], ["nuclide", "symbols"], ["multi", "choose several"]]
@@ -193,7 +195,7 @@ function renderStar(id){
         '<p>The lab\'s own Check questions count as evidence for this star.</p></section>') +
       '<section class="box"><h2>' + ic("check") + 'Star check</h2>' +
         '<div class="stats"><div class="stat"><b>' + s.check.questions + '</b><span>different questions</span></div><div class="stat"><b>' + s.check.versions + '</b><span>with number versions</span></div><div class="stat"><b>10</b><span>first time, 4 to 6 after</span></div></div>' +
-        '<p>' + esc(tlist) + '. Pass: 70% and every point right at least once.</p>' +
+        '<p>' + esc(tlist) + '. Lights at ' + LIGHT + '%.</p>' +
         '<div class="acts">' + (s.check.questions ? '<a class="btn" href="' + checkUrl(s.id, "check") + '">Start Star check</a>' : ucBtn("Start Star check", "Star check: " + s.name)) + '</div></section>' +
       '<section class="box wide"><h2>' + ic("spot") + 'Spot the error</h2><p>Find the line where a worked answer first goes wrong, then fix it. ' + s.practice + ' practice answers here, kept apart from the Star check.</p>' +
         '<div class="acts">' + (s.practice ? '<a class="btn" href="' + checkUrl(s.id, "spot") + '">Spot the error</a>' : ucBtn("Spot the error", "Spot the error: " + s.name)) + '</div></section>' +

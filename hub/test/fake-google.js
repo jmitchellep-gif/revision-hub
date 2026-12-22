@@ -9,13 +9,15 @@
       getValues: function () { var o = []; for (var i = 0; i < nr; i++) { var row = sh.rows[r - 1 + i] || [], x = []; for (var j = 0; j < nc; j++) x.push(row[c - 1 + j] === undefined ? '' : row[c - 1 + j]); o.push(x); } return o; },
       setValues: function (v) {
         if (v.length !== nr || v.some(function (x) { return x.length !== nc; })) throw new Error('The number of rows or columns in the data does not match the range.');
+        if (r - 1 + nr > (sh.max || 1000)) throw new Error('Those rows are outside the sheet.');
         v.forEach(function (x, i) { var row = sh.rows[r - 1 + i] = sh.rows[r - 1 + i] || []; x.forEach(function (y, j) { if (typeof y === 'string' && y[0] === '=') throw new Error('A formula was written from student data'); row[c - 1 + j] = y; }); });
         if (F.onWrite) F.onWrite();
-      }
+      },
+      setNumberFormat: function () {}
     };
   }
   function Sheet(s) {
-    return { getName: function () { return s.name; }, getLastRow: function () { return s.rows.length; }, setFrozenRows: function () {},
+    return { getName: function () { return s.name; }, getLastRow: function () { return s.rows.length; }, setFrozenRows: function () {}, getMaxRows: function () { return s.max || 1000; }, insertRowsAfter: function (at, n) { s.max = (s.max || 1000) + n; },
       getDataRange: function () { return Range(s, 1, 1, Math.max(1, s.rows.length), Math.max.apply(null, [1].concat(s.rows.map(function (r) { return r.length; })))); },
       getRange: function (r, c, nr, nc) { return Range(s, r, c, nr || 1, nc || 1); } };
   }

@@ -226,7 +226,7 @@ body.lt-open .toolrail button[aria-current]{background:var(--sel)}
 .lkp-warn{border:2px solid var(--main);background:rgba(245,179,1,.08)}.lkp-warn svg{color:var(--main);flex:none}
 .lkp-note{border:1px solid var(--edge2);background:rgba(255,255,255,.04)}.lkp-note svg{flex:none;color:var(--mut)}
 @media (max-height:700px){.lkp-lead{font-size:15px;margin:0 0 2px}.lkp-uses li,.lkp-never{font-size:14px;line-height:1.3}.lkp-q{margin-top:5px}.lkp-grades button{min-height:46px}.lkp-row{min-height:50px;padding:4px 0}.hkp.lkp .hkp-h{padding-top:12px}}
-.lkp-draft{margin:6px 0 0;font-style:italic}
+.lkp-marks{margin:6px 0 0}
 
 /* ---------- things you can edit (shared, John 17 Dec) ----------
    .ed     faint button look + hover highlight (for values shown as text: exam dates, target grade)

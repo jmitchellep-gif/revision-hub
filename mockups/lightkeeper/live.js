@@ -49,7 +49,7 @@
       list.forEach(function (r) {
         if (r.id) return;
         r.id = uid(); r.t = t;
-        ev.push({ id: r.id, t: t, type: 'result', star: r.star, kind: r.kind, part: r.part || '', got: r.got, of: r.of, auto: r.auto, miss: r.miss, stop: r.stop });
+        ev.push({ id: r.id, t: t, type: 'result', star: r.star, kind: r.kind, part: r.part || '', got: r.got, of: r.of, auto: r.auto, miss: r.miss, stop: r.stop, pass: r.pass });
       });
       v = JSON.stringify(list);
     } else if (k === 'lk-profile') {
@@ -122,11 +122,11 @@
     } else for (i = 0; i < LS.length; i++) if (/^hub:lk-.+-results$/.test(LS.key(i))) gone.push(LS.key(i));
     gone.forEach(raw.del);
     raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin }));
-    var rate = d.ratings, res = d.results.slice(), st = d.student, have = {};
-    res.forEach(function (r) { have[r.id] = 1; });
+    var rate = d.ratings, res = d.results.slice(), skills = (d.skills || []).slice(), st = d.student, have = {};
+    res.concat(skills).forEach(function (r) { have[r.id] = 1; });
     box().forEach(function (e) {           // work not yet in the Sheet still counts on this screen
       if (e.type === 'rating') e.pts.forEach(function (p) { if (e.level) rate[p] = e.level; else delete rate[p]; });
-      else if (e.type === 'result' && !have[e.id]) res.push(e);
+      else if (e.type === 'result' && !have[e.id]) (/^Skill /.test(e.kind) ? skills : res).push(e);
       else if (e.type === 'profile') ['target', 'extra', 'story'].forEach(function (k) { if (e[k] !== undefined) st[k] = e[k]; });
     });
     var by = {}, D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -136,6 +136,7 @@
       (by[k] = by[k] || []).push(r);
     });
     Object.keys(by).forEach(function (k) { raw.set('hub:lk-' + k + '-results', JSON.stringify(by[k])); });
+    putSkills(skills);
     raw.set('hub:lk-rate5', JSON.stringify(rate));
     raw.set('hub:lk-profile', JSON.stringify({ name: st.name, cls: st.cls, board: 'edexcel', target: st.target, extra: st.extra }));
     raw.set('hub:lk-route', st.route);
@@ -143,11 +144,28 @@
     raw.set('hub:lk-game', st.story ? 'on' : 'off');
   }
 
+  /** Core skills: the saved rows, and the passed rungs worked out from them (the shape skills/skills.js uses). */
+  function putSkills(rows) {
+    if (!rows.length) return;
+    var all = raw.json('hub:lk-skills', {});
+    rows.sort(function (a, b) { return a.t - b.t; }).forEach(function (r) {
+      var d = new Date(r.t); r.date = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      if (all[r.part]) all[r.part].tests = [];
+    });
+    rows.forEach(function (r) {
+      var p = all[r.part] = all[r.part] || {}, learn = r.kind === 'Skill learn';
+      if (!learn) (p.tests = p.tests || []).push({ d: r.date, got: r.got, of: r.of });
+      if (r.pass && !p.pass) { p.pass = r.date; p.via = learn ? 'learn' : 'test'; }
+    });
+    raw.set('hub:lk-skills-results', JSON.stringify(rows));
+    raw.set('hub:lk-skills', JSON.stringify(all));
+  }
+
   /* ---- every page: the signed-in student instead of the demo one ---- */
   function results() {
     var out = [];
     for (var i = 0; i < LS.length; i++) if (/^hub:lk-.+-results$/.test(LS.key(i))) out = out.concat(raw.json(LS.key(i), []));
-    return out.filter(function (r) { return r.id && r.star; });
+    return out.filter(function (r) { return r.id && r.star && !/^Skill /.test(r.kind); });    // skill points (S2.6) are not stars (S26)
   }
   function read() {
     var m = meta(), p = raw.json('hub:lk-profile', {}), R = raw.json('hub:lk-rate5', {}), res = results().concat(m.exams || []), now = Date.now();

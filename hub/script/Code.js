@@ -16,6 +16,8 @@
 var LOG = 'CosmosLog';
 var LOG_HEAD = ['Saved at', 'Event ID', 'Student email', 'Done at', 'What', 'Star', 'Spec points', 'Item', 'Score', 'Max', 'Marked by', 'Level', 'Details'];
 var KINDS = ['Star check', 'Exam question', 'Topic review', 'Lab check'];
+var SKILL_KINDS = ['Skill learn', 'Skill test'];   // core skills: kept apart from the stars, so they never light one
+var SKILL_ID = /^S[1-4]\.[1-9][0-9]?$/;            // S2.6 is a skill point; S26 is a star
 var MAX_EVENTS = 100;
 var TEST_DOMAIN = '@example.test';
 
@@ -92,7 +94,7 @@ function readLog_(only) {
     var email = low_(r[2]);
     if (!email || (only && email !== only) || seen[r[1]]) return;
     seen[r[1]] = 1;
-    var u = out[email] = out[email] || { ratings: {}, results: [], profile: {}, targets: [], last: 0 };
+    var u = out[email] = out[email] || { ratings: {}, results: [], skills: [], profile: {}, targets: [], last: 0 };
     var t = ms_(r[3]), what = String(r[4]), extra = {};
     if (r[12]) try { extra = JSON.parse(r[12]); } catch (e) { extra = {}; }
     if (t > u.last) u.last = t;
@@ -101,6 +103,10 @@ function readLog_(only) {
     } else if (what === 'Profile') {
       if (extra.target !== undefined && extra.target !== u.profile.target) u.targets.push({ t: t, from: u.profile.target || null, to: extra.target });
       Object.keys(extra).forEach(function (k) { u.profile[k] = extra[k]; });
+    } else if (SKILL_KINDS.indexOf(what) >= 0) {
+      var sk = { id: String(r[1]), t: t, star: String(r[6]), kind: what, part: String(r[7]), got: Number(r[8]), of: Number(r[9]), auto: true };
+      if (extra.pass !== undefined) sk.pass = extra.pass;
+      u.skills.push(sk);
     } else {
       var res = { id: String(r[1]), t: t, star: String(r[5]), kind: what, got: Number(r[8]), of: Number(r[9]), auto: r[10] === 'site' };
       if (r[7]) res.part = String(r[7]);
@@ -139,7 +145,7 @@ function cacheKey_(email) {
 function studentLog_(email) {
   var c = CacheService.getScriptCache(), key = cacheKey_(email), hit = c.get(key);
   if (hit) return JSON.parse(hit);
-  var u = readLog_(email)[email] || { ratings: {}, results: [], profile: {}, targets: [], last: 0 };
+  var u = readLog_(email)[email] || { ratings: {}, results: [], skills: [], profile: {}, targets: [], last: 0 };
   var s = JSON.stringify(u);
   if (s.length < 90000) c.put(key, s, 21600);
   return u;
@@ -160,6 +166,7 @@ function api_start(viewAs) {
   };
   out.ratings = u.ratings;
   out.results = u.results;
+  out.skills = u.skills || [];
   out.exams = examResults_()[w.student.email] || [];
   return out;
 }
@@ -186,6 +193,7 @@ function api_save(events, viewAs) {
       if (last > 1) sh.getRange(2, 2, last - 1, 1).getValues().forEach(function (r) { have[r[0]] = 1; });
       var add = rows.filter(function (r) { if (have[r[1]]) return false; have[r[1]] = 1; return true; });
       if (add.length) {
+        room_(sh, last + add.length);
         sh.getRange(last + 1, 1, add.length, LOG_HEAD.length).setValues(add);
         SpreadsheetApp.flush();
         CacheService.getScriptCache().put('ver:' + w.student.email, Utilities.getUuid(), 21600);
@@ -195,6 +203,12 @@ function api_save(events, viewAs) {
     }
   }
   return { saved: rows.map(function (r) { return r[1]; }), refused: refused };
+}
+
+/** A new tab has 1,000 rows: add more before they run out. */
+function room_(sh, need) {
+  var have = sh.getMaxRows();
+  if (need > have) sh.insertRowsAfter(have, need - have + 1000);
 }
 
 /** Check one event and turn it into a log row, or null if it isn't something the website could have sent. */
@@ -219,6 +233,14 @@ function row_(e, student, now) {
     if (typeof e.story === 'boolean') p.story = e.story;
     if (!Object.keys(p).length) return null;
     row[4] = 'Profile'; row[12] = JSON.stringify(p);
+    return row;
+  }
+  if (e.type === 'result' && SKILL_KINDS.indexOf(e.kind) >= 0) {
+    var sg = Number(e.got), so = Number(e.of), rung = String(e.part || '');
+    if (!SKILL_ID.test(String(e.star)) || !/^[0-9]{1,2}\.[0-9]{1,2}$/.test(rung) || !(so > 0 && so <= 200) || !(sg >= 0 && sg <= so)) return null;
+    // the Star column stays empty; the skill point goes under Spec points
+    row[4] = e.kind; row[6] = String(e.star); row[7] = rung; row[8] = sg; row[9] = so; row[10] = 'site';
+    if (typeof e.pass === 'boolean') row[12] = JSON.stringify({ pass: e.pass });
     return row;
   }
   if (e.type === 'result') {
@@ -249,7 +271,7 @@ function api_class(cls) {
   var perStar = {};
   COSMOS_STARS.forEach(function (s) { perStar[s.id] = { id: s.id, stages: [0, 0, 0, 0], fading: 0, over: 0, rated: 0, levels: 0, students: 0, pct: [], names: {} }; });
   var rows = studs.map(function (s) {
-    var u = log[s.email] || { ratings: {}, results: [], profile: {}, targets: [], last: 0 };
+    var u = log[s.email] || { ratings: {}, results: [], skills: [], profile: {}, targets: [], last: 0 };
     var target = u.profile.target || null;
     var stars = COSMOS_STARS.filter(function (x) { return !x.route || x.route === s.route; });
     var res = u.results.concat(exams[s.email] || []);
@@ -301,7 +323,7 @@ function selfMark_(results) {
 function api_student(email) {
   var w = who_(email);
   if (!w.teacher || !w.student) throw new Error('This page is for teachers.');
-  var s = w.student, u = readLog_(s.email)[s.email] || { ratings: {}, results: [], profile: {}, targets: [], last: 0 };
+  var s = w.student, u = readLog_(s.email)[s.email] || { ratings: {}, results: [], skills: [], profile: {}, targets: [], last: 0 };
   var res = u.results.concat(examResults_()[s.email] || []), now = Date.now();
   var stars = COSMOS_STARS.filter(function (x) { return !x.route || x.route === s.route; });
   return { email: s.email, name: s.name, cls: s.cls, route: s.route, target: u.profile.target || null, targets: u.targets, now: now, last: u.last || null,
@@ -320,6 +342,8 @@ function setupCosmos() {
     sh.getRange(1, 1, 1, LOG_HEAD.length).setValues([LOG_HEAD]);
     sh.setFrozenRows(1);
   }
+  // plain text, or Sheets turns rung 8.10 into 8.1 and question part 1-2 into a date
+  sh.getRange(1, 6, sh.getMaxRows(), 3).setNumberFormat('@');
   var cfg = ss.getSheetByName('Config');
   if (!readTab_('Config').some(function (r) { return String(r.Setting).trim() === 'Cosmos website'; })) {
     cfg.getRange(cfg.getLastRow() + 1, 1, 1, 3).setValues([['Cosmos website', config_().site, 'The start page of the student website']]);

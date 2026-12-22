@@ -84,7 +84,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
   window.addEventListener('message', function (e) {
     var f = document.getElementById('site');
     if (!f || !START || e.source !== f.contentWindow || e.origin !== ORIGIN || !e.data || e.data.cosmos !== 1) return;
-    if (e.data.type === 'ready') { tell({ type: 'start', data: { student: START.student, ratings: START.ratings, results: START.results, exams: START.exams } }); }
+    if (e.data.type === 'ready') { tell({ type: 'start', data: { student: START.student, ratings: START.ratings, results: START.results, skills: START.skills, exams: START.exams } }); }
     if (e.data.type === 'save' && e.data.who === START.student.key) {
       var ev = e.data.events || [], ids = ev.map(function (x) { return x.id; });
       call('api_save', [ev, AS], function (r) { tell({ type: 'saved', saved: r.saved, refused: r.refused }); }, function (x) { tell({ type: 'failed', ids: ids, message: String(x && x.message || x) }); });

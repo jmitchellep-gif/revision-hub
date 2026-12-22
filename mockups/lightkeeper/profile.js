@@ -3,6 +3,8 @@
    Target grade rules (John, 16 Dec): one editable target, no easier/harder toggle. It sets game thresholds, starting points
    and next-step priorities, never real scores. Lowering asks for a clear confirm and is flagged to the teacher; raising asks
    for a light confirm. The app never suggests a grade. Route is stored in lk-route (read by tools.js, LKT.route()). */
+/* the marks a star needs are set in star-rules.js, the only place they are written down */
+if(!window.CosmosStars)document.write('<script src="'+document.currentScript.src.replace(/profile\.js.*$/,"star-rules.js")+'"><\/script>');
 window.LKP=(function(){
 const {esc,ic}=HK,$=s=>document.querySelector(s);
 const BOARDS={edexcel:"Pearson Edexcel International GCSE (IGCSE)"};
@@ -22,10 +24,11 @@ const pill=()=>{const r=ROUTES[route()];return `<button class="pill lkp-pill ed-
 const uses=st=>[st?`How much evidence lights a ${HK.W("star")}, what counts as a main-sequence star, and when your rocket can launch.`:"How much evidence marks a topic as secure, and when the next stage unlocks.",
  "Where your questions and skill ladders start. They then adapt to how you actually do.",
  "Which next steps come first. For example, a higher target brings in 6-mark questions sooner."];
+const markText=(g,st)=>{const R=window.CosmosStars,L=R.lightMark(g),M=R.strongMark(g);return st?`At grade ${g}, a ${HK.W("star")} lights at ${L}%. Two passes at ${M}%, at least ${R.STRONG_GAP} days apart, make it a main-sequence star.`:`At grade ${g}, a key idea is secure at ${L}%. Two passes at ${M}%, at least ${R.STRONG_GAP} days apart, make it strong.`};
 function gradeHTML(){const st=HK.story,cur=P.target,first=cur==null,dir=G==null||cur==null?0:Math.sign(G-cur);
  return `<div class="lkp-ex"><p class="lkp-lead">Your target grade is the grade you're <b>aiming for</b>. It is not a prediction, and it makes no difference to what you get in the exam. You can change it at any time.</p>
  <div class="lkp-q">What we use it for</div><ul class="lkp-uses">${uses(st).map(u=>`<li>${ic("check",18)}<span>${esc(u)}</span></li>`).join("")}</ul>
- <p class="cap lkp-draft">Draft rule, not yet agreed: at grade ${G??6}, a ${st?HK.W("star"):"topic"} needs ${Math.max(25,Math.min(55,40+5*((G??6)-6)))}% to ${st?"light":"start"} and ${Math.max(55,Math.min(85,70+5*((G??6)-6)))}% to reach ${st?"the main sequence":"secure"}${(G??6)>=7?", plus a harder question right":""}.</p>
+ <p class="cap lkp-marks">${markText(G??6,st)}</p>
  <div class="lkp-q">What it never changes</div><p class="lkp-never">Your scores. If you get 60%, you see 60%, whatever your target. Your teacher always sees your real results, your target and any changes to it.</p></div>
  <div class="lkp-q">${first?"Choose your target grade":"Your target grade"}</div>
  <div class="lkp-grades" role="radiogroup" aria-label="Target grade">${[1,2,3,4,5,6,7,8,9].map(n=>`<button role="radio" data-lkp-g="${n}" aria-checked="${G===n}">${n}${n===cur?`<small>now</small>`:""}</button>`).join("")}</div>

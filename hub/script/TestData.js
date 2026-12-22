@@ -59,7 +59,7 @@ function addTestData() {
     if (log[s.email]) return;      // this student already has saved work
     testEvents_(s, type, now).forEach(function (e) { var r = row_(e, s, now); if (r) rows.push(r); });
   });
-  if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, LOG_HEAD.length).setValues(rows);
+  if (rows.length) { room_(sh, sh.getLastRow() + rows.length); sh.getRange(sh.getLastRow() + 1, 1, rows.length, LOG_HEAD.length).setValues(rows); }
   CacheService.getScriptCache().removeAll(students_().map(function (s) { return 'ver:' + s.email; }));
   Logger.log('Added ' + rows.length + ' made-up rows.');
 }
