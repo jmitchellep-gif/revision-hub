@@ -21,6 +21,8 @@ for (const f of files) {
       for (const r of t.right || []) M.markTyped(it, r).ok ? pass++ : bad(it.id, `"${r}" should be right`);
       for (const w of t.wrong || []) !M.markTyped(it, w).ok ? pass++ : bad(it.id, `"${w}" should be wrong`);
       for (const a of it.accept) M.markTyped(it, a).ok ? pass++ : bad(it.id, `accepted "${a}" not marked right`);
+      // model = the answer shown to students: it must mark right and start like a sentence or a word in the stem's style
+      if (it.model != null) (M.markTyped(it, it.model).ok && it.model.trim() === it.model && it.model) ? pass++ : bad(it.id, `model "${it.model}" not marked right`);
       for (const a of it.reject || []) !M.markTyped(it, a).ok ? pass++ : bad(it.id, `rejected "${a}" marked right`);
       // sound-alike prompt: never offered for a rejected or confusable word
       for (const w of (it.reject || []).concat(M.CONFUSABLE)) {
