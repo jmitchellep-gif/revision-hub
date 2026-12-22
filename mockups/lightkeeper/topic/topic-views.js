@@ -348,10 +348,20 @@ function arrange(toMark, ready){
 }
 // the two columns fill the window below the title, so nothing on the page itself needs scrolling
 function fitSplit(){ var q = $(".qsplit"), w = $(".wrap"); if (w) w.classList.toggle("fit", !!q); if (q) q.style.setProperty("--qtop", Math.max(0, q.getBoundingClientRect().top + window.scrollY) + "px"); }
-// a column or question box with more below fades at its foot until scrolled to the end, so cut-off text never looks finished
+// a column or question box with more below fades at its foot until scrolled to the end, so cut-off text never looks finished,
+// with a small arrow pinned at its foot that scrolls on and goes once the end is reached (a fade alone is easy to miss)
+var DOWN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 function moreCue(){
   document.querySelectorAll(".qside,.fitbox>.qtext,.fitbox>.opts").forEach(function(e){
-    var set = function(){ e.classList.toggle("more", e.scrollHeight - e.clientHeight - e.scrollTop > 4); };
+    if (window.innerWidth < 1000) return;
+    var cue = [].filter.call(e.children, function(c){ return c.classList.contains("morecue"); })[0];
+    if (!cue){ cue = document.createElement("div"); cue.className = "morecue";
+      cue.innerHTML = '<button type="button" aria-label="Scroll down" title="Scroll down">' + DOWN + '</button>';
+      cue.firstChild.addEventListener("click", function(){ e.scrollBy({top: Math.round(e.clientHeight * 0.7), behavior: "smooth"}); }); }
+    e.appendChild(cue);   // kept last, after anything moved in
+    // more = the last real content ends below the box's visible foot
+    var set = function(){ var last = cue.previousElementSibling, r = e.getBoundingClientRect();
+      e.classList.toggle("more", !!last && last.getBoundingClientRect().bottom > r.bottom - (parseFloat(getComputedStyle(e).paddingBottom) || 0) + 2); };
     if (!e._cue){ e._cue = 1; e.addEventListener("scroll", set, {passive: true}); }
     set();
   });

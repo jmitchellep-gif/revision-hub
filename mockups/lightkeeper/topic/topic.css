@@ -362,7 +362,6 @@ input,select,textarea,button{font:inherit}
  .aside .fitbox .acts{position:static;margin:10px 0 0;padding:0;border:0;background:none}
 }
 @media (min-width:1000px){
- .qside.more,.fitbox>.qtext.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
 }
 @media (min-width:1000px){
  .backlink{min-height:32px}
@@ -408,7 +407,6 @@ input,select,textarea,button{font:inherit}
  .parthead .pts{margin-top:0}
 }
 @media (min-width:1000px){ .aside .fitbox .opts>.opt{flex-shrink:0}}
-@media (min-width:1000px){ .fitbox>.opts.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)} }
 .marking .mfoot{flex-wrap:wrap}
 .mfoot .score{white-space:nowrap}
 @media (min-width:1000px){
@@ -441,4 +439,15 @@ input,select,textarea,button{font:inherit}
  .qsplit .qtab.tight{font-size:13px}
  .qsplit .qtab.tight th,.qsplit .qtab.tight td{padding:4px 2px}
  .qsplit .qtab:has(td:nth-child(6)):not(.tight){font-size:inherit}
+}
+/* more below: a fade and a small arrow pinned at the foot of the scrolling box; pressing it scrolls on; gone at the end */
+.morecue{display:none}
+@media (min-width:1000px){
+ .morecue{visibility:hidden}
+ .more>.morecue{visibility:visible}
+ .qside>.morecue,.fitbox>.qtext>.morecue,.fitbox>.opts>.morecue{display:flex;justify-content:center;align-items:flex-end;position:sticky;bottom:0;height:48px;margin-top:-48px;pointer-events:none;
+  background:linear-gradient(rgba(0,0,0,0),var(--panel-solid) 85%)}
+ .fitbox>.more>.morecue,.fitbox>.opts.more>.morecue{background:linear-gradient(rgba(0,0,0,0),var(--panel-solid) 85%)}
+ .morecue button{pointer-events:auto;display:grid;place-items:center;width:44px;height:32px;margin-bottom:2px;border-radius:16px;border:1px solid var(--edge2);background:var(--panel2);color:var(--ink);cursor:pointer}
+ .morecue button:hover{border-color:var(--ink)}
 }
