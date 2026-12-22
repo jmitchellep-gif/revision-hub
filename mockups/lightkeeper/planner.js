@@ -80,11 +80,22 @@ const POOL=[
  {id:"p",r:6,t:7,star:"S55",k:"learn",act:"Simulation and quiz",n:"Half-life simulation",m:10,why:"You haven't tried this simulation yet.",res:"Quiz 4 of 5"},
  {id:"q",r:2,t:1,star:"S5",k:"review",act:"Fading check",n:"Velocity-time graphs",m:5,why:"Due Thu 17 Dec.",res:"5 of 5",book:1},
  {id:"s",r:4,t:3,star:"S27",k:"learn",act:"Spot the error",n:"Light, sound and ray diagrams",m:7,why:"A wrong ray diagram caught you out last week.",res:"Fixed",book:1}];
+/* fit the pool to this demo student: Fading checks are the stars that are really fading for them (Home and the topic pages agree);
+   other steps only appear where the student has made a start on that star (stretch only on main-sequence stars) */
+(function(){const S=(window.HK&&HK.S)||[],by=id=>S.find(x=>x.id===id);if(!S.length)return;const isNew=window.LK_STUDENT&&LK_STUDENT.id==="new";
+ const keep=POOL.filter(x=>{if(x.k==="review")return false;const st=x.star&&by(x.star);
+  if(!x.star)return !isNew;if(!st)return false;
+  if(x.id==="l")return st.stage===0;if(x.id==="p")return true;if(x.k==="stretch")return st.stage===3;return st.stage>=1&&!st.fading});
+ const fad=S.filter(x=>x.fading).slice(0,5).map((x,i)=>({id:"rv"+i,r:2,t:x.t,star:x.id,k:"review",act:"Fading check",n:x.n,m:5,why:"Due for review.",res:"Reviewed",book:1}));
+ let fresh=[];if(isNew){const T=(HK.TOPICS||[]);
+  fresh=T.map(t=>({id:"nr"+t.i,r:5,t:t.i,k:"rate",act:"Rate",n:`${t.short}: ${S.filter(x=>x.t===t.i).length} key ideas`,m:2,why:"Not rated yet.",res:"Rated"}))
+   .concat(T.map(t=>S.find(x=>x.t===t.i)).filter(Boolean).map((x,i)=>({id:"fc"+i,r:6,t:x.t,star:x.id,k:"check",first:1,act:"First Star check",n:x.n,m:4,why:"A first try.",res:"Tried"})))}
+ POOL.splice(0,POOL.length,...keep.filter(x=>!(isNew&&x.id==="l")),...fad,...fresh)})();
 const MIX={id:"mix",r:7,t:-1,k:"check",act:"Mixed recall",n:"4 questions from 4 different topics",m:4,why:"Fills the time with quick questions from older work, all mixed together.",res:"3 of 4"};
 const KIND={check:{ic:"check",n:"Check",c:"var(--k-check)"},review:{ic:"warn",n:"Review",c:"var(--k-review)"},rate:{ic:"conf",n:"Rating",c:"var(--k-rate)"},
  learn:{ic:"book",n:"Learn",c:"var(--k-learn)"},stretch:{ic:"exam",n:"Stretch",c:"var(--k-stretch)"},brk:{ic:"clock",n:"Break",c:"var(--k-break)"},wrap:{ic:"gem",n:"Finish line",c:"var(--k-wrap)"}};
 const topicName=t=>t===0?"Core skills":t<0?"Mixed":TOPICS[t-1].short;
-const itemTitle=it=>{if(!it.star)return it.n;if(HK.story){if(it.k==="check")return `Relight ${it.n}`;if(it.k==="review")return `Review ${it.n}`}return it.n};
+const itemTitle=it=>{if(!it.star||it.first)return it.n;if(HK.story){if(it.k==="check")return `Relight ${it.n}`;if(it.k==="review")return `Review ${it.n}`}return it.n};
 const BREAK_AFTER=25,BREAK=5;
 const CHECKY=k=>k==="check"||k==="review"||k==="rate";
 /* Build a session of `mins` minutes. Rules (see the design note):
@@ -162,7 +173,7 @@ function sessionView(){
  const np=nextPhys()[0],slot=np&&np.d===NOWD?np:null;
  const len=LEN||(slot?slot.len:30);
  const seq=build(len,{skip:SKIP}),t0=startAt(len),R=rows(seq);
- const relight=seq.filter(s=>s.k==="check"&&s.star).length,rescue=seq.filter(s=>s.k==="review").length,bk=booked(seq);
+ const relight=seq.filter(s=>s.k==="check"&&s.star&&!s.first).length,rescue=seq.filter(s=>s.k==="review").length,bk=booked(seq);
  const nxt=nextPhys().find(b=>b.d>NOWD);
  const gain=[relight?`${relight} to ${HK.story?"relight":"confirm"}`:"",rescue?`${rescue} to ${"review"}`:""].filter(Boolean).join(" · ");
  return `<section class="ses-ask">

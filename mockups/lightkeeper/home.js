@@ -59,7 +59,7 @@ const STEPS=[
   why:"You fixed it on Sun 13 Dec and it lit up, then faded overnight, as fresh fixes do. A Star check today keeps it lit.",btn:"Start the check",res:"4 of 4 correct",resS:"Refraction relit",resP:"Refraction getting there again"},
  {rule:2,t:7,star:"S52",art:"img/disc/supernova-remnant.png",mins:6,kind:"Star check",
   story:["Review Alpha, beta and gamma","This star is fading."],plain:["Review Alpha, beta and gamma","Due for review."],
-  why:"Last checked Mon 2 Nov. It was due on Fri 11 Dec, so it's starting to slip.",btn:"Start the check",res:"5 of 6 correct",resS:"Alpha, beta and gamma rescued",resP:"Alpha, beta and gamma reviewed"},
+  why:"Last checked Mon 2 Nov. It was due on Fri 11 Dec, so it's starting to slip.",btn:"Start the check",res:"5 of 6 correct",resS:"Alpha, beta and gamma reviewed",resP:"Alpha, beta and gamma reviewed"},
  {rule:3,t:2,star:"S16",art:"img/disc/storm-planet.png",mins:3,kind:"Rating check",
   story:["Check your rating: I-V graphs","3 questions."],plain:["Check your rating: I-V graphs","3 questions."],
   why:"You rated it 4 on Mon 30 Nov, but your last quiz was 36%.",btn:"Check it",res:"2 of 3 correct",resS:"Rating updated to 3",resP:"Rating updated to 3"},
@@ -131,7 +131,7 @@ function uc(name){let m=$("#hkUC");if(!m){m=document.createElement("div");m.id="
 function choose(title,items){let m=$("#hkPick");if(!m){m=document.createElement("div");m.id="hkPick";m.className="modal uc pick";m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="hkPickT"><div class="mbody"><h2 id="hkPickT"></h2><ul class="pick-l"></ul></div><div class="mfoot"><span></span><button class="done" data-pick-done>Done</button></div></div>`;document.body.appendChild(m);
   m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-pick-done]"))m.classList.remove("open")})}
  m.querySelector("#hkPickT").textContent=title;m.querySelector(".pick-l").innerHTML=items.map(x=>`<li><a href="${esc(x.href)}">${esc(x.n)}</a></li>`).join("");m.classList.add("open");m.querySelector("[data-pick-done]").focus()}
-const topicLinks=(hash="")=>TOPICS.map(t=>({n:t.n,href:`topic/${LK_TOPIC_PAGES[t.i]}.html${hash}`}));
+const topicLinks=(hash="")=>TOPICS.map(t=>({n:t.n,href:`topic/${LK_TOPIC_PAGES[t.i]}.html${typeof hash==="function"?hash(t):hash}`}));
 const LABS=[{n:"Forces Lab",href:"sims/forces-lab.html"},{n:"Electricity Lab",href:"sims/electricity-lab.html"},{n:"Radioactivity Lab",href:"sims/radioactivity-lab.html"}];
 
 /* ---- toast, story switch, tool chest ---- */
@@ -156,7 +156,7 @@ document.addEventListener("click",e=>{const sw=e.target.closest(".hk-story");if(
  if(!a)return;const k=a.dataset.hk;e.preventDefault();
  if(k==="start")finish();else if(k==="or")pick(+a.dataset.i);else if(k==="tools")(window.LKT?window.LKT.open():tools());else if(k==="tclose")dr&&dr.classList.remove("open");
  else if(k==="tcalc"||k==="tunits")toast("In the real hub this is the same tool chest as the dashboard.");
- else if(k==="need"){let g=null;try{g=JSON.parse(a.dataset.go||"null")}catch(err){}if(g){openTask(g);return}const r=+a.dataset.or+1,i=Q.findIndex(q=>STEPS[q].rule===r);if(i>=0)pick(i)}
+ else if(k==="need"){let g=null;try{g=JSON.parse(a.dataset.task||"null")}catch(err){}if(g){openTask(g);return}const r=+a.dataset.or+1,i=Q.findIndex(q=>STEPS[q].rule===r);if(i>=0)pick(i)}
  else if(k==="go")go(a.dataset.d);else if(k==="star"&&LK_TOPIC_PAGE(a.dataset.s))location.href=LK_TOPIC_PAGE(a.dataset.s);else if(k==="star")uc((S.find(s=>s.id===a.dataset.s)||{}).n||W("star"));
  else if(k==="topic"){if(HK.openTopic)HK.openTopic(+a.dataset.t);else uc(TOPICS[+a.dataset.t-1].n)}
  else if(k==="more")uc(a.dataset.uc||"This area")});
@@ -178,5 +178,5 @@ const topicRows=(sz=13,cur,one)=>`<div class="hk-rows ${one?"one":""}">${TOPICS.
 
 window.HK={warn:WARN,MARK,uc,openTask,choose,topicLinks,LABS,topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
  W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,setStory,toast,thresholds:{young:YT,bright:BT,target:TGT},on:f=>{subs.push(f);f()},fire,
- weekNow:()=>WEEK[5][1],get done(){return HK._d||0},set done(v){HK._d=v}};
+ weekNow:()=>window.LK_STUDENT&&LK_STUDENT.id==="new"?0:WEEK[5][1],get done(){return HK._d||0},set done(v){HK._d=v}};
 })();

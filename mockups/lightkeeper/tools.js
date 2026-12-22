@@ -1,6 +1,6 @@
 /* Lightkeeper tools: Calculator, Equations, Specification (window.LKT).
    One drawer, the same everywhere: Home's bookshelf, the top bar, and the tool rail inside every task.
-   Made-up student data only. Styles: tools.css. On a page without Home, call LKT.rail() to add the tool rail. */
+   Made-up student data only. Styles: tools.css. On a page without Home, call LKT.rail(topic) to add the tool rail (topic 1-8 opens the Specification there). */
 window.LKT=(function(){
 /* Works on any page (full check D2): with Home's script (home.js, HK) it uses that; without it, this small stand-in gives the same
    icons, topic names, stars and story setting. A page needs ../data.js, ../stars.js (and ../student.js for the demo students) before this file. */
@@ -95,35 +95,39 @@ const KEYS={/* [main label, token(s) to insert or action, shift label, shift tok
  d0:["0",["0"]],dot:["•",["."]],exp:["×10ˣ",["E"],"π",["pi"]],ans:["Ans",["Ans"]],eq:["=","eq"]};
 const ROWS_S=[["frac","root","sq","pow","log","ln"],["neg","inv","eng","sin","cos","tan"],["lp","rp","sd"]],
  ROWS_B=[["d7","d8","d9","del","ac"],["d4","d5","d6","mul","div"],["d1","d2","d3","add","sub"],["d0","dot","exp","ans","eq"]];
-/* drawing the tokens as written on paper; the cursor is a thin bar */
+/* drawing the tokens as written on paper; the cursor is a thin bar; an empty slot shows a dashed box */
+const SL=x=>x.replace('<i class="cur"></i>','')?x:x+'<i class="fxslot"></i>';
 function cDraw(t,p,withCur){let i=0;const cur=()=>withCur&&i===p?'<i class="cur"></i>':"";
  function seq(stop){let h="";while(i<t.length&&!stop.includes(t[i])){h+=cur();const k=t[i++];
-   if(k==="fr("){const a=seq(["fr|"]);i++;const b=seq(["fr)"]);h+=`<span class="cf"><span>${a||"&#8203;"}</span><span>${b||"&#8203;"}</span></span>`;i++}
-   else if(k==="rt("){const a=seq(["rt)"]);i++;h+=`<span class="cr">√<span>${a||"&#8203;"}</span></span>`}
-   else if(k==="pw("){const a=seq(["pw)"]);i++;h+=`<sup>${a||"&#8203;"}</sup>`}
+   if(k==="fr("){const a=seq(["fr|"]);i++;const b=seq(["fr)"]);h+=`<span class="cf"><span>${SL(a)}</span><span>${SL(b)}</span></span>`;i++}
+   else if(k==="rt("){const a=seq(["rt)"]);i++;h+=`<span class="cr">√<span>${SL(a)}</span></span>`}
+   else if(k==="pw("){const a=seq(["pw)"]);i++;h+=`<sup>${SL(a)}</sup>`}
    else if(k==="sq")h+="<sup>2</sup>";else if(k==="inv")h+="<sup>−1</sup>";else if(k==="neg")h+="−";else if(k==="E")h+="×10";
    else if(k==="pi")h+="π";else if(k==="e")h+="<i>e</i>";else if(FN[k])h+=FN[k]+"(";else if(k==="Ans")h+="Ans";else if(k===".")h+=".";else h+=esc(k)}
   return h+cur()}
  /* a cursor just inside a closing slot is drawn by the inner seq; keep the outer loop in step */
  const out=seq([]);return out}
 const ISNUM=k=>/^[0-9.]$/.test(k),ENDS=k=>ISNUM(k)||[")","fr)","rt)","pw)","sq","inv","pi","e","Ans"].includes(k),STARTS=k=>ISNUM(k)||["(","fr(","rt(","pi","e","Ans"].includes(k)||!!FN[k];
-function cJS(t){let s="",open=0;for(let i=0;i<t.length;i++){const k=t[i],pr=t[i-1];
+/* start of the last operand in s, so powers apply to it left to right, as on a real calculator (2²² = 16) */
+function opStart(s){let j=s.length;if(s[j-1]===")"){let d=0;for(j--;j>=0;j--){if(s[j]===")")d++;else if(s[j]==="("&&!--d)break}}while(j>0&&/[\w.]/.test(s[j-1]))j--;return j}
+const UNARY=k=>k===undefined||["+","−","×","÷","neg","(","fr(","fr|","rt(","pw(","E"].includes(k)||!!FN[k];
+function cJS(t){let s="",open=0;const pst=[];const wrap=(st,tail)=>{s=s.slice(0,st)+"("+s.slice(st)+tail+")"};for(let i=0;i<t.length;i++){const k=t[i],pr=t[i-1];
   if(i&&ENDS(pr)&&STARTS(k)&&!(ISNUM(pr)&&ISNUM(k)))s+="*";
-  if(ISNUM(k))s+=k;else if(k==="+")s+="+";else if(k==="−")s+="-";else if(k==="×")s+="*";else if(k==="÷")s+="/";else if(k==="neg")s+="-";
+  if(ISNUM(k))s+=k;else if(k==="+")s+="+";else if((k==="−"||k==="neg")&&pr==="E")s+="-";else if(k==="−"&&!UNARY(pr))s+="-";else if(k==="−"||k==="neg")s+="(-1)*";else if(k==="×")s+="*";else if(k==="÷")s+="/";
   else if(k==="(")s+="(",open++;else if(k===")")s+=")",open--;else if(k==="fr(")s+="((";else if(k==="fr|")s+=")/(";else if(k==="fr)")s+="))";
-  else if(k==="rt(")s+="Math.sqrt(";else if(k==="rt)")s+=")";else if(k==="pw(")s+="**(";else if(k==="pw)")s+=")";else if(k==="sq")s+="**2";else if(k==="inv")s+="**(-1)";
+  else if(k==="rt(")s+="Math.sqrt(";else if(k==="rt)")s+=")";else if(k==="pw("){pst.push(opStart(s));s+="**("}else if(k==="pw)")wrap(pst.pop(),")");else if(k==="sq")wrap(opStart(s),"**2");else if(k==="inv")wrap(opStart(s),"**(-1)");
   else if(k==="E")s+="*10**";else if(k==="pi")s+="Math.PI";else if(k==="e")s+="Math.E";else if(k==="Ans")s+="("+C.ans+")";
   else if(FN[k])s+="F."+k.slice(0,-1)+"(",open++;else throw "Syntax"}
  while(open-->0)s+=")";return s}
 const RAD=Math.PI/180,F={sin:d=>Math.sin(d*RAD),cos:d=>Math.cos(d*RAD),tan:d=>{if(Math.abs(((d%180)+180)%180-90)<1e-12)throw "Math";return Math.tan(d*RAD)},
  asin:x=>Math.asin(x)/RAD,acos:x=>Math.acos(x)/RAD,atan:x=>Math.atan(x)/RAD,log:x=>Math.log10(x),ln:x=>Math.log(x)};
 function cEval(t){if(!t.length)throw "Syntax";let js;try{js=cJS(t)}catch(e){throw "Syntax"}
- if(/\*\*\*|^\*|\*$|[+\-*/]$/.test(js))throw "Syntax";let v;try{v=Function("F","Math","return ("+js+")")(F,Math)}catch(e){throw e==="Math"?"Math":"Syntax"}
+ if(/\*\*\*|^\*|\*$|[+\-*/]$|\(\)/.test(js))throw "Syntax";let v;try{v=Function("F","Math","return ("+js+")")(F,Math)}catch(e){throw e==="Math"?"Math":"Syntax"}
  if(typeof v!=="number"||!isFinite(v))throw "Math";return v}
 /* exact fraction for answers made only of numbers and + − × ÷ powers (no roots, trig, logs or π) */
 function frac(v){if(Number.isInteger(v))return null;let h1=1,h0=0,k1=0,k0=1,b=v;for(let n=0;n<40;n++){const a=Math.floor(b),h=a*h1+h0,k=a*k1+k0;h0=h1;h1=h;k0=k1;k1=k;
   if(Math.abs(v-h/k)<1e-12*Math.max(1,Math.abs(v)))return k<=99999?[h,k]:null;b=1/(b-a);if(!isFinite(b))break}return null}
-const sig=v=>{if(v===0)return "0";const a=Math.abs(v);if(a>=1e10||a<1e-9){const n=Math.floor(Math.log10(a));let m=+(v/10**n).toPrecision(10);return [m,n]}return String(+v.toPrecision(10))};
+const sig=v=>{if(v===0)return "0";const a=Math.abs(v);if(a>=1e10||a<1e-2||/e/.test(String(+v.toPrecision(10)))){const n=Math.floor(Math.log10(a));let m=+(v/10**n).toPrecision(10);return [m,n]}return String(+v.toPrecision(10))};
 function cResult(){if(C.err)return `<span class="cerr">${C.err} ERROR</span>`;if(C.res==null)return "";const v=C.res;
  if(C.eng!=null){let n=Math.floor(Math.log10(Math.abs(v))/3)*3+C.eng*3;if(v===0)n=0;return `${esc(String(+(v/10**n).toPrecision(10)))}×10<sup>${n<0?"−"+(-n):n}</sup>`}
  const f=!C.sd&&C.exact?frac(v):null;if(f){const neg=f[0]<0;return `${neg?"−":""}<span class="cf"><span>${Math.abs(f[0])}</span><span>${f[1]}</span></span>`}
@@ -142,12 +146,14 @@ function cKey(id){if(id==="shift"){C.shift=!C.shift;return cShow()}const K=KEYS[
   if(["+","−","×","÷"].includes(act[0])||["sq","inv","pw("].includes(act[0])){C.t=["Ans"];C.p=1}else{C.t=[];C.p=0}C.res=null}
  const at=C.p,oi=act.findIndex(k=>OPENER[k]);C.t.splice(at,0,...act);C.p=at+(oi>=0?oi+1:act.length);
  cShow()}
+function cKeep(){const s=$("#ltScr"),cin=s&&s.querySelector(".cin"),c=cin&&cin.querySelector(".cur");if(!c)return;const a=cin.getBoundingClientRect(),b=c.getBoundingClientRect();
+ if(b.right>a.right-4)cin.scrollLeft+=b.right-a.right+16;else if(b.left<a.left+4)cin.scrollLeft-=a.left-b.left+16}
 function cMove(d){if(C.done&&d){C.done=false;C.res=null;C.err=""}C.p=Math.max(0,Math.min(C.t.length,C.p+d));cShow()}
 function cHist(d){if(!C.hist.length)return;C.hi=Math.max(0,Math.min(C.hist.length-1,(C.hi<0?C.hist.length:C.hi)+d));C.t=C.hist[C.hi].slice();C.p=C.t.length;C.done=false;C.res=null;C.err="";cShow()}
 function cShow(){const s=$("#ltScr");if(!s)return;s.querySelector(".cin").innerHTML="<span>"+(cDraw(C.t,C.p,!C.done)||'<i class="cur"></i>')+"</span>";s.querySelector(".cout").innerHTML=C.done?"<span>"+cResult()+"</span>":"";
- s.querySelector(".cS").classList.toggle("on",C.shift);const sh=$("#ltDrawer .fx-shift");if(sh)sh.setAttribute("aria-pressed",C.shift)}
-const kLab=id=>{const K=KEYS[id];return K[0].replace("▭⁄▭",'<span class="cf sm"><span>□</span><span>□</span></span>').replace("√▭","√□").replace("x▭","x<sup>□</sup>").replace("×10ˣ","×10<sup>x</sup>")};
-const sLab=id=>{const K=KEYS[id];return K[2]?K[2].replace("10▭","10<sup>□</sup>").replace("e▭","e<sup>□</sup>"):""};
+ s.querySelector(".cS").classList.toggle("on",C.shift);const sh=$("#ltDrawer .fx-shift");if(sh)sh.setAttribute("aria-pressed",C.shift);cKeep()}
+const kLab=id=>{const K=KEYS[id];return K[0].replace("▭⁄▭",'<span class="cf sm"><span><i class="bx"></i></span><span><i class="bx"></i></span></span>').replace("√▭",'√<i class="bx"></i>').replace("x▭",'x<sup><i class="bx"></i></sup>').replace("×10ˣ","×10<sup>x</sup>")};
+const sLab=id=>{const K=KEYS[id];return K[2]?K[2].replace("10▭",'10<sup><i class="bx"></i></sup>').replace("e▭",'e<sup><i class="bx"></i></sup>'):""};
 const KNAME={frac:"Fraction",root:"Square root",sq:"Squared",pow:"Power",log:"Log (base 10)",ln:"Natural log",neg:"Negative",inv:"Reciprocal",eng:"Engineering notation",
  sin:"sin",cos:"cos",tan:"tan",lp:"Open bracket",rp:"Close bracket",sd:"Fraction or decimal",del:"Delete",ac:"Clear all",mul:"Times",div:"Divide",add:"Plus",sub:"Minus",dot:"Decimal point",exp:"Times ten to the power",ans:"Last answer",eq:"Equals"};
 function calcHTML(){const key=(id,cls)=>`<div class="fx-k ${cls}">${sLab(id)?`<span class="fx-s">${sLab(id)}</span>`:'<span class="fx-s"></span>'}<button data-fx="${id}" aria-label="${KNAME[id]||KEYS[id][0]}"${KNAME[id]?` title="${KNAME[id]}${KEYS[id][2]?" · Shift: "+KEYS[id][2].replace("▭","x"):""}"`:""}><span>${kLab(id)}</span></button></div>`;
@@ -156,7 +162,7 @@ function calcHTML(){const key=(id,cls)=>`<div class="fx-k ${cls}">${sLab(id)?`<s
   <div class="fx-pad" role="group" aria-label="Cursor"><button data-fxm="up" title="Previous calculation" aria-label="Previous calculation">▲</button><button data-fxm="left" title="Move left" aria-label="Move left">◀</button><button data-fxm="right" title="Move right" aria-label="Move right">▶</button><button data-fxm="down" title="Next calculation" aria-label="Next calculation">▼</button></div><span></span></div>
  <div class="fx-small">${ROWS_S.map(r=>r.map(id=>key(id,"s")).join("")).join("")}</div>
  <div class="fx-big">${ROWS_B.map(r=>r.map(id=>key(id,id==="del"||id==="ac"?"g":/^d\d$|dot/.test(id)?"n":"o")).join("")).join("")}</div></div>`}
-const CKB={"/":"div","*":"mul","x":"mul","-":"sub","+":"add","(":"lp",")":"rp",".":"dot",",":"dot","Enter":"eq","=":"eq","Backspace":"del","Delete":"ac","a":"ans","e":"exp","^":"pow","r":"root","s":"sin","c":"cos","t":"tan","l":"log","p":"exp"};
+const CKB={"/":"div","*":"mul","x":"mul","-":"sub","+":"add","(":"lp",")":"rp",".":"dot",",":"dot","Enter":"eq","=":"eq","Backspace":"del","Delete":"ac","a":"ans","e":"exp","^":"pow","r":"root","s":"sin","c":"cos","t":"tan","l":"log"};
 
 function specHTML(){const T=HK.TOPICS,stars=HK.S.filter(s=>s.t===TOPIC),seg=(k,l)=>`<button data-sv="${k}" aria-pressed="${VIEW===k}">${l}</button>`;
  const head=`<div class="ltseg">${seg("grouped",HK.story?"By star":"By key idea")}${seg("simple","Simplified")}${seg("edexcel","Edexcel wording")}</div>
@@ -200,10 +206,12 @@ document.addEventListener("keydown",e=>{const d=$("#ltDrawer");if(!d||!d.classLi
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&TOOL===2){e.preventDefault();undo();return}
  if(TOOL!==0||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
  const mv={ArrowLeft:-1,ArrowRight:1}[e.key];if(mv){e.preventDefault();return cMove(mv)}if(e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();return cHist(e.key==="ArrowUp"?-1:1)}
- if(e.key==="Enter"&&e.target.closest("button")&&!e.target.closest(".fx"))return;
+ if(e.key==="Enter"&&e.target.closest("button")&&!e.target.closest("[data-tool]"))return;
+ if(e.key==="p"){e.preventDefault();C.shift=true;cKey("exp");return}
  const k=/^[0-9]$/.test(e.key)?"d"+e.key:CKB[e.key];if(!k)return;e.preventDefault();cKey(k);const b=document.querySelector(`#ltDrawer [data-fx="${k}"]`);if(b){b.classList.add("press");setTimeout(()=>b.classList.remove("press"),120)}});
 /* the tool rail for task pages: always on screen, opens the same drawer */
-function rail(){if($(".toolrail"))return;const n=document.createElement("nav");n.className="toolrail";n.setAttribute("aria-label","Tools");
+/* rail(topic): the Specification opens on that topic (1-8) */
+function rail(topic){if(topic>=1&&topic<=8)TOPIC=topic;if($(".toolrail"))return;const n=document.createElement("nav");n.className="toolrail";n.setAttribute("aria-label","Tools");
  n.innerHTML=[["calc","Calculator"],["paper","Equations"],["book","Specification"]].map(([i,l],k)=>`<button data-lt-open="${k}" title="${l}">${ic(i,24)}<span>${l}</span></button>`).join("");
  document.body.appendChild(n);document.body.classList.add("has-toolrail")}
 return {open,close,rail,starR,LV5,band,route:ROUTE,setRoute,refresh:render};

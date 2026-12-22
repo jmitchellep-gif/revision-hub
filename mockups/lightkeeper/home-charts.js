@@ -97,7 +97,7 @@ const NEEDS=()=>{const st=HK.story,LKH=window.LK_STUDENT&&LK_STUDENT.home;if(LKH
  {ic:"warn",col:"var(--fade)",t:`${HK.fadingN} ${st?"stars fading":"key ideas overdue"}`,d:"Alpha, beta and gamma · Activity and half-life",btn:"Review",or:1,go:{kind:"Star check",t:7,star:"S52"}},
  {ic:"conf",col:"var(--fade)",t:"I-V graphs rated too high",d:"You said 4, results 36%",btn:"Check it",or:2,go:{kind:"Star check",t:2,star:"S16"}},
  {ic:"skills",col:"var(--notyet)",t:"Data and graphs is your weakest skill",d:"41%, mostly gradients",btn:"Practise",or:3,go:{kind:"Core skill builder"}}]};
-const needsHTML=()=>NEEDS().map(n=>`<div class="need"><span class="ni" style="color:${n.col}">${ic(n.ic,22)}</span><span class="grow"><b>${esc(n.t)}</b><span class="cap2">${esc(n.d)}</span></span><a class="btn" href="#" data-hk="need" data-or="${n.or}"${n.go?` data-go="${esc(JSON.stringify(n.go))}"`:""}>${n.btn}</a></div>`).join("");
+const needsHTML=()=>NEEDS().map(n=>`<div class="need"><span class="ni" style="color:${n.col}">${ic(n.ic,22)}</span><span class="grow"><b>${esc(n.t)}</b><span class="cap2">${esc(n.d)}</span></span><a class="btn" href="#" data-hk="need" data-or="${n.or}"${n.go?` data-task="${esc(JSON.stringify(n.go))}"`:""}>${n.btn}</a></div>`).join("");
 /* Vega's line for the current step (story mode, guide on) */
 const guideHTML=s=>`<div class="guide"><span class="em" aria-hidden="true">${EMB}</span><p class="bub"><b>Vega</b>${esc(window.LK_STUDENT&&LK_STUDENT.home?s.why:SAY[s.rule])}</p></div>`;
 const guideBtn=()=>HK.story?`<button class="gsw" data-guide aria-pressed="${GUIDE}" title="Turn the guide on or off">${GUIDE?"Guide on":"Guide off"}</button>`:"";

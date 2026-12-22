@@ -7,7 +7,7 @@
 <style>
 /* page-local class names start with pl-/wk-/ex-/ses- or are unique, to stay clear of app.css's generic ones */
 body{overflow:hidden;background:var(--bg)}
-.pl-bg{position:fixed;inset:0;z-index:-1;background:url(img/carina-nebula-complex.jpg) center 30%/cover;filter:brightness(.3) saturate(1.1)}
+.pl-bg{position:fixed;inset:-12%;/* the photo has black edges; keep them off screen */z-index:-1;background:url(img/carina-nebula-complex.jpg) center 30%/cover;filter:brightness(.3) saturate(1.1)}
 .plain .pl-bg{display:none}
 .pl-page{height:100vh;display:grid;grid-template-rows:64px minmax(0,1fr);padding:0 24px 18px;gap:12px}
 .pl-top{display:flex;align-items:center;gap:12px}
@@ -170,6 +170,18 @@ input.bad{border-color:var(--notyet);box-shadow:0 0 0 2px var(--notyet)}
 }
 @media (max-width:1240px){.pl-top .ttl{display:none}.ses-body{grid-template-columns:minmax(0,1fr) 260px}}
 @media (max-height:760px){.step{min-height:54px}}
+/* phones (390 wide): one column that scrolls; the session summary and Start come first */
+@media (max-width:600px){body{overflow:auto}
+ .pl-page{height:auto;min-height:100vh;grid-template-rows:auto auto;padding:0 12px 24px}
+ .pl-top{flex-wrap:wrap;row-gap:10px;padding:10px 0 4px}.pl-top .ttl{font-size:1.1rem}
+ .pl-top .seg{order:5;width:100%;display:flex}.pl-top .seg button{flex:1;justify-content:center;padding:0 .3rem;font-size:14px;white-space:nowrap}
+ .pl-top #sw .lbl,.pl-top #sw .switch>span:not(.tr){display:none}.pl-top #who{white-space:nowrap}
+ .ses-ask{gap:10px}.ses-ask h1{font-size:1.3rem;white-space:normal}
+ .lens{display:flex;flex-wrap:wrap;gap:6px}.lenb{min-width:0;flex:1 1 30%}
+ .ses-body{grid-template-columns:minmax(0,1fr)}.ses-body>:last-child{order:-1}
+ .steps{max-height:none;overflow:visible}
+ .step{grid-template-columns:44px 22px minmax(0,1fr) 52px;column-gap:8px;padding:6px 10px}.step .sw{display:none}
+ .run-body,.wk{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <div class="pl-bg" aria-hidden="true"></div>
 <div class="pl-page">
@@ -184,6 +196,6 @@ input.bad{border-color:var(--notyet);box-shadow:0 0 0 2px var(--notyet)}
  <main id="main" class="pl-main" style="padding:0;margin:0;max-width:none"></main>
 </div>
 <div class="modal" id="modal"></div>
-<script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="home.js"></script><script src="planner.js"></script><script>(function(){let p={};try{p=JSON.parse(localStorage.getItem("lk-profile")||"{}")}catch(e){}const w=document.getElementById("who");if(w)w.textContent=[p.name||(window.LK_STUDENT&&LK_STUDENT.student&&LK_STUDENT.student.name)||"Student",p.cls].filter(Boolean).join(" · ")})()</script>
+<script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="home.js"></script><script src="planner.js"></script><script>(function(){let p={};try{p=JSON.parse(localStorage.getItem("lk-profile")||"{}")}catch(e){}const w=document.getElementById("who");if(w)w.textContent=[p.name||(window.LK_STUDENT&&LK_STUDENT.student&&LK_STUDENT.student.name)||"Student",p.cls].filter(Boolean).join(" · ")})()</script>
 <script>/* show Cmd on a Mac */if(/Mac/.test(navigator.platform)){document.getElementById("undo").title="Undo (Cmd+Z)";document.getElementById("redo").title="Redo (Cmd+Shift+Z)"}</script>
 </body></html>

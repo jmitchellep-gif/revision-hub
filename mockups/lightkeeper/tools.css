@@ -98,7 +98,11 @@ body.lt-open .toolrail button[aria-current]{background:var(--sel)}
 #ltDrawer .fx-scr{position:relative;min-height:112px;padding:22px 14px 10px;border-radius:8px;background:var(--fx-lcd);border:3px solid var(--fx-lcd-edge);color:var(--fx-lcd-ink);font:500 22px/1.25 "Cambria Math","STIX Two Math",Georgia,serif;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
 #ltDrawer .fx-ind{position:absolute;top:3px;left:12px;right:12px;display:flex;gap:14px;font:700 13px var(--font-body);color:var(--fx-lcd-dim)}
 #ltDrawer .fx-ind span:last-child{margin-left:auto}#ltDrawer .fx-ind .cS{visibility:hidden;color:var(--fx-lcd-ink)}#ltDrawer .fx-ind .cS.on{visibility:visible}
-#ltDrawer .cin{min-height:34px;display:flex;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
+#ltDrawer .cin{min-height:58px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;padding:4px 0}
+#ltDrawer .cin>span{flex:none}
+#ltDrawer .fxslot{display:inline-block;width:.6em;height:.8em;border:1px dashed currentColor;vertical-align:middle;margin:1px;box-sizing:border-box}
+#ltDrawer .bx{display:inline-block;width:9px;height:13px;border:1.5px solid currentColor;border-radius:1px;vertical-align:-1px;margin-left:1px}
+#ltDrawer sup .bx{width:7px;height:10px;vertical-align:0}
 #ltDrawer .cout{min-height:34px;text-align:right;font-size:26px;display:flex;align-items:center;justify-content:flex-end}
 #ltDrawer .fx-scr sup{font-size:.62em;vertical-align:.7em;line-height:0}
 #ltDrawer .cf{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.1}
@@ -124,8 +128,8 @@ body.lt-open .toolrail button[aria-current]{background:var(--sel)}
 #ltDrawer .fx-k button:focus-visible,#ltDrawer .fx-pad button:focus-visible,#ltDrawer .fx-shift:focus-visible{outline:3px solid var(--info);outline-offset:2px}
 #ltDrawer .fx-k.s button{min-height:36px;border-radius:10px 10px 12px 12px;background:var(--fx-key-s);color:var(--fx-key-s-ink);font:700 15px var(--font-body)}
 #ltDrawer .fx-k.s button sup{font-size:.8em;vertical-align:.45em;line-height:0}
-#ltDrawer .fx-k.s .cf.sm{font-size:12px;line-height:1}#ltDrawer .fx-k.s .cf.sm>span:first-child{border-bottom-width:1px}
-#ltDrawer .fx-small .fx-k:nth-child(13){grid-column:2}
+#ltDrawer .fx-k.s .cf.sm{font-size:12px;line-height:1}#ltDrawer .cf.sm .bx{width:10px;height:8px;margin:1px 0;display:block}#ltDrawer .cf.sm>span{padding:0 4px}#ltDrawer .fx-k.s .cf.sm>span:first-child{border-bottom-width:1px}
+#ltDrawer .fx-small .fx-k:nth-child(13){grid-column:4}
 #ltDrawer .fx-big button{min-height:50px;border-radius:12px 12px 16px 16px;font:700 22px var(--font-body)}
 #ltDrawer .fx-k.n button{background:var(--fx-key-n);color:var(--fx-key-n-ink)}
 #ltDrawer .fx-k.o button{background:var(--fx-key-o);color:var(--fx-key-n-ink)}
@@ -133,12 +137,12 @@ body.lt-open .toolrail button[aria-current]{background:var(--sel)}
 #ltDrawer .fx-k.g button{background:var(--fx-key-g);color:var(--fx-key-g-ink);font-size:18px}
 #ltDrawer .fx-big .fx-k [data-fx=exp]{font-size:17px}#ltDrawer .fx-big .fx-k [data-fx=ans]{font-size:18px}
 /* fits the drawer on a 700-pixel-tall laptop; roomier on taller screens */
-@media (max-height:899px){#ltDrawer .fx{gap:6px;padding:10px 14px 14px;border-radius:24px 24px 32px 32px}#ltDrawer .fx-scr{min-height:84px;padding:18px 12px 6px;font-size:20px}#ltDrawer .cin,#ltDrawer .cout{min-height:28px}#ltDrawer .cout{font-size:22px}
+@media (max-height:899px){#ltDrawer .fx{gap:6px;padding:10px 14px 14px;border-radius:24px 24px 32px 32px}#ltDrawer .fx-scr{min-height:96px;padding:16px 12px 4px;font-size:20px;gap:0}#ltDrawer .cin{min-height:52px}#ltDrawer .cout{min-height:26px}#ltDrawer .cout{font-size:22px}
  #ltDrawer .fx-pad{width:124px;height:72px}#ltDrawer .fx-pad button{width:36px;height:28px;font-size:14px}#ltDrawer .fx-pad [data-fxm=up]{top:3px;left:44px}#ltDrawer .fx-pad [data-fxm=down]{bottom:3px;left:44px}#ltDrawer .fx-pad [data-fxm=left]{top:22px;left:6px}#ltDrawer .fx-pad [data-fxm=right]{top:22px;right:6px}
- #ltDrawer .fx-shift{min-height:34px}#ltDrawer .fx-small{gap:0 8px}#ltDrawer .fx-k.s button{min-height:30px}#ltDrawer .fx-big{gap:6px 10px;margin-top:2px}#ltDrawer .fx-big button{min-height:40px;font-size:20px}}
-/* pages that add the rail with LKT.rail() get body.has-toolrail: the page keeps ~150 px clear on the right on laptops (its own layout);
-   on phones the rail becomes a bar along the bottom and the page gets room for it here. Clear of the Demo tab on the right edge. */
-body.has-toolrail .toolrail{right:44px}body.lt-open.has-toolrail .toolrail{right:min(714px,100%)}
+ #ltDrawer .fx-shift{min-height:34px}#ltDrawer .fx-small{gap:0 8px}#ltDrawer .fx-k.s button{min-height:30px}#ltDrawer .fx-big{gap:6px 10px;margin-top:2px}#ltDrawer .fx-big button{min-height:37px;font-size:20px}}
+/* pages that add the rail with LKT.rail() get body.has-toolrail: room on the right for the rail on laptops (clear of the Demo tab),
+   a bar along the bottom on phones. The drawer has its own tabs, so the rail hides while it is open. */
+body.has-toolrail{padding-right:156px}body.has-toolrail .toolrail{right:46px}body.lt-open.has-toolrail .toolrail{display:none}
 @media (max-width:600px){body.has-toolrail{padding-right:0;padding-bottom:72px}
  body.has-toolrail .toolrail{top:auto;bottom:0;left:0;right:0!important;transform:none;flex-direction:row;gap:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--panel-solid);border-top:1px solid var(--edge2)}
  body.has-toolrail .toolrail button{flex:1;width:auto;min-height:52px;border:0;flex-direction:row;gap:6px}

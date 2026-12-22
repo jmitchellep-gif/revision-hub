@@ -8,7 +8,7 @@ html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;font-family:
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 canvas.hot{cursor:pointer}canvas:active{cursor:grabbing}
 .mkey{position:absolute;right:12px;bottom:12px;z-index:2;display:grid;grid-template-columns:28px auto;align-items:center;gap:0 8px;padding:6px 12px 6px 6px;border-radius:12px;background:var(--panel);border:1px solid var(--edge);font-size:var(--fs-small);color:var(--ink)}.mkey:empty{display:none}.mkey canvas{position:static;inset:auto;width:28px;height:28px;cursor:default;touch-action:auto}
-@media (max-width:600px){.mkey{grid-template-columns:28px auto;font-size:13px;padding:6px 10px 6px 4px}.mkey canvas{width:28px;height:28px}}
+@media (max-width:600px){.mkey{grid-template-columns:28px auto;font-size:14px;padding:6px 10px 6px 4px}.mkey canvas{width:28px;height:28px}}
 .ctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:2}
 .ctl button{width:var(--tap);height:var(--tap);border-radius:12px;border:1px solid var(--change-edge);background:var(--change);color:var(--ink);font:800 22px/1 var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .ctl button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -317,7 +317,12 @@ if(BG){snap();bakeMask();compose();dirty=1}else{refresh(true);setInterval(refres
 /* key for the star markers (full check, 22 Dec: the colour galaxy had none) */
 if(!BG){const K=document.getElementById("mkey"),main=ctx,rows=[[0,false],[1,false],[2,false],[3,false],[3,true]];
  rows.forEach(([st,fd])=>{const c=document.createElement("canvas"),d=Math.min(2,devicePixelRatio||1)*28/36;c.width=c.height=Math.round(36*d);ctx=c.getContext("2d");ctx.scale(d,d);
-  try{drawStar({st,fd,seed:.5,j:0,s:{t:1}},18,18,1,getComputedStyle(document.documentElement).getPropertyValue("--info").trim())}catch(e){}const l=document.createElement("span");l.textContent=STN[st]+(fd?(GAME?", fading":", needs review"):"");K.append(c,l)});ctx=main}
+  try{drawStar({st,fd,seed:.5,j:0,s:{t:1}},18,18,1,getComputedStyle(document.documentElement).getPropertyValue("--info").trim())}catch(e){}const l=document.createElement("span");l.textContent=STN[st]+(fd?(GAME?", fading":", needs review"):"");K.append(c,l)});
+ /* the gold discovery marker, drawn as on the map */
+ if(GAME&&SUBS.some(sb=>sb.done)){const c=document.createElement("canvas"),d=Math.min(2,devicePixelRatio||1)*28/36;c.width=c.height=Math.round(36*d);const g=c.getContext("2d");g.scale(d,d);g.translate(18,18);const r=8;
+  g.fillStyle="rgba(255,236,170,.95)";g.beginPath();g.arc(0,0,r*.55,0,7);g.fill();g.strokeStyle="rgba(255,226,140,.9)";g.lineWidth=1.4;g.beginPath();g.arc(0,0,r*1.5,0,7);g.stroke();
+  const l=document.createElement("span");l.textContent="Discovery";K.append(c,l)}
+ ctx=main}
 requestAnimationFrame(frame);
 /* --- interaction: drag to pan, wheel/pinch or buttons to zoom, click a star to open it --- */
 const clampS=s=>Math.max(homeS()*.9,Math.min(homeS()*3,s));
