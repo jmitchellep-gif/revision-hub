@@ -48,6 +48,6 @@ It no longer asks for Drive access, because the labs now come from the website.
 ## Not done yet
 
 - Not yet run on Google: real sign-in, 30 students saving at once and loading times can only be measured there.
-- The Radioactivity Lab's own Check results don't save yet.
+- Star checks save once `questions/index.html` loads `live.js`, and lab results once each lab page does (asked for on 22 Dec).
 - The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the hub's Home.
 - Teachers can't yet read or change marks on students' written answers.

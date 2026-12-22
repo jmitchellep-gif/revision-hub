@@ -6,7 +6,7 @@
      for the school Sheet. Nothing leaves the queue until the Sheet confirms it, so a lost connection loses nothing;
    - fills in LK.points and LK_STUDENT from saved results, using the star rules in hub/script/Stars.js.
 
-   Loaded by student.js (first line) and by questions/index.html. See docs/hub.md. No emails or full names reach this file. */
+   Loaded by student.js (first line), and directly by questions/index.html and the lab pages. See docs/hub.md. No emails or full names reach this file. */
 (function () {
   'use strict';
   var top_ = null, w = window;
@@ -139,6 +139,7 @@
     raw.set('hub:lk-rate5', JSON.stringify(rate));
     raw.set('hub:lk-profile', JSON.stringify({ name: st.name, cls: st.cls, board: 'edexcel', target: st.target, extra: st.extra }));
     raw.set('hub:lk-route', st.route);
+    raw.set('hub:lk-student', st.key);     // the labs clear their own saved work when this changes
     raw.set('hub:lk-game', st.story ? 'on' : 'off');
   }
 
