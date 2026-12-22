@@ -243,3 +243,22 @@ body.lt-open .toolrail button[aria-current]{background:var(--sel)}
 .lkp-pill.ed-hl,.rng.ed-hl{position:relative}
 .lkp-tg.ed{align-items:flex-start;padding:8px 12px;min-height:0}
 .blk.ed-hl::after{display:none} /* timetable blocks are small and carry their own tick: ring only */
+/* tools drawer and profile: student text at 16 px or more, 48 px rating targets, nothing runs off a phone (review 22 Dec) */
+#ltDrawer .cap,#ltDrawer .ltpts li,#ltDrawer .ltname b,#ltDrawer .ltmore,#ltDrawer .lttopics button,#ltDrawer .units,.lkp .cap,.lkp-k,.lkp-v,.lkp-uses li,.lkp-never,.lkp-warn,.lkp-note{font-size:var(--fs-small)}
+#ltDrawer .ltpts .pid{font-size:var(--fs-small)}#ltDrawer .ltpts .pid .pr{display:block;font-size:var(--fs-small);font-weight:600}
+#ltDrawer .ltpts li{grid-template-columns:5.2em minmax(0,1fr) auto}
+#ltDrawer .ltseg button{font-size:16px}#ltDrawer .lttopics button{min-height:44px}
+.rpick{gap:4px}.rpick button{min-height:48px;min-width:44px;font-size:16px}
+.lkp-grades button small{font-size:var(--fs-small)}.lkp-pill b{font-size:16px}
+#ltDrawer .mhead .btn{min-height:44px}
+.pbook{font-size:16px}.ps{font-size:17.5px}.pn{font-size:16px}
+@media (max-width:600px){
+ .drawer.lt{top:0;width:100%}
+ .pbk td{white-space:normal}.pbk tr:not(.wide) td{display:block;width:auto!important;border-bottom:0;padding:6px 6px 2px}.pbk tr:not(.wide) td+td{padding:0 6px 9px;border-bottom:1px solid #a6a6a6}
+ .pbk .pws{padding-left:0;white-space:normal}
+ #ltDrawer .ltpts li{grid-template-columns:minmax(0,1fr);gap:4px}#ltDrawer .ltpts li .pid{grid-column:1}#ltDrawer .ltpts .pid .pr{display:inline;margin-left:8px}.rp2{align-items:flex-start}
+ .lth{flex-wrap:wrap}.rpick button{min-width:44px}
+ .units td.sym{white-space:normal}
+}
+/* the Demo tab steps aside while the tools drawer is open, so it never covers the drawer */
+body.lt-open .lkd-pill{display:none}

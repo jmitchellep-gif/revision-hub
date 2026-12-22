@@ -21,9 +21,9 @@ const log=(from,to)=>{try{const L=JSON.parse(localStorage.getItem("lk-target-log
 /* top-bar pill: name, then course and board on a second line, because students forget which they're on */
 const pill=()=>{const r=ROUTES[route()];return `<button class="pill lkp-pill ed-hl" data-lkp-open title="Your profile">${ic("user",18)}<span><b>${esc(P.name)}</b><small>${r[3]}</small></span></button>`};
 
-const uses=st=>[st?`How much evidence lights a ${HK.W("star")}, and when your rocket can launch.`:"How much evidence marks a topic as secure, and when the next stage unlocks.",
+const uses=st=>[st?`How much evidence lights a ${HK.W("star")}.`:"How much evidence marks a topic as secure.",
  "Where your questions and skill ladders start. They then adapt to how you actually do.",
- "Which next steps come first. For example, a higher target brings in 6-mark questions sooner."];
+ "Which next steps come first."];
 const markText=(g,st)=>{const R=window.CosmosStars,L=R.lightMark(g),M=R.RULES.strong;return st?`At grade ${g}, a ${HK.W("star")} lights at ${L}%. For every target, ${M}% makes it a main-sequence star.`:`At grade ${g}, a key idea is secure at ${L}%. For every target, ${M}% makes it strong.`};
 function gradeHTML(){const st=HK.story,cur=P.target,first=cur==null,dir=G==null||cur==null?0:Math.sign(G-cur);
  return `<div class="lkp-ex"><p class="lkp-lead">Your target grade is the grade you're <b>aiming for</b>. It is not a prediction, and it makes no difference to what you get in the exam. You can change it at any time.</p>
@@ -39,7 +39,7 @@ function mainHTML(){const r=D.route,st=HK.story;
  return `<label class="lkp-row"><span class="lkp-k">Name</span><input class="lkp-in" id="lkpName" value="${esc(D.name)}" maxlength="24" autocomplete="off"></label>
  <div class="lkp-row"><span class="lkp-k">Class</span><span class="lkp-v">${esc(D.cls)} <span class="mut">· set by your teacher</span></span></div>
  <div class="lkp-row"><span class="lkp-k">Course</span><span class="grow"><span class="ltseg lkp-seg" role="radiogroup" aria-label="Course">${Object.entries(ROUTES).map(([k,v])=>`<button role="radio" data-lkp-r="${k}" aria-checked="${r===k}" aria-pressed="${r===k}">${v[0]} <small>${v[1]}</small></button>`).join("")}</span><span class="cap lkp-cap">${ROUTES[r][2]}</span></span></div>
- <div class="lkp-row"><span class="lkp-k">Exam board</span><span class="lkp-v">${BOARDS[D.board]} <span class="mut">· more boards later</span></span></div>
+ <div class="lkp-row"><span class="lkp-k">Exam board</span><span class="lkp-v">${BOARDS[D.board]}</span></div>
  <div class="lkp-row"><span class="lkp-k">Target grade</span><button class="grow lkp-tg ed" data-lkp="grade" title="Change your target grade"><b class="lkp-big">${D.target??"–"}</b><span class="cap lkp-cap">The grade you're aiming for. It sets the challenge, never your scores.</span></button></div>
  <div class="lkp-row"><span class="lkp-k">Extra time</span><span class="grow"><button class="switch lkp-story" role="switch" aria-checked="${!!D.extra}" data-lkp="extra"><span class="tr"></span><span>${D.extra?"Yes: timed reviews give me 25% more time":"No"}</span></button></span></div>
  <div class="lkp-row"><span class="lkp-k">Story mode</span><span class="grow"><button class="switch lkp-story" role="switch" aria-checked="${D.story}" data-lkp="story"><span class="tr"></span><span>${D.story?"On: galaxy, words and rewards":"Off: plain view"}</span></button></span></div>`}
@@ -52,15 +52,16 @@ function html(){const g=VIEW==="grade",cur=P.target,dir=G==null||cur==null?0:Mat
  <footer class="hkp-f"><button class="btn quiet" data-lkp="cancel">${g&&CONFIRM?"Keep "+cur:g&&P.target!=null&&OPEN!=="grade"?"Back":"Cancel"}</button><span class="mut"></span><button class="btn ${g&&CONFIRM&&dir<0?"":"done"}" data-lkp="done" ${g&&G==null?"disabled":""}>${doneTxt}</button></footer></div>`}
 
 function render(){let el=document.getElementById("lkProfile");if(!OPEN){if(el)el.remove();return}
- if(!el){el=document.createElement("div");el.id="lkProfile";document.body.appendChild(el)}el.innerHTML=html();const w=el.querySelector(".lkp-warn,.lkp-note");if(w)w.scrollIntoView({block:"nearest"})}
+ if(!el){el=document.createElement("div");el.id="lkProfile";document.body.appendChild(el)}const fk=document.activeElement&&el.contains(document.activeElement)?(document.activeElement.dataset.lkpG?"[data-lkp-g='"+document.activeElement.dataset.lkpG+"']":document.activeElement.dataset.lkp?"[data-lkp='"+document.activeElement.dataset.lkp+"']":null):null;
+ el.innerHTML=html();{const f=(fk&&el.querySelector(fk+":not([disabled])"))||(!el.contains(document.activeElement)&&el.querySelector("[data-lkp-g][aria-checked=true],[data-lkp=done]:not([disabled]),button"));if(f&&f!==document.activeElement)f.focus()}const w=el.querySelector(".lkp-warn,.lkp-note");if(w)w.scrollIntoView({block:"nearest"})}
 /* open(): the profile. open("grade"): straight to the target grade (first visit, or the spec list's target link). */
 function open(v){D={...P,route:route(),story:HK.story};CONFIRM=false;G=P.target;VIEW=v==="grade"?"grade":"main";OPEN=v==="grade"?"grade":true;render();
- const f=$(".lkp [data-lkp=done]");if(f)f.focus()}
-function close(){OPEN=false;render()}
+ BACK=document.activeElement;const f=$(".lkp [data-lkp=done]:not([disabled])")||$(".lkp [data-lkp-g][aria-checked=true]")||$(".lkp [data-lkp-g]")||$(".lkp button");if(f)f.focus()}
+let BACK=null;
+function close(){OPEN=false;render();if(BACK&&BACK.focus&&document.contains(BACK))BACK.focus();BACK=null}
 function commitGrade(){const from=P.target,to=G;if(to==null)return false;
  if(from!=null&&to!==from&&!CONFIRM){CONFIRM=true;render();return false}
- if(from!==to){P.target=to;D.target=to;if(from!=null)log(from,to);save();const m=from==null?`Target grade set to <b>${to}</b>.`:to<from?`Target lowered to <b>${to}</b>. Your teacher can see this change.`:`Target raised to <b>${to}</b>.`;
-  try{sessionStorage.setItem("lkp-msg",m)}catch(e){}setTimeout(()=>location.reload(),0)}
+ if(from!==to){P.target=to;D.target=to;if(from!=null)log(from,to);save();  setTimeout(()=>location.reload(),0)}
  return true}
 function done(){if(VIEW==="grade"){if(!commitGrade())return;if(OPEN==="grade"){close();return}VIEW="main";CONFIRM=false;render();return}
  const nm=($("#lkpName")||{}).value;D.name=(nm||"").trim()||P.name;
@@ -68,7 +69,7 @@ function done(){if(VIEW==="grade"){if(!commitGrade())return;if(OPEN==="grade"){c
  P.name=D.name;P.route=D.route;P.extra=!!D.extra;save();close();
  if(D.story!==HK.story)HK.setStory(D.story)
  if(window.LKT&&LKT.refresh)LKT.refresh();HK.fire();
- if(ch.length)HK.toast("Profile saved: "+ch.join(", ")+".")}
+}
 function cancel(){if(VIEW==="grade"){if(CONFIRM){CONFIRM=false;G=P.target;render();return}if(OPEN==="grade"){close();return}VIEW="main";render();return}close()}
 
 document.addEventListener("click",e=>{
@@ -82,9 +83,10 @@ document.addEventListener("click",e=>{
  else if(k==="extra"){const nm=$("#lkpName");if(nm)D.name=nm.value;D.extra=!D.extra;render()}
  else if(k==="story"){const nm=$("#lkpName");if(nm)D.name=nm.value;D.story=!D.story;render()}});
 document.addEventListener("keydown",e=>{if(!OPEN)return;if(e.key==="Escape"){e.preventDefault();cancel()}
+ else if(e.key==="Tab"){const f=[...document.querySelectorAll(".lkp button:not([disabled]),.lkp input")];if(!f.length)return;const i=f.indexOf(document.activeElement);
+  if(i<0||(!e.shiftKey&&i===f.length-1)||(e.shiftKey&&i===0)){e.preventDefault();f[i<0||!e.shiftKey?0:f.length-1].focus()}}
  else if(e.key==="Enter"&&!e.target.closest("button")){e.preventDefault();done()}},true);
-/* message carried over the reload after a target change (the galaxy recomputes with the new thresholds) */
-try{const m=sessionStorage.getItem("lkp-msg");if(m){sessionStorage.removeItem("lkp-msg");setTimeout(()=>HK.toast(m),400)}}catch(e){}
 /* first visit with no target: ask once, with the full explanation */
-if(P.target==null)setTimeout(()=>open("grade"),600);
+let asked=false;try{asked=!!localStorage.getItem("lk-target-asked")}catch(e){}
+if(P.target==null&&!asked)setTimeout(()=>{try{localStorage.setItem("lk-target-asked","1")}catch(e){}open("grade")},600);
 return {open,close,pill,route,timeFactor:()=>P.extra?EXTRA:1,get:()=>({...P,route:route()})}})();

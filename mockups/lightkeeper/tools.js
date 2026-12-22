@@ -45,7 +45,7 @@ const bookletHTML=()=>`<div class="ltlist"><div class="pbook" aria-label="Equati
  <p>These equations may be required for both International GCSE Physics (4PH1) and International GCSE Combined Science (4SD0) papers.</p>${bkT(BK1)}
  ${ROUTE()==="4PH1"?`<p>The equations on the following page will only be required for International GCSE Physics.</p><hr>
  <p>These additional equations may be required in International GCSE Physics papers 2P and 2PR.</p>${bkT(BK2)}`:""}
- <p><b>END OF EQUATION LIST</b></p></div><p class="cap" style="margin-top:10px">Pearson's 4PH1 Equation Booklet, exactly as given in the exam (June 2026 papers).</p></div>`;
+ <p><b>END OF EQUATION LIST</b></p></div><p class="cap" style="margin-top:10px">Pearson's equation list, exactly as given in the exam.</p></div>`;
 let EQV="eq",TOOL=0,VIEW="grouped",TOPIC=1,OPENST=null,CALC="",CANS="",CJUST=false,UNDO=[];
 try{const v=JSON.parse(localStorage.getItem("lk-tools")||"null");if(v){TOOL=v.t;VIEW=v.v;TOPIC=v.p}}catch(e){}
 const save=()=>{try{localStorage.setItem("lk-tools",JSON.stringify({t:TOOL,v:VIEW,p:TOPIC}))}catch(e){}};
@@ -74,24 +74,25 @@ function press(k){const fn={"sin":"sin(","sin⁻¹":"sin⁻¹(","√":"√(","x�
 function specHTML(){const T=HK.TOPICS,stars=HK.S.filter(s=>s.t===TOPIC),seg=(k,l)=>`<button data-sv="${k}" aria-pressed="${VIEW===k}">${l}</button>`;
  const head=`<div class="ltseg">${seg("grouped",HK.story?"Grouped into stars":"Grouped")}${seg("simple","Simplified")}${seg("edexcel","Edexcel wording")}</div>
   <div class="lttopics">${T.map(t=>`<button data-tp="${t.i}" aria-pressed="${TOPIC===t.i}"><i style="background:${HK.story?t.hue:"var(--info)"}"></i>${esc(t.short)}</button>`).join("")}</div>
-  <div class="ltundo"><span class="cap">${VIEW==="grouped"?"Rate each "+HK.W("star")+" 1 to 5. A 3, or Show me the points, lets you rate its points one by one.":"Rate each point 1 to 5. Each "+HK.W("star")+" takes its lowest point."}</span><button class="btn quiet" data-lt="undo" ${UNDO.length?"":"disabled"} title="Undo (Ctrl+Z)">${ic("swap",16)}Undo</button></div>`;
+  <div class="ltundo"><span class="grow"></span><button class="btn quiet" data-lt="undo" ${UNDO.length?"":"disabled"} title="Undo (Ctrl+Z)">${ic("swap",16)}Undo</button></div>`;
  let body;
  if(VIEW==="grouped")body=stars.map(s=>{const r=starR(s),open=OPENST===s.id||r===3;return `<div class="ltstar${open?" open":""}"><div class="lth"><button class="ltname" data-st="${s.id}" aria-expanded="${open}">${ic("go",14)}<b>${esc(s.n)}</b><span class="cap"><span class="lvt b-${band(r)||"n"}">${esc(lvTxt(r))}</span> · ${s.pts.join(", ")}</span></button>${picker(s.id,r)}</div>
   ${!open&&s.pts.length>1?`<button class="ltmore" data-st="${s.id}">Not sure? Show me the points</button>`:""}
   ${open?`<ul class="ltpts">${s.pts.map(id=>{const p=pt(id);return `<li><span class="pid">${id}</span><span class="grow">${esc(p.k)}<span class="cap lvt b-${band(rp(p))||"n"}" style="display:block">${esc(lvTxt(rp(p)))}</span></span>${picker(id,rp(p))}</li>`}).join("")}</ul>`:""}</div>`}).join("");
  else{const subs=[...new Set(P.filter(p=>p.t===TOPIC&&!/\.1$/.test(p.id)).map(p=>p.s))];
-  body=subs.map(sb=>`<h3 class="eqh">${esc(sb)}</h3><ul class="ltpts flat">${P.filter(p=>p.t===TOPIC&&p.s===sb&&!/\.1$/.test(p.id)).map(p=>`<li><span class="pid">${p.id}${p.pr?' <span class="cap">practical</span>':""}</span><span class="grow">${VIEW==="edexcel"?esc(p.o):`<b>${esc(p.k)}</b><span class="cap" style="display:block">${esc(p.m||"")}</span>`}</span><span class="rp2">${picker(p.id,rp(p))}<span class="cap lvt b-${band(rp(p))||"n"}">${esc(lvTxt(rp(p)))}</span></span></li>`).join("")}</ul>`).join("")}
+  body=subs.map(sb=>`<h3 class="eqh">${esc(sb)}</h3><ul class="ltpts flat">${P.filter(p=>p.t===TOPIC&&p.s===sb&&!/\.1$/.test(p.id)).map(p=>`<li><span class="pid">${p.id}${p.pr?'<span class="cap pr">practical</span>':""}</span><span class="grow">${VIEW==="edexcel"?esc(p.o):`<b>${esc(p.k)}</b><span class="cap" style="display:block">${esc(p.m||"")}</span>`}</span><span class="rp2">${picker(p.id,rp(p))}<span class="cap lvt b-${band(rp(p))||"n"}">${esc(lvTxt(rp(p)))}</span></span></li>`).join("")}</ul>`).join("")}
  return head+`<div class="ltlist">${body}</div>`}
 function html(){const tabs=[["calc","Calculator"],["paper","Equations"],["book","Specification"]];
- return `<div class="mhead" style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--edge)"><h2 style="flex:1;margin:0">Tools</h2></div>
+ return `<div class="mhead" style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--edge)"><h2 style="flex:1;margin:0">Tools</h2><button class="btn done" data-lt="close">Done</button></div>
  <div class="ltbody"><div class="ltseg main" role="tablist">${tabs.map(([i,n],k)=>`<button role="tab" data-tool="${k}" aria-selected="${TOOL===k}">${ic(i,18)}${n}</button>`).join("")}</div>
- ${TOOL===0?`<div class="calc"><div class="scr" id="ltScr" role="status">${esc(CALC)||"0"}</div>${CKEYS.map(([k,c])=>`<button data-k="${k}" class="${c}">${k}</button>`).join("")}<div class="cap" id="ltAns" style="grid-column:1/-1;text-align:right">${CANS!==""?"Ans = "+esc(CANS):""}</div></div><p class="cap" style="margin-top:10px">Only what 4PH1 needs: standard form, powers, roots and sine (degrees). Keys work too.</p>`
- :TOOL===1?`<div class="ltseg"><button data-eqv="eq" aria-pressed="${EQV==="eq"}">Exam equation list</button><button data-eqv="units" aria-pressed="${EQV==="units"}">Units and prefixes (ours)</button></div>${EQV==="units"?`<div class="ltlist"><p class="cap" style="margin:0 0 8px">Our own help sheet. Not part of the exam booklet.</p>${UNITS.map(([g,L])=>`<h3 class="eqh">${g}</h3><table class="units">${L.filter(r=>!r[3]||ROUTE()==="4PH1").map(([q,n,sy,po])=>`<tr${po?' class="po"':""}><td>${q}${po?' <span class="cap">Physics only</span>':""}</td><td>${n}</td><td class="sym">${sy}</td></tr>`).join("")}</table>`).join("")}<h3 class="eqh">Prefixes</h3><table class="units">${PREF.map(([n,sy,v])=>`<tr><td>${n}</td><td class="sym">${sy}</td><td class="sym">${v}</td></tr>`).join("")}</table></div>`:bookletHTML()}`
+ ${TOOL===0?`<div class="calc"><div class="scr" id="ltScr" role="status">${esc(CALC)||"0"}</div>${CKEYS.map(([k,c])=>`<button data-k="${k}" class="${c}">${k}</button>`).join("")}<div class="cap" id="ltAns" style="grid-column:1/-1;text-align:right">${CANS!==""?"Ans = "+esc(CANS):""}</div></div>`
+ :TOOL===1?`<div class="ltseg"><button data-eqv="eq" aria-pressed="${EQV==="eq"}">Exam equation list</button><button data-eqv="units" aria-pressed="${EQV==="units"}">Units and prefixes</button></div>${EQV==="units"?`<div class="ltlist"><p class="cap" style="margin:0 0 8px">Not part of the exam booklet.</p>${UNITS.map(([g,L])=>`<h3 class="eqh">${g}</h3><table class="units">${L.filter(r=>!r[3]||ROUTE()==="4PH1").map(([q,n,sy,po])=>`<tr${po?' class="po"':""}><td>${q}${po?' <span class="cap">Physics only</span>':""}</td><td>${n}</td><td class="sym">${sy}</td></tr>`).join("")}</table>`).join("")}<h3 class="eqh">Prefixes</h3><table class="units">${PREF.map(([n,sy,v])=>`<tr><td>${n}</td><td class="sym">${sy}</td><td class="sym">${v}</td></tr>`).join("")}</table></div>`:bookletHTML()}`
  :specHTML()}</div>`}
 function render(){const d=$("#ltDrawer");if(d)d.innerHTML=html()}
 function open(i){if(i!=null)TOOL=i;save();let d=$("#ltDrawer");if(!d){d=document.createElement("aside");d.id="ltDrawer";d.className="drawer lt";d.setAttribute("aria-label","Tools");document.body.appendChild(d)}
- render();requestAnimationFrame(()=>{d.classList.add("open");document.body.classList.add("lt-open")})}
-function close(){const d=$("#ltDrawer");if(d)d.classList.remove("open");document.body.classList.remove("lt-open")}
+ if(!d.classList.contains("open"))BACK=document.activeElement;render();requestAnimationFrame(()=>{d.classList.add("open");document.body.classList.add("lt-open");const f=d.querySelector("[data-tool][aria-selected=true]")||d.querySelector("button");if(f)f.focus()})}
+let BACK=null;
+function close(){const d=$("#ltDrawer");if(d)d.classList.remove("open");document.body.classList.remove("lt-open");if(BACK&&BACK.focus&&document.contains(BACK))BACK.focus();BACK=null}
 document.addEventListener("click",e=>{const o=e.target.closest("[data-lt-open]");if(o){e.preventDefault();e.stopPropagation();const i=+o.dataset.ltOpen;const d=$("#ltDrawer");if(d&&d.classList.contains("open")&&TOOL===i)close();else open(i);return}
  const d=$("#ltDrawer");if(!d||!d.classList.contains("open"))return;
  if(!e.target.closest("#ltDrawer")){if(!e.target.closest(".toolrail,.toast"))close();return}
@@ -103,9 +104,11 @@ document.addEventListener("click",e=>{const o=e.target.closest("[data-lt-open]")
  if(b.dataset.sv){VIEW=b.dataset.sv;save();return render()}
  if(b.dataset.tp){TOPIC=+b.dataset.tp;save();return render()}
  if(b.dataset.st){OPENST=OPENST===b.dataset.st?null:b.dataset.st;return render()}
- if(b.dataset.rate){const key=b.dataset.key,s=HK.S.find(x=>x.id===key),ids=s?s.pts:[key],n=+b.dataset.rate;setR(ids,n);if(s&&n===3)OPENST=s.id;render();HK.toast(`Rating saved: <b>${esc(s?s.n:key)}</b> · ${esc(lvTxt(n))}`)}},true);
+ if(b.dataset.rate){const key=b.dataset.key,s=HK.S.find(x=>x.id===key),ids=s?s.pts:[key],n=+b.dataset.rate;setR(ids,n);if(s&&n===3)OPENST=s.id;render()}},true);
 document.addEventListener("keydown",e=>{const d=$("#ltDrawer");if(!d||!d.classList.contains("open"))return;
  if(e.key==="Escape"){close();return}
+ if(e.key==="Tab"){const f=[...d.querySelectorAll("button:not([disabled]),input,[tabindex]:not([tabindex='-1'])")];if(!f.length)return;const i=f.indexOf(document.activeElement);
+  if(i<0||(!e.shiftKey&&i===f.length-1)||(e.shiftKey&&i===0)){e.preventDefault();f[i<0||!e.shiftKey?0:f.length-1].focus()}return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&TOOL===2){e.preventDefault();undo();return}
  if(TOOL!==0||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=/^[0-9]$/.test(e.key)?e.key:CKB[e.key];if(!k)return;e.preventDefault();press(k)});
 return {open,close,starR,LV5,band,route:ROUTE,setRoute,refresh:render};
