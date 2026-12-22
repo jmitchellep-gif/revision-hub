@@ -127,7 +127,10 @@
     h += '<section class="panel topic" id="open"><h2>' + emblem(open) + TOPICS[open] + '</h2>';
     if (o.teacher) h += '<div class="then"><div><span>' + esc(o.teacher.name) + '<br>' + date(o.teacher.t) + '</span>' + still({ state: 'judged', pct: o.teacher.pct }) + '</div><svg class="to" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h25M20 1l6 6-6 6"/></svg><div><span>Website<br>since then</span>' + still(o.since) + '</div></div>';
     if (R.sure(o.conf, o)) h += '<p class="note">' + WARN + 'Confident, but scoring ' + o.pct + '%</p>';
-    h += '<table><thead><tr><th>Key idea</th><th>Score</th><th>Star</th><th>Confidence</th></tr></thead><tbody>' + ideas.map(function (x) {
+    // Say so when every score below comes from a teacher-marked paper and none from the website
+    var worked = ideas.filter(function (x) { return s.stars[x.id].state !== 'none'; });
+    var allTest = worked.length > 0 && worked.every(function (x) { return s.stars[x.id].from !== 'website'; });
+    h += '<table><thead><tr><th>Key idea</th><th>' + (allTest ? 'Test score' : 'Score') + '</th><th>Star</th><th>Confidence</th></tr></thead><tbody>' + ideas.map(function (x) {
       var b = s.stars[x.id], lit = b.stage >= 2;
       return '<tr' + (view.hit === x.id ? ' class="hit"' : '') + '><th scope="row">' + idea(x) + (o.from === 'website' && b.from === 'teacher' ? '<small>' + esc(b.teacher.name) + '</small>' : '') + '</th><td>' + still(b) + '</td><td><span role="img" aria-label="' + (lit ? 'Lit' : 'Not lit') + '">' + (lit ? STAR.replace('"st"', '"st on"') : STAR) + '</span></td><td>' + (b.level ? conf(b.level) + '<b>' + b.level + '</b></span>' : '<span class="conf"><b>–</b></span>') + '</td></tr>';
     }).join('') + '</tbody></table></section></div>';

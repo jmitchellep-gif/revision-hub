@@ -20,7 +20,7 @@ h1:focus{outline:0}
 .crumb .up{color:var(--lt-link);padding-right:6px}.crumb .up:hover{text-decoration:underline;text-underline-offset:4px}
 .crumb .pick{gap:8px}.crumb .pick.only{padding:0 14px 0 8px}
 .chev{width:12px;height:8px;fill:currentColor}
-.menu{position:absolute;z-index:30;top:52px;left:0;min-width:210px;max-height:min(440px,70vh);overflow:auto;background:var(--lt-card);border:1px solid var(--lt-line);border-radius:16px;box-shadow:var(--lt-shadow-menu);padding:8px;font:600 16px/23px var(--font-body)}
+.menu{scroll-margin-bottom:12px;position:absolute;z-index:30;top:52px;left:0;min-width:210px;max-height:min(440px,70vh);overflow:auto;background:var(--lt-card);border:1px solid var(--lt-line);border-radius:16px;box-shadow:var(--lt-shadow-menu);padding:8px;font:600 16px/23px var(--font-body)}
 .menu button,.menu label{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;padding:0 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
 .menu button:hover,.menu label:hover{background:var(--lt-mist)}
 .menu [aria-current=true]{background:var(--lt-select)}
@@ -135,3 +135,4 @@ button.bx:focus-visible{outline:3px solid var(--lt-main);outline-offset:2px;posi
 @media(max-width:1100px){.pair{grid-template-columns:minmax(0,1fr)}.topics{position:static}#open{scroll-margin-top:8px}}
 @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.last{flex-basis:100%;border:0;padding:0}.first{font-size:20px}.first button{font-size:16px}.pair .panel{padding:16px}.then{flex-wrap:wrap}.then>div{flex-basis:100%}.to{display:none}.topic td .bx{width:76px}.topic tr>*+*{padding-left:8px}.topic tbody th{font-size:16px}.topic td .conf{gap:5px}.topic .dots i{width:7px;height:7px}.topic .dots{gap:2px}.topic td:last-child,.topic th:last-child{min-width:86px}.topic td .bx.early{font-size:14px;gap:3px;width:82px}.topic thead th{font-size:14px;letter-spacing:-.02em}.topic thead th:last-child{padding-left:14px}}
 @media(max-width:350px){.topic .dots{display:none}.topic td:last-child,.topic th:last-child{min-width:0}}
+@media(max-width:600px){.bx.early{font-size:13px;gap:3px}.topic td .bx.early{font-size:13px}.card .bx.early{font-size:13px}}
