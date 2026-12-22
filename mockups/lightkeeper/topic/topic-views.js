@@ -45,7 +45,7 @@ function rich(t){
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
   // a number never parts from its unit at a line end; "m / s" printed as "m/s"
-  t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) ?x ?(?=\d)/g, "$1 × ").replace(/\b(mm|cm|km|m|s)([23])\b/g, "$1<sup>$2</sup>").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
+  t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) ?x ?(?=\d)/g, "$1 × ").replace(/\b(mm|cm|km|m|s)([23])\b/g, "$1<sup>$2</sup>").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\S) ([×÷]) (?=[\w(.])/g, "$1&nbsp;$2&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
   return t.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
     return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="nst"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>'; });
 }
@@ -279,13 +279,10 @@ function renderPart(s, pid){
   var ask = '<div class="qtext" data-check="question">' + para(tx[1]) + '</div>';
   var left = ctx, right = "";
   if (mcq){
-    right = '<section class="box qbox abox' + (st.committed ? '' : ' fitbox') + '">' + ask + answerHTML(p, st, st.committed);
-    right += '<div class="acts">' + (st.committed ? afterBtns(s, nx) : '<button class="btn main" data-commit' + (st.pick ? "" : " disabled") + '>Check</button>') + '</div></section>';
-    if (st.committed){
-      var ok = st.pick === p.key;
-      right += progressHTML(s, st) +
-        '<section class="box result ' + (ok ? "ok" : "no") + '"><h2>' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time: the answer is " + esc(p.key)) + '</h2>' + examinerHTML(p) + '</section>';
-    }
+    var ok = st.pick === p.key;
+    right = '<section class="box qbox abox fitbox' + (st.committed ? ' open' : '') + '">' + ask + answerHTML(p, st, st.committed);
+    right += '<div class="acts">' + (st.committed ? afterBtns(s, nx) + '<span class="verdict ' + (ok ? "ok" : "no") + '">' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time: the answer is " + esc(p.key)) + '</span>' : '<button class="btn main" data-commit' + (st.pick ? "" : " disabled") + '>Check</button>') + '</div></section>';
+    if (st.committed){ var ex = examinerHTML(p); right += progressHTML(s, st) + (ex ? '<section class="box">' + ex + '</section>' : ''); }
   } else if (!st.committed){
     right = '<section class="box qbox abox fitbox">' + ask + answerHTML(p, st, false) + '<div class="acts"><button class="btn main" data-commit>' + (onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' +
       (onPaper(p) ? '' : '<span class="small">You can\'t change your answer after this.</span>') + '</div></section>';
@@ -318,7 +315,7 @@ var PART_KEY = "";
 function fitSplit(){ var q = $(".qsplit"), w = $(".wrap"); if (w) w.classList.toggle("fit", !!q); if (q) q.style.setProperty("--qtop", Math.max(0, q.getBoundingClientRect().top + window.scrollY) + "px"); }
 // a column or question box with more below fades at its foot until scrolled to the end, so cut-off text never looks finished
 function moreCue(){
-  document.querySelectorAll(".qside,.aside,.fitbox>.qtext").forEach(function(e){
+  document.querySelectorAll(".qside,.fitbox>.qtext").forEach(function(e){
     var set = function(){ e.classList.toggle("more", e.scrollHeight - e.clientHeight - e.scrollTop > 4); };
     if (!e._cue){ e._cue = 1; e.addEventListener("scroll", set, {passive: true}); }
     set();

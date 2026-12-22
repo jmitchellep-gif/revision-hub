@@ -349,15 +349,32 @@ input,select,textarea,button{font:inherit}
 }
 @media (min-width:1000px){
  /* before Commit the answer column never scrolls: a long question shrinks and scrolls on its own, the box and button stay put */
- .aside:has(.fitbox){overflow:hidden}
+ .aside:has(.fitbox:not(.open)){overflow:hidden}
+ .aside .fitbox.open{flex-shrink:0}
  .aside .fitbox{display:flex;flex-direction:column;min-height:0}
+ /* the answer box gives up height first (to 90px), the question only after that */
  .aside .fitbox>.qtext{flex:0 1 auto;min-height:96px;overflow-y:auto;overscroll-behavior:contain}
- .aside .fitbox>textarea.ans{flex:0 4 auto;min-height:110px}
+ .aside .fitbox>textarea.ans{flex:0 100 auto;min-height:76px}
  .aside .fitbox>.opts{flex:0 1 auto;min-height:120px;overflow-y:auto}
  .aside .fitbox>*{flex-shrink:0}
  .aside .fitbox>.qtext,.aside .fitbox>.opts{flex-shrink:1}
- .aside .fitbox .acts{position:static;margin:12px 0 0;padding:0;border:0;background:none}
+ .aside .fitbox>textarea.ans{flex-shrink:100}
+ .aside .fitbox .acts{position:static;margin:10px 0 0;padding:0;border:0;background:none}
 }
 @media (min-width:1000px){
- .qside.more,.aside.more,.fitbox>.qtext.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
+ .qside.more,.fitbox>.qtext.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
 }
+@media (min-width:1000px){
+ .backlink{min-height:32px}
+ .qside .qfig img{max-height:calc(100vh - var(--qtop, 220px) - 90px);width:auto;max-width:calc(100% - 16px)}
+}
+.fin label{white-space:nowrap}
+.fin .tx{flex:1 1 90px;min-width:0}
+.mfoot .sure p{font-size:var(--fs-small)}
+.mfoot .sure .acts{display:flex;gap:10px;flex-wrap:wrap;margin:0}
+.verdict{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.verdict svg{width:22px;height:22px}
+.verdict.ok svg{color:var(--ok, #0072B2)} .verdict.no svg{color:var(--no, #D55E00)}
+.mfoot .sure{border:0;padding:0;margin:0;background:none}
+.mfoot .sure .btn{padding-left:16px;padding-right:16px}
+.fin{flex-wrap:wrap}

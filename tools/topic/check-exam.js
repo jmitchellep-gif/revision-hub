@@ -63,7 +63,7 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
     // multiple choice
     if (mcq) {
       await page.goto(BASE + "#" + mcq.star + "/exam/" + encodeURIComponent(mcq.id)); await page.waitForSelector("[data-pick]");
-      await page.click("[data-pick='" + mcq.key + "']"); await page.click("[data-commit]"); await page.waitForSelector(".result");
+      await page.click("[data-pick='" + mcq.key + "']"); await page.click("[data-commit]"); await page.waitForSelector(".verdict");
       await over("multiple choice result"); await shot("5-mcq");
     }
     // calculation that marks itself: right final value = full marks; wrong = tick the method points
