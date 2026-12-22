@@ -101,6 +101,16 @@ The full set of quiz questions, the full set of exam questions, the new simulati
 - No instruction text or hints. Hover detail goes beside the label already there, never over it or repeating it.
 - Pop-ups have no ×: they close on Done, Esc or a click outside. The side tools drawer is the exception.
 - Unbuilt areas open the one "Under construction" card.
+- **Calculations are laid out in this order** (John, 22 Dec): formula, substitute, rearrange, answer with its unit. Numbers go in before anything is rearranged. If nothing needs rearranging, skip that step. One step per line, with the = signs lined up:
+
+  ```
+   V = I × R
+  12 = 2.0 × R
+   R = 12 ÷ 2.0
+   R = 6.0 Ω
+  ```
+
+  This covers all our own working: questions, Learn cards, labs, core skills and guided marking. Pearson's mark schemes stay as printed. It is about how we set working out, and doesn't change how students are marked.
 - Only three tools: Calculator, Equations, Specification. The equation list matches Pearson's exactly, and equations are never recalled.
 - Key terms appear in feedback after an answer, never as a lookup during a question. Command-word hints appear in Learn only.
 

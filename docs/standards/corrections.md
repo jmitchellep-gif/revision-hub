@@ -26,6 +26,7 @@
 | T1 | Text is comfortably big on a laptop. 16 px body text on a lesson page was too small | 22 Dec | Yes |
 | T2 | No more words than the task needs. Ask of every line: would a student miss it? | 22 Dec | |
 | T3 | Worked calculations line up on the = sign, with **every** = in one column. Don't run two = signs along a line: put the next step on a new line | 16 and 22 Dec | Yes |
+| T3a | Our working goes formula, substitute, rearrange, answer with its unit. Never rearrange before substituting. Pearson's mark schemes stay as printed | 22 Dec | |
 | T4 | An equation, in words, symbols or nuclides, never breaks across lines at any size | 15 and 16 Dec | Yes |
 | T5 | No instruction text or hints, such as "Show this arm's stars" | 16 Dec, repeated | |
 | T6 | A spec point shows as one line, without a second "what this means" line | 15 Dec | |

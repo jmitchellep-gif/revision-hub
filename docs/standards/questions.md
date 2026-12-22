@@ -22,7 +22,7 @@
 
 **Multi-part and Spot the error**
 - [ ] Part 2 appears only after part 1 is locked, and doesn't give part 1 away
-- [ ] Spot the error asks "In which line was the error made?", with working set out as a student should write it, aligned on =
+- [ ] Spot the error asks "In which line was the error made?", with working set out as a student should write it, aligned on =, in the order formula, substitute, rearrange, answer with its unit
 - [ ] Later lines that are wrong only because of the first are marked as carried
 
 **Typed and number answers**

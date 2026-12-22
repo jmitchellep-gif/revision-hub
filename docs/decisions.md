@@ -217,6 +217,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 16 Dec | Marking teaches, but guidance is never forced. One switch, "Guided" |
 | 16 Dec | Drawing questions are done on paper, then marked against the points |
 | 16 Dec | Skill-tagging of exam questions belongs to another project |
+| 22 Dec | Calculations are laid out as formula, substitute, rearrange, answer with its unit, with = signs lined up. All our own working; Pearson's mark schemes stay as printed |
 | 21 Dec | Calculations: full marks only if exactly right, never on "Show that"; otherwise show the scheme and self-mark, and ask before full marks |
 | 21 Dec | Show how candidates did, in the examiners' words |
 

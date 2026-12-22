@@ -87,7 +87,7 @@ Go through these for every changed page, **on every step**: each question, each 
 - [ ] No more words than the task needs
 - [ ] No instruction text; hover detail sits beside its label, never over it
 - [ ] Facts and numbers are true and the same everywhere; nothing made up looks real
-- [ ] Nuclides stacked; equations on one line; worked calculations aligned on =
+- [ ] Nuclides stacked; equations on one line; worked calculations aligned on =, in the order formula, substitute, rearrange, answer with its unit
 
 **Safe**
 - [ ] No embargoed paper (Nov 2025, June 2026) in any file

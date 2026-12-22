@@ -16,7 +16,7 @@
 - [ ] No hints in any Test, including command-word hints
 - [ ] The starting check only suggests where to start
 - [ ] Long answers go: revise, first answer (not scored), mark scheme, mark three examples, rewrite and mark
-- [ ] Working is set out as a student should write it, aligned on =; answers to at least 3 significant figures unless the question says otherwise
+- [ ] Working is set out as a student should write it, aligned on =, in the order formula, substitute, rearrange, answer with its unit; answers to at least 3 significant figures unless the question says otherwise
 - [ ] Equations are chosen from the sheet, never recalled
 - [ ] Skills brighten the core. They don't build the rocket or hold up launch
 - [ ] Questions meet `questions.md`; pages meet `home-galaxy-rocket.md`

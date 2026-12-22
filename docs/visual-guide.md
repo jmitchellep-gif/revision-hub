@@ -223,7 +223,7 @@ Use 16px axis titles and tick labels, 2.5px data lines and 8px markers. Give a l
 ### Equations and assessment
 
 1. Keep every equation on one line, including word equations and nuclides. Stack mass and atomic numbers correctly.
-2. Align every equals sign vertically. Use one equals sign per line. Show equation, substitution and answer with units.
+2. Align every equals sign vertically. Use one equals sign per line. Show the formula, substitute, rearrange if needed, then the answer with its unit, in that order (John, 22 Dec).
 3. Use correct significant figures and a space between value and unit.
 4. In isotope comparisons use X for every nucleus.
 5. Make wrong options plausible and independent. No visual or wording clues give away the answer.
