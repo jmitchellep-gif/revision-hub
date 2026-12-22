@@ -1,104 +1,106 @@
-# Three reward paths (proposal)
+# Rewards: the complete list (proposal)
 
-Draft 1, Tue 22 Dec 2026 (strand 5), for John to react to. Nothing is built yet.
+Draft 3, Tue 22 Dec 2026 (strand 5), for John to react to. Nothing new is built yet.
 
-John's idea (22 Dec): three reward paths, **quotes**, **the history of rocketry** and **images of space**. A student collects along all three, and each path is a timeline they fill in order, so the collection tells a story instead of being a pile of cards.
+John (22 Dec): three reward paths (quotes, the history of rocketry, images of space), each unlocked by **meaningful milestones**, not counts. Then: "too many of each… Fewer are more meaningful. Suggest we have 8 of each, plus the 8 books and the 8 artefacts."
 
-## Recommendation in one line
+So there are **40 rewards**, five kinds of 8. Each kind marks a different part of learning, so no milestone earns two rewards:
 
-All three paths run at once, and each is fed by a different kind of progress. **Quotes** come from stars lit (what you know). **Rocketry** comes from building and flying the rocket and from steady weekly work (how you work). **Space images** come from galaxy milestones and achievements (how far you've got). The students don't choose a path, so every kind of effort shows somewhere.
+| Kind | Marks | Already decided? |
+| --- | --- | --- |
+| Artefacts (8) | Starting a topic | Yes (John, 22 Dec) |
+| Books (8) | Finishing a topic | Yes (John, 22 Dec) |
+| Quotes (8) | What you know: stars reaching main sequence, topic reviews | Proposal |
+| Rocketry (8) | How you work: setting up, launch, exam practice, core skills | Proposal |
+| Space images (8) | What you keep: fading stars brought back, stars kept through their reviews | Proposal |
 
-## How students move along the paths
+There are no streaks or daily counts, so a missed week never takes anything away (earned stays earned). Sarah Williams's quote stays as the opening on the first visit, outside the 40.
 
-| Option | How it works | For | Against |
+## Artefacts (8): the arm's first star lit
+
+One for each topic arm, found when its first star is lit. 1 Forces: Apollo 15 hammer. 2 Electricity: Tesla coil. 3 Waves: Galileo's telescope. 4 Energy: Parker heat shield. 5 Solids, liquids and gases: Trieste depth gauge. 6 Magnetism: lodestone compass. 7 Radioactivity: Curie notebook. 8 Astrophysics: Golden Record. All built (`artefact.html`).
+
+## Books (8): the arm complete
+
+One for each topic arm, earned when every star on the arm is lit (`book-open.html`).
+
+## Quotes (8): what you know
+
+The three working sets (16 Dec) become one set of 8 that tells a story: looking up, then discovering, then leaving Earth. Spares stay in `docs/quote-sets.md`.
+
+| # | Unlocked by | Quote | Status |
 | --- | --- | --- | --- |
-| **A. All three at once, fixed sources (recommended)** | Each path has its own triggers (table below). The next item on that path arrives each time its trigger fires | Simple to understand; no choice to agonise over; every kind of effort is rewarded | Less sense of control |
-| B. Student chooses | Each reward is a token the student spends on the path of their choice | Agency | Extra decision every time; students rush one path; harder to balance |
-| C. One path at a time | Finish quotes, then rocketry, then images | A clear focus | Most students never see the third path |
+| 1 | Your first star reaches main sequence | Oscar Wilde, "…some of us are looking at the stars" (1892) | Checked |
+| 2 | Your first topic review passed | Vincent van Gogh, "…to look at the stars always makes me dream" (1888) | Checked |
+| 3 | A star lit on every arm (all 8 artefacts found) | Richard Feynman, "Nothing is 'mere'…" (1963) | Wording to check by eye |
+| 4 | A quarter of all stars at main sequence | Marie Curie, "…a preoccupation as complete as that of a dream" (1923) | Checked |
+| 5 | Four topic reviews passed | Jocelyn Bell Burnell, "There is stardust in your veins…" (2012) | Checked |
+| 6 | Half of all stars at main sequence | Konstantin Tsiolkovsky, "Earth is the cradle of humanity…" (1911) | Translation to check |
+| 7 | All eight topic reviews passed | Neil Armstrong, "That's one small step…" (1969) | NASA transcript |
+| 8 | Every star at main sequence | Isaac Asimov, "Humanity has the stars in its future…" (1982) | Checked |
 
-## The three paths
+## Rocketry (8): how you work
 
-Every item is real: real words with a source, real events with a date, and real photos with a licence. Items come in order, and each path's timeline lines up as it fills.
+Built from John's own timeline (the "History of Space Exploration" cards at the end of his KS3 Space lesson), checked and brought up to date. Each card is told his way: **what happened, in plain words · the year · who or what.** Each card belongs to one milestone, so the timeline can fill with gaps, and the pairs are chosen to echo each other (your launch gets the first people in space).
 
-### 1. Quotes: "Voices" (24 items, earned by stars lit)
+| # | Unlocked by | What happened · year · who or what | Source |
+| --- | --- | --- | --- |
+| 1 | Your first Star check | The first liquid-fuelled rocket flies · 1926 · Robert Goddard | Standard date (16 Mar), to link |
+| 2 | Your first sim lab finished | A rocket reaches space for the first time · 1944 · the V-2 | [Astronomy](https://www.astronomy.com/space-exploration/devils-bargain-remembering-mw-18014-80-years-later/) (20 Jun 1944, about 175 km) |
+| 3 | Your rocket's setup tasks all done | The first satellite orbits Earth · 1957 · Sputnik 1 | Standard date (4 Oct), to link |
+| 4 | Your launch | People go into space · 1961 and 1963 · Yuri Gagarin and Valentina Tereshkova | Standard dates, to link |
+| 5 | Full marks on a 6-mark exam question | People walk on the Moon · 1969 · Armstrong and Aldrin, with Collins | Standard date (20 Jul), to link |
+| 6 | Your first full past paper | A probe reaches interstellar space · launched 1977, crossed over 2012 · Voyager 1 | [NASA/JPL](https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space) |
+| 7 | Beating your own mark on a past paper | A used rocket flies again · 2017 · Falcon 9 | [Guinness World Records](https://www.guinnessworldrecords.com/world-records/468195-first-re-use-of-an-orbital-class-rocket-stage) (30 Mar 2017) |
+| 8 | Every core skill at Mk III (the core ignites) | People fly around the Moon again, the first time in over 50 years · 2026 · Artemis II | [NASA](https://www.nasa.gov/mission/artemis-ii/) (1 Apr 2026) |
 
-These are the three running sets John chose on 16 Dec, now the three chapters of one path: *Looking up* (8), *Discoverers* (8) and *Leaving Earth* (8). The draft list and the check status of every quote are in `docs/quote-sets.md`. **Trigger (guess):** the next quote with every 3rd star lit, so 24 quotes need about 72 lit stars on 4PH1. That's every star, plus a quote for each first topic review. Sarah Williams stays as card 00 on the first visit.
+The V-2 is kept because John's own timeline includes it. Its card back must say honestly that it was a weapon, and that thousands of prisoners died building it: [Astronomy](https://www.astronomy.com/space-exploration/devils-bargain-remembering-mw-18014-80-years-later/) gives about 20,000.
 
-### 2. History of rocketry (18 items, earned by the rocket and steady work)
+**What changed from John's slides**
+- **Corrected:**
+  - Sputnik 1 was 1957, not 1955.
+  - The V-2 first reached space in 1944, not 1942.
+  - Luna 2 crashed into the Moon in 1959; it didn't land ([NASA](https://www.nasa.gov/feature/60-years-ago-luna-2-makes-impact-in-moon-race)).
+  - Voyager 1 launched in 1977, not 1979, and reached interstellar space in 2012.
+  - Rosetta launched in 2004, but Philae's comet landing was 12 Nov 2014 ([ESA](https://www.esa.int/Newsroom/Press_Releases/Touchdown!_Rosetta_s_Philae_probe_lands_on_comet)).
+  - In 2017 a used Falcon 9 booster flew again; the first landing was in 2015.
+- **Removed:**
+  - "Colonisation of Mars begins, 2018" and "terraforming, 2040": these were predictions that didn't happen.
+  - "The largest rocket is under construction": Starship has flown since 2023, its booster was first caught by the launch tower on 13 Oct 2024, and one reached orbit on 21 Dec 2026 ([Via Satellite](https://www.satellitetoday.com/launch/2026/12/21/spacex-catches-super-heavy-booster-and-sends-starship-to-orbit/)).
+- **Added:** Artemis II (2026).
+- **Left out to keep 8:** the Wright Flyer, Laika, Luna 2, Hubble, the ISS and Rosetta.
+- **Could swap in:**
+  - Chang'e 4, the first landing on the Moon's far side (3 Jan 2019, [Planetary Society](https://www.planetary.org/articles/change4-success)).
+  - Ingenuity, the first powered flight on another planet (19 Apr 2021, [NASA](https://science.nasa.gov/resource/nasas-ingenuity-mars-helicopter-successfully-completes-first-flight/)). It carried a scrap of the Wright Flyer's fabric ([Astronomy](https://www.astronomy.com/science/relic-from-the-wright-brothers-first-plane-flies-again-on-mars/)).
 
-In date order, across nations. **Triggers:** each rocket part built (setup tasks), the launch, then one item per "mission week" (3 or more marked results in a week). Sources are the agency pages; every date is still to be linked and checked before building.
+## Space images (8): what you keep
 
-| # | Event | Date |
-| --- | --- | --- |
-| 1 | Chinese "fire arrows" (gunpowder rockets) used at the siege of Kaifeng | 1232 |
-| 2 | Congreve rockets (British, iron-cased) | 1804 |
-| 3 | Tsiolkovsky publishes the rocket equation | 1903 |
-| 4 | Goddard flies the first liquid-fuelled rocket | 16 Mar 1926 |
-| 5 | Sputnik 1, the first satellite | 4 Oct 1957 |
-| 6 | Vostok 1: Gagarin, the first person in space | 12 Apr 1961 |
-| 7 | Valentina Tereshkova, the first woman in space (Vostok 6) | 16 Jun 1963 |
-| 8 | Saturn V launches Apollo 11 | 16 Jul 1969 |
-| 9 | Salyut 1, the first space station | 19 Apr 1971 |
-| 10 | Ariane 1's first launch (Europe) | 24 Dec 1979 |
-| 11 | Space Shuttle Columbia's first flight | 12 Apr 1981 |
-| 12 | Zarya, the first module of the ISS | 20 Nov 1998 |
-| 13 | Shenzhou 5: Yang Liwei, China's first astronaut | 15 Oct 2003 |
-| 14 | Falcon 9's first booster landing | 21 Dec 2015 |
-| 15 | Artemis I launches on SLS | 16 Nov 2022 |
-| 16 | Chandrayaan-3 lands near the Moon's south pole (India) | 23 Aug 2023 |
-| 17 | Starship's booster caught by the launch tower | 13 Oct 2024 |
-| 18 | Your own launch (the student's rocket) | — |
+Real photos only, in order, each one taken further from home, so remembering what you've learnt carries you outward.
 
-One item is left out on purpose. The V-2 (1944) was the first rocket to reach space, but it was a weapon built by forced labour. It could be included honestly or left out: John's call.
+| # | Unlocked by | Photo | Licence |
+| --- | --- | --- | --- |
+| 1 | Your first fading star brought back | The Blue Marble: the whole Earth (Apollo 17, 1972) | NASA |
+| 2 | A star kept lit through its 1-week review | Earthrise: Earth from the Moon (Apollo 8, 1968) | NASA |
+| 3 | A star kept lit through its 1-month review | The Day the Earth Smiled: Earth from Saturn (Cassini, 2013) | NASA |
+| 4 | The shutters open | Pale Blue Dot: Earth from 6 billion km (Voyager 1, 1990) | NASA |
+| 5 | A star kept lit through its 3-month review | Pillars of Creation, in our own galaxy (Webb, 2022) | NASA/ESA/CSA, CC BY 4.0 |
+| 6 | 25 fading stars brought back | M87*, a black hole in another galaxy (Event Horizon Telescope, 2019) | EHT, CC BY 4.0 (to check) |
+| 7 | An arm still fully lit a month after its book | The Hubble Deep Field (1995) | NASA/ESA |
+| 8 | Every star lit on the same day | Webb's First Deep Field (2022) | NASA/ESA/CSA, CC BY 4.0 |
 
-### 3. Images of space (20 items, earned by galaxy milestones and achievements)
+Each photo's own credit line is checked when it's added, because NASA marks a few images as owned by others.
 
-Real photos only. **Triggers:** % lit milestones, achievements (first light, first rescue, first arm complete and so on) and the shutters opening. The surprise "probe postcards" join this path as bonus items.
+## What this replaces
 
-| Group | Photos | Licence |
-| --- | --- | --- |
-| Milestones | Earthrise (Apollo 8), Pillars of Creation (Webb), Hubble Deep Field, M87* (Event Horizon Telescope), Blue Marble (Apollo 17), Pale Blue Dot (Voyager 1), Webb's First Deep Field | NASA: not copyrighted, credit NASA, no endorsement. Webb/ESA: CC BY 4.0, visible credit. EHT: CC BY 4.0 (to check) |
-| One object, many eyes | The Crab Nebula through Hubble, Chandra and the VLA; the Sun through SDO; Cassiopeia A through Webb; Andromeda through Herschel; the Milky Way through Fermi; Carina through Webb | NASA / ESA, as above; check each image's own credit line |
-| Probe postcards (surprises) | Cassini "The Day the Earth Smiled", Juno's Jupiter, New Horizons' Pluto, Rosetta's comet, Curiosity's selfie, Huygens on Titan | NASA / ESA, as above |
+- **Old card sets merged in:** Launch pad and Mission patches are now Rocketry; Telescope eyes, the % milestones and the probe postcards are now Space images.
+- **Old card sets dropped:** fact cards, Sounds of space and secret finds, unless John wants them back.
+- **Quotes:** the three running sets of about 8 become one set of 8.
+- **Unchanged:** discoveries (18) and the blueprint cutaways belong to topics and core skills.
 
-NASA marks some images on its own site as owned by someone else, and those need the owner's permission. So each photo's own credit is checked when it's added.
+## Guesses to check
 
-## Meaningful milestones (draft 2, after John's reply 22 Dec)
-
-John (22 Dec): option A, three paths at once, "but not quite that path": he asked for meaningful milestones instead. So every item now marks a real step in learning, not a count such as "every 3rd star". None of this is decided.
-
-**Quotes: what you know (24).** For each of the 8 topics: the first star reaching main sequence (a 90% pass), the topic review passed, and the arm complete (which also brings its book). 8 × 3 = 24.
-
-**Rocketry: how you work (18).**
-- 8 rocket parts, each from one setup or first-revision task: profile and target grade, all confidence ratings, the equation sheet task, the calculator task, finding a spec point, the first Star check, the first sim lab and the first marked exam question.
-- 1 for the launch.
-- 5 for exam practice: full marks on a 6-mark question, the first timed section, the first full past paper, beating your own mark on a paper, and every topic having at least one marked exam question.
-- 4 for the core skills: each skill reaching Mk III.
-
-**Space images: what you keep (20).**
-- 6 for remembering: the first fading star brought back, 10 brought back, 25 brought back, and the first star kept lit through its 1-week, 1-month and 3-month reviews.
-- 5 for the galaxy: 10%, 25%, 50%, 75% and 100% lit.
-- 2 for the big moments: the shutters opening and the core igniting.
-- 1 for a whole arm still fully lit a month after it was completed.
-- 6 probe postcards as surprises (not tied to anything).
-
-Guesses to check: the 6 probe postcards stay as surprises; "10" and "25" brought back; the one-month arm check. No streaks or daily counts, so a missed week never takes anything away (earned stays earned).
-
-## How this fits what's already decided
-
-| Already decided | With three paths |
-| --- | --- |
-| Quote cards in 3 running sets (John, 16 Dec) | **Kept**: they become the Quotes path, unchanged |
-| "Launch pad" achievement cards (8) and Mission patches (12) | **Merged** into the Rocketry path (18 items), so 20 items become 18 |
-| "Telescope eyes" achievement cards (8), % milestone cards, Pale Blue Dot, Blue Marble, probe postcards | **Merged** into the Space images path |
-| Plinth artefacts (8), books (8), discoveries (18) | **Unchanged**: they belong to topics, not paths. New triggers (John, 22 Dec): an artefact is found with the arm's first star lit; the book comes when the arm is complete |
-| Blueprint cutaways (core skills), Sounds of space, secret finds | **Unchanged** for now; the blueprints could later sit beside the Rocketry path |
-| Fact cards (16, never listed in full) | **Dropped** unless John wants them: the paths already carry the facts |
-
-So the album shrinks from "lots of sets" to **three timelines plus the topic rewards**, which is easier to explain to staff on 5 Jan and to students.
-
-## Questions for John
-
-1. Three paths at once with fixed triggers (recommended), or students choose?
-2. Include the V-2, with its history told honestly, or leave it out?
-3. Merge Launch pad + Mission patches into Rocketry, and Telescope eyes + milestones into Space images (recommended)?
+- Which milestone unlocks which card.
+- "A quarter" and "half" of stars at main sequence.
+- 25 stars brought back.
+- The one-month arm check.
+- The choice of 8 events and 8 quotes.
