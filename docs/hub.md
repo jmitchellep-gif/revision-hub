@@ -6,7 +6,7 @@ Strand 8. First build Tue 22 Dec 2026. Try it with a made-up class: https://jmit
 
 1. A student opens the school link, a Google Apps Script web app that only the school domain can open. Google says who they are.
 2. That page shows the Cosmos website (GitHub Pages) in a frame and hands it the student's own saved work. The website gets a first name, class, course and results. It never gets an email address or anyone else's work.
-3. As the student rates, answers and marks, the website queues each change and the school page saves it to the `CosmosLog` tab. Nothing leaves the queue until the Sheet confirms it, so a dropped connection loses nothing. Sending twice saves once.
+3. As the student rates, answers and marks, the website queues each change and the school page saves it to the `CosmosLog` tab. Nothing leaves the queue until the Sheet confirms it, so a dropped connection loses nothing. Sending twice saves once. If the Sheet turns a result down, the browser keeps it, Home says it isn't saved, and it is tried again at the next sign-in. Work that arrives late from another laptop never undoes newer work, and times are corrected if a laptop's clock is wrong.
 4. A teacher sees the teacher view instead. It is served by Google and never goes through GitHub, so students' names stay inside the school's Google account.
 
 | File | What it does |
@@ -18,7 +18,7 @@ Strand 8. First build Tue 22 Dec 2026. Try it with a made-up class: https://jmit
 | `hub/script/TestData.js` | Made-up results for students whose address ends `@example.test` |
 | `hub/start.html`, `hub/home.html` | The website's first page and a signed-in student's Home |
 | `mockups/lightkeeper/live.js` | Inside the hub, swaps the demo student for the signed-in one and queues saves. Does nothing on the public site |
-| `hub/demo.html`, `hub/test/` | The try-it page, the pretend Sheet and the tests (`node hub/test/hub.test.js`) |
+| `hub/demo.html`, `hub/test/` | The try-it page, the pretend Sheet and the tests: `node hub/test/hub.test.js` (rules, saving, access) and `node hub/test/saving.test.js` (each kind of page saves its work, in a browser) |
 
 The December test build's code is in the Git history (`hub/script/`, first commit). Its Sheet tabs are used as they are; only `CosmosLog` is new.
 
@@ -50,9 +50,10 @@ Every number is in `RULES` at the top of `mockups/lightkeeper/star-rules.js`. Af
 In the Sheet's Apps Script project (**Extensions → Apps Script**):
 
 1. Replace `Code.gs`, `Index.html` and `appsscript.json` with the ones in `hub/script/`, and add script files `Stars`, `StarList` and `TestData`. With clasp, copy the folder's files over the clone and run `clasp push`.
-2. Run **setupCosmos** once and allow access. It adds the `CosmosLog` tab and a `Cosmos website` line in `Config`. It changes nothing else.
+2. Run **setupCosmos** once and allow access. It stops and names any heading that is missing from the Sheet's tabs, then adds the `CosmosLog` tab and a `Cosmos website` line in `Config`. It changes nothing else. Only the Sheet's owner can run this and addTestData.
 3. Run **addTestData** once to fill the made-up students. It skips any address that doesn't end `@example.test`.
 4. **Deploy → Manage deployments → pencil → New version → Deploy.** The link stays the same.
+5. First time only: open the link as a made-up student. The website says it isn't set up for this link, and the browser console shows the address it turned away. Put that address in `SCHOOL` in `hub/start.html` and push. Until then only the try-it page can start the website.
 
 It no longer asks for Drive access, because the labs now come from the website.
 

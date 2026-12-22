@@ -62,7 +62,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
 (function () {
   'use strict';
   var app = document.getElementById('app'), START = null, AS = null, C = null, S = null, CLS = '', TAB = 'class', TOPIC = 0, ALL = false, SORT = 'spec';
-  var ORIGIN = '*';
+  var ORIGIN = '*', SENT = false;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function call(name, args, ok, bad) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(bad || oops); r[name].apply(r, args); }
   function oops(e) { app.innerHTML = '<div class="mid"><h1>Cosmos</h1><p>' + esc(e && e.message || e) + '</p></div>'; }
@@ -77,7 +77,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
 
   /* ---------------- student: the website in a frame ---------------- */
   function openSite(d) {
-    START = d;
+    START = d; SENT = false;
     ORIGIN = new URL(d.site).origin;
     var st = d.student;
     app.innerHTML = (AS ? '<div class="strip"><span><b>' + esc(st.name) + '</b> · ' + esc(st.cls) + (st.readOnly ? ' · looking only, nothing is saved' : ' · made-up student, saves as them') + '</span><button data-act="back">Back to the teacher view</button></div>' : '');
@@ -89,10 +89,14 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
   window.addEventListener('message', function (e) {
     var f = document.getElementById('site');
     if (!f || !START || e.source !== f.contentWindow || e.origin !== ORIGIN || !e.data || e.data.cosmos !== 1) return;
-    if (e.data.type === 'ready') { tell({ type: 'start', data: { student: START.student, ratings: START.ratings, results: START.results, skills: START.skills, exams: START.exams } }); }
+    if (e.data.type === 'ready') {
+      if (!SENT) { SENT = true; start(); }
+      else call('api_start', [AS], function (d) { START = d; start(); }, function () {});     // the website started again: fetch what has been saved since
+    }
+    function start() { tell({ type: 'start', data: { student: START.student, ratings: START.ratings, results: START.results, skills: START.skills, exams: START.exams, now: START.now } }); }
     if (e.data.type === 'save' && e.data.who === START.student.key) {
       var ev = e.data.events || [], ids = ev.map(function (x) { return x.id; });
-      call('api_save', [ev, AS], function (r) { tell({ type: 'saved', saved: r.saved, refused: r.refused }); }, function (x) { tell({ type: 'failed', ids: ids, message: String(x && x.message || x) }); });
+      call('api_save', [ev, AS, START.student.key], function (r) { tell({ type: 'saved', saved: r.saved, refused: r.refused }); }, function (x) { tell({ type: 'failed', ids: ids, message: String(x && x.message || x) }); });
     }
   });
 

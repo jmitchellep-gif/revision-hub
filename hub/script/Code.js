@@ -19,6 +19,7 @@ var KINDS = ['Star check', 'Exam question', 'Topic review', 'Lab check'];
 var SKILL_KINDS = ['Skill learn', 'Skill test'];   // core skills: kept apart from the stars, so they never light one
 var SKILL_ID = /^S[1-4]\.[1-9][0-9]?$/;            // S2.6 is a skill point; S26 is a star
 var MAX_EVENTS = 100;
+var LOOK_BACK = 3000;     // rows checked for an event sent twice
 var TEST_DOMAIN = '@example.test';
 
 function doGet() {
@@ -42,6 +43,18 @@ function readTab_(name) {
   });
 }
 
+/** Only the teacher who owns the script may run the set-up functions; any signed-in student could otherwise call them. */
+function ownerOnly_() {
+  var me = low_(Session.getActiveUser().getEmail());
+  if (!me || me !== low_(Session.getEffectiveUser().getEmail())) throw new Error('Only the owner of the Sheet can do this.');
+}
+
+/** "SMITH, Jo" and "Jo Smith" both give "Jo": surnames never leave the Sheet's own pages. */
+function firstName_(name) {
+  var n = name.indexOf(',') >= 0 ? name.split(',')[1].trim() || name.split(',')[0] : name;
+  return n.split(/\s+/)[0] === 'Test' ? n : n.split(/\s+/)[0];
+}
+
 function low_(s) { return String(s == null ? '' : s).trim().toLowerCase(); }
 function ms_(v) { return v instanceof Date ? v.getTime() : new Date(v).getTime(); }
 function list_(s) { return String(s || '').split(/[,;\s]+/).filter(String); }
@@ -59,7 +72,7 @@ function config_() {
 
 function students_() {
   var exam = config_().exam;
-  return readTab_('Students').filter(function (s) { return low_(s['Student email']) && low_(s.Active) !== 'n'; }).map(function (s) {
+  return readTab_('Students').filter(function (s) { return low_(s['Student email']) && !/^(n|no|false|0|left)$/.test(low_(s.Active)); }).map(function (s) {
     var name = String(s.Name).trim();
     return { email: low_(s['Student email']), name: name, cls: String(s.Class).trim(),
       route: /double|combined|4sd0/i.test(String(s.Course)) ? '4SD0' : '4PH1',
@@ -75,7 +88,7 @@ function examResults_() {
   readTab_('ExamQuestions').forEach(function (q) { parts[q['Exam ID'] + '|' + q['Question part']] = q; });
   readTab_('ExamMarks').forEach(function (m) {
     var q = parts[m['Exam ID'] + '|' + m['Question part']], ex = exams[String(m['Exam ID'])], max = q ? Number(q['Max mark']) : 0;
-    if (m.Mark === '' || m.Mark == null || !ex || !(max > 0)) return;
+    if (m.Mark === '' || m.Mark == null || isNaN(m.Mark) || !ex || !(ms_(ex.Date) > 0) || !(max > 0)) return;     // absent, no such exam, or no date
     var stars = {};
     list_(q['Hub IDs']).forEach(function (p) { (starsOf[p] || []).forEach(function (s) { stars[s] = 1; }); });
     Object.keys(stars).forEach(function (s) {
@@ -88,35 +101,48 @@ function examResults_() {
   return out;
 }
 
-/** The log, turned into email -> {ratings, results, profile}. With `only`, just that student's rows. */
+function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], profile: {}, set: {}, targets: [], last: 0 }; }
+
+/** Add one log row to what is known about its student. Rows can arrive late from another laptop, so the newest "Done at" wins, not the last row. */
+function apply_(u, r) {
+  var t = ms_(r[3]), what = String(r[4]), extra = {};
+  if (r[12]) try { extra = JSON.parse(r[12]); } catch (e) { extra = {}; }
+  if (t > u.last) u.last = t;
+  if (what === 'Rating') {
+    list_(r[6]).forEach(function (p) {
+      if (u.rated[p] > t) return;
+      u.rated[p] = t;
+      if (Number(r[11]) > 0) u.ratings[p] = Number(r[11]); else delete u.ratings[p];
+    });
+  } else if (what === 'Profile') {
+    Object.keys(extra).forEach(function (k) {
+      if (u.set[k] > t) return;
+      if (k === 'target' && extra.target !== u.profile.target) u.targets.push({ t: t, from: u.profile.target || null, to: extra.target });
+      u.set[k] = t; u.profile[k] = extra[k];
+    });
+  } else if (SKILL_KINDS.indexOf(what) >= 0) {
+    var sk = { id: String(r[1]), t: t, star: String(r[6]), kind: what, part: String(r[7]), got: Number(r[8]), of: Number(r[9]), auto: true };
+    if (extra.pass !== undefined) sk.pass = extra.pass;
+    u.skills.push(sk);
+  } else {
+    var res = { id: String(r[1]), t: t, star: String(r[5]), kind: what, got: Number(r[8]), of: Number(r[9]), auto: r[10] === 'site' };
+    if (r[7]) res.part = String(r[7]);
+    if (extra.miss) res.miss = extra.miss;
+    if (extra.stop) res.stop = true;
+    u.results.push(res);
+  }
+}
+
+/** The log, turned into email -> what is known about that student. With `only`, just that student's rows. */
 function readLog_(only) {
   var sh = ss_().getSheetByName(LOG), out = {};
   if (!sh || sh.getLastRow() < 2) return out;
   var seen = {};
   sh.getRange(2, 1, sh.getLastRow() - 1, LOG_HEAD.length).getValues().forEach(function (r) {
-    var email = low_(r[2]);
-    if (!email || (only && email !== only) || seen[r[1]]) return;
-    seen[r[1]] = 1;
-    var u = out[email] = out[email] || { ratings: {}, results: [], skills: [], profile: {}, targets: [], last: 0 };
-    var t = ms_(r[3]), what = String(r[4]), extra = {};
-    if (r[12]) try { extra = JSON.parse(r[12]); } catch (e) { extra = {}; }
-    if (t > u.last) u.last = t;
-    if (what === 'Rating') {
-      list_(r[6]).forEach(function (p) { if (Number(r[11]) > 0) u.ratings[p] = Number(r[11]); else delete u.ratings[p]; });
-    } else if (what === 'Profile') {
-      if (extra.target !== undefined && extra.target !== u.profile.target) u.targets.push({ t: t, from: u.profile.target || null, to: extra.target });
-      Object.keys(extra).forEach(function (k) { u.profile[k] = extra[k]; });
-    } else if (SKILL_KINDS.indexOf(what) >= 0) {
-      var sk = { id: String(r[1]), t: t, star: String(r[6]), kind: what, part: String(r[7]), got: Number(r[8]), of: Number(r[9]), auto: true };
-      if (extra.pass !== undefined) sk.pass = extra.pass;
-      u.skills.push(sk);
-    } else {
-      var res = { id: String(r[1]), t: t, star: String(r[5]), kind: what, got: Number(r[8]), of: Number(r[9]), auto: r[10] === 'site' };
-      if (r[7]) res.part = String(r[7]);
-      if (extra.miss) res.miss = extra.miss;
-      if (extra.stop) res.stop = true;
-      u.results.push(res);
-    }
+    var email = low_(r[2]), k = email + ' ' + r[1];
+    if (!email || (only && email !== only) || seen[k]) return;
+    seen[k] = 1;
+    apply_(out[email] = out[email] || empty_(), r);
   });
   return out;
 }
@@ -140,18 +166,55 @@ function who_(viewAs) {
 
 /* ------------------------------------------------------------------ student */
 
-function cacheKey_(email) {
-  var c = CacheService.getScriptCache();
-  return 'log:' + email + ':' + (c.get('ver:' + email) || '0');
+/* One student's log is kept in Google's cache under a version that changes with every save. A page that was reading while a save
+   went through stores its older copy under the old version, where nobody looks. If Google drops the version, a new one is made. */
+var CACHE_TIME = 21600, CHUNK = 90000;
+
+function cacheKey_(email, fresh) {
+  var c = CacheService.getScriptCache(), v = fresh ? null : c.get('ver:' + email);
+  if (!v) { v = Utilities.getUuid(); c.put('ver:' + email, v, CACHE_TIME); }
+  return 'log:' + email + ':' + v;
+}
+
+function cacheGet_(key) {
+  var c = CacheService.getScriptCache(), n = Number(c.get(key)), s = '';
+  if (!n) return null;
+  for (var i = 0; i < n; i++) { var part = c.get(key + ':' + i); if (part == null) return null; s += part; }
+  try { return JSON.parse(s); } catch (e) { return null; }
+}
+
+function cachePut_(key, u) {
+  var c = CacheService.getScriptCache(), s = JSON.stringify(u), n = Math.ceil(s.length / CHUNK);
+  if (n > 10) return;
+  for (var i = 0; i < n; i++) c.put(key + ':' + i, s.slice(i * CHUNK, (i + 1) * CHUNK), CACHE_TIME);
+  c.put(key, String(n), CACHE_TIME);
 }
 
 function studentLog_(email) {
-  var c = CacheService.getScriptCache(), key = cacheKey_(email), hit = c.get(key);
-  if (hit) return JSON.parse(hit);
-  var u = readLog_(email)[email] || { ratings: {}, results: [], skills: [], profile: {}, targets: [], last: 0 };
-  var s = JSON.stringify(u);
-  if (s.length < 90000) c.put(key, s, 21600);
+  var key = cacheKey_(email), u = cacheGet_(key);
+  if (u) return u;
+  u = readLog_(email)[email] || empty_();
+  cachePut_(key, u);
   return u;
+}
+
+/** After a save (still inside the lock): add the new rows to the kept copy, so signing in needn't read the whole log again. */
+function remember_(email, rows) {
+  var u = cacheGet_(cacheKey_(email)), key = cacheKey_(email, true);
+  if (!u) return;
+  rows.forEach(function (r) { apply_(u, r); });
+  cachePut_(key, u);
+}
+
+/** A code for each student that nobody can work out from their address: it keeps one student's saved work apart from another's. */
+function key_(email) {
+  var p = PropertiesService.getScriptProperties(), s = p.getProperty('student key secret');
+  if (!s) {
+    var lock = LockService.getScriptLock();
+    lock.waitLock(25000);
+    try { s = p.getProperty('student key secret'); if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); p.setProperty('student key secret', s); } } finally { lock.releaseLock(); }
+  }
+  return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(email, s)).slice(0, 24);
 }
 
 /** Everything the page needs when it opens. */
@@ -161,9 +224,8 @@ function api_start(viewAs) {
   if (!w.student) return out;
   var u = studentLog_(w.student.email);
   out.student = {
-    // a short code, not the email address: it only keeps one student's saved work apart from another's on a shared laptop
-    key: Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, w.student.email)).slice(0, 16),
-    name: w.student.name.split(/\s+/)[0] === 'Test' ? w.student.name : w.student.name.split(/\s+/)[0],
+    key: key_(w.student.email),
+    name: firstName_(w.student.name),
     cls: w.student.cls, route: w.student.route, exam: w.student.exam, readOnly: w.readOnly,
     target: u.profile.target || null, extra: !!u.profile.extra, story: u.profile.story !== false
   };
@@ -178,9 +240,10 @@ function api_start(viewAs) {
  * Save a batch of events from the website. Safe to send twice: an event already in the log is skipped.
  * Returns the ids now safely in the Sheet, so the website can stop holding them.
  */
-function api_save(events, viewAs) {
+function api_save(events, viewAs, key) {
   var w = who_(viewAs);
   if (!w.student) throw new Error('Open a student first.');
+  if (key !== key_(w.student.email)) throw new Error('A different person is signed in to Google now. Reload the page.');
   if (w.readOnly) throw new Error('You are looking at a real student, so nothing is saved.');
   if (!Array.isArray(events) || events.length > MAX_EVENTS) throw new Error('Too much to save at once.');
   var now = Date.now(), rows = [], refused = [];
@@ -192,14 +255,15 @@ function api_save(events, viewAs) {
     var lock = LockService.getScriptLock();
     lock.waitLock(25000);
     try {
-      var sh = ss_().getSheetByName(LOG), last = sh.getLastRow(), have = {};
-      if (last > 1) sh.getRange(2, 2, last - 1, 1).getValues().forEach(function (r) { have[r[0]] = 1; });
-      var add = rows.filter(function (r) { if (have[r[1]]) return false; have[r[1]] = 1; return true; });
+      var sh = ss_().getSheetByName(LOG), last = sh.getLastRow(), have = {}, from = Math.max(2, last - LOOK_BACK + 1);
+      // a repeat older than this is still harmless: reading the log skips it
+      if (last > 1) sh.getRange(from, 2, last - from + 1, 2).getValues().forEach(function (r) { have[r[1] + ' ' + r[0]] = 1; });
+      var add = rows.filter(function (r) { var k = r[2] + ' ' + r[1]; if (have[k]) return false; have[k] = 1; return true; });
       if (add.length) {
         room_(sh, last + add.length);
         sh.getRange(last + 1, 1, add.length, LOG_HEAD.length).setValues(add);
         SpreadsheetApp.flush();
-        CacheService.getScriptCache().put('ver:' + w.student.email, Utilities.getUuid(), 21600);
+        remember_(w.student.email, add);
       }
     } finally {
       lock.releaseLock();
@@ -211,12 +275,18 @@ function api_save(events, viewAs) {
 /** A new tab has 1,000 rows: add more before they run out. */
 function room_(sh, need) {
   var have = sh.getMaxRows();
-  if (need > have) sh.insertRowsAfter(have, need - have + 1000);
+  if (need > have) { sh.insertRowsAfter(have, need - have + 1000); plainText_(sh); }
+}
+
+/** Or Sheets turns rung 8.10 into 8.1, question part 1-2 into a date and an all-digit id into a number. */
+function plainText_(sh) {
+  sh.getRange(1, 2, sh.getMaxRows(), 1).setNumberFormat('@');
+  sh.getRange(1, 6, sh.getMaxRows(), 3).setNumberFormat('@');
 }
 
 /** Check one event and turn it into a log row, or null if it isn't something the website could have sent. */
 function row_(e, student, now) {
-  if (!e || !/^[A-Za-z0-9-]{8,40}$/.test(String(e.id))) return null;
+  if (!e || !/^[A-Za-z0-9][A-Za-z0-9-]{7,39}$/.test(String(e.id))) return null;
   var t = Number(e.t);
   if (!(t > 0)) return null;
   t = Math.min(t, now);
@@ -274,7 +344,7 @@ function api_class(cls) {
   var perStar = {};
   COSMOS_STARS.forEach(function (s) { perStar[s.id] = { id: s.id, stages: [0, 0, 0, 0], fading: 0, over: 0, rated: 0, levels: 0, students: 0, pct: [], names: {} }; });
   var rows = studs.map(function (s) {
-    var u = log[s.email] || { ratings: {}, results: [], skills: [], profile: {}, targets: [], last: 0 };
+    var u = log[s.email] || empty_();
     var target = u.profile.target || null;
     var stars = COSMOS_STARS.filter(function (x) { return !x.route || x.route === s.route; });
     var res = u.results.concat(exams[s.email] || []);
@@ -326,7 +396,7 @@ function selfMark_(results) {
 function api_student(email) {
   var w = who_(email);
   if (!w.teacher || !w.student) throw new Error('This page is for teachers.');
-  var s = w.student, u = readLog_(s.email)[s.email] || { ratings: {}, results: [], skills: [], profile: {}, targets: [], last: 0 };
+  var s = w.student, u = readLog_(s.email)[s.email] || empty_();
   var res = u.results.concat(examResults_()[s.email] || []), now = Date.now();
   var stars = COSMOS_STARS.filter(function (x) { return !x.route || x.route === s.route; });
   return { email: s.email, name: s.name, cls: s.cls, route: s.route, target: u.profile.target || null, targets: u.targets, now: now, last: u.last || null,
@@ -339,14 +409,21 @@ function api_student(email) {
 
 /** Run once. Adds the CosmosLog tab and the website address to Config. Leaves every other tab alone. Safe to run again. */
 function setupCosmos() {
+  ownerOnly_();
+  var need = { Config: ['Setting', 'Value'], Students: ['Student email', 'Name', 'Class', 'Course', 'Active'], Exams: ['Exam ID', 'Exam name', 'Date'],
+    ExamQuestions: ['Exam ID', 'Question part', 'Max mark', 'Hub IDs'], ExamMarks: ['Exam ID', 'Student email', 'Question part', 'Mark'] }, wrong = [];
+  Object.keys(need).forEach(function (t) {
+    var tab = ss_().getSheetByName(t), head = tab ? tab.getDataRange().getValues()[0].map(function (h) { return String(h).trim(); }) : [];
+    need[t].forEach(function (h) { if (head.indexOf(h) < 0) wrong.push(t + ': ' + h); });
+  });
+  if (wrong.length) throw new Error('These headings are missing from row 1 (tab: heading). ' + wrong.join('; '));
   var ss = ss_(), sh = ss.getSheetByName(LOG);
   if (!sh) {
     sh = ss.insertSheet(LOG);
     sh.getRange(1, 1, 1, LOG_HEAD.length).setValues([LOG_HEAD]);
     sh.setFrozenRows(1);
   }
-  // plain text, or Sheets turns rung 8.10 into 8.1 and question part 1-2 into a date
-  sh.getRange(1, 6, sh.getMaxRows(), 3).setNumberFormat('@');
+  plainText_(sh);
   var cfg = ss.getSheetByName('Config');
   if (!readTab_('Config').some(function (r) { return String(r.Setting).trim() === 'Cosmos website'; })) {
     cfg.getRange(cfg.getLastRow() + 1, 1, 1, 3).setValues([['Cosmos website', config_().site, 'The start page of the student website']]);

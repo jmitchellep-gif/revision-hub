@@ -8,6 +8,8 @@ let n = 0; const test = (name, f) => { f(); n++; console.log('ok   ' + name); };
 const J = x => JSON.parse(JSON.stringify(x)), D = 86400000, id = () => 'ev-' + Math.random().toString(36).slice(2, 14);
 const T0 = Date.UTC(2026, 11, 1, 2), R = (day, got, of, o) => Object.assign({ id: id(), t: T0 + day * D, star: 'S1', kind: 'Star check', got, of, auto: true }, o);
 const at = (l, day, target) => g.CosmosStars.star(l, target || 6, T0 + day * D);
+// as the page does it: with the key of whoever the page was opened for
+const save = (ev, as) => { let k; try { k = g.api_start(as).student.key; } catch (e) {} return g.api_save(ev, as, k); };
 g.setupCosmos();
 
 // T0 is 10:00 in Malaysia; stars fade at midnight there
@@ -70,38 +72,38 @@ const A = 'aisha.test@example.test', B = 'ben.test@example.test';
 test('a student only ever gets their own work, and cannot open another student or the class', () => {
   F.as(A); const d = J(g.api_start(null)); assert.equal(d.student.name, 'Aisha'); assert.ok(!JSON.stringify(d).includes('@'));
   assert.throws(() => g.api_start(B)); assert.throws(() => g.api_class('')); assert.throws(() => g.api_student(B)); assert.throws(() => g.api_student(A));
-  assert.throws(() => g.api_save([], B));
+  assert.throws(() => save([], B));
   F.as('stranger@example.test'); assert.throws(() => g.api_start(null), /not on the Cosmos list/); F.as(''); assert.throws(() => g.api_start(null), /sign in/);
 });
 test('saving: ratings, results and target come back; sending twice saves once', () => {
   F.as(A); const now = Date.now();
   const ev = [{ id: id(), t: now, type: 'rating', pts: ['P1.13', 'P1.14'], level: 4 }, { id: id(), t: now, type: 'result', kind: 'Star check', star: 'S1', got: 8, of: 10, miss: ['P1.14'] }, { id: id(), t: now, type: 'profile', target: 8 }];
-  assert.equal(g.api_save(ev, null).saved.length, 3); const rows = F.sheet('CosmosLog').rows.length;
-  assert.equal(g.api_save(ev, null).saved.length, 3); assert.equal(F.sheet('CosmosLog').rows.length, rows);
+  assert.equal(save(ev, null).saved.length, 3); const rows = F.sheet('CosmosLog').rows.length;
+  assert.equal(save(ev, null).saved.length, 3); assert.equal(F.sheet('CosmosLog').rows.length, rows);
   const d = J(g.api_start(null)); assert.equal(d.ratings['P1.13'], 4); assert.equal(d.results[0].got, 8); assert.deepEqual(d.results[0].miss, ['P1.14']); assert.equal(d.student.target, 8);
-  g.api_save([{ id: id(), t: now, type: 'rating', pts: ['P1.13'], level: 0 }], null); assert.equal(J(g.api_start(null)).ratings['P1.13'], undefined);
+  save([{ id: id(), t: now, type: 'rating', pts: ['P1.13'], level: 0 }], null); assert.equal(J(g.api_start(null)).ratings['P1.13'], undefined);
 });
 test('saving: nonsense is refused and never reaches the Sheet', () => {
   F.as(B); const t = Date.now(), before = F.sheet('CosmosLog').rows.length, ok = { t, type: 'result', kind: 'Star check', star: 'S1', got: 1, of: 2 };
   const bad = [null, {}, { ...ok, id: 'x' }, { ...ok, id: id(), got: 5 }, { ...ok, id: id(), star: 'S999' }, { ...ok, id: id(), kind: 'Teacher exam' }, { ...ok, id: id(), part: '=IMPORTXML(1)' },
     { ...ok, id: '=HYPERLINK(1)' }, { id: id(), t, type: 'rating', pts: ['P1.13'], level: 9 }, { id: id(), t, type: 'profile', target: 12 }, { ...ok, id: id(), star: 'S66' }];
-  assert.equal(g.api_save(bad, null).saved.length, 0); assert.equal(F.sheet('CosmosLog').rows.length, before);
-  assert.throws(() => g.api_save(Array(101).fill({}), null));
+  assert.equal(save(bad, null).saved.length, 0); assert.equal(F.sheet('CosmosLog').rows.length, before);
+  assert.throws(() => save(Array(101).fill({}), null));
 });
 test('core skills: saved and given back on their own, and never touch a star', () => {
   F.as(B); const t = Date.now(), sk = { t, type: 'result', kind: 'Skill test', star: 'S2.6', part: '8.3', got: 8, of: 8, auto: true }, x = id();
   const lit = () => J(g.api_class.call(null, '')).students.find(s => s.email === B).lit;
   F.as('teacher@example.test'); const before = lit(); F.as(B); const res = J(g.api_start(null)).results.length;
-  assert.equal(g.api_save([{ ...sk, id: x, pass: true }, { ...sk, id: id(), kind: 'Skill learn', part: '8.10' }], null).saved.length, 2);
-  assert.equal(g.api_save([{ ...sk, id: id(), star: 'S26' }, { ...sk, id: id(), star: 'S5.1' }, { ...sk, id: id(), part: 'S26' }, { ...sk, id: id(), got: 9 }, { ...sk, id: id(), kind: 'Star check' }], null).saved.length, 0);
+  assert.equal(save([{ ...sk, id: x, pass: true }, { ...sk, id: id(), kind: 'Skill learn', part: '8.10' }], null).saved.length, 2);
+  assert.equal(save([{ ...sk, id: id(), star: 'S26' }, { ...sk, id: id(), star: 'S5.1' }, { ...sk, id: id(), part: 'S26' }, { ...sk, id: id(), got: 9 }, { ...sk, id: id(), kind: 'Star check' }], null).saved.length, 0);
   const d = J(g.api_start(null)); assert.equal(d.results.length, res); assert.deepEqual(d.skills.map(s => [s.star, s.part, s.pass]), [['S2.6', '8.3', true], ['S2.6', '8.10', undefined]].map(a => J(a.map(v => v === undefined ? null : v)).map(v => v === null ? undefined : v)));
   assert.equal(F.sheet('CosmosLog').rows.find(r => r[1] === x)[5], ''); F.as('teacher@example.test'); assert.equal(lit(), before);
 });
 test('a teacher can try out made-up students but never saves as a real one', () => {
   F.sheet('Students').rows.push(['real@school.test', 'Real Person', '11A', 'Separate science', 'Y']); F.as('teacher@example.test');
   assert.equal(g.api_start('real@school.test').student.readOnly, true);
-  assert.throws(() => g.api_save([{ id: id(), t: Date.now(), type: 'profile', target: 5 }], 'real@school.test'), /real student/);
-  assert.equal(g.api_save([{ id: id(), t: Date.now(), type: 'profile', target: 5 }], B).saved.length, 1);
+  assert.throws(() => save([{ id: id(), t: Date.now(), type: 'profile', target: 5 }], 'real@school.test'), /real student/);
+  assert.equal(save([{ id: id(), t: Date.now(), type: 'profile', target: 5 }], B).saved.length, 1);
   F.sheet('Students').rows.pop();
 });
 test('Double Award students have 65 stars, Physics 82', () => { const c = J(g.api_class('')); assert.equal(c.students.find(s => s.name.startsWith('Ben')).total, 65); assert.equal(c.students.find(s => s.name.startsWith('Aisha')).total, 82); });
@@ -111,6 +113,41 @@ test('made-up class: builds once, and every flag turns up', () => {
   const c = J(g.api_class('')).students; ['over', 'under'].forEach(k => assert.ok(c.some(s => s[k].length), k)); ['selfMark', 'lowered', 'inactive'].forEach(k => assert.ok(c.some(s => s[k]), k));
   assert.ok(J(g.api_class('11A')).students.every(s => s.cls === '11A'));
   console.log('     ' + rows + ' rows; ' + c.map(s => s.name.split(' ')[0] + ' ' + s.lit + '/' + s.total + (s.over.length ? ' over' + s.over.length : '')).join(', '));
+});
+test('only the owner can run the set-up functions', () => {
+  F.as(A); const n = F.sheet('CosmosLog').rows.length;
+  assert.throws(() => g.setupCosmos(), /owner/); assert.throws(() => g.addTestData(), /owner/); F.as(''); assert.throws(() => g.addTestData(), /owner/);
+  assert.equal(F.sheet('CosmosLog').rows.length, n);
+});
+test('a page opened for one student cannot save as another', () => {
+  F.as(A); const k = g.api_start(null).student.key; F.as(B); const n = F.sheet('CosmosLog').rows.length;
+  assert.throws(() => g.api_save([{ id: id(), t: Date.now(), type: 'profile', target: 4 }], null, k), /different person/);
+  assert.throws(() => g.api_save([{ id: id(), t: Date.now(), type: 'profile', target: 4 }], null), /different person/);
+  assert.equal(F.sheet('CosmosLog').rows.length, n);
+});
+test('work arriving late from another laptop never undoes newer work', () => {
+  F.as(A); const now = Date.now(), e = o => Object.assign({ id: id() }, o);
+  save([e({ t: now - 1000, type: 'rating', pts: ['P1.14'], level: 4 }), e({ t: now - 1000, type: 'profile', target: 8 })], null);
+  save([e({ t: now - 9000, type: 'rating', pts: ['P1.14'], level: 1 }), e({ t: now - 9000, type: 'profile', target: 5 })], null);
+  const look = () => { const d = J(g.api_start(null)); return [d.ratings['P1.14'], d.student.target]; };
+  assert.deepEqual(look(), [4, 8]); F.dropCache(); assert.deepEqual(look(), [4, 8]);
+});
+test('the kept copy of a student and the full log always agree', () => {
+  F.as(A); g.api_start(null); save([{ id: id(), t: Date.now(), type: 'result', star: 'S1', kind: 'Star check', got: 7, of: 10, auto: true, miss: ['P1.3'] }, { id: id(), t: Date.now(), type: 'rating', pts: ['P1.3'], level: 2 }], null);
+  const pick = d => { d = J(d); delete d.now; return d; }, kept = pick(g.api_start(null)); F.dropCache(); assert.deepEqual(kept, pick(g.api_start(null)));
+});
+test('a repeat is spotted per student, not across students', () => {
+  const x = { id: id(), t: Date.now(), type: 'rating', pts: ['P1.13'], level: 3 };
+  F.as(A); save([x], null); F.as(B); save([x], null); F.dropCache(); assert.equal(J(g.api_start(null)).ratings['P1.13'], 3);
+});
+test('real Sheets: ways of saying inactive, surname first, marks that are not numbers, exams with no date', () => {
+  const st = F.sheet('Students').rows, was = st[1].slice(); F.as('teacher@example.test');
+  for (const no of ['N', 'No', false, 0, 'left']) { st[1][4] = no; assert.ok(!J(g.api_class('')).students.some(s => s.email === A)); }
+  st[1] = was.slice(); st[1][1] = 'SMITH, Jo Ann'; assert.equal(J(g.api_start(A)).student.name, 'Jo'); st[1] = was;
+  const m = F.sheet('ExamMarks').rows, old = m[1][3], ex = F.sheet('Exams').rows, d = ex[1][2];
+  m[1][3] = 'absent'; assert.ok(J(g.api_student(A)).results.every(r => r.got >= 0)); m[1][3] = old;
+  ex[1][2] = ''; assert.ok(!J(g.api_student(A)).results.some(r => r.kind === 'Teacher exam')); ex[1][2] = d;
+  const h = F.sheet('ExamMarks').rows[0], w = h[3]; h[3] = 'Marks'; assert.throws(() => g.setupCosmos(), /ExamMarks: Mark/); h[3] = w;
 });
 test('the website and the Sheet agree on the star list', () => {
   const w = { location: { search: '' }, localStorage: { getItem: () => null } }; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../mockups/lightkeeper/stars.js'), 'utf8'), w);

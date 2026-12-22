@@ -50,6 +50,7 @@ function testEvents_(student, type, now) {
 }
 
 function addTestData() {
+  ownerOnly_();
   var now = Date.now(), sh = ss_().getSheetByName(LOG), rows = [], i = 0;
   if (!sh) throw new Error('Run setupCosmos first.');
   var log = readLog_();
@@ -59,7 +60,11 @@ function addTestData() {
     if (log[s.email]) return;      // this student already has saved work
     testEvents_(s, type, now).forEach(function (e) { var r = row_(e, s, now); if (r) rows.push(r); });
   });
-  if (rows.length) { room_(sh, sh.getLastRow() + rows.length); sh.getRange(sh.getLastRow() + 1, 1, rows.length, LOG_HEAD.length).setValues(rows); }
-  CacheService.getScriptCache().removeAll(students_().map(function (s) { return 'ver:' + s.email; }));
+  var lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    if (rows.length) { room_(sh, sh.getLastRow() + rows.length); sh.getRange(sh.getLastRow() + 1, 1, rows.length, LOG_HEAD.length).setValues(rows); }
+  } finally { lock.releaseLock(); }
+  students_().forEach(function (s) { cacheKey_(s.email, true); });
   Logger.log('Added ' + rows.length + ' made-up rows.');
 }

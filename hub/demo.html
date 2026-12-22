@@ -16,7 +16,7 @@
   if (Q.has('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} Q.delete('reset'); history.replaceState(null, '', location.pathname + (Q.toString() ? '?' + Q : '')); }
   var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
   FakeGoogle.install(window, { teacher: 'teacher@example.test', me: Q.get('as') || 'teacher@example.test', sheet: saved ? FakeGoogle.unpack(saved) : FakeGoogle.sampleSheet(new URL('start.html', location.href).href) });
-  if (!saved) { setupCosmos(); addTestData(); }
+  if (!saved) { FakeGoogle.as('teacher@example.test'); setupCosmos(); addTestData(); FakeGoogle.as(Q.get('as') || 'teacher@example.test'); }
   var keep = function () { try { localStorage.setItem(KEY, FakeGoogle.pack()); } catch (e) {} };
   keep(); FakeGoogle.onWrite = keep;
   FakeGoogle.beforeCall = function () { var s = null; try { s = localStorage.getItem(KEY); } catch (e) {} if (s) FakeGoogle.reload(FakeGoogle.unpack(s)); };

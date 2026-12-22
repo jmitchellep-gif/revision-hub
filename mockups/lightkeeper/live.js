@@ -27,7 +27,7 @@
     if (!mine(this, k)) return set0.call(this, k, v);
     var old = raw.get('hub:' + k);
     v = String(v);
-    try { v = notice(k, old, v); } catch (e) { console.error('hub: could not queue ' + k, e); }
+    try { v = notice(k, old, v); } catch (e) { console.error('hub: could not queue ' + k, e); try { raw.set('hub:full', '1'); } catch (x) {} show(); }
     return raw.set('hub:' + k, v);
   };
 
@@ -37,20 +37,29 @@
   var meta = function () { return raw.json('hub:meta', null); };
   var RES = /^lk-(.+)-results$/;
 
+  /** A lab can cover a star that isn't on a Double Award student's course: that result is not for the Sheet. */
+  function onRoute(id) {
+    var s = (window.LK_STARS_ALL || []).filter(function (x) { return x.id === id; })[0], m = meta();
+    return !s || !s.route || !m || s.route === m.student.route;
+  }
+
   /** Work out what a page just changed, queue it, and return the value to store. */
   function notice(k, old, v) {
-    var ev = [], t = Date.now();
+    var ev = [], skew = (meta() || {}).skew || 0, t = Date.now() + skew;
     if (k === 'lk-rate5') {
       var a = parse(old, {}), b = parse(v, {}), by = {};
       Object.keys(b).forEach(function (p) { if (a[p] !== b[p]) (by[b[p]] = by[b[p]] || []).push(p); });
       Object.keys(a).forEach(function (p) { if (b[p] === undefined) (by[0] = by[0] || []).push(p); });
       Object.keys(by).forEach(function (l) { ev.push({ id: uid(), t: t, type: 'rating', level: +l, pts: by[l] }); });
     } else if (RES.test(k)) {
-      var list = parse(v, []);
+      // new = not in the list before. Some pages give their results an id and a time, some don't.
+      var list = parse(v, []), had = {};
+      parse(old, []).forEach(function (r) { if (r.id) had[r.id] = 1; });
       list.forEach(function (r) {
-        if (r.id) return;
-        r.id = uid(); r.t = t;
-        ev.push({ id: r.id, t: t, type: 'result', star: r.star, kind: r.kind, part: r.part || '', got: r.got, of: r.of, auto: r.auto, miss: r.miss, stop: r.stop, pass: r.pass });
+        if (r.id && had[r.id]) return;
+        r.id = r.id || uid(); r.t = r.t > 0 ? Math.min(t, r.t + skew) : t;
+        if (!onRoute(r.star)) return;
+        ev.push({ id: r.id, t: r.t, type: 'result', star: r.star, kind: r.kind, part: r.part || '', got: r.got, of: r.of, auto: r.auto, miss: r.miss, stop: r.stop, pass: r.pass });
       });
       v = JSON.stringify(list);
     } else if (k === 'lk-profile') {
@@ -72,7 +81,9 @@
   function boxKey() { return 'hub-queue:' + ((meta() || { student: { key: 'none' } }).student.key); }
   function box(v) { if (v === undefined) return parse(get0.call(LS, boxKey()), []); if (v.length) set0.call(LS, boxKey(), JSON.stringify(v)); else del0.call(LS, boxKey()); show(); }
   var problem = '', wait = 0, timer = 0, watchers = [];
-  function status() { var n = box().length; return { waiting: n, problem: n ? problem : '', readOnly: !!(meta() || { student: {} }).student.readOnly }; }
+  /** What the Sheet refused (say, a new kind of result it doesn't know yet). Kept, shown as not saved, and tried again at the next sign-in. */
+  function no(v) { var k = boxKey().replace('queue', 'refused'); if (v === undefined) return parse(get0.call(LS, k), []); if (v.length) set0.call(LS, k, JSON.stringify(v)); else del0.call(LS, k); }
+  function status() { var n = box().length; return { waiting: n, problem: n ? problem : '', refused: no().length, full: !!raw.get('hub:full'), readOnly: !!(meta() || { student: {} }).student.readOnly }; }
   function show() { var s = status(); watchers.forEach(function (f) { f(s); }); }
 
   function send() {
@@ -95,9 +106,11 @@
       var m = meta();
       if (e.source !== window.parent || !m || e.origin !== m.origin || e.data.who !== m.student.key) return;
       if (e.data.type === 'saved') {
-        var gone = {}; (e.data.saved || []).concat(e.data.refused || []).forEach(function (id) { gone[id] = 1; });
+        var gone = {}, bad = {}, q = box(); (e.data.saved || []).forEach(function (id) { gone[id] = 1; }); (e.data.refused || []).forEach(function (id) { bad[id] = 1; });
         problem = ''; wait = 0;
-        box(box().filter(function (x) { return !gone[x.id]; }));
+        var refused = q.filter(function (x) { return bad[x.id] && !gone[x.id]; });
+        if (refused.length) no(no().concat(refused));
+        box(q.filter(function (x) { return !gone[x.id] && !bad[x.id]; }));
         send();
       } else if (e.data.type === 'failed') {
         problem = e.data.message || 'No connection';
@@ -116,12 +129,30 @@
     var s = (window.LK_STARS_ALL || []).filter(function (x) { return x.id === star; })[0], p = s && (window.LK_TOPIC_PAGES || {})[s.t];
     return p === 'radioactivity' ? 'rad' : p;
   }
+  /** Only plain values of the expected kind get in, whoever sent them. */
+  function tidy(d) {
+    var txt = function (s) { return String(s == null ? '' : s).replace(/[<>"'`]/g, '').slice(0, 80); }, s = d.student || {}, rate = {};
+    var row = function (r) {
+      var o = { id: txt(r.id), t: Number(r.t), star: txt(r.star), kind: txt(r.kind), got: Number(r.got), of: Number(r.of), auto: r.auto === true };
+      if (r.part) o.part = txt(r.part); if (r.name) o.name = txt(r.name); if (r.stop === true) o.stop = true; if (typeof r.pass === 'boolean') o.pass = r.pass;
+      if (Array.isArray(r.miss)) o.miss = r.miss.map(txt);
+      return o;
+    }, rows = function (l) { return (Array.isArray(l) ? l : []).map(row).filter(function (r) { return /^S[0-9.]+$/.test(r.star) && r.t > 0 && r.of > 0 && r.got >= 0; }); };
+    Object.keys(d.ratings || {}).forEach(function (p) { var l = Number(d.ratings[p]); if (/^P\d+\.\d+$/.test(p) && l >= 1 && l <= 5) rate[p] = l; });
+    return { now: Number(d.now), ratings: rate, results: rows(d.results), skills: rows(d.skills), exams: rows(d.exams),
+      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, story: s.story !== false } };
+  }
+
   function begin(d, origin) {
+    d = tidy(d);
     var old = meta(), gone = [];
     var other = !old || old.student.key !== d.student.key;     // someone else used this tab last: clear all of it
     for (var i = 0; i < SS.length; i++) if (other ? /^hub:/.test(SS.key(i)) : /^hub:lk-.+-results$/.test(SS.key(i))) gone.push(SS.key(i));
     gone.forEach(raw.del);
-    raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin }));
+    if (other) del0.call(LS, 'physlabs.shared.who');           // the initials the last student typed into a lab
+    var skew = d.now > 0 ? d.now - Date.now() : 0;             // a laptop whose clock is wrong still saves the right time
+    raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin, skew: Math.abs(skew) > 120000 ? skew : 0 }));
+    var again = no(); if (again.length) { again.forEach(function (e) { delete e.sent; }); box(box().concat(again)); no([]); }
     var rate = d.ratings, res = d.results.slice(), skills = (d.skills || []).slice(), st = d.student, have = {};
     res.concat(skills).forEach(function (r) { have[r.id] = 1; });
     box().forEach(function (e) {           // work not yet in the Sheet still counts on this screen
@@ -168,7 +199,7 @@
     return out.filter(function (r) { return r.id && r.star && !/^Skill /.test(r.kind); });    // skill points (S2.6) are not stars (S26)
   }
   function read() {
-    var m = meta(), p = raw.json('hub:lk-profile', {}), R = raw.json('hub:lk-rate5', {}), res = results().concat(m.exams || []), now = Date.now();
+    var m = meta(), p = raw.json('hub:lk-profile', {}), R = raw.json('hub:lk-rate5', {}), res = results().concat(m.exams || []), now = Date.now() + (m.skew || 0);
     var stars = (window.LK_STARS_ALL || []).filter(function (s) { return !s.route || s.route === m.student.route; });
     var state = CosmosStars.all(stars, res, R, p.target, now, m.student.exam);
     return { student: m.student, target: p.target || null, stars: stars, ratings: R, results: res, state: state, steps: CosmosStars.nextSteps(stars, state, now) };
@@ -226,6 +257,9 @@
       var y = window.scrollY; fill(read().state); window.route(); window.scrollTo(0, y);
     });
   }
+
+  // a lab in its own tab would be outside the hub and could not save, so its "new tab" button stays hidden
+  document.addEventListener('DOMContentLoaded', function () { var b = document.getElementById('newTabBtn'); if (b) b.style.display = 'none'; });
 
   window.COSMOS_HUB = { begin: begin, boot: boot, read: read, status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
   document.write('<script src="' + HERE + 'star-rules.js"><\/script><script>COSMOS_HUB.boot()<\/script>');

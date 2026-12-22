@@ -18,15 +18,18 @@
   function say(h, p) { document.getElementById('m').innerHTML = '<h1>' + h + '</h1><p>' + p + '</p>'; }
   if (window.parent === window) { say('Cosmos', 'Open Cosmos from your school link. <a href="demo.html">Try it with a made-up class</a>'); return; }
   if (!window.COSMOS_HUB) { say('Cosmos can\'t save here', 'This browser is blocking storage for the website. Allow third-party cookies for this site, then reload.'); return; }
-  // Only a Google Apps Script page (or this site's own try-it page) may start the website
-  var OK = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
+  // Only the school's own Apps Script page may start the website: anyone can make one of those, so the exact address goes here after
+  // the first deployment (the browser console shows the address that was turned away). This site's own try-it page may too.
+  var SCHOOL = '', started = false;
   addEventListener('message', function (e) {
-    if (e.source !== window.parent || !(OK.test(e.origin) || e.origin === location.origin) || !e.data || e.data.cosmos !== 1 || e.data.type !== 'start') return;
+    if (e.source !== window.parent || !e.data || e.data.cosmos !== 1 || e.data.type !== 'start') return;
+    started = true;
+    if (e.origin !== location.origin && e.origin !== SCHOOL) { console.warn('Cosmos: start turned away from ' + e.origin); say('Cosmos isn\'t set up for this link', 'Open Cosmos from your school link.'); return; }
     COSMOS_HUB.begin(e.data.data, e.origin);
     location.replace('home.html');
   });
   window.parent.postMessage({ cosmos: 1, type: 'ready' }, '*');   // carries no information
-  setTimeout(function () { say('Still opening', 'This is taking longer than usual. Reload the page to try again.'); }, 20000);
+  setTimeout(function () { if (!started) say('Still opening', 'This is taking longer than usual. Reload the page to try again.'); }, 20000);
 })();
 </script>
 </body>

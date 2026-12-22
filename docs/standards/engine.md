@@ -35,7 +35,7 @@
 
 ## Self-check
 
-`node hub/test/hub.test.js` (rules, saving, access) and `node hub/test/check-layout.js <folder>` (every state of Home and the teacher view at every size, using the shared layout check; needs the repo root served on port 8123).
+`node hub/test/hub.test.js` (rules, saving, access), `node hub/test/saving.test.js` (each kind of page saves its work, in a browser) and `node hub/test/check-layout.js <folder>` (every state of Home and the teacher view at every size, using the shared layout check). The last two need the repo root served on port 8123.
 
 Save as 30 made-up students at once and count the rows. Update the site and check that nothing is lost. Time page loads before and after caching. Sign in as one student and try to open another's data. Open the public demo.
 
@@ -57,10 +57,10 @@ Home (`student.js`) · Question bank (what a Star check saves) · Exam practice 
 
 ## Tasks
 
-State on Tue 22 Dec, 2:50 PM: paused until the evening. Pushed: saving, sign-in, star rule, signed-in Home, teacher view. Nothing is on Google yet.
+State on Tue 22 Dec, evening: exam answers save again, refused results are kept and shown, and the first code review's list is fixed. Nothing is on Google yet.
 
-1. Fix the code review's findings (list in the project files: `revision-hub/reviews/hub-code-review-22-dec.md`). First: exam questions and topic reviews stopped saving when `topic-views.js` began giving results their own ids.
-2. Gate, round 2, for Home and the teacher view (round 1: 1 Blocker, 22 Must fixes). All fixed or passed on, except answers to moderate (task 5). First run `hub/test/check-layout.js` again on the latest drawer and profile.
+1. Second code review of sign-in and saving, then fix what it finds.
+2. Gate, round 2, for Home and the teacher view (round 1: 1 Blocker, 22 Must fixes). All fixed or passed on, except answers to moderate (task 5).
 3. `questions/index.html` belongs to the question bank strand again, which is making a student-only Star check view. Then point Home's links at the address they give.
 4. On John's go-ahead: test Sheet, 30 at once, load times before and after caching.
 5. Moderation: save written answers, then show them in the teacher view.
