@@ -16,8 +16,8 @@ function api_time(kind, email) {
   if (String(email).slice(-TEST_DOMAIN.length) !== TEST_DOMAIN) throw new Error('Made-up students only.');
   if (kind === 'open') api_start(email);
   else {
-    var id = 'time-' + Utilities.getUuid(), r = api_save([{ id: id, t: 1000, type: 'profile', story: true }], email, key_(email));
-    if (r.saved.indexOf(id) < 0) throw new Error('Not saved.');
+    var id = Utilities.getUuid(), r = api_save([{ id: id, t: 1000, type: 'profile', story: true }], email, key_(email));
+    if (r.saved.indexOf(id) < 0) throw new Error('Turned down: ' + JSON.stringify(r).slice(0, 80));
   }
   return { from: from, to: Date.now() };
 }
