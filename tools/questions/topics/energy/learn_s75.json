@@ -2,29 +2,29 @@
  "P4.18": {
   "key": [
    "Most power stations turn a turbine, and the turbine turns a generator. The generator transfers the energy electrically to the grid.",
-   "Coal, oil, gas: chemical store of the fuel. Nuclear: nuclear store of the uranium. Geothermal: thermal store of hot rocks. All three heat water to make steam, which turns the turbine.",
-   "Wind and waves: kinetic store of moving air or water. Hydroelectric: gravitational store of water held high up. These turn the turbine directly.",
-   "Solar cells transfer energy from light (by radiation) straight to electricity, with no turbine. A solar heating system heats water: its thermal store increases."
+   "Coal, oil, gas: chemical store of the fuel. Nuclear: nuclear store of the uranium. Geothermal: thermal store of hot rocks. All of these heat water to make steam, which turns the turbine.",
+   "Wind and waves: kinetic store of moving air or water. Hydroelectric: gravitational store of water held high up. Tidal: gravitational store of water held behind a barrage. These turn the turbine directly.",
+   "Solar cells: energy arrives by radiation and is transferred electrically, with no turbine. A solar heating system heats water: its thermal store increases."
   ],
   "ex": {
-   "q": "Describe the energy transfers in a hydroelectric power station.",
+   "q": "Describe the energy transfers in a tidal barrage power station.",
    "steps": [
-    "Water held high up has a large gravitational store.",
-    "As it falls, its gravitational store decreases and its kinetic store increases.",
+    "At high tide, water held behind the barrage has a large gravitational store.",
+    "As it flows out, its gravitational store decreases and its kinetic store increases.",
     "The moving water turns the turbine: the turbine's kinetic store increases.",
     "The turbine turns the generator, which transfers the energy electrically to the grid.",
     "Some energy is wasted by heating the surroundings."
    ]
   },
-  "wrong": "Saying a hydroelectric station uses the kinetic store of the water, or getting muddled at the turbine and generator stage (for example, 'the energy goes to the generator's electrical store').",
-  "right": "The water's gravitational store decreases as it falls. The turbine's kinetic store increases, and the generator transfers the energy electrically to the grid."
+  "wrong": "Saying a hydroelectric or tidal station uses the kinetic store of the water, or getting muddled at the turbine and generator stage (for example, 'the energy goes to the generator's electrical store').",
+  "right": "The water's gravitational store decreases as it falls or flows out. The turbine's kinetic store increases, and the generator transfers the energy electrically to the grid."
  },
  "P4.19": {
   "key": [
    "Renewable means replaced naturally, so it won't run out: wind, waves, tides, falling water, sunlight, geothermal. Coal, oil, natural gas and nuclear fuel are non-renewable.",
-   "Fossil fuels and nuclear: reliable at any time, and gas starts up quickly. But burning fossil fuels releases carbon dioxide (global warming), and nuclear waste stays radioactive for a very long time.",
-   "Renewables release no carbon dioxide while generating and need no fuel. But wind and solar vary (no wind, no sunlight at night), wind and solar farms take up a lot of space, and dams and barrages destroy habitats.",
-   "Name the gas, the source and what goes wrong. 'Pollution', 'climate change', 'greenhouse gases', cost and 'depends on the weather' on their own earn little."
+   "Fossil fuels and nuclear: reliable at any time, and gas starts up quickly. But burning fossil fuels releases carbon dioxide (global warming), and nuclear waste stays radioactive for thousands of years, so it must be stored safely: its radiation can damage cells and cause cancer.",
+   "Wind, solar, hydroelectric, wave and tidal stations release no carbon dioxide and need no fuel; geothermal can release some gases from underground. But wind and solar vary (no wind, or night), wind and solar farms take up a lot of space, and dams and barrages destroy habitats.",
+   "Name the gas, the source and what goes wrong. 'Pollution', 'climate change', 'greenhouse gases', cost and 'depends on the weather' on their own earn no marks."
   ],
   "ex": {
    "q": "Give one advantage and one disadvantage of a wind farm compared with a gas-fired power station.",
@@ -34,6 +34,6 @@
    ]
   },
   "wrong": "Vague answers such as 'it causes pollution', 'it is expensive' or 'it depends on the weather', or thinking renewable means 'always available'.",
-  "right": "Be specific: 'burning gas releases carbon dioxide, which adds to global warming' or 'it generates no electricity when there is no wind'."
+  "right": "Be specific: 'burning gas releases carbon dioxide, which adds to global warming' or 'it generates no electricity when there is no wind'. Renewable means it is replaced naturally, not that it is always available."
  }
 }

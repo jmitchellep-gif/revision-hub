@@ -7,11 +7,11 @@
    "Two stars with the same absolute magnitude give out the same light, so the one that looks brighter from the Earth is closer."
   ],
   "ex": {
-   "q": "Star P has an absolute magnitude of −2. Star Q has an absolute magnitude of +8. Which gives out more light?",
+   "q": "Star P has an absolute magnitude of +7. Star Q has an absolute magnitude of −1.5. Which gives out more light?",
    "steps": [
     "Lower absolute magnitude means brighter at the standard distance.",
-    "−2 is lower than +8.",
-    "Star P gives out more light."
+    "−1.5 is lower than +7.",
+    "Star Q gives out more light."
    ]
   },
   "wrong": "Leaving out the standard distance (\"how bright a star is\"), or reading a more negative absolute magnitude as dimmer.",
@@ -21,15 +21,15 @@
   "key": [
    "An HR diagram plots absolute magnitude up the vertical axis (brightest at the top) against surface temperature along the horizontal axis.",
    "Surface temperature decreases to the right: hot blue stars on the left, cool red stars on the right.",
-   "Main sequence: a band from top left (hot, bright) to bottom right (cool, dim); the Sun is near the middle. Red giants: top right (cool, bright). White dwarfs: bottom left (hot, dim).",
+   "Main sequence: a band from top left (hot, bright) to bottom right (cool, dim); the Sun is near the middle, and massive main sequence stars are at the top left. Red giants: top right (cool, bright). Red supergiants: very top right, above the red giants. White dwarfs: bottom left (hot, dim).",
    "Only stars are plotted: not nebulae, supernovae, black holes, planets or moons."
   ],
   "ex": {
-   "q": "A star has a surface temperature of about 25 000 K and an absolute magnitude of +11. Where is it on the HR diagram, and what type of star is it?",
+   "q": "A star has a surface temperature of about 3400 K and an absolute magnitude of −2. Where is it on the HR diagram, and what type of star is it?",
    "steps": [
-    "25 000 K is very hot, so it is on the left.",
-    "+11 is very dim, so it is near the bottom.",
-    "Bottom left: a white dwarf."
+    "3400 K is cool, so it is on the right.",
+    "−2 is bright, so it is near the top.",
+    "Top right: a red giant."
    ]
   },
   "wrong": "Putting the axes the wrong way round, writing \"brightness\" instead of absolute magnitude, or saying the hottest stars are \"top left\".",
@@ -39,14 +39,15 @@
   "key": [
    "The Big Bang theory: the universe began about 13.8 billion years ago from a single tiny point that was extremely hot and dense.",
    "Since then it has been expanding and cooling, and becoming less dense.",
-   "Galaxies formed later; the Sun and the Earth formed about 4.6 billion years ago."
+   "The main evidence for the theory: the red-shift of light from distant galaxies, and cosmic microwave background (CMB) radiation."
   ],
   "ex": {
-   "q": "Describe how the universe has changed since the Big Bang.",
+   "q": "The universe today is cold, and its matter is very spread out. How does the Big Bang theory explain this?",
    "steps": [
-    "It started as a single point, extremely hot and dense.",
+    "The universe began from a single tiny point that was extremely hot and dense.",
     "It has been expanding ever since.",
-    "As it expanded, it cooled."
+    "As it expanded, it cooled and became less dense.",
+    "So today it is cold and its matter is spread out."
    ]
   },
   "wrong": "Saying the universe started from a single point and expanded, but leaving out that it has cooled.",
@@ -60,15 +61,15 @@
    "CMB is not the ionising background radiation from rocks, and cosmic rays are not evidence for the Big Bang."
   ],
   "ex": {
-   "q": "Explain how CMB radiation supports the Big Bang theory.",
+   "q": "A student writes: 'Evidence for the Big Bang is background radiation.' Improve this answer.",
    "steps": [
-    "CMB radiation reaches us from every direction in space.",
-    "It is left over from when the universe was very hot and dense.",
-    "Its wavelength has been stretched into microwaves as the universe expanded."
+    "Name it in full: cosmic microwave background (CMB) radiation.",
+    "Say where it comes from: every direction in space.",
+    "Say why it supports the theory: it is left over from when the universe was very hot and dense."
    ]
   },
-  "wrong": "Writing \"background radiation\" (confused with radiation from rocks) or \"red-shift\" without saying of galaxies; or describing the evidence without saying why it supports the theory.",
-  "right": "Red-shift of light from distant galaxies, and cosmic microwave background radiation from every direction in space."
+  "wrong": "Describing what red-shift and CMB radiation are without saying why each one supports the Big Bang theory.",
+  "right": "Red-shift: distant galaxies are moving apart, so they were once together at one point. CMB comes from every direction: it is left over from the hot, dense early universe."
  },
  "P8.15": {
   "key": [
@@ -78,11 +79,11 @@
    "The wave speed doesn't change: light from a moving galaxy still travels at the speed of light."
   ],
   "ex": {
-   "q": "A galaxy is moving away from the Earth. What happens to the wavelength and frequency of its light as we observe it?",
+   "q": "A racing car drives towards a spectator with its engine giving a steady note. Compared with the sound the engine gives out, what wavelength and frequency does the spectator detect?",
    "steps": [
-    "Moving away stretches the waves.",
-    "The observed wavelength is longer.",
-    "The observed frequency is lower: red-shift."
+    "Moving towards the spectator squashes the waves together.",
+    "The detected wavelength is shorter.",
+    "The detected frequency is higher, so the note sounds higher."
    ]
   },
   "wrong": "Saying red-shift happens because the galaxy is further away, rather than moving away.",
@@ -90,23 +91,23 @@
  },
  "P8.16": {
   "key": [
-   "change in wavelength ÷ reference wavelength = velocity of galaxy ÷ speed of light: Δλ ÷ λ₀ = v ÷ c.",
+   "Change in wavelength ÷ reference wavelength = velocity of galaxy ÷ speed of light: Δλ ÷ λ₀ = v ÷ c.",
    "λ₀ is the reference wavelength, measured in a laboratory from a source that isn't moving. Δλ = observed wavelength − λ₀.",
-   "Rearranged: v = Δλ × c ÷ λ₀ and Δλ = λ₀ × v ÷ c. Both wavelengths in the same unit (nm is fine); v and c in m/s (km/s × 1000).",
+   "Rearranged: v = Δλ × c ÷ λ₀ and Δλ = λ₀ × v ÷ c. Both wavelengths in the same unit (both in nm, or both in m); v and c in m/s (km/s × 1000).",
    "For a galaxy moving away, the new wavelength is λ₀ + Δλ."
   ],
   "ex": {
-   "q": "A hydrogen line has a wavelength of 656 nm in a laboratory. In light from a galaxy it is at 669.12 nm. The speed of light is 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
+   "q": "A hydrogen line has a wavelength of 410 nm in a laboratory. In light from a galaxy it is at 415.74 nm. The speed of light is 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
    "steps": [
-    "Δλ = 669.12 − 656",
-    " = 13.12 nm",
+    "Δλ = 415.74 − 410",
+    " = 5.74 nm",
     "v = Δλ × c ÷ λ₀",
-    " = 13.12 × 3.0 × 10⁸ ÷ 656",
-    " = 6.0 × 10⁶ m/s"
+    " = 5.74 × 3.0 × 10⁸ ÷ 410",
+    " = 4.2 × 10⁶ m/s"
    ]
   },
-  "wrong": "Using the observed wavelength (669.12 nm) instead of the laboratory wavelength as λ₀, or giving the change in wavelength as the new wavelength.",
-  "right": "Divide by the reference (laboratory) wavelength: v = 13.12 × 3.0 × 10⁸ ÷ 656; and to find a new wavelength, add Δλ to λ₀."
+  "wrong": "Using the observed wavelength instead of the laboratory wavelength as λ₀, or giving the change in wavelength as the new wavelength.",
+  "right": "Divide by the laboratory (reference) wavelength, λ₀. To find a new wavelength, add Δλ to λ₀."
  },
  "P8.17": {
   "key": [
@@ -115,11 +116,11 @@
    "A graph of red-shift against distance is a straight line through the origin: red-shift is directly proportional to distance."
   ],
   "ex": {
-   "q": "Galaxy A is twice as far from the Earth as galaxy B. Compare their red-shifts and speeds.",
+   "q": "Light from galaxy X shows a red-shift three times as large as the red-shift of galaxy Y. Which galaxy is further away, and which is moving away faster?",
    "steps": [
-    "More distant galaxies have larger red-shifts.",
-    "So A has the larger red-shift (about twice B's).",
-    "So A is moving away faster (about twice as fast)."
+    "A larger red-shift means the galaxy is moving away faster.",
+    "So X is moving away faster than Y.",
+    "Red-shift increases with distance, so X is further away."
    ]
   },
   "wrong": "Saying more distant galaxies move faster without linking it to the observation of a greater red-shift, or reversing the logic.",
@@ -132,12 +133,12 @@
    "Run backwards, the galaxies were once closer together, all the way back to a single point: the Big Bang."
   ],
   "ex": {
-   "q": "Explain how the red-shift of galaxies is evidence that the universe is expanding.",
+   "q": "Explain why the red-shift of galaxies shows that the expansion has no centre.",
    "steps": [
-    "Light from distant galaxies is red-shifted, so they are moving away.",
-    "Galaxies further away have larger red-shifts, so they move away faster.",
-    "So galaxies are moving apart from each other: the universe is expanding.",
-    "So long ago everything started from a single point."
+    "From the Earth, almost all distant galaxies are red-shifted: they are moving away.",
+    "The further away a galaxy is, the faster it moves away.",
+    "An observer in any other galaxy would see the same pattern.",
+    "So galaxies are all moving apart from each other, and no galaxy is at the centre."
    ]
   },
   "wrong": "Saying galaxies are moving away from the Earth (as if it were the centre), and not linking the expansion back to a single point.",

@@ -6,12 +6,12 @@
    "Our solar system (the Sun and everything that orbits it) is in the Milky Way galaxy. Andromeda is a different galaxy."
   ],
   "ex": {
-   "q": "Put these in order of size, smallest first: the Milky Way, the Earth, the universe, the solar system.",
+   "q": "Explain why our solar system is only a tiny part of the universe.",
    "steps": [
-    "The Earth orbits the Sun, so it is in the solar system.",
-    "The solar system is one star and its planets, inside the Milky Way.",
+    "Our solar system is the Sun and everything that orbits it: just one star.",
+    "It is in the Milky Way, a galaxy of billions of stars.",
     "The Milky Way is one of billions of galaxies in the universe.",
-    "Smallest first: the Earth, the solar system, the Milky Way, the universe."
+    "So our solar system is a tiny part of one galaxy among billions."
    ]
   },
   "wrong": "Naming the universe (or the solar system) as the galaxy our solar system is in.",
@@ -25,18 +25,18 @@
    "Mass stays the same everywhere. Only weight changes."
   ],
   "ex": {
-   "q": "An astronaut weighs 700 N on Earth, where g = 10 N/kg. Calculate her weight on the Moon, where g = 1.6 N/kg.",
+   "q": "An astronaut weighs 750 N on Earth, where g = 10 N/kg. Calculate her weight on the Moon, where g = 1.6 N/kg.",
    "steps": [
     "m = W ÷ g",
-    " = 700 ÷ 10",
-    " = 70 kg",
+    " = 750 ÷ 10",
+    " = 75 kg",
     "W on the Moon = m × g",
-    " = 70 × 1.6",
-    " = 112 N"
+    " = 75 × 1.6",
+    " = 120 N"
    ]
   },
-  "wrong": "Saying g is smaller on Mars because Mars is further from the Sun, or because Mars is 'smaller', or giving the unit of g as N.",
-  "right": "g on Mars is smaller because Mars has a smaller mass than the Earth. The unit of g is N/kg."
+  "wrong": "Saying g is smaller on Mars because Mars is further from the Sun, or because Mars is 'smaller', or saying the planet's weight, not its mass.",
+  "right": "g on Mars is smaller because Mars has a smaller mass than the Earth."
  },
  "P8.4": {
   "key": [
@@ -45,11 +45,11 @@
    "It keeps changing the direction of the orbiting object. Without it, the object would move off in a straight line."
   ],
   "ex": {
-   "q": "Name the force that keeps the ISS in orbit, and give its direction.",
+   "q": "Europa is a moon of Jupiter. Name the force that keeps it in orbit, and give its direction.",
    "steps": [
-    "The ISS is an artificial satellite of the Earth.",
-    "Force: the Earth's gravitational force (gravity) on the ISS.",
-    "Direction: towards the centre of the Earth."
+    "Europa is a natural satellite of Jupiter.",
+    "Force: Jupiter's gravitational force (gravity) on Europa.",
+    "Direction: towards the centre of Jupiter."
    ]
   },
   "wrong": "Naming gravitational field strength, gravitational potential energy or centripetal force as the force, or saying comets orbit the Earth.",
@@ -63,10 +63,10 @@
    "Comets travel far beyond the planets, so their time periods are often much longer."
   ],
   "ex": {
-   "q": "Give two differences between the orbit of a planet and the orbit of a comet.",
+   "q": "Give two differences between the Moon's orbit and the orbit of a comet.",
    "steps": [
-    "A planet's orbit is almost circular, but a comet's orbit is very elliptical.",
-    "A planet's speed is almost constant, but a comet's speed changes a lot: it is fastest closest to the Sun."
+    "The Moon's orbit is almost circular, but a comet's orbit is very elliptical.",
+    "The Moon's speed is almost constant, but a comet's speed changes a lot: it is fastest closest to the Sun."
    ]
   },
   "wrong": "Drawing or describing the Sun at the centre of a comet's ellipse, or describing only the comet (no comparison with the planet).",
@@ -74,22 +74,22 @@
  },
  "P8.6": {
   "key": [
-   "orbital speed = (2 × π × orbital radius) ÷ time period, v = 2πr ÷ T.",
+   "Orbital speed = (2 × π × orbital radius) ÷ time period: v = 2πr ÷ T.",
    "2πr is the distance round one orbit. Use v in m/s, r in m, T in s.",
    "Convert first: km × 1000; minutes × 60; hours × 3600; days × 86 400. Rearrange: T = 2πr ÷ v, r = vT ÷ 2π.",
    "r is measured from the centre of the body being orbited: height above the surface = r − the body's radius."
   ],
   "ex": {
-   "q": "The Moon's orbital radius is 3.84 × 10⁸ m and its time period is 27.3 days. Calculate its orbital speed.",
+   "q": "Titania, a moon of Uranus, has an orbital radius of 4.36 × 10⁸ m and a time period of 8.71 days. Calculate its orbital speed.",
    "steps": [
-    "T = 27.3 × 86 400",
-    " = 2 358 720 s",
+    "T = 8.71 × 86 400",
+    " = 752 544 s",
     "v = 2 × π × r ÷ T",
-    " = 2 × π × 3.84 × 10⁸ ÷ 2 358 720",
-    " = 1020 m/s"
+    " = 2 × π × 4.36 × 10⁸ ÷ 752 544",
+    " = 3640 m/s"
    ]
   },
   "wrong": "Leaving the time in days or hours (not seconds), or using the diameter instead of the radius.",
-  "right": "Change T to seconds and r to metres before substituting: 27.3 days = 27.3 × 86 400 s."
+  "right": "Change T to seconds and r to metres before substituting: 8.71 days = 8.71 × 86 400 s."
  }
 }

@@ -6,34 +6,34 @@
    "The law applies whether the bodies are moving or at rest. Equal forces can have very different effects: a = F ÷ m, so the body with less mass has the larger acceleration."
   ],
   "ex": {
-   "q": "A book of weight 15 N rests on a table. Give the third-law partner of its weight, and of the table's upward push on it.",
+   "q": "A climber of weight 650 N hangs at rest from a rope. Give the third-law partner of her weight and of the rope's pull on her.",
    "steps": [
-    "weight = the Earth pulling the book down with 15 N",
-    "partner = the book pulling the Earth up with 15 N (gravitational)",
-    "table's push = the table pushing the book up with 15 N",
-    "partner = the book pushing the table down with 15 N (contact)"
+    "Weight: the Earth pulls the climber down with 650 N.",
+    "Its partner: the climber pulls the Earth up with 650 N (gravitational).",
+    "Rope's pull: the rope pulls the climber up with 650 N.",
+    "Its partner: the climber pulls the rope down with 650 N (contact)."
    ]
   },
-  "wrong": "Pairing the book's weight with the table's upward push, or giving the partner force's direction or size wrongly (for example 'below' or 'smaller').",
-  "right": "Weight and the table's push both act on the book, so they are balanced forces, not a pair. A third-law pair acts on two different bodies: 'the book pulls the Earth upwards with an equal force'. Give directions as up, down, left or right."
+  "wrong": "Pairing the climber's weight with the rope's pull, or giving the partner force the wrong direction or size (for example 'below' or 'smaller').",
+  "right": "Weight and the rope's pull both act on the climber, so they are balanced forces, not a pair. A third-law pair acts on two different bodies: 'the climber pulls the Earth upwards with an equal force'."
  },
  "P1.30": {
   "key": [
-   "Moment = force × perpendicular distance from the pivot. Force in N, distance in m, moment in N m (or N cm if the distance is in cm).",
+   "Moment = force × perpendicular distance from the pivot. Know when to use it, how to rearrange it and which units go in. Force in N, distance in m, moment in N m (or N cm if the distance is in cm).",
    "Use the perpendicular distance: from the pivot to the line of the force, at right angles. A force pointing straight at the pivot has no moment.",
    "A bigger moment comes from a bigger force, a longer distance from the pivot, or pushing at right angles."
   ],
   "ex": {
-   "q": "A force of 28 N acts at right angles to a spanner, 15 cm from the nut. Calculate the moment in N m.",
+   "q": "A force of 45 N acts at right angles to a door, 60 cm from its hinges. Calculate the moment in N m.",
    "steps": [
-    "distance = 15 ÷ 100",
-    " = 0.15 m",
-    "moment = force × perpendicular distance",
-    " = 28 × 0.15",
-    " = 4.2 N m"
+    "Distance = 60 ÷ 100",
+    " = 0.60 m",
+    "Moment = force × perpendicular distance",
+    " = 45 × 0.60",
+    " = 27 N m"
    ]
   },
-  "wrong": "Not changing cm to m (giving 420 N m), or writing the unit as N/m.",
+  "wrong": "Not changing cm to m (giving 2700 N m), or writing the unit as N/m.",
   "right": "Change cm to m first (÷ 100), multiply force by distance, and write the unit as N m with a space, not a slash."
  },
  "P1.31": {
@@ -43,16 +43,16 @@
    "Draw the weight as a vertical arrow pointing down, starting at the centre of gravity."
   ],
   "ex": {
-   "q": "A uniform plank 3.0 m long rests on a pivot 1.0 m from end A. How far is its centre of gravity from the pivot?",
+   "q": "A uniform plank 2.0 m long rests on a pivot 0.70 m from end A. How far is its centre of gravity from the pivot?",
    "steps": [
-    "centre of gravity from end A = 3.0 ÷ 2",
-    " = 1.5 m",
-    "distance from pivot = 1.5 − 1.0",
-    " = 0.5 m"
+    "Centre of gravity from end A = 2.0 ÷ 2",
+    " = 1.0 m",
+    "Distance from pivot = 1.0 − 0.70",
+    " = 0.30 m"
    ]
   },
   "wrong": "Drawing the weight arrow beside the object or from the ground below it, or measuring the weight's distance from the end instead of from the pivot.",
-  "right": "Start the weight arrow at the centre of gravity, and measure its distance from the pivot: here 1.5 − 1.0 = 0.5 m."
+  "right": "Start the weight arrow at the centre of gravity, and measure its distance from the pivot: here 1.0 − 0.70 = 0.30 m."
  },
  "P1.32": {
   "key": [
@@ -61,12 +61,12 @@
    "Write the principle in words, then fill in the numbers: it earns the method mark and avoids slips."
   ],
   "ex": {
-   "q": "A seesaw balances. Child A, of weight 400 N, sits 1.5 m from the pivot. Child B sits 2.0 m from the pivot on the other side. Find B's weight.",
+   "q": "A seesaw balances. Child A, of weight 420 N, sits 1.5 m from the pivot. Child B sits 1.8 m from the pivot on the other side. Find B's weight.",
    "steps": [
-    "clockwise moment = anticlockwise moment",
-    "W × 2.0 = 400 × 1.5",
-    "W = 600 ÷ 2.0",
-    " = 300 N"
+    "Clockwise moment = anticlockwise moment",
+    "W × 1.8 = 420 × 1.5",
+    "W = 630 ÷ 1.8",
+    " = 350 N"
    ]
   },
   "wrong": "Using the wrong distance (from the end, or the distance between the two forces), or confusing moments with momentum.",
@@ -79,13 +79,13 @@
    "The forces change at a steady rate (a straight-line graph), not in inverse proportion. To find one support force, take moments about the other support."
   ],
   "ex": {
-   "q": "A light beam 4.0 m long rests on supports A and B at its ends. A 600 N load sits 1.0 m from A. Find the force from each support.",
+   "q": "A light beam 3.5 m long rests on supports A and B at its ends. A 700 N load sits 1.0 m from A. Find the force from each support.",
    "steps": [
-    "moments about A: force from B × 4.0 = 600 × 1.0",
-    "force from B = 600 ÷ 4.0",
-    " = 150 N",
-    "force from A = 600 − 150",
-    " = 450 N"
+    "Moments about A: force from B × 3.5 = 700 × 1.0",
+    "Force from B = 700 ÷ 3.5",
+    " = 200 N",
+    "Force from A = 700 − 200",
+    " = 500 N"
    ]
   },
   "wrong": "Just saying the load is nearer support A, or calling the change 'inversely proportional', without saying how each support force changes.",

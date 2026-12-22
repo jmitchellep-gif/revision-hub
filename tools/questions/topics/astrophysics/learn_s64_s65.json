@@ -2,16 +2,16 @@
  "P8.7": {
   "key": [
    "Stars are put into classes by their colour.",
-   "From coolest to hottest the classes are red, orange, yellow, white, blue.",
+   "From coolest to hottest the classes are red, orange, yellow, white, blue. Blue-white stars sit between white and blue.",
    "The Sun is a yellow star, in the middle of the range.",
    "Stars in one colour class have similar surface temperatures, even if their size, mass and distance are very different."
   ],
   "ex": {
-   "q": "Star P is yellow and star Q is blue. Star R is hotter than P but cooler than Q. Which colour class is R most likely to be in?",
+   "q": "Three stars are white, red and orange. Put them in order from hottest to coolest.",
    "steps": [
     "Coolest to hottest: red, orange, yellow, white, blue.",
-    "Between yellow and blue comes white.",
-    "Star R is most likely a white star."
+    "Of these three, white is nearest the hot (blue) end and red is at the cool end.",
+    "Hottest to coolest: white, orange, red."
    ]
   },
   "wrong": "Giving the classes in the wrong order, often thinking white stars are hotter than blue-white or blue ones.",
@@ -20,19 +20,19 @@
  "P8.8": {
   "key": [
    "A star's colour is related to its surface temperature.",
-   "Blue stars have the hottest surfaces; red stars have the coolest. This is the opposite of a hot and cold tap.",
+   "Blue stars have the hottest surfaces; red stars have the coolest.",
    "Colour does not show a star's mass, size, brightness or distance: a huge, bright red giant still has a cool surface."
   ],
   "ex": {
-   "q": "Rigel is a blue star and Betelgeuse is a red star. Which has the hotter surface?",
+   "q": "Star A is orange. Star B has a hotter surface than star A. Could star B be a red star?",
    "steps": [
     "Colour shows surface temperature.",
-    "Blue is the hottest colour class; red is the coolest.",
-    "Rigel has the hotter surface."
+    "Red stars are cooler than orange stars.",
+    "So star B cannot be red: it must be yellow, white or blue."
    ]
   },
   "wrong": "Saying red stars are hot and blue stars are cold, or linking colour to mass, size or brightness instead of temperature.",
-  "right": "Rigel is blue, so its surface is hotter than that of Betelgeuse, which is red: blue stars are hotter than red stars."
+  "right": "Colour shows surface temperature, not mass, size or brightness: blue stars are hotter than red stars."
  },
  "P8.9": {
   "key": [
@@ -42,13 +42,12 @@
    "When the hydrogen in the core runs out, the core contracts and the outer layers expand and cool: a red giant. Its outer layers drift away, leaving the hot core as a white dwarf."
   ],
   "ex": {
-   "q": "Describe how a star like the Sun forms and what happens at the end of its life.",
+   "q": "Explain why a star like the Sun stops being a main sequence star.",
    "steps": [
-    "Gravity pulls dust and gas in a nebula together.",
-    "The gas heats up, forming a protostar.",
-    "When it is hot enough, hydrogen nuclei fuse: a main sequence star.",
-    "When the core's hydrogen runs out, the star swells into a red giant.",
-    "Its outer layers drift away, leaving a white dwarf."
+    "On the main sequence, hydrogen nuclei fuse into helium in the core.",
+    "The energy released gives an outward pressure that balances gravity pulling in.",
+    "When the hydrogen in the core runs out, the core contracts and the outer layers expand and cool.",
+    "The star becomes a red giant."
    ]
   },
   "wrong": "Leaving out how the star forms (gravity pulling the gas together), or adding supernova, neutron star or black hole to the life of a Sun-like star.",
@@ -56,16 +55,17 @@
  },
  "P8.10": {
   "key": [
-   "Stages for a star much more massive than the Sun: nebula → main sequence star → red supergiant → supernova → neutron star or black hole.",
+   "Stages for a star much more massive than the Sun: nebula → protostar → main sequence star → red supergiant → supernova → neutron star or black hole.",
    "When the hydrogen in the core runs out, the star swells into a red supergiant, where heavier elements are made by fusion.",
    "The core then collapses and the star explodes as a supernova. The core left is a neutron star or, for the most massive stars, a black hole.",
    "Mass (compared with the Sun) decides which way a star ends, not its size."
   ],
   "ex": {
-   "q": "Betelgeuse is a red supergiant many times the mass of the Sun. Name the stages still to come in its life.",
+   "q": "A star 12 times the mass of the Sun runs out of hydrogen in its core. Name the stages that follow, in order.",
    "steps": [
-    "Its core will collapse and it will explode as a supernova.",
-    "The core left behind will be a neutron star or a black hole."
+    "It swells into a red supergiant.",
+    "Its core collapses and it explodes as a supernova.",
+    "The core left behind is a neutron star or a black hole."
    ]
   },
   "wrong": "Giving the Sun-like life cycle (ending as a white dwarf), or saying the core expands, or that size decides how a star ends.",

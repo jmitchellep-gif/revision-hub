@@ -6,9 +6,9 @@
    "Cooling does the reverse: the molecules move more slowly on average. At any temperature they still have a range of speeds."
   ],
   "ex": {
-   "q": "A sealed tin of gas is put in a freezer. Describe and explain how the motion of the gas molecules changes.",
+   "q": "A sealed glass flask of air is stood in a bowl of iced water. Describe and explain how the motion of the air molecules changes.",
    "steps": [
-    "The gas is cooled, so energy is transferred away from it.",
+    "The air is cooled, so energy is transferred away from it.",
     "The molecules have less kinetic energy.",
     "The mass of each molecule stays the same.",
     "So the molecules move more slowly on average."
@@ -24,14 +24,14 @@
    "This works only in kelvin: change °C to K (+ 273) before comparing temperatures."
   ],
   "ex": {
-   "q": "The average kinetic energy of the molecules in a gas is 6.2 × 10⁻²¹ J at 27 °C. Calculate it at 177 °C.",
+   "q": "The average kinetic energy of the molecules in a gas is 4.0 × 10⁻²¹ J at 12 °C. Calculate it at 297 °C.",
    "steps": [
-    "T₁ = 27 + 273",
-    " = 300 K",
-    "T₂ = 177 + 273",
-    " = 450 K",
-    "New average kinetic energy = 6.2 × 10⁻²¹ × 450 ÷ 300",
-    " = 9.3 × 10⁻²¹ J"
+    "T₁ = 12 + 273",
+    " = 285 K",
+    "T₂ = 297 + 273",
+    " = 570 K",
+    "New average kinetic energy = 4.0 × 10⁻²¹ × 570 ÷ 285",
+    " = 8.0 × 10⁻²¹ J"
    ]
   },
   "wrong": "Answering with the pressure-temperature relationship, or failing to see that a constant temperature means a constant average kinetic energy.",
@@ -45,12 +45,12 @@
    "For both, say how often (more or less frequently, per second) and how hard the molecules hit the walls."
   ],
   "ex": {
-   "q": "A sealed, rigid can of gas is heated. Explain why the pressure of the gas increases.",
+   "q": "A car tyre warms up on a long drive. Its volume hardly changes. Explain why the pressure of the air inside increases.",
    "steps": [
-    "The molecules gain kinetic energy and move faster.",
-    "They hit the walls of the can more often.",
-    "Each hit exerts a larger force on the wall.",
-    "So the force on each square metre of wall, the pressure, increases."
+    "The air molecules gain kinetic energy and move faster.",
+    "They hit the inside of the tyre more often.",
+    "Each hit exerts a larger force on the tyre.",
+    "So the force on each square metre of tyre, the pressure, increases."
    ]
   },
   "wrong": "Writing about molecules colliding with each other, or stopping at 'they move faster' without linking it to more frequent, harder collisions with the walls.",
@@ -64,19 +64,19 @@
    "Use it when the volume is fixed (a rigid can or tank). If the temperature is fixed and the volume changes, use p₁V₁ = p₂V₂ instead."
   ],
   "ex": {
-   "q": "A sealed, rigid can holds gas at 150 kPa and 27 °C. The gas is heated to 87 °C. Calculate the new pressure.",
+   "q": "A sealed, rigid can holds gas at 125 kPa and 32 °C. The gas is heated to 93 °C. Calculate the new pressure.",
    "steps": [
-    "T₁ = 27 + 273",
-    " = 300 K",
-    "T₂ = 87 + 273",
-    " = 360 K",
+    "T₁ = 32 + 273",
+    " = 305 K",
+    "T₂ = 93 + 273",
+    " = 366 K",
     "p₂ = p₁ × T₂ ÷ T₁",
-    " = 150 × 360 ÷ 300",
-    " = 180 kPa"
+    " = 125 × 366 ÷ 305",
+    " = 150 kPa"
    ]
   },
-  "wrong": "Putting the Celsius temperatures straight into the equation (150 × 87 ÷ 27 = 483 kPa).",
-  "right": "Change both temperatures to kelvin first (300 K and 360 K), then p₂ = 150 × 360 ÷ 300 = 180 kPa."
+  "wrong": "Putting the Celsius temperatures straight into the equation (125 × 93 ÷ 32 = 363 kPa).",
+  "right": "Change both temperatures to kelvin first (305 K and 366 K), then p₂ = 125 × 366 ÷ 305 = 150 kPa."
  },
  "P5.22": {
   "key": [
@@ -85,12 +85,12 @@
    "Both pressures must be in the same unit (1 kPa = 1000 Pa), and both volumes in the same unit. Check the power of ten and the size of your answer."
   ],
   "ex": {
-   "q": "Air in a syringe has a volume of 60 cm³ at 100 kPa. It is squeezed at constant temperature until its pressure is 150 kPa. Calculate its new volume.",
+   "q": "A fixed mass of air has a volume of 80 cm³ at 100 kPa. It is compressed at constant temperature until its pressure is 160 kPa. Calculate its new volume.",
    "steps": [
     "p₁V₁ = p₂V₂",
     "V₂ = p₁V₁ ÷ p₂",
-    " = 100 × 60 ÷ 150",
-    " = 40 cm³"
+    " = 100 × 80 ÷ 160",
+    " = 50 cm³"
    ]
   },
   "wrong": "Mixing Pa and kPa in one calculation, giving an answer with the wrong power of ten, or using the wrong equation.",

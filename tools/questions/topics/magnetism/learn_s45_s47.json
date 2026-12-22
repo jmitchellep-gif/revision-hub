@@ -1,18 +1,17 @@
 {
  "P6.2": {
   "key": [
-   "Every magnet has a north pole and a south pole, at its ends.",
+   "Every magnet has a north pole and a south pole.",
    "Like poles repel; unlike poles attract. The forces act without the magnets touching.",
-   "Magnets attract the magnetic materials iron, steel, nickel and cobalt. Most metals (copper, aluminium, brass, gold) are not magnetic, and conducting electricity has nothing to do with it.",
+   "Magnets attract iron, steel, nickel and cobalt. Other metals, such as copper and aluminium, are not magnetic.",
    "Attraction can't prove something is a magnet; only repulsion can."
   ],
   "ex": {
-   "q": "Two metal bars look the same. One is a magnet and one is unmagnetised iron. How can you tell which is the magnet using a bar magnet?",
+   "q": "A magnet attracts one end of a steel rod. Does this show that the rod is a magnet?",
    "steps": [
-    "Bring one pole of the bar magnet near each end of each bar in turn.",
-    "Unmagnetised iron is attracted at both ends.",
-    "A magnet has one end that is repelled.",
-    "So the bar with an end that is repelled is the magnet."
+    "No. Steel is a magnetic material, so it is attracted whether or not it is a magnet.",
+    "To test it, bring the same pole of the magnet near each end of the rod in turn.",
+    "Only a magnet has an end that is repelled."
    ]
   },
   "wrong": "Saying a material isn't attracted because it is an electrical insulator, or that all metals are magnetic.",
@@ -25,12 +24,11 @@
    "'Soft' and 'hard' are about magnetism, not about bending or scratching."
   ],
   "ex": {
-   "q": "Explain why steel, not iron, is used for a fridge magnet.",
+   "q": "The tip of a screwdriver is magnetised so that it holds steel screws. Explain why the tip is made of steel, not iron.",
    "steps": [
-    "A fridge magnet must stay magnetised for years.",
-    "Steel is a magnetically hard material.",
-    "Once magnetised, it keeps its magnetism.",
-    "Iron is magnetically soft, so it would lose its magnetism."
+    "The tip must stay magnetised after it has been magnetised.",
+    "Steel is a magnetically hard material: once magnetised, it keeps its magnetism.",
+    "Iron is magnetically soft, so the tip would soon lose its magnetism."
    ]
   },
   "wrong": "Calling iron 'a soft metal' or 'a soft magnet', or just saying 'iron is magnetic'.",
@@ -43,16 +41,16 @@
    "Soft iron loses induced magnetism when the magnet is removed; steel keeps some of it."
   ],
   "ex": {
-   "q": "The north pole of a magnet is held near an iron nail. Explain why the nail is attracted.",
+   "q": "The south pole of a magnet is held near a cobalt disc. Explain why the disc is attracted.",
    "steps": [
-    "The nail is in the magnet's field, so magnetism is induced in it.",
-    "The end nearest the north pole becomes a south pole.",
-    "The far end becomes a north pole.",
-    "Unlike poles attract, so the nail is pulled towards the magnet."
+    "The disc is in the magnet's field, so magnetism is induced in it.",
+    "The side nearest the south pole becomes a north pole.",
+    "The far side becomes a south pole.",
+    "Unlike poles attract, so the disc is pulled towards the magnet."
    ]
   },
   "wrong": "Saying 'opposite poles attract' without saying that a pole is induced in the iron, or labelling only one pole of the iron.",
-  "right": "Magnetism is induced in the iron: the end nearest the magnet's north pole becomes a south pole, and the far end a north pole."
+  "right": "Magnetism is induced in the iron: the end nearest the magnet becomes the opposite pole, and the far end the same pole as the magnet's."
  },
  "P6.4": {
   "key": [
@@ -62,15 +60,15 @@
    "Between like poles the lines bend away from each other and none cross the gap."
   ],
   "ex": {
-   "q": "Field lines round a bar magnet spread apart further from the poles. What does this show?",
+   "q": "On a field diagram of a U-shaped magnet, the lines in the gap between the poles are close together and the lines round the outside are far apart. Where is the field stronger?",
    "steps": [
-    "The spacing of field lines shows the strength of the field.",
-    "Further from the poles the lines are further apart.",
-    "So the field gets weaker further from the magnet."
+    "The closer together the lines, the stronger the field.",
+    "The lines are closest together in the gap between the poles.",
+    "So the field is stronger in the gap than round the outside."
    ]
   },
-  "wrong": "Linking field strength to how long or how curved the lines are, or drawing arrows from south to north.",
-  "right": "Lines further apart show a weaker field. Arrows go from the north pole to the south pole."
+  "wrong": "Not linking field strength to how close together the lines are, or drawing lines that cross.",
+  "right": "Lines closer together show a stronger field; lines further apart show a weaker one. Lines never cross, and arrows go from the north pole to the south pole."
  },
  "P6.6": {
   "key": [
@@ -80,13 +78,12 @@
    "Work away from other magnets and steel, which would change the pattern."
   ],
   "ex": {
-   "q": "Describe how to show the direction of the field lines around a bar magnet.",
+   "q": "Iron filings show the pattern of the field lines around a bar magnet. Describe how to add the direction of the lines.",
    "steps": [
-    "Put the magnet on paper and draw round it.",
-    "Put a plotting compass near the north pole and mark a dot at the north end of its needle.",
-    "Move the compass so the tail of the needle is on the dot, and mark the next dot.",
-    "Repeat until you reach the south pole, then join the dots with a smooth curve.",
-    "Add an arrow from north to south."
+    "Put a plotting compass on one of the lines of filings.",
+    "The needle lines up along the line.",
+    "Draw an arrow on the line the way the north end of the needle points.",
+    "Repeat on other lines: the arrows point away from the north pole and towards the south pole."
    ]
   },
   "wrong": "Using iron filings only, with no way of finding the direction of the field.",
@@ -99,11 +96,11 @@
    "A uniform field has the same strength and direction everywhere. Near the edges of the gap the lines bulge out."
   ],
   "ex": {
-   "q": "Describe how to use two bar magnets to produce a uniform magnetic field.",
+   "q": "A north pole faces a south pole, close together. A plotting compass is moved slowly across the middle of the gap. What does the needle do, and what does this show?",
    "steps": [
-    "Place a north pole facing a south pole.",
-    "Put them close together, but not touching.",
-    "Between them the field lines are straight, parallel and equally spaced."
+    "The needle points from the north pole towards the south pole.",
+    "It points the same way all across the middle of the gap.",
+    "So the field there has the same direction everywhere, as a uniform field must."
    ]
   },
   "wrong": "Describing only the direction of the lines, or drawing them unequally spaced.",
@@ -117,12 +114,12 @@
    "Copper is not magnetic: the field comes from the current, not the metal."
   ],
   "ex": {
-   "q": "A plotting compass under a copper wire turns when a current is switched on. Explain why.",
+   "q": "A car's compass sits close to the thick cable from the battery to the starter motor. When the engine is started, the needle swings round. Explain why.",
    "steps": [
-    "The current produces a magnetic field around the wire.",
-    "The compass needle is a small magnet.",
-    "So it turns to line up with the wire's magnetic field.",
-    "When the current stops, the field disappears and the needle points north again."
+    "Starting the engine sends a large current through the cable.",
+    "The current produces a magnetic field around the cable.",
+    "The compass needle is a small magnet, so it turns to line up with this field.",
+    "When the current stops, the field disappears and the needle swings back."
    ]
   },
   "wrong": "Saying the copper wire is magnetic, or that the wire becomes a magnet or electromagnet.",

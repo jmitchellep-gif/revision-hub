@@ -3,16 +3,15 @@
   "key": [
    "A healthy young person can hear frequencies from 20 Hz to 20 000 Hz (20 kHz).",
    "Below 20 Hz or above 20 000 Hz the source still vibrates and makes sound, but humans can't hear it, however loud it is.",
-   "Change kHz to Hz (× 1000) before you compare a frequency with the range.",
-   "With age, the upper limit usually falls first: many adults can't hear the highest notes."
+   "Change kHz to Hz (× 1000) before you compare a frequency with the range."
   ],
   "ex": {
    "q": "A dog whistle gives out sound at 25 kHz. Can a teenager with healthy hearing hear it?",
    "steps": [
     "f = 25 × 1000",
     " = 25 000 Hz",
-    "range of human hearing: 20 Hz to 20 000 Hz",
-    "25 000 Hz is above 20 000 Hz, so the teenager can't hear it"
+    "Range of human hearing: 20 Hz to 20 000 Hz.",
+    "25 000 Hz is above 20 000 Hz, so the teenager can't hear it."
    ]
   },
   "wrong": "Giving only one limit, or the wrong upper limit (such as 2000 Hz), when asked for the range of human hearing.",
@@ -23,20 +22,20 @@
    "Two observers far apart (at least 100 m): one bangs two blocks together; the other starts a stopwatch on seeing the blocks hit and stops it on hearing the bang.",
    "Measure the distance with a trundle wheel or long tape measure. Speed = distance ÷ time.",
    "Echo method: clap in time with the echoes from a wall at least 50 m away and time 20 intervals. The sound goes there and back, so speed = 2 × distance ÷ time for one interval.",
-   "Repeat and take a mean, leaving out anomalies. A large distance makes reaction time a smaller part of the reading; an electronic timer with two microphones removes it."
+   "Repeat and take a mean, leaving out anomalies; a long distance makes reaction time matter less."
   ],
   "ex": {
-   "q": "A student stands 85 m from a wall and claps in time with the echoes. 20 intervals between claps take 10.0 s. Calculate the speed of sound.",
+   "q": "A student stands 119 m from a wall and claps in time with the echoes. 20 intervals between claps take 14.0 s. Calculate the speed of sound.",
    "steps": [
-    "time for one interval = 10.0 ÷ 20",
-    " = 0.50 s",
-    "distance there and back = 2 × 85",
-    " = 170 m",
-    "speed = 170 ÷ 0.50",
+    "Time for one interval = 14.0 ÷ 20",
+    " = 0.70 s",
+    "Distance there and back = 2 × 119",
+    " = 238 m",
+    "Speed = 238 ÷ 0.70",
     " = 340 m/s"
    ]
   },
-  "wrong": "Describing the method without saying how the distance and time are measured, or forgetting to double the distance (and divide the time by the number of intervals) in the echo method.",
+  "wrong": "Not saying how the distance and time are measured, or forgetting to double the distance (and divide the time by the number of intervals) in the echo method.",
   "right": "Name each instrument (trundle wheel for distance, stopwatch for time), say when timing starts and stops, repeat and find a mean. For an echo, use 2 × distance."
  },
  "P3.26": {
@@ -47,10 +46,10 @@
    "Amplitude = squares from the middle line to the top of a wave × the vertical scale (for example mV per square)."
   ],
   "ex": {
-   "q": "The top of each wave is 3 squares above the middle line. The vertical scale is 10 mV per square. What is the amplitude?",
+   "q": "The top of each wave is 4 squares above the middle line. The vertical scale is 5 mV per square. What is the amplitude?",
    "steps": [
-    "amplitude = 3 × 10",
-    " = 30 mV"
+    "Amplitude = 4 × 5",
+    " = 20 mV"
    ]
   },
   "wrong": "Not knowing that a microphone is connected to the oscilloscope, or thinking that more time per square shows fewer waves.",
@@ -64,17 +63,17 @@
    "Frequency f = 1 ÷ T."
   ],
   "ex": {
-   "q": "One complete wave spans 4 squares. The time base is 0.5 ms per square. Calculate the frequency.",
+   "q": "One complete wave spans 3 squares. The time base is 2 ms per square. Calculate the frequency.",
    "steps": [
-    "T = 4 × 0.5",
-    " = 2.0 ms",
-    " = 0.0020 s",
-    "f = 1 ÷ 0.0020",
-    " = 500 Hz"
+    "T = 3 × 2",
+    " = 6.0 ms",
+    " = 0.0060 s",
+    "f = 1 ÷ 0.0060",
+    " = 167 Hz"
    ]
   },
   "wrong": "Using the width of the whole screen instead of one wave, or leaving the time base in ms (a power of ten error).",
-  "right": "Squares for ONE complete wave × time base gives T; change ms to s (÷ 1000), then f = 1 ÷ T."
+  "right": "Squares for one complete wave × time base gives T; change ms to s (÷ 1000), then f = 1 ÷ T."
  },
  "P3.28": {
   "key": [
@@ -83,11 +82,11 @@
    "Changing the pitch does not change the speed of the sound in the same air."
   ],
   "ex": {
-   "q": "Trace A: one wave spans 4 squares. Trace B: one wave spans 2 squares. Same time base. Which note has the higher pitch?",
+   "q": "Trace A: one wave spans 6 squares. Trace B: one wave spans 2 squares. Same time base. Which note has the higher pitch?",
    "steps": [
-    "B's waves last half as long as A's",
-    "so B's frequency is twice A's",
-    "higher frequency means higher pitch, so B is higher"
+    "B's waves last a third as long as A's.",
+    "So B's frequency is three times A's.",
+    "Higher frequency means higher pitch, so B is higher."
    ]
   },
   "wrong": "Mixing up the links: saying amplitude sets the pitch, or frequency sets the loudness.",
@@ -100,14 +99,14 @@
    "A louder sound of the same pitch has the same frequency, so the waves are the same width."
   ],
   "ex": {
-   "q": "A sound is made quieter and lower in pitch. How does its trace change, with the same settings?",
+   "q": "A note is played more loudly and at a lower pitch. How does its trace change, with the same settings?",
    "steps": [
-    "quieter: smaller amplitude, so the waves are shorter",
-    "lower pitch: lower frequency and longer period",
-    "so each wave spans more squares across the screen"
+    "Louder: bigger amplitude, so the waves are taller.",
+    "Lower pitch: lower frequency and longer period.",
+    "So each wave spans more squares across the screen."
    ]
   },
   "wrong": "Changing only the height when sketching a quieter, lower-pitched sound, and drawing the same or a shorter period.",
-  "right": "Draw both changes: shorter waves (smaller amplitude) AND wider waves (longer period, lower frequency)."
+  "right": "Draw both changes: less tall waves (smaller amplitude) and wider waves (longer period, lower frequency)."
  }
 }

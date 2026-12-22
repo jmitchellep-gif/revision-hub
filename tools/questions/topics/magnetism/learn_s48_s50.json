@@ -7,12 +7,12 @@
    "Loudspeaker: a.c. in the coil keeps reversing, so the force on the coil keeps reversing. The coil and cone vibrate and make sound waves."
   ],
   "ex": {
-   "q": "Explain how a loudspeaker makes a sound.",
+   "q": "A loudspeaker plays a note of 440 Hz. Explain why its cone vibrates 440 times each second.",
    "steps": [
-    "An alternating current flows in the coil.",
+    "The signal in the coil is an alternating current with a frequency of 440 Hz.",
     "The coil's magnetic field interacts with the field of the permanent magnet, so there is a force on the coil.",
-    "The current keeps reversing, so the force keeps reversing.",
-    "The coil and cone vibrate back and forth, making compressions and rarefactions: a sound wave."
+    "Each time the current reverses, the force reverses.",
+    "So the coil and cone move out and back 440 times each second."
    ]
   },
   "wrong": "Explaining a motor or loudspeaker with induction ('the coil cuts the field lines'), or saying 'the force makes the coil rotate' without saying the forces on the two sides act in opposite directions.",
@@ -25,15 +25,15 @@
    "Thumb: the force, the motion. It is at right angles to both the field and the current."
   ],
   "ex": {
-   "q": "A wire lies across the page with the current flowing to the right. The north pole of a magnet is towards the top of the page and the south pole towards the bottom. Which way is the force on the wire?",
+   "q": "A straight wire runs up and down the page, with the current flowing down the page. The north pole of a magnet is on the left of the wire and the south pole on the right. Which way is the force on the wire?",
    "steps": [
-    "Field: from north to south, so towards the bottom of the page.",
-    "Current: to the right.",
-    "Left hand: first finger towards the bottom of the page, second finger to the right.",
-    "Thumb: into the page. The force is into the page."
+    "Field: from north to south, so to the right.",
+    "Current: down the page.",
+    "Left hand: first finger to the right, second finger down the page.",
+    "Thumb: out of the page. The force is out of the page."
    ]
   },
-  "wrong": "Getting the force exactly backwards: using the right hand, swapping the first and second fingers, or pointing the field from south to north.",
+  "wrong": "Getting the force exactly backwards, for example by using the right hand or pointing the field from south to north.",
   "right": "Left hand only: first finger along the field (north to south), second finger along the current, and read the force from the thumb."
  },
  "P6.14": {
@@ -44,15 +44,15 @@
    "A motor turns faster with a bigger current, a stronger magnet or more turns on the coil."
   ],
   "ex": {
-   "q": "State how to make a d.c. motor turn faster, and how to make it turn the other way.",
+   "q": "A wire carries a current at right angles to a magnetic field. The current is increased and, at the same time, the magnet's poles are swapped. What happens to the force on the wire?",
    "steps": [
-    "Faster: use a bigger current, a stronger magnet, or more turns on the coil.",
-    "Other way: reverse the current (swap the cell's connections) or swap the magnet's poles.",
-    "Doing both reversals at once leaves it turning the same way."
+    "A bigger current gives a bigger force.",
+    "Swapping the poles reverses the field, so the force reverses.",
+    "So the force is bigger and acts in the opposite direction."
    ]
   },
-  "wrong": "Vague or wrong changes: 'more coils' or 'a bigger magnet' instead of more turns or a stronger magnet, or saying reversing the current and the field 'has no effect' without explaining that each reverses the force.",
-  "right": "Say exactly what changes and which way: more turns on the coil, a stronger magnet, a bigger current; reversing both the current and the field reverses the force twice, so it is unchanged."
+  "wrong": "Vague changes such as 'a bigger magnet' instead of a stronger magnet. 'More coils' is not always accepted either.",
+  "right": "Name the exact change: a stronger magnet, a bigger current, or more turns on the coil."
  },
  "P6.15": {
   "key": [
@@ -62,10 +62,11 @@
    "Reversing the movement or the magnet reverses the voltage. A current flows only if there is a complete circuit."
   ],
   "ex": {
-   "q": "Pushing a magnet's north pole into a coil gives a reading of +2.0 mV. What happens if the magnet is pulled out at the same speed, and if it is pushed in faster?",
+   "q": "A wire moved down between the poles of a magnet gives a reading of +0.6 mV. The magnet is turned round so its poles swap sides, and the wire is moved down again, faster. What happens to the reading?",
    "steps": [
-    "Pulled out: the movement is reversed, so the voltage reverses: −2.0 mV.",
-    "Pushed in faster: field lines are cut faster, so the reading is bigger than +2.0 mV, in the same direction."
+    "Swapping the poles reverses the field, so the voltage reverses: the reading is negative.",
+    "Moving faster cuts the field lines faster, so the voltage is bigger.",
+    "So the reading is negative, and bigger than 0.6 mV in size."
    ]
   },
   "wrong": "Writing 'a current is induced' with no induced voltage, or saying the fields of the coil and magnet 'interact'.",
@@ -79,11 +80,11 @@
    "Bigger output: turn faster, use a stronger magnet, or a coil with more turns or a larger area. Turning faster also raises the frequency."
   ],
   "ex": {
-   "q": "A generator's coil turns 3000 times each minute. What is the frequency of its output?",
+   "q": "A generator's coil turns 2400 times each minute. What is the frequency of its output?",
    "steps": [
-    "Turns each second = 3000 ÷ 60",
-    " = 50",
-    "One turn gives one cycle, so f = 50 Hz"
+    "Turns each second = 2400 ÷ 60",
+    " = 40",
+    "One turn gives one cycle, so f = 40 Hz"
    ]
   },
   "wrong": "Saying the coil turns because of the motor effect, or describing a current in the coil interacting with the field, as if the generator were a motor.",

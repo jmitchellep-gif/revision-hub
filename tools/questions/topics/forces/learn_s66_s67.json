@@ -7,17 +7,17 @@
    "When something bounces back, its momentum changes direction, so the change in momentum is m × (speed before + speed after)."
   ],
   "ex": {
-   "q": "A golf ball of mass 46 g moves at 50 m/s. Calculate its momentum.",
+   "q": "A basketball of mass 600 g moves at 12 m/s. Calculate its momentum.",
    "steps": [
-    "m = 46 ÷ 1000",
-    " = 0.046 kg",
+    "m = 600 ÷ 1000",
+    " = 0.6 kg",
     "p = m × v",
-    " = 0.046 × 50",
-    " = 2.3 kg m/s"
+    " = 0.6 × 12",
+    " = 7.2 kg m/s"
    ]
   },
-  "wrong": "Using the mass in grams (46 × 50 = 2300), or writing the unit as kg/m/s or kg m/s².",
-  "right": "Change grams to kilograms first, then p = m × v = 0.046 × 50 = 2.3 kg m/s. The unit is kg m/s (kilogram metres per second)."
+  "wrong": "Using the mass in grams (600 × 12 = 7200), or writing the unit as kg/m/s or kg m/s².",
+  "right": "Change grams to kilograms first, then p = m × v = 0.6 × 12 = 7.2 kg m/s. The unit is kg m/s (kilogram metres per second)."
  },
  "P1.26": {
   "key": [
@@ -26,12 +26,12 @@
    "Force = change in momentum ÷ time. The same change in momentum over a longer time is a smaller rate of change of momentum, so a smaller force (and a smaller deceleration) acts on the person, and injuries are less severe."
   ],
   "ex": {
-   "q": "Explain how a crumple zone reduces the force on passengers in a crash.",
+   "q": "A climbing rope stretches when it stops a falling climber. Explain how this reduces the force on the climber.",
    "steps": [
-    "The crumple zone crushes, so the car takes a longer time to stop.",
-    "The passengers' change in momentum is the same (from the same speed to rest).",
-    "So their rate of change of momentum is smaller.",
-    "Force = change in momentum ÷ time, so the force on them is smaller."
+    "The rope stretches, so the climber takes a longer time to stop.",
+    "The climber's change in momentum is the same (from the same speed to rest).",
+    "So the climber's rate of change of momentum is smaller.",
+    "Force = change in momentum ÷ time, so the force on the climber is smaller."
    ]
   },
   "wrong": "Saying the safety feature 'absorbs the force', 'cushions the impact' or 'reduces the change in momentum'.",
@@ -47,9 +47,7 @@
   "ex": {
    "q": "A trolley of mass 3 kg moving at 2 m/s hits a stationary trolley of mass 1 kg. They stick together. Find their velocity just after the collision.",
    "steps": [
-    "momentum before = 3 × 2 + 1 × 0",
-    " = 6 kg m/s",
-    "momentum after = momentum before",
+    "Momentum before = 3 × 2 + 1 × 0",
     " = 6 kg m/s",
     "v = 6 ÷ (3 + 1)",
     " = 1.5 m/s"

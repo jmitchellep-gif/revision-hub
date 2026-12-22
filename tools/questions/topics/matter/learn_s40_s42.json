@@ -6,12 +6,11 @@
    "Pressure changes with depth, not with direction. A deeper point has a greater pressure, but at any one point it is the same in every direction."
   ],
   "ex": {
-   "q": "A bottle of water has two small holes at the same depth, on opposite sides. Explain why the two jets are the same.",
+   "q": "A diver holds her hand flat at one depth, first palm up and then palm sideways. Explain why the water pushes on her palm equally hard both ways.",
    "steps": [
-    "Both holes are at the same depth.",
-    "So the pressure at each hole is the same.",
+    "Her palm stays at the same depth, so the pressure there is the same.",
     "The pressure at a point acts equally in all directions.",
-    "So the water is pushed out sideways equally hard through each hole."
+    "So the water pushes on her palm just as hard whichever way it faces."
    ]
   },
   "wrong": "Expecting holes at the same depth to give different jets, for example because one of them has another hole above it.",
@@ -19,17 +18,17 @@
  },
  "P5.7": {
   "key": [
-   "Pressure difference = height × density × gravitational field strength: p = h × ρ × g.",
+   "Pressure difference = height × density × gravitational field strength: p = h × ρ × g. Know when to use it, how to rearrange it and which units go in.",
    "h is the depth of liquid above the point, in m (100 cm = 1 m). ρ is in kg/m³ and g = 10 N/kg. p comes out in Pa (1 kPa = 1000 Pa).",
    "Total pressure = atmospheric pressure + h × ρ × g. Put both pressures in the same unit before you add them.",
    "Call g the gravitational field strength, not 'gravity'."
   ],
   "ex": {
-   "q": "A diver is 15 m below the surface of the sea. The density of sea water is 1030 kg/m³. Calculate the pressure difference between the surface and the diver. Take g = 10 N/kg.",
+   "q": "An underwater camera is 8.0 m below the surface of the sea. The density of sea water is 1030 kg/m³. Calculate the pressure difference between the surface and the camera. Take g = 10 N/kg.",
    "steps": [
     "p = h × ρ × g",
-    " = 15 × 1030 × 10",
-    " = 154 500 Pa"
+    " = 8.0 × 1030 × 10",
+    " = 82 400 Pa"
    ]
   },
   "wrong": "Leaving a depth in cm or a pressure in kPa unconverted, leaving out g, or adding 100 kPa to a pressure still in Pa.",
@@ -43,12 +42,12 @@
    "Because the motion is random, every wall is hit equally often, so the pressure is the same on every wall."
   ],
   "ex": {
-   "q": "Explain how the gas in a sealed container exerts a pressure on the walls.",
+   "q": "A plastic food bag is blown up with air and sealed. Explain how the air inside exerts a pressure on the bag.",
    "steps": [
-    "The gas molecules move about randomly.",
-    "They collide with the walls of the container.",
-    "Each collision exerts a force on the wall.",
-    "The total force divided by the area of the wall is the pressure."
+    "The air molecules move about randomly.",
+    "They collide with the inside of the bag and bounce off.",
+    "Each collision exerts a force on the bag.",
+    "The total force divided by the area of the bag is the pressure."
    ]
   },
   "wrong": "Describing molecules colliding with each other, or stopping at 'they hit the walls' without linking the collisions to force and then to pressure.",
@@ -58,7 +57,7 @@
   "key": [
    "As a gas is cooled, its molecules move more slowly and have less kinetic energy.",
    "Absolute zero, −273 °C, is the temperature at which the particles have the least possible kinetic energy. Nothing can be colder.",
-   "Extending a graph of gas pressure against temperature back to zero pressure meets the temperature axis at about −273 °C."
+   "For a fixed volume of gas, extend the pressure-temperature line back to zero pressure: it meets the temperature axis at about −273 °C. Show the extended line."
   ],
   "ex": {
    "q": "Explain why a gas can't be cooled below −273 °C.",
@@ -79,12 +78,12 @@
    "One kelvin is the same size as one degree Celsius, so a rise of 50 °C is a rise of 50 K."
   ],
   "ex": {
-   "q": "Convert 27 °C to kelvin, and 77 K to °C.",
+   "q": "Convert 42 °C to kelvin, and 230 K to °C.",
    "steps": [
-    "Temperature in K = 27 + 273",
-    " = 300 K",
-    "Temperature in °C = 77 − 273",
-    " = −196 °C"
+    "Temperature in K = 42 + 273",
+    " = 315 K",
+    "Temperature in °C = 230 − 273",
+    " = −43 °C"
    ]
   },
   "wrong": "Subtracting 273 instead of adding when changing °C to kelvin, which gives a negative kelvin temperature.",

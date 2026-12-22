@@ -2,16 +2,15 @@
  "P5.8": {
   "key": [
    "Heating a system transfers energy to it, so the energy stored in it (its thermal store) increases.",
-   "Below its melting or boiling point, the extra energy raises its temperature: the particles move faster on average.",
+   "When it is not changing state, the extra energy raises its temperature: the particles move faster on average.",
    "At its melting or boiling point, the extra energy changes its state instead. The temperature stays constant until the change of state is complete."
   ],
   "ex": {
-   "q": "A kettle of water at 100 °C keeps boiling. Its temperature stays at 100 °C. Explain what the energy supplied is doing.",
+   "q": "Solid wax at its melting point, 55 °C, is heated. Its temperature stays at 55 °C until all of it has melted. Explain what the energy supplied is doing.",
    "steps": [
-    "The energy stored in the water still increases.",
-    "The energy separates the particles, so liquid water turns into steam.",
-    "The particles' average kinetic energy doesn't increase,",
-    "so the temperature stays at 100 °C."
+    "The energy stored in the wax still increases.",
+    "The energy breaks the particles free of their fixed positions, so the solid wax turns into liquid.",
+    "The particles' average kinetic energy doesn't increase, so the temperature stays at 55 °C."
    ]
   },
   "wrong": "Saying that the particles' kinetic energy increases during a change of state.",
@@ -25,12 +24,12 @@
    "Describe the change: say how the particles are before, and how they are after."
   ],
   "ex": {
-   "q": "Describe how evaporating and boiling are different.",
+   "q": "Describe what happens to the particles as a block of solid lead melts.",
    "steps": [
-    "Evaporating happens only at the surface of the liquid.",
-    "Boiling happens throughout the liquid, with bubbles of gas.",
-    "Evaporating happens at any temperature below the boiling point.",
-    "Boiling happens only at the boiling point."
+    "Before: the particles are close together in a regular pattern, vibrating about fixed positions.",
+    "Heating gives the particles more energy.",
+    "After: they have broken free of their fixed positions.",
+    "They are still close together, but now they can move past each other."
    ]
   },
   "wrong": "Describing the particles in each state separately, instead of the change between them.",
@@ -62,12 +61,11 @@
    "A cooling curve falls, goes flat while the liquid freezes, then falls again. It freezes at its melting point."
   ],
   "ex": {
-   "q": "Ice at −20 °C is heated steadily until it is water at 20 °C. Describe the temperature-time graph.",
+   "q": "A solid is heated steadily from 15 °C until it is a liquid at 85 °C. It melts at 64 °C. Describe the temperature-time graph.",
    "steps": [
-    "The temperature rises from −20 °C to 0 °C as the ice warms.",
-    "It stays flat at 0 °C while the ice melts.",
-    "It rises again from 0 °C to 20 °C as the water warms.",
-    "The two rising parts have different gradients: ice warms faster than water."
+    "The temperature rises from 15 °C to 64 °C as the solid warms.",
+    "It stays flat at 64 °C while the solid melts.",
+    "It rises again from 64 °C to 85 °C as the liquid warms."
    ]
   },
   "wrong": "Leaving out the flat section at the melting point, or drawing it at the start of the graph.",
@@ -96,15 +94,15 @@
    "Rearrange for the unknown: ΔT = ΔQ ÷ (m × c), c = ΔQ ÷ (m × ΔT), m = ΔQ ÷ (c × ΔT)."
   ],
   "ex": {
-   "q": "500 g of water is heated from 20 °C to 60 °C. Specific heat capacity of water = 4200 J/kg °C. Calculate the energy transferred.",
+   "q": "300 g of water is heated from 16 °C to 41 °C. Specific heat capacity of water = 4200 J/kg °C. Calculate the energy transferred.",
    "steps": [
-    "m = 500 ÷ 1000",
-    " = 0.5 kg",
-    "ΔT = 60 − 20",
-    " = 40 °C",
+    "m = 300 ÷ 1000",
+    " = 0.3 kg",
+    "ΔT = 41 − 16",
+    " = 25 °C",
     "ΔQ = m × c × ΔT",
-    " = 0.5 × 4200 × 40",
-    " = 84 000 J"
+    " = 0.3 × 4200 × 25",
+    " = 31 500 J"
    ]
   },
   "wrong": "Using the final temperature instead of the change in temperature, or leaving the mass in g or the energy in kJ.",
@@ -118,18 +116,18 @@
    "Energy lost to the surroundings makes ΔT too small, so c comes out too high. Insulate the block and use a lid on a beaker."
   ],
   "ex": {
-   "q": "A 1.0 kg aluminium block is heated by a 50 W heater for 9 minutes. Its temperature rises from 18 °C to 48 °C. Calculate its specific heat capacity.",
+   "q": "A 0.80 kg copper block is heated by a 32 W heater for 6 minutes. Its temperature rises from 21 °C to 57 °C. Calculate its specific heat capacity.",
    "steps": [
-    "t = 9 × 60",
-    " = 540 s",
+    "t = 6 × 60",
+    " = 360 s",
     "ΔQ = P × t",
-    " = 50 × 540",
-    " = 27 000 J",
-    "ΔT = 48 − 18",
-    " = 30 °C",
+    " = 32 × 360",
+    " = 11 520 J",
+    "ΔT = 57 − 21",
+    " = 36 °C",
     "c = ΔQ ÷ (m × ΔT)",
-    " = 27 000 ÷ (1.0 × 30)",
-    " = 900 J/kg °C"
+    " = 11 520 ÷ (0.80 × 36)",
+    " = 400 J/kg °C"
    ]
   },
   "wrong": "Using the heater's power as the energy, without multiplying by the time in seconds.",
