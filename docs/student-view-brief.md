@@ -36,7 +36,7 @@ Latest results, the star-by-star rows and the key move to the topic pages and Pr
 - Average confidence: red under 2.5, dark blue under 3.5, green from 3.5 (suggested). The 1 to 5 rating buttons keep their agreed red, amber and green.
 - Nothing yet is an empty dashed box, never 0%.
 - The teacher view is still being settled with John. If its measures or colours change, these change too.
-- Clicking a topic opens its page, where each star shows its own confidence and results.
+- Clicking a topic opens its page. Each star shows its own confidence and results, lowest first, the same as the teacher view.
 - With the story on, the rows sit on a solid panel over the picture.
 
 ## Four moments
