@@ -602,7 +602,7 @@ function renderCheck(){
     var hub = function(){ return window.COSMOS_HUB ? COSMOS_HUB.read().state[state.star] : null; }, was = c.saved ? null : hub();
     if (!c.saved){ c.saved = true; // the star page lists it under "Your evidence" (this browser only, demo data)
       try { var d = new Date(), all = JSON.parse(localStorage.getItem(SAVE)) || [];
-        all.push({star: state.star, kind: "Star check", got: right, of: n, miss: missed, stop: stop, t: d.getTime(), date: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]});
+        all.push({star: state.star, kind: "Star check", got: right, of: n, miss: missed, stop: stop, t: d.getTime(), asked: c.results.slice(0, 40).map(function(ok, i){ var q = c.list[i]; return [q.item.id + (q.item.variants && q.item.variants.length > 1 ? '#' + (q.variant || 0) : ''), ok ? 1 : 0]; }), date: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]});
         localStorage.setItem(SAVE, JSON.stringify(all)); } catch (e) {} }
     if (!c.head) c.head = resultHead(was, hub(), right, n, stop);
     h += '<p class="big">' + c.head + '</p><p>' + (stop ? 'Stopped after ' + c.results.length + ' of ' + n + ' questions, as a pass was out of reach. ' + right + ' right.' : right + ' of ' + n + ' right.') + '</p>';
