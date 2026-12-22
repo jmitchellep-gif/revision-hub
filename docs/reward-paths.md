@@ -82,7 +82,7 @@ The most famous space photos mixed with the newest (John, 22 Dec), none repeated
 | 1 | Your first fading star brought back | The Blue Marble: the whole Earth (Apollo 17, 1972) | NASA |
 | 2 | A star kept lit through its 1-week review | Earthrise: Earth from the Moon (Apollo 8, 1968) | NASA |
 | 3 | A star kept lit through its 1-month review | Earthset: Earth setting behind the Moon, taken by Christina Koch (Artemis II, 6 Apr 2026) | NASA (licence to confirm on NASA's image library) |
-| 4 | The shutters open | Pale Blue Dot: Earth from 6 billion km (Voyager 1, 1990) | NASA |
+| 4 | The shutters open | Pluto's heart (New Horizons, 2015) | NASA |
 | 5 | 10 stars kept lit through their 1-month review | Pillars of Creation (Hubble, 1995) | NASA/ESA |
 | 6 | 25 fading stars brought back | The heart of the Milky Way: 300 million stars in one mosaic (Roman Space Telescope, released 7 Dec 2026, [NASA](https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/)) | NASA, STScI, Caltech/IPAC |
 | 7 | 50 fading stars brought back | M87*, the first photo of a black hole (Event Horizon Telescope, 2019) | EHT, CC BY 4.0 (to check) |
@@ -92,9 +92,9 @@ The most famous space photos mixed with the newest (John, 22 Dec), none repeated
   - A student who starts in mid-February could pass the 1-month review by late March, so card 3 is fine.
   - The 3-month review would land after both papers, even for a mid-January start. The exam rule pulls late reviews forward to 21 days before the exam, so it would no longer be a 3-month review. Replaced by "10 stars kept lit through their 1-month review", which is reachable for stars first passed by mid-April.
   - "An arm still fully lit a month after its book" was replaced too. Fading stars still count as lit, so it only measured time, not memory. The new card is "50 fading stars brought back".
-- The Pale Blue Dot is already the photo in the story's shutters moment, so this reward is that same photo, kept in the collection.
+- The Pale Blue Dot is not a reward card: it's part of the launch sequence, with the image, Sagan's audio and the written quote (John, 22 Dec).
 - The Artemis II rocketry card uses a launch or crew photo, so it doesn't repeat Earthset.
-- Spares: the Hubble Deep Field (1995), Pluto's heart (New Horizons, 2015), and Rubin Observatory's first look at the Trifid and Lagoon nebulae (2025).
+- Spares: the Hubble Deep Field (1995) and Rubin Observatory's first look at the Trifid and Lagoon nebulae (2025).
 - Each photo's own credit line is checked when it's added, because NASA marks a few images as owned by others.
 
 ## Where they're kept (John, 22 Dec)
