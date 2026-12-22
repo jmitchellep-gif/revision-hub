@@ -69,7 +69,7 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 
 ### 5. Result
 
-- The score, what changed ("Now a main-sequence star"), and the points missed, by name.
+- The score, what changed ("Now a main-sequence star"), and the points missed, by name, with the marks lost: "Stopping distances: lost 3 of 4".
 - After a mixed review, one line for each star: its result, and whether it's restored.
 - **Something missed:** the gold button opens the improving page, such as "Fix 2 points".
 - **Nothing missed:** the gold button is the next task, by name.
@@ -80,10 +80,11 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 **John, 22 Dec:** after a quiz "we now know what their actual weaknesses are, so could directly take them to an improving page?" The details are ours.
 
 - Made only from what the student just missed: three points at most, those that lost most marks first.
-- One point on screen at a time, "1 of 2". Each has the short Learn card, why their answer was wrong, then one similar question with changed numbers.
+- One point on screen at a time, "1 of 2". Each has the short Learn card (with a worked example if it's a calculation), why their answer was wrong, then one similar question with changed numbers.
 - Marked like any other question. Practice here never lights a star, and the page doesn't pretend it does.
 - At the end, one gold button for the next task, with the reason in marks: "You lost 3 marks on stopping distances."
-- Any point left unfixed can come back as a later suggestion on Home.
+- After a Star check that wasn't passed, the next task is another check on that star, now or later.
+- The student can skip a point or leave. Home then offers the same fix, with the same reason.
 
 "Why their answer was wrong" is only there straight after the quiz, because the answers themselves aren't saved (John). Opened later, the page shows the Learn card and the question.
 
