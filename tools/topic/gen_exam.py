@@ -212,6 +212,7 @@ def unblank(t, answer_lines=False):
     """Drop the paper's empty answer lines ("____", "= ____", "1 ____", "[answer lines]"); with answer_lines,
     also lines such as "mean force = ____ N" (for earlier parts, whose answer lines are never filled in here)."""
     t = BLANK.sub("", reflow(t))
+    t = re.sub(r"^\(table heading: ([^()\n]+)\)$", r"\1", t, flags=re.M)   # a bank note: keep the heading, drop the wrapper
     # a bank note for a heading over several columns ("(The Test 1 to Test 3 columns are headed '...'.)") goes
     # back into the table as a grouped heading, which the page draws over those columns
     m = re.search(r"\n*\(The (.+?) to .+? columns are headed '([^']+)'\.\)", t)
@@ -244,6 +245,21 @@ def reachable(ms):
     """The most marks ticking every point can give (lines without "(n)" are notes, unless no line has one)."""
     pts = [int(PT.search(m).group(1)) for m in ms if PT.search(m)]
     return sum(pts) if pts else len(ms)
+
+
+WRITTEN = ("describe", "explain", "suggest", "state", "give", "discuss", "evaluate", "justify", "comment", "comment on", "name")
+
+
+def on_paper(p, text):
+    """Answered by drawing, plotting, ticking a table or labelling ("I've drawn it on paper", then self-mark),
+    including a calculation that needs a tangent or line drawn on the graph first; never a written answer."""
+    cmd = p["tags"].get("command_word", "").lower()
+    if re.search(r"\b(?:[Dd]raw(?:ing)?|[Uu]se) (?:a |the )?(?:tangent|curve|line|straight line)\b", text):
+        return True
+    if cmd in WRITTEN:
+        return False
+    return p["tags"].get("response_format") in DRAWN or p["tags"].get("question_type") == "sketch or draw" \
+        or cmd in ("draw", "circle", "plot", "sketch", "label")
 
 
 def dedupe(t, stems):
@@ -299,8 +315,7 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
                   "ans": EARLIER[p["id"]][q["id"]]} for q in prev],
         "ms": split_points(p["ms"]),
         # answered by drawing, plotting, ticking a table or labelling: "I've drawn it on paper", then self-mark
-        "paper": p["tags"].get("response_format") in DRAWN or p["tags"].get("question_type") == "sketch or draw"
-                 or p["tags"].get("command_word", "").lower() in ("draw", "circle", "plot", "sketch", "label"), "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
+        "onpaper": on_paper(p, text), "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
         "po": bool(STAR_BY_ID[star].get("route")),   # Physics-only star: 4PH1 route only
         # key words are written per line of the scheme as printed: a part whose lines were split keeps none
         "kw": [[] for _ in split_points(p["ms"])] if kw is not None and p["id"] in kw and split_points(p["ms"]) != p["ms"] else None if kw is None or (p["id"] not in kw and p["tags"].get("question_type") != "calculation") else ([[] for _ in p["ms"]] if p["tags"].get("question_type") == "calculation"
