@@ -4,7 +4,7 @@
    - keeps every lk-* setting apart from the public demo's (stored as hub:lk-*), so the two never mix;
    - watches what the pages already save (ratings, Star checks, exam questions, target grade) and queues each change
      for the school Sheet. Nothing leaves the queue until the Sheet confirms it, so a lost connection loses nothing;
-   - fills in LK.points and LK_STUDENT from saved results, using the star rules in hub/script/Stars.js.
+   - fills in LK.points and LK_STUDENT from saved results, using the star rules in star-rules.js.
 
    Loaded by student.js (first line), and directly by questions/index.html and the lab pages. See docs/hub.md. No emails or full names reach this file. */
 (function () {
@@ -211,5 +211,5 @@
   }
 
   window.COSMOS_HUB = { begin: begin, boot: boot, read: read, status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
-  document.write('<script src="' + ROOT + 'script/Stars.js"><\/script><script>COSMOS_HUB.boot()<\/script>');
+  document.write('<script src="' + HERE + 'star-rules.js"><\/script><script>COSMOS_HUB.boot()<\/script>');
 })();

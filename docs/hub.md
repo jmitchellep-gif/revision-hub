@@ -13,8 +13,8 @@ Strand 8. First build Tue 22 Dec 2026. Try it with a made-up class: https://jmit
 | --- | --- |
 | `hub/script/Code.js` | Sign-in, saving, reading, teacher view data (Apps Script) |
 | `hub/script/Index.html` | The page Google serves: the website's frame, or the teacher view |
-| `hub/script/Stars.js` | The star rules. One copy, used by both the Sheet side and the website |
-| `hub/script/StarList.js` | The 82 stars, made from `stars.js` by `node hub/tools/make-star-list.js`. Run it after changing `stars.js` |
+| `mockups/lightkeeper/star-rules.js` | The star rules, used by the website and the teacher view. `hub/script/Stars.js` is a copy for Google |
+| `hub/script/StarList.js` | The 82 stars, made from `stars.js` by `node hub/tools/make-star-list.js`. Run that after changing `stars.js` or `star-rules.js`; it copies both |
 | `hub/script/TestData.js` | Made-up results for students whose address ends `@example.test` |
 | `hub/start.html`, `hub/home.html` | The website's first page and a signed-in student's Home |
 | `mockups/lightkeeper/live.js` | Inside the hub, swaps the demo student for the signed-in one and queues saves. Does nothing on the public site |
@@ -30,9 +30,9 @@ To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to
 
 ## Star rules used
 
-From `docs/revision-activities-plan.md`. **40% lights a star** at target grade 6 (John, 22 Dec), with every spec point right at least once in a Star check. The next check comes after 7, 14, 30, 60, then 90 days. When it's due, **70% or more** makes it a main-sequence star and lengthens the gap; between the two marks it stays lit with the same gap. Both marks move 5% per target grade (25% to 55%, and 55% to 85%). A failed review makes it fade; a pass the same day gives one day's grace. Two Star checks a day count. Self-marked answers keep a star lit but never light one. Exam questions count once a star has 3 marks within 7 days.
+From `docs/revision-activities-plan.md`. **40% lights a star** at target grade 6 (John, 22 Dec). The next check comes after 7, 14, 30, 60, then 90 days. **Two separate passes at 70% or more, at least 7 days apart,** make it a main-sequence star (John, 22 Dec), and the gaps lengthen from there; until then the 7-day gap repeats. A first check at 70% counts as the first of the two. Both marks move 5% per target grade (25% to 55%, and 55% to 85%), and are set in one place: `MARKS` (and `STRONG_GAP` for the 7 days) at the top of `mockups/lightkeeper/star-rules.js`. A failed review makes it fade; a pass the same day gives one day's grace. Two Star checks a day count. Self-marked answers keep a star lit but never light one. Exam questions count once a star has 3 marks within 7 days.
 
-**Guesses John hasn't agreed:** the main sequence needs its 70% on a later check, not the first one; "rated high, scored low" = rated 4 or 5 with results 10 points or more below the main-sequence mark; "marks their own answers high" = 20 points above the site's marking, with at least 10 marks of each.
+**Guesses John hasn't agreed:** the 7 days between the two passes; every spec point right at least once across them; a failed check in between starts them again; "rated high, scored low" = rated 4 or 5 with results 10 points or more below the main-sequence mark; "marks their own answers high" = 20 points above the site's marking, with at least 10 marks of each.
 
 ## Putting it on the school's Google account
 

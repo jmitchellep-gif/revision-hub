@@ -241,6 +241,16 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 16 Dec | Three running quote sets of about 8: Looking up, Discoverers, Leaving Earth |
 | 21 Dec | In a focused arm's list, the stage sits under the star's name |
 
+**Lighting a star** (John, 22 Dec, by card and in the project chat)
+
+| Question | Answer |
+| --- | --- |
+| Which score lights a star? | A low score ignites it (Igniting star); a higher score moves it to the main sequence |
+| The figures, for a grade 6 target | 40% and 70%, moving 5% per target grade. Set in one place: `MARKS` in `mockups/lightkeeper/star-rules.js` |
+| How many passes? | One at the lower mark ignites. The main sequence needs two separate passes at the higher mark, a set time apart; a first check at the higher mark counts as the first of the two |
+| Suggested by Claude, not confirmed by John | The set time is 7 days (`STRONG_GAP`, same file); every spec point right at least once across the two passes; a failed check in between starts the two passes again |
+| Arm complete (earns the book) | Every star on the arm lit, so Igniting or better |
+
 ## 7. Dropped or replaced: don't bring these back
 
 | Dropped | Replaced by |

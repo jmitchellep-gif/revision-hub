@@ -1,6 +1,9 @@
-/* Cosmos star rules. One copy, used in two places: the Apps Script project (teacher view) and the student pages.
+/* Copied from mockups/lightkeeper/star-rules.js by hub/tools/make-star-list.js. Change it there. */
+/* Cosmos star rules, for the website and the hub's teacher view. After changing this file run
+   node hub/tools/make-star-list.js, which copies it to hub/script/Stars.js for Google.
    Works out each star's stage from a student's saved results. Rules come from docs/revision-activities-plan.md
-   ("Review timing" and "Evidence rules"). John, 22 Dec 2026: 40% lights a star (target grade 6), 70% is needed for the main sequence.
+   ("Review timing" and "Evidence rules"). John, 22 Dec 2026: one pass at a low mark ignites a star; two passes at a
+   higher mark, set days apart, move it to the main sequence. The marks and the days are set in MARKS and STRONG_GAP below and nowhere else.
 
    A result: {id, t (ms), star:"S51", kind:"Star check"|"Exam question"|"Topic review"|"Lab check"|"Teacher exam",
               part, got, of, auto (true = marked for the student), miss:[spec points with no right answer], stop} */
@@ -8,38 +11,47 @@ var CosmosStars = (function () {
   'use strict';
   var DAY = 86400000;
   var GAPS = [1, 7, 14, 30, 60, 90];   // days until the next check, by ladder step; step 0 = rescue
+  var MARKS = { light: { at6: 40, min: 25, max: 55 }, strong: { at6: 70, min: 55, max: 85 }, perGrade: 5 };   // % at target grade 6, then per grade
+  var STRONG_GAP = 7;                  // days between the two higher passes the main sequence needs
   var EXAM_MARKS = 3;                  // exam-question marks needed on a star before they count
   var EXAM_WINDOW = 7 * DAY, FRESH = 14 * DAY;
   var STAGES = ['Nebula', 'Protostar', 'Igniting star', 'Main-sequence star'];
   var PLAIN = ['Not started', 'Started', 'Secure', 'Strong'];
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  /** Marks (%) for a target grade: 5% either side of grade 6 per grade. */
-  function lightMark(target) { return clamp(40 + 5 * ((target || 6) - 6), 25, 55); }
-  function strongMark(target) { return clamp(70 + 5 * ((target || 6) - 6), 55, 85); }
+  function mark(m, target) { return clamp(m.at6 + MARKS.perGrade * ((target || 6) - 6), m.min, m.max); }
+  function lightMark(target) { return mark(MARKS.light, target); }     // Igniting star
+  function strongMark(target) { return mark(MARKS.strong, target); }   // Main-sequence star
   function dayOf(t) { return Math.floor((t + 8 * 3600000) / DAY); }   // school days run on Malaysian time
 
   /** One star's history (any order) -> where it stands at time `now`. */
   function star(results, target, now) {
     var P = lightMark(target) / 100, STRONG = strongMark(target) / 100;
-    var s = { step: -1, lit: false, main: false, due: null, tries: 0, last: null, failedAt: null, everLit: null };
+    var s = { step: -1, lit: false, main: false, due: null, tries: 0, last: null, failedAt: null, everLit: null, strong: null };   // strong: the first higher pass, {day, miss}
     var window = [], seenPart = {}, checksOn = {};
     var list = (results || []).filter(function (r) { return r.of > 0; }).sort(function (a, b) { return a.t - b.t; });
 
-    function pass(t, frac) {
-      var strong = frac >= STRONG;
+    /** A higher pass. True when it is the second one, far enough after the first, with every spec point right in one or the other. */
+    function second(t, miss) {
+      if (!s.strong) { s.strong = { day: dayOf(t), miss: miss || [] }; return false; }
+      if (miss) s.strong.miss = s.strong.miss.filter(function (p) { return miss.indexOf(p) >= 0; });
+      return dayOf(t) - s.strong.day >= STRONG_GAP && !s.strong.miss.length;
+    }
+    function pass(t, frac, miss) {
+      var up = frac >= STRONG && second(t, miss) && !s.main;
+      if (up) s.main = true;
       if (!s.lit) { s.lit = true; s.everLit = t; s.step = s.failedAt != null && dayOf(s.failedAt) === dayOf(t) ? 0 : 1; }
       else if (s.failedAt != null) { s.step = dayOf(s.failedAt) === dayOf(t) ? 0 : 1; }
       else {
         var gap = GAPS[s.step] * DAY;
-        if (t < s.due - 0.15 * gap) return;      // not due yet: practice, nothing changes
-        if (strong) { s.main = true; s.step = Math.min(GAPS.length - 1, s.step + (frac === 1 && t > s.due && s.step > 0 ? 2 : 1)); }
-        else s.step = Math.max(1, s.step);       // lit but not strong: the same gap again
+        if (!up && t < s.due - 0.15 * gap) return;   // not due yet: practice, the next check stays where it is
+        if (s.main && frac >= STRONG) s.step = Math.min(GAPS.length - 1, s.step + (frac === 1 && t > s.due && s.step > 0 ? 2 : 1));
+        else s.step = Math.max(1, s.step);       // not on the main sequence yet, or a lower pass: the same gap again
       }
       s.failedAt = null;
       s.due = t + GAPS[s.step] * DAY;
     }
-    function fail(t) { s.failedAt = t; if (s.lit) s.due = Math.min(s.due, t); }
+    function fail(t) { s.failedAt = t; s.strong = null; if (s.lit) s.due = Math.min(s.due, t); }
 
     list.forEach(function (r) {
       var frac = r.got / r.of;
@@ -65,8 +77,7 @@ var CosmosStars = (function () {
       var d = dayOf(r.t);
       checksOn[d] = (checksOn[d] || 0) + 1;
       if (checksOn[d] > 2) return;
-      var whole = !(r.miss && r.miss.length) && !r.stop;
-      if (frac >= P && whole) pass(r.t, frac); else fail(r.t);
+      if (frac >= P) pass(r.t, frac, r.miss || []); else fail(r.t);
     });
 
     var recent = list.slice(-3), g3 = 0, o3 = 0;
@@ -128,6 +139,6 @@ var CosmosStars = (function () {
     return steps;
   }
 
-  return { DAY: DAY, STAGES: STAGES, PLAIN: PLAIN, lightMark: lightMark, strongMark: strongMark, dayOf: dayOf, star: star, rating: rating, flag: flag, all: all, nextSteps: nextSteps };
+  return { DAY: DAY, STAGES: STAGES, PLAIN: PLAIN, lightMark: lightMark, strongMark: strongMark, STRONG_GAP: STRONG_GAP, dayOf: dayOf, star: star, rating: rating, flag: flag, all: all, nextSteps: nextSteps };
 })();
 if (typeof module !== 'undefined') module.exports = CosmosStars;

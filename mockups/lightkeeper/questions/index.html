@@ -157,6 +157,7 @@ svg.gr{max-width:100%;height:auto}
   <nav id="nav"><h2>Stars</h2></nav>
   <main id="main"></main>
 </div>
+<script src="../live.js"></script><script src="../star-rules.js"></script>
 <script src="mark.js"></script>
 <script>
 // One page for every topic: ?topic=electricity loads electricity-data.js (default Radioactivity).
@@ -167,7 +168,10 @@ document.write('<script src="' + TOPIC + '-data.js"><\/script>');
 (function(){
 "use strict";
 var D = window.LK_QUESTIONS[TOPIC], M = window.LKMark;
-var PAGE = TOPIC === "radioactivity" ? "../topic/radioactivity.html" : null;   // topic pages so far
+var PAGE = "../topic/" + TOPIC + ".html";
+// marks that ignite a star and move it to the main sequence, for this student's target grade: set in ../star-rules.js
+var TARGET = 6; try { TARGET = (JSON.parse(localStorage.getItem("lk-profile")) || {}).target || 6; } catch (e) {}
+var LIGHT = CosmosStars.lightMark(TARGET), STRONG = CosmosStars.strongMark(TARGET);
 var SAVE = TOPIC === "radioactivity" ? "lk-rad-results" : "lk-" + TOPIC + "-results";
 document.title = "Star check questions: " + D.topic;
 var ITEMS = D.items, state = {star: Object.keys(D.stars)[0], mode: "review", vi: {}, resp: {}, done: {}, part: {}};
@@ -449,18 +453,16 @@ function renderCheck(){
   } else {
     var right = c.results.filter(Boolean).length, n = c.list.length;
     var pts = {}; c.list.forEach(function(q, i){ if (c.results[i]) pts[q.item.spec] = true; });
-    var allPts = star.spec.every(function(s){ return pts[s]; });
-    var pass = !stop && right / n >= 0.7 && allPts;
-    if (pass) h += '<p class="big">Lit!</p><p>' + right + ' of ' + n + ' right. One more look tomorrow keeps it bright.</p>';
+    var missed = star.spec.filter(function(s){ return !pts[s]; }), pass = !stop && 100 * right / n >= LIGHT;
+    if (pass) h += '<p class="big">Lit!</p><p>' + right + ' of ' + n + ' right.' + (missed.length ? ' Still to get right: ' + missed.map(function(s){ return s + ' (' + esc(D.spec[s].key_idea) + ')'; }).join(', ') + '.' : '') + '</p>';
     else {
-      var missed = star.spec.filter(function(s){ return !pts[s]; });
       h += '<p class="big">Not lit yet</p><p>' + (stop ? 'You missed the first two, so the check stopped early.' : right + ' of ' + n + ' right.') + '</p>';
-      h += '<p>Next: a fix on ' + missed.map(function(s){ return s + ' (' + esc(D.spec[s].key_idea) + ')'; }).join(', ') + '. Key idea card, worked example, then Spot the error, then a fresh Star check.</p>';
+      if (missed.length) h += '<p>Next: a fix on ' + missed.map(function(s){ return s + ' (' + esc(D.spec[s].key_idea) + ')'; }).join(', ') + '. Key idea card, worked example, then Spot the error, then a fresh Star check.</p>';
     }
     h += '<div class="acts"><button class="btn main" id="again">New Star check</button>' + (PAGE ? '<a class="btn" href="' + PAGE + '#' + state.star + '">Back to the star page</a>' : '') + '</div>';
     if (!c.saved){ c.saved = true; // the star page lists it under "Your evidence" (this browser only, demo data)
       try { var d = new Date(), all = JSON.parse(localStorage.getItem(SAVE)) || [];
-        all.push({star: state.star, kind: "Star check", got: right, of: n, date: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]});
+        all.push({star: state.star, kind: "Star check", got: right, of: n, miss: missed, stop: stop, date: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]});
         localStorage.setItem(SAVE, JSON.stringify(all)); } catch (e) {} }
   }
   $("#body").innerHTML = h + '</div>';
@@ -477,7 +479,7 @@ function render(){
   $(".seg").onclick = function(e){ var b = e.target.closest("[data-mode]"); if (!b) return; state.mode = b.dataset.mode; state.check = null; state.only = null; render(); };
   if (!items.length){ $("#body").innerHTML = '<p class="empty">Questions for this star are not written yet. They follow once the sample is approved.</p>'; return; }
   if (state.mode === "check"){
-    $("#body").innerHTML = '<div class="chk"><p class="rules">Questions from this star only, spec points in turn, never two versions of the same question. First check 10 questions; a review check is shorter. Stops early after 2 wrong of the first 2. Lights at 70% (target grade 6) with every spec point right at least once.</p><div class="acts"><button class="btn main" id="go">First check (10 questions)</button><button class="btn" id="go2">Review check (5 questions)</button></div></div>';
+    $("#body").innerHTML = '<div class="chk"><p class="rules">Questions from this star only, spec points in turn, never two versions of the same question. First check 10 questions; a review check is shorter. Stops early after 2 wrong of the first 2. Lights at ' + LIGHT + '% (target grade ' + TARGET + '). ' + STRONG + '% in two checks at least ' + CosmosStars.STRONG_GAP + ' days apart, with every spec point right at least once, makes it a main-sequence star.</p><div class="acts"><button class="btn main" id="go">First check (10 questions)</button><button class="btn" id="go2">Review check (5 questions)</button></div></div>';
     $("#go").onclick = function(){ startCheck(10); }; $("#go2").onclick = function(){ startCheck(5); }; return;
   }
   if (state.mode === "spot"){

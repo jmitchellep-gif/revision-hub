@@ -16,13 +16,19 @@ test('star rules: pass lights, a pass when due strengthens, an early repeat chan
   const a = at([R(0, 7, 10)], 1); assert.equal(a.stage, 2); assert.equal(a.fading, false); assert.equal(Math.round((a.due - T0) / D), 7);
   assert.equal(at([R(0, 7, 10)], 8).fading, true);
   assert.equal(at([R(0, 7, 10), R(1, 5, 5), R(2, 5, 5)], 3).stage, 2);
-  assert.equal(at([R(0, 4, 10), R(7, 4, 5)], 8).stage, 3);
+  // the main sequence: two passes at the higher mark, 7 days apart
+  assert.equal(at([R(0, 4, 10), R(7, 4, 5)], 8).stage, 2); assert.equal(at([R(0, 4, 10), R(7, 4, 5), R(14, 4, 5)], 15).stage, 3);
+  assert.equal(at([R(0, 7, 10), R(6, 5, 5)], 7).stage, 2); assert.equal(at([R(0, 7, 10), R(7, 4, 5)], 8).stage, 3);
+  assert.equal(at([R(0, 7, 10), R(6, 5, 5), R(8, 5, 5)], 9).stage, 3);
+  assert.equal(at([R(0, 9, 10), R(5, 1, 5), R(8, 5, 5)], 9).stage, 2); assert.equal(at([R(0, 9, 10), R(5, 1, 5), R(8, 5, 5), R(15, 5, 5)], 16).stage, 3);
   const w = at([R(0, 9, 10), R(7, 3, 5)], 8); assert.equal(w.stage, 2); assert.equal(w.fading, false); assert.equal(Math.round((w.due - T0) / D), 14);
-  assert.equal(at([R(0, 4, 10), R(7, 5, 5), R(22, 2, 5)], 23).stage, 3);
+  assert.equal(at([R(0, 7, 10), R(7, 5, 5), R(28, 2, 5)], 29).stage, 3);
 });
-test('star rules: a missed spec point or an early stop is not a pass', () => {
-  assert.equal(at([R(0, 8, 10, { miss: ['P1.13'] })], 1).stage, 1);
-  assert.equal(at([R(0, 8, 10, { stop: true })], 1).stage, 1);
+test('star rules: a missed spec point can ignite a star but not reach the main sequence', () => {
+  assert.equal(at([R(0, 4, 10, { miss: ['P1.13'] })], 1).stage, 2);
+  assert.equal(at([R(0, 9, 10, { miss: ['P1.13'] }), R(7, 4, 5, { miss: ['P1.13'] })], 8).stage, 2);
+  assert.equal(at([R(0, 9, 10), R(7, 4, 5, { miss: ['P1.13'] })], 8).stage, 3);   // right in one of the two passes
+  assert.equal(at([R(0, 0, 10, { stop: true, miss: ['P1.13'] })], 1).stage, 1);
 });
 test('star rules: a failed review makes the star fade but it stays lit; a same-day pass gives one day', () => {
   const l = [R(0, 10, 10), R(8, 1, 5)]; let s = at(l, 8.1); assert.equal(s.stage, 2); assert.equal(s.fading, true);
@@ -80,4 +86,5 @@ test('the website and the Sheet agree on the star list', () => {
   const w = { location: { search: '' }, localStorage: { getItem: () => null } }; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../mockups/lightkeeper/stars.js'), 'utf8'), w);
   assert.deepEqual(J(g.COSMOS_STARS).map(s => [s.id, s.pts, s.route || '']), J(w.LK_STARS_ALL).map(s => [s.id, s.pts, s.route || '']));
 });
+test('the website and the Sheet use the same star rules', () => { assert.ok(fs.readFileSync(dir + 'Stars.js', 'utf8').endsWith(fs.readFileSync(path.join(__dirname, '../../mockups/lightkeeper/star-rules.js'), 'utf8'))); });
 console.log(n + ' passed');
