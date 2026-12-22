@@ -92,6 +92,8 @@ h1{font-size:1.8rem}
 .seq .fin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;padding:26px 36px;border-radius:18px;background:rgba(3,5,13,.82);border:1px solid var(--edge2);display:none;max-width:560px}
 .seq .fin.on{display:block}
 @media (prefers-reduced-motion:reduce){.seq img.on{animation:none}.seq img{transition:none}}
+.rk-kick{display:none}
+@media (max-height:760px){.tower{padding:12px 14px;gap:7px}.plq{padding:6px 12px 6px 14px}.fuel{padding:9px 12px}.rdemo{flex-wrap:nowrap;gap:4px}.rdemo span{display:none}.rdemo button{flex:1 1 auto;padding:0 6px;white-space:nowrap}}
 @media (max-width:1300px){.rk-kick{display:none}.wrap{grid-template-columns:340px minmax(0,1fr) 300px;gap:14px}}
 </style></head>
 <body>
@@ -99,7 +101,7 @@ h1{font-size:1.8rem}
 <div class="ov" id="ov"></div>
 <div class="wrap">
  <div class="col">
-  <div class="row" style="align-items:center;gap:12px"><a class="btn quiet back" href="home-7.html" style="padding:0 .8rem 0 .5rem;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to Earth</a><h1 style="font-size:1.6rem;white-space:nowrap">Your rocket</h1><span class="kick rk-kick">On the launch pad</span></div>
+  <div class="row" style="align-items:center;gap:12px"><a class="btn quiet back" href="home-7.html" style="padding:0 .8rem 0 .5rem;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to Earth</a><h1 style="font-size:1.6rem;white-space:nowrap;flex:none">Your rocket</h1><span class="kick rk-kick">On the launch pad</span></div>
   <div class="pan skills" id="skills"></div>
  </div>
  <div class="stagebox" id="box"></div>
