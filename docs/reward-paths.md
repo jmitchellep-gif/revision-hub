@@ -70,7 +70,7 @@ NASA marks some images on its own site as owned by someone else, and those need 
 | Quote cards in 3 running sets (John, 16 Dec) | **Kept**: they become the Quotes path, unchanged |
 | "Launch pad" achievement cards (8) and Mission patches (12) | **Merged** into the Rocketry path (18 items), so 20 items become 18 |
 | "Telescope eyes" achievement cards (8), % milestone cards, Pale Blue Dot, Blue Marble, probe postcards | **Merged** into the Space images path |
-| Plinth artefacts (8), books (8), discoveries (18) | **Unchanged**: they belong to topics, not paths |
+| Plinth artefacts (8), books (8), discoveries (18) | **Unchanged**: they belong to topics, not paths. New triggers (John, 22 Dec): an artefact is found with the arm's first star lit; the book comes when the arm is complete |
 | Blueprint cutaways (core skills), Sounds of space, secret finds | **Unchanged** for now; the blueprints could later sit beside the Rocketry path |
 | Fact cards (16, never listed in full) | **Dropped** unless John wants them: the paths already carry the facts |
 

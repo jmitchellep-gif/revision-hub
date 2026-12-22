@@ -1,6 +1,6 @@
 # Cosmos rewards schedule
 
-Version 1, Thu 17 Dec 2026 (strand 5). One table of every reward: what earns it, and the page that shows it. Built from John's decisions up to 16 Dec (rewards plan, rocket plan, quote cards, book excerpts). **Decided** = John's call; **Proposed** = drafted, waiting for John; **Guess** = strand 5's working choice, easy to change.
+Version 2, Tue 22 Dec 2026 (strand 5; v1 17 Dec). One table of every reward: what earns it, and the page that shows it. Built from John's decisions up to 16 Dec (rewards plan, rocket plan, quote cards, book excerpts). **Decided** = John's call; **Proposed** = drafted, waiting for John; **Guess** = strand 5's working choice, easy to change.
 
 Rules for all of them: evidence only (Star checks, exam questions, sims, marked tests; never logins, time or self-ratings); counts use "ever reached", so nothing is taken away; nothing can be farmed by re-checking Main-sequence stars that aren't due; with story mode off nothing is shown, but everything is tracked and appears if story mode is turned on.
 
@@ -9,9 +9,9 @@ Rules for all of them: evidence only (Star checks, exam questions, sims, marked 
 | Reward | How many | Earned by | Shown on | Status |
 | --- | --- | --- | --- | --- |
 | Opening quote card (Sarah Williams, "The Old Astronomer") | 1 | First visit, after the opening quote | Opening, then the album (`quote-cards.html` demo) | Decided |
-| Book for the shelf | 8 | An arm with at least half its stars lit; books come in shelf order | Shelf in the field cabin (on the deck after launch); opens in `book-open.html` | Decided |
-| Plinth artefact | 8 | Every star on the arm lit | Its plinth on the Earth Home terrace; close-up in `artefact.html` | Decided |
-| Plinth light | 8 | Grows with the share of the arm's stars at Main-sequence star | Plinth on Home | Decided |
+| Book for the shelf | 8 | Every star on an arm lit (the arm complete); books come in shelf order | Shelf in the field cabin (on the deck after launch); opens in `book-open.html` | Decided (John, 22 Dec; was half an arm) |
+| Plinth artefact | 8 | Found when the arm's first star is lit | Its plinth on the Earth Home terrace; close-up in `artefact.html` | Decided (John, 22 Dec; was the arm complete). Suggested, not agreed: the close-up opens up in stages as the arm fills |
+| Plinth light | 8 | Grows with the share of the arm's stars at Main-sequence star, so a found artefact starts dim and blazes as the arm is mastered | Plinth on Home | Decided |
 | Lab gems | 1 per sim thread | That sim thread at 10/10 | Front of the topic's plinth | Proposed (Home mock-up) |
 | Discovery (object in the galaxy + card) | 18 | A sub-topic complete (every star in it lit) | Galaxy map / star chart; card in the album | Decided; 2 art swaps open |
 | Finished arm at full brightness | 8 | Every star on the arm at Main-sequence star | Galaxy map | Decided (constellation lines dropped) |
@@ -35,14 +35,16 @@ Rules for all of them: evidence only (Star checks, exam questions, sims, marked 
 
 ## Demo students (check that every page agrees)
 
-| Student | Stars (from `student.js`) | Books | Artefacts |
-| --- | --- | --- | --- |
-| Sam, brand new | none | 0 | 0 |
-| Priya, discovering | Radioactivity 5 of 9 lit | 1 (Radioactivity) | 0 |
-| Leo, halfway | Radioactivity all lit; Forces 8 of 12; Electricity 6 of 9 | 3 (Radioactivity, Forces, Electricity) | 1 (Curie notebook) |
-| Maya, exam-ready | every arm at least half lit; all but Astrophysics fully lit | 8 | 7 |
+Checked on both routes (4PH1 and 4SD0), 22 Dec. The rules live in one place: `LK_RULES` in `mockups/lightkeeper/artefacts.js`.
 
-Books are taken in the demo's topic order (Radioactivity first), because demo students have no history of which arm got there first.
+| Student | Artefacts found (first star lit) | Books (arm complete) |
+| --- | --- | --- |
+| Sam, brand new | 0 | 0 |
+| Priya, discovering | 3: Forces, Electricity, Radioactivity | 0 |
+| Leo, halfway | 7: every arm but Astrophysics | 1: Radioactivity |
+| Maya, exam-ready | 8 | 7: every arm but Astrophysics |
+
+Books are taken in the demo's topic order (Radioactivity first), because demo students have no history of which arm was completed first.
 
 ## Open for John
 

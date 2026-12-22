@@ -96,10 +96,10 @@ const TOPIC=["Forces and motion","Electricity","Waves","Energy resources and ene
 const SHORT=["Forces","Electricity","Waves","Energy","Solids, liquids and gases","Magnetism","Radioactivity","Astrophysics"];
 document.documentElement.style.setProperty("--arm",`var(--arm${a.t})`);
 
-/* earned? the same test as the Earth Home's plinths: every star on the arm lit (Young/Igniting or better) */
+/* found? LK_RULES.artefact in artefacts.js (John 22 Dec: the arm's first star lit) */
 const S=window.LK_STUDENT&&LK_STUDENT.student;let lit=null,tot=null;
 if(S){const c=LK_ARM(a.t);lit=c.lit;tot=c.tot}
-const got=!S||lit===tot;
+const got=!S||LK_MEETS({lit,tot},LK_RULES.artefact);
 
 document.title=a.name;
 const img=document.getElementById("img");img.src=`img/artefacts/${a.id}.png`;
@@ -112,13 +112,14 @@ if(got){
  if(a.made)h.push(`<p class="made">${esc(a.made)}</p>`);
  h.push(`<p class="art">Artist's impression</p>`);
  h.push(`<p class="line">${esc(a.line)}</p>`);
- if(S)h.push(`<p class="earn">Earned by lighting <b>every ${esc(SHORT[a.t-1])} star</b></p>`);
+ if(S)h.push(`<p class="earn">Found in <b>${esc(SHORT[a.t-1])}</b></p>`);
  if(a.quote)h.push(`<blockquote>${esc(a.quote.text)}<cite><b>${esc(a.quote.who)}</b>, ${esc(a.quote.where)}</cite></blockquote>`);
  (a.facts||[]).forEach(([t,p])=>h.push(`<div class="fact"><h2>${esc(t)}</h2><p>${esc(p)}</p></div>`));
  if(a.calc)h.push(`<div class="acalc"><h2>${esc(a.calc.title)}</h2><table>${a.calc.rows.map(([k,v,r])=>`<tr><td class="k">${esc(k)}</td><td class="e">=</td><td>${v}</td></tr>`).join("")}</table><p>${esc(a.calc.end)}</p></div>`);
  if(a.src)h.push(`<div class="src">${a.src.map(([t,u])=>`<div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></div>`).join("")}</div>`);
 }else{
- h.push(`<p class="earn">Light every ${esc(SHORT[a.t-1])} star · <b>${lit} of ${tot}</b><span class="bar"><i style="width:${Math.round(100*lit/tot)}%"></i></span></p>`);
+ const need=LK_RULES.artefact==="first"?1:LK_RULES.artefact==="half"?Math.ceil(tot/2):tot;
+ h.push(`<p class="earn">${esc(LK_RULE_WORDS(LK_RULES.artefact,SHORT[a.t-1]))} · <b>${lit} of ${need}</b><span class="bar"><i style="width:${Math.round(100*Math.min(lit,need)/need)}%"></i></span></p>`);
 }
 const tx=document.getElementById("txt");tx.innerHTML=h.join("");
 const more=()=>tx.classList.toggle("more",tx.scrollTop+tx.clientHeight<tx.scrollHeight-4);tx.addEventListener("scroll",more);addEventListener("resize",more);more();

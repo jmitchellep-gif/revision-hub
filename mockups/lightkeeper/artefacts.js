@@ -1,6 +1,6 @@
 /* Cosmos plinth artefacts (window.LK_ARTEFACTS). Strand 5 (story and rewards) owns this file.
    One artefact per topic arm, in topic order, so "n of 8" is the topic number.
-   Earned when every star on the arm is lit (as the Earth Home's plinths show it).
+   Found when the arm's first star is lit (LK_RULES below).
    Every fact and quote here must be exact and sourced: src lists where each one was checked.
    Every artefact has its full close-up (17-22 Dec). */
 window.LK_ARTEFACTS=[
@@ -138,8 +138,12 @@ window.LK_ARM=function(t){const D=window.LK_STUDENT,S=D&&D.student;if(!S)return 
  const all=(window.LK_STARS_ALL||[]).filter(s=>s.t===t),vis=new Set((window.LK_STARS||[]).map(s=>s.id));let lit=0,tot=0;
  for(let j=0;j<row.length;j++){if(all.length&&all[j]&&!vis.has(all[j].id))continue;tot++;const c=row[j];if(c==="2"||c==="3"||c==="f"||c==="F"||mod.includes(t+":"+j))lit++}
  return {lit,tot}};
-/* Arms for the demo student, in topic order. Null when no demo student is chosen.
-   "half": at least half the arm's stars lit, which earns a book (John, 16 Dec 12:39Z).
-   "all": every star on the arm lit, which earns its plinth artefact (same test as the Earth Home's plinths). */
+/* When each topic reward arrives (John, 22 Dec): the plinth artefact is FOUND when the arm's first star is lit,
+   and the BOOK is earned when every star on the arm is lit. Change these two words to move the triggers:
+   "first" = 1 star lit, "half" = at least half lit, "all" = every star lit. */
+window.LK_RULES={artefact:"first",book:"all"};
+/* Arms for the demo student that meet a rule, in topic order. Null when no demo student is chosen. */
 window.LK_ARMS=function(kind){const S=window.LK_STUDENT&&LK_STUDENT.student;if(!S)return null;const out=[];
- S.stars.forEach((row,i)=>{const a=LK_ARM(i+1);if(a.tot&&(kind==="half"?a.lit>=Math.ceil(a.tot/2):a.lit===a.tot))out.push(i+1)});return out};
+ S.stars.forEach((row,i)=>{const a=LK_ARM(i+1);if(LK_MEETS(a,kind))out.push(i+1)});return out};
+window.LK_MEETS=function(a,kind){return !!a&&a.tot>0&&(kind==="first"?a.lit>=1:kind==="half"?a.lit>=Math.ceil(a.tot/2):a.lit===a.tot)};
+window.LK_RULE_WORDS=function(kind,topic){return kind==="first"?"Light your first "+topic+" star":kind==="half"?"Light half the "+topic+" stars":"Light every "+topic+" star"};
