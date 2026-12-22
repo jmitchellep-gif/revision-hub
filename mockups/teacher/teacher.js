@@ -32,16 +32,17 @@
   function box(b, label, go) {
     var c, txt, say;
     if (!b || b.state === 'none') { c = 'none'; txt = '–'; say = 'no work yet'; }
-    else if (b.state === 'early') { c = 'early b' + R.band(b.pct); txt = b.answers + (b.answers === 1 ? ' answer' : ' answers'); say = 'early result, ' + b.answers + ' of ' + b.need + ' answers'; }
+    else if (b.state === 'early') { var few = b.answers >= b.need;      // plenty of answers, but on too few key ideas
+      c = 'early'; txt = '<i class="b' + R.band(b.pct) + '"></i>' + (few ? b.ideas + (b.ideas === 1 ? ' idea' : ' ideas') : b.answers + (b.answers === 1 ? ' answer' : ' answers')); say = 'early result, ' + b.answers + ' answers on ' + b.ideas + ' key ideas';  }
     else { c = 'b' + R.band(b.pct); txt = b.pct + '%'; say = txt; }
     return '<button class="bx ' + c + '" data-go="' + esc(go) + '" aria-label="' + esc(label + ', ' + say) + '">' + txt + '</button>';
   }
-  function key() { return '<ul class="key"><li><i class="b0"></i>Under 40%</li><li><i class="b1"></i>40–59%</li><li><i class="b2"></i>60–79%</li><li><i class="b3"></i>80% or more</li></ul>'; }
+  function key() { return '<ul class="key"><li><i class="b0"></i>Under 40%</li><li><i class="b1"></i>40–59%</li><li><i class="b2"></i>60–79%</li><li><i class="b3"></i>80% or more</li><li><i class="e"><i></i></i>Early result</li><li><i class="e">–</i>No work</li></ul>'; }
   function seg(name, now, opts) { return '<div class="seg" role="group">' + opts.map(function (o) { return '<button data-set="' + name + '" data-v="' + o[0] + '" aria-pressed="' + (String(now) === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
   function byName(a, b) { return a.name < b.name ? -1 : 1; }
 
   function why(r) {
-    if (r.kind === 'never') return 'Never signed in';
+    if (r.kind === 'never') return 'No work on the website yet';
     if (r.kind === 'quiet') return 'No work since ' + date(r.t);
     if (r.kind === 'stuck') return 'Stuck after ' + r.tries + ' tries: ' + idea(r.star);
     if (r.kind === 'slip') return TOPICS[r.topic] + ' down from ' + r.from + '% to ' + r.to + '%';
@@ -51,7 +52,7 @@
   function teach(c, n) {
     var stars = STARS.filter(function (x) { return c.taught.indexOf(x.t) >= 0; });
     return '<ul class="next">' + R.ideas(people[c.id], stars).filter(function (i) { return i.red; }).slice(0, n).map(function (i) {
-      return '<li><button data-go="' + link(c.id, slug(i.star.t)) + '" data-idea="' + i.star.id + '"><b>' + idea(i.star) + '</b><span class="l"><span class="trk"><i style="width:' + (100 * i.red / i.seen) + '%"></i></span><span>' + i.red + ' of ' + i.seen + ' in red</span></span></button></li>';
+      return '<li><button data-go="' + link(c.id, slug(i.star.t)) + '" data-idea="' + i.star.id + '"><b>' + idea(i.star) + '</b><span class="l"><span class="trk"><i style="width:' + (100 * i.red / i.seen) + '%"></i></span><span>' + i.red + ' of ' + i.seen + ' under 40%</span></span></button></li>';
     }).join('') + '</ul>';
   }
 
@@ -76,9 +77,10 @@
       });
     });
     h += '</div></div></div><aside class="side"><div class="stick"><h2>Teach next</h2>' + shown.map(function (c) { return (many ? '<h3 class="cls">' + c.id + '</h3>' : '') + teach(c, many ? 2 : 3); }).join('');
-    var who = R.checkIn([].concat.apply([], shown.map(function (c) { return people[c.id]; })));
+    var who = R.checkIn([].concat.apply([], shown.map(function (c) { return people[c.id]; }))), total = who.length;
+    if (!view.who) who = who.slice(0, 5);
     if (who.length) h += '<hr><h2>Check in with</h2><ul class="who">' + who.map(function (s) {
-      var t = s.reason.topic; return '<li><button data-go="' + link(s.cls, s.name.toLowerCase(), t && slug(t)) + '"><span><b>' + esc(s.name) + (many ? ' · ' + s.cls : '') + '</b><span>' + why(s.reason) + '</span></span>' + GO + '</button></li>'; }).join('') + '</ul>';
+      var t = s.reason.topic; return '<li><button data-go="' + link(s.cls, s.name.toLowerCase(), t && slug(t)) + '"><span><b>' + esc(s.name) + (many ? ' · ' + s.cls : '') + '</b><span>' + why(s.reason) + '</span></span>' + GO + '</button></li>'; }).join('') + '</ul>' + (total > 5 ? '<button class="more" data-who>' + (view.who ? 'Show 5' : 'Show all ' + total) + '</button>' : '');
     return h + '</div></aside></section>';
   }
 
@@ -91,8 +93,8 @@
     var seen = list.filter(function (s) { return s.topics[w.topic].state === 'judged'; }), reds = seen.filter(function (s) { return R.band(s.topics[w.topic].pct) === 0; });
     var h = '<section class="panel one"><div class="bar"><h2>Who needs help</h2>' + seg('tsort', view.tsort, [['need', 'Needs help'], ['name', 'Name']]) +
       (ideas.length > 6 ? seg('all', view.all, [['false', 'Weakest 6'], ['true', 'All ' + ideas.length + ' key ideas']]) : '') + key() + '</div>';
-    h += '<div class="scroll' + (cols.length > 8 ? ' wide' : '') + '"><div class="grid" style="--n:' + (cols.length + 1) + '"><div class="row"><div class="hd idea"></div><div class="hd idea"><button data-idea="" aria-pressed="' + !pick + '"><span>All of ' + TOPICS[w.topic] + '</span><span><small>' + reds.length + ' of ' + seen.length + ' in red</small><span class="trk"><i style="width:' + 100 * reds.length / (seen.length || 1) + '%"></i></span></span></button></div>' + cols.map(function (i) {
-      return '<div class="hd idea"><button data-idea="' + i.star.id + '" aria-pressed="' + (pick === i) + '"><span>' + idea(i.star) + '</span><span><small>' + (i.seen ? i.red + ' of ' + i.seen + ' in red' : 'No results yet') + '</small><span class="trk"><i style="width:' + (i.seen ? 100 * i.red / i.seen : 0) + '%"></i></span></span></button></div>'; }).join('') + '</div>';
+    h += '<div class="scroll' + (cols.length > 8 ? ' wide' : '') + '"><div class="grid" style="--n:' + (cols.length + 1) + '"><div class="row"><div class="hd idea"></div><div class="hd idea"><button data-idea="" aria-pressed="' + !pick + '"><span>All of ' + TOPICS[w.topic] + '</span><span><small>' + reds.length + ' of ' + seen.length + ' under 40%</small><span class="trk"><i style="width:' + 100 * reds.length / (seen.length || 1) + '%"></i></span></span></button></div>' + cols.map(function (i) {
+      return '<div class="hd idea"><button data-idea="' + i.star.id + '" aria-pressed="' + (pick === i) + '"><span>' + idea(i.star) + '</span><span><small>' + (i.seen ? i.red + ' of ' + i.seen + ' under 40%' : 'No results yet') + '</small><span class="trk"><i style="width:' + (i.seen ? 100 * i.red / i.seen : 0) + '%"></i></span></span></button></div>'; }).join('') + '</div>';
     rows.forEach(function (s) {
       var go = link(c.id, s.name.toLowerCase(), slug(w.topic));
       h += '<div class="row"><div class="nmc"><button class="nm" data-go="' + go + '">' + esc(s.name) + '</button></div><div>' + box(s.topics[w.topic], s.name + ', ' + TOPICS[w.topic], go) + '</div>' +
@@ -103,11 +105,10 @@
 
   var STAR = '<svg class="st" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8z"/></svg>',
     WARN = '<svg class="warn" viewBox="0 0 20 18" aria-hidden="true"><path d="M10 1.5 19 17H1z"/><path class="in" d="M10 7v4.5M10 14v.2"/></svg>';
-  function stars(lit, of) { var h = ''; for (var i = 0; i < of; i++) h += i < lit ? STAR.replace('"st"', '"st on"') : STAR; return h; }
   /** Confidence: five dots in one colour, never the result colours, so the two can't be mixed up. sure = rated high but scoring low. */
   function conf(v, sure) {
     var h = ''; for (var i = 0; i < 5; i++) h += '<i style="--f:' + Math.round(100 * Math.max(0, Math.min(1, (v || 0) - i))) + '%"></i>';
-    return '<span class="conf' + (sure ? ' sure' : '') + '">' + (sure ? WARN : '') + '<span class="dots" aria-hidden="true">' + h + '</span>';
+    return '<span class="conf' + (sure ? ' sure' : '') + '">' + (sure ? WARN.replace('aria-hidden="true"', 'role="img" aria-label="Higher than results"') : '') + '<span class="dots" aria-hidden="true">' + h + '</span>';
   }
   /** A box that isn't a button. */
   function still(b) { return box(b, '', '').replace('<button', '<span').replace('</button>', '</span>').replace(/ data-go=""| aria-label="[^"]*"/g, ''); }
@@ -117,25 +118,25 @@
     var h = '<div class="pair"><section class="panel topics"><h2>Topics</h2><div class="cards">' + c.taught.map(function (t) {
       var b = s.topics[t], sure = R.sure(b.conf, b);
       return '<button class="card" data-go="' + link(c.id, s.name.toLowerCase(), slug(t)) + '" aria-pressed="' + (t === open) + '"><span class="h"><b>' + TOPICS[t] + '</b>' + still(b) + '</span>' +
-        '<span class="stars">' + stars(b.lit, b.total) + '<span>' + b.lit + ' of ' + b.total + '</span></span>' +
-        '<span class="f"><span>Confidence</span>' + (b.conf ? conf(b.conf, sure) + '<b>' + b.conf.toFixed(1) + '</b></span>' : '<span>–</span>') + '</span>' +
-        '<span class="f"><span>Teacher mark</span><span>' + (b.teacher ? date(b.teacher.t) : '–') + '</span></span></button>';
+        '<span class="f">' + STAR.replace('"st"', '"st on"') + '<span class="gold"><i style="width:' + 100 * b.lit / b.total + '%"></i></span><span>' + b.lit + ' of ' + b.total + '</span></span>' +
+        '<span class="f"><span>Confidence</span>' + (b.conf ? conf(b.conf, sure) + '<b>' + b.conf.toFixed(1) + '</b></span>' : '<span>–</span>') + '</span></button>';
     }).join('') + '</div></section>';
     var o = s.topics[open], ideas = STARS.filter(function (x) { return x.t === open; });
     function v(x) { var b = s.stars[x.id]; return b.state === 'judged' ? b.pct : b.state === 'early' ? 200 + b.pct : 400; }
     ideas.sort(function (a, b) { return v(a) - v(b); });
     h += '<section class="panel topic" id="open"><h2>' + TOPICS[open] + '</h2>';
     if (o.teacher) h += '<div class="then"><div><span>' + esc(o.teacher.name) + '<br>' + date(o.teacher.t) + '</span>' + still({ state: 'judged', pct: o.teacher.pct }) + '</div><svg class="to" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h25M20 1l6 6-6 6"/></svg><div><span>Website<br>since then</span>' + still(o.since) + '</div></div>';
+    if (R.sure(o.conf, o)) h += '<p class="note">' + WARN + 'Confident, but scoring ' + o.pct + '%</p>';
     h += '<table><thead><tr><th>Key idea</th><th>Score</th><th>Star</th><th>Confidence</th></tr></thead><tbody>' + ideas.map(function (x) {
-      var b = s.stars[x.id], lit = b.stage >= 2, sure = R.sure(b.level, b);
-      return '<tr><th scope="row">' + idea(x) + '</th><td>' + still(b) + '</td><td><span class="stars one1" role="img" aria-label="' + (lit ? 'Lit' : 'Not lit') + '">' + stars(lit ? 1 : 0, 1) + '</span></td><td>' + (b.level ? conf(b.level, sure) + '<b>' + b.level + '</b></span>' : '<span class="conf"><b>–</b></span>') + '</td></tr>';
+      var b = s.stars[x.id], lit = b.stage >= 2;
+      return '<tr' + (view.hit === x.id ? ' class="hit"' : '') + '><th scope="row">' + idea(x) + '</th><td>' + still(b) + '</td><td><span role="img" aria-label="' + (lit ? 'Lit' : 'Not lit') + '">' + (lit ? STAR.replace('"st"', '"st on"') : STAR) + '</span></td><td>' + (b.level ? conf(b.level) + '<b>' + b.level + '</b></span>' : '<span class="conf"><b>–</b></span>') + '</td></tr>';
     }).join('') + '</tbody></table></section></div>';
     return h;
   }
   function studentHead(w) {
     var s = w.student, f = s.weak.slice(0, 2);
-    return '<span class="last">' + (s.last ? 'Last worked ' + date(s.last) : 'Never signed in') + '</span>' + (f.length ? '<div class="first"><span>Work on first</span>' + f.map(function (x) {
-      return '<button data-go="' + link(w.cls, s.name.toLowerCase(), slug(x.t)) + '">' + idea(x) + '</button>'; }).join('') + '</div>' : '');
+    return '<span class="last">' + (s.last ? 'Last worked ' + date(s.last) : 'No work on the website yet') + '</span>' + (f.length ? '<div class="first"><span>Work on first</span>' + f.map(function (x) {
+      return '<button data-go="' + link(w.cls, s.name.toLowerCase(), slug(x.t)) + '" data-hit="' + x.id + '">' + idea(x) + '</button>'; }).join('') + '</div>' : '');
   }
 
   function crumb(kind, text, up) {
@@ -147,18 +148,18 @@
     $('trail').innerHTML = LOGO + '<span>Cosmos</span><span class="sep">/</span>' + crumb('class', name, sub && link(w.cls)) + (sub ? '<span class="sep">/</span>' + crumb(w.student ? 'student' : 'topic', title) : '');
     $('title').textContent = title; document.title = 'Cosmos · ' + (sub ? title : name);
     $('main').innerHTML = w.student ? studentPage(w) : w.topic ? topicPage(w) : classPage(w);
-    $('under').innerHTML = w.student ? studentHead(w) : ''; document.body.classList.toggle('stu', !!w.student);
+    $('under').innerHTML = w.student ? studentHead(w) : '<span class="last">Physics 4PH1 · Updated ' + date(NOW) + '</span>'; document.body.classList.toggle('stu', !!w.student);
     if (!keep) scrollTo(0, 0);
   }
 
   function shut() { var m = document.querySelector('.menu'); if (!m) return; var b = document.querySelector('[data-menu][aria-expanded=true]'); m.remove(); if (b) { b.setAttribute('aria-expanded', 'false'); return b; } }
   function open(btn) {
     var kind = btn.dataset.menu, w = where(), m = document.createElement('div'), items = [];
-    m.className = 'menu';
+    m.className = 'menu' + (btn.getBoundingClientRect().left > innerWidth / 2 ? ' rt' : '');
     if (kind === 'class') items = CLASSES.map(function (c) { return [c.id, link(c.id), w.cls === c.id]; }).concat([['All classes', '#all', w.cls === 'all']]);
     if (kind === 'student') items = people[w.cls].slice().sort(byName).map(function (s) { return [s.name, link(w.cls, s.name.toLowerCase(), w.topic && slug(w.topic)), s === w.student]; });
     if (kind === 'topic') items = cls(w.cls).taught.map(function (t) { return [TOPICS[t], link(w.cls, slug(t)), t === w.topic]; });
-    m.innerHTML = kind === 'taught' ? TOPICS.slice(1).map(function (n, i) { return '<label><input type="checkbox" data-taught="' + (i + 1) + '"' + (cls(w.cls).taught.indexOf(i + 1) >= 0 ? ' checked' : '') + '>' + n + '</label>'; }).join('')
+    m.innerHTML = kind === 'taught' ? TOPICS.slice(1).map(function (n, i) { return '<label><input type="checkbox" data-taught="' + (i + 1) + '"' + (cls(w.cls).taught.indexOf(i + 1) >= 0 ? ' checked' + (cls(w.cls).taught.length === 1 ? ' disabled' : '') : '') + '>' + n + '</label>'; }).join('')
       : items.map(function (i) { return '<button data-go="' + i[1] + '" aria-current="' + i[2] + '">' + esc(i[0]) + (i[2] ? TICK : '') + '</button>'; }).join('');
     btn.setAttribute('aria-expanded', 'true'); btn.parentNode.appendChild(m);
     (m.querySelector('[aria-current=true]') || m.querySelector('button,input')).focus();
@@ -167,14 +168,21 @@
     var b = e.target.closest('button'), inMenu = e.target.closest('.menu');
     if (inMenu && !b) return;
     var was = b && b.dataset.menu && b.getAttribute('aria-expanded') === 'true';
+    var shutNow = !inMenu && document.querySelector('.menu');
     shut();
-    if (!b || was) return;
+    if (!b || was || (shutNow && !b.dataset.menu)) return;
     var x = b.dataset;
     if (x.menu) return open(b);
+    if (x.who != null) { view.who = !view.who; draw(true); document.querySelector('.more').focus({ preventScroll: true }); return; }
     if (x.set) { view[x.set] = x.set === 'all' ? x.v === 'true' : x.v; draw(true); var again = document.querySelector('[data-set="' + x.set + '"][data-v="' + x.v + '"]'); if (again) again.focus(); return; }
     if (x.sort) { var t = +x.sort; view.up = view.sort === t && !view.up; view.sort = t; draw(true); document.querySelector('[data-sort="' + t + '"]').focus(); return; }
     if (x.idea != null) { view.idea = x.idea || null; view.tsort = 'need'; }
-    if (x.go) { if (x.idea == null) view.idea = null; if (location.hash === x.go) draw(); else location.hash = x.go; }
+    if (x.go) {
+      if (x.idea == null) view.idea = null;
+      view.hit = x.hit || null;
+      if (b.closest('.menu') && where().cls !== x.go.slice(1).split('/')[0]) view.sort = 'name';
+      if (location.hash === x.go) { draw(true); find(); } else location.hash = x.go;
+    }
     else if (x.idea != null) { draw(true); document.querySelector('.hd [data-idea="' + x.idea + '"]').focus(); }
   });
   document.addEventListener('change', function (e) {
@@ -184,29 +192,23 @@
     c.taught.sort(); work(); draw(true);
     open(document.querySelector('[data-menu=taught]')); document.querySelector('[data-taught="' + t + '"]').focus();
   });
+  document.addEventListener('focusout', function (e) { var m = document.querySelector('.menu'); if (m && e.relatedTarget && !m.parentNode.contains(e.relatedTarget)) shut(); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { var b = shut(); if (b) b.focus(); return; }
     var m = document.querySelector('.menu'); if (!m || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
     var l = [].slice.call(m.querySelectorAll('button,input')), i = l.indexOf(document.activeElement); e.preventDefault();
     l[(i + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length].focus();
   });
+  function find() { var h = document.querySelector('.hit'); if (h) h.scrollIntoView({ block: 'nearest' }); }
   var was = {};
   addEventListener('hashchange', function () {
     var now = where(), same = was.student && now.student === was.student; was = now;
     draw(same);
-    if (!same) return $('title').focus({ preventScroll: true });
+    if (!same) { $('title').focus({ preventScroll: true }); return; }
     document.querySelector('.card[aria-pressed=true]').focus({ preventScroll: true });
     if (innerWidth <= 1000) $('open').scrollIntoView();
+    find();
   });
 
-  (function sky() {
-    var a = '', r = '';
-    [[610, 82, 172, 74], [610, 90, 300, 160], [610, 100, 385, 235], [610, 110, 470, 320]].forEach(function (e, k) {
-      a += '<ellipse class="arc" cx="' + e[0] + '" cy="' + e[1] + '" rx="' + e[2] + '" ry="' + e[3] + '"/>';
-      for (var i = 0; i < 360; i += k ? 2 : 4) { var t = i * Math.PI / 180, l = i % 20 ? 5 : 11, c = Math.cos(t), s = Math.sin(t); a += '<line class="tick" x1="' + (e[0] + e[2] * c).toFixed(1) + '" y1="' + (e[1] + e[3] * s).toFixed(1) + '" x2="' + (e[0] + (e[2] - l) * c).toFixed(1) + '" y2="' + (e[1] + (e[3] - l) * s).toFixed(1) + '"/>'; }
-    });
-    for (var i = 0; i < 24; i++) { var t = i * Math.PI / 12, o = i % 2 ? 32 : 44; r += '<line class="ray" x1="' + (610 + 24 * Math.cos(t)).toFixed(1) + '" y1="' + (82 + 24 * Math.sin(t)).toFixed(1) + '" x2="' + (610 + o * Math.cos(t)).toFixed(1) + '" y2="' + (82 + o * Math.sin(t)).toFixed(1) + '"/>'; }
-    $('arcs').innerHTML = a; $('rays').innerHTML = r;
-  })();
   work(); was = where(); draw();
 })();

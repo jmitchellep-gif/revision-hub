@@ -31,12 +31,12 @@ var TeacherRules = (function () {
       out.teacher = { t: t, name: exams[exams.length - 1].name, got: piece.got, of: piece.of, pct: piece.pct };
       var newer = checked.filter(function (r) { return r.t > t; });
       var use = latest(newer), enough = sum(use).of >= need && starsIn(use) >= needStars;
-      out.since = { state: !use.length ? 'none' : enough ? 'judged' : 'early', pct: sum(use).pct, answers: sum(use).of, need: need };
+      out.since = { state: !use.length ? 'none' : enough ? 'judged' : 'early', pct: sum(use).pct, answers: sum(use).of, ideas: starsIn(use), need: need };
       if (!enough && piece.of >= teacherNeed) { out.state = 'judged'; out.from = 'teacher'; out.pct = piece.pct; out.answers = piece.of; return out; }
       if (enough) { out.state = 'judged'; out.from = 'website'; out.pct = sum(use).pct; out.answers = sum(use).of; return out; }
     }
     var all = latest(checked), s = sum(all);
-    out.pct = s.pct; out.answers = s.of; out.from = exams.length ? 'both' : 'website';
+    out.pct = s.pct; out.answers = s.of; out.ideas = starsIn(all); out.from = exams.length ? 'both' : 'website';
     out.state = s.of >= need && starsIn(all) >= needStars ? 'judged' : 'early';
     return out;
   }
@@ -71,26 +71,27 @@ var TeacherRules = (function () {
     if (!o.last) return { rank: 0, size: 999, kind: 'never' };
     var days = Math.floor((now - o.last) / DAY);
     if (days >= QUIET) return { rank: 0, size: days, kind: 'quiet', t: o.last };
+    var judged = taught.filter(function (t) { return o.topics[t].state === 'judged'; }), red = judged.filter(function (t) { return o.topics[t].pct < BANDS[0]; });
+    if (red.length > 1 && red.length * 2 >= judged.length) return { rank: 1, size: red.length, kind: 'red', n: red.length, of: judged.length };
     var stuck = stars.filter(function (x) { var b = o.stars[x.id]; return taught.indexOf(x.t) >= 0 && b.state === 'judged' && b.tries >= TRIES && b.pct < BANDS[0]; })
       .sort(function (a, b) { return o.stars[b.id].tries - o.stars[a.id].tries; })[0];
-    if (stuck) return { rank: 1, size: o.stars[stuck.id].tries, kind: 'stuck', star: stuck, tries: o.stars[stuck.id].tries, topic: stuck.t };
+    if (stuck) return { rank: 2, size: o.stars[stuck.id].tries, kind: 'stuck', star: stuck, tries: o.stars[stuck.id].tries, topic: stuck.t };
     var slip = taught.filter(function (t) { var b = o.topics[t]; return b.state === 'judged' && b.from === 'website' && b.teacher && b.teacher.of >= J.teacher && b.teacher.pct - b.pct >= SLIP; })
       .sort(function (a, b) { return (o.topics[b].teacher.pct - o.topics[b].pct) - (o.topics[a].teacher.pct - o.topics[a].pct); })[0];
-    if (slip) return { rank: 2, size: o.topics[slip].teacher.pct - o.topics[slip].pct, kind: 'slip', topic: slip, from: o.topics[slip].teacher.pct, to: o.topics[slip].pct };
+    if (slip) return { rank: 3, size: o.topics[slip].teacher.pct - o.topics[slip].pct, kind: 'slip', topic: slip, from: o.topics[slip].teacher.pct, to: o.topics[slip].pct };
     var sure = taught.filter(function (t) { var b = o.topics[t]; return b.state === 'judged' && b.conf >= SURE && b.pct < SURE_UNDER; })
       .sort(function (a, b) { return o.topics[a].pct - o.topics[b].pct; })[0];
-    if (sure) return { rank: 3, size: 100 - o.topics[sure].pct, kind: 'sure', topic: sure, pct: o.topics[sure].pct };
-    var judged = taught.filter(function (t) { return o.topics[t].state === 'judged'; }), red = judged.filter(function (t) { return o.topics[t].pct < BANDS[0]; });
-    if (red.length > 1 && red.length * 2 >= judged.length) return { rank: 4, size: red.length, kind: 'red', n: red.length, of: judged.length };
+    if (sure) return { rank: 4, size: 100 - o.topics[sure].pct, kind: 'sure', topic: sure, pct: o.topics[sure].pct };
     return null;
   }
 
-  /** At most five students, no more than two for the same reason, so one kind of problem can't hide the rest. */
+  /** Students with a reason, most urgent first. One of each kind leads, so one kind of problem can't hide the rest. */
   function checkIn(list) {
     var used = {};
     return list.filter(function (s) { return s.reason; })
       .sort(function (a, b) { return a.reason.rank - b.reason.rank || b.reason.size - a.reason.size; })
-      .filter(function (s) { var r = s.reason.rank; used[r] = (used[r] || 0) + 1; return used[r] <= 2; }).slice(0, 5);
+      .map(function (s) { var k = s.reason.kind; used[k] = (used[k] || 0) + 1; return { s: s, turn: used[k] > 1 ? 1 : 0 }; })
+      .sort(function (a, b) { return a.turn - b.turn; }).map(function (x) { return x.s; });
   }
 
   /** How many students are in the red on each key idea, out of those with enough answers. Worst first. */

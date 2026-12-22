@@ -137,9 +137,8 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --lt-page:#F2F5FA; --lt-sky:#DCE9F8; --lt-card:#FFFFFF; --lt-mist:#EAF1FC; --lt-select:#DCE6FF;
  --lt-ink:#14243D; --lt-soft:#475972; --lt-main:#30498A; --lt-main-hover:#3D56A0; --lt-main-press:#23396E; --lt-link:#294D9B;
  --lt-line:#D3DCEA; --lt-edge:#70809A; --lt-track:#DCE5F5; --lt-white:#FFFFFF;
- --lt-shadow:0 8px 24px rgba(20,36,61,.07); --lt-shadow-menu:0 12px 32px rgba(20,36,61,.16); --lt-bevel:inset 0 1px 0 rgba(255,255,255,.4);
- --lt-engrave:#7F9CC9; --lt-planet1:#9CC8F5; --lt-planet2:#2C62B0; --lt-sun1:#FFF0B8; --lt-sun2:#F7B733; --lt-sun3:#E08A12; --lt-glow:rgba(255,214,120,.55); --lt-cloud:rgba(255,255,255,.75); --lt-star:#F2A900; --lt-star-edge:#A8B4C8; --lt-warn:#FFE9B8; --lt-warn-edge:#C98A00;
- /* results: red bad, two blues middling, green good (John). White numbers on the two low ones, dark on the two high ones */
- --res-0:#D33C36; --res-1:#3176C2; --res-2:#9CD2F8; --res-3:#4FC78A;
- --res-0-pale:#FDF1F0; --res-1-pale:#EFF6FD; --res-2-pale:#F4FAFF; --res-3-pale:#EFFAF4; --res-2-edge:#5AA9DC; --res-3-edge:#2FA468;
+ --lt-shadow:0 8px 24px rgba(20,36,61,.07); --lt-shadow-menu:0 12px 32px rgba(20,36,61,.16);
+ --lt-engrave:#7F9CC9; --lt-star:#F2A900; --lt-star-edge:#A8B4C8; --lt-warn:#FFE9B8; --lt-warn-edge:#C98A00;
+ /* results: red bad, two blues middling, green good (John). White numbers on red, --lt-ink on the rest, so red stands out */
+ --res-0:#D33C36; --res-1:#5797E3; --res-2:#BFE1FA; --res-3:#59CB93;
 }
