@@ -206,7 +206,7 @@ window.Run = (function () {
   function fit() {
     var c = document.querySelector('.card'); if (!c || !run) return;
     var s = run.steps[run.pos], bd = c.querySelector('.bd'), ft = c.querySelector('.ft'); if (!s) return;
-    c.classList.remove('f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6'); ft.style.minHeight = ''; if (innerWidth <= 760) return;
+    c.classList.remove('f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7'); ft.style.minHeight = ''; if (innerWidth <= 760) return;
     function measure() {
       if (s.k !== 'q' || find(s).type === 'spot') return;
       var it = find(s), say = ft.querySelector('.say'), was = say.innerHTML, cls = say.className, act = ft.querySelector('.act'), acts = act.innerHTML, top = 0; say.className = 'say on'; ft.style.minHeight = '';
@@ -222,10 +222,28 @@ window.Run = (function () {
       if (it.type === 'spot') { var v = M.variantOf(it, s.v), cut = states[1].lastIndexOf('<div class="say on"'); reasons(it, v).forEach(function (h) { states.push(states[1].slice(0, cut) + '<div class="say on">' + h + '</div></div></div>'); }); }
       delete run.done[i]; run.part[i] = part; run.resp[i] = resp;
     }
-    function over() { return states.some(function (h) { if (states.length > 1) bd.innerHTML = h; return bd.scrollHeight > bd.clientHeight + 1 || c.classList.contains('f4') && !c.classList.contains('f6') && [].some.call(bd.querySelectorAll('.say .fbw'), function (w) { return w.getClientRects()[0].width > (w.closest('.say').clientWidth - 52) / 2; }); }); }
+    function over() { return states.some(function (h) { if (states.length > 1) bd.innerHTML = h; return bd.scrollHeight > bd.clientHeight + 1 || c.classList.contains('f4') && (!c.classList.contains('f6') || c.classList.contains('f7')) && [].some.call(bd.querySelectorAll('.say .fbw'), function (w) { return w.getClientRects()[0].width > (w.closest('.say').clientWidth - 52) / 2; }); }); }
     c.classList.add('f0'); measure(); if (over()) { c.classList.remove('f0'); measure(); }
-    for (var k = 1; k <= 6 && over(); k++) { c.classList.add('f' + k); measure(); }
+    for (var k = 1; k <= 7 && over(); k++) { c.classList.add('f' + k); measure(); }
     if (states.length > 1) bd.innerHTML = was;
+    placeTags();
+  }
+
+  /** The green tags sit on a box's border. Each goes where it covers no words: top right, or further along, or on the bottom border. */
+  function placeTags() {
+    var c = document.querySelector('.card'), tags = c ? [].slice.call(c.querySelectorAll('.missed,.ln em')) : []; if (!tags.length) return;
+    var words = []; [].forEach.call(c.querySelectorAll('.bd h3,.bd .pick,.stem,.ans .t,.ln .lhs,.ln .weq,.ln .rhs,.ln .say,.bd .say.on,.ans .mk .ic,.ln .mk .ic,.ans>i,.ln>i'), function (e) {
+      var g = document.createRange(); g.selectNodeContents(e); [].forEach.call(e.matches('.ic,i') ? [e.getBoundingClientRect()] : g.getClientRects(), function (r) { if (r.width > 1) words.push([r.left - 3, r.right + 3, r.top + r.height * .2, r.bottom - r.height * .2]); });
+    });
+    tags.forEach(function (t) {
+      t.style.cssText = ''; var row = t.closest('.ans,.ln'), R = row.getBoundingClientRect(), T0 = t.getBoundingClientRect(), up = T0.top - R.top, best = null;
+      var spots = []; for (var x = 0; x <= R.width - T0.width - 60; x += 12) spots.push(x);
+      [0, 1].forEach(function (low) { spots.forEach(function (x) {
+        var l = T0.left - x, y = low ? R.bottom - up - T0.height : T0.top, hit = words.reduce(function (n, w) { return n + Math.max(0, Math.min(w[1], l + T0.width) - Math.max(w[0], l)) * Math.max(0, Math.min(w[3], y + T0.height) - Math.max(w[2], y)); }, 0);
+        if (!best || hit < best.hit) best = { hit: hit, x: x, low: low };
+      }); });
+      if (best.x) t.style.right = 14 + best.x + 'px'; if (best.low) { t.style.top = 'auto'; t.style.bottom = up - 1 + 'px'; } t.dataset.hit = Math.round(best.hit);
+    });
   }
 
   /* ---- answering ---- */
@@ -234,7 +252,7 @@ window.Run = (function () {
     keep(); var c = document.querySelector('.card'), t = document.createElement('div'); t.innerHTML = draw();
     if (!c) return;
     var had = c.querySelector('.ft').style.minHeight, cls = c.className;
-    c.replaceWith(t.querySelector('.card')); c = document.querySelector('.card'); c.className = cls; c.querySelector('.ft').style.minHeight = had;
+    c.replaceWith(t.querySelector('.card')); c = document.querySelector('.card'); c.className = cls; c.querySelector('.ft').style.minHeight = had; placeTags();
     if (sel) { var e = c.querySelector(sel); if (e) e.focus(); }
   }
   function mark(skip) {
