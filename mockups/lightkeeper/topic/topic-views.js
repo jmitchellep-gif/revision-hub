@@ -387,10 +387,18 @@ function renderPart(s, pid){
   var fx = $("[data-fix]"); if (fx) fx.addEventListener("input", function(){ st.fix = fx.value; st.fixSaved = false; });
 }
 var PART_KEY = "", RENDERS = 0;
+// a formula on its own line shrinks to fit a narrow column rather than break (never below 14px; then it may scroll)
+function fitEqs(){ document.querySelectorAll(".eq.weq").forEach(function(e){ e.style.fontSize = ""; var room = e.parentElement.clientWidth, w = e.scrollWidth;
+  if (w > room + 1){ var f = parseFloat(getComputedStyle(e).fontSize); e.style.fontSize = Math.max(14, Math.floor(f * room / w * 10) / 10) + "px"; } }); }
+// pinned bars sit just under the page heading, whose height changes when it wraps on a phone
+function fitTop(){ var t = document.querySelector(".top"); if (t) document.documentElement.style.setProperty("--toph", t.offsetHeight + "px"); }
+function fitPage(){ fitTop(); fitEqs(); }
+window.addEventListener("resize", fitPage);
+(function(){ var m = document.getElementById("main"); if (m && window.MutationObserver) new MutationObserver(function(){ requestAnimationFrame(fitPage); }).observe(m, {childList: true}); })();
 // laptops: a long question moves left when the set-up leaves room; a long answer box gives up height if the question is cut;
 // on moving to marking, the left column shows the question and, above all, the student's own answer; wide tables tighten
 function arrange(toMark, ready){
-  fitSplit();
+  fitEqs(); fitSplit();
   if (window.innerWidth >= 1000){
     document.querySelectorAll(".qsplit .qtab").forEach(function(t){ if (t.scrollWidth > t.parentElement.clientWidth + 1) t.classList.add("tight"); });
     var qs = $(".qside"), aq = $(".fitbox>.qtext:not(.moved)");
@@ -512,7 +520,7 @@ function aItemHTML(a, k, lock){
   } else if (it.type === "typed"){
     h += '<input class="tx" data-atext value="' + esc(a.resp || "") + '"' + (lock ? " disabled" : "") + ' autocomplete="off" aria-label="Your answer">';
   } else {
-    var u = it.unit && it.unit.show ? '<span class="unit">' + esc(it.unit.show) + '</span>' : '';
+    var u = it.unit && it.unit.show ? '<span class="unit">' + esc(M.fill(it.unit.show, v)) + '</span>' : '';
     h += '<div class="inrow"><input class="tx num" data-anum inputmode="decimal" value="' + esc((a.resp && a.resp.value) || "") + '"' + (lock ? " disabled" : "") + ' autocomplete="off" aria-label="Your answer">' + u + '</div>';
   }
   if (lock){ var r = a.res; h += '<p class="fb ' + (r.ok ? "ok" : "no") + '">' + ic(r.ok ? "tick" : "cross") + (r.ok ? "Right. " : "Not this time. ") + rich(M.fill(r.why || it.feedback || "", v)) + '</p>'; }

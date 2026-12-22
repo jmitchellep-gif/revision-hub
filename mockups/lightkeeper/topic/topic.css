@@ -191,7 +191,7 @@ ol.ms .pt{display:block;color:var(--ink);padding-top:9px}
 .fixh{margin-top:6px}
 .rintro .xt{display:flex;align-items:center;gap:10px;min-height:var(--tap);cursor:pointer}
 .rintro .xt input{width:22px;height:22px}
-.timer{position:sticky;top:64px;z-index:4;display:flex;align-items:center;gap:16px;padding:12px 18px;margin-bottom:18px;background:var(--panel-solid);border:1px solid var(--edge2);border-radius:var(--r)}
+.timer{position:sticky;top:var(--toph,64px);z-index:4;display:flex;align-items:center;gap:16px;padding:12px 18px;margin-bottom:18px;background:var(--panel-solid);border:1px solid var(--edge2);border-radius:var(--r)}
 .timer .lab{flex:1;font-weight:700}
 .timer .clock{font:800 26px var(--font-head);font-variant-numeric:tabular-nums}
 h2.sec{font:800 22px var(--font-head);margin:22px 0 10px}
@@ -467,5 +467,3 @@ input,select,textarea,button{font:inherit}
 .pickfigs.n4 .qfig{margin:0}
 .pickfigs.n4 .qfig img{width:100% !important;max-width:calc(100% - 16px)}
 
-/* a word equation on its own line keeps to one line on a phone */
-@media (max-width:480px){.eq.weq{font-size:min(1em,4vw)}}
