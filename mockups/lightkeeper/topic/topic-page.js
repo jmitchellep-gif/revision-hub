@@ -151,6 +151,7 @@ function nextStep(s){
   }
   if (!VIEWS.parts(s.id).length){
     if (n.btn === "Try an exam question"){ n.btn = "Spot the error"; n.note = ""; }
+    n.why = n.why.replace(" Push it further with a real exam question.", "");
     n.or = n.or.filter(function(o){ return o !== "Try an exam question" && o !== n.btn; });
   }
   return n;
@@ -257,7 +258,7 @@ function renderStar(id){
     '<div class="headrow"><div class="grow"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px"><span class="chip">' + s.id + ' · ' + esc(s.sub) + '</span>' + stateTag(id) + '</div>' +
       '<h1 class="title">' + esc(s.name) + '</h1><div class="pts">' + s.pts.map(function(p){ return p.id; }).join(" · ") + '</div></div>' +
       '<div class="conf"><span class="lab">How confident are you?</span><div class="scale">' + scale + '</div><span class="word">' + (d.conf ? LEVELS[d.conf - 1] : "Not rated yet") + '</span></div></div>' +
-    '<section class="next"><div class="why"><div class="k">Next step</div><p>' + esc(n.why) + '</p><div class="or">Or: ' + n.or.map(function(o){ return '<a class="linkbtn" href="' + act(s, o) + '">' + esc(o) + '</a>'; }).join(" ") + '</div></div>' +
+    '<section class="next"><div class="why"><div class="k">Next step</div><p>' + esc(n.why) + '</p>' + (n.or.length ? '<div class="or">Or: ' + n.or.map(function(o){ return '<a class="linkbtn" href="' + act(s, o) + '">' + esc(o) + '</a>'; }).join(" ") + '</div>' : '') + '</div>' +
       '<div style="text-align:center"><a class="btn main" href="' + act(s, n.btn) + '">' + esc(n.btn) + '</a><div style="margin-top:6px;font-size:var(--fs-cap);color:var(--mut)">' + esc(n.note) + '</div></div></section>' +
     '<div class="grid">' +
       '<section class="box learn"><h2>' + ic("book") + 'Learn</h2>' + ki +
