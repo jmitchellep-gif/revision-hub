@@ -2401,9 +2401,9 @@
     },
     {
      "mat": "copper",
-     "a": 1,
-     "m": "8.9",
-     "mn": 8.9,
+     "a": 2,
+     "m": "71.2",
+     "mn": 71.2,
      "b": 3,
      "answer": 240.3
     },
@@ -2440,7 +2440,7 @@
      "answer": 7.2
     }
    ],
-   "feedback": "Both cubes have the same density. Find it from the first cube: mass ÷ (side × side × side). Then mass of the second cube = density × its volume (side × side × side). Doubling the side makes the volume, and so the mass, 2 × 2 × 2 = 8 times bigger.",
+   "feedback": "Both cubes have the same density. Find it from the first cube: mass ÷ (side × side × side). Then mass of the second cube = density × its volume (side × side × side). The second cube's sides are {b} ÷ {a} times as long, so its volume, and so its mass, is ({b} ÷ {a}) × ({b} ÷ {a}) × ({b} ÷ {a}) times as big.",
    "key_terms": [
     "density",
     "volume"
@@ -2542,47 +2542,51 @@
    "spec": "P5.3",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A steel bar has a volume of 250 cm³. The density of steel is 7.9 g/cm³. A student calculates the mass of the bar in kg.",
+   "stem": "Spot the error. A metal block has a mass of 540 g and a volume of 200 cm³. It is cut into two equal halves. A student calculates the density of one half.",
    "lines": [
-    "m = ρ × V",
-    "= 7.9 × 250",
-    "= 1975 g",
-    "m = 1975 ÷ 100",
-    "= 19.75 kg"
+    "Mass of one half = 540 ÷ 2",
+    "= 270 g",
+    "ρ = m ÷ V",
+    "= 270 ÷ 200",
+    "= 1.35 g/cm³"
    ],
    "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "m = 1975 ÷ 1000",
+      "t": "= 270 ÷ 100",
       "ok": true,
       "why": ""
      },
      {
-      "t": "m = 1975 × 1000",
+      "t": "= 540 ÷ 100",
       "ok": false,
-      "why": "Kilograms are bigger than grams, so the number of kg is smaller than the number of g: divide by 1000."
+      "why": "One half has only half the mass: 270 g, as line 2 says. Use the mass and the volume of the same piece."
      },
      {
-      "t": "m = 1975 ÷ 1 000 000",
+      "t": "= 100 ÷ 270",
       "ok": false,
-      "why": "1 000 000 is the number of cm³ in 1 m³. For a mass, 1 kg = 1000 g, so divide by 1000."
+      "why": "That is volume ÷ mass, upside down. Density = mass ÷ volume, so it is 270 ÷ 100."
      },
      {
-      "t": "m = 1975 × 1 000 000",
+      "t": "= 100 ÷ 540",
       "ok": false,
-      "why": "Two slips: grams to kilograms makes the number smaller, so divide, and 1 kg = 1000 g."
+      "why": "Two slips: density = mass ÷ volume, not volume ÷ mass, and one half has a mass of 270 g, not 540 g."
      }
     ]
    },
-   "feedback": "Lines 1 to 3 are right: g/cm³ × cm³ gives grams. Then 1 kg = 1000 g, so 1975 g = 1.975 kg. Check: a 250 cm³ bar fits in one hand, so 19.75 kg is far too heavy.",
+   "feedback": "Lines 1 to 3 are right, but one half also has half the volume: 100 cm³. So ρ = 270 ÷ 100 = 2.7 g/cm³, the same as the whole block (540 ÷ 200 = 2.7 g/cm³). Cutting a block up doesn't change its density.",
    "key_terms": [
     "density",
-    "unit conversion"
+    "mass",
+    "volume"
    ],
    "carried": [
     4
+   ],
+   "not_with": [
+    "S37-10"
    ],
    "use": [
     "check",
@@ -4823,9 +4827,9 @@
     },
     {
      "c": 100,
-     "r": 0.6,
-     "top": 160.0,
-     "answer": 0.6
+     "r": 0.9,
+     "top": 190.0,
+     "answer": 0.9
     },
     {
      "c": 60,
@@ -4969,9 +4973,9 @@
       "sup": "It is not affected"
      },
      {
-      "t": "A zero error on the balance makes the volume reading larger.",
+      "t": "She would need to add 0.4 g to each reading to correct it.",
       "ok": false,
-      "why": "The balance only measures mass. The volume comes from the measuring cylinder and is correct.",
+      "why": "It is the other way round: the balance already shows 0.4 g with nothing on it, so she must take 0.4 g off each reading. Her mass is too big.",
       "sup": "It is too low"
      },
      {
@@ -5000,9 +5004,9 @@
    "spec": "P5.4",
    "type": "twotier",
    "level": 2,
-   "stem": "To find the density of a liquid, a student can use either a 50 cm³ measuring cylinder marked every 1 cm³, or a density bottle. A density bottle has a stopper with a narrow hole through it: when the full bottle is stoppered, any extra liquid comes out through the hole, so the bottle always holds 50.00 cm³.",
+   "stem": "To find the density of a liquid, a student can use either a 50 cm³ measuring cylinder marked every 1 cm³, or a 50 cm³ density bottle. A density bottle has a stopper with a narrow hole through it: when the full bottle is stoppered, any extra liquid comes out through the hole.",
    "tier1": {
-    "q": "Which gives the more accurate volume of liquid?",
+    "q": "Which measures the volume of liquid more exactly?",
     "options": [
      {
       "t": "The density bottle",
@@ -5012,12 +5016,12 @@
      {
       "t": "The measuring cylinder",
       "ok": false,
-      "why": "Reading the cylinder's scale to the nearest 1 cm³ is far less exact than the bottle's fixed 50.00 cm³."
+      "why": "The cylinder's scale can only be read to about 1 cm³. The bottle holds exactly the same volume every time, with nothing to read."
      },
      {
-      "t": "They are equally accurate",
+      "t": "They are equally exact",
       "ok": false,
-      "why": "Both hold about 50 cm³, but the bottle's volume is known to 0.01 cm³ while the cylinder can only be read to about 1 cm³."
+      "why": "Both hold about 50 cm³, but the cylinder can only be read to about 1 cm³, while the bottle is filled to exactly the same volume every time."
      }
     ]
    },
@@ -5025,7 +5029,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "It holds exactly the same known volume every time it is filled.",
+      "t": "It holds the same volume every time, with nothing to read.",
       "ok": true,
       "why": "",
       "sup": "The density bottle"
@@ -5039,14 +5043,14 @@
      {
       "t": "Liquid lost through the hole makes the bottle's volume uncertain.",
       "ok": false,
-      "why": "Only the extra liquid comes out of the hole. What stays in is always exactly 50.00 cm³.",
+      "why": "Only the extra liquid comes out of the hole. What stays in fills the bottle exactly, every time.",
       "sup": "The measuring cylinder"
      },
      {
       "t": "Both hold 50 cm³, so neither volume is more certain than the other.",
       "ok": false,
       "why": "The same volume doesn't mean the same certainty: the cylinder can only be read to about 1 cm³.",
-      "sup": "They are equally accurate"
+      "sup": "They are equally exact"
      }
     ]
    },
@@ -5087,9 +5091,9 @@
      "why": ""
     },
     {
-     "t": "Hold the stone still on the pan with a finger",
+     "t": "Read the balance the moment the stone lands",
      "ok": false,
-     "why": "The push of her finger adds to the reading. The stone must rest on the pan on its own."
+     "why": "The reading needs a moment to settle. Wait until the display stops changing before writing it down."
     },
     {
      "t": "Read the display at eye level to avoid parallax",
@@ -5149,7 +5153,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The rise in the water level includes the string's volume.",
+      "t": "The reading includes the volume of the string as well.",
       "ok": true,
       "why": "",
       "sup": "It is too low"
@@ -5161,9 +5165,9 @@
       "sup": "It is too high"
      },
      {
-      "t": "The wet string makes the stone heavier when she weighs it.",
+      "t": "Water soaks into the string, so the level rises less.",
       "ok": false,
-      "why": "She measured the mass of the dry stone before tying the string on, so the mass is right.",
+      "why": "A little water soaks in, but the string's own volume under the water raises the level by far more. The volume she reads is too big.",
       "sup": "It is too high"
      },
      {
@@ -8204,7 +8208,7 @@
    "spec": "P5.6",
    "type": "mcq",
    "level": 3,
-   "stem": "A plastic bottle full of water has a small hole in its side near the bottom, and its cap is screwed on tightly. A little water dribbles out of the hole, then it stops. When the cap is loosened, water squirts out of the hole again. Why?",
+   "stem": "A plastic bottle nearly full of water has a small hole in its side near the bottom, and its cap is screwed on tightly. A little water dribbles out of the hole, then it stops. When the cap is loosened, water squirts out of the hole again. Why?",
    "options": [
     {
      "t": "Air gets in at the top, so the air pressure on the water surface rises again",
@@ -8222,9 +8226,9 @@
      "why": "The cap doesn't squeeze the water. With it tight, no air can get in to replace the water that leaves, so the pressure above the water falls."
     },
     {
-     "t": "Air outside stops pushing on the hole once the cap is no longer tight",
+     "t": "The tight cap was sucking the water upwards, and loosening it ends the suction",
      "ok": false,
-     "why": "Air outside pushes on the hole the whole time. What changes is the pressure above the water inside, which rises again once air can get in."
+     "why": "A cap can't pull on the water. With the cap tight, the air above the water spreads out as water leaves, so its pressure falls; loosening the cap lets air in and the pressure rises again."
     }
    ],
    "feedback": "With the cap tight, water leaving makes the air above it spread out, so its pressure falls until the water stops. Loosening the cap lets air in, so atmospheric pressure acts on the water surface again, and the pressure at the hole is greater than outside.",
@@ -10091,48 +10095,53 @@
    "spec": "P5.7",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A diver is 7.0 m below the surface of a lake. Density of the water = 1000 kg/m³. g = 10 N/kg. Atmospheric pressure = 100 kPa. A student calculates the total pressure on the diver.",
+   "stem": "Spot the error. A pressure sensor on the floor of the deep end of a swimming pool reads 130 kPa. Atmospheric pressure = 100 kPa. Density of the water = 1000 kg/m³. g = 10 N/kg. A student calculates the depth of the water.",
    "lines": [
-    "p = h × ρ × g",
-    "= 7.0 × 1000 × 10",
-    "= 70 000 Pa",
-    "Total = 70 000 + 100",
-    "= 70 100 Pa"
+    "p = 130 × 1000",
+    "= 130 000 Pa",
+    "h = p ÷ (ρ × g)",
+    "= 130 000 ÷ (1000 × 10)",
+    "= 13 m"
    ],
-   "wrong": 3,
+   "wrong": 0,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Total = 70 000 + 100 × 1000",
+      "t": "p = (130 − 100) × 1000",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Total = 70 000 + 100 × 100",
+      "t": "p = (130 + 100) × 1000",
       "ok": false,
-      "why": "1 kPa = 1000 Pa, not 100 Pa, so 100 kPa = 100 000 Pa."
+      "why": "The sensor's 130 kPa already includes the air pressing on the water. Take the 100 kPa away to leave the pressure due to the water."
      },
      {
-      "t": "Total = 70 000 + 100 ÷ 1000",
+      "t": "p = (130 − 100) × 100",
       "ok": false,
-      "why": "Pascals are smaller than kilopascals, so the number of Pa is bigger: multiply by 1000."
+      "why": "Taking away the 100 kPa is right, but 1 kPa = 1000 Pa, not 100 Pa."
      },
      {
-      "t": "Total = 70 000 + 100 ÷ 100",
+      "t": "p = (130 + 100) × 100",
       "ok": false,
-      "why": "Two slips: Pa is the smaller unit, so multiply, and 1 kPa = 1000 Pa."
+      "why": "Two slips: the 130 kPa already includes the air's 100 kPa, so take it away, and 1 kPa = 1000 Pa."
      }
     ]
    },
-   "feedback": "The 70 000 is in Pa but the 100 is in kPa. Put both in the same unit before adding: 70 000 + 100 000 = 170 000 Pa (170 kPa).",
+   "feedback": "The sensor reads atmospheric pressure plus the pressure due to the water. Only the water's part, 130 − 100 = 30 kPa = 30 000 Pa, goes into p = h × ρ × g: h = 30 000 ÷ (1000 × 10) = 3.0 m. Check: a 13 m deep end is far deeper than any swimming pool.",
    "key_terms": [
     "atmospheric pressure",
     "pressure difference",
-    "unit conversion"
+    "rearranging"
    ],
    "carried": [
+    1,
+    3,
     4
+   ],
+   "not_with": [
+    "S40-24"
    ],
    "use": [
     "check",
@@ -10146,7 +10155,7 @@
    "spec": "P5.7",
    "type": "numeric",
    "level": 2,
-   "stem": "The water surface in a tank on a tower is {H} m above the ground. A pipe {d} m long carries the water to a tap {t} m above the ground. The density of water is 1000 kg/m³. Calculate the pressure difference between the water surface in the tank and the tap. Take g = 10 N/kg.",
+   "stem": "The water surface in a tank on a tower is {H} m above the ground. A pipe {d} m long carries the water to a closed tap {t} m above the ground. The density of water is 1000 kg/m³. Calculate the pressure difference between the water surface in the tank and the closed tap. Take g = 10 N/kg.",
    "unit": {
     "show": "Pa"
    },
@@ -12347,68 +12356,87 @@
    "spec": "P5.15",
    "type": "numeric",
    "level": 1,
-   "stem": "A gas is trapped in a cylinder by a piston of area {As}. The gas molecules hitting the piston exert a pressure of {ps} on it. Calculate the force of the gas on the piston.",
+   "stem": "Gas molecules hit both sides of the lid of a sealed container. The gas inside is at a pressure of {pis}; the air outside is at {pos}. The lid has an area of {As}. Calculate the size of the resultant force of the gases on the lid.",
    "unit": {
     "show": "N"
    },
    "variants": [
     {
-     "ps": "200 000 Pa",
-     "P": 200000,
-     "As": "0.010 m²",
-     "A": 0.01,
-     "answer": 2000
-    },
-    {
-     "ps": "150 000 Pa",
-     "P": 150000,
-     "As": "0.020 m²",
-     "A": 0.02,
-     "answer": 3000
-    },
-    {
-     "ps": "120 000 Pa",
-     "P": 120000,
+     "pis": "60 000 Pa",
+     "pin": 60000,
+     "pos": "100 000 Pa",
+     "pout": 100000,
      "As": "0.0050 m²",
      "A": 0.005,
-     "answer": 600
+     "d": 40000,
+     "answer": 200
     },
     {
-     "ps": "250 000 Pa",
-     "P": 250000,
+     "pis": "70 000 Pa",
+     "pin": 70000,
+     "pos": "100 000 Pa",
+     "pout": 100000,
      "As": "0.0040 m²",
      "A": 0.004,
-     "answer": 1000
+     "d": 30000,
+     "answer": 120
     },
     {
-     "ps": "180 000 Pa",
-     "P": 180000,
-     "As": "0.0050 m²",
-     "A": 0.005,
-     "answer": 900
+     "pis": "80 000 Pa",
+     "pin": 80000,
+     "pos": "100 000 Pa",
+     "pout": 100000,
+     "As": "0.0060 m²",
+     "A": 0.006,
+     "d": 20000,
+     "answer": 120
     },
     {
-     "ps": "300 000 Pa",
-     "P": 300000,
+     "pis": "65 000 Pa",
+     "pin": 65000,
+     "pos": "100 000 Pa",
+     "pout": 100000,
+     "As": "0.0080 m²",
+     "A": 0.008,
+     "d": 35000,
+     "answer": 280
+    },
+    {
+     "pis": "75 000 Pa",
+     "pin": 75000,
+     "pos": "100 000 Pa",
+     "pout": 100000,
      "As": "0.0020 m²",
      "A": 0.002,
-     "answer": 600
+     "d": 25000,
+     "answer": 50
+    },
+    {
+     "pis": "90 000 Pa",
+     "pin": 90000,
+     "pos": "100 000 Pa",
+     "pout": 100000,
+     "As": "0.010 m²",
+     "A": 0.01,
+     "d": 10000,
+     "answer": 100
     }
    ],
-   "feedback": "Pressure = force ÷ area, so force = pressure × area. Pa × m² gives N.",
+   "feedback": "Molecules hit the lid from inside and from outside, so the two forces act in opposite directions. Resultant force = (difference in pressure) × area. Pa × m² gives N.",
    "key_terms": [
     "pressure",
     "force",
-    "area"
+    "collisions"
    ],
    "tests": {
     "wrong_from": [
-     "P/A",
-     "A/P",
-     "P*A/1000",
-     "P*A*1000",
-     "P*A*100",
-     "P*A/100"
+     "pin*A",
+     "pout*A",
+     "(pin+pout)*A",
+     "d/A",
+     "d*A/1000",
+     "d*A*100",
+     "d*A/100"
     ]
    },
    "use": [
@@ -12424,68 +12452,87 @@
    "spec": "P5.15",
    "type": "numeric",
    "level": 2,
-   "stem": "A gas is trapped in a cylinder by a piston of area {As}. The gas molecules hitting the piston exert a pressure of {ps} on it. Calculate the force of the gas on the piston.",
+   "stem": "Gas molecules hit both sides of the lid of a sealed container. The gas inside is at a pressure of {pis}; the air outside is at {pos}. The lid has an area of {As}. Calculate the size of the resultant force of the gases on the lid.",
    "unit": {
     "show": "N"
    },
    "variants": [
     {
-     "ps": "120 kPa",
-     "P": 120000,
+     "pis": "160 kPa",
+     "pin": 160000,
+     "pos": "100 kPa",
+     "pout": 100000,
      "As": "0.0050 m²",
      "A": 0.005,
+     "d": 60000,
+     "answer": 300
+    },
+    {
+     "pis": "250 kPa",
+     "pin": 250000,
+     "pos": "100 kPa",
+     "pout": 100000,
+     "As": "0.0020 m²",
+     "A": 0.002,
+     "d": 150000,
+     "answer": 300
+    },
+    {
+     "pis": "180 kPa",
+     "pin": 180000,
+     "pos": "100 kPa",
+     "pout": 100000,
+     "As": "0.0040 m²",
+     "A": 0.004,
+     "d": 80000,
+     "answer": 320
+    },
+    {
+     "pis": "140 kPa",
+     "pin": 140000,
+     "pos": "100 kPa",
+     "pout": 100000,
+     "As": "0.010 m²",
+     "A": 0.01,
+     "d": 40000,
+     "answer": 400
+    },
+    {
+     "pis": "300 kPa",
+     "pin": 300000,
+     "pos": "100 kPa",
+     "pout": 100000,
+     "As": "0.0030 m²",
+     "A": 0.003,
+     "d": 200000,
      "answer": 600
     },
     {
-     "ps": "250 kPa",
-     "P": 250000,
+     "pis": "220 kPa",
+     "pin": 220000,
+     "pos": "100 kPa",
+     "pout": 100000,
      "As": "0.0080 m²",
      "A": 0.008,
-     "answer": 2000
-    },
-    {
-     "ps": "150 kPa",
-     "P": 150000,
-     "As": "0.012 m²",
-     "A": 0.012,
-     "answer": 1800
-    },
-    {
-     "ps": "400 kPa",
-     "P": 400000,
-     "As": "0.0025 m²",
-     "A": 0.0025,
-     "answer": 1000
-    },
-    {
-     "ps": "110 kPa",
-     "P": 110000,
-     "As": "0.020 m²",
-     "A": 0.02,
-     "answer": 2200
-    },
-    {
-     "ps": "320 kPa",
-     "P": 320000,
-     "As": "0.0050 m²",
-     "A": 0.005,
-     "answer": 1600
+     "d": 120000,
+     "answer": 960
     }
    ],
-   "feedback": "Pressure = force ÷ area, so force = pressure × area, with the pressure in Pa and the area in m² (1 kPa = 1000 Pa; 1 m² = 10 000 cm²).",
+   "feedback": "Molecules hit the lid from inside and from outside, so each side gets a force of pressure × area, in opposite directions. The resultant force = (difference in pressure) × area, with the pressure in Pa and the area in m² (1 kPa = 1000 Pa; 1 m² = 10 000 cm²).",
    "key_terms": [
     "pressure",
     "force",
-    "area"
+    "collisions"
    ],
    "tests": {
     "wrong_from": [
-     "P/A",
-     "A/P",
-     "P*A/1000",
-     "P*A*1000",
-     "P*A*100",
-     "P*A/100"
+     "pin*A",
+     "pout*A",
+     "(pin+pout)*A",
+     "d/A",
+     "d*A/1000",
+     "d*A*100",
+     "d*A/100"
     ]
    },
    "use": [
@@ -12501,68 +12548,87 @@
    "spec": "P5.15",
    "type": "numeric",
    "level": 3,
-   "stem": "A gas is trapped in a cylinder by a piston of area {As}. The gas molecules hitting the piston exert a pressure of {ps} on it. Calculate the force of the gas on the piston.",
+   "stem": "Gas molecules hit both sides of the lid of a sealed container. The gas inside is at a pressure of {pis}; the air outside is at {pos}. The lid has an area of {As}. Calculate the size of the resultant force of the gases on the lid.",
    "unit": {
     "show": "N"
    },
    "variants": [
     {
-     "ps": "200 kPa",
-     "P": 200000,
+     "pis": "70 kPa",
+     "pin": 70000,
+     "pos": "100 kPa",
+     "pout": 100000,
      "As": "50 cm²",
      "A": 0.005,
-     "answer": 1000
+     "d": 30000,
+     "answer": 150
     },
     {
-     "ps": "120 kPa",
-     "P": 120000,
-     "As": "25 cm²",
-     "A": 0.0025,
-     "answer": 300
-    },
-    {
-     "ps": "300 kPa",
-     "P": 300000,
+     "pis": "80 kPa",
+     "pin": 80000,
+     "pos": "100 kPa",
+     "pout": 100000,
      "As": "40 cm²",
      "A": 0.004,
-     "answer": 1200
+     "d": 20000,
+     "answer": 80
     },
     {
-     "ps": "150 kPa",
-     "P": 150000,
-     "As": "60 cm²",
-     "A": 0.006,
-     "answer": 900
-    },
-    {
-     "ps": "250 kPa",
-     "P": 250000,
-     "As": "20 cm²",
-     "A": 0.002,
-     "answer": 500
-    },
-    {
-     "ps": "180 kPa",
-     "P": 180000,
+     "pis": "60 kPa",
+     "pin": 60000,
+     "pos": "100 kPa",
+     "pout": 100000,
      "As": "30 cm²",
      "A": 0.003,
-     "answer": 540
+     "d": 40000,
+     "answer": 120
+    },
+    {
+     "pis": "75 kPa",
+     "pin": 75000,
+     "pos": "100 kPa",
+     "pout": 100000,
+     "As": "60 cm²",
+     "A": 0.006,
+     "d": 25000,
+     "answer": 150
+    },
+    {
+     "pis": "85 kPa",
+     "pin": 85000,
+     "pos": "100 kPa",
+     "pout": 100000,
+     "As": "80 cm²",
+     "A": 0.008,
+     "d": 15000,
+     "answer": 120
+    },
+    {
+     "pis": "65 kPa",
+     "pin": 65000,
+     "pos": "100 kPa",
+     "pout": 100000,
+     "As": "20 cm²",
+     "A": 0.002,
+     "d": 35000,
+     "answer": 70
     }
    ],
-   "feedback": "Pressure = force ÷ area, so force = pressure × area, with the pressure in Pa and the area in m² (1 kPa = 1000 Pa; 1 m² = 10 000 cm²).",
+   "feedback": "Molecules hit the lid from inside and from outside, so each side gets a force of pressure × area, in opposite directions. The resultant force = (difference in pressure) × area, with the pressure in Pa and the area in m² (1 kPa = 1000 Pa; 1 m² = 10 000 cm²).",
    "key_terms": [
     "pressure",
     "force",
-    "area"
+    "collisions"
    ],
    "tests": {
     "wrong_from": [
-     "P/A",
-     "A/P",
-     "P*A/1000",
-     "P*A*1000",
-     "P*A*100",
-     "P*A/100"
+     "pin*A",
+     "pout*A",
+     "(pin+pout)*A",
+     "d/A",
+     "d*A/1000",
+     "d*A*100",
+     "d*A/100"
     ]
    },
    "use": [
@@ -12577,51 +12643,48 @@
    "star": "S41",
    "spec": "P5.15",
    "type": "spot",
-   "level": 2,
-   "stem": "Spot the error. Gas molecules hitting the lid of a jar exert a total force of 300 N on it. The area of the lid is 30 cm². A student calculates the pressure of the gas on the lid.",
+   "level": 3,
+   "stem": "Spot the error. A sealed box of gas has a small end of area 0.020 m² and a large side of area 0.060 m². The gas exerts a force of 3000 N on the small end. A student calculates the force of the gas on the large side.",
    "lines": [
-    "A = 30 ÷ 100",
-    "= 0.30 m²",
     "p = F ÷ A",
-    "= 300 ÷ 0.30",
-    "= 1000 Pa"
+    "= 3000 ÷ 0.020",
+    "= 150 000 Pa",
+    "Force on large side = 3000 N"
    ],
-   "wrong": 0,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "A = 30 ÷ 10 000",
+      "t": "Force on large side = 150 000 × 0.060",
       "ok": true,
       "why": ""
      },
      {
-      "t": "A = 30 × 10 000",
+      "t": "Force on large side = 150 000 ÷ 0.060",
       "ok": false,
-      "why": "A square metre is far bigger than a square centimetre, so the number of m² is smaller: divide."
+      "why": "Rearrange p = F ÷ A: F = p × A, so multiply the pressure by the area."
      },
      {
-      "t": "A = 30 ÷ 1000",
+      "t": "Force on large side = 3000 × 0.060",
       "ok": false,
-      "why": "1 m² = 100 cm × 100 cm = 10 000 cm², so divide by 10 000, not 1000."
+      "why": "3000 N is the force, not the pressure. Multiply the pressure, 150 000 Pa, by the area."
      },
      {
-      "t": "A = 30 × 1000",
+      "t": "Force on large side = 3000 ÷ 0.060",
       "ok": false,
-      "why": "Two slips: m² is the bigger unit, so divide, and 1 m² = 10 000 cm²."
+      "why": "That works out a pressure, not a force, and it uses the small end's force. Multiply the pressure, 150 000 Pa, by the area."
      }
     ]
    },
-   "feedback": "1 m = 100 cm, but 1 m² = 100 × 100 = 10 000 cm², so 30 cm² = 0.0030 m² and p = 300 ÷ 0.0030 = 100 000 Pa. Check: 1000 Pa is only a hundredth of normal air pressure.",
+   "feedback": "Lines 1 to 3 are right. The molecules move randomly, so they hit every part of every wall equally often and equally hard: the pressure is the same, 150 000 Pa, on every face. The large side has three times the area, so the force on it is three times as big: 150 000 × 0.060 = 9000 N.",
    "key_terms": [
     "pressure",
-    "area",
-    "unit conversion"
+    "force",
+    "random motion"
    ],
-   "carried": [
-    1,
-    3,
-    4
+   "not_with": [
+    "S41-13"
    ],
    "use": [
     "check",
@@ -12660,7 +12723,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Far more air molecules hit the can's outside than its inside.",
+      "t": "More molecules hit the outside each second than the inside.",
       "ok": true,
       "why": "",
       "sup": "The air outside the can"
@@ -12706,33 +12769,35 @@
    "stem": "At one moment, how do the speeds of the molecules in a sealed flask of gas compare?",
    "options": [
     {
-     "t": "Different molecules are moving at different speeds",
+     "t": "A range of speeds, some fast and some slow",
      "ok": true,
      "why": ""
     },
     {
-     "t": "All of the molecules are moving at the same speed",
+     "t": "One speed, set by the temperature of the gas",
      "ok": false,
-     "why": "Molecules keep colliding and changing speed, so at any moment some are fast and some slow."
+     "why": "The temperature sets the average speed, not the speed of every molecule. Collisions keep changing each molecule's speed, so at any moment some are fast and some slow."
     },
     {
-     "t": "Molecules near the base are moving most slowly",
+     "t": "Fastest near the walls, where they bounce off",
+     "ok": false,
+     "why": "Bouncing off a wall doesn't speed a molecule up. Fast and slow molecules are spread all through the gas."
+    },
+    {
+     "t": "Slowest near the base, because of gravity",
      "ok": false,
      "why": "Gravity has almost no effect on gas molecules in a flask. Fast and slow molecules are spread all through the gas."
-    },
-    {
-     "t": "Molecules are not moving at all between collisions",
-     "ok": false,
-     "why": "Gas molecules are always moving. Between collisions they travel in straight lines."
     }
    ],
-   "feedback": "Gas molecules move randomly: in all directions, and with a range of speeds. Collisions keep changing each molecule's speed and direction.",
+   "feedback": "Gas molecules move randomly: in all directions, and with a range of speeds. Collisions keep changing each molecule's speed and direction. The temperature sets their average speed.",
    "key_terms": [
     "random motion",
     "molecules"
    ],
    "not_with": [
-    "S41-17"
+    "S41-17",
+    "S41-29",
+    "S43-05"
    ],
    "use": [
     "check",
@@ -12756,10 +12821,12 @@
     "in straight lines",
     "straight path",
     "a straight line path",
-    "linear",
-    "line"
+    "linear"
    ],
    "reject": [
+    "line",
+    "a line",
+    "lines",
     "curved",
     "curve",
     "zigzag",
@@ -12787,7 +12854,10 @@
      "zig-zag",
      "random",
      "circular",
-     "wavy line"
+     "wavy line",
+     "line",
+     "a line",
+     "lines"
     ]
    },
    "feedback": "Between collisions a gas molecule travels in a straight line. Each collision changes its direction, so its whole path is a random zigzag of straight lines.",
@@ -12796,6 +12866,9 @@
     "collisions"
    ],
    "reject_why": {
+    "line": "What kind of line? Say its shape.",
+    "a line": "What kind of line? Say its shape.",
+    "lines": "What kind of line? Say its shape.",
     "curved": "Nothing pushes on a molecule between collisions, so it doesn't curve: it goes in a straight line.",
     "curve": "Nothing pushes on a molecule between collisions, so it doesn't curve: it goes in a straight line.",
     "zigzag": "That is its whole path over many collisions. Between one collision and the next, it is a straight line.",
@@ -13887,18 +13960,18 @@
    "variants": [
     {
      "p1": 100,
-     "p2": 140,
-     "answer": -250
+     "p2": 138,
+     "answer": -263.157895
     },
     {
-     "p1": 90,
-     "p2": 120,
-     "answer": -300
+     "p1": 95,
+     "p2": 131,
+     "answer": -263.888889
     },
     {
-     "p1": 112,
+     "p1": 110,
      "p2": 152,
-     "answer": -280
+     "answer": -261.904762
     },
     {
      "p1": 104,
@@ -13906,17 +13979,17 @@
      "answer": -260
     },
     {
-     "p1": 87,
-     "p2": 117,
-     "answer": -290
+     "p1": 120,
+     "p2": 165,
+     "answer": -266.666667
     },
     {
-     "p1": 114,
-     "p2": 154,
-     "answer": -285
+     "p1": 105,
+     "p2": 144,
+     "answer": -269.230769
     }
    ],
-   "feedback": "The pressure changes by ({p2} − {p1}) ÷ 100 kPa for each degree. Dividing {p1} kPa by this gives how many degrees below 0 °C the pressure reaches zero. The estimate must come from the data: writing −273 °C without using the results earns no marks.",
+   "feedback": "The pressure changes by ({p2} − {p1}) ÷ 100 kPa for each degree. Dividing {p1} kPa by this gives how many degrees below 0 °C the pressure reaches zero. The estimate must come from the data: writing −273 °C without using the results earns no marks. Real results have errors, so the estimate is close to −273 °C, not exact.",
    "key_terms": [
     "absolute zero",
     "extrapolate",
@@ -15000,7 +15073,7 @@
    "spec": "P5.17",
    "type": "numeric",
    "level": 2,
-   "stem": "A sealed flask of gas is cooled in a bath of liquid nitrogen. A temperature probe records the temperature of the gas. The graph shows its temperature, in kelvin, against time. Use the graph to find the temperature of the gas, in °C, after {t} minutes.",
+   "stem": "A sealed flask of gas is cooled in a bath of liquid nitrogen. A temperature probe records the temperature of the gas. The graph shows its temperature, in kelvin, against time. Use the graph to find the temperature of the gas, in °C, {when}.",
    "unit": {
     "show": "°C"
    },
@@ -15008,38 +15081,44 @@
     {
      "t": 0,
      "T": 360,
+     "when": "at the start",
      "as": "87",
      "answer": 87
     },
     {
      "t": 5,
      "T": 280,
+     "when": "after 5 minutes",
      "as": "7",
      "answer": 7
     },
     {
      "t": 10,
-     "T": 216,
-     "as": "−57",
-     "answer": -57
+     "T": 220,
+     "when": "after 10 minutes",
+     "as": "−53",
+     "answer": -53
     },
     {
      "t": 15,
-     "T": 168,
-     "as": "−105",
-     "answer": -105
+     "T": 170,
+     "when": "after 15 minutes",
+     "as": "−103",
+     "answer": -103
     },
     {
      "t": 20,
-     "T": 128,
-     "as": "−145",
-     "answer": -145
+     "T": 130,
+     "when": "after 20 minutes",
+     "as": "−143",
+     "answer": -143
     },
     {
      "t": 30,
-     "T": 80,
-     "as": "−193",
-     "answer": -193
+     "T": 90,
+     "when": "after 30 minutes",
+     "as": "−183",
+     "answer": -183
     }
    ],
    "feedback": "Read the temperature in kelvin from the graph ({T} K), then subtract 273 to change it to °C: {T} − 273 = {as} °C.",
@@ -15061,7 +15140,7 @@
     "xmax": 30,
     "ymax": 400,
     "xstep": 5,
-    "ystep": 40,
+    "ystep": 50,
     "lines": [
      {
       "pts": [
@@ -15075,30 +15154,30 @@
        ],
        [
         10,
-        216
+        220
        ],
        [
         15,
-        168
+        170
        ],
        [
         20,
-        128
+        130
        ],
        [
         25,
-        100
+        110
        ],
        [
         30,
-        80
+        90
        ]
       ]
      }
     ]
    },
    "tol": {
-    "abs": 8
+    "abs": 5
    },
    "use": [
     "check",
@@ -15402,19 +15481,19 @@
       "why": ""
      },
      {
-      "t": "Fall in temperature = 100 − 273",
+      "t": "Fall in temperature = 173 K",
       "ok": false,
-      "why": "The fall is already in kelvin, so nothing is added or taken away: it is 100 K. 273 is used only to convert a temperature."
+      "why": "That is 273 − 100, which treats the fall as if it were a temperature to convert. A fall of 100 K is just 100 K."
      },
      {
-      "t": "Fall in temperature = 100 × 273",
+      "t": "Fall in temperature = 147 K",
       "ok": false,
-      "why": "One kelvin is the same size as one degree Celsius, so a change is never multiplied by 273. The fall is simply 100 K."
+      "why": "That is 100 + 47, adding the starting temperature to the fall. The 47 °C is already used in line 1; the fall is just 100 K."
      },
      {
-      "t": "Fall in temperature = 273 − 100",
+      "t": "Fall in temperature = 53 K",
       "ok": false,
-      "why": "That treats the change as if it were a temperature. A fall of 100 K is just 100 K, so the new temperature is 320 − 100 = 220 K."
+      "why": "That is 100 − 47, mixing the fall with the starting temperature in °C. The fall is just 100 K."
      }
     ]
    },
@@ -16367,7 +16446,7 @@
    "stem": "The table gives the average speed of nitrogen molecules at four temperatures. 200 K: 390 m/s. 300 K: 480 m/s. 400 K: 550 m/s. 500 K: 610 m/s. Which statement describes the pattern?",
    "options": [
     {
-     "t": "Doubling the temperature raises the speed by less than double.",
+     "t": "The speed rises by a smaller amount for each extra 100 K.",
      "ok": true,
      "why": ""
     },
@@ -16387,7 +16466,7 @@
      "why": "The rises get smaller (90, then 70, then 60 m/s), not bigger."
     }
    ],
-   "feedback": "Hotter gas molecules move faster on average, but the speed is not proportional to the kelvin temperature: doubling the temperature from 200 K to 400 K takes the speed from 390 m/s to only 550 m/s. It is the average kinetic energy that doubles.",
+   "feedback": "Hotter gas molecules move faster on average, but each extra 100 K adds less speed (90, then 70, then 60 m/s). The speed is not proportional to the kelvin temperature: doubling the temperature from 200 K to 400 K takes the speed from 390 m/s to only 550 m/s. It is the average kinetic energy that doubles.",
    "key_terms": [
     "average speed",
     "kelvin",
@@ -16412,7 +16491,7 @@
    "lines": [
     "The air in the bottle cools.",
     "The molecules lose kinetic energy and move more slowly.",
-    "So they collide with each other less often.",
+    "So they collide with each other less often and less hard.",
     "So the pressure of the air falls."
    ],
    "wrong": 2,
@@ -16420,24 +16499,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So they hit the walls less often and less hard.",
+      "t": "So they collide with the walls less often and less hard.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So they hit the walls more often but less hard.",
+      "t": "So they collide with the walls more often but less hard.",
       "ok": false,
       "why": "Slower molecules take longer to cross the bottle, so they hit the walls less often, as well as less hard."
      },
      {
-      "t": "So they hit each other less often and less hard.",
+      "t": "So they collide with the base less often and less hard.",
       "ok": false,
-      "why": "Collisions between the molecules don't make the pressure. The pressure comes from the molecules hitting the walls."
+      "why": "The molecules move randomly in all directions, so they hit every wall, not just the base. The pressure falls on all the walls."
      },
      {
-      "t": "So they hit each other more often but less hard.",
+      "t": "So they collide with the base more often but less hard.",
       "ok": false,
-      "why": "The pressure comes from molecules hitting the walls, not each other. Slower molecules hit the walls less often and less hard."
+      "why": "Gravity doesn't gather the molecules at the base, and slower molecules hit every wall less often, not more."
      }
     ]
    },
@@ -16525,7 +16604,7 @@
    "graph": {
     "kind": "line",
     "xlabel": "speed in m/s",
-    "ylabel": "number of molecules",
+    "ylabel": "relative number of molecules",
     "xmax": 1600,
     "ymax": 12,
     "xstep": 200,
@@ -16804,7 +16883,7 @@
      "why": "A fan makes the air flow, but it doesn't make the room any warmer. The average speed of the molecules depends on the temperature."
     },
     {
-     "t": "Pumping more air into the room",
+     "t": "Adding more air at the same temperature",
      "ok": false,
      "why": "That adds more molecules, but at the same temperature they move at the same average speed."
     },
@@ -16902,8 +16981,8 @@
      "d1": "Flask A",
      "d2": "Flask B",
      "tbk": "300 K",
-     "w1": "27 °C is 27 + 273 = 300 K, the same temperature as flask A.",
-     "w2": "27 °C is 27 + 273 = 300 K, the same temperature as flask A."
+     "w1": "The bigger number is not the hotter flask: 27 °C is 27 + 273 = 300 K, the same as flask A.",
+     "w2": "27 °C is 27 + 273 = 300 K, the same temperature as flask A, so neither is faster."
     },
     {
      "ta": "310 K",
@@ -16922,8 +17001,8 @@
      "d1": "Flask A",
      "d2": "Flask B",
      "tbk": "373 K",
-     "w1": "100 °C is 100 + 273 = 373 K, the same temperature as flask A.",
-     "w2": "100 °C is 100 + 273 = 373 K, the same temperature as flask A."
+     "w1": "The bigger number is not the hotter flask: 100 °C is 100 + 273 = 373 K, the same as flask A.",
+     "w2": "100 °C is 100 + 273 = 373 K, the same temperature as flask A, so neither is faster."
     }
    ],
    "use": [
@@ -18297,9 +18376,9 @@
      "why": "Oxygen molecules do have more mass, but they move a little more slowly, so their average kinetic energy is the same. It depends only on the kelvin temperature."
     },
     {
-     "t": "Less, as oxygen molecules move more slowly on average",
+     "t": "Greater, as oxygen molecules move faster on average",
      "ok": false,
-     "why": "They do move a little more slowly, but each has more mass. The average kinetic energy depends only on the kelvin temperature, so it is the same."
+     "why": "Heavier molecules move a little more slowly at the same temperature, not faster. Their average kinetic energy is the same, because it depends only on the kelvin temperature."
     },
     {
      "t": "The same, as there are equal numbers of each molecule",
@@ -18451,26 +18530,35 @@
      "why": ""
     },
     {
+     "t": "Its temperature rises by 200 °C.",
+     "ok": true,
+     "why": ""
+    },
+    {
      "t": "Every one of its molecules has twice the kinetic energy.",
      "ok": false,
      "why": "Only the average doubles. The molecules always have a range of energies, and some are still slow."
     },
     {
+     "t": "Its molecules move twice as fast on average.",
+     "ok": false,
+     "why": "The average kinetic energy doubles, but the speed rises by less than double. Kinetic energy depends on speed × speed."
+    },
+    {
      "t": "Its temperature in °C doubles.",
      "ok": false,
      "why": "200 K is −73 °C and 400 K is 127 °C. That is not a doubling."
-    },
-    {
-     "t": "The number of molecules doubles.",
-     "ok": false,
-     "why": "The container is sealed, so the amount of gas stays the same. Heating doesn't make new molecules."
     }
    ],
-   "feedback": "The average kinetic energy is proportional to the kelvin temperature, so doubling the kelvin temperature doubles it. With the same number of molecules, the total kinetic energy doubles too. Individual molecules still have a range of energies.",
+   "feedback": "The average kinetic energy is proportional to the kelvin temperature, so doubling the kelvin temperature doubles it. With the same number of molecules, the total kinetic energy doubles too. A change of 200 K is a change of 200 °C, because one kelvin is the same size as one degree Celsius. Individual molecules still have a range of energies.",
    "key_terms": [
     "kinetic energy",
     "kelvin",
     "proportional"
+   ],
+   "not_with": [
+    "S43-08",
+    "S43-21"
    ],
    "use": [
     "check",
@@ -22894,17 +22982,17 @@
      "why": ""
     },
     {
-     "t": "Water particles slide past each other; ice particles do not move at all.",
+     "t": "Water particles slide past each other; ice particles stay still in fixed positions.",
      "ok": false,
      "why": "Ice particles are never still: they vibrate about fixed positions. Their positions are fixed, which is why ice keeps its shape."
     },
     {
-     "t": "Water particles are far apart; ice particles vibrate in fixed positions.",
+     "t": "Water particles are spread widely apart; ice particles vibrate in fixed positions.",
      "ok": false,
      "why": "Water particles are close together, most of them touching. Water can be poured because they slide past each other."
     },
     {
-     "t": "Water particles are far apart; ice particles do not move at all.",
+     "t": "Water particles are spread widely apart; ice particles stay still in fixed positions.",
      "ok": false,
      "why": "Water particles are close together, most touching, and slide past each other. Ice particles vibrate about fixed positions; they are never still."
     }
@@ -24109,14 +24197,14 @@
    "stem": "A student heats crushed ice in a beaker and reads the thermometer every 2 minutes. Only one of her readings falls on the flat part of the graph at 0 °C, so she can't tell how long the ice took to melt. Which change would help most?",
    "options": [
     {
-     "t": "Read the thermometer every 30 seconds",
+     "t": "Read the thermometer every 20 seconds",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Repeat the whole experiment once more",
+     "t": "Read the thermometer for twice as long",
      "ok": false,
-     "why": "A repeat with readings still 2 minutes apart would again miss most of the flat part. Readings need to be closer together in time."
+     "why": "Readings after the ice has melted add nothing to the flat part, and they are still 2 minutes apart. Readings need to be closer together in time."
     },
     {
      "t": "Use a more powerful heater to save time",
@@ -24129,7 +24217,7 @@
      "why": "A finer scale makes each reading more precise, but she still takes too few readings. She needs to read the thermometer more often."
     }
    ],
-   "feedback": "To show the flat part of a heating graph clearly, take readings often (every 30 s) so that many of them fall on the change of state. Repeating with the same gaps doesn't help, and a more precise thermometer doesn't add readings.",
+   "feedback": "To show the flat part of a heating graph clearly, take readings often (every 20 s) so that many of them fall on the change of state. Carrying on for longer with the same gaps doesn't help, and a more precise thermometer doesn't add readings.",
    "key_terms": [
     "heating curve",
     "practical",

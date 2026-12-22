@@ -7621,19 +7621,19 @@
      "why": ""
     },
     {
-     "t": "The static charge in the cloud attracted the needle.",
+     "t": "The charge in the cloud made an electric field.",
      "ok": false,
-     "why": "The charge sat in the cloud long before the strike, and the needle didn't move. It swung only while charge flowed: a current produces a magnetic field."
+     "why": "The charge sat in the cloud long before the strike, and the needle didn't move. It swung only while charge flowed: a current makes a magnetic field."
     },
     {
-     "t": "The bright light from the flash pushed the needle round.",
+     "t": "The lightning made the tree magnetic for a moment.",
      "ok": false,
-     "why": "Light doesn't turn a compass needle. The lightning is a huge current for a moment, and a current produces a magnetic field."
+     "why": "Wood isn't a magnetic material, so it can't be magnetised. The lightning is a huge current for a moment, and a current makes a magnetic field."
     },
     {
-     "t": "The heat from the lightning magnetised the needle.",
+     "t": "The heat of the flash made the needle lose its magnetism.",
      "ok": false,
-     "why": "The needle was already a magnet, and it settled back to north afterwards. The current in the lightning produced a magnetic field for a moment."
+     "why": "The needle settled back to north afterwards, so it was still a magnet. The current in the lightning made a magnetic field for a moment."
     }
    ],
    "feedback": "Lightning is a very large current for a fraction of a second. Like the current in a wire, it produces a magnetic field, which turns the compass needle until the current stops.",
@@ -7657,7 +7657,7 @@
    "spec": "P6.8",
    "type": "twotier",
    "level": 3,
-   "stem": "A plotting compass is placed close to a cable carrying a large alternating current (a.c.) from the mains, at 50 Hz.",
+   "stem": "A plotting compass is placed close to a single wire carrying a large alternating current (a.c.), at 50 Hz.",
    "tier1": {
     "q": "What does the needle do?",
     "options": [
@@ -7682,7 +7682,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The field reverses so often that the needle can't follow it.",
+      "t": "The field reverses too often for the needle to follow.",
       "ok": true,
       "why": "",
       "sup": "It stays pointing roughly north"
@@ -7730,7 +7730,7 @@
    "spec": "P6.8",
    "type": "mcq",
    "level": 3,
-   "stem": "A student measures the magnetic field at different distances from a long, straight wire, keeping the current the same. Her results are: 1 cm, 60 µT; 2 cm, 30 µT; 3 cm, 20 µT; 4 cm, 18 µT; 5 cm, 12 µT; 6 cm, 10 µT. Which reading does not fit the pattern?",
+   "stem": "A student measures the magnetic field at different distances from a long, straight wire, keeping the current the same. Doubling the distance should halve the field. Her results are: 1 cm, 60 µT; 2 cm, 30 µT; 3 cm, 20 µT; 4 cm, 18 µT; 5 cm, 12 µT; 6 cm, 10 µT. Which reading does not fit the pattern?",
    "options": [
     {
      "t": "The reading at 4 cm",
@@ -7817,7 +7817,7 @@
    "spec": "P6.8",
    "type": "mcq",
    "level": 2,
-   "stem": "A student sets up a plotting compass under a long copper wire joined to a cell and a switch. She closes the switch, but the needle does not move at all. What is the most likely reason?",
+   "stem": "A student sets up a plotting compass under a long, plastic-covered copper wire joined to a cell and a switch. She closes the switch, but the needle does not move at all. What is the most likely reason?",
    "options": [
     {
      "t": "A loose connection means no current flows.",
@@ -12775,10 +12775,6 @@
    },
    "variants": [
     {
-     "s": 0.6,
-     "answer": 3
-    },
-    {
      "s": 1.4,
      "answer": 7
     },
@@ -12853,10 +12849,10 @@
    "spec": "P6.15",
    "type": "mcq",
    "level": 3,
-   "stem": "In an electric guitar, each steel string vibrates just above a small magnet with a coil of wire wound round it. A voltage is induced in the coil while the string vibrates. Why?",
+   "stem": "In an electric guitar, each steel string vibrates just above a small magnet with a coil of wire wound round it. The magnet magnetises the string. A voltage is induced in the coil while the string vibrates. Why?",
    "options": [
     {
-     "t": "The moving string changes the magnetic field through the coil.",
+     "t": "The moving string changes the field through the coil.",
      "ok": true,
      "why": ""
     },
@@ -12905,7 +12901,15 @@
     "it has a higher speed",
     "it moves through the coil more quickly",
     "the field lines are cut faster",
-    "it falls faster through the coil"
+    "it falls faster through the coil",
+    "it takes less time to pass through the coil",
+    "it takes less time to go through the coil",
+    "it spends less time in the coil",
+    "less time in the coil",
+    "it goes through the coil in less time",
+    "it passes through the coil in less time",
+    "it has accelerated more",
+    "it has had longer to accelerate"
    ],
    "reject": [
     "it moves more",
@@ -12923,7 +12927,10 @@
     "stronger magnet",
     "more gravity",
     "it is higher",
-    "slower"
+    "slower",
+    "voltage is induced faster",
+    "the voltage is induced faster",
+    "it is induced faster"
    ],
    "tests": {
     "right": [
@@ -12935,7 +12942,16 @@
      "it gains more speed",
      "it falls more quickly",
      "it is moving fastr",
-     "greater speed"
+     "greater speed",
+     "the magnet is moving faster through the coil",
+     "it falls faster so cuts the field lines quicker",
+     "it has more speed when it gets to the coil",
+     "it cuts more field lines per second",
+     "rate of cutting field lines is greater",
+     "more velocity",
+     "it takes less time to pass through the coil",
+     "it has accelerated more",
+     "it goes through the coil in less time"
     ],
     "wrong": [
      "it moves more",
@@ -12945,7 +12961,13 @@
      "it is slower",
      "it is not faster",
      "the magnet is stronger",
-     "more force"
+     "more force",
+     "the current is faster",
+     "the electrons move faster",
+     "voltage is induced faster",
+     "it moves faster because gravity is stronger",
+     "it cuts fewer field lines per second",
+     "it takes more time to pass through the coil"
     ]
    },
    "feedback": "Falling from higher, the magnet is moving faster when it passes through the coil. The field through the coil changes faster, so a bigger voltage is induced.",
@@ -12969,7 +12991,10 @@
     "stronger magnet": "It is the same magnet. It is moving faster through the coil.",
     "more gravity": "Gravity is the same. The magnet is moving faster when it reaches the coil.",
     "it is higher": "Say what the extra height does: the magnet is moving faster through the coil.",
-    "slower": "A magnet dropped from higher is moving faster, not slower."
+    "slower": "A magnet dropped from higher is moving faster, not slower.",
+    "voltage is induced faster": "That restates what happens. Say why: the magnet is moving faster through the coil.",
+    "the voltage is induced faster": "That restates what happens. Say why: the magnet is moving faster through the coil.",
+    "it is induced faster": "That restates what happens. Say why: the magnet is moving faster through the coil."
    },
    "not_with": [
     "S49-13",
@@ -13016,6 +13041,29 @@
     [
      "greater",
      "velocity"
+    ],
+    [
+     "more",
+     "velocity"
+    ],
+    [
+     "more",
+     "field",
+     "lines",
+     "second"
+    ],
+    [
+     "rate",
+     "cutting"
+    ],
+    [
+     "rate",
+     "field",
+     "lines"
+    ],
+    [
+     "accelerated",
+     "more"
     ]
    ],
    "reject_words": [
@@ -13023,7 +13071,12 @@
     "slowly",
     "not",
     "lower",
-    "less"
+    "less",
+    "fewer",
+    "current",
+    "electrons",
+    "charge",
+    "stronger"
    ],
    "use": [
     "check",
@@ -13050,9 +13103,9 @@
      "why": "Static charge doesn't give a voltage that reverses with each swing. The moving wire cuts the Earth's magnetic field lines."
     },
     {
-     "t": "The students' hands pass charge into the wire.",
+     "t": "The Earth's gravity pulls charge round the swinging wire.",
      "ok": false,
-     "why": "The students don't put charge into the wire. The wire is a conductor moving through the Earth's magnetic field, so a voltage is induced."
+     "why": "Gravity pulls on the wire, but it doesn't drive charge round the circuit or reverse with each swing. The moving wire cuts the Earth's magnetic field lines."
     },
     {
      "t": "The wire's own field interacts with the Earth's field.",
@@ -13120,9 +13173,9 @@
     },
     {
      "n1": 40,
-     "v1": 2.5,
+     "v1": 2.4,
      "n2": 100,
-     "answer": 6.25
+     "answer": 6
     }
    ],
    "feedback": "Each turn adds the same voltage, so the voltage is proportional to the number of turns: {v1} mV × {n2} ÷ {n1} = {answer} mV.",
@@ -13172,9 +13225,9 @@
      "why": "A voltmeter measures any voltage, however it is made. The point is that the induced voltage reverses when the movement reverses."
     },
     {
-     "t": "The induced voltage stays steady while the magnet rests in the coil.",
+     "t": "A voltage is still induced while the magnet rests in the coil.",
      "ok": false,
-     "why": "With the magnet still there is no induced voltage at all. A centre-zero meter shows voltages in both directions."
+     "why": "A voltage is induced only while the magnet moves; held still, nothing changes and the reading is zero. The meter is chosen because the voltage reverses when the movement does."
     }
    ],
    "feedback": "Pushing a magnet in and pulling it out induce voltages in opposite directions. A centre-zero meter shows both, one on each side of zero.",
@@ -13202,7 +13255,7 @@
    "stem": "Coils A and B are wound on the same iron ring, with no wires joining them. A steady current from a cell flows in coil A. Coil B is connected to a sensitive voltmeter, which reads zero. Why?",
    "options": [
     {
-     "t": "Nothing about the field inside B is changing.",
+     "t": "The magnetic field through coil B is not changing.",
      "ok": true,
      "why": ""
     },
@@ -13217,7 +13270,7 @@
      "why": "Induction needs no wires between the coils. A changing field through coil B would induce a voltage; a steady one doesn't."
     },
     {
-     "t": "A steady current makes too weak a field to induce anything.",
+     "t": "A steady current gives too weak a magnetic field in coil B.",
      "ok": false,
      "why": "Strength isn't the problem: even a strong steady field induces nothing. Only a changing field through coil B induces a voltage."
     }
@@ -13229,6 +13282,7 @@
    ],
    "not_with": [
     "S49-02",
+    "S49-06",
     "S49-12",
     "S49-19"
    ],
@@ -15244,7 +15298,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Each turn of Y cuts through a larger part of the field.",
+      "t": "Y's coil cuts more field lines each second.",
       "ok": true,
       "why": "",
       "sup": "Generator Y"
@@ -15262,9 +15316,9 @@
       "sup": "Generator X"
      },
      {
-      "t": "Both turn at the same rate, so both cut field lines equally fast, whatever their size.",
+      "t": "Turning at the same rate gives the same voltage.",
       "ok": false,
-      "why": "The rate is the same, but Y's bigger coil cuts more field lines on each turn.",
+      "why": "The rate is the same, but Y's bigger coil cuts more field lines on each turn, so more each second.",
       "sup": "They are the same"
      }
     ]
@@ -15290,7 +15344,7 @@
    "spec": "P6.16",
    "type": "columns",
    "level": 3,
-   "stem": "A generator's coil makes 4 rotations each second, and its peak voltage is 6 V. The coil is then turned steadily at 12 rotations each second. What is its output now? Choose one answer in each column.",
+   "stem": "A generator's coil makes 4 rotations each second, and its peak voltage is 6 V. The coil is then turned steadily at 12 rotations each second. The peak voltage is proportional to the rate of rotation. What is its output now? Choose one answer in each column.",
    "columns": [
     {
      "q": "Peak voltage",
@@ -15308,37 +15362,37 @@
       {
        "t": "2 V",
        "ok": false,
-       "why": "Turning faster gives a bigger peak voltage, not a smaller one. Three times as fast gives 3 × 6 V = 18 V."
+       "why": "6 × 4 ÷ 12 = 2 V turns the ratio upside down. Turning faster gives a bigger peak, not a smaller one: 3 × 6 V = 18 V."
       },
       {
        "t": "12 V",
        "ok": false,
-       "why": "The coil turns 3 times as fast, not twice as fast, so the peak is 3 × 6 V = 18 V."
+       "why": "The peak voltage doesn't take the same number as the rotations each second. The rate went up 3 times (4 to 12), so the peak is 3 × 6 V = 18 V."
       }
      ]
     },
     {
-     "q": "Frequency",
+     "q": "Time for one cycle",
      "options": [
       {
-       "t": "12 Hz",
+       "t": "0.083 s",
        "ok": true,
        "why": ""
       },
       {
-       "t": "4 Hz",
+       "t": "0.25 s",
        "ok": false,
-       "why": "The output goes through one cycle for every rotation. 12 rotations each second gives 12 Hz."
+       "why": "That is the time for one rotation at the old rate of 4 each second. Now the coil makes 12 rotations each second, so one takes 1 ÷ 12 = 0.083 s."
       },
       {
-       "t": "24 Hz",
+       "t": "0.042 s",
        "ok": false,
-       "why": "The voltage reverses twice in each rotation, but one cycle takes one whole rotation. 12 rotations each second gives 12 Hz."
+       "why": "The voltage reverses twice in each rotation, but one cycle takes one whole rotation: 1 ÷ 12 = 0.083 s."
       }
      ]
     }
    ],
-   "feedback": "The peak voltage is proportional to how fast the coil turns: 3 times as fast, 3 times the peak (18 V). Each rotation is one cycle, so 12 rotations each second gives 12 Hz.",
+   "feedback": "The peak voltage is proportional to how fast the coil turns: 3 times as fast, 3 times the peak (18 V). Each rotation is one cycle, and 12 rotations take 1 s, so one cycle takes 1 ÷ 12 = 0.083 s.",
    "key_terms": [
     "generator",
     "peak voltage",
@@ -15372,24 +15426,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "The frequency will stay at 4 Hz, as the coil turns at the same rate.",
+      "t": "The frequency will stay at 4 Hz, as the coil still makes 4 rotations each second.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "The frequency will stay at 4 Hz, as the peak voltage stays the same.",
+      "t": "The frequency will stay at 4 Hz, as the new coil cuts the same number of field lines.",
       "ok": false,
-      "why": "The peak voltage does change: more turns give a bigger peak. The frequency stays at 4 Hz because the coil still makes 4 rotations each second."
+      "why": "The new coil cuts more field lines, which is why the peak voltage is bigger. The frequency stays at 4 Hz because the coil still makes 4 rotations each second."
      },
      {
-      "t": "The frequency will halve, to 2 Hz, as the peak voltage is bigger.",
+      "t": "The frequency will halve, to 2 Hz, as each rotation now needs twice as many turns.",
       "ok": false,
-      "why": "A bigger peak doesn't change how often the voltage cycles. The coil still makes 4 rotations each second, so the frequency stays at 4 Hz."
+      "why": "Turns of wire and rotations of the coil are different things. The coil still makes 4 rotations each second, and each rotation is one cycle, so the frequency stays at 4 Hz."
      },
      {
-      "t": "The frequency will rise to 8 Hz, as the peak voltage doubles.",
+      "t": "The frequency will halve, to 2 Hz, as the longer wire has twice the resistance.",
       "ok": false,
-      "why": "More turns make the peak voltage bigger, but the voltage still goes through one cycle per rotation: 4 Hz."
+      "why": "Resistance doesn't change how often the voltage reverses. The coil still makes 4 rotations each second, so the frequency stays at 4 Hz."
      }
     ]
    },
@@ -15465,9 +15519,9 @@
        "why": ""
       },
       {
-       "t": "In the magnets",
+       "t": "In the slip rings",
        "ok": false,
-       "why": "The magnets only provide the field. The voltage is induced in the coil, whose wires cut the field lines."
+       "why": "The slip rings and brushes only connect the turning coil to the outside circuit. The voltage is induced in the coil, whose wires cut the field lines."
       },
       {
        "t": "In both the coil and the magnets",
@@ -15607,7 +15661,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Its coil turns in a magnet's field, so a voltage is induced.",
+      "t": "Its coil turns in a field, so a voltage is induced.",
       "ok": true,
       "why": "",
       "sup": "Yes"
@@ -15665,7 +15719,9 @@
     "increase speed",
     "increase the speed",
     "ride at a higher speed",
-    "make the wheel turn faster"
+    "make the wheel turn faster",
+    "go fast",
+    "ride fast"
    ],
    "reject": [
     "pedal harder",
@@ -15692,7 +15748,18 @@
      "pedal faster so the wheel turns faster",
      "go at a higher speed",
      "ride fastr",
-     "move quicker"
+     "move quicker",
+     "spin the magnet faster",
+     "rotate the magnet faster",
+     "move the magnet faster",
+     "increase the rate of rotation",
+     "more rotations per second",
+     "accelerate",
+     "go fast",
+     "higher velocity",
+     "pedal faster",
+     "turn the wheel quicker",
+     "increase the speed of the bike"
     ],
     "wrong": [
      "pedal harder",
@@ -15701,7 +15768,11 @@
      "use a stronger magnet",
      "add a battery",
      "ride further",
-     "not faster"
+     "not faster",
+     "make the current flow faster",
+     "add more turns to the coil",
+     "don't go fast",
+     "decelerate"
     ]
    },
    "feedback": "The faster the wheel turns, the faster the dynamo's magnet turns, so field lines are cut faster and a bigger voltage is induced. A bigger voltage drives a bigger current, so the lamp is brighter.",
@@ -15727,7 +15798,8 @@
    },
    "not_with": [
     "S50-07",
-    "S50-08"
+    "S50-08",
+    "S50-64"
    ],
    "accept_if": [
     [
@@ -15758,17 +15830,43 @@
     [
      "more",
      "speed"
+    ],
+    [
+     "rate",
+     "rotation"
+    ],
+    [
+     "rotations",
+     "second"
+    ],
+    [
+     "accelerate"
+    ],
+    [
+     "higher",
+     "velocity"
+    ],
+    [
+     "go",
+     "fast"
+    ],
+    [
+     "ride",
+     "fast"
     ]
    ],
    "reject_words": [
     "slower",
     "slowly",
     "not",
+    "dont",
     "less",
     "lower",
     "stronger",
-    "magnet",
-    "battery"
+    "battery",
+    "current",
+    "fewer",
+    "decelerate"
    ],
    "use": [
     "check",

@@ -26217,6 +26217,10 @@
      "0"
     ]
    },
+   "not_with": [
+    "S73-09",
+    "S73-63"
+   ],
    "graph": {
     "kind": "line",
     "xlabel": "time in s",
@@ -27800,10 +27804,10 @@
    "spec": "P3.25",
    "type": "columns",
    "level": 3,
-   "stem": "Two students measure the speed of sound across a field. Each time, the student timing starts the stopwatch at the right moment, but reacts slowly to the bang and stops it a little late. Choose one answer in each column.",
+   "stem": "Two students measure the speed of sound across a field. The student with the stopwatch starts it at the right moment, but her reaction time delays her when she hears the bang. Choose one answer in each column.",
    "columns": [
     {
-     "q": "Her measured times are",
+     "q": "The times she records are",
      "options": [
       {
        "t": "Too long",
@@ -27813,12 +27817,12 @@
       {
        "t": "Too short",
        "ok": false,
-       "why": "Stopping late adds extra time at the end, so each reading is longer than the true time."
+       "why": "A slow reaction stops the stopwatch after the sound has arrived, which adds time; it cannot take time away."
       },
       {
-       "t": "Correct",
+       "t": "Not affected",
        "ok": false,
-       "why": "Stopping late adds extra time at the end, so each reading is longer than the true time."
+       "why": "Her reaction time is added to every reading, so each one is longer than the true time."
       }
      ]
     },
@@ -27833,17 +27837,17 @@
       {
        "t": "Too high",
        "ok": false,
-       "why": "Speed = distance ÷ time. Dividing by a time that is too long gives a speed that is too low."
+       "why": "A longer time goes on the bottom of distance ÷ time, so the speed comes out lower, not higher."
       },
       {
-       "t": "Correct",
+       "t": "Not affected",
        "ok": false,
-       "why": "Speed = distance ÷ time. Dividing by a time that is too long gives a speed that is too low."
+       "why": "The times are wrong, so the speed worked out from them is wrong too: a time that is too long gives a speed that is too low."
       }
      ]
     }
    ],
-   "feedback": "Stopping late makes every time too long. Speed = distance ÷ time, so a time that is too long gives a speed that is too low. A larger distance makes this delay a smaller part of the time.",
+   "feedback": "Her reaction time is added to every time she records, so each one is too long. Speed = distance ÷ time, so a time that is too long gives a speed that is too low. A larger distance makes this delay a smaller part of the time.",
    "key_terms": [
     "reaction time",
     "speed of sound",
@@ -27931,7 +27935,7 @@
    "spec": "P3.25",
    "type": "numeric",
    "level": 3,
-   "stem": "A loudspeaker plays a steady {f} Hz note. Two microphones in line with it are connected to an oscilloscope, which shows a trace from each. Microphone 2 starts beside microphone 1 and is moved slowly away from it, until the two traces are back in step for the first time. It has moved {cm} cm. Calculate the speed of sound.",
+   "stem": "A loudspeaker plays a steady {f} Hz note. Two microphones in line with it are connected to an oscilloscope, which shows a trace from each. Microphone 2 starts beside microphone 1 and is moved slowly away from it, until the two traces line up again, peak above peak, for the first time. The microphones are now one wavelength apart. It has moved {cm} cm. Calculate the speed of sound.",
    "unit": {
     "show": "m/s"
    },
@@ -27967,7 +27971,7 @@
      "answer": 346
     }
    ],
-   "feedback": "When the traces are back in step for the first time, the microphones are one wavelength apart. Change cm to m (÷ 100), then wave speed = frequency × wavelength.",
+   "feedback": "When the traces first line up again, peak above peak, the microphones are one wavelength apart. Change cm to m (÷ 100), then wave speed = frequency × wavelength.",
    "key_terms": [
     "speed of sound",
     "wavelength",
@@ -28002,16 +28006,16 @@
     {
      "off": 0.1,
      "t2": 2.1,
-     "d2": 660.0,
-     "single": 314.285714286,
-     "answer": 330
+     "d2": 680.0,
+     "single": 323.80952381,
+     "answer": 340
     },
     {
      "off": 0.2,
      "t2": 2.2,
-     "d2": 660.0,
-     "single": 300.0,
-     "answer": 330
+     "d2": 680.0,
+     "single": 309.090909091,
+     "answer": 340
     },
     {
      "off": 0.1,
@@ -28079,7 +28083,7 @@
     ]
    },
    "tol": {
-    "abs": 5
+    "abs": 10
    },
    "use": [
     "check",
@@ -28095,7 +28099,7 @@
    "type": "multi",
    "pick": "all",
    "level": 2,
-   "stem": "A student measures the speed of sound by clapping in time with the echoes from a tall wall, and timing the claps with a stopwatch. Which of these must she measure or count? Choose all that apply.",
+   "stem": "A student measures the speed of sound by clapping in time with the echoes from a tall wall, and timing the claps with a stopwatch. Which of these does she measure or count directly? Choose all that apply.",
    "options": [
     {
      "t": "Her distance from the wall",
@@ -28113,19 +28117,19 @@
      "why": ""
     },
     {
-     "t": "The height of the wall",
+     "t": "The time from one clap to its echo",
      "ok": false,
-     "why": "The sound travels to the wall and back, so it is her distance from the wall that counts, not its height."
+     "why": "That time is far too short to measure well with a stopwatch. She finds it by dividing the total time by the number of intervals."
     },
     {
-     "t": "The frequency of each clap",
+     "t": "The temperature of the air",
      "ok": false,
-     "why": "All sounds travel at the same speed through the same air, whatever their frequency."
+     "why": "Temperature changes the speed of sound a little, but she doesn't need it to calculate the speed she measures."
     },
     {
-     "t": "The loudness of each echo",
+     "t": "The number of echoes from each clap",
      "ok": false,
-     "why": "A louder or quieter echo travels at the same speed, so loudness isn't needed."
+     "why": "Each clap gives one echo from the wall. What she counts is the number of intervals she timed."
     }
    ],
    "feedback": "Speed = 2 × distance to the wall ÷ time for one interval. She needs her distance from the wall, the total time, and the number of intervals to find the time for one.",
@@ -28133,6 +28137,11 @@
     "echo",
     "speed of sound",
     "measurement"
+   ],
+   "not_with": [
+    "S73-11",
+    "S73-21",
+    "S73-62"
    ],
    "use": [
     "check",

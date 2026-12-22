@@ -21,19 +21,19 @@ numeric("S73-24", "P3.24", 2, "A loudspeaker plays a note from a signal generato
         ["range of hearing", "frequency", "kilohertz"], wrong_from=["T-answer", "0"],
         graph=dict(kind="line", xlabel="time in s", ylabel="frequency in kHz", xmax=40, xstep=5, ymax=30, ystep=5,
                    lines=[dict(pts=[[0, "{f0}"], [40, "{f1}"]])]),
-        tol=dict(abs=1))
+        tol=dict(abs=1), not_with=["S73-09", "S73-63"])
 
 # ---------------- P3.25 practical: speed of sound in air ----------------
-cols("S73-25", "P3.25", 3, "Two students measure the speed of sound across a field. Each time, the student timing starts the stopwatch at the right moment, but reacts slowly to the bang and stops it a little late. Choose one answer in each column.",
-     [("Her measured times are", [
+cols("S73-25", "P3.25", 3, "Two students measure the speed of sound across a field. The student with the stopwatch starts it at the right moment, but her reaction time delays her when she hears the bang. Choose one answer in each column.",
+     [("The times she records are", [
          o("Too long", True),
-         o("Too short", why="Stopping late adds extra time at the end, so each reading is longer than the true time."),
-         o("Correct", why="Stopping late adds extra time at the end, so each reading is longer than the true time.")]),
+         o("Too short", why="A slow reaction stops the stopwatch after the sound has arrived, which adds time; it cannot take time away."),
+         o("Not affected", why="Her reaction time is added to every reading, so each one is longer than the true time.")]),
       ("The speed she calculates is", [
           o("Too low", True),
-          o("Too high", why="Speed = distance ÷ time. Dividing by a time that is too long gives a speed that is too low."),
-          o("Correct", why="Speed = distance ÷ time. Dividing by a time that is too long gives a speed that is too low.")])],
-     "Stopping late makes every time too long. Speed = distance ÷ time, so a time that is too long gives a speed that is too low. A larger distance makes this delay a smaller part of the time.",
+          o("Too high", why="A longer time goes on the bottom of distance ÷ time, so the speed comes out lower, not higher."),
+          o("Not affected", why="The times are wrong, so the speed worked out from them is wrong too: a time that is too long gives a speed that is too low.")])],
+     "Her reaction time is added to every time she records, so each one is too long. Speed = distance ÷ time, so a time that is too long gives a speed that is too low. A larger distance makes this delay a smaller part of the time.",
      ["reaction time", "speed of sound", "accuracy"])
 
 twotier("S73-26", "P3.25", 3, "Two students, A and B, measure the speed of sound across a field. A steady wind blows from A towards B. Student A makes the bang and student B times it.",
@@ -52,12 +52,12 @@ twotier("S73-26", "P3.25", 3, "Two students, A and B, measure the speed of sound
 v = []
 for f, cm in [(1500, 22.4), (1200, 28.8), (2000, 16.6), (800, 41.5), (2500, 13.4), (1000, 34.6)]:
     v.append({"f": f, "cm": cm, "answer": r6(f * cm / 100)})
-numeric("S73-27", "P3.25", 3, "A loudspeaker plays a steady {f} Hz note. Two microphones in line with it are connected to an oscilloscope, which shows a trace from each. Microphone 2 starts beside microphone 1 and is moved slowly away from it, until the two traces are back in step for the first time. It has moved {cm} cm. Calculate the speed of sound.", "m/s", v,
-        "When the traces are back in step for the first time, the microphones are one wavelength apart. Change cm to m (÷ 100), then wave speed = frequency × wavelength.",
+numeric("S73-27", "P3.25", 3, "A loudspeaker plays a steady {f} Hz note. Two microphones in line with it are connected to an oscilloscope, which shows a trace from each. Microphone 2 starts beside microphone 1 and is moved slowly away from it, until the two traces line up again, peak above peak, for the first time. The microphones are now one wavelength apart. It has moved {cm} cm. Calculate the speed of sound.", "m/s", v,
+        "When the traces first line up again, peak above peak, the microphones are one wavelength apart. Change cm to m (÷ 100), then wave speed = frequency × wavelength.",
         ["speed of sound", "wavelength", "oscilloscope"], wrong_from=["f*cm", "f/(cm/100)", "f*cm/200", "f*cm/50"])
 
 v = []
-for sp, off in [(330, 0.1), (330, 0.2), (350, 0.1), (350, 0.2), (320, 0.1), (320, 0.2)]:
+for sp, off in [(340, 0.1), (340, 0.2), (350, 0.1), (350, 0.2), (320, 0.1), (320, 0.2)]:
     t2 = r6(off + 2.0)
     d2 = r6(sp * 2.0)
     v.append({"off": off, "t2": t2, "d2": d2, "single": r6(d2 / t2), "answer": sp})
@@ -66,14 +66,14 @@ numeric("S73-28", "P3.25", 3, "Students time a bang over several different dista
         ["speed of sound", "gradient", "distance-time graph"], wrong_from=["single", "1/answer", "t2/d2"],
         graph=dict(kind="line", xlabel="time in s", ylabel="distance in m", xmax=2.5, xstep=0.5, ymax=800, ystep=100,
                    lines=[dict(pts=[["{off}", 0], ["{t2}", "{d2}"]])]),
-        tol=dict(abs=5))
+        tol=dict(abs=10))
 
-multi("S73-29", "P3.25", 2, "A student measures the speed of sound by clapping in time with the echoes from a tall wall, and timing the claps with a stopwatch. Which of these must she measure or count? Choose all that apply.",
+multi("S73-29", "P3.25", 2, "A student measures the speed of sound by clapping in time with the echoes from a tall wall, and timing the claps with a stopwatch. Which of these does she measure or count directly? Choose all that apply.",
       [o("Her distance from the wall", True),
        o("The total time on the stopwatch", True),
        o("The number of intervals she timed", True),
-       o("The height of the wall", why="The sound travels to the wall and back, so it is her distance from the wall that counts, not its height."),
-       o("The frequency of each clap", why="All sounds travel at the same speed through the same air, whatever their frequency."),
-       o("The loudness of each echo", why="A louder or quieter echo travels at the same speed, so loudness isn't needed.")],
+       o("The time from one clap to its echo", why="That time is far too short to measure well with a stopwatch. She finds it by dividing the total time by the number of intervals."),
+       o("The temperature of the air", why="Temperature changes the speed of sound a little, but she doesn't need it to calculate the speed she measures."),
+       o("The number of echoes from each clap", why="Each clap gives one echo from the wall. What she counts is the number of intervals she timed.")],
       "Speed = 2 × distance to the wall ÷ time for one interval. She needs her distance from the wall, the total time, and the number of intervals to find the time for one.",
-      ["echo", "speed of sound", "measurement"])
+      ["echo", "speed of sound", "measurement"], not_with=["S73-11", "S73-21", "S73-62"])

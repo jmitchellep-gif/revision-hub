@@ -14,16 +14,16 @@ def r6(x):
 # =====================================================================
 
 # ---------------- P2.20 voltage is energy per unit charge ----------------
-cols("S14-22", "P2.20", 2, "An AA cell and a much larger D cell are both labelled 1.5 V. Each is used to light an identical lamp. Choose one answer in each column.",
-     [("Energy given to each coulomb of charge", [
-         o("The same for both", True),
-         o("More from the D cell", why="Both cells are 1.5 V, so each coulomb gets the same energy from either: 1.5 J. A bigger cell does not mean a bigger voltage."),
-         o("More from the AA cell", why="Both cells are 1.5 V, so each coulomb gets the same energy from either: 1.5 J.")]),
-      ("Total energy before the cell goes flat", [
-          o("More from the D cell", True),
-          o("The same for both", why="The voltage is the same, but the D cell holds far more chemicals, so it can move many more coulombs before it goes flat."),
-          o("More from the AA cell", why="The smaller cell holds less, so it moves fewer coulombs before it goes flat and supplies less energy in total.")])],
-     "The voltage tells you the energy given to each coulomb, so two 1.5 V cells give each coulomb the same 1.5 J. The larger cell can move more coulombs before it goes flat, so it supplies more energy in total.",
+cols("S14-22", "P2.20", 2, "An AA cell and a D cell are both labelled 1.5 V. The D cell is the bigger of the two. Each lights an identical lamp. Choose one answer in each column.",
+     [("Energy given to each coulomb by the D cell", [
+         o("1.5 J", True),
+         o("More, as the cell is bigger", why="A bigger cell is not a bigger voltage. 1.5 V means 1.5 J for each coulomb, whatever the size of the cell."),
+         o("It depends on the lamp", why="The lamp affects how much charge flows each second, not the energy each coulomb gets. 1.5 V means 1.5 J for each coulomb.")]),
+      ("Charge the D cell can move before it goes flat", [
+          o("More than the AA cell", True),
+          o("The same as the AA cell", why="The voltage is the same, but the D cell holds far more chemicals, so it can move many more coulombs before it goes flat."),
+          o("It depends on the voltage", why="Both cells have the same voltage, so the voltage can't decide it. The D cell holds more chemicals, so it moves more charge before it goes flat.")])],
+     "The voltage tells you the energy given to each coulomb: 1.5 V means 1.5 J for each coulomb, whatever the size of the cell. The bigger D cell holds more chemicals, so it can move more coulombs before it goes flat.",
      ["voltage", "energy", "charge"], not_with=["S14-03", "S14-04"])
 
 # ---------------- P2.21 energy = charge × voltage ----------------
@@ -56,14 +56,14 @@ spot("S14-25", "P2.21", 2, "A smoke alarm's 9 V battery transfers 72 mJ of energ
      ["energy", "charge", "millijoule"], carried=[2, 3])
 
 mcq("S14-26", "P2.21", 2, "Four lamps are each switched on for a short time. Which lamp transfers the most energy?",
-    [o("5 C of charge passes through it at 5 V", True),
-     o("2 C of charge passes through it at 12 V", why="This lamp has the biggest voltage, but energy = charge × voltage = 2 × 12 = 24 J, less than 5 × 5 = 25 J."),
-     o("15 C of charge passes through it at 1.5 V", why="This lamp has the most charge, but energy = charge × voltage = 15 × 1.5 = 22.5 J, less than 5 × 5 = 25 J."),
-     o("3 C of charge passes through it at 8 V", why="Energy = charge × voltage = 3 × 8 = 24 J, less than 5 × 5 = 25 J.")],
-    "Energy transferred = charge × voltage, so work out each one: 24 J, 22.5 J, 25 J and 24 J. Neither the biggest voltage nor the most charge on its own decides it.",
+    [o("4 C of charge passes through it at 6.5 V", True),
+     o("2 C of charge passes through it at 12 V", why="This lamp has the biggest voltage, but energy = charge × voltage = 2 × 12 = 24 J, less than 4 × 6.5 = 26 J."),
+     o("15 C of charge passes through it at 1.5 V", why="This lamp has the most charge, but energy = charge × voltage = 15 × 1.5 = 22.5 J, less than 4 × 6.5 = 26 J."),
+     o("3 C of charge passes through it at 8 V", why="Energy = charge × voltage = 3 × 8 = 24 J, less than 4 × 6.5 = 26 J.")],
+    "Energy transferred = charge × voltage, so work out each one: 2 × 12 = 24 J, 3 × 8 = 24 J, 15 × 1.5 = 22.5 J and 4 × 6.5 = 26 J. Neither the biggest voltage nor the most charge on its own decides it.",
     ["energy", "charge", "voltage"])
 
-multi("S14-27", "P2.21", 3, "A charge passes through a heater at a steady voltage. Which of these changes would double the energy transferred? Choose all that apply.",
+multi("S14-27", "P2.21", 3, "Some charge passes through a heater and energy is transferred. Which of these would transfer twice as much energy? Choose all that apply.",
       [o("Twice the charge and the same voltage", True),
        o("The same charge and twice the voltage", True),
        o("Half the charge and four times the voltage", True),
@@ -77,22 +77,22 @@ spot("S14-28", "P2.21", 3, "The voltage between a thundercloud and the ground is
      ["Q = E ÷ V", "= (3.0 × 10⁹) ÷ (2.0 × 10⁸)", "= 1.5 × 10¹⁷ C"], 2,
      [o("= 15 C", True),
       o("= 0.15 C", why="10⁹ ÷ 10⁸ = 10¹ (subtract the powers: 9 − 8 = 1), not 10⁻¹. So 1.5 × 10 = 15 C."),
-      o("= 6.7 C", why="3.0 ÷ 2.0 = 1.5, not 0.67: the energy goes on top. 1.5 × 10¹ = 15 C."),
+      o("= 1.5 C", why="10⁹ ÷ 10⁸ = 10¹, not 1: subtract the powers, 9 − 8 = 1. So 1.5 × 10 = 15 C."),
       o("= 0.067 C", why="That is V ÷ E. Q = E ÷ V = (3.0 × 10⁹) ÷ (2.0 × 10⁸) = 15 C.")],
      "When dividing in standard form, divide the numbers and subtract the powers: 3.0 ÷ 2.0 = 1.5 and 10⁹ ÷ 10⁸ = 10¹, so Q = 15 C. Adding the powers is for multiplying.",
      ["charge", "energy", "standard form"])
 
-twotier("S14-29", "P2.21", 2, "A student says: 'A 9 V battery always transfers more energy than a 1.5 V cell.'",
-        "Is the student right?",
-        [o("No, not always", True),
-         o("Yes, always", why="A 9 V battery gives each coulomb more energy, but if far more charge flows from the 1.5 V cell, the cell can transfer more energy in total."),
-         o("No, the cell always transfers more", why="Each coulomb gets 9 J from the battery but only 1.5 J from the cell. The cell transfers more only if much more charge flows from it.")],
+twotier("S14-29", "P2.21", 2, "A 1.5 V cell runs a wall clock for a year. A 9 V battery runs a smoke alarm for one short test beep.",
+        "Which transfers more energy?",
+        [o("The 1.5 V cell", True),
+         o("The 9 V battery", why="The battery gives each coulomb more energy, but very little charge flows in one short beep. Far more flows from the cell over a year, so the cell transfers more."),
+         o("They transfer the same", why="Energy = charge × voltage. The voltages differ and so do the charges: far more charge flows from the cell over a year, so it transfers more.")],
         "Why?",
-        [o("The energy also depends on how much charge flows.", True, sup="No, not always"),
-         o("A bigger voltage always drives more charge round.", why="How much charge flows depends on the circuit and how long it runs, not only on the voltage.", sup="Yes, always"),
-         o("The energy depends only on the voltage, not the charge.", why="Energy = charge × voltage, so the charge matters just as much as the voltage.", sup="Yes, always"),
-         o("A smaller voltage gives each coulomb more energy.", why="It is the other way round: 1.5 V gives each coulomb 1.5 J, and 9 V gives each coulomb 9 J.", sup="No, the cell always transfers more")],
-        "Energy = charge × voltage. If 10 C flows from the 1.5 V cell (15 J) but only 1 C from the 9 V battery (9 J), the cell transfers more.",
+        [o("Far more charge flows from the cell over the year.", True, sup="The 1.5 V cell"),
+         o("The energy depends on the voltage, not the charge.", why="Energy = charge × voltage, so the charge matters just as much as the voltage.", sup="The 9 V battery"),
+         o("A smaller voltage gives each coulomb more energy.", why="It is the other way round: 1.5 V gives each coulomb 1.5 J, and 9 V gives each coulomb 9 J.", sup="The 1.5 V cell"),
+         o("Each coulomb gets the same energy from either one.", why="The voltage is the energy given to each coulomb: 9 J from the battery, 1.5 J from the cell.", sup="They transfer the same")],
+        "Energy transferred = charge × voltage. The battery gives each coulomb 9 J and the cell only 1.5 J, but far more coulombs flow from the cell in a year than from the battery in one short beep, so the cell transfers more energy.",
         ["energy", "charge", "voltage"])
 
 # =====================================================================
@@ -100,15 +100,15 @@ twotier("S14-29", "P2.21", 2, "A student says: 'A 9 V battery always transfers m
 # =====================================================================
 
 # ---------------- P2.3 heating effect ----------------
-mcq("S20-26", "P2.3", 3, "A kettle's heating element gets very hot, but the copper wires in its cable stay cool. The same current passes through both. Why?",
-    [o("The element's wire has much more resistance than the copper.", True),
-     o("The element's wire carries a bigger current than the copper.", why="The same current passes through both, because they are in series. What differs is the resistance: the element's is far higher."),
-     o("The cable's insulation stops energy being transferred in the copper.", why="Insulation stops charge leaking out, and it would keep heat in, not out. The copper stays cool because its resistance is very low."),
-     o("The copper wires pass their heat along the cable to the element.", why="Heat isn't carried along the cable into the element. Energy is transferred where the resistance is: in the element itself.")],
-    "Energy is transferred wherever a current passes through a resistance. The element has a high resistance, so it gets hot. The copper wires have a very low resistance, so very little energy is transferred in them.",
+mcq("S20-26", "P2.3", 3, "A kettle's heating element gets very hot, but the copper wires in its cable stay cool. Why?",
+    [o("The element has a much higher resistance than the copper.", True),
+     o("More current passes through the element than the copper.", why="The element and the copper wires are in series, so the same current passes through both. What differs is the resistance: the element's is far higher."),
+     o("The current is used up in the element, so less reaches the copper.", why="Current is not used up: the same current flows all the way round, through the copper and the element. Energy is transferred, not current."),
+     o("The cable's insulation stops energy being transferred in the copper.", why="Insulation stops charge leaking out, and it would keep heat in, not out. The copper stays cool because its resistance is very low.")],
+    "The element and the copper wires are in series, so the same current passes through both. Energy is transferred wherever a current passes through a resistance. The element has a high resistance, so it gets hot. The copper wires have a very low resistance, so very little energy is transferred in them.",
     ["resistance", "heating effect"])
 
-mcq("S20-27", "P2.3", 2, "A current passes through the heating element of an electric heater. Which store of energy increases?",
+mcq("S20-27", "P2.3", 2, "An electric heater is switched on. As its heating element warms up, which store of energy increases?",
     [o("The thermal store of the element", True),
      o("The kinetic store of the electrons", why="The current stays steady, so the electrons don't keep speeding up. They pass energy on to the element, and its temperature rises."),
      o("The kinetic store of the element", why="The element as a whole doesn't move. Its temperature rises, so it is its thermal store that increases."),
@@ -118,7 +118,7 @@ mcq("S20-27", "P2.3", 2, "A current passes through the heating element of an ele
 
 # ---------------- P2.4 power = current × voltage ----------------
 v = []
-for a, b in [(2.3, 0.92), (2.07, 0.69), (1.15, 0.69), (2.3, 1.15), (1.84, 0.46), (1.38, 1.38)]:
+for a, b in [(2.07, 0.92), (2.07, 0.69), (1.15, 0.69), (1.61, 0.92), (1.84, 0.46), (1.38, 1.38)]:
     v.append({"a": a, "b": b, "answer": r6((a + b) * 1000 / 230)})
 numeric("S20-28", "P2.4", 3, "A {a} kW kettle and a {b} kW toaster are both plugged into one extension lead on the 230 V mains and switched on. What is the total current in the extension lead's cable?", "A", v,
         "Both appliances take current through the lead, so add their powers (or their currents). Current = power ÷ voltage, with the power in watts: 1 kW = 1000 W.",
@@ -129,7 +129,7 @@ mcq("S20-29", "P2.4", 2, "Which of these has the greatest power?",
      o("A mains lamp taking 0.2 A from 230 V", why="It has the biggest voltage, but power = current × voltage = 0.2 × 230 = 46 W, less than 3.0 × 20 = 60 W."),
      o("A car headlamp taking 4.5 A from 12 V", why="It has the biggest current, but power = current × voltage = 4.5 × 12 = 54 W, less than 3.0 × 20 = 60 W."),
      o("A drill taking 2.5 A from 18 V", why="Power = current × voltage = 2.5 × 18 = 45 W, less than 3.0 × 20 = 60 W.")],
-    "Power = current × voltage: 46 W, 54 W, 60 W and 45 W. Neither the biggest voltage nor the biggest current on its own decides it.",
+    "Power = current × voltage: lamp 46 W, headlamp 54 W, laptop 60 W, drill 45 W. Neither the biggest voltage nor the biggest current on its own decides it.",
     ["power", "current", "voltage"])
 
 spot("S20-30", "P2.4", 2, "A hair dryer takes a current of 7 A from the 230 V mains. A student works out its power in kilowatts.",
@@ -139,7 +139,7 @@ spot("S20-30", "P2.4", 2, "A hair dryer takes a current of 7 A from the 230 V ma
       o("= 0.161 kW", why="That divides by 10 000. 1 kW = 1000 W, so 1610 W = 1.61 kW."),
       o("= 1 610 000 kW", why="To change W to kW, divide by 1000; don't multiply. 1610 W = 1.61 kW.")],
      "1 kW = 1000 W, so 1610 W ÷ 1000 = 1.61 kW. A hair dryer of about 1–2 kW is sensible; 16 kW is not.",
-     ["power", "kilowatt"])
+     ["power", "kilowatt"], not_with=["S20-14"])
 
 # ---------------- P2.5 energy = current × voltage × time ----------------
 v = []
@@ -150,14 +150,15 @@ numeric("S20-31", "P2.5", 3, "A torch has {n} cells in series, each of {cv} V. I
         ["energy", "current", "voltage", "time"], wrong_from=["cv*I*m*60", "n*cv*I*m", "n*cv*I*m*3600", "cv*I*m"])
 
 v = []
-for V, I, dev in [(12, 5, "car seat heater"), (12, 2.5, "car seat heater"), (6, 5, "heated jacket"), (24, 2.5, "lorry seat heater"), (6, 10, "plate warmer")]:
-    v.append({"V": V, "dev": dev, "E": r6(V * I * 600 / 1000), "answer": I})
+# tmax holds the tolerance: one small square (1 kJ) read at 10 minutes, i.e. 1000 ÷ (V × 600) A.
+for V, I, dev in [(12, 5, "car seat heater"), (12, 2.5, "car seat heater"), (6, 5, "heated jacket"), (24, 2.5, "lorry seat heater"), (24, 1.25, "lorry mirror heater")]:
+    v.append({"V": V, "dev": dev, "E": r6(V * I * 600 / 1000), "tmax": {6: 0.28, 12: 0.14, 24: 0.07}[V], "answer": I})
 numeric("S20-32", "P2.5", 3, "The graph shows the energy transferred by a {dev} against time. It works on a {V} V supply. What current does it take?", "A", v,
         "Read a point on the line, then current = energy ÷ (voltage × time), with the energy in joules (1 kJ = 1000 J) and the time in seconds (minutes × 60).",
         ["energy", "current", "time", "kilojoule"], wrong_from=["E*1000/(V*10)", "E/(V*600)", "E*1000/600", "E/(V*10)"],
         graph=dict(kind="line", xlabel="time in minutes", ylabel="energy transferred in kJ", xmax=10, xstep=1, ymax=40, ystep=5,
                    lines=[dict(pts=[[0, 0], [10, "{E}"]])]),
-        tol=dict(abs=0.1))
+        tol=dict(abs_from_tmax=1))
 
 spot("S20-33", "P2.5", 2, "A neon sign takes a current of 0.03 A at 2 kV. It is switched on for 10 minutes. A student works out the energy transferred.",
      ["E = I × V × t", "2 kV = 200 V", "E = 0.03 × 200 × 600", "= 3600 J"], 1,

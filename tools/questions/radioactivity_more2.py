@@ -17,7 +17,7 @@ numeric("S53-21", "P7.8", 3, "[[{A}|{Z}|{X}]] decays to [[{B}|{W}|{Y}]] through 
 
 # Parents chosen so no stem here shows another S53 item's answer (none are in S53-08's lists).
 PARENT = [("alpha", 222, 86, "Rn", 218, 84, "Po"), ("alpha", 228, 90, "Th", 224, 88, "Ra"), ("alpha", 212, 83, "Bi", 208, 81, "Tl"),
-          ("beta", 24, 11, "Na", 24, 12, "Mg"), ("beta", 214, 82, "Pb", 214, 83, "Bi"), ("beta", 90, 39, "Y", 90, 40, "Zr")]
+          ("beta", 24, 11, "Na", 24, 12, "Mg"), ("beta", 214, 82, "Pb", 214, 83, "Bi"), ("beta", 32, 15, "P", 32, 16, "S")]
 def _pcommon(how, a, z):
     if how == "alpha":
         return [{"A": a - 8, "Z": z - 4, "why": "That works forwards from the new nucleus. The nucleus that decayed had MORE: the alpha's 4 and 2 must be added back."},
@@ -50,12 +50,12 @@ add(id="S53-23", star="S53", spec="P7.8", type="nuclide", level=2,
     key_terms=["nuclear equation"])
 _nw("S53-14")   # some stems show [[4|2|He]], the alpha particle's numbers
 
-mcq("S53-24", "P7.8", 2, "[[222|86|X]] decays by alpha emission to a nucleus Y. Which equation is correct?",
-    [o("[[222|86|X]] → [[218|84|Y]] + [[4|2|α]]", True),
-     o("[[222|86|X]] → [[218|82|Y]] + [[4|2|α]]", why="4 has been taken off the atomic number too. Check: 82 + 2 = 84, not 86. Alpha lowers the atomic number by 2."),
-     o("[[222|86|X]] → [[218|86|Y]] + [[4|2|α]]", why="The atomic numbers don't balance: 86 + 2 = 88. The alpha particle takes 2 protons, so Y has 84."),
-     o("[[222|86|X]] → [[220|82|Y]] + [[2|4|α]]", why="This balances, but the alpha particle is upside down. It is [[4|2|α]]: mass number 4 on top, atomic number 2 below.")],
-    "An alpha particle is [[4|2|α]]. Top row: 222 = 218 + 4. Bottom row: 86 = 84 + 2. Both rows must balance, with the right numbers for the particle.",
+mcq("S53-24", "P7.8", 2, "[[216|84|X]] decays by alpha emission to a nucleus Y. Which equation is correct?",
+    [o("[[216|84|X]] → [[212|82|Y]] + [[4|2|α]]", True),
+     o("[[216|84|X]] → [[212|80|Y]] + [[4|2|α]]", why="4 has been taken off the atomic number too. Check: 80 + 2 = 82, not 84. Alpha lowers the atomic number by 2."),
+     o("[[216|84|X]] → [[212|84|Y]] + [[4|2|α]]", why="The atomic numbers don't balance: 84 + 2 = 86. The alpha particle takes 2 protons, so Y has 82."),
+     o("[[216|84|X]] → [[214|80|Y]] + [[2|4|α]]", why="This balances, but the alpha particle is upside down. It is [[4|2|α]]: mass number 4 and atomic number 2.")],
+    "An alpha particle is [[4|2|α]]. Mass numbers: 216 = 212 + 4. Atomic numbers: 84 = 82 + 2. Both must balance, with the right numbers for the particle.",
     ["nuclear equation", "alpha decay"], not_with=["S53-12", "S53-14"])
 
 spot("S53-25", "P7.8", 3, "A student works out how many alpha and beta particles are emitted as [[238|92|U]] decays to [[226|88|Ra]].",
@@ -66,7 +66,7 @@ spot("S53-25", "P7.8", 3, "A student works out how many alpha and beta particles
      [o("Atomic number after the alphas = 92 − 3 × 2 = 86", True),
       o("Atomic number after the alphas = 92 + 3 × 2 = 98", why="Each alpha particle carries 2 protons away, so the atomic number goes down, not up."),
       o("Atomic number after the alphas = 92 − 2 = 90", why="That allows for only one alpha particle. There are 3, each taking 2 off: 92 − 3 × 2."),
-      o("Atomic number after the alphas = 92 + 2 = 94", why="There are 3 alpha particles, and each lowers the atomic number by 2: 92 − 3 × 2 = 86.")],
+      o("Atomic number after the alphas = 92 + 2 = 94", why="Two things are wrong: there are 3 alpha particles, not 1, and each lowers the atomic number by 2: 92 − 3 × 2 = 86.")],
      "Each alpha lowers the atomic number by 2 (its 4 is the mass number). 92 − 6 = 86, and radium is 88, so there are 2 beta particles, each adding 1.",
      ["nuclear equation", "alpha decay", "beta decay"], carried=[3])
 _nw("S53-21")   # its working shows the method S53-21 asks for

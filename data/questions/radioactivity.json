@@ -6954,23 +6954,23 @@
     },
     {
      "how": "beta",
-     "B": 90,
-     "W": 40,
-     "Y": "Zr",
-     "X": "Y",
+     "B": 32,
+     "W": 16,
+     "Y": "S",
+     "X": "P",
      "answer": {
-      "A": 90,
-      "Z": 39
+      "A": 32,
+      "Z": 15
      },
      "common": [
       {
-       "A": 90,
-       "Z": 41,
+       "A": 32,
+       "Z": 17,
        "why": "Beta decay raised the atomic number by 1, so the nucleus that decayed had 1 FEWER: subtract 1."
       },
       {
-       "A": 91,
-       "Z": 39,
+       "A": 33,
+       "Z": 15,
        "why": "A beta particle has mass number 0, so the mass number didn't change."
       }
      ]
@@ -7164,30 +7164,30 @@
    "spec": "P7.8",
    "type": "mcq",
    "level": 2,
-   "stem": "[[222|86|X]] decays by alpha emission to a nucleus Y. Which equation is correct?",
+   "stem": "[[216|84|X]] decays by alpha emission to a nucleus Y. Which equation is correct?",
    "options": [
     {
-     "t": "[[222|86|X]] → [[218|84|Y]] + [[4|2|α]]",
+     "t": "[[216|84|X]] → [[212|82|Y]] + [[4|2|α]]",
      "ok": true,
      "why": ""
     },
     {
-     "t": "[[222|86|X]] → [[218|82|Y]] + [[4|2|α]]",
+     "t": "[[216|84|X]] → [[212|80|Y]] + [[4|2|α]]",
      "ok": false,
-     "why": "4 has been taken off the atomic number too. Check: 82 + 2 = 84, not 86. Alpha lowers the atomic number by 2."
+     "why": "4 has been taken off the atomic number too. Check: 80 + 2 = 82, not 84. Alpha lowers the atomic number by 2."
     },
     {
-     "t": "[[222|86|X]] → [[218|86|Y]] + [[4|2|α]]",
+     "t": "[[216|84|X]] → [[212|84|Y]] + [[4|2|α]]",
      "ok": false,
-     "why": "The atomic numbers don't balance: 86 + 2 = 88. The alpha particle takes 2 protons, so Y has 84."
+     "why": "The atomic numbers don't balance: 84 + 2 = 86. The alpha particle takes 2 protons, so Y has 82."
     },
     {
-     "t": "[[222|86|X]] → [[220|82|Y]] + [[2|4|α]]",
+     "t": "[[216|84|X]] → [[214|80|Y]] + [[2|4|α]]",
      "ok": false,
-     "why": "This balances, but the alpha particle is upside down. It is [[4|2|α]]: mass number 4 on top, atomic number 2 below."
+     "why": "This balances, but the alpha particle is upside down. It is [[4|2|α]]: mass number 4 and atomic number 2."
     }
    ],
-   "feedback": "An alpha particle is [[4|2|α]]. Top row: 222 = 218 + 4. Bottom row: 86 = 84 + 2. Both rows must balance, with the right numbers for the particle.",
+   "feedback": "An alpha particle is [[4|2|α]]. Mass numbers: 216 = 212 + 4. Atomic numbers: 84 = 82 + 2. Both must balance, with the right numbers for the particle.",
    "key_terms": [
     "nuclear equation",
     "alpha decay"
@@ -7237,7 +7237,7 @@
      {
       "t": "Atomic number after the alphas = 92 + 2",
       "ok": false,
-      "why": "There are 3 alpha particles, and each lowers the atomic number by 2: 92 − 3 × 2 = 86."
+      "why": "Two things are wrong: there are 3 alpha particles, not 1, and each lowers the atomic number by 2: 92 − 3 × 2 = 86."
      }
     ]
    },
