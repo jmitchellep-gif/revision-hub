@@ -45,7 +45,7 @@ function rich(t){
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
   // a number never parts from its unit at a line end; "m / s" printed as "m/s"
-  t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
+  t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) ?x ?(?=\d)/g, "$1 × ").replace(/\b(mm|cm|km|m|s)([23])\b/g, "$1<sup>$2</sup>").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
   return t.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
     return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="nst"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>'; });
 }
@@ -68,6 +68,10 @@ function isTable(p){ var L = p.trim().split("\n"); return L.length > 1 && L.ever
 function tableHTML(p){
   var L = p.trim().split("\n").map(function(l){ return l.trim().replace(/^\||\|$/g, "").split("|").map(function(c){ return c.trim(); }); });
   var sep = L.length > 1 && L[1].every(function(c){ return /^:?-{3,}:?$/.test(c); }), head = sep ? L[0] : null, body = sep ? L.slice(2) : L;
+  // the bank's first row isn't always a heading: a two-column label and value ("Input voltage | 230 V") or a box of
+  // words with no numbers anywhere is plain data
+  var noDigits = L.every(function(r){ return r.every(function(c){ return !/\d/.test(c); }); });
+  if (head && ((head.length === 2 && /\d/.test(head[1])) || noDigits)) { body = [head].concat(body); head = null; }
   var cell = function(tag, c){ return '<' + tag + (c ? '' : ' class="blank"') + '>' + rich(c) + '</' + tag + '>'; };
   return '<div class="qtabw"><table class="qtab">' + (head ? '<thead>' + headHTML(head, cell) + '</thead>' : '') +
     '<tbody>' + body.map(function(r){ return '<tr>' + r.map(function(c){ return cell("td", c); }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
@@ -76,9 +80,11 @@ function tableHTML(p){
 // over the short headings that follow it, the other headings span both rows
 function headHTML(head, cell){
   var g = -1, m;
-  head.forEach(function(c, i){ if (g < 0 && (m = /^(.+?):\s*(\S.{0,9})$/.exec(c)) && i + 1 < head.length && /^(\d+|mean|average|\S+ \d+)$/i.test(head[i + 1])) g = i; });
+  var GR = /^(.+?)(?::\s*(\S.{0,9})|\s+(1))$/;   // "Current in A: 1", or "Charge in nC 1" followed by "2"
+  head.forEach(function(c, i){ if (g < 0 && (m = GR.exec(c)) && i + 1 < head.length && (m[2] ? /^(\d+|mean|average|\S+ \d+)$/i.test(head[i + 1]) : head[i + 1] === "2")) g = i; });
   if (g < 0) return '<tr>' + head.map(function(c){ return cell("th", c); }).join("") + '</tr>';
-  var parts = /^(.+?):\s*(\S.{0,9})$/.exec(head[g]), end = g + 1;
+  var parts = GR.exec(head[g]), end = g + 1;
+  parts[2] = parts[2] || parts[3];
   var w0 = parts[2].split(" ")[0].toLowerCase();
   while (end < head.length && (/^(\d+|mean|average)$/i.test(head[end]) || (/\s\d+$/.test(head[end]) && head[end].split(" ")[0].toLowerCase() === w0))) end++;
   var sub = [parts[2]].concat(head.slice(g + 1, end)), span = function(c){ return '<th rowspan="2">' + rich(c) + '</th>'; };

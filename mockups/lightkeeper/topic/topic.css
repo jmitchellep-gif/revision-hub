@@ -318,4 +318,4 @@ input,select,textarea,button{font:inherit}
 .qlist li{margin:2px 0}
 .qfig a{display:inline-block;max-width:100%}
 /* narrow phones: the widest bank tables (seven columns) drop to the caption size to fit */
-@media (max-width:420px){.qtab{font-size:var(--fs-cap)}.qtab th,.qtab td{padding:6px 3px}.qtabw{margin-left:-8px;margin-right:-8px;max-width:calc(100% + 16px)}}
+@media (max-width:420px){.qtab{font-size:var(--fs-cap)}.qtab th,.qtab td{padding:6px 2px}}

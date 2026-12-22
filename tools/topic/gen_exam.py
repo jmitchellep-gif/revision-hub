@@ -240,6 +240,8 @@ def split_points(ms):
         for line in m.split("\n"):
             if len(re.findall(r"(?<![\d.])\([1-9]\)", line)) > 1:
                 out += [x.strip(" ;|,") for x in re.split(r"(?<=[^\d.]\([1-9]\))\s*[;|,]?\s*(?=\S)", line) if x.strip(" ;|,")]
+            elif re.match(r"\s*e\.?g\.?\b", line, re.I):
+                out.append(PT.sub("", line).rstrip())   # a worked example, never a mark point
             else:
                 # "... (1) (mark independently)" / "... (1); ignore units": the mark goes last, where the page looks for it
                 out.append(re.sub(r"(?<![\d.])\s*\((\d)\)\s*((?:\([^()]*\)|[;,]\s*[^()]*?)\s*)$", r" \2 (\1)", line).replace("  ", " ").replace(" ;", ";").replace(" ,", ","))
@@ -282,6 +284,8 @@ def scheme_fault(ms, marks):
     if any(PT.search(m) and not re.sub(r"\(\d\)|\W", "", m) for m in ms):   # a bare "(1)"
         return True
     w = [int(PT.search(m).group(1)) for m in ms if PT.search(m)]
+    if not w:   # no "(1)" points at all: rows would be ticked as guesses at what earns a mark
+        return True
     if marks >= 2 and len(w) >= 2 and any(x >= marks for x in w):
         return True
     return marks >= 2 and len(w) == 1

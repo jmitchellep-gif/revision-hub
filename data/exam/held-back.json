@@ -23,5 +23,9 @@
   "IG-PH-2P-2201-Q6biv": "the oscilloscope settings show twice (picture, then a typed table); needs the typed copy removed",
   "IG-PH-2P-2201-Q6bv": "the oscilloscope settings show twice (picture, then a typed table); needs the typed copy removed",
   "IG-PH-1P-2411-Q11b": "the oscilloscope settings show twice (picture, then a typed table); needs the typed copy removed",
-  "IG-PH-1P-2011-Q10aii": "the scheme has a '-1 (1)' line that reads as a mark point"
+  "IG-PH-1P-2011-Q10aii": "the scheme has a '-1 (1)' line that reads as a mark point",
+  "IG-PH-2P-2306-R-Q2b": "the scheme caps a group of points ('any one', 'max two'), which separate tick rows can't enforce",
+  "IG-PH-1P-1906-Q4b": "the scheme caps a group of points ('any one', 'max two'), which separate tick rows can't enforce",
+  "IG-PH-1P-2101-Q6": "the scheme caps a group of points ('any one', 'max two'), which separate tick rows can't enforce",
+  "IG-PH-1P-2506-R-Q4aii": "the scheme's 'any four from' and '(max 5 marks)' lines are split oddly"
 }
