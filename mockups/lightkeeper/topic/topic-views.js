@@ -281,14 +281,17 @@ function renderPart(s, pid){
   var fin = st.committed && (mcq || st.done || st.auto), tx = splitAsk(p), cp = p;
   // multiple choice whose options are pictures or table rows lettered A to D: they all go on the left, the question stays right
   if (mcq && pictureOpts(p)){ var pp = p.text.split(/\n{2,}|\n(?=\[\[fig:)/), side = [], said = [];
-    pp.forEach(function(x){ (/\[\[fig:|^\s*\||^\s*(\*\*)?[A-D](\*\*)?\s*$/.test(x) ? side : said).push(x); });
-    tx = [side.join("\n\n"), said.join("\n\n")]; }
+    pp.forEach(function(x){ if (/^\s*(\*\*)?[A-D](\*\*)?\s*$/.test(x)) return;   // the pictures carry their own letters
+      (/\[\[fig:|^\s*\|/.test(x) ? side : said).push(x); });
+    tx = ["\u0005" + side.join("\n\n"), said.join("\n\n")]; }
   // drawing on paper with the picture in the set-up: the picture to draw on goes under the question
   if (onPaper(p) && p.stem && !/\[\[fig:/.test(tx[1])){
     var sp = p.stem.split(/\n{2,}/), n = sp.length;
     if (/\[\[fig:/.test(sp[n - 1]) && !tx[0]){ cp = Object.create(p); cp.stem = sp.slice(0, n - 1).join("\n\n"); tx = ["", tx[1] + "\n\n" + sp[n - 1]]; }
   }
-  var ctx = contextHTML(cp) + (tx[0] ? '<div class="qtext">' + para(tx[0]) + '</div>' : '');
+  var pick = tx[0].charAt(0) === "\u0005"; if (pick) tx[0] = tx[0].slice(1);
+  var nf = (tx[0].match(/\[\[fig:/g) || []).length;
+  var ctx = contextHTML(cp) + (tx[0] ? '<div class="qtext' + (pick ? ' pickfigs n' + nf : '') + '">' + para(tx[0]) + '</div>' : '');
   var ask = '<div class="qtext" data-check="question">' + para(tx[1]) + '</div>';
   var left = ctx, right = "";
   if (mcq){
@@ -337,6 +340,8 @@ function arrange(toMark, ready){
   if (window.innerWidth >= 1000){
     document.querySelectorAll(".qsplit .qtab").forEach(function(t){ if (t.scrollWidth > t.parentElement.clientWidth + 1) t.classList.add("tight"); });
     var qs = $(".qside"), aq = $(".fitbox>.qtext:not(.moved)");
+    document.querySelectorAll(".pickfigs.n1 img").forEach(function(im){ var w = parseFloat(im.style.width) || im.naturalWidth, room = im.closest(".qtext").clientWidth - 16;
+      if (w < room * 0.7){ im.style.width = Math.min(room, w * 2) + "px"; im.style.maxWidth = "none"; } });
     if (ready && qs && aq && aq.scrollHeight > aq.clientHeight + 2 && qs.scrollHeight + aq.scrollHeight + 16 <= parseFloat(getComputedStyle(qs).maxHeight)){ aq.classList.add("moved"); qs.appendChild(aq); }
     // still cut: its pictures go to the foot of the set-up if they fit there
     aq = $(".fitbox>.qtext");

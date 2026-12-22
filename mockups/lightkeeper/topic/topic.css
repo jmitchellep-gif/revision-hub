@@ -458,3 +458,11 @@ input,select,textarea,button{font:inherit}
 .opts.letters .opt b{width:auto}
 .opts.letters .opt svg{right:6px}
 .opts.letters,.aside .fitbox>.opts.letters{min-height:0}
+@media (min-width:1000px){
+ .qside>.morecue{bottom:-20px}
+ .aside .fitbox>textarea.ans{min-height:110px}
+}
+/* picture options: four pictures in a 2 x 2 grid, each filling its cell */
+.pickfigs.n4{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.pickfigs.n4 .qfig{margin:0}
+.pickfigs.n4 .qfig img{width:100% !important;max-width:calc(100% - 16px)}
