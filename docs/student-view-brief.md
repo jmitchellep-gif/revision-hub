@@ -130,3 +130,14 @@ The student adds a test's date and topic in Plan (*ours*; needs new saving).
 6. Learn repeats each specification point in a second line (corrections T6).
 7. A new student whose only marks are from a test can be greeted with "Your recent results are 0%".
 8. The topic page lists every star twice, in a side menu and in a table.
+
+### Home faults carried over from the full check
+
+Left by the Home strand for this redesign. Check the new Home against each one, so none comes back.
+
+- **Nothing cut off or overlapping**, at any laptop size: collection slots at 1280 (A7), topic names in the Plan pop-up (A9), topic plaques at 1180 (A17), the labs list and its key (A21), the reason under the next task (A22).
+- **Nothing too small:** plaques 11.5 px (A10), Home's bottom strip 10.5 to 11.5 px, Plan pop-up 12 px (A9), other pop-ups 15 px (A24).
+- **A new student's empty pages read properly:** no tick on "No Star checks yet" and no warning beside 0% (A11); every topic not started is shown the same way (A9, A23).
+- **Names match where they lead:** the telescope opens the star chart (A12); a card and its pop-up share one title, and every pop-up closes with "Done" (A24).
+
+Not part of this route: the star chart, map and rocket (B5, B6, B7) and the planner page (G5).
