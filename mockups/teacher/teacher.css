@@ -128,6 +128,6 @@ button.bx:focus-visible{outline:3px solid var(--lt-main);outline-offset:2px;posi
 @media print{.sky,.seg,.btn,.chev{display:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 @media(max-height:800px){.stick{position:static}}
 @media(max-width:1320px){.pair{gap:16px}.pair .panel{padding:18px}.card{padding:10px 12px}.card .em{width:32px}.card .bx{width:84px}.card .h b{font-size:18px}}
-@media(max-width:1240px){.card .bx{width:80px}.card .em{width:36px}.card .h b{flex:1;font-size:18px}.dots i{width:10px;height:10px}.f{font-size:14px}.topic tr>*+*{padding-left:10px}.then{gap:10px}.then .bx{width:80px}}
+@media(max-width:1240px){.card .bx{width:78px}.card .em{width:28px}.card .h{gap:6px}.card .h b{font-size:16.5px}.card .bx.early{gap:4px}.dots i{width:10px;height:10px}.f{font-size:14px}.topic tr>*+*{padding-left:10px}.then{gap:10px}.then .bx{width:80px}}
 @media(max-width:1000px){.pair{grid-template-columns:minmax(0,1fr)}#open{scroll-margin-top:8px}}
 @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.last{flex-basis:100%;border:0;padding:0}.first{font-size:20px}.first button{font-size:16px}.pair .panel{padding:16px}.then{flex-wrap:wrap}.then>div{flex-basis:100%}.to{display:none}.topic td .bx{width:76px}.topic tr>*+*{padding-left:8px}.topic tbody th{font-size:16px}.topic td .conf{gap:5px}.topic .dots i{width:7px;height:7px}.topic .dots{gap:2px}.topic td:last-child,.topic th:last-child{min-width:86px}.topic td .bx.early{font-size:14px;gap:3px;white-space:normal;line-height:15px;text-align:center}}
